@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214747024,
+    "source": "This section is non-normative. It provides best practices we believe distros should follow unless they have a specific reason otherwise.",
+    "before": "",
+    "after": "Det här avsnittet är informativt. Det beskriver bästa praxis som vi anser att distributioner bör följa om de inte har särskilda skäl att göra på annat sätt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747024/"
+  },
+  {
+    "id": 214747025,
+    "source": "Mark the installation as externally managed",
+    "before": "",
+    "after": "Markera installationen som externt hanterad",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747025/"
+  },
+  {
+    "id": 214747026,
+    "source": "Distros should create an ``EXTERNALLY-MANAGED`` file in their ``stdlib`` directory.",
+    "before": "",
+    "after": "Distributioner bör skapa en fil med namnet ``EXTERNALLY-MANAGED`` i sin ``stdlib``-katalog.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747026/"
+  },
+  {
+    "id": 214747027,
+    "source": "Guide users towards virtual environments",
+    "before": "",
+    "after": "Vägled användare till virtuella miljöer",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747027/"
+  },
+  {
+    "id": 214747028,
+    "source": "The file should contain a useful and distro-relevant error message indicating both how to install system-wide packages via the distro's package manager and how to set up a virtual environment. If your distro is often used by users in a state where the ``python3`` command is available (and especially where ``pip`` or ``get-pip`` is available) but ``python3 -m venv`` does not work, the message should indicate clearly how to make ``python3 -m venv`` work properly.",
+    "before": "",
+    "after": "Filen bör innehålla ett användbart och distributionsanpassat felmeddelande som förklarar både hur man installerar systemomfattande paket med distributionens pakethanterare och hur man skapar en virtuell miljö. Om användare ofta har tillgång till kommandot ``python3`` i din distribution, särskilt om ``pip`` eller ``get-pip`` finns, men ``python3 -m venv`` inte fungerar, bör meddelandet tydligt ange hur man får ``python3 -m venv`` att fungera korrekt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747028/"
+  },
+  {
+    "id": 214747029,
+    "source": "Consider packaging pipx_, a tool for installing Python-language applications, and suggesting it in the error. pipx automatically creates a virtual environment for that application alone, which is a much better default for end users who want to install some Python-language software (which isn't available in the distro) but are not themselves Python users. Packaging pipx in the distro avoids the irony of instructing users to ``pip install --user --break-system-packages pipx`` to *avoid* breaking system packages. Consider arranging things so your distro's package / environment for Python for end users (e.g., ``python3`` on Fedora or ``python3-full`` on Debian) depends on pipx.",
+    "before": "",
+    "after": "Överväg att paketera pipx_, ett verktyg för att installera program skrivna i Python, och rekommendera det i felmeddelandet. pipx skapar automatiskt en virtuell miljö för enbart det aktuella programmet. Det är ett mycket bättre standardval för slutanvändare som själva inte använder Python men vill installera programvara skriven i Python som saknas i distributionen. Om distributionen tillhandahåller pipx slipper man det ironiska i att instruera användare att köra ``pip install --user --break-system-packages pipx`` för att *undvika* att skada systempaketen. Överväg att låta distributionens Python-paket eller Python-miljö för slutanvändare, till exempel ``python3`` i Fedora eller ``python3-full`` i Debian, bero på pipx.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747029/"
+  },
+  {
+    "id": 214747030,
+    "source": "Keep the marker file in container images",
+    "before": "",
+    "after": "Behåll markörfilen i behållaravbilder",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747030/"
+  },
+  {
+    "id": 214747031,
+    "source": "Distros that produce official images for single-application containers (e.g., Docker container images) should keep the ``EXTERNALLY-MANAGED`` file, preferably in a way that makes it not go away if a user of that image installs package updates inside their image (think ``RUN apt-get dist-upgrade``).",
+    "before": "",
+    "after": "Distributioner som producerar officiella avbilder för behållare med ett enda program, till exempel Docker-avbilder, bör behålla filen ``EXTERNALLY-MANAGED``. Helst bör den finnas kvar även om en användare installerar paketuppdateringar i avbilden, till exempel med ``RUN apt-get dist-upgrade``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747031/"
+  },
+  {
+    "id": 214747032,
+    "source": "Create separate distro and local directories",
+    "before": "",
+    "after": "Skapa separata kataloger för distributionen och lokala installationer",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747032/"
+  },
+  {
+    "id": 214747033,
+    "source": "Distros should place two separate paths on the system interpreter's ``sys.path``, one for distro-installed packages and one for packages installed by the local system administrator, and configure ``sysconfig.get_default_scheme()`` to point at the latter path. This ensures that tools like pip will not modify distro-installed packages. The path for the local system administrator should come before the distro path on ``sys.path`` so that local installs take preference over distro packages.",
+    "before": "",
+    "after": "Distributioner bör placera två separata sökvägar i systemtolkens ``sys.path``, en för paket som distributionen installerar och en för paket som den lokala systemadministratören installerar. De bör konfigurera ``sysconfig.get_default_scheme()`` så att det pekar på den senare sökvägen. Då kommer verktyg som pip inte att ändra distributionsinstallerade paket. Den lokala systemadministratörens sökväg bör stå före distributionens sökväg i ``sys.path`` så att lokala installationer prioriteras.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747033/"
+  },
+  {
+    "id": 214747034,
+    "source": "For example, Fedora and Debian (and their derivatives) both implement this split by using ``/usr/local`` for locally-installed packages and ``/usr`` for distro-installed packages. Fedora uses ``/usr/local/lib/python3.x/site-packages`` vs. ``/usr/lib/python3.x/site-packages``. (Debian uses ``/usr/local/lib/python3/dist-packages`` vs. ``/usr/lib/python3/dist-packages`` as an additional layer of separation from a locally-compiled Python interpreter: if you build and install upstream CPython in ``/usr/local/bin``, it will look at ``/usr/local/lib/python3/site-packages``, and Debian wishes to make sure that packages installed via the locally-built interpreter don't show up on ``sys.path`` for the distro interpreter.)",
+    "before": "",
+    "after": "Ett exempel: Fedora och Debian, liksom deras avledningar, genomför denna uppdelning genom att använda ``/usr/local`` för lokalt installerade paket och ``/usr`` för distributionsinstallerade paket. Fedora använder ``/usr/local/lib/python3.x/site-packages`` respektive ``/usr/lib/python3.x/site-packages``. (Debian använder ``/usr/local/lib/python3/dist-packages`` respektive ``/usr/lib/python3/dist-packages`` som ytterligare en separation från en lokalt kompilerad Python-tolk. Om du bygger och installerar CPython från uppströmskällkoden i ``/usr/local/bin`` söker den i ``/usr/local/lib/python3/site-packages``. Debian vill säkerställa att paket som installeras med den lokalt byggda tolken inte visas i ``sys.path`` för distributionens tolk.)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747034/"
+  },
+  {
+    "id": 214747035,
+    "source": "Note that the ``/usr/local`` vs. ``/usr`` split is analogous to how the ``PATH`` environment variable typically includes ``/usr/local/bin:/usr/bin`` and non-distro software installs to ``/usr/local`` by default. This split is `recommended by the Filesystem Hierarchy Standard`__.",
+    "before": "",
+    "after": "Uppdelningen mellan ``/usr/local`` och ``/usr`` motsvarar hur miljövariabeln ``PATH`` vanligtvis innehåller ``/usr/local/bin:/usr/bin`` och programvara utanför distributionen som standard installeras i ``/usr/local``. Uppdelningen rekommenderas av `Filesystem Hierarchy Standard`__.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747035/"
+  },
+  {
+    "id": 214747036,
+    "source": "There are two ways you could do this. One is, if you are building and packaging Python libraries directly (e.g., your packaging helpers unpack a wheel or call ``setup.py install``), arrange for those tools to use a directory that is not in a ``sysconfig`` scheme but is still on ``sys.path``.",
+    "before": "",
+    "after": "Det finns två sätt att göra detta. Om du bygger och paketerar Python-bibliotek direkt, till exempel genom att paketeringsverktygen packar upp en wheel-fil eller anropar ``setup.py install``, kan du låta verktygen använda en katalog som inte ingår i något ``sysconfig``-schema men ändå finns i ``sys.path``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747036/"
+  },
+  {
+    "id": 214747037,
+    "source": "The other is to arrange for the default ``sysconfig`` scheme to change when running inside a package build versus when running on an installed system. The ``sysconfig`` customization hooks from bpo-43976_ should make this easy (once accepted and implemented): make your packaging tool set an environment variable or some other detectable configuration, and define a ``get_preferred_schemes`` function to return a different scheme when called from inside a package build. Then you can use ``pip install`` as part of your distro packaging.",
+    "before": "",
+    "after": "Det andra sättet är följande: låt standardschemat för ``sysconfig`` ändras beroende på om koden körs under ett paketbygge eller i ett installerat system. Anpassningsmekanismerna i ``sysconfig`` från bpo-43976_ bör göra detta enkelt när de har godkänts och implementerats. Låt paketeringsverktyget ange en miljövariabel eller någon annan identifierbar konfiguration och definiera en funktion ``get_preferred_schemes`` som returnerar ett annat schema när den anropas inifrån ett paketbygge. Då kan du använda ``pip install`` som en del av distributionens paketering.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747037/"
+  },
+  {
+    "id": 214747038,
+    "source": "We propose adding a ``--scheme=...`` option to instruct pip to run against a specific scheme. (See `Implementation Notes`_ below for how pip currently determines schemes.) Once that's available, for local testing and possibly for actual packaging, you would be able to run something like ``pip install --scheme=posix_distro`` to explicitly install a package into your distro's location (bypassing ``get_preferred_schemes``). One could also, if absolutely needed, use ``pip uninstall --scheme=posix_distro`` to use pip to remove packages from the system-managed directory.",
+    "before": "",
+    "after": "Vi föreslår alternativet ``--scheme=...`` för att låta pip använda ett visst schema. (Se `Implementation Notes`_ nedan för hur pip för närvarande avgör vilket schema som ska användas.) När alternativet finns kan du vid lokal testning och eventuellt vid faktisk paketering köra exempelvis ``pip install --scheme=posix_distro`` för att uttryckligen installera ett paket på distributionens plats och därmed kringgå ``get_preferred_schemes``. Om det är absolut nödvändigt kan du också använda ``pip uninstall --scheme=posix_distro`` för att ta bort paket från den systemhanterade katalogen med pip.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747038/"
+  },
+  {
+    "id": 214747039,
+    "source": "To install packages with pip, you would also need to either suppress the ``EXTERNALLY-MANAGED`` marker file to allow pip to run or to override it on the command line. You may want to use the same means for suppressing the marker file in build chroots as you do in container images.",
+    "before": "",
+    "after": "För att installera paket med pip skulle du också behöva antingen dölja markörfilen ``EXTERNALLY-MANAGED`` så att pip får köras eller åsidosätta den på kommandoraden. Du kan använda samma metod för att dölja markörfilen i byggchroot-miljöer som i behållaravbilder.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747039/"
+  },
+  {
+    "id": 214747040,
+    "source": "The advantage of setting these up to be automatic (suppressing the marker file in your build environment and having ``get_preferred_schemes`` automatically return your distro's scheme) is that an unadorned ``pip install`` will work inside a package build, which generally means that an unmodified upstream build script that happens to internally call ``pip install`` will do the right thing. You can, of course, just ensure that your packaging process always calls ``pip install --scheme=posix_distro --break-system-packages``, which would work too.",
+    "before": "",
+    "after": "Fördelen med att automatisera detta genom att dölja markörfilen i byggmiljön och låta ``get_preferred_schemes`` automatiskt returnera distributionens schema är att ett vanligt ``pip install`` fungerar under ett paketbygge. Det innebär i allmänhet att ett oförändrat byggskript från uppströmsprojektet som råkar anropa ``pip install`` internt gör rätt. Du kan också se till att paketeringsprocessen alltid anropar ``pip install --scheme=posix_distro --break-system-packages``, vilket också skulle fungera.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747040/"
+  },
+  {
+    "id": 214747041,
+    "source": "The best approach here depends a lot on your distro's conventions and mechanisms for packaging.",
+    "before": "",
+    "after": "Vilket tillvägagångssätt som är bäst beror i hög grad på distributionens konventioner och mekanismer för paketering.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747041/"
+  },
+  {
+    "id": 214747042,
+    "source": "Similarly, the ``sysconfig`` paths that are not for importable Python code - that is, ``include``, ``platinclude``, ``scripts``, and ``data`` - should also have two variants, one for use by distro-packaged software and one for use for locally-installed software, and the distro should be set up such that both are usable. For instance, a typical FHS-compliant distro will use ``/usr/local/include`` for the default scheme's ``include`` and ``/usr/include`` for distro-packaged headers and place both on the compiler's search path, and it will use ``/usr/local/bin`` for the default scheme's ``scripts`` and ``/usr/bin`` for distro-packaged entry points and place both on ``$PATH``.",
+    "before": "",
+    "after": "Även de ``sysconfig``-sökvägar som inte är avsedda för importerbar Python-kod, alltså ``include``, ``platinclude``, ``scripts`` och ``data``, bör ha två varianter, en för distributionspaketerad programvara och en för lokalt installerad programvara. Distributionen bör konfigureras så att båda kan användas. En typisk FHS-kompatibel distribution använder till exempel ``/usr/local/include`` för standardschemats ``include`` och ``/usr/include`` för distributionspaketerade headerfiler och placerar båda på kompilatorns sökväg. Den använder ``/usr/local/bin`` för standardschemats ``scripts`` och ``/usr/bin`` för distributionens ingångspunkter och placerar båda i ``$PATH``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747042/"
+  },
+  {
+    "id": 214747043,
+    "source": "Implementation Notes",
+    "before": "",
+    "after": "Implementationsanteckningar",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747043/"
+  },
+  {
+    "id": 214747044,
+    "source": "This section is non-normative and contains notes relevant to both the specification and potential implementations.",
+    "before": "",
+    "after": "Det här avsnittet är informativt och innehåller anteckningar som är relevanta för både specifikationen och möjliga implementationer.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747044/"
+  },
+  {
+    "id": 214747045,
+    "source": "Currently (as of May 2021), pip does not directly expose a way to choose a target ``sysconfig`` scheme, but it has three ways of looking up schemes when installing:",
+    "before": "",
+    "after": "För närvarande, i maj 2021, erbjuder pip inget direkt sätt att välja ett mål för ``sysconfig``-schemat, men vid installation finns tre sätt att slå upp scheman:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747045/"
+  },
+  {
+    "id": 214747046,
+    "source": "``pip install``",
+    "before": "",
+    "after": "``pip install``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747046/"
+  },
+  {
+    "id": 214747047,
+    "source": "Calls ``sysconfig.get_default_scheme()``, which is usually (in upstream CPython and most current distros) the same as ``get_preferred_scheme('prefix')``.",
+    "before": "",
+    "after": "Anropar ``sysconfig.get_default_scheme()``, vilket vanligtvis motsvarar ``get_preferred_scheme('prefix')`` i CPython från uppströmsprojektet och i de flesta nuvarande distributioner.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747047/"
+  },
+  {
+    "id": 214747048,
+    "source": "``pip install --prefix=/some/path``",
+    "before": "",
+    "after": "``pip install --prefix=/some/path``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747048/"
+  },
+  {
+    "id": 214747049,
+    "source": "Calls ``sysconfig.get_preferred_scheme('prefix')``.",
+    "before": "",
+    "after": "Anropar ``sysconfig.get_preferred_scheme('prefix')``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747049/"
+  },
+  {
+    "id": 214747050,
+    "source": "``pip install --user``",
+    "before": "",
+    "after": "``pip install --user``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747050/"
+  },
+  {
+    "id": 214747051,
+    "source": "Calls ``sysconfig.get_preferred_scheme('user')``.",
+    "before": "",
+    "after": "Anropar ``sysconfig.get_preferred_scheme('user')``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747051/"
+  },
+  {
+    "id": 214747052,
+    "source": "Finally, ``pip install --target=/some/path`` writes directly to ``/some/path`` without looking up any schemes.",
+    "before": "",
+    "after": "Slutligen skriver ``pip install --target=/some/path`` direkt till ``/some/path`` utan att slå upp något schema.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747052/"
+  },
+  {
+    "id": 214747053,
+    "source": "Debian currently carries a `patch to change the default install location inside a virtual environment`__, using a few heuristics (including checking for the ``VIRTUAL_ENV`` environment variable), largely so that the directory used in a virtual environment remains ``site-packages`` and not ``dist-packages``. This does not particularly affect this proposal, because the implementation of that patch does not actually change the default ``sysconfig`` scheme, and notably does not change the result of ``sysconfig.get_path(\"stdlib\")``.",
+    "before": "",
+    "after": "Debian har för närvarande en `korrigering som ändrar standardplatsen för installation i en virtuell miljö`__, med hjälp av några heuristiker, bland annat kontroll av miljövariabeln ``VIRTUAL_ENV``. Syftet är främst att katalogen i en virtuell miljö ska förbli ``site-packages`` och inte ``dist-packages``. Detta påverkar inte förslaget nämnvärt, eftersom korrigeringens implementation inte ändrar standardschemat i ``sysconfig`` och i synnerhet inte ändrar resultatet av ``sysconfig.get_path(\"stdlib\")``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747053/"
+  },
+  {
+    "id": 214747054,
+    "source": "Fedora currently carries a `patch to change the default install location when not running inside rpmbuild`__, which they use to implement the two-system-wide-directories approach. This is conceptually the sort of hook envisioned by bpo-43976_, except implemented as a code patch to ``distutils`` instead of as a changed ``sysconfig`` scheme.",
+    "before": "",
+    "after": "Fedora har för närvarande en `korrigering som ändrar standardplatsen för installation utanför rpmbuild`__, som används för att genomföra lösningen med två systemomfattande kataloger. Begreppsmässigt är det samma sorts anpassningsmekanism som avsågs i bpo-43976_, men den har implementerats som en kodändring i ``distutils`` i stället för ett ändrat ``sysconfig``-schema.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747054/"
+  },
+  {
+    "id": 214747055,
+    "source": "The implementation of ``is_virtual_environment`` above, as well as the logic to load the ``EXTERNALLY-MANAGED`` file and find the error message from it, may as well get added to the standard library (``sys`` and ``sysconfig``, respectively), to centralize their implementations, but they don't need to be added yet.",
+    "before": "",
+    "after": "Implementationen av ``is_virtual_environment`` ovan och logiken för att läsa in filen ``EXTERNALLY-MANAGED`` och hitta felmeddelandet i den kan med fördel läggas till i standardbiblioteket, i ``sys`` respektive ``sysconfig``, för att centralisera implementationerna. De behöver dock inte läggas till ännu.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747055/"
+  },
+  {
+    "id": 214747056,
+    "source": "Copyright",
+    "before": "",
+    "after": "Upphovsrätt",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747056/"
+  },
+  {
+    "id": 214747057,
+    "source": "This document is placed in the public domain or under the CC0-1.0-Universal license, whichever is more permissive.",
+    "before": "",
+    "after": "Det här dokumentet överlämnas till allmän egendom eller licensieras enligt CC0-1.0-Universal, beroende på vilket som är mer tillåtande.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747057/"
+  },
+  {
+    "id": 214747058,
+    "source": "June 2022: This specification was approved through :pep:`668`.",
+    "before": "",
+    "after": "Juni 2022: Specifikationen godkändes genom :pep:`668`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747058/"
+  }
+]
