@@ -1,0 +1,40 @@
+1200|Ubuntu/Mint: använd [F-Droids PPA](https://launchpad.net/~fdroid/+archive/fdroidserver/+packages) (fingeravtryck: `9AAC 2531 93B6 5D4D F1D0 A13E EC46 32C7 9C5E 0151`):
+1202|Debian: [konfigurera först backports](http://backports.debian.org/Instructions/#index2h2) och ersätt sedan ”bookworm” med din Debian-utgåva:
+1204|Fedora/Arch Linux
+1205|Eftersom paketen i dessa distributioner kan vara nyare än de officiella på PyPI kan du kringgå problem med beroendelösningen genom att installera beroendena i en separat virtuell miljö
+1207|Guix
+1208|Verktygen finns också i Guix huvudkanal. Installera med
+1210|Homebrew
+1211|Se [Homebrews formel](https://formulae.brew.sh/formula/fdroidserver) för mer information.
+1213|Windows Subsystem for Linux
+1214|Från och med Windows 10 ”Anniversary Update” kan du [aktivera en Ubuntu-miljö](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) som körs i Windows och kallas ”Bash on Windows”, ”Ubuntu on Windows” eller ”Windows Subsystem for Linux”.
+1215|[Konfigurera Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide)
+1216|Installera *fdroidserver* från [F-Droids PPA](https://launchpad.net/~fdroid/+archive/fdroidserver/+packages) (fingeravtryck: `9AAC 2531 93B6 5D4D F1D0 A13E EC46 32C7 9C5E 0151`) genom att köra följande i Bash-fönstret:
+1218|Cygwin
+1219|Lägg till Java i PATH: <http://www.kingluddite.com/tools/how-do-i-add-java-to-my-windows-path>
+1220|Installera Cygwin <https://www.sourceware.org/cygwin/>
+1221|Installera följande paket i Cygwin: *gcc-core git openssh python3 python3-imaging python3-paramiko python3-requests python3-setuptools rsync wget*
+1222|Öppna ett Bash-skal i Cygwin och kör `pip install fdroidserver`
+1223|Konfigurera sedan förrådet
+1225|När du har kört `fdroid init` måste du ange Windows-sökvägen till din nyckellagring i _config.yml_. Det går också att installera _fdroidserver_ i en virtuell miljö med _virtualenv_ och _pip_.
+1226|Körbar Docker-avbildning (alla plattformar)
+1227|Om du redan använder körbara Docker-avbildningar är det enklast att köra _fdroidserver_ med vår [körbara avbildning](https://gitlab.com/fdroid/docker-executable-fdroidserver)
+1228|Installera den senaste koden (alla plattformar)
+1229|Det enklaste sättet att installera fdroidserver-verktygen från källkod är att använda virtualenv och pip. Kontrollera först att Python 3-versionen av _virtualenv_ eller _venv_ är installerad. Den bör ingå i operativsystemets Python-distribution eller finnas via exempelvis dnf, yum, pacman, emerge, Fink, MacPorts eller Brew. Så här installerar du _fdroidserver_ i en virtuell Python-miljö
+1231|Du hittar varianter av detta i CI-testerna https://gitlab.com/fdroid/fdroidserver/blob/master/.gitlab-ci.yml
+1232|Bygga appar
+1233|För att bygga appar med F-Droid måste Java och hela Android SDK vara installerade. Processen utvecklas för närvarande bara på GNU/Linux, men vi välkomnar ändringar som får den att fungera på macOS och Windows. Om du bara vill skapa F-Droid-förråd av apk-filer som du redan har, eller inte vet vad detta innebär, kan du hoppa över avsnittet.
+1234|För att bygga Android-appar med verktygskedjan i _fdroidserver_ måste Java, Android SDK och några andra nödvändiga verktyg vara installerade. Bara [delar av Android SDK](https://qa.debian.org/developer.php?email=android-tools-devel%40lists.alioth.debian.org) finns i Debian, så du måste installera Android SDK och dess beroenden manuellt. _Android SDK-verktygen innehåller vissa 32-bitars binärfiler, så även 64-bitarssystem behöver dessa i386-bibliotekspaket._ F-Droids verktyg använder Android SDK för att bygga och undersöka appar, så det måste vara installerat och konfigurerat innan du använder _fdroidserver_.
+1235|[Installera Android SDK](https://developer.android.com/sdk/index.html#downloads) och kontrollera att miljövariabeln `ANDROID_HOME` är rätt inställd. Kontrollera den hämtade filen. Du kan jämföra SHA-1-kontrollsumman med den på Googles nedladdningssida.
+1237|Obs! Om Android Studio är installerat har du redan Android SDK. Det bör finnas i `~/Android/Sdk` i stället för `~/android-sdk-linux`. Du hittar platsen genom att öppna Tools→SDK Manager i Android Studio.
+1238|Så här lägger du till inställningarna permanent i skalet
+1201|  sudo add-apt-repository ppa:fdroid/fdroidserver\n  sudo apt-get update\n  sudo apt-get install fdroidserver\n
+1203|  apt-get install -t bookworm-backports fdroidserver\n
+1206|python3 -m venv env\nsource env/bin/activate\npip install -e .\n
+1209|guix install fdroidserver\n
+1212|brew install fdroidserver\n
+1217|sudo add-apt-repository ppa:fdroid/fdroidserver\nsudo apt-get update\nsudo apt-get install fdroidserver\n
+1224|export ANDROID_HOME=/cygdrive/c/path/to/android-sdk\nfdroid init   # the keystore gen will fail\n
+1230|python -m venv fdroidserver-env\n. fdroidserver-env/bin/activate\npip install git+https://gitlab.com/fdroid/fdroidserver.git\n
+1236|$ sudo apt-get install fdroidserver\n$ mkdir ~/android-sdk-linux\n$ cd ~/android-sdk-linux\n$ wget https://dl.google.com/android/repository/commandlinetools-linux-6858069_latest.zip\n$ echo "87f6dcf41d4e642e37ba03cb2e387a542aa0bd73cb689a9e7152aad40a6e7a08  commandlinetools-linux-6858069_latest.zip" | sha256sum -c\ncommandlinetools-linux-6858069_latest.zip: OK\n$ unzip commandlinetools-linux-6858069_latest.zip\n$ export ANDROID_HOME="$HOME/android-sdk-linux"\n$ ./cmdline-tools/bin/sdkmanager --sdk_root="$ANDROID_HOME" platform-tools "build-tools;30.0.3"\n
+1239|$ echo export ANDROID_HOME=$ANDROID_HOME >> .bashrc\n
