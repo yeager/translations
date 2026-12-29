@@ -1,0 +1,52 @@
+Python-versioner över tid
+Hämta Python-versionen från kolumnen ``details.python``. Varning! Den här frågan bearbetar över 500 GB data.
+Hämta absoluta länkar till distributionsfiler
+Ibland är det användbart att kunna få absoluta länkar för att ladda ned distributionsfiler från PyPI utifrån deras hashvärden, till exempel om ett visst projekt eller en utgåva har tagits bort från PyPI. Metadatatabellen innehåller kolumnen ``path``, som innehåller hashvärdet och filnamnet för distributionsfilen.
+Det finns ingen garanti för att webbadressen som skapas här förblir stabil, men den motsvarar för närvarande adressen där PyPI:s distributionsfiler finns.
+Reservationer
+Utöver reservationerna i bakgrundsavsnittet ovan hade Linehaul ett fel som gjorde att nedladdningsstatistiken före den 26 juli 2018 blev kraftigt för lågt rapporterad. För nedladdningar före detta datum stämmer de relativa andelarna, till exempel för Python 2 jämfört med Python 3, men totalsiffrorna är en tiopotens lägre än de verkliga.
+Ytterligare verktyg
+Utöver BigQuery-konsolen finns några andra verktyg som kan vara användbara när du analyserar nedladdningsstatistik.
+Du kan också komma åt den offentliga datamängden med nedladdningsstatistik från PyPI programmatiskt via BigQuery-API:t och projektet `google-cloud-bigquery`_, det officiella Python-klientbiblioteket för BigQuery.
+`pypinfo`_ är ett kommandoradsverktyg som ger åtkomst till datamängden och kan skapa flera användbara frågor. Du kan till exempel fråga efter det totala antalet nedladdningar för ett paket med kommandot ``pypinfo package_name``.
+Installera `pypinfo`_ med pip.
+Användning:
+Projektet `pandas-gbq`_ gör det möjligt att komma åt frågeresultat via `Pandas`_.
+Projektet `ClickPy`_ tillhandahåller en offentlig applikation för att visualisera nedladdningsstatistik, med kostnadsfri direktåtkomst via SQL till den underliggande databasen med öppen källkod, `ClickHouse`_, som uppdateras dagligen.
+Referenser
+`E-post om utfasningen av nedladdningsantal på PyPI <https://mail.python.org/pipermail/distutils-sig/2013-May/020855.html>`__
+`E-post med tillkännagivandet av PyPI:s datamängd i BigQuery <https://mail.python.org/pipermail/distutils-sig/2016-May/028986.html>`__
+Skapa och upptäcka insticksprogram
+När du skapar en Python-applikation eller ett bibliotek vill du ofta kunna erbjuda anpassningar eller extra funktioner genom **insticksprogram**. Eftersom Python-paket kan distribueras separat kan din applikation eller ditt bibliotek vilja **upptäcka** alla tillgängliga insticksprogram automatiskt.
+Det finns tre huvudsakliga sätt att upptäcka insticksprogram automatiskt:
+2017-12-01
+1730398
+2017-11-01
+2047310
+2017-10-01
+1744443
+2017-09-01
+1916952
+2017-08-01
+python
+3.7
+18051328726
+3.6
+9635067203
+3.8
+7781904681
+2.7
+6381252241
+2026630299
+3.5
+1894153540
+url
+https://files.pythonhosted.org/packages/eb/45/79be82bdeafcecb9dca474cad4003e32ef8e4a0dec6abbd4145ccb02abe1/sampleproject-1.2.0.tar.gz
+https://files.pythonhosted.org/packages/56/0a/178e8bbb585ec5b13af42dae48b1d7425d6575b3ff9b02e5ec475e38e1d6/sampleproject_nomura-1.2.0-py2.py3-none-any.whl
+https://files.pythonhosted.org/packages/63/88/3200eeaf22571f18d2c41e288862502e33365ccbdc12b892db23f51f8e70/sampleproject_nomura-1.2.0.tar.gz
+https://files.pythonhosted.org/packages/21/e9/2743311822e71c0756394b6c5ab15cb64ca66c78c6c6a5cd872c9ed33154/sampleproject_doubleyoung18-1.3.0-py2.py3-none-any.whl
+https://files.pythonhosted.org/packages/6f/5b/2f3fe94e1c02816fe23c7ceee5292fb186912929e1972eee7fb729fa27af/sampleproject-1.3.1.tar.gz
+``google-cloud-bigquery``
+``pypinfo``
+``pandas-gbq``
+``ClickPy``
