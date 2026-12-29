@@ -1,0 +1,949 @@
+{
+  "title": "Administration",
+  "adminOnly": "This page is for administrators.",
+  "sections": {
+    "statistics": "Statistics",
+    "settings": "Settings",
+    "health": "Health",
+    "accounts": "Accounts",
+    "audit": "Audit",
+    "quizzes": "Quizzes",
+    "media": "Media",
+    "branding": "Branding",
+    "interface": "Interface"
+  },
+  "token": {
+    "unset": "Local mode: nothing can be changed from the web until ADMIN_TOKEN is set in .env (32 characters or more), then QuizDock restarted.",
+    "ask": "Local mode: enter the administration token (ADMIN_TOKEN) to change anything. It is kept in this tab only.",
+    "use": "Use",
+    "given": "Administration token given for this tab.",
+    "forget": "Forget it"
+  },
+  "update": {
+    "available": "QuizDock {{version}} is available.",
+    "running": "Installed: {{current}} · published on {{date}}.",
+    "command": "On the server, in QuizDock's folder:",
+    "does": "It backs up, updates the image, applies the migrations, then checks that everything runs.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "changes": "What's new",
+    "upgrading": "Before upgrading",
+    "github": "See on GitHub",
+    "hide": "Hide until the next version"
+  },
+  "settings": {
+    "search": "Search a setting",
+    "view": "Layout",
+    "views": {
+      "cards": "Cards",
+      "split": "List and detail",
+      "table": "Table"
+    },
+    "filters": {
+      "label": "Show only",
+      "changed": "Changed from the default",
+      "overridden": "Changed here",
+      "problem": "With a problem",
+      "editable": "Editable"
+    },
+    "none": "No setting matches.",
+    "list": "Settings",
+    "problem": "A problem",
+    "rules": "Settings to review:",
+    "envValue": "replaces .env:",
+    "access": {
+      "read": "The web shows every setting and changes none (ADMIN_WEB_SCOPE=read).",
+      "write": "The web may change the settings of levels C2 to C4 (ADMIN_WEB_SCOPE=write); C1 never.",
+      "how": "These are set in .env, then QuizDock restarted.",
+      "locks": "Locked by ADMIN_LOCK:",
+      "safeMode": "Safe mode (ADMIN_OVERRIDES=ignore): the values changed here are kept but not applied.",
+      "token": "Local mode: a change needs the administration token.",
+      "noToken": "Local mode: nothing can be changed from the web until ADMIN_TOKEN is set.",
+      "readWhy": "It is the default: nothing changes from a browser until whoever runs the server allows it.",
+      "doc": "How to allow changes"
+    },
+    "columns": {
+      "variable": "Variable",
+      "value": "Value",
+      "source": "Source",
+      "env": ".env value",
+      "default": "Default",
+      "level": "Level",
+      "applies": "Applies"
+    },
+    "issue": {
+      "unreadable": "Cannot be read (accepts {{accepts}}): the default is used.",
+      "out-of-bounds": "Outside what it accepts ({{accepts}}): used as is for now; a later release will enforce it."
+    }
+  },
+  "categories": {
+    "identity": "Identity & branding",
+    "access": "Access & authentication",
+    "network": "Network & invitation",
+    "storage": "Storage",
+    "limits": "Limits",
+    "pace": "Game pace",
+    "admin": "Administration",
+    "internal": "Internal"
+  },
+  "source": {
+    "default": "Default",
+    "env": "From .env",
+    "override": "Changed here"
+  },
+  "criticality": {
+    "C1": "Critical: start-up, data or security. Shown, never changed from the web.",
+    "C2": "High: who may enter, how much may be stored. Each change confirmed.",
+    "C3": "Normal: how QuizDock behaves.",
+    "C4": "Cosmetic: look and wording."
+  },
+  "applies": {
+    "live": "Live",
+    "next-room": "Next lobby",
+    "restart": "At restart"
+  },
+  "appliesHelp": {
+    "live": "On its next use: a game in progress follows it.",
+    "next-room": "In the lobbies opened after the change; a lobby in progress keeps its own.",
+    "restart": "Read once at start: QuizDock must restart."
+  },
+  "readOnly": {
+    "critical": "Critical: never from the web",
+    "locked": "Locked by ADMIN_LOCK",
+    "scope": "Read only (ADMIN_WEB_SCOPE=read)",
+    "safe-mode": "Safe mode",
+    "demo": "Public demo: read only"
+  },
+  "value": {
+    "empty": "—",
+    "set": "Set",
+    "notSet": "Not set",
+    "on": "On",
+    "off": "Off"
+  },
+  "units": {
+    "MB": "MB",
+    "s": "s"
+  },
+  "help": {
+    "accepts": "Accepts",
+    "default": "Default",
+    "example": "In .env",
+    "applies": "Applies",
+    "rules": "Goes with",
+    "doc": "In the documentation",
+    "history": "Last changes",
+    "noHistory": "Never changed from the administration."
+  },
+  "outside": {
+    "title": "Outside the application",
+    "intro": "Read by Docker Compose, the quizdock script, the image build, Keycloak or Authentik, never by the application: they are changed where they are read, not here.",
+    "readBy": "Read by",
+    "what": "What",
+    "readers": {
+      "compose": "Compose",
+      "keycloak": "Keycloak",
+      "authentik": "Authentik",
+      "script": "quizdock script",
+      "build": "Image build",
+      "dev": "Development stack",
+      "image": "The image"
+    }
+  },
+  "labels": {
+    "APP_NAME": "Name of the application",
+    "APP_LANG": "Language of the interface",
+    "APP_LOGO_URL": "Address of the logo",
+    "APP_FEEDBACK_URL": "Where feedback links lead",
+    "AUTH_MODE": "Authentication mode",
+    "DEMO_MODE": "Public demo",
+    "ALLOW_ANONYMOUS_PARTICIPANTS": "Participants without an account",
+    "LOBBY_LISTING": "Open lobbies on the home page",
+    "SOLO_LISTING": "Quizzes to play alone on the home page",
+    "OIDC_ISSUER": "Identity provider (issuer)",
+    "OIDC_CLIENT_ID": "Client identifier",
+    "OIDC_CLIENT_SECRET": "Client secret",
+    "OIDC_INTERNAL_URL": "Provider's internal address",
+    "OIDC_JWKS_URI": "Key endpoint",
+    "OIDC_AUDIENCE": "Expected audience",
+    "OIDC_ROLES_CLAIM": "Claim of the roles",
+    "OIDC_NAME_CLAIM": "Claim of the display name",
+    "OIDC_SESSION_SCOPE": "Session scope (ignored)",
+    "PORT": "Port in the container",
+    "TRUST_PROXY": "Trusted proxies",
+    "APP_PUBLIC_URL": "Public address",
+    "HOST_LAN_IPS": "Local network addresses",
+    "QUIZ_STORE_URL": "Community stores",
+    "QUIZ_STORE_HOSTS": "Hosts allowed for downloads",
+    "UPDATE_CHECK": "Check for new versions",
+    "DATABASE_URL": "Database",
+    "REDIS_URL": "Redis",
+    "MEDIA_DIR": "Media folder",
+    "STORE_DIR": "Store folder",
+    "SAMPLES_DIR": "Sample quizzes folder",
+    "CLIENT_DIR": "Web application folder",
+    "MEDIA_MAX_BYTES": "Largest image",
+    "MEDIA_MAX_VIDEO_MB": "Largest video",
+    "MEDIA_MAX_AUDIO_MB": "Largest audio file",
+    "IMPORT_MAX_BYTES": "Largest imported quiz",
+    "PUBLICATION_MAX_MB": "Largest quiz for publication",
+    "MEDIA_LIBRARY_LINKS": "Free media libraries",
+    "GAME_READ_DELAY_MS": "Reading time before the timer",
+    "GAME_ALL_ANSWERED_DELAY_MS": "Pause once everyone answered",
+    "GAME_AUTO_ADVANCE_MS": "Automatic mode: time on a step",
+    "GAME_MEDIA_WAIT_S": "Wait for audio and videos",
+    "LIVE_MOTION": "Transitions on the live screens",
+    "GAME_HOST_GRACE_MS": "Host's grace before leaving",
+    "GAME_HOST_WINDOW_MS": "Host's way back",
+    "ADMIN_WEB_SCOPE": "What the web may change",
+    "ADMIN_LOCK": "Settings never changed from the web",
+    "ADMIN_TOKEN": "Administration token (local mode)",
+    "ADMIN_OVERRIDES": "Values changed from the web",
+    "QUIZDOCK_FLAVOR": "Image flavour",
+    "APP_VERSION": "Version",
+    "PRISMA_SKIP_CONNECT": "Start without a database"
+  },
+  "operations": {
+    "health": {
+      "doctor": "Health check"
+    },
+    "migrations": {
+      "status": "Database migrations"
+    },
+    "version": {
+      "check": "Version"
+    },
+    "seat": {
+      "status": "Host seat",
+      "release": "Free the host seat"
+    },
+    "users": {
+      "list": "Accounts",
+      "set-role": "Grant or revoke a role",
+      "find": "Find an account",
+      "search": "Search the accounts"
+    },
+    "samples": {
+      "load": "Add the sample quizzes to an account"
+    },
+    "quizzes": {
+      "list": "Quizzes",
+      "transfer": "Hand a quiz over",
+      "export": "Export a quiz",
+      "import": "Import a quiz for an account",
+      "archive": "Archive a quiz",
+      "restore": "Restore an archived quiz",
+      "delete": "Delete a quiz",
+      "orphans": "Quizzes nobody can reach",
+      "search": "Search the quizzes"
+    },
+    "sessions": {
+      "purge": "Purge old sessions"
+    },
+    "settings": {
+      "list": "Settings",
+      "set": "Change a setting",
+      "reset": "Take a change back",
+      "export": "Changes as .env"
+    },
+    "audit": {
+      "list": "Audit"
+    },
+    "media": {
+      "upload": "Add a file to the global media",
+      "promote": "Promote a file to the global media",
+      "credit": "Credit of a media",
+      "remove": "Take a file out of the global media",
+      "delete-file": "Delete a file",
+      "sweep": "Clean up the media"
+    },
+    "presets": {
+      "list": "Quick setup",
+      "plan": "Preview the quick setup",
+      "apply": "Apply the quick setup"
+    },
+    "setup": {
+      "status": "Setup",
+      "token": "New setup token",
+      "complete": "Finish the setup",
+      "reopen": "Reopen the setup",
+      "first-admin": "First administrator"
+    },
+    "invite": {
+      "test": "Test an address from a phone",
+      "test-status": "Phone test"
+    },
+    "stats": {
+      "live": "What is played right now",
+      "history": "The last twelve months"
+    }
+  },
+  "params": {
+    "user": "Account",
+    "roles": "Roles",
+    "owner": "Owner",
+    "quiz": "Quiz (id)",
+    "to": "New owner",
+    "bundle": "File (zip bundle, quiz.json, Kahoot sheet or QTI package)",
+    "key": "Setting",
+    "limit": "How many",
+    "operation": "Operation",
+    "setting": "Setting",
+    "value": "Value",
+    "all": "All of them",
+    "audience": "Audience",
+    "name": "Name",
+    "address": "Address",
+    "id": "Id",
+    "internet": "Internet",
+    "accessibility": "Accessibility",
+    "q": "Search",
+    "status": "Status",
+    "orphans": "Nobody can reach them",
+    "offset": "From"
+  },
+  "columns": {
+    "name": "Name",
+    "subject": "Subject",
+    "email": "E-mail",
+    "roles": "Roles",
+    "granted": "Granted",
+    "quizzes": "Quizzes",
+    "createdAt": "Created",
+    "id": "Id",
+    "title": "Title",
+    "owner": "Owner",
+    "status": "Status",
+    "questions": "Questions",
+    "slug": "Slug",
+    "revision": "Revision",
+    "updatedAt": "Updated",
+    "holder": "Holder",
+    "claimedAt": "Claimed",
+    "expiresAt": "Expires",
+    "why": "Why"
+  },
+  "effects": {
+    "write": "Changes",
+    "destructive": "Destroys"
+  },
+  "run": {
+    "read": "Show",
+    "write": "Run",
+    "preview": "Preview",
+    "confirmTitle": "Confirm this change?"
+  },
+  "form": {
+    "choose": "Choose…"
+  },
+  "result": {
+    "done": "Done.",
+    "nothing-to-do": "Nothing to do.",
+    "partial": "Done, with problems.",
+    "preview": "What it would do:",
+    "none": "None.",
+    "download": "Save {{name}}"
+  },
+  "refusals": {
+    "unknown_operation": "Unknown operation.",
+    "forbidden": "Administrators only.",
+    "scope_read": "Read only: ADMIN_WEB_SCOPE=read.",
+    "local_mode_token": "Local mode: the administration token is needed.",
+    "locked": "Locked by ADMIN_LOCK.",
+    "critical": "Critical: never from the web.",
+    "invalid_params": "Invalid parameters.",
+    "confirmation_invalid": "Confirmation expired.",
+    "dry_run_unsupported": "No preview.",
+    "not_found": "Not found.",
+    "conflict": "Conflict.",
+    "timeout": "Took too long.",
+    "failed": "Failed.",
+    "demo_read_only": "Public demo: read only."
+  },
+  "store": {
+    "title": "Community store",
+    "intro": "Hosts take quizzes other authors publish.",
+    "official": "The official store",
+    "others": "Other stores",
+    "othersMax_one": "(up to {{count}})",
+    "othersMax_other": "(up to {{count}})",
+    "otherLabel": "Address of another store",
+    "add": "Add",
+    "remove": "Remove {{url}}",
+    "noteOn": "The server reads these stores, and downloads a quiz only when a host takes it. Its address is visible to them; no user data is sent. Hosts see it at their next page load.",
+    "noteOff": "Off: no store is asked for anything.",
+    "scopeHelp": "To change it here, set ADMIN_WEB_SCOPE=write in the server’s .env, then restart.",
+    "confirmTitle": "Change the community store?",
+    "confirmOn_one": "The server will read this store from now on.",
+    "confirmOn_other": "The server will read these {{count}} stores from now on.",
+    "confirmOff": "The server will stop reading any store. The copies hosts already took stay theirs."
+  },
+  "quizzes": {
+    "search": "Search a quiz",
+    "owner": "Owner",
+    "everyone": "Everyone",
+    "status": "Status",
+    "anyStatus": "Any",
+    "statuses": {
+      "draft": "Draft",
+      "ready": "Ready",
+      "archived": "Archived"
+    },
+    "orphans": "Nobody can reach them",
+    "none": "No quiz matches.",
+    "count_one": "{{count}} quiz",
+    "count_other": "{{count}} quizzes",
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions",
+    "live": "Being played (PIN {{pin}})",
+    "unreachable": "Owner can no longer reach it",
+    "columns": {
+      "quiz": "Quiz",
+      "owner": "Owner",
+      "updated": "Updated",
+      "actions": "Actions"
+    },
+    "actions": {
+      "quizzes_import": "Import a quiz for an account",
+      "samples_load": "Add the sample quizzes",
+      "sessions_purge": "Purge old sessions",
+      "open": "Open",
+      "export": "Export",
+      "transfer": "Hand over",
+      "archive": "Archive",
+      "restore": "Restore",
+      "delete": "Delete"
+    },
+    "transfer": {
+      "title": "Hand “{{title}}” over",
+      "help": "To another account: the media only this quiz uses and its history follow it; {{owner}} keeps the rest.",
+      "search": "Name, subject or e-mail"
+    },
+    "actionsFor": "Actions for {{title}}"
+  },
+  "audit": {
+    "filter": "Operation",
+    "empty": "Nothing in the audit yet.",
+    "newer": "Newer",
+    "older": "Older",
+    "columns": {
+      "at": "When",
+      "who": "Who",
+      "operation": "Operation",
+      "params": "Parameters",
+      "outcome": "Outcome"
+    },
+    "via": {
+      "cli": "Command line",
+      "api": "Web"
+    },
+    "outcomes": {
+      "done": "Done",
+      "nothing-to-do": "Nothing to do",
+      "partial": "Partly",
+      "refused": "Refused",
+      "failed": "Failed"
+    },
+    "anyOperation": "Every operation",
+    "previous": "What it replaced"
+  },
+  "edit": {
+    "save": "Save",
+    "back": "Back to .env",
+    "accepts": "Accepts {{accepts}}.",
+    "remove": "Remove",
+    "add": "Add",
+    "linkName": "Name",
+    "linkUrl": "Address",
+    "kinds": {
+      "image": "Images",
+      "video": "Videos",
+      "audio": "Audio"
+    },
+    "noLinks": "No library: the editor shows none (a server without Internet).",
+    "saved": {
+      "live": "Saved: it applies now.",
+      "next-room": "Saved: it applies to the lobbies opened from now on.",
+      "restart": "Saved: it applies at the next restart."
+    }
+  },
+  "overrides": {
+    "count_one": "{{count}} setting changed here.",
+    "count_other": "{{count}} settings changed here.",
+    "export": "Export as .env",
+    "exportHelp": "To pin them in .env (then take them back here), or to move them to another server:",
+    "resetAll": "Take everything back"
+  },
+  "setup": {
+    "title": "Setting up QuizDock",
+    "invite": "QuizDock is not fully set up yet.",
+    "inviteLink": "Set it up",
+    "closed": "QuizDock is set up: the wizard is closed (`qd setup.reopen` opens it again, from a shell).",
+    "home": "Home",
+    "signIn": "With an identity provider, the setup needs a signed-in account — the administrator role from the provider, to finish.",
+    "signInLink": "Sign in",
+    "steps": "Steps",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish the setup",
+    "finished": "QuizDock is set up.",
+    "finishedHelp": "The wizard is closed for good. Everything set here can be changed later from the administration, as ADMIN_WEB_SCOPE allows.",
+    "token": {
+      "title": "Setup token",
+      "help": "Whoever gets here first must not own the place: give the setup token written in the server's logs at start (or given by `qd setup.token` in the container), or ADMIN_TOKEN if it is set (on Render: the service's Environment). The setup token works only once and expires 24 hours after it was created.",
+      "label": "Token",
+      "open": "Start"
+    },
+    "public": {
+      "address": "QuizDock is reached from the internet, at {{origin}}: there is no local network to set. Test this address from a phone on mobile data, then make it the invitation address.",
+      "access": "Reached from the internet in local mode: whoever has its address can take the host seat and present quizzes. Lock it with a passphrase when you take it. Keep nothing private on it; accounts need an identity provider (AUTH_MODE=oidc).",
+      "tokenSet": "ADMIN_TOKEN is set: the web administration stays closed to whoever does not have it.",
+      "tokenUnset": "Without ADMIN_TOKEN, the web administration changes nothing once the setup is finished."
+    },
+    "step": {
+      "usage": {
+        "title": "Usage",
+        "help": "Three questions about how QuizDock will be used: each answer sets several settings at once. Everything can be adjusted at the next steps, or later from the administration."
+      },
+      "health": {
+        "title": "Health",
+        "help": "The database, Redis, the migrations, the folders, the critical variables. What fails here is fixed in .env, then QuizDock restarted."
+      },
+      "identity": {
+        "title": "Identity",
+        "help": "The name, the language, the logo, where the feedback links lead."
+      },
+      "address": {
+        "title": "Address",
+        "help": "The addresses offered to participants (QR code, join link), and a test from a phone."
+      },
+      "access": {
+        "title": "Access",
+        "help": "Who may enter. The authentication mode is set in .env, before the start."
+      },
+      "limits": {
+        "title": "Limits & pace",
+        "help": "The defaults suit most uses: change a value only if yours differs."
+      },
+      "content": {
+        "title": "Content",
+        "help": "The sample quizzes, ready to present, for a host's quizzes."
+      },
+      "summary": {
+        "title": "Summary",
+        "help": "What is set, and where it comes from. Finishing closes the wizard for good."
+      }
+    },
+    "phone": {
+      "title": "Test from a phone",
+      "help": "The server cannot tell whether a phone reaches it: only a phone can. Scan the code of an address with a phone — on the guests' Wi-Fi or on mobile data, as a participant would be. A tested address is offered first.",
+      "start": "Test this address",
+      "again": "Test again",
+      "scan": "Scan with a phone: the page tells this one it got through.",
+      "reached": "Reached from a phone ({{agent}}).",
+      "why": {
+        "title": "Not reached? The usual causes",
+        "network": "Not the same network: a local address (192.168…, 10…) only answers phones on that network — the guests' Wi-Fi is often another one; on mobile data it never answers.",
+        "isolation": "Isolated guests: many guest or public Wi-Fi networks keep devices from seeing each other. Use the public address, or a network without it.",
+        "firewall": "A firewall: the machine may refuse incoming connections on the application's port.",
+        "public": "A public address needs a name pointing to the machine and its port open from the internet (or a reverse proxy) — and https for phones to install the app.",
+        "docker": "Docker Desktop, a bridge network: the container cannot see the machine's own addresses — set them in HOST_LAN_IPS."
+      },
+      "expired": "This test expired: start it again.",
+      "adoptHelp": "Once a phone reached an address, make it the invitation address: every lobby starts from it (APP_PUBLIC_URL). A host can still pick another one for a game.",
+      "adoptReadOnly": "The administration cannot change settings here: the invitation address stays as the operator set it (APP_PUBLIC_URL). A host picks the address of each game in the lobby.",
+      "other": "Another address",
+      "add": "Add",
+      "current": "The invitation address",
+      "use": "Use for invitations"
+    },
+    "access": {
+      "firstAdmin": "Local mode: the name that will administer QuizDock (they sign in with it). Changes from the web also need ADMIN_TOKEN.",
+      "oidcAdmin": "With an identity provider, the administrator role comes from it (or from `qd user:set-role`)."
+    },
+    "content": {
+      "samples": "An account (its subject — local:<name> in local mode — or its e-mail): the sample quizzes go to that account."
+    },
+    "summary": {
+      "set": "Set apart from the defaults",
+      "env": "What was set here, as a .env excerpt — to pin it there:"
+    },
+    "blocked": "A blocking problem above: fix it (in .env, then restart), check again, and the wizard goes on."
+  },
+  "usage": {
+    "preview": "What these answers set:",
+    "nothing": "Nothing to change.",
+    "apply": "Apply",
+    "applied": "Applied: the next steps show it.",
+    "skipped": {
+      "locked": "left alone: locked by ADMIN_LOCK",
+      "not-applicable": "left alone: only with an identity provider (AUTH_MODE=oidc)"
+    },
+    "internet": {
+      "question": "Does this server reach the Internet?",
+      "answers": {
+        "connected": {
+          "title": "Yes",
+          "help": "The editor offers free media libraries online."
+        },
+        "offline": {
+          "title": "No",
+          "help": "A local network only: no links to online libraries. Test the address from a phone at the next steps."
+        }
+      }
+    },
+    "audience": {
+      "question": "Who plays?",
+      "answers": {
+        "colleagues": {
+          "title": "Colleagues, friends",
+          "help": "The standard settings."
+        },
+        "class": {
+          "title": "A class, a training",
+          "help": "Participants sign in with their account."
+        },
+        "public": {
+          "title": "The public, a large event",
+          "help": "Open to all — with an identity provider — and more time for audio and videos to load on a busy Wi-Fi."
+        },
+        "other": {
+          "title": "A bit of everything, other",
+          "help": "Nothing is changed: set what you need at the next steps."
+        }
+      }
+    },
+    "accessibility": {
+      "question": "Do some participants need it easier?",
+      "answers": {
+        "standard": {
+          "title": "No",
+          "help": "The standard settings."
+        },
+        "adapted": {
+          "title": "Yes",
+          "help": "No transitions, more time to read."
+        }
+      }
+    }
+  },
+  "stats": {
+    "live": {
+      "title": "Live",
+      "updated": "Updated at {{time}}",
+      "stale": "Could not be read again — figures from {{ago}}",
+      "games": "Games under way",
+      "players": "Participants connected",
+      "none": "No game is being played right now.",
+      "lobby_one": "{{count}} in the lobby",
+      "lobby_other": "{{count}} in the lobby",
+      "playing_one": "{{count}} being played",
+      "playing_other": "{{count}} being played"
+    },
+    "columns": {
+      "quiz": "Quiz",
+      "host": "Host",
+      "progress": "Where it is",
+      "players": "Participants",
+      "since": "Opened",
+      "month": "Month"
+    },
+    "pin": "PIN {{pin}}",
+    "phase": {
+      "lobby": "Lobby",
+      "question": "Question {{index}} of {{total}}"
+    },
+    "instance": {
+      "title": "Overview",
+      "accounts": "Accounts",
+      "quizzes": "Quizzes ready to play",
+      "media": "Media",
+      "mediaDetail_one": "{{count}} file",
+      "mediaDetail_other": "{{count}} files",
+      "history": "Games played",
+      "lastGame": "the last one ended {{ago}}",
+      "noGame": "none yet",
+      "hosts_one": "{{count}} host",
+      "hosts_other": "{{count}} hosts",
+      "admins_one": "{{count}} administrator",
+      "admins_other": "{{count}} administrators",
+      "drafts_one": "{{count}} draft",
+      "drafts_other": "{{count}} drafts",
+      "archived_one": "{{count}} archived",
+      "archived_other": "{{count}} archived"
+    },
+    "history": {
+      "title": "Over the last 12 months",
+      "none": "No game has been played in the last 12 months.",
+      "games": "Games",
+      "players": "Participants",
+      "success": "Success rate",
+      "withAccount": "Participants with an account",
+      "accounts_one": "{{count}} with an account",
+      "accounts_other": "{{count}} with an account",
+      "guests_one": "{{count}} guest",
+      "guests_other": "{{count}} guests",
+      "byMonth": "By month",
+      "top": {
+        "quizzes": "Most played quizzes",
+        "hosts": "Most active hosts"
+      },
+      "oldest": "The history starts on {{date}}: older games are purged."
+    }
+  },
+  "accounts": {
+    "search": "Search an account (name, subject, e-mail)",
+    "role": "Role",
+    "anyRole": "Any role",
+    "roles": {
+      "admin": "Administrator",
+      "host": "Quiz host",
+      "player": "Participant"
+    },
+    "none": "No account matches.",
+    "count_one": "{{count}} account",
+    "count_other": "{{count}} accounts",
+    "columns": {
+      "account": "Account",
+      "roles": "Roles",
+      "quizzes": "Quizzes",
+      "games": "Games hosted",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "grantedHere": "Granted from the administration",
+    "actionsFor": "Actions for {{name}}",
+    "editRoles": "Grant or revoke a role…",
+    "rolesTitle": "Roles granted to {{name}}",
+    "rolesHelp": "What the administration grants, on top of what the identity provider gives: those roles stay whatever is ticked here.",
+    "rolesHint": {
+      "host": "Creates quizzes and hosts games.",
+      "admin": "Reaches the administration."
+    },
+    "save": "Save",
+    "seat": {
+      "title": "Host seat",
+      "held": "Held by {{name}}, since {{since}}",
+      "free": "Free: the next one to claim it hosts.",
+      "release": "Free the seat"
+    }
+  },
+  "health": {
+    "problems_one": "{{count}} problem to look at",
+    "problems_other": "{{count}} problems to look at",
+    "allGood": "Everything is fine",
+    "checked_one": "{{count}} check passed through",
+    "checked_other": "{{count}} checks passed through",
+    "again": "Check again",
+    "migrations": {
+      "title": "Database migrations",
+      "applied_one": "{{count}} applied",
+      "applied_other": "{{count}} applied",
+      "pending_one": "{{count}} pending",
+      "pending_other": "{{count}} pending",
+      "failed_one": "{{count}} failed",
+      "failed_other": "{{count}} failed",
+      "list": "Applied migrations, newest first"
+    },
+    "version": {
+      "title": "Version",
+      "current": "Installed: {{version}}",
+      "available": "{{version}} available since {{date}}",
+      "upToDate": "The latest stable release",
+      "dev": "A development build: not compared",
+      "none": "No stable release published yet",
+      "off": "Update check off (UPDATE_CHECK)",
+      "failed": "GitHub did not answer: the latest version is unknown",
+      "checked": "Last checked {{when}}",
+      "details": "See the update"
+    },
+    "level": {
+      "ok": "OK",
+      "warn": "Warning",
+      "fail": "Problem"
+    }
+  },
+  "doctor": {
+    "group": {
+      "environment": "Environment",
+      "database": "Database",
+      "redis": "Redis",
+      "media": "Media",
+      "oidc": "Identity provider (OIDC)"
+    },
+    "issue": {
+      "unreadable": "{{key}}: cannot be read — the default is used.",
+      "out-of-bounds": "{{key}}: outside what it accepts — used as is for now."
+    },
+    "unset": "{{key}} is not set.",
+    "postgres_ok": "PostgreSQL reachable",
+    "postgres_superuser": "QuizDock connects as a PostgreSQL superuser. On the server, ./quizdock db:roles gives it a role of its own, a backup taken first.",
+    "migrations_applied_one": "{{count}} migration applied",
+    "migrations_applied_other": "{{count}} migrations applied",
+    "migrations_pending_one": "{{count}} migration pending: run the migrate step.",
+    "migrations_pending_other": "{{count}} migrations pending: run the migrate step.",
+    "migrations_failed_one": "{{count}} migration failed: see prisma migrate resolve.",
+    "migrations_failed_other": "{{count}} migrations failed: see prisma migrate resolve.",
+    "postgres_failed": "PostgreSQL unreachable: {{error}}",
+    "redis_ok": "Redis reachable",
+    "redis_failed": "Redis unreachable: {{error}}",
+    "dir_ok": "{{dir}} is writable",
+    "dir_failed": "{{dir}}: {{error}}",
+    "participants_open": "Participants: accounts or open access, chosen at each launch",
+    "participants_accounts": "Participants: accounts required (ALLOW_ANONYMOUS_PARTICIPANTS not set)",
+    "provider_internal": "Provider reached at {{url}} from the server",
+    "discovery_ok": "Discovery OK — token endpoint {{url}}",
+    "discovery_failed": "Discovery {{url}} failed ({{error}}): set OIDC_INTERNAL_URL if the issuer is not reachable from the server.",
+    "jwks_ok_one": "Signing keys reachable ({{count}} key)",
+    "jwks_ok_other": "Signing keys reachable ({{count}} keys)",
+    "jwks_failed": "Signing keys {{url}}: {{error}}",
+    "deprecated": {
+      "roles-in-access-token": "Roles read from the access token: the ID token lacks the roles claim (last {{last}}). Have the provider put them in the ID token; this ends in 1.0.",
+      "bearer-unproven": "A Bearer token accepted on its claims alone (last {{last}}). Have the provider mark its access tokens (RFC 9068) or give QuizDock a confidential client; this ends in 1.0."
+    }
+  },
+  "demoReadOnly": "Public demo: the administration is shown as it is, and nothing can be changed from it. On your own server, it is yours.",
+  "branding": {
+    "intro": "What everyone sees: the name, the language, the logo, where feedback goes. Each line is an environment variable, changed here as the Settings page does.",
+    "APP_NAME": "Name of the application",
+    "APP_NAME_hint": "Shown in the header, the tab titles and the installed app.",
+    "APP_LANG": "Language of the interface",
+    "APP_LANG_hint": "The language of the interface for anyone who has not picked theirs.",
+    "APP_LOGO_URL": "Logo",
+    "APP_LOGO_URL_hint": "A file logo.svg (or .png…) in the branding/ folder, or an https address here.",
+    "APP_FEEDBACK_URL": "Where feedback links lead",
+    "APP_FEEDBACK_URL_hint": "The “Tell us” links on the home page; none hides them.",
+    "logoDefault": "QuizDock’s, until you set your own.",
+    "css": "Your own CSS",
+    "cssHint": "A branding/override.css is loaded last, for what these settings do not cover."
+  },
+  "look": {
+    "intro": "How the application looks: its colours, font, corners and the backgrounds of its showcase pages. Kept in the database, changed here only. A quiz on the live screens keeps the look of its own theme.",
+    "saving": "Saving…",
+    "saved": "Saved: each visitor sees it from the next page they open.",
+    "reset": "Back to QuizDock’s look",
+    "colours": "Colours",
+    "primary": "Main colour",
+    "primaryHint": "Buttons, the selected filters, the focus ring; their text is white. The same colour in light and dark mode.",
+    "accent": "Accent colour",
+    "accentHint": "Links and the mark of the current page. By default the main colour. As text on the dark page it is lightened until it reads comfortably (7:1).",
+    "button": "Button",
+    "link": "A link",
+    "whiteText": "White text",
+    "onLight": "On the light page",
+    "onDark": "On the dark page",
+    "corners": "Corners",
+    "radius": {
+      "square": "Square",
+      "standard": "Standard",
+      "rounded": "Rounded"
+    },
+    "cornerSample": {
+      "card": "Card",
+      "button": "Button",
+      "field": "Field"
+    },
+    "showcase": "Showcase backgrounds",
+    "showcaseHint": "Home, join, sign-in, error and not-found pages only; working pages stay plain.",
+    "mode": {
+      "none": "None",
+      "logo": "Logo watermark",
+      "picture": "Picture"
+    },
+    "logoHint": "The shape of the branding’s logo — QuizDock’s until you set your own — in the text’s colour, faded, centred.",
+    "size": "Size",
+    "opacity": "Opacity",
+    "accessibility": "Accessibility",
+    "accessible": "Accessible",
+    "accessibilityHint": "Measured on the colours, never declared; only an accessible look says so.",
+    "checksMet": "{{met}} of {{total}} checks met",
+    "check": {
+      "button_text_contrast": "The white text on the main buttons reaches 4.5:1",
+      "primary_on_light": "The main colour stands out from the page (3:1)",
+      "primary_on_dark": "The main colour stands out from the dark page too (3:1)",
+      "link_on_light": "Links in the accent read on the page (4.5:1)",
+      "link_on_dark": "Links read on the dark page too (4.5:1)"
+    },
+    "preview": {
+      "label": "Preview",
+      "home": "Home",
+      "join": "Join",
+      "login": "Sign in",
+      "notFound": "Not found",
+      "quizzes": "My quizzes",
+      "light": "Light",
+      "dark": "Dark",
+      "plain": "A working page stays plain: no showcase background."
+    },
+    "colorMode": "Light or dark",
+    "colorModes": {
+      "auto": "Each device chooses",
+      "light": "Always light",
+      "dark": "Always dark"
+    },
+    "colorModeHint": "Each device follows its system, or what its person picks in the account menu; forced, the menu no longer offers it. The live screens are not concerned: the quiz theme dresses them."
+  },
+  "restore": {
+    "title": "Restore points",
+    "kept_one": "{{count}} kept · QUIZDOCK_RESTORE_POINTS",
+    "kept_other": "{{count}} kept · QUIZDOCK_RESTORE_POINTS",
+    "intro": "Each upgrade that changes the release keeps the database, media and store as they were. Files unchanged from one point to the next are stored once.",
+    "standalone": "Going back to an earlier release: the one-container image keeps no restore points; `./quizdock restore` brings back a backup.",
+    "off": "Going back to an earlier release: no restore points are kept. Set QUIZDOCK_RESTORE_POINTS=2 in .env for the next upgrades to keep some.",
+    "noneYet": "No restore point yet: the next upgrade that changes the release keeps one.",
+    "goBack": "Go back",
+    "reach_one": "A restore point takes QuizDock back to {{releases}}.",
+    "reach_other": "Restore points take QuizDock back to {{releases}}.",
+    "release": "Release",
+    "option": "{{release}} — before the upgrade of {{date}}",
+    "how": "How to go back",
+    "backTo": "Go back to {{release}}",
+    "loses": "The restore point was taken on {{date}}. What was entered since is",
+    "lost": "lost:",
+    "since": {
+      "quizzes_one": "{{count}} quiz changed, {{created}} of them created",
+      "quizzes_other": "{{count}} quizzes changed, {{created}} of them created",
+      "sessions_one": "{{count}} session played",
+      "sessions_other": "{{count}} sessions played",
+      "accounts_one": "{{count}} account created",
+      "accounts_other": "{{count}} accounts created",
+      "media_one": "{{count}} media uploaded",
+      "media_other": "{{count}} media uploaded"
+    },
+    "approximate": "Approximate counts: deletions and some changes are not counted.",
+    "onServer": "Going back is done on the server, in the folder QuizDock was installed in:",
+    "what": "It takes a backup first, stops QuizDock, puts back the database, media and store of the point, then starts {{release}} again. The administration starts nothing.",
+    "copy": "Copy",
+    "col": {
+      "release": "Goes back to",
+      "taken": "Taken",
+      "size": "Size",
+      "own": "Its own",
+      "actions": "Actions"
+    },
+    "download": "Download",
+    "delete": "Delete",
+    "deleteTitle": "Delete the restore point of {{date}}?",
+    "deleteOnly": "It is the only way back to {{release}}: once deleted, going back to it is no longer possible. It frees {{own}} (the rest is shared with another point). Download it first to keep a copy.",
+    "deleteOne": "It frees {{own}} of {{bytes}} (the rest is shared with another point). Another point still goes back to {{release}}.",
+    "diskLabel": "Restore points: {{used}}; free: {{free}} of {{total}}",
+    "legendPoints": "Restore points, {{size}}",
+    "legendRest": "Rest of the disk",
+    "legendFree": "{{free}} free of {{total}}",
+    "upload": "Upload a restore point",
+    "uploadHint": "Only one downloaded from here, if the disk has room.",
+    "downloadTitle": "Download the restore point of {{date}}",
+    "sensitive": "This archive holds",
+    "sensitiveWhat": "the whole database: accounts, quizzes, results.",
+    "sensitiveKeep": "Keep it where only administrators reach it.",
+    "downloadWhat": "One archive, built as it downloads (about {{size}}). The .env file is left out; the archive is signed by this server, which alone takes it back.",
+    "uploadTitle": "Upload a restore point",
+    "uploadWhat": "An archive downloaded from this administration becomes a restore point again.",
+    "uploadOther": "Refused if it comes from another server, or if it was changed since.",
+    "uploadRoom": "Refused if the disk lacks the room ({{free}} free now).",
+    "uploadRoomUnknown": "Refused if the disk lacks the room.",
+    "uploadLarge": "Too large for the browser: extract it into backups/restore-points/ on the server.",
+    "choose": "Choose the archive",
+    "uploading": "Uploading…"
+  }
+}
