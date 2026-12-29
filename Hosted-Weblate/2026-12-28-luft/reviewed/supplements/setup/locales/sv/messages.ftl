@@ -40,7 +40,7 @@ setup-region-field-time-zone = tidszonen
 
 setup-early-title = Luft är inte färdigt ännu
 setup-early-body = Luft fungerar för vardagsbruk, men saker kommer fortfarande att ändras, sluta fungera eller saknas.
-setup-early-reports = Berätta för oss om något ser ut eller känns fel. Inget är för litet, inte ens en ikon som ligger en bildpunkt fel.
+setup-early-reports = Berätta för oss om något ser ut eller känns fel. Inget är för litet, inte ens en ikon som ligger en pixel fel.
 setup-early-nightly = Det här är ett nattbygge som knappt har använts innan det når dig.
 setup-early-nightly-stable = Det här är ett nattbygge som knappt har använts innan det når dig. Byt senare till den stabila versionen i Inställningar om du vill ha färre överraskningar.
 setup-early-report = Rapportera ett problem på github.com/Lantharos/Luft/issues
@@ -171,7 +171,7 @@ setup-box-title = Packa upp det du tog med från Windows?
 setup-box-description = Ange koden som Meet Luft visade i Windows för att packa upp innehållet i ditt nya konto.
 setup-box-code = Kod från Meet Luft
 setup-box-open = Packa upp
-setup-box-skip = Lämna det kvar
+setup-box-skip = Lämna dem kvar
 
 ## Windows options
 
@@ -230,8 +230,8 @@ setup-replace-erases-system = Systempartitionen för { $system } raderas. Dina f
 setup-replace-clears-boot = Dess /boot-partition töms för att rymma Lufts startfiler.
 setup-replace-leaves-packages =
     { $count ->
-        [one] { $count } paket som du installerat från Fedora följer inte med.
-       *[other] { $count } paket som du installerat från Fedora följer inte med.
+        [one] { $count } paket som du installerade från Fedora följer inte med.
+       *[other] { $count } paket som du installerade från Fedora följer inte med.
     }
 setup-replace-apps = Appar som är installerade där följer inte med. Hämta dem igen från Schelf.
 
@@ -241,7 +241,7 @@ setup-replace-blocked-layout = Diskens partitionsindelning kan ännu inte ersät
 setup-replace-blocked-startup = EFI-systempartitionen är för liten för Luft, och det finns ingen /boot-partition att använda i stället.
 setup-replace-blocked-no-account = Det finns inget konto att ta med.
 setup-replace-blocked-full = Dess disk har för lite ledigt utrymme för Luft. Frigör ungefär { $size } på den och starta sedan Luft igen.
-setup-replace-blocked-too-small = Systempartitionen är för liten. Luft behöver minst { $size }.
+setup-replace-blocked-too-small = Dess systempartition är för liten. Luft behöver minst { $size }.
 setup-replace-blocked-running = Luft startar från systemet just nu. Starta Luft från ett USB-minne för att ersätta det.
 setup-replace-blocked-read-only = Disken är skrivskyddad.
 
@@ -275,7 +275,7 @@ setup-account-password = Lösenord
 setup-account-repeat = Skriv det igen
 setup-account-user-name-invalid = Använd gemener, siffror, - och _
 setup-account-computer-name = Datornamn
-setup-account-computer-name-invalid = Använd små bokstäver, siffror och bindestreck, utan bindestreck i början eller slutet
+setup-account-computer-name-invalid = Använd små bokstäver, siffror och bindestreck, utan bindestreck i början eller slutet.
 setup-account-full-name-invalid = Utelämna kommatecken och kolon
 setup-account-mismatch = Lösenorden stämmer inte överens
 
@@ -314,7 +314,7 @@ setup-stage-finished = Klart
 setup-network-type-title = Vad är det här för slags nätverk?
 setup-network-type-description = Du är ansluten till { $network }.
 setup-network-type-home = Hemma
-    .detail = Hemma eller på jobbet. Strömning till andra enheter, spel och fildelning fungerar direkt
+    .detail = Hemma eller på jobbet. Strömning till andra enheter, spel och fildelning fungerar
 setup-network-type-public = Offentligt
     .detail = På ett kafé, hotell eller en flygplats. Ingenting på nätverket kan nå datorn
 

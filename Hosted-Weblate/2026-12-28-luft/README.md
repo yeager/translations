@@ -440,3 +440,7 @@ De 42 tidigare saknade strängarna och tre äldre granskningsmarkeringar i app-t
 ### Systeminställningar
 
 Alla 452 strängar rapporteras som översatta i Babblebird. De 109 tidigare saknade strängarna och en äldre fingeravtrycksbeskrivning har behandlats. Sex äldre enhetstexter har också granskats. Se qa/settings-system-live-verified.tsv och qa/devices-reviewed-live.tsv. Beskrivningsfält och pluralformer kontrollerades separat.
+
+### Installation och förberedelser
+
+Alla 342 strängar i install-luft-and-setup rapporteras som översatta. De 123 tidigare saknade strängarna kontrollerades mot källan. Fem behövde skickas in igen efter lagringskontrollen. Se qa/install-luft-live-verified.tsv. Separata detaljfält och paketpluraler granskades.
