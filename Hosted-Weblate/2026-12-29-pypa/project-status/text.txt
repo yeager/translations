@@ -1,0 +1,35 @@
+Varför är ABI-taggen (den andra taggen) ibland ”none” i referensimplementationen?
+Eftersom Python 2 saknar ett enkelt sätt att hämta SOABI, ett begrepp från nyare versioner av Python 3, gissar referensimplementationen ”none” när detta skrivs. Helst skulle den identifiera ”py27(d|m|u)” på samma sätt som för nyare Python-versioner. Tills dess räcker ”none” för att säga ”vet inte”.
+Februari 2013: Den ursprungliga versionen av specifikationen godkändes genom :pep:`425`.
+Januari 2016: Taggen ``manylinux1`` godkändes genom :pep:`513`.
+April 2018: Taggen ``manylinux2010`` godkändes genom :pep:`571`.
+Juli 2019: Taggen ``manylinux2014`` godkändes genom :pep:`599`.
+November 2019: Den generella taggen ``manylinux_x_y`` godkändes genom :pep:`600`.
+April 2021: Taggen ``musllinux_x_y`` godkändes genom :pep:`656`.
+December 2023: Taggarna för iOS godkändes genom :pep:`730`.
+Mars 2024: Taggarna för Android godkändes genom :pep:`738`.
+Markörer för projektstatus
+Specifikationen definierades ursprungligen i :pep:`792`.
+:pep:`792` innehåller ändringar av index-API:erna för HTML och JSON. Ändringarna dokumenteras i :ref:`simple-repository-api` under :ref:`HTML – projektdetaljer <simple-repository-html-project-detail>` och :ref:`JSON – projektdetaljer <simple-repository-json-project-detail>`.
+Ett projekt har alltid exakt en status. Om ingen status anges uttryckligen anses projektet vara i tillståndet ``active``.
+Indexservrar FÅR implementera valfri delmängd av de angivna statusmarkörerna efter sina behov.
+Standarden föreskriver inte *vilka* behöriga aktörer, till exempel projektunderhållare eller indexadministratörer, som får ange eller ta bort vilka statusar.
+``active``
+Beskrivning: Projektet är aktivt. Detta är projektets standardstatus.
+Innebörd för indexservern:
+Indexservern som är värd för projektet MÅSTE tillåta uppladdning av nya distributioner till projektet.
+Indexservern MÅSTE erbjuda projektets befintliga distributioner för nedladdning.
+Innebörd för installationsprogram: ingen.
+``archived``
+Beskrivning: Projektet förväntas inte få några framtida uppdateringar.
+Indexservern som är värd för projektet FÅR INTE tillåta uppladdning av nya distributioner till projektet.
+Innebörd för installationsprogram:
+Installationsprogram FÅR varna för att ett projekt arkiverats.
+``quarantined``
+Beskrivning: Projektet anses i allmänhet vara osäkert att använda, till exempel på grund av skadlig kod.
+Indexservern FÅR INTE erbjuda några av projektets distributioner för nedladdning.
+Installationsprogram FÅR varna för att ett projekt satts i karantän. Det saknar dock i praktiken betydelse eftersom indexservern inte erbjuder några distributioner för installation.
+``deprecated``
+Beskrivning: Projektet anses föråldrat och kan ha ersatts av ett annat projekt.
+Den här statusen har samma innebörd som ``active``.
+Installationsprogram FÅR varna för att ett projekt är föråldrat.
