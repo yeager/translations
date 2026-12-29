@@ -1,0 +1,35 @@
+Fälten på översta nivån är följande:
+``dependencies``: En lista med strängar som anger skriptets beroenden vid körning. Varje post MÅSTE vara en giltig :ref:`beroendeangivelse <dependency-specifiers>`.
+``requires-python``: En sträng som anger vilka Python-versioner skriptet är kompatibelt med. Värdet på det här fältet MÅSTE vara en giltig :ref:`versionsangivelse <version-specifiers>`.
+Skriptkörare MÅSTE rapportera ett fel om de angivna ``dependencies`` inte kan tillhandahållas. De BÖR rapportera ett fel om ingen Python-version som uppfyller angivet ``requires-python`` kan tillhandahållas.
+Följande är ett exempel på ett skript med inbäddade metadata:
+Följande är ett exempel på hur metadata kan läsas i Python 3.11 eller senare.
+Verktyg som pakethanterare och automatiska beroendeuppdateringar i CI redigerar ofta beroenden. Följande är ett enkelt exempel på hur innehållet kan ändras med biblioteket `tomlkit`__.
+Observera att exemplet använde ett bibliotek som bevarar TOML-formateringen. Det är ingen förutsättning för redigering, men en önskvärd funktion.
+Följande är ett exempel på hur en ström av godtyckliga metadatablock kan läsas.
+Rekommendationer
+Verktyg som kan hantera olika Python-versioner bör försöka använda den högsta tillgängliga Python-version som är kompatibel med skriptets ``requires-python``-metadata, om sådana anges.
+Oktober 2023: Specifikationen godkändes villkorligt genom :pep:`723`.
+Januari 2024: Genom ändringar av :pep:`723` döptes metadatablocktypen ``pyproject`` om till ``script`` och tabellen ``[run]`` togs bort. Nycklarna ``dependencies`` och ``requires-python`` hamnade därmed på översta nivån. Specifikationen är inte längre preliminär.
+:pep:`639` definierade ett nytt :ref:`värde för licens i pyproject.toml <pyproject-toml-license>` och lade till ett motsvarande :ref:`License-Expression-fält i kärnmetadata <core-metadata-license-expression>`. Den här specifikationen anger vilka licensuttryck som är godtagbara.
+Licensen kan definieras som en textsträng som är ett giltigt :term:`licensuttryck <License Expression>` enligt SPDX, såsom beskrivs i `SPDX-specifikationen <spdxpression_>`__, antingen version 2.2 eller en senare kompatibel version.
+Ett licensuttryck kan använda följande licensidentifierare:
+Alla korta licensidentifierare som publicerats i SPDX:s `licenslista <spdxlist_>`__, version 3.17 eller en senare kompatibel version.
+Anpassade strängar av formen ``LicenseRef-[idstring]``, där ``[idstring]`` är en unik sträng med bokstäver, siffror, ``.`` och/eller ``-``, för att identifiera licenser som inte finns i SPDX:s licenslista. De anpassade identifierarna måste följa SPDX-specifikationen, `avsnitt 10.1 <spdxcustom_>`__ i den angivna specifikationsversionen.
+Exempel på giltiga licensuttryck:
+Exempel på ogiltiga licensuttryck:
+Namn och normalisering
+Den här specifikationen definierar det format som namn på paket och extra funktioner måste följa. Den beskriver också hur de normaliseras, vilket bör göras före uppslagningar och jämförelser.
+Namnformat
+Ett giltigt namn består enbart av ASCII-bokstäver och siffror, punkt, understreck och bindestreck. Det måste börja och sluta med en bokstav eller siffra. Giltiga projektnamn begränsas därför till dem som matchar följande reguljära uttryck, kört med :py:data:`re.IGNORECASE`::
+Namnnormalisering
+Namnet bör skrivas med gemener och alla följder av tecknen ``.``, ``-`` eller ``_`` ersättas med ett enda ``-``. Detta kan implementeras i Python med modulen re:
+Det innebär att följande namn alla är likvärdiga:
+``friendly-bard`` (normaliserad form)
+``Friendly-Bard``
+``FRIENDLY-BARD``
+``friendly.bard``
+``friendly_bard``
+``friendly--bard``
+``FrIeNdLy-._.-bArD`` (ett *fruktansvärt* sätt att skriva ett namn, men det är giltigt)
+September 2015: Specifikationen för namnnormalisering godkändes genom :pep:`503 <503#normalized-names>`.
