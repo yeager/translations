@@ -418,3 +418,5 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 Fyra Phosphor-poster har sparats och verifierats i Babblebird. Se `qa/phosphor-live-verified.tsv`.
 
 Phosphor: 14 poster verifierade i Babblebirds läsvy, inklusive beskrivningsattribut. Se qa/phosphor-live-verified.tsv.
+
+Phosphor: samtliga 175 poster har nu översättningsstatus translated i Babblebirds läsvy. Se qa/phosphor-live-verified.tsv. Detta bekräftar sparande i Babblebird.
