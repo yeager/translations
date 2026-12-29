@@ -1,0 +1,35 @@
+Om ``Description-Content-Type`` inte anges bör program försöka återge beskrivningen som ``text/x-rst; charset=UTF-8`` och falla tillbaka på ``text/plain`` om den inte är giltig rst.
+Om ``Description-Content-Type`` har ett okänt värde antas innehållstypen vara ``text/plain`` (även om PyPI troligen avvisar allt med ett okänt värde).
+Om ``Description-Content-Type`` är ``text/markdown`` och ``variant`` saknas eller har ett okänt värde antas ``variant`` vara ``GFM``.
+I det sista exemplet ovan får alltså ``charset`` standardvärdet ``UTF-8`` och ``variant`` standardvärdet ``GFM``. Det motsvarar därför det föregående exemplet.
+Keywords
+En kommaseparerad lista med ytterligare nyckelord som underlättar sökning efter distributionen i en större katalog.
+Specifikationen angav tidigare att nyckelorden skulle skiljas åt med blanksteg, men distutils och setuptools använde kommatecken. Dessa verktyg har använts mycket under många år, så det var enklare att uppdatera specifikationen så att den motsvarar den faktiska standarden.
+Author
+En sträng som åtminstone innehåller författarens namn. Ytterligare kontaktuppgifter får anges.
+Author-email
+En sträng som innehåller författarens e-postadress. Den kan innehålla ett namn och en e-postadress i de tillåtna formerna för ett RFC 822-huvud av typen ``From:``.
+Enligt RFC 822 får det här fältet innehålla flera kommaseparerade e-postadresser::
+En sträng som åtminstone innehåller underhållarens namn. Ytterligare kontaktuppgifter får anges.
+Observera: Fältet är avsett för fall där projektet underhålls av någon annan än den ursprungliga författaren. Det bör utelämnas om det är identiskt med ``Author``.
+Maintainer-email
+En sträng som innehåller underhållarens e-postadress. Den kan innehålla ett namn och en e-postadress i de tillåtna formerna för ett RFC 822-huvud av typen ``From:``.
+Observera: Fältet är avsett för fall där projektet underhålls av någon annan än den ursprungliga författaren. Det bör utelämnas om det är identiskt med ``Author-email``.
+till förmån för ``License-Expression``.
+Från och med Metadata 2.4 utesluter ``License`` och ``License-Expression`` varandra. Om båda anges bortser verktyg som tolkar metadata från ``License`` och PyPI avvisar uppladdningar. Se `PEP 639 <https://peps.python.org/pep-0639/#deprecate-license-field>`__.
+Text som anger vilken licens distributionen omfattas av när licensen inte är ett av alternativen bland Trove-klassificeringarna under ”License”. Se :ref:`”Classifier” <metadata-classifier>` nedan. Fältet kan också användas för att ange en viss version av en licens som namnges via fältet ``Classifier`` eller för att ange en variant av eller ett undantag från en sådan licens.
+License-Expression
+En textsträng som är ett giltigt :term:`licensuttryck <License Expression>` enligt SPDX, såsom anges i :doc:`/specifications/license-expression`.
+Observera att uttrycket i det här fältet bara gäller det :term:`distributionsarkiv <Distribution Archive>` som innehåller metadata med fältet, till exempel en :term:`källkodsdistribution <Source Distribution (or "sdist")>` eller en :term:`Wheel`. Det gäller inte hela projektet eller andra filer som hör till projektet, inklusive andra distributionsarkiv.
+License-File (kan användas flera gånger)
+Varje post är en sträng som anger sökvägen till en licensrelaterad fil. Sökvägen finns i projektets källkodsträd och är relativ till projektets rotkatalog. Mer information finns i :pep:`639`.
+Classifier (kan användas flera gånger)
+Varje post är en sträng som anger ett enda klassificeringsvärde för distributionen. Klassificerare beskrivs i :pep:`301`, och Python Package Index publicerar en dynamisk lista över `för närvarande definierade klassificerare <https://pypi.org/classifiers/>`__.
+Från och med Metadata 2.4 är det föråldrat att använda klassificerare av typen ``License ::``. Använd ``License-Expression`` i stället. Se `PEP 639 <https://peps.python.org/pep-0639/#deprecate-license-classifiers>`_.
+Det här fältet kan följas av en miljömarkör efter ett semikolon.
+Requires-Dist (kan användas flera gånger)
+Formatspecifikationen för fältet lättades för att acceptera syntaxen som används av vanliga publiceringsverktyg.
+Varje post innehåller en sträng med namnet på ett annat distutils-projekt som distributionen kräver.
+En kravsträng innehåller mellan en och fyra delar i följande format:
+Ett projektnamn i samma format som fältet ``Name:``. Det är den enda obligatoriska delen.
+En kommaseparerad lista med namn på ”extras”. De definieras av projektet som krävs och syftar på särskilda funktioner som kan behöva ytterligare beroenden. Namnen MÅSTE följa begränsningarna som anges i fältet ``Provides-Extra:``.
