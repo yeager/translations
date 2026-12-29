@@ -188,8 +188,8 @@ extension-access-calls = Veta när du deltar i ett samtal
     .needs = veta när du deltar i ett samtal
 extension-access-locked-sounds = Fortsätta spela ljud när skärmen är låst
     .needs = fortsätta spela ljud när skärmen är låst
-extension-access-input-sounds = Spela ett ljud när du skriver och klickar, utan att se vilka tangenter du använder
-    .needs = spela ett ljud när du skriver och klickar, utan att se vilka tangenter du använder
+extension-access-input-sounds = Spela ett ljud när du skriver och klickar, utan att appen ser vilka tangenter du använder
+    .needs = spela ett ljud när du skriver och klickar, utan att appen ser vilka tangenter du använder
 extension-access-do-not-disturb = Pausa notiser en stund
     .needs = pausa notiser en stund
 extension-access-screen-effects = Rita över och ändra utseendet på dina fönster och hela skärmen
@@ -218,7 +218,7 @@ full-access-files = Läsa, ändra och radera alla dina filer
 full-access-devices = Använda alla enheter, till exempel USB-enheter, kameror och spelkontroller
 full-access-clipboard = Läsa det du kopierar, även i bakgrunden
 full-access-keyring = Läsa lösenord och nycklar som sparats i din nyckelring, även andra appars
-full-access-programs = Starta valfritt program som du, utanför en sandlåda
+full-access-programs = Starta valfritt program med dina behörigheter utanför en sandlåda
 
 ## Who checked who made an app, under its name
 

@@ -174,7 +174,7 @@ cli-tool-verified = { $name } publiceras av { $publisher }, en verifierad utgiva
 cli-tool-unverified = { $name } publiceras av { $publisher }, en utgivare som schelf.store inte har verifierat. Verktyget körs med alla dina behörigheter, så installera det bara om du litar på utgivaren.
 
 cli-store-extension-inside-luft = schelf.store har godkänt att { $name } körs i { -luft }. Tillägget kan:
-cli-store-extension-sandboxed = { $name } körs i en sandlåda. Det kan:
+cli-store-extension-sandboxed = { $name } körs i en sandlåda. Appen kan:
 cli-store-no-sandbox = Den här datorn saknar sandlåda för appar från schelf.store, så { $name } körs med alla dina behörigheter.
 cli-store-can-use = { $name } kan använda:
 cli-store-unsandboxed = { $name } körs utanför en sandlåda med alla dina behörigheter.
@@ -346,7 +346,7 @@ cli-trust-ability-files = läsa, ändra och radera alla dina filer
 cli-trust-ability-devices = använda alla enheter, till exempel USB-enheter, kameror och spelkontroller
 cli-trust-ability-clipboard = läsa det du kopierar, även i bakgrunden
 cli-trust-ability-keyring = läsa lösenorden och nycklarna i din nyckelring, även andra appars
-cli-trust-ability-programs = starta valfritt program som du, utanför en sandlåda
+cli-trust-ability-programs = starta valfritt program med dina behörigheter utanför en sandlåda
 cli-trust-warning = Ge bara fullständig åtkomst till appar du litar på. Ändringen gäller nästa gång appen öppnas.
 cli-trust-give-instead = Låt appen använda bara en disk eller mapp med kommandot { $command }
 cli-trust-confirm = Ge { $name } fullständig åtkomst?

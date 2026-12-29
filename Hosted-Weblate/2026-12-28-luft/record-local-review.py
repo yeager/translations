@@ -8,7 +8,7 @@ import csv, json, sys
 root = Path(__file__).resolve().parent
 parser, serializer = FluentParser(), FluentSerializer()
 def entries(text):
-    return {entry.id.name: entry for entry in parser.parse(text).body if isinstance(entry, ast.Message)}
+    return {('-' if isinstance(entry, ast.Term) else '') + entry.id.name: entry for entry in parser.parse(text).body if isinstance(entry, (ast.Message, ast.Term))}
 def normalized(entry):
     if entry is None:
         return ''
@@ -45,5 +45,5 @@ for row in snapshot:
 with Path(output).open('w', newline='') as stream:
     writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
     writer.writerow(['file', 'key', 'english', 'local_swedish', 'source_check'])
-    writer.writerows(rows)
+    writer.writerows([[value.replace('\n', r'\n') for value in row] for row in rows])
 print(area, len(rows), dict(Counter(row[-1] for row in rows)))
