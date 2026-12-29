@@ -173,6 +173,17 @@
    "requestBodyTooLarge.title": "Förfrågan är för stor",
    "response.400": "Tyvärr, servern förstår inte din begäran. Se till att dina förfrågningsparametrar är korrekta.",
    "response.401": "Tyvärr, servern har avvisat din begäran, möjligen på grund av otillräckliga behörigheter eller ogiltig autentisering.",
+--- a/locales/sv-SE/eval.json
++++ b/locales/sv-SE/eval.json
+@@ -449,7 +449,7 @@
+   "lobeBench.case.editor.overrides": "Endast detta fall",
+   "lobeBench.case.editor.overrides.hint": "Läggs över den delade miljön; lämna ett fält tomt för att ärva det.",
+   "lobeBench.case.editor.persona": "Persona (systemroll)",
+-  "lobeBench.case.editor.plugins": "Tillståndslista för verktyg (pluginidentifierare, kommaseparerad)",
++  "lobeBench.case.editor.plugins": "Tillåtna verktyg (identifierare för insticksmoduler, kommaseparerade)",
+   "lobeBench.case.editor.rules": "Regler",
+   "lobeBench.case.editor.rules.hint": "En per rad, som börjar med \"Måste:\" eller \"Får inte:\". Domaren kontrollerar var och en och förklarar varje miss.",
+   "lobeBench.case.editor.save": "Spara",
 --- a/locales/sv-SE/marketAuth.json
 +++ b/locales/sv-SE/marketAuth.json
 @@ -58,7 +58,7 @@
@@ -333,6 +344,17 @@
    "wan2.2-t2i-flash.description": "Wanxiang 2.2 Flash är den senaste modellen med uppgraderingar i kreativitet, stabilitet och realism, som levererar snabb generering och högt värde.",
    "wan2.2-t2i-plus.description": "Wanxiang 2.2 Plus är den senaste modellen med uppgraderingar i kreativitet, stabilitet och realism, vilket ger rikare detaljer.",
    "wan2.2-t2v-plus.description": "Wanxiang 2.2 Pro Edition ger mer exakt och snabb förståelse, ger stabil och jämn rörelsegenerering och producerar rikare, mer detaljerade bilder.",
+--- a/locales/sv-SE/plugin.json
++++ b/locales/sv-SE/plugin.json
+@@ -1299,7 +1299,7 @@
+   "protocolInstall.marketplace.verified": "Verifierad",
+   "protocolInstall.messages.connectionTestFailed": "Anslutningstest misslyckades",
+   "protocolInstall.messages.installError": "Installationen misslyckades, försök igen",
+-  "protocolInstall.messages.installFailedRetry": "Det gick inte att installera detta plugin. Kontrollera ditt nätverk och försök igen.",
++  "protocolInstall.messages.installFailedRetry": "Det gick inte att installera insticksmodulen. Kontrollera nätverksanslutningen och försök igen.",
+   "protocolInstall.messages.installSuccess": "{{name}} installerad. Aktivera nu eller konfigurera senare.",
+   "protocolInstall.messages.manifestError": "Det gick inte att hämta kontaktinformation. Kontrollera nätverket eller försök igen senare.",
+   "protocolInstall.messages.manifestNotFound": "Manifestet hittades inte",
 --- a/locales/sv-SE/project.json
 +++ b/locales/sv-SE/project.json
 @@ -437,7 +437,7 @@
@@ -391,6 +413,15 @@
    "settingsSwitch.account": "Kontoinställningar",
    "settingsSwitch.personalSpace": "Inställningar för personligt utrymme",
    "settingsSwitch.workspace": "{{name}}-inställningar",
+@@ -3185,7 +3185,7 @@
+   "taskLabels.tabs.task": "Uppgiftsetiketter",
+   "taskLabels.usage": "{{count}} uppgifter",
+   "tools.add": "Lägg till skicklighet",
+-  "tools.builtins.builtin-agent-builder.description": "Konfigurera agentens metadata, modellinställningar, plugins och systemprompten",
++  "tools.builtins.builtin-agent-builder.description": "Konfigurera agentens metadata, modellinställningar, insticksmoduler och systemprompt.",
+   "tools.builtins.builtin-agent-builder.title": "Agentbyggare",
+   "tools.builtins.builtin-artboard.description": "Lägg ut design, alternativ och rapporter som sidor på en tavla du kan kommentera och välja mellan",
+   "tools.builtins.builtin-artboard.title": "Konsttavla",
 @@ -3371,7 +3371,7 @@
    "tools.connectorPolicy.title": "Vem kan hantera kopplingar",
    "tools.connectorPolicy.updateFailed": "Det gick inte att uppdatera vem som kan hantera anslutningar. Försök igen.",
@@ -402,6 +433,21 @@
    "tools.lobehubSkill.connected": "Ansluten",
 --- a/locales/sv-SE/subscription.json
 +++ b/locales/sv-SE/subscription.json
+@@ -748,12 +748,12 @@
+   "plans.embeddingStorage.tooltip": "En dokumentsida (1000-1500 tecken) genererar ungefär 1 vektorpost. (Beräknad med OpenAI-inbäddningar, kan variera beroende på modell)",
+   "plans.features.agents": "Kurerad agentmarknad",
+   "plans.features.ceAgents": "gemenskapens agentmarknad",
+-  "plans.features.cePlugins": "Gemenskapens pluginmarknad",
++  "plans.features.cePlugins": "Marknadsplats för communityns insticksmoduler",
+   "plans.features.earlyAccess": "Tidig tillgång till SOTA-modellen",
+   "plans.features.earlyAccessTooltip": "Vissa frontier-modeller kanske bara är öppna för prenumererade användare när modellen lanseras initialt. Detta påverkar inte anpassade API-nycklar.",
+   "plans.features.imageGeneration": "Bildgenerering",
+   "plans.features.internet": "Smart webbsökning",
+-  "plans.features.plugins": "Exklusiva premium plugins",
++  "plans.features.plugins": "Exklusiva premiuminsticksmoduler",
+   "plans.features.showAll": "Se alla funktioner",
+   "plans.features.title": "Premiumfunktioner",
+   "plans.features.unlimitedPages": "Obegränsat antal sidor",
 @@ -835,7 +835,7 @@
    "plans.llm.customAPI": "Global mainstream modell anpassad API-tjänst",
    "plans.llm.messageRequest": "Obegränsade meddelandeförfrågningar",
@@ -424,6 +470,15 @@
    "qa.list.limit.newA.wait": "Vänta tills gränsen återställs, eller uppgradera din plan.",
 --- a/locales/sv-SE/suggestQuestions.json
 +++ b/locales/sv-SE/suggestQuestions.json
+@@ -85,7 +85,7 @@
+   "agentBuilder.02.title": "Förbättra systemuppmaningen",
+   "agentBuilder.03.prompt": "Baserat på vad den här agenten gör, föreslå ett passande namn, en kort beskrivning och en avatarstil.",
+   "agentBuilder.03.title": "Föreslå ett namn och en avatar",
+-  "agentBuilder.04.prompt": "Rekommendera verktygen, plugins eller färdigheter som denna agent bör möjliggöra för att göra sitt jobb bra, och förklara varför.",
++  "agentBuilder.04.prompt": "Rekommendera verktyg, insticksmoduler eller färdigheter som den här agenten bör aktivera för att utföra sitt arbete.",
+   "agentBuilder.04.title": "Rekommendera verktyg och färdigheter",
+   "agentBuilder.05.prompt": "Skriv ett välkomnande öppningsmeddelande och några inledande frågor som matchar denna agents syfte.",
+   "agentBuilder.05.title": "Skapa öppningsmeddelandet",
 @@ -172,7 +172,7 @@
    "chat.34.prompt": "Vilka är några beprövade tekniker för bättre sömn? Jag vill förbättra min sömnkvalitet och känna mig mer utvilad på morgonen.",
    "chat.34.title": "Tips för bättre sömn",
