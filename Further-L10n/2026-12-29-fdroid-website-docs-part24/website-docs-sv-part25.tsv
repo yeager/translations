@@ -1,0 +1,40 @@
+1080|När du har installerat SDK:n och kan använda adb-verktyget kör du följande kommando
+1081|    adb logcat\n
+1082|Beroende på hur många appar du har installerade eller kör kan loggen bli omfattande. Om du inte vill publicera hela loggen på nätet kan du filtrera fram enbart felmeddelanden med följande kommando. Det finns en liten risk att loggen innehåller uppgifter du vill hålla privata om appar skriver sådana uppgifter till loggen.
+1083|    adb logcat *:E\n
+1084|Du kan sedan lägga upp informationen i ett ärende på GitLab så att utvecklarna kan undersöka problemet. När du skriver på GitLab sätter du tre gravaccenter (```) före loggen och tre efter den för att formatera den rätt.
+1085|Myndighetsförfrågningar
+1086|Om vi enligt lag tvingas lämna ut information till myndigheter eller brottsbekämpande organ publicerar vi utskrifter av kommunikationen här.
+1087|<hr />\n
+1088|(_Det här utrymmet har avsiktligt lämnats tomt._)
+1089|Så kan du hjälpa till
+1090|Projektet utvecklas och underhålls helt av volontärer. Du kan hjälpa till på följande sätt
+1091|Följ vårt arbete
+1092|På sidan [Flöden](../Feeds) listas de webbplatser vi arbetar med.
+1093|Rapportera problem
+1094|Om du har problem med webbplatsen eller klientprogrammet kan du rapportera dem i [ärendehanteraren](https://gitlab.com/u/fdroid) eller diskutera dem i [forumet eller chattrummen](https://f-droid.org/about/#contact).
+1095|Besök sidan för [förrådsunderhåll](https://monitor.f-droid.org/builds) för att se hur du kan hjälpa till att hålla appar och deras metadata uppdaterade.
+1096|Om du rapporterar ett problem med klienten kan du [läsa dessa råd](../Client_Bug_Reports) för att hjälpa oss att reproducera och rätta felet.
+1097|Skicka in appar
+1098|Om du ser att en app saknas i förrådet och den uppfyller [inkluderingspolicyn](../Inclusion_Policy) kan du [lägga till appen](../Submitting_to_F-Droid_Quick_Start_Guide) via en sammanslagningsbegäran. Om du bara vill göra en förfrågan kan du använda ärendehanteraren för [paketeringsförfrågningar](https://gitlab.com/fdroid/rfp/issues).
+1099|Det kan redan finnas metadata där, men de går alltid att förbättra. Utvecklare märker ofta inte sina utgåvor tydligt. Du kan be dem använda taggar genom att öppna ett ärende hos dem. Då kan vi kontrollera nya versioner automatiskt. Du kan också föreslå ett sätt att donera! En annan vanlig uppgift är att jämföra de medföljande biblioteken med officiella versioner.
+1100|Om du har de tekniska kunskaper som krävs kan du också sammanställa relevanta metadata och skicka en sammanslagningsbegäran till Git-förrådet. Det bör påskynda inkluderingen av appen. Läs det [nålade inlägget](https://f-droid.org/forums/topic/adding-apps-with-git/) högst upp i forumdelen för mer information.
+1101|Uppdatera appar
+1102|De flesta appar uppdateras automatiskt. Om du hittar en föråldrad app där automatisk uppdatering saknas eller inte fungerar kan du uppdatera den manuellt och rätta den automatiska uppdateringen. Förfarandet liknar det för att lägga till appar. Ändringarna görs i metadata i Git-förrådet _fdroiddata_. Kopiera det senaste byggblocket, eller blocken om samma version har flera apk-filer, lägg till det i `Builds` och uppdatera `versionName`, `versionCode` och `commit`. Även andra fält kan behöva uppdateras. Uppdatera också `CurrentVersion` och `CurrentVersionCode`.
+1103|Lägg till information om appar som inte längre underhålls
+1104|Lägg in ett stycke i början av appbeskrivningen i metadata, förutsatt att vi själva lagrar Description, med följande text
+1105|OBS! Den här appen underhålls inte längre.\n
+1106|Du kan länka ”underhålls inte längre” till källan för uppgiften om den inte finns direkt i appens README eller på webbplatsen. Lägg annars till ”(förrådet har arkiverats)” om det passar bättre. Om förrådet helt har försvunnit tar du i stället bort posterna för `RepoType` och `RepoURL` och lägger sist i metadatafilens YAML till raden `NoSourceSince: 0.1.2`. Ange versionName för det senaste tillgängliga bygget i stället för 0.1.2. Detta blir automatiskt en anti-funktion som visas tydligt. Skapa sedan en sammanslagningsbegäran.
+1107|Granska appar som väntar på test
+1108|I _fdroiddata_ märks en nästan färdig sammanslagningsbegäran för en ny app med [granskningsbegäran](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/?label_name%5B%5D=review-requested). Metadata är i gott skick, men själva appen behöver testas och granskas. Du kan hjälpa till genom att [testa apparna](https://gitlab.com/fdroid/wiki/-/wikis/Internal/Reviewing-new-apps) och lägga upp resultatet.
+1109|Översätt
+1110|Klientprogrammet finns på många språk. Om ditt språk saknas eller behöver uppdateras eller förbättras följer du [dessa instruktioner](https://hosted.weblate.org/engage/f-droid/).
+1111|Webbplatsen och vissa appbeskrivningar, när originalutvecklaren inte tillhandahåller en egen beskrivning, kan också översättas via Weblate.
+1112|Det finns en [särskild forumdel](https://forum.f-droid.org/c/translation) för diskussioner om översättning.
+1113|Hjälp till med utvecklingen
+1114|Tre Git-förråd finns på GitLab
+1115|Android-klienten – <https://gitlab.com/fdroid/fdroidclient> Ärenden som passar nya bidragsgivare är märkta [help-wanted](https://gitlab.com/fdroid/fdroidclient/issues?label_name=help-wanted)
+1116|Serververktyg för att driva ett förråd och bygga eller installera appar lokalt – <https://gitlab.com/fdroid/fdroidserver>
+1117|Metadatafiler för appar i F-Droids huvudförråd – <https://gitlab.com/fdroid/fdroiddata>
+1118|Det enklaste sättet att bidra till utvecklingen är att klona dessa projekt och skicka sammanslagningsbegäranden. Om du gör stora ändringar är det bra att först diskutera dem på IRC eller i forumet. Då kan vi se till att de passar projektets inriktning och inte krockar med eller dubblerar pågående arbete.
+1119|Om du arbetar med serverprojektet är det bra att läsa [dokumentationen](http://f-droid.org/docs/) och lära dig vårt [Git-arbetsflöde](https://f-droid.org/wiki/page/git_workflow).
