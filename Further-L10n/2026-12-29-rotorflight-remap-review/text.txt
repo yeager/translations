@@ -1,0 +1,70 @@
+Diagnostik i realtid för länken och avkodade avläsningar från ett sensortillbehör med CRSF-protokoll, till exempel GPS, batteri, barometer eller cellspänning. Sensorn ansluts till serieporten CRSF Sensors.
+Den fasta programvaran stöder inte diagnostiken för CRSF Sensors.
+Ingen serieport har ännu tilldelats funktionen CRSF Sensors. Välj en på fliken Configuration.
+Port aktiverad
+Port inaktiverad
+Mottagna byte
+Sync-byte vid mottagning
+Bildrutor med godkänd CRC
+Underkänd CRC
+Senaste bildrutans typ/längd
+Inga data har tagits emot ännu
+Förbrukad kapacitet
+Vertikalhastighet
+Cellspänningar
+Total spänning
+Källa $1
+Ställ in crsf_sensors_use_rpm = ON via CLI för att mata in värdet i blackbox, telemetrin, RPM Filter och varvtalsregulatorn. Uppdateringsfrekvensen följer telemetrin och inte motorn. Använd det på egen risk för RPM Filter eller regulatorns varvtalslägen. Båda behöver dubbelriktad DShot eller en särskild varvtals- eller frekvenssensor för att faktiskt följa motorvarvtalet.
+Ommappa FC
+Läs från FC
+Vad funktionen gör
+Med Remap FC kan du ändra servon, motorer och andra funktioner som kan anslutas till flygkontrollern. Byt från stjärtservo till stjärtmotor, lägg till ett buffertbatteri eller inbyggt ljus, eller flytta en funktion till ett annat stift, utan att löda.
+Läser från FC
+Läser från FC ({{percent}} %)
+Läser in maskinvara …
+Flygkontrollern svarade inte på begäran att gå in i CLI-läge. Kontrollera anslutningen och försök igen.
+Fel vid läsning från FC
+Flygkontrollern startade inte om efter Save. Ändringen kanske inte har tillämpats. Kontrollera anslutningen och försök igen.
+FC-etikett
+Andra stift
+Klicka på ett stift för att se alternativen för ommappning
+Inga alternativa resursfunktioner kan tilldelas den här porten
+Det här stiftet är fast anslutet och kan inte mappas om.
+Välj vad stiftet ska göra. När du väljer en funktion flyttas den hit från sin nuvarande plats. Välj stiftets standardfunktion för att återställa det.
+Stiftets standard är {{resource}}.
+
+{{hint}}
+Stiftets standard är {{resource}}.
+TLM används ofta för ESC-telemetri. Aktivera den genom att ställa in portens Telemetry Output på ESC Telemetry på fliken Configuration.
+SBUS-porten är standardport för en SBUS-mottagare. Aktivera den genom att ställa in porten på serial RX på fliken Configuration och välja rätt serieprotokoll på fliken Receiver.
+Det kan användas fritt för en motor, ett servo eller en annan funktion.
+Använd porten för huvudmotorns fartreglage eller ett gasservo för en förbränningsmotor eller turbin.
+Anslut stjärtmotorns fartreglage hit om stjärten drivs direkt av en motor.
+Servo 1. Vanligen det vänstra cykliska servot.
+Servo 2. Vanligen det högra cykliska servot.
+Servo 3. Vanligen det cykliska nickservot.
+Vanligen stjärtservot för en mekaniskt driven stjärtrotor.
+Extra servon kan styra exempelvis landställ eller andra PWM-enheter, som fjärrstyrd glödning och reservbatterier. Ställ in styrkanalen med Custom Mixer Rules på fliken Mixer.
+Vanligen ingången för huvudrotorns varvtalssensor, som används av regulatorn.
+Driver en adresserbar LED-slinga (WS2811/WS2812).
+Kortet stöds inte
+Kortets MCU ({{mcu}}) stöds ännu inte av ommappningsverktyget, så ändringar av stift, timers och DMA kan inte beräknas säkert.
+Det gick inte att identifiera kortets MCU, så ändringar av stift, timers och DMA kan inte beräknas säkert.
+Lös stiftkonflikten nedan innan du skickar ändringarna
+Tillämpar …
+Väntande ändringar
+Beräknad konfiguration
+Fyll luckan i motor- eller servonumreringen innan du skickar ändringarna
+Lucka i motor- eller servonumreringen
+Inget är tilldelat {{missing}}, vilket gör {{stranded}} oanvändbar. Flygkontrollern stannar vid den första otilldelade utgången i stället för att hoppa över den. Därmed utelämnas {{stranded}} utan varning. En utelämnad utgång rapporterar ändå sitt mittvärde, så mixerregler som använder den ser korrekta ut trots att de inte gör något. Tilldela {{missing}} eller flytta ned de högre utgångarna för att fylla luckan.
+Ogiltigt stiftval
+Den aktuella stifttilldelningen fungerar inte: {{reasons}}. Det hjälper inte heller att enbart omfördela timers/DMA på de valda stiften. Välj ett förslag nedan för att ändra själva stifttilldelningen.
+Grupper med servofrekvenser
+Servon som delar en timer måste alltid ändras tillsammans till samma frekvens.
+{{rate}} Hz (standard)
+Acceptera förslag
+Byt stift för {{feature}} och {{otherFeature}}
+Flytta {{feature}} till {{targetPin}} (för närvarande otilldelat)
+Ingen automatisk lösning hittades för {{feature}}. Återställ till otilldelad och välj ett annat stift.
+Återställ till Set Option
+Ingen fungerande timer hittades för {{features}}. De lämnades oförändrade för att undvika fel. Du kan behöva frigöra ett stift manuellt.

@@ -1,0 +1,68 @@
+crsfSensorsDescription	Diagnostik i realtid för länken och avkodade avläsningar från ett sensortillbehör med CRSF-protokoll, till exempel GPS, batteri, barometer eller cellspänning. Sensorn ansluts till serieporten CRSF Sensors.
+crsfSensorsNotSupported	Den fasta programvaran stöder inte diagnostiken för CRSF Sensors.
+crsfSensorsPortNotConfigured	Ingen serieport har ännu tilldelats funktionen CRSF Sensors. Välj en på fliken Configuration.
+crsfSensorsBadgePortEnabled	Port aktiverad
+crsfSensorsBadgePortDisabled	Port inaktiverad
+crsfSensorsRxBytes	Mottagna byte
+crsfSensorsRxSyncBytes	Sync-byte vid mottagning
+crsfSensorsCrcOk	Bildrutor med godkänd CRC
+crsfSensorsCrcFail	Underkänd CRC
+crsfSensorsLastFrame	Senaste bildrutans typ/längd
+crsfSensorsNoData	Inga data har tagits emot ännu
+crsfSensorsBatteryCapacity	Förbrukad kapacitet
+crsfSensorsBaroVspeed	Vertikalhastighet
+crsfSensorsCellsTitle	Cellspänningar
+crsfSensorsCellsTotal	Total spänning
+crsfSensorsRpmChip	Källa $1
+crsfSensorsRpmCaveat	Ställ in crsf_sensors_use_rpm = ON via CLI för att mata in värdet i blackbox, telemetrin, RPM Filter och varvtalsregulatorn. Uppdateringsfrekvensen följer telemetrin och inte motorn. Använd det på egen risk för RPM Filter eller regulatorns varvtalslägen. Båda behöver dubbelriktad DShot eller en särskild varvtals- eller frekvenssensor för att faktiskt följa motorvarvtalet.
+tabRemapFC	Ommappa FC
+remapFcRunButton	Läs från FC
+remapFcIntroHeading	Vad funktionen gör
+remapFcIntroDescription	Med Remap FC kan du ändra servon, motorer och andra funktioner som kan anslutas till flygkontrollern. Byt från stjärtservo till stjärtmotor, lägg till ett buffertbatteri eller inbyggt ljus, eller flytta en funktion till ett annat stift, utan att löda.
+remapFcRunning	Läser från FC
+remapFcRunningProgress	Läser från FC ({{percent}} %)
+remapFcLoadingHardware	Läser in maskinvara …
+remapFcCliEntryTimeout	Flygkontrollern svarade inte på begäran att gå in i CLI-läge. Kontrollera anslutningen och försök igen.
+remapFcError	Fel vid läsning från FC
+remapFcSaveNoReboot	Flygkontrollern startade inte om efter Save. Ändringen kanske inte har tillämpats. Kontrollera anslutningen och försök igen.
+remapFcTableOption	FC-etikett
+remapFcAddOption	Andra stift
+remapFcCardPlaceholder	Klicka på ett stift för att se alternativen för ommappning
+remapFcNoAlternativeFeatures	Inga alternativa resursfunktioner kan tilldelas den här porten
+remapFcPinNotRemappable	Det här stiftet är fast anslutet och kan inte mappas om.
+remapFcCardDescription	Välj vad stiftet ska göra. När du väljer en funktion flyttas den hit från sin nuvarande plats. Välj stiftets standardfunktion för att återställa det.
+remapFcCardDescriptionUart	Stiftets standard är {{resource}}.\n\n{{hint}}
+remapFcCardDescriptionUartNoAlternative	Stiftets standard är {{resource}}.
+remapFcHintTlm	TLM används ofta för ESC-telemetri. Aktivera den genom att ställa in portens Telemetry Output på ESC Telemetry på fliken Configuration.
+remapFcHintSbus	SBUS-porten är standardport för en SBUS-mottagare. Aktivera den genom att ställa in porten på serial RX på fliken Configuration och välja rätt serieprotokoll på fliken Receiver.
+remapFcHintGeneric	Det kan användas fritt för en motor, ett servo eller en annan funktion.
+remapFcPurposeM1	Använd porten för huvudmotorns fartreglage eller ett gasservo för en förbränningsmotor eller turbin.
+remapFcPurposeM2	Anslut stjärtmotorns fartreglage hit om stjärten drivs direkt av en motor.
+remapFcPurposeS1	Servo 1. Vanligen det vänstra cykliska servot.
+remapFcPurposeS2	Servo 2. Vanligen det högra cykliska servot.
+remapFcPurposeS3	Servo 3. Vanligen det cykliska nickservot.
+remapFcPurposeS4	Vanligen stjärtservot för en mekaniskt driven stjärtrotor.
+remapFcPurposeServoExtra	Extra servon kan styra exempelvis landställ eller andra PWM-enheter, som fjärrstyrd glödning och reservbatterier. Ställ in styrkanalen med Custom Mixer Rules på fliken Mixer.
+remapFcPurposeFreq1	Vanligen ingången för huvudrotorns varvtalssensor, som används av regulatorn.
+remapFcPurposeLed	Driver en adresserbar LED-slinga (WS2811/WS2812).
+remapFcMcuUnsupportedHeading	Kortet stöds inte
+remapFcMcuUnsupportedMessage	Kortets MCU ({{mcu}}) stöds ännu inte av ommappningsverktyget, så ändringar av stift, timers och DMA kan inte beräknas säkert.
+remapFcMcuUnknownMessage	Det gick inte att identifiera kortets MCU, så ändringar av stift, timers och DMA kan inte beräknas säkert.
+remapFcLoadChangesBlocked	Lös stiftkonflikten nedan innan du skickar ändringarna
+remapFcApplying	Tillämpar …
+remapFcChangesHeading	Väntande ändringar
+remapFcAllocationCalculatedHeading	Beräknad konfiguration
+remapFcSequenceGapBlocked	Fyll luckan i motor- eller servonumreringen innan du skickar ändringarna
+remapFcSequenceGapHeading	Lucka i motor- eller servonumreringen
+remapFcSequenceGapWarning	Inget är tilldelat {{missing}}, vilket gör {{stranded}} oanvändbar. Flygkontrollern stannar vid den första otilldelade utgången i stället för att hoppa över den. Därmed utelämnas {{stranded}} utan varning. En utelämnad utgång rapporterar ändå sitt mittvärde, så mixerregler som använder den ser korrekta ut trots att de inte gör något. Tilldela {{missing}} eller flytta ned de högre utgångarna för att fylla luckan.
+remapFcAllocationInvalidHeading	Ogiltigt stiftval
+remapFcAllocationInvalidWarning	Den aktuella stifttilldelningen fungerar inte: {{reasons}}. Det hjälper inte heller att enbart omfördela timers/DMA på de valda stiften. Välj ett förslag nedan för att ändra själva stifttilldelningen.
+remapFcServoRateHeading	Grupper med servofrekvenser
+remapFcServoRateDescription	Servon som delar en timer måste alltid ändras tillsammans till samma frekvens.
+remapFcServoRateDefaultEntry	{{rate}} Hz (standard)
+remapFcAcceptSuggestion	Acceptera förslag
+remapFcSuggestionSwap	Byt stift för {{feature}} och {{otherFeature}}
+remapFcSuggestionMove	Flytta {{feature}} till {{targetPin}} (för närvarande otilldelat)
+remapFcSuggestionManualFix	Ingen automatisk lösning hittades för {{feature}}. Återställ till otilldelad och välj ett annat stift.
+remapFcResetToSetOption	Återställ till Set Option
+remapFcAllocationUnresolved	Ingen fungerande timer hittades för {{features}}. De lämnades oförändrade för att undvika fel. Du kan behöva frigöra ett stift manuellt.
