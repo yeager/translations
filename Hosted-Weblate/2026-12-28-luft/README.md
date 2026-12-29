@@ -408,3 +408,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Installation och konfiguration
 123 källsträngar jämförda med originalet. Förtydliganden om kryptering och nätverk finns i `qa/install-luft-and-setup-local-language-review.tsv`.
+
+### Phosphor
+122 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/phosphor-local-language-review.tsv`.
