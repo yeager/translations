@@ -506,3 +506,11 @@ De återstående utkasten för Disks, Rover och Schelf har gåtts igenom mot eng
 Babblebirds inloggade redigerare returnerade serverfel vid laddning av stränglistan även efter ny GitHub-inloggning. De nya lokala rättningarna och de återstående utkasten har därför inte verifierats som inskickade. Fortsatt inskickning kräver att redigeraren fungerar igen. Den öppna webbplats-PR:n och driftsättningen redovisas ovan.
 
 Kontrollerna kördes om för det lokala materialet med svlang, l10n-lint, hunspell-sv, svensk FOSS-terminologi, Fluent-syntax, variabel- och attributkontroller samt Lufts egna kontroller. Se qa/svlang-rules, qa/supplements och qa/native. l10n-lint rapporterar fortfarande varningar som kräver kontextbedömning. Stavningslistan omfattar även namn och teknisk syntax. Den automatiska kontrollen bevisar inte språklig kvalitet.
+
+### Alternativ leverans via GitHub
+
+När Babblebirds redigerare fortsatte returnera serverfel skapades [PR 23](https://github.com/Lantharos/Luft/pull/23) mot grenen `babblebird/translations` för integration i [PR 22](https://github.com/Lantharos/Luft/pull/22). PR 23 innehåller 3 244 saknade meddelanden i grenen och 108 granskade rättningar av befintliga värden. Av de 175 ursprungliga skillnaderna behölls 67. De 3 244 omfattar även översättningar som redan sparats i Babblebird men ännu saknades i PR-grenen vid jämförelsen.
+
+PR-huvudet vid kontrollen var `90f123f0e703f6c0f14e5d93b88f97a50d8e650d`. Båda PR:erna var öppna. PR 23 är ännu inte sammanslagen och ändrar inte i sig Babblebirds redigerare eller den driftsatta webbplatsen.
+
+Se qa/pr-23.patch, qa/pr-selected-corrections.txt, qa/pr-existing-differences.tsv och qa/pr-checks. Den kombinerade grenen hade svenska värden för samtliga 9 368 engelska meddelanden i 78 filer. Referens- och attributkontrollerna fann inga avvikelser. Lufts i18n-kontroll, 20 052 Fluent-renderingar, msgfmt och konsistenskontrollen passerade. l10n-lint rapporterade 0 fel och 1 072 varningar, främst ordlistejämförelser. svlang och hunspell markerade även tekniska namn och syntax. FOSS-terminologins kandidater finns i qa/pr-foss-terms och kräver kontextbedömning.

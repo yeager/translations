@@ -3,7 +3,7 @@ Matches are review candidates, since inflection and context affect terminology.
 """
 from pathlib import Path
 from collections import defaultdict, Counter
-import csv, gzip, hashlib, json, os, re
+import csv, gzip, hashlib, json, os, re, sys
 from fluent.syntax import FluentParser, FluentSerializer, ast
 
 root = Path(__file__).resolve().parent
@@ -34,7 +34,9 @@ with bank.open(encoding="utf-8-sig", newline="") as stream:
         target = row["canonical"].strip()
         if confidence >= .9 and 1 <= len(key) <= 5 and len(" ".join(key)) >= 5 and target:
             terms[key].add(target)
-out = root / "qa" / "foss-terms"
+checkout = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+manifest = json.loads((root / "supplements/manifest.json").read_text())
+out = root / "qa" / ("pr-foss-terms" if checkout else "foss-terms")
 out.mkdir(parents=True, exist_ok=True)
 counts = Counter()
 with gzip.GzipFile(filename=str(out / "candidates.tsv.gz"), mode="wb", mtime=0) as compressed:
@@ -45,7 +47,7 @@ with gzip.GzipFile(filename=str(out / "candidates.tsv.gz"), mode="wb", mtime=0) 
         for f in sorted((root / "original/supplements").glob("*/locales/en/messages.ftl")):
             slug = f.parts[-4]
             source = entries(f)
-            target = entries(root / f"reviewed/supplements/{slug}/locales/sv/messages.ftl")
+            target = entries(checkout / manifest[slug].replace("/en/", "/sv/") if checkout else root / f"reviewed/supplements/{slug}/locales/sv/messages.ftl")
             for key, en in source.items():
                 sv = target[key]
                 e, s = " ".join(text(en).split()), " ".join(text(sv).split())
