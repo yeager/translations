@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214746694,
+    "source": "Tools SHOULD prefer to present the original, non-normalized name to users, and if duplicate names are detected after normalization, tools SHOULD emit an error.",
+    "before": "",
+    "after": "Verktyg BÖR i första hand visa det ursprungliga, icke-normaliserade namnet för användare. Om dubbletter upptäcks efter normalisering BÖR verktygen rapportera ett fel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746694/"
+  },
+  {
+    "id": 214746695,
+    "source": "Requirement lists, the values in ``[dependency-groups]``, may contain strings, tables (``dict`` in Python), or a mix of strings and tables. Strings must be valid :ref:`dependency specifiers <dependency-specifiers>`, and tables must be valid Dependency Group Includes.",
+    "before": "",
+    "after": "Kravlistor, alltså värdena i ``[dependency-groups]``, får innehålla strängar, tabeller (``dict`` i Python) eller en blandning av strängar och tabeller. Strängar måste vara giltiga :ref:`beroendeangivelser <dependency-specifiers>` och tabeller måste vara giltiga gruppinkluderingar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746695/"
+  },
+  {
+    "id": 214746696,
+    "source": "Dependency Group Include",
+    "before": "",
+    "after": "Inkludering av beroendegrupp",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746696/"
+  },
+  {
+    "id": 214746697,
+    "source": "A Dependency Group Include includes another Dependency Group in the current group.",
+    "before": "",
+    "after": "En inkludering av en beroendegrupp inkluderar en annan beroendegrupp i den aktuella gruppen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746697/"
+  },
+  {
+    "id": 214746698,
+    "source": "An include is a table with exactly one key, ``\"include-group\"``, whose value is a string, the name of another Dependency Group.",
+    "before": "",
+    "after": "En inkludering är en tabell med exakt en nyckel, ``\"include-group\"``, vars värde är en sträng med namnet på en annan beroendegrupp.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746698/"
+  },
+  {
+    "id": 214746699,
+    "source": "Includes are defined to be exactly equivalent to the contents of the named Dependency Group, inserted into the current group at the location of the include. For example, if ``foo = [\"a\", \"b\"]`` is one group, and ``bar = [\"c\", {include-group = \"foo\"}, \"d\"]`` is another, then ``bar`` should evaluate to ``[\"c\", \"a\", \"b\", \"d\"]`` when Dependency Group Includes are expanded.",
+    "before": "",
+    "after": "Inkluderingar definieras som exakt likvärdiga med innehållet i den namngivna beroendegruppen, infogat i den aktuella gruppen där inkluderingen står. Om exempelvis ``foo = [\"a\", \"b\"]`` är en grupp och ``bar = [\"c\", {include-group = \"foo\"}, \"d\"]`` är en annan, bör ``bar`` bli ``[\"c\", \"a\", \"b\", \"d\"]`` när inkluderingarna expanderas.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746699/"
+  },
+  {
+    "id": 214746700,
+    "source": "Dependency Group Includes may specify the same package multiple times. Tools SHOULD NOT deduplicate or otherwise alter the list contents produced by the include. For example, given the following table:",
+    "before": "",
+    "after": "Inkluderingar av beroendegrupper kan ange samma paket flera gånger. Verktyg BÖR INTE ta bort dubbletter eller på annat sätt ändra innehållet i listan som inkluderingen ger. Betrakta till exempel följande tabell:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746700/"
+  },
+  {
+    "id": 214746701,
+    "source": "The resolved value of ``all`` SHOULD be ``[\"foo\", \"foo\", \"foo>1.0\", \"foo<1.0\"]``. Tools should handle such a list exactly as they would handle any other case in which they are asked to process the same requirement multiple times with different version constraints.",
+    "before": "",
+    "after": "Det upplösta värdet för ``all`` BÖR vara ``[\"foo\", \"foo\", \"foo>1.0\", \"foo<1.0\"]``. Verktyg bör hantera en sådan lista precis som andra fall där de ombeds behandla samma krav flera gånger med olika versionsbegränsningar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746701/"
+  },
+  {
+    "id": 214746702,
+    "source": "Dependency Group Includes may include groups containing Dependency Group Includes, in which case those includes should be expanded as well. Dependency Group Includes MUST NOT include cycles, and tools SHOULD report an error if they detect a cycle.",
+    "before": "",
+    "after": "Inkluderingar av beroendegrupper får inkludera grupper som själva innehåller inkluderingar. Då bör även dessa expanderas. Inkluderingar av beroendegrupper FÅR INTE bilda cykler, och verktyg BÖR rapportera ett fel om de upptäcker en cykel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746702/"
+  },
+  {
+    "id": 214746703,
+    "source": "Package Building",
+    "before": "",
+    "after": "Paketbygge",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746703/"
+  },
+  {
+    "id": 214746704,
+    "source": "Build backends MUST NOT include Dependency Group data in built distributions as package metadata. This means that sdist ``PKG-INFO`` and wheel ``METADATA`` files should not include referenceable fields containing dependency groups.",
+    "before": "",
+    "after": "Byggbakändar FÅR INTE inkludera data från beroendegrupper som paketmetadata i byggda distributioner. Det innebär att filerna ``PKG-INFO`` i källkodsdistributioner och ``METADATA`` i wheel-filer inte bör innehålla fält med beroendegrupper som kan refereras till.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746704/"
+  },
+  {
+    "id": 214746705,
+    "source": "It is, however, valid to use dependency groups in the evaluation of dynamic metadata, and ``pyproject.toml`` files included in sdists will still contain ``[dependency-groups]``. However, the table's contents are not part of a built package's interfaces.",
+    "before": "",
+    "after": "Det är däremot giltigt att använda beroendegrupper vid beräkning av dynamiska metadata, och filer med namnet ``pyproject.toml`` som ingår i källkodsdistributioner kommer fortfarande att innehålla ``[dependency-groups]``. Tabellens innehåll ingår dock inte i gränssnitten för ett byggt paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746705/"
+  },
+  {
+    "id": 214746706,
+    "source": "Installing Dependency Groups & Extras",
+    "before": "",
+    "after": "Installation av beroendegrupper och extras",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746706/"
+  },
+  {
+    "id": 214746707,
+    "source": "There is no syntax or specification-defined interface for installing or referring to dependency groups. Tools are expected to provide dedicated interfaces for this purpose.",
+    "before": "",
+    "after": "Det finns ingen syntax eller något gränssnitt som definieras av specifikationen för att installera eller hänvisa till beroendegrupper. Verktygen förväntas tillhandahålla särskilda gränssnitt för detta.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746707/"
+  },
+  {
+    "id": 214746708,
+    "source": "Tools MAY choose to provide the same or similar interfaces for interacting with dependency groups as they do for managing extras. Tools authors are advised that the specification does not forbid having an extra whose name matches a Dependency Group. Separately, users are advised to avoid creating dependency groups whose names match extras, and tools MAY treat such matching as an error.",
+    "before": "",
+    "after": "Verktyg FÅR erbjuda samma eller liknande gränssnitt för beroendegrupper som för hantering av extras. Verktygsutvecklare bör känna till att specifikationen inte förbjuder en extra funktion med samma namn som en beroendegrupp. Användare avråds däremot från att skapa beroendegrupper med namn som matchar extras, och verktyg FÅR behandla sådana namnlikheter som fel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746708/"
+  },
+  {
+    "id": 214746709,
+    "source": "Validation and Compatibility",
+    "before": "",
+    "after": "Validering och kompatibilitet",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746709/"
+  },
+  {
+    "id": 214746710,
+    "source": "Tools supporting dependency groups may want to validate data before using it. When implementing such validation, authors should be aware of the possibility of future extensions to the specification, so that they do not unnecessarily emit errors or warnings.",
+    "before": "",
+    "after": "Verktyg som stöder beroendegrupper kan vilja validera data innan de används. Vid sådan validering bör utvecklare beakta att specifikationen kan utökas i framtiden, så att verktygen inte rapporterar fel eller varningar i onödan.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746710/"
+  },
+  {
+    "id": 214746711,
+    "source": "Tools SHOULD error when evaluating or processing unrecognized data in dependency groups.",
+    "before": "",
+    "after": "Verktyg BÖR rapportera fel när de utvärderar eller behandlar okända data i beroendegrupper.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746711/"
+  },
+  {
+    "id": 214746712,
+    "source": "Tools SHOULD NOT eagerly validate the contents of *all* dependency groups unless they have a need to do so.",
+    "before": "",
+    "after": "Verktyg BÖR INTE validera innehållet i *alla* beroendegrupper i förväg om de inte behöver göra det.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746712/"
+  },
+  {
+    "id": 214746713,
+    "source": "This means that in the presence of the following data, most tools should allow the ``foo`` group to be used and only error if the ``bar`` group is used:",
+    "before": "",
+    "after": "Det innebär att de flesta verktyg med följande data bör tillåta att gruppen ``foo`` används och bara rapportera fel om gruppen ``bar`` används:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746713/"
+  },
+  {
+    "id": 214746714,
+    "source": "There are several known cases of tools which have good cause to be stricter. Linters and validators are an example, as their purpose is to validate the contents of all dependency groups.",
+    "before": "",
+    "after": "Det finns flera kända fall där verktyg har goda skäl att vara striktare. Linterverktyg och validerare är exempel, eftersom deras syfte är att validera innehållet i alla beroendegrupper.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746714/"
+  },
+  {
+    "id": 214746715,
+    "source": "Reference Implementation",
+    "before": "",
+    "after": "Referensimplementation",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746715/"
+  },
+  {
+    "id": 214746716,
+    "source": "The following Reference Implementation prints the contents of a Dependency Group to stdout, newline delimited. The output is therefore valid ``requirements.txt`` data.",
+    "before": "",
+    "after": "Följande referensimplementation skriver innehållet i en beroendegrupp till standardutmatningen med radbrytningar som avskiljare. Utdata är därför giltiga ``requirements.txt``-data.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746716/"
+  },
+  {
+    "id": 214746717,
+    "source": "October 2024: This specification was approved through :pep:`735`.",
+    "before": "",
+    "after": "Oktober 2024: Specifikationen godkändes genom :pep:`735`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746717/"
+  },
+  {
+    "id": 214746718,
+    "source": "Dependency specifiers",
+    "before": "",
+    "after": "Beroendeangivelser",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746718/"
+  },
+  {
+    "id": 214746719,
+    "source": "This document defines the format used to specify dependencies on other projects. The language defined is a compact line based format which was adapted from the format originally used in ``pip`` requirements files.",
+    "before": "",
+    "after": "Det här dokumentet definierar formatet för att ange beroenden till andra projekt. Språket är ett kompakt, radbaserat format som anpassats från formatet som ursprungligen användes i ``pip``-kravfiler.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746719/"
+  },
+  {
+    "id": 214746720,
+    "source": "The job of a dependency is to enable tools like pip [#pip]_ to find the right package to install. Sometimes this is very loose - just specifying a name, and sometimes very specific - referring to a specific file to install. Sometimes dependencies are only relevant on one platform, or only some versions are acceptable, so the language permits describing all these cases.",
+    "before": "",
+    "after": "Ett beroende gör det möjligt för verktyg som pip [#pip]_ att hitta rätt paket att installera. Ibland räcker det att ange ett namn, ibland behövs en exakt hänvisning till en viss fil. Beroenden kan också vara relevanta bara på en viss plattform eller begränsade till vissa versioner. Språket gör det möjligt att beskriva alla dessa fall.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746720/"
+  },
+  {
+    "id": 214746721,
+    "source": "Whether tools should be strict or permissive in their processing of dependency specifiers is largely dependent on the role of the tool in the wider ecosystem:",
+    "before": "",
+    "after": "Hur strikta eller tillåtande verktyg bör vara när de behandlar beroendeangivelser beror i hög grad på verktygets roll i det större ekosystemet:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746721/"
+  },
+  {
+    "id": 214746722,
+    "source": "publishing tools and index servers SHOULD be strict in their processing for new releases, encouraging the consistency of published specifiers to improve over time",
+    "before": "",
+    "after": "publiceringsverktyg och indexservrar BÖR vara strikta när de behandlar nya utgåvor, för att uppmuntra alltmer konsekventa publicerade angivelser",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746722/"
+  },
+  {
+    "id": 214746723,
+    "source": "locking and installation tools MAY be permissive in their processing, allowing consumption of older packages which may contain dependency specifiers that are arguably nonsensical",
+    "before": "",
+    "after": "låsnings- och installationsverktyg FÅR vara tillåtande när de behandlar äldre paket, som kan innehålla beroendeangivelser som det finns fog för att betrakta som meningslösa",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746723/"
+  },
+  {
+    "id": 214746724,
+    "source": "All features of the language shown with a name based lookup::",
+    "before": "",
+    "after": "Alla språkets funktioner visade med en namnbaserad sökning::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746724/"
+  },
+  {
+    "id": 214746725,
+    "source": "A minimal URL based lookup::",
+    "before": "",
+    "after": "En minimal URL-baserad sökning::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746725/"
+  },
+  {
+    "id": 214746726,
+    "source": "Concepts",
+    "before": "",
+    "after": "Begrepp",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746726/"
+  },
+  {
+    "id": 214746727,
+    "source": "A dependency specification always specifies a distribution name. It may include extras, which expand the dependencies of the named distribution to enable optional features. The version installed can be controlled using version limits, or giving the URL to a specific artifact to install. Finally the dependency can be made conditional using environment markers.",
+    "before": "",
+    "after": "En beroendespecifikation anger alltid ett distributionsnamn. Den kan innehålla extras, som utökar den namngivna distributionens beroenden för att aktivera valfria funktioner. Den installerade versionen kan styras med versionsgränser eller genom att ange webbadressen till en viss artefakt som ska installeras. Beroendet kan slutligen göras villkorligt med hjälp av miljömarkörer.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746727/"
+  },
+  {
+    "id": 214746728,
+    "source": "Grammar",
+    "before": "",
+    "after": "Grammatik",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746728/"
+  }
+]

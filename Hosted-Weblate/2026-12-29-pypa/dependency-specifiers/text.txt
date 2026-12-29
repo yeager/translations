@@ -1,0 +1,35 @@
+Verktyg BÖR i första hand visa det ursprungliga, icke-normaliserade namnet för användare. Om dubbletter upptäcks efter normalisering BÖR verktygen rapportera ett fel.
+Kravlistor, alltså värdena i ``[dependency-groups]``, får innehålla strängar, tabeller (``dict`` i Python) eller en blandning av strängar och tabeller. Strängar måste vara giltiga :ref:`beroendeangivelser <dependency-specifiers>` och tabeller måste vara giltiga gruppinkluderingar.
+Inkludering av beroendegrupp
+En inkludering av en beroendegrupp inkluderar en annan beroendegrupp i den aktuella gruppen.
+En inkludering är en tabell med exakt en nyckel, ``"include-group"``, vars värde är en sträng med namnet på en annan beroendegrupp.
+Inkluderingar definieras som exakt likvärdiga med innehållet i den namngivna beroendegruppen, infogat i den aktuella gruppen där inkluderingen står. Om exempelvis ``foo = ["a", "b"]`` är en grupp och ``bar = ["c", {include-group = "foo"}, "d"]`` är en annan, bör ``bar`` bli ``["c", "a", "b", "d"]`` när inkluderingarna expanderas.
+Inkluderingar av beroendegrupper kan ange samma paket flera gånger. Verktyg BÖR INTE ta bort dubbletter eller på annat sätt ändra innehållet i listan som inkluderingen ger. Betrakta till exempel följande tabell:
+Det upplösta värdet för ``all`` BÖR vara ``["foo", "foo", "foo>1.0", "foo<1.0"]``. Verktyg bör hantera en sådan lista precis som andra fall där de ombeds behandla samma krav flera gånger med olika versionsbegränsningar.
+Inkluderingar av beroendegrupper får inkludera grupper som själva innehåller inkluderingar. Då bör även dessa expanderas. Inkluderingar av beroendegrupper FÅR INTE bilda cykler, och verktyg BÖR rapportera ett fel om de upptäcker en cykel.
+Paketbygge
+Byggbakändar FÅR INTE inkludera data från beroendegrupper som paketmetadata i byggda distributioner. Det innebär att filerna ``PKG-INFO`` i källkodsdistributioner och ``METADATA`` i wheel-filer inte bör innehålla fält med beroendegrupper som kan refereras till.
+Det är däremot giltigt att använda beroendegrupper vid beräkning av dynamiska metadata, och filer med namnet ``pyproject.toml`` som ingår i källkodsdistributioner kommer fortfarande att innehålla ``[dependency-groups]``. Tabellens innehåll ingår dock inte i gränssnitten för ett byggt paket.
+Installation av beroendegrupper och extras
+Det finns ingen syntax eller något gränssnitt som definieras av specifikationen för att installera eller hänvisa till beroendegrupper. Verktygen förväntas tillhandahålla särskilda gränssnitt för detta.
+Verktyg FÅR erbjuda samma eller liknande gränssnitt för beroendegrupper som för hantering av extras. Verktygsutvecklare bör känna till att specifikationen inte förbjuder en extra funktion med samma namn som en beroendegrupp. Användare avråds däremot från att skapa beroendegrupper med namn som matchar extras, och verktyg FÅR behandla sådana namnlikheter som fel.
+Validering och kompatibilitet
+Verktyg som stöder beroendegrupper kan vilja validera data innan de används. Vid sådan validering bör utvecklare beakta att specifikationen kan utökas i framtiden, så att verktygen inte rapporterar fel eller varningar i onödan.
+Verktyg BÖR rapportera fel när de utvärderar eller behandlar okända data i beroendegrupper.
+Verktyg BÖR INTE validera innehållet i *alla* beroendegrupper i förväg om de inte behöver göra det.
+Det innebär att de flesta verktyg med följande data bör tillåta att gruppen ``foo`` används och bara rapportera fel om gruppen ``bar`` används:
+Det finns flera kända fall där verktyg har goda skäl att vara striktare. Linterverktyg och validerare är exempel, eftersom deras syfte är att validera innehållet i alla beroendegrupper.
+Referensimplementation
+Följande referensimplementation skriver innehållet i en beroendegrupp till standardutmatningen med radbrytningar som avskiljare. Utdata är därför giltiga ``requirements.txt``-data.
+Oktober 2024: Specifikationen godkändes genom :pep:`735`.
+Beroendeangivelser
+Det här dokumentet definierar formatet för att ange beroenden till andra projekt. Språket är ett kompakt, radbaserat format som anpassats från formatet som ursprungligen användes i ``pip``-kravfiler.
+Ett beroende gör det möjligt för verktyg som pip [#pip]_ att hitta rätt paket att installera. Ibland räcker det att ange ett namn, ibland behövs en exakt hänvisning till en viss fil. Beroenden kan också vara relevanta bara på en viss plattform eller begränsade till vissa versioner. Språket gör det möjligt att beskriva alla dessa fall.
+Hur strikta eller tillåtande verktyg bör vara när de behandlar beroendeangivelser beror i hög grad på verktygets roll i det större ekosystemet:
+publiceringsverktyg och indexservrar BÖR vara strikta när de behandlar nya utgåvor, för att uppmuntra alltmer konsekventa publicerade angivelser
+låsnings- och installationsverktyg FÅR vara tillåtande när de behandlar äldre paket, som kan innehålla beroendeangivelser som det finns fog för att betrakta som meningslösa
+Alla språkets funktioner visade med en namnbaserad sökning::
+En minimal URL-baserad sökning::
+Begrepp
+En beroendespecifikation anger alltid ett distributionsnamn. Den kan innehålla extras, som utökar den namngivna distributionens beroenden för att aktivera valfria funktioner. Den installerade versionen kan styras med versionsgränser eller genom att ange webbadressen till en viss artefakt som ska installeras. Beroendet kan slutligen göras villkorligt med hjälp av miljömarkörer.
+Grammatik
