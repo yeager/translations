@@ -1,0 +1,1209 @@
+npm notice run libreget@1.0.2 check
+npm notice run svelte-kit sync && svelte-check --tsconfig ./tsconfig.json
+Loading svelte-check in workspace: /tmp/libreget-followup-test-eKA2PZ
+Getting Svelte diagnostics...
+
+/tmp/libreget-followup-test-eKA2PZ/src/components/hotmart/CourseCard.svelte:325:3
+Warn: Unused CSS selector ".btn-spinner"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .btn-spinner {
+    width: 14px;
+
+/tmp/libreget-followup-test-eKA2PZ/src/components/nami/HistoryManager.svelte:341:3
+Warn: Unused CSS selector ".hm-media-fallback"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .hm-media-fallback {
+    width: 100%;
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/components/cookies/CookieBucketCard.svelte:224:1
+Warn: noninteractive element cannot have nonnegative tabIndex value
+https://svelte.dev/e/a11y_no_noninteractive_tabindex (svelte)
+
+<article
+  class="bucket-card"
+  class:disabled-bucket={!bucketEnabled}
+  class:selectable={!!onToggleSelection && !!primaryAccount}
+  class:selected={!!primaryAccount && !!selected[keyFor(primaryAccount.slug)]}
+  data-status={status}
+  role={onToggleSelection && primaryAccount ? "button" : undefined}
+  tabindex={onToggleSelection && primaryAccount ? 0 : undefined}
+  onclick={handleCardClick}
+  onkeydown={handleCardKeydown}
+>
+  <PlatformLogo kind={bucket.platform_kind as never} domain={bucket.domain} size={56} />
+
+  <div class="meta">
+    <div class="top-row">
+      {#if isEditing}
+        <input
+          bind:this={inputRef}
+          class="alias-input"
+          bind:value={editValue}
+          onkeydown={onAliasKey}
+          onblur={commitEdit}
+          aria-label={$t("settings.cookies.alias_aria") as string}
+        />
+      {:else}
+        <button
+          type="button"
+          class="alias-display"
+          onclick={startEdit}
+          aria-label={$t("settings.cookies.alias_edit_aria") as string}
+        >
+          <span class="alias-text">{primaryAccount?.alias ?? bucket.domain}</span>
+          <svg class="pencil" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </button>
+      {/if}
+      {#if onToggleEnabled}
+        <label class="bucket-enabled-toggle" title={bucketEnabled ? "Use cookies for this domain" : "Cookies disabled for this domain"}>
+          <input
+            type="checkbox"
+            checked={bucketEnabled}
+            onchange={(e) => onToggleEnabled?.(bucket.domain, e.currentTarget.checked)}
+          />
+          <span>{bucketEnabled ? "Enabled" : "Disabled"}</span>
+        </label>
+      {/if}
+    </div>
+
+    <p class="platform-line">
+      <span class="platform-name">{platformDisplayName(bucket.platform_kind, bucket.domain)}</span>
+      <span class="sep">·</span>
+      <span class="domain">{bucket.domain}</span>
+      {#if primaryAccount}
+        <span class="sep">·</span>
+        <span class="count">{$t("settings.cookies.count_cookies", { count: String(primaryAccount.cookie_count) })}</span>
+      {/if}
+    </p>
+
+    {#if sourceUrl}
+      <p class="source-line">
+        <span class="source-label">{$t("settings.cookies.captured_from")}</span>
+        <button type="button" class="source-link" onclick={openSourceUrl} title={sourceUrl}>
+          {sourceUrl}
+        </button>
+      </p>
+    {/if}
+
+    {#if primaryAccount}
+      <p class="time-line">
+        <span>{fmtAgo(primaryAccount.captured_at_ms)}</span>
+        {#if primaryAccount.source_label}
+          <span class="sep">·</span>
+          <span class="via">{$t("settings.cookies.via_label", { label: primaryAccount.source_label })}</span>
+        {/if}
+        {#if primaryHealth && primaryHealth.status !== "fresh"}
+          <span class="sep">·</span>
+          {#if primaryHealth.status === "expired"}
+            <span class="expiry expired">{$t("settings.cookies.expired")}</span>
+          {:else}
+            <span class="expiry stale">{$t("settings.cookies.expires_in", { days: String(primaryHealth.expires_in_days) })}</span>
+          {/if}
+        {/if}
+      </p>
+    {/if}
+
+    {#if primaryAccount}
+      <div class="actions">
+        {#if onToggleSelection}
+          <label class="select-account">
+            <input
+              type="checkbox"
+              checked={!!selected[keyFor(primaryAccount.slug)]}
+              onchange={(e) => onToggleSelection?.(bucket.domain, primaryAccount.slug, e.currentTarget.checked)}
+            />
+          </label>
+        {/if}
+        <button type="button" class="ghost-btn" onclick={() => onView(bucket.domain, primaryAccount.slug)}>
+          {$t("settings.cookies.action_view")}
+        </button>
+        <button type="button" class="ghost-btn" onclick={() => onExport(bucket.domain, primaryAccount.slug)}>
+          {$t("settings.cookies.action_export")}
+        </button>
+        <button type="button" class="ghost-btn" onclick={() => startEdit()}>
+          {$t("settings.cookies.action_rename")}
+        </button>
+        {#if onTest}
+          <button
+            type="button"
+            class="ghost-btn"
+            disabled={testing[`${bucket.domain}__${primaryAccount.slug}`]}
+            onclick={() => onTest?.(bucket.domain, primaryAccount.slug)}
+          >
+            {testing[`${bucket.domain}__${primaryAccount.slug}`]
+              ? $t("settings.cookies.test_running")
+              : $t("settings.cookies.action_test")}
+          </button>
+        {/if}
+        <button type="button" class="ghost-btn danger" onclick={() => onClear(bucket.domain, primaryAccount.slug)}>
+          {$t("settings.cookies.action_clear")}
+        </button>
+      </div>
+    {/if}
+
+    {#if extraAccounts.length > 0}
+      <ul class="extra-accounts">
+        {#each extraAccounts as account (account.slug)}
+          <li
+            class="extra-account"
+            class:selectable={!!onToggleSelection}
+            class:selected={!!selected[keyFor(account.slug)]}
+            role={onToggleSelection ? "button" : undefined}
+            tabindex={onToggleSelection ? 0 : undefined}
+            onclick={(e) => handleExtraAccountClick(e, account.slug)}
+            onkeydown={(e) => handleExtraAccountKeydown(e, account.slug)}
+          >
+            {#if onToggleSelection}
+              <label class="select-extra">
+                <input
+                  type="checkbox"
+                  checked={!!selected[keyFor(account.slug)]}
+                  onchange={(e) => onToggleSelection?.(bucket.domain, account.slug, e.currentTarget.checked)}
+                />
+              </label>
+            {/if}
+            <span class="extra-alias">{account.alias}</span>
+            <span class="extra-count">{$t("settings.cookies.count_cookies", { count: String(account.cookie_count) })}</span>
+            <div class="extra-actions">
+              <button type="button" class="mini-btn" onclick={() => onView(bucket.domain, account.slug)} aria-label={$t("settings.cookies.action_view") as string}>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button type="button" class="mini-btn" onclick={() => onExport(bucket.domain, account.slug)} aria-label={$t("settings.cookies.action_export") as string}>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              </button>
+              <button type="button" class="mini-btn danger" onclick={() => onClear(bucket.domain, account.slug)} aria-label={$t("settings.cookies.action_clear") as string}>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    {/if}
+
+    {#if onAddAccount && primaryAccount}
+      <button type="button" class="add-account-btn" onclick={() => onAddAccount(bucket.domain)}>
+        + {$t("settings.cookies.add_account_label")}
+      </button>
+    {/if}
+  </div>
+
+  <div class="status-dot" data-state={status} title={statusLabel} aria-label={statusLabel}></div>
+</article>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/components/cookies/CookieBucketCard.svelte:352:11
+Warn: noninteractive element cannot have nonnegative tabIndex value
+https://svelte.dev/e/a11y_no_noninteractive_tabindex (svelte)
+        {#each extraAccounts as account (account.slug)}
+          <li
+            class="extra-account"
+            class:selectable={!!onToggleSelection}
+            class:selected={!!selected[keyFor(account.slug)]}
+            role={onToggleSelection ? "button" : undefined}
+            tabindex={onToggleSelection ? 0 : undefined}
+            onclick={(e) => handleExtraAccountClick(e, account.slug)}
+            onkeydown={(e) => handleExtraAccountKeydown(e, account.slug)}
+          >
+            {#if onToggleSelection}
+              <label class="select-extra">
+                <input
+                  type="checkbox"
+                  checked={!!selected[keyFor(account.slug)]}
+                  onchange={(e) => onToggleSelection?.(bucket.domain, account.slug, e.currentTarget.checked)}
+                />
+              </label>
+            {/if}
+            <span class="extra-alias">{account.alias}</span>
+            <span class="extra-count">{$t("settings.cookies.count_cookies", { count: String(account.cookie_count) })}</span>
+            <div class="extra-actions">
+              <button type="button" class="mini-btn" onclick={() => onView(bucket.domain, account.slug)} aria-label={$t("settings.cookies.action_view") as string}>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button type="button" class="mini-btn" onclick={() => onExport(bucket.domain, account.slug)} aria-label={$t("settings.cookies.action_export") as string}>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              </button>
+              <button type="button" class="mini-btn danger" onclick={() => onClear(bucket.domain, account.slug)} aria-label={$t("settings.cookies.action_clear") as string}>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </li>
+        {/each}
+
+/tmp/libreget-followup-test-eKA2PZ/src/components/settings/SettingsTypography.svelte:365:25
+Warn: `<a>` element should have an href attribute
+https://svelte.dev/e/a11y_missing_attribute (svelte)
+        <p class="preview-body">
+          O coração tem <a class="preview-link">[[câmaras cardíacas]]</a>
+          divididas em átrios e ventrículos. O ventrículo esquerdo é mais musculoso
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/ResizeBar.svelte:14:20
+Warn: This reference only captures the initial value of `defaultWidth`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally (svelte)
+  let startX = 0;
+  let startWidth = defaultWidth;
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramAccountPanel.svelte:179:5
+Warn: Non-interactive element `<aside>` cannot have interactive role 'dialog'
+https://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role (svelte)
+  >
+    <aside class="panel" role="dialog" aria-modal="true" aria-label={$t("telegram.accounts.aria_manage")}>
+      <header class="panel-header">
+        <div>
+          <h2>{$t("telegram.accounts.title")}</h2>
+          <p class="subtitle">{$t("telegram.accounts.subtitle")}</p>
+        </div>
+        <button type="button" class="icon-btn" onclick={close} aria-label={$t("common.close")}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="body">
+        {#if loading}
+          <div class="status"><span class="spinner"></span></div>
+        {:else if error}
+          <div class="status status-error">{error}</div>
+        {:else}
+          <section class="active-card">
+            <span class="section-label">{$t("telegram.accounts.active_account")}</span>
+            <div class="active-row">
+              <div class="active-avatar">
+                {me ? initials(`${me.first_name} ${me.last_name ?? ""}`.trim() || sessionPhone) : "?"}
+              </div>
+              <div class="active-info">
+                <span class="active-name">
+                  {#if me}
+                    {me.first_name}{me.last_name ? " " + me.last_name : ""}
+                  {:else}
+                    {sessionPhone || $t("telegram.accounts.local_session")}
+                  {/if}
+                </span>
+                <span class="active-meta">
+                  {#if sessionPhone}{sessionPhone}{/if}
+                  {#if me?.username}<span class="dot">·</span>@{me.username}{/if}
+                </span>
+              </div>
+              <span class="active-badge">{$t("telegram.accounts.badge_active")}</span>
+            </div>
+            <button
+              type="button"
+              class="primary-btn"
+              onclick={openSaveDialog}
+              disabled={!sessionPhone && !me}
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                <path d="M17 21v-8H7v8M7 3v5h8" />
+              </svg>
+              {$t("telegram.accounts.save_as_profile")}
+            </button>
+          </section>
+
+          <section>
+            <div class="section-row">
+              <span class="section-label">{$t("telegram.accounts.saved_profiles")}</span>
+              <span class="section-count">{profiles.length}</span>
+            </div>
+            {#if profiles.length === 0}
+              <div class="empty-state">
+                <p class="empty-title">{$t("telegram.accounts.no_profiles")}</p>
+                <p class="empty-desc">
+                  {$t("telegram.accounts.no_profiles_desc")}
+                </p>
+              </div>
+            {:else}
+              <ul class="profile-list">
+                {#each profiles as p (p.id)}
+                  <li class="profile-card">
+                    {#if renameId === p.id}
+                      <form
+                        class="rename-row"
+                        onsubmit={(e) => { e.preventDefault(); commitRename(); }}
+                      >
+                        <input
+                          type="text"
+                          class="input"
+                          bind:value={renameLabel}
+                          disabled={renameBusy}
+                          autofocus
+                        />
+                        <button type="submit" class="ghost-btn" disabled={renameBusy || !renameLabel.trim()}>OK</button>
+                        <button type="button" class="ghost-btn" onclick={() => (renameId = null)} disabled={renameBusy}>{$t("common.cancel")}</button>
+                      </form>
+                    {:else}
+                      <div class="profile-row">
+                        <div class="profile-avatar">{initials(p.label)}</div>
+                        <div class="profile-info">
+                          <span class="profile-label">{p.label}</span>
+                          <span class="profile-meta">
+                            {#if p.phone_redacted}{p.phone_redacted}{:else}—{/if}
+                            <span class="dot">·</span>
+                            {$t("telegram.accounts.created_at", { date: fmtDate(p.created_at) })}
+                          </span>
+                        </div>
+                      </div>
+                      <div class="profile-actions">
+                        <button type="button" class="ghost-btn" onclick={() => startRename(p)}>{$t("telegram.accounts.rename")}</button>
+                        <button type="button" class="primary-btn small" onclick={() => (confirmRestoreId = p.id)}>
+                          {$t("telegram.accounts.activate")}
+                        </button>
+                        <button type="button" class="danger-btn small" onclick={() => (confirmDeleteId = p.id)} aria-label={$t("telegram.accounts.remove")}>
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6l-2 14a2 2 0 01-2 2H9a2 2 0 01-2-2L5 6" />
+                          </svg>
+                        </button>
+                      </div>
+                    {/if}
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+          </section>
+
+          <section>
+            <div class="section-row">
+              <span class="section-label">{$t("telegram.accounts.backups")}</span>
+              <button type="button" class="ghost-btn" onclick={backupNow} disabled={actionBusy || (!sessionPhone && !me)}>
+                {$t("telegram.accounts.create_backup")}
+              </button>
+            </div>
+            {#if backups.length === 0}
+              <p class="empty-text">{$t("telegram.accounts.no_backups")}</p>
+            {:else}
+              <ul class="backup-list">
+                {#each backups as b (b.name)}
+                  <li class="backup-item">
+                    <span class="backup-name">{b.name}</span>
+                    <span class="backup-date">{fmtDate(b.modified_at)}</span>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+          </section>
+        {/if}
+      </div>
+    </aside>
+  </div>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramAccountPanel.svelte:260:27
+Warn: Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus (svelte)
+                          disabled={renameBusy}
+                          autofocus
+                        />
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramAccountPanel.svelte:338:13
+Warn: Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus (svelte)
+            disabled={saveBusy}
+            autofocus
+            required
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/player/ChaptersList.svelte:112:5
+Warn: Also define the standard property 'line-clamp' for compatibility (css)
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramMediaPlayer.svelte:34:20
+Warn: This reference only captures the initial value of `initialIdx`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally (svelte)
+
+  let idx = $state(initialIdx);
+  let streamUrl = $state("");
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramMediaPlayer.svelte:479:5
+Warn: Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+    <!-- svelte-ignore a11y_no_static_element_interactions a11y_click_events_have_key_events -->
+    <div
+      class="stage"
+      onpointerdown={onStagePointerDown}
+      onpointermove={onStagePointerMove}
+      onpointerup={onStagePointerUp}
+      onpointercancel={onStagePointerUp}
+      onclick={onStageClick}
+    >
+      {#if loading}
+        <p class="muted">{$t("study.common.loading")}</p>
+      {:else if error}
+        <p class="error small">{error}</p>
+      {:else if kind === "video" && streamUrl}
+        {#key streamUrl}
+          <div class="media-player-wrap">
+            <PlayerShell
+              videoSrc={streamUrl}
+              title={item.file_name}
+              courseTitle={chat.title}
+              backHref=""
+              durationMs={null}
+              initialSeconds={resumePosition ?? 0}
+              initialPlaybackSpeed={playbackRate}
+              subtitles={[]}
+              audioTracks={[]}
+              skipGaps={null}
+              thumbnails={[]}
+              settings={null}
+              selectedSubtitleLang={null}
+              selectedAudioLang={null}
+              theaterMode={false}
+              onTimeUpdate={() => onTimeUpdate()}
+              onSeek={() => {}}
+              onPlay={() => {}}
+              onPause={() => {}}
+              onEnded={onEnded}
+              onLoadedMetadata={onMediaLoaded}
+              onSubtitleChange={() => {}}
+              onAudioChange={() => {}}
+              onSpeedChange={(s) => setSpeed(s)}
+              onSkipGap={() => {}}
+              onTheaterToggle={() => {}}
+              onClose={onClose}
+              onVideoEl={(el) => (videoEl = el)}
+            />
+          </div>
+        {/key}
+      {:else if kind === "audio" && streamUrl}
+        {#key streamUrl}
+          <audio
+            bind:this={audioEl}
+            class="media-audio"
+            src={streamUrl}
+            controls
+            autoplay
+            onloadedmetadata={onMediaLoaded}
+            ontimeupdate={onTimeUpdate}
+            onended={onEnded}
+            onratechange={onRateChange}
+          ></audio>
+        {/key}
+      {:else if kind === "image" && streamUrl}
+        <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_element_interactions -->
+        <img
+          class="media-img"
+          class:zoomed={zoomScale > 1}
+          src={streamUrl}
+          alt={item.file_name}
+          style:transform={zoomScale > 1 ? `scale(${zoomScale})` : "scale(1)"}
+          style:transform-origin="{zoomOriginX}% {zoomOriginY}%"
+          onclick={onImageClickCapture}
+        />
+      {:else if kind === "webpage" && item.webpage}
+        {#if webpageEmbedUrl}
+          <iframe
+            class="media"
+            src={webpageEmbedUrl}
+            title={item.webpage.title ?? item.webpage.url}
+            allowfullscreen
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        {:else}
+          <div class="webpage-card">
+            <h3>{item.webpage.title ?? item.webpage.url}</h3>
+            {#if item.webpage.site_name}
+              <p class="muted small">{item.webpage.site_name}</p>
+            {/if}
+            {#if item.webpage.description}
+              <p>{item.webpage.description}</p>
+            {/if}
+            <a class="ghost-btn" href={item.webpage.url} target="_blank" rel="noreferrer noopener">
+              {$t("study.library.telegram.webpage_open_external")}
+            </a>
+          </div>
+        {/if}
+      {:else}
+        <div class="not-playable">
+          {#if item.file_name.toLowerCase().endsWith(".pdf") || item.file_name.toLowerCase().endsWith(".epub")}
+            <p class="muted">{$t("study.library.telegram.player_book_hint")}</p>
+          {:else}
+            <p class="muted">{$t("study.library.telegram.player_not_playable")}</p>
+          {/if}
+          {#if onDownload}
+            <button type="button" class="ghost-btn" onclick={() => onDownload?.(item)}>
+              ↓ {$t("study.library.telegram.downloads.download")}
+            </button>
+          {/if}
+        </div>
+      {/if}
+    </div>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramMediaPlayer.svelte:598:9
+Warn: Visible, non-interactive element `<p>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events (svelte)
+        <!-- svelte-ignore a11y_no_noninteractive_element_interactions a11y_click_events_have_key_events -->
+        <p
+          class="caption-text"
+          onclick={(e) => {
+            e.stopPropagation();
+            captionExpanded = !captionExpanded;
+          }}
+        >
+          {item.caption}
+        </p>
+      </div>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramBrowser.svelte:5033:3
+Warn: Unused CSS selector ".keymap-modal"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .keymap-modal {
+    width: min(440px, 92vw);
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramBrowser.svelte:5036:3
+Warn: Unused CSS selector ".keymap-dl"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .keymap-dl {
+    display: grid;
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramBrowser.svelte:5044:3
+Warn: Unused CSS selector ".keymap-dl dt"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .keymap-dl dt {
+    color: var(--secondary);
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramBrowser.svelte:5051:3
+Warn: Unused CSS selector ".keymap-dl dd"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .keymap-dl dd {
+    margin: 0;
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramBrowser.svelte:5057:3
+Warn: Unused CSS selector ".keymap-dl kbd"
+https://svelte.dev/e/css_unused_selector (svelte)
+  }
+  .keymap-dl kbd {
+    padding: 2px 6px;
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramChannelDrawer.svelte:287:5
+Warn: Non-interactive element `<aside>` cannot have interactive role 'dialog'
+https://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role (svelte)
+  >
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label={$t("telegram.channel_drawer.aria_label", { title: chat.title })}>
+      <header class="drawer-header">
+        <div class="header-info">
+          {#if photo}
+            <img src={photo.startsWith("data:") ? photo : `data:image/jpeg;base64,${photo}`} alt={chat.title} class="header-avatar-img" />
+          {:else}
+            <div class="header-avatar">{chat.title.charAt(0).toUpperCase()}</div>
+          {/if}
+          <div class="header-text">
+            <h2>{chat.title}</h2>
+            <span class="header-meta">
+              {isChannel ? $t("telegram.channel_drawer.type_channel") : isGroup ? $t("telegram.channel_drawer.type_group") : $t("telegram.channel_drawer.type_private")}
+              {#if info?.participants_count}
+                · {$t("telegram.channel_drawer.members_count", { count: info.participants_count.toLocaleString() })}
+              {/if}
+              {#if info?.username}
+                · @{info.username}
+              {/if}
+            </span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn close-btn" onclick={close} aria-label={$t("common.close")}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      {#if !isPrivate}
+        <nav class="drawer-tabs" role="tablist">
+          <button
+            type="button"
+            class="tab-btn"
+            class:active={tab === "info"}
+            role="tab"
+            aria-selected={tab === "info"}
+            onclick={() => selectTab("info")}
+          >
+            {$t("telegram.channel_drawer.tab_info")}
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            class:active={tab === "members"}
+            role="tab"
+            aria-selected={tab === "members"}
+            onclick={() => selectTab("members")}
+          >
+            {$t("telegram.channel_drawer.tab_members")}
+          </button>
+        </nav>
+      {/if}
+
+      <div class="drawer-body">
+        {#if tab === "info" || isPrivate}
+          {#if infoLoading}
+            <div class="loading-section"><span class="spinner"></span></div>
+          {:else if infoError}
+            <div class="error-section">
+              <p class="error-msg">{infoError}</p>
+              <button type="button" class="button" onclick={loadInfo}>{$t("common.retry")}</button>
+            </div>
+          {:else if info}
+            {#if info.about}
+              <section class="info-block">
+                <span class="info-label">{$t("telegram.channel_drawer.about")}</span>
+                <p class="info-text">{info.about}</p>
+              </section>
+            {/if}
+
+            <section class="actions-grid">
+              <button type="button" class="action-row" onclick={toggleMute}>
+                <span class="action-icon">{muted ? "🔔" : "🔕"}</span>
+                <span class="action-label">{muted ? $t("telegram.channel_drawer.unmute") : $t("telegram.channel_drawer.mute")}</span>
+              </button>
+              <button type="button" class="action-row" onclick={togglePin}>
+                <span class="action-icon">{pinned ? "📌" : "📍"}</span>
+                <span class="action-label">{pinned ? $t("telegram.channel_drawer.unpin") : $t("telegram.channel_drawer.pin")}</span>
+              </button>
+              <button type="button" class="action-row" onclick={toggleArchive}>
+                <span class="action-icon">{archived ? "📂" : "📁"}</span>
+                <span class="action-label">{archived ? $t("telegram.channel_drawer.unarchive") : $t("telegram.channel_drawer.archive")}</span>
+              </button>
+              {#if isPrivate}
+                <button type="button" class="action-row" onclick={toggleBlock}>
+                  <span class="action-icon">{blocked ? "✓" : "🚫"}</span>
+                  <span class="action-label">{blocked ? $t("telegram.channel_drawer.unblock") : $t("telegram.channel_drawer.block")}</span>
+                </button>
+              {/if}
+            </section>
+
+            <section class="danger-zone">
+              <span class="info-label">{$t("telegram.channel_drawer.actions")}</span>
+              <button
+                type="button"
+                class="action-row danger"
+                onclick={() => { clearMode = "clear-me"; confirm.kind = "clear-history"; }}
+              >
+                <span class="action-icon">🧹</span>
+                <span class="action-label">{$t("telegram.channel_drawer.clear_history")}</span>
+              </button>
+              <button
+                type="button"
+                class="action-row danger"
+                onclick={() => { confirm.kind = "report"; }}
+              >
+                <span class="action-icon">⚠️</span>
+                <span class="action-label">{$t("telegram.channel_drawer.report")}</span>
+              </button>
+              {#if !isPrivate}
+                <button
+                  type="button"
+                  class="action-row danger"
+                  onclick={() => { confirm.kind = "leave"; }}
+                >
+                  <span class="action-icon">🚪</span>
+                  <span class="action-label">{isChannel ? $t("telegram.channel_drawer.leave_channel") : $t("telegram.channel_drawer.leave_group")}</span>
+                </button>
+                <button
+                  type="button"
+                  class="action-row danger"
+                  onclick={() => { confirm.kind = "delete-channel"; }}
+                >
+                  <span class="action-icon">🗑️</span>
+                  <span class="action-label">{isChannel ? $t("telegram.channel_drawer.delete_channel") : $t("telegram.channel_drawer.delete_group")}</span>
+                </button>
+              {/if}
+            </section>
+          {/if}
+        {:else if tab === "members"}
+          <section class="members-section">
+            <div class="members-filters">
+              {#each [
+                { key: "recent", label: $t("telegram.channel_drawer.filter_all") },
+                { key: "admins", label: $t("telegram.channel_drawer.filter_admins") },
+                { key: "bots", label: $t("telegram.channel_drawer.filter_bots") },
+                { key: "banned", label: $t("telegram.channel_drawer.filter_banned") },
+              ] as f}
+                <button
+                  type="button"
+                  class="filter-pill"
+                  class:active={participantsFilter === f.key}
+                  onclick={() => selectFilter(f.key as TelegramParticipantFilter)}
+                >
+                  {f.label}
+                </button>
+              {/each}
+            </div>
+            <input
+              type="text"
+              class="input"
+              placeholder={$t("telegram.channel_drawer.search_member_placeholder")}
+              bind:value={participantsSearch}
+              oninput={onSearchInput}
+            />
+            {#if participantsLoading}
+              <div class="loading-section"><span class="spinner"></span></div>
+            {:else if participantsError}
+              <div class="error-section">
+                <p class="error-msg">{participantsError}</p>
+                <button type="button" class="button" onclick={loadParticipants}>{$t("common.retry")}</button>
+              </div>
+            {:else if participants.length === 0}
+              <p class="empty-text">{$t("telegram.channel_drawer.no_members")}</p>
+            {:else}
+              <div class="members-meta">
+                {$t("telegram.channel_drawer.members_total", { count: participantsCount.toLocaleString() })}
+              </div>
+              <ul class="members-list">
+                {#each participants as p (p.user_id)}
+                  <li class="member-item">
+                    <div class="member-avatar">{p.first_name.charAt(0).toUpperCase() || p.username?.charAt(0).toUpperCase() || "?"}</div>
+                    <div class="member-info">
+                      <span class="member-name">{userDisplay(p)}</span>
+                      {#if p.username}
+                        <span class="member-username">@{p.username}</span>
+                      {/if}
+                    </div>
+                    {#if p.is_bot}
+                      <span class="role-badge bot">BOT</span>
+                    {/if}
+                    <span class="role-badge" class:role-creator={p.role === "creator"} class:role-admin={p.role === "admin"} class:role-banned={p.role === "banned"}>
+                      {roleLabel(p.role)}
+                    </span>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+          </section>
+        {/if}
+      </div>
+    </aside>
+  </div>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramChannelDrawer.svelte:317:9
+Warn: Non-interactive element `<nav>` cannot have interactive role 'tablist'
+https://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role (svelte)
+      {#if !isPrivate}
+        <nav class="drawer-tabs" role="tablist">
+          <button
+            type="button"
+            class="tab-btn"
+            class:active={tab === "info"}
+            role="tab"
+            aria-selected={tab === "info"}
+            onclick={() => selectTab("info")}
+          >
+            {$t("telegram.channel_drawer.tab_info")}
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            class:active={tab === "members"}
+            role="tab"
+            aria-selected={tab === "members"}
+            onclick={() => selectTab("members")}
+          >
+            {$t("telegram.channel_drawer.tab_members")}
+          </button>
+        </nav>
+      {/if}
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramCloneWizard.svelte:227:5
+Warn: Non-interactive element `<aside>` cannot have interactive role 'dialog'
+https://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role (svelte)
+  >
+    <aside class="panel" role="dialog" aria-modal="true" aria-label={$t("telegram.cloner.title")}>
+      <header class="panel-header">
+        <div>
+          <h2>{$t("telegram.cloner.title")}</h2>
+          <p class="subtitle">{$t("telegram.cloner.subtitle")}</p>
+        </div>
+        <button type="button" class="icon-btn" onclick={close} aria-label={$t("common.close")}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button
+          type="button"
+          class="tab"
+          class:active={view === "list"}
+          role="tab"
+          aria-selected={view === "list"}
+          onclick={() => (view = "list")}
+        >
+          {$t("telegram.cloner.tab_sessions", { count: sessions.length > 0 ? `(${sessions.length})` : "" })}
+        </button>
+        <button
+          type="button"
+          class="tab"
+          class:active={view === "new"}
+          role="tab"
+          aria-selected={view === "new"}
+          onclick={() => (view = "new")}
+        >
+          {$t("telegram.cloner.tab_new")}
+        </button>
+      </nav>
+
+      <div class="body">
+        {#if view === "new"}
+          <section class="form-section">
+            <label class="field">
+              <span class="field-label">{$t("telegram.cloner.field_source")}</span>
+              <select class="input" bind:value={sourceId}>
+                <option value={null}>{$t("telegram.cloner.select_source_placeholder")}</option>
+                {#each selectableChats() as c (c.id)}
+                  <option value={c.id}>{c.title}</option>
+                {/each}
+              </select>
+            </label>
+
+            <fieldset class="dest-fieldset">
+              <legend class="field-label">{$t("telegram.cloner.field_dest")}</legend>
+              <label class="radio-row">
+                <input type="radio" bind:group={destMode} value="auto" />
+                <div>
+                  <span class="radio-title">{$t("telegram.cloner.dest_create_new")}</span>
+                  <span class="radio-desc">{$t("telegram.cloner.dest_create_new_desc")}</span>
+                </div>
+              </label>
+              {#if destMode === "auto"}
+                <input
+                  type="text"
+                  class="input dest-title"
+                  placeholder={$t("telegram.cloner.dest_name_placeholder")}
+                  bind:value={destTitle}
+                />
+              {/if}
+              <label class="radio-row">
+                <input type="radio" bind:group={destMode} value="existing" />
+                <div>
+                  <span class="radio-title">{$t("telegram.cloner.dest_existing")}</span>
+                  <span class="radio-desc">{$t("telegram.cloner.dest_existing_desc")}</span>
+                </div>
+              </label>
+              {#if destMode === "existing"}
+                <select class="input dest-title" bind:value={destId}>
+                  <option value={null}>{$t("telegram.cloner.dest_select_placeholder")}</option>
+                  {#each selectableChats().filter((c) => c.id !== sourceId) as c (c.id)}
+                    <option value={c.id}>{c.title}</option>
+                  {/each}
+                </select>
+              {/if}
+            </fieldset>
+
+            <details class="advanced">
+              <summary>{$t("telegram.cloner.advanced_options")}</summary>
+              <div class="advanced-grid">
+                <label class="field">
+                  <span class="field-label">{$t("telegram.cloner.delay_label")}</span>
+                  <input type="number" class="input" min="0" max="60000" bind:value={delayMs} />
+                </label>
+                <label class="field">
+                  <span class="field-label">{$t("telegram.cloner.batch_size_label")}</span>
+                  <input type="number" class="input" min="1" max="100" bind:value={batchSize} />
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" bind:checked={limitEnabled} />
+                  <span>{$t("telegram.cloner.limit_enable")}</span>
+                </label>
+                {#if limitEnabled}
+                  <label class="field">
+                    <span class="field-label">{$t("telegram.cloner.limit_max")}</span>
+                    <input type="number" class="input" min="1" bind:value={limit} />
+                  </label>
+                {/if}
+                <label class="checkbox-row">
+                  <input type="checkbox" bind:checked={dropAuthor} />
+                  <span>{$t("telegram.cloner.drop_author")}</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" bind:checked={dropCaptions} />
+                  <span>{$t("telegram.cloner.drop_captions")}</span>
+                </label>
+              </div>
+            </details>
+
+            <div class="actions">
+              <button type="button" class="button" onclick={close} disabled={starting}>{$t("common.cancel")}</button>
+              <button
+                type="button"
+                class="button primary"
+                onclick={startClone}
+                disabled={starting || sourceId == null}
+              >
+                {starting ? $t("telegram.cloner.starting") : $t("telegram.cloner.start_btn")}
+              </button>
+            </div>
+          </section>
+        {:else}
+          <section class="sessions-section">
+            {#if loading}
+              <div class="status"><span class="spinner"></span></div>
+            {:else if error}
+              <div class="status status-error">{error}</div>
+            {:else if sessions.length === 0}
+              <div class="status">
+                <p>{$t("telegram.cloner.no_sessions")}</p>
+                <button type="button" class="button primary" onclick={() => (view = "new")}>{$t("telegram.cloner.create_new_btn")}</button>
+              </div>
+            {:else}
+              <ul class="session-list">
+                {#each sessions as s (s.id)}
+                  <li class="session-item">
+                    <div class="session-header">
+                      <div class="session-titles">
+                        <span class="session-source">{s.source_title}</span>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="session-arrow">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="session-dest">{s.dest_title}</span>
+                      </div>
+                      <span class="status-badge status-{s.status}">{statusLabel(s.status)}</span>
+                    </div>
+                    <div class="progress-outer">
+                      <div
+                        class="progress-inner"
+                        class:status-error={s.status === "error"}
+                        class:status-completed={s.status === "completed"}
+                        style:width="{pct(s)}%"
+                      ></div>
+                    </div>
+                    <div class="session-meta">
+                      <span>{$t("telegram.cloner.meta_messages", { cloned: s.cloned_count, total: s.total_collected || "?" })}</span>
+                      {#if s.failed_count > 0}<span class="failed">{$t("telegram.cloner.meta_failed", { count: s.failed_count })}</span>{/if}
+                      <span>{$t("telegram.cloner.meta_delay", { delay: s.options.delay_ms })}</span>
+                    </div>
+                    {#if s.error}
+                      <p class="session-error">{s.error}</p>
+                    {/if}
+                    <div class="session-actions">
+                      {#if s.status === "running"}
+                        <button type="button" class="button" onclick={() => pauseSession(s)}>{$t("telegram.cloner.btn_pause")}</button>
+                      {:else if s.status === "paused" || s.status === "error"}
+                        <button type="button" class="button primary" onclick={() => resumeSession(s)}>{$t("telegram.cloner.btn_resume")}</button>
+                      {/if}
+                      {#if s.status === "running" || s.status === "paused"}
+                        <button type="button" class="button danger" onclick={() => cancelSession(s)}>{$t("telegram.cloner.btn_cancel")}</button>
+                      {/if}
+                      {#if s.status !== "running"}
+                        <button type="button" class="button ghost" onclick={() => deleteSession(s)}>{$t("telegram.cloner.btn_remove")}</button>
+                      {/if}
+                    </div>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+          </section>
+        {/if}
+      </div>
+    </aside>
+  </div>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramCloneWizard.svelte:241:7
+Warn: Non-interactive element `<nav>` cannot have interactive role 'tablist'
+https://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role (svelte)
+
+      <nav class="tabs" role="tablist">
+        <button
+          type="button"
+          class="tab"
+          class:active={view === "list"}
+          role="tab"
+          aria-selected={view === "list"}
+          onclick={() => (view = "list")}
+        >
+          {$t("telegram.cloner.tab_sessions", { count: sessions.length > 0 ? `(${sessions.length})` : "" })}
+        </button>
+        <button
+          type="button"
+          class="tab"
+          class:active={view === "new"}
+          role="tab"
+          aria-selected={view === "new"}
+          onclick={() => (view = "new")}
+        >
+          {$t("telegram.cloner.tab_new")}
+        </button>
+      </nav>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/TelegramTransferPanel.svelte:52:5
+Warn: Non-interactive element `<aside>` cannot have interactive role 'dialog'
+https://svelte.dev/e/a11y_no_noninteractive_element_to_interactive_role (svelte)
+  >
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label={$t("telegram.transfers.title")}>
+      <header class="drawer-header">
+        <div>
+          <h2>{$t("telegram.transfers.title")}</h2>
+          <p class="subtitle">{$t("telegram.transfers.subtitle", { active: active.length, history: history.length })}</p>
+        </div>
+        <button type="button" class="icon-btn" onclick={close} aria-label={$t("common.close")}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="drawer-body">
+        <section>
+          <span class="section-label">{$t("telegram.transfers.in_progress")}</span>
+          {#if active.length === 0}
+            <p class="empty-text">{$t("telegram.transfers.no_active")}</p>
+          {:else}
+            <ul class="transfer-list">
+              {#each active as item (item.id)}
+                <li class="transfer-item">
+                  <div class="transfer-info">
+                    <span class="transfer-name">{item.fileName}</span>
+                    <span class="transfer-meta">{fmtSize(item.sizeBytes)} · {Math.round(item.percent)}%</span>
+                  </div>
+                  <div class="progress-outer">
+                    <div class="progress-inner" style:width="{Math.max(2, Math.min(100, item.percent))}%"></div>
+                  </div>
+                </li>
+              {/each}
+            </ul>
+          {/if}
+        </section>
+
+        <section>
+          <div class="section-row">
+            <span class="section-label">{$t("telegram.transfers.history")}</span>
+            {#if history.length > 0 && onClearHistory}
+              <button type="button" class="ghost-btn" onclick={onClearHistory}>{$t("telegram.transfers.clear_history")}</button>
+            {/if}
+          </div>
+          {#if history.length === 0}
+            <p class="empty-text">{$t("telegram.transfers.no_history")}</p>
+          {:else}
+            <ul class="transfer-list">
+              {#each history as item (item.id)}
+                <li class="transfer-item history-item">
+                  <span class="status-dot" class:status-error={item.status === "error"} class:status-done={item.status === "done"}></span>
+                  <div class="transfer-info">
+                    <span class="transfer-name">{item.fileName}</span>
+                    <span class="transfer-meta">
+                      {item.status === "done" ? $t("telegram.transfers.status_done") : $t("telegram.transfers.status_error")}
+                      · {fmtSize(item.sizeBytes)}
+                      {#if item.completedAt}· {fmtTime(item.completedAt)}{/if}
+                    </span>
+                    {#if item.error}<span class="transfer-error">{item.error}</span>{/if}
+                  </div>
+                </li>
+              {/each}
+            </ul>
+          {/if}
+        </section>
+      </div>
+    </aside>
+  </div>
+
+/tmp/libreget-followup-test-eKA2PZ/src/lib/telegram-components/player/BingeWatchingToast.svelte:13:36
+Warn: This reference only captures the initial value of `durationMs`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally (svelte)
+
+  let remaining = $state(Math.ceil(durationMs / 1000));
+  let cancelled = $state(false);
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/about/project/+page.svelte:74:3
+Warn: Unused CSS selector ".star-button"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .star-button {
+    display: inline-flex;
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/about/project/+page.svelte:91:3
+Warn: Unused CSS selector ".star-button svg"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .star-button svg {
+    pointer-events: none;
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/about/project/+page.svelte:98:5
+Warn: Unused CSS selector ".star-button:hover"
+https://svelte.dev/e/css_unused_selector (svelte)
+  @media (hover: hover) {
+    .star-button:hover {
+      background: var(--surface-hi);
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/about/project/+page.svelte:103:3
+Warn: Unused CSS selector ".star-button:active"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .star-button:active {
+    background: var(--fill-2);
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/about/project/+page.svelte:107:3
+Warn: Unused CSS selector ".star-button:focus-visible"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .star-button:focus-visible {
+    outline: var(--focus-ring);
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/downloads/+page.svelte:1477:3
+Warn: Unused CSS selector ".queue-drop-zone + .download-item"
+https://svelte.dev/e/css_unused_selector (svelte)
+  .queue-drop-zone + .queue-drop-zone .download-item,
+  .queue-drop-zone + .download-item,
+  .download-item + .queue-drop-zone .download-item {
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/downloads/+page.svelte:1478:3
+Warn: Unused CSS selector ".download-item + .queue-drop-zone .download-item"
+https://svelte.dev/e/css_unused_selector (svelte)
+  .queue-drop-zone + .download-item,
+  .download-item + .queue-drop-zone .download-item {
+    margin-top: var(--space-2);
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/downloads/+page.svelte:1501:3
+Warn: Unused CSS selector ".item-detail + .item-detail::before"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .item-detail + .item-detail::before,
+  .item-detail + .item-stats::before,
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/downloads/+page.svelte:1666:3
+Warn: Unused CSS selector ".phase-merging-badge"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .phase-merging-badge {
+    color: var(--accent-hi);
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/misc/file-clip/+page.svelte:174:9
+Warn: `<video>` elements must have a `<track kind="captions">`
+https://svelte.dev/e/a11y_media_has_caption (svelte)
+      <div class="player-wrap">
+        <video
+          bind:this={videoEl}
+          src={videoSrc}
+          controls
+          onloadedmetadata={onVideoLoaded}
+          ontimeupdate={onVideoTimeUpdate}
+          class="player"
+        ></video>
+        <div class="player-time mono">
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/telegram/+page.svelte:1610:11
+Warn: Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus (svelte)
+          disabled={createFolderBusy}
+          autofocus
+          required
+
+/tmp/libreget-followup-test-eKA2PZ/src/routes/telegram/+page.svelte:2011:3
+Warn: Unused CSS selector ".dialog-hint code"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  .dialog-hint code {
+    font-family: monospace;
+
+====================================
+svelte-check found 0 errors and 36 warnings in 17 files
