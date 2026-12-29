@@ -1,0 +1,26 @@
+# Woodpecker Swedish localization
+
+Local draft for the UI, based on the upstream English catalog in
+`web/src/assets/locales/en.json`. The English snapshot is included under
+`upstream/`. The Swedish catalog contains all 502 source strings.
+
+The official channel is Weblate. The component API reported
+`new_lang=contact` and the Swedish translation endpoint returned 404.
+Swedish must be enabled by the maintainers before this catalog can be
+submitted there. No GitHub translation PR was opened.
+
+## Review
+
+`context-review.tsv` records source, previous draft and revised wording.
+`terminology.tsv` records project-specific choices. The Swedish FOSS termbank
+contains alternative translations for different contexts. Its candidates are
+recorded in `qa/termbank-matches.tsv`; choices follow the CI/container context.
+
+The QA folder contains placeholder checks, l10n-lint, svlang, svlang
+consistency, Hunspell and gettext validation outputs. Technical names and
+identifiers produce spelling candidates. Automated checks do not establish
+semantic correctness. Contextual edits are recorded in the review table.
+The PO file is a validation representation only, not the upstream format.
+
+Use the JSON file for eventual Weblate import once the locale is available.
+Check the current English catalog again before importing.
