@@ -351,3 +351,5 @@ En ytterligare Heft-omgång har sparats och verifierats i Babblebirds offentliga
 Ytterligare 102 Heft-poster har sparats och verifierats i Babblebirds offentliga katalog. Inventeringen visar 4 813 översatta, 38 markerade för granskning och 5 532 saknade poster. Den samlade Heft-listan finns i qa/babblebird/heft-live-round.tsv. sync-live-round.py jämför fil, nyckel och engelsk källtext innan den synkroniserar lokala kataloger. Ingen publicering i Lufts huvudgren har verifierats.
 
 Sex nätverks- och säkerhetstexter har korrigerats och verifierats i Babblebird. Rutter i nätverksinställningarna benämns nu rutter. Meet Lufts kontroll anger Windows uttryckligen och installationsfelet beskriver säkerhetsetiketterna. Se qa/babblebird/network-security-live-round.tsv.
+
+Hefts samtliga 345 poster har nu en svensk översättning i Babblebirds offentliga katalog. Den senaste inventeringen för hela Luft visar 5 039 översatta, 38 markerade för granskning och 5 306 saknade poster. Den senaste Heft-omgången finns i qa/babblebird/heft-live-round-4.tsv. Pluraler och nästlade val kontrollerades efter sparandet.
