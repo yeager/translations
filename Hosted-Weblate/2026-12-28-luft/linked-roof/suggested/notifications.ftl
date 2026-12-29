@@ -15,3 +15,37 @@ calendar-source = Kalender
 post-cancel = Avbryt
 post-open = Öppna
 post-show-folder = Visa i mapp
+
+notifications-settings = Notisinställningar
+
+notifications-clear-app = Rensa notiser från { $app }
+
+notifications-send-reply = Skicka svar
+
+notifications-media-play = Spela upp
+
+notifications-media-pause = Pausa
+
+calendar-all-day = Hela dagen
+
+calendar-event-from = Från { $start }
+
+calendar-event-until = Till { $end }
+
+calendar-no-events = Inga händelser
+
+calendar-event-new = Ny händelse
+
+calendar-event-edit = Redigera händelse
+
+calendar-event-title = Titel
+
+calendar-event-title-example = Ring mamma i morgon kl. 9
+
+calendar-event-pick-time = Välj tid
+
+calendar-reminder-new = Ny påminnelse
+
+calendar-event-starts = Börjar
+
+calendar-event-ends = Slutar

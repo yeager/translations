@@ -367,3 +367,5 @@ Ytterligare tolv säkerhetstexter har verifierats. Skyddsfilens samlade omgång 
 Den samlade omgången för skyddsinställningar omfattar nu 109 nya verifierade texter. Secure Boot-variabler, USB-pluraler och SSH-beskrivningen finns kvar i Babblebirds Fluent-data. Inventeringen visar 5 383 översatta, 38 granskningsmarkerade och 4 962 saknade poster.
 
 Skyddsinställningarnas samtliga 449 poster har nu svensk text och ingen är granskningsmarkerad i Babblebirds offentliga data. 213 nya översättningar finns i protection-live-round.tsv och sex korrigerade granskningsposter i protection-review-transitions.tsv. Hela Luft har 5 495 översatta, 30 granskningsmarkerade och 4 858 saknade poster.
+
+I snabbinställningar och aviseringar har 24 nya poster sparats och verifierats. Roof-synkroniseringen jämför fil och engelsk källtext före uppdatering. Se quick-notifications-live-round.tsv och dess roof-sync-fil. Totalt visar Babblebird 5 519 översatta, 30 granskningsmarkerade och 4 834 saknade poster.
