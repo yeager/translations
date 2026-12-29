@@ -1,7 +1,7 @@
 ## Notifications from the AppImage sandbox
 
 sandbox-needs-more = { $app } kan behöva mer åtkomst
-sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från något den behöver.
+sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från att komma åt något den behöver.
 sandbox-device-body = Den försökte använda en USB- eller seriell enhet, som sandlådan inte ger den åtkomst till.
 sandbox-display-body = Appen fungerar bara med X11, som låter appar se varandras fönster och det du skriver. Du kan tillåta det i Schelf.
 sandbox-microphone-body = Appen försökte använda mikrofonen. Du kan tillåta det i Schelf.

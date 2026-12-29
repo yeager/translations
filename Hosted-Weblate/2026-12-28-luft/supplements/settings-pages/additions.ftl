@@ -1,7 +1,7 @@
 settings-page-post = Post
     .keywords = skicka filer, dela, i närheten, telefon, localsend, airdrop, ta emot, överföring, synlig
 settings-page-pen = Penna
-    .keywords = pekpenna, ritplatta, grafisk platta, wacom, ignorera handflator, högerhänt, vänsterhänt, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
+    .keywords = pekpenna, ritplatta, grafisk platta, wacom, ignorera handflator, hänthet, högerhänt, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
 settings-page-printers = Skrivare
     .keywords = skrivare, skriv ut, utskrift, testsida, bläck, toner, papper, airprint, skanner, utskriftskö, cups
 settings-page-extensions = Tillägg

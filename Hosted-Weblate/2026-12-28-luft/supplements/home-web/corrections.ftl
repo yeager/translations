@@ -8,3 +8,4 @@ home-security-sealed-text = Hela systemet är en enda signerad avbildning, och v
 home-security-updates-text = Uppdateringar hämtas i bakgrunden och börjar användas vid nästa omstart, allt på en gång. Du kan alltid välja den förra versionen när datorn startar.
 home-question-updates-answer = Hela systemet uppdateras på en gång i bakgrunden och den nya versionen börjar användas vid nästa omstart. Om något inte stämmer kan du välja den förra versionen när datorn startar.
 home-app-magpie-detail = Öppnar foton, videor, låtar, PDF-filer och teckensnitt. Med piltangenterna når du resten av mappens innehåll.
+home-security-updates = Uppdateringar som inte kan slå ut systemet

@@ -63,7 +63,7 @@ index 8480894..dae690e 100644
  paper-grid = Rutig
  paper-dotted = Prickad
 diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/desktop/locales/sv/desktop.ftl
-index 73b321c..82de5f0 100644
+index 73b321c..5395d0b 100644
 --- a/apps/store/meet/desktop/locales/sv/desktop.ftl
 +++ b/apps/store/meet/desktop/locales/sv/desktop.ftl
 @@ -97,10 +97,11 @@ check-start-entries = { $count ->
@@ -87,7 +87,7 @@ index 73b321c..82de5f0 100644
  drive-start-no-guid = Startpartitionen saknar GUID
  drive-live-no-guid = Live-partitionen saknar GUID
 -drive-box-no-guid = Flyttlådan saknar GUID
-+drive-box-no-guid = Flyttpartitionen saknar GUID
++drive-box-no-guid = Partitionen för flyttade filer saknar GUID
  drive-guid-unreadable = Partitionens GUID går inte att läsa
  drive-not-gpt = Diskens partitionstabell är inte GPT
  drive-start-no-volume = Startpartitionen har ingen volym
@@ -5583,11 +5583,13 @@ index e69de29..86fe254 100644
 +
 +schelf-managed-downloaded = Din organisation tillåter bara att apparna som levereras med datorn körs
 diff --git a/apps/system/schelf/sandbox/locales/sv/sandbox.ftl b/apps/system/schelf/sandbox/locales/sv/sandbox.ftl
-index 84f521c..8ef06c9 100644
+index 84f521c..2aabe11 100644
 --- a/apps/system/schelf/sandbox/locales/sv/sandbox.ftl
 +++ b/apps/system/schelf/sandbox/locales/sv/sandbox.ftl
-@@ -2,3 +2,19 @@ sandbox-needs-more = { $app } kan behöva mer åtkomst
- sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från något den behöver.
+@@ -1,4 +1,20 @@
+ sandbox-needs-more = { $app } kan behöva mer åtkomst
+-sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från något den behöver.
++sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från att komma åt något den behöver.
  sandbox-device-body = Den försökte använda en USB- eller seriell enhet, som sandlådan inte ger den åtkomst till.
  sandbox-review = Granska åtkomst
 +
@@ -6030,7 +6032,7 @@ index 4995c17..62579b3 100644
  installer-boot-menu-failed = Det gick inte att lägga Lufts startmeny på EFI-systempartitionen
  installer-key-queue-failed = Det gick inte att förbereda Lufts Secure Boot-nyckel för nästa omstart
 diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/sv/setup.ftl
-index 57ef65a..6a5109e 100644
+index 57ef65a..5650e5b 100644
 --- a/apps/system/setup/locales/sv/setup.ftl
 +++ b/apps/system/setup/locales/sv/setup.ftl
 @@ -76,9 +76,9 @@ setup-destination-meet-drive-description = Meet Luft har redan gjort platsen på
@@ -6050,7 +6052,7 @@ index 57ef65a..6a5109e 100644
  setup-replace-blocked-encrypted = Systemet är krypterat, så det går ännu inte att ersätta det och behålla dina filer.
  setup-replace-blocked-single = Dina filer delar partition med systemet, så det går ännu inte att ersätta det och behålla dem.
 -setup-replace-blocked-layout = Disken är indelad på ett sätt som Luft inte kan ersätta ännu.
-+setup-replace-blocked-layout = Diskens partitionsindelning kan ännu inte ersättas av Luft.
++setup-replace-blocked-layout = Luft kan ännu inte ersätta systemet med den här partitionsindelningen.
  setup-replace-blocked-startup = EFI-systempartitionen är för liten för Luft, och det finns ingen /boot-partition att använda i stället.
  setup-replace-blocked-no-account = Det finns inget konto att ta med.
  setup-replace-blocked-full = Dess disk har för lite ledigt utrymme för Luft. Frigör ungefär { $size } på den och starta sedan Luft igen.
@@ -6336,7 +6338,7 @@ index 24d76a7..e0f52de 100644
      [one] Ett konto kan bara öppna apparna som organisationen valt
     *[other] { $count } konton kan bara öppna apparna som organisationen valt
 diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/settings-pages/locales/sv/pages.ftl
-index 3c723c2..cb84ef3 100644
+index 3c723c2..be1d588 100644
 --- a/packages/web/settings-pages/locales/sv/pages.ftl
 +++ b/packages/web/settings-pages/locales/sv/pages.ftl
 @@ -14,7 +14,7 @@ settings-page-power = Energi och batteri
@@ -6344,7 +6346,7 @@ index 3c723c2..cb84ef3 100644
  settings-page-input = Inmatning
  settings-page-pen = Penna
 -    .keywords = pekpenna, ritplatta, grafisk platta, wacom, handflateavvisning, hänthet, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
-+    .keywords = pekpenna, ritplatta, grafisk platta, wacom, ignorera handflator, hänthet, högerhänt, vänsterhänt, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
++    .keywords = pekpenna, ritplatta, grafisk platta, wacom, ignorera handflator, hänthet, högerhänt, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
  settings-page-printers = Skrivare
      .keywords = skrivare, skriv ut, utskrift, testsida, bläck, toner, papper, airprint, skanner, utskriftskö, cups
  settings-page-appearance = Utseende
@@ -6397,7 +6399,7 @@ index def0f3e..c8ba4d2 100644
  brand-rule-space = Lämna utrymme runt den, minst halva dess höjd på varje sida.
  brand-rule-background = Använd den mörka logotypen på ljusa bakgrunder och den ljusa på mörka. Över foton väljer du den som syns bäst.
 diff --git a/web/site/locales/sv/home.ftl b/web/site/locales/sv/home.ftl
-index e6bf458..b0d5a92 100644
+index e6bf458..9f15db8 100644
 --- a/web/site/locales/sv/home.ftl
 +++ b/web/site/locales/sv/home.ftl
 @@ -9,7 +9,7 @@ home-desktop-alt = Luft-skrivbordet med Rover, Inställningar och Terminal öppn
@@ -6418,6 +6420,15 @@ index e6bf458..b0d5a92 100644
  home-app-draft = Text och kod
  home-app-draft-detail = Över hundra språk, flera markörer och en Markdown-förhandsvisning, och den kommer ihåg var du slutade.
  home-app-terminal = Terminal
+@@ -69,7 +69,7 @@ home-security-heading = Säkert från grunden, inte genom inställningar.
+ home-security-text = Allt som gör att din dator förblir din är på från början och håller sig ur vägen.
+ home-security-sealed = Förseglat och signerat
+ home-security-sealed-text = Hela systemet är en enda signerad avbildning, och varje fil kontrolleras mot den. Inget kan ändras i smyg utan att du märker det.
+-home-security-updates = Uppdateringar som inte förstör något
++home-security-updates = Uppdateringar som inte kan slå ut systemet
+ home-security-updates-text = Uppdateringar hämtas i bakgrunden och börjar användas vid nästa omstart, allt på en gång. Du kan alltid välja den förra versionen när datorn startar.
+ home-security-secure-boot = Secure Boot förblir på
+ home-security-secure-boot-text = Varje steg i uppstarten är signerat, från USB-minnet till skrivbordet, så det finns inget att stänga av i firmware.
 diff --git a/web/site/locales/sv/privacy.ftl b/web/site/locales/sv/privacy.ftl
 index 431a305..f5cdc43 100644
 --- a/web/site/locales/sv/privacy.ftl

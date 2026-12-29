@@ -548,3 +548,9 @@ A pattern comparison of all 9,368 messages found 379 identical English/Swedish p
 The policy link now has a Swedish label while retaining its official Google destination. Heft's blank paper template is “Tom”, and the WireGuard keepalive field explains the interval in Swedish. These changes are included in PR 23 at `fb25aca37d755526b1c93bb3ef3056b95118dfca`. The current public editor snapshot matched 271/532 Disks, 56/723 Rover and 52/1,270 Schelf strings. It reported 2,146 missing strings overall. The PR is open and mergeable. Live deployment remains unverified.
 
 The PR description was updated to reflect editor recovery and the outstanding live strings. The patch in qa/pr-23.patch was replayed onto the Babblebird base in a clean worktree. Its resulting Git tree exactly matched PR 23 at fb25aca. See verify-pr-patch.sh and qa/pr-patch-replay.txt. The coverage checker validates the added Swedish singular's references against the plural branch before comparing it with English.
+
+### Installation wording and PR checkpoint
+
+PR 23 now includes the clarified Swedish wording for the migration partition GUID and the unsupported system partition layout, at `fcdccc8b2a5712cc03d650a31a5cc869079824c8`. Both changes were checked against the implementation. Luft's lint and 20,052 Fluent renders passed. The PR patch replay produced the identical Git tree.
+
+The latest public Babblebird snapshot matched 8,200 of 10,383 reviewed values across Luft and its linked Roof catalog, with 52 differing and 2,131 missing. PR 23 was open and mergeable at the time of inspection. The public website still contains English text and deployment of the proposed translations has not been verified. See qa/live-pr-summary.json and qa/deployed-routes.json.

@@ -3849,9 +3849,10 @@ diff --git a/web/site/locales/sv/home.ftl b/web/site/locales/sv/home.ftl
  home-security-text = Allt som gör att din dator förblir din är på från början och håller sig ur vägen.
  home-security-sealed = Förseglat och signerat
 -home-security-sealed-text = Hela systemet är en enda signerad avbildning, och varje fil kontrolleras mot den. Inget kan i smyg ändras under dig.
-+home-security-sealed-text = Hela systemet är en enda signerad avbildning, och varje fil kontrolleras mot den. Inget kan ändras i smyg utan att du märker det.
- home-security-updates = Uppdateringar som inte förstör något
+-home-security-updates = Uppdateringar som inte förstör något
 -home-security-updates-text = Uppdateringar kommer i bakgrunden och byts in vid nästa omstart, allt på en gång. Den förra versionen är alltid ett val bort.
++home-security-sealed-text = Hela systemet är en enda signerad avbildning, och varje fil kontrolleras mot den. Inget kan ändras i smyg utan att du märker det.
++home-security-updates = Uppdateringar som inte kan slå ut systemet
 +home-security-updates-text = Uppdateringar hämtas i bakgrunden och börjar användas vid nästa omstart, allt på en gång. Du kan alltid välja den förra versionen när datorn startar.
  home-security-secure-boot = Secure Boot förblir på
  home-security-secure-boot-text = Varje steg i uppstarten är signerat, från USB-minnet till skrivbordet, så det finns inget att stänga av i firmware.
@@ -5623,7 +5624,7 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
  drive-start-no-guid = Startpartitionen saknar GUID
  drive-live-no-guid = Live-partitionen saknar GUID
 -drive-box-no-guid = Flyttlådan saknar GUID
-+drive-box-no-guid = Flyttpartitionen saknar GUID
++drive-box-no-guid = Partitionen för flyttade filer saknar GUID
  drive-guid-unreadable = Partitionens GUID går inte att läsa
  drive-not-gpt = Diskens partitionstabell är inte GPT
  drive-start-no-volume = Startpartitionen har ingen volym
@@ -8363,7 +8364,8 @@ diff --git a/apps/system/schelf/sandbox/locales/sv/sandbox.ftl b/apps/system/sch
 +## Notifications from the AppImage sandbox
 +
  sandbox-needs-more = { $app } kan behöva mer åtkomst
- sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från något den behöver.
+-sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från något den behöver.
++sandbox-closed-body = Den stängdes direkt efter start, kanske för att sandlådan hindrar den från att komma åt något den behöver.
  sandbox-device-body = Den försökte använda en USB- eller seriell enhet, som sandlådan inte ger den åtkomst till.
 +sandbox-display-body = Appen fungerar bara med X11, som låter appar se varandras fönster och det du skriver. Du kan tillåta det i Schelf.
 +sandbox-microphone-body = Appen försökte använda mikrofonen. Du kan tillåta det i Schelf.
@@ -10703,7 +10705,7 @@ diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/set
      .keywords = batteri, ström, viloläge, dvala, energiläge, energisparläge, släck skärmen, skärmsläckning, lock, laddningsgräns, laddning
  settings-page-input = Inmatning
 +settings-page-pen = Penna
-+    .keywords = pekpenna, ritplatta, grafisk platta, wacom, ignorera handflator, högerhänt, vänsterhänt, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
++    .keywords = pekpenna, ritplatta, grafisk platta, wacom, ignorera handflator, hänthet, högerhänt, vänsterhänt, tryck, suddgummi, pennknappar, sidoknappar
 +settings-page-printers = Skrivare
 +    .keywords = skrivare, skriv ut, utskrift, testsida, bläck, toner, papper, airprint, skanner, utskriftskö, cups
  settings-page-appearance = Utseende
@@ -11034,7 +11036,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-replace-blocked-encrypted = Systemet är krypterat, så det går ännu inte att ersätta det och behålla dina filer.
  setup-replace-blocked-single = Dina filer delar partition med systemet, så det går ännu inte att ersätta det och behålla dem.
 -setup-replace-blocked-layout = Disken är indelad på ett sätt som Luft inte kan ersätta ännu.
-+setup-replace-blocked-layout = Diskens partitionsindelning kan ännu inte ersättas av Luft.
++setup-replace-blocked-layout = Luft kan ännu inte ersätta systemet med den här partitionsindelningen.
  setup-replace-blocked-startup = EFI-systempartitionen är för liten för Luft, och det finns ingen /boot-partition att använda i stället.
  setup-replace-blocked-no-account = Det finns inget konto att ta med.
 +setup-replace-blocked-full = Dess disk har för lite ledigt utrymme för Luft. Frigör ungefär { $size } på den och starta sedan Luft igen.
