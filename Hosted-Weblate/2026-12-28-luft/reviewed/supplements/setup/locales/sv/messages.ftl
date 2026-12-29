@@ -29,7 +29,7 @@ setup-region-language = Språk
 setup-region-keyboard = Tangentbord
 setup-region-time-zone = Tidszon
 setup-region-intro-guessed-computer = Vi har gjort en uppskattning utifrån datorn. Ändra det som inte stämmer.
-setup-region-intro-guessed = Vi föreslog { $guesses }. Ändra det som inte stämmer.
+setup-region-intro-guessed = Vi har gissat { $guesses }. Ändra det som inte stämmer.
 setup-region-guess-from-computer = { $fields } utifrån datorn
 setup-region-guess-from-network = { $fields } utifrån nätverket
 setup-region-field-language = språket
@@ -181,8 +181,8 @@ setup-windows-clock = Håll klockan rätt i båda
 setup-windows-bluetooth = Ta med dina Bluetooth-enheter
 setup-windows-bluetooth-description =
     { $count ->
-        [one] { $count } enhet som är ihopparad i Windows fungerar i Luft utan att paras ihop igen.
-       *[other] { $count } enheter som är ihopparade i Windows fungerar i Luft utan att paras ihop igen.
+        [one] { $count } enhet ihopparad i Windows
+       *[other] { $count } enheter ihopparade i Windows
     }
 
 ## Choosing a drive
@@ -205,7 +205,7 @@ setup-custom-look-again = Leta igen
 setup-custom-free-label = Ledigt utrymme
 setup-custom-free-space = { $size } ledigt utrymme
 setup-custom-on-drive = På { $drive }
-setup-custom-none = Frigör minst { $size } i Diskar och leta sedan igen.
+setup-custom-none = Frigör minst { $size } i Diskar och sök sedan igen.
 
 ## Replacing a Linux system
 
@@ -250,7 +250,7 @@ setup-replace-blocked-read-only = Disken är skrivskyddad.
 setup-network-title = Anslut till internet
 setup-network-intro = Valfritt. Det låter Luft ställa in klockan och tidszonen och håller dig ansluten när Luft har installerats.
 setup-network-intro-owner = Valfritt. Det låter Luft ställa in klockan och hämta uppdateringar.
-setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare från Snabbinställningar.
+setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare via Snabbinställningar.
 setup-network-looking = Letar efter nätverk
 setup-network-cable = Ansluten med kabel
 setup-network-show-all = Visa alla nätverk
@@ -300,7 +300,7 @@ setup-handover-secure-boot = Efter omstarten visas en blå skärm som ber om den
 setup-handover-restart-stick = Starta om för att förbereda datorn för ägaren. Ta ut USB-minnet när Luft har startat.
 setup-handover-restart = Starta om för att förbereda datorn för ägaren.
 setup-finishing-installing-title = Installerar Luft
-setup-finishing-description = Det här tar några minuter.
+setup-finishing-description = Det tar några minuter.
 setup-finishing-plug-in = Låt datorn vara ansluten till ström tills det är klart.
 setup-stage-idle = Förbereder
 setup-stage-preparing = Gör plats för Luft
@@ -338,7 +338,7 @@ setup-secure-boot-get-code = Hämta en kod
 ## Fingerprint
 
 setup-fingerprint-title = Logga in med fingret
-setup-fingerprint-description = Lås upp Luft med en beröring i stället för att skriva lösenordet.
+setup-fingerprint-description = Lås upp Luft med ett fingeravtryck i stället för att skriva lösenordet.
 setup-security-key-title = Logga in med din säkerhetsnyckel
 setup-security-key-description = Lås upp Luft med din nyckel i stället för lösenordet.
 setup-security-key-add = Lägg till en säkerhetsnyckel…

@@ -11,7 +11,7 @@ meet-keep-it = Behåll det
 meet-close = Stäng
 meet-restart-title = Vill du starta om nu?
 meet-not-yet = Inte än
-meet-iso-use = Använd en ISO-fil jag redan har
+meet-iso-use = Använd en ISO-fil som jag redan har…
 meet-iso-using = Använder din ISO-fil för Luft
 meet-nightly = Nattliga byggen
 meet-channel-nightly = Meet Luft använder nattliga byggen
@@ -144,7 +144,7 @@ ready-update-description = Det finns ett nyare bygge. Det ersätter det här och
 ready-try-title = Prova Luft
 ready-try-description = Starta om till Luft utan att installera något. Windows startar som vanligt nästa gång.
 ready-box-description = Packa dokument, foton, Wi-Fi-nätverk och mer, så packar Luft upp dem när det är installerat.
-ready-box-packed = Packat, { $size }. Packa igen om du inte längre har koden
+ready-box-packed = Packat, { $size }. Packa igen om du inte längre har koden.
 ready-box-packed-code = Packat, { $size }. Koden är { $code }
 ready-install-title = Installera Luft
 ready-install-description = Starta om till installationsprogrammet. De { $size } bredvid Windows väntar redan på det.
@@ -289,17 +289,17 @@ working-erasing = Raderar disken
 working-partitioning = Förbereder Lufts utrymme
     .description = Förbereder partitionerna som Luft startar från.
 working-downloading = För över Luft
-    .description = Luft kontrolleras under överföringen.
+    .description = Luft kontrolleras medan det kopieras över.
 working-packing = Packar dina saker
-    .description = Kopierar allt du valde till flyttlådan. Stora mappar tar en stund.
+    .description = Stora mappar tar en stund.
 working-removing = Tar bort Luft
     .description = Ger tillbaka utrymmet till Windows.
 working-removing-linux = Tar bort Luft
     .description = Tar bort dess filer och dess startpost.
 working-writing = Skapar USB-minnet
-    .description = Låt USB-minnet sitta i
+    .description = Låt USB-minnet sitta kvar.
 working-copying = Lägger till Luft i Ventoy
-    .description = Luft kopieras bredvid de andra ISO-filerna på minnet. Låt det sitta i.
+    .description = Låt USB-minnet sitta kvar.
 working-verifying = Kontrollerar USB-minnet
     .description = Läser tillbaka allt för att se till att det startar.
 working-stick-downloading = Hämtar Luft
@@ -312,8 +312,8 @@ working-keep-open = Låt det här fönstret vara öppet.
 removed-title = Allt är som förut
 removed-description =
     { $platform ->
-        [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut.
-       *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen.
+        [linux] Lufts filer och startpost är borta, och datorn startar precis som förut.
+       *[windows] Lufts partitioner och startpost är borta, och Windows har allt sitt utrymme igen.
     }
 
 ## Making a USB stick

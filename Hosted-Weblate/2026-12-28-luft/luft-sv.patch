@@ -5167,6 +5167,15 @@ diff --git a/apps/store/mailman/locales/sv/settings.ftl b/apps/store/mailman/loc
 diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/meet.ftl
 --- a/apps/store/meet/locales/sv/meet.ftl
 +++ b/apps/store/meet/locales/sv/meet.ftl
+@@ -11,7 +11,7 @@
+ meet-close = Stäng
+ meet-restart-title = Vill du starta om nu?
+ meet-not-yet = Inte än
+-meet-iso-use = Använd en ISO-fil jag redan har
++meet-iso-use = Använd en ISO-fil som jag redan har…
+ meet-iso-using = Använder din ISO-fil för Luft
+ meet-nightly = Nattliga byggen
+ meet-channel-nightly = Meet Luft använder nattliga byggen
 @@ -24,10 +24,11 @@
  
  ## What went wrong, shown in red next to a Try again button
@@ -5285,7 +5294,7 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  ready-try-description = Starta om till Luft utan att installera något. Windows startar som vanligt nästa gång.
  ready-box-description = Packa dokument, foton, Wi-Fi-nätverk och mer, så packar Luft upp dem när det är installerat.
 -ready-box-packed = Packat, { $size }
-+ready-box-packed = Packat, { $size }. Packa igen om du inte längre har koden
++ready-box-packed = Packat, { $size }. Packa igen om du inte längre har koden.
 +ready-box-packed-code = Packat, { $size }. Koden är { $code }
  ready-install-title = Installera Luft
  ready-install-description = Starta om till installationsprogrammet. De { $size } bredvid Windows väntar redan på det.
@@ -5412,7 +5421,7 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  
  ## Progress while Meet Luft works
  ## Each message is the title, and .description the line below it.
-@@ -259,11 +285,11 @@
+@@ -259,21 +285,21 @@
  working-shrinking = Gör plats
      .description = Windows flyttar sina filer för att få plats. Det kan ta några minuter.
  working-erasing = Raderar disken
@@ -5422,19 +5431,23 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
      .description = Förbereder partitionerna som Luft startar från.
  working-downloading = För över Luft
 -    .description = Luft kopieras direkt till sitt eget utrymme och kontrolleras på vägen.
-+    .description = Luft kontrolleras under överföringen.
++    .description = Luft kontrolleras medan det kopieras över.
  working-packing = Packar dina saker
-     .description = Kopierar allt du valde till flyttlådan. Stora mappar tar en stund.
+-    .description = Kopierar allt du valde till flyttlådan. Stora mappar tar en stund.
++    .description = Stora mappar tar en stund.
  working-removing = Tar bort Luft
-@@ -271,7 +297,7 @@
+     .description = Ger tillbaka utrymmet till Windows.
  working-removing-linux = Tar bort Luft
      .description = Tar bort dess filer och dess startpost.
  working-writing = Skapar USB-minnet
 -    .description = Luft skrivs till hela minnet. Låt det sitta i.
-+    .description = Låt USB-minnet sitta i
++    .description = Låt USB-minnet sitta kvar.
  working-copying = Lägger till Luft i Ventoy
-     .description = Luft kopieras bredvid de andra ISO-filerna på minnet. Låt det sitta i.
+-    .description = Luft kopieras bredvid de andra ISO-filerna på minnet. Låt det sitta i.
++    .description = Låt USB-minnet sitta kvar.
  working-verifying = Kontrollerar USB-minnet
+     .description = Läser tillbaka allt för att se till att det startar.
+ working-stick-downloading = Hämtar Luft
 @@ -284,10 +310,11 @@
  ## After Luft was removed
  
@@ -5445,8 +5458,8 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
 -}
 +removed-description =
 +    { $platform ->
-+        [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut.
-+       *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen.
++        [linux] Lufts filer och startpost är borta, och datorn startar precis som förut.
++       *[windows] Lufts partitioner och startpost är borta, och Windows har allt sitt utrymme igen.
 +    }
  
  ## Making a USB stick
@@ -6520,13 +6533,16 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  settings-privacy-delete-after = Radera efter
  
  ## Security: summary at the top of the page
-@@ -51,12 +90,13 @@
+@@ -50,13 +89,14 @@
+ settings-security-protections = Skydd
  settings-security-protected = Din enhet är skyddad
  settings-security-could-be-safer = Din enhet kan bli säkrare
- settings-security-not-encrypted-description = Disken är inte krypterad, så vem som helst som tar ut den kan läsa dina filer.
+-settings-security-not-encrypted-description = Disken är inte krypterad, så vem som helst som tar ut den kan läsa dina filer.
 -settings-security-starts-differently-description = Om du har ändrat datorns inställningar för Secure Boot bekräftar du det, så låses disken upp av sig själv igen.
+-settings-security-needed-recovery-key = Disken behövde sin återställningsnyckel
++settings-security-not-encrypted-description = Disken är okrypterad. Den som tar ut den kan läsa dina filer.
 +settings-security-starts-differently-description = Om du har ändrat inställningarna för Secure Boot kan du bekräfta det så att disken låses upp automatiskt igen.
- settings-security-needed-recovery-key = Disken behövde sin återställningsnyckel
++settings-security-needed-recovery-key = Disken behövde återställningsnyckeln
  settings-security-needed-recovery-key-description = Koppla säkerhetschippet igen så att disken låses upp av sig själv.
  settings-security-firmware-ready-description = Firmwareuppdateringar för din maskinvara finns i Uppdateringar.
 -settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur datorn startar.
@@ -10699,7 +10715,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
 -setup-region-intro-guessed-computer = Nu sätter vi igång. Vi har gissat de här utifrån datorn, så ändra det som inte stämmer.
 -setup-region-intro-guessed = Nu sätter vi igång. Vi har gissat { $guesses }, så ändra det som inte stämmer.
 +setup-region-intro-guessed-computer = Vi har gjort en uppskattning utifrån datorn. Ändra det som inte stämmer.
-+setup-region-intro-guessed = Vi föreslog { $guesses }. Ändra det som inte stämmer.
++setup-region-intro-guessed = Vi har gissat { $guesses }. Ändra det som inte stämmer.
  setup-region-guess-from-computer = { $fields } utifrån datorn
  setup-region-guess-from-network = { $fields } utifrån nätverket
  setup-region-field-language = språket
@@ -10848,8 +10864,8 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
 -}
 +setup-windows-bluetooth-description =
 +    { $count ->
-+        [one] { $count } enhet som är ihopparad i Windows fungerar i Luft utan att paras ihop igen.
-+       *[other] { $count } enheter som är ihopparade i Windows fungerar i Luft utan att paras ihop igen.
++        [one] { $count } enhet ihopparad i Windows
++       *[other] { $count } enheter ihopparade i Windows
 +    }
  
  ## Choosing a drive
@@ -10875,7 +10891,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-custom-free-space = { $size } ledigt utrymme
  setup-custom-on-drive = På { $drive }
 -setup-custom-none = Frigör minst { $size } i Diskar och leta sedan igen. Luft installeras på det utrymme du lämnar ledigt.
-+setup-custom-none = Frigör minst { $size } i Diskar och leta sedan igen.
++setup-custom-none = Frigör minst { $size } i Diskar och sök sedan igen.
  
  ## Replacing a Linux system
  
@@ -10930,7 +10946,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
 -setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare från panelen.
 +setup-network-intro = Valfritt. Det låter Luft ställa in klockan och tidszonen och håller dig ansluten när Luft har installerats.
 +setup-network-intro-owner = Valfritt. Det låter Luft ställa in klockan och hämta uppdateringar.
-+setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare från Snabbinställningar.
++setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare via Snabbinställningar.
  setup-network-looking = Letar efter nätverk
  setup-network-cable = Ansluten med kabel
  setup-network-show-all = Visa alla nätverk
@@ -10977,7 +10993,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
 +setup-handover-restart-stick = Starta om för att förbereda datorn för ägaren. Ta ut USB-minnet när Luft har startat.
 +setup-handover-restart = Starta om för att förbereda datorn för ägaren.
 +setup-finishing-installing-title = Installerar Luft
-+setup-finishing-description = Det här tar några minuter.
++setup-finishing-description = Det tar några minuter.
 +setup-finishing-plug-in = Låt datorn vara ansluten till ström tills det är klart.
  setup-stage-idle = Förbereder
  setup-stage-preparing = Gör plats för Luft
@@ -11032,7 +11048,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  
  setup-fingerprint-title = Logga in med fingret
 -setup-fingerprint-description = Lås upp Luft med en beröring i stället för att skriva lösenordet. Du kan lägga till fler fingrar senare i Inställningar.
-+setup-fingerprint-description = Lås upp Luft med en beröring i stället för att skriva lösenordet.
++setup-fingerprint-description = Lås upp Luft med ett fingeravtryck i stället för att skriva lösenordet.
 +setup-security-key-title = Logga in med din säkerhetsnyckel
 +setup-security-key-description = Lås upp Luft med din nyckel i stället för lösenordet.
 +setup-security-key-add = Lägg till en säkerhetsnyckel…

@@ -19,6 +19,8 @@ for r in csv.DictReader((root/'qa/babblebird/review-transitions.tsv').open(),del
     slug = matches[0]
     en = entries((root/'original/supplements'/slug/'locales/en/messages.ftl').read_text()).get(key)
     src = entries(key+' '+item['body']).get(key)
+    if en: en.comment = None
+    if src: src.comment = None
     if not en or not src or serializer.serialize_entry(en).strip()!=serializer.serialize_entry(src).strip():
         log.append((file,key,'skipped source mismatch'));continue
     target = entries(key+' '+item['translation']['body']).get(key)

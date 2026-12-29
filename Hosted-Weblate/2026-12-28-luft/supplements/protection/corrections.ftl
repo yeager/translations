@@ -28,3 +28,7 @@ settings-encryption-asked-recovery-key = Disken bad om sin återställningsnycke
 settings-encryption-new-key-description = Disken hade ingen återställningsnyckel än. Förvara den här på en annan plats än på datorn.
 
 settings-encryption-remove-pin-description = Disken låses automatiskt upp igen när datorn startar.
+
+settings-security-not-encrypted-description = Disken är okrypterad. Den som tar ut den kan läsa dina filer.
+
+settings-security-needed-recovery-key = Disken behövde återställningsnyckeln
