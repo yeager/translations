@@ -314,6 +314,8 @@ Integritetstexterna och hårdvarusvaret har synkroniserats med de verifierade Ba
 
 ## Leveranskontroll
 
-Den 29 december kontrollerades Babblebirds offentliga katalog mot huvudena för [Luft PR 22](https://github.com/Lantharos/Luft/pull/22) och [Roof PR 1](https://github.com/Lantharos/Roof/pull/1). Båda var öppna och omer­gade. Se qa/delivery/summary.json för revisioner och qa/delivery/messages.tsv för varje post. Jämförelsen gäller PR-grenarna. Den visar inte att ändringarna har levererats till huvudgrenen eller driftsatts.
+Den 29 december kontrollerades Babblebirds offentliga katalog mot huvudena för [Luft PR 22](https://github.com/Lantharos/Luft/pull/22) och [Roof PR 1](https://github.com/Lantharos/Roof/pull/1). Båda var öppna och omergade. Se qa/delivery/summary.json för revisioner och qa/delivery/messages.tsv för varje post. Jämförelsen gäller PR-grenarna. Den visar inte att ändringarna har levererats till huvudgrenen eller driftsatts.
 
 Den publika svenska sidan på luft.computer/sv svarade med HTTP 200 men visade fortfarande bland annat den äldre texten ”Krypterat, utan att skriva”. Aktuella Babblebird-rättningar hade därmed ännu inte nått den sidan. Kör audit-delivery.py efter att ha hämtat aktuella PR-referenser och Babblebird-inventeringen.
+
+Den 29 december verifierades ytterligare 70 nya översättningar i Babblebird. Tretton befintliga texter korrigerades för att bevara information om utloggning, omstart, kortkommandon och minneshantering. Ändringshistoriken finns i qa/babblebird/semantic-corrections.tsv. Offentliga data visar 6 234 saknade av 10 383 poster efter kontrollen. En ytterligare ändring av Terrariums text för val av skivavbildning noterades samtidigt.
