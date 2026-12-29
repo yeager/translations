@@ -1,0 +1,35 @@
+Projekt i underkataloger
+Ett fält ``subdirectory`` på översta nivån FÅR finnas och innehålla en katalogsökväg relativt roten för versionshanteringsförrådet, källkodsarkivet eller den lokala katalogen. Det anger var ``pyproject.toml`` eller ``setup.py`` finns.
+Registrerade versionshanteringssystem
+Det här avsnittet listar registrerade versionshanteringssystem och ger mer utförlig, systemspecifik information om hur ``vcs``, ``requested_revision`` och övriga fält i ``vcs_info`` används, i vissa fall även ytterligare systemspecifika fält. Verktyg FÅR stödja andra system, även om det REKOMMENDERAS att de registreras genom en PEP som ändrar den här specifikationen. Fältet ``vcs`` BÖR vara kommandots namn med gemener. Ytterligare fält som behövs för att stödja sådana system BÖR ha systemets kommandonamn som prefix.
+Git
+Webbplats
+https://git-scm.com/
+Versionshanteringskommando
+git
+Fältet ``vcs``
+Fältet ``requested_revision``
+Ett taggnamn, grennamn, en Git-referens, en ändringshash, en förkortad ändringshash eller annan ändringsbeteckning.
+Fältet ``commit_id``
+En ändringshash med 40 hexadecimala tecken (sha1).
+Verktyg kan använda kommandona ``git show-ref`` och ``git symbolic-ref`` för att avgöra om ``requested_revision`` motsvarar en Git-referens. En referens som börjar med ``refs/tags/`` motsvarar i sin tur en tagg, och en referens som börjar med ``refs/remotes/origin/`` efter kloning motsvarar en gren.
+Mercurial
+https://www.mercurial-scm.org/
+hg
+Ett taggnamn, grennamn, ett ändringsuppsättnings-ID eller ett förkortat ändringsuppsättnings-ID.
+Ett ändringsuppsättnings-ID med 40 hexadecimala tecken.
+Bazaar
+https://www.breezy-vcs.org/
+bzr
+Ett taggnamn, grennamn eller revisions-ID.
+Ett revisions-ID.
+svn
+``requested_revision`` måste vara kompatibelt med alternativet ``--revision`` för ``svn checkout``. I Subversion ingår grenen eller taggen i ``url``.
+Eftersom Subversion inte stöder globalt unika identifierare är det här fältet Subversions revisionsnummer i motsvarande förråd.
+JSON-schema
+Följande JSON-schema kan användas för att validera innehållet i ``direct_url.json``:
+Källkodsarkiv:
+Git-URL med tagg och ändringshash:
+Lokal katalog:
+Lokal katalog i redigerbart läge:
+Mars 2020: Specifikationen godkändes genom :pep:`610`, som definierade metadatafilen ``direct_url.json``.
