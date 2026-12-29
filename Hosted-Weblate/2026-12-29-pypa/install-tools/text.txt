@@ -1,0 +1,42 @@
+:ref:`pipx` löser detta genom att skapa en virtuell miljö för varje paket och samtidigt se till att dess program är tillgängliga via en katalog i din ``$PATH``. Det gör att varje paket kan uppgraderas eller avinstalleras utan att orsaka konflikter med andra paket och att du säkert kan köra programmen var som helst.
+pipx fungerar bara med Python 3.6 eller senare.
+pipx installeras med pip:
+``ensurepath`` ser till att programkatalogen finns i din ``$PATH``. Du kan behöva starta om terminalen för att ändringen ska träda i kraft.
+Nu kan du installera paket med ``pipx install`` och köra paketets program var som helst.
+Till exempel:
+Använd ``pipx list`` för att se en lista över paket som installerats med pipx och vilka program som är tillgängliga:
+Uppgradera eller avinstallera ett paket:
+pipx kan uppgraderas eller avinstalleras med pip:
+Med pipx kan du också installera och köra den senaste versionen av ett program i en tillfällig miljö. Till exempel:
+Kör följande för att se alla kommandon som pipx erbjuder:
+Du kan läsa mer om pipx på https://pipx.pypa.io/.
+Installera pip/setuptools/wheel med pakethanterare i Linux
+Det här avsnittet beskriver hur du installerar :ref:`pip`, :ref:`setuptools` och :ref:`wheel` med pakethanterare i Linux.
+Om du använder en Python-installation som laddats ned från `python.org <https://www.python.org>`_ gäller det här avsnittet inte dig. Se i stället avsnittet :ref:`installing_requirements`.
+Observera att de versioner av :ref:`pip`, :ref:`setuptools` och :ref:`wheel` som en viss Linux-distribution stöder ofta redan är föråldrade när distributionen släpps. Uppdateringar görs i regel bara av säkerhetsskäl, inte för nya funktioner. För vissa distributioner finns ytterligare paketförråd som kan aktiveras för att ge tillgång till nyare versioner. De förråd vi känner till beskrivs nedan.
+Observera också att distributioner ganska ofta tillämpar korrigeringar av säkerhetsskäl och för att anpassa programmen till sina egna standarder. I vissa fall kan detta leda till fel eller oväntade beteenden som skiljer sig från originalversionerna utan korrigeringar. När vi känner till sådana fall anger vi det nedan.
+Fedora
+Mer om Python i Fedora finns i `Fedoras officiella dokumentation <official Fedora docs_>`_, på `Python Classroom <Python Classroom_>`_ eller på `Fedora Loves Python <Fedora Loves Python_>`_.
+CentOS/RHEL
+CentOS och RHEL erbjuder varken :ref:`pip` eller :ref:`wheel` i sina kärnförråd, även om :ref:`setuptools` installeras som standard.
+Det finns två alternativ för att installera pip och wheel för systemets Python:
+Eftersom EPEL bara erbjuder tilläggspaket som inte står i konflikt med befintliga paket erbjuder EPEL inte setuptools, som finns i kärnförrådet.
+Aktivera `PyPA:s Copr-förråd <https://copr.fedorainfracloud.org/coprs/pypa/pypa/>`_ enligt `dessa anvisningar <https://fedoraproject.org/wiki/Infrastructure/Fedorahosted-retirement>`__ [1]_. Så här installerar du pip och wheel:
+Kör följande för att även uppgradera setuptools:
+Det finns två alternativ för att installera pip, wheel och setuptools i en parallell miljö utanför systemet (med yum):
+Använd funktionen ”Software Collections” för att aktivera en parallell samling som innehåller pip, setuptools och wheel.
+För Red Hat, se https://developers.redhat.com/products/softwarecollections/overview
+För CentOS, se https://github.com/sclorg
+Observera att samlingarna kanske inte innehåller de senaste versionerna.
+Aktivera `IUS-förrådet <https://ius.io/setup>`_ och installera en av de `parallellinstallerbara <https://ius.io/usage#parallel-installable-packages>`_ Python-versionerna tillsammans med pip, setuptools och wheel, som hålls relativt aktuella.
+Till exempel för Python 3.4 på CentOS7/RHEL7:
+openSUSE
+Debian/Ubuntu och avknoppningar
+Uppdatera först listorna över paketförråd genom att köra följande kommando:
+Nyare versioner av Debian/Ubuntu har ändrat pip så att det använder `”User Scheme” <https://pip.pypa.io/en/stable/user_guide/#user-installs>`_ som standard. Det är en betydande ändring av beteendet som kan överraska vissa användare.
+Arch Linux
+För närvarande finns inget ”copr”-insticksprogram för yum på CentOS/RHEL, så det enda alternativet är att manuellt lägga dit förrådsfilerna enligt beskrivningen.
+Installera paket i en virtuell miljö med pip och venv
+Den här guiden beskriver hur du skapar och aktiverar en virtuell miljö med standardbibliotekets verktyg :ref:`venv` och installerar paket. Guiden visar hur du kan:
+Skapa och aktivera en virtuell miljö
+Förbereda pip
