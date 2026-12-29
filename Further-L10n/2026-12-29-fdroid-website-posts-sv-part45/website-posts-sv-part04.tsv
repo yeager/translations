@@ -1,0 +1,32 @@
+145|BZ-01-014 Fjärrkörning av kod via kommandot fdroid checkupdates i ett Git-förråd (_åtgärdat_)
+146|Dessa påverkade bara ett fåtal användare i mindre viktiga roller eller ingick i betafunktioner som måste aktiveras frivilligt.
+147|BZ-01-002 TOFU-förfrågningar är för lätta att känna igen och avlyssna (_åtgärdat_)
+148|BZ-01-003 Förrådets fingeravtryck verifieras inte vid den första hämtningen (_åtgärdat_)
+149|BZ-01-004 Brist som tillåter kommandoinjektion vid rootbaserad installation (_endast förrådets utgivare kunde göra detta, den rootbaserade installationsmetoden togs bort_)
+150|BZ-01-012 Körning av godtyckliga kommandon via §fdroid import§ och SVN
+151|Följande problem förutsätter alla åtkomst på utvecklar- eller utgivarnivå. Vi gör inte anspråk på att skydda mot angripare med sådan åtkomst. Personer i dessa roller kan alltid publicera skadlig kod direkt utan att behöva ta till komplicerade angrepp.
+152|BZ-01-007 En skadlig APK via en symbolisk länk kan leda till läsning av godtyckliga filer
+153|BZ-01-013 Möjligt katalogtraverseringsangrepp orsakat av §fdroid import§
+154|BZ-01-015 Åtkomst till SVN-förråd läcker inloggningsuppgifter till lokala processer
+155|BZ-01-017 Obehörig åtkomst till interna nätverksresurser
+156|PDF-rapporten från Cure53 finns också lagrad på den här webbplatsen som [pentest-report_fdroid.pdf]({% asset posts/2018-01-20-upcoming-security-audit/pentest-report_fdroid.pdf %}).
+157|Fairphone Open levereras med F-Droid Privileged Extension!
+158|Fairphone har tagit ett [stort steg](https://web.archive.org/web/20180124000000/https://www.fairphone.com/en/2018/01/23/f-droid-auto-updates/) mot en helt fri Android-telefon! De har redan [Fairphone Open](https://web.archive.org/web/20180124000000/https://www.fairphone.com/en/2016/04/28/releasing-the-fairphone-2-open-operating-system-2/), en alternativ Android-version utan proprietära appar. Den inbyggda uppdateraren Fairphone Updater gör det mycket enkelt att byta från Googles Android-version till Fairphone Open. Nu innehåller Fairphone Open dessutom F-Droid! Det innebär att enheten är fullt fungerande utan att extra paket behöver flashas för att få en appbutik. F-Droid fungerar också utan att aktivera ”Okända källor”. Då kan Fairphone Open uppdatera appar automatiskt och göra installationen smidigare. Du behöver bara trycka på Installera en gång så slutförs processen i bakgrunden. När du vill aktivera bakgrundsuppdateringar gör du det i F-Droids inställningar.
+159|Stödet för F-Droid i Fairphone Open är fortfarande i beta, så tills vidare är bara [Privileged Extension](https://gitlab.com/fdroid/privileged-extension/#f-droid-privileged-extension) inbyggt i Fairphone Open. Du måste alltså fortfarande hämta F-Droid och installera det som en vanlig app. Det hittar och använder automatiskt det privilegierade tillägget som är inbyggt i Fairphone Open. Vi arbetar med ett installationsverktyg för F-Droid som en del av Fairphone Updater för att göra processen riktigt enkel.
+160|Tills vidare behöver du göra följande för att få alla F-Droids funktioner i Fairphone Open:
+161|hämta [F-Droid.apk](https://f-droid.org/F-Droid.apk) och [verifiera den](https://f-droid.org/F-Droid.apk.asc)
+162|aktivera ”Okända källor” under Inställningar -> Säkerhet
+163|hitta _FDroid.apk_ bland hämtade filer och tryck för att installera den
+164|bekräfta installationen på systemets installationsskärm
+165|inaktivera ”Okända källor”
+166|F-Droid presenteras på konferensen Linux.conf.au 2018
+167|Den australiska Linux-konferensen Linux.conf.au ägde rum i Sydney i New South Wales från måndagen den 22 januari till fredagen den 26 januari.
+168|F-Droids [Peter Serwylo](https://gitlab.com/pserwylo) var där torsdagen den 25 januari och höll föredraget _”F-Droid: The private, secure, free and open app store for Android”_.
+169|Det 45 minuter långa föredraget beskriver hur F-Droid kom till, med fokus på klienten, säkerhetsmodellen och hur F-Droid används för att ge alla tillgång till högkvalitativa appar med öppen källkod. Håll utkik efter avsnittet om ”[collateral freedom](https://en.wikipedia.org/wiki/Collateral_freedom)”. Verktygen gör det enklare för vem som helst att skapa och driva en egen appbutik med ett urval av appar.
+170|Det här är en bra introduktion för nya användare som vill få en inblick i hur appar blir till, från källkodsförråd till deras Android-enheter.
+172|Uppdateringar av webbplatsen
+173|Webbplatsen har fått ett par viktiga uppdateringar. För det första har det länge framförts klagomål på att bara F-Droids egna donationsknappar syns tydligt, och inte apparnas. Vi vill stödja så många apputvecklare som möjligt, så appsidorna har uppdaterats för att framhäva respektive apps donationsalternativ. Se [Mastalab]({{ site.baseurl }}/packages/fr.gouv.etalab.mastodon/), [Telegram]({{ site.baseurl }}/packages/org.telegram.messenger/) eller [F-Droid självt]({{ site.baseurl }}/packages/org.fdroid.fdroid/) för att se den nya layouten.
+174|Sökfältet drivs nu av vår egen [söktjänst](https://gitlab.com/fdroid/fdroid-website-search). Det gör att alla delar av webbplatsen fungerar med eller utan JavaScript och stöder så många enheter och webbläsare som möjligt, inklusive Tor Browser och webbläsare på billiga mobila enheter. Den nya söktjänsten har också ett mycket mer fullständigt index, så det går nu att söka utifrån alla metadata, till exempel efter licens:
+177|Det finns mycket som kan förbättras i sökningen och vi välkomnar bidrag! Det vore till exempel trevligt att fortfarande erbjuda den gamla popup-rutan med sökresultat i realtid. Det enda som behövs är att någon löser [det här ärendet](https://gitlab.com/fdroid/fdroid-website/issues/175).
+178|Eftersom utvecklarna skickar in alla appbeskrivningar och all grafik behöver webbplatsen extra skydd så att texten och grafiken från apputvecklarna inte kan användas för att angripa webbplatsens besökare. Läs mer om våra säkerhetsåtgärder i avsnittet ”Initial Install” i [säkerhetsmodellen]({{ site.baseurl }}/docs/Security_Model).
+179|Dessutom: * Senast uppdaterad ändras nu korrekt * behörighetslistan per appversion kan nu fällas ihop * avsnittet för donationer till F-Droid visas inte i sidofältet på appsidor
