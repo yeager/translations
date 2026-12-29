@@ -1,3 +1,3 @@
 # Rotorflight – arbetsfil
 
-Av 3 777 nycklar har 2 137 svenska utkast, inklusive 97 återkommande etiketter. 1 640 återstår. Återanvända värden och nya etiketter behöver kontextgranskas. Ingen import eller PR har gjorts.
+Av 3 777 nycklar har 2 168 svenska utkast. 1 609 återstår. 31 modellförslag har omformulerats efter källtexten. Övriga återanvända värden behöver kontextgranskas. Ingen import gjord.
