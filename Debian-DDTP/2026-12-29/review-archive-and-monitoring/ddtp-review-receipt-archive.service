@@ -1,0 +1,10 @@
+[Unit]
+Description=Archive documented DDTP review receipts
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=PATH=/home/yeager/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_publish_review_receipts.py
+Nice=10
+TimeoutStartSec=10min
