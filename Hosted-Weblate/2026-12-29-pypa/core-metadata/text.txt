@@ -1,0 +1,40 @@
+Om den här nyckeln finns MÅSTE även ``dynamic`` anges.
+/usr/lib/libpython3.so
+lib/libpython3.so
+static
+Sökvägen till det statiska biblioteket ``libpython``.
+Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett statiskt ``libpython``-bibliotek. Annars saknas posten.
+/usr/lib/python3.14/config-3.14-x86\_64-linux-gnu/libpython3.14.a
+lib/python3.14/config-3.14-x86\_64-linux-gnu/libpython3.14.a
+link\_extensions
+Ska tillägg som byggs mot ett dynamiskt ``libpython`` länkas till det?
+*booleskt värde*
+c\_api
+Objekt med uppgifter om Pythons C-API.
+Det här avsnittet MÅSTE finnas om Python-implementationen tillhandahåller ett C-API. Annars saknas avsnittet.
+**headers**
+Sökvägen till C-API:ets headerfiler.
+/usr/include/python3.14
+include/python3.14
+pkgconfig\_path
+Sökvägen till pkg-config-definitionsfilerna.
+Det här fältet MÅSTE finnas om Python-implementationen tillhandahåller pkg-config-definitionsfiler. Annars saknas posten.
+/usr/lib/pkgconfig
+lib/pkgconfig
+arbitrary\_data
+Objekt med ytterligare valfria data.
+Det här fältet är avsett som en möjlighet att inkludera relevanta data som inte omfattas av specifikationen. Implementationer får själva välja vilka data de tillhandahåller i avsnittet.
+Specifikationer för kärnmetadata
+Den här sidan beskriver version 2.6, som godkändes i maj 2026.
+Fält som definieras i följande specifikation bör betraktas som giltiga, fullständiga och inte föremål för ändringar. De obligatoriska fälten är följande:
+``Name``
+Alla övriga fält är valfria.
+Standardformatet för metadatafiler (även i :doc:`wheel-filer <binary-distribution-format>` och :doc:`installerade projekt <recording-installed-packages>`) bygger på formatet för e-posthuvuden. E-postformaten har dock reviderats flera gånger, och det anges inte vilken exakt RFC för e-post som gäller för paketmetadata. I avsaknad av en exakt definition utgör det som standardbibliotekets modul :mod:`python:email.parser` kan tolka med policyn :data:`~.python:email.policy.compat32` den praktiska standarden.
+När metadata serialiseras till en byteström, till exempel för att sparas i en fil, måste strängar serialiseras med UTF-8-kodning.
+Även om :pep:`566` definierade ett sätt att omvandla metadata till en JSON-kompatibel ordlista används detta ännu inte som ett standardformat för utbyte. Behovet av att låta verktyg fungera med många års befintliga paket gör det svårt att övergå till ett nytt format.
+*Tolkning av äldre metadata:* I :pep:`566` lättades formatspecifikationen för fältet med versionsangivelser så att den accepterar syntaxen som används av vanliga publiceringsverktyg. Kravet att versionsangivelser måste omges av parenteser togs alltså bort. Verktyg som läser metadata kan vilja använda de mindre strikta formatreglerna även för metadatafiler vars angivna version är lägre än 2.1.
+Metadata-Version
+Filformatets version. Tillåtna värden är ”1.0”, ”1.1”, ”1.2”, ”2.1”, ”2.2”, ”2.3”, ”2.4”, ”2.5” och ”2.6”.
+Automatiserade verktyg som läser metadata BÖR varna om ``metadata-version`` är högre än den högsta version de stöder och MÅSTE avbryta om ``metadata-version`` har en högre huvudversion än den högsta version de stöder. Enligt :ref:`specifikationen för versionsangivelser <version-specifiers>` är huvudversionen värdet före den första punkten.
+För bättre kompatibilitet FÅR byggverktyg välja att skapa distributionsmetadata med den lägsta metadataversion som omfattar alla fält som behövs.
+Exempel::
