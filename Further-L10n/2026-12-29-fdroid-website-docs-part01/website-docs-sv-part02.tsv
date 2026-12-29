@@ -1,0 +1,20 @@
+65|Företrädesordning
+66|Följande allmänna regler för företrädesordning gäller när flera av alternativen ovan tillhandahåller metadata:
+67|Metadatafilen (dvs. `<fdroiddata>/metadata/<packageId>.yml`) skriver över *fdroiddata*-filer, även lokaliserade sådana.
+68|Filerna i *fdroiddata* skriver över metadata från appens källkod.
+69|* För uppgifter som också finns i APK-filen, till exempel appens namn, skriver båda de föregående alternativen över uppgifterna från APK-filen. 
+70|Följande mer specifika regel gäller dock också:
+71|Grafikfiler från appens källkod eller *fdroiddata* skriver över filer i förrådet.
+72|Alla våra API:er
+73|För att F-Droid ska vara tillförlitligt behöver vi vara öppna. Genom att göra det enkelt för människor att följa alla processer och system vi använder bidrar vi till att hålla oss säkra. Här är de
+74|Aktiva paket
+75|Ett API för varje app är tillgängligt via `https://f-droid.org/api/v1/packages`. Det kan användas för att fråga efter information om apparna i huvudförrådet. JSON
+76|**Obs:** Detta API är endast avsett för att visa information, till exempel märken. Det är inte avsett för att hämta eller verifiera appar. 
+77|Exempel på begäran:
+79|Exempel på svar:
+82|API:et används redan av projektet <tt>shields.io</tt> för att visa F-Droid-märken, [som detta](https://img.shields.io/f-droid/v/org.fdroid.fdroid). 
+83|Förrådsindexet
+84|F-Droid är uppbyggt kring ett signerat index över alla tillgängliga appar och paket. Det är en JSON-fil, men fungerar mer som ett index än ett API eftersom all information finns samlad där.
+89|Från och med index-v2 finns stöd för filer som bara innehåller ändringarna, så kallade diff-filer. Det finns också en separat ingångspunkt som är signerad med en JAR-signatur och en GPG-signatur.
+93|Indexformatet för v1-förråd tillhandahålls som en signerad JAR-fil som innehåller _index-v1.json_. Bäst är att först verifiera JAR-signaturen och sedan extrahera _index-v1.json_.
+96|Det finns också GPG-signaturer för att verifiera JSON-filerna:
