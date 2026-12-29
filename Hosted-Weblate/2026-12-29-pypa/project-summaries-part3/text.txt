@@ -1,0 +1,41 @@
+trove-classifiers
+`Ärenden <https://github.com/pypa/trove-classifiers/issues>`__ | `GitHub <https://github.com/pypa/trove-classifiers>`__ | `PyPI <https://pypi.org/project/trove-classifiers/>`__
+trove-classifiers är den auktoritativa källan för `klassificerare på PyPI <https://pypi.org/classifiers/>`_, som projektunderhållare använder för att :ref:`systematiskt beskriva sina projekt <core-metadata-classifier>` så att användarna lättare kan hitta projekt som motsvarar deras behov på PyPI.
+Paketet trove-classifiers innehåller en lista över giltiga och utfasade klassificerare, där de utfasade är parade med sina ersättare. Använd paketet för att validera klassificerare i paket som ska laddas upp till PyPI. Eftersom listan publiceras som kod kan du installera och importera den, vilket är smidigare än att slå upp klassificerarna i `listan på PyPI <https://pypi.org/classifiers/>`_. I projektets `ärendehanterare <https://github.com/pypa/trove-classifiers/issues>`_ diskuteras föreslagna klassificerare och önskemål om nya.
+twine
+`Dokumentation <https://twine.readthedocs.io/en/latest/>`__ | `Ärenden <https://github.com/pypa/twine/issues>`__ | `GitHub <https://github.com/pypa/twine>`__ | `PyPI <https://pypi.org/project/twine>`__
+Twine är det främsta verktyget som utvecklare använder för att ladda upp paket till Python Package Index eller andra Python-paketindex. Det är ett kommandoradsprogram som skickar programfiler och metadata till ett webb-API. Utvecklare använder det eftersom det är det officiella uppladdningsverktyget för PyPI, är snabbt och säkert, underhålls och fungerar tillförlitligt.
+virtualenv
+`Dokumentation <https://virtualenv.pypa.io/en/stable/index.html>`__ | `Ärenden <https://github.com/pypa/virtualenv/issues>`__ | `GitHub <https://github.com/pypa/virtualenv>`__ | `PyPI <https://pypi.org/project/virtualenv/>`__
+virtualenv är ett verktyg för att skapa isolerade :term:`virtuella Python-miljöer <Virtual Environment>`, precis som :ref:`venv`. Till skillnad från :ref:`venv` kan virtualenv skapa virtuella miljöer för andra Python-versioner, som det hittar med miljövariabeln PATH. Det har också praktiska funktioner för att konfigurera, underhålla, duplicera och felsöka virtuella miljöer. Mer information finns i avsnittet om :ref:`Creating and using Virtual Environments`.
+Warehouse
+Den nuvarande kodbasen som driver :term:`Python Package Index (PyPI)`. Den finns på `pypi.org <https://pypi.org/>`_ och är standardkällan för nedladdningar med :ref:`pip`.
+wheel
+`Dokumentation <https://wheel.readthedocs.io/en/latest/>`__ | `Ärenden <https://github.com/pypa/wheel/issues>`__ | `GitHub <https://github.com/pypa/wheel>`__ | `PyPI <https://pypi.org/project/wheel>`__
+Projektet wheel tillhandahåller främst :ref:`setuptools`-tillägget ``bdist_wheel`` för att skapa :term:`wheel-distributioner <Wheel>`. Dessutom erbjuder det ett eget kommandoradsverktyg för att skapa och installera wheel-paket.
+Projekt utanför PyPA
+buildout
+`Dokumentation <http://www.buildout.org/en/latest/>`__ | `Ärenden <https://bugs.launchpad.net/zc.buildout>`__ | `PyPI <https://pypi.org/project/zc.buildout>`__ | `GitHub <https://github.com/buildout/buildout/>`__
+Buildout är ett Python-baserat byggsystem för att skapa, sätta samman och distribuera applikationer av flera delar, som inte alla behöver vara Python-baserade. Du kan skapa en buildout-konfiguration och återskapa samma programvara senare.
+conda
+:doc:`Dokumentation <conda:index>`
+Conda är ett helt separat verktyg från :ref:`pip`, virtualenv och wheel, men erbjuder många av deras gemensamma funktioner, såsom pakethantering, hantering av virtuella miljöer och distribution av binära tilläggsmoduler och annan binär kod.
+Conda installerar inte paket från PyPI. Det kan bara hantera paket som byggts särskilt för conda och som kan göras tillgängliga på en ”conda-kanal”, exempelvis sådana som finns på `anaconda.org <https://anaconda.org>`__, eller på en lokal paketserver, till exempel på ett intranät. Utöver standardkanalerna som hanteras av `Anaconda, Inc. <https://www.anaconda.com/>`__ finns ett stort utbud av paket från det gemenskapsstödda `conda-forge-projektet <https://conda-forge.org/>`__
+Observera att :ref:`pip` kan installeras i conda och användas tillsammans med det för att hantera :term:`distributioner <Distribution Package>` från PyPI. Det går också att bygga conda-paket från Python-källkodspaket med verktyg som `conda skeleton <https://docs.conda.io/projects/conda-build/en/latest/user-guide/tutorials/build-pkgs-skeleton.html>`__, som automatiskt skapar conda-paket från Python-paket på PyPI.
+devpi
+`Dokumentation <http://doc.devpi.net/latest/>`__ | :gh:`Ärenden <devpi/devpi/issues>` | `PyPI <https://pypi.org/project/devpi>`__
+devpi har en kraftfull PyPI-kompatibel server och proxycache för PyPI med ett kompletterande kommandoradsverktyg för paketering, testning och utgivning med Python. devpi har också ett webbaserat gränssnitt som går att bläddra och söka i. Det stöder spegling av PyPI, flera :term:`paketindex <Package Index>` med arv, synkronisering mellan indexen, indexreplikering, reservväxling och paketuppladdning.
+dumb-pypi
+`GitHub <https://github.com/chriskuehl/dumb-pypi>`__ | `PyPI <https://pypi.org/project/dumb-pypi>`__
+dumb-pypi är en enkel generator för statiska webbplatsfiler för ett :term:`paketindex <Package Index>`. Filerna måste sedan tillhandahållas av en webbserver för statiska filer för att bli ett paketindex. Den stöder att tillhandahålla hashvärden, kärnmetadata och återkallandestatus.
+enscons
+:gh:`Källkod <dholth/enscons>` | :gh:`Ärenden <dholth/enscons/issues>` | `PyPI <https://pypi.org/project/enscons>`__
+Enscons är ett verktyg för Python-paketering som bygger på `SCons`_. Det bygger källdistributioner och wheel-paket som är kompatibla med :ref:`pip` utan att använda distutils eller setuptools, även distributioner med C-tillägg. Enscons har en annan arkitektur och filosofi än :ref:`distutils`. I stället för att lägga till byggfunktioner i ett system för Python-paketering lägger enscons till Python-paketering i ett allmänt byggsystem. Med enscons kan du bygga källdistributioner som :ref:`pip` kan bygga automatiskt och wheel-paket som är oberoende av enscons.
+Flask-Pypi-Proxy
+`Dokumentation <https://flask-pypi-proxy.readthedocs.io>`__ | :gh:`GitHub <tzulberti/Flask-PyPi-Proxy>` | `PyPI <https://pypi.org/project/Flask-Pypi-Proxy/>`__
+Underhålls inte, projektet är arkiverat
+Flask-Pypi-Proxy är ett :term:`paketindex <Package Index>` som fungerar som en cachande proxy för PyPI.
+Hashdist
+`Dokumentation <https://hashdist.readthedocs.io/en/latest/>`__ | `GitHub <https://github.com/hashdist/hashdist/>`__
+Hashdist är ett bibliotek för att bygga programvarudistributioner utan root-behörighet. Hashdist försöker vara ”det självklara Debian-valet när Debians teknik inte fungerar”. För Python-användare kan det vara bäst att se Hashdist som en kraftfullare hybrid av :ref:`virtualenv` och :ref:`buildout`. Det syftar till att lösa problem med installation av vetenskaplig programvara och göra paketdistribution tillståndslös, cachad och möjlig att förgrena. Det används av vissa forskare men har saknat underhåll sedan 2016.
+Maturin
