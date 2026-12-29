@@ -328,4 +328,4 @@ De senaste omgångarna omfattar nu 4 309 översatta poster i Babblebird. Av 10 3
 
 Fem ytterligare kataloger har fått 50 verifierade översättningar. Babblebird visar 4 359 översatta och 6 024 saknade poster.
 
-En omgång med 62 poster i åtta kataloger har sparats och verifierats. Babblebird visar 4 421 översatta och 5 962 saknade poster. Mjuka kanter används för bildmarkeringens feather-inställning.
+En omgång med 62 poster i åtta kataloger har sparats och verifierats. Babblebird visar 4 421 översatta och 5 962 saknade poster. Inställningen för mjuka kanter används vid bildmarkering.
