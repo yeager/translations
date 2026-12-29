@@ -111,7 +111,7 @@ permission-folders =
         [one] Mappen { $folders }
        *[other] Mapparna { $folders }
     }
-permission-folder-downloads = Hämtningar
+permission-folder-downloads = Hämtade filer
 permission-folder-documents = Dokument
 permission-folder-pictures = Bilder
 permission-folder-music = Musik

@@ -478,3 +478,7 @@ Easel är nu komplett i Babblebirds läsvy. Alla 411 värden jämfördes med de 
 ### Mailman, pågående inskickning
 
 Vid senaste läsningen hade Mailman 144 av 410 värden som stämde med det lokala utkastet. 266 saknades. Se qa/mailman-live-verified.tsv. Totalt återstår 2 679 strängar i Luft. Formulären laddar ibland om med fördröjning, så källnyckel, engelsk text och sparat värde kontrolleras separat.
+
+### Lokal kontroll av mappnamn
+
+Schelf och Disks använder nu ”Hämtade filer” för mappen Downloads i de lokala förslagen. Statistik över hämtningar behåller ordet ”hämtningar”. Se qa/downloads-terminology-review.tsv. Ändringarna har ännu inte skickats till Babblebird.

@@ -126,14 +126,14 @@ app-full-access-consent-confirm = Ge fullständig åtkomst
 ## An app's page: what a sandboxed app can use
 
 app-sandbox-change-title = Ändra vad appen får använda
-app-sandbox-change-description = Mikrofon, kamera, Hämtningar och X11. Fler alternativ finns i Inställningar under Appar.
+app-sandbox-change-description = Mikrofon, kamera, Hämtade filer och X11. Fler alternativ finns i Inställningar under Appar.
 app-sandbox-change = Ändra…
 app-sandbox-title = Vad { $name } får använda
 app-sandbox-microphone = Mikrofon
 app-sandbox-microphone-description = Spelar in mikrofonen och det som datorn spelar upp. Ändringen börjar gälla direkt.
 app-sandbox-camera = Kamera
 app-sandbox-camera-description = Vissa appar hittar den först nästa gång de öppnas.
-app-sandbox-downloads = Mappen Hämtningar
+app-sandbox-downloads = Mappen Hämtade filer
 app-sandbox-downloads-description = Appen kan läsa och ändra filerna där från nästa gång den öppnas. Filer du väljer blir alltid tillgängliga för appen.
 app-sandbox-x11 = Äldre fönstersystem
 app-sandbox-x11-description = För äldre appar som behöver X11, där appar kan se varandras fönster och vad du skriver. Börjar gälla nästa gång appen öppnas.

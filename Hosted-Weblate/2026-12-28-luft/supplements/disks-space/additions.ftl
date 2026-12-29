@@ -48,12 +48,12 @@ disks-reclaim = Frigör utrymme
 disks-reclaim-trash = Papperskorg
     .description = Det du raderat sparas tills papperskorgen töms
 disks-reclaim-trash-action = Töm
-disks-reclaim-downloads = Hämtningar äldre än 30 dagar
+disks-reclaim-downloads = Objekt i Hämtade filer som är äldre än 30 dagar
     .description = { $count ->
         [one] { $count } objekt som inte ändrats på en månad
        *[other] { $count } objekt som inte ändrats på en månad
     }
-disks-reclaim-downloads-none = Inget i Hämtningar är så gammalt
+disks-reclaim-downloads-none = Inget i mappen Hämtade filer är så gammalt
 disks-reclaim-downloads-action = Flytta till papperskorgen
 disks-reclaim-caches = Appcacher
     .description = Kopior som appar sparar för att öppnas snabbare och skapar på nytt vid behov
