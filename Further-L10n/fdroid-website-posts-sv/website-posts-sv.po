@@ -46616,7 +46616,7 @@ msgstr ""
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
 #, markdown-text, no-wrap
 msgid "Lessons learned #1: the repository maintainer"
-msgstr ""
+msgstr "Lärdom nr 1 – förvaltaren av förrådet"
 
 #. type: Plain text
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46630,6 +46630,13 @@ msgid ""
 "signature“), the problem won't be detected by those installing the app "
 "„freshly“, for the first time. Those must be protected as well."
 msgstr ""
+"Det är klokt att ange `AllowedAPKSigningKeys` i ditt binärförråd för "
+"**alla** appar som ingår. Problemet inträffar alldeles för ofta för att "
+"ignoreras. Appar som du distribuerar måste vara säkra. Du har ett ansvar "
+"gentemot dem som använder ditt förråd. Sådana uppdateringar avvisas om appen"
+" redan är installerad på enheten (”inkompatibel signatur”), men den som "
+"installerar appen för första gången upptäcker inte problemet. Även de "
+"användarna måste skyddas."
 
 #. type: Plain text
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46639,6 +46646,10 @@ msgid ""
 "the key change. That does not mean it will never be the case – but it's good"
 " to know we can trust our FOSS developers pretty well."
 msgstr ""
+"Det goda är att ingen av nyckeländringarna i dessa fall berodde på en "
+"illasinnad handling. Det betyder inte att det aldrig kommer att hända, men "
+"det är bra att veta att vi i stort sett kan lita på våra utvecklare av fri "
+"och öppen källkod."
 
 #. type: Plain text
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46647,6 +46658,8 @@ msgid ""
 "The bad part: the importance of keeping the keystore safe seems not to be "
 "self-evident enough. We need to raise awareness for this."
 msgstr ""
+"Det dåliga är att vikten av att förvara nyckellagret säkert inte verkar vara"
+" tillräckligt självklar. Vi behöver öka medvetenheten om detta."
 
 #. type: Title ###
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46655,6 +46668,7 @@ msgid ""
 "Lessons learned #2: how to keep your key safe and what measures to take for "
 "the event of loss?"
 msgstr ""
+"Lärdom nr 2 – hur skyddar du din nyckel och vad gör du om den försvinner?"
 
 #. type: Plain text
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46670,6 +46684,16 @@ msgid ""
 "uploading them to your app's public git repo is **not** a good idea, not "
 "even for a backup (don't laugh, but that happened, too)."
 msgstr ""
+"Det självklara är att göra säkerhetskopior! Inte bara på utvecklingsdatorn. "
+"Ha ytterligare en säkerhetskopia på en annan enhet, till exempel på ett "
+"krypterat USB-minne som förvaras säkert eller på en betrodd server eller "
+"dator någon annanstans, hos en vän, en familjemedlem eller hos en "
+"molntjänst. Även då ska säkerhetskopian vara **krypterad**. Se också till "
+"att du vet hur du återställer den. Du kanske inte behöver en "
+"säkerhetskopieringsceremoni som den [F-Droid-teamet genomförde]({% post_url "
+"2023-07-15-community-controlled-backup-ceremony %}), men något bör göras. "
+"Och nej, att ladda upp dem till appens offentliga Git-förråd är **inte** en "
+"bra idé, inte ens som säkerhetskopia. Skratta inte, för det har också hänt."
 
 #. type: Plain text
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46678,6 +46702,8 @@ msgid ""
 "The less obvious: make sure someone/something can „vouch“ for you. Again, "
 "from the cases encountered:"
 msgstr ""
+"Det mindre självklara är att se till att någon eller något kan ”gå i god” "
+"för dig. Återigen, utifrån fallen vi stötte på"
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46689,6 +46715,12 @@ msgid ""
 "It's rather unlikely someone compromised your Git repo **and** your GPG/PGP "
 "key but not your keystore for signing the apps."
 msgstr ""
+"Signera dina incheckningar (GPG/PGP), helst alla och från allra första "
+"början. Förvara förstås även din GPG/PGP-nyckel säkert. Då visar dina "
+"signerade incheckningar från **efter** händelsen att du fortfarande "
+"kontrollerar den nyckeln. Det är ganska osannolikt att någon har kommit åt "
+"ditt Git-förråd **och** din GPG/PGP-nyckel men inte ditt nyckellager för "
+"appsignering."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46700,6 +46732,12 @@ msgid ""
 " be available from early on: all details provided only afterwards could come"
 " from the potential „malicious actor“ and would not prove your ownership."
 msgstr ""
+"Erbjud flera oberoende sätt att kontakta dig. Om någon kommit åt ditt Git-"
+"förråd kan det ha skett via ditt kapade e-postkonto, men sannolikt inte via "
+"ditt XMPP- eller Matrix-konto. Kontaktuppgifterna bör också ha varit "
+"tillgängliga från början. Uppgifter som lämnas först efteråt kan komma från "
+"den potentiella ”illgärningspersonen” och bevisar inte att du är den du "
+"utger dig för att vara."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46712,12 +46750,18 @@ msgid ""
 " can trust them. Which is either because it's a well-known person – or at "
 "least someone introduced long before the incident."
 msgstr ""
+"Presentera också tidigt en person som känner dig och kan gå i god för dig, "
+"exempelvis genom att kontrollera din berättelse via ett telefonsamtal eller "
+"ett personligt möte och sedan intyga den. Helst bidrar personen till ditt "
+"förråd. Viktigast är dock att gemenskapen vet att den kan lita på personen, "
+"antingen för att personen är välkänd eller åtminstone för att den "
+"presenterades långt före händelsen."
 
 #. type: Title ###
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
 #, markdown-text, no-wrap
 msgid "Lessons learned #3: what to do when it happened?"
-msgstr ""
+msgstr "Lärdom nr 3 – vad gör du när det har hänt?"
 
 #. type: Plain text
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46729,6 +46773,11 @@ msgid ""
 "notice anyway (except on Google Play Store, which re-signs the APKs). Rather"
 " be transparent about it:"
 msgstr ""
+"Viktigast av allt är att **inte** försöka ”dölja” eller ”tysta ned” det. Det"
+" är en säkerhetsincident. Att sopa den under mattan gör bara att du förlorar"
+" allt förtroende. Uppdateringar fungerar inte utan avinstallation och "
+"ominstallation, så folk kommer ändå att märka det, utom i Google Play Butik "
+"som signerar om APK-filerna. Var hellre öppen med det"
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46738,6 +46787,9 @@ msgid ""
 "use [Fastlane](https://gitlab.com/-/snippets/1895688) or "
 "[Triple-T](https://gitlab.com/snippets/1901490))."
 msgstr ""
+"Nämn det i versionsinformationen och i ändringsloggarna för varje utgåva om "
+"du använder [Fastlane](https://gitlab.com/-/snippets/1895688) eller "
+"[Triple-T](https://gitlab.com/snippets/1901490)."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46747,6 +46799,10 @@ msgid ""
 "or a blog entry) explaining what happened, what you had to do and what you "
 "learned from it (so others can learn from it, too)."
 msgstr ""
+"Skriv kanske en kort artikel om det, till exempel ett offentligt ärende i "
+"appens förråd eller ett blogginlägg, där du förklarar vad som hände, vad du "
+"behövde göra och vad du lärde dig av det, så att andra också kan lära sig "
+"något."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46761,6 +46817,15 @@ msgid ""
 "could be applied then to compare the two APKs – which then again should only"
 " differ in the signature."
 msgstr ""
+"Om du har något sätt att styrka din identitet, exempelvis att du alltid "
+"signerat dina incheckningar eller att någon kan gå i god för dig, nämn det i"
+" versionsinformationen eller artikeln så att alla kan kontrollera det. Om du"
+" fortfarande har tillgång till ditt gamla nyckellager men av något skäl "
+"behövde byta det kan du tillhandahålla en extra APK-fil byggd från samma "
+"incheckning men signerad med den gamla nyckeln. Det vore ett avgörande "
+"bevis. Metoderna för att verifiera reproducerbara byggen kan då användas för"
+" att jämföra de två APK-filerna, som återigen bara ska skilja sig åt i "
+"signaturen."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
@@ -46772,12 +46837,17 @@ msgid ""
 "to stand by your mistakes, to admit them. That way people know you won't "
 "„fool“ them and they can believe you."
 msgstr ""
+"Ingen är ”född vis” – vi lär oss alla hela livet (”den som slutar vara "
+"student har aldrig varit student”). Så visst, det här är illa och du kanske "
+"skäms. Men det visar karaktär och skapar förtroende att stå för sina misstag"
+" och erkänna dem. Då vet människor att du inte kommer att lura dem och att "
+"de kan tro på dig."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, no-wrap
 msgid "Client maintenance sponsored by the Calyx Institute"
-msgstr ""
+msgstr "Calyx Institute sponsrar klientunderhållet"
 
 #. type: Plain text
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
@@ -46789,6 +46859,11 @@ msgid ""
 "sponsor a maintainer position to ensure continuous maintenance of the client"
 " app independent of grants or available volunteer time."
 msgstr ""
+"Den officiella klientappen är en viktig del av F-Droids ekosystem. Därför "
+"[erbjöd sig](https://gitlab.com/fdroid/admin/-/issues/388) Calyx Institute, "
+"som är medlem och stödgivare i F-Droid-gemenskapen, att finansiera en "
+"underhållartjänst för att säkerställa kontinuerligt underhåll av klientappen"
+" oberoende av projektbidrag eller tillgänglig tid hos frivilliga."
 
 #. type: Plain text
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
@@ -46800,6 +46875,11 @@ msgid ""
 " free up time and energy of the current maintainer(s), so those could "
 "benefit F-Droid in other areas."
 msgstr ""
+"Calyx Institute föreslog Torsten Grote som den första underhållaren de "
+"skulle finansiera, eftersom han känner kodbasen väl och gjort betydande "
+"insatser under det senaste året. Calyx hoppas att detta ska frigöra tid och "
+"energi för nuvarande underhållare så att de kan hjälpa F-Droid på andra "
+"områden."
 
 #. type: Plain text
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
@@ -46814,48 +46894,56 @@ msgid ""
 "enable more external contributions to F-Droid and encourages other "
 "benefactors of F-Droid to set up similar sponsorship agreements."
 msgstr ""
+"Erbjudandet diskuterades med F-Droid-gemenskapen och de befintliga "
+"underhållarna. Det har nu [godkänts och arbetet är redan i "
+"gång](https://calyxos.org/news/2023/09/04/f-droid/). Den nya klientvarianten"
+" [F-Droid Basic](https://f-droid.org/packages/org.fdroid.basic/), som "
+"möjliggör appuppdateringar utan root eller privilegierat tillägg, är bara "
+"ett exempel. Calyx Institute hoppas att den nya underhållarrollen ska "
+"möjliggöra fler externa bidrag till F-Droid och uppmuntrar andra stödgivare "
+"att ingå liknande sponsoravtal."
 
 #. type: Plain text
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "Other tasks of the maintainer include:"
-msgstr ""
+msgstr "Andra uppgifter för underhållaren är"
 
 #. type: Bullet: '  * '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "Try to identify and fix bugs, prioritizing critical issues"
-msgstr ""
+msgstr "försöka identifiera och rätta fel med kritiska problem först"
 
 #. type: Bullet: '  * '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "Responding to issues filed"
-msgstr ""
+msgstr "besvara inkomna ärenden"
 
 #. type: Bullet: '  * '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "Reviewing and merging merge requests"
-msgstr ""
+msgstr "granska och sammanfoga ändringsförslag"
 
 #. type: Bullet: '  * '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "Continued improvements as the Android app landscape evolves"
-msgstr ""
+msgstr "fortsätta förbättra klienten när Androids appmiljö utvecklas"
 
 #. type: Bullet: '  * '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "Making releases as needed"
-msgstr ""
+msgstr "göra nya utgåvor vid behov"
 
 #. type: Title ###
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text, no-wrap
 msgid "F-Droid Basic"
-msgstr ""
+msgstr "F-Droid Basic"
 
 #. type: Plain text
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
@@ -46864,12 +46952,14 @@ msgid ""
 "Announcing [F-Droid Basic](https://f-droid.org/packages/org.fdroid.basic/). "
 "Testing and feedback appreciated!"
 msgstr ""
+"Här är [F-Droid Basic](https://f-droid.org/packages/org.fdroid.basic/). Vi "
+"uppskattar tester och återkoppling!"
 
 #. type: Plain text
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "F-Droid Basic 1.17.0:"
-msgstr ""
+msgstr "F-Droid Basic 1.17.0"
 
 #. type: Bullet: '* '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
@@ -46878,6 +46968,8 @@ msgid ""
 "`targetSdk` set to 33 (Android 13), and a bump to 34 (Android 14) planned "
 "soon."
 msgstr ""
+"`targetSdk` är satt till 33 (Android 13), och en höjning till 34 (Android "
+"14) planeras snart."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
@@ -46886,12 +46978,14 @@ msgid ""
 "Need to confirm updates only once per app, after that they’ll install "
 "automatically in the background."
 msgstr ""
+"Uppdateringar behöver bara bekräftas en gång per app. Därefter installeras "
+"de automatiskt i bakgrunden."
 
 #. type: Bullet: '* '
 #: _posts/2023-09-26-calyx-client-maintainer-sponsorship.md
 #, markdown-text
 msgid "No extra privileges required!"
-msgstr ""
+msgstr "Inga extra privilegier krävs!"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
