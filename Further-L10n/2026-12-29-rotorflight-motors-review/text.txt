@@ -1,0 +1,43 @@
+Gasprotokoll
+Telemetriprotokoll
+Välj fartreglagets telemetriprotokoll. Anslut telemetrikabeln från fartreglaget till flygkontrollern. Ange vilken UART som används för ESC Telemetry på fliken <i>Configuration</i>.<br>Goosky använder AM32. Välj <i>Goosky</i> eller <i>BLHeli32</i>, båda använder samma telemetri.
+Använd Tx-stiftet för både sändning och mottagning. Krävs för framåtprogrammering av fartreglage som stöds, exempelvis Hobbywing Platinum V5 eller Scorpion Tribunus.
+<p>Byter plats på Rx- och Tx-stiften.</p><p><strong>Obs:</strong> Det här alternativet stöds INTE på F4-MCU:er. Se hjälpen.</p>
+SRXL2-telemetriintervall
+Antal gasbildrutor mellan telemetriförfrågningarna till fartreglaget. Värdet 0 stänger av förfrågningarna.
+SRXL2-kanal för motor 2
+För Smart-fartreglage med två motorer, exempelvis Spektrum SPMXAE1020, anger detta SRXL2-kanalen för motor 2. Motor 1 använder alltid kanal 1. När en kanal ställs in blir antalet motorer 2 och mixerns andra motorutgång styr den. Låt värdet vara Off för en enda motor.
+Detect Wiring
+<p>Provar alla kombinationer av Half-Duplex och Pin Swap för valt telemetriprotokoll och stannar när en giltig bildruta tas emot. Inget sparas förrän du trycker på Save på den här fliken.</p><p><strong>Obs:</strong> Spara eller förkasta alla ändringar först. Testet använder protokollet som är sparat i flygkontrollern, inte ett ännu osparat val.</p><p>Fartreglagen måste ha ström och skicka telemetri. Annars kan ingen anslutningskombination hittas.</p><p>Funktionen är bara tillgänglig när flygkontrollern är avaktiverad. Den växlar telemetrianslutningen i realtid medan motorerna kan vara igång.</p>
+Spara ändringarna först. Testet använder protokollet som är sparat i flygkontrollern, inte ett ännu osparat val.
+Avaktivera först. Anslutningsidentifieringen växlar telemetrianslutningen i realtid och kan inte köras när flygkontrollern är aktiverad.
+Identifiera ESC-telemetrianslutning
+Steg 1 av 2 · Söker
+Steg 2 av 2 · Resultat
+Provar kombination $1 av $2 …
+Signal hittad – Half-Duplex: $1, Pin Swap: $2. Spara och starta om för att behålla inställningen, eller välj Close för att återställa den föregående.
+Telemetri hittad – Half-Duplex: $1, Pin Swap: $2. Fartreglaget programmeras via telemetrikabeln, vilket kräver halvduplex. Det kan inte programmeras med den här anslutningen. Use Half-Duplex sparar programmeringsanslutningen och startar om. Kör identifieringen igen för att bekräfta.
+Use Half-Duplex
+Ingen giltig bildruta hittades med någon anslutningskombination. Kontrollera att fartreglagen har ström och skickar telemetri samt att protokoll och anslutningar är rätt. Försök igen.
+Anslutningsidentifieringen avvisades. Den är antingen otillgänglig för protokollet (Castle Link, F.BUS och SRXL2 har egna anslutningar i stället för en vanlig UART), saknar tilldelad port eller så aktiverades farkosten.
+Anslutningsidentifiering stöds inte av den här versionen av den fasta programvaran.
+Osynkroniserad ESC-uppdatering
+ESC:s PWM körs osynkroniserat, separat från PID-slingan, vid angiven frekvens.
+Uppdateringsfrekvens
+DShot-varvtalstelemetri
+Fartreglagets varvtal skickas tillbaka till flygkontrollern med DShot, även kallat dubbelriktad DShot. <br>Obs: Kräver ett kompatibelt fartreglage med exempelvis AM32, Bluejay eller BLHeli32 version 32.7 eller senare.
+Test av varvtalssensor
+Vrid rotorn för hand. Avläsningen ska följa rörelsen. Den visas på en låg skala för det här testet.
+Motor $1
+$1 RPM
+Ingen signal ännu
+Gasområde
+Felaktiga inställningar av gasområdet kan få motorn att gå även när gasen är av och flygkontrollern är avaktiverad.
+Uppdatering i realtid
+<p>Tillämpa ändringar av gasområdet direkt.</p><p>Ställ in Throttle Override på 0 %, 1 % eller 100 % för att se ändringar av Motor Off, Low Throttle respektive High Throttle.</p>
+Låg gas
+Hög gas
+Motorn av
+Justerar spänningen som fartreglagets telemetri rapporterar.
+Justerar strömmen som fartreglagets telemetri rapporterar.
+Justerar förbrukningen som fartreglagets telemetri rapporterar.
