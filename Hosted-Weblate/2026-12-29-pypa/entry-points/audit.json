@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214746950,
+    "source": "January 2023: Added the ``archive_info.hashes`` key (`discussion <archive-info-hashes_>`_).",
+    "before": "",
+    "after": "Januari 2023: Lade till nyckeln ``archive_info.hashes`` (`diskussion <archive-info-hashes_>`_).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746950/"
+  },
+  {
+    "id": 214746951,
+    "source": "Entry points specification",
+    "before": "",
+    "after": "Specifikation för ingångspunkter",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746951/"
+  },
+  {
+    "id": 214746952,
+    "source": "*Entry points* are a mechanism for an installed distribution to advertise components it provides to be discovered and used by other code. For example:",
+    "before": "",
+    "after": "*Ingångspunkter* är en mekanism som låter en installerad distribution tillkännage komponenter som den tillhandahåller, så att annan kod kan upptäcka och använda dem. Till exempel:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746952/"
+  },
+  {
+    "id": 214746953,
+    "source": "Distributions can specify ``console_scripts`` entry points, each referring to a function. When *pip* (or another console_scripts aware installer) installs the distribution, it will create a command-line wrapper for each entry point.",
+    "before": "",
+    "after": "Distributioner kan ange ingångspunkter i ``console_scripts``, där var och en hänvisar till en funktion. När *pip* eller något annat installationsprogram med stöd för console_scripts installerar distributionen skapar det ett startprogram för kommandoraden för varje ingångspunkt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746953/"
+  },
+  {
+    "id": 214746954,
+    "source": "Applications can use entry points to load plugins; e.g. Pygments (a syntax highlighting tool) can use additional lexers and styles from separately installed packages. For more about this, see :doc:`/guides/creating-and-discovering-plugins`.",
+    "before": "",
+    "after": "Program kan använda ingångspunkter för att läsa in insticksmoduler. Pygments, ett verktyg för syntaxfärgning, kan till exempel använda ytterligare lexikalanalysatorer och stilar från separat installerade paket. Mer information finns i :doc:`/guides/creating-and-discovering-plugins`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746954/"
+  },
+  {
+    "id": 214746956,
+    "source": "Data model",
+    "before": "",
+    "after": "Datamodell",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746956/"
+  },
+  {
+    "id": 214746957,
+    "source": "Conceptually, an entry point is defined by three required properties:",
+    "before": "",
+    "after": "Begreppsmässigt definieras en ingångspunkt av tre obligatoriska egenskaper:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746957/"
+  },
+  {
+    "id": 214746958,
+    "source": "The **group** that an entry point belongs to indicates what sort of object it provides. For instance, the group ``console_scripts`` is for entry points referring to functions which can be used as a command, while ``pygments.styles`` is the group for classes defining pygments styles. The consumer typically defines the expected interface. To avoid clashes, consumers defining a new group should use names starting with a PyPI name owned by the consumer project, followed by ``.``. Group names must be one or more groups of letters, numbers and underscores, separated by dots (regex ``^\\w+(\\.\\w+)*$``).",
+    "before": "",
+    "after": "Den **grupp** som en ingångspunkt tillhör anger vilken sorts objekt den tillhandahåller. Gruppen ``console_scripts`` är till exempel till för ingångspunkter som hänvisar till funktioner som kan användas som kommandon, medan ``pygments.styles`` är gruppen för klasser som definierar pygments-stilar. Det är vanligtvis mottagaren som definierar det förväntade gränssnittet. För att undvika namnkonflikter bör mottagare som definierar en ny grupp använda namn som börjar med ett PyPI-namn som mottagarprojektet äger, följt av ``.``. Gruppnamn måste bestå av en eller flera grupper av bokstäver, siffror och understreck, åtskilda med punkter (reguljärt uttryck ``^\\w+(\\.\\w+)*$``).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746958/"
+  },
+  {
+    "id": 214746959,
+    "source": "The **name** identifies this entry point within its group. The precise meaning of this is up to the consumer. For console scripts, the name of the entry point is the command that will be used to launch it. Within a distribution, entry point names should be unique. If different distributions provide the same name, the consumer decides how to handle such conflicts. The name may contain any characters except ``=``, but it cannot start or end with any whitespace character, or start with ``[``. For new entry points, it is recommended to use only letters, numbers, underscores, dots and dashes (regex ``[\\w.-]+``).",
+    "before": "",
+    "after": "**Namnet** identifierar ingångspunkten inom dess grupp. Mottagaren avgör den exakta innebörden. För konsolskript är ingångspunktens namn kommandot som används för att starta det. Inom en distribution bör ingångspunkternas namn vara unika. Om olika distributioner tillhandahåller samma namn avgör mottagaren hur sådana konflikter ska hanteras. Namnet får innehålla alla tecken utom ``=``, men får varken börja eller sluta med blanktecken eller börja med ``[``. För nya ingångspunkter rekommenderas enbart bokstäver, siffror, understreck, punkter och bindestreck (reguljärt uttryck ``[\\w.-]+``).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746959/"
+  },
+  {
+    "id": 214746960,
+    "source": "The **object reference** points to a Python object. It is either in the form ``importable.module``, or ``importable.module:object.attr``. Each of the parts delimited by dots and the colon is a valid Python identifier. It is intended to be looked up like this::",
+    "before": "",
+    "after": "**Objektreferensen** pekar på ett Python-objekt. Den har antingen formen ``importable.module`` eller ``importable.module:object.attr``. Varje del som avgränsas av punkter och kolon är en giltig Python-identifierare. Den är avsedd att slås upp så här::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746960/"
+  },
+  {
+    "id": 214746961,
+    "source": "Some tools call this kind of object reference by itself an 'entry point', for want of a better term, especially where it points to a function to launch a program.",
+    "before": "",
+    "after": "Vissa verktyg kallar denna sorts objektreferens i sig för en ”ingångspunkt”, i brist på en bättre term, särskilt när den pekar på en funktion som startar ett program.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746961/"
+  },
+  {
+    "id": 214746962,
+    "source": "There is also an optional property: the **extras** are a set of strings identifying optional features of the distribution providing the entry point. If these are specified, the entry point requires the dependencies of those 'extras'. See the metadata field :ref:`metadata_provides_extra`.",
+    "before": "",
+    "after": "Det finns också en valfri egenskap. **extras** är en mängd strängar som identifierar valfria funktioner i distributionen som tillhandahåller ingångspunkten. Om de anges kräver ingångspunkten beroendena för dessa funktioner. Se metadatafältet :ref:`metadata_provides_extra`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746962/"
+  },
+  {
+    "id": 214746963,
+    "source": "Using extras for an entry point is no longer recommended. Consumers should support parsing them from existing distributions, but may then ignore them. New publishing tools need not support specifying extras. The functionality of handling extras was tied to setuptools' model of managing 'egg' packages, but newer tools such as pip and virtualenv use a different model.",
+    "before": "",
+    "after": "Det rekommenderas inte längre att använda extras för en ingångspunkt. Mottagare bör kunna tolka dem från befintliga distributioner men får sedan ignorera dem. Nya publiceringsverktyg behöver inte stödja att extras anges. Hanteringen av extras var knuten till setuptools modell för att hantera ”egg”-paket, medan nyare verktyg som pip och virtualenv använder en annan modell.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746963/"
+  },
+  {
+    "id": 214746964,
+    "source": "File format",
+    "before": "",
+    "after": "Filformat",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746964/"
+  },
+  {
+    "id": 214746965,
+    "source": "Entry points are defined in a file called :file:`entry_points.txt` in the :file:`*.dist-info` directory of the distribution. This is the directory described in :ref:`recording-installed-packages` for installed distributions, and in :ref:`binary-distribution-format` for wheels. The file uses the UTF-8 character encoding.",
+    "before": "",
+    "after": "Ingångspunkter definieras i filen :file:`entry_points.txt` i distributionens katalog :file:`*.dist-info`. För installerade distributioner beskrivs katalogen i :ref:`recording-installed-packages` och för wheel-filer i :ref:`binary-distribution-format`. Filen använder teckenkodningen UTF-8.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746965/"
+  },
+  {
+    "id": 214746966,
+    "source": "The file contents are in INI format, as read by Python's :mod:`configparser` module. However, configparser treats names as case-insensitive by default, whereas entry point names are case sensitive. A case-sensitive config parser can be made like this::",
+    "before": "",
+    "after": "Filens innehåll har INI-format och kan läsas av Pythons modul :mod:`configparser`. Configparser behandlar dock som standard namn utan hänsyn till skiftläge, medan ingångspunkternas namn är skiftlägeskänsliga. En skiftlägeskänslig konfigurationstolk kan skapas så här::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746966/"
+  },
+  {
+    "id": 214746967,
+    "source": "The entry points file must always use ``=`` to delimit names from values (whereas configparser also allows using ``:``).",
+    "before": "",
+    "after": "Filen med ingångspunkter måste alltid använda ``=`` för att skilja namn från värden, medan configparser även tillåter ``:``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746967/"
+  },
+  {
+    "id": 214746968,
+    "source": "The sections of the config file represent entry point groups, the names are names, and the values encode both the object reference and the optional extras. If extras are used, they are a comma-separated list inside square brackets.",
+    "before": "",
+    "after": "Konfigurationsfilens avsnitt motsvarar grupper av ingångspunkter, namnen är namn på ingångspunkterna och värdena kodar både objektreferensen och valfria extras. Om extras används anges de som en kommaseparerad lista inom hakparenteser.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746968/"
+  },
+  {
+    "id": 214746969,
+    "source": "Within a value, readers must accept and ignore spaces (including multiple consecutive spaces) before or after the colon, between the object reference and the left square bracket, between the extra names and the square brackets and colons delimiting them, and after the right square bracket. The syntax for extras is formally specified in :ref:`dependency-specifiers`. For tools writing the file, it is recommended only to insert a space between the object reference and the left square bracket.",
+    "before": "",
+    "after": "I ett värde måste läsare acceptera och ignorera blanksteg, även flera i följd, före eller efter kolon, mellan objektreferensen och den inledande hakparentesen, mellan namnen på extras och de hakparenteser och kolon som avgränsar dem samt efter den avslutande hakparentesen. Syntaxen för extras specificeras formellt i :ref:`dependency-specifiers`. Verktyg som skriver filen rekommenderas att bara infoga ett blanksteg mellan objektreferensen och den inledande hakparentesen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746969/"
+  },
+  {
+    "id": 214746970,
+    "source": "Use for scripts",
+    "before": "",
+    "after": "Användning för skript",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746970/"
+  },
+  {
+    "id": 214746971,
+    "source": "Two groups of entry points have special significance in packaging: ``console_scripts`` and ``gui_scripts``. In both groups, the name of the entry point should be usable as a command in a system shell after the package is installed. The object reference points to a function which will be called with no arguments when this command is run. The function may return an integer to be used as a process exit code, and returning ``None`` is equivalent to returning ``0``.",
+    "before": "",
+    "after": "Två grupper av ingångspunkter har särskild betydelse vid paketering: ``console_scripts`` och ``gui_scripts``. I båda grupperna bör ingångspunktens namn kunna användas som ett kommando i ett systemskal när paketet har installerats. Objektreferensen pekar på en funktion som anropas utan argument när kommandot körs. Funktionen får returnera ett heltal som används som processens avslutningskod, och att returnera ``None`` motsvarar att returnera ``0``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746971/"
+  },
+  {
+    "id": 214746972,
+    "source": "For instance, the entry point ``mycmd = mymod:main`` would create a command ``mycmd`` launching a script like this::",
+    "before": "",
+    "after": "Ingångspunkten ``mycmd = mymod:main`` skulle till exempel skapa kommandot ``mycmd`` som startar ett skript av följande slag::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746972/"
+  },
+  {
+    "id": 214746973,
+    "source": "The difference between ``console_scripts`` and ``gui_scripts`` only affects Windows systems. ``console_scripts`` are wrapped in a console executable, so they are attached to a console and can use :py:data:`sys.stdin`, :py:data:`sys.stdout` and :py:data:`sys.stderr` for input and output. ``gui_scripts`` are wrapped in a GUI executable, so they can be started without a console, but cannot use standard streams unless application code redirects them. Other platforms do not have the same distinction.",
+    "before": "",
+    "after": "Skillnaden mellan ``console_scripts`` och ``gui_scripts`` påverkar bara Windows. För ``console_scripts`` skapas ett körbart konsolprogram som är kopplat till en konsol och kan använda :py:data:`sys.stdin`, :py:data:`sys.stdout` och :py:data:`sys.stderr` för in- och utmatning. För ``gui_scripts`` skapas ett körbart grafiskt program som kan startas utan konsol men inte kan använda standardströmmarna om inte programkoden omdirigerar dem. Andra plattformar har inte samma åtskillnad.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746973/"
+  },
+  {
+    "id": 214746974,
+    "source": "Install tools are expected to set up wrappers for both ``console_scripts`` and ``gui_scripts`` in the scripts directory of the install scheme. They are not responsible for putting this directory in the ``PATH`` environment variable which defines where command-line tools are found.",
+    "before": "",
+    "after": "Installationsverktyg förväntas skapa startprogram för både ``console_scripts`` och ``gui_scripts`` i installationsschemats skriptkatalog. De ansvarar inte för att lägga till katalogen i miljövariabeln ``PATH``, som anger var kommandoradsverktyg söks.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746974/"
+  },
+  {
+    "id": 214746975,
+    "source": "As files are created from the names, and some filesystems are case-insensitive, packages should avoid using names in these groups which differ only in case. The behaviour of install tools when names differ only in case is undefined.",
+    "before": "",
+    "after": "Eftersom filer skapas utifrån namnen och vissa filsystem är skiftlägesokänsliga bör paket undvika namn i dessa grupper som bara skiljer sig åt i skiftläge. Installationsverktygens beteende när namn bara skiljer sig åt i skiftläge är odefinierat.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746975/"
+  },
+  {
+    "id": 214746976,
+    "source": "October 2017: This specification was written to formalize the existing entry points feature of setuptools (discussion_).",
+    "before": "",
+    "after": "Oktober 2017: Specifikationen skrevs för att formalisera setuptools befintliga funktion för ingångspunkter (discussion_).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746976/"
+  },
+  {
+    "id": 214746977,
+    "source": "January 2026: Replaced outdated direct references to :pep:`508` and :pep:`685` with a reference to :ref:`dependency-specifiers`.",
+    "before": "",
+    "after": "Januari 2026: Ersatte föråldrade direkta referenser till :pep:`508` och :pep:`685` med en hänvisning till :ref:`dependency-specifiers`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746977/"
+  },
+  {
+    "id": 214746978,
+    "source": "Externally Managed Environments",
+    "before": "",
+    "after": "Externt hanterade miljöer",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746978/"
+  },
+  {
+    "id": 214746979,
+    "source": "While some Python installations are entirely managed by the user that installed Python, others may be provided and managed by another means (such as the operating system package manager in a Linux distribution, or as a bundled Python environment in an application with a dedicated installer).",
+    "before": "",
+    "after": "Vissa Python-installationer hanteras helt av användaren som installerade Python. Andra kan tillhandahållas och hanteras på annat sätt, till exempel av operativsystemets pakethanterare i en Linux-distribution eller som en medföljande Python-miljö i ett program med ett särskilt installationsprogram.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746979/"
+  },
+  {
+    "id": 214746980,
+    "source": "Attempting to use conventional Python packaging tools to manipulate such environments can be confusing at best and outright break the entire underlying operating system at worst. Documentation and interoperability guides only go so far in resolving such problems.",
+    "before": "",
+    "after": "Försök att ändra sådana miljöer med vanliga verktyg för Python-paketering kan i bästa fall skapa förvirring och i värsta fall slå ut hela det underliggande operativsystemet. Dokumentation och vägledningar för samverkan räcker bara en bit på vägen för att lösa sådana problem.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746980/"
+  },
+  {
+    "id": 214746981,
+    "source": "This specification defines an ``EXTERNALLY-MANAGED`` marker file that allows a Python installation to indicate to Python-specific tools such as ``pip`` that they neither install nor remove packages into the interpreter’s default installation environment, and should instead guide the end user towards using :ref:`virtual-environments`.",
+    "before": "",
+    "after": "Den här specifikationen definierar en markörfil ``EXTERNALLY-MANAGED`` som låter en Python-installation ange för Python-specifika verktyg som ``pip`` att de varken ska installera eller ta bort paket i tolkens standardmiljö för installationer. Verktygen bör i stället vägleda användaren till att använda :ref:`virtual-environments`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746981/"
+  },
+  {
+    "id": 214746982,
+    "source": "It also standardizes an interpretation of the ``sysconfig`` schemes so that, if a Python-specific package manager is about to install a package in an interpreter-wide context, it can do so in a manner that will avoid conflicting with the external package manager and reduces the risk of breaking software shipped by the external package manager.",
+    "before": "",
+    "after": "Den standardiserar också en tolkning av ``sysconfig``-schemana så att en Python-specifik pakethanterare som ska installera ett paket för hela tolken kan göra det utan att hamna i konflikt med den externa pakethanteraren och med mindre risk för att skada programvara som den externa pakethanteraren tillhandahåller.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746982/"
+  },
+  {
+    "id": 214746983,
+    "source": "Terminology",
+    "before": "",
+    "after": "Terminologi",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746983/"
+  },
+  {
+    "id": 214746984,
+    "source": "A few terms used in this specification have multiple meanings in the contexts that it spans. For clarity, this specification uses the following terms in specific ways:",
+    "before": "",
+    "after": "Några termer i den här specifikationen har flera betydelser i de sammanhang som den omfattar. För tydlighetens skull används följande termer i särskilda betydelser:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746984/"
+  },
+  {
+    "id": 214746985,
+    "source": "distro",
+    "before": "",
+    "after": "distro",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746985/"
+  }
+]
