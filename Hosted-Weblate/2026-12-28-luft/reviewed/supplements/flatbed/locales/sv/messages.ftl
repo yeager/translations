@@ -37,7 +37,7 @@ welcome-drop = Eller dra hit foton av sidor som du tagit tidigare.
 
 ## Scanning
 
-feed-label = Papper från
+feed-label = Papperskälla
 feed-glass = Glaset
 feed-feeder = Dokumentmataren
 feed-both-sides = Båda sidor
@@ -148,7 +148,7 @@ send-failed = Det gick inte att skicka: { $reason }
 ## Adding a scanner
 
 add-title = Lägg till en skanner
-add-description = Om skannern inte visas automatiskt anger du dess nätverksadress.
+add-description = Ange skannerns nätverksadress om den inte visas automatiskt.
 add-address = Adress
 add-failed = Ingen skanner svarade på { $address }.
 add-looking = Söker efter skannern
