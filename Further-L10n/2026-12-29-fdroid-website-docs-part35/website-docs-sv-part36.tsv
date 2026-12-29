@@ -1,0 +1,40 @@
+1520|Du kan stänga av genereringen av PNG-filer genom att lägga till detta i `build.gradle`:
+1522|R8-optimeraren
+1523|Vissa R8-optimeringar verkar vara icke-deterministiska och ger olika bytekod vid olika byggen.
+1524|R8 försöker till exempel optimera användningen av `ServiceLoader` genom att skapa en statisk lista över alla tjänster i koden. Ordningen i listan kan variera mellan byggena, och listan kan till och med vara ofullständig. Det enda sättet att undvika detta beteende är att stänga av sådana optimeringar genom att ange de optimerade klasserna i `proguard-rules.pro`:
+1526|Var försiktig med R8. Testa alltid byggena flera gånger och stäng av optimeringar som ger icke-deterministiska resultat.
+1527|Om DEX-bytekoden skiljer sig åt beroende på antalet processorkärnor kan du prova att uppdatera R8 till version 8.6.33, 8.7.20, 8.8 eller senare. Vissa problem med detta har rättats.
+1528|DEX-klasser i fel ordning
+1529|Även om innehållet stämmer misslyckas reproducerbarheten om klassfilernas namn har bytt plats. Detta rättades för paket i AGP 8.8, men vi har sett problemet även för APK-filer. Prova först med en nyare AGP.
+1530|Resursminskning
+1531|Det går att minska APK-filens storlek genom att ta bort oanvända resurser ur paketet. Det är användbart när ett projekt beror på stora bibliotek som AppCompat, särskilt när kodminskning med R8 eller ProGuard används.
+1532|Resursminskningen kan dock öka APK-filens storlek på olika plattformar, särskilt om det finns få resurser att ta bort. Då används den ursprungliga APK-filen i stället för den minskade, ett icke-deterministiskt beteende hos Gradle-insticksmodulen. Undvik resursminskning om den inte minskar APK-filens storlek avsevärt.
+1533|Versionshanteringsinformation
+1534|Sedan Android Gradle Plugin 8.3 genereras versionshanteringsinformation som standard och inkluderas i APK-filen i `META-INF/version-control-info.textproto`, till exempel
+1536|Vi förstår att utvecklare bygger och testar under det vanliga arbetet, men ladda upp utgåve-APK-filer som byggts efter taggningen, från ett rent arbetsområde vid den taggade incheckningen, utan lokala ändringar eller kvarvarande filer från tidigare byggen. Stäng bara i undantagsfall av `vcsInfo` när det inte går att göra så, eftersom informationen annars kan orsaka problem. Det gör du så här:
+1538|ZIP-metadata
+1539|APK-filer använder ZIP-formatet, som ursprungligen utformades för MSDOS-filsystemet FAT. UNIX-filbehörigheter lades till som ett tillägg. APK-filer behöver bara det enklaste ZIP-formatet utan tillägg. Tilläggen tas ofta bort när den slutliga utgåvan signeras, men byggprocessen kan lägga till dem. Till exempel
+1541|Verktygskedjor som skiljer sig åt
+1542|Olika verktygskedjor kan ge olika binärfiler. Ett vanligt fall är att flera JDK-versioner eller JDK-distributioner används för att bygga APK-filen. Ibland kan till och med Gradle blanda JDK-versioner när det bygger en APK-fil. Ta bort oanvända JDK-versioner för att undvika sådana problem.
+1543|Jämförelsen av APK-filerna visar poster i `classes.dex`-filerna som dessa, exempelvis för Java 17 jämfört med Java 11:
+1549|Eller så här, exempelvis för Java 17 jämfört med Java 21
+1555|Olika NDK-versioner ger också olika binärfiler. Det går vanligtvis att se via metadata, exempelvis LLD-versionen, i de inbyggda biblioteken. Sedan NDK r26d har dock ett märkligt beteende observerats. Ibland ändras bara `.shstrtab`-avsnitten i bibliotekens ELF-filer när NDK är installerat. Biblioteken kan byggas tillsammans med appen eller hämtas från ett Maven-förråd. Om AGP hittar en installerad NDK använder det NDK för att rensa biblioteket, men i praktiken ändras bara `.shstrtab`-avsnittet. Kontrollera noga att NDK-konfigurationen motsvarar originalutvecklarens, inklusive NDK-versionen och om AGP använder den.
+1556|F-Droids byggserver stöder för närvarande följande JDK-versioner
+1557|25 från Debian Trixie
+1558|21 från Debian Trixie
+1559|17 från Debian Bookworm
+1521|android {\n    defaultConfig {\n        vectorDrawables.generatedDensities = []\n    }\n}\n
+1525|-keep class kotlinx.coroutines.CoroutineExceptionHandler\n-keep class kotlinx.coroutines.internal.MainDispatcherFactory\n
+1535|repositories {\n  system: GIT\n  local_root_path: "$PROJECT_DIR"\n  revision: "3a443877cd53e37d85cbc52adc8cfd558919d373"\n}\n
+1537|    buildTypes {\n        release {\n           vcsInfo.include false\n        }\n    }\n
+1540|--- a2dp.Vol_137.apk\n+++ sigcp_a2dp.Vol_137.apk\n@@ -1,50 +1,50 @@\n--rw----     2.0 fat     8976 bX defN 79-Nov-30 00:00 AndroidManifest.xml\n--rw----     2.0 fat  1958312 bX defN 79-Nov-30 00:00 classes.dex\n--rw----     1.0 fat    78984 bx stor 79-Nov-30 00:00 resources.arsc\n+-rw-rw-rw-  2.3 unx     8976 b- defN 80-000-00 00:00 AndroidManifest.xml\n+-rw----     2.4 fat  1958312 b- defN 80-000-00 00:00 classes.dex\n+-rw-rw-rw-  2.3 unx    78984 b- stor 80-000-00 00:00 resources.arsc\n
+1544|.annotation system Ldalvik/annotation/Signature;
+1545|value = {
+1546|"()V"
+1547|}
+1548|.end annotation
+1550|.annotation system Ldalvik/annotation/MethodParameters;
+1551|accessFlags = {
+1552|0x8010
+1553|names = {
+1554|null
