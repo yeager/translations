@@ -49987,3 +49987,513 @@ msgstr ""
 "hämta _F-Droid.apk_. Vi har till exempel nyligen infört DNS Security "
 "Extensions (DNSSEC) och Certification Authority Authorization (CAA) som "
 "skydd för domännamnet f-droid.org."
+
+#. type: Plain text
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid ""
+"If a user already knows about the _f-droid.org_ domain, or a trusted source "
+"tells them that _f-droid.org_ is the right domain, then they will get the "
+"right _F-Droid.apk_ directly from this website.  Unfortunately, on the web, "
+"there are lots of ways to trick users into believing they are visiting the "
+"right website.  This is usually known as \"phishing\".  For example, "
+"https://f-droid.org/de/ is the German version of this site, but "
+"https://f-droid.org.de/ is a site controlled by someone else who owns the "
+"_org.de_ domain.  Or some unknown owner has controlled [_f-"
+"droid.cn_](https://who.is/whois/f-droid.cn) since 2015.  We have not seen "
+"any activity on that domain, but it could still be used to lead users "
+"astray. We regularly buy domains that might be confusing to users to avoid "
+"them being misused.  But that alone is unfortunately not enough (_note: we'd"
+" love to buy that domain, let us know if you can help us find the owner_)."
+msgstr ""
+"Om en användare redan känner till domänen _f-droid.org_, eller får veta från"
+" en betrodd källa att _f-droid.org_ är rätt domän, får användaren rätt _F-"
+"Droid.apk_ direkt från webbplatsen. På webben finns det tyvärr många sätt "
+"att lura användare att tro att de besöker rätt webbplats. Det brukar kallas "
+"”nätfiske”. Till exempel är https://f-droid.org/de/ den tyska versionen av "
+"den här webbplatsen, men https://f-droid.org.de/ är en webbplats som "
+"kontrolleras av någon annan som äger domänen _org.de_. En okänd ägare har "
+"också kontrollerat [f-droid.cn](https://who.is/whois/f-droid.cn) sedan 2015."
+" Vi har inte sett någon aktivitet på den domänen, men den skulle ändå kunna "
+"användas för att vilseleda användare. Vi köper regelbundet domäner som kan "
+"förvirra användare för att undvika att de missbrukas. Enbart det räcker "
+"tyvärr inte. (_Obs! Vi skulle gärna köpa den domänen. Hör av dig om du kan "
+"hjälpa oss att hitta ägaren._)"
+
+#. type: Plain text
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid ""
+"This problem led us to look for other \"[roots of "
+"trust](https://en.wikipedia.org/wiki/Root_of_trust)\".  When a user already "
+"knows and trusts a channel, they can use to fetch and verify the _F-"
+"Droid.apk_.  For GNU/Linux distros like Debian, there is a strong trust "
+"anchor provided by the built-in package manager.  For other operating "
+"systems, there are add-in package managers, like Homebrew for macOS.  So we "
+"made the new `fdroid install` command to take advantage of these trust "
+"anchors.  If you already trust your package manager, and it ships "
+"_fdroidserver_ v2.3.0 or newer (e.g. `apt-get install fdroidserver`), then "
+"you can just install that, run `fdroid install`, and get a cryptographically"
+" verified _F-Droid.apk_ to install on your device."
+msgstr ""
+"Problemet fick oss att söka efter andra "
+"”[förtroenderötter](https://en.wikipedia.org/wiki/Root_of_trust)”. När en "
+"användare redan känner till och litar på en kanal kan den användas för att "
+"hämta och verifiera _F-Droid.apk_. För GNU/Linux-distributioner som Debian "
+"utgör den inbyggda pakethanteraren ett starkt förtroendeankare. För andra "
+"operativsystem finns tillägg som Homebrew för macOS. Därför skapade vi det "
+"nya kommandot `fdroid install` för att dra nytta av dessa förtroendeankare. "
+"Om du redan litar på din pakethanterare och den tillhandahåller "
+"_fdroidserver_ version 2.3.0 eller senare, till exempel via `apt-get install"
+" fdroidserver`, kan du installera det, köra `fdroid install` och få en "
+"kryptografiskt verifierad _F-Droid.apk_ att installera på enheten."
+
+#. type: Plain text
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid ""
+"On top of that, `fdroid install` will automatically try to download from a "
+"number of built-in mirrors.  So installing using `fdroid install` could be "
+"more reliable than trying to download _F-Droid.apk_ from this website.  For "
+"extra privacy, use `fdroid install --privacy-mode` and it will avoid "
+"downloading from <https://f-droid.org> and instead download from mirrors "
+"that host lots of different kinds of software.  Any network observers will "
+"not be able to see which specific software you are downloading from the "
+"mirror. The visible parts of your download traffic will not show that you "
+"are downloading something related to F-Droid.  It is important to note that "
+"the operator of that mirror will be able to see that you are downloading _F-"
+"Droid.apk_."
+msgstr ""
+"Dessutom försöker `fdroid install` automatiskt hämta filen från flera "
+"inbyggda speglar. Att installera med `fdroid install` kan därför vara "
+"tillförlitligare än att försöka hämta _F-Droid.apk_ från den här "
+"webbplatsen. För extra integritet kan du använda `fdroid install --privacy-"
+"mode`. Då undviks hämtning från <https://f-droid.org> och filen hämtas i "
+"stället från speglar som tillhandahåller många olika slags programvara. Den "
+"som övervakar nätverket kan inte se vilken specifik programvara du hämtar "
+"från spegeln. De synliga delarna av hämtningstrafiken visar inte att du "
+"hämtar något som rör F-Droid. Observera att spegelns operatör kan se att du "
+"hämtar _F-Droid.apk_."
+
+#. type: Plain text
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid ""
+"As of this writing, here are some sources of the required version of "
+"_fdroidserver_:"
+msgstr ""
+"När detta skrivs finns den version av _fdroidserver_ som krävs från följande"
+" källor"
+
+#. type: Bullet: '* '
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid "Debian/trixie and Ubuntu/plucky: `apt-get install fdroidserver`"
+msgstr "Debian/trixie och Ubuntu/plucky: `apt-get install fdroidserver`"
+
+#. type: Bullet: '* '
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid ""
+"Debian/bookworm-backports: `apt-get install fdroidserver/bookworm-backports`"
+msgstr ""
+"Debian/bookworm-backports: `apt-get install fdroidserver/bookworm-backports`"
+
+#. type: Bullet: '* '
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid "Homebrew: `brew install fdroidserver`"
+msgstr "Homebrew: `brew install fdroidserver`"
+
+#. type: Bullet: '* '
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid "Python pip: `pip install fdroidserver`"
+msgstr "Python pip: `pip install fdroidserver`"
+
+#. type: Bullet: '* '
+#: _posts/2024-12-11-verified-first-time-installs.md
+#, markdown-text
+msgid ""
+"[Our Ubuntu "
+"PPA](https://f-droid.org/docs/Installing_the_Server_and_Repo_Tools/#getting-"
+"a-newer-version)"
+msgstr ""
+"[Vårt PPA för "
+"Ubuntu](https://f-droid.org/docs/Installing_the_Server_and_Repo_Tools/#getting-"
+"a-newer-version)"
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, no-wrap
+msgid "Security of the updates automation"
+msgstr "Säkerhet i uppdateringsautomatiseringen"
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"Automation is one key factor that lets the small F-Droid team provide apps "
+"to millions. The [@checkupdates-bot](https://gitlab.com/checkupdates-bot/) "
+"is a new reworking of an old piece of automation in F-Droid: _checkupdates_."
+"  This goes through all of the existing apps, checks if they are [set up]({{"
+" site.baseurl }}/docs/Build_Metadata_Reference/#UpdateCheckMode) for "
+"automatic updates, and if so, runs the process to automatically generate a "
+"new build entry for that release.  That gets added to "
+"[_fdroiddata_](https://gitlab.com/fdroid/fdroiddata/), which is what the "
+"production _buildserver_ processes in order to build and ship apps."
+msgstr ""
+"Automatisering är en viktig faktor som gör det möjligt för F-Droids lilla "
+"team att tillhandahålla appar åt miljontals människor. [@checkupdates-"
+"bot](https://gitlab.com/checkupdates-bot/) är en ny omarbetning av en gammal"
+" automatisering i F-Droid, _checkupdates_. Den går igenom alla befintliga "
+"appar, kontrollerar om de är [inställda]({{ site.baseurl "
+"}}/docs/Build_Metadata_Reference/#UpdateCheckMode) för automatiska "
+"uppdateringar och kör i så fall processen för att automatiskt skapa en ny "
+"byggpost för utgåvan. Den läggs till i "
+"[_fdroiddata_](https://gitlab.com/fdroid/fdroiddata/), som "
+"produktionsservern _buildserver_ bearbetar för att bygga och distribuera "
+"appar."
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"Since the best security is provided by systems that follow the principal of "
+"[least "
+"privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege), we "
+"recently reorganized our setup and workflow around that principal so that "
+"the @checkupdates-bot has the least privileges needed to do its job.  The "
+"_checkupdates_ process now runs in its own isolated project, separate from "
+"_fdroiddata_ and any other F-Droid project on gitlab.com.  It now only "
+"pushes commits to its own [dedicated "
+"project](https://gitlab.com/fdroid/checkupdates-bot-fdroiddata), then makes "
+"a [merge "
+"request](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/?sort=updated_desc&state=opened&author_username=checkupdates-"
+"bot&first_page_size=20) per app to _fdroiddata_.  Both our automated CI "
+"processes and our trusted human reviewers now handle all updates using the "
+"same process as for new apps."
+msgstr ""
+"Eftersom säkerheten blir bäst i system som följer principen om [minsta "
+"privilegium](https://en.wikipedia.org/wiki/Principle_of_least_privilege) har"
+" vi nyligen organiserat om konfigurationen och arbetsflödet kring den "
+"principen, så att @checkupdates-bot bara har de behörigheter som behövs för "
+"uppgiften. Processen _checkupdates_ körs nu i ett eget isolerat projekt, "
+"skilt från _fdroiddata_ och alla andra F-Droid-projekt på gitlab.com. Den "
+"skickar nu bara incheckningar till sitt [särskilda "
+"projekt](https://gitlab.com/fdroid/checkupdates-bot-fdroiddata) och skapar "
+"sedan ett "
+"[ändringsförslag](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/?sort=updated_desc&state=opened&author_username=checkupdates-"
+"bot&first_page_size=20) per app till _fdroiddata_. Både våra automatiserade "
+"CI-processer och våra betrodda mänskliga granskare hanterar nu alla "
+"uppdateringar på samma sätt som nya appar."
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"At the same time, we removed a key bit of cruft in our code: "
+"_stats/known_apks.txt_.  This file was the place that stored the dates when "
+"each app was added to the collection.  This file was updated on the "
+"_buildserver_ and maintained in _fdroiddata_.  That information is also in "
+"the index file, so we "
+"[switched](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1547) to "
+"fetching it from there instead.  That meant we could remove the last deploy "
+"key in use in _fdroiddata_.  Our operations no longer require any deploy "
+"keys in _fdroiddata_."
+msgstr ""
+"Samtidigt tog vi bort en viktig rest av gammal kod, _stats/known_apks.txt_. "
+"Där lagrades datumen då varje app lades till i samlingen. Filen uppdaterades"
+" på _buildserver_ och underhölls i _fdroiddata_. Informationen finns också i"
+" indexfilen, så vi "
+"[bytte](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1547) till "
+"att hämta den därifrån. Det gjorde att vi kunde ta bort den sista "
+"driftsättningsnyckeln som användes i _fdroiddata_. Vår verksamhet kräver "
+"inte längre några driftsättningsnycklar i _fdroiddata_."
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"While we were at it, we added some additional checks via the merge requests."
+"  For example, now any time an image file is added or modified, a CI job "
+"[checks](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/16129) "
+"whether the image contains any EXIF metadata, which can be used as an "
+"exploit vector.  We also added some additional enforcement to make sure "
+"changes to key files go through human review via merge requests."
+msgstr ""
+"När vi ändå höll på lade vi till några kontroller via ändringsförslagen. När"
+" en bildfil läggs till eller ändras "
+"[kontrollerar](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/16129) "
+"exempelvis ett CI-jobb om bilden innehåller EXIF-metadata, som kan användas "
+"som angreppsvektor. Vi lade också till fler krav för att säkerställa att "
+"ändringar av viktiga filer genomgår mänsklig granskning via ändringsförslag."
+
+#. type: Title ##
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text, no-wrap
+msgid "Security issue as inspiration"
+msgstr "Säkerhetsproblem som inspiration"
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"About a month ago, [@SomberNight](https://gitlab.com/SomberNight) reported a"
+" [security issue](https://gitlab.com/fdroid/fdroiddata/-/issues/3411) to us "
+"in a confidential issue.  We appreciate this detailed report, and also want "
+"to highlight their diligent follow up.  In specific situations, the old "
+"setup was leaking the private deploy key which granted access to directly "
+"push commits to _fdroiddata_.  We immediately revoked that key, then removed"
+" all privileges from the [@fdroidci](https://gitlab.com/fdroidci) user that "
+"was associated with that private key.  We also investigated all the leads we"
+" could follow to see if someone had used this key to insert something into "
+"F-Droid.  We searched the activity of the @fdroidci user and found no "
+"evidence that unauthorized commits were added."
+msgstr ""
+"För ungefär en månad sedan rapporterade "
+"[@SomberNight](https://gitlab.com/SomberNight) ett "
+"[säkerhetsproblem](https://gitlab.com/fdroid/fdroiddata/-/issues/3411) till "
+"oss i ett konfidentiellt ärende. Vi uppskattar den detaljerade rapporten och"
+" vill också lyfta fram det noggranna uppföljningsarbetet. I vissa "
+"situationer läckte den gamla konfigurationen den privata "
+"driftsättningsnyckel som gav rätt att skicka incheckningar direkt till "
+"_fdroiddata_. Vi återkallade genast nyckeln och tog sedan bort alla "
+"behörigheter från användaren [@fdroidci](https://gitlab.com/fdroidci), som "
+"var kopplad till den privata nyckeln. Vi följde också upp alla ledtrådar vi "
+"kunde för att se om någon hade använt nyckeln för att lägga in något i "
+"F-Droid. Vi sökte igenom aktiviteten för @fdroidci och fann inga belägg för "
+"att obehöriga incheckningar hade lagts till."
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"To be sure, we did some additional investigations. Since _checkupdates_ had "
+"been running as part of the _fdroiddata_ project on gitlab.com, a malicious "
+"app build recipe could have also read the `CHECKUPDATES_SSH_DEPLOY_KEY` "
+"variable which contained the private key. We checked _fdroiddata_'s history "
+"for signs of exfiltration and found nothing.  We require that apps are built"
+" from source code, and that source code is in a source code management "
+"system like Git.  That ensures a local copy with history is retained on our "
+"_buildserver_.  We searched our local copy source code and found no evidence"
+" that any app build processes were trying to exfiltrate the _checkupdates_ "
+"private key."
+msgstr ""
+"För att vara säkra gjorde vi ytterligare undersökningar. Eftersom "
+"_checkupdates_ hade körts som en del av projektet _fdroiddata_ på gitlab.com"
+" kunde ett skadligt byggrecept för en app också ha läst variabeln "
+"`CHECKUPDATES_SSH_DEPLOY_KEY` som innehöll den privata nyckeln. Vi "
+"kontrollerade historiken i _fdroiddata_ efter tecken på att uppgifter förts "
+"ut men fann inget. Vi kräver att appar byggs från källkod och att källkoden "
+"finns i ett versionshanteringssystem som Git. Det säkerställer att en lokal "
+"kopia med historik bevaras på vår _buildserver_. Vi sökte igenom den lokala "
+"källkodskopian och fann inga belägg för att någon apps byggprocess försökte "
+"föra ut den privata _checkupdates_-nyckeln."
+
+#. type: Plain text
+#: _posts/2024-12-13-security-of-the-updates-automation.md
+#, markdown-text
+msgid ""
+"Do you have more ideas for things to search? Please dig in and let us know "
+"if you find anything suspicious.  Working in public means everyone is free "
+"to investigate and come to their own conclusions, and contribute to a more "
+"secure free software ecosystem on Android."
+msgstr ""
+"Har du fler idéer om vad vi kan söka efter? Undersök gärna saken och berätta"
+" om du hittar något misstänkt. När vi arbetar öppet kan alla undersöka saken"
+" och dra egna slutsatser samt bidra till ett säkrare ekosystem för fri "
+"programvara på Android."
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2024-12-14-community-council-nominations-extension.md
+#, no-wrap
+msgid "More time to submit Community Council nominations"
+msgstr "Mer tid att nominera till gemenskapsrådet"
+
+#. type: Plain text
+#: _posts/2024-12-14-community-council-nominations-extension.md
+#, markdown-text
+msgid ""
+"Due to an error on the part of the Board of Directors, the [call for "
+"nominations to the F-Droid Community "
+"Council](https://f-droid.org/2024/12/01/call-for-community-council-"
+"nominations.html)  was not properly communicated on our [Mastodon "
+"profile](https://floss.social/@fdroidorg) and "
+"[forum](https://forum.f-droid.org/).  For this reason, we are extending the "
+"deadline for nominations from the 15th of December 2024 to the 29th of "
+"December 2024.  These nominations will be announced shortly before the New "
+"Year.  To ensure that everyone in the community has an opportunity to make "
+"comments or raise concerns, the deadline for community feedback on these "
+"nominations will be similarly extended from the 1st of January 2025 to the "
+"15th of January 2025."
+msgstr ""
+"På grund av ett misstag från styrelsens sida kommunicerades [utlysningen av "
+"nomineringar till F-Droids "
+"gemenskapsråd](https://f-droid.org/2024/12/01/call-for-community-council-"
+"nominations.html) inte ordentligt på [vår Mastodon-"
+"profil](https://floss.social/@fdroidorg) och i [vårt "
+"forum](https://forum.f-droid.org/). Därför förlänger vi nomineringsfristen "
+"från den 15 december 2024 till den 29 december 2024. Nomineringarna "
+"offentliggörs strax före nyår. För att alla i gemenskapen ska få möjlighet "
+"att lämna kommentarer eller framföra farhågor förlängs också fristen för "
+"synpunkter på nomineringarna, från den 1 januari 2025 till den 15 januari "
+"2025."
+
+#. type: Plain text
+#: _posts/2024-12-14-community-council-nominations-extension.md
+#, markdown-text
+msgid ""
+"We apologize for any inconvenience, and we look forward to your nominations "
+"and feedback."
+msgstr ""
+"Vi beklagar eventuella besvär och ser fram emot era nomineringar och "
+"synpunkter."
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, no-wrap
+msgid "A Look Back at 2024: F-Droid's Progress and What’s Coming in 2025"
+msgstr "En tillbakablick på 2024 – F-Droids framsteg och vad som väntar 2025"
+
+#. type: Plain text
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"With 2024 now behind us, we wanted to take a moment to reflect on the growth"
+" and achievements we accomplished as a community last year, and celebrate "
+"the incredible support we received from the FOSS community throughout the "
+"journey."
+msgstr ""
+"Nu när 2024 ligger bakom oss vill vi blicka tillbaka på den tillväxt och de "
+"framsteg vi åstadkommit tillsammans under året och fira det fantastiska stöd"
+" vi fått från gemenskapen för fri och öppen källkod längs vägen."
+
+#. type: Plain text
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"This year has been a milestone for us, with significant strides in "
+"decentralizing app distribution, expanding the F-Droid ecosystem, and "
+"solidifying our infrastructure. All of these advancements were made possible"
+" thanks to donations, grants, our volunteers and regular contributors. So "
+"thank you again to everyone who helped make 2024 another great year for "
+"F-Droid. Now let's take a closer look at what we accomplished."
+msgstr ""
+"Året har varit en milstolpe för oss, med betydande framsteg inom "
+"decentraliserad appdistribution, ett utökat F-Droid-ekosystem och en stärkt "
+"infrastruktur. Alla framsteg blev möjliga tack vare donationer, bidrag, våra"
+" frivilliga och regelbundna bidragsgivare. Tack igen till alla som hjälpte "
+"till att göra 2024 till ännu ett bra år för F-Droid. Låt oss titta närmare "
+"på vad vi åstadkom."
+
+#. type: Title ##
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text, no-wrap
+msgid "A Review of Key Accomplishments in 2024"
+msgstr "Viktiga framsteg under 2024"
+
+#. type: Title ###
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text, no-wrap
+msgid "Decentralizing App Distribution: A Core Focus"
+msgstr "Decentraliserad appdistribution – ett huvudfokus"
+
+#. type: Plain text
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"One of the most important initiatives we worked on in 2024 was the continued"
+" development of our app decentralization efforts. Our aim is to make F-Droid"
+" a more robust and accessible platform, making further in-roads into the "
+"hold Big Tech currently has on app distribution.  Building on the [work we "
+"started in 2022](https://f-droid.org/2022/02/05/decentralizing-"
+"distribution.html), as a part of the [Filecoin Foundation for the "
+"Decentralized Web grant](https://www.ffdweb.org/blog/guardian-project-"
+"annoucement/), we continued to make substantial progress this year in "
+"providing developers and end-users with more options to distribute their "
+"apps through a decentralized, equitable and privacy-oriented process. The "
+"goal for this project is to enable individuals and organizations to mirror "
+"and distribute F-Droid apps in a community-driven fashion, reducing reliance"
+" on centralized services. This work ties into a larger vision of creating a "
+"truly open-source ecosystem for Android apps that is not governed by "
+"proprietary companies."
+msgstr ""
+"Ett av de viktigaste initiativen vi arbetade med under 2024 var den "
+"fortsatta utvecklingen av vår decentraliserade appdistribution. Målet är att"
+" göra F-Droid till en robustare och mer tillgänglig plattform som "
+"ytterligare minskar de stora teknikbolagens grepp om appdistributionen. Med "
+"utgångspunkt i [arbetet vi inledde "
+"2022](https://f-droid.org/2022/02/05/decentralizing-distribution.html) inom "
+"ramen för [Filecoin Foundation for the Decentralized Webs "
+"bidrag](https://www.ffdweb.org/blog/guardian-project-annoucement/) fortsatte"
+" vi i år att göra stora framsteg mot att ge utvecklare och slutanvändare "
+"fler möjligheter att distribuera appar genom en decentraliserad, rättvis och"
+" integritetsinriktad process. Projektets mål är att låta enskilda och "
+"organisationer spegla och distribuera F-Droid-appar på ett gemenskapsdrivet "
+"sätt som minskar beroendet av centraliserade tjänster. Arbetet ingår i en "
+"större vision om ett verkligt öppet ekosystem för Android-appar som inte "
+"styrs av proprietära företag."
+
+#. type: Plain text
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid "In 2024 we completed the following infrastructure upgrades:"
+msgstr "Under 2024 slutförde vi följande infrastrukturuppgraderingar"
+
+#. type: Bullet: '* '
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"Broke out and overhauled core client logic around publishing and consuming "
+"repositories."
+msgstr ""
+"Bröt ut och byggde om central klientlogik för att publicera och använda "
+"förråd."
+
+#. type: Bullet: '* '
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"Made client logic into [libraries](https://f-droid.org/2023/05/02/three-"
+"client-libraries.html) to make it easy to embed repositories in any app that"
+" needs it."
+msgstr ""
+"Gjorde klientlogiken till [bibliotek](https://f-droid.org/2023/05/02/three-"
+"client-libraries.html) så att förråd enkelt kan integreras i alla appar som "
+"behöver dem."
+
+#. type: Bullet: '* '
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid "Added support for mirroring repositories onto both IPFS and Filecoin."
+msgstr "Lade till stöd för att spegla förråd på både IPFS och Filecoin."
+
+#. type: Bullet: '* '
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"Added support in F-Droid client to use mirrors and repositories hosted on "
+"IPFS and Filecoin."
+msgstr ""
+"Lade till stöd i F-Droid-klienten för att använda speglar och förråd som "
+"finns på IPFS och Filecoin."
+
+#. type: Bullet: '* '
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"Improved F-Droid client “[whitelabel "
+"builds](https://f-droid.org/docs/Whitelabel_Builds/)”."
+msgstr ""
+"Förbättrade F-Droid-klientens ”[varumärkesanpassade "
+"byggen](https://f-droid.org/docs/Whitelabel_Builds/)”."
+
+#. type: Bullet: '* '
+#: _posts/2025-01-21-a-look-back-at-2024-f-droids-progress-and-whats-coming-in-2025.md
+#, markdown-text
+msgid ""
+"Enhanced F-Droid client’s existing “nearby” and “app swap” capabilities."
+msgstr ""
+"Förbättrade F-Droid-klientens befintliga funktioner för utbyte i närheten "
+"och appbyten."
