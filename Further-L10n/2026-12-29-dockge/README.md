@@ -30,3 +30,11 @@ button, hostname lookup and plural labels. Corrections are recorded in
 `context-pass-2.tsv`. Vue plural alternatives for URLs and Dockge agents
 are preserved and checked by `qa/check.py`. Run `bash qa/run.sh` to regenerate
 the language reports. The Weblate submission remains pending authentication.
+
+## Compose down and YAML
+
+The third pass checked the backend's `stack.down` implementation, which
+invokes Docker Compose down. The action and completion labels now explain
+container and network removal. The YAML warning refers to long-form syntax.
+The changes are recorded in `context-pass-3.tsv` and can be reapplied with
+`python3 context-pass-3.py`. The catalog passed the format checks.
