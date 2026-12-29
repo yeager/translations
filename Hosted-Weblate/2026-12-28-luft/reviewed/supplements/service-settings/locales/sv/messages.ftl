@@ -1,5 +1,5 @@
 drives-windows-read-only-title = Windows-disken är skrivskyddad
-drives-windows-read-only = Windows stängdes inte av helt, så disken är skrivskyddad. Stäng av Windows helt för att skriva till den.
+drives-windows-read-only = Windows stängdes inte av helt. Stäng av Windows helt för att kunna skriva till disken.
 
 ## Battery notifications
 
@@ -10,7 +10,7 @@ battery-low-title = Låg batterinivå
 battery-ups-low-title = Låg batterinivå i UPS:en
 battery-critical-title = Batteriet är nästan slut
 battery-ups-critical-title = UPS:ens batteri är nästan slut
-battery-critical-suspend = { $left } Anslut laddaren nu, annars går datorn snart i viloläge.
+battery-critical-suspend = { $left } Anslut laddaren nu, annars går datorn snart över i viloläge.
 battery-critical-power-off = { $left } Anslut laddaren nu, annars stängs datorn snart av.
 battery-saver-title = Energisparläget är på
 battery-saver-body = Det gör att batteriet räcker tills du ansluter laddaren.
