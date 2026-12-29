@@ -26,14 +26,14 @@ settings-privacy-screen-off = Skärmen släcks
 settings-privacy-screen-off-never = Aldrig
 settings-privacy-lock-when-off = Lås skärmen när den släcks
 settings-privacy-lock-after = Lås efter
-settings-privacy-lock-after-hint = Hur länge det dröjer efter att skärmen har släckts
+settings-privacy-lock-after-hint = När skärmen har släckts
 settings-privacy-lock-immediately = Direkt
 
 ## Privacy: location, camera and microphone
 
 settings-privacy-app-access = Appåtkomst
 settings-privacy-location-services = Platstjänster
-settings-privacy-location-services-hint = Låter appar se var du är, för kartor, väder och tidszoner
+settings-privacy-location-services-hint = För kartor, väder och tidszoner
 settings-privacy-camera-allow = Tillåt att appar använder kameran
 settings-privacy-microphone-allow = Tillåt att appar använder mikrofonen
 
@@ -90,11 +90,11 @@ settings-security-protections = Skydd
 settings-security-protected = Din enhet är skyddad
 settings-security-could-be-safer = Din enhet kan bli säkrare
 settings-security-not-encrypted-description = Disken är inte krypterad, så vem som helst som tar ut den kan läsa dina filer.
-settings-security-starts-differently-description = Om du har ändrat datorns inställningar för Secure Boot bekräftar du det, så låses disken upp av sig själv igen.
+settings-security-starts-differently-description = Om du har ändrat inställningarna för Secure Boot kan du bekräfta det så att disken låses upp automatiskt igen.
 settings-security-needed-recovery-key = Disken behövde sin återställningsnyckel
 settings-security-needed-recovery-key-description = Koppla säkerhetschippet igen så att disken låses upp av sig själv.
 settings-security-firmware-ready-description = Firmwareuppdateringar för din maskinvara finns i Uppdateringar.
-settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur datorn startar.
+settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur den startar.
 settings-security-encrypted = Disken är krypterad.
 settings-security-secure-boot-unfinished = Secure Boot är ännu inte konfigurerat för Luft
 
@@ -299,9 +299,9 @@ settings-encryption-drives-auto-unlock =
 ## Device encryption: unlocking the drive
 
 settings-encryption-starts-differently = Datorn startar på ett annat sätt nu
-settings-encryption-starts-differently-description = Inställningarna för Secure Boot har ändrats, så disken frågade efter sin återställningsnyckel. Om det var du som ändrade dem bekräftar du det, så låses disken upp av sig själv igen
+settings-encryption-starts-differently-description = Inställningarna för Secure Boot har ändrats, så disken begärde sin återställningsnyckel. Om det var du som ändrade dem kan du bekräfta det så att disken låses upp automatiskt igen.
 settings-encryption-confirm = Bekräfta
-settings-encryption-asked-recovery-key = Disken frågade efter sin återställningsnyckel
+settings-encryption-asked-recovery-key = Disken bad om sin återställningsnyckel
 settings-encryption-relink-description = Koppla säkerhetschippet igen så att disken låses upp av sig själv
 settings-encryption-relink = Koppla igen
 settings-encryption-chip-unlock = Lås upp med säkerhetschippet
@@ -312,13 +312,13 @@ settings-encryption-change = Ändra
 settings-encryption-add-pin-row = Lägg till en PIN-kod vid start
 settings-encryption-add-pin-row-description = Håller disken låst även om någon tar datorn
 settings-encryption-add-pin = Lägg till PIN-kod
-settings-encryption-new-key-description = Disken hade ingen återställningsnyckel än. Förvara den här någon annanstans än på den här datorn.
+settings-encryption-new-key-description = Disken hade ingen återställningsnyckel än. Förvara den här på en annan plats än på datorn.
 settings-encryption-stop-chip-title = Vill du sluta låsa upp med säkerhetschippet?
 settings-encryption-stop-chip-passphrase = Datorn frågar efter din lösenfras varje gång den startar.
 settings-encryption-stop-chip-recovery-key = Datorn frågar efter din återställningsnyckel varje gång den startar, så ha den nära till hands.
 settings-encryption-stop-chip = Sluta låsa upp
 settings-encryption-remove-pin-title = Vill du ta bort PIN-koden?
-settings-encryption-remove-pin-description = Disken låses upp av sig själv igen när datorn startar.
+settings-encryption-remove-pin-description = Disken låses automatiskt upp igen när datorn startar.
 settings-encryption-remove-pin = Ta bort PIN-kod
 settings-encryption-unlock-disk-title = Lås upp disken
 settings-encryption-unlock-disk-description = Den här ändringen kräver din återställningsnyckel eller lösenfrasen du skriver när datorn startar.

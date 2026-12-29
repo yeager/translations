@@ -12,3 +12,19 @@ settings-encryption-summary-background = Sedan krypteras disken i bakgrunden med
 settings-encryption-summary-chip = Tills krypteringen är klar förvarar säkerhetschippet återställningsnyckeln, så du behöver inte ange något när du startar om.
 settings-passwords-history-clear-confirm = Dina sparade lösenord och nycklar förblir oförändrade.
 settings-passwords-ssh-name-placeholder = Till exempel jobbets bärbara dator
+
+settings-privacy-lock-after-hint = När skärmen har släckts
+
+settings-privacy-location-services-hint = För kartor, väder och tidszoner
+
+settings-security-starts-differently-description = Om du har ändrat inställningarna för Secure Boot kan du bekräfta det så att disken låses upp automatiskt igen.
+
+settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur den startar.
+
+settings-encryption-starts-differently-description = Inställningarna för Secure Boot har ändrats, så disken begärde sin återställningsnyckel. Om det var du som ändrade dem kan du bekräfta det så att disken låses upp automatiskt igen.
+
+settings-encryption-asked-recovery-key = Disken bad om sin återställningsnyckel
+
+settings-encryption-new-key-description = Disken hade ingen återställningsnyckel än. Förvara den här på en annan plats än på datorn.
+
+settings-encryption-remove-pin-description = Disken låses automatiskt upp igen när datorn startar.

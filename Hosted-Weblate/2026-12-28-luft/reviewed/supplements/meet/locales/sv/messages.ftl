@@ -90,7 +90,7 @@ check-action-tidy = Städa upp
 check-firmware-title = Vill du starta om till firmware-inställningarna?
 check-firmware-description = Spara det du arbetar med först. Slå på Secure Boot där och spara, så startar datorn som vanligt igen.
 check-tidy-title = Vill du ta bort de gamla startposterna?
-check-tidy-description = De pekar bara på system som redan är borta. Allt annat startar som förut.
+check-tidy-description = De pekar bara på system som är borta. Allt annat startar som förut.
 check-get-ready-title = Vill du göra Luft redo?
 check-get-ready-file = Meet Luft kopierar Luft från din ISO-fil till en mapp på den här datorn och lägger till en startpost för det. Inget partitioneras om.
 check-get-ready-download = Meet Luft hämtar Luft, ungefär { $size }, till en mapp på den här datorn och lägger till en startpost för det. Inget partitioneras om.
@@ -99,7 +99,7 @@ check-get-ready-confirm = Gör Luft redo
 ## Choosing how much of the Windows drive Luft gets
 
 room-title = Hur mycket plats ska Luft få?
-room-description = Windows gör sig mindre för att ge Luft plats. Dina filer i Windows stannar precis där de är.
+room-description = Windows gör sig mindre för att ge Luft plats. Dina filer stannar där de är.
 room-live = Windows behåller utrymme att växa. Luft lägger också undan { $size } att starta från, som det lämnar tillbaka när det är installerat.
 room-make = Gör plats
 room-confirm-title = Vill du ge Luft { $size }?
@@ -156,7 +156,7 @@ ready-restart-install = Spara det du arbetar med först. Installationsprogrammet
 ready-fast-startup-title = Stäng av Snabbstart i Windows
 ready-fast-startup-description = Då stängs Windows av helt, så ljud, Wi-Fi och Bluetooth startar på nytt i Luft.
 ready-clock-title = Håll klockan rätt i båda
-ready-clock-description = Windows läser datorns klocka på samma sätt som Luft, så tiden hoppar inte längre när du byter.
+ready-clock-description = Tiden hoppar inte längre när du byter.
 ready-remove-title = Vill du ta bort Luft från den här datorn?
 ready-remove-description = Meet Luft raderar allt den har lagt till, även flyttlådan, och ger tillbaka allt utrymme till Windows.
 
@@ -203,7 +203,7 @@ luft-pending-trim-description = Starta om till Luft, så gör det sig mindre ino
 luft-windows-free-title = Ge Windows det lediga utrymmet
 luft-windows-free-description = { $size } direkt efter Windows används inte av något. Windows kan ta tillbaka det.
 luft-leftovers-title = Städa upp efter Prova Luft
-luft-leftovers-description = Partitionerna som Meet Luft skapade för att starta Luft finns kvar. Luft behöver dem inte längre.
+luft-leftovers-description = Luft behöver inte längre partitionerna som Meet Luft skapade för att starta det.
 luft-start = Starta om till Luft
 luft-cancel = Avbryt ändringen
 luft-restart = Spara det du arbetar med först. Om ungefär en minut startar Luft, och nästa omstart tar dig tillbaka till Windows.
@@ -241,7 +241,7 @@ resize-shrink-description = Luft flyttar sina filer nästa gång det startar, vi
 ## Packing things to take along to Luft (the moving box)
 
 box-title = Ta med dina saker
-box-description = Luft packar upp det i ditt nya konto när det är installerat. Inget tas bort från Windows.
+box-description = Luft packar upp det i ditt nya konto när det har installerats. Inget tas bort från Windows.
 box-looking = Går igenom dina mappar
 box-folder-desktop = Skrivbord
 box-folder-documents = Dokument
@@ -353,7 +353,7 @@ stick-done-title = Ditt Luft-minne är klart
 stick-done-ventoy-title = Luft finns på ditt Ventoy-minne
 stick-done-take-out = Du kan ta ut det nu.
 stick-done-eject = Mata ut det innan du tar ut det.
-stick-done-start = Starta från det genom att välja det i datorns startmeny. Menyn öppnas med en tangent som F12, F8 eller Esc direkt när datorn slås på.
+stick-done-start = Välj minnet i datorns startmeny för att starta från det. Menyn öppnas med till exempel F12, F8 eller Esc direkt när datorn slås på.
 stick-done-ventoy-key = Med Secure Boot på ber Ventoy en gång om att få registrera sin egen nyckel, första gången det startar.
 stick-done = Klar
 stick-done-another = Skapa ett till

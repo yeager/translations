@@ -5253,11 +5253,16 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  check-firmware-description = Spara det du arbetar med först. Slå på Secure Boot där och spara, så startar datorn som vanligt igen.
  check-tidy-title = Vill du ta bort de gamla startposterna?
 -check-tidy-description = De pekar bara på system som redan är borta. Windows och allt annat startar precis som förut.
-+check-tidy-description = De pekar bara på system som redan är borta. Allt annat startar som förut.
++check-tidy-description = De pekar bara på system som är borta. Allt annat startar som förut.
  check-get-ready-title = Vill du göra Luft redo?
  check-get-ready-file = Meet Luft kopierar Luft från din ISO-fil till en mapp på den här datorn och lägger till en startpost för det. Inget partitioneras om.
  check-get-ready-download = Meet Luft hämtar Luft, ungefär { $size }, till en mapp på den här datorn och lägger till en startpost för det. Inget partitioneras om.
-@@ -96,8 +103,8 @@
+@@ -92,12 +99,12 @@
+ ## Choosing how much of the Windows drive Luft gets
+ 
+ room-title = Hur mycket plats ska Luft få?
+-room-description = Windows gör sig mindre för att ge Luft plats. Dina filer i Windows stannar precis där de är.
++room-description = Windows gör sig mindre för att ge Luft plats. Dina filer stannar där de är.
  room-live = Windows behåller utrymme att växa. Luft lägger också undan { $size } att starta från, som det lämnar tillbaka när det är installerat.
  room-make = Gör plats
  room-confirm-title = Vill du ge Luft { $size }?
@@ -5285,7 +5290,15 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  ready-install-title = Installera Luft
  ready-install-description = Starta om till installationsprogrammet. De { $size } bredvid Windows väntar redan på det.
  ready-install-drive-description = Starta om till installationsprogrammet. De { $size } på { $drive } väntar redan på det.
-@@ -155,7 +163,7 @@
+@@ -148,14 +156,14 @@
+ ready-fast-startup-title = Stäng av Snabbstart i Windows
+ ready-fast-startup-description = Då stängs Windows av helt, så ljud, Wi-Fi och Bluetooth startar på nytt i Luft.
+ ready-clock-title = Håll klockan rätt i båda
+-ready-clock-description = Windows läser datorns klocka på samma sätt som Luft, så tiden hoppar inte längre när du byter.
++ready-clock-description = Tiden hoppar inte längre när du byter.
+ ready-remove-title = Vill du ta bort Luft från den här datorn?
+ ready-remove-description = Meet Luft raderar allt den har lagt till, även flyttlådan, och ger tillbaka allt utrymme till Windows.
+ 
  ## Luft is ready on Linux
  ## $system is the name of the Linux system already installed, like "Fedora Linux 42"
  
@@ -5305,8 +5318,12 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  luft-resize-passphrase = Lufts disk kan bara låsas upp med en lösenfras, och Luft kan inte skriva in den själv medan det flyttar.
  luft-resize-start-first = Starta Luft en gång så att det kan berätta för Meet Luft hur fullt det är, och kom sedan tillbaka.
  luft-resize-apart = En annan partition ligger mellan Windows och Luft, så de kan inte dela på utrymmet.
-@@ -194,8 +206,8 @@
- luft-leftovers-description = Partitionerna som Meet Luft skapade för att starta Luft finns kvar. Luft behöver dem inte längre.
+@@ -191,11 +203,11 @@
+ luft-windows-free-title = Ge Windows det lediga utrymmet
+ luft-windows-free-description = { $size } direkt efter Windows används inte av något. Windows kan ta tillbaka det.
+ luft-leftovers-title = Städa upp efter Prova Luft
+-luft-leftovers-description = Partitionerna som Meet Luft skapade för att starta Luft finns kvar. Luft behöver dem inte längre.
++luft-leftovers-description = Luft behöver inte längre partitionerna som Meet Luft skapade för att starta det.
  luft-start = Starta om till Luft
  luft-cancel = Avbryt ändringen
 -luft-restart = Spara det du arbetar med först. Luft startar om ungefär en minut, och nästa omstart tar dig tillbaka till Windows.
@@ -5343,7 +5360,7 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  
  box-title = Ta med dina saker
 -box-description = Välj vad du vill ta med. Luft packar upp det i ditt nya konto när det är installerat, och inget tas bort från Windows.
-+box-description = Luft packar upp det i ditt nya konto när det är installerat. Inget tas bort från Windows.
++box-description = Luft packar upp det i ditt nya konto när det har installerats. Inget tas bort från Windows.
  box-looking = Går igenom dina mappar
  box-folder-desktop = Skrivbord
  box-folder-documents = Dokument
@@ -5464,7 +5481,7 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  stick-done-take-out = Du kan ta ut det nu.
  stick-done-eject = Mata ut det innan du tar ut det.
 -stick-done-start = Starta från det genom att ansluta det och välja det i datorns bootmeny, som öppnas med en tangent som F12, F8 eller Esc direkt när datorn slås på.
-+stick-done-start = Starta från det genom att välja det i datorns startmeny. Menyn öppnas med en tangent som F12, F8 eller Esc direkt när datorn slås på.
++stick-done-start = Välj minnet i datorns startmeny för att starta från det. Menyn öppnas med till exempel F12, F8 eller Esc direkt när datorn slås på.
  stick-done-ventoy-key = Med Secure Boot på ber Ventoy en gång om att få registrera sin egen nyckel, första gången det startar.
  stick-done = Klar
  stick-done-another = Skapa ett till
@@ -6439,10 +6456,23 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  ## Shared buttons
  
  settings-protection-cancel = Avbryt
-@@ -26,6 +37,32 @@
+@@ -15,16 +26,42 @@
+ settings-privacy-screen-off-never = Aldrig
+ settings-privacy-lock-when-off = Lås skärmen när den släcks
+ settings-privacy-lock-after = Lås efter
+-settings-privacy-lock-after-hint = Hur länge det dröjer efter att skärmen har släckts
++settings-privacy-lock-after-hint = När skärmen har släckts
+ settings-privacy-lock-immediately = Direkt
+ 
+ ## Privacy: location, camera and microphone
+ 
+ settings-privacy-app-access = Appåtkomst
+ settings-privacy-location-services = Platstjänster
+-settings-privacy-location-services-hint = Låter appar se var du är, för kartor, väder och tidszoner
++settings-privacy-location-services-hint = För kartor, väder och tidszoner
  settings-privacy-camera-allow = Tillåt att appar använder kameran
  settings-privacy-microphone-allow = Tillåt att appar använder mikrofonen
- 
++
 +## Privacy: things looked up online
 +
 +settings-privacy-online = Online
@@ -6468,10 +6498,9 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
 +settings-crash-reports-reset = Återställ
 +settings-crash-reports-reset-title = Återställa det slumpmässiga numret?
 +settings-crash-reports-reset-description = Nästa rapport som skickas får ett nytt nummer och kan därför inte kopplas till tidigare rapporter.
-+
+ 
  ## Privacy: file history
  
- settings-privacy-file-history = Filhistorik
 @@ -35,14 +72,16 @@
  settings-privacy-clear-history = Rensa historik
  settings-privacy-clear = Rensa
@@ -6491,9 +6520,17 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  settings-privacy-delete-after = Radera efter
  
  ## Security: summary at the top of the page
-@@ -57,6 +96,7 @@
+@@ -51,12 +90,13 @@
+ settings-security-protected = Din enhet är skyddad
+ settings-security-could-be-safer = Din enhet kan bli säkrare
+ settings-security-not-encrypted-description = Disken är inte krypterad, så vem som helst som tar ut den kan läsa dina filer.
+-settings-security-starts-differently-description = Om du har ändrat datorns inställningar för Secure Boot bekräftar du det, så låses disken upp av sig själv igen.
++settings-security-starts-differently-description = Om du har ändrat inställningarna för Secure Boot kan du bekräfta det så att disken låses upp automatiskt igen.
+ settings-security-needed-recovery-key = Disken behövde sin återställningsnyckel
+ settings-security-needed-recovery-key-description = Koppla säkerhetschippet igen så att disken låses upp av sig själv.
  settings-security-firmware-ready-description = Firmwareuppdateringar för din maskinvara finns i Uppdateringar.
- settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur datorn startar.
+-settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur datorn startar.
++settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur den startar.
  settings-security-encrypted = Disken är krypterad.
 +settings-security-secure-boot-unfinished = Secure Boot är ännu inte konfigurerat för Luft
  
@@ -6707,7 +6744,7 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  
  settings-encryption-drives = Andra diskar
  settings-encryption-drives-hint = Kryptera andra diskar och USB-minnen i Diskar
-@@ -174,12 +290,13 @@
+@@ -174,17 +290,18 @@
  settings-encryption-drive-encrypting-paused = En disk krypteras, pausad vid { $percent }
  settings-encryption-drive-decrypting = En disk dekrypteras, { $percent } klart
  settings-encryption-drive-decrypting-paused = En disk dekrypteras, pausad vid { $percent }
@@ -6726,7 +6763,30 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
 +## Device encryption: unlocking the drive
  
  settings-encryption-starts-differently = Datorn startar på ett annat sätt nu
- settings-encryption-starts-differently-description = Inställningarna för Secure Boot har ändrats, så disken frågade efter sin återställningsnyckel. Om det var du som ändrade dem bekräftar du det, så låses disken upp av sig själv igen
+-settings-encryption-starts-differently-description = Inställningarna för Secure Boot har ändrats, så disken frågade efter sin återställningsnyckel. Om det var du som ändrade dem bekräftar du det, så låses disken upp av sig själv igen
++settings-encryption-starts-differently-description = Inställningarna för Secure Boot har ändrats, så disken begärde sin återställningsnyckel. Om det var du som ändrade dem kan du bekräfta det så att disken låses upp automatiskt igen.
+ settings-encryption-confirm = Bekräfta
+-settings-encryption-asked-recovery-key = Disken frågade efter sin återställningsnyckel
++settings-encryption-asked-recovery-key = Disken bad om sin återställningsnyckel
+ settings-encryption-relink-description = Koppla säkerhetschippet igen så att disken låses upp av sig själv
+ settings-encryption-relink = Koppla igen
+ settings-encryption-chip-unlock = Lås upp med säkerhetschippet
+@@ -195,13 +312,13 @@
+ settings-encryption-add-pin-row = Lägg till en PIN-kod vid start
+ settings-encryption-add-pin-row-description = Håller disken låst även om någon tar datorn
+ settings-encryption-add-pin = Lägg till PIN-kod
+-settings-encryption-new-key-description = Disken hade ingen återställningsnyckel än. Förvara den här någon annanstans än på den här datorn.
++settings-encryption-new-key-description = Disken hade ingen återställningsnyckel än. Förvara den här på en annan plats än på datorn.
+ settings-encryption-stop-chip-title = Vill du sluta låsa upp med säkerhetschippet?
+ settings-encryption-stop-chip-passphrase = Datorn frågar efter din lösenfras varje gång den startar.
+ settings-encryption-stop-chip-recovery-key = Datorn frågar efter din återställningsnyckel varje gång den startar, så ha den nära till hands.
+ settings-encryption-stop-chip = Sluta låsa upp
+ settings-encryption-remove-pin-title = Vill du ta bort PIN-koden?
+-settings-encryption-remove-pin-description = Disken låses upp av sig själv igen när datorn startar.
++settings-encryption-remove-pin-description = Disken låses automatiskt upp igen när datorn startar.
+ settings-encryption-remove-pin = Ta bort PIN-kod
+ settings-encryption-unlock-disk-title = Lås upp disken
+ settings-encryption-unlock-disk-description = Den här ändringen kräver din återställningsnyckel eller lösenfrasen du skriver när datorn startar.
 @@ -223,14 +340,16 @@
  settings-encryption-new-pin-field = Ny PIN-kod
  settings-encryption-pin-length = { $min } till { $max } siffror
@@ -10628,7 +10688,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-not-now = Inte nu
  setup-try-again = Försök igen
  setup-restart = Starta om
-@@ -23,21 +24,52 @@
+@@ -23,23 +24,54 @@
  ## Welcome step: language, keyboard and time zone
  
  setup-region-title = Välkommen till Luft
@@ -10638,7 +10698,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-region-time-zone = Tidszon
 -setup-region-intro-guessed-computer = Nu sätter vi igång. Vi har gissat de här utifrån datorn, så ändra det som inte stämmer.
 -setup-region-intro-guessed = Nu sätter vi igång. Vi har gissat { $guesses }, så ändra det som inte stämmer.
-+setup-region-intro-guessed-computer = Vi har gjort ett preliminärt val utifrån datorn. Ändra det som inte stämmer.
++setup-region-intro-guessed-computer = Vi har gjort en uppskattning utifrån datorn. Ändra det som inte stämmer.
 +setup-region-intro-guessed = Vi föreslog { $guesses }. Ändra det som inte stämmer.
  setup-region-guess-from-computer = { $fields } utifrån datorn
  setup-region-guess-from-network = { $fields } utifrån nätverket
@@ -10682,14 +10742,17 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
 -setup-destination-choose-description = Välj hur Luft ska få plats på den här datorn. Inget ändras förrän du bekräftar.
 +setup-destination-choose-description = Inget ändras förrän du bekräftar.
  setup-destination-alongside-title = Gör plats bredvid Windows
- setup-destination-alongside-description = Windows krymps för att ge plats åt Luft. Dina filer i Windows förblir som de är.
+-setup-destination-alongside-description = Windows krymps för att ge plats åt Luft. Dina filer i Windows förblir som de är.
++setup-destination-alongside-description = Windows görs mindre för att ge plats. Dina filer där förblir som de är.
  setup-destination-whole-title = Välj en disk
-@@ -49,13 +81,13 @@
+ setup-destination-whole-description = Luft tar hela disken. Allt på den raderas.
+ setup-destination-custom-title = Välj utrymmet för Luft
+@@ -49,17 +81,17 @@
  setup-destination-meet-title = Bredvid Windows
  setup-destination-meet-description = Meet Luft har redan gjort plats, så Windows förblir precis som det är.
  setup-destination-meet-drive-title = På { $drive }
 -setup-destination-meet-drive-description = Meet Luft har redan gjort plats på en annan disk, och Luft startar därifrån med egna startfiler.
-+setup-destination-meet-drive-description = Meet Luft har redan gjort plats på en annan disk.
++setup-destination-meet-drive-description = Meet Luft har redan gjort platsen på en annan disk.
  setup-destination-looking = Letar efter diskar
  
  setup-destination-meet-choice = Bredvid Windows
@@ -10701,12 +10764,17 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-destination-alongside-choice = Bredvid { $windows }
  setup-destination-alongside-choice-description = Behåll Windows och dess filer och ge Luft en del av disken.
  setup-destination-replace-choice = Ersätt { $system }
+-setup-destination-replace-choice-description = Behåll dina filer, ditt konto och dina inställningar och låt Luft ta dess plats.
++setup-destination-replace-choice-description = Behåll dina filer, ditt konto och dina inställningar och låt Luft ta det gamla systemets plats.
+ setup-destination-whole-choice = Använd en hel disk
+ setup-destination-whole-choice-description = Radera en disk och ge hela den till Luft.
+ setup-destination-try-choice = Prova bara Luft
 @@ -79,16 +111,50 @@
  setup-confirm-meet-title = Vill du installera Luft bredvid Windows?
  setup-confirm-meet-drive-title = Vill du installera Luft på { $drive }?
  setup-confirm-free-title = Vill du installera Luft på det lediga utrymmet?
 -setup-confirm-replace-keep-old = Luft börjar kopiera direkt. Det gamla systemet startar inte längre, och dess filer finns kvar tills du tar bort dem.
-+setup-confirm-replace-keep-old = Luft börjar kopiera direkt. Det gamla systemet startar inte längre, och dess filer finns kvar tills du tar bort dem. Luft kan inte krypteras på det här sättet, så den som har disken kan läsa dina filer.
++setup-confirm-replace-keep-old = Luft börjar kopiera direkt. Det gamla systemet startar inte längre, och dess filer finns kvar tills du tar bort dem. Luft kan inte krypteras på det här sättet, så den som får tag i disken kan läsa dina filer.
  setup-confirm-replace-erase-old = Luft börjar kopiera direkt. Det gamla systemet raderas för gott, och dina filer stannar där de är.
  setup-confirm-erase-description = Allt på disken raderas för gott, även andra system och filer.
 -setup-confirm-install-description = Luft börjar kopiera direkt. Du kan konfigurera ditt konto under tiden.
@@ -10726,7 +10794,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
 +setup-protect-tpm = Kryptera datorn så att ingen kan läsa dina filer utan att logga in, även om den kommer bort. Den låses upp av sig själv när den startar.
 +setup-protect-passphrase = Kryptera datorn så att ingen kan läsa dina filer utan din lösenfras, även om den kommer bort.
 +setup-protect-passphrase-secure-boot-off = Kryptera datorn så att ingen kan läsa dina filer utan lösenfrasen, även om den försvinner. Aktivera Secure Boot i datorns startinställningar så kan Luft låsa upp sig självt.
-+setup-protect-keep-safe = Förvara återställningsnyckeln på ett säkert ställe, åtskild från datorn.
++setup-protect-keep-safe = Förvara återställningsnyckeln på ett säkert ställe, skilt från den här datorn.
 +setup-protect-passphrase-label = Lösenfras
 +setup-protect-repeat = Skriv den igen
 +setup-protect-mismatch = De stämmer inte överens
@@ -10771,7 +10839,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  
  setup-windows-fast-startup = Stäng av Snabbstart i Windows
 -setup-windows-fast-startup-description = Då stängs Windows av helt, så ljud, Wi-Fi och Bluetooth startar på nytt i Luft och disken förblir tillgänglig.
-+setup-windows-fast-startup-description = Då stängs Windows av helt, så att disken förblir tillgänglig och enheterna startar på nytt i Luft.
++setup-windows-fast-startup-description = Windows stängs då av helt, så att dess disk förblir tillgänglig och enheterna startar om i Luft.
  setup-windows-clock = Håll klockan rätt i båda
  setup-windows-bluetooth = Ta med dina Bluetooth-enheter
 -setup-windows-bluetooth-description = { $count ->

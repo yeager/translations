@@ -337,3 +337,7 @@ Ytterligare 65 nya översättningar verifierades i den offentliga katalogen. Bab
 Ytterligare 64 poster har översatts. Strömsparlägets beskrivning har korrigerats med stöd av schemat för glaseffekten. Babblebird visar 4 613 översatta och 5 770 saknade poster.
 
 Ytterligare 60 nya översättningar verifierades i den offentliga katalogen. Babblebird visar 4 672 översatta och 5 711 saknade poster.
+
+### Korrigering av leveransstatistiken
+
+Inventeringen skiljer nu på översatt och markerad för granskning. Den senaste kontrollen omfattade 10 383 poster, varav 4 675 översatta, 57 markerade för granskning och 5 651 saknade. Tidigare totalsiffror för ifyllda poster kunde även omfatta granskningsmarkerade texter. Identiteten består av katalog, filsökväg och nyckel. Sex korta nyckelidentiteter förekommer i flera filer. Se qa/babblebird/message-identities.tsv och identity-summary.json. Äldre live-verified.tsv saknar filsökväg och fungerar som historiska anteckningar. För observerade statusändringar och lokala synkroniseringar, se review-transitions.tsv och local-sync.tsv.
