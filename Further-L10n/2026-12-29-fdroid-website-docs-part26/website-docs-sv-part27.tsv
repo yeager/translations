@@ -1,0 +1,40 @@
+1160|Appar får inte göra intrång i tredje parts rättigheter, däribland immateriella rättigheter som upphovsrätt och varumärken. För apparna måste nödvändiga tillstånd för varumärken och upphovsrätt inhämtas. Appar med ett duplicerat Android-app-ID som motsvarar ett annat domännamn avvisas automatiskt.
+1161|F-Droid använder fördefinierade beteckningar som kallas [anti-funktioner](../Anti-Features). De varnar för exempelvis begränsningar av användarens frihet eller integritet utan att nödvändigtvis utesluta apparna.
+1162|Appar får inte hämta ytterligare körbara binärfiler, exempelvis tillägg eller automatiska uppdateringar, utan användarens uttryckliga samtycke. Användaren måste aktivt välja att godkänna detta _(det får inte vara svårare att avböja än att godkänna eller presenteras så att användaren sannolikt godkänner utan att läsa)_. Informationen måste tydligt förklara att användaren väljer att kringgå F-Droids kontroller om funktionen aktiveras.
+1163|Kvalitetskontroll
+1164|Apparna bör också uppfylla vissa grundläggande kvalitetskrav när de läggs till i förrådet.
+1165|Appen bör underhållas aktivt när den inkluderas och författaren bör åta sig att fortsätta underhålla den. Appar som har fasats ut eller saknar underhåll bör inte inkluderas.
+1166|Appen bör fungera och erbjuda alla funktioner som beskrivs i beskrivningen.
+1167|Om appen omsluter en webbplats bör den erbjuda inbyggda funktioner och förbättringar.
+1168|Appen bör vara användbar för slutanvändarna. Demoappar bör inte inkluderas.
+1169|Appen bör tillföra något unikt. Appar som bara har fått mindre ändringar av varumärkesprofilen och saknar meningsfulla förbättringar jämfört med andra aktivt underhållna appar i förrådet bör inte inkluderas.
+1170|Appen bör ha utvecklats aktivt och offentligt i minst sex månader, såvida inte något av följande gäller
+1171|Det har visats att appen har användare.
+1172|Författaren har underhållit andra appar på F-Droid.
+1173|Appen utvecklas enbart för ett evenemang.
+1174|Bygg- och verifieringsprocess
+1175|__Unikt ID__ Alla appar måste ha ett eget unikt Android-app-ID.
+1176|__Din domän__ Vi rekommenderar ett app-ID som utgår från ett domännamn som utvecklaren äger.
+1177|__Förgreningar__ Förgrenade appar måste få ett nytt Android-ID som skiljer sig från originalappens, även om originalet finns utanför F-Droid. Namn, ikon och strängar måste också ändras i motsvarande grad, inklusive översättningarna.
+1178|__Hantering av beroenden__ Biblioteksberoenden måste byggas från källkod eller tillhandahållas i ett betrott Maven-förråd. För färdigbyggda SDK:er för Android och Flutter får `scanignore` användas tills Debian-paketeringen är klar.
+1179|__Automatiska kontroller__ F-Droids underhållare granskar appar genom en verifieringsprocess som kontrollerar att licenserna följs, att källkoden finns tillgänglig, att appen går att bygga och att inkluderingspolicyn följs. Granskarna letar efter ofria beroenden, proprietär kod, spårningsfunktioner, annonser och andra anti-funktioner.
+1180|__Manuell granskning__ Våra bidragsgivare granskar appar manuellt och avgör vilka problem som behöver markeras.
+1181|Vårt uppdrag och vår inkluderingspolicy
+1182|Vårt uppdrag är att distribuera fria appar med öppen källkod på ett säkert och transparent sätt och ge användare i alla åldrar världen över tillgång till användbara appar som värnar om integriteten.
+1183|När vi beslutar om inkludering utgår vi från vårt kärnuppdrag för att avgöra vilken typ av innehåll som hör hemma i huvudförrådet. Vi tar också hänsyn till tidigare beslut. Om den föreslagna appen liknar en app som vi tidigare uteslutit väger vi in det. Utöver att bedöma om appen stöder vårt uppdrag tar vi hänsyn till om den är lämplig för alla F-Droid-användare, inklusive barn.
+1184|Vi är medvetna om att detta inte är en exakt vetenskap och försöker fatta rimliga och rationella beslut enligt vår inkluderingspolicy. Om du anser att en app felaktigt har uteslutits kan du överklaga via <team@f-droid.org>. Överklagandet behandlas av en teammedlem som inte deltog i det ursprungliga beslutet.
+1185|Även om en app utesluts kan du göra den tillgänglig för F-Droid-användare via ett eget appförråd eller ett förråd som drivs av en tredje part.
+1186|Efterlevnad av policyn
+1187|Förrådet tar bort eller avvisar appar som inte följer policyn tills utvecklarna har rättat problemen. F-Droid-gemenskapen uppmuntrar utvecklare att samarbeta för att uppfylla kraven.
+1188|Appar som inte går att bygga om, exempelvis för att de kräver Play Services, eller som innehåller oanmälda anti-funktioner avvisas.
+1189|Utvecklarna kan begära en ny granskning när de har gjort nödvändiga rättningar i sina appar.
+1190|F-Droid förbehåller sig rätten att vidta olika åtgärder mot dem som upprepade gånger bryter mot policyn. Åtgärderna kan omfatta varningar, tillfälliga avstängningar eller permanent borttagning av innehåll. Berörda får lämplig information och möjlighet att överklaga. Alla borttagningar dokumenteras.
+1191|Installera server- och förrådsverktygen
+1192|Verktygen i [fdroidserver](https://gitlab.com/fdroid/fdroidserver) ger dig allt du behöver för att sätta upp och underhålla egna förråd, driva en F-Droid-byggserver och till och med stå värd för en egen webbplats som f-droid.org. F-Droids utvecklare arbetar främst med Debian, Arch och Ubuntu, så dessa plattformar har för närvarande bäst stöd.
+1193|Om du vill skapa och underhålla en egen samling appar och medier från kommandoraden sätter du upp ett F-Droid-förråd med verktygen i _fdroidserver_. För en fullständig byggserver, se [Konfigurera byggservern](../Build_Server_Setup).
+1194|Debian/Ubuntu/Mint med flera
+1195|F-Droid-verktygen, även kallade _fdroidserver_, kan installeras från operativsystemets vanliga paketförråd. På Debian-baserade system bör detta räcka för att installera grunduppsättningen av F-Droid
+1196|sudo apt-get install fdroidserver\n
+1197|Det är dock vanligt att versionen av _fdroidserver_ i det vanliga paketförrådet är föråldrad.
+1198|Hämta en nyare version
+1199|En nyare version av _fdroidserver_ kan finnas i F-Droids PPA eller i operativsystemets _backports_-förråd.
