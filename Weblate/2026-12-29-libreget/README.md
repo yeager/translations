@@ -7,3 +7,5 @@ Formatfält kontrollerades för alla värden. Projektets i18n-kontroll passerade
 Weblate kräver kontakt för nya språk. Svenska saknar ännu aktivering och filen har inte importerats.
 
 En separat automatisk kontroll av alla 4 646 värden gav inga l10n-lint-fel och 66 varningar, huvudsakligen interpunktion. Svlang gav en varning för en filändelse. Full semantisk granskning återstår.
+
+Ytterligare riktade rättelser av Pinterest- och X-etiketter, bland annat tystade konton, har lagts till. En lokal modellskanning avbröts efter ett prov eftersom förslagen huvudsakligen var oförändrade texter och opålitliga motiveringar.
