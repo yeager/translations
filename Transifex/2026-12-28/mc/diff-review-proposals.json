@@ -1,0 +1,317 @@
+[
+  {
+    "index": 955,
+    "id": "o:mc:p:mc:r:mc_man_1:s:689ad1294f5344db4e2a75005ceeb8fd",
+    "source": {
+      "other": "When the shell patterns option is off the MC doesn't do automatic grouping anymore. You must use '\\e(...\\e)' expressions in the source mask to specify meaning for the wildcards in the target mask. This is more flexible but also requires more typing. Otherwise target masks are similar to the situation when the shell patterns option is on."
+    },
+    "proposed": "När skalmönster är avstängda skapar MC inte längre grupper automatiskt. Använd \\e(...\\e) i källmönstret för att ange vad målmaskens jokertecken motsvarar. Det är flexiblare men kräver mer text. I övrigt fungerar målmaskerna som när skalmönster är aktiverade.",
+    "reason": "locked"
+  },
+  {
+    "index": 956,
+    "id": "o:mc:p:mc:r:mc_man_1:s:4c97df735a6ec00d4917785818306a1d",
+    "source": {
+      "other": "If the source mask is \"^\\e(.*\\e)\\e.tar\\e.gz$\", the destination is \"/bla/*.tgz\" and the file to be copied is \"foo.tar.gz\", the copy will be \"/bla/foo.tgz\"."
+    },
+    "proposed": "Om källmönstret är ”^\\e(.*\\e)\\e.tar\\e.gz$”, målet ”/bla/*.tgz” och filen ”foo.tar.gz” blir kopian ”/bla/foo.tgz”.",
+    "reason": "locked"
+  },
+  {
+    "index": 957,
+    "id": "o:mc:p:mc:r:mc_man_1:s:91297b22c314fa7e311d67c6d190c920",
+    "source": {
+      "other": "Let's suppose you want to swap basename and extension so that \"file.c\" will become \"c.file\" and so on. The source mask for this is \"^\\e(.*\\e)\\e.\\e(.*\\e)$\" and the destination is \"\\e2.\\e1\"."
+    },
+    "proposed": "Om du vill byta plats på basnamnet och ändelsen, så att ”file.c” blir ”c.file”, använder du källmönstret ”^\\e(.*\\e)\\e.\\e(.*\\e)$” och målet ”\\e2.\\e1”.",
+    "reason": "locked"
+  },
+  {
+    "index": 958,
+    "id": "o:mc:p:mc:r:mc_man_1:s:450b277fd37c7ed04ba0ca7ea8a4468e",
+    "source": {
+      "other": "B<Case Conversions>"
+    },
+    "proposed": "B<Skiftlägesomvandling>",
+    "reason": "locked"
+  },
+  {
+    "index": 959,
+    "id": "o:mc:p:mc:r:mc_man_1:s:1d6157e146c03569e1c8d07a4d8b273b",
+    "source": {
+      "other": "You can also change the case of the filenames.  If you use '\\eu' or '\\el' in the target mask, the next character will be converted to uppercase or lowercase correspondingly."
+    },
+    "proposed": "Du kan ändra skiftläget i filnamnen. Med ”\\eu” eller ”\\el” i målmasken omvandlas nästa tecken till versal respektive gemen.",
+    "reason": "locked"
+  },
+  {
+    "index": 960,
+    "id": "o:mc:p:mc:r:mc_man_1:s:dd18a290130af9db91ff9f5dcf09e0d3",
+    "source": {
+      "other": "If you use '\\eU' or '\\eL' in the target mask, the next characters will be converted to uppercase or lowercase correspondingly up to the next '\\eE' or next '\\eU', '\\eL' or the end of the file name."
+    },
+    "proposed": "Med ”\\eU” eller ”\\eL” omvandlas följande tecken till versaler respektive gemener fram till nästa ”\\eE”, ”\\eU”, ”\\eL” eller filnamnets slut.",
+    "reason": "locked"
+  },
+  {
+    "index": 961,
+    "id": "o:mc:p:mc:r:mc_man_1:s:673e6c8778fde75088106ef10f0592c5",
+    "source": {
+      "other": "The '\\eu' and '\\el' are stronger than '\\eU' and '\\eL'."
+    },
+    "proposed": "”\\eu” och ”\\el” har företräde framför ”\\eU” och ”\\eL”.",
+    "reason": "locked"
+  },
+  {
+    "index": 962,
+    "id": "o:mc:p:mc:r:mc_man_1:s:c960f3d3e7e12e23daebdd9519d28c46",
+    "source": {
+      "other": "For example, if the source mask is '*' (shell patterns on) or '^\\e(.*\\e)$' (shell patterns off) and the target mask is '\\eL\\eu*' the file names will be converted to have initial upper case and otherwise lower case."
+    },
+    "proposed": "Om källmönstret är ”*” med skalmönster aktiverade eller ”^\\e(.*\\e)$” med dem avaktiverade och målmönstret är ”\\eL\\eu*”, får filnamnen en inledande versal och i övrigt gemener.",
+    "reason": "locked"
+  },
+  {
+    "index": 963,
+    "id": "o:mc:p:mc:r:mc_man_1:s:431d6cff64db2597fca04bf8be4a308c",
+    "source": {
+      "other": "You can also use '\\e' as a quote character. For example, '\\e\\e' is a backslash and '\\e*' is an asterisk."
+    },
+    "proposed": "Du kan också använda ”\\e” som kontrolltecken. ”\\e\\e” betecknar ett omvänt snedstreck och ”\\e*” en asterisk.",
+    "reason": "locked"
+  },
+  {
+    "index": 964,
+    "id": "o:mc:p:mc:r:mc_man_1:s:dfc26bfd723e6d6c8b0564255edbd3bf",
+    "source": {
+      "other": "B<Stable symlinks>"
+    },
+    "proposed": "B<Stabila symboliska länkar>",
+    "reason": "locked"
+  },
+  {
+    "index": 965,
+    "id": "o:mc:p:mc:r:mc_man_1:s:38585bcd514945c211e7fd0e6f3dfa87",
+    "source": {
+      "other": "commands Midnight Commander, that it should change symlinks in the target, so that they'll point to the same location as it did before. With absolute symbolic links this does nothing, but if you have a relative one, it will recompute its value, adding necessary ../ and other directory parts and making the value as short as possible (most modern filesystems keep short symlinks inside inodes and thus don't waste much disk space)."
+    },
+    "proposed": "Alternativet anger att Midnight Commander ska ändra symboliska länkar i målet så att de fortsätter peka på samma plats som tidigare. Absoluta länkar påverkas inte. För relativa länkar beräknas sökvägen på nytt med nödvändiga ../ och katalogdelar, så kort som möjligt.",
+    "reason": "locked"
+  },
+  {
+    "index": 966,
+    "id": "o:mc:p:mc:r:mc_man_1:s:af729155aa1fd7ae1ff12de501d6447f",
+    "source": {
+      "other": "Select/Unselect Files"
+    },
+    "proposed": "Markera och avmarkera filer",
+    "reason": "locked"
+  },
+  {
+    "index": 967,
+    "id": "o:mc:p:mc:r:mc_man_1:s:887e4629a436b9adf6bb4a79e4f08191",
+    "source": {
+      "other": "The dialog of group of files and directories selection or uselection.  The input line allow enter the regular expression of filenames that will be selected/unselected."
+    },
+    "proposed": "Dialogrutan markerar eller avmarkerar grupper av filer och kataloger. På inmatningsraden anger du ett uttryck som matchar filnamnen.",
+    "reason": "locked"
+  },
+  {
+    "index": 968,
+    "id": "o:mc:p:mc:r:mc_man_1:s:ccc51f3f1d8ae7dc8d992790e62d3684",
+    "source": {
+      "other": "When I<Files only> checkbox is on, only files will be selected.  If I<Files only> is off, as files as directories will be selected.  When I<Shell Patterns> checkbox is on, the regular expression is much like the filename globbing in the shell (* standing for zero or more characters and ? standing for one character). If I<Shell Patterns> is off, then the tagging of files is done with normal regular expressions (see ed (1)). When I<Case sensitive> checkbox is on, the selection will be case sensitive characters.  If I<Case sensitive> is off, the case will be ignored."
+    },
+    "proposed": "Med I<Endast filer> aktiverat markeras bara filer, annars även kataloger. Med I<Skalmönster> aktiverat används skalets jokertecken, där * matchar noll eller fler tecken och ? ett tecken. Annars används vanliga reguljära uttryck (se ed (1)). I<Skiftlägeskänslig> avgör om stora och små bokstäver skiljs åt.",
+    "reason": "locked"
+  },
+  {
+    "index": 969,
+    "id": "o:mc:p:mc:r:mc_man_1:s:4b8a2bf7206adc16f93bb0945e9aab68",
+    "source": {
+      "other": "Internal Diff Viewer"
+    },
+    "proposed": "Intern diffvisare",
+    "reason": "locked"
+  },
+  {
+    "index": 970,
+    "id": "o:mc:p:mc:r:mc_man_1:s:485f1d56b479f81cb8ebddd8b2d8b965",
+    "source": {
+      "other": "The mcdiff is a visual diff tool. You can compare two files and edit them in-place (diffs are updated dynamically). You can browse and view a working copy from popular version control systems (GIT, Subversion, etc)."
+    },
+    "proposed": "mcdiff är ett visuellt diffverktyg. Du kan jämföra och redigera två filer direkt, och skillnaderna uppdateras löpande. Du kan bläddra i och visa en arbetskopia från vanliga versionshanteringssystem som Git och Subversion.",
+    "reason": "locked"
+  },
+  {
+    "index": 971,
+    "id": "o:mc:p:mc:r:mc_man_1:s:e61b794ba245ca3ee43a2b9f1b1648b5",
+    "source": {
+      "other": "Following shortcuts are available in internal diff viewer of Midnight Commander."
+    },
+    "proposed": "Följande kortkommandon finns i Midnight Commanders interna diffvisare.",
+    "reason": "locked"
+  },
+  {
+    "index": 972,
+    "id": "o:mc:p:mc:r:mc_man_1:s:aaa065b65e4ce0c205da37dfb4128a0d",
+    "source": {
+      "other": "B<F1> Invoke the built-in hypertext help viewer."
+    },
+    "proposed": "B<F1> Öppnar den inbyggda hypertexthjälpen.",
+    "reason": "locked"
+  },
+  {
+    "index": 973,
+    "id": "o:mc:p:mc:r:mc_man_1:s:04a84050f6a5152fcb9c7108a07dcf6d",
+    "source": {
+      "other": "B<F2> Save modified files."
+    },
+    "proposed": "B<F2> Sparar ändrade filer.",
+    "reason": "locked"
+  },
+  {
+    "index": 974,
+    "id": "o:mc:p:mc:r:mc_man_1:s:4fc6be00b815a635b92278b1e09b3076",
+    "source": {
+      "other": "B<F4> Edit file of the left panel in the internal editor."
+    },
+    "proposed": "B<F4> Redigerar filen i vänster panel i den interna redigeraren.",
+    "reason": "locked"
+  },
+  {
+    "index": 975,
+    "id": "o:mc:p:mc:r:mc_man_1:s:5f7b4a8ec2d2d931f33ac2e18ba67979",
+    "source": {
+      "other": "B<F14> Edit file of the right panel in the internal editor."
+    },
+    "proposed": "B<F14> Redigerar filen i höger panel i den interna redigeraren.",
+    "reason": "locked"
+  },
+  {
+    "index": 976,
+    "id": "o:mc:p:mc:r:mc_man_1:s:2bfe0e447c7799a77260adee6087e782",
+    "source": {
+      "other": "B<F5> Merge the current hunk. Only the current hunk will be merged."
+    },
+    "proposed": "B<F5> Slår ihop det aktuella skillnadsblocket.",
+    "reason": "locked"
+  },
+  {
+    "index": 977,
+    "id": "o:mc:p:mc:r:mc_man_1:s:f1d2cbb8bc9ba905e3ebcaa1868e5a1d",
+    "source": {
+      "other": "B<F7> Start search."
+    },
+    "proposed": "B<F7> Startar sökning.",
+    "reason": "locked"
+  },
+  {
+    "index": 978,
+    "id": "o:mc:p:mc:r:mc_man_1:s:d1c3270706f80f035e03acc85cf146e6",
+    "source": {
+      "other": "B<F17> Continue search."
+    },
+    "proposed": "B<F17> Fortsätter sökningen.",
+    "reason": "locked"
+  },
+  {
+    "index": 979,
+    "id": "o:mc:p:mc:r:mc_man_1:s:c3d0894ab409c9bdbf6a3393346541b4",
+    "source": {
+      "other": "B<F10, Esc, q> Exit from diff viewer."
+    },
+    "proposed": "B<F10, Esc, q> Avslutar diffvisaren.",
+    "reason": "locked"
+  },
+  {
+    "index": 980,
+    "id": "o:mc:p:mc:r:mc_man_1:s:301e511c569d2fb895df00fef57d6e9e",
+    "source": {
+      "other": "B<Alt-s, s> Toggle show of hunk status."
+    },
+    "proposed": "B<Alt-s, s> Visar eller döljer status för skillnadsblock.",
+    "reason": "locked"
+  },
+  {
+    "index": 981,
+    "id": "o:mc:p:mc:r:mc_man_1:s:f04059fdf179ca022aef84f1bed54e27",
+    "source": {
+      "other": "B<Alt-n, l> Toggle show of line numbers."
+    },
+    "proposed": "B<Alt-n, l> Visar eller döljer radnummer.",
+    "reason": "locked"
+  },
+  {
+    "index": 982,
+    "id": "o:mc:p:mc:r:mc_man_1:s:a96a3ddd61876eb4610c566c14982829",
+    "source": {
+      "other": "B<f> Maximize left panel."
+    },
+    "proposed": "B<f> Maximerar vänster panel.",
+    "reason": "locked"
+  },
+  {
+    "index": 983,
+    "id": "o:mc:p:mc:r:mc_man_1:s:617600d36ffce501641f2b2dba814786",
+    "source": {
+      "other": "B<\\=> Make panels equal in width."
+    },
+    "proposed": "B<\\=> Gör panelerna lika breda.",
+    "reason": "locked"
+  },
+  {
+    "index": 984,
+    "id": "o:mc:p:mc:r:mc_man_1:s:c77468a53cb4f3af9a579c12e3905860",
+    "source": {
+      "other": "B<\\E<gt>> Reduce the size of the right panel."
+    },
+    "proposed": "B<\\E<gt>> Minskar höger panels bredd.",
+    "reason": "locked"
+  },
+  {
+    "index": 985,
+    "id": "o:mc:p:mc:r:mc_man_1:s:d6749ce5a2626a890ca180fd06b8406e",
+    "source": {
+      "other": "B<\\E<lt>> Reduce the size of the left panel."
+    },
+    "proposed": "B<\\E<lt>> Minskar vänster panels bredd.",
+    "reason": "locked"
+  },
+  {
+    "index": 986,
+    "id": "o:mc:p:mc:r:mc_man_1:s:8711657c1632d4dcd20771620b935e08",
+    "source": {
+      "other": "B<c> Toggle show of trailing carriage return (CR) symbol as ^M."
+    },
+    "proposed": "B<c> Visar eller döljer avslutande vagnretur (CR) som ^M.",
+    "reason": "locked"
+  },
+  {
+    "index": 987,
+    "id": "o:mc:p:mc:r:mc_man_1:s:2ff6c75ec2bd3e8cb5df8d9830b44710",
+    "source": {
+      "other": "B<2, 3, 4, 8> Set tabulation size"
+    },
+    "proposed": "B<2, 3, 4, 8> Anger tabulatorbredden.",
+    "reason": "locked"
+  },
+  {
+    "index": 988,
+    "id": "o:mc:p:mc:r:mc_man_1:s:07ae268bcc40803072b45834a82724f9",
+    "source": {
+      "other": "B<C-u> Swap contents of diff panels."
+    },
+    "proposed": "B<C-u> Byter innehåll mellan diffpanelerna.",
+    "reason": "locked"
+  },
+  {
+    "index": 989,
+    "id": "o:mc:p:mc:r:mc_man_1:s:564d19affb83c7b5594d383bb74919a3",
+    "source": {
+      "other": "B<C-r> Refresh the screen."
+    },
+    "proposed": "B<C-r> Uppdaterar skärmen.",
+    "reason": "locked"
+  }
+]
