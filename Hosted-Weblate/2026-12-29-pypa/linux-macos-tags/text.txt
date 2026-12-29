@@ -1,0 +1,35 @@
+Det enkla schemat ovan räcker inte för offentlig distribution av wheel-filer till Linux-plattformar, eftersom det finns ett stort ekosystem av Linux-plattformar med små skillnader sinsemellan.
+För dessa plattformar representerar standarden ``manylinux`` i stället en gemensam delmängd av Linux-plattformar. Den gör det möjligt att bygga wheel-filer med plattformstaggen ``manylinux`` som kan användas i de flesta vanliga Linux-distributioner.
+Den nuvarande standarden är den framtidssäkra standarden :file:`manylinux_{x}_{y}`. Den definierar taggar på formen :file:`manylinux_{x}_{y}_{arch}`, där ``x`` och ``y`` är de huvud- och underversioner av glibc som stöds. Exempelvis bör ``manylinux_2_24_xxx`` fungera i alla distributioner som använder glibc 2.24 eller senare. ``arch`` är arkitekturen och motsvarar värdet från :py:func:`sysconfig.get_platform()` på systemet, som i den ”enkla” formen ovan.
+Följande äldre taggar stöds fortfarande för bakåtkompatibilitet:
+``manylinux1`` stöder glibc 2.5 på arkitekturerna ``x86_64`` och ``i686``.
+``manylinux2010`` stöder glibc 2.12 på ``x86_64`` och ``i686``.
+``manylinux2014`` stöder glibc 2.17 på ``x86_64``, ``i686``, ``aarch64``, ``armv7l``, ``ppc64``, ``ppc64le`` och ``s390x``.
+I allmänhet är distributioner som byggts för äldre versioner av specifikationen framåtkompatibla, vilket innebär att distributioner för ``manylinux1`` bör fortsätta fungera på moderna system. De är inte bakåtkompatibla, vilket innebär att distributioner för ``manylinux2010`` inte förväntas fungera på plattformar som fanns före 2010.
+Paketunderhållare bör försöka rikta sig mot den mest kompatibla specifikationen som möjligt. Byggmiljöerna för ``manylinux1`` och ``manylinux2010`` har dock nått slutet av sin livscykel, så dessa avbilder får inte längre säkerhetsuppdateringar.
+Följande tabell visar de lägsta versionerna av berörda projekt som stöder de olika ``manylinux``-standarderna:
+Verktyg
+``manylinux1``
+``manylinux2010``
+``manylinux2014``
+``manylinux_x_y``
+``>=8.1.0``
+``>=19.0``
+``>=19.3``
+``>=20.3``
+auditwheel
+``>=1.0.0``
+``>=2.0.0``
+``>=3.0.0``
+``>=3.3.0`` [#]_
+I auditwheel 3.3.0 har endast stöd för ``manylinux_2_24`` lagts till
+``musllinux``
+Taggfamiljen ``musllinux`` liknar ``manylinux`` men gäller Linux-plattformar som använder C-biblioteket musl_ i stället för glibc, till exempel Alpine Linux. Schemat är :file:`musllinux_{x}_{y}_{arch}` och stöder musl ``x.y`` och senare på arkitekturen ``arch``.
+Versionsvärdena för musl kan hämtas genom att köra det delade musl-biblioteket som Python-tolken för närvarande körs på och tolka utdata:
+Det finns för närvarande två sätt att hitta platsen för musl-biblioteket som en Python-tolk körs på, antingen med systemkommandot ldd_ eller genom att tolka värdet i avsnittet ``PT_INTERP`` i den körbara filens ELF_-huvud.
+macOS använder taggfamiljen ``macosx`` (suffixet ``x`` är en historisk kvarleva från Apples officiella namngivning av macOS). Schemat för kompatibilitetstaggar är :file:`macosx_{x}_{y}_{arch}`, vilket anger att wheel-filen är kompatibel med macOS ``x.y`` eller senare på arkitekturen ``arch``.
+För macOS 10 är taggen :file:`macosx_10_{y}_{arch}`, där ``y`` motsvarar underversionsnumret för macOS-utgåvan. För macOS 11 och senare är taggen :file:`macosx_{x}_0_{arch}`, där ``x`` motsvarar huvudversionsnumret för macOS-utgåvan. Enligt de publicerade huvudversionerna av macOS är värdet på ``x`` antingen ``10 <= x <= 15`` eller ``>=26``, då det motsvarar året för macOS-utgåvan. Exempelvis anger ``macosx_11_0_arm64`` kompatibilitet med macOS 11 eller senare.
+Binärfiler för macOS kan kompileras för en enda arkitektur eller innehålla stöd för flera arkitekturer i samma binärfil (ibland kallad en ”fet” binärfil). För att ange stöd för en enda arkitektur måste värdet på ``arch`` motsvara värdet från :py:func:`platform.machine()` på systemet. För att ange stöd för flera arkitekturer bör taggen ``arch`` vara en identifierare från följande lista som beskriver de arkitekturer som stöds:
+``arch``
+Arkitekturer som stöds
+``universal2``
