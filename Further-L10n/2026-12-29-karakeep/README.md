@@ -21,3 +21,7 @@ The project's contribution rules require coordination and personal review.
 No PR was opened. These local drafts are not upstream submissions.
 
 The refresh adds 45 onboarding and bookmark-limit strings, recorded in `refresh-20261229.tsv`. Earlier local corrections were retained.
+
+The shared onboarding text was checked against both onboarding dialogs.
+The smart-list example now retains the source's literal #ramen filter.
+Run `python3 context-pass-6.py` to reapply this correction.
