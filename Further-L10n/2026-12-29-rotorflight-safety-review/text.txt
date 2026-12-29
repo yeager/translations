@@ -1,0 +1,50 @@
+Flygkontrollern kunde inte spara inställningarna (skrivningen till EEPROM misslyckades, till exempel för att motoraktiveringen är på). Inställningarna gäller fram till nästa omstart men är inte sparade. Avaktivera motorn och tryck på Spara igen.
+Bussservon (F.BUS / S.BUS ut) är aktiverade. Guiden ställer bara in PWM-servoutgångarna. Ställ in bussservona på fliken Servon.
+Här väljer du hur flygkontrollern driver motorn. Välj varvtalsregulatorns läge, hur gasbrytaren ska fungera med det och sedan rotorvarvtalet för varje PID-profil. Ramper och förstärkningar ställs in senare på flikarna Governor och Profiles.
+Varvtalssignalen är inställd med en varvtalssensor eller dubbelriktad DShot.
+Den här varvtalsregulatorn behöver en snabb varvtalssignal från en varvtalssensor eller dubbelriktad DShot-telemetri. Seriell ESC-telemetri är för långsam. Utan signalen går det inte att aktivera motorn. Välj DShot 300 i steget Motor & ESC (DShot 150 saknar dubbelriktad DShot) och slå på telemetrin på fliken Motors, installera en varvtalssensor eller välj ett läge utan reglering av rotorvarvtalet.
+Ange först hur flygkontrollern är monterad, så att gyrot vet åt vilket håll framåt är. Ta av rotorbladen och låt dem vara av tills du kommer till steget Finish. Låt servona vara urkopplade tills guiden säger att de ska anslutas.
+Den här flygkontrollern saknar accelerometer och kan därför inte själv hitta sin orientering. Ställ i stället in kortets orientering på fliken Configuration.
+Ställ helikoptern på landställen på ett plant underlag och håll den stilla.
+Hitta kortets orientering
+Ställ helikoptern vågrätt, tryck på knappen och lyft sedan stjärten minst 20°. Flygkontrollern räknar ut hur den är monterad.
+Nu: roll $1°, nick $2°, gir $3°
+Ange var mottagaren är ansluten och vilket protokoll den använder. Kontrollera sedan att varje spak och brytare ger rätt signal. Slå på radiosändaren. På en helikopter styr kollektivspaken inte gasen. Motorn slås på och av med en gasbrytare (med gasstopp) på en egen kanal.
+Gasbrytare
+På en helikopter styrs gasen med en brytare, inte med kollektivspaken. I det ena läget är motorn avstängd (gasstopp), i det andra får fartreglaget full gas. Avläget måste ligga under flygkontrollerns 0 %-punkt, annars tolkar den det som att motorn går och vägrar aktivera den. Tryck på Mät, för gasbrytaren genom alla lägen och tryck sedan på Använd. Punkten för 0 % hamnar strax ovanför avläget och full gas strax nedanför påläget.
+När motorn har aktiverats ger gasbrytarens påläge fartreglaget full gas och motorn startar. Aktivera aldrig motorn på arbetsbänken med huvudrotorbladen monterade. Medan guiden är öppen kan flygkontrollern inte aktivera motorn, så brytaren startar den inte här.
+Huvudrotorbladen ska vara av
+Ange hur styrskivans servon är placerade och hur stjärten drivs.
+Ställ in mittpulsen och ramfrekvensen som servona är avsedda för. En för hög ramfrekvens kan bränna sönder ett servo.
+Låt servona vara urkopplade. Efter omstart får de den här ramfrekvensen när du ansluter dem.
+Varje servo hålls i mittläget. Kontrollera att det rör sig åt rätt håll och justera sedan mittläget så att servoarmen står vinkelrätt.
+Montera servoarmarna så nära 90° mot stötstängerna som splinesen tillåter.
+Tryck på Move up. Armen ska röra sig uppåt mot styrskivan.
+Justera mittläget tills armen står exakt vinkelrätt.
+Mittläget ligger långt från servots normala mittläge. Flytta i stället armen ett steg på splinesen, annars förlorar servot rörelseutrymme åt ena hållet.
+Spakarna styr nu styrskivan direkt, utan gyrot. För varje spak och kontrollera att styrskivan följer med.
+För varje spak och kontrollera att styrskivan följer med. Den här versionen av den fasta programvaran saknar genomkoppling av mixern, så gyrot påverkar också rörelsen. Håll helikoptern stilla på arbetsbänken.
+Rotorbladen ska vara av. Servona rör sig när du för spakarna.
+Om styrskivan lutar när den ska höjas, eller höjs när den ska luta, går ett servo åt fel håll. Gå tillbaka till Servo direction & center.
+Styrskivan hålls nu vid 0° på alla axlar och varje servoarm står vinkelrätt.
+Kalibrera styrskivan så att rotorbladens faktiska bladvinkel motsvarar den som flygkontrollern begär. PID-standardvärdena förutsätter detta. Du behöver en bladvinkelmätare.
+Motorn kommer faktiskt att gå, upp till $1 %. Ta av huvudrotorbladen och håll fast helikoptern. Håll händerna borta från rotorhuvudet och dreven.
+Stjärten drivs av en motor. Guiden kör den med motorstyrningen för att kontrollera riktningen och hitta tomgången. Den går bara medan du håller ned knappen eller i högst 15 sekunder på tomgång.
+Stjärtmotorn kommer faktiskt att gå, upp till $1 %. Ta av stjärnrotorbladen eller håll fast helikoptern med händerna borta från stjärten.
+Rotorbladen ska vara av. Frikoppla också pinjongdrevet eller håll fast helikoptern. Ett fartreglage som inte går in i kalibreringsläget kan köra motorn med full gas.
+Det uppmätta området passar inte fartreglaget. Pulsen för 0 % måste vara 900–1900 µs och spannet 600–1500 µs. Mät mottagaren igen.
+Flygkontrollern behöll inte gasområdet. Fartreglaget ändrades inte.
+Flygkontrollern bekräftade inte att inställningarna sparats. Fartreglaget ändrades inte.
+Fartreglaget bekräftade inte gasområdet. Flygkontrollern har det. Kontrollera fartreglaget innan du försöker igen.
+Fartreglaget behöll inte gasområdet. Flygkontrollern har det.
+Kontrollera att gyrot korrigerar åt rätt håll. Spakarna styr åter stabilisatorn och styrskivan reagerar på rörelser.
+Håll helikoptern i huvudaxeln och gör en kort, snabb rörelse. Se åt vilket håll styrskivan rycker till. Den återgår långsamt av sig själv.
+Rolla helikoptern snabbt åt höger. Styrskivan ska luta åt vänster och motverka rörelsen.
+Tippa nosen snabbt nedåt. Styrskivan ska luta bakåt och motverka rörelsen.
+Vrid nosen snabbt åt höger. Stjärtsläden ska röra sig som när girspaken fördes åt vänster.
+Gyrot korrigerar åt fel håll. Om spakarna rör styrskivan åt rätt håll är kortets orientering fel. Ställ in den på nytt före flygning.
+Kollektiv ±$1°, cyklisk ±$2°
+ARM är ännu inte tilldelat en brytare, så motorn kan inte aktiveras. Gå tillbaka till Mode switches.
+Ställ in rotorvarvtal, uppvarvning och gasgränser på flikarna Governor och Profiles.
+Kontrollera att PID-profilen och styrhastigheterna passar helikoptern.
+Inställningarna har sparats. Montera rotorbladen och gör en försiktig första hovring.
