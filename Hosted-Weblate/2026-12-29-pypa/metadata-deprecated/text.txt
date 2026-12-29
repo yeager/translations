@@ -1,0 +1,35 @@
+Import-Namespace (kan användas flera gånger)
+En sträng som innehåller ett importnamn som projektet tillhandahåller när det installeras, men som det inte ensamt tillhandahåller. Det angivna importnamnet MÅSTE vara en giltig Python-identifierare. Fältet används för namnrymdspaket där flera projekt kan bidra till samma importnamnrymd. Projekt som alla anger samma importnamn i ``Import-Namespace`` kan installeras tillsammans utan att skugga varandra.
+Importnamnen i det här fältet MÅSTE gå att importera när projektet installeras på *någon* plattform för samma projektversion. Det innebär att metadata MÅSTE vara konsekventa i alla källkodsdistributioner och wheel-filer för en projektversion.
+Observera att ``Import-Namespace`` INTE FÅR vara tomt på samma sätt som ``Import-Name``.
+Sällan använda fält
+Fälten i det här avsnittet används för närvarande sällan. Deras utformning inspirerades av liknande mekanismer i Linux pakethanteringssystem, och det är inte alls klart hur verktyg bör tolka dem i samband med en öppen indexserver som `PyPI <https://pypi.org>`__.
+Därför ignorerar populära installationsverktyg dem helt, vilket i sin tur ger paketutgivare föga anledning att ange dem på lämpligt sätt. De finns ändå kvar i metadataspecifikationen eftersom de fortfarande kan vara användbara som information och även kan användas för sitt ursprungliga syfte tillsammans med ett kurerat paketförråd.
+Provides-Dist (kan användas flera gånger)
+Varje post innehåller en sträng med namnet på ett Distutils-projekt som ingår i distributionen. Fältet *måste* innehålla projektet som identifieras i fältet ``Name``, följt av versionen i formen: Name (Version).
+En distribution kan tillhandahålla ytterligare namn, till exempel för att ange att flera projekt har sammanförts. Källkodsdistributioner av projektet ``ZODB`` har historiskt exempelvis innehållit projektet ``transaction``, som nu finns som en separat distribution. Installation av en sådan källkodsdistribution uppfyller kraven för både ``ZODB`` och ``transaction``.
+En distribution kan också tillhandahålla ett ”virtuellt” projektnamn som inte motsvarar något separat distribuerat projekt. Ett sådant namn kan ange en abstrakt förmåga som ett av flera projekt kan tillhandahålla. Exempel: flera projekt kan tillhandahålla RDBMS-bindningar för en viss ORM. Varje projekt kan ange att det tillhandahåller ``ORM-bindings``, så att andra projekt bara behöver kräva att högst ett av dem är installerat.
+En versionsangivelse får anges och måste följa reglerna i :doc:`version-specifiers`. Om ingen anges antas distributionens versionsnummer gälla.
+Obsoletes-Dist (kan användas flera gånger)
+Varje post innehåller en sträng som beskriver en distribution av ett distutils-projekt som den här distributionen gör föråldrad. De två projekten bör därför inte installeras samtidigt.
+Versionsangivelser får anges. Versionsnummer måste följa formatet i :doc:`version-specifiers`.
+Det här fältet används oftast när ett projekt byter namn, till exempel när Gorgon 2.3 införlivas i Torqued Python 1.0. När du installerar Torqued Python bör distributionen Gorgon tas bort.
+Föråldrade fält
+Föråldrade fält bör undvikas, men de är giltiga metadatafält. De kan tas bort i framtida versioner av kärnmetadatastandarden. Därefter är de bara giltiga i filer som anger en metadataversion från före borttagningen. Verktyg BÖR varna användare när föråldrade fält används.
+Home-page
+Använd enligt :pep:`753` :ref:`core-metadata-project-url` i stället.
+En sträng som innehåller webbadressen till distributionens webbplats.
+Download-URL
+En sträng som innehåller webbadressen från vilken den här versionen av distributionen kan hämtas. (Adressen får alltså inte vara något i stil med ”``.../BeagleVote-latest.tgz``”, utan måste i stället vara ”``.../BeagleVote-0.45.tgz``”.)
+till förmån för ``Requires-Dist``
+Varje post innehåller en sträng som beskriver någon annan modul eller något annat paket som det här paketet kräver.
+Formatet för en kravsträng är identiskt med formatet för ett modul- eller paketnamn som kan användas med satsen ``import``, eventuellt följt av en versionsangivelse inom parenteser.
+En versionsangivelse är en följd av villkorsoperatorer och versionsnummer, åtskilda med kommatecken. Villkorsoperatorerna måste vara någon av följande: ”<”, ”>”, ”<=”, ”>=”, ”==” och ”!=”. Versionsnummer måste följa formatet som klassen ``distutils.version.StrictVersion`` accepterar. De består av två eller tre numeriska delar åtskilda med punkter, med en valfri förhandsversionstagg sist i form av bokstaven 'a' eller 'b' följd av ett tal. Exempel på versionsnummer är ”1.0”, ”2.3a2”, ”1.3.99”,
+Valfritt antal villkorsoperatorer kan anges. Strängen ”>1.0, !=1.3.4, <2.0” är till exempel en giltig versionsangivelse.
+Följande är möjliga kravsträngar: ”rfc822”, ”zlib (>=1.1.4)”, ”zope”.
+Det finns ingen fastställd lista över vilka strängar som bör användas. Python-gemenskapen får själv välja sina standarder.
+Provides
+till förmån för ``Provides-Dist``
+Varje post innehåller en sträng som beskriver ett paket eller en modul som det här paketet tillhandahåller när det har installerats. Strängarna bör motsvara dem som används i fälten Requirements. En versionsangivelse får anges utan jämförelseoperator. Om ingen anges antas paketets versionsnummer gälla.
+Obsoletes
+till förmån för ``Obsoletes-Dist``
