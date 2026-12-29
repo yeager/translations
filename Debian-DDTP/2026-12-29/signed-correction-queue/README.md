@@ -1,0 +1,1 @@
+Enabled a 30-minute correction queue. It selects source-compared signed corrections, skips reconciled or previously attempted writes, and uses the existing live verification and paced DDTSS submission gate. Initial run exited successfully with no eligible writes.

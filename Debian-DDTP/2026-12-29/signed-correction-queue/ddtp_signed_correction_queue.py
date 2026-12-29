@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Drain locally source-compared signed corrections, one write per run."""
+import fcntl
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+from ddtp_queue_correct_worker import append
+
+ROOT = Path(__file__).resolve().parent
+EVENTS = ROOT/'DDTP-signed-correction-queue.jsonl'
+WRITES = ROOT/'DDTP-signed-force-submissions.jsonl'
+
+
+
+def records(path):
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def main():
+    with (ROOT/'.ddtp-signed-correction-queue.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        writes = {r['package'] for r in records(WRITES)}
+        # The triage already reconciles live or equivalent revisions.
+        triage = json.loads((ROOT/'DDTP-signed-qa-triage.json').read_text())
+        reconciled = {(r['package'],r.get('source_sha256'),r.get('release_sha256'))
+                      for r in triage.get('findings', [])
+                      if r.get('status') in ('live_correction_saved',
+                          'public_source_equivalent','live_source_equivalent')}
+        # Earlier one-off corrections are also never replayed.
+        writes.update(r['package'] for r in records(ROOT/'DDTP-zlib-force-submission.jsonl'))
+        latest = {r['package']: r for r in records(EVENTS)}
+        jobs = []
+        seen = set()
+        for path in sorted(ROOT.glob('DDTP-signed-qa-fixes-???.json'), reverse=True):
+            if not path.name.removesuffix('.json')[-3:].isdigit() or int(path.stem[-3:]) < 7:
+                continue
+            batch = path.name
+            for row in json.loads(path.read_text()):
+                name = row['package']
+                prior = latest.get(name, {})
+                key = (name,row.get('source_sha256'),row.get('release_sha256'))
+                if name in seen:
+                    continue
+                seen.add(name)
+                if (name in writes or key in reconciled or not row.get('language_checked')
+                    or not row.get('review_note') or not row.get('signed_previous_sha256')
+                    or prior.get('status') in ('public_equivalent','saved_verified','needs_check')
+                    or prior.get('timestamp',0) > time.time()-86400):
+                    continue
+                jobs.append((row.get('popcon_rank') or 2147483647,name,batch))
+        for _, name, batch in sorted(jobs)[:3]:
+            # Record before spawning. A crash requires reconciliation.
+            append(EVENTS,dict(package=name,batch=batch,status='needs_check',timestamp=time.time()))
+            try:
+                result = subprocess.run([sys.executable,str(ROOT/'ddtp_submit_signed_corrections.py'),
+                    '--batch',batch,'--package',name,'--submit'],cwd=ROOT,
+                    capture_output=True,text=True,timeout=600)
+                output = (result.stdout+'\n'+result.stderr)
+                if result.returncode == 0:
+                    status = 'public_equivalent' if 'Already public' in output else 'saved_verified'
+                elif any(r['package']==name for r in records(WRITES)):
+                    status = 'needs_check'
+                elif 'Work already pending' in output:
+                    status = 'pending_elsewhere'
+                elif 'Published previous revision differs' in output:
+                    status = 'public_text_changed'
+                else:
+                    status = 'preflight_deferred'
+            except (subprocess.TimeoutExpired,OSError):
+                status = 'needs_check'
+            append(EVENTS,dict(package=name,batch=batch,status=status,timestamp=time.time()))
+            print(name,status,flush=True)
+            if status in ('saved_verified','needs_check'):
+                break
+
+
+if __name__ == '__main__':
+    main()
