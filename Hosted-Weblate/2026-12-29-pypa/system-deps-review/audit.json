@@ -1,0 +1,242 @@
+[
+  {
+    "id": 214744252,
+    "source": "The Internet connection may be unstable (e.g. due to poor reception) or suffer from temporary problems that could cause the process to fail or hang.",
+    "before": "",
+    "after": "Internetanslutningen kan vara instabil, till exempel på grund av dålig mottagning, eller drabbas av tillfälliga problem som får processen att misslyckas eller hänga sig.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744252/"
+  },
+  {
+    "id": 214744253,
+    "source": "The remote resources may become temporarily or even permanently unavailable, making the build no longer possible. This is especially problematic when someone needs to build an old package version.",
+    "before": "",
+    "after": "Fjärrresurserna kan bli tillfälligt eller till och med permanent otillgängliga, så att bygget inte längre går att genomföra. Det är särskilt problematiskt när någon behöver bygga en äldre version av paketet.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744253/"
+  },
+  {
+    "id": 214744254,
+    "source": "The remote resources may change, making the build not reproducible.",
+    "before": "",
+    "after": "Fjärrresurserna kan ändras, vilket gör att bygget inte går att reproducera.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744254/"
+  },
+  {
+    "id": 214744255,
+    "source": "Accessing remote servers poses a privacy issue and a potential security issue, as it exposes information about the system building the package.",
+    "before": "",
+    "after": "Åtkomst till fjärrservrar medför integritetsproblem och en möjlig säkerhetsrisk eftersom information om systemet som bygger paketet avslöjas.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744255/"
+  },
+  {
+    "id": 214744256,
+    "source": "The user may be using a service with a limited data plan, in which uncontrolled Internet access may result in additional charges or other inconveniences.",
+    "before": "",
+    "after": "Användaren kan ha en tjänst med en begränsad datamängd, där okontrollerad internetåtkomst kan leda till extra avgifter eller andra olägenheter.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744256/"
+  },
+  {
+    "id": 214744257,
+    "source": "If the package is implementing any custom build *backend* actions that use the Internet, for example by automatically downloading vendored dependencies or fetching Git submodules, its source distribution should either include all of these files or allow provisioning them externally, and the Internet must not be used if the files are already present.",
+    "before": "",
+    "after": "Om paketet har egna byggåtgärder i sin *backend* som använder internet, till exempel genom att automatiskt hämta medföljande beroenden eller Git-undermoduler, bör källdistributionen antingen innehålla alla dessa filer eller låta dem tillhandahållas externt. Internet får inte användas om filerna redan finns.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744257/"
+  },
+  {
+    "id": 214744258,
+    "source": "Note that this point does not apply to Python dependencies that are specified in the package metadata, and are fetched during the build and installation process by *frontends* (such as :ref:`build` or :ref:`pip`). Downstreams use frontends that use local provisioning for Python dependencies.",
+    "before": "",
+    "after": "Observera att detta inte gäller Python-beroenden som anges i paketets metadata och hämtas under bygg- och installationsprocessen av *frontend*-verktyg, till exempel :ref:`build` eller :ref:`pip`. Nedströmsprojekten använder frontend-verktyg som tillhandahåller Python-beroendena lokalt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744258/"
+  },
+  {
+    "id": 214744259,
+    "source": "Ideally, custom build scripts should not even attempt to access the Internet at all, unless explicitly requested to. If any resources are missing and need to be fetched, they should ask the user for permission first. If that is not feasible, the next best thing is to provide an opt-out switch to disable all Internet access. This could be done e.g. by checking whether a ``NO_NETWORK`` environment variable is set to a non-empty value.",
+    "before": "",
+    "after": "Idealiskt bör egna byggskript inte ens försöka ansluta till internet om det inte uttryckligen begärs. Om resurser saknas och måste hämtas bör skripten först be användaren om tillåtelse. Om det inte är genomförbart är det näst bästa att erbjuda en inställning för att stänga av all internetåtkomst. Det kan till exempel göras genom att kontrollera om miljövariabeln ``NO_NETWORK`` har ett värde som inte är tomt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744259/"
+  },
+  {
+    "id": 214744260,
+    "source": "Since downstreams frequently also run tests and build documentation, the above should ideally extend to these processes as well.",
+    "before": "",
+    "after": "Eftersom nedströmsprojekten ofta också kör tester och bygger dokumentation bör ovanstående helst gälla även dessa processer.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744260/"
+  },
+  {
+    "id": 214744261,
+    "source": "Please also remember that if you are fetching remote resources, you absolutely must *verify their authenticity* (usually against a hash), to protect against the file being substituted by a malicious party.",
+    "before": "",
+    "after": "Kom också ihåg att om du hämtar fjärrresurser måste du *verifiera deras äkthet*, vanligtvis med en kontrollsumma, så att ingen angripare kan byta ut filen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744261/"
+  },
+  {
+    "id": 214744263,
+    "source": "Some Python projects have non-Python dependencies, such as libraries written in C or C++. Trying to use the system versions of these dependencies in upstream packaging may cause a number of problems for end users:",
+    "before": "",
+    "after": "Vissa Python-projekt har beroenden som inte är skrivna i Python, till exempel bibliotek i C eller C++. Att försöka använda systemversionerna av dessa beroenden vid uppströmspaketering kan orsaka flera problem för slutanvändarna:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744263/"
+  },
+  {
+    "id": 214744264,
+    "source": "The published wheels require a binary-compatible version of the used library to be present on the user's system. If the library is missing or an incompatible version is installed, the Python package may fail with errors that are not clear to inexperienced users, or even misbehave at runtime.",
+    "before": "",
+    "after": "De publicerade wheel-filerna kräver att en binärkompatibel version av biblioteket finns på användarens system. Om biblioteket saknas eller om en inkompatibel version är installerad kan Python-paketet misslyckas med felmeddelanden som är otydliga för ovana användare, eller till och med fungera felaktigt under körning.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744264/"
+  },
+  {
+    "id": 214744265,
+    "source": "Building from a source distribution requires a source-compatible version of the dependency to be present, along with its development headers and other auxiliary files that some systems package separately from the library itself.",
+    "before": "",
+    "after": "För att bygga från en källdistribution krävs en källkodskompatibel version av beroendet, tillsammans med dess huvudfiler för utveckling och andra stödfiler som vissa system paketerar separat från själva biblioteket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744265/"
+  },
+  {
+    "id": 214744266,
+    "source": "Even for an experienced user, installing a compatible dependency version may be very hard. For example, the used Linux distribution may not provide the required version, or some other package may require an incompatible version.",
+    "before": "",
+    "after": "Även för en erfaren användare kan det vara svårt att installera en kompatibel version av ett beroende. Linux-distributionen som används kanske till exempel saknar den version som krävs, eller så kan något annat paket kräva en inkompatibel version.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744266/"
+  },
+  {
+    "id": 214744267,
+    "source": "The linkage between the Python package and its system dependency is not recorded by the packaging system. The next system update may upgrade the library to a newer version that breaks binary compatibility with the Python package, and requires user intervention to fix.",
+    "before": "",
+    "after": "Paketeringssystemet registrerar inte länkningen mellan Python-paketet och dess systemberoende. Nästa systemuppdatering kan uppgradera biblioteket till en nyare version som bryter den binära kompatibiliteten med Python-paketet och kräver att användaren ingriper för att åtgärda problemet.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744267/"
+  },
+  {
+    "id": 214744268,
+    "source": "For these reasons, you may reasonably decide to either statically link your dependencies, or to provide local copies in the installed package. You may also vendor the dependency in your source distribution. Sometimes these dependencies are also repackaged on PyPI, and can be declared as project dependencies like any other Python package.",
+    "before": "",
+    "after": "Av dessa skäl kan det vara rimligt att antingen länka beroendena statiskt eller tillhandahålla lokala kopior i det installerade paketet. Du kan också inkludera beroendet i källdistributionen. Ibland ompaketeras dessa beroenden även på PyPI och kan anges som projektberoenden precis som andra Python-paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744268/"
+  },
+  {
+    "id": 214744269,
+    "source": "However, none of these issues apply to downstream packaging, and downstreams have good reasons to prefer dynamically linking to system dependencies. In particular:",
+    "before": "",
+    "after": "Dessa problem gäller dock inte nedströmspaketering, och nedströmsprojekten har goda skäl att föredra dynamisk länkning till systemets beroenden. I synnerhet gäller följande:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744269/"
+  },
+  {
+    "id": 214744270,
+    "source": "In many cases, reliably sharing dynamic dependencies between components is a large part of the *purpose* of a downstream packaging ecosystem. Helping to support that makes it easier for users of those systems to access upstream projects in their preferred format.",
+    "before": "",
+    "after": "I många fall är det en stor del av *syftet* med ett nedströmssystem för paketering att på ett tillförlitligt sätt dela dynamiska beroenden mellan komponenter. Stöd för detta gör det lättare för användare av dessa system att använda uppströmsprojekten i önskat format.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744270/"
+  },
+  {
+    "id": 214744271,
+    "source": "Static linking and vendoring obscures the use of external dependencies, making source auditing harder.",
+    "before": "",
+    "after": "Statisk länkning och medföljande kopior döljer användningen av externa beroenden, vilket gör det svårare att granska källkoden.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744271/"
+  },
+  {
+    "id": 214744272,
+    "source": "Dynamic linking makes it possible to quickly and systematically replace the used libraries across an entire downstream packaging ecosystem, which can be particularly important when they turn out to contain a security vulnerability or critical bug.",
+    "before": "",
+    "after": "Dynamisk länkning gör det möjligt att snabbt och systematiskt byta ut biblioteken i ett helt nedströmssystem för paketering. Det kan vara särskilt viktigt om de visar sig innehålla en säkerhetssårbarhet eller ett kritiskt fel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744272/"
+  },
+  {
+    "id": 214744273,
+    "source": "Using system dependencies makes the package benefit from downstream customization that can improve the user experience on a particular platform, without the downstream maintainers having to consistently patch the dependencies vendored in different packages. This can include compatibility improvements and security hardening.",
+    "before": "",
+    "after": "När paketet använder systemets beroenden kan det dra nytta av nedströmsanpassningar som förbättrar användarupplevelsen på en viss plattform. Nedströmsunderhållarna behöver då inte tillämpa samma korrigeringar på de beroenden som varje paket har inkluderat. Det kan till exempel handla om förbättrad kompatibilitet och härdning av säkerheten.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744273/"
+  },
+  {
+    "id": 214744274,
+    "source": "Static linking and vendoring can result in multiple different versions of the same library being loaded in the same process (for example, attempting to import two Python packages that link to different versions of the same library). This sometimes works without incident, but it can also lead to anything from library loading errors, to subtle runtime bugs, to catastrophic failures (like suddenly crashing and losing data).",
+    "before": "",
+    "after": "Statisk länkning och medföljande kopior kan leda till att flera olika versioner av samma bibliotek laddas i samma process, till exempel när två Python-paket som länkar till olika versioner av samma bibliotek importeras. Ibland fungerar det utan problem, men det kan också leda till allt från fel vid biblioteksinläsning och svårupptäckta körningsfel till katastrofala följder, som plötsliga krascher och dataförlust.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744274/"
+  },
+  {
+    "id": 214744275,
+    "source": "Last but not least, static linking and vendoring results in duplication, and may increase the use of both disk space and memory.",
+    "before": "",
+    "after": "Slutligen leder statisk länkning och medföljande kopior till duplicering och kan öka användningen av både diskutrymme och minne.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744275/"
+  },
+  {
+    "id": 214744276,
+    "source": "A good compromise between the needs of both parties is to provide a switch between using vendored and system dependencies. Ideally, if the package has multiple vendored dependencies, it should provide both individual switches for each dependency, and a general switch to control the default for them, e.g. via a ``USE_SYSTEM_DEPS`` environment variable.",
+    "before": "",
+    "after": "En bra kompromiss mellan båda parters behov är att erbjuda ett val mellan medföljande beroenden och systemberoenden. Om paketet har flera medföljande beroenden bör det helst finnas både separata val för varje beroende och ett övergripande val som styr standardvärdet för dem, till exempel via miljövariabeln ``USE_SYSTEM_DEPS``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744276/"
+  },
+  {
+    "id": 214744277,
+    "source": "If the user requests using system dependencies, and a particular dependency is either missing or incompatible, the build should fail with an explanatory message rather than fall back to a vendored version. This gives the packager the opportunity to notice their mistake and a chance to consciously decide how to solve it.",
+    "before": "",
+    "after": "Om användaren begär systemberoenden och ett visst beroende saknas eller är inkompatibelt bör bygget misslyckas med ett förklarande meddelande i stället för att falla tillbaka på en medföljande version. Då kan paketeraren upptäcka sitt misstag och medvetet välja hur det ska lösas.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744277/"
+  },
+  {
+    "id": 214744278,
+    "source": "It is reasonable for upstream projects to leave *testing* of building with system dependencies to their downstream repackagers. The goal of these guidelines is to facilitate more effective collaboration between upstream projects and downstream repackagers, not to suggest upstream projects take on tasks that downstream repackagers are better equipped to handle.",
+    "before": "",
+    "after": "Det är rimligt att uppströmsprojekten överlåter *testningen* av byggen med systemberoenden till sina nedströmspaketerare. Syftet med riktlinjerna är att underlätta ett effektivare samarbete mellan uppströmsprojekt och nedströmspaketerare, inte att uppmana uppströmsprojekten att ta på sig uppgifter som nedströmspaketerarna har bättre förutsättningar att utföra.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744278/"
+  },
+  {
+    "id": 214744280,
+    "source": "A variety of downstream projects run some degree of testing on the packaged Python projects. Depending on the particular case, this can range from minimal smoke testing to comprehensive runs of the complete test suite. There can be various reasons for doing this, for example:",
+    "before": "",
+    "after": "Flera nedströmsprojekt testar Python-paketen de paketerar i någon utsträckning. Beroende på fallet kan det röra sig om allt från enkla röktester till omfattande körningar av hela testsviten. Det kan finnas flera skäl till detta, till exempel följande:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744280/"
+  },
+  {
+    "id": 214744281,
+    "source": "Verifying that the downstream packaging did not introduce any bugs.",
+    "before": "",
+    "after": "Att verifiera att nedströmspaketeringen inte införde några fel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744281/"
+  },
+  {
+    "id": 214744282,
+    "source": "Testing on additional platforms that are not covered by upstream testing.",
+    "before": "",
+    "after": "Att testa på ytterligare plattformar som inte omfattas av uppströmsprojektets tester.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744282/"
+  },
+  {
+    "id": 214744283,
+    "source": "Finding subtle bugs that can only be reproduced with particular hardware, system package versions, and so on.",
+    "before": "",
+    "after": "Att hitta svårupptäckta fel som bara går att återskapa med viss maskinvara, vissa versioner av systempaket och liknande.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744283/"
+  }
+]
