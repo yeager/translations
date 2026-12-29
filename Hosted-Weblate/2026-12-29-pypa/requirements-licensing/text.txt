@@ -1,0 +1,49 @@
+Installera från versionshanteringssystem
+pip kan installera paket direkt från deras versionshanteringssystem. Du kan till exempel installera direkt från ett Git-förråd:
+Mer information om vilka versionshanteringssystem som stöds och vilken syntax som används finns i pips dokumentation om :ref:`stöd för versionshanteringssystem <pip:VCS Support>`.
+Installera från lokala arkiv
+Om du har en lokal kopia av ett arkiv för ett :term:`distributionspaket <Distribution Package>` (en zip-, wheel- eller tar-fil) kan du installera det direkt med pip:
+Om du har en katalog med arkiv för flera paket kan du be pip leta efter paket där och inte använda :term:`Python Package Index (PyPI)` alls:
+Det är användbart om du installerar paket på ett system med begränsad nätanslutning eller vill ha strikt kontroll över var distributionspaketen kommer ifrån.
+Installera från andra paketindex
+Om du vill ladda ned paket från ett annat index än :term:`Python Package Index (PyPI)` kan du använda flaggan ``--index-url``:
+Om du vill tillåta paket från både :term:`Python Package Index (PyPI)` och ett separat index kan du i stället använda flaggan ``--extra-index-url``:
+Uppgradera paket
+pip kan uppgradera paket på plats med flaggan ``--upgrade``. Så här installerar du till exempel den senaste versionen av ``requests`` och alla dess beroenden:
+Använda en kravfil
+I stället för att installera paket ett i taget kan du med pip ange alla beroenden i en :ref:`kravfil <pip:Requirements Files>`. Du kan till exempel skapa en :file:`requirements.txt` med följande innehåll:
+Be sedan pip installera alla paket i filen med flaggan ``-r``:
+Frysa beroenden
+Pip kan exportera en lista över alla installerade paket och deras versioner med kommandot ``freeze``:
+Det ger en lista med paketangivelser som den här:
+Kommandot ``pip freeze`` är användbart för att skapa :ref:`kravfiler <pip:Requirements Files>` som kan återskapa exakt de versioner av alla paket som är installerade i en miljö.
+Installera paket med virtualenv
+Den här guiden beskriver hur du installerar paket med :ref:`pip` och :ref:`virtualenv`, ett verktyg för att skapa isolerade Python-miljöer.
+Den här guiden om hur du installerar paket och använder :ref:`virtualenv` är under utveckling. Se dokumentationen för :ref:`virtualenv` för information om installation och användning.
+I det här dokumentet avser termen **paket** ett :term:`distributionspaket <Distribution Package>`. Det skiljer sig från ett :term:`importpaket <Import Package>`, som används för att importera moduler i din Python-källkod.
+Licensiering med exempel och användarscenarier
+:pep:`639` anger hur man deklarerar ett :term:`distributionsarkivs <Distribution Archive>` licens och sökvägar till licensfiler och annan juridiskt nödvändig information. Dokumentet ger vägledning för att gå från det äldre till det standardiserade sättet att deklarera licenser. Kontrollera att din föredragna byggmotor stöder :pep:`639` innan du försöker tillämpa de nyare riktlinjerna.
+Licensieringsexempel
+Grundläggande exempel
+Setuptools-projektet självt använder från och med `version 75.6.0 <setuptools7560_>`__ inte fältet ``License`` i sina egna projektmetadata. Det anger inte heller längre uttryckligen ``license_file`` eller ``license_files`` som tidigare, eftersom Setuptools automatiskt inkluderar licensrelaterade filer som matchar vanliga mönster, exempelvis dess :file:`LICENSE`.
+Det innehåller följande licensrelaterade metadata i sin :file:`pyproject.toml`:
+Den enklaste övergången till PEP 639 skulle vara att använda detta i stället:
+Eller, om projektet använde :file:`setup.cfg`, i dess ``[metadata]``-tabell:
+Resultatet i kärnmetadatan för ett :term:`distributionspaket <Distribution Package>` skulle då vara:
+Filen :file:`LICENSE` skulle lagras i :file:`/setuptools-{VERSION}/LICENSE` i källdistributionen och i :file:`/setuptools-{VERSION}.dist-info/licenses/LICENSE` i wheel-paketet. Vid installation packas den upp därifrån till installationskatalogen (exempelvis :file:`site-packages/`). :file:`/` är respektive arkivs rot och ``{VERSION}`` är versionen av Setuptools-utgåvan i kärnmetadata.
+Avancerat exempel
+Anta att Setuptools skulle inkludera licenserna för de tredjepartsprojekt som ingår i katalogerna :file:`setuptools/_vendor/` och :file:`pkg_resources/_vendor/`, närmare bestämt följande:
+De lämpliga licensuttrycken är:
+Ett heltäckande licensuttryck för både själva Setuptools och dess medföljande beroenden skulle innehålla dessa metadata och kombinera alla licensuttryck till ett enda. Ett sådant uttryck skulle kunna vara:
+Dessutom måste relevanta licensfiler ingå i paketet enligt licensernas krav. Anta att filen :file:`LICENSE` innehåller MIT-licensens text och upphovsrättsangivelserna för Setuptools, ``pyparsing``, ``more_itertools`` och ``ordered-set``. Anta också att :file:`LICENSE*``-filerna i katalogen :file:`setuptools/_vendor/packaging/` innehåller texterna för Apache 2.0 och tvåklausuls BSD-licensen samt Packagings upphovsrättsangivelse och `informationen om licensval <packaginglicense_>`__.
+Vi antar närmare bestämt att licensfilerna finns på följande sökvägar i projektets källkodsträd (relativt projektroten och :file:`pyproject.toml`):
+Om vi sätter ihop allt skulle vår :file:`pyproject.toml` se ut så här:
+Alternativt kan licensfilerna anges uttryckligen (sökvägarna tolkas som globmönster):
+Om vårt projekt använde :file:`setup.cfg` kunde vi definiera detta i:
+Med båda metoderna skulle resultatet i distributionens kärnmetadata bli:
+I den resulterande källdistributionen, där :file:`/` är arkivets rot och ``{VERSION}`` är versionen av Setuptools-utgåvan som anges i kärnmetadata, skulle licensfilerna finnas på följande sökvägar:
+I det byggda wheel-paketet, där :file:`/` är arkivets rot och ``{VERSION}`` har samma betydelse som tidigare, skulle licensfilerna lagras på följande platser:
+Slutligen skulle licensfilerna i det installerade projektet placeras på följande sökvägar, där :file:`site-packages/` är installationskatalogen och ``{VERSION}`` har samma betydelse som tidigare:
+Exempel på uttryck
+Några ytterligare exempel på giltiga värden för ``License-Expression``:
+Användarscenarier
