@@ -538,3 +538,11 @@ Den offentliga läsvyn bekräftade nu 242 av 532 Disks-värden, 27 av 723 Rover-
 Public Babblebird values now match the reviewed catalog for 269/532 Disks, 54/723 Rover and 50/1,270 Schelf strings. The project snapshot reports 2,152 missing strings in total. The per-area live verification TSV files were regenerated from the public read view. These counts do not establish deployment. PR 23 remains open and mergeable at cd13d24c04295ee998cb9cb253d675b5449a6a4c.
 
 A targeted check of encryption and file-operation terminology compared the Swedish text with Rover's implementation. In particular, the restriction on hard links is supported by the file metadata check in apps/system/rover/desktop/src/encryption/files.rs.
+
+### Residual English and upstream drift review
+
+Upstream main at `11b79de5eb114bf0c88b08d31188a1811218a644` has no English Fluent catalog changes against the reviewed revision or the Babblebird base. Two English Markdown documentation pages changed. These pages use a separate documentation workflow and are outside the Fluent catalog coverage. See qa/source-drift.json.
+
+A pattern comparison of all 9,368 messages found 379 identical English/Swedish patterns after the latest corrections. Most are names, keyboard labels, units, variables or cognates. A separate English-word scan flagged nine messages, including command names, markup and firmware menu labels. See qa/pr-identical-english.tsv and qa/pr-suspected-english.tsv. These scans are heuristic and do not establish semantic quality.
+
+The policy link now has a Swedish label while retaining its official Google destination. Heft's blank paper template is “Tom”, and the WireGuard keepalive field explains the interval in Swedish. These changes are included in PR 23 at `fb25aca37d755526b1c93bb3ef3056b95118dfca`. The current public editor snapshot matched 271/532 Disks, 56/723 Rover and 52/1,270 Schelf strings. It reported 2,146 missing strings overall. The PR is open and mergeable. Live deployment remains unverified.

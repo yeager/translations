@@ -66,7 +66,7 @@ for row in live:
                  sv.get(key, ''),bot_sv.get(key, '')])
 out = root / 'qa/website-delivery.tsv'
 with out.open('w', newline='') as f:
-    writer = csv.writer(f, delimiter='\t', lineterminator='\n')
+    writer = csv.writer(f, delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_ALL)
     writer.writerow(['file','key','source_matches_pr','babblebird_matches_pr','babblebird_matches_main','homepage_literal','babblebird_swedish','pr23_swedish','pr22_swedish'])
     writer.writerows(rows)
 summary = {'http_status':status, 'html_lang':soup.html.get('lang') if soup.html else None,
