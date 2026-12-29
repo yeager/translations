@@ -43467,7 +43467,7 @@ msgstr ""
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "How to add UnifiedPush support to my app, as a developer?"
-msgstr ""
+msgstr "Hur lägger jag som utvecklare till stöd för UnifiedPush i min app?"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43480,6 +43480,11 @@ msgid ""
 "Google push notifications, modifying the gateway can make it compatible with"
 " UnifiedPush."
 msgstr ""
+"För att lägga till stöd för UnifiedPush i din app måste du först se till att"
+" servern är kompatibel med UnifiedPush. Den måste kunna skicka notiser till "
+"olika slutpunkter, alltså webbadresser som pekar på olika servrar som "
+"användarna använder. Om appen använder en gateway för Googles pushnotiser "
+"kan du göra den kompatibel med UnifiedPush genom att ändra gatewayen."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43490,6 +43495,10 @@ msgid ""
 " the user to select the distributor they want to use. Afterward, you can "
 "register with it."
 msgstr ""
+"På mobilsidan måste appen kontrollera vilka distributörer som finns "
+"installerade på användarens enhet när användaren aktiverar UnifiedPush. "
+"Appen bör sedan be användaren välja vilken distributör som ska användas. "
+"Därefter kan du registrera appen hos den."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43501,6 +43510,11 @@ msgid ""
 " BroadcastReceiver handles the messages coming from your server (often a "
 "ping to fetch the notifications)."
 msgstr ""
+"Den valda distributören skickar då en ny slutpunkt som appen ska "
+"vidarebefordra till sin server. Sedan förbereder sig appen för att ta emot "
+"data som skickas till slutpunkten genom att registrera en Android "
+"BroadcastReceiver. Den tar hand om meddelandena från din server, ofta en "
+"signal om att hämta notiserna."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43511,6 +43525,9 @@ msgid ""
 "application receives the same endpoint again, it does not need to re-"
 "register it."
 msgstr ""
+"Det är viktigt att registrera appen hos den valda distributören varje gång "
+"appen startar, ifall de har kommit ur synk. Om appen får samma slutpunkt "
+"igen behöver den inte registrera den på nytt."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43520,6 +43537,9 @@ msgid ""
 "detailed instructions on [our documentation "
 "website](https://unifiedpush.org/developers/android/)."
 msgstr ""
+"Biblioteket för UnifiedPush hanterar det mesta av detta. Mer detaljerade "
+"instruktioner finns på [vår "
+"dokumentationswebbplats](https://unifiedpush.org/developers/android/)."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43529,6 +43549,9 @@ msgid ""
 "answer any questions you have on our [Matrix "
 "chat](https://matrix.to/#/#unifiedpush:matrix.org)."
 msgstr ""
+"Om du behöver hjälp med att implementera UnifiedPush i din app svarar vi "
+"gärna på frågor i vår [Matrix-"
+"chatt](https://matrix.to/#/#unifiedpush:matrix.org)."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43538,12 +43561,15 @@ msgid ""
 "support on a Linux application can be found [on our "
 "website](https://unifiedpush.org/developers/go_c/).*\n"
 msgstr ""
+"*Obs! Det här blogginlägget fokuserar på Android. Instruktioner för att "
+"lägga till stöd för UnifiedPush i en Linux-app finns [på vår "
+"webbplats](https://unifiedpush.org/developers/go_c/).*\n"
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "How does UnifiedPush work under the hood?"
-msgstr ""
+msgstr "Hur fungerar UnifiedPush under huven?"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43551,7 +43577,7 @@ msgstr ""
 msgid ""
 "At its core, UnifiedPush is a specification. That specification is split "
 "into two halves:"
-msgstr ""
+msgstr "I grunden är UnifiedPush en specifikation som består av två delar."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43561,6 +43587,10 @@ msgid ""
 " (API) to allow **any end-user application** (ex. your messaging app) to "
 "communicate with **any distributor application** (ntfy, NextPush, etc.)"
 msgstr ""
+"På enhets- eller klientsidan definierar den ett programmeringsgränssnitt "
+"(API) som låter **vilken slutanvändarapp som helst** (till exempel din "
+"meddelandeapp) kommunicera med **vilken distributörsapp som helst** (ntfy, "
+"NextPush med flera)."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43570,6 +43600,9 @@ msgid ""
 " homeserver, Mastodon instance, etc.) sends messages to the **push server** "
 "(ntfy server, Nextcloud server, etc.)."
 msgstr ""
+"På serversidan beskriver gränssnittet hur **appservern** (en Matrix-"
+"hemserver, en Mastodon-instans med mera) skickar meddelanden till "
+"**pushservern** (en ntfy-server, Nextcloud-server med mera)."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43578,6 +43611,8 @@ msgid ""
 "Our client libraries and the reference proxies assist in implementing both "
 "sides of the specification, respectively."
 msgstr ""
+"Våra klientbibliotek respektive referensproxyservrar hjälper till att "
+"implementera de båda delarna av specifikationen."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43590,6 +43625,11 @@ msgid ""
 " server. This endpoint URL is then transmitted by the application client to "
 "the application server."
 msgstr ""
+"För att få en UnifiedPush-slutpunkt (en kapacitetsbaserad webbadress att "
+"skicka notiser till) registrerar sig slutanvändarappen hos UnifiedPush-"
+"distributören, som har en ständig anslutning till pushservern. Vid "
+"registreringen ger distributören appen en unik webbadress som pekar på "
+"pushservern. Appklienten skickar sedan slutpunktens adress till appservern."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43600,6 +43640,10 @@ msgid ""
 " request. The push server then forwards the push message to the distributor,"
 " which delivers it to the end-user application."
 msgstr ""
+"När appservern behöver skicka ett pushmeddelande till slutanvändarappen "
+"skickar den meddelandet till pushservern med en enkel HTTP POST-begäran. "
+"Pushservern vidarebefordrar sedan meddelandet till distributören, som "
+"levererar det till slutanvändarappen."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43610,6 +43654,10 @@ msgid ""
 "technologies can be employed, such as WebSockets, Server-Sent Events, XMPP, "
 "raw TCP, or even SMS, whatever works best for the user."
 msgstr ""
+"En viktig egenskap hos UnifiedPush är att kommunikationen mellan pushservern"
+" och distributören inte är specificerad. Därför kan man använda en rad olika"
+" tekniker, till exempel WebSockets, Server-Sent Events, XMPP, rå TCP eller "
+"till och med SMS, beroende på vad som fungerar bäst för användaren."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43621,6 +43669,11 @@ msgid ""
 " an Android notification]({% asset posts/2022-12-18-unifiedpush/animation-"
 "flow.svg %})"
 msgstr ""
+"![En animerad SVG-bild som visar hur ett meddelande går genom alla steg i "
+"UnifiedPush, från appservern till pushservern och vidare till "
+"distributörsappen på telefonen och slutanvändarappen, som sedan vaknar och "
+"visar en Android-notis]({% asset posts/2022-12-18-unifiedpush/animation-"
+"flow.svg %})"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43635,6 +43688,14 @@ msgid ""
 "features in various platforms without involvement from UnifiedPush or the "
 "server."
 msgstr ""
+"Distributören använder plattformsspecifika mekanismer för "
+"interprocesskommunikation, till exempel Broadcast Intents på Android eller "
+"D-Bus på Linux, för att väcka appen och låta den hantera pushmeddelandet. "
+"Appen kan sedan behandla data och avgöra om en notis ska visas utifrån "
+"innehållet. Det är viktigt att komma ihåg att UnifiedPush inte visar "
+"användarsynliga notiser, utan bara levererar data till appen. Appar kan "
+"därför erbjuda notisfunktioner på olika plattformar utan att UnifiedPush "
+"eller servern behöver vara inblandade."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43648,6 +43709,12 @@ msgid ""
 "push server does not support UnifiedPush, such as the FCM distributor "
 "sending UnifiedPush-over-FCM."
 msgstr ""
+"Om appservern saknar inbyggt stöd för UnifiedPush kan en pushgateway "
+"omvandla appspecifika notiser till UnifiedPush-serverns protokoll. Vissa "
+"populära pushgateways, till exempel den för Matrix, är direkt integrerade i "
+"pushservrar för att förenkla egen drift. I sällsynta fall används även "
+"omskrivningsproxyservrar när pushservern saknar stöd för UnifiedPush, som "
+"när FCM-distributören skickar UnifiedPush över FCM."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43657,12 +43724,15 @@ msgid ""
 "another]({% asset posts/2022-12-18-unifiedpush/detailed-component-"
 "diagram.png %})  _Push Provider = Push Server_"
 msgstr ""
+"![En stillbild som visar hur alla komponenterna ovan är länkade till "
+"varandra]({% asset posts/2022-12-18-unifiedpush/detailed-component-"
+"diagram.png %})  _Pushleverantör = pushserver_"
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "Compatibility between UnifiedPush and WebPush"
-msgstr ""
+msgstr "Kompatibilitet mellan UnifiedPush och WebPush"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43672,6 +43742,9 @@ msgid ""
 "WebPush is the open standard that browsers use for their push notifications."
 " And the good news is that UnifiedPush is WebPush compatible ... mostly."
 msgstr ""
+"Nu kanske du undrar över den uppenbara frågan om WebPush (RFC 8030). WebPush"
+" är den öppna standard som webbläsare använder för sina pushnotiser. De goda"
+" nyheterna är att UnifiedPush är kompatibelt med WebPush … för det mesta."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43683,12 +43756,17 @@ msgid ""
 "UnifiedPush providers. We are working on solutions to ensure better and more"
 " stable WebPush support."
 msgstr ""
+"I princip bör appservrar som stöder WebPush men *inte behöver dess "
+"avancerade funktioner* och *inte begränsar pushmeddelanden till enbart "
+"vanliga WebPush-servrar* (de från webbläsartillverkarna) fungera "
+"problemfritt med UnifiedPush-leverantörer. Vi arbetar med lösningar för "
+"bättre och stabilare stöd för WebPush."
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "Future plans"
-msgstr ""
+msgstr "Framtidsplaner"
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43699,6 +43777,10 @@ msgid ""
 "working on getting open-source versions of popular apps such as Telegram and"
 " Signal to support UnifiedPush."
 msgstr ""
+"Ju fler appar som börjar använda UnifiedPush, desto mer användbart blir det."
+" Många Matrix- och Mastodon-appar har redan stöd för UnifiedPush. Vi arbetar"
+" också för att versioner med öppen källkod av populära appar som Telegram "
+"och Signal ska få stöd för UnifiedPush."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43708,6 +43790,8 @@ msgid ""
 " can use UnifiedPush. We are working towards better WebPush compatibility "
 "with UnifiedPush."
 msgstr ""
+"Bättre stöd för WebPush bidrar också till att fler appar kan använda "
+"UnifiedPush. Vi arbetar för bättre WebPush-kompatibilitet med UnifiedPush."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43717,6 +43801,9 @@ msgid ""
 "/e/OS (murena)? Their support could hugely accelerate UnifiedPush-support in"
 " the De-Googled community."
 msgstr ""
+"Hur vore det med inbyggda distributörer i anpassade Android-ROM:ar som "
+"Lineage OS eller /e/OS (murena)? Deras stöd skulle kunna påskynda införandet"
+" av UnifiedPush betydligt i gemenskapen som använder Android utan Google."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43726,6 +43813,9 @@ msgid ""
 "specification and increasing its adoption will help improve battery life and"
 " reactivity."
 msgstr ""
+"Linux-plattformar kan också dra nytta av UnifiedPush. En förbättrad Linux-"
+"specifikation och bredare användning kan ge längre batteritid och snabbare "
+"reaktioner."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43735,6 +43825,9 @@ msgid ""
 "efficiency gains by using low-power hardware for the distributor: keeping it"
 " on the modem or a low-power core while the phone is asleep."
 msgstr ""
+"Eftersom UnifiedPush är så flexibelt skulle vissa plattformar kunna bli ännu"
+" effektivare genom att köra distributören på strömsnål maskinvara, "
+"exempelvis i modemet eller på en strömsnål kärna medan telefonen sover."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43747,6 +43840,12 @@ msgid ""
 "today by just installing [ntfy](https://ntfy.sh/#subscribe-phone) or "
 "[choosing another distributor](https://unifiedpush.org/users/distributors/)."
 msgstr ""
+"Om du använder en Matrix- eller Mastodon-app eller någon av de andra "
+"[apparna med stöd](https://unifiedpush.org/users/apps/) på Android finns det"
+" alltså goda chanser att du kan använda UnifiedPush för att få pushnotiser "
+"utan att vara beroende av Google. Du kan börja använda UnifiedPush redan i "
+"dag genom att installera [ntfy](https://ntfy.sh/#subscribe-phone) eller "
+"[välja en annan distributör](https://unifiedpush.org/users/distributors/)."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43758,6 +43857,11 @@ msgid ""
 " to [talk to us](https://matrix.to/#/#unifiedpush:matrix.org) if you have "
 "any questions!"
 msgstr ""
+"Om du är apputvecklare och vill att din app ska kunna ta emot pushnotiser "
+"när den installerats från F-Droid, så att användarna får en oberoende "
+"infrastruktur som de själva kan driva, kan du titta närmare på UnifiedPush "
+"och gärna [prata med oss](https://matrix.to/#/#unifiedpush:matrix.org) om du"
+" har frågor!"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2022-12-22-third-audit-results.md
