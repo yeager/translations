@@ -1,0 +1,1 @@
+Aktuell Weblate-status för de 16 projekten. Sex riktade rättningar skickades till OmniGet, openExpress och Nextcloud Budget och verifierades genom återläsning. Kontrollvarningar omfattar även oförändrade produktnamn och facktermer. Saknade svenska komponenter och kvarvarande språklig granskning redovisas fortsatt som öppna.
