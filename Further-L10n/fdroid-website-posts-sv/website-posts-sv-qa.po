@@ -40276,7 +40276,13 @@ msgstr ""
 "det gör tjänsterna enklare att använda. Det stämmer att spårning kan få "
 "vissa saker att fungera bättre för användaren, men Google verkar genomgående"
 " tillämpa dessa fall där det innebär att de får mer spårningsdata. Med "
-"Google Meet krävs fortfarande inloggning för att skapa ett möte."
+"Google Meet krävs fortfarande inloggning för att skapa ett möte. Jitsi Meets"
+" användarupplevelse är mycket enklare och saknar konton. Eller tänk på "
+"Googles ärendehanterare. Den kräver för närvarande både JavaScript och ett "
+"aktivt Google-konto för all användning, även om man bara vill läsa "
+"befintliga inlägg. Den fungerade i åratal utan JavaScript eller "
+"användarkonton, så det är tydligt att tjänsten inte behöver dem för att "
+"fungera."
 
 #. type: Title ##
 #: _posts/2022-02-28-no-user-accounts-by-design.md
@@ -40298,3 +40304,469 @@ msgstr ""
 "gemensamma anteckningsblock, videokonferenser och till och med meddelande- "
 "och analystjänster. Många system som använder konton tillåter också läsning "
 "och till och med redigering utan inloggning."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"The first question to answer is: does this service need to know who the "
+"users are in order to function? Can that information remain only on the "
+"users device? For example, an email or messaging service needs to know "
+"enough about its users to be able to direct data from a user sending a "
+"message to the intended recipient.  This has mostly meant that the server "
+"relies on each user having an account with the server.  This is a common way"
+" to implement such a system, but it is not the only way.  [Tor Onion "
+"Services](https://community.torproject.org/onion-services/)  opens up a "
+"different approach. They are designed for routing data without any part of "
+"the system being able to see who is sending data to whom, and who is making "
+"the request.  [Briar](https://briarproject.org/how-it-works/) builds upon "
+"this to make messaging work without anyone knowing who is sending messages "
+"to whom, outside of those involved in the conversation.  With Briar, the "
+"user contact information is only ever on the users' devices."
+msgstr ""
+"Den första frågan att besvara är om tjänsten behöver veta vilka användarna "
+"är för att fungera. Kan den informationen stanna enbart på användarens "
+"enhet? En e-post- eller meddelandetjänst behöver till exempel veta "
+"tillräckligt om användarna för att kunna dirigera data från den som skickar "
+"ett meddelande till den avsedda mottagaren. Det har oftast inneburit att "
+"servern förutsätter att varje användare har ett konto på servern. Det är ett"
+" vanligt sätt att implementera ett sådant system, men det finns andra sätt. "
+"[Tor Onion Services](https://community.torproject.org/onion-services/) "
+"öppnar för ett annat tillvägagångssätt. De är utformade för att dirigera "
+"data utan att någon del av systemet kan se vem som skickar data till vem "
+"eller vem som gör begäran. [Briar](https://briarproject.org/how-it-works/) "
+"bygger vidare på detta för att låta meddelanden fungera utan att någon "
+"utanför samtalet vet vem som skickar meddelanden till vem. I Briar finns "
+"användarnas kontaktinformation enbart på deras egna enheter."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"Video conferencing was built around user IDs like accounts and phone "
+"numbers.  Services like [Jitsi Meet](https://jitsi.org/jitsi-meet/) "
+"pioneered a new way: each conference room is represented by a name in a URL,"
+" e.g. _https://meet.jit.si/**ThisIsAConferenceRoomName**_.  Anyone who has "
+"that URL can open it in a browser and join the room.  Jitsi Meet works very "
+"well, and demonstrated that online meetings actually work better without "
+"user accounts: they are much easier to setup and manage.  Currently, no "
+"online meeting platform would be taken seriously if it does not support "
+"joining meetings with a URL only, in other words, with no user account at "
+"all."
+msgstr ""
+"Videokonferenser byggdes kring användar-ID:n som konton och telefonnummer. "
+"Tjänster som [Jitsi Meet](https://jitsi.org/jitsi-meet/) banade väg för ett "
+"nytt sätt. Varje konferensrum representeras av ett namn i en webbadress, "
+"till exempel _https://meet.jit.si/**ThisIsAConferenceRoomName**_. Den som "
+"har adressen kan öppna den i en webbläsare och gå med i rummet. Jitsi Meet "
+"fungerar mycket bra och visade att onlinemöten faktiskt fungerar bättre utan"
+" användarkonton. De är mycket enklare att konfigurera och hantera. I dag "
+"skulle ingen ta en mötesplattform på allvar om den inte stödde deltagande "
+"enbart via en webbadress, alltså helt utan användarkonto."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"Wikipedia is a great hybrid example. It is possible to edit most pages "
+"without an account at all, just by clicking edit and making the changes.  "
+"User generated content inevitably needs controls to tame edit wars and "
+"abusive behavior.  So user accounts are still a key part of how Wikipedia "
+"works.  However, in this case, it stems from the Wikimedia editors' need to "
+"deliver essential services to their users rather than manufactured reasons "
+"to track and hook ever more people."
+msgstr ""
+"Wikipedia är ett utmärkt hybridexempel. Det går att redigera de flesta sidor"
+" helt utan konto genom att klicka på redigera och göra ändringarna. "
+"Användarskapat innehåll behöver oundvikligen kontroller för att få bukt med "
+"redigeringskrig och kränkande beteende. Därför är användarkonton fortfarande"
+" en viktig del av hur Wikipedia fungerar. I det här fallet kommer behovet "
+"dock från Wikimedia-redaktörernas arbete med att ge användarna viktiga "
+"tjänster, snarare än från konstruerade skäl att spåra och binda allt fler "
+"människor."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"Mozilla has taken this idea a step further with [Firefox "
+"Klar](https://support.mozilla.org/en-US/kb/what-firefox-klar-android)  (also"
+" known as [Firefox "
+"Focus](https://www.mozilla.org/firefox/browsers/mobile/focus/)  similar to "
+"Firefox Klar but with less private default settings).  This web browser "
+"makes it easy to use the web without keeping any state at all. The browser "
+"version for mobiles follows the same basic idea: tracking people is not "
+"necessary to provide a good user experience. I personally prefer using "
+"Firefox Focus on my phone because I specifically want to avoid thinking "
+"about managing accounts, cookie preference screens, history, etc.  I just "
+"use it to look up information, and when I'm done and click the notification,"
+" its all wiped clean.  (_Unfortunately, Focus and Klar both contain Google "
+"Play Services proprietary libraries, e.g. com.google.android.gms, so they "
+"are not currently distributed on f-droid.org. We welcome contributions to "
+"remove the proprietary bits so we can distribute them again_)."
+msgstr ""
+"Mozilla har tagit idén ett steg längre med [Firefox "
+"Klar](https://support.mozilla.org/en-US/kb/what-firefox-klar-android) (även "
+"känt som [Firefox "
+"Focus](https://www.mozilla.org/firefox/browsers/mobile/focus/), som liknar "
+"Firefox Klar men har mindre integritetsvänliga standardinställningar). "
+"Webbläsaren gör det enkelt att använda webben utan att spara något tillstånd"
+" alls. Mobilversionen bygger på samma grundidé. Det behövs ingen spårning av"
+" människor för att ge en bra användarupplevelse. Jag föredrar själv att "
+"använda Firefox Focus på telefonen just för att slippa tänka på "
+"kontohantering, skärmar för kakinställningar, historik och liknande. Jag "
+"använder den bara för att slå upp information, och när jag är klar och "
+"trycker på aviseringen rensas allt. (_Tyvärr innehåller både Focus och Klar "
+"proprietära bibliotek från Google Play Services, till exempel "
+"com.google.android.gms, så de distribueras för närvarande inte på "
+"f-droid.org. Vi välkomnar bidrag för att ta bort de proprietära delarna så "
+"att vi kan distribuera dem igen_.)"
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"Guardian Project is developing [Clean Insights](https://cleaninsights.org/) "
+"to promote the idea that usage analytics can provide useful insights that "
+"only benefit the end users. For this to happen, there must be absolutely no "
+"way to track users: no tracking IDs, no user accounts, no nothing.  F-Droid "
+"has done [some]({% post_url 2019-04-15-privacy-preserving-analytics %})  "
+"[experiments]({% post_url 2021-03-01-fdroid-metrics-and-clean-insights %})  "
+"with Clean Insights, and the approach looks quite promising.  Any kind of "
+"analytics needs to go beyond concerns of privacy in order to serve users.  "
+"We also need to consider that digital media has the power to "
+"[manipulate](https://guardianproject.info/2021/02/18/usability-the-"
+"wonderful-powerful-idea-that-betrayed-us/)  and "
+"[addict](https://www.wired.com/story/phone-addiction-formula/)  "
+"[us](https://sitn.hms.harvard.edu/flash/2018/dopamine-smartphones-battle-"
+"time/)."
+msgstr ""
+"Guardian Project utvecklar [Clean Insights](https://cleaninsights.org/) för "
+"att främja idén att användningsanalys kan ge användbara insikter som enbart "
+"gynnar slutanvändarna. För att det ska fungera får det absolut inte finnas "
+"något sätt att spåra användarna. Inga spårnings-ID:n, inga användarkonton, "
+"ingenting sådant. F-Droid har gjort [några]({% post_url 2019-04-15-privacy-"
+"preserving-analytics %}) [experiment]({% post_url 2021-03-01-fdroid-metrics-"
+"and-clean-insights %}) med Clean Insights, och tillvägagångssättet verkar "
+"lovande. Alla slags analyser behöver ta hänsyn till mer än bara integriteten"
+" för att tjäna användarna. Vi måste också tänka på att digitala medier kan "
+"[manipulera](https://guardianproject.info/2021/02/18/usability-the-"
+"wonderful-powerful-idea-that-betrayed-us/) och [göra oss "
+"beroende](https://www.wired.com/story/phone-addiction-formula/) [av "
+"dem](https://sitn.hms.harvard.edu/flash/2018/dopamine-smartphones-battle-"
+"time/)."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"Since the F-Droid ecosystem works on "
+"[hashes](https://en.wikipedia.org/wiki/Cryptographic_hash_function) of "
+"static files without access controls, it unlocks all sorts of flexibility.  "
+"Mirrors of the _f-droid.org/repo_ repository can be safely delivered via "
+"services around the world, [local Raspberry "
+"Pis](https://gitlab.com/guardianproject/wind-offline-fdroid-repo-on-rpi), or"
+" even a USB thumb drive.  Any content can be archived by anyone [without "
+"permission or centralized services]({% post_url 2022-02-05-decentralizing-"
+"distribution %})  using "
+"[IPFS](https://en.wikipedia.org/wiki/InterPlanetary_File_System)."
+msgstr ""
+"Eftersom F-Droids ekosystem bygger på "
+"[hashvärden](https://en.wikipedia.org/wiki/Cryptographic_hash_function) för "
+"statiska filer utan åtkomstkontroller finns det stora möjligheter till "
+"flexibilitet. Speglar av förrådet _f-droid.org/repo_ kan tryggt distribueras"
+" via tjänster världen över, [lokala Raspberry Pi-"
+"enheter](https://gitlab.com/guardianproject/wind-offline-fdroid-repo-on-rpi)"
+" eller till och med ett USB-minne. Vem som helst kan arkivera innehåll [utan"
+" tillstånd eller centraliserade tjänster]({% post_url "
+"2022-02-05-decentralizing-distribution %}) med hjälp av "
+"[IPFS](https://en.wikipedia.org/wiki/InterPlanetary_File_System)."
+
+#. type: Title ##
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text, no-wrap
+msgid "Accounts used when making F-Droid"
+msgstr "Konton som används när F-Droid skapas"
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"We can also announce that the _f-droid.org_ website has no user accounts at "
+"all in any part of it.  The final piece was the old MediaWiki instance that "
+"was at _https://f-droid.org/wiki_.  This has been replaced by "
+"<https://monitor.f-droid.org> and <https://gitlab.com/fdroid/wiki>.  The "
+"[forum](https://forum.f-droid.org) is built with Discourse, which is built "
+"around user accounts.  Still, our forum can be read without logging in or "
+"using Javascript.  User accounts are a well known tool for managing spam and"
+" abusive behavior on public forums, and that is how they are used in our "
+"forum.  We are open to proven alternatives that can operate more privately."
+msgstr ""
+"Vi kan också meddela att webbplatsen _f-droid.org_ helt saknar "
+"användarkonton i alla delar. Den sista delen var den gamla MediaWiki-"
+"instansen på _https://f-droid.org/wiki_. Den har ersatts av "
+"<https://monitor.f-droid.org> och <https://gitlab.com/fdroid/wiki>. Vårt "
+"[forum](https://forum.f-droid.org) är byggt med Discourse, som bygger på "
+"användarkonton. Det går ändå att läsa forumet utan att logga in eller "
+"använda JavaScript. Användarkonton är ett välkänt verktyg för att hantera "
+"skräppost och kränkande beteende på offentliga forum, och det är så de "
+"används på vårt forum. Vi är öppna för beprövade alternativ som kan fungera "
+"med bättre integritet."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"With the right setup, it is possible to send contributions via git with only"
+" minimal traces of the original author.  This now also applies to our wiki."
+"  Where appropriate, we also allow contributions to come in via the "
+"`@fdroid-anyone` account, which anyone can use by finding the password on "
+"the wiki."
+msgstr ""
+"Med rätt konfiguration går det att skicka bidrag via Git med bara minimala "
+"spår av den ursprungliga författaren. Det gäller nu även vår wiki. Där det "
+"passar tillåter vi också att bidrag skickas in via kontot `@fdroid-anyone`, "
+"som vem som helst kan använda genom att hitta lösenordet på wikin."
+
+#. type: Plain text
+#: _posts/2022-02-28-no-user-accounts-by-design.md
+#, markdown-text
+msgid ""
+"Working on F-Droid itself does require user accounts.  We know of no other "
+"proven method of access control for building trusted systems that millions "
+"can rely on.  Core contributors are willing to give up some privacy in order"
+" to ensure that users can have real privacy."
+msgstr ""
+"Att arbeta med själva F-Droid kräver dock användarkonton. Vi känner inte "
+"till någon annan beprövad metod för åtkomstkontroll när man bygger betrodda "
+"system som miljontals människor kan förlita sig på. De centrala "
+"bidragsgivarna är villiga att ge upp en del av sin integritet för att "
+"säkerställa att användarna kan ha verklig integritet."
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, no-wrap
+msgid "From user to contributor and beyond"
+msgstr "Från användare till bidragsgivare och vidare"
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"_This blog post was written by Licaon_Kter, one of F-Droid's contributors. "
+"To help support the work of Licaon_Kter and other contributors, please "
+"consider [donating to F-Droid]({{ site.baseurl }}/donate/). We're looking to"
+" raise €1,200 per week so Licaon_Kter can keep contributing full-time._"
+msgstr ""
+"_Det här blogginlägget skrevs av Licaon_Kter, en av F-Droids bidragsgivare. "
+"Överväg att [donera till F-Droid]({{ site.baseurl }}/donate/) för att stödja"
+" Licaon_Kters och andra bidragsgivares arbete. Vi vill samla in 1 200 euro i"
+" veckan så att Licaon_Kter kan fortsätta bidra på heltid._"
+
+#. type: Title ##
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text, no-wrap
+msgid "A user"
+msgstr "En användare"
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"I've been using free and open source software for over 20 years now. I "
+"started with dual-booting for testing GNU/Linux distros and decided on "
+"Slackware for some years. As WINE was always getting better there were few "
+"and few reasons to dual-boot and I've switched to Debian and removed the "
+"Windows partition altogether. Since I was always 15 minutes or less away "
+"from an Internet connected PC, I didn't care about smartphones. Sure, I've "
+"setup a couple of devices for the family, but until I've got an old device "
+"of my own I was blissfully unaware of why Android is free or why iOS is "
+"closed."
+msgstr ""
+"Jag har använt fri programvara med öppen källkod i över 20 år nu. Jag "
+"började med dubbla operativsystem för att testa GNU/Linux-distributioner och"
+" bestämde mig för Slackware under några år. När Wine hela tiden blev bättre "
+"fanns det allt färre skäl att ha dubbla system. Jag bytte till Debian och "
+"tog helt bort Windows-partitionen. Eftersom jag alltid befann mig högst 15 "
+"minuter från en internetansluten dator brydde jag mig inte om "
+"smarttelefoner. Visst hade jag konfigurerat ett par enheter åt familjen, men"
+" innan jag fick en egen gammal enhet var jag lyckligt ovetande om varför "
+"Android är fritt eller varför iOS är slutet."
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"This old device of mine was working okay but I had heard of the XDA forums "
+"and I started to play around with custom Android ROMs, delving into Gapps, "
+"rooting and AFWall+ and that made it oh-so-very clear how Google makes its "
+"money back on the \"gratis\" Android license."
+msgstr ""
+"Min gamla enhet fungerade rätt bra, men jag hade hört talas om XDA-forumen "
+"och började experimentera med anpassade Android-ROM:ar, gräva i Gapps, roota"
+" enheten och använda AFWall+. Det gjorde det väldigt tydligt hur Google "
+"tjänar tillbaka pengarna på Androids ”gratislicens”."
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"XDA had mentions of \"alternative app stores\" but those usually just gather"
+" apps by copying them from Google Play store, so I was avoiding the tracking"
+" but there was this constant worry that the APKs can be infected with some "
+"malware. Then F-Droid appeared on my radar and it only took me a couple of "
+"hours of on-and-off to parse those 1,200 or so apps descriptions on the "
+"website and to install some interesting apps _(KISS launcher, Conversations "
+"XMPP client etc)_."
+msgstr ""
+"På XDA nämndes ”alternativa appbutiker”, men de brukar bara samla appar "
+"genom att kopiera dem från Google Play. Jag undvek alltså spårningen men "
+"oroade mig hela tiden för att APK-filerna kunde innehålla skadlig "
+"programvara. Sedan fick jag syn på F-Droid. Det tog mig bara ett par timmar,"
+" utspridda över flera tillfällen, att gå igenom beskrivningarna av omkring 1"
+" 200 appar på webbplatsen och installera några intressanta appar _(KISS "
+"launcher, XMPP-klienten Conversations med flera)_."
+
+#. type: Title ##
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text, no-wrap
+msgid "Becomes a contributor"
+msgstr "Blir bidragsgivare"
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"Up until F-Droid I wasn't contributing back to FOSS, and I didn't bother "
+"with mailing lists, mostly because I felt that I might look foolish "
+"reporting small issues there. F-Droid has app details and those cover links "
+"to the app website, source, issues trackers and more. I took a look at those"
+" and saw that other \"n00bs\" were reporting nonetheless and so I started "
+"doing the same."
+msgstr ""
+"Före F-Droid hade jag inte bidragit till fri programvara med öppen källkod, "
+"och jag brydde mig inte om e-postlistor, mest för att jag var rädd att verka"
+" dum om jag rapporterade små problem där. F-Droids appdetaljer innehåller "
+"länkar till appens webbplats, källkod, ärendehanterare och mer. Jag tittade "
+"på dem och såg att andra ”nybörjare” ändå rapporterade problem, så jag "
+"började göra detsamma."
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"My contribution started with basic complaints. We all have our preferences "
+"on how we like things to work: small typos fixes, translations to my niche "
+"locale _(I maintain about a dozen now)_ and even some timid code changes. "
+"And that got me into F-Droid Data as the apps that I used got updated and "
+"their metadata needed to keep up, or maybe the build failed for some easy to"
+" fix reason. Commit by commit I ended up gathering more than 2,500 of them! "
+"(Here's how to count: `git clone https://gitlab.com/fdroid/fdroiddata;cd "
+"fdroiddata;git shortlog -s -n`)"
+msgstr ""
+"Mina bidrag började med enkla klagomål. Vi har alla våra egna önskemål om "
+"hur saker ska fungera. Det blev små rättningar av stavfel, översättningar "
+"till min mindre vanliga språkanpassning _(nu underhåller jag ett dussintal)_"
+" och till och med några försiktiga kodändringar. Det ledde mig till F-Droid "
+"Data när apparna jag använde uppdaterades och deras metadata behövde följa "
+"med, eller när bygget misslyckades av någon lättåtgärdad anledning. Ändring "
+"för ändring samlade jag till slut på mig över 2 500! (Så här räknar du: `git"
+" clone https://gitlab.com/fdroid/fdroiddata;cd fdroiddata;git shortlog -s "
+"-n`)"
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"F-Droid Data is the blood of F-Droid. The Server uses it to build apps, the "
+"Client & Website use it to show app info and the app developers and "
+"contributors edit it as needed. Adding and updating apps echoes through "
+"F-Droid and one ends up contributing to the Client and Server as well, "
+"mostly reporting issues, but also trying to fix them "
+"[[2]](https://gitlab.com/fdroid/fdroidserver/-/merge_requests?scope=all&utf8=%E2%9C%93&state=all&author_username=licaon-"
+"kter)."
+msgstr ""
+"F-Droid Data är F-Droids livsnerv. Servern använder det för att bygga appar,"
+" klienten och webbplatsen använder det för att visa appinformation, och "
+"apputvecklare och bidragsgivare redigerar det efter behov. Att lägga till "
+"och uppdatera appar får följder genom hela F-Droid och till slut bidrar man "
+"också till klienten och servern, mest genom att rapportera problem men också"
+" genom att försöka rätta dem "
+"[[2]](https://gitlab.com/fdroid/fdroidserver/-/merge_requests?scope=all&utf8=%E2%9C%93&state=all&author_username=licaon-"
+"kter)."
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"Back in 2016 I could hold in my head which apps are to be build, what issues"
+" they face and still have time to build/test/fix them. Today F-Droid has "
+"more than 3,800 apps in the main repository and proportionally more need for"
+" attention."
+msgstr ""
+"År 2016 kunde jag hålla reda på i huvudet vilka appar som skulle byggas, "
+"vilka problem de hade och ändå ha tid att bygga, testa och rätta dem. I dag "
+"har F-Droid över 3 800 appar i huvudförrådet och ett proportionellt större "
+"behov av uppmärksamhet."
+
+#. type: Title ##
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text, no-wrap
+msgid "Then 2020 happened..."
+msgstr "Sedan kom 2020 …"
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"Even before counting my number of commits, around the end of 2019, it "
+"occurred to me that I want to do this better and not just part of my "
+"dwindling free [[3]](https://xkcd.com/303/) time. But given how 2020 "
+"unfolded it was better not to pursue anything back then. It was a really "
+"complicated year for everyone."
+msgstr ""
+"Redan innan jag räknade mina incheckningar, kring slutet av 2019, slog det "
+"mig att jag ville göra det här bättre och inte bara på min allt knappare "
+"fritid [[3]](https://xkcd.com/303/). Men med tanke på hur 2020 utvecklade "
+"sig var det bäst att inte driva frågan då. Det var ett riktigt komplicerat "
+"år för alla."
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"At this point I was receiving over 200 emails per day from F-Droid projects "
+"and it would often take me more than an hour just to sort through them, even"
+" when doing it rather aggressively. I was only responding when I could help "
+"with advice quickly; I didn't have the time for every app and issue. I kept "
+"in touch with some contributors via XMPP and there I was asked to help test "
+"app metadata recipes and merge fixes. Also, after each main buildserver "
+"cycle [[4]](https://monitor.f-droid.org/builds) I tried to make time to look"
+" at apps that weren't successful: maybe the new Gradle version wasn't "
+"available yet or maybe some clean up `sed` lines changed, if it's not that "
+"easy then specific app versions get disabled and I reported this to the "
+"upstream developers "
+"[[5]](https://github.com/search?o=desc&q=%22f-droid+can%27t+build%22&s=created&type=Issues)."
+msgstr ""
+"Vid det här laget fick jag över 200 mejl om dagen från F-Droid-projekt och "
+"det tog ofta mer än en timme bara att sortera dem, även när jag gick fram "
+"ganska hårt. Jag svarade bara när jag snabbt kunde ge råd. Jag hade inte tid"
+" för varje app och ärende. Jag höll kontakt med några bidragsgivare via "
+"XMPP, där jag ombads hjälpa till att testa recept för appmetadata och slå "
+"ihop rättningar. Efter varje huvudcykel på byggservern "
+"[[4]](https://monitor.f-droid.org/builds) försökte jag också hinna titta på "
+"appar som inte hade byggts: kanske fanns den nya Gradle-versionen ännu inte,"
+" eller så hade några städrader med `sed` ändrats. Om det inte var så enkelt "
+"inaktiverades specifika appversioner och jag rapporterade det till "
+"uppströmsutvecklarna "
+"[[5]](https://github.com/search?o=desc&q=%22f-droid+can%27t+build%22&s=created&type=Issues)."
+
+#. type: Plain text
+#: _posts/2022-04-25-from-user-to-contributor-and-beyond.md
+#, markdown-text
+msgid ""
+"I've opened Markor many times before starting to write anything, I mean, "
+"what should I say exactly?"
+msgstr ""
+"Jag har öppnat Markor många gånger innan jag börjat skriva något. Vad ska "
+"jag egentligen säga?"
