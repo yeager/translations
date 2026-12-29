@@ -32,3 +32,13 @@ settings-encryption-remove-pin-description = Disken låses automatiskt upp igen 
 settings-security-not-encrypted-description = Disken är okrypterad. Den som tar ut den kan läsa dina filer.
 
 settings-security-needed-recovery-key = Disken behövde återställningsnyckeln
+
+settings-encryption-unlock-disk-title = Lås upp din disk
+
+settings-encryption-chip-setup-description = Disken låses upp automatiskt vid start, så du behöver inte längre skriva en lösenfras först.
+
+settings-encryption-add-pin-description = Du skriver PIN-koden varje gång datorn startar. Utan den förblir disken låst, även om någon tar hela datorn.
+
+settings-passwords-pin-locked = Lås upp dina lösenord och nycklar för att ändra detta
+
+settings-passwords-apps-locked = Lås upp dina lösenord och nycklar för att se dem

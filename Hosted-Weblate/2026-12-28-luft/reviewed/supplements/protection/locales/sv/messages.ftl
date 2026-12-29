@@ -320,16 +320,16 @@ settings-encryption-stop-chip = Sluta låsa upp
 settings-encryption-remove-pin-title = Vill du ta bort PIN-koden?
 settings-encryption-remove-pin-description = Disken låses automatiskt upp igen när datorn startar.
 settings-encryption-remove-pin = Ta bort PIN-kod
-settings-encryption-unlock-disk-title = Lås upp disken
+settings-encryption-unlock-disk-title = Lås upp din disk
 settings-encryption-unlock-disk-description = Den här ändringen kräver din återställningsnyckel eller lösenfrasen du skriver när datorn startar.
 settings-encryption-unlock-disk-field = Återställningsnyckel eller lösenfras
 
 ## Device encryption: security chip and PIN
 
 settings-encryption-ask-pin = Fråga också efter en PIN-kod
-settings-encryption-chip-setup-description = Säkerhetschippet i datorn låser upp disken av sig själv vid start, så du behöver inte längre skriva en lösenfras först.
+settings-encryption-chip-setup-description = Disken låses upp automatiskt vid start, så du behöver inte längre skriva en lösenfras först.
 settings-encryption-add-pin-title = Lägg till en PIN-kod
-settings-encryption-add-pin-description = Du skriver den varje gång datorn startar. Utan den förblir disken låst, även om någon tar hela datorn.
+settings-encryption-add-pin-description = Du skriver PIN-koden varje gång datorn startar. Utan den förblir disken låst, även om någon tar hela datorn.
 settings-encryption-change-pin-title = Ändra PIN-kod
 settings-encryption-change-pin-description = Du skriver den nya PIN-koden varje gång datorn startar.
 settings-encryption-change-pin = Ändra PIN-kod
@@ -392,11 +392,11 @@ settings-passwords-fingerprint-on-description = När du loggar in med det låses
 settings-passwords-fingerprint = Lås upp med fingeravtryck
 settings-passwords-fingerprint-description = Lägg först till ett fingeravtryck i Användare
 settings-passwords-pin = Fråga efter en PIN-kod efter fingeravtrycket
-settings-passwords-pin-locked = Lås upp nyckelringen för att ändra det här
+settings-passwords-pin-locked = Lås upp dina lösenord och nycklar för att ändra detta
 settings-passwords-pin-description = Så att ett fingeravtryck inte ensamt kan låsa upp dem
 settings-passwords-lock-with-screen = Lås tillsammans med skärmen
 settings-passwords-apps = Inloggningar och aktivitet i appar
-settings-passwords-apps-locked = Lås upp nyckelringen för att se dem
+settings-passwords-apps-locked = Lås upp dina lösenord och nycklar för att se dem
 settings-passwords-apps-description = Vad appar sparar här och när de använde det
 settings-passwords-apps-allowed = Vilka appar som får använda dina lösenord
 settings-passwords-apps-allowed-hint = Ställs in i Appar
@@ -554,7 +554,7 @@ settings-security-secure-boot-off-description = Din disk är krypterad men Secur
 
 ## Unlocking by itself while Secure Boot is off
 
-settings-encryption-chip-needs-secure-boot = Aktivera Secure Boot i datorns inställningar för fast programvara så att datorn kan låsa upp sig själv
+settings-encryption-chip-needs-secure-boot = Aktivera Secure Boot i datorns inställningar för fast programvara så att disken kan låsas upp automatiskt
 
 ## Privacy and security page
 
