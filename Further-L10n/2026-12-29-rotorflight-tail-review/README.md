@@ -1,3 +1,3 @@
 # Rotorflight – stjärtutgångar
 
-14 granskade arbetsförslag. Weblate är oförändrat.
+16 granskade arbetsförslag. Weblate är oförändrat.
