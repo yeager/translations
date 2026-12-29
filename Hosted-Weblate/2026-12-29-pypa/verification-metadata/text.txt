@@ -1,0 +1,35 @@
+Varje matris med attesteringsobjekt är en övermängd av matrisen ``attestations`` som uppladdaren angav via fältet ``attestations`` vid uppladdningen, enligt :ref:`upload-endpoint` och :ref:`changes-to-provenance-objects`.
+Ändringar av proveniensobjekt
+Proveniensobjekt är *inte* oföränderliga och kan ändras med tiden. Skäl till ändringar omfattar bland annat följande:
+Tillägg av nya attesteringar för en befintlig signeringsidentitet: indexservern FÅR tillåta ytterligare attesteringar från befintliga signeringsidentiteter, till exempel nyare attesteringsversioner för redan uppladdade filer.
+Tillägg av nya signeringsidentiteter och tillhörande attesteringar: indexservern FÅR stödja attesteringar från andra källor än den som laddade upp filen, till exempel externa granskare eller indexservern själv. Dessa attesteringar kan utföras asynkront, vilket kräver att indexservern infogar dem i proveniensobjektet *i efterhand*.
+Verifiering av attesteringar
+För att verifiera ett attesteringsobjekt mot en distributionsfil måste följande kontrolleras:
+``version`` är ``1``. Verifieraren MÅSTE avvisa alla andra versioner.
+``verification_material.certificate`` är ett giltigt signeringscertifikat utfärdat av en *på förhand* betrodd utfärdare, till exempel en betrodd rot som redan finns i den verifierande klienten.
+``verification_material.certificate`` identifierar en lämplig signerande part, till exempel maskinidentiteten för den betrodda publicerare som publicerade paketet.
+``envelope.statement`` är ett giltigt in-toto v1 Statement med ett subjekt och ett hashvärde som MÅSTE motsvara distributionens filnamn och innehåll. Filnamnet MÅSTE matchas genom att tolka det enligt rätt filnamnsformat för en källkodsdistribution eller wheel-fil, eftersom påståendets subjekt kan vara likvärdigt men normaliserat.
+``envelope.signature`` är en giltig signatur för ``envelope.statement`` som motsvarar ``verification_material.certificate``, rekonstruerad enligt `DSSE-signaturprotokollet i version 1 <https://github.com/secure-systems-lab/dsse/blob/v1.0.0/protocol.md>`__.
+Utöver de obligatoriska stegen ovan FÅR en verifierare också verifiera ``verification_material.transparency_entries`` enligt en policy, till exempel genom att kräva minst en post från transparensloggen eller ett visst minimiantal poster. Vid verifiering av transparensposter MÅSTE verifieraren bekräfta att tidpunkten då varje post inkluderades ligger inom signeringscertifikatets giltighetstid.
+Bilaga: Datamodeller för transparensloggposter
+Den här bilagan innehåller datamodeller i pseudokod för transparensloggposter i attesteringsobjekt. Varje transparensloggpost är en källa till en signerad inkluderingstidpunkt och kan verifieras både online och offline.
+Metadata i skript
+Den här specifikationen definierar ett metadataformat som kan bäddas in i Python-skript med en enda fil för att hjälpa startprogram, utvecklingsmiljöer och andra externa verktyg som kan behöva samverka med sådana skript.
+Specifikationen definierar ett format för kommentarsblock med metadata, löst inspirerat av `reStructuredText Directives`__.
+Alla Python-skript får ha kommentarsblock på översta nivån som MÅSTE börja med raden ``# /// TYPE``, där ``TYPE`` avgör hur innehållet behandlas. Raden består av följande: ett enda ``#`` följt av ett blanksteg, tre snedstreck, ett blanksteg och metadatatypen. Blocket MÅSTE sluta med raden ``# ///``, alltså ett enda ``#`` följt av ett blanksteg och tre snedstreck. ``TYPE`` FÅR ENDAST bestå av ASCII-bokstäver, siffror och bindestreck.
+Varje rad mellan dessa två rader (``# /// TYPE`` och ``# ///``) MÅSTE vara en kommentar som börjar med ``#``. Om det finns tecken efter ``#`` MÅSTE det första vara ett blanksteg. Det inbäddade innehållet bildas genom att de två första tecknen på varje rad tas bort om det andra är ett blanksteg. Annars tas bara det första tecknet bort, vilket innebär att raden enbart består av ``#``.
+En avslutningsrad ``# ///`` ges företräde när nästa rad inte är en giltig rad med inbäddat innehåll enligt beskrivningen ovan. Följande är till exempel ett enda fullständigt giltigt block:
+En startrad FÅR INTE placeras mellan en annan startrad och dess avslutningsrad. I sådana fall FÅR verktyg rapportera ett fel. Oavslutade block MÅSTE ignoreras.
+När flera kommentarsblock av samma ``TYPE`` definieras MÅSTE verktyg rapportera ett fel.
+Verktyg som läser inbäddade metadata FÅR följa Pythons vanliga kodningsdeklaration. Om de väljer att inte göra det MÅSTE de behandla filen som UTF-8.
+Det här är det kanoniska reguljära uttrycket som FÅR användas för att tolka metadata:
+Om textspecifikationen och det reguljära uttrycket skiljer sig åt har textspecifikationen företräde.
+Verktyg FÅR INTE läsa metadata från block med typer som inte standardiserats av den här specifikationen.
+Observera att specifikationen bara kräver att kommentarsblock på *översta nivån* känns igen som metadata. Det är dock komplicerat att tolka Python-kod, och därför gäller följande:
+Verktyg FÅR välja att göra en enkel textgenomsökning utan att tolka hela Python-koden.
+Till följd av föregående punkt beror beteendet hos skript som innehåller data som liknar metadata inuti en annan Python-konstruktion, till exempel en flerradig sträng, på verktyget. Man bör därför inte förlita sig på det.
+Det kanoniska reguljära uttrycket ovan är ett exempel på en implementation som gör en enkel textgenomsökning.
+Skripttyp
+Den första typen av metadatablock heter ``script`` och innehåller skriptmetadata, alltså beroendedata och verktygskonfiguration.
+Dokumentet FÅR innehålla fälten ``dependencies`` och ``requires-python`` på översta nivån och FÅR även innehålla en ``[tool]``-tabell.
+Tabellen ``[tool]`` FÅR användas av alla verktyg, inklusive skriptkörare, för att konfigurera beteendet. Den har samma innebörd som :ref:`[tool]-tabellen i pyproject.toml <pyproject-tool-table>`.
