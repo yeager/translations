@@ -2,68 +2,67 @@ sv:
   admin:
     settings:
       show:
-        title: Instance Inställningar
-        intro: Inställningar för alla användare. Låsta fält är inställda på servern.
+        title: Instansinställningar
+        intro: Inställningar för alla användare. Låsta fält anges på servern.
         save: Spara inställningar
         saving: Sparar…
-        automatic_provider: Automatisk (%{provider}) )
-        inherited_from: Använda inställningar från %{section}
-        secret_set: Ett värde lagras
-        pinned_hint: Pinned by %{variable}
-        clear_secret: Rensa det lagrade värdet
-        unreadable_secret: Ett lagrat värde kan inte dekrypteras med detta instans nycklar. Ange det igen.
-        sections_nav: Instance inställningar sektioner
+        automatic_provider: Automatiskt (%{provider})
+        inherited_from: Använder inställningar från %{section}
+        secret_set: Ett värde är sparat
+        pinned_hint: Låst av %{variable}
+        clear_secret: Rensa det sparade värdet
+        unreadable_secret: Ett sparat värde kan inte dekrypteras med den här instansens nycklar. Ange det igen.
+        sections_nav: Avsnitt i instansinställningarna
         maps: Kartor
-        nav_pinned: Ställ in av en miljövariabel
-        nav_attention: Behöver uppmärksamhet
+        nav_pinned: Anges av en miljövariabel
+        nav_attention: Behöver åtgärdas
         geocoding:
-          title: Geocoding
-          description: Lägger till platsnamn till dina poäng och låter dig söka efter platser.
+          title: Geokodning
+          description: Lägger till platsnamn till dina punkter och låter dig söka efter platser.
           in_use: Används
           'off': Av
           none: Välj en tjänst nedan för att lägga till platsnamn.
-          stored: Sparad på denna sida
-          chain_hint: Använder den första konfigurerade tjänsten. Server-inställningarna prioriteras.
-          test: Testanslutning
+          stored: Sparat på den här sidan
+          chain_hint: Använder den första konfigurerade tjänsten. Serverinställningarna har företräde.
+          test: Testa anslutning
           testing: Testar…
-          test_hint: En uppslag med de sparade inställningarna
-          rate_limit: Hastighetsbegränsning
+          test_hint: En sökning med de sparade inställningarna
+          rate_limit: Hastighetsgräns
           chibigeo_message: ChibiGeo är en geokodningstjänst med fast pris och fokus på integritet, utvecklad av
             Dawarich-teamet. Den fungerar direkt med Dawarich. En API-nyckel krävs.
-          chibigeo_key_link: Få din gratis API-nyckel
-          komoot_warning: photon.komoot.io är en delad offentlig instans med strikta räntebegränsningar. Förfrågningar
-            stryks till en per sekund, och bulk geocoding kommer att vara långsam. Vänligen överväga värd din egen
-            Photon instans.
-          https_locked: HTTPS är alltid på för denna värd.
-          legacy_user_settings: Vissa användare satte upp sin egen geocoding innan den flyttade hit. Deras inställningar
-            överfördes inte eftersom inte varje användare hade en, eller de skilde sig. Ställ in en leverantör nedan
-            för att vända geocoding tillbaka för alla.
-          paused: Uppslag är pausade för %{minutes} Min för att leverantören vägrade dem som över gränsen.
+          chibigeo_key_link: Hämta din kostnadsfria API-nyckel
+          komoot_warning: photon.komoot.io är en delad offentlig instans med strikta gränser. Högst en begäran per
+            sekund tillåts, så geokodning i stora mängder går långsamt. Överväg att drifta en egen Photon-instans.
+          https_locked: HTTPS är alltid aktiverat för den här värden.
+          legacy_user_settings: Vissa användare hade egen geokodning innan den flyttades hit. Deras inställningar
+            flyttades inte med eftersom inte alla hade sådana eller för att de skilde sig åt. Konfigurera en leverantör
+            nedan för att återaktivera geokodning för alla.
+          paused: Sökningarna är pausade i %{minutes} minuter eftersom leverantören avvisade dem när gränsen överskreds.
         providers:
-          photon: Open-source geocoder. Använd en värd server eller kör din egen.
-          geoapify: Hosted service. Behöver en API-nyckel.
-          nominatim: OpenStreetMaps geokoder, vanligtvis på din egen server.
-          locationiq: Hosted service. Behöver en API-nyckel.
+          photon: Geokodare med öppen källkod. Använd en driftad server eller kör en egen.
+          geoapify: Driftad tjänst. Kräver API-nyckel.
+          nominatim: OpenStreetMaps geokodare, vanligen på en egen server.
+          locationiq: Driftad tjänst. Kräver API-nyckel.
         points:
           title: Punkter
         map_matching:
-          title: Karta matchning
-          description: Visa spår längs vägar. Original GPS-data förblir oförändrade.
-          example_alt: En inspelad väg och samma väg efter vägar
-          original_label: Originalbana
-          matched_label: Matchad väg
-          example_caption: Växla mellan den inspelade vägen och vägen längs vägarna.
+          title: Kartmatchning
+          description: Visa spår längs vägar. Ursprungliga GPS-data ändras inte.
+          example_alt: En registrerad väg och samma väg anpassad till vägnätet
+          original_label: Ursprunglig väg
+          matched_label: Vägmatchad väg
+          example_caption: Växla mellan den registrerade vägen och vägen längs vägnätet.
           provider_privacy: Den valda tjänsten får GPS-koordinater, tidsstämplar, noggrannhet och färdsätt, även
             för punkter inom integritetszoner.
-          test: Testanslutning
+          test: Testa anslutning
           testing: Testar…
-          test_hint: 'ChibiGeo: ett framgångsrikt test använder en förfrågan.'
+          test_hint: 'ChibiGeo: ett lyckat test använder en begäran.'
         imports:
           title: Importer
         fields:
-          geocoding_use_map_matching: Använd kartmatchningsinställningar när ingen geokodare är konfigurerad
-          geocoding_use_map_matching_hint: Använder Atlas eller ChibiGeo för adressuppslag och placera sökningar.
-            Ställ in en Photon-värd eller en annan geokodare för att åsidosätta den.
+          geocoding_use_map_matching: Använd kartmatchningsinställningarna när ingen geokodare har konfigurerats
+          geocoding_use_map_matching_hint: Använder Atlas eller ChibiGeo för adressuppslag och platssökning. Ange
+            en Photon-värd eller en annan geokodare för att åsidosätta detta.
           photon_api_host: Värd
           photon_api_key: API-nyckel
           photon_api_use_https: Använd HTTPS
@@ -73,72 +72,73 @@ sv:
           nominatim_api_use_https: Använd HTTPS
           geoapify_api_key: API-nyckel
           locationiq_api_key: API-nyckel
-          reverse_geocoding_rps: Begär per sekund
-          store_geodata: Geokoda nya poäng omedelbart
-          map_matching_provider: Karta matchande leverantör
-          map_matching_api_key: ChibiGeo API nyckel
-          atlas_url: Atlas URL
-          valhalla_url: Valhalla URL
-          map_matching_enabled: Möjlig kartmatchning
-          host_hint: Bare värdnamn med valfri port, t.ex. photon.example.com:2322
-          rps_hint: Lämna tom för ingen gräns. Ställ in detta till vad din server eller plan tillåter.
-          photon_api_language_hint: Två bokstäver språkkod för platsnamn eller standard för namn på det lokala språket.
-            Ditt fotonindex måste innehålla detta språk. En förändring gäller endast för nya uppslag, och en stad
-            kan sedan visas två gånger i statistiken.
-          api_key_keep_hint: Lämna tomt för att hålla den sparade nyckeln.
-          store_geodata_hint: Letar upp stads- och landsnamn när nya punkter läggs till. Nattliga uppslag körs fortfarande
-            när en leverantör är konfigurerad, även med det här alternativet.
-          map_matching_provider_hint: Automatiska återanvänder Atlas eller ChibiGeo från Photon. Välj en leverantör
-            för att åsidosätta det. Matchning av referenser kan också geocoding om du inte stänger av detta under
-            Photon.
-          map_matching_api_key_hint: Lämna tomt för att hålla den sparade nyckeln.
+          reverse_geocoding_rps: Begäranden per sekund
+          store_geodata: Geokoda nya punkter omedelbart
+          map_matching_provider: Leverantör för kartmatchning
+          map_matching_api_key: ChibiGeo API-nyckel
+          atlas_url: Atlas-URL
+          valhalla_url: Valhalla-URL
+          map_matching_enabled: Aktivera kartmatchning
+          host_hint: Enbart värdnamn med valfri port, till exempel photon.example.com:2322
+          rps_hint: Lämna tomt för ingen gräns. Ange vad din server eller plan tillåter.
+          photon_api_language_hint: Tvåställig språkkod för platsnamn, eller default för namn på det lokala språket.
+            Ditt Photon-index måste innehålla språket. En ändring gäller bara nya sökningar och en stad kan då visas
+            två gånger i statistiken.
+          api_key_keep_hint: Lämna tomt för att behålla den sparade nyckeln.
+          store_geodata_hint: Söker efter stads- och landsnamn när nya punkter läggs till. Nattsökningarna körs
+            fortfarande om en leverantör är konfigurerad, även när alternativet är avstängt.
+          map_matching_provider_hint: Automatiskt återanvänder Atlas eller ChibiGeo från Photon. Välj en leverantör
+            för att åsidosätta det. Matchningsuppgifterna kan också användas för geokodning om du inte stänger av
+            det under Photon.
+          map_matching_api_key_hint: Lämna tomt för att behålla den sparade nyckeln.
           atlas_url_hint: Endast för Atlas. Ange hela HTTP- eller HTTPS-adressen.
           valhalla_url_hint: Endast för Valhalla. Ange hela HTTP- eller HTTPS-adressen.
-          map_matching_enabled_hint: För alla användare. Befintliga spår är oförändrade.
-          import_max_file_size_mb: Största filen läses i en bit (MB)
+          map_matching_enabled_hint: För alla användare. Befintliga spår förblir oförändrade.
+          import_max_file_size_mb: Största fil som läses in i ett stycke (MB)
           kml_max_file_size_mb: Största KML-fil (MB)
-          import_max_file_size_mb_hint: 'JSON, GeoJSON, TCX och liknande filer läses in i minnet hela och tar ungefär
-            tre gånger sin storlek där. Höj detta bara om importarbetaren har minnet för det. Standard: 512.'
-          kml_max_file_size_mb_hint: 'En KML-fil tar mycket mer minne än dess storlek medan den läses. Standard:
-            64.'
+          import_max_file_size_mb_hint: 'JSON-, GeoJSON-, TCX- och liknande filer läses in i sin helhet och tar
+            ungefär tre gånger så mycket plats i minnet. Höj bara värdet om importprocessen har tillräckligt med
+            minne. Standardvärde: 512.'
+          kml_max_file_size_mb_hint: 'En KML-fil kräver betydligt mer minne än filens storlek när den läses in.
+            Standardvärde: 64.'
       update:
-        saved: Inställningar sparade.
-        pinned: 'Refused: pinned by %{variables}.'
-        host_invalid: Värden måste vara en bar värdnamn med en valfri port eller väg, utan utrymmen.
-        language_invalid: Språket måste vara en tvåbrevskod som en eller nl eller standard.
+        saved: Inställningarna har sparats.
+        pinned: 'Nekad: låst av %{variables}.'
+        host_invalid: Värden måste anges som enbart värdnamn med valfri port eller sökväg, utan blanksteg.
+        language_invalid: Språket måste vara en tvåställig kod, till exempel en eller nl, eller default.
         photon_key_needs_host: Ange Photon-värden innan du sparar en separat API-nyckel.
         chibigeo_key_required: ChibiGeo behöver en API-nyckel. Den kostnadsfria Hobby-planen omfattar 2 500 sökningar
           per dag. Hämta din nyckel på chibigeo.com.
-        atlas_url_invalid: Atlas URL måste vara en full HTTP eller HTTPS URL utan referenser, en fråga eller ett
-          fragment.
-        valhalla_url_invalid: Valhalla URL måste vara en full HTTP eller HTTPS URL utan referenser, en fråga eller
-          ett fragment.
+        atlas_url_invalid: Atlas-URL:en måste vara en fullständig HTTP- eller HTTPS-URL utan inloggningsuppgifter,
+          frågesträng eller fragment.
+        valhalla_url_invalid: Valhalla-URL:en måste vara en fullständig HTTP- eller HTTPS-URL utan inloggningsuppgifter,
+          frågesträng eller fragment.
         map_matching_provider_invalid: Välj Atlas, ChibiGeo eller Valhalla.
-        map_matching_api_key_required: Ställ in en ChibiGeo API-nyckel innan du aktiverar kartmatchning.
+        map_matching_api_key_required: Ange en ChibiGeo API-nyckel innan du aktiverar kartmatchning.
         atlas_url_required: Ange en Atlas-URL innan du aktiverar kartmatchning.
         valhalla_url_required: Ange en Valhalla-URL innan du aktiverar kartmatchning.
       test_geocoding:
-        not_configured: Ingen geocoding-leverantör är konfigurerad. Spara en leverantör först.
-        success: Din leverantör löste testkoordinaterna till %{place}.
-        empty: Leverantören svarade men returnerade inga resultat för testkoordinaterna.
-        failure: 'Test misslyckades: %{error}'
-        rate_limited: Leverantörens räntebegränsning är upptagen just nu - försök igen på ett ögonblick.
-        paused: Leverantören vägrade uppslag som över sin gräns. De stannar pausade för %{seconds} mer, så inget
-          test skickades.
+        not_configured: Ingen geokodare är konfigurerad. Spara först en leverantör.
+        success: Leverantören hittade platsen %{place} för testkoordinaterna.
+        empty: Leverantören svarade men hittade inga resultat för testkoordinaterna.
+        failure: 'Testet misslyckades: %{error}'
+        rate_limited: Leverantörens kapacitet är upptagen just nu. Försök igen om en stund.
+        paused: Leverantören avvisade sökningarna eftersom gränsen överskridits. De är pausade i ytterligare %{seconds}
+          s, så inget test skickades.
       backfill_map_matching:
-        title: Match förbi spår
-        hint: Skicka obearbetade spår för en användare att %{provider}Varje berättigad sektion använder en förfrågan
-          och kan räkna mot din kvot. Spår över den återstående gränsen är hoppade.
+        title: Matcha tidigare spår
+        hint: Skickar omatchade spår för en användare till %{provider}. Varje lämpligt avsnitt kräver en begäran
+          och kan räknas mot din kvot. Spår över den återstående gränsen hoppas över.
         user: Användar-ID
         limit: Gräns för begäran (1–1 000)
-        start: Börja matcha
-        queued: Queued en skanning för upp till %{limit} matchande förfrågningar.
-        invalid: Kontrollera användaren, begära gräns och sparade leverantörsinställningar.
+        start: Starta matchning
+        queued: En genomsökning för högst %{limit} matchningsbegäranden har lagts i kön.
+        invalid: Kontrollera användaren, begärandegränsen och de sparade leverantörsinställningarna.
       test_map_matching:
-        not_configured: Spara Atlas eller Valhalla URL, eller en ChibiGeo API-nyckel först.
-        success: Karta som matchar service %{version} är klar.
-        routing_unavailable: Karta matchning service %{version} svarade, men dess routing kapacitet är inte klar.
-        failure: Karta matchande anslutning misslyckades (%{error}).
+        not_configured: Spara först Atlas- eller Valhalla-URL:en eller en ChibiGeo API-nyckel.
+        success: Kartmatchningstjänsten %{version} är redo.
+        routing_unavailable: Kartmatchningstjänsten %{version} svarade, men routningsfunktionen är inte redo.
+        failure: Anslutningen till kartmatchningstjänsten misslyckades (%{error}).
   activerecord:
     errors:
       models:
