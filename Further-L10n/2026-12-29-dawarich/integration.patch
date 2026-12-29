@@ -14,13 +14,13 @@ diff --git a/config/locales/achievement_collections.sv.yml b/config/locales/achi
 new file mode 100644
 --- /dev/null
 +++ b/config/locales/achievement_collections.sv.yml
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,126 @@
 +sv:
 +  achievements:
 +    collections:
 +      title: Personliga samlingar
-+      intro: Utforska städer, återbesök favoritplatser och samla årstider, nationalparker och geografiska
-+        milstolpar utifrån din registrerade historik.
++      intro: Utforska städer, återbesök favoritplatser och samla årstider, nationalparker och geografiska milstolpar
++        utifrån din registrerade historik.
 +      places: Platser för din samling
 +      search_places: Sök bland dina platser
 +      add: Lägg till i samlingen
@@ -29,29 +29,27 @@ new file mode 100644
 +      filter_series: Filtrera samlingar
 +      all_series: Alla samlingar
 +      open_map: Öppna utforskningskartan
-+      fog_rules: All registrerad historik öppnar fasta H3-celler som delas med stadskorten. En giltig
-+        observation på marken öppnar en cell. Flygningar räknas inte. När du ändrar datumintervallet markeras
-+        de första upptäckterna och äldre celler förblir öppna.
++      fog_rules: All registrerad historik öppnar fasta H3-celler som delas med stadskorten. En giltig observation
++        på marken öppnar en cell. Flygningar räknas inte. När du ändrar datumintervallet markeras de första upptäckterna
++        och äldre celler förblir öppna.
 +      cities: Utforskning av städer
-+      city_catalog_note: Gränskatalogen omfattar Berlin, Hamburg, Dresden och 27 städer i Bulgarien. För
-+        städer används de administrativa landgränserna, inklusive skogar och ytterområden. Fler städer
-+        kan läggas till genom en versionshanterad kataloguppdatering. Städer som saknas ersätts aldrig
-+        med en cirkel.
++      city_catalog_note: Gränskatalogen omfattar Berlin, Hamburg, Dresden och 27 städer i Bulgarien. För städer
++        används de administrativa landgränserna, inklusive skogar och ytterområden. Fler städer kan läggas till
++        genom en versionshanterad kataloguppdatering. Städer som saknas ersätts aldrig med en cirkel.
 +      catalog_preparing: Katalogen över stads- och parkgränser förbereds i bakgrunden.
 +      city_progress: '%{percent}% · %{area} km² öppnade'
 +      city_public_level: Stadsutforskning · nivån %{percent}%
 +      city_next: 'Nästa nivå: %{target}% · %{remaining} procentpoäng kvar.'
 +      source_boundary: Visa den ursprungliga gränsen
 +      share_mosaic: Ta med min utforskningsmosaik på det offentliga kortet
-+      mosaic_privacy_note: Offentliga kort visar normalt en generell stadssiluett och uppnådd nivå. En
-+        delad mosaik döljer alla celler som berör en integritetszon och räknar om de offentliga framstegen,
-+        som kan vara mindre än dina privata.
++      mosaic_privacy_note: Offentliga kort visar normalt en generell stadssiluett och uppnådd nivå. En delad mosaik
++        döljer alla celler som berör en integritetszon och räknar om de offentliga framstegen, som kan vara mindre
++        än dina privata.
 +      calculating: Beräknar din registrerade historik. Korten visas när bakgrundsberäkningen är klar.
-+      updating: Uppdaterar din samling. Det senast konsekventa resultatet visas tills beräkningen är klar.
-+      calculation_failed: Beräkningen kunde inte slutföras. Din tidigare samling behålls och beräkningen
-+        görs om.
-+      timezone_required: Det gick inte att fastställa en enda tidszon för den här platsen. Välj dess lokala
-+        IANA-tidszon nedan.
++      updating: Uppdaterar din samling. Det senaste fullständiga resultatet visas tills beräkningen är klar.
++      calculation_failed: Beräkningen kunde inte slutföras. Din tidigare samling behålls och beräkningen görs om.
++      timezone_required: Det gick inte att fastställa en enda tidszon för den här platsen. Välj dess lokala IANA-tidszon
++        nedan.
 +      timezone: 'Platsens tidszon: %{zone}'
 +      choose_timezone: Välj platsens tidszon
 +      private_place: Den här platsen täcks av en integritetszon. Dess personliga kort kan inte publiceras.
@@ -62,12 +60,12 @@ new file mode 100644
 +      parks_progress: 'Nationalparker: %{count} · nästa nivå %{target}'
 +      regions_progress: '%{count}/%{target} regioner'
 +      observed_time: '%{minutes} observerade minuter'
-+      nature_catalog_note: Den här pilotkatalogen omfattar nationalparkerna Harz, Sachsiska Schweiz och
-+        Eifel i Tyskland samt Rila, Pirin och Centrala Balkan i Bulgarien. Det är ett utvalt regionalt
-+        urval, inte en fullständig lista. Ytterligare parker kräver en versionshanterad kataloguppdatering.
-+      public_privacy_note: Offentliga framsteg utesluter observationer inom integritetszoner och kan vara
-+        mindre än dina privata framsteg. Offentliga sidor och bilder pausas medan ändringar av gränser,
-+        tidszoner eller integritetszoner tillämpas.
++      nature_catalog_note: Den här pilotkatalogen omfattar nationalparkerna Harz, Sachsiska Schweiz och Eifel i
++        Tyskland samt Rila, Pirin och Centrala Balkan i Bulgarien. Det är ett utvalt regionalt urval, inte en fullständig
++        lista. Ytterligare parker kräver en versionshanterad kataloguppdatering.
++      public_privacy_note: Offentliga framsteg utesluter observationer inom integritetszoner och kan vara mindre
++        än dina privata framsteg. Offentliga sidor och bilder pausas medan ändringar av gränser, tidszoner eller
++        integritetszoner tillämpas.
 +      milestones:
 +        north_south: Båda sidorna av ekvatorn
 +        east_west: Öst och väst
@@ -108,27 +106,27 @@ new file mode 100644
 +        parks: Samla besök i olika nationalparker.
 +        milestone: Registrera tid i olika delar av världen.
 +      rules:
-+        return: Ett besök på minst 20 minuter efter ett uppehåll på 1, 3 eller 5 kalenderår sedan det
-+          förra kvalificerande besöket låser upp en nivå. Uppehållen avser din sparade historik. Saknade
-+          registreringar kan inte bevisa att du var borta.
-+        seasons: Samla fyra separata besök på minst 20 minuter, ett per kalenderårstid. Besöken kan vara
-+          från olika år och måste börja med minst sju dagars mellanrum. I tropikerna betecknas de fyra
-+          delarna med månader. Årstiderna följer platsens tidszon.
-+        city: Nivåer låses upp vid 1 %, 5 %, 10 % och 25 % av stadens administrativa landyta. En registrerad
-+          punkt som inte är en avvikelse öppnar en H3-cell med upplösning 9, utom under en identifierad
-+          flygning. Vatten räknas inte. Procentandelen mäter öppnad cellyta, inte promenerade gator. Inget
-+          mål på 100 % krävs. Kartan och kortet använder samma publicerade ögonblicksbild av utforskningen.
-+        park: Registrera 30 observerade minuter inom parkens gräns under en lokal dag. Det får vara högst
-+          10 minuter mellan på varandra följande punkter och tiden däremellan räknas. Överlappande enheter
-+          räknas en gång. Förflyttning är tillåten, men flygningar och avvikelser räknas inte.
-+        parks: Nivåer låses upp efter 1, 5 och 15 olika kvalificerande nationalparker i katalogen. Varje
-+          park kräver 30 observerade minuter under en lokal dag. Den regionala katalogen är ofullständig
-+          och versionshanterad. Varje park har en beständig identitet.
-+        milestone: Registrera minst 10 observerade minuter per region som krävs under en lokal dag. Det
-+          får vara högst 10 minuter mellan punkterna i ett par och tiden däremellan räknas. Överlappande
-+          enheter räknas en gång. Flygningar och avvikelser räknas inte. En marginal på 10 km utesluter
-+          ekvatorn, meridianerna 0° och 180° samt polparallellen vid spelets fasta latitud 66,56°. Detta
-+          registrerar närvaro på vardera sidan, inte en bevisad övergång.
++        return: Ett besök på minst 20 minuter efter ett uppehåll på 1, 3 eller 5 kalenderår sedan det förra kvalificerande
++          besöket låser upp en nivå. Uppehållen avser din sparade historik. Saknade registreringar kan inte bevisa
++          att du var borta.
++        seasons: Samla fyra separata besök på minst 20 minuter, ett per kalenderårstid. Besöken kan vara från olika
++          år och måste börja med minst sju dagars mellanrum. I tropikerna betecknas de fyra delarna med månader.
++          Årstiderna följer platsens tidszon.
++        city: Nivåer låses upp vid 1 %, 5 %, 10 % och 25 % av stadens administrativa landyta. En registrerad punkt
++          som inte är en avvikelse öppnar en H3-cell med upplösning 9, utom under en identifierad flygning. Vatten
++          räknas inte. Procentandelen mäter öppnad cellyta, inte promenerade gator. Inget mål på 100 % krävs. Kartan
++          och kortet använder samma publicerade ögonblicksbild av utforskningen.
++        park: Registrera 30 observerade minuter inom parkens gräns under en lokal dag. Det får vara högst 10 minuter
++          mellan på varandra följande punkter och tiden däremellan räknas. Överlappande enheter räknas en gång.
++          Förflyttning är tillåten, men flygningar och avvikelser räknas inte.
++        parks: Nivåer låses upp efter 1, 5 och 15 olika kvalificerande nationalparker i katalogen. Varje park kräver
++          30 observerade minuter under en lokal dag. Den regionala katalogen är ofullständig och versionshanterad.
++          Varje park har en beständig identitet.
++        milestone: Registrera minst 10 observerade minuter per region som krävs under en lokal dag. Det får vara
++          högst 10 minuter mellan punkterna i ett par och tiden däremellan räknas. Överlappande enheter räknas en
++          gång. Flygningar och avvikelser räknas inte. En marginal på 10 km utesluter ekvatorn, meridianerna 0°
++          och 180° samt polparallellen vid spelets fasta latitud 66,56°. Detta registrerar närvaro på vardera sidan,
++          inte en bevisad övergång.
 +      seasons:
 +        winter: Vinter
 +        spring: Våren
@@ -265,7 +263,7 @@ new file mode 100644
 +      levels: Nivåer
 +      next_level: Nästa nivå på %{percent}%
 +      cta_title: Din historia kan ha förtjänat det redan.
-+      cta_body: Importera din platshistorik och se vilka kort som låses upp, utan att checka in någonstans.
++      cta_body: Importera din platshistorik och se vilka kort som låses upp utan att checka in på någon plats.
 +      cta_button: Se mina kort.
 +      copy_link: Kopiera länken
 +      download_share_image: Ladda ned delningsbild
@@ -290,15 +288,15 @@ diff --git a/config/locales/devise.sv.yml b/config/locales/devise.sv.yml
 new file mode 100644
 --- /dev/null
 +++ b/config/locales/devise.sv.yml
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,78 @@
 +sv:
 +  devise:
-+    email_not_configured: E-post är inte konfigurerad på den här servern, så meddelandet kan inte skickas.
-+      Kontakta serveradministratören för hjälp.
++    email_not_configured: E-post är inte konfigurerad på den här servern, så meddelandet kan inte skickas. Kontakta
++      serveradministratören för hjälp.
 +    confirmations:
 +      confirmed: Din e-postadress har bekräftats.
-+      send_instructions: Du får ett e-postmeddelande med instruktioner för att bekräfta din e-postadress
-+        om några minuter.
++      send_instructions: Du får ett e-postmeddelande med instruktioner för att bekräfta din e-postadress om några
++        minuter.
 +      send_paranoid_instructions: Om din e-postadress finns i vår databas får du ett meddelande med instruktioner
 +        för att bekräfta den om några minuter.
 +    failure:
@@ -308,7 +306,7 @@ new file mode 100644
 +      locked: Ditt konto är låst.
 +      last_attempt: Du har ett försök till innan ditt konto är låst.
 +      not_found_in_database: Ogiltigt %{authentication_keys} eller lösenord.
-+      timeout: Din session har löpt ut.
++      timeout: Din session har löpt ut. Logga in igen för att fortsätta.
 +      unauthenticated: Du måste logga in eller registrera dig innan du fortsätter.
 +      unconfirmed: Du måste bekräfta din e-postadress innan du fortsätter.
 +      deleted: Ditt konto har raderats.
@@ -327,38 +325,37 @@ new file mode 100644
 +      failure: Det gick inte att autentisera dig via %{kind} eftersom ”%{reason}”.
 +      success: Du har autentiserats via ditt %{kind}-konto.
 +    passwords:
-+      no_token: Du kan bara öppna den här sidan via ett e-postmeddelande för lösenordsåterställning. Om
-+        du följde en sådan länk, kontrollera att du använde hela URL:en.
-+      send_instructions: Du kommer att få ett e-postmeddelande med instruktioner om hur du återställer
-+        ditt lösenord om några minuter.
++      no_token: Du kan bara öppna den här sidan via ett e-postmeddelande för lösenordsåterställning. Om du följde
++        en sådan länk, kontrollera att du använde hela URL:en.
++      send_instructions: Du kommer att få ett e-postmeddelande med instruktioner om hur du återställer ditt lösenord
++        om några minuter.
 +      send_paranoid_instructions: Om din e-postadress finns i vår databas får du en länk för lösenordsåterställning
 +        om några minuter.
 +      updated: Ditt lösenord har ändrats. Du är nu inloggad.
 +      updated_not_active: Ditt lösenord har ändrats.
 +    registrations:
-+      destroyed: Ditt konto har schemalagts för borttagning. Hej då!
++      destroyed: Ditt konto har schemalagts för radering. Hej då!
 +      cannot_delete: Du kan inte radera ditt konto medan du äger en familj med andra medlemmar.
 +      signed_up: Välkommen! Du har registrerat dig.
-+      signed_up_but_inactive: Du har registrerat dig. Vi kunde dock inte logga in dig eftersom ditt konto
-+        ännu inte är aktiverat.
-+      signed_up_but_locked: Du har registrerat dig. Vi kunde dock inte logga in dig eftersom ditt konto
-+        är låst.
-+      signed_up_but_unconfirmed: Ett meddelande med en bekräftelselänk har skickats till din e-postadress.
-+        Följ länken för att aktivera ditt konto.
-+      update_needs_confirmation: Ditt konto har uppdaterats, men vi måste verifiera din nya e-postadress.
-+        Kontrollera din e-post och följ bekräftelselänken för att bekräfta den nya adressen.
++      signed_up_but_inactive: Du har registrerat dig. Vi kunde dock inte logga in dig eftersom ditt konto ännu inte
++        är aktiverat.
++      signed_up_but_locked: Du har registrerat dig. Vi kunde dock inte logga in dig eftersom ditt konto är låst.
++      signed_up_but_unconfirmed: Ett meddelande med en bekräftelselänk har skickats till din e-postadress. Följ
++        länken för att aktivera ditt konto.
++      update_needs_confirmation: Ditt konto har uppdaterats, men vi måste verifiera din nya e-postadress. Kontrollera
++        din e-post och följ bekräftelselänken för att bekräfta den nya adressen.
 +      updated: Ditt konto har uppdaterats.
-+      updated_but_not_signed_in: Ditt konto har uppdaterats, men eftersom lösenordet ändrades måste du
-+        logga in igen.
++      updated_but_not_signed_in: Ditt konto har uppdaterats, men eftersom lösenordet ändrades måste du logga in
++        igen.
 +    sessions:
 +      signed_in: Du har loggat in.
 +      signed_out: Du har loggat ut.
 +      already_signed_out: Du har loggat ut.
 +    unlocks:
-+      send_instructions: Du kommer att få ett e-postmeddelande med instruktioner om hur du låser upp ditt
-+        konto om några minuter.
-+      send_paranoid_instructions: Om ditt konto finns, kommer du att få ett e-postmeddelande med instruktioner
-+        om hur du låser upp det på några minuter.
++      send_instructions: Du kommer att få ett e-postmeddelande med instruktioner om hur du låser upp ditt konto
++        om några minuter.
++      send_paranoid_instructions: Om ditt konto finns, kommer du att få ett e-postmeddelande med instruktioner om
++        hur du låser upp det på några minuter.
 +      unlocked: Ditt konto har låsts upp. Logga in för att fortsätta.
 +  errors:
 +    messages:
@@ -416,7 +413,7 @@ diff --git a/config/locales/geofencing.sv.yml b/config/locales/geofencing.sv.yml
 new file mode 100644
 --- /dev/null
 +++ b/config/locales/geofencing.sv.yml
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,132 @@
 +sv:
 +  activerecord:
 +    errors:
@@ -431,31 +428,30 @@ new file mode 100644
 +    notifications:
 +      deactivated:
 +        title: Webhook avstängd
-+        content: Webhooken ”%{name}” misslyckades med fem leveranser i rad och stängdes av. Kontrollera
-+          mottagarens URL och slå sedan på den igen under Inställningar → Geofencing.
++        content: Webhooken ”%{name}” misslyckades med fem leveranser i rad och stängdes av. Kontrollera mottagarens
++          URL och slå sedan på den igen under Inställningar → Geofencing.
 +  settings:
 +    navigation:
 +      geofencing: Geofencing
 +    geofencing:
 +      show:
 +        title: Geofencing
-+        intro: Dawarich registrerar när du går in på eller lämnar en plats där ”Avisera vid ankomst och
-+          avfärd” är aktiverat. Uppgifterna rapporteras av telefonen eller härleds från mottagna positioner.
-+          Varje händelse kan skickas till dina egna tjänster.
++        intro: Dawarich registrerar när du går in på eller lämnar en plats där ”Avisera vid ankomst och avfärd”
++          är aktiverat. Uppgifterna rapporteras av telefonen eller härleds från mottagna positioner. Varje händelse
++          kan skickas till dina egna tjänster.
 +        webhooks: Webhooks
-+        webhooks_intro: Varje händelse skickas som en signerad JSON-POST. Jämför rubriken X-Dawarich-Signature
-+          med en HMAC-SHA256 av innehållet som beräknats med din hemlighet.
++        webhooks_intro: Varje händelse skickas som en signerad JSON-POST. Jämför rubriken X-Dawarich-Signature med
++          en HMAC-SHA256 som beräknats på innehållet med din hemlighet.
 +        no_webhooks: Inga webbhooks än.
 +        new_webhook: Ny webhook
 +        upgrade_title: Webhooks ingår i Pro
-+        upgrade_text: Skicka ankomst- och avfärdshändelser till Home Assistant, Node-RED, n8n eller en
-+          egen tjänst.
++        upgrade_text: Skicka ankomst- och avfärdshändelser till Home Assistant, Node-RED, n8n eller en egen tjänst.
 +        upgrade: Uppgradera till Pro
 +        events: Händelser
-+        no_events: Inga ankomst- eller avfärdshändelser ännu. De visas när telefonen eller spårningsappen
-+          rapporterar en position inom en av dessa platser.
-+        no_places: Ingen plats rapporterar ankomst och avfärd ännu. Öppna en plats och aktivera ”Avisera
-+          vid ankomst och avfärd”.
++        no_events: Inga ankomst- eller avfärdshändelser ännu. De visas när telefonen eller spårningsappen rapporterar
++          en position inom en av dessa platser.
++        no_places: Ingen plats rapporterar ankomst och avfärd ännu. Öppna en plats och aktivera ”Avisera vid ankomst
++          och avfärd”.
 +        open_places: Öppna platser
 +        place: Plats
 +        all_places: Alla ställen
@@ -485,12 +481,11 @@ new file mode 100644
 +        events: Händelser
 +        places: Platser
 +        places_hint: Lämna alla omarkerade för att få händelser för alla platser som aviserar.
-+        home_assistant_hint: Home Assistant svarar med 200 på varje begäran, även om webhook-ID:t är fel.
-+          ”Levererad” här bevisar därför inte att automatiseringen kördes. Kontrollera dess spårning i
-+          Home Assistant. Home Assistant kan inte kontrollera signaturen. Det är webhook-ID:t i URL:en
-+          som håller den privat.
-+        home_assistant_cloud_hint: Som standard accepterar Home Assistant bara webhooks från sitt eget
-+          nätverk. Använd en Nabu Casa-webhook-URL eller stäng av local_only i utlösarens webhook-inställningar.
++        home_assistant_hint: Home Assistant svarar med 200 på varje begäran, även om webhook-ID:t är fel. ”Levererad”
++          här bevisar därför inte att automatiseringen kördes. Kontrollera dess spårning i Home Assistant. Home
++          Assistant kan inte kontrollera signaturen. Det är webhook-ID:t i URL:en som håller den privat.
++        home_assistant_cloud_hint: Som standard accepterar Home Assistant bara webhooks från sitt eget nätverk.
++          Använd en Nabu Casa-webhook-URL eller stäng av local_only i utlösarens webhook-inställningar.
 +        active: Aktiv
 +        save: Spara
 +        create: Lägg till webhook
@@ -6390,7 +6385,7 @@ diff --git a/config/locales/wrapped.sv.yml b/config/locales/wrapped.sv.yml
 new file mode 100644
 --- /dev/null
 +++ b/config/locales/wrapped.sv.yml
-@@ -0,0 +1,168 @@
+@@ -0,0 +1,167 @@
 +sv:
 +  wrapped:
 +    scenes:
@@ -6403,15 +6398,15 @@ new file mode 100644
 +          other: '%{count} nya i år'
 +        all_time:
 +          one: 1 totalt
-+          other: '%{count} Totalt'
++          other: '%{count} totalt'
 +      cities:
 +        title: Städer
 +        new:
 +          one: 1 ny i år
-+          other: '%{count} ny i år'
++          other: '%{count} nya i år'
 +        all_time:
 +          one: 1 totalt
-+          other: '%{count} Totalt'
++          other: '%{count} totalt'
 +      busiest_month:
 +        title: Mest aktiva månaden
 +      transport:
@@ -6440,17 +6435,17 @@ new file mode 100644
 +      share_failed: Bilden kunde inte förberedas.
 +      link_copied: Länk kopierad
 +      hidden_from_public: Dolt på ditt offentliga kort. Aktivera det nedan för att dela det.
-+      not_enough_data: Det finns ännu inte tillräckligt med data för en årssammanfattning. När dina positioner
-+        har kopplats till länder visas ditt år här.
++      not_enough_data: Det finns ännu inte tillräckligt med data för en årssammanfattning. När dina positioner har
++        kopplats till länder visas ditt år här.
 +    panel:
 +      title: Dela ditt reseår
 +      enabled: Offentlig länk
 +      active_digest: Din årssammanfattning har en offentlig länk. Ändringar här visas för alla med länken.
-+      unconfirmed: Det gick inte att bekräfta ändringen. Länken kan fortfarande vara offentlig. Ladda
-+        om för att kontrollera delningsinställningarna.
++      unconfirmed: Det gick inte att bekräfta ändringen. Länken kan fortfarande vara offentlig. Ladda om för att
++        kontrollera delningsinställningarna.
 +      reload: Ladda om
-+      enabled_hint: När du aktiverar detta skapas en offentlig länk till din årssammanfattning. Alla med
-+        länken kan se den tills du återkallar den.
++      enabled_hint: När du aktiverar detta skapas en offentlig länk till din årssammanfattning. Alla med länken
++        kan se den tills du återkallar den.
 +      visibility_heading: Visa på det offentliga kortet och sidan
 +      passport_heading: Endast offentligt resepass
 +      visibility:
@@ -6470,8 +6465,7 @@ new file mode 100644
 +      sticker_hint: Lägg till det som länksticker
 +      link_disabled: Sätt på den offentliga länken för att få en URL du kan dela.
 +      new_link: Ny länk
-+      new_link_confirm: Den nuvarande länken och alla klistermärken som använder den kommer att sluta
-+        fungera.
++      new_link_confirm: Skapa en ny länk? Den nuvarande länken och alla klistermärken som använder den slutar fungera.
 +    digests:
 +      open_wrapped: Ditt reseår
 +      refresh: Uppdatera
@@ -6479,7 +6473,7 @@ new file mode 100644
 +    public:
 +      description: Ett reseår i överblick, skapat med Dawarich.
 +      cities_heading: Besökta städer
-+      time_by_country_heading: Tid för varje land
++      time_by_country_heading: Tid per land
 +      monthly_heading: Avstånd per månad
 +      month: Månad
 +      distance: Avstånd
@@ -6499,8 +6493,8 @@ new file mode 100644
 +      manage: Hantera e-postinställningar
 +    email:
 +      title: Ditt reseår %{year} i detalj
-+      intro: Ditt reseår med alla detaljer. Det här e-postmeddelandet är privat och visar därför även
-+        stadsnamn och tiden du tillbringade på varje plats.
++      intro: Ditt reseår med alla detaljer. Det här e-postmeddelandet är privat och visar därför även stadsnamn
++        och tiden du tillbringade på varje plats.
 +      numbers:
 +        heading: '%{year} i antal'
 +        distance: Avstånd
@@ -6528,8 +6522,8 @@ new file mode 100644
 +        cta: Dela mitt reseår
 +      upsell:
 +        title: Se hela din historik utöver 12 månader
-+        body: Din plan omfattar de senaste 12 månaderna av din historik. Med fullständig historik kan
-+          du se tillbaka på alla år du har registrerat.
++        body: Ditt abonnemang omfattar de senaste 12 månaderna av din historik. Med fullständig historik kan du
++          se tillbaka på alla år du har registrerat.
 +        cta: Visa planer
 +    passport:
 +      achievements: Prestationer
