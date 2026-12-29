@@ -496,3 +496,13 @@ Mailmans enkla textfält har skickats in. Läsvyn bekräftar 348 av 410 värden 
 Mailman är nu komplett i Babblebirds läsvy. Alla 410 värden matchar lokala förslag efter att nio likvärdiga extra one-grenar från redigeraren räknats som samma värde som den exakta 1-grenen. Se verify-live-area.py och qa/mailman-live-verified.tsv. Totalt återstår 2 413 strängar i Luft.
 
 Disks: 164 av 532 värden matchar nu läsvyn. En rubrik rättades lokalt till plural efter jämförelse med källan och det sparade värdet. 368 saknas. Se qa/disks-live-verified.tsv och qa/semantic-terminology-review.tsv. Totalt återstår 2 317 strängar.
+
+### Fortsatt granskning och leveranskontroll, 29 december
+
+Vid senaste offentliga läsningen matchade 194 av 532 Disks-strängar det granskade utkastet. 338 saknades. Rover hade 24 av 723 och Schelf 20 av 1 270 matchande värden. Totalt saknades 2 287 strängar i Luft. Mailman, Easel och Barometer hade inga avvikelser vid jämförelsen. Se qa/*-live-verified.tsv.
+
+De återstående utkasten för Disks, Rover och Schelf har gåtts igenom mot engelskan och relevanta kodställen. Ett urval av ändringar finns i qa/semantic-terminology-review.tsv. Bland annat förtydligades återkallad åtkomst vid borttagning av en AppImage, paketets signaturstatus, krypteringslägen och separata krypterade kopior. Granskningen är en språk- och källkodskontroll, utan körning av hela produkten.
+
+Babblebirds inloggade redigerare returnerade serverfel vid laddning av stränglistan även efter ny GitHub-inloggning. De nya lokala rättningarna och de återstående utkasten har därför inte verifierats som inskickade. Fortsatt inskickning kräver att redigeraren fungerar igen. Den öppna webbplats-PR:n och driftsättningen redovisas ovan.
+
+Kontrollerna kördes om för det lokala materialet med svlang, l10n-lint, hunspell-sv, svensk FOSS-terminologi, Fluent-syntax, variabel- och attributkontroller samt Lufts egna kontroller. Se qa/svlang-rules, qa/supplements och qa/native. l10n-lint rapporterar fortfarande varningar som kräver kontextbedömning. Stavningslistan omfattar även namn och teknisk syntax. Den automatiska kontrollen bevisar inte språklig kvalitet.
