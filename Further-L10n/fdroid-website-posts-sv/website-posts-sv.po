@@ -57388,6 +57388,15 @@ msgid ""
 " since they are subcommands of the `fdroid` command (e.g. `fdroid "
 "fetch_repo`, `fdroid execute_sudo`, etc)."
 msgstr ""
+"Därför har vi infört en ny struktur och börjat med att bygga om kommandot "
+"`fdroid build`, som sköter byggdelen av publiceringscykeln. `fdroid build` "
+"startar den virtuella maskinen för bygget, hämtar källkod, kör skripten som "
+"bygger paketet, kontrollerar resultaten och hämtar det osignerade paketet så"
+" att det kan läggas i publiceringskön. Huvudmålet är att skapa "
+"funktionsmoduler som enkelt kan återanvändas. Internt kallas de "
+"[underkommandon](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1709),"
+" eftersom de är underkommandon till `fdroid`, till exempel `fdroid "
+"fetch_repo` och `fdroid execute_sudo`."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57404,6 +57413,15 @@ msgid ""
 "[another "
 "look](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/?state=merged&milestone_title=buildbot)."
 msgstr ""
+"Mycket av koden har omarbetats för att bli modulär, testbar och begriplig. "
+"Den nya arkitekturen skiljer byggautomatiseringen från enskilda "
+"virtualiserings- och containerplattformar. Vi började med en stor hög "
+"sammanflätad, 15 år gammal kod som troget fortsatt bygga appar från källkod."
+" Nu har vi delat upp allt i logiska moduler som är avsedda att anslutas till"
+" virtualiserings- och automationsmiljöer som Buildbot, GitLab CI, Podman och"
+" Vagrant. Om du tidigare tittat på den gamla byggkoden och blivit avskräckt "
+"😱 vill jag bjuda in dig att ta en [ny "
+"titt](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/?state=merged&milestone_title=buildbot)."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57417,6 +57435,13 @@ msgid ""
 "local environment or even run things as root.  For that reason, they are not"
 " listed in the help or other places that other human-facing commands are."
 msgstr ""
+"Dessa underkommandon är avsedda att anslutas till automatiserade byggen och "
+"köras i skriptmiljöer. De är inte avsedda för interaktiv användning. Även om"
+" de ibland kan vara användbara interaktivt kan det vara farligt att köra "
+"vissa av dem på det sättet, eftersom de förutsätter en tillfällig miljö, "
+"till exempel en container. De ändrar den lokala miljön eller kör till och "
+"med saker som root. Därför listas de inte i hjälpen eller på andra ställen "
+"där kommandon avsedda för människor listas."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57425,6 +57450,7 @@ msgid ""
 "These new subcommands function in between an external API and an internal "
 "API:"
 msgstr ""
+"De nya underkommandona fungerar mellan ett externt och ett internt API"
 
 #. type: Bullet: '* '
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57433,6 +57459,8 @@ msgid ""
 "The external API is a set of subcommands used in a build management system "
 "like Buildbot or GitLab CI."
 msgstr ""
+"Det externa API:et är en uppsättning underkommandon som används i ett "
+"bygghanteringssystem som Buildbot eller GitLab CI."
 
 #. type: Bullet: '* '
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57442,6 +57470,9 @@ msgid ""
 "running the builds.  Currently, Vagrant (our legacy setup) and Podman are "
 "supported."
 msgstr ""
+"Det interna API:et används för att implementera alternativa metoder för att "
+"köra byggen i containrar. För närvarande stöds Vagrant, vår äldre lösning, "
+"och Podman."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57456,6 +57487,14 @@ msgid ""
 "specific build, based on the Application ID, which is the globally unique "
 "identifier for an Android app."
 msgstr ""
+"Ett viktigt nytt begrepp har införts. Varje underkommando för automatisering"
+" arbetar bara med ett enda bygge. Det håller koden enkel och gör det lätt "
+"att integrera den med bygghanteringssystem, som i regel har liknande "
+"förutsättningar. Vart och ett av de nya underkommandona kräver exakt ett par"
+" bestående av ett app-ID och en versionskod, till exempel "
+"`org.fdroid.fdroid:1023051`. Det är den globalt unika identifieraren för ett"
+" visst bygge och bygger på app-ID:t, den globalt unika identifieraren för en"
+" Android-app."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57470,6 +57509,15 @@ msgid ""
 "wiki page](https://gitlab.com/fdroid/wiki/-/wikis/Internal/Buildbot) for "
 "those who want to dive in already."
 msgstr ""
+"Vi håller fortfarande på att avgöra exakt hur finfördelade modulerna ska "
+"vara. Ett fall som verkar tydligt är att varje "
+"[byggsteg](https://f-droid.org/docs/Build_Metadata_Reference/#Builds) kan "
+"köras som ett eget underkommando. Till exempel kör `fdroid execute_sudo` det"
+" som anges i byggfältet `sudo:`. När utformningen har satt sig dokumenteras "
+"underkommandona i vår ordinarie dokumentation. Det finns redan många "
+"anteckningar på "
+"[utvecklingswikisidan](https://gitlab.com/fdroid/wiki/-/wikis/Internal/Buildbot)"
+" för den som vill fördjupa sig."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57492,6 +57540,21 @@ msgid ""
 "<https://verification.f-droid.org> and planning on three for the production "
 "_buildserver_ host."
 msgstr ""
+"Buildbot ger oss också ett beprövat system för att schemalägga olika jobb "
+"parallellt över många virtuella maskiner, containrar och fysiska datorer. "
+"Efter [sex månader](https://f-droid.org/2025/05/21/making-reproducible-"
+"builds-visible.html#rewriting-the-buildserver) med Buildbot har det visat "
+"sig vara ett stabilt system för bygghantering. "
+"<https://verification.f-droid.org> kör denna automationsmiljö på Podman. I "
+"produktionen behöll vi Vagrant eftersom det har fungerat stabilt sedan 2012."
+" Vagrants utvecklare [rör sig bort från fri "
+"programvara](https://lists.debian.org/debian-release/2025/06/msg00484.html),"
+" så vi behöver vara beredda att byta till något annat. Nu kan vi enkelt "
+"stödja både virtuella maskiner och containrar, och det finns ett tydligt API"
+" för integration med andra system. Vi har diskuterat _debvm_ och Docker som "
+"ytterligare alternativ. Vilket system skulle du vilja bidra med stöd för? Vi"
+" börjar med fyra parallella jobb på <https://verification.f-droid.org> och "
+"planerar tre på produktionsvärden för _buildserver_."
 
 #. type: Plain text
 #: _posts/2025-11-24-an-experiment-in-automated-building-from-source-15-years-later.md
@@ -57508,12 +57571,22 @@ msgid ""
 "[`fetch_metadata`](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1442)."
 "  The next 15 years of build automation are looking a lot brighter!"
 msgstr ""
+"Det här är nu grunden för det fortsatta arbetet. Jag hoppas att det kan bli "
+"basarkitekturen för att dela upp alla delar av processen bakom f-droid.org "
+"på samma sätt. Nästa del är `fdroid update`, som indexerar alla appar, "
+"hittar lokaliserade butiksposter och bilder, kontrollerar signaturer, "
+"tillämpar automatiserade inkluderingsregler och mer. Vi har redan två "
+"prototyper på gång, "
+"[`extract_icons`](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/972)"
+" och "
+"[`fetch_metadata`](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1442)."
+" De kommande 15 åren av byggautomatisering ser mycket ljusare ut!"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
 #, no-wrap
 msgid "A faster heart for F-Droid. Our new server is here!"
-msgstr ""
+msgstr "Ett snabbare hjärta för F-Droid. Vår nya server är här!"
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
@@ -57526,6 +57599,12 @@ msgid ""
 "overdue for a refresh, and now we are happy to give you an update on the new"
 " server and how it impacts the project."
 msgstr ""
+"Donationer är en viktig del av det som gör F-Droid oberoende och "
+"tillförlitligt, och vår senaste hårdvaruuppgradering är ett direkt resultat "
+"av ert stöd. Tack vare donationer från vår fantastiska gemenskap har F-Droid"
+" bytt ut en av sina mest kritiska delar av infrastrukturen, hårdvaran i vår "
+"kärnserver. Det var dags för en uppgradering sedan länge, och nu berättar vi"
+" gärna om den nya servern och hur den påverkar projektet."
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
@@ -57536,12 +57615,16 @@ msgid ""
 "everything downstream gets slower too. If it is healthy, the entire "
 "ecosystem benefits."
 msgstr ""
+"Uppgraderingen berör en central del av infrastrukturen som bygger och "
+"publicerar appar för F-Droids huvudsakliga arkiv. Om servern är långsam går "
+"allt som följer också långsammare. När den fungerar bra gynnas hela "
+"ekosystemet."
 
 #. type: Title ##
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
 #, markdown-text, no-wrap
 msgid "Why did we wait?"
-msgstr ""
+msgstr "Varför väntade vi?"
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
@@ -57555,6 +57638,13 @@ msgid ""
 "long waits, before we finally managed to receive hardware that met our "
 "requirements."
 msgstr ""
+"Serverbytet tog lite längre tid än vi hade önskat. Den främsta orsaken är "
+"att det just nu är svårt att få tag på tillförlitliga komponenter. De "
+"pågående globala handelsspänningarna har gjort leveranskedjorna "
+"oförutsägbara, vilket drabbade just de komponenter vi behövde. Vi fick vänta"
+" på offerter, granska, planera om och vänta igen när offerterna visade "
+"oväntat långa leveranstider, innan vi till slut kunde få hårdvara som "
+"uppfyllde våra krav."
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
@@ -57563,12 +57653,14 @@ msgid ""
 "Even with the delays, the priority never changed. We were looking for the "
 "right server set up for F-Droid, built to last for the long haul."
 msgstr ""
+"Trots förseningarna var prioriteringen densamma hela tiden. Vi sökte rätt "
+"serverlösning för F-Droid, byggd för att hålla länge."
 
 #. type: Title ##
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
 #, markdown-text, no-wrap
 msgid "A note about the host"
-msgstr ""
+msgstr "Några ord om värden"
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
@@ -57584,6 +57676,14 @@ msgid ""
 "infrastructure, but it is central to how we think about resilience and "
 "stewardship."
 msgstr ""
+"En annan viktig del av detta är var servern finns och hur den sköts. F-Droid"
+" finns inte i något godtyckligt datacenter där standardhårdvara sköts av "
+"okänd personal. Vi ordnade ett särskilt avtal så att servern rent fysiskt "
+"finns hos en mångårig bidragsgivare med dokumenterad erfarenhet av säker "
+"drift av tjänster. Vi kan styra den på distans, vet exakt var den finns och "
+"vilka som har tillgång till den. Den graden av insyn och förtroende är "
+"ovanlig i infrastrukturen, men central för hur vi ser på motståndskraft och "
+"förvaltning."
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
@@ -57594,12 +57694,16 @@ msgid ""
 "threat model, and it keeps the project grounded in real people rather than "
 "anonymous systems."
 msgstr ""
+"Det här var inte den enklaste vägen och krävde noggrann samordning och "
+"förhandling. Men vi är glada att vi gjorde så. Det passar våra värderingar "
+"och vår hotmodell och förankrar projektet hos verkliga människor snarare än "
+"anonyma system."
 
 #. type: Title ##
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
 #, markdown-text, no-wrap
 msgid "Old hardware, new momentum"
-msgstr ""
+msgstr "Gammal hårdvara, ny fart"
 
 #. type: Plain text
 #: _posts/2025-12-30-a-faster-heart-for-f-droid.md
