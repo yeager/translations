@@ -1,5 +1,7 @@
-# F-Droid website posts – svensk lokal arbetskopia
+# F-Droids webbtexter på svenska
 
-3 259 av 4 890 poster har text. Katalogen är delvis översatt och har inte skickats till Weblate.
+Lokalt arbetsmaterial, 29 december 2026. 3 299 av 4 890 poster har svenska värden. Katalogen är ofullständig och har inte importerats till Weblate.
 
-msgfmt godkändes. l10n-lint rapporterade 0 fel och 357 varningar. Formatjämförelsen rapporterade inga avvikelser. Hunspell, svlang och terminologikontrollen har körts. Jämförelse med 15 installerade svenska TMX-minnen gav 31 poster med exakt normaliserad engelsk träff och 241 varianter. Dessa är förslag för kontextuell bedömning. Fullständig språkgranskning återstår.
+Formatkontrollen fann inga skillnader i de kontrollerade elementen. msgfmt godkände katalogen med varningar för ofyllda standardfält i huvudet. l10n-lint rapporterade 0 fel och 372 varningar. Rapporter från svlang, hunspell-sv, Swedish FOSS Terminology och översättningsminnet bifogas. Minneskontrollen fann 31 källträffar bland 15 minnen. Varningar och termförslag kräver kontextuell bedömning. En fullständig oberoende språkgranskning återstår.
+
+TSV-filerna innehåller arbetsöversättningarna. Bygg- och kontrollskripten återger katalogen och kontrollerar bland annat länkar och malluttryck.
