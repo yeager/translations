@@ -411,3 +411,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Phosphor
 122 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/phosphor-local-language-review.tsv`.
+
+### System och snabbinställningar
+109 respektive 136 källsträngar jämförda. Korrigeringar av kalenderåtkomst, uppdateringskanal och överföringsstatus finns i qa/.
