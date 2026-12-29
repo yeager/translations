@@ -1,0 +1,906 @@
+0|Rad {{line}}: {{text}}
+1|tom
+2|Aliaset *{{alias}} saknar ett matchande ankare &{{alias}}
+3|Konfigurationen kräver minst en sida
+4|En sida kräver minst en kolumn
+5|En sida får ha högst {{max}} kolumner
+6|Kolumnstorleken måste vara ”small” eller ”full”, inte {{size}}
+7|En sida kräver 1 eller 2 ”full”-kolumner, denna har {{count}}
+8|En grupp kan inte innehålla en {{type}}
+9|Huvudwidgetar kan inte delas. Placera split-column i en kolumn i stället
+10|En sida kräver minst en fullstor kolumn, så denna måste förbli fullstor.
+11|En sida får ha högst två fullstora kolumner. Gör en annan mindre först.
+12|”{{slug}}” är reserverat av Glance. Välj en annan URL-sökväg.
+13|Sida {{page}} använder redan URL-sökvägen ”{{slug}}”. Glance skulle bara visa en av dem.
+14|Värden måste anges som text.
+15|Värden är adressen som Glance lyssnar på, ingen URL. Lämna tomt för att lyssna på alla adresser.
+16|Värden innehåller [ utan avslutande ].
+17|Värden har hakparenteser men ingen giltig IPv6-adress inuti.
+18|Skriv en IPv6-adress inom hakparenteser, till exempel [{{host}}]. Glance lägger till porten efteråt.
+19|Värden måste vara en IP-adress eller ett värdnamn. Lämna tomt för att lyssna på alla adresser.
+20|Porten måste vara ett heltal från 1 till 65535.
+21|Bas-URL måste börja med / (till exempel /glance) eller vara en fullständig http(s)-URL.
+22|Glance körs i en container. Detta är porten inuti containern. Dockers portmappning skickar fortfarande trafik till den gamla porten, så Glance går inte att nå. Ändra portmappningen i stället.
+23|{{widget}} kräver ett värde för ”{{option}}”
+24|{{widget}} kräver ett värde för ”{{option}}” i {{list}}, post {{item}}
+25|Okänt alternativ ”{{key}}”; Glance ignorerar det
+26|Okänt alternativ ”{{key}}”. Menade du ”{{suggestion}}”?
+27|Glances validering är avstängd – ange GLANCE_BIN
+28|Glance: {{output}}
+29|Glance: {{output}} (kan inte kontrolleras här)
+30|{{reference}} läser en fil där Glance körs. Den kan inte kontrolleras här
+31|Glances resursmapp kan inte kontrolleras här. Ange GLAZE_ASSETS_PATH så att Glaze kan kontrollera den.
+32|GLAZE_ASSETS_PATH finns inte inuti Glaze, så Glances resursmapp kan inte kontrolleras.
+33|GLANCE_BIN kan inte köras. Glances validering hoppades över
+34|Glances validering av konfigurationen tog för lång tid
+35|Glances validering kunde inte köras: {{reason}}
+36|En smal sida får ha högst {{max}} kolumner
+37|Platsen finns inte i konfigurationen.
+38|Den delen av konfigurationen har ändrats. Försök igen.
+39|Positionen finns inte längre. Försök igen.
+40|Den här delen av YAML-filen är skriven på ett sätt som redigeraren inte kan ändra. Använd kodvyn.
+41|Den här widgeten är ett alias (*name). Redigera den förankrade widgeten i stället.
+42|Alternativet är inte angivet här.
+43|Värdet kommer från en sammanslagningsnyckel (<<: *anchor). Om du ändrar det här ändras ankaret. Använd kodvyn.
+44|Värdet är ett alias (*name). Om du ändrar det ändras det förankrade värdet. Använd kodvyn.
+45|En widget kan inte flyttas dit.
+46|”{{key}}” är redan angivet här.
+47|Det skulle bryta mot en av Glances layoutregler.
+48|Ändringen skulle göra YAML ogiltig.
+49|Ändringen skulle göra YAML ogiltig: {{detail}}
+50|Ändringen skulle göra YAML ogiltig: alias *{{alias}} saknar ett matchande ankare &{{alias}}
+51|huvudwidgetar
+52|kolumn {{number}}
+53|split-column i {{where}}
+54|grupp i {{where}}
+55|Släpp för att lägga till ”{{name}}”
+56|Släpp för att flytta ”{{name}}”
+57|lägg till ”{{name}}”
+58|flytta ”{{name}}”
+59|sida vid sida
+60|Tryck på blanksteg eller Enter för att lyfta en widget. Flytta den med piltangenterna, släpp med blanksteg eller Enter och avbryt med Escape.
+61|inget släppområde
+62|{{list}}, sida vid sida, före widgeten på position {{position}}
+63|{{list}}, sida vid sida, efter widgeten på position {{position}}
+64|{{list}}, position {{position}}
+65|widget
+66|Lyfte {{name}}.
+67|{{name}} placeras i {{where}}.
+68|{{name}} släpptes i {{where}}.
+69|{{name}} släpptes utanför ett släppområde.
+70|Flytten av {{name}} avbröts.
+71|Det går inte att nå Glaze-API:t. Körs servern?
+72|Det går inte att nå Glaze-API:t. Dina ändringar finns kvar här.
+73|Avbruten
+74|API:t skickade ett oväntat svar
+75|API:t svarade {{status}}
+76|{{name}} ändrades på disken sedan den lästes in. Läs in Glaze på nytt för att hämta den nya versionen.
+77|{{name}}: {{message}}
+78|För många misslyckade försök. Försök igen om {{count}} minut.
+79|För många misslyckade försök. Försök igen om {{count}} minuter.
+80|Logga in för att använda Glaze
+81|För många misslyckade inloggningar. Försök igen senare.
+82|Glaze skickade en begäran som servern inte förstår. Läs in sidan på nytt och försök igen.
+83|Fel användarnamn eller lösenord.
+84|Filen ändrades på disken sedan den lästes in
+85|Glance kan inte använda denna konfiguration
+86|Ändringen kräver bekräftelse
+87|Filen hittades inte
+88|Det gick inte att läsa eller skriva filen: {{reason}}
+89|Ogiltigt filnamn
+90|Konfigurationen använder inte filen
+91|Konfigurationen saknar server.assets-path
+92|server.assets-path ligger utanför konfigurationsmappen. I Docker måste du även montera Glances resursmapp i Glaze och ange sökvägen i GLAZE_ASSETS_PATH (se README).
+93|Filen är inte UTF-8-text
+94|Filen är större än 1 MB
+95|Glance kräver ett lösenord på minst {{min}} tecken
+96|Ett lösenord får vara högst {{max}} byte långt (bcrypt ignorerar resten)
+97|YAML innehåller fel
+98|Inkludera
+99|Okänd
+100|Ny sida
+101|Ny sida {{number}}
+102|Namnlös sida
+103|Design
+104|Kod
+105|Förhandsvisning
+106|Inställningar
+107|Visa
+108|{{view}} (Ctrl+{{key}})
+109|Grundläggande
+110|Server
+111|Medier och nyheter
+112|Avancerat
+113|widgetbibliotek
+114|Widgetbibliotek
+115|Inga widgetar matchar ”<query>{{query}}</query>”.
+116|Lägg till {{name}}
+117|Sök widgetar
+118|Sök widgetar …
+119|Kolumn {{left}} är redan fullstor och kolumn {{right}} redan liten.
+120|Kolumn {{left}} är redan liten och kolumn {{right}} redan fullstor.
+121|Kolumn {{number}} → {{size}}
+122|Kolumnstorlekar vid kanten mellan kolumn {{left}} och {{right}}
+123|Dra eller använd piltangenterna för att växla kolumnerna mellan liten och fullstor
+124|ingen typ
+125|{{type}} · {{count}} flik
+126|{{type}} · {{count}} flikar
+127|{{type}} · {{count}} widget
+128|{{type}} · {{count}} widgetar
+129|{{type}} · alias
+130|Lägg till en widget i {{list}}
+131|Widget
+132|Konfigurationen har inga sidor ännu.
+133|Sida {{name}}
+134|Sidan kommer från <file>{{file}}</file> och kan inte redigeras här.
+135|YAML innehåller fel. Design visar den senaste giltiga versionen.
+136|Öppna kod
+137|YAML i kodvyn innehåller fel. Rätta dem där innan du redigerar här.
+138|{{column}}, {{size}}
+139|ingen storlek
+140|Storlek på {{column}}: {{size}}
+141|Ta bort kolumn …
+142|Ta bort {{column}}?
+143|Ta bort kolumn
+144|Dess {{count}} widget tas också bort. Inget skrivs till disken förrän du publicerar.
+145|Dess {{count}} widgetar tas också bort. Inget skrivs till disken förrän du publicerar.
+146|Oförändrat:
+147|Huvudwidgetar
+148|släpp en widget här för att visa den ovanför alla kolumner
+149|{{count}} kolumn · {{fraction}} vardera
+150|{{count}} kolumner · {{fraction}} vardera
+151|Glance placerar dessa widgetar som ett murverk där varje widget hamnar i den kortaste kolumnen. Glaze visar dem i läsordning, rad för rad.
+152|ungefärlig layout
+153|Alla {{count}} widgetar i denna split-column får denna bredd (Glance ritar lika breda kolumner).
+154|Glance ritar lika breda kolumner, så resten av raden förblir tom.
+155|Bredd på {{name}}
+156|{{fraction}} av split-column, {{count}} kolumn, delas av alla dess widgetar
+157|{{fraction}} av split-column, {{count}} kolumner, delas av alla dess widgetar
+158|Dra för att ändra storlek: ½, ⅓ eller ¼ (alla widgetar i denna split-column)
+159|Bara en widget återstod i split-column, så den gjordes om till en vanlig widget.
+160|Flikar för {{name}}
+161|grupp
+162|Inga flikar ännu. Släpp en widget här.
+163|dragbar flik
+164|Sidinställningar
+165|{{count}} kolumn
+166|{{count}} kolumner
+167|Lägg till kolumn
+168|Duplicera {{name}}
+169|Duplicera
+170|Ta bort {{name}}
+171|Ta bort (Del)
+172|Flytta {{name}}
+173|Glance kräver ett användarnamn med minst {{count}} tecken.
+174|Glance kräver ett användarnamn med minst {{count}} tecken.
+175|Det finns redan en användare ”{{name}}”.
+176|Namn med punkter eller enbart siffror kan läggas till i kodvyn.
+177|En ny hemlig nyckel anges. När du publicerar loggas alla ut från Glance.
+178|Hemlig nyckel
+179|Signerar Glances inloggningssessioner. Glance behöver en nyckel så snart det finns användare. Om den ändras loggas alla ut.
+180|Glance tillåter inte användare utan en hemlig nyckel. Skapa en nedan.
+181|Ange:
+182|Eller {{env}} för att hålla nyckeln utanför glance.yml.
+183|Skapa en ny nyckel
+184|Ersätta den hemliga nyckeln?
+185|När du publicerar måste alla som är inloggade i Glance logga in igen.
+186|Användare
+187|Glance visar alla sidor för alla användare och har ingen åtkomststyrning per sida.
+188|Inga användare: alla som når Glance ser instrumentpanelen.
+189|Glance behöver en hemlig nyckel för användarna, så en skapades.
+190|Nytt namn för {{name}}
+191|Byt namn
+192|Spara namn
+193|Ta bort
+194|Lösenordshash från <hash>{{hash}}</hash>.
+195|Lösenord angivet (bcrypt-hash <hash>{{hash}}</hash>).
+196|Lösenordet lagras i klartext. Ange det igen för att lagra en hash i stället.
+197|Inget lösenord: Glance nekar användaren tills ett lösenord har angetts.
+198|Nytt lösenord för {{name}}
+199|Ange lösenord
+200|Minst {{count}} tecken
+201|Minst {{count}} tecken
+202|Beräknar hash …
+203|Lägg till en användare
+204|Användarnamn
+205|Lösenord för {{name}}
+206|Lösenord för den nya användaren
+207|Lägg till användare
+208|GLANCE_URL är inte angivet, så Glaze visar ingen direktförhandsvisning. Alternativen påverkar inte Glaze.
+209|Glaze öppnar Glance på {{url}}, men Glance skulle lyssna på port {{port}}. Uppdatera GLANCE_URL när du publicerar detta.
+210|Med bas-URL {{base}} flyttas Glances sidor till den sökvägen. Även GLANCE_URL ({{url}}) kan behöva ändras.
+211|Inställningsavsnitt
+212|YAML i kodvyn innehåller fel. Rätta dem där innan du ändrar inställningarna.
+213|Där Glance lyssnar i sin egen container eller på sin egen dator. För att nå Glance via en annan adress eller port ändrar du Dockers portmappning eller omvända proxy.
+214|Inloggning
+215|Glances egen inloggning: användare och hemlig nyckel.
+216|Dokumenthuvud
+217|Extra HTML i varje sidas <head>.
+218|Profilering
+219|Logotyp, sidfot, favicon och appnamn.
+220|Tema
+221|Färger, kontrast och temaförinställningar.
+222|Skript här körs på varje sida i instrumentpanelen för alla som öppnar den. Lägg bara till kod du litar på.
+223|Extra <head>-HTML
+224|Till exempel en <link> till ett typsnitt, en <meta>-tagg eller ett skript som Glazes knapp för sidredigering.
+225|Avbryt
+226|Stäng
+227|Ångra
+228|Stäng
+229|Försök igen
+230|Läser in …
+231|Autentisering avstängd (utveckling)
+232|Glaze v{{version}}: GLAZE_AUTH=off, alla som når Glaze kan redigera konfigurationen. Endast för utveckling.
+233|Kommer snart
+234|Osparade ändringar
+235|Glance kom inte tillbaka efter ändringen
+236|Fel lyssningsadress eller port kan hindra Glance från att starta eller få det att lyssna där Dockers portmappning inte når fram.
+237|Om du ångrar försvinner även dina opublicerade ändringar.
+238|Ångra senaste publiceringen
+239|Ångrar …
+240|glance.yml ändrades sedan publiceringen, så den ångrades inte. Rätta det i kodvyn.
+241|Sidnamn
+242|den här sidan
+243|Åtgärder för sidan {{name}}
+244|Flytta åt vänster
+245|Flytta åt höger
+246|Ta bort sida …
+247|Ta bort ”<name>{{name}}</name>”?
+248|Ta bort sida
+249|Sidan och alla dess kolumner och widgetar tas bort från konfigurationen. Inget skrivs till disken förrän du publicerar.
+250|Sidor
+251|Inkludera {{number}}
+252|Sida {{number}}
+253|Sida
+254|En sida behöver ett namn.
+255|Publicerad
+256|Publicera (Ctrl+S)
+257|Publicerar …
+258|Inga ändringar att publicera
+259|Publicera
+260|Publiceringen misslyckades
+261|Inget skrevs. {{message}}
+262|Filen ändrades på disken
+263|Läs in på nytt
+264|Filen saknas
+265|Skriv över
+266|Någon har redigerat <file>glance.yml</file> sedan du öppnade den.
+267|<strong>Läs in på nytt</strong> hämtar deras version och kastar dina opublicerade ändringar. <strong>Skriv över</strong> ersätter deras version med din.
+268|Publicera ändringar
+269|Kontrollerar konfigurationen …
+270|Rätta felen först eller välj Publicera ändå
+271|Bekräfta varningen först
+272|Publicera ändå
+273|Filer som ändras
+274|Inget har ändrats.
+275|{{count}} fil kommer att skrivas:
+276|{{count}} filer kommer att skrivas:
+277|Validering
+278|Det gick inte att kontrollera konfigurationen: {{message}}. Servern kontrollerar den igen när du publicerar.
+279|{{count}} fel
+280|{{count}} fel
+281|{{count}} varning
+282|{{count}} varningar
+283|klart att publicera.
+284|YAML kan inte läsas och kan därför inte publiceras ens med Publicera ändå.
+285|Öppna kodvyn
+286|Jag förstår att Glance kan bli onåbart. Publicera ändringen ändå.
+287|Språk
+288|Inloggad som {{user}}
+289|Inloggad som
+290|Logga ut
+291|Logga ut med opublicerade ändringar?
+292|Dina ändringar har ännu inte publicerats. Om du loggar ut nu försvinner de.
+293|{{fraction}} · {{count}} kolumn
+294|{{fraction}} · {{count}} kolumner
+295|Visa {{panel}}
+296|Dölj {{panel}}
+297|Ändra storlek på {{panel}}
+298|Dra för att ändra storlek · dubbelklicka för att återställa
+299|Ändra storlek på kod och förhandsvisning
+300|Källa för {{file}}
+301|Rätta: {{to}}
+302|rad {{line}} · {{language}}
+303|Visa förhandsvisning
+304|YAML-fel:
+305|Resursfiler kan inte redigeras här: {{reason}}
+306|Filer
+307|(osparad)
+308|Problem
+309|Kontrollerar …
+310|Inga problem hittades.
+311|fel:
+312|varning:
+313|anmärkning:
+314|Rad {{line}}:
+315|Rätta: byt namn från {{from}} till {{to}}
+316|Rätta
+317|Så ställer du in det
+318|Validering är inte tillgänglig: {{message}}
+319|Inte inläst
+320|Stil
+321|YAML
+322|Granskare
+323|granskare
+324|Välj en widget för att se dess inställningar eller klicka på sidans titel för sidinställningarna.
+325|Smala sidor har högst 2 kolumner. Standardsidor och breda sidor har högst 3.
+326|Sidan kommer från <file>{{file}}</file>. Redigera den filen i stället.
+327|Glance använder /{{slug}} när detta är tomt.
+328|Skriv ”{{slug}}” i konfigurationen
+329|Widgetens YAML kan inte visas.
+330|Widgetens YAML
+331|Endast läsning här.
+332|Redigera i kodvyn
+333|Anslut direktförhandsvisningen
+334|Ange var webbläsaren når Glance genom att ställa in <code>GLANCE_URL</code> i exempelvis <code>.env</code>:
+335|Starta sedan om Glaze-servern.
+336|Förhandsvisningen visar den publicerade konfigurationen. Om Glance har inloggning loggar du in en gång i förhandsvisningen.
+337|Direktförhandsvisning
+338|Väntar på att Glance ska laddas om …
+339|Glance omladdat · {{time}}
+340|Enhet
+341|Dator
+342|Telefon (390 px)
+343|Läs in förhandsvisningen på nytt
+344|Dölj förhandsvisningen
+345|Glance-förhandsvisning: {{page}}
+346|första sidan
+347|Förhandsvisningen visar den senast publicerade versionen.
+348|Osparade ändringar syns inte ännu. Publicera för att se dem.
+349|Läser in glance.yml …
+350|Det gick inte att öppna konfigurationen
+351|Startar Glaze …
+352|Det går inte att nå Glaze
+353|Logga in på Glaze
+354|Användarnamn
+355|Lösenord
+356|Loggar in …
+357|Logga in
+358|Logga in igen
+359|Din session avslutades. Logga in igen för att fortsätta. Dina opublicerade ändringar finns kvar.
+360|Kommer från en YAML-sammanslagningsnyckel (<<: *anchor)
+361|ärvd
+362|Åsidosätt
+363|Tips: skriv {{env}} här för att hålla nyckeln utanför glance.yml.
+364|Dölj {{label}}
+365|Visa {{label}}
+366|Dölj
+367|Visa
+368|Standard
+369|Standard ({{value}})
+370|{{value}} (standard)
+371|Glances standard
+372|Glances standard ({{value}})
+373|Glances standard: {{value}}.
+374|Anpassad …
+375|{{label}} (anpassad)
+376|Fler alternativ
+377|Separera värden med kommatecken.
+378|Glance läser detta från {{reference}}
+379|Widgeten kommer från en annan fil: <file>{{file}}</file>. Glaze kan ännu inte redigera inkluderade filer.
+380|Widgeten är ett YAML-alias (<code>*name</code>) och visar en annan widgets inställningar. Redigera den widgeten eller ändra posten i YAML.
+381|till exempel 90s, 2h
+382|Varje sekund
+383|Var {{count}} sekund
+384|Varje minut
+385|Var {{count}} minut
+386|Varje timme
+387|Var {{count}} timme
+388|Varje dag
+389|Var {{count}} dag
+390|{{count}} sekund
+391|{{count}} sekunder
+392|{{count}} minut
+393|{{count}} minuter
+394|{{count}} timme
+395|{{count}} timmar
+396|{{count}} dag
+397|{{count}} dagar
+398|{{label}}: källa
+399|Bild-URL
+400|till exempel {{example}}
+401|Invertera i ljusa teman
+402|{{label}}: välj en färg
+403|nyans mättnad ljushet
+404|{{label}} i hex
+405|Flytta upp {{name}}
+406|Flytta ned {{name}}
+407|Ta bort {{name}}
+408|Lägg till {{item}}
+409|{{item}} {{number}}
+410|Ny {{label}} för {{key}}
+411|Redigera denna på YAML-fliken
+412|Byt namn på {{key}}
+413|Ta bort {{key}}
+414|Namn
+415|Lägg till
+416|Ange ett namn först.
+417|”{{key}}” finns redan i listan.
+418|Namn med punkter eller enbart siffror kan läggas till på YAML-fliken.
+419|Text
+420|Tal
+421|Ja/nej
+422|Lista
+423|Karta
+424|{{label}}: typ
+425|Ta bort {{label}} {{number}}
+426|Ny nyckel i {{label}}
+427|Ny nyckel
+428|Lägg till post
+429|Fliknamn
+430|till exempel my-card
+431|Övriga alternativ
+432|Glance känner inte igen dessa för {{widget}}. De lämnas som de är. Ändra dem på <yaml>YAML-fliken</yaml>.
+433|Glance känner inte igen denna widgettyp. De lämnas som de är. Ändra dem på <yaml>YAML-fliken</yaml>.
+434|Widgetar i en grupp är flikar och delar på gruppens bredd.
+435|Huvudwidgetar kan inte delas. De ligger kvar på en rad ovanför kolumnerna.
+436|Kolumner sida vid sida
+437|Bredd
+438|Full
+439|Full bredd
+440|{{fraction}} bredd, {{count}} kolumn
+441|{{fraction}} bredd, {{count}} kolumner
+442|{{count}} widget i denna split-column delar på bredden. Glance ritar lika breda kolumner.
+443|Alla {{count}} widgetar i denna split-column delar på bredden. Glance ritar lika breda kolumner.
+444|Ensam i sin split-column: resten av raden förblir tom tills du släpper en widget bredvid.
+445|Glance har ingen bredd per widget. ½, ⅓ och ¼ placerar den i en split-column.
+446|Placera widgetarna under varandra igen
+447|Denna split-column ligger i en annan split-column som bestämmer dess yttre bredd.
+448|Snabbguide till mallar
+449|ett värde från svaret (även .Int, .Float, .Bool)
+450|en lista att gå igenom med range
+451|om ett värde finns
+452|svaret på en delförfrågan
+453|ett värde från options
+454|”för 2 tim sedan”, som uppdateras
+455|1 234 och 1,2k
+456|aritmetik
+457|texthjälpfunktioner
+458|Glances egna CSS-klasser
+459|Containernamn
+460|Visningsnamn
+461|URL
+462|Beskrivning
+463|Ikon
+464|Dölj denna container
+465|Öppna på samma flik
+466|Överordnad
+467|Värdet glance.id för containern som denna ska visas under.
+468|Id
+469|{{label}}: ange text
+470|{{label}}: ange ett heltal
+471|{{label}}: använd {{min}} eller mer
+472|{{label}}: ange ett tal
+473|{{label}}: formuläret stöds inte
+474|{{label}}: använd true eller false
+475|{{label}}: använd en lista
+476|{{label}}: använd namn med värden
+477|{{label}} krävs
+478|Använd ett tal och en enhet: 30s, 5m, 1h eller 1d
+479|Börja adressen med http:// eller https://
+480|Ange ett heltal
+481|Använd {{min}} eller mer
+482|Använd ett av följande: {{values}}
+483|Använd nyans mättnad ljushet, till exempel 240 13 95
+484|Använd true eller false
+485|Typ
+486|Titel
+487|Titellänk
+488|Öppnas när du klickar på titeln.
+489|Dölj huvudet
+490|CSS-klass
+491|Läggs till på widgeten för din egen CSS.
+492|Uppdatering
+493|Hur länge Glance behåller data innan de hämtas igen.
+494|URL-sökväg
+495|Skapas från namnet om fältet är tomt.
+496|Smala
+497|Högst 2 kolumner.
+498|Breda
+499|Navigeringsbredd
+660|Var en video öppnas. {VIDEO-ID} ersätts.
+661|=
+662|Layout
+663|Kort på rad
+664|Rutnät med kort
+665|Rader före ”Visa mer”
+666|För rutnätslayouten. -1 visar allt.
+667|Kanaler
+668|YouTube-kanalernas ID (de börjar med UC).
+669|Kanal-ID
+670|=
+671|Spellistor
+672|Spellistans ID
+673|Inkludera Shorts
+674|Marknader
+675|Aktie- och kryptopriser från Yahoo Finance.
+676|Marknad
+677|=
+678|Symbol
+679|=
+680|Diagramlänk
+681|Symbollänk
+682|Sortera efter
+683|Lämna tomt för att behålla din ordning.
+684|Förändring (%)
+685|Förändring (absolut)
+686|Används för varje marknad som saknar en egen. {SYMBOL} ersätts.
+687|=
+688|=
+689|Aktier (gammalt namn)
+690|Det gamla namnet på marknadslistan, som används när ”Marknader” är tomt. Använd helst Marknader.
+691|Reddit
+692|Inlägg från en subreddit.
+693|Subreddit
+694|Utan r/.
+695|=
+696|Populära
+697|På uppgång
+698|Populärast under
+699|Endast för ”Populärast”.
+700|Timme
+701|Vecka
+702|Månad
+703|År
+704|Alla tider
+705|Sök
+706|Fungerar bara med appautentisering (Reddits API-regler).
+707|Kort under varandra
+708|Proxy
+709|Proxy-URL
+710|=
+711|Proxyinställningar
+712|Tillåt ogiltiga certifikat
+713|Tidsgräns
+714|Visa miniatyrer
+715|Visa etiketter
+716|{POST-PATH}, {POST-ID} och {SUBREDDIT} ersätts.
+717|=
+718|Begär via
+719|Hämtar Reddit via en annan adress som måste innehålla {REQUEST-URL}.
+720|=
+721|Appautentisering
+722|En Reddit-app (namn, klient-ID och hemlighet). Ange alla tre eller inga.
+723|Klient-ID
+724|Klienthemlighet
+725|RSS
+726|Poster från ett eller flera RSS- eller Atom-flöden.
+727|Flöden
+728|Flöde
+729|Flödets URL
+730|Använder flödets egen titel när fältet är tomt.
+731|Dölj kategorier
+732|Endast detaljerad lista.
+733|Dölj beskrivningen
+734|Poster från detta flöde
+735|Prefix för postlänkar
+736|Prefix för miniatyrlänkar
+737|Rubriker
+738|Skickas med varje begäran, till exempel Authorization eller X-Api-Key.
+739|Huvud
+740|Detaljerad lista
+741|Kort på rad (stora)
+742|Miniatyrhöjd (rem)
+743|Endast kortlayouter.
+744|Korthöjd (rem)
+745|Titlar på en rad
+746|Behåll flödenas ordning
+747|I stället för att sortera efter datum.
+748|Övervakning
+749|Om dina webbplatser och tjänster är tillgängliga.
+750|Webbplatser
+751|Webbplats
+752|Öppnas när webbplatsen klickas. Kontrolleras också om ingen kontroll-URL har angetts.
+753|Kontroll-URL
+754|Kontrolleras i stället för URL:en, till exempel en intern adress.
+755|Grundläggande autentisering
+756|Fel-URL
+757|Öppnas i stället för URL:en när webbplatsen ligger nere.
+758|Också godkända
+759|Statuskoder som räknas som tillgängliga utöver 200.
+760|Visa bara webbplatser som inte svarar
+761|Lämna tomt för standardlayouten.
+762|Kompakt
+763|Populäraste spelen på Twitch
+764|De mest visade spelen på Twitch.
+765|Utelämna
+766|Spelets slug
+767|=
+768|Twitch-kanaler
+769|Vilka Twitch-kanaler som sänder live.
+770|Kanalnamn
+771|=
+772|Tittare
+773|Live först
+774|Lobsters
+775|Artiklar från lobste.rs eller en annan Lobsters-webbplats.
+776|=
+777|Egen flödes-URL
+778|En JSON-flödes-URL som åsidosätter webbplats, sortering och taggar.
+779|Bara dessa taggar
+780|Tagg
+781|=
+782|Ändringsövervakning
+783|Senaste ändringarna som hittats av changedetection.io.
+784|Bara dessa bevakningar
+785|Lämna tomt för att visa alla bevakningar.
+786|Bevakningens UUID
+787|Instans-URL
+788|API-nyckel
+789|Ändringsförslag, ärenden och incheckningar i ett GitHub-kodförråd.
+790|owner/repo på GitHub.
+791|Ändringsförslag
+792|Hur många som visas. -1 döljer dem.
+793|Ärenden
+794|Incheckningar
+795|Ett sökfält med bang-kommandon som genvägar.
+796|Sökmotor
+797|Ett namn från listan eller en egen URL med {QUERY} där sökningen ska vara.
+798|DuckDuckGo
+799|Google
+800|Bing
+801|Perplexity
+802|Kagi
+803|Startpage
+804|Bang-kommandon
+805|Skriv genvägen före sökningen för att använda en annan webbplats.
+806|Bang-kommando
+807|Genväg
+808|=
+809|{QUERY} ersätts med din sökning.
+810|=
+811|Öppna resultat i en ny flik
+812|Fokusera sökfältet vid inläsning
+813|Platshållare
+814|Tillägg
+815|HTML från din egen tjänst, visad som en widget.
+816|Din tjänsts adress. Den svarar med widgetens HTML.
+817|Innehållstyp
+818|Används när svaret saknar rubriken Widget-Content-Type.
+819|Sökparametrar
+820|Läggs till i URL:en. En parameter med flera värden upprepas.
+821|Parameter
+822|Värde
+823|Ett värde
+824|Flera värden
+825|Tillåt osäker HTML
+826|Tilläggets HTML visas utan sanering. Aktivera bara för en tjänst du litar på.
+827|Grupp (flikar)
+828|Flera widgetar som flikar.
+829|Flikar
+830|Dra widgetar till gruppen på arbetsytan.
+831|DNS-statistik
+832|Statistik från AdGuard Home, Pi-hole eller Technitium.
+833|Tjänst
+834|Glance v0.8.7 godtar inte en tom tjänst (dokumentationen anger pihole som standard).
+835|AdGuard Home
+836|Pi-hole 6+
+837|Pi-hole 5 och äldre
+838|Technitium
+839|=
+840|API-token
+841|Pi-hole 5 och Technitium. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+842|Endast AdGuard Home.
+843|AdGuard Home och Pi-hole 6. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+844|Dölj diagrammet
+845|Dölj mest blockerade domäner
+846|Delad kolumn
+847|Widgetar sida vid sida i lika breda kolumner.
+848|Släpp widgetar bredvid varandra på arbetsytan.
+849|Glance använder minst 2. Alla widgetar får samma bredd.
+850|Eget API
+851|Data från valfritt JSON-API, visade med din egen mall.
+852|Begäran
+853|Mall
+854|Adressen att hämta från. Utan den renderas mallen fortfarande, men utan data.
+855|=
+856|Metod
+857|GET som standard, POST när en meddelandekropp anges.
+858|Typ av meddelandekropp
+859|JSON
+860|Meddelandekroppen skickas som JSON.
+861|Meddelandekroppen måste vara en sträng.
+862|Meddelandekropp
+863|Skickas med begäran. Valfritt YAML-värde, som skickas som JSON om typen inte är text.
+864|Kontrollera inte att svaret är JSON
+865|Delförfrågningar
+866|Fler förfrågningar. Använd dem i mallen med .Subrequest "name".
+867|Alternativ
+868|Värden för mallen, läses med .Options.StringOr "name" "default".
+869|Alternativ
+870|HTML med Go-malluttryck. Svaret är .JSON.
+871|Ingen ram runt widgeten
+872|Docker-containrar
+873|Dina containrar och om de körs.
+874|Dölj om de inte är märkta
+875|Visa bara containrar med glance.hide=false.
+876|Bara körande containrar
+877|Kategori
+878|Bara containrar med denna glance.category-etikett.
+879|Docker-socket
+880|En sökväg eller tcp://host:2375 för ett fjärranslutet Docker-API.
+881|=
+882|Städa upp containernamn
+883|Containeretiketter
+884|Glance-etiketter (name, url, icon, description, …) per container utan att ändra Docker.
+885|Etiketter
+886|Serverstatistik
+887|CPU-, minnes- och diskanvändning för denna eller andra servrar.
+888|Servrar
+889|Lämna tomt för servern som Glance körs på.
+890|CPU-temperatursensor
+891|Ett sensornamn från `glance sensors:print`.
+892|Dölj diskar som inte listas
+893|Diskar
+894|Monteringspunkt
+895|Dölj växlingsutrymme
+896|Denna server
+897|Fjärrserver (Glance-agent)
+898|Agent-URL
+899|Endast fjärrservrar.
+900|Agenttoken
+901|Endast fjärrservrar. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+902|Att göra
+903|En uppgiftslista som lagras i webbläsaren.
+904|List-ID
+905|Listor med samma ID delar sina poster.
+500|Bredden på toppnavigeringen på datorer. Följer sidans bredd när fältet är tomt.
+501|Visa sidhuvudet på telefoner
+502|Dölj navigeringen på datorer
+503|Centrera kolumnerna vertikalt
+504|Redigerat på arbetsytan.
+505|Kolumner
+506|Kolumn
+507|Storlek
+508|Liten
+509|Widgetar
+510|Lyssningsadress
+511|Lämna tomt. Ange bara detta om Glance måste lyssna på ett visst nätverksgränssnitt.
+512|Lyssningsport (inuti containern)
+513|Vanligen 8080. Ändra Dockers portmappning för att nå Glance via en annan port.
+514|Bakom en omvänd proxy
+515|Läs klientens adress från X-Forwarded-For (krävs för inloggningens frekvensgränser bakom en proxy).
+516|Resursmapp
+517|En mapp som Glance visar på /assets/ (enligt Glance).
+518|=
+519|Bassökväg
+520|Bara när en omvänd proxy visar Glance under en sökväg, till exempel example.com/glance. Börjar med /.
+521|till exempel /glance
+522|Signerar inloggningssessioner. En ändring loggar ut alla.
+523|Klartext. Använd helst en lösenordshash.
+524|Lösenordshash
+525|En bcrypt-hash.
+526|Dokument
+527|Skript här körs på varje sida i instrumentpanelen.
+528|Bakgrund
+529|=
+530|Primär
+531|=
+532|Positiv
+533|Samma som primär när fältet är tomt.
+534|Negativ
+535|=
+536|Ljust tema
+537|Kontrast
+538|Textmättnad
+539|Egen CSS-fil
+540|=
+541|Dölj temaväljaren
+542|Förinställningar
+543|Förinställningens namn
+544|Dölj sidfoten
+545|Egen sidfot (HTML)
+546|Logotyptext
+547|=
+548|Logotypbild
+549|Ersätter logotyptexten.
+550|Favicon
+551|Appnamn
+552|Glance
+553|Appikon
+554|Används när instrumentpanelen installeras som app.
+555|Appbakgrund
+556|En CSS-färg som används när instrumentpanelen installeras som app. När fältet är tomt används temats bakgrund.
+557|=
+558|Slug
+559|Navigeringsbredd på datorer
+560|Visa sidhuvudet på mobila enheter
+561|Dölj navigeringen på datorer
+562|Centrera vertikalt
+563|Kalender
+564|En månadskalender.
+565|Veckan börjar på
+566|Måndag
+567|Tisdag
+568|Onsdag
+569|Torsdag
+570|Fredag
+571|Lördag
+572|Söndag
+573|Kalender (äldre)
+574|Den äldre kalenderwidgeten. Använd Kalender för nya sidor.
+575|Aktuell dag
+576|Aktuellt veckonummer
+577|Aktuellt månadsnamn
+578|Aktuellt år
+579|Dagar
+580|Dag
+581|Veckan börjar på söndag
+582|Klocka
+583|Tiden här och i andra tidszoner.
+584|12 timmar
+585|24 timmar
+586|Andra tidszoner
+587|Annan tidszon
+588|Tidszon
+589|Ett namn från tz-databasen.
+590|=
+591|Etikett
+592|Hem
+593|Väder
+594|Aktuellt väder och de närmaste timmarna från Open-Meteo.
+595|Visa
+596|Plats
+597|Ett ortnamn. Lägg till landet om namnet inte är unikt.
+598|Amsterdam, Nederländerna
+599|Visa områdets namn
+600|Dölj platsen
+601|Enheter
+602|Metriska (°C)
+603|Brittiska (°F)
+604|Bokmärken
+605|Grupper med länkar.
+606|Grupper
+607|Grupp
+608|Gruppnamn
+609|Färg
+610|Använder temats primärfärg när fältet är tomt.
+611|Öppna länkar på samma flik
+612|Dölj pilarna
+613|Länkmål
+614|=
+615|Länkar
+616|Länk
+617|si:name (Simple Icons), di:name (Dashboard Icons), sh:name (selfh.st), mdi:name eller en bild-URL. Börja med ”auto-invert ” för att invertera i ljusa teman.
+618|Dölj pilen
+619|Iframe
+620|En annan webbsida inuti en widget.
+621|Sidans URL
+622|=
+623|Sidan måste tillåta visning i en ram (utan X-Frame-Options).
+624|Höjd (px)
+625|I Glance v0.8.7 blir höjden 50 px om den saknas (dokumentationen anger 300). Ange därför höjden.
+626|HTML
+627|Din egen HTML visas som den är.
+628|Denna HTML saneras inte. Skript i den körs på din instrumentpanel.
+629|Hacker News
+630|Topprubriker från Hacker News.
+631|Antal poster
+632|Artiklar
+633|Topp
+634|Nya
+635|Bästa
+636|Sortera sedan efter
+637|Sorterar artiklarna på nytt efter kommentarer och poäng.
+638|Engagemang
+639|Visa före ”Visa mer”
+640|Hur många poster som visas innan resten fälls ihop. -1 visar alla.
+641|Kommentarslänk
+642|Där ett inläggs kommentarer öppnas. {POST-ID} ersätts.
+643|=
+644|Utgåvor
+645|Senaste utgåvorna från projekt på GitHub, GitLab, Codeberg och Docker Hub.
+646|Kodförråd
+647|Kodförråd
+648|owner/repo för GitHub. Börja med gitlab:, dockerhub: eller codeberg: för andra källor.
+649|=
+650|Kodförråd med alternativ
+651|Inkludera förhandsutgåvor
+652|GitHub-token
+653|Höjer GitHubs anropsgräns. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+654|GitLab-token
+655|Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+656|Visa källans ikon
+657|Videor
+658|Senaste videorna från YouTube-kanaler och spellistor.
+659|Videolänk

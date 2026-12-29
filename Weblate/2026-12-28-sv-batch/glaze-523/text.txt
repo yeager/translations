@@ -1,0 +1,906 @@
+Rad {{line}}: {{text}}
+tom
+Aliaset *{{alias}} saknar ett matchande ankare &{{alias}}
+Konfigurationen kräver minst en sida
+En sida kräver minst en kolumn
+En sida får ha högst {{max}} kolumner
+Kolumnstorleken måste vara ”small” eller ”full”, inte {{size}}
+En sida kräver 1 eller 2 ”full”-kolumner, denna har {{count}}
+En grupp kan inte innehålla en {{type}}
+Huvudwidgetar kan inte delas. Placera split-column i en kolumn i stället
+En sida kräver minst en fullstor kolumn, så denna måste förbli fullstor.
+En sida får ha högst två fullstora kolumner. Gör en annan mindre först.
+”{{slug}}” är reserverat av Glance. Välj en annan URL-sökväg.
+Sida {{page}} använder redan URL-sökvägen ”{{slug}}”. Glance skulle bara visa en av dem.
+Värden måste anges som text.
+Värden är adressen som Glance lyssnar på, ingen URL. Lämna tomt för att lyssna på alla adresser.
+Värden innehåller [ utan avslutande ].
+Värden har hakparenteser men ingen giltig IPv6-adress inuti.
+Skriv en IPv6-adress inom hakparenteser, till exempel [{{host}}]. Glance lägger till porten efteråt.
+Värden måste vara en IP-adress eller ett värdnamn. Lämna tomt för att lyssna på alla adresser.
+Porten måste vara ett heltal från 1 till 65535.
+Bas-URL måste börja med / (till exempel /glance) eller vara en fullständig http(s)-URL.
+Glance körs i en container. Detta är porten inuti containern. Dockers portmappning skickar fortfarande trafik till den gamla porten, så Glance går inte att nå. Ändra portmappningen i stället.
+{{widget}} kräver ett värde för ”{{option}}”
+{{widget}} kräver ett värde för ”{{option}}” i {{list}}, post {{item}}
+Okänt alternativ ”{{key}}”; Glance ignorerar det
+Okänt alternativ ”{{key}}”. Menade du ”{{suggestion}}”?
+Glances validering är avstängd – ange GLANCE_BIN
+Glance: {{output}}
+Glance: {{output}} (kan inte kontrolleras här)
+{{reference}} läser en fil där Glance körs. Den kan inte kontrolleras här
+Glances resursmapp kan inte kontrolleras här. Ange GLAZE_ASSETS_PATH så att Glaze kan kontrollera den.
+GLAZE_ASSETS_PATH finns inte inuti Glaze, så Glances resursmapp kan inte kontrolleras.
+GLANCE_BIN kan inte köras. Glances validering hoppades över
+Glances validering av konfigurationen tog för lång tid
+Glances validering kunde inte köras: {{reason}}
+En smal sida får ha högst {{max}} kolumner
+Platsen finns inte i konfigurationen.
+Den delen av konfigurationen har ändrats. Försök igen.
+Positionen finns inte längre. Försök igen.
+Den här delen av YAML-filen är skriven på ett sätt som redigeraren inte kan ändra. Använd kodvyn.
+Den här widgeten är ett alias (*name). Redigera den förankrade widgeten i stället.
+Alternativet är inte angivet här.
+Värdet kommer från en sammanslagningsnyckel (<<: *anchor). Om du ändrar det här ändras ankaret. Använd kodvyn.
+Värdet är ett alias (*name). Om du ändrar det ändras det förankrade värdet. Använd kodvyn.
+En widget kan inte flyttas dit.
+”{{key}}” är redan angivet här.
+Det skulle bryta mot en av Glances layoutregler.
+Ändringen skulle göra YAML ogiltig.
+Ändringen skulle göra YAML ogiltig: {{detail}}
+Ändringen skulle göra YAML ogiltig: alias *{{alias}} saknar ett matchande ankare &{{alias}}
+huvudwidgetar
+kolumn {{number}}
+split-column i {{where}}
+grupp i {{where}}
+Släpp för att lägga till ”{{name}}”
+Släpp för att flytta ”{{name}}”
+lägg till ”{{name}}”
+flytta ”{{name}}”
+sida vid sida
+Tryck på blanksteg eller Enter för att lyfta en widget. Flytta den med piltangenterna, släpp med blanksteg eller Enter och avbryt med Escape.
+inget släppområde
+{{list}}, sida vid sida, före widgeten på position {{position}}
+{{list}}, sida vid sida, efter widgeten på position {{position}}
+{{list}}, position {{position}}
+widget
+Lyfte {{name}}.
+{{name}} placeras i {{where}}.
+{{name}} släpptes i {{where}}.
+{{name}} släpptes utanför ett släppområde.
+Flytten av {{name}} avbröts.
+Det går inte att nå Glaze-API:t. Körs servern?
+Det går inte att nå Glaze-API:t. Dina ändringar finns kvar här.
+Avbruten
+API:t skickade ett oväntat svar
+API:t svarade {{status}}
+{{name}} ändrades på disken sedan den lästes in. Läs in Glaze på nytt för att hämta den nya versionen.
+{{name}}: {{message}}
+För många misslyckade försök. Försök igen om {{count}} minut.
+För många misslyckade försök. Försök igen om {{count}} minuter.
+Logga in för att använda Glaze
+För många misslyckade inloggningar. Försök igen senare.
+Glaze skickade en begäran som servern inte förstår. Läs in sidan på nytt och försök igen.
+Fel användarnamn eller lösenord.
+Filen ändrades på disken sedan den lästes in
+Glance kan inte använda denna konfiguration
+Ändringen kräver bekräftelse
+Filen hittades inte
+Det gick inte att läsa eller skriva filen: {{reason}}
+Ogiltigt filnamn
+Konfigurationen använder inte filen
+Konfigurationen saknar server.assets-path
+server.assets-path ligger utanför konfigurationsmappen. I Docker måste du även montera Glances resursmapp i Glaze och ange sökvägen i GLAZE_ASSETS_PATH (se README).
+Filen är inte UTF-8-text
+Filen är större än 1 MB
+Glance kräver ett lösenord på minst {{min}} tecken
+Ett lösenord får vara högst {{max}} byte långt (bcrypt ignorerar resten)
+YAML innehåller fel
+Inkludera
+Okänd
+Ny sida
+Ny sida {{number}}
+Namnlös sida
+Design
+Kod
+Förhandsvisning
+Inställningar
+Visa
+{{view}} (Ctrl+{{key}})
+Grundläggande
+Server
+Medier och nyheter
+Avancerat
+widgetbibliotek
+Widgetbibliotek
+Inga widgetar matchar ”<query>{{query}}</query>”.
+Lägg till {{name}}
+Sök widgetar
+Sök widgetar …
+Kolumn {{left}} är redan fullstor och kolumn {{right}} redan liten.
+Kolumn {{left}} är redan liten och kolumn {{right}} redan fullstor.
+Kolumn {{number}} → {{size}}
+Kolumnstorlekar vid kanten mellan kolumn {{left}} och {{right}}
+Dra eller använd piltangenterna för att växla kolumnerna mellan liten och fullstor
+ingen typ
+{{type}} · {{count}} flik
+{{type}} · {{count}} flikar
+{{type}} · {{count}} widget
+{{type}} · {{count}} widgetar
+{{type}} · alias
+Lägg till en widget i {{list}}
+Widget
+Konfigurationen har inga sidor ännu.
+Sida {{name}}
+Sidan kommer från <file>{{file}}</file> och kan inte redigeras här.
+YAML innehåller fel. Design visar den senaste giltiga versionen.
+Öppna kod
+YAML i kodvyn innehåller fel. Rätta dem där innan du redigerar här.
+{{column}}, {{size}}
+ingen storlek
+Storlek på {{column}}: {{size}}
+Ta bort kolumn …
+Ta bort {{column}}?
+Ta bort kolumn
+Dess {{count}} widget tas också bort. Inget skrivs till disken förrän du publicerar.
+Dess {{count}} widgetar tas också bort. Inget skrivs till disken förrän du publicerar.
+Oförändrat:
+Huvudwidgetar
+släpp en widget här för att visa den ovanför alla kolumner
+{{count}} kolumn · {{fraction}} vardera
+{{count}} kolumner · {{fraction}} vardera
+Glance placerar dessa widgetar som ett murverk där varje widget hamnar i den kortaste kolumnen. Glaze visar dem i läsordning, rad för rad.
+ungefärlig layout
+Alla {{count}} widgetar i denna split-column får denna bredd (Glance ritar lika breda kolumner).
+Glance ritar lika breda kolumner, så resten av raden förblir tom.
+Bredd på {{name}}
+{{fraction}} av split-column, {{count}} kolumn, delas av alla dess widgetar
+{{fraction}} av split-column, {{count}} kolumner, delas av alla dess widgetar
+Dra för att ändra storlek: ½, ⅓ eller ¼ (alla widgetar i denna split-column)
+Bara en widget återstod i split-column, så den gjordes om till en vanlig widget.
+Flikar för {{name}}
+grupp
+Inga flikar ännu. Släpp en widget här.
+dragbar flik
+Sidinställningar
+{{count}} kolumn
+{{count}} kolumner
+Lägg till kolumn
+Duplicera {{name}}
+Duplicera
+Ta bort {{name}}
+Ta bort (Del)
+Flytta {{name}}
+Glance kräver ett användarnamn med minst {{count}} tecken.
+Glance kräver ett användarnamn med minst {{count}} tecken.
+Det finns redan en användare ”{{name}}”.
+Namn med punkter eller enbart siffror kan läggas till i kodvyn.
+En ny hemlig nyckel anges. När du publicerar loggas alla ut från Glance.
+Hemlig nyckel
+Signerar Glances inloggningssessioner. Glance behöver en nyckel så snart det finns användare. Om den ändras loggas alla ut.
+Glance tillåter inte användare utan en hemlig nyckel. Skapa en nedan.
+Ange:
+Eller {{env}} för att hålla nyckeln utanför glance.yml.
+Skapa en ny nyckel
+Ersätta den hemliga nyckeln?
+När du publicerar måste alla som är inloggade i Glance logga in igen.
+Användare
+Glance visar alla sidor för alla användare och har ingen åtkomststyrning per sida.
+Inga användare: alla som når Glance ser instrumentpanelen.
+Glance behöver en hemlig nyckel för användarna, så en skapades.
+Nytt namn för {{name}}
+Byt namn
+Spara namn
+Ta bort
+Lösenordshash från <hash>{{hash}}</hash>.
+Lösenord angivet (bcrypt-hash <hash>{{hash}}</hash>).
+Lösenordet lagras i klartext. Ange det igen för att lagra en hash i stället.
+Inget lösenord: Glance nekar användaren tills ett lösenord har angetts.
+Nytt lösenord för {{name}}
+Ange lösenord
+Minst {{count}} tecken
+Minst {{count}} tecken
+Beräknar hash …
+Lägg till en användare
+Användarnamn
+Lösenord för {{name}}
+Lösenord för den nya användaren
+Lägg till användare
+GLANCE_URL är inte angivet, så Glaze visar ingen direktförhandsvisning. Alternativen påverkar inte Glaze.
+Glaze öppnar Glance på {{url}}, men Glance skulle lyssna på port {{port}}. Uppdatera GLANCE_URL när du publicerar detta.
+Med bas-URL {{base}} flyttas Glances sidor till den sökvägen. Även GLANCE_URL ({{url}}) kan behöva ändras.
+Inställningsavsnitt
+YAML i kodvyn innehåller fel. Rätta dem där innan du ändrar inställningarna.
+Där Glance lyssnar i sin egen container eller på sin egen dator. För att nå Glance via en annan adress eller port ändrar du Dockers portmappning eller omvända proxy.
+Inloggning
+Glances egen inloggning: användare och hemlig nyckel.
+Dokumenthuvud
+Extra HTML i varje sidas <head>.
+Profilering
+Logotyp, sidfot, favicon och appnamn.
+Tema
+Färger, kontrast och temaförinställningar.
+Skript här körs på varje sida i instrumentpanelen för alla som öppnar den. Lägg bara till kod du litar på.
+Extra <head>-HTML
+Till exempel en <link> till ett typsnitt, en <meta>-tagg eller ett skript som Glazes knapp för sidredigering.
+Avbryt
+Stäng
+Ångra
+Stäng
+Försök igen
+Läser in …
+Autentisering avstängd (utveckling)
+Glaze v{{version}}: GLAZE_AUTH=off, alla som når Glaze kan redigera konfigurationen. Endast för utveckling.
+Kommer snart
+Osparade ändringar
+Glance kom inte tillbaka efter ändringen
+Fel lyssningsadress eller port kan hindra Glance från att starta eller få det att lyssna där Dockers portmappning inte når fram.
+Om du ångrar försvinner även dina opublicerade ändringar.
+Ångra senaste publiceringen
+Ångrar …
+glance.yml ändrades sedan publiceringen, så den ångrades inte. Rätta det i kodvyn.
+Sidnamn
+den här sidan
+Åtgärder för sidan {{name}}
+Flytta åt vänster
+Flytta åt höger
+Ta bort sida …
+Ta bort ”<name>{{name}}</name>”?
+Ta bort sida
+Sidan och alla dess kolumner och widgetar tas bort från konfigurationen. Inget skrivs till disken förrän du publicerar.
+Sidor
+Inkludera {{number}}
+Sida {{number}}
+Sida
+En sida behöver ett namn.
+Publicerad
+Publicera (Ctrl+S)
+Publicerar …
+Inga ändringar att publicera
+Publicera
+Publiceringen misslyckades
+Inget skrevs. {{message}}
+Filen ändrades på disken
+Läs in på nytt
+Filen saknas
+Skriv över
+Någon har redigerat <file>glance.yml</file> sedan du öppnade den.
+<strong>Läs in på nytt</strong> hämtar deras version och kastar dina opublicerade ändringar. <strong>Skriv över</strong> ersätter deras version med din.
+Publicera ändringar
+Kontrollerar konfigurationen …
+Rätta felen först eller välj Publicera ändå
+Bekräfta varningen först
+Publicera ändå
+Filer som ändras
+Inget har ändrats.
+{{count}} fil kommer att skrivas:
+{{count}} filer kommer att skrivas:
+Validering
+Det gick inte att kontrollera konfigurationen: {{message}}. Servern kontrollerar den igen när du publicerar.
+{{count}} fel
+{{count}} fel
+{{count}} varning
+{{count}} varningar
+klart att publicera.
+YAML kan inte läsas och kan därför inte publiceras ens med Publicera ändå.
+Öppna kodvyn
+Jag förstår att Glance kan bli onåbart. Publicera ändringen ändå.
+Språk
+Inloggad som {{user}}
+Inloggad som
+Logga ut
+Logga ut med opublicerade ändringar?
+Dina ändringar har ännu inte publicerats. Om du loggar ut nu försvinner de.
+{{fraction}} · {{count}} kolumn
+{{fraction}} · {{count}} kolumner
+Visa {{panel}}
+Dölj {{panel}}
+Ändra storlek på {{panel}}
+Dra för att ändra storlek · dubbelklicka för att återställa
+Ändra storlek på kod och förhandsvisning
+Källa för {{file}}
+Rätta: {{to}}
+rad {{line}} · {{language}}
+Visa förhandsvisning
+YAML-fel:
+Resursfiler kan inte redigeras här: {{reason}}
+Filer
+(osparad)
+Problem
+Kontrollerar …
+Inga problem hittades.
+fel:
+varning:
+anmärkning:
+Rad {{line}}:
+Rätta: byt namn från {{from}} till {{to}}
+Rätta
+Så ställer du in det
+Validering är inte tillgänglig: {{message}}
+Inte inläst
+Stil
+YAML
+Granskare
+granskare
+Välj en widget för att se dess inställningar eller klicka på sidans titel för sidinställningarna.
+Smala sidor har högst 2 kolumner. Standardsidor och breda sidor har högst 3.
+Sidan kommer från <file>{{file}}</file>. Redigera den filen i stället.
+Glance använder /{{slug}} när detta är tomt.
+Skriv ”{{slug}}” i konfigurationen
+Widgetens YAML kan inte visas.
+Widgetens YAML
+Endast läsning här.
+Redigera i kodvyn
+Anslut direktförhandsvisningen
+Ange var webbläsaren når Glance genom att ställa in <code>GLANCE_URL</code> i exempelvis <code>.env</code>:
+Starta sedan om Glaze-servern.
+Förhandsvisningen visar den publicerade konfigurationen. Om Glance har inloggning loggar du in en gång i förhandsvisningen.
+Direktförhandsvisning
+Väntar på att Glance ska laddas om …
+Glance omladdat · {{time}}
+Enhet
+Dator
+Telefon (390 px)
+Läs in förhandsvisningen på nytt
+Dölj förhandsvisningen
+Glance-förhandsvisning: {{page}}
+första sidan
+Förhandsvisningen visar den senast publicerade versionen.
+Osparade ändringar syns inte ännu. Publicera för att se dem.
+Läser in glance.yml …
+Det gick inte att öppna konfigurationen
+Startar Glaze …
+Det går inte att nå Glaze
+Logga in på Glaze
+Användarnamn
+Lösenord
+Loggar in …
+Logga in
+Logga in igen
+Din session avslutades. Logga in igen för att fortsätta. Dina opublicerade ändringar finns kvar.
+Kommer från en YAML-sammanslagningsnyckel (<<: *anchor)
+ärvd
+Åsidosätt
+Tips: skriv {{env}} här för att hålla nyckeln utanför glance.yml.
+Dölj {{label}}
+Visa {{label}}
+Dölj
+Visa
+Standard
+Standard ({{value}})
+{{value}} (standard)
+Glances standard
+Glances standard ({{value}})
+Glances standard: {{value}}.
+Anpassad …
+{{label}} (anpassad)
+Fler alternativ
+Separera värden med kommatecken.
+Glance läser detta från {{reference}}
+Widgeten kommer från en annan fil: <file>{{file}}</file>. Glaze kan ännu inte redigera inkluderade filer.
+Widgeten är ett YAML-alias (<code>*name</code>) och visar en annan widgets inställningar. Redigera den widgeten eller ändra posten i YAML.
+till exempel 90s, 2h
+Varje sekund
+Var {{count}} sekund
+Varje minut
+Var {{count}} minut
+Varje timme
+Var {{count}} timme
+Varje dag
+Var {{count}} dag
+{{count}} sekund
+{{count}} sekunder
+{{count}} minut
+{{count}} minuter
+{{count}} timme
+{{count}} timmar
+{{count}} dag
+{{count}} dagar
+{{label}}: källa
+Bild-URL
+till exempel {{example}}
+Invertera i ljusa teman
+{{label}}: välj en färg
+nyans mättnad ljushet
+{{label}} i hex
+Flytta upp {{name}}
+Flytta ned {{name}}
+Ta bort {{name}}
+Lägg till {{item}}
+{{item}} {{number}}
+Ny {{label}} för {{key}}
+Redigera denna på YAML-fliken
+Byt namn på {{key}}
+Ta bort {{key}}
+Namn
+Lägg till
+Ange ett namn först.
+”{{key}}” finns redan i listan.
+Namn med punkter eller enbart siffror kan läggas till på YAML-fliken.
+Text
+Tal
+Ja/nej
+Lista
+Karta
+{{label}}: typ
+Ta bort {{label}} {{number}}
+Ny nyckel i {{label}}
+Ny nyckel
+Lägg till post
+Fliknamn
+till exempel my-card
+Övriga alternativ
+Glance känner inte igen dessa för {{widget}}. De lämnas som de är. Ändra dem på <yaml>YAML-fliken</yaml>.
+Glance känner inte igen denna widgettyp. De lämnas som de är. Ändra dem på <yaml>YAML-fliken</yaml>.
+Widgetar i en grupp är flikar och delar på gruppens bredd.
+Huvudwidgetar kan inte delas. De ligger kvar på en rad ovanför kolumnerna.
+Kolumner sida vid sida
+Bredd
+Full
+Full bredd
+{{fraction}} bredd, {{count}} kolumn
+{{fraction}} bredd, {{count}} kolumner
+{{count}} widget i denna split-column delar på bredden. Glance ritar lika breda kolumner.
+Alla {{count}} widgetar i denna split-column delar på bredden. Glance ritar lika breda kolumner.
+Ensam i sin split-column: resten av raden förblir tom tills du släpper en widget bredvid.
+Glance har ingen bredd per widget. ½, ⅓ och ¼ placerar den i en split-column.
+Placera widgetarna under varandra igen
+Denna split-column ligger i en annan split-column som bestämmer dess yttre bredd.
+Snabbguide till mallar
+ett värde från svaret (även .Int, .Float, .Bool)
+en lista att gå igenom med range
+om ett värde finns
+svaret på en delförfrågan
+ett värde från options
+”för 2 tim sedan”, som uppdateras
+1 234 och 1,2k
+aritmetik
+texthjälpfunktioner
+Glances egna CSS-klasser
+Containernamn
+Visningsnamn
+URL
+Beskrivning
+Ikon
+Dölj denna container
+Öppna på samma flik
+Överordnad
+Värdet glance.id för containern som denna ska visas under.
+Id
+{{label}}: ange text
+{{label}}: ange ett heltal
+{{label}}: använd {{min}} eller mer
+{{label}}: ange ett tal
+{{label}}: formuläret stöds inte
+{{label}}: använd true eller false
+{{label}}: använd en lista
+{{label}}: använd namn med värden
+{{label}} krävs
+Använd ett tal och en enhet: 30s, 5m, 1h eller 1d
+Börja adressen med http:// eller https://
+Ange ett heltal
+Använd {{min}} eller mer
+Använd ett av följande: {{values}}
+Använd nyans mättnad ljushet, till exempel 240 13 95
+Använd true eller false
+Typ
+Titel
+Titellänk
+Öppnas när du klickar på titeln.
+Dölj huvudet
+CSS-klass
+Läggs till på widgeten för din egen CSS.
+Uppdatering
+Hur länge Glance behåller data innan de hämtas igen.
+URL-sökväg
+Skapas från namnet om fältet är tomt.
+Smala
+Högst 2 kolumner.
+Breda
+Navigeringsbredd
+Var en video öppnas. {VIDEO-ID} ersätts.
+https://www.youtube.com/watch?v={VIDEO-ID}
+Layout
+Kort på rad
+Rutnät med kort
+Rader före ”Visa mer”
+För rutnätslayouten. -1 visar allt.
+Kanaler
+YouTube-kanalernas ID (de börjar med UC).
+Kanal-ID
+UCXuqSBlHAE6Xw-yeJA0Tunw
+Spellistor
+Spellistans ID
+Inkludera Shorts
+Marknader
+Aktie- och kryptopriser från Yahoo Finance.
+Marknad
+S&P 500
+Symbol
+SPY
+Diagramlänk
+Symbollänk
+Sortera efter
+Lämna tomt för att behålla din ordning.
+Förändring (%)
+Förändring (absolut)
+Används för varje marknad som saknar en egen. {SYMBOL} ersätts.
+https://www.tradingview.com/chart/?symbol={SYMBOL}
+https://www.google.com/search?q={SYMBOL}
+Aktier (gammalt namn)
+Det gamla namnet på marknadslistan, som används när ”Marknader” är tomt. Använd helst Marknader.
+Reddit
+Inlägg från en subreddit.
+Subreddit
+Utan r/.
+selfhosted
+Populära
+På uppgång
+Populärast under
+Endast för ”Populärast”.
+Timme
+Vecka
+Månad
+År
+Alla tider
+Sök
+Fungerar bara med appautentisering (Reddits API-regler).
+Kort under varandra
+Proxy
+Proxy-URL
+http://user:pass@proxy:8080
+Proxyinställningar
+Tillåt ogiltiga certifikat
+Tidsgräns
+Visa miniatyrer
+Visa etiketter
+{POST-PATH}, {POST-ID} och {SUBREDDIT} ersätts.
+https://www.reddit.com/{POST-PATH}
+Begär via
+Hämtar Reddit via en annan adress som måste innehålla {REQUEST-URL}.
+https://proxy.example.com/?url={REQUEST-URL}
+Appautentisering
+En Reddit-app (namn, klient-ID och hemlighet). Ange alla tre eller inga.
+Klient-ID
+Klienthemlighet
+RSS
+Poster från ett eller flera RSS- eller Atom-flöden.
+Flöden
+Flöde
+Flödets URL
+Använder flödets egen titel när fältet är tomt.
+Dölj kategorier
+Endast detaljerad lista.
+Dölj beskrivningen
+Poster från detta flöde
+Prefix för postlänkar
+Prefix för miniatyrlänkar
+Rubriker
+Skickas med varje begäran, till exempel Authorization eller X-Api-Key.
+Huvud
+Detaljerad lista
+Kort på rad (stora)
+Miniatyrhöjd (rem)
+Endast kortlayouter.
+Korthöjd (rem)
+Titlar på en rad
+Behåll flödenas ordning
+I stället för att sortera efter datum.
+Övervakning
+Om dina webbplatser och tjänster är tillgängliga.
+Webbplatser
+Webbplats
+Öppnas när webbplatsen klickas. Kontrolleras också om ingen kontroll-URL har angetts.
+Kontroll-URL
+Kontrolleras i stället för URL:en, till exempel en intern adress.
+Grundläggande autentisering
+Fel-URL
+Öppnas i stället för URL:en när webbplatsen ligger nere.
+Också godkända
+Statuskoder som räknas som tillgängliga utöver 200.
+Visa bara webbplatser som inte svarar
+Lämna tomt för standardlayouten.
+Kompakt
+Populäraste spelen på Twitch
+De mest visade spelen på Twitch.
+Utelämna
+Spelets slug
+just-chatting
+Twitch-kanaler
+Vilka Twitch-kanaler som sänder live.
+Kanalnamn
+theprimeagen
+Tittare
+Live först
+Lobsters
+Artiklar från lobste.rs eller en annan Lobsters-webbplats.
+https://lobste.rs/
+Egen flödes-URL
+En JSON-flödes-URL som åsidosätter webbplats, sortering och taggar.
+Bara dessa taggar
+Tagg
+linux
+Ändringsövervakning
+Senaste ändringarna som hittats av changedetection.io.
+Bara dessa bevakningar
+Lämna tomt för att visa alla bevakningar.
+Bevakningens UUID
+Instans-URL
+API-nyckel
+Ändringsförslag, ärenden och incheckningar i ett GitHub-kodförråd.
+owner/repo på GitHub.
+Ändringsförslag
+Hur många som visas. -1 döljer dem.
+Ärenden
+Incheckningar
+Ett sökfält med bang-kommandon som genvägar.
+Sökmotor
+Ett namn från listan eller en egen URL med {QUERY} där sökningen ska vara.
+DuckDuckGo
+Google
+Bing
+Perplexity
+Kagi
+Startpage
+Bang-kommandon
+Skriv genvägen före sökningen för att använda en annan webbplats.
+Bang-kommando
+Genväg
+!yt
+{QUERY} ersätts med din sökning.
+https://www.youtube.com/results?search_query={QUERY}
+Öppna resultat i en ny flik
+Fokusera sökfältet vid inläsning
+Platshållare
+Tillägg
+HTML från din egen tjänst, visad som en widget.
+Din tjänsts adress. Den svarar med widgetens HTML.
+Innehållstyp
+Används när svaret saknar rubriken Widget-Content-Type.
+Sökparametrar
+Läggs till i URL:en. En parameter med flera värden upprepas.
+Parameter
+Värde
+Ett värde
+Flera värden
+Tillåt osäker HTML
+Tilläggets HTML visas utan sanering. Aktivera bara för en tjänst du litar på.
+Grupp (flikar)
+Flera widgetar som flikar.
+Flikar
+Dra widgetar till gruppen på arbetsytan.
+DNS-statistik
+Statistik från AdGuard Home, Pi-hole eller Technitium.
+Tjänst
+Glance v0.8.7 godtar inte en tom tjänst (dokumentationen anger pihole som standard).
+AdGuard Home
+Pi-hole 6+
+Pi-hole 5 och äldre
+Technitium
+http://pihole.local
+API-token
+Pi-hole 5 och Technitium. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+Endast AdGuard Home.
+AdGuard Home och Pi-hole 6. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+Dölj diagrammet
+Dölj mest blockerade domäner
+Delad kolumn
+Widgetar sida vid sida i lika breda kolumner.
+Släpp widgetar bredvid varandra på arbetsytan.
+Glance använder minst 2. Alla widgetar får samma bredd.
+Eget API
+Data från valfritt JSON-API, visade med din egen mall.
+Begäran
+Mall
+Adressen att hämta från. Utan den renderas mallen fortfarande, men utan data.
+https://api.example.com/v1/status
+Metod
+GET som standard, POST när en meddelandekropp anges.
+Typ av meddelandekropp
+JSON
+Meddelandekroppen skickas som JSON.
+Meddelandekroppen måste vara en sträng.
+Meddelandekropp
+Skickas med begäran. Valfritt YAML-värde, som skickas som JSON om typen inte är text.
+Kontrollera inte att svaret är JSON
+Delförfrågningar
+Fler förfrågningar. Använd dem i mallen med .Subrequest "name".
+Alternativ
+Värden för mallen, läses med .Options.StringOr "name" "default".
+Alternativ
+HTML med Go-malluttryck. Svaret är .JSON.
+Ingen ram runt widgeten
+Docker-containrar
+Dina containrar och om de körs.
+Dölj om de inte är märkta
+Visa bara containrar med glance.hide=false.
+Bara körande containrar
+Kategori
+Bara containrar med denna glance.category-etikett.
+Docker-socket
+En sökväg eller tcp://host:2375 för ett fjärranslutet Docker-API.
+/var/run/docker.sock
+Städa upp containernamn
+Containeretiketter
+Glance-etiketter (name, url, icon, description, …) per container utan att ändra Docker.
+Etiketter
+Serverstatistik
+CPU-, minnes- och diskanvändning för denna eller andra servrar.
+Servrar
+Lämna tomt för servern som Glance körs på.
+CPU-temperatursensor
+Ett sensornamn från `glance sensors:print`.
+Dölj diskar som inte listas
+Diskar
+Monteringspunkt
+Dölj växlingsutrymme
+Denna server
+Fjärrserver (Glance-agent)
+Agent-URL
+Endast fjärrservrar.
+Agenttoken
+Endast fjärrservrar. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+Att göra
+En uppgiftslista som lagras i webbläsaren.
+List-ID
+Listor med samma ID delar sina poster.
+Bredden på toppnavigeringen på datorer. Följer sidans bredd när fältet är tomt.
+Visa sidhuvudet på telefoner
+Dölj navigeringen på datorer
+Centrera kolumnerna vertikalt
+Redigerat på arbetsytan.
+Kolumner
+Kolumn
+Storlek
+Liten
+Widgetar
+Lyssningsadress
+Lämna tomt. Ange bara detta om Glance måste lyssna på ett visst nätverksgränssnitt.
+Lyssningsport (inuti containern)
+Vanligen 8080. Ändra Dockers portmappning för att nå Glance via en annan port.
+Bakom en omvänd proxy
+Läs klientens adress från X-Forwarded-For (krävs för inloggningens frekvensgränser bakom en proxy).
+Resursmapp
+En mapp som Glance visar på /assets/ (enligt Glance).
+/app/assets
+Bassökväg
+Bara när en omvänd proxy visar Glance under en sökväg, till exempel example.com/glance. Börjar med /.
+till exempel /glance
+Signerar inloggningssessioner. En ändring loggar ut alla.
+Klartext. Använd helst en lösenordshash.
+Lösenordshash
+En bcrypt-hash.
+Dokument
+Skript här körs på varje sida i instrumentpanelen.
+Bakgrund
+240 8 9
+Primär
+43 50 70
+Positiv
+Samma som primär när fältet är tomt.
+Negativ
+0 70 70
+Ljust tema
+Kontrast
+Textmättnad
+Egen CSS-fil
+/assets/custom.css
+Dölj temaväljaren
+Förinställningar
+Förinställningens namn
+Dölj sidfoten
+Egen sidfot (HTML)
+Logotyptext
+G
+Logotypbild
+Ersätter logotyptexten.
+Favicon
+Appnamn
+Glance
+Appikon
+Används när instrumentpanelen installeras som app.
+Appbakgrund
+En CSS-färg som används när instrumentpanelen installeras som app. När fältet är tomt används temats bakgrund.
+#151519
+Slug
+Navigeringsbredd på datorer
+Visa sidhuvudet på mobila enheter
+Dölj navigeringen på datorer
+Centrera vertikalt
+Kalender
+En månadskalender.
+Veckan börjar på
+Måndag
+Tisdag
+Onsdag
+Torsdag
+Fredag
+Lördag
+Söndag
+Kalender (äldre)
+Den äldre kalenderwidgeten. Använd Kalender för nya sidor.
+Aktuell dag
+Aktuellt veckonummer
+Aktuellt månadsnamn
+Aktuellt år
+Dagar
+Dag
+Veckan börjar på söndag
+Klocka
+Tiden här och i andra tidszoner.
+12 timmar
+24 timmar
+Andra tidszoner
+Annan tidszon
+Tidszon
+Ett namn från tz-databasen.
+Europe/Amsterdam
+Etikett
+Hem
+Väder
+Aktuellt väder och de närmaste timmarna från Open-Meteo.
+Visa
+Plats
+Ett ortnamn. Lägg till landet om namnet inte är unikt.
+Amsterdam, Nederländerna
+Visa områdets namn
+Dölj platsen
+Enheter
+Metriska (°C)
+Brittiska (°F)
+Bokmärken
+Grupper med länkar.
+Grupper
+Grupp
+Gruppnamn
+Färg
+Använder temats primärfärg när fältet är tomt.
+Öppna länkar på samma flik
+Dölj pilarna
+Länkmål
+_blank
+Länkar
+Länk
+si:name (Simple Icons), di:name (Dashboard Icons), sh:name (selfh.st), mdi:name eller en bild-URL. Börja med ”auto-invert ” för att invertera i ljusa teman.
+Dölj pilen
+Iframe
+En annan webbsida inuti en widget.
+Sidans URL
+https://example.com
+Sidan måste tillåta visning i en ram (utan X-Frame-Options).
+Höjd (px)
+I Glance v0.8.7 blir höjden 50 px om den saknas (dokumentationen anger 300). Ange därför höjden.
+HTML
+Din egen HTML visas som den är.
+Denna HTML saneras inte. Skript i den körs på din instrumentpanel.
+Hacker News
+Topprubriker från Hacker News.
+Antal poster
+Artiklar
+Topp
+Nya
+Bästa
+Sortera sedan efter
+Sorterar artiklarna på nytt efter kommentarer och poäng.
+Engagemang
+Visa före ”Visa mer”
+Hur många poster som visas innan resten fälls ihop. -1 visar alla.
+Kommentarslänk
+Där ett inläggs kommentarer öppnas. {POST-ID} ersätts.
+https://news.ycombinator.com/item?id={POST-ID}
+Utgåvor
+Senaste utgåvorna från projekt på GitHub, GitLab, Codeberg och Docker Hub.
+Kodförråd
+Kodförråd
+owner/repo för GitHub. Börja med gitlab:, dockerhub: eller codeberg: för andra källor.
+glanceapp/glance
+Kodförråd med alternativ
+Inkludera förhandsutgåvor
+GitHub-token
+Höjer GitHubs anropsgräns. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+GitLab-token
+Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml.
+Visa källans ikon
+Videor
+Senaste videorna från YouTube-kanaler och spellistor.
+Videolänk

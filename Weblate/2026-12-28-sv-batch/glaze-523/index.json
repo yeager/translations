@@ -1,0 +1,6570 @@
+[
+  {
+    "id": 0,
+    "source": "Line {{line}}: {{text}}",
+    "contexts": [
+      "app.problems.atLine"
+    ]
+  },
+  {
+    "id": 1,
+    "source": "empty",
+    "contexts": [
+      "app.problems.emptySize"
+    ]
+  },
+  {
+    "id": 2,
+    "source": "Alias *{{alias}} has no matching anchor &{{alias}}",
+    "contexts": [
+      "app.problems.unresolved-alias"
+    ]
+  },
+  {
+    "id": 3,
+    "source": "The config needs at least one page",
+    "contexts": [
+      "app.problems.no-pages"
+    ]
+  },
+  {
+    "id": 4,
+    "source": "A page needs at least one column",
+    "contexts": [
+      "app.problems.no-columns"
+    ]
+  },
+  {
+    "id": 5,
+    "source": "A page can have at most {{max}} columns",
+    "contexts": [
+      "app.problems.too-many-columns"
+    ]
+  },
+  {
+    "id": 6,
+    "source": "Column size must be \"small\" or \"full\", not {{size}}",
+    "contexts": [
+      "app.problems.invalid-column-size"
+    ]
+  },
+  {
+    "id": 7,
+    "source": "A page needs 1 or 2 \"full\" columns, this one has {{count}}",
+    "contexts": [
+      "app.problems.full-column-count"
+    ]
+  },
+  {
+    "id": 8,
+    "source": "A group can't contain a {{type}}",
+    "contexts": [
+      "app.problems.nested-group"
+    ]
+  },
+  {
+    "id": 9,
+    "source": "Head widgets can't be split; put the split-column in a column instead",
+    "contexts": [
+      "app.problems.split-in-head"
+    ]
+  },
+  {
+    "id": 10,
+    "source": "A page needs at least one full column, so this one has to stay full.",
+    "contexts": [
+      "app.problems.column-needs-full"
+    ]
+  },
+  {
+    "id": 11,
+    "source": "A page can have at most two full columns; make another one small first.",
+    "contexts": [
+      "app.problems.column-too-many-full"
+    ]
+  },
+  {
+    "id": 12,
+    "source": "\"{{slug}}\" is reserved by Glance; pick another URL path.",
+    "contexts": [
+      "app.problems.slug-reserved"
+    ]
+  },
+  {
+    "id": 13,
+    "source": "Page {{page}} already uses the URL path \"{{slug}}\"; Glance would only show one of them.",
+    "contexts": [
+      "app.problems.slug-taken"
+    ]
+  },
+  {
+    "id": 14,
+    "source": "Host must be text.",
+    "contexts": [
+      "app.problems.host-not-text"
+    ]
+  },
+  {
+    "id": 15,
+    "source": "Host is the address Glance listens on, not a URL. Leave it empty to listen everywhere.",
+    "contexts": [
+      "app.problems.host-is-url"
+    ]
+  },
+  {
+    "id": 16,
+    "source": "Host has a [ without a closing ].",
+    "contexts": [
+      "app.problems.host-unclosed-bracket"
+    ]
+  },
+  {
+    "id": 17,
+    "source": "Host has brackets, but no valid IPv6 address inside them.",
+    "contexts": [
+      "app.problems.host-bad-ipv6"
+    ]
+  },
+  {
+    "id": 18,
+    "source": "Write an IPv6 address in brackets, e.g. [{{host}}]. Glance adds the port after it.",
+    "contexts": [
+      "app.problems.host-ipv6-needs-brackets"
+    ]
+  },
+  {
+    "id": 19,
+    "source": "Host must be an IP address or a host name. Leave it empty to listen everywhere.",
+    "contexts": [
+      "app.problems.host-invalid"
+    ]
+  },
+  {
+    "id": 20,
+    "source": "Port must be a whole number from 1 to 65535.",
+    "contexts": [
+      "app.problems.port-invalid"
+    ]
+  },
+  {
+    "id": 21,
+    "source": "Base URL must start with / (e.g. /glance) or be a full http(s) URL.",
+    "contexts": [
+      "app.problems.base-url-invalid"
+    ]
+  },
+  {
+    "id": 22,
+    "source": "Glance runs in a container. This is the port inside the container. Your Docker port mapping still sends traffic to the old port, so Glance will be unreachable. Change the port mapping instead.",
+    "contexts": [
+      "app.problems.listen-in-container"
+    ]
+  },
+  {
+    "id": 23,
+    "source": "{{widget}} needs a value for “{{option}}”",
+    "contexts": [
+      "app.problems.missing-option"
+    ]
+  },
+  {
+    "id": 24,
+    "source": "{{widget}} needs a value for “{{option}}” in {{list}}, item {{item}}",
+    "contexts": [
+      "app.problems.missing-option-in-list"
+    ]
+  },
+  {
+    "id": 25,
+    "source": "Unknown option \"{{key}}\"; Glance ignores it",
+    "contexts": [
+      "app.problems.unknown-option"
+    ]
+  },
+  {
+    "id": 26,
+    "source": "Unknown option \"{{key}}\". Did you mean \"{{suggestion}}\"?",
+    "contexts": [
+      "app.problems.unknown-option-suggestion"
+    ]
+  },
+  {
+    "id": 27,
+    "source": "Glance validation is off — set GLANCE_BIN",
+    "contexts": [
+      "app.problems.glance-validation-off"
+    ]
+  },
+  {
+    "id": 28,
+    "source": "Glance: {{output}}",
+    "contexts": [
+      "app.problems.glance-output"
+    ]
+  },
+  {
+    "id": 29,
+    "source": "Glance: {{output}} (can't be checked here)",
+    "contexts": [
+      "app.problems.glance-output-machine"
+    ]
+  },
+  {
+    "id": 30,
+    "source": "{{reference}} reads a file where Glance runs; it can't be checked here",
+    "contexts": [
+      "app.problems.glance-reads-file"
+    ]
+  },
+  {
+    "id": 31,
+    "source": "Glance's assets folder can't be checked here. Set GLAZE_ASSETS_PATH so Glaze can check it.",
+    "contexts": [
+      "app.problems.assets-unchecked"
+    ]
+  },
+  {
+    "id": 32,
+    "source": "GLAZE_ASSETS_PATH doesn't exist inside Glaze, so Glance's assets folder can't be checked.",
+    "contexts": [
+      "app.problems.assets-path-missing"
+    ]
+  },
+  {
+    "id": 33,
+    "source": "GLANCE_BIN can't be run; Glance validation was skipped",
+    "contexts": [
+      "app.problems.glance-unrunnable"
+    ]
+  },
+  {
+    "id": 34,
+    "source": "Glance took too long to validate the config",
+    "contexts": [
+      "app.problems.glance-timeout"
+    ]
+  },
+  {
+    "id": 35,
+    "source": "Glance validation failed to run: {{reason}}",
+    "contexts": [
+      "app.problems.glance-failed"
+    ]
+  },
+  {
+    "id": 36,
+    "source": "A slim page can have at most {{max}} columns",
+    "contexts": [
+      "app.problems.too-many-columns-slim"
+    ]
+  },
+  {
+    "id": 37,
+    "source": "That place doesn't exist in the config.",
+    "contexts": [
+      "app.editErrors.invalid-path"
+    ]
+  },
+  {
+    "id": 38,
+    "source": "That part of the config has changed. Try again.",
+    "contexts": [
+      "app.editErrors.not-found"
+    ]
+  },
+  {
+    "id": 39,
+    "source": "That position doesn't exist anymore. Try again.",
+    "contexts": [
+      "app.editErrors.index-out-of-range"
+    ]
+  },
+  {
+    "id": 40,
+    "source": "This part of the YAML is written in a way the editor can't change. Use the Code view.",
+    "contexts": [
+      "app.editErrors.unsupported-structure"
+    ]
+  },
+  {
+    "id": 41,
+    "source": "This widget is an alias (*name); edit the anchored widget instead.",
+    "contexts": [
+      "app.editErrors.widget-is-alias"
+    ]
+  },
+  {
+    "id": 42,
+    "source": "That option isn't set here.",
+    "contexts": [
+      "app.editErrors.option-not-found"
+    ]
+  },
+  {
+    "id": 43,
+    "source": "This value comes from a merge key (<<: *anchor); changing it here would change the anchor. Use the Code view.",
+    "contexts": [
+      "app.editErrors.option-inherited"
+    ]
+  },
+  {
+    "id": 44,
+    "source": "This value is an alias (*name); changing it would change the anchored value. Use the Code view.",
+    "contexts": [
+      "app.editErrors.option-is-alias"
+    ]
+  },
+  {
+    "id": 45,
+    "source": "A widget can't be moved there.",
+    "contexts": [
+      "app.editErrors.invalid-move"
+    ]
+  },
+  {
+    "id": 46,
+    "source": "“{{key}}” is already set here.",
+    "contexts": [
+      "app.editErrors.duplicate-key"
+    ]
+  },
+  {
+    "id": 47,
+    "source": "That would break one of Glance's layout rules.",
+    "contexts": [
+      "app.editErrors.layout-violation"
+    ]
+  },
+  {
+    "id": 48,
+    "source": "That change would break the YAML.",
+    "contexts": [
+      "app.editErrors.invalid-result"
+    ]
+  },
+  {
+    "id": 49,
+    "source": "That change would break the YAML: {{detail}}",
+    "contexts": [
+      "app.editErrors.invalid-result-detail"
+    ]
+  },
+  {
+    "id": 50,
+    "source": "That change would break the YAML: alias *{{alias}} has no matching anchor &{{alias}}",
+    "contexts": [
+      "app.editErrors.invalid-result-alias"
+    ]
+  },
+  {
+    "id": 51,
+    "source": "head widgets",
+    "contexts": [
+      "app.dnd.list.head"
+    ]
+  },
+  {
+    "id": 52,
+    "source": "column {{number}}",
+    "contexts": [
+      "app.dnd.list.column"
+    ]
+  },
+  {
+    "id": 53,
+    "source": "split-column in {{where}}",
+    "contexts": [
+      "app.dnd.list.splitIn"
+    ]
+  },
+  {
+    "id": 54,
+    "source": "group in {{where}}",
+    "contexts": [
+      "app.dnd.list.groupIn"
+    ]
+  },
+  {
+    "id": 55,
+    "source": "Drop to add “{{name}}”",
+    "contexts": [
+      "app.dnd.dropToAdd"
+    ]
+  },
+  {
+    "id": 56,
+    "source": "Drop to move “{{name}}”",
+    "contexts": [
+      "app.dnd.dropToMove"
+    ]
+  },
+  {
+    "id": 57,
+    "source": "add “{{name}}”",
+    "contexts": [
+      "app.dnd.add"
+    ]
+  },
+  {
+    "id": 58,
+    "source": "move “{{name}}”",
+    "contexts": [
+      "app.dnd.move"
+    ]
+  },
+  {
+    "id": 59,
+    "source": "side by side",
+    "contexts": [
+      "app.dnd.sideBySide"
+    ]
+  },
+  {
+    "id": 60,
+    "source": "To pick up a widget, press Space or Enter. Use the arrow keys to move it, Space or Enter to drop it, and Escape to cancel.",
+    "contexts": [
+      "app.dnd.instructions"
+    ]
+  },
+  {
+    "id": 61,
+    "source": "no drop area",
+    "contexts": [
+      "app.dnd.announce.nowhere"
+    ]
+  },
+  {
+    "id": 62,
+    "source": "{{list}}, side by side, before the widget at position {{position}}",
+    "contexts": [
+      "app.dnd.announce.besideBefore"
+    ]
+  },
+  {
+    "id": 63,
+    "source": "{{list}}, side by side, after the widget at position {{position}}",
+    "contexts": [
+      "app.dnd.announce.besideAfter"
+    ]
+  },
+  {
+    "id": 64,
+    "source": "{{list}}, position {{position}}",
+    "contexts": [
+      "app.dnd.announce.position"
+    ]
+  },
+  {
+    "id": 65,
+    "source": "widget",
+    "contexts": [
+      "app.dnd.announce.widget"
+    ]
+  },
+  {
+    "id": 66,
+    "source": "Picked up {{name}}.",
+    "contexts": [
+      "app.dnd.announce.pickedUp"
+    ]
+  },
+  {
+    "id": 67,
+    "source": "{{name}} will be placed in {{where}}.",
+    "contexts": [
+      "app.dnd.announce.willPlace"
+    ]
+  },
+  {
+    "id": 68,
+    "source": "{{name}} was dropped in {{where}}.",
+    "contexts": [
+      "app.dnd.announce.dropped"
+    ]
+  },
+  {
+    "id": 69,
+    "source": "{{name}} was dropped outside a drop area.",
+    "contexts": [
+      "app.dnd.announce.droppedOutside"
+    ]
+  },
+  {
+    "id": 70,
+    "source": "Moving {{name}} was cancelled.",
+    "contexts": [
+      "app.dnd.announce.cancelled"
+    ]
+  },
+  {
+    "id": 71,
+    "source": "Can't reach the Glaze API. Is the server running?",
+    "contexts": [
+      "app.api.unreachable"
+    ]
+  },
+  {
+    "id": 72,
+    "source": "Can't reach the Glaze API. Your changes are still here.",
+    "contexts": [
+      "app.api.unreachableKept"
+    ]
+  },
+  {
+    "id": 73,
+    "source": "Cancelled",
+    "contexts": [
+      "app.api.aborted"
+    ]
+  },
+  {
+    "id": 74,
+    "source": "The API sent an unexpected response",
+    "contexts": [
+      "app.api.badResponse"
+    ]
+  },
+  {
+    "id": 75,
+    "source": "The API answered {{status}}",
+    "contexts": [
+      "app.api.status"
+    ]
+  },
+  {
+    "id": 76,
+    "source": "{{name}} changed on disk since it was loaded. Reload Glaze to get the new version.",
+    "contexts": [
+      "app.api.fileConflict"
+    ]
+  },
+  {
+    "id": 77,
+    "source": "{{name}}: {{message}}",
+    "contexts": [
+      "app.api.fileError"
+    ]
+  },
+  {
+    "id": 78,
+    "source": "Too many failed attempts. Try again in {{count}} minute.",
+    "contexts": [
+      "app.api.tooManyAttempts_one"
+    ]
+  },
+  {
+    "id": 79,
+    "source": "Too many failed attempts. Try again in {{count}} minutes.",
+    "contexts": [
+      "app.api.tooManyAttempts_other"
+    ]
+  },
+  {
+    "id": 80,
+    "source": "Log in to use Glaze",
+    "contexts": [
+      "app.api.unauthorized"
+    ]
+  },
+  {
+    "id": 81,
+    "source": "Too many failed logins. Try again later.",
+    "contexts": [
+      "app.api.rate-limited"
+    ]
+  },
+  {
+    "id": 82,
+    "source": "Glaze sent a request the server doesn't understand. Reload the page and try again.",
+    "contexts": [
+      "app.api.bad-request"
+    ]
+  },
+  {
+    "id": 83,
+    "source": "Wrong username or password.",
+    "contexts": [
+      "app.api.invalid-credentials"
+    ]
+  },
+  {
+    "id": 84,
+    "source": "The file changed on disk since it was loaded",
+    "contexts": [
+      "app.api.conflict"
+    ]
+  },
+  {
+    "id": 85,
+    "source": "Glance can't use this config",
+    "contexts": [
+      "app.api.invalid"
+    ]
+  },
+  {
+    "id": 86,
+    "source": "This change needs a confirmation",
+    "contexts": [
+      "app.api.unconfirmed"
+    ]
+  },
+  {
+    "id": 87,
+    "source": "The file wasn't found",
+    "contexts": [
+      "app.api.not-found"
+    ]
+  },
+  {
+    "id": 88,
+    "source": "The file couldn't be read or written: {{reason}}",
+    "contexts": [
+      "app.api.io-error"
+    ]
+  },
+  {
+    "id": 89,
+    "source": "Invalid file name",
+    "contexts": [
+      "app.api.invalid-name"
+    ]
+  },
+  {
+    "id": 90,
+    "source": "The config doesn't use this file",
+    "contexts": [
+      "app.api.not-referenced"
+    ]
+  },
+  {
+    "id": 91,
+    "source": "The config has no server.assets-path",
+    "contexts": [
+      "app.api.no-assets-path"
+    ]
+  },
+  {
+    "id": 92,
+    "source": "server.assets-path is outside the config's folder. In Docker, mount Glance's assets folder into Glaze as well and set GLAZE_ASSETS_PATH to it (see the README).",
+    "contexts": [
+      "app.api.outside-config-folder"
+    ]
+  },
+  {
+    "id": 93,
+    "source": "The file isn't UTF-8 text",
+    "contexts": [
+      "app.api.not-text"
+    ]
+  },
+  {
+    "id": 94,
+    "source": "The file is larger than 1 MB",
+    "contexts": [
+      "app.api.too-large"
+    ]
+  },
+  {
+    "id": 95,
+    "source": "Glance needs a password of at least {{min}} characters",
+    "contexts": [
+      "app.api.too-short"
+    ]
+  },
+  {
+    "id": 96,
+    "source": "A password can be at most {{max}} bytes (bcrypt ignores the rest)",
+    "contexts": [
+      "app.api.too-long"
+    ]
+  },
+  {
+    "id": 97,
+    "source": "The YAML has errors",
+    "contexts": [
+      "app.api.invalidYaml"
+    ]
+  },
+  {
+    "id": 98,
+    "source": "Include",
+    "contexts": [
+      "app.widget.include"
+    ]
+  },
+  {
+    "id": 99,
+    "source": "Unknown",
+    "contexts": [
+      "app.widget.unknownType"
+    ]
+  },
+  {
+    "id": 100,
+    "source": "New page",
+    "contexts": [
+      "app.page.newName"
+    ]
+  },
+  {
+    "id": 101,
+    "source": "New page {{number}}",
+    "contexts": [
+      "app.page.newNameNumbered"
+    ]
+  },
+  {
+    "id": 102,
+    "source": "Untitled page",
+    "contexts": [
+      "app.page.untitled"
+    ]
+  },
+  {
+    "id": 103,
+    "source": "Design",
+    "contexts": [
+      "app.views.design"
+    ]
+  },
+  {
+    "id": 104,
+    "source": "Code",
+    "contexts": [
+      "app.views.code",
+      "app.code.label"
+    ]
+  },
+  {
+    "id": 105,
+    "source": "Preview",
+    "contexts": [
+      "app.views.preview"
+    ]
+  },
+  {
+    "id": 106,
+    "source": "Settings",
+    "contexts": [
+      "app.views.settings",
+      "app.inspector.tabs.settings"
+    ]
+  },
+  {
+    "id": 107,
+    "source": "View",
+    "contexts": [
+      "app.views.label"
+    ]
+  },
+  {
+    "id": 108,
+    "source": "{{view}} (Ctrl+{{key}})",
+    "contexts": [
+      "app.views.shortcut"
+    ]
+  },
+  {
+    "id": 109,
+    "source": "Basics",
+    "contexts": [
+      "app.library.groups.basics"
+    ]
+  },
+  {
+    "id": 110,
+    "source": "Server",
+    "contexts": [
+      "app.library.groups.server",
+      "app.settings.sections.server.name",
+      "fields.config.server.label",
+      "fields.widget.server-stats.fields.servers.item.label"
+    ]
+  },
+  {
+    "id": 111,
+    "source": "Media & news",
+    "contexts": [
+      "app.library.groups.media"
+    ]
+  },
+  {
+    "id": 112,
+    "source": "Advanced",
+    "contexts": [
+      "app.library.groups.advanced"
+    ]
+  },
+  {
+    "id": 113,
+    "source": "widget library",
+    "contexts": [
+      "app.library.panelName"
+    ]
+  },
+  {
+    "id": 114,
+    "source": "Widget library",
+    "contexts": [
+      "app.library.label"
+    ]
+  },
+  {
+    "id": 115,
+    "source": "No widgets match “<query>{{query}}</query>”.",
+    "contexts": [
+      "app.library.noMatch"
+    ]
+  },
+  {
+    "id": 116,
+    "source": "Add {{name}}",
+    "contexts": [
+      "app.library.add"
+    ]
+  },
+  {
+    "id": 117,
+    "source": "Search widgets",
+    "contexts": [
+      "app.library.searchLabel"
+    ]
+  },
+  {
+    "id": 118,
+    "source": "Search widgets…",
+    "contexts": [
+      "app.library.searchPlaceholder"
+    ]
+  },
+  {
+    "id": 119,
+    "source": "Column {{left}} is already full and column {{right}} already small.",
+    "contexts": [
+      "app.canvas.columnEdge.alreadyFullSmall"
+    ]
+  },
+  {
+    "id": 120,
+    "source": "Column {{left}} is already small and column {{right}} already full.",
+    "contexts": [
+      "app.canvas.columnEdge.alreadySmallFull"
+    ]
+  },
+  {
+    "id": 121,
+    "source": "Column {{number}} → {{size}}",
+    "contexts": [
+      "app.canvas.columnEdge.plan"
+    ]
+  },
+  {
+    "id": 122,
+    "source": "Column sizes around the edge between column {{left}} and {{right}}",
+    "contexts": [
+      "app.canvas.columnEdge.label"
+    ]
+  },
+  {
+    "id": 123,
+    "source": "Drag (or use the arrow keys) to switch the columns between small and full",
+    "contexts": [
+      "app.canvas.columnEdge.title"
+    ]
+  },
+  {
+    "id": 124,
+    "source": "no type",
+    "contexts": [
+      "app.canvas.subtitle.noType"
+    ]
+  },
+  {
+    "id": 125,
+    "source": "{{type}} · {{count}} tab",
+    "contexts": [
+      "app.canvas.subtitle.tabs_one"
+    ]
+  },
+  {
+    "id": 126,
+    "source": "{{type}} · {{count}} tabs",
+    "contexts": [
+      "app.canvas.subtitle.tabs_other"
+    ]
+  },
+  {
+    "id": 127,
+    "source": "{{type}} · {{count}} widget",
+    "contexts": [
+      "app.canvas.subtitle.widgets_one"
+    ]
+  },
+  {
+    "id": 128,
+    "source": "{{type}} · {{count}} widgets",
+    "contexts": [
+      "app.canvas.subtitle.widgets_other"
+    ]
+  },
+  {
+    "id": 129,
+    "source": "{{type}} · alias",
+    "contexts": [
+      "app.canvas.subtitle.alias"
+    ]
+  },
+  {
+    "id": 130,
+    "source": "Add a widget to {{list}}",
+    "contexts": [
+      "app.canvas.addWidget.label"
+    ]
+  },
+  {
+    "id": 131,
+    "source": "Widget",
+    "contexts": [
+      "app.canvas.addWidget.trigger"
+    ]
+  },
+  {
+    "id": 132,
+    "source": "This config has no pages yet.",
+    "contexts": [
+      "app.canvas.noPages"
+    ]
+  },
+  {
+    "id": 133,
+    "source": "Page {{name}}",
+    "contexts": [
+      "app.canvas.pageLabel"
+    ]
+  },
+  {
+    "id": 134,
+    "source": "This page comes from <file>{{file}}</file> and can't be edited here.",
+    "contexts": [
+      "app.canvas.includedPage"
+    ]
+  },
+  {
+    "id": 135,
+    "source": "YAML has errors — Design shows the last valid version.",
+    "contexts": [
+      "app.canvas.codeError.title"
+    ]
+  },
+  {
+    "id": 136,
+    "source": "Open Code",
+    "contexts": [
+      "app.canvas.codeError.open"
+    ]
+  },
+  {
+    "id": 137,
+    "source": "The YAML in the Code view has errors. Fix them there before editing here.",
+    "contexts": [
+      "app.canvas.codeError.blocked"
+    ]
+  },
+  {
+    "id": 138,
+    "source": "{{column}}, {{size}}",
+    "contexts": [
+      "app.canvas.column.label"
+    ]
+  },
+  {
+    "id": 139,
+    "source": "no size",
+    "contexts": [
+      "app.canvas.column.noSize"
+    ]
+  },
+  {
+    "id": 140,
+    "source": "Size of {{column}}: {{size}}",
+    "contexts": [
+      "app.canvas.columnSize.label"
+    ]
+  },
+  {
+    "id": 141,
+    "source": "Remove column…",
+    "contexts": [
+      "app.canvas.columnSize.remove"
+    ]
+  },
+  {
+    "id": 142,
+    "source": "Remove {{column}}?",
+    "contexts": [
+      "app.canvas.columnSize.removeTitle"
+    ]
+  },
+  {
+    "id": 143,
+    "source": "Remove column",
+    "contexts": [
+      "app.canvas.columnSize.removeConfirm"
+    ]
+  },
+  {
+    "id": 144,
+    "source": "Its {{count}} widget is removed too. Nothing is written to disk until you publish.",
+    "contexts": [
+      "app.canvas.columnSize.removeBody_one"
+    ]
+  },
+  {
+    "id": 145,
+    "source": "Its {{count}} widgets are removed too. Nothing is written to disk until you publish.",
+    "contexts": [
+      "app.canvas.columnSize.removeBody_other"
+    ]
+  },
+  {
+    "id": 146,
+    "source": "Not changed:",
+    "contexts": [
+      "app.canvas.notChanged"
+    ]
+  },
+  {
+    "id": 147,
+    "source": "Head widgets",
+    "contexts": [
+      "app.canvas.head.label",
+      "fields.page.head-widgets.label",
+      "fields.config.pages.item.fields.head-widgets.label"
+    ]
+  },
+  {
+    "id": 148,
+    "source": "drop a widget here to show it above all columns",
+    "contexts": [
+      "app.canvas.head.empty"
+    ]
+  },
+  {
+    "id": 149,
+    "source": "{{count}} column · {{fraction}} each",
+    "contexts": [
+      "app.canvas.split.columns_one"
+    ]
+  },
+  {
+    "id": 150,
+    "source": "{{count}} columns · {{fraction}} each",
+    "contexts": [
+      "app.canvas.split.columns_other"
+    ]
+  },
+  {
+    "id": 151,
+    "source": "Glance places these widgets as masonry: each goes in the shortest column. Glaze shows them in reading order, row by row.",
+    "contexts": [
+      "app.canvas.split.approximateTitle"
+    ]
+  },
+  {
+    "id": 152,
+    "source": "approximate layout",
+    "contexts": [
+      "app.canvas.split.approximate"
+    ]
+  },
+  {
+    "id": 153,
+    "source": "All {{count}} widgets in this split-column get this width (Glance draws equal columns).",
+    "contexts": [
+      "app.canvas.split.sharedWidth"
+    ]
+  },
+  {
+    "id": 154,
+    "source": "Glance draws equal columns, so the rest of the row stays empty.",
+    "contexts": [
+      "app.canvas.split.equalColumns"
+    ]
+  },
+  {
+    "id": 155,
+    "source": "Width of {{name}}",
+    "contexts": [
+      "app.canvas.split.widthOf"
+    ]
+  },
+  {
+    "id": 156,
+    "source": "{{fraction}} of the split-column, {{count}} column, shared by all its widgets",
+    "contexts": [
+      "app.canvas.split.valueText_one"
+    ]
+  },
+  {
+    "id": 157,
+    "source": "{{fraction}} of the split-column, {{count}} columns, shared by all its widgets",
+    "contexts": [
+      "app.canvas.split.valueText_other"
+    ]
+  },
+  {
+    "id": 158,
+    "source": "Drag to resize: ½, ⅓ or ¼ (all widgets in this split-column)",
+    "contexts": [
+      "app.canvas.split.handleTitle"
+    ]
+  },
+  {
+    "id": 159,
+    "source": "The split-column had one widget left, so it was turned back into a normal widget.",
+    "contexts": [
+      "app.canvas.split.dissolved"
+    ]
+  },
+  {
+    "id": 160,
+    "source": "Tabs of {{name}}",
+    "contexts": [
+      "app.canvas.group.tabsOf"
+    ]
+  },
+  {
+    "id": 161,
+    "source": "group",
+    "contexts": [
+      "app.canvas.group.fallbackName"
+    ]
+  },
+  {
+    "id": 162,
+    "source": "No tabs yet: drop a widget here.",
+    "contexts": [
+      "app.canvas.group.empty"
+    ]
+  },
+  {
+    "id": 163,
+    "source": "draggable tab",
+    "contexts": [
+      "app.canvas.group.tabRole"
+    ]
+  },
+  {
+    "id": 164,
+    "source": "Page settings",
+    "contexts": [
+      "app.canvas.pageSettings"
+    ]
+  },
+  {
+    "id": 165,
+    "source": "{{count}} column",
+    "contexts": [
+      "app.canvas.columnCount_one"
+    ]
+  },
+  {
+    "id": 166,
+    "source": "{{count}} columns",
+    "contexts": [
+      "app.canvas.columnCount_other"
+    ]
+  },
+  {
+    "id": 167,
+    "source": "Add column",
+    "contexts": [
+      "app.canvas.addColumn"
+    ]
+  },
+  {
+    "id": 168,
+    "source": "Duplicate {{name}}",
+    "contexts": [
+      "app.canvas.widget.duplicateLabel"
+    ]
+  },
+  {
+    "id": 169,
+    "source": "Duplicate",
+    "contexts": [
+      "app.canvas.widget.duplicate"
+    ]
+  },
+  {
+    "id": 170,
+    "source": "Delete {{name}}",
+    "contexts": [
+      "app.canvas.widget.deleteLabel"
+    ]
+  },
+  {
+    "id": 171,
+    "source": "Delete (Del)",
+    "contexts": [
+      "app.canvas.widget.delete"
+    ]
+  },
+  {
+    "id": 172,
+    "source": "Move {{name}}",
+    "contexts": [
+      "app.canvas.widget.move"
+    ]
+  },
+  {
+    "id": 173,
+    "source": "Glance needs a user name of at least {{count}} character.",
+    "contexts": [
+      "app.settings.auth.usernameTooShort_one"
+    ]
+  },
+  {
+    "id": 174,
+    "source": "Glance needs a user name of at least {{count}} characters.",
+    "contexts": [
+      "app.settings.auth.usernameTooShort_other"
+    ]
+  },
+  {
+    "id": 175,
+    "source": "There already is a user “{{name}}”.",
+    "contexts": [
+      "app.settings.auth.usernameTaken"
+    ]
+  },
+  {
+    "id": 176,
+    "source": "Names with dots or only digits can be added in the Code view.",
+    "contexts": [
+      "app.settings.auth.usernameInCode"
+    ]
+  },
+  {
+    "id": 177,
+    "source": "A new secret key is set. Publishing logs everyone out of Glance.",
+    "contexts": [
+      "app.settings.auth.newKeySet"
+    ]
+  },
+  {
+    "id": 178,
+    "source": "Secret key",
+    "contexts": [
+      "app.settings.auth.secretKey",
+      "fields.config.auth.fields.secret-key.label"
+    ]
+  },
+  {
+    "id": 179,
+    "source": "Signs Glance's login sessions. Glance needs one as soon as there are users; changing it logs everyone out.",
+    "contexts": [
+      "app.settings.auth.secretKeyIntro"
+    ]
+  },
+  {
+    "id": 180,
+    "source": "Glance refuses users without a secret key. Generate one below.",
+    "contexts": [
+      "app.settings.auth.keyNeeded"
+    ]
+  },
+  {
+    "id": 181,
+    "source": "Set:",
+    "contexts": [
+      "app.settings.auth.keySet"
+    ]
+  },
+  {
+    "id": 182,
+    "source": "Or {{env}} to keep it out of glance.yml.",
+    "contexts": [
+      "app.settings.auth.keyHint"
+    ]
+  },
+  {
+    "id": 183,
+    "source": "Generate a new key",
+    "contexts": [
+      "app.settings.auth.generate"
+    ]
+  },
+  {
+    "id": 184,
+    "source": "Replace the secret key?",
+    "contexts": [
+      "app.settings.auth.replaceTitle"
+    ]
+  },
+  {
+    "id": 185,
+    "source": "Once you publish, everyone who is logged in to Glance has to log in again.",
+    "contexts": [
+      "app.settings.auth.replaceBody"
+    ]
+  },
+  {
+    "id": 186,
+    "source": "Users",
+    "contexts": [
+      "app.settings.auth.users",
+      "fields.config.auth.fields.users.label"
+    ]
+  },
+  {
+    "id": 187,
+    "source": "Glance shows every page to every user; it has no per-page access.",
+    "contexts": [
+      "app.settings.auth.usersIntro"
+    ]
+  },
+  {
+    "id": 188,
+    "source": "No users: anyone who can reach Glance sees the dashboard.",
+    "contexts": [
+      "app.settings.auth.noUsers"
+    ]
+  },
+  {
+    "id": 189,
+    "source": "Glance needs a secret key for users, so one was generated.",
+    "contexts": [
+      "app.settings.auth.keyGenerated"
+    ]
+  },
+  {
+    "id": 190,
+    "source": "New name for {{name}}",
+    "contexts": [
+      "app.settings.auth.newNameFor"
+    ]
+  },
+  {
+    "id": 191,
+    "source": "Rename",
+    "contexts": [
+      "app.settings.auth.rename",
+      "app.pages.rename",
+      "app.forms.map.rename"
+    ]
+  },
+  {
+    "id": 192,
+    "source": "Save name",
+    "contexts": [
+      "app.settings.auth.saveName"
+    ]
+  },
+  {
+    "id": 193,
+    "source": "Remove",
+    "contexts": [
+      "app.settings.auth.remove"
+    ]
+  },
+  {
+    "id": 194,
+    "source": "Password hash from <hash>{{hash}}</hash>.",
+    "contexts": [
+      "app.settings.auth.hashFromEnv"
+    ]
+  },
+  {
+    "id": 195,
+    "source": "Password set (bcrypt hash <hash>{{hash}}</hash>).",
+    "contexts": [
+      "app.settings.auth.hashSet"
+    ]
+  },
+  {
+    "id": 196,
+    "source": "The password is stored as plain text; set it again to store a hash instead.",
+    "contexts": [
+      "app.settings.auth.plainPassword"
+    ]
+  },
+  {
+    "id": 197,
+    "source": "No password: Glance refuses this user until it has one.",
+    "contexts": [
+      "app.settings.auth.noPassword"
+    ]
+  },
+  {
+    "id": 198,
+    "source": "New password for {{name}}",
+    "contexts": [
+      "app.settings.auth.newPasswordFor"
+    ]
+  },
+  {
+    "id": 199,
+    "source": "Set password",
+    "contexts": [
+      "app.settings.auth.setPassword"
+    ]
+  },
+  {
+    "id": 200,
+    "source": "At least {{count}} character",
+    "contexts": [
+      "app.settings.auth.passwordPlaceholder_one"
+    ]
+  },
+  {
+    "id": 201,
+    "source": "At least {{count}} characters",
+    "contexts": [
+      "app.settings.auth.passwordPlaceholder_other"
+    ]
+  },
+  {
+    "id": 202,
+    "source": "Hashing…",
+    "contexts": [
+      "app.settings.auth.hashing"
+    ]
+  },
+  {
+    "id": 203,
+    "source": "Add a user",
+    "contexts": [
+      "app.settings.auth.addUserTitle"
+    ]
+  },
+  {
+    "id": 204,
+    "source": "User name",
+    "contexts": [
+      "app.settings.auth.userName"
+    ]
+  },
+  {
+    "id": 205,
+    "source": "Password for {{name}}",
+    "contexts": [
+      "app.settings.auth.passwordFor"
+    ]
+  },
+  {
+    "id": 206,
+    "source": "Password for the new user",
+    "contexts": [
+      "app.settings.auth.passwordForNew"
+    ]
+  },
+  {
+    "id": 207,
+    "source": "Add user",
+    "contexts": [
+      "app.settings.auth.addUser"
+    ]
+  },
+  {
+    "id": 208,
+    "source": "GLANCE_URL isn't set, so Glaze shows no live preview; these options don't affect Glaze.",
+    "contexts": [
+      "app.settings.server.noGlanceUrl"
+    ]
+  },
+  {
+    "id": 209,
+    "source": "Glaze opens Glance at {{url}}, but Glance would listen on port {{port}}: update GLANCE_URL when you publish this.",
+    "contexts": [
+      "app.settings.server.portDiffers"
+    ]
+  },
+  {
+    "id": 210,
+    "source": "With a base URL of {{base}}, Glance's pages move under that path; GLANCE_URL ({{url}}) may need it too.",
+    "contexts": [
+      "app.settings.server.baseUrlMoves"
+    ]
+  },
+  {
+    "id": 211,
+    "source": "Settings sections",
+    "contexts": [
+      "app.settings.sectionsLabel"
+    ]
+  },
+  {
+    "id": 212,
+    "source": "The YAML in the Code view has errors. Fix them there before changing settings.",
+    "contexts": [
+      "app.settings.codeError"
+    ]
+  },
+  {
+    "id": 213,
+    "source": "Where Glance listens inside its own container or machine. To reach Glance on another address or port, change your Docker port mapping or reverse proxy, not these.",
+    "contexts": [
+      "app.settings.sections.server.text"
+    ]
+  },
+  {
+    "id": 214,
+    "source": "Login",
+    "contexts": [
+      "app.settings.sections.auth.name",
+      "fields.config.auth.label"
+    ]
+  },
+  {
+    "id": 215,
+    "source": "Glance's own login: users and the secret key.",
+    "contexts": [
+      "app.settings.sections.auth.text"
+    ]
+  },
+  {
+    "id": 216,
+    "source": "Document head",
+    "contexts": [
+      "app.settings.sections.document.name"
+    ]
+  },
+  {
+    "id": 217,
+    "source": "Extra HTML in every page's <head>.",
+    "contexts": [
+      "app.settings.sections.document.text"
+    ]
+  },
+  {
+    "id": 218,
+    "source": "Branding",
+    "contexts": [
+      "app.settings.sections.branding.name",
+      "fields.config.branding.label"
+    ]
+  },
+  {
+    "id": 219,
+    "source": "Logo, footer, favicon and app name.",
+    "contexts": [
+      "app.settings.sections.branding.text"
+    ]
+  },
+  {
+    "id": 220,
+    "source": "Theme",
+    "contexts": [
+      "app.settings.sections.theme.name",
+      "fields.config.theme.label"
+    ]
+  },
+  {
+    "id": 221,
+    "source": "Colors, contrast and theme presets.",
+    "contexts": [
+      "app.settings.sections.theme.text"
+    ]
+  },
+  {
+    "id": 222,
+    "source": "Scripts here run on every page of your dashboard, for everyone who opens it. Only add code you trust.",
+    "contexts": [
+      "app.settings.document.warning"
+    ]
+  },
+  {
+    "id": 223,
+    "source": "Extra <head> HTML",
+    "contexts": [
+      "app.settings.document.label",
+      "fields.config.document.fields.head.label"
+    ]
+  },
+  {
+    "id": 224,
+    "source": "E.g. a <link> to a font, a <meta> tag, or a script such as Glaze's Edit page button.",
+    "contexts": [
+      "app.settings.document.hint"
+    ]
+  },
+  {
+    "id": 225,
+    "source": "Cancel",
+    "contexts": [
+      "app.common.cancel"
+    ]
+  },
+  {
+    "id": 226,
+    "source": "Dismiss",
+    "contexts": [
+      "app.common.dismiss"
+    ]
+  },
+  {
+    "id": 227,
+    "source": "Undo",
+    "contexts": [
+      "app.common.undo",
+      "app.topBar.undo"
+    ]
+  },
+  {
+    "id": 228,
+    "source": "Close",
+    "contexts": [
+      "app.common.close"
+    ]
+  },
+  {
+    "id": 229,
+    "source": "Try again",
+    "contexts": [
+      "app.common.tryAgain"
+    ]
+  },
+  {
+    "id": 230,
+    "source": "Loading…",
+    "contexts": [
+      "app.common.loading"
+    ]
+  },
+  {
+    "id": 231,
+    "source": "Auth off (dev)",
+    "contexts": [
+      "app.topBar.authOff"
+    ]
+  },
+  {
+    "id": 232,
+    "source": "Glaze v{{version}}: GLAZE_AUTH=off, anyone who can reach Glaze can edit the config. Development only.",
+    "contexts": [
+      "app.topBar.authOffTitle"
+    ]
+  },
+  {
+    "id": 233,
+    "source": "Coming soon",
+    "contexts": [
+      "app.topBar.comingSoon"
+    ]
+  },
+  {
+    "id": 234,
+    "source": "Unsaved changes",
+    "contexts": [
+      "app.topBar.unsaved"
+    ]
+  },
+  {
+    "id": 235,
+    "source": "Glance didn't come back after this change",
+    "contexts": [
+      "app.glanceDown.title"
+    ]
+  },
+  {
+    "id": 236,
+    "source": "A wrong listen address or port can stop Glance from starting, or make it listen where your Docker port mapping doesn't reach.",
+    "contexts": [
+      "app.glanceDown.body"
+    ]
+  },
+  {
+    "id": 237,
+    "source": "Undoing also drops your unpublished edits.",
+    "contexts": [
+      "app.glanceDown.dropsEdits"
+    ]
+  },
+  {
+    "id": 238,
+    "source": "Undo last publish",
+    "contexts": [
+      "app.glanceDown.undo"
+    ]
+  },
+  {
+    "id": 239,
+    "source": "Undoing…",
+    "contexts": [
+      "app.glanceDown.undoing"
+    ]
+  },
+  {
+    "id": 240,
+    "source": "glance.yml changed since this publish, so it wasn't undone. Fix it in the Code view.",
+    "contexts": [
+      "app.glanceDown.changedSince"
+    ]
+  },
+  {
+    "id": 241,
+    "source": "Page name",
+    "contexts": [
+      "app.pages.nameLabel"
+    ]
+  },
+  {
+    "id": 242,
+    "source": "this page",
+    "contexts": [
+      "app.pages.thisPage"
+    ]
+  },
+  {
+    "id": 243,
+    "source": "Actions for page {{name}}",
+    "contexts": [
+      "app.pages.actionsFor"
+    ]
+  },
+  {
+    "id": 244,
+    "source": "Move left",
+    "contexts": [
+      "app.pages.moveEarlier"
+    ]
+  },
+  {
+    "id": 245,
+    "source": "Move right",
+    "contexts": [
+      "app.pages.moveLater"
+    ]
+  },
+  {
+    "id": 246,
+    "source": "Delete page…",
+    "contexts": [
+      "app.pages.deleteMenu"
+    ]
+  },
+  {
+    "id": 247,
+    "source": "Delete “<name>{{name}}</name>”?",
+    "contexts": [
+      "app.pages.deleteTitle"
+    ]
+  },
+  {
+    "id": 248,
+    "source": "Delete page",
+    "contexts": [
+      "app.pages.delete"
+    ]
+  },
+  {
+    "id": 249,
+    "source": "The page and all its columns and widgets are removed from the config. Nothing is written to disk until you publish.",
+    "contexts": [
+      "app.pages.deleteBody"
+    ]
+  },
+  {
+    "id": 250,
+    "source": "Pages",
+    "contexts": [
+      "app.pages.tabsLabel",
+      "fields.config.pages.label"
+    ]
+  },
+  {
+    "id": 251,
+    "source": "Include {{number}}",
+    "contexts": [
+      "app.pages.includeNumber"
+    ]
+  },
+  {
+    "id": 252,
+    "source": "Page {{number}}",
+    "contexts": [
+      "app.pages.pageNumber"
+    ]
+  },
+  {
+    "id": 253,
+    "source": "Page",
+    "contexts": [
+      "app.pages.add",
+      "fields.config.pages.item.label"
+    ]
+  },
+  {
+    "id": 254,
+    "source": "A page needs a name.",
+    "contexts": [
+      "app.pages.nameRequired"
+    ]
+  },
+  {
+    "id": 255,
+    "source": "Published",
+    "contexts": [
+      "app.publish.published"
+    ]
+  },
+  {
+    "id": 256,
+    "source": "Publish (Ctrl+S)",
+    "contexts": [
+      "app.publish.buttonTitle"
+    ]
+  },
+  {
+    "id": 257,
+    "source": "Publishing…",
+    "contexts": [
+      "app.publish.publishing"
+    ]
+  },
+  {
+    "id": 258,
+    "source": "No changes to publish",
+    "contexts": [
+      "app.publish.nothingToPublish"
+    ]
+  },
+  {
+    "id": 259,
+    "source": "Publish",
+    "contexts": [
+      "app.publish.button"
+    ]
+  },
+  {
+    "id": 260,
+    "source": "Publish failed",
+    "contexts": [
+      "app.publish.failed"
+    ]
+  },
+  {
+    "id": 261,
+    "source": "Nothing was written. {{message}}",
+    "contexts": [
+      "app.publish.nothingWritten"
+    ]
+  },
+  {
+    "id": 262,
+    "source": "The file changed on disk",
+    "contexts": [
+      "app.publish.conflict.title"
+    ]
+  },
+  {
+    "id": 263,
+    "source": "Reload",
+    "contexts": [
+      "app.publish.conflict.reload"
+    ]
+  },
+  {
+    "id": 264,
+    "source": "The file is missing",
+    "contexts": [
+      "app.publish.conflict.missing"
+    ]
+  },
+  {
+    "id": 265,
+    "source": "Overwrite",
+    "contexts": [
+      "app.publish.conflict.overwrite"
+    ]
+  },
+  {
+    "id": 266,
+    "source": "Someone edited <file>glance.yml</file> since you opened it.",
+    "contexts": [
+      "app.publish.conflict.body"
+    ]
+  },
+  {
+    "id": 267,
+    "source": "<strong>Reload</strong> loads their version and throws away your unpublished changes. <strong>Overwrite</strong> replaces their version with yours.",
+    "contexts": [
+      "app.publish.conflict.choice"
+    ]
+  },
+  {
+    "id": 268,
+    "source": "Publish changes",
+    "contexts": [
+      "app.publish.review.title"
+    ]
+  },
+  {
+    "id": 269,
+    "source": "Checking the config…",
+    "contexts": [
+      "app.publish.review.checking"
+    ]
+  },
+  {
+    "id": 270,
+    "source": "Fix the errors first, or use Publish anyway",
+    "contexts": [
+      "app.publish.review.fixFirst"
+    ]
+  },
+  {
+    "id": 271,
+    "source": "Confirm the warning first",
+    "contexts": [
+      "app.publish.review.confirmFirst"
+    ]
+  },
+  {
+    "id": 272,
+    "source": "Publish anyway",
+    "contexts": [
+      "app.publish.review.anyway"
+    ]
+  },
+  {
+    "id": 273,
+    "source": "Files that change",
+    "contexts": [
+      "app.publish.review.filesLabel"
+    ]
+  },
+  {
+    "id": 274,
+    "source": "Nothing has changed.",
+    "contexts": [
+      "app.publish.review.nothing"
+    ]
+  },
+  {
+    "id": 275,
+    "source": "{{count}} file will be written:",
+    "contexts": [
+      "app.publish.review.files_one"
+    ]
+  },
+  {
+    "id": 276,
+    "source": "{{count}} files will be written:",
+    "contexts": [
+      "app.publish.review.files_other"
+    ]
+  },
+  {
+    "id": 277,
+    "source": "Validation",
+    "contexts": [
+      "app.publish.review.validation"
+    ]
+  },
+  {
+    "id": 278,
+    "source": "Couldn't check the config: {{message}}. The server checks it again when you publish.",
+    "contexts": [
+      "app.publish.review.checkFailed"
+    ]
+  },
+  {
+    "id": 279,
+    "source": "{{count}} error",
+    "contexts": [
+      "app.publish.review.errors_one"
+    ]
+  },
+  {
+    "id": 280,
+    "source": "{{count}} errors",
+    "contexts": [
+      "app.publish.review.errors_other"
+    ]
+  },
+  {
+    "id": 281,
+    "source": "{{count}} warning",
+    "contexts": [
+      "app.publish.review.warnings_one"
+    ]
+  },
+  {
+    "id": 282,
+    "source": "{{count}} warnings",
+    "contexts": [
+      "app.publish.review.warnings_other"
+    ]
+  },
+  {
+    "id": 283,
+    "source": "ready to publish.",
+    "contexts": [
+      "app.publish.review.ready"
+    ]
+  },
+  {
+    "id": 284,
+    "source": "The YAML can't be read, so it can't be published, not even anyway.",
+    "contexts": [
+      "app.publish.review.yamlBroken"
+    ]
+  },
+  {
+    "id": 285,
+    "source": "Open the Code view",
+    "contexts": [
+      "app.publish.review.openCode"
+    ]
+  },
+  {
+    "id": 286,
+    "source": "I understand Glance may become unreachable. Publish this change anyway.",
+    "contexts": [
+      "app.publish.review.understand"
+    ]
+  },
+  {
+    "id": 287,
+    "source": "Language",
+    "contexts": [
+      "app.userMenu.language"
+    ]
+  },
+  {
+    "id": 288,
+    "source": "Signed in as {{user}}",
+    "contexts": [
+      "app.userMenu.signedInAs"
+    ]
+  },
+  {
+    "id": 289,
+    "source": "Signed in as",
+    "contexts": [
+      "app.userMenu.signedIn"
+    ]
+  },
+  {
+    "id": 290,
+    "source": "Log out",
+    "contexts": [
+      "app.userMenu.logOut"
+    ]
+  },
+  {
+    "id": 291,
+    "source": "Log out with unpublished changes?",
+    "contexts": [
+      "app.userMenu.logOutTitle"
+    ]
+  },
+  {
+    "id": 292,
+    "source": "Your changes haven't been published yet. If you log out now, they're lost.",
+    "contexts": [
+      "app.userMenu.logOutBody"
+    ]
+  },
+  {
+    "id": 293,
+    "source": "{{fraction}} · {{count}} column",
+    "contexts": [
+      "app.widths.label_one"
+    ]
+  },
+  {
+    "id": 294,
+    "source": "{{fraction}} · {{count}} columns",
+    "contexts": [
+      "app.widths.label_other"
+    ]
+  },
+  {
+    "id": 295,
+    "source": "Show the {{panel}}",
+    "contexts": [
+      "app.panel.show"
+    ]
+  },
+  {
+    "id": 296,
+    "source": "Hide the {{panel}}",
+    "contexts": [
+      "app.panel.hide"
+    ]
+  },
+  {
+    "id": 297,
+    "source": "Resize the {{panel}}",
+    "contexts": [
+      "app.panel.resize"
+    ]
+  },
+  {
+    "id": 298,
+    "source": "Drag to resize · double-click to reset",
+    "contexts": [
+      "app.resize.title"
+    ]
+  },
+  {
+    "id": 299,
+    "source": "Resize code and preview",
+    "contexts": [
+      "app.code.resizeSplit"
+    ]
+  },
+  {
+    "id": 300,
+    "source": "{{file}} source",
+    "contexts": [
+      "app.code.editorLabel"
+    ]
+  },
+  {
+    "id": 301,
+    "source": "Fix: {{to}}",
+    "contexts": [
+      "app.code.fixName"
+    ]
+  },
+  {
+    "id": 302,
+    "source": "line {{line}} · {{language}}",
+    "contexts": [
+      "app.code.cursor"
+    ]
+  },
+  {
+    "id": 303,
+    "source": "Show preview",
+    "contexts": [
+      "app.code.showPreview"
+    ]
+  },
+  {
+    "id": 304,
+    "source": "YAML error:",
+    "contexts": [
+      "app.code.yamlError"
+    ]
+  },
+  {
+    "id": 305,
+    "source": "Asset files can't be edited here: {{reason}}",
+    "contexts": [
+      "app.code.assetsUnavailable"
+    ]
+  },
+  {
+    "id": 306,
+    "source": "Files",
+    "contexts": [
+      "app.code.files"
+    ]
+  },
+  {
+    "id": 307,
+    "source": "(unsaved)",
+    "contexts": [
+      "app.code.unsavedFile"
+    ]
+  },
+  {
+    "id": 308,
+    "source": "Problems",
+    "contexts": [
+      "app.code.problems"
+    ]
+  },
+  {
+    "id": 309,
+    "source": "Checking…",
+    "contexts": [
+      "app.code.checking"
+    ]
+  },
+  {
+    "id": 310,
+    "source": "No problems found.",
+    "contexts": [
+      "app.code.noProblems"
+    ]
+  },
+  {
+    "id": 311,
+    "source": "error:",
+    "contexts": [
+      "app.code.severity.error"
+    ]
+  },
+  {
+    "id": 312,
+    "source": "warning:",
+    "contexts": [
+      "app.code.severity.warning"
+    ]
+  },
+  {
+    "id": 313,
+    "source": "note:",
+    "contexts": [
+      "app.code.severity.info"
+    ]
+  },
+  {
+    "id": 314,
+    "source": "Line {{line}}:",
+    "contexts": [
+      "app.code.line"
+    ]
+  },
+  {
+    "id": 315,
+    "source": "Fix: rename {{from}} to {{to}}",
+    "contexts": [
+      "app.code.fixLabel"
+    ]
+  },
+  {
+    "id": 316,
+    "source": "Fix",
+    "contexts": [
+      "app.code.fix"
+    ]
+  },
+  {
+    "id": 317,
+    "source": "How to set it up",
+    "contexts": [
+      "app.code.howToSetUp"
+    ]
+  },
+  {
+    "id": 318,
+    "source": "Validation is unavailable: {{message}}",
+    "contexts": [
+      "app.code.validationUnavailable"
+    ]
+  },
+  {
+    "id": 319,
+    "source": "Not loaded",
+    "contexts": [
+      "app.code.notLoaded"
+    ]
+  },
+  {
+    "id": 320,
+    "source": "Style",
+    "contexts": [
+      "app.inspector.tabs.style"
+    ]
+  },
+  {
+    "id": 321,
+    "source": "YAML",
+    "contexts": [
+      "app.inspector.tabs.yaml"
+    ]
+  },
+  {
+    "id": 322,
+    "source": "Inspector",
+    "contexts": [
+      "app.inspector.label"
+    ]
+  },
+  {
+    "id": 323,
+    "source": "inspector",
+    "contexts": [
+      "app.inspector.panelName"
+    ]
+  },
+  {
+    "id": 324,
+    "source": "Select a widget to see its settings, or click the page title for the page's settings.",
+    "contexts": [
+      "app.inspector.empty"
+    ]
+  },
+  {
+    "id": 325,
+    "source": "Slim pages have at most 2 columns; default and wide pages at most 3.",
+    "contexts": [
+      "app.inspector.page.widthHint"
+    ]
+  },
+  {
+    "id": 326,
+    "source": "This page comes from <file>{{file}}</file>; edit that file instead.",
+    "contexts": [
+      "app.inspector.page.included"
+    ]
+  },
+  {
+    "id": 327,
+    "source": "Glance uses /{{slug}} when this is empty.",
+    "contexts": [
+      "app.inspector.page.slugHint"
+    ]
+  },
+  {
+    "id": 328,
+    "source": "Write “{{slug}}” into the config",
+    "contexts": [
+      "app.inspector.page.writeSlug"
+    ]
+  },
+  {
+    "id": 329,
+    "source": "This widget's YAML can't be shown.",
+    "contexts": [
+      "app.inspector.yaml.unavailable"
+    ]
+  },
+  {
+    "id": 330,
+    "source": "Widget YAML",
+    "contexts": [
+      "app.inspector.yaml.label"
+    ]
+  },
+  {
+    "id": 331,
+    "source": "Read-only here.",
+    "contexts": [
+      "app.inspector.yaml.readOnly"
+    ]
+  },
+  {
+    "id": 332,
+    "source": "Edit it in the Code view",
+    "contexts": [
+      "app.inspector.yaml.edit"
+    ]
+  },
+  {
+    "id": 333,
+    "source": "Connect the live preview",
+    "contexts": [
+      "app.preview.connect.title"
+    ]
+  },
+  {
+    "id": 334,
+    "source": "Tell Glaze where your browser can reach Glance by setting <code>GLANCE_URL</code>, for example in <code>.env</code>:",
+    "contexts": [
+      "app.preview.connect.body"
+    ]
+  },
+  {
+    "id": 335,
+    "source": "Then restart the Glaze server.",
+    "contexts": [
+      "app.preview.connect.restart"
+    ]
+  },
+  {
+    "id": 336,
+    "source": "The preview shows the published config. If Glance has a login, you sign in once inside the preview.",
+    "contexts": [
+      "app.preview.connect.login"
+    ]
+  },
+  {
+    "id": 337,
+    "source": "Live preview",
+    "contexts": [
+      "app.preview.label"
+    ]
+  },
+  {
+    "id": 338,
+    "source": "Waiting for Glance to reload…",
+    "contexts": [
+      "app.preview.waiting"
+    ]
+  },
+  {
+    "id": 339,
+    "source": "Glance reloaded · {{time}}",
+    "contexts": [
+      "app.preview.reloaded"
+    ]
+  },
+  {
+    "id": 340,
+    "source": "Device",
+    "contexts": [
+      "app.preview.device"
+    ]
+  },
+  {
+    "id": 341,
+    "source": "Desktop",
+    "contexts": [
+      "app.preview.desktop"
+    ]
+  },
+  {
+    "id": 342,
+    "source": "Phone (390 px)",
+    "contexts": [
+      "app.preview.phone"
+    ]
+  },
+  {
+    "id": 343,
+    "source": "Reload preview",
+    "contexts": [
+      "app.preview.reload"
+    ]
+  },
+  {
+    "id": 344,
+    "source": "Hide preview",
+    "contexts": [
+      "app.preview.hide"
+    ]
+  },
+  {
+    "id": 345,
+    "source": "Glance preview: {{page}}",
+    "contexts": [
+      "app.preview.frameTitle"
+    ]
+  },
+  {
+    "id": 346,
+    "source": "first page",
+    "contexts": [
+      "app.preview.firstPage"
+    ]
+  },
+  {
+    "id": 347,
+    "source": "Preview shows the last published version.",
+    "contexts": [
+      "app.preview.lastPublished"
+    ]
+  },
+  {
+    "id": 348,
+    "source": "Unsaved changes aren't in it yet; Publish to see them.",
+    "contexts": [
+      "app.preview.unsavedNotIn"
+    ]
+  },
+  {
+    "id": 349,
+    "source": "Loading glance.yml…",
+    "contexts": [
+      "app.app.loadingConfig"
+    ]
+  },
+  {
+    "id": 350,
+    "source": "Couldn't open the config",
+    "contexts": [
+      "app.app.openFailed"
+    ]
+  },
+  {
+    "id": 351,
+    "source": "Starting Glaze…",
+    "contexts": [
+      "app.app.starting"
+    ]
+  },
+  {
+    "id": 352,
+    "source": "Can't reach Glaze",
+    "contexts": [
+      "app.app.unreachable"
+    ]
+  },
+  {
+    "id": 353,
+    "source": "Log in to Glaze",
+    "contexts": [
+      "app.login.title"
+    ]
+  },
+  {
+    "id": 354,
+    "source": "Username",
+    "contexts": [
+      "app.login.username",
+      "fields.config.auth.fields.users.keyLabel",
+      "fields.widget.monitor.fields.sites.item.fields.basic-auth.fields.username.label",
+      "fields.widget.dns-stats.fields.username.label",
+      "fields.widget.custom-api.fields.basic-auth.fields.username.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.basic-auth.fields.username.label"
+    ]
+  },
+  {
+    "id": 355,
+    "source": "Password",
+    "contexts": [
+      "app.login.password",
+      "fields.config.auth.fields.users.item.fields.password.label",
+      "fields.widget.monitor.fields.sites.item.fields.basic-auth.fields.password.label",
+      "fields.widget.dns-stats.fields.password.label",
+      "fields.widget.custom-api.fields.basic-auth.fields.password.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.basic-auth.fields.password.label"
+    ]
+  },
+  {
+    "id": 356,
+    "source": "Logging in…",
+    "contexts": [
+      "app.login.busy"
+    ]
+  },
+  {
+    "id": 357,
+    "source": "Log in",
+    "contexts": [
+      "app.login.submit"
+    ]
+  },
+  {
+    "id": 358,
+    "source": "Log in again",
+    "contexts": [
+      "app.login.again"
+    ]
+  },
+  {
+    "id": 359,
+    "source": "Your session ended. Log in again to continue; your unpublished changes are still here.",
+    "contexts": [
+      "app.login.sessionEnded"
+    ]
+  },
+  {
+    "id": 360,
+    "source": "Comes from a YAML merge key (<<: *anchor)",
+    "contexts": [
+      "app.forms.inheritedTitle"
+    ]
+  },
+  {
+    "id": 361,
+    "source": "inherited",
+    "contexts": [
+      "app.forms.inherited"
+    ]
+  },
+  {
+    "id": 362,
+    "source": "Override",
+    "contexts": [
+      "app.forms.override"
+    ]
+  },
+  {
+    "id": 363,
+    "source": "Tip: write {{env}} here so the key stays out of glance.yml.",
+    "contexts": [
+      "app.forms.secretTip"
+    ]
+  },
+  {
+    "id": 364,
+    "source": "Hide {{label}}",
+    "contexts": [
+      "app.forms.hideValue"
+    ]
+  },
+  {
+    "id": 365,
+    "source": "Show {{label}}",
+    "contexts": [
+      "app.forms.showValue"
+    ]
+  },
+  {
+    "id": 366,
+    "source": "Hide",
+    "contexts": [
+      "app.forms.hide",
+      "fields.widget.server-stats.fields.servers.item.fields.mountpoints.item.fields.hide.label"
+    ]
+  },
+  {
+    "id": 367,
+    "source": "Show",
+    "contexts": [
+      "app.forms.show"
+    ]
+  },
+  {
+    "id": 368,
+    "source": "Default",
+    "contexts": [
+      "app.forms.default",
+      "fields.page.width.options.default.label",
+      "fields.page.desktop-navigation-width.options.default.label"
+    ]
+  },
+  {
+    "id": 369,
+    "source": "Default ({{value}})",
+    "contexts": [
+      "app.forms.defaultIs"
+    ]
+  },
+  {
+    "id": 370,
+    "source": "{{value}} (default)",
+    "contexts": [
+      "app.forms.valueIsDefault"
+    ]
+  },
+  {
+    "id": 371,
+    "source": "Glance default",
+    "contexts": [
+      "app.forms.glanceDefault"
+    ]
+  },
+  {
+    "id": 372,
+    "source": "Glance default ({{value}})",
+    "contexts": [
+      "app.forms.glanceDefaultValue"
+    ]
+  },
+  {
+    "id": 373,
+    "source": "Glance's default: {{value}}.",
+    "contexts": [
+      "app.forms.glanceDefaultIs"
+    ]
+  },
+  {
+    "id": 374,
+    "source": "Custom…",
+    "contexts": [
+      "app.forms.custom"
+    ]
+  },
+  {
+    "id": 375,
+    "source": "{{label}} (custom)",
+    "contexts": [
+      "app.forms.customValue"
+    ]
+  },
+  {
+    "id": 376,
+    "source": "More options",
+    "contexts": [
+      "app.forms.moreOptions"
+    ]
+  },
+  {
+    "id": 377,
+    "source": "Separate values with commas.",
+    "contexts": [
+      "app.forms.commaSeparated"
+    ]
+  },
+  {
+    "id": 378,
+    "source": "Glance reads this from {{reference}}",
+    "contexts": [
+      "app.forms.envTitle"
+    ]
+  },
+  {
+    "id": 379,
+    "source": "This widget comes from another file: <file>{{file}}</file>. Glaze can't edit included files yet.",
+    "contexts": [
+      "app.forms.included"
+    ]
+  },
+  {
+    "id": 380,
+    "source": "This widget is a YAML alias (<code>*name</code>): it shows another widget's settings. Edit that widget instead, or change this item in the YAML.",
+    "contexts": [
+      "app.forms.alias"
+    ]
+  },
+  {
+    "id": 381,
+    "source": "e.g. 90s, 2h",
+    "contexts": [
+      "app.forms.duration.placeholder"
+    ]
+  },
+  {
+    "id": 382,
+    "source": "Every second",
+    "contexts": [
+      "app.forms.duration.every.seconds_one"
+    ]
+  },
+  {
+    "id": 383,
+    "source": "Every {{count}} seconds",
+    "contexts": [
+      "app.forms.duration.every.seconds_other"
+    ]
+  },
+  {
+    "id": 384,
+    "source": "Every minute",
+    "contexts": [
+      "app.forms.duration.every.minutes_one"
+    ]
+  },
+  {
+    "id": 385,
+    "source": "Every {{count}} minutes",
+    "contexts": [
+      "app.forms.duration.every.minutes_other"
+    ]
+  },
+  {
+    "id": 386,
+    "source": "Every hour",
+    "contexts": [
+      "app.forms.duration.every.hours_one"
+    ]
+  },
+  {
+    "id": 387,
+    "source": "Every {{count}} hours",
+    "contexts": [
+      "app.forms.duration.every.hours_other"
+    ]
+  },
+  {
+    "id": 388,
+    "source": "Every day",
+    "contexts": [
+      "app.forms.duration.every.days_one"
+    ]
+  },
+  {
+    "id": 389,
+    "source": "Every {{count}} days",
+    "contexts": [
+      "app.forms.duration.every.days_other"
+    ]
+  },
+  {
+    "id": 390,
+    "source": "{{count}} second",
+    "contexts": [
+      "app.forms.duration.seconds_one"
+    ]
+  },
+  {
+    "id": 391,
+    "source": "{{count}} seconds",
+    "contexts": [
+      "app.forms.duration.seconds_other"
+    ]
+  },
+  {
+    "id": 392,
+    "source": "{{count}} minute",
+    "contexts": [
+      "app.forms.duration.minutes_one"
+    ]
+  },
+  {
+    "id": 393,
+    "source": "{{count}} minutes",
+    "contexts": [
+      "app.forms.duration.minutes_other"
+    ]
+  },
+  {
+    "id": 394,
+    "source": "{{count}} hour",
+    "contexts": [
+      "app.forms.duration.hours_one"
+    ]
+  },
+  {
+    "id": 395,
+    "source": "{{count}} hours",
+    "contexts": [
+      "app.forms.duration.hours_other"
+    ]
+  },
+  {
+    "id": 396,
+    "source": "{{count}} day",
+    "contexts": [
+      "app.forms.duration.days_one"
+    ]
+  },
+  {
+    "id": 397,
+    "source": "{{count}} days",
+    "contexts": [
+      "app.forms.duration.days_other"
+    ]
+  },
+  {
+    "id": 398,
+    "source": "{{label}}: source",
+    "contexts": [
+      "app.forms.icon.source"
+    ]
+  },
+  {
+    "id": 399,
+    "source": "Image URL",
+    "contexts": [
+      "app.forms.icon.imageUrl"
+    ]
+  },
+  {
+    "id": 400,
+    "source": "e.g. {{example}}",
+    "contexts": [
+      "app.forms.icon.example"
+    ]
+  },
+  {
+    "id": 401,
+    "source": "Invert on light themes",
+    "contexts": [
+      "app.forms.icon.invert"
+    ]
+  },
+  {
+    "id": 402,
+    "source": "{{label}}: pick a color",
+    "contexts": [
+      "app.forms.color.pick"
+    ]
+  },
+  {
+    "id": 403,
+    "source": "hue saturation lightness",
+    "contexts": [
+      "app.forms.color.placeholder"
+    ]
+  },
+  {
+    "id": 404,
+    "source": "{{label}} as hex",
+    "contexts": [
+      "app.forms.color.hex"
+    ]
+  },
+  {
+    "id": 405,
+    "source": "Move {{name}} up",
+    "contexts": [
+      "app.forms.list.moveUp"
+    ]
+  },
+  {
+    "id": 406,
+    "source": "Move {{name}} down",
+    "contexts": [
+      "app.forms.list.moveDown"
+    ]
+  },
+  {
+    "id": 407,
+    "source": "Remove {{name}}",
+    "contexts": [
+      "app.forms.list.remove"
+    ]
+  },
+  {
+    "id": 408,
+    "source": "Add {{item}}",
+    "contexts": [
+      "app.forms.list.add"
+    ]
+  },
+  {
+    "id": 409,
+    "source": "{{item}} {{number}}",
+    "contexts": [
+      "app.forms.list.itemNumber"
+    ]
+  },
+  {
+    "id": 410,
+    "source": "New {{label}} for {{key}}",
+    "contexts": [
+      "app.forms.map.newKeyFor"
+    ]
+  },
+  {
+    "id": 411,
+    "source": "Edit this one in the YAML tab",
+    "contexts": [
+      "app.forms.map.editInYaml"
+    ]
+  },
+  {
+    "id": 412,
+    "source": "Rename {{key}}",
+    "contexts": [
+      "app.forms.map.renameKey"
+    ]
+  },
+  {
+    "id": 413,
+    "source": "Remove {{key}}",
+    "contexts": [
+      "app.forms.map.remove"
+    ]
+  },
+  {
+    "id": 414,
+    "source": "Name",
+    "contexts": [
+      "app.forms.map.name",
+      "fields.page.name.label",
+      "fields.config.pages.item.fields.name.label",
+      "fields.widget.markets.fields.markets.item.fields.name.label",
+      "fields.widget.markets.fields.stocks.item.fields.name.label",
+      "fields.widget.custom-api.fields.subrequests.keyLabel",
+      "fields.widget.server-stats.fields.servers.item.fields.mountpoints.item.fields.name.label",
+      "fields.widget.server-stats.fields.servers.item.fields.name.label"
+    ]
+  },
+  {
+    "id": 415,
+    "source": "Add",
+    "contexts": [
+      "app.forms.map.add"
+    ]
+  },
+  {
+    "id": 416,
+    "source": "Enter a name first.",
+    "contexts": [
+      "app.forms.map.enterName"
+    ]
+  },
+  {
+    "id": 417,
+    "source": "\"{{key}}\" is already in the list.",
+    "contexts": [
+      "app.forms.map.taken"
+    ]
+  },
+  {
+    "id": 418,
+    "source": "Names with dots or only digits can be added in the YAML tab.",
+    "contexts": [
+      "app.forms.map.inYaml"
+    ]
+  },
+  {
+    "id": 419,
+    "source": "Text",
+    "contexts": [
+      "app.forms.any.text",
+      "fields.widget.custom-api.fields.body-type.options.string.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body-type.options.string.label"
+    ]
+  },
+  {
+    "id": 420,
+    "source": "Number",
+    "contexts": [
+      "app.forms.any.number"
+    ]
+  },
+  {
+    "id": 421,
+    "source": "Yes/no",
+    "contexts": [
+      "app.forms.any.boolean"
+    ]
+  },
+  {
+    "id": 422,
+    "source": "List",
+    "contexts": [
+      "app.forms.any.list",
+      "fields.widget.videos.fields.style.options.vertical-list.label",
+      "fields.widget.reddit.fields.style.options.vertical-list.label",
+      "fields.widget.rss.fields.style.options.vertical-list.label"
+    ]
+  },
+  {
+    "id": 423,
+    "source": "Map",
+    "contexts": [
+      "app.forms.any.map"
+    ]
+  },
+  {
+    "id": 424,
+    "source": "{{label}}: type",
+    "contexts": [
+      "app.forms.any.typeOf"
+    ]
+  },
+  {
+    "id": 425,
+    "source": "Remove {{label}} {{number}}",
+    "contexts": [
+      "app.forms.any.removeItem"
+    ]
+  },
+  {
+    "id": 426,
+    "source": "New key in {{label}}",
+    "contexts": [
+      "app.forms.any.newKeyIn"
+    ]
+  },
+  {
+    "id": 427,
+    "source": "New key",
+    "contexts": [
+      "app.forms.any.newKey"
+    ]
+  },
+  {
+    "id": 428,
+    "source": "Add item",
+    "contexts": [
+      "app.forms.any.addItem"
+    ]
+  },
+  {
+    "id": 429,
+    "source": "Tab name",
+    "contexts": [
+      "app.forms.base.tabName"
+    ]
+  },
+  {
+    "id": 430,
+    "source": "e.g. my-card",
+    "contexts": [
+      "app.forms.base.cssPlaceholder"
+    ]
+  },
+  {
+    "id": 431,
+    "source": "Other options",
+    "contexts": [
+      "app.forms.other.title"
+    ]
+  },
+  {
+    "id": 432,
+    "source": "Glance doesn't know these for {{widget}}. They stay as they are; change them in the <yaml>YAML tab</yaml>.",
+    "contexts": [
+      "app.forms.other.unknownFor"
+    ]
+  },
+  {
+    "id": 433,
+    "source": "Glance doesn't know this widget type. They stay as they are; change them in the <yaml>YAML tab</yaml>.",
+    "contexts": [
+      "app.forms.other.unknownType"
+    ]
+  },
+  {
+    "id": 434,
+    "source": "Widgets in a group are tabs and share the group's width.",
+    "contexts": [
+      "app.forms.width.inGroup"
+    ]
+  },
+  {
+    "id": 435,
+    "source": "Head widgets can't be split; they stay one row above the columns.",
+    "contexts": [
+      "app.forms.width.inHead"
+    ]
+  },
+  {
+    "id": 436,
+    "source": "Columns side by side",
+    "contexts": [
+      "app.forms.width.splitLabel"
+    ]
+  },
+  {
+    "id": 437,
+    "source": "Width",
+    "contexts": [
+      "app.forms.width.label",
+      "fields.page.width.label",
+      "fields.config.pages.item.fields.width.label"
+    ]
+  },
+  {
+    "id": 438,
+    "source": "Full",
+    "contexts": [
+      "app.forms.width.full",
+      "fields.page.columns.item.fields.size.options.full.label"
+    ]
+  },
+  {
+    "id": 439,
+    "source": "Full width",
+    "contexts": [
+      "app.forms.width.fullLabel"
+    ]
+  },
+  {
+    "id": 440,
+    "source": "{{fraction}} width, {{count}} column",
+    "contexts": [
+      "app.forms.width.fractionLabel_one"
+    ]
+  },
+  {
+    "id": 441,
+    "source": "{{fraction}} width, {{count}} columns",
+    "contexts": [
+      "app.forms.width.fractionLabel_other"
+    ]
+  },
+  {
+    "id": 442,
+    "source": "{{count}} widget in this split-column shares this width: Glance draws equal columns.",
+    "contexts": [
+      "app.forms.width.shared_one"
+    ]
+  },
+  {
+    "id": 443,
+    "source": "All {{count}} widgets in this split-column share this width: Glance draws equal columns.",
+    "contexts": [
+      "app.forms.width.shared_other"
+    ]
+  },
+  {
+    "id": 444,
+    "source": "Alone in its split-column: the rest of the row stays empty until you drop a widget beside it.",
+    "contexts": [
+      "app.forms.width.alone"
+    ]
+  },
+  {
+    "id": 445,
+    "source": "Glance has no width per widget; ½, ⅓ and ¼ put it in a split-column.",
+    "contexts": [
+      "app.forms.width.noWidth"
+    ]
+  },
+  {
+    "id": 446,
+    "source": "Put these widgets below each other again",
+    "contexts": [
+      "app.forms.width.unwrap"
+    ]
+  },
+  {
+    "id": 447,
+    "source": "This split-column sits in another split-column, which sets its outer width.",
+    "contexts": [
+      "app.forms.width.nested"
+    ]
+  },
+  {
+    "id": 448,
+    "source": "Template cheat sheet",
+    "contexts": [
+      "app.forms.template.title"
+    ]
+  },
+  {
+    "id": 449,
+    "source": "a value from the response (also .Int, .Float, .Bool)",
+    "contexts": [
+      "app.forms.template.jsonString"
+    ]
+  },
+  {
+    "id": 450,
+    "source": "a list to loop over with range",
+    "contexts": [
+      "app.forms.template.jsonArray"
+    ]
+  },
+  {
+    "id": 451,
+    "source": "whether a value is there",
+    "contexts": [
+      "app.forms.template.jsonExists"
+    ]
+  },
+  {
+    "id": 452,
+    "source": "the response of a subrequest",
+    "contexts": [
+      "app.forms.template.subrequest"
+    ]
+  },
+  {
+    "id": 453,
+    "source": "a value from options",
+    "contexts": [
+      "app.forms.template.options"
+    ]
+  },
+  {
+    "id": 454,
+    "source": "“2h ago”, kept up to date",
+    "contexts": [
+      "app.forms.template.relativeTime"
+    ]
+  },
+  {
+    "id": 455,
+    "source": "1,234 and 1.2k",
+    "contexts": [
+      "app.forms.template.numbers"
+    ]
+  },
+  {
+    "id": 456,
+    "source": "arithmetic",
+    "contexts": [
+      "app.forms.template.arithmetic"
+    ]
+  },
+  {
+    "id": 457,
+    "source": "text helpers",
+    "contexts": [
+      "app.forms.template.text"
+    ]
+  },
+  {
+    "id": 458,
+    "source": "Glance's own CSS classes",
+    "contexts": [
+      "app.forms.template.classes"
+    ]
+  },
+  {
+    "id": 459,
+    "source": "Container name",
+    "contexts": [
+      "app.forms.containers.name",
+      "fields.widget.docker-containers.fields.containers.keyLabel"
+    ]
+  },
+  {
+    "id": 460,
+    "source": "Display name",
+    "contexts": [
+      "app.forms.containers.displayName"
+    ]
+  },
+  {
+    "id": 461,
+    "source": "URL",
+    "contexts": [
+      "app.forms.containers.url",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.url.label",
+      "fields.widget.monitor.fields.sites.item.fields.url.label",
+      "fields.widget.search.fields.bangs.item.fields.url.label",
+      "fields.widget.extension.fields.url.label",
+      "fields.widget.dns-stats.fields.url.label",
+      "fields.widget.custom-api.fields.url.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.url.label"
+    ]
+  },
+  {
+    "id": 462,
+    "source": "Description",
+    "contexts": [
+      "app.forms.containers.description",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.description.label"
+    ]
+  },
+  {
+    "id": 463,
+    "source": "Icon",
+    "contexts": [
+      "app.forms.containers.icon",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.icon.label",
+      "fields.widget.monitor.fields.sites.item.fields.icon.label"
+    ]
+  },
+  {
+    "id": 464,
+    "source": "Hide this container",
+    "contexts": [
+      "app.forms.containers.hide"
+    ]
+  },
+  {
+    "id": 465,
+    "source": "Open in the same tab",
+    "contexts": [
+      "app.forms.containers.sameTab",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.same-tab.label",
+      "fields.widget.monitor.fields.sites.item.fields.same-tab.label"
+    ]
+  },
+  {
+    "id": 466,
+    "source": "Parent",
+    "contexts": [
+      "app.forms.containers.parent"
+    ]
+  },
+  {
+    "id": 467,
+    "source": "The glance.id of a container to show this one under.",
+    "contexts": [
+      "app.forms.containers.parentHint"
+    ]
+  },
+  {
+    "id": 468,
+    "source": "Id",
+    "contexts": [
+      "app.forms.containers.id"
+    ]
+  },
+  {
+    "id": 469,
+    "source": "{{label}}: use text",
+    "contexts": [
+      "app.forms.errors.text"
+    ]
+  },
+  {
+    "id": 470,
+    "source": "{{label}}: enter a whole number",
+    "contexts": [
+      "app.forms.errors.wholeNumber"
+    ]
+  },
+  {
+    "id": 471,
+    "source": "{{label}}: use {{min}} or more",
+    "contexts": [
+      "app.forms.errors.min"
+    ]
+  },
+  {
+    "id": 472,
+    "source": "{{label}}: enter a number",
+    "contexts": [
+      "app.forms.errors.number"
+    ]
+  },
+  {
+    "id": 473,
+    "source": "{{label}}: this form isn't supported",
+    "contexts": [
+      "app.forms.errors.variant"
+    ]
+  },
+  {
+    "id": 474,
+    "source": "{{label}}: use true or false",
+    "contexts": [
+      "app.forms.errors.boolean"
+    ]
+  },
+  {
+    "id": 475,
+    "source": "{{label}}: use a list",
+    "contexts": [
+      "app.forms.errors.list"
+    ]
+  },
+  {
+    "id": 476,
+    "source": "{{label}}: use names with values",
+    "contexts": [
+      "app.forms.errors.map"
+    ]
+  },
+  {
+    "id": 477,
+    "source": "{{label}} is required",
+    "contexts": [
+      "app.forms.errors.required"
+    ]
+  },
+  {
+    "id": 478,
+    "source": "Use a number and a unit: 30s, 5m, 1h or 1d",
+    "contexts": [
+      "app.forms.errors.duration"
+    ]
+  },
+  {
+    "id": 479,
+    "source": "Start the address with http:// or https://",
+    "contexts": [
+      "app.forms.errors.url"
+    ]
+  },
+  {
+    "id": 480,
+    "source": "Enter a whole number",
+    "contexts": [
+      "app.forms.errors.wholeNumberPlain"
+    ]
+  },
+  {
+    "id": 481,
+    "source": "Use {{min}} or more",
+    "contexts": [
+      "app.forms.errors.minPlain"
+    ]
+  },
+  {
+    "id": 482,
+    "source": "Use one of: {{values}}",
+    "contexts": [
+      "app.forms.errors.oneOf"
+    ]
+  },
+  {
+    "id": 483,
+    "source": "Use hue saturation lightness, e.g. 240 13 95",
+    "contexts": [
+      "app.forms.errors.color"
+    ]
+  },
+  {
+    "id": 484,
+    "source": "Use true or false",
+    "contexts": [
+      "app.forms.errors.booleanPlain"
+    ]
+  },
+  {
+    "id": 485,
+    "source": "Type",
+    "contexts": [
+      "fields.base.type.label",
+      "fields.widget.server-stats.fields.servers.item.fields.type.label"
+    ]
+  },
+  {
+    "id": 486,
+    "source": "Title",
+    "contexts": [
+      "fields.base.title.label",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.title.label",
+      "fields.widget.rss.fields.feeds.item.fields.title.label",
+      "fields.widget.monitor.fields.sites.item.fields.title.label",
+      "fields.widget.search.fields.bangs.item.fields.title.label"
+    ]
+  },
+  {
+    "id": 487,
+    "source": "Title link",
+    "contexts": [
+      "fields.base.title-url.label"
+    ]
+  },
+  {
+    "id": 488,
+    "source": "Opens when the title is clicked.",
+    "contexts": [
+      "fields.base.title-url.help"
+    ]
+  },
+  {
+    "id": 489,
+    "source": "Hide the header",
+    "contexts": [
+      "fields.base.hide-header.label"
+    ]
+  },
+  {
+    "id": 490,
+    "source": "CSS class",
+    "contexts": [
+      "fields.base.css-class.label"
+    ]
+  },
+  {
+    "id": 491,
+    "source": "Added to the widget, for your own custom CSS.",
+    "contexts": [
+      "fields.base.css-class.help"
+    ]
+  },
+  {
+    "id": 492,
+    "source": "Refresh",
+    "contexts": [
+      "fields.base.cache.label"
+    ]
+  },
+  {
+    "id": 493,
+    "source": "How long Glance keeps the data before fetching it again.",
+    "contexts": [
+      "fields.base.cache.help"
+    ]
+  },
+  {
+    "id": 494,
+    "source": "URL path",
+    "contexts": [
+      "fields.page.slug.label"
+    ]
+  },
+  {
+    "id": 495,
+    "source": "Made from the name when empty.",
+    "contexts": [
+      "fields.page.slug.help"
+    ]
+  },
+  {
+    "id": 496,
+    "source": "Slim",
+    "contexts": [
+      "fields.page.width.options.slim.label",
+      "fields.page.desktop-navigation-width.options.slim.label"
+    ]
+  },
+  {
+    "id": 497,
+    "source": "At most 2 columns.",
+    "contexts": [
+      "fields.page.width.options.slim.help"
+    ]
+  },
+  {
+    "id": 498,
+    "source": "Wide",
+    "contexts": [
+      "fields.page.width.options.wide.label",
+      "fields.page.desktop-navigation-width.options.wide.label"
+    ]
+  },
+  {
+    "id": 499,
+    "source": "Navigation width",
+    "contexts": [
+      "fields.page.desktop-navigation-width.label"
+    ]
+  },
+  {
+    "id": 500,
+    "source": "The width of the top navigation on desktop; follows the page width when empty.",
+    "contexts": [
+      "fields.page.desktop-navigation-width.help"
+    ]
+  },
+  {
+    "id": 501,
+    "source": "Show the header on phones",
+    "contexts": [
+      "fields.page.show-mobile-header.label"
+    ]
+  },
+  {
+    "id": 502,
+    "source": "Hide the navigation on desktop",
+    "contexts": [
+      "fields.page.hide-desktop-navigation.label"
+    ]
+  },
+  {
+    "id": 503,
+    "source": "Center the columns vertically",
+    "contexts": [
+      "fields.page.center-vertically.label"
+    ]
+  },
+  {
+    "id": 504,
+    "source": "Edited on the canvas.",
+    "contexts": [
+      "fields.page.head-widgets.help"
+    ]
+  },
+  {
+    "id": 505,
+    "source": "Columns",
+    "contexts": [
+      "fields.page.columns.label",
+      "fields.config.pages.item.fields.columns.label",
+      "fields.widget.split-column.fields.max-columns.label"
+    ]
+  },
+  {
+    "id": 506,
+    "source": "Column",
+    "contexts": [
+      "fields.page.columns.item.label",
+      "fields.config.pages.item.fields.columns.item.label"
+    ]
+  },
+  {
+    "id": 507,
+    "source": "Size",
+    "contexts": [
+      "fields.page.columns.item.fields.size.label",
+      "fields.config.pages.item.fields.columns.item.fields.size.label"
+    ]
+  },
+  {
+    "id": 508,
+    "source": "Small",
+    "contexts": [
+      "fields.page.columns.item.fields.size.options.small.label"
+    ]
+  },
+  {
+    "id": 509,
+    "source": "Widgets",
+    "contexts": [
+      "fields.page.columns.item.fields.widgets.label",
+      "fields.config.pages.item.fields.columns.item.fields.widgets.label",
+      "fields.widget.split-column.fields.widgets.label"
+    ]
+  },
+  {
+    "id": 510,
+    "source": "Listen address",
+    "contexts": [
+      "fields.config.server.fields.host.label"
+    ]
+  },
+  {
+    "id": 511,
+    "source": "Leave empty. Only set this if Glance must listen on one specific network interface.",
+    "contexts": [
+      "fields.config.server.fields.host.help"
+    ]
+  },
+  {
+    "id": 512,
+    "source": "Listen port (inside the container)",
+    "contexts": [
+      "fields.config.server.fields.port.label"
+    ]
+  },
+  {
+    "id": 513,
+    "source": "Usually 8080. To reach Glance on another port, change your Docker port mapping.",
+    "contexts": [
+      "fields.config.server.fields.port.help"
+    ]
+  },
+  {
+    "id": 514,
+    "source": "Behind a reverse proxy",
+    "contexts": [
+      "fields.config.server.fields.proxied.label"
+    ]
+  },
+  {
+    "id": 515,
+    "source": "Read the client's address from X-Forwarded-For (needed for login rate limits behind a proxy).",
+    "contexts": [
+      "fields.config.server.fields.proxied.help"
+    ]
+  },
+  {
+    "id": 516,
+    "source": "Assets folder",
+    "contexts": [
+      "fields.config.server.fields.assets-path.label"
+    ]
+  },
+  {
+    "id": 517,
+    "source": "A folder Glance serves at /assets/ (as Glance sees it).",
+    "contexts": [
+      "fields.config.server.fields.assets-path.help"
+    ]
+  },
+  {
+    "id": 518,
+    "source": "/app/assets",
+    "contexts": [
+      "fields.config.server.fields.assets-path.placeholder"
+    ]
+  },
+  {
+    "id": 519,
+    "source": "Base path",
+    "contexts": [
+      "fields.config.server.fields.base-url.label"
+    ]
+  },
+  {
+    "id": 520,
+    "source": "Only when a reverse proxy serves Glance under a path, e.g. example.com/glance. Starts with /.",
+    "contexts": [
+      "fields.config.server.fields.base-url.help"
+    ]
+  },
+  {
+    "id": 521,
+    "source": "e.g. /glance",
+    "contexts": [
+      "fields.config.server.fields.base-url.placeholder"
+    ]
+  },
+  {
+    "id": 522,
+    "source": "Signs login sessions; changing it logs everyone out.",
+    "contexts": [
+      "fields.config.auth.fields.secret-key.help"
+    ]
+  },
+  {
+    "id": 523,
+    "source": "Plain text; prefer a password hash.",
+    "contexts": [
+      "fields.config.auth.fields.users.item.fields.password.help"
+    ]
+  },
+  {
+    "id": 524,
+    "source": "Password hash",
+    "contexts": [
+      "fields.config.auth.fields.users.item.fields.password-hash.label"
+    ]
+  },
+  {
+    "id": 525,
+    "source": "A bcrypt hash.",
+    "contexts": [
+      "fields.config.auth.fields.users.item.fields.password-hash.help"
+    ]
+  },
+  {
+    "id": 526,
+    "source": "Document",
+    "contexts": [
+      "fields.config.document.label"
+    ]
+  },
+  {
+    "id": 527,
+    "source": "Scripts here run on every page of your dashboard.",
+    "contexts": [
+      "fields.config.document.fields.head.warning"
+    ]
+  },
+  {
+    "id": 528,
+    "source": "Background",
+    "contexts": [
+      "fields.config.theme.fields.background-color.label",
+      "fields.config.theme.fields.presets.item.fields.background-color.label"
+    ]
+  },
+  {
+    "id": 529,
+    "source": "240 8 9",
+    "contexts": [
+      "fields.config.theme.fields.background-color.placeholder",
+      "fields.config.theme.fields.presets.item.fields.background-color.placeholder"
+    ]
+  },
+  {
+    "id": 530,
+    "source": "Primary",
+    "contexts": [
+      "fields.config.theme.fields.primary-color.label",
+      "fields.config.theme.fields.presets.item.fields.primary-color.label"
+    ]
+  },
+  {
+    "id": 531,
+    "source": "43 50 70",
+    "contexts": [
+      "fields.config.theme.fields.primary-color.placeholder",
+      "fields.config.theme.fields.presets.item.fields.primary-color.placeholder"
+    ]
+  },
+  {
+    "id": 532,
+    "source": "Positive",
+    "contexts": [
+      "fields.config.theme.fields.positive-color.label",
+      "fields.config.theme.fields.presets.item.fields.positive-color.label"
+    ]
+  },
+  {
+    "id": 533,
+    "source": "Same as primary when empty.",
+    "contexts": [
+      "fields.config.theme.fields.positive-color.help",
+      "fields.config.theme.fields.presets.item.fields.positive-color.help"
+    ]
+  },
+  {
+    "id": 534,
+    "source": "Negative",
+    "contexts": [
+      "fields.config.theme.fields.negative-color.label",
+      "fields.config.theme.fields.presets.item.fields.negative-color.label"
+    ]
+  },
+  {
+    "id": 535,
+    "source": "0 70 70",
+    "contexts": [
+      "fields.config.theme.fields.negative-color.placeholder",
+      "fields.config.theme.fields.presets.item.fields.negative-color.placeholder"
+    ]
+  },
+  {
+    "id": 536,
+    "source": "Light theme",
+    "contexts": [
+      "fields.config.theme.fields.light.label",
+      "fields.config.theme.fields.presets.item.fields.light.label"
+    ]
+  },
+  {
+    "id": 537,
+    "source": "Contrast",
+    "contexts": [
+      "fields.config.theme.fields.contrast-multiplier.label",
+      "fields.config.theme.fields.presets.item.fields.contrast-multiplier.label"
+    ]
+  },
+  {
+    "id": 538,
+    "source": "Text saturation",
+    "contexts": [
+      "fields.config.theme.fields.text-saturation-multiplier.label",
+      "fields.config.theme.fields.presets.item.fields.text-saturation-multiplier.label"
+    ]
+  },
+  {
+    "id": 539,
+    "source": "Custom CSS file",
+    "contexts": [
+      "fields.config.theme.fields.custom-css-file.label"
+    ]
+  },
+  {
+    "id": 540,
+    "source": "/assets/custom.css",
+    "contexts": [
+      "fields.config.theme.fields.custom-css-file.placeholder"
+    ]
+  },
+  {
+    "id": 541,
+    "source": "Hide the theme picker",
+    "contexts": [
+      "fields.config.theme.fields.disable-picker.label"
+    ]
+  },
+  {
+    "id": 542,
+    "source": "Presets",
+    "contexts": [
+      "fields.config.theme.fields.presets.label"
+    ]
+  },
+  {
+    "id": 543,
+    "source": "Preset name",
+    "contexts": [
+      "fields.config.theme.fields.presets.keyLabel"
+    ]
+  },
+  {
+    "id": 544,
+    "source": "Hide the footer",
+    "contexts": [
+      "fields.config.branding.fields.hide-footer.label"
+    ]
+  },
+  {
+    "id": 545,
+    "source": "Custom footer (HTML)",
+    "contexts": [
+      "fields.config.branding.fields.custom-footer.label"
+    ]
+  },
+  {
+    "id": 546,
+    "source": "Logo text",
+    "contexts": [
+      "fields.config.branding.fields.logo-text.label"
+    ]
+  },
+  {
+    "id": 547,
+    "source": "G",
+    "contexts": [
+      "fields.config.branding.fields.logo-text.placeholder"
+    ]
+  },
+  {
+    "id": 548,
+    "source": "Logo image",
+    "contexts": [
+      "fields.config.branding.fields.logo-url.label"
+    ]
+  },
+  {
+    "id": 549,
+    "source": "Replaces the logo text.",
+    "contexts": [
+      "fields.config.branding.fields.logo-url.help"
+    ]
+  },
+  {
+    "id": 550,
+    "source": "Favicon",
+    "contexts": [
+      "fields.config.branding.fields.favicon-url.label"
+    ]
+  },
+  {
+    "id": 551,
+    "source": "App name",
+    "contexts": [
+      "fields.config.branding.fields.app-name.label",
+      "fields.widget.reddit.fields.app-auth.fields.name.label"
+    ]
+  },
+  {
+    "id": 552,
+    "source": "Glance",
+    "contexts": [
+      "fields.config.branding.fields.app-name.placeholder"
+    ]
+  },
+  {
+    "id": 553,
+    "source": "App icon",
+    "contexts": [
+      "fields.config.branding.fields.app-icon-url.label"
+    ]
+  },
+  {
+    "id": 554,
+    "source": "Used when the dashboard is installed as an app.",
+    "contexts": [
+      "fields.config.branding.fields.app-icon-url.help"
+    ]
+  },
+  {
+    "id": 555,
+    "source": "App background",
+    "contexts": [
+      "fields.config.branding.fields.app-background-color.label"
+    ]
+  },
+  {
+    "id": 556,
+    "source": "A CSS color, used when the dashboard is installed as an app; the theme background when empty.",
+    "contexts": [
+      "fields.config.branding.fields.app-background-color.help"
+    ]
+  },
+  {
+    "id": 557,
+    "source": "#151519",
+    "contexts": [
+      "fields.config.branding.fields.app-background-color.placeholder"
+    ]
+  },
+  {
+    "id": 558,
+    "source": "Slug",
+    "contexts": [
+      "fields.config.pages.item.fields.slug.label"
+    ]
+  },
+  {
+    "id": 559,
+    "source": "Desktop navigation width",
+    "contexts": [
+      "fields.config.pages.item.fields.desktop-navigation-width.label"
+    ]
+  },
+  {
+    "id": 560,
+    "source": "Show mobile header",
+    "contexts": [
+      "fields.config.pages.item.fields.show-mobile-header.label"
+    ]
+  },
+  {
+    "id": 561,
+    "source": "Hide desktop navigation",
+    "contexts": [
+      "fields.config.pages.item.fields.hide-desktop-navigation.label"
+    ]
+  },
+  {
+    "id": 562,
+    "source": "Center vertically",
+    "contexts": [
+      "fields.config.pages.item.fields.center-vertically.label"
+    ]
+  },
+  {
+    "id": 563,
+    "source": "Calendar",
+    "contexts": [
+      "fields.widget.calendar.name",
+      "fields.widget.calendar-legacy.fields.calendar.label"
+    ]
+  },
+  {
+    "id": 564,
+    "source": "A month calendar.",
+    "contexts": [
+      "fields.widget.calendar.description"
+    ]
+  },
+  {
+    "id": 565,
+    "source": "Week starts on",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.label"
+    ]
+  },
+  {
+    "id": 566,
+    "source": "Monday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.monday.label"
+    ]
+  },
+  {
+    "id": 567,
+    "source": "Tuesday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.tuesday.label"
+    ]
+  },
+  {
+    "id": 568,
+    "source": "Wednesday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.wednesday.label"
+    ]
+  },
+  {
+    "id": 569,
+    "source": "Thursday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.thursday.label"
+    ]
+  },
+  {
+    "id": 570,
+    "source": "Friday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.friday.label"
+    ]
+  },
+  {
+    "id": 571,
+    "source": "Saturday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.saturday.label"
+    ]
+  },
+  {
+    "id": 572,
+    "source": "Sunday",
+    "contexts": [
+      "fields.widget.calendar.fields.first-day-of-week.options.sunday.label"
+    ]
+  },
+  {
+    "id": 573,
+    "source": "Calendar (legacy)",
+    "contexts": [
+      "fields.widget.calendar-legacy.name"
+    ]
+  },
+  {
+    "id": 574,
+    "source": "The old calendar widget; use Calendar for new pages.",
+    "contexts": [
+      "fields.widget.calendar-legacy.description"
+    ]
+  },
+  {
+    "id": 575,
+    "source": "Currentday",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.calendar.fields.currentday.label"
+    ]
+  },
+  {
+    "id": 576,
+    "source": "Currentweeknumber",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.calendar.fields.currentweeknumber.label"
+    ]
+  },
+  {
+    "id": 577,
+    "source": "Currentmonthname",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.calendar.fields.currentmonthname.label"
+    ]
+  },
+  {
+    "id": 578,
+    "source": "Currentyear",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.calendar.fields.currentyear.label"
+    ]
+  },
+  {
+    "id": 579,
+    "source": "Days",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.calendar.fields.days.label"
+    ]
+  },
+  {
+    "id": 580,
+    "source": "Day",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.calendar.fields.days.item.label",
+      "fields.widget.reddit.fields.top-period.options.day.label"
+    ]
+  },
+  {
+    "id": 581,
+    "source": "Week starts on Sunday",
+    "contexts": [
+      "fields.widget.calendar-legacy.fields.start-sunday.label"
+    ]
+  },
+  {
+    "id": 582,
+    "source": "Clock",
+    "contexts": [
+      "fields.widget.clock.name",
+      "fields.widget.clock.fields.hour-format.label",
+      "fields.widget.weather.fields.hour-format.label",
+      "fields.widget.dns-stats.fields.hour-format.label"
+    ]
+  },
+  {
+    "id": 583,
+    "source": "The time here and in other time zones.",
+    "contexts": [
+      "fields.widget.clock.description"
+    ]
+  },
+  {
+    "id": 584,
+    "source": "12-hour",
+    "contexts": [
+      "fields.widget.clock.fields.hour-format.options.12h.label",
+      "fields.widget.weather.fields.hour-format.options.12h.label",
+      "fields.widget.dns-stats.fields.hour-format.options.12h.label"
+    ]
+  },
+  {
+    "id": 585,
+    "source": "24-hour",
+    "contexts": [
+      "fields.widget.clock.fields.hour-format.options.24h.label",
+      "fields.widget.weather.fields.hour-format.options.24h.label",
+      "fields.widget.dns-stats.fields.hour-format.options.24h.label"
+    ]
+  },
+  {
+    "id": 586,
+    "source": "Other time zones",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.label"
+    ]
+  },
+  {
+    "id": 587,
+    "source": "Other time zone",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.item.label"
+    ]
+  },
+  {
+    "id": 588,
+    "source": "Time zone",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.item.fields.timezone.label"
+    ]
+  },
+  {
+    "id": 589,
+    "source": "A name from the tz database.",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.item.fields.timezone.help"
+    ]
+  },
+  {
+    "id": 590,
+    "source": "Europe/Amsterdam",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.item.fields.timezone.placeholder"
+    ]
+  },
+  {
+    "id": 591,
+    "source": "Label",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.item.fields.label.label",
+      "fields.widget.docker-containers.fields.containers.item.keyLabel"
+    ]
+  },
+  {
+    "id": 592,
+    "source": "Home",
+    "contexts": [
+      "fields.widget.clock.fields.timezones.item.fields.label.placeholder"
+    ]
+  },
+  {
+    "id": 593,
+    "source": "Weather",
+    "contexts": [
+      "fields.widget.weather.name"
+    ]
+  },
+  {
+    "id": 594,
+    "source": "Current weather and the next hours, from Open-Meteo.",
+    "contexts": [
+      "fields.widget.weather.description"
+    ]
+  },
+  {
+    "id": 595,
+    "source": "Display",
+    "contexts": [
+      "fields.widget.weather.groups.display",
+      "fields.widget.hacker-news.groups.display",
+      "fields.widget.releases.groups.display",
+      "fields.widget.videos.groups.display",
+      "fields.widget.reddit.groups.display",
+      "fields.widget.rss.groups.display",
+      "fields.widget.monitor.groups.display",
+      "fields.widget.twitch-top-games.groups.display",
+      "fields.widget.twitch-channels.groups.display",
+      "fields.widget.lobsters.groups.display",
+      "fields.widget.change-detection.groups.display",
+      "fields.widget.dns-stats.groups.display",
+      "fields.widget.docker-containers.groups.display"
+    ]
+  },
+  {
+    "id": 596,
+    "source": "Location",
+    "contexts": [
+      "fields.widget.weather.fields.location.label"
+    ]
+  },
+  {
+    "id": 597,
+    "source": "A place name; add the country when the name isn't unique.",
+    "contexts": [
+      "fields.widget.weather.fields.location.help"
+    ]
+  },
+  {
+    "id": 598,
+    "source": "Amsterdam, Netherlands",
+    "contexts": [
+      "fields.widget.weather.fields.location.placeholder"
+    ]
+  },
+  {
+    "id": 599,
+    "source": "Show the area name",
+    "contexts": [
+      "fields.widget.weather.fields.show-area-name.label"
+    ]
+  },
+  {
+    "id": 600,
+    "source": "Hide the location",
+    "contexts": [
+      "fields.widget.weather.fields.hide-location.label"
+    ]
+  },
+  {
+    "id": 601,
+    "source": "Units",
+    "contexts": [
+      "fields.widget.weather.fields.units.label"
+    ]
+  },
+  {
+    "id": 602,
+    "source": "Metric (°C)",
+    "contexts": [
+      "fields.widget.weather.fields.units.options.metric.label"
+    ]
+  },
+  {
+    "id": 603,
+    "source": "Imperial (°F)",
+    "contexts": [
+      "fields.widget.weather.fields.units.options.imperial.label"
+    ]
+  },
+  {
+    "id": 604,
+    "source": "Bookmarks",
+    "contexts": [
+      "fields.widget.bookmarks.name"
+    ]
+  },
+  {
+    "id": 605,
+    "source": "Groups of links.",
+    "contexts": [
+      "fields.widget.bookmarks.description"
+    ]
+  },
+  {
+    "id": 606,
+    "source": "Groups",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.label"
+    ]
+  },
+  {
+    "id": 607,
+    "source": "Group",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.label"
+    ]
+  },
+  {
+    "id": 608,
+    "source": "Group name",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.title.label"
+    ]
+  },
+  {
+    "id": 609,
+    "source": "Color",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.color.label"
+    ]
+  },
+  {
+    "id": 610,
+    "source": "Uses the theme's primary color when empty.",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.color.help"
+    ]
+  },
+  {
+    "id": 611,
+    "source": "Open links in the same tab",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.same-tab.label"
+    ]
+  },
+  {
+    "id": 612,
+    "source": "Hide the arrows",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.hide-arrow.label"
+    ]
+  },
+  {
+    "id": 613,
+    "source": "Link target",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.target.label",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.target.label",
+      "fields.widget.search.fields.target.label"
+    ]
+  },
+  {
+    "id": 614,
+    "source": "_blank",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.target.placeholder",
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.target.placeholder",
+      "fields.widget.search.fields.target.placeholder"
+    ]
+  },
+  {
+    "id": 615,
+    "source": "Links",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.links.label"
+    ]
+  },
+  {
+    "id": 616,
+    "source": "Link",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.label"
+    ]
+  },
+  {
+    "id": 617,
+    "source": "si:name (Simple Icons), di:name (Dashboard Icons), sh:name (selfh.st), mdi:name, or an image URL. Start with “auto-invert ” to invert it on light themes.",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.icon.help",
+      "fields.widget.monitor.fields.sites.item.fields.icon.help"
+    ]
+  },
+  {
+    "id": 618,
+    "source": "Hide the arrow",
+    "contexts": [
+      "fields.widget.bookmarks.fields.groups.item.fields.links.item.fields.hide-arrow.label"
+    ]
+  },
+  {
+    "id": 619,
+    "source": "Iframe",
+    "contexts": [
+      "fields.widget.iframe.name"
+    ]
+  },
+  {
+    "id": 620,
+    "source": "Another web page inside a widget.",
+    "contexts": [
+      "fields.widget.iframe.description"
+    ]
+  },
+  {
+    "id": 621,
+    "source": "Page URL",
+    "contexts": [
+      "fields.widget.iframe.fields.source.label"
+    ]
+  },
+  {
+    "id": 622,
+    "source": "https://example.com",
+    "contexts": [
+      "fields.widget.iframe.fields.source.placeholder"
+    ]
+  },
+  {
+    "id": 623,
+    "source": "The page must allow being shown in a frame (no X-Frame-Options).",
+    "contexts": [
+      "fields.widget.iframe.fields.source.warning"
+    ]
+  },
+  {
+    "id": 624,
+    "source": "Height (px)",
+    "contexts": [
+      "fields.widget.iframe.fields.height.label"
+    ]
+  },
+  {
+    "id": 625,
+    "source": "In Glance v0.8.7 a missing height gives 50 px (the docs say 300), so set it.",
+    "contexts": [
+      "fields.widget.iframe.fields.height.help"
+    ]
+  },
+  {
+    "id": 626,
+    "source": "HTML",
+    "contexts": [
+      "fields.widget.html.name",
+      "fields.widget.html.fields.source.label",
+      "fields.widget.extension.fields.fallback-content-type.options.html.label"
+    ]
+  },
+  {
+    "id": 627,
+    "source": "Your own HTML, shown as is.",
+    "contexts": [
+      "fields.widget.html.description"
+    ]
+  },
+  {
+    "id": 628,
+    "source": "This HTML is not sanitized: scripts in it run on your dashboard.",
+    "contexts": [
+      "fields.widget.html.fields.source.warning"
+    ]
+  },
+  {
+    "id": 629,
+    "source": "Hacker News",
+    "contexts": [
+      "fields.widget.hacker-news.name"
+    ]
+  },
+  {
+    "id": 630,
+    "source": "Top stories from Hacker News.",
+    "contexts": [
+      "fields.widget.hacker-news.description"
+    ]
+  },
+  {
+    "id": 631,
+    "source": "Number of items",
+    "contexts": [
+      "fields.widget.hacker-news.fields.limit.label",
+      "fields.widget.releases.fields.limit.label",
+      "fields.widget.videos.fields.limit.label",
+      "fields.widget.reddit.fields.limit.label",
+      "fields.widget.rss.fields.limit.label",
+      "fields.widget.twitch-top-games.fields.limit.label",
+      "fields.widget.lobsters.fields.limit.label",
+      "fields.widget.change-detection.fields.limit.label"
+    ]
+  },
+  {
+    "id": 632,
+    "source": "Stories",
+    "contexts": [
+      "fields.widget.hacker-news.fields.sort-by.label"
+    ]
+  },
+  {
+    "id": 633,
+    "source": "Top",
+    "contexts": [
+      "fields.widget.hacker-news.fields.sort-by.options.top.label",
+      "fields.widget.reddit.fields.sort-by.options.top.label"
+    ]
+  },
+  {
+    "id": 634,
+    "source": "New",
+    "contexts": [
+      "fields.widget.hacker-news.fields.sort-by.options.new.label",
+      "fields.widget.reddit.fields.sort-by.options.new.label",
+      "fields.widget.lobsters.fields.sort-by.options.new.label"
+    ]
+  },
+  {
+    "id": 635,
+    "source": "Best",
+    "contexts": [
+      "fields.widget.hacker-news.fields.sort-by.options.best.label"
+    ]
+  },
+  {
+    "id": 636,
+    "source": "Then sort by",
+    "contexts": [
+      "fields.widget.hacker-news.fields.extra-sort-by.label",
+      "fields.widget.reddit.fields.extra-sort-by.label"
+    ]
+  },
+  {
+    "id": 637,
+    "source": "Re-sorts the stories by comments and points.",
+    "contexts": [
+      "fields.widget.hacker-news.fields.extra-sort-by.help"
+    ]
+  },
+  {
+    "id": 638,
+    "source": "Engagement",
+    "contexts": [
+      "fields.widget.hacker-news.fields.extra-sort-by.options.engagement.label",
+      "fields.widget.reddit.fields.extra-sort-by.options.engagement.label"
+    ]
+  },
+  {
+    "id": 639,
+    "source": "Show before “Show more”",
+    "contexts": [
+      "fields.widget.hacker-news.fields.collapse-after.label",
+      "fields.widget.releases.fields.collapse-after.label",
+      "fields.widget.videos.fields.collapse-after.label",
+      "fields.widget.reddit.fields.collapse-after.label",
+      "fields.widget.rss.fields.collapse-after.label",
+      "fields.widget.twitch-top-games.fields.collapse-after.label",
+      "fields.widget.twitch-channels.fields.collapse-after.label",
+      "fields.widget.lobsters.fields.collapse-after.label",
+      "fields.widget.change-detection.fields.collapse-after.label"
+    ]
+  },
+  {
+    "id": 640,
+    "source": "How many items are visible before the rest is folded away. -1 shows everything.",
+    "contexts": [
+      "fields.widget.hacker-news.fields.collapse-after.help",
+      "fields.widget.releases.fields.collapse-after.help",
+      "fields.widget.videos.fields.collapse-after.help",
+      "fields.widget.reddit.fields.collapse-after.help",
+      "fields.widget.rss.fields.collapse-after.help",
+      "fields.widget.twitch-top-games.fields.collapse-after.help",
+      "fields.widget.twitch-channels.fields.collapse-after.help",
+      "fields.widget.lobsters.fields.collapse-after.help",
+      "fields.widget.change-detection.fields.collapse-after.help"
+    ]
+  },
+  {
+    "id": 641,
+    "source": "Comments link",
+    "contexts": [
+      "fields.widget.hacker-news.fields.comments-url-template.label",
+      "fields.widget.reddit.fields.comments-url-template.label"
+    ]
+  },
+  {
+    "id": 642,
+    "source": "Where a post's comments open; {POST-ID} is replaced.",
+    "contexts": [
+      "fields.widget.hacker-news.fields.comments-url-template.help"
+    ]
+  },
+  {
+    "id": 643,
+    "source": "https://news.ycombinator.com/item?id={POST-ID}",
+    "contexts": [
+      "fields.widget.hacker-news.fields.comments-url-template.placeholder"
+    ]
+  },
+  {
+    "id": 644,
+    "source": "Releases",
+    "contexts": [
+      "fields.widget.releases.name"
+    ]
+  },
+  {
+    "id": 645,
+    "source": "Latest releases of GitHub, GitLab, Codeberg and Docker Hub projects.",
+    "contexts": [
+      "fields.widget.releases.description"
+    ]
+  },
+  {
+    "id": 646,
+    "source": "Repositories",
+    "contexts": [
+      "fields.widget.releases.fields.repositories.label"
+    ]
+  },
+  {
+    "id": 647,
+    "source": "Repository",
+    "contexts": [
+      "fields.widget.releases.fields.repositories.item.label",
+      "fields.widget.releases.fields.repositories.item.variants.0.label",
+      "fields.widget.releases.fields.repositories.item.variants.1.fields.repository.label",
+      "fields.widget.repository.name",
+      "fields.widget.repository.fields.repository.label"
+    ]
+  },
+  {
+    "id": 648,
+    "source": "owner/repo for GitHub; start with gitlab:, dockerhub: or codeberg: for other sources.",
+    "contexts": [
+      "fields.widget.releases.fields.repositories.item.variants.0.help"
+    ]
+  },
+  {
+    "id": 649,
+    "source": "glanceapp/glance",
+    "contexts": [
+      "fields.widget.releases.fields.repositories.item.variants.0.placeholder",
+      "fields.widget.releases.fields.repositories.item.variants.1.fields.repository.placeholder",
+      "fields.widget.repository.fields.repository.placeholder"
+    ]
+  },
+  {
+    "id": 650,
+    "source": "Repository with options",
+    "contexts": [
+      "fields.widget.releases.fields.repositories.item.variants.1.label"
+    ]
+  },
+  {
+    "id": 651,
+    "source": "Include pre-releases",
+    "contexts": [
+      "fields.widget.releases.fields.repositories.item.variants.1.fields.include-prereleases.label"
+    ]
+  },
+  {
+    "id": 652,
+    "source": "GitHub token",
+    "contexts": [
+      "fields.widget.releases.fields.token.label",
+      "fields.widget.repository.fields.token.label"
+    ]
+  },
+  {
+    "id": 653,
+    "source": "Raises GitHub's rate limit. Prefer ${YOUR_VAR} so the value stays out of glance.yml.",
+    "contexts": [
+      "fields.widget.releases.fields.token.help"
+    ]
+  },
+  {
+    "id": 654,
+    "source": "GitLab token",
+    "contexts": [
+      "fields.widget.releases.fields.gitlab-token.label"
+    ]
+  },
+  {
+    "id": 655,
+    "source": "Prefer ${YOUR_VAR} so the value stays out of glance.yml.",
+    "contexts": [
+      "fields.widget.releases.fields.gitlab-token.help",
+      "fields.widget.reddit.fields.app-auth.fields.secret.help",
+      "fields.widget.monitor.fields.sites.item.fields.basic-auth.fields.password.help",
+      "fields.widget.change-detection.fields.token.help",
+      "fields.widget.repository.fields.token.help",
+      "fields.widget.custom-api.fields.basic-auth.fields.password.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.basic-auth.fields.password.help"
+    ]
+  },
+  {
+    "id": 656,
+    "source": "Show the source's icon",
+    "contexts": [
+      "fields.widget.releases.fields.show-source-icon.label"
+    ]
+  },
+  {
+    "id": 657,
+    "source": "Videos",
+    "contexts": [
+      "fields.widget.videos.name"
+    ]
+  },
+  {
+    "id": 658,
+    "source": "Latest videos from YouTube channels and playlists.",
+    "contexts": [
+      "fields.widget.videos.description"
+    ]
+  },
+  {
+    "id": 659,
+    "source": "Video link",
+    "contexts": [
+      "fields.widget.videos.fields.video-url-template.label"
+    ]
+  },
+  {
+    "id": 660,
+    "source": "Where a video opens; {VIDEO-ID} is replaced.",
+    "contexts": [
+      "fields.widget.videos.fields.video-url-template.help"
+    ]
+  },
+  {
+    "id": 661,
+    "source": "https://www.youtube.com/watch?v={VIDEO-ID}",
+    "contexts": [
+      "fields.widget.videos.fields.video-url-template.placeholder"
+    ]
+  },
+  {
+    "id": 662,
+    "source": "Layout",
+    "contexts": [
+      "fields.widget.videos.fields.style.label",
+      "fields.widget.reddit.fields.style.label",
+      "fields.widget.rss.fields.style.label",
+      "fields.widget.monitor.fields.style.label"
+    ]
+  },
+  {
+    "id": 663,
+    "source": "Cards in a row",
+    "contexts": [
+      "fields.widget.videos.fields.style.options.horizontal-cards.label",
+      "fields.widget.reddit.fields.style.options.horizontal-cards.label",
+      "fields.widget.rss.fields.style.options.horizontal-cards.label"
+    ]
+  },
+  {
+    "id": 664,
+    "source": "Grid of cards",
+    "contexts": [
+      "fields.widget.videos.fields.style.options.grid-cards.label"
+    ]
+  },
+  {
+    "id": 665,
+    "source": "Rows before “Show more”",
+    "contexts": [
+      "fields.widget.videos.fields.collapse-after-rows.label"
+    ]
+  },
+  {
+    "id": 666,
+    "source": "For the grid layout. -1 shows everything.",
+    "contexts": [
+      "fields.widget.videos.fields.collapse-after-rows.help"
+    ]
+  },
+  {
+    "id": 667,
+    "source": "Channels",
+    "contexts": [
+      "fields.widget.videos.fields.channels.label",
+      "fields.widget.twitch-channels.fields.channels.label"
+    ]
+  },
+  {
+    "id": 668,
+    "source": "YouTube channel IDs (they start with UC).",
+    "contexts": [
+      "fields.widget.videos.fields.channels.help"
+    ]
+  },
+  {
+    "id": 669,
+    "source": "Channel ID",
+    "contexts": [
+      "fields.widget.videos.fields.channels.item.label"
+    ]
+  },
+  {
+    "id": 670,
+    "source": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+    "contexts": [
+      "fields.widget.videos.fields.channels.item.placeholder"
+    ]
+  },
+  {
+    "id": 671,
+    "source": "Playlists",
+    "contexts": [
+      "fields.widget.videos.fields.playlists.label"
+    ]
+  },
+  {
+    "id": 672,
+    "source": "Playlist ID",
+    "contexts": [
+      "fields.widget.videos.fields.playlists.item.label"
+    ]
+  },
+  {
+    "id": 673,
+    "source": "Include Shorts",
+    "contexts": [
+      "fields.widget.videos.fields.include-shorts.label"
+    ]
+  },
+  {
+    "id": 674,
+    "source": "Markets",
+    "contexts": [
+      "fields.widget.markets.name",
+      "fields.widget.markets.fields.markets.label"
+    ]
+  },
+  {
+    "id": 675,
+    "source": "Stock and crypto prices from Yahoo Finance.",
+    "contexts": [
+      "fields.widget.markets.description"
+    ]
+  },
+  {
+    "id": 676,
+    "source": "Market",
+    "contexts": [
+      "fields.widget.markets.fields.markets.item.label"
+    ]
+  },
+  {
+    "id": 677,
+    "source": "S&P 500",
+    "contexts": [
+      "fields.widget.markets.fields.markets.item.fields.name.placeholder"
+    ]
+  },
+  {
+    "id": 678,
+    "source": "Symbol",
+    "contexts": [
+      "fields.widget.markets.fields.markets.item.fields.symbol.label",
+      "fields.widget.markets.fields.stocks.item.fields.symbol.label"
+    ]
+  },
+  {
+    "id": 679,
+    "source": "SPY",
+    "contexts": [
+      "fields.widget.markets.fields.markets.item.fields.symbol.placeholder"
+    ]
+  },
+  {
+    "id": 680,
+    "source": "Chart link",
+    "contexts": [
+      "fields.widget.markets.fields.markets.item.fields.chart-link.label",
+      "fields.widget.markets.fields.chart-link-template.label",
+      "fields.widget.markets.fields.stocks.item.fields.chart-link.label"
+    ]
+  },
+  {
+    "id": 681,
+    "source": "Symbol link",
+    "contexts": [
+      "fields.widget.markets.fields.markets.item.fields.symbol-link.label",
+      "fields.widget.markets.fields.symbol-link-template.label",
+      "fields.widget.markets.fields.stocks.item.fields.symbol-link.label"
+    ]
+  },
+  {
+    "id": 682,
+    "source": "Sort by",
+    "contexts": [
+      "fields.widget.markets.fields.sort-by.label",
+      "fields.widget.reddit.fields.sort-by.label",
+      "fields.widget.twitch-channels.fields.sort-by.label",
+      "fields.widget.lobsters.fields.sort-by.label"
+    ]
+  },
+  {
+    "id": 683,
+    "source": "Leave empty to keep your order.",
+    "contexts": [
+      "fields.widget.markets.fields.sort-by.help"
+    ]
+  },
+  {
+    "id": 684,
+    "source": "Change (%)",
+    "contexts": [
+      "fields.widget.markets.fields.sort-by.options.change.label"
+    ]
+  },
+  {
+    "id": 685,
+    "source": "Change (absolute)",
+    "contexts": [
+      "fields.widget.markets.fields.sort-by.options.absolute-change.label"
+    ]
+  },
+  {
+    "id": 686,
+    "source": "Used for every market without its own; {SYMBOL} is replaced.",
+    "contexts": [
+      "fields.widget.markets.fields.chart-link-template.help",
+      "fields.widget.markets.fields.symbol-link-template.help"
+    ]
+  },
+  {
+    "id": 687,
+    "source": "https://www.tradingview.com/chart/?symbol={SYMBOL}",
+    "contexts": [
+      "fields.widget.markets.fields.chart-link-template.placeholder"
+    ]
+  },
+  {
+    "id": 688,
+    "source": "https://www.google.com/search?q={SYMBOL}",
+    "contexts": [
+      "fields.widget.markets.fields.symbol-link-template.placeholder"
+    ]
+  },
+  {
+    "id": 689,
+    "source": "Stocks (old name)",
+    "contexts": [
+      "fields.widget.markets.fields.stocks.label",
+      "fields.widget.markets.fields.stocks.item.label"
+    ]
+  },
+  {
+    "id": 690,
+    "source": "The old name of the markets list, used when “Markets” is empty. Prefer Markets.",
+    "contexts": [
+      "fields.widget.markets.fields.stocks.help"
+    ]
+  },
+  {
+    "id": 691,
+    "source": "Reddit",
+    "contexts": [
+      "fields.widget.reddit.name"
+    ]
+  },
+  {
+    "id": 692,
+    "source": "Posts from a subreddit.",
+    "contexts": [
+      "fields.widget.reddit.description"
+    ]
+  },
+  {
+    "id": 693,
+    "source": "Subreddit",
+    "contexts": [
+      "fields.widget.reddit.fields.subreddit.label"
+    ]
+  },
+  {
+    "id": 694,
+    "source": "Without r/.",
+    "contexts": [
+      "fields.widget.reddit.fields.subreddit.help"
+    ]
+  },
+  {
+    "id": 695,
+    "source": "selfhosted",
+    "contexts": [
+      "fields.widget.reddit.fields.subreddit.placeholder"
+    ]
+  },
+  {
+    "id": 696,
+    "source": "Hot",
+    "contexts": [
+      "fields.widget.reddit.fields.sort-by.options.hot.label",
+      "fields.widget.lobsters.fields.sort-by.options.hot.label"
+    ]
+  },
+  {
+    "id": 697,
+    "source": "Rising",
+    "contexts": [
+      "fields.widget.reddit.fields.sort-by.options.rising.label"
+    ]
+  },
+  {
+    "id": 698,
+    "source": "Top of the",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.label"
+    ]
+  },
+  {
+    "id": 699,
+    "source": "Only for “Top”.",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.help"
+    ]
+  },
+  {
+    "id": 700,
+    "source": "Hour",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.options.hour.label"
+    ]
+  },
+  {
+    "id": 701,
+    "source": "Week",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.options.week.label"
+    ]
+  },
+  {
+    "id": 702,
+    "source": "Month",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.options.month.label"
+    ]
+  },
+  {
+    "id": 703,
+    "source": "Year",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.options.year.label"
+    ]
+  },
+  {
+    "id": 704,
+    "source": "All time",
+    "contexts": [
+      "fields.widget.reddit.fields.top-period.options.all.label"
+    ]
+  },
+  {
+    "id": 705,
+    "source": "Search",
+    "contexts": [
+      "fields.widget.reddit.fields.search.label",
+      "fields.widget.search.name"
+    ]
+  },
+  {
+    "id": 706,
+    "source": "Only works with app authentication (Reddit's API rules).",
+    "contexts": [
+      "fields.widget.reddit.fields.search.help"
+    ]
+  },
+  {
+    "id": 707,
+    "source": "Cards below each other",
+    "contexts": [
+      "fields.widget.reddit.fields.style.options.vertical-cards.label"
+    ]
+  },
+  {
+    "id": 708,
+    "source": "Proxy",
+    "contexts": [
+      "fields.widget.reddit.fields.proxy.label"
+    ]
+  },
+  {
+    "id": 709,
+    "source": "Proxy URL",
+    "contexts": [
+      "fields.widget.reddit.fields.proxy.variants.0.label",
+      "fields.widget.reddit.fields.proxy.variants.1.fields.url.label"
+    ]
+  },
+  {
+    "id": 710,
+    "source": "http://user:pass@proxy:8080",
+    "contexts": [
+      "fields.widget.reddit.fields.proxy.variants.0.placeholder"
+    ]
+  },
+  {
+    "id": 711,
+    "source": "Proxy settings",
+    "contexts": [
+      "fields.widget.reddit.fields.proxy.variants.1.label"
+    ]
+  },
+  {
+    "id": 712,
+    "source": "Allow invalid certificates",
+    "contexts": [
+      "fields.widget.reddit.fields.proxy.variants.1.fields.allow-insecure.label",
+      "fields.widget.monitor.fields.sites.item.fields.allow-insecure.label",
+      "fields.widget.dns-stats.fields.allow-insecure.label",
+      "fields.widget.custom-api.fields.allow-insecure.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.allow-insecure.label"
+    ]
+  },
+  {
+    "id": 713,
+    "source": "Timeout",
+    "contexts": [
+      "fields.widget.reddit.fields.proxy.variants.1.fields.timeout.label",
+      "fields.widget.monitor.fields.sites.item.fields.timeout.label",
+      "fields.widget.server-stats.fields.servers.item.fields.timeout.label"
+    ]
+  },
+  {
+    "id": 714,
+    "source": "Show thumbnails",
+    "contexts": [
+      "fields.widget.reddit.fields.show-thumbnails.label"
+    ]
+  },
+  {
+    "id": 715,
+    "source": "Show flairs",
+    "contexts": [
+      "fields.widget.reddit.fields.show-flairs.label"
+    ]
+  },
+  {
+    "id": 716,
+    "source": "{POST-PATH}, {POST-ID} and {SUBREDDIT} are replaced.",
+    "contexts": [
+      "fields.widget.reddit.fields.comments-url-template.help"
+    ]
+  },
+  {
+    "id": 717,
+    "source": "https://www.reddit.com/{POST-PATH}",
+    "contexts": [
+      "fields.widget.reddit.fields.comments-url-template.placeholder"
+    ]
+  },
+  {
+    "id": 718,
+    "source": "Request through",
+    "contexts": [
+      "fields.widget.reddit.fields.request-url-template.label"
+    ]
+  },
+  {
+    "id": 719,
+    "source": "Fetches Reddit through another address; must contain {REQUEST-URL}.",
+    "contexts": [
+      "fields.widget.reddit.fields.request-url-template.help"
+    ]
+  },
+  {
+    "id": 720,
+    "source": "https://proxy.example.com/?url={REQUEST-URL}",
+    "contexts": [
+      "fields.widget.reddit.fields.request-url-template.placeholder"
+    ]
+  },
+  {
+    "id": 721,
+    "source": "App authentication",
+    "contexts": [
+      "fields.widget.reddit.fields.app-auth.label"
+    ]
+  },
+  {
+    "id": 722,
+    "source": "A Reddit app (name, client ID and secret); all three or none.",
+    "contexts": [
+      "fields.widget.reddit.fields.app-auth.help"
+    ]
+  },
+  {
+    "id": 723,
+    "source": "Client ID",
+    "contexts": [
+      "fields.widget.reddit.fields.app-auth.fields.id.label"
+    ]
+  },
+  {
+    "id": 724,
+    "source": "Client secret",
+    "contexts": [
+      "fields.widget.reddit.fields.app-auth.fields.secret.label"
+    ]
+  },
+  {
+    "id": 725,
+    "source": "RSS",
+    "contexts": [
+      "fields.widget.rss.name"
+    ]
+  },
+  {
+    "id": 726,
+    "source": "Items from one or more RSS or Atom feeds.",
+    "contexts": [
+      "fields.widget.rss.description"
+    ]
+  },
+  {
+    "id": 727,
+    "source": "Feeds",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.label"
+    ]
+  },
+  {
+    "id": 728,
+    "source": "Feed",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.label"
+    ]
+  },
+  {
+    "id": 729,
+    "source": "Feed URL",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.url.label"
+    ]
+  },
+  {
+    "id": 730,
+    "source": "Uses the feed's own title when empty.",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.title.help"
+    ]
+  },
+  {
+    "id": 731,
+    "source": "Hide categories",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.hide-categories.label"
+    ]
+  },
+  {
+    "id": 732,
+    "source": "Detailed list only.",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.hide-categories.help",
+      "fields.widget.rss.fields.feeds.item.fields.hide-description.help"
+    ]
+  },
+  {
+    "id": 733,
+    "source": "Hide the description",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.hide-description.label"
+    ]
+  },
+  {
+    "id": 734,
+    "source": "Items from this feed",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.limit.label"
+    ]
+  },
+  {
+    "id": 735,
+    "source": "Item link prefix",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.item-link-prefix.label"
+    ]
+  },
+  {
+    "id": 736,
+    "source": "Thumbnail link prefix",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.thumbnail-link-prefix.label"
+    ]
+  },
+  {
+    "id": 737,
+    "source": "Headers",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.headers.label",
+      "fields.widget.extension.fields.headers.label",
+      "fields.widget.custom-api.fields.headers.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.headers.label"
+    ]
+  },
+  {
+    "id": 738,
+    "source": "Sent with every request, e.g. Authorization or X-Api-Key.",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.headers.help",
+      "fields.widget.extension.fields.headers.help",
+      "fields.widget.custom-api.fields.headers.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.headers.help"
+    ]
+  },
+  {
+    "id": 739,
+    "source": "Header",
+    "contexts": [
+      "fields.widget.rss.fields.feeds.item.fields.headers.keyLabel",
+      "fields.widget.extension.fields.headers.keyLabel",
+      "fields.widget.custom-api.fields.headers.keyLabel",
+      "fields.widget.custom-api.fields.subrequests.item.fields.headers.keyLabel"
+    ]
+  },
+  {
+    "id": 740,
+    "source": "Detailed list",
+    "contexts": [
+      "fields.widget.rss.fields.style.options.detailed-list.label"
+    ]
+  },
+  {
+    "id": 741,
+    "source": "Cards in a row (big)",
+    "contexts": [
+      "fields.widget.rss.fields.style.options.horizontal-cards-2.label"
+    ]
+  },
+  {
+    "id": 742,
+    "source": "Thumbnail height (rem)",
+    "contexts": [
+      "fields.widget.rss.fields.thumbnail-height.label"
+    ]
+  },
+  {
+    "id": 743,
+    "source": "Cards layouts only.",
+    "contexts": [
+      "fields.widget.rss.fields.thumbnail-height.help",
+      "fields.widget.rss.fields.card-height.help"
+    ]
+  },
+  {
+    "id": 744,
+    "source": "Card height (rem)",
+    "contexts": [
+      "fields.widget.rss.fields.card-height.label"
+    ]
+  },
+  {
+    "id": 745,
+    "source": "Titles on one line",
+    "contexts": [
+      "fields.widget.rss.fields.single-line-titles.label"
+    ]
+  },
+  {
+    "id": 746,
+    "source": "Keep the feeds' order",
+    "contexts": [
+      "fields.widget.rss.fields.preserve-order.label"
+    ]
+  },
+  {
+    "id": 747,
+    "source": "Instead of sorting by date.",
+    "contexts": [
+      "fields.widget.rss.fields.preserve-order.help"
+    ]
+  },
+  {
+    "id": 748,
+    "source": "Monitor",
+    "contexts": [
+      "fields.widget.monitor.name"
+    ]
+  },
+  {
+    "id": 749,
+    "source": "Whether your sites and services are up.",
+    "contexts": [
+      "fields.widget.monitor.description"
+    ]
+  },
+  {
+    "id": 750,
+    "source": "Sites",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.label"
+    ]
+  },
+  {
+    "id": 751,
+    "source": "Site",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.label",
+      "fields.widget.lobsters.fields.instance-url.label"
+    ]
+  },
+  {
+    "id": 752,
+    "source": "Opens when the site is clicked; also checked, unless a check URL is set.",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.url.help"
+    ]
+  },
+  {
+    "id": 753,
+    "source": "Check URL",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.check-url.label"
+    ]
+  },
+  {
+    "id": 754,
+    "source": "Checked instead of the URL, e.g. an internal address.",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.check-url.help"
+    ]
+  },
+  {
+    "id": 755,
+    "source": "Basic authentication",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.basic-auth.label",
+      "fields.widget.custom-api.fields.basic-auth.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.basic-auth.label"
+    ]
+  },
+  {
+    "id": 756,
+    "source": "Error URL",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.error-url.label"
+    ]
+  },
+  {
+    "id": 757,
+    "source": "Opens instead of the URL while the site is down.",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.error-url.help"
+    ]
+  },
+  {
+    "id": 758,
+    "source": "Also OK",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.alt-status-codes.label",
+      "fields.widget.monitor.fields.sites.item.fields.alt-status-codes.item.label"
+    ]
+  },
+  {
+    "id": 759,
+    "source": "Status codes that count as up, besides 200.",
+    "contexts": [
+      "fields.widget.monitor.fields.sites.item.fields.alt-status-codes.help"
+    ]
+  },
+  {
+    "id": 760,
+    "source": "Only show failing sites",
+    "contexts": [
+      "fields.widget.monitor.fields.show-failing-only.label"
+    ]
+  },
+  {
+    "id": 761,
+    "source": "Leave empty for the default layout.",
+    "contexts": [
+      "fields.widget.monitor.fields.style.help"
+    ]
+  },
+  {
+    "id": 762,
+    "source": "Compact",
+    "contexts": [
+      "fields.widget.monitor.fields.style.options.compact.label"
+    ]
+  },
+  {
+    "id": 763,
+    "source": "Twitch top games",
+    "contexts": [
+      "fields.widget.twitch-top-games.name"
+    ]
+  },
+  {
+    "id": 764,
+    "source": "The most watched games on Twitch.",
+    "contexts": [
+      "fields.widget.twitch-top-games.description"
+    ]
+  },
+  {
+    "id": 765,
+    "source": "Leave out",
+    "contexts": [
+      "fields.widget.twitch-top-games.fields.exclude.label"
+    ]
+  },
+  {
+    "id": 766,
+    "source": "Game slug",
+    "contexts": [
+      "fields.widget.twitch-top-games.fields.exclude.item.label"
+    ]
+  },
+  {
+    "id": 767,
+    "source": "just-chatting",
+    "contexts": [
+      "fields.widget.twitch-top-games.fields.exclude.item.placeholder"
+    ]
+  },
+  {
+    "id": 768,
+    "source": "Twitch channels",
+    "contexts": [
+      "fields.widget.twitch-channels.name"
+    ]
+  },
+  {
+    "id": 769,
+    "source": "Which Twitch channels are live.",
+    "contexts": [
+      "fields.widget.twitch-channels.description"
+    ]
+  },
+  {
+    "id": 770,
+    "source": "Channel name",
+    "contexts": [
+      "fields.widget.twitch-channels.fields.channels.item.label"
+    ]
+  },
+  {
+    "id": 771,
+    "source": "theprimeagen",
+    "contexts": [
+      "fields.widget.twitch-channels.fields.channels.item.placeholder"
+    ]
+  },
+  {
+    "id": 772,
+    "source": "Viewers",
+    "contexts": [
+      "fields.widget.twitch-channels.fields.sort-by.options.viewers.label"
+    ]
+  },
+  {
+    "id": 773,
+    "source": "Live first",
+    "contexts": [
+      "fields.widget.twitch-channels.fields.sort-by.options.live.label"
+    ]
+  },
+  {
+    "id": 774,
+    "source": "Lobsters",
+    "contexts": [
+      "fields.widget.lobsters.name"
+    ]
+  },
+  {
+    "id": 775,
+    "source": "Stories from lobste.rs or another Lobsters site.",
+    "contexts": [
+      "fields.widget.lobsters.description"
+    ]
+  },
+  {
+    "id": 776,
+    "source": "https://lobste.rs/",
+    "contexts": [
+      "fields.widget.lobsters.fields.instance-url.placeholder"
+    ]
+  },
+  {
+    "id": 777,
+    "source": "Custom feed URL",
+    "contexts": [
+      "fields.widget.lobsters.fields.custom-url.label"
+    ]
+  },
+  {
+    "id": 778,
+    "source": "A JSON feed URL; overrides the site, sort and tags.",
+    "contexts": [
+      "fields.widget.lobsters.fields.custom-url.help"
+    ]
+  },
+  {
+    "id": 779,
+    "source": "Only these tags",
+    "contexts": [
+      "fields.widget.lobsters.fields.tags.label"
+    ]
+  },
+  {
+    "id": 780,
+    "source": "Tag",
+    "contexts": [
+      "fields.widget.lobsters.fields.tags.item.label"
+    ]
+  },
+  {
+    "id": 781,
+    "source": "linux",
+    "contexts": [
+      "fields.widget.lobsters.fields.tags.item.placeholder"
+    ]
+  },
+  {
+    "id": 782,
+    "source": "Change detection",
+    "contexts": [
+      "fields.widget.change-detection.name"
+    ]
+  },
+  {
+    "id": 783,
+    "source": "Recent changes found by changedetection.io.",
+    "contexts": [
+      "fields.widget.change-detection.description"
+    ]
+  },
+  {
+    "id": 784,
+    "source": "Only these watches",
+    "contexts": [
+      "fields.widget.change-detection.fields.watches.label"
+    ]
+  },
+  {
+    "id": 785,
+    "source": "Leave empty to show all watches.",
+    "contexts": [
+      "fields.widget.change-detection.fields.watches.help"
+    ]
+  },
+  {
+    "id": 786,
+    "source": "Watch UUID",
+    "contexts": [
+      "fields.widget.change-detection.fields.watches.item.label"
+    ]
+  },
+  {
+    "id": 787,
+    "source": "Instance URL",
+    "contexts": [
+      "fields.widget.change-detection.fields.instance-url.label"
+    ]
+  },
+  {
+    "id": 788,
+    "source": "API key",
+    "contexts": [
+      "fields.widget.change-detection.fields.token.label"
+    ]
+  },
+  {
+    "id": 789,
+    "source": "Pull requests, issues and commits of a GitHub repository.",
+    "contexts": [
+      "fields.widget.repository.description"
+    ]
+  },
+  {
+    "id": 790,
+    "source": "owner/repo on GitHub.",
+    "contexts": [
+      "fields.widget.repository.fields.repository.help"
+    ]
+  },
+  {
+    "id": 791,
+    "source": "Pull requests",
+    "contexts": [
+      "fields.widget.repository.fields.pull-requests-limit.label"
+    ]
+  },
+  {
+    "id": 792,
+    "source": "How many to show; -1 hides them.",
+    "contexts": [
+      "fields.widget.repository.fields.pull-requests-limit.help",
+      "fields.widget.repository.fields.issues-limit.help",
+      "fields.widget.repository.fields.commits-limit.help"
+    ]
+  },
+  {
+    "id": 793,
+    "source": "Issues",
+    "contexts": [
+      "fields.widget.repository.fields.issues-limit.label"
+    ]
+  },
+  {
+    "id": 794,
+    "source": "Commits",
+    "contexts": [
+      "fields.widget.repository.fields.commits-limit.label"
+    ]
+  },
+  {
+    "id": 795,
+    "source": "A search bar, with bangs as shortcuts.",
+    "contexts": [
+      "fields.widget.search.description"
+    ]
+  },
+  {
+    "id": 796,
+    "source": "Search engine",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.label"
+    ]
+  },
+  {
+    "id": 797,
+    "source": "A name from the list, or your own URL with {QUERY} where the search goes.",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.help"
+    ]
+  },
+  {
+    "id": 798,
+    "source": "DuckDuckGo",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.options.duckduckgo.label"
+    ]
+  },
+  {
+    "id": 799,
+    "source": "Google",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.options.google.label"
+    ]
+  },
+  {
+    "id": 800,
+    "source": "Bing",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.options.bing.label"
+    ]
+  },
+  {
+    "id": 801,
+    "source": "Perplexity",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.options.perplexity.label"
+    ]
+  },
+  {
+    "id": 802,
+    "source": "Kagi",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.options.kagi.label"
+    ]
+  },
+  {
+    "id": 803,
+    "source": "Startpage",
+    "contexts": [
+      "fields.widget.search.fields.search-engine.options.startpage.label"
+    ]
+  },
+  {
+    "id": 804,
+    "source": "Bangs",
+    "contexts": [
+      "fields.widget.search.fields.bangs.label"
+    ]
+  },
+  {
+    "id": 805,
+    "source": "Type the shortcut before your search to use another site.",
+    "contexts": [
+      "fields.widget.search.fields.bangs.help"
+    ]
+  },
+  {
+    "id": 806,
+    "source": "Bang",
+    "contexts": [
+      "fields.widget.search.fields.bangs.item.label"
+    ]
+  },
+  {
+    "id": 807,
+    "source": "Shortcut",
+    "contexts": [
+      "fields.widget.search.fields.bangs.item.fields.shortcut.label"
+    ]
+  },
+  {
+    "id": 808,
+    "source": "!yt",
+    "contexts": [
+      "fields.widget.search.fields.bangs.item.fields.shortcut.placeholder"
+    ]
+  },
+  {
+    "id": 809,
+    "source": "{QUERY} is replaced by your search.",
+    "contexts": [
+      "fields.widget.search.fields.bangs.item.fields.url.help"
+    ]
+  },
+  {
+    "id": 810,
+    "source": "https://www.youtube.com/results?search_query={QUERY}",
+    "contexts": [
+      "fields.widget.search.fields.bangs.item.fields.url.placeholder"
+    ]
+  },
+  {
+    "id": 811,
+    "source": "Open results in a new tab",
+    "contexts": [
+      "fields.widget.search.fields.new-tab.label"
+    ]
+  },
+  {
+    "id": 812,
+    "source": "Focus the search bar on load",
+    "contexts": [
+      "fields.widget.search.fields.autofocus.label"
+    ]
+  },
+  {
+    "id": 813,
+    "source": "Placeholder",
+    "contexts": [
+      "fields.widget.search.fields.placeholder.label"
+    ]
+  },
+  {
+    "id": 814,
+    "source": "Extension",
+    "contexts": [
+      "fields.widget.extension.name"
+    ]
+  },
+  {
+    "id": 815,
+    "source": "HTML from your own service, shown as a widget.",
+    "contexts": [
+      "fields.widget.extension.description"
+    ]
+  },
+  {
+    "id": 816,
+    "source": "Your service's address; it answers with the widget's HTML.",
+    "contexts": [
+      "fields.widget.extension.fields.url.help"
+    ]
+  },
+  {
+    "id": 817,
+    "source": "Content type",
+    "contexts": [
+      "fields.widget.extension.fields.fallback-content-type.label"
+    ]
+  },
+  {
+    "id": 818,
+    "source": "Used when the response doesn't send a Widget-Content-Type header.",
+    "contexts": [
+      "fields.widget.extension.fields.fallback-content-type.help"
+    ]
+  },
+  {
+    "id": 819,
+    "source": "Query parameters",
+    "contexts": [
+      "fields.widget.extension.fields.parameters.label",
+      "fields.widget.custom-api.fields.parameters.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.label"
+    ]
+  },
+  {
+    "id": 820,
+    "source": "Added to the URL. A parameter with several values is repeated.",
+    "contexts": [
+      "fields.widget.extension.fields.parameters.help",
+      "fields.widget.custom-api.fields.parameters.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.help"
+    ]
+  },
+  {
+    "id": 821,
+    "source": "Parameter",
+    "contexts": [
+      "fields.widget.extension.fields.parameters.keyLabel",
+      "fields.widget.custom-api.fields.parameters.keyLabel",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.keyLabel"
+    ]
+  },
+  {
+    "id": 822,
+    "source": "Value",
+    "contexts": [
+      "fields.widget.extension.fields.parameters.item.label",
+      "fields.widget.extension.fields.parameters.item.variants.1.item.label",
+      "fields.widget.custom-api.fields.parameters.item.label",
+      "fields.widget.custom-api.fields.parameters.item.variants.1.item.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.item.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.item.variants.1.item.label"
+    ]
+  },
+  {
+    "id": 823,
+    "source": "One value",
+    "contexts": [
+      "fields.widget.extension.fields.parameters.item.variants.0.label",
+      "fields.widget.custom-api.fields.parameters.item.variants.0.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.item.variants.0.label"
+    ]
+  },
+  {
+    "id": 824,
+    "source": "Several values",
+    "contexts": [
+      "fields.widget.extension.fields.parameters.item.variants.1.label",
+      "fields.widget.custom-api.fields.parameters.item.variants.1.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.parameters.item.variants.1.label"
+    ]
+  },
+  {
+    "id": 825,
+    "source": "Allow unsafe HTML",
+    "contexts": [
+      "fields.widget.extension.fields.allow-potentially-dangerous-html.label"
+    ]
+  },
+  {
+    "id": 826,
+    "source": "The extension's HTML is shown without sanitizing: only turn this on for a service you trust.",
+    "contexts": [
+      "fields.widget.extension.fields.allow-potentially-dangerous-html.warning"
+    ]
+  },
+  {
+    "id": 827,
+    "source": "Group (tabs)",
+    "contexts": [
+      "fields.widget.group.name"
+    ]
+  },
+  {
+    "id": 828,
+    "source": "Several widgets as tabs.",
+    "contexts": [
+      "fields.widget.group.description"
+    ]
+  },
+  {
+    "id": 829,
+    "source": "Tabs",
+    "contexts": [
+      "fields.widget.group.fields.widgets.label"
+    ]
+  },
+  {
+    "id": 830,
+    "source": "Drag widgets into the group on the canvas.",
+    "contexts": [
+      "fields.widget.group.fields.widgets.help"
+    ]
+  },
+  {
+    "id": 831,
+    "source": "DNS stats",
+    "contexts": [
+      "fields.widget.dns-stats.name"
+    ]
+  },
+  {
+    "id": 832,
+    "source": "Statistics from AdGuard Home, Pi-hole or Technitium.",
+    "contexts": [
+      "fields.widget.dns-stats.description"
+    ]
+  },
+  {
+    "id": 833,
+    "source": "Service",
+    "contexts": [
+      "fields.widget.dns-stats.fields.service.label"
+    ]
+  },
+  {
+    "id": 834,
+    "source": "Glance v0.8.7 refuses an empty service (the docs say pihole is the default).",
+    "contexts": [
+      "fields.widget.dns-stats.fields.service.help"
+    ]
+  },
+  {
+    "id": 835,
+    "source": "AdGuard Home",
+    "contexts": [
+      "fields.widget.dns-stats.fields.service.options.adguard.label"
+    ]
+  },
+  {
+    "id": 836,
+    "source": "Pi-hole 6+",
+    "contexts": [
+      "fields.widget.dns-stats.fields.service.options.pihole-v6.label"
+    ]
+  },
+  {
+    "id": 837,
+    "source": "Pi-hole 5 and older",
+    "contexts": [
+      "fields.widget.dns-stats.fields.service.options.pihole.label"
+    ]
+  },
+  {
+    "id": 838,
+    "source": "Technitium",
+    "contexts": [
+      "fields.widget.dns-stats.fields.service.options.technitium.label"
+    ]
+  },
+  {
+    "id": 839,
+    "source": "http://pihole.local",
+    "contexts": [
+      "fields.widget.dns-stats.fields.url.placeholder"
+    ]
+  },
+  {
+    "id": 840,
+    "source": "API token",
+    "contexts": [
+      "fields.widget.dns-stats.fields.token.label"
+    ]
+  },
+  {
+    "id": 841,
+    "source": "Pi-hole 5 and Technitium. Prefer ${YOUR_VAR} so the value stays out of glance.yml.",
+    "contexts": [
+      "fields.widget.dns-stats.fields.token.help"
+    ]
+  },
+  {
+    "id": 842,
+    "source": "AdGuard Home only.",
+    "contexts": [
+      "fields.widget.dns-stats.fields.username.help"
+    ]
+  },
+  {
+    "id": 843,
+    "source": "AdGuard Home and Pi-hole 6. Prefer ${YOUR_VAR} so the value stays out of glance.yml.",
+    "contexts": [
+      "fields.widget.dns-stats.fields.password.help"
+    ]
+  },
+  {
+    "id": 844,
+    "source": "Hide the graph",
+    "contexts": [
+      "fields.widget.dns-stats.fields.hide-graph.label"
+    ]
+  },
+  {
+    "id": 845,
+    "source": "Hide top blocked domains",
+    "contexts": [
+      "fields.widget.dns-stats.fields.hide-top-domains.label"
+    ]
+  },
+  {
+    "id": 846,
+    "source": "Split column",
+    "contexts": [
+      "fields.widget.split-column.name"
+    ]
+  },
+  {
+    "id": 847,
+    "source": "Widgets side by side in equal columns.",
+    "contexts": [
+      "fields.widget.split-column.description"
+    ]
+  },
+  {
+    "id": 848,
+    "source": "Drop widgets beside each other on the canvas.",
+    "contexts": [
+      "fields.widget.split-column.fields.widgets.help"
+    ]
+  },
+  {
+    "id": 849,
+    "source": "Glance uses at least 2; every widget gets the same width.",
+    "contexts": [
+      "fields.widget.split-column.fields.max-columns.help"
+    ]
+  },
+  {
+    "id": 850,
+    "source": "Custom API",
+    "contexts": [
+      "fields.widget.custom-api.name"
+    ]
+  },
+  {
+    "id": 851,
+    "source": "Data from any JSON API, shown with your own template.",
+    "contexts": [
+      "fields.widget.custom-api.description"
+    ]
+  },
+  {
+    "id": 852,
+    "source": "Request",
+    "contexts": [
+      "fields.widget.custom-api.groups.request"
+    ]
+  },
+  {
+    "id": 853,
+    "source": "Template",
+    "contexts": [
+      "fields.widget.custom-api.groups.template",
+      "fields.widget.custom-api.fields.template.label"
+    ]
+  },
+  {
+    "id": 854,
+    "source": "The address to fetch. Without it, the template still renders, with no data.",
+    "contexts": [
+      "fields.widget.custom-api.fields.url.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.url.help"
+    ]
+  },
+  {
+    "id": 855,
+    "source": "https://api.example.com/v1/status",
+    "contexts": [
+      "fields.widget.custom-api.fields.url.placeholder",
+      "fields.widget.custom-api.fields.subrequests.item.fields.url.placeholder"
+    ]
+  },
+  {
+    "id": 856,
+    "source": "Method",
+    "contexts": [
+      "fields.widget.custom-api.fields.method.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.method.label"
+    ]
+  },
+  {
+    "id": 857,
+    "source": "GET by default; POST when a body is set.",
+    "contexts": [
+      "fields.widget.custom-api.fields.method.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.method.help"
+    ]
+  },
+  {
+    "id": 858,
+    "source": "Body type",
+    "contexts": [
+      "fields.widget.custom-api.fields.body-type.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body-type.label"
+    ]
+  },
+  {
+    "id": 859,
+    "source": "JSON",
+    "contexts": [
+      "fields.widget.custom-api.fields.body-type.options.json.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body-type.options.json.label"
+    ]
+  },
+  {
+    "id": 860,
+    "source": "The body is sent as JSON.",
+    "contexts": [
+      "fields.widget.custom-api.fields.body-type.options.json.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body-type.options.json.help"
+    ]
+  },
+  {
+    "id": 861,
+    "source": "The body must be a string.",
+    "contexts": [
+      "fields.widget.custom-api.fields.body-type.options.string.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body-type.options.string.help"
+    ]
+  },
+  {
+    "id": 862,
+    "source": "Body",
+    "contexts": [
+      "fields.widget.custom-api.fields.body.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body.label"
+    ]
+  },
+  {
+    "id": 863,
+    "source": "Sent with the request; any YAML value (sent as JSON unless the body type is text).",
+    "contexts": [
+      "fields.widget.custom-api.fields.body.help",
+      "fields.widget.custom-api.fields.subrequests.item.fields.body.help"
+    ]
+  },
+  {
+    "id": 864,
+    "source": "Don't check that the response is JSON",
+    "contexts": [
+      "fields.widget.custom-api.fields.skip-json-validation.label",
+      "fields.widget.custom-api.fields.subrequests.item.fields.skip-json-validation.label"
+    ]
+  },
+  {
+    "id": 865,
+    "source": "Subrequests",
+    "contexts": [
+      "fields.widget.custom-api.fields.subrequests.label"
+    ]
+  },
+  {
+    "id": 866,
+    "source": "More requests; use them in the template with .Subrequest \"name\".",
+    "contexts": [
+      "fields.widget.custom-api.fields.subrequests.help"
+    ]
+  },
+  {
+    "id": 867,
+    "source": "Options",
+    "contexts": [
+      "fields.widget.custom-api.fields.options.label"
+    ]
+  },
+  {
+    "id": 868,
+    "source": "Values for the template, read with .Options.StringOr \"name\" \"default\".",
+    "contexts": [
+      "fields.widget.custom-api.fields.options.help"
+    ]
+  },
+  {
+    "id": 869,
+    "source": "Option",
+    "contexts": [
+      "fields.widget.custom-api.fields.options.keyLabel"
+    ]
+  },
+  {
+    "id": 870,
+    "source": "HTML with Go template actions; the response is .JSON.",
+    "contexts": [
+      "fields.widget.custom-api.fields.template.help"
+    ]
+  },
+  {
+    "id": 871,
+    "source": "No frame around the widget",
+    "contexts": [
+      "fields.widget.custom-api.fields.frameless.label"
+    ]
+  },
+  {
+    "id": 872,
+    "source": "Docker containers",
+    "contexts": [
+      "fields.widget.docker-containers.name"
+    ]
+  },
+  {
+    "id": 873,
+    "source": "Your containers and whether they run.",
+    "contexts": [
+      "fields.widget.docker-containers.description"
+    ]
+  },
+  {
+    "id": 874,
+    "source": "Hide unless labelled",
+    "contexts": [
+      "fields.widget.docker-containers.fields.hide-by-default.label"
+    ]
+  },
+  {
+    "id": 875,
+    "source": "Only show containers with glance.hide=false.",
+    "contexts": [
+      "fields.widget.docker-containers.fields.hide-by-default.help"
+    ]
+  },
+  {
+    "id": 876,
+    "source": "Only running containers",
+    "contexts": [
+      "fields.widget.docker-containers.fields.running-only.label"
+    ]
+  },
+  {
+    "id": 877,
+    "source": "Category",
+    "contexts": [
+      "fields.widget.docker-containers.fields.category.label"
+    ]
+  },
+  {
+    "id": 878,
+    "source": "Only containers with this glance.category label.",
+    "contexts": [
+      "fields.widget.docker-containers.fields.category.help"
+    ]
+  },
+  {
+    "id": 879,
+    "source": "Docker socket",
+    "contexts": [
+      "fields.widget.docker-containers.fields.sock-path.label"
+    ]
+  },
+  {
+    "id": 880,
+    "source": "A path, or tcp://host:2375 for a remote Docker API.",
+    "contexts": [
+      "fields.widget.docker-containers.fields.sock-path.help"
+    ]
+  },
+  {
+    "id": 881,
+    "source": "/var/run/docker.sock",
+    "contexts": [
+      "fields.widget.docker-containers.fields.sock-path.placeholder"
+    ]
+  },
+  {
+    "id": 882,
+    "source": "Tidy up container names",
+    "contexts": [
+      "fields.widget.docker-containers.fields.format-container-names.label"
+    ]
+  },
+  {
+    "id": 883,
+    "source": "Container labels",
+    "contexts": [
+      "fields.widget.docker-containers.fields.containers.label"
+    ]
+  },
+  {
+    "id": 884,
+    "source": "Glance labels (name, url, icon, description, …) per container, without touching Docker.",
+    "contexts": [
+      "fields.widget.docker-containers.fields.containers.help"
+    ]
+  },
+  {
+    "id": 885,
+    "source": "Labels",
+    "contexts": [
+      "fields.widget.docker-containers.fields.containers.item.label"
+    ]
+  },
+  {
+    "id": 886,
+    "source": "Server stats",
+    "contexts": [
+      "fields.widget.server-stats.name"
+    ]
+  },
+  {
+    "id": 887,
+    "source": "CPU, memory and disk use of this or other servers.",
+    "contexts": [
+      "fields.widget.server-stats.description"
+    ]
+  },
+  {
+    "id": 888,
+    "source": "Servers",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.label"
+    ]
+  },
+  {
+    "id": 889,
+    "source": "Leave empty for the server Glance runs on.",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.help"
+    ]
+  },
+  {
+    "id": 890,
+    "source": "CPU temperature sensor",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.cpu-temp-sensor.label"
+    ]
+  },
+  {
+    "id": 891,
+    "source": "A sensor name from `glance sensors:print`.",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.cpu-temp-sensor.help"
+    ]
+  },
+  {
+    "id": 892,
+    "source": "Hide disks unless listed",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.hide-mountpoints-by-default.label"
+    ]
+  },
+  {
+    "id": 893,
+    "source": "Disks",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.mountpoints.label"
+    ]
+  },
+  {
+    "id": 894,
+    "source": "Mount point",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.mountpoints.keyLabel"
+    ]
+  },
+  {
+    "id": 895,
+    "source": "Hide swap",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.hide-swap.label"
+    ]
+  },
+  {
+    "id": 896,
+    "source": "This server",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.type.options.local.label"
+    ]
+  },
+  {
+    "id": 897,
+    "source": "Remote (Glance agent)",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.type.options.remote.label"
+    ]
+  },
+  {
+    "id": 898,
+    "source": "Agent URL",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.url.label"
+    ]
+  },
+  {
+    "id": 899,
+    "source": "Remote servers only.",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.url.help",
+      "fields.widget.server-stats.fields.servers.item.fields.timeout.help"
+    ]
+  },
+  {
+    "id": 900,
+    "source": "Agent token",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.token.label"
+    ]
+  },
+  {
+    "id": 901,
+    "source": "Remote servers only. Prefer ${YOUR_VAR} so the value stays out of glance.yml.",
+    "contexts": [
+      "fields.widget.server-stats.fields.servers.item.fields.token.help"
+    ]
+  },
+  {
+    "id": 902,
+    "source": "To-do",
+    "contexts": [
+      "fields.widget.to-do.name"
+    ]
+  },
+  {
+    "id": 903,
+    "source": "A to-do list stored in your browser.",
+    "contexts": [
+      "fields.widget.to-do.description"
+    ]
+  },
+  {
+    "id": 904,
+    "source": "List id",
+    "contexts": [
+      "fields.widget.to-do.fields.id.label"
+    ]
+  },
+  {
+    "id": 905,
+    "source": "Lists with the same id share their items.",
+    "contexts": [
+      "fields.widget.to-do.fields.id.help"
+    ]
+  }
+]
