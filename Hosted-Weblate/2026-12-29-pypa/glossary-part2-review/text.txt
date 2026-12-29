@@ -1,0 +1,49 @@
+Projektspecifikt index
+Ett privat eller annat icke-kanoniskt :term:`paketindex <Package Index>` som ett visst :term:`projekt <Project>` anger som önskat eller obligatoriskt index för att lösa projektets beroenden.
+Ett bibliotek, ramverk, skript, insticksprogram, en applikation eller en samling data eller andra resurser, eller någon kombination av dessa, som är avsedd att paketeras som ett :term:`distributionspaket <Distribution Package>`.
+Eftersom de flesta projekt skapar :term:`distributioner <Distribution Package>` med antingen ``build-system`` enligt :pep:`518`, :ref:`distutils` eller :ref:`setuptools`, är ett annat praktiskt sätt att definiera ett projekt i dag att se det som något som innehåller en fil av typen :term:`pyproject.toml`, :term:`setup.py` eller :term:`setup.cfg` i källkodskatalogens rot.
+Python-projekt måste ha unika namn som registreras på :term:`PyPI <Python Package Index (PyPI)>`. Varje projekt innehåller sedan en eller flera :term:`utgåvor <Release>`, och varje utgåva kan omfatta en eller flera :term:`distributioner <Distribution Package>`.
+Det finns en stark konvention att ge ett projekt samma namn som paketet som importeras för att köra det. Det behöver dock inte stämma. Det går att installera en distribution från projektet ”foo” som tillhandahåller ett paket som bara kan importeras som ”bar”.
+Projektets rotkatalog
+Katalogen i filsystemet där ett :term:`projekts <Project>` :term:`källkodsträd <Project Source Tree>` finns.
+Projektets källkodsträd
+Den form av ett :term:`projekt <Project>` som används för utveckling på disken och innehåller dess råa källkod innan den paketeras som en :term:`källdistribution <Source Distribution (or "sdist")>` eller en :term:`byggd distribution <Built Distribution>`.
+Projektets källmetadata
+Metadata som paketets upphovsperson anger i ett :term:`projekts <Project>` :term:`källkodsträd <Project Source Tree>` och som projektets :term:`byggbakände <Build Backend>` omvandlar till :term:`fält för centrala metadata <Core Metadata Field>` i :term:`byggmetadata <Built Metadata>`. De kan skrivas som :term:`pyproject-metadata <Pyproject Metadata>` eller i ett verktygsspecifikt format, under tabellen ``[tool]`` i ``pyproject.toml`` eller i verktygets egen konfigurationsfil.
+Ren modul
+En :term:`modul <Module>` skriven i Python och lagrad i en enda ``.py``-fil, eventuellt med tillhörande ``.pyc``- eller ``.pyo``-filer eller båda.
+Pyproject-metadata
+Formatet för :term:`projektets källmetadata <Project Source Metadata>` som definieras i specifikationen :ref:`declaring-project-metadata` och ursprungligen infördes i :pep:`621`. Dessa metadata lagras som :term:`metadatanycklar i pyproject <Pyproject Metadata Key>` under tabellen ``[project]`` i en :term:`pyproject.toml`. Det är alltså *inte* ett verktygsspecifikt format för källmetadata under tabellen ``[tool]`` i ``pyproject.toml``.
+Metadatanyckel i pyproject
+En TOML-nyckel på översta nivån i tabellen ``[project]`` i ``pyproject.toml``, som ingår i :term:`pyproject-metadata <Pyproject Metadata>`. Den skiljer sig från ett :term:`fält för centrala metadata <Core Metadata Field>`.
+Metadaundernyckel i pyproject
+En TOML-nyckel på andra nivån under en :term:`metadatanyckel i pyproject <Pyproject Metadata Key>` vars värde är en tabell.
+Python Packaging Authority (PyPA)
+PyPA är en arbetsgrupp som underhåller många av de relevanta projekten inom Python-paketering. Gruppen underhåller webbplatsen :doc:`pypa.io <pypa:index>`, står värd för projekt på `GitHub <https://github.com/pypa>`_ och diskuterar frågor på e-postlistan `distutils-sig <https://mail.python.org/mailman3/lists/distutils-sig.python.org/>`_ och på `Pythons Discourse-forum <https://discuss.python.org/c/packaging>`__.
+Python Package Index (PyPI)
+`PyPI <https://pypi.org>`_ är det förvalda :term:`paketindexet <Package Index>` för Python-gemenskapen. Det är öppet för alla Python-utvecklare som vill använda och distribuera sina distributioner.
+pypi.org
+`pypi.org <https://pypi.org>`_ är domännamnet för :term:`Python Package Index (PyPI)`. Det ersatte det äldre domännamnet för indexet, ``pypi.python.org``, 2017. Det drivs av :ref:`warehouse`.
+pyproject.toml
+Den verktygsoberoende filen för att specificera ett :term:`projekt <Project>`. Den definieras i :pep:`518`.
+Utgåva
+En ögonblicksbild av ett :term:`projekt <Project>` vid en viss tidpunkt, angiven med en versionsidentifierare.
+Att ge ut en version kan innebära att flera :term:`distributioner <Distribution Package>` publiceras. Om version 1.0 av ett projekt ges ut kan den till exempel finnas både som källdistribution och som en distribution med ett installationsprogram för Windows.
+Krav
+En specifikation för ett :term:`paket <Distribution Package>` som ska installeras. :ref:`pip`, installationsverktyget som :term:`PyPA <Python Packaging Authority (PyPA)>` rekommenderar, tillåter flera former av specifikation som alla kan betraktas som ett ”krav”. Se referensen för :ref:`pip:pip install` för mer information.
+Kravspecifikation
+Ett format som :ref:`pip` använder för att installera paket från ett :term:`paketindex <Package Index>`. Ett EBNF-diagram över formatet finns i :ref:`dependency-specifiers`. I ”foo>=1.3” är till exempel ”foo” projektnamnet och ”>=1.3” den :term:`versionsangivelse <Version Specifier>` som ingår i kravspecifikationen.
+Kravfil
+En fil med en lista över :term:`krav <Requirement>` som kan installeras med :ref:`pip`. Se dokumentationen för :ref:`pip` om :ref:`kravfiler <pip:Requirements Files>` för mer information.
+Rotkatalog för licensfiler
+Licenskatalog
+Katalogen där licensfiler lagras i ett :term:`projekts källkodsträd <Project Source Tree>`, ett :term:`distributionsarkiv <Distribution Archive>` eller ett :term:`installerat projekt <Installed Project>`. För ett källkodsträd eller en :term:`källdistribution <Source Distribution (or "sdist")>` är detta :term:`projektets rotkatalog <Project Root Directory>`. För en :term:`byggd distribution <Built Distribution>` eller ett installerat projekt är det katalogen :file:`.dist-info/licenses/` i wheel-arkivet respektive projektkatalogen. Det är också rotkatalogen som sökvägarna i fältet ``License-File`` bland :term:`centrala metadata <Core Metadata Field>` är relativa till.
+Projektets specifikationsfiler för :ref:`distutils` och :ref:`setuptools`. Se även :term:`pyproject.toml`.
+Källkodsarkiv
+Ett arkiv med rå källkod för en :term:`utgåva <Release>`, innan en :term:`källdistribution <Source Distribution (or "sdist")>` eller :term:`byggd distribution <Built Distribution>` har skapats.
+Källdistribution (eller ”sdist”)
+Ett :term:`distributionsformat <Distribution Archive>` som vanligtvis skapas med ``python -m build --sdist`` och tillhandahåller metadata och de nödvändiga källfilerna för installation med ett verktyg som :ref:`pip` eller för att skapa en :term:`byggd distribution <Built Distribution>`. Se :ref:`package-formats` för mer information.
+Systempaket
+Ett paket som tillhandahålls i ett format som är inbyggt i operativsystemet, till exempel en rpm- eller dpkg-fil.
+setup.py
+setup.cfg
