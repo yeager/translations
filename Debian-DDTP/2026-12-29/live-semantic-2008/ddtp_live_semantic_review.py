@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Compare recent, hash-bound live DDTP snapshots locally. Never post votes."""
+import argparse
+import fcntl
+import hashlib
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+from ddtp_content_scope import requires_scope_review
+from ddtp_local_translate import RISK
+from ddtp_model_account_review import compare
+from ddtp_queue_correct_worker import candidate_sha, sha
+from ddtp_structure_gate import structure_issues
+from ddtp_surface_language import issues as surface_issues
+
+ROOT = Path(__file__).resolve().parent
+VERSION = 'live-source-comparison-v1'
+
+def eligible(row, report, package):
+    if (row.get('package') != package or report.get('package') != package
+        or not report.get('all_five_reports_current') or report.get('lint_errors')
+        or sha(row['original_short'],row['original_long']) != report.get('source_sha256')
+        or candidate_sha(row) != report.get('candidate_sha256')
+        or not all(row.get(k,'').strip() for k in ('original_short','original_long','candidate_short','candidate_long'))
+        or requires_scope_review(row['original_short'],row['original_long'])
+        or RISK.search(row['original_short']+' '+row['original_long'])
+        or structure_issues(row['original_long'],row['candidate_long'])
+        or surface_issues(row)
+        or len(row['original_long'])+len(row['candidate_long']) > 5000):
+        return False
+    return True
+
+def candidates(audit, results, root=ROOT, now=None):
+    now = time.time() if now is None else now
+    query = """SELECT a.package,a.revision,a.checked,a.data,q.report FROM audit a
+        JOIN qa q ON a.revision=q.revision
+        WHERE a.checked >= ?
+        ORDER BY CAST(json_extract(a.data,'$.popcon_rank') AS INTEGER),a.package"""
+    cache = {}
+    for name, revision, checked, raw, report_path in audit.execute(query,(now-86400,)):
+        if results.execute('SELECT 1 FROM comparisons WHERE version=? AND revision=?',
+                           (VERSION,revision)).fetchone():
+            continue
+        failure = results.execute('SELECT retry FROM failures WHERE revision=?',(revision,)).fetchone()
+        if failure and failure[0] > now:
+            continue
+        try:
+            path = Path(report_path).resolve()
+            if not path.is_relative_to((root/'.ddtp-live-review-qa').resolve()):
+                continue
+            if path not in cache:
+                report = json.loads(path.read_text())
+                batch = path.with_name(report['batch'])
+                if batch.parent != path.parent or hashlib.sha256(batch.read_bytes()).hexdigest() != report['batch_sha256']:
+                    cache[path] = {}
+                else:
+                    cache[path] = {r['package']:r for r in report['rows']}
+            check = cache[path].get(name)
+            row = json.loads(raw)
+            if check and eligible(row,check,name):
+                yield revision, checked, row, check
+        except (OSError,ValueError,KeyError,TypeError):
+            continue
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--limit',type=int,default=3)
+    args=parser.parse_args()
+    if not 1 <= args.limit <= 20: parser.error('limit must be 1..20')
+    with (ROOT/'.ddtp-live-semantic.lock').open('a') as lock:
+        try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError: return
+        audit=sqlite3.connect(f'file:{ROOT}/.ddtp-live-review-audit.sqlite3?mode=ro',uri=True)
+        results=sqlite3.connect(ROOT/'.ddtp-live-semantic.sqlite3')
+        results.executescript("""CREATE TABLE IF NOT EXISTS comparisons (
+            version TEXT,revision TEXT,package TEXT,checked REAL,verdict TEXT,evidence TEXT,
+            PRIMARY KEY(version,revision));
+            CREATE TABLE IF NOT EXISTS failures (revision TEXT PRIMARY KEY,retry REAL);""")
+        jobs=[]
+        for job in candidates(audit,results):
+            jobs.append(job)
+            if len(jobs)>=args.limit: break
+        for revision,checked,row,qa in jobs:
+            try:
+                first=compare(row,'yeager')
+                second=compare(row,'malin')
+                verdict='equivalent' if all(x['verdict']=='equivalent' for x in first+second) else 'needs_check'
+                evidence=dict(version=VERSION,revision=revision,audited_at=checked,
+                    checked_at=time.time(),model='qwen3-local',method='two local model prompts',
+                    source_sha256=sha(row['original_short'],row['original_long']),
+                    candidate_sha256=candidate_sha(row),snapshot=row,qa=qa,first=first,second=second,
+                    verdict=verdict,ddtss_action=False)
+                with results:
+                    results.execute('INSERT OR IGNORE INTO comparisons VALUES (?,?,?,?,?,?)',
+                        (VERSION,revision,row['package'],time.time(),verdict,json.dumps(evidence,ensure_ascii=False)))
+                    results.execute('DELETE FROM failures WHERE revision=?',(revision,))
+                print(row['package'],verdict,flush=True)
+            except Exception as exc:
+                with results:
+                    results.execute('INSERT OR REPLACE INTO failures VALUES (?,?)',(revision,time.time()+3600))
+                print(row['package'],type(exc).__name__,'deferred',flush=True)
+        results.close()
+        audit.close()
+
+if __name__=='__main__': main()
