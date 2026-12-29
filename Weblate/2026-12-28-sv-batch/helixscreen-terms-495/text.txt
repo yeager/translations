@@ -1,0 +1,196 @@
+Förbered modellen för utskrift själv
+Kuben kräver filament i verktygshuvudet. Ladda det först.
+%d verktygshuvud
+%d verktygshuvuden
+Skrivaren referenskör X och Y vid behov och kör sedan verktygshuvudet mot skäraren för att hitta dess position. Mata först ut filamentet och töm byggplattan.
+Skrivaren referenskör X och Y vid behov och kör sedan verktygshuvudet mot skäraren för att hitta dess position. Mata först ut filamentet.
+Skrivaren referenskör X och Y, flyttar verktygshuvudet till mitten av byggplattan och ställer in varje rem med dess spännare. Motorerna frikopplas när den är klar, så referenskör skrivaren innan du flyttar den.
+Skrivaren har ännu inte angett hur verktygshuvudet ska hämtas. Försök igen när filamentsystemet har anslutits färdigt.
+3. Varje verktygshuvud mäts och förskjutningarna sparas
+Ett annat verktygshuvud än det efterfrågade sitter på vagnen.
+En lätt knackning med knogen mäter verktygshuvudets egen resonans så att den aldrig förväxlas med en rem. Du kan hoppa över detta.
+En laddning begärdes trots att verktygshuvudet innehåller filament som Box inte har någon uppgift om.
+En utskrift ligger på byggplattan. {} kan flytta verktygshuvudet in i den. Köra ändå?
+Ett system som matar flera filament till verktygshuvudet, med antalet platser. Hantera platserna på skärmen för filamentsystemet.
+En temperatur angavs för ett verktygshuvudnummer som inte finns.
+Ett verktygshuvuds position är okänd, så bytet startades inte.
+Ett verktygshuvud finns varken i sin docka eller på vagnen.
+Ett verktygshuvud tappade kontakten under utskriften
+En kalibrering av verktygshuvudets förskjutning pågår, möjligen från en annan skärm. Avsluta den nu?
+Ett verktygshuvud anges vara dockat och upphämtat samtidigt.
+Verktygshuvudets fläkt slutade rapportera under utskriften, vilket tyder på problem med fjäderstiften.
+AFC drar tillbaka filament från verktygshuvudet när utskriften är klar
+Efter kapning och tillbakadragning känner verktygshuvudets sensor fortfarande av filament: kapningen misslyckades, spetsen har fastnat i kugghjulen eller sensorn är smutsig.
+Alla verktygshuvuden måste vara dockade för det här steget.
+Ett annat filament finns redan i verktygshuvudet, så Box matar inte fram {}.
+Ett annat verktygshuvud är aktivt
+Vid start innehåller verktygshuvudet filament, men Box kunde inte avgöra vilken plats det kom från.
+Automatisk laddning är avstängd för det här verktygshuvudet. Aktivera den under Utskriftsbeteende eller ladda filamentet för hand.
+Reservverktygshuvud
+Bowden-rörets längd från navet till verktygshuvudet
+Förbikopplat filament finns vid verktygshuvudet. Mata ut det innan du stänger av förbikopplingen.
+Förbikopplingen är aktiv, men utskriften använder AMS-platser. Skrivaren kan vägra ladda en plats medan förbikopplat filament finns i verktygshuvudet. Ta bort filamentet och stäng av förbikopplingen före utskrift. Starta ändå?
+Kalibrera verktygshuvudet
+Kalibrera verktygshuvudens förskjutningar
+Kalibrerar verktygshuvudens förskjutningar
+Kalibrerar verktygshuvudens parkeringslägen
+Vid avbrott slutar den lyssna, men verktygshuvudet slutför först sitt varv. Nödstoppet stoppar det direkt.
+Kontrollera att inget blockerar verktygshuvudet eller dess docka och ladda sedan huvudet igen.
+Kontrollera att inget blockerar verktygshuvudet och mata sedan ut filamentet ur huvudet igen. Om filamentet har fastnat, värm munstycket och dra ut filamentet för hand.
+Kontrollera att verktygshuvudet verkligen är tomt och återuppta sedan.
+Kontrollera PTFE-röret från Box till verktygshuvudet och ingången till huvudet. Ta bort eventuella avskurna spetsar och försök igen.
+Kontrollera kortets kabel, kontakter och strömförsörjning (ofta verktygshuvudets kort) samt CAN-termineringen. Starta sedan om den fasta programvaran.
+Kontrollera kanalen och verktygshuvudet innan du kör igen.
+Kontrollera om röret till kanalen och ingången till verktygshuvudet är blockerade. Kontrollera även att verktygshuvudets sensor fungerar vid inmatning.
+Rengör fjäderstiften på verktygshuvudet och vagnen, sätt tillbaka verktygshuvudet och försök sedan igen.
+Fortsätt på ett annat verktygshuvud
+Kopiera det till skivningsprogrammets profil för detta filament. Skrivaren sparar inget.
+Mata in eller ut i kortare steg, eller höj max_extrude_only_distance i extruderns avsnitt. Kontrollera att skivningsprogrammet och startens G-kod använder samma relativa eller absoluta extrudering.
+Filamentet kan inte matas in under lägsta extruderingstemperatur. Ställ in hotend-enhetens måltemperatur (t.ex. 220 °C för PLA, 240 °C för PETG), vänta tills temperaturen nåtts och försök sedan igen
+Flödeskvoter som justerats i skivningsprogrammet utgick från det gamla värdet. Kontrollera dem igen.
+Följ handboken för att byta munstycke eller hotend-enhet.
+Ge ett material som skivningsprogrammet skickar ett eget förskjutningsvärde
+Värm upp hotend-enheten.
+Håll tillbaka skivningsprogrammets utskrifter som inte passar
+Hotend
+Hotendfläkt
+Hotendvärmare
+Hyperlapse tar en bild med jämna mellanrum. Ingen inställning i skivningsprogrammet behövs, men huvudet syns där det befinner sig.
+Förberedd för ett munstycke på {:g} mm, men skrivaren har {:g} mm.
+Lager tar en bild vid varje lagerbyte, men bara om utskriften kör makrot nedan. Annars blir videon nästan tom.
+Lägg till det i skivningsprogrammets G-kod för lagerbyte:
+TIMELAPSE_TAKE_FRAME
+
+Hyperlapse tar en bild med jämna mellanrum och kräver ingen inställning i skivningsprogrammet, men varje bild fångar huvudet där det befinner sig.
+Vänstersidan och framsidan i sidoljus: kontrollera var de sammanfaller. Om höjderna är lika används den höjden, annars skrivs detta pass ut igen.
+Rad {} anropar {}, vilket skrivaren behandlar som nödstopp. Skapa om utskriftsfilen med en profil för den här skrivaren.
+Sänk temperaturen i skivningsprogrammets filamentprofil eller höj max_temp endast om hotend-enheten är dimensionerad för det.
+Se till att skivningsprogrammets extruderingsläge stämmer med startens G-kod. Relativt läge, M83, är vanligast. Höj max_extrude_cross_section endast för en avsiktligt tjock renslinje.
+Ingen hotend
+Varvtal för detaljkylningsfläkt, hotendfläkt och extrafläkt
+Skicka den saknade parametern från skivningsprogrammets start-G-kod eller ge den ett standardvärde i makrot.
+Stäng av strömmen, sätt tillbaka verktygshuvudet och kontrollera dess kontakt. Om det händer igen behöver hotend-enhetens sensor bytas.
+Skapa om utskriftsfilen med en profil för den här skrivaren.
+Byt ut ett slitet munstycke eller hotend-enhet
+Starta om, sätt tillbaka verktygshuvudet och kontrollera att hotend-enheten är helt inskjuten.
+Välj värmarna som Klipper använder för bädden och hotend-enheten
+Visa färger från utskriftsförhandsvisningen
+Förbered utskriftsfilen på nytt med den monterade munstycksstorleken eller montera det matchande munstycket.
+Förbered utskriftsfilen på nytt med den monterade munstyckstypen eller ange huvudets munstyckstyp på skärmen.
+Förbered äldre utskriftsfiler på nytt. De behåller förskjutningen från föregående utskrift. Ett sparat bäddnät för ett material ersätter skrivarens eget nät.
+Skapa om utskriftsfilen och skicka utskriften igen.
+Skapa om utskriftsfilen med U1-profilen och kontrollera att modellen ryms på plattan.
+Skapa om utskriftsfilen med U1-profilen eller rätta makrot eller kommandot du skickade.
+Skapa om utskriftsfilen med U1-profilen.
+Skapa om utskriftsfilen med rätt munstycksstorlek och U1-profilen.
+Förbered utskriftsfilen i millimeter.
+Färger i utskriftsförhandsvisningen
+Förberedd för en annan konfiguration
+Förberedd för ett högflödesmunstycke på T{}. Skrivaren har ett standardmunstycke.
+Förberedd för ett standardmunstycke på T{}. Skrivaren har ett högflödesmunstycke.
+Förberedd för ett högflödesmunstycke. Skrivaren har ett standardmunstycke.
+Förberedd för ett standardmunstycke. Skrivaren har ett högflödesmunstycke.
+Förberedd för ett munstycke på {:g} mm på T{}. Skrivaren har {:g} mm.
+Förberedd för {}, inte {}.
+Skivningsprogram
+Vissa filament stämmer inte med skivningsprogrammets avsikt.
+Filen förbereddes för en annan munstycksstorlek än den som används.
+Filen förbereddes för en annan munstyckstyp än den som är monterad.
+Den inmatade rullen är {}, men filen förbereddes för {}. Fyllt filament körs med lägre flöde och kräver ett härdat munstycke.
+Makrot misslyckades under körningen. Det beror ofta på att makrot använder en parameter som skivningsprogrammet inte skickade eller ett objekt som skrivaren saknar.
+Makrot misslyckades under körningen: {3}. Det beror ofta på att makrot använder en parameter som skivningsprogrammet inte skickade eller ett objekt som skrivaren saknar.
+Det högsta flödet som denna hotend klarar, oavsett material
+Namnet som skivningsprogrammet skickar som material, till exempel PEBA.
+Testtornet kräver filament i verktygshuvudet. Ladda det från filamentpanelen och starta sedan igen.
+Verktygshuvudet kör in i skäraren för att hitta dess position
+Verktygshuvudet kör in i skäraren. Lossa filamentet först.
+Det finns filament i verktygshuvudet men ingen AMS-plats rapporterar att det är laddat. Dra ut det för hand före utskrift. Starta ändå?
+Det finns filament i verktygshuvudet men ingen AMS-plats rapporterar att det är laddat. Skrivaren kan vägra ladda en plats tills det har avlägsnats. Starta ändå?
+Verktygshuvudet söker vid behov sitt hemläge, kör ett varv längs remmarna och parkerar där remmarna mäts. Motorerna förblir på, så varje rem svänger på sitt eget spann. Håll händerna borta.
+Verktygshuvudet är redan laddat
+Verktygshuvudet har inte sökt sitt hemläge, så det skulle köra in i utskriften
+Verktygshuvudet är inte laddat
+Filamentet har lossats från verktygshuvudet
+Verktygshuvudet kan först söka sitt hemläge och parkera. Håll händerna borta tills filamentet är ute.
+Verktygshuvudet kan fortfarande vara vid utkastaren. Flytta bort det före utskrift.
+Verktygshuvudet rör sig. Håll händerna borta.
+Verktygshuvudet på vagnen är inte det som skrivaren förväntade sig.
+Verktygshuvudet kör fram och tillbaka med hastigheter från 20 till 300 mm/s medan accelerometern mäter hur kraftigt varje motor skakar. Det tar cirka {0} minuter och låter högt. Undvik de hastigheter som ger mest skakningar för ytterväggarna.
+Verktygshuvudet kör fram och tillbaka med hastigheter från 20 till 300 mm/s medan accelerometern mäter hur kraftigt varje motor skakar. Undvik de hastigheter som ger mest skakningar för ytterväggarna.
+Sensor i verktygshuvudet anger att filament redan är laddat. Fortsätt ladda ändå?
+Sensorn i verktygshuvudet anger att inget filament finns. Fortsätt lossa ändå?
+Sensorn i verktygshuvudet blev tom och inget annat spår innehåller samma typ och färg, eller så är reservfunktionen avstängd.
+Verktygshuvudet skakar längs varje rems bana och de två svaren jämförs. Rör det inte.
+Verktygshuvudet som detta spår matar till
+Fjäderstiften på verktygshuvudet har inte kontakt.
+Verktygshuvudena har bytts tillräckligt många gånger sedan senaste underhållet.
+Tillstånden för dockade och hämtade verktygshuvuden stämmer inte överens.
+Motorn {1} hoppade över steg eller stannade. Verktygshuvudet träffade utskriften eller en rem slirade.
+Denna .3mf-fil innehåller ingen förberedd byggplatta att skriva ut.
+Denna kontroll kör Klippers resonanstest längs varje rems bana och jämför svaren. Balanserade remmar ger kurvor med samma form och toppar vid samma frekvenser.
+
+Varje svep tar några minuter och flyttar verktygshuvudet. Håll dig undan skrivaren medan det körs.
+Detta kalldrag använder filamentet som är laddat i verktygshuvudet. Extrudern och den övre delen av filamentbanan måste gå att nå för hand.
+Filen förbereddes för {} men {} är laddat.
+Filen förbereddes för {}, men {} är laddat. Den kommer att skrivas ut långsammare och varmare än den laddade spolen behöver.
+Filen kommer inte att fånga bilder till tidsförloppsvideon. I lagerläge tas en bild bara när filen kör denna rad vid varje lagerbyte, och din skivningsprogram lade inte till den:
+TIMELAPSE_TAKE_FRAME
+Hyperlapse tar i stället bilder med jämna mellanrum.
+Filamentet gick in i verktygshuvudet förbi mataren. Ladda det för hand.
+Verktygshuvudet har ingen automatisk matare. Ladda filamentet för hand.
+Skrivaren har inget sådant verktygshuvud
+Verktygshuvudet har ingen flödestyp att ändra
+Verktygshuvudet har ingen sådan flödestyp
+Dra ut filamentet ur verktygshuvudet för hand för att använda spåren.
+Växla verktygshuvudets LED för detta verktyg
+Växla verktygshuvudets LED för en extruder
+Verktygshuvud
+Kalibrering av verktygshuvud pågår
+Verktygshuvudets LED
+Kalibrering av verktygshuvudets förskjutning
+Verktygshuvudets sensor
+Verktygshuvudets stil
+Verktygshuvud X
+Verktygshuvud Y
+Bytet av verktygshuvud stannade vid {}
+Verktygshuvudet återvände inte till parkeringsläget: {}
+Verktygshuvudets utgång
+Stopp i verktygshuvudet
+Verktygshuvudets referensläge förlorades
+Verktygshuvudet behöver underhåll
+Verktygshuvudet hittades inte
+Kalibrering av verktygshuvudets förskjutning
+Verktygshuvudets förskjutningar ligger utanför intervallet
+Verktygshuvudets position och referenssökning, med plattvy och Sök alla
+Verktygshuvudets position är okänd
+Verktygshuvudets sensorer ger olika besked
+Inställningar för verktygshuvud
+Filamentet lossat från verktygshuvudet
+Verktygshuvuden
+Släck verktygshuvudets lysdiod
+Tänd verktygshuvudets lysdiod
+Stäng av det i skivningsprogrammet
+Stäng av båganpassning i skivningsprogrammet och skapa om utskriftsfilen.
+Stäng av båganpassning i skivningsprogrammet och skapa sedan om utskriftsfilen.
+Stäng av om verktygshuvudet inte kan köra runt bädden säkert. Justera först remmarna själv, exempelvis med motors-sync.
+Två verktyg på ett verktygshuvud
+Lossa från verktygshuvudet först
+Lossa filamentet från verktygshuvudet för hand och anslut sedan boxen igen eller starta om.
+Lossa verktygshuvudet för hand och ladda sedan igen.
+Lossa verktygshuvudet först
+Lossa verktygshuvudet först och mata sedan ut platsen.
+Lossa verktygshuvudet när en utskrift är klar
+Uppdaterar verktygshuvud {}
+Ladda upp filer från skivningsprogrammet eller appen och ta bort kommandot från filen.
+Använd ett annat verktygshuvud
+När ett skivningsprogram laddar upp och startar en fil som går utanför skrivarens rörelse- eller temperaturgränser, använder ett verktyg som saknas eller har förberetts för en annan munstycksstorlek, behåll filen men starta den inte.
+[resonance_tester] saknar probe_points, så verktygshuvudet har ingen säker höjd för stabiliseringsvarven.
+{} och {} skulle båda skrivas ut från samma verktygshuvud. Skrivaren ger varje verktygshuvud ett verktygsnummer, så ett av dem skulle skrivas ut från ett annat huvud än det som visas. Välj ett annat verktygshuvud för ett av dem i Filamentmappning.
+{} får ingen rad. En fil som förberetts för att anropa den skrivs ut utan denna ändring.
+{} fick slut på {}. Välj ett laddat verktygshuvud för att slutföra utskriften. Det behåller temperaturerna som angavs när utskriftsfilen förbereddes för det ursprungliga filamentet.
+Anger när en fil har förberetts för en annan skrivarmodell
+Förberedd för en annan platta
+Förberedd för {0}. {1} sitter på skrivaren.
+Enligt utskriftsfilen är bädden {0}.
+Enligt utskriftsfilen är bädden {0} för första lagret, sedan {1}.
+Förinställningar för verktygshuvud
