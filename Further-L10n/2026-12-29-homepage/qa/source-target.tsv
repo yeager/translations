@@ -14,9 +14,9 @@ common.date	{{value, date}}	{{value, date}}
 common.relativeDate	{{value, relativeDate}}	{{value, relativeDate}}
 common.duration	{{value, duration}}	{{value, duration}}
 common.months	mo	mån
-common.days	d	D:
-common.hours	h	H.
-common.minutes	m	M.
+common.days	d	d
+common.hours	h	h
+common.minutes	m	min
 common.seconds	s	s
 auth.signout	Sign out	Logga ut
 auth.loginRequired	Login Required	Inloggning krävs
@@ -50,7 +50,7 @@ resources.used	Used	Använt
 resources.load	Load	Belastning
 resources.temp	TEMP	TEMP
 resources.max	Max	Max.
-resources.uptime	UP	UPPE
+resources.uptime	UP	UPP
 unifi.users	Users	Användare
 unifi.uptime	Uptime	Upptid
 unifi.days	Days	Dagar
@@ -62,12 +62,12 @@ unifi.lan_devices	LAN Devices	LAN-enheter
 unifi.wlan_devices	WLAN Devices	WLAN-enheter
 unifi.lan_users	LAN Users	LAN-användare
 unifi.wlan_users	WLAN Users	WLAN-användare
-unifi.up	UP	UPPE
+unifi.up	UP	UPP
 unifi.down	DOWN	NERE
 unifi.wait	Please wait	Vänta
 unifi.empty_data	Subsystem status unknown	Undersystemstatus okänd
-unifi_drive.healthy	Healthy	Frisk
-unifi_drive.degraded	Degraded	Försämrad
+unifi_drive.healthy	Healthy	Fungerar
+unifi_drive.degraded	Degraded	Nedsatt funktion
 unifi_drive.no_data	No storage data available	Inga lagringsdata tillgängliga
 duplicati.jobs	Jobs	Jobb
 duplicati.stored	Stored	Lagrad
@@ -84,9 +84,9 @@ docker.running	Running	Körs
 docker.offline	Offline	Offline
 docker.error	Error	Fel
 docker.unknown	Unknown	Okänd
-docker.healthy	Healthy	Frisk
+docker.healthy	Healthy	Fungerar
 docker.starting	Starting	Startar
-docker.unhealthy	Unhealthy	Ohälsosam
+docker.unhealthy	Unhealthy	Fungerar inte
 docker.not_found	Not Found	Hittades inte
 docker.exited	Exited	Avslutad
 docker.partial	Partial	Delvis
@@ -147,10 +147,10 @@ fritzbox.connectionStatusAuthenticating	Authenticating	Autentiserar
 fritzbox.connectionStatusPendingDisconnect	Pending Disconnect	Väntar på frånkoppling
 fritzbox.connectionStatusDisconnecting	Disconnecting	Kopplar från
 fritzbox.connectionStatusDisconnected	Disconnected	Frånkopplad
-fritzbox.connectionStatusConnected	Connected	Anslutna
+fritzbox.connectionStatusConnected	Connected	Ansluten
 fritzbox.uptime	Uptime	Upptid
-fritzbox.maxDown	Max. Down	Max ned
-fritzbox.maxUp	Max. Up	Max upp
+fritzbox.maxDown	Max. Down	Max nedladdning
+fritzbox.maxUp	Max. Up	Max uppladdning
 fritzbox.down	Down	Nere
 fritzbox.up	Up	Uppe
 fritzbox.received	Received	Mottaget
@@ -228,21 +228,21 @@ downloadstation.download	Download	Nedladdning
 downloadstation.upload	Upload	Uppladdning
 downloadstation.leech	Leech	Hämtar
 downloadstation.seed	Seed	Delar
-sonarr.wanted	Wanted	Sökt
+sonarr.wanted	Wanted	Saknade
 sonarr.queued	Queued	I kö
 sonarr.series	Series	Serier
 sonarr.queue	Queue	Kö
 sonarr.unknown	Unknown	Okänd
-radarr.wanted	Wanted	Sökt
+radarr.wanted	Wanted	Saknade
 radarr.missing	Missing	Saknas
 radarr.queued	Queued	I kö
 radarr.movies	Movies	Filmer
 radarr.queue	Queue	Kö
 radarr.unknown	Unknown	Okänd
-lidarr.wanted	Wanted	Sökt
+lidarr.wanted	Wanted	Saknade
 lidarr.queued	Queued	I kö
 lidarr.artists	Artists	Artister
-readarr.wanted	Wanted	Sökt
+readarr.wanted	Wanted	Saknade
 readarr.queued	Queued	I kö
 readarr.books	Books	Böcker
 bazarr.missingEpisodes	Missing Episodes	Saknade avsnitt
@@ -260,11 +260,11 @@ netalertx.total	Total	Totalt
 netalertx.connected	Connected	Anslutna
 netalertx.new_devices	New Devices	Nya enheter
 netalertx.down_alerts	Down Alerts	Nedlarm
-pihole.queries	Queries	Frågor
+pihole.queries	Queries	DNS-förfrågningar
 pihole.blocked	Blocked	Blockerad
 pihole.blocked_percent	Blocked %	Blockerat %
 pihole.gravity	Gravity	Blockeringslista
-adguard.queries	Queries	Frågor
+adguard.queries	Queries	DNS-förfrågningar
 adguard.blocked	Blocked	Blockerad
 adguard.filtered	Filtered	Filtrerad
 adguard.latency	Latency	Svarstid
@@ -309,7 +309,7 @@ tailscale.seconds	{{number}}s	{{number}} s
 tailscale.ago	{{value}} Ago	för {{value}} sedan
 tailscale.true	Yes	Ja
 tailscale.false	No	Nej
-technitium.totalQueries	Queries	Frågor
+technitium.totalQueries	Queries	DNS-förfrågningar
 technitium.totalNoError	Success	Lyckades
 technitium.totalServerFailure	Failures	Misslyckanden
 technitium.totalNxDomain	NX Domains	NX-domäner
@@ -323,7 +323,7 @@ technitium.totalClients	Clients	Klienter
 tdarr.queue	Queue	Kö
 tdarr.processed	Processed	Bearbetade
 tdarr.errored	Errored	Felaktig
-tdarr.saved	Saved	Sparad
+tdarr.saved	Saved	Sparat
 traefik.routers	Routers	Routrar
 traefik.services	Services	Tjänster
 traefik.middleware	Middleware	Mellanprogramvara
@@ -346,19 +346,19 @@ gotify.clients	Clients	Klienter
 gotify.messages	Messages	Meddelande
 prowlarr.enableIndexers	Indexers	Indexerare
 prowlarr.numberOfGrabs	Grabs	Hämtningar
-prowlarr.numberOfQueries	Queries	Frågor
+prowlarr.numberOfQueries	Queries	Förfrågningar
 prowlarr.numberOfFailGrabs	Fail Grabs	Misslyckade hämtningar
-prowlarr.numberOfFailQueries	Fail Queries	Misslyckade frågor
+prowlarr.numberOfFailQueries	Fail Queries	Misslyckade förfrågningar
 jackett.configured	Configured	Konfigurerade
 jackett.errored	Errored	Felaktig
 strelaysrv.numActiveSessions	Sessions	Sessioner
 strelaysrv.numConnections	Connections	Anslutningar
-strelaysrv.dataRelayed	Relayed	Vidarebefordrat
+strelaysrv.dataRelayed	Relayed	Vidarebefordrade data
 strelaysrv.transferRate	Rate	Hastighet
 mastodon.user_count	Users	Användare
 mastodon.status_count	Posts	Inlägg
 mastodon.domain_count	Domains	Domäner
-medusa.wanted	Wanted	Sökt
+medusa.wanted	Wanted	Saknade
 medusa.queued	Queued	I kö
 medusa.series	Series	Serier
 minecraft.players	Players	Spelare
@@ -386,15 +386,15 @@ glances.wait	Please wait	Vänta
 glances.temp	TEMP	TEMP
 glances._temp	Temp	Temperatur
 glances.warn	Warn	Varning
-glances.uptime	UP	UPPE
+glances.uptime	UP	UPP
 glances.total	Total	Totalt
 glances.free	Free	Ledigt
 glances.used	Used	Använt
-glances.days	d	D:
-glances.hours	h	H.
+glances.days	d	 d,
+glances.hours	h	 h
 glances.crit	Crit	Kritiskt
-glances.read	Read	Läst
-glances.write	Write	Skriv
+glances.read	Read	Läsning
+glances.write	Write	Skrivning
 glances.gpu	GPU	GPU
 glances.mem	Mem	Mem
 glances.swap	Swap	Swap
@@ -461,7 +461,7 @@ wmo.96-day	Thunderstorm With Hail	Åska med hagel
 wmo.96-night	Thunderstorm With Hail	Åska med hagel
 wmo.99-day	Thunderstorm With Hail	Åska med hagel
 wmo.99-night	Thunderstorm With Hail	Åska med hagel
-homebridge.available_update	System	Systemet
+homebridge.available_update	System	System
 homebridge.updates	Updates	Uppdateringar
 homebridge.update_available	Update Available	Uppdatering tillgänglig
 homebridge.up_to_date	Up to Date	Uppdaterad
@@ -528,13 +528,13 @@ peanut.ups_load	UPS Load	UPS-belastning
 peanut.ups_status	UPS Status	UPS-status
 peanut.online	Online	Online
 peanut.on_battery	On Battery	På batteri
-peanut.low_battery	Low Battery	Svagt batteri
+peanut.low_battery	Low Battery	Låg batterinivå
 nextdns.wait	Please Wait	Vänta
 nextdns.no_devices	No Device Data Received	Inga data från enheten mottagits
 mikrotik.cpuLoad	CPU Load	CPU-belastning
 mikrotik.memoryUsed	Memory Used	Använt minne
 mikrotik.uptime	Uptime	Upptid
-mikrotik.numberOfLeases	Leases	Leasingavtal
+mikrotik.numberOfLeases	Leases	DHCP-tilldelningar
 xteve.streams_all	All Streams	Alla strömmar
 xteve.streams_active	Active Streams	Aktiva strömmar
 xteve.streams_xepg	XEPG Channels	XEPG-kanaler
@@ -576,7 +576,7 @@ uptimekuma.up	Sites Up	Webbplatser uppe
 uptimekuma.down	Sites Down	Webbplatser nere
 uptimekuma.uptime	Uptime	Upptid
 uptimekuma.incident	Incident	Incident
-uptimekuma.m	m	M.
+uptimekuma.m	m	min
 atsumeru.series	Series	Serier
 atsumeru.archives	Archives	Arkiv
 atsumeru.chapters	Chapters	Kapitel
@@ -591,7 +591,7 @@ dispatcharr.channels	Channels	Kanaler
 dispatcharr.streams	Streams	Strömmar
 mylar.series	Series	Serier
 mylar.issues	Issues	Ärenden
-mylar.wanted	Wanted	Sökt
+mylar.wanted	Wanted	Saknade
 photoprism.albums	Albums	Album
 photoprism.photos	Photos	Bilder
 photoprism.videos	Videos	Videor
@@ -638,8 +638,8 @@ audiobookshelf.books	Books	Böcker
 audiobookshelf.podcastsDuration	Duration	Varaktighet
 audiobookshelf.booksDuration	Duration	Varaktighet
 homeassistant.people_home	People Home	Personer hemma
-homeassistant.lights_on	Lights On	Lampor på
-homeassistant.switches_on	Switches On	Strömbrytare på
+homeassistant.lights_on	Lights On	Tända lampor
+homeassistant.switches_on	Switches On	Aktiva strömbrytare
 whatsupdocker.monitoring	Monitoring	Övervakning
 whatsupdocker.updates	Updates	Uppdateringar
 calibreweb.books	Books	Böcker
@@ -649,20 +649,20 @@ calibreweb.series	Series	Serier
 booklore.libraries	Libraries	Bibliotek
 booklore.books	Books	Böcker
 booklore.reading	Reading	Läser
-booklore.finished	Finished	Avslutad
+booklore.finished	Finished	Färdiglästa
 bookorbit.books	Books	Böcker
 bookorbit.authors	Authors	Författare
 bookorbit.series	Series	Serier
 bookorbit.storage	Storage	Lagring
 bookorbit.reading	Reading	Läser
-bookorbit.finished	Finished	Avslutad
+bookorbit.finished	Finished	Färdiglästa
 jdownloader.downloadCount	Queue	Kö
 jdownloader.downloadBytesRemaining	Remaining	Återstår
 jdownloader.downloadTotalBytes	Size	Storlek
 jdownloader.downloadSpeed	Speed	Hastighet
 kavita.seriesCount	Series	Serier
 kavita.totalFiles	Files	Filer
-azuredevops.result	Result	Resultatet
+azuredevops.result	Result	Resultat
 azuredevops.status	Status	Status
 azuredevops.buildId	Build ID	Bygg-ID
 azuredevops.succeeded	Succeeded	Lyckades
@@ -736,9 +736,9 @@ maintainerr.episodesHandled	Episodes Handled	Hanterade avsnitt
 maintainerr.moviesHandled	Movies Handled	Hanterade filmer
 maintainerr.showsHandled	Shows Handled	Hanterade serier
 maintainerr.seasonsHandled	Seasons Handled	Hanterade säsonger
-maintainerr.reclaimable	Reclaimable	Återvinningsbart utrymme
-maintainerr.movieReclaimable	Movie Reclaimable	Återvinningsbart filmutrymme
-maintainerr.showReclaimable	Show Reclaimable	Återvinningsbart serieutrymme
+maintainerr.reclaimable	Reclaimable	Utrymme som kan frigöras
+maintainerr.movieReclaimable	Movie Reclaimable	Filmutrymme som kan frigöras
+maintainerr.showReclaimable	Show Reclaimable	Serieutrymme som kan frigöras
 maintainerr.totalCapacity	Total Capacity	Total kapacitet
 netbird.online	Online Peers	Anslutna noder
 netbird.users	Users	Användare
@@ -777,7 +777,7 @@ stash.performers	Performers	Medverkande
 stash.studios	Studios	Studioer
 stash.movies	Movies	Filmer
 stash.tags	Tags	Taggar
-stash.oCount	O Count	O grev
+stash.oCount	O Count	O-antal
 tandoor.users	Users	Användare
 tandoor.recipes	Recipes	Uppskrifter
 tandoor.keywords	Keywords	Nyckelord
@@ -788,12 +788,12 @@ homebox.labels	Labels	Etiketter
 homebox.users	Users	Användare
 homebox.totalValue	Total Value	Det totala värdet
 crowdsec.alerts	Alerts	Varningar
-crowdsec.bans	Bans	Förbud
+crowdsec.bans	Bans	Bannlysta
 wgeasy.connected	Connected	Anslutna
 wgeasy.enabled	Enabled	Aktiverad
 wgeasy.disabled	Disabled	Inaktiverad
 wgeasy.total	Total	Totalt
-swagdashboard.proxied	Proxied	Proxied
+swagdashboard.proxied	Proxied	Via proxy
 swagdashboard.auth	With Auth	Med autentisering
 swagdashboard.outdated	Outdated	Föråldrad
 swagdashboard.banned	Banned	Avstängd
@@ -852,12 +852,12 @@ beszel.uptime	Uptime	Upptid
 beszel.services	Services	Tjänster
 beszel.updates	Updates	Uppdateringar
 beszel.battery	Battery	Batteri
-beszel.agent	Agent	- Agent.
+beszel.agent	Agent	Agent
 argocd.apps	Apps	Appar
 argocd.synced	Synced	Synkroniserad
 argocd.outOfSync	Out Of Sync	Osynkroniserad
-argocd.healthy	Healthy	Frisk
-argocd.degraded	Degraded	Försämrad
+argocd.healthy	Healthy	Fungerar
+argocd.degraded	Degraded	Nedsatt funktion
 argocd.progressing	Progressing	Pågår
 argocd.missing	Missing	Saknas
 argocd.suspended	Suspended	Pausad
@@ -895,7 +895,7 @@ komodo.total	Total	Totalt
 komodo.running	Running	Körs
 komodo.stopped	Stopped	Stoppad
 komodo.down	Down	Nere
-komodo.unhealthy	Unhealthy	Ohälsosam
+komodo.unhealthy	Unhealthy	Fungerar inte
 komodo.unknown	Unknown	Okänd
 komodo.servers	Servers	Servrar
 komodo.stacks	Stacks	Stackar
@@ -962,7 +962,7 @@ syncthing.connected	Connected	Anslutna
 syncthing.synced	Synced	Synkroniserad
 syncthing.errors	Errors	Fel
 syncthing.storage	Storage	Lagring
-sportarr.wanted	Wanted	Sökt
+sportarr.wanted	Wanted	Önskade
 sportarr.queued	Queued	I kö
 sportarr.leagues	Leagues	Ligor
 feed.noItems	No items	Inga artiklar

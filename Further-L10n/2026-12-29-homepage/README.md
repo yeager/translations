@@ -1,21 +1,20 @@
 # Homepage Swedish local review
 
-This is an AI-assisted local draft for `public/locales/sv/common.json`,
+This AI-assisted local draft covers `public/locales/sv/common.json`,
 based on upstream dev commit `ebe8c3f0836651c592057bdf89e254f8ef5cd3b3`.
-Both English and Swedish snapshots matched upstream when checked.
+Both source snapshots were compared with the pinned upstream tree.
 
-The review corrected recurring mistranslations in status labels, networking,
-weather, storage and other widgets. Contextual exceptions and interpolation
-are recorded in `context-review.py`. The source-target table covers all 967
-entries. Further independent linguistic review is needed, especially for
-widget-specific terminology and ambiguous labels.
-
-The project explicitly prohibits agent-submitted PRs and predominantly
-AI-derived contributions. No PR was opened. This archive records the
-AI-assisted work for the user and is not an upstream submission.
+Contextual passes covered all 967 source and target pairs. The second pass
+used widget implementations to check labels for DNS queries, missing media,
+DHCP leases and duration formatting. Changes are recorded in
+`context-pass-2.tsv` and `context-pass-2.py`. Ambiguous labels still benefit
+from independent linguistic review and rendered UI checks.
 
 `qa/` contains format, l10n-lint, svlang, consistency, Hunspell and msgfmt
-reports. `terminology.tsv` and the FOSS termbank matches document terminology
-choices. Run `python3 qa/check.py` to regenerate the comparison and format
-checks. Automated checks cannot establish semantic correctness. The UI was
-not tested.
+reports. `terminology.tsv` and the termbank matches document terminology
+choices. Run `bash qa/run.sh` to regenerate the checks. The svlang
+naturalness command returns a nonzero status for heuristic findings.
+The UI was not tested.
+
+The project prohibits agent-submitted PRs and predominantly AI-derived
+contributions. No PR was opened. This archive is for the user's review.
