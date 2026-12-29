@@ -9121,8 +9121,8 @@ diff --git a/apps/system/schelf/cli/locales/sv/cli.ftl b/apps/system/schelf/cli/
 +cli-trust-confirm = Ge { $name } fullständig åtkomst?
 +cli-trust-already = { $name } har redan fullständig åtkomst.
 +cli-trust-not-trusted = { $name } har inte fullständig åtkomst.
-+cli-trust-given = { $name } får fullständig åtkomst nästa gång appen öppnas.
-+cli-trust-taken = { $name } återgår till sin sandlåda nästa gång appen öppnas.
++cli-trust-given = { $name } får fullständig åtkomst från och med nästa gång appen öppnas.
++cli-trust-taken = { $name } återgår till sin sandlåda från och med nästa gång appen öppnas.
 +cli-trust-only-sandboxed = Bara Flatpak-appar och AppImages körs i en sandlåda.
 +
 +## give and take
@@ -9134,9 +9134,9 @@ diff --git a/apps/system/schelf/cli/locales/sv/cli.ftl b/apps/system/schelf/cli/
 +cli-places-drives-to-give = Diskar du kan ge åtkomst till:
 +cli-places-nothing-called = Det finns ingen disk eller mapp som heter { $name }.
 +cli-places-unplugged = { $drive } är inte ansluten. Anslut den för att ge { $name } åtkomst till den.
-+cli-places-given = { $name } kan använda { $place } nästa gång appen öppnas.
-+cli-places-given-read-only = { $name } kan läsa { $place } nästa gång appen öppnas.
-+cli-places-taken = { $name } kan inte längre använda { $place } från nästa gång appen öppnas.
++cli-places-given = { $name } kan använda { $place } från och med nästa gång appen öppnas.
++cli-places-given-read-only = { $name } kan läsa { $place } från och med nästa gång appen öppnas.
++cli-places-taken = { $name } kan inte längre använda { $place } från och med nästa gång appen öppnas.
 +cli-places-one-at-a-time = Ange en disk eller mapp i taget.
 +
 +## repo
@@ -9370,7 +9370,7 @@ diff --git a/apps/system/schelf/core/locales/sv/core.ftl b/apps/system/schelf/co
 +core-store-needs-sabine = Sabine-appar behöver Sabine från github.com/Lantharos/Sabine.
 +core-store-app-needs-sabine = { $name } behöver Sabine från github.com/Lantharos/Sabine.
 +core-store-pulled = schelf.store drog tillbaka { $name }: { $reason }
-+core-store-changed = { $name } har ändrats sedan du tittade på det. Kontrollera det igen innan du installerar.
++core-store-changed = { $name } har ändrats sedan du granskade det. Kontrollera det igen innan du installerar.
 +core-channel-unknown = { -schelf } erbjuder inte kanalen { $channel }.
 +core-download-changed = Hämtningen stämde inte med det som schelf.store publicerade, så den installerades inte.
 +core-download-not-published = { $path } är inte filen som schelf.store publicerade.
@@ -9430,7 +9430,7 @@ diff --git a/apps/system/schelf/desktop/locales/sv/desktop.ftl b/apps/system/sch
 +
 +## Running a downloaded program
 +
-+desktop-program-blocked = Din organisation tillåter bara program som tillhör den här datorn.
++desktop-program-blocked = Din organisation tillåter bara att datorns egna program körs.
 +desktop-program-unreadable = Filen är inte ett program som kan köras här.
 +desktop-program-no-terminal = Terminal är inte installerad, så programmet har ingen terminal att köras i.
 diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/locales/sv/developer.ftl
@@ -9462,7 +9462,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +developer-status-checking = Kontrollerar
 +developer-status-failed = Behöver åtgärdas
 +developer-status-in-review = Under granskning
-+developer-status-changes-requested = Ändringar begärda
++developer-status-changes-requested = Ändringar krävs
 +developer-status-rejected = Avvisad
 +developer-status-rolling-out = Görs tillgänglig stegvis
 +developer-status-live = Publicerad
@@ -9508,7 +9508,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +## Approving something in the browser
 +
 +developer-approval-done = Godkänt och klart.
-+developer-approval-failed = Godkänt, men allt slutfördes inte.
++developer-approval-failed = Godkänt, men vissa åtgärder slutfördes inte.
 +developer-approval-cancelled = Begäran avbröts.
 +developer-approval-expired = Begäran hann löpa ut innan den godkändes.
 +developer-approval-passkey = Godkänn i webbläsaren med din inloggningsnyckel.
@@ -9598,7 +9598,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +developer-releases-channel = Kanal
 +developer-releases-facts =
 +    { $promoted ->
-+        [yes] { $channel } · { $date } · från en annan kanal
++        [yes] { $channel } · { $date } · uppflyttad från en annan kanal
 +       *[no] { $channel } · { $date }
 +    }
 +developer-releases-empty = Utgåvor visas här när publiceringsflödet skickar en.

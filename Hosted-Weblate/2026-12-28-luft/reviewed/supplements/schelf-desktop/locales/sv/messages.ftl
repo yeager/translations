@@ -15,6 +15,6 @@ desktop-svg-images = SVG-bilder
 
 ## Running a downloaded program
 
-desktop-program-blocked = Din organisation tillåter bara program som tillhör den här datorn.
+desktop-program-blocked = Din organisation tillåter bara att datorns egna program körs.
 desktop-program-unreadable = Filen är inte ett program som kan köras här.
 desktop-program-no-terminal = Terminal är inte installerad, så programmet har ingen terminal att köras i.

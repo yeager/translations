@@ -19,7 +19,7 @@ developer-status-uploading = Laddar upp
 developer-status-checking = Kontrollerar
 developer-status-failed = Behöver åtgärdas
 developer-status-in-review = Under granskning
-developer-status-changes-requested = Ändringar begärda
+developer-status-changes-requested = Ändringar krävs
 developer-status-rejected = Avvisad
 developer-status-rolling-out = Görs tillgänglig stegvis
 developer-status-live = Publicerad
@@ -57,7 +57,7 @@ developer-rollout-paused = Pausad vid { $percent }
 developer-rollout-share = { $percent } av användarna
 
 developer-approval-done = Godkänt och klart.
-developer-approval-failed = Godkänt, men allt slutfördes inte.
+developer-approval-failed = Godkänt, men vissa åtgärder slutfördes inte.
 developer-approval-cancelled = Begäran avbröts.
 developer-approval-expired = Begäran hann löpa ut innan den godkändes.
 developer-approval-passkey = Godkänn i webbläsaren med din inloggningsnyckel.
@@ -134,7 +134,7 @@ developer-overview-privacy-facts = { $telemetry ->
 developer-releases-every-channel = Alla kanaler
 developer-releases-channel = Kanal
 developer-releases-facts = { $promoted ->
-    [yes] { $channel } · { $date } · från en annan kanal
+    [yes] { $channel } · { $date } · uppflyttad från en annan kanal
    *[no] { $channel } · { $date }
 }
 developer-releases-empty = Utgåvor visas här när publiceringsflödet skickar en.

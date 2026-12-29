@@ -352,8 +352,8 @@ cli-trust-give-instead = Låt appen använda bara en disk eller mapp med kommand
 cli-trust-confirm = Ge { $name } fullständig åtkomst?
 cli-trust-already = { $name } har redan fullständig åtkomst.
 cli-trust-not-trusted = { $name } har inte fullständig åtkomst.
-cli-trust-given = { $name } får fullständig åtkomst nästa gång appen öppnas.
-cli-trust-taken = { $name } återgår till sin sandlåda nästa gång appen öppnas.
+cli-trust-given = { $name } får fullständig åtkomst från och med nästa gång appen öppnas.
+cli-trust-taken = { $name } återgår till sin sandlåda från och med nästa gång appen öppnas.
 cli-trust-only-sandboxed = Bara Flatpak-appar och AppImages körs i en sandlåda.
 
 cli-places-unnamed-drive = disken på { $size }
@@ -363,9 +363,9 @@ cli-places-only-sandbox = { $name } har bara tillgång till sin sandlåda.
 cli-places-drives-to-give = Diskar du kan ge åtkomst till:
 cli-places-nothing-called = Det finns ingen disk eller mapp som heter { $name }.
 cli-places-unplugged = { $drive } är inte ansluten. Anslut den för att ge { $name } åtkomst till den.
-cli-places-given = { $name } kan använda { $place } nästa gång appen öppnas.
-cli-places-given-read-only = { $name } kan läsa { $place } nästa gång appen öppnas.
-cli-places-taken = { $name } kan inte längre använda { $place } från nästa gång appen öppnas.
+cli-places-given = { $name } kan använda { $place } från och med nästa gång appen öppnas.
+cli-places-given-read-only = { $name } kan läsa { $place } från och med nästa gång appen öppnas.
+cli-places-taken = { $name } kan inte längre använda { $place } från och med nästa gång appen öppnas.
 cli-places-one-at-a-time = Ange en disk eller mapp i taget.
 
 cli-repo-signed-with = Paketen är signerade med:

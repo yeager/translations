@@ -590,3 +590,7 @@ The rename options now describe title case and case-sensitive matching in Swedis
 ### Schelf contextual review
 
 Checked the CLI permission list against store.rs and the developer token list against People.svelte. Changed the connection permission to an infinitive, clarified read-only access, and clarified that a token has not been used yet. These edits remain local pending successful Babblebird saves.
+
+### Additional Schelf source review
+
+Reviewed CLI permission and trust messages against their usage, clarified when permission changes take effect, and corrected the release promotion label after checking release.promoted_from in Releases.svelte. Additional corrections are local pending successful official saves. Babblebird status reports operational, but the signed-in Luft project page returned 500.
