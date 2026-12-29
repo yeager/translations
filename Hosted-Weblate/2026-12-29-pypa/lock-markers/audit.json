@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214746835,
+    "source": "Special (see below)",
+    "before": "",
+    "after": "Specialfall (se nedan)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746835/"
+  },
+  {
+    "id": 214746836,
+    "source": "``toml`` (publishing tools SHOULD permit use of this field)",
+    "before": "",
+    "after": "``toml`` (publiceringsverktyg BÖR tillåta användning av det här fältet)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746836/"
+  },
+  {
+    "id": 214746837,
+    "source": "``extras``",
+    "before": "",
+    "after": "``extras``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746837/"
+  },
+  {
+    "id": 214746838,
+    "source": "Used to indicate optional public dependencies in lock files. An error except when defined by the context interpreting the specifier.",
+    "before": "",
+    "after": "Används för att ange valfria offentliga beroenden i låsfiler. Användning är ett fel utom när fältet definieras av sammanhanget som tolkar angivelsen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746838/"
+  },
+  {
+    "id": 214746839,
+    "source": "Set of strings",
+    "before": "",
+    "after": "Mängd av strängar",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746839/"
+  },
+  {
+    "id": 214746840,
+    "source": "``{\"toml\"}`` (publishing tools SHOULD NOT permit use of this field and index servers SHOULD NOT accept uploads containing such environment markers)",
+    "before": "",
+    "after": "``{\"toml\"}`` (publiceringsverktyg BÖR INTE tillåta det här fältet och indexservrar BÖR INTE godta uppladdningar med sådana miljömarkörer)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746840/"
+  },
+  {
+    "id": 214746841,
+    "source": "``dependency_groups``",
+    "before": "",
+    "after": "``dependency_groups``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746841/"
+  },
+  {
+    "id": 214746842,
+    "source": "Used to indicate optional project internal dependencies in lock files. An error except when defined by the context interpreting the specifier.",
+    "before": "",
+    "after": "Används för att ange valfria interna projektberoenden i låsfiler. Användning är ett fel utom när fältet definieras av sammanhanget som tolkar angivelsen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746842/"
+  },
+  {
+    "id": 214746843,
+    "source": "``{\"test\"}`` (publishing tools SHOULD NOT permit use of this field and index servers SHOULD NOT accept uploads containing such environment markers)",
+    "before": "",
+    "after": "``{\"test\"}`` (publiceringsverktyg BÖR INTE tillåta det här fältet och indexservrar BÖR INTE godta uppladdningar med sådana miljömarkörer)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746843/"
+  },
+  {
+    "id": 214746844,
+    "source": "For backwards compatibility with older locking and installation tools, the ``extras`` and ``dependency_groups`` fields are currently only valid for use in ``packages.marker`` fields in :ref:`lock files <lock-file-spec>`. For these comparisons, the ``extras`` and ``dependency_groups`` sets used for the marker evaluation refer to the *currently selected* extras and dependency groups when installing from the lock file, not the full set of defined extras and dependency groups listed in the corresponding top level lock file fields. The interface for selecting which extras and dependency groups to install is tool dependent. Publishing tools SHOULD emit an error if projects attempt to reference the ``extras`` or ``dependency_groups`` fields in their published dependency declaration metadata, and index servers SHOULD NOT accept uploads referencing these fields. Outside lock file processing, marker evaluation environments DO NOT need to define these fields.",
+    "before": "",
+    "after": "För bakåtkompatibilitet med äldre låsnings- och installationsverktyg är fälten ``extras`` och ``dependency_groups`` för närvarande endast giltiga i fälten ``packages.marker`` i :ref:`lås-filer <lock-file-spec>`. Vid dessa jämförelser avser mängderna ``extras`` och ``dependency_groups`` som används vid markörutvärderingen de funktioner och beroendegrupper som *för närvarande har valts* vid installation från låsfilen. De avser inte hela uppsättningen definierade funktioner och beroendegrupper som anges i motsvarande fält på låsfilens översta nivå. Gränssnittet för att välja vilka funktioner och beroendegrupper som ska installeras beror på verktyget. Publiceringsverktyg BÖR rapportera ett fel om projekt försöker hänvisa till fälten ``extras`` eller ``dependency_groups`` i publicerade beroendeangivelser, och indexservrar BÖR INTE godta uppladdningar som hänvisar till dessa fält. Utanför behandlingen av låsfiler BEHÖVER miljöer för markörutvärdering INTE definiera dessa fält.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746844/"
+  },
+  {
+    "id": 214746845,
+    "source": "The ``extra`` field is also special, as it expects set-like behaviour, but predates the addition of ``Set of strings`` as a defined marker field type. It only supports one operation, ``extra == \"name\"``, which is similar to ``\"name\" in extras``. ``extra != \"name\"`` SHOULD NOT be used anymore and MAY be rejected or evaluated to false. For dependency marker evaluations, the set of extra names used for these comparisons is the full set of requested extras for *that particular package*, whether requested directly in a top level dependency declaration, or indirectly in a transitive dependency declaration. Other comparison operations on ``extra`` are not defined and publishing tools SHOULD emit an error, index servers MAY disallow uploads containing such environment markers, while locking and installation tools SHOULD evaluate them as False.",
+    "before": "",
+    "after": "Fältet ``extra`` är också speciellt eftersom det förväntas fungera som en mängd, men det föregår införandet av ``Set of strings`` som definierad typ för markörfält. Det stöder bara en operation, ``extra == \"name\"``, som liknar ``\"name\" in extras``. ``extra != \"name\"`` BÖR INTE längre användas och FÅR avvisas eller utvärderas till false. När beroendemarkörer utvärderas är mängden namn som används vid dessa jämförelser hela uppsättningen begärda extra funktioner för *just det paketet*, oavsett om de begärts direkt i en beroendeangivelse på översta nivån eller indirekt i en transitiv beroendeangivelse. Andra jämförelseoperationer på ``extra`` är odefinierade och publiceringsverktyg BÖR rapportera ett fel. Indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg BÖR utvärdera dem till False.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746845/"
+  },
+  {
+    "id": 214746846,
+    "source": "Unlike the newer ``extras`` field, environment markers using this field SHOULD be accepted by both publishing tools and index servers. Marker evaluation environments intended for project dependency declarations will typically need to handle evaluation of ``extra`` field comparisons, while other evaluations of environment markers will not generally need to do so. The legacy ``extra`` comparison syntax is NOT permitted in lock file ``packages.marker`` fields, and installation tools SHOULD reject lock files containing such comparisons as invalid.",
+    "before": "",
+    "after": "Miljömarkörer som använder det här fältet BÖR godtas av både publiceringsverktyg och indexservrar. Miljöer som utvärderar markörer för projektberoenden behöver vanligtvis hantera jämförelser av fältet ``extra``. Vid annan utvärdering av miljömarkörer behövs det i regel inte. Den äldre jämförelsesyntaxen för ``extra`` är INTE tillåten i låsfilers fält ``packages.marker``, och installationsverktyg BÖR avvisa låsfiler med sådana jämförelser som ogiltiga.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746846/"
+  },
+  {
+    "id": 214746847,
+    "source": "The ``implementation_version`` marker variable is derived from :py:data:`sys.implementation.version <sys.implementation>`:",
+    "before": "",
+    "after": "Markörvariabeln ``implementation_version`` härleds från :py:data:`sys.implementation.version <sys.implementation>`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746847/"
+  },
+  {
+    "id": 214746848,
+    "source": "Complete Grammar",
+    "before": "",
+    "after": "Fullständig grammatik",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746848/"
+  },
+  {
+    "id": 214746849,
+    "source": "The complete parsley grammar::",
+    "before": "",
+    "after": "Den fullständiga parsley-grammatiken::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746849/"
+  },
+  {
+    "id": 214746850,
+    "source": "A test program - if the grammar is in a string ``grammar``:",
+    "before": "",
+    "after": "Ett testprogram, om grammatiken finns i en sträng ``grammar``:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746850/"
+  },
+  {
+    "id": 214746851,
+    "source": "November 2015: This specification was approved through :pep:`508`.",
+    "before": "",
+    "after": "November 2015: Specifikationen godkändes genom :pep:`508`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746851/"
+  },
+  {
+    "id": 214746852,
+    "source": "July 2019: The definition of ``python_version`` was `changed <python-version-change_>`_ from ``platform.python_version()[:3]`` to ``'.'.join(platform.python_version_tuple()[:2])``, to accommodate potential future versions of Python with 2-digit major and minor versions (e.g. 3.10). [#future_versions]_",
+    "before": "",
+    "after": "Juli 2019: Definitionen av ``python_version`` `ändrades <python-version-change_>`_ från ``platform.python_version()[:3]`` till ``\".\".join(platform.python_version_tuple()[:2])`` för att hantera eventuella framtida Python-versioner med tvåsiffriga huvud- och underversioner, t.ex. 3.10. [#future_versions]_",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746852/"
+  },
+  {
+    "id": 214746853,
+    "source": "March 2022: Standardised the normalization of extra names at publication time (for core metadata 2.3 and later) through :pep:`685`",
+    "before": "",
+    "after": "Mars 2022: Normalisering av namn på extra funktioner vid publicering standardiserades för kärnmetadata 2.3 och senare genom :pep:`685`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746853/"
+  },
+  {
+    "id": 214746854,
+    "source": "June 2024: The definition of ``version_many`` was changed to allow trailing commas, matching with the behavior of the Python implementation that has been in use since late 2022.",
+    "before": "",
+    "after": "Juni 2024: Definitionen av ``version_many`` ändrades så att avslutande kommatecken tillåts, i enlighet med beteendet i Python-implementationen som använts sedan slutet av 2022.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746854/"
+  },
+  {
+    "id": 214746855,
+    "source": "April 2025: Added ``extras`` and ``dependency_groups`` marker field for :ref:`lock-file-spec` as approved through :pep:`751`.",
+    "before": "",
+    "after": "April 2025: Markörfälten ``extras`` och ``dependency_groups`` lades till för :ref:`lock-file-spec` enligt godkännandet i :pep:`751`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746855/"
+  },
+  {
+    "id": 214746856,
+    "source": "August 2025: The suggested name validation regex was fixed to match the field specification (it previously finished with ``$`` instead of ``\\Z``, incorrectly permitting trailing newlines)",
+    "before": "",
+    "after": "Augusti 2025: Det föreslagna reguljära uttrycket för namnvalidering rättades så att det motsvarar fältspecifikationen. (det avslutades tidigare med ``$`` i stället för ``\\Z``, vilket felaktigt tillät avslutande radbrytningar)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746856/"
+  },
+  {
+    "id": 214746857,
+    "source": "December 2025: Ensure ``===`` is before ``==`` in grammar, to allow arbitrary equality comparisons to be parsed.",
+    "before": "",
+    "after": "December 2025: Säkerställ att ``===`` står före ``==`` i grammatiken så att jämförelser med godtycklig likhet kan tolkas.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746857/"
+  },
+  {
+    "id": 214746858,
+    "source": "January 2026: Amend the definition of environment marker comparison operations to restrict version comparison semantics to fields where they make sense, make extra name restrictions more explicit, adjust the way ordered comparisons are defined for strings, and make the fallback from version comparisons to string comparisons when version parsing fails optional. Also provide different tool behaviour recommendations for publishing tools vs installation tools. This brought the nominal specification into line with the way tools actually work. [#marker_comparison_logic]_",
+    "before": "",
+    "after": "Januari 2026: Definitionen av jämförelseoperationer för miljömarkörer ändrades så att versionsjämförelser begränsas till fält där de är meningsfulla. Namnbegränsningarna för extra funktioner förtydligades, ordningsjämförelser för strängar justerades och det blev valfritt att övergå från versionsjämförelser till strängjämförelser när versionstolkningen misslyckas. Rekommendationerna skiljer nu också mellan publicerings- och installationsverktyg. Därmed anpassades den formella specifikationen till verktygens faktiska beteende. [#marker_comparison_logic]_",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746858/"
+  },
+  {
+    "id": 214746859,
+    "source": "January 2026: fix outdated references to other documents that were inadvertently retained from :pep:`508`",
+    "before": "",
+    "after": "Januari 2026: Rättade föråldrade referenser till andra dokument som av misstag behållits från :pep:`508`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746859/"
+  },
+  {
+    "id": 214746860,
+    "source": "July 2026: Explain that ``extra != \"name\"`` is not (properly) supported (https://discuss.python.org/t/ban-negative-extras-for-extras-marker/108022/24)",
+    "before": "",
+    "after": "Juli 2026: Förtydliga att ``extra != \"name\"`` saknar fullständigt stöd (https://discuss.python.org/t/ban-negative-extras-for-extras-marker/108022/24)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746860/"
+  },
+  {
+    "id": 214746861,
+    "source": "pip, the recommended installer for Python packages (http://pip.readthedocs.org/en/stable/)",
+    "before": "",
+    "after": "pip, det rekommenderade installationsprogrammet för Python-paket (http://pip.readthedocs.org/en/stable/)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746861/"
+  },
+  {
+    "id": 214746863,
+    "source": "Future Python versions might be problematic with the definition of Environment Marker Variable ``python_version`` (https://github.com/python/peps/issues/560)",
+    "before": "",
+    "after": "Framtida Python-versioner kan medföra problem för definitionen av miljömarkörvariabeln ``python_version`` (https://github.com/python/peps/issues/560)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746863/"
+  },
+  {
+    "id": 214746864,
+    "source": "Resolving inconsistencies between actual tool behavior and the nominal definitions of environment marker field comparisons (https://discuss.python.org/t/spec-change-bugfix-dependency-specifiers-simplification-pep-508/105203)",
+    "before": "",
+    "after": "Lösning av skillnader mellan verktygens faktiska beteende och de formella definitionerna av jämförelser av miljömarkörfält (https://discuss.python.org/t/spec-change-bugfix-dependency-specifiers-simplification-pep-508/105203)",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746864/"
+  },
+  {
+    "id": 214746865,
+    "source": "Recording the Direct URL Origin of installed distributions",
+    "before": "",
+    "after": "Registrering av installerade distributioners ursprungliga direkta URL",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746865/"
+  },
+  {
+    "id": 214746866,
+    "source": "This document specifies a :file:`direct_url.json` file in the ``*.dist-info`` directory of an installed distribution, to record the Direct URL Origin of the distribution. The general structure and usage of ``*.dist-info`` directories is described in :ref:`recording-installed-packages`.",
+    "before": "",
+    "after": "Det här dokumentet specificerar filen :file:`direct_url.json` i katalogen ``*.dist-info`` för en installerad distribution för att registrera dess ursprungliga direkta URL. Den allmänna strukturen och användningen av katalogerna ``*.dist-info`` beskrivs i :ref:`recording-installed-packages`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746866/"
+  },
+  {
+    "id": 214746867,
+    "source": "The :file:`direct_url.json` file MUST be created in the :file:`*.dist-info` directory by installers when installing a distribution from a requirement specifying a direct URL reference (including a VCS URL).",
+    "before": "",
+    "after": "Installationsprogram MÅSTE skapa filen :file:`direct_url.json` i katalogen :file:`*.dist-info` när de installerar en distribution från ett krav som anger en direkt URL-referens, inklusive en VCS-URL.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746867/"
+  },
+  {
+    "id": 214746868,
+    "source": "This file MUST NOT be created when installing a distribution from an other type of requirement (i.e. name plus version specifier).",
+    "before": "",
+    "after": "Filen FÅR INTE skapas när en distribution installeras från en annan typ av krav, alltså namn plus versionsangivelse.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746868/"
+  },
+  {
+    "id": 214746869,
+    "source": "This JSON file MUST be a UTF-8 encoded, :rfc:`8259` compliant, serialization of the :doc:`direct-url-data-structure`.",
+    "before": "",
+    "after": "Den här JSON-filen MÅSTE vara en UTF-8-kodad serialisering av :doc:`direct-url-data-structure` som följer :rfc:`8259`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746869/"
+  },
+  {
+    "id": 214746870,
+    "source": "When the requested URL has the file:// scheme and points to a local directory that happens to contain a VCS checkout, installers MUST NOT attempt to infer any VCS information and therefore MUST NOT output any VCS related information (such as ``vcs_info``) in :file:`direct_url.json`.",
+    "before": "",
+    "after": "När den begärda URL:en använder schemat file:// och pekar på en lokal katalog som råkar innehålla en utcheckning från ett versionshanteringssystem FÅR installationsprogram inte försöka härleda någon information om versionshanteringen. De FÅR därför INTE skriva ut sådan information, till exempel ``vcs_info``, i :file:`direct_url.json`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746870/"
+  }
+]

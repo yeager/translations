@@ -1,0 +1,35 @@
+Specialfall (se nedan)
+``toml`` (publiceringsverktyg BÖR tillåta användning av det här fältet)
+``extras``
+Används för att ange valfria offentliga beroenden i låsfiler. Användning är ett fel utom när fältet definieras av sammanhanget som tolkar angivelsen.
+Mängd av strängar
+``{"toml"}`` (publiceringsverktyg BÖR INTE tillåta det här fältet och indexservrar BÖR INTE godta uppladdningar med sådana miljömarkörer)
+``dependency_groups``
+Används för att ange valfria interna projektberoenden i låsfiler. Användning är ett fel utom när fältet definieras av sammanhanget som tolkar angivelsen.
+``{"test"}`` (publiceringsverktyg BÖR INTE tillåta det här fältet och indexservrar BÖR INTE godta uppladdningar med sådana miljömarkörer)
+För bakåtkompatibilitet med äldre låsnings- och installationsverktyg är fälten ``extras`` och ``dependency_groups`` för närvarande endast giltiga i fälten ``packages.marker`` i :ref:`lås-filer <lock-file-spec>`. Vid dessa jämförelser avser mängderna ``extras`` och ``dependency_groups`` som används vid markörutvärderingen de funktioner och beroendegrupper som *för närvarande har valts* vid installation från låsfilen. De avser inte hela uppsättningen definierade funktioner och beroendegrupper som anges i motsvarande fält på låsfilens översta nivå. Gränssnittet för att välja vilka funktioner och beroendegrupper som ska installeras beror på verktyget. Publiceringsverktyg BÖR rapportera ett fel om projekt försöker hänvisa till fälten ``extras`` eller ``dependency_groups`` i publicerade beroendeangivelser, och indexservrar BÖR INTE godta uppladdningar som hänvisar till dessa fält. Utanför behandlingen av låsfiler BEHÖVER miljöer för markörutvärdering INTE definiera dessa fält.
+Fältet ``extra`` är också speciellt eftersom det förväntas fungera som en mängd, men det föregår införandet av ``Set of strings`` som definierad typ för markörfält. Det stöder bara en operation, ``extra == "name"``, som liknar ``"name" in extras``. ``extra != "name"`` BÖR INTE längre användas och FÅR avvisas eller utvärderas till false. När beroendemarkörer utvärderas är mängden namn som används vid dessa jämförelser hela uppsättningen begärda extra funktioner för *just det paketet*, oavsett om de begärts direkt i en beroendeangivelse på översta nivån eller indirekt i en transitiv beroendeangivelse. Andra jämförelseoperationer på ``extra`` är odefinierade och publiceringsverktyg BÖR rapportera ett fel. Indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg BÖR utvärdera dem till False.
+Miljömarkörer som använder det här fältet BÖR godtas av både publiceringsverktyg och indexservrar. Miljöer som utvärderar markörer för projektberoenden behöver vanligtvis hantera jämförelser av fältet ``extra``. Vid annan utvärdering av miljömarkörer behövs det i regel inte. Den äldre jämförelsesyntaxen för ``extra`` är INTE tillåten i låsfilers fält ``packages.marker``, och installationsverktyg BÖR avvisa låsfiler med sådana jämförelser som ogiltiga.
+Markörvariabeln ``implementation_version`` härleds från :py:data:`sys.implementation.version <sys.implementation>`:
+Fullständig grammatik
+Den fullständiga parsley-grammatiken::
+Ett testprogram, om grammatiken finns i en sträng ``grammar``:
+November 2015: Specifikationen godkändes genom :pep:`508`.
+Juli 2019: Definitionen av ``python_version`` `ändrades <python-version-change_>`_ från ``platform.python_version()[:3]`` till ``".".join(platform.python_version_tuple()[:2])`` för att hantera eventuella framtida Python-versioner med tvåsiffriga huvud- och underversioner, t.ex. 3.10. [#future_versions]_
+Mars 2022: Normalisering av namn på extra funktioner vid publicering standardiserades för kärnmetadata 2.3 och senare genom :pep:`685`
+Juni 2024: Definitionen av ``version_many`` ändrades så att avslutande kommatecken tillåts, i enlighet med beteendet i Python-implementationen som använts sedan slutet av 2022.
+April 2025: Markörfälten ``extras`` och ``dependency_groups`` lades till för :ref:`lock-file-spec` enligt godkännandet i :pep:`751`.
+Augusti 2025: Det föreslagna reguljära uttrycket för namnvalidering rättades så att det motsvarar fältspecifikationen. (det avslutades tidigare med ``$`` i stället för ``\Z``, vilket felaktigt tillät avslutande radbrytningar)
+December 2025: Säkerställ att ``===`` står före ``==`` i grammatiken så att jämförelser med godtycklig likhet kan tolkas.
+Januari 2026: Definitionen av jämförelseoperationer för miljömarkörer ändrades så att versionsjämförelser begränsas till fält där de är meningsfulla. Namnbegränsningarna för extra funktioner förtydligades, ordningsjämförelser för strängar justerades och det blev valfritt att övergå från versionsjämförelser till strängjämförelser när versionstolkningen misslyckas. Rekommendationerna skiljer nu också mellan publicerings- och installationsverktyg. Därmed anpassades den formella specifikationen till verktygens faktiska beteende. [#marker_comparison_logic]_
+Januari 2026: Rättade föråldrade referenser till andra dokument som av misstag behållits från :pep:`508`
+Juli 2026: Förtydliga att ``extra != "name"`` saknar fullständigt stöd (https://discuss.python.org/t/ban-negative-extras-for-extras-marker/108022/24)
+pip, det rekommenderade installationsprogrammet för Python-paket (http://pip.readthedocs.org/en/stable/)
+Framtida Python-versioner kan medföra problem för definitionen av miljömarkörvariabeln ``python_version`` (https://github.com/python/peps/issues/560)
+Lösning av skillnader mellan verktygens faktiska beteende och de formella definitionerna av jämförelser av miljömarkörfält (https://discuss.python.org/t/spec-change-bugfix-dependency-specifiers-simplification-pep-508/105203)
+Registrering av installerade distributioners ursprungliga direkta URL
+Det här dokumentet specificerar filen :file:`direct_url.json` i katalogen ``*.dist-info`` för en installerad distribution för att registrera dess ursprungliga direkta URL. Den allmänna strukturen och användningen av katalogerna ``*.dist-info`` beskrivs i :ref:`recording-installed-packages`.
+Installationsprogram MÅSTE skapa filen :file:`direct_url.json` i katalogen :file:`*.dist-info` när de installerar en distribution från ett krav som anger en direkt URL-referens, inklusive en VCS-URL.
+Filen FÅR INTE skapas när en distribution installeras från en annan typ av krav, alltså namn plus versionsangivelse.
+Den här JSON-filen MÅSTE vara en UTF-8-kodad serialisering av :doc:`direct-url-data-structure` som följer :rfc:`8259`.
+När den begärda URL:en använder schemat file:// och pekar på en lokal katalog som råkar innehålla en utcheckning från ett versionshanteringssystem FÅR installationsprogram inte försöka härleda någon information om versionshanteringen. De FÅR därför INTE skriva ut sådan information, till exempel ``vcs_info``, i :file:`direct_url.json`.
