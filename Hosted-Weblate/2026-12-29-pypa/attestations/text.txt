@@ -1,0 +1,35 @@
+Januari 2025: Första versionen
+Mars 2026: Behandla blanksteg som bokstavliga tecken
+Attesteringar som lagras på indexservern
+Specifikationen definierades ursprungligen i :pep:`740`.
+:pep:`740` innehåller ändringar av index-API:erna för HTML och JSON. Ändringarna dokumenteras i :ref:`simple-repository-api` under :ref:`simple-repository-api-base` och :ref:`json-serialization`.
+Ändringar av uppladdningspunkten
+Det ”äldre” uppladdnings-API:et är inte standardiserat. Se `PyPIs dokumentation för uppladdnings-API:et <https://docs.pypi.org/api/upload/>`_ för hur attesteringar laddas upp.
+Attesteringsobjekt
+Ett attesteringsobjekt är ett JSON-objekt med flera obligatoriska nycklar. Program eller signerare får inkludera ytterligare nycklar så länge alla uttryckligen angivna nycklar finns med. Attesteringsobjektets obligatoriska struktur visas nedan som pseudokod.
+En fullständig datamodell för varje objekt i ``transparency_entries`` finns i :ref:`appendix`. Attesteringsobjekt BÖR innehålla en eller flera poster från en transparenslogg och FÅR innehålla ytterligare nycklar för andra källor till signerade tidsangivelser, till exempel en tidsstämplingsutfärdare enligt :rfc:`3161` eller en `Roughtime <https://blog.cloudflare.com/roughtime>`__-server.
+Attesteringsobjekt har versionsnummer. Den här PEP:en anger version 1. Varje version är knuten till en enda kryptografisk uppsättning algoritmer för att begränsa onödig kryptografisk flexibilitet. I version 1 består uppsättningen av följande:
+Certifikaten anges som X.509-certifikat och följer profilen i :rfc:`5280`.
+Algoritmen för meddelandesignaturer är ECDSA med kurvan P-256 för publika nycklar och SHA-256 som kryptografisk hashfunktion.
+Framtida PEP:ar kan ändra algoritmuppsättningen och attesteringsobjektets övergripande struktur genom att välja ett nytt versionsnummer.
+Generering av attesteringspåstående och signatur
+*Attesteringspåståendet* är det faktiska påstående som signeras kryptografiskt i attesteringsobjektet, alltså ``envelope.statement``.
+Attesteringspåståendet kodas som ett `in-toto Statement-objekt i version 1 <https://github.com/in-toto/attestation/blob/v1.0/spec/v1.0/statement.md>`__, i JSON-form. När påståendet serialiseras behandlas det som en ogenomskinlig binär datamängd, vilket gör kanonisering onödig.
+Utöver att vara ett in-toto-påstående i version 1 omfattas attesteringspåståendet av följande begränsningar:
+In-toto-fältet ``subject`` MÅSTE innehålla exakt ett subjekt.
+``subject[0].name`` är distributionens filnamn, som MÅSTE vara ett giltigt filnamn för en :ref:`källkodsdistribution <source-distribution-format>` eller en :ref:`wheel-distribution <binary-distribution-format>`.
+``subject[0].digest`` MÅSTE innehålla ett SHA-256-hashvärde. Andra hashvärden FÅR finnas. Hashvärdena MÅSTE anges som hexadecimala strängar.
+Följande värden för ``predicateType`` stöds:
+`SLSA-proveniens <https://slsa.dev/provenance/v1>`__: ``https://slsa.dev/provenance/v1``
+`PyPI-publiceringsattestering <https://docs.pypi.org/attestations/publish/v1>`__: ``https://docs.pypi.org/attestations/publish/v1``
+Signaturen för detta påstående skapas med `DSSE-signaturprotokollet i version 1 <https://github.com/secure-systems-lab/dsse/blob/v1.0.0/protocol.md>`__, med ``PAYLOAD_TYPE`` satt till ``application/vnd.in-toto+json`` och ``PAYLOAD_BODY`` satt till påståendet ovan kodat i JSON. Inget annat värde för ``PAYLOAD_TYPE`` är tillåtet.
+Proveniensobjekt
+Indexservern tillhandahåller uppladdade attesteringar tillsammans med metadata som kan underlätta verifieringen, i form av JSON-serialiserade objekt.
+Dessa *proveniensobjekt* blir tillgängliga via både Simple Index och det JSON-baserade Simple API som beskrivs ovan och får följande struktur:
+eller som pseudokod:
+``version`` är ``1``. Proveniensobjekt har versionsnummer precis som attesteringsobjekt, och den här PEP:en definierar endast version ``1``.
+``attestation_bundles`` är en **obligatorisk** JSON-matris som innehåller en eller flera ”samlingar” av attesteringar. Varje samling motsvarar en signeringsidentitet, till exempel en identitet för betrodd publicering, och innehåller ett eller flera attesteringsobjekt.
+Som anges i modellen ``Publisher`` är varje objekt av typen ``AttestationBundle.publisher`` specifikt för sin betrodda publicerare men måste minst innehålla följande:
+En nyckel ``kind``, som MÅSTE vara en JSON-sträng som entydigt identifierar typen av betrodd publicerare.
+En nyckel ``claims``, som MÅSTE vara ett JSON-objekt med eventuella kontextspecifika påståenden som indexservern behöll vid autentiseringen av den betrodda publiceraren.
+Alla andra nycklar i publicerarobjektet är specifika för publiceraren.
