@@ -1,0 +1,44 @@
+Det här avsnittet tar upp några ytterligare detaljer om hur man konfigurerar, paketerar och distribuerar Python-projekt med ``setuptools`` som inte behandlas i introduktionshandledningen i :doc:`/tutorials/packaging-projects`. Det förutsätter fortfarande att du redan känner till innehållet på sidan :doc:`/tutorials/installing-packages`.
+Avsnittet syftar *inte* till att täcka bästa praxis för utveckling av Python-projekt som helhet. Det ger till exempel ingen vägledning eller några verktygsrekommendationer för versionshantering, dokumentation eller testning.
+Mer referensmaterial finns under :std:doc:`Bygga och distribuera paket <setuptools:userguide/index>` i dokumentationen för :ref:`setuptools`. Vissa råd där kan dock vara inaktuella. Om råden skiljer sig åt bör du följa Python Packaging User Guide.
+Förutsättningar för paketering och distribution
+Kontrollera först att du redan har uppfyllt :ref:`kraven för att installera paket <installing_requirements>`.
+Installera "twine" [1]_:
+Du behöver det för att ladda upp projektets :term:`distributionspaket <Distribution Package>` till :term:`PyPI <Python Package Index (PyPI)>` (se :ref:`nedan <Uploading your Project to PyPI>`).
+Konfigurera projektet
+Inledande filer
+Den viktigaste filen är :file:`setup.py`, som finns i roten av projektkatalogen. Se till exempel `setup.py <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.py>`_ i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.
+:file:`setup.py` har två huvudsakliga funktioner:
+Det är filen där olika delar av projektet konfigureras. Det viktigaste med :file:`setup.py` är att den innehåller en global funktion, ``setup()``. Med funktionens nyckelordsargument definieras projektets specifika detaljer. De viktigaste argumenten förklaras i :ref:`avsnittet nedan <setup() args>`.
+Det är kommandoradsgränssnittet för att köra olika kommandon som rör paketering. Kör ``python3 setup.py --help-commands`` för att visa en lista över tillgängliga kommandon.
+:file:`setup.cfg` är en ini-fil som innehåller standardvärden för alternativen till kommandon i :file:`setup.py`. Se till exempel `setup.cfg <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.cfg>`_ i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.
+README.rst / README.md
+Alla projekt bör innehålla en readme-fil som beskriver projektets syfte. Det vanligaste formatet är `reStructuredText <https://docutils.sourceforge.io/rst.html>`_ med filändelsen "rst", men det är inget krav. Flera varianter av `Markdown <https://daringfireball.net/projects/markdown/>`_ stöds också (se argumentet :ref:`long_description_content_type <description>` i ``setup()``).
+Se till exempel `README.md <https://github.com/pypa/sampleproject/blob/main/README.md>`_ från `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.
+I projekt som använder :ref:`setuptools` 0.6.27 eller senare inkluderas vanliga readme-filer (:file:`README.rst`, :file:`README.txt` eller :file:`README`) som standard i källdistributioner. Det inbyggda biblioteket :ref:`distutils` får detta beteende från och med Python 3.7. Dessutom inkluderar :ref:`setuptools` 36.4.0 och senare en :file:`README.md` om den finns. Om du använder setuptools behöver du inte ange din readme-fil i :file:`MANIFEST.in`. Annars bör du ta med den uttryckligen.
+MANIFEST.in
+En :file:`MANIFEST.in` behövs när du måste paketera ytterligare filer som inte automatiskt inkluderas i en källdistribution. För information om hur du skriver en :file:`MANIFEST.in`, inklusive en lista över vad som inkluderas som standard, se ":ref:`Using MANIFEST.in`".
+Du kanske ändå inte behöver använda en :file:`MANIFEST.in`. I `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_ har manifestfilen till exempel tagits bort eftersom alla nödvändiga filer inkluderas av :ref:`setuptools` 43.0.0 och senare.
+LICENSE.txt
+Varje paket bör innehålla en licensfil som beskriver distributionsvillkoren. I många jurisdiktioner får ingen annan än upphovsrättsinnehavaren lagligen använda eller distribuera paket utan en uttrycklig licens. Om du är osäker på vilken licens du ska välja kan du använda resurser som `GitHubs Choose a License <https://choosealicense.com/>`_ eller rådfråga en jurist.
+Se till exempel `LICENSE.txt <https://github.com/pypa/sampleproject/blob/main/LICENSE.txt>`_ från `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.
+<ditt paket>
+Det vanligaste är att lägga Python-modulerna och paketen under ett enda paket på den översta nivån med samma :ref:`namn <setup() name>` som projektet, eller ett mycket snarlikt namn. Det är dock inget krav.
+Se till exempel paketet `sample <https://github.com/pypa/sampleproject/tree/main/src/sample>`_ som ingår i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.
+Argument till setup()
+Som nämnts ovan är det viktigaste med :file:`setup.py` att den innehåller en global funktion, ``setup()``. Med funktionens nyckelordsargument definieras projektets specifika detaljer.
+Några av dem förklaras tillfälligt nedan tills informationen flyttas någon annanstans. Hela listan finns :doc:`i dokumentationen för setuptools <setuptools:references/keywords>`.
+De flesta kodavsnitten kommer från `setup.py <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.py>`_ i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.
+Se :ref:`Choosing a versioning scheme` för mer information om hur versioner kan användas för att förmedla kompatibilitetsinformation till användarna.
+``packages``
+Sätt ``packages`` till en lista över alla :term:`paket <Import Package>` i projektet, inklusive underpaket på alla nivåer. Paketen kan listas manuellt, men ``setuptools.find_packages()`` hittar dem automatiskt. Använd nyckelordsargumentet ``include`` för att bara hitta angivna paket. Använd ``exclude`` för att utesluta paket som inte ska publiceras och installeras.
+``py_modules``
+Om projektet innehåller fristående Python-moduler i en enda fil som inte ingår i något paket, sätt ``py_modules`` till en lista med modulernas namn (utan filändelsen ``.py``) så att :ref:`setuptools` känner till dem.
+Använd "install_requires" för att ange vilka beroenden projektet minst behöver för att köras. När projektet installeras med :ref:`pip` används denna specifikation för att installera dess beroenden.
+Mer om hur du använder "install_requires" finns i :ref:`install_requires vs Requirements files`.
+``package_data``
+Ofta behöver ytterligare filer installeras i ett :term:`paket <Import Package>`. Det är ofta data som har nära anknytning till paketets implementation eller textfiler med dokumentation som kan vara av intresse för programmerare som använder paketet. Dessa filer kallas "paketdata".
+Värdet måste vara en avbildning från paketnamn till en lista över relativa sökvägar som ska kopieras till paketet. Sökvägarna tolkas relativt katalogen som innehåller paketet.
+Mer information finns i :std:doc:`Inkludera datafiler <setuptools:userguide/datafiles>` i :std:doc:`dokumentationen för setuptools <setuptools:index>`.
+``data_files``
+Att konfigurera :ref:`Package Data` räcker för de flesta behov, men ibland kan du behöva placera datafiler *utanför* dina :term:`paket <Import Package>`. Direktivet ``data_files`` gör det möjligt. Det är främst användbart när du behöver installera filer som används av andra program, som kanske inte känner till Python-paket.

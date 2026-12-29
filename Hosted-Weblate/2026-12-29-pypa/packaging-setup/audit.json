@@ -1,0 +1,354 @@
+[
+  {
+    "id": 214744864,
+    "source": "This section covers some additional details on configuring, packaging and distributing Python projects with ``setuptools`` that aren't covered by the introductory tutorial in :doc:`/tutorials/packaging-projects`.  It still assumes that you are already familiar with the contents of the :doc:`/tutorials/installing-packages` page.",
+    "before": "",
+    "after": "Det här avsnittet tar upp några ytterligare detaljer om hur man konfigurerar, paketerar och distribuerar Python-projekt med ``setuptools`` som inte behandlas i introduktionshandledningen i :doc:`/tutorials/packaging-projects`. Det förutsätter fortfarande att du redan känner till innehållet på sidan :doc:`/tutorials/installing-packages`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744864/"
+  },
+  {
+    "id": 214744865,
+    "source": "The section does *not* aim to cover best practices for Python project development as a whole.  For example, it does not provide guidance or tool recommendations for version control, documentation, or testing.",
+    "before": "",
+    "after": "Avsnittet syftar *inte* till att täcka bästa praxis för utveckling av Python-projekt som helhet. Det ger till exempel ingen vägledning eller några verktygsrekommendationer för versionshantering, dokumentation eller testning.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744865/"
+  },
+  {
+    "id": 214744866,
+    "source": "For more reference material, see :std:doc:`Building and Distributing Packages <setuptools:userguide/index>` in the :ref:`setuptools` docs, but note that some advisory content there may be outdated. In the event of conflicts, prefer the advice in the Python Packaging User Guide.",
+    "before": "",
+    "after": "Mer referensmaterial finns under :std:doc:`Bygga och distribuera paket <setuptools:userguide/index>` i dokumentationen för :ref:`setuptools`. Vissa råd där kan dock vara inaktuella. Om råden skiljer sig åt bör du följa Python Packaging User Guide.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744866/"
+  },
+  {
+    "id": 214744867,
+    "source": "Requirements for packaging and distributing",
+    "before": "",
+    "after": "Förutsättningar för paketering och distribution",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744867/"
+  },
+  {
+    "id": 214744868,
+    "source": "First, make sure you have already fulfilled the :ref:`requirements for installing packages <installing_requirements>`.",
+    "before": "",
+    "after": "Kontrollera först att du redan har uppfyllt :ref:`kraven för att installera paket <installing_requirements>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744868/"
+  },
+  {
+    "id": 214744869,
+    "source": "Install \"twine\" [1]_:",
+    "before": "",
+    "after": "Installera \"twine\" [1]_:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744869/"
+  },
+  {
+    "id": 214744870,
+    "source": "You'll need this to upload your project :term:`distributions <Distribution Package>` to :term:`PyPI <Python Package Index (PyPI)>` (see :ref:`below <Uploading your Project to PyPI>`).",
+    "before": "",
+    "after": "Du behöver det för att ladda upp projektets :term:`distributionspaket <Distribution Package>` till :term:`PyPI <Python Package Index (PyPI)>` (se :ref:`nedan <Uploading your Project to PyPI>`).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744870/"
+  },
+  {
+    "id": 214744871,
+    "source": "Configuring your project",
+    "before": "",
+    "after": "Konfigurera projektet",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744871/"
+  },
+  {
+    "id": 214744872,
+    "source": "Initial files",
+    "before": "",
+    "after": "Inledande filer",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744872/"
+  },
+  {
+    "id": 214744873,
+    "source": "The most important file is :file:`setup.py` which exists at the root of your project directory. For an example, see the `setup.py <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.py>`_ in the `PyPA sample project <https://github.com/pypa/sampleproject>`_.",
+    "before": "",
+    "after": "Den viktigaste filen är :file:`setup.py`, som finns i roten av projektkatalogen. Se till exempel `setup.py <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.py>`_ i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744873/"
+  },
+  {
+    "id": 214744874,
+    "source": ":file:`setup.py` serves two primary functions:",
+    "before": "",
+    "after": ":file:`setup.py` har två huvudsakliga funktioner:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744874/"
+  },
+  {
+    "id": 214744875,
+    "source": "It's the file where various aspects of your project are configured. The primary feature of :file:`setup.py` is that it contains a global ``setup()`` function.  The keyword arguments to this function are how specific details of your project are defined.  The most relevant arguments are explained in :ref:`the section below <setup() args>`.",
+    "before": "",
+    "after": "Det är filen där olika delar av projektet konfigureras. Det viktigaste med :file:`setup.py` är att den innehåller en global funktion, ``setup()``. Med funktionens nyckelordsargument definieras projektets specifika detaljer. De viktigaste argumenten förklaras i :ref:`avsnittet nedan <setup() args>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744875/"
+  },
+  {
+    "id": 214744876,
+    "source": "It's the command line interface for running various commands that relate to packaging tasks. To get a listing of available commands, run ``python3 setup.py --help-commands``.",
+    "before": "",
+    "after": "Det är kommandoradsgränssnittet för att köra olika kommandon som rör paketering. Kör ``python3 setup.py --help-commands`` för att visa en lista över tillgängliga kommandon.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744876/"
+  },
+  {
+    "id": 214744877,
+    "source": ":file:`setup.cfg` is an ini file that contains option defaults for :file:`setup.py` commands.  For an example, see the `setup.cfg <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.cfg>`_ in the `PyPA sample project <https://github.com/pypa/sampleproject>`_.",
+    "before": "",
+    "after": ":file:`setup.cfg` är en ini-fil som innehåller standardvärden för alternativen till kommandon i :file:`setup.py`. Se till exempel `setup.cfg <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.cfg>`_ i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744877/"
+  },
+  {
+    "id": 214744878,
+    "source": "README.rst / README.md",
+    "before": "",
+    "after": "README.rst / README.md",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744878/"
+  },
+  {
+    "id": 214744879,
+    "source": "All projects should contain a readme file that covers the goal of the project. The most common format is `reStructuredText <https://docutils.sourceforge.io/rst.html>`_ with an \"rst\" extension, although this is not a requirement; multiple variants of `Markdown <https://daringfireball.net/projects/markdown/>`_ are supported as well (look at ``setup()``'s :ref:`long_description_content_type <description>` argument).",
+    "before": "",
+    "after": "Alla projekt bör innehålla en readme-fil som beskriver projektets syfte. Det vanligaste formatet är `reStructuredText <https://docutils.sourceforge.io/rst.html>`_ med filändelsen \"rst\", men det är inget krav. Flera varianter av `Markdown <https://daringfireball.net/projects/markdown/>`_ stöds också (se argumentet :ref:`long_description_content_type <description>` i ``setup()``).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744879/"
+  },
+  {
+    "id": 214744880,
+    "source": "For an example, see `README.md <https://github.com/pypa/sampleproject/blob/main/README.md>`_ from the `PyPA sample project <https://github.com/pypa/sampleproject>`_.",
+    "before": "",
+    "after": "Se till exempel `README.md <https://github.com/pypa/sampleproject/blob/main/README.md>`_ från `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744880/"
+  },
+  {
+    "id": 214744881,
+    "source": "Projects using :ref:`setuptools` 0.6.27+ have standard readme files (:file:`README.rst`, :file:`README.txt`, or :file:`README`) included in source distributions by default. The built-in :ref:`distutils` library adopts this behavior beginning in Python 3.7. Additionally, :ref:`setuptools` 36.4.0+ will include a :file:`README.md` if found. If you are using setuptools, you don't need to list your readme file in :file:`MANIFEST.in`. Otherwise, include it to be explicit.",
+    "before": "",
+    "after": "I projekt som använder :ref:`setuptools` 0.6.27 eller senare inkluderas vanliga readme-filer (:file:`README.rst`, :file:`README.txt` eller :file:`README`) som standard i källdistributioner. Det inbyggda biblioteket :ref:`distutils` får detta beteende från och med Python 3.7. Dessutom inkluderar :ref:`setuptools` 36.4.0 och senare en :file:`README.md` om den finns. Om du använder setuptools behöver du inte ange din readme-fil i :file:`MANIFEST.in`. Annars bör du ta med den uttryckligen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744881/"
+  },
+  {
+    "id": 214744882,
+    "source": "MANIFEST.in",
+    "before": "",
+    "after": "MANIFEST.in",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744882/"
+  },
+  {
+    "id": 214744883,
+    "source": "A :file:`MANIFEST.in` is needed when you need to package additional files that are not automatically included in a source distribution.  For details on writing a :file:`MANIFEST.in` file, including a list of what's included by default, see \":ref:`Using MANIFEST.in`\".",
+    "before": "",
+    "after": "En :file:`MANIFEST.in` behövs när du måste paketera ytterligare filer som inte automatiskt inkluderas i en källdistribution. För information om hur du skriver en :file:`MANIFEST.in`, inklusive en lista över vad som inkluderas som standard, se \":ref:`Using MANIFEST.in`\".",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744883/"
+  },
+  {
+    "id": 214744884,
+    "source": "However, you may not have to use a :file:`MANIFEST.in`. For an example, the `PyPA sample project <https://github.com/pypa/sampleproject>`_ has removed its manifest file, since all the necessary files have been included by :ref:`setuptools` 43.0.0 and newer.",
+    "before": "",
+    "after": "Du kanske ändå inte behöver använda en :file:`MANIFEST.in`. I `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_ har manifestfilen till exempel tagits bort eftersom alla nödvändiga filer inkluderas av :ref:`setuptools` 43.0.0 och senare.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744884/"
+  },
+  {
+    "id": 214744886,
+    "source": "LICENSE.txt",
+    "before": "",
+    "after": "LICENSE.txt",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744886/"
+  },
+  {
+    "id": 214744887,
+    "source": "Every package should include a license file detailing the terms of distribution. In many jurisdictions, packages without an explicit license can not be legally used or distributed by anyone other than the copyright holder. If you're unsure which license to choose, you can use resources such as `GitHub's Choose a License <https://choosealicense.com/>`_ or consult a lawyer.",
+    "before": "",
+    "after": "Varje paket bör innehålla en licensfil som beskriver distributionsvillkoren. I många jurisdiktioner får ingen annan än upphovsrättsinnehavaren lagligen använda eller distribuera paket utan en uttrycklig licens. Om du är osäker på vilken licens du ska välja kan du använda resurser som `GitHubs Choose a License <https://choosealicense.com/>`_ eller rådfråga en jurist.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744887/"
+  },
+  {
+    "id": 214744888,
+    "source": "For an example, see the `LICENSE.txt <https://github.com/pypa/sampleproject/blob/main/LICENSE.txt>`_ from the `PyPA sample project <https://github.com/pypa/sampleproject>`_.",
+    "before": "",
+    "after": "Se till exempel `LICENSE.txt <https://github.com/pypa/sampleproject/blob/main/LICENSE.txt>`_ från `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744888/"
+  },
+  {
+    "id": 214744889,
+    "source": "<your package>",
+    "before": "",
+    "after": "<ditt paket>",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744889/"
+  },
+  {
+    "id": 214744890,
+    "source": "Although it's not required, the most common practice is to include your Python modules and packages under a single top-level package that has the same :ref:`name <setup() name>` as your project, or something very close.",
+    "before": "",
+    "after": "Det vanligaste är att lägga Python-modulerna och paketen under ett enda paket på den översta nivån med samma :ref:`namn <setup() name>` som projektet, eller ett mycket snarlikt namn. Det är dock inget krav.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744890/"
+  },
+  {
+    "id": 214744891,
+    "source": "For an example, see the `sample <https://github.com/pypa/sampleproject/tree/main/src/sample>`_ package that's included in the `PyPA sample project <https://github.com/pypa/sampleproject>`_.",
+    "before": "",
+    "after": "Se till exempel paketet `sample <https://github.com/pypa/sampleproject/tree/main/src/sample>`_ som ingår i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744891/"
+  },
+  {
+    "id": 214744892,
+    "source": "setup() args",
+    "before": "",
+    "after": "Argument till setup()",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744892/"
+  },
+  {
+    "id": 214744893,
+    "source": "As mentioned above, the primary feature of :file:`setup.py` is that it contains a global ``setup()`` function.  The keyword arguments to this function are how specific details of your project are defined.",
+    "before": "",
+    "after": "Som nämnts ovan är det viktigaste med :file:`setup.py` att den innehåller en global funktion, ``setup()``. Med funktionens nyckelordsargument definieras projektets specifika detaljer.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744893/"
+  },
+  {
+    "id": 214744894,
+    "source": "Some are temporarily explained below until their information is moved elsewhere. The full list can be found :doc:`in the setuptools documentation <setuptools:references/keywords>`.",
+    "before": "",
+    "after": "Några av dem förklaras tillfälligt nedan tills informationen flyttas någon annanstans. Hela listan finns :doc:`i dokumentationen för setuptools <setuptools:references/keywords>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744894/"
+  },
+  {
+    "id": 214744895,
+    "source": "Most of the snippets given are taken from the `setup.py <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.py>`_ contained in the `PyPA sample project <https://github.com/pypa/sampleproject>`_.",
+    "before": "",
+    "after": "De flesta kodavsnitten kommer från `setup.py <https://github.com/pypa/sampleproject/blob/db5806e0a3204034c51b1c00dde7d5eb3fa2532e/setup.py>`_ i `PyPA:s exempelprojekt <https://github.com/pypa/sampleproject>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744895/"
+  },
+  {
+    "id": 214744896,
+    "source": "See :ref:`Choosing a versioning scheme` for more information on ways to use versions to convey compatibility information to your users.",
+    "before": "",
+    "after": "Se :ref:`Choosing a versioning scheme` för mer information om hur versioner kan användas för att förmedla kompatibilitetsinformation till användarna.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744896/"
+  },
+  {
+    "id": 214744897,
+    "source": "``packages``",
+    "before": "",
+    "after": "``packages``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744897/"
+  },
+  {
+    "id": 214744898,
+    "source": "Set ``packages`` to a list of all :term:`packages <Import Package>` in your project, including their subpackages, sub-subpackages, etc.  Although the packages can be listed manually, ``setuptools.find_packages()`` finds them automatically.  Use the ``include`` keyword argument to find only the given packages.  Use the ``exclude`` keyword argument to omit packages that are not intended to be released and installed.",
+    "before": "",
+    "after": "Sätt ``packages`` till en lista över alla :term:`paket <Import Package>` i projektet, inklusive underpaket på alla nivåer. Paketen kan listas manuellt, men ``setuptools.find_packages()`` hittar dem automatiskt. Använd nyckelordsargumentet ``include`` för att bara hitta angivna paket. Använd ``exclude`` för att utesluta paket som inte ska publiceras och installeras.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744898/"
+  },
+  {
+    "id": 214744899,
+    "source": "``py_modules``",
+    "before": "",
+    "after": "``py_modules``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744899/"
+  },
+  {
+    "id": 214744900,
+    "source": "If your project contains any single-file Python modules that aren't part of a package, set ``py_modules`` to a list of the names of the modules (minus the ``.py`` extension) in order to make :ref:`setuptools` aware of them.",
+    "before": "",
+    "after": "Om projektet innehåller fristående Python-moduler i en enda fil som inte ingår i något paket, sätt ``py_modules`` till en lista med modulernas namn (utan filändelsen ``.py``) så att :ref:`setuptools` känner till dem.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744900/"
+  },
+  {
+    "id": 214744902,
+    "source": "\"install_requires\" should be used to specify what dependencies a project minimally needs to run. When the project is installed by :ref:`pip`, this is the specification that is used to install its dependencies.",
+    "before": "",
+    "after": "Använd \"install_requires\" för att ange vilka beroenden projektet minst behöver för att köras. När projektet installeras med :ref:`pip` används denna specifikation för att installera dess beroenden.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744902/"
+  },
+  {
+    "id": 214744903,
+    "source": "For more on using \"install_requires\" see :ref:`install_requires vs Requirements files`.",
+    "before": "",
+    "after": "Mer om hur du använder \"install_requires\" finns i :ref:`install_requires vs Requirements files`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744903/"
+  },
+  {
+    "id": 214744904,
+    "source": "``package_data``",
+    "before": "",
+    "after": "``package_data``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744904/"
+  },
+  {
+    "id": 214744905,
+    "source": "Often, additional files need to be installed into a :term:`package <Import Package>`. These files are often data that’s closely related to the package’s implementation, or text files containing documentation that might be of interest to programmers using the package. These files are called \"package data\".",
+    "before": "",
+    "after": "Ofta behöver ytterligare filer installeras i ett :term:`paket <Import Package>`. Det är ofta data som har nära anknytning till paketets implementation eller textfiler med dokumentation som kan vara av intresse för programmerare som använder paketet. Dessa filer kallas \"paketdata\".",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744905/"
+  },
+  {
+    "id": 214744906,
+    "source": "The value must be a mapping from package name to a list of relative path names that should be copied into the package. The paths are interpreted as relative to the directory containing the package.",
+    "before": "",
+    "after": "Värdet måste vara en avbildning från paketnamn till en lista över relativa sökvägar som ska kopieras till paketet. Sökvägarna tolkas relativt katalogen som innehåller paketet.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744906/"
+  },
+  {
+    "id": 214744907,
+    "source": "For more information, see :std:doc:`Including Data Files <setuptools:userguide/datafiles>` from the :std:doc:`setuptools docs <setuptools:index>`.",
+    "before": "",
+    "after": "Mer information finns i :std:doc:`Inkludera datafiler <setuptools:userguide/datafiles>` i :std:doc:`dokumentationen för setuptools <setuptools:index>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744907/"
+  },
+  {
+    "id": 214744908,
+    "source": "``data_files``",
+    "before": "",
+    "after": "``data_files``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744908/"
+  },
+  {
+    "id": 214744909,
+    "source": "Although configuring :ref:`Package Data` is sufficient for most needs, in some cases you may need to place data files *outside* of your :term:`packages <Import Package>`.  The ``data_files`` directive allows you to do that. It is mostly useful if you need to install files which are used by other programs, which may be unaware of Python packages.",
+    "before": "",
+    "after": "Att konfigurera :ref:`Package Data` räcker för de flesta behov, men ibland kan du behöva placera datafiler *utanför* dina :term:`paket <Import Package>`. Direktivet ``data_files`` gör det möjligt. Det är främst användbart när du behöver installera filer som används av andra program, som kanske inte känner till Python-paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744909/"
+  }
+]
