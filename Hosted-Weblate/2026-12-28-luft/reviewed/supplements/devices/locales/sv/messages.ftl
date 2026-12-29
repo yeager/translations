@@ -125,7 +125,7 @@ settings-sound-kind-feedback = Vardagsljud
 settings-sound-kind-alerts = Varningsljud
 settings-sound-set = Ljuduppsättning
 settings-sound-set-folder = Använd en mapp med ljud
-settings-sound-set-folder-description = Filer som får samma namn som ett ljud ersätter det, till exempel message-new-instant.ogg. Övriga ljud använder Lufts standardljud.
+settings-sound-set-folder-description = En fil med samma namn som ett ljud ersätter ljudet, till exempel message-new-instant.ogg. Övriga ljud använder Lufts standardljud.
 settings-sound-set-choose = Välj mapp
 settings-sound-set-used =
     { $count ->

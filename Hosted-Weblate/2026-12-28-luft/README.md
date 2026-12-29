@@ -321,3 +321,5 @@ Den publika svenska sidan på luft.computer/sv svarade med HTTP 200 men visade f
 Den 29 december verifierades ytterligare 70 nya översättningar i Babblebird. Tretton befintliga texter korrigerades för att bevara information om utloggning, omstart, kortkommandon och minneshantering. Ändringshistoriken finns i qa/babblebird/semantic-corrections.tsv. Offentliga data visar 6 234 saknade av 10 383 poster efter kontrollen. En ytterligare ändring av Terrariums text för val av skivavbildning noterades samtidigt.
 
 Nio inställningsposter har därefter korrigerats och verifierats i Babblebird. De omfattar musstyrning med tangentbord, skärmens DDC/CI, Bluetooth och genomskinliga fönster. Källkoden användes för att kontrollera sammanhanget. Se qa/babblebird/semantic-corrections.tsv.
+
+Ytterligare 29 texter för Easel, ljud och tilläggsbehörigheter har sparats och verifierats. Babblebird har nu 4 212 översatta poster och 6 171 saknade.
