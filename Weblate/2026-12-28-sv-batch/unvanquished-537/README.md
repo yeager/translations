@@ -1,0 +1,5 @@
+# Unvanquished – svensk granskning
+
+71 gränssnittssträngar för menyer, grafik, ljud och anslutning översattes. Weblates svenska fil lästes tillbaka efter uppladdning. Alla 71 överensstämde. Övriga strängar är ännu inte färdiga.
+
+Formatkontroll, l10n-lint, svlang, hunspell-sv, svensk översättningsminnesjämförelse och terminologijämförelse kördes. Stavningsresultatet innehåller bland annat kodnamn och HTML. Automatiska träffar har bedömts i sitt gränssnittssammanhang.
