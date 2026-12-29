@@ -43650,3 +43650,326 @@ msgstr ""
 "infrastruktur som de själva kan driva, kan du titta närmare på UnifiedPush "
 "och gärna [prata med oss](https://matrix.to/#/#unifiedpush:matrix.org) om du"
 " har frågor!"
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2022-12-22-third-audit-results.md
+#, no-wrap
+msgid "Third Audit Results"
+msgstr "Resultat från den tredje granskningen"
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"We received an audit on the new \"index-v2\" work in official Android client"
+" app + API (3 days) and the new front end webserver setup (1 day).  There "
+"were no findings for the webserver setup, so the analysis in this post deals"
+" with the F-Droid client app.  The audit was conducted by [Radically Open "
+"Security](https://www.radicallyopensecurity.com), which is a natural partner"
+" for F-Droid since they share a focus on free software and open processes.  "
+"Thanks to [NLnet](https://nlnet.nl) for finding the auditor and covering the"
+" costs of hiring them.  We are making the original report available for "
+"[download]({% asset posts/2022-12-22-third-audit-results/report_nlnet-ngip-"
+"trackingthetrackers.pdf %})."
+msgstr ""
+"Vi har fått en säkerhetsgranskning av det nya arbetet med ”index-v2” i den "
+"officiella Android-klienten och dess API (3 dagar) samt av den nya "
+"webbserverkonfigurationen för gränssnittet (1 dag). Inga brister hittades i "
+"webbserverkonfigurationen, så analysen i det här inlägget gäller F-Droid-"
+"klienten. Granskningen utfördes av [Radically Open "
+"Security](https://www.radicallyopensecurity.com), en naturlig partner till "
+"F-Droid eftersom de också fokuserar på fri programvara och öppna processer. "
+"Tack till [NLnet](https://nlnet.nl) för att ha hittat granskaren och "
+"bekostat uppdraget. Vi gör originalrapporten tillgänglig för "
+"[nedladdning]({% asset posts/2022-12-22-third-audit-results/report_nlnet-"
+"ngip-trackingthetrackers.pdf %})."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"This post was written in the spirit of transparency with technical detail "
+"about the risks of each vulnerability.  We welcome further scrutiny.  For "
+"more information about F-Droid's security practices, see the documentation "
+"about the [Security Model]({{ site.baseurl }}/docs/Security_Model/)."
+msgstr ""
+"Det här inlägget skrevs i öppenhetens anda med tekniska detaljer om riskerna"
+" med varje sårbarhet. Vi välkomnar ytterligare granskning. Mer information "
+"om F-Droids säkerhetspraxis finns i dokumentationen om "
+"[säkerhetsmodellen]({{ site.baseurl }}/docs/Security_Model/)."
+
+#. type: Title ##
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text, no-wrap
+msgid "CLN-002 -- XML parsers might be vulnerable to XXE attacks"
+msgstr "CLN-002 – XML-tolkar kan vara sårbara för XXE-angrepp"
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid "Vulnerability type: Input validation"
+msgstr "Sårbarhetstyp: indatavalidering"
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid "Threat level: Elevated"
+msgstr "Hotnivå: förhöjd"
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"The application's XML parser implementation might be vulnerable to XML "
+"External Entity (XXE) attacks."
+msgstr ""
+"Appens implementation av XML-tolken kan vara sårbar för angrepp med externa "
+"XML-entiteter (XXE)."
+
+#. type: Title ####
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text, no-wrap
+msgid "Impact"
+msgstr "Påverkan"
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"If the XML parser has no restrictions for external and internal entities, "
+"then this might lead to arbitrary file disclosures or server-side request "
+"forgery (SSRF) vulnerabilities when XML input is parsed."
+msgstr ""
+"Om XML-tolken saknar begränsningar för externa och interna entiteter kan "
+"tolkning av XML-indata leda till att godtyckliga filer röjs eller till "
+"sårbarheter för förfalskade serverbegäranden (SSRF)."
+
+#. type: Title ###
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text, no-wrap
+msgid "Our Response"
+msgstr "Vårt svar"
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"The original index file, the version 0 format, is an XML file generated as "
+"part of any repo.  It is available at either _index.xml_ or the more recent "
+"signed version at _index.jar_.  Recent versions of the client will always "
+"try _index-v1.jar_ first, which is a signed JSON format.  If that is not "
+"available, the client will fallback to _index.jar_.  _index.jar_ is also "
+"used for the \"nearby\" app swapping functionality.  All of these "
+"_index.jar_ files must pass the signature verification before the XML is "
+"parsed."
+msgstr ""
+"Den ursprungliga indexfilen, i version 0-formatet, är en XML-fil som skapas "
+"som en del av varje förråd. Den finns som _index.xml_ eller i den nyare "
+"signerade versionen _index.jar_. Nyare klientversioner försöker alltid först"
+" med _index-v1.jar_, som har ett signerat JSON-format. Om den saknas "
+"använder klienten _index.jar_ i stället. _index.jar_ används också för "
+"funktionen att utbyta appar i närheten. Alla dessa _index.jar_-filer måste "
+"klara signaturkontrollen innan XML-filen tolkas."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"Successful exploitation of this would require either a) the attacker was "
+"able to get the target to add a malicious repo, or b) the attacker was able "
+"to get the repo signing keys and then break into an existing repo's server "
+"and replace the index files.  For example, a malicious actor could try to "
+"exploit someone via Nearby app swapping, so only get apps from people you "
+"trust.  The way that the client is set up to parse the XML was vulnerable, "
+"and would allow a successful attacker to read files that the F-Droid app can"
+" read"
+msgstr ""
+"För att lyckas med detta skulle angriparen antingen behöva få användaren att"
+" lägga till ett skadligt förråd eller få tag på förrådets signeringsnycklar "
+"och sedan ta sig in på en befintlig förrådsserver och ersätta indexfilerna. "
+"En angripare skulle till exempel kunna försöka utnyttja någon via apputbyte "
+"i närheten, så hämta bara appar från människor du litar på. Klientens sätt "
+"att tolka XML var sårbart och skulle låta en framgångsrik angripare läsa "
+"filer som F-Droid-appen har läsrättigheter till."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"For f-droid.org and the Guardian Project repo, the index files are "
+"monitored, and changes to them are logged. So we can say with high "
+"confidence that _index-v1.jar_ was never removed, which is a prerequisite "
+"for exploiting this vulnerability."
+msgstr ""
+"För f-droid.org och Guardian Projects förråd övervakas indexfilerna och "
+"ändringar loggas. Vi kan därför med stor säkerhet säga att _index-v1.jar_ "
+"aldrig togs bort, vilket är en förutsättning för att utnyttja sårbarheten."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"F-Droid client v1.15.4 disables all support for XML External Entities. The "
+"v1.16-alpha0 no longer supports XML indexes at all, and all code related to "
+"the XML index parsing and generation was removed.  We will also be working "
+"on improving the security of adding repos as part of the [FFDW-DVD]({% "
+"post_url 2022-02-05-decentralizing-distribution %}) funding."
+msgstr ""
+"F-Droid-klientens version 1.15.4 stänger av allt stöd för externa XML-"
+"entiteter. Version 1.16-alpha0 stöder inte längre XML-index över huvud "
+"taget, och all kod för att tolka och skapa XML-index har tagits bort. Vi "
+"kommer också att förbättra säkerheten när förråd läggs till som en del av "
+"[FFDW-DVD-finansieringen]({% post_url 2022-02-05-decentralizing-distribution"
+" %})."
+
+#. type: Title ##
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text, no-wrap
+msgid "CLN-005 -- Vulnerable TLS versions accepted"
+msgstr "CLN-005 – Sårbara TLS-versioner accepteras"
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid "Vulnerability type: Insecure configuration"
+msgstr "Sårbarhetstyp: osäker konfiguration"
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"The backend domains used by the application accept obsolete TLS 1.0 and TLS "
+"1.1 protocols."
+msgstr ""
+"De bakändesdomäner som appen använder accepterar de föråldrade protokollen "
+"TLS 1.0 och TLS 1.1."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"Use of TLS 1.0 and 1.1 make the communication susceptible to downgrade "
+"attacks, as they work on SHA-1 hash for the integrity of exchanged messages."
+" The handshake authentication is also done on SHA-1, which makes it easier "
+"for an attacker to impersonate a server for MITM attacks. The PCI DSS "
+"(Payment Card Industry Data Security Standard) specifies that TLS 1.0 may no"
+" longer be used as of June 30, 2018, and also strongly recommends disabling "
+"1.1, so this may impact compliance with regulations."
+msgstr ""
+"Användning av TLS 1.0 och 1.1 gör kommunikationen känslig för "
+"nedgraderingsangrepp eftersom protokollen använder SHA-1 för att kontrollera"
+" integriteten hos utbytta meddelanden. Även autentiseringen vid "
+"handskakningen använder SHA-1, vilket gör det lättare för en angripare att "
+"utge sig för att vara servern vid en mellanpersonsattack. PCI DSS (Payment "
+"Card Industry Data Security Standard) anger att TLS 1.0 inte längre får "
+"användas efter den 30 juni 2018 och rekommenderar starkt att 1.1 stängs av. "
+"Detta kan därför påverka efterlevnaden av regelverk."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"F-Droid places a high importance on maintaining compatibility as long as "
+"possible.  This is why we leave TLS 1.0 and TLS 1.1 enabled on our websites."
+"  We believe there is no added risk for people who keep their software "
+"updated.  The F-Droid Client app does not allow TLS 1.1 or 1.0 connections."
+"  TLS 1.3 provides good downgrade protection, TLS 1.2 less. Any reputable "
+"TLS implementation from the past years make it quite difficult to force a "
+"connection to use TLS 1.0 or 1.1.  [Recent browser "
+"releases](https://knowledge.broadcom.com/external/article/195935/major-web-"
+"browsers-removing-support-for.html) are entirely removing support for TLS "
+"1.0 and 1.1 anyway.  That means that any browser or client version that "
+"connects over TLS 1.0 or 1.1 actually needs that to function.  A device "
+"running Android 1.6 should be able to install an old version of F-Droid, and"
+" have a working app store."
+msgstr ""
+"F-Droid prioriterar att behålla kompatibiliteten så länge som möjligt. "
+"Därför låter vi TLS 1.0 och TLS 1.1 vara aktiverade på våra webbplatser. Vi "
+"anser att detta inte medför någon ytterligare risk för dem som håller sin "
+"programvara uppdaterad. F-Droid-klienten tillåter inte anslutningar med TLS "
+"1.1 eller 1.0. TLS 1.3 ger ett bra skydd mot nedgradering, medan TLS 1.2 ger"
+" ett svagare skydd. Alla tillförlitliga TLS-implementationer från de senaste"
+" åren gör det ganska svårt att tvinga en anslutning att använda TLS 1.0 "
+"eller 1.1. [Nyare "
+"webbläsarversioner](https://knowledge.broadcom.com/external/article/195935/major-"
+"web-browsers-removing-support-for.html) tar ändå bort stödet för TLS 1.0 och"
+" 1.1 helt. Det innebär att en webbläsar- eller klientversion som ansluter "
+"med TLS 1.0 eller 1.1 faktiskt behöver det för att fungera. En enhet med "
+"Android 1.6 bör kunna installera en äldre version av F-Droid och ha en "
+"fungerande appbutik."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"If you are on a device that still needs to use TLS 1.0 or 1.1, then there "
+"are already so many well known security vulnerabilities that this one is not"
+" particularly interesting.  If you would like to test whether your browser "
+"still supports TLS 1.0 or 1.1, click on the links below and see if they give"
+" you an error message."
+msgstr ""
+"Om du har en enhet som fortfarande behöver TLS 1.0 eller 1.1 finns det redan"
+" så många välkända säkerhetsbrister att just den här inte är särskilt "
+"intressant. Om du vill testa om din webbläsare fortfarande stöder TLS 1.0 "
+"eller 1.1 kan du klicka på länkarna nedan och se om de ger ett "
+"felmeddelande."
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"<a href=\"https://tls-v1-0.badssl.com:1010/\" "
+"target=\"_blank\">https://tls-v1-0.badssl.com:1010/</a>"
+msgstr ""
+"<a href=\"https://tls-v1-0.badssl.com:1010/\" "
+"target=\"_blank\">https://tls-v1-0.badssl.com:1010/</a>"
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"<a href=\"https://tls-v1-1.badssl.com:1011/\" "
+"target=\"_blank\">https://tls-v1-1.badssl.com:1011/</a>"
+msgstr ""
+"<a href=\"https://tls-v1-1.badssl.com:1011/\" "
+"target=\"_blank\">https://tls-v1-1.badssl.com:1011/</a>"
+
+#. type: Title ##
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text, no-wrap
+msgid ""
+"CLN-001 -- Encryption algorithms using insecure mode and padding scheme"
+msgstr ""
+"CLN-001 – Krypteringsalgoritmer använder osäkert läge och utfyllnadsschema"
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid "Vulnerability type: Weak Cryptography"
+msgstr "Sårbarhetstyp: svag kryptografi"
+
+#. type: Bullet: '* '
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid "Threat level: Low"
+msgstr "Hotnivå: låg"
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"The encryption algorithms used in the app use an insecure mode and padding "
+"scheme."
+msgstr ""
+"Krypteringsalgoritmerna som används i appen använder ett osäkert läge och "
+"utfyllnadsschema."
+
+#. type: Plain text
+#: _posts/2022-12-22-third-audit-results.md
+#, markdown-text
+msgid ""
+"If sensitive data is being encrypted using an insecure mode and padding, it "
+"might lead to data being stolen or recovered from the encrypted data."
+msgstr ""
+"Om känsliga data krypteras med ett osäkert läge och utfyllnadsschema kan det"
+" leda till att data stjäls eller återvinns ur de krypterade uppgifterna."
