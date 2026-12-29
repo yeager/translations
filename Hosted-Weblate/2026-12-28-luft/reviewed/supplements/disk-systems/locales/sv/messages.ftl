@@ -137,7 +137,7 @@ disks-move-failed = Luft stannade kvar där det var och tog tillbaka det som had
 ## Finishing an interrupted move
 
 disks-finish-move-title = Slutföra flytten av ”{ $name }”?
-disks-finish-move-description = Flytten på { $drive } avbröts. Ingenting har gått förlorat, men det går inte att öppna det eller ändra disken förrän flytten är klar.
-disks-finish-move-description-unnamed = Flytten på disken avbröts. Ingenting har gått förlorat, men det går inte att öppna det eller ändra disken förrän flytten är klar.
+disks-finish-move-description = Flytten på { $drive } avbröts. Ingenting har gått förlorat, men det går inte att öppna det som flyttas eller ändra disken förrän flytten är klar.
+disks-finish-move-description-unnamed = Flytten på disken avbröts. Ingenting har gått förlorat, men det går inte att öppna det som flyttas eller ändra disken förrän flytten är klar.
 disks-finish-move-moving = Flyttar
 disks-finish-move-action = Slutför flytten

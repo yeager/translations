@@ -378,3 +378,6 @@ Rovers 699 saknade poster har jämförts med källtexten och den lokala svenskan
 
 ### Schelf
 Local source comparison and targeted Swedish wording corrections are recorded in `qa/schelf-local-language-review.tsv`. Live editor submission remains unverified.
+
+### Diskar
+464 källsträngar jämförda med lokalt original. Riktade språkändringar finns i `qa/disks-local-language-review.tsv`.
