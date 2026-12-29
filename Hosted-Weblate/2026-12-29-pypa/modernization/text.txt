@@ -1,0 +1,42 @@
+Om din README är skriven i reStructuredText hindrar ogiltig markup den från att återges, vilket gör att PyPI i stället bara visar README-filens råa källtext.
+Observera att Sphinx-tillägg som används i dokumentationssträngar, exempelvis :doc:`direktiv <sphinx:usage/restructuredtext/directives>` och :doc:`roller <sphinx:usage/restructuredtext/roles>` (till exempel "``:py:func:`getattr```" eller "``:ref:`my-reference-label```"), inte är tillåtna här och leder till felmeddelanden som "``Error: Unknown interpreted text role "py:func".``".
+Du kan kontrollera din README efter fel i markupen före uppladdningen så här:
+Installera den senaste versionen av `twine <https://github.com/pypa/twine>`_. Version 1.12.0 eller senare krävs:
+Bygg projektets källdistribution och wheel-paket enligt :ref:`Packaging Your Project`.
+Kör ``twine check`` på källdistributionen och wheel-paketet:
+Kommandot rapporterar eventuella problem med att återge din README. Om markupen kan återges korrekt visar kommandot ``Checking distribution FILENAME: Passed``.
+Använda TestPyPI
+Hur moderniserar man ett projekt som bygger på ``setup.py``?
+Bör ``pyproject.toml`` läggas till?
+En :term:`pyproject.toml`-fil rekommenderas starkt. Att en :file:`pyproject.toml`-fil finns gör i sig inte så stor skillnad. [#]_ Det som faktiskt rekommenderas starkt är tabellen ``[build-system]`` i :file:`pyproject.toml`.
+Observera att den påverkar pips funktion för byggisolering, se nedan.
+Nej, :file:`setup.py` kan finnas i ett modernt projekt baserat på :ref:`setuptools`. Filen :term:`setup.py` är en giltig konfigurationsfil för setuptools som råkar vara skriven i Python. Följande kommandon har dock utfasats och **FÅR INTE** köras längre. Använd de rekommenderade ersättningskommandona i stället:
+``python -m build``
+Mer information:
+:ref:`setup-py-deprecated`
+Var börjar man?
+:term:`projektet <project>` måste innehålla en :file:`pyproject.toml` i källkodsträdets rot med en tabell ``[build-system]`` som ser ut så här:
+Det här är det standardiserade sättet att tala om för :term:`bygggränssnitt <Build Frontend>` att :ref:`setuptools` är projektets :term:`byggmotor <Build Backend>`.
+Observera att förekomsten av en :file:`pyproject.toml` (även en tom fil) får :ref:`pip` att som standard använda *byggisolering*.
+:ref:`distributing-packages`
+:ref:`pyproject-build-system-table`
+:doc:`pip:reference/build-system`
+Hur hanterar man ytterligare byggberoenden?
+Om :file:`setup.py` utöver setuptools självt är beroende av andra tredjepartsbibliotek (utanför Pythons standardbibliotek) måste de anges i listan ``requires`` i tabellen ``[build-system]``, så att bygggränssnittet vet att de ska installeras när :term:`distributionspaketen <Distribution Package>` byggs.
+Till exempel kräver en :file:`setup.py` som denna:
+en :file:`pyproject.toml` som denna (filen :file:`setup.py` förblir oförändrad):
+Vad är byggisolering?
+Bygggränssnitt skapar vanligtvis en tillfällig virtuell miljö där de bara installerar byggberoendena (och deras beroenden) som anges under ``build-system.requires`` och startar bygget i den miljön.
+För vissa projekt är isoleringen oönskad och kan då avaktiveras så här:
+``python -m build --no-isolation``
+``python -m pip install --no-build-isolation``
+Hur hanterar man paketeringsmetadata?
+Alla statiska metadata kan vid behov flyttas till en tabell ``[project]`` i :file:`pyproject.toml`.
+kan helt ersättas av en :file:`pyproject.toml`-fil som denna:
+Läs :ref:`pyproject-project-table` för den fullständiga specifikationen av vad som får ingå i tabellen ``[project]``.
+Hur hanterar man dynamiska metadata?
+Om vissa fält i paketeringsmetadatan inte är statiska måste de listas som ``dynamic`` i den här tabellen ``[project]``.
+kan moderniseras så här:
+:ref:`declaring-project-metadata-dynamic`
+Vad händer om något som inte kan ändras förväntar sig en ``setup.py``-fil?
+Det kan till exempel finnas en process som inte enkelt kan ändras och som behöver köra ett kommando som ``python setup.py --name``.
