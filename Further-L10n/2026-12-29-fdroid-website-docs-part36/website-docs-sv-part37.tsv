@@ -1,0 +1,42 @@
+1560|11 från Debian Bullseye
+1561|8 från Debian Sid
+1562|Observera att versioner som inte finns i den aktuella stabila Debian-utgåvan (Trixie) kan bli otillgängliga med tiden. Vi rekommenderar därför att du uppdaterar så långt det går.
+1563|Stöd för sidstorlekar på 16 KB
+1564|Från och med Android 15 stöder Android enheter som är konfigurerade med en sidstorlek på 16 KB. Om appen använder NDK-bibliotek, direkt eller indirekt via ett SDK, behöver du bygga om den för att den ska fungera på dessa enheter. Mer information finns [här](https://developer.android.com/guide/practices/page-sizes).
+1565|Språkspecifika anvisningar
+1566|Bibliotek med maskinkod kan byggas med olika verktyg och språk. De kan ha liknande problem med reproducerbara byggen, men metoderna för att rätta dem skiljer sig åt. Nedan finns några kända lösningar.
+1567|ndk-build
+1568|Du kan lägga till `LOCAL_CFLAGS += <compiler args>` och `LOCAL_LDFLAGS += -Wl,<linker args>` i `Android.mk`-filer eller i `build.gradle`/`build.gradle.kts`:\n
+1570|CMake
+1571|För CMake 3.13 och senare kan du lägga till `add_compile_options("<compiler args>")` och `add_link_options(LINKER:<linker args>)` globalt i `CMakeLists.txt`, exempelvis för att ta bort `build-id`:\n
+1573|Kommandot fungerar bara för bibliotek som läggs till efter att det har anropats, så det bör anropas i början av CMake-filen. För CMake-versioner före 3.13 kan du i stället använda `target_compile_options(<target> PRIVATE <compiler args>)` och `target_link_libraries(<target> LINKER:<linker args>)` för varje mål. Det kan också anges i Gradle-filer:\n
+1575|Det här kan också användas för att ändra beteendet hos bibliotek från pub för Flutter-appar, exempelvis för `jni`-paketet från pub:
+1577|Flaggan `-ffile-prefix-map` kan användas för att ta bort inbäddade byggsökvägar. Den kan läggas till direkt i `CMakeLists.txt`:
+1579|eller i `build.gradle`:
+1581|Go
+1582|Länkarargument kan läggas till i `CGO_LDFLAGS`. Några andra användbara argument för `go build` är `-ldflags="-buildid="`, `-trimpath` för att undvika inbäddade byggsökvägar och `-buildvcs=false`.
+1583|Rust
+1584|Kompilator- och länkarargument kan läggas till i [Cargo `build.rustflags`](https://doc.rust-lang.org/cargo/reference/config.html#buildrustflags) och [rustc Codegen Options](https://doc.rust-lang.org/rustc/codegen-options/index.html). Länkarargument kan läggas till med `-C link-args=-Wl,<linker args>` och `--remap-path-prefix=<old>=<new>` kan läggas till för att ta bort byggsökvägar.\n
+1585|En instabil funktion, [trim-paths](https://doc.rust-lang.org/cargo/reference/unstable.html#profile-trim-paths-option), har lagts till i Cargo för att ta bort alla absoluta sökvägar i Rust.
+1586|Rusts verktygskedja bör låsas till samma version som originalutvecklarens. Det kan du göra när du installerar rustup med `rustup-init.sh -y --default-toolchain <version>`.\n
+1587|När paketet `openssl` använder en medföljande OpenSSL-källkod behöver OpenSSL-biblioteket konfigureras särskilt för att bli reproducerbart. Du kan ange `SOURCE_DATE_EPOCH` för att ta bort inbäddade tidsstämplar och sätta `CARGO_TARGET_DIR` till en absolut sökväg, exempelvis `/tmp/build`, så att den inbäddade sökvägen blir densamma på olika datorer. NDK måste också finnas på samma sökväg, vilket kan lösas genom att länka till samma sökväg.
+1588|Sökvägen till `CARGO_HOME` spelar också en viktig roll och hamnar i de byggda biblioteken. Vi rekommenderar att du använder samma sökväg i alla byggen, exempelvis genom att exportera variabeln innan du kör `rustup` eller andra byggkommandon. Glöm inte heller att läsa in `env` därifrån.
+1589|Biblioteksspecifika anvisningar
+1590|Vissa bibliotek genererar icke-deterministisk kod på grund av tidsstämplar, osorterade iterationer med mera. Nedan dokumenteras några kända lösningar
+1591|AboutLibraries-insticksmodulen för Gradle
+1592|Du kan hindra den här insticksmodulen (`com.mikepenz.aboutlibraries.plugin`) från att lägga till en tidsstämpel i JSON-filen den genererar genom att lägga till följande i `build.gradle`:
+1594|För `build.gradle.kts` lägger du till detta i stället:
+1596|EventBus
+1597|Det genererar [icke-deterministisk kod](https://github.com/greenrobot/EventBus/issues/715) som kan sorteras efter att klasserna har skapats. Detaljerade anvisningar finns i [Eternitys källkod](https://codeberg.org/Bazsalanszky/Eternity/commit/05123c70682e5988ad5f0ff111f97b66a87d8806).
+1598|Migrering till reproducerbara byggen
+1599|Att göra
+1521|android {\n    defaultConfig {\n        vectorDrawables.generatedDensities = []\n    }\n}\n
+1525|-keep class kotlinx.coroutines.CoroutineExceptionHandler\n-keep class kotlinx.coroutines.internal.MainDispatcherFactory\n
+1569|android {\n    defaultConfig {\n        externalNativeBuild {\n            ndkBuild {\n                arguments "LOCAL_CFLAGS+=<compiler args> LOCAL_LDFLAGS+=-Wl,<linker args>"\n            }\n        }\n    }\n}\n
+1572|add_link_options("LINKER:--build-id=none")\n
+1574|android {\n    defaultConfig {\n        externalNativeBuild.cmake {\n          cFlags "<compiler args> -Wl,<linker args>" // or\n          arguments "-DCMAKE_C_FLAGS=<compiler args> -DCMAKE_SHARED_LINKER_FLAGS=-Wl,<linker args>"\n        }\n    }\n}\n
+1576|import com.android.build.gradle.LibraryExtension\nsubprojects {\n    plugins.withId("com.android.library") {\n        if (name == "jni") {\n            extensions.configure<LibraryExtension>("android") {\n                defaultConfig {\n                    externalNativeBuild {\n                        cmake {\n                            arguments += "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--build-id=none"\n                        }\n                    }\n                }\n            }\n        }\n    }\n}\n
+1578|add_compile_options("-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=.")\n
+1580|externalNativeBuild {\n    cmake {\n        cFlags "-ffile-prefix-map=${rootDir}=."\n        cppFlags "-ffile-prefix-map=${rootDir}=."\n    }\n}\n
+1593|aboutLibraries {\n    // Remove the "generated" timestamp to allow for reproducible builds\n    excludeFields = ["generated"]\n}\n
+1595|aboutLibraries {\n    // Remove the "generated" timestamp to allow for reproducible builds\n    excludeFields = arrayOf("generated")\n}\n
