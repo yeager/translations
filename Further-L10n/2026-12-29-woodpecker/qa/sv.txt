@@ -101,7 +101,7 @@ Containrar i pipelinen får utökade säkerhetsbehörigheter.
 Timeout
 minuter
 Avbryt tidigare pipelines
-För valda händelser avbryts väntande och pågående pipelines för samma händelse innan nästa startas.
+När en vald händelse inträffar avbryts väntande och pågående pipelines för samma händelse innan nästa pipeline startas.
 Cronjobb
 Cron-jobb kan användas för att utlösa pipelines på en regelbunden basis.
 Visa cronjobb
@@ -233,7 +233,7 @@ Fel vid nedladdning av metadata
 Metadata har laddats ned
 Du får inte komma åt felsökningsinformationen
 Kör pipelinen på nytt lokalt
-Ladda ned metadata för pipelinen för att köra den lokalt. Då kan du åtgärda problem och testa ändringar innan du checkar in dem. Woodpeckers CLI måste vara installerat lokalt i samma version som servern.
+Ladda ned metadata för pipelinen och kör sedan pipelinen lokalt. Då kan du åtgärda problem och testa ändringar innan du checkar in dem. Woodpeckers CLI måste vara installerat lokalt i samma version som servern.
 Visa pipeline
 Du får inte komma åt inställningarna för den här organisationen
 Organisationens hemligheter kan användas i pipelines för alla kodförråd som organisationen äger.
@@ -318,7 +318,7 @@ Användare skapad
 Användaren har sparats
 Administratör
 Användaren är administratör
-Den här användaren anges i miljövariabeln WOODPECKER_ADMIN. Om administratörsbehörigheten återkallas här gäller det bara till nästa serveromstart. Ta även bort användaren från miljökonfigurationen för att återkalla behörigheten permanent.
+Den här användaren anges i miljövariabeln WOODPECKER_ADMIN. Om administratörsbehörigheten återkallas här gäller det bara till nästa serveromstart. Ta även bort användaren ur miljövariabeln för att återkalla behörigheten permanent.
 Administratör (miljö)
 Användaren är administratör eftersom den anges i WOODPECKER_ADMIN.
 Administratörsbehörigheten är tillfälligt återkallad
@@ -332,7 +332,7 @@ Det finns inga organisationer än.
 Organisationsinställningar
 Ta bort organisation
 Organisation raderad
-Vill du verkligen ta bort den här organisationen? Detta kommer också att radera alla kodförråd som ägs av denna organisation.
+Vill du verkligen ta bort den här organisationen? Då tas också alla kodförråd som organisationen äger bort.
 Visa organisation
 Kodförråd
 Kodförråd som är eller har varit aktiverade på den här servern.
@@ -482,13 +482,13 @@ Organisationens namn
 Hoppa över SSL-verifiering
 Hoppa över SSL-verifiering för API-anslutningen. Detta rekommenderas inte för produktionsanvändning.
 URL
-Den primära kodvärden hanteras av miljövariabler. Ändringar av denna kodvärd återställs vid omstart.
+Den primära kodvärden styrs av miljövariabler. Vid omstart återgår kodvärden till inställningarna i miljövariablerna.
 OAuth-omdirigeringsadress
 Kodvärden har skapats
 Avancerade alternativ
 Lämna tomt för att behålla aktuellt värde
 Kodvärden har tagits bort
-Vill du verkligen ta bort den här kodvärden? Detta kommer också att radera alla kodförråd, användare och pipelines relaterade till denna kodvärd.
+Vill du verkligen ta bort den här kodvärden? Då tas även dess kodförråd, användare och pipelines bort.
 Redigera kodvärd
 Ta bort kodvärd
 Det finns inga kodvärdar ännu.

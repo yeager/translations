@@ -31,3 +31,10 @@ The PO file is a validation representation only, not the upstream format.
 
 Use the JSON file for eventual Weblate import once the locale is available.
 Check the current English catalog again before importing.
+
+## Third context pass
+
+Six strings were revised for clearer wording of pipeline execution, deletion
+and environment-managed settings. See context-pass-3.tsv for the source and
+before/after text. The English snapshot still matched upstream on 29 December.
+Swedish activation remains a maintainer-contact requirement in Weblate.
