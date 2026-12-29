@@ -492,3 +492,5 @@ Alla 195 webbplatssträngar i Babblebirds läsvy matchar den engelska källan oc
 Mailman har efter ytterligare inskickning 192 av 410 värden som matchar lokala förslag. 218 saknas. Läsningen visar inga avvikande sparade värden. Totalt återstår 2 631 strängar i Luft.
 
 Mailmans enkla textfält har skickats in. Läsvyn bekräftar 348 av 410 värden mot det lokala utkastet utan avvikelser. 62 strängar återstår, huvudsakligen med variabler eller pluralformer. Totalt återstår 2 475 i Luft. Se qa/mailman-live-verified.tsv.
+
+Mailman är nu komplett i Babblebirds läsvy. Alla 410 värden matchar lokala förslag efter att nio likvärdiga extra one-grenar från redigeraren räknats som samma värde som den exakta 1-grenen. Se verify-live-area.py och qa/mailman-live-verified.tsv. Totalt återstår 2 413 strängar i Luft.

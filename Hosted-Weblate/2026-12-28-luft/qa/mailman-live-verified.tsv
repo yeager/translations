@@ -1,6 +1,13 @@
 file	key	english	swedish	state
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-dialog-attach	= Attach Files	= Bifoga filer	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-dialog-save-attachment	= Save Attachment	= Spara bilaga	translated
+apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-notify-new	"= { $count ->
+    [one] { $count } new message
+   *[other] { $count } new messages
+}"	"= { $count ->
+    [one] { $count } nytt meddelande
+   *[other] { $count } nya meddelanden
+}"	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-notify-open	= Open	= Öppna	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-notify-no-reply	= No reply yet	= Inget svar ännu	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-signed-in-page	= You're signed in. You can close this tab and go back to Mailman.	= Du är inloggad. Du kan stänga fliken och gå tillbaka till Mailman.	translated
@@ -34,6 +41,23 @@ apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-draft-gone	=
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-draft-not-arrived	= This draft hasn't arrived yet	= Utkastet har inte kommit fram ännu	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-draft-unreadable	= That draft can't be read	= Utkastet går inte att läsa	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-unknown-view	= Unknown view	= Okänd vy	translated
+apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-no-folder	"= { $role ->
+    [inbox] This account has no inbox folder
+    [sent] This account has no sent folder
+    [drafts] This account has no drafts folder
+    [archive] This account has no archive folder
+    [all] This account has no all folder
+    [trash] This account has no trash folder
+   *[junk] This account has no junk folder
+}"	"= { $role ->
+    [inbox] Kontot saknar inkorg
+    [sent] Kontot saknar mappen Skickat
+    [drafts] Kontot saknar mappen Utkast
+    [archive] Kontot saknar en arkivmapp
+    [all] Kontot saknar mappen Alla meddelanden
+    [trash] Kontot saknar en papperskorg
+   *[junk] Kontot saknar en skräppostmapp
+}"	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-no-recipients	= Add someone to send this to	= Lägg till en mottagare	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-no-address	= This account has no address to send from	= Kontot saknar en avsändaradress	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-pick-address	= Pick the address to send from	= Välj adressen att skicka från	translated
@@ -60,6 +84,22 @@ apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-push-refused
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-push-scheme	= Push over { $scheme } isn't supported	= Push över { $scheme } stöds inte	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-draft-not-uploaded	= Your draft is only on this computer: { $error }	= Utkastet finns bara på den här datorn: { $error }	translated
 apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-copy-not-saved	= Sent, but couldn't save a copy to Sent: { $error }	= Skickat, men en kopia kunde inte sparas i Skickat: { $error }	translated
+apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-move-failed	"= { $count ->
+    [1] Couldn't move a message: { $error }
+   *[other] Couldn't move { $count } messages: { $error }
+}"	"= { $count ->
+    [1] Det gick inte att flytta ett meddelande: { $error }
+    [one] Det gick inte att flytta ett meddelande: { $error }
+   *[other] Det gick inte att flytta { $count } meddelanden: { $error }
+}"	translated
+apps/store/mailman/desktop/locales/{lang}/desktop.ftl	mailman-error-delete-failed	"= { $count ->
+    [1] Couldn't delete a message: { $error }
+   *[other] Couldn't delete { $count } messages: { $error }
+}"	"= { $count ->
+    [1] Det gick inte att ta bort ett meddelande: { $error }
+    [one] Det gick inte att ta bort ett meddelande: { $error }
+   *[other] Det gick inte att ta bort { $count } meddelanden: { $error }
+}"	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-new	= New message	= Nytt meddelande	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-reply	= Reply	= Svara	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-enlarge	= Enlarge	= Förstora	translated
@@ -78,9 +118,12 @@ apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-placeholder	= Writ
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-show-quoted	= Show quoted text	= Visa citerad text	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-hide-quoted	= Hide quoted text	= Dölj citerad text	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-quoted-frame	= Quoted text	= Citerad text	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-remove	= Remove { $name }	= Ta bort { $name }	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-suggestions	= Suggestions	= Förslag	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-send-from	= Send from	= Skicka från	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-address-placeholder	= Address to send from	= Adress att skicka från	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-wildcard-placeholder	= name{ $domain }	= namn{ $domain }	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-any-address	= Any address at { $domain }	= Valfri adress på { $domain }	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-another-address	= Another address…	= Annan adress…	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-may-be-refused	= Your mail server may not let you send as this address	= Din e-postserver kanske inte låter dig skicka från den här adressen	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-link-placeholder	= Paste or type a link, then press Enter	= Klistra in eller skriv en länk och tryck sedan på Retur	translated
@@ -103,20 +146,61 @@ apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-templates	= Templa
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-templates-empty	= Save a message you write often and insert it here.	= Spara ett meddelande du ofta skriver och infoga det här.	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-save-template	= Save this as a template	= Spara detta som mall	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-write-first	= Write something first	= Skriv något först	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-template-saved	= Saved “{ $name }” as a template	= ”{ $name }” har sparats som mall	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-no-account	= Add an account to write mail	= Lägg till ett konto för att skriva e-post	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-scheduled	= Scheduled to send	= Schemalagt för sändning	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-undo	= Undo	= Ångra	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-sent	= Sent	= Skickat	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-sending	= Sending	= Skickar	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-sending-many	"= { $count ->
+    [one] Sending { $count } message
+   *[other] Sending { $count } messages
+}"	"= { $count ->
+    [one] Skickar { $count } meddelande
+   *[other] Skickar { $count } meddelanden
+}"	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-refused	= Not sent. Saved to Drafts.	= Inte skickat. Sparat i Utkast.	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-retrying	= Not sent yet. Trying again in a minute.	= Ännu inte skickat. Försöker igen om en minut.	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-offline	= Offline. Sending when you're back.	= Offline. Skickas när du är online igen.	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-open-draft	= Open draft	= Öppna utkast	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-why	= Why it wasn't sent	= Varför det inte skickades	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-saved	= Saved to Drafts	= Sparat i Utkast	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-quote-header	= On { $date }, { $name } wrote:	= Den { $date } skrev { $name }:	translated
 apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-forwarded	= ---------- Forwarded message ----------	= ---------- Vidarebefordrat meddelande ----------	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-forwarded-from	= From: { $sender }	= Från: { $sender }	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-forwarded-date	= Date: { $date }	= Datum: { $date }	translated
+apps/store/mailman/locales/{lang}/compose.ftl	mailman-compose-forwarded-subject	= Subject: { $subject }	= Ämne: { $subject }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-search	= Search	= Sök	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-mail	= Mail	= E-post	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-selected	"= { $count ->
+    [one] { $count } selected
+   *[other] { $count } selected
+}"	"= { $count ->
+    [one] { $count } vald
+   *[other] { $count } valda
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-results	"= { $count ->
+    [one] { $count } result
+   *[other] { $count } results
+}"	"= { $count ->
+    [one] { $count } träff
+   *[other] { $count } träffar
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-results-capped	= { $count }+ results	= { $count }+ träffar	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-unread	"= { $count ->
+    [one] { $count } unread
+   *[other] { $count } unread
+}"	"= { $count ->
+    [one] { $count } oläst
+   *[other] { $count } olästa
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-conversations	"= { $count ->
+    [one] { $count } conversation
+   *[other] { $count } conversations
+}"	"= { $count ->
+    [one] { $count } konversation
+   *[other] { $count } konversationer
+}"	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-message	= Message	= Meddelande	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-back-to-mail	= Back to mail	= Tillbaka till e-posten	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-header-back	= Back	= Tillbaka	translated
@@ -142,7 +226,13 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-sidebar-search	= Search ma
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-sidebar-bundles	= Bundles	= Grupper	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-sidebar-folders	= Folders	= Mappar	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-sidebar-count-capped	= 999+	= 999+	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-sidebar-folder-count	= { $folder }, { $count }	= { $folder }, { $count }	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-sidebar-folder-count-tooltip	= { $folder } · { $count }	= { $folder } · { $count }	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-cant-sync	= { $email } can't sync	= { $email } kan inte synkroniseras	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-cant-sync-account	= An account can't sync	= Ett konto kan inte synkroniseras	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-failure	= { $failure }: { $reason }	= { $failure }: { $reason }	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-sign-in-again	= { $failure }, sign in again	= { $failure }, logga in igen	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-try-again-label	= { $failure }, try again	= { $failure }, försök igen	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-signed-out	= Signed out	= Utloggad	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-failed	= Can't sync	= Kan inte synkronisera	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-status-sign-in	= Sign in	= Logga in	translated
@@ -160,6 +250,20 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-list-later-tooltip	= Later
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-list-delete	= Delete	= Radera	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-list-delete-tooltip	= Delete (#)	= Radera (#)	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-summary-new-senders	= New senders	= Nya avsändare	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-summary-waiting	"= { $count ->
+    [one] { $count } waiting
+   *[other] { $count } waiting
+}"	"= { $count ->
+    [one] { $count } väntar
+   *[other] { $count } väntar
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-summary-new	"= { $count ->
+    [one] { $count } new
+   *[other] { $count } new
+}"	"= { $count ->
+    [one] { $count } ny
+   *[other] { $count } nya
+}"	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-inbox-title	= Inbox zero	= Inkorgen är tom	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-inbox	= Everything is taken care of.	= Allt är omhändertaget.	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-screener-title	= Nobody new	= Inga nya avsändare	translated
@@ -179,6 +283,7 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-junk	= Messages mark
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-trash-title	= Trash is empty	= Papperskorgen är tom	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-trash	= Deleted messages stay here for a while.	= Raderade meddelanden stannar här ett tag.	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-search-title	= No matches	= Inga träffar	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-search	= Nothing found for “{ $query }”.	= Ingenting hittades för ”{ $query }”.	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-folder-title	= Nothing here	= Ingenting här	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-folder	= This folder is empty.	= Den här mappen är tom.	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-move-to-inbox	= Move to Inbox	= Flytta till inkorgen	translated
@@ -188,7 +293,9 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-mark-unread	= Mark as
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-remove-star	= Remove star	= Ta bort stjärnmarkering	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-star	= Star	= Stjärnmarkera	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-back-now	= Back to Inbox now	= Tillbaka till inkorgen nu	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-move-to	= Move to { $folder }	= Flytta till { $folder }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-junk	= Report junk	= Markera som skräppost	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-screen-out	= Screen out { $sender }	= Avvisa { $sender }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-delete	= Delete	= Radera	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-delete-forever	= Delete forever	= Radera permanent	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-menu-more	= More	= Mer	translated
@@ -209,11 +316,57 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reminder-chip-day	= Remind
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reminder-chip-three-days	= Reminder in 3 days	= Påminnelse om 3 dagar	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reminder-chip-week	= Reminder in a week	= Påminnelse om en vecka	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-undo	= Undo	= Ångra	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-archived	"= { $count ->
+    [1] Archived
+   *[other] Archived { $count } conversations
+}"	"= { $count ->
+    [1] Arkiverad
+    [one] Arkiverad
+   *[other] Arkiverade { $count } konversationer
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-trashed	"= { $count ->
+    [1] Moved to Trash
+   *[other] Moved { $count } conversations to Trash
+}"	"= { $count ->
+    [1] Flyttad till papperskorgen
+    [one] Flyttad till papperskorgen
+   *[other] Flyttade { $count } konversationer till papperskorgen
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-junk	"= { $count ->
+    [1] Marked as junk
+   *[other] Marked { $count } conversations as junk
+}"	"= { $count ->
+    [1] Markerad som skräppost
+    [one] Markerad som skräppost
+   *[other] Markerade { $count } konversationer som skräppost
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-inbox	"= { $count ->
+    [1] Moved to Inbox
+   *[other] Moved { $count } conversations to Inbox
+}"	"= { $count ->
+    [1] Flyttad till inkorgen
+    [one] Flyttad till inkorgen
+   *[other] Flyttade { $count } konversationer till inkorgen
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-deleted	"= { $count ->
+    [1] Deleted forever
+   *[other] Deleted { $count } conversations forever
+}"	"= { $count ->
+    [1] Raderad permanent
+    [one] Raderad permanent
+   *[other] Raderade { $count } konversationer permanent
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-moved	= Moved to { $folder }	= Flyttad till { $folder }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-moved-folder	= Moved to folder	= Flyttad till mapp	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-snoozed	= Back { $when }	= Tillbaka { $when }	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-approved	= { $address } can reach your inbox	= { $address } kan nå din inkorg	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-done-screened-out	= { $address } is screened out	= { $address } avvisas	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-unsubscribe-in-browser	= Finish unsubscribing in your browser	= Slutför avregistreringen i webbläsaren	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-unsubscribed	= Unsubscribed from { $sender }	= Avregistrerad från e-post från { $sender }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-saved	= Saved	= Sparad	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-open	= Open	= Öppna	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-save	= Save…	= Spara…	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-to	= to { $recipients }	= till { $recipients }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-me	= me	= mig	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-undisclosed	= to undisclosed recipients	= till ej angivna mottagare	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-continue	= Continue writing	= Fortsätt skriva	translated
@@ -222,14 +375,62 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-reply-tooltip	= Rep
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-reply-all	= Reply all	= Svara alla	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-forward	= Forward	= Vidarebefordra	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-pictures-hidden	= Pictures are hidden	= Bilderna är dolda	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-pictures-hidden-trackers	"= { $count ->
+    [1] Pictures are hidden, a tracker blocked
+   *[other] Pictures are hidden, { $count } trackers blocked
+}"	"= { $count ->
+    [1] Bilderna är dolda, en spårare blockerad
+    [one] Bilderna är dolda, en spårare blockerad
+   *[other] Bilderna är dolda, { $count } spårare blockerade
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-trackers-blocked	"= { $count ->
+    [1] A tracker was blocked
+   *[other] { $count } trackers were blocked
+}"	"= { $count ->
+    [1] En spårare blockerades
+    [one] En spårare blockerades
+   *[other] { $count } spårare blockerades
+}"	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-show	= Show	= Visa	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-always	= Always from { $sender }	= Alltid från { $sender }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-show-pictures	= Show pictures	= Visa bilder	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-show-quoted	= Show quoted text	= Visa citerad text	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-hide-quoted	= Hide quoted text	= Dölj citerad text	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-body	= Message	= Meddelande	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-messages	"= { $count ->
+    [one] { $count } message
+   *[other] { $count } messages
+}"	"= { $count ->
+    [one] { $count } meddelande
+   *[other] { $count } meddelanden
+}"	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-messages-category	"= { $count ->
+    [one] { $count } message
+   *[other] { $count } messages
+} · { $category ->
+    [newsletter] Newsletter
+    [receipt] Receipt
+   *[notification] Update
+}"	"=
+    { $count ->
+        [one] { $count } meddelande
+       *[other] { $count } meddelanden
+    } · { $category ->
+        [newsletter] Nyhetsbrev
+        [receipt] Kvitto
+       *[notification] Uppdatering
+    }"	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-unsubscribe	= Unsubscribe	= Avsluta prenumeration	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-first-time	= <b>{ $sender }</b> is writing to you for the first time.	= <b>{ $sender }</b> skriver till dig för första gången.	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-screen-out	= Screen out	= Avvisa	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-let-in	= Let in	= Släpp in	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-earlier	"= { $count ->
+    [one] { $count } earlier message
+   *[other] { $count } earlier messages
+}"	"= { $count ->
+    [one] { $count } tidigare meddelande
+   *[other] { $count } tidigare meddelanden
+}"	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-reader-arriving	= This message is still on its way	= Det här meddelandet håller fortfarande på att hämtas	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-actions-move-to-inbox	= Move to Inbox	= Flytta till inkorgen	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-actions-star	= Star	= Stjärnmarkera	translated
@@ -237,6 +438,13 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-actions-remove-star	= Remo
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-actions-star-tooltip	= Star (S)	= Stjärnmarkera (S)	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-actions-mark-unread	= Mark as unread	= Markera som oläst	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-actions-mark-unread-tooltip	= Mark as unread (Shift+U)	= Markera som oläst (Shift+U)	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-reader-unread	"= { $count ->
+    [one] { $count } unread conversation
+   *[other] { $count } unread conversations
+}"	"= { $count ->
+    [one] { $count } oläst konversation
+   *[other] { $count } olästa konversationer
+}"	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-reader	= Nothing selected	= Inget valt	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-empty-reader-keys	= <kbd>J</kbd> and <kbd>K</kbd> move through your mail, <kbd>E</kbd> archives, <kbd>Ctrl K</kbd> finds anything	= <kbd>J</kbd> och <kbd>K</kbd> bläddrar i e-posten, <kbd>E</kbd> arkiverar och <kbd>Ctrl K</kbd> hittar allt	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-compose	= Write a message	= Skriv ett meddelande	translated
@@ -259,6 +467,8 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-previous	= Previou
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-open	= Open conversation	= Öppna konversation	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-close	= Back to the list	= Tillbaka till listan	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-expand	= Expand all messages	= Visa alla meddelanden	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-go	= Go to { $folder }	= Gå till { $folder }	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-move	= Move to { $folder }	= Flytta till { $folder }	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-sync	= Check for new mail	= Hämta ny e-post	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-settings	= Settings	= Inställningar	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-add-account	= Add an account…	= Lägg till ett konto…	translated
@@ -270,6 +480,7 @@ apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-shortcuts	= Keyboa
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-command-quit	= Quit Mailman	= Avsluta Mailman	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-palette-commands	= Type a command	= Skriv ett kommando	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-palette-commands-search	= Type a command or search	= Skriv ett kommando eller sök efter e-post	translated
+apps/store/mailman/locales/{lang}/mailman.ftl	mailman-palette-search	= Search mail for “{ $query }”	= Sök i e-posten efter ”{ $query }”	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-shortcuts-title	= Keyboard shortcuts	= Kortkommandon	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-shortcuts-description	= Press Ctrl+K anywhere to find any command.	= Tryck på Ctrl+K var som helst för att hitta ett kommando.	translated
 apps/store/mailman/locales/{lang}/mailman.ftl	mailman-shortcuts-done	= Done	= Klar	translated
@@ -289,17 +500,21 @@ apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-bundles	= Bundle
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-bundles-description	= Newsletters, receipts and updates, summed up above the inbox	= Nyhetsbrev, kvitton och uppdateringar sammanfattas ovanför inkorgen	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-writing	= Writing	= Skrivning	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-undo	= Time to undo sending	= Tid för att ångra sändning	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-seconds	= { $seconds } s	= { $seconds } s	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-reading	= Reading	= Läsning	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-dark-mail	= Darken bright messages	= Mörklägg ljusa meddelanden	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-dark-mail-description	= Designed newsletters follow the dark style too	= Även formgivna nyhetsbrev följer det mörka temat	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-notifications	= Notifications	= Notiser	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-notifications-description	= For new mail from people you know	= För ny e-post från personer du känner	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-templates	= Templates	= Mallar	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-settings-delete-template	= Delete { $name }	= Ta bort { $name }	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-name	= Account name	= Kontonamn	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-google	= Signed in with Google	= Inloggad med Google	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-imap	= IMAP and SMTP	= IMAP och SMTP	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-remove	= Remove account	= Ta bort konto	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-remove-title	= Remove { $email }?	= Ta bort { $email }?	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-remove-description	= Its mail is deleted from this computer and stays with your mail provider.	= Kontots e-post tas bort från den här datorn och finns kvar hos din e-postleverantör.	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-account-removed	= { $email } was removed from Mailman	= { $email } har tagits bort från Mailman	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-identities	= Addresses you send from	= Adresser du skickar från	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-identities-default	= Used by default	= Används som standard	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-identities-add	= Add an address…	= Lägg till en adress…	translated
@@ -341,9 +556,40 @@ apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-connecting	= Connecti
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-continue	= Continue	= Fortsätt	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-continue-google	= Continue with Google	= Fortsätt med Google	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-add	= Add account	= Lägg till konto	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-ready	= { $email } is ready	= Kontot { $email } är klart	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-unencrypted-title	= Connect without encryption?	= Ansluta utan kryptering?	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-unencrypted-description	= Your password and messages would reach { $server } as plain text, readable by anyone on the network in between. Only continue with a server and network you trust.	= Ditt lösenord och dina meddelanden skulle nå { $server } i klartext och kunna läsas av alla längs nätverksvägen. Fortsätt bara med en server och ett nätverk som du litar på.	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-add-unencrypted-action	= Connect unencrypted	= Anslut utan kryptering	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-server-title	"= { $kind ->
+    [incoming] Incoming
+   *[outgoing] Outgoing
+}"	"= { $kind ->
+    [incoming] Inkommande
+   *[outgoing] Utgående
+}"	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-server-host	"= { $kind ->
+    [incoming] Incoming server
+   *[outgoing] Outgoing server
+}"	"= { $kind ->
+    [incoming] Server för inkommande e-post
+   *[outgoing] Server för utgående e-post
+}"	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-server-port	"= { $kind ->
+    [incoming] Incoming port
+   *[outgoing] Outgoing port
+}"	"= { $kind ->
+    [incoming] Port för inkommande e-post
+   *[outgoing] Port för utgående e-post
+}"	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-server-security	"= { $kind ->
+    [incoming] Incoming security
+   *[outgoing] Outgoing security
+}"	"= { $kind ->
+    [incoming] Säkerhet för inkommande e-post
+   *[outgoing] Säkerhet för utgående e-post
+}"	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-server-unencrypted	= Not encrypted	= Okrypterad	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-sign-in-title	= Sign in again	= Logga in igen	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-sign-in-cancel	= Cancel	= Avbryt	translated
 apps/store/mailman/locales/{lang}/settings.ftl	mailman-sign-in	= Sign in	= Logga in	translated
+apps/store/mailman/locales/{lang}/settings.ftl	mailman-sign-in-done	= Signed in to { $email }	= Inloggad på { $email }	translated
