@@ -347,3 +347,5 @@ Efter ytterligare granskning av installations-, skydds- och Meet Luft-texter vis
 Ytterligare fem texter i Årstider och ljudlandskap har granskats och sparats. Inventeringen visar 4 694 översatta, 38 markerade för granskning och 5 651 saknade. Kontrollera identity-summary.json för den senaste statusen.
 
 En ytterligare Heft-omgång har sparats och verifierats i Babblebirds offentliga katalog. Se qa/babblebird/heft-live-round.tsv för källtext, svensk text och status. Övriga Heft-poster återstår att leverera.
+
+Ytterligare 102 Heft-poster har sparats och verifierats i Babblebirds offentliga katalog. Inventeringen visar 4 813 översatta, 38 markerade för granskning och 5 532 saknade poster. Den samlade Heft-listan finns i qa/babblebird/heft-live-round.tsv. sync-live-round.py jämför fil, nyckel och engelsk källtext innan den synkroniserar lokala kataloger. Ingen publicering i Lufts huvudgren har verifierats.

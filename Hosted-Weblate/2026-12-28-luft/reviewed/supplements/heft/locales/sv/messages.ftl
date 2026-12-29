@@ -52,19 +52,19 @@ pen-color-other = Din färg
 
 ## Eraser
 
-eraser-mode = Vad den suddar
-eraser-strokes = Hela streck
-eraser-area = Bara det den vidrör
+eraser-mode = Vad suddgummit tar bort
+eraser-strokes = Hela pennstreck
+eraser-area = Bara det suddgummit vidrör
 eraser-size = Storlek
 eraser-small = Liten
-eraser-medium = Mellan
+eraser-medium = Medelstor
 eraser-large = Stor
 
 ## Zoom
 
 zoom-fit-width = Anpassa till bredd
 zoom-fit-page = Hela sidan
-zoom-actual = Verklig storlek
+zoom-actual = Faktisk storlek
 zoom-in = Zooma in
 zoom-out = Zooma ut
 zoom-percent = { $percent } %
@@ -95,10 +95,10 @@ home-pages =
 subject-options = Fler alternativ för { $name }
 subject-edit = Byt namn eller färg…
 subject-archive = Arkivera
-subject-unarchive = Hämta från arkivet
+subject-unarchive = Återställ från arkivet
 subject-trash = Flytta till papperskorgen
 subject-trash-title = Flytta { $name } till papperskorgen?
-subject-trash-body = Ämnets anteckningsböcker följer med. Du kan hämta tillbaka dem från papperskorgen i 30 dagar.
+subject-trash-body = Ämnets anteckningsböcker följer med. Du kan återställa det från papperskorgen i 30 dagar.
 subject-new-page = Ny sida
 subject-new-notebook = Ny anteckningsbok…
 subject-new-title = Nytt ämne
@@ -126,7 +126,7 @@ notebook-rename = Byt namn…
 notebook-rename-title = Byt namn på anteckningsboken
 notebook-paper = Papper…
 notebook-typed-start = Fortsätt skriva på nästa sida
-notebook-typed-stop = Sluta fortsätta texten på nästa sida
+notebook-typed-stop = Sluta föra över text till nästa sida
 notebook-deleted-pages = Raderade sidor
 notebook-name = Namn
 notebook-name-example = Lektionsanteckningar
@@ -142,8 +142,8 @@ deleted-pages-restore = Återställ
 ## Paper
 
 paper-title = Papper
-paper-body = För alla sidor i anteckningsboken som inte har ett eget papper.
-paper-body-page = Bara för den här sidan. Övriga behåller anteckningsbokens papper.
+paper-body = För alla sidor i anteckningsboken som inte har ett eget pappersval.
+paper-body-page = Bara för den här sidan. Övriga behåller anteckningsbokens pappersval.
 paper-scope = Papper för
 paper-this-page = Den här sidan
 paper-every-page = Alla sidor
