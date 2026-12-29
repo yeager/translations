@@ -40,8 +40,7 @@ cli-usage-install =
     Installerar appar, tillägg och kommandoradsverktyg från schelf.store,
     även verktyg via deras adress, som alice/notes, appar från Flathub,
     paket från Fedora och dina programkällor eller en .rpm-, .AppImage-,
-    { "." }flatpakref- eller { "." }flatpakrepo-fil. Ett namn som finns på
-    schelf.store hämtas därifrån, sedan från Flathub och sedan från Fedora.
+    { "." }flatpakref- eller { "." }flatpakrepo-fil. Schelf söker först på schelf.store, sedan på Flathub och därefter hos Fedora.
     Om flera alternativ återstår, som en app och ett verktyg med samma namn
     på schelf.store, frågar { -schelf }. Appar från schelf.store visar först
     vad de kan använda och verktyg visar vem som publicerar dem.
@@ -68,8 +67,8 @@ cli-usage-info =
     som har det.
 cli-usage-trust =
     Ger Flatpak-appar fullständig åtkomst. De kan se och ändra alla dina
-    filer, läsa urklipp i bakgrunden, styra andra appars fönster och agera
-    som appar installerade i systemet. Gör detta bara för appar du litar på.
+    filer, läsa urklipp i bakgrunden, styra andra appars fönster och fungera
+    som systeminstallerade appar. Gör detta bara för appar du litar på.
     Ett administratörslösenord krävs och ändringen gäller nästa gång
     appen öppnas.
 cli-usage-untrust = Tar tillbaka fullständig åtkomst och lägger tillbaka apparna i sin sandlåda.
@@ -79,7 +78,7 @@ cli-usage-give =
     visar den, till exempel Games, eller med dess monteringsplats. Åtkomsten
     följer själva disken, så en annan disk med samma namn får den inte.
     Utan disk eller mapp visas appens åtkomst och vilka diskar du kan ge den.
-cli-usage-take = Tar tillbaka en disk eller mapp från en app från nästa gång den öppnas.
+cli-usage-take = Återkallar en apps åtkomst till en disk eller mapp från nästa gång appen öppnas.
 cli-usage-repo =
     Lägger till en programkälla för systempaket, till exempel en leverantörs
     RPM-arkiv. Ange adressen till dess .repo-fil, ett COPR-projekt som
@@ -99,7 +98,7 @@ cli-usage-one-source = Välj en källa i taget.
 cli-usage-needs-name = { $command } behöver ett namn.
 cli-usage-take-needs-place = take behöver en app och den disk eller mapp som åtkomsten ska tas tillbaka från.
 cli-usage-list-takes-no-names = list tar inga namn.
-cli-usage-no-sudo = { -schelf } arbetar i ditt eget konto, så kör det utan sudo.
+cli-usage-no-sudo = { -schelf } körs i ditt eget konto, så kör det utan sudo.
 cli-open-failed = Det gick inte att öppna { -schelf }: { $error }
 
 cli-needs-luft-system = Systempaket kräver { -luft }, som den här datorn inte kör.
@@ -197,7 +196,7 @@ cli-tool-unverified = { $name } publiceras av { $publisher }, en utgivare som sc
 
 ## Apps from schelf.store, before they're installed
 
-cli-store-extension-inside-luft = schelf.store har godkänt att { $name } körs inuti { -luft }. Tillägget kan:
+cli-store-extension-inside-luft = schelf.store har godkänt att { $name } körs i { -luft }. Tillägget kan:
 cli-store-extension-sandboxed = { $name } körs i en sandlåda. Det kan:
 cli-store-no-sandbox = Den här datorn saknar sandlåda för appar från schelf.store, så { $name } körs med alla dina behörigheter.
 cli-store-can-use = { $name } kan använda:
@@ -215,25 +214,25 @@ cli-access-internet = Internet
 cli-access-folder-home = din hemkatalog
 cli-access-folder-desktop = Skrivbord
 cli-access-folder-documents = Dokument
-cli-access-folder-downloads = Hämtningar
+cli-access-folder-downloads = Hämtade filer
 cli-access-folder-music = Musik
 cli-access-folder-pictures = Bilder
 cli-access-folder-videos = Videor
 cli-access-files = Dina filer i { $folders }
-cli-access-files-read-only = Dina filer i { $folders }, för läsning men inte ändring
+cli-access-files-read-only = Dina filer i { $folders }, med läsbehörighet men utan ändringsbehörighet
 cli-access-usb = USB-enheter
 cli-access-serial = Enheter på en seriell port
 cli-access-devices = Alla enheter du ansluter
 cli-access-other-apps = Andra appar: { $apps }
 cli-access-nothing = Ingenting utöver de egna filerna
-cli-access-connect = Ansluta till { $hosts }
+cli-access-connect = Ansluter till { $hosts }
 cli-access-listen =
     { $count ->
         [one] Ta emot anslutningar från enheter i ditt nätverk på port { $ports }
        *[other] Ta emot anslutningar från enheter i ditt nätverk på portarna { $ports }
     }
 cli-access-helper = Kör ett eget program
-cli-access-basics = Ingenting utöver grundläggande åtkomst
+cli-access-basics = Ingen åtkomst utöver den grundläggande
 
 ## remove
 

@@ -375,3 +375,6 @@ En extra lokal språkgranskning av snabbinställningarna och aviseringarna rätt
 En extra lokal granskning av Rover har rättat sju formuleringar, bland annat papperskorgens plats, säkerhetsnyckelns bekräftelse och avbrutna filoperationer. Se qa/rover-local-language-review.tsv. Ändringarna är lokala och har ännu inte sparats i Babblebird.
 
 Rovers 699 saknade poster har jämförts med källtexten och den lokala svenskan i qa/rover-local-review.tsv. Alla engelska texter matchar den låsta källrevisionen. Tjugo lokala formuleringar har rättats, bland annat filägarskap, hårda länkar och pågående skrivningar. Se qa/rover-local-language-review.tsv. Ändringarna är ännu inte sparade i Babblebird.
+
+### Schelf
+Local source comparison and targeted Swedish wording corrections are recorded in `qa/schelf-local-language-review.tsv`. Live editor submission remains unverified.
