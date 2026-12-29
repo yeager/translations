@@ -353,3 +353,5 @@ Ytterligare 102 Heft-poster har sparats och verifierats i Babblebirds offentliga
 Sex nätverks- och säkerhetstexter har korrigerats och verifierats i Babblebird. Rutter i nätverksinställningarna benämns nu rutter. Meet Lufts kontroll anger Windows uttryckligen och installationsfelet beskriver säkerhetsetiketterna. Se qa/babblebird/network-security-live-round.tsv.
 
 Hefts samtliga 345 poster har nu en svensk översättning i Babblebirds offentliga katalog. Den senaste inventeringen för hela Luft visar 5 039 översatta, 38 markerade för granskning och 5 306 saknade poster. Den senaste Heft-omgången finns i qa/babblebird/heft-live-round-4.tsv. Pluraler och nästlade val kontrollerades efter sparandet.
+
+Flatbeds samtliga 116 poster har nu en svensk översättning i Babblebirds offentliga katalog. Den senaste inventeringen för hela Luft visar 5 155 översatta, 38 markerade för granskning och 5 190 saknade poster. Se qa/babblebird/flatbed-live-round.tsv och flatbed-final-round.tsv.
