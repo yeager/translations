@@ -1,0 +1,507 @@
+[
+  {
+    "source": "A material preset sets the bed and chamber along with the nozzle; off, it heats only the nozzle. A preheat macro that handles heating sets whatever heaters it sets",
+    "before": "En materialförinställning värmer byggplattan och kammaren tillsammans med munstycket. Om den är avstängd värms bara munstycket. Ett förvärmningsmakro styr de värmare som det anger",
+    "after": "En materialförinställning ställer in byggplattan och kammaren tillsammans med munstycket. Om den är avstängd värms bara munstycket. Ett förvärmningsmakro styr de värmare som makrot anger."
+  },
+  {
+    "source": "Bypass is active, but this print uses AMS slots. The printer may refuse to load a slot while bypass filament is in the toolhead. Remove the filament and turn bypass off before printing. Start anyway?",
+    "before": "Förbikopplingen är aktiv, men utskriften använder AMS-platser. Skrivaren kan vägra ladda en plats medan förbikopplat filament finns i skrivhuvudet. Ta bort filamentet och stäng av förbikopplingen före utskrift. Starta ändå?",
+    "after": "Förbikopplingen är aktiv, men utskriften använder AMS-platser. Skrivaren kan vägra ladda en plats medan förbikopplat filament finns i skrivhuvudet. Ta bort filamentet och stäng av förbikopplingen före utskrift. Starta ändå?"
+  },
+  {
+    "source": "Check this head's feeder for jammed filament, then load the head again. Restart the printer if the motor still does not turn.",
+    "before": "Kontrollera om filament har fastnat i huvudets matare och ladda sedan huvudet igen. Starta om skrivaren om motorn fortfarande inte snurrar.",
+    "after": "Kontrollera om filament har fastnat i skrivhuvudets matare och ladda sedan huvudet igen. Starta om skrivaren om motorn fortfarande inte snurrar."
+  },
+  {
+    "source": "Filament is loaded at the toolhead. Unload it first, so it does not soften in the extruder while the bed heats.",
+    "before": "Filament är inmatat vid verktygshuvudet. Mata först ut det så att det inte mjuknar i extrudern när bädden värms.",
+    "after": "Filament finns i skrivhuvudet. Mata först ut det så att det inte mjuknar i extrudern när byggplattan värms upp."
+  },
+  {
+    "source": "Filament is still at the nozzle after unloading. The cut or retract may not have completed. Clear the toolhead before loading another spool.",
+    "before": "Filament finns kvar vid munstycket efter utmatning. Kapningen eller indragningen kan ha avbrutits. Töm verktygshuvudet innan du matar in en annan rulle.",
+    "after": "Filament finns kvar vid munstycket efter utmatningen. Kapningen eller indragningen kan ha avbrutits. Töm skrivhuvudet innan du matar in en annan rulle."
+  },
+  {
+    "source": "Hands off the printer. Every pluck is judged against this quiet, so a fan's steady hum is never read as a belt.",
+    "before": "Rör inte skrivaren. Varje knäppning bedöms mot den här tystnaden så att en fläkts jämna brummande aldrig tolkas som en rem.",
+    "after": "Rör inte skrivaren. Varje knäppning bedöms mot bakgrundsljudet så att en fläkts jämna brummande inte tolkas som en rem."
+  },
+  {
+    "source": "How long to hold before a press counts as a long-press, in ms (raise if edit mode or other long-press actions trigger by accident)",
+    "before": "Hur länge du måste hålla ned för ett långt tryck, i ms. Höj värdet om redigeringsläget eller andra åtgärder utlöses av misstag.",
+    "after": "Hur länge du måste hålla ned för att ett tryck ska räknas som ett långt tryck, i ms. Höj värdet om redigeringsläget eller andra åtgärder vid långt tryck utlöses av misstag."
+  },
+  {
+    "source": "Klipper has entered an error state. This is typically caused by an MCU connection failure or configuration error. Try a firmware restart.",
+    "before": "Klipper har gått in i ett feltillstånd. Det orsakas ofta av en anslutnings- eller konfigurationsmiss för MCU:n. Försök starta om den fasta programvaran.",
+    "after": "Klipper har gått in i ett feltillstånd. Det orsakas ofta av en anslutnings- eller konfigurationsmiss för MCU:n. Försök starta om den fasta programvaran."
+  },
+  {
+    "source": "Klipper has entered shutdown state. This may be due to an emergency stop, thermal runaway, or configuration error.",
+    "before": "Klipper har gått in i avstängt läge. Det kan bero på nödstopp, okontrollerad uppvärmning eller konfigurationsfel.",
+    "after": "Klipper har stängts av. Det kan bero på nödstopp, okontrollerad uppvärmning eller konfigurationsfel."
+  },
+  {
+    "source": "Klipper stopped reporting progress. Its analysis can run out of memory on small printers and leave Klipper stuck, where a firmware restart cannot reach it. Power-cycle the printer (or restart Klipper over SSH), then try again.",
+    "before": "Klipper slutade rapportera förloppet. Analysen kan få minnet att ta slut på små skrivare och låsa Klipper så att en omstart av den fasta programvaran inte når det. Stäng av och slå på skrivaren igen eller starta om Klipper via SSH. Försök sedan igen.",
+    "after": "Klipper slutade rapportera förloppet. Analysen kan få minnet att ta slut på små skrivare och låsa Klipper så att en omstart av den fasta programvaran inte når det. Stäng av och slå på skrivaren igen eller starta om Klipper via SSH. Försök sedan igen."
+  },
+  {
+    "source": "Layer takes a frame at each layer change. Your slicer's layer change G-code must run:\nTIMELAPSE_TAKE_FRAME",
+    "before": "Lager tar en bild vid varje lagerbyte. Skivarens G-kod för lagerbyte måste köra:\nTIMELAPSE_TAKE_FRAME",
+    "after": "Lagerläget tar en bild vid varje lagerbyte. Skivningsprogrammets G-kod för lagerbyte måste köra:\nTIMELAPSE_TAKE_FRAME"
+  },
+  {
+    "source": "Layer takes one frame at each layer change, but only when the print runs the macro below; without it the video stays nearly empty.\nAdd it to your slicer's layer change G-code:\nTIMELAPSE_TAKE_FRAME\n\nHyperlapse takes a frame on a timer and needs no slicer setup, but each frame catches the head wherever it is.",
+    "before": "Lager tar en bild vid varje lagerbyte, men bara om utskriften kör makrot nedan. Annars blir videon nästan tom.\nLägg till det i skivarens G-kod för lagerbyte:\nTIMELAPSE_TAKE_FRAME\n\nHyperlapse tar en bild med jämna mellanrum och kräver ingen inställning i skivaren, men varje bild fångar huvudet där det befinner sig.",
+    "after": "Lagerläget tar en bild vid varje lagerbyte, men bara om utskriften kör makrot nedan. Annars blir videon nästan tom.\nLägg till det i skivningsprogrammets G-kod för lagerbyte:\nTIMELAPSE_TAKE_FRAME\n\nHyperlapse tar en bild med jämna mellanrum och kräver ingen inställning av skivningsprogrammet, men varje bild visar huvudet där det befinner sig."
+  },
+  {
+    "source": "Left side and front, side-lit: where each converges. The same height takes it; if not, this pass prints again.",
+    "before": "Vänstersidan och framsidan i sidoljus: där de sammanfaller. Samma höjd vinner, annars skrivs detta pass ut igen.",
+    "after": "Vänstersidan och framsidan i sidoljus visar var delarna sammanfaller. Om de har samma höjd vinner den höjden, annars skrivs detta pass ut igen."
+  },
+  {
+    "source": "Make the slicer's extrusion mode match the start G-code (relative, M83, is usual). Raise max_extrude_cross_section only for a deliberately thick purge line.",
+    "before": "Gör slicerens extruderingsläge matcha start G-koden (relativ, M83, är vanligt). höja max_extrude_cross_section endast för en avsiktligt tjock rensning linje.",
+    "after": "Se till att skivningsprogrammets extruderingsläge stämmer med start-G-koden. Relativt läge med M83 är vanligt. Höj max_extrude_cross_section endast för en avsiktligt tjock rensningslinje."
+  },
+  {
+    "source": "Matched belts give curves of the same shape. When the tallest peak on one path has no partner on the other, something besides tension is shaping the response:\n\n- a worn, frayed or mis-tracking belt\n- a loose or slipping pulley grub screw\n- an idler or bearing that binds\n- debris in the teeth, or a belt rubbing a flange\n- a loose accelerometer mount\n\nTuning still follows the zone that moved with the turn, but check these before chasing a perfect match.",
+    "before": "Matchade bälten ger kurvor av samma form. När den högsta toppen på en väg inte har någon partner på den andra, är något förutom spänning forma svaret:\n\n- en sliten, frayed eller mis-tracking bälte\n- en lös eller slipping pulley grub skruv\n- en idler eller lager som binder\n- skräp i tänderna, eller ett bälte gnugga en fläns\n- en lös accelerometer montering\n\nTuning följer fortfarande zonen som flyttade med turen, men kontrollera dessa innan jagar en perfekt match.",
+    "after": "Matchade remmar ger kurvor med samma form. Om den högsta toppen på den ena kurvan saknar motsvarighet på den andra påverkas svaret av annat än spänningen:\n\n- en sliten, fransig eller felspårande rem\n- en lös eller slirande remskivas låsskruv\n- ett löphjul eller lager som kärvar\n- skräp i tänderna eller en rem som skaver mot en fläns\n- ett löst accelerometerfäste\n\nJusteringen följer fortfarande zonen som flyttade sig när du vred, men kontrollera detta innan du försöker få kurvorna att sammanfalla."
+  },
+  {
+    "source": "Moonraker is not responding at {}. It runs on this printer, so check that the Klipper and Moonraker services started.",
+    "before": "Moonraker svarar inte på {}Det körs på den här skrivaren, så kontrollera att Klipper och Moonraker-tjänsterna började.",
+    "after": "Moonraker svarar inte på {}. Det körs på den här skrivaren, så kontrollera att tjänsterna Klipper och Moonraker har startat."
+  },
+  {
+    "source": "One dot does not match the others. Check there for a string or a blob, then measure it again, outside and inside.",
+    "before": "En prick matchar inte de andra. Kontrollera det för en sträng eller en blob, sedan mäta den igen, utomhus och inuti.",
+    "after": "En punkt avviker från de andra. Kontrollera om det finns en tråd eller klump där och mät sedan igen, på utsidan och insidan."
+  },
+  {
+    "source": "One filament-only move of {1} mm is longer than the {2} mm the printer allows (max_extrude_only_distance).",
+    "before": "Ett filament-bara drag av {1} mm är längre än {2} mm skrivaren tillåter (max_extrude_only_distance).",
+    "after": "En förflyttning med enbart filament på {1} mm är längre än de {2} mm som skrivaren tillåter (max_extrude_only_distance)."
+  },
+  {
+    "source": "PID corrects the temperature after it drifts. MPC predicts the drift: it learns how the heater, the block and the fan move heat, so the nozzle holds steady when the fan or the flow changes.",
+    "before": "PID korrigerar temperaturen efter att den glider. MPC förutspår driften: det lär sig hur värmaren, blocket och fläkten rör sig värme, så munstycket håller stadigt när fläkten eller flödet förändras.",
+    "after": "PID korrigerar temperaturen när den avviker. MPC förutser avvikelsen genom att lära sig hur värmaren, blocket och fläkten överför värme, så att munstyckets temperatur hålls jämn när fläkten eller flödet ändras."
+  },
+  {
+    "source": "Printer accepted job but isn't printing — check cover, paper, and label type (firmware status=0x{:02X} error=0x{:02X})",
+    "before": "Skrivare accepterade jobb men är inte utskrift - check cover, papper och etiketttyp (firmware status=0x{:02X} fel =0x{:02X}) )",
+    "after": "Skrivaren tog emot jobbet men skriver inte ut. Kontrollera luckan, papperet och etikettypen (status för fast programvara=0x{:02X} fel=0x{:02X})"
+  },
+  {
+    "source": "Pull the strand out of the unit if it is not out already, and look at its end. Cut the formed end off, then put the strand back into its lane so the unit loads it for the next pass.",
+    "before": "Dra strängen ur enheten om det inte redan är ute och titta på slutet. Skär den bildade änden, lägg sedan strängen tillbaka till sin körfält så att enheten laddar den för nästa pass.",
+    "after": "Dra ut filamentet ur enheten om det inte redan är uttaget och titta på änden. Skär av den formade spetsen och sätt tillbaka filamentet i sin kanal så att enheten laddar det för nästa pass."
+  },
+  {
+    "source": "Pulling the filament back from the toolhead never cleared the Box's buffer sensor: the filament was not cut through, its tip swelled, or it tangled.",
+    "before": "Att dra filamentet tillbaka från verktygshuvudet rensade aldrig Boxens buffertsensor: filamentet skärdes inte genom, dess tips svullnade eller det trasslade.",
+    "after": "När filamentet drogs tillbaka från skrivhuvudet frigjordes inte Box-enhetens buffertsensor. Filamentet var inte helt avskuret, spetsen hade svällt eller filamentet hade trasslat sig."
+  },
+  {
+    "source": "Pulling the filament back into the Box did not clear the slot's sensor: a tangled spool, or stuck or snapped filament.",
+    "before": "Att dra filamentet tillbaka in i lådan rensade inte slotens sensor: en trasslad spool, eller fastnat eller knäppt filament.",
+    "after": "När filamentet drogs tillbaka in i Box-enheten frigjordes inte sensorn i platsen. Rullen kan vara trasslig eller filamentet kan ha fastnat eller gått av."
+  },
+  {
+    "source": "Push the filament into {} until the feeder grabs it, cut its end clean and check that the slot's sensor is not stuck, then try again.",
+    "before": "Tryck filamentet i {} tills mataren tar tag i den, skära avslutningen ren och kontrollera att slotens sensor inte fastnar, försök sedan igen.",
+    "after": "Tryck in filamentet i {} tills mataren får tag i det. Skär av änden rent och kontrollera att platsens sensor inte har fastnat. Försök sedan igen."
+  },
+  {
+    "source": "SAVE_CONFIG failed: {}. Tool offsets were applied but not saved. Run SAVE_CONFIG manually or they will be lost on restart.",
+    "before": "Save_CONFIG misslyckades: {}Verktygskompensationer applicerades men sparades inte. Kör SAVE_CONFIG manuellt eller de kommer att gå vilse på omstart.",
+    "after": "SAVE_CONFIG misslyckades: {}. Verktygsförskjutningarna tillämpades men sparades inte. Kör SAVE_CONFIG manuellt, annars försvinner de vid omstart."
+  },
+  {
+    "source": "SAVE_CONFIG failed: {}. Z-offset was applied but not saved. Run SAVE_CONFIG manually or the offset will be lost on restart.",
+    "before": "Save_CONFIG misslyckades: {}Z-offset applicerades men sparades inte. Kör SAVE_CONFIG manuellt eller kompensationen kommer att gå förlorad på omstart.",
+    "after": "SAVE_CONFIG misslyckades: {}. Z-förskjutningen tillämpades men sparades inte. Kör SAVE_CONFIG manuellt, annars försvinner den vid omstart."
+  },
+  {
+    "source": "Saved on this printer only. Spoolman is offline, so price, location, lot and notes stay here unsaved.",
+    "before": "Spoolman är offline, så pris, plats, lott och anteckningar stanna här osparade.",
+    "after": "Sparat endast på den här skrivaren. Spoolman är offline, så pris, plats, parti och anteckningar förblir osparade här."
+  },
+  {
+    "source": "Saves the print position about once a second so a print can resume after a power cut. On an SD card this adds wear.",
+    "before": "Spara tryckpositionen ungefär en gång i sekunden så ett tryck kan återupptas efter en strömavbrott. På ett SD-kort lägger detta till slitage.",
+    "after": "Sparar utskriftspositionen ungefär en gång i sekunden så att utskriften kan återupptas efter ett strömavbrott. Det ökar slitaget på ett SD-kort."
+  },
+  {
+    "source": "Seat every toolhead that is not on the carriage fully in its dock, then home and resume. If it happens again, the dock sensors need checking.",
+    "before": "Sitt varje verktygshuvud som inte är på vagnen helt i sin docka, sedan hem och återuppta. Om det händer igen, dock sensorer behöver kontrollera.",
+    "after": "Sätt alla skrivhuvuden som inte sitter på vagnen helt på plats i sina dockor. Referenskör och återuppta sedan utskriften. Om det händer igen behöver dockningssensorerna kontrolleras."
+  },
+  {
+    "source": "Sets the printer up for work by hand.\n\n- The chamber light turns on and stays on.\n- Heaters turn off and the motors are released.\n- The toolhead stays powered: switch the printer off before unplugging anything.\n- Tap Service Mode again to leave.",
+    "before": "Ställ skrivaren upp för arbete för hand.\n\nKammarljuset slår på och stannar på.\nVärmare stängs av och motorerna släpps.\nVerktygshuvudet fortsätter att drivas: byt ut skrivaren innan du kopplar bort någonting.\nTap Service Mode igen för att lämna.",
+    "after": "Förbereder skrivaren för manuellt arbete.\n\n- Kammarens belysning tänds och förblir tänd.\n- Värmarna stängs av och motorerna frikopplas.\n- Skrivhuvudet har fortfarande ström. Stäng av skrivaren innan du kopplar bort något.\n- Tryck på Serviceläge igen för att lämna läget."
+  },
+  {
+    "source": "Slot {} has no filament type set, so the printer will not resume. Set its material in the filament panel, then resume the print.",
+    "before": "Slot {} har ingen filament typ set, så skrivaren kommer inte att återuppta. Ställ in dess material i filamentpanelen, sedan återuppta trycket.",
+    "after": "Ingen filamenttyp har angetts för plats {}. Skrivaren återupptar därför inte utskriften. Ange materialet i filamentpanelen och återuppta sedan utskriften."
+  },
+  {
+    "source": "Spoolman saved the price, location, lot and notes, but not the rest. Nothing else changed on this printer.",
+    "before": "Spoolman sparade priset, platsen, mycket och anteckningar, men inte resten. Ingenting annat ändrades på denna skrivare.",
+    "after": "Spoolman sparade priset, platsen, partiet och anteckningarna, men inte resten. Ingenting annat ändrades på den här skrivaren."
+  },
+  {
+    "source": "The BLTouch pin did not report the state the firmware expected: a bent or stuck pin, a self-test fault (blinking red), loose wiring, or a clone that needs its touch-mode options.",
+    "before": "BLTouch-stiftet rapporterade inte staten firmware förväntade sig: en böjd eller fast pin, ett självtest fel (blinking röd), lös ledningar eller en klon som behöver sina touch-mode alternativ.",
+    "after": "BLTouch-stiftet rapporterade inte det tillstånd som den fasta programvaran väntade sig. Stiftet kan vara böjt eller ha fastnat, självtestet kan ha misslyckats (blinkar rött), kablarna kan sitta löst eller en klon kan behöva sina touch-mode-alternativ."
+  },
+  {
+    "source": "The IFS board did not reply in time: a cable problem, a board that hung, or the native screen using the same port.",
+    "before": "IFS-kortet svarade inte i tid: ett kabelproblem, ett bräde som hängde eller den inhemska skärmen med samma port.",
+    "after": "IFS-kortet svarade inte i tid. Det kan bero på ett kabelfel, ett kort som har hängt sig eller att originalskärmen använder samma port."
+  },
+  {
+    "source": "The IFS did not reach the state it was waiting for in time, so the filament is not moving: usually a jam in that lane's tube or at the toolhead entry.",
+    "before": "IFS nådde inte staten som det väntade på i tid, så filamentet rör sig inte: vanligtvis en sylt i den kören rör eller på verktygshuvudet inträde.",
+    "after": "IFS nådde inte det väntade tillståndet i tid, så filamentet rör sig inte. Vanligen har det fastnat i kanalens rör eller vid ingången till skrivhuvudet."
+  },
+  {
+    "source": "The QIDI Box dryer could not reach its target: an open lid, a failed heater or a cold room. Only the dryer stopped; the print goes on.",
+    "before": "QIDI Box torktumlare kunde inte nå sitt mål: ett öppet lock, en misslyckad värmare eller ett kallt rum. Endast torktumlaren stannade; trycket fortsätter.",
+    "after": "QIDI Box-torken nådde inte måltemperaturen. Locket kan vara öppet, värmaren trasig eller rummet för kallt. Bara torken stannade. Utskriften fortsätter."
+  },
+  {
+    "source": "The axis moved its full travel without {1} triggering: an unplugged or broken switch, a wrong pin or inverted signal, a sensorless homing threshold set too low, or a probe that did not deploy.",
+    "before": "Axeln flyttade sin fulla resa utan {1} utlösande: en pluggad eller trasig omkopplare, en fel stift eller inverterad signal, en sensorlös homing tröskel som sätts för lågt eller en sond som inte distribuerade.",
+    "after": "Axeln rörde sig hela vägen utan att {1} utlöstes. Orsaken kan vara en urkopplad eller trasig brytare, fel stift eller inverterad signal, för låg tröskel för sensorlös referenskörning eller en givare som inte fälldes ut."
+  },
+  {
+    "source": "The camera thought it saw something on the bed, so the printer stopped before printing. If the bed is clear, it was a false alarm.",
+    "before": "Kameran tyckte att det såg något på sängen, så skrivaren stannade innan du tryckte. Om sängen är klar, var det ett falskt larm.",
+    "after": "Kameran trodde att den såg något på byggplattan, så skrivaren stannade före utskriften. Om plattan är fri var det ett falskt larm."
+  },
+  {
+    "source": "The change takes effect after Klipper restarts. This will restart Klipper firmware. Any active operations will be interrupted.",
+    "before": "Förändringen träder i kraft efter att Klipper startar om. Detta kommer att starta om Klipper firmware. Alla aktiva operationer kommer att avbrytas.",
+    "after": "Ändringen träder i kraft när Klipper startar om. Detta startar om Klippers fasta programvara. Alla aktiva operationer avbryts."
+  },
+  {
+    "source": "The change takes effect after Klipper restarts. This will restart Klipper. Any active operations will be interrupted.",
+    "before": "Förändringen träder i kraft efter Klippers omstart. Detta kommer att starta om Klipper. Alla aktiva operationer kommer att avbrytas.",
+    "after": "Ändringen träder i kraft när Klipper startar om. Detta startar om Klipper. Alla aktiva operationer avbryts."
+  },
+  {
+    "source": "The coach listens for a message the printer sends as each strip starts, and this printer's configuration does not load the module that sends it. Add this line to printer.cfg, restart Klipper, and try again: [respond]",
+    "before": "Tränaren lyssnar på ett meddelande som skrivaren skickar när varje remsa startar, och den här skrivarens konfiguration laddar inte modulen som skickar den. Lägg till den här raden till skrivare.cfg, starta om Klipper och försök igen: [svara]",
+    "after": "Guiden väntar på ett meddelande som skrivaren skickar när varje remsa startar. Modulen som skickar det är inte inläst i skrivarens konfiguration. Lägg till den här raden i printer.cfg, starta om Klipper och försök igen: [respond]"
+  },
+  {
+    "source": "The configuration includes or opens a file that is not there, often the include line a removed plugin left behind. Klipper's message names the file.",
+    "before": "Konfigurationen innehåller eller öppnar en fil som inte finns där, ofta inkluderar raden en borttagen plugin kvar. Klippers meddelandenamn filen.",
+    "after": "Konfigurationen inkluderar eller öppnar en fil som saknas. Ofta är det en include-rad som en borttagen insticksmodul lämnade kvar. Klippers meddelande anger filnamnet."
+  },
+  {
+    "source": "The controller board could not keep up with the step rate it was asked for, usually because high microsteps meet a high speed, or the host stalled.",
+    "before": "Styrelsen kunde inte hänga med den steghastighet som det bad om, vanligtvis eftersom höga mikrosteg möter en hög hastighet, eller värden stannade.",
+    "after": "Styrkortet kunde inte hålla den begärda stegfrekvensen. Vanligen beror det på många mikrosteg i kombination med hög hastighet, eller på att värddatorn stannade upp."
+  },
+  {
+    "source": "The cutter is not calibrated. Pull the filament out of the toolhead by hand, then run Calibration > Cutter position. Just calibrated it? Restart Klipper to load the position.",
+    "before": "Skäraren är inte kalibrerad. Dra filamentet ur verktygshuvudet för hand, kör sedan kalibrering > Cutter position. Bara kalibrerade det? Restart Klipper för att ladda positionen.",
+    "after": "Skäraren är inte kalibrerad. Dra ut filamentet ur skrivhuvudet för hand och kör sedan Kalibrering > Skärarposition. Har du precis kalibrerat den? Starta om Klipper för att läsa in positionen."
+  },
+  {
+    "source": "The driver for {1} saw a short in the motor wiring: a damaged motor cable, connector or motor, or a failed driver.",
+    "before": "Föraren för {1} såg en kort i motorledningen: en skadad motorkabel, kontakt eller motor eller en misslyckad förare.",
+    "after": "Drivsteget för {1} upptäckte en kortslutning i motorledningarna. Motorkabeln, kontakten, motorn eller drivsteget kan vara skadat."
+  },
+  {
+    "source": "The extruder cannot pull it smoothly. Check the spool for a tangle or knot, and the PTFE tube for a severe bend",
+    "before": "Extrudern kan inte dra den smidigt. Kontrollera spolen för en tangle eller knut, och PTFE-rör för en svår böjning",
+    "after": "Extrudern kan inte dra filamentet jämnt. Kontrollera om rullen har trasslat sig eller har en knut och om PTFE-röret har en kraftig böj."
+  },
+  {
+    "source": "The extruder is pulling but the feeder is not turning: the filament is tangled or stuck between the spool and the head.",
+    "before": "Extrudern drar men mataren vänder inte: filamentet trasslas eller fastnar mellan spolen och huvudet.",
+    "after": "Extrudern drar men mataren snurrar inte. Filamentet har trasslat sig eller fastnat mellan rullen och skrivhuvudet."
+  },
+  {
+    "source": "The filament did not reach the nozzle. The CFS reported no error, but the toolhead sensor still sees no filament. Check that the spool is seated and the path is clear, then try again.",
+    "before": "Filamentet nådde inte munstycket. CFS rapporterade inget fel, men verktygssensorn ser fortfarande ingen filament. Kontrollera att spolen sitter och vägen är klar, försök sedan igen.",
+    "after": "Filamentet nådde inte munstycket. CFS rapporterade inget fel, men skrivhuvudets sensor känner fortfarande inte av något filament. Kontrollera att rullen sitter rätt och att vägen är fri. Försök sedan igen."
+  },
+  {
+    "source": "The file's checksum does not match its contents, so the upload was corrupted. The print was canceled.",
+    "before": "Filens checksumma matchar inte innehållet, så uppladdningen var skadad. Trycket avbröts.",
+    "after": "Filens kontrollsumma stämmer inte med innehållet, så uppladdningen skadades. Utskriften avbröts."
+  },
+  {
+    "source": "The firmware could not read or write the driver for {1}. Motor power being off (UART drivers need it), a driver not seated or a wrong pin in the configuration can cause it.",
+    "before": "firmware kunde inte läsa eller skriva föraren för {1}Motorströmmen är avstängd (UART-drivrutiner behöver den), en förare som inte sitter eller en fel stift i konfigurationen kan orsaka den.",
+    "after": "Den fasta programvaran kunde inte läsa eller skriva till drivsteget för {1}. Det kan bero på att motorströmmen är avstängd (UART-drivsteg behöver den), att drivsteget sitter löst eller att konfigurationen anger fel stift."
+  },
+  {
+    "source": "The firmware's test tower is not in the printer's config. Adding it writes one section and restarts Klipper.",
+    "before": "firmwares testtorn är inte i skrivarens konfig. Lägga till den skriver ett avsnitt och startar om Klipper.",
+    "after": "Den fasta programvarans testtorn finns inte i skrivarens konfiguration. När du lägger till det skrivs ett avsnitt och Klipper startas om."
+  },
+  {
+    "source": "The gantry needs a {1} mm correction, more than the {2} mm allowed. It is far out of level (after a crash, or sagging while powered off), or the probe points or the Z motor order are wrong.",
+    "before": "Ganteriet behöver en {1} mm korrigering, mer än {2} Det är långt ifrån nivå (efter en krasch, eller sagging medan den drivs av), eller sondpunkterna eller Z motorordningen är fel.",
+    "after": "Portalen behöver korrigeras med {1} mm, vilket överskrider tillåtna {2} mm. Den är kraftigt ur nivå efter exempelvis en kollision eller nedsjunkning när strömmen var avstängd, eller så är mätpunkterna eller Z-motorernas ordning fel."
+  },
+  {
+    "source": "The head's extruder never gripped the filament: after several tries, with the nozzle cleaned between them, no movement registered at the nozzle.",
+    "before": "Huvudets extruder gripit aldrig filamentet: efter flera försök, med munstycket rengjorda mellan dem, ingen rörelse registrerad vid munstycket.",
+    "after": "Skrivhuvudets extruder fick aldrig grepp om filamentet. Efter flera försök, med munstycket rengjort mellan försöken, registrerades ingen rörelse vid munstycket."
+  },
+  {
+    "source": "The head's filament sensor sees no filament: the spool ran out, or the filament broke before the head.",
+    "before": "Huvudets filamentsensor ser ingen filament: spolen sprang ut, eller filamentet bröt före huvudet.",
+    "after": "Skrivhuvudets filamentsensor känner inte av något filament. Rullen är tom eller filamentet gick av före skrivhuvudet."
+  },
+  {
+    "source": "The heater did not warm up as fast as expected, or its temperature stayed below the target for too long. A loose heater or thermistor, a fan blowing on the heater block or a missing silicone sock can cause it.",
+    "before": "Värmaren värmde inte lika snabbt som förväntat, eller dess temperatur stannade under målet för länge. En lös värmare eller termosor, en fläkt som blåser på värmarblocket eller en saknad silikonstrumpa kan orsaka det.",
+    "after": "Värmaren värmdes inte upp så snabbt som väntat, eller så låg temperaturen under målet för länge. Det kan bero på en lös värmare eller termistor, en fläkt som blåser på värmarblocket eller en saknad silikonstrumpa."
+  },
+  {
+    "source": "The host computer did not send moves to the controller board in time, usually because it is overloaded: high CPU or swap use, a slow SD card, an unstable power supply, or a webcam stream.",
+    "before": "Värddatorn skickade inte flyttar till styrbordet i tid, vanligtvis eftersom det är överbelastat: hög CPU eller byta användning, ett långsamt SD-kort, en instabil strömförsörjning eller en webbkameraström.",
+    "after": "Värddatorn skickade inte rörelsekommandon till styrkortet i tid. Vanligen är den överbelastad av hög CPU- eller växlingsfilanvändning, ett långsamt SD-kort, instabil strömförsörjning eller en webbkameraström."
+  },
+  {
+    "source": "The host heard nothing from this board for several seconds: a loose or failed USB or CAN cable, the board losing power, or a CAN bus without termination.",
+    "before": "Värden hörde ingenting från detta styrelse i flera sekunder: en lös eller misslyckad USB- eller CAN-kabel, brädet förlorande kraft eller en CAN-buss utan uppsägning.",
+    "after": "Värddatorn fick inget svar från kortet på flera sekunder. En USB- eller CAN-kabel kan sitta löst eller vara trasig, kortet kan ha förlorat strömmen eller CAN-bussen kan sakna terminering."
+  },
+  {
+    "source": "The macro failed while running. A macro usually fails like this when it uses a parameter the slicer did not pass or an object the printer does not have.",
+    "before": "Macro misslyckades när du körde. Ett makro brukar misslyckas så här när det använder en parameter som sliceren inte passerade eller ett objekt som skrivaren inte har.",
+    "after": "Makrot misslyckades under körningen. Det händer ofta när makrot använder en parameter som skivningsprogrammet inte skickade eller ett objekt som skrivaren saknar."
+  },
+  {
+    "source": "The macro failed while running: {3}. A macro usually fails like this when it uses a parameter the slicer did not pass or an object the printer does not have.",
+    "before": "Makrot misslyckades när du körde: {3}Ett makro brukar misslyckas så här när det använder en parameter som sliceren inte passerade eller ett objekt som skrivaren inte har.",
+    "after": "Makrot misslyckades under körningen: {3}. Ett makro brukar misslyckas så här när det använder en parameter som skivningsprogrammet inte skickade eller ett objekt som skrivaren saknar."
+  },
+  {
+    "source": "The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.",
+    "before": "Toppen av {0} lämnade zonen. kontrollera att endast {1}\"S spänningsman vände sig inte till vilket? Tryck på pennan för att identifiera bälten.",
+    "after": "Toppen för {0} lämnade zonen. Kontrollera att bara spännaren för {1} vreds. Osäker på vilken rem som är vilken? Tryck på pennan för att identifiera remmarna."
+  },
+  {
+    "source": "The previous IPv4 settings could not be restored, and the record of the change could not be updated: {}",
+    "before": "De tidigare inställningarna för IPv4 kunde inte återställas, och rekordet på ändringen kunde inte uppdateras: {}",
+    "after": "De tidigare IPv4-inställningarna kunde inte återställas och ändringsloggen kunde inte uppdateras: {}"
+  },
+  {
+    "source": "The printer did not confirm the change, so it may or may not be saved. Check the setting before saving again.",
+    "before": "Skrivaren bekräftade inte ändringen, så det kan eller inte kan sparas. Kontrollera inställningen innan du sparar igen.",
+    "after": "Skrivaren bekräftade inte ändringen, så den kan ha sparats eller inte. Kontrollera inställningen innan du sparar igen."
+  },
+  {
+    "source": "The printer did not confirm the print started ({}). It may still start: check the printer before starting it again.",
+    "before": "Skrivaren bekräftade inte att trycket startade (på engelska).{}Det kan fortfarande börja: kontrollera skrivaren innan du börjar igen.",
+    "after": "Skrivaren bekräftade inte att utskriften startade ({}). Den kan fortfarande starta. Kontrollera skrivaren innan du startar igen."
+  },
+  {
+    "source": "The printer extrudes in a corner and repeats until the readings agree. You do not judge anything by eye.",
+    "before": "Skrivaren extruderar i ett hörn och upprepar tills läsningarna är överens. Du dömer inte något av ögat.",
+    "after": "Skrivaren extruderar i ett hörn och upprepar tills mätvärdena stämmer överens. Du behöver inte bedöma något med ögonmått."
+  },
+  {
+    "source": "The printer has not reported its Z offset yet, so the coach cannot tell where to start. Try again once it is connected.",
+    "before": "Skrivaren har inte rapporterat sin Z offset ännu, så tränaren kan inte berätta var du ska börja. Försök igen när den är ansluten.",
+    "after": "Skrivaren har ännu inte rapporterat sin Z-förskjutning, så guiden kan inte ange var du ska börja. Försök igen när skrivaren är ansluten."
+  },
+  {
+    "source": "The printer homes X and Y, moves the toolhead to the middle of the bed and sets each belt with its tensioner. The motors are released when it finishes, so home before moving the printer. Clear the bed first.",
+    "before": "Skrivaren hem X och Y, flyttar verktygshuvudet till mitten av sängen och sätter varje bälte med sin spänningsmaskin. Motorerna frigörs när den slutar, så hem innan du flyttar skrivaren. Rensa sängen först.",
+    "after": "Skrivaren referenskör X och Y, flyttar skrivhuvudet till mitten av byggplattan och justerar varje rem med dess spännare. Motorerna frikopplas när den är klar, så referenskör innan du flyttar skrivaren. Töm byggplattan först."
+  },
+  {
+    "source": "The printer is not homed. Continuing will home all axes, moving the toolhead. Make sure the bed is clear.",
+    "before": "Skrivaren är inte hemma. Fortsätt kommer hem alla yxor, flytta verktygshuvudet. Se till att sängen är klar.",
+    "after": "Skrivaren är inte referenskörd. Om du fortsätter referenskörs alla axlar och skrivhuvudet flyttas. Se till att byggplattan är fri."
+  },
+  {
+    "source": "The printer is waiting for the chamber to reach a temperature, and only an emergency stop and a firmware restart end that wait. The print stops at once and cannot be resumed.",
+    "before": "Skrivaren väntar på att kammaren ska nå en temperatur, och bara ett nödstopp och en firmware startar om änden som väntar. Trycket stannar samtidigt och kan inte återupptas.",
+    "after": "Skrivaren väntar på att kammaren ska nå en temperatur. Bara ett nödstopp och en omstart av den fasta programvaran avslutar väntan. Utskriften stannar omedelbart och kan inte återupptas."
+  },
+  {
+    "source": "The remaining steps will not run. The printer finishes the command it is running first, and its heaters stay on until then.",
+    "before": "De återstående stegen kommer inte att köras. skrivaren avslutar kommandot som den kör först, och dess värmare stannar på tills dess.",
+    "after": "De återstående stegen körs inte. Skrivaren slutför först kommandot som pågår, och värmarna förblir på tills dess."
+  },
+  {
+    "source": "Not saved: Eddy NG cannot read this result, and Klipper would not start with it. Restart Klipper to drop it.",
+    "before": "Inte sparad: Eddy NG kan inte läsa detta resultat, och Klipper skulle inte börja med det. Restart Klipper för att släppa det.",
+    "after": "Inte sparat: Eddy NG kan inte läsa resultatet och Klipper skulle inte starta med det. Starta om Klipper för att ta bort det."
+  },
+  {
+    "source": "The ring turns skew correction off. If yours loads only when Klipper starts, restart Klipper afterward.",
+    "before": "Ringen stänger av snedkorrigeringen. Om din ring läses in först när Klipper startar ska du starta om Klipper efteråt.",
+    "after": "Ringen stänger av snedkorrigeringen. Om din ring läses in först när Klipper startar ska du starta om Klipper efteråt."
+  },
+  {
+    "source": "The tag on {} belongs to Spoolman spool #{}. Move it to spool #{}? If not, the printer goes back to the old spool the next time it reads the tag.",
+    "before": "taggen på {} tillhör Spoolman spool #{}Flytta den för att spool #{}Om inte, går skrivaren tillbaka till den gamla spolen nästa gång den läser taggen.",
+    "after": "Taggen på {} tillhör Spoolman-rulle #{}. Flytta den till rulle #{}? Annars går skrivaren tillbaka till den gamla rullen nästa gång den läser taggen."
+  },
+  {
+    "source": "The tag reader sets pressure advance on this printer, so a value saved to the spool would not be used.",
+    "before": "Tag-läsaren sätter pressförskott på denna skrivare, så ett värde som sparas till spolen skulle inte användas.",
+    "after": "Taggläsaren ställer in tryckkompensationen på den här skrivaren, så ett värde som sparas på rullen används inte."
+  },
+  {
+    "source": "The timelapse plugin is installed. Making videos also needs ffmpeg, which is not installed on this printer.",
+    "before": "Timelapse plugin installeras. Gör videor behöver också ffmpeg, som inte är installerad på denna skrivare.",
+    "after": "Tillägget för tidsförloppsvideo är installerat. För att skapa videor krävs också ffmpeg, som inte är installerat på den här skrivaren."
+  },
+  {
+    "source": "The toolhead has filament but no AMS slot reports it loaded. Pull it out manually before printing. Start anyway?",
+    "before": "Verktygshuvudet har filament men inga AMS-slotsrapporter som det laddade. Dra ut det manuellt innan du skriver ut. Börja ändå?",
+    "after": "Det finns filament i skrivhuvudet, men ingen AMS-plats rapporterar att det är laddat. Dra ut det för hand före utskrift. Starta ändå?"
+  },
+  {
+    "source": "The top cover has been disconnected. To ensure print quality, reconnect the top cover before continuing.",
+    "before": "Det översta omslaget har kopplats bort. För att säkerställa tryckkvalitet återansluter du det översta omslaget innan du fortsätter.",
+    "after": "Det övre locket har kopplats bort. Anslut det igen innan du fortsätter för att säkerställa utskriftskvaliteten."
+  },
+  {
+    "source": "The {1} accelerometer did not answer with its expected ID. It is most likely unplugged, its cable is damaged, or its SPI pins are wrong.",
+    "before": "Den är {1} accelerometer svarade inte med sitt förväntade ID. Det är troligtvis inkopplat, dess kabel är skadad, eller dess SPI-stift är fel.",
+    "after": "Accelerometern {1} svarade inte med förväntat ID. Den är troligen urkopplad, kabeln är skadad eller SPI-stiften är felaktiga."
+  },
+  {
+    "source": "There is not enough free memory to run this test. Klipper's analysis would run out of memory and leave the printer stuck until it is power-cycled.",
+    "before": "Det finns inte tillräckligt med fri minne för att köra detta test. Klippers analys skulle komma ur minnet och lämna skrivaren fast tills den är kraftcykeld.",
+    "after": "Det finns inte tillräckligt med ledigt minne för testet. Klippers analys skulle få minnet att ta slut och låsa skrivaren tills strömmen slås av och på."
+  },
+  {
+    "source": "The probe before the print disagrees with the saved bed mesh: a different plate, a different temperature, or debris on the bed.",
+    "before": "Probeen före utskriften är oense med det sparade sängnätet: en annan tallrik, en annan temperatur eller skräp på sängen.",
+    "after": "Mätningen före utskriften avviker från den sparade höjdkartan. Orsaken kan vara en annan byggplatta, en annan temperatur eller skräp på plattan."
+  },
+  {
+    "source": "The probe read as triggered before it started moving: it did not retract, the nozzle is touching the bed, or its signal is inverted.",
+    "before": "Probeen läste som utlöstes innan den började röra sig: den drog inte tillbaka, munstycket rör vid sängen, eller dess signal är inverterad.",
+    "after": "Givaren angav utlöst innan den började röra sig. Den kan ha misslyckats med att dras in, munstycket kan röra vid byggplattan eller signalen kan vara inverterad."
+  },
+  {
+    "source": "This cold pull uses the filament loaded in this toolhead. The extruder and the top of its filament path must be reachable by hand.",
+    "before": "Denna kalla pull använder filamentet laddat i detta verktygshuvud. Extrudern och toppen av sin filamentväg måste nås för hand.",
+    "after": "Den här kalla dragningen använder filamentet i skrivhuvudet. Extrudern och den övre delen av filamentbanan måste vara åtkomliga för hand."
+  },
+  {
+    "source": "This device has no wired network connection. If you turn WiFi off, it can only be turned back on from this screen.",
+    "before": "Den här enheten har ingen trådbunden nätverksanslutning. Om du stänger av WiFi kan den bara slås tillbaka från den här skärmen.",
+    "after": "Den här enheten har ingen trådbunden nätverksanslutning. Om du stänger av Wi-Fi kan det bara slås på igen från den här skärmen."
+  },
+  {
+    "source": "This device has only {} MB of RAM. Resonance calibration is memory-intensive and can make the printer firmware report a \"Timer Too Close\" error or restart mid-test. Continue anyway?",
+    "before": "Den här enheten har bara {} MB RAM. Resonans kalibrering är minnesintensiv och kan göra skrivaren firmware rapport en \"Timer Too Close\" fel eller starta om mitten av testet. Fortsätt ändå?",
+    "after": "Den här enheten har bara {} MB RAM. Resonanskalibrering kräver mycket minne och kan få skrivarens fasta programvara att rapportera felet ”Timer Too Close” eller starta om mitt under testet. Fortsätt ändå?"
+  },
+  {
+    "source": "This file won't capture timelapse frames. Layer mode takes a frame only when the file runs this line at each layer change, and your slicer did not add it:\nTIMELAPSE_TAKE_FRAME\nHyperlapse takes frames on a timer instead.",
+    "before": "Den här filen kommer inte att fånga timelapse-ramar. Layer-läge tar en ram endast när filen kör denna linje vid varje lagerändring, och din slicer inte lade till det:\nTIMELAPSE_TAKE_FRAME\nHyperlapse tar ramar på en timer istället.",
+    "after": "Den här filen kommer inte att fånga bilder för tidsförloppsvideo. Lagerläget tar en bild bara när filen kör den här raden vid varje lagerbyte, och skivningsprogrammet lade inte till den:\nTIMELAPSE_TAKE_FRAME\nHyperlapse tar i stället bilder med jämna mellanrum."
+  },
+  {
+    "source": "This lane still shows as loaded, but its filament is out of the nozzle. Before printing, push it back through the extruder and extrude until it flows.",
+    "before": "Denna körfält visar fortfarande som laddad, men dess filament är ur munstycket. Innan du skriver, trycka den tillbaka genom extruder och extrudera tills den flyter.",
+    "after": "Den här kanalen visas fortfarande som laddad, men filamentet har lämnat munstycket. För före utskrift tillbaka det genom extrudern och extrudera tills det flödar."
+  },
+  {
+    "source": "This print's file could not be read, so its material is unknown. Enter {} mm for it in Settings > Printing > Z Offset by Material.",
+    "before": "Den här utskriftens fil kunde inte läsas, så dess material är okänt. {} mm för det i Inställningar > Tryck > Z Offset by Material.",
+    "after": "Utskriftsfilen kunde inte läsas, så materialet är okänt. Ange {} mm för det under Inställningar > Utskrift > Z Offset by Material."
+  },
+  {
+    "source": "This printer's firmware keeps Moonraker read-only, so the HelixPrint plugin cannot be installed on it.",
+    "before": "Den här skrivarens firmware håller Moonraker lättläst, så HelixPrint-plugin kan inte installeras på den.",
+    "after": "Skrivarens fasta programvara ger bara läsåtkomst till Moonraker, så insticksmodulen HelixPrint kan inte installeras på den."
+  },
+  {
+    "source": "This screen uses 2.4 GHz only. If your router steers devices to 5 GHz, turn that off or use a 2.4 GHz network.",
+    "before": "Den här skärmen använder endast 2,4 GHz. Om routern styr enheter till 5 GHz, stäng av eller använd ett 2,4 GHz-nätverk.",
+    "after": "Den här skärmen använder bara 2,4 GHz. Om routern styr enheter till 5 GHz, stäng av den styrningen eller använd ett 2,4 GHz-nätverk."
+  },
+  {
+    "source": "This writes the tool offsets to the printer's config and restarts Klipper, which takes a few seconds. Until then they apply only to this session.",
+    "before": "Detta skriver verktyget kompenserar för skrivarens konfig och startar om Klipper, som tar några sekunder. Tills dess gäller de endast för denna session.",
+    "after": "Detta skriver verktygsförskjutningarna till skrivarens konfiguration och startar om Klipper, vilket tar några sekunder. Fram till dess gäller de bara för den här sessionen."
+  },
+  {
+    "source": "Two dots do not match the others. Check there for a string or a blob, then measure them again, outside and inside.",
+    "before": "Två prickar matchar inte de andra. Kontrollera det för en sträng eller en blob, mät dem sedan igen, utomhus och inuti.",
+    "after": "Två punkter avviker från de andra. Kontrollera om det finns en tråd eller klump där och mät sedan igen, på utsidan och insidan."
+  },
+  {
+    "source": "Three dots do not match the others. Check there for a string or a blob, then measure them again, outside and inside.",
+    "before": "Tre prickar matchar inte de andra. Kontrollera det för en sträng eller en blob, mät dem sedan igen, utomhus och inuti.",
+    "after": "Tre punkter avviker från de andra. Kontrollera om det finns en tråd eller klump där och mät dem sedan igen, på utsidan och insidan."
+  },
+  {
+    "source": "Two features use the same pin, or a pin is written in a form Klipper does not accept. Klipper's message names the pin.",
+    "before": "Två funktioner använder samma stift, eller en stift är skriven i en form Klipper accepterar inte. Klippers meddelande namn på stiftet.",
+    "after": "Två funktioner använder samma stift, eller så är ett stift angivet i ett format som Klipper inte accepterar. Klippers meddelande anger stiftet."
+  },
+  {
+    "source": "Unload the current filament, then continue. The extruder and the top of its filament path must be reachable by hand.",
+    "before": "Avlasta det aktuella filamentet, fortsätt sedan. Extrudern och toppen av dess filamentväg måste nås för hand.",
+    "after": "Mata ut det aktuella filamentet och fortsätt sedan. Extrudern och den övre delen av filamentbanan måste vara åtkomliga för hand."
+  },
+  {
+    "source": "When a slicer uploads and starts a file that moves past this printer's travel, heats past its limits, uses a missing tool or was sliced for another nozzle size, keep the file but do not start it.",
+    "before": "När en slicer laddar upp och startar en fil som flyttar förbi denna skrivares resor, värmer förbi sina gränser, använder ett saknat verktyg eller skivades för en annan munstyckestorlek, håller filen men startar inte den.",
+    "after": "När ett skivningsprogram laddar upp och startar en fil som överskrider skrivarens rörelse- eller temperaturgränser, använder ett saknat verktyg eller har skivats för en annan munstycksstorlek ska filen behållas utan att startas."
+  },
+  {
+    "source": "While reading a tag, the filament stalled before the sensor while still at the inlet, usually from a bent or kinked tube.",
+    "before": "Medan du läser en tagg stannade filamentet före sensorn medan det fortfarande var i inloppet, vanligtvis från ett böjt eller kinkat rör.",
+    "after": "När taggen lästes stannade filamentet före sensorn, fortfarande vid inloppet. Ett böjt eller veckat rör är en vanlig orsak."
+  },
+  {
+    "source": "Z-offset saving is off, so HelixScreen did not save this. Klipper holds it until the next config save.",
+    "before": "Z-offset-besparing är avstängd, så HelixScreen sparade inte detta. Klipper håller det tills nästa konfig sparar.",
+    "after": "Sparande av Z-förskjutning är avstängt, så HelixScreen sparade inte detta. Klipper behåller värdet tills konfigurationen sparas nästa gång."
+  },
+  {
+    "source": "pressure_advance is set for this extruder somewhere the save did not reach, such as another included file. Comment it out there and save again.",
+    "before": "tryck_advance är inställd på denna extruder någonstans sparandet inte nå, till exempel en annan inkluderad fil. Kommentera den där ute och spara igen.",
+    "after": "pressure_advance är inställt för den här extrudern någonstans som sparandet inte nådde, till exempel i en annan inkluderad fil. Kommentera bort inställningen där och spara igen."
+  },
+  {
+    "source": "{0} resonates much more than {1} at {2:.0f} Hz. That points at a mechanical difference (pulley grub screws, idler bearings, belt tracking), not tension.",
+    "before": "{0} resonerar mycket mer än {1} på {2:.0f} Hz. Det pekar på en mekanisk skillnad (pulley grub skruvar, idler lager, bälte spårning), inte spänning.",
+    "after": "{0} resonerar mycket mer än {1} vid {2:.0f} Hz. Det tyder på en mekanisk skillnad, till exempel remskivans låsskruvar, löphjulslager eller remmens spårning, och inte på remspänningen."
+  },
+  {
+    "source": "{} did not finish, and the printer is still running its command. The next step starts once the printer is idle.",
+    "before": "{} inte avslutas, och skrivaren kör fortfarande sitt kommando. Nästa steg börjar när skrivaren är tom.",
+    "after": "{} blev inte klart och skrivaren kör fortfarande kommandot. Nästa steg börjar när skrivaren är ledig."
+  },
+  {
+    "source": "{} runs a nonlinear model, so this value was not applied: a classic K would replace only part of it. To use {} as linear_advance, enter it in the extruder's config section.",
+    "before": "{} kör en icke-linjär modell, så detta värde inte tillämpades: en klassisk K skulle ersätta endast en del av det. {} som linear_advance, ange den i extruderens konfig sektion.",
+    "after": "{} använder en icke-linjär modell, så värdet tillämpades inte. Ett klassiskt K skulle bara ersätta en del av modellen. För att använda {} som linear_advance, ange det i extruderns konfigurationsavsnitt."
+  },
+  {
+    "source": "The printer homes and moves the plate away from the nozzle. Some spools soften and deform in the heat. Nothing moves from this screen until you confirm the spools are off the bed. Prints and macros sent from a computer are not blocked.",
+    "before": "Skrivaren hem och flyttar plattan bort från munstycket. Vissa spools mjuknar och deformerar i värmen. Inget flyttar från den här skärmen tills du bekräftar att spolarna är utanför sängen. Tryck och makron som skickas från en dator är inte blockerade.",
+    "after": "Skrivaren referenskör och flyttar plattan bort från munstycket. Vissa rullar mjuknar och deformeras av värmen. Inget rör sig från den här skärmen förrän du bekräftar att rullarna är borta från plattan. Utskrifter och makron som skickas från en dator blockeras inte."
+  }
+]
