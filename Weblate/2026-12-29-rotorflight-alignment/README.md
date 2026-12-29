@@ -5,3 +5,4 @@ Senaste utkastet innehåller 2 184 svenska värden. 1 593 återstår. Granskning
 Ytterligare fyra formuleringar har lagts till. 1 589 saknar utkast.
 Ytterligare tekniska etiketter har granskats. Se needs-review.json för återstående poster.
 26 ytterligare etiketter har lagts till. 1 515 poster återstår för granskning.
+88 korta etiketter har lagts till som utkast. Kontextgranskning återstår.
