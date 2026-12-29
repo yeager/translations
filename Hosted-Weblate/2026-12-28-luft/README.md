@@ -560,3 +560,7 @@ The latest public Babblebird snapshot matched 8,200 of 10,383 reviewed values ac
 PR 23 now also describes cancelled software operations explicitly and clarifies that removing a Flatpak app revokes access to its granted drives and folders. The changes were checked against Schelf's cancellation handling. The PR head is `0bf34a892362e332e00f7fd13ab8c76bfa7667b4`. Its patch replay matches the resulting tree, and the native lint and 20,052 render checks passed.
 
 After saving the remaining reviewed differences and six encryption messages in Babblebird, the public snapshot matches 8,258 reviewed values with no differing saved values. 2,125 remain missing from the public editor and are included in the proposed catalogs. Both the Luft and Roof PRs were open and mergeable. The proposed changes still require upstream integration for deployment.
+
+### Disk migration wording
+
+PR 23 at `a784335` clarifies that a stopped computer resumes the move at the next start, and that a failed move removes the newly created data on the destination drive. The source UI and its error state were checked. Native lint, 20,052 Fluent renders, catalog coverage, and patch replay passed.
