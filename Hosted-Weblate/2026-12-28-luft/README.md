@@ -311,3 +311,9 @@ Granskade återställningsnyckelns skriv- och spartexter för installationsskriv
 Granskade webbplatsens navigering. Länken Privacy leder till integritetspolicyn. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Integritetstexterna och hårdvarusvaret har synkroniserats med de verifierade Babblebird-rättningarna. Se live-verified.tsv.
+
+## Leveranskontroll
+
+Den 29 december kontrollerades Babblebirds offentliga katalog mot huvudena för [Luft PR 22](https://github.com/Lantharos/Luft/pull/22) och [Roof PR 1](https://github.com/Lantharos/Roof/pull/1). Båda var öppna och omer­gade. Se qa/delivery/summary.json för revisioner och qa/delivery/messages.tsv för varje post. Jämförelsen gäller PR-grenarna. Den visar inte att ändringarna har levererats till huvudgrenen eller driftsatts.
+
+Den publika svenska sidan på luft.computer/sv svarade med HTTP 200 men visade fortfarande bland annat den äldre texten ”Krypterat, utan att skriva”. Aktuella Babblebird-rättningar hade därmed ännu inte nått den sidan. Kör audit-delivery.py efter att ha hämtat aktuella PR-referenser och Babblebird-inventeringen.
