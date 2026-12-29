@@ -1,0 +1,41 @@
+Enligt :pep:`639` bör licenser anges med två fält:
+``license`` är ett :term:`SPDX-licensuttryck <License Expression>` som består av en eller flera :term:`licensidentifierare <License Identifier>`.
+``license-files`` är en lista med globmönster för licensfiler.
+En tidigare PEP angav att ``license`` skulle vara en tabell med nyckeln ``file`` eller ``text``. Det formatet är nu utfasat. De flesta :term:`byggmotorer <build backend>` stöder numera det nya formatet, enligt tabellen nedan.
+Versioner av byggmotorer som införde stöd för :pep:`639`
+hatchling
+setuptools
+flit-core [#flit-core-pep639]_
+pdm-backend
+poetry-core
+uv-build
+1.27.0
+77.0.3
+3.12
+2.4.0
+2.2.0
+0.7.19
+``license``
+Det nya formatet för ``license`` är ett giltigt :term:`SPDX-licensuttryck <License Expression>` som består av en eller flera :term:`licensidentifierare <License Identifier>`. Hela licenslistan finns på `SPDX:s licenslistsida <spdxlicenselist_>`_. Listversion 3.17 eller någon senare kompatibel version stöds.
+Om du får ett byggfel om att ``license`` ska vara en dict eller tabell stöder byggmotorn ännu inte det nya formatet. Se `avsnittet ovan <license-and-license-files_>`_ för mer sammanhang. Det numera utfasade formatet beskrivs i `PEP 621 <https://peps.python.org/pep-0621/#license>`__.
+Som allmän regel är det bra att använda en väletablerad standardlicens, både för att undvika förvirring och för att vissa organisationer undviker programvara vars licens inte är godkänd.
+Om ditt :term:`distributionsarkiv <Distribution Archive>` har en licens som saknar en befintlig SPDX-identifierare kan du skapa en egen i formatet ``LicenseRef-[idstring]``. De egna identifierarna måste följa SPDX-specifikationen, `avsnitt 10.1 <spdxcustomids_>`_ i version 2.2 eller någon senare kompatibel version.
+``license-files``
+Det här är en lista över licensfiler och filer med annan juridisk information som du vill distribuera med paketet.
+Globmönstren måste följa specifikationen:
+Alfanumeriska tecken, understreck (``_``), bindestreck (``-``) och punkter (``.``) matchas bokstavligt.
+Specialtecknen ``*``, ``?``, ``**`` och teckenintervall i [] stöds.
+Sökvägsavgränsare måste vara snedstreck (``/``).
+Mönstren är relativa till katalogen som innehåller :file:`pyproject.toml` och får därför inte börja med ett snedstreck.
+Markörer för överordnad katalog (``..``) får inte användas.
+Varje globmönster måste matcha minst en fil.
+Bokstavliga sökvägar är giltiga globmönster. Alla tecken eller teckenföljder som inte omfattas av specifikationen är ogiltiga.
+``keywords``
+Det hjälper sökrutan på PyPI att föreslå projektet när någon söker efter dessa nyckelord.
+``classifiers``
+En lista över de PyPI-klassificerare som gäller för projektet. Se `hela listan med alternativ <classifier-list_>`_.
+Även om listan med klassificerare ofta används för att ange vilka Python-versioner projektet stöder används informationen bara för att söka och bläddra bland projekt på PyPI, inte för att installera dem. Använd argumentet :ref:`requires-python` för att faktiskt begränsa vilka Python-versioner projektet kan installeras på.
+För att förhindra att ett paket laddas upp till PyPI använder du den särskilda klassificeraren ``Private :: Do Not Upload``. PyPI avvisar alltid paket med klassificerare som börjar med ``Private ::``.
+``urls``
+En lista över webbadresser som är förknippade med projektet och visas i vänsterspalten på projektets sida på PyPI.
+Observera att en etikett som innehåller blanksteg måste stå inom citattecken, exempelvis ``Website = "https://example.com"`` men ``"Official Website" = "https://example.com"``.
