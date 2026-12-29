@@ -1,0 +1,40 @@
+1120|Hjälp till med infrastrukturen
+1121|F-Droid tillhandahåller flera servrar för byggen, webbportalen, nedladdningsområden med mera. De behöver regelbundet underhåll, driftsättning med Ansible och maskinvaruhantering. Fråga på [Matrix](https://matrix.to/#/#fdroid-dev:f-droid.org), [IRC](https://webchat.oftc.net/?randomnick=1&channels=fdroid&prompt=1) (#fdroid-dev på OFTC) eller <team@f-droid.org> för mer information.
+1122|Design
+1123|Vi välkomnar alla bidrag som gör projektet snyggare och enklare att använda. Om du är bra på att skriva arbetar vi med att förbättra [startsidan](https://f-droid.org/wiki/page/Home_page). Om du kan utforma skisser kan klientutvecklarna behöva din hjälp. Lägg upp dem i ärendehanteraren för [klienten](https://gitlab.com/fdroid/fdroidclient/issues) eller [webbplatsen](https://gitlab.com/fdroid/fdroid-website/issues).
+1124|Importera appar
+1125|För att komma igång med att inkludera en ny app kan du använda `fdroid import` för att skapa ett nytt mallprojekt. Det finns två sätt att börja, antingen med ett klonat Git-förråd
+1126|git clone https://gitlab.com/fdroid/fdroidclient\ncd fdroidclient\nfdroid import\n
+1127|eller med en URL till en projektsida
+1128|fdroid import --url=http://address.of.project\n
+1129|När du anger en URL med flaggan `--url=` använder `fdroid import` den för att hämta information om projektet. Om skriptet hittar ett Git-förråd klonar det också förrådet. URL:en måste peka på ett projekt i ett format som skriptet förstår. För närvarande stöds följande alternativ
+1130|GitLab – `https://gitlab.com/<PROJECTNAME>/<REPONAME>`
+1131|GitHub – `https://github.com/<USER>/<PROJECT>`
+1132|Bitbucket – `https://bitbucket.org/<USER>/<PROJECT>/`
+1133|NotABug – `https://notabug.org/<USER>/<PROJECT>`
+1134|Git – `git://<REPO>` eller `https://<REPO>`
+1135|Beroende på projekttyp kan olika mycket information hämtas. En fristående förråds-URL, som en med git://, är det minst lämpliga alternativet eftersom du då måste ange mycket mer manuellt. Gradle-baserade byggen bör identifieras automatiskt för alla typer, men länkar till ärendehanterare kan inte anges för rena Git-projekt. Du kan också använda något av följande argument för att fylla i dina metadata i förväg
+1136|`-u <URL>`, `--url=<URL>`: Projektets URL att importera från.
+1137|`-s <DIR>`, `--subdir=<DIR>`: Sökväg till Android-projektets huvudkatalog om den inte ligger i roten.
+1138|`-c <CATEGORIES>`, `--categories=<CATEGORIES>`: Kommaseparerad lista med kategorier.
+1139|`-l <LICENSE>`, `--license=<LICENSE>`: Projektets övergripande licens.
+1140|`--revision <REV>`: Anger en annan revision eller Git-gren för den första importen
+1141|Om importen lyckas skapas en metadatafil. Du behöver redigera den för att kontrollera informationen och fylla i det som saknas.
+1142|Om det misslyckas får du veta varför. Om källkoden hann hämtas kan du undersöka den i `tmp/importer`, där en fullständig utcheckning finns.
+1143|En vanlig orsak till att den första importen misslyckas är att projektkatalogen ligger i en underkatalog i förrådet. Kör då importen igen med alternativet `--subdir` för att ange var den finns. Skriptet försöker inte avgöra det automatiskt eftersom det kan finnas flera alternativ.
+1144|Policy för inkludering
+1145|Syftet med policyn är att säkerställa att alla appar i F-Droids huvudförråd stöder F-Droids kärnuppdrag, att erbjuda ett tillförlitligt sätt att hitta och dela fria Android-appar med öppen källkod som värnar om användarnas integritet. Om en app inte uppfyller kriterierna kan du ändå göra den tillgänglig för F-Droid-användare via ett separat förråd.
+1146|Krav på fri programvara
+1147|Alla appar i förrådet måste vara fri och öppen programvara (FLOSS), exempelvis utgivna under en [GPL-](https://www.gnu.org/licenses/licenses.html) eller [Apache-licens](https://www.apache.org/licenses/). Vi gör vårt yttersta för att kontrollera detta, både genom att granska källkoden och genom att bygga appen från den publicerade källkoden. För att avgöra vilka licenser som räknas som FLOSS förlitar vi oss på allmänt betrodda organisationer med dokumenterad erfarenhet. Vi erkänner särskilt följande standarder och förteckningar, Debian Free Software Guidelines ([DFSG](https://wiki.debian.org/DFSGLicenses)), Free Software Foundation ([FSF](https://www.fsf.org/licensing)), [GNU](https://www.gnu.org/licenses/license-list.html) och Open Source Initiative ([OSI](https://opensource.org/licenses)). _Läs en kort översikt över dem på System Package Data Exchange ([SPDX](https://spdx.org/licenses/))._
+1148|Alla binära beroenden, inklusive JAR-filer, måste komma från kompilering av källkod eller nedladdning från Debians förråd. Färdigbyggda binärfiler bör bara komma från godkända och tillförlitliga källor.
+1149|Icke-funktionella resurser, inklusive grafik och typsnitt, får använda mindre restriktiva licenser, även för spelspecifik grafik. Vid icke-kommersiella licenser måste vidareförmedling vara tillåten. Alla resurser måste ha giltiga rättsliga licenser eller vara fria från upphovsrättsligt skydd och får inte göra intrång i upphovsrätten.
+1150|Det är strikt förbjudet att använda proprietära spårnings- eller annonsbibliotek och analysverktyg som Google Play Services, Firebase, Crashlytics och proprietära SDK:er för annonsering eller spårning i appar. När sådana funktioner behövs måste utvecklarna implementera ett FLOSS-alternativ eller en byggvariant som inte kräver dessa beroenden.
+1151|Insyn i byggen och reproducerbarhet
+1152|F-Droids infrastruktur kompilerar appar från offentligt tillgänglig källkod för att verifiera att de distribuerade binärfilerna motsvarar källkoden. Hela byggprocessen kräver en verktygskedja som till 100 % består av FLOSS, inklusive verktyg paketerade av Debian. Proprietära byggverktyg är strikt förbjudna, däribland Oracles JDK och vissa verktygskedjor före utgivning. Vi försöker bygga allt från källkod, men ibland är färdigbyggda FLOSS-binärer det enda möjliga alternativet. Följande källor får tillhandahålla färdigbyggda binärer
+1153|Debians paketarkiv ”[_main_](https://www.debian.org/doc/debian-policy/ch-archive.html)”.
+1154|Appar kan under särskilda villkor hämta färdigbyggda FLOSS-binärer från betrodda Maven-förråd. Dit hör Maven Central, Google Maven, OSS Sonatype, OSS JFrog, JitPack.io och Clojars. Binärfilerna måste fortfarande ha fria licenser. Det räcker inte att de finns i ett av dessa förråd.
+1155|Android SDK, Flutter SDK och Hermes får använda officiella färdigbyggda binärer tills Debian erbjuder alternativa lösningar.
+1156|Det kan vara acceptabelt att använda färdigbyggda FLOSS-binärer från [PyPI](https://pypi.org/) Wheels, Nix cache, Rust/Rustup, Golang och Node.js i aktuella versioner samt kompilatorer eller byggverktyg som inte ingår i Debian. Välj om möjligt beroenden som är paketerade av Debian.
+1157|Säkerhet och efterlevnad av lagkrav
+1158|F-Droid registrerar sig inte för några API-nycklar. Även om en tredje part tillhandahåller dem inkluderar vi dem i både binär- och källkodsutgåvor.
+1159|Alla donationslänkar behöver verifieras av de ursprungliga utvecklarna för att förhindra obehöriga ändringar. F-Droids bidragsgivare kan kontrollera [_funding.json_](https://fundingjson.org/), [_FUNDING.yml_](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository#about-funding-files) eller _README_-filer. Verifiering kan också ske genom meddelanden från samma konto som appens källkod, till exempel `@foobar` för `https://gitlab.com/foobar/myapp`, om kontot finns på samma GitLab-instans som F-Droid självt, exempelvis `gitlab.com`. Appens huvudsakliga webbplats kan också innehålla donationslänkar.
