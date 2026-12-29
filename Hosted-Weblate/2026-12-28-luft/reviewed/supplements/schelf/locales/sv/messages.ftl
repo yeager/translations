@@ -230,7 +230,7 @@ verified-store = Verifierad av schelf.store
 
 remove-title = Ta bort { $name }?
 remove-extension = { $name } tas bort från ditt skrivbord.
-remove-appimage = { $name } och dess fil i { $folder } raderas, inklusive allt du gav appen åtkomst till.
+remove-appimage = { $name } och dess fil i { $folder } raderas, och appens beviljade åtkomst återkallas.
 remove-app = { $name } tas bort från datorn. Dina filer och inställningar finns kvar.
 remove-folder = { $name } och dess mapp raderas. Dina filer och inställningar finns kvar.
 remove-system = { $name } tas bort för alla, inklusive inställningar och data.

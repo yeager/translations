@@ -8611,7 +8611,7 @@ diff --git a/apps/system/schelf/locales/sv/schelf.ftl b/apps/system/schelf/local
 +
 +remove-title = Ta bort { $name }?
 +remove-extension = { $name } tas bort från ditt skrivbord.
-+remove-appimage = { $name } och dess fil i { $folder } raderas, inklusive allt du gav appen åtkomst till.
++remove-appimage = { $name } och dess fil i { $folder } raderas, och appens beviljade åtkomst återkallas.
 +remove-app = { $name } tas bort från datorn. Dina filer och inställningar finns kvar.
 +remove-folder = { $name } och dess mapp raderas. Dina filer och inställningar finns kvar.
 +remove-system = { $name } tas bort för alla, inklusive inställningar och data.
@@ -8755,8 +8755,8 @@ diff --git a/apps/system/schelf/cli/locales/sv/cli.ftl b/apps/system/schelf/cli/
 +    paket från Fedora och dina programkällor eller en .rpm-, .AppImage-,
 +    { "." }flatpakref- eller { "." }flatpakrepo-fil. Schelf söker först på schelf.store, sedan på Flathub och därefter hos Fedora.
 +    Om flera alternativ återstår, som en app och ett verktyg med samma namn
-+    på schelf.store, frågar { -schelf }. Appar från schelf.store visar först
-+    vad de kan använda och verktyg visar vem som publicerar dem.
++    på schelf.store, frågar { -schelf }. För appar från schelf.store visas först vad de kan använda och för
++    verktyg vem som publicerar dem.
 +    Du kan skriva add i stället för install.
 +
 +    Paket från Fedora installeras i systemet för alla på datorn och uppdateras
@@ -9361,7 +9361,7 @@ diff --git a/apps/system/schelf/core/locales/sv/core.ftl b/apps/system/schelf/co
 +core-store-extension-needs-luft = { $name } är ett tillägg till { -luft } och behöver därför { -luft }.
 +core-store-needs-luft = { $name } behöver { -luft } { $version } eller senare.
 +core-store-unavailable = { $name } är inte tillgänglig för den här datorn.
-+core-store-needs-review = { $name } kan installeras när schelf.store har godkänt att det körs inuti { -luft }, vilket kräver att det kan { $needs }.
++core-store-needs-review = { $name } kan installeras när schelf.store har godkänt att det körs inuti { -luft }. Det behöver kunna { $needs }.
 +core-store-no-file = { $name } levererades utan en fil för den här datorn.
 +core-store-needs-sabine = Sabine-appar behöver Sabine från github.com/Lantharos/Sabine.
 +core-store-app-needs-sabine = { $name } behöver Sabine från github.com/Lantharos/Sabine.
@@ -9471,7 +9471,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +developer-check-version = Version
 +developer-check-platforms = System
 +developer-check-files = Filer
-+developer-check-attestation = Byggursprung
++developer-check-attestation = Byggets ursprung
 +developer-check-listing = Presentation
 +developer-check-permissions = Behörigheter
 +developer-check-impersonation = Namn och ikon
@@ -9618,7 +9618,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +developer-source-app = Schelf
 +developer-source-cli = Kommandorad
 +developer-source-sabine = Appen själv
-+developer-source-other = Annorstädes
++developer-source-other = Annan källa
 +developer-stats-chart =
 +    { $downloads ->
 +        [yes] Hämtningar och uppdateringar per dag
@@ -9798,13 +9798,13 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +developer-checks-details = Detaljer
 +developer-checks-more-passed =
 +    { $count ->
-+        [one] Ytterligare { $count } godkänd
-+       *[other] Ytterligare { $count } godkända
++        [one] Ytterligare { $count } kontroll godkänd
++       *[other] Ytterligare { $count } kontroller godkända
 +    }
 +developer-checks-all-passed =
 +    { $count ->
-+        [one] Alla { $count } kontroller godkändes
-+       *[other] Alla { $count } godkändes
++        [one] Kontrollen godkändes ({ $count })
++       *[other] Alla { $count } kontroller godkändes
 +    }
 +developer-checks-of = Kontroller av { $version }
 +developer-fix-namespace = Styrk namnrymden som appens ID tillhör och publicera sedan igen.
@@ -9923,7 +9923,7 @@ diff --git a/apps/system/schelf/locales/sv/install.ftl b/apps/system/schelf/loca
 +file-full-access-title = Ge { $name } fullständig åtkomst?
 +file-full-access-description = { $name } begär att få köras utanför en sandlåda: ”{ $reason }” Där kan appen göra allt detta utan att fråga. Du kan senare ta bort den fullständiga åtkomsten på appens sida.
 +file-full-access-confirm = Installera med fullständig åtkomst
-+file-unverified-title = Installera { $name } utan att kontrollera appen?
++file-unverified-title = Installera { $name } utan kontroll?
 +file-unverified-description = Paketet är inte signerat av Fedora eller en programkälla du har lagt till. Installera det bara om du litar på den som gav dig det.
 +file-unverified-fact = Inte verifierad
 +file-for-everyone-fact = Installeras för alla på datorn
@@ -9945,7 +9945,7 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +app-install = Installera
 +app-download = Hämta
 +app-needs-luft = Kräver { -luft } { $version } eller senare. Uppdatera { -luft } i Inställningar för att installera appen.
-+app-needs-review = Kan installeras när schelf.store har godkänt att appen körs inuti { -luft }, vilket kräver att den kan { $needs }.
++app-needs-review = Kan installeras när schelf.store har godkänt att appen körs inuti { -luft }. Den behöver kunna { $needs }.
 +app-newest-needs-luft = Den senaste versionen kräver { -luft } { $version } eller senare.
 +app-runs-on-luft = Körs på { -luft } { $version } och senare
 +app-whats-new = Nyheter i { $version }

@@ -42,8 +42,8 @@ cli-usage-install =
     paket från Fedora och dina programkällor eller en .rpm-, .AppImage-,
     { "." }flatpakref- eller { "." }flatpakrepo-fil. Schelf söker först på schelf.store, sedan på Flathub och därefter hos Fedora.
     Om flera alternativ återstår, som en app och ett verktyg med samma namn
-    på schelf.store, frågar { -schelf }. Appar från schelf.store visar först
-    vad de kan använda och verktyg visar vem som publicerar dem.
+    på schelf.store, frågar { -schelf }. För appar från schelf.store visas först vad de kan använda och för
+    verktyg vem som publicerar dem.
     Du kan skriva add i stället för install.
 
     Paket från Fedora installeras i systemet för alla på datorn och uppdateras

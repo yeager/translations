@@ -36,7 +36,7 @@ developer-check-namespace = Namnrymd
 developer-check-version = Version
 developer-check-platforms = System
 developer-check-files = Filer
-developer-check-attestation = Byggursprung
+developer-check-attestation = Byggets ursprung
 developer-check-listing = Presentation
 developer-check-permissions = Behörigheter
 developer-check-impersonation = Namn och ikon
@@ -183,7 +183,7 @@ developer-stats-by-source = Efter källa
 developer-source-app = Schelf
 developer-source-cli = Kommandorad
 developer-source-sabine = Appen själv
-developer-source-other = Annorstädes
+developer-source-other = Annan källa
 developer-stats-chart =
     { $downloads ->
         [yes] Hämtningar och uppdateringar per dag
@@ -363,13 +363,13 @@ developer-checks-title = Kontroller
 developer-checks-details = Detaljer
 developer-checks-more-passed =
     { $count ->
-        [one] Ytterligare { $count } godkänd
-       *[other] Ytterligare { $count } godkända
+        [one] Ytterligare { $count } kontroll godkänd
+       *[other] Ytterligare { $count } kontroller godkända
     }
 developer-checks-all-passed =
     { $count ->
-        [one] Alla { $count } kontroller godkändes
-       *[other] Alla { $count } godkändes
+        [one] Kontrollen godkändes ({ $count })
+       *[other] Alla { $count } kontroller godkändes
     }
 developer-checks-of = Kontroller av { $version }
 developer-fix-namespace = Styrk namnrymden som appens ID tillhör och publicera sedan igen.
