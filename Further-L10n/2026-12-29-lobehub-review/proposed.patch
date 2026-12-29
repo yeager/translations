@@ -298,6 +298,45 @@
    "lobeBench.case.editor.rules": "Regler",
    "lobeBench.case.editor.rules.hint": "En per rad, som börjar med \"Måste:\" eller \"Får inte:\". Domaren kontrollerar var och en och förklarar varje miss.",
    "lobeBench.case.editor.save": "Spara",
+@@ -832,7 +832,7 @@
+   "lobeBench.sidebar.library": "Fallbibliotek",
+   "lobeBench.sidebar.newBenchmark": "Nytt riktmärke",
+   "lobeBench.sidebar.newExperiment": "Nytt experiment",
+-  "lobeBench.sidebar.overview": "Instrumentbräda",
++  "lobeBench.sidebar.overview": "Instrumentpanel",
+   "lobeBench.sidebar.settings": "Inställningar",
+   "lobeBench.status.aborted": "Avbruten",
+   "lobeBench.status.done": "Klart",
+@@ -912,7 +912,7 @@
+   "run.config.maxSteps.hint": "Varje LLM-samtal eller verktygsanrop av agenten räknas som 1 steg",
+   "run.config.model": "Modell",
+   "run.config.temperature": "Temperatur",
+-  "run.config.timeout": "Timeout",
++  "run.config.timeout": "Tidsgräns",
+   "run.config.timeout.unit": "min",
+   "run.create.advanced": "Avancerade inställningar",
+   "run.create.agent": "Agent",
+@@ -986,7 +986,7 @@
+   "run.running.hint": "Utvärdering pågår, resultat kommer inom kort...",
+   "run.status.aborted": "Avbruten",
+   "run.status.completed": "Slutförd",
+-  "run.status.completed.tooltip": "Löpningen och externa poäng är klara.",
++  "run.status.completed.tooltip": "Körningen och den externa poängsättningen är slutförda.",
+   "run.status.error": "Körfel",
+   "run.status.external": "Väntar på eval",
+   "run.status.external.tooltip": "Agenten har kört klart. Väntar på att ett externt system ska skicka utvärderingsresultat.",
+@@ -994,9 +994,9 @@
+   "run.status.idle": "Inaktiv",
+   "run.status.pending": "Väntar",
+   "run.status.running": "Körs",
+-  "run.status.timeout": "Timeout",
++  "run.status.timeout": "Tidsgräns överskriden",
+   "sidebar.benchmarks": "Riktmärken",
+-  "sidebar.dashboard": "Instrumentbräda",
++  "sidebar.dashboard": "Instrumentpanel",
+   "sidebar.datasets": "Datauppsättningar",
+   "sidebar.datasetsEmpty": "Inga datauppsättningar ännu",
+   "sidebar.experiments": "Experiment",
 --- a/locales/sv-SE/marketAuth.json
 +++ b/locales/sv-SE/marketAuth.json
 @@ -58,7 +58,7 @@
@@ -311,6 +350,15 @@
    "profileSetup.errors.notAuthenticated": "Logga in först",
 --- a/locales/sv-SE/modelProvider.json
 +++ b/locales/sv-SE/modelProvider.json
+@@ -115,7 +115,7 @@
+   "createNewAiProvider.sdkType.title": "Format för begäran",
+   "createNewAiProvider.title": "Skapa anpassad AI-leverantör",
+   "doubaospeech.accessToken.desc": "Endast äldre talkonsol: åtkomsttoken parat med app-ID. Lämna tomt när du använder en API-nyckel",
+-  "doubaospeech.accessToken.placeholder": "Tillgångstoken",
++  "doubaospeech.accessToken.placeholder": "Åtkomsttoken",
+   "doubaospeech.accessToken.title": "Åtkomsttoken (äldre konsol)",
+   "doubaospeech.apiKey.desc": "API Key från den nya Volcengine-talkonsolen (API Key management). Rekommenderad; det har företräde framför App ID + Access Token",
+   "doubaospeech.apiKey.placeholder": "Doubao speech API-nyckel",
 @@ -145,7 +145,7 @@
    "menu.searchProviders": "Sök leverantörer...",
    "menu.sort": "Anpassad sortering",
@@ -657,6 +705,15 @@
    "market.skills.github.entry": "Lägg till från GitHub",
    "market.skills.github.failed.find": "Det gick inte att läsa det här arkivet.",
    "market.skills.github.failed.import": "Kunde inte lägga till färdigheter.",
+@@ -2241,7 +2241,7 @@
+   "settingAgent.submit": "Uppdatera agent",
+   "settingAgent.tag.desc": "Agenttaggar kommer att visas på Marketplace",
+   "settingAgent.tag.placeholder": "Ange tagg",
+-  "settingAgent.tag.title": "Tagga",
++  "settingAgent.tag.title": "Tagg",
+   "settingAgent.title": "Agent info",
+   "settingAgent.tools.close": "Stäng",
+   "settingAgent.tools.connection.connectForAgent": "Anslut en app endast för denna agent",
 @@ -2550,7 +2550,7 @@
    "settingSystem.title": "Systeminställningar",
    "settingSystemTools.appEnvironment.chromium.desc": "Chromium webbläsarmotorversion",
@@ -702,6 +759,28 @@
    "workspace.auditLog.detail.fields.credentialName": "Autentiseringsnamn",
    "workspace.auditLog.detail.fields.credentialType": "Autentiseringstyp",
    "workspace.auditLog.detail.fields.currency": "Valuta",
+--- a/locales/sv-SE/spend.json
++++ b/locales/sv-SE/spend.json
+@@ -18,8 +18,8 @@
+   "table.columns.totalTokens": "Tokenanvändning",
+   "table.columns.trigger.agentSignal.desc": "Bakgrundsarbete Self-evolving gör på konversationer: läser feedback efter varje meddelande, sparar minnen, förfinar färdigheter och nattliga recensioner.",
+   "table.columns.trigger.agentSignal.openSettings": "Öppna Labs → Självutvecklande",
+-  "table.columns.trigger.enums.agent_meta": "Agent profil",
+-  "table.columns.trigger.enums.agent_share": "Agent andel",
++  "table.columns.trigger.enums.agent_meta": "Agentprofil",
++  "table.columns.trigger.enums.agent_share": "Agentandel",
+   "table.columns.trigger.enums.agent_signal": "Agentsignal",
+   "table.columns.trigger.enums.api": "API-anrop",
+   "table.columns.trigger.enums.asr": "Rösttranskription",
+@@ -50,7 +50,7 @@
+   "table.columns.trigger.enums.prompt_rewrite": "Snabb omskrivning",
+   "table.columns.trigger.enums.provider_check": "Providerkontroll",
+   "table.columns.trigger.enums.scheduled": "Schemalagd körning",
+-  "table.columns.trigger.enums.scm": "Dra begäran",
++  "table.columns.trigger.enums.scm": "Pullförfrågan",
+   "table.columns.trigger.enums.semantic_search": "Kunskapssökning",
+   "table.columns.trigger.enums.signup_email_llm_review": "Recension via e-post för registrering",
+   "table.columns.trigger.enums.task": "Uppgift",
 --- a/locales/sv-SE/subscription.json
 +++ b/locales/sv-SE/subscription.json
 @@ -655,7 +655,7 @@
@@ -804,3 +883,20 @@
    "doctor.issue.stale-branch-index": "En avbruten regenerering lämnade detta meddelande som pekade på en gren som inte existerar, och gömde varje svar under det - {{count}} meddelanden.",
    "doctor.notRepairable": "Detta kan inte ångras – innehållet sparades aldrig.",
    "doctor.repair": "Reparera",
+--- a/locales/sv-SE/verify.json
++++ b/locales/sv-SE/verify.json
+@@ -971,11 +971,11 @@
+   "report.plan.requiredEvidence": "Krävs bevis",
+   "report.plan.requiredEvidenceExecution": "från en riktig löprunda",
+   "report.scope.branch": "Gren",
+-  "report.scope.commit": "Begå",
++  "report.scope.commit": "Incheckning",
+   "report.scope.date": "Datum",
+-  "report.scope.entry": "Inträde",
++  "report.scope.entry": "Post",
+   "report.scope.origin": "Öppna konversationen som producerade denna rapport",
+-  "report.scope.pullRequest": "Dra begäran",
++  "report.scope.pullRequest": "Pullförfrågan",
+   "report.scope.pullRequestNumber": "PR #{{number}}",
+   "report.scope.surface": "Yta",
+   "report.sections.checks": "Checkar",
