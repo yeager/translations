@@ -1,0 +1,40 @@
+1800|den vanliga processen för Androids APK-signering
+1801|Signering av förrådsindexet
+1802|När du konfigurerar förrådet bör ett av de första stegen vara att skapa en signeringsnyckel för förrådets index. Då skapas också ett nyckellager, alltså filen som innehåller signeringsnycklarna.
+1803|`fdroid init` skapar automatiskt en ny signeringsnyckel för ett F-Droid-förråd. Du kan också skapa nycklar manuellt på samma sätt som när du skapar [Androids signeringsnycklar](https://developer.android.com/studio/publish/app-signing.html#signing-manually), med ett kommando som detta:
+1805|Ersätt `my.keystore` ovan med namnet på nyckellagerfilen som ska skapas och ”repokey” med ett namn som identifierar förrådsindexets nyckel. Du får ange ett lösenord för nyckellagret och ett för nyckeln. De bör vara olika. Däremellan får du ange identifierande uppgifter som läggs in i certifikatet.
+1806|De två lösenorden du anger hamnar i _config.yml_ som `keystorepass` respektive `keypass`. Sökvägen till nyckellagerfilen anges i `keystore` och aliaset du valde för nyckeln anges i `repo_keyalias` i samma fil.
+1807|APK-signering
+1808|F-Droids verktyg kan automatiskt skapa och hantera APK-signeringsnycklar för varje app som de underhåller. När signeringen av förrådsindexet är konfigurerad återstår bara att ange samma identifierande uppgifter som tidigare i fältet _keydname_ i _config.yml_ för att paketsigneringen ska fungera. En ny nyckel skapas med dessa uppgifter för varje app som byggs. Om en viss app kräver en särskild nyckel kan du åsidosätta detta med inställningarna _keyaliases_.
+1809|För att konfigurera `fdroid publish` gör du följande på samma dator som du kopierar APK-filer till och kör `fdroid update` på. Ange först _keydname_ i _config.yml_, ungefär så här:
+1811|Skapa en katalog som heter _unsigned/_ bredvid katalogerna _metadata/_ och _repo/_. Kör sedan dessa kommandon för att flytta APK-filen på plats med ett nytt namn baserat på _Application ID_ och _Version Code_:
+1813|Paketsignering
+1814|Alla paket som byggs eller distribueras med F-Droids verktyg kan också PGP-signeras med [GnuPG](https://gnupg.org). Det gäller allt från APK-filer till mediefiler. Processen körs med `fdroid gpgsign`. Lägg till `gpghome` och `gpgkey` i _config.yml_ för att konfigurera den. Mer information finns i _examples/config.yml_.
+1815|Maskinvarusäkerhetsmoduler
+1816|Maskinvarusäkerhetsmoduler (HSM) är särskilt utformad maskinvara för säker lagring och användning av kryptografiska nycklar. Privata nycklar kan bara skrivas till lagringen. En privat nyckel kan skrivas till HSM:n men aldrig läsas ut. _fdroidserver_ har stöd för att använda HSM:er för förrådets signeringsnycklar.
+1817|För information om hur du konfigurerar ett F-Droid-förråd för en HSM, se avsnitten om ”smartcard” i _examples/config.yml_, särskilt `keystore` och `smartcardoptions`. Troligen behöver [OpenSC](https://github.com/OpenSC/OpenSC) konfigureras som PKCS11-leverantör för Java. [_hsmwiz_](https://github.com/johndoe31415/hsmwiz) är ett enklare sätt att arbeta med smartkortsbaserade HSM:er som Nitrokey HSM. Både OpenSC och _hsmwiz_ finns i Debian.
+1818|Mer ingående information finns här
+1819|Exempel på konfigurationsfil för _fdroidserver_: [examples/config.yml](https://gitlab.com/fdroid/fdroidserver/-/blob/2.1a0/examples/config.yml#L125)
+1820|[Publicera ett F-Droid-förråd med en maskinvarusäkerhetsmodul]({% post_url 2020-10-05-ntrokey-signing %})
+1821|[Säkerhet på ett USB-minne – löften och problem med maskinvarusäkerhetsmoduler, del ett!](https://guardianproject.info/2014/03/28/security-in-a-thumb-drive-the-promise-and-pain-of-hardware-security-modules-take-one/)
+1822|Snabbguide till att skicka in appar till F-Droid
+1823|Det här är en stegvis guide till att paketera en app för F-Droid. Det verkar vara det bästa sättet att få in en app i förrådet, eftersom du kan skicka en direkt sammanslagningsbegäran med appens metadata och på så sätt underlätta för underhållarna.
+1824|Förberedelser och kontroll av efterlevnad
+1825|Innan du föreslår att en app ska inkluderas bör du noggrant kontrollera att den följer [inkluderingspolicyn](../Inclusion_Policy). Här är en kort checklista.
+1827|När alla dessa krav är uppfyllda bör appen vara redo att inkluderas.
+1828|Metadata hos originalprojektet
+1829|Varje incheckning för en officiell utgåva i appens ursprungliga Git-förråd bör ha en tagg. Om AndroidManifest exempelvis innehåller `versionName: '1.0'` behöver incheckningen taggen `v1.0`. Vi rekommenderar starkt att du också lägger till metadata i appens källkodsförråd
+1835|Om AndroidManifest innehåller `versionCode: 123` bör det finnas en motsvarande förklaring av vad som är nytt i versionen
+1837|Bläddra i katalogen med [metadata för F-Droid-klienten](https://gitlab.com/fdroid/fdroidclient/-/tree/master/metadata/en-US) för att se ett verkligt exempel.
+1838|Andra format och platser för [beskrivningar, grafik och skärmbilder](../All_About_Descriptions_Graphics_and_Screenshots/) stöds också. Katalogen _metadata/en-US_ kan exempelvis i stället heta _fastlane/metadata/android/en-US_.
+1839|Skicka en sammanslagningsbegäran till appens utvecklingsteam om förrådet saknar dessa filer och öppna ett ärende om det saknar versionstaggar. Med dessa metadata på plats får utvecklaren direkt kontroll över dem och uppdateringar och framtida översättningar hämtas automatiskt.
+1804|keytool -genkey -v -keystore my.keystore -alias repokey \\n  -keyalg RSA -keysize 2048 -validity 10000\n
+1810|keydname = "CN=example.com, O=Example Ltd, C=UK"\n
+1812|$ cd /path/to/repobasedir\n$ touch metadata/com.example.app.yml\n$ mkdir unsigned\n$ cp /path/to/app-release-unsigned.apk unsigned/com.example.app_1234.apk\n$ fdroid publish --verbose\n$ fdroid update --verbose\n$ fdroid deploy --verbose\n
+1830|_fastlane/metadata/android/en-US/short_description.txt_ (färre än 80 tecken, ingen avslutande punkt)
+1831|_fastlane/metadata/android/en-US/full_description.txt_
+1832|_fastlane/metadata/android/en-US/images/icon.png_
+1833|_fastlane/metadata/android/en-US/images/phoneScreenshots/1.png_
+1834|_fastlane/metadata/android/en-US/images/phoneScreenshots/2.png_
+1836|_fastlane/metadata/android/en-US/changelogs/123.txt_ (högst 500 tecken)
+1826|1. Appen bör ha ett offentligt källkodsförråd och en licensfil för fri programvara. Kontrollera\n  att förrådet innehåller den riktiga, aktuella källkoden\n  och inte bara några platshållarfiler.\n2. Appen bör bara ha fria beroenden med öppen källkod. Firebase och GMS är tydliga exempel\n  på bibliotek som inte accepteras. Om appen kan fungera, åtminstone delvis, utan dem\n  bör du skapa en byggvariant eller version utan dem.\n  Byggverktygen bör också vara fria. Om en proprietär IDE krävs kan appen inte\n  inkluderas. F-Droid bygger ändå med kommandoradsverktyg och bygganvisningar hjälper bidragsgivarna.\n3. Appens upphovsperson har informerats och motsätter sig inte inkluderingen. Om du\n  inte är upphovspersonen bör du öppna ett ärende i appens förråd och be upphovspersonen om\n  tillstånd.\n4. [Metadatafilerna för beskrivningarna](../All_About_Descriptions_Graphics_and_Screenshots)\n  har lagts till i förrådet. Det är en enkel struktur med textfiler och bilder som alltid\n  bör läggas till före inkluderingen. Mappstrukturen följer Fastlane/Triple-T, men\n  själva verktygen behövs inte.\n
