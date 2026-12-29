@@ -1,45 +1,49 @@
-# Dawarich Swedish localization draft
+# Dawarich Swedish localization
 
-The 14 Swedish Rails YAML catalogs correspond to the English locale files
-in `upstream/config/locales` from the dev branch. Source commit
-`6473705a4a38d82a216b20874826ab489aa78990`.
+The source is Dawarich commit `6473705a4a38d82a216b20874826ab489aa78990`.
+The Swedish catalog contains 4,886 strings across 15 Rails locale files.
+The main catalog is in `main-draft/sv.yml` and the supplementary catalogs
+are in `proposed/config/locales/`.
 
-The proposed files are under `proposed/config/locales`. Swedish is not yet
-registered in the upstream `config.i18n.available_locales` list. A future
-integration also needs Swedish locale registration and verification of the
-language selector. These files have not been submitted.
+## Integration
+
+`integration/config/` contains the assembled locale files and the change to
+register Swedish in Rails. `integration.patch` applies to the pinned source
+commit. The locale selector reads `language_name` and `language_flag` from
+the catalog. The Swedish values are Svenska and se. The source also requires
+the literal name “Suggested place” to unlock automatic place naming, so that
+name remains unchanged in the relevant instruction.
+
+The patch passed `git apply --check` against the pinned source tree. No
+Dawarich runtime, browser UI, or full Rails test suite has been run. The patch
+has not been submitted upstream.
 
 ## Review and validation
 
-The source-target table in `qa/source-target.tsv` contains all 628 entries.
-Contextual corrections addressed the achievements, collections, geofencing,
-annual summary, account, map notes and trip controls. Project terms are in
-`terminology.tsv`. FOSS termbank alternatives are in
-`qa/termbank-matches.tsv`. The review scripts document the targeted edits.
+The main catalog has a first contextual pass recorded in
+`qa/main-draft-review.tsv`. Earlier drafts used translation memory and a local
+Argos model. Contextual edits are recorded in `review-scripts/`. The
+supplementary source and target pairs are in `qa/source-target.tsv`. These
+records do not represent independent native-speaker approval.
 
-Run `bash qa/run.sh` with Python, PyYAML, l10n-lint, svlang, Hunspell with
-sv_SE and gettext installed. This regenerates the validation representations
-and reports. The source and target placeholder check also covers Rails date
-formats. The generated PO is for validation only. Hunspell and svlang flag
-technical terms and long sentences for review. A passing format check cannot
-establish translation accuracy. Rails runtime and UI behavior have not been
-tested.
+The project terminology list is `terminology.tsv`. FOSS termbank matches and
+alternatives are recorded in `qa/termbank-matches.tsv`.
 
-## Main catalog
+Run the following with Python, PyYAML, l10n-lint, svlang, Hunspell with sv_SE,
+and gettext installed.
 
-The separate `main-draft/sv.yml` covers the 4,258 string leaves in upstream
-`config/locales/en.yml`. It is an **unapproved draft**. Exact translation-memory
-matches, the locally installed Argos English–Swedish model and selected
-contextual corrections were used. The row-level origin and review status are
-in `qa/main-draft-review.tsv`. As of this review, 1,935 rows are context reviewed, 339 have term review
-pending context review, and 1,984 remain pending. Service, account, place,
-year-end digest, import and sharing messages were included in the latest passes. Related
-catalog wording and repetition cleanup were also used and require checking.
+```sh
+bash qa/run.sh
+bash qa/run-main.sh
+python3 qa/build-integration.py
+python3 qa/check-integration.py
+```
 
-The main draft has zero placeholder mismatches. l10n-lint, svlang, Hunspell,
-gettext format validation and consistency checks were run. These checks do
-not establish semantic accuracy. Sensitive privacy and account messages need
-further review. The draft must not be submitted as a finished translation.
-
-The generation scripts in `review-scripts/` depend on the locally installed
-Argos model and translation memories. Running them can overwrite edits.
+The format, placeholder, l10n-lint and consistency checks pass for both
+catalog groups. The integration check verifies key coverage, YAML uniqueness
+and interpolation across all 15 files. svlang and Hunspell report heuristic
+findings, including technical identifiers and long sentences. Their reports
+are in `qa/` and are not evidence of semantic approval. Gettext reports
+missing optional metadata in the generated validation-only PO headers.
+The source snapshot and integration patch should be rechecked against
+upstream before submission.

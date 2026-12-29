@@ -34,7 +34,7 @@ admin.settings.show.providers.photon	Open-source geocoder. Use a hosted server o
 admin.settings.show.providers.geoapify	Hosted service. Needs an API key.	Driftad tjänst. Kräver API-nyckel.	Contextual correction	context reviewed
 admin.settings.show.providers.nominatim	OpenStreetMap's geocoder, usually on your own server.	OpenStreetMaps geokodare, vanligen på en egen server.	Contextual correction	context reviewed
 admin.settings.show.providers.locationiq	Hosted service. Needs an API key.	Driftad tjänst. Kräver API-nyckel.	Contextual correction	context reviewed
-admin.settings.show.points.title	Points	Punkter	Shared terminology correction	term reviewed, context pending
+admin.settings.show.points.title	Points	Punkter	Contextual correction	context reviewed
 admin.settings.show.map_matching.title	Map matching	Kartmatchning	Contextual correction	context reviewed
 admin.settings.show.map_matching.description	Show tracks along roads. Original GPS data stays unchanged.	Visa spår längs vägar. Ursprungliga GPS-data ändras inte.	Contextual correction	context reviewed
 admin.settings.show.map_matching.example_alt	A recorded path and the same path following roads	En registrerad väg och samma väg anpassad till vägnätet	Contextual correction	context reviewed
@@ -45,18 +45,18 @@ admin.settings.show.map_matching.provider_privacy	The selected service receives 
 admin.settings.show.map_matching.test	Test connection	Testa anslutning	Contextual correction	context reviewed
 admin.settings.show.map_matching.testing	Testing…	Testar…	Contextual correction	context reviewed
 admin.settings.show.map_matching.test_hint	ChibiGeo: a successful test uses one request.	ChibiGeo: ett lyckat test använder en begäran.	Contextual correction	context reviewed
-admin.settings.show.imports.title	Imports	Importer	Shared terminology correction	term reviewed, context pending
+admin.settings.show.imports.title	Imports	Importer	Contextual correction	context reviewed
 admin.settings.show.fields.geocoding_use_map_matching	Use map matching settings when no geocoder is configured	Använd kartmatchningsinställningarna när ingen geokodare har konfigurerats	Contextual correction	context reviewed
 admin.settings.show.fields.geocoding_use_map_matching_hint	Uses Atlas or ChibiGeo for address lookups and place searches. Set a Photon host or another geocoder to override it.	Använder Atlas eller ChibiGeo för adressuppslag och platssökning. Ange en Photon-värd eller en annan geokodare för att åsidosätta detta.	Contextual correction	context reviewed
 admin.settings.show.fields.photon_api_host	Host	Värd	Contextual correction	context reviewed
-admin.settings.show.fields.photon_api_key	API key	API-nyckel	Shared terminology correction	term reviewed, context pending
+admin.settings.show.fields.photon_api_key	API key	API-nyckel	Contextual correction	context reviewed
 admin.settings.show.fields.photon_api_use_https	Use HTTPS	Använd HTTPS	Contextual correction	context reviewed
 admin.settings.show.fields.photon_api_language	Language	Språk	Contextual correction	context reviewed
 admin.settings.show.fields.nominatim_api_host	Host	Värd	Contextual correction	context reviewed
-admin.settings.show.fields.nominatim_api_key	API key	API-nyckel	Shared terminology correction	term reviewed, context pending
+admin.settings.show.fields.nominatim_api_key	API key	API-nyckel	Contextual correction	context reviewed
 admin.settings.show.fields.nominatim_api_use_https	Use HTTPS	Använd HTTPS	Contextual correction	context reviewed
-admin.settings.show.fields.geoapify_api_key	API key	API-nyckel	Shared terminology correction	term reviewed, context pending
-admin.settings.show.fields.locationiq_api_key	API key	API-nyckel	Shared terminology correction	term reviewed, context pending
+admin.settings.show.fields.geoapify_api_key	API key	API-nyckel	Contextual correction	context reviewed
+admin.settings.show.fields.locationiq_api_key	API key	API-nyckel	Contextual correction	context reviewed
 admin.settings.show.fields.reverse_geocoding_rps	Requests per second	Begäranden per sekund	Contextual correction	context reviewed
 admin.settings.show.fields.store_geodata	Geocode new points immediately	Geokoda nya punkter omedelbart	Contextual correction	context reviewed
 admin.settings.show.fields.map_matching_provider	Map matching provider	Leverantör för kartmatchning	Contextual correction	context reviewed
@@ -107,23 +107,23 @@ admin.settings.test_map_matching.not_configured	Save the Atlas or Valhalla URL, 
 admin.settings.test_map_matching.success	Map matching service %{version} is ready.	Kartmatchningstjänsten %{version} är redo.	Contextual correction	context reviewed
 admin.settings.test_map_matching.routing_unavailable	Map matching service %{version} responded, but its routing capability is not ready.	Kartmatchningstjänsten %{version} svarade, men routningsfunktionen är inte redo.	Contextual correction	context reviewed
 admin.settings.test_map_matching.failure	Map matching connection failed (%{error}).	Anslutningen till kartmatchningstjänsten misslyckades (%{error}).	Contextual correction	context reviewed
-activerecord.errors.models.service_setting.host_required	%{provider} needs a host. Enter your instance's hostname, for example photon.example.com.	%{provider} behöver en värd. Ange ditt instans värdnamn, till exempel photon.example.com.	Argos segmented, review required	pending
-activerecord.errors.models.service_setting.host_invalid	The host must be a bare hostname with an optional port or path — no http:// prefix, no spaces.	Värden måste vara en bar värdnamn med en valfri port eller väg - ingen http:// prefix, inga utrymmen.	Argos en-sv	pending
-activerecord.errors.models.service_setting.host_blocked	This host cannot be used: %{reason}	Denna värd kan inte användas: %{reason}	Argos segmented, review required	pending
-activerecord.errors.models.service_setting.api_key_required	%{provider} needs an API key.	%{provider} behöver en API nyckel.	Argos segmented, review required	pending
+activerecord.errors.models.service_setting.host_required	%{provider} needs a host. Enter your instance's hostname, for example photon.example.com.	%{provider} kräver en värd. Ange värdnamnet för din instans, till exempel photon.example.com.	Contextual correction	context reviewed
+activerecord.errors.models.service_setting.host_invalid	The host must be a bare hostname with an optional port or path — no http:// prefix, no spaces.	Ange endast ett värdnamn med eventuell port eller sökväg, utan prefixet http:// eller blanksteg.	Contextual correction	context reviewed
+activerecord.errors.models.service_setting.host_blocked	This host cannot be used: %{reason}	Den här värden kan inte användas: %{reason}	Contextual correction	context reviewed
+activerecord.errors.models.service_setting.api_key_required	%{provider} needs an API key.	%{provider} kräver en API-nyckel.	Contextual correction	context reviewed
 activerecord.errors.models.service_setting.chibigeo_api_key_required	ChibiGeo needs an API key. The free Hobby plan includes 2,500 lookups per day — get your key at chibigeo.com.	ChibiGeo behöver en API-nyckel. Den kostnadsfria Hobby-planen omfattar 2 500 sökningar per dag. Hämta din nyckel på chibigeo.com.	Contextual correction	context reviewed
 language_name	English	Svenska	Contextual correction	context reviewed
-language_flag	gb	gb	Argos en-sv	pending
+language_flag	gb	se	Contextual correction	context reviewed
 auth.account_links.challenge.link_provider_to_your_dawarich_account	Link %{provider} to your Dawarich account	Länka %{provider} till ditt Dawarich-konto	Contextual correction	context reviewed
 auth.account_links.challenge.existing_account_link_instructions_html	We found an existing Dawarich account for %{email}. Enter your password to link your %{provider} identity to that account and sign in.	Vi hittade ett befintligt Dawarich-konto för %{email}. Ange ditt lösenord för att länka din %{provider}-identitet till kontot och logga in.	Contextual correction	context reviewed
-auth.account_links.challenge.link	Link	Länk	Argos en-sv	pending
+auth.account_links.challenge.link	Link	Länka	Contextual correction	context reviewed
 auth.account_links.challenge.to_your_dawarich_account	to your Dawarich account	till ditt Dawarich-konto	Contextual correction	context reviewed
 auth.account_links.challenge.we_found_an_existing_dawarich_account_for	We found an existing Dawarich account for	Vi hittade ett befintligt Dawarich-konto för	Contextual correction	context reviewed
 auth.account_links.challenge.enter_your_password_to_link_your	. Enter your password to link your	. Ange ditt lösenord för att länka din	Contextual correction	context reviewed
 auth.account_links.challenge.identity_to_that_account_and_sign_in	identity to that account and sign in.	-identitet till det kontot och logga in.	Contextual correction	context reviewed
-auth.account_links.challenge.current_password	Current password	Nuvarande lösenord	Shared terminology correction	term reviewed, context pending
-auth.account_links.challenge.or	or	eller	Argos en-sv	pending
-auth.account_links.challenge.forgot_your_password	Forgot your password?	Glömt ditt lösenord?	Shared terminology correction	term reviewed, context pending
+auth.account_links.challenge.current_password	Current password	Nuvarande lösenord	Contextual correction	context reviewed
+auth.account_links.challenge.or	or	eller	Contextual correction	context reviewed
+auth.account_links.challenge.forgot_your_password	Forgot your password?	Glömt ditt lösenord?	Contextual correction	context reviewed
 auth.account_links.challenge.email_me_a_confirmation_link_instead	Email me a confirmation link instead	Skicka mig en bekräftelselänk via e-post i stället	Contextual correction	context reviewed
 auth.account_links.challenge.reset_it	Reset it	Återställ det	Contextual correction	context reviewed
 auth.account_links.challenge.go_back_to_sign_in	go back to sign in	gå tillbaka till inloggningen	Contextual correction	context reviewed
@@ -307,23 +307,23 @@ families.getting_started.email_address	Email address	E-postadress	Contextual cor
 families.getting_started.invite	Invite	Bjud in	Contextual correction	context reviewed
 families.location_sharing_toggle.live_location	Live location:	Liveposition:	Contextual correction	context reviewed
 families.location_sharing_toggle.always	Always	Alltid	Contextual correction	context reviewed
-families.location_sharing_toggle.hour	1 hour	1 timme	Shared terminology correction	term reviewed, context pending
-families.location_sharing_toggle.hours	6 hours	6 timmar	Shared terminology correction	term reviewed, context pending
+families.location_sharing_toggle.hour	1 hour	1 timme	Contextual correction	context reviewed
+families.location_sharing_toggle.hours	6 hours	6 timmar	Contextual correction	context reviewed
 families.location_sharing_toggle.hours_2	12 hours	12 timmar	Contextual correction	context reviewed
-families.location_sharing_toggle.hours_3	24 hours	24 timmar	Shared terminology correction	term reviewed, context pending
+families.location_sharing_toggle.hours_3	24 hours	24 timmar	Contextual correction	context reviewed
 families.location_sharing_toggle.expires_in	Expires in	Upphör om	Contextual correction	context reviewed
 families.location_sharing_toggle.location_history	Location history:	Platshistorik:	Contextual correction	context reviewed
 families.location_sharing_toggle.last_24_hours	Last 24 hours	Senaste 24 timmarna	Contextual correction	context reviewed
-families.location_sharing_toggle.last_7_days	Last 7 days	Senaste 7 dagarna	Shared terminology correction	term reviewed, context pending
+families.location_sharing_toggle.last_7_days	Last 7 days	Senaste 7 dagarna	Contextual correction	context reviewed
 families.location_sharing_toggle.last_30_days	Last 30 days	Senaste 30 dagarna	Contextual correction	context reviewed
 families.location_sharing_toggle.since_sharing_started	Since sharing started	Sedan delningen började	Contextual correction	context reviewed
 families.location_sharing_toggle.a_separate_setting_from_live_location_when_on_family_can	A separate setting from live location. When on, family can view your recent track — not just your current position — on the new map (v2). Only points recorded after you enable this are ever shared.	En separat inställning från livepositionen. När den är aktiverad kan familjen se ditt senaste spår, inte bara din nuvarande position, på den nya kartan (v2). Endast punkter som registreras efter att du aktiverat detta delas.	Contextual correction	context reviewed
 families.location_sharing_toggle.expires_in_time	Expires in %{time}	Upphör om %{time}	Contextual correction	context reviewed
-families.edit.delete_family	Delete Family	Radera familj	Shared terminology correction	term reviewed, context pending
+families.edit.delete_family	Delete Family	Radera familj	Contextual correction	context reviewed
 families.edit.are_you_sure_you_want_to_delete_this_family_this	Are you sure you want to delete this family? This action cannot be undone.	Vill du verkligen radera familjen? Åtgärden går inte att ångra.	Contextual correction	context reviewed
 families.edit.back_to_family	← Back to Family	← Tillbaka till familjen	Contextual correction	context reviewed
-families.edit.members	Members	Medlemmar	Shared terminology correction	term reviewed, context pending
-families.edit.cancel	Cancel	Avbryt	Shared terminology correction	term reviewed, context pending
+families.edit.members	Members	Medlemmar	Contextual correction	context reviewed
+families.edit.cancel	Cancel	Avbryt	Contextual correction	context reviewed
 families.edit.editing_family	Editing Family	Redigerar familj	Contextual correction	context reviewed
 families.edit.member_count.one	%{count} member	%{count} medlem	Contextual correction	context reviewed
 families.edit.member_count.other	%{count} members	%{count} medlemmar	Contextual correction	context reviewed
@@ -333,44 +333,44 @@ families.edit.creator	Created by	Skapad av	Contextual correction	context reviewe
 families.edit.error_title	There were problems with your submission:	Det fanns problem med det du skickade in.	Contextual correction	context reviewed
 families.edit.family_info	Family Information	Familjeinformation	Contextual correction	context reviewed
 families.edit.last_updated	Last updated	Senast uppdaterad	Contextual correction	context reviewed
-families.edit.members_count	Members	Medlemmar	Shared terminology correction	term reviewed, context pending
+families.edit.members_count	Members	Medlemmar	Contextual correction	context reviewed
 families.edit.name_help	Choose a name that all family members will recognize.	Välj ett namn som alla familjemedlemmar känner igen.	Contextual correction	context reviewed
 families.edit.save_changes	Save Changes	Spara ändringar	Contextual correction	context reviewed
 families.edit.title	Edit Family	Redigera familj	Contextual correction	context reviewed
 families.lapsed.family_plan_no_longer_active	Family plan no longer active	Family-planen är inte längre aktiv	Contextual correction	context reviewed
 families.lapsed.your_family_plan_is_no_longer_active_so_family_features	Your Family plan is no longer active, so family features are paused for everyone. Your family and its members are kept — renewing restores full access.	Din Family-plan är inte längre aktiv, så familjefunktionerna är pausade för alla. Familjen och dess medlemmar finns kvar. Förnya planen för att återställa full åtkomst.	Contextual correction	context reviewed
 families.lapsed.your_family_s_plan_is_no_longer_active_so_family	Your family's plan is no longer active, so family features are paused. They come back when the family owner renews — you don't need a subscription of your own.	Familjens plan är inte längre aktiv, så familjefunktionerna är pausade. De återkommer när familjeägaren förnyar planen. Du behöver ingen egen prenumeration.	Contextual correction	context reviewed
-families.lapsed.members	Members	Medlemmar	Shared terminology correction	term reviewed, context pending
+families.lapsed.members	Members	Medlemmar	Contextual correction	context reviewed
 families.lapsed.remove	Remove	Ta bort	Contextual correction	context reviewed
 families.lapsed.your_location_sharing	Your location sharing	Din platsdelning	Contextual correction	context reviewed
-families.lapsed.delete_family	Delete Family	Radera familj	Shared terminology correction	term reviewed, context pending
+families.lapsed.delete_family	Delete Family	Radera familj	Contextual correction	context reviewed
 families.lapsed.leave_family	Leave Family	Lämna familjen	Contextual correction	context reviewed
 families.lapsed.renew_family_plan	Renew Family plan	Förnya Family-planen	Contextual correction	context reviewed
 families.lapsed.view_pending_invitations	View pending invitations	Visa väntande inbjudningar	Contextual correction	context reviewed
 families.lapsed.delete_this_family_this_cannot_be_undone	Delete this family? This cannot be undone.	Radera familjen? Det går inte att ångra.	Contextual correction	context reviewed
 families.lapsed.are_you_sure_you_want_to_leave_this_family	Are you sure you want to leave this family?	Vill du verkligen lämna familjen?	Contextual correction	context reviewed
-families.lapsed.family	Family	Familj	Shared terminology correction	term reviewed, context pending
+families.lapsed.family	Family	Familj	Contextual correction	context reviewed
 families.lapsed.remove_email_from_the_family	Remove %{email} from the family?	Ta bort %{email} från familjen?	Contextual correction	context reviewed
-families.show.edit	Edit	Redigera	Shared terminology correction	term reviewed, context pending
+families.show.edit	Edit	Redigera	Contextual correction	context reviewed
 families.show.invite	Invite	Bjud in	Contextual correction	context reviewed
 families.show.members_middot_created	members · Created	medlemmar · Skapad	Contextual correction	context reviewed
 families.show.no_family_members_are_sharing_their_location	No family members are sharing their location	Ingen familjemedlem delar sin position	Contextual correction	context reviewed
 families.show.your_sharing	Your Sharing	Din delning	Contextual correction	context reviewed
-families.show.members	Members	Medlemmar	Shared terminology correction	term reviewed, context pending
+families.show.members	Members	Medlemmar	Contextual correction	context reviewed
 families.show.owner	Owner	Ägare	Contextual correction	context reviewed
 families.show.you	You	Du	Contextual correction	context reviewed
 families.show.sharing	Sharing	Delar	Contextual correction	context reviewed
 families.show.middot	·	·	Contextual correction	context reviewed
-families.show.ago	ago	sedan	Shared terminology correction	term reviewed, context pending
+families.show.ago	ago	sedan	Contextual correction	context reviewed
 families.show.not_sharing	Not sharing	Delar inte	Contextual correction	context reviewed
 families.show.requested	Requested	Begärd	Contextual correction	context reviewed
 families.show.remove	Remove	Ta bort	Contextual correction	context reviewed
 families.show.invitations	Invitations	Inbjudningar	Contextual correction	context reviewed
-families.show.invited	Invited	Inbjuden	Shared terminology correction	term reviewed, context pending
+families.show.invited	Invited	Inbjuden	Contextual correction	context reviewed
 families.show.ago_middot_expires	ago · expires	sedan · upphör	Contextual correction	context reviewed
 families.show.family_at_capacity	Family full (%{count}/%{max} members)	Familjen är full (%{count}/%{max} medlemmar)	Contextual correction	context reviewed
 families.show.leave_family	Leave Family	Lämna familjen	Contextual correction	context reviewed
-families.show.delete_family	Delete Family	Radera familj	Shared terminology correction	term reviewed, context pending
+families.show.delete_family	Delete Family	Radera familj	Contextual correction	context reviewed
 families.show.request	Request	Begär	Contextual correction	context reviewed
 families.show.cancel_this_invitation	Cancel this invitation?	Avbryta inbjudan?	Contextual correction	context reviewed
 families.show.email_address	Email address	E-postadress	Contextual correction	context reviewed
@@ -433,24 +433,24 @@ family.invitations.show.already_have_an_account	Already have an account?	Har du 
 family.invitations.show.sign_in_to_accept_invitation	Sign in to accept invitation	Logga in för att acceptera inbjudan	Contextual correction	context reviewed
 family.invitations.show.open_in_the_dawarich_app	Open in the Dawarich app	Öppna i Dawarich-appen	Contextual correction	context reviewed
 family.invitations.show.not_interested_you_can_simply_close_this_page	Not interested? You can simply close this page.	Inte intresserad? Du kan helt enkelt stänga sidan.	Contextual correction	context reviewed
-family.invitations.index.invited	Invited	Inbjuden	Shared terminology correction	term reviewed, context pending
-family.invitations.index.expires	Expires	Upphör att gälla	Shared terminology correction	term reviewed, context pending
+family.invitations.index.invited	Invited	Inbjuden	Contextual correction	context reviewed
+family.invitations.index.expires	Expires	Förfaller	Contextual correction	context reviewed
 family.invitations.index.view	View	Visa	Contextual correction	context reviewed
 family.invitations.index.are_you_sure_you_want_to_cancel_this_invitation	Are you sure you want to cancel this invitation?	Vill du verkligen avbryta inbjudan?	Contextual correction	context reviewed
-family.invitations.index.cancel	Cancel	Avbryt	Shared terminology correction	term reviewed, context pending
-family.location_requests.show.location_request	Location Request	Platsförfrågan	Shared terminology correction	term reviewed, context pending
+family.invitations.index.cancel	Cancel	Avbryt	Contextual correction	context reviewed
+family.location_requests.show.location_request	Location Request	Positionsförfrågan	Contextual correction	context reviewed
 family.location_requests.show.requested_by	Requested by	Begärd av	Contextual correction	context reviewed
 family.location_requests.show.requested	Requested	Begärd	Contextual correction	context reviewed
-family.location_requests.show.ago	ago	sedan	Shared terminology correction	term reviewed, context pending
-family.location_requests.show.expires	Expires	Upphör att gälla	Shared terminology correction	term reviewed, context pending
+family.location_requests.show.ago	ago	sedan	Contextual correction	context reviewed
+family.location_requests.show.expires	Expires	Förfaller	Contextual correction	context reviewed
 family.location_requests.show.from_now	from now	från och med nu	Contextual correction	context reviewed
 family.location_requests.show.share_location_for	Share location for	Dela position i	Contextual correction	context reviewed
-family.location_requests.show.hour	1 hour	1 timme	Shared terminology correction	term reviewed, context pending
-family.location_requests.show.hours	6 hours	6 timmar	Shared terminology correction	term reviewed, context pending
+family.location_requests.show.hour	1 hour	1 timme	Contextual correction	context reviewed
+family.location_requests.show.hours	6 hours	6 timmar	Contextual correction	context reviewed
 family.location_requests.show.hours_2	12 hours	12 timmar	Contextual correction	context reviewed
-family.location_requests.show.hours_3	24 hours	24 timmar	Shared terminology correction	term reviewed, context pending
+family.location_requests.show.hours_3	24 hours	24 timmar	Contextual correction	context reviewed
 family.location_requests.show.permanently	Permanently	Permanent	Contextual correction	context reviewed
-family.location_requests.show.expired	Expired	Utgången	Shared terminology correction	term reviewed, context pending
+family.location_requests.show.expired	Expired	Har förfallit	Contextual correction	context reviewed
 family.location_requests.show.accepted	Accepted	Accepterad	Contextual correction	context reviewed
 family.location_requests.show.declined	Declined	Avböjd	Contextual correction	context reviewed
 family.location_requests.show.responded	Responded	Besvarad	Contextual correction	context reviewed
@@ -484,7 +484,7 @@ family_mailer.invitation.important	⏰ Important:	⏰ Viktigt:	Contextual correc
 family_mailer.invitation.this_invitation_will_expire_in_7_days	This invitation will expire in 7 days.	Inbjudan upphör att gälla om 7 dagar.	Contextual correction	context reviewed
 family_mailer.invitation.if_you_don_t_have_a_dawarich_account_yet_you	If you don't have a Dawarich account yet, you'll be able to create one when you accept the invitation.	Om du inte har ett Dawarich-konto ännu kan du skapa ett när du accepterar inbjudan.	Contextual correction	context reviewed
 family_mailer.invitation.if_you_didn_t_expect_this_invitation_you_can_safely	If you didn't expect this invitation, you can safely ignore this email.	Om du inte väntade dig den här inbjudan kan du bortse från mejlet.	Contextual correction	context reviewed
-family_mailer.invitation.best_regards	Best regards,	Vänliga hälsningar,	Shared terminology correction	term reviewed, context pending
+family_mailer.invitation.best_regards	Best regards,	Med vänlig hälsning,	Contextual correction	context reviewed
 family_mailer.invitation.evgenii_from_dawarich	Evgenii from Dawarich	Evgenii från Dawarich	Contextual correction	context reviewed
 family_mailer.invitation.accept_invitation	Accept Invitation	Acceptera inbjudan	Contextual correction	context reviewed
 family_mailer.invitation.share_your_current_location_with_family_members_2	• Share your current location with family members	• Dela din aktuella position med familjemedlemmar	Contextual correction	context reviewed
@@ -493,14 +493,14 @@ family_mailer.invitation.stay_connected_with_your_loved_ones_2	• Stay connecte
 family_mailer.invitation.control_your_privacy_with_full_sharing_controls_2	• Control your privacy with full sharing controls	• Styra din integritet med full kontroll över delningen	Contextual correction	context reviewed
 family_mailer.invitation.accept_your_invitation_here	Accept your invitation here:	Acceptera inbjudan här:	Contextual correction	context reviewed
 family_mailer.invitation.important_this_invitation_will_expire_in_7_days	IMPORTANT: This invitation will expire in 7 days.	VIKTIGT: Inbjudan upphör att gälla om 7 dagar.	Contextual correction	context reviewed
-family_mailer.location_request.location_request	Location Request	Platsförfrågan	Shared terminology correction	term reviewed, context pending
+family_mailer.location_request.location_request	Location Request	Positionsförfrågan	Contextual correction	context reviewed
 family_mailer.location_request.hi_there	Hi there!	Hej!	Contextual correction	context reviewed
 family_mailer.location_request.is_requesting_your_location_on_dawarich	is requesting your location on Dawarich.	begär din position på Dawarich.	Contextual correction	context reviewed
 family_mailer.location_request.you_can_review_this_request_and_choose_to_accept_or	You can review this request and choose to accept or decline it. If you accept, you can select how long to share your location (1 hour, 6 hours, 12 hours, 24 hours, or permanently).	Du kan granska begäran och välja att acceptera eller avböja den. Om du accepterar kan du välja hur länge positionen ska delas (1 timme, 6 timmar, 12 timmar, 24 timmar eller permanent).	Contextual correction	context reviewed
 family_mailer.location_request.important	⏰ Important:	⏰ Viktigt:	Contextual correction	context reviewed
 family_mailer.location_request.this_request_will_expire_in_24_hours_if_not_acted	This request will expire in 24 hours if not acted upon.	Begäran upphör att gälla om 24 timmar om du inte svarar.	Contextual correction	context reviewed
 family_mailer.location_request.if_you_don_t_want_to_share_your_location_simply	If you don't want to share your location, simply ignore this request or decline it.	Om du inte vill dela din position kan du ignorera eller avböja begäran.	Contextual correction	context reviewed
-family_mailer.location_request.best_regards	Best regards,	Vänliga hälsningar,	Shared terminology correction	term reviewed, context pending
+family_mailer.location_request.best_regards	Best regards,	Med vänlig hälsning,	Contextual correction	context reviewed
 family_mailer.location_request.evgenii_from_dawarich	Evgenii from Dawarich	Evgenii från Dawarich	Contextual correction	context reviewed
 family_mailer.location_request.location_request_hi_there	Location Request ================ Hi there!	Platsförfrågan ================ Hej!	Contextual correction	context reviewed
 family_mailer.location_request.is_requesting_your_location_on_dawarich_you_can_review_this	is requesting your location on Dawarich. You can review this request and choose to accept or decline it. If you accept, you can select how long to share your location (1 hour, 6 hours, 12 hours, 24 hours, or permanently). View Request:	begär din position på Dawarich. Du kan granska begäran och välja att acceptera eller avböja den. Om du accepterar kan du välja hur länge positionen ska delas (1 timme, 6 timmar, 12 timmar, 24 timmar eller permanent)	Contextual correction	context reviewed
@@ -527,7 +527,7 @@ family_mailer.member_joined.stay_connected_with_your_growing_family	Stay connect
 family_mailer.member_joined.manage_family_members_and_settings_from_your_family_page	Manage family members and settings from your family page	Hantera familjemedlemmar och inställningar från familjesidan	Contextual correction	context reviewed
 family_mailer.member_joined.tip	💡 Tip:	💡 Tips:	Contextual correction	context reviewed
 family_mailer.member_joined.you_can_manage_your_family_members_and_privacy_settings_at	You can manage your family members and privacy settings at any time from your family dashboard.	Du kan när som helst hantera familjemedlemmar och integritetsinställningar från familjens instrumentpanel.	Contextual correction	context reviewed
-family_mailer.member_joined.best_regards	Best regards,	Vänliga hälsningar,	Shared terminology correction	term reviewed, context pending
+family_mailer.member_joined.best_regards	Best regards,	Med vänlig hälsning,	Contextual correction	context reviewed
 family_mailer.member_joined.evgenii_from_dawarich	Evgenii from Dawarich	Evgenii från Dawarich	Contextual correction	context reviewed
 family_mailer.member_joined.great_news_someone_joined_your_family_2	Great news! Someone joined your family!	Goda nyheter! Någon har gått med i din familj!	Contextual correction	context reviewed
 family_mailer.member_joined.stay_connected_with_your_growing_family_2	• Stay connected with your growing family	• Hålla kontakten med din växande familj	Contextual correction	context reviewed
@@ -655,35 +655,35 @@ insights.time_shares.trip	On a trip	På resa	Contextual correction	context revie
 insights.time_shares.untracked	Untracked	Inte spårat	Contextual correction	context reviewed
 insights.time_shares.places	Other places	Andra platser	Contextual correction	context reviewed
 insights.time_shares.moving	Moving	I rörelse	Contextual correction	context reviewed
-insights.time_shares.no_data	No data	Inga data	Shared terminology correction	term reviewed, context pending
+insights.time_shares.no_data	No data	Inga data	Contextual correction	context reviewed
 insights.time_shares.by_time	by time	efter tid	Contextual correction	context reviewed
 insights.time_shares.note	Days and hours come from your visits, tracks, trips and the places you lived.	Dagar och timmar beräknas utifrån dina besök, spår, resor och platserna där du bodde.	Contextual correction	context reviewed
 insights.time_shares.other	Other	Övrigt	Contextual correction	context reviewed
-insights.time_shares.day_count.one	%{count} day	%{count} dag	Shared terminology correction	term reviewed, context pending
-insights.time_shares.day_count.other	%{count} days	%{count} dagar	Shared terminology correction	term reviewed, context pending
-insights.activity_breakdown.activity_breakdown	Activity breakdown	Aktivitetsfördelning	Shared terminology correction	term reviewed, context pending
+insights.time_shares.day_count.one	%{count} day	%{count} dag	Contextual correction	context reviewed
+insights.time_shares.day_count.other	%{count} days	%{count} dagar	Contextual correction	context reviewed
+insights.activity_breakdown.activity_breakdown	Activity breakdown	Aktivitetsfördelning	Contextual correction	context reviewed
 insights.activity_breakdown.no_activity_data_available_for_this_period	No activity data available for this period	Inga aktivitetsdata för den här perioden	Contextual correction	context reviewed
-insights.activity_breakdown.driving	Driving	Bilfärd	Shared terminology correction	term reviewed, context pending
-insights.activity_breakdown.walking	Walking	Promenad	Shared terminology correction	term reviewed, context pending
-insights.activity_breakdown.stationary	Stationary	Stillastående	Shared terminology correction	term reviewed, context pending
-insights.activity_breakdown.cycling	Cycling	Cykling	Shared terminology correction	term reviewed, context pending
+insights.activity_breakdown.driving	Driving	Bil	Contextual correction	context reviewed
+insights.activity_breakdown.walking	Walking	Gång	Contextual correction	context reviewed
+insights.activity_breakdown.stationary	Stationary	Stillastående	Contextual correction	context reviewed
+insights.activity_breakdown.cycling	Cycling	Cykling	Contextual correction	context reviewed
 insights.activity_breakdown.flying	Flying	Flyg	Contextual correction	context reviewed
 insights.activity_breakdown.train	Train	Tåg	Contextual correction	context reviewed
-insights.activity_breakdown.running	Running	Löpning	Shared terminology correction	term reviewed, context pending
+insights.activity_breakdown.running	Running	Löpning	Contextual correction	context reviewed
 insights.activity_breakdown.bus	Bus	Buss	Contextual correction	context reviewed
 insights.activity_breakdown.boat	Boat	Båt	Contextual correction	context reviewed
 insights.activity_breakdown.motorcycle	Motorcycle	Motorcykel	Contextual correction	context reviewed
 insights.activity_heatmap.activity_overview	Activity overview	Aktivitetsöversikt	Contextual correction	context reviewed
 insights.activity_heatmap.active_days	active days	aktiva dagar	Contextual correction	context reviewed
 insights.activity_heatmap.less	Less	Mindre	Contextual correction	context reviewed
-insights.activity_heatmap.more	More	Mer	Shared terminology correction	term reviewed, context pending
+insights.activity_heatmap.more	More	Fler	Contextual correction	context reviewed
 insights.activity_heatmap.mon	Mon	mån	Contextual correction	context reviewed
 insights.activity_heatmap.wed	Wed	ons	Contextual correction	context reviewed
 insights.activity_heatmap.fri	Fri	fre	Contextual correction	context reviewed
 insights.activity_streak.activity_streak	Activity streak	Aktivitetsserie	Contextual correction	context reviewed
 insights.activity_streak.current	current	nuvarande	Contextual correction	context reviewed
 insights.activity_streak.day.one	day	dag	Contextual correction	context reviewed
-insights.activity_streak.day.other	days	dagar	Shared terminology correction	term reviewed, context pending
+insights.activity_streak.day.other	days	dagar	Contextual correction	context reviewed
 insights.activity_streak.longest_streak	Longest streak	Längsta svit	Contextual correction	context reviewed
 insights.distance_race.title	%{year} vs %{previous}	%{year} jämfört med %{previous}	Contextual correction	context reviewed
 insights.distance_race.title_single	Distance through %{year}	Sträcka under %{year}	Contextual correction	context reviewed
@@ -696,7 +696,7 @@ insights.distance_race.ahead	Ahead by %{distance}	Före med %{distance}	Contextu
 insights.distance_race.behind	Behind by %{distance}	Efter med %{distance}	Contextual correction	context reviewed
 insights.distance_race.no_previous	No data for %{year} to compare with.	Inga data för %{year} att jämföra med.	Contextual correction	context reviewed
 insights.country_ribbon.title	Where you spent %{year}	Var du tillbringade %{year}	Contextual correction	context reviewed
-insights.country_ribbon.today	Today	I dag	Shared terminology correction	term reviewed, context pending
+insights.country_ribbon.today	Today	I dag	Contextual correction	context reviewed
 insights.country_ribbon.segment.one	%{country}, %{from} – %{to}, %{count} day	%{country}, %{from} – %{to}, %{count} dag	Contextual correction	context reviewed
 insights.country_ribbon.segment.other	%{country}, %{from} – %{to}, %{count} days	%{country}, %{from} – %{to}, %{count} dagar	Contextual correction	context reviewed
 insights.country_ribbon.more_countries.one	+%{count} more country	+%{count} land till	Contextual correction	context reviewed
@@ -713,10 +713,10 @@ insights.location_clusters.visit_count.one	visit	besök	Contextual correction	co
 insights.location_clusters.visit_count.other	visits	besök	Contextual correction	context reviewed
 insights.location_clusters.no_visit_data_available_for_this_period	No visit data available for this period.	Inga besöksdata för den här perioden.	Contextual correction	context reviewed
 insights.location_clusters.confirmed_visits_will_appear_here	Confirmed visits will appear here.	Bekräftade besök visas här.	Contextual correction	context reviewed
-insights.monthly_digest.total_distance	Total distance	Totalt avstånd	Shared terminology correction	term reviewed, context pending
-insights.monthly_digest.active_days	Active days	Aktiva dagar	Shared terminology correction	term reviewed, context pending
+insights.monthly_digest.total_distance	Total distance	Totalt avstånd	Contextual correction	context reviewed
+insights.monthly_digest.active_days	Active days	Aktiva dagar	Contextual correction	context reviewed
 insights.monthly_digest.countries	Countries	Länder	Contextual correction	context reviewed
-insights.monthly_digest.cities	Cities	Städer	Shared terminology correction	term reviewed, context pending
+insights.monthly_digest.cities	Cities	Städer	Contextual correction	context reviewed
 insights.monthly_digest.weekly_pattern	Weekly pattern	Veckomönster	Contextual correction	context reviewed
 insights.monthly_digest.top_locations	Top locations	Vanligaste platser	Contextual correction	context reviewed
 insights.monthly_digest.no_location_data	No location data	Inga platsdata	Contextual correction	context reviewed
@@ -727,36 +727,36 @@ insights.monthly_digest.no_new_places_this_month	No new places this month	Inga n
 insights.monthly_digest.vs_previous_month	Compared with last month	Jämfört med förra månaden	Contextual correction	context reviewed
 insights.monthly_digest.distance	distance	sträcka	Contextual correction	context reviewed
 insights.monthly_digest.countries_2	countries	länder	Contextual correction	context reviewed
-insights.monthly_digest.monthly_digest	Monthly digest	Månadssammanfattning	Shared terminology correction	term reviewed, context pending
+insights.monthly_digest.monthly_digest	Monthly digest	Månadsöversikt	Contextual correction	context reviewed
 insights.monthly_digest.select_a_month_to_view_its_digest	Select a month to view its digest:	Välj en månad för att visa dess sammanfattning:	Contextual correction	context reviewed
 insights.months.title	Distance by month	Sträcka per månad	Contextual correction	context reviewed
-insights.movement_wellness.movement_wellness	Movement and wellness	Rörelse och välbefinnande	Shared terminology correction	term reviewed, context pending
+insights.movement_wellness.movement_wellness	Movement and wellness	Rörelse och välbefinnande	Contextual correction	context reviewed
 insights.movement_wellness.active_time	Active time	Aktiv tid	Contextual correction	context reviewed
-insights.movement_wellness.walking	Walking	Promenad	Shared terminology correction	term reviewed, context pending
+insights.movement_wellness.walking	Walking	Gång	Contextual correction	context reviewed
 insights.movement_wellness.total	total	totalt	Contextual correction	context reviewed
-insights.movement_wellness.running	Running	Löpning	Shared terminology correction	term reviewed, context pending
-insights.movement_wellness.cycling	Cycling	Cykling	Shared terminology correction	term reviewed, context pending
-insights.movement_wellness.driving	Driving	Bilfärd	Shared terminology correction	term reviewed, context pending
+insights.movement_wellness.running	Running	Löpning	Contextual correction	context reviewed
+insights.movement_wellness.cycling	Cycling	Cykling	Contextual correction	context reviewed
+insights.movement_wellness.driving	Driving	Bil	Contextual correction	context reviewed
 insights.movement_wellness.no_activity_data_available_for_this_period	No activity data available for this period	Inga aktivitetsdata för den här perioden	Contextual correction	context reviewed
 insights.movement_wellness.sedentary_vs_active	Sedentary vs active	Stillastående och aktiv tid	Contextual correction	context reviewed
 insights.movement_wellness.in_transport	In transport	Under färd	Contextual correction	context reviewed
-insights.movement_wellness.stationary	Stationary	Stillastående	Shared terminology correction	term reviewed, context pending
+insights.movement_wellness.stationary	Stationary	Stillastående	Contextual correction	context reviewed
 insights.movement_wellness.active_movement	Active movement	Aktiv rörelse	Contextual correction	context reviewed
 insights.movement_wellness.ratio	Ratio:	Förhållande:	Contextual correction	context reviewed
 insights.movement_wellness.active_vs_sedentary	active vs sedentary	aktivt jämfört med stillastående	Contextual correction	context reviewed
 insights.movement_wellness.no_movement_data_available_for_this_period	No movement data available for this period.	Inga rörelsedata för den här perioden.	Contextual correction	context reviewed
 insights.movement_wellness.track_data_with_transportation_modes_will_appear_here	Track data with transportation modes will appear here.	Spårdata med färdsätt visas här.	Contextual correction	context reviewed
-insights.pro_locked_card.available_on_pro	Available on Pro	Tillgängligt i Pro	Shared terminology correction	term reviewed, context pending
-insights.pro_locked_card.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Shared terminology correction	term reviewed, context pending
-insights.stats_row.total_distance	Total distance	Totalt avstånd	Shared terminology correction	term reviewed, context pending
+insights.pro_locked_card.available_on_pro	Available on Pro	Tillgängligt i Pro	Contextual correction	context reviewed
+insights.pro_locked_card.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Contextual correction	context reviewed
+insights.stats_row.total_distance	Total distance	Totalt avstånd	Contextual correction	context reviewed
 insights.stats_row.all_tracked_history	All tracked history	All spårad historik	Contextual correction	context reviewed
 insights.stats_row.vs	vs	jämfört med	Contextual correction	context reviewed
 insights.stats_row.in	in	i	Contextual correction	context reviewed
 insights.stats_row.this_year	This year	Det här året	Contextual correction	context reviewed
 insights.stats_row.countries	Countries	Länder	Contextual correction	context reviewed
 insights.stats_row.new_vs	new vs	nya jämfört med	Contextual correction	context reviewed
-insights.stats_row.cities	Cities	Städer	Shared terminology correction	term reviewed, context pending
-insights.stats_row.days_traveling	Days traveling	Resdagar	Shared terminology correction	term reviewed, context pending
+insights.stats_row.cities	Cities	Städer	Contextual correction	context reviewed
+insights.stats_row.days_traveling	Days traveling	Resdagar	Contextual correction	context reviewed
 insights.stats_row.active_days_this_year	Active days this year	Aktiva dagar i år	Contextual correction	context reviewed
 insights.stats_row.no_stats_data_available	No stats data available	Inga statistikdata tillgängliga	Contextual correction	context reviewed
 insights.stats_row.stats_are_calculated_from_your_tracked_points	. Stats are calculated from your tracked points.	. Statistiken beräknas från dina spårade punkter.	Contextual correction	context reviewed
@@ -805,7 +805,7 @@ insights.travel_story.you_started_in	You started in	Du började i	Contextual cor
 insights.travel_story.berlin	Berlin	Berlin	Contextual correction	context reviewed
 insights.travel_story.your_home_base_after_a_week_of_work_you_headed	, your home base. After a week of work, you headed south through	, din hemort. Efter en veckas arbete styrde du söderut via	Contextual correction	context reviewed
 insights.travel_story.dresden	Dresden	Dresden	Contextual correction	context reviewed
-insights.travel_story.and	and	och	Shared terminology correction	term reviewed, context pending
+insights.travel_story.and	and	och	Contextual correction	context reviewed
 insights.travel_story.prague	Prague	Prag	Contextual correction	context reviewed
 insights.travel_story.spending_3_days_exploring_the_city_of_a_hundred_spires	, spending 3 days exploring the city of a hundred spires.	, där du tillbringade 3 dagar med att utforska staden med hundra spiror.	Contextual correction	context reviewed
 insights.travel_story.the_journey_continued_through	The journey continued through	Resan fortsatte genom	Contextual correction	context reviewed
@@ -848,42 +848,42 @@ insights.year_cards.flown	including %{distance} flown	inklusive %{distance} med 
 insights.year_cards.title	Years	År	Contextual correction	context reviewed
 insights.year_calendar.mode	Calendar view	Kalendervy	Contextual correction	context reviewed
 insights.year_calendar.mode_both	Countries + distance	Länder och sträcka	Contextual correction	context reviewed
-insights.year_calendar.mode_distance	Distance	Avstånd	Shared terminology correction	term reviewed, context pending
+insights.year_calendar.mode_distance	Distance	Avstånd	Contextual correction	context reviewed
 insights.year_calendar.mode_countries	Countries	Länder	Contextual correction	context reviewed
-insights.year_calendar.no_data	No data	Inga data	Shared terminology correction	term reviewed, context pending
+insights.year_calendar.no_data	No data	Inga data	Contextual correction	context reviewed
 insights.year_calendar.timezone_note	Countries are counted per UTC day, distances per day in your time zone (%{zone}), so a day near midnight can show one day's country next to another day's distance.	Länder räknas per UTC-dag och sträckor per dag i din tidszon (%{zone}). En dag nära midnatt kan därför visa ett lands uppgifter bredvid en annan dags sträcka.	Contextual correction	context reviewed
 insights.year_comparison.your_journey	Your journey:	Din resa:	Contextual correction	context reviewed
 insights.year_comparison.vs	vs	jämfört med	Contextual correction	context reviewed
-insights.year_comparison.distance	Distance	Avstånd	Shared terminology correction	term reviewed, context pending
+insights.year_comparison.distance	Distance	Avstånd	Contextual correction	context reviewed
 insights.year_comparison.countries	Countries	Länder	Contextual correction	context reviewed
-insights.year_comparison.days_traveling	Days traveling	Resdagar	Shared terminology correction	term reviewed, context pending
+insights.year_comparison.days_traveling	Days traveling	Resdagar	Contextual correction	context reviewed
 insights.year_comparison.days	days (	dagar (	Contextual correction	context reviewed
-insights.year_comparison.days_2	days	dagar	Shared terminology correction	term reviewed, context pending
+insights.year_comparison.days_2	days	dagar	Contextual correction	context reviewed
 insights.year_comparison.biggest_month	Biggest month	Största månaden	Contextual correction	context reviewed
 insights.details.year_comparison	Year comparison	Jämförelse mellan år	Contextual correction	context reviewed
-insights.details.activity_breakdown	Activity breakdown	Aktivitetsfördelning	Shared terminology correction	term reviewed, context pending
+insights.details.activity_breakdown	Activity breakdown	Aktivitetsfördelning	Contextual correction	context reviewed
 insights.details.location_clusters	Location clusters	Platskluster	Contextual correction	context reviewed
-insights.details.monthly_digest	Monthly digest	Månadssammanfattning	Shared terminology correction	term reviewed, context pending
+insights.details.monthly_digest	Monthly digest	Månadsöversikt	Contextual correction	context reviewed
 insights.details.travel_patterns	Travel patterns	Resemönster	Contextual correction	context reviewed
-insights.details.movement_wellness	Movement and wellness	Rörelse och välbefinnande	Shared terminology correction	term reviewed, context pending
-insights.index.total_distance	Total distance	Totalt avstånd	Shared terminology correction	term reviewed, context pending
+insights.details.movement_wellness	Movement and wellness	Rörelse och välbefinnande	Contextual correction	context reviewed
+insights.index.total_distance	Total distance	Totalt avstånd	Contextual correction	context reviewed
 insights.index.countries	Countries	Länder	Contextual correction	context reviewed
-insights.index.cities	Cities	Städer	Shared terminology correction	term reviewed, context pending
-insights.index.days_traveling	Days traveling	Resdagar	Shared terminology correction	term reviewed, context pending
+insights.index.cities	Cities	Städer	Contextual correction	context reviewed
+insights.index.days_traveling	Days traveling	Resdagar	Contextual correction	context reviewed
 insights.index.activity_heatmap	Activity heatmap	Aktivitetskarta	Contextual correction	context reviewed
 insights.index.activity_streak	Activity streak	Aktivitetssvit	Contextual correction	context reviewed
 insights.index.year_comparison	Year comparison	Årsjämförelse	Contextual correction	context reviewed
-insights.index.activity_breakdown	Activity breakdown	Aktivitetsfördelning	Shared terminology correction	term reviewed, context pending
+insights.index.activity_breakdown	Activity breakdown	Aktivitetsfördelning	Contextual correction	context reviewed
 insights.index.location_clusters	Location clusters	Platskluster	Contextual correction	context reviewed
-insights.index.monthly_digest	Monthly digest	Månadssammanfattning	Shared terminology correction	term reviewed, context pending
+insights.index.monthly_digest	Monthly digest	Månadsöversikt	Contextual correction	context reviewed
 insights.index.travel_patterns	Travel patterns	Resemönster	Contextual correction	context reviewed
-insights.index.movement_wellness	Movement and wellness	Rörelse och välbefinnande	Shared terminology correction	term reviewed, context pending
+insights.index.movement_wellness	Movement and wellness	Rörelse och välbefinnande	Contextual correction	context reviewed
 insights.index.insights	Insights	Insikter	Contextual correction	context reviewed
-kaminari.first_page.laquo	«	«	Argos en-sv	pending
-kaminari.last_page.raquo_raquo	»»	»»	Argos en-sv	pending
-kaminari.next_page.raquo	»	»	Repetition removed, review pending	pending
-kaminari.paginator.pager	pager	pager	Argos en-sv	pending
-kaminari.prev_page.laquo	«	«	Argos en-sv	pending
+kaminari.first_page.laquo	«	«	Contextual correction	context reviewed
+kaminari.last_page.raquo_raquo	»»	»»	Contextual correction	context reviewed
+kaminari.next_page.raquo	»	»	Contextual correction	context reviewed
+kaminari.paginator.pager	pager	sidväljare	Contextual correction	context reviewed
+kaminari.prev_page.laquo	«	«	Contextual correction	context reviewed
 layouts.map.you_re_viewing_demo_data	You're viewing demo data.	Du visar demodata.	Contextual correction	context reviewed
 layouts.map.delete	Delete	Radera	Contextual correction	context reviewed
 layouts.shared.dawarich	Dawarich	Dawarich	Contextual correction	context reviewed
@@ -1911,7 +1911,7 @@ shared.product_analytics_choice.body	With your permission we measure how the app
 shared.product_analytics_choice.privacy_details	Privacy details	Integritetsuppgifter	Contextual correction	context reviewed
 shared.product_analytics_choice.allow	Allow	Tillåt	Contextual correction	context reviewed
 shared.product_analytics_choice.decline	Don't allow	Tillåt inte	Contextual correction	context reviewed
-shared.flash_message.close	Close	Stäng	Shared terminology correction	term reviewed, context pending
+shared.flash_message.close	Close	Stäng	Contextual correction	context reviewed
 shared.studio_switcher.studios	Studios	Studior	Contextual correction	context reviewed
 shared.studio_switcher.poster	Poster	Affisch	Contextual correction	context reviewed
 shared.studio_switcher.video	Video	Video	Contextual correction	context reviewed
@@ -1930,7 +1930,7 @@ shared.legal_footer.import_existing_data	Import existing data	Importera befintli
 shared.legal_footer.exporting_data	Exporting data	Exportera data	Contextual correction	context reviewed
 shared.legal_footer.faq	FAQ	Vanliga frågor	Contextual correction	context reviewed
 shared.legal_footer.contact	Contact	Kontakt	Contextual correction	context reviewed
-shared.legal_footer.more	More	Mer	Shared terminology correction	term reviewed, context pending
+shared.legal_footer.more	More	Mer	Contextual correction	context reviewed
 shared.legal_footer.privacy_policy	Privacy policy	Integritetspolicy	Contextual correction	context reviewed
 shared.legal_footer.terms_and_conditions	Terms and Conditions	Villkor	Contextual correction	context reviewed
 shared.legal_footer.refund_policy	Refund policy	Återbetalningspolicy	Contextual correction	context reviewed
@@ -1939,7 +1939,7 @@ shared.legal_footer.blog	Blog	Blogg	Contextual correction	context reviewed
 shared.locale_suggestion.message	Dawarich is also available in English.	Dawarich finns också på engelska.	Contextual correction	context reviewed
 shared.locale_suggestion.switch	Switch to English	Byt till engelska	Contextual correction	context reviewed
 shared.locale_suggestion.dismiss	Dismiss	Stäng	Contextual correction	context reviewed
-shared.navbar.family	Family	Familj	Shared terminology correction	term reviewed, context pending
+shared.navbar.family	Family	Familj	Contextual correction	context reviewed
 shared.navbar.my_data	My data	Mina data	Contextual correction	context reviewed
 shared.navbar.help	Help	Hjälp	Contextual correction	context reviewed
 shared.navbar.dawarich	Dawarich	Dawarich	Contextual correction	context reviewed
@@ -1960,25 +1960,25 @@ shared.navbar.help_links.keyboard_shortcuts	Keyboard shortcuts	Kortkommandon	Con
 shared.navbar.help_links.need_help_ping_us	Need help? Ping us!	Behöver du hjälp? Kontakta oss!	Contextual correction	context reviewed
 shared.navbar.help_links.x_twitter	X (Twitter)	X (Twitter)	Contextual correction	context reviewed
 shared.navbar.help_links.mastodon	Mastodon	Mastodon	Contextual correction	context reviewed
-shared.navbar.help_links.email	Email	E-post	Shared terminology correction	term reviewed, context pending
+shared.navbar.help_links.email	Email	E-post	Contextual correction	context reviewed
 shared.navbar.help_links.forum	Forum	Forum	Contextual correction	context reviewed
 shared.navbar.help_links.discord	Discord	Discord	Contextual correction	context reviewed
 shared.navbar.version_indicator.nbsp	 !	 !	Contextual correction	context reviewed
 shared.navbar.version_indicator.new_version_available_check_out_github_releases	New version available! Check out Github releases!	En ny version finns! Se utgåvorna på GitHub!	Contextual correction	context reviewed
-shared.navbar.map	Map	Karta	Shared terminology correction	term reviewed, context pending
+shared.navbar.map	Map	Karta	Contextual correction	context reviewed
 shared.navbar.trips	Trips	Resor	Contextual correction	context reviewed
 shared.navbar.stats	Stats	Statistik	Contextual correction	context reviewed
 shared.navbar.insights_sup_sup_html	Insights<sup>α</sup>	Insikter<sup>α</sup>	Contextual correction	context reviewed
 shared.navbar.family_sup_sup_html	Family<sup>α</sup>	Familj<sup>α</sup>	Contextual correction	context reviewed
-shared.navbar.points	Points	Punkter	Shared terminology correction	term reviewed, context pending
-shared.navbar.places	Places	Platser	Shared terminology correction	term reviewed, context pending
-shared.navbar.imports	Imports	Importer	Shared terminology correction	term reviewed, context pending
-shared.navbar.exports	Exports	Exporter	Shared terminology correction	term reviewed, context pending
-shared.navbar.tags	Tags	Taggar	Shared terminology correction	term reviewed, context pending
+shared.navbar.points	Points	Punkter	Contextual correction	context reviewed
+shared.navbar.places	Places	Platser	Contextual correction	context reviewed
+shared.navbar.imports	Imports	Importer	Contextual correction	context reviewed
+shared.navbar.exports	Exports	Exporter	Contextual correction	context reviewed
+shared.navbar.tags	Tags	Taggar	Contextual correction	context reviewed
 shared.navbar.open_navigation_menu	Open navigation menu	Öppna navigeringsmenyn	Contextual correction	context reviewed
-shared.navbar.subscribe	Subscribe	Prenumerera	Shared terminology correction	term reviewed, context pending
+shared.navbar.subscribe	Subscribe	Prenumerera	Contextual correction	context reviewed
 shared.navbar.account	Account	Konto	Contextual correction	context reviewed
-shared.navbar.settings	Settings	Inställningar	Shared terminology correction	term reviewed, context pending
+shared.navbar.settings	Settings	Inställningar	Contextual correction	context reviewed
 shared.navbar.subscription	Subscription	Prenumeration	Contextual correction	context reviewed
 shared.navbar.logout	Logout	Logga ut	Contextual correction	context reviewed
 shared.navbar.see_all	See all	Visa alla	Contextual correction	context reviewed
@@ -1997,27 +1997,27 @@ shared.place_creation_modal.visit_radius	Visit Radius (meters) *	Besöksradie (m
 shared.place_creation_modal.visit_radius_hint	Visits whose center falls inside this radius can be matched to the place. This does not affect privacy.	Besök vars mittpunkt ligger inom den här radien kan kopplas till platsen. Detta påverkar inte integriteten.	Contextual correction	context reviewed
 shared.place_creation_modal.note	Note	Anteckning	Contextual correction	context reviewed
 shared.place_creation_modal.optional_add_any_notes_or_details_about_this_place	Optional - Add any notes or details about this place	Valfritt – lägg till anteckningar eller detaljer om platsen	Contextual correction	context reviewed
-shared.place_creation_modal.tags	Tags	Taggar	Shared terminology correction	term reviewed, context pending
+shared.place_creation_modal.tags	Tags	Taggar	Contextual correction	context reviewed
 shared.place_creation_modal.click_tags_to_select_them_for_this_place	Click tags to select them for this place	Klicka på taggar för att välja dem för platsen	Contextual correction	context reviewed
 shared.place_creation_modal.suggested_places	Suggested Places	Föreslagna platser	Contextual correction	context reviewed
 shared.place_creation_modal.nearby_places	Nearby Places	Närliggande platser	Contextual correction	context reviewed
 shared.place_creation_modal.open_modal_to_load_nearby_suggestions	Open modal to load nearby suggestions	Öppna dialogrutan för att läsa in förslag i närheten	Contextual correction	context reviewed
-shared.place_creation_modal.cancel	Cancel	Avbryt	Shared terminology correction	term reviewed, context pending
+shared.place_creation_modal.cancel	Cancel	Avbryt	Contextual correction	context reviewed
 shared.place_creation_modal.enter_place_name	Enter place name...	Ange platsnamn…	Contextual correction	context reviewed
 shared.place_creation_modal.add_a_personal_note_about_this_place	Add a personal note about this place...	Lägg till en personlig anteckning om platsen…	Contextual correction	context reviewed
-shared.place_creation_modal.create_place	Create Place	Skapa plats	Shared terminology correction	term reviewed, context pending
+shared.place_creation_modal.create_place	Create Place	Skapa plats	Contextual correction	context reviewed
 shared.place_creation_modal.saving	Saving...	Sparar…	Contextual correction	context reviewed
 shared.plan_data_window_alert.your_lite_plan_includes_the_last_12_months_of_data	Your Lite plan includes the last 12 months of data. Upgrade to Pro to access your full history.	Din Lite-plan omfattar de senaste 12 månadernas data. Uppgradera till Pro för att komma åt hela historiken.	Contextual correction	context reviewed
-shared.plan_data_window_alert.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Shared terminology correction	term reviewed, context pending
-shared.plan_data_window_alert.close	Close	Stäng	Shared terminology correction	term reviewed, context pending
+shared.plan_data_window_alert.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Contextual correction	context reviewed
+shared.plan_data_window_alert.close	Close	Stäng	Contextual correction	context reviewed
 shared.replay_panel.close_replay	Close replay	Stäng uppspelningen	Contextual correction	context reviewed
 shared.replay_panel.times	×	×	Contextual correction	context reviewed
-shared.replay_panel.previous_day	Previous day	Föregående dag	Shared terminology correction	term reviewed, context pending
+shared.replay_panel.previous_day	Previous day	Föregående dag	Contextual correction	context reviewed
 shared.replay_panel.larr	←	←	Contextual correction	context reviewed
 shared.replay_panel.no_data_loaded	No data loaded	Inga data inlästa	Contextual correction	context reviewed
-shared.replay_panel.next_day	Next day	Nästa dag	Shared terminology correction	term reviewed, context pending
+shared.replay_panel.next_day	Next day	Nästa dag	Contextual correction	context reviewed
 shared.replay_panel.rarr	→	→	Contextual correction	context reviewed
-shared.replay_panel.no_data	No data	Inga data	Shared terminology correction	term reviewed, context pending
+shared.replay_panel.no_data	No data	Inga data	Contextual correction	context reviewed
 shared.replay_panel.play_pause	Play/Pause	Spela upp/pausa	Contextual correction	context reviewed
 shared.replay_panel.play_or_pause_replay	Play or pause replay	Spela upp eller pausa	Contextual correction	context reviewed
 shared.replay_panel.recenter_follow_marker	Recenter & follow marker	Centrera och följ markören	Contextual correction	context reviewed
@@ -2032,7 +2032,7 @@ shared.sharing_link.copy	Copy	Kopiera	Contextual correction	context reviewed
 shared.sharing_link.share_this_link_to_allow_others_to_view_your_stats	Share this link to allow others to view your stats	Dela länken så att andra kan se din statistik	Contextual correction	context reviewed
 shared.sharing_modal.sharing_settings	Sharing Settings	Delningsinställningar	Contextual correction	context reviewed
 shared.sharing_modal.share_your_monthly_stats_publicly_with_friends_and_family_public	Share your monthly stats publicly with friends and family. Public stats sharing is available on the Pro plan.	Dela din månadsstatistik offentligt med vänner och familj. Offentlig delning av statistik ingår i Pro-planen.	Contextual correction	context reviewed
-shared.sharing_modal.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Shared terminology correction	term reviewed, context pending
+shared.sharing_modal.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Contextual correction	context reviewed
 shared.sharing_modal.enable_public_access	Enable public access	Aktivera offentlig åtkomst	Contextual correction	context reviewed
 shared.sharing_modal.allow_others_to_view_this_monthly_digest_auto_saves_on	Allow others to view this monthly digest • Auto-saves on change	Låt andra se den här månadssammanfattningen • Sparas automatiskt vid ändring	Contextual correction	context reviewed
 shared.sharing_modal.link_expiration	Link expiration	Länken upphör att gälla	Contextual correction	context reviewed
@@ -2048,7 +2048,7 @@ shared.links.missing_resource.the_original_content_was_removed_by_the_owner	The 
 shared.links.timeline.shared_on_dawarich	· Shared on Dawarich	· Delat på Dawarich	Contextual correction	context reviewed
 shared.links.timeline.days_shared_on_dawarich.one	%{count} day · Shared on Dawarich	%{count} dag · Delat på Dawarich	Contextual correction	context reviewed
 shared.links.timeline.days_shared_on_dawarich.other	%{count} days · Shared on Dawarich	%{count} dagar · Delat på Dawarich	Contextual correction	context reviewed
-shared.links.track.distance	Distance	Avstånd	Shared terminology correction	term reviewed, context pending
+shared.links.track.distance	Distance	Avstånd	Contextual correction	context reviewed
 shared.links.track.duration	Duration	Varaktighet	Contextual correction	context reviewed
 shared.links.track.avg_speed	Avg speed	Genomsnittlig hastighet	Contextual correction	context reviewed
 shared.links.track.elevation_gain	Elevation gain	Stigning	Contextual correction	context reviewed
@@ -2057,9 +2057,9 @@ shared.links.trip.publicly_shared	Publicly shared	Offentligt delad	Contextual co
 shared.links.trip.public	Public	Offentlig	Contextual correction	context reviewed
 shared.links.trip.ndash	–	–	Contextual correction	context reviewed
 shared.links.trip.trip_notes	Trip notes	Reseanteckningar	Contextual correction	context reviewed
-shared.links.trip.replay	Replay	Spela upp igen	Shared terminology correction	term reviewed, context pending
+shared.links.trip.replay	Replay	Spela upp igen	Contextual correction	context reviewed
 shared.links.trip_day_header.middot	·	·	Contextual correction	context reviewed
-shared.links.trip_day_header.no_data	No data	Inga data	Shared terminology correction	term reviewed, context pending
+shared.links.trip_day_header.no_data	No data	Inga data	Contextual correction	context reviewed
 shared.links.unsupported.this_share_type_is_no_longer_supported	This share type is no longer supported	Den här typen av delning stöds inte längre	Contextual correction	context reviewed
 shared.links.unsupported.the_link_may_have_been_created_by_a_newer_or	The link may have been created by a newer or older version of Dawarich.	Länken kan ha skapats med en nyare eller äldre version av Dawarich.	Contextual correction	context reviewed
 shared.links.not_found.this_shared_link_is_no_longer_available	This shared link is no longer available	Den här delade länken är inte längre tillgänglig	Contextual correction	context reviewed
@@ -2074,16 +2074,16 @@ shared.links.show.name_shared_on_dawarich	%{name} — Shared on Dawarich	%{name}
 shared.links.show.shared_from_dawarich	Shared from Dawarich	Delat från Dawarich	Contextual correction	context reviewed
 shared.map.date_navigation_v2.note_days	a day with notes	en dag med anteckningar	Contextual correction	context reviewed
 shared.map.date_navigation_v2.choose_period	Choose the period	Välj period	Contextual correction	context reviewed
-shared.map.date_navigation_v2.share	Share	Dela	Shared terminology correction	term reviewed, context pending
+shared.map.date_navigation_v2.share	Share	Dela	Contextual correction	context reviewed
 shared.map.date_navigation_v2.start_date_and_time	Start date and time	Startdatum och tid	Contextual correction	context reviewed
 shared.map.date_navigation_v2.end_date_and_time	End date and time	Slutdatum och tid	Contextual correction	context reviewed
-shared.map.date_navigation_v2.search	Search	Sök	Shared terminology correction	term reviewed, context pending
-shared.map.date_navigation_v2.today	Today	I dag	Shared terminology correction	term reviewed, context pending
-shared.map.date_navigation_v2.last_7_days	Last 7 days	Senaste 7 dagarna	Shared terminology correction	term reviewed, context pending
+shared.map.date_navigation_v2.search	Search	Sök	Contextual correction	context reviewed
+shared.map.date_navigation_v2.today	Today	I dag	Contextual correction	context reviewed
+shared.map.date_navigation_v2.last_7_days	Last 7 days	Senaste 7 dagarna	Contextual correction	context reviewed
 shared.map.date_navigation_v2.last_month	Last month	Förra månaden	Contextual correction	context reviewed
 shared.map.share_indicator.live_location_is_being_shared	Live location is being shared	Liveposition delas	Contextual correction	context reviewed
 shared.map.upgrade_banner.your_lite_plan_includes_the_last_12_months_of_data	Your Lite plan includes the last 12 months of data.	Din Lite-plan omfattar de senaste 12 månadernas data.	Contextual correction	context reviewed
-shared.map.upgrade_banner.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Shared terminology correction	term reviewed, context pending
+shared.map.upgrade_banner.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Contextual correction	context reviewed
 shared.map.upgrade_banner.dismiss	Dismiss	Stäng	Contextual correction	context reviewed
 shared_links.privacy_zones_note.text	Your privacy zones stay hidden on this link. Each hidden area is shifted off-centre, so viewers can't tell where the place is.	Dina integritetszoner förblir dolda via den här länken. Varje dolt område förskjuts från mitten så att besökare inte kan avgöra var platsen ligger.	Contextual correction	context reviewed
 shared_links.privacy_zones_note.manage	Privacy zones	Integritetszoner	Contextual correction	context reviewed
@@ -2294,11 +2294,11 @@ tracks.segments.list.all_segments	All segments (%{count})	Alla segment (%{count}
 tracks.segments.index.no_segments_for_this_track_yet	No segments for this track yet.	Det finns inga segment för det här spåret ännu.	Contextual correction	context reviewed
 tracks.share_links.new.this_track_is_shared_via_a_public_link	This track is shared via a public link.	Det här spåret delas via en offentlig länk.	Contextual correction	context reviewed
 tracks.share_links.new.share_track	Share %{track}	Dela %{track}	Contextual correction	context reviewed
-trial.resume.show.finish_setting_up_your_account	Finish setting up your account	Avsluta att ställa in ditt konto	Argos en-sv	pending
-trial.resume.show.your_account_is_almost_ready_to_start_tracking_your_location	Your account is almost ready. To start tracking your location data, please complete your subscription checkout. You won't be charged during the 7-day free trial — cancel anytime before it ends and you won't be billed.	Ditt konto är nästan redo. För att börja spåra dina platsdata, var god slutföra din prenumerationskontroll. Du kommer inte att debiteras under 7-dagars gratis provperiod - avbryta när som helst innan det slutar och du kommer inte att faktureras.	Argos en-sv	pending
-trial.resume.show.resume_checkout	Resume checkout	Resume checkout	Argos en-sv	pending
-trial.resume.show.or_delete_my_account	Or delete my account	Eller ta bort mitt konto	Argos en-sv	pending
-trial.resume.show.are_you_sure_this_cannot_be_undone	Are you sure? This cannot be undone.	Är du säker? Detta kan inte vara ogjort.	Argos en-sv	pending
+trial.resume.show.finish_setting_up_your_account	Finish setting up your account	Slutför kontoinställningen	Contextual correction	context reviewed
+trial.resume.show.your_account_is_almost_ready_to_start_tracking_your_location	Your account is almost ready. To start tracking your location data, please complete your subscription checkout. You won't be charged during the 7-day free trial — cancel anytime before it ends and you won't be billed.	Ditt konto är nästan klart. Slutför prenumerationsköpet för att börja spåra dina platsdata. Du debiteras inte under den kostnadsfria provperioden på 7 dagar. Avsluta när som helst innan den löper ut för att slippa debitering.	Contextual correction	context reviewed
+trial.resume.show.resume_checkout	Resume checkout	Återuppta köpet	Contextual correction	context reviewed
+trial.resume.show.or_delete_my_account	Or delete my account	Eller radera mitt konto	Contextual correction	context reviewed
+trial.resume.show.are_you_sure_this_cannot_be_undone	Are you sure? This cannot be undone.	Är du säker? Detta går inte att ångra.	Contextual correction	context reviewed
 trips.countries.middot	·	·	Contextual correction	context reviewed
 trips.countries.mdash	&mdash;	&mdash;	Contextual correction	context reviewed
 trips.countries.country_count.one	%{count} country	%{count} land	Contextual correction	context reviewed
@@ -2574,10 +2574,10 @@ users_mailer.archival_approaching.unlimited_searchable_history_every_month_every
 users_mailer.archival_approaching.heatmap_fog_of_war_and_globe_view	Heatmap, Fog of War, and Globe view	Värmekarta, krigsdimma och globvy	Contextual correction	context reviewed
 users_mailer.archival_approaching.full_write_api_access	Full Write API access	Fullständig åtkomst till skriv-API:t	Contextual correction	context reviewed
 users_mailer.archival_approaching.immich_and_photoprism_integrations	Immich and PhotoPrism integrations	Integrationer med Immich och PhotoPrism	Contextual correction	context reviewed
-users_mailer.archival_approaching.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Shared terminology correction	term reviewed, context pending
+users_mailer.archival_approaching.upgrade_to_pro	Upgrade to Pro	Uppgradera till Pro	Contextual correction	context reviewed
 users_mailer.archival_approaching.your_data_is_always_yours_pro_simply_makes_all_of	Your data is always yours — Pro simply makes all of it searchable and interactive in-app.	Dina data är alltid dina. Med Pro blir alla data sökbara och interaktiva i appen.	Contextual correction	context reviewed
 users_mailer.archival_approaching.questions_drop_me_a_message_at_hi_dawarich_app_or	Questions? Drop me a message at hi@dawarich.app or just reply to this email.	Frågor? Skriv till mig på hi@dawarich.app eller svara direkt på det här mejlet.	Contextual correction	context reviewed
-users_mailer.archival_approaching.best_regards	Best regards,	Vänliga hälsningar,	Shared terminology correction	term reviewed, context pending
+users_mailer.archival_approaching.best_regards	Best regards,	Med vänlig hälsning,	Contextual correction	context reviewed
 users_mailer.archival_approaching.evgenii_from_dawarich	Evgenii from Dawarich	Evgenii från Dawarich	Contextual correction	context reviewed
 users_mailer.archival_approaching.your_data_history_is_filling_up_hi	Your data history is filling up Hi	Dina historikdata fylls på Hej	Contextual correction	context reviewed
 users_mailer.archival_approaching.this_is_evgenii_from_dawarich_heads_up_your_oldest_location	, this is Evgenii from Dawarich. Heads up: Your oldest location data will be archived in about 2 weeks. On the Lite plan, your most recent 12 months of data remain fully searchable and interactive. Older data is archived — it can always be exported, but it won't appear on your map, in search, stats, or timeline replay. Upgrade to Pro to keep your full history: - Unlimited searchable history — every month, every year - Heatmap, Fog of War, and Globe view - Full Write API access - Immich and PhotoPrism integrations Upgrade now:	, det här är Evgenii från Dawarich. Observera: Dina äldsta platsdata arkiveras om ungefär 2 veckor. På Lite-planen är de senaste 12 månadernas data fortfarande fullt sökbara och interaktiva. Äldre data arkiveras. De kan alltid exporteras, men visas inte på kartan, i sökningar, i statistiken eller vid uppspelning av tidslinjen. Uppgradera till Pro för att behålla hela historiken: - Oändlig sökbar historik – varje månad, varje år - Värmekarta, krigsdimma och globvy - Fullständig åtkomst till skriv-API:t - Integrationer med Immich och PhotoPrism Uppgradera nu:	Contextual correction	context reviewed
@@ -2607,7 +2607,7 @@ users_mailer.explore_features.continue_exploring	Continue Exploring	Fortsätt ut
 users_mailer.explore_features.you_have	You have	Du har	Contextual correction	context reviewed
 users_mailer.explore_features.days	5 days	5 dagar	Contextual correction	context reviewed
 users_mailer.explore_features.left_in_your_trial_make_the_most_of_it	left in your trial. Make the most of it!	kvar av provperioden. Ta vara på tiden!	Contextual correction	context reviewed
-users_mailer.explore_features.best_regards	Best regards,	Vänliga hälsningar,	Shared terminology correction	term reviewed, context pending
+users_mailer.explore_features.best_regards	Best regards,	Med vänlig hälsning,	Contextual correction	context reviewed
 users_mailer.explore_features.evgenii_from_dawarich	Evgenii from Dawarich	Evgenii från Dawarich	Contextual correction	context reviewed
 users_mailer.explore_features.explore_dawarich_features_hi	Explore Dawarich Features Hi	Utforska funktionerna i Dawarich Hej	Contextual correction	context reviewed
 users_mailer.explore_features.this_is_evgenii_from_dawarich_you_re_now_2_days	, this is Evgenii from Dawarich. You're now 2 days into your Dawarich trial! I hope you're enjoying tracking your location data. Here are some powerful features you might want to explore: ✈️ Reliving your travels Revisit your past journeys with detailed maps and insights. 📊 Statistics & Analytics View detailed insights about distances traveled and time spent in different locations. 🗺️ Interactive Maps Visualize your tracks on beautiful maps with different layers and styling options. 📍 Places & Visits Discover the places you've visited and get automatic visit detection for frequently visited locations. 📤 Data Export Export your location data in multiple formats (GPX, GeoJSON) for backup or use with other applications. Continue exploring: https://my.dawarich.app You have 5 days left in your trial. Make the most of it! Best regards, Evgenii from Dawarich	, det här är Evgenii från Dawarich. Du är nu 2 dagar in i din provperiod för Dawarich! Jag hoppas att du har glädje av att registrera dina platsdata. Här är några funktioner du kanske vill utforska: ✈️ Återupplev dina resor Återbesök tidigare resor med detaljerade kartor och insikter. 📊 Statistik och analys Se detaljerad statistik över resta sträckor och tid på olika platser. 🗺️ Interaktiva kartor Visa dina spår på kartor med olika lager och stilinställningar. 📍 Platser och besök Upptäck platser du besökt och få automatiska besöksförslag för platser du ofta besöker. 📤 Dataexport Exportera dina platsdata i flera format (GPX, GeoJSON) för säkerhetskopiering eller användning i andra appar. Fortsätt utforska: https://my.dawarich.app Du har 5 dagar kvar av provperioden. Ta vara på tiden! Vänliga hälsningar, Evgenii från Dawarich	Contextual correction	context reviewed
@@ -2644,7 +2644,7 @@ users_mailer.otp_account_locked.didn_t_recognise_this_activity_someone_may_be_tr
 users_mailer.otp_account_locked.reset_your_password_2	Reset your password:	Återställ ditt lösenord:	Contextual correction	context reviewed
 users_mailer.test_email.body	If you can read this, your instance's SMTP configuration works.	Om du kan läsa detta fungerar instansens SMTP-konfiguration.	Contextual correction	context reviewed
 users_mailer.test_email.sent_at	Sent at	Skickat	Contextual correction	context reviewed
-users_mailer.welcome.welcome_to_dawarich	Welcome to Dawarich!	Välkommen till Dawarich!	Shared terminology correction	term reviewed, context pending
+users_mailer.welcome.welcome_to_dawarich	Welcome to Dawarich!	Välkommen till Dawarich!	Contextual correction	context reviewed
 users_mailer.welcome.hi	Hi	Hej	Contextual correction	context reviewed
 users_mailer.welcome.this_is_evgenii_from_dawarich	, this is Evgenii from Dawarich.	, det här är Evgenii från Dawarich.	Contextual correction	context reviewed
 users_mailer.welcome.welcome_to_dawarich_i_m_excited_to_have_you_on	Welcome to Dawarich! I'm excited to have you on board.	Välkommen till Dawarich! Jag är glad att du är med.	Contextual correction	context reviewed
@@ -2664,36 +2664,36 @@ users_mailer.welcome.view_your_movement_patterns_on_beautiful_maps_2	- View your
 users_mailer.welcome.analyze_your_travel_statistics_2	- Analyze your travel statistics	Analysera din resestatistik	Contextual correction	context reviewed
 users_mailer.welcome.export_your_data_in_various_formats_2	- Export your data in various formats	Exportera dina data i olika format	Contextual correction	context reviewed
 users_mailer.welcome.start_exploring_dawarich_https_my_dawarich_app	Start exploring Dawarich: https://my.dawarich.app	Börja utforska Dawarich: https://my.dawarich.app	Contextual correction	context reviewed
-visits.buttons.confirm	Confirm	Bekräfta	TM:fedora,gnome,kde,transifex-reviewed,ubuntu,weblate	pending
-visits.buttons.delete	Delete	Radera	Shared terminology correction	term reviewed, context pending
-visits.buttons.delete_this_visit_your_location_points_stay	Delete this visit? Your location points stay.	Radera det här besöket? Dina positionspunkter finns kvar.	Shared terminology correction	term reviewed, context pending
-date.formats.month_name	%B	%B	TM:gnome	pending
-date.formats.month_year	%B %Y	%B %Y	TM:gnome	pending
-date.formats.short_month_day	%b %-d	%b %-d	Argos en-sv	pending
-date.formats.short_month_day_padded	%b %d	%d %b	TM:gnome	pending
-date.formats.medium	%b %-d, %Y	%b %-d, %Y	Argos en-sv	pending
-date.formats.medium_padded	%b %d, %Y	%b %d, %Y	TM:transifex-reviewed	pending
-date.formats.long	%B %d, %Y	%B %d, %Y	Argos en-sv	pending
-date.formats.weekday_month_day	%A, %B %-d	%A, %B %-d	Argos en-sv	pending
-date.formats.short_month_day_weekday	%b %-d, %A	%b %-d, %A	Argos en-sv	pending
-date.formats.short_weekday_month_day	%a, %b %-d	%a, %b %-d	Argos en-sv	pending
-date.formats.iso	%Y-%m-%d	%Y-%m-%d	TM:gnome	pending
-date.formats.day_month_year	%e %B %Y	%e %B %Y	TM:gnome	pending
-date.formats.day_month_year_abbreviated	%-d %b %Y	%-d %b %Y	Argos segmented, review required	pending
-date.formats.month_day	%B %-d	%-d %B	TM:gnome	pending
-date.formats.month_day_padded	%B %d	%d %B	TM:gnome	pending
-date.formats.month_day_year	%B %-d, %Y	%B %-d, %Y	Argos segmented, review required	pending
-date.formats.day_year	%-d, %Y	%-d, %Y	Argos en-sv	pending
-date.formats.abbreviated_month_name	%b	%b	TM:gnome	pending
-time.formats.hour_minute	%H:%M	%H:%M	TM:gnome	pending
-time.formats.long_with_time	%B %d, %Y at %H:%M	%B %d, %Y på %H: %M	Argos en-sv	pending
-time.formats.human	%e %b %Y, %H:%M	%e %b %Y, %H: : ::%M	Repetition removed, review pending	pending
-time.formats.human_with_seconds	%e %b %Y, %H:%M:%S	%e %b %Y, %H: %M: %S	Argos en-sv	pending
-time.formats.short_with_time	%b %d at %H:%M	%b %d till %H: %M	Argos en-sv	pending
-common.app_name	Dawarich	Dawarich	Argos en-sv	pending
-common.not_available	N/A	N/A	Argos en-sv	pending
-common.time_ago	%{time} ago	%{time} För länge sedan	Repetition removed, review pending	pending
-common.time_from_now	%{time} from now	%{time} från och med nu	Argos segmented, review required	pending
+visits.buttons.confirm	Confirm	Bekräfta	Contextual correction	context reviewed
+visits.buttons.delete	Delete	Radera	Contextual correction	context reviewed
+visits.buttons.delete_this_visit_your_location_points_stay	Delete this visit? Your location points stay.	Radera det här besöket? Dina positionspunkter behålls.	Contextual correction	context reviewed
+date.formats.month_name	%B	%B	Contextual correction	context reviewed
+date.formats.month_year	%B %Y	%B %Y	Contextual correction	context reviewed
+date.formats.short_month_day	%b %-d	%-d %b	Contextual correction	context reviewed
+date.formats.short_month_day_padded	%b %d	%d %b	Contextual correction	context reviewed
+date.formats.medium	%b %-d, %Y	%-d %b %Y	Contextual correction	context reviewed
+date.formats.medium_padded	%b %d, %Y	%d %b %Y	Contextual correction	context reviewed
+date.formats.long	%B %d, %Y	%d %B %Y	Contextual correction	context reviewed
+date.formats.weekday_month_day	%A, %B %-d	%A %-d %B	Contextual correction	context reviewed
+date.formats.short_month_day_weekday	%b %-d, %A	%A %-d %b	Contextual correction	context reviewed
+date.formats.short_weekday_month_day	%a, %b %-d	%a %-d %b	Contextual correction	context reviewed
+date.formats.iso	%Y-%m-%d	%Y-%m-%d	Contextual correction	context reviewed
+date.formats.day_month_year	%e %B %Y	%e %B %Y	Contextual correction	context reviewed
+date.formats.day_month_year_abbreviated	%-d %b %Y	%-d %b %Y	Contextual correction	context reviewed
+date.formats.month_day	%B %-d	%-d %B	Contextual correction	context reviewed
+date.formats.month_day_padded	%B %d	%d %B	Contextual correction	context reviewed
+date.formats.month_day_year	%B %-d, %Y	%-d %B %Y	Contextual correction	context reviewed
+date.formats.day_year	%-d, %Y	%-d, %Y	Contextual correction	context reviewed
+date.formats.abbreviated_month_name	%b	%b	Contextual correction	context reviewed
+time.formats.hour_minute	%H:%M	%H:%M	Contextual correction	context reviewed
+time.formats.long_with_time	%B %d, %Y at %H:%M	%d %B %Y kl. %H:%M	Contextual correction	context reviewed
+time.formats.human	%e %b %Y, %H:%M	%e %b %Y, %H:%M	Contextual correction	context reviewed
+time.formats.human_with_seconds	%e %b %Y, %H:%M:%S	%e %b %Y, %H:%M:%S	Contextual correction	context reviewed
+time.formats.short_with_time	%b %d at %H:%M	%d %b kl. %H:%M	Contextual correction	context reviewed
+common.app_name	Dawarich	Dawarich	Contextual correction	context reviewed
+common.not_available	N/A	Ej tillgängligt	Contextual correction	context reviewed
+common.time_ago	%{time} ago	för %{time} sedan	Contextual correction	context reviewed
+common.time_from_now	%{time} from now	om %{time}	Contextual correction	context reviewed
 enums.user.status.inactive	Inactive	Inaktiv	Contextual correction	context reviewed
 enums.user.status.active	Active	Aktiv	Contextual correction	context reviewed
 enums.user.status.trial	Trial	Provperiod	Contextual correction	context reviewed
@@ -2724,12 +2724,12 @@ enums.shared_link.resource_type.trip	Trip	Resa	Contextual correction	context rev
 enums.shared_link.resource_type.track	Track	Spår	Contextual correction	context reviewed
 enums.shared_link.resource_type.timeline	Timeline	Tidslinje	Contextual correction	context reviewed
 enums.shared_link.resource_type.live	Live	Live	Contextual correction	context reviewed
-photo_sources.immich	Immich	Immich	Argos en-sv	pending
-photo_sources.photoprism	PhotoPrism	PhotoPrism	Argos en-sv	pending
-supporter_platforms.app_store	Dawarich app	Dawarich app	Argos en-sv	pending
-supporter_platforms.github	GitHub	GitHub	TM:gnome,kde,ubuntu,weblate	pending
-supporter_platforms.patreon	Patreon	Patreon	Argos en-sv	pending
-supporter_platforms.ko_fi	Ko-fi	Ko-fi	Argos en-sv	pending
+photo_sources.immich	Immich	Immich	Contextual correction	context reviewed
+photo_sources.photoprism	PhotoPrism	PhotoPrism	Contextual correction	context reviewed
+supporter_platforms.app_store	Dawarich app	Dawarich-appen	Contextual correction	context reviewed
+supporter_platforms.github	GitHub	GitHub	Contextual correction	context reviewed
+supporter_platforms.patreon	Patreon	Patreon	Contextual correction	context reviewed
+supporter_platforms.ko_fi	Ko-fi	Ko-fi	Contextual correction	context reviewed
 transportation_verbs.unknown	traveled	reste	Contextual correction	context reviewed
 transportation_verbs.stationary	stayed	stannade	Contextual correction	context reviewed
 transportation_verbs.walking	walked	gick	Contextual correction	context reviewed
@@ -3236,9 +3236,9 @@ controllers.visits.missing_visits	Some of those visits aren't here anymore — p
 controllers.visits.plan_window_visits	Some of those visits are outside your Lite plan's 12-month window. Upgrade to Pro to manage older data.	Vissa besök ligger utanför Lite-planens 12-månadersperiod. Uppgradera till Pro för att hantera äldre data.	Contextual correction	context reviewed
 controllers.visits.bulk_removed.one	%{count} visit removed. Your location points are still here.	%{count} besök borttaget. Dina positionspunkter finns kvar.	Contextual correction	context reviewed
 controllers.visits.bulk_removed.other	%{count} visits removed. Your location points are still here.	%{count} besök borttagna. Dina positionspunkter finns kvar.	Contextual correction	context reviewed
-visit_statuses.suggested	suggested	Föreslagen	Argos en-sv	pending
-visit_statuses.confirmed	confirmed	bekräftad	Argos en-sv	pending
-visit_statuses.declined	declined	nekad	TM:gnome,ubuntu	pending
+visit_statuses.suggested	suggested	föreslaget	Contextual correction	context reviewed
+visit_statuses.confirmed	confirmed	bekräftat	Contextual correction	context reviewed
+visit_statuses.declined	declined	avböjt	Contextual correction	context reviewed
 mailers.family.plan_lapsed.subject	👪 The Family plan for %{family} has ended	👪 Familjeplanen för %{family} har avslutats	Contextual correction	context reviewed
 mailers.family.invitation.subject	🎉 You've been invited to join %{family} on Dawarich!	🎉 Du har bjudits in till %{family} på Dawarich!	Contextual correction	context reviewed
 mailers.family.location_request.subject	📍 %{requester} is requesting your location on Dawarich	📍 %{requester} begär din position på Dawarich	Contextual correction	context reviewed
@@ -3313,7 +3313,7 @@ services.families.create.a_family_with_this_name_already_exists_for_your_account
 services.families.create.an_unexpected_error_occurred_while_creating_the_family_please_try	An unexpected error occurred while creating the family. Please try again	Ett oväntat fel inträffade när familjen skapades. Försök igen.	Contextual correction	context reviewed
 services.families.create.failed_to_create_family	Failed to create family: %{message}	Det gick inte att skapa familjen: %{message}	Contextual correction	context reviewed
 services.families.create_location_request.an_error_occurred	An error occurred	Ett fel inträffade	Contextual correction	context reviewed
-services.families.create_location_request.location_request	Location Request	Platsförfrågan	Shared terminology correction	term reviewed, context pending
+services.families.create_location_request.location_request	Location Request	Positionsförfrågan	Contextual correction	context reviewed
 services.families.create_location_request.safe_email_is_requesting_your_location_link	%{email} is requesting your location. %{link}	%{email} begär din position. %{link}	Contextual correction	context reviewed
 services.families.create_location_request.users_must_be_in_the_same_family	Users must be in the same family	Användarna måste tillhöra samma familj	Contextual correction	context reviewed
 services.families.create_location_request.target_user_is_already_sharing_their_location	Target user is already sharing their location	Användaren delar redan sin position	Contextual correction	context reviewed
@@ -3449,7 +3449,7 @@ services.points.raw_data.verifier.decompression_parsing_failed_message	Decompres
 services.points.raw_data.verifier.raw_data_mismatch_detected_in_count_point_s_first_mismatch	Raw data mismatch detected in %{count} point(s). First mismatch: Point %{point_id}	Avvikelse i rådata upptäcktes i %{count} punkter. Första avvikelsen gäller punkt %{point_id}	Contextual correction	context reviewed
 services.settings.update.not_allowed	%{setting} is not allowed: %{message}	%{setting} är inte tillåtet: %{message}	Contextual correction	context reviewed
 services.settings.update.failed	Settings could not be updated	Inställningarna kunde inte uppdateras	Contextual correction	context reviewed
-services.settings.update.updated	Settings updated	Inställningarna har uppdaterats	Shared terminology correction	term reviewed, context pending
+services.settings.update.updated	Settings updated	Inställningarna har uppdaterats	Contextual correction	context reviewed
 services.settings.update.photo_cache_refreshed	Photo cache refreshed	Fotocachen har uppdaterats	Contextual correction	context reviewed
 services.stats.calculate_month.stats_update_failed	Stats update failed	Uppdateringen av statistiken misslyckades	Contextual correction	context reviewed
 services.users.destroy.cannot_delete_user_who_owns_a_family_with_other_members	Cannot delete user who owns a family with other members	Det går inte att radera en användare som äger en familj med andra medlemmar	Contextual correction	context reviewed
@@ -3895,7 +3895,7 @@ javascript.settings.confirm_reapply_anomaly_filter	"This is destructive and long
 • Depending on how many points you have, this can take several minutes (or longer for years of history).
 • During the rebuild, tracks and stats on the map may temporarily look incomplete.
 
-Continue?"	"Detta ändrar befintliga data och kan ta lång tid.
+Continue?"	"Detta är en destruktiv åtgärd som kan ta lång tid.
 
 • Alla befintliga avvikelsemarkeringar tas bort och beräknas på nytt med dina aktuella inställningar.
 • Spår, statistik och sammanfattningar byggs sedan om.
@@ -4204,24 +4204,24 @@ javascript.ux_p3.timeline.visit_count.other	%{count} visits	%{count} besök	Cont
 javascript.ux_p3.video.ready	Your video is ready — MP4 · %{size} MB.	Din video är klar – MP4 · %{size} MB.	Contextual correction	context reviewed
 javascript.ux_p3.realtime.connected	Live updates connected	Liveuppdateringar anslutna	Contextual correction	context reviewed
 javascript.ux_p3.realtime.disconnected	Live updates paused. New positions may be delayed; reconnecting automatically.	Liveuppdateringar pausade. Nya positioner kan fördröjas. Återansluter automatiskt.	Contextual correction	context reviewed
-battery_statuses.unknown	unknown	Okänd	Argos en-sv	pending
-battery_statuses.unplugged	unplugged	Unplugged	Argos en-sv	pending
-battery_statuses.charging	charging	laddning	Argos en-sv	pending
+battery_statuses.unknown	unknown	okänd	Contextual correction	context reviewed
+battery_statuses.unplugged	unplugged	frånkopplad	Contextual correction	context reviewed
+battery_statuses.charging	charging	laddar	Contextual correction	context reviewed
 battery_statuses.full	full	fullt	Contextual correction	context reviewed
-battery_statuses.connected_not_charging	not charging	inte laddning	Argos en-sv	pending
-battery_statuses.discharging	discharging	Discharging	Argos en-sv	pending
-family_invitations.index.back_to_family	Back to Family	Tillbaka till familjen	Argos en-sv	pending
-family_invitations.index.cancel	Cancel	Avbryt	Shared terminology correction	term reviewed, context pending
-family_invitations.index.cancel_confirm	Are you sure you want to cancel this invitation?	Är du säker på att du vill avbryta denna inbjudan?	Argos en-sv	pending
-family_invitations.index.copy_link	Copy Link	Kopiera länk	TM:gnome,kde,ubuntu	pending
-family_invitations.index.expires_on	Expires	Upphör att gälla	Shared terminology correction	term reviewed, context pending
-family_invitations.index.invited_on	Invited	Inbjuden	Shared terminology correction	term reviewed, context pending
-family_invitations.index.no_invitations	No pending invitations	Inga pågående inbjudningar	Argos en-sv	pending
-family_invitations.index.title	Family Invitations	Familjeinbjudningar	Argos en-sv	pending
-family_invitations.index.view_invitation	View	Visa vy	Argos en-sv	pending
-date_time_preferences.clock_12h	%{time} %{meridiem}	%{time} %{meridiem}	Argos segmented, review required	pending
+battery_statuses.connected_not_charging	not charging	ansluten men laddar inte	Contextual correction	context reviewed
+battery_statuses.discharging	discharging	laddas ur	Contextual correction	context reviewed
+family_invitations.index.back_to_family	Back to Family	Tillbaka till familjen	Contextual correction	context reviewed
+family_invitations.index.cancel	Cancel	Avbryt	Contextual correction	context reviewed
+family_invitations.index.cancel_confirm	Are you sure you want to cancel this invitation?	Vill du verkligen avbryta den här inbjudan?	Contextual correction	context reviewed
+family_invitations.index.copy_link	Copy Link	Kopiera länk	Contextual correction	context reviewed
+family_invitations.index.expires_on	Expires	Förfaller	Contextual correction	context reviewed
+family_invitations.index.invited_on	Invited	Inbjuden	Contextual correction	context reviewed
+family_invitations.index.no_invitations	No pending invitations	Inga väntande inbjudningar	Contextual correction	context reviewed
+family_invitations.index.title	Family Invitations	Familjeinbjudningar	Contextual correction	context reviewed
+family_invitations.index.view_invitation	View	Visa	Contextual correction	context reviewed
+date_time_preferences.clock_12h	%{time} %{meridiem}	%{time} %{meridiem}	Contextual correction	context reviewed
 date_time_preferences.meridiem.am	AM	fm	Contextual correction	context reviewed
-date_time_preferences.meridiem.pm	PM	PM	Argos en-sv	pending
+date_time_preferences.meridiem.pm	PM	em	Contextual correction	context reviewed
 ux_p2.exports.source	Source: %{name}	Källa: %{name}	Contextual correction	context reviewed
 ux_p2.exports.restored_incomplete	This export was unfinished in the backup. Create a new export from Points.	Den här exporten var inte klar i säkerhetskopian. Skapa en ny export från Punkter.	Contextual correction	context reviewed
 ux_p2.exports.unavailable_source	Unavailable source (scope preserved)	Otillgänglig källa (omfattningen bevaras)	Contextual correction	context reviewed
