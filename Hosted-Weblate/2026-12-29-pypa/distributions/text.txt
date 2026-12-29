@@ -1,0 +1,44 @@
+Varje par ``(directory, files)`` i följden anger installationskatalogen och filerna som ska installeras där. ``directory`` måste vara en relativ sökväg (även om detta kan ändras i framtiden, se `ärende 92 för wheel <https://github.com/pypa/wheel/issues/92>`_), och tolkas relativt installationsprefixet (Pythons ``sys.prefix`` vid en standardinstallation och ``site.USER_BASE`` vid en användarinstallation). Varje filnamn i ``files`` tolkas relativt skriptet :file:`setup.py` i roten av projektets källdistribution.
+Mer information finns i avsnittet om distutils i :ref:`Installera ytterligare filer <setuptools:distutils-additional-files>`.
+Vid installation av paket som egg stöds inte ``data_files``. Om projektet använder :ref:`setuptools` måste du därför installera det med ``pip``. Om du måste använda ``python setup.py`` behöver du i stället ange alternativet ``--old-and-unmanageable``.
+Även om ``setup()`` stöder nyckelordet :ref:`scripts <setuptools:distutils-installing-scripts>` för att ange färdiga skript som ska installeras, rekommenderas :ref:`console_scripts`-ingångspunkter för kompatibilitet mellan plattformar (se nedan).
+Välja en versionshanteringsmodell
+Se :ref:`versioning` för information om vanliga modeller för versionsnumrering och hur du väljer mellan dem.
+Arbeta i "utvecklingsläge"
+Du kan installera ett projekt i redigerbart läge (”editable” eller ”develop”) medan du arbetar med det. När ett projekt är installerat i redigerbart läge kan du ändra det på plats utan att installera om det. Ändringar i Python-källfilerna i projekt som installerats i redigerbart läge träder i kraft nästa gång en tolkningsprocess startas.
+För att installera ett Python-paket i redigerbart utvecklingsläge byter du till projektkatalogens rot och kör följande:
+Kommandoradsflaggan ``-e`` för pip är en förkortning av ``--editable``, och ``.`` avser den aktuella arbetskatalogen. Tillsammans betyder de alltså att den aktuella katalogen (ditt projekt) installeras i redigerbart läge. Detta installerar också alla beroenden som anges med ``install_requires`` och alla skript som anges med ``console_scripts``. Beroendena installeras i vanligt, icke redigerbart läge.
+Du kanske också vill installera några av dina beroenden i redigerbart läge. Anta till exempel att projektet kräver ”foo” och ”bar”, men att du vill installera ”bar” från ett versionshanteringssystem i redigerbart läge. Då kan du skapa en kravfil så här::
+Den första raden anger att ditt projekt och dess beroenden ska installeras. Den andra raden åsidosätter beroendet ”bar”, så att det hämtas från versionshanteringssystemet i stället för från PyPI.
+Om du däremot vill installera ”bar” från en lokal katalog i redigerbart läge bör kravfilen se ut så här, med de lokala sökvägarna överst i filen::
+Annars hämtas beroendet från PyPI på grund av kravfilens installationsordning. Mer om kravfiler finns i avsnittet :ref:`Kravfil <pip:Requirements Files>` i pips dokumentation. Mer om installation från versionshanteringssystem finns i avsnittet :ref:`Stöd för versionshanteringssystem <pip:VCS Support>` i samma dokumentation.
+Om du slutligen inte vill installera några beroenden alls kan du köra följande:
+Mer information finns i avsnittet :doc:`Utvecklingsläge <setuptools:userguide/development_mode>` i dokumentationen för :ref:`setuptools`.
+Paketera projektet
+För att projektet ska kunna installeras från ett :term:`paketindex <Package Index>` som :term:`PyPI <Python Package Index (PyPI)>` behöver du skapa en :term:`distribution <Distribution Package>` (även kallad ett :term:`paket <Distribution Package>`) för projektet.
+Innan du kan bygga wheel-paket och källdistributioner för projektet behöver du installera paketet ``build``:
+Källdistributioner
+Som minimum bör du skapa en :term:`källdistribution <Source Distribution (or "sdist")>`:
+En ”källdistribution” är obyggd (den är alltså ingen :term:`byggd distribution <Built Distribution>`) och kräver ett byggsteg när den installeras med pip. Även om distributionen består av ren Python (utan tilläggsmoduler) behövs ett byggsteg för att ta fram installationsmetadata från :file:`setup.py` och/eller :file:`setup.cfg`.
+Wheel-paket
+Du bör också skapa ett wheel-paket för projektet. Ett wheel-paket är ett :term:`byggt paket <Built Distribution>` som kan installeras utan att genomgå byggprocessen. Att installera wheel-paket går betydligt snabbare för slutanvändaren än att installera från en källdistribution.
+Om projektet består av ren Python skapar du ett :ref:`wheel-paket för ren Python (se avsnittet nedan) <Pure Python Wheels>`.
+Om projektet innehåller kompilerade tilläggsmoduler skapar du ett så kallat :ref:`*plattformsberoende wheel-paket* (se avsnittet nedan) <Platform Wheels>`.
+Om projektet också stöder Python 2 *och* saknar C-tillägg bör du skapa ett så kallat *universellt wheel-paket* genom att lägga till följande i :file:`setup.cfg`:
+Använd bara den här inställningen om projektet saknar C-tillägg *och* stöder både Python 2 och 3.
+Wheel-paket för ren Python
+*Wheel-paket för ren Python* innehåller inga kompilerade tilläggsmoduler och kräver därför bara ett enda Python-wheel-paket.
+Så här bygger du wheel-paketet:
+Paketet ``wheel`` upptäcker att koden består av ren Python och bygger ett wheel-paket vars namn anger att det kan användas på alla Python 3-installationer. Mer om namngivning av wheel-filer finns i :pep:`425`.
+Om du kör ``build`` utan ``--wheel`` eller ``--sdist`` bygger det båda filerna åt dig. Det är användbart när du inte behöver flera wheel-paket.
+Plattformsberoende wheel-paket
+*Plattformsberoende wheel-paket* är specifika för en viss plattform, exempelvis Linux, macOS eller Windows, vanligtvis för att de innehåller kompilerade tilläggsmoduler.
+Paketet ``wheel`` upptäcker att koden inte består av ren Python och bygger ett wheel-paket vars namn anger att det bara kan användas på plattformen där det byggdes. Mer om namngivning av wheel-filer finns i :pep:`425`.
+:term:`PyPI <Python Package Index (PyPI)>` stöder för närvarande uppladdning av plattformsberoende wheel-paket för Windows, macOS och ABI:t ``manylinux*`` för flera Linux-distributioner. Det senare definieras närmare i :pep:`513`.
+Ladda upp projektet till PyPI
+När du körde kommandot för att skapa distributionen skapades en ny katalog, ``dist/``, under projektets rotkatalog. Där hittar du distributionsfilerna som ska laddas upp.
+Filerna skapas bara när du kör kommandot för att skapa distributionen. Det innebär att du måste bygga om dem varje gång du ändrar projektets källkod eller konfigurationen i :file:`setup.py` innan du kan distribuera ändringarna till PyPI.
+Innan du publicerar i det ordinarie PyPI-förrådet kanske du vill öva på `PyPI:s testsajt <https://test.pypi.org/>`_, som töms med jämna mellanrum. Se :ref:`using-test-pypi` för hur du konfigurerar den för användning.
+I andra källor kan du stöta på hänvisningar till ``python setup.py register`` och ``python setup.py upload``. Dessa metoder för att registrera och ladda upp ett paket avråds **bestämt** eftersom de i vissa Python-versioner kan använda en HTTP-anslutning i klartext eller en overifierad HTTPS-anslutning, vilket gör att ditt användarnamn och lösenord kan avlyssnas under överföringen.
+Tolken för reStructuredText som används på PyPI är **inte** Sphinx! För att värna alla användares säkerhet är dessutom vissa typer av webbadresser och direktiv förbjudna eller tas bort (till exempel direktivet ``.. raw::``). **Innan** du försöker ladda upp distributionen bör du kontrollera att de korta och långa beskrivningarna i :file:`setup.py` är giltiga. Det kan du göra genom att köra :std:doc:`twine check <index>` på paketfilerna:
+Först behöver du ett användarkonto på :term:`PyPI <Python Package Index (PyPI)>`. Du kan skapa ett konto `med formuläret på PyPI:s webbplats <https://pypi.org/account/register/>`_.
