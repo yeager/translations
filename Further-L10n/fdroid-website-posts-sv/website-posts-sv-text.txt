@@ -1965,6 +1965,7 @@ Maraton för paketeringsförfrågningar
 **[Handy News Reader](https://f-droid.org/packages/ru.yanus171.feedexfork/)**: RSS-läsare med fullt offlinestöd för hela artiklar med bilder.
 **[Riseup VPN](https://f-droid.org/packages/se.leap.riseupvpn/)**: Säker VPN-tjänst som bygger på Bitmask.
 **[Krautschlüssel](https://f-droid.org/packages/space.kraut.schluessel/)**
+**[Wifi QR Code Creator](https://f-droid.org/packages/tk.superl2.xwifi/)**: Visa wifi-inloggningsuppgifter och dela nätverk som QR-koder.
 **[FreeDCam](https://f-droid.org/packages/troop.com.freedcam/)**: Kameraapp.
 **[VirtualSoftKeys](https://f-droid.org/packages/tw.com.daxia.virtualsoftkeys/)**: En enkel och säker navigeringsrad med skärmknappar.
 **[eduroamCAT](https://f-droid.org/packages/uk.ac.swansea.eduroamcat/)**: Hjälpverktyg för att konfigurera eduroam.
@@ -2239,6 +2240,7 @@ På annat håll börjar översättningsarbetet med Weblate ge resultat genom att
 **[Aegis](https://f-droid.org/packages/com.beemdevelopment.aegis/)**
 **[HeaterRC](https://f-droid.org/packages/com.dynamite.heaterrc/)**: Fjärrstyr värmaren via sms.
 **[Ghost Commander - SFTP plugin](https://f-droid.org/packages/com.ghostsq.commander.sftp/)**: Kom åt filer via SFTP.
+**[VirtualXposed](https://f-droid.org/packages/io.va.exposed/)**: Använd Xposed utan att ha root-behörighet, låsa upp starthanteraren eller ändra systemavbildningen.
 **[Aard 2](https://f-droid.org/packages/itkach.aard2/)**: Ordbok för offlinebruk.
 **[Firefox Lite](https://f-droid.org/packages/org.mozilla.rocket/)**: Snabb och lättviktig webbläsare.
 **[EteSync](https://f-droid.org/packages/com.etesync.syncadapter/)** [uppdaterades](https://github.com/etesync/android/blob/HEAD/ChangeLog.md) till 1.4.0. Även den första förberedelsen inför synkronisering görs nu i delar, vilket bör hjälpa vid mycket stora synkroniseringar.
@@ -2316,6 +2318,25 @@ log_format privacy '0.0.0.0 - $remote_user [$time_local] "$request" $status $bod
 access_log /var/log/nginx/access.log privacy;
 
 Då ser åtkomstloggens data ut så här
+# tail /var/log/nginx/access.log
+0.0.0.0 - - [12/Apr/2019:07:01:37 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" PL
+0.0.0.0 - - [12/Apr/2019:07:02:27 +0000] "GET /robots.txt HTTP/1.1" 200 24 "-" "-" US
+0.0.0.0 - - [12/Apr/2019:07:02:27 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" US
+0.0.0.0 - - [12/Apr/2019:07:04:08 +0000] "GET / HTTP/1.1" 200 278 "-" "-" BR
+0.0.0.0 - - [12/Apr/2019:07:06:41 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" US
+0.0.0.0 - - [12/Apr/2019:07:11:45 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" FR
+0.0.0.0 - - [12/Apr/2019:07:16:32 +0000] "GET / HTTP/1.1" 200 278 "-" "-" CA
+0.0.0.0 - - [12/Apr/2019:07:16:49 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" GB
+0.0.0.0 - - [12/Apr/2019:07:19:42 +0000] "GET / HTTP/1.1" 200 278 "-" "-" VN
+0.0.0.0 - - [12/Apr/2019:07:20:20 +0000] "GET /robots.txt HTTP/1.1" 200 24 "-" "-" US
+0.0.0.0 - - [12/Apr/2019:07:21:51 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" US
+0.0.0.0 - - [12/Apr/2019:07:26:57 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" DE
+0.0.0.0 - - [12/Apr/2019:07:32:01 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" SE
+0.0.0.0 - - [12/Apr/2019:07:32:23 +0000] "GET /android-free/repository/sys-img/android/sys-img-9.0.0_r33-sdk.xml HTTP/1.1" 200 904 "-" "-" US
+0.0.0.0 - - [12/Apr/2019:07:37:04 +0000] "GET /android-free/repository/ HTTP/1.1" 200 949 "-" "-" DE
+0.0.0.0 - - [12/Apr/2019:07:38:55 +0000] "\x03\x00\x00/*\xE0\x00\x00\x00\x00\x00Cookie: mstshash=Administr" 400 173 "-" "-" RU
+0.0.0.0 - - [12/Apr/2019:07:39:12 +0000] "GET / HTTP/1.1" 200 278 "-" "-" EC
+
 Decentralisering av lokalisering
 Apputvecklingen är redan väl decentraliserad, och när F-Droid införde lokalisering av metadata gjorde vi det också möjligt att hantera [översättningar och bilder]({{ site.baseurl }}/docs/All_About_Descriptions_Graphics_and_Screenshots) utanför själva F-Droid. Två verktyg, Fastlane och Triple-T, kan till och med synkronisera dem mellan appens källkodsarkiv, F-Droid och Google Play.
 Genom att använda [Weblate](https://hosted.weblate.org/projects/f-droid/) för all [lokalisering av F-Droid]({{ site.baseurl }}/docs/Translation_and_Localization) får bidragsgivare med expertkunskaper om vissa språk och hur de bör översättas kontroll över översättningarna. Weblate är platsen där översättningarna görs, F-Droid-gemenskapens motsvarighet till GitLab för språk.
@@ -2995,6 +3016,9 @@ Vi diskuterade ”delade APK-filer”, bland annat hur Google hanterar signering
 Ett annat ämne var användarsupport och om det fanns gemensam grund för apputvecklare och F-Droid. Det fanns några idéer om samarbete, som en ”hjälp”-knapp i F-Droid. Några enklare varianter av idén beskrivs i [#157: webbplatsens avsnitt ”browse” bör också länka till F-Droids resurser](https://gitlab.com/fdroid/fdroid-website/issues/157) och [#36: använd Discourse för kommentarer](https://gitlab.com/fdroid/fdroid-website/issues/36).
 Efter kongressen träffade @Bubu några bidragsgivare till [Timeless](https://github.com/polydawn/timeless)/Repeatr. De arbetade med att göra en byggmiljö för F-Droid redo att använda i Timeless [teknikstack](https://gitlab.com/ericevenchick/timeless-android-sdk). De tog ordentliga steg mot att bygga en liten Android-app. När det är mer förfinat kan detta bli ett mycket rimligare alternativ till Docker för att bygga saker. Vi skulle till exempel kunna använda Timeless för att bygga en container med alla krav för _buildserver_. Det skulle vara lättare att underhålla än Dockers byggfiler. Containerns _rootfs_ kan återanvändas med Docker för att bygga om appar med F-Droids teknikstack.
 Spåra spårarna – maskininlärning som stöd för etiska beslut
+F-Droid är en gemenskapsdriven appbutik för fri programvara som sedan 2010 arbetar för att synliggöra alla former av spårning och annonsering för användarna. F-Droid har blivit ett välkänt namn för integritet på Android, och apputvecklare som profilerar sig genom att värna integriteten gör en extra ansträngning för att få med sina appar i samlingen på F-Droid.org. Däribland finns [Nextcloud](https://f-droid.org/packages/com.nextcloud.client/), Tor Browser, [TAZ.de](https://f-droid.org/packages/de.thecode.android.tazreader/) och [Tutanota](https://f-droid.org/packages/de.tutao.tutanota/). Att granska appar för spårning är arbetskrävande och felbenäget, men behovet ökar. F-Droid har redan verktyg som hjälper bidragsgivarna med arbetet, vilket syns i ärendesystemen för [appinskickning](https://gitlab.com/fdroid/fdroiddata/merge_requests) och [paketeringsförfrågningar (RFP)](https://gitlab.com/fdroid/rfp/issues). Vi har också fungerande prototyper som visar hur maskininlärning kan påskynda processen avsevärt genom att stödja människorna som arbetar med den.
+Eftersom etisk programvarudistribution är det främsta motivet för F-Droid-gemenskapen kommer algoritmer aldrig att ersätta människor i etiska beslut. Vi har också undersökt hur maskininlärning kan upptäcka spårning mer generellt, utan manuellt sammanställda listor över spårningsbibliotek. Med denna finansiering ska vi förbättra F-Droids verktyg och göra dem allmänt tillgängliga för alla som behöver upptäcka spårare i Android-appar på ett tillförlitligt sätt. Arbetet bygger vidare på vårt [samarbete]({{ site.baseurl }}/2017/12/14/new-collaborations-on-exposing-tracking.html) med [Exodus Privacy](https://exodus-privacy.eu.org/) och [LibScout](https://github.com/reddr/LibScout).
+Projektet växte fram ur ett arbete med att visa genomförbarheten som [Aaron Kaplan](https://www.lo-res.org/~aaron/) och [Hans-Christoph Steiner](https://gitlab.com/eighthave) gjorde tillsammans med studenter vid Wiens ekonomihögskolas [Data Science Lab](https://www.wu.ac.at/en/infobiz/teaching/sbwl-data-science). Vi fokuserade på att använda maskininlärning med Android-appar, först för att upptäcka skadlig programvara och sedan för att upptäcka spårningsbibliotek. I grunden är det förstås en följd av F-Droid-gemenskapens arbete och Guardian Projects finansierade insatser för att bygga system helt utan spårning. Ett särskilt tack också till F-Droids grundare [Ciaran Gultnieks](https://en.wikipedia.org/wiki/Ciaran_Gultnieks), som redan [2010](https://f-droid.org/2010/09/30/no-free-beer.html) satte den etiska tonen som inspirerade oss alla.
 Finansiering
 Det här projektet på 44 500 euro finansieras av NLnets [Privacy & Trust Enhancing Technologies (PET) Fund](https://nlnet.nl/PET/). F-Droid har fått stora, dedikerade beräkningsresurser från [GCC Compile Farm](https://cfarm.tetaneutral.net/machines/list/) och även en del delade resurser från Aaron Kaplan. Hela budgeten ska användas för att betala människors arbetstid för forskning, utveckling och integration:
 Programutveckling för att integrera de befintliga verktygen LibScout och Exodus Privacy fullt ut i F-Droids teknikstack.
@@ -3533,6 +3557,11 @@ Här är ett verkligt, men relativt enkelt, exempel på en rapport
 }
 
 
+Viktig uppdatering till gemenskapen
+Hej allihop,
+Med anledning av de senaste händelserna har F-Droid-teamet beslutat att flytta från Freenode till OFTC. Vi valde OFTC eftersom flera projekt som F-Droid-teamet står nära, som Debian och Tor, redan har använt OFTC i många år.
+Det här beslutet var inte lätt att fatta. Kanalen #fdroid registrerades på Freenode för över tio år sedan, den 6 november 2010, och har varit till stor hjälp för att hålla gemenskapen i kontakt.
+Om du för närvarande finns i #fdroid eller #fdroid-dev på Freenode rekommenderar vi att du byter till #fdroid eller #froid-dev på OFTC. På [OFTC:s webbplats](https://oftc.net/) finns instruktioner för hur du ansluter till OFTC-servern.
 Om du använder Matrix-kanalerna #fdroid-official:matrix.org eller #fdroid-dev:matrix.org behöver du inte göra något mer.
 Sedan den 13 juni 2021 är både #fdroid och #fdroid-dev på OFTC sammankopplade med motsvarande Matrix-rum. Stort tack till Half-Shot och matrix.org för att de gjorde ett undantag för F-Droid och lät ett stort rum bryggas till OFTC!
 Vi hoppas att vi ses där och tackar för ert tålamod.
@@ -4019,6 +4048,7 @@ Vi har skapat en prototyp till en progressiv [webbapp för att bläddra i F-Droi
 Eftersom det bara är en tidig prototyp är den långt ifrån lika komplett som [vår officiella Android-app](https://f-droid.org/packages/org.fdroid.fdroid/). Just nu har den bara några av de mest grundläggande funktionerna. Den visar grundläggande information om förråd, erbjuder en länk eller QR-kod för att lägga till förrådet i F-Droid-klienten, låter dig bläddra bland och söka efter appar samt visar appdetaljer och nedladdningar.
 F-Droid-förråden själva driftsätts som webbplatser. Det går därför att lägga ut webbappen i vilket F-Droid-förråd som helst och omedelbart göra det möjligt att bläddra i förrådet på webben. Vi överväger att lägga till ett alternativ för automatisk driftsättning i våra verktyg för att hantera F-Droid-förråd.
 Verktygen som driver F-Droid-gemenskapen kan enkelt användas på andra plattformar som iOS. Vårt team tog fram en [experimentell](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1275) lösning för att distribuera iOS-appar via F-Droid-förråd. Vår nya progressiva webbapp ger alltså möjlighet att undersöka hur F-Droid skulle kunna ge iOS-användare en liten smak av frihet. Vi hoppas kunna bidra till att fri programvara sprids överallt, även på proprietära plattformar som iOS. F-Droid distribueras dock bara på plattformar där det kan vara fri programvara, som Android.
+Säkerhetskopieringsceremoni under gemenskapens kontroll
 Sju av kärnbidragsgivarna och en styrelseledamot träffades i Skottland, F-Droids födelseplats, för F-Droid-teamets första fysiska möte. En av de mest angelägna uppgifterna var att ordna en säkerhetskopia av alla våra signeringsnycklar som bidragsgivarna kontrollerar. Kraven gjorde det nödvändigt att ägna ett långt fysiskt möte åt gemensam planering med konsensus. Vi hittade ingen bra dokumentation av ett sådant förfarande, så vi tar risken att publicera en översikt över vår process. Flera personer med olika sakkunskap granskade informellt processen innan den publika nyckeln användes för att kryptera något.
 ![F-Droids kärnbidragsgivare vid midnatt]({% asset posts/2023-07-15-community-controlled-backup-ceremony/fdroid-at-midnight.jpg %})
 F-Droid förvaltar hemliga signeringsnycklar för tusentals appar. Den som kontrollerar nycklarna skulle kunna skapa skadliga apputgåvor som utan hinder kunde installeras som uppdateringar. Dessutom gör [Android](https://developer.android.com/about/versions/pie/android-9.0#apk-key-rotation) det [inte](https://guardianproject.info/2015/12/29/how-to-migrate-your-android-apps-signing-key/) [enkelt](https://anandbose.gitlab.io/android-development/2020/05/08/android-signing-key-rotation-explained/) att byta till nya signeringsnycklar, till skillnad från TLS eller Signal. Det är därför mycket viktigt att [skydda]({{ site.baseurl }}/docs/Building_a_Signing_Server/) [dessa nycklar]({{ site.baseurl }}/docs/Signing_Process/). Det är också mycket viktigt att säkerhetskopiera dem eftersom Android använder signeringsnyckeln tillsammans med appens ID som unik identifierare för varje installerad app. Mötet gav oss ett utmärkt tillfälle att skapa en ny process för säkerhetskopiering som kräver att minst fyra betrodda medlemmar i gemenskapen är fysiskt närvarande för att dekryptera säkerhetskopian av alla nycklar. Först fastställde vi kraven
