@@ -1,0 +1,35 @@
+``arm64``, ``x86_64``
+``universal``
+``i386``, ``ppc``, ``ppc64``, ``x86_64``
+``intel``
+``i386``, ``x86_64``
+``fat``
+``i386``, ``ppc``
+``fat3``
+``i386``, ``ppc``, ``x86_64``
+``fat64``
+``ppc64``, ``x86_64``
+Den lägsta macOS-version som stöds kan också begränsas av arkitekturen. macOS 11 (Big Sur) var till exempel den första utgåvan med stöd för arm64. Dessa ytterligare begränsningar hanteras automatiskt av macOS kompileringsverktyg när de bygger binärfiler med stöd för flera arkitekturer.
+Android
+Android använder schemat :file:`android_{apilevel}_{abi}`, som anger kompatibilitet med den angivna Android-API-nivån eller senare för det angivna ABI:t. Exempelvis anger ``android_27_arm64_v8a`` stöd för API-nivå 27 eller senare på enheter med ``arm64_v8a``. Android gör ingen skillnad mellan fysiska och emulerade enheter.
+API-nivån bör vara ett positivt heltal. Den är *inte* samma sak som den Android-version som användaren ser. Utgåvan som kallas Android 12 (kodnamn ”Snow Cone”) använder till exempel API-nivå 31 eller 32 beroende på den specifika Android-versionen. Dokumentationen för Android-utgåvor innehåller den `fullständiga listan över Android-versioner och deras motsvarande API-nivåer <https://developer.android.com/tools/releases/platforms>`__.
+Det finns fyra `ABI:er som stöds <https://developer.android.com/ndk/guides/abis>`__. Normaliserade enligt reglerna ovan är de följande:
+``armeabi_v7a``
+``arm64_v8a``
+``x86``
+``x86_64``
+Nästan alla nuvarande fysiska enheter använder någon av ARM-arkitekturerna. ``x86`` och ``x86_64`` stöds för användning i emulatorn. ``x86`` har saknat stöd som utvecklingsplattform sedan 2020, och inga nya emulatoravbilder har släppts sedan dess.
+iOS
+iOS använder schemat :file:`ios_{x}_{y}_{arch}_{sdk}`, som anger kompatibilitet med iOS ``x.y`` eller senare på arkitekturen ``arch`` med SDK:t ``sdk``.
+Värdena på ``x`` och ``y`` motsvarar i tur och ordning iOS-utgåvans huvud- och underversionsnummer. Båda måste vara positiva heltal. Versionsnumret innehåller alltid både en *huvudversion och en underversion*, även om Apples officiella versionsnumrering bara anger huvudversionen. Exempelvis anger ``ios_13_0_arm64_iphonesimulator`` kompatibilitet med iOS 13 eller senare.
+Värdet på ``arch`` måste motsvara värdet från :py:func:`platform.machine()` på systemet.
+Värdet på ``sdk`` måste vara antingen ``iphoneos`` för fysiska enheter eller ``iphonesimulator`` för enhetssimulatorer. Dessa SDK:er har samma API-yta men är binärt inkompatibla, även på samma CPU-arkitektur. Kod som kompilerats för en arm64-simulator fungerar inte på en arm64-enhet.
+Kombinationen :file:`{arch}_{sdk}` kallas ”multiarch”. Det finns tre möjliga värden för multiarch:
+``arm64_iphoneos``, för fysiska iPhone- och iPad-enheter. Det omfattar alla iOS-enheter som tillverkats sedan ungefär 2015;
+``arm64_iphonesimulator``, för simulatorer som körs på macOS-maskiner med Apple Silicon, och
+``x86_64_iphonesimulator``, för simulatorer som körs på x86_64-maskiner.
+Användning
+Installationsprogram använder taggarna för att avgöra vilken byggd distribution, om någon, som ska hämtas från en lista med möjliga byggda distributioner. Installationsprogrammet har en lista med tupler (pyver, abi, arch) som det stöder. Om den byggda distributionens tagg finns i listan kan den installeras.
+Installationsprogram rekommenderas att som standard försöka välja den tillgängliga byggda distribution som har mest funktionalitet, alltså den som är mest specifik för installationsmiljön, innan de övergår till versioner i ren Python som publicerats för äldre Python-utgåvor. De rekommenderas också att låta användaren konfigurera och ändra ordningen på listan över tillåtna kompatibilitetstaggar. En användare kan till exempel välja enbart taggarna ``*-none-any`` för att bara hämta byggda paket som anger att de är ren Python.
+En annan önskvärd funktion i installationsprogram kan vara att prioritera ”kompilera om från källkoden om möjligt” framför vissa kompatibla men äldre förbyggda alternativ.
+Det här exemplet visar en lista för ett installationsprogram som körs med CPython 3.3 på ett linux_x86_64-system. Ordningen går från mest önskvärd, en distribution med en kompilerad tilläggsmodul byggd för den aktuella Python-versionen, till minst önskvärd, en distribution i ren Python byggd med en äldre version av Python:
