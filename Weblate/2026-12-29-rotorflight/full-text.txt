@@ -499,7 +499,7 @@ Styr hur tätt maskinen följer stickarna (setpoint) och korrigering för yttre 
 Integral
 Styr hur tätt maskinen håller sig till den övergående rotationens setpoint.<br>Än liknande som proportional, men för längre bias från rotationens setpoint samt förvarande yttre påverkan, t.ex. konstant vind eller CG-skift.<br /><br />Högre värden ger bättre följd av setpoint (t.ex. vid konstant flöde och roll), men kan leda till att maskinen kan följa setpoint på mycket snabba inmatningar, vilket kan leda till att den fortfarande roterar efter att stickan har tagits bort. <br>Om för höga i förhållande till D-termen kan orsaka svängningar.
 Derivat
-Styr hur mycket dämpning som sker vid vilken som helst vinkelacceleration på maskinen, oavsett om det är från stickinmatning eller yttre påverkan. För stickinmatning dämpar D-termen rörelsen för att förhindra överskridning. För yttre påverkan (vorticitet eller vindstöd) dämpar D-termen störningen.<br /><br />Högre värden ger mer dämpning och minskar möjliga överskridningar från höga P-värden.<br>Men D-termen är EXTREMt känslig för högfrekventa gyro-vibrationer (störning | förstörs med 10x till 100x).<br /><br />Högfrekventa störningar i kontrollloop kan orsaka överväldigande servo-värme och förbränning av servor om gyro-störningen inte filtreras korrekt (se fliken Gyro).<br /><br />Tänk på D-termen som shockavslöjning på bilen, men med den inbyggda negativa egenskapen att förstöra högfrekventa gyro-störningar.
+Styr dämpningen av farkostens vinkelacceleration, oavsett om den orsakas av spakrörelser eller yttre påverkan. Vid spakrörelser dämpar D-termen rörelsen för att förhindra översläng. Vid yttre påverkan, som virvlar eller vindbyar, dämpar den störningen.<br /><br />Högre förstärkning ger mer dämpning och minskar risken för översläng vid höga P-termer.<br>D-termen är dock mycket känslig för högfrekventa gyrovibrationer. Brus kan förstärkas 10 till 100 gånger.<br /><br />Högfrekvent brus i reglerslingan kan göra servona för varma och bränna ut dem om gyrobruset inte filtreras ordentligt (se fliken Gyro).<br /><br />Tänk på D-termen som stötdämparen på en bil, med den nackdelen att den förstärker högfrekvent gyrobrus.
 Förväntad
 Detta är en ytterligare term som baseras på stickinmatning. FF hjälper P-termen att sätta maskinen i kommandon för stickinmatning, men reagerar inte på några helikopterrörelser.<br /><br />FF-termen pushar baserat på skillnaden mellan kommandon (deg/sec).<br /><br />Högre värden (gånger) leder till en snabbare respons på stickinmatning.<br> för höga värden kan orsaka överskridning samt strikeback vid slutet av kontrollinmatning.<br> för låga eller noll (0) värden kommer det till en låg och försenad respons på stickinmatning, samt att maskinen fortfarande roterar efter att stickan har tagits bort.
 Stöd
@@ -1186,7 +1186,7 @@ S
 V
 U
 D
-LED-orientering, färg (vänster klick) och alternativ färg (höger klick)
+LED-orientering, färg (vänsterklick) och alternativ färg (högerklick)
 Särskilda färger
 Avaktiverad
 Aktiverat
@@ -1346,7 +1346,7 @@ Krysskoppling förstärkning
 Mängd kompensering som tillämpas för avkoppling mellan pitch och roll
 Krysskopplingsskatt [%]
 Mängd roll till pitch kompensering som behövs jämfört med pitch till roll
-Krysskopplingens cutofffrekvens [Hz]
+Gränsfrekvens för krysskoppling [Hz]
 Frekvensgräns för kompensering. Högre värde gör kompenseringen snabbare
 Räddningsinställningar
 Aktivera räddning
@@ -1874,7 +1874,7 @@ Skrivstilversion: 1 (Betaflight 4.0 eller äldre)
 Skrivstilversion: 2 (Betaflight 4.1 eller nyare)
 Skrivstilversion: anpassad av användaren
 Källa:
-Välj tidskälla, detta bestämmer hur länge/tidspunkt som mäts av tiden
+Välj tidskälla. Den avgör vilken varaktighet eller händelse tidtagaren mäter.
 Tid på släpning
 Total tid i släpning
 Sista tid i släpning
@@ -1910,7 +1910,7 @@ Varnar om fel vid initiering av RC-smoothing
 Failsafe
 Varnar om att failsafe har aktiverats
 Startkontroll
-Varnar om att Startkontrollläge är aktiverat
+Varnar när läget för startkontroll är aktiverat
 GPS-Rescue inte tillgänglig
 Varnar om att GPS-Rescue inte är tillgänglig och kan inte aktiveras
 GPS-Rescue inaktiverat
