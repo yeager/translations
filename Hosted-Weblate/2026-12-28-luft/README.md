@@ -467,4 +467,4 @@ Barometer, Easel, Mailman och Disks har fått ytterligare lokala terminologiska 
 
 ### Barometer, fortsatt inskickning
 
-Läsvyn bekräftar 132 översättningar av Daniel Nylander i Barometer. Samtliga jämfördes med de lokala Fluent-värdena. Se qa/barometer-live-verified.tsv. Vid kontrollen återstod 137 saknade strängar i området och totalt 3 170 saknade strängar i Luft. De lokala förslagen är inte alla publicerade.
+Läsvyn bekräftar 265 översättningar av Daniel Nylander i Barometer. Samtliga jämfördes med de lokala Fluent-värdena. Se qa/barometer-live-verified.tsv. Efter fortsatt inskickning saknas inga strängar i Barometer. Totalt återstår 3 033 saknade strängar i Luft. De lokala förslagen är inte alla publicerade.
