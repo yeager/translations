@@ -1,0 +1,40 @@
+Lade till formatbegränsningar från :ref:`namnformatet <name-format>`.
+Distributionens namn. Namnfältet är den primära identifieraren för en distribution. Det måste följa :ref:`specifikationen för namnformat <name-format>`.
+Vid jämförelser bör namnen :ref:`normaliseras <name-normalization>` innan de jämförs.
+En sträng som innehåller distributionens versionsnummer. Fältet måste följa formatet i :ref:`specifikationen för versionsangivelser <version-specifiers>`.
+Dynamic (kan användas flera gånger)
+Ett fält som kan användas flera gånger och som finns i källkodsdistributionen (sdist) och även är markerat som ``Dynamic`` får endast kompletteras med värden i en wheel-fil som byggs från den. Tidigare ignorerades alla fält som angavs i Dynamic i en sdist.
+En sträng som innehåller namnet på ett annat kärnmetadatafält. Fältnamnen ``Name``, ``Version`` och ``Metadata-Version`` får inte anges i det här fältet.
+När fältet förekommer i metadata för en källkodsdistribution gäller följande regler:
+Om ett fält *inte* är markerat som ``Dynamic`` MÅSTE fältets värde i varje wheel-fil som byggs från källkodsdistributionen överensstämma med värdet där. Om fältet saknas i källkodsdistributionen och inte är markerat som ``Dynamic`` FÅR det INTE finnas i wheel-filen.
+Om ett fält som används en enda gång är markerat som ``Dynamic`` får det innehålla valfritt giltigt värde i en wheel-fil som byggs från källkodsdistributionen. Det får även saknas helt.
+Om ett fält som kan användas flera gånger finns i källkodsdistributionen och är markerat som ``Dynamic`` MÅSTE en wheel-fil som byggs från den innehålla de värden som finns där. Wheel-filen FÅR lägga till fler värden, men FÅR INTE ta bort, ändra ordningen på eller ändra befintliga värden.
+Om källkodsdistributionens metadataversion är äldre än 2.2 bör alla fält behandlas som om de angavs med ``Dynamic``. Det finns då inga särskilda begränsningar för metadata i wheel-filer som byggs från källkodsdistributionen.
+I alla andra sammanhang än källkodsdistributioner är ``Dynamic`` enbart information. Det anger att fältets värde beräknades när wheel-filen byggdes och kan skilja sig från värdet i källkodsdistributionen eller i projektets andra wheel-filer.
+Observera särskilt att om du har fått en förbyggd wheel-fil kan du inte utgå från att ett fält som inte är markerat som ``Dynamic`` har samma värde i andra wheel-filer. Vissa wheel-filer byggs inte direkt från källkodsdistributionen utan skapas genom att befintliga wheel-filer ändras. Verktyget ``auditwheel`` gör till exempel detta och används ofta när wheel-filer byggs för PyPI. Sådana ändringar *kan* omfatta ändringar av metadata, även metadata som inte är dynamiska. På samma sätt kan du, om du har en källkodsdistribution och en wheel-fil som du inte själv byggt från den, inte utgå från att wheel-filens metadata överensstämmer med källkodsdistributionens, även om fältet inte är markerat som ``Dynamic``.
+Den fullständiga innebörden av ``Dynamic`` beskrivs i :pep:`643`.
+Platform (kan användas flera gånger)
+En plattformsangivelse som beskriver ett operativsystem som distributionen stöder och som inte finns bland Trove-klassificeringarna under ”Operating System”. Se ”Classifier” nedan.
+Exempel::
+Supported-Platform (kan användas flera gånger)
+Binärdistributioner som innehåller en PKG-INFO-fil använder fältet Supported-Platform i sina metadata för att ange det operativsystem och den CPU som binärdistributionen kompilerades för. Innebörden av fältet Supported-Platform anges inte i denna PEP.
+En sammanfattning på en rad av vad distributionen gör.
+Det här fältet kan i stället anges i meddelandetexten.
+En längre beskrivning av distributionen som kan sträcka sig över flera stycken. Program som hanterar metadata bör inte förutsätta någon maximal storlek på det här fältet, även om man inte bör lägga hela sin handbok i beskrivningen.
+Innehållet i det här fältet kan skrivas med reStructuredText-märkning [1]_. För program som arbetar med metadata är stödet för märkning valfritt. De kan också visa fältets innehåll som det är. Därför bör författare använda märkningen sparsamt.
+För att stödja tomma rader och indragna rader i RFC 822-formatet måste varje CRLF-tecken följas av sju blanksteg och ett lodstreck ("|"). Beskrivningsfältet kodas därmed till ett vikt fält som kan tolkas av en RFC822-tolk [2]_.
+Kodningen innebär att varje förekomst av CRLF följt av sju blanksteg och ett lodstreck måste ersättas med ett enda CRLF när fältet viks ut av en RFC822-läsare.
+Alternativt kan distributionens beskrivning anges i meddelandetexten, alltså efter en helt tom rad som följer på meddelandehuvudena, utan indrag eller annan särskild formatering.
+Description-Content-Type
+En sträng som anger vilken märkningssyntax som används i distributionens beskrivning, om någon, så att verktyg kan återge beskrivningen på rätt sätt.
+Historiskt stödde PyPI beskrivningar i klartext och `reStructuredText (reST) <https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html>`_, och kunde återge reST som HTML. Det är dock vanligt att distributionsförfattare skriver beskrivningen i `Markdown <https://daringfireball.net/projects/markdown/>`_ (:rfc:`7763`), eftersom många kodvärdar återger README-filer i Markdown och författarna återanvände filen som beskrivning. PyPI kände inte igen formatet och kunde därför inte återge beskrivningen korrekt. Många paket på PyPI fick därmed dåligt återgivna beskrivningar när Markdown visades som klartext eller, ännu värre, man försökte återge det som reST. Det här fältet låter författaren ange beskrivningens format, vilket ger PyPI och andra verktyg möjlighet att återge Markdown och andra format.
+Fältets format är detsamma som för HTTP-huvudet ``Content-Type`` (se `RFC 1341 <https://www.w3.org/Protocols/rfc1341/4_Content-Type.html>`_). Det innebär kortfattat att det har en del med ``type/subtype`` och därefter kan ha ett antal parametrar:
+Format::
+Delen ``type/subtype`` har bara några få tillåtna värden:
+``text/plain``
+``text/x-rst``
+``text/markdown``
+Parametern ``charset`` kan användas för att ange beskrivningens teckenkodning. Det enda tillåtna värdet är ``UTF-8``. Om parametern utelämnas antas värdet vara ``UTF-8``.
+Andra parametrar kan vara specifika för den valda undertypen. För undertypen ``markdown`` finns till exempel den valfria parametern ``variant``, som anger vilken Markdown-variant som används. Standardvärdet är ``GFM`` om inget anges. För närvarande känns två varianter igen:
+``GFM`` för :rfc:`GitHub-anpassad Markdown <7764#section-3.2>`
+``CommonMark`` för :rfc:`CommonMark <7764#section-3.5>`
