@@ -1,0 +1,314 @@
+[
+  {
+    "id": 214744497,
+    "source": "The src layout requires installation of the project to be able to run its code, and the flat layout does not.",
+    "before": "",
+    "after": "Med src-strukturen måste projektet installeras för att koden ska kunna köras. Det krävs inte med den platta strukturen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744497/"
+  },
+  {
+    "id": 214744498,
+    "source": "This means that the src layout involves an additional step in the development workflow of a project (typically, an :doc:`editable installation <setuptools:userguide/development_mode>` is used for development and a regular installation is used for testing).",
+    "before": "",
+    "after": "Det innebär att src-strukturen medför ett extra steg i projektets utvecklingsflöde. Vanligtvis används en :doc:`redigerbar installation <setuptools:userguide/development_mode>` för utveckling och en vanlig installation för testning.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744498/"
+  },
+  {
+    "id": 214744499,
+    "source": "The src layout helps prevent accidental usage of the in-development copy of the code.",
+    "before": "",
+    "after": "Src-strukturen hjälper till att förhindra att man av misstag använder den kopia av koden som är under utveckling.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744499/"
+  },
+  {
+    "id": 214744500,
+    "source": "This is relevant since the Python interpreter includes the current working directory as the first item on the import path. This means that if an import package exists in the current working directory with the same name as an installed import package, the variant from the current working directory will be used. This can lead to subtle  misconfiguration of the project's packaging tooling, which could result in files not being included in a distribution.",
+    "before": "",
+    "after": "Det är relevant eftersom Python-tolken lägger den aktuella arbetskatalogen först på importsökvägen. Om ett importpaket i arbetskatalogen har samma namn som ett installerat importpaket används alltså varianten från arbetskatalogen. Det kan leda till svårupptäckta fel i konfigurationen av projektets paketeringsverktyg, så att filer inte kommer med i en distribution.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744500/"
+  },
+  {
+    "id": 214744501,
+    "source": "The src layout helps avoid this by keeping import packages in a directory separate from the root directory of the project, ensuring that the installed copy is used.",
+    "before": "",
+    "after": "Src-strukturen hjälper till att undvika detta genom att hålla importpaketen i en annan katalog än projektets rotkatalog. Då används den installerade kopian.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744501/"
+  },
+  {
+    "id": 214744502,
+    "source": "The src layout helps enforce that an :doc:`editable installation <setuptools:userguide/development_mode>` is only able to import files that were meant to be importable.",
+    "before": "",
+    "after": "Src-strukturen bidrar till att säkerställa att en :doc:`redigerbar installation <setuptools:userguide/development_mode>` bara kan importera filer som är avsedda att kunna importeras.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744502/"
+  },
+  {
+    "id": 214744503,
+    "source": "This is especially relevant when the editable installation is implemented using a `path configuration file <https://docs.python.org/3/library/site.html#index-2>`_ that adds the directory to the import path.",
+    "before": "",
+    "after": "Detta är särskilt relevant när den redigerbara installationen använder en `sökvägskonfigurationsfil <https://docs.python.org/3/library/site.html#index-2>`_ som lägger till katalogen på importsökvägen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744503/"
+  },
+  {
+    "id": 214744504,
+    "source": "The flat layout would add the other project files (eg: ``README.md``, ``tox.ini``) and packaging/tooling configuration files (eg: ``setup.py``, ``noxfile.py``) on the import path. This would make certain imports work in editable installations but not regular installations.",
+    "before": "",
+    "after": "Med den platta strukturen skulle även projektets övriga filer, till exempel ``README.md`` och ``tox.ini``, samt konfigurationsfiler för paketering och verktyg, som ``setup.py`` och ``noxfile.py``, läggas på importsökvägen. Då skulle vissa importer fungera vid redigerbara installationer men inte vid vanliga installationer.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744504/"
+  },
+  {
+    "id": 214744505,
+    "source": "Running a command-line interface from source with src-layout",
+    "before": "",
+    "after": "Köra ett kommandoradsgränssnitt från källkoden med src-struktur",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744505/"
+  },
+  {
+    "id": 214744506,
+    "source": "Due to the firstly mentioned specialty of the src layout, a command-line interface can not be run directly from the :term:`source tree <Project Source Tree>`, but requires installation of the package in :doc:`Development Mode <setuptools:userguide/development_mode>` for testing purposes. Since this can be unpractical in some situations, a workaround could be to prepend the package folder to  Python's :py:data:`sys.path` when called via its :file:`__main__.py` file:",
+    "before": "",
+    "after": "På grund av den första egenskapen hos src-strukturen som nämndes ovan går det inte att köra ett kommandoradsgränssnitt direkt från :term:`källkodsträdet <Project Source Tree>`. För testning måste paketet installeras i :doc:`utvecklingsläge <setuptools:userguide/development_mode>`. Eftersom det kan vara opraktiskt i vissa situationer kan en lösning vara att lägga paketets katalog först i Pythons :py:data:`sys.path` när programmet anropas via filen :file:`__main__.py`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744506/"
+  },
+  {
+    "id": 214744508,
+    "source": "This discussion covers all aspects of versioning Python packages.",
+    "before": "",
+    "after": "Den här diskussionen behandlar alla aspekter av versionshantering för Python-paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744508/"
+  },
+  {
+    "id": 214744510,
+    "source": "Different Python projects may use different versioning schemes based on the needs of that particular project, but in order to be compatible with tools like :ref:`pip`, all of them are required to comply with a flexible format for version identifiers, for which the authoritative reference is the :ref:`specification of version specifiers <version-specifiers>`. Here are some examples of version numbers [#version-examples]_:",
+    "before": "",
+    "after": "Olika Python-projekt kan använda olika versionsscheman efter sina behov. För att vara kompatibla med verktyg som :ref:`pip` måste alla dock följa ett flexibelt format för versionsidentifierare. Den auktoritativa referensen är :ref:`specifikationen för versionsangivelser <version-specifiers>`. Här är några exempel på versionsnummer [#version-examples]_:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744510/"
+  },
+  {
+    "id": 214744511,
+    "source": "A simple version (final release): ``1.2.0``",
+    "before": "",
+    "after": "En enkel version (slutlig utgåva): ``1.2.0``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744511/"
+  },
+  {
+    "id": 214744512,
+    "source": "A development release: ``1.2.0.dev1``",
+    "before": "",
+    "after": "En utvecklingsutgåva: ``1.2.0.dev1``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744512/"
+  },
+  {
+    "id": 214744513,
+    "source": "An alpha release: ``1.2.0a1``",
+    "before": "",
+    "after": "En alfautgåva: ``1.2.0a1``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744513/"
+  },
+  {
+    "id": 214744514,
+    "source": "A beta release: ``1.2.0b1``",
+    "before": "",
+    "after": "En betautgåva: ``1.2.0b1``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744514/"
+  },
+  {
+    "id": 214744515,
+    "source": "A release candidate: ``1.2.0rc1``",
+    "before": "",
+    "after": "En utgåvekandidat: ``1.2.0rc1``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744515/"
+  },
+  {
+    "id": 214744516,
+    "source": "A post-release: ``1.2.0.post1``",
+    "before": "",
+    "after": "En efterutgåva: ``1.2.0.post1``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744516/"
+  },
+  {
+    "id": 214744517,
+    "source": "A post-release of an alpha release (possible, but discouraged): ``1.2.0a1.post1``",
+    "before": "",
+    "after": "En efterutgåva av en alfautgåva (möjligt men avråds): ``1.2.0a1.post1``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744517/"
+  },
+  {
+    "id": 214744518,
+    "source": "A simple version with only two components: ``23.12``",
+    "before": "",
+    "after": "En enkel version med bara två delar: ``23.12``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744518/"
+  },
+  {
+    "id": 214744519,
+    "source": "A simple version with just one component: ``42``",
+    "before": "",
+    "after": "En enkel version med bara en del: ``42``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744519/"
+  },
+  {
+    "id": 214744520,
+    "source": "A version with an epoch (discouraged): ``1!1.0``",
+    "before": "",
+    "after": "En version med en epok (avråds): ``1!1.0``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744520/"
+  },
+  {
+    "id": 214744521,
+    "source": "Projects can use a cycle of pre-releases to support testing by their users before a final release. In order, the steps are: alpha releases, beta releases, release candidates, final release. Pip and other modern Python package installers ignore pre-releases by default when deciding which versions of dependencies to install, unless explicitly requested (e.g., with ``pip install pkg==1.1a3`` or ``pip install --pre pkg``).",
+    "before": "",
+    "after": "Projekt kan använda en cykel med förhandsutgåvor för att låta användarna testa före den slutliga utgåvan. Stegen är i ordning alfautgåvor, betautgåvor, utgåvekandidater och slutlig utgåva. Pip och andra moderna installationsverktyg för Python-paket ignorerar normalt förhandsutgåvor när de väljer vilka versioner av beroenden som ska installeras, såvida de inte uttryckligen efterfrågas, till exempel med ``pip install pkg==1.1a3`` eller ``pip install --pre pkg``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744521/"
+  },
+  {
+    "id": 214744522,
+    "source": "The purpose of development releases is to support releases made early during a development cycle, for example, a nightly build, or a build from the latest source in a Linux distribution.",
+    "before": "",
+    "after": "Syftet med utvecklingsutgåvor är att stödja utgåvor tidigt i en utvecklingscykel, till exempel ett nattligt bygge eller ett bygge från den senaste källkoden i en Linux-distribution.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744522/"
+  },
+  {
+    "id": 214744523,
+    "source": "Post-releases are used to address minor errors in a final release that do not affect the distributed software, such as correcting an error in the release notes. They should not be used for bug fixes; these should be done with a new final release (e.g., incrementing the third component when using semantic versioning).",
+    "before": "",
+    "after": "Efterutgåvor används för att rätta mindre fel i en slutlig utgåva som inte påverkar den distribuerade programvaran, till exempel fel i versionsinformationen. De bör inte användas för programfel som ska rättas i en ny slutlig utgåva, exempelvis genom att öka den tredje delen vid semantisk versionering.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744523/"
+  },
+  {
+    "id": 214744524,
+    "source": "Finally, epochs were intended to fix the sorting order when changing the versioning scheme. For example, if a project was using calendar versioning, with versions like ``23.12``, and switched to semantic versioning, with versions like ``1.0``, the comparison between ``1.0`` and ``23.12`` would go the wrong way. To correct this, the new version numbers would have an explicit epoch, as in ``1!1.0``, in order to be treated as more recent than the old version numbers. However, this is discouraged, and it is preferable to use a higher version number that is unlikely to cause user confusion, such as ``100.0``.",
+    "before": "",
+    "after": "Epoker var slutligen tänkta att korrigera sorteringsordningen när versionsschemat ändras. Om ett projekt till exempel använde kalenderversionering med versioner som ``23.12`` och övergick till semantisk versionering med versioner som ``1.0``, skulle jämförelsen mellan ``1.0`` och ``23.12`` ge fel ordning. De nya versionsnumren skulle då få en uttrycklig epok, som i ``1!1.0``, för att räknas som nyare än de gamla. Detta avråds dock och det är bättre att använda ett högre versionsnummer som knappast förvirrar användarna, till exempel ``100.0``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744524/"
+  },
+  {
+    "id": 214744526,
+    "source": "A versioning scheme is a formalized way to interpret the segments of a version number, and to decide which should be the next version number for a new release of a package. Two versioning schemes are commonly used for Python packages, semantic versioning and calendar versioning.",
+    "before": "",
+    "after": "Ett versionsschema är ett formaliserat sätt att tolka delarna i ett versionsnummer och avgöra vilket versionsnummer nästa paketutgåva ska ha. Två versionsscheman används ofta för Python-paket, semantisk versionering och kalenderversionering.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744526/"
+  },
+  {
+    "id": 214744527,
+    "source": "The decision which version number to choose is up to a project's maintainer. This effectively means that version bumps reflect the maintainer's view. That view may differ from the end-users' perception of what said formalized versioning scheme promises them.",
+    "before": "",
+    "after": "Det är projektets underhållare som avgör vilket versionsnummer som ska väljas. Versionshöjningarna speglar därmed underhållarens syn. Den kan skilja sig från slutanvändarnas uppfattning om vad det formaliserade versionsschemat lovar dem.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744527/"
+  },
+  {
+    "id": 214744528,
+    "source": "There are known exceptions for selecting the next version number. The maintainers may consciously choose to break the assumption that the last version segment only contains backwards-compatible changes. One such case is when a security vulnerability needs to be addressed. Security releases often come in patch versions but contain breaking changes inevitably.",
+    "before": "",
+    "after": "Det finns kända undantag när nästa versionsnummer väljs. Underhållarna kan medvetet frångå antagandet att den sista versionsdelen bara innehåller bakåtkompatibla ändringar. Ett sådant fall är när en säkerhetssårbarhet måste åtgärdas. Säkerhetsutgåvor kommer ofta som korrigeringsversioner men innehåller med nödvändighet inkompatibla ändringar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744528/"
+  },
+  {
+    "id": 214744530,
+    "source": "The idea of *semantic versioning* (or SemVer) is to use 3-part version numbers, *major.minor.patch*, where the project author increments:",
+    "before": "",
+    "after": "Idén med *semantisk versionering* (eller SemVer) är att använda versionsnummer i tre delar, *major.minor.patch*, där projektets upphovsperson ökar:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744530/"
+  },
+  {
+    "id": 214744531,
+    "source": "*major* when they make incompatible API changes,",
+    "before": "",
+    "after": "*major* när API:t ändras på ett inkompatibelt sätt,",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744531/"
+  },
+  {
+    "id": 214744532,
+    "source": "*minor* when they add functionality in a backwards-compatible manner, and",
+    "before": "",
+    "after": "*minor* när funktioner läggs till på ett bakåtkompatibelt sätt och",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744532/"
+  },
+  {
+    "id": 214744533,
+    "source": "*patch*, when they make backwards-compatible bug fixes.",
+    "before": "",
+    "after": "*patch* vid bakåtkompatibla felrättningar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744533/"
+  },
+  {
+    "id": 214744534,
+    "source": "A majority of Python projects use a scheme that resembles semantic versioning. However, most projects, especially larger ones, do not strictly adhere to semantic versioning, since many changes are technically breaking changes but affect only a small fraction of users. Such projects tend to increment the major number when the incompatibility is high, or to signal a shift in the project, rather than for any tiny incompatibility [#semver-strictness]_. Conversely, a bump of the major version number is sometimes used to signal significant but backwards-compatible new features.",
+    "before": "",
+    "after": "De flesta Python-projekt använder ett schema som liknar semantisk versionering. De flesta projekt, särskilt större, följer dock inte semantisk versionering strikt, eftersom många ändringar tekniskt sett bryter kompatibiliteten men bara påverkar en liten del av användarna. Sådana projekt brukar höja huvudnumret när inkompatibiliteten är stor eller för att signalera en förändring i projektet, snarare än vid varje liten inkompatibilitet [#semver-strictness]_. Omvänt används en höjning av huvudnumret ibland för att signalera betydande men bakåtkompatibla nya funktioner.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744534/"
+  },
+  {
+    "id": 214744535,
+    "source": "For those projects that do use strict semantic versioning, this approach allows users to make use of :ref:`compatible release version specifiers <version-specifiers-compatible-release>`, with the ``~=`` operator.  For example, ``name ~= X.Y`` is roughly equivalent to ``name >= X.Y, == X.*``, i.e., it requires at least release X.Y, and allows any later release with greater Y as long as X is the same. Likewise, ``name ~= X.Y.Z`` is roughly equivalent to ``name >= X.Y.Z, == X.Y.*``, i.e., it requires at least X.Y.Z and allows a later release with same X and Y but higher Z.",
+    "before": "",
+    "after": "För de projekt som använder strikt semantisk versionering gör detta att användarna kan använda :ref:`versionsangivelser för kompatibla utgåvor <version-specifiers-compatible-release>` med operatorn ``~=``. Exempelvis motsvarar ``name ~= X.Y`` ungefär ``name >= X.Y, == X.*``: det kräver minst utgåva X.Y och tillåter senare utgåvor med högre Y så länge X är oförändrat. På samma sätt motsvarar ``name ~= X.Y.Z`` ungefär ``name >= X.Y.Z, == X.Y.*``: det kräver minst X.Y.Z och tillåter en senare utgåva med samma X och Y men högre Z.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744535/"
+  },
+  {
+    "id": 214744536,
+    "source": "Python projects adopting semantic versioning should abide by clauses 1-8 of the `Semantic Versioning 2.0.0 specification <semver_>`_.",
+    "before": "",
+    "after": "Python-projekt som använder semantisk versionering bör följa punkterna 1–8 i `specifikationen för Semantic Versioning 2.0.0 <semver_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744536/"
+  },
+  {
+    "id": 214744537,
+    "source": "The popular :doc:`Sphinx <sphinx:index>` documentation generator is an example project that uses strict semantic versioning (:doc:`Sphinx versioning policy <sphinx:internals/release-process>`). The famous :doc:`NumPy <numpy:index>` scientific computing package explicitly uses \"loose\" semantic versioning, where releases incrementing the minor version can contain backwards-incompatible API changes (:doc:`NumPy versioning policy <numpy:dev/depending_on_numpy>`).",
+    "before": "",
+    "after": "Den populära dokumentationsgeneratorn :doc:`Sphinx <sphinx:index>` är ett exempel på ett projekt som använder strikt semantisk versionering (:doc:`Sphinxs versionspolicy <sphinx:internals/release-process>`). Det välkända vetenskapliga beräkningspaketet :doc:`NumPy <numpy:index>` använder uttryckligen ”lös” semantisk versionering, där utgåvor som höjer den mindre versionsdelen kan innehålla bakåtinkompatibla API-ändringar (:doc:`NumPys versionspolicy <numpy:dev/depending_on_numpy>`).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744537/"
+  },
+  {
+    "id": 214744539,
+    "source": "Semantic versioning is not a suitable choice for all projects, such as those with a regular time-based release cadence and a deprecation process that provides warnings for a number of releases prior to removal of a feature.",
+    "before": "",
+    "after": "Semantisk versionering passar inte alla projekt, till exempel projekt med regelbundna tidsbaserade utgåvor och en utfasningsprocess som ger varningar under flera utgåvor innan en funktion tas bort.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744539/"
+  },
+  {
+    "id": 214744540,
+    "source": "A key advantage of date-based versioning, or `calendar versioning <calver_>`_ (CalVer), is that it is straightforward to tell how old the base feature set of a particular release is given just the version number.",
+    "before": "",
+    "after": "En viktig fördel med datumbaserad versionering, eller `kalenderversionering <calver_>`_ (CalVer), är att man lätt kan avgöra hur gammal den grundläggande uppsättningen funktioner i en utgåva är enbart utifrån versionsnumret.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744540/"
+  }
+]
