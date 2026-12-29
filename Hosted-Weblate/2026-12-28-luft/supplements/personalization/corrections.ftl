@@ -7,3 +7,4 @@ settings-taskbar-look-solid = Ogenomskinligt
 settings-accessibility-mouse-keys = Musstyrning med tangentbord
 settings-see-through-description = Låt skrivbordet synas genom fönstren i de här apparna.
 settings-taskbar-shape-separate = Öar
+settings-taskbar-auto-hide = Dölj

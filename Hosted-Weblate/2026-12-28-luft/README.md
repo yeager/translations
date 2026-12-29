@@ -461,6 +461,10 @@ Mailman: svenska och engelska strängar jämfördes för mailman-desktop. Se qa/
 
 Babblebirds läsvy bekräftade 262 av 262 tidigare saknade strängar i taskbar-and-start och 161 av 161 i settings-look-and-feel. Se respektive *-live-verified.tsv. Några sparningar misslyckades under arbetet och skickades in igen efter kontroll. Fluent-strukturen jämfördes med källan. Två pluraluttryck för utskrift och filskickning lagras med likvärdig placering av texten i pluralgrenarna.
 
-Barometer, Easel, Mailman och Disks har fått ytterligare lokala terminologiska och semantiska rättningar. De är lokala förslag tills Babblebird bekräftar dem. För Easels lagerlägen användes [GIMPs svenska handbok](https://docs.gimp.org/3.2/sv/gimp-concepts-layer-modes.html). De 18 äldre granskningsmarkeringarna jämfördes med aktuell engelska. Åtta lokala rättningsförslag finns i qa/stale-review-local.tsv och respektive corrections.ftl. De har ännu inte skickats in.
+Barometer, Easel, Mailman och Disks har fått ytterligare lokala terminologiska och semantiska rättningar. De är lokala förslag tills Babblebird bekräftar dem. För Easels lagerlägen användes [GIMPs svenska handbok](https://docs.gimp.org/3.2/sv/gimp-concepts-layer-modes.html). De 18 äldre granskningsmarkeringarna jämfördes med aktuell engelska. Granskningen och rättningarna har skickats till Babblebird. Läsvyn rapporterar nu samtliga som översatta utan gamla granskningsmarkeringar. Se qa/stale-review-local.tsv för värden och status.
 
 Återstående saknade översättningar finns i Schelf, Rover, Disks, Mailman, Easel och Barometer. Aktuellt antal måste hämtas från Babblebird före varje inskickning. Lokala utkast och automatiska kontroller bevisar inte att ändringarna är publicerade.
+
+### Barometer, fortsatt inskickning
+
+Läsvyn bekräftar 132 översättningar av Daniel Nylander i Barometer. Samtliga jämfördes med de lokala Fluent-värdena. Se qa/barometer-live-verified.tsv. Vid kontrollen återstod 137 saknade strängar i området och totalt 3 170 saknade strängar i Luft. De lokala förslagen är inte alla publicerade.
