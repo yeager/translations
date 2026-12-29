@@ -31,9 +31,9 @@ The separate `main-draft/sv.yml` covers the 4,258 string leaves in upstream
 `config/locales/en.yml`. It is an **unapproved draft**. Exact translation-memory
 matches, the locally installed Argos English–Swedish model and selected
 contextual corrections were used. The row-level origin and review status are
-in `qa/main-draft-review.tsv`. As of this review, 1,614 rows are context reviewed, 402 have term review
-pending context review, and 2,242 remain pending. Service messages, account
-screens and place-management text were included in the latest pass. Related
+in `qa/main-draft-review.tsv`. As of this review, 1,935 rows are context reviewed, 402 have term review
+pending context review, and 1,921 remain pending. Service, account, place,
+year-end digest, import and sharing messages were included in the latest passes. Related
 catalog wording and repetition cleanup were also used and require checking.
 
 The main draft has zero placeholder mismatches. l10n-lint, svlang, Hunspell,
