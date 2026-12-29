@@ -345,3 +345,5 @@ Inventeringen skiljer nu på översatt och markerad för granskning. Den senaste
 Efter ytterligare granskning av installations-, skydds- och Meet Luft-texter visar inventeringen 4 689 översatta, 43 markerade för granskning och 5 651 saknade poster. Granskningsmarkerade texter kan inte godkännas direkt med den aktuella användarrollen. De ändrade texterna sparades som översatta och synkroniserades där den engelska källtexten matchar den låsta revisionen.
 
 Ytterligare fem texter i Årstider och ljudlandskap har granskats och sparats. Inventeringen visar 4 694 översatta, 38 markerade för granskning och 5 651 saknade. Kontrollera identity-summary.json för den senaste statusen.
+
+En ytterligare Heft-omgång har sparats och verifierats i Babblebirds offentliga katalog. Se qa/babblebird/heft-live-round.tsv för källtext, svensk text och status. Övriga Heft-poster återstår att leverera.
