@@ -19772,7 +19772,7 @@
       "other": "⚠️ De smarta väljarna har tagits bort från den här appen\ne eftersom de nu ingår i [Assistent-appen](https://apps.nextcloud.com/apps/assistant).\n\nMed den här appen kan du ansluta flera OpenAI-kompatibla tjänster och välja vilka modeller från varje tjänst som ska vara tillgängliga.\nVarje vald modell registreras som en egen uppsättning leverantörer med modellens namn.\nDu kan därför erbjuda flera modeller samtidigt och välja mellan dem i AI-inställningarna för administratörer.\n\nFöljande leverantörer registreras för varje vald modell, beroende på modelltyp:\n\n* Textmodeller: fri instruktion, chatt, chatt med verktyg, sammanfattning, rubrik, ämnen, kontextbaserat skrivande, omformulering,\n  förbättring, emoji, ändrad ton, korrekturläsning, omformatering av stycken och översättning (samt OCR, bildanalys och\n  ljudchatt när tjänsten godtar motsvarande bilagor)\n* Bildmodeller: bildgenerering, även med en instruktion som förbättrats av en språkmodell\n* Transkriptionsmodeller: transkribering, undertexter och transkribering med omformatering av stycken\n* Talmodeller: text-till-tal\n\n⚠️ Kontextbaserat skrivande, sammanfattning, rubriker och omformulering har främst testats med OpenAI.\nDe kan fungera med andra anslutna tjänster, men det finns inga garantier.\n\nI stället för att ansluta till OpenAI:s API kan du ansluta till en egen instans med [LocalAI](https://localai.io) eller [Ollama](https://ollama.com/)\neller till en annan tjänst med ett API som liknar OpenAI:s, till exempel:\n[IONOS AI Model Hub](https://docs.ionos.com/cloud/ai/ai-model-hub), [Plusserver](https://www.plusserver.com/en/ai-platform/) eller [MistralAI](https://mistral.ai).\n\n⚠️ Appen har främst testats med OpenAI.\nVi kan inte garantera att den fungerar fullt ut med andra tjänster vars OpenAI-kompatibla API:er skiljer sig något.\n\n## Få AI-uppgifter att starta snabbare\n\nKonfigurera fyra arbetare för bakgrundsjobb på huvudservern där Nextcloud är installerat för att minska väntetiden innan uppgifter börjar behandlas. Så här gör du: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\n## Etiskt AI-betyg\n\n### Textgenerering med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Översättning med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Bildgenerering med DALL·E via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Tal till text med Whisper via OpenAI:s API: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Text till tal via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Textgenerering via LocalAI: 🟢\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n* Träningsdata är fritt tillgängliga, vilket gör det möjligt att upptäcka eller rätta till snedvridningar och optimera prestanda och koldioxidutsläpp.\n\n### Bildgenerering med Stable Diffusion via LocalAI: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Tal till text med Whisper via LocalAI: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\nLäs mer om [Nextclouds etiska AI-betyg på vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
     },
     "readback": {
-      "other": "⚠️ De smarta väljarna har tagits bort från den här appen\neftersom de nu ingår i [Assistent-appen](https://apps.nextcloud.com/apps/assistant).\n\nMed den här appen kan du ansluta ett valfritt antal OpenAI-kompatibla tjänster och välja vilka modeller från varje tjänst som ska vara tillgängliga.\nVarje vald modell registreras som en egen uppsättning leverantörer med modellens namn.\nDu kan därför erbjuda flera modeller samtidigt och välja mellan dem i AI-inställningarna för administratörer.\n\nFöljande leverantörer registreras för varje vald modell, beroende på modelltyp:\n\n* Textmodeller: fri instruktion, chatt, chatt med verktyg, sammanfattning, rubrik, ämnen, kontextbaserat skrivande, omformulering,\n  förbättring, emoji, ändrad ton, korrekturläsning, omformatering av stycken och översättning (samt OCR, bildanalys och\n  ljudchatt när tjänsten godtar motsvarande bilagor)\n* Bildmodeller: bildgenerering, även med en instruktion som förbättrats av en språkmodell\n* Transkriptionsmodeller: transkribering, undertexter och transkribering med omformatering av stycken\n* Talmodeller: text till tal\n\n⚠️ Kontextbaserat skrivande, sammanfattning, rubriker och omformulering har främst testats med OpenAI.\nDe kan fungera med andra anslutna tjänster, men det finns inga garantier.\n\nI stället för att ansluta till OpenAI:s API kan du ansluta till en egen instans med [LocalAI](https://localai.io) eller [Ollama](https://ollama.com/)\neller till en annan tjänst med ett API som liknar OpenAI:s, till exempel:\n[IONOS AI Model Hub](https://docs.ionos.com/cloud/ai/ai-model-hub), [Plusserver](https://www.plusserver.com/en/ai-platform/) eller [MistralAI](https://mistral.ai).\n\n⚠️ Appen har främst testats med OpenAI.\nVi kan inte garantera att den fungerar fullt ut med andra tjänster vars OpenAI-kompatibla API:er skiljer sig något.\n\n## Få AI-uppgifter att starta snabbare\n\nKonfigurera fyra arbetare för bakgrundsjobb på huvudservern där Nextcloud är installerat för att minska väntetiden innan uppgifter börjar behandlas. Så här gör du: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\n## Etiskt AI-betyg\n\n### Textgenerering med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Översättning med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Bildgenerering med DALL·E via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Tal till text med Whisper via OpenAI:s API: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Text till tal via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Textgenerering via LocalAI: 🟢\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n* Träningsdata är fritt tillgängliga, vilket gör det möjligt att upptäcka eller rätta till snedvridningar och optimera prestanda och koldioxidutsläpp.\n\n### Bildgenerering med Stable Diffusion via LocalAI: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Tal till text med Whisper via LocalAI: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\nLäs mer om [Nextclouds etiska AI-betyg på vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
+      "other": "⚠️ De smarta väljarna har tagits bort från den här appen\neftersom de nu ingår i [Assistent-appen](https://apps.nextcloud.com/apps/assistant).\n\nMed den här appen kan du ansluta flera OpenAI-kompatibla tjänster och välja vilka modeller från varje tjänst som ska vara tillgängliga.\nVarje vald modell registreras som en egen uppsättning leverantörer med modellens namn.\nDu kan därför erbjuda flera modeller samtidigt och välja mellan dem i AI-inställningarna för administratörer.\n\nFöljande leverantörer registreras för varje vald modell, beroende på modelltyp:\n\n* Textmodeller: fri instruktion, chatt, chatt med verktyg, sammanfattning, rubrik, ämnen, kontextbaserat skrivande, omformulering,\n  förbättring, emoji, ändrad ton, korrekturläsning, omformatering av stycken och översättning (samt OCR, bildanalys och\n  ljudchatt när tjänsten godtar motsvarande bilagor)\n* Bildmodeller: bildgenerering, även med en instruktion som förbättrats av en språkmodell\n* Transkriptionsmodeller: transkribering, undertexter och transkribering med omformatering av stycken\n* Talmodeller: text-till-tal\n\n⚠️ Kontextbaserat skrivande, sammanfattning, rubriker och omformulering har främst testats med OpenAI.\nDe kan fungera med andra anslutna tjänster, men det finns inga garantier.\n\nI stället för att ansluta till OpenAI:s API kan du ansluta till en egen instans med [LocalAI](https://localai.io) eller [Ollama](https://ollama.com/)\neller till en annan tjänst med ett API som liknar OpenAI:s, till exempel:\n[IONOS AI Model Hub](https://docs.ionos.com/cloud/ai/ai-model-hub), [Plusserver](https://www.plusserver.com/en/ai-platform/) eller [MistralAI](https://mistral.ai).\n\n⚠️ Appen har främst testats med OpenAI.\nVi kan inte garantera att den fungerar fullt ut med andra tjänster vars OpenAI-kompatibla API:er skiljer sig något.\n\n## Få AI-uppgifter att starta snabbare\n\nKonfigurera fyra arbetare för bakgrundsjobb på huvudservern där Nextcloud är installerat för att minska väntetiden innan uppgifter börjar behandlas. Så här gör du: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\n## Etiskt AI-betyg\n\n### Textgenerering med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Översättning med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Bildgenerering med DALL·E via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga.\n  Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Tal till text med Whisper via OpenAI:s API: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Text till tal via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran som används för att träna och köra modellen är proprietär. Det begränsar möjligheten att köra den lokalt eller träna den själv.\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras på egna servrar.\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Textgenerering via LocalAI: 🟢\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n* Träningsdata är fritt tillgängliga, vilket gör det möjligt att upptäcka eller rätta till snedvridningar och optimera prestanda och koldioxidutsläpp.\n\n### Bildgenerering med Stable Diffusion via LocalAI: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Tal till text med Whisper via LocalAI: 🟡\n\nPositivt:\n* Programvaran som används för att träna och köra modellen har öppen källkod.\n* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga. Det begränsar utomståendes möjlighet att upptäcka och rätta till snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\nLäs mer om [Nextclouds etiska AI-betyg på vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
     }
   },
   {
@@ -19832,7 +19832,7 @@
       "other": "⚠️ Smartväljarna har tagits bort från den här appen\neftersom de nu ingår i [Assistent-appen](https://apps.nextcloud.com/apps/assistant).\n\nAppen implementerar:\n\n* Leverantörer för textgenerering: Fri instruktion, Sammanfatta, Rubrik, Kontextbaserat skrivande, Chatt och Omformulera (med valfri tillgänglig stor språkmodell)\n* En översättningsleverantör (med valfri tillgänglig språkmodell)\n* En leverantör för tal-till-text (med Whisper)\n* En leverantör för bildgenerering\n\n⚠️ Kontextbaserat skrivande, Sammanfatta, Rubrik och Omformulera har främst testats med OpenAI.\nDe kan fungera vid anslutning till andra tjänster, men utan garanti.\n\nI stället för att ansluta till OpenAI-API:t för dessa funktioner kan du även ansluta till en egen instans med [LocalAI](https://localai.io) eller [Ollama](https://ollama.com/)\neller till valfri tjänst som implementerar ett API som liknar OpenAI:s, till exempel:\n[IONOS AI Model Hub](https://docs.ionos.com/cloud/ai/ai-model-hub), [Plusserver](https://www.plusserver.com/en/ai-platform/) eller [MistralAI](https://mistral.ai).\n\n⚠️ Appen testas främst med OpenAI. Vi garanterar inte att den fungerar perfekt\nmed andra tjänster som implementerar OpenAI-kompatibla API:er med mindre skillnader.\n\n## Förbättra hastigheten för hämtning av AI-uppgifter\n\nKonfigurera minst 4 arbetare för bakgrundsjobb på huvudservern (där Nextcloud är installerat) för att undvika fördröjningar när uppgifter börjar bearbetas. Konfigurationsprocessen dokumenteras här: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\n## Etiskt AI-betyg\n### Betyg för textgenerering med ChatGPT via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för översättning med ChatGPT via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för bildgenerering med DALL·E via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för tal-till-text med Whisper via OpenAI-API:t: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för text-till-tal via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för textgenerering via LocalAI: 🟢\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n* Träningsdata är fritt tillgängliga, vilket gör det möjligt att kontrollera eller korrigera snedvridningar eller optimera prestanda och koldioxidutsläpp.\n\n\n### Betyg för bildgenerering med Stable Diffusion via LocalAI: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för tal-till-text med Whisper via LocalAI: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\nLäs mer om Nextclouds etiska AI-betyg [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
     },
     "readback": {
-      "other": "⚠️ De smarta väljarna har tagits bort från den här appen\neftersom de nu ingår i [Assistent-appen](https://apps.nextcloud.com/apps/assistant).\n\nAppen implementerar:\n\n* Leverantörer för textgenerering: Fri instruktion, Sammanfatta, Rubrik, Kontextbaserat skrivande, Chatt och Omformulera (med valfri tillgänglig stor språkmodell)\n* En översättningsleverantör (med valfri tillgänglig språkmodell)\n* En leverantör för tal-till-text (med Whisper)\n* En leverantör för bildgenerering\n\n⚠️ Kontextbaserat skrivande, Sammanfatta, Rubrik och Omformulera har främst testats med OpenAI.\nDe kan fungera vid anslutning till andra tjänster, men utan garanti.\n\nI stället för att ansluta till OpenAI-API:t för dessa funktioner kan du även ansluta till en egen instans med [LocalAI](https://localai.io) eller [Ollama](https://ollama.com/)\neller till valfri tjänst som implementerar ett API som liknar OpenAI:s, till exempel:\n[IONOS AI Model Hub](https://docs.ionos.com/cloud/ai/ai-model-hub), [Plusserver](https://www.plusserver.com/en/ai-platform/) eller [MistralAI](https://mistral.ai).\n\n⚠️ Appen testas främst med OpenAI. Vi garanterar inte att den fungerar perfekt\nmed andra tjänster som implementerar OpenAI-kompatibla API:er med mindre skillnader.\n\n## Förbättra hastigheten för hämtning av AI-uppgifter\n\nKonfigurera 4 arbetare för bakgrundsjobb på huvudservern (där Nextcloud är installerat) för att undvika fördröjningar när uppgifter börjar bearbetas. Anvisningar för konfigurationen finns här: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\n## Etiskt AI-betyg\n### Betyg för textgenerering med ChatGPT via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för översättning med ChatGPT via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för bildgenerering med DALL·E via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för tal-till-text med Whisper via OpenAI-API:t: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för text till tal via OpenAI-API:t: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för textgenerering via LocalAI: 🟢\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n* Träningsdata är fritt tillgängliga, vilket gör det möjligt att kontrollera eller korrigera snedvridningar eller optimera prestanda och koldioxidutsläpp.\n\n\n### Betyg för bildgenerering med Stable Diffusion via LocalAI: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för tal-till-text med Whisper via LocalAI: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\nLäs mer om Nextclouds etiska AI-betyg [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
+      "other": "⚠️ Smartväljarna har tagits bort från den här appen\neftersom de nu ingår i [appen Assistenten](https://apps.nextcloud.com/apps/assistant).\n\nAppen implementerar:\n\n* Leverantörer för textgenerering: Fri instruktion, Sammanfatta, Rubrik, Kontextbaserat skrivande, Chatt och Omformulera (med valfri tillgänglig stor språkmodell)\n* En översättningsleverantör (med valfri tillgänglig språkmodell)\n* En leverantör för tal-till-text (med Whisper)\n* En leverantör för bildgenerering\n\n⚠️ Kontextbaserat skrivande, Sammanfatta, Rubrik och Omformulera har främst testats med OpenAI.\nDe kan fungera vid anslutning till andra tjänster, men utan garanti.\n\nI stället för att ansluta till OpenAI:s API för dessa funktioner kan du även ansluta till en egen instans med [LocalAI](https://localai.io) eller [Ollama](https://ollama.com/)\neller till valfri tjänst som implementerar ett API som liknar OpenAI:s, till exempel:\n[IONOS AI Model Hub](https://docs.ionos.com/cloud/ai/ai-model-hub), [Plusserver](https://www.plusserver.com/en/ai-platform/) eller [MistralAI](https://mistral.ai).\n\n⚠️ Appen testas främst med OpenAI. Vi garanterar inte att den fungerar perfekt\nmed andra tjänster som implementerar OpenAI-kompatibla API:er med mindre skillnader.\n\n## Förbättra hastigheten för hämtning av AI-uppgifter\n\nKonfigurera 4 arbetare för bakgrundsjobb på huvudservern (där Nextcloud är installerat) för att undvika fördröjningar när uppgifter börjar bearbetas. Konfigurationsprocessen dokumenteras här: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html#improve-ai-task-pickup-speed\n\n## Etiskt AI-betyg\n### Betyg för textgenerering med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för översättning med ChatGPT via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för bildgenerering med DALL·E via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för tal-till-text med Whisper via OpenAI:s API: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för text-till-tal via OpenAI:s API: 🔴\n\nNegativt:\n* Programvaran för träning och inferens av modellen är proprietär, vilket begränsar möjligheten att köra den lokalt eller träna den själv\n* Den tränade modellen är inte fritt tillgänglig och kan därför inte köras lokalt\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för textgenerering via LocalAI: 🟢\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n* Träningsdata är fritt tillgängliga, vilket gör det möjligt att kontrollera eller korrigera snedvridningar eller optimera prestanda och koldioxidutsläpp.\n\n\n### Betyg för bildgenerering med Stable Diffusion via LocalAI: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n\n### Betyg för tal-till-text med Whisper via LocalAI: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\nLäs mer om Nextclouds etiska AI-betyg [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
     }
   },
   {
@@ -20072,7 +20072,7 @@
       "other": "För att hantera projektmappar automatiskt måste appen konfigurera en särskild teammapp som tilldelas en grupp och hanteras av en användare. Alla tre heter \"OpenProject\"."
     },
     "readback": {
-      "other": "För att hantera projektmappar automatiskt behöver appen konfigurera en särskild teammapp som tilldelas en grupp och hanteras av en användare. Alla tre ska heta ”OpenProject”."
+      "other": "För att hantera projektmappar automatiskt behöver appen skapa en särskild teammapp som tilldelas en grupp och hanteras av en användare. Alla tre heter ”OpenProject”."
     }
   },
   {
@@ -20084,7 +20084,7 @@
       "other": "Applänk för projektmappar"
     },
     "readback": {
-      "other": "Appanslutning för projektmappar"
+      "other": "Anslutning till appen för projektmappar"
     }
   },
   {
@@ -20108,7 +20108,7 @@
       "other": "Klar, slutför konfigurationen"
     },
     "readback": {
-      "other": "Klart, slutför konfigurationen"
+      "other": "Klar, slutför konfigurationen"
     }
   },
   {
@@ -20144,7 +20144,7 @@
       "other": "Välj projekttyp"
     },
     "readback": {
-      "other": "Välj projekttyp"
+      "other": "Välj typ"
     }
   },
   {
@@ -20168,7 +20168,7 @@
       "other": "När alternativet är aktiverat försöker appen hämta en token för den angivna målgruppen från identitetsleverantören. När det är inaktiverat används åtkomsttoken som hämtades vid inloggningen."
     },
     "readback": {
-      "other": "När alternativet är aktiverat försöker appen hämta en token för den angivna målgruppen från identitetsleverantören. När det är inaktiverat används åtkomsttoken som hämtades vid inloggningen."
+      "other": "När alternativet är aktiverat försöker appen hämta en token för den angivna målgruppen från identitetsleverantören. Annars används åtkomsttoken som hämtades vid inloggningen."
     }
   },
   {
@@ -20240,7 +20240,7 @@
       "other": "Vidarebefordra förfrågningar om kartplattor och vektorer via Nextcloud"
     },
     "readback": {
-      "other": "Vidarebefordra begäranden om kartrutor och vektorer via Nextcloud"
+      "other": "Vidarebefordra begäranden om kartplattor och vektorer via Nextcloud"
     }
   },
   {
@@ -20252,7 +20252,7 @@
       "other": "Klicka på kartan för att lägga till vägpunkter. Klicka på vägpunkter för att ta bort dem. Vägpunkter kan flyttas genom att dra."
     },
     "readback": {
-      "other": "Klicka på kartan för att lägga till vägpunkter. Klicka på vägpunkter för att ta bort dem. Du kan flytta vägpunkterna genom att dra dem."
+      "other": "Klicka på kartan för att lägga till vägpunkter. Klicka på vägpunkter för att ta bort dem. Du kan dra dem till en annan plats."
     }
   },
   {
@@ -20264,7 +20264,7 @@
       "other": "PeerTube-integreringen tillhandahåller en smartväljarleverantör för videosökning\noch en widget för förhandsvisning av videolänkar."
     },
     "readback": {
-      "other": "PeerTube-integreringen tillhandahåller en leverantör för snabbväljaren för videosökning och en widget för förhandsvisning av videolänkar."
+      "other": "PeerTube-integreringen tillhandahåller en leverantör för smartväljaren som söker efter videor och en widget som förhandsvisar videolänkar."
     }
   },
   {
@@ -61674,6 +61674,414 @@
     },
     "readback": {
       "other": "Använd ett popupfönster för autentisering"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_notion:s:9e57a36fad50214ae77dd5d619e5b708:l:sv",
+    "source": {
+      "other": "Warning, everything you type in the search bar will be sent in request to Notion."
+    },
+    "old": {
+      "other": "Varning: allt du skriver i sökfältet skickas till Notion i en begäran."
+    },
+    "readback": {
+      "other": "Varning: allt du skriver i sökfältet skickas i en begäran till Notion."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_notion:s:0ca262f63d170874796e02e2e5a42e47:l:sv",
+    "source": {
+      "other": "Last edited by: "
+    },
+    "old": {
+      "other": "Senast redigerad av: "
+    },
+    "readback": {
+      "other": "Senast redigerad: "
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_nuiteq:s:56d89176688ad44b66542ef9f2c98657:l:sv",
+    "source": {
+      "other": "Password confirmation is required to save these options"
+    },
+    "old": {
+      "other": "Du måste bekräfta ditt lösenord för att spara de här inställningarna"
+    },
+    "readback": {
+      "other": "Du måste bekräfta ditt lösenord för att spara de här inställningarna"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_nuiteq:s:a1af1d8ebb00a067eec82570df555444:l:sv",
+    "source": {
+      "other": "Default NUITEQ Stage client key for users"
+    },
+    "old": {
+      "other": "Standardklientnyckel för NUITEQ Stage för användarna"
+    },
+    "readback": {
+      "other": "Standardklientnyckel för NUITEQ Stage för användarna"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_onedrive:s:67249940cce8976f23815bcde627455d:l:sv",
+    "source": {
+      "other": "Failed to start importing OneDrive storage"
+    },
+    "old": {
+      "other": "Det gick inte att starta importen av OneDrive-lagringen"
+    },
+    "readback": {
+      "other": "Det gick inte att starta importen från OneDrive-lagringen"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:8b35522cf17d7905c29e685209c0da0c:l:sv",
+    "source": {
+      "other": "The Assistant app is not enabled. You need it to use the features provided by the OpenAI/LocalAI integration app."
+    },
+    "old": {
+      "other": "Assistent-appen är inte aktiverad. Den krävs för att använda funktionerna i integreringsappen OpenAI/LocalAI."
+    },
+    "readback": {
+      "other": "Appen Assistenten är inte aktiverad. Den krävs för att använda funktionerna i integreringsappen för OpenAI/LocalAI."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:597f1e491d80094eebb19c3eeffaa5c7:l:sv",
+    "source": {
+      "other": "The quota amounts themselves are configured per service. Quota rules override them for the service they apply to."
+    },
+    "old": {
+      "other": "Kvotnivåerna anges för varje tjänst. Kvotregler åsidosätter dem för de tjänster som reglerna gäller."
+    },
+    "readback": {
+      "other": "Kvotbeloppen anges för varje tjänst. Kvotregler åsidosätter dem för de tjänster som reglerna gäller."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:0381759c6810f25278c9cc2b90e58aa7:l:sv",
+    "source": {
+      "other": "Download quota usage"
+    },
+    "old": {
+      "other": "Hämta kvotanvändning"
+    },
+    "readback": {
+      "other": "Hämta uppgifter om kvotanvändning"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:cbc64d2413db2b003d2d57dbe8f4e7fb:l:sv",
+    "source": {
+      "other": "Speech to Text Default Language"
+    },
+    "old": {
+      "other": "Förvalt språk för tal-till-text"
+    },
+    "readback": {
+      "other": "Förvalt språk för tal till text"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:d5176d05603399624b4ddb01027d710f:l:sv",
+    "source": {
+      "other": "Refresh model list"
+    },
+    "old": {
+      "other": "Uppdatera modellistan"
+    },
+    "readback": {
+      "other": "Uppdatera modellistan"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:4026ffca6c7894cfa16b16cb87987f63:l:sv",
+    "source": {
+      "other": "Extra completion model parameters"
+    },
+    "old": {
+      "other": "Ytterligare parametrar för kompletteringsmodellen"
+    },
+    "readback": {
+      "other": "Ytterligare parametrar för kompletteringsmodellen"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:1b0445b10e355bfceffa9bec38a48347:l:sv",
+    "source": {
+      "other": "Leave empty to use the default summary prompt"
+    },
+    "old": {
+      "other": "Lämna tomt för att använda standardinstruktionen för sammanfattningar"
+    },
+    "readback": {
+      "other": "Lämna tomt för att använda standardinstruktionen för sammanfattningar"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:3ebdd4bfebb744eccc753a36a5663044:l:sv",
+    "source": {
+      "other": "A per-user limit for usage of this API type (0 for unlimited)"
+    },
+    "old": {
+      "other": "En gräns per användare för användning av den här API-typen (0 innebär obegränsad)"
+    },
+    "readback": {
+      "other": "En gräns per användare för användning av den här API-typen (0 innebär obegränsad användning)"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:aabd14d6c6c859de918ed020e03db51f:l:sv",
+    "source": {
+      "other": "What to ask about the image."
+    },
+    "old": {
+      "other": "Vad som ska frågas om bilden."
+    },
+    "readback": {
+      "other": "Vad du vill fråga om bilden."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:40028a93284d7de9de7391948ef5868c:l:sv",
+    "source": {
+      "other": "The model used to generate the completion"
+    },
+    "old": {
+      "other": "Modellen som används för att generera kompletteringen"
+    },
+    "readback": {
+      "other": "Modellen som används för att generera kompletteringen"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:d04b27d5a3ba113cfc9bab9eae1c1b43:l:sv",
+    "source": {
+      "other": "This should include the address of your LocalAI instance (or any service implementing an API similar to OpenAI) along with the root path of the API. More often than not \"/v1\" at the end is required even if the model list loads without it. This URL will be accessed by your Nextcloud server."
+    },
+    "old": {
+      "other": "Detta ska innehålla adressen till din LocalAI-instans (eller valfri tjänst som implementerar ett API som liknar OpenAI:s) tillsammans med API:ts rotsökväg. Vanligtvis krävs \"/v1\" i slutet även om modellistan läses in utan den. Nextcloud-servern kommer att ansluta till denna URL."
+    },
+    "readback": {
+      "other": "Ange adressen till din LocalAI-instans (eller valfri tjänst som implementerar ett API som liknar OpenAI:s) tillsammans med API:ts rotsökväg. Vanligtvis krävs ”/v1” i slutet även om modellistan läses in utan den. Nextcloud-servern kommer att ansluta till denna URL."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openai:s:b36f41f1cab44abc2a308b7095c29c1d:l:sv",
+    "source": {
+      "other": "Selection of chat/completion endpoint is not available for OpenAI since it implicitly uses chat completions for \"instruction following\" fine-tuned models."
+    },
+    "old": {
+      "other": "Val av chatt- eller slutförandeslutpunkt är inte tillgängligt för OpenAI eftersom chattslutföranden används automatiskt för finjusterade modeller som följer instruktioner."
+    },
+    "readback": {
+      "other": "Val av slutpunkt för chatt eller textkomplettering är inte tillgängligt för OpenAI eftersom tjänsten automatiskt använder chattkompletteringar för finjusterade modeller som följer instruktioner."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:520f3fdf6a0e21f01f8650539c9468ca:l:sv",
+    "source": {
+      "other": "This application enables seamless integration with open source project management and collaboration software OpenProject.\n\nOn the Nextcloud end, it allows users to:\n\n* Link files and folders with work packages in OpenProject\n* Find all work packages linked to a file or a folder\n* Create work packages directly in Nextcloud\n* View OpenProject notifications via the dashboard\n* Search for work packages using Nextcloud's search bar\n* Link work packages in rich text fields via Smart Picker\n* Preview links to work packages in text fields\n* Link multiple files and folder to a work package at once\n\nOn the OpenProject end, users are able to:\n\n* Link work packages with files and folders in Nextcloud\n* Upload and download files directly to Nextcloud from within a work package\n* Open linked files in Nextcloud to edit them\n* Let OpenProject create shared folders per project\n\nFor more information on how to set up and use the OpenProject application, please refer to [integration setup guide](https://www.openproject.org/docs/system-admin-guide/integrations/nextcloud/) for administrators and [the user guide](https://www.openproject.org/docs/user-guide/nextcloud-integration/)."
+    },
+    "old": {
+      "other": "Den här applikationen möjliggör sömlös integrering med OpenProject, en projektlednings- och samarbetsprogramvara med öppen källkod.\n\nPå Nextcloud-sidan kan användarna:\n\n* Länka filer och mappar till arbetspaket i OpenProject\n* Hitta alla arbetspaket som är länkade till en fil eller mapp\n* Skapa arbetspaket direkt i Nextcloud\n* Visa OpenProject-aviseringar via instrumentpanelen\n* Söka efter arbetspaket med Nextclouds sökfält\n* Länka arbetspaket i formaterade textfält via smartväljaren\n* Förhandsvisa länkar till arbetspaket i textfält\n* Länka flera filer och mappar till ett arbetspaket samtidigt\n\nPå OpenProject-sidan kan användarna:\n\n* Länka arbetspaket till filer och mappar i Nextcloud\n* Ladda upp och hämta filer direkt till och från Nextcloud inifrån ett arbetspaket\n* Öppna länkade filer i Nextcloud för att redigera dem\n* Låta OpenProject skapa delade mappar per projekt\n\nMer information om hur OpenProject-applikationen konfigureras och används finns i [integreringens konfigurationsguide](https://www.openproject.org/docs/system-admin-guide/integrations/nextcloud/) för administratörer och [användarhandboken](https://www.openproject.org/docs/user-guide/nextcloud-integration/)."
+    },
+    "readback": {
+      "other": "Den här appen integrerar OpenProject, ett program med öppen källkod för projektledning och samarbete.\n\nPå Nextcloud-sidan kan användarna:\n\n* Länka filer och mappar till arbetspaket i OpenProject\n* Hitta alla arbetspaket som är länkade till en fil eller mapp\n* Skapa arbetspaket direkt i Nextcloud\n* Visa OpenProject-aviseringar via instrumentpanelen\n* Söka efter arbetspaket med Nextclouds sökfält\n* Länka arbetspaket i formaterade textfält via smartväljaren\n* Förhandsvisa länkar till arbetspaket i textfält\n* Länka flera filer och mappar till ett arbetspaket samtidigt\n\nPå OpenProject-sidan kan användarna:\n\n* Länka arbetspaket till filer och mappar i Nextcloud\n* Ladda upp och hämta filer direkt till och från Nextcloud inifrån ett arbetspaket\n* Öppna länkade filer i Nextcloud för att redigera dem\n* Låta OpenProject skapa delade mappar per projekt\n\nMer information om hur OpenProject konfigureras och används finns i [integreringens konfigurationsguide](https://www.openproject.org/docs/system-admin-guide/integrations/nextcloud/) för administratörer och [användarhandboken](https://www.openproject.org/docs/user-guide/nextcloud-integration/)."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:d3c22f42cc5c05d8901b590f9691b095:l:sv",
+    "source": {
+      "other": "Go to your OpenProject {htmlLink} as an Administrator and start the setup and copy the values here."
+    },
+    "old": {
+      "other": "Gå som administratör till OpenProject-sidan {htmlLink}, starta konfigurationen och kopiera värdena hit."
+    },
+    "readback": {
+      "other": "Öppna som administratör {htmlLink} i OpenProject, starta konfigurationen och kopiera värdena hit."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:7288de468dca4e8bd39e678ca88596f1:l:sv",
+    "source": {
+      "other": "The given URL redirects to '{location}'. Please do not use a URL that leads to a redirect."
+    },
+    "old": {
+      "other": "Den angivna URL:en omdirigerar till '{location}'. Använd inte en URL som leder till en omdirigering."
+    },
+    "readback": {
+      "other": "Den angivna URL:en omdirigerar till ”{location}”. Använd inte en URL som omdirigerar."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:cbf822a05a564437b30683c7d1b1008e:l:sv",
+    "source": {
+      "other": "Encryption for the Team Folders App is not enabled."
+    },
+    "old": {
+      "other": "Kryptering för appen Teammappar är inte aktiverad."
+    },
+    "readback": {
+      "other": "Kryptering för appen Teammappar är inte aktiverad."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:77b8eb31115322da646cbe3e844021a0:l:sv",
+    "source": {
+      "other": "Visit our documentation for in-depth information on {htmlLink} integration."
+    },
+    "old": {
+      "other": "Besök vår dokumentation för utförlig information om integreringen {htmlLink}."
+    },
+    "readback": {
+      "other": "Besök vår dokumentation för utförlig information om integreringen med {htmlLink}."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:dcd84ae298bfc87ad51e3342e73d1c7e:l:sv",
+    "source": {
+      "other": "Learn how to get the most out of the OpenProject integration by visiting our {htmlLink}."
+    },
+    "old": {
+      "other": "Läs vår {htmlLink} för att lära dig hur du får ut mesta möjliga av OpenProject-integreringen."
+    },
+    "readback": {
+      "other": "Läs vår {htmlLink} för att få ut mesta möjliga av OpenProject-integreringen."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:c7828fb57440677be0ce0415572ad848:l:sv",
+    "source": {
+      "other": "Select project status"
+    },
+    "old": {
+      "other": "Välj projektstatus"
+    },
+    "readback": {
+      "other": "Välj status"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:0d874b83107112d561d0f7df48132fb4:l:sv",
+    "source": {
+      "other": "Confirm unlink"
+    },
+    "old": {
+      "other": "Bekräfta borttagning av länk"
+    },
+    "readback": {
+      "other": "Bekräfta borttagning av länken"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:f703e8ce890a7de2c5a6f1e1b401f794:l:sv",
+    "source": {
+      "other": "Token Exchange"
+    },
+    "old": {
+      "other": "Tokenutbyte"
+    },
+    "readback": {
+      "other": "Tokenutbyte"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:223a32abfdbbc7e27be046989469cd41:l:sv",
+    "source": {
+      "other": "Displays a link to your OpenProject instance in the Nextcloud header."
+    },
+    "old": {
+      "other": "Visar en länk till din OpenProject-instans i Nextcloud-sidhuvudet."
+    },
+    "readback": {
+      "other": "Visar en länk till din OpenProject-instans i Nextclouds sidhuvud."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openproject:s:1e418d49d69f66575718800efb327412:l:sv",
+    "source": {
+      "other": "Allows you to search OpenProject work packages via the universal search bar in Nextcloud."
+    },
+    "old": {
+      "other": "Gör det möjligt att söka efter OpenProject-arbetspaket via det universella sökfältet i Nextcloud."
+    },
+    "readback": {
+      "other": "Gör det möjligt att söka efter OpenProject-arbetspaket via det gemensamma sökfältet i Nextcloud."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openstreetmap:s:c51be905d581c3dfb486f26ac6572737:l:sv",
+    "source": {
+      "other": "Integration of OpenStreetMap"
+    },
+    "old": {
+      "other": "Integrering av OpenStreetMap"
+    },
+    "readback": {
+      "other": "Integrering med OpenStreetMap"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openstreetmap:s:cff6529946e01f112cc8391a540179eb:l:sv",
+    "source": {
+      "other": "OpenStreetMap integration provides a search provider for locations, a reference\nprovider to render location links from various map services (OpenStreetMap, Google maps...) and a custom link picker\ncomponent to quickly insert a location link by searching or selecting a point on an (awesome) interactive map."
+    },
+    "old": {
+      "other": "OpenStreetMap-integreringen tillhandahåller en sökleverantör för platser, en referensleverantör\nsom återger platslänkar från olika karttjänster (OpenStreetMap, Google Maps …) och en anpassad länkväljare\nför att snabbt infoga en platslänk genom att söka eller välja en punkt på en (fantastisk) interaktiv karta."
+    },
+    "readback": {
+      "other": "OpenStreetMap-integreringen tillhandahåller en sökleverantör för platser, en referensleverantör som visar platslänkar från olika karttjänster (OpenStreetMap, Google Maps …) och en anpassad länkväljare. Med den kan du snabbt infoga en platslänk genom att söka eller välja en punkt på en interaktiv karta."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_openstreetmap:s:3aa9bb45b840a201c00707b386a824f5:l:sv",
+    "source": {
+      "other": "Search with Nominatim to get an OpenStreetMap link"
+    },
+    "old": {
+      "other": "Sök med Nominatim för att skapa en OpenStreetMap-länk"
+    },
+    "readback": {
+      "other": "Sök med Nominatim för att hitta en OpenStreetMap-länk"
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_peertube:s:0b2ab583ce7877dd99eea6b7e5f9e16f:l:sv",
+    "source": {
+      "other": "Nextcloud will search and resolve video links for all those instances."
+    },
+    "old": {
+      "other": "Nextcloud söker igenom alla dessa instanser och identifierar videolänkar."
+    },
+    "readback": {
+      "other": "Nextcloud söker igenom alla dessa instanser och slår upp videolänkar."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_pexip:s:40f29d4cf8cd8ab0d97ee3f291136082:l:sv",
+    "source": {
+      "other": "The Pexip integration app implements a Smart Picker provider to create\nPexip meetings and immediately get a meeting link.\n\nMore information in the [project's README](https://github.com/nextcloud/integration_pexip/#readme)."
+    },
+    "old": {
+      "other": "Integreringsappen Pexip implementerar en leverantör för smartväljaren som skapar\nPexip-möten och omedelbart ger en möteslänk.\n\nMer information finns i [projektets README](https://github.com/nextcloud/integration_pexip/#readme)."
+    },
+    "readback": {
+      "other": "Pexip-integreringsappen tillhandahåller en leverantör för smartväljaren som skapar Pexip-möten och direkt ger dig en möteslänk.\n\nMer information finns i [projektets README](https://github.com/nextcloud/integration_pexip/#readme)."
+    }
+  },
+  {
+    "id": "o:nextcloud:p:nextcloud:r:integration_replicate:s:3bdd01ac7c5bc9ff2d800c30cb67b3db:l:sv",
+    "source": {
+      "other": "The Replicate integration app provides a SpeechToText provider, a Text processing provider and an Image generation provider.\n\n⚠️ The smart pickers have been removed from this app\nas they are now included in the [Assistant app](https://apps.nextcloud.com/apps/assistant).\n\n## Ethical AI Rating\n### Speech-to-Text Rating: 🟡\n\nPositive:\n* The software for training and inference of this model is open source\n* The trained model is freely available, and thus can be run on-premises\n\nNegative:\n* The training data is not freely available, limiting the ability of external parties to check and correct for bias or optimise the model’s performance and CO2 usage.\n\n### Text processing Rating\n\nThe rating depends on the model you select to use.\n\n### Image generation Rating\n\nThe rating depends on the model you select to use.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
+    },
+    "old": {
+      "other": "Integreringsappen Replicate tillhandahåller en leverantör för tal-till-text, en leverantör för textbehandling och en leverantör för bildgenerering.\n\n⚠️ Smartväljarna har tagits bort från den här appen\neftersom de nu ingår i [Assistent-appen](https://apps.nextcloud.com/apps/assistant).\n\n## Etiskt AI-betyg\n### Betyg för tal-till-text: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för textbehandling\n\nBetyget beror på vilken modell du väljer att använda.\n\n### Betyg för bildgenerering\n\nBetyget beror på vilken modell du väljer att använda.\n\nLäs mer om Nextclouds etiska AI-betyg [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
+    },
+    "readback": {
+      "other": "Integreringsappen Replicate tillhandahåller en leverantör för tal-till-text, en leverantör för textbehandling och en leverantör för bildgenerering.\n\n⚠️ Smartväljarna har tagits bort från den här appen\neftersom de nu ingår i [appen Assistenten](https://apps.nextcloud.com/apps/assistant).\n\n## Etiskt AI-betyg\n### Betyg för tal-till-text: 🟡\n\nPositivt:\n* Programvaran för träning och inferens av modellen har öppen källkod\n* Den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNegativt:\n* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjlighet att kontrollera och korrigera snedvridningar eller optimera modellens prestanda och koldioxidutsläpp.\n\n### Betyg för textbehandling\n\nBetyget beror på vilken modell du väljer att använda.\n\n### Betyg för bildgenerering\n\nBetyget beror på vilken modell du väljer att använda.\n\nLäs mer om Nextclouds etiska AI-betyg [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/)."
     }
   }
 ]
