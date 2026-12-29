@@ -115,7 +115,7 @@ disks-partition-type-linux-swap = Linux-växlingsutrymme
 disks-partition-type-linux-boot = Linux-start
 disks-partition-type-efi = EFI-system
 disks-partition-type-bios-boot = BIOS-start
-disks-partition-type-microsoft-data = Grundläggande Microsoft-data
+disks-partition-type-microsoft-data = Grundläggande Microsoft-datapartition
 disks-partition-type-microsoft-reserved = Reserverad för Microsoft
 disks-partition-type-windows-recovery = Windows-återställning
 disks-partition-type-apple-hfs = Apple HFS+
@@ -406,7 +406,7 @@ disks-encryption-row-paused =
     }
 disks-encryption-row-waiting =
     { $change ->
-        [decrypt] Dekryptering väntar
+        [decrypt] Väntar på dekryptering
        *[encrypt] Kryptering väntar
     }
 disks-encryption-paused = Pausad vid { $progress }. Arbetet fortsätter när du återupptar det.
