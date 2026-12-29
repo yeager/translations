@@ -424,3 +424,7 @@ Phosphor: samtliga 175 poster har nu översättningsstatus translated i Babblebi
 ### Systemmeddelanden
 
 Alla 136 strängar i system-notices rapporterades som översatta via Babblebird efter inskickning. De 94 tidigare saknade strängarna finns i qa/system-notices-live-verified.tsv. Några formuleringar korrigerades under språkgranskningen. Datumets tolv former fylldes i separat. Den ursprungliga källkontrollen i TSV-filen är en ögonblicksbild före inskickning.
+
+### Inloggning och återställning
+
+Alla 133 strängar i sign-in-lock-and-session rapporterades som översatta. Av 85 tidigare saknade strängar kontrollerades källkoppling lokalt och resultatet sparades i qa/sign-in-live-verified.tsv. Den ursprungliga disknyckeln förtydligades i filskyddsvarningen efter jämförelse med källan.
