@@ -574,3 +574,7 @@ PR 23 at `e6f1f7a` also clarifies the old-copy removal message and the descripti
 ### Rover synchronization checkpoint
 
 The public editor now matches 181 of 723 Rover messages. Across Luft and Roof, 8,628 values match and 1,755 are missing, with no differing saved values. Disks remains complete. The open PRs contain the remaining proposals.
+
+### Public catalog checkpoint
+
+The public snapshot matches 8,760 reviewed values with no differing saved values. Rover matches 313/723, Disks 532/532 and Schelf 57/1,270. The remaining 1,623 values are in the proposed catalogs. This verifies editor content, not deployment.
