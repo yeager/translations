@@ -31448,7 +31448,7 @@
       "other": "En ”relaterad hanterare” används i en en-till-många- eller många-till-många-relation. Det sker i två fall:"
     },
     "readback": {
-      "other": "En ”relaterad hanterare” används i en relation av typen en till många eller många till många. Det sker i två fall:"
+      "other": "En ”relaterad hanterare” används i en många- eller många-till-många-relation. Det sker i två fall:"
     }
   },
   {
@@ -41504,7 +41504,7 @@
       "other": "Du kan fortfarande definiera användarprofilmodeller som har en en-till-en-relation med User-modellen - i själva verket kommer detta att vara ett lämpligt designmönster att följa för många appar som behöver associera data med ett användarkonto. Inställningen ``AUTH_PROFILE_MODULE`` och metoden ``django.contrib.auth.models.User.get_profile()`` för åtkomst till användarprofilmodellen bör dock inte användas längre."
     },
     "readback": {
-      "other": "Du kan fortfarande definiera användarprofilmodeller med en en-till-en-relation till User-modellen. Det är ett lämpligt designmönster för många appar som behöver koppla data till ett användarkonto. Inställningen ``AUTH_PROFILE_MODULE`` och metoden ``django.contrib.auth.models.User.get_profile()`` för åtkomst till användarprofilmodellen bör dock inte användas längre."
+      "other": "Du kan fortfarande definiera användarprofilmodeller som har en en-relation med User-modellen - i själva verket kommer detta att vara ett lämpligt designmönster att följa för många appar som behöver associera data med ett användarkonto. Inställningen ``AUTH_PROFILE_MODULE`` och metoden ``django.contrib.auth.models.User.get_profile()`` för åtkomst till användarprofilmodellen bör dock inte användas längre."
     }
   },
   {
@@ -49412,7 +49412,7 @@
       "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-till-en-relation."
     },
     "readback": {
-      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-till-en-relation."
+      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-relation."
     }
   },
   {
@@ -55485,6 +55485,78 @@
     },
     "readback": {
       "other": "En relation av typen ett till ett. Den liknar en :class:`ForeignKey` med :attr:`unique=True <Field.unique>`, men relationens omvända sida returnerar direkt ett enda objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:844e5e0e5a9ffaa97d3510c241653aa3:l:sv",
+    "source": {
+      "other": "These profile models are not special in any way - they are just Django models that happen to have a one-to-one link with a user model. As such, they aren't auto created when a user is created, but a :attr:`django.db.models.signals.post_save` could be used to create or update related models as appropriate."
+    },
+    "old": {
+      "other": "Profilmodellerna är vanliga Django-modeller som har en en-till-en-koppling till en användarmodell. De skapas därför inte automatiskt när en användare skapas. Du kan däremot använda signalen :attr:`django.db.models.signals.post_save` för att skapa eller uppdatera relaterade modeller vid behov."
+    },
+    "readback": {
+      "other": "Profilmodellerna är vanliga Django-modeller som har en en-koppling till en användarmodell. De skapas därför inte automatiskt när en användare skapas. Du kan däremot använda signalen :attr:`django.db.models.signals.post_save` för att skapa eller uppdatera relaterade modeller vid behov."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13973d61e7c5a1878a395eecad03637b:l:sv",
+    "source": {
+      "other": "Note that you must save an object before it can be assigned to a one-to-one relationship. For example, creating a ``Restaurant`` with unsaved ``Place`` raises ``ValueError``:"
+    },
+    "old": {
+      "other": "Observera att du måste spara ett objekt innan du kan koppla det via en en-till-en-relation. Om du till exempel skapar ett ``Restaurant`` med ett osparat ``Place`` uppstår ``ValueError``:"
+    },
+    "readback": {
+      "other": "Observera att du måste spara ett objekt innan du kan koppla det via en en-relation. Om du till exempel skapar ett ``Restaurant`` med ett osparat ``Place`` uppstår ``ValueError``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc500e0e59aa7c161108e40740780039:l:sv",
+    "source": {
+      "other": "See the :doc:`One-to-one relationship model example </topics/db/examples/one_to_one>` for a full example."
+    },
+    "old": {
+      "other": "Ett fullständigt exempel finns i :doc:`exemplet på en en-till-en-relation </topics/db/examples/one_to_one>`."
+    },
+    "readback": {
+      "other": "Ett fullständigt exempel finns i :doc:`exemplet på en en-relation </topics/db/examples/one_to_one>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65b066098399ef979210e2f892dbb713:l:sv",
+    "source": {
+      "other": "Base managers aren't used when querying on related models, or when :ref:`accessing a one-to-many or many-to-many relationship <backwards-related-objects>`. For example, if the ``Question`` model :ref:`from the tutorial <creating-models>` had a ``deleted`` field and a base manager that filters out instances with ``deleted=True``, a queryset like ``Choice.objects.filter(question__name__startswith='What')`` would include choices related to deleted questions."
+    },
+    "old": {
+      "other": "Bashanterare används inte när du frågar efter relaterade modeller eller :ref:`hämtar objekt via en en-till-många- eller många-till-många-relation <backwards-related-objects>`. Om modellen ``Question`` :ref:`från handledningen <creating-models>` till exempel hade fältet ``deleted`` och en bashanterare som filtrerar bort instanser där ``deleted=True``, skulle frågeuppsättningen ``Choice.objects.filter(question__name__startswith='What')`` ändå innehålla val som hör till borttagna frågor."
+    },
+    "readback": {
+      "other": "Bashanterare används inte när du frågar efter relaterade modeller eller :ref:`hämtar objekt via en många- eller många-till-många-relation <backwards-related-objects>`. Om modellen ``Question`` :ref:`från handledningen <creating-models>` till exempel hade fältet ``deleted`` och en bashanterare som filtrerar bort instanser där ``deleted=True``, skulle frågeuppsättningen ``Choice.objects.filter(question__name__startswith='What')`` ändå innehålla val som hör till borttagna frågor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:605fbe8c5d644a8dcdc73909c8bad8d4:l:sv",
+    "source": {
+      "other": "To define a one-to-one relationship, use :class:`~django.db.models.OneToOneField`. You use it just like any other ``Field`` type: by including it as a class attribute of your model."
+    },
+    "old": {
+      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-till-en-relation. Precis som andra typer av ``Field`` lägger du till den som ett klassattribut i modellen."
+    },
+    "readback": {
+      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-relation. Precis som andra typer av ``Field`` lägger du till den som ett klassattribut i modellen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f3b90a9d334512f67a85ccabdaa33d46:l:sv",
+    "source": {
+      "other": "The difference comes in \"reverse\" queries. The related model in a one-to-one relationship also has access to a :class:`~django.db.models.Manager` object, but that :class:`~django.db.models.Manager` represents a single object, rather than a collection of objects::"
+    },
+    "old": {
+      "other": "Skillnaden märks vid omvända frågor. Även den relaterade modellen i en en-till-en-relation har åtkomst till ett :class:`~django.db.models.Manager`-objekt, men det representerar ett enda objekt i stället för en samling objekt::"
+    },
+    "readback": {
+      "other": "Skillnaden märks vid omvända frågor. Även den relaterade modellen i en en-relation har åtkomst till ett :class:`~django.db.models.Manager`-objekt, men det representerar ett enda objekt i stället för en samling objekt::"
     }
   }
 ]
