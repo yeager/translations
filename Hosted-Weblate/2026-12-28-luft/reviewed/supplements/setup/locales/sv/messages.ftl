@@ -122,14 +122,14 @@ setup-confirm-install = Installera
 
 ## Encryption
 
-setup-account-length = Använd minst 8 tecken och färre än 512 byte.
+setup-account-length = Använd minst 8 tecken och mindre än 512 byte.
 setup-account-encrypted = Ditt lösenord skyddar ditt konto och krypterar dina filer.
 setup-account-recovery = Skapa en återställningsnyckel
 setup-account-recovery-warning = Utan en nyckel kan du bli utelåst från dina filer om du glömmer lösenordet. Du kan lägga till en senare i Inställningar.
 setup-protect-title = Skydda dina filer
 setup-protect-tpm = Kryptera datorn så att ingen kan läsa dina filer utan att logga in, även om den kommer bort. Den låses upp av sig själv när den startar.
 setup-protect-passphrase = Kryptera datorn så att ingen kan läsa dina filer utan din lösenfras, även om den kommer bort.
-setup-protect-passphrase-secure-boot-off = Kryptera datorn så att ingen kan läsa dina filer utan lösenfrasen, även om den försvinner. Aktivera Secure Boot i datorns startinställningar så kan Luft låsa upp sig självt.
+setup-protect-passphrase-secure-boot-off = Kryptera datorn så att ingen kan läsa dina filer utan lösenfrasen, även om datorn kommer bort. Aktivera Secure Boot i datorns startinställningar så kan Luft låsa upp sig självt.
 setup-protect-keep-safe = Förvara återställningsnyckeln på ett säkert ställe, skilt från den här datorn.
 setup-protect-passphrase-label = Lösenfras
 setup-protect-repeat = Skriv den igen
@@ -248,8 +248,8 @@ setup-replace-blocked-read-only = Disken är skrivskyddad.
 ## Connecting to the internet
 
 setup-network-title = Anslut till internet
-setup-network-intro = Valfritt. Det låter Luft ställa in klockan och tidszonen och håller dig ansluten när Luft har installerats.
-setup-network-intro-owner = Valfritt. Det låter Luft ställa in klockan och hämta uppdateringar.
+setup-network-intro = Valfritt. Med en anslutning kan Luft ställa in klockan och tidszonen och hålla dig ansluten efter installationen.
+setup-network-intro-owner = Valfritt. Med en anslutning kan Luft ställa in klockan och hämta uppdateringar.
 setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare via Snabbinställningar.
 setup-network-looking = Letar efter nätverk
 setup-network-cable = Ansluten med kabel

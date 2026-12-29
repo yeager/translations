@@ -405,3 +405,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Tangentbord
 127 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/keyboards-local-language-review.tsv`.
+
+### Installation och konfiguration
+123 källsträngar jämförda med originalet. Förtydliganden om kryptering och nätverk finns i `qa/install-luft-and-setup-local-language-review.tsv`.
