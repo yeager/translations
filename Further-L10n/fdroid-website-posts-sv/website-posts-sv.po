@@ -58214,6 +58214,10 @@ msgid ""
 "android) at the same period, giving an easy opportunity to self-host a push "
 "server, if you already host a Nextcloud server"
 msgstr ""
+"Under samma period implementerade jag också "
+"[NextPush](https://codeberg.org/NextPush/nextpush-android), vilket ger ett "
+"enkelt sätt att driva en egen pushserver om man redan har en egen Nextcloud-"
+"server."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58225,12 +58229,18 @@ msgid ""
 "new position, the official support of UnifiedPush by ntfy, and the new "
 "NextPush app, I preferred to discontinued Gotify forks as well."
 msgstr ""
+"Samtidigt meddelade Gotifys utvecklare att de till slut föredrog att inte "
+"sammanfoga stödet, eftersom de inte använder det och vill undvika "
+"ytterligare underhåll i projektet. Det är fullt begripligt. Med hänsyn till "
+"deras nya ståndpunkt, ntfys officiella stöd för UnifiedPush och den nya "
+"appen NextPush valde jag också att sluta underhålla mina förgreningar av "
+"Gotify."
 
 #. type: Title ####
 #: _posts/2026-01-08-unifiedpush-5-years.md
 #, markdown-text, no-wrap
 msgid "KUnifiedPush (mid 2022)"
-msgstr ""
+msgstr "KUnifiedPush (mitten av 2022)"
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58242,18 +58252,24 @@ msgid ""
 "NextPush. Until then, we only had POC implementations of distributors for "
 "Linux. KUnifiedPush also provide libraries for KDE applications."
 msgstr ""
+"I mitten av 2022 publicerade [KDE](https://kde.org/)-teamet, särskilt "
+"**vkrause**, [KUnifiedPush](https://invent.kde.org/libraries/kunifiedpush), "
+"en distributör för Linux som är kompatibel med olika pushservrar som ntfy "
+"och NextPush. Fram till dess hade vi bara konceptimplementationer av "
+"distributörer för Linux. KUnifiedPush tillhandahåller också bibliotek för "
+"KDE-appar."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
 #, markdown-text
 msgid "This allowed Linux applications to finally support the protocol."
-msgstr ""
+msgstr "Det gjorde att Linux-appar till slut kunde stödja protokollet."
 
 #. type: Title ####
 #: _posts/2026-01-08-unifiedpush-5-years.md
 #, markdown-text, no-wrap
 msgid "Full-time on UnifiedPush (2024 - 2025)"
-msgstr ""
+msgstr "Heltid med UnifiedPush (2024–2025)"
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58266,6 +58282,12 @@ msgid ""
 "me to apply for a grant with [NLnet](https://nlnet.nl/), as it would boost "
 "development of the project."
 msgstr ""
+"I slutet av 2023 hade vi fler än 20 appar med stöd för UnifiedPush och "
+"ytterligare en distributör, "
+"[Conversations](https://codeberg.org/iNPUTmice/Conversations). Element hade "
+"vid det här laget troligen flest användare. Någon rådde mig att söka ett "
+"bidrag från [NLnet](https://nlnet.nl/), eftersom det skulle ge projektets "
+"utveckling en skjuts."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58276,6 +58298,10 @@ msgid ""
 "features that weren't present, to get a more robust authorization mechanism "
 "and avoid registration spamming."
 msgstr ""
+"Under ansökningsprocessen hos NLnet kontaktade "
+"[COVESA](https://covesa.global/) mig eftersom de ville stödja projektet men "
+"behövde några funktioner som saknades för att få en robustare "
+"auktoriseringsmekanism och undvika registreringsspam."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58289,12 +58315,19 @@ msgid ""
 "adoption, as the server side implementation may be used for web applications"
 " in the same time."
 msgstr ""
+"UnifiedPush har alltid varit kompatibelt med webbpush (RFC 8030 och RFC "
+"8291, men tidigare inte RFC 8292, även kallad VAPID). Ett möjligt steg var "
+"att fullt ut använda standarden för webbpush. Specifikationerna behövde "
+"uppdateras så att de krävde kryptering (RFC 8291) och hanterade "
+"auktorisering med VAPID (RFC 8292). Förhoppningsvis underlättar standarden "
+"spridningen, eftersom serverimplementationen samtidigt kan användas för "
+"webbappar."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
 #, markdown-text
 msgid "At the end of 2024, I've started working full-time on UnifiedPush."
-msgstr ""
+msgstr "I slutet av 2024 började jag arbeta heltid med UnifiedPush."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58306,6 +58339,11 @@ msgid ""
 "and to add a self-hostable backend for autopush. This feature is currently "
 "being merged."
 msgstr ""
+"Samarbetet med COVESA gjorde det också möjligt att ta fram "
+"[Sunup](https://codeberg.org/Sunup/android), en distributör som använder "
+"Mozillas pushserver [autopush](https://github.com/mozilla-services/autopush-"
+"rs), och att lägga till en serverdel för autopush som kan drivas i egen "
+"regi. Den här funktionen håller på att sammanfogas."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58321,6 +58359,15 @@ msgid ""
 "(TODO), a self-hostable version of Signal server, hopefully upstreamed to "
 "Signal servers."
 msgstr ""
+"Stödet från NLnet gav möjlighet att finslipa mycket som återstod, lägga till"
+" en migreringsfunktion i protokollet som kan ge en reservtjänst när den egna"
+" servern ligger nere, implementera de faktiska webbpushspecifikationerna i "
+"Mastodon och lägga till webbpush och UnifiedPush i några appar. Hit hör "
+"Fennec och IronFox, förgreningar av Firefox, så nu kan vi få pushaviseringar"
+" från webbappar. Det omfattar också SimpleX (sammanfogas), Nextcloud "
+"(sammanfogas), DeltaChat (återstår) och flatline (återstår), en Signal-"
+"server som kan drivas i egen regi och vars ändringar förhoppningsvis förs "
+"vidare till Signals servrar."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58333,12 +58380,18 @@ msgid ""
 " use our phone with the push service we want, to get an expected user "
 "experience even without the Play Services."
 msgstr ""
+"Tanken är att förstärka nätverkseffekten. Ju fler appar som stöder "
+"UnifiedPush, desto mer användbart blir det för användarna, och desto fler "
+"kommer att använda det. Om antalet användare ökar sporrar det apputvecklarna"
+" att stödja protokollet. Till slut kan vi använda telefonen med den "
+"pushtjänst vi vill ha och få den användarupplevelse vi förväntar oss även "
+"utan Play Services."
 
 #. type: Title ###
 #: _posts/2026-01-08-unifiedpush-5-years.md
 #, markdown-text, no-wrap
 msgid "Retrospective"
-msgstr ""
+msgstr "Tillbakablick"
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58348,6 +58401,9 @@ msgid ""
 " existed without other projects like F-Droid, Gotify, Matrix, Fluffychat or "
 "Fedilab, and many more, without the help of many people."
 msgstr ""
+"Det var en slump att jag startade UnifiedPush, och projektet hade aldrig "
+"funnits utan andra projekt som F-Droid, Gotify, Matrix, FluffyChat och "
+"Fedilab och många fler, eller utan alla människors hjälp."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58360,6 +58416,12 @@ msgid ""
 "But we all win if a user chose to use one, no matter which, as it increases "
 "the network effect."
 msgstr ""
+"Jag tycker att det visar hur ekosystemet med fri programvara och öppen "
+"källkod kan gynna alla. Jag utvecklar Sunup men bidrar ofta till ntfy. "
+"Projekten skulle kunna ses som ”konkurrenter”, men de tillgodoser olika "
+"behov. Ingen av oss vinner eller förlorar något på att en användare väljer "
+"den ena appen framför den andra. Alla vinner däremot när en användare väljer"
+" någon av dem, eftersom det förstärker nätverkseffekten."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58370,6 +58432,10 @@ msgid ""
 "mobile FOSS community, and there were already some research work on the "
 "subject."
 msgstr ""
+"Om UnifiedPush inte hade startat för fem år sedan är jag säker på att ett "
+"motsvarande projekt hade startats sedan dess. Det var något man väntade på i"
+" gemenskapen kring fri programvara för mobiler, och det hade redan gjorts en"
+" del efterforskningar om ämnet."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58382,6 +58448,11 @@ msgid ""
 "has access to the full system, and with \"features\" we don't want, such as "
 "advertisement and telemetry."
 msgstr ""
+"Jag visste inte hur mycket pushaviseringar förde med sig. Det är förståeligt"
+" att en enda aktör får oerhörd makt om den kan tillhandahålla en så viktig "
+"funktion. Det är oroande när lösningen inte följer principen om minsta "
+"möjliga behörighet, har systembehörigheter och tillgång till hela systemet "
+"samt har ”funktioner” vi inte vill ha, som annonser och telemetri."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58395,6 +58466,12 @@ msgid ""
 "old to be supported. Offering an open alternative is a response to all these"
 " problems."
 msgstr ""
+"Nu förstår jag varför pushservrar kan vara ett verktyg för massövervakning "
+"och hur en öppen lösning stärker motståndskraften. Vissa nätverk finns "
+"utanför internet, i vissa regioner blockeras tjänster och vissa användare "
+"kan stängas av från dem. När en enda aktör kontrollerar en tjänst finns "
+"inget att göra om aktören bedömer att ens enhet är för gammal för att "
+"stödjas. Ett öppet alternativ är ett svar på alla dessa problem."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
@@ -58405,6 +58482,10 @@ msgid ""
 "from Google. If you develop an application, ask yourself how fast could you "
 "recover from being banned by Google?"
 msgstr ""
+"Tanken är att ge människor friheten att välja en öppen lösning. Stöd för "
+"dessa alternativ minskar också risken för maktmissbruk från Google. Om du "
+"utvecklar en app, fråga dig hur snabbt du skulle kunna återhämta dig om "
+"Google stängde av dig."
 
 #. type: Plain text
 #: _posts/2026-01-08-unifiedpush-5-years.md
