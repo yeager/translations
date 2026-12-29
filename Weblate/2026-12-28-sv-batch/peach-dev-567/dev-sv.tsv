@@ -1,0 +1,2099 @@
+0|, 
+1|; 
+2|Ordna filnamn och kataloger med mallar. Som standard skapas bara en plan.
+3|Platshållare: {{items}}
+4|Filnamnsmall utan filändelse
+5|Katalogmall relativt källroten. Lämna tomt för namnbyte på plats.
+6|Plats för planens CSV-fil och batchloggen
+7|Återställ den senaste organiseringsomgången som den var
+8|Genomsökte {{total}}: {{change}} ska ändras, {{unchanged}} har redan målnamnet, {{skip}} hoppades över
+9|  {{reason}}: {{count}}
+10|Ingen omgång att återställa
+11|Senaste omgången: {{batch}}
+12|Utan --apply återställdes inget.
+13|Återställde {{restored}}, {{failed}} misslyckades
+14|  {{path}}: {{reason}}
+15|Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning
+16|Utan --apply skrevs bara planen. Inga filer ändrades.
+17|Ordnade {{moved}}, {{failed}} misslyckades
+18|Batchlogg: {{path}}
+19|Databaskontrollen misslyckades efter skrivning: integrity={{integrity}} new_foreign_keys={{introduced}}
+20|Databasen kontrollerades. {{count}} befintliga problem med främmande nycklar.
+21|Raderingslistan saknar en sökväg eller underlag, eller upprepar en tillgång
+22|Raderingslistan har en bekräftelsesäkerhet under 0,95
+23|Raderingslistan har en negativ filstorlek
+24|Markerad som inte skräp av användaren
+25|Finns inte längre i granskningskön för skräp
+26|Har din aktivitet
+27|Har tillagda undertexter
+28|Undertexter eller metadata med samma namn på disken: {{files}}
+29|Raderingslistan är inaktuell. Tillgångens lagring eller sökväg matchar inte.
+30|Sökvägen som ska raderas ligger inte inom en monterad källrot
+31|Metadata- och undertextfiler kan inte raderas permanent som skräp
+32|Raderingslistan är inaktuell. Filen saknas eller dess typ eller storlek har ändrats.
+33|Databaskontrollen misslyckades efter radering
+34|Flytta säkra kvarvarande annonser till papperskorgen
+35|Lägsta skräppoäng, standard {{score}}. Hela namnet måste vara reklamtext. Katalogunderlag för fasta namn och videor utan uppmätt längd kan inte ensamt nå gränsen.
+36|Granskningslista per fil med id, sökväg, storlek, beslut, säkerhet och skäl
+37|Radera bekräftat skräp i listan permanent. Kräver --review-csv och skapar som standard bara en plan.
+38|--purge kräver --review-csv
+39|Listan bekräftar {{count}} för radering. Utan --apply kontrollerades bara listan.
+40|{{count}} kandidater med poäng ≥ {{score}} / {{size}} GB, per lagring {{locations}} → {{output}}
+41|inga
+42|  … {{count}} fler i CSV-filen
+43|Utan --apply skrevs bara listan. Filerna ligger kvar.
+44|Databaskontrollen misslyckades efter skrivning: integrity={{integrity}} foreign_keys={{foreignKeys}}
+45|Flyttade {{count}} till papperskorgen. Papperskorgen {{before}} → {{after}}. Säkerhetskopia {{backup}}. Inga filer raderades, de raderas först när papperskorgen töms.
+46|Återställ mellanrum mellan ord i engelska mediefilnamn och behåll originaltecken, numrering och filändelse.\n\nEndast mellanslag läggs till och inga tecken ändras. Följande delas inte upp: sammandragningar med apostrof ('Couldn't', 'Year's'), förkortningar med versaler ('POV', 'CIM') och ID:n med versaler intill siffror ('SPANKPH6', 'ASMR4K'), webbdomäner och ID:t direkt efter dem ('xvideos.com_abcdefgh'), Pornhub-nycklar och hex-ID:n ('ph5f8a9bcdef12345'). Ord med kyrilliska tecken som liknar latinska ('withсum') delas som latinska ord. Originaltecknen behålls.\n\n--recompute-batch räknar om en tillämpad omgång med korrigerad ordindelning. Varje ursprungligt namn i loggen delas igen och rader som skiljer sig från nuvarande namn läggs i en gransknings-CSV för --apply --review-csv.\n
+47|Engelsk ordindelning ändrade innehållets tecken
+48|Katalogen finns inte i någon nätbaserad samlingslagring
+49|Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Ingen delningsplan skapades.
+50|Ett målnamn efter delning är duplicerat eller sökvägen är för lång
+51|Finns inte längre i biblioteket
+52|Filnamnet är inte längre det som omgången skrev
+53|Inte i katalogen som --root anger
+54|Räknades om med korrigerad ordindelning
+55|Logg för en tillämpad ordindelningsomgång. Omräkningen skapar bara en plan och kan inte kombineras med --apply.
+56|--recompute-batch skapar bara en plan. Tillämpa med --apply --review-csv.
+57|--apply kräver --review-csv med låsta original- och målnamn
+58|Det engelska filnamnet finns inte i någon nätbaserad samlingslagring
+59|Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Omgången kördes inte.
+60|Granskningen av det engelska filnamnet är inaktuell
+61|Engelsk ordindelning kan bara byta namn inom den angivna katalogen
+62|Granskningen av det engelska filnamnet ändrade innehållets tecken
+63|Den engelska filens storlek eller typ ändrades
+64|Kontrollen av det engelska filnamnet misslyckades
+65|Hoppade över: källkatalogen saknas eller är inte monterad
+66|Hoppade över: kan inte läsa överordnad katalog ({{error}})
+67|Hoppade över: målposten finns redan ({{name}})
+68|Hoppade över: kan inte läsa underkatalogen ({{error}})
+69|Hoppade över: målnamnet finns redan
+70| (
+71|Sökvägstabellen stöds inte
+72|Kataloger med symboliska länkar nekas
+73|Målposten finns redan
+74|Mellanlagringsplatsen för katalogen finns redan
+75|Kunde inte återställa filer: {{failures}}
+76|Ta bort överflödiga nivåer för utgåvekataloger och reklammarkörer i katalognamn
+77|Hantera bara en typ av åtgärd. Som standard hanteras båda.
+78|Ändra filer och databasen. Som standard skapas bara en plan.
+79|Krävs med --apply: sökväg till SQLite-säkerhetskopia före skrivning
+80|Den låsta sökvägsplanen är inaktuell
+81|Kunde inte uppdatera sökvägar i databasen
+82|Nya problem med främmande nycklar uppstod
+83|--apply kräver --backup
+84|{{total}} planerade, {{ready}} klara (sammanföring {{collapse}}, namnbyte {{rename}}). {{assets}} tillgångssökvägar och {{subtitles}} undertextsökvägar påverkas.
+85|  Plan-CSV: {{path}}
+86|  Sökvägs-CSV: {{path}}
+87|  Undertext-CSV: {{path}}
+88|  Inget klart att tillämpa
+89|  Inget ändrat. Lägg till --apply --backup för att tillämpa.
+90|  Säkerhetskopierade till {{path}}
+91|  Tillämpade {{count}}. Tillgångar {{before}} -> {{after}}
+92|Kunde inte uppdatera databassökvägar: {{table}}
+93|Inte inom en källrot
+94|Katalogen ligger inte inom en angiven källrot
+95|Målet och källan innehåller varandra
+96|Sökvägen är för lång
+97|Huvudangivelse i databasen: {{owner}}
+98|Grupperad efter känd angivelse i en blandad katalog: {{owner}}
+99|Lagringen är offline. Lämnades på plats.
+100|Koden i databasen matchar inte numret i filnamnet. Behöver bekräftas.
+101|Redan i den kanoniska kategorikatalogen
+102|Medföljande fil saknar tydlig videokatalog. Lämnades på plats.
+103|Angivelsen är tydlig men katalogen är blandad, dåligt namngiven eller sökvägen för lång. Lämnades på plats.
+104|Angivelsen är inte bekräftad. Lämnades på plats.
+105|Katalogplanen omfattar vissa objekt två gånger. Granska undertexterna eller angivelsen för hela paketet.
+106|Överflödig katalognivå eller reklammarkör
+107|Ett tillämpningskvitto finns redan. Använd ett nytt omgångs-ID.
+108|Förkontrollen av katalogen tog för lång tid
+109|Symboliska länkar nekas
+110|Källkatalogen finns inte
+111|En fil med samma namn finns redan vid målet
+112|Katalogposterna överskrider omgångens budget
+113|Motstridigt sökvägstillstånd vid återställning
+114|Mellanlagringskatalogen finns redan
+115|Katalogen som behövs för återställning hittades inte
+116|Filer från föregående omgång har inte återställts
+117|Målfilerna från den bekräftade omgången hittades inte
+118|Kunde inte återställa filer från den avbrutna omgången
+119|Databasen ändrades på andra sätt sedan den avbrutna omgången
+120|Källrötterna matchar inte
+121|Lagringen är inte monterad eller åtgärden går utanför rotkatalogen
+122|Källa och mål innehåller varandra
+123|Källsökvägen är ingen katalog eller är inte monterad
+124|Målet för sammanföring är inte den direkt överordnade katalogen
+125|Katalognamnet är inte överflödigt
+126|Den låsta planen är inaktuell. Sökvägar eller metadata ändrades.
+127|Den låsta planen är inaktuell. Undertextsökvägar ändrades.
+128|Den låsta planen är inaktuell. Kreatörsidentiteten ändrades.
+129|En grupperad fil saknas, är en symbolisk länk eller krockar med målet
+130|Mellanlagringskatalogen krockar eller ligger utanför rotkatalogen
+131|En målpost krockar eller är en symbolisk länk
+132|Mellanlagringskatalogen ligger utanför rotkatalogen
+133|Målet hittades inte efter flytten
+134|Kontrollen av målets databassökväg misslyckades
+135|Mellansökvägen vid sammanföring av kataloger behöver separat granskning
+136|Mellansökvägen vid namnbyte inom samma överordnade katalog krockar eller ligger utanför tillåtet område
+137|Databasen bekräftades men kvittot kunde inte sparas. Filerna ligger kvar för kontroll vid nästa körning.
+138|Filåterställningen slutfördes inte. Stoppar omgången.
+139|Kontrollen av databasens antal eller integritet misslyckades efter katalogåtgärderna
+140|Planformatet stöds inte. Lås en plan med ett nytt omgångs-ID.
+141|Den låsta omgången har åtgärder på {{locations}}, där namnbyten på monteringen inte kan verifieras i molnet. Kör PikPak via den officiella kanalen med --location pikpak --pikpak-webdav och begränsa annan lagring med --location.
+142|Alla filer kunde inte flyttas tillbaka vid återställning. Stoppar omgången och markerar posten rollback_failed i kvittot.
+143|Filerna flyttades tillbaka men skrivning av databassökvägar misslyckades. Stoppar omgången.
+144|Återställningen har åtgärder på {{locations}}, där namnbyten på monteringen inte kan verifieras i molnet. Återställ PikPak via den officiella kanalen med --location pikpak --pikpak-webdav.
+145|Den låsta omgången saknar tillgångar på angiven PikPak-lagring
+146|En fil med samma namn måste nekas
+147|Kontrollen av tillfällig katalog godkändes: omslag, undertexter, återställning, nekade dubblettnamn och sökvägsgränser.
+148|Kör en PikPak-omgång via CloudDrives officiella namnbyte och flytt, verifierat mot den fullständiga officiella kataloglistan. Krävs för PikPak-åtgärder.
+149|Omgångs-ID:t får bara innehålla bokstäver, siffror, understreck och bindestreck
+150|Återställ omgångens bekräftade åtgärder i omvänd kvittoordning. Utan --apply listas bara planen.
+151|--pikpak-webdav kräver --location pikpak och en uttryckligen låst omgång med --batch
+152|Skapa ett arbetsplatssäkert demobibliotek
+153|Katalog att skapa i, skapas om den saknas
+154|Antal videor
+155|Slumpfrö. Samma frö skapar samma innehåll.
+156|portrait placerar omslag från porträttlistan. synthetic använder geometrisk konst och lavfi-material utan nätverk.
+157|ffmpeg kodar riktiga korta klipp. stub skriver bara platshållarbyte för skaltester.
+158|Varje klipps längd i sekunder (ffmpeg-läge)
+159|Sökväg till ffmpeg-programmet
+160|--count måste vara minst 1
+161|ffmpeg kunde inte skapa {{name}}: {{error}}
+162|Porträttlistan är tom. Rätta scripts/demo-portraits.json eller använd --art synthetic.
+163|Kodning av klipp kräver ffmpeg. Installera ffmpeg eller använd --video stub.
+164|Nästa steg:
+165|1. Skapa en demo-datakatalog för Peach: peach init --data-root <directory> --no-input
+166|2. Ange källroten i datakatalogens inställningsfil:
+167|3. peach scan local, sedan peach process. Godkänn alla kandidater på granskningssidan eller kör per fält.
+168|     scripts/apply_metadata_tags.py <candidate CSV> --db <database> --source local_nfo --field <field> --apply --backup <backup>
+169|4. För förhandsbildsrutnät på kort, kör även scripts/probe.py och scripts/sheets.py. Ta sedan skärmbilder med peach serve.
+170|Manifest: {{path}}
+171|✓ Skapade {{total}}: {{coded}} med koder, {{creator}} efter kreatör, {{bare}} rena filer
+172|  Använde {{count}} personer från porträttlistan. Porträtt cachade i {{cache}}.
+173|--apply-review kräver --backup
+174|Övervakare för Peachs proxydata som stoppar jobb över budget
+175|Räkna även direkthämtningar mot stoppbudgeten. Annars saknar en mätt källa med direktanslutning gräns.
+176|limit måste vara större än 0 och interval minst 1 sekund
+177|Kan inte nå Clash-röret: {{error}}
+178|Proxy
+179|Proxy och direkt
+180|Varning om dataåtgång {{time}}
+181|{{scope}} hämtningsökning {{used}} GB (gräns {{limit}} GB)
+182|Oräknat under samma period: {{uncounted}} GB
+183|Främsta räknade värdar:
+184|Stoppade Peach-jobb:
+185|  (inga matchande jobb)
+186|Kunde inte stoppa jobb: {{error}}
+187|Övervakaren startade. mihomo totalt (inkl. direkt) {{total}} GB, aktiva anslutningar {{connections}}
+188|Mätning: både proxy- och direktökningar räknas. Avläsningarna ger en undre gräns.
+189|Mätning: bara ökningar utanför DIRECT räknas. Avläsningarna ger en undre gräns.
+190|Gräns {{limit}} GB, varning vid {{warn}} GB, kontrollerar var {{interval}} s
+191|Läsning misslyckades ({{error}}), hoppar över denna omgång
+192|Ökningen {{used}} GB överskrider gränsen {{limit}} GB. Stoppar egna jobb.
+193|Trafikvarning skrevs till {{path}}. Stoppade {{count}} jobb.
+194|Ökningen nådde {{used}} GB, nära stoppgränsen
+195|proxy+direkt {{used}}/{{limit}} GB (oräknat {{uncounted}} GB) anslutningar {{connections}}
+196|proxy {{used}}/{{limit}} GB (oräknat {{uncounted}} GB) anslutningar {{connections}}
+197|115 SHA1-avstämning. Läs serverns fillista och skriv SHA1-värden till huvudregistret efter filnamn och storlek.\n\nKör efter installation av de valfria maintenance-115-beroendena. Vid första inloggningen skannar du en QR-kod i terminalen med 115-mobilappen.\nCookien lagras som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.\n--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig cookiefil.\n--dupes-out / PEACH_115_DUPES_OUT anger dubblettrapportens plats och kräver även --dupes.\nDubbletter rangordnas som standard efter katalogdjup och leverantörens automatiskt skapade kataloger. --deprioritize-dir kan upprepas och\nanger kataloger som föredras för radering. Bara en granskningsrapport skrivs, inga filer raderas.\n
+198|115-cookiefil. Som standard secrets-katalogen i Peachs konfigurerade datakatalog.
+199|Skriv en SHA1-dubblettrapport efter uppdatering
+200|Sökväg till dubblettrapporten. Som standard används granskningskatalogen i Peachs konfigurerade datakatalog.
+201|Katalognamn som prioriteras för radering i dubblettrapporten. Kan anges flera gånger.
+202|De valfria maintenance-115-beroendena saknas. Installera dem och kör igen.
+203|Databasen hittades inte: {{path}}
+204|Loggar in med sparad cookie: {{path}}
+205|Första körningen: skanna QR-koden i terminalen med 115-mobilappen för att logga in
+206|Cookie sparad till {{path}} (endast den här enheten, dela den inte)
+207|Hämtar hela fillistan (endast metadata, inget filinnehåll hämtas)…
+208|  {{count}} objekt  {{seconds}} s
+209|{{count}} filer med SHA1 på {{seconds}} s
+210|115-poster i databasen: {{count}}
+211|Skrev {{written}} SHA1-värden. {{missed}} molnfiler matchade inget i databasen.
+212|Exakta SHA1-dubbletter: {{count}} grupper, {{size}} GB kan frigöras
+213|→ {{path}}
+214|inget svar
+215|Kan inte läsa utcheckningens status: {{error}}
+216|Utcheckningen är inte ren. Produktionsbinärer byggs bara från en ren utcheckning. Checka in eller rensa först.
+217|Kan inte läsa HEAD-incheckningen.
+218|Bygget av det nya systemfältsprogrammet misslyckades. Produktionsstartpunkten är orörd. Se loggen på {{log}}.
+219|Det förberedda paketet hittades inte: {{path}}
+220|Det förberedda paketet underkändes i kontrollen av migreringsresurserna. Produktionsstartpunkten är orörd. Se loggen på {{log}}.
+221|Det nya systemfältsprogrammet är på plats, men /healthz på produktionens HTTPS-port svarade inte i tid
+222|; senaste försöket: {{detail}}
+223|.
+224|Det nya systemfältsprogrammet är på plats, men /healthz rapporterar bygget {{served}}, inte {{commit}} som byggdes nu.
+225|Det nya systemfältsprogrammet är på plats, men produktionsstartpunktens kontrollsumma är {{landed}}, inte {{built}} som byggdes nu.
+226|Produktionsstartpunkten kör nu systemfältsprogrammet byggt från {{commit}}. /healthz rapporterar {{version}}.
+227|Bygg och ersätt Windows produktionsbinär för systemfältet
+228|Återanvänd det redan byggda paketet och hoppa över bygget
+229|Sekunder att vänta på svar från /healthz på produktionens HTTPS-port
+230|r18dev: {{error}}
+231|r18dev gav ingen längd
+232|{{note}}. Gemenskapskällor: {{error}}
+233|{{note}}. Gemenskapskällor gav ingen längd.
+234|ja
+235|nej
+236|{{reason}}. {{note}}
+237|Bekräfta tveksamma kodkataloger genom längden
+238|Skriv till huvudregistret. Som standard skrivs bara CSV-filen.
+239|{{total}} tveksamma kataloger, {{confirmed}} med matchande längd
+240|Säkerhetskopierade → {{path}}
+241|Skrev: tog bort {{links}} kreatörslänkar och {{entities}} entiteter, lade till {{codes}} koder, tömde {{flat}} platta fält
+242|Gransknings-CSV → {{path}}
+243|Det här är en förhandsvisning. Huvudregistret skrevs inte. Lägg till --apply --backup när det är bekräftat.
+244|Dela en aliasscell med flera artistnamn till en person med flera namn.\n\nr18.dev visar det romaniserade namnfältet som `nuvarande namn (tidigare namn, tidigare namn)`, och importen skriver en rad per fält,\nså `Ako Momona (Kou Akemi, Mari Koizumi)` blev ett enda alias. Som alias är det oanvändbart eftersom ingen del matchar en sökning, och det passar ännu sämre som huvudnamn. Samma entitets kana- och kanjistavningar har redan egna rader.\nBara de romaniserade namnen saknas, så uppdelningen tillför information.\n\n**Endast romaniserade personnamn delas** (kriterier i `peach.entities.COMPOSITE_PERSON_NAME`). Databasen har fyra andra helt olika slags ”namn följt av parenteser”. De lämnas orörda och skrivs bara till gransknings-CSV:n för manuell bedömning.\n\n- `AV DEBUT（本物人妻）`: parenteserna innehåller en etikett som skiljer tre liknamniga serier åt. En uppdelning skulle slå ihop dem.\n- `アスナ(SAO)`: källans särskiljning av karaktärstaggar. Databasen har över femhundra.\n- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: parenteserna innehåller uppdragsstatus eller ett meddelande.\n- `kitty(1)`, `Mana(23)`: dubblettsuffix eller nummer.\n\nFormer som inte går att skilja åt skickas till granskning. Sätt `verdict` till `split` (dela aliaset i flera) eller `strip` (ersätt huvudnamnet med `target` och behåll det gamla som alias), fyll i `target` och kör med `--from-review`.\n\nUppdelningen kan inte ångras. Som standard skrivs bara gransknings-CSV:n. `--apply` skriver till databasen och kräver `--backup`.\n
+245|{{value}}: {{reason}}
+246|Utdatasökväg för gransknings-CSV:n
+247|Kör split / strip från denna manuellt granskade CSV utan att söka igen
+248|  <-- ändrad
+249|  överträdelser av foreign_key_check: {{count}}
+250|{{count}} manuellt granskade rader: {{path}}
+251|  Huvudregistret skrevs inte. Lägg till --apply --backup för att skriva.
+252|  Resultat:
+253|{{count}} namn med parenteser, gransknings-CSV: {{path}}
+254|  Bedömningar:
+255|    Delade [{{id}}] {{name}}: {{value}} -> {{parts}}
+256|  För granskning:
+257|  Resultat av uppdelning:
+258|Bygg hela det portabla paketet, appens uppdateringspaket och ZIP-filer per verktyg.
+259|Utgåvekatalogen innehåller en länk eller en fil utanför katalogen
+260|Inno Setup-kompilatorn hittades inte. Ange PEACH_ISCC.
+261|Lite-installationsprogrammet skapades inte.
+262|Ogiltig utgåveversion
+263|Utgåvans utdatakatalog måste ligga utanför programkatalogen
+264|Utgåvekatalogen är inget fristående Windows-paket
+265|Den fullständiga programkatalogen innehåller ett uppdateringsmanifest
+266|Utgåvekatalogen saknar verktyget {{tool}} eller dess distributionsfiler
+267|Kompilera även lite-installationsprogrammet som hämtar verktyg vid behov
+268|Sökväg till Inno Setup-kompilatorn
+269|Skapa 3×3-nyckelbildsark för videor
+270|Sekunder mellan nya kontroller av ledigt utrymme. 0 kontrollerar varje objekt.
+271|Fånga bara angivna tillgångs-ID:n och hoppa över käll- och batchfilter. För att rätta några misslyckade objekt utan att köra om hela källans kö.
+272|Förhandsvisningar är avstängda. Aktivera dem först i biblioteksinställningarna.
+273|workers måste vara större än 0, frames minst 2 och limit får inte vara negativt
+274|Källor med trafikmätning har uttryckligen tillåtits
+275|{{total}} videor att bearbeta workers={{workers}} frames={{frames}} log={{path}}
+276|Inget att bearbeta. Probet kan behöva köras först.
+277|[fail] tillgång {{asset}} {{reason}} {{path}}
+278|{{done}}/{{total}} misslyckade {{failed}} befintliga {{existing}} återstår {{hours}} h
+279|[stop] {{reason}}
+280|Klart {{done}}, misslyckade {{failed}}, befintliga {{existing}}, tog {{hours}} h
+281|Orsaker till fel: {{reasons}}
+282|Stoppad: {{reason}}
+283|Fyll i videofakta och kontextfält
+284|Mät även om registrerade men ogiltiga längder: zero=0 (mjukt fel), failed=-1 (hårt fel), all=båda
+285|Mät om angivna tillgångs-ID:n utan längdfiltret. För fall där databasens längd skiljer sig från den verkliga filen ser värdena normala ut och hittas därför inte av --redos kontroll av 0/-1.
+286|workers måste vara större än 0. interval/limit får inte vara negativa.
+287|timeout måste vara större än 0
+288|Mäter om misslyckade poster: --redo {{redo}}
+289|{{total}} videor att bearbeta workers={{workers}} interval={{interval}}s log={{path}}
+290|{{done}}/{{total}} misslyckade {{failed}} {{rate}}/s återstår {{minutes}} min
+291|Klart {{done}}, misslyckade {{failed}}, tog {{minutes}} min
+292|Stoppad av diskkontrollen: {{reason}}
+293|{{query}}: okänd sidstruktur, HTTP {{status}}
+294|Matcha medverkande och kreatörer med latinska namn mot babepedia
+295|Sekunder mellan anrop. 1,8 s tillsammans med andra kontroller gav 429 från Cloudflare.
+296|Hoppa över redan avgjorda rader i CSV:n. Rader med anropsbegränsning försöks igen.
+297|{{todo}} personer med latinska namn att kontrollera ({{checked}} redan kontrollerade), {{delay}} s mellan anropen
+298|[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (stavning {{variant}}, överlappning {{overlap}}, {{videos}} videor)
+299|[{{index}}/{{total}}] anropsbegränsad, hittades inte: {{name}}
+300|Bedömningar:
+301|Kandidat-CSV → {{path}}
+302|Det här är kandidater, inte fakta. Träffarna måste granskas innan databasen skrivs eller avatarer hämtas.
+303|Matchad
+304|Behöver granskas
+305|Sökarbetslista och sammanfogning av kandidater för videor utan kod
+306|Skapa arbetslistan för identifiering på nätet
+307|Katalogprefix som lagrat i databasen, t.ex. B:\xxr\0208 (23)
+308|Lista bara videor med en matchande bild i samma katalog
+309|Lista bara dem med minst metadata (ingen kreatör / titel / etikett / serie / medverkande)
+310|Slå ihop kontrollerade resultat till fältkandidater
+311|{{count}} att identifiera → {{path}}
+312|bild
+313|ingen bild
+314| ledtråd till medverkande={{guess}}
+315|  {{id}} metadata {{hits}} {{cover}} {{size}}GB {{name}}{{guess}}
+316|Slog ihop {{applied}} kandidater, hoppade över {{skipped}}, {{groups}} kandidatgrupper → {{path}}
+317|Kontrollera var och en under Metadatafält på /review. Bara godkända skrivs.
+318|För {{code}} listar {{keep_source}} och {{alias_source}} samma personer. Bara den här stavningen skiljer sig.
+319|Lägg till ett annat artistnamn för samma medverkande från granskningskandidaterna som alias
+320|Katalog för granskningskandidater. Som standard enhetens vanliga plats.
+321|{{count}} alias att lägga till, gransknings-CSV: {{path}}
+322|    {{alias}} ({{alias_source}}) -> entitet {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}
+323|  För granskning: {{alias}} görs anspråk på av flera entiteter. Inget skrevs.
+324|  Databasen skrevs inte. Lägg till --apply --backup för att skriva.
+325|  Lade till {{count}} alias
+326|entiteter för medverkande
+327|alias för medverkande
+328|Bygg visuella stilöversikter över varje kreatörs videor
+329|{{count}} kreatörer för översikter, {{workers}} arbetare
+330|  {{index}}/{{total}} bildrutor, {{captured}} fångade, {{rate}} bildrutor/min
+331|{{count}} bildrutor cachade, inga översikter byggda. Frigör diskutrymme och kör igen för att fortsätta.
+332|  {{rank}}. {{creator}} bara {{frames}} användbara bildrutor, hoppades över
+333|  {{rank}}. {{creator}} videor {{videos}} bildrutor {{frames}} → {{name}}
+334|Byggde {{count}} → {{path}}
+335|{{count}} kreatörer kan få översikter som täcker {{videos}} otaggade videor
+336|  {{rank}}. {{creator}} videor {{videos}} stickprov {{sampled}} → {{name}}
+337|top/workers måste vara större än 0, per minst 4
+338|GitGud-spegelns filer matchar inte utgåvans manifest
+339|SHA-256 för en GitGud-spegel fil matchar inte
+340|GitGud-spegeln behöver en uttrycklig versionstagg
+341|GitGud-projektet måste använda en HTTPS-URL utan inloggningsuppgifter
+342|GitGud-paketfilerna överskrider verifieringsgränsen
+343|GitGud har redan en paketfil med namnet men annat innehåll. Behåller originalet: {{name}}
+344|Alla GitGud-paketfiler har inte registrerats. Skapar ingen utgåva.
+345|En utgåva kräver en uttrycklig versionstagg och en fullständig commit-SHA
+346|Taggen pekar inte på den godkända incheckningen
+347|Utgåveanteckningar saknas
+348|Användning: publish_gitlab_release.py --github-release <version tag>
+349|Samla in och analysera webbhistorik från Firefox, Zen, Chrome och Safari stegvis
+350|Analysera bara poster efter den här ISO-tiden
+351|Importera den här Google Takeout-ZIP-filen. Kan anges flera gånger.
+352|Importera bara --takeout utan att läsa aktuella webbläsardatabaser
+353|Lägg till den här webbläsardatabasen. Kan anges flera gånger.
+354|Ogiltig --source: {{value}}. Förväntade BROWSER=PATH.
+355|Databasen för webbhistorik hittades inte: {{path}}
+356|Takeout hittades inte: {{path}}
+357|--takeout-only fungerar bara med refresh och --takeout, och inte tillsammans med --source
+358|Inga databaser för webbhistorik hittades
+359|Historiklagringen hittades inte: {{path}}
+360|Fel: {{kind}}: {{error}}
+361|Inget resultat
+362|{{index}}/{{total}} {{name}}: {{outcome}}
+363|{{count}} hittades inte i följd. Stoppar eftersom webbplatsen troligen behöver svalna eller nätverket bröts. Kör samma kommando senare för att fortsätta.
+364|Stannade vid
+365|Fyll nu i metadata för varje skådespelerska i biblioteket genom att följa upp profilerna en i taget i stället för att vänta på bearbetningsplatser.
+366|Högst så här många skådespelerskor i körningen
+367|Skådespelerskor att komplettera: {{count}}
+368|Säkerhetskopia: {{path}}
+369|Resultat: {{tally}}
+370|Omgång: {{source}}@{{run_id}}. Bedömningar: {{path}}
+371|integrity_check: {{integrity}}. Överträdelser av främmande nycklar: {{violations}}
+372|Byt namn på utgångna taggar till huvudnamnen och radera indragna breda kategorier
+373|{{names}} utgångna namn, totalt {{total}} taggar att ändra, {{kept}} källformuleringar behålls
+374|  {{old}} → {{new}}: ändra {{assets}}, slå ihop {{merged}}, entitet {{entity}}
+375|  {{old}} indragen: radera {{assets}}, entitet {{entity}}
+376|Skrev: {{tags}} taggar ändrade, {{dropped}} dubbletter eller indragna borttagna, {{entities}} entiteter berörda
+377|  taggar {{tags_before}} → {{tags_after}}, entiteter {{entities_before}} → {{entities_after}}
+378|  Självkontroll: integrity_check={{integrity}}, {{violations}} överträdelser av främmande nycklar
+379|Bara förhandsvisning, databasen skrevs inte. Lägg till --apply --backup när det är bekräftat.
+380|Hitta döda länkar som bara flyttats vid en webbplatsändring medan sidan finns kvar.
+381|Databassökväg
+382|CSV med länkkontroll för entiteter. Bara rader med status 404/410 bearbetas.
+383|{{count}} 404-länkar att kontrollera igen
+384|flyttad
+385|hittades inte
+386|kontrollerad
+387|finns kvar (ny adress)
+388|verkligen borta
+389|Inget namn kan användas på japanska webbplatser
+390|Ingen av {{count}} kandidater har en titel som namnger personen
+391|Rensa gamla databassäkerhetskopior `{{pattern}}`. Som standard visas planen, radering sker bara med `--apply`.
+392|Aktuell databassökväg
+393|Rensa organiseringssäkerhetskopior i stället. Tar en genererad katalog och använder aktuell konfiguration som standard.
+394|Antal nyaste säkerhetskopior som alltid behålls oavsett ålder
+395|Säkerhetskopior yngre än så här många timmar behålls alltid
+396|Radera faktiskt. Som standard skrivs bara planen ut.
+397|Maskinläsbara utdata
+398|Raderade
+399|Kommer att raderas
+400|Behåll  {{name}}
+401|{{verb}}  {{name}} (huvudfilen är redan borta)
+402|{{verb}} {{count}} säkerhetskopior och {{orphans}} överblivna sidofiler, cirka {{size}} MB
+403|Rensning nekad: {{reason}}
+404|Samma entitet har redan #{{keeper}} som pekar på {{url}}
+405|Samla omdöpta webbplatser i `entity_link` på en värd så att inga dubbla stavningar finns kvar.
+406|Skriv faktiskt. Kräver --backup.
+407|Plats för SQLite-säkerhetskopian före skrivning
+408|[stop] --apply skriver till den verkliga databasen och kräver --backup
+409|länkar i databasen
+410|att skriva om
+411|att radera (entiteten har redan den nya stavningen)
+412|Provkörning. Lägg till --apply --backup <path> när det är bekräftat.
+413|Säkerhetskopierade: {{path}}
+414|omskrivna
+415|raderade
+416|entity_link efter skrivning
+417|skillnad
+418|gamla värdar kvar
+419|[warn] Skillnaden, resterna, integriteten eller de främmande nycklarna stämmer inte. Kontrollera manuellt.
+420|Ogiltig sökväg till FFmpeg-artefakt: {{name}}
+421|FFmpeg-artefakt saknas eller ligger utanför katalogen: {{name}}
+422|Plattformen eller arkitekturen för macOS-medieverktyget matchar inte
+423|FFmpeg-manifestet saknar version eller GPL-licensmeddelande
+424|FFmpeg-manifestet saknar verktyg eller distributionsfiler
+425|FFmpeg-katalogen matchar inte manifestets filer
+426|FFmpeg-manifestet saknar fullständiga källursprung
+427|Ett FFmpeg-källursprung saknar låst revision eller hash
+428|Namnet på medieverktygets motsvarande källkodsarkiv matchar inte
+429|FFmpegs målkatalog får inte finnas: {{path}}
+430|Verifiera och kopiera Windows-medieverktygen och deras motsvarande källkodsartefakter.
+431|Installera de låsta npm-beroendena och försök några gånger igen bara vid tydliga tillfälliga hämtningsfel.
+432|Hämtningen av npm-beroenden avbröts. Försöker igen med verifierad cache kvar: {{attempt}}/3
+433|Bedöm npm-granskningen efter sårbarheternas allvarlighetsgrad. Vänta och försök igen bara vid tillfälliga nätverksfel.
+434|Granskningsresultatet är inget JSON-objekt
+435|npm audit tog för lång tid (försök {{attempt}})
+436|Källan är en redan skapad kvadratisk peach-logo.png på 1024 pixlar. Rita bara om de små bilderna.
+437|Kör ett kommando medan alla maskinövergripande testplatser hålls och släpp dem sedan.\n\nDen lokala CI-körarens bygg-, rök- och bildjobb använder detta för att köa på samma platser som lokala tester (`scripts/test_slots.py`, ADR-0172), och tar alla platser som vid en full körning.\nOm kommandot anropar testingången igen ser den att föräldern håller platserna och köar inte en gång till.\n\nAnvändning: python scripts/machine_lock.py [--wait SECONDS] -- COMMAND ARGS...\n
+438|Maximalt antal sekunder att vänta. Inom CI-jobbets tidsgräns räcker detta för en full lokal körning.
+439|Inget kommando att köra
+440|Incheckningsrubriken "{{subject}}" måste vara type(scope): description, t.ex. {{example}}
+441|Incheckningsrubriken "{{subject}}" använder typen "{{type}}", som saknas i listan. Tillåtna: {{allowed}}
+442|git {{command}} misslyckades: {{error}}
+443|{{name}}: inga nedladdningslänkar till utgåvan
+444|{{name}}: nedladdningslänkar pekar på {{versions}}, inte {{allowed}}. Kör release_tag.py --point-readme --apply för att byta till aktuell version.
+445| eller 
+446|{{range}} har inga incheckningar. Inget att ge ut.
+447|{{range}} berör bara utvecklingsfiler. Utgåvan skulle vara samma som föregående tagg.
+448|Rita ljusa och mörka diagram över ackumulerade stjärnor för README från GitHubs dagliga stjärnhistorik.
+449|Kunde inte läsa stjärnhistoriken: {{error}}
+450|Dagsposten för veckan {{week}} har inte 7 dagar
+451|Stjärnhistoriken saknar poster. Vägrar rita ett tomt diagram.
+452|Läs en sparad API-JSON-fil i stället för att anropa nätverket
+453|--repo eller GITHUB_REPOSITORY krävs
+454|Kontrollera mallen för externa ärenden så att ärenden från CLI eller API motsvarar dem från webbmallarna. Skriver ut keep, close, type <type>, reopen <type> eller nod-ID:n för informationskommentarer som ska minimeras. GitHub-skrivningarna görs av .github/workflows/issue-intake.yml.
+455|Fil med GitHub-ärendets händelsedata
+456|Skriv ut meddelandet som publiceras vid stängning
+457|Fil med ärendekommentarer. Skriver ut informationskommentarerna som ska minimeras, en per rad.
+458|Förfallna ärenden och utgåvor: expire stänger förfallna ärenden med needs-verification och needs-info utan svar från författaren. release hanterar ärenden som markerats klara av Completes-rader i utgåvans incheckningar. GitHub-skrivningar går via gh api. --dry-run skriver bara ut åtgärderna.
+459|Målkodförråd. Som standard GH_REPO.
+460|Skriv bara ut åtgärderna. Gör inga skrivningar till GitHub.
+461|Stäng förfallna ärenden med status:needs-verification och status:needs-info utan svar från författaren
+462|Hantera ärenden som markerats klara av Completes-rader i incheckningar mellan denna och föregående publicerade utgåva
+463|Tagg för den publicerade utgåvan, exempelvis v0.64.0
+464|Rättningen finns i en publicerad utgåva och ingen återkoppling har kommit på 21 dagar, så ärendet stängs tills vidare. Svara här om du fortfarande kan återskapa problemet.
+465|Den begärda informationen har inte lämnats på 30 dagar, så ärendet stängs tills vidare. Svara här när du har uppgifterna.
+466|Utgivet i [{{tag}}]({{url}}).
+467|Rättningen finns i [{{tag}}]({{url}}). Uppgradera och bekräfta om problemet är löst. Utan återkoppling på 21 dagar stängs ärendet automatiskt.
+468|Kontroll före utgåva: kan varje fristående paket som fortfarande stöds installera utgåvan med sin egen uppdateringskod? En äldre version som misslyckas blockerar utgåvan (ADR-0120).
+469|Inga äldre versionstaggar att kontrollera (från {{oldest}} och framåt). Utcheckningen måste innehålla utgåvetaggar.
+470|inga utdata
+471|Kontrollen gav {{state}}, {{latest}} och väljer inte {{version}}
+472|Kan inte läsa utgåvan: {{error}}
+473|Manifestet har okända verktyg som inte kan tillhandahållas vid körning: {{tools}}
+474|Utdatakatalog för package_windows_release.py
+475|Synkronisera projektstatus, länkade implementationer och utgivna versioner utifrån GitHub. Som standard visas bara en förhandsvisning.
+476|Anropet till GitHubs CLI misslyckades: {{stderr}} {{stdout}}
+477|GitHubs sidmarkör gick inte framåt
+478|Kunde inte verifiera incheckningarnas härkomst
+479|Mappningen för ärendeöverföring har en cykel
+480|Projektöversikten saknar ett fält: {{field}}
+481|Kodförråden matchar inte. Synkronisering av projektet nekas.
+482|Beräkna beskärningsrutan för framsidan av omslagen
+483|Beräkna om ovillkorligen, även när sidofilen fortfarande är giltig
+484|Skriv sidofilerna
+485|{{covers}} omslag, {{todo}} att bearbeta (skriver sidofiler)
+486|{{covers}} omslag, {{todo}} att bearbeta (bara förhandsvisning)
+487|[{{index}}/{{total}}] Kunde inte läsa bilden {{name}}
+488|Vikning {{fold}}, högerhalvans mitt {{ratio}}, centrerad framsida {{center}}, ingen beskärning {{none}}, oläsbara {{unreadable}}
+489|Bara förhandsvisning. Lägg till --apply för att skriva sidofiler. Originalbilderna ändras aldrig.
+490|Lokalisera ansikten i entitetsbilder för rund avatarbeskärning
+491|Katalog för entitetsbilder (standard generated/avatars)
+492|Beräkna om befintliga sidofiler
+493|{{images}} entitetsbilder, {{todo}} att bearbeta
+494|Upptäckta {{face}} ({{focus}} användbara för inramning), ej upptäckta {{none}}, oläsbara {{unreadable}}
+495|Bilder utan upptäckt ansikte förblir geometriskt centrerade. Visningen påverkas inte.
+496|Lokalisera ansikten i omslag för inramning
+497|{{covers}} omslag, {{todo}} att bearbeta
+498|Upptäckta {{face}}, ej upptäckta {{none}}, oläsbara {{unreadable}}
+499|Omslag utan upptäckt ansikte använder den fasta inramningen. Visningen påverkas inte.
+500|Ta bort lagrade samlingsposter med flera kreatörer. Som standard listas de och raderas bara med `--apply`.
+501|Plats för gransknings-CSV:n
+502|Radera faktiskt. Som standard listas bara posterna.
+503|{{visual}} kreatörer i bild ({{credited}} angivna)  {{source}}  {{title}}
+504|Raderade {{count}} poster. Granskningslista {{review}}.
+505|Skulle radera {{count}} poster. Granskningslista {{review}}.
+506|Databassäkerhetskopia {{backup}}
+507|Ta bort metadatakandidater vars genre fortfarande är på engelska
+508|Ändra faktiskt filen. Som standard rapporteras bara antal.
+509|{{rows}} kandidatrader, {{stale}} med genre fortfarande på engelska
+510|{{assets}} tillgångar och {{words}} engelska ord påverkas
+511|Säkerhetskopierade → {{backup}}
+512|Borttaget. Nästa körning med enbart hämtning hämtar genren för videorna igen.
+513|Bara förhandsvisning. Kandidatfilen är oförändrad. Lägg till --apply när det är bekräftat.
+514|Lista FC2-videor där medverkande i databasen skiljer sig från fc2cmadb för granskning.
+515|Databassökväg (skrivskyddad)
+516|Katalog med källögonblicksbilder
+517|Använd bara lokala ögonblicksbilder, inget nätverk
+518|Högsta antal koder att kontrollera. 0 betyder ingen gräns.
+519|Koder som webbplatsen saknar registreras här och efterfrågas inte igen på en vecka
+520|Sekunder att vänta mellan två nätverksuppslagningar
+521|{{code}}: {{error}}
+522|Kontrollera medieverktygscachen, inklusive motsvarande källkodspaket, mot källor, byggskript, plattform och verktygskedja.
+523|Sökvägen för rensning av mediecachen ligger utanför byggkatalogen
+524|Sökvägen till mediecachen innehåller en symbolisk länk
+525|Mediecachen innehåller en symbolisk länk
+526|Mediecacheplatsen ligger utanför byggkatalogen
+527|Mediebygget saknar verifierade verktyg eller deras källkodspaket
+528|Skriv bara ut Actions-cachenyckeln, som innehåller verktygskedjans identitet
+529|Windows-medieverktyg byggs bara för x86_64
+530|Importera hämtade gzip-bilagor för forskning till ett separat lokalt arkiv och skriv sammanfattningar till privata filer.
+531|Privat forskningsarkivkatalog, måste anges uttryckligen
+532|Importera en hämtad gzip-bilaga
+533|När källhändelsens bilaga togs emot. Måste innehålla tidszon.
+534|Forskningsinstansens ID från källhändelsens tagg
+535|Skriv en sammanfattning av videor och preferenser från den senaste ögonblicksbilden till summary.json i arkivkatalogen
+536|Provkör radering per instans. --apply genomför den.
+537|Provkör borttagning av utgångna ögonblicksbilder. --apply genomför den.
+538|Skriv Ed25519-signaturer för utgåvekatalogens `SHA256SUMS.txt` och kontrollera dem med klientens verifieringskod (ADR-0137). Privata nycklar läses från standardindata, en per rad.
+539|Källkoden innehåller redan offentliga utgåvenycklar. Kan inte ge ut utan privat signeringsnyckel.
+540|Källkoden har ingen offentlig utgåvenyckel och ingen privat signeringsnyckel angavs
+541|De offentliga nycklarna för dessa privata signeringsnycklar finns inte i källkodens PUBLIC_KEYS: {{keys}}
+542|{{path}} finns redan. Skriver inte över en befintlig privat nyckel.
+543|SHA256SUMS.txt i utgåvekatalogen. Privata nycklar läses från standardindata.
+544|Skapa ett nytt nyckelpar och skriv den privata nyckeln till PATH
+545|Signeringen av utgåvan slutfördes inte: {{error}}
+546|Slå upp japanska wikisidor efter sidnamn och skapa en lista med kreatörsidentiteter
+547|JSON med identitetslista
+548|Slå bara upp dessa entiteter. Kan anges flera gånger.
+549|Sidcache. Som standard delas den med uppföljningarna för alias och kreatörsidentitet.
+550|Poster om källornas väntetider. Delas som standard med tjänsten.
+551|Anropsgräns per webbplats för den här omgången
+552|Skapa en begränsad uppsättning förenklade kinesiska alias för registrerade kinesiska källord. Ingen språkkonvertering sker vid körning.
+553|Konflikt mellan förenklade alias: {{alias}}
+554|Innehålls- och icke-innehållsalias krockar: {{aliases}}
+555|Ordlistan behöver exakt ett block med förenklade alias
+556|{{content}} innehållsalias, {{excluded}} övriga alias
+557|Bygg mappningen från JavDB:s genre-ID:n till originalorden på detaljsidorna utifrån sidögonblicksbilder och anonyma API-data för samma videor. Indata är JSON Lines, en video per rad: `type`, `api` och `html`.
+558|Justerat JSON Lines-urval
+559|Exakt ett JavDB-genreblock krävs
+560|{{table}} mappade, {{hidden}} dolda på detaljsidor, {{conflicts}} konflikter, {{skipped}} videor utan matchning
+561|Konflikt {{key}}: {{words}}
+562|Rensa falska koder från kamerafilnamn (som `VIDEO-2022`, `IMG-1734`) ur databasen.
+563|Rensade  #{{id}}  {{code}} {{name}}
+564|Skulle rensa  #{{id}}  {{code}} {{name}}
+565|Behöll    #{{id}}  {{code}} {{name}} (ägs av {{owner}})
+566|Rensade {{clear}} rader, behöll {{kept}}. Kamerakoder {{before}} → {{after}}
+567|Skulle rensa {{clear}} rader, behålla {{kept}}. Kamerakoder {{before}} → {{after}}
+568|Skriv offentliga Sentry-DSN:er från byggmiljön till `sentry.json` i paketroten, som delas av Windows- och macOS-paketeringen. Utgåvebyggen använder --require och misslyckas om ett DSN saknas, är felaktigt eller om båda pekar på samma Sentry-projekt.
+569|Utgåvebygget saknar CI-variabler: {{names}}
+570|PEACH_SENTRY_DSN är inget offentligt DSN för Sentry-tjänsten
+571|PEACH_LIBRARY_SENTRY_DSN är inget offentligt DSN eller pekar på samma Sentry-projekt som feldiagnostiken
+572|Konfigurera både en giltig POSTHOG_PROJECT_TOKEN och en PostHog Cloud-URL för inläsning i POSTHOG_HOST
+573|Utgåvebygge: båda DSN:erna måste finnas och vara giltiga
+574|Ta bort vattenstämplar från avatarer
+575|Manuellt bekräftade eller tillagda rutor, CSV med kolumnerna file,x,y,w,h
+576|Textdetekteringsmodell. Hämtas som standard från en fast URL.
+577|Bearbeta igen även om det redan är gjort
+578|Skriv faktiskt till disk
+579|Bilden för {{name}} är större än {{limit}} byte. Fel sak hämtades.
+580|Bilden för {{name}} matchar inte manifestet. Förväntade {{expected}}, fick {{actual}}. Galleriet ersatte bilden. Granska den manuellt igen innan manifestet uppdateras.
+581|Skapa en ikon i macOS-formatet .icns
+582|Källbilden hittades inte: {{source}}
+583|Skapade {{output}} ({{size}} KB)
+584|Normalisera installerade studiologotyper till ogenomskinliga kvadratiska bilder
+585|Säkerhetskopiekatalogen måste ligga utanför logotypkatalogen
+586|Säkerhetskopiekatalog för originalbilder. Krävs med --apply.
+587|Flytta omslag med underlag från JavDB till en återställbar säkerhetskopia. Behåll bara omslag från godkända källor i omslagskatalogen.
+588|Säkerhetskopian måste ligga under review i den aktuella Peach-datakatalogen
+589|Kontrollera officiella högupplösta kandidater från granskningslistan igen och behåll en säkerhetskopia och ett resultat per kod.
+590|Slå upp via den befintliga officiella kedjan på nätet. Ingen befintlig ögonblicksbild behövs.
+591|Hämta motsvarande DMM-porträtt för att bedöma om installerade omslag är konvolut och installera separat utformade affischer som framsidesbild.
+592|Bedöm även konvolut med standardproportioner vars vikning redan hittats igen
+593|Bedöm omslagen i den här katalogen i stället för datarotens generated/covers, exempelvis en kopia för provkörning
+594|Kopiera etiketternas märken som redan finns på enheten till `resources/marks/` så att de följer med kodförrådet (ADR-0026).
+595|Tom efter normalisering
+596|Entiteten {{id}} saknas eller är ingen medverkande
+597|Entiteten heter nu {{name}} i databasen
+598|Källor före borttagning: {{sources}}
+599|{{name}} har inte den här stavningen
+600|{{name}} har redan den här stavningen
+601|{{name}} (entitet {{id}}) använder redan den här stavningen
+602|Lägg till en stavning för {{name}}
+603|Skriv javdb-aliasar till entity_alias
+604|CSV skapad av `harvest_javdb_cn_names.py --aliases`
+605|Kommaseparerade bedömningar från CSV-kolumnen verdict. Som standard bara ok.
+606|Omgångs-ID för körningen, skrivet i källsträngen. En omgång kan bara återställas helt om den kan kännas igen.
+607|Delen av källsträngen före @. Ange den verkliga webbplatsen när kandidater kommer från annat håll, exempelvis Seesaa av_name.
+608|{{count}} aliasrader med bedömningar {{verdicts}}. Gransknings-CSV: {{path}}
+609|  Åtgärder: {{counts}}
+610|    [{{action}}] {{name}} + {{alias}}  ({{detail}}; {{url}})
+611|  Skrev {{written}} alias med källan {{source}} och tog bort {{removed}} alias
+612|  Starta om tjänsten en gång för att se ändringarna. Sidorna cachas i processen.
+613|  integrity_check={{integrity}}. foreign_key_check={{foreignKeys}}
+614|Klassificera identitetskällor och länka dem till angivna medverkande
+615|Förhandsvisning kräver --findings och --plan
+616|Skrivning kräver --backup, --manifest och --plan eller --restore
+617|Manifestsökvägen finns redan
+618|Planens kontrollsumma matchar inte
+619|Databasens integritetskontroll misslyckades
+620|Identitetsskrivningen ändrade integritetsresultat eller resultat för främmande nycklar
+621|Skriv taggar från fältkandidater direkt till huvudregistret
+622|CSV med fältkandidater skapad av scrape_codes
+623|Skriv bara kandidatvärden från den här källan
+624|Skriv bara det här fältet
+625|Skriv till databasen. Som standard räknas bara antalet.
+626|Kommaseparerade koder att behålla i CSV:n utan att skriva dem
+627|Anteckning som sparas i review_decision som granskningsspår
+628|{{total}} kandidatgrupper, {{selected}} kandidatgrupper för {{field}} från {{source}}
+629|, hoppar över koderna {{codes}}
+630|  Databasen skrevs inte. Lägg till --apply --backup för att köra.
+631|javinizer-taggrader {{before}} -> {{after}}; 
+632|  Skrev {{groups}} grupper som omfattar {{assets}} objekt. {{tagDelta}}integrity_check {{integrity}}
+633|  Hoppade över {{count}} grupper:
+634|Granskningsfilen saknar föreslaget namn
+635|Entiteten finns inte längre, troligen sammanslagen
+636|Nuvarande namn har ändrats till {{name}}
+637|Fältet 製作商 i javbus innehåller det ursprungliga japanska namnet
+638|Det japanska namnet är redan huvudnamn för etikett #{{id}}. Avgör manuellt om de ska slås ihop.
+639|Det japanska namnet är redan ett alias för etikett #{{id}}. Avgör manuellt om de ska slås ihop.
+640|Byt tillbaka till ursprungliga japanska namn för etiketter markerade 改名 i granskningsfilen
+641|Gransknings-CSV skapad av localize_studio_names.py
+642|Med --apply, flytta även logotypfiler från det gamla namnet till det nya
+643|Källa som registreras när det gamla namnet blir ett alias
+644|{{count}} rader markerade för namnbyte i granskningsfilen. Gransknings-CSV: {{path}}
+645|  Skrivet: {{counts}}
+646|  Flyttade {{moved}} logotypfiler ({{left}} låg kvar eftersom det nya namnet redan har dem)
+647|Lämnades kvar: {{name}}
+648|Rensa kodkatalognamn som tolkats som kreatörer
+649|Skriv huvudregistret. Som standard skrivs bara CSV:n.
+650|Kreatörer som liknar koder: {{count}}
+651|  Bedömningar: {{counts}}
+652|Skrev: tog bort {{links}} kreatörslänkar och {{entities}} entiteter, fyllde i {{codes}} koder, tömde {{flat}} platta fält
+653|Bara förhandsvisning. Huvudregistret skrevs inte. Lägg till --apply --backup när det är bekräftat.
+654|Säkerhetskopiera och uppdatera de återskapningsbara beskärningssidofilerna
+655|Beräkna om inaktuella ansiktscachefiler med den aktuella ansiktsalgoritmen
+656|Kontrollera varje omslags storlek, källa, utgåva, ansikte och framsidesruta och spara en granskningslista som kan spelas upp igen.
+657|Användaren bekräftade vattenstämpeln suzuq. Filnamnen Suzyq styrker det.
+658|Underträdet TokyoDolls krockar med identiteten 捅主任. Bara den felaktiga kreatörslänken tas bort.
+659|Struktur- eller samlingskatalognamn. Det ska inte användas direkt som kreatör.
+660|Kreatörens namn matchar bara sökvägsdelar. Vattenstämpel, kod eller utgåvemetadata behövs fortfarande.
+661|Det äldre platta fältet saknar en sökvägsdel som styrker det
+662|Inga kreatörslänkar. Behåll entiteten och dess identitetsuppgifter.
+663|Reparationen ändrade integritetsresultat eller resultat för främmande nycklar
+664|Granska kreatörsangivelser i databasen med en reparation som kan återställas
+665|Utdatasökväg för CSV per objekt
+666|Sammanfattnings-CSV per kreatör och bedömning
+667|JSON-plan med bekräftade fel. Förhandsvisningen skriver den och tillämpningen läser den.
+668|Krävs för reparationen: plats där återställningsposten sparas
+669|Återställ den här reparationsposten. Kräver --apply --backup.
+670|Skrivning eller återställning kräver --apply --backup
+671|Reparation kräver --repair-plan --manifest
+672|Reparationsposten finns redan. Välj en ny sökväg.
+673|Reparationsplanens kontrollsumma matchar inte
+674|Förhandsvisningen kräver --output
+675|{{items}} objekt, {{groups}} sammanfattningsgrupper, {{errors}} bekräftade fel. Databasen ändrades inte.
+676|På listan: {{label}}
+677|med kod
+678|unika koder
+679|FTS är osynkroniserad
+680|Hitta asset.code-värden som ersatts av vattenstämpeldomäner från återpubliceringssidor. Skrivskyddat som standard.
+681|Matchade {{assets}} objekt över {{codes}} koder
+682|  Underlagsnivåer: {{counts}}
+683|    {{code}} {{count}} objekt  {{verdict}}  underlag {{evidence}}  förslag {{proposals}}
+684|{{path}} har inga rader att skriva. Tveksamma fall skrivs aldrig automatiskt.
+685|  Resultat: {{counts}}
+686|  ← ändrad med {{delta}}
+687|  Självkontroll efter skrivning: {{checks}}
+688|Tillämpad post → {{path}}
+689|Skrivskyddad kontroll. Huvudregistret skrevs inte. Lägg till --apply --backup när CSV:n är bekräftad.
+690|Allt underlag mellan koder. Motparter utanför biblioteket stannar här och använder inte /review.
+691|FC2-kandidater för likhet misslyckades: {{error}}
+692|Hälsorapport → {{path}}
+693|FC2-kandidater mellan koder: {{count}} → {{path}}
+694|Allt underlag mellan koder: {{count}} → {{path}}
+695|Källhälsa → {{path}}
+696|Bara kandidater. Huvudregistret, koderna, objektrelationerna och granskningsbesluten är oförändrade.
+697|Kombinera befintliga FC2-kommentarer med skrivskyddade mediefakta från databasen till likhetskandidater mellan koder.\n\nIngen nätverksåtkomst, inga externa organisatörsanrop och inget beroende av FC2-Leak-Detector/JavSP. Indata återanvänder bara\nPeachs befintliga fc2-comment-harvest, fc2-candidate-log och databas. Utdata är kandidat- och hälsorapporter i CSV utan att\nändra koder, slå ihop tillgångar eller skriva review_decision.\n
+698|Granska saknade och övergivna skådespelerskeavatarer och skriv en gransknings-CSV
+699|Flest kandidatbilder att testa per skådespelerska, från bästa kvalitetsnivån nedåt
+700|Hoppa över redan avgjorda rader i CSV:n. Försök igen med felrader.
+701|Ignorera Gfriends-indexet och cacherna för bildförfrågningar
+702|Gfriends-indexet är otillgängligt och ingen giltig lokal cache finns
+703|Hennes videor saknar JAV-kod. Gfriends är ett JAV-galleri, så en annan källa behövs.
+704|Gfriends-indexet i cachen är inaktuellt. Att hon saknas där den här gången är ingen slutsats.
+705|Gfriends listar ingen av stavningarna i namnserien
+706|Hämtningen misslyckades: {{file}}
+707|{{sources}} källor tillgängliga, bild {{index}} godkändes
+708|De första {{count}} kandidaterna underkändes i integritets- eller storlekskontrollen
+709|ursprung oläsbart: {{name}}
+710|Ursprungsnamnet matchar flera nuvarande entiteter: {{ids}}
+711|Ursprungsnamnet har ingen entydig matchning i det aktuella huvudregistret
+712|Målet performer-{{id}}.img finns redan. Skriver inte över det.
+713|Kan länkas om till entitet {{id}}. Kopiering väntar på granskning av huvudsaklig ansvarig.
+714|Hämtar Gfriends-indexet…
+715|Index klart: {{count}} namnnycklar
+716|Varning: senaste Gfriends-indexet kunde inte hämtas. Använder lokal cache från för {{hours}} timmar sedan. Det som saknas den här gången registreras som fel. Kör om när nätverket fungerar.
+717|Fortsätter: {{count}} personer redan avgjorda, hoppar över dem
+718|{{targets}} personer utan avatar att kontrollera, {{skipped}} utanför JAV överhoppade, {{orphans}} överblivna avatarer
+719|  {{done}}/{{total}} avgjorda, {{ok}} matchade
+720|Gransknings-CSV → {{path}}
+721|Granskningskandidater → {{path}}
+722|Bedömningar: {{counts}}
+723|Av dessa är {{count}} orphan_relink, bara kandidater. Kopiering väntar på granskning av huvudsaklig ansvarig.
+724|Kontrollera källidentiteten för redan lagrade skrapade angivelser igen. Skrivskyddat, skriver bara en gransknings-CSV.
+725|Angivelser vars källa inte matchar den begärda koden: {{tiers}}
+726|  {{tier}} {{code}} uppslagen som {{review}} → {{source}}: {{count}} objekt
+727|Bildruteoffset måste vara kommaseparerade sekunder
+728|Alla bildruteoffset måste vara större än 0
+729|Ange ett --asset eller ett positivt --limit för att starta
+730|Granskningen av första och sista bildrutorna misslyckades: {{error}}
+731|Kandidater från första och sista bildrutorna: {{count}} → {{path}}
+732|Bara kandidater. Huvudregistret, kvalitetsmålet, mediefilerna och granskningsbesluten är oförändrade.
+733|Skrivskyddad extraktion av videors första och sista bildrutor för kandidater om slutbildens källa och ofullständiga versioner.\n\nBildrutor och OCR-sidofiler skrivs bara till generated/endcard-evidence. Databasen, mediefilerna, kvalitetsmålen och\ngranskningsbesluten skrivs aldrig. Som standard måste du ange --asset eller ett positivt --limit för att undvika\natt av misstag starta en molnkörning för hela biblioteket.\n
+734|Kontrollen av säkerhetskopian misslyckades: integrity={{integrity}} foreign_keys={{foreignKeys}}
+735|Huvudregisterkontrollen före skrivning misslyckades: integrity={{integrity}} foreign_keys={{foreignKeys}}
+736|Huvudregisterkontrollen efter skrivning misslyckades: integrity={{integrity}} foreign_keys={{foreignKeys}} assets={{assetsBefore}}->{{assetsAfter}}
+737|Genomsökte {{count}} rader
+738|Genomsökte {{count}} rader (location={{location}})
+739|Att normalisera: {{total}}, klara: {{ready}}, behöll båda vid namnkonflikt: {{suffixed}}
+740|Databassäkerhetskopia → {{path}}
+741|  misslyckades {{source}} -> {{target}} : {{error}}
+742|  databasen misslyckades {{source}} -> {{target}} : {{error}}
+743|Bytte namn på {{ok}}, misslyckades {{failed}}, källan redan borta {{gone}}
+744|Utan --apply skrevs bara planen. Inga namn ändrades.
+745|Samma mål som {{link}}
+746|Skriv varje bedömning till en gransknings-CSV
+747|Dubblettgrupper {{groups}}, extra länkar {{doomed}}
+748|  radera {{link}} {{entity}}  {{url}}
+749|Provkörning, inget skrevs. Lägg till --apply --backup <path> för att radera.
+750|Raderade {{count}}
+751|Slå ihop länkar på samma entitet som pekar på samma mål.\n\nBegränsningen `UNIQUE(entity_id,url)` på `entity_link` jämför bara bokstavliga strängar, men samma mål kan\nskrivas på många sätt:\n\n    http://kawakami-yuu.livedoor.biz      http://kawakami-yuu.livedoor.biz/\n    https://x.com/yu_kinao               https://x.com/yu_kinao/status/1221041995415580672\n    …/talent/%e6%b6%bc%e6%a3%ae…/        …/talent/%E6%B6%BC%E6%A3%AE…/\n\nDet första paret skiljer sig med ett snedstreck, det andra är en kontoprofil och ett av dess inlägg, och det tredje skiljer sig\nbara i procentkodningens skiftläge. På profilsidan visas varje par som två identiska ikoner bredvid varandra\nsom leder till samma person. Hämtarna kör fortfarande, så detta är en återkommande rensning. Olika källor\nskriver naturligt samma konto på olika sätt och funktionen måste kunna återanvändas.\n\nDet finns två kriterier eftersom ”samma mål” betyder olika saker för sociala medier och vanliga\nwebbplatser:\n  * Sociala medier jämförs per konto. Plattform plus kontonamn är identiteten. Det som följer i sökvägen\n    (status-, foto- och mediasidor) tillhör fortfarande samma persons konto.\n  * Allt annat jämförs efter värd och sökväg, utan avslutande snedstreck. Frågesträngar och fragment räknas fortfarande. En ändring av värdet i `?id=3` betyder vanligen en annan sida.\n\nSökvägar avkodas till byte före jämförelsen. `%E6` och `%e6` är samma byte, och sökvägarna till japanska\nmedverkandesidor består helt av kodad kana, där varje källa använder sitt eget skiftläge. De avkodas till\nbyte i stället för text eftersom sökvägar inte måste vara UTF-8.\n\nI varje grupp behålls länken med kortast URL. Den kortaste är kontoprofilen eller webbplatsroten, som\när mest användbar att öppna.\n\nSom standard görs en provkörning. `--apply` kräver även `--backup` eftersom detta skriver till den verkliga databasen.\n
+752|Video {{id}}
+753|{{assets}} videor · {{candidates}} kandidater
+754|Avatarkandidater
+755|Avatarkandidater · {{count}} personer
+756|Galleriet lagrar bilder efter namn och personer med samma namn är olika personer. Identifiera henne utifrån videorna och ändra sedan bilden på profilsidan.
+757|Namnet finns inte i galleriet
+758|{{count}} personer utan avatar. Gransknings-CSV: {{path}}
+759|  Jämförelseblad: {{path}} ({{count}} personer)
+760|  Inga bilder installerades. Lägg till --apply för att installera.
+761|Under minimimåttet {{long}}×{{short}}
+762|Galleri {{label}}
+763| (inte installerad)
+764|Installera avatarer för skådespelerskor som galleriet identifierar tillförlitligt och bygg ett jämförelseblad för resten
+765|Katalog för jämförelsebladet. Kandidatbilder hamnar under dess candidates/.
+766|Instansen som jämförelsebladets länkar pekar på
+767|Installera faktiskt bilder. Som standard rapporteras bara resultat.
+768|Ett alias för en medverkande är samma som kreatörsnamnet
+769|Kreatörsnamnet kombinerar namnet på den medverkande med ett kontoalias
+770|Identiska videouppsättningar ({{count}} vardera)
+771|Kreatörens videor är en äkta delmängd av den medverkandes ({{part}}/{{whole}})
+772|Den medverkandes videor är en äkta delmängd av kreatörens ({{part}}/{{whole}})
+773|Katalognamnsprojektion av samma typ: de extra orden är alias för den sida som behålls
+774|Identiska huvudnamn
+775|Kreatörens huvudnamn är det fullständiga namnet upprepat
+776|Behåll det lokaliserade huvudnamnet
+777|Båda huvudnamnen är lokaliserade eller båda är romaji. Behåll därför sidan med fler videor.
+778|Båda sidornas officiella länkar lades till från samma minnano-av-katalogsida actress{{actress}}. {{why}}
+779|Artistnamnet är redan ett alias för den sida som behålls: "{{alias}}" ({{source}})
+780|--pair måste vara keep_id:drop_id:evidence, fick {{pair}}
+781|--pair {{pair}}: båda sidor är samma entitet {{id}}. Ingen sammanslagning.
+782|--pair {{pair}}: sidan som ska behållas {{id}} togs redan bort i en tidigare --pair
+783|--pair {{pair}}: sidan som ska tas bort {{id}} togs redan bort i en tidigare --pair
+784|--pair {{pair}}: sidan som ska tas bort {{id}} är en sida som ska behållas i en tidigare --pair
+785|--pair {{pair}}: entiteten {{id}} finns inte
+786|--pair {{pair}}: entiteten {{id}} finns redan i den automatiska planen
+787|--pair {{pair}}: sidorna har olika typer. Ingen sammanslagning.
+788|Slå ihop dubbla kreatörs- och medverkandeidentiteter (samma namn mellan typer och katalognamnsprojektioner av samma typ)
+789|keep_id:drop_id:evidence
+790|Ett manuellt valt par för samma person där underlaget finns utanför webbplatsen och inte kan upptäckas lokalt
+791|Hantera bara par som anges med --pair och hoppa över alla automatiska regler
+792|--pairs-only kräver minst ett --pair
+793|{{count}} identitetspar med hög säkerhet för dubbletter. Gransknings-CSV: {{path}}
+794|  Behållna typer: {{counts}}
+795|  Matchningsregler: {{counts}}
+796|{{count}} upprepade personnamn eller projektioner. Gransknings-CSV: {{path}}
+797|  Sammanslagna: {{counts}}
+798|  Upprepade namnprojektioner: {{counts}}
+799|Samma namn, annan stavning. Behåll sidan med enbart ASCII.
+800|Samma namn, annan stavning. Båda sidor är antingen ASCII eller inte ASCII, så behåll sidan med fler videor.
+801|Gemensamt kodprefix {{prefixes}}. Det japanska namnet har kanji eller hiragana, så romajin är en translitterering.
+802|Gemensamt kodprefix {{prefixes}}. Det japanska namnet är enbart katakana, så behåll det engelska etikettnamnet.
+803|Båda sidorna av parenteserna är kända stavningar av {{name}}
+804|Slå ihop dubbla etikettentiteter som stavningsvarianter eller japanska och romajiska namn
+805|Flytta logotypfiler från det borttagna namnet till det behållna och fyll i det som saknas där
+806|{{count}} dubbla etikettpar. Gransknings-CSV: {{path}}
+807|  Regler: {{counts}}
+808|    {{drop}} ({{dropAssets}} videor) -> {{keep}} ({{keepAssets}} videor)  {{evidence}}
+809|  Flyttade {{moved}} logotypfiler ({{left}} låg kvar eftersom den behållna sidan redan har dem)
+810|Mappnings-CSV:n saknar kolumner: {{columns}}
+811|Rad {{row}} i mappnings-CSV:n har ett tomt värde
+812|Etiketten kan inte användas som Windows-katalognamn: {{studio}}
+813|Mappnings-CSV:n upprepar koden: {{code}}
+814|Rad {{row}} i mappnings-CSV:n har en ogiltig säkerhetsgrad
+815|Rad {{row}} i mappnings-CSV:n har en säkerhetsgrad utanför intervallet
+816|Källkatalogen finns inte: {{path}}
+817|Kodkatalogen saknar filer: {{path}}
+818|Filnamnen krockar efter utplaning: {{first}} / {{second}}
+819|Målfilen finns redan: {{path}}
+820|Databasfilen hittades inte i katalogen: tillgång {{id}} {{path}}
+821|Etikettkonflikt: tillgång {{id}} är {{current}}, mappningen vill ha {{wanted}}
+822|Huvudregistrets integrity_check misslyckades: {{result}}
+823|Huvudregistrets överträdelser av främmande nycklar: {{count}}
+824|Planen har blockerande objekt. Vägrar köra.
+825|Säkerhetskopian finns redan. Skriver inte över: {{path}}
+826|Antalet objekt i säkerhetskopian matchar inte
+827|Sökvägen för tillgång {{id}} ändrades samtidigt. Vägrar checka in.
+828|Antalet objekt ändrades: {{before}} -> {{after}}
+829|Tillgång {{id}} underkändes i verifieringen efter uppdateringen
+830|Flytta koder ur _未知厂牌 med en manuellt bekräftad mappning och plana ut katalogerna inom varje kod
+831|Databassökväg till katalogen för okänd etikett, som absolut Windows-sökväg
+832|Mappade {{codes}} koder, {{files}} filer, {{paths}} databassökvägar. Plan: {{plan}}
+833|  Blockerat: {{error}}
+834|  provkörning, inga filer flyttades, huvudregistret skrevs inte
+835|  Säkerhetskopia: {{path}}
+836|Hittades inte: den medverkande finns inte i databasen
+837|Hittades inte: byrånamnet är tomt
+838|Hon tillhör inte byrån. Registrerar bara avvisningen.
+839|Ta bort medlemskapet och radera entiteten
+840|Ta bort medlemskapet. Andra medlemmar kvar på byrån: {{others}}
+841|, flytta till {{replacement}}
+842|Gransknings-CSV: performer,agency,reason[,replacement]
+843|{{performer}} × {{agency}}: {{note}}
+844|Provkörning, inget skrevs. Lägg till --apply --backup <path> för att skriva.
+845|Skrev: avvisningar {{rejected}}, medlemskap {{memberships}}, byråer {{agencies}}, flyttade {{relinked}}, nya byråer {{created}}, länknamn {{labels}}
+846|Avvisa en byrå för en viss skådespelerska: registrera det i hennes metadata, ta bort medlemskapet och radera även entiteten om ingen finns kvar på byrån.\n\nminnano-av:s 「所属事務所」 registrerar bara vem hon har kontrakt med nu. För personer som gick till ett eget\nbolag efter pensionering visar cellen det egna bolaget (三上悠亜 → 株式会社Miss). Det ger en enpersons-”byrå” som inte är en AV-byrå. Att bara radera entiteten räcker inte:\n`repair_link_labels.py` och `resync_performer_agency.py` skriver tillbaka webbplatsens cell till `metadata.agency`, och\n`install_agencies.py` återskapar sedan entiteten. Avvisningen registreras därför på personen\n(`peach.entities.AGENCY_REJECTED`) och dessa funktioner hoppar över den när de läser den.\n\nIndata är en gransknings-CSV med ett par per rad: `performer,agency,reason[,replacement]`, med namn som\ncanonical_name. För varje rad:\n\n1. lägg till `{name, reason, source, decided_at}` i hennes `metadata.agency_rejected` utan att registrera samma namn två gånger;\n2. om `metadata.agency` anger exakt den här byrån, ta bort den. Det är underlag som en människa bedömt som ogiltigt;\n3. om hennes medlemskap pekar på byrån, radera det;\n4. om byrån saknar medlemmar, radera entiteten. Alias, länkar och externa ID:n tas bort genom kaskadradering av främmande nycklar;\n5. om `replacement` anges (hennes verkliga byrå under AV-karriären, skriven som på webbplatsen,\ntill exempel `ONE'S DOUBLE(ワンズダブル)`), länka henne dit igen. Dela upp nuvarande namn och alias med\n`split_name`, skapa entiteten om den saknas och skriv även till `metadata.agency` så att en ny körning av\n`install_agencies.py` ger samma slutsats.\n\nSom standard görs en provkörning. `--apply` kräver också `--backup` eftersom detta skriver till databasen.\n
+847|--batch måste börja med {{source}}@
+848| - ta bort alias {{entity}} {{alias}}
+849| - ta bort länk  {{entity}} {{url}}
+850|Efterhandsrättning: slutsatser utan kodkriterier i företagsprofilomgångar (ADR-0052, första regeln).\n\nFöretagsprofiler får bara skrivas med de generella kriterierna i `company_profiles`. Skriptet kör om\nkriterierna mot den ursprungliga sidcachen i hämtningsmanifestet och anpassar den angivna omgångens\nvärden till kriterierna:\n\n- Företagsprofilceller som ger samma värde vid omkörning förblir observerade, med källtexten\nersatt av meningen från omkörningen. De som inte kan återskapas blir `candidate` med skäl registrerat, hålls utanför visningskontraktet och lämnas för manuell granskning.\n- Alias och länkar: hämtaren skapar inga företagsalias eller länkar, så allt som omgången\nskrev raderas, med originalvärdena sparade i kvittot.\n\nSom standard listas bara planen och databasen öppnas skrivskyddat. `--apply` kräver även\n`--backup`.\n\n    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <review-dir>/company-profile-observed-plan.json --output <receipt.json>\n
+851|Slå ihop dubbla taggar som orsakats av kända synonymer och teckenvarianter
+852|{{groups}} grupper med dubbla taggar över {{assets}} objekt. Gransknings-CSV: {{csv}}
+853|Databaskontrollen misslyckades: {{integrity}}, överträdelser av främmande nycklar {{violations}}
+854|Sammanslaget. Entiteter {{entitiesBefore}} → {{entitiesAfter}}, taggtilldelningar {{tagsBefore}} → {{tagsAfter}}. integrity_check={{integrity}}, överträdelser av främmande nycklar {{violations}}
+855|Skrev bara granskningsfiler. Huvudregistret skrevs inte.
+856|{{count}} entiteter delar den här URL:en
+857|Databasen har ett {{provider}}-ID
+858|Inget direkt ID. Bygger ingen adress från namnet.
+859|Servern får parameternamn med prefixet amp;, så de riktiga parametrarna går förlorade
+860|Databasen lagrar vanlig http
+861|Sökvägen har ett tomt segment
+862|Entiteten har {{count}} länkar på webbplatsen: {{ids}}
+863|Granskningstabell för hela databasen, en rad per problem och länk
+864|Tabell med rättningsplan
+865|Bara granskning, skicka inga förfrågningar
+866|Minsta intervall mellan två förfrågningar till samma domän (sekunder)
+867|Tak för totalt antal förfrågningar under körningen
+868|Hantera bara de första N länkarna att rätta
+869|länkar
+870|problem_rows
+871|Bara granskning, inga förfrågningar skickades
+872|integrity_check före skrivning är inte ok: {{result}}
+873|skrivet
+874|före
+875|efter
+876|överträdelser av foreign_key_check
+877|to_repair
+878|förfrågningar
+879|Granska `entity_link` i hela databasen och skapa en plan för rättningar som kan bekräftas.\n\nPå en skådespelerskas profilsida öppnade användaren en officiell länk som ledde till byråns fullständiga modellista. Länken gav 200, hade bilder och tillhörde verkligen byrån. Inget såg fel ut från servern. Begäran var\n”kontrollera alla och rätta dem”, så skriptet väljer inte enskilda länkar utan granskar hela databasen efter form.\n\n## Fyra slags problem, som hanteras olika\n\n- **Katalogsidor**: länken leder till nivån ”vilka finns här?”. Rättningen är att hitta personens egen sida i webbplatsens index.\n- **Söksidor**: de lämnar åt webbplatsens sökning att gissa vem personen är. Bara när databasen har webbplatsens ID ersätts länken med direktlänken. Utan ID markeras den `保留检索页` för användaren, och **ingen direkt-URL byggs från namnet**. En konstruerad URL som ger 404 är det bättre fallet. En som öppnar någon annan är det verkliga problemet.\n- **Vanlig http**: uppgraderas när webbplatsen erbjuder https.\n- **Oavkodade HTML-entiteter**: `model.php?alias=x&amp;id=176` kom från sidkällan tillsammans med `&amp;`, så servern får en parameter som heter `amp;id` och `id` går förlorat.\n\nFlera länkar till samma webbplats för samma entitet rapporteras bara. De kan vara två konton för samma person eller så kan en tillhöra någon annan. En människa måste titta och skriptet ska inte välja vilken som raderas.\n\n## Kontrollen som varje ny URL måste klara\n\nDen nya URL:en måste ge 200 **och** sidtiteln måste identifiera personen. Titelkontrollen får inte hoppas över.\nListsidor ger också 200 och annars skulle en omgång personer kunna skrivas om till samma list-URL som alla ”öppnas utan problem”.\n\nVid enbart protokollbyte eller avkodning av entiteter är gamla och nya sidan samma, och titeln kanske inte innehåller personens namn (bloggtitlar är ofta avsnittsnamn). Då blir kontrollen ”den nya URL:ens titel är exakt samma som den gamla”, vilket är starkare underlag för samma sida än ett namn. Om inget stämmer skrivs `未取得` och lämnas utanför planen.\n\nAnropsbegränsning följer `peach-batch-jobs`: minst `--interval` sekunder mellan två förfrågningar till samma domän, ett `--max-requests&#96>-tak för hela körningen och cachade hämtade sidor under körningen (dussintals länkar delar samma indexsida).\n
+880|Anropsgränsen för körningen är nådd
+881|. Entiteten har redan id={{id}} som pekar på adressen
+882| - etikett {{code}} {{studio}} → {{target}}
+883| - skådespelerska {{id}} {{name}} ({{count}} videor)
+884|Provkörning: etikett på {{studios}} videor, {{performers}} skådespelerskor, {{files}} avatarfiler. Lägg till --apply --backup <path> för att skriva.
+885|Skrev: omändrade etiketter {{studios}}, omlänkade angivelser {{links}}, säljarentiteter {{sellers}}, skådespelerskeentiteter {{performers}}, taggar för medverkande {{tags}}, återställda beslut {{decisions}}, avatarfiler {{avatars}}
+886|Efterhandsrättning: FC2-säljare behandlades som etiketter och beskrivande namn som skådespelerskor (ADR-0054).\n\nBåda skrevs av automatiken enligt gamla kriterier. De nya kriterierna blockerar dem redan vid inläsning\n(`_fc2_seller_as_label`, `metadata_alias_resolve.is_descriptive`). Skriptet anpassar det som redan finns i databasen till de nya kriterierna:\n\n- Videor med FC2-koder vars etikett inte är `FC2-PPV` får etiketten ändrad till `FC2-PPV` och relationen flyttad\ntill entiteten `FC2-PPV`. Säljaretiketter utan videor raderas. Säljarnamnet finns kvar i kandidatunderlagets `label`. Databasen har ingen kolumn för det.\n- Skådespelerskeentiteter vars huvudnamn är beskrivande och vars relationer alla skrevs automatiskt\nraderas tillsammans med sina `演员:`-taggar. De automatiskt godkända besluten för medverkande återställs också, så att videorna återgår till manuell granskning enligt nya kriterier. Avatarfiler flyttas till `avatars-superseded/` och raderas inte.\n\nSom standard listas bara planen. `--apply` kräver även `--backup`.\n
+887|Sänk befintliga identitetsanspråk och lägg till avvisningar på katalognivå
+888|Sänk bara observerade anspråk som inte kommer från en kodregel
+889|Lägg bara till katalogavvisningar som härleds från avvisningar per verk
+890|Skriv hela planen som JSON
+891|Självkontrollen av integritet eller främmande nycklar misslyckades
+892|Huvudregistret skrevs inte. Lägg till --apply --backup <path> för att skriva.
+893|Etiketten matchar domänägaren
+894|{{host}} är ett plattformskonto, inte officiellt
+895|{{host}} tillhör {{owner}}
+896|"{{label}}" är en avvisad byrå
+897|Ägaren till {{host}} hittades inte
+898|Ägaren till {{host}} hittades inte. Etiketten är det enda underlaget.
+899|Utdatasökväg för gransknings-CSV:n
+900|{{count}} officiella länkar för skådespelerskor -> {{path}}
+901|    [{{id}}] {{performer}}: {{label}} -> {{newLabel}} ({{note}})
+902|  Resultat: bytte länknamn {{relabelled}}, flyttade till socialt {{moved}}, skrev byråer {{agencies}}
+903|actresses_with_agency
+904|Skriv om namnen på skådespelerskors officiella länkar efter domänägare och flytta byrånamnen till sina egna fält.\n\nVid hämtning läste `harvest_performer_links.py` 「所属事務所」 från minnano-av:s profiltabell och satte sedan namnet på alla officiella länkar på sidan. I profiltabellen är 「所属事務所」 och 「公式サイト」 två separata uppgifter. 白石亚子 har T-POWERS som byrå, men hennes 公式サイト är en reklamsida för en exklusiv Prestige-skådespelerska. Profilsidan visade därför en kontroll som talade för två företag samtidigt. Texten angav T-POWERS medan ikonen och målet var Prestige.\n\nSkriptet gör två saker:\n\n1. **Länknamn skrivs efter domänägare** (`peach.social_links.host_owners`). Namnet på domänens ägare skrivs. Bara när databasen inte känner till ägaren behålls det ursprungliga namnet. Facebook och Linktree saknades tidigare i plattformstabellen och hamnade under officiellt. De flyttas till socialt.\n2. **Byrånamn skrivs till `entity.metadata_json.agency`**, med källa och hämtningstid. Det är användbar information, men den hör inte hemma i ett länknamn. Ett länknamn beskriver vad som visas när man öppnar länken och kan inte ange vem hon har kontrakt med. Skådespelerskor byter byrå, så tiden sparas och senaste värdet skriver över det gamla.\n\nNamnbytet kan återställas eftersom originalvärdena sparas i gransknings-CSV:n. Det räknas ändå som en riktig skrivning. Som standard skapas bara gransknings-CSV:n och bara `--apply` skriver till databasen, vilket kräver `--backup`.\n
+905|Rätta engelska reservvärden som tidiga r18.dev-importer skrev automatiskt
+906|Katalog med råa r18.dev-ögonblicksbilder sparade av scrape_codes.py
+907|Javinizer-Go-katalog med ögonblicksbilder, uppslagen som <code>/r18dev.json
+908|Granskade {{count}} r18dev-fält. Gransknings-CSV: {{path}}
+909|  Skäl till överhoppning: {{counts}}
+910|Granskade {{count}} entiteter med engelska namn. Gransknings-CSV: {{path}}
+911|  Skrivet: {{fields}} {{entities}}
+912|Nekad av importkontrollen (objektet saknas eller källidentiteten matchar inte)
+913|Anpassa lagrade javinizer-taggar till aktuell mappning med hjälp av källögonblicksbilder
+914|Mappningsrevision före ändringen (git-incheckning eller gren). Bara skillnaden till nu tillämpas. Utan den fylls saknade taggar från ögonblicksbildens aktuella mappning i och inga tas bort.
+915|Objekt × källa, grupper {{count}}: {{statuses}}
+916|  ta bort {{tag}}: {{count}} grupper
+917|  lägg till {{tag}}: {{count}} grupper
+918|{{item}} {{source}}: {{error}}
+919|Ändrade {{count}} grupper. Taggrader {{tagsBefore}} → {{tagsAfter}}. Lade till angivelser under {{batch}}.
+920|  Självkontroll: integrity_check={{integrity}}, överträdelser av främmande nycklar {{violations}}
+921|  hoppade över {{line}}
+922|Hittades inte: ingen förfrågan skickades
+923|Hittades inte: {{reason}}
+924|Hittades inte: söksidan hade ingen entydig matchning. Särskilj manuellt.
+925|{{count}} medverkande att slå upp
+926|Hittades inte: inget sökbart namn
+927|Slå upp alla nuvarande medlemmar i byråerna igen, angivna med canonical_name
+928|Slå upp personerna igen, angivna med medverkandes canonical_name
+929|Ange vilka som ska slås upp med --agency eller --only, minst en
+930|review_rows
+931|Skrev: byråer {{count}}
+932|Fråga igen vilka skådespelerskorna har kontrakt med nu och skriv svaret till `entity.metadata_json.agency`.\n\nByråer delas, byter namn och köps upp, medan databasraden behåller svaret från hämtningstillfället. LIGHT är ett exempel. Den 2026-09-05 stod det redan `ELTRA(エルトラ)旧・LIGHT` respektive `EST(エスト)旧・LIGHT` i medlemmarnas 「所属事務所」 på minnano-av. En byrå hade blivit två.\n\nSkriptet hanterar bara underlaget. Det skriver över `metadata.agency` med senaste hämtningen, källa och tidsstämpel. Att skapa entiteter och medlemskap är uppgiften för `install_agencies.py`. Primärnyckeln i `entity_membership` ligger på medlemssidan och skrivs med REPLACE, så överföringar träder i kraft där. Skriptet rör inte medlemstabellen.\n\n**Registrera vad webbplatsen säger utan att dela vid parenteser.** `ELTRA(エルトラ)旧・LIGHT` lagras som hela strängen. `install_agencies.py` avgör hur den delas till aktuellt namn och alias. Om båda delade den skulle en regeländring på ena sidan kunna ge olika slutsatser utan att granskningsfilen visar vilken sida som ändrades.\n\nPersoner kan väljas på två kombinerbara sätt. `--agency` väljer en hel byrå efter nuvarande medlemskap och `--only` anger personer direkt. Som standard görs en provkörning som bara skapar gransknings-CSV:n. `--apply` kräver även `--backup`.\n
+933|Angivelsesträng att återställa, exakt som den skrevs
+934|Återställ bara den här omgången. Utan den återställs allt från källan.
+935| - önskar {{label}} objekt {{asset}} {{batch}}
+936| - verifierad union {{key}} {{tags}}
+937| - verifierat byte {{key}} återställ {{restores}}, redan ändrade {{changed}}
+938| - profil {{entity}} {{source}}
+939| - företagsprofil {{entity}}: {{fields}}
+940| - logotyp {{name}}
+941| - omslag {{name}}
+942| - länk {{entity}} {{url}} {{batch}}
+943| - alias {{entity}} {{alias}} {{source}}
+944| - kinesiskt namn {{entity}} → {{previous}} {{source}}
+945| - ny profil {{name}} {{sources}} källor {{batch}}
+946| - anspråk {{entity}} {{facet}}={{value}} {{source}}
+947| - ID {{entity}} {{provider}} {{id}} {{batch}}
+948| - medlemskap {{entity}} {{agency}} {{source}}
+949| - studio {{entity}} {{studio}} {{source}}
+950| - exempelbilder {{code}} {{count}} {{source}}
+951| - avvisning {{category}} {{key}}
+952| - tagg {{asset}} {{tag}} {{source}}
+953| - omlänkning {{old}} → {{new}} {{name}} {{batch}}
+954| - felkodat personnamn {{table}} {{id}} {{label}} {{batch}}
+955|flöde {{id}}
+956|ocensurerad
+957|censurerad
+958| - kvalitetsnivå {{asset}} {{quality}} → {{previous}} {{batch}}
+959| - upplösningstagg {{asset}} {{kind}} {{source}} {{batch}}
+960|provkörning. Lägg till --apply --backup <path> när det är bekräftat.
+961|deleted_files
+962|Återställ en hel omgång automatiskt inlästa resultat (ADR-0052).\n\nVilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert` och används även av granskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet hanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.\n\n    revert_auto_landing.py --source auto:follow-creator\n    revert_auto_landing.py --source auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py --source auto:performer-profile\n    revert_auto_landing.py --source script:creator-identity-wiki\n    revert_auto_landing.py --source auto:sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-official-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py --source auto:want-acquired\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z\n    revert_auto_landing.py --source upgrade:garbled-performers\n    revert_auto_landing.py --source upgrade:javdb-actor-records\n    revert_auto_landing.py --source upgrade:source-resolution-tags\n\nSom standard listas bara planen. `--apply` kräver även `--backup`, och filer raderas efter databasraderna under samma körning.\n
+963|godkända beslut
+964|{{others}} andra objekt har också kod {{code}} eller {{key}}. Deras granskningsbeslut kan inte särskiljas.
+965|Råformen av {{code}} ser redan ut som en kod. Behandlas inte som katalognamn.
+966|Inga objekt med code={{code}} i databasen
+967|{{count}} objekt under {{code}} har lokalt utgåveunderlag. Behandlas inte som katalognamn.
+968|Objekt {{id}} finns inte eller saknar kod
+969|ingen ägare
+970|Objekt {{id}} code={{code}} ägs av {{owner}} och skrevs inte av filnamnssökningen
+971|Objekt {{id}} filnamn {{name}} tolkas fortfarande som {{code}}
+972|Objekt {{id}} har lokalt utgåveunderlag och behandlas inte som feltolkat
+973|{{target}} måste skrivas som <code>:<source>, exempelvis 348NTR-007:r18dev
+974|{{code}} har inga angivelser från {{source}} med käll-ID:n, så det går inte att avgöra om det är en annan video
+975|ID:n från {{source}} matchade {{code}}, så det behandlas inte som en annan video
+976|{{count}} koder
+977|Återställ värden som misstolkats som koder och deras skrapresultat. Skrivskyddat som standard.
+978|Råform lagrad i databasen, exempelvis WX17
+979|Objekt-ID:n vars kod misstolkades från filnamnet
+980|<code>:<source> där källan returnerade en annan video, exempelvis 348NTR-007:r18dev
+981|Signera om fält som --source-mismatch tömde under användarens ägarskap och som fortfarande är tomma till skriptets ägarskap
+982|Skrev: angivelser {{links}}, taggrader {{tags}}, tömda fält {{fields}}, tömda koder {{codes}}, avvisade beslut {{decisions}}, omsignerade ägare {{owners}}
+983|Ange minst ett av --code, --asset-id, --source-mismatch eller --release-owners
+984|Nekad: {{reason}}
+985|Signera om ägare ({{key}}): {{assets}} objekt, {{cells}} fältceller {{release}}
+986|{{code}} (tolkad som {{key}}): {{assets}} objekt, {{links}} javinizer-angivelser, godkända beslut {{decisions}}, fält att tömma {{fields}}
+987|provkörning, huvudregistret skrevs inte. Lägg till --apply --backup <path> för att skriva.
+988|Ålderskontrollen kunde inte klaras
+989|CSV med installationskö. Granskningstabellen skrivs bredvid den som <stem>-review.csv.
+990|Högsta antal sidor att läsa per källa (för provkörningar)
+991|Ignorera den lokala cachen och hämta igen
+992|Hoppa över tillgänglighetskontrollen för x.com
+993|{{count}} medverkande i databasen att jämföra med
+994|[{{source}}] Hittades inte: {{error}}: {{exc}}
+995|[{{source}}] {{pages}} sidor, nätverk {{fetched}} / cache {{cached}}, {{siteLinks}} webbplatsägda konton borttagna, {{stats}}
+996|X tillgänglighet {{alive}}
+997|Ingen tillgänglighetskontroll den här körningen
+998|Installationskö
+999|Granskningsrader
+1000|Porträttkandidater
+1001|Hämta sociala medier från katalogbaserade källor. Genomsök hela webbplatsen, matcha namn mot databasen och kontrollera X-kontonas tillgänglighet igen.\n\nHämtaren för minnano-av söker efter namn. För laoshi.ink (686 personer) och byråsidan bstar-pro (22 personer) görs det omvänt. Antalet sidor är begränsat, så alla hämtas en gång och cachas lokalt. Sedan slås varje sidnamn upp i databasen. Matchning kräver ingen nätverkstrafik och samma sidor kan jämföras flera gånger. Både flera personer med samma namn och andra konton på samma plattform kan upptäckas lokalt utan att fel person länkas i tysthet.\n\nKällorna kan själva vara inaktuella. Användaren påpekade 2026-09-02 att kopierade X- och Instagram-konton ofta redan är avstängda och att personen vanligen har ett nytt konto. Varje hämtat X-konto kontrolleras därför via dess utloggade sida. Det räknas som aktivt bara om og:title finns och og:image pekar på profile_images. Utloggade Instagram-, TikTok- och YouTube-sidor ger ingen tillförlitlig signal och markeras `unverified`. Bara `alive` och `unverified` går till installationskön. `gone` (troligen borta) går bara till granskningsbladet. Konflikter kontrolleras på båda sidor och underlaget anger om databasens gamla konto är aktivt eller borta. Ett gammalt dött och ett nytt aktivt konto är just det användaren beskrev.\n\nBedömningar:\n    ok            entydig matchning i databasen utan konto på plattformen ännu\n    held          samma konto finns redan (twitter.com och x.com räknas som en värd, kontonamn är skiftlägesokänsliga)\n    conflict      databasen har ett annat konto på plattformen. Rapporteras för kontroll, installeras aldrig.\n    ambiguous     sidnamnet matchar flera medverkande\n    missed        sidan kunde inte hämtas eller den matchade personen saknar sociala länkar\n    fan-account   X:s visningsnamn anger ett fankonto. Går bara till granskningsbladet.\n\nTvå CSV-filer skrivs. `<output>` innehåller bara installerbara ok-rader och används direkt av install_entity_links.py. `<stem>-review.csv` innehåller alla bedömningar och är granskningsfilen.\n\njae.tokyo är den tredje källan. Det är Japan Adult Expo-katalogen över utställande skådespelerskor, med en uppsättning vardera för 2014, 2015 och 2017 och material från studiorna själva. Sidorna listar personens blogg och officiella webbplats (`公式ブログ`／`ツイッター`). Katalogen har också porträtt, så källan skapar en extra `<stem>-portraits.csv` som läses via katalogvägen i harvest_social_avatars.py. Avatarer och länkar kommer från samma sidor och namnmatchning.\n\njavdb.com (angiven av användaren 2026-09-04) är den fjärde källan, men ingången är omvänd. De första tre har begränsade sidantal och kan genomsökas helt. javdb har ingen bläddringsbar skådespelarkatalog. `/actors` visar bara ett fåtal rekommenderade personer och det finns ingen sidindelad lista över alla. Sök därför med varje persons namnserie i databasen på `/search?f=actor`. Kolumnen `title` i sökresultaten listar alla stavningar för personen på webbplatsen (`三上悠亜, 三上悠亞, 鬼头桃菜`), och bara en matchning leder till profilsidan. Den visar knappar för Twitter och Instagram samt en rund avatar på 250×250.\n\nlaoshi.ink och bstar-pro.com nås direkt. Handskakningen via proxyn misslyckas medan webbplatserna själva kan nås. x.com, jae.tokyo och javdb.com går via proxyn. bstar-pro:s models.html har ålderskontroll. Skicka först `POST age_check=yes` i samma session, sedan returnerar GET listan.\n
+1002|Hittades inte: {{error}}: {{exc}}
+1003|Sökte efter {{count}} stavningar från namnserien. Personen finns inte på javdb.
+1004|javdb kräver inloggning för sidan. Registrerar inget konto.
+1005|Sidnamnet "{{matchedName}}" matchar flera personer: {{names}}
+1006|{{source}} {{page}}. Sidnamnet "{{matchedName}}" matchar "{{name}}" i databasen.
+1007|{{where}}. Sidan saknar sociala länkar.
+1008|{{where}}. Databasen har redan {{url}}.
+1009|{{where}}. Databasen har ett annat konto på plattformen: {{urls}}. Behöver jämföras.
+1010|{{where}}. Databasen har redan den här URL:en.
+1011|{{where}}. Databasen har redan den här sidan.
+1012|Den utloggade sidan saknar profil. Kontrollkontot fungerar.
+1013|Den utloggade sidan saknar profil. Det gör även kontrollkontot (anropsgräns).
+1014|; X-visningsnamn "{{display}}"
+1015|; X-kontroll: {{display}}
+1016|; gammalt konto i databasen {{url}}: {{state}}
+1017|aktivt
+1018|troligen borta
+1019|overifierat
+1020|X @{{handle}} hittades inte (HTTP {{status}})
+1021|X @{{handle}}: sidan matchar inget namn i namnserien. Det här steget är inte tillförlitligt.
+1022|Länksidan hittades inte: {{url}} (HTTP {{status}})
+1023|Länksidans titel och text matchar inget namn i namnserien. Registreras bara för granskning: {{url}}
+1024|Profilbilden på babepedia saknas eller är oanvändbar
+1025|Porträttet i jae-katalogen saknas eller är oanvändbart: {{portrait}}
+1026|Videoomslag behålls bara som kandidater och installeras inte som avatarer för medverkande
+1027|Det cachade objektets hash matchar inte urvalsposten. Vägrar installera.
+1028|Slog ihop {{carried}} oavgjorda kandidater från föregående omgång ({{name}})
+1029|Kommaseparerade entitets-ID:n. Som standard körs alla som saknar avatar och har en väg.
+1030|Jämför även när en avatar finns (hoppas normalt över). Bara ett större ansikte ersätter den.
+1031|Skriv vinnande avatarer som klarar gränsen till --avatars. Som standard skapas bara CSV-filer.
+1032|{{count}} att köra: {{targets}}
+1033|[{{entityId}}] {{canonical}}: {{links}} länkar ({{automatic}} automatiska), {{candidates}} kandidater
+1034|Ansiktsdetektering är otillgänglig ({{unavailable}}). Bilder valdes efter bildytans storlek och face_width är därför 0 för alla. Kör om med --force när modellen finns.
+1035|Provkörning. Inga avatarer ovan skrevs. Kontrollera kandidaterna och kör igen med --apply.
+1036|Kandidater
+1037|Automatiskt installerade
+1038|Behöll bättre befintliga
+1039|Kandidater med ansikten
+1040|Länkar att installera
+1041|Länkar att granska
+1042|Kandidat-CSV
+1043|Länk-CSV
+1044|Gransknings-CSV för länkar
+1045|Installera länkar: python scripts/install_entity_links.py --database <db> --input {{name}} --apply --backup <backup path>
+1046|Utöka närvaron i sociala medier. Gå från verifierade X-konton till länksamlarens sida, hämta alla sociala länkar och den högupplösta avatarbilden.\n\nStandardflöde (överenskommet med användaren 2026-09-02). Sociala länkar och avatarer är två resultat från samma kedja:\n\n    X/Twitter i entity_link (installerat via minnano-av och granskat av en person)\n      → utloggad X-sida: og:image ger avataren, og:title ger visningsnamnet som underlag för namnkontrollen och vanliga textlänkar i presentationen ger länksamlarens sida\n      → länksamlarens sida (lit.link / linktr.ee / allmylinks / twpf.jp): alla externa länkar som återges på servern, exempelvis Instagram, TikTok, Threads, Fantia och DMM/MGStage-sökningar\n      → ta bort identiska avatarer från olika plattformar och välj den största och skarpaste.\n\nTre resultat:\n  1) en CSV med länkar att installera för install_entity_links.py, bara rader som klarar namnkontrollen\n  2) rader som inte klarar kontrollen går till en gransknings-CSV och installeras inte\n  3) en CSV med avatarkandidater (prefix performer-avatar-candidate-, kan läsas av granskningssidan). Vinnare som klarar kvalitets- och identitetskontrollen installeras i generated/avatars med --apply. Användaren har uttryckligen godkänt att den största och skarpaste bilden väljs när avatarer på olika plattformar är samma, och att övriga går till granskning. De som ligger under gränsen för automatisk installation går till kön för manuell granskning.\n\nSom standard görs en provkörning. Bara de tre CSV-filerna skapas och inga bilder skrivs till disk. En felaktigt installerad bild kan visa ett ansikte. Det är därför granskningskön finns. KRONE-fallet med rätt person men fel sida var av det slaget. Precis som andra skrivande skript kräver bildskrivning ett uttryckligt --apply.\n\n--apply ersätter bara med något bättre. Före skrivning mäts den befintliga bilden med samma mått (rank_key) och skrivs inte över om ansiktet inte är större. Flera flöden delar avatarkatalogen och den här kandidatgruppen är inte nödvändigtvis bättre än redan installerade bilder.\n\nAvatarkällor (tillgängliga utloggad. Om ingen bild kan hämtas registreras bara länken):\n  X          originalet i profile_images utan storlekssuffix, med _400x400 / _200x200 som reserv\n  lit.link   personens profilikon och originalavataren som sidan anger\n  babepedia  /pics/<Babe>.jpg, kreatörsentiteter använder matchande rader i babepedia-candidates.csv\n  jae        porträtt från studiorna själva i Japan Adult Expo-katalogen. Använd matchande rader i jae-performer-links-portraits.csv från harvest_directory_links.py\nUtloggade Instagram-sidor ger ingen avatarbild och TikToks oembed-avatar är bara omkring hundra pixlar. För båda registreras bara länken.\n\nIdentitetskontrollen är en kedja. Omdirigeringen från minnano-av är installerad i databasen → X-sidans og:title matchar namnserien → länksamlarens sidtitel eller innehåll matchar namnserien. Varje steg har namnunderlag. Om kedjan bryts går senare resultat bara till granskning och skrivs aldrig automatiskt.\n
+1047|Länk i X @{{handle}}-presentation
+1048|X @{{handle}} avatar {{width}}×{{height}}
+1049|Länk på {{host}}
+1050|Länk på {{host}}, sidtitel "{{title}}"
+1051|{{host}}-avatar {{width}}×{{height}}
+1052|babepedia "{{name}}" profilfoto {{width}}×{{height}}, matchningsbedömning "{{verdict}}"
+1053|jae-katalog "{{matched}}" porträtt {{width}}×{{height}}, sida {{page}}
+1054|Fullständigt omslag för solovideo {{code}}
+1055|; {{evidence}} (samma bild)
+1056|Vinnare, men inget verkligt ansikte upptäcktes (troligen en anime-avatar). Installeras inte automatiskt, behöver granskas.
+1057|Vinnare, kvalitet och identitet godkända
+1058|, under gränsen för automatisk installation, behöver granskas
+1059|, över gränsen för automatisk installation, lägg till --apply för att skriva
+1060|, ansiktet i det installerade fotot är större ({{incumbent}} px mot {{candidate}} px), ersattes inte
+1061|, installerad som {{name}}
+1062|Vinnare, men identiteten är inte verifierad. Kontrollera länkarna före installation.
+1063|Inte vald (samma bild eller mindre ansikte). Behålls som referens.
+1064|Namnkontrollen godkändes inte
+1065|efter entity_id
+1066|entity_id {{raw}} finns inte
+1067|Varken entity_id eller kind+name angavs
+1068|efter huvudnamn
+1069|efter alias
+1070|{{kind}} "{{name}}" hittades inte i databasen
+1071|Finns redan. Namnet anpassades till granskningskön (lagrat: "{{label}}")
+1072|Finns redan. Hoppades över.
+1073|link_kind "{{linkKind}}" är inte ett av {{kinds}}
+1074|URL oanvändbar: {{url}}
+1075|Inget namn. Profilsidan använder det som länktext.
+1076|Kan inte nås
+1077|Kan inte nås: {{error}}
+1078|Kan nås
+1079|Kan inte nås, skrevs inte ({{note}})
+1080|Granskningstabell med kolumner: {{fields}}
+1081|Rensa länkar i databasen som inte längre öppnas i stället för att läsa --input
+1082|Med --prune-dead: kontrollera bara webbplatsen och dess underdomäner, exempelvis en nedlagd byrå
+1083|Med --prune-dead: kontrollera bara officiella länkar för pensionerade skådespelerskor
+1084|Hoppa över kontrollen att varje adress öppnas. Använd bara vid granskning utan nätverk. De första 703 länkarna installerades utan kontroll och 37%% visade sig senare vara döda.
+1085|Länkar i databasen
+1086|Bekräftat borta (radera eller markera)
+1087|Kan inte nås men inte säkert borta (behålls för ny kontroll)
+1088|provkörning. Lägg till --apply --backup <path> när det ser rätt ut.
+1089|Före radering
+1090|Efter radering
+1091|Markerade som borta
+1092|[warn] Skillnaden i rader, integriteten eller de främmande nycklarna avviker från förväntat. Kontrollera manuellt.
+1093|[stop] Kräver --input (skriv granskningstabell) eller --prune-dead (rensa döda länkar)
+1094|Säkerhetskopierade: {{backup}}
+1095|[warn] Tillgänglighetskontrollen hoppades över. Onåbara adresser skrivs till databasen som de är.
+1096|Indata
+1097|Att skriva
+1098|Att byta namn på
+1099|Överhoppade
+1100|entity_link före skrivning
+1101|Skrivet
+1102|Namnbytta
+1103|entity_link efter skrivning
+1104|Skillnad
+1105|tom
+1106|Installera granskade entitetslänkar i databasens `entity_link`.\n\nSkriptet lagar en bruten väg. Tabellen `entity_link`, kontraktet `links` i `q_entity`, visning av favicon på profilsidor och icke-klickbara känsliga källor skrevs redan 2026-08. Det som saknades var hur granskade resultat kommer in i databasen. Därför hade 8 178 entiteter bara 5 länkar, och inget av de 14 kontonamnen i `studio-x-handles.csv` som en person bekräftat genom att titta på bilder hade fått effekt. De var hämtade och granskade men saknade installationsväg. Det är fjärde gången samma mönster förekommer i kodförrådet. `creator_tags`, `studio_logos` och `performer_avatars` hade var sitt fall.\n\nSom standard görs en provkörning som bara skriver ut planen. `--apply` kräver även `--backup` eftersom databasen skrivs. Skrivningarna är idempotenta (`UNIQUE(entity_id,url)`), så en ny körning skapar inga dubbla rader.\n
+1107|Steget finns inte i kedjan: {{stage}}
+1108|MGStage-produktnumret {{productCode}} matchar inte sökningen {{query}} eller den returnerade koden {{returned}}
+1109|Källan returnerade kod {{returned}}, inte den sökta {{query}}
+1110|Ange minst en källa
+1111|Dessa källor är bara historiska identiteter. Ingen tolk kan fråga dem nu: 
+1112|Okända källor: 
+1113|Katalog med råa ögonblicksbilder. Som standard används katalogen med tidigare bilder, som läses både vid återanvändning utan nätverk och vid omslagshämtning.
+1114|Rotkatalog för inloggningsuppgifter (här finns inklistrade cookies och poster om väntetider)
+1115|Verktygskatalog (här finns den virtuella miljön för amane-bryggan)
+1116|chain: följ den formella källkedjan efter kodens innehållstyp (standard). seesaa: fråga bara Seesaa-katalogtabellerna.
+1117|Kommaseparerade källnamn. Alla tillfrågas i angiven ordning utan att avbryta vid träff.
+1118|Lista över omappade genrer. Utan filen tappas källornas värden tyst.
+1119|Bearbeta bara koderna i filen, en per rad. Tomma rader och #-kommentarer ignoreras.
+1120|Bearbeta bara koder med engelsk titel men ingen japansk titel
+1121|Minst lediga GiB på systemenheten. Kontrolleras regelbundet under körning.
+1122|Återanvänd lyckade resultat från samma omgång. --no-resume startar en ny.
+1123|Wikikatalogsidor att hämta i förväg, en URL per rad
+1124|Tak för HTTP-anrop per wiki i omgången. Varje svar är högst 4 MiB och wikier på samma värd delar ett intervall på minst 2 sekunder.
+1125|Kodfilen innehåller katalognamn lagrade som koder i databasen, inte utgåvekoder: {{preview}} (ingen avskiljare och inget underlag för etikett, utgivningsdatum eller medverkande)
+1126| och {{count}} till
+1127|Kodfilen innehåller koder som saknas i databasen: {{preview}}{{suffix}}
+1128|Förhämtade sidor tillhör inte wikierna för omgången: {{pages}}
+1129|Kandidatfilen för återupptagning hittades inte. Återställ originalfilen eller använd --no-resume.
+1130|Argumenten för återupptagning skiljer sig från originalet. Använd ursprungliga argument eller --no-resume.
+1131|{{source}}: nätverket stoppades för omgången. Redan hämtade kandidater behålls.
+1132|{{source}}: autentisering misslyckades. Inga fler anrop till källan i omgången: {{error}}
+1133|{{source}}: {{count}} försökbara fel i följd. Väntar {{seconds}} s och fortsätter sedan automatiskt: {{error}}
+1134|{{query}}: matchade på {{source}} som {{attempt}}
+1135|Ledigt på systemenheten {{free}} GiB, körgräns {{threshold}} GiB
+1136|Omgång med fältkandidater: profil {{profile}}, koder {{codes}}, källor {{sources}}. Skrivskyddade frågor, inga databasskrivningar.
+1137|{{index}}/{{total}}: {{groups}} fältgrupper skrivna, {{errors}} fel
+1138|Klart: {{groups}} grupper med fältkandidater → {{path}}
+1139|Omappade genrer: {{count}} → {{path}}
+1140|Källfel: {{count}} → {{path}}
+1141|Källor med misslyckad autentisering: {{count}}. Anrop stoppades för omgången. Följ varje anvisning och kör igen:
+1142|  {{source}} ({{detail}})
+1143|opencc krävs: pip install -e .[naming]
+1144|Läs skådespelerskors kinesiska namn från javdb-profiler och skriv en mappnings-CSV
+1145|CSV med aliaskandidater: kinesiska stavningar på sidan som databasen ännu saknar
+1146|kana: bara personer vars huvudnamn fortfarande innehåller kana. all: alla med en utgåvekälla.
+1147|Bara dessa personer: entitets-ID:n eller valfri stavning i namnserien, kommaseparerade och upprepningsbara. Åsidosätter --scope.
+1148|--scope all breddar aliaskandidaterna. Ange även --aliases <path>.
+1149|Kinesiska namn från javdb: {{count}} rader, mappnings-CSV: {{out}}
+1150|Aliaskandidater från javdb: {{count}} rader ({{fresh}} nya stavningar), CSV: {{aliases}}
+1151|inga hittades
+1152|Nuvarande namn: {{names}}
+1153|Databasnamnet finns bara bland tidigare artistnamn. Nuvarande namn på webbplatsen: {{names}}
+1154|Sidan matchade via ett alias. Huvudnamnet {{name}} finns inte på raden för nuvarande namn. Nuvarande namn på webbplatsen: {{names}}
+1155|{{zhTw}} och {{jp}} på samma rad för nuvarande namn har olika efternamn. Det är inte samma namn.
+1156|Profilens rad för nuvarande namn listar både {{zhTw}} och {{jp}}
+1157|Profilens rad för nuvarande namn listar {{written}}
+1158|Profilens aliasrad listar {{written}}
+1159|{{name}} (entitet {{entityId}}) använder redan den här stavningen
+1160|Stavningar på sidan: {{names}}. Ingen är en kinesisk stavning som saknas i databasen.
+1161|Sökte efter {{count}} stavningar från namnserien. Personen finns inte på webbplatsen.
+1162|Hittade {{count}} personsidor med namnet
+1163|Sidan kräver inloggning. Registrerar inget konto.
+1164|{{candidate}}: ingen entydig matchning
+1165|{{candidate}}: profiltabellen saknar byrålänk
+1166|{{candidate}} pekar på "{{shown}}" (production={{found}}), inte den här byrån
+1167|Hämtat från profiltabellen för medlemmen "{{candidate}}". Webbplatsen skriver det som "{{shown}}".
+1168|Byrån har inga kända medlemmar i databasen, så dess ID kan inte hämtas
+1169|Sida {{page}} kunde inte hämtas ({{final}})
+1170|{{pages}} sidor, {{people}} personer
+1171|Sidgränsen nåddes innan allt samlats in
+1172|detta är alla efter att dubbletter tagits bort till och med sista sidan
+1173|, webbplatsen anger {{total}}, {{reason}}
+1174|Databasen registrerar redan detta ID
+1175|{{agency}} Hittades inte: {{note}}
+1176|{{agency}} production={{production}} {{rosterNote}}, nya {{hit}}
+1177|Samla bara dessa byråer, efter canonical_name
+1178|Registrera även varje namn i medlemslistan som saknas i databasen i granskningsfilen
+1179|Högsta antal kända medlemmar att fråga vid uppslagning av webbplatsens ID
+1180|Högsta antal sidor per byrå. 30 personer per sida, så 20 sidor är 600 personer.
+1181|Skrev: ID:n {{refs}}, medlemskap {{memberships}}
+1182|Fyll i byråmedlemskap från minnano-av:s byrålistor. Vem som tillhör en byrå, inte bara vilken byrå en person tillhör.\n\nAlla 200 medlemskap i databasen kommer från raden 「所属事務所」 på skådespelerskornas sidor, hämtad en person i taget. Den vägen når bara personer som redan tillfrågats. `harvest_performer_links.py` använder som standard `--min-assets 3`, så bara 200 av 559 medverkande har tillfrågats. Resten saknar ännu medlemskap. Byråsidans lista över medverkande måste besvara den omvända frågan. Just nu visar den bara de tillfrågade, så en byrå kan se ut att ha tre personer.\n\nListsidan besvarar den omvända frågan. `actress_list.php?production=<id>` listar 30 personer per sida och dess JSON-LD innehåller byråns totala antal (マインズ: 249, uppmätt 2026-09-05). Att hämta en byrå i taget sparar två storleksordningar av anrop jämfört med att fråga person för person.\n\n**ID:t kan bara hämtas via en person.** Webbplatsen saknar byråindex. ID:t finns bara i den interna länken i cellen 「所属事務所」 på en skådespelerskas sida. Därför söks först kända medlemmar upp, deras sidor öppnas, ID:t läses och namnet i cellen kontrolleras mot byrån. En koppling enbart utifrån ett nummer skulle göra ett fel osynligt i granskningsfilen. Om det inte kan bekräftas registreras 「未取得」 (inte hämtat). Ingen gissning görs. ID:t skrivs till `entity_external_ref` så att nästa körning slipper fråga igen.\n\n**Namnen i listan måste matchas mot databasen.** En medverkandes huvudnamn kan vara på förenklad kinesiska (`凉森玲梦`) och den japanska stavningen finnas i `entity_alias` (`涼森れむ`). Därför måste även alias matchas. Namn utan träff registreras som 「不在库」 (saknas i biblioteket). Det är personer byrån har men vi saknar och inget fel. En stavning som matchar två personer registreras som 「重名」 (dubbelt namn) för manuell bedömning.\n\n**Personer som redan har medlemskap lämnas orörda.** Primärnyckeln i `entity_membership` ligger på medlemssidan, så en person har bara ett aktuellt medlemskap. Om listan anger A och databasen B är det antingen en övergång eller ett hämtningsfel. Båda kräver mänsklig bedömning. Det registreras som 「另有归属」 (annat medlemskap) och `--apply` rör det inte.\n\nSom standard görs en provkörning som bara skapar gransknings-CSV:n. `--apply` kräver även `--backup` eftersom databasen skrivs.\n
+1183|{{note}}. Medlemslista {{roster}}
+1184|, stavningen matchar flera personer i databasen: {{names}}
+1185|{{count}} personer i listan saknas i databasen: {{names}}{{more}}
+1186|Fyll i taggtyper, uppladdningstider och videolängder för följda rule34.xxx-poster
+1187|Bearbeta bara de första N posterna. 0 betyder alla.
+1188|Hoppa över poster som redan skrivits i --out och fortsätt föregående körning
+1189|Fyll bara i saknade mp4-längder. Hoppa över dapi, läs bara filhuvudet och skriv bara längden.
+1190|Välj bara poster som ännu saknar taggtyper
+1191|rule34xxx: {{total}} poster, {{done}} redan skrivna, {{pending}} att fråga om nu
+1192|Inloggningsuppgifter för rule34xxx saknas: {{error}}
+1193|rule34xxx behöver user_id och api_key. Skriv dem till peach-data/secrets/follow/rule34xxx.json.
+1194|Säkerhetskopia: {{backup}}
+1195|{{streak}} uteblivna träffar i följd. Behandlar det som anropsbegränsning och pausar {{seconds}} s.
+1196|{{index}}/{{total}}: uppladdningstider {{publishedAt}}, längder {{duration}}, typer {{types}}, saknas {{missing}}
+1197|Uppladdningstider rättade {{publishedAt}}, längder ifyllda {{duration}}, typer ifyllda {{types}}, saknas {{missing}} → {{out}}
+1198|provkörning: {{summary}}. Lägg till --apply --backup för att skriva.
+1199|Skrev: {{summary}}. follow_item {{before}} → {{after}}
+1200|external_id är inget inläggsnummer
+1201|dapi returnerade inga taggtyper
+1202|dapi returnerade inget created_at
+1203|Längden hittades inte
+1204|Registrera karaktärerna som rule34video listar separat i följda poster som character
+1205|Hoppa över poster i --out som redan skrivits eller inte behöver ändras och fortsätt föregående körning
+1206|rule34video-poster med registrerade typer: {{done}} avgjorda förra gången, {{pending}} att fråga nu
+1207|Anropsgränsen nåddes {{limited}} gånger i följd. Stannade vid post {{index}}. Fortsätt med --resume.
+1208|Anropsgränsen nådd. Pausar {{wait}} s.
+1209|{{index}}/{{total}}: karaktärer registrerade på {{found}} poster ({{names}} namn), oförändrade {{unchanged}}, saknas {{missing}}
+1210|Karaktärer registrerade på {{found}} poster ({{names}} namn), oförändrade {{unchanged}}, saknas {{missing}}, överhoppade {{skipped}} → {{out}}
+1211|URL:en är ingen detaljsida
+1212|Inga uppgifter kunde tolkas från detaljsidan
+1213|Högsta antal koder med olika prefix att kontrollera per etikett
+1214|Högsta antal koder att prova per prefix, bara för att ersätta 404-svar
+1215|Ignorera cachen och hämta igen
+1216|Hämtade sidor
+1217|Cacheträffar
+1218|Slå upp fältet 製作商 på javbus med videokod och ersätt romaniserade etikettnamn med deras ursprungliga japanska namn.
+1219|Det nuvarande databasnamnet innehåller redan japanska
+1220|Ingen tillverkare hittades på kodsidorna
+1221|Koderna ger olika tillverkare: {{makers}}
+1222|{{count}} koder överensstämmer
+1223|bara 1 kod att kontrollera
+1224|Tillverkaren {{maker}} är enbart katakana. Behåller det engelska namnet enligt regeln ({{corroboration}}).
+1225|Tillverkaren matchar nuvarande namn ({{corroboration}})
+1226|Tillverkaren {{maker}} är också skriven med latinska bokstäver och skiljer sig från nuvarande namn bara i stavning ({{corroboration}})
+1227|Tillverkaren {{maker}} ({{corroboration}})
+1228|{{code}}: sidan saknar tillverkarfält
+1229|Inga JAV-koder i databasen. Ingår inte i kodsystemet.
+1230|Hämta saknade ögonblicksbilder från nätet
+1231|Med --fetch hämtas befintliga detaljsidor igen
+1232|Sekunder mellan anrop till samma värd
+1233|Skriv till databasen och genererade filer (säkerhetskopierar först)
+1234|Stoppad: webbplatsen nekade åtkomst ({{exc}}). Redan sparade ögonblicksbilder behålls.
+1235|Hämta från den officiella koreanska MIB-webbplatsen (k-mib.com): videometadata, omslag, avatarer för medverkande, etikettlogotyper och länkar till officiella webbplatser.
+1236|Registrera actor-ID:n från javdb och actress-ID:n från minnano-av som entity_external_ref
+1237|Katalog med javdb-sidcache
+1238|Gransknings-CSV med entity_id och actor_id / actress_id. Kan anges flera gånger.
+1239|Kandidater för externa post-ID:n: {{count}} rader, gransknings-CSV: {{out}}
+1240|  Referenser att lägga till:
+1241|Planerade {{planned}}, skrev {{written}} entity_external_ref-rader. integrity_check={{integrity}}, överträdelser av främmande nycklar {{violations}}
+1242|javdb-sidcache {{cache}}
+1243|javdb-söksidcache {{cache}}
+1244|Entiteten i databasen är ingen skådespelerska
+1245|ID från {{origin}}
+1246|Databasen har redan raden
+1247|ID:t tillhör entitet {{entityId}} i databasen
+1248|Samma ID matchar {{count}} entiteter: {{entities}}
+1249|Inget JAV-katalog-ID. Alla {{count}} videor med kod är FC2.
+1250|Flera personkort matchar: {{ids}}
+1251|Skapa en granskningslista över reklamfiler
+1252|--min-group måste vara minst 2
+1253|Genomsökte {{scanned}} videor
+1254|Matchade {{count}}, totalt {{size}} GB
+1255|  {{level}}: {{count}} objekt  {{size}} GB
+1256|\nFördelning per regel: {{hits}}
+1257|→ {{output}} (bara lista, inga filer raderade)
+1258|Bekräftad
+1259|Misstänkt
+1260|Fyll i ursprunglig bredd och höjd för följda bilder
+1261|Rot för råa svarsarkiv (en underkatalog per källa)
+1262|archives: kontrollera bara arkiv. probe: skicka bara anrop. Som standard båda.
+1263|Bearbeta bara dessa källor. Kan anges flera gånger.
+1264|Bearbeta bara de första N bilderna. 0 betyder alla.
+1265|{{items}} följda poster, {{targets}} bilder saknar mått
+1266|{{count}} rule34.xxx-inlägg med mått i arkiven
+1267|{{position}}/{{total}}: hittade {{found}}, skrev {{written}}
+1268|Hittade {{found}}/{{total}} bilder → {{out}}
+1269|provkörning: {{found}} bilder kan skrivas. Lägg till --apply --backup för att skriva.
+1270|Skrev {{written}} bilder. follow_item {{before}} → {{after}}
+1271|miniatyrbild
+1272|medie-URL
+1273|Upplösaren nekade: {{error}}
+1274|{{via}}: {{error}}: {{detail}}
+1275|Ingen URL att fråga
+1276|Inlägget finns inte i arkivet
+1277|Har redan mått. Oförändrat.
+1278|Webbplatsen saknar videon
+1279|Sidan saknar Inertia-data. Den kan vara blockerad av inloggning eller en kontroll av att du är människa.
+1280|Alla video_id som syns i kommentarer, inte bara de i biblioteket
+1281|Arkiv med råa kommentarer så att en senare tolkningsändring inte kräver ny genomsökning
+1282|Samordnade metadatakandidater för granskning av titlar och taggar
+1283|Utan nätverk: återskapa metadatakandidater enbart från befintlig --log
+1284|Klart: {{count}} FC2-kandidater för metadatafält -> {{metadataLog}}
+1285|{{count}} FC2-videor att hämta
+1286|[{{index}}/{{total}}] Hittades inte {{code}}: {{reason}}
+1287|samling
+1288|inga markeringar för medverkande
+1289|[{{index}}/{{total}}] Hittade {{code}} {{mark}}
+1290|Klart: hittade {{hit}}, saknas {{miss}} -> {{log}}
+1291|Kommentarerna gav {{count}} video_ids, varav {{extra}} ännu saknas i biblioteket -> {{harvest}}
+1292|Hämta FC2-videometadata och mänskligt skapade taggar från kommentarsfälten på fc2cmadb.\n\nFC2 saknar ett kodsystem som JAV. Officiella sidor har bara de titlar säljarna själva skriver och medverkande anges sällan. Värdet hos fc2cmadb ligger i **kommentarsfältet**, där användare under lång tid underhåller två slags taggar.\n\nTaggar för medverkande, `<video_id>　<名前>`, separerade med ett fullbreddsmellanslag. En rad kan lista flera medverkande:\n\n    2724256　未歩なな　皐月\n    1934545　ゆう\n\nLikvärdighetstaggar som kopplar utgåvor av samma innehåll med olika video_ids till varandra:\n\n    3312576-4 = 2471432 = 3090722-1 = 4605413\n\nLikvärdighet är kriteriet för samlingar och huvudskälet till skriptet. `FC2PPV-3312576` är en samling i 21 delar, lagrad lokalt som exempelvis `FC2PPV-3312576-1.mp4`. **Ett samlingsomslag får aldrig användas för varje del** eftersom 21 videor med olika innehåll då skulle visa samma bild. När något bedöms vara en samling lämnas därför `cover_url` tomt och anteckningen anger det, så att delarna använder sina egna miniatyrbilder.\n\nSidorna använder Laravel och Inertia med data i `<script type="application/json">`, så HTML-tolkning behövs inte. Förfrågningarna innehåller cookien som användaren klistrat in i hämtningsinställningarna och ger sidan som den inloggade användaren ser. Tolkning av sid-URL:er, egenskaper och kommentartaggar finns i `peach.sources.fc2cmadb`. Skriptet hanterar bara sammanställning, hämtningstabellen och granskningskandidater.\n\nKommentarer skrivs av anonyma användare och behandlas alltid bara som kandidater. Utdata är en CSV för manuell granskning och sanningsfälten rörs aldrig. När minst två oberoende kommentarer nämner samma medverkande är säkerheten högre. Det registreras i `performer_votes`.\n\n**Bara videosidor som redan finns i biblioteket hämtas, men alla kommentarer på varje sida behålls.** En kommentarsida taggar ofta medverkande för dussintals video_ids, av vilka bara två eller tre matchar lokalt. Att bara behålla matchningarna skulle förlora värdet i kommentarsfältet. Därför skapas tre resultat: en kandidat-CSV per lokalt objekt för granskningssidan, en fullständig CSV sammanställd efter video_id och råa kommentarer som JSONL. Råtexten behålls eftersom reguljära uttryck säkert missar något skrivsätt. Med råtexten behövs ingen ny genomsökning.\n
+1293|Samling med {{count}} fristående delar. Inget omslag angavs.
+1294|Den officiella FC2-sidan har tagits bort
+1295|etikett eller tillverkare är tom
+1296|Inget underlag
+1297|Etiketten "{{label}}" hittades inte i databasen eller dess alias krockar
+1298|Studion "{{studio}}" saknar entitet i databasen. Lägg efter kontroll till --create-makers.
+1299|Etiketten och studion är samma entitet
+1300|Att följa överordnade leder tillbaka till etiketten. En cykel.
+1301|Redan den här studion. Hoppades över.
+1302|Omtilldelad: studioentitet {{current}} → {{studio}}
+1303|Nya entiteter: {{names}}
+1304|Gransknings-CSV: label,maker,evidence
+1305|Skapa studioentiteten när databasen saknar den
+1306|label_maker före skrivning
+1307|label_maker efter skrivning
+1308|Installera granskade uppgifter om vilken studio en etikett tillhör i databasens `label_maker` (ADR-0049).
+1309|källa:kod
+1310|Rotkatalog med inloggningsuppgifter och proxyinställningar, skrivskyddad
+1311|Spela in igen även om en inspelning finns
+1312|Skicka webbplatsens cookies, bara när videosidan kräver inloggning
+1313|Scenarioanteckning som skrivs i inspelningen
+1314|CI spelar bara upp inspelningar och spelar inte in
+1315|Kan inte tolka {{sample}}. Skriv som "source:code", där source är en av {{sources}}.
+1316|Spela in underlag för återuppspelning av källor via nätverket. Kör en riktig `query` för en webbplats och en kod och spara interaktionerna i `tests/fixtures/source-replay/`.
+1317|Inloggningsuppgifter förekommer i en begärans URL
+1318|Tolkningen ändrades när inloggningsuppgifter ersattes. Ett sådant värde nådde ett tolkat fält.
+1319|Inspelningen innehåller fortfarande inloggningsuppgifter eller en lokal sökväg
+1320|CSV med kolumnerna studio och site
+1321|Läs etiketternas officiella webbplatser från databasen, skrivskyddat
+1322|Länkar att granska. Lämna dem till install_entity_links.py efter bekräftat ägarskap.
+1323|Återanvänd rader med kontounderlag. Tomma resultat och fel kontrolleras igen.
+1324|Utdatafiler får inte skriva över indatafilen eller databasen
+1325|Genomsökningstabellen och granskningstabellen måste ha olika sökvägar
+1326|Ursprunglig granskningstabell saknas vid återupptagning. Ta bort --resume för att samla in igen.
+1327|Hittades inte
+1328|Den officiella webbplatsen listar sociala länkar direkt
+1329|Sidan saknar sociala länkar
+1330|Ålderskontroller klarade: {{count}}
+1331|Bekräfta vem som äger kontot
+1332|Hittades inte: HTTP {{status}}
+1333|Hittades inte: omdirigerades från den officiella domänen
+1334|Hittades inte: {{error}}
+1335|Hittades inte: söksidan saknar entydig matchning. Behöver granskas.
+1336|Matchade actress{{foundId}}, {{count}} externa länkar
+1337|Matchade actress{{foundId}}. Profiltabellen saknar externa länkar.
+1338|{{count}} medverkande att kontrollera
+1339|Hittades inte: inget namn kan användas på japanska webbplatser
+1340|Personer med länkar
+1341|Länkrader
+1342|Hämta skådespelerskors sociala medier och byrålänkar från minnano-av.\n\nDe sociala länkar från beeg som användaren efterfrågade saknar källa i databasen. Stash-importen kördes för länge sedan och 567 medverkande fick bara 2 URL:er eftersom lokal Stash aldrig lagrade fälten. minnano-av är för närvarande den enda ingången från ett skådespelarnamn till sociala medier och byråer. `docs/reference-snapshots/minnano-av-official-portraits.md` dokumenterar detta. Sökformuläret för att hitta en sida från namnet var markerat som ej hämtat där. Skriptet hämtar det.\n\n**Bara omdirigeringar är tillförlitliga.** `search_result.php?search_scope=actress&search_word=<name>` har tre utfall. En entydig träff omdirigerar till `actressNNN.html`. Flera eller inga träffar stannar på söksidan med titeln 「「<query>」のAV女優検索結果」. Söksidan innehåller också många `actressNNN.html`-länkar till relaterade skådespelerskor. Att tolka sidinnehållet skulle länka någon annans sociala medier till personen. Signalen finns bara i slutlig URL.\n\nProfiltabellen ser ut som `<td><span>label</span><p>value</p></td>`. Interna länkar är relativa (`actress_list.php?...`) och externa länkar är absoluta URL:er. Så skiljs de åt utan att gissa vilka namn som används.
+1343|{{note}} (provade {{names}})
+1344|inga namn
+1345|  Namnkonflikt väntar på beslut: {{entityId}} {{current}} -> {{target}} ({{resolution}})
+1346|Lokalisera skådespelerskors namn i kodsystemet med kinesisk-japansk mappning
+1347|Källprefix för granskning i CSV:n. Tomt betyder javdb:performer-cn.
+1348|Bearbeta bara detta entitets-ID. Kan upprepas. En mappningsgrupp måste anges i sin helhet.
+1349|Kommaseparerade bedömningsnamn från CSV-kolumnen verdict. Som standard bara ok.
+1350|Granskade {{count}} medverkande. Gransknings-CSV: {{reviewCsv}}
+1351|  Åtgärder:
+1352|  Säkerhetskopierade till {{backup}}
+1353|  Skrivresultat:
+1354|Ange bara en av de två mappningarna. Annars blir det oklart vilken aliasets källa anger.
+1355|--mapping-source måste användas med --mapping-csv
+1356|En mappning kräver --mapping-revision för att alias ska behålla sin källa
+1357|Högsta antal koder att använda som ingång per person
+1358|Kontrollera bara dessa entity_ids (kommaseparerade), för en liten provkörning
+1359|Nya försök
+1360|Hämta skådespelerskors japanska namn och aliaskandidater från javdatabase med databasens egna koder som ingångar.
+1361|Ingen JAV-kod i databasen att utgå från
+1362|{{code}}: videosidan saknar idol-länkar
+1363|{{where}}. Sidans namn matchar också: {{names}}
+1364|Ingen idol på videosidorna matchar personen i databasen
+1365|När det anges, markera i granskningsfilen vad varje etikett har i båda fälten
+1366|Kör bara dessa kataloger. Alla om inget anges.
+1367|Mata bara ut poster som matchar databasen. Som standard inkluderas även omatchade som färdiga importkällor.
+1368|Kataloger
+1369|Totalt
+1370|Matchade mot databasen
+1371|Hämta officiella ordmärken från studiornas och distributionsplattformarnas etikettkataloger och skapa granskningsbara `LOGO_SOURCES`-kandidater.\n\nJAE-omgången i `LOGO_SOURCES` samlades in manuellt från expokatalogen. 26 etiketter kontrollerades visuellt var för sig. Katalogerna kan ha tiotals eller hundratals etiketter. Manuell kopiering är opraktisk, men mängden motiverar inte att bekräftelse hoppas över. Skriptet skapar därför bara kandidater och underlag. En person granskar fortfarande innan något skrivs till `LOGO_SOURCES`.\n\n**Katalogerna anger japanska namn medan databasen ofta har engelska varumärken** (`ムーディーズ` mot `MOODYZ`). Den enda stabila länken är den romaniserade delen av filnamnet, som `aroma.gif`. Matchningen görs därför på fyra sätt och varje kriterium skrivs i granskningsfilens kolumn `how`. Hundratals utan matchning är etiketter som databasen ännu saknar och vars ordmärken nu har en källa. **Granskningsfilen innehåller som standard omatchade poster.** Det är skriptets huvudsakliga resultat. Andras databaser har andra etiketter, så hela katalogen gör att även de kan matcha.\n\nKatalogens ingångspunkt sparas i stället för hundratals bild-URL:er. KMP:s filnamn har tidsstämplar (`file/label_1727404339.png`), så URL:en ändras när etiketten byter logotyp. En ny körning från ingångspunkten hämtar alltid aktuell version.\n\nSkriptet bedömer inte bilder. Kriterier för storlek, innehållsförhållande och kvadratiskt märke jämfört med ordmärke finns redan i `harvest_studio_icons.py`. En andra kopia skulle bara kunna krocka med dem.\n
+1372|Tidigare namn {{blocked}} är en annan byrås nuvarande namn. Inga alias skrevs.
+1373|Skriv planen per byrå som gransknings-CSV
+1374|{{count}} byråer, {{members}} medlemmar, {{sited}} med officiella webbplatser
+1375|  ! {{agency}}: {{note}}
+1376|Skrev: byråer {{agencies}}, alias {{aliases}}, medlemskap {{memberships}}, officiella webbplatser {{sites}}
+1377|Omvandla byrånamn i `entity.metadata_json.agency` till entiteter och medlemskap.\n\nByråer var tidigare bara en sträng i skådespelerskans entitetsmetadata. En sträng kan inte sökas eller öppnas och kan inte besvara den omvända frågan om vilka som ingår i Capsule Agency. Som etiketter och serier är en byrå en huvudidentitet med namn, officiell webbplats och medlemmar. Det enda som saknades var en `kind`. Migration 0025 lade till `agency` och `entity_membership`, och skriptet flyttar de 200 redan hämtade medlemskapen dit.\n\nDen hämtade originaltexten stannar i `metadata.agency`. Den är underlaget, med webbplats och hämtningstid, medan entiteten är slutsatsen. Om båda sparas kan en felaktig slutsats spåras.\n\nParenteser i namn delas enligt en regel. Utanför parenteserna står nuvarande namn och inuti eller efter dem en läsning eller ett tidigare namn, som alltid behålls som alias. `GG(旧・Prime Agency)` har nuvarande namn `GG`, medan en annan `Prime Agency` fortfarande är verksam. Om ett tidigare namn krockar med en annan byrås nuvarande namn skrivs inget alias. Det rapporteras bara för manuell bedömning.\n\nSom standard görs en provkörning. `--apply` kräver även `--backup` eftersom databasen skrivs.\n
+1378|Exportera ett grunddatapaket från enhetens databas
+1379|Paketversion, även andra delen av omgångs-ID:t. Som standard dagens datum.
+1380|Sökväg till offentligt paket. Privata exporter måste ange en sökväg utanför kodförrådet.
+1381|Föregående paket vars samlade återkallelser ärvs. Som standard befintlig utdatafil.
+1382|Monoton revision för format 2. Som standard föregående paket plus ett.
+1383|Granskad JSON-array med uttryckliga återkallelser. Historiska återkallelser ärvs oförändrade.
+1384|Lägg till ett grunddatapaket i enhetens databas
+1385|Sökväg till grunddatapaket
+1386|Validera bara grunddatapaketet utan att öppna databasen
+1387|Indata för återkallelser måste vara en JSON-array
+1388|Grunddataversion {{version}} måste vara nyare än befintliga filens {{current}}. Den beständiga importhistoriken avvisar annat innehåll under samma version. Exportera igen med en ny versionssträng.
+1389|Export och import av grunddatapaket med entitetsfakta (ADR-0073).\n\n    seed_pack.py export --version 2026-10-23.1\n    seed_pack.py validate\n    seed_pack.py import\n    seed_pack.py import --apply --backup peach-data/database/ledger.pre-seed-<timestamp>.db\n\n`export` läser bara databasen och skriver som standard till appresursen `resources/seed/entities.json`, som en underhållare granskar och skickar med utgåvan. Format 2 behåller källans säkerhetsgrad, ärver samlade uttryckliga återkallelser och binder versionen och importuppgiften till en innehållskontrollsumma. Ändrat innehåll måste höja version och revision. Annat innehåll under samma version eller en sänkt revision avvisas. `validate` kontrollerar bara paketet utan att öppna databasen. `import` är som standard en provkörning som bara rapporterar hur mycket som skulle fyllas i. `--apply` kräver även `--backup`. Återställ med `revert_auto_landing.py --source auto:seed`.\n
+1390|Lokalisera seriers huvudnamn med officiellt japanskt underlag
+1391|Granskade {{count}} serier. Gransknings-CSV: {{auditCsv}}
+1392|asset.series skiljer sig från huvudlänken till serien: {{assets}}
+1393|Huvudnamnet saknar kvarvarande latinska bokstäver
+1394|Inget verifierbart officiellt japanskt serienamn
+1395|Koder i samma serie ger flera japanska namn: {{names}}
+1396|Det officiella japanska namnet matchar nuvarande huvudnamn
+1397|En huvudentitet med det japanska namnet finns redan
+1398|Det officiella japanska underlaget är entydigt
+1399|Ingen användbar avatar-URL
+1400|Etiketter som saknar logotyp. Måste ha en studio-kolumn.
+1401|CSV med studio,handle-mappning. Inget löses utan den.
+1402|Gissa kontonamn från etikettnamn. Utdata markeras alltid needs_confirmation.
+1403|Utdatakatalog. Som standard studio-logos/ bredvid utdatafilen.
+1404|Inget socialt kontonamn hittades för studion
+1405|Kunde inte hitta en avatar-URL
+1406|Bildhämtningen misslyckades: {{error}}
+1407|Kunde inte läsas som bild
+1408|Kunde inte skapa en kvadratisk bild
+1409|Samma innehåll som den installerade logotypen
+1410|Samma innehåll som {{studio}}
+1411|Registrera eller avregistrera LaunchAgent för Peachs menyradsobjekt
+1412|plist: {{target}} ({{state}})
+1413|Inläst
+1414|Inte inläst
+1415|Avregistrerade {{label}}
+1416|peach-tray hittades inte: {{tray}} (kör pip install -e . först)
+1417|Tog bort äldre LaunchAgent {{label}}
+1418|launchctl bootstrap misslyckades: {{stderr}}
+1419|Registrerade och startade {{label}} (användare {{user}})
+1420|  plist: {{target}}
+1421|  Logg: {{log}}
+1422|  Stoppa: launchctl bootout {{domain}}/{{label}}
+1423|finns
+1424|saknas
+1425|Måletiketter
+1426|logotyprader
+1427|Nekad av porträttkontrollen
+1428|Porträttkontrollen är inte aktiv
+1429|Installerad
+1430|Sociala avatar-URL:er som en inloggad person hittat, med databasnamn som nyckel
+1431|Bearbeta bara dessa, efter canonical_name
+1432|Vilken sorts företagsmärken som fylls i under körningen
+1433|Hoppa över ansiktsdetektering, bara när modellen saknas och en granskningsfil ändå behövs
+1434|Skriv installerbara kandidater som <safe>.icon.img / <safe>.logo.img
+1435|Kommandoradsingång för att fylla i etikett- eller byrålogotyper. Alla kriterier finns i `peach.studio_icons`.\n\nSom standard skapas bara en gransknings-CSV och kandidat-PNG-filer utan att den installerade katalogen ändras. Bara `--install` skriver `<safe>.icon.img` och `<safe>.logo.img`. `<safe>.img` skrivs bara om den saknas, och en befintlig fil lämnas byte för byte orörd. Nya etiketter behöver inte detta. Bearbetningsuppgifternas uppföljning fyller automatiskt i dem med samma kriterier (ADR-0052). Ingången behålls för äldre data, byte till en angiven källa och byråer.\n
+1436|--apply kräver --batch som börjar med {{source}}@. Återställningar använder prefixet.
+1437|Insamling kräver --cache för att behålla råa sidor
+1438|Hämta offentliga företagsprofiler en i taget. Som standard skapas bara granskningsbar JSON utan databasskrivning.\n\nVid skrivning med `--input` körs kriterierna om mot den ursprungliga sidcachen i manifestet och bara fakta från omkörningen skrivs. Sidan måste vara ett HTTP 200-svar från hämtaren på företagets registrerade officiella webbplats. Manifestets `aliases`, `links`, extra tredjepartssidor och manuella slutsatser skrivs aldrig.\n
+1439|Ingen nåbar bekräftad officiell webbplats. Arkiverade webbplatser granskas separat.
+1440|Den officiella webbplatsen omdirigerar till en annan domän. Identiteten behöver granskas.
+1441|Entiteten saknas eller är ingen studio eller byrå
+1442|Högst 16 per körning
+1443|Omgången sparas i omslagens sidofiler. revert_auto_landing.py återställer hela omgången med den.
+1444|Anropsintervallet måste vara minst 1 sekund
+1445|Omgången måste börja med {{source}}@
+1446|Behåll Babepedia-avatarkandidater och exakt matchande officiella videoomslag för angivna medverkande.\n\nEn avatar installeras automatiskt bara när Babapedias huvudbild matchar ansiktet på hennes solovideoomslag. Konton behålls alltid bara som kandidater. Omslagens sidofiler registrerar `source` och `batch`, och `revert_auto_landing.py --source auto:western-artwork` återställer dem per omgång.\n
+1447|Avatarer installeras inte automatiskt för konton. Behålls som kandidater.
+1448|Officiellt omslag hittades inte: ingen entydig matchning av namn och datum
+1449|Innehållet i det officiella cloudflared-arkivet matchar inte
+1450|cloudflared-versionen matchar inte
+1451|cloudflared-licensen hittades inte
+1452|cloudflared-manifestet matchar inte den låsta utgåvan
+1453|Hämta den låsta officiella cloudflared-versionen för macOS, verifiera arkivet och behåll licensen.
+1454|Innehållet i det officiella Sparkle-arkivet matchar inte
+1455|Sparkle-manifestet matchar inte den låsta utgåvan
+1456|Sparkle-ramverket saknas eller innehåller fortfarande XPC-tjänster
+1457|Extrahera även generate_appcast och sign_update
+1458|Hämta låst officiell Sparkle 2, ta bort XPC-tjänster som appar utan sandlåda inte behöver och ad hoc-signera på nytt inifrån och ut.
+1459|Hämtningar med standardbiblioteket stöder inte SOCKS-proxy. Använd HTTP-proxy eller kör i en miljö med httpx.
+1460|På plattformen kan bara rclone installeras via --rclone-only och arkitekturen måste vara amd64 eller arm64
+1461|SHA-256 för officiell CLI matchar inte: {{name}}
+1462|Den officiella CLI-arkivfilen saknar binärfilen: {{name}}
+1463|Verifierad låst CLI: {{name}}
+1464|Hämta låsta CLI-versioner från officiella utgåvesidor, verifiera SHA-256 och extrahera angivna binärfiler.
+1465|Tillämpning kräver en skapad --plan
+1466|Skrivning av profiler ändrade integriteten eller främmande nycklar
+1467|Varje körning tar 1–16 medverkande och anropsintervallet måste vara minst 1 sekund
+1468|Läs Babepedia-profiler för angivna medverkande och verkliga personkonton och skapa en plan eller fyll tomma databasfält efter säkerhetskopiering.
+1469|Personen saknas eller är varken medverkande eller konto
+1470|Manuellt funnen studio,site-tabell. Har företräde framför härledda domäner.
+1471|Bearbeta bara dessa etiketter efter canonical_name. När de anges ignoreras videoantal.
+1472|Kommandoradsingång för att hitta etiketters officiella webbplatser. Alla kriterier finns i `peach.studio_sites`.\n\nDen skapar en gransknings-CSV med både `ok` och `weak` för manuell kontroll. Installation i databasen sker via `install_entity_links.py`. Nya etiketter behöver inte detta. Bearbetningsuppgifternas etikettuppföljning registrerar `ok`-resultat direkt med samma kriterier (ADR-0052). Ingången behålls för äldre data och manuellt hittade URL:er via `--seeds`.\n
+1473|--apply kräver --batch som börjar med script:fc2-seller@
+1474|Integritetskontrollen efter skrivning av säljare misslyckades
+1475|Fyll i FC2-säljarlistan från befintliga FC2-källcacher. Som standard visas en förhandsvisning och skrivning kräver säkerhetskopia.
+1476|SHA-256 för {{name}} matchar inte: förväntade {{sha256}}, fick {{actual}}
+1477|Hämta ansiktsmodellerna YuNet och SFace med licenser, verifiera varje SHA-256 och placera dem i utgåvepaketets modellkatalog.\n\nWindows-byggen lägger dem i `tools/face-models` under programkatalogen, macOS i `Peach.app/Contents/Resources/tools/face-models`. Vid körning använder `peach.face_detect.bundled_model` denna kopia. Docker-avbildningen hämtar dem i Dockerfile från samma URL:er och hashar. Hämtningar hamnar först i en cachekatalog. Filer med matchande hash hämtas inte igen.\n
+1478|Isolerade Python-beroenden för OCR
+1479|Efter incheckning, förkontroll (arbetskatalogens rot, PowerShell 7): {{command}}
+1480|Test: {{command}}
+1481|Leverera genom att pusha arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.
+1482|{{command}} avslutningskod {{code}}\n{{detail}}
+1483|Grenen ändrar inget känt manifest (kända: {{known}})
+1484|Grenen ändrar {{count}} manifest samtidigt. Ta in dem ett i taget: {{manifests}}
+1485|Grenen ändrar filer utanför manifestet: {{files}}
+1486|PR #{{pr}} är {{state}}, inte OPEN
+1487|origin/{{branch}} och aktuell gren ändrar samma ställe. Trevägssammanslagningen lämnade konflikter.
+1488|--co-author måste se ut som Tool (Model Version) <vendor noreply>, exempelvis {{example}}
+1489|Ombygget av PR #{{pr}} berörde filer utanför manifestet och härledda artefakter. Granska dem först: {{files}}
+1490|Lös konflikter: {{files}}
+1491|Bygg om eller kontrollera: {{command}}
+1492|, tillsammans med härledda artefakter som ombygget ändrade (se git status)
+1493|Kör --all-open --apply igen. Redan intagna hoppas över.
+1494|Efter push till master, stäng var och en:
+1495|Lägg till --apply för att ta in och checka in dem en i taget
+1496|Dependabot-PR-nummer
+1497|Dependabot-grenens namn. Hoppar över gh-frågan.
+1498|Ta in alla öppna Dependabot-PR:er i stigande nummerordning
+1499|Lägg till och checka in. Som standard listas bara planen.
+1500|Medförfattare för incheckningen, exempelvis Claude Code (Opus 5) <noreply@anthropic.com>
+1501|Det här är huvudutcheckningen som bara integrerar. Kör först `scripts/agent_worktree.py create --agent <name> --task deps-<package>`.
+1502|Arbetskatalogen är inte ren. Intagningen skriver ombyggda artefakter där. Lägg undan ändringarna först.
+1503|Ändringarna är inte köade för incheckning. Ångra med `git restore -- {{files}}` eller lägg till --apply för att checka in.
+1504|Stäng efter push till master: {{command}}
+1505|Ta in Dependabot-uppgraderingar av manifest i en lokal gren och bygg om härledda artefakter. Som standard listas bara planen. `--apply` checkar in.
+1506|Arbetsgrenen ändrades under förkontrollen. Försök igen.
+1507|Arbetsgrenen ändrades under verifieringskontrollen. Försök igen.
+1508|Arbetskatalogen som verifieras måste vara ren
+1509|Målgrenen har gått vidare. Ombasera i arbetskatalogen och verifiera sedan med auto.
+1510|{{count}} incheckningar efter {{branch}}. integrate ombaserar, verifierar igen och pushar när låset hålls. Du behöver därför inte ombasera och verifiera igen själv.
+1511|Test-körningen för incheckningen i pull-begäran misslyckades: {{url}}. Rätta först eller kör bara om misslyckade jobb om felet var tillfälligt.
+1512|Arbetskatalogen ändrades under metadatakontrollen. Försök igen.
+1513|CI-testbevis saknas eller är ogiltigt: {{error}}
+1514|Ingen giltig testpost. Kör auto via den gemensamma testingången eller ange en lyckad Test-körning med ready --ci-run.
+1515|Arbetskatalogen ändrades under verifieringskontrollen. Försök igen.
+1516|Kunde inte hämta PR: {{error}}
+1517|PR-svaret är inte giltig JSON
+1518|PR-svaret har ogiltiga fält
+1519|PR-svaret har en ogiltig URL
+1520|PR-status är {{state}}. En leverans-PR måste vara öppen och vänta på sammanslagning.
+1521|PR-incheckningen matchar inte arbetsgrenen. Pusha aktuell incheckning först och kontrollera dess CI.
+1522|PR:s basgren är inte {{branch}}
+1523|PR-beskrivning
+1524|incheckning {{sha}}
+1525|{{name}} ({{problems}})
+1526|Offentlig text listar biblioteksdetaljer i stora mängder. Skriv om PR-beskrivningen eller incheckningsmeddelandet före sammanslagning: {{items}}
+1527|PR-beskrivningen använder interna termer som externa läsare inte förstår ({{terms}}). {{hint}}. Skriv om den före sammanslagning.
+1528|De delar som grenen påverkar ändrades medan den väntade på integrering. Grenen ändrades inte. Försök igen.
+1529|En annan uppgift integrerar eller kör hela testsviten ({{holder}}). Grenen ändrades inte. Vänta och försök igen.
+1530|Arbetaren måste ha exakt en ren, registrerad arbetskatalog
+1531|Målgrenen gick vidare och automatisk ombasering fick konflikter, så den återställdes. Lös konflikterna i arbetskatalogen och verifiera igen.
+1532|build(web): bygg om frontendpaketet på huvudgrenen
+1533|docs(changelog): slå ihop upprepade grupper i avsnittet Unreleased
+1534|Ombygget av frontendpaketet efter ombasering misslyckades. Grenen är ombaserad men inte pushad. Logg: {{log}}
+1535|Målgrenen gick vidare. Arbetsgrenen ombaserades på {{branch}}. Verifierar igen medan låset hålls.
+1536|Push av den ombaserade arbetsgrenen misslyckades: {{error}}
+1537|Ny verifiering efter ombasering misslyckades. Grenen är ombaserad men inte pushad. Logg: {{log}}
+1538|Efter push har PR:s huvud ännu inte nått den ombaserade incheckningen. Försök integrera senare.
+1539|Integreringens arbetskatalog ändrades under verifieringskontrollen. Försök igen.
+1540|Inte tillgängligt: psutil saknas i aktuell virtuell miljö. Kör först uv sync --locked --all-extras.
+1541|Kan inte avgöra om en process använder den ({{reason}})
+1542|Processer använder den fortfarande (PID {{pids}}), troligen en session, terminal eller tjänst
+1543|build/ innehåller fortfarande arbetsfiler (loggar, rapporter, underlag). Efter 7 inaktiva dagar flyttas de till attic och arbetskatalogen frigörs.
+1544|Avregistrerad, men katalogen kan inte raderas. Radera manuellt när inget använder den: {{left}} ({{why}})
+1545|En avregistrerad katalog har fortfarande filer. Radera manuellt när inget använder den.
+1546|Kan inte radera katalogen: {{left}}
+1547|Arbetskatalogen har ett manuellt lås
+1548|Arbetskatalogen är låst av en aktiv uppgift
+1549|Grenen har inte slagits ihop med {{branch}}
+1550|Arbetskatalogen har oincheckade ändringar
+1551|Kunde inte verifiera arbetskatalogens status ({{reason}})
+1552|Git rapporterade en annan utcheckning eller ett annat kodförråd
+1553|En annan rensning av arbetskataloger pågår
+1554|Grenen {{branch}} måste identifiera exakt en registrerad arbetskatalog
+1555|Byt till en annan utcheckning innan arbetskatalogen rensas
+1556|Bygg- eller arkivsökvägen pekar utanför förväntad katalog
+1557|Kontrollera bara arbetskatalogen på grenen och arkivera dess sessionsfiler vid tillämpning
+1558|Återanvänd en betrodd GitHub Test-körning för samma incheckning
+1559|Frigör faktiskt. Utan flaggan rapporteras bara resultatet.
+1560|Lista processer som fortfarande lever under de två arbetskatalogrötterna. Rapportera bara, stoppa dem inte.
+1561|Manifestet för amane-körmiljön matchar inte utgåvans låsfil
+1562|Ogiltig typ av amane-körmiljö
+1563|amane-programfilen måste ligga i körmiljökatalogen
+1564|Byggarbetskatalogen måste ligga utanför distributionskatalogen
+1565|En distributionskatalog som inte är tom måste innehålla en amane-körmiljö av samma typ
+1566|Bygget av amane-körmiljön kräver uv
+1567|SHA-256 för beroendets källa matchar inte: {{name}}
+1568|amane-körmiljöns egenkontroll matchar inte: {{report}}
+1569|Bygg en fristående amane-körmiljö från bryggans låsfil med licenser och låst källkod.
+1570|Skapa storleken för härledda entitetsbilder på indexsidan
+1571|{{count}} entitetsbilder
+1572|Original {{source}} MB, härledda {{derived}} MB, sparar {{saved}}%
+1573|{{count}} bilder kunde inte förminskas. Dessa celler använder originalen.
+1574|npm hittades inte. Frontendpaketen (frontend/) måste byggas om före paketering. Installera Node 24+ först.
+1575|Fortfarande ingen {{path}} efter bygget
+1576|Bygg .app-skalet för macOS menyradsobjekt
+1577|peach-tray hittades inte: {{path}} (kör pip install -e . först)
+1578|Byggde {{path}}
+1579|  Dubbelklick startar bara LaunchAgent. Registrera den först:
+1580|Måste kompileras på macOS
+1581|SHA-256 för cachad källa matchar inte
+1582|Medieverktyget beror på ett dynamiskt bibliotek utanför systemet: {{library}}
+1583|Källans SHA-256 matchar inte: {{name}}
+1584|Kompilera självständiga macOS-medieverktyg från låst källkod och behåll all motsvarande källkod.
+1585|Appen innehåller ingen Mach-O-programfil
+1586|Kunde inte avgöra lägsta macOS-version för de medföljande binärfilerna
+1587|macOS-appen måste byggas på macOS
+1588|Målarkitekturen måste matcha aktuell Python. Bygg med arm64- eller x86_64-Python och matchande beroenden.
+1589|Bygg bara den fristående appen
+1590|Utgåvebygge: misslyckas om Sentry-DSN saknas
+1591|Appens programfil hittades inte: {{path}}
+1592|Bygg macOS-appen med dess Python-körmiljö och diskavbildningen för dra-och-släpp-installation.
+1593|{{days}} dagar sedan senaste utgåvan, med {{entries}} användarsynliga ändringar som väntar
+1594|{{entries}} poster överskrider redan veckogränsen. Ingen anledning att vänta ut cykeln.
+1595|Det finns {{groups}} poster som inte väntar på cykeln
+1596| ({{count}} till)
+1597|Avsnittet {{version}} i {{file}} har fortfarande poster utan områdesnamn: {{preview}}{{remainder}}
+1598|Avsnittet {{version}} i {{file}} har poster utan källnummer. Avsluta varje med (#issue or PR number): {{preview}}{{remainder}}
+1599|Avsnittet {{version}} i {{file}} har poster som bara hänvisar till separat utgivna kodförråd (användarskript, webbplats, demosajt). Registrera dem i respektive kodförråds ändringslogg. Om även Peach ändrades ska Peach-ändringen beskrivas med ett Peach-nummer: {{preview}}{{remainder}}
+1600|{{version}}: {{line}}…
+1601|{{file}} har poster där kinesiskan är över {{limit}} tecken eller engelskan över {{english_limit}}. Skriv om varje till en mening: {{preview}}{{remainder}}
+1602|Avsnittet {{version}} i {{file}} har rader som inte är skrivna som `English / 中文` eller där engelskan fortfarande är TODO: {{preview}}{{remainder}}
+1603|{{file}} saknar avsnittet {{version}}, så utgåvetexten kan inte skapas
+1604|{{file}} saknar länken `[{{version}}]:` längst ned, så utgåvetexten kan inte länka till alla ändringar
+1605|{{file}} har redan ett avsnitt för {{version}}
+1606|{{file}} saknar avsnittet `## [{{unreleased}}]`
+1607|Avsnittet {{unreleased}} är tomt. Utgåvan har inga ändringar att registrera.
+1608|{{file}} saknar länken `[{{unreleased}}]:`
+1609|Incheckningsintervall. Som standard från senaste versionstaggen till HEAD.
+1610|Färdigställ avsnittet {{unreleased}} som den här versionen
+1611|Skriv till {{file}}
+1612|Skriv ut utgåvetexten för versionen
+1613|Skriv ut utgåvetexten eller granskningslistan till den här UTF-8-filen
+1614|Slå ihop upprepade grupper i avsnittet {{unreleased}}, sortera dem och skriv tillbaka filen
+1615|Städade avsnittet {{unreleased}} i {{file}}
+1616|Avsnittet {{unreleased}} i {{file}} är redan ordnat. Inget ändrades.
+1617|Skriv ut granskningslistan för att jämföra versionen med senaste publicerade utgåvan
+1618|Läs ändringsloggen från utgåvans incheckning när den förbereds för taggning
+1619|Utgåvenoteringarna för {{version}} upprepar poster. Slå ihop dem: {{preview}}{{remainder}}
+1620|Ändringsloggen för {{version}} behöver fortfarande granskas. Skapa listan med scripts/changelog.py --review {{version}} --to {{path}} och fyll sedan i change för varje post.
+1621|Ändringsloggen för {{version}}, kandidatincheckningen eller utgåvans baslinje ändrades. Skapa om och slutför granskningslistan.
+1622|Ändringsloggen för {{version}} har poster utan registrerad ändring från publicerad baslinje: {{preview}}{{remainder}}
+1623|Inga användarsynliga ändringar ännu.
+1624|--apply kräver --release
+1625|Avsnittet {{unreleased}} i {{file}} är nu {{version}}. Kontrollera formuleringarna.
+1626|Utgåvetexten skapades inte
+1627|Ändringsloggen uppdaterades inte
+1628|{{what}}: {{error}}
+1629|Ändringslogg: skapa utkast från Conventional Commits och färdigställ avsnittet Unreleased vid utgåva.\n\nFormatet följer Keep a Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/) och versionsnumren följer Semantic Versioning 2.0.0 (https://semver.org/spec/v2.0.0.html). `## [Unreleased]` finns alltid, varje utgåva får ett avsnitt `## [X.Y.Z] - YYYY-MM-DD`, grupprubrikerna är fasta och jämförelselänkarna finns längst ned.\n\nUtkastet grupperar incheckningar efter ämne och en person måste skriva om texten så att användarna förstår den. Specifikationens första princip är att ändringsloggen skrivs för människor och inte är en dump av `git log`. Incheckningar som bara berör utvecklingsprocessen (`docs`, `test`, `chore`, `refactor`) tas inte med. Vid utgåvan flyttas det mänskligt bearbetade innehållet i Unreleased till versionsavsnittet i sin helhet. Utkastet används bara om avsnittet är tomt.\n\nVarje post har också en områdestagg. Grupprubriker sorterar efter ändringens art och taggar efter området användaren ser. Kända scopes ersätts automatiskt med taggar. Utkast med engelskt scope väntar på att någon väljer en tagg.\n\nVarje rad har engelska först och kinesiska sedan, åtskilda med ` / `:\n`- **Playback**: English (#1). / **播放**：中文（#1）。` Utgåvenoteringar och appens ändringslogg delar varje rad vid första ` / `.\n\n    python scripts/changelog.py                                # skapa utkast för ej utgivet intervall\n    python scripts/changelog.py --range v0.16.0..v0.27.1       # skapa utkast för valfritt intervall\n    python scripts/changelog.py --release 0.30.0 --apply       # färdigställ Unreleased som 0.30.0\n    python scripts/changelog.py --notes 0.30.0 --to NOTES.md   # skapa utgåvenoteringar för versionen\n
+1630|väntande incheckning
+1631|Rader med Co-Authored-By måste ligga tillsammans i ett block sist i incheckningsmeddelandet, utan tomrader mellan dem.
+1632|Kunde inte hämta resultatet av incheckningskontrollen: {{error}}
+1633|Kontrollera formen på slutraderna i incheckningar på grenarna agent/*.
+1634|rad
+1635|byte
+1636|{{name}}: ändringshistorik för {{unit}}-budgeten saknas
+1637|{{name}}: {{unit}}-budgeten {{value}} överskrider taket {{ceiling}} ({{date}})
+1638|{{name}}: {{previous}} → {{value}} ({{date}}) höjer {{unit}}-budgeten. Ange varför innehållet inte kan flyttas till docs/ eller en färdighet.
+1639|SKILL.md-budgeten {{value}} överskrider taket {{ceiling}}
+1640|Bytebudgeten för SKILL.md, {{value}}, överskrider taket {{ceiling}}
+1641|Beskrivningsbudgeten {{value}} överskrider taket {{ceiling}}
+1642|{{name}}: filen saknas
+1643|{{name}}: {{count}} rader, över budgeten på {{budget}} rader
+1644|{{name}}: {{size}} byte, över budgeten på {{budget}} byte
+1645|{{name}}: rad {{number}} har {{length}} tecken, över radgränsen {{limit}}
+1646|{{name}}: {{size}} byte, över färdighetens budget på {{budget}} byte
+1647|{{name}}: {{count}} rader, över färdighetens budget på {{budget}} rader
+1648|{{name}}: metadatahuvud inom --- saknas
+1649|{{path}}: namnet `{{name}}` matchar inte katalognamnet `{{directory}}`
+1650|{{name}}: beskrivning saknas
+1651|{{name}}: beskrivningen har {{length}} tecken, över {{limit}}
+1652|{{name}}: raden `最后复核：YYYY-MM-DD` saknas
+1653|{{name}}: `最后复核` är inget giltigt datum
+1654|Indexet i AGENTS.md pekar på en saknad färdighet: {{item}}
+1655|Färdigheten finns inte i indexet i AGENTS.md: {{item}}
+1656|Kontrollera struktur, budgetar och granskningsdatum för kontextfiler
+1657|Kodförrådets rot
+1658|[error] {{problem}}
+1659|[overdue] {{name}}: {{days}} dagar sedan senaste granskningen, över {{limit}} dagar. Granska eller avveckla.
+1660|Kontextbudgetens kontroll godkändes: {{skills}} färdigheter, {{entries}} ingångsfiler.
+1661|{{path}}:{{line}}: {{severity}}: "{{term}}" — {{message}}
+1662|Kan inte tolka Python-texten
+1663|Textkontroll: {{errors}} fel, {{review}} poster för manuell granskning.
+1664|Kontrollera texter i Python, HTML och dokument. JS/TS täcks av frontendens syntaxkontroll.
+1665|Verifiera att peach.local kan slås upp i LAN
+1666|mDNS-namn, standard peach
+1667|Adress som väntas svara, kontrolleras när den anges
+1668|{{hostname}}: inget svar
+1669|  Om tjänsten körs men inget svarar, kontrollera först behörigheten för lokalt nätverk eller bekräfta att dns-sd används
+1670|{{hostname}}: {{addresses}}
+1671|  Namnkonflikt: flera datorer annonserar samma namn. Kör en i taget eller byt namn med PEACH_MDNS_NAME.
+1672|  Förväntade {{address}}, men den finns inte bland svaren
+1673|{{name}}: lägsta Python-version måste vara {{floor}}
+1674|{{name}}: språklänk till {{counterpart}} saknas
+1675|Nekad: aktuell SHA-256 matchar inte --expected-sha256
+1676|Nekad: aktuell revision matchar inte --expected-revision
+1677|Kontrollera skrivskyddat om uppströmskällan ändrats
+1678|Kontrollera bara denna frekvens. Som standard kontrolleras allt utom manuellt.
+1679|Visa skillnaden när den gamla texten finns i lokal cache
+1680|Uppdatera posten efter manuell granskning och skriv aktuell text till lokal cache
+1681|{{label}} kan inte entydigt lösa {{ref}}
+1682|{{id}} ska låsa exakt en sha i {{manifest}}, men det finns {{count}}
+1683|Dubbelt käll-ID: {{id}}
+1684|Git-revisionen för {{id}} är ingen fullständig incheckning med 40 tecken
+1685|Frekvensen för {{id}} måste vara en av {{cadences}}
+1686|{{id}} skiljer sig vid varje hämtning och saknar Git-revision, så den kan bara kontrolleras manuellt
+1687|En låst beroendepost är ogiltig: {{error}}
+1688|Fel: {{problem}}
+1689|Okänd källa: {{source}}
+1690|Uppströms har ändrats: {{id}}\n  låst {{pinned}}, uppströms {{live}}\n  jämförelse {{compare}}
+1691|Oförändrat: {{id}}, låst revision är uppströms {{live}}
+1692|Uppdaterad: {{id}}\n  SHA-256 {{pinned}} -> {{live}}
+1693|, samma innehåll, revisionen flyttad till {{revision}}
+1694|, revision {{revision}}
+1695|Oförändrat: {{id}}, SHA-256 {{sha256}}{{suffix}}
+1696|Okänd källa: {{source}}. Låsta beroenden uppgraderas i manifestet, inte via accept.
+1697|Låste {{id}}. Steget ändrade ingen Peach-implementation.
+1698|Kontrollen misslyckades: {{error}}
+1699|Kontrollera om registrerade referenskällor ändrats. Kodförrådet lagrar ingen tredjepartstext.\n\nVarje källa har en nivå enligt `cadence`. `weekly` täcker uppströmskällor som Peach använder direkt eller kopierar ordagrant och kontrolleras med veckans Dependabot-uppdateringar. `monthly` täcker designriktlinjer och algoritmreferenser. `quarterly` täcker liknande produkters README-filer och sparas till fullständiga researchomgångar. `manual` kontrolleras bara med `--source`. `volatile` markerar webbsidor vars byte skiljer sig vid varje hämtning. De matchas bara efter Git-revision. `pins` är körberoenden låsta i manifestet med en 40 tecken lång sha, som Dependabot inte kan höja. Skriptet rapporterar om uppströmskällan gått vidare. Gammal text för radjämförelse cachas bara i den lokala Peach-datakatalogen, och källor vars författare valt bort detta hoppas alltid över.\n
+1700|Krävs när licensfilen ändrats: den nya SPDX-identifieraren, eller NONE om ingen finns
+1701|Käll-ID:n får bara använda små bokstäver, siffror, punkter och bindestreck: {{id}}
+1702|{{id}} har okända fält: {{fields}}
+1703|{{id}} har fortfarande ett snapshot-fält. Kodförrådet lagrar inte längre tredjepartstext, så egna underlagsanteckningar använder note.
+1704|Anteckningen för {{id}} finns inte: {{path}}
+1705|SHA-256 för {{id}} består inte av 64 hexadecimala tecken
+1706|{{id}} skiljer sig vid varje hämtning och kan inte ha en lagrad SHA-256
+1707|{{id}} saknar SHA-256. Bara manuella källor får sakna baslinje.
+1708|{{id}} saknar licenspost. Skriv NOASSERTION om den inte kan verifieras eller NONE om kodförrådet saknar licensfil.
+1709|{{id}} kommer från GitHub och måste registrera licensfilen vid sin revision (null om ingen finns)
+1710|Licensfilen för {{id}} behöver en sökväg och en 40 tecken lång blob
+1711|{{id}} har valt bort spårning och behåller bara id, name, url och opted_out. Extra fält: {{fields}}
+1712|{{id}} är samma kodförråd som {{opted_out}}, som valt bort spårning, och får inte registreras igen
+1713|Författaren till {{id}} bad att spårningen skulle upphöra ({{issue}}). Källan kontrolleras eller godkänns inte.
+1714|  jämför {{url}}
+1715|  Licensfilen ändrades: registrerad {{license}}, aktuell {{file}}. Registrera den nya licensen med accept --license efter kontroll.
+1716|  Ingen gammal cachad text på den här datorn matchar registrerad hash. Bara hash och länkar finns.
+1717|Nekad: licensfilen ändrades. Ange den nya licensen med --license.
+1718|Obs: ingen Peach-datakatalog hittades, så lokal cache skrevs inte. Posten uppdateras ändå.
+1719|Bildcachen för det verkliga exemplet hittades inte. Det kan inte användas för godkännande av bildgränssnittet.
+1720|Förhandsvisningskopian måste vara oberoende av ursprunglig datarot
+1721|Källmanifestet för det verkliga exemplet hittades inte. Det kan inte användas för användargodkännande.
+1722|Källmanifestet för det verkliga exemplet saknar ursprunglig databassökväg
+1723|Manifestet matchar inte den angivna ursprungliga databasen
+1724|Exemplet har video-entitetslänkar som saknas i ursprungsdatabasen
+1725|Källmanifestet saknar giltiga antal
+1726|Antalen i källmanifestet matchar inte det faktiska exemplet
+1727|Bildcachens källa hittades inte: {{path}}
+1728|Bildcachen matchar inte ursprungsdata: {{path}}
+1729|Det verkliga exemplet saknar rader i {{table}}
+1730|Ursprungsraden för {{table}} {{id}} hittades inte
+1731|{{table}} {{id}} skiljer sig från ursprungsdatabasen: {{fields}}
+1732|Verifiera datamanifest, verkliga postkällor och oberoende cache för en förhandsvisning för användargodkännande.
+1733|Webbläsarmatrisen behöver testfiler och ett positivt antal delar
+1734|Verifieringsplanen saknar obligatoriska jobb
+1735|Ingen nyligen lyckad Test-körning på master är en föregångare till aktuell incheckning
+1736|Att skapa en plan kräver --event och --base
+1737|Okänd verifieringsfas: {{phase}}
+1738|Verifieringsjobben misslyckades: {{jobs}}
+1739|Ingen verifieringsplan skapades. Föregående jobb misslyckades: {{jobs}}
+1740|Ingen verifierad baslinje hittades. Använder hela testsviten: {{error}}
+1741|Inget testbevis hittades för samma innehåll i pull-begäran. Kör som vanligt: {{error}}
+1742|Innehållsträdet i sammanslagningens incheckning godkändes redan i pull-begäran. Återanvänder testbeviset: {{url}}
+1743|Bygg CI-matrisen från verifierad baslinje och incheckningens påverkan. Okänt omfång och manuella körningar använder hela testsviten.
+1744|Testbevis skapas bara av jobbet Test plan
+1745|Det aktuella körningsförsöket saknar ett giltigt testbevis
+1746|Testbevisets artefakt har löpt ut
+1747|Kontrollsumman för det hämtade testbeviset matchar inte
+1748|Testbevisets artefaktinnehåll är ogiltigt
+1749|Testbeviset matchar inte artefaktens försöksnummer
+1750|Test-körningen måste komma från samma kodförråd och incheckning och lyckas helt
+1751|CI-testbevisets giltighetstid har gått ut
+1752|Testbeviset eller körprotokollet ändrades. Kör den formella lokala verifieringen den här gången.
+1753|Testbeviset matchar inte körningens identitet eller levererat innehåll
+1754|Testbevisets baslinje, plan eller omfång matchar inte
+1755|CI-testets omfång täcker inte aktuell leverans
+1756|CI saknar en obligatorisk plattform, del eller lyckad sammanfattning
+1757|Aktuellt CI-försök har misslyckade, avbrutna eller ofärdiga jobb
+1758|CI-körningens ID måste vara ett positivt heltal
+1759|Kunde inte hämta hela CI-jobblistan
+1760|Körnings-ID:t i CI-kvittot är ogiltigt
+1761|Verifiera testbevis på flera plattformar för identiskt innehåll med GitHub-körningar, jobb och kontrollsummor.
+1762|Incheckningen "{{label}}" behöver en Co-Authored-By med verktyg och modell, exempelvis {{example}}
+1763|Medförfattaren "{{value}}" för incheckningen "{{label}}" är felaktig. Formatet ska vara Tool (Model Version) <vendor noreply>, exempelvis {{example}}.
+1764|I medförfattaren för incheckningen "{{label}}" är verktyget "{{tool}}" inte registrerat. Registrerade: {{tools}}
+1765|I incheckningen "{{label}}" måste medförfattaradressen för {{tool}} vara {{expected}}, inte {{actual}}
+1766|GitHub-artefakters omdirigeringar måste använda HTTPS
+1767|Befordran från GitHub kräver uttryckligt kodförråd och fullständig incheckning
+1768|Ingen utgåverepetition på master hittades för samma incheckning
+1769|Utgåverepetitionen på master har ännu inte lyckats
+1770|Repetitionen saknar ett obligatoriskt bygge eller godkännande av fristående artefakt
+1771|Kandidatartefakter har löpt ut, saknas eller saknar kontrollsumma. Kör repetitionen igen.
+1772|Kandidatens ZIP innehåller en ogiltig sökväg
+1773|En sökväg i kandidatens ZIP går utanför målet
+1774|Kandidatfiler har samma namn men olika innehåll
+1775|Den hämtade artefaktens SHA-256 matchar inte repetitionen
+1776|Avbildningstaggen matchar inte utgåvans incheckning eller version
+1777|Avbildningens arkitektur matchar inte kandidaten som registreras
+1778|Avbildningens kontrollsumma matchar inte repetitionens godkännande
+1779|Avbildningsverifiering kräver version och arkitektur
+1780|GitHub CI befordrar godkända artefakter för samma incheckning via officiella REST API utan CLI-anrop.
+1781|Resultat av kodhämtning
+1782|Lista för rensning av filnamn
+1783|Reklamkandidater (graderade efter säkerhet)
+1784|Kandidater för borttagning (inklusive beslut att behålla)
+1785|Kreatörstaggar som väntar på granskning
+1786|<!-- Skapad av scripts/job_status.py. Redigera inte manuellt. Antal beräknas från databasen och artefakterna -->
+1787|- Senaste automatiska överlämning: `{{agent}}` / `{{event}}` / `{{outcome}}`, {{at}}.
+1788|- Senaste automatiska överlämning: tillståndsfilen kan inte läsas. Databasens antal beräknades ändå om.
+1789|- {{assets}} objekt, varav {{videos}} videor.
+1790|- Väntar på bildruteextraktion (klara / saknar längd, behöver mätas / totalt):
+1791|  Referens för dataåtgång vid bildruteextraktion (uppmätt 2026-08-15): PikPak via proxyn, 9 bildrutor 163 MB / 13,7 s. Direkt 30,5 MB / 64,2 s, cirka 4,7 gånger långsammare men cirka 5 gånger mindre data och ingen proxybudget. Full extraktion är cirka 773 GB via proxy. Stickprov på 88 blad per kreatör är cirka 2,7 GB direkt. Ett 115-kartblad direkt är cirka 285 MB.
+1792|- {{count}} videor utan innehållstaggar ({{percent}}% av videorna).
+1793|- Källor för `asset_tag`: {{sources}}.
+1794|- {{codes}} koder, varav {{studios}} med studio ({{percent}}%).
+1795|| Artefakt | Rader | Skapad (lokalt) | Beskrivning |
+1796|inte skapad
+1797|Ersatte befintligt block
+1798|Omgångens förlopp (skapat)
+1799|Skapade blocket
+1800|Synkronisera omgångens förlopp till peach-data/state/job-status.md
+1801|Läs Claudes hook-JSON från standardindata
+1802|Registrering av automatisk överlämning misslyckades: {{error}}
+1803|Inget --write angavs. Bara utskrift, dokumentet ändrades inte.
+1804|Dags för nästa utgåva: {{reasons}}.
+1805|Utkast: `python scripts/release_tag.py --bump auto --apply`, sedan `--ship --apply` när formuleringarna är klara. Om du hoppar över utgåvan gör du inget. Frågan återkommer när master gått vidare.
+1806|Läs Claude- eller Codex-hook-JSON från standardindata och svara enligt hook-protokollet
+1807|Kontrollen av utgåvetidpunkt misslyckades: {{error}}
+1808|Frågas en gång vid sessionens slut. Är det dags att ge ut nästa version? Om inte, säg ingenting.\n\nSjälva kriteriet finns i `changelog.due()`. Skriptet avgör bara när, vem och hur många gånger det ska fråga. Det körs vid sessionens slut eftersom utgåvetidpunkten saknar automatisk utlösare. Den hör varken till en incheckning eller integrering och beror på att någon kommer ihåg att räkna posterna i ändringsloggen. Utdata från `integrate` har redan samma bedömning, men bara när en gren faktiskt landar. Veckor utan integrering är det lättast att glömma.\n\nFyra spärrar gör först att skriptet avslutas tyst när det ska vara tyst.\n\n1. **Inte i huvudutcheckningen**: arbetare i isolerade arbetskataloger ger inte ut versioner. En påminnelse går då till fel person.\n2. **Inte på master**: utgåvor görs bara från huvudgrenen. En påminnelse på en annan gren kan inte följas.\n3. **Arbetskatalogen är inte ren**: ingen utgåva kan göras just nu. Fråga vid nästa avslutning efter att ändringarna landat.\n4. **Redan frågat för versionen**: kopplat till masters SHA, så frågan ställs bara en gång per SHA. När master går vidare har nytt innehåll samlats och det är rimligt att fråga igen.\n\nAnvändning (`--hook-event` är för Claude och Codex Stop-hooks, för manuell kontroll används formen utan argument):\n\n    python scripts/release_due.py                  # skriv bedömningen, skrivskyddat\n    python scripts/release_due.py --hook-event     # läs hook-JSON från standardindata, svara med systemMessage\n
+1809|GitLab-värden måste vara ett domännamn, eventuellt med port
+1810|Utgåva på GitLab kräver officiella glab. Ange sökvägen med PEACH_GLAB.
+1811|Utgåvans version måste bestå av tre tal
+1812|Utgåveartefakterna saknar det fullständiga Windows-paketet, lite-paketet eller macOS-DMG-filer för båda arkitekturerna
+1813|Utgåvans kontrollsummor matchar inte artefakterna
+1814|Uppladdningsslutpunkten måste vara en Cloudflare R2 HTTPS-adress
+1815|Den offentliga hämtningsadressen måste använda HTTPS utan inloggningsuppgifter
+1816|Ogiltigt R2-bucketnamn
+1817|Ogiltigt format på offentligt versionsindex
+1818|Utgåvan kräver CI_COMMIT_TIMESTAMP så att samma incheckning kan verifieras upprepningsbart
+1819|Utgåvan kräver CI_COMMIT_SHA
+1820|Utgåvan kräver officiella rclone
+1821|Ogiltig utgåveartefakt: {{name}}
+1822|Den offentliga hämtningen returnerade inte hela filen: {{name}}
+1823|Storlek eller SHA-256 för offentlig hämtning matchar inte: {{name}}
+1824|Utgåvevariabel saknas: {{name}}
+1825|{{tag}} är äldre än alla {{keep}} versioner som spegeln behåller. Laddar inte upp.
+1826|Utgåve-bucketen skulle använda {{projected}} byte, över gränsen {{limit}}. Behåller befintliga artefakter och stoppar uppladdningen.
+1827|R2-utgåvan slutfördes inte: {{error}}
+1828|Ladda upp godkända utgåvepaket till R2 och publicera en offentligt verifierbar hämtningslista.
+1829|Offentliga uppströms-PR:er överskrider kontrollgränsen. Kontrollen är ofullständig.
+1830|Referenstext måste anges som unika SOURCE=FILE-par
+1831|Referenstexten som användaren angav är tom
+1832|{{command}}: {{detail}}
+1833|Referenstexten matchar ingen källa i kontrollen: {{sources}}
+1834|Kontrollerar: {{label}}
+1835|Utgåvekontrollerna slutfördes inte: {{checks}}. Underlag i {{path}}.
+1836|Läs GitHub-metadata via det anonyma officiella API:t i stället för GitHub CLI
+1837|Använd referenstext som användaren angav manuellt för kontrollen. Rapporten sparar hur den hämtades.
+1838|Skrivskyddad kontroll av uppströmsprojekt, beroenden och referensprojekt före utgåva. Underlaget hamnar i build.
+1839|Inget Test-arbetsflöde på master finns för incheckningen
+1840|Senaste Test för incheckningen har inte godkänts: {{url}}
+1841|{{job}} (taggar: {{tags}}) har köat i {{minutes}} minuter utan start. Alla körare med dessa taggar är frånkopplade eller pausade.
+1842|{{job}} (taggar: {{tags}}) har köat i {{minutes}} minuter utan start. Det går inte att bekräfta om en aktiv körare har taggarna. Listan kräver underhållarbehörighet och kan utelämna delade körare. En frånkopplad eller ständigt upptagen körare ser likadan ut.
+1843|{{minutes}} minuter efter push saknas fortfarande Test-körning på master för {{sha}}, så CI utlöstes inte. Kontrollera pipeline-reglerna och projektets CI-brytare. Kör --ship --apply igen när Test körs.
+1844|Väntade {{minutes}} minuter. Test för {{sha}} kommer inte att ge resultat: {{jobs}}. {{url}}\nVersionsincheckningen finns redan på master. Starta rätt körare eller vänta tills den är ledig och kör sedan --ship --apply igen.
+1845|Väntade {{minutes}} minuter och Test för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när den är klar.
+1846|Utgåverepetitionen för versionsincheckningen misslyckades. Taggar inte: {{url}}
+1847|{{minutes}} minuter efter push saknas fortfarande Release rehearsal-körning för {{sha}}. Kontrollera utlösarna i release.yml och kör --ship --apply igen när repetitionen körs.
+1848|Väntade {{minutes}} minuter och utgåverepetitionen för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när repetitionen är klar.
+1849|Utgåvans incheckning finns inte i fjärrgrenens master-historik
+1850|Arbetskatalogen är inte ren
+1851|Kör detta från master i huvudutcheckningen
+1852|{{tag}} finns redan och skrivs inte över. Höj __version__ först för en ny utgåva.
+1853|Beroendegranskningen hittade sårbarheter med hög allvarlighetsgrad ({{projects}}). Uppgradera beroendena före utgåvan.
+1854|{{version}} saknar uppdateringsmeddelande. Skriv först versionens nya ingångar och automatiska uppgifter i src/peach/release_notices.py.
+1855|Uppdateringsmeddelandet för {{version}} har inte granskats. Bedöm varje post enligt reglerna i src/peach/release_notices.py och skriv {{path}} (version, digest={{digest}}, items med perceptible- och icon-skäl per post, omitted med skäl till att övriga ändringsposter utelämnas).
+1856|Granskningen av meddelandet för {{version}} matchar inte aktuellt meddelande. Versionen eller kontrollsumman ändrades, aktuell digest={{digest}}. Granska igen.
+1857|Granskningen av meddelandet för {{version}} saknar skäl eller har för korta skäl: {{items}}
+1858|Kontrollera formuleringarna i avsnittet {{version}} ovan. Det är den enda beskrivning användarna läser.
+1859|Kör --ship --apply när det är bekräftat. Det checkar in, pushar, väntar på godkänt Test och taggar i ett steg.
+1860|{{file}} saknar avsnittet {{version}}. Skapa först ett utkast med --bump och bearbeta sedan texten.
+1861|Lokala {{tag}} finns redan. Kontrollera först varifrån den kom.
+1862|Arbetskatalogen har ändringar utöver versionsnumret och ändringsloggen: {{files}}
+1863|Arbetskatalogen har ändringar utöver README: {{files}}
+1864|README saknar direkta hämtningslänkar till utgåvan
+1865|Väntade {{minutes}} minuter och utgåvan {{tag}} saknar fortfarande {{assets}}. README pekar ännu på föregående version. Kör --point-readme --apply när artefakterna är kompletta.
+1866|Lokala HEAD matchar inte master på utgåveplattformen. Synkronisera först.
+1867|--release-sha måste vara en fullständig 40 tecken lång commit-SHA
+1868|--release-sha måste peka på ett commit-objekt
+1869|Den valda incheckningen saknar giltig __version__
+1870|{{file}} i den valda incheckningen saknar avsnittet {{version}}
+1871|Ange uttryckligen referenstext för denna --bump. Rapporten sparar hur användaren hämtade den.
+1872|Utför åtgärden. Med --bump skrivs version och ändringslogg, med --ship slutförs utgåvan, utan båda skapas och pushas taggen.
+1873|Högsta antal sekunder --ship väntar på Test-arbetsflödet. Standard {{seconds}}.
+1874|Höj __version__ och skapa utkast till ändringsloggen inför nästa utgåva
+1875|För den färdiga arbetskatalogen till en tagg: checka in, pusha, vänta på godkänt Test och tagga
+1876|När utgåveartefakterna för aktuell version är kompletta, ändra README:s hämtningslänkar till dem och pusha master
+1877|Återuppta annonseringen för en befintlig GitHub-utgåvetagg
+1878|--announce-tag kräver en GitHub-utgåvetagg i formatet vX.Y.Z
+1879|{{key}} saknas i lokal Git-konfiguration
+1880|{{key}} måste vara den absoluta sökvägen till ett befintligt skript
+1881|Skriptet i {{key}} måste returnera ett JSON-objekt som kvitto
+1882|Kontrollera bara att angiven incheckning finns på master och godkänts av CI. Används av Release-arbetsflödet.
+1883|Tagga en master-incheckning som godkänts av CI, angiven med fullständig SHA
+1884|--reference-evidence är bara för referenskontrollen av --bump
+1885|master uppdaterades under kontrollen. Kör igen.
+1886|När utgåveartefakterna laddats upp, kör --point-readme --apply för att rikta README:s hämtningslänkar till versionen
+1887|Utgåvekollen misslyckades: {{detail}}
+1888|Versionshöjning och versionstagg. Den enda ingången för utgåvor.\n\nEn utgåva kräver två kommandon med en manuell bekräftelse däremellan:\n\n    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa avsnittets utkast\n    #  → kontrollera formuleringarna i det nya avsnittet i `CHANGELOG.md`: de enda noteringar användarna läser\n    python scripts/release_tag.py --ship --apply        # checka in, pusha, vänta på CI, tagga,\n                                                        # rikta sedan om README-länkar när artefakterna finns\n\nDet finns bara en bekräftelsepunkt. Skriptet genomdriver övriga kontroller. `--ship` vägrar ta med andra ändringar eller tagga före godkänt Test och fortsätter där det slutade om det körs om efter ett avbrott. Personens enda beslut är om formuleringarna är rätt.\n\nVersionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en hämtningsbar artefakt, medan dagliga integrerade ändringar identifieras med incheckningen (ADR-0012).\n
+1889|Starta om Windows Peachs systemfältsprogram och dess underordnade tjänster tyst utan fönster
+1890|Starta om systemfältsprogrammet för en källkodsinstallation (pythonw -m peach.tray) utan att byta paket
+1891|När det gamla systemfältsprogrammet avslutats, byt produktionsstartpunkten till det förberedda paketet. Återställ automatiskt vid fel.
+1892|Starta om även om vissa uppgifter inte kan återupptas efter omstarten
+1893|--source kan inte kombineras med --swap-from. Ett källkodsbaserat systemfältsprogram saknar produktionsstartpunkt att byta.
+1894|. Ingen post för startförberedelse hittades för det nya systemfältsprogrammet
+1895|. Startförberedelsen för det nya systemfältsprogrammet misslyckades: {{steps}}
+1896|. Det nya systemfältsprogrammets tjänster startar fortfarande. Kontrollera status i systemfältet.
+1897|. Startförberedelsen för det nya systemfältsprogrammet är ofullständig
+1898|Begäran om metadatabearbetning lade inte till testvideon
+1899|Begäran om omladdning av konfigurationen togs inte emot
+1900|Behållaren är inte klar: {{logs}}
+1901|Medföljande verktyg hittades inte
+1902|Godkänn medföljande medieundersökning, bildruteextraktion, omkodning och reparation av saknade index utan Homebrew i sökvägen.
+1903|hämtning, SHA-256-kontroll och extraktion
+1904|uppdateringshjälpen avslutas
+1905|Kör en tillfällig instans och installera uppdateringen. Som standard skrivs bara godkännandeplanen ut.
+1906|Godkännande av nätuppdateringsartefakter kräver Windows
+1907|återställning till den gamla versionen
+1908|starta om och installera den nya versionen
+1909|Verifiera riktiga nätuppdateringar och återställning med publicerade Windows-paket i en tillfällig samling.
+1910|avinstallerad programkatalog
+1911|Godkännande av uppgradering på plats kräver Windows
+1912|Installationsgodkännande körs bara på en ren Actions-körare
+1913|En Peach-installationspost eller genväg finns redan. Stoppar godkännandet.
+1914|installationsprogrammet stoppar alla processer från den gamla versionen
+1915|Artefaktens SHA-256 matchar inte: {{name}}
+1916|Filen behölls inte: {{path}}
+1917|Verifiera uppgraderingar på plats av ZIP och installationsprogram med publicerade Windows-artefakter.
+1918|Appcast saknar kanal
+1919|Appcast har en post som inte är äldre än denna version
+1920|Versionens post saknar enclosure
+1921|Storleken på enclosure matchar inte DMG-filen
+1922|Versionens post saknar EdDSA-signatur
+1923|Versionens post saknar migreringsnummer eller har ett som inte matchar
+1924|Versionens post saknar lägsta systemversion
+1925|Versionens post saknar engelska eller förenklade kinesiska utgåvenoteringar
+1926|Ogiltig appcast-version: {{version}}
+1927|Appcast har {{count}} poster för version {{version}}
+1928|Hämtnings-URL:en matchar inte: {{url}}
+1929|Sparkle-appcast-kontrollen misslyckades: {{error}}
+1930|Lägg till migreringsnummer och utgåvenoteringar i appcast, kontrollera aktuell post och publicera till R2.
+1931|Låsfilen för testberoenden hittades inte: {{path}}
+1932|Huvudutcheckningens beroenden är inte klara: {{message}}. Testa i en isolerad arbetskatalog. Omstartsflödet synkroniserar huvudutcheckningens beroenden.
+1933|Arbetskatalogens .venv pekar utanför katalogen. Kan inte synkronisera huvudutcheckningens eller en annan arbetskatalogs miljö.
+1934|uv hittades varken i PATH eller WinGets installationskatalog.
+1935|Synkroniserar testmiljön från uv.lock: {{path}}
+1936|Synkronisering av testberoenden misslyckades (avslutningskod {{code}}). Testerna startades inte.
+1937|Frontendberoendena matchar inte frontend/package-lock.json ({{package}}). Testerna startades inte. Kör först: {{command}}
+1938|Installerar frontendberoenden från låsfilen: {{path}}
+1939|Installationen av frontendberoenden misslyckades (avslutningskod {{code}}). Testerna startades inte. Rätta orsaken och kör sedan: {{command}}
+1940|Förbered beroenden för den formella testingången. Synkroniserar miljön automatiskt bara i isolerade arbetskataloger.
+1941|Kan inte skapa en verifieringsögonblicksbild för filen: {{name}}
+1942|. {{count}} före i kön
+1943|Väntar på {{lock}} ({{holder}}{{place}}), {{limit}}.
+1944|Uppgifter om låsinnehavaren saknas ännu
+1945|Låsinnehavaren avslutades nyss eller lämnade ingen post
+1946|sedan {{time}}
+1947|högst {{seconds}} sekunder
+1948|köar i ankomstordning utan tidsgräns
+1949|Webbläsartest saknas eller ligger utanför e2e-katalogen: {{selector}}
+1950|vitest-test saknas eller ligger utanför testkatalogen: {{selector}}
+1951|Ett test måste vara tests/test_*.py, ett Python-testnamn, frontend/e2e/*.test.ts eller frontend/test/**/*.test.ts(x): {{selector}}
+1952|Riktad felsökning kör bara angivna tester och skapar ingen formell post. auto krävs fortfarande före incheckning.
+1953|Okänt testresultat: {{outcome}}
+1954|Testhistoriken skrevs inte. Körningens bedömning påverkas inte: {{error}}
+1955|Posten om instabilt test skrevs inte. Körningens bedömning påverkas inte: {{error}}
+1956|Statistik över testhistorik
+1957|Rangordna filer som misslyckades och sedan klarades vid enskild omkörning efter antal instabila resultat
+1958|Titta bara på de senaste N dagarna. Standard 30.
+1959|Extra historikkatalog att läsa. Kan anges flera gånger, exempelvis hämtade CI-artefakter. Som standard läses lokal historik.
+1960|Inga poster om instabila tester de senaste {{days}} dagarna.
+1961|Antal
+1962|Dagar
+1963|Grenar
+1964|Senaste
+1965|Fil
+1966|Återupptagningsplanens godkännandebevis kan inte användas
+1967|Återupptagningsplanen hör inte till aktuell indataögonblicksbild
+1968|Återupptagningsplanens format är ogiltigt
+1969|Återupptagningsplanens testbehållare är ogiltiga
+1970|Återupptagningsplanens testuppsättning matchar inte aktuella filer
+1971|Återupptagningsplanen saknar godkännandebevis för utelämnade filer
+1972|Planen innehåller bevis utanför behållarna
+1973|Återupptagningsplanens behållarbevis är ogiltiga
+1974|Återupptagningsplanen saknar godkännandebevis för utelämnade tester
+1975|Återupptagningsplanen får inte utelämna overifierade Python-tester
+1976|Indataögonblicksbild
+1977|Historik
+1978|Planering av återupptagning
+1979|Testkörning
+1980|Slutkontroll
+1981|Snabba kontroller
+1982|Ordinarie tester
+1983|{{path}} motsvarar inget område
+1984|{{path}} ligger i ett område som kräver fullständig kontroll
+1985|inga ändrade filer, kontrollerar gemensamma kontroller
+1986|git är inte tillgängligt ({{error}})
+1987|Delplanen innehåller filer utanför omfånget: {{files}}
+1988|--jobs godtar bara ett positivt heltal eller auto
+1989|--jobs måste vara minst 1
+1990|Delplanen matchar inte antalet delar
+1991|Del {{index}}/{{count}} {{status}} ({{cases}} tester, avslutningskod {{code}}, slutrapport {{report}}, återupptagningstäckning {{coverage}})
+1992|godkänd
+1993|misslyckad
+1994|finns
+1995|fullständig
+1996|ofullständig
+1997|inte begärt
+1998|Detaljer om delens fel: {{details}}
+1999|Förkontroll av externa verktyg hoppades över (PEACH_SKIP_PREFLIGHT=1): {{tools}}
+2000|Omfånget behöver inte dessa verktyg som inte kan starta. Noterar dem bara: {{tools}}
+2001|Peachs testmiljö kan inte starta dessa verktyg i PATH: {{tools}}. För Windows-uppgifter i Codex, låt scripts/test.ps1 köras med normala PowerShell-behörigheter via kontrollerad höjning. På andra system rättar du verktygens körbehörigheter först. Ändra inte tester eller hoppa över fall. Om de är orelaterade till körningen kan förkontrollen hoppas över med PEACH_SKIP_PREFLIGHT=1.
+2002|Kör om {{count}} misslyckade objekt enskilt för att utesluta belastningsorsakad instabilitet: {{tests}}
+2003|Misslyckas fortfarande vid enskild omkörning. Behandlar det som ett riktigt fel.
+2004|Instabilt godkänt (misslyckades i full körning, godkändes enskilt, sparat i testposten): {{tests}}
+2005|Instabilt fel
+2006|Godkändes vid enskild omkörning. Rätta väntetiderna: {{tests}}
+2007|Instabila fel (godkända vid enskild omkörning)
+2008|{{stage}}: {{shards}} delar, {{processes}} underprocesser samtidigt
+2009|De snabba kontrollerna misslyckades. Återstående tester hoppas över denna gång.
+2010|Återupptagningsplanen innehåller kompletterande fall utanför omfånget
+2011|Kör faktiskt om i stället för att återanvända lokala poster
+2012|Återuppta en formell verifiering. full återanvänder också giltiga slutbevis.
+2013|Felsök angivna Python-/webbläsartester utan att skapa en post
+2014|När en riktad körning misslyckas, kör om de misslyckade filerna en gång enskilt och registrera godkända som instabila (för CI:s webbläsardelar)
+2015|Sekunder att vänta på låset för hela testsviten. Som standard köar det i ankomstordning utan gräns. 0 återkommer direkt om det är upptaget.
+2016|Verifierad Git-baslinje för CI-testurval
+2017|Fil där en delprocess skriver sitt resultat och tider per test för överordnad process att samla in
+2018|Filnamn per del planerade av överordnad process efter tid. Utan planen roterar filerna efter namn.
+2019|Antal delprocesser som körs samtidigt på enheten. auto väljer efter antal kärnor. Som standard seriellt, den formella ingången anger auto.
+2020|Väntetiden för låset får inte vara negativ
+2021|Antalet delar måste vara positivt och index börja på 0 och vara mindre än antalet
+2022|En återupptagningsplan är bara för delar av en formell överordnad körning
+2023|--rerun-failures är bara för riktade körningar. Den formella ingången kör redan om misslyckade filer enskilt.
+2024|Kör bara snabbkontroller samt frontendbygge och enhetstester i omfånget som kontroll före push. Signerar ingen post.
+2025|--gate kan inte kombineras med --focus, --fresh, --resume eller delalternativ
+2026|Ignorerad Git-konfiguration injicerad av den yttre sessionen: {{names}}
+2027|En riktad felsökningsmiljö kan inte skapa en formell post. Rensa PEACH_TEST_FOCUS, PEACH_E2E_FILES och PEACH_VITEST_FILES.
+2028|auto kan inte kombineras med andra områden
+2029|CI:s frontendverktygskontroller verifieras av web-bundle. Ingen lokal testpost skapas denna gång.
+2030|--full-lock-held är bara för integreringsingången som håller låset för hela testsviten
+2031|Riktad felsökning kan inte kombineras med delar
+2032|Hela kodförrådets testsvit
+2033|En verifiering av samma tillstånd
+2034|{{what}} körs ({{holder}}). Vänta på resultatet.
+2035|Återanvänder lokal testpost. Kod, beroendemiljö och omfång matchar inom 24 timmar.
+2036|Kör: {{scopes}} ({{count}} testfiler)
+2037|inget att köra om
+2038|Täckning per objekt: {{reused}} återanvända, {{pending}} att verifiera.
+2039|Tid per fas (testkörningen omfattar varje teststeg): {{phases}}
+2040|Långsamt test {{seconds}} s: {{name}}
+2041|Indata ändrades under verifieringen. Behöll {{kept}} opåverkade resultat. Kör auto för att fylla i resten.
+2042|Okänt testområde: {{scope}}
+2043|Väntar på maskinövergripande testplatser (körningen behöver {{need}} av {{total}}{{place}}), köar i ankomstordning. Innehavare rapporteras varje minut.
+2044|plats {{slot}}: {{scope}}, pid {{pid}}, {{root}}, sedan {{since}}, kör i {{minutes}} min
+2045|plats {{slot}}: hålls åt först i kön tills resten finns ({{scope}}, pid {{pid}}, {{root}}, väntar {{minutes}} min)
+2046|plats {{slot}}: utlånad till utfyllnad {{scope}}, pid {{pid}}, {{root}}, sedan {{since}}, kör i {{minutes}} min
+2047|plats {{slot}}: alla platser upptagna, väntar på hela testsvitens lås ({{scope}}, pid {{pid}}, {{root}}, väntar {{minutes}} min)
+2048|plats {{slot}}: används av integreringens nya kontroll som håller hela testsvitens lås, pid {{pid}}, {{root}}, sedan {{since}}, kör i {{minutes}} min
+2049|, cirka {{minutes}} min kvar
+2050|uppgifter om innehavaren saknas ännu (avslutades nyss eller har inte registrerats)
+2051|Väntade {{minutes}} minuter och ingen maskinövergripande testplats blev ledig. Inga tester kördes.
+2052|{{variable}} måste vara ett heltal på minst 1, fick {{value}}
+2053|. Högst {{minutes}} minuter till
+2054|Ogiltiga fält i delrapporten
+2055|Ogiltiga delresultat
+2056|Delens samlade resultat motsäger dess testresultat
+2057|Ogiltiga tider för delen
+2058|Ogiltiga filtider
+2059|Del {{index}} skrev sin slutrapport. Frigör dess processer som inte avslutats.
+2060|{{kind}}, {{count}}: {{values}}{{more}}
+2061|{{kind}}: {{terms}}{{more}}
+2062|…
+2063|Utelämna objekt- och omgångsnummer och beskriv själva problemet. Ange funktionen eller PR-numret i relativa uttryck som ”återstående moduler”, ”en annan omgång” och ”översta PR:n”. För kontrollnamn som ”kinesisk baslinje” ska du ange vilken kontroll det är och vad den räknar. För testresultat anger du bara kommando, omfång och utfall. Skriv ”kontroll” i stället för ”gate”, ”registerbackup” i stället för ”registerkopia” och ”effekt på befintliga data” i stället för ”befintliga data efter uppgradering”.
+2064|Texten som ska publiceras på GitHub listar biblioteksdetaljer från det lokala registret ({{findings}}). Enligt peach-issue-delivery ska du beskriva vad en regel gör genom typ och kvalitativt resultat och bara behålla det eller de två exempel som problemet behöver.
+2065|Texten som ska publiceras på GitHub använder interna termer som externa läsare inte förstår ({{findings}}). {{hint}}.
+2066|Om det verkligen måste vara kvar, lägg till raden `peach-public-text: <reason>` i beskrivningen.
+2067|Filer att kontrollera. `-` läser standardindata.
+2068|Läs en PreToolUse-hook-JSON från standardindata
+2069|Inget lokalt register hittades. Kontrollerar bara interna termer.
+2070|utgåvekoder
+2071|personer
+2072|titelfragment
+2073|nummer på återkopplingsobjekt
+2074|omgångar och rundor
+2075|relativa hänvisningar
+2076|lokalt leveransflöde
+2077|nyskapade termer
+2078|Innan text publiceras, kontrollera två saker. Uppräknade samlingsdetaljer och interna termer som externa läsare inte kan förstå.\n\nPR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub och äldre versioner finns kvar i redigeringshistoriken. Det eller de två koder, prefix eller taggar som själva problemet behöver är okej. Strängar med uppräknade koder, personnamn eller titelfragment från databasen blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`). Kodförrådet innehåller inga samlingsdata och datorer utan databas, exempelvis CI och andra bidragsgivare, godkänns alltid.\n\nLäsare av PR:er, ärenden och kommentarer är bidragsgivare och användare. Objektnummer från återkopplingssammanfattningar, omgångsnummer, rundor, relativa uttryck som inte säger vad de syftar på, exempelvis ”återstående moduler” eller ”översta PR:n”, och lokala leveransuttryck (arbetskatalog, `ready`-utdata och liknande) betyder inget för dem. Se `insider_terms`. Den här delen läser inte databasen och kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligt nämna dem.\n\nNär det verkligen behövs, skriv en rad `peach-public-text: <reason>` i beskrivningen för att släppa igenom texten.\n\nAnvändning:\n    python scripts/check_public_text.py FILE...      # kontrollera filer, `-` läser standardindata\n    python scripts/check_public_text.py --hook-event # Claudes PreToolUse-hook, blockerar gh-publicering\n
+2079|Skrivskyddad kontroll av versioner och delar i hela biblioteket. Skriver ut varje fils grupp och varför den behöver granskas.
+2080|Skrivskyddad granskning av alla videor med kod. Kontrollerar JAV-koder, titulering och visning av versionsmärken.
+2081|Skrivskyddad granskning av varje medverkandes MISSAV-post och luckor i underlaget för kinesiska namn
+2082|Inte tillämpligt
+2083|Hittades inte: ingen katalogpost, målsidor begärdes inte en i taget
+2084|Hittades inte: ingen entydig matchning i katalogen
+2085|Hittades: katalogens href, målsidor begärdes inte en i taget
+2086|Skrivskyddat stickprov av relaterade rekommendationer i den riktiga databasen. Skriver bara sammanlagda mått och objekt-ID:n.
+2087|Efterhandsrättning: enordiga romaniserade alias från västerländska profilsidor (`performer_alias_followup.latin_rejection`).\n\nEnskilda ord som `Lena`, `Mara` och `Kitten` är inte artistnamn och delas av många. Att slå ihop medverkande på en unik aliaskod skulle koppla fel person till henne. Skriptet raderar alias som den angivna källan skrev och som nuvarande kriterier avvisar. Alias behålls när sidans huvudnamn självt är ett ord. Med `--plan` läses varje persons `matched_name` från hämtningsmanifestet.\n\nSom standard listas bara planen och databasen öppnas skrivskyddat. `--apply` kräver även `--backup`.\n\n    repair_western_single_aliases.py --source auto:babepedia-profile --output <receipt.json>         --plan <review-dir>/babepedia-person-profiles-plan-1.json --plan <review-dir>/western-profiles-plan.json\n
+2088|Uppgradera uttryckligen konfigurationsidentiteten för mediebibliotek och lagringsrötter. Som standard bara förhandsvisning, utan databasläsning.
+2089|Kinesiska strängar i källfiler får bara minska, fil för fil
+2090|Skärp baslinjerna till aktuella antal. Sänk bara, höj aldrig.
+2091|{{file}}: {{count}} (baslinje {{baseline}})
+2092|Skrev {{path}}: {{files}} filer, {{count}} strängar
+2093|Ingen fil överskrider sin baslinje
+2094|PR:ns mål-incheckning
+2095|PR:ns huvud-incheckning
+2096|Kunde inte läsa incheckningarnas identiteter: {{error}}
+2097|Dessa incheckningar har underhållaren som författare:
+2098|Ange först din egen identitet, skriv sedan om dessa incheckningar och gör force-push av PR-grenen:\n  git config user.name "<your name>"\n  git config user.email "<your email>"\n  git rebase -r <base> --exec "git commit --amend --no-edit --reset-author"\n  git push --force-with-lease\n<base> är PR:ns målgren, exempelvis upstream/master.
