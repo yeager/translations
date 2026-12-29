@@ -1,0 +1,35 @@
+Återkallande av filer
+Specifikationen definierades ursprungligen i :pep:`592`.
+:pep:`592` innehåller ändringar av index-API:erna för HTML och JSON. Ändringarna dokumenteras i :ref:`simple-repository-api` under :ref:`HTML – projektdetaljer <simple-repository-html-project-detail>` och :ref:`JSON – projektdetaljer <simple-repository-json-project-detail>`.
+Länkar i det enkla arkivet FÅR ha attributet ``data-yanked``, som kan sakna värde eller ha en godtycklig sträng som värde. Förekomsten av attributet ``data-yanked`` BÖR tolkas som att filen som länken pekar på har återkallats och i allmänhet inte bör väljas av ett installationsprogram annat än i särskilda fall.
+Värdet på attributet ``data-yanked`` är, om det finns, en godtycklig sträng som anger varför filen har återkallats. Verktyg som behandlar det enkla arkivets API FÅR visa strängen för slutanvändare.
+Attributet för återkallande är inte oföränderligt när det väl har angetts. Återkallandet kan upphävas senare och därefter återinföras. API-användare MÅSTE därför kunna hantera att en återkallad fil blir ”återaktiverad” och till och med återkallas igen.
+Installationsprogram
+För användarna är det önskvärt att ett direkt installationsförsök av en återkallad fil misslyckas som om filen hade tagits bort. Om en människa däremot gjorde detta för en tid sedan och en dator nu bara mekaniskt följer den ursprungliga ordern att installera den numera återkallade filen, bör den agera som om filen inte hade återkallats.
+Ett installationsprogram MÅSTE ignorera återkallade utgåvor om urvalsbegränsningarna kan uppfyllas med en utgåva som inte återkallats. Det FÅR avstå från att använda en återkallad utgåva även om begäran då inte kan uppfyllas alls. En implementation BÖR välja en policy som följer avsikten ovan och förhindrar ”nya” beroenden av återkallade utgåvor eller filer.
+Det enskilda installationsprogrammet får avgöra hur detta bäst passar in i dess övergripande användning. Två tillvägagångssätt föreslås dock:
+Återkallade filer ignoreras alltid, utom när de är de enda filer som matchar en versionsangivelse som låser till en exakt version med antingen ``==`` (utan modifierare som gör den till ett intervall, såsom ``.*``) eller ``===``. Matchningen bör i övrigt följa :ref:`specifikationen för versionsangivelser <version-specifiers>` för exempelvis lokala versioner och nollutfyllnad.
+Återkallade filer ignoreras alltid, utom när de är de enda filer som matchar det som en låsfil, till exempel ``Pipfile.lock`` eller ``poetry.lock``, anger ska installeras. I det här fallet BÖR en återkallad fil inte användas när en låsfil skapas eller uppdateras från en indatafil eller ett kommando.
+Oavsett vilken strategi installationsprogrammet väljer för att avgöra när återkallade filer ska installeras BÖR det varna när det faktiskt installerar en återkallad fil. Varningen FÅR använda värdet på attributet ``data-yanked``, om det har ett värde, för att ge användaren en mer specifik förklaring till varför filen återkallats.
+Speglar
+Speglar kan i allmänhet hantera återkallade filer på två sätt:
+De kan välja att helt utelämna dem från sitt enkla arkivs API och därmed bara visa ”aktiva” filer som inte återkallats.
+De kan välja att inkludera återkallade filer och även spegla attributet ``data-yanked``.
+Speglar FÅR INTE spegla en återkallad fil utan att också spegla dess attribut ``data-yanked``.
+Mönster för ``glob``
+Giltiga globmönster
+Alfanumeriska tecken, blanksteg (`` ``), understreck (``_``), bindestreck (``-``) och punkter (``.``) MÅSTE matchas bokstavligt.
+Särskilda globtecken: (``*``, ``?``, ``**``) och teckenintervall (``[]``) som bara innehåller bokstavligt matchade tecken MÅSTE stödjas. Inom ``[...]`` anger bindestrecket ett intervall oberoende av lokala inställningar, till exempel ``a-z``, med ordning efter Unicodes kodpunkter. Bindestreck i början eller slutet matchas bokstavligt.
+Sökvägsavgränsare MÅSTE vara snedstreck (``/``).
+Mönster avser alltid *relativa sökvägar*. När de används i :file:`pyproject.toml` bör de till exempel alltid vara relativa till katalogen som innehåller filen. Det inledande snedstrecket FÅR därför INTE användas.
+Markeringar för överordnad katalog (``..``) FÅR INTE användas.
+Tecken och teckenföljder som inte omfattas av specifikationen är ogiltiga. Projekt FÅR INTE använda sådana värden. Verktyg som läser globmönster BÖR avvisa ogiltiga värden med ett fel.
+Bokstavliga sökvägar, till exempel :file:`LICENSE`, är giltiga globmönster och kan därför också anges.
+Verktyg som läser globmönster:
+MÅSTE behandla varje värde som ett globmönster och MÅSTE rapportera ett fel om mönstret innehåller ogiltig globsyntax.
+MÅSTE rapportera ett fel om något enskilt användarangivet mönster inte matchar minst en fil.
+Exempel på giltiga globmönster:
+Exempel på ogiltiga globmönster:
+Referensimplementation i Python
+Det går att överlåta merparten av mönstermatchningen mot filsystemet till modulen :mod:`glob` i Pythons standardbibliotek. Ytterligare valideringar behövs dock.
+Koden nedan är en enkel referensimplementation:
