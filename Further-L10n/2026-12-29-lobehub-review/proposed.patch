@@ -105,6 +105,15 @@
    "codes.PROVIDER_NOT_FOUND": "Det gick inte att hitta identitetsleverantörens konfiguration",
 --- a/locales/sv-SE/chat.json
 +++ b/locales/sv-SE/chat.json
+@@ -221,7 +221,7 @@
+   "cliAuthGuide.actions.openCloudCredentials": "Uppdatera molntoken",
+   "cliAuthGuide.actions.openDocs": "Öppna inloggningsguiden",
+   "cliAuthGuide.actions.openSystemTools": "Öppna systemverktyg",
+-  "cliAuthGuide.afterLogin": "Efter att ha loggat in igen eller uppdaterat autentiseringsuppgifterna, försök igen med ditt meddelande. Du kan också återupptäcka i Systemverktyg.",
++  "cliAuthGuide.afterLogin": "Logga in igen eller uppdatera autentiseringsuppgifterna och försök sedan skicka meddelandet igen. Du kan också köra en ny identifiering i Systemverktyg.",
+   "cliAuthGuide.cloudAfterUpdate": "Claude Code avvisade molnuppgifterna. Generera en ny token med `claude setup-token`, uppdatera den i agentprofilen och försök sedan med ditt meddelande igen.",
+   "cliAuthGuide.cloudAfterUpdateOther": "{{name}} avvisade molnuppgifterna. Uppdatera det i agentprofilen och försök sedan med ditt meddelande igen.",
+   "cliAuthGuide.desc": "{{name}} kunde inte fortsätta eftersom dess inloggningssession har löpt ut eller autentiseringsuppgifterna är ogiltiga.",
 @@ -807,7 +807,7 @@
    "goalEmpty.examples.backlog.requirement": "Tagga varje objekt med en typ och prioritet, dedupe till en tabell och lista de 10 vanligaste problemen.",
    "goalEmpty.examples.backlog.tag": "Engångsstädning",
@@ -271,6 +280,15 @@
    "response.401": "Tyvärr, servern har avvisat din begäran, möjligen på grund av otillräckliga behörigheter eller ogiltig autentisering.",
 --- a/locales/sv-SE/eval.json
 +++ b/locales/sv-SE/eval.json
+@@ -148,7 +148,7 @@
+   "connections.datasetOnly": "Hantera anslutningar i datamängden som använder den här miljön. Importera en ny datauppsättning innan du konfigurerar dess anslutningar.",
+   "connections.disabled": "Inaktiverad",
+   "connections.edit": "Redigera anslutning",
+-  "connections.editHint": "Ändringar påverkar alla miljöer som använder den här anslutningen. Sparade referenser hålls privata; ange nya autentiseringsuppgifter för att ersätta dem.",
++  "connections.editHint": "Ändringar påverkar alla miljöer som använder den här anslutningen. Sparade autentiseringsuppgifter förblir privata. Ange nya för att ersätta dem.",
+   "connections.empty": "Inga tillgängliga HTTP-anslutningar ännu. Skapa en här och välj den ovan.",
+   "connections.enabled": "Aktivera anslutning",
+   "connections.environment": "Miljö",
 @@ -449,7 +449,7 @@
    "lobeBench.case.editor.overrides": "Endast detta fall",
    "lobeBench.case.editor.overrides.hint": "Läggs över den delade miljön; lämna ett fält tomt för att ärva det.",
@@ -533,6 +551,15 @@
    "wizardlm2:8x22b.description": "WizardLM 2 är en språkmodell från Microsoft AI som utmärker sig vid komplex dialog, flerspråkiga uppgifter, resonemang och assistenter.",
 --- a/locales/sv-SE/plugin.json
 +++ b/locales/sv-SE/plugin.json
+@@ -737,7 +737,7 @@
+   "builtins.lobe-creds.apiName.checkDeviceCredential": "Kontrollera tillgången på autentiseringsuppgifter för molndator",
+   "builtins.lobe-creds.consent.credential": "Inloggningsuppgifter",
+   "builtins.lobe-creds.consent.device": "Moln dator",
+-  "builtins.lobe-creds.consent.incomplete": "Autentiseringsuppgifterna, datorn eller omfattningen saknas eller är ogiltigt. Avvisa denna begäran och be om en ny.",
++  "builtins.lobe-creds.consent.incomplete": "Autentiseringsuppgiften, datorn eller omfattningen saknas eller är ogiltig. Avvisa begäran och be om en ny.",
+   "builtins.lobe-creds.consent.limit": "Under den här körningen kan endast kommandon som namnger denna autentiseringsinformation läsa och använda dess hemliga värden på den här datorn. Att godkänna kör inte ett kommando.",
+   "builtins.lobe-creds.consent.scope": "Omfattning",
+   "builtins.lobe-creds.consent.workspace": "Arbetsyta: {{id}}",
 @@ -1299,7 +1299,7 @@
    "protocolInstall.marketplace.verified": "Verifierad",
    "protocolInstall.messages.connectionTestFailed": "Anslutningstest misslyckades",
@@ -564,6 +591,54 @@
    "accountDeletion.reasonLabel": "Varför lämnar du?",
    "accountDeletion.reasonOption.account_issue": "Kontoproblem (duplicera konto / ändra e-post)",
    "accountDeletion.reasonOption.bug": "Jag stötte på en specifik bugg",
+@@ -492,7 +492,7 @@
+   "creds.actions.edit": "Redigera",
+   "creds.actions.remove": "Ta bort",
+   "creds.actions.view": "Visa",
+-  "creds.agent.desc": "Alla autentiseringsuppgifter, inklusive nya, är på som standard. Stäng av en för att dölja den från den här agenten och förhindra att den laddar inloggningsuppgifterna.",
++  "creds.agent.desc": "Alla autentiseringsuppgifter, även nya, är aktiverade som standard. Stäng av en för att dölja den för agenten och hindra agenten från att läsa in den.",
+   "creds.agent.empty": "Lägg till autentiseringsuppgifter till ditt valv för att hantera dem här.",
+   "creds.agent.group": "Inloggningsuppgifter för denna agent",
+   "creds.agent.noneEnabled": "Inga inloggningsuppgifter har aktiverats för den här agenten",
+@@ -510,9 +510,9 @@
+   "creds.errors.createFailed": "Det gick inte att skapa autentiseringsuppgifterna. Försök igen.",
+   "creds.errors.deleteFailed": "Det gick inte att ta bort autentiseringsuppgifterna. Försök igen.",
+   "creds.errors.multiOrgShareDisabled": "Att dela en referens i flera arbetsytor är inte tillgängligt ännu. Ta bort dess andra del först.",
+-  "creds.errors.privateCredExists": "Du har redan en privat referens med den här nyckeln i den här arbetsytan. Ta bort den innan du gör den här privat.",
++  "creds.errors.privateCredExists": "Du har redan en privat autentiseringsuppgift med den här nyckeln i arbetsytan. Ta bort den innan du gör den här privat.",
+   "creds.errors.privateCredsDisabled": "Autentiseringsuppgifter för privat arbetsyta är inte tillgängliga ännu. Försök igen senare.",
+-  "creds.errors.publicCredExists": "Den här arbetsytan delar redan en autentiseringsinformation med den här nyckeln. Ta bort den innan du publicerar den här.",
++  "creds.errors.publicCredExists": "Den här arbetsytan delar redan en autentiseringsuppgift med den här nyckeln. Ta bort den innan du publicerar den här.",
+   "creds.file.authRequired": "Logga in på Market först",
+   "creds.file.uploadFailedRetry": "Filuppladdning misslyckades. Kontrollera filen och försök igen.",
+   "creds.file.uploadSuccess": "Filen har laddats upp",
+@@ -542,7 +542,7 @@
+   "creds.form.valuesDesc.kv-env": "Ställ in som miljövariabler när en agent använder denna autentiseringsinformation.",
+   "creds.form.valuesDesc.kv-header": "Skickas som HTTP-förfrågningsrubriker när en agent använder denna referens.",
+   "creds.oauth.noConnections": "Inga OAuth-anslutningar tillgängliga. Anslut ett konto först.",
+-  "creds.orgSetupRequired": "Communityprofilen är inte konfigurerad ännu. Slutför konfigurationen av arbetsytan Community-profil för att hantera autentiseringsuppgifter.",
++  "creds.orgSetupRequired": "Communityprofilen är inte konfigurerad ännu. Slutför konfigurationen av arbetsytans communityprofil för att hantera autentiseringsuppgifter.",
+   "creds.owner.fromPersonal": "Från ditt personliga konto",
+   "creds.owner.sharedBy": "Delas av {{name}}",
+   "creds.searchPlaceholder": "Sök i valvet",
+@@ -561,7 +561,7 @@
+   "creds.share.sharedLabel": "Delas till",
+   "creds.share.success": "Delad till {{name}}",
+   "creds.share.targetLabel": "Dela till",
+-  "creds.share.unshareConfirmDesc": "Agent som körs i den här arbetsytan kommer inte längre att kunna använda den. Autentiseringsuppgifterna stannar på ägarens personliga konto.",
++  "creds.share.unshareConfirmDesc": "Agenter som körs i den här arbetsytan kan då inte längre använda den. Autentiseringsuppgiften finns kvar på ägarens personliga konto.",
+   "creds.share.unshareConfirmTitle": "Vill du sluta dela denna referens till arbetsytan?",
+   "creds.share.viewerHint": "Tittare kan inte dela inloggningsuppgifter",
+   "creds.signIn": "Logga in på Market",
+@@ -1443,7 +1443,7 @@
+   "heterogeneousStatus.cloud.tokenRetry": "Försök igen",
+   "heterogeneousStatus.cloud.tokenSave": "Spara",
+   "heterogeneousStatus.cloud.tokenSaveError": "Det gick inte att spara Claude-koden. Försök igen.",
+-  "heterogeneousStatus.cloud.tokenTypeMismatch": "En autentiseringsinformation med nyckeln CLAUDE_CODE_OAUTH_TOKEN finns redan med en annan typ. Ta bort eller byt namn på den i inloggningsuppgifter och spara sedan igen.",
++  "heterogeneousStatus.cloud.tokenTypeMismatch": "En autentiseringsuppgift med nyckeln CLAUDE_CODE_OAUTH_TOKEN finns redan med en annan typ. Ta bort eller byt namn på den under Autentiseringsuppgifter och spara sedan igen.",
+   "heterogeneousStatus.command.edit": "Redigera kommando",
+   "heterogeneousStatus.command.label": "Starta kommando",
+   "heterogeneousStatus.command.placeholder": "Kommandonamn eller absolut sökväg",
 @@ -1583,7 +1583,7 @@
    "llm.fetchOnClient.desc": "Skicka förfrågningar direkt från webbläsaren för att förbättra latensen.",
    "llm.fetchOnClient.title": "Använd klientförfrågningsläge",
@@ -618,6 +693,15 @@
    "tools.lobehubSkill.authorize": "Auktorisera",
    "tools.lobehubSkill.connect": "Anslut",
    "tools.lobehubSkill.connected": "Ansluten",
+@@ -3632,7 +3632,7 @@
+   "workspace.auditLog.detail.fields.chargeAmount": "Debiteringsbelopp",
+   "workspace.auditLog.detail.fields.count": "Räkna",
+   "workspace.auditLog.detail.fields.credentialId": "Autentiserings-ID",
+-  "workspace.auditLog.detail.fields.credentialKey": "Autentiseringsnyckel",
++  "workspace.auditLog.detail.fields.credentialKey": "Nyckel för autentiseringsuppgift",
+   "workspace.auditLog.detail.fields.credentialName": "Autentiseringsnamn",
+   "workspace.auditLog.detail.fields.credentialType": "Autentiseringstyp",
+   "workspace.auditLog.detail.fields.currency": "Valuta",
 --- a/locales/sv-SE/subscription.json
 +++ b/locales/sv-SE/subscription.json
 @@ -655,7 +655,7 @@
@@ -695,6 +779,20 @@
    "connector.account.title": "konton",
    "connector.account.usingAccount": "Konto: {{name}}",
    "connector.actionFailed": "Åtgärden misslyckades, försök igen",
+@@ -244,10 +244,10 @@
+   "credsInput.approveFailed": "Autentiseringsuppgifterna sparades, men konversationen kunde inte fortsätta. Försök igen.",
+   "credsInput.notice.lookupFailed": "Det gick inte att kontrollera om denna autentiseringsinformation redan finns, så den kan inte sparas säkert just nu. Hoppa över eller försök igen senare.",
+   "credsInput.notice.noPermission": "Endast arbetsplatsadministratörer kan spara autentiseringsuppgifter för arbetsytan. Hoppa över denna begäran eller be en administratör att lägga till autentiseringsuppgifterna i arbetsytans inställningar.",
+-  "credsInput.notice.overwrite": "En referens med nyckeln \"{{key}}\" finns redan. Att spara kommer att ersätta dess värden.",
++  "credsInput.notice.overwrite": "En autentiseringsuppgift med nyckeln ”{{key}}” finns redan. Om du sparar ersätts dess värden.",
+   "credsInput.notice.personal": "Sparad krypterad till dina personliga referenser. Värdena går direkt till lagring och visas aldrig för AI:n.",
+-  "credsInput.notice.typeMismatch": "En referens med nyckeln \"{{key}}\" finns redan med en annan typ ({{type}}) och kan inte ersättas härifrån. Hoppa över och be om det under en annan nyckel.",
+-  "credsInput.notice.workspace": "Sparad krypterad i den här arbetsytans autentiseringsuppgifter. Värdena går direkt till lagring och visas aldrig för AI:n.",
++  "credsInput.notice.typeMismatch": "En autentiseringsuppgift med nyckeln ”{{key}}” finns redan med en annan typ ({{type}}) och kan inte ersättas härifrån. Hoppa över och be om den under en annan nyckel.",
++  "credsInput.notice.workspace": "Sparas krypterat bland arbetsytans autentiseringsuppgifter. Värdena går direkt till lagring och visas aldrig för AI:n.",
+   "credsInput.placeholder": "Ange {{field}}",
+   "credsInput.proseConfirm": "Spara ändå",
+   "credsInput.proseWarning": "Värdet för \"{{fields}}\" ser ut som en mening snarare än en hemlighet (den innehåller CJK-text eller en hel fras). Om det klistrades in av misstag, åtgärda det innan du sparar; annars bekräfta med \"Spara ändå\".",
 --- a/locales/sv-SE/topic.json
 +++ b/locales/sv-SE/topic.json
 @@ -63,7 +63,7 @@
