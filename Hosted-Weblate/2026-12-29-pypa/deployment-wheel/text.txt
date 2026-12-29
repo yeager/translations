@@ -1,0 +1,77 @@
+`Beeware <https://pybee.org/>`_
+`Brython <https://brython.info/>`_
+Om du *inte* är intresserad av att använda ett ramverk eller en plattform, eller bara undrar över några av teknikerna och metoderna som ramverken ovan använder, kan du läsa vidare nedan.
+Beroende av en förinstallerad Python
+Beroende på sammanhanget är chansen stor att Python redan är installerat på en valfri dator. Python har länge ingått som standard i de flesta Linux- och Mac-operativsystem. Du kan därför i många fall räkna med att Python redan finns i dina datacenter eller på utvecklares och dataforskares persondatorer.
+Tekniker som stöder den här modellen är:
+:doc:`zipapp <python:library/zipapp>` (hjälper inte till att hantera beroenden, kräver Python 3.5 eller senare)
+:gh:`shiv <linkedin/shiv#user-content-shiv>` (kräver Python 3)
+Av alla metoder här är den som bygger på en förinstallerad Python mest beroende av målmiljön. Det ger också det minsta paketet, ibland bara några få megabyte eller till och med kilobyte.
+Generellt ökar paketets storlek när beroendet av målsystemet minskar. Lösningarna här är därför ungefär ordnade efter stigande storlek på resultatet.
+Beroende av ett separat ekosystem för programdistribution
+Under lång tid saknade många operativsystem, däribland Mac och Windows, inbyggd pakethantering. Först på senare tid fick dessa system så kallade appbutiker, men även de fokuserar på konsumentapplikationer och erbjuder lite för utvecklare.
+Utvecklare sökte länge lösningar och tog i den processen fram egna system för pakethantering, exempelvis `Homebrew <https://brew.sh/>`_. Det mest relevanta alternativet för Python-utvecklare är ett paketekosystem som kallas `Anaconda <https://en.wikipedia.org/wiki/Anaconda_(Python_distribution)>`_. Anaconda är byggt kring Python och blir allt vanligare inom akademiska, analytiska och andra dataorienterade miljöer. Det har till och med nått `serverorienterade miljöer <https://web.archive.org/web/20190403064038/https://www.paypal-engineering.com/2016/09/07/python-packaging-at-paypal/>`_.
+Anvisningar för att bygga och publicera i Anacondas ekosystem:
+En liknande modell innebär att man installerar en alternativ Python-distribution, men den stöder inte godtyckliga paket på operativsystemsnivå:
+`ActiveState ActivePython <https://www.activestate.com/platform/supported-languages/python>`_
+`WinPython <http://winpython.github.io/>`_
+Ta med en egen körbar Python-fil
+Det som definierar databehandling som vi känner den är möjligheten att köra program. Varje operativsystem har inbyggt stöd för ett eller flera programformat som det kan köra direkt.
+Det finns många metoder och tekniker för att omvandla ditt Python-program till något av dessa format. De flesta innebär att Python-tolken och alla andra beroenden bäddas in i en enda körbar fil.
+Den här metoden, som kallas *frysning*, ger bred kompatibilitet och en smidig användarupplevelse, men kräver ofta flera tekniker och en hel del arbete.
+Några verktyg för att frysa Python-program:
+`pyInstaller <https://pyinstaller.readthedocs.io/en/stable/>`_ – plattformsoberoende
+`cx_Freeze <https://marcelotduarte.github.io/cx_Freeze/>`_ – plattformsoberoende
+`constructor <https://github.com/conda/constructor>`_ – för kommandoradsbaserade installationsprogram
+`py2exe <http://www.py2exe.org/>`_ – endast Windows
+`py2app <https://py2app.readthedocs.io/en/latest/>`_ – endast Mac
+`osnap <https://github.com/jamesabel/osnap>`_ – Windows och Mac
+`pynsist <https://pypi.org/project/pynsist/>`_ – endast Windows
+De flesta alternativen ovan gäller driftsättning för en enskild användare. För serverapplikationer med flera komponenter, se :gh:`Chef Omnibus <chef/omnibus#user-content--omnibus>`.
+Ta med ett eget användarutrymme
+Allt fler operativsystem, däribland Linux, Mac OS och Windows, kan konfigureras för att köra applikationer som paketerats som lätta avbilder. Metoden kallas ofta `virtualisering på operativsystemnivå <https://en.wikipedia.org/wiki/Operating-system-level_virtualization>`_ eller *containerisering*.
+Dessa tekniker är till största delen oberoende av Python eftersom de paketerar hela operativsystemets filsystem, inte bara Python eller Python-paket.
+Tekniken används mest på Linux-servrar, där den uppstod och där teknikerna nedan fungerar bäst:
+`AppImage <https://appimage.org/>`_
+`Docker <https://www.fullstackpython.com/docker.html>`_
+`Flatpak <https://flatpak.org/>`_
+`Snapcraft <https://snapcraft.io/>`_
+Ta med en egen kärna
+De flesta operativsystem för stationära datorer stöder någon form av klassisk virtualisering, där applikationer körs som avbilder som innehåller ett helt eget operativsystem. Att köra dessa virtuella maskiner, eller VM, är en etablerad metod som är vanlig i datacentermiljöer.
+Dessa tekniker används främst för större driftsättningar i datacenter, även om vissa komplexa applikationer kan dra nytta av paketeringen. Teknikerna är oberoende av Python och omfattar:
+KVM på Linux
+Hyper-V på Windows
+`VHD <https://en.wikipedia.org/wiki/VHD_(file_format)>`_, `AMI <https://en.wikipedia.org/wiki/Amazon_Machine_Image>`_ och :doc:`andra format <openstack:user/formats>`
+`OpenStack <https://www.redhat.com/en/topics/openstack>`_ – ett molnhanteringssystem skrivet i Python med omfattande stöd för virtuella maskiner
+Ta med egen maskinvara
+Det mest heltäckande sättet att leverera programvaran vore att leverera den förinstallerad på en maskin. Då skulle användaren bara behöva elektricitet.
+Medan de virtuella maskinerna ovan främst är avsedda för tekniskt kunniga används dedikerade apparater av alla, från de mest avancerade datacentren till de yngsta barnen.
+Bädda in koden på en enhet från :gh:`Adafruit <adafruit/circuitpython>`, en som kör `MicroPython <https://micropython.org/>`_ eller kraftfullare maskinvara som kör Python. Skicka den sedan till datacentret eller användarnas hem. De ansluter den och kan börja använda den direkt.
+En sammanfattning av tekniker för att paketera Python-applikationer.
+Det förenklade spektrumet av tekniker för att paketera Python-applikationer.
+Hur är det med ...
+Avsnitten ovan kan bara sammanfatta en del, och du kanske undrar över några av de mer påfallande luckorna.
+Operativsystemspaket
+Som nämnts i :ref:`beroende av ett separat ekosystem <depending-on-a-separate-ecosystem>` ovan har vissa operativsystem egna pakethanterare. Om du är säker på vilket operativsystem du riktar dig till kan du förlita dig direkt på ett format som `deb <https://en.wikipedia.org/wiki/Deb_(file_format)>`_ (för Debian, Ubuntu med flera) eller `RPM <https://en.wikipedia.org/wiki/RPM_Package_Manager>`_ (för Red Hat, Fedora med flera) och låta den inbyggda pakethanteraren sköta installation och även driftsättning. Du kan till och med använda `FPM <https://fpm.readthedocs.io/en/latest/cli-reference.html#virtualenv>`_ för att generera både deb- och RPM-paket från samma källa.
+I de flesta driftsättningsflöden är operativsystemets pakethanterare bara en del av helheten.
+:doc:`Virtuella miljöer <python-guide:dev/virtualenvs>` har varit ett oumbärligt verktyg för flera generationer Python-utvecklare, men blir gradvis mindre synliga när verktyg på högre nivå kapslar in dem. Vid paketering används virtuella miljöer som grundläggande byggsten i :doc:`verktyget dh-virtualenv <dh-virtualenv:tutorial>` och `osnap <https://github.com/jamesabel/osnap>`_, som båda kapslar in dem på ett fristående sätt.
+För driftsättning i produktion bör du inte förlita dig på att köra ``python -m pip install`` från internet in i en virtuell miljö, som man kan göra i en utvecklingsmiljö. Översikten ovan är full av bättre lösningar.
+Ju längre ned i spektrumet du kommer, desto svårare blir det att uppdatera paketets komponenter. Allt är tätare sammanbundet.
+Om det exempelvis uppstår ett säkerhetsproblem i kärnan och du driftsätter containrar kan värdsystemets kärna uppdateras utan att applikationen behöver byggas om. Om du driftsätter VM-avbilder behöver du ett nytt bygge. Huruvida den här skillnaden gör ett alternativ säkrare är fortfarande en gammal omdebatterad fråga, med rötter i den olösta frågan om `statisk kontra dynamisk länkning <https://www.google.com/search?channel=fs&q=static+vs+dynamic+linking>`_.
+Sammanfattning
+Paketering i Python har rykte om sig att vara besvärlig. Intrycket är till stor del en följd av Pythons mångsidighet. När du förstår de naturliga gränserna mellan paketeringslösningarna inser du att utbudets variation är ett litet pris Python-programmerare betalar för att använda ett av de mest välbalanserade och flexibla språken.
+Ett wheel-paket är ett arkiv i ZIP-format med ett särskilt formaterat filnamn och filändelsen ``.whl``. Det innehåller en enda distribution ungefär så som den skulle installeras enligt PEP 376 med ett visst installationsschema. Även om ett specialiserat installationsprogram rekommenderas kan en wheel-fil installeras genom att helt enkelt packas upp i site-packages med standardverktyget ”unzip”. Då bevaras tillräcklig information för att senare fördela innehållet till dess slutliga sökvägar.
+Installera ett wheel-paket ”distribution-1.0-py32-none-any.whl”
+Installationen av ett wheel-paket består i princip av två faser:
+Packa upp.
+Tolka ``distribution-1.0.dist-info/WHEEL``.
+Kontrollera att installationsprogrammet är kompatibelt med Wheel-Version. Varna om delversionen är högre och avbryt om huvudversionen är högre.
+Om Root-Is-Purelib == 'true', packa upp arkivet i purelib (site-packages).
+Annars packar du upp arkivet i platlib (site-packages).
+Fördela.
+Det uppackade arkivet innehåller ``distribution-1.0.dist-info/`` och, om det finns data, ``distribution-1.0.data/``.
+Flytta varje underträd i ``distribution-1.0.data/`` till dess målsökväg. Varje underkatalog i ``distribution-1.0.data/`` är en nyckel i en ordbok över målkataloger, exempelvis ``distribution-1.0.data/(purelib|platlib|headers|scripts|data)``. Underkatalogerna motsvarar :ref:`installationssökvägar som definieras av sysconfig <python:installation_paths>`.
+Uppdatera vid behov skript som börjar med ``#!python`` så att de pekar på rätt tolk.
+Uppdatera ``distribution-1.0.dist-info/RECORD`` med de installerade sökvägarna.
+Ta bort den tomma katalogen ``distribution-1.0.data``.
+Kompilera installerade .py-filer till .pyc. Avinstallationsprogram bör kunna ta bort .pyc även om filen inte nämns i RECORD.
