@@ -1,0 +1,40 @@
+Guiden använder PyPI:s implementation av `Trusted Publishing`_ för att ansluta till `GitHub Actions CI/CD`_. Detta rekommenderas av säkerhetsskäl eftersom separata tokenvärden skapas för varje projekt och upphör att gälla automatiskt. Annars behöver du skapa en `API-token`_ för både PyPI och TestPyPI. Om du publicerar till ett paketindex från tredje part, exempelvis :doc:`devpi <devpi:index>`, kan du behöva ange användarnamn och lösenord.
+Eftersom guiden visar uppladdning till både PyPI och TestPyPI behöver vi konfigurera två betrodda publicerare. Följande steg hjälper dig att skapa de ”väntande” publicerarna för ditt nya :term:`PyPI-projekt <Project>`. Du kan också lägga till `Trusted Publishing`_ för ett befintligt projekt om du äger det.
+Om du följde tidigare versioner av guiden har du skapat hemligheterna ``PYPI_API_TOKEN`` och ``TEST_PYPI_API_TOKEN`` för direkt åtkomst till PyPI och TestPyPI. De är nu föråldrade. Om du ersätter din gamla konfiguration med den nya bör du ta bort dem från ditt GitHub-förråd och återkalla dem i kontoinställningarna på PyPI och TestPyPI.
+Nu börjar vi! 🚀
+Gå till https://pypi.org/manage/account/publishing/.
+Ange namnet på ditt nya :term:`PyPI-projekt <Project>` (värdet för ``name`` i ``setup.cfg`` eller ``pyproject.toml``), namnet på ägaren av GitHub-förrådet (organisation eller användare), förrådets namn och namnet på filen för utgivningsarbetsflödet under katalogen ``.github/``. Se :ref:`workflow-definition`. Lägg slutligen till namnet på GitHub-miljön (``pypi``) som vi ska konfigurera i förrådet. Registrera den betrodda publiceraren.
+Gå nu till https://test.pypi.org/manage/account/publishing/ och upprepa det andra steget, men ange den här gången ``testpypi`` som namn på GitHub-miljön.
+Dina ”väntande” publicerare är nu redo att användas första gången och skapar projekten automatiskt när du använder dem för första gången.
+Om du inte har något konto på TestPyPI behöver du skapa ett. Det är skilt från ett vanligt PyPI-konto.
+Skapa en arbetsflödesdefinition
+Arbetsflöden för GitHub CI/CD deklareras i YAML-filer i katalogen ``.github/workflows/`` i ditt förråd.
+Skapa en fil som heter ``.github/workflows/publish-to-pypi.yml``.
+Börja med ett beskrivande namn och ange vilken händelse som ska få GitHub att köra arbetsflödet:
+Checka ut projektet och bygg distributionerna
+Vi behöver definiera två jobb för publicering till PyPI respektive TestPyPI och ytterligare ett jobb för att bygga distributionspaketen.
+Håll byggjobbet åtskilt från publiceringsjobben. Att bygga distributioner i ett publiceringsjobb stöds inte. Publiceringsjobben ska bara ladda ned de redan byggda artefakterna och ladda upp dem.
+Först definierar vi jobbet som bygger projektets distributionspaket och lagrar dem för senare användning:
+Om du anpassar arbetsflödet för att bygga flera plattformsspecifika wheel-paket ska du ge artefakterna för varje byggjobb unika namn och justera nedladdningssteget därefter. I `cibuildwheels GitHub Actions-exempel <cibuildwheel GitHub Actions examples_>`_ visas en mer fullständig matris för wheel-paket.
+Det här hämtar ditt förråd till CI-körmiljön och installerar och aktiverar sedan den senaste tillgängliga Python 3-versionen.
+Nu kan vi bygga distributionerna från källkod och lagra dem. I det här exemplet använder vi paketet ``build``. Lägg därför till detta i listan över steg:
+Definiera miljön för ett arbetsflödesjobb
+Lägg nu till grundkonfigurationen för jobbet som ska publicera till PyPI. Det är en process som kör kommandon som vi definierar senare. I guiden använder vi den senaste stabila Ubuntu LTS-versionen som GitHub Actions tillhandahåller. Detta definierar också en GitHub-miljö som jobbet ska köras i och en webbadress som visas i GitHubs gränssnitt. Dessutom gör det möjligt att hämta en OpenID Connect-token som åtgärden ``pypi-publish`` behöver för att genomföra Trusted Publishing till PyPI utan lagrade hemligheter.
+Det säkerställer också att arbetsflödet för publicering till PyPI bara utlöses om den aktuella incheckningen är taggad.
+Publicera distributionen till PyPI
+Lägg slutligen till följande steg sist:
+Det här steget använder GitHub-åtgärden `pypa/gh-action-pypi-publish`_: När det lagrade distributionspaketet har laddats ned av åtgärden `download-artifact`_ laddar den ovillkorligen upp innehållet i katalogen ``dist/`` till PyPI.
+Från och med version `v1.11.0 <https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.11.0>`_ genererar och laddar `pypa/gh-action-pypi-publish`_ som standard upp intyg som är kompatibla med :pep:`740` för varje distribution. Inga ytterligare manuella signeringssteg krävs.
+Separat arbetsflöde för publicering till TestPyPI
+Upprepa nu dessa steg och skapa ytterligare ett jobb under avsnittet ``jobs`` för publicering till paketindexet TestPyPI:
+Att kräva manuella godkännanden i GitHub-miljön ``testpypi`` är vanligtvis onödigt eftersom den är avsedd att köras vid varje incheckning till huvudgrenen och ofta används för att visa att publiceringsflödet fungerar.
+Hela CI/CD-arbetsflödet
+Det här stycket visar hela arbetsflödet efter att du följt guiden ovan.
+Det var allt!
+När du nu skickar en taggad incheckning till ditt fjärrförråd på GitHub publicerar arbetsflödet den till PyPI. Det publicerar också varje push till TestPyPI, vilket är användbart för att ge dina alfa-användare testbyggen och säkerställa att utgivningsflödet fortsätter fungera!
+Vi rekommenderar att du ofta uppdaterar de GitHub Actions-åtgärder som ingår till deras senaste versioner.
+Bygga och publicera
+Värdtjänster
+Installation
+Verktygsrekommendationer
+Python-paketering omfattar många olika verktyg. För många uppgifter avstår :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, arbetsgruppen som omfattar många paketeringsverktyg och underhåller den här guiden) medvetet från att ge en generell rekommendation. Det finns exempelvis många byggmotorer eftersom området öppnades för utveckling av nya motorer som bättre tillgodoser vissa användares behov än setuptools, som tidigare var den enda. Guiden pekar ut verktyg som är allmänt erkända och avråder också från vissa verktyg eftersom de är föråldrade eller osäkra.

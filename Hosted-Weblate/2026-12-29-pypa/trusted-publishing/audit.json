@@ -1,0 +1,322 @@
+[
+  {
+    "id": 214745473,
+    "source": "This guide relies on PyPI's `Trusted Publishing`_ implementation to connect to `GitHub Actions CI/CD`_. This is recommended for security reasons, since the generated tokens are created for each of your projects individually and expire automatically. Otherwise, you'll need to generate an `API token`_ for both PyPI and TestPyPI. In case of publishing to third-party indexes like :doc:`devpi <devpi:index>`, you may need to provide a username/password combination.",
+    "before": "",
+    "after": "Guiden använder PyPI:s implementation av `Trusted Publishing`_ för att ansluta till `GitHub Actions CI/CD`_. Detta rekommenderas av säkerhetsskäl eftersom separata tokenvärden skapas för varje projekt och upphör att gälla automatiskt. Annars behöver du skapa en `API-token`_ för både PyPI och TestPyPI. Om du publicerar till ett paketindex från tredje part, exempelvis :doc:`devpi <devpi:index>`, kan du behöva ange användarnamn och lösenord.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745473/"
+  },
+  {
+    "id": 214745474,
+    "source": "Since this guide will demonstrate uploading to both PyPI and TestPyPI, we'll need two trusted publishers configured. The following steps will lead you through creating the \"pending\" publishers for your new :term:`PyPI project <Project>`. However it is also possible to add `Trusted Publishing`_ to any pre-existing project, if you are its owner.",
+    "before": "",
+    "after": "Eftersom guiden visar uppladdning till både PyPI och TestPyPI behöver vi konfigurera två betrodda publicerare. Följande steg hjälper dig att skapa de ”väntande” publicerarna för ditt nya :term:`PyPI-projekt <Project>`. Du kan också lägga till `Trusted Publishing`_ för ett befintligt projekt om du äger det.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745474/"
+  },
+  {
+    "id": 214745475,
+    "source": "If you followed earlier versions of this guide, you have created the secrets ``PYPI_API_TOKEN`` and ``TEST_PYPI_API_TOKEN`` for direct PyPI and TestPyPI access. These are obsolete now and you should remove them from your GitHub repository and revoke them in your PyPI and TestPyPI account settings in case you are replacing your old setup with the new one.",
+    "before": "",
+    "after": "Om du följde tidigare versioner av guiden har du skapat hemligheterna ``PYPI_API_TOKEN`` och ``TEST_PYPI_API_TOKEN`` för direkt åtkomst till PyPI och TestPyPI. De är nu föråldrade. Om du ersätter din gamla konfiguration med den nya bör du ta bort dem från ditt GitHub-förråd och återkalla dem i kontoinställningarna på PyPI och TestPyPI.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745475/"
+  },
+  {
+    "id": 214745476,
+    "source": "Let's begin! 🚀",
+    "before": "",
+    "after": "Nu börjar vi! 🚀",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745476/"
+  },
+  {
+    "id": 214745477,
+    "source": "Go to https://pypi.org/manage/account/publishing/.",
+    "before": "",
+    "after": "Gå till https://pypi.org/manage/account/publishing/.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745477/"
+  },
+  {
+    "id": 214745478,
+    "source": "Fill in the name you wish to publish your new :term:`PyPI project <Project>` under (the ``name`` value in your ``setup.cfg`` or ``pyproject.toml``), the GitHub repository owner's name (org or user), and repository name, and the name of the release workflow file under the ``.github/`` folder, see :ref:`workflow-definition`. Finally, add the name of the GitHub Environment (``pypi``) we're going set up under your repository. Register the trusted publisher.",
+    "before": "",
+    "after": "Ange namnet på ditt nya :term:`PyPI-projekt <Project>` (värdet för ``name`` i ``setup.cfg`` eller ``pyproject.toml``), namnet på ägaren av GitHub-förrådet (organisation eller användare), förrådets namn och namnet på filen för utgivningsarbetsflödet under katalogen ``.github/``. Se :ref:`workflow-definition`. Lägg slutligen till namnet på GitHub-miljön (``pypi``) som vi ska konfigurera i förrådet. Registrera den betrodda publiceraren.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745478/"
+  },
+  {
+    "id": 214745479,
+    "source": "Now, go to https://test.pypi.org/manage/account/publishing/ and repeat the second step, but this time, enter ``testpypi`` as the name of the GitHub Environment.",
+    "before": "",
+    "after": "Gå nu till https://test.pypi.org/manage/account/publishing/ och upprepa det andra steget, men ange den här gången ``testpypi`` som namn på GitHub-miljön.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745479/"
+  },
+  {
+    "id": 214745480,
+    "source": "Your \"pending\" publishers are now ready for their first use and will create your projects automatically once you use them for the first time.",
+    "before": "",
+    "after": "Dina ”väntande” publicerare är nu redo att användas första gången och skapar projekten automatiskt när du använder dem för första gången.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745480/"
+  },
+  {
+    "id": 214745481,
+    "source": "If you don't have a TestPyPI account, you'll need to create it. It's not the same as a regular PyPI account.",
+    "before": "",
+    "after": "Om du inte har något konto på TestPyPI behöver du skapa ett. Det är skilt från ett vanligt PyPI-konto.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745481/"
+  },
+  {
+    "id": 214745483,
+    "source": "Creating a workflow definition",
+    "before": "",
+    "after": "Skapa en arbetsflödesdefinition",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745483/"
+  },
+  {
+    "id": 214745484,
+    "source": "GitHub CI/CD workflows are declared in YAML files stored in the ``.github/workflows/`` directory of your repository.",
+    "before": "",
+    "after": "Arbetsflöden för GitHub CI/CD deklareras i YAML-filer i katalogen ``.github/workflows/`` i ditt förråd.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745484/"
+  },
+  {
+    "id": 214745485,
+    "source": "Let's create a ``.github/workflows/publish-to-pypi.yml`` file.",
+    "before": "",
+    "after": "Skapa en fil som heter ``.github/workflows/publish-to-pypi.yml``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745485/"
+  },
+  {
+    "id": 214745486,
+    "source": "Start it with a meaningful name and define the event that should make GitHub run this workflow:",
+    "before": "",
+    "after": "Börja med ett beskrivande namn och ange vilken händelse som ska få GitHub att köra arbetsflödet:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745486/"
+  },
+  {
+    "id": 214745487,
+    "source": "Checking out the project and building distributions",
+    "before": "",
+    "after": "Checka ut projektet och bygg distributionerna",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745487/"
+  },
+  {
+    "id": 214745488,
+    "source": "We will have to define two jobs to publish to PyPI and TestPyPI respectively, and an additional job to build the distribution packages.",
+    "before": "",
+    "after": "Vi behöver definiera två jobb för publicering till PyPI respektive TestPyPI och ytterligare ett jobb för att bygga distributionspaketen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745488/"
+  },
+  {
+    "id": 214745489,
+    "source": "Keep the build job separate from the publishing jobs. Building distributions in a publishing job is unsupported; publishing jobs should only download the already-built artifacts and upload them.",
+    "before": "",
+    "after": "Håll byggjobbet åtskilt från publiceringsjobben. Att bygga distributioner i ett publiceringsjobb stöds inte. Publiceringsjobben ska bara ladda ned de redan byggda artefakterna och ladda upp dem.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745489/"
+  },
+  {
+    "id": 214745490,
+    "source": "First, we'll define the job for building the dist packages of your project and storing them for later use:",
+    "before": "",
+    "after": "Först definierar vi jobbet som bygger projektets distributionspaket och lagrar dem för senare användning:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745490/"
+  },
+  {
+    "id": 214745491,
+    "source": "If you adapt this workflow to build multiple platform-specific wheels, use uniquely named artifacts for each build job and adjust the download step accordingly. The `cibuildwheel GitHub Actions examples`_ show a fuller wheel matrix layout.",
+    "before": "",
+    "after": "Om du anpassar arbetsflödet för att bygga flera plattformsspecifika wheel-paket ska du ge artefakterna för varje byggjobb unika namn och justera nedladdningssteget därefter. I `cibuildwheels GitHub Actions-exempel <cibuildwheel GitHub Actions examples_>`_ visas en mer fullständig matris för wheel-paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745491/"
+  },
+  {
+    "id": 214745492,
+    "source": "This will download your repository into the CI runner and then install and activate the newest available Python 3 release.",
+    "before": "",
+    "after": "Det här hämtar ditt förråd till CI-körmiljön och installerar och aktiverar sedan den senaste tillgängliga Python 3-versionen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745492/"
+  },
+  {
+    "id": 214745493,
+    "source": "And now we can build the dists from source and store them. In this example, we'll use the ``build`` package. So add this to the steps list:",
+    "before": "",
+    "after": "Nu kan vi bygga distributionerna från källkod och lagra dem. I det här exemplet använder vi paketet ``build``. Lägg därför till detta i listan över steg:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745493/"
+  },
+  {
+    "id": 214745494,
+    "source": "Defining a workflow job environment",
+    "before": "",
+    "after": "Definiera miljön för ett arbetsflödesjobb",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745494/"
+  },
+  {
+    "id": 214745495,
+    "source": "Now, let's add initial setup for our job that will publish to PyPI. It's a process that will execute commands that we'll define later. In this guide, we'll use the latest stable Ubuntu LTS version provided by GitHub Actions. This also defines a GitHub Environment for the job to run in its context and a URL to be displayed in GitHub's UI nicely. Additionally, it allows acquiring an OpenID Connect token that the ``pypi-publish`` actions needs to implement secretless Trusted Publishing to PyPI.",
+    "before": "",
+    "after": "Lägg nu till grundkonfigurationen för jobbet som ska publicera till PyPI. Det är en process som kör kommandon som vi definierar senare. I guiden använder vi den senaste stabila Ubuntu LTS-versionen som GitHub Actions tillhandahåller. Detta definierar också en GitHub-miljö som jobbet ska köras i och en webbadress som visas i GitHubs gränssnitt. Dessutom gör det möjligt att hämta en OpenID Connect-token som åtgärden ``pypi-publish`` behöver för att genomföra Trusted Publishing till PyPI utan lagrade hemligheter.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745495/"
+  },
+  {
+    "id": 214745496,
+    "source": "This will also ensure that the PyPI publishing workflow is only triggered if the current commit is tagged.",
+    "before": "",
+    "after": "Det säkerställer också att arbetsflödet för publicering till PyPI bara utlöses om den aktuella incheckningen är taggad.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745496/"
+  },
+  {
+    "id": 214745497,
+    "source": "Publishing the distribution to PyPI",
+    "before": "",
+    "after": "Publicera distributionen till PyPI",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745497/"
+  },
+  {
+    "id": 214745498,
+    "source": "Finally, add the following steps at the end:",
+    "before": "",
+    "after": "Lägg slutligen till följande steg sist:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745498/"
+  },
+  {
+    "id": 214745499,
+    "source": "This step uses the `pypa/gh-action-pypi-publish`_ GitHub Action: after the stored distribution package has been downloaded by the `download-artifact`_ action, it uploads the contents of the ``dist/`` folder into PyPI unconditionally.",
+    "before": "",
+    "after": "Det här steget använder GitHub-åtgärden `pypa/gh-action-pypi-publish`_: När det lagrade distributionspaketet har laddats ned av åtgärden `download-artifact`_ laddar den ovillkorligen upp innehållet i katalogen ``dist/`` till PyPI.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745499/"
+  },
+  {
+    "id": 214745500,
+    "source": "Starting with version `v1.11.0 <https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.11.0>`_, `pypa/gh-action-pypi-publish`_ generates and uploads :pep:`740`-compatible attestations for each distribution by default. No additional manual signing steps are required.",
+    "before": "",
+    "after": "Från och med version `v1.11.0 <https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.11.0>`_ genererar och laddar `pypa/gh-action-pypi-publish`_ som standard upp intyg som är kompatibla med :pep:`740` för varje distribution. Inga ytterligare manuella signeringssteg krävs.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745500/"
+  },
+  {
+    "id": 214745501,
+    "source": "Separate workflow for publishing to TestPyPI",
+    "before": "",
+    "after": "Separat arbetsflöde för publicering till TestPyPI",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745501/"
+  },
+  {
+    "id": 214745502,
+    "source": "Now, repeat these steps and create another job for publishing to the TestPyPI package index under the ``jobs`` section:",
+    "before": "",
+    "after": "Upprepa nu dessa steg och skapa ytterligare ett jobb under avsnittet ``jobs`` för publicering till paketindexet TestPyPI:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745502/"
+  },
+  {
+    "id": 214745503,
+    "source": "Requiring manual approvals in the ``testpypi`` GitHub Environment is typically unnecessary as it's designed to run on each commit to the main branch and is often used to indicate a healthy release publishing pipeline.",
+    "before": "",
+    "after": "Att kräva manuella godkännanden i GitHub-miljön ``testpypi`` är vanligtvis onödigt eftersom den är avsedd att köras vid varje incheckning till huvudgrenen och ofta används för att visa att publiceringsflödet fungerar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745503/"
+  },
+  {
+    "id": 214745504,
+    "source": "The whole CI/CD workflow",
+    "before": "",
+    "after": "Hela CI/CD-arbetsflödet",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745504/"
+  },
+  {
+    "id": 214745505,
+    "source": "This paragraph showcases the whole workflow after following the above guide.",
+    "before": "",
+    "after": "Det här stycket visar hela arbetsflödet efter att du följt guiden ovan.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745505/"
+  },
+  {
+    "id": 214745506,
+    "source": "That's all, folks!",
+    "before": "",
+    "after": "Det var allt!",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745506/"
+  },
+  {
+    "id": 214745507,
+    "source": "Now, whenever you push a tagged commit to your Git repository remote on GitHub, this workflow will publish it to PyPI. And it'll publish any push to TestPyPI which is useful for providing test builds to your alpha users as well as making sure that your release pipeline remains healthy!",
+    "before": "",
+    "after": "När du nu skickar en taggad incheckning till ditt fjärrförråd på GitHub publicerar arbetsflödet den till PyPI. Det publicerar också varje push till TestPyPI, vilket är användbart för att ge dina alfa-användare testbyggen och säkerställa att utgivningsflödet fortsätter fungera!",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745507/"
+  },
+  {
+    "id": 214745509,
+    "source": "It is recommended to keep the integrated GitHub Actions at their latest versions, updating them frequently.",
+    "before": "",
+    "after": "Vi rekommenderar att du ofta uppdaterar de GitHub Actions-åtgärder som ingår till deras senaste versioner.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745509/"
+  },
+  {
+    "id": 214745510,
+    "source": "Building and Publishing",
+    "before": "",
+    "after": "Bygga och publicera",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745510/"
+  },
+  {
+    "id": 214745511,
+    "source": "Hosting",
+    "before": "",
+    "after": "Värdtjänster",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745511/"
+  },
+  {
+    "id": 214745512,
+    "source": "Installation",
+    "before": "",
+    "after": "Installation",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745512/"
+  },
+  {
+    "id": 214745588,
+    "source": "Tool recommendations",
+    "before": "",
+    "after": "Verktygsrekommendationer",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745588/"
+  },
+  {
+    "id": 214745589,
+    "source": "The Python packaging landscape consists of many different tools. For many tasks, the :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, the working group which encompasses many packaging tools and maintains this guide) purposefully does not make a blanket recommendation; for example, the reason there are many build backends is that the landscape was opened up in order to enable the development of new backends serving certain users' needs better than the previously unique backend, setuptools. This guide does point to some tools that are widely recognized, and also makes some recommendations of tools that you should *not* use because they are deprecated or insecure.",
+    "before": "",
+    "after": "Python-paketering omfattar många olika verktyg. För många uppgifter avstår :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, arbetsgruppen som omfattar många paketeringsverktyg och underhåller den här guiden) medvetet från att ge en generell rekommendation. Det finns exempelvis många byggmotorer eftersom området öppnades för utveckling av nya motorer som bättre tillgodoser vissa användares behov än setuptools, som tidigare var den enda. Guiden pekar ut verktyg som är allmänt erkända och avråder också från vissa verktyg eftersom de är föråldrade eller osäkra.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745589/"
+  }
+]
