@@ -1,0 +1,40 @@
+Rekommenderade funktioner för installationsprogram
+Skriv om ``#!python``.
+I wheel paketeras skript i ``{distribution}-{version}.data/scripts/``. Om den första raden i en fil i ``scripts/`` börjar med exakt ``b'#!python'``, skriv om den så att den pekar på rätt tolk. Installationsprogram på Unix kan behöva sätta biten +x på dessa filer om arkivet skapades i Windows.
+Konventionen ``b'#!pythonw'`` är tillåten. ``b'#!pythonw'`` anger ett grafiskt skript i stället för ett konsolskript.
+Skapa startprogram för skript.
+I wheel saknar skript som paketerats på Unix-system med säkerhet tillhörande .exe-startprogram. Installationsprogram för Windows kan vilja lägga till dem vid installationen.
+Rekommenderade funktioner för arkivskapare
+Placera ``.dist-info`` sist i arkivet.
+Arkivskapare uppmuntras att placera filerna i ``.dist-info`` fysiskt sist i arkivet. Det möjliggör vissa intressanta ZIP-tekniker, däribland möjligheten att ändra metadata utan att skriva om hela arkivet.
+Filformat
+Konvention för filnamn
+Filnamnet för wheel är ``{distribution}-{version}(-{build tag})?-{python tag}-{abi tag}-{platform tag}.whl``.
+distribution
+Distributionens namn, t.ex. 'django', 'pyramid'.
+Distributionens version, t.ex. 1.0.
+byggtagg
+Valfritt byggnummer. Måste börja med en siffra. Avgör ordningen om två wheel-filnamn i övrigt är identiska (namn, version och övriga taggar). Sortera som en tom tupel om numret saknas, annars som en tupel med två element där det första är de inledande siffrorna som en ``int`` och det andra är återstoden av taggen som en ``str``.
+Ett vanligt användningsfall för byggnummer är när en binär distribution byggs om på grund av en ändring i byggmiljön, till exempel när manylinux-avbildningen används för att bygga distributioner med förhandsversioner av CPython.
+Byggnummer ingår inte i distributionens version och är därför svåra att hänvisa till utifrån, särskilt utanför Pythons ekosystem av verktyg och standarder. Ett vanligt fall då en distribution behöver kunna refereras till externt är när en säkerhetssårbarhet åtgärdas.
+På grund av denna begränsning **bör nya distributioner som behöver kunna refereras till externt inte** använda byggnummer när de byggs. Skapa i stället en **ny distributionsversion** i sådana fall.
+tagg för språkimplementation och version
+T.ex. 'py27', 'py2', 'py3'.
+ABI-tagg
+T.ex. 'cp33m', 'abi3', 'none'.
+plattformstagg
+T.ex. 'linux_x86_64', 'any'.
+Till exempel är ``distribution-1.0-1-py27-none-any.whl`` det första bygget av ett paket som heter 'distribution' och som är kompatibelt med Python 2.7 (valfri Python 2.7-implementation), utan ABI (ren Python), på valfri CPU-arkitektur.
+De tre sista delarna av filnamnet före filändelsen kallas ”kompatibilitetstaggar”. Kompatibilitetstaggarna anger paketets grundläggande krav på tolkn och beskrivs närmare i PEP 425.
+Escapning och Unicode
+Eftersom filnamnets delar skiljs åt med bindestreck (``-``, HYPHEN-MINUS) får detta tecken inte förekomma inom någon del. Detta hanteras enligt följande:
+I distributionsnamn bör varje följd av tecknen ``-_.`` (HYPHEN-MINUS, LOW LINE och FULL STOP) ersättas med ``_`` (LOW LINE), och versaler bör ersättas med motsvarande gemener. Detta motsvarar vanlig :ref:`namnnormalisering <name-normalization>` följd av att ``-`` ersätts med ``_``. Verktyg som läser wheel-filer måste dock vara beredda att acceptera ``.`` (FULL STOP) och versaler, eftersom dessa var tillåtna i en tidigare version av specifikationen.
+Versionsnummer bör normaliseras enligt :ref:`specifikationen för versionsangivelser <version-specifiers>`. Normaliserade versionsnummer får inte innehålla ``-``.
+De återstående delarna får inte innehålla tecknet ``-``, så ingen escapning behövs.
+Verktyg som skapar wheel-filer bör kontrollera att filnamnets delar inte innehåller ``-``, eftersom den resulterande filen annars kanske inte kan behandlas korrekt.
+Arkivets filnamn är Unicode. Det dröjer ännu innan verktygen uppdateras för att stödja filnamn utanför ASCII, men de stöds av denna specifikation.
+Filnamnen *inuti* arkivet är kodade i UTF-8. Även om vissa vanligt använda ZIP-klienter inte visar UTF-8-filnamn korrekt stöds kodningen av både ZIP-specifikationen och Pythons ``zipfile``.
+Filinnehåll
+En wheel-fil innehåller följande när {distribution} ersätts med paketets :ref:`normaliserade namn <name-normalization>`, t.ex. ``beaglevote``, och {version} ersätts med dess :ref:`normaliserade version <version-specifiers-normalization>`, t.ex. ``1.0.0``, (med bindestreck/``-`` ersatta med understreck/``_`` i båda fälten):
+``/``, arkivets rot, innehåller alla filer som ska installeras i ``purelib`` eller ``platlib`` enligt ``WHEEL``. ``purelib`` och ``platlib`` är vanligtvis båda ``site-packages``.
+``{distribution}-{version}.dist-info/`` innehåller metadata.
