@@ -1,0 +1,22 @@
+2906|(Valfritt) Steg 1 – importera befintliga signeringsnycklar till HSM
+2907|Nitrokey HSM2 kan bara importera nycklar som är ”inkapslade” (krypterade) med rätt DKEK. För att importera en klartextnyckel från ett Java-nyckellager måste den därför först kapslas in manuellt med DKEK. Tillverkaren av smartkortet inuti Nitrokey-modulerna ([CardContact](http://www.cardcontact.de/)) har ett verktyg som heter smartcard-shell och kan göra detta. Verktyget är inte särskilt trevligt att använda. Det är ett Java-gränssnittsverktyg som skriptas med JavaScript. Jag porterade processen till ett litet Python-verktyg för kommandoraden som finns [här](https://git.bubu1.eu/Bubu/nitrokeywrapper).
+2908|Steg 2 – konfigurera F-Droid-förrådet
+2909|Du bör använda den senaste [2.0a](https://gitlab.com/fdroid/fdroidserver/-/tags/2.0a0)-versionen av F-Droid eller installera från Gits master-gren. Några problem med att använda HSM har nyligen lösts.
+2910|Initiera ett nytt förråd enligt följande för att skapa de konfigurationsfiler som behövs för att använda F-Droid med en HSM
+2912|Därefter måste du åtminstone ändra §keystorepass§ i *config.py* till PIN-koden för Nitrokeys smartkort. Om du har importerat en befintlig signeringsnyckel för förrådet måste den anges som §repo_keyalias§. Annars kan du skapa en ny nyckel direkt i HSM:en (ändra §keydname§ så att certifikatuppgifterna passar ditt förråd).
+2914|Steg 3 – signera en app och publicera ett index
+2915|Från och med nu bör allt fungera som vanligt så länge Nitrokey är ansluten till datorn. F-Droid använder den automatiskt när appar signeras med §fdroid publish§ och när ett signerat förrådsindex skapas med §fdroid update§.
+2916|Hur blir det med signering av många appar?
+2917|Nitrokey HSM2 har begränsat utrymme för signeringsnycklar och kan lagra upp till 38 RSA-nycklar på 2 048 bitar. Det finns en [pågående sammanslagningsförfrågan](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/783) som använder funktionen för inkapslade nycklar för att bara läsa in apparnas signeringsnycklar i HSM:en vid behov. Det gör det möjligt att använda ett obegränsat antal olika nycklar med en enda Nitrokey. (Stort tack till [Jason Donenfeld (zx2c4)](https://www.zx2c4.com/) för idén!)
+2918|Lägga till React Native-appar i F-Droid
+2919|[React Native](https://reactnative.dev/) är ett populärt ramverk med öppen källkod för apputveckling. Det gör det enkelt att bygga plattformsoberoende appar med plattformarnas egna gränssnittskomponenter. Det gör det till ett bra val för utvecklare som bygger appar för alla plattformar.
+2920|Därför valde vi det när vi började arbeta med den nya appen [EteSync Notes](https://github.com/etesync/etesync-notes/). Det gjorde att vi på mycket kort tid kunde bygga en app som återanvänder 100 % av koden på Android, iOS och webben, och även på skrivbordet när vi släpper skrivbordsklienterna.
+2921|Eftersom vi själva är ett projekt med öppen källkod och sedan länge är mycket nöjda F-Droid-användare var en av våra främsta frågor inför appbygget om React Native-appar kan byggas på F-Droid. Vi hittade inget tydligt svar när vi sökte på nätet. I [fdroiddata-förrådet](https://gitlab.com/fdroid/fdroiddata/) såg vi sedan några omnämnanden av react-native, som ledde oss till React Native-appar som finns på F-Droid. Vi vet alltså att det går, men saknade bara kunskapen om hur.
+2922|Resten av inlägget förutsätter att du känner till F-Droids metadatafiler och [hur man bygger vanliga Android-appar](https://gitlab.com/fdroid/fdroiddata/blob/master/CONTRIBUTING.md).
+2923|Det finns några huvudsakliga utmaningar med att bygga React Native-appar på F-Droid
+2924|React Native-appar har två system för byggen och beroendehantering, ett för React Native och ett för Android.
+2925|React Native-appar kräver en nyare NodeJS-miljö än den som finns på F-Droid.
+2926|React Native-appar har förbyggda beroenden som levereras via JavaScripts system för beroendehantering. Vi behöver tala om för F-Droid att komponenterna faktiskt är fri programvara med öppen källkod (FLOSS) och är förenliga med F-Droid.
+2927|Innan vi fortsätter att förklara de viktiga komponenterna och hur de samverkar finns här den [fungerande specifikationsfilen för EteSync Notes](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.etesync.notes.yml) som referens.
+2911|$ fdroid init --keystore NONE  # NONE innebär att ett HSM-nyckellager används↵
+2913|$ fdroid update --create-key  # Det här tar en stund...↵
