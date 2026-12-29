@@ -42998,3 +42998,255 @@ msgstr ""
 "ursprunget](https://developer.mozilla.org/en-"
 "US/docs/Web/HTTP/Headers/Content-Security-Policy#self)”, vilket här är "
 "`https://f-droid.org`."
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2022-12-18-unifiedpush.md
+#, no-wrap
+msgid "UnifiedPush: a decentralized, open-source push notification protocol"
+msgstr ""
+"UnifiedPush – ett decentraliserat protokoll för pushnotiser med öppen "
+"källkod"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"A modern Android smartphone relies on a lot of services, from app stores and"
+" calendars to messaging and push notifications. Most of them have open "
+"alternatives, but until now, the only option for push notifications was "
+"Google's proprietary service, *Firebase Cloud Messaging* (FCM). "
+"**UnifiedPush is a new alternative that allows you to get push notifications"
+" without being tied to a single company**."
+msgstr ""
+"En modern Android-telefon är beroende av en rad tjänster, från appbutiker "
+"och kalendrar till meddelanden och pushnotiser. De flesta har öppna "
+"alternativ, men hittills har den enda möjligheten för pushnotiser varit "
+"Googles egenutvecklade tjänst *Firebase Cloud Messaging* (FCM). "
+"**UnifiedPush är ett nytt alternativ som gör att du kan få pushnotiser utan "
+"att vara bunden till ett enda företag**."
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Push notifications are essential to the modern mobile experience because "
+"they allow apps to communicate with users in real-time, even when not "
+"actively in use.  Relying on Google-provided push notifications is a concern"
+" for both privacy and independence. The proprietary FCM library cannot be "
+"included in F-Droid apps and relies on having Google services. As a result, "
+"it is common to see FOSS applications adopt a persistent direct connection "
+"between the application and the server as an alternative."
+msgstr ""
+"Pushnotiser är viktiga för användningen av moderna mobiler eftersom de låter"
+" appar kommunicera med användarna i realtid även när apparna inte används "
+"aktivt. Beroendet av Googles pushnotiser väcker frågor om personlig "
+"integritet och oberoende. Det proprietära FCM-biblioteket kan inte ingå i "
+"F-Droids appar och kräver Googles tjänster. Därför använder appar med fri "
+"och öppen källkod ofta en beständig direktanslutning mellan appen och "
+"servern som alternativ."
+
+#. type: Title ##
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text, no-wrap
+msgid "The limitations of direct app-server connections"
+msgstr "Begränsningarna med direkta anslutningar mellan appar och servrar"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"While it is technically possible for each application to connect to its own "
+"server and receive notifications directly, there are several reasons why "
+"this approach may not be practical or effective."
+msgstr ""
+"Även om det är tekniskt möjligt för varje app att ansluta till sin egen "
+"server och ta emot notiser direkt finns det flera skäl till att detta kan "
+"vara opraktiskt eller ineffektivt."
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Establishing and maintaining a direct connection between an app and a server"
+" can be resource-intensive, which can strain the device's battery, CPU, and "
+"network resources."
+msgstr ""
+"Att upprätta och underhålla en direktanslutning mellan en app och en server "
+"kan kräva mycket resurser och belasta enhetens batteri, processor och "
+"nätverk."
+
+#. type: Bullet: '* '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"To minimize resource load, the operating system (OS) tries to suspend "
+"applications that are not actively in use. However, if each app actively "
+"maintains a server connection, the OS cannot suspend them."
+msgstr ""
+"För att minimera resursbelastningen försöker operativsystemet (OS) pausa "
+"appar som inte används aktivt. Om varje app aktivt upprätthåller en "
+"serveranslutning kan operativsystemet dock inte pausa dem."
+
+#. type: Bullet: '* '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Multiple apps pinging their own servers at variable intervals can prevent "
+"the device from going into a low-power sleep mode, which can drain the "
+"device's battery faster."
+msgstr ""
+"Om flera appar kontaktar sina egna servrar med olika intervall kan det "
+"hindra enheten från att gå in i ett strömsnålt viloläge och tömma batteriet "
+"snabbare."
+
+#. type: Bullet: '* '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Giving one special app the ability to make priority connections minimizes "
+"these problems and allows for the OS to efficiently suspend other "
+"applications and go to sleep, saving resources and reducing battery "
+"consumption."
+msgstr ""
+"Genom att ge en särskild app möjlighet att upprätta prioriterade "
+"anslutningar minskar man dessa problem. Operativsystemet kan då effektivt "
+"pausa andra appar och gå i vila, vilket sparar resurser och batteri."
+
+#. type: Bullet: '* '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"As a developer, managing background services and optimizing connections can "
+"be complex and time-consuming. By using a push notification service, you can"
+" offload this responsibility to a dedicated app, allowing you to focus on "
+"other aspects of your app."
+msgstr ""
+"Som utvecklare kan det vara både komplicerat och tidskrävande att hantera "
+"bakgrundstjänster och optimera anslutningar. Med en tjänst för pushnotiser "
+"kan du överlåta ansvaret till en särskild app och koncentrera dig på andra "
+"delar av din app."
+
+#. type: Title ##
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text, no-wrap
+msgid "How do I start with UnifiedPush, as a user?"
+msgstr "Hur kommer jag igång med UnifiedPush som användare?"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Applications that support UnifiedPush can receive notifications via a "
+"dedicated UnifiedPush application that maintains a single server connection "
+"to receive all notifications. We call this \"UnifiedPush application\" a "
+"*distributor*; it distributes push notifications to other apps on the "
+"device. You can choose which distributor you want to use, self-host the "
+"server part, or even create your own. For more information on distributors, "
+"check out the [full list](https://unifiedpush.org/users/distributors/)."
+msgstr ""
+"Appar med stöd för UnifiedPush kan ta emot notiser via en särskild "
+"UnifiedPush-app som upprätthåller en enda serveranslutning för alla notiser."
+" Vi kallar denna ”UnifiedPush-app” för en *distributör*. Den distribuerar "
+"pushnotiser till andra appar på enheten. Du kan välja vilken distributör du "
+"vill använda, själv driva serverdelen eller till och med skapa en egen. Mer "
+"information finns i [den fullständiga "
+"listan](https://unifiedpush.org/users/distributors/) över distributörer."
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"To use UnifiedPush on an application that supports it, you have to install "
+"and configure your distributor. You can use [UP-"
+"Example](https://f-droid.org/packages/org.unifiedpush.example/) as a simple "
+"test app."
+msgstr ""
+"För att använda UnifiedPush i en app som stöder det måste du installera och "
+"konfigurera din distributör. Du kan använda [UP-"
+"Example](https://f-droid.org/packages/org.unifiedpush.example/) som en enkel"
+" testapp."
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text, no-wrap
+msgid ""
+"![An animated SVG that shows how all distributors and apps are "
+"interchangeable and still work together through the UnifiedPush protocol]({%"
+" asset posts/2022-12-18-unifiedpush/animation-options.svg %})  \n"
+msgstr ""
+"![En animerad SVG-bild som visar hur alla distributörer och appar kan bytas "
+"ut och ändå fungera tillsammans via UnifiedPush-protokollet]({% asset "
+"posts/2022-12-18-unifiedpush/animation-options.svg %})  \n"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text, no-wrap
+msgid "*All distributors are compatible with all apps*\n"
+msgstr "*Alla distributörer är kompatibla med alla appar*\n"
+
+#. type: Title ###
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text, no-wrap
+msgid "TL;DR on Android"
+msgstr "Kortfattat för Android"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"The easiest way to set UnifiedPush up with an [application that supports "
+"it](https://unifiedpush.org/users/apps/) is to:"
+msgstr ""
+"Det enklaste sättet att konfigurera UnifiedPush med en [app som stöder "
+"det](https://unifiedpush.org/users/apps/) är att göra så här"
+
+#. type: Bullet: '1. '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Install the [ntfy](https://ntfy.sh/#subscribe-phone) Android application; "
+"this is your distributor"
+msgstr ""
+"Installera Android-appen [ntfy](https://ntfy.sh/#subscribe-phone). Det är "
+"din distributör."
+
+#. type: Bullet: '2. '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid "Open it, and disable battery optimization for it"
+msgstr "Öppna den och stäng av batterioptimeringen för den."
+
+#. type: Bullet: '3. '
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"Turn on UnifiedPush in the application; it will detect ntfy automatically. "
+"(This step depends on the app's UX)"
+msgstr ""
+"Aktivera UnifiedPush i appen. Den identifierar ntfy automatiskt. (Steget "
+"beror på appens gränssnitt.)"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text, no-wrap
+msgid ""
+"![A screenshot of the distributor selection screen showing Gotify-UP, Google"
+" Services, ntfy, UP-FCM Distributor, NextPush, NoProvider2Push]({% asset "
+"posts/2022-12-18-unifiedpush/distributor-selection.png %}){: style=\"max-"
+"height:50%;\" }  \n"
+msgstr ""
+"![En skärmbild av distributörsväljaren med Gotify-UP, Google Services, ntfy,"
+" UP-FCM Distributor, NextPush och NoProvider2Push]({% asset "
+"posts/2022-12-18-unifiedpush/distributor-selection.png %}){: style=\"max-"
+"height:50%;\" }  \n"
+
+#. type: Plain text
+#: _posts/2022-12-18-unifiedpush.md
+#, markdown-text
+msgid ""
+"_When there are multiple distributors available (yes, I know I have too many"
+" :P), you can pick between them. When there's just one, it is automatically "
+"selected._"
+msgstr ""
+"_När flera distributörer är tillgängliga (ja, jag vet att jag har för många "
+":P) kan du välja mellan dem. Om det bara finns en väljs den automatiskt._"

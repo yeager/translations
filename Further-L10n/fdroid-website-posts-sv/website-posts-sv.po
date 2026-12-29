@@ -43216,6 +43216,8 @@ msgstr ""
 #, no-wrap
 msgid "UnifiedPush: a decentralized, open-source push notification protocol"
 msgstr ""
+"UnifiedPush – ett decentraliserat protokoll för pushnotiser med öppen "
+"källkod"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43228,6 +43230,12 @@ msgid ""
 "**UnifiedPush is a new alternative that allows you to get push notifications"
 " without being tied to a single company**."
 msgstr ""
+"En modern Android-telefon är beroende av en rad tjänster, från appbutiker "
+"och kalendrar till meddelanden och pushnotiser. De flesta har öppna "
+"alternativ, men hittills har den enda möjligheten för pushnotiser varit "
+"Googles egenutvecklade tjänst *Firebase Cloud Messaging* (FCM). "
+"**UnifiedPush är ett nytt alternativ som gör att du kan få pushnotiser utan "
+"att vara bunden till ett enda företag**."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43241,12 +43249,19 @@ msgid ""
 "it is common to see FOSS applications adopt a persistent direct connection "
 "between the application and the server as an alternative."
 msgstr ""
+"Pushnotiser är viktiga för användningen av moderna mobiler eftersom de låter"
+" appar kommunicera med användarna i realtid även när apparna inte används "
+"aktivt. Beroendet av Googles pushnotiser väcker frågor om personlig "
+"integritet och oberoende. Det proprietära FCM-biblioteket kan inte ingå i "
+"F-Droids appar och kräver Googles tjänster. Därför använder appar med fri "
+"och öppen källkod ofta en beständig direktanslutning mellan appen och "
+"servern som alternativ."
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "The limitations of direct app-server connections"
-msgstr ""
+msgstr "Begränsningarna med direkta anslutningar mellan appar och servrar"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43256,6 +43271,9 @@ msgid ""
 "server and receive notifications directly, there are several reasons why "
 "this approach may not be practical or effective."
 msgstr ""
+"Även om det är tekniskt möjligt för varje app att ansluta till sin egen "
+"server och ta emot notiser direkt finns det flera skäl till att detta kan "
+"vara opraktiskt eller ineffektivt."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43265,6 +43283,9 @@ msgid ""
 " can be resource-intensive, which can strain the device's battery, CPU, and "
 "network resources."
 msgstr ""
+"Att upprätta och underhålla en direktanslutning mellan en app och en server "
+"kan kräva mycket resurser och belasta enhetens batteri, processor och "
+"nätverk."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43274,6 +43295,9 @@ msgid ""
 "applications that are not actively in use. However, if each app actively "
 "maintains a server connection, the OS cannot suspend them."
 msgstr ""
+"För att minimera resursbelastningen försöker operativsystemet (OS) pausa "
+"appar som inte används aktivt. Om varje app aktivt upprätthåller en "
+"serveranslutning kan operativsystemet dock inte pausa dem."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43283,6 +43307,9 @@ msgid ""
 "the device from going into a low-power sleep mode, which can drain the "
 "device's battery faster."
 msgstr ""
+"Om flera appar kontaktar sina egna servrar med olika intervall kan det "
+"hindra enheten från att gå in i ett strömsnålt viloläge och tömma batteriet "
+"snabbare."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43293,6 +43320,9 @@ msgid ""
 "applications and go to sleep, saving resources and reducing battery "
 "consumption."
 msgstr ""
+"Genom att ge en särskild app möjlighet att upprätta prioriterade "
+"anslutningar minskar man dessa problem. Operativsystemet kan då effektivt "
+"pausa andra appar och gå i vila, vilket sparar resurser och batteri."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43303,12 +43333,16 @@ msgid ""
 " offload this responsibility to a dedicated app, allowing you to focus on "
 "other aspects of your app."
 msgstr ""
+"Som utvecklare kan det vara både komplicerat och tidskrävande att hantera "
+"bakgrundstjänster och optimera anslutningar. Med en tjänst för pushnotiser "
+"kan du överlåta ansvaret till en särskild app och koncentrera dig på andra "
+"delar av din app."
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "How do I start with UnifiedPush, as a user?"
-msgstr ""
+msgstr "Hur kommer jag igång med UnifiedPush som användare?"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43322,6 +43356,13 @@ msgid ""
 "server part, or even create your own. For more information on distributors, "
 "check out the [full list](https://unifiedpush.org/users/distributors/)."
 msgstr ""
+"Appar med stöd för UnifiedPush kan ta emot notiser via en särskild "
+"UnifiedPush-app som upprätthåller en enda serveranslutning för alla notiser."
+" Vi kallar denna ”UnifiedPush-app” för en *distributör*. Den distribuerar "
+"pushnotiser till andra appar på enheten. Du kan välja vilken distributör du "
+"vill använda, själv driva serverdelen eller till och med skapa en egen. Mer "
+"information finns i [den fullständiga "
+"listan](https://unifiedpush.org/users/distributors/) över distributörer."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43332,6 +43373,10 @@ msgid ""
 "Example](https://f-droid.org/packages/org.unifiedpush.example/) as a simple "
 "test app."
 msgstr ""
+"För att använda UnifiedPush i en app som stöder det måste du installera och "
+"konfigurera din distributör. Du kan använda [UP-"
+"Example](https://f-droid.org/packages/org.unifiedpush.example/) som en enkel"
+" testapp."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43341,18 +43386,21 @@ msgid ""
 "interchangeable and still work together through the UnifiedPush protocol]({%"
 " asset posts/2022-12-18-unifiedpush/animation-options.svg %})  \n"
 msgstr ""
+"![En animerad SVG-bild som visar hur alla distributörer och appar kan bytas "
+"ut och ändå fungera tillsammans via UnifiedPush-protokollet]({% asset "
+"posts/2022-12-18-unifiedpush/animation-options.svg %})  \n"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "*All distributors are compatible with all apps*\n"
-msgstr ""
+msgstr "*Alla distributörer är kompatibla med alla appar*\n"
 
 #. type: Title ###
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text, no-wrap
 msgid "TL;DR on Android"
-msgstr ""
+msgstr "Kortfattat för Android"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43361,6 +43409,8 @@ msgid ""
 "The easiest way to set UnifiedPush up with an [application that supports "
 "it](https://unifiedpush.org/users/apps/) is to:"
 msgstr ""
+"Det enklaste sättet att konfigurera UnifiedPush med en [app som stöder "
+"det](https://unifiedpush.org/users/apps/) är att göra så här"
 
 #. type: Bullet: '1. '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43369,12 +43419,14 @@ msgid ""
 "Install the [ntfy](https://ntfy.sh/#subscribe-phone) Android application; "
 "this is your distributor"
 msgstr ""
+"Installera Android-appen [ntfy](https://ntfy.sh/#subscribe-phone). Det är "
+"din distributör."
 
 #. type: Bullet: '2. '
 #: _posts/2022-12-18-unifiedpush.md
 #, markdown-text
 msgid "Open it, and disable battery optimization for it"
-msgstr ""
+msgstr "Öppna den och stäng av batterioptimeringen för den."
 
 #. type: Bullet: '3. '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43383,6 +43435,8 @@ msgid ""
 "Turn on UnifiedPush in the application; it will detect ntfy automatically. "
 "(This step depends on the app's UX)"
 msgstr ""
+"Aktivera UnifiedPush i appen. Den identifierar ntfy automatiskt. (Steget "
+"beror på appens gränssnitt.)"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43393,6 +43447,10 @@ msgid ""
 "posts/2022-12-18-unifiedpush/distributor-selection.png %}){: style=\"max-"
 "height:50%;\" }  \n"
 msgstr ""
+"![En skärmbild av distributörsväljaren med Gotify-UP, Google Services, ntfy,"
+" UP-FCM Distributor, NextPush och NoProvider2Push]({% asset "
+"posts/2022-12-18-unifiedpush/distributor-selection.png %}){: style=\"max-"
+"height:50%;\" }  \n"
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43402,6 +43460,8 @@ msgid ""
 " :P), you can pick between them. When there's just one, it is automatically "
 "selected._"
 msgstr ""
+"_När flera distributörer är tillgängliga (ja, jag vet att jag har för många "
+":P) kan du välja mellan dem. Om det bara finns en väljs den automatiskt._"
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md

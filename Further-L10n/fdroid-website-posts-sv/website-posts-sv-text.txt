@@ -3814,3 +3814,28 @@ Otillåtna HTML-taggar tas nu automatiskt bort (”rensas ut”), medan de tidig
 Listan över [tillåtna taggar]({{ site.baseurl }}/docs/All_About_Descriptions_Graphics_and_Screenshots#html-descriptions) följs nu strikt.
 Ändringen föranleddes av vissa säkerhets[problem](https://rubysec.com/advisories/CVE-2022-23515/) i Loofah, verktyget vi använder för att rensa bort farlig HTML från appbeskrivningarna. F-droid.org använder flera försvarslager som kraftigt begränsar säkerhetsbristernas räckvidd. Webbplatsen har till exempel en [innehållssäkerhetspolicy](https://gitlab.com/fdroid/fdroid-website/-/blob/dee66df9ba5c9bc5608d2292a456615e005c33c9/.htaccess#L321) som stänger av de farligaste funktionerna och [begränsar](https://observatory.mozilla.org/analyze/f-droid.org) resten till adresser som ingår i webbplatsen.
 För den som är intresserad av de tekniska detaljerna tillåter HTML att dataobjekt inkluderas direkt via schemat `data:`. Det kan missbrukas för att läsa in skadligt innehåll. Loofah hanterade inte dessa korrekt. Webbplatsens innehållssäkerhetspolicy förbjuder redan all användning av `data:`, så det var inget problem här. Nyckelordet `self` betyder ”[tillåt endast resurser från det aktuella ursprunget](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy#self)”, vilket här är `https://f-droid.org`.
+UnifiedPush – ett decentraliserat protokoll för pushnotiser med öppen källkod
+En modern Android-telefon är beroende av en rad tjänster, från appbutiker och kalendrar till meddelanden och pushnotiser. De flesta har öppna alternativ, men hittills har den enda möjligheten för pushnotiser varit Googles egenutvecklade tjänst *Firebase Cloud Messaging* (FCM). **UnifiedPush är ett nytt alternativ som gör att du kan få pushnotiser utan att vara bunden till ett enda företag**.
+Pushnotiser är viktiga för användningen av moderna mobiler eftersom de låter appar kommunicera med användarna i realtid även när apparna inte används aktivt. Beroendet av Googles pushnotiser väcker frågor om personlig integritet och oberoende. Det proprietära FCM-biblioteket kan inte ingå i F-Droids appar och kräver Googles tjänster. Därför använder appar med fri och öppen källkod ofta en beständig direktanslutning mellan appen och servern som alternativ.
+Begränsningarna med direkta anslutningar mellan appar och servrar
+Även om det är tekniskt möjligt för varje app att ansluta till sin egen server och ta emot notiser direkt finns det flera skäl till att detta kan vara opraktiskt eller ineffektivt.
+Att upprätta och underhålla en direktanslutning mellan en app och en server kan kräva mycket resurser och belasta enhetens batteri, processor och nätverk.
+För att minimera resursbelastningen försöker operativsystemet (OS) pausa appar som inte används aktivt. Om varje app aktivt upprätthåller en serveranslutning kan operativsystemet dock inte pausa dem.
+Om flera appar kontaktar sina egna servrar med olika intervall kan det hindra enheten från att gå in i ett strömsnålt viloläge och tömma batteriet snabbare.
+Genom att ge en särskild app möjlighet att upprätta prioriterade anslutningar minskar man dessa problem. Operativsystemet kan då effektivt pausa andra appar och gå i vila, vilket sparar resurser och batteri.
+Som utvecklare kan det vara både komplicerat och tidskrävande att hantera bakgrundstjänster och optimera anslutningar. Med en tjänst för pushnotiser kan du överlåta ansvaret till en särskild app och koncentrera dig på andra delar av din app.
+Hur kommer jag igång med UnifiedPush som användare?
+Appar med stöd för UnifiedPush kan ta emot notiser via en särskild UnifiedPush-app som upprätthåller en enda serveranslutning för alla notiser. Vi kallar denna ”UnifiedPush-app” för en *distributör*. Den distribuerar pushnotiser till andra appar på enheten. Du kan välja vilken distributör du vill använda, själv driva serverdelen eller till och med skapa en egen. Mer information finns i [den fullständiga listan](https://unifiedpush.org/users/distributors/) över distributörer.
+För att använda UnifiedPush i en app som stöder det måste du installera och konfigurera din distributör. Du kan använda [UP-Example](https://f-droid.org/packages/org.unifiedpush.example/) som en enkel testapp.
+![En animerad SVG-bild som visar hur alla distributörer och appar kan bytas ut och ändå fungera tillsammans via UnifiedPush-protokollet]({% asset posts/2022-12-18-unifiedpush/animation-options.svg %})  
+
+*Alla distributörer är kompatibla med alla appar*
+
+Kortfattat för Android
+Det enklaste sättet att konfigurera UnifiedPush med en [app som stöder det](https://unifiedpush.org/users/apps/) är att göra så här
+Installera Android-appen [ntfy](https://ntfy.sh/#subscribe-phone). Det är din distributör.
+Öppna den och stäng av batterioptimeringen för den.
+Aktivera UnifiedPush i appen. Den identifierar ntfy automatiskt. (Steget beror på appens gränssnitt.)
+![En skärmbild av distributörsväljaren med Gotify-UP, Google Services, ntfy, UP-FCM Distributor, NextPush och NoProvider2Push]({% asset posts/2022-12-18-unifiedpush/distributor-selection.png %}){: style="max-height:50%;" }  
+
+_När flera distributörer är tillgängliga (ja, jag vet att jag har för många :P) kan du välja mellan dem. Om det bara finns en väljs den automatiskt._
