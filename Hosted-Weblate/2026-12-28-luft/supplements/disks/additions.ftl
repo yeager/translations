@@ -17,7 +17,7 @@ disks-name-limit = { $limit ->
    *[other] Högst { $limit } tecken för det här formatet
 }
 disks-explore = Visa vad som använder utrymmet
-disks-editor-title = Partition på { $drive }
+disks-editor-title = Partitioner på { $drive }
 disks-drive-system = Kör det här systemet
 disks-drive-remove = Ta bort säkert
 disks-drive-eject = Mata ut

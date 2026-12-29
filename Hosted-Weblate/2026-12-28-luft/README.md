@@ -494,3 +494,5 @@ Mailman har efter ytterligare inskickning 192 av 410 värden som matchar lokala 
 Mailmans enkla textfält har skickats in. Läsvyn bekräftar 348 av 410 värden mot det lokala utkastet utan avvikelser. 62 strängar återstår, huvudsakligen med variabler eller pluralformer. Totalt återstår 2 475 i Luft. Se qa/mailman-live-verified.tsv.
 
 Mailman är nu komplett i Babblebirds läsvy. Alla 410 värden matchar lokala förslag efter att nio likvärdiga extra one-grenar från redigeraren räknats som samma värde som den exakta 1-grenen. Se verify-live-area.py och qa/mailman-live-verified.tsv. Totalt återstår 2 413 strängar i Luft.
+
+Disks: 164 av 532 värden matchar nu läsvyn. En rubrik rättades lokalt till plural efter jämförelse med källan och det sparade värdet. 368 saknas. Se qa/disks-live-verified.tsv och qa/semantic-terminology-review.tsv. Totalt återstår 2 317 strängar.

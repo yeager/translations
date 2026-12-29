@@ -20,7 +20,7 @@ disks-name-limit =
        *[other] Högst { $limit } tecken för det här formatet
     }
 disks-explore = Visa vad som använder utrymmet
-disks-editor-title = Partition på { $drive }
+disks-editor-title = Partitioner på { $drive }
 
 ## Drives and partitions
 
