@@ -23,7 +23,7 @@ Testanslutning
 Testar…
 En uppslag med de sparade inställningarna
 Hastighetsbegränsning
-ChibiGeo är en platt ränta, sekretess-första geocoding service byggd av Dawarich laget. Det fungerar med Dawarich ur lådan. En API-nyckel krävs.
+ChibiGeo är en geokodningstjänst med fast pris och fokus på integritet, utvecklad av Dawarich-teamet. Den fungerar direkt med Dawarich. En API-nyckel krävs.
 Få din gratis API-nyckel
 photon.komoot.io är en delad offentlig instans med strikta räntebegränsningar. Förfrågningar stryks till en per sekund, och bulk geocoding kommer att vara långsam. Vänligen överväga värd din egen Photon instans.
 HTTPS är alltid på för denna värd.
@@ -40,7 +40,7 @@ En inspelad väg och samma väg efter vägar
 Originalbana
 Matchad väg
 Växla mellan den inspelade vägen och vägen längs vägarna.
-Den valda tjänsten tar emot GPS-koordinater, tidsstämplar, noggrannhet och reseläge, inklusive poäng inom integritetszoner.
+Den valda tjänsten får GPS-koordinater, tidsstämplar, noggrannhet och färdsätt, även för punkter inom integritetszoner.
 Testanslutning
 Testar…
 ChibiGeo: ett framgångsrikt test använder en förfrågan.
@@ -295,7 +295,7 @@ Status
 Skapad
 Medan din plan är aktiv, får alla du lägger till full tillgång. När det slutar, slutar deras också.
 Lägg till din första familjemedlem
-Din familj är redo. Alla du lägger till kan se var de andra är, och var och en av dem håller sin egen privata karta.
+Din familj är redo. Alla du lägger till kan se var de andra befinner sig och var och en har sin egen privata karta.
 %{used} av %{total} Säten som används
 Din familjerättegång slutar på %{date}
 Börja dela din plats
@@ -525,13 +525,13 @@ Nu kan du:
 Håll kontakten med din växande familj
 Hantera familjemedlemmar och inställningar från din familjesida
 Tips:
-Du kan hantera dina familjemedlemmar och sekretessinställningar när som helst från din familj dashboard.
+Du kan när som helst hantera familjemedlemmar och integritetsinställningar från familjens instrumentpanel.
 Bästa hänsyn,
 Evgenii från Dawarich
 Stora nyheter! Någon gick med i din familj!
 Håll kontakten med din växande familj
 • Hantera familjemedlemmar och inställningar från din familjesida
-TIP: Du kan hantera dina familjemedlemmar och sekretessinställningar när som helst från din familj instrumentpanel.
+TIPS: Du kan när som helst hantera familjemedlemmar och integritetsinställningar från familjens instrumentpanel.
 Ytterligare data
 Detta importformat bär inte besök, namngivna platser eller transportlägen, så det finns inget annat att extrahera.
 Denna GPX-fil har endast registrerade spårpunkter, så det finns inga vägpunkter att importera som platser.
@@ -1354,7 +1354,7 @@ Avstånd
 Platser uppdaterade: %{count}
 Välj platser och en giltig tag eller överlevande från ditt val.
 Sammanfoga dessa platser till den utvalda överlevaren? Deras besök, taggar och anteckningar kommer att flytta till den. Detta kan inte ångras.
-Ta bort dessa platser? Platser: %{places}Aktiva besök som kommer att förlora sin plats: %{visits}; deras plats etiketter hålls. Platser med geofenser: %{geofences}Geofence-händelser hålls med platsnamnet; webhook-abonnemang tas bort. Platser med integritetszontaggar: %{privacy}Närliggande data kan bli synliga, inklusive i delade länkar. Detta kan inte ångras.
+Radera dessa platser? Platser: %{places}. Aktiva besök som förlorar sin plats: %{visits}. Deras platsbeteckningar behålls. Platser med geostängsel: %{geofences}. Geostängselhändelser behålls med platsnamnet och webhook-prenumerationer tas bort. Platser med integritetszonstaggar: %{privacy}. Närliggande data kan bli synliga, även via delade länkar. Detta går inte att ångra.
 Manuell
 Upptäckt
 GPX waypoint
@@ -1366,7 +1366,11 @@ Nära plats detaljer
 Dessa platser kan inte slås samman eftersom besök för att båda börja samtidigt. Öppna varje par, slå samman de två besöken eller ta bort en av dem, sedan slå samman platserna igen.
 Besök #%{id}
 Fler par som inte visas här: %{number}
-Ta bort den här platsen? Aktiva besök: %{visits}. De håller en platsetikett. Sekretesszontaggar: %{privacy_tags}. Webhooks som kommer att släppa denna plats: %{webhooks}. Geofence-evenemang hålls med platsnamnet.
+Radera den här platsen?
+Aktiva besök: %{visits}. De behåller en platsbeteckning.
+Taggar för integritetszoner: %{privacy_tags}.
+Webhooks som förlorar platsen: %{webhooks}.
+Geostängselhändelser behålls med platsnamnet. Detta går inte att ångra.
 Källa:
 Totala timmar
 Avg Dwell
@@ -1659,10 +1663,10 @@ Hitta resor automatiskt
 Hittar resor i din platshistorik och lägger till dem i dina resor. Stäng av den stoppar sökningen och håller de resor som redan hittats. Turning det tillbaka på sökningar igen direkt.
 Fortsätt att skicka platser till Recorder. Dawarich läser dem från den enhet du väljer här.
 %{service} bas URL
-Använd ett lättläst API-token från GeoPulse för att importera GPS-poäng från ditt konto.
-Använd en Reitti API-token kopplad till din enhet eller ange enhets-ID nedan.
+Använd en skrivskyddad API-token från GeoPulse för att importera GPS-punkter från ditt konto.
+Använd en Reitti-API-token som är kopplad till din enhet eller ange enhets-ID:t nedan.
 API token
-Lämna tomt för att hålla det sparade token. Ange det igen om du ändrar webbadressen.
+Lämna tomt för att behålla den sparade token. Ange den igen om du ändrar URL:en.
 Enhet ID (tillval)
 Importera platshistorik från den sparade anslutningen. Befintliga poäng kommer inte att dupliceras.
 Startdatum (UTC)
@@ -1671,7 +1675,7 @@ Enhet ID
 HTTP Grundläggande autentisering (tillval)
 HTTP användarnamn
 HTTP lösenord
-Lämna lösenordet tomt för att hålla det. Ange det igen om du ändrar användarnamnet URL eller HTTP.
+Lämna lösenordsfältet tomt för att behålla lösenordet. Ange det igen om du ändrar URL:en eller HTTP-användarnamnet.
 Synkronisera nya platser var 10: e minut
 Plats historia
 Importera alla tillgängliga månader från den sparade enheten. Befintliga poäng kommer inte att dupliceras.
@@ -1704,7 +1708,7 @@ Immich Integration
 Immich URL
 Grunda URL för din Immich-instans
 Immich API nyckel
-Hittades i din Immich admin panel under API inställningar. Krävs behörigheter:
+Finns i Immichs administrationspanel under API-inställningar. Behörigheter som krävs:
 asset.read
 Asset.view
 och
@@ -1732,7 +1736,7 @@ Inställningsguide (TeslaMateApi v1.25.0 eller nyare)
 HTTP Grundläggande användarnamn (valfritt)
 HTTP Grundläggande lösenord (tillval)
 Bärare token (tillval)
-Använd grundläggande autentisering för en skyddad omvänd proxy, eller en bärare token för en kompatibel proxy eller gaffel. Canonical TeslaMateApi läs endpoints inte använda sin API_TOKEN.
+Använd grundläggande autentisering för en skyddad omvänd proxy eller en bearer-token för en kompatibel proxy eller förgrening. TeslaMateApis ordinarie läsändpunkter använder inte dess API_TOKEN.
 Sync TeslaMateApi-enheter
 Slutförda enheter synkroniseras automatiskt en gång om dagen. Aktuella enheter och parkerade positioner är inte tillgängliga via TeslaMateApi.
 Senast synkroniserad:
@@ -1790,7 +1794,7 @@ Klart
 Backup-koder
 2FA är aktiverat
 Ditt konto är skyddat med tvåfaktorsautentisering.
-För att inaktivera 2FA, ange ditt lösenord och en aktuell autentiseringskod (eller säkerhetskopieringskod).
+För att inaktivera tvåfaktorsautentisering anger du ditt lösenord och en aktuell kod från autentiseringsappen (eller en reservkod).
 Nuvarande lösenord
 Authenticator-kod eller backup-kod
 2FA är inte aktiverat
@@ -1817,9 +1821,9 @@ Uppdatering
 Användarregistrering
 Låt nya användare registrera sig via e-post och lösenord
 Inbjud användaren
-Skapa ett nytt konto och dela en länk så att användaren kan ställa in sitt lösenord. Inget e-postmeddelande skickas.
+Skapa ett nytt konto och dela en länk så att användaren kan ange sitt lösenord. Inget e-postmeddelande skickas.
 Skapa inbjudningslänk
-Kopiera den här länken nu och dela den privat med den nya användaren. Det fungerar en gång och går ut i %{hours} timmar.
+Kopiera länken nu och dela den privat med den nya användaren. Den fungerar en gång och upphör att gälla om %{hours} timmar.
 Lägg till ny användare
 Sök via e-post...
 Sök
@@ -1898,7 +1902,7 @@ Dela din live-plats
 Din live-plats delas via en offentlig länk.
 Dela ett datumintervall
 Hjälp till att förbättra Dawarich Cloud?
-Med ditt tillstånd mäter vi hur appen används: sidbesök och steg som en importavslutning eller dess poäng som först visas på kartan. Vi använder Rybbit, som vi är värd för oss själva; den lagrar ett slumpmässigt besökar-ID i din webbläsare. Liksom någon webbplats ser Rybbit också din IP-adress, från vilken den härrör en ungefärlig stad. Din platshistorik, filnamn, e-post och API-nycklar skickas aldrig. Du kan ändra detta när som helst i Inställningar.
+Med ditt tillstånd mäter vi hur appen används, till exempel sidbesök och steg som när en import slutförs eller dess punkter först visas på kartan. Vi använder Rybbit, som vi driftar själva. Det lagrar ett slumpmässigt besökar-ID i din webbläsare. Som alla webbplatser ser Rybbit också din IP-adress och härleder en ungefärlig stad från den. Din platshistorik, dina filnamn, din e-postadress och dina API-nycklar skickas aldrig. Du kan ändra detta när som helst i inställningarna.
 Integritetsinformation
 Tillåt
 Tillåt inte
@@ -1985,7 +1989,7 @@ Ljust läge
 Skapa ny plats
 Platsnamn *
 Besök Radius (meter) *
-Besök vars centrum faller inuti denna radie kan matchas till platsen. Detta påverkar inte integriteten.
+Besök vars mittpunkt ligger inom den här radien kan kopplas till platsen. Detta påverkar inte integriteten.
 Anteckning
 Valfritt - Lägg till anteckningar eller detaljer om denna plats
 Taggar
@@ -2076,7 +2080,7 @@ Live-platsen delas
 Din Lite-plan innehåller de senaste 12 månaderna av data.
 Uppgradera till Pro
 Avfärda
-Dina integritetszoner är dolda på denna länk. Varje dold område flyttas utanför centrum, så tittarna kan inte berätta var platsen är.
+Dina integritetszoner förblir dolda via den här länken. Varje dolt område förskjuts från mitten så att besökare inte kan avgöra var platsen ligger.
 Sekretessområden
 Håll den senast kända platsen synlig för
 När din enhet slutar rapportera kan vem som helst som öppnar länken fortfarande se din senast kända plats för detta länge.
@@ -2532,19 +2536,19 @@ Detta är din sista chans att stoppa raderingen.
 När du har bekräftat kommer all din platshistorik, spår, områden, besök, resor och familjemedlemskap att tas bort permanent.
 Radera permanent mitt konto
 Har inte begärt detta?
-Ignorera detta e-postmeddelande - länken löper ut på 1 timme och ditt konto förblir orörd. Om du fortsätter att få dessa e-postmeddelanden, ändra ditt lösenord omedelbart.
+Bortse från detta meddelande. Länken upphör att gälla om 1 timme och ditt konto förblir oförändrat. Om du fortsätter få dessa meddelanden bör du genast ändra ditt lösenord.
 Om du har en aktiv Apple- eller Google-abonnemang, kom ihåg att avbryta den i dina plattformsinställningar för att undvika ytterligare avgifter.
 Länk:
 Bekräfta borttagning av kontot Hi
 Vi fick en begäran om att radera ditt Dawarich-konto. Detta är din sista chans att stoppa raderingen. När bekräftat kommer all din platshistorik, spår, områden, besök, resor och familjemedlemskap att tas bort permanent. permanent radera mitt konto:
-Begär inte detta? Ignorera detta e-postmeddelande - länken löper ut på 1 timme och ditt konto förblir orörd. Om du fortsätter att få dessa e-postmeddelanden, ändra ditt lösenord omedelbart. Om du har en aktiv Apple- eller Google-abonnemang, kom ihåg att avbryta det i dina plattformsinställningar för att undvika ytterligare avgifter.
+Begärde du inte detta? Bortse från meddelandet. Länken upphör att gälla om 1 timme och ditt konto förblir oförändrat. Om du fortsätter få dessa meddelanden bör du genast ändra ditt lösenord. Om du har en aktiv prenumeration via Apple eller Google bör du avsluta den i plattformens inställningar för att undvika fler debiteringar.
 Vi fick en begäran om att ta bort ditt Dawarich-konto. Detta är din sista chans att stoppa raderingen. När bekräftat kommer all din platshistorik, spår, områden, besök, resor och familjemedlemskap att tas bort permanent.
 Radera permanent mitt konto:
-Begär inte detta? Ignorera detta e-postmeddelande - länken löper ut på 1 timme och ditt konto förblir orörd. Om du fortsätter att få dessa e-postmeddelanden, ändra ditt lösenord omedelbart.
+Begärde du inte detta? Bortse från meddelandet. Länken upphör att gälla om 1 timme och ditt konto förblir oförändrat. Om du fortsätter få dessa meddelanden bör du genast ändra ditt lösenord.
 Ditt Dawarich-konto raderas
 Hej %{email},
 Ditt Dawarich-konto och alla dess data – platshistorik, import, resor och platser – raderas permanent på %{date}.
-Ditt konto har ingen aktiv Dawarich-prenumeration. Vår sekretesspolicy håller uppgifterna om inaktiva konton under de flesta 12 månader.
+Ditt konto saknar en aktiv Dawarich-prenumeration. Enligt vår integritetspolicy sparas inaktiva kontons data i högst 12 månader.
 För att hålla ditt konto, prenumerera innan %{date}: : ::
 Reprenumerera
 För att hålla en kopia av dina data, logga in och exportera den:
@@ -2610,9 +2614,9 @@ Någon - förhoppningsvis du - försöker länka <strong>%{provider}</strong> Lo
 Någon - förhoppningsvis du - försöker länka %{provider} Logga in på ditt Dawarich-konto. Klicka på länken nedan låter den inloggningsmetoden komma åt det här kontot framåt.
 Länk
 Har inte begärt detta?
-Ignorera detta e-postmeddelande - länken löper ut på 15 minuter och ingen förändring kommer att göras till ditt konto. Om du fortsätter att få dessa e-postmeddelanden, ändra ditt lösenord.
+Bortse från meddelandet. Länken upphör att gälla om 15 minuter och inga ändringar görs på ditt konto. Om du fortsätter få dessa meddelanden bör du ändra ditt lösenord.
 Länk:
-Begär inte detta? Ignorera detta e-postmeddelande - länken löper ut på 15 minuter och ingen ändring kommer att göras till ditt konto. Om du fortsätter att få dessa e-postmeddelanden, ändra ditt lösenord.
+Begärde du inte detta? Bortse från meddelandet. Länken upphör att gälla om 15 minuter och inga ändringar görs på ditt konto. Om du fortsätter få dessa meddelanden bör du ändra ditt lösenord.
 Konto tillfälligt låst
 Hej
 Ditt Dawarich-konto har varit
@@ -2622,16 +2626,16 @@ Låset lyfts automatiskt efter
 30 minuter
 Inga åtgärder krävs om detta var du.
 Insåg inte denna aktivitet?
-Någon kan försöka komma åt ditt konto. Vi rekommenderar att återställa ditt lösenord omedelbart.
+Någon kan försöka komma åt ditt konto. Vi rekommenderar att du genast återställer ditt lösenord.
 Återställ ditt lösenord
 Om du behöver ytterligare hjälp, kontakta oss på
 security@dawarich.app
 Konto tillfälligt låst Hi
-Ditt Dawarich-konto har tillfälligt låsts eftersom 10 på varandra följande misslyckade tvåfaktorsautentiseringsförsök upptäcktes. Låset kommer automatiskt att lyftas efter 30 minuter. Ingen åtgärd krävs om det här var du. Inte kände igen denna aktivitet? Någon kan försöka komma åt ditt konto. Vi rekommenderar att du återställer ditt lösenord omedelbart.
+, Ditt Dawarich-konto har låsts tillfälligt eftersom 10 misslyckade försök till tvåfaktorsautentisering i följd upptäcktes. Låset hävs automatiskt efter 30 minuter. Om det var du behöver du inte göra något. Känner du inte igen aktiviteten? Någon kan försöka komma åt ditt konto. Vi rekommenderar att du genast återställer ditt lösenord. Återställ ditt lösenord:
 Om du behöver ytterligare hjälp, kontakta oss på security@dawarich.app.
 Ditt Dawarich-konto har tillfälligt låsts eftersom 10 på varandra följande misslyckade tvåfaktorsautentiseringsförsök upptäcktes.
 Låset lyfts automatiskt efter 30 minuter. Ingen åtgärd krävs om det här var du.
-Visste du inte att den här aktiviteten? Någon kanske försöker komma åt ditt konto. Vi rekommenderar att du återställer ditt lösenord omedelbart.
+Känner du inte igen aktiviteten? Någon kan försöka komma åt ditt konto. Vi rekommenderar att du genast återställer ditt lösenord.
 Återställ ditt lösenord:
 Om du kan läsa detta fungerar din instans SMTP-konfiguration.
 Sent at
@@ -2863,17 +2867,17 @@ km/h
  km
 Området raderades framgångsrikt
 Ett konto med detta e-postmeddelande raderas. Försök igen när det är klart.
-Apple har inte verifierat detta e-postmeddelande. Logga in med lösenord och länk från inställningar.
+Apple har inte verifierat den här e-postadressen. Logga in med lösenord och länka kontot från inställningarna.
 Detta e-postmeddelande har redan ett Dawarich-konto. Vi skickade en bekräftelse länk till den adressen - klicka på den för att länka ditt Apple-ID.
 En verifieringslänk skickades redan till den adressen nyligen. Kontrollera din inkorg eller vänta innan du försöker igen.
 Vi kunde inte hitta ditt befintliga konto, och Apple delade inte ditt e-postmeddelande med oss den här gången. Apple delar det bara en gång. Gå till appleid.apple.com → Logga in med Apple, hitta Dawarich, välj "Sluta med Sign in med Apple", försök sedan logga in igen.
 Apple token verification misslyckades: %{message}
-Google har inte verifierat detta e-postmeddelande. Logga in med lösenord och länk från inställningar.
+Google har inte verifierat den här e-postadressen. Logga in med lösenord och länka kontot från inställningarna.
 Detta e-postmeddelande har redan ett Dawarich-konto. Vi skickade en bekräftelse länk till den adressen - klicka på den för att länka ditt Google-inloggning.
 En verifieringslänk skickades redan till den adressen nyligen. Kontrollera din inkorg eller vänta innan du försöker igen.
 Google token verification misslyckades: %{message}
 Ogiltig eller utgången utmaning: %{message}
-Kontot låst tillfälligt på grund av för många misslyckade 2FA-försök. Använd en säkerhetskopia, vänta 30 minuter eller återställa ditt lösenord.
+Kontot är tillfälligt låst efter för många misslyckade försök till tvåfaktorsautentisering. Använd en reservkod, vänta 30 minuter eller återställ lösenordet.
 Ogiltig tvåfaktorskod
 Ogiltig e-post eller lösenord
 Ogiltigt år
@@ -2987,7 +2991,7 @@ Inget väntande konto länk.
 Kontot finns inte längre.
 För många ogiltiga försök. Starta länkflödet igen.
 %{pending} är nu kopplat till ditt konto.
-%{provider} är nu kopplad till ditt konto. Logga in med ditt lösenord och 2FA-kod för att fortsätta.
+%{provider} är nu länkat till ditt konto. Logga in med ditt lösenord och din kod för tvåfaktorsautentisering för att fortsätta.
 Felaktigt lösenord.
 Vi skickade en bekräftelselänk till %{email}. Klicka på den för att länka ditt konto.
 En bekräftelse länk skickades redan nyligen. Kontrollera din inkorg eller vänta innan du begär en annan.
@@ -3183,15 +3187,15 @@ Okänt fel
 Autentisering misslyckades: %{detail}
 Ditt konto måste skapas av en administratör innan du kan logga in med OIDC. Kontakta din administratör.
 Kan inte skapa ditt konto. Försök igen eller kontakta support.
-Dina Din %{provider} e-post verifieras inte. Kontrollera det med leverantören, försök sedan igen - eller logga in med ditt befintliga lösenord.
+Din %{provider}-adress är inte verifierad. Verifiera den hos leverantören och försök sedan igen, eller logga in med ditt befintliga lösenord.
 Ett konto med detta e-postmeddelande raderas. Försök igen när det är klart.
 Sessionen gick ut. Vänligen logga in igen.
 Du har loggat in.
-Kontot låst tillfälligt på grund av för många misslyckade 2FA-försök. Använd en säkerhetskopia, vänta 30 minuter eller återställa ditt lösenord.
+Kontot är tillfälligt låst efter för många misslyckade försök till tvåfaktorsautentisering. Använd en reservkod, vänta 30 minuter eller återställ lösenordet.
 För många ogiltiga tvåfaktorskoder. Vänligen logga in igen.
 Ogiltig tvåfaktorskod.
 Ditt konto har schemalagts för radering.
-E-post / lösenordsregistrering är inaktiverad. Använd OIDC för att logga in.
+Registrering med e-post och lösenord är inaktiverad. Använd OIDC för att logga in.
 Registrering är inte tillgänglig. Vänligen kontakta din administratör för åtkomst.
 Välkommen till %{name}Du är nu en del av familjen.
 Kontot skapades framgångsrikt, men det fanns ett problem som accepterade inbjudan: %{error_message}
@@ -3357,7 +3361,7 @@ Submitterad %{count} platsuppdateringar till Immich. Kontrollera om koordinatern
 Immich plats uppdatering resultat
 Bekräftade den sparade platsen för %{count} Foto.
 Bekräftade sparade platser för %{count} foton.
-Platsuppdateringar fortfarande obekräftade: %{count}. Immich kan fortfarande behandla uppdateringarna. Kontrollera dess metadatajobb och din API-nyckel's asset.read behörighet. För externa bibliotek, kontrollera att Immich kan skriva XMP-sidokortfiler: endast monteringar eller filbehörigheter kan förhindra att spara. När löst, skanna igen innan du går tillbaka.
+Platsuppdateringar som ännu inte bekräftats: %{count}. Immich kan fortfarande bearbeta uppdateringarna. Kontrollera dess metadatajobb och behörigheten asset.read för din API-nyckel. För externa bibliotek, kontrollera att Immich kan skriva XMP-sidofiler. Skrivskyddade monteringar eller filbehörigheter kan hindra sparandet. När problemet är löst, skanna igen innan du försöker på nytt.
 HTTP %{code}: : :: %{message}
 Misslyckades med att hämta bilder från Immich
 Import skapades inte
@@ -4252,7 +4256,7 @@ Tjänsten kunde inte nås. Kontrollera dess adress, port- och nätverksåtkomst 
 TLS-certifikatet kunde inte verifieras. Kontrollera servercertifikatet.
 Access nekades. kontrollera API-nyckeln och dess behörigheter.
 Ange tjänsten URL och krävs referenser.
-Tjänsten accepterade inte anslutningen. Kontrollera webbadressen, referenser och nödvändiga behörigheter.
+Tjänsten accepterade inte anslutningen. Kontrollera URL, inloggningsuppgifter och behörigheter som krävs.
 Sparad anslutning: sista testet lyckades.
 Sparad anslutning: sista testet misslyckades.
 Sparad anslutning: inte testad.
