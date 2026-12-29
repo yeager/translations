@@ -119,6 +119,7 @@ v[832]=p[832].msgid.replace("Currently, the following URL schemes are allowed fo
 v[600]=v[600].replace("_versionName_",chr(96)+"versionName"+chr(96))
 v[631]=v[631].replace("En punkt betyder","Tecknet "+chr(96)+"."+chr(96)+" betyder")
 v[738]=v[738].replace("personer som du tycker annorlunda än eller har svårt att samarbeta med","personer som du är oenig med eller har svårt att samarbeta med")
+v[408]=v[408].replace("som kommandot genererar","som "+chr(96)+"fdroid checkupdates"+chr(96)+" genererar")
 assert set(range(840))==set(v),(set(range(840))-set(v),set(v)-set(range(840)))
 for i,e in enumerate(p):
  if i in v:
