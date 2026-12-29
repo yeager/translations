@@ -61520,6 +61520,8 @@ msgid ""
 " that what you are running is what the developer released and hasn't been "
 "altered"
 msgstr ""
+"[Reproducerbara byggen](https://reproducible-builds.org/) – att säkerställa "
+"att det du kör är det utvecklaren släppte och att det inte har ändrats"
 
 #. type: Bullet: '- '
 #: _posts/2026-05-27-building-trust.md
@@ -61528,6 +61530,8 @@ msgid ""
 "Control over the infrastructure: access to the physical machine in charge of"
 " the actual computation is crucial in preventing manipulation and intrusion"
 msgstr ""
+"Kontroll över infrastrukturen – tillgången till den fysiska dator som utför "
+"själva beräkningarna är avgörande för att förhindra manipulation och intrång"
 
 #. type: Plain text
 #: _posts/2026-05-27-building-trust.md
@@ -61544,6 +61548,17 @@ msgid ""
 "on open source software, rely on open and trusted protocols and benefit from"
 " the active communities that develop and maintain them."
 msgstr ""
+"F-Droid tillämpar många av dessa principer. [Reproducerbara "
+"byggen](https://f-droid.org/docs/Reproducible_Builds/) har varit en central "
+"del av den helt automatiserade utgivningen av Android-appar [sedan "
+"2015](https://f-droid.org/en/2015/02/11/complete-reproducible-app-"
+"distribution-achieved.html). Vi har full kontroll över "
+"[servern](https://f-droid.org/2025/12/30/a-faster-heart-for-f-droid.html) "
+"som bygger och publicerar appar och har en strikt "
+"[säkerhetsmodell](https://f-droid.org/docs/Security_Model/). Det mesta av "
+"detta körs med programvara med öppen källkod, bygger på öppna och betrodda "
+"protokoll och gynnas av de aktiva gemenskaper som utvecklar och underhåller "
+"dem."
 
 #. type: Plain text
 #: _posts/2026-05-27-building-trust.md
@@ -61554,6 +61569,10 @@ msgid ""
 "enables us to limit our dependency on unreliable actors who can put [entire "
 "ecosystem in jeopardy on a whim](https://keepandroidopen.org/)."
 msgstr ""
+"I en tid då trycket ökar kring vem som äger vår infrastruktur och våra "
+"system kan vi genom att bygga och använda verktyg som skapar förtroende "
+"minska vårt beroende av opålitliga aktörer som på eget bevåg kan [sätta hela"
+" ekosystem i fara](https://keepandroidopen.org/)."
 
 #. type: Plain text
 #: _posts/2026-05-27-building-trust.md
@@ -61567,12 +61586,18 @@ msgid ""
 "with you and you want to support F-Droid to continue in these efforts, "
 "consider [making a donation](https://f-droid.org/en/donate/)."
 msgstr ""
+"Att sträva efter självständighet behöver dock inte betyda isolering. "
+"Åtgärderna kan minska vårt beroende av privata aktörer, men de kräver ett "
+"starkt och välfungerande ekosystem med öppen källkod. Vårt beroende flyttas "
+"från företag vars privata intressen kan förändras till gemenskaper som "
+"tillsammans bygger öppna verktyg. Om du håller med och vill stödja F-Droids "
+"fortsatta arbete, överväg att [donera](https://f-droid.org/en/donate/)."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2026-07-01-adv-malware.md
 #, no-wrap
 msgid "What We Talk About When We Talk About Malware"
-msgstr ""
+msgstr "Vad vi talar om när vi talar om skadlig programvara"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61585,6 +61610,12 @@ msgid ""
 "been contaminated, meaning that around half of all humanity may be at risk "
 "from this threat."
 msgstr ""
+"Om du kör Android 8 eller senare har ett virus installerats på din enhet och"
+" väntar i tysthet på att aktiveras på distans. Under de senaste månaderna "
+"har enheter världen över infekterats med denna nya variant. Uppskattningsvis"
+" kan så många som fyra miljarder Android-telefoner och surfplattor redan ha "
+"smittats, vilket innebär att omkring halva mänskligheten kan vara utsatt för"
+" hotet."
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61600,6 +61631,14 @@ msgid ""
 "_is itself_ the vector through which this virus is transmitted and "
 "installed."
 msgstr ""
+"Trojanen döljer sig bakom det oskyldiga namnet ”Android Developer Verifier” "
+"(ADV) och körs i hemlighet i bakgrunden som en systemtjänst med fullständiga"
+" root-behörigheter, tyst väntande på en aktiveringssignal. Tjänsten kan "
+"varken blockeras, inaktiveras eller tas bort. Till skillnad från vanlig "
+"skadlig programvara upptäcks och oskadliggörs denna ovanliga variant inte av"
+" Play Protect, tjänsten för att upptäcka och åtgärda skadlig programvara som"
+" finns på alla Android-certifierade enheter. I själva verket är Play Protect"
+" _självt_ den väg genom vilken viruset överförs och installeras."
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61610,12 +61649,16 @@ msgid ""
 "running software by developers who haven't been approved centrally by "
 "Google."
 msgstr ""
+"Det beror på att det är Google själva som sprider ADV. När den väl "
+"aktiverats har denna illasinnade process ett enda mål – att hindra dig från "
+"att köra programvara från utvecklare som inte har godkänts centralt av "
+"Google."
 
 #. type: Title ###
 #: _posts/2026-07-01-adv-malware.md
 #, markdown-text, no-wrap
 msgid "Threat masquerading as Protection"
-msgstr ""
+msgstr "Hot förklätt till skydd"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61635,6 +61678,19 @@ msgid ""
 "account in order to continue distributing their malware with a new signing "
 "key."
 msgstr ""
+"Vi slog först larm om programmet för utvecklarverifiering på Android i "
+"september förra året (”[F-Droid och Googles dekret om "
+"utvecklarregistrering](https://f-droid.org/2025/09/29/google-developer-"
+"registration-decree.html)”), kort efter att det först "
+"[tillkännagavs](https://android-developers.googleblog.com/2025/08/elevating-"
+"android-security.html). Googles kommande krav på att alla Android-utvecklare"
+" ska registrera sig centralt motiveras som en lösning för att hejda "
+"spridningen av skadlig programvara. Men kravet har ingen faktisk förmåga att"
+" hindra en illasinnad aktör från att distribuera skadlig programvara _från "
+"början_. Den enda påstådda fördelen med ADV är att det kan bromsa en _redan "
+"identifierad återfallsförbrytare_ genom att kräva att personen skapar eller "
+"köper ett nytt konto för att fortsätta distribuera sin skadliga programvara "
+"med en ny signeringsnyckel."
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61656,12 +61712,27 @@ msgid ""
 "of open software development and positioning themselves as the world's sole "
 "gatekeeper for which apps are permitted to exist."
 msgstr ""
+"För detta ganska snäva hot från återkommande spridning av skadlig "
+"programvara har flera betydligt mindre ingripande lösningar föreslagits. "
+"Play Protect självt skulle kunna förbättras för att granska nyinstallerade "
+"appar med förhöjda behörigheter eller från misstänkta kanaler närmare och "
+"därmed bygga vidare på de [nyligen framhållna "
+"framstegen](https://blog.google/security/whats-new-in-android-security-"
+"privacy-2026/) inom säkerhet på enheten. Ett annat alternativ vore ett "
+"system med federerade verifierare, som föreslagits i [”DCM: A Developers "
+"Certification Model for Mobile Ecosystems”, "
+"2023](https://arxiv.org/pdf/2308.05278v1), där slutanvändarna får välja egna"
+" betrodda granskare och auktoriteter för godkännande _i förväg_. I stället "
+"har Google använt detta mindre hot som förevändning för att genom ett "
+"ensidigt beslut radikalt göra om hela Android-ekosystemet, bryta en 18-årig "
+"tradition av öppen programvaruutveckling och utse sig till världens enda "
+"grindvakt för vilka appar som får finnas."
 
 #. type: Title ###
 #: _posts/2026-07-01-adv-malware.md
 #, markdown-text, no-wrap
 msgid "What They Talk About When They Talk About Malware"
-msgstr ""
+msgstr "Vad de talar om när de talar om skadlig programvara"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61676,6 +61747,14 @@ msgid ""
 "proceed to register the identifiers and signing keys for all the apps they "
 "intend to distribute (now or ever)."
 msgstr ""
+"Om en utvecklare, i strid med [vår "
+"rekommendation](https://f-droid.org/2026/02/24/open-letter-opposing-"
+"developer-verification.html#silence-is-consent-resistance-is-not-futile), "
+"väljer att registrera sig hos Google som ”verifierad” utvecklare bör "
+"personen räkna med att behöva skapa ett konto och betala en avgift, lämna ut"
+" detaljerade personuppgifter och ladda upp en statligt utfärdad legitimation"
+" samt sedan registrera identifierare och signeringsnycklar för alla appar "
+"som personen tänker distribuera, nu eller i framtiden."
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61686,6 +61765,11 @@ msgid ""
 "verification/console/terms). There are numerous causes for disquiet in this "
 "document, but the most concerning of all ought to be:"
 msgstr ""
+"Men det mest förslagna steget är det obligatoriska godkännandet av "
+"[användarvillkoren för Android Developer "
+"Console](https://developer.android.com/developer-"
+"verification/console/terms). Det finns många skäl att känna oro inför "
+"dokumentet, men det mest oroande torde vara följande"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61694,6 +61778,8 @@ msgid ""
 "> 6.5 If You violate any of the Terms or if You distribute malware or other "
 "harmful applications, Google may terminate Your access to the ADC…\n"
 msgstr ""
+"> 6.5 Om du bryter mot något av villkoren eller distribuerar skadlig kod "
+"eller andra skadliga appar får Google säga upp din åtkomst till ADC …\n"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61704,12 +61790,17 @@ msgid ""
 "document. With the absence of any formal definition, standard, or guideline,"
 " it implicitly states:"
 msgstr ""
+"Denna rimligt klingande klausul väcker frågan om vad som egentligen menas "
+"med ”skadlig programvara”. Ingenstans i dokumentet finns någon definition av"
+" termen. När en formell definition, standard eller riktlinje saknas säger "
+"klausulen underförstått följande"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
 #, markdown-text, no-wrap
 msgid "> …and “malware” means _whatever we say it means_.\n"
 msgstr ""
+"> … och ”skadlig programvara” betyder _vad vi än säger att det betyder_.\n"
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61723,6 +61814,13 @@ msgid ""
 " either by business incentives or by being compelled by a sufficiently "
 "powerful government — what the _malware-du-jour_ definition is to be."
 msgstr ""
+"Som vi diskuterade i [Vad vi talar om när vi talar om "
+"sideloading](https://f-droid.org/2025/10/28/sideloading.html), se upp med "
+"faran i att låta dem som inte värnar dina intressen definiera debattens "
+"termer. Om skadlig programvara blir liktydigt med ”programvara vi inte "
+"tycker om” kan de ensidigt bestämma vad dagens _skadliga programvara_ är, "
+"antingen drivna av affärsintressen eller tvingade av en tillräckligt mäktig "
+"regering."
 
 #. type: Plain text
 #: _posts/2026-07-01-adv-malware.md
@@ -61740,6 +61838,18 @@ msgid ""
 "global ad-tech monopolist, and would be completely in accordance with the "
 "language of their ADC Terms and Conditions."
 msgstr ""
+"Som ett tidigare exempel har personlig innehållsfiltrering i form av "
+"”annonsblockerare” sedan länge [förbjudits i Play "
+"Store](https://www.wired.com/2013/03/google-boots-ad-blockers-from-google-"
+"play-store/), och Google har till och med [klassificerat vissa av dem som "
+"skadlig "
+"programvara](https://www.theregister.com/2017/01/05/adnauseam_expelled_from_chrome_web_store/)."
+" Hur lång tid dröjer det innan företaget klassar all annonsblockerande "
+"programvara som skadlig, blockerar installationen på alla Android-"
+"certifierade enheter världen över och för alltid betecknar alla utvecklare "
+"av sådan programvara som skapare av skadlig kod? Ett sådant drag skulle "
+"säkert ligga i linje med Googles affärsintressen som globalt monopol inom "
+"annonsteknik och helt i enlighet med formuleringarna i villkoren för ADC."
 
 #. type: Title ###
 #: _posts/2026-07-01-adv-malware.md
