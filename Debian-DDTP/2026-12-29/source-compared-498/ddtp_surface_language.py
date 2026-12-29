@@ -1,0 +1,112 @@
+"""Conservative checks for observed untranslated prose and agreement errors."""
+import re
+
+PATTERNS = (
+    (r'\bKarp::\s*Alltid\b|\bvarning\(\)ing\b', 'förvanskat Perl-identifierarnamn'),
+    (r'\bArkiv:Extract\b', 'förvanskat modulnamn'),
+    (r'\b(?:Caja|MATE|NSS|XML|DTD)-\s+[a-zåäö]', 'mellanslag efter bindestreck'),
+    (r'\bPerl (?:moduler|modul|förlängning)\b', 'felaktig svensk sammansättning'),
+    (r'\b(?:arkivutdrag|snabbinfoset|snabb infoset)\w*\b', 'felaktig teknisk term'),
+    (r'\b(?:manuella sidor|utvecklingshuvudfiler)\b', 'felaktig teknisk term'),
+    (r'\b(?:Norsk Nynorsk|stackbacktraces|kärnan klass)\b', 'felaktig svensk formulering'),
+    (r'\bfilsystemanvändningskapsyler\b', 'felöversättning av usage caps'),
+    (r'\bDenna paket\b', 'fel genus: Denna paket'),
+    (r'\bC\+\+ bindings\b', 'oöversatt bindings i rubrik'),
+    (r'\bsample code\b', 'oöversatt sample code'),
+    (r'\bCamera Kalibreringsbiblioteket\b', 'blandad terminologi'),
+    (r'\bMachine Learning bibliotek\b', 'blandad terminologi'),
+    (r'\bDescriptor Extraction bibliotek\b', 'blandad terminologi'),
+    (r'\bskalbar med flera kärnor CPU\b', 'felaktig ordföljd'),
+    (r'\bHemlig butik\b|\bpalettquantization\b|\bfullt presenterade\b',
+     'felöversatt teknisk term'),
+    (r'\bGnuPG gjorde det enkelt\b|\butvecklingsrubriker\b',
+     'förvanskat produktnamn eller teknisk term'),
+    (r'\bX11-\s*raderingsbibliotek\b', 'felöversättning av rasterisering'),
+)
+
+# Exact English copied into a translation is a strong signal when it contains
+# ordinary English prose. Product names and identifiers alone are excluded.
+ENGLISH_WORDS = set('the a an of for and or with to from is are this that by in on '
+                    'library libraries tools utility utilities provides contains '
+                    'supports compiler arrays functions package uses using'.split())
+
+def untranslated_parts(row):
+    normalize=lambda s: ' '.join(s.split()).casefold()
+    paragraphs=lambda s: re.split(r'\n[ \t]*\.[ \t]*\n', s.strip())
+    source=[row.get('original_short',''), *paragraphs(row.get('original_long',''))]
+    target=[row.get('candidate_short',''), *paragraphs(row.get('candidate_long',''))]
+    found=[]
+    for i, (a,b) in enumerate(zip(source,target)):
+        words=set(re.findall(r'[a-z]+', normalize(a)))
+        lines=[line.strip() for line in a.splitlines() if line.strip()]
+        prose=[line for line in lines if not re.match(
+            r'^(?:>>>|\$|https?://|from\s+\S+\s+import\b|import\s+|'
+            r'[\w.]+\s*=|[\w:]+->|\*\s+\S+$)', line)]
+        prose_words=set(re.findall(r'[a-z]+', normalize(' '.join(prose))))
+        english=prose_words & ENGLISH_WORDS
+        likely_prose=(len(english)>=1 and len(prose_words)>=3 if i==0
+                      else len(english)>=2 and len(prose_words)>=4)
+        if normalize(a) and normalize(a)==normalize(b) and likely_prose:
+            found.append('oförändrad engelsk text i ' + ('kortbeskrivningen' if i==0 else f'stycke {i}'))
+    if re.search(r'(?:^\s*|[.!?]\s+|\n\s*)(?:Parses|Provides|Includes|Supports|Contains)\s+'
+                 r'(?:the|a|an|http|data|tools|support|functions|libraries)\b',
+                 row.get('candidate_long',''), re.I):
+        found.append('engelsk meningsinledning i långbeskrivningen')
+    return found
+
+def issues(row):
+    text=row.get('candidate_short','')+'\n'+row.get('candidate_long','')
+    problems=[reason for pattern,reason in PATTERNS if re.search(pattern,text,re.I)]
+    problems.extend(untranslated_parts(row))
+    source=row.get('original_short','')+'\n'+row.get('original_long','')
+    # These are observed false translations. Restrict checks to the matching
+    # source terminology so ordinary Swedish uses are left alone.
+    source_target_checks = (
+        (r'\b(?:plots|plotting|plots? in)\b', r'\btomter\b',
+         'plots avser diagram'),
+        (r'\bfitting functions\b', r'\bmonteringsfunktioner\b',
+         'statistical fitting avser modellanpassning'),
+        (r'\bmaximum likelihood estimates\b', r'\bmaximala sannolikhetsberäkningar\b',
+         'maximum likelihood estimates avser skattningar'),
+        (r'\bnovelty detection\b', r'\bnybörjardetektering\b',
+         'novelty detection avser upptäckt av nya mönster'),
+        (r'\bR-squared\b', r'\bR-skarvat\b', 'felöversättning av R-squared'),
+        (r'\bSnapcast client\b', r'\bklientName\b', 'felaktigt tillägg i klientnamnet'),
+        (r'\bCyrus mail system\b', r'\bCyrus postsystem\b',
+         'mail system avser ett e-postsystem'),
+        (r'\bTom.s Obvious Markup Language\b', r"Tom.s Uppenbara Markup Language",
+         'egennamnet Tom’s Obvious Markup Language ska bevaras'),
+        (r'\bthread(?:ing)?\b', r'\bgängmodell\w*', 'threading avser trådar'),
+        (r'\bgain control\b', r'\bvinstkontroll\w*', 'gain control avser förstärkningsreglering'),
+        (r'\bprogress bar\b', r'\bförloppstangent\w*', 'progress bar är en förloppsindikator'),
+        (r'\bunivariate\b', r'\bunik(?:a|t)?\b', 'univariate betyder univariat'),
+        (r'\bDataTables\b', r'\bDatatabeller\b', 'biblioteksnamnet DataTables ska bevaras'),
+        (r'\bttkthemes\b', r'\bttktemas\b', 'paketnamnet ttkthemes ska bevaras'),
+        (r'\btrust region\b', r'\bförtroende region\b', 'felöversättning av trust region'),
+        (r'\bfeature engineering\b', r'\bfunktionstekni[ks]\w*', 'felöversättning av feature engineering'),
+        (r'\brout(?:e|es|ing)\b', r'\brouting\s+(?:dem|varningarna)\b', 'routing behöver svensk verbform'),
+        (r'\bJupyter notebook\b|\bPython 3 notebooks\b', r'\bbärbara datorer\b',
+         'notebooks avser anteckningsböcker'),
+        (r'\bBioconductor\b', r'\bbioledare\b', 'egennamnet Bioconductor ska bevaras'),
+        (r'\b(?:Ecore|Eio)\b', r'\b(?:händelse loopar|timers val|gängad I/O)\b',
+         'felaktig översättning av Ecore-terminologi'),
+        (r'\b(?:Java|ANSI)\b', r'\b(?:Java bibliotek|ANSI flyktsekvenser)\b',
+         'felaktig svensk sammansättning'),
+    )
+    for source_pattern, target_pattern, reason in source_target_checks:
+        if re.search(source_pattern, source, re.I) and re.search(target_pattern, text, re.I):
+            problems.append(reason)
+    identifiers=set(re.findall(r'\b[A-Za-z_]\w*(?:::[A-Za-z_]\w*)+', source))
+    for identifier in sorted(identifiers):
+        if identifier not in text:
+            problems.append('saknat identifierarnamn: '+identifier)
+    for identifier in sorted(set(re.findall(r'\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\b', source))):
+        if identifier not in text:
+            problems.append('saknad kodidentifierare: '+identifier)
+    if (re.search(r'\bdevelopment headers\b', source, re.I)
+            and re.search(r'\b(?:utvecklingshuvudfiler|utvecklingsrubriker)\b', text, re.I)):
+        problems.append('development headers bör översättas med headerfiler')
+    if (re.search(r'\bsandboxed image loaders\b', source, re.I)
+            and not re.search(r'bild(?:inläs|läs|ladd)', text, re.I)):
+        problems.append('bildinläsare saknas i översättningen')
+    return problems
