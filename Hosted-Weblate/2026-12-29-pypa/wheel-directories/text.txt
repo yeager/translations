@@ -1,0 +1,40 @@
+:file:`{distribution}-{version}.dist-info/licenses/` innehåller licensfiler.
+``{distribution}-{version}.data/`` innehåller en underkatalog för varje icke-tom nyckel i installationsschemat som inte redan har behandlats. Underkatalogens namn är ett index i en ordlista med installationssökvägar (t.ex. ``data``, ``scripts``, ``headers``, ``purelib``, ``platlib``).
+Python-skript måste finnas i ``scripts`` och börja med exakt ``b'#!python'`` för att startprogram för skript ska skapas och ``#!python`` skrivas om vid installationen. De får ha valfri filändelse eller sakna filändelse. Katalogen ``scripts`` får endast innehålla vanliga filer.
+``{distribution}-{version}.dist-info/METADATA`` är metadata i formatet Metadata version 1.1 eller senare.
+``{distribution}-{version}.dist-info/WHEEL`` innehåller metadata om själva arkivet i samma grundläggande nyckel: värde-format::
+``Wheel-Version`` är versionsnumret för wheel-specifikationen.
+``Generator`` är namnet på och eventuellt versionen av programvaran som skapade arkivet.
+``Root-Is-Purelib`` är sant om arkivets översta katalog ska installeras i purelib. Annars ska roten installeras i platlib.
+``Tag`` är wheel-filens expanderade kompatibilitetstaggar. I exemplet skulle filnamnet innehålla ``py2.py3-none-any``.
+``Build`` är byggnumret och utelämnas om byggnummer saknas.
+Ett installationsprogram för wheel bör varna om Wheel-Version är högre än den version det stöder och måste avbryta om huvudversionen i Wheel-Version är högre än den huvudversion det stöder.
+Wheel är ett installationsformat som är avsett att fungera med flera Python-versioner och innehåller i allmänhet inga .pyc-filer.
+Wheel innehåller varken setup.py eller setup.cfg.
+Den här versionen av wheel-specifikationen bygger på installationsschemana i distutils och definierar inte hur filer installeras på andra platser. Strukturen omfattar alla funktioner som de befintliga binärformaten wininst och egg erbjuder, och ytterligare funktioner.
+Katalogen .dist-info
+Wheel-filernas .dist-info-kataloger innehåller minst METADATA, WHEEL och RECORD.
+METADATA innehåller paketets metadata i samma format som PKG-INFO i roten av källkodsdistributioner (sdists).
+WHEEL innehåller wheel-metadata som är specifika för ett bygge av paketet.
+RECORD är en lista över (nästan) alla filer i wheel-arkivet och deras säkra kontrollsummor. Till skillnad från PEP 376 måste varje fil utom RECORD, som inte kan innehålla en kontrollsumma för sig själv, ha en angiven kontrollsumma. Kontrollsummans algoritm måste vara sha256 eller bättre. I synnerhet är md5 och sha1 inte tillåtna.
+PEP 376:s INSTALLER och REQUESTED ingår inte i arkivet.
+RECORD.jws och RECORD.p7s är föråldrade. Där de fortfarande används nämns varken RECORD.jws eller RECORD.p7s i RECORD. Byggbakändar och andra verktyg får inte längre lägga till dem i wheel-filer. Installationsprogram bör känna till att filerna fortfarande kan ingå i vissa wheel-filer.
+Vid uppackningen kontrollerar installationsprogram för wheel alla kontrollsummor i RECORD mot filernas innehåll. Förutom för RECORD, RECORD.jws och RECORD.p7s misslyckas installationen om någon fil i arkivet saknas i RECORD eller har fel kontrollsumma där.
+Underkataloger i :file:`.dist-info/`
+Underkataloger i :file:`.dist-info/` är reserverade för framtida bruk. Följande namn på underkataloger i :file:`.dist-info/` är reserverade för särskilda ändamål:
+Underkatalogens namn
+PEP / standard
+``licenses``
+:pep:`639`
+``license_files``
+``LICENSES``
+`REUSE-licensramverket <https://reuse.software>`__
+``sboms``
+:pep:`770`
+Katalogen :file:`.dist-info/licenses/`
+Om metadataversionen är 2.4 eller högre och ett eller flera fält av typen ``License-File`` anges, MÅSTE katalogen :file:`.dist-info/` innehålla en underkatalog :file:`licenses/`. Den MÅSTE innehålla filerna som anges i fälten ``License-File`` i filen :file:`METADATA` på respektive sökväg relativt katalogen :file:`licenses/`.
+Katalogen :file:`.dist-info/sboms/`
+Alla filer i katalogen :file:`.dist-info/sboms/` MÅSTE vara filer med programvaruförteckningar (SBOM) som beskriver programvaran i distributionsarkivet.
+Katalogen .data
+Alla filer som normalt inte installeras i site-packages placeras i katalogen .data, som namnges som .dist-info-katalogen men med ändelsen .data/::
+Katalogen .data innehåller underkataloger med skript, headerfiler, dokumentation och så vidare från distributionen. Vid installationen flyttas underkatalogernas innehåll till sina målsökvägar.
