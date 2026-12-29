@@ -1,0 +1,122 @@
+[
+  {
+    "package": "xkbset",
+    "popcon_rank": 2974,
+    "description_id": 276392,
+    "description_md5": "3f557a783dcf50eb7803f1c809872d49",
+    "source_sha256": "36ff502120559a1fc64259f0d88005a4d1b9597bdc3d626c5e47e9a66c57d5f5",
+    "original_short": "Small utility to change the AccessX settings of XKEYBOARD",
+    "original_long": "AccessX is a set of features within the XKEYBOARD extension of the\n X Window System designed to make X more accessible to users with\n disabilities. XKEYBOARD is present in X11R6.1 and later. AccessX features\n are typically unknown, given that in many implementations no interface\n is provided to utilize their functionality.\n .\n Accessibility Features supported in AccessX include:\n .\n  1. MouseKeys is a system whereby the numeric keypad can be used to control\n     the mouse pointer.\n .\n  2. SlowKeys is a feature to \"slow down\" keyboard input.\n .\n  3. StickyKeys enables the user who is unable to press and hold multi-key\n     combinations to enter them in a sequential format instead.\n .\n  4. BounceKeys is similar to StickyKeys, except that instead of a delay\n     affecting all keys pressed, the delay is only enabled for the key the\n     user pressed last.\n .\n  5. RepeatKeys sets the same parameters as the global repeat settings, but\n     it is important to make note of it as an accessibility feature as well.",
+    "candidate_short": "Litet verktyg för att ändra AccessX-inställningar i XKEYBOARD",
+    "candidate_long": " AccessX är funktioner i XKEYBOARD-tillägget till X Window System som gör\n X mer tillgängligt för användare med funktionsnedsättningar. XKEYBOARD\n finns i X11R6.1 och senare. AccessX-funktionerna är ofta okända eftersom\n många implementationer saknar gränssnitt för dem.\n .\n AccessX stöder följande tillgänglighetsfunktioner:\n .\n  1. MouseKeys låter användaren styra muspekaren med det numeriska\n     tangentbordet.\n .\n  2. SlowKeys gör det möjligt att ”bromsa” tangentbordsinmatningen.\n .\n  3. StickyKeys låter den som inte kan hålla ned flera tangenter samtidigt\n     ange kombinationerna i följd.\n .\n  4. BounceKeys liknar StickyKeys, men fördröjningen gäller bara den\n     tangent som användaren senast tryckte på.\n .\n  5. RepeatKeys ställer in samma parametrar som de globala\n     repetitionsinställningarna och är också värd att nämna som en\n     tillgänglighetsfunktion.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade de fem AccessX-funktionerna och XKEYBOARD-versionen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "9928d810cd37d027a4f772daae54c1b74d16408a81ea09a450da021480c81a8f",
+    "live_source_checked": true
+  },
+  {
+    "package": "python3-frozenlist",
+    "popcon_rank": 2992,
+    "description_id": 287061,
+    "description_md5": "a3f17aba23af8f13a84d08c56f433ccc",
+    "source_sha256": "402f9ba2a6a363c49cf50311b4bc9f6ce73c30dbc102ae97e73d732d0fa8e4d5",
+    "original_short": "list-like structure which implements collections.abc.MutableSequence",
+    "original_long": "`frozenlist.FrozenList` is a list-like structure which implements\n `collections.abc.MutableSequence`. The list is mutable until `FrozenList.freeze`\n is called, after which list modifications raise `RuntimeError`:\n .\n  >>> from frozenlist import FrozenList\n  >>> fl = FrozenList([17, 42])\n  >>> fl.append('spam')\n  >>> fl.append('Vikings')\n  >>> fl\n  <FrozenList(frozen=False, [17, 42, 'spam', 'Vikings'])>\n  >>> fl.freeze()\n  >>> fl\n  <FrozenList(frozen=True, [17, 42, 'spam', 'Vikings'])>\n  >>> fl.frozen\n  True\n  >>> fl.append(\"Monty\")\n  Traceback (most recent call last):\n   File \"<stdin>\", line 1, in <module>\n   File \"frozenlist/_frozenlist.pyx\", line 97, in frozenlist._frozenlist.FrozenList.append\n     self._check_frozen()\n   File \"frozenlist/_frozenlist.pyx\", line 19, in frozenlist._frozenlist.FrozenList._check_frozen\n     raise RuntimeError(\"Cannot modify frozen list.\")\n   RuntimeError: Cannot modify frozen list.\n .\n FrozenList is also hashable, but only when frozen. Otherwise it also throws a RuntimeError:\n .\n  >>> fl = FrozenList([17, 42, 'spam'])\n  >>> hash(fl)\n  Traceback (most recent call last):\n   File \"<stdin>\", line 1, in <module>\n   File \"frozenlist/_frozenlist.pyx\", line 111, in frozenlist._frozenlist.FrozenList.__hash__\n     raise RuntimeError(\"Cannot hash unfrozen list.\")\n   RuntimeError: Cannot hash unfrozen list.\n  >>> fl.freeze()\n  >>> hash(fl)\n  3713081631934410656\n  >>> dictionary = {fl: 'Vikings'} # frozen fl can be a dict key\n  >>> dictionary\n  {<FrozenList(frozen=True, [1, 2])>: 'Vikings'}",
+    "candidate_short": "Listliknande struktur som implementerar collections.abc.MutableSequence",
+    "candidate_long": " `frozenlist.FrozenList` är en listliknande struktur som implementerar\n `collections.abc.MutableSequence`. Listan kan ändras tills\n `FrozenList.freeze` anropas, varefter ändringar ger `RuntimeError`:\n .\n  >>> from frozenlist import FrozenList\n  >>> fl = FrozenList([17, 42])\n  >>> fl.append('spam')\n  >>> fl.append('Vikings')\n  >>> fl\n  <FrozenList(frozen=False, [17, 42, 'spam', 'Vikings'])>\n  >>> fl.freeze()\n  >>> fl\n  <FrozenList(frozen=True, [17, 42, 'spam', 'Vikings'])>\n  >>> fl.frozen\n  True\n  >>> fl.append(\"Monty\")\n  Traceback (most recent call last):\n   File \"<stdin>\", line 1, in <module>\n   File \"frozenlist/_frozenlist.pyx\", line 97, in\n     frozenlist._frozenlist.FrozenList.append\n     self._check_frozen()\n   File \"frozenlist/_frozenlist.pyx\", line 19, in\n     frozenlist._frozenlist.FrozenList._check_frozen\n     raise RuntimeError(\"Cannot modify frozen list.\")\n   RuntimeError: Cannot modify frozen list.\n .\n FrozenList kan också hashberäknas, men bara när den är fryst. Annars\n utlöses även här ett RuntimeError:\n .\n  >>> fl = FrozenList([17, 42, 'spam'])\n  >>> hash(fl)\n  Traceback (most recent call last):\n   File \"<stdin>\", line 1, in <module>\n   File \"frozenlist/_frozenlist.pyx\", line 111, in\n     frozenlist._frozenlist.FrozenList.__hash__\n     raise RuntimeError(\"Cannot hash unfrozen list.\")\n   RuntimeError: Cannot hash unfrozen list.\n  >>> fl.freeze()\n  >>> hash(fl)\n  3713081631934410656\n  >>> dictionary = {fl: 'Vikings'} # frozen fl can be a dict key\n  >>> dictionary\n  {<FrozenList(frozen=True, [1, 2])>: 'Vikings'}",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade frysning, hashberäkning och båda oförändrade kodexemplen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "0b1705187c717e047ad5473f8c0b3207e22794b71843d69d950a1266fd115701",
+    "live_source_checked": true
+  },
+  {
+    "package": "fping",
+    "popcon_rank": 2999,
+    "description_id": 45652,
+    "description_md5": "39b9ab73fb3b3bedff57b40efd2819fd",
+    "source_sha256": "d1340f230f689fe02389ae0d285f8a5cfe92dc8ce8b195b4fa4db73e57da6515",
+    "original_short": "sends ICMP ECHO_REQUEST packets to network hosts",
+    "original_long": "fping is a ping like program which uses the Internet Control Message Protocol\n (ICMP) echo request to determine if a target host is responding.  fping\n differs from ping in that you can specify any number of targets on the command\n line, or specify a file containing the lists of targets to ping.  Instead of\n sending to one target until it times out or replies, fping will send out a\n ping packet and move on to the next target in a round-robin fashion.",
+    "candidate_short": "Skickar ICMP ECHO_REQUEST-paket till nätverksvärdar",
+    "candidate_long": " fping är ett ping-liknande program som använder en ekobegäran i Internet\n Control Message Protocol (ICMP) för att avgöra om en målvärd svarar. Till\n skillnad från ping kan fping ta ett valfritt antal mål på kommandoraden eller\n läsa en fil med listor över mål. I stället för att skicka till ett mål tills\n det svarar eller tidsgränsen löper ut skickar fping ett ekopaket och går sedan\n vidare till nästa mål i tur och ordning.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade skillnaden mot ping och turordningen mellan målen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "b2201444d5bd0506786cf04df0e92ded6c810ca064ada052a706ee12761e908e",
+    "live_source_checked": true
+  },
+  {
+    "package": "libevent-pthreads-2.1-7t64",
+    "popcon_rank": 3050,
+    "description_id": 89336,
+    "description_md5": "1a5d857791ab89f821f6bb92b9d541ca",
+    "source_sha256": "d51c152eaed9eb617560288760b152145198e25e6b7858a572910797efa2ee8a",
+    "original_short": "Asynchronous event notification library (pthreads)",
+    "original_long": "Libevent is an asynchronous event notification library that provides a\n mechanism to execute a callback function when a specific event occurs\n on a file descriptor or after a timeout has been reached.\n .\n It is meant to replace the asynchronous event loop found in\n event driven network servers. Currently, libevent supports /dev/poll,\n kqueue(2), event ports, select(2), poll(2) and epoll(4).\n .\n If you want threading support and you're using pthreads, you'll need\n to link against the libevent_pthreads library in addition to\n libevent_core.",
+    "candidate_short": "Bibliotek för asynkrona händelseaviseringar (pthreads)",
+    "candidate_long": " Libevent är ett bibliotek för asynkrona händelseaviseringar som kan köra en\n återanropsfunktion när en viss händelse inträffar på en filbeskrivare eller\n när en tidsgräns har passerats.\n .\n Det är avsett att ersätta den asynkrona händelseslingan i händelsestyrda\n nätverksservrar. För närvarande stöder libevent /dev/poll, kqueue(2), event\n ports, select(2), poll(2) och epoll(4).\n .\n För trådstöd med pthreads behöver du länka mot libevent_pthreads utöver\n libevent_core.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade alla händelsemekanismer och båda biblioteksnamnen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "57bba8decc3b156c08d52481200e3cb2ee3b41e202fe680ceddd8bea3a652e03",
+    "live_source_checked": true
+  },
+  {
+    "package": "sane-airscan",
+    "popcon_rank": 3052,
+    "description_id": 323751,
+    "description_md5": "274fac9837c6191251ba137cdf1a3085",
+    "source_sha256": "067f2f823415385eaa0a55a38612f77c85687b0b776b96f347c01725943d525d",
+    "original_short": "SANE backend for AirScan (eSCL) and WSD document scanner",
+    "original_long": "Similar to how most modern network printers support \"driverless\"\n printing, using the universal vendor-neutral printing protocol, many\n modern network scanners and MFPs support \"driverless\" scanning.\n .\n Driverless scanning comes in two flavors:\n .\n  * Apple AirScan or AirPrint scanning (official protocol name is eSCL)\n  * Microsoft WSD, or WS-Scan (term WSD means \"Web Services for Devices)\n .\n This backend implements both protocols, choosing automatically between\n them. It was successfully tested with many devices from Brother, Canon,\n Kyocera, Lexmark, Epson, HP, Ricoh, Samsung and Xerox both in WSD and\n eSCL modes.",
+    "candidate_short": "SANE-bakände för dokumentläsare med AirScan (eSCL) och WSD",
+    "candidate_long": " Precis som moderna nätverksskrivare stöder ”drivrutinslös” utskrift\n med ett universellt leverantörsneutralt utskriftsprotokoll stöder många\n moderna nätverksläsare och multifunktionsenheter ”drivrutinslös” skanning.\n .\n Drivrutinslös skanning finns i två varianter:\n .\n  * Apple AirScan eller AirPrint-skanning (protokollets officiella namn\n    är eSCL)\n  * Microsoft WSD, eller WS-Scan (WSD betyder ”Web Services for Devices”)\n .\n Bakänden implementerar båda protokollen och väljer automatiskt mellan\n dem. Den har testats med många enheter från Brother, Canon, Kyocera,\n Lexmark, Epson, HP, Ricoh, Samsung och Xerox i både WSD- och eSCL-läge.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade eSCL, WSD och samtliga testade tillverkare.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "6aabdc414455786be80125fdeb8fcbbc44893bd025487eb961173744acd25922",
+    "live_source_checked": true
+  },
+  {
+    "package": "libmcrypt4",
+    "popcon_rank": 3053,
+    "description_id": 309406,
+    "description_md5": "6c2f8744885be952f09a0205099c134f",
+    "source_sha256": "f91784813cde84a096f3b49540dc90370d48102daf1f263cb017ef8641233099",
+    "original_short": "De-/Encryption Library",
+    "original_long": "libmcrypt is the library which implements all the algorithms and\n modes found in mcrypt.\n .\n libmcrypt supports the algorithms: BLOWFISH, TWOFISH, DES, TripleDES,\n 3-WAY, SAFER-sk64, SAFER-sk128, SAFER+, LOKI97, GOST, RC2, RC6, MARS,\n IDEA, RIJNDAEL-128, RIJNDAEL-192, SERPENT, RIJNDAEL-256, CAST-128\n (known as CAST5), CAST-256, ARCFOUR, ENIGMA, PANAMA, XTEA and WAKE.\n Block algorithms can be used in: CBC, ECB, CFB and OFB (8 bit and n\n bit, where n is the size of the algorithm's block length).\n .\n More information can be found at the libmcrypt homepage\n https://mcrypt.sourceforge.net/ .",
+    "candidate_short": "Bibliotek för kryptering och dekryptering",
+    "candidate_long": " libmcrypt är biblioteket som implementerar alla algoritmer och lägen\n som finns i mcrypt.\n .\n libmcrypt stöder algoritmerna BLOWFISH, TWOFISH, DES, TripleDES,\n 3-WAY, SAFER-sk64, SAFER-sk128, SAFER+, LOKI97, GOST, RC2, RC6, MARS,\n IDEA, RIJNDAEL-128, RIJNDAEL-192, SERPENT, RIJNDAEL-256, CAST-128\n (även kallad CAST5), CAST-256, ARCFOUR, ENIGMA, PANAMA, XTEA och WAKE.\n Blockalgoritmer kan användas i CBC, ECB, CFB och OFB (8 bitar och n\n bitar, där n är blocklängden för algoritmen).\n .\n Mer information finns på libmcrypts webbplats\n https://mcrypt.sourceforge.net/.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade algoritmnamnen och de fyra blocklägena.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "083896b06de75ca0c383f8baff3ac3e6638f68f2335195280b7355050532829f",
+    "live_source_checked": true
+  }
+]

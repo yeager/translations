@@ -1,0 +1,1836 @@
+{
+  "batch": "DDTP-archive-yeager-reviewed-024.json",
+  "batch_sha256": "6e6d8bc272f9aec9c4fc6b203ae63d59497881c15b09f552c8105f939ba9a1cc",
+  "advisory_only": true,
+  "autoapproved": false,
+  "tools": [
+    "svlang",
+    "hunspell-sv",
+    "swedish-tm",
+    "l10n-lint",
+    "swedish-foss-terminology"
+  ],
+  "linter_revision": "9c6d393b3f4e58804084a3b05ddce111757f2af2",
+  "total": 1,
+  "all_five_reports_current": 1,
+  "lint_errors": 0,
+  "lint_warnings": 5,
+  "rows": [
+    {
+      "package": "monitoring-plugins-contrib",
+      "description_id": 315588,
+      "source_sha256": "a7e7d766cfa2ac1277a51466ccb11e085e344cb86d7e6182f54d1e9f93823e76",
+      "candidate_sha256": "627809cc86528fc9d1812e35e1c7bcc5beaa93f9893559b8ef8a9fa3c36d503d",
+      "tools_current": {
+        "svlang": true,
+        "hunspell-sv": true,
+        "swedish-tm": true,
+        "l10n-lint": true,
+        "swedish-foss-terminology": true
+      },
+      "all_five_reports_current": true,
+      "qa_passes": {
+        "language_checked": true,
+        "second_pass_checked": false,
+        "third_pass_checked": false,
+        "fourth_pass_checked": false
+      },
+      "live_source_checked": true,
+      "lint_errors": [],
+      "lint_warnings": [
+        {
+          "file": "/tmp/ddtp-l10n-lint-5h4vx6zo/sv.po",
+          "line": 6,
+          "severity": "warning",
+          "rule": "forbidden-term",
+          "message": "Use 'insticksmodul' instead of the English word 'plugin'",
+          "context": "Plugins for nagios compatible monitoring systems",
+          "package": "monitoring-plugins-contrib",
+          "field": "short"
+        },
+        {
+          "file": "/tmp/ddtp-l10n-lint-5h4vx6zo/sv.po",
+          "line": 10,
+          "severity": "warning",
+          "rule": "forbidden-term",
+          "message": "Use 'insticksmodul' instead of the English word 'plugin'",
+          "context": "This package provides various plugins for Nagios compatible monitoring systems like Nagios and Icinga. It contains the following plugins:",
+          "package": "monitoring-plugins-contrib",
+          "field": "paragraph-1"
+        },
+        {
+          "file": "/tmp/ddtp-l10n-lint-5h4vx6zo/sv.po",
+          "line": 14,
+          "severity": "warning",
+          "rule": "number-range-dash",
+          "message": "Use tankstreck (11–12) or a spaced hyphen in a Swedish number range",
+          "context": "* check_ajp (1): plugin to monitor the AJP ping response time Should work with all application servers (Tomcat, JBoss,....) which provide an AJPv13 connector. * check_backuppc (1.1.0): plugin for checking on the status of BackupPC backups * check_bgpstate (1.0): plugin to check all BGP session on Cisco routers * check_checksums (20130611): plugin to verify file checksums against (local, not 100% secure) lists. Supports md5 sha1 sha224 sha256 sha384 sha512 checksums. * check_chrony (0.1): chrony NTP server check This plugin is able to check the stratum time difference of a local chronyd instance. * check_clamav (1.2): plugin to check for clamav signature freshness This script is used to compare the version and signature level of the currently running clamd daemon with the latest available versions listed in the TXT record for current.cvd.clamav.net. * check_cups (0.2): plugin to check queues on a remote CUPS server This plugin is monitoring of queues on a remote CUPS server, which means that it doesn't need to be installed on the print server and run via NRPE. * check_debsecan (1.0.0): plugin to check the Debian CVE lists against your installed packages * check_drbd (0.5.3): plugin to check DRBD device states This plugin is for checking DRBD device states. It parses the /proc/drbd device and analyses the output. * check_email_delivery (0.7.1b): plugin to monitor email delivery Some typical uses of this plugin include: - check SMTP server - check messages and quota on IMAP server - check email delivery loop - check auto-responder function - keep an eye on email lag - monitor automated mailboxes - check email-to-FTP or other special email gateways * check_etc_hosts (?): plugin to check /etc/hosts for DNS consistency Check /etc/hosts, and make sure the content matches the information in DNS. Lookup IP, and check if the names listed in /etc/hosts maches the one in DNS. It will ignore entries with '# NAGIOSIGNORE' at the end. * check_etc_resolv: plugin to check /etc/resolv.conf Check /etc/resolv.conf, and make sure the name servers listed are working. It will ignore entries with '# NAGIOSIGNORE' at the end. * check_graphite: Plugin to monitor graphite metrics * check_haproxy (1.1): plugin to check the HAProxy statistics url * check_haproxy_stats (1.1.3): check haproxy via admin socket Different from check_haproxy this plugin is able to check haproxy via the unix admin socket. * check_hp_bladechassis (1.0.1): plugin to check the hardware health of HP blade enclosures via SNMP. The plugin is only tested with the c7000 enclosure. * check_hpasm (4.9): plugin to check the hardware health of HP Proliant Servers It either uses snmp or - if installed - the hpasm package locally. The plugin checks the health of * Processors * Power supplies * Memory modules * Fans * CPU- and board-temperatures * Raids and alerts you if one of these components is faulty or operates outside its normal parameters. * check_httpd_status (rev204): plugin checking Apache or lighttpd server-status page (using mod_status) * check_ipmi_sensor (3.14): IPMI Sensor Monitoring Plugin Plugin to monitor the hardware status (fan speed, temperaturs, voltages, power usage, ...) of a server using IPMI. * check_libs_ng (0.1.0): plugin to report processes using outdated libraries depents on kernel features present in kernels newer than 3.3 * check_libvirt (v7.0.3): monitor virtualization solutions using libvirt * check_lm_sensors (4.1.1): plugin to monitor hardware sensors and disk temperatures * check_memcached (1.3): plugin to check memcached instances It will give a critical message if a partiular memcached host is inaccessible and generate a warning if the hit/miss ratio falls below a given threshold or the number of evictions exceeds a given limit. Hit/miss and evictions are measured over a 30 minute interval, using a memcached object to store the earlier statistics. * check_mongodb (1b54df0): Plugin script to monitor your MongoDB server(s) * check_multipath (0.4.12): plugin to monitor the number of available and failed paths of multipath devices * check_mysql_health (2.2.2): plugin to check various parameters of a MySQL database * check_nfsmounts: checks whether there are stale NFS mounts on the host * check_printer: plugin to check printer supply levels using SNMP It outputs performance data for all supplies found, for example toner and drum. * check_printer_health (1.1.0.2): plugin which checks the health of snmp-enabled printers * check_raid (4.0.9): plugin to check sw/hw RAID status The plugin looks for any known types of RAID configurations, and checks them all. Supports: - Adaptec AAC RAID via aaccli or afacli or arcconf - AIX software RAID via lsvg - HP/Compaq Smart Array via cciss_vol_status (hpsa supported too) - HP Smart Array Controllers and MSA Controllers via hpacucli - HP Smart Array (MSA1500) via serial line - Linux 3ware SATA RAID via tw_cli - Linux Device Mapper RAID via dmraid - Linux DPT/I2O hardware RAID controllers via /proc/scsi/dpt_i2o - Linux GDTH hardware RAID controllers via /proc/scsi/gdth - Linux LSI MegaRaid hardware RAID via CmdTool2 - Linux LSI MegaRaid hardware RAID via megarc - Linux LSI MegaRaid hardware RAID via /proc/megaraid - Linux MegaIDE hardware RAID controllers via /proc/megaide - Linux MPT hardware RAID via mpt-status - Linux software RAID (md) via /proc/mdstat - LSI Logic MegaRAID SAS series via MegaCli - LSI MegaRaid via lsraid - Serveraid IPS via ipssend - Solaris software RAID via metastat - Areca SATA RAID Support via cli64/cli32 - Detecting SCSI devices or hosts with lsscsi * check_rbl (1.7.7): plugin to check if a server is blacklisted * check_redis (0.73): Redis Server check plugin This plugin checks Redis NoSQL database status variables, measures its response time and if specified allows one to set thresholds on one or more key data. You can set thresholds for data in stats variables and some of them are also conveniently available as long options with special threshold syntax. Plugin also calculates statistics such as Hitrate (calculated as rate of change of hits/misses) and memory use and can check replication delay. * check_smstools: plugin to check GSM Modems using smstools check_smstools is a plugin to monitor a GSM modem signal quality and registration status with smstools. * check_snmp_environment (0.7): plugin to check various hardware statuses Using snmp the plugin is able to retrieve Fan, power-supply, voltage, temperature, card and module status and various other information from Cisco, Nokia, Blue Coat, IronPort, Foundry Network, Linux (using lm-sensors), Extreme Networks, Juniper Networks, HP ProCurve, Netscreen, Citrix NetScaler and Transmode Systems hardware. * check_snmp_time (1.1): plugin to check the time on a server using SNMP This plugin queries the remote systems time through SNMP and compares it against the local time on the Nagios server. This identifies systems with no correct time set and sends alarms if the time is off to far. HOST-RESOURCES-MIB::hrSystemDate.0 used here returns 8 or 11 byte octets. SNMP translation needs to be switched off and to be converted the received SNMP data into readable strings. * check_ssl_cert (2.92.0): plugin to check the CA and validity of an X.509 certificate * check_uptime (0.521): check_uptime returns uptime of a system in text (readable) format as well as in minutes for performance graphing. The plugin can either run on a local unix system (using 'uptime' command) or check remote system by SNMP. Also it is able to report one CRITICAL or WARNING alert if system has been rebooted since last check. * check_v46 (2013-08-26T07:33:11Z): ipv4/ipv6 Nagios plugin wrapper Nagios plugin wrapper for running the actual plugin for both / either of IPv6 and/or IPv4. The worst result of the actual plugin runs will be the wrapper return value, that is, result will be OK only if all checks returned OK. Compatible with any plugin with standard command line options -6/-4. * check_webinject (1.80): plugin for testing web services It uses the WebInject Perl module for automated testing of web applications and web services. It can be used to check individual system components that have HTTP interfaces (JSP, ASP, CGI, PHP, AJAX, Servlets, HTML Forms, XML/SOAP Web Services, REST, etc). * check_whois (1.24): plugin to check for the expiration of a domain. The plugin may not yet work with all registrars, since their output formats differ or there is no expiration date in the whois output. * check_zone_auth (1.14): plugin to ensure that the authoritative nameservers for a given zone remain in sync. * check_zone_rrsig_expiration (1.14): plugin to check for expiration of signatures in dnssec-enabled zones. * dsa (2300473): plugins from the Debian System Administrators nagios plugins repository. * check_cert_expire: check for certificate expiration using openssl on the certificate file * check_cert_expire_dir: checks if any of the *.crt files in a directory on disk will expire soon * check_dnssec_delegation: check for correct DNSSEC delegation * check_entropy: check if there is enough entropy available. * check_packages: replacement for check_apt; needs a cronjob to update the apt database regularly * check_running_kernel: check if a system was rebooted after a kernel upgrade * check_soas: check SOA records * check_statusfile: deliver the content of a status file as check result * extras (1): various scripts and extras Not a plugin, but a collection of various useful event/obsession handlers and similar scripts. * madrisan-nagios-plugins-linux (34): Nagios-compatible Plugins for Linux Various binary plugins for monitoring (physical and virtual) Linux hosts with Nagios and Nagios-compatible monitoring systems like Icinga and Naemon: * check_clock: returns the number of seconds elapsed between the host local time and Nagios time. * check_cpu: checks the CPU (user mode) utilization * check_cpufreq: displays the CPU frequency characteristics. * check_cswch: monitors the total number of context switches across all CPUs. * check_fc: monitors the status of the fiber status ports. * check_ifmountfs: checks whether the given filesystems are mounted. * check_intr: monitors the total number of system interrupts. * check_iowait: checks I/O wait bottlenecks * check_memory: checks the system memory utilization. * check_nbprocs: displays the number of running processes per user. * check_network: displays some network interfaces statistics, including: check_network_collisions, check_network_dropped, check_network_errors, check_network_multicast * check_paging: checks the memory and swap paging. * check_pressure: checks Linux Pressure Stall Information (PSI) data. * check_readonlyfs: checks for readonly filesystems. * check_tcpcount: displays TCP network and socket informations. * check_temperature: monitors the hardware's temperature. * percona-nagios-plugins (1.1.8): Percona Monitoring Plugins (nagios) Nagios MySQL Monitoring plugins writting/provided by Percona.",
+          "package": "monitoring-plugins-contrib",
+          "field": "paragraph-2"
+        },
+        {
+          "file": "/tmp/ddtp-l10n-lint-5h4vx6zo/sv.po",
+          "line": 14,
+          "severity": "warning",
+          "rule": "false-friends",
+          "message": "False friend: 'actual' should be 'faktisk/verklig', not 'aktuella'",
+          "context": "* check_ajp (1): plugin to monitor the A → * check_ajp (1): plugin för att övervaka",
+          "package": "monitoring-plugins-contrib",
+          "field": "paragraph-2"
+        },
+        {
+          "file": "/tmp/ddtp-l10n-lint-5h4vx6zo/sv.po",
+          "line": 14,
+          "severity": "warning",
+          "rule": "forbidden-term",
+          "message": "Use 'insticksmodul' instead of the English word 'plugin'",
+          "context": "* check_ajp (1): plugin to monitor the AJP ping response time Should work with all application servers (Tomcat, JBoss,....) which provide an AJPv13 connector. * check_backuppc (1.1.0): plugin for checking on the status of BackupPC backups * check_bgpstate (1.0): plugin to check all BGP session on Cisco routers * check_checksums (20130611): plugin to verify file checksums against (local, not 100% secure) lists. Supports md5 sha1 sha224 sha256 sha384 sha512 checksums. * check_chrony (0.1): chrony NTP server check This plugin is able to check the stratum time difference of a local chronyd instance. * check_clamav (1.2): plugin to check for clamav signature freshness This script is used to compare the version and signature level of the currently running clamd daemon with the latest available versions listed in the TXT record for current.cvd.clamav.net. * check_cups (0.2): plugin to check queues on a remote CUPS server This plugin is monitoring of queues on a remote CUPS server, which means that it doesn't need to be installed on the print server and run via NRPE. * check_debsecan (1.0.0): plugin to check the Debian CVE lists against your installed packages * check_drbd (0.5.3): plugin to check DRBD device states This plugin is for checking DRBD device states. It parses the /proc/drbd device and analyses the output. * check_email_delivery (0.7.1b): plugin to monitor email delivery Some typical uses of this plugin include: - check SMTP server - check messages and quota on IMAP server - check email delivery loop - check auto-responder function - keep an eye on email lag - monitor automated mailboxes - check email-to-FTP or other special email gateways * check_etc_hosts (?): plugin to check /etc/hosts for DNS consistency Check /etc/hosts, and make sure the content matches the information in DNS. Lookup IP, and check if the names listed in /etc/hosts maches the one in DNS. It will ignore entries with '# NAGIOSIGNORE' at the end. * check_etc_resolv: plugin to check /etc/resolv.conf Check /etc/resolv.conf, and make sure the name servers listed are working. It will ignore entries with '# NAGIOSIGNORE' at the end. * check_graphite: Plugin to monitor graphite metrics * check_haproxy (1.1): plugin to check the HAProxy statistics url * check_haproxy_stats (1.1.3): check haproxy via admin socket Different from check_haproxy this plugin is able to check haproxy via the unix admin socket. * check_hp_bladechassis (1.0.1): plugin to check the hardware health of HP blade enclosures via SNMP. The plugin is only tested with the c7000 enclosure. * check_hpasm (4.9): plugin to check the hardware health of HP Proliant Servers It either uses snmp or - if installed - the hpasm package locally. The plugin checks the health of * Processors * Power supplies * Memory modules * Fans * CPU- and board-temperatures * Raids and alerts you if one of these components is faulty or operates outside its normal parameters. * check_httpd_status (rev204): plugin checking Apache or lighttpd server-status page (using mod_status) * check_ipmi_sensor (3.14): IPMI Sensor Monitoring Plugin Plugin to monitor the hardware status (fan speed, temperaturs, voltages, power usage, ...) of a server using IPMI. * check_libs_ng (0.1.0): plugin to report processes using outdated libraries depents on kernel features present in kernels newer than 3.3 * check_libvirt (v7.0.3): monitor virtualization solutions using libvirt * check_lm_sensors (4.1.1): plugin to monitor hardware sensors and disk temperatures * check_memcached (1.3): plugin to check memcached instances It will give a critical message if a partiular memcached host is inaccessible and generate a warning if the hit/miss ratio falls below a given threshold or the number of evictions exceeds a given limit. Hit/miss and evictions are measured over a 30 minute interval, using a memcached object to store the earlier statistics. * check_mongodb (1b54df0): Plugin script to monitor your MongoDB server(s) * check_multipath (0.4.12): plugin to monitor the number of available and failed paths of multipath devices * check_mysql_health (2.2.2): plugin to check various parameters of a MySQL database * check_nfsmounts: checks whether there are stale NFS mounts on the host * check_printer: plugin to check printer supply levels using SNMP It outputs performance data for all supplies found, for example toner and drum. * check_printer_health (1.1.0.2): plugin which checks the health of snmp-enabled printers * check_raid (4.0.9): plugin to check sw/hw RAID status The plugin looks for any known types of RAID configurations, and checks them all. Supports: - Adaptec AAC RAID via aaccli or afacli or arcconf - AIX software RAID via lsvg - HP/Compaq Smart Array via cciss_vol_status (hpsa supported too) - HP Smart Array Controllers and MSA Controllers via hpacucli - HP Smart Array (MSA1500) via serial line - Linux 3ware SATA RAID via tw_cli - Linux Device Mapper RAID via dmraid - Linux DPT/I2O hardware RAID controllers via /proc/scsi/dpt_i2o - Linux GDTH hardware RAID controllers via /proc/scsi/gdth - Linux LSI MegaRaid hardware RAID via CmdTool2 - Linux LSI MegaRaid hardware RAID via megarc - Linux LSI MegaRaid hardware RAID via /proc/megaraid - Linux MegaIDE hardware RAID controllers via /proc/megaide - Linux MPT hardware RAID via mpt-status - Linux software RAID (md) via /proc/mdstat - LSI Logic MegaRAID SAS series via MegaCli - LSI MegaRaid via lsraid - Serveraid IPS via ipssend - Solaris software RAID via metastat - Areca SATA RAID Support via cli64/cli32 - Detecting SCSI devices or hosts with lsscsi * check_rbl (1.7.7): plugin to check if a server is blacklisted * check_redis (0.73): Redis Server check plugin This plugin checks Redis NoSQL database status variables, measures its response time and if specified allows one to set thresholds on one or more key data. You can set thresholds for data in stats variables and some of them are also conveniently available as long options with special threshold syntax. Plugin also calculates statistics such as Hitrate (calculated as rate of change of hits/misses) and memory use and can check replication delay. * check_smstools: plugin to check GSM Modems using smstools check_smstools is a plugin to monitor a GSM modem signal quality and registration status with smstools. * check_snmp_environment (0.7): plugin to check various hardware statuses Using snmp the plugin is able to retrieve Fan, power-supply, voltage, temperature, card and module status and various other information from Cisco, Nokia, Blue Coat, IronPort, Foundry Network, Linux (using lm-sensors), Extreme Networks, Juniper Networks, HP ProCurve, Netscreen, Citrix NetScaler and Transmode Systems hardware. * check_snmp_time (1.1): plugin to check the time on a server using SNMP This plugin queries the remote systems time through SNMP and compares it against the local time on the Nagios server. This identifies systems with no correct time set and sends alarms if the time is off to far. HOST-RESOURCES-MIB::hrSystemDate.0 used here returns 8 or 11 byte octets. SNMP translation needs to be switched off and to be converted the received SNMP data into readable strings. * check_ssl_cert (2.92.0): plugin to check the CA and validity of an X.509 certificate * check_uptime (0.521): check_uptime returns uptime of a system in text (readable) format as well as in minutes for performance graphing. The plugin can either run on a local unix system (using 'uptime' command) or check remote system by SNMP. Also it is able to report one CRITICAL or WARNING alert if system has been rebooted since last check. * check_v46 (2013-08-26T07:33:11Z): ipv4/ipv6 Nagios plugin wrapper Nagios plugin wrapper for running the actual plugin for both / either of IPv6 and/or IPv4. The worst result of the actual plugin runs will be the wrapper return value, that is, result will be OK only if all checks returned OK. Compatible with any plugin with standard command line options -6/-4. * check_webinject (1.80): plugin for testing web services It uses the WebInject Perl module for automated testing of web applications and web services. It can be used to check individual system components that have HTTP interfaces (JSP, ASP, CGI, PHP, AJAX, Servlets, HTML Forms, XML/SOAP Web Services, REST, etc). * check_whois (1.24): plugin to check for the expiration of a domain. The plugin may not yet work with all registrars, since their output formats differ or there is no expiration date in the whois output. * check_zone_auth (1.14): plugin to ensure that the authoritative nameservers for a given zone remain in sync. * check_zone_rrsig_expiration (1.14): plugin to check for expiration of signatures in dnssec-enabled zones. * dsa (2300473): plugins from the Debian System Administrators nagios plugins repository. * check_cert_expire: check for certificate expiration using openssl on the certificate file * check_cert_expire_dir: checks if any of the *.crt files in a directory on disk will expire soon * check_dnssec_delegation: check for correct DNSSEC delegation * check_entropy: check if there is enough entropy available. * check_packages: replacement for check_apt; needs a cronjob to update the apt database regularly * check_running_kernel: check if a system was rebooted after a kernel upgrade * check_soas: check SOA records * check_statusfile: deliver the content of a status file as check result * extras (1): various scripts and extras Not a plugin, but a collection of various useful event/obsession handlers and similar scripts. * madrisan-nagios-plugins-linux (34): Nagios-compatible Plugins for Linux Various binary plugins for monitoring (physical and virtual) Linux hosts with Nagios and Nagios-compatible monitoring systems like Icinga and Naemon: * check_clock: returns the number of seconds elapsed between the host local time and Nagios time. * check_cpu: checks the CPU (user mode) utilization * check_cpufreq: displays the CPU frequency characteristics. * check_cswch: monitors the total number of context switches across all CPUs. * check_fc: monitors the status of the fiber status ports. * check_ifmountfs: checks whether the given filesystems are mounted. * check_intr: monitors the total number of system interrupts. * check_iowait: checks I/O wait bottlenecks * check_memory: checks the system memory utilization. * check_nbprocs: displays the number of running processes per user. * check_network: displays some network interfaces statistics, including: check_network_collisions, check_network_dropped, check_network_errors, check_network_multicast * check_paging: checks the memory and swap paging. * check_pressure: checks Linux Pressure Stall Information (PSI) data. * check_readonlyfs: checks for readonly filesystems. * check_tcpcount: displays TCP network and socket informations. * check_temperature: monitors the hardware's temperature. * percona-nagios-plugins (1.1.8): Percona Monitoring Plugins (nagios) Nagios MySQL Monitoring plugins writting/provided by Percona.",
+          "package": "monitoring-plugins-contrib",
+          "field": "paragraph-2"
+        }
+      ],
+      "svlang": {
+        "naturalness_score": 7.3999999999999995,
+        "rare_words": [
+          {
+            "word": "11z",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "1b54df0",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "26t07",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "3ware",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "aac",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "aaccli",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "adaptec",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "afacli",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "aix",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ajp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ajpv13",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "apt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "arcconf",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "areca",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "array",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "autosvarsfunktionen",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "backuppc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "bgp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "blue",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "c7000",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cciss_vol_status",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_ajp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_apt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_backuppc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_bgpstate",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_cert_expire",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_cert_expire_dir",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_checksums",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_chrony",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_clamav",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_clock",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_cpu",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_cpufreq",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_cswch",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_cups",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_debsecan",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_dnssec_delegation",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_drbd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_email_delivery",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_entropy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_etc_hosts",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_etc_resolv",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_fc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_graphite",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_haproxy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_haproxy_stats",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_hp_bladechassis",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_hpasm",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_httpd_status",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_ifmountfs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_intr",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_iowait",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_ipmi_sensor",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_libs_ng",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_libvirt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_lm_sensors",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_memcached",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_memory",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_mongodb",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_multipath",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_mysql_health",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_nbprocs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_network",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_network_collisions",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_network_dropped",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_network_errors",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_network_multicast",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_nfsmounts",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_packages",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_paging",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_pressure",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_printer",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_printer_health",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_raid",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_rbl",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_readonlyfs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_redis",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_running_kernel",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_smstools",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_snmp_environment",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_snmp_time",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_soas",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_ssl_cert",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_statusfile",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_tcpcount",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_temperature",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_uptime",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_v46",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_webinject",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_whois",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_zone_auth",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "check_zone_rrsig_expiration",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "chronyd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "chronys",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "clamav",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "clamd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cli32",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cli64",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cmdtool2",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "coat",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "compaq",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "conf",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "critical",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "crt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "current",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cvd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cve",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "debians",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "device",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dmraid",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dnssec",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dpt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dpt_i2o",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "drbd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dsa",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "extras",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "foundry",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "gdth",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "graphite",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "haproxy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "haproxys",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hosts",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hpacucli",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hpasm",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hpsa",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hrsystemdate",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "i2o",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "icinga",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "imap",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipmi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ips",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipssend",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipv4",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipv6",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ironport",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "jboss",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "jsp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "juniper",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "libvirt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lighttpd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "logic",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lsi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lsraid",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lsscsi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lsvg",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "madrisan",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mapper",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "md5",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mdstat",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "megacli",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "megaide",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "megaraid",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "megarc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "memcached",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mib",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mod_status",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mongodb",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "monitoring",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mpt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "msa",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "msa1500",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "multipath",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mysql",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "naemon",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nagios",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nagiosignore",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "net",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "netscaler",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "netscreen",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "networks",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nfs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nosql",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nrpe",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ntp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "obsession",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "openssl",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "percona",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "perl",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "pingets",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "plugin",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "pluginet",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "plugins",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "postgateways",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "pressure",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "procurve",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "proliant",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "redis",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "resolv",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "resources",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "rev204",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sata",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "scsi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "serveraid",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "servlets",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sha1",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sha224",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sha256",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sha384",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sha512",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "smstools",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "smtp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "snmp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "soa",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "soap",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "socketar",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "socketen",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "swap",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "tomcat",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "transmode",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "tw_cli",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "txt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "uptime",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "warning",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "webinject",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "whois",
+            "score": 1.0,
+            "rank": null
+          }
+        ],
+        "naturalness_issues": [
+          {
+            "category": "length",
+            "description": "Mycket lång mening (43 ord) kan tyda på maskinöversättning",
+            "severity": 0.15
+          },
+          {
+            "category": "length",
+            "description": "Mycket lång mening (153 ord) kan tyda på maskinöversättning",
+            "severity": 1.0
+          },
+          {
+            "category": "length",
+            "description": "Mycket lång mening (43 ord) kan tyda på maskinöversättning",
+            "severity": 0.15
+          }
+        ],
+        "anglicisms": [
+          {
+            "word": "Plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "Pluginet",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "Pluginet",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "Pluginet",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "Pluginet",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "pluginet",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "Pluginet",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugins",
+            "suggestion": "insticksmoduler"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugins",
+            "suggestion": "insticksmoduler"
+          },
+          {
+            "word": "Plugins",
+            "suggestion": "insticksmoduler"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          }
+        ],
+        "writing_issues": [],
+        "statistics": {
+          "sentence_count": 173,
+          "avg_sentence_length": 8.988439306358382,
+          "passive_ratio": 0.002572347266881029,
+          "rare_word_count": 215,
+          "anglicism_count": 59,
+          "writing_issue_count": 0
+        }
+      },
+      "hunspell_unknown": [
+        "-4.",
+        "-6",
+        ".crt-fil",
+        "0.7.1b",
+        "1b54df0",
+        "2013-08-26T07:33:11Z",
+        "3ware",
+        "AAC",
+        "AIX-programvaru-RAID",
+        "AJP-pingets",
+        "AJPv13-anslutning.",
+        "Adaptec",
+        "Areca",
+        "Array",
+        "BGP-sessioner",
+        "BackupPC-säkerhetskopior.",
+        "CRITICAL-",
+        "CVE-listor",
+        "ClamAV-signaturerna",
+        "CmdTool2",
+        "Coat",
+        "Compaq",
+        "DNSSEC-aktiverade",
+        "DNSSEC-delegering.",
+        "DRBD-enheters",
+        "Device",
+        "Foundry",
+        "GDTH-maskinvaru-RAID-styrenheter",
+        "Graphite-mätvärden.",
+        "HAProxy",
+        "HAProxys",
+        "HOST-RESOURCES-MIB::hrSystemDate.0",
+        "I2O-maskinvaru-RAID-styrenheter",
+        "IMAP-servern",
+        "IPMI-sensorövervakning.",
+        "IPMI.",
+        "IPv6-plugin.",
+        "Icinga",
+        "Icinga.",
+        "IronPort",
+        "JBoss",
+        "JSP",
+        "Juniper",
+        "LSI",
+        "Logic",
+        "MPT-maskinvaru-RAID",
+        "MSA",
+        "MSA1500",
+        "Mapper",
+        "MegaCli",
+        "MegaIDE-maskinvaru-RAID-styrenheter",
+        "MegaRAID",
+        "MegaRaid",
+        "Monitoring",
+        "NAGIOSIGNORE",
+        "NFS-monteringar.",
+        "NRPE.",
+        "NTP-server.",
+        "Naemon",
+        "Nagios",
+        "Nagios-kompatibla",
+        "Nagios-omslag",
+        "Nagios-plugin",
+        "Nagios-plugin.",
+        "Nagios-servern.",
+        "NetScaler",
+        "Netscreen",
+        "Networks",
+        "NoSQL-databas",
+        "Percona",
+        "Percona.",
+        "Perl-modulen",
+        "Plugin",
+        "Pluginet",
+        "Plugins",
+        "Pressure",
+        "ProCurve",
+        "Proliant-servrar.",
+        "SATA",
+        "SCSI-enheter",
+        "SMTP-servern",
+        "SNMP",
+        "SNMP-data",
+        "SNMP-översättning",
+        "SNMP.",
+        "SOA-poster.",
+        "SOAP-webbtjänster",
+        "Serveraid",
+        "TXT-posten",
+        "Tomcat",
+        "Transmode",
+        "Unix-socketen.",
+        "WARNING-larm",
+        "WebInject",
+        "X.509-certifikat.",
+        "aaccli",
+        "afacli",
+        "ajp",
+        "apt",
+        "apt-databasen.",
+        "arcconf",
+        "auth",
+        "autosvarsfunktionen",
+        "backuppc",
+        "bgpstate",
+        "bladechassis",
+        "c7000-chassit.",
+        "cciss",
+        "checksums",
+        "chrony",
+        "chronyd-instans.",
+        "chronys",
+        "clamav",
+        "clamd-demon",
+        "cli",
+        "cli32",
+        "cli64",
+        "clock",
+        "collisions",
+        "cpufreq",
+        "cswch",
+        "current.cvd.clamav.net.",
+        "debsecan",
+        "delivery",
+        "dir",
+        "dmraid",
+        "dnssec",
+        "drbd",
+        "dropped",
+        "dsa",
+        "e-postgateways",
+        "entropy",
+        "environment",
+        "errors",
+        "expiration",
+        "expire",
+        "extras",
+        "fc",
+        "graphite",
+        "haproxy",
+        "health",
+        "hosts",
+        "hp",
+        "hpacucli",
+        "hpasm",
+        "hpsa",
+        "httpd",
+        "ifmountfs",
+        "intr",
+        "iowait",
+        "ipmi",
+        "ipssend",
+        "kernel",
+        "libs",
+        "libvirt",
+        "libvirt.",
+        "lighttpd",
+        "lm",
+        "lm-sensors",
+        "lsraid",
+        "lsscsi",
+        "lsvg",
+        "madrisan-nagios-plugins-linux",
+        "maskinvaru-RAID",
+        "md",
+        "md5",
+        "megarc",
+        "memcached",
+        "memcached-instanser.",
+        "memcached-objekt",
+        "memory",
+        "mongodb",
+        "mpt-status",
+        "multipath",
+        "multipath-enheter.",
+        "mysql",
+        "nagios",
+        "nbprocs",
+        "nfsmounts",
+        "ng",
+        "obsession-hanterare",
+        "openssl",
+        "packages",
+        "paging",
+        "percona-nagios-plugins",
+        "plugin",
+        "plugin-skript",
+        "pluginet",
+        "pressure",
+        "programvaru-RAID",
+        "rbl",
+        "readonlyfs",
+        "redis",
+        "resolv",
+        "rev204",
+        "rrsig",
+        "running",
+        "servlets",
+        "sha1",
+        "sha224",
+        "sha256",
+        "sha384",
+        "sha512.",
+        "smstools",
+        "smstools.",
+        "snmp",
+        "soas",
+        "socketar.",
+        "ssl",
+        "stats-",
+        "swap.",
+        "tcpcount",
+        "temperature",
+        "time",
+        "tw",
+        "uptime",
+        "v46",
+        "v7.0.3",
+        "vol",
+        "webinject",
+        "whois",
+        "zone"
+      ],
+      "term_suggestions": [
+        {
+          "source": "Command Line Options",
+          "canonical": "Alternativ för kommandoraden",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Command line options",
+          "canonical": "Alternativ för kommandoraden",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Installed Packages:",
+          "canonical": "Installerade paket:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Consistency Check",
+          "canonical": "Konsistenskontroll",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Consistency check",
+          "canonical": "Konsistenskontroll",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Number of seconds",
+          "canonical": "Antal sekunder",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "number of seconds",
+          "canonical": "antal sekunder",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Other Information:",
+          "canonical": "Övrig information:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Running Processes",
+          "canonical": "Löpande processer",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Running Processes:",
+          "canonical": "Löpande processer:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Standard Command",
+          "canonical": "Standardkommando",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Compatible with",
+          "canonical": "Kompatibel med",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Memory and Swap",
+          "canonical": "Minne och växlingsutrymme",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Binary plugins",
+          "canonical": "Binära insticksmoduler",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Output formats",
+          "canonical": "Utmatningsformat",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Output formats:",
+          "canonical": "Utdataformat:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "CPU frequency:",
+          "canonical": "CPU-frekvens:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "SYSTEM MEMORY",
+          "canonical": "SYSTEMMINNE",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "System memory",
+          "canonical": "Systemminne",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "The following:",
+          "canonical": "Följande:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        }
+      ],
+      "tm_suggestions": [
+        {
+          "english": "System Administrators",
+          "swedish": "Systemadministratörer",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "System Administrators",
+          "swedish": "Systemadministratörer",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Command Line Options",
+          "swedish": "Kommandoradsflaggor",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Command Line Options",
+          "swedish": "Kommandoradsflaggor",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "automated testing",
+          "swedish": "automatisk testning",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "automated testing",
+          "swedish": "automatisk testning",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "number of seconds",
+          "swedish": "antal sekunder",
+          "source_file": "/usr/share/swedish-tm/sv-tp.tmx"
+        },
+        {
+          "english": "Other Information:",
+          "swedish": "Övrig information:",
+          "source_file": "/usr/share/swedish-tm/sv-tp.tmx"
+        },
+        {
+          "english": "Running Processes",
+          "swedish": "Processer som körs",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Running Processes: {}",
+          "swedish": "Processer som körs: {}",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        }
+      ]
+    }
+  ]
+}

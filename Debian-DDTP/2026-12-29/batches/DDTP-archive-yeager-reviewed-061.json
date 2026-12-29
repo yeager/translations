@@ -1,0 +1,62 @@
+[
+  {
+    "package": "libzvbi-common",
+    "popcon_rank": 776,
+    "source_sha256": "1f697a1be2909fe8a93db3605684ea8f44009bae77e1945b60d7d280f0fadc87",
+    "original_short": "Vertical Blanking Interval decoder (VBI) - common files",
+    "original_long": "The vertical blanking interval (VBI) is an interval in a television signal\n that temporarily suspends transmission of the signal for the electron gun\n to move back up to the first line of the television screen to trace the\n next screen field.\n .\n The vertical blanking interval can be used to carry data, since anything\n sent during the VBI would naturally not be displayed; various test signals,\n closed captioning, and other digital data can be sent during this time\n period. These include information like closed-caption data, Teletext\n (primarily in Europe), and now Intercast and the ATVEC Internet television\n encodings.\n .\n The Zapping VBI library, in short ZVBI, provides functions to capture and\n decode VBI data. It is written in plain ANSI C with few dependencies on\n other tools and libraries, licensed under GPL. Some features:\n   * Captures raw VBI samples from V4L, V4L2 and FreeBSD BKTR devices, sliced\n     VBI data from Linux DVB devices;\n   * Implements a VBI Proxy to share one VBI device between multiple\n     applications;\n   * Has a robust and versatile bit slicer which handles a wide range of data\n     services;\n   * Functions to capture multiple data services at once, such as Closed\n     Caption (both NTSC and PAL), Teletext, VPS, WSS, XDS;\n   * Level 3.5 Teletext decoder with support for all Teletext character sets,\n     graphics, 4096 colors, with built-in page cache including search\n     functions;\n   * Closed Caption decoder which supports roll-up, pop-up and paint-on style\n     caption, color, expanded character set, text attributes and free text\n     placement;\n   * Renders Teletext and Caption pages, can export to HTML, PNG and other\n     formats.\n   * Can determine network names;\n   * Can find Teletext subtitle and program pages;\n   * Functions to extract data transmissions in Teletext streams (currently\n     Page Format Clear and Independent Data Line Format A);\n   * Can multiplex and demultiplex DVB VBI PES and TS streams.\n .\n This package contains internationalization files.",
+    "candidate_short": "avkodare för vertikalt släckintervall (VBI) – gemensamma filer",
+    "description_md5": "45a184b948cd46e1228c58d6416f7280",
+    "candidate_long": " Det vertikala släckintervallet (VBI) är ett intervall i en televisionssignal\n där signalen till elektronkanonen tillfälligt avbryts så att den kan flyttas\n tillbaka till televisionens första bildrad för att återge nästa bildfält.\n .\n Det vertikala släckintervallet kan användas för att överföra data, eftersom\n det som skickas under VBI naturligt inte visas. Olika testsignaler, dold\n textning och andra digitala data kan skickas under denna tid. Det omfattar\n exempelvis textningsdata, text-TV (främst i Europa) och numera även\n Internet-TV-kodningarna Intercast och ATVEC.\n .\n Zapping VBI-biblioteket, förkortat ZVBI, tillhandahåller funktioner för att\n fånga och avkoda VBI-data. Det är skrivet i vanlig ANSI C med få beroenden\n till andra verktyg och bibliotek och licensieras under GPL. Några funktioner\n är:\n * Fångar råa VBI-sampel från V4L-, V4L2- och FreeBSD BKTR-enheter samt\n   uppdelade\n   VBI-data från Linux DVB-enheter;\n * Implementerar en VBI-proxy för att dela en VBI-enhet mellan flera program;\n * Har en robust och mångsidig bitavskiljare som hanterar ett brett urval\n   datatjänster;\n * Funktioner för att fånga flera datatjänster samtidigt, såsom Closed Caption\n   (både NTSC och PAL), text-TV, VPS, WSS och XDS;\n * Text-TV-avkodare på nivå 3.5 med stöd för alla text-TV-teckenuppsättningar,\n   grafik, 4096 färger och inbyggd sidcache med sökfunktioner;\n * Closed Caption-avkodare med stöd för rullande, popup- och direktvisad\n   textning, färg, utökad teckenuppsättning, textattribut och fri\n   textplacering;\n * Renderar text-TV- och textningssidor och kan exportera till HTML, PNG och\n   andra format.\n * Kan identifiera nätverksnamn;\n * Kan hitta text-TV:s textnings- och programsidor;\n * Funktioner för att extrahera dataöverföringar i text-TV-strömmar (för\n   närvarande Page Format Clear och Independent Data Line Format A);\n * Kan multiplexera och demultiplexera DVB VBI PES- och TS-strömmar.\n .\n Detta paket innehåller internationaliseringsfiler.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "live_source_checked": false,
+    "review_note": "Jämförde de elva VBI-funktionerna och återställde listan. Förtydligade uppdelade VBI-data.",
+    "review_stage": "yeager_local",
+    "review_provenance": {
+      "batch": "DDTP-batch-327-ready.json",
+      "evidence_sha256": "dfb937f1aa6b769bbd3f853e6406e77a49abefd6d2440cc88ae0110207e5ee2c",
+      "qa_sha256": "df8df17cc4c7ce0375e19b52fcf264457a54164e7b2f7c80b4dcb16b96199cf5"
+    }
+  },
+  {
+    "package": "qemu-guest-agent",
+    "popcon_rank": 889,
+    "source_sha256": "600fc0759759491340fafbd2cfb65d410fb372777ea90008eead17bdd8d5ac56",
+    "original_short": "Guest-side qemu-system agent",
+    "original_long": "QEMU is a fast processor emulator: currently the package supports Alpha, ARM,\n CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,\n S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic\n translation it achieves reasonable speed while being easy to port on new host\n CPUs.\n .\n This package provides a daemon (agent) to run inside qemu-system\n guests (full system emulation).  It communicates with the host using\n a virtio-serial channel org.qemu.guest_agent.0, and allows one to perform\n some functions in the guest from the host, including:\n  - querying and setting guest system time\n  - performing guest filesystem sync operation\n  - initiating guest shutdown or suspend to ram\n  - accessing guest files\n  - freezing/thawing guest filesystem operations\n  - others.\n .\n Install this package on a system which is running as guest inside\n qemu virtual machine.  It is not used on the host.",
+    "candidate_short": "qemu-system-agent för gästsidan",
+    "description_md5": "c5d18e452bd7f7d1477905b4957a8f24",
+    "candidate_long": " QEMU är en snabb processoremulator. Paketet stöder för närvarande emulering av\n Alpha, ARM, CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC,\n RISC-V, S390x, SH4, SPARC, x86-64, Xtensa och andra. Genom dynamisk\n översättning uppnår det rimlig hastighet samtidigt som det är lätt att porta\n till nya värdprocessorer.\n .\n Detta paket tillhandahåller en demon (agent) som körs inuti qemu-system-gäster\n (fullständig systememulering). Den kommunicerar med värden via en\n virtio-seriekanal, org.qemu.guest_agent.0, och gör det möjligt att utföra\n vissa funktioner i gästen från värden, bland annat:\n - fråga efter och ställa in gästens systemtid\n - synkronisera gästens filsystem\n - initiera avstängning eller viloläge i RAM för gästen\n - komma åt gästens filer\n - frysa och tina gästens filsystem\n - annat.\n .\n Installera detta paket på ett system som körs som gäst i en virtuell\n QEMU-maskin. Det används inte på värden.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "live_source_checked": false,
+    "review_note": "Jämförde gäståtgärderna och återställde listan. Frysning och upptining gäller gästens filsystem.",
+    "review_stage": "yeager_local",
+    "review_provenance": {
+      "batch": "DDTP-batch-327-ready.json",
+      "evidence_sha256": "dfb937f1aa6b769bbd3f853e6406e77a49abefd6d2440cc88ae0110207e5ee2c",
+      "qa_sha256": "df8df17cc4c7ce0375e19b52fcf264457a54164e7b2f7c80b4dcb16b96199cf5"
+    }
+  },
+  {
+    "package": "rygel",
+    "popcon_rank": 1044,
+    "source_sha256": "930748aa23edd123d41001721404e8d89fa8dfdc4bd27628a37ae93d890f87cf",
+    "original_short": "GNOME UPnP/DLNA services",
+    "original_long": "Rygel is a home media solution that allows you to easily share audio, video\n and pictures, and control of media player on your home network. In technical\n terms it is both a UPnP AV MediaServer and MediaRenderer implemented through\n a plug-in mechanism. Interoperability with other devices in the market is\n achieved by conformance to very strict requirements of DLNA and on the fly\n conversion of media to format that client devices are capable of handling.\n .\n This package contains the core of Rygel and following plugins:\n   * media-export: Recursively exports folders and files specified in the\n     user configuration. This plugin supports all types of URIs that\n     gio/gvfs and GStreamer can handle.\n   * external: A MediaServer plugin that exports media hierarchies\n     provided by external applications.\n   * mpris: Export of media players that implement MPRIS2 D-Bus interface,\n     as MediaRenderer devices.",
+    "candidate_short": "GNOME-tjänster för UPnP/DLNA",
+    "description_md5": "bcd54ec3ac6139f3c22188cd95443d43",
+    "candidate_long": " Rygel är en medielösning för hemmet som gör det enkelt att dela ljud, video\n och bilder samt styra mediespelare i hemnätverket. Tekniskt sett är det både\n en UPnP AV MediaServer och en MediaRenderer som implementeras genom en\n mekanism för insticksmoduler. Samverkan med andra enheter på marknaden uppnås\n genom att följa DLNA:s mycket strikta krav och löpande konvertera medier till\n format som klientenheterna kan hantera.\n .\n Detta paket innehåller kärnan i Rygel och följande insticksmoduler:\n * media-export: exporterar rekursivt kataloger och filer som anges i\n   användarens konfiguration. Modulen stöder alla URI-typer som gio/gvfs och\n   GStreamer kan hantera.\n * external: en MediaServer-modul som exporterar mediehierarkier från externa\n   program.\n * mpris: exporterar mediespelare som implementerar MPRIS2 D-Bus-gränssnittet\n   som MediaRenderer-enheter.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "live_source_checked": false,
+    "review_note": "Jämförde de tre insticksmodulerna och återställde deras separata listposter.",
+    "review_stage": "yeager_local",
+    "review_provenance": {
+      "batch": "DDTP-batch-327-ready.json",
+      "evidence_sha256": "dfb937f1aa6b769bbd3f853e6406e77a49abefd6d2440cc88ae0110207e5ee2c",
+      "qa_sha256": "df8df17cc4c7ce0375e19b52fcf264457a54164e7b2f7c80b4dcb16b96199cf5"
+    }
+  }
+]

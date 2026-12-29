@@ -1,0 +1,343 @@
+[
+  {
+    "package": "elpa-csv-mode",
+    "popcon_rank": 7152,
+    "description_md5": "36800ee3089e379e2a037ce0bb00c413",
+    "original_short": "Emacs major mode for editing comma/char separated values",
+    "original_long": "This package implements CSV mode, a major mode for editing records\n in a generalized CSV (character-separated values) format.  It binds\n files with prefix \".csv\" to `csv-mode' (and \".tsv\" to `tsv-mode') in\n `auto-mode-alist'.\n .\n In CSV mode, the following commands are available:\n .\n  - C-c C-s (`csv-sort-fields') and C-c C-n (`csv-sort-numeric-fields')\n    respectively sort lexicographically and numerically on a\n    specified field or column.\n .\n  - C-c C-r (`csv-reverse-region') reverses the order.  (These\n    commands are based closely on, and use, code in `sort.el'.)\n .\n  - C-c C-k (`csv-kill-fields') and C-c C-y (`csv-yank-fields') kill\n    and yank fields or columns, although they do not use the normal\n    kill ring.  C-c C-k can kill more than one field at once, but\n    multiple killed fields can be yanked only as a fixed group\n    equivalent to a single field.\n .\n  - `csv-align-mode' keeps fields visually aligned, on-the-fly.\n    It truncates fields to a maximum width that can be changed per-column\n    with `csv-align-set-column-width'.\n    Alternatively, C-c C-a (`csv-align-fields') aligns fields into columns\n    and C-c C-u (`csv-unalign-fields') undoes such alignment;\n    separators can be hidden within aligned records (controlled by\n    `csv-invisibility-default' and `csv-toggle-invisibility').\n .\n  - C-c C-t (`csv-transpose') interchanges rows and columns.  For\n    details, see the documentation for the individual commands.\n .\n  - `csv-set-separator' sets the CSV separator of the current buffer,\n    while `csv-guess-set-separator' guesses and sets the separator\n    based on the current buffer's contents.\n    `csv-guess-set-separator' can be useful to add to the mode hook\n    to have CSV mode guess and set the separator automatically when\n    visiting a buffer:\n .\n      (add-hook 'csv-mode-hook 'csv-guess-set-separator)\n .\n CSV mode can recognize fields separated by any of several single\n characters, specified by the value of the customizable user option\n `csv-separators'.  CSV data fields can be delimited by quote\n characters (and must if they contain separator characters).  This\n implementation supports quoted fields, where the quote characters\n allowed are specified by the value of the customizable user option\n `csv-field-quotes'.  By default, the both commas and tabs are considered\n as separators and the only field quote is a double quote.\n These user options can be changed ONLY by customizing them, e.g. via M-x\n customize-variable.\n .\n CSV mode commands ignore blank lines and comment lines beginning\n with the value of the buffer local variable `csv-comment-start',\n which by default is #.  The user interface is similar to that of\n the standard commands `sort-fields' and `sort-numeric-fields', but\n see the major mode documentation below.\n .\n The global minor mode `csv-field-index-mode' provides display of\n the current field index in the mode line, cf. `line-number-mode'\n and `column-number-mode'.  It is on by default.",
+    "source_sha256": "a58eb724cfe46947bc5bce3fa52f623dba7d700f9449ee4b079a45e0d9f87cc5",
+    "candidate_short": "Huvudläge för Emacs för redigering av teckenseparerade värden",
+    "candidate_paragraphs": [
+      "Det här paket implementerar CSV-läge, ett huvudläge för redigering av poster i ett generaliserat CSV-format (teckenseparerade värden). Det kopplar filer med prefixet \".csv\" till `csv-mode' (och \".tsv\" till `tsv-mode') i `auto-mode-alist'.",
+      "I CSV-läge finns följande kommandon tillgängliga:",
+      "- C-c C-s (`csv-sort-fields') och C-c C-n (`csv-sort-numeric-fields') sorterar respektive lexikografiskt och numeriskt på ett angivet fält eller en angiven kolumn.",
+      "- C-c C-r (`csv-reverse-region') vänder på ordningen. (Dessa kommandon är nära baserade på, och använder, kod i `sort.el'.)",
+      "- C-c C-k (`csv-kill-fields') och C-c C-y (`csv-yank-fields') raderar och kopierar fält eller kolumner, även om de inte använder den vanliga killringen. C-c C-k kan radera mer än ett fält åt gången, men flera raderade fält kan endast kopieras som en fast grupp motsvarande ett enda fält.",
+      "- `csv-align-mode' håller fälten visuellt justerade i realtid. Det trunkerar fälten till en maximal bredd som kan ändras per kolumn med `csv-align-set-column-width'.\n   Alternativt kan C-c C-a (csv-align-fields) justera fälten i kolumner och C-c C-u (csv-unalign-fields) ångra sådan justering. Separatorer kan döljas i justerade poster (styrs av csv-invisibility-default och csv-toggle-invisibility).",
+      "- C-c C-t (`csv-transpose') byter plats på rader och kolumner. Mer information finns i dokumentationen för de enskilda kommandona.",
+      "- `csv-set-separator' ställer in CSV-separatorn för den aktuella buffert, medan `csv-guess-set-separator' gissar och ställer in separatorn baserat på innehållet i den aktuella buffert.\n   csv-guess-set-separator kan vara användbart att lägga till i modehaken för att CSV-läget ska gissa och ställa in separatorn automatiskt när du besöker en buffert:",
+      "(add-hook 'csv-mode-hook 'csv-guess-set-separator)",
+      "CSV-läget kan känna igen fält som är separerade av något av flera enskilda tecken, som anges av värdet för den anpassningsbara användarinställningen `csv-separators'. CSV-datafält kan avgränsas av citattecken (och måste göra det om de innehåller separatortecken). Den här implementering stöder fält med citattecken, där de tillåtna citattecknen anges av värdet för den anpassningsbara användarinställningen `csv-field-quotes'.  Som standard betraktas både kommatecken och tabbar som separatorer och det enda fältcitatet är ett dubbelt citattecken. De här användaralternativ kan ENDAST ändras genom att anpassa dem, t.ex. via M-x customize-variable.",
+      "CSV-lägeskommandon ignorerar tomma rader och kommentarrader som börjar med värdet för den lokala buffertvariabeln `csv-comment-start', som standard är #. Användargränssnittet liknar det för standardkommandona `sort-fields' och `sort-numeric-fields', men se dokumentationen för huvudläget nedan.",
+      "Den globala mindre läget `csv-field-index-mode' visar det aktuella fältindexet i lägesraden, jfr `line-number-mode' och `column-number-mode'. Det är aktiverat som standard."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "This package implements CSV mode, a major mode for editing records in a generalized CSV (character-separated values) format. It binds files with prefix \".csv\" to `csv-mode' (and \".tsv\" to `tsv-mode') in `auto-mode-alist'.",
+      "In CSV mode, the following commands are available:",
+      "- C-c C-s (`csv-sort-fields') and C-c C-n (`csv-sort-numeric-fields') respectively sort lexicographically and numerically on a specified field or column.",
+      "- C-c C-r (`csv-reverse-region') reverses the order. (These commands are based closely on, and use, code in `sort.el'.)",
+      "- C-c C-k (`csv-kill-fields') and C-c C-y (`csv-yank-fields') kill and yank fields or columns, although they do not use the normal kill ring. C-c C-k can kill more than one field at once, but multiple killed fields can be yanked only as a fixed group equivalent to a single field.",
+      "- `csv-align-mode' keeps fields visually aligned, on-the-fly. It truncates fields to a maximum width that can be changed per-column with `csv-align-set-column-width'. Alternatively, C-c C-a (`csv-align-fields') aligns fields into columns and C-c C-u (`csv-unalign-fields') undoes such alignment; separators can be hidden within aligned records (controlled by `csv-invisibility-default' and `csv-toggle-invisibility').",
+      "- C-c C-t (`csv-transpose') interchanges rows and columns. For details, see the documentation for the individual commands.",
+      "- `csv-set-separator' sets the CSV separator of the current buffer, while `csv-guess-set-separator' guesses and sets the separator based on the current buffer's contents. `csv-guess-set-separator' can be useful to add to the mode hook to have CSV mode guess and set the separator automatically when visiting a buffer:",
+      "(add-hook 'csv-mode-hook 'csv-guess-set-separator)",
+      "CSV mode can recognize fields separated by any of several single characters, specified by the value of the customizable user option `csv-separators'. CSV data fields can be delimited by quote characters (and must if they contain separator characters). This implementation supports quoted fields, where the quote characters allowed are specified by the value of the customizable user option `csv-field-quotes'. By default, the both commas and tabs are considered as separators and the only field quote is a double quote. These user options can be changed ONLY by customizing them, e.g. via M-x customize-variable.",
+      "CSV mode commands ignore blank lines and comment lines beginning with the value of the buffer local variable `csv-comment-start', which by default is #. The user interface is similar to that of the standard commands `sort-fields' and `sort-numeric-fields', but see the major mode documentation below.",
+      "The global minor mode `csv-field-index-mode' provides display of the current field index in the mode line, cf. `line-number-mode' and `column-number-mode'. It is on by default."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Detta paket implementerar CSV-läget, ett huvudläge för redigering av poster i\n ett generaliserat CSV-format (teckenseparerade värden). I auto-mode-alist\n kopplar det filer med prefixet ”.csv” till csv-mode och ”.tsv” till tsv-mode.\n .\n I CSV-läget finns följande kommandon:\n .\n   - C-c C-s (`csv-sort-fields') och C-c C-n (`csv-sort-numeric-fields')\n     sorterar lexikografiskt respektive numeriskt efter ett angivet fält\n     eller en kolumn.\n .\n   - C-c C-r (`csv-reverse-region') vänder på ordningen. Dessa kommandon\n     bygger nära på och använder kod i sort.el.\n .\n   - C-c C-k (`csv-kill-fields') och C-c C-y (`csv-yank-fields') klipper\n     ut respektive klistrar in fält eller kolumner, men använder inte den\n     vanliga klippringen. C-c C-k kan klippa ut flera fält samtidigt, men\n     flera utklippta fält kan bara klistras in som en fast grupp\n       motsvarande\n     ett enda fält.\n .\n   - `csv-align-mode' håller fälten visuellt justerade medan du arbetar.\n     Det begränsar fälten till en maximal bredd som kan ändras per kolumn\n     med `csv-align-set-column-width'. Alternativt justerar C-c C-a\n     (`csv-align-fields') fälten till kolumner och C-c C-u\n     (`csv-unalign-fields') upphäver justeringen. Avgränsare kan döljas i\n     justerade poster, styrt av `csv-invisibility-default' och\n     `csv-toggle-invisibility'.\n .\n   - C-c C-t (`csv-transpose') växlar rader och kolumner. Se dokumentationen\n för de enskilda kommandona för mer information.\n .\n   - `csv-set-separator' ställer in CSV-avgränsaren för aktuell buffert,\n     medan `csv-guess-set-separator' gissar och ställer in avgränsaren\n     utifrån buffertens innehåll. `csv-guess-set-separator' kan läggas till\n     i lägets krok för att CSV-läget automatiskt ska gissa och ställa in\n     avgränsaren när du besöker en buffert:\n .\n      (add-hook 'csv-mode-hook 'csv-guess-set-separator)\n .\n CSV-läget kan känna igen fält som avgränsas av något av flera enskilda tecken,\n angivna i det anpassningsbara användaralternativet `csv-separators'.\n CSV-datafält kan omges av citattecken, och måste göra det om de innehåller\n avgränsare. Implementationen stöder citerade fält, där tillåtna citattecken\n anges i användaralternativet `csv-field-quotes'. Som standard räknas både\n kommatecken och tabbar som avgränsare och endast dubbelt citattecken används\n för att citera fält. Dessa alternativ kan ENDAST ändras genom anpassning,\n exempelvis via M-x customize-variable.\n .\n CSV-lägets kommandon ignorerar tomma rader och kommentarsrader som börjar med\n värdet av den buffertlokala variabeln `csv-comment-start', vilket som standard\n är #. Gränssnittet liknar standardkommandona `sort-fields' och\n `sort-numeric-fields'. Se huvudlägets dokumentation nedan.\n .\n Det globala mindre läget `csv-field-index-mode' visar aktuellt fältindex i\n lägesraden, jämför med `line-number-mode' och `column-number-mode'. Det är\n aktiverat som standard.",
+    "description_id": 314467,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår.",
+    "triage_exception": {
+      "issues": [
+        {
+          "paragraph": 9,
+          "kind": "identifier",
+          "detail": [
+            "ONLY"
+          ]
+        }
+      ],
+      "candidate_sha256": "3fe41af51a54a2182c3933800e36189a27d00c66e0f603b0e7c211b008f335fb",
+      "note": "Källans betoning ONLY återges som ENDAST i svensk text."
+    }
+  },
+  {
+    "package": "python3-authres",
+    "popcon_rank": 8477,
+    "description_md5": "93efc6715906d7020b0b2b022caa4796",
+    "original_short": "RFC 8601 Authentication Results Header manipulation for Python3",
+    "original_long": "Python3 module to create and parse RFC 8601 Authentication Results headers.\n .\n The module provides a class for creating and parsing RFC compliant headers\n for use in Python3 applications. It supports all currently registered\n extensions in addition to the core RFC 8601 types.\n .\n https://tools.ietf.org/rfc/rfc8601.txt",
+    "source_sha256": "be1a72749db11c27ba2751237669d54ab5e52612295e4bc25553236b78e2c6f1",
+    "candidate_short": "Hantering av RFC 8601 Authentication Results-huvuden för Python 3",
+    "candidate_paragraphs": [
+      "Python3-modul för att skapa och analysera RFC 8601-autentiseringsresultatrubriker.",
+      "Modulen tillhandahåller en klass för att skapa och analysera RFC-kompatibla rubriker för användning i Python3-applikationer. Den stöder alla för närvarande registrerade tillägg utöver de grundläggande RFC 8601-typerna.",
+      "https://tools.ietf.org/rfc/rfc8601.txt"
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Python3 module to create and parse RFC 8601 Authentication Results headers.",
+      "The module provides a class for creating and parsing RFC compliant headers for use in Python3 applications. It supports all currently registered extensions in addition to the core RFC 8601 types.",
+      "https://tools.ietf.org/rfc/rfc8601.txt"
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Python 3-modul för att skapa och tolka Authentication Results-huvuden enligt\n RFC 8601.\n .\n Modulen tillhandahåller en klass för att skapa och tolka RFC-kompatibla\n huvuden för användning i Python 3-applikationer. Den stöder alla för\n närvarande registrerade tillägg utöver grundtyperna i RFC 8601.\n .\n https://tools.ietf.org/rfc/rfc8601.txt",
+    "description_id": 269924,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "wofi",
+    "popcon_rank": 8664,
+    "description_md5": "307219fd01b787623e82556e30964113",
+    "original_short": "application launcher for wlroots based wayland compositors",
+    "original_long": "wofi is an application launcher and menu program for wlroots based wayland\n compositors such as sway. It brings support for three built-in modes:\n  * drun - launch XDG Desktop files\n  * run - launch executables from $PATH\n  * dmenu - dmenu-compatabile mode to read lines from stdin\n .\n Wofi is easily themeable with the help of CSS style sheets.",
+    "source_sha256": "93458efd03aac6f3b8f3f78c67ce221fcbae16faf34f779c3e9303bd7b597b92",
+    "candidate_short": "Programstartare för wlroots-baserade Wayland-kompositorer",
+    "candidate_paragraphs": [
+      "wofi är ett program för att starta applikationer och ett menyprogram för wlroots-baserade Wayland-kompositörer som sway. Det har stöd för tre inbyggda lägen: * drun – starta XDG Desktop-filer * run – starta körbara filer från $PATH * dmenu – dmenu-kompatibelt läge för att läsa rader från stdin",
+      "Wofi är lätt att anpassa med hjälp av CSS-stilmallar."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "wofi is an application launcher and menu program for wlroots based wayland compositors such as sway. It brings support for three built-in modes: * drun - launch XDG Desktop files * run - launch executables from $PATH * dmenu - dmenu-compatabile mode to read lines from stdin",
+      "Wofi is easily themeable with the help of CSS style sheets."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Wofi är en programstartare och ett menyprogram för wlroots-baserade\n Wayland-kompositorer som sway. Det stöder tre inbyggda lägen:\n   * drun – startar XDG Desktop-filer\n   * run – startar körbara filer från $PATH\n   * dmenu – ett dmenu-kompatibelt läge som läser rader från standardindata\n .\n Wofis utseende kan enkelt anpassas med CSS-stilmallar.",
+    "description_id": 273893,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "mrtg",
+    "popcon_rank": 8698,
+    "description_md5": "bd763d8383ad61dbef13a046b0bd734b",
+    "original_short": "Multi Router Traffic Grapher",
+    "original_long": "The Multi Router Traffic Grapher is a tool primarily used to monitor the\n traffic load on network links (typically by using SNMP). MRTG generates HTML\n pages containing PNG images which provide a LIVE visual representation of this\n traffic. MRTG typically produces daily, weekly, monthly, and yearly graphs.\n .\n In addition to monitoring via SNMP, MRTG can also generate graphs based on\n the output of any application, allowing one to generate graphs of anything\n that needs monitoring (for example, CPU and memory usage, email volumes, web\n hits, etc). For faster data collection, MRTG can also interface to RRDtool.\n .\n The mrtg-contrib package contains the contributed scripts and configuration\n files that used to form part of the mrtg package.",
+    "source_sha256": "ab134a31a559a36e36a7f538a9fdbe325a66ee5c7d8040f5c8285b3e39605442",
+    "candidate_short": "Multi Router Traffic Grapher",
+    "candidate_paragraphs": [
+      "Multi Router Traffic Grapher är ett verktyg som främst används för att övervaka trafikbelastningen på nätverkslänkar (vanligtvis med hjälp av SNMP). MRTG genererar HTML-sidor som innehåller PNG-bilder som ger en LIVE-visuell representation av denna trafik. MRTG producerar vanligtvis dagliga, veckovisa, månatliga och årliga grafer.",
+      "Förutom övervakning via SNMP kan MRTG också generera grafer baserade på utdata från valfri applikation, vilket gör det möjligt att generera grafer för allt som behöver övervakas (till exempel CPU- och minnesanvändning, e-postvolymer, webbträffar etc.). För snabbare datainsamling kan MRTG också kopplas till RRDtool.",
+      "Paketet mrtg-contrib innehåller de bidragna skript och konfigurationsfiler som tidigare ingick i paketet mrtg."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "The Multi Router Traffic Grapher is a tool primarily used to monitor the traffic load on network links (typically by using SNMP). MRTG generates HTML pages containing PNG images which provide a LIVE visual representation of this traffic. MRTG typically produces daily, weekly, monthly, and yearly graphs.",
+      "In addition to monitoring via SNMP, MRTG can also generate graphs based on the output of any application, allowing one to generate graphs of anything that needs monitoring (for example, CPU and memory usage, email volumes, web hits, etc). For faster data collection, MRTG can also interface to RRDtool.",
+      "The mrtg-contrib package contains the contributed scripts and configuration files that used to form part of the mrtg package."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Multi Router Traffic Grapher är ett verktyg som främst används för att\n övervaka trafikbelastningen på nätverkslänkar, vanligtvis via SNMP. MRTG\n skapar HTML-sidor med PNG-bilder som ger en visuell bild i realtid (LIVE) av\n trafiken.\n MRTG skapar vanligtvis diagram för dag, vecka, månad och år.\n .\n Utöver övervakning via SNMP kan MRTG skapa diagram utifrån utdata från\n valfritt program. Det gör att du kan rita diagram över allt som behöver\n övervakas, exempelvis CPU- och minnesanvändning, e-postvolymer och webbesök.\n För snabbare datainsamling kan MRTG även samverka med RRDtool.\n .\n Paketet mrtg-contrib innehåller de bidragna skript och konfigurationsfiler som\n tidigare ingick i paketet mrtg.",
+    "description_id": 286018,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "python3-djangorestframework",
+    "popcon_rank": 8713,
+    "description_md5": "7ccfec6853f671f140e90ccbb386fac5",
+    "original_short": "Web APIs for Django, made easy for Python3",
+    "original_long": "For Python3.\n powerful and flexible toolkit that makes it easy to build Web APIs.\n Some reasons you might want to use REST framework:\n  * The Web browseable API is a huge useability win for your developers.\n  * Authentication policies including OAuth1a and OAuth2 out of the box.\n  * Serialization that supports both ORM and non-ORM data sources.\n  * Customizable all the way down - just use regular function-based views if you\n    don't need the more powerful features.\n  * Extensive documentation, and great community support.",
+    "source_sha256": "c0e52683dcbb5ea7a1a2c12ed54cf03aa133b9eaf50375f6b2b06d2e6c44e1b8",
+    "candidate_short": "Verktyg för att enkelt bygga webb-API:er med Django för Python 3",
+    "candidate_paragraphs": [
+      "För Python3. Kraftfullt och flexibelt verktyg som gör det enkelt att bygga webb-API:er. Några skäl till varför du kanske vill använda REST-ramverket: * Det webbaserade API:et är en stor fördel för dina utvecklare. * Autentiseringspolicyer inklusive OAuth1a och OAuth2 direkt ur lådan. * Serialisering som stöder både ORM- och icke-ORM-datakällor.\n * Helt anpassningsbar – använd bara vanliga funktionsbaserade vyer om du inte behöver de mer kraftfulla funktionerna. * Omfattande dokumentation och utmärkt support från communityn."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "For Python3. powerful and flexible toolkit that makes it easy to build Web APIs. Some reasons you might want to use REST framework: * The Web browseable API is a huge useability win for your developers. * Authentication policies including OAuth1a and OAuth2 out of the box. * Serialization that supports both ORM and non-ORM data sources. * Customizable all the way down - just use regular function-based views if you don't need the more powerful features. * Extensive documentation, and great community support."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " För Python 3. En kraftfull och flexibel verktygslåda som gör det enkelt att\n bygga webb-API:er. Några skäl att använda REST framework är följande:\n   * Det webbläsbara API:et är en stor användbarhetsfördel för utvecklare.\n   * Autentiseringsregler, däribland OAuth1a och OAuth2, finns direkt.\n   * Serialisering stöder både ORM- och andra datakällor.\n   * Allt kan anpassas. Använd vanliga funktionsbaserade vyer om du inte\n behöver de mer kraftfulla funktionerna.\n   * Omfattande dokumentation och bra stöd från gemenskapen.",
+    "description_id": 227050,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "liquidctl",
+    "popcon_rank": 8745,
+    "description_md5": "914ea0cbc6ff2d625db36d5e37226175",
+    "original_short": "CLI and Python drivers for AIO liquid coolers and other devices",
+    "original_long": "liquidctl is a tool for controlling various settings of PC internals, such as:\n  - liquid cooler pump speed\n  - case fan speed\n  - RGB LED strip colors\n .\n Currently supported devices are:\n  - Corsair Hydro H80i v2, H100i v2 and H115i\n  - Corsair HX750i, HX850i, HX1000i and HX1200i\n  - Corsair RM650i, RM750i, RM850i and RM1000i\n  - EVGA CLC 120 (CL12), 240, 280 and 360\n  - NZXT Grid+ V3\n  - NZXT HUE 2 and Hue 2 Ambient\n  - NZXT Kraken M22\n  - NZXT Kraken X42, X52, X62 and X72\n  - NZXT Smart Device V1 and V2",
+    "source_sha256": "d51f6588c8c22d2a637ba1b4d05cb4dcbf038081b169f2716efa19a65920270f",
+    "candidate_short": "CLI- och Python-drivrutiner för AIO-vätskekylare och andra enheter",
+    "candidate_paragraphs": [
+      "liquidctl är ett verktyg för att styra olika inställningar för PC-komponenter, såsom: - hastigheten på vätskekylarpumpen - hastigheten på chassifläkten - färgerna på RGB-LED-remsan",
+      "Enheter som för närvarande stöds är: - Corsair Hydro H80i v2, H100i v2 och H115i - Corsair HX750i, HX850i, HX1000i och HX1200i - Corsair RM650i, RM750i, RM850i och RM1000i\n - EVGA CLC 120 (CL12), 240, 280 och 360 - NZXT Grid+ V3\n - NZXT HUE 2 och Hue 2 Ambient – NZXT Kraken M22 – NZXT Kraken X42, X52, X62 och X72 – NZXT Smart Device V1 och V2"
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "liquidctl is a tool for controlling various settings of PC internals, such as: - liquid cooler pump speed - case fan speed - RGB LED strip colors",
+      "Currently supported devices are: - Corsair Hydro H80i v2, H100i v2 and H115i - Corsair HX750i, HX850i, HX1000i and HX1200i - Corsair RM650i, RM750i, RM850i and RM1000i - EVGA CLC 120 (CL12), 240, 280 and 360 - NZXT Grid+ V3 - NZXT HUE 2 and Hue 2 Ambient - NZXT Kraken M22 - NZXT Kraken X42, X52, X62 and X72 - NZXT Smart Device V1 and V2"
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " liquidctl är ett verktyg för att styra olika inställningar i en dator,\n exempelvis:\n   - varvtal för vätskekylarpumpen\n   - varvtal för chassifläktar\n   - färger på RGB-lysdiodlister (LED)\n .\n Enheter som för närvarande stöds är:\n   - Corsair Hydro H80i v2, H100i v2 och H115i\n   - Corsair HX750i, HX850i, HX1000i och HX1200i\n   - Corsair RM650i, RM750i, RM850i och RM1000i\n   - EVGA CLC 120 (CL12), 240, 280 och 360\n   - NZXT Grid+ V3\n   - NZXT HUE 2 och Hue 2 Ambient\n   - NZXT Kraken M22\n   - NZXT Kraken X42, X52, X62 och X72\n   - NZXT Smart Device V1 och V2",
+    "description_id": 283303,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "libphp-phpmailer",
+    "popcon_rank": 8792,
+    "description_md5": "18eaabdfa1cab6ca0bca6b9f5d84461c",
+    "original_short": "full featured email transfer class for PHP",
+    "original_long": "Many PHP developers utilize email in their code. The only PHP function\n that supports this is the mail() function. However, it does not provide\n any assistance for making use of popular features such as HTML-based\n emails and attachments.\n .\n Class Features:\n  - Integrated SMTP support - send without a local mail server\n  - Send emails with multiple TOs, CCs, BCCs and REPLY-TOs\n  - Multipart/alternative emails for mail clients that do not read\n    HTML email\n  - Support for UTF-8 content and 8bit, base64, binary, and\n    quoted-printable encodings\n  - SMTP authentication with LOGIN, PLAIN, NTLM and CRAM-MD5 mechanisms\n    over SSL and TLS transports\n  - Error messages in 47 languages\n  - DKIM and S/MIME signing support",
+    "source_sha256": "942935f21fbf17740fdfeece9d377abdde0ba53ae005b3fec25e71841793e66c",
+    "candidate_short": "Fullständig klass för e-postöverföring i PHP",
+    "candidate_paragraphs": [
+      "Många PHP-utvecklare använder e-post i sin kod. Den enda PHP-funktionen som stöder det här är funktionen mail(). Den erbjuder dock ingen hjälp för att använda populära funktioner som HTML-baserade e-postmeddelanden och bilagor.",
+      "Klassfunktioner: - Integrerat SMTP-stöd – skicka utan lokal e-postserver - Skicka e-postmeddelanden med flera TO, CC, BCC och REPLY-TO - Multipart/alternativa e-postmeddelanden för e-postklienter som inte läser HTML-e-post\n - Stöd för UTF-8-innehåll och 8-bitars, base64, binär och quoted-printable-kodning - SMTP-autentisering med LOGIN-, PLAIN-, NTLM- och CRAM-MD5-mekanismer över SSL- och TLS-transport - Felmeddelanden på 47 språk - Stöd för DKIM- och S/MIME-signering"
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Many PHP developers utilize email in their code. The only PHP function that supports this is the mail() function. However, it does not provide any assistance for making use of popular features such as HTML-based emails and attachments.",
+      "Class Features: - Integrated SMTP support - send without a local mail server - Send emails with multiple TOs, CCs, BCCs and REPLY-TOs - Multipart/alternative emails for mail clients that do not read HTML email - Support for UTF-8 content and 8bit, base64, binary, and quoted-printable encodings - SMTP authentication with LOGIN, PLAIN, NTLM and CRAM-MD5 mechanisms over SSL and TLS transports - Error messages in 47 languages - DKIM and S/MIME signing support"
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Många PHP-utvecklare använder e-post i sin kod. Den enda PHP-funktionen som\n stöder detta är mail(). Den ger dock ingen hjälp med vanliga funktioner som\n HTML-baserade e-postmeddelanden och bilagor.\n .\n Klassens funktioner:\n   - Inbyggt SMTP-stöd för att skicka utan lokal e-postserver\n   - Skicka e-post med flera TO-, CC-, BCC- och REPLY-TO-mottagare\n   - Multipart/alternative-meddelanden för e-postklienter utan HTML-stöd\n   - Stöd för UTF-8-innehåll och kodning med 8bit, base64, binary och\n     quoted-printable\n   - SMTP-autentisering med mekanismerna LOGIN, PLAIN, NTLM och CRAM-MD5\n     över SSL och TLS\n   - Felmeddelanden på 47 språk\n   - Stöd för signering med DKIM och S/MIME",
+    "description_id": 229299,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "libipc-shareable-perl",
+    "popcon_rank": 8843,
+    "description_md5": "eb6e832675bf9dfc50c00c189621a942",
+    "original_short": "module to access IPC shared memory segments through perl",
+    "original_long": "This perl module provides a tie() interface to System V IPC shared memory\n segments.\n .\n IPC::Shareable allows you to tie a variable to shared memory making it\n easy to share the contents of that variable with other Perl processes.\n Scalars, arrays, and hashes can be tied.  The variable being tied may\n contain arbitrarily complex data structures - including references to\n arrays, hashes of hashes, etc.",
+    "source_sha256": "ff67f1fe39545d39ea13a421a6a252ac2e0541cf8c519ab8f7e808f82c37899b",
+    "candidate_short": "Perl-modul för åtkomst till IPC-segment i delat minne",
+    "candidate_paragraphs": [
+      "Den här Perl-modul tillhandahåller ett tie()-gränssnitt till System V IPC-delade minnessegment.",
+      "IPC::Shareable låter dig koppla en variabel till delat minne, vilket gör det enkelt att dela innehållet i den variabeln med andra Perl-processer. Skalärer, arrayer och hash-tabeller kan kopplas. Den variabel som kopplas kan innehålla godtyckligt komplexa datastrukturer – inklusive referenser till arrayer, hash-tabeller av hash-tabeller etc."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "This perl module provides a tie() interface to System V IPC shared memory segments.",
+      "IPC::Shareable allows you to tie a variable to shared memory making it easy to share the contents of that variable with other Perl processes. Scalars, arrays, and hashes can be tied. The variable being tied may contain arbitrarily complex data structures - including references to arrays, hashes of hashes, etc."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Denna Perl-modul tillhandahåller ett tie()-gränssnitt till System V\n IPC-segment i delat minne.\n .\n IPC::Shareable låter dig knyta en variabel till delat minne så att innehållet\n enkelt kan delas med andra Perl-processer. Skalärer, fält och hash-tabeller\n kan knytas på detta sätt. Variabeln kan innehålla godtyckligt komplexa\n datastrukturer, inklusive referenser till fält och hash-tabeller av\n hash-tabeller.",
+    "description_id": 69355,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "pdns-recursor",
+    "popcon_rank": 8847,
+    "description_md5": "f3a31cef06b361a15135f2262ae08934",
+    "original_short": "PowerDNS Recursor",
+    "original_long": "High-performance resolving name server, utilizing multiple\n processor and including Lua scripting capabilities.",
+    "source_sha256": "ac40dfc333a3feb4a4406236e50e92885e17a6fd83e8e2f71ae51cdd2685a8c9",
+    "candidate_short": "PowerDNS Recursor",
+    "candidate_paragraphs": [
+      "Högpresterande namnservrar med hög upplösning, som använder flera processorer och inkluderar Lua-skriptfunktioner."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "High-performance resolving name server, utilizing multiple processor and including Lua scripting capabilities."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Prestandastark namnserver för rekursiv namnuppslagning, som använder flera\n processorer och har stöd för Lua-skript.",
+    "description_id": 243828,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "r-cran-gtable",
+    "popcon_rank": 8848,
+    "description_md5": "ab4df13a56699608f5435faf54ee271b",
+    "original_short": "Arrange grobs in tables",
+    "original_long": "A grob table captures all the information needed to layout grobs in a\n table structure. It supports row and  column spanning, offers some\n tools to automatically figure out the correct dimensions, and makes it\n easy to align and combine multiple tables.\n Each grob is put in its own viewport - grobs in the same location are\n not combined into one cell. Each grob takes up the entire cell viewport\n so justification control is not available.",
+    "source_sha256": "d6b2a8812c684d116889e80983028842004e807a7ab26cddb76d4c0825d45219",
+    "candidate_short": "Ordna grob-objekt i tabeller",
+    "candidate_paragraphs": [
+      "En grob-tabell samlar all information som behövs för att placera grobs i en tabellstruktur. Den stöder rad- och kolumnöverskridande element, erbjuder verktyg för att automatiskt beräkna rätt dimensioner och gör det enkelt att justera och kombinera flera tabeller. Varje grob placeras i sin egen visningsruta – grobs på samma plats kombineras inte till en cell. Varje grob upptar hela cellens visningsruta, så justeringskontroll är inte tillgänglig."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "A grob table captures all the information needed to layout grobs in a table structure. It supports row and column spanning, offers some tools to automatically figure out the correct dimensions, and makes it easy to align and combine multiple tables. Each grob is put in its own viewport - grobs in the same location are not combined into one cell. Each grob takes up the entire cell viewport so justification control is not available."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " En grob-tabell samlar all information som behövs för att ordna grob-objekt i\n en tabellstruktur. Den stöder objekt som sträcker sig över flera rader och\n kolumner och har verktyg för att automatiskt bestämma rätt dimensioner samt\n enkelt justera och kombinera flera tabeller. Varje grob placeras i en egen\n visningsport. Grob-objekt på samma position kombineras inte till en cell.\n Varje grob upptar hela cellens visningsport, så justeringskontroll saknas.",
+    "description_id": 207412,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  }
+]

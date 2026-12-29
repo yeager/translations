@@ -1,0 +1,18 @@
+[
+  {
+    "package": "haveged",
+    "popcon_rank": 2537,
+    "description_id": 331630,
+    "description_md5": "a875584ea768fda8ad3c7784d04e02a2",
+    "source_sha256": "d9b5e98117fb2cf4e99d04b0865da174097c5d8868920a5c4325dbcc8bf09e52",
+    "original_short": "entropy source using the HAVEGE algorithm",
+    "original_long": "haveged is a userspace entropy daemon which is not dependent upon the\n standard mechanisms for harvesting randomness for the system entropy\n pool. This is important in systems with high entropy needs or limited\n user interaction (e.g. headless servers).\n .\n haveged uses HAVEGE (HArdware Volatile Entropy Gathering and Expansion)\n to maintain a 1M pool of random bytes used to fill /dev/random\n whenever the supply of random bits in dev/random falls below the low\n water mark of the device.\n .\n More information about HAVEGE is available at\n https://www.irisa.fr/caps/projects/hipsor/\n .\n Note: with linux 5.6, haveged is generally not needed anymore as the kernel\n gained enough entropy functionality on its own. However, haveged is still\n usefull in special use-cases, e.g. systems with a lot of containers.",
+    "candidate_short": "Entropikälla som använder HAVEGE-algoritmen",
+    "candidate_long": " haveged är en entropidaemon i användarrymden som är oberoende av\n standardmekanismerna för att samla in slumpdata till systemets entropipool.\n Detta är viktigt på system med stort entropibehov eller begränsad\n användarinteraktion, exempelvis servrar utan skärm.\n .\n haveged använder HAVEGE (HArdware Volatile Entropy Gathering and Expansion)\n för att upprätthålla en pool på 1 M slumpbyte som används för att fylla\n /dev/random när tillgången på slumpbitar i dev/random faller under enhetens\n nedre tröskelvärde.\n .\n Mer information om HAVEGE finns på https://www.irisa.fr/caps/projects/hipsor/\n .\n Observera att haveged i allmänhet inte längre behövs med Linux 5.6, eftersom\n kärnan då fick tillräcklig entropifunktionalitet på egen hand. haveged är dock\n fortfarande användbart i särskilda fall, till exempel på system med många\n containrar.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade HAVEGE, sökvägar, länken, poolstorleken och förbehållet för Linux 5.6.",
+    "live_source_checked": true
+  }
+]

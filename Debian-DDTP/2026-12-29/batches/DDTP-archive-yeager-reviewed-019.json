@@ -1,0 +1,341 @@
+[
+  {
+    "package": "hobbit-plugins",
+    "popcon_rank": 10221,
+    "description_md5": "3d52cc1acc447a5348b7f3b11287e156",
+    "original_short": "plugins for the Xymon network monitor",
+    "original_long": "This package provides plugins for the Xymon network monitor.\n (Formerly called Hobbit.)\n .\n Included client plugins:\n  * apt - check for outstanding updates (uses aptitude and dctrl-tools\n    if installed)\n  * backuppc - check for errors reported by BackupPC servers (needs\n    backuppc and sudo)\n  * cciss - check hardware RAIDs in HP ProLiant servers (needs\n    cciss-vol-status and sudo)\n  * cntrk - check the size of the Netfilter Connection Tracking table.\n    (needs libfile-slurp-perl)\n  * dirtyetc - check for conffiles which are modified compared to\n    Debian's defaults but should not be (needs sudo and debsums,\n    supports dphys-config)\n  * dirtyvcs - check for dirty VCS working copies (supports Git,\n    Mercurial, Bzr and Subversion, needs appropriate VCS packages\n    and libfile-which-perl installed)\n  * dnsq - checks for working DNS on clients (needs libnet-dns-perl\n    and libfile-slurp-perl)\n  * entropy - check kernel entropy pool size\n  * ipmi - read IPMI sensors and event log (needs ipmitool)\n  * kern - check for outdated running kernel and need for reboot (needs\n    binutils, libfile-slurp-perl and libsort-naturally-perl)\n  * libs - check for running processes with upgraded libraries (needs\n    lsof, sudo and libyaml-tiny-perl)\n  * mailman - checks the existence of Mailman shunt files and aged\n    queue files. (needs sudo)\n  * mdstat - check for failed or resyncing RAID devices\n  * megaraid - check state of LSI MegaRAID SAS controllers (uses\n    xynagios, see below, and additionally needs megaclisas-status from\n    https://hwraid.le-vert.net/wiki/DebianPackages and sudo)\n  * mq - check (postfix's) mail queue (needs libtimedate-perl)\n  * misc - meta plugin for running series of scripts (needs\n    libipc-run-perl)\n  * net - check network interface states (needs libfile-which-perl,\n    libfile-slurp-perl, libipc-run-perl, libyaml-tiny-perl, either\n    iproute2 or net-tools and optionally ethtool).\n  * ntpq - check the ntpd daemon synchronization status (needs ntp)\n  * postgres - statistics graphs for PostgreSQL databases (needs\n    libdbd-pg-perl)\n  * sftbnc - check if the local Postfix MTA has soft_bounce enabled.\n  * temp - simple temperature monitor (needs libfile-which-perl and\n    libyaml-tiny-perl; depending on the hardware to monitor it optionally\n    also needs hddtemp, smartmontools, libxml-twig-perl, nvidia-smi\n    (non-free), sudo)\n  * yum - check for outstanding updates on RPM based distros (not\n    usable on Debian and derivatives).\n .\n Included server plugins:\n  * aptdiff - monitor list of installed packages in host pools\n  * conn6 - check IPv6 connectivity (needs fping)\n  * ircbot - relay status changes to IRC (needs\n    libpoe-component-irc-perl)\n  * pgbouncer - monitor pool usage and traffic\n  * tftp - checks TFTP servers by downloading a file from them\n    (needs libnet-tftp-perl)\n * xcl - checks Lenovo XClarity remote management API for hardware\n   failure events (needs libmojolicious-perl and libyaml-tiny-perl)\n .\n Helper software:\n  * Hobbit.pm: Perl module for writing plugins\n  * xynagios: adaptor for running Nagios plugins with Xymon (needs\n    libipc-run-perl)\n .\n As not all plugins are needed by everyone, hard dependencies of\n plugins enabled by default are listed in the Recommends field of the\n package and dependencies of plugins disabled by default or optional\n dependencies of single plugins are listed in the Suggests field -- as\n common with many \"collection\" style Debian packages. The dependencies\n of each plugin are listed above in parentheses.",
+    "source_sha256": "58c94a34f0441ec1a85c81b55e3acdb08673e59edf2925564bb0e31ea8fc95e2",
+    "candidate_short": "Plugin för nätverksövervakaren Xymon",
+    "candidate_paragraphs": [
+      "Det här paket innehåller plugins för nätverksövervakaren Xymon. (Tidigare kallad Hobbit.)",
+      "Ingående klientplugins: * apt - kontrollerar om det finns några uppdateringar (använder aptitude och dctrl-tools om dessa är installerade) * backuppc - kontrollerar om det finns några fel rapporterade av BackupPC-servrar (kräver backuppc och sudo) * cciss - kontrollerar hårdvaru-RAID i HP ProLiant-servrar (kräver cciss-vol-status och sudo)\n * cntrk - kontrollerar storleken på Netfilter Connection Tracking-tabellen. (kräver libfile-slurp-perl) * dirtyetc - kontrollerar om det finns konfigurationsfiler som har modifierats jämfört med Debians standardinställningar men som inte borde ha modifierats (kräver sudo och debsums, stöder dphys-config)\n * dirtyvcs – kontrollerar om det finns smutsiga VCS-arbetskopior (stöder Git, Mercurial, Bzr och Subversion, kräver att lämpliga VCS-paket och libfile-which-perl är installerade) * dnsq – kontrollerar om DNS fungerar på klienter (kräver libnet-dns-perl och libfile-slurp-perl)\n * entropy - kontrollerar storleken på kärnans entropipool * ipmi - läser IPMI-sensorer och händelselogg (kräver ipmitool) * kern - kontrollerar om det finns föråldrade körda kärnor och behov av omstart (kräver binutils, libfile-slurp-perl och libsort-naturally-perl)\n * libs – kontrollerar om processer körs med uppgraderade bibliotek (kräver lsof, sudo och libyaml-tiny-perl) * mailman – kontrollerar förekomsten av Mailman-shuntfiler och gamla köfiler. (kräver sudo) * mdstat – kontrollerar om RAID-enheter har misslyckats eller synkroniseras om * megaraid – kontrollerar status för LSI MegaRAID SAS-kontroller (använder\n   xynagios, se nedan, och behöver dessutom megaclisas-status från https://hwraid.le-vert.net/wiki/DebianPackages och sudo) * mq - kontrollerar (postfix) e-postkö (kräver libtimedate-perl) * misc - metaplugin för att köra en serie skript (kräver libipc-run-perl)\n * net - kontrollera nätverksgränssnittets status (kräver libfile-which-perl, libfile-slurp-perl, libipc-run-perl, libyaml-tiny-perl, antingen iproute2 eller net-tools och valfritt ethtool). * ntpq - kontrollera ntpd-daemonens synkroniseringsstatus (kräver ntp) * postgres - statistikdiagram för PostgreSQL-databaser (kräver libdbd-pg-perl) * sftbnc - kontrollerar om den lokala Postfix MTA har soft_bounce aktiverat. * temp - enkel temperaturmonitor (kräver libfile-which-perl och libyaml-tiny-perl; beroende på vilken hårdvara som ska övervakas krävs eventuellt\n   även hddtemp, smartmontools, libxml-twig-perl, nvidia-smi (non-free), sudo) * yum - kontrollerar om det finns utestående uppdateringar på RPM-baserade distributioner (kan inte användas på Debian och derivat).",
+      "Inkluderade serverplugins: * aptdiff – övervakar listan över installerade paket i värdpooler * conn6 – kontrollerar IPv6-anslutning (kräver fping) * ircbot – vidarebefordrar statusändringar till IRC (kräver libpoe-component-irc-perl)\n * pgbouncer – övervakar poolanvändning och trafik * tftp – kontrollerar TFTP-servrar genom att ladda ner en fil från dem (kräver libnet-tftp-perl) * xcl – kontrollerar Lenovo XClarity fjärrhanterings-API för hårdvarufel (kräver libmojolicious-perl och libyaml-tiny-perl)",
+      "Hjälpprogram: * Hobbit.pm: Perl-modul för att skriva plugins * xynagios: adapter för att köra Nagios-plugins med Xymon (kräver libipc-run-perl)",
+      "Eftersom inte alla plugins behövs av alla, listas hårda beroenden av plugins som är aktiverade som standard i fältet Recommends i paketet, och beroenden av plugins som är inaktiverade som standard eller valfria beroenden av enskilda plugins listas i fältet Suggests – vilket är vanligt med många Debian-paket av typen \"samling\". Beroendena för varje plugin listas ovan inom parentes."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "This package provides plugins for the Xymon network monitor. (Formerly called Hobbit.)",
+      "Included client plugins: * apt - check for outstanding updates (uses aptitude and dctrl-tools if installed) * backuppc - check for errors reported by BackupPC servers (needs backuppc and sudo) * cciss - check hardware RAIDs in HP ProLiant servers (needs cciss-vol-status and sudo) * cntrk - check the size of the Netfilter Connection Tracking table. (needs libfile-slurp-perl) * dirtyetc - check for conffiles which are modified compared to Debian's defaults but should not be (needs sudo and debsums, supports dphys-config) * dirtyvcs - check for dirty VCS working copies (supports Git, Mercurial, Bzr and Subversion, needs appropriate VCS packages and libfile-which-perl installed) * dnsq - checks for working DNS on clients (needs libnet-dns-perl and libfile-slurp-perl) * entropy - check kernel entropy pool size * ipmi - read IPMI sensors and event log (needs ipmitool) * kern - check for outdated running kernel and need for reboot (needs binutils, libfile-slurp-perl and libsort-naturally-perl) * libs - check for running processes with upgraded libraries (needs lsof, sudo and libyaml-tiny-perl) * mailman - checks the existence of Mailman shunt files and aged queue files. (needs sudo) * mdstat - check for failed or resyncing RAID devices * megaraid - check state of LSI MegaRAID SAS controllers (uses xynagios, see below, and additionally needs megaclisas-status from https://hwraid.le-vert.net/wiki/DebianPackages and sudo) * mq - check (postfix's) mail queue (needs libtimedate-perl) * misc - meta plugin for running series of scripts (needs libipc-run-perl) * net - check network interface states (needs libfile-which-perl, libfile-slurp-perl, libipc-run-perl, libyaml-tiny-perl, either iproute2 or net-tools and optionally ethtool). * ntpq - check the ntpd daemon synchronization status (needs ntp) * postgres - statistics graphs for PostgreSQL databases (needs libdbd-pg-perl) * sftbnc - check if the local Postfix MTA has soft_bounce enabled. * temp - simple temperature monitor (needs libfile-which-perl and libyaml-tiny-perl; depending on the hardware to monitor it optionally also needs hddtemp, smartmontools, libxml-twig-perl, nvidia-smi (non-free), sudo) * yum - check for outstanding updates on RPM based distros (not usable on Debian and derivatives).",
+      "Included server plugins: * aptdiff - monitor list of installed packages in host pools * conn6 - check IPv6 connectivity (needs fping) * ircbot - relay status changes to IRC (needs libpoe-component-irc-perl) * pgbouncer - monitor pool usage and traffic * tftp - checks TFTP servers by downloading a file from them (needs libnet-tftp-perl) * xcl - checks Lenovo XClarity remote management API for hardware failure events (needs libmojolicious-perl and libyaml-tiny-perl)",
+      "Helper software: * Hobbit.pm: Perl module for writing plugins * xynagios: adaptor for running Nagios plugins with Xymon (needs libipc-run-perl)",
+      "As not all plugins are needed by everyone, hard dependencies of plugins enabled by default are listed in the Recommends field of the package and dependencies of plugins disabled by default or optional dependencies of single plugins are listed in the Suggests field -- as common with many \"collection\" style Debian packages. The dependencies of each plugin are listed above in parentheses."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Detta paket tillhandahåller plugin för nätverksövervakaren Xymon, som tidigare\n kallades Hobbit.\n .\n Medföljande klientplugin:\n   * apt – kontrollerar om uppdateringar väntar (använder aptitude och\n     dctrl-tools om de är installerade)\n   * backuppc – kontrollerar fel rapporterade av BackupPC-servrar (kräver\n     backuppc och sudo)\n   * cciss – kontrollerar maskinvaru-RAID i HP ProLiant-servrar (kräver\n     cciss-vol-status och sudo)\n   * cntrk – kontrollerar storleken på Netfilters anslutningsspårningstabell\n     (kräver libfile-slurp-perl)\n   * dirtyetc – kontrollerar konfigurationsfiler som ändrats från Debians\n     standard trots att de inte borde (kräver sudo och debsums, stöder\n     dphys-config)\n   * dirtyvcs – kontrollerar ändrade arbetskopior i versionshanteringssystem\n     (stöder Git, Mercurial, Bzr och Subversion och kräver lämpliga VCS-paket\n     samt libfile-which-perl)\n   * dnsq – kontrollerar att DNS fungerar på klienter (kräver libnet-dns-perl\n     och libfile-slurp-perl)\n   * entropy – kontrollerar storleken på kärnans entropipool\n   * ipmi – läser IPMI-sensorer och händelseloggen (kräver ipmitool)\n   * kern – kontrollerar om den körande kärnan är föråldrad och om omstart\n     behövs (kräver binutils, libfile-slurp-perl och libsort-naturally-perl)\n   * libs – kontrollerar körande processer med uppgraderade bibliotek (kräver\n     lsof, sudo och libyaml-tiny-perl)\n   * mailman – kontrollerar om Mailmans shuntfiler och gamla köfiler finns\n     (kräver sudo)\n   * mdstat – kontrollerar om RAID-enheter har fallerat eller synkroniseras\n     om\n   * megaraid – kontrollerar tillståndet hos LSI MegaRAID SAS-styrenheter\n     (använder xynagios nedan och kräver dessutom megaclisas-status från\n     https://hwraid.le-vert.net/wiki/DebianPackages samt sudo)\n   * mq – kontrollerar Postfix e-postkö (kräver libtimedate-perl)\n   * misc – ett samlingsplugin för att köra skriptserier (kräver\n     libipc-run-perl)\n   * net – kontrollerar nätverksgränssnittens tillstånd (kräver\n     libfile-which-perl, libfile-slurp-perl, libipc-run-perl,\n     libyaml-tiny-perl, antingen iproute2 eller net-tools och eventuellt\n     ethtool)\n   * ntpq – kontrollerar synkroniseringsstatus för demonen ntpd (kräver ntp)\n   * postgres – diagram med statistik för PostgreSQL-databaser (kräver\n     libdbd-pg-perl)\n   * sftbnc – kontrollerar om den lokala Postfix-MTA:n har soft_bounce\n     aktiverat\n   * temp – enkel temperaturövervakning (kräver libfile-which-perl och\n     libyaml-tiny-perl samt, beroende på maskinvaran, eventuellt hddtemp,\n     smartmontools, libxml-twig-perl, nvidia-smi (ofritt) och sudo)\n   * yum – kontrollerar väntande uppdateringar på RPM-baserade distributioner\n     (kan inte användas på Debian och dess derivat).\n .\n Medföljande serverplugin:\n   * aptdiff – övervakar listan över installerade paket i värdpooler\n   * conn6 – kontrollerar IPv6-anslutning (kräver fping)\n   * ircbot – vidarebefordrar statusändringar till IRC (kräver\n     libpoe-component-irc-perl)\n   * pgbouncer – övervakar poolanvändning och trafik\n   * tftp – kontrollerar TFTP-servrar genom att hämta en fil från dem (kräver\n     libnet-tftp-perl)\n   * xcl – kontrollerar Lenovo XClaritys fjärrhanterings-API efter\n     maskinvarufel (kräver libmojolicious-perl och libyaml-tiny-perl)\n .\n Hjälpprogram:\n   * Hobbit.pm: Perl-modul för att skriva plugin\n   * xynagios: adapter för att köra Nagios-plugin med Xymon (kräver\n     libipc-run-perl)\n .\n Eftersom inte alla behöver alla plugin listas de obligatoriska beroendena för\n standardaktiverade plugin i paketets fält Recommends. Beroenden för\n standardinaktiverade plugin eller valfria beroenden för enskilda plugin listas\n i Suggests, som är vanligt för många Debianpaket av samlingstyp. Varje plugins\n beroenden anges ovan inom parentes.",
+    "description_id": 297273,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "hugin-tools",
+    "popcon_rank": 11516,
+    "description_md5": "0d6015ce460c9721663f3f64489401a7",
+    "original_short": "panorama photo stitcher - commandline tools",
+    "original_long": "Hugin is a panorama photo stitching program.\n .\n This package includes command-line tools used by hugin and other\n packages for image stitching and High Dynamic Range (HDR) images:\n  * align_image_stack  - Align overlapping images for HDR creation.\n  * autooptimiser      - Optimize image positions.\n  * celeste_standalone - Remove cloud-like control points.\n  * cpclean            - Remove wrong control points.\n  * cpfind             - Patent-free control-point detector\n  * deghosting_mask    - Creates mask for removing ghosting in images.\n  * fulla              - Correct lens distortion, vignetting, and\n                         chromatic aberration.\n  * geocpset           - Set geometric control points.\n  * hugin_executor     - CLI stitching tool.\n  * hugin_hdrmerge     - Merge overlapping images.\n  * hugin_lensdb       - Hugin lens database maintenance.\n  * icpfind            - Control-point detector wrapper program.\n  * linefind           - Detect vertical features in images.\n  * nona               - Remap images. (Also does simple stitching.)\n  * pano_modify        - Change output parameters of project file.\n  * pto_gen            - Generate a Hugin project file from a list of images.\n  * pto_lensstack      - Modify assigned lenses and stack in pto files.\n  * pto_mask           - Apply a mask.\n  * pto_merge          - Merges two or more Hugin project files.\n  * pto_move           - Move a project file with all images in it.\n  * pto_template       - Apply a template file.\n  * pto_var            - Change image variables inside Hugin .pto project\n                         files\n  * tca_correct        - Calculate transverse chromatic aberration.\n  * verdandi           - Blend images using watershed algorithm.\n  * vig_optimize       - Determine the radial vignetting.",
+    "source_sha256": "bd1c5d9a097cbea06f2a28f1b5442d62e610ec3751977203283401d6830aebee",
+    "candidate_short": "Kommandoradsverktyg för panoramafotografering med Hugin",
+    "candidate_paragraphs": [
+      "Hugin är ett program för att sammanfoga panoramabilder.",
+      "Detta paket innehåller kommandoradsverktyg som används av hugin och andra paket för bildsammanfogning och HDR-bilder (High Dynamic Range): * align_image_stack - Justerar överlappande bilder för HDR-skapande. * autooptimiser - Optimerar bildpositioner. * celeste_standalone - Tar bort molnliknande kontrollpunkter.\n * cpclean - Ta bort felaktiga kontrollpunkter. * cpfind - Patentfri kontrollpunktsdetektor * deghosting_mask - Skapar mask för att ta bort spökbilder i bilder. * fulla - Korrigera linsförvrängning, vinjettering och kromatisk aberration. * geocpset - Ställ in geometriska kontrollpunkter.\n * hugin_executor - CLI-verktyg för sammanfogning. * hugin_hdrmerge - Slå samman överlappande bilder. * hugin_lensdb - Underhåll av Hugins linsdatabas. * icpfind - Kontrollpunktsdetektor-wrapperprogram. * linefind - Detektera vertikala egenskaper i bilder. * nona - Omkartlägga bilder. (Gör även enkel sammanfogning.)\n * pano_modify - Ändra utdataparametrar för projektfil. * pto_gen - Generera en Hugin-projektfil från en lista med bilder. * pto_lensstack - Ändra tilldelade linser och stapla i pto-filer. * pto_mask - Tillämpa en mask.\n * pto_merge – Slår samman två eller flera Hugin-projektfiler. * pto_move – Flyttar en projektfil med alla bilder i den.\n * pto_template - Tillämpa en mallfil. * pto_var - Ändra bildvariabler i Hugin .pto-projektfiler * tca_correct - Beräkna tvärgående kromatisk aberration. * verdandi - Blanda bilder med hjälp av vattendeleralgoritmen. * vig_optimize - Bestäm den radiella vinjetteringen."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Hugin is a panorama photo stitching program.",
+      "This package includes command-line tools used by hugin and other packages for image stitching and High Dynamic Range (HDR) images: * align_image_stack - Align overlapping images for HDR creation. * autooptimiser - Optimize image positions. * celeste_standalone - Remove cloud-like control points. * cpclean - Remove wrong control points. * cpfind - Patent-free control-point detector * deghosting_mask - Creates mask for removing ghosting in images. * fulla - Correct lens distortion, vignetting, and chromatic aberration. * geocpset - Set geometric control points. * hugin_executor - CLI stitching tool. * hugin_hdrmerge - Merge overlapping images. * hugin_lensdb - Hugin lens database maintenance. * icpfind - Control-point detector wrapper program. * linefind - Detect vertical features in images. * nona - Remap images. (Also does simple stitching.) * pano_modify - Change output parameters of project file. * pto_gen - Generate a Hugin project file from a list of images. * pto_lensstack - Modify assigned lenses and stack in pto files. * pto_mask - Apply a mask. * pto_merge - Merges two or more Hugin project files. * pto_move - Move a project file with all images in it. * pto_template - Apply a template file. * pto_var - Change image variables inside Hugin .pto project files * tca_correct - Calculate transverse chromatic aberration. * verdandi - Blend images using watershed algorithm. * vig_optimize - Determine the radial vignetting."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Hugin är ett program för att sammanfoga panoramafoton.\n .\n Detta paket innehåller kommandoradsverktyg (CLI) som används av Hugin och andra\n   paket för bildsammanfogning och bilder med högt dynamiskt omfång (HDR):\n   * align_image_stack – justerar överlappande bilder för att skapa HDR.\n   * autooptimiser – optimerar bildernas positioner.\n   * celeste_standalone – tar bort kontrollpunkter som motsvarar moln.\n   * cpclean – tar bort felaktiga kontrollpunkter.\n   * cpfind – patentfri detektor för kontrollpunkter.\n   * deghosting_mask – skapar en mask för att ta bort spökbilder.\n   * fulla – korrigerar linsdistorsion, vinjettering och kromatisk\n     aberration.\n   * geocpset – anger geometriska kontrollpunkter.\n   * hugin_executor – verktyg för sammanfogning via kommandoraden.\n   * hugin_hdrmerge – slår samman överlappande bilder.\n   * hugin_lensdb – underhåller Hugins objektivdatabas.\n   * icpfind – omslagsprogram för kontrollpunktsdetektorn.\n   * linefind – identifierar vertikala drag i bilder.\n   * nona – gör om bildmappningen och kan även utföra enkel sammanfogning.\n   * pano_modify – ändrar utdataparametrar för en projektfil.\n   * pto_gen – skapar en Hugin-projektfil från en lista med bilder.\n   * pto_lensstack – ändrar tilldelade objektiv och bildstaplar i pto-filer.\n   * pto_mask – tillämpar en mask.\n   * pto_merge – slår samman två eller flera Hugin-projektfiler.\n   * pto_move – flyttar en projektfil med alla bilder i den.\n   * pto_template – tillämpar en mallfil.\n   * pto_var – ändrar bildvariabler i Hugins .pto-projektfiler.\n   * tca_correct – beräknar tvärgående kromatisk aberration.\n   * verdandi – blandar bilder med en vattendelarealgoritm.\n   * vig_optimize – bestämmer radiell vinjettering.",
+    "description_id": 230392,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "r-cran-spdata",
+    "popcon_rank": 11537,
+    "description_md5": "514be362e3878e92cad4e90241d5c6da",
+    "original_short": "Datasets for Spatial Analysis",
+    "original_long": "Diverse spatial datasets for demonstrating, benchmarking and teaching spatial\n data analysis. It includes R data of class sf (defined by the package 'sf'),\n Spatial ('sp'), and nb ('spdep'). Unlike other spatial data packages such\n as 'rnaturalearth' and 'maps', it also contains data stored in a range of file\n formats including GeoJSON and GeoPackage, but from version 2.3.4, no longer\n ESRI Shapefile - use GeoPackage instead. Some of the datasets are designed\n to illustrate specific analysis techniques. cycle_hire() and cycle_hire_osm(),\n for example, is designed to illustrate point pattern analysis techniques.",
+    "source_sha256": "bb6cfc5f54e0e064bb3b3e48214f898b7fc08cece9d92c8f6e391618bc3ab9fe",
+    "candidate_short": "Datauppsättningar för rumslig analys",
+    "candidate_paragraphs": [
+      "Olika rumsliga datauppsättningar för demonstration, riktmärkning och undervisning i rumslig dataanalys. Innehåller R-data av klasserna sf, definierad av paketet sf, Spatial, sp, och nb, spdep. Till skillnad från andra paket för rumsliga data, som rnaturalearth och maps, innehåller det även data lagrade i flera filformat, inklusive GeoJSON och GeoPackage, men från version 2.3.4 inte längre ESRI Shapefile – använd GeoPackage i stället. Vissa datauppsättningar är avsedda att illustrera specifika analystekniker. cycle_hire() och cycle_hire_osm() är till exempel avsedda att illustrera analystekniker för punktmönster."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Diverse spatial datasets for demonstrating, benchmarking and teaching spatial data analysis. It includes R data of class sf (defined by the package 'sf'), Spatial ('sp'), and nb ('spdep'). Unlike other spatial data packages such as 'rnaturalearth' and 'maps', it also contains data stored in a range of file formats including GeoJSON and GeoPackage, but from version 2.3.4, no longer ESRI Shapefile - use GeoPackage instead. Some of the datasets are designed to illustrate specific analysis techniques. cycle_hire() and cycle_hire_osm(), for example, is designed to illustrate point pattern analysis techniques."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Diverse rumsliga data för att demonstrera, mäta prestanda och undervisa i\n rumslig dataanalys. Det innehåller R-data av klasserna sf (definierad av\n paketet sf), Spatial (sp) och nb (spdep). Till skillnad från andra rumsliga\n datapaket som rnaturalearth och maps innehåller det också data i flera\n filformat, bland annat GeoJSON och GeoPackage. Från version 2.3.4 används inte\n längre ESRI Shapefile, utan GeoPackage i stället. Vissa datauppsättningar är\n utformade för att illustrera särskilda analystekniker. Exempelvis visar\n cycle_hire() och cycle_hire_osm() tekniker för analys av punktmönster.",
+    "description_id": 324728,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "pocl-opencl-icd",
+    "popcon_rank": 11704,
+    "description_md5": "a2a9ed5c155c582d02308f5380e633cd",
+    "original_short": "PoCL ICD",
+    "original_long": "Portable Computing Language is an open source implementation of the OpenCL\n standard which can be easily adapted for new targets. One of the goals of the\n project is improving performance portability of OpenCL programs, avoiding the\n need for target-dependent manual optimizations. A \"native\" target is included,\n which allows running OpenCL kernels on the host (CPU).\n .\n This package allows one to use PoCL as an installable client driver (ICD) for\n OpenCL.",
+    "source_sha256": "c21801fc00299d0da9aff5d463ac777b500fa5e7edcada3dc45689d4b86f9572",
+    "candidate_short": "PoCL ICD för OpenCL",
+    "candidate_paragraphs": [
+      "Portable Computing Language är en öppen källkodsimplementering av OpenCL-standarden som enkelt kan anpassas för nya mål. Ett av målen med projektet är att förbättra prestandaportabiliteten för OpenCL-program, så att man slipper göra målavhängiga manuella optimeringar. Ett ”inbyggt” mål ingår, vilket gör det möjligt att köra OpenCL-kärnor på värden (CPU).",
+      "Paketet gör det möjligt att använda PoCL som en installerbar klientdrivrutin (ICD) för OpenCL."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Portable Computing Language is an open source implementation of the OpenCL standard which can be easily adapted for new targets. One of the goals of the project is improving performance portability of OpenCL programs, avoiding the need for target-dependent manual optimizations. A \"native\" target is included, which allows running OpenCL kernels on the host (CPU).",
+      "This package allows one to use PoCL as an installable client driver (ICD) for OpenCL."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Portable Computing Language är en öppen implementation av OpenCL-standarden\n som enkelt kan anpassas till nya målplattformar. Ett mål är att förbättra\n prestandaportabiliteten för OpenCL-program och undvika behovet av manuella\n målspecifika optimeringar. Ett ”native”-mål ingår och låter OpenCL-kärnor\n köras på värddatorns processor (CPU).\n .\n Detta paket gör det möjligt att använda PoCL som installerbar klientdrivrutin\n (ICD) för OpenCL.",
+    "description_id": 314205,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "r-cran-admisc",
+    "popcon_rank": 11712,
+    "description_md5": "8ba4e481c77860a20a5b55a1866a4e9e",
+    "original_short": "Adrian Dusa's Miscellaneous",
+    "original_long": "Contains functions used across packages 'DDIwR', 'QCA' and 'venn'. Interprets\n and translates, factorizes and negates SOP - Sum of Products expressions,\n for both binary and multi-value crisp sets, and extracts information\n (set names, set values) from those expressions. Other functions perform\n various other checks if possibly numeric (even if all numbers reside in a\n character vector) and coerce to numeric, or check if the numbers are whole.\n It also offers, among many others, a highly versatile recoding routine and\n some more flexible alternatives to the base functions 'with()' and 'within()'.\n SOP simplification functions in this package use related minimization from\n package 'QCA', which is recommended to be installed despite not being listed\n in the Imports field, due to circular dependency issues.",
+    "source_sha256": "b0efd976438197df79776f717117e7d66a063b92e18aa4e0e7221d171fccd7f1",
+    "candidate_short": "Adrian Dusas diversefunktioner",
+    "candidate_paragraphs": [
+      "Innehåller funktioner som används i paketen ”DDIwR”, ”QCA” och ”venn”. Tolkar och översätter, faktoriserar och negerar SOP-uttryck, Sum of Products, för både binära och flervärdiga skarpa mängder, samt extraherar information som mängdnamn och mängdvärden från dessa uttryck. Andra funktioner utför olika kontroller av om data möjligen är numeriska, även om alla tal finns i en teckenvektor, och konverterar dem till numeriska värden eller kontrollerar om talen är heltal. Det erbjuder bland annat också en mycket mångsidig rutin för omkodning och några mer flexibla alternativ till basfunktionerna ”with()” och ”within()”. Funktionerna för SOP-förenkling i paketet använder relaterad minimering från paketet ”QCA”, som rekommenderas att installeras trots att det inte anges i fältet Imports, på grund av cirkulära beroendeproblem."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Contains functions used across packages 'DDIwR', 'QCA' and 'venn'. Interprets and translates, factorizes and negates SOP - Sum of Products expressions, for both binary and multi-value crisp sets, and extracts information (set names, set values) from those expressions. Other functions perform various other checks if possibly numeric (even if all numbers reside in a character vector) and coerce to numeric, or check if the numbers are whole. It also offers, among many others, a highly versatile recoding routine and some more flexible alternatives to the base functions 'with()' and 'within()'. SOP simplification functions in this package use related minimization from package 'QCA', which is recommended to be installed despite not being listed in the Imports field, due to circular dependency issues."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Innehåller funktioner som används i paketen DDIwR, QCA och venn. Det tolkar,\n översätter, faktoriserar och negerar SOP-uttryck (summa av produkter) för både\n binära och flervärda skarpa mängder samt extraherar information om mängdnamn\n och mängdvärden ur uttrycken. Andra funktioner utför olika kontroller av om\n värden är numeriska, även när alla tal finns i en teckenvektor, och\n konverterar dem till numerisk form eller kontrollerar om talen är heltal. Det\n erbjuder bland mycket annat en mångsidig omkodningsrutin och mer flexibla\n alternativ till basfunktionerna with() och within().\n  Funktionerna för förenkling av SOP använder besläktad minimering från paketet\n QCA, som rekommenderas för installation trots att det inte anges i fältet\n Imports på grund av cirkulära beroenden.",
+    "description_id": 323525,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "r-cran-r.rsp",
+    "popcon_rank": 11744,
+    "description_md5": "c4c6742c0956e0dfa663c23df7f15046",
+    "original_short": "Dynamic Generation of Scientific Reports",
+    "original_long": "The RSP markup language makes any text-based document come alive. RSP\n provides a powerful markup for controlling the content and output of\n LaTeX, HTML, Markdown, AsciiDoc, Sweave and knitr documents (and\n more), e.g. 'Today's date is <%=Sys.Date()%>'. Contrary to many other\n literate programming languages, with RSP it is straightforward to loop\n over mixtures of code and text sections, e.g. in month-by-month\n summaries. RSP has also several preprocessing directives for\n incorporating static and dynamic contents of external files (local or\n online) among other things. Functions rstring() and rcat() make it\n easy to process RSP strings, rsource() sources an RSP file as it was\n an R script, while rfile() compiles it (even online) into its final\n output format, e.g. rfile('report.tex.rsp') generates 'report.pdf' and\n rfile('report.md.rsp') generates 'report.html'. RSP is ideal for self-\n contained scientific reports and R package vignettes. It's easy to use\n  - if you know how to write an R script, you'll be up and running\n within minutes.",
+    "source_sha256": "7a350eb19dc816301a7b5d38f9d7a7413a2a642a6da4acd3e7e97faa6bc24816",
+    "candidate_short": "Dynamisk generering av vetenskapliga rapporter",
+    "candidate_paragraphs": [
+      "Markup-språket RSP gör alla textbaserade dokument levande. RSP tillhandahåller ett kraftfullt markup-språk för att styra innehållet och utdata i LaTeX-, HTML-, Markdown-, AsciiDoc-, Sweave- och knitr-dokument (och mer), t.ex. ”Dagens datum är <%=Sys.Date()%>”. Till skillnad från många andra litterära programmeringsspråk är det med RSP enkelt att loopa över blandningar av kod- och textavsnitt, t.ex. i månadsvisa sammanfattningar. RSP har också flera förbehandlingsdirektiv för att bland annat införliva statiskt och dynamiskt innehåll från externa filer (lokala eller online). Funktionerna rstring() och rcat() gör det enkelt att bearbeta RSP-strängar, rsource() hämtar en RSP-fil som om den vore ett R-skript, medan rfile() kompilerar den (även online) till sitt slutliga utdataformat, t.ex. rfile('report.tex.rsp') genererar 'report.pdf' och rfile('report.md.rsp') genererar 'report.html'. RSP är idealiskt för fristående vetenskapliga rapporter och R-paketvignetter. Det är enkelt att använda – om du vet hur man skriver ett R-skript kommer du att vara igång inom några minuter."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "The RSP markup language makes any text-based document come alive. RSP provides a powerful markup for controlling the content and output of LaTeX, HTML, Markdown, AsciiDoc, Sweave and knitr documents (and more), e.g. 'Today's date is <%=Sys.Date()%>'. Contrary to many other literate programming languages, with RSP it is straightforward to loop over mixtures of code and text sections, e.g. in month-by-month summaries. RSP has also several preprocessing directives for incorporating static and dynamic contents of external files (local or online) among other things. Functions rstring() and rcat() make it easy to process RSP strings, rsource() sources an RSP file as it was an R script, while rfile() compiles it (even online) into its final output format, e.g. rfile('report.tex.rsp') generates 'report.pdf' and rfile('report.md.rsp') generates 'report.html'. RSP is ideal for self- contained scientific reports and R package vignettes. It's easy to use - if you know how to write an R script, you'll be up and running within minutes."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " RSP-märkspråket ger liv åt alla textbaserade dokument. RSP erbjuder kraftfull\n uppmärkning för att styra innehållet och utdata från bland annat LaTeX-,\n HTML-, Markdown-, AsciiDoc-, Sweave- och knitr-dokument, exempelvis ”Today's\n date is <%=Sys.Date()%>”. Till skillnad från många andra litterära\n programmeringsspråk är det enkelt att loopa över blandade kod- och textavsnitt\n med RSP, exempelvis i månadsvisa sammanfattningar. RSP har också flera\n förprocessordirektiv för att infoga statiskt och dynamiskt innehåll från\n externa filer, lokala eller på nätet. Funktionerna rstring() och rcat() gör\n det enkelt att bearbeta RSP-strängar, rsource() läser en RSP-fil som om den\n vore ett R-skript, medan rfile() kompilerar den, även från nätet, till det\n slutliga utdataformatet. Exempelvis skapar rfile('report.tex.rsp') report.pdf\n och rfile('report.md.rsp') report.html. RSP passar utmärkt för fristående\n vetenskapliga rapporter och vinjetter för R-paket. Det är lätt att använda. Om\n du kan skriva R-skript kommer du i gång på några minuter.",
+    "description_id": 287318,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "ipscan",
+    "popcon_rank": 11752,
+    "description_md5": "51d1993d6743dad5718399c0d9ef72c2",
+    "original_short": "Angry IP Scanner",
+    "original_long": "Angry IP Scanner (or simply ipscan) is an open-source and cross-platform\n network scanner designed to be fast and simple to use.",
+    "source_sha256": "e1d38c4cd14e25acb0b0dba720dab8f6b07943734f6d43e50ea3bfe4133eb7bd",
+    "candidate_short": "Angry IP Scanner",
+    "candidate_paragraphs": [
+      "Angry IP Scanner, eller helt enkelt ipscan, är en nätverksskanner med öppen källkod för flera plattformar, utformad för att vara snabb och enkel att använda."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Angry IP Scanner (or simply ipscan) is an open-source and cross-platform network scanner designed to be fast and simple to use."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Angry IP Scanner, eller helt enkelt ipscan, är en nätverksskanner med öppen\n källkod för flera plattformar, utformad för att vara snabb och enkel att\n använda.",
+    "description_id": 325656,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "seafile-gui",
+    "popcon_rank": 11825,
+    "description_md5": "d24660df019927d486e5c7e80d85693a",
+    "original_short": "Seafile Desktop Client",
+    "original_long": "Seafile is a file syncing and sharing software with file encryption\n and group sharing, emphasis on reliability and high performance.\n .\n Seafile is an open source cloud storage system with privacy protection\n and teamwork features. Collections of files are called libraries. Each\n library can be synced separately. A library can also be encrypted with\n a user chosen password. Seafile also allows users to create groups and\n easily sharing files into groups.\n .\n This package contains the graphical Desktop Client for Seafile.",
+    "source_sha256": "a4860c30ede5ec080e4e11bde80f101f6cc4ffcfddf36692ca26354857cb0e1b",
+    "candidate_short": "Seafiles skrivbordsklient",
+    "candidate_paragraphs": [
+      "Seafile är ett program för synkronisering och delning av filer med filkryptering och gruppdelning, med fokus på tillförlitlighet och hög prestanda.",
+      "Seafile är ett öppet molnlagringssystem med integritetsskydd och funktioner för samarbete. Samlingar av filer kallas bibliotek. Varje bibliotek kan synkroniseras separat. Ett bibliotek kan också krypteras med ett lösenord som användaren själv väljer. Seafile gör det också möjligt för användare att skapa grupper och enkelt dela filer i grupper.",
+      "Detta paket innehåller den grafiska skrivbordsklienten för Seafile."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Seafile is a file syncing and sharing software with file encryption and group sharing, emphasis on reliability and high performance.",
+      "Seafile is an open source cloud storage system with privacy protection and teamwork features. Collections of files are called libraries. Each library can be synced separately. A library can also be encrypted with a user chosen password. Seafile also allows users to create groups and easily sharing files into groups.",
+      "This package contains the graphical Desktop Client for Seafile."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Seafile är programvara för filsynkronisering och fildelning med filkryptering\n och gruppdelning, med tonvikt på tillförlitlighet och hög prestanda.\n .\n Seafile är ett molnlagringssystem med öppen källkod, integritetsskydd och\n funktioner för lagarbete. Samlingar av filer kallas bibliotek. Varje bibliotek\n kan synkroniseras separat. Ett bibliotek kan också krypteras med ett lösenord\n som användaren väljer. Seafile låter även användare skapa grupper och enkelt\n dela filer med dem.\n .\n Detta paket innehåller den grafiska skrivbordsklienten för Seafile.",
+    "description_id": 259426,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "libdbix-contextualfetch-perl",
+    "popcon_rank": 12046,
+    "description_md5": "e1bf49c8dd003776b47cb2aff3544baa",
+    "original_short": "module to add context aware fetches to DBI",
+    "original_long": "The Perl database independent interface - DBI - does not take much\n advantage of Perl's context sensitivity. This is the situation where\n a Perl subroutine knows whether the caller wants a single scalar\n value or a list of them to be returned.\n .\n DBIx::ContextualFetch is a sub-class of DBI which redefines some of\n the various fetch methods to fix this oversight. It also adds a few\n new methods for convenience (though not necessarily efficiency). Much\n of this code was originally part of the IMA::DBI Perl module\n (libima-dbi-perl package).",
+    "source_sha256": "b197eb721d980a5e405750a4355c0228b375a6ea3d6677013e00208b1828ed47",
+    "candidate_short": "Modul som ger DBI kontextberoende hämtning",
+    "candidate_paragraphs": [
+      "Perls databasoberoende gränssnitt – DBI – utnyttjar inte Perls kontextkänslighet i någon större utsträckning. Det här är situationen där en Perl-subrutin vet om anroparen vill ha ett enda skalärt värde eller en lista med sådana värden som returvärde.",
+      "DBIx::ContextualFetch är en underklass till DBI som omdefinierar några av de olika hämtningsmetoderna för att åtgärda det här förbiseende. Den lägger också till några nya metoder för bekvämlighetens skull (men inte nödvändigtvis för effektivitetens skull). Mycket av den här kod var ursprungligen en del av Perl-modulen IMA::DBI (libima-dbi-perl-paketet)."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "The Perl database independent interface - DBI - does not take much advantage of Perl's context sensitivity. This is the situation where a Perl subroutine knows whether the caller wants a single scalar value or a list of them to be returned.",
+      "DBIx::ContextualFetch is a sub-class of DBI which redefines some of the various fetch methods to fix this oversight. It also adds a few new methods for convenience (though not necessarily efficiency). Much of this code was originally part of the IMA::DBI Perl module (libima-dbi-perl package)."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Perls databasoberoende gränssnitt DBI utnyttjar inte Perls kontextkänslighet\n särskilt mycket. Det är egenskapen att en Perl-subrutin vet om anroparen vill\n få tillbaka ett enskilt skalärvärde eller en lista med sådana värden.\n .\n DBIx::ContextualFetch är en underklass till DBI som omdefinierar några av\n hämtningsmetoderna för att åtgärda denna försummelse. Den lägger också till\n några nya metoder för bekvämlighet, utan att de nödvändigtvis är effektivare.\n Mycket av koden ingick ursprungligen i Perl-modulen IMA::DBI (paketet\n libima-dbi-perl).",
+    "description_id": 62095,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "ruby-bcrypt-pbkdf",
+    "popcon_rank": 12149,
+    "description_md5": "f8f76fd112a261919c236f22294873bf",
+    "original_short": "Ruby library for OpenBSD's bcrypt_pdkfd",
+    "original_long": "This package provides a Ruby library for bcrypt_pdkfd (a variant of PBKDF2\n with bcrypt-based PRF - pseudo-random function).",
+    "source_sha256": "aca77a2c8dd235454372de74ab7b6abe9a2f76437e36c21bc37d7ea69b56f5e6",
+    "candidate_short": "Ruby-bibliotek för OpenBSD:s bcrypt_pbkdf",
+    "candidate_paragraphs": [
+      "Detta paket innehåller ett Ruby-bibliotek för bcrypt_pdkfd (en variant av PBKDF2 med bcrypt-baserad PRF – pseudorandomfunktion)."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "This package provides a Ruby library for bcrypt_pdkfd (a variant of PBKDF2 with bcrypt-based PRF - pseudo-random function)."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Detta paket tillhandahåller ett Ruby-bibliotek för bcrypt_pbkdf, en variant av\n PBKDF2 med en bcrypt-baserad PRF, en pseudorandomfunktion.",
+    "description_id": 252054,
+    "review_stage": "yeager_local",
+    "review_note": "Källans bcrypt_pdkfd har rättats till bcrypt_pbkdf, namnet på funktionen i OpenBSD. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "yggdrasil",
+    "popcon_rank": 12195,
+    "description_md5": "a1adde9a2a34322ed14bf437ef681821",
+    "original_short": "Fully encrypted global-scale mesh network (program)",
+    "original_long": "Yggdrasil is an early-stage implementation of a fully end-to-end encrypted\n IPv6 network. It is lightweight, self-arranging, supported on multiple\n platforms and allows pretty much any IPv6-capable application to\n communicate securely with other Yggdrasil nodes. Yggdrasil does not\n require you to have IPv6 Internet connectivity - it also works over IPv4.\n .\n This package contains the executables.",
+    "source_sha256": "b423daf0bd90baded7850b52c341a4cf453b275859b0675f9706a8ff94978e28",
+    "candidate_short": "Fullständigt krypterat mesh-nätverk i global skala (program)",
+    "candidate_paragraphs": [
+      "Yggdrasil är en tidig implementering av ett helt krypterat IPv6-nätverk. Det är lättviktigt, självorganiserande, stöds på flera plattformar och gör det möjligt för i stort sett alla IPv6-kompatibla applikationer att kommunicera säkert med andra Yggdrasil-noder. Yggdrasil kräver inte att du har IPv6-internetanslutning – det fungerar även över IPv4.",
+      "Detta paket innehåller de körbara filerna."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Yggdrasil is an early-stage implementation of a fully end-to-end encrypted IPv6 network. It is lightweight, self-arranging, supported on multiple platforms and allows pretty much any IPv6-capable application to communicate securely with other Yggdrasil nodes. Yggdrasil does not require you to have IPv6 Internet connectivity - it also works over IPv4.",
+      "This package contains the executables."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Yggdrasil är en tidig implementation av ett fullständigt\n punkt-till-punkt-krypterat IPv6-nätverk. Det är lättviktigt, organiserar sig\n självt, stöds på flera plattformar och låter i stort sett alla IPv6-kompatibla\n applikationer kommunicera säkert med andra i Yggdrasil. Du behöver inte ha\n IPv6-anslutning till internet eftersom det också fungerar över IPv4.\n .\n Detta paket innehåller de körbara filerna.",
+    "description_id": 289256,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  }
+]

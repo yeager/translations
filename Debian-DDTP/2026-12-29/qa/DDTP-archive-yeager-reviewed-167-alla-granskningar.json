@@ -1,0 +1,1326 @@
+{
+  "batch": "DDTP-archive-yeager-reviewed-167.json",
+  "batch_sha256": "51b040dccb209bd1c9e5b617fb5fbfab086262d1285ac54da96e4309ab5c55ad",
+  "advisory_only": true,
+  "autoapproved": false,
+  "tools": [
+    "svlang",
+    "hunspell-sv",
+    "swedish-tm",
+    "l10n-lint",
+    "swedish-foss-terminology"
+  ],
+  "linter_revision": "9c6d393b3f4e58804084a3b05ddce111757f2af2",
+  "total": 1,
+  "all_five_reports_current": 1,
+  "lint_errors": 0,
+  "lint_warnings": 1,
+  "rows": [
+    {
+      "package": "collectd-core",
+      "description_id": 334288,
+      "source_sha256": "257a6075b73b1d8dd4e553517934dd82f41150430238b986ff750b91b8b29bb6",
+      "candidate_sha256": "af216518862528f98ac36a7b7589203c83146db57f3d4924ad26b6cb0d79725c",
+      "tools_current": {
+        "svlang": true,
+        "hunspell-sv": true,
+        "swedish-tm": true,
+        "l10n-lint": true,
+        "swedish-foss-terminology": true
+      },
+      "all_five_reports_current": true,
+      "qa_passes": {
+        "language_checked": true,
+        "second_pass_checked": true,
+        "third_pass_checked": false,
+        "fourth_pass_checked": false
+      },
+      "live_source_checked": true,
+      "lint_errors": [],
+      "lint_warnings": [
+        {
+          "file": "/tmp/ddtp-l10n-lint-qnxark23/sv.po",
+          "line": 22,
+          "severity": "warning",
+          "rule": "forbidden-term",
+          "message": "Use 'insticksmodul' instead of the English word 'plugin'",
+          "context": "* AMQP output plugin: amqp * AMQP 1.0 output plugin: amqp1 * Apache and lighttpd statistics provided by mod_status: apache * APC UPS's charge, load, input/output/battery voltage, etc.: apcups * Ascent server statistics: ascent * Bosch and Freescale barometers: barometer * battery status: battery * bind9 name-server and zone statistics: bind * Ceph distributed storage system statitics: ceph * CGroups resource usage: cgroups * Chrony daemon statistics: Local clock drift, offset to peers: chrony * connection tracking table size: conntrack * number of context switches done by the operating system: contextswitch * CPU utilization: cpu * CPU frequency: cpufreq * CPU sleep: Time spent in suspend : cpusleep * output to comma separated values (CSV) files: csv * parse statistics from websites: curl * parse JSON files: curl_json * parse XML data: curl_xml * query data from a relational database: dbi * disk space usage: df * disk and partition throughput: disk * DNS traffic information: dns * DPDK link status and keep alive events: dpdkevents * DPDK interface statistics: dpdkstat * Distributed Replicated Block Device status: drbd * E-Mail statistics (count, traffic, spam scores and checks): email * amount of available entropy: entropy * EPICS Channel Access process variables: epics * execution of external programs: exec * count the number of open file handles: fhcount * count the number of files in directories: filecount * Linux file-system based caching framework statistics: fscache * Monitor gps related data through gpsd: gps * Send or receive values over the network using the gRPC framework: grpc * query data from Java processes using JMX: GenericJMX (Java based plugin) * Report the number of used and free hugepages: hugepages * Intel Resource Director Technology statistics: intel_rdt * network traffic: interface * IPC statistics: ipc * IPMI sensors information: ipmi * iptables statistics: iptables * IPVS connection statistics: ipvs * IRQ counters: irq * embedded Java Virtual Machine: java * system load averages: load * logging to files, STDOUT and STDERR: logfile * logging in logstash's JSON event format: log_logstash * embedded Lua interpreter: lua * Machine Check Exceptions notifications: mcelog * Atheros wireless LAN chipset statistics: madwifi * motherboard monitor: mbmon * query and parse data from a memcache daemon: memcachec * statistics of the memcached distributed caching system: memcached * memory usage: memory * MMC/eMMC device health statistics: mmc * read values from Modbus/TCP enabled devices: modbus * statistics from mon.itor.us: Monitorus (Perl based plugin) * Publishes and subscribes to MQTT topics: mqtt * multimeter statistics: multimeter * MySQL statistics provided by MySQL's \"show status\" command: mysql * detailed Linux network interface and routing statistics: netlink * IO via the network: network * NFS utilization: nfs * Nginx (a HTTP and E-Mail server/proxy) statistics: nginx * send desktop notifications to a notification daemon: notify_desktop * send notification E-mails: notify_email * send notifications to nagios: notify_nagios * NTP daemon's local clock drift, offset to peers, etc.: ntpd * Optimized Link State Routing daemon statistics: olsrd * OpenLDAP's cn=Monitor statistics: openldap * OpenVPN traffic and compression statistics: openvpn * OpenVZ statistics: OpenVZ (Perl based plugin) * Open vSwitch link state events: ovs_events * Open vSwitch bridge / interface statistics: ovs_stats * embedded Perl interpreter: perl * timing values from Pinba: pinba * network latency statistics: ping * PostgreSQL database statistics: postgresql * PowerDNS name server statistics: powerdns * number of processes: processes * information about network protocols: protocols * embedded Python interpreter: python * hardware errors reported by the RAS daemon (rasdaemon): ras * Redis server statistics: redis * write data via the RRD accelerator daemon: rrdcached * output to RRD files: rrdtool * lm_sensors information (e.g. CPU temperature, fan speeds): sensors * serial port traffic: serial * values from SNMP enabled network devices: snmp * receive and handle queries from SNMP master agent: snmp_agent * aggregate values received with the StatsD protocol: statsd * SMART statistics: smart * swap usage: swap * Linux synproxy statistics: synproxy * logging to syslog: syslog * parse table-like structured files: table * incremental parsing of logfiles: tail * incremental parsing of CSV files: tail_csv * number of TCP connections to specific ports: tcpconns * TeamSpeak2 server statistics: teamspeak2 * power consumption measurements from \"The Energy Detective\" (TED): ted * Linux ACPI thermal zone information: thermal * check thresholds and for missing values: threshold * statistics from Intel turbo-capable processors: turbostat * external runtime interface: unixsock * system uptime: uptime * number of users logged into the system: users * set the hostname to an unique identifier: uuid * CPU, disk, network statistics of guest systems: virt * detailed virtual memory statistics: vmem * system resources used by Linux-VServers: vserver * wireless network stats: wireless * send collected values to a graphite server: write_graphite * publish collected values to Home Assistant via MQTT: write_homeassistant * send collected values to a web-server: write_http * send collected values to an Apache Kafka message broker: write_kafka * send collected values to the logging subsystem: write_log * send collected values to MongoDB, a NoSQL database: write_mongodb * publish collected values as a Prometheus exporter: write_prometheus * send collected values to a Redis server: write_redis * send collected values to a Riemann server: write_riemann * send collected values to a Sensu client: write_sensu * send collected values to Google Stackdriver: write_stackdriver * send collected values to an OpenTSDB server: write_tsdb * XEN Hypervisor CPU stats: xencpu * ZFS's Adaptive Replacement Cache statistics: zfs_arc * data from Zookeeper's MNTR command: zookeeper",
+          "package": "collectd-core",
+          "field": "paragraph-4"
+        }
+      ],
+      "svlang": {
+        "naturalness_score": 4.2,
+        "rare_words": [
+          {
+            "word": "acpi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "adaptive",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "amqp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "amqp1",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "apc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "apcups",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ascent",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "assistant",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "atheros",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "based",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "battery",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "bind9",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ceph",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cgroups",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "chrony",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "collectd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "conntrack",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "contextswitch",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "core",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cpufreq",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cpusleep",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "curl",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "curl_json",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "curl_xml",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "daemonens",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dbi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "detective",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "device",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "director",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "distributed",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "doc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dpdk",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dpdkevents",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "dpdkstat",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "drbd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "emmc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "energy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "entropy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "epics",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "exec",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "fhcount",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "filecount",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "freescale",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "fscache",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "genericjmx",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "gpsd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "graphite",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "grpc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "home",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hugepages",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "hypervisorn",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "intel_rdt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipmi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "iptables",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipvs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "irq",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "itor",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "jmx",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lighttpd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "link",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lm_sensors",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "load",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "log_logstash",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "logfile",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "loggningsundersystemet",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "logstashs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "lua",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "madwifi",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mbmon",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mcelog",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "memcache",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "memcachec",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "memcached",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "memory",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mmc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mntr",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mod_status",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mon",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mongodb",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "monitorus",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mqtt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "multimeterstatistik",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "mysql",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nagios",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "netlink",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nfs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nginx",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "nosql",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "notify_desktop",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "notify_email",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "notify_nagios",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ntp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ntpd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "olsrd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "openldap",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "opentsdb",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "openvpn",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "openvz",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "optimized",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ovs_events",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ovs_stats",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "perl",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "pinba",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "plugin",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "plugins",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "postgresql",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "powerdns",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "prometheus",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "protocols",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "readme",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "redis",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "replacement",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "replicated",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "resource",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "riemann",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "routing",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "rrd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "rrdcached",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "rrdtool",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "sensu",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "serial",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "share",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "snmp",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "snmp_agent",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "stackdriver",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "state",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "statsd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "stderr",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "stdout",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "swap",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "synproxy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "syslog",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "table",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "tail",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "tail_csv",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "tcpconns",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "teamspeak2",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "technology",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "thermal",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "threshold",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "turbostat",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "turbostöd",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "unixsock",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ups",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "uptime",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "users",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "usr",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "virt",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "vmem",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "vserver",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "vservers",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "vswitch",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "wireless",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_graphite",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_homeassistant",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_http",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_kafka",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_log",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_mongodb",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_prometheus",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_redis",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_riemann",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_sensu",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_stackdriver",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "write_tsdb",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "xen",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "xencpu",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "zfs",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "zfs_arc",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "zookeeper",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "zookeepers",
+            "score": 1.0,
+            "rank": null
+          }
+        ],
+        "naturalness_issues": [
+          {
+            "category": "length",
+            "description": "Mycket lång mening (313 ord) kan tyda på maskinöversättning",
+            "severity": 1.0
+          },
+          {
+            "category": "length",
+            "description": "Mycket lång mening (441 ord) kan tyda på maskinöversättning",
+            "severity": 1.0
+          },
+          {
+            "category": "anglicism",
+            "description": "Anglicism '«interface»' → förslag: gränssnitt",
+            "severity": 0.4
+          }
+        ],
+        "anglicisms": [
+          {
+            "word": "plugins",
+            "suggestion": "insticksmoduler"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          },
+          {
+            "word": "plugin",
+            "suggestion": "insticksmodul"
+          }
+        ],
+        "writing_issues": [],
+        "statistics": {
+          "sentence_count": 15,
+          "avg_sentence_length": 59.13333333333333,
+          "passive_ratio": 0.0011273957158962795,
+          "rare_word_count": 172,
+          "anglicism_count": 4,
+          "writing_issue_count": 0
+        }
+      },
+      "hunspell_unknown": [
+        "ACPI:s",
+        "AMQP",
+        "AMQP-utdatainsticksmodul",
+        "APC",
+        "Adaptive",
+        "Ascent-serverstatistik",
+        "Atheros",
+        "Bosch-",
+        "Ceph",
+        "Chrony-daemonens",
+        "DPDK-gränssnittsstatistik",
+        "DPDK-länkstatus",
+        "Detective",
+        "Device",
+        "Director",
+        "Distributed",
+        "EPICS",
+        "Freescale-barometrar",
+        "GenericJMX",
+        "HTTP-",
+        "IPC-statistik",
+        "IPMI-sensorer",
+        "IPVS-anslutningar",
+        "IRQ-räknare",
+        "Insamlings-",
+        "JMX",
+        "Linux-VServers",
+        "Logstashs",
+        "Lua-tolk",
+        "MMC",
+        "MNTR-kommando",
+        "Monitorus",
+        "Multimeterstatistik",
+        "NFS-utnyttjande",
+        "NTP-daemonens",
+        "NoSQL-databas",
+        "OpenLDAP:s",
+        "OpenTSDB-server",
+        "OpenVPN-trafik",
+        "OpenVZ",
+        "Optimized",
+        "Perl",
+        "Perl-baserad",
+        "Perl-tolk",
+        "Pinba",
+        "PowerDNS-namnservrar",
+        "Prometheus-exportör",
+        "RRD-acceleratordaemonen",
+        "RRD-filer",
+        "Replacement",
+        "Replicated",
+        "Resource",
+        "Riemann-server",
+        "Routing-daemonen",
+        "SNMP-huvudagent",
+        "SNMP-stöd",
+        "STDERR",
+        "STDOUT",
+        "Sensu-klient",
+        "Stackdriver",
+        "State",
+        "StatsD-protokollet",
+        "TeamSpeak2-serverstatistik",
+        "Technology",
+        "XEN-hypervisorn",
+        "ZFS",
+        "Zookeepers",
+        "amqp",
+        "amqp1",
+        "apcups",
+        "arc",
+        "ascent",
+        "based",
+        "battery",
+        "bind9-namnservrar",
+        "ceph",
+        "cgroups",
+        "chrony",
+        "cn",
+        "collectd",
+        "conntrack",
+        "contextswitch",
+        "cpufreq",
+        "cpusleep",
+        "curl",
+        "dbi",
+        "desktop",
+        "df",
+        "disk-",
+        "dpdkevents",
+        "dpdkstat",
+        "drbd",
+        "eMMC-enheter",
+        "entropy",
+        "epics",
+        "exec",
+        "fhcount",
+        "filecount",
+        "fscache",
+        "gpsd",
+        "graphite",
+        "graphite-server",
+        "grpc",
+        "homeassistant",
+        "hugepages",
+        "intel",
+        "ipc",
+        "ipmi",
+        "iptables",
+        "iptables-statistik",
+        "ipvs",
+        "irq",
+        "kafka",
+        "lighttpd",
+        "lm",
+        "load",
+        "logfile",
+        "loggningsundersystemet",
+        "logstash",
+        "lua",
+        "madwifi",
+        "mbmon",
+        "mcelog",
+        "memcache-daemon",
+        "memcachec",
+        "memcached",
+        "memory",
+        "mmc",
+        "mon.itor.us",
+        "mongodb",
+        "mqtt",
+        "mysql",
+        "nagios",
+        "netlink",
+        "nfs",
+        "nginx",
+        "notify",
+        "ntpd",
+        "olsrd",
+        "openldap",
+        "openvpn",
+        "ovs",
+        "perl",
+        "pinba",
+        "plugin",
+        "postgresql",
+        "powerdns",
+        "prometheus",
+        "protocols",
+        "python",
+        "rdt",
+        "redis",
+        "riemann",
+        "rrdcached",
+        "rrdtool",
+        "sensu",
+        "serial",
+        "snmp",
+        "stackdriver",
+        "statsd",
+        "swap",
+        "synproxy",
+        "synproxy-statistik",
+        "syslog",
+        "table",
+        "tail",
+        "tcpconns",
+        "teamspeak2",
+        "ted",
+        "thermal",
+        "threshold",
+        "tsdb",
+        "turbostat",
+        "turbostöd",
+        "unixsock",
+        "uptime",
+        "users",
+        "vSwitch",
+        "vSwitch-bryggor",
+        "virt",
+        "vmem",
+        "vserver",
+        "wireless",
+        "write",
+        "xencpu",
+        "zfs",
+        "zookeeper"
+      ],
+      "term_suggestions": [
+        {
+          "source": "Comma separated values (CSV)",
+          "canonical": "Kommaseparerade värden (CSV)",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Comma separated values",
+          "canonical": "Kommaseparerade värden",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Default configuration:",
+          "canonical": "Standardkonfiguration:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "For more details, see",
+          "canonical": "För mer information, se",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "For more details, see:",
+          "canonical": "För mer information, se:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Notification Daemon",
+          "canonical": "Aviseringsdemon",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Notification daemon",
+          "canonical": "Aviseringsdemon",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Open vSwitch Bridge",
+          "canonical": "Open vSwitch-brygga",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "System information:",
+          "canonical": "Systeminformation:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Memory Statistics",
+          "canonical": "Minnesstatistik",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Context Switches",
+          "canonical": "Kontextväxlingar",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Operating System:",
+          "canonical": "Operativsystem:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Operating system:",
+          "canonical": "Operativsystem:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Wireless network",
+          "canonical": "Trådlöst nätverk",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Comma Separated",
+          "canonical": "Kommaseparerad",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "CPU temperature:",
+          "canonical": "CPU-temperatur:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "CPU Utilization",
+          "canonical": "CPU-användning",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "cpu utilization",
+          "canonical": "cpu-användning",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Errors reported:",
+          "canonical": "Rapporterade fel:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        },
+        {
+          "source": "Hardware Errors",
+          "canonical": "Hårdvarufel",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        }
+      ],
+      "tm_suggestions": [
+        {
+          "english": "Comma separated values (CSV)",
+          "swedish": "Kommaseparerade värden (CSV)",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Comma separated values (CSV)",
+          "swedish": "Kommaseparerade värden (CSV)",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Comma separated values",
+          "swedish": "Kommaseparerade värden",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Notification Daemon",
+          "swedish": "Aviseringsdemon",
+          "source_file": "/usr/share/swedish-tm/sv-ubuntu.tmx"
+        },
+        {
+          "english": "Notification daemon",
+          "swedish": "Aviseringsdemon",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Notification daemon",
+          "swedish": "Aviseringsdemon",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Open vSwitch Bridge",
+          "swedish": "Open vSwitch-brygga",
+          "source_file": "/usr/share/swedish-tm/sv-ubuntu.tmx"
+        },
+        {
+          "english": "Open vSwitch Bridge",
+          "swedish": "Open vSwitch-brygga",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "Send notifications",
+          "swedish": "Skicka underrättelser",
+          "source_file": "/usr/share/swedish-tm/sv-kde.tmx"
+        },
+        {
+          "english": "System information:",
+          "swedish": "Systeminformation:",
+          "source_file": "/usr/share/swedish-tm/sv-tp.tmx"
+        }
+      ]
+    }
+  ]
+}

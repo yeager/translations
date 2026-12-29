@@ -1,0 +1,202 @@
+[
+  {
+    "package": "libcomposefs1",
+    "popcon_rank": 3830,
+    "description_id": 319559,
+    "description_md5": "9cb01daa994491655ecdb94dcd18e83a",
+    "source_sha256": "de9d39035358beb66c490686c883fd3f4ea9a89b6b4ce4ce169baf81d3167193",
+    "original_short": "mechanism for stacking read-only filesystems (library)",
+    "original_long": "composefs combines several underlying Linux features to provide a very\n flexible mechanism to support read-only mountable filesystem trees, stacking\n on top of an underlying \"lower\" Linux filesystem. The key targeted use case\n for composefs is versioned, immutable executable filesystem trees (i.e.\n container images and bootable host systems), where some of these filesystems\n may share *parts* of their storage (i.e. some files may be different, but not\n all).\n .\n The key technologies used by composefs are: overlayfs as the kernel interface,\n EROFS for a mountable metadata tree, and fs-verity (optional) from the lower\n filesystems.\n .\n This package contains the library, libcomposefs.",
+    "candidate_short": "Mekanism för att stapla skrivskyddade filsystem (bibliotek)",
+    "candidate_long": " composefs kombinerar flera underliggande Linux-funktioner till en flexibel\n mekanism för skrivskyddade monterbara filsystemsträd ovanpå ett underliggande\n ”lower”-filsystem i Linux. Det främsta användningsområdet är\n versionshanterade, oföränderliga exekverbara filsystemsträd, som\n containeravbilder och startbara värdsystem, där vissa filsystem kan dela delar\n av lagringen även om vissa filer skiljer sig åt.\n .\n De viktigaste teknikerna i composefs är overlayfs som kärngränssnitt, EROFS\n för ett monterbart metadataträd och valfritt fs-verity från de underliggande\n filsystemen.\n .\n Paketet innehåller biblioteket libcomposefs.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade delad lagring, overlayfs, EROFS och valfritt fs-verity.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "a2dcdf3b3380906236249fdd19861cd110d730440fa4c3a9d5ea8280ab2bbbc5",
+    "live_source_checked": true
+  },
+  {
+    "package": "python3-orjson",
+    "popcon_rank": 3833,
+    "description_id": 307327,
+    "description_md5": "5505d269d65fb8991a5f00998f0b54a0",
+    "source_sha256": "0203395931f8b3d6816802a84861d99f512087ba6f6d1b09035982147450857a",
+    "original_short": "JSON parsing Python library",
+    "original_long": "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy\n orjson is a fast, correct JSON library for Python. It benchmarks as the\n fastest Python library for JSON and is more correct than the standard json\n library or other third-party libraries. It serializes dataclass, datetime,\n numpy, and UUID instances natively.\n .\n Its features and drawbacks compared to other Python JSON libraries:\n .\n  * serializes `dataclass` instances 40-50x as fast as other libraries\n  * serializes `datetime`, `date`, and `time` instances to RFC 3339 format,\n    e.g., \"1970-01-01T00:00:00+00:00\"\n  * serializes `numpy.ndarray` instances 4-12x as fast with 0.3x the memory\n    usage of other libraries\n  * pretty prints 10x to 20x as fast as the standard library\n  * serializes to `bytes` rather than `str`, i.e., is not a drop-in replacement\n  * serializes `str` without escaping unicode to ASCII, e.g., \"好\" rather than\n  \"\\\\\\u597d\"\n  * serializes `float` 10x as fast and deserializes twice as fast as other\n    libraries\n  * serializes subclasses of `str`, `int`, `list`, and `dict` natively,\n  requiring `default` to specify how to serialize others\n  * serializes arbitrary types using a `default` hook\n  * has strict UTF-8 conformance, more correct than the standard library\n  * has strict JSON conformance in not supporting Nan/Infinity/-Infinity\n  * has an option for strict JSON conformance on 53-bit integers with default\n    support for 64-bit\n  * does not provide `load()` or `dump()` functions for reading from/writing to\n    file-like objects",
+    "candidate_short": "Python-bibliotek för JSON-tolkning",
+    "candidate_long": " Ett snabbt och korrekt Python-bibliotek för JSON med stöd för\n dataklasser, datum/tider och numpy. orjson är ett snabbt och korrekt\n JSON-bibliotek för Python. I prestandatester är det snabbast av\n Python-biblioteken för JSON och mer korrekt än standardbiblioteket\n json och andra tredjepartsbibliotek. Det serialiserar instanser av\n `dataclass`, `datetime`, numpy och UUID direkt.\n .\n Dess egenskaper och begränsningar jämfört med andra Python-bibliotek\n för JSON är följande:\n .\n  * serialiserar `dataclass`-instanser 40–50 gånger så snabbt som andra\n    bibliotek\n  * serialiserar `datetime`-, `date`- och `time`-instanser till RFC\n    3339-format,\n    till exempel ”1970-01-01T00:00:00+00:00”\n  * serialiserar `numpy.ndarray`-instanser 4–12 gånger så snabbt med 0.3x\n    så stor minnesåtgång som andra bibliotek\n  * skriver ut läsbar formatering 10–20 gånger så snabbt som\n    standardbiblioteket\n  * serialiserar till `bytes` i stället för `str` och kan därför inte ersätta\n    det\n    direkt\n  * serialiserar `str` utan att maskera Unicode till ASCII, till exempel ”好”\n    i stället för den maskerade Unicode-representationen \"\\\\\\u597d\"\n  * serialiserar `float` 10 gånger så snabbt och deserialiserar dubbelt så\n    snabbt som andra bibliotek\n  * serialiserar underklasser till `str`, `int`, `list` och `dict` direkt och\n    kräver\n    `default` för att ange hur andra typer ska serialiseras\n  * serialiserar godtyckliga typer med en `default`-funktion\n  * följer UTF-8 striktare och mer korrekt än standardbiblioteket\n  * följer JSON strikt genom att inte stödja Nan/Infinity/-Infinity\n  * har ett alternativ för strikt JSON-överensstämmelse för 53-bitars heltal\n    med standardstöd för 64 bitar\n  * tillhandahåller inte funktionerna `load()` eller `dump()` för läsning från\n    eller skrivning till filliknande objekt",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade samtliga prestandatal, typer, UTF-8- och JSON-begränsningar.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "64ea61daa5786efe18fabb958d6c9563fdd3f92d266cbc1ecd2052d62dd7e5cc",
+    "live_source_checked": true
+  },
+  {
+    "package": "libx11-protocol-perl",
+    "popcon_rank": 3837,
+    "description_id": 9271,
+    "description_md5": "75fadb6e1dc38862e7b9b20dc7d1d05a",
+    "source_sha256": "265820fdcab7d8d82f3369d4ee0c37b17349791b6dacc12148457f99e10313d3",
+    "original_short": "Perl module for the X Window System Protocol, version 11",
+    "original_long": "X11::Protocol is a client-side interface to the X11 Protocol (see X(1) for\n information about X11), allowing perl programs to display windows and\n graphics on X11 servers.",
+    "candidate_short": "Perl-modul för X Window System-protokollet, version 11",
+    "candidate_long": " X11::Protocol är ett klientgränssnitt till X11-protokollet (se X(1) för\n information om X11) som låter Perl-program visa fönster och grafik på\n X11-servrar.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade X11::Protocol, X(1) och klientfunktionen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "674663a09d0176d32f78602376d1694b225bbd1624cb17bd22cff8400c23984e",
+    "live_source_checked": true
+  },
+  {
+    "package": "libbz2-dev",
+    "popcon_rank": 3839,
+    "description_id": 261944,
+    "description_md5": "29019be384cd4282e28fdd9912de5585",
+    "source_sha256": "84ed63cfd48d0db82ad0747d26b3e0854c2e22c18bc197fc3e28406b713a2804",
+    "original_short": "high-quality block-sorting file compressor library - development",
+    "original_long": "Static libraries and include files for the bzip2 compressor library.\n .\n bzip2 is a freely available, patent free, data compressor.\n .\n bzip2 compresses files using the Burrows-Wheeler block-sorting text\n compression algorithm, and Huffman coding.  Compression is generally\n considerably better than that achieved by more conventional\n LZ77/LZ78-based compressors, and approaches the performance of the PPM\n family of statistical compressors.\n .\n The archive file format of bzip2 (.bz2) is incompatible with that of its\n predecessor, bzip (.bz).",
+    "candidate_short": "Bibliotek för högkvalitetskomprimering med blocksortering – utveckling",
+    "candidate_long": " Statiska bibliotek och inklusionsfiler för komprimeringsbiblioteket bzip2.\n .\n bzip2 är en fritt tillgänglig, patentfri datakomprimerare.\n .\n bzip2 komprimerar filer med textkomprimeringsalgoritmen Burrows-Wheeler med\n blocksortering och Huffman-kodning. Komprimeringen är i allmänhet betydligt\n bättre än med de mer konventionella LZ77/LZ78-komprimerarna och närmar sig\n komprimeringen hos PPM-familjen.\n .\n Arkivformatet för bzip2 (.bz2) är inkompatibelt med formatet för föregångaren\n bzip (.bz).",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade algoritmerna och skillnaden mellan .bz2 och .bz.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "0d701bcd9e14d358e6e0707978ac9a52f9f1324588bec1d14b08dbcbaad2973f",
+    "live_source_checked": true
+  },
+  {
+    "package": "attr",
+    "popcon_rank": 3842,
+    "description_id": 326757,
+    "description_md5": "e0f76006ab951dfb7b4c9663c8e328a4",
+    "source_sha256": "20db9a95d60d52ad8b0d2f4d41f7778f41ae2a8858ffa9e2c6fac1922693a6f5",
+    "original_short": "filesystem extended attributes handling - utilities",
+    "original_long": "A set of tools for manipulating extended attributes on filesystem objects,\n in particular getfattr(1) and setfattr(1).\n .\n An attr(1) command is also provided which is largely compatible with the\n SGI IRIX tool of the same name.",
+    "candidate_short": "Verktyg för hantering av utökade filsystemsattribut",
+    "candidate_long": " En uppsättning verktyg för att ändra utökade attribut på filsystemobjekt,\n särskilt getfattr(1) och setfattr(1).\n .\n Kommandot attr(1) medföljer också och är till stor del kompatibelt med SGI\n IRIX-verktyget med samma namn.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade kommandon och SGI IRIX-kompatibilitet.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "69a191f3b502e72905ef11ffeec2a998f4e1679dfddc092c1783c3354aa172a7",
+    "live_source_checked": true
+  },
+  {
+    "package": "libnetfilter-acct1",
+    "popcon_rank": 3846,
+    "description_id": 169919,
+    "description_md5": "2e8fdcf53053e61e9d723d6913b584b6",
+    "source_sha256": "c24492c3972f8857802e1ce3db211acdc247d264d36fa88def71640880d3db49",
+    "original_short": "Netfilter acct library",
+    "original_long": "libnetfilter_acct is a userspace library providing an interface to the\n extended netfilter accounting infrastructure.",
+    "candidate_short": "Bokföringsbibliotek för Netfilter",
+    "candidate_long": " libnetfilter_acct är ett bibliotek för användarrymden som tillhandahåller ett\n gränssnitt till den utökade infrastrukturen för bokföring i netfilter.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade bibliotekets gränssnitt och användarrymd.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "331aac4268f7299c577260d1262c151c0b554a8e3d38321e8d231538ba89bbaf",
+    "live_source_checked": true
+  },
+  {
+    "package": "libglusterfs0",
+    "popcon_rank": 3854,
+    "description_id": 266833,
+    "description_md5": "e193712a1326598b9106f58e985f3ef9",
+    "source_sha256": "f166e8b0ee02fd05888ce6a76fc6d05148c6153583051c729d14db0a4aa6be03",
+    "original_short": "GlusterFS shared library",
+    "original_long": "GlusterFS is a clustered file-system capable of scaling to several\n petabytes. It aggregates various storage bricks over Infiniband RDMA\n or TCP/IP interconnect into one large parallel network file\n system. GlusterFS is one of the most sophisticated file system in\n terms of features and extensibility. It borrows a powerful concept\n called Translators from GNU Hurd kernel. Much of the code in GlusterFS\n is in userspace and easily manageable.\n .\n This package contains libglusterfs.",
+    "candidate_short": "Delat bibliotek för GlusterFS",
+    "candidate_long": " GlusterFS är ett klustrat filsystem som kan skalas till flera petabyte. Det\n sammanför olika lagringsenheter över Infiniband RDMA eller TCP/IP till ett\n stort parallellt nätverksfilsystem. GlusterFS har många funktioner och är\n utbyggbart. Det lånar ett kraftfullt koncept kallat Translators från GNU\n Hurd-kärnan. Mycket av koden i GlusterFS körs i användarrymden och är lätt att\n hantera.\n .\n Paketet innehåller libglusterfs.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade skalning, sammankoppling och Translators.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "c57d0ff2e5e2cbcf3f0a8ec9d985b61d612c3d5ce1afb97b25636e8a6d4ae649",
+    "live_source_checked": true
+  },
+  {
+    "package": "libnet-smtp-ssl-perl",
+    "popcon_rank": 3858,
+    "description_id": 246994,
+    "description_md5": "878dc73994d66b0f60f21a051fb72bd0",
+    "source_sha256": "9ac13d5758636ea3dc9b832bc05854606d04f2891c62c683e7a42a9b357e67a9",
+    "original_short": "Perl module providing SSL support to Net::SMTP",
+    "original_long": "Net::SMTP::SSL implements the same API as Net::SMTP, but uses IO::Socket::SSL\n for its network operations. Due to the nature of Net::SMTP's new method, it is\n not overridden to make use of a default port for the SMTPS service. Perhaps\n future versions will be smart like that. Port 465 is usually what you want,\n and it's not a pain to specify that.\n .\n This package is deprecated. Net::SMTP (in perl core) has support for SMTP\n over SSL, and also for STARTTLS, since version 1.28 (included in Perl 5.22).",
+    "candidate_short": "Perl-modul som ger Net::SMTP stöd för SSL",
+    "candidate_long": " Net::SMTP::SSL implementerar samma API som Net::SMTP men använder\n IO::Socket::SSL för nätverkskommunikationen. På grund av hur den nya metoden i\n Net::SMTP fungerar åsidosätts den inte för att använda en standardport för\n SMTPS. Framtida versioner kanske kan göra det. Port 465 är vanligtvis vad man\n vill ha, och den är enkel att ange.\n .\n Paketet är föråldrat. Net::SMTP i Perls kärnbibliotek har stöd för SMTP över\n SSL och även för STARTTLS sedan version 1.28, som ingår i Perl 5.22.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade port 465, STARTTLS och versionsnumren.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "857678114a3ae9cd5043d6ae8a96aa73268beb88f9d0b77f32e0cbc42e9d14e7",
+    "live_source_checked": true
+  },
+  {
+    "package": "libnginx-mod-stream-geoip",
+    "popcon_rank": 3859,
+    "description_id": 276897,
+    "description_md5": "39b7da5ef1607467992a06519853ebe5",
+    "source_sha256": "6703502f295695782b49cb6f9e1408aeb889befab737ee47fa21e448c6b1ea76",
+    "original_short": "GeoIP Stream module for Nginx",
+    "original_long": "The ngx_stream_geoip module creates variables with values depending on the\n client IP address, using the precompiled MaxMind databases.\n .\n Those variables include country, region, city, latitude, longitude, postal\n code, etc.",
+    "candidate_short": "GeoIP-strömmodul för Nginx",
+    "candidate_long": " Modulen ngx_stream_geoip skapar variabler vars värden beror på klientens\n IP-adress med hjälp av MaxMinds förkompilerade databaser.\n .\n Variablerna omfattar bland annat land, region, stad, latitud, longitud och\n postnummer.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade modulnamnet, MaxMind och geografiska fält.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "8a726c04405f7038061b1ef6a400c9fae68f57da00f3c8ad0c20a17782b0e03d",
+    "live_source_checked": true
+  },
+  {
+    "package": "libtext-glob-perl",
+    "popcon_rank": 3867,
+    "description_id": 61935,
+    "description_md5": "b5f7820a20a5f1206b686dbe29f43f1d",
+    "source_sha256": "64c3ccd80de25cb413595f34ab8c3ab494305f40f5e364c7b2435dff970be9cf",
+    "original_short": "Perl module for matching globbing patterns against text",
+    "original_long": "Text::Glob implements glob(3) style matching that can be used to match\n against text, rather than fetching names from a filesystem.  If you\n want to do full file globbing use the File::Glob module instead.",
+    "candidate_short": "Perl-modul för matchning av globbmönster mot text",
+    "candidate_long": " Text::Glob implementerar matchning enligt glob(3) som kan användas för att\n matcha text utan att hämta namn från ett filsystem. Om du vill ha fullständig\n filglobbning använder du i stället modulen File::Glob.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade glob(3) och skillnaden mot File::Glob.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "68a731635b70fd3c4288eb3180e3056830dd8cdd7d8a1770404bbef13a30d5ef",
+    "live_source_checked": true
+  }
+]

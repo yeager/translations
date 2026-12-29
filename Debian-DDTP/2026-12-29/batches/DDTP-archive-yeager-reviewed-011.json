@@ -1,0 +1,293 @@
+[
+  {
+    "package": "mksh",
+    "popcon_rank": 5174,
+    "description_md5": "8e9213f79cc0277dd0b18cdca5b01e25",
+    "original_short": "MirBSD Korn Shell",
+    "original_long": "mksh is the successor of the Public Domain Korn shell (pdksh),\n a Bourne/POSIX compatible shell which is largely similar to the\n original AT&T Korn Shell (ksh88/ksh93).\n It includes bug fixes and feature improvements, in order to produce a\n modern, robust shell good for interactive and especially script use.\n mksh has UTF-8 support (in string operations and the Emacs editing\n mode). The code has been cleaned up and simplified, bugs fixed,\n standards compliance added, and several enhancements (for extended\n compatibility to other modern shells, as well as a couple of its\n own) are available.\n This shell is Debian Policy 10.4 compliant and works as /bin/sh on\n Debian systems (use the /bin/lksh executable) and is a good rescue\n and initrd shell (consider the /bin/mksh-static executable).\n .\n The mksh binary is a complete, full-featured shell. It provides a\n “consistent across all platforms” guarantee, using 32-bit integers\n for arithmetics, possibly deviating from POSIX.\n .\n The mksh-static binary is a version of mksh, linked against klibc,\n musl, or dietlibc (if they exist for that Debian architecture and\n are usable) and optimised for small code size, for example for use\n on initrd or initramfs images, installation or rescue systems.\n Except for omitting some features to be smaller, it is similar to\n the mksh binary otherwise. Note the exact feature set may differ\n depending on which C library was used to compile it.\n .\n The lksh binary is a script shell based on mksh intended to run old\n ksh88 and pdksh scripts, but not for interactive use. When used as\n /bin/sh it follows POSIX most closely, including use of the host’s\n “long” C data type for arithmetics. It also contains kludges so it\n can run as /bin/sh on Debian beyond what Policy dictates, to work\n around bugs in maintainer scripts and LSB init scripts shipped by\n many packages, such as including a rudimentary printf(1) builtin,\n permitting a shell function to be named stop overriding the default\n alias, more loose interpretation of shell extglobs, etc.\n .\n The /usr/lib/$DEB_HOST_MULTIARCH/bin/mksh-g binary is a debug build\n of mksh (with printf builtin and /bin/sh kludges) that is also built\n with ASan/UBSan if available. The package Suggests must be fulfilled\n for this binary. Use it to test only and not in production!\n .\n A sample ~/.mkshrc is included in /usr/share/doc/mksh/examples and\n provided as /etc/mkshrc conffile, which is sourced by another file\n /etc/skel/.mkshrc users are recommended to copy into their home.",
+    "source_sha256": "09a6e3e94f2a72147bb7802c403c88a84d02381e93532c4cd7f92f626292e71a",
+    "candidate_short": "MirBSD Korn-skal",
+    "candidate_paragraphs": [
+      "mksh är efterföljaren till Public Domain Korn shell (pdksh), ett Bourne/POSIX-kompatibelt skal som i stort sett liknar det ursprungliga AT&T Korn Shell (ksh88/ksh93). Det innehåller buggfixar och funktionsförbättringar för att skapa ett modernt, robust skal som är bra för interaktivt bruk och särskilt för skriptanvändning. mksh har stöd för UTF-8 (i strängoperationer och Emacs-redigeringsläget). Koden har rensats upp och förenklats, buggar har fixats, standardkompatibilitet har lagts till och flera förbättringar (för utökad kompatibilitet med andra moderna skal, samt ett par egna) finns tillgängliga. Detta skal är kompatibelt med Debian Policy 10.4 och fungerar som /bin/sh på Debian-system (använd den körbara filen /bin/lksh) och är ett bra räddnings- och initrd-skal (överväg den körbara filen /bin/mksh-static).",
+      "Mksh-binären är ett komplett skal med alla funktioner. Den garanterar ”konsistens över alla plattformar” och använder 32-bitars heltal för aritmetik, vilket eventuellt avviker från POSIX.",
+      "Binärfilen mksh-static är en version av mksh, länkad mot klibc, musl eller dietlibc (om de finns för den Debian-arkitekturen och är användbara) och optimerad för liten kodstorlek, till exempel för användning på initrd- eller initramfs-avbilder, installations- eller räddningssystem. Förutom att vissa funktioner har utelämnats för att göra den mindre, liknar den i övrigt binärfilen mksh. Observera att den exakta funktionsuppsättningen kan variera beroende på vilket C-bibliotek som användes för att kompilera den.",
+      "Lksh-binären är ett skriptskal baserat på mksh som är avsett att köra gamla ksh88- och pdksh-skript, men inte för interaktiv användning. När det används som /bin/sh följer det POSIX mest noggrant, inklusive användning av värdens \"långa\" C-datatyp för aritmetik. Det innehåller också kludges så att det kan köras som /bin/sh på Debian utöver vad Policy föreskriver, för att kringgå buggar i underhållsskript och LSB-initskript som levereras av många paket, såsom att inkludera en rudimentär inbyggd printf(1), tillåta att en shellfunktion namnges stop och åsidosätter standardaliaset, en mer fri tolkning av shell extglobs, etc.",
+      "Binärfilen /usr/lib/$DEB_HOST_MULTIARCH/bin/mksh-g är en felsökningsversion av mksh, med inbyggd printf och /bin/sh-anpassningar, som även byggs med ASan/UBSan när det är tillgängligt. Paketets Suggests-beroenden måste vara uppfyllda för denna binärfil. Använd den endast för testning, inte i produktion!",
+      "Ett exempel på ~/.mkshrc finns i /usr/share/doc/mksh/examples och tillhandahålls som /etc/mkshrc conffile, som hämtas från en annan fil /etc/skel/.mkshrc. Användare rekommenderas att kopiera den till sin hemkatalog."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "mksh is the successor of the Public Domain Korn shell (pdksh), a Bourne/POSIX compatible shell which is largely similar to the original AT&T Korn Shell (ksh88/ksh93). It includes bug fixes and feature improvements, in order to produce a modern, robust shell good for interactive and especially script use. mksh has UTF-8 support (in string operations and the Emacs editing mode). The code has been cleaned up and simplified, bugs fixed, standards compliance added, and several enhancements (for extended compatibility to other modern shells, as well as a couple of its own) are available. This shell is Debian Policy 10.4 compliant and works as /bin/sh on Debian systems (use the /bin/lksh executable) and is a good rescue and initrd shell (consider the /bin/mksh-static executable).",
+      "The mksh binary is a complete, full-featured shell. It provides a “consistent across all platforms” guarantee, using 32-bit integers for arithmetics, possibly deviating from POSIX.",
+      "The mksh-static binary is a version of mksh, linked against klibc, musl, or dietlibc (if they exist for that Debian architecture and are usable) and optimised for small code size, for example for use on initrd or initramfs images, installation or rescue systems. Except for omitting some features to be smaller, it is similar to the mksh binary otherwise. Note the exact feature set may differ depending on which C library was used to compile it.",
+      "The lksh binary is a script shell based on mksh intended to run old ksh88 and pdksh scripts, but not for interactive use. When used as /bin/sh it follows POSIX most closely, including use of the host’s “long” C data type for arithmetics. It also contains kludges so it can run as /bin/sh on Debian beyond what Policy dictates, to work around bugs in maintainer scripts and LSB init scripts shipped by many packages, such as including a rudimentary printf(1) builtin, permitting a shell function to be named stop overriding the default alias, more loose interpretation of shell extglobs, etc.",
+      "The /usr/lib/$DEB_HOST_MULTIARCH/bin/mksh-g binary is a debug build of mksh (with printf builtin and /bin/sh kludges) that is also built with ASan/UBSan if available. The package Suggests must be fulfilled for this binary. Use it to test only and not in production!",
+      "A sample ~/.mkshrc is included in /usr/share/doc/mksh/examples and provided as /etc/mkshrc conffile, which is sourced by another file /etc/skel/.mkshrc users are recommended to copy into their home."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " mksh är efterföljaren till Public Domain Korn-skalet (pdksh), ett\n Bourne/POSIX-kompatibelt skal som i stort liknar det ursprungliga AT&T\n Korn-skalet (ksh88/ksh93). Det innehåller felrättningar och förbättringar för\n att ge ett modernt, robust skal för interaktiv användning och framför allt för\n skript. mksh har stöd för UTF-8 i strängoperationer och i\n Emacs-redigeringsläget. Koden har rensats och förenklats, fel har rättats,\n standardefterlevnad har lagts till och flera förbättringar finns för utökad\n kompatibilitet med andra moderna skal, liksom några egna funktioner. Skalet\n uppfyller Debian Policy 10.4 och fungerar som /bin/sh på Debiansystem med den\n körbara filen /bin/lksh. Det fungerar också bra som räddnings- och\n initrd-skal, då med /bin/mksh-static.\n .\n Binärfilen mksh är ett komplett skal med full funktionalitet. Det garanterar\n enhetligt beteende på alla plattformar genom att använda 32-bitars heltal för\n aritmetik, vilket kan avvika från POSIX.\n .\n Binärfilen mksh-static är en version av mksh länkad mot klibc, musl eller\n dietlibc, om de finns för Debianarkitekturen och kan användas. Den är\n optimerad för liten kodstorlek, exempelvis för initrd- eller\n initramfs-avbilder och installations- eller räddningssystem. Förutom att vissa\n funktioner utelämnats för att minska storleken liknar den annars mksh. Den\n exakta funktionsuppsättningen kan variera beroende på vilket C-bibliotek som\n användes vid kompileringen.\n .\n Binärfilen lksh är ett skriptskal baserat på mksh, avsett för gamla ksh88- och\n pdksh-skript och inte för interaktiv användning. Som /bin/sh följer det POSIX\n så nära som möjligt, inklusive värddatorns C-datatyp ”long” för aritmetik. Det\n innehåller också speciallösningar för att kunna fungera som /bin/sh på Debian\n utöver vad policyn föreskriver och kringgå fel i underhållsskript och\n LSB-init-skript som levereras av många paket. Exempel är en enkel inbyggd\n printf(1), stöd för att låta en skalfunktion heta stop och åsidosätta\n standardaliaset samt friare tolkning av utökade skalmönster.\n .\n Binärfilen /usr/lib/$DEB_HOST_MULTIARCH/bin/mksh-g är en felsökningsversion av\n mksh med inbyggd printf och speciallösningar för /bin/sh. Den byggs även med\n ASan/UBSan om de finns tillgängliga. Paketets Suggests-beroenden måste vara\n uppfyllda för denna binärfil. Använd den endast för testning, aldrig i\n produktion!\n .\n Ett exempel på ~/.mkshrc finns i /usr/share/doc/mksh/examples och\n tillhandahålls som konfigurationsfilen /etc/mkshrc. Den läses in av\n /etc/skel/.mkshrc, som användare rekommenderas att kopiera till sin\n hemkatalog.",
+    "description_id": 319656,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "pax",
+    "popcon_rank": 5270,
+    "description_md5": "6a13dcd72d0208af12f4a865635b9dac",
+    "original_short": "Portable Archive Interchange (cpio, pax, tar)",
+    "original_long": "paxtar is an implementation of an archiving utility that reads\n and writes several formats - traditional ones, the extended\n formats specified in IEEE 1003.1, and the ar(5) format used\n by deb(5) packages (MirBSD specific paxtar extension). The\n pax interface was designed by IEEE 1003.2 as a compromise in\n the chronic controversy over which of tar or cpio is best, but\n this implementation offers paxcpio and paxtar for easy calling.\n .\n This is the MirBSD paxtar implementation supporting the formats\n ar, bcpio, cpio, SVR4 cpio with and without CRC, old tar, and\n ustar, but not the format known as pax yet. It has extensions\n for removing non-numerical user and group IDs from the archive,\n storing hardlinked files only once, setting ownership to the\n superuser, anonymising inode and device information, changing\n the mtime to zero, and producing GNU tar compatible trailing\n slashes on ustar directory nodes. Its \"ar\" format is suitable\n for operating on *.deb files, unlike that of GNU binutils.\n .\n Note that ACLs and Extended Attributes are not supported.",
+    "source_sha256": "401423c56392a34831fa47e33b227717b16d0405e2ddfcb7b40cc9475db85097",
+    "candidate_short": "Portabelt arkivutbyte (cpio, pax, tar)",
+    "candidate_paragraphs": [
+      "paxtar är en implementering av ett arkiveringsverktyg som läser och skriver flera format – traditionella format, de utökade format som specificeras i IEEE 1003.1 och ar(5)-formatet som används av deb(5)-paket (MirBSD-specifik paxtar-förlängning). Pax-gränssnittet utformades av IEEE 1003.2 som en kompromiss i den kroniska kontroversen om vilket av tar eller cpio som är bäst, men denna implementering erbjuder paxcpio och paxtar för enkel anropning.",
+      "Detta är MirBSD:s paxtar-implementering som stöder formaten ar, bcpio, cpio, SVR4 cpio med och utan CRC, gammal tar och ustar, men ännu inte formatet som kallas pax. Den har tillägg för att ta bort icke-numeriska användar- och grupp-ID:n från arkivet, lagra hårdkopplade filer endast en gång, ställa in äganderätten till superanvändaren, anonymisera inode- och enhetsinformation, ändra mtime till noll och producera GNU tar-kompatibla avslutande snedstreck på ustar-katalognoder. Dess \"ar\"-format är lämpligt för att arbeta med *.deb-filer, till skillnad från GNU binutils.",
+      "Observera att ACL och utökade attribut inte stöds."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "paxtar is an implementation of an archiving utility that reads and writes several formats - traditional ones, the extended formats specified in IEEE 1003.1, and the ar(5) format used by deb(5) packages (MirBSD specific paxtar extension). The pax interface was designed by IEEE 1003.2 as a compromise in the chronic controversy over which of tar or cpio is best, but this implementation offers paxcpio and paxtar for easy calling.",
+      "This is the MirBSD paxtar implementation supporting the formats ar, bcpio, cpio, SVR4 cpio with and without CRC, old tar, and ustar, but not the format known as pax yet. It has extensions for removing non-numerical user and group IDs from the archive, storing hardlinked files only once, setting ownership to the superuser, anonymising inode and device information, changing the mtime to zero, and producing GNU tar compatible trailing slashes on ustar directory nodes. Its \"ar\" format is suitable for operating on *.deb files, unlike that of GNU binutils.",
+      "Note that ACLs and Extended Attributes are not supported."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " paxtar är en implementation av ett arkiveringsverktyg som läser och skriver\n flera format, både traditionella format, de utökade format som anges i IEEE\n 1003.1 och ar(5)-formatet som används av deb(5)-paket (en MirBSD-specifik\n paxtar-utökning). Gränssnittet pax utformades enligt IEEE 1003.2 som en\n kompromiss i den långvariga debatten om vilket som är bäst, tar eller cpio.\n Denna implementation erbjuder dock paxcpio och paxtar för enkel anropning.\n .\n Detta är MirBSD:s paxtar-implementation. Den stöder formaten ar, bcpio, cpio,\n SVR4 cpio med och utan CRC, äldre tar och ustar, men ännu inte formatet pax.\n Utökningarna kan ta bort icke-numeriska användar- och grupp-ID:n från arkivet,\n lagra hårdlänkade filer bara en gång, sätta superanvändaren som ägare,\n anonymisera inode- och enhetsinformation, sätta mtime till noll och skapa\n avslutande snedstreck på ustar-katalogposter som är kompatibla med GNU tar.\n Dess ar-format lämpar sig för hantering av *.deb-filer, till skillnad från GNU\n binutils variant.\n .\n Observera att ACL och utökade attribut inte stöds.",
+    "description_id": 267811,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "ruby-unicode",
+    "popcon_rank": 5397,
+    "description_md5": "48f81e23b93767d211e2e531e945b22a",
+    "original_short": "Unicode string manipulation library for Ruby",
+    "original_long": "This library includes functionality for Unicode string manipulation.\n .\n This library is based on UAX #15 Unicode Normalization Forms.\n .\n http://www.unicode.org/unicode/reports/tr15/",
+    "source_sha256": "648789cd16d9873386cacd754cda5fe36fcbcf59621e97d09ffc5de2aec70a6c",
+    "candidate_short": "Bibliotek för hantering av Unicode-strängar i Ruby",
+    "candidate_paragraphs": [
+      "Detta bibliotek innehåller funktioner för Unicode-stränghantering.",
+      "Detta bibliotek baseras på UAX #15 Unicode Normalization Forms.",
+      "http://www.unicode.org/unicode/reports/tr15/"
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "This library includes functionality for Unicode string manipulation.",
+      "This library is based on UAX #15 Unicode Normalization Forms.",
+      "http://www.unicode.org/unicode/reports/tr15/"
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Detta bibliotek innehåller funktioner för hantering av Unicode-strängar.\n .\n Biblioteket bygger på UAX nr 15, Unicode Normalization Forms.\n .\n http://www.unicode.org/unicode/reports/tr15/",
+    "description_id": 214042,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "python3-django",
+    "popcon_rank": 5422,
+    "description_md5": "efe2f6ec2ae89851c710c280956fa785",
+    "original_short": "High-level Python web development framework",
+    "original_long": "Django is a high-level web application framework that loosely follows the\n model-view-controller design pattern.\n .\n Python's equivalent to Ruby on Rails, Django lets you build complex\n data-driven websites quickly and easily - Django focuses on automating as much\n as possible and adhering to the \"Don't Repeat Yourself\" (DRY) principle.\n .\n Django additionally emphasizes reusability and \"pluggability\" of components;\n many generic third-party \"applications\" are available to enhance projects or\n to simply to reduce development time even further.\n .\n Notable features include:\n  * An object-relational mapper (ORM)\n  * Automatic admin interface\n  * Elegant URL dispatcher\n  * Form serialization and validation system\n  * Templating system\n  * Lightweight, standalone web server for development and testing\n  * Internationalization support\n  * Testing framework and client",
+    "source_sha256": "a13b5e86b8e2ea13d241b10f69f8a0df09bba19b4107d57f7b76e4af3a5be991",
+    "candidate_short": "Webbramverk på hög nivå för Python",
+    "candidate_paragraphs": [
+      "Django är ett högnivåramverk för webbapplikationer som i stort sett följer designmönstret modell-vy-kontroller.",
+      "Django är Pythons motsvarighet till Ruby on Rails och låter dig snabbt och enkelt bygga komplexa datadrivna webbplatser. Django fokuserar på att automatisera så mycket som möjligt och följa principen \"Don't Repeat Yourself\" (DRY).",
+      "Django lägger dessutom stor vikt vid komponenternas återanvändbarhet och \"pluggbarhet\". Det finns många generiska \"applikationer\" från tredje part som kan användas för att förbättra projekt eller helt enkelt för att ytterligare minska utvecklingstiden.",
+      "Viktiga funktioner inkluderar: * En objektrelaterad mappare (ORM) * Automatiskt administratörsgränssnitt * Elegant URL-dispatcher * Formulärserialisering och valideringssystem * Mallningssystem * Lättviktig, fristående webbserver för utveckling och testning * Stöd för internationalisering * Testramverk och klient"
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "Django is a high-level web application framework that loosely follows the model-view-controller design pattern.",
+      "Python's equivalent to Ruby on Rails, Django lets you build complex data-driven websites quickly and easily - Django focuses on automating as much as possible and adhering to the \"Don't Repeat Yourself\" (DRY) principle.",
+      "Django additionally emphasizes reusability and \"pluggability\" of components; many generic third-party \"applications\" are available to enhance projects or to simply to reduce development time even further.",
+      "Notable features include: * An object-relational mapper (ORM) * Automatic admin interface * Elegant URL dispatcher * Form serialization and validation system * Templating system * Lightweight, standalone web server for development and testing * Internationalization support * Testing framework and client"
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Django är ett ramverk på hög nivå för webbapplikationer som i stora drag\n följer designmönstret modell–vy–styrenhet.\n .\n Django är Pythons motsvarighet till Ruby on Rails och låter dig snabbt och\n enkelt bygga komplexa, datadrivna webbplatser. Django fokuserar på att\n automatisera så mycket som möjligt och följa principen ”Don’t Repeat Yourself”\n (DRY).\n .\n Django betonar också återanvändbarhet och möjligheten att byta ut komponenter.\n Många allmänna tredjepartsapplikationer finns för att utöka projekt eller helt\n enkelt minska utvecklingstiden ytterligare.\n .\n Bland funktionerna finns\n   * objekt-relationell mappning (ORM)\n   * automatiskt administrationsgränssnitt\n   * elegant URL-dirigering\n   * system för formulärserialisering och validering\n   * mallsystem\n   * lättviktig fristående webbserver för utveckling och testning\n   * stöd för internationalisering\n   * testramverk och klient",
+    "description_id": 56981,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "xfce4-xkb-plugin",
+    "popcon_rank": 5542,
+    "description_md5": "dfb6f250975b1625cdc74cf20ec31a58",
+    "original_short": "xkb layout switch plugin for the Xfce4 panel",
+    "original_long": "The xkb plugin shows you the current keyboard layout and allows you to\n switch to different defined layouts.\n .\n The plugin itself cannot be used for defining the keyboard\n layouts one wants to use, this is done the XKB way - either\n in your X config or by setxkbmap tool.",
+    "source_sha256": "0f12555848a0700721fa183e79a258198c2441ff826bf366a469322285733afb",
+    "candidate_short": "Plugin för byte av XKB-layout i Xfce4-panelen",
+    "candidate_paragraphs": [
+      "Plugin-programmet xkb visar det aktuella tangentbordslayoutet och låter dig växla till olika definierade layouter.",
+      "Plugin-programmet i sig kan inte användas för att definiera de tangentbordslayouter man vill använda, detta görs på XKB-sättet – antingen i din X-konfiguration eller med verktyget setxkbmap."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "The xkb plugin shows you the current keyboard layout and allows you to switch to different defined layouts.",
+      "The plugin itself cannot be used for defining the keyboard layouts one wants to use, this is done the XKB way - either in your X config or by setxkbmap tool."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " xkb-pluginet visar den aktuella tangentbordslayouten och låter dig växla\n mellan olika definierade layouter.\n .\n Själva pluginet kan inte användas för att definiera önskade\n tangentbordslayouter. Det görs på XKB:s vanliga sätt, antingen i\n X-konfigurationen eller med verktyget setxkbmap.",
+    "description_id": 56326,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "r-cran-sass",
+    "popcon_rank": 5633,
+    "description_md5": "1c80bd87b8d5598cf5d40aea7876c182",
+    "original_short": "Syntactically Awesome Style Sheets ('Sass')",
+    "original_long": "An 'SCSS' compiler, powered by the 'LibSass' library. With this,\n R developers can use variables, inheritance, and functions to generate\n dynamic style sheets. The package uses the 'Sass CSS' extension language,\n which is stable, powerful, and CSS compatible.",
+    "source_sha256": "8f37e1d6c30180261752b1f483aeb6d1f0fcbdb74a62eeacb4f0e9fb852d3c62",
+    "candidate_short": "Syntactically Awesome Style Sheets (Sass)",
+    "candidate_paragraphs": [
+      "En SCSS-kompilator som drivs av biblioteket LibSass. Med denna kan R-utvecklare använda variabler, arv och funktioner för att generera dynamiska stilmallar. Paketet använder tilläggsspråket Sass CSS, som är stabilt, kraftfullt och kompatibelt med CSS."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "An 'SCSS' compiler, powered by the 'LibSass' library. With this, R developers can use variables, inheritance, and functions to generate dynamic style sheets. The package uses the 'Sass CSS' extension language, which is stable, powerful, and CSS compatible."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " En SCSS-kompilator som använder biblioteket LibSass. Med den kan R-utvecklare\n använda variabler, arv och funktioner för att skapa dynamiska stilmallar.\n Paketet använder tilläggsspråket Sass CSS, som är stabilt, kraftfullt och\n kompatibelt med CSS.",
+    "description_id": 322830,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "apt-transport-https",
+    "popcon_rank": 5724,
+    "description_md5": "42fb3fe23b1b826709a68809c25a3897",
+    "original_short": "transitional package for https support",
+    "original_long": "This is a dummy transitional package - https support has been moved into\n the apt package in 1.5. It can be safely removed.",
+    "source_sha256": "c80cf2dab464ef02bcbf1cf47227fb174a1540a5ffcc65238843d0f079fc984f",
+    "candidate_short": "Övergångspaket för https-stöd",
+    "candidate_paragraphs": [
+      "Det här är ett dummy-övergångspaket – https-stöd har flyttats till apt-paketet i 1.5. Det kan säkert tas bort."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "This is a dummy transitional package - https support has been moved into the apt package in 1.5. It can be safely removed."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Detta är ett tomt övergångspaket. Stödet för https flyttades till paketet apt\n i version 1.5. Det kan tas bort utan problem.",
+    "description_id": 254932,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "ssmtp",
+    "popcon_rank": 5802,
+    "description_md5": "1a0ad197e535fe60ac8fbc4d6ec74458",
+    "original_short": "extremely simple MTA to get mail off the system to a mail hub",
+    "original_long": "A secure, effective and simple way of getting mail off a system to your\n mail hub. It contains no suid-binaries or other dangerous things - no mail\n spool to poke around in, and no daemons running in the background. Mail is\n simply forwarded to the configured mailhost. Extremely easy configuration.\n .\n WARNING: the above is all it does; it does not receive mail, expand aliases\n or manage a queue. That belongs on a mail hub with a system administrator.",
+    "source_sha256": "7fdb1916ac8dd07b708d0c41878407a07ece4f6d7055552acd641587bf61fd03",
+    "candidate_short": "Mycket enkel MTA för att vidarebefordra e-post till en e-posthubb",
+    "candidate_paragraphs": [
+      "Ett säkert, effektivt och enkelt sätt att överföra e-post från ett system till din e-posthubb. Det innehåller inga suid-binärer eller andra farliga saker – ingen e-postspool att rota i och inga daemoner som körs i bakgrunden. E-posten vidarebefordras helt enkelt till den konfigurerade e-posthosten. Extremt enkel konfiguration.",
+      "VARNING: ovanstående är allt den gör; den tar inte emot e-post, utökar alias eller hanterar köer. Det hör hemma på en e-posthubb med en systemadministratör."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "A secure, effective and simple way of getting mail off a system to your mail hub. It contains no suid-binaries or other dangerous things - no mail spool to poke around in, and no daemons running in the background. Mail is simply forwarded to the configured mailhost. Extremely easy configuration.",
+      "WARNING: the above is all it does; it does not receive mail, expand aliases or manage a queue. That belongs on a mail hub with a system administrator."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " Ett säkert, effektivt och enkelt sätt att skicka e-post från ett system till\n dess e-posthubb. Det innehåller inga suid-binärfiler eller andra farliga\n saker. Det finns ingen e-postkö att rota i och inga demoner som körs i\n bakgrunden. E-post vidarebefordras helt enkelt till den konfigurerade\n e-postvärden. Konfigurationen är mycket enkel.\n .\n WARNING: Varning. Det ovanstående är allt det gör. Det tar inte emot e-post,\n expanderar inte alias och hanterar ingen kö. Det hör hemma på en e-posthubb\n med en systemadministratör.",
+    "description_id": 13295,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  },
+  {
+    "package": "libyaml-perl",
+    "popcon_rank": 5923,
+    "description_md5": "207c6e42686e3356a6c6e3a975e92075",
+    "original_short": "YAML Ain't Markup Language",
+    "original_long": "YAML is a generic data serialization language that is optimized for human\n readability. It can be used to express the data structures of most modern\n programming languages (including Perl, of course). YAML supports Unicode\n and there are implementations of the parser in many different languages,\n making it a rather portable serialization format.\n .\n Please note that the YAML module is currently a deprecated implementation\n in Pure Perl, which is probably slow on your system. The authors intend\n to change it to just be a front-end interface module for various YAML\n implementations. For now, YAML::Any is a module provided for this purpose,\n which simply selects the best YAML implementation available.",
+    "source_sha256": "e8695af3f607f89b340c92e10580b62f622be8e4c1a2d365418fcebeafa16546",
+    "candidate_short": "YAML Ain’t Markup Language",
+    "candidate_paragraphs": [
+      "YAML är ett generellt språk för dataserialisering som är optimerat för mänsklig läsbarhet. Det kan uttrycka datastrukturerna i de flesta moderna programmeringsspråk, inklusive Perl. YAML stöder Unicode och det finns tolkimplementationer på många språk, vilket gör det till ett tämligen portabelt serialiseringsformat.",
+      "Observera att YAML-modulen för närvarande är en föråldrad implementation i ren Perl som sannolikt är långsam på systemet. Författarna avser att göra den till enbart en gränssnittsmodul för olika YAML-implementationer. Tills vidare tillhandahålls YAML::Any för detta ändamål och väljer enkelt den bästa tillgängliga YAML-implementationen."
+    ],
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "provenance": "signed_forky_archive_and_ubuntu_export",
+    "live_source_checked": true,
+    "advisory_only": true,
+    "submitted": false,
+    "approved": false,
+    "original_paragraphs": [
+      "YAML is a generic data serialization language that is optimized for human readability. It can be used to express the data structures of most modern programming languages (including Perl, of course). YAML supports Unicode and there are implementations of the parser in many different languages, making it a rather portable serialization format.",
+      "Please note that the YAML module is currently a deprecated implementation in Pure Perl, which is probably slow on your system. The authors intend to change it to just be a front-end interface module for various YAML implementations. For now, YAML::Any is a module provided for this purpose, which simply selects the best YAML implementation available."
+    ],
+    "language_checked": true,
+    "second_pass_checked": false,
+    "candidate_long": " YAML är ett allmänt språk för dataserialisering som är optimerat för att vara\n lättläst för människor. Det kan användas för att uttrycka datastrukturer i de\n flesta moderna programspråk, däribland Perl. YAML stöder Unicode och det finns\n parserimplementationer i många språk, vilket gör formatet relativt portabelt.\n .\n Observera att YAML-modulen för närvarande är en föråldrad implementation helt\n i Perl, som sannolikt är långsam på ditt system. Författarna avser att ändra\n den till enbart ett gränssnitt till olika YAML-implementationer. Tills vidare\n finns modulen YAML::Any för detta ändamål och väljer helt enkelt den bästa\n tillgängliga YAML-implementationen.",
+    "description_id": 61163,
+    "review_stage": "yeager_local",
+    "review_note": "Manuell jämförelse med engelsk källtext. Separat Malin-granskning återstår."
+  }
+]

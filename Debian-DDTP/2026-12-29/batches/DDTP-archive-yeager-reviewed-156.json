@@ -1,0 +1,202 @@
+[
+  {
+    "package": "python3-venv",
+    "popcon_rank": 4188,
+    "description_id": 326671,
+    "description_md5": "1190213132ff3b0aad86e1a7eaea8066",
+    "source_sha256": "8d2012595bfd946e3c34091197ff30599e9658f9f8244b65a58cf5761be79c0f",
+    "original_short": "venv module for python3 (default python3 version)",
+    "original_long": "This package contains the venv module for the Python language (default python3\n version).\n .\n The venv module provides support for creating lightweight \"virtual\n environments\" with their own site directories, optionally isolated from system\n site directories. Each virtual environment has its own Python binary (which\n matches the version of the binary that was used to create this environment)\n and can have its own independent set of installed Python packages in its site\n directories.\n .\n This package is a dependency package, which depends on Debian's default\n Python 3 version's venv module (currently v3.14).",
+    "candidate_short": "venv-modul för Python 3 (standardversionen)",
+    "candidate_long": " Paketet innehåller modulen venv för Python (standardversionen av python3).\n .\n Modulen venv ger stöd för att skapa lätta ”virtuella miljöer” med egna\n site-kataloger, vid behov isolerade från systemets site-kataloger. Varje\n virtuell miljö har en egen Python-binärfil som motsvarar versionen av den\n binärfil som användes för att skapa miljön och kan ha en egen oberoende\n uppsättning installerade Python-paket i sina site-kataloger.\n .\n Detta är ett beroendepaket som beror på venv-modulen för Debians\n standardversion av Python 3, för närvarande v3.14.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade isolering, binärversion och v3.14.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "b29111088aeb6da2e28963753b78b6a6fc6cf8467c5b07d6658b75f4bb596d9f",
+    "live_source_checked": true
+  },
+  {
+    "package": "python3-parso",
+    "popcon_rank": 4189,
+    "description_id": 255962,
+    "description_md5": "e635c0ee32596f7972cf7149e68ca563",
+    "source_sha256": "166548fecfed6ba85a2a718dcbcb57731dd0b939cc206a6e8c1f283d0a692578",
+    "original_short": "Python parser that supports error recovery - Python 3.X",
+    "original_long": "Parso is a Python parser that supports error recovery and round-trip parsing\n for different Python versions (in multiple Python versions). Parso is also able\n to list multiple syntax errors in your Python file.\n .\n Parso has been battle-tested by jedi. It was pulled out of jedi to be useful\n for other projects as well.\n .\n Parso consists of a small API to parse Python and analyse the syntax tree.\n .\n A simple example:\n .\n  >>> import parso\n  >>> module = parso.parse('hello + 1', version=\"3.6\")\n  >>> expr = module.children[0]\n  >>> expr\n  PythonNode(arith_expr, [<Name: hello@1,0>, <Operator: +>, <Number: 1>])\n  >>> print(expr.get_code())\n  hello + 1\n  >>> name = expr.children[0]\n  >>> name\n  <Name: hello@1,0>\n  >>> name.end_pos\n  (1, 5)\n  >>> expr.end_pos\n  (1, 9)\n .\n To list multiple issues:\n .\n  >>> grammar = parso.load_grammar()\n  >>> module = grammar.parse('foo +\\nbar\\ncontinue')\n  >>> error1, error2 = grammar.iter_errors(module)\n  >>> error1.message\n  'SyntaxError: invalid syntax'\n  >>> error2.message\n  \"SyntaxError: 'continue' not properly in loop\"",
+    "candidate_short": "Python-tolk med felåterhämtning – Python 3.x",
+    "candidate_long": " Parso är en Python-tolk som stöder felåterhämtning och tur- och returtolkning\n för olika Python-versioner i flera Python-versioner. Parso kan också lista\n flera syntaxfel i din Python-fil.\n .\n Parso har testats grundligt av jedi. Det bröts ut ur jedi för att vara\n användbart även för andra projekt.\n .\n Parso består av ett litet API för att tolka Python och analysera syntaxträdet.\n .\n Ett enkelt exempel:\n .\n   >>> import parso\n  >>> module = parso.parse('hello + 1', version=\"3.6\")\n  >>> expr = module.children[0]\n  >>> expr\n  PythonNode(arith_expr, [<Name: hello@1,0>, <Operator: +>, <Number: 1>])\n  >>> print(expr.get_code())\n  hello + 1\n  >>> name = expr.children[0]\n  >>> name\n  <Name: hello@1,0>\n  >>> name.end_pos\n  (1, 5)\n  >>> expr.end_pos\n  (1, 9)\n .\n För att lista flera problem:\n .\n   >>> grammar = parso.load_grammar()\n  >>> module = grammar.parse('foo +\\nbar\\ncontinue')\n  >>> error1, error2 = grammar.iter_errors(module)\n  >>> error1.message\n  'SyntaxError: invalid syntax'\n  >>> error2.message\n  \"SyntaxError: 'continue' not properly in loop\"",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade felåterhämtningen och att kodexemplen bevarats.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "fe9708a28406342b58a89730d67a02590f94a46ef694a1846abbdf989bb551d1",
+    "live_source_checked": true
+  },
+  {
+    "package": "libxcb-imdkit1",
+    "popcon_rank": 4192,
+    "description_id": 265291,
+    "description_md5": "34fc702888d3c88c473230cf42e180ce",
+    "source_sha256": "17e64825b98d42e1193b284b2ff2aa467c1b38f9eeda7b592486c5466c7963a8",
+    "original_short": "XIM protocol implementation in XCB",
+    "original_long": "xcb-imdkit is an implementation of XIM protocol in XCB.\n Comparing with the implementation of IMDkit with Xlib and\n xim inside Xlib, it has less memory foot print, better performance\n and safer on malformed client.\n .\n It doesn't have complete protocol support though since some part of\n the protocol is never used.\n .\n This package provides shared library of xcb-imdkit.",
+    "candidate_short": "XIM-protokollimplementation i XCB",
+    "candidate_long": " xcb-imdkit är en implementation av XIM-protokollet i XCB. Jämfört med IMDkits\n implementation med Xlib och XIM inuti Xlib använder det mindre minne, ger\n bättre prestanda och är säkrare vid felaktigt utformade klienter.\n .\n Det har dock inte fullständigt protokollstöd eftersom vissa delar av\n protokollet aldrig används.\n .\n Paketet innehåller det delade biblioteket för xcb-imdkit.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade XIM, XCB och begränsat protokollstöd.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "3288239f77bb6153c2177379c6d428cb69f07cadc612d7327dfb2797c836961e",
+    "live_source_checked": true
+  },
+  {
+    "package": "fonts-adwaita",
+    "popcon_rank": 4197,
+    "description_id": 325255,
+    "description_md5": "9ad2d51f3166732b2d11735fdb4003f2",
+    "source_sha256": "4b6d937c0d3714bc4a47560ba0878b5e97c762db1105a86d5467ed22d411630d",
+    "original_short": "Adwaita Fonts Collection",
+    "original_long": "This metapackage installs available Adwaita font families that are\n currently buildable in Debian.",
+    "candidate_short": "Adwaita-teckensnittssamling",
+    "candidate_long": " Detta metapaket installerar de tillgängliga Adwaita-teckensnittsfamiljer som\n för närvarande kan byggas i Debian.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade metapaketet och tillgängligheten i Debian.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "582d919e95e771f184ca81c01c2504704f647a3a23c252dcd886b2319357c2f4",
+    "live_source_checked": true
+  },
+  {
+    "package": "cron-apt",
+    "popcon_rank": 4208,
+    "description_id": 51390,
+    "description_md5": "2e64c2fc7f0c5ac0fd844be065a8a152",
+    "source_sha256": "7a1b3ae5b9e597da5b84d7d10b4d7eb8b7218be1295dbcf4b5cd4b88dc38aae7",
+    "original_short": "automatic update of packages using apt-get",
+    "original_long": "Contains a tool that is run by a cron job at regular intervals. By default it\n just updates the package list and downloads new packages without installing.\n You can instruct it to run anything that you can do with apt-get\n (or aptitude).\n .\n It can optionally send mail to the system administrator on errors, log\n to syslog or a separate log file.\n .\n Observe that this tool may be a security risk, so you should not set it\n to do more than necessary. Automatic upgrade of all packages is NOT\n recommended unless you are in full control of the package repository.",
+    "candidate_short": "Automatisk paketuppdatering med apt-get",
+    "candidate_long": " Innehåller ett verktyg som körs av ett cron-jobb med jämna mellanrum. Som\n standard uppdaterar det bara paketlistan och hämtar nya paket utan att\n installera dem. Du kan instruera det att köra allt du kan göra med apt-get\n eller aptitude.\n .\n Det kan valfritt skicka e-post till systemadministratören vid fel och logga\n till syslog eller en separat loggfil.\n .\n Observera att verktyget kan innebära en säkerhetsrisk, så du bör inte ställa\n in det på att göra mer än nödvändigt. Automatisk uppgradering av alla paket\n rekommenderas inte (NOT i källtexten) om du inte har full kontroll över\n paketförrådet.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade standardbeteendet, loggning och säkerhetsvarningen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "fb67f9a4eccafa86194117d5fab012e5152be4649a08e0b33f562de84928efa2",
+    "live_source_checked": true
+  },
+  {
+    "package": "libmime-tools-perl",
+    "popcon_rank": 4213,
+    "description_id": 236785,
+    "description_md5": "e50d756cb8a40537b678f7dfac0f3fd7",
+    "source_sha256": "2bc1dfd3475f7328cb0011f08b18380a0475c28ec34a14239aa9ff2a1af3dd8a",
+    "original_short": "Perl5 modules for MIME-compliant messages",
+    "original_long": "This package provides the MIME-tools modules. MIME::Tools is a\n collection of Perl5 MIME:: modules for parsing, decoding, and generating\n single- or multipart (even nested multipart) MIME messages.",
+    "candidate_short": "Perl 5-moduler för MIME-kompatibla meddelanden",
+    "candidate_long": " Paketet tillhandahåller modulerna MIME-tools. MIME::Tools är en samling\n MIME::-moduler för att tolka, avkoda och skapa MIME-meddelanden med en eller\n flera delar, även nästlade flerdelade meddelanden.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade tolkning, avkodning, skapande och nästling.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "bb3f61e6c0a9687f3b260b9f35d63b80a10f7af3337d709318e7ee0682bb43a4",
+    "live_source_checked": true
+  },
+  {
+    "package": "pipx",
+    "popcon_rank": 4217,
+    "description_id": 265653,
+    "description_md5": "69db2e14156b65bc6645b8a18d917a33",
+    "source_sha256": "768a6e51a308697ac67b71144b4f97b4fff81af83755cad2a4f62377a35fc1b8",
+    "original_short": "execute binaries from Python packages in isolated environments",
+    "original_long": "pipx allows you to...\n .\n  * Run the latest version of a CLI application from a package\n    in a temporary virtual environment,\n    leaving your system untouched after it finishes.\n  * Install packages to isolated virtual environments,\n    while globally exposing their CLI applications\n    so you can run them from anywhere.\n  * Easily list, upgrade, and uninstall packages\n    that were installed with pipx.\n .\n pipx runs with regular user permissions,\n never calling \"sudo pip install\".",
+    "candidate_short": "Kör binärprogram från Python-paket i isolerade miljöer",
+    "candidate_long": " pipx låter dig\n .\n  * köra den senaste versionen av ett kommandoradsprogram från ett paket\n    i en tillfällig virtuell miljö som lämnar systemet orört när den är klar\n  * installera paket i isolerade virtuella miljöer och samtidigt göra\n    deras CLI-program globalt tillgängliga från valfri plats\n  * enkelt lista, uppgradera och avinstallera paket som installerats\n    med pipx\n .\n pipx körs med vanliga användarrättigheter och anropar aldrig\n \"sudo pip install\".",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade de tre användningssätten och användarbehörigheterna.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "9f080999b13080a29727c6421aec93967eb7cf9dc794785ddc99e973c0e10620",
+    "live_source_checked": true
+  },
+  {
+    "package": "ghp-import",
+    "popcon_rank": 4223,
+    "description_id": 224348,
+    "description_md5": "d6f290a71579c682d20b77fec880cdfe",
+    "source_sha256": "3d076f67e898a980c7dc60d045e956479fe7e7ca092486afd995b10a7edb5bb2",
+    "original_short": "Easily import docs to your gh-pages branch",
+    "original_long": "ghp-import is a Python script meant to make using GitHub's gh-pages\n branches for hosting documentation simple.\n .\n Inside your repository just run `ghp-import $DOCS_DIR` where $DOCS_DIR\n is the path to the built documentation. This will write a commit to your\n gh-pages branch with the current documents in it.",
+    "candidate_short": "Importera enkelt dokumentation till gh-pages-grenen",
+    "candidate_long": " ghp-import är ett Python-skript som förenklar användningen av GitHubs\n gh-pages-grenar för att publicera dokumentation.\n .\n Kör bara `ghp-import $DOCS_DIR` i ditt arkiv, där $DOCS_DIR är sökvägen till\n den byggda dokumentationen. Detta skapar en incheckning på gh-pages-grenen med\n de aktuella dokumenten.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade kommandot, variabeln och målgrenen.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "611a1bc35230e5d4cf1bb99336f370a502ee100b8be38ae73f0bcfcda24c41ad",
+    "live_source_checked": true
+  },
+  {
+    "package": "kde-config-sddm",
+    "popcon_rank": 4227,
+    "description_id": 231844,
+    "description_md5": "c4d0e4cd0506a50301b0cbabb884d63f",
+    "source_sha256": "a5e738e4c2815b52f81ee698568c5af843ea11c4fe3fa01cc5a2a5b5335a7cae",
+    "original_short": "KCM module for SDDM",
+    "original_long": "KDE systemsettings module to configure SDDM login manager.",
+    "candidate_short": "KCM-modul för SDDM",
+    "candidate_long": " En modul för KDE:s systeminställningar för att konfigurera\n inloggningshanteraren SDDM.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade KCM och SDDM.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "8629f869c92bdee2536799de39e010862815bc8fe2886cdfb1458252c82ec89b",
+    "live_source_checked": true
+  },
+  {
+    "package": "libdbd-sqlite3-perl",
+    "popcon_rank": 4228,
+    "description_id": 66342,
+    "description_md5": "8a3b0ad4d51c995e128a17cddbee5420",
+    "source_sha256": "6d09e4491cf1f03036dcecf059dd7335e42d548641dcc808a73b5aaad3f5c3d1",
+    "original_short": "Perl DBI driver with a self-contained RDBMS",
+    "original_long": "DBD::SQLite is a Perl DBI driver with a self-contained relational database\n management system. It embeds a small and fast embedded SQL database engine\n called SQLite (see sqlite3) into a DBI driver. It is useful if you want a\n relational database for your project, but don't want to install a large\n RDBMS system like MySQL or PostgreSQL.\n .\n SQLite supports the following features:\n .\n  * Implements a large subset of SQL92 (<URL:http://www.sqlite.org/lang.html>)\n  * A complete DB in a single disk file\n    Everything for your database is stored in a single disk file, making it\n    easier to move things around than with DBD::CSV.\n  * Atomic commit and rollback\n .\n The engine is very fast, but for updates/inserts/dml it does perform a global\n lock on the entire database. This, obviously, might not be good for multiple\n user systems. The database also appears to be significantly faster if your\n transactions are coarse.",
+    "candidate_short": "Perl DBI-drivrutin med ett fristående RDBMS",
+    "candidate_long": " DBD::SQLite är en Perl DBI-drivrutin med ett fristående\n relationsdatabashanteringssystem (RDBMS). Den bäddar in en liten och snabb\n SQL-databasmotor som heter SQLite (se sqlite3) i en DBI-drivrutin. Den\n är användbar om du vill ha en relationsdatabas för ditt projekt utan\n att installera ett stort RDBMS som MySQL eller PostgreSQL.\n .\n SQLite stöder följande funktioner:\n .\n  * Implementerar en stor delmängd av SQL92\n    (<URL:http://www.sqlite.org/lang.html>)\n  * En komplett databas i en enda diskfil\n    Hela databasen lagras i en enda diskfil, vilket gör den lättare att\n    flytta än med DBD::CSV.\n  * Atomisk commit och rollback\n .\n Motorn är mycket snabb, men för uppdateringar, infogningar och andra\n DML-operationer använder den ett globalt lås på hela databasen. Det\n kan vara olämpligt för system med flera användare. Databasen verkar\n också vara betydligt snabbare om transaktionerna är grovkorniga.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "review_stage": "yeager_local",
+    "review_note": "Kontrollerade DBI, SQL92, transaktioner och det globala låset.",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "ubuntu_candidate_sha256": "f67a6978d88882ebef26b185189e9a556462d258d38927509647f79a0005bd3f",
+    "live_source_checked": true
+  }
+]
