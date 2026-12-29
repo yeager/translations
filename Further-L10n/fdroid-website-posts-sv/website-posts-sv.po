@@ -46991,7 +46991,7 @@ msgstr "Inga extra privilegier krävs!"
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, no-wrap
 msgid "Infrastructure-as-code migration"
-msgstr ""
+msgstr "Övergång till infrastruktur som kod"
 
 #. type: Plain text
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47008,6 +47008,16 @@ msgid ""
 " owe him a debt of gratitude for so many years of faithful service, keeping "
 "things going through thick and thin.\n"
 msgstr ""
+"Vi har just slutfört övergången till en helt automatiserad konfiguration för"
+" ytterligare en central del av vår infrastruktur, ”_originserver_”. Den är "
+"värd för alla offentliga filer för webbplatsen och förrådet på f-droid.org. "
+"Den ansvarar också för att skicka ut uppdateringar till alla primära "
+"speglar. Det är alltså ingen överdrift att säga att _originserver_ är "
+"central för vår verksamhet. Ciaran Gultnieks, som grundade F-Droid-"
+"projektet, har i det tysta och plikttroget underhållit _originserver_ sedan "
+"han först satte upp den för mer än ett decennium sedan. F-Droids användare "
+"och gemenskap står i stor tacksamhetsskuld till honom för alla år av troget "
+"arbete med att hålla verksamheten i gång i både med- och motgång.\n"
 
 #. type: Plain text
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47023,12 +47033,22 @@ msgid ""
 " Ansible projects in the F-Droid GitLab group.  Maintaining servers as code "
 "has a number of key advantages:"
 msgstr ""
+"Det främsta skälet till övergången var att förbättra vår "
+"”[bussfaktor](https://en.wikipedia.org/wiki/Bus_factor)”. F-Droid är "
+"beroende av bidragsgivare för att fungera, men ingen enskild person bör "
+"ensam ansvara för någon central del av infrastrukturen. Vi är fortfarande "
+"ett litet team och fokuserade därför på att förvalta den centrala servern "
+"som ”[infrastruktur som "
+"kod](https://en.wikipedia.org/wiki/Infrastructure_as_code)”. Hela den "
+"centrala webb- och spegelkonfigurationen underhålls nu i Ansible-projekt i "
+"F-Droids GitLab-grupp. Att underhålla servrar som kod har flera viktiga "
+"fördelar"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text
 msgid "The servers can be easily recreated by anyone who can run Ansible."
-msgstr ""
+msgstr "Servrarna kan enkelt återskapas av alla som kan köra Ansible."
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47037,6 +47057,8 @@ msgid ""
 "Automated server config makes it feasible to create highly detailed, custom "
 "security sandboxes."
 msgstr ""
+"Automatiserad serverkonfiguration gör det möjligt att skapa mycket "
+"detaljerade och anpassade säkerhetsmiljöer."
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47045,6 +47067,8 @@ msgid ""
 "Temporary instances making auditing easy, anyone with access to the code can"
 " test."
 msgstr ""
+"Tillfälliga instanser underlättar granskning. Alla med tillgång till koden "
+"kan testa."
 
 #. type: Plain text
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47061,12 +47085,22 @@ msgid ""
 "around the world.  And the f-droid.org website and repository comes from "
 "pulling in many public source code repositories to build the apps."
 msgstr ""
+"Detta förbättrar vår ”bussfaktor” avsevärt. Nu kan alla med tillgång till "
+"koden återskapa en kopia av infrastrukturen. F-Droids styrelse kontrollerar "
+"domännamnen och kan därför vid en nödsituation låta domännamnet peka på ny "
+"infrastruktur. Eftersom F-Droid bygger på fri programvara finns det mycket "
+"lite som behöver hållas hemligt, i princip bara de kryptografiska nycklarna "
+"för signering, kryptering och åtkomstkontroll. Dessa nycklar kan återskapas "
+"och konfigureras där de behövs, till exempel på speglar. Data från "
+"f-droid.org kopieras till många speglar runt om i världen. Webbplatsen och "
+"förrådet på f-droid.org skapas dessutom genom att hämta in många offentliga "
+"källkodsförråd för att bygga apparna."
 
 #. type: Title ##
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text, no-wrap
 msgid "Last one: signing server"
-msgstr ""
+msgstr "Sista delen – signeringsservern"
 
 #. type: Plain text
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47083,12 +47117,22 @@ msgid ""
 "[signing servers]({{ site.baseurl }}/docs/Building_a_Signing_Server/). Once "
 "we have that, we can iterate on it to build a very hardened setup."
 msgstr ""
+"Det finns en sista produktionsserver som inte underhålls som Ansible-kod, "
+"nämligen signeringsservern. Vi avser att så småningom hantera även den som "
+"kod. Konfigurationen är ganska enkel, så att flytta den till Ansible har för"
+" närvarande inte hög prioritet. Den kräver en minimal Debian-installation "
+"med _fdroidserver_ installerat från Git-förrådet. Vi har fått in resten av "
+"verktygen som behövs, till exempel _apksigner_, i Debian, där de underhålls "
+"och är tillgängliga för alla. Om du letar efter ett roligt projekt att bidra"
+" till behöver vi fortfarande ett Ansible-projekt för att skapa en fristående"
+" [signeringsserver]({{ site.baseurl }}/docs/Building_a_Signing_Server/). När"
+" det finns kan vi stegvis göra konfigurationen mycket härdad."
 
 #. type: Title ##
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text, no-wrap
 msgid "Infrastructure as code"
-msgstr ""
+msgstr "Infrastruktur som kod"
 
 #. type: Plain text
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47099,6 +47143,10 @@ msgid ""
 " publishing them (let us know if you want to contribute auditing or "
 "pentesting, and we can set something up)."
 msgstr ""
+"Här är de centrala servrar som nu hanteras som kod. Alla är ännu inte "
+"offentliga. Vi vill se till att de granskas noggrant före publicering. Hör "
+"av dig om du vill bidra med granskning eller penetrationstestning, så kan vi"
+" ordna det."
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47106,6 +47154,7 @@ msgstr ""
 msgid ""
 "_buildserver_: <https://gitlab.com/fdroid/fdroid-bootstrap-buildserver/>"
 msgstr ""
+"_buildserver_: <https://gitlab.com/fdroid/fdroid-bootstrap-buildserver/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47113,18 +47162,19 @@ msgstr ""
 msgid ""
 "_f-droid.org deployserver_: <https://gitlab.com/fdroid/fdroid-deployserver/>"
 msgstr ""
+"_f-droid.org deployserver_: <https://gitlab.com/fdroid/fdroid-deployserver/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text
 msgid "_f-droid.org_: <https://gitlab.com/fdroid/fdroid-http-fronters/>"
-msgstr ""
+msgstr "_f-droid.org_: <https://gitlab.com/fdroid/fdroid-http-fronters/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text
 msgid "_fdroid.link_: <https://gitlab.com/fdroid/fdroid-http-fronters/>"
-msgstr ""
+msgstr "_fdroid.link_: <https://gitlab.com/fdroid/fdroid-http-fronters/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47133,18 +47183,22 @@ msgid ""
 "_fdroidstatus.org_: <https://gitlab.com/fdroid/fdroid-statuspage-"
 "deployment/>"
 msgstr ""
+"_fdroidstatus.org_: <https://gitlab.com/fdroid/fdroid-statuspage-"
+"deployment/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text
 msgid "_forum.f-droid.org_: <https://f-droid.org/docs/Maintaining_the_Forum/>"
 msgstr ""
+"_forum.f-droid.org_: <https://f-droid.org/docs/Maintaining_the_Forum/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
 #, markdown-text
 msgid "IPFS pinning server: <https://gitlab.com/fdroid/ipfs-pinning-server>"
 msgstr ""
+"IPFS-server för pinning: <https://gitlab.com/fdroid/ipfs-pinning-server>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47153,6 +47207,8 @@ msgid ""
 "_matrix.f-droid.org_: "
 "<https://gitlab.com/fdroid/wiki/-/wikis/Internal/Servers#matrixf-droidorg>"
 msgstr ""
+"_matrix.f-droid.org_: "
+"<https://gitlab.com/fdroid/wiki/-/wikis/Internal/Servers#matrixf-droidorg>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47161,6 +47217,8 @@ msgid ""
 "_monitor.f-droid.org_: <https://gitlab.com/fdroid/fdroid-monitor-"
 "deployment/>"
 msgstr ""
+"_monitor.f-droid.org_: <https://gitlab.com/fdroid/fdroid-monitor-"
+"deployment/>"
 
 #. type: Bullet: '* '
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47169,6 +47227,8 @@ msgid ""
 "_search.f-droid.org_: <https://gitlab.com/fdroid/fdroid-website-search-"
 "deployment/>"
 msgstr ""
+"_search.f-droid.org_: <https://gitlab.com/fdroid/fdroid-website-search-"
+"deployment/>"
 
 #. type: Plain text
 #: _posts/2023-10-02-infrastructure-as-code-migration.md
@@ -47178,12 +47238,16 @@ msgid ""
 "as possible.  This is a big step to making F-Droid ever more accountable to "
 "all of you who trust us to provide the apps you need."
 msgstr ""
+"F-Droid-gemenskapen arbetar för att betjäna användarna så öppet och "
+"transparent som möjligt. Det här är ett stort steg mot att F-Droid ska kunna"
+" ställas till svars inför er som litar på att vi tillhandahåller apparna ni "
+"behöver."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-10-10-f-droid-maintains-in-debian.md
 #, no-wrap
 msgid "F-Droid maintains in Debian"
-msgstr ""
+msgstr "F-Droid underhåller paket i Debian"
 
 #. type: Plain text
 #: _posts/2023-10-10-f-droid-maintains-in-debian.md
@@ -47202,6 +47266,18 @@ msgid ""
 "[Debian Backports](https://backports.debian.org/) when we need some new "
 "dependencies in the stable release."
 msgstr ""
+"Fri programvara gör det möjligt att driva storskalig programvara "
+"effektivare. Tack vare denna superkraft kan F-Droid betjäna så många "
+"människor med små resurser. I stället för att varje projekt sköter "
+"utveckling och underhåll av hela systemet gör fri programvara det möjligt "
+"att dela på arbetet. Därför bygger F-Droid på "
+"[Debian](https://www.debian.org). Det fungerar bara om projekt som använder "
+"fri programvara också bidrar tillbaka. F-Droid arbetar för att så mycket som"
+" möjligt av vårt arbete ska återföras till de ursprungliga projekten. För "
+"produktionskod använder vi Debian-paketen. När vi behöver ett nytt bibliotek"
+" ser vi till att det läggs till och underhålls i Debian. Vi använder [Debian"
+" Backports](https://backports.debian.org/) när vi behöver nya beroenden i "
+"den stabila utgåvan."
 
 #. type: Plain text
 #: _posts/2023-10-10-f-droid-maintains-in-debian.md
@@ -47228,6 +47304,25 @@ msgid ""
 "classic example of how free software makes fixing security issues much "
 "easier."
 msgstr ""
+"För att illustrera detta kan vi titta på några nyliga säkerhetsproblem i ett"
+" av våra beroenden, GitPython. [CVE-2022-24439](https://security-"
+"tracker.debian.org/tracker/CVE-2022-24439), "
+"[CVE-2023-40267](https://security-tracker.debian.org/tracker/CVE-2023-40267)"
+" och [CVE-2023-41040](https://security-"
+"tracker.debian.org/tracker/CVE-2023-41040) är tre sårbarheter som främst "
+"berör projekt som matar in otillförlitliga data och bearbetar dem med "
+"GitPython. Användning av GitPython med kända indata påverkas knappast. "
+"Eftersom vår byggprocess tar emot Git-förråd från tusentals utvecklare "
+"behandlar vår kod indata från tusentals personer. Flera lager av validering "
+"ger skydd, men ingen validering är perfekt. Därför måste vi se till att "
+"varje steg är säkert. Vi rättade därför Debian-paketen som vi använder i "
+"produktion. Vi byggde vidare på Ubuntu LTS:s rättade "
+"[paket](https://packages.ubuntu.com/source/lunar/python-git), som i sin tur "
+"byggde på det rättade "
+"[paketet](https://packages.debian.org/source/buster/python-git) för [Debian "
+"LTS](https://www.debian.org/lts/), finansierat av Freexian. Det är ett "
+"klassiskt exempel på hur fri programvara gör säkerhetsproblem mycket lättare"
+" att rätta."
 
 #. type: Plain text
 #: _posts/2023-10-10-f-droid-maintains-in-debian.md
@@ -47244,6 +47339,16 @@ msgid ""
 "Debian server has the strongest protection that exists for any server "
 "software distribution system."
 msgstr ""
+"Vi är förstås inte ensamma om detta. Många andra projekt bygger också på "
+"Debian. Nyligen beskrev [Tor Project](https://blog.torproject.org/built-"
+"with-purpose-puppet-debian/) flera viktiga fördelar med att bygga på Debian."
+" Det står klart att arbetet vi lägger ned på Debian-underhåll mer än betalar"
+" sig genom att minska arbetsbördan och stressen för våra kärnbidragsgivare, "
+"särskilt dem som driver servrar. [Angrepp mot programvarans "
+"leveranskedja](https://en.wikipedia.org/wiki/Supply_chain_attack) har blivit"
+" vanliga i en rad paketsystem. En välkonfigurerad Debian-server har det "
+"starkaste skydd som finns för något distributionssystem för "
+"serverprogramvara."
 
 #. type: Plain text
 #: _posts/2023-10-10-f-droid-maintains-in-debian.md
@@ -47265,12 +47370,26 @@ msgid ""
 "releases, reproducible builds, and strong package distribution channels make"
 " it possible to enable unattended upgrades in a trustworthy way."
 msgstr ""
+"En liknande trend finns i programvara som levereras med alla sina egna "
+"beroenden, som Android-appar. Det finns många olika bottar som kontrollerar "
+"att projekten tar med de senaste versionerna av biblioteken. Det är vanligt "
+"i Android-appar eftersom de måste inkludera alla sina egna beroenden. "
+"Android tillhandahåller bara kärnbiblioteken. När vi bygger våra system på "
+"Debian behöver vi bara uppdatera beroendena i Debian, så får alla projekten "
+"automatiskt uppdateringarna. I kombination med Debians `unattended-upgrades`"
+" (https://wiki.debian.org/UnattendedUpgrades) ger detta ett sätt att hålla "
+"programvaran uppdaterad med mycket liten arbetsinsats. Normalt är "
+"automatiska uppdateringar utan mänsklig granskning riskabla. Tyst "
+"installation av ny programvara skapar en kanal som illasinnade aktörer kan "
+"utnyttja. Debians krav på fri programvara, stabila utgåvor, reproducerbara "
+"byggen och säkra distributionskanaler för paket gör det möjligt att aktivera"
+" automatiska uppdateringar på ett tillförlitligt sätt."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-11-12-new-language-arabic.md
 #, no-wrap
 msgid "New language: Arabic"
-msgstr ""
+msgstr "Nytt språk – arabiska"
 
 #. type: Plain text
 #: _posts/2023-11-12-new-language-arabic.md
@@ -47282,6 +47401,11 @@ msgid ""
 "contributing to F-Droid’s contribution efforts, are encouraged to contribute"
 " via [Weblate](https://hosted.weblate.org/projects/f-droid/-/ar/)."
 msgstr ""
+"F-Droids webbplats finns nu också på arabiska. Tack till alla som bidragit! "
+"Webbplatsen är översatt, men arbetet med några andra komponenter pågår "
+"fortfarande. Den som vill bidra till F-Droids översättningsarbete är "
+"välkommen att göra det via "
+"[Weblate](https://hosted.weblate.org/projects/f-droid/-/ar/)."
 
 #. type: Plain text
 #: _posts/2023-11-12-new-language-arabic.md
@@ -47292,12 +47416,16 @@ msgid ""
 "Translators [Channels](https://f-droid.org/about/#Contact) to discuss "
 "further more!"
 msgstr ""
+"Om du upptäcker delar av vår webbplats som ännu inte är översatta eller "
+"stöter på översättningsproblem får du gärna gå med i våra officiella "
+"[kanaler för F-Droid-översättare](https://f-droid.org/about/#Contact) för "
+"att diskutera dem vidare!"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2024-02-06-at-fosdem.md
 #, no-wrap
 msgid "At FOSDEM"
-msgstr ""
+msgstr "På FOSDEM"
 
 #. type: Plain text
 #: _posts/2024-02-06-at-fosdem.md
@@ -47312,6 +47440,14 @@ msgid ""
 " are central to so many key free software projects that power the world we "
 "live in."
 msgstr ""
+"FOSDEM (Free and Open source Software Developers' European Meeting) är ett "
+"ideellt, frivilligt organiserat möte där nästan tiotusen människor samlas "
+"kring utveckling av fri och öppen programvara. Det riktar sig till "
+"utvecklare och alla som är intresserade av rörelsen för fri och öppen "
+"programvara. Det är verkligen helt öppet. Vem som helst kan bara komma och "
+"delta i vad som helst. Man behöver inte ens anmäla sig. Ändå är det fullt av"
+" människor som har centrala roller i många av de viktiga projekt för fri "
+"programvara som driver världen vi lever i."
 
 #. type: Plain text
 #: _posts/2024-02-06-at-fosdem.md
@@ -47327,6 +47463,14 @@ msgid ""
 " we are positively affecting people's lives, although our day-to-day "
 "experience is mostly dealing with the problems that people report."
 msgstr ""
+"För mig personligen var FOSDEM bra och intensivt som vanligt. Jag åkte till "
+"FOSDEM första gången för ungefär fem år sedan. Då frågade folk ”Vad är det?”"
+" när jag berättade att jag arbetade med F-Droid. Förra året svarade de "
+"flesta ”ja just det, ett bra projekt!” när jag nämnde F-Droid. I år kändes "
+"det som om de flesta svarade genom att visa mig F-Droid installerat på sin "
+"telefon och sedan tacka mig. Det var en underbar bekräftelse att få, "
+"särskilt personligen, och en påminnelse om att vi gör människors liv bättre,"
+" även om vår vardag mest består i att hantera problemen de rapporterar."
 
 #. type: Plain text
 #: _posts/2024-02-06-at-fosdem.md
