@@ -1,0 +1,242 @@
+[
+  {
+    "id": 214744284,
+    "source": "Testing the released package against newer (or older) dependency versions than the ones present during upstream release testing.",
+    "before": "",
+    "after": "Att testa det utgivna paketet mot nyare eller äldre versioner av beroendena än de som användes när uppströmsprojektet testade utgåvan.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744284/"
+  },
+  {
+    "id": 214744285,
+    "source": "Testing the package in an environment closely resembling the production setup. This can detect issues caused by non-trivial interactions between different installed packages, including packages that are not dependencies of your package, but nevertheless can cause issues.",
+    "before": "",
+    "after": "Att testa paketet i en miljö som liknar produktionsmiljön så mycket som möjligt. Det kan upptäcka problem som orsakas av komplicerade samspel mellan olika installerade paket, även paket som ditt paket inte är beroende av men som ändå kan orsaka problem.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744285/"
+  },
+  {
+    "id": 214744286,
+    "source": "Testing the released package against newer Python versions (including newer point releases), or less tested Python implementations such as PyPy.",
+    "before": "",
+    "after": "Att testa det utgivna paketet mot nyare Python-versioner, även nyare korrigeringsutgåvor, eller mindre testade Python-implementationer som PyPy.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744286/"
+  },
+  {
+    "id": 214744287,
+    "source": "Admittedly, sometimes downstream testing may yield false positives or bug reports about scenarios the upstream project is not interested in supporting. However, perhaps even more often it does provide early notice of problems, or find non-trivial bugs that would otherwise cause issues for the upstream project's users. While mistakes do happen, the majority of downstream packagers are doing their best to double-check their results, and help upstream maintainers triage and fix the bugs that they reported.",
+    "before": "",
+    "after": "Ibland kan nedströmstester visserligen ge falska positiva resultat eller felrapporter om scenarier som uppströmsprojektet inte vill stödja. Kanske ännu oftare ger de dock tidiga varningar om problem eller hittar svårupptäckta fel som annars skulle drabba uppströmsprojektets användare. Misstag förekommer, men de flesta nedströmspaketerare gör sitt bästa för att kontrollera resultaten en extra gång och hjälpa uppströmsunderhållarna att bedöma och rätta de rapporterade felen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744287/"
+  },
+  {
+    "id": 214744288,
+    "source": "There are a number of things that upstream projects can do to help downstream repackagers test their packages efficiently and effectively, including some of the suggestions already mentioned above. These are typically improvements that make the test suite more reliable and easier to use for everyone, not just downstream packagers. Some specific suggestions are:",
+    "before": "",
+    "after": "Det finns flera saker som uppströmsprojekt kan göra för att hjälpa nedströmspaketerare att testa paketen effektivt. Några av förslagen har redan nämnts. Ofta är det förbättringar som gör testsviten tillförlitligare och enklare att använda för alla. Här är några konkreta förslag:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744288/"
+  },
+  {
+    "id": 214744289,
+    "source": "Include the test files and fixtures in the source distribution, or make it possible to easily download them separately.",
+    "before": "",
+    "after": "Ta med testfiler och testdata i källdistributionen eller gör dem enkla att hämta separat.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744289/"
+  },
+  {
+    "id": 214744290,
+    "source": "Do not write to the package directories during testing. Downstream test setups sometimes run tests on top of the installed package, and modifications performed during testing and temporary test files may end up being part of the installed package!",
+    "before": "",
+    "after": "Skriv inte till paketkatalogerna under testningen. Nedströmspaketerare kör ibland tester mot det installerade paketet. Ändringar som görs under testningen och tillfälliga testfiler kan då bli en del av det installerade paketet!",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744290/"
+  },
+  {
+    "id": 214744291,
+    "source": "Make the test suite work offline. Mock network interactions, using packages such as responses_ or vcrpy_. If that is not possible, make it possible to easily disable the tests using Internet access, e.g. via a pytest_ marker. Use pytest-socket_ to verify that your tests work offline. This often makes your own test workflows faster and more reliable as well.",
+    "before": "",
+    "after": "Se till att testsviten fungerar utan nätanslutning. Simulera nätverksinteraktioner med paket som responses_ eller vcrpy_. Om det inte går bör det vara enkelt att stänga av tester som använder internet, till exempel med en markör för pytest_. Använd pytest-socket_ för att kontrollera att testerna fungerar utan nätanslutning. Det gör ofta även dina egna testflöden snabbare och tillförlitligare.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744291/"
+  },
+  {
+    "id": 214744292,
+    "source": "Make your tests work without a specialized setup, or perform the necessary setup as part of test fixtures. Do not ever assume that you can connect to system services such as databases — in an extreme case, you could crash a production service!",
+    "before": "",
+    "after": "Se till att testerna fungerar utan särskilda förberedelser, eller gör de nödvändiga förberedelserna i testernas fixtures. Utgå aldrig från att det går att ansluta till systemtjänster som databaser. I ett extremfall kan du krascha en tjänst i produktion!",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744292/"
+  },
+  {
+    "id": 214744293,
+    "source": "If your package has optional dependencies, make their tests optional as well. Either skip them if the needed packages are not installed, or add markers to make deselecting easy.",
+    "before": "",
+    "after": "Om paketet har valfria beroenden bör även testerna för dem vara valfria. Hoppa antingen över dem när de nödvändiga paketen saknas eller lägg till markörer som gör dem enkla att välja bort.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744293/"
+  },
+  {
+    "id": 214744294,
+    "source": "More generally, add markers to tests with special requirements. These can include e.g. significant space usage, significant memory usage, long runtime, incompatibility with parallel testing.",
+    "before": "",
+    "after": "Lägg mer allmänt till markörer för tester med särskilda krav. Det kan till exempel gälla stort diskutrymmes- eller minnesbehov, lång körtid eller oförenlighet med parallell testning.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744294/"
+  },
+  {
+    "id": 214744295,
+    "source": "Do not assume that the test suite will be run with ``-Werror``. Downstreams often need to disable that, as it causes false positives, e.g. due to newer dependency versions. Assert for warnings using ``pytest.warns()`` rather than ``pytest.raises()``!",
+    "before": "",
+    "after": "Utgå inte från att testsviten körs med ``-Werror``. Nedströmsprojekten behöver ofta stänga av det eftersom det ger falska positiva resultat, till exempel med nyare versioner av beroenden. Kontrollera varningar med ``pytest.warns()`` i stället för ``pytest.raises()``!",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744295/"
+  },
+  {
+    "id": 214744296,
+    "source": "Aim to make your test suite reliable and reproducible. Avoid flaky tests. Avoid depending on specific platform details, don't rely on exact results of floating-point computation, or timing of operations, and so on. Fuzzing has its advantages, but you want to have static test cases for completeness as well.",
+    "before": "",
+    "after": "Sträva efter en tillförlitlig och reproducerbar testsvit. Undvik instabila tester och beroenden av specifika plattformsdetaljer, exakta resultat av flyttalsberäkningar eller operationers tidsåtgång. Fuzztestning har sina fördelar, men för fullständighetens skull behövs även fasta testfall.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744296/"
+  },
+  {
+    "id": 214744297,
+    "source": "Split tests by their purpose, and make it easy to skip categories that are irrelevant or problematic. Since the primary purpose of downstream testing is to ensure that the package itself works, downstreams are not generally interested in tasks such as checking code coverage, code formatting, typechecking or running benchmarks. These tests can fail as dependencies are upgraded or the system is under load, without actually affecting the package itself.",
+    "before": "",
+    "after": "Dela upp testerna efter syfte och gör det enkelt att hoppa över kategorier som är irrelevanta eller problematiska. Det främsta syftet med nedströmstester är att säkerställa att själva paketet fungerar. Nedströmsprojekten är därför vanligtvis inte intresserade av att kontrollera kodtäckning, kodformatering eller typer, eller att köra prestandatester. Sådana tester kan misslyckas när beroenden uppgraderas eller systemet är belastat utan att själva paketet påverkas.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744297/"
+  },
+  {
+    "id": 214744298,
+    "source": "If your test suite takes significant time to run, support testing in parallel. Downstreams often maintain a large number of packages, and testing them all takes a lot of time. Using pytest-xdist_ can help them avoid bottlenecks.",
+    "before": "",
+    "after": "Om testsviten tar lång tid att köra bör den ha stöd för parallell testning. Nedströmsprojekten underhåller ofta många paket, och det tar lång tid att testa dem alla. pytest-xdist_ kan hjälpa dem att undvika flaskhalsar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744298/"
+  },
+  {
+    "id": 214744299,
+    "source": "Ideally, support running your test suite via ``pytest``. pytest_ has many command-line arguments that are truly helpful to downstreams, such as the ability to conveniently deselect tests, rerun flaky tests (via pytest-rerunfailures_), add a timeout to prevent tests from hanging (via pytest-timeout_) or run tests in parallel (via pytest-xdist_). Note that test suites don't need to be *written* with ``pytest`` to be *executed* with ``pytest``: ``pytest`` is able to find and execute almost all test cases that are compatible with the standard library's ``unittest`` test discovery.",
+    "before": "",
+    "after": "Ge helst stöd för att köra testsviten via ``pytest``. pytest_ har många kommandoradsargument som är till stor hjälp för nedströmsprojekten. De kan enkelt välja bort tester, köra om instabila tester via pytest-rerunfailures_, ange en tidsgräns med pytest-timeout_ så att tester inte hänger sig, eller köra tester parallellt med pytest-xdist_. Testsviten behöver inte vara *skriven* med ``pytest`` för att *köras* med ``pytest``. pytest kan hitta och köra nästan alla testfall som är kompatibla med standardbibliotekets testsökning i ``unittest``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744299/"
+  },
+  {
+    "id": 214744301,
+    "source": "Many downstreams provide stable release channels in addition to the main package streams. The goal of these channels is to provide more conservative upgrades to users with higher stability needs. These users often prefer to trade having the newest features available for lower risk of issues.",
+    "before": "",
+    "after": "Många nedströmsprojekt erbjuder stabila utgivningskanaler utöver de ordinarie paketflödena. Syftet är att ge användare med högre stabilitetskrav försiktigare uppgraderingar. Dessa användare föredrar ofta lägre risk för problem framför tillgång till de allra senaste funktionerna.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744301/"
+  },
+  {
+    "id": 214744302,
+    "source": "While the exact policies differ, an important criterion for including a new package version in a stable release channel is for it to be available in testing for some time already, and have no known major regressions. For example, in Gentoo Linux a package is usually marked stable after being available in testing for a month, and being tested against the versions of its dependencies that are marked stable at the time.",
+    "before": "",
+    "after": "De exakta reglerna varierar, men ett viktigt kriterium för att ta med en ny paketversion i en stabil utgivningskanal är att den redan har funnits i testkanalen en tid utan kända större regressioner. I Gentoo Linux markeras ett paket till exempel vanligtvis som stabilt efter en månad i testkanalen och efter att det testats mot de versioner av dess beroenden som då är markerade som stabila.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744302/"
+  },
+  {
+    "id": 214744303,
+    "source": "However, there are circumstances which demand more prompt action. For example, if a security vulnerability or a major bug is found in the version that is currently available in the stable channel, the downstream is facing a need to resolve it. In this case, they need to consider various options, such as:",
+    "before": "",
+    "after": "Det finns dock omständigheter som kräver snabbare åtgärder. Om en säkerhetssårbarhet eller ett större fel upptäcks i den version som för närvarande finns i den stabila kanalen måste nedströmsprojektet till exempel lösa det. Då behöver det överväga olika alternativ, till exempel att:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744303/"
+  },
+  {
+    "id": 214744304,
+    "source": "putting a new version in the stable channel early,",
+    "before": "",
+    "after": "lägga in en ny version i den stabila kanalen tidigare än planerat,",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744304/"
+  },
+  {
+    "id": 214744305,
+    "source": "adding patches to the version currently published,",
+    "before": "",
+    "after": "lägga till korrigeringar i den version som redan publicerats,",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744305/"
+  },
+  {
+    "id": 214744306,
+    "source": "or even downgrading the stable channel to an earlier release.",
+    "before": "",
+    "after": "eller till och med byta till en tidigare utgåva i den stabila kanalen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744306/"
+  },
+  {
+    "id": 214744307,
+    "source": "Each of these options involves certain risks and a certain amount of work, and packagers needs to weigh them to determine the course of action.",
+    "before": "",
+    "after": "Varje alternativ innebär vissa risker och en viss arbetsinsats som paketerarna behöver väga in när de väljer hur de ska gå vidare.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744307/"
+  },
+  {
+    "id": 214744308,
+    "source": "There are some things that upstreams can do to tailor their workflow to stable release channels. These actions often are beneficial to the package's users as well. Some specific suggestions are:",
+    "before": "",
+    "after": "Uppströmsprojekten kan göra en del för att anpassa sitt arbete till stabila utgivningskanaler. Åtgärderna är ofta till nytta även för paketets användare. Här är några konkreta förslag:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744308/"
+  },
+  {
+    "id": 214744309,
+    "source": "Adjust the release frequency to the rate of code changes. Packages that are released rarely often bring significant changes with every release, and a higher risk of accidental regressions.",
+    "before": "",
+    "after": "Anpassa utgivningsfrekvensen till hur snabbt koden ändras. Paket som sällan ges ut innehåller ofta stora förändringar vid varje utgåva, med högre risk för oavsiktliga regressioner.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744309/"
+  },
+  {
+    "id": 214744310,
+    "source": "Avoid mixing bug fixes and new features, if possible. In particular, if there are known bug fixes merged already, consider making a new release before merging feature branches.",
+    "before": "",
+    "after": "Undvik om möjligt att blanda felrättningar och nya funktioner. Om kända felrättningar redan har slagits samman kan du överväga att göra en ny utgåva innan du slår samman funktionsgrenar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744310/"
+  },
+  {
+    "id": 214744311,
+    "source": "Consider making prereleases after major changes, to provide more testing opportunities for users and downstreams willing to opt-in.",
+    "before": "",
+    "after": "Överväg förhandsutgåvor efter större ändringar så att användare och nedströmsprojekt som vill delta får fler möjligheter att testa.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744311/"
+  },
+  {
+    "id": 214744312,
+    "source": "If your project is subject to very intense development, consider splitting one or more branches that include a more conservative subset of commits, and are released separately. For example, Django_ currently maintains three release branches in addition to main.",
+    "before": "",
+    "after": "Om projektet utvecklas mycket intensivt kan du överväga att skapa en eller flera grenar med ett försiktigare urval av incheckningar och ge ut dem separat. Django_ underhåller till exempel för närvarande tre utgivningsgrenar utöver main.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744312/"
+  },
+  {
+    "id": 214744313,
+    "source": "Even if you don't wish to maintain additional branches permanently, consider making additional patch releases with minimal changes to the previous version, especially when a security vulnerability is discovered.",
+    "before": "",
+    "after": "Även om du inte vill underhålla ytterligare grenar permanent kan du överväga extra korrigeringsutgåvor med minimala ändringar jämfört med föregående version, särskilt när en säkerhetssårbarhet upptäcks.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744313/"
+  },
+  {
+    "id": 214744314,
+    "source": "Split your changes into focused commits that address one problem at a time, to make it easier to cherry-pick changes to earlier releases when necessary.",
+    "before": "",
+    "after": "Dela upp ändringarna i avgränsade incheckningar som hanterar ett problem i taget. Då blir det enklare att plocka in ändringar i tidigare utgåvor när det behövs.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744314/"
+  }
+]
