@@ -1,0 +1,201 @@
+"""Resolve the latest verified owner revision, including targeted corrections."""
+import hashlib, json, re
+from pathlib import Path
+from ddtp_submitted_batch_index import submitted_batch_index
+from ddtp_queue_correct_worker import candidate_sha, sha
+
+def merge_targeted(records, rows, batch, receipts):
+    proposals={r['package']:r for r in batch}
+    for receipt in receipts:
+        name=receipt.get('package')
+        row=proposals.get(name)
+        prior=records.get(name)
+        previous=rows.get(name)
+        if (not row or not prior or not previous or receipt.get('status')!='saved'
+            or receipt.get('account')!='yeager' or receipt.get('owner_after')!='yeager'
+            or receipt.get('timestamp',0)<=prior.get('timestamp',0)
+            or row.get('source_sha256')!=prior.get('source_sha256')
+            or sha(row['original_short'],row['original_long'])!=row['source_sha256']
+            or receipt.get('source_sha256')!=row['source_sha256']
+            or receipt.get('candidate_sha256')!=candidate_sha(row)
+            or row.get('previous_sha256')!=candidate_sha(previous)
+            or not prior.get('description_id')
+            or row.get('description_id',prior['description_id'])!=prior['description_id']):
+            continue
+        records[name]=dict(receipt,status='saved_verified',description_id=prior['description_id'])
+        rows[name]=dict(row,description_id=prior['description_id'])
+    return records,rows
+
+
+def merge_signed_live_correction(records, rows, row, receipt, old):
+    """Import only an exact signed-source correction with verified owner readback."""
+    from ddtp_queue_review_corrected import canon
+    name = row.get('package')
+    if (not name or old.get('package') != name
+        or receipt.get('package') != name or receipt.get('status') != 'saved'
+        or receipt.get('account') != 'yeager' or receipt.get('owner_after') != 'yeager'
+        or not row.get('description_id') or receipt.get('description_id') != row['description_id']
+        or canon(old.get('original_short', '')) != canon(row['original_short'])
+        or canon(old.get('original_long', '')) != canon(row['original_long'])
+        or sha(row['original_short'], row['original_long']) != row.get('source_sha256')
+        or receipt.get('source_sha256') != row.get('source_sha256')
+        or receipt.get('candidate_sha256') != candidate_sha(row)
+        or row.get('signed_previous_sha256') != candidate_sha(old)
+        or row.get('previous_sha256') != row.get('translation_sha256')
+        or receipt.get('previous_sha256') != row.get('previous_sha256')
+        or receipt.get('timestamp', 0) <= records.get(name, {}).get('timestamp', 0)):
+        return False
+    if name in rows and candidate_sha(rows[name]) != row['previous_sha256']:
+        return False
+    records[name] = dict(receipt, status='saved_verified')
+    rows[name] = row
+    return True
+
+
+def import_signed_live_corrections(root, records, rows):
+    for log in sorted(root.glob('DDTP-signed-live-correction-*.jsonl')):
+        if not re.fullmatch(r'DDTP-signed-live-correction-\d{3}\.jsonl', log.name):
+            continue
+        batch = log.with_suffix('.json')
+        report = batch.with_name(batch.stem+'-alla-granskningar.json')
+        if not batch.exists() or not report.exists():
+            continue
+        raw = batch.read_bytes()
+        qa = json.loads(report.read_text())
+        if qa.get('batch_sha256') != hashlib.sha256(raw).hexdigest():
+            continue
+        checks = {r['package']: r for r in qa['rows']}
+        receipts = [json.loads(x) for x in log.read_text().splitlines() if x.strip()]
+        for row in json.loads(raw):
+            q = checks.get(row['package'], {})
+            if (not q.get('all_five_reports_current') or q.get('lint_errors')
+                or q.get('source_sha256') != row.get('source_sha256')
+                or q.get('candidate_sha256') != candidate_sha(row)):
+                continue
+            inv = root / '.ddtp-signed-qa' / row['release_sha256'] / row['signed_inventory']
+            invraw = inv.read_bytes()
+            if hashlib.sha256(invraw).hexdigest() != row['signed_inventory_sha256']:
+                continue
+            old = next((r for r in json.loads(invraw) if r['package'] == row['package']), {})
+            for receipt in receipts:
+                merge_signed_live_correction(records, rows, row, receipt, old)
+
+def current_submitted_index(root: Path):
+    records,rows=submitted_batch_index(root)
+    for path in sorted(root.glob('DDTP-targeted-live-priority-*.jsonl')):
+        if not re.fullmatch(r'DDTP-targeted-live-priority-\d{3}\.jsonl',path.name):
+            continue
+        batch=path.with_suffix('.json')
+        report=batch.with_name(batch.stem+'-alla-granskningar.json')
+        if not batch.exists() or not report.exists(): continue
+        raw=batch.read_bytes()
+        qa=json.loads(report.read_text())
+        if qa.get('batch_sha256')!=hashlib.sha256(raw).hexdigest(): continue
+        checks={r['package']:r for r in qa['rows']}
+        proposals=[r for r in json.loads(raw) if
+                   checks.get(r['package'],{}).get('all_five_reports_current')
+                   and not checks[r['package']].get('lint_errors')
+                   and checks[r['package']].get('source_sha256')==r.get('source_sha256')
+                   and checks[r['package']].get('candidate_sha256')==candidate_sha(r)]
+        merge_targeted(records,rows,proposals,
+                       [json.loads(x) for x in path.read_text().splitlines() if x.strip()])
+    import_signed_live_corrections(root,records,rows)
+    import_reviewed_language_corrections(root,records,rows)
+    for stem, allowed in (
+        ('DDTP-ttkthemes-owner-correction', {'python3-ttkthemes'}),
+        ('DDTP-gcc-threading-owner-correction',
+         {'gcc-mingw-w64-i686-win32', 'gcc-mingw-w64-x86-64-posix'}),
+    ):
+        import_targeted_owner_correction(root, records, rows, stem, allowed)
+    return records,rows
+
+
+def import_targeted_owner_correction(root, records, rows, stem, allowed):
+    """Include the verified owner edit only with its exact QA and prior revision."""
+    batch = root / (stem + '.json')
+    journal = batch.with_suffix('.jsonl')
+    report = batch.with_name(batch.stem + '-alla-granskningar.json')
+    if not all(p.exists() for p in (batch, journal, report)):
+        return
+    raw = batch.read_bytes()
+    qa = json.loads(report.read_text())
+    if qa.get('batch_sha256') != hashlib.sha256(raw).hexdigest():
+        return
+    checks = {r['package']: r for r in qa['rows']}
+    proposals = []
+    for row in json.loads(raw):
+        check = checks.get(row['package'], {})
+        if (row['package'] in allowed
+                and check.get('all_five_reports_current') and not check.get('lint_errors')
+                and check.get('source_sha256') == row.get('source_sha256')
+                and check.get('candidate_sha256') == candidate_sha(row)):
+            proposals.append(row)
+    receipts = [json.loads(line) for line in journal.read_text().splitlines() if line.strip()]
+    merge_targeted(records, rows, proposals, receipts)
+
+
+def import_reviewed_language_corrections(root, records, rows):
+    """Follow exact owner-edit receipts from the language correction workflow."""
+    for pattern in ('DDTP-batch473-fix-correction-*.jsonl',
+                    'DDTP-batch473-node-correction-*.jsonl',
+                    'DDTP-batch473-language-correction-*.jsonl',
+                    'DDTP-older-language-correction-*.jsonl'):
+        for log in sorted(root.glob(pattern)):
+            if not re.fullmatch(r'DDTP-[a-z0-9-]+-correction-\d{3}\.jsonl', log.name):
+                continue
+            batch=log.with_suffix('.json')
+            report=batch.with_name(batch.stem+'-alla-granskningar.json')
+            if not batch.exists() or not report.exists(): continue
+            raw=batch.read_bytes()
+            qa=json.loads(report.read_text())
+            if qa.get('batch_sha256')!=hashlib.sha256(raw).hexdigest(): continue
+            checks={r['package']:r for r in qa['rows']}
+            receipts=[json.loads(line) for line in log.read_text().splitlines() if line.strip()]
+            proposals={r['package']:r for r in json.loads(raw)}
+            for receipt in receipts:
+                n=receipt.get('package'); r=proposals.get(n); q=checks.get(n,{})
+                previous=rows.get(n); prior=records.get(n,{})
+                if (not r or not previous or receipt.get('status')!='saved'
+                    or receipt.get('account')!='yeager' or receipt.get('owner_after')!='yeager'
+                    or not q.get('all_five_reports_current') or q.get('lint_errors')
+                    or q.get('source_sha256')!=r.get('source_sha256')
+                    or q.get('candidate_sha256')!=candidate_sha(r)
+                    or receipt.get('source_sha256')!=r.get('source_sha256')
+                    or receipt.get('candidate_sha256')!=candidate_sha(r)
+                    or sha(r['original_short'],r['original_long'])!=r.get('source_sha256')
+                    or prior.get('source_sha256')!=r.get('source_sha256')
+                    or r.get('translation_sha256')!=candidate_sha(previous)
+                    or receipt.get('old_translation_sha256')!=candidate_sha(previous)
+                    or not prior.get('description_id')
+                    or receipt.get('description_id')!=prior.get('description_id')
+                    or receipt.get('timestamp',0)<=prior.get('timestamp',0)):
+                    continue
+                records[n]=dict(receipt,status='saved_verified')
+                rows[n]=dict(r,description_id=prior['description_id'])
+
+
+def review_quality_rows(root, rows):
+    """Require hash-bound five-tool evidence and reject obvious untranslated prose."""
+    from ddtp_surface_language import issues
+    from ddtp_batch_paths import archive_batches
+    paths=archive_batches(root)
+    for pattern in ('DDTP-targeted-live-priority-*.json', 'DDTP-signed-live-correction-*.json',
+                    'DDTP-batch473-fix-correction-*.json', 'DDTP-batch473-node-correction-*.json',
+                    'DDTP-batch473-language-correction-*.json', 'DDTP-older-language-correction-*.json'):
+        paths.extend(p for p in root.glob(pattern) if '-alla-granskningar' not in p.name
+                     and '-assessment' not in p.name and '-semantic' not in p.name
+                     and '-l10n-lint' not in p.name and '-terminologi' not in p.name)
+    wanted={(n,r.get('source_sha256'),candidate_sha(r)) for n,r in rows.items()}
+    verified=set()
+    for batch in paths:
+        report=batch.with_name(batch.stem+'-alla-granskningar.json')
+        if not report.exists(): continue
+        raw=batch.read_bytes()
+        qa=json.loads(report.read_text())
+        if qa.get('batch_sha256')!=hashlib.sha256(raw).hexdigest(): continue
+        for q in qa.get('rows',[]):
+            key=(q.get('package'),q.get('source_sha256'),q.get('candidate_sha256'))
+            if key in wanted and q.get('all_five_reports_current') and not q.get('lint_errors'):
+                verified.add(key)
+    return {n:r for n,r in rows.items()
+            if (n,r.get('source_sha256'),candidate_sha(r)) in verified and not issues(r)}
