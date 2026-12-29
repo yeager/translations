@@ -446,3 +446,5 @@ Alla 452 strängar rapporteras som översatta i Babblebird. De 109 tidigare sakn
 Alla 342 strängar i install-luft-and-setup rapporteras som översatta. De 123 tidigare saknade strängarna kontrollerades mot källan. Fem behövde skickas in igen efter lagringskontrollen. Se qa/install-luft-live-verified.tsv. Separata detaljfält och paketpluraler granskades.
 
 Barometer: 211 källsträngar jämfördes med svensk text och relevanta vyer i källkoden. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Easel: 258 källsträngar jämfördes. Lagerlägen jämfördes med GIMPs svenska handbok. Se qa/manual-review.tsv. Ändringarna är lokala.
