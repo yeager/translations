@@ -8,7 +8,7 @@ Desktop catalogs and application code are outside this review.
 
 The review identified untranslated discovery and model descriptions,
 as well as awkward model descriptions and account credential wording.
-`proposed.patch` contains 82 proposed corrections to the PR's Swedish files.
+`proposed.patch` contains 85 proposed corrections to the PR's Swedish files.
 It passed `git apply --check` against the pinned catalog snapshots.
 The patch has not been pushed to the PR branch.
 
