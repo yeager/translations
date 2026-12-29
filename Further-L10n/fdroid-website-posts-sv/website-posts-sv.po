@@ -41445,55 +41445,55 @@ msgstr ""
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "Maven Central"
-msgstr ""
+msgstr "Maven Central"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "Google Maven Repo"
-msgstr ""
+msgstr "Google Maven-förråd"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "JCenter"
-msgstr ""
+msgstr "JCenter"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "OSS Sonatype"
-msgstr ""
+msgstr "OSS Sonatype"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "OSS JFrog"
-msgstr ""
+msgstr "OSS JFrog"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "JitPack.io"
-msgstr ""
+msgstr "JitPack.io"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "Clojars"
-msgstr ""
+msgstr "Clojars"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "CommonsWare"
-msgstr ""
+msgstr "CommonsWare"
 
 #. type: Bullet: ' * '
 #: _posts/2022-07-22-maven-central.md
 #, markdown-text
 msgid "Gradle plugin repo"
-msgstr ""
+msgstr "Gradles insticksmodulsförråd"
 
 #. type: Plain text
 #: _posts/2022-07-22-maven-central.md
@@ -41505,6 +41505,13 @@ msgid ""
 "only FOSS libs. However, none of them are guaranteed to do so and they have "
 "been a big source of non-free libs sneaking into the APKs."
 msgstr ""
+"År 2020 "
+"[förbjöds](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/325) JAR-"
+" och AAR-filer som bäddats in i källkoden, och dessa betrodda förråd blev "
+"den sista svaga punkten. Vi förlitar oss på att de bara tillhandahåller fria"
+" bibliotek med öppen källkod. Inget av förråden har dock någon garanti för "
+"det, och de har varit en stor källa till ofria bibliotek som slunkit in i "
+"APK-filerna."
 
 #. type: Plain text
 #: _posts/2022-07-22-maven-central.md
@@ -41529,6 +41536,24 @@ msgid ""
 "reproducible-builds.html) in a first class way which is a big help for "
 "ensuring that apps are 100% free software."
 msgstr ""
+"Maven Central är [”den största samlingen av Java och andra komponenter med "
+"öppen källkod”](https://central.sonatype.org/pages/about/#what-is-the-"
+"central-repository) och en standardkälla för bibliotek till Maven och Gradle"
+" [”Serving Open Source Components Since "
+"2002”](https://central.sonatype.org/). De allra flesta bibliotek som används"
+" i Android-appar, utöver Googles egna, hämtas från Maven Central. Det är ett"
+" av de mest etablerade och välkända Maven-förråden. Maven Central har "
+"strikta krav på att "
+"[källkoden](https://central.sonatype.org/publish/requirements/#supply-"
+"javadoc-and-sources) och [informationen om "
+"versionshanteringssystemet](https://central.sonatype.org/publish/requirements/#scm-"
+"information) ska tillhandahållas och att [licensen ska "
+"anges](https://central.sonatype.org/publish/requirements/#license-"
+"information). Det kräver också att grupp-ID:t motsvarar ägarens domän och "
+"att filerna signeras. Dessutom [stöder Maven Central reproducerbara "
+"byggen](https://Maven.apache.org/guides/mini/guide-reproducible-builds.html)"
+" på ett föredömligt sätt, vilket hjälper mycket när man vill säkerställa att"
+" appar är helt fri programvara."
 
 #. type: Plain text
 #: _posts/2022-07-22-maven-central.md
@@ -41545,6 +41570,16 @@ msgid ""
 "pulled from Maven Central and have to disable lots of affected versions of "
 "published apps."
 msgstr ""
+"Allt låter för bra för att vara sant. Tyvärr är det också det. Trots att de "
+"beskriver Maven Central som [”OSS Repository "
+"Hosting”](https://central.sonatype.org/publish/publish-guide/#introduction) "
+"kräver de inte att biblioteken som lagras där är fri programvara med öppen "
+"källkod. Ibland upptäcker vi att "
+"[ett](https://gitlab.com/fdroid/fdroidserver/-/issues/628) "
+"[ofritt](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/680) "
+"[bibliotek](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/542) har"
+" hämtats från Maven Central, och då måste vi inaktivera många berörda "
+"versioner av publicerade appar."
 
 #. type: Plain text
 #: _posts/2022-07-22-maven-central.md
@@ -41568,6 +41603,24 @@ msgid ""
 "[proprietary](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/712) "
 "[libs](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1150)."
 msgstr ""
+"Går det att lita på dessa bibliotek med öppen källkod på Maven Central? Nej,"
+" egentligen inte. Vissa bibliotek är märkta med en fri licens med öppen "
+"källkod men deras källkods-JAR-filer är tomma. Värre är att de till och med "
+"uppmuntrar till att [ladda upp en tom platshållar-JAR för källkoden för att "
+"uppfylla kraven](https://central.sonatype.org/faq/closed-source/), vilket "
+"gör kraven helt meningslösa. Den angivna licensinformationen kan [helt "
+"enkelt](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1147) "
+"[vara](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1150) "
+"[felaktig](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1130), "
+"och informationen om versionshanteringssystemet kan bara [peka på en "
+"godtycklig "
+"länk](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1130) eller "
+"[ett förråd med enbart binära JAR-"
+"filer](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1147). Ett "
+"annat vanligt fall är att själva biblioteket har ”öppen källkod” men är "
+"beroende av andra "
+"[proprietära](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/712) "
+"[bibliotek](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1150)."
 
 #. type: Plain text
 #: _posts/2022-07-22-maven-central.md
@@ -41585,6 +41638,17 @@ msgid ""
 "packages from Debian and the CommonsWare repo are pretty good but barely "
 "used."
 msgstr ""
+"Även andra betrodda Maven-förråd har problem. Googles förråd innehåller "
+"förstås många proprietära bibliotek, och biblioteken med öppen källkod kan "
+"[bero på](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1011) "
+"dessa proprietära bibliotek. Förråden OSS Sonatype och JCenter synkroniseras"
+" med Maven Central och innehåller några extra bibliotek. JitPack.io lagrar "
+"det som byggs från GitHub utan att [kontrollera "
+"licensen](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1091) "
+"eller ens om det finns någon binärfil i förrådet, än mindre kontrollera "
+"beroendena. Clojars och Gradles insticksmodulsförråd har inte heller något "
+"licenskrav. Javapaketen från Debian och förrådet CommonsWare är rätt bra men"
+" används knappt."
 
 #. type: Plain text
 #: _posts/2022-07-22-maven-central.md
@@ -41601,12 +41665,22 @@ msgid ""
 "on](https://gitlab.com/groups/fdroid/-/milestones/10#tab-issues) more "
 "reliable methods for the future.  \n"
 msgstr ""
+"Med våra begränsade resurser och det rådande läget kan det här bli en ändlös"
+" kamp. Men vi får fler verktyg. Tack vare vår binärskanner har vi "
+"[hittat](https://gitlab.com/fdroid/fdroidserver/-/issues/1004) många "
+"bibliotek i dessa Maven-förråd som är beroende av ofria komponenter, varav "
+"de flesta kommer från Maven Central. I framtiden kanske vi kan skanna "
+"beroendekartan för att hitta dem före bygget. Det hjälper dock inte att "
+"hitta bibliotek med ofria licenser. De ofria biblioteken på vår "
+"blockeringslista har främst hittats av en slump och genom erfarenhet. Vi "
+"[arbetar nu med](https://gitlab.com/groups/fdroid/-/milestones/10#tab-"
+"issues) tillförlitligare metoder för framtiden.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2022-09-15-hurray-f-droid-website-is-now-in-indonesian.md
 #, no-wrap
 msgid "Hurray, the F-Droid website is now in Indonesian!"
-msgstr ""
+msgstr "Hurra, F-Droids webbplats finns nu på indonesiska!"
 
 #. type: Plain text
 #: _posts/2022-09-15-hurray-f-droid-website-is-now-in-indonesian.md
@@ -41617,6 +41691,10 @@ msgid ""
 "Indonesian is important for making free software widely used by the people "
 "of Indonesia."
 msgstr ""
+"F-Droids webbplats ger dig tillgång till olika appar med fri programvara "
+"utan att du behöver vara rädd för att förlora din integritet eller dina "
+"data. Att göra webbplatsen tillgänglig på indonesiska är viktigt för att fri"
+" programvara ska få stor spridning bland Indonesiens befolkning."
 
 #. type: Plain text
 #: _posts/2022-09-15-hurray-f-droid-website-is-now-in-indonesian.md
@@ -41628,6 +41706,11 @@ msgid ""
 "translating F-Droid, you can [click here to "
 "contribute](https://hosted.weblate.org/languages/id/f-droid/)."
 msgstr ""
+"Tack till de frivilliga som gjort indonesiska tillgängligt för F-Droids "
+"webbplats, dokumentation och appbeskrivningar. Det finns fortfarande utrymme"
+" för förbättringar, så om du vill hjälpa till att översätta F-Droid kan du "
+"[klicka här för att "
+"bidra](https://hosted.weblate.org/languages/id/f-droid/)."
 
 #. type: Plain text
 #: _posts/2022-09-15-hurray-f-droid-website-is-now-in-indonesian.md
@@ -41639,18 +41722,24 @@ msgid ""
 "issues](https://gitlab.com/groups/fdroid/-/issues/?sort=updated_desc&state=opened&label_name%5B%5D=help-"
 "wanted) on our GitLab."
 msgstr ""
+"Du kan också stödja F-Droid genom att [donera pengar]({{ site.baseurl "
+"}}/donate/). Om du har kunskaper i exempelvis programmering eller design kan"
+" du hjälpa F-Droid att växa och bli bättre genom att gå med i e-postlistan "
+"eller [titta på "
+"ärenden](https://gitlab.com/groups/fdroid/-/issues/?sort=updated_desc&state=opened&label_name%5B%5D=help-"
+"wanted) på vårt GitLab."
 
 #. type: Plain text
 #: _posts/2022-09-15-hurray-f-droid-website-is-now-in-indonesian.md
 #, markdown-text
 msgid "Thank you :)"
-msgstr ""
+msgstr "Tack :)"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2022-09-20-slowly-getting-faster.md
 #, no-wrap
 msgid "Slowly getting faster"
-msgstr ""
+msgstr "Sakta men säkert snabbare"
 
 #. type: Plain text
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41665,6 +41754,14 @@ msgid ""
 "improvements that all seemed to happen at the same time.  So here is a quick"
 " overview:"
 msgstr ""
+"Vi har varit lite tysta på vissa fronter den senaste tiden, som här på "
+"bloggen och i sammanslagningsförfrågningarna som väntar på granskning. Vi "
+"strävar efter att hålla användarna informerade och uppskattar alltid bidrag,"
+" även när vi inte kan granska dem direkt. F-Droid startade 2010, så vi har "
+"en del teknisk skuld och kan inte alltid röra oss snabbt. Tack för ert "
+"tålamod när ni bidrar. De goda nyheterna är att vi är upptagna med en hel "
+"rad stora förbättringar som tycks ha sammanfallit i tiden. Här är en kort "
+"översikt"
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41676,6 +41773,11 @@ msgid ""
 " data about network usage and server state which means that we can more "
 "effectively troubleshoot and optimize going forward."
 msgstr ""
+"Du kanske har märkt att webbplatsen ibland var riktigt långsam. Vi har "
+"arbetat för att förbättra det. Sedan vi införde de nya externa webbservrarna"
+" har vi sett en stor förbättring. Nu får vi också bättre data om "
+"nätverksanvändning och serverstatus, vilket gör att vi kan felsöka och "
+"optimera effektivare framöver."
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41690,6 +41792,14 @@ msgid ""
 "adds a comprehensive test suite, and should make it much easier for "
 "contributors to follow the code."
 msgstr ""
+"Vi håller på att slutföra en [stor "
+"översyn](https://gitlab.com/fdroid/fdroidclient/-/milestones/49) av den "
+"officiella F-Droid-klienten (tack vare finansiering från [FFDW]({% post_url "
+"2022-02-05-decentralizing-distribution %})), inklusive en "
+"säkerhetsgranskning (tack vare finansiering från "
+"[NLnet](https://nlnet.nl/project/F-Droid-Trackers/)). Det ersätter stora "
+"delar av den tekniska skulden, rättar många fel, lägger till en omfattande "
+"testsvit och bör göra det mycket lättare för bidragsgivare att följa koden."
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41704,6 +41814,14 @@ msgid ""
 "dependencies](https://gitlab.com/fdroid/fdroidserver/-/issues/1004) that "
 "have might have snuck in."
 msgstr ""
+"Det finns nya _buildserver_-instanser för bidragsgivare som testar appbyggen"
+" i produktionsmiljön. Det har påskyndat appgranskningen, särskilt för "
+"viktiga appar som är komplicerade att bygga, som [Element]({{ site.baseurl "
+"}}/packages/im.vector.app/) och [Jitsi Meet]({{ site.baseurl "
+"}}/packages/org.jitsi.meet/). Instanserna gör det också möjligt att "
+"regelbundet skanna hela förrådet efter [ofria "
+"beroenden](https://gitlab.com/fdroid/fdroidserver/-/issues/1004) som kan ha "
+"slunkit in."
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41714,6 +41832,11 @@ msgid ""
 "use it.  That means anyone can inspect and recreate the production setup "
 "with relative ease."
 msgstr ""
+"Efter att ha använt Ansible-automatiseringen för bidragsgivarnas "
+"_buildserver_-instanser har konfigurationen nu bevisat sitt värde, och vi "
+"går över till den även i produktion. Det innebär att vem som helst med "
+"relativt liten ansträngning kan granska och återskapa "
+"produktionskonfigurationen."
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41723,6 +41846,9 @@ msgid ""
 "[parallelizing]({% post_url 2022-05-24-buildserver-overhaul-sponsored-by-"
 "calyx-institute %}) the build processes."
 msgstr ""
+"Vi sätter upp ny maskinvara för produktionsmiljöns _buildserver_ för att "
+"möjliggöra [parallellisering]({% post_url 2022-05-24-buildserver-overhaul-"
+"sponsored-by-calyx-institute %}) av byggprocesserna."
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
@@ -41730,6 +41856,7 @@ msgstr ""
 msgid ""
 "We are finalizing our new legal entity with its own board of directors."
 msgstr ""
+"Vi håller på att färdigställa vår nya juridiska enhet med en egen styrelse."
 
 #. type: Bullet: '* '
 #: _posts/2022-09-20-slowly-getting-faster.md
