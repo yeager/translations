@@ -52978,5 +52978,65 @@
     "readback": {
       "other": "Returnerar en skalad version av en geometri. Beräkningarna görs i geometrins referenssystem."
     }
+  },
+  {
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:49e0718814aaf39f0f8e71055930b0aa:l:sv",
+    "source": {
+      "other": "If called with no parameters, the function will return the representation of the attributes of the current feature in the current layer."
+    },
+    "old": {
+      "other": "Om funktionen anropas utan parametrar returnerar den representationen av attributen för det aktuella objektet i det aktuella lagret."
+    },
+    "readback": {
+      "other": "Om funktionen anropas utan parametrar returnerar den representationen av attributen för det aktuella objektet i det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c72ca13a371771d5347defb1206c87f5:l:sv",
+    "source": {
+      "other": "Manage autoincrementing values in sqlite databases.<p>SQlite default values can only be applied on insert and not prefetched.</p><p>This makes it impossible to acquire an incremented primary key via AUTO_INCREMENT before creating the row in the database. Sidenote: with postgres, this works via the option <i>evaluate default values</i>.</p><p>When adding new features with relations, it is really nice to be able to already add children for a parent, while the parents form is still open and hence the parent feature uncommitted.</p><p>To get around this limitation, this function can be used to manage sequence values in a separate table on sqlite based formats like gpkg.</p><p>The sequence table will be filtered for a sequence id (filter_attribute and filter_value) and the current value of the id_field will be incremented by 1 and the incremented value returned.</p><p>If additional columns require values to be specified, the default_values map can be used for this purpose.</p><p><b>Note</b><br/>This function modifies the target sqlite table. It is intended for usage with default value configurations for attributes.</p><p>When the database parameter is a layer and the layer is in transaction mode, the value will only be retrieved once during the lifetime of a transaction and cached and incremented. This makes it unsafe to work on the same database from several processes in parallel.</p>"
+    },
+    "old": {
+      "other": "Hantera automatisk uppräkning av värden i sqlite-databaser.<p>SQlite standardvärden kan endast tillämpas vid insert och inte hämtas i förväg.</p><p>Detta gör det omöjligt att hämta en uppräknad primärnyckel via AUTO_INCREMENT före raden skapas i databasen. Notering: i postgres fungerar detta med valet <i>utvärdera standardvärden på serversidan</i>.</p><p>När man lägger till nya objekt med relationer är det smidigt att kunna lägga till barnobjekt till ett föräldraobjekt direkt medan formuläret för föräldern fortfarande är öppet och följaktligen då föräldraobjektet fortfarande är osparat</p><p>För att komma runt denna begränsning kan denna funktion användas för att hantera sekvensvärden i en separat tabell på sqlite-baserade format som gpkg.</p><p>Sekvenstabellen filtreras med ett sekvens-id (filter_attribute och filter_value) och det aktuella värdet för id_field räknas upp med 1 för det uppräknade värdet som returneras.</p><p>Om ytterligare kolumner kräver specificerade värden kan default_values värdekarta användas för detta syfte.</p><p><b>Notera</b><br/>Denna funktion ändrar måltabellen i sqlite. Den är avsedd för användning med konfiguration av standardvärden för attribut.</p><p>När databasparametern är ett lager och lagret är i transaktionsläge, kommer värdet bara att hämtas en gång under en transaktions livstid, cachas och räknas upp. Detta gör det osäkert att arbeta parallellt med samma databas från flera processer</p>"
+    },
+    "readback": {
+      "other": "Hanterar värden som räknas upp automatiskt i SQLite-databaser.<p>Standardvärden i SQLite kan bara tillämpas när en rad infogas och kan inte hämtas i förväg.</p><p>Därför går det inte att hämta en uppräknad primärnyckel via AUTO_INCREMENT innan raden skapas i databasen. I PostgreSQL går detta med alternativet <i>utvärdera standardvärden</i>.</p><p>När man lägger till nya objekt med relationer är det praktiskt att kunna lägga till barnobjekt medan föräldraobjektets formulär fortfarande är öppet och föräldraobjektet ännu inte har sparats.</p><p>För att kringgå begränsningen kan funktionen hantera sekvensvärden i en separat tabell i SQLite-baserade format som GeoPackage.</p><p>Sekvenstabellen filtreras efter ett sekvens-id (filter_attribute och filter_value). Det aktuella värdet för id_field räknas upp med 1 och det uppräknade värdet returneras.</p><p>Om ytterligare kolumner behöver värden kan nyckelvärdeskartan default_values användas för detta.</p><p><b>Obs</b><br/>Funktionen ändrar mål-tabellen i SQLite. Den är avsedd att användas med konfigurationer av standardvärden för attribut.</p><p>När databasparametern är ett lager i transaktionsläge hämtas värdet bara en gång per transaktion och lagras sedan i cache och räknas upp. Det är därför osäkert att arbeta med samma databas från flera processer parallellt.</p>"
+    }
+  },
+  {
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:70c84eb0ded158b8b2e2f86bbb95b1fa:l:sv",
+    "source": {
+      "other": "Returns the aggregate summed value from a field or expression."
+    },
+    "old": {
+      "other": "Returnerar det aggregerade summavärdet från ett fält eller uttryck."
+    },
+    "readback": {
+      "other": "Returnerar det aggregerade summavärdet från ett fält eller uttryck."
+    }
+  },
+  {
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7ecfd17e49fc85c7aea30ffd24458b02:l:sv",
+    "source": {
+      "other": "Returns a geometry that represents the portions of two geometries that do not intersect."
+    },
+    "old": {
+      "other": "Returnerar en geometri som representerar de delar av två geometrier som inte skär varandra."
+    },
+    "readback": {
+      "other": "Returnerar en geometri som representerar de delar av två geometrier som inte skär varandra."
+    }
+  },
+  {
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:66c69fd09be45607a9d660c62e9688cf:l:sv",
+    "source": {
+      "other": "input geometry. Must be a (multi)line geometry."
+    },
+    "old": {
+      "other": "indata-geometri. Måste vara en (multi)linjegeometri."
+    },
+    "readback": {
+      "other": "Indatageometri. Måste vara en linjegeometri eller en flerdelad linjegeometri."
+    }
   }
 ]
