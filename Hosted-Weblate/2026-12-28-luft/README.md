@@ -387,3 +387,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Aktivitetsfältet och Start
 262 källsträngar jämförda med Roof. Riktade språkändringar finns i `qa/taskbar-and-start-local-language-review.tsv`. Roof-patchen byggs separat i linked-roof.
+
+### Easel
+258 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/easel-local-language-review.tsv`.
