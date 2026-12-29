@@ -402,3 +402,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Skrivbordsinställningar och portaler
 133 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/desktop-settings-and-portals-local-language-review.tsv`.
+
+### Tangentbord
+127 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/keyboards-local-language-review.tsv`.

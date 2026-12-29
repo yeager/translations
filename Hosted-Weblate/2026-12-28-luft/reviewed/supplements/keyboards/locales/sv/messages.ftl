@@ -72,11 +72,11 @@ keyboards-try-layout-placeholder = Skriv för att prova layouten
 
 ## Levels of a key
 
-keyboards-level-alone = Ensam
+keyboards-level-alone = Utan modifierartangent
 keyboards-level-shift = Med Skift
 keyboards-level-altgr = Med AltGr
 keyboards-level-shift-altgr = Med Skift och AltGr
-keyboards-level-short-alone = Ensam
+keyboards-level-short-alone = Utan modifierare
 keyboards-level-short-shift = Skift
 keyboards-level-short-altgr = AltGr
 keyboards-level-short-shift-altgr = Skift AltGr
@@ -243,7 +243,7 @@ keyboards-issue-shared = AltGr och Compose finns båda på { $key }
 
 keyboards-settings-either-alt = Valfri Alt
 keyboards-settings-none = Ingen
-keyboards-settings-swap-escape = Växlad med Esc
+keyboards-settings-swap-escape = Bytt plats med Esc
 keyboards-settings-nothing = Ingenting
 keyboards-settings-works-as = Fungerar som { $key }
 keyboards-settings-starts-from = Utgår från
@@ -262,7 +262,7 @@ keyboards-method-sequences-add = Lägg till sekvens
 keyboards-method-sequences-empty = Inga sekvenser ännu
 keyboards-method-sequence-key = Sekvenstangent
 keyboards-method-page-size = Antal alternativ som visas åt gången
-keyboards-method-learn = Lär dig av dina val
+keyboards-method-learn = Lär sig av dina val
 keyboards-entry-keys = Du skriver
 keyboards-entry-text = Du får
 keyboards-entry-after = Endast efter
