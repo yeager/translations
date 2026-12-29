@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214747378,
+    "source": "``pylock.toml`` Specification",
+    "before": "",
+    "after": "Specifikation för ``pylock.toml``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747378/"
+  },
+  {
+    "id": 214747379,
+    "source": "The ``pylock.toml`` file format is for specifying dependencies to enable reproducible installation in a Python environment.",
+    "before": "",
+    "after": "Filformatet ``pylock.toml`` används för att ange beroenden så att installationer i en Python-miljö kan reproduceras.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747379/"
+  },
+  {
+    "id": 214747380,
+    "source": "This specification was originally defined in :pep:`751`.",
+    "before": "",
+    "after": "Specifikationen definierades ursprungligen i :pep:`751`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747380/"
+  },
+  {
+    "id": 214747381,
+    "source": "File Name",
+    "before": "",
+    "after": "Filnamn",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747381/"
+  },
+  {
+    "id": 214747382,
+    "source": "A lock file MUST be named :file:`pylock.toml` or match the regular expression ``r\"^pylock\\.([^.]+)\\.toml$\"`` if a name for the lock file is desired or if multiple lock files exist (i.e. the regular expression ``r\"^pylock\\.([^.]+\\.)?toml$\"`` for any file name). The prefix and suffix of a named file MUST be lowercase when possible, for easy detection and removal, e.g.:",
+    "before": "",
+    "after": "En låsfil MÅSTE heta :file:`pylock.toml` eller matcha det reguljära uttrycket ``r\"^pylock\\.([^.]+)\\.toml$\"`` om ett namn på låsfilen önskas eller om flera låsfiler finns. För ett godtyckligt filnamn används alltså ``r\"^pylock\\.([^.]+\\.)?toml$\"``. Prefix och suffix för en namngiven fil MÅSTE vara skrivna med gemener när det är möjligt, så att de enkelt kan identifieras och tas bort, till exempel:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747382/"
+  },
+  {
+    "id": 214747383,
+    "source": "The expectation is that services that automatically install from lock files will search for:",
+    "before": "",
+    "after": "Tanken är att tjänster som automatiskt installerar från låsfiler ska söka efter följande:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747383/"
+  },
+  {
+    "id": 214747384,
+    "source": "The lock file with the service's name and doing the default install",
+    "before": "",
+    "after": "Låsfilen med tjänstens namn för standardinstallationen",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747384/"
+  },
+  {
+    "id": 214747385,
+    "source": "A multi-use :file:`pylock.toml` with a dependency group with the name of the service",
+    "before": "",
+    "after": "En :file:`pylock.toml` för flera användningar med en beroendegrupp som har tjänstens namn",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747385/"
+  },
+  {
+    "id": 214747386,
+    "source": "The default install of :file:`pylock.toml`",
+    "before": "",
+    "after": "Standardinstallationen i :file:`pylock.toml`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747386/"
+  },
+  {
+    "id": 214747387,
+    "source": "E.g. a cloud host service named \"spam\" would first look for :file:`pylock.spam.toml` to install from, and if that file didn't exist then install from :file:`pylock.toml` and look for a dependency group named \"spam\" to use if present.",
+    "before": "",
+    "after": "En molnvärdtjänst med namnet ”spam” skulle till exempel först söka efter :file:`pylock.spam.toml` att installera från. Om filen saknades skulle den installera från :file:`pylock.toml` och söka efter en beroendegrupp med namnet ”spam” att använda om den finns.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747387/"
+  },
+  {
+    "id": 214747388,
+    "source": "The lock file(s) SHOULD be located in the directory as appropriate for the scope of the lock file. Locking against a single :file:`pyproject.toml`, for instance, would place the :file:`pylock.toml` in the same directory. If the lock file covered multiple projects in a monorepo, then the expectation is the :file:`pylock.toml` file would be in the directory that held all the projects being locked.",
+    "before": "",
+    "after": "Låsfilerna BÖR placeras i en katalog som passar låsfilens omfattning. Vid låsning för en enda :file:`pyproject.toml` skulle till exempel :file:`pylock.toml` placeras i samma katalog. Om låsfilen omfattar flera projekt i ett monorepo förväntas :file:`pylock.toml` ligga i katalogen som innehåller alla projekt som låses.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747388/"
+  },
+  {
+    "id": 214747389,
+    "source": "The format of the file is TOML_.",
+    "before": "",
+    "after": "Filformatet är TOML_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747389/"
+  },
+  {
+    "id": 214747390,
+    "source": "Tools SHOULD write their lock files in a consistent way to minimize noise in diff output. Keys in tables -- including the top-level table -- SHOULD be recorded in a consistent order (if inspiration is desired, this specification has tried to write down keys in a logical order). As well, tools SHOULD sort arrays in consistent order. Usage of inline tables SHOULD also be kept consistent.",
+    "before": "",
+    "after": "Verktyg BÖR skriva sina låsfiler på ett konsekvent sätt för att minska mängden brus i diff-utdata. Nycklar i tabeller, inklusive tabellen på översta nivån, BÖR anges i en konsekvent ordning. Den här specifikationen försöker ange nycklarna i logisk ordning för den som vill ha inspiration. Verktyg BÖR också sortera matriser i konsekvent ordning. Användningen av inbäddade tabeller BÖR också vara konsekvent.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747390/"
+  },
+  {
+    "id": 214747391,
+    "source": "``lock-version``",
+    "before": "",
+    "after": "``lock-version``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747391/"
+  },
+  {
+    "id": 214747392,
+    "source": "**Type**: string; value of ``\"1.0\"``",
+    "before": "",
+    "after": "**Typ**: sträng med värdet ``\"1.0\"``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747392/"
+  },
+  {
+    "id": 214747393,
+    "source": "**Required?**: yes",
+    "before": "",
+    "after": "**Obligatoriskt?**: ja",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747393/"
+  },
+  {
+    "id": 214747394,
+    "source": "**Inspiration**: :ref:`core-metadata-metadata-version`",
+    "before": "",
+    "after": "**Förebild**: :ref:`core-metadata-metadata-version`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747394/"
+  },
+  {
+    "id": 214747395,
+    "source": "Record the file format version that the file adheres to.",
+    "before": "",
+    "after": "Ange den filformatsversion som filen följer.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747395/"
+  },
+  {
+    "id": 214747396,
+    "source": "This PEP specifies the initial version -- and only valid value until future updates to the standard change it -- as ``\"1.0\"``.",
+    "before": "",
+    "after": "Den här PEP:en anger den första versionen, och det enda giltiga värdet tills framtida uppdateringar av standarden ändrar det, som ``\"1.0\"``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747396/"
+  },
+  {
+    "id": 214747397,
+    "source": "If a tool supports the major version but not the minor version, a tool SHOULD warn when an unknown key is seen.",
+    "before": "",
+    "after": "Om ett verktyg stöder huvudversionen men inte underversionen BÖR det varna när det påträffar en okänd nyckel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747397/"
+  },
+  {
+    "id": 214747398,
+    "source": "If a tool doesn't support a major version, it MUST raise an error.",
+    "before": "",
+    "after": "Om ett verktyg inte stöder en huvudversion MÅSTE det rapportera ett fel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747398/"
+  },
+  {
+    "id": 214747399,
+    "source": "``environments``",
+    "before": "",
+    "after": "``environments``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747399/"
+  },
+  {
+    "id": 214747400,
+    "source": "**Type**: Array of strings",
+    "before": "",
+    "after": "**Typ**: matris med strängar",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747400/"
+  },
+  {
+    "id": 214747401,
+    "source": "**Required?**: no",
+    "before": "",
+    "after": "**Obligatoriskt?**: nej",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747401/"
+  },
+  {
+    "id": 214747402,
+    "source": "**Inspiration**: uv_",
+    "before": "",
+    "after": "**Förebild**: uv_",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747402/"
+  },
+  {
+    "id": 214747403,
+    "source": "A list of :ref:`dependency-specifiers-environment-markers` for which the lock file is considered compatible with.",
+    "before": "",
+    "after": "En lista med :ref:`miljömarkörer <dependency-specifiers-environment-markers>` som anger vilka miljöer låsfilen anses vara kompatibel med.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747403/"
+  },
+  {
+    "id": 214747404,
+    "source": "Tools SHOULD write exclusive/non-overlapping environment markers to ease in understanding.",
+    "before": "",
+    "after": "Verktyg BÖR skriva ömsesidigt uteslutande miljömarkörer utan överlappning så att de blir lättare att förstå.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747404/"
+  },
+  {
+    "id": 214747405,
+    "source": "**Type**: string",
+    "before": "",
+    "after": "**Typ**: sträng",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747405/"
+  },
+  {
+    "id": 214747406,
+    "source": "**Inspiration**: PDM_, Poetry_, uv_",
+    "before": "",
+    "after": "**Förebild**: PDM_, Poetry_, uv_",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747406/"
+  },
+  {
+    "id": 214747407,
+    "source": "Specifies the :ref:`core-metadata-requires-python` for the minimum Python version compatible for any environment supported by the lock file (i.e. the minimum viable Python version for the lock file).",
+    "before": "",
+    "after": "Anger :ref:`core-metadata-requires-python` för den lägsta Python-version som är kompatibel med någon av miljöerna som låsfilen stöder, alltså den lägsta användbara Python-versionen för låsfilen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747407/"
+  },
+  {
+    "id": 214747408,
+    "source": "**Required?**: no; defaults to ``[]``",
+    "before": "",
+    "after": "**Obligatoriskt?**: nej, standardvärdet är ``[]``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747408/"
+  },
+  {
+    "id": 214747409,
+    "source": "**Inspiration**: :ref:`core-metadata-provides-extra`",
+    "before": "",
+    "after": "**Förebild**: :ref:`core-metadata-provides-extra`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747409/"
+  },
+  {
+    "id": 214747410,
+    "source": "The list of :ref:`extras <core-metadata-provides-extra>` supported by this lock file.",
+    "before": "",
+    "after": "Listan över :ref:`extra funktioner <core-metadata-provides-extra>` som låsfilen stöder.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747410/"
+  },
+  {
+    "id": 214747411,
+    "source": "Lockers MAY choose to not support writing lock files that support extras and dependency groups (i.e. tools may only support exporting a single-use lock file).",
+    "before": "",
+    "after": "Låsverktyg FÅR välja att inte stödja skrivning av låsfiler med extra funktioner och beroendegrupper. Verktyg får alltså begränsa sig till att exportera en låsfil för en enda användning.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747411/"
+  },
+  {
+    "id": 214747412,
+    "source": "Tools supporting extras MUST also support dependency groups.",
+    "before": "",
+    "after": "Verktyg som stöder extra funktioner MÅSTE också stödja beroendegrupper.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747412/"
+  }
+]
