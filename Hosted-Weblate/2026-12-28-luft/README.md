@@ -381,3 +381,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Diskar
 464 källsträngar jämförda med lokalt original. Riktade språkändringar finns i `qa/disks-local-language-review.tsv`.
+
+### Mailman
+362 källsträngar jämförda med lokalt original. Riktade språkändringar finns i `qa/mailman-local-language-review.tsv`.

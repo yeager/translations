@@ -12,7 +12,7 @@ mailman-compose-copies = Kopia / Hemlig kopia
 mailman-compose-copies-tooltip = Ctrl+Skift+C
 mailman-compose-subject = Ämne
 mailman-compose-message = Meddelande
-mailman-compose-placeholder = Skriv något. **fetstil**, *kursiv*, - listor och > citat fungerar medan du skriver.
+mailman-compose-placeholder = Skriv något. Använd **fetstil**, *kursiv*, - för listor och > för citat medan du skriver.
 mailman-compose-show-quoted = Visa citerad text
 mailman-compose-hide-quoted = Dölj citerad text
 mailman-compose-quoted-frame = Citerad text
@@ -55,7 +55,7 @@ mailman-compose-sending-many =
         [one] Skickar { $count } meddelande
        *[other] Skickar { $count } meddelanden
     }
-mailman-compose-refused = Kunde inte skicka. Sparat i Utkast.
+mailman-compose-refused = Inte skickat. Sparat i Utkast.
 mailman-compose-retrying = Ännu inte skickat. Försöker igen om en minut.
 mailman-compose-offline = Offline. Skickas när du är online igen.
 mailman-compose-open-draft = Öppna utkast
