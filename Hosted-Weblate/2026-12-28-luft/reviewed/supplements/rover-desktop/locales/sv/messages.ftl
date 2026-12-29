@@ -122,7 +122,7 @@ rover-trash-unknown-location = Okänd plats för papperskorgen: { $path }
 rover-trash-invalid-item = Ogiltigt objekt i papperskorgen: { $item }
 rover-trash-outside = Objektet ligger utanför kända papperskorgar: { $item }
 rover-trash-origin-unknown = Det gick inte att hitta ursprungsplatsen för { $path }
-rover-trash-home-missing = Det gick inte att hitta papperskorgen i hemmappen
+rover-trash-home-missing = Det gick inte att hitta användarens papperskorg
 rover-trash-failed = Det gick inte att flytta objektet till papperskorgen
 rover-trash-impossible = Objektet kan inte flyttas till papperskorgen
 
@@ -214,7 +214,7 @@ rover-key-needs-pin = Ange säkerhetsnyckelns PIN-kod
 rover-key-wrong-pin = PIN-koden är fel
 rover-key-blocked = Säkerhetsnyckeln är låst efter för många felaktiga PIN-koder
 rover-key-pin-too-simple = Välj en längre PIN-kod
-rover-key-timed-out = Säkerhetsnyckeln vidrördes inte i tid
+rover-key-timed-out = Du rörde inte vid säkerhetsnyckeln i tid
 rover-key-failed = Säkerhetsnyckeln svarade inte
 rover-key-add-again = Lägg till säkerhetsnyckeln igen
 
@@ -222,7 +222,7 @@ rover-key-add-again = Lägg till säkerhetsnyckeln igen
 
 rover-vault-missing-gocryptfs = Krypterade mappar kräver gocryptfs
 rover-vault-damaged = Det här valvet är skadat
-rover-vault-in-the-way = Något annat har redan mappens namn
+rover-vault-in-the-way = Ett annat objekt har redan samma namn som mappen
 rover-vault-failed = Det gick inte att öppna eller låsa valvet
 rover-vault-unusual-contents = Mappen innehåller en disk, en enhet eller ett rör som inte kan läggas i ett valv
 

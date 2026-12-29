@@ -1,5 +1,5 @@
 rover-closing-title = Rover arbetar fortfarande
-rover-closing-description = Filer kopieras, flyttas eller raderas fortfarande. Om du stänger nu avbryts arbetet.
+rover-closing-description = Filer kopieras, flyttas eller raderas fortfarande. Om du stänger nu avbryts arbetet mitt i.
 rover-closing-close = Stäng ändå
 rover-closing-keep = Håll öppet
 rover-compress-title-one = Komprimera ”{ $name }”
@@ -90,7 +90,7 @@ rover-properties-kind-mixed = { $folders ->
    *[other] { $files } filer
 }
 rover-properties-size = Storlek
-rover-properties-drive-size = Av { $total } används { $used }
+rover-properties-drive-size = { $used } av { $total } används
 rover-properties-file-size = { $size } ({ $bytes ->
     [one] { $bytes } byte
    *[other] { $bytes } byte
@@ -166,7 +166,7 @@ rover-rename-replacement = Ersätt med
 rover-rename-match-case = Matcha skiftläge
 rover-rename-base = Namn
 rover-rename-base-placeholder = Namn före numret
-rover-rename-start = Börja vid
+rover-rename-start = Börja på
 rover-rename-digits = Siffror
 rover-rename-case = Skiftläge
 rover-rename-case-lower = gemener

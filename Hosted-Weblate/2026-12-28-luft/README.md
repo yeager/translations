@@ -371,3 +371,5 @@ Skyddsinställningarnas samtliga 449 poster har nu svensk text och ingen är gra
 I snabbinställningar och aviseringar har 24 nya poster sparats och verifierats. Roof-synkroniseringen jämför fil och engelsk källtext före uppdatering. Se quick-notifications-live-round.tsv och dess roof-sync-fil. Totalt visar Babblebird 5 519 översatta, 30 granskningsmarkerade och 4 834 saknade poster.
 
 En extra lokal språkgranskning av snabbinställningarna och aviseringarna rättade ”Visa i mappen”, terminologin för tröga tangenter och åtgärden för att stänga av ljudet. Roofs formatkontroll gav noll fel. l10n-lint rapporterade 47 varningar och svlang gav stilträffar som behöver kontextuell bedömning. Dessa tre lokala rättningar har inte verifierats i Babblebird.
+
+En extra lokal granskning av Rover har rättat sju formuleringar, bland annat papperskorgens plats, säkerhetsnyckelns bekräftelse och avbrutna filoperationer. Se qa/rover-local-language-review.tsv. Ändringarna är lokala och har ännu inte sparats i Babblebird.

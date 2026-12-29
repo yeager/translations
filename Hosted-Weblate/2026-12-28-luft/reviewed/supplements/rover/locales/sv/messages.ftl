@@ -69,7 +69,7 @@ rover-document-trashed =
         [one] { $count } dokument finns i papperskorgen i Drive
        *[other] { $count } dokument finns i papperskorgen i Drive
     }
-rover-cloud-paused-metered = Synkroniseringen är pausad på en anslutning med datapriser
+rover-cloud-paused-metered = Synkroniseringen är pausad eftersom anslutningens dataförbrukning mäts
 rover-cloud-paused-battery = Synkroniseringen är pausad när batterinivån är låg
 rover-cloud-syncing-changes =
     { $count ->
