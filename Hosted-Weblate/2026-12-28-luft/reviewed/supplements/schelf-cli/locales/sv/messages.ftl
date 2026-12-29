@@ -219,13 +219,13 @@ cli-access-folder-music = Musik
 cli-access-folder-pictures = Bilder
 cli-access-folder-videos = Videor
 cli-access-files = Dina filer i { $folders }
-cli-access-files-read-only = Dina filer i { $folders }, med läsbehörighet men utan ändringsbehörighet
+cli-access-files-read-only = Dina filer i { $folders }, som appen får läsa men inte ändra
 cli-access-usb = USB-enheter
 cli-access-serial = Enheter på en seriell port
 cli-access-devices = Alla enheter du ansluter
 cli-access-other-apps = Andra appar: { $apps }
 cli-access-nothing = Ingenting utöver de egna filerna
-cli-access-connect = Ansluter till { $hosts }
+cli-access-connect = Ansluta till { $hosts }
 cli-access-listen =
     { $count ->
         [one] Ta emot anslutningar från enheter i ditt nätverk på port { $ports }

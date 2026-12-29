@@ -586,3 +586,7 @@ The duplicate proposal PR #23 was closed. Luft #22 and Roof #1 are both opened b
 ### Further Rover language review
 
 The rename options now describe title case and case-sensitive matching in Swedish, checked against the rename implementation. The Google sign-in message names Google Drive explicitly. These three corrections are local proposals pending Babblebird saves. The editor returned a save error and the project page returned HTTP 500. The latest independently verified public snapshot matches 8,797 values, with 1,586 missing.
+
+### Schelf contextual review
+
+Checked the CLI permission list against store.rs and the developer token list against People.svelte. Changed the connection permission to an infinitive, clarified read-only access, and clarified that a token has not been used yet. These edits remain local pending successful Babblebird saves.
