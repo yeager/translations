@@ -390,3 +390,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Easel
 258 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/easel-local-language-review.tsv`.
+
+### Barometer
+211 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/barometer-local-language-review.tsv`.
