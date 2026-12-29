@@ -55,6 +55,10 @@ for file in sorted(source.glob('*.en.yml')) + [source / 'en.yml']:
                 issues.append([name, '.'.join(key), 'missing text'])
             elif collections.Counter(pattern.findall(en)) != collections.Counter(pattern.findall(sv)):
                 issues.append([name, '.'.join(key), 'placeholder mismatch'])
+            if isinstance(sv, str):
+                tags = re.compile(r'</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?\s*/?>')
+                if collections.Counter(tags.findall(en)) != collections.Counter(tags.findall(sv)):
+                    issues.append([name, '.'.join(key), 'markup mismatch'])
         elif type(en) != type(sv):
             issues.append([name, '.'.join(key), 'type mismatch'])
 for extra in {f.name for f in target.glob('*.yml')} - expected:
