@@ -1,0 +1,394 @@
+[
+  {
+    "id": 214744814,
+    "source": "`Using naming convention`_.",
+    "before": "",
+    "after": "`Använda namnkonventioner <Using naming convention_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744814/"
+  },
+  {
+    "id": 214744815,
+    "source": "`Using namespace packages`_.",
+    "before": "",
+    "after": "`Använda namnrymdspaket <Using namespace packages_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744815/"
+  },
+  {
+    "id": 214744816,
+    "source": "`Using package metadata`_.",
+    "before": "",
+    "after": "`Använda paketmetadata <Using package metadata_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744816/"
+  },
+  {
+    "id": 214744817,
+    "source": "Using naming convention",
+    "before": "",
+    "after": "Använda namnkonventioner",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744817/"
+  },
+  {
+    "id": 214744818,
+    "source": "If all of the plugins for your application follow the same naming convention, you can use :func:`pkgutil.iter_modules` to discover all of the top-level modules that match the naming convention. For example, `Flask`_ uses the naming convention ``flask_{plugin_name}``. If you wanted to automatically discover all of the Flask plugins installed:",
+    "before": "",
+    "after": "Om alla insticksprogram för din applikation följer samma namnkonvention kan du använda :func:`pkgutil.iter_modules` för att hitta alla moduler på den översta nivån som följer konventionen. Exempelvis använder `Flask`_ namnkonventionen ``flask_{plugin_name}``. Om du ville hitta alla installerade Flask-insticksprogram automatiskt:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744818/"
+  },
+  {
+    "id": 214744819,
+    "source": "If you had both the `Flask-SQLAlchemy`_ and `Flask-Talisman`_ plugins installed then ``discovered_plugins`` would be:",
+    "before": "",
+    "after": "Om du hade både insticksprogrammen `Flask-SQLAlchemy`_ och `Flask-Talisman`_ installerade skulle ``discovered_plugins`` då vara:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744819/"
+  },
+  {
+    "id": 214744820,
+    "source": "Using naming convention for plugins also allows you to query the Python Package Index's :ref:`simple repository API <simple-repository-api>` for all packages that conform to your naming convention.",
+    "before": "",
+    "after": "Med namnkonventioner för insticksprogram kan du också fråga Python Package Index efter alla paket som följer din namnkonvention via dess :ref:`API för enkla paketförråd <simple-repository-api>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744820/"
+  },
+  {
+    "id": 214744821,
+    "source": "Using namespace packages",
+    "before": "",
+    "after": "Använda namnrymdspaket",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744821/"
+  },
+  {
+    "id": 214744822,
+    "source": ":doc:`Namespace packages <packaging-namespace-packages>` can be used to provide a convention for where to place plugins and also provides a way to perform discovery. For example, if you make the sub-package ``myapp.plugins`` a namespace package then other :term:`distributions <Distribution Package>` can provide modules and packages to that namespace. Once installed, you can use :func:`pkgutil.iter_modules` to discover all modules and packages installed under that namespace:",
+    "before": "",
+    "after": ":doc:`Namnrymdspaket <packaging-namespace-packages>` kan användas för att ange var insticksprogram ska placeras och ger också ett sätt att hitta dem. Om du till exempel gör underpaketet ``myapp.plugins`` till ett namnrymdspaket kan andra :term:`distributionspaket <Distribution Package>` tillhandahålla moduler och paket i den namnrymden. När de har installerats kan du använda :func:`pkgutil.iter_modules` för att hitta alla moduler och paket som installerats under namnrymden:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744822/"
+  },
+  {
+    "id": 214744823,
+    "source": "Specifying ``myapp.plugins.__path__`` to :func:`~pkgutil.iter_modules` causes it to only look for the modules directly under that namespace. For example, if you have installed distributions that provide the modules ``myapp.plugins.a`` and ``myapp.plugins.b`` then ``discovered_plugins`` in this case would be:",
+    "before": "",
+    "after": "Om du anger ``myapp.plugins.__path__`` för :func:`~pkgutil.iter_modules` söker funktionen bara efter moduler direkt under den namnrymden. Om du till exempel har installerat distributioner som tillhandahåller modulerna ``myapp.plugins.a`` och ``myapp.plugins.b`` skulle ``discovered_plugins`` i detta fall vara:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744823/"
+  },
+  {
+    "id": 214744824,
+    "source": "This sample uses a sub-package as the namespace package (``myapp.plugins``), but it's also possible to use a top-level package for this purpose (such as ``myapp_plugins``). How to pick the namespace to use is a matter of preference, but it's not recommended to make your project's main top-level package (``myapp`` in this case) a namespace package for the purpose of plugins, as one bad plugin could cause the entire namespace to break which would in turn make your project unimportable. For the \"namespace sub-package\" approach to work, the plugin packages must omit the :file:`__init__.py` for your top-level package directory (``myapp`` in this case) and include the namespace-package style :file:`__init__.py` in the namespace sub-package directory (``myapp/plugins``).  This also means that plugins will need to explicitly pass a list of packages to :func:`setup`'s ``packages`` argument instead of using :func:`setuptools.find_packages`.",
+    "before": "",
+    "after": "Det här exemplet använder ett underpaket som namnrymdspaket (``myapp.plugins``), men det går också att använda ett paket på den översta nivån för detta ändamål (till exempel ``myapp_plugins``). Valet av namnrymd är en smaksak, men vi rekommenderar inte att du gör projektets huvudsakliga paket på den översta nivån (``myapp`` i detta fall) till ett namnrymdspaket för insticksprogram. Ett felaktigt insticksprogram kan då få hela namnrymden att sluta fungera, vilket i sin tur kan göra att projektet inte går att importera. För att metoden med ett underpaket som namnrymd ska fungera måste insticksprogrammens paket utelämna :file:`__init__.py` i katalogen för paketet på den översta nivån (``myapp`` i detta fall) och inkludera en :file:`__init__.py` enligt namnrymdspaketets modell i underpaketets katalog (``myapp/plugins``). Det innebär också att insticksprogrammen uttryckligen måste skicka en lista över paket till argumentet ``packages`` i :func:`setup` i stället för att använda :func:`setuptools.find_packages` för automatisk paketidentifiering.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744824/"
+  },
+  {
+    "id": 214744825,
+    "source": "Namespace packages are a complex feature and there are several different ways to create them. It's highly recommended to read the :doc:`packaging-namespace-packages` documentation and clearly document which approach is preferred for plugins to your project.",
+    "before": "",
+    "after": "Namnrymdspaket är en komplex funktion och det finns flera sätt att skapa dem. Vi rekommenderar starkt att du läser dokumentationen om :doc:`packaging-namespace-packages` och tydligt dokumenterar vilken metod som är att föredra för insticksprogram till ditt projekt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744825/"
+  },
+  {
+    "id": 214744826,
+    "source": "Using package metadata",
+    "before": "",
+    "after": "Använda paketmetadata",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744826/"
+  },
+  {
+    "id": 214744827,
+    "source": "Packages can have metadata for plugins described in the :ref:`entry-points`. By specifying them, a package announces that it contains a specific kind of plugin. Another package supporting this kind of plugin can use the metadata to discover that plugin.",
+    "before": "",
+    "after": "Paket kan ha metadata för insticksprogram enligt beskrivningen i :ref:`entry-points`. Genom att ange dessa meddelar ett paket att det innehåller en viss typ av insticksprogram. Ett annat paket som stöder denna typ av insticksprogram kan använda metadata för att hitta det.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744827/"
+  },
+  {
+    "id": 214744828,
+    "source": "For example if you have a package named ``myapp-plugin-a`` and it includes the following in its ``pyproject.toml``:",
+    "before": "",
+    "after": "Om du till exempel har ett paket som heter ``myapp-plugin-a`` och det innehåller följande i sin ``pyproject.toml``:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744828/"
+  },
+  {
+    "id": 214744829,
+    "source": "Then you can discover and load all of the registered entry points by using :func:`importlib.metadata.entry_points` (or the backport_ ``importlib_metadata >= 3.6`` for Python 3.6-3.9):",
+    "before": "",
+    "after": "Sedan kan du hitta och läsa in alla registrerade ingångspunkter med :func:`importlib.metadata.entry_points` (eller bakåtporteringen backport_ ``importlib_metadata >= 3.6`` för Python 3.6–3.9):",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744829/"
+  },
+  {
+    "id": 214744830,
+    "source": "In this example, ``discovered_plugins`` would be a collection of type :class:`importlib.metadata.EntryPoint`:",
+    "before": "",
+    "after": "I detta exempel skulle ``discovered_plugins`` vara en samling av typen :class:`importlib.metadata.EntryPoint`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744830/"
+  },
+  {
+    "id": 214744831,
+    "source": "Now the module of your choice can be imported by executing ``discovered_plugins['a'].load()``.",
+    "before": "",
+    "after": "Nu kan du importera den modul du väljer genom att köra ``discovered_plugins['a'].load()``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744831/"
+  },
+  {
+    "id": 214744832,
+    "source": "The ``entry_point`` specification in :file:`setup.py` is fairly flexible and has a lot of options. It's recommended to read over the entire section on :doc:`entry points <setuptools:userguide/entry_point>` .",
+    "before": "",
+    "after": "Specifikationen ``entry_point`` i :file:`setup.py` är flexibel och har många alternativ. Vi rekommenderar att du läser hela avsnittet om :doc:`ingångspunkter <setuptools:userguide/entry_point>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744832/"
+  },
+  {
+    "id": 214744833,
+    "source": "Since this specification is part of the :doc:`standard library <python:library/importlib.metadata>`, packaging tools including setuptools provide support for defining entry points.",
+    "before": "",
+    "after": "Eftersom specifikationen ingår i :doc:`standardbiblioteket <python:library/importlib.metadata>` har paketeringsverktyg, däribland setuptools, stöd för att definiera ingångspunkter.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744833/"
+  },
+  {
+    "id": 214744834,
+    "source": "Creating and packaging command-line tools",
+    "before": "",
+    "after": "Skapa och paketera kommandoradsverktyg",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744834/"
+  },
+  {
+    "id": 214744835,
+    "source": "This guide will walk you through creating and packaging a standalone command-line application that can be installed with :ref:`pipx`, a tool for creating and managing :term:`Python Virtual Environments <Virtual Environment>` and exposing the executable scripts of packages (and available manual pages) for use on the command-line.",
+    "before": "",
+    "after": "Den här guiden går igenom hur du skapar och paketerar en fristående kommandoradsapplikation som kan installeras med :ref:`pipx`, ett verktyg för att skapa och hantera :term:`virtuella Python-miljöer <Virtual Environment>` och göra paketens körbara skript (och tillgängliga manualsidor) åtkomliga från kommandoraden.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744835/"
+  },
+  {
+    "id": 214744836,
+    "source": "Creating the package",
+    "before": "",
+    "after": "Skapa paketet",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744836/"
+  },
+  {
+    "id": 214744837,
+    "source": "First of all, create a source tree for the :term:`project <Project>`. For the sake of an example, we'll build a simple tool outputting a greeting (a string) for a person based on arguments given on the command-line.",
+    "before": "",
+    "after": "Skapa först ett källkodsträd för :term:`projektet <Project>`. Som exempel ska vi bygga ett enkelt verktyg som skriver ut en hälsning (en sträng) till en person utifrån argument som anges på kommandoraden.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744837/"
+  },
+  {
+    "id": 214744838,
+    "source": "Todo",
+    "before": "",
+    "after": "Att göra",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744838/"
+  },
+  {
+    "id": 214744839,
+    "source": "Advise on the optimal structure of a Python package in another guide or discussion and link to it here.",
+    "before": "",
+    "after": "Beskriv den lämpligaste strukturen för ett Python-paket i en annan guide eller diskussion och länka till den här guiden här.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744839/"
+  },
+  {
+    "id": 214744840,
+    "source": "This project will adhere to :ref:`src-layout <src-layout-vs-flat-layout>` and in the end be alike this file tree, with the top-level folder and package name ``greetings``:",
+    "before": "",
+    "after": "Projektet följer :ref:`src-layout <src-layout-vs-flat-layout>` och får till slut ungefär följande filträd, med ``greetings`` som namn på katalogen och paketet på den översta nivån:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744840/"
+  },
+  {
+    "id": 214744841,
+    "source": "The actual code responsible for the tool's functionality will be stored in the file :file:`greet.py`, named after the main module:",
+    "before": "",
+    "after": "Själva koden som ansvarar för verktygets funktion lagras i filen :file:`greet.py`, som är uppkallad efter huvudmodulen:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744841/"
+  },
+  {
+    "id": 214744842,
+    "source": "The above function receives several keyword arguments that determine how the greeting to output is constructed. Now, construct the command-line interface to provision it with the same, which is done in :file:`cli.py`:",
+    "before": "",
+    "after": "Funktionen ovan tar emot flera nyckelordsargument som avgör hur hälsningen som ska skrivas ut sätts samman. Skapa nu kommandoradsgränssnittet som förser funktionen med dessa argument. Det görs i :file:`cli.py`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744842/"
+  },
+  {
+    "id": 214744843,
+    "source": "The command-line interface is built with typer_, an easy-to-use CLI parser based on Python type hints. It provides auto-completion and nicely styled command-line help out of the box. Another option would be :py:mod:`argparse`, a command-line parser which is included in Python's standard library. It is sufficient for most needs, but requires a lot of code, usually in ``cli.py``, to function properly. Alternatively, docopt_ makes it possible to create CLI interfaces based solely on docstrings; advanced users are encouraged to make use of click_ (on which ``typer`` is based).",
+    "before": "",
+    "after": "Kommandoradsgränssnittet byggs med typer_, en lättanvänd kommandoradstolk baserad på Pythons typangivelser. Den ger automatisk komplettering och snyggt formaterad kommandoradshjälp direkt. Ett annat alternativ är :py:mod:`argparse`, en kommandoradstolk som ingår i Pythons standardbibliotek. Den räcker för de flesta behov men kräver mycket kod, vanligtvis i ``cli.py``, för att fungera. Alternativt gör docopt_ det möjligt att skapa kommandoradsgränssnitt enbart utifrån dokumentationssträngar. För mer avancerad användning rekommenderas click_, som ``typer`` bygger på.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744843/"
+  },
+  {
+    "id": 214744844,
+    "source": "Now, add an empty :file:`__init__.py` file, to define the project as a regular :term:`import package <Import Package>`.",
+    "before": "",
+    "after": "Lägg nu till en tom :file:`__init__.py` för att definiera projektet som ett vanligt :term:`importpaket <Import Package>`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744844/"
+  },
+  {
+    "id": 214744845,
+    "source": "The file :file:`__main__.py` marks the main entry point for the application when running it via :mod:`runpy` (i.e. ``python -m greetings``, which works immediately with flat layout, but requires installation of the package with src layout), so initialize the command-line interface here:",
+    "before": "",
+    "after": "Filen :file:`__main__.py` anger applikationens huvudsakliga ingångspunkt när den körs via :mod:`runpy` (alltså ``python -m greetings``, vilket fungerar direkt med en platt katalogstruktur men kräver att paketet installeras med src-struktur). Initiera därför kommandoradsgränssnittet här:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744845/"
+  },
+  {
+    "id": 214744846,
+    "source": "In order to enable calling the command-line interface directly from the :term:`source tree <Project Source Tree>`, i.e. as ``python src/greetings``, a certain hack could be placed in this file; read more at :ref:`running-cli-from-source-src-layout`.",
+    "before": "",
+    "after": "För att kunna anropa kommandoradsgränssnittet direkt från :term:`källkodsträdet <Project Source Tree>`, alltså som ``python src/greetings``, kan man lägga in en särskild lösning i filen. Läs mer i :ref:`running-cli-from-source-src-layout`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744846/"
+  },
+  {
+    "id": 214744847,
+    "source": "``pyproject.toml``",
+    "before": "",
+    "after": "``pyproject.toml``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744847/"
+  },
+  {
+    "id": 214744848,
+    "source": "The project's :term:`metadata <Pyproject Metadata>` is placed in :term:`pyproject.toml`. The :term:`pyproject metadata keys <Pyproject Metadata Key>` and the ``[build-system]`` table may be filled in as described in :ref:`writing-pyproject-toml`, adding a dependency on ``typer`` (this tutorial uses version *0.12.3*).",
+    "before": "",
+    "after": "Projektets :term:`metadata <Pyproject Metadata>` placeras i :term:`pyproject.toml`. Fälten i :term:`pyproject-metadata <Pyproject Metadata Key>` och tabellen ``[build-system]`` kan fyllas i enligt :ref:`writing-pyproject-toml`, med ett beroende till ``typer`` (den här handledningen använder version *0.12.3*).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744848/"
+  },
+  {
+    "id": 214744849,
+    "source": "For the project to be recognised as a command-line tool, additionally a ``console_scripts`` :ref:`entry point <entry-points>` (see :ref:`console_scripts`) needs to be added as a :term:`subkey <Pyproject Metadata Subkey>`:",
+    "before": "",
+    "after": "För att projektet ska identifieras som ett kommandoradsverktyg behöver dessutom en :ref:`ingångspunkt <entry-points>` av typen ``console_scripts`` (se :ref:`console_scripts`) läggas till som :term:`undernyckel <Pyproject Metadata Subkey>`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744849/"
+  },
+  {
+    "id": 214744850,
+    "source": "Now, the project's source tree is ready to be transformed into a :term:`distribution package <Distribution Package>`, which makes it installable.",
+    "before": "",
+    "after": "Nu är projektets källkodsträd redo att omvandlas till ett :term:`distributionspaket <Distribution Package>`, vilket gör det installerbart.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744850/"
+  },
+  {
+    "id": 214744851,
+    "source": "Installing the package with ``pipx``",
+    "before": "",
+    "after": "Installera paketet med ``pipx``",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744851/"
+  },
+  {
+    "id": 214744852,
+    "source": "After installing ``pipx`` as described in :ref:`installing-stand-alone-command-line-tools`, install your project:",
+    "before": "",
+    "after": "När du har installerat ``pipx`` enligt :ref:`installing-stand-alone-command-line-tools` installerar du projektet:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744852/"
+  },
+  {
+    "id": 214744853,
+    "source": "This will expose the executable script we defined as an entry point and make the command ``greet`` available. Let's test it:",
+    "before": "",
+    "after": "Detta gör det körbara skript som vi definierade som ingångspunkt åtkomligt och gör kommandot ``greet`` tillgängligt. Låt oss testa det:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744853/"
+  },
+  {
+    "id": 214744854,
+    "source": "Since this example uses ``typer``, you could now also get an overview of the program's usage by calling it with the ``--help`` option, or configure completions via the ``--install-completion`` option.",
+    "before": "",
+    "after": "Eftersom exemplet använder ``typer`` kan du nu också få en översikt över programmets användning med alternativet ``--help`` eller konfigurera kompletteringar med alternativet ``--install-completion``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744854/"
+  },
+  {
+    "id": 214744855,
+    "source": "To just run the program without installing it permanently, use ``pipx run``, which will create a temporary (but cached) virtual environment for it:",
+    "before": "",
+    "after": "För att bara köra programmet utan att installera det permanent använder du ``pipx run``, som skapar en tillfällig virtuell miljö för programmet och sparar den i cachen:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744855/"
+  },
+  {
+    "id": 214744856,
+    "source": "This syntax is a bit impractical, however; as the name of the entry point we defined above does not match the package name, we need to state explicitly which executable script to run (even though there is only one in existence).",
+    "before": "",
+    "after": "Syntaxen är dock lite opraktisk. Eftersom namnet på ingångspunkten vi definierade ovan skiljer sig från paketnamnet måste vi uttryckligen ange vilket körbart skript som ska köras, trots att det bara finns ett.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744856/"
+  },
+  {
+    "id": 214744857,
+    "source": "There is, however, a more practical solution to this problem, in the form of an entry point specific to ``pipx run``. The same can be defined as follows in :file:`pyproject.toml`:",
+    "before": "",
+    "after": "Det finns dock en smidigare lösning i form av en ingångspunkt som är specifik för ``pipx run``. Den kan definieras så här i :file:`pyproject.toml`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744857/"
+  },
+  {
+    "id": 214744858,
+    "source": "Thanks to this entry point (which *must* match the package name), ``pipx`` will pick up the executable script as the default one and run it, which makes this command possible:",
+    "before": "",
+    "after": "Tack vare denna ingångspunkt (som *måste* matcha paketnamnet) väljer ``pipx`` det körbara skriptet som standard och kör det, vilket gör följande kommando möjligt:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744858/"
+  },
+  {
+    "id": 214744859,
+    "source": "Conclusion",
+    "before": "",
+    "after": "Slutsats",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744859/"
+  },
+  {
+    "id": 214744860,
+    "source": "You know by now how to package a command-line application written in Python. A further step could be to distribute your package, meaning uploading it to a :term:`package index <Package Index>`, most commonly :term:`PyPI <Python Package Index (PyPI)>`. To do that, follow the instructions at :ref:`Packaging your project`. And once you're done, don't forget to :ref:`do some research <analyzing-pypi-package-downloads>` on how your package is received!",
+    "before": "",
+    "after": "Nu vet du hur man paketerar en kommandoradsapplikation skriven i Python. Ett möjligt nästa steg kan vara att distribuera paketet, vilket innebär att ladda upp det till ett :term:`paketindex <Package Index>`, oftast :term:`PyPI <Python Package Index (PyPI)>`. Följ instruktionerna i :ref:`Packaging your project` för att göra det. När du är klar, glöm inte att :ref:`undersöka hur paketet tas emot <analyzing-pypi-package-downloads>`!",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744860/"
+  },
+  {
+    "id": 214744861,
+    "source": "Packaging and distributing projects",
+    "before": "",
+    "after": "Paketera och distribuera projekt",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744861/"
+  },
+  {
+    "id": 214744862,
+    "source": "Outdated",
+    "before": "",
+    "after": "Inaktuell",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214744862/"
+  }
+]

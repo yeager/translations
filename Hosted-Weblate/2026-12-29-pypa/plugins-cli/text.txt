@@ -1,0 +1,49 @@
+`Använda namnkonventioner <Using naming convention_>`_.
+`Använda namnrymdspaket <Using namespace packages_>`_.
+`Använda paketmetadata <Using package metadata_>`_.
+Använda namnkonventioner
+Om alla insticksprogram för din applikation följer samma namnkonvention kan du använda :func:`pkgutil.iter_modules` för att hitta alla moduler på den översta nivån som följer konventionen. Exempelvis använder `Flask`_ namnkonventionen ``flask_{plugin_name}``. Om du ville hitta alla installerade Flask-insticksprogram automatiskt:
+Om du hade både insticksprogrammen `Flask-SQLAlchemy`_ och `Flask-Talisman`_ installerade skulle ``discovered_plugins`` då vara:
+Med namnkonventioner för insticksprogram kan du också fråga Python Package Index efter alla paket som följer din namnkonvention via dess :ref:`API för enkla paketförråd <simple-repository-api>`.
+Använda namnrymdspaket
+:doc:`Namnrymdspaket <packaging-namespace-packages>` kan användas för att ange var insticksprogram ska placeras och ger också ett sätt att hitta dem. Om du till exempel gör underpaketet ``myapp.plugins`` till ett namnrymdspaket kan andra :term:`distributionspaket <Distribution Package>` tillhandahålla moduler och paket i den namnrymden. När de har installerats kan du använda :func:`pkgutil.iter_modules` för att hitta alla moduler och paket som installerats under namnrymden:
+Om du anger ``myapp.plugins.__path__`` för :func:`~pkgutil.iter_modules` söker funktionen bara efter moduler direkt under den namnrymden. Om du till exempel har installerat distributioner som tillhandahåller modulerna ``myapp.plugins.a`` och ``myapp.plugins.b`` skulle ``discovered_plugins`` i detta fall vara:
+Det här exemplet använder ett underpaket som namnrymdspaket (``myapp.plugins``), men det går också att använda ett paket på den översta nivån för detta ändamål (till exempel ``myapp_plugins``). Valet av namnrymd är en smaksak, men vi rekommenderar inte att du gör projektets huvudsakliga paket på den översta nivån (``myapp`` i detta fall) till ett namnrymdspaket för insticksprogram. Ett felaktigt insticksprogram kan då få hela namnrymden att sluta fungera, vilket i sin tur kan göra att projektet inte går att importera. För att metoden med ett underpaket som namnrymd ska fungera måste insticksprogrammens paket utelämna :file:`__init__.py` i katalogen för paketet på den översta nivån (``myapp`` i detta fall) och inkludera en :file:`__init__.py` enligt namnrymdspaketets modell i underpaketets katalog (``myapp/plugins``). Det innebär också att insticksprogrammen uttryckligen måste skicka en lista över paket till argumentet ``packages`` i :func:`setup` i stället för att använda :func:`setuptools.find_packages` för automatisk paketidentifiering.
+Namnrymdspaket är en komplex funktion och det finns flera sätt att skapa dem. Vi rekommenderar starkt att du läser dokumentationen om :doc:`packaging-namespace-packages` och tydligt dokumenterar vilken metod som är att föredra för insticksprogram till ditt projekt.
+Använda paketmetadata
+Paket kan ha metadata för insticksprogram enligt beskrivningen i :ref:`entry-points`. Genom att ange dessa meddelar ett paket att det innehåller en viss typ av insticksprogram. Ett annat paket som stöder denna typ av insticksprogram kan använda metadata för att hitta det.
+Om du till exempel har ett paket som heter ``myapp-plugin-a`` och det innehåller följande i sin ``pyproject.toml``:
+Sedan kan du hitta och läsa in alla registrerade ingångspunkter med :func:`importlib.metadata.entry_points` (eller bakåtporteringen backport_ ``importlib_metadata >= 3.6`` för Python 3.6–3.9):
+I detta exempel skulle ``discovered_plugins`` vara en samling av typen :class:`importlib.metadata.EntryPoint`:
+Nu kan du importera den modul du väljer genom att köra ``discovered_plugins['a'].load()``.
+Specifikationen ``entry_point`` i :file:`setup.py` är flexibel och har många alternativ. Vi rekommenderar att du läser hela avsnittet om :doc:`ingångspunkter <setuptools:userguide/entry_point>`.
+Eftersom specifikationen ingår i :doc:`standardbiblioteket <python:library/importlib.metadata>` har paketeringsverktyg, däribland setuptools, stöd för att definiera ingångspunkter.
+Skapa och paketera kommandoradsverktyg
+Den här guiden går igenom hur du skapar och paketerar en fristående kommandoradsapplikation som kan installeras med :ref:`pipx`, ett verktyg för att skapa och hantera :term:`virtuella Python-miljöer <Virtual Environment>` och göra paketens körbara skript (och tillgängliga manualsidor) åtkomliga från kommandoraden.
+Skapa paketet
+Skapa först ett källkodsträd för :term:`projektet <Project>`. Som exempel ska vi bygga ett enkelt verktyg som skriver ut en hälsning (en sträng) till en person utifrån argument som anges på kommandoraden.
+Att göra
+Beskriv den lämpligaste strukturen för ett Python-paket i en annan guide eller diskussion och länka till den här guiden här.
+Projektet följer :ref:`src-layout <src-layout-vs-flat-layout>` och får till slut ungefär följande filträd, med ``greetings`` som namn på katalogen och paketet på den översta nivån:
+Själva koden som ansvarar för verktygets funktion lagras i filen :file:`greet.py`, som är uppkallad efter huvudmodulen:
+Funktionen ovan tar emot flera nyckelordsargument som avgör hur hälsningen som ska skrivas ut sätts samman. Skapa nu kommandoradsgränssnittet som förser funktionen med dessa argument. Det görs i :file:`cli.py`:
+Kommandoradsgränssnittet byggs med typer_, en lättanvänd kommandoradstolk baserad på Pythons typangivelser. Den ger automatisk komplettering och snyggt formaterad kommandoradshjälp direkt. Ett annat alternativ är :py:mod:`argparse`, en kommandoradstolk som ingår i Pythons standardbibliotek. Den räcker för de flesta behov men kräver mycket kod, vanligtvis i ``cli.py``, för att fungera. Alternativt gör docopt_ det möjligt att skapa kommandoradsgränssnitt enbart utifrån dokumentationssträngar. För mer avancerad användning rekommenderas click_, som ``typer`` bygger på.
+Lägg nu till en tom :file:`__init__.py` för att definiera projektet som ett vanligt :term:`importpaket <Import Package>`.
+Filen :file:`__main__.py` anger applikationens huvudsakliga ingångspunkt när den körs via :mod:`runpy` (alltså ``python -m greetings``, vilket fungerar direkt med en platt katalogstruktur men kräver att paketet installeras med src-struktur). Initiera därför kommandoradsgränssnittet här:
+För att kunna anropa kommandoradsgränssnittet direkt från :term:`källkodsträdet <Project Source Tree>`, alltså som ``python src/greetings``, kan man lägga in en särskild lösning i filen. Läs mer i :ref:`running-cli-from-source-src-layout`.
+``pyproject.toml``
+Projektets :term:`metadata <Pyproject Metadata>` placeras i :term:`pyproject.toml`. Fälten i :term:`pyproject-metadata <Pyproject Metadata Key>` och tabellen ``[build-system]`` kan fyllas i enligt :ref:`writing-pyproject-toml`, med ett beroende till ``typer`` (den här handledningen använder version *0.12.3*).
+För att projektet ska identifieras som ett kommandoradsverktyg behöver dessutom en :ref:`ingångspunkt <entry-points>` av typen ``console_scripts`` (se :ref:`console_scripts`) läggas till som :term:`undernyckel <Pyproject Metadata Subkey>`:
+Nu är projektets källkodsträd redo att omvandlas till ett :term:`distributionspaket <Distribution Package>`, vilket gör det installerbart.
+Installera paketet med ``pipx``
+När du har installerat ``pipx`` enligt :ref:`installing-stand-alone-command-line-tools` installerar du projektet:
+Detta gör det körbara skript som vi definierade som ingångspunkt åtkomligt och gör kommandot ``greet`` tillgängligt. Låt oss testa det:
+Eftersom exemplet använder ``typer`` kan du nu också få en översikt över programmets användning med alternativet ``--help`` eller konfigurera kompletteringar med alternativet ``--install-completion``.
+För att bara köra programmet utan att installera det permanent använder du ``pipx run``, som skapar en tillfällig virtuell miljö för programmet och sparar den i cachen:
+Syntaxen är dock lite opraktisk. Eftersom namnet på ingångspunkten vi definierade ovan skiljer sig från paketnamnet måste vi uttryckligen ange vilket körbart skript som ska köras, trots att det bara finns ett.
+Det finns dock en smidigare lösning i form av en ingångspunkt som är specifik för ``pipx run``. Den kan definieras så här i :file:`pyproject.toml`:
+Tack vare denna ingångspunkt (som *måste* matcha paketnamnet) väljer ``pipx`` det körbara skriptet som standard och kör det, vilket gör följande kommando möjligt:
+Slutsats
+Nu vet du hur man paketerar en kommandoradsapplikation skriven i Python. Ett möjligt nästa steg kan vara att distribuera paketet, vilket innebär att ladda upp det till ett :term:`paketindex <Package Index>`, oftast :term:`PyPI <Python Package Index (PyPI)>`. Följ instruktionerna i :ref:`Packaging your project` för att göra det. När du är klar, glöm inte att :ref:`undersöka hur paketet tas emot <analyzing-pypi-package-downloads>`!
+Paketera och distribuera projekt
+Inaktuell
