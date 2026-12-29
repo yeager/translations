@@ -83,7 +83,7 @@ rover-cloud-conflict-show = Visa
 
 ## Drives that belong to another account
 
-rover-drive-foreign = Filerna på { $drive } tillhör ett annat konto, kanske från ett tidigare system. Du kan öppna dem men inte ändra dem. Kör { $command } i Terminal för att göra filerna till dina.
+rover-drive-foreign = Filerna på { $drive } tillhör ett annat konto, kanske från ett tidigare system. Du kan öppna dem men inte ändra dem. Kör { $command } i Terminal för att bli ägare till filerna.
 rover-drive-foreign-copy = Kopiera kommando
 
 ## Details pane

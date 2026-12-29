@@ -134,7 +134,7 @@ developer-overview-privacy-facts = { $telemetry ->
 developer-releases-every-channel = Alla kanaler
 developer-releases-channel = Kanal
 developer-releases-facts = { $promoted ->
-    [yes] { $channel } · { $date } · befordrad
+    [yes] { $channel } · { $date } · från en annan kanal
    *[no] { $channel } · { $date }
 }
 developer-releases-empty = Utgåvor visas här när publiceringsflödet skickar en.
