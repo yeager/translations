@@ -481,4 +481,10 @@ Vid senaste läsningen hade Mailman 144 av 410 värden som stämde med det lokal
 
 ### Lokal kontroll av mappnamn
 
-Schelf och Disks använder nu ”Hämtade filer” för mappen Downloads i de lokala förslagen. Statistik över hämtningar behåller ordet ”hämtningar”. Se qa/downloads-terminology-review.tsv. Ändringarna har ännu inte skickats till Babblebird.
+Schelf och Disks använder nu ”Hämtade filer” för mappen Downloads i de lokala förslagen. Statistik över hämtningar behåller ordet ”hämtningar”. Se qa/semantic-terminology-review.tsv. Ändringarna har ännu inte skickats till Babblebird.
+
+Rover visar nu i det lokala förslaget att kommandot ändrar filägaren. Schelfs utgåvelista anger att en utgåva kommer från en annan kanal. Se samma granskningsfil.
+
+### Webbplatsens leveranskontroll
+
+Alla 195 webbplatssträngar i Babblebirds läsvy matchar den engelska källan och den svenska texten i [Lufts PR 22](https://github.com/Lantharos/Luft/pull/22) vid kontrollen. PR-huvudet var 2506edd3c28647b490888f6a1a11cdb3756582d7 och PR:n var öppen. 71 värden skiljer sig från huvudgrenen. Den publicerade sidan svarade med HTTP 200 och lang=sv, men visade fortfarande ”Start knows where everything is.” Den öppna PR:n innehåller ”Start vet var allt finns.” Full svensk driftsättning är därför inte verifierad. Se audit-website.py och qa/website-delivery.{json,tsv}. Textmatchning på startsidan omfattar endast enkla strängar utan uttryck eller HTML och kan missa andra sidors innehåll.
