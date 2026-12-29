@@ -393,3 +393,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Barometer
 211 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/barometer-local-language-review.tsv`.
+
+### Utseendeinställningar
+161 källsträngar jämförda med originalet. Mappnamn och intervallval korrigerades enligt källkoden. Se `qa/settings-look-and-feel-local-language-review.tsv`.

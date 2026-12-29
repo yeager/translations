@@ -379,7 +379,7 @@ settings-appearance-wallpaper-position = Bakgrundsbildens position. Dra eller an
 settings-appearance-wallpaper-drag = Dra för att ändra position
 settings-appearance-wallpaper-video = { $name }, video
 settings-appearance-wallpaper-current = Aktuell bakgrundsbild
-settings-appearance-wallpaper-empty = Bilder och videor i mappen Bakgrundsbilder under Bilder visas här.
+settings-appearance-wallpaper-empty = Bilder och videor i mappen Wallpapers under Bilder visas här.
 settings-appearance-wallpaper-add = Lägg till bakgrundsbilder
 settings-appearance-wallpaper-count =
     { $count ->
@@ -387,7 +387,7 @@ settings-appearance-wallpaper-count =
        *[other] { $count } bakgrundsbilder
     }
 settings-appearance-wallpaper-folder = Mapp för bakgrundsbilder
-settings-appearance-wallpaper-folder-description = Bilder › Bakgrundsbilder
+settings-appearance-wallpaper-folder-description = Bilder › Wallpapers
 settings-appearance-wallpaper-fit-title = Anpassning
 settings-appearance-wallpaper-fit-description = För bakgrundsbilder som inte har samma proportioner som skärmen
 settings-appearance-wallpaper-fill = Fyll
@@ -402,11 +402,11 @@ settings-appearance-wallpaper-shuffle = Blanda
 settings-appearance-wallpaper-shuffle-description = Växla mellan bakgrundsbilderna i en mapp
 settings-appearance-wallpaper-shuffle-off = Av
 settings-appearance-wallpaper-yours = Dina bakgrundsbilder
-settings-appearance-wallpaper-shuffle-every = Byt var
+settings-appearance-wallpaper-shuffle-every = Bytesintervall
 settings-appearance-wallpaper-shuffle-minutes = { $minutes } min
 settings-appearance-wallpaper-shuffle-hours =
     { $hours ->
-        [one] timme
+        [one] 1 timme
        *[other] { $hours } timmar
     }
 settings-appearance-wallpaper-shuffle-next = Nästa bakgrundsbild
@@ -433,7 +433,7 @@ settings-themes-from-wallpaper = Skapa ett tema från den här bakgrundsbilden
 settings-themes-added = { $name } har lagts till bland dina teman
 
 settings-themes-install-title = Installera { $name }?
-settings-themes-install-description = Det visas bland dina teman och kan sedan tillämpas.
+settings-themes-install-description = Temat visas bland dina teman och kan sedan tillämpas.
 settings-themes-install = Installera
 
 settings-lock-clock = Klocka
@@ -445,7 +445,7 @@ settings-lock-monument = Monument
 settings-lock-centered = Centrerad
 settings-lock-stacked = Staplad
 settings-lock-serif = Med seriffer
-settings-lock-heavy = Tjock
+settings-lock-heavy = Extra fet
 settings-lock-thin = Tunn
 settings-lock-size = Storlek
 settings-lock-date = Datum
