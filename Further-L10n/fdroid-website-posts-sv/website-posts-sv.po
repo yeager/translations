@@ -44206,6 +44206,21 @@ msgid ""
 "that the attacker cannot affect the data before it is signed. Git can also "
 "still rely on SHA1 for this reason."
 msgstr ""
+"Detta användes enbart för att signera appindexfilen som används vid "
+"apputbyte i närheten, vilket bara fungerar över det lokala nätverket. "
+"Signaturen gäller en kortlivad fil som skapas vid behov och nästan alltid "
+"används i en direkt interaktion mellan två parter. Många andra "
+"förutsättningar skulle behöva vara uppfyllda för att detta skulle kunna "
+"utnyttjas. Det skulle dessutom vara kostsamt att bryta kryptografin för "
+"filen, som signerades sekunder eller minuter tidigare och troligen bara "
+"används i omkring 10 minuter. Appuppdateringar som tas emot via utbyte i "
+"närheten skyddas fortfarande fullt ut av APK-signaturen. Av dessa skäl är "
+"det fortfarande säkert att använda SHA1-algoritmen, vilket behövs här för "
+"kompatibiliteten. Användningsfallet hör till kategorin ”[andra "
+"urbildsangrepp](https://crypto.stackexchange.com/questions/48289/how-secure-"
+"is-sha1-what-are-the-chances-of-a-real-exploit/48291#48291)”, vilket innebär"
+" att angriparen inte kan påverka data innan de signeras. Av samma skäl kan "
+"Git fortfarande förlita sig på SHA1."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44219,18 +44234,26 @@ msgid ""
 "downgrade protection so a repo that already offers index-v2 can't be "
 "downgraded to index-v1."
 msgstr ""
+"F-Droid-klientens versioner 1.15.4 och 1.16-alpha1 bytte från "
+"`RSA/ECB/PKCS1Padding` till standardalgoritmen `SHA1withRSA` för att signera"
+" _index.jar_ vid utbyte i närheten. Det nya ”index-v2” för förråd, som lades"
+" till i 1.16-alpha0, använder `SHA256withRSA` som signeringsalgoritm. Den "
+"officiella klienten börjar alltid med att försöka använda den senaste "
+"indexversionen i varje förråd. I 1.16 tillkom ett nedgraderingsskydd så att "
+"ett förråd som redan erbjuder index-v2 inte kan nedgraderas till index-v1."
 
 #. type: Title ##
 #: _posts/2022-12-22-third-audit-results.md
 #, markdown-text, no-wrap
 msgid "CLN-003 -- Clear text traffic is enabled in the application"
-msgstr ""
+msgstr "CLN-003 – Okrypterad trafik är aktiverad i appen"
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
 #, markdown-text
 msgid "The base network config of the application allows clear-text traffic."
 msgstr ""
+"Appens grundläggande nätverkskonfiguration tillåter okrypterad trafik."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44241,6 +44264,9 @@ msgid ""
 " attack can eavesdrop on transmitted data and modify it without being "
 "detected."
 msgstr ""
+"Okrypterad trafik påverkar konfidentialitet, autenticitet och skydd mot "
+"manipulation. En angripare som utför en mellanpersonsattack kan avlyssna "
+"överförda data och ändra dem utan att det upptäcks."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44253,6 +44279,11 @@ msgid ""
 "workaround possible these days). So we have taken extra measures to enforce "
 "HTTPS:"
 msgstr ""
+"Android-funktionen för att blockera okrypterade HTTP-anslutningar är bra och"
+" bör användas av appar. Att ha den avstängd är förstås inte idealiskt, men "
+"vi behövde göra det för att stödja lokalt apputbyte via HTTP och tidigare "
+"även HTTP-adresser till .onion. Numera finns en annan lösning för det "
+"senare. Vi har därför vidtagit extra åtgärder för att genomdriva HTTPS."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-22-third-audit-results.md
@@ -44261,6 +44292,8 @@ msgid ""
 "[All built-in repository URLs are hardcoded to "
 "HTTPS](https://gitlab.com/fdroid/fdroidclient/-/blob/audit-2022-09-05/app/src/main/res/values/default_repos.xml)"
 msgstr ""
+"[Alla inbyggda förrådsadresser är hårdkodade till "
+"HTTPS](https://gitlab.com/fdroid/fdroidclient/-/blob/audit-2022-09-05/app/src/main/res/values/default_repos.xml)"
 
 #. type: Bullet: '* '
 #: _posts/2022-12-22-third-audit-results.md
@@ -44269,6 +44302,8 @@ msgid ""
 "[Popular cloud hosting for repos is forced to "
 "HTTPS](https://gitlab.com/fdroid/fdroidclient/-/blob/audit-2022-09-05/app/src/main/java/org/fdroid/fdroid/data/NewRepoConfig.java#L193)"
 msgstr ""
+"[Populära molnvärdar för förråd tvingas använda "
+"HTTPS](https://gitlab.com/fdroid/fdroidclient/-/blob/audit-2022-09-05/app/src/main/java/org/fdroid/fdroid/data/NewRepoConfig.java#L193)"
 
 #. type: Bullet: '* '
 #: _posts/2022-12-22-third-audit-results.md
@@ -44277,6 +44312,8 @@ msgid ""
 "[The default user prompt for adding repos includes "
 "`https://`](https://gitlab.com/fdroid/fdroidclient/-/blob/audit-2022-09-05/app/src/main/java/org/fdroid/fdroid/views/ManageReposActivity.java#L101)"
 msgstr ""
+"[Standardförslaget när användaren lägger till förråd innehåller "
+"`https://`](https://gitlab.com/fdroid/fdroidclient/-/blob/audit-2022-09-05/app/src/main/java/org/fdroid/fdroid/views/ManageReposActivity.java#L101)"
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44288,18 +44325,23 @@ msgid ""
 "hard-coded to HTTPS.  Plus good webserver setups like f-droid.org do not "
 "allow data to be sent over plain HTTP."
 msgstr ""
+"Den här sårbarheten gäller exakt samma sammanhang som CLN-001, nämligen "
+"apputbyte i närheten. Det är alltså redan en ganska begränsad miljö för "
+"illasinnade aktörer. Inbyggda förråd påverkas inte alls eftersom de är "
+"hårdkodade till HTTPS. Dessutom tillåter välkonfigurerade webbservrar som "
+"f-droid.org inte att data skickas över vanlig HTTP."
 
 #. type: Title ##
 #: _posts/2022-12-22-third-audit-results.md
 #, markdown-text, no-wrap
 msgid "CLN-004 -- HTTP Request URLs are logged"
-msgstr ""
+msgstr "CLN-004 – URL:er i HTTP-begäranden loggas"
 
 #. type: Bullet: '* '
 #: _posts/2022-12-22-third-audit-results.md
 #, markdown-text
 msgid "Vulnerability type: Information leakage"
-msgstr ""
+msgstr "Sårbarhetstyp: informationsläckage"
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44308,6 +44350,8 @@ msgid ""
 "The Android app (org.fdroid.fdroid.debug ver. "
 "1.14-alpha3-505-gc8514adb9-debug) logs URLs."
 msgstr ""
+"Android-appen (org.fdroid.fdroid.debug ver. "
+"1.14-alpha3-505-gc8514adb9-debug) loggar webbadresser."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44319,6 +44363,10 @@ msgid ""
 "data which might be logged, leading to the disclosure of that data to other "
 "apps."
 msgstr ""
+"Det är olämpligt att logga känslig information i Androids logg eftersom "
+"andra appar på samma enhet i vissa situationer kan komma åt informationen. "
+"Webbadresser kan innehålla tokenvärden eller andra känsliga uppgifter som då"
+" kan hamna i loggen och röjas för andra appar."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44329,6 +44377,11 @@ msgid ""
 "analytics.  So we appreciate the auditor's level of attention in reporting "
 "this issue and have removed the URLs from the logging on release builds."
 msgstr ""
+"Personlig integritet är viktig, och vi vill säkerställa att inga potentiellt"
+" privata uppgifter läcker ut, även om det försvårar felsökning eller "
+"tjänsteanalys. Vi uppskattar därför granskarens noggrannhet när problemet "
+"rapporterades och har tagit bort webbadresserna från loggningen i "
+"utgåvebyggen."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44346,6 +44399,17 @@ msgid ""
 "was compelled to provide that log, or if the device was exploited to get "
 "access to protected data."
 msgstr ""
+"Den här sårbarheten påverkar inte säkerheten i driften. Många webbtjänster "
+"lägger privata tokenvärden i webbadresser, och att logga dem vore som att "
+"läcka lösenord i klartext. Alla välkända förråd, inklusive f-droid.org, "
+"drivs som statiska webbplatser, så där finns [inga användarkonton]({% "
+"post_url 2022-02-28-no-user-accounts-by-design %}). Problemet uppstår om "
+"någon får tag på logcat-texten, som i allmänhet är skyddad i Android och som"
+" appar inte längre bara kan läsa. Ett möjligt läckagescenario vore att någon"
+" installerade och sedan avinstallerade en känslig app. Installationen och "
+"avinstallationen skulle finnas i loggen och bli tillgängliga om användaren "
+"tvingades lämna ut den eller om enheten utsattes för ett angrepp som gav "
+"åtkomst till skyddade data."
 
 #. type: Plain text
 #: _posts/2022-12-22-third-audit-results.md
@@ -44354,12 +44418,15 @@ msgid ""
 "This [will be fixed](https://gitlab.com/fdroid/fdroidclient/-/issues/2500) "
 "in the final v1.16 release."
 msgstr ""
+"Detta [kommer att "
+"rättas](https://gitlab.com/fdroid/fdroidclient/-/issues/2500) i den slutliga"
+" versionen 1.16."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
 #, no-wrap
 msgid "Towards a reproducible F-Droid"
-msgstr ""
+msgstr "Mot ett reproducerbart F-Droid"
 
 #. type: Plain text
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
@@ -44372,6 +44439,13 @@ msgid ""
 "others may not — but this does mean that our users need to trust a third "
 "party other than the upstream developers."
 msgstr ""
+"En vanlig invändning mot F-Droid är att F-Droid signerar publicerade APK-"
+"filer med egna nycklar. Att använda våra egna nycklar innebär inte att det "
+"är osäkert. Vi har ett gott säkerhetsarbete bakom oss och [förvarar "
+"nycklarna på en särskild, nätverksisolerad dator utan "
+"internetanslutning](https://f-droid.org/docs/Security_Model/#app-signing), "
+"vilket andra kanske inte gör. Det innebär dock att användarna behöver lita "
+"på en tredje part utöver de ursprungliga utvecklarna."
 
 #. type: Plain text
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
@@ -44384,6 +44458,12 @@ msgid ""
 "disabling an in-app updater or adding the F-Droid signature for "
 "verification."
 msgstr ""
+"En annan signatur kan också skapa problem för användarna genom att göra det "
+"omöjligt att installera uppdateringar från andra kanaler. Det är särskilt "
+"besvärligt när vi har svårt att tillhandahålla en uppdatering för en app. "
+"Utvecklare behöver ibland också justera sin konfiguration för F-Droid, till "
+"exempel stänga av en uppdaterare i appen eller lägga till F-Droids signatur "
+"för verifiering."
 
 #. type: Plain text
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
@@ -44401,6 +44481,17 @@ msgid ""
 "does not solve the inconvenience of being unable to install an APK with a "
 "different signature."
 msgstr ""
+"F-Droid är inte den enda appbutiken som publicerar APK-filer signerade med "
+"en egen nyckel. Google Play gör numera samma sak. Med [”code transparency "
+"for app bundles”](https://developer.android.com/guide/app-bundle/code-"
+"transparency) erbjuder Google ett sätt att kontrollera att DEX-filerna och "
+"de inbyggda biblioteken i en APK-fil är identiska med dem som utvecklaren "
+"tillhandahöll. Det bemöter en del av farhågorna, men kodtransparensen "
+"skyddar inte många andra viktiga filer i APK-filen, exempelvis tolkad kod "
+"eller resurser. Till skillnad från APK-signaturer är funktionen helt valfri,"
+" innebär extra arbete för utvecklarna och måste verifieras manuellt. Den "
+"löser inte heller problemet med att en APK-fil med en annan signatur inte "
+"kan installeras."
 
 #. type: Plain text
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
@@ -44417,6 +44508,16 @@ msgid ""
 "never even heard of reproducible builds, let alone that F-Droid supports "
 "them, or attempted to use them for their own apps."
 msgstr ""
+"F-Droid har haft en bättre lösning på dessa problem [ganska "
+"länge](https://gitlab.com/fdroid/fdroidserver/-/commit/8568805866dadbdcc6c07449ca6b84b80d0ab03c),"
+" nämligen [reproducerbara "
+"byggen](https://f-droid.org/docs/Reproducible_Builds/). De fick dock aldrig "
+"någon större spridning. En anledning är att det *låter* svårt att uppnå dem."
+" Vi hade få reproducerbara appar, närmare bestämt bara 6, och några av dem "
+"fick problem på grund av de reproducerbara byggena. Vi brukade helt enkelt "
+"inte nämna dem om de ursprungliga utvecklarna inte visade intresse. Många "
+"utvecklare hörde därför aldrig talas om reproducerbara byggen, än mindre att"
+" F-Droid stöder dem, och försökte aldrig använda dem för sina appar."
 
 #. type: Plain text
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
@@ -44434,6 +44535,18 @@ msgid ""
 "the IzzySoft one, you may find that sometimes you can update the app from "
 "the main repository even if you installed it from another one."
 msgstr ""
+"Som svar på en del av kritiken började vi [uppmuntra nya appar att aktivera "
+"reproducerbara byggen](https://gitlab.com/fdroid/fdroiddata/-/issues/2816). "
+"Det visar sig att reproducerbara byggen inte är så svåra att åstadkomma för "
+"många appar. [Under de senaste månaderna har vi fått in många fler "
+"reproducerbara appar i F-Droid än "
+"tidigare.](https://gitlab.com/fdroid/fdroiddata/-/issues/2844) För "
+"närvarande kan vi inte framhäva vilka appar som är reproducerbara i "
+"klienten, så du kanske inte har märkt att många nya appar är signerade med "
+"de ursprungliga utvecklarnas nycklar. Om du har aktiverat några "
+"tredjepartsförråd, till exempel IzzySoft, kanske du märker att du ibland kan"
+" uppdatera en app från huvudförrådet även om du installerade den från ett "
+"annat."
 
 #. type: Plain text
 #: _posts/2023-01-15-towards-a-reproducible-fdroid.md
@@ -44450,12 +44563,22 @@ msgid ""
 "are still working hard to solve them. If you are interested in reproducible "
 "builds, contributions are always welcome."
 msgstr ""
+"Nu när vi har stött på många fler testfall än tidigare har vi också hittat "
+"många "
+"[nya](https://gitlab.com/fdroid/fdroiddata/-/issues/2816#note_1152793493) "
+"[problem](https://gitlab.com/fdroid/fdroid-website/-/merge_requests/895) som"
+" påverkar reproducerbarheten. Lyckligtvis hittade vi också lösningar på de "
+"flesta av dem och utvecklade [verktyg för att göra APK-filer "
+"reproducerbara](https://github.com/obfusk/reproducible-apk-tools), främst "
+"tack vare @obfusk. Några frågor är fortfarande öppna och vi arbetar vidare "
+"med att lösa dem. Är du intresserad av reproducerbara byggen är bidrag "
+"alltid välkomna."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-02-09-donation-shift6mq.md
 #, no-wrap
 msgid "Donation SHIFT6mq"
-msgstr ""
+msgstr "Donation av SHIFT6mq"
 
 #. type: Plain text
 #: _posts/2023-02-09-donation-shift6mq.md
@@ -44466,6 +44589,10 @@ msgid ""
 " F-Droid team members. This was done without asking for anything in return. "
 "However, we do want to share our experiences with the devices."
 msgstr ""
+"År 2022 lånade det tyska företaget SHIFT ut tre exemplar av sin smartphone "
+"[SHIFT6mq](https://www.shiftphones.com/en/shift6mq/) till medlemmar i "
+"F-Droid-teamet som ett *livslångt lån*. Det gjordes utan krav på något i "
+"gengäld. Vi vill ändå dela med oss av våra erfarenheter av enheterna."
 
 #. type: Plain text
 #: _posts/2023-02-09-donation-shift6mq.md
@@ -44475,6 +44602,9 @@ msgid ""
 "posts/2023-02-09-donation-shift6mq/shift6mq.jpg %})  *The SHIFT6mq phone © "
 "SHIFT.*"
 msgstr ""
+"![Foto som visar fram- och baksidan av två SHIFT6mq-enheter.]({% asset "
+"posts/2023-02-09-donation-shift6mq/shift6mq.jpg %})  *Telefonen SHIFT6mq © "
+"SHIFT.*"
 
 #. type: Plain text
 #: _posts/2023-02-09-donation-shift6mq.md
@@ -44486,6 +44616,12 @@ msgid ""
 "rare metal by using ceramic capacitors. All their products are modular and "
 "therefore easier to repair."
 msgstr ""
+"För det första fokuserar SHIFT på att tillverka hållbara hörlurar, "
+"surfplattor och smarttelefoner, kallade "
+"[SHIFTphone](https://en.wikipedia.org/wiki/Shiftphone). De använder därför "
+"rättvist handlade material och ersätter till och med en viss sällsynt metall"
+" genom att använda keramiska kondensatorer. Alla deras produkter är modulära"
+" och därmed lättare att reparera."
 
 #. type: Plain text
 #: _posts/2023-02-09-donation-shift6mq.md
