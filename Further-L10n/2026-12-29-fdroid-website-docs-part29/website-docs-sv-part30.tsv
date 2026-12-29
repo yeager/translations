@@ -1,0 +1,40 @@
+1280|Nedgraderad till vanligt användarkonto på <forum.f-droid.org>
+1281|Borttagen som granskare eller underhållare från [Weblate](https://hosted.weblate.org/projects/f-droid/#information)
+1282|Borttagen från listan över [underhållare](https://gitlab.com/fdroid/wiki/-/wikis/Maintainers)
+1283|Borttagen från e-postlistor, inklusive team@f-droid.org.
+1284|Därefter stängs ärendet och görs offentligt om det var konfidentiellt.
+1285|Referenser
+1286|[Debians referens](https://www.debian.org/doc/manuals/developers-reference/beyond-pkging.html#dealing-with-inactive-and-or-unreachable-maintainers)
+1287|[Debian-teamets webbplats](https://wiki.debian.org/Teams/MIA)
+1288|[Debians verktyg](https://salsa.debian.org/qa/qa/tree/master/mia)
+1289|Publicera nattliga byggen
+1290|När användare kör nattliga byggen får du snabbt återkoppling på den pågående utvecklingen. Ett viktigt sätt att få sådan återkoppling är att göra det så enkelt som möjligt att installera och hålla de nattliga byggena uppdaterade. F-Droids verktyg låter dig nu automatisera hela processen för appar som använder GitLab CI.
+1291|F-Droids förråd för nattliga byggen bygger på den vanliga Android-filen _~/.android/debug.keystore_ som Android-verktygen skapar automatiskt. Signeringsnyckeln används för att signera både de nattliga byggena och förrådsindexet. Det ska vara enkelt att konfigurera och hantera, men säkerhetsnivån är __inte__ densamma som i ett vanligt F-Droid-förråd!
+1292|Eftersom syftet är att underlätta utvecklingen är det också rimligt att återanvända en gemensam _debug.keystore_ i teamet. Då går alla felsökningsbyggen att byta ut mot varandra. Vissa problem blir mycket enklare att felsöka eftersom appens tillstånd kan bevaras när du installerar egna felsökningsbyggen, till exempel för att lägga till loggning.
+1293|Automatiska versionskoder
+1294|För nattliga byggen fungerar det vanliga sättet att ange `versionCode` i Git för varje utgåva inte längre särskilt bra. För att Android ska behandla varje nytt bygge som en möjlig uppdatering måste `versionCode` öka, men det är inte rimligt att checka in en ändring varje gång. Därför behövs en automatisk mekanism för att ange `versionCode`
+1295|En tidsstämpel i sekunder (`date +%s`) ökar alltid.
+1296|Öka `versionCode` för den senaste utgåvan, exempelvis 104030034, 104030035, 104030036.
+1297|Antalet Git-incheckningar (`git rev-list --first-parent --count HEAD`) ger en uppfattning om var i koden bygget gjordes.
+1298|För många appar är en kombination bäst. I F-Droid har vi variabeln `DB_VERSION` för den interna databasen. Vi hanterar bara uppgraderingar av databasen, aldrig nedgraderingar. Därför måste den vara den viktigaste delen av versionCode. Ett bygge med `DB_VERSION = 77` ska inte uppgraderas av ett bygge med `DB_VERSION = 75`. Den mindre betydelsefulla delen är sedan antalet incheckningar. Koderna kan då se ut så här, 7502543, 7502544, 7702601 och så vidare. De första två siffrorna anger `DB_VERSION` och de sista fem anger antalet incheckningar, utfyllt med nollor.
+1299|Konfigurera GitLab CI
+1300|Det här förutsätter att appen redan har en _.gitlab-ci.yml_ och att byggen körs i GitLab CI. Det fungerar också för förgreningar av huvudprojektet som har _.gitlab-ci-yml_.
+1301|Kör `fdroid nightly --show-secret-var` i det lokala Git-förrådet som du konfigurerar, till exempel _fdroid/fdroidclient_. Kommandot skriver ut den publika SSH-nyckeln. Med `--show-secret-var` skrivs även base64-kodad text ut som du ska klistra in i den hemliga variabeln `DEBUG_KEYSTORE`. Var försiktig! Texten är hela _debug.keystore_ och måste skyddas därefter!
+1302|Skapa ett nytt ”projekt” på GitLab genom att lägga till _-nightly_ i namnet. Exempelvis blir <https://gitlab.com/fdroid/fdroidclient> till <https://gitlab.com/fdroid/fdroidclient-nightly> och <https://gitlab.com/eighthave/fdroidclient> till <https://gitlab.com/eighthave/fdroidclient-nightly>.
+1303|Lägg i det nya projektets förrådsinställningar till den publika SSH-nyckeln från _debug.keystore_ som en driftsättningsnyckel, exempelvis `https://gitlab.com/eighthave/fdroidclient-nightly/settings/repository`.
+1304|Klistra i CI/CD-inställningarna för projektet som byggs in värdet i en hemlig GitLab CI-variabel med namnet `DEBUG_KEYSTORE`, exempelvis på `https://gitlab.com/eighthave/fdroidclient/settings/ci_cd`.
+1305|Konfigurera sedan grenen _master_ i avsnittet för skyddade grenar på samma sida för att minska risken att _debug.keystore_ läcker. Om det inte går att tvångspusha till _master_ skrivs alla försök att hämta de lagrade hemligheterna permanent in i Git-historiken. Utan skyddet kan någon med pushbehörighet lägga en incheckning på en gren som skriver ut hemligheterna och sedan ta bort incheckningen för att dölja sina handlingar.
+1306|Lägg till ett _deploy_-steg i _.gitlab-ci.yml_ som bara skapar bygget för nattpublicering och sedan kör `fdroid nightly`. Till exempel
+1308|För ett verkligt exempel med _gitlab-ci_, se _fdroidclient_
+1311|Konfigurera för GitHub Actions
+1312|GitHub och GitHub Actions är båda proprietära plattformar som används flitigt för att utveckla fri programvara. Eftersom F-Droid inte främjar proprietär programvara finns inget officiellt stöd för GitHub Actions. Alla F-Droids verktyg är fri programvara, så bidragsgivare har skapat en GitHub Action baserad på F-Droids verktyg.
+1313|Skapa ett nytt ”projekt” på GitHub genom att lägga till _-nightly_ i namnet. Exempelvis blir <https://github.com/f-droid/fdroidclient> till <https://github.com/f-droid/fdroidclient-nightly> och <https://github.com/eighthave/fdroidclient> till <https://github.com/eighthave/fdroidclient-nightly>.
+1314|Lägg i det nya projektets säkerhetsinställningar till den publika SSH-nyckeln från _debug.keystore_ som en driftsättningsnyckel, exempelvis `https://github.com/eighthave/fdroidclient-nightly/settings/keys`.
+1315|Öppna inställningarna för projektet som byggs och välj ”Actions” under ”Secrets” i avsnittet ”Security”. Klistra in hela utdataraden för `DEBUG_KEYSTORE` som en ny förrådshemlighet med namnet `DEBUG_KEYSTORE`, exempelvis på `https://github.com/eighthave/fdroidclient/settings/secrets/actions`.
+1316|Lägg till ett _nightly_-steg i _.github/workflows/_ som bara skapar bygget för nattpublicering och sedan kör `fdroid nightly`. Till exempel
+1318|Det finns ett alternativ baserat på Docker som underhålls av @wardvl, [wardvl/f-droid-nightly-action](https://github.com/wardvl/f-droid-nightly-action/).
+1319|Konfigurera för GitHub och Travis CI
+1307|deploy_nightly:\n  stage: deploy\n  only:\n    - master\n  script:\n    - ./gradlew assembleDebug\n    - pip3 install fdroidserver\n    - export PATH=~/.local/bin:$PATH\n    - fdroid nightly\n
+1309|<https://gitlab.com/fdroid/fdroidclient-nightly>
+1310|<https://gitlab.com/fdroid/fdroidclient/blob/master/.gitlab-ci.yml>
+1317|name: Publish nightly build\non:\n  push:\n    branches:\n      - main\njobs:\n  nightly:\n    name: Publish nightly build\n    runs-on: ubuntu-latest\n    environment: nightly\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n      - name: Gradle Wrapper Validation\n        uses: gradle/wrapper-validation-action@v3\n      - name: Set up JDK 17\n        uses: actions/setup-java@v2\n        with:\n          distribution: 'adopt'\n          java-version: 17\n      - name: Build\n        run: |\n          # use timestamp as Version Code\n          export versionCode=$(date '+%s')\n          sed -i "s,^|(|s*versionCode|)  *[0-9].*,|1 $versionCode," app/build.gradle*\n          ./gradlew assembleDebug\n      - name: fdroid nightly\n        run: |\n          sudo add-apt-repository ppa:fdroid/fdroidserver\n          sudo apt-get update\n          sudo apt-get install apksigner fdroidserver --no-install-recommends\n          export DEBUG_KEYSTORE=${{ secrets.DEBUG_KEYSTORE }}\n          fdroid nightly --archive-older 10\n
