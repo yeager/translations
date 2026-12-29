@@ -20,6 +20,26 @@
    "loginGuide.title": "Efter att ha loggat in kan du:",
    "loginOrSignup": "Logga in / Registrera dig",
    "oauthApp.actions.disable": "Inaktivera",
+--- a/locales/sv-SE/chat.json
++++ b/locales/sv-SE/chat.json
+@@ -807,7 +807,7 @@
+   "goalEmpty.examples.backlog.requirement": "Tagga varje objekt med en typ och prioritet, dedupe till en tabell och lista de 10 vanligaste problemen.",
+   "goalEmpty.examples.backlog.tag": "Engångsstädning",
+   "goalEmpty.examples.backlog.title": "Förvandla detta kvartals användarfeedback till en kategoriserad tabell",
+-  "goalEmpty.examples.digest.requirement": "Minst 5 anmärkningsvärda utvecklingar, var och en med ett datum, en sammanfattning på en rad och en källlänk, sammanställda till en redo att läsa kort.",
++  "goalEmpty.examples.digest.requirement": "Minst 5 viktiga händelser, var och en med datum, en sammanfattning på en rad och en källänk, sammanställda till en kort rapport som är klar att läsa.",
+   "goalEmpty.examples.digest.tag": "Återkommande leverans",
+   "goalEmpty.examples.digest.title": "Ge mig förra veckans höjdpunkter för AI-branschen varje måndag morgon",
+   "goalEmpty.examples.metric.requirement": "Minst 20 idéer, var och en med en rubrik, en vinkel och en målläsare, dedupederade och exklusive allt som redan publicerats.",
+@@ -817,7 +817,7 @@
+   "goalEmpty.howHint": "Hur det fungerar",
+   "goalEmpty.howTitle": "Vad händer efter att du har skapat en",
+   "goalEmpty.judge.bad": "\"Håll ett öga på konkurrenterna\" - det är en aktivitet, inte ett resultat. Agenten kan aldrig säga när det är klart.",
+-  "goalEmpty.judge.good": "\"Skicka ett veckosammandrag som omfattar 5 namngivna produkter, var och en med en källlänk\" - en leverans, en gräns, en dom.",
++  "goalEmpty.judge.good": "”Skicka en veckosammanfattning om 5 namngivna produkter, var och en med en källänk” anger en leverans, en avgränsning och ett bedömningskriterium.",
+   "goalEmpty.lead": "Skriv ut det resultat du vill ha och vad som räknas som gjort. Agenten tar det därifrån - arbetar varv efter runda och kontrollerar varje försök mot din bar tills den faktiskt är uppfylld.",
+   "goalEmpty.loop": "Inte godkänd? Den för med sig denna omgångs dom till nästa och fortsätter tills målet nås eller omgångens budget tar slut. Omgångar och kostnader förblir synliga och du kan pausa när som helst.",
+   "goalEmpty.step1.desc": "Skriv ner resultatet och hur det kommer att bedömas. Ju mer kontrollerbart det är, desto mindre driver agenten.",
 --- a/locales/sv-SE/common.json
 +++ b/locales/sv-SE/common.json
 @@ -114,7 +114,7 @@
@@ -142,6 +162,17 @@
    "user.workspaceProfile.success": "Workspace-profilen har uppdaterats",
    "user.workspaceProfile.title": "Redigera arbetsyta"
  }
+--- a/locales/sv-SE/error.json
++++ b/locales/sv-SE/error.json
+@@ -41,7 +41,7 @@
+   "otherScope.title": "Det här är i ett annat utrymme",
+   "pluginSettings.desc": "Slutför följande konfiguration för att börja använda denna kontakt",
+   "pluginSettings.title": "{{name}}-kontaktinställningar",
+-  "requestBodyTooLarge.desc": "Denna begäran är för stor för modellleverantören, ofta för att konversationen innehåller många stora bilder eller filer. Komprimera sammanhanget för att sammanfatta historien till text och försök igen. Om de stora filerna finns i meddelandet du just skickade, redigera det för att ta bort några av dem först.",
++  "requestBodyTooLarge.desc": "Begäran är för stor för modellleverantören, ofta för att konversationen innehåller många stora bilder eller filer. Komprimera konversationen till en textsammanfattning och försök igen. Om de stora filerna finns i meddelandet du nyss skickade kan du redigera det och ta bort några av dem först.",
+   "requestBodyTooLarge.title": "Förfrågan är för stor",
+   "response.400": "Tyvärr, servern förstår inte din begäran. Se till att dina förfrågningsparametrar är korrekta.",
+   "response.401": "Tyvärr, servern har avvisat din begäran, möjligen på grund av otillräckliga behörigheter eller ogiltig autentisering.",
 --- a/locales/sv-SE/marketAuth.json
 +++ b/locales/sv-SE/marketAuth.json
 @@ -58,7 +58,7 @@
@@ -164,6 +195,15 @@
    "newapi.apiKey.required": "API-nyckel krävs",
    "newapi.apiKey.title": "API-nyckel",
    "newapi.apiUrl.desc": "API-slutpunkt för New API-tjänsten, inkluderar vanligtvis /v1",
+@@ -332,7 +332,7 @@
+   "providerModels.list.fetcher.latestTime": "Senast uppdaterad: {{time}}",
+   "providerModels.list.fetcher.noLatestTime": "Modelllistan har inte hämtats ännu",
+   "providerModels.list.noModelsInCategory": "Inga aktiverade modeller i denna kategori",
+-  "providerModels.list.resetAll.conform": "Är du säker på att du vill återställa alla ändringar av den aktuella modellen? Efter återställning kommer den aktuella modelllistan att återgå till sitt standardläge.",
++  "providerModels.list.resetAll.conform": "Vill du återställa alla ändringar i den aktuella modellistan?",
+   "providerModels.list.resetAll.success": "Återställningen lyckades",
+   "providerModels.list.resetAll.title": "Återställ alla ändringar",
+   "providerModels.list.search": "Sök efter modeller...",
 --- a/locales/sv-SE/models.json
 +++ b/locales/sv-SE/models.json
 @@ -20,8 +20,8 @@
@@ -315,6 +355,15 @@
    "accountDeletion.reasonLabel": "Varför lämnar du?",
    "accountDeletion.reasonOption.account_issue": "Kontoproblem (duplicera konto / ändra e-post)",
    "accountDeletion.reasonOption.bug": "Jag stötte på en specifik bugg",
+@@ -1583,7 +1583,7 @@
+   "llm.fetchOnClient.desc": "Skicka förfrågningar direkt från webbläsaren för att förbättra latensen.",
+   "llm.fetchOnClient.title": "Använd klientförfrågningsläge",
+   "llm.fetcher.clear": "Tydlig hämtad modell",
+-  "llm.fetcher.fetch": "Få modelllista",
++  "llm.fetcher.fetch": "Hämta modellista",
+   "llm.fetcher.fetching": "Hämtar modelllista...",
+   "llm.fetcher.latestTime": "Senast uppdaterad: {{time}}",
+   "llm.fetcher.noLatestTime": "Ingen lista tillgänglig ännu",
 @@ -1618,7 +1618,7 @@
    "market.skills.empty": "Inga matchande färdigheter",
    "market.skills.github.add": "Lägg till valda ({{count}})",
@@ -373,6 +422,17 @@
    "qa.list.limit.newA.intro": "{{cloud}} erbjuder {{plus}}, {{pro}} och {{max}}. Var och en har en gräns på 5 timmar och en veckogräns, som återställs 5 timmar och 7 dagar efter att de startar.",
    "qa.list.limit.newA.lead": "När du når en gräns kan du:",
    "qa.list.limit.newA.wait": "Vänta tills gränsen återställs, eller uppgradera din plan.",
+--- a/locales/sv-SE/suggestQuestions.json
++++ b/locales/sv-SE/suggestQuestions.json
+@@ -172,7 +172,7 @@
+   "chat.34.prompt": "Vilka är några beprövade tekniker för bättre sömn? Jag vill förbättra min sömnkvalitet och känna mig mer utvilad på morgonen.",
+   "chat.34.title": "Tips för bättre sömn",
+   "chat.35.prompt": "Hjälp mig att skriva en övertygande kort bio för min personliga webbplats. Det ska vara professionellt men ändå personligt, cirka 150 ord.",
+-  "chat.35.title": "Skriv en personlig webbbiografi",
++  "chat.35.title": "Skriv en presentation för en personlig webbplats",
+   "chat.36.prompt": "Förklara grunderna för fotokomposition. Vilka regler och tekniker kan jag använda för att ta mer visuellt tilltalande bilder med min telefon?",
+   "chat.36.title": "Fototips för nybörjare",
+   "chat.37.prompt": "Hjälp mig att förbereda mig för en anställningsintervju. Vilka är de vanligaste frågorna, hur ska jag strukturera mina svar och vilka misstag ska jag undvika?",
 --- a/locales/sv-SE/tool.json
 +++ b/locales/sv-SE/tool.json
 @@ -142,7 +142,7 @@
