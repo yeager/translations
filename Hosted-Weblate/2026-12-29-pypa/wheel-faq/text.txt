@@ -1,0 +1,35 @@
+Vanliga frågor
+Wheel definierar en .data-katalog. Ska jag lägga alla mina data där?
+Den här specifikationen tar inte ställning till hur du bör organisera din kod. Katalogen .data är bara en plats för filer som normalt inte installeras i ``site-packages`` eller på PYTHONPATH. Med andra ord kan du fortsätta att använda ``pkgutil.get_data(package, resource)``, även om *dessa* filer vanligtvis inte distribueras i *wheel-filens* ``.data``-katalog.
+Vad är skillnaden mellan ”purelib” och ”platlib”?
+Wheel bevarar skillnaden mellan ”purelib” och ”platlib”, som har betydelse på vissa plattformar. Fedora installerar till exempel rena Python-paket i '/usr/lib/pythonX.Y/site-packages' och plattformsberoende paket i '/usr/lib64/pythonX.Y/site-packages'.
+En wheel-fil med ”Root-Is-Purelib: false” och alla filer i ``{name}-{version}.data/purelib`` motsvarar en wheel-fil med ”Root-Is-Purelib: true” och samma filer i roten. Det är också tillåtet att ha filer i både ”purelib”- och ”platlib”-kategorierna.
+I praktiken bör en wheel-fil bara ha antingen ”purelib” eller ”platlib”, beroende på om den innehåller ren Python eller inte. Filerna bör då ligga i roten och ”Root-is-purelib” bör ha motsvarande inställning.
+Går det att importera Python-kod direkt från en wheel-fil?
+Rent tekniskt gör kombinationen av stöd för installation genom enkel uppackning och användning av ett arkivformat som är kompatibelt med ``zipimport`` att vissa wheel-filer *kan* placeras direkt på ``sys.path``. Även om detta beteende är en naturlig följd av formatets utformning avråds det i allmänhet från att förlita sig på det.
+För det första är wheel främst utformat som ett distributionsformat. Att hoppa över installationen innebär därför också att man medvetet avstår från funktioner som förutsätter en fullständig installation. Dit hör möjligheten att använda standardverktyg som ``pip`` och ``virtualenv`` för att samla in och hantera beroenden så att de kan spåras vid granskning och säkerhetsuppdateringar, eller att integrera fullt ut med de vanliga byggverktygen för C-tillägg genom att publicera headerfiler på rätt plats.
+För det andra är en del Python-program skrivna för att kunna köras direkt från ett zip-arkiv, men det är fortfarande vanligt att kod skrivs med antagandet att den har installerats fullständigt. När det antagandet inte håller och man försöker köra programmet från ett zip-arkiv kan felen vara svårbegripliga och svåra att diagnostisera, särskilt i tredjepartsbibliotek. De två vanligaste problemen är att CPython *inte* stöder import av C-tillägg från ett zip-arkiv (eftersom den dynamiska inläsningen inte stöder detta direkt på någon plattform) och att attributet ``__file__`` vid körning från ett zip-arkiv inte längre hänvisar till en vanlig sökväg i filsystemet. Sökvägen omfattar i stället både zip-arkivets plats i filsystemet och modulens relativa sökväg inuti arkivet. Även när programvara använder de abstrakta resursgränssnitten korrekt internt kan samverkan med externa komponenter kräva att en faktisk fil finns på disken.
+Precis som med metaklasser, monkey patching och metapath-importörer behöver du med största sannolikhet inte den här funktionen om du inte redan är säker på att du behöver den. Om du ändå väljer att använda den bör du känna till att många projekt kräver att ett fel kan återskapas med ett fullständigt installerat paket innan de betraktar det som ett verkligt fel.
+Historik
+Februari 2013: Specifikationen godkändes genom :pep:`427`.
+Februari 2021: Reglerna för escapning i wheel-filnamn ändrades för att motsvara hur vanliga verktyg faktiskt fungerar.
+December 2024: Det förtydligades att katalogen ``scripts`` endast bör innehålla vanliga filer. Det förväntade beteendet hos verktyg som läser katalogen när de stöter på symboliska länkar eller underkataloger är inte formellt definierat och kan därför variera mellan verktyg.
+December 2024: Katalogen :file:`.dist-info/licenses/` specificerades genom :pep:`639`.
+Januari 2025: Det förtydligades att namn och version måste normaliseras för katalogerna ``.dist-info`` och ``.data``.
+Januari 2026: RECORD.jws och RECORD.p7s förklarades föråldrade genom :pep:`815`.
+Bilaga
+Exempel på en implementation av urlsafe-base64-nopad::
+v1.0
+:file:`build-details.json`
+Filen ``build-details.json`` har ett standardiserat format som ger byggspecifik information om en Python-installation, till exempel dess version, ABI-uppgifter för tillägg och annan information som är specifik för just det bygget av Python.
+Från och med Python 3.14 installeras en fil med namnet ``build-details.json`` i standardbibliotekets plattformsoberoende katalog (``stdlib``, t.ex. ``/usr/lib/python3.14/build-details.json``).
+Se :ref:`senaste versionen <build-details-v1.0>` för dess specifikation.
+Exempel
+Ändringslogg
+Specifikation
+:ref:`build-details-v1.0`
+Schema
+https://packaging.python.org/en/latest/specifications/schemas/build-details-v1.0.schema.json
+Första versionen, införd genom :pep:`739`.
+``build-details.json`` v1.0
+*build-details.json — en statisk beskrivningsfil med bygginformation om Python-installationer*

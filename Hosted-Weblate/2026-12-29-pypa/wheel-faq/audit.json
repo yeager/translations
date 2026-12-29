@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214746323,
+    "source": "FAQ",
+    "before": "",
+    "after": "Vanliga frågor",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746323/"
+  },
+  {
+    "id": 214746324,
+    "source": "Wheel defines a .data directory.  Should I put all my data there?",
+    "before": "",
+    "after": "Wheel definierar en .data-katalog. Ska jag lägga alla mina data där?",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746324/"
+  },
+  {
+    "id": 214746325,
+    "source": "This specification does not have an opinion on how you should organize your code.  The .data directory is just a place for any files that are not normally installed inside ``site-packages`` or on the PYTHONPATH. In other words, you may continue to use ``pkgutil.get_data(package, resource)`` even though *those* files will usually not be distributed in *wheel's* ``.data`` directory.",
+    "before": "",
+    "after": "Den här specifikationen tar inte ställning till hur du bör organisera din kod. Katalogen .data är bara en plats för filer som normalt inte installeras i ``site-packages`` eller på PYTHONPATH. Med andra ord kan du fortsätta att använda ``pkgutil.get_data(package, resource)``, även om *dessa* filer vanligtvis inte distribueras i *wheel-filens* ``.data``-katalog.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746325/"
+  },
+  {
+    "id": 214746326,
+    "source": "What's the deal with \"purelib\" vs. \"platlib\"?",
+    "before": "",
+    "after": "Vad är skillnaden mellan ”purelib” och ”platlib”?",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746326/"
+  },
+  {
+    "id": 214746327,
+    "source": "Wheel preserves the \"purelib\" vs. \"platlib\" distinction, which is significant on some platforms. For example, Fedora installs pure Python packages to '/usr/lib/pythonX.Y/site-packages' and platform dependent packages to '/usr/lib64/pythonX.Y/site-packages'.",
+    "before": "",
+    "after": "Wheel bevarar skillnaden mellan ”purelib” och ”platlib”, som har betydelse på vissa plattformar. Fedora installerar till exempel rena Python-paket i '/usr/lib/pythonX.Y/site-packages' och plattformsberoende paket i '/usr/lib64/pythonX.Y/site-packages'.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746327/"
+  },
+  {
+    "id": 214746328,
+    "source": "A wheel with \"Root-Is-Purelib: false\" with all its files in ``{name}-{version}.data/purelib`` is equivalent to a wheel with \"Root-Is-Purelib: true\" with those same files in the root, and it is legal to have files in both the \"purelib\" and \"platlib\" categories.",
+    "before": "",
+    "after": "En wheel-fil med ”Root-Is-Purelib: false” och alla filer i ``{name}-{version}.data/purelib`` motsvarar en wheel-fil med ”Root-Is-Purelib: true” och samma filer i roten. Det är också tillåtet att ha filer i både ”purelib”- och ”platlib”-kategorierna.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746328/"
+  },
+  {
+    "id": 214746329,
+    "source": "In practice a wheel should have only one of \"purelib\" or \"platlib\" depending on whether it is pure Python or not and those files should be at the root with the appropriate setting given for \"Root-is-purelib\".",
+    "before": "",
+    "after": "I praktiken bör en wheel-fil bara ha antingen ”purelib” eller ”platlib”, beroende på om den innehåller ren Python eller inte. Filerna bör då ligga i roten och ”Root-is-purelib” bör ha motsvarande inställning.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746329/"
+  },
+  {
+    "id": 214746330,
+    "source": "Is it possible to import Python code directly from a wheel file?",
+    "before": "",
+    "after": "Går det att importera Python-kod direkt från en wheel-fil?",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746330/"
+  },
+  {
+    "id": 214746331,
+    "source": "Technically, due to the combination of supporting installation via simple extraction and using an archive format that is compatible with ``zipimport``, a subset of wheel files *do* support being placed directly on ``sys.path``. However, while this behaviour is a natural consequence of the format design, actually relying on it is generally discouraged.",
+    "before": "",
+    "after": "Rent tekniskt gör kombinationen av stöd för installation genom enkel uppackning och användning av ett arkivformat som är kompatibelt med ``zipimport`` att vissa wheel-filer *kan* placeras direkt på ``sys.path``. Även om detta beteende är en naturlig följd av formatets utformning avråds det i allmänhet från att förlita sig på det.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746331/"
+  },
+  {
+    "id": 214746332,
+    "source": "Firstly, wheel *is* designed primarily as a distribution format, so skipping the installation step also means deliberately avoiding any reliance on features that assume full installation (such as being able to use standard tools like ``pip`` and ``virtualenv`` to capture and manage dependencies in a way that can be properly tracked for auditing and security update purposes, or integrating fully with the standard build machinery for C extensions by publishing header files in the appropriate place).",
+    "before": "",
+    "after": "För det första är wheel främst utformat som ett distributionsformat. Att hoppa över installationen innebär därför också att man medvetet avstår från funktioner som förutsätter en fullständig installation. Dit hör möjligheten att använda standardverktyg som ``pip`` och ``virtualenv`` för att samla in och hantera beroenden så att de kan spåras vid granskning och säkerhetsuppdateringar, eller att integrera fullt ut med de vanliga byggverktygen för C-tillägg genom att publicera headerfiler på rätt plats.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746332/"
+  },
+  {
+    "id": 214746333,
+    "source": "Secondly, while some Python software is written to support running directly from a zip archive, it is still common for code to be written assuming it has been fully installed. When that assumption is broken by trying to run the software from a zip archive, the failures can often be obscure and hard to diagnose (especially when they occur in third party libraries). The two most common sources of problems with this are the fact that importing C extensions from a zip archive is *not* supported by CPython (since doing so is not supported directly by the dynamic loading machinery on any platform) and that when running from a zip archive the ``__file__`` attribute no longer refers to an ordinary filesystem path, but to a combination path that includes both the location of the zip archive on the filesystem and the relative path to the module inside the archive. Even when software correctly uses the abstract resource APIs internally, interfacing with external components may still require the availability of an actual on-disk file.",
+    "before": "",
+    "after": "För det andra är en del Python-program skrivna för att kunna köras direkt från ett zip-arkiv, men det är fortfarande vanligt att kod skrivs med antagandet att den har installerats fullständigt. När det antagandet inte håller och man försöker köra programmet från ett zip-arkiv kan felen vara svårbegripliga och svåra att diagnostisera, särskilt i tredjepartsbibliotek. De två vanligaste problemen är att CPython *inte* stöder import av C-tillägg från ett zip-arkiv (eftersom den dynamiska inläsningen inte stöder detta direkt på någon plattform) och att attributet ``__file__`` vid körning från ett zip-arkiv inte längre hänvisar till en vanlig sökväg i filsystemet. Sökvägen omfattar i stället både zip-arkivets plats i filsystemet och modulens relativa sökväg inuti arkivet. Även när programvara använder de abstrakta resursgränssnitten korrekt internt kan samverkan med externa komponenter kräva att en faktisk fil finns på disken.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746333/"
+  },
+  {
+    "id": 214746334,
+    "source": "Like metaclasses, monkeypatching and metapath importers, if you're not already sure you need to take advantage of this feature, you almost certainly don't need it. If you *do* decide to use it anyway, be aware that many projects will require a failure to be reproduced with a fully installed package before accepting it as a genuine bug.",
+    "before": "",
+    "after": "Precis som med metaklasser, monkey patching och metapath-importörer behöver du med största sannolikhet inte den här funktionen om du inte redan är säker på att du behöver den. Om du ändå väljer att använda den bör du känna till att många projekt kräver att ett fel kan återskapas med ett fullständigt installerat paket innan de betraktar det som ett verkligt fel.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746334/"
+  },
+  {
+    "id": 214746335,
+    "source": "History",
+    "before": "",
+    "after": "Historik",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746335/"
+  },
+  {
+    "id": 214746336,
+    "source": "February 2013: This specification was approved through :pep:`427`.",
+    "before": "",
+    "after": "Februari 2013: Specifikationen godkändes genom :pep:`427`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746336/"
+  },
+  {
+    "id": 214746337,
+    "source": "February 2021: The rules on escaping in wheel filenames were revised, to bring them into line with what popular tools actually do.",
+    "before": "",
+    "after": "Februari 2021: Reglerna för escapning i wheel-filnamn ändrades för att motsvara hur vanliga verktyg faktiskt fungerar.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746337/"
+  },
+  {
+    "id": 214746338,
+    "source": "December 2024: Clarified that the ``scripts`` folder should only contain regular files (the expected behaviour of consuming tools when encountering symlinks or subdirectories in this folder is not formally defined, and hence may vary between tools).",
+    "before": "",
+    "after": "December 2024: Det förtydligades att katalogen ``scripts`` endast bör innehålla vanliga filer. Det förväntade beteendet hos verktyg som läser katalogen när de stöter på symboliska länkar eller underkataloger är inte formellt definierat och kan därför variera mellan verktyg.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746338/"
+  },
+  {
+    "id": 214746339,
+    "source": "December 2024: The :file:`.dist-info/licenses/` directory was specified through :pep:`639`.",
+    "before": "",
+    "after": "December 2024: Katalogen :file:`.dist-info/licenses/` specificerades genom :pep:`639`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746339/"
+  },
+  {
+    "id": 214746340,
+    "source": "January 2025: Clarified that name and version needs to be normalized for ``.dist-info`` and ``.data`` directories.",
+    "before": "",
+    "after": "Januari 2025: Det förtydligades att namn och version måste normaliseras för katalogerna ``.dist-info`` och ``.data``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746340/"
+  },
+  {
+    "id": 214746341,
+    "source": "January 2026: Deprecate RECORD.jws and RECORD.p7s :pep:`815`.",
+    "before": "",
+    "after": "Januari 2026: RECORD.jws och RECORD.p7s förklarades föråldrade genom :pep:`815`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746341/"
+  },
+  {
+    "id": 214746342,
+    "source": "Appendix",
+    "before": "",
+    "after": "Bilaga",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746342/"
+  },
+  {
+    "id": 214746343,
+    "source": "Example urlsafe-base64-nopad implementation::",
+    "before": "",
+    "after": "Exempel på en implementation av urlsafe-base64-nopad::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746343/"
+  },
+  {
+    "id": 214746344,
+    "source": "v1.0",
+    "before": "",
+    "after": "v1.0",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746344/"
+  },
+  {
+    "id": 214746345,
+    "source": ":file:`build-details.json`",
+    "before": "",
+    "after": ":file:`build-details.json`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746345/"
+  },
+  {
+    "id": 214746346,
+    "source": "The ``build-details.json`` file is a standardized file format that provides build-specfic information of a Python installation, such as its version, extension ABI details, and other information that is specific to that particular build of Python.",
+    "before": "",
+    "after": "Filen ``build-details.json`` har ett standardiserat format som ger byggspecifik information om en Python-installation, till exempel dess version, ABI-uppgifter för tillägg och annan information som är specifik för just det bygget av Python.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746346/"
+  },
+  {
+    "id": 214746347,
+    "source": "Starting from Python 3.14, a ``build-details.json`` file is installed in the platform-independent standard library directory (``stdlib``, e.g. ``/usr/lib/python3.14/build-details.json``).",
+    "before": "",
+    "after": "Från och med Python 3.14 installeras en fil med namnet ``build-details.json`` i standardbibliotekets plattformsoberoende katalog (``stdlib``, t.ex. ``/usr/lib/python3.14/build-details.json``).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746347/"
+  },
+  {
+    "id": 214746348,
+    "source": "Please refer to the :ref:`latest version <build-details-v1.0>` for its specification.",
+    "before": "",
+    "after": "Se :ref:`senaste versionen <build-details-v1.0>` för dess specifikation.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746348/"
+  },
+  {
+    "id": 214746349,
+    "source": "Example",
+    "before": "",
+    "after": "Exempel",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746349/"
+  },
+  {
+    "id": 214746350,
+    "source": "Changelog",
+    "before": "",
+    "after": "Ändringslogg",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746350/"
+  },
+  {
+    "id": 214746351,
+    "source": "Specification",
+    "before": "",
+    "after": "Specifikation",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746351/"
+  },
+  {
+    "id": 214746352,
+    "source": ":ref:`build-details-v1.0`",
+    "before": "",
+    "after": ":ref:`build-details-v1.0`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746352/"
+  },
+  {
+    "id": 214746353,
+    "source": "Schema",
+    "before": "",
+    "after": "Schema",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746353/"
+  },
+  {
+    "id": 214746354,
+    "source": "https://packaging.python.org/en/latest/specifications/schemas/build-details-v1.0.schema.json",
+    "before": "",
+    "after": "https://packaging.python.org/en/latest/specifications/schemas/build-details-v1.0.schema.json",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746354/"
+  },
+  {
+    "id": 214746355,
+    "source": "Initial version, introduced by :pep:`739`.",
+    "before": "",
+    "after": "Första versionen, införd genom :pep:`739`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746355/"
+  },
+  {
+    "id": 214746356,
+    "source": "``build-details.json`` v1.0",
+    "before": "",
+    "after": "``build-details.json`` v1.0",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746356/"
+  },
+  {
+    "id": 214746357,
+    "source": "*build-details.json — a static description file with build details of Python installations*",
+    "before": "",
+    "after": "*build-details.json — en statisk beskrivningsfil med bygginformation om Python-installationer*",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214746357/"
+  }
+]
