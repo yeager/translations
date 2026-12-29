@@ -1,0 +1,41 @@
+711|På (l0) måste du kontrollera att nästling är aktiverad:
+713|Om den inte är aktiverad kan du slå på den genom att köra:
+715|Du måste starta om för att detta ska få effekt.
+716|Därefter måste du se till att konfigurationen för din virtuella maskin (l1) vidarebefordrar de CPU-funktioner som krävs för nästling. Öppna konfigurationen för den virtuella maskinen, _/etc/libvirt/qemu/my-vm.xml_, och infoga ett cpu-block i domain-taggen. (_virt-manager_ har också ett gränssnitt för detta.)
+718|Den exakta konfiguration som krävs beror på processorn. Du hittar detaljer i [libvirts handbok](https://libvirt.org/formatdomain.html#elementsCPU). Det viktiga är att vidarebefordra _vmx_ (eller _svm_ på AMD) till gästsystemet.
+719|Felrapporter för klienten
+720|Vad en felrapport bör innehålla
+721|För att F-Droids utvecklare ska ha så goda möjligheter som möjligt att återskapa och därmed rätta ditt problem bör du ta med så mycket som möjligt av följande information i felrapporten:
+722|F-Droid-version (till exempel ”0.88” eller ”0.89-test”)
+723|Android-version (till exempel ”Lollipop” eller ”Android 5.0”)
+724|Enhet (till exempel ”Nexus 4”)
+725|Steg för att återskapa felet
+726|En logcat-logg från kraschtillfället ([Hämta logcat-meddelanden efter en krasch](../Getting_logcat_messages_after_crash))
+727|Om felet uppstår i föregående stabila version av F-Droid
+728|Varför står det ”waiting on response” vid ett ärende?
+729|F-Droids utvecklingsteam gör sitt bästa för att återskapa och rätta alla rapporterade fel. Om funktionsönskemål läggs fram försöker vi också samtala med den som önskat funktionen för att se om den ligger i hela F-Droids intresse.
+730|Ibland kan vi inte återskapa ett visst fel och behöver därför mer återkoppling från den som rapporterade det eller någon annan som också har problemet. I andra fall innehåller funktionsönskemål inte tillräckligt med detaljer för att vi ska kunna svara på ett bra sätt. Då märker vi ärendet med etiketten ”waiting-on-response”.
+731|Om inget svar kommer efter en längre tid stängs ärendet och märks troligen med ”cant-reproduce”. Om detta händer med ditt ärende får du gärna öppna det igen när du har mer information som kan hjälpa till att lösa problemet.
+732|För närvarande finns ingen bestämd tidsgräns för när dessa ärenden stängs, till exempel efter fyra veckor utan svar. I framtiden kan vi dock besluta om en sådan. När listan över fel växer blir den nämligen svårare för oss att hantera och för nya bidragsgivare att avgöra vad de kan arbeta med.
+733|Var du kan lämna en felrapport
+734|[F-Droids ärendehanterare](https://f-droid.org/issues/), närmare bestämt [avsnittet för F-Droid-klienten](https://gitlab.com/fdroid/fdroidclient/issues)
+735|Uppförandekod
+736|F-Droid-projektet, som står bakom F-Droid-programvaran och förrådet på f-droid.org, har antagit en uppförandekod för deltagare i projektets ärendehanterare, forum, IRC-kanaler och andra kommunikationskanaler.
+737|1. Visa respekt
+738|I ett projekt av F-Droids storlek kommer det oundvikligen att finnas personer som du tycker annorlunda än eller har svårt att samarbeta med. Acceptera det och fortsätt ändå att visa respekt. Oenighet är ingen ursäkt för dåligt uppförande eller personangrepp. En gemenskap där människor känner sig hotade är inte sund.
+739|2. Utgå från goda avsikter
+740|F-Droids bidragsgivare har många sätt att nå vårt gemensamma mål att distribuera fri programvara. De kan skilja sig från ditt sätt. Utgå från att andra arbetar mot samma mål.
+741|Tänk på att många av våra bidragsgivare inte har engelska som modersmål eller kan ha olika kulturell bakgrund.
+742|3. Samarbeta
+743|F-Droid är ett stort och komplext projekt och det finns alltid mer att lära sig. Be gärna om hjälp när du behöver den. Se på samma sätt erbjudanden om hjälp i ljuset av vårt gemensamma mål att förbättra F-Droid.
+744|När du skapar något till nytta för projektet, var beredd att förklara för andra hur det fungerar så att de kan bygga vidare på ditt arbete och förbättra det ytterligare.
+745|4. Försök vara kortfattad
+746|Tänk på att det du skriver en gång kommer att läsas av hundratals personer. Ett kort meddelande hjälper människor att följa samtalet så effektivt som möjligt. Överväg att lägga till en sammanfattning när en lång förklaring behövs.
+747|Försök bidra med nya argument så att varje inlägg tillför något unikt till tråden. Kom ihåg att de tidigare meddelandena med redan framförda argument fortfarande finns kvar i tråden.
+748|Försök hålla dig till ämnet, särskilt i diskussioner som redan är ganska omfattande.
+749|5. Var öppen
+750|De flesta kommunikationssätt som används inom F-Droid medger både offentlig och privat kommunikation. Enligt den tredje punkten i samhällskontraktet bör du helst använda offentliga kanaler för meddelanden som rör F-Droid, såvida du inte publicerar något känsligt.
+751|Det gäller också meddelanden där du ber om hjälp eller support för F-Droid. En offentlig supportförfrågan har mycket större chans att ge svar på din fråga. Dessutom blir det lättare att upptäcka och rätta misstag som de som svarar oavsiktligt gör.
+752|6. Vid problem
+753|Alla deltagare bör följa den här uppförandekoden, men vi förstår att människor ibland har en dålig dag eller inte känner till alla riktlinjer. Då kan du svara och hänvisa till uppförandekoden. Sådana meddelanden kan vara offentliga eller privata, beroende på vad som passar bäst. Oavsett vilket ska meddelandet följa de relevanta delarna av koden. Det får framför allt inte vara kränkande eller respektlöst. Utgå från goda avsikter. Det är mer sannolikt att deltagarna inte är medvetna om sitt dåliga uppförande än att de avsiktligt försöker försämra diskussionens kvalitet.
+754|Den som begår allvarliga eller upprepade överträdelser stängs tillfälligt eller permanent av från att kommunicera via F-Droids system. Klagomål bör framföras privat till administratörerna för den aktuella kommunikationskanalen. Det går också att rapportera problem i vår [ärendehanterare för administration](https://gitlab.com/fdroid/admin/issues/).
