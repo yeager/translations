@@ -1,0 +1,35 @@
+Som allmän regel bör installationsprogram så långt som möjligt bevara informationen i den begärda URL:en när de skapar :file:`direct_url.json`. Till exempel bör miljövariabler för user:password bevaras och ``requested_revision`` så troget som möjligt återge den revision som angavs i den begärda URL:en. Informationen *kompletteras* dock med mer precisa uppgifter, såsom ``commit_id``.
+Exempel på pip-kommandon och deras effekt på direct_url.json
+Kommandon som skapar en ``direct_url.json``:
+``pip install "app @ git+https://example.com/repo/app.git#subdirectory=setup"``
+``pip install --editable "app @ git+https://example.com/repo/app.git#subdirectory=setup"`` (i det fallet är ``url`` den lokala katalog dit git-förrådet har klonats, ``dir_info`` finns med ``"editable": true`` och ``vcs_info`` anges inte)
+Kommandon som *inte* skapar en ``direct_url.json``
+Mars 2020: Specifikationen godkändes genom :pep:`610`.
+Datastruktur för direkta URL:er
+Det här dokumentet specificerar en abstrakt datastruktur som kan serialiseras till JSON och representera URL:er till Python-projekt och distributionsartefakter, såsom källkodsträd i versionshanteringssystem, lokala källkodsträd, källkodsdistributioner och wheel-filer.
+När detta skrivs är det inte formellt specificerat hur delarna i datastrukturen ska sammanfogas till en enda URL som kan skickas till verktyg. En vanlig representation är pips URL-format (`VCS Support <pip-vcs-support_>`_). Andra exempel finns i :ref:`specifikationen för versionsangivelser <version-specifiers>`.
+Datastrukturen för direkta URL:er MÅSTE vara en ordlista som kan serialiseras till JSON enligt :rfc:`8259`.
+Den MÅSTE innehålla minst två fält. Det första är ``url`` av typen ``string``. Innehållet måste vara en giltig URL enligt `WHATWG URL Standard <whatwg-url-standard_>`_.
+Beroende på vad ``url`` hänvisar till MÅSTE det andra fältet vara ``vcs_info`` (om ``url`` är en VCS-referens), ``archive_info`` (om ``url`` är ett källkodsarkiv eller en wheel-fil) eller ``dir_info`` (om ``url`` är en lokal katalog). Dessa informationsfält har en underordnad ordlista, som kan vara tom, som värde. Möjliga nycklar definieras nedan.
+Säkerhetsaspekter
+När ``url`` sparas MÅSTE all känslig autentiseringsinformation av säkerhetsskäl tas bort.
+URL:ens user:password-del FÅR dock bestå av miljövariabler som matchar följande reguljära uttryck:
+Dessutom FÅR URL:ens user:password-del vara en välkänd sträng som inte är säkerhetskänslig. Ett typiskt exempel är ``git`` i en URL som ``ssh://git@gitlab.com/user/repo``.
+VCS-URL:er
+När ``url`` hänvisar till ett versionshanteringsförråd MÅSTE nyckeln ``vcs_info`` finnas som en ordlista med följande nycklar:
+Nyckeln ``vcs`` (typen ``string``) MÅSTE finnas och innehålla namnet på versionshanteringssystemet, alltså ett av ``git``, ``hg``, ``bzr``, ``svn``. Andra system BÖR registreras genom en PEP som ändrar den här specifikationen. Värdet i ``url`` MÅSTE vara kompatibelt med motsvarande system, så att ett installationsprogram kan skicka det oförändrat till systemets kommando för utcheckning eller hämtning.
+Nyckeln ``requested_revision`` (typen ``string``) FÅR finnas och ange en gren, tagg, referens, ändring, revision eller liknande i ett format som systemet stöder. Fältet MÅSTE motsvara revisionen användaren begärde och FÅR INTE finnas om användaren inte valde en viss revision.
+Nyckeln ``commit_id`` (typen ``string``) MÅSTE finnas och innehålla det exakta ändrings- eller revisionsnumret som installerades eller ska installeras. Om systemet stöder revisionsidentifierare baserade på ändringars hashvärden MÅSTE ett sådant hashvärde användas som ``commit_id`` för att hänvisa till en oföränderlig version av källkoden.
+Arkiv-URL:er
+När ``url`` hänvisar till ett källkodsarkiv eller en wheel-fil MÅSTE nyckeln ``archive_info`` finnas som en ordlista med följande nycklar:
+Nyckeln ``hashes`` BÖR finnas som en ordlista som mappar namnet på en hashalgoritm till en kontrollsumma för filen kodad i hexadecimal form.
+Flera hashvärden kan ingå, och mottagaren avgör hur de ska hanteras. Den kan validera alla, en delmängd eller inget av dem.
+Dessa hashnamn BÖR alltid normaliseras till gemener.
+Varje hashalgoritm som är tillgänglig via :py:mod:`hashlib` kan användas som nyckel i ordlistan hashes, närmare bestämt varje algoritm som kan skickas till :py:func:`hashlib.new()` utan ytterligare parametrar. Minst en säker algoritm från :py:data:`hashlib.algorithms_guaranteed` BÖR alltid ingå. När detta skrivs rekommenderas särskilt ``sha256``.
+Den föråldrade nyckeln ``hash`` (typen ``string``) FÅR finnas för bakåtkompatibilitet, med värdet ``<hash-algorithm>=<expected-hash>``.
+De som skapar datastrukturen BÖR ange nyckeln ``hashes`` oavsett om ett eller flera hashvärden finns. De BÖR fortsätta ange nyckeln ``hash`` i sammanhang där de tidigare gjorde det, så att befintliga klienter förblir kompatibla.
+När både ``hash`` och ``hashes`` finns MÅSTE hashvärdet i ``hash`` också finnas i ordlistan ``hashes``. Mottagare kan därför enbart använda ``hashes`` när den finns och annars falla tillbaka på ``hash``.
+Lokala kataloger
+När ``url`` hänvisar till en lokal katalog MÅSTE nyckeln ``dir_info`` finnas som en ordlista med följande nyckel:
+``editable`` (typ: ``boolean``): ``true`` om distributionen installerades eller ska installeras i redigerbart läge, annars ``false``. Om värdet saknas används ``false`` som standard.
+När ``url`` hänvisar till en lokal katalog MÅSTE den använda schemat ``file`` och följa :rfc:`8089`. Sökvägsdelen måste i synnerhet vara absolut. Symboliska länkar BÖR bevaras när relativa sökvägar görs absoluta.
