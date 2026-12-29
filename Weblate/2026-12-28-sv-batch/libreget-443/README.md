@@ -1,0 +1,1 @@
+14 lokala rättningar av maskotens separata meddelanden och integritetsrelaterade texter. Formatkontroll passerade. Lint gav 0 fel och 14 befintliga fuzzy-varningar. Ingen publicering eftersom språkaktivering kräver kontakt med projektet. Utkastet är inte slutgranskat.
