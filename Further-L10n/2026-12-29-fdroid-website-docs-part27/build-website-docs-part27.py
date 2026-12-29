@@ -145,24 +145,24 @@ for i in range(1080,1120):
  src=p[i].msgid
  v[i]=v[i].rstrip()+chr(10)*(len(src)-len(src.rstrip(chr(10))))
 for i in [1080,1082,1090,1114]:
- v[i]=v[i].rstrip(". ")+":"
+ v[i]=v[i].rstrip().rstrip(". ")+":"+chr(10)*(len(p[i].msgid)-len(p[i].msgid.rstrip(chr(10))))
 v[1106]=v[1106].replace("Ange versionName","Ange "+chr(96)+"versionName"+chr(96))
 v[1115]=v[1115].replace("> Ärenden",">. Ärenden")
 for i in range(1120,1160):
  src=p[i].msgid
  v[i]=v[i].rstrip()+chr(10)*(len(src)-len(src.rstrip(chr(10))))
 for i in [1125,1127,1129,1135,1140,1144,1146,1151,1157]:
- if p[i].msgid.endswith(":"): v[i]=v[i].rstrip(". ")+":"
+ if p[i].msgid.endswith(":"): v[i]=v[i].rstrip().rstrip(". ")+":"+chr(10)*(len(p[i].msgid)-len(p[i].msgid.rstrip(chr(10))))
 for i in range(1160,1200):
  src=p[i].msgid
  v[i]=v[i].rstrip()+chr(10)*(len(src)-len(src.rstrip(chr(10))))
 for i in [1170,1195]:
- v[i]=v[i].rstrip(". ")+":"
+ v[i]=v[i].rstrip().rstrip(". ")+":"+chr(10)*(len(p[i].msgid)-len(p[i].msgid.rstrip(chr(10))))
 for i in range(1200,1240):
  src=p[i].msgid
  v[i]=v[i].rstrip()+chr(10)*(len(src)-len(src.rstrip(chr(10))))
 for i in [1205,1208,1229,1238]:
- if p[i].msgid.rstrip().endswith(":"): v[i]=v[i].rstrip(". ")+":"
+ if p[i].msgid.rstrip().endswith(":"): v[i]=v[i].rstrip().rstrip(". ")+":"+chr(10)*(len(p[i].msgid)-len(p[i].msgid.rstrip(chr(10))))
 assert set(range(1240))==set(v),(set(range(1240))-set(v),set(v)-set(range(1240)))
 for i,e in enumerate(p):
  if i in v:
