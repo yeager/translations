@@ -181,7 +181,7 @@ desktop-wallpaper-video-no-picture = Videon har ingen bild
 ## Keyring
 desktop-keyring-not-running = Dina sparade lösenord och nycklar är inte tillgängliga just nu
 desktop-keyring-denied = Bara den installerade appen Inställningar kan ändra det här
-desktop-keyring-unsupported = Nyckelringen kan inte göra det här än
+desktop-keyring-unsupported = Lösenord och nycklar stöder inte detta ännu
 desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda dina lösenord och nycklar just nu
 
 ## Device security

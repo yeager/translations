@@ -6020,7 +6020,7 @@ diff --git a/apps/system/settings/locales/sv/personalization.ftl b/apps/system/s
  
  ## Names luft and the review of changes give settings Customise shows
  
-@@ -138,11 +245,43 @@
+@@ -138,17 +245,49 @@
  settings-appearance-accent-wallpaper = Bakgrundsbild
  settings-appearance-accent-white = Vit
  settings-appearance-accent-custom = Egen
@@ -6066,6 +6066,13 @@ diff --git a/apps/system/settings/locales/sv/personalization.ftl b/apps/system/s
  settings-taskbar-look-transparent = Genomskinligt
  settings-taskbar-look-accent = Accentfärg
  settings-taskbar-shape = Form
+ settings-taskbar-shape-bar = Kant till kant
+ settings-taskbar-shape-floating = Flytande
+-settings-taskbar-shape-separate = Delad
++settings-taskbar-shape-separate = Öar
+ settings-taskbar-size = Storlek
+ settings-taskbar-auto-hide = Dölj automatiskt
+ settings-taskbar-hide-never = Aldrig
 @@ -156,5 +295,193 @@
  settings-taskbar-hide-windows = När ett fönster når fram till det
  settings-taskbar-show-pinned = Visa fästa appar
@@ -10567,8 +10574,9 @@ diff --git a/apps/system/settings/desktop/locales/sv/desktop.ftl b/apps/system/s
 -desktop-keyring-not-running = Nyckelringen körs inte
 +desktop-keyring-not-running = Dina sparade lösenord och nycklar är inte tillgängliga just nu
  desktop-keyring-denied = Bara den installerade appen Inställningar kan ändra det här
- desktop-keyring-unsupported = Nyckelringen kan inte göra det här än
+-desktop-keyring-unsupported = Nyckelringen kan inte göra det här än
 -desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda nyckelringen just nu
++desktop-keyring-unsupported = Lösenord och nycklar stöder inte detta ännu
 +desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda dina lösenord och nycklar just nu
  
  ## Device security
@@ -10687,7 +10695,7 @@ diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/set
  settings-page-display = Skärmar
      .keywords = bildskärm, skärm, monitor, upplösning, skalning, uppdateringsfrekvens, hertz, nattljus, ordning, placering, ljusstyrka
  settings-page-sound = Ljud
-@@ -11,10 +18,16 @@
+@@ -11,18 +18,24 @@
  settings-page-power = Energi och batteri
      .keywords = batteri, ström, viloläge, dvala, energiläge, energisparläge, släck skärmen, skärmsläckning, lock, laddningsgräns, laddning
  settings-page-input = Inmatning
@@ -10697,13 +10705,25 @@ diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/set
 +    .keywords = skrivare, skriv ut, utskrift, testsida, bläck, toner, papper, airprint, skanner, utskriftskö, cups
  settings-page-appearance = Utseende
      .keywords = bakgrundsbild, bakgrund, skrivbordsbakgrund, mörkt, ljust, mörkt läge, stil, tema, accentfärg, appikoner, tonade, pekare, muspekare, markör, pekarstorlek, textstorlek, teckenstorlek, animationer, teckensnitt, typsnitt, installera teckensnitt
- settings-page-windows = Fönster
-     .keywords = genomskinliga fönster, ordna fönster
+-settings-page-windows = Fönster
+-    .keywords = genomskinliga fönster, ordna fönster
++settings-page-windows = Appfönster
++    .keywords = genomskinliga fönster, genomskinliga appfönster, transparenta fönster, halvgenomskinliga fönster, transparens, oskärpa bakom fönster, ordna fönster
 +settings-page-extensions = Tillägg
 +    .keywords = tillägg, insticksmoduler, regn, skrivbordseffekter
  settings-page-accessibility = Hjälpmedel
      .keywords = tillgänglighet, a11y, skärmläsare, orca, zoom, förstoring, förstoringsglas, stor text, hög kontrast, kontrast, minska animationer, minska rörelse, pekarstorlek, skärmtangentbord, tröga tangenter, långsamma tangenter, studsande tangenter, studstangenter, mustangenter, vilande klick, hovringsklick, högerklick, hitta pekaren, visa pekaren, visuella varningar, blinka, hörsel, hörselnedsättning, syn, synnedsättning
  settings-page-apps = Appar
+     .keywords = standardappar, förvalda appar, webbläsare, autostart, starta automatiskt, start, behörigheter, plats, kamera, urklipp, full åtkomst, sandlåda, sparade lösenord
+ settings-page-privacy = Integritet
+-    .keywords = sekretess, skärmlås, plats, platstjänster, kamera, mikrofon, senaste filer, filhistorik, papperskorg, tillfälliga filer
++    .keywords = sekretess, skärmlås, notiser på låsskärmen, meddelandeinnehåll, plats, platstjänster, kamera, mikrofon, senaste filer, filhistorik, papperskorg, tillfälliga filer
+ settings-page-security = Säkerhet
+-    .keywords = secure boot, säker start, tpm, säkerhetschip, kryptering, diskkryptering, enhetskryptering, bitlocker, luks, återställningsnyckel, pin, firmware, maskinvarusäkerhet, hårdvarusäkerhet, signeringsnyckel, usb, lösenord, nyckelring
++    .keywords = secure boot, säker start, tpm, säkerhetschip, kryptering, diskkryptering, enhetskryptering, bitlocker, luks, återställningsnyckel, kontrollera återställningsnyckel, pin, firmware, maskinvarusäkerhet, hårdvarusäkerhet, signeringsnyckel, usb, lösenord, nyckelring, ssh, fjärrinloggning, utvecklarverktyg, tandem
+ settings-page-accounts = Konton
+     .keywords = onlinekonton, molnet, moln, icloud, icloud drive, apple, dropbox, nextcloud, webdav, synkronisering, synka, filer på begäran, logga in
+ settings-page-language = Språk och tid
 @@ -33,24 +46,45 @@
  settings-page-wifi = Wi-Fi
  settings-page-ethernet = Ethernet
@@ -10730,7 +10750,8 @@ diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/set
 +settings-page-update-settings = Uppdateringsinställningar
 +    .keywords = automatiska uppdateringar, schema, hämta i bakgrunden, utgivningskanal, nattlig, stabil, fast programvara, bios, gå tillbaka, tidigare version, återställning, nvidia, drivrutin
  settings-page-about = Om
-     .keywords = enhetsnamn, datornamn, system, maskinvara, hårdvara, minne, ram, processor, grafik, grafikkort, lagring, lagringsutrymme
+-    .keywords = enhetsnamn, datornamn, system, maskinvara, hårdvara, minne, ram, processor, grafik, grafikkort, lagring, lagringsutrymme
++    .keywords = enhetsnamn, datornamn, system, maskinvara, hårdvara, minne, ram, processor, grafik, grafikkort, lagring, lagringsutrymme, organisation, anslut, hanterad, företag, skola
 +settings-page-colors = Färger
 +    .keywords = mörkt läge, ljust läge, mörk stil, ljus stil, natt, accentfärg, markeringsfärg, helt svart, oled, schema
 +settings-page-taskbar = Aktivitetsfält
@@ -10765,6 +10786,12 @@ diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/set
  settings-page-region = Språk och region
      .keywords = språk, översättning, nationella inställningar, format, datumformat, talformat, sifferformat, mått, enheter, måttenheter, valuta
  settings-page-datetime = Datum och tid
+@@ -69,4 +105,4 @@
+ settings-page-users = Användare
+     .keywords = konto, namn, bild, profilbild, avatar, lösenord, fingeravtryck
+ settings-page-updates = Uppdateringar
+-    .keywords = programuppdateringar, systemuppdateringar, uppgradera, uppgradering, firmware, kärna, kernel, starta om och installera, paket, automatiska uppdateringar, säkerhetsuppdateringar
++    .keywords = programuppdateringar, systemuppdateringar, uppgradera, uppgradering, firmware, kärna, kernel, starta om och installera, paket, automatiska uppdateringar, säkerhetsuppdateringar, utgivningskanal, kanal, nattbygge, stabil, rapportera ett problem, fel, återkoppling, ärende
 diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/sv/setup.ftl
 --- a/apps/system/setup/locales/sv/setup.ftl
 +++ b/apps/system/setup/locales/sv/setup.ftl

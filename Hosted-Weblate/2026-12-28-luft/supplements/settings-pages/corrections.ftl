@@ -1,2 +1,14 @@
 settings-page-tiling = Fönsterkakling
     .keywords = kakling, fönsterkakling, tiling, rullning, kolumner, mellanrum, spiral, dwindle, huvud och stapel, master, flytande fönster, fönsterlayout, multitasking
+settings-page-power = Energi och batteri
+    .keywords = batteri, ström, viloläge, dvala, energiläge, energisparläge, släck skärmen, skärmsläckning, lock, laddningsgräns, laddning
+settings-page-windows = Appfönster
+    .keywords = genomskinliga fönster, genomskinliga appfönster, transparenta fönster, halvgenomskinliga fönster, transparens, oskärpa bakom fönster, ordna fönster
+settings-page-privacy = Integritet
+    .keywords = sekretess, skärmlås, notiser på låsskärmen, meddelandeinnehåll, plats, platstjänster, kamera, mikrofon, senaste filer, filhistorik, papperskorg, tillfälliga filer
+settings-page-security = Säkerhet
+    .keywords = secure boot, säker start, tpm, säkerhetschip, kryptering, diskkryptering, enhetskryptering, bitlocker, luks, återställningsnyckel, kontrollera återställningsnyckel, pin, firmware, maskinvarusäkerhet, hårdvarusäkerhet, signeringsnyckel, usb, lösenord, nyckelring, ssh, fjärrinloggning, utvecklarverktyg, tandem
+settings-page-about = Om
+    .keywords = enhetsnamn, datornamn, system, maskinvara, hårdvara, minne, ram, processor, grafik, grafikkort, lagring, lagringsutrymme, organisation, anslut, hanterad, företag, skola
+settings-page-updates = Uppdateringar
+    .keywords = programuppdateringar, systemuppdateringar, uppgradera, uppgradering, firmware, kärna, kernel, starta om och installera, paket, automatiska uppdateringar, säkerhetsuppdateringar, utgivningskanal, kanal, nattbygge, stabil, rapportera ett problem, fel, återkoppling, ärende

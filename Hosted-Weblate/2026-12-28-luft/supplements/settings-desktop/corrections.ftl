@@ -12,3 +12,4 @@ desktop-shortcut-snap-layouts = Visa layouter för att placera det aktiva fönst
 desktop-shortcut-tiling-overview = Visa hela fönsterfältet
 desktop-shortcut-playback-repeat = Slå på eller stäng av upprepning av spellistan
 desktop-shortcut-playback-random = Slå på eller stäng av slumpmässig ordning
+desktop-keyring-unsupported = Lösenord och nycklar stöder inte detta ännu
