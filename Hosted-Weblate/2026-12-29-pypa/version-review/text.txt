@@ -1,0 +1,62 @@
+En tillförlitlig ersättare är :ref:`twine`:
+Det behövs inte och stöds inte på :term:`PyPI <Python Package Index (PyPI)>`. Det kan däremot behövas på andra :term:`paketindex <package index>`, till exempel :ref:`devpi`.
+En möjlig ersättning är att förlita sig på setuptools-scm_, även om det finns andra alternativ:
+Den här guiden föreslår inga ersättningar för följande kommandon:
+Även egna kommandon i :file:`setup.py` är föråldrade. Rekommendationen är att flytta dem till ett verktyg för att köra uppgifter eller ett liknande verktyg. Några exempel är chuy, make, nox, tox, pydoit, pyinvoke, taskipy och thx.
+Egna byggsteg som skriver över befintliga steg, som ``build_py``, ``build_ext`` och ``bdist_wheel``, eller lägger till nya byggsteg är inte föråldrade. De anropas automatiskt som tidigare.
+Bör ``setup.py`` tas bort?
+Även om det är föråldrat att använda :file:`setup.py` som ett körbart skript går det bra att använda det som konfigurationsfil för setuptools. Filen behöver troligen inte ändras.
+Är filen ``pyproject.toml`` obligatorisk?
+Även om det ännu inte är tekniskt nödvändigt är det **STARKT REKOMMENDERAT** att ett projekt har en :file:`pyproject.toml` i källkodsträdets rot med ett innehåll som detta:
+Guiden :ref:`modernize-setup-py-project` innehåller fler detaljer om detta.
+Om en :term:`byggfrontend <Build Frontend>` saknar en :file:`pyproject.toml` och dess tabell ``[build-system]``, antar den enligt standardbeteendet att :term:`byggbakänden <Build Backend>` är setuptools.
+Ett sätt att se på saken är att användningsområdet för setuptools nu har begränsats till rollen som byggbakände.
+`Varför du inte bör anropa setup.py direkt <https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html>`__ av Paul Ganssle
+:doc:`setuptools:deprecated/commands`
+Många Python-:term:`distributionspaket <Distribution Package>` publicerar ett enda Python-:term:`importpaket <Import Package>`. Ofta vill man att attributet ``__version__`` i importpaketet under körning ska ange samma versionsbeteckning som :func:`importlib.metadata.version` anger för distributionspaketet, enligt beskrivningen i :ref:`runtime-version-access`.
+Det är också vanligt att man vill härleda versionsinformationen från en *tagg* i versionshanteringssystemet, till exempel ``v1.2.3``, i stället för att uppdatera den manuellt i källkoden.
+Vissa projekt kan välja att leva med att uppgifterna anges på flera ställen och förlita sig på automatiserade tester för att säkerställa att värdena inte skiljer sig åt.
+Ett alternativ är att projektets valda byggsystem erbjuder ett sätt att ange versionsnumret på ett enda ställe som fungerar som källa för alla andra.
+Om koden finns i ett versionshanteringssystem, som Git, kan versionen hämtas från det.
+Versionen kan hårdkodas i :file:`pyproject.toml` och byggsystemet kan kopiera den till andra platser där den behövs.
+Versionssträngen kan hårdkodas i källkoden, antingen i en fil för detta ändamål, som :file:`_version.txt` (som då måste följa med i projektets källdistribution), eller som ett attribut i en viss modul, till exempel :file:`__init__.py`. Byggsystemet kan sedan hämta den från den plats där den används under körning.
+Se byggsystemets dokumentation för den rekommenderade metoden.
+Om ett distributionspaket och dess tillhörande importpaket ska ha samma version rekommenderas ett automatiserat test som säkerställer att ``import_name.__version__`` och ``importlib.metadata.version("dist-name")`` anger samma värde. Observera att ``import_name`` och ``dist-name`` har samma namn i många projekt.
+Här finns länkar till några byggsystems dokumentation om hantering av versionssträngar.
+Med ”flat layout” avses att ett projekts filer ordnas i en katalog eller ett kodförråd så att de olika konfigurationsfilerna och :term:`importpaketen <Import Package>` alla ligger i rotkatalogen.
+”src layout” skiljer sig från den platta strukturen genom att den kod som ska kunna importeras, till exempel med ``import awesome_package`` och även kallad :term:`importpaket <Import Package>`, flyttas till en underkatalog. Underkatalogen heter vanligen ``src/``, därav namnet.
+Här följer en genomgång av de viktigaste skillnaderna i beteende mellan src-strukturen och den platta strukturen:
+``egg_info``
+``install_data``
+``install_egg_info``
+``install_headers``
+``install_lib``
+``install_scripts``
+``rotate``
+``saveopts``
+``setopt``
+``upload_docs``
+`Flit <https://flit.pypa.io/en/stable/>`_
+``python -m twine check --strict dist/*``
+``python -m twine register dist/*.whl`` [#not-pypi]_
+``python -m twine upload dist/*``
+`Hatchling <https://hatch.pypa.io/1.9/version/>`_
+``python setup.py --version``
+`PDM <https://pdm-project.org/en/latest/reference/pep621/#__tabbed_1_2>`_
+``python -m setuptools_scm``
+`Setuptools <https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html#dynamic-metadata>`_
+`setuptools_scm <https://setuptools-scm.rtfd.io/latest>`_
+``alias``
+``bdist``
+``bdist_dumb``
+``bdist_egg``
+``bdist_rpm``
+``build``
+``build_clib``
+``build_ext``
+``build_py``
+``build_scripts``
+``clean``
+``dist_info``
+``easy_install``
+``editable_wheel``
