@@ -1,0 +1,22 @@
+465|Valfritt antal underposter kan anges, där varje post anger en version som automatiskt ska byggas från källkod. Till exempel:
+469|Anger att version xxx, som har versionskod yyy, ska byggas.
+471|Parametern `commit` anger den tagg, incheckning eller det revisionsnummer som bygget ska utgå från i källkodsförrådet.
+472|__Obs__: Använd inte ett gren- eller taggnamn. Använd hela incheckningens hashvärde.
+473|Utöver de tre obligatoriska parametrarna ovan kan du lägga till fler parametrar i formatet `name: value` för att konfigurera bygget ytterligare. Här följer de ungefär i den ordning de tillämpas.
+475|Stänger av det här bygget och anger en orsak. För bakåtkompatibilitet kan du också göra detta genom att inleda inchecknings-ID:t med ”!”.
+476|Syftet är att kunna markera utgåvor som inte går att bygga, till exempel när källkoden inte har publicerats, så att skripten inte upprepade gånger skapar meddelanden om dem. Informationen sparas också för senare granskning. Om en APK redan har byggts gör avstängningen att den tas bort när `fdroid update` körs. Så gör man om en version behöver ersättas.
+478|Anger att bygget ska ske från en underkatalog i den utcheckade källkoden. Det är där byggskripten körs. För Gradle-appar bör det vara sökvägen där katalogen `build` skapas. För Flutter-appar bör det vara katalogen med `pubspec.yaml`. Som standard används källkodsförrådets rot.
+480|Använd detta om projektet har undermoduler, vilket bara gäller Git. Då körs `git submodule update --init --recursive` efter att källkoden har klonats. Undermodulerna återställs och rensas, precis som själva appförrådet, före varje bygge.
+482|Anger ett skript som ska köras med `sudo bash -x -c "xxxx"` i byggserverns virtuella gästmaskin. Skriptet körs med fullständiga root-behörigheter, men tillståndet återställs efter varje bygge. De flesta appar byggs i standardmiljön för Debian/stable. Detta är användbart för att konfigurera byggservern för komplicerade byggen som kräver mycket specifika saker som är olämpliga att installera för alla byggen eller som skulle komma i konflikt med andra byggen. Lägg inte till kommandon som inte behöver root-behörighet här.
+484|Tidsgräns för bygget i sekunder. När tiden har gått avslutas byggserverns virtuella maskin med tvång. Standardvärdet är 7200 (2 timmar). Värdet 0 betyder ingen gräns.
+485|Begränsningen gäller bara i serverläge, det vill säga när `fdroid build` körs med alternativet `--server`.
+487|Som `prebuild`, men körs på källkoden INNAN någon annan bearbetning sker.
+488|Du kan använda `$$SDK$$` och `$$NDK$$` för att ersätta dem med sökvägarna till Android SDK respektive NDK. Följande variabler är också tillgängliga för varje bygge, `$$VERSION$$`, `$$VERCODE$$` och `$$COMMIT$$`.
+489|Detta körs i [`subdir:`](#build_subdir) om det har angetts.
+491|SDK-platsen i förrådet har ett gammalt format eller så förväntar sig _build.xml_ ett sådant. Det ”nya” formatet är `sdk.dir` medan det MYCKET GAMLA formatet är `sdk-location`. Om du vid byggning får ett meddelande i stil med ”com.android.ant.SetupTask cannot be found” kan du prova att aktivera detta.
+492|__Obs__: Används bara av vissa gamla appar.
+494|Anger ett visst SDK-mål för kompileringen och åsidosätter värdet som ursprungsprojektet har angett i koden. Effekten beror på byggsystemet. Flaggan påverkar för närvarande bara Ant-, Maven- och Gradle-projekt. Observera att den inte ändrar mål-SDK i AndroidManifest.xml, som avgör vilka funktioner bygget kan innehålla.
+495|För ett Ant-projekt ändrar det `project.properties` för appen och eventuellt underprojekten. Det leder sannolikt till att hela `build.xml` skrivs om. Det är bra om det är en ”standardfil” för Android eller om den inte redan finns, men olämpligt om den är kraftigt anpassad.
+497|Som standard används ”android update” vid Ant-byggen för att skapa eller uppdatera projektet och alla projekt som det hänvisar till. Om du anger `androidupdate: no` hoppas detta över. Det är bara användbart för byggen som använder Ant.
+498|Standardvärdet är `auto`, som rekursivt använder sökvägarna i _project.properties_ för att hitta alla underprojekt som ska uppdateras.
+499|Alternativt kan värdet vara en kommaseparerad lista över kataloger, relativa till appens katalog, där ”android update” ska köras.
