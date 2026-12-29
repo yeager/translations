@@ -257,6 +257,17 @@
    "FLUX-1.1-pro.description": "FLUX.1.1 Pro",
    "FLUX.1-Kontext-dev.description": "FLUX.1-Kontext-dev är en multimodal bildgenererings- och redigeringsmodell från Black Forest Labs baserad på en Rectified Flow Transformer-arkitektur med 12B parametrar. Den fokuserar på att generera, rekonstruera, förbättra eller redigera bilder under givna kontextförhållanden. Den kombinerar de kontrollerbara genereringsstyrkorna hos diffusionsmodeller med transformatorkontextmodellering, vilket stöder högkvalitativa utdata för uppgifter som målning, utmålning och visuell scenrekonstruktion.",
    "FLUX.1-Kontext-pro.description": "FLUX.1 Kontext [pro]",
+@@ -84,8 +84,8 @@
+   "Kolors.description": "Kolors är en text-till-bild-modell utvecklad av Kuaishou Kolors-teamet. Utbildad med miljarder parametrar har den anmärkningsvärda fördelar i visuell kvalitet, kinesisk semantisk förståelse och textåtergivning.",
+   "Kwai-Kolors/Kolors.description": "Kolors är en storskalig latent-diffusion text-till-bild-modell av Kuaishou Kolors-teamet. Utbildad på miljarder text-bildpar, utmärker den sig i visuell kvalitet, komplex semantisk noggrannhet och kinesisk/engelsk textåtergivning, med stark förståelse och generering av kinesiskt innehåll.",
+   "Ling-2.6-1T.description": "Den senaste flaggskeppsmodellen för stora språk, med stöd för ett 1M-token kontextfönster och möjliggör ett heltäckande arbetsflöde från logiska resonemang till exekvering av uppgifter.",
+-  "Ling-2.6-flash.description": "Ling-2.6-flash är den senaste generationens högkostnadsmodell i Ling-serien. Den använder en Mixture-of-Experts (MoE)-arkitektur, med ett totalt parameterantal på 100B och 6,1B aktiverade parametrar per token, vilket uppnår en optimal balans mellan slutledningsprestanda och beräkningskostnad.",
+-  "Ling-3.0-flash.description": "Ling-3.0-flash är den senaste generationens högkostnadsmodell i Ling-serien. Den använder en Mixture-of-Experts (MoE)-arkitektur, med ett totalt parameterantal på 124B och 5,1B aktiverade parametrar per token. Den har inbyggt stöd för ett 256K kontextfönster, som kan utökas upp till 1M. Compared to the previous flash version, Ling-3.0-flash significantly enhances long-horizon task stability, tool call accuracy, and adaptation to common Harness environments.",
++  "Ling-2.6-flash.description": "Ling-2.6-flash är den senaste generationens kostnadseffektiv modell i Ling-serien. Den använder en Mixture-of-Experts (MoE)-arkitektur, med ett totalt parameterantal på 100B och 6,1B aktiverade parametrar per token, vilket uppnår en optimal balans mellan slutledningsprestanda och beräkningskostnad.",
++  "Ling-3.0-flash.description": "Ling-3.0-flash är den senaste generationens kostnadseffektiv modell i Ling-serien. Den använder en Mixture-of-Experts (MoE)-arkitektur, med ett totalt parameterantal på 124B och 5,1B aktiverade parametrar per token. Den har inbyggt stöd för ett 256K kontextfönster, som kan utökas upp till 1M. Compared to the previous flash version, Ling-3.0-flash significantly enhances long-horizon task stability, tool call accuracy, and adaptation to common Harness environments.",
+   "LongCat-2.0.description": "LongCat-2.0 är en 1600B MoE-språkmodell från Meituan designad för agentutvecklingsscenarier. Den stöder inbyggt verktygsanrop, flerstegsresonemang och långa sammanhangsuppgifter, med stark prestanda i kodgenerering, automatiserade arbetsflöden och komplexa instruktionsexekvering. Den är djupt integrerad med produktivitetsverktyg inklusive Claude Code, OpenClaw, OpenCode och Kilo Code.",
+   "M2-her.description": "En textdialogmodell designad för rollspel och samtal i flera svängar, med karaktärsanpassning och känslomässiga uttryck.",
+   "Meta-Llama-3-3-70B-Instruct.description": "Llama 3.3 70B är en mångsidig transformatormodell för chatt- och genereringsuppgifter.",
 @@ -93,7 +93,7 @@
    "Meta-Llama-4-Maverick-17B-128E-Instruct-FP8.description": "Llama 4 Maverick är en stor MoE-modell med effektiv expertaktivering för stark resonemangsprestanda.",
    "MiMo-V2-Pro.description": "MiMo-V2-Pro är speciellt designad för högintensiva agentarbetsflöden i verkliga scenarier. It features over 1 trillion total parameters (42B activated parameters), adopts an innovative hybrid attention architecture, and supports an ultra-long context length of up to 1 million tokens. Built on a powerful foundational model, we continuously scale computational resources across a broader range of agent scenarios, further expanding the action space of intelligence and achieving significant generalization—from coding to real-world task execution (“claw”).",
@@ -333,6 +344,15 @@
    "minimax/music-3.description": "MiniMax Music 3 på fal: kompletta låtar upp till fem minuter från en strukturerad stilbeskrivning och text, fakturerad av den genererade längden.",
    "minimaxai/minimax-m2.7.description": "MiniMax M2.7 är en 229B-parameter MoE-modell (~10B aktiv) byggd för agentiska arbetsflöden och verklig mjukvaruutveckling. Den sammanflätar tänkande med handlingar över flerstegsuppgifter och är tillgänglig på Groq for Enterprise-kunder.",
    "ministral-3b-latest.description": "Ministral 3B är Mistrals toppmodell.",
+@@ -1168,7 +1168,7 @@
+   "musesteamer-2.0-turbo-i2v-audio.description": "Stöder 5s och 10s 720P dynamisk videogenerering med ljud. Möjliggör audiovisuellt skapande för flera personer, med synkroniserat ljud och bild, bilder av filmkvalitet och kamerarörelser på masternivå.",
+   "musesteamer-2.0-turbo-i2v.description": "Stöder 5-sekunders 720P tyst dynamisk videogenerering, med bilder av filmkvalitet, komplexa kamerarörelser och realistiska karaktärskänsla och handlingar.",
+   "musesteamer-air-i2v.description": "Baidu MuseSteamer Air-videogenereringsmodellen presterar bra i motivkonsistens, fysisk realism, kamerarörelseeffekter och genereringshastighet. Den stöder 5-sekunders 720P tyst dynamisk videogenerering, och levererar bilder av filmisk kvalitet, snabb generering och utmärkt kostnadseffektivitet.",
+-  "musesteamer-air-image.description": "musesteamer-air-image är en bildgenereringsmodell utvecklad av Baidus sökteam för att leverera exceptionell kostnadsprestanda. Det kan snabbt generera tydliga, handlingssammanhängande bilder baserade på användaruppmaningar, vilket enkelt förvandlar användarbeskrivningar till visuella bilder.",
++  "musesteamer-air-image.description": "musesteamer-air-image är en bildgenereringsmodell utvecklad av Baidus sökteam för att leverera särskilt god kostnadseffektivitet. Det kan snabbt generera tydliga, handlingssammanhängande bilder baserade på användaruppmaningar, vilket enkelt förvandlar användarbeskrivningar till visuella bilder.",
+   "nemotron-3-super-free.description": "Nemotron 3 Super Free från Nvidia — gratis tierresonemangsmodell med starkt kodningsstöd.",
+   "nex-agi/Nex-N2-Pro.description": "Nex-N2 är en agent tänkande modell som adaptivt bestämmer när och hur djupt att resonera. Den hanterar kodning, sökning och verktygsuppgifter genom ett enhetligt tänkande paradigm med starka generaliseringsmöjligheter.",
+   "nousresearch/hermes-2-pro-llama-3-8b.description": "Hermes 2 Pro Llama 3 8B är en uppdaterad Nous Hermes 2-version med de senaste internt utvecklade datamängderna.",
 @@ -1522,8 +1522,8 @@
    "volcengine/doubao-seed-code.description": "Doubao-Seed-Code är ByteDance Volcano Engines LLM optimerad för agent programmering, presterar starkt på programmering och agent benchmarks med 256K kontextstöd.",
    "wan2.2-i2v-flash.description": "Wanxiang 2.2 Speed Edition levererar ultrasnabb generation, med mer exakt snabb förståelse och kamerakontroll. Den bibehåller konsistensen av visuella element samtidigt som den avsevärt förbättrar den övergripande stabiliteten och framgångsfrekvensen.",
@@ -344,6 +364,29 @@
    "wan2.2-t2i-flash.description": "Wanxiang 2.2 Flash är den senaste modellen med uppgraderingar i kreativitet, stabilitet och realism, som levererar snabb generering och högt värde.",
    "wan2.2-t2i-plus.description": "Wanxiang 2.2 Plus är den senaste modellen med uppgraderingar i kreativitet, stabilitet och realism, vilket ger rikare detaljer.",
    "wan2.2-t2v-plus.description": "Wanxiang 2.2 Pro Edition ger mer exakt och snabb förståelse, ger stabil och jämn rörelsegenerering och producerar rikare, mer detaljerade bilder.",
+@@ -1534,7 +1534,7 @@
+   "wan2.6-i2v-flash.description": "Wanxiang 2.6 introducerar berättelsefunktioner för flera bilder, samtidigt som det stöder automatisk voiceover-generering och möjligheten att integrera anpassade ljudfiler.",
+   "wan2.6-i2v.description": "Wanxiang 2.6 introducerar berättelsefunktioner för flera bilder, samtidigt som det stöder automatisk voiceover-generering och möjligheten att integrera anpassade ljudfiler.",
+   "wan2.6-image.description": "Wanxiang 2.6 Image stöder bildredigering och blandad bild-textlayout.",
+-  "wan2.6-r2v-flash.description": "Wanxiang 2.6 Reference-to-Video – Flash erbjuder snabbare generering och bättre kostnadsprestanda. Den stöder hänvisning till specifika karaktärer eller objekt, bibehåller noggrant konsistens i utseende och röst, och möjliggör referenser med flera tecken för samspel.",
++  "wan2.6-r2v-flash.description": "Wanxiang 2.6 Reference-to-Video – Flash erbjuder snabbare generering och bättre kostnadseffektivitet. Den stöder hänvisning till specifika karaktärer eller objekt, bibehåller noggrant konsistens i utseende och röst, och möjliggör referenser med flera tecken för samspel.",
+   "wan2.6-r2v.description": "Wanxiang 2.6 Reference-to-Video stöder hänvisning till specifika karaktärer eller objekt, bibehåller noggrant konsistens i utseende och röst, och möjliggör referens med flera tecken för samspel. Obs: När du använder videor som referenser kommer den ingående videon också att räknas in i kostnaden. Se modellprisdokumentationen för detaljer.",
+   "wan2.6-t2i.description": "Wanxiang 2.6 T2I stöder flexibelt val av bilddimensioner inom begränsningar för total pixelarea och bildförhållande (samma som Wanxiang 2.5).",
+   "wan2.6-t2v.description": "Wanxiang 2.6 introducerar berättelsefunktioner för flera bilder, samtidigt som det stöder automatisk voiceover-generering och möjligheten att integrera anpassade ljudfiler.",
+@@ -1548,11 +1548,11 @@
+   "wanx-v1.description": "Grundläggande text-till-bild-modell. Motsvarar Tongyi Wanxiang 1.0 General.",
+   "wanx2.0-t2i-turbo.description": "Utmärker sig på strukturerade porträtt med måttlig hastighet och lägre kostnad. Motsvarar Tongyi Wanxiang 2.0 Speed.",
+   "wanx2.1-i2v-plus.description": "Wanxiang 2.1 Pro Edition ger mer visuellt förfinade bilder av högre kvalitet.",
+-  "wanx2.1-i2v-turbo.description": "Wanxiang 2.1 Speed Edition erbjuder hög kostnadsprestanda.",
++  "wanx2.1-i2v-turbo.description": "Wanxiang 2.1 Speed Edition erbjuder hög kostnadseffektivitet.",
+   "wanx2.1-t2i-plus.description": "Fullständigt uppgraderad version med rikare bilddetaljer och något långsammare hastighet. Motsvarar Tongyi Wanxiang 2.1 Pro.",
+   "wanx2.1-t2i-turbo.description": "Fullständigt uppgraderad version med snabb generering, stark övergripande kvalitet och högt värde. Motsvarar Tongyi Wanxiang 2.1 Speed.",
+   "wanx2.1-t2v-plus.description": "Wanxiang 2.1 Pro Edition ger rikare visuell struktur och bilder av högre kvalitet.",
+-  "wanx2.1-t2v-turbo.description": "Wanxiang 2.1 Speed Edition erbjuder utmärkt kostnadsprestanda.",
++  "wanx2.1-t2v-turbo.description": "Wanxiang 2.1 Speed Edition erbjuder utmärkt kostnadseffektivitet.",
+   "whisper-1.description": "En generell taligenkänningsmodell som stöder flerspråkig ASR, talöversättning och språkidentifiering.",
+   "wizardlm2.description": "WizardLM 2 är en språkmodell från Microsoft AI som utmärker sig vid komplex dialog, flerspråkiga uppgifter, resonemang och assistenter.",
+   "wizardlm2:8x22b.description": "WizardLM 2 är en språkmodell från Microsoft AI som utmärker sig vid komplex dialog, flerspråkiga uppgifter, resonemang och assistenter.",
 --- a/locales/sv-SE/plugin.json
 +++ b/locales/sv-SE/plugin.json
 @@ -1299,7 +1299,7 @@
