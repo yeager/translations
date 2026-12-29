@@ -1,0 +1,42 @@
+Installera paket i en virtuell miljö med kommandot ``pip``
+Använda och skapa en kravfil
+Den här guiden gäller Python-versioner som stöds, för närvarande 3.8 och senare.
+I den här guiden avser termen **paket** ett :term:`distributionspaket <Distribution Package>`, som vanligtvis installeras från en extern värd. Detta skiljer sig från termen :term:`importpaket <Import Package>`, som avser moduler som importeras i din Python-källkod.
+En förutsättning för guiden är att du använder en officiell Python-version från <https://www.python.org/downloads/>. Om du använder operativsystemets pakethanterare för att installera Python ska du se till att Python är installerat innan du fortsätter med dessa steg.
+Skapa och använda virtuella miljöer
+Skapa en ny virtuell miljö
+:ref:`venv` (för Python 3) låter dig hantera separata paketinstallationer för olika projekt. Det skapar en ”virtuell”, isolerad Python-installation. När du byter projekt kan du skapa en ny virtuell miljö som är isolerad från andra virtuella miljöer. Med en virtuell miljö kan du tryggt installera paket utan att påverka ett annat projekts miljö.
+Det rekommenderas att du använder en virtuell miljö när du arbetar med tredjepartspaket.
+För att skapa en virtuell miljö går du till projektets katalog och kör följande kommando. Det skapar en ny virtuell miljö i en lokal katalog som heter ``.venv``:
+Det andra argumentet anger var den virtuella miljön ska skapas. Vanligtvis kan du skapa den i projektet och kalla den ``.venv``.
+``venv`` skapar en virtuell Python-installation i katalogen ``.venv``.
+Du bör utesluta katalogen för den virtuella miljön från versionshanteringen med hjälp av ``.gitignore`` eller motsvarande.
+Aktivera en virtuell miljö
+Innan du kan börja installera eller använda paket i din virtuella miljö måste du aktivera den med ``activate``. När du aktiverar en virtuell miljö läggs sökvägarna till de körbara filerna för ``python`` och ``pip`` som hör till miljön till i skalets ``PATH``.
+Kontrollera sökvägen till Python-tolken för att bekräfta att den virtuella miljön är aktiverad:
+När den virtuella miljön är aktiv visar kommandot ovan en sökväg som innehåller katalogen ``.venv`` och slutar så här:
+När en virtuell miljö är aktiverad installerar pip paket i just den miljön. Det gör att du kan importera och använda paketen i din Python-applikation.
+Avaktivera en virtuell miljö
+Om du vill byta projekt eller lämna din virtuella miljö avaktiverar du den med ``deactivate``:
+När du stänger skalet avaktiveras den virtuella miljön. Om du öppnar ett nytt skalfönster och vill använda den virtuella miljön måste du aktivera den igen.
+Återaktivera en virtuell miljö
+Om du vill återaktivera en befintlig virtuell miljö följer du samma anvisningar som för att aktivera en virtuell miljö. Du behöver inte skapa en ny.
+:ref:`pip` är Pythons referenspakethanterare. Den används för att installera och uppdatera paket i en virtuell miljö.
+Installationsprogrammen för Python på macOS inkluderar pip. På Linux kan du behöva installera ett ytterligare paket, exempelvis ``python3-pip``. Du kan kontrollera att pip är uppdaterat genom att köra följande:
+Därefter bör den senaste versionen av pip vara installerad i din användarspecifika installationskatalog:
+Installationsprogrammen för Python på Windows inkluderar pip. Du kan kontrollera att pip är uppdaterat genom att köra följande:
+Därefter bör du ha den senaste versionen av pip:
+Installera paket med pip
+När den virtuella miljön är aktiverad kan du installera paket. Använd kommandot ``pip install`` för att installera paket.
+Installera ett paket
+Låt oss till exempel installera biblioteket `Requests`_ från :term:`Python Package Index (PyPI)`:
+pip bör ladda ned requests och alla dess beroenden och installera dem:
+Installera en viss paketversion
+Med pip kan du ange vilken version av ett paket som ska installeras med hjälp av :term:`versionsangivelser <Version Specifier>`. Så här installerar du till exempel en viss version av ``requests``:
+För att installera den senaste ``2.x``-versionen av requests:
+Använd flaggan ``--pre`` för att installera förhandsversioner av paket:
+Installera tillägg
+Vissa paket har valfria `tillägg <extras_>`_. Du kan be pip installera dem genom att ange tillägget inom hakparenteser:
+Installera ett paket från källkod
+pip kan installera ett paket direkt från dess källkod. Så här installerar du till exempel källkoden i katalogen ``google-auth``:
+Dessutom kan pip installera paket från källkod i :doc:`utvecklingsläge <setuptools:userguide/development_mode>`. Det innebär att ändringar i källkodskatalogen omedelbart påverkar det installerade paketet utan att du behöver installera om det:
