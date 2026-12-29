@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically check DDTP live snapshot review (%i)
+
+[Timer]
+OnBootSec=15min
+OnUnitInactiveSec=15min
+Unit=ddtp-live-snapshot-review@%i.service
+
+[Install]
+WantedBy=timers.target
