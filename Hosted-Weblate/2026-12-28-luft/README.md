@@ -373,3 +373,5 @@ I snabbinställningar och aviseringar har 24 nya poster sparats och verifierats.
 En extra lokal språkgranskning av snabbinställningarna och aviseringarna rättade ”Visa i mappen”, terminologin för tröga tangenter och åtgärden för att stänga av ljudet. Roofs formatkontroll gav noll fel. l10n-lint rapporterade 47 varningar och svlang gav stilträffar som behöver kontextuell bedömning. Dessa tre lokala rättningar har inte verifierats i Babblebird.
 
 En extra lokal granskning av Rover har rättat sju formuleringar, bland annat papperskorgens plats, säkerhetsnyckelns bekräftelse och avbrutna filoperationer. Se qa/rover-local-language-review.tsv. Ändringarna är lokala och har ännu inte sparats i Babblebird.
+
+Rovers 699 saknade poster har jämförts med källtexten och den lokala svenskan i qa/rover-local-review.tsv. Alla engelska texter matchar den låsta källrevisionen. Tjugo lokala formuleringar har rättats, bland annat filägarskap, hårda länkar och pågående skrivningar. Se qa/rover-local-language-review.tsv. Ändringarna är ännu inte sparade i Babblebird.

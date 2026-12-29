@@ -83,7 +83,7 @@ rover-cloud-conflict-show = Visa
 
 ## Drives that belong to another account
 
-rover-drive-foreign = Filerna på { $drive } tillhör ett annat konto, kanske från ett tidigare system. Du kan öppna dem men inte ändra dem. Kör { $command } i Terminal för att ge ditt konto åtkomst till filerna.
+rover-drive-foreign = Filerna på { $drive } tillhör ett annat konto, kanske från ett tidigare system. Du kan öppna dem men inte ändra dem. Kör { $command } i Terminal för att göra filerna till dina.
 rover-drive-foreign-copy = Kopiera kommando
 
 ## Details pane
@@ -276,15 +276,15 @@ rover-operation-running-to =
         [copy] Kopierar till { $destination }
        *[move] Flyttar till { $destination }
     }
-rover-operation-finalizing = Slutför skrivningar
-rover-operation-finalizing-to = Slutför skrivningar till { $destination }
-rover-operation-finalizing-unplug = Slutför skrivningar. Koppla inte från enheten ännu.
+rover-operation-finalizing = Skrivningar slutförs
+rover-operation-finalizing-to = Skrivningar till { $destination } slutförs
+rover-operation-finalizing-unplug = Skrivningar slutförs. Koppla inte från enheten ännu.
 rover-operation-preparing = Förbereder
 rover-operation-failed = Misslyckades
 rover-operation-finished-short = Klar
 rover-operation-cancelled = Avbruten
 rover-operation-do-not-unplug = Koppla inte från enheten ännu
-rover-operation-finishing-writes = Slutför skrivningar
+rover-operation-finishing-writes = Skrivningar slutförs
 rover-operation-moved-safely = Flyttat utan problem
 rover-operation-copied-safely = Kopierat utan problem
 rover-operation-finished =
@@ -350,7 +350,7 @@ rover-google-browser-title = Fortsätt i webbläsaren
 rover-google-browser-description = Logga in på Google där. Din Drive öppnas här när du är klar.
 rover-google-browser-again = Öppna webbläsaren igen
 rover-google-failed-title = Google Drive är inte anslutet
-rover-cloud-sidebar-paused-metered = Pausad på en anslutning med datapriser
+rover-cloud-sidebar-paused-metered = Pausad eftersom anslutningens dataförbrukning mäts
 rover-cloud-sidebar-paused-battery = Pausad när batterinivån är låg
 rover-drive-summary = { $free } ledigt av { $total }
 rover-drive-eject = Mata ut
@@ -448,7 +448,7 @@ rover-vcs-syncing = Synkroniserar
 rover-vcs-committing = Checkar in ändringar
 rover-vcs-committed = Ändringar incheckade
 rover-vcs-synced = Synkroniserat
-rover-vcs-attention = Versionshanteringen behöver åtgärdas
+rover-vcs-attention = Versionshanteringen kräver åtgärd
 rover-vcs-status-conflicted = I konflikt
 rover-vcs-status-deleted = Raderad
 rover-vcs-status-added = Tillagd
