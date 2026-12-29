@@ -1,0 +1,41 @@
+Användare rekommenderas att använda :ref:`välkända etiketter <well-known-labels>` för projektets webbadresser där det passar, eftersom de som använder metadatan, exempelvis paketindex, kan anpassa hur adresserna visas.
+I följande metadata är till exempel varken ``MyHomepage`` eller ``"Download Link"`` en välkänd etikett, så de visas ordagrant:
+I dessa metadata har däremot både ``HomePage`` och ``DOWNLOAD`` välkända motsvarigheter (``homepage`` och ``download``). De kan därför visas med hänsyn till sin betydelse, alltså projektets webbplats respektive dess externa nedladdningsplats.
+Avancerade insticksprogram
+Vissa paket kan utökas med insticksprogram. Pytest_ och Pygments_ är exempel. För att skapa ett sådant insticksprogram behöver du deklarera det i en undertabell till ``[project.entry-points]`` så här:
+Se :ref:`guiden om insticksprogram <plugin-entry-points>` för mer information.
+Ett fullständigt exempel
+Tänk efter en extra gång innan du anger en övre gräns som ``requires-python = "<= 3.10"`` här. `Det här blogginlägget <requires-python-blog-post_>`_ tar upp några möjliga problem.
+flit-core har `ännu inte stöd <flit-issue-735_>`_ för WITH i SPDX-licensuttryck.
+Python Packaging User Guide (PyPUG) är en samling handledningar och guider för paketering av Python-programvara.
+python, paketering, guide, handledning
+Välkommen till *Python Packaging User Guide*, en samling handledningar och referenser som hjälper dig att distribuera och installera Python-paket med moderna verktyg.
+Guiden underhålls på `GitHub`_ av :doc:`Python Packaging Authority <pypa:index>`. Vi tar gärna emot :doc:`bidrag och återkoppling <contribute>`. 😊
+Översikt och arbetsflöde
+Det tar tid att bygga upp förståelsen för Python-paketering. Tålamod och kontinuerlig förbättring är viktiga för att lyckas. Avsnitten om översikt och arbetsflöde ger en utgångspunkt för att förstå ekosystemet för Python-paketering.
+:doc:`overview` förklarar vad Python-paketering innebär och hur den används när projekt förbereds och distribueras. Avsnittet hjälper dig att välja de verktyg och processer som passar ditt användningsfall bäst. Det tar upp vad paketering är, vilka problem den löser och viktiga saker att tänka på.
+En översikt över arbetsflödet för att publicera kod finns i :doc:`paketeringsflödet <flow>`.
+Handledningar går igenom stegen som behövs för att genomföra ett projekt för första gången. De hjälper dig att lyckas och ger en utgångspunkt för fortsatt utforskning. Avsnittet :doc:`tutorials/index` innehåller:
+En :doc:`handledning om att installera paket <tutorials/installing-packages>`
+En :doc:`handledning om att hantera applikationsberoenden <tutorials/managing-dependencies>` i ett versionshanterat projekt
+En :doc:`handledning om att paketera och distribuera <tutorials/packaging-projects>` ditt projekt
+Guider ger steg för att utföra en specifik uppgift. De riktar sig främst till användare som redan känner till Python-paketering och söker viss information.
+Avsnittet :doc:`guides/index` ger praktiska instruktioner inom tre huvudområden, installation av paket, bygge och distribution av paket samt övriga ämnen.
+Förklaringar och diskussioner
+Avsnittet :doc:`discussions/index` ger djupgående förklaringar och diskussioner om ämnen som:
+:doc:`discussions/deploying-python-applications`
+Referens
+Avsnittet :doc:`specifications/index` om specifikationer för samverkan vid paketering.
+Listan över :doc:`andra projekt <key_projects>` som underhålls av medlemmar i Python Packaging Authority.
+:doc:`glossary` med definitioner av termer som används inom Python-paketering.
+Projektsammanfattningar
+Sammanfattningar och länkar för de mest relevanta projekten inom installation och paketering av Python.
+PyPA-projekt
+bandersnatch
+`Dokumentation <https://bandersnatch.readthedocs.io>`__ | `Ärenden <https://github.com/pypa/bandersnatch/issues>`__ | `GitHub <https://github.com/pypa/bandersnatch>`__ | `PyPI <https://pypi.org/project/bandersnatch>`__
+``bandersnatch`` är en speglingsklient för PyPI som är utformad för att effektivt skapa en fullständig spegel av PyPI:s innehåll. Organisationer kan därmed spara bandbredd och minska fördröjningen vid paketnedladdningar, särskilt vid automatiserade tester, och undvika att belasta PyPI:s innehållsleveransnätverk (CDN) hårt. Filer kan tillhandahållas från en lokal katalog eller `AWS S3`_.
+build
+:any:`Dokumentation <build:index>` | `Ärenden <https://github.com/pypa/build/issues>`__ | `GitHub <https://github.com/pypa/build>`__ | `PyPI <https://pypi.org/project/build>`__
+``build`` är ett verktyg för att bygga Python-paket som är kompatibelt med :pep:`517`. Det erbjuder både ett kommandoradsgränssnitt för att bygga paket och ett Python-API.
+cibuildwheel
+`Dokumentation <https://cibuildwheel.readthedocs.io/>`__ | `Ärenden <https://github.com/pypa/cibuildwheel/issues>`__ | `GitHub <https://github.com/pypa/cibuildwheel>`__ | `PyPI <https://pypi.org/project/cibuildwheel>`__ | `Diskussioner <https://github.com/pypa/cibuildwheel/discussions>`__ | `Discord #cibuildwheel <https://discord.gg/invite/pypa>`__
