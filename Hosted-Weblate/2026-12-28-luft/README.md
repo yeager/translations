@@ -514,3 +514,9 @@ När Babblebirds redigerare fortsatte returnera serverfel skapades [PR 23](https
 PR-huvudet vid kontrollen var `90f123f0e703f6c0f14e5d93b88f97a50d8e650d`. Båda PR:erna var öppna. PR 23 är ännu inte sammanslagen och ändrar inte i sig Babblebirds redigerare eller den driftsatta webbplatsen.
 
 Se qa/pr-23.patch, qa/pr-selected-corrections.txt, qa/pr-existing-differences.tsv och qa/pr-checks. Den kombinerade grenen hade svenska värden för samtliga 9 368 engelska meddelanden i 78 filer. Referens- och attributkontrollerna fann inga avvikelser. Lufts i18n-kontroll, 20 052 Fluent-renderingar, msgfmt och konsistenskontrollen passerade. l10n-lint rapporterade 0 fel och 1 072 varningar, främst ordlistejämförelser. svlang och hunspell markerade även tekniska namn och syntax. FOSS-terminologins kandidater finns i qa/pr-foss-terms och kräver kontextbedömning.
+
+### Omgranskning efter att Babblebird-grenen ändrats
+
+Babblebird uppdaterade målgrenen till `507b603cb67df48d25c8d6cab3cba3d84d3833df` medan PR 23 var öppen. PR:n fick då konflikter. Ändringarna stämdes av per Fluent-nyckel. 964 meddelanden fanns redan eller var likvärdiga, 2 287 lades till och 101 befintliga meddelanden rättades. De nio extra svenska pluralgrenarna med samma värde som den exakta ett-grenen behölls.
+
+PR 23 uppdaterades med `205a305179c4292574f6c00742b1a7160a5049b3` och GitHub rapporterade den som sammanslagningsbar vid kontrollen. Den aktuella patchen i qa/pr-23.patch utgår från den nya målgrenen. Se qa/pr-reconcile.tsv och reconcile-pr-fallback.py. Kontrollerna kördes om på den sammanfogade arbetskopian. Alla 9 368 engelska meddelanden hade svenska motsvarigheter med matchande referenser och attribut efter normalisering av likvärdiga pluralgrenar. PR:n är fortfarande öppen och Babblebirds publicering samt webbplatsens driftsättning är ännu inte verifierade.

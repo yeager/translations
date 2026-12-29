@@ -15,6 +15,10 @@ def entries(path):
 def references(n):
     c=collections.Counter()
     def walk(x):
+        if isinstance(x,ast.SelectExpression):
+            exact=next((v for v in x.variants if isinstance(v.key,ast.NumberLiteral) and v.key.value=='1'),None)
+            one=next((v for v in x.variants if isinstance(v.key,ast.Identifier) and v.key.name=='one'),None)
+            if exact and one and exact.value.equals(one.value):x.variants.remove(one)
         if isinstance(x,ast.VariableReference):c['$'+x.id.name]+=1
         if isinstance(x,ast.TermReference):c['-'+x.id.name]+=1
         if isinstance(x,ast.BaseNode):
