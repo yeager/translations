@@ -1,0 +1,10 @@
+[Unit]
+Description=Repeat public DDTP correction checks for %i
+
+[Timer]
+OnBootSec=15min
+OnUnitInactiveSec=1h
+Unit=ddtp-verify-batch@%i.service
+
+[Install]
+WantedBy=timers.target

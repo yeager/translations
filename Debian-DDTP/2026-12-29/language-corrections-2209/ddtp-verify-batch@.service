@@ -1,0 +1,10 @@
+[Unit]
+Description=Verify public DDTP corrections for %i
+ConditionPathExists=/home/yeager/Dokument/ChatGPT/Ubuntu/DDTP-%i.jsonl
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_verify_correction_batch.py --batch DDTP-%i --limit 3
+Nice=10
+TimeoutStartSec=10min
