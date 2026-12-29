@@ -1,7 +1,7 @@
 ## Devices
 
 barometer-cpu-unnamed = Processor
-barometer-gpu-unnamed = { $vendor } grafik
+barometer-gpu-unnamed = Grafik från { $vendor }
 
 ## Processes
 
