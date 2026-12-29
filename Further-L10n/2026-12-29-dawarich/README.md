@@ -47,3 +47,12 @@ are in `qa/` and are not evidence of semantic approval. Gettext reports
 missing optional metadata in the generated validation-only PO headers.
 The source snapshot and integration patch should be rechecked against
 upstream before submission.
+
+## Follow-up review
+
+The contextual follow-up clarified read-only API permissions, achievement
+navigation and boundary-source labels. The assembled patch passed
+`git apply --check` against the pinned source snapshot. All 4,886 string
+leaves passed the integration structure checks. TM and terminology matches
+are in `qa/tm.json` and `qa/terms.json`. Full independent language review
+and runtime testing remain unverified. No upstream submission was made.
