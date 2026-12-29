@@ -38,3 +38,10 @@ invokes Docker Compose down. The action and completion labels now explain
 container and network removal. The YAML warning refers to long-form syntax.
 The changes are recorded in `context-pass-3.tsv` and can be reapplied with
 `python3 context-pass-3.py`. The catalog passed the format checks.
+
+## Fourth contextual pass
+
+The upstream master revision remains `0329dabb5003f206d4fd9f7403a6af26d7138497`.
+The follow-up clarifies restart policy and interface labels. See
+`context-pass-4.tsv` and `qa/tm.json`. The current public Weblate access
+check is recorded in `qa/live-status.json`. No submission was made.
