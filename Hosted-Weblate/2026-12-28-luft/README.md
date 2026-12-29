@@ -436,3 +436,7 @@ De 42 tidigare saknade strängarna och tre äldre granskningsmarkeringar i app-t
 ### Enheter
 
 46 tidigare saknade strängar har skickats till Babblebird. Se qa/settings-devices-live-verified.tsv. Äldre granskningsmarkeringar i området återstår att kontrollera.
+
+### Systeminställningar
+
+Alla 452 strängar rapporteras som översatta i Babblebird. De 109 tidigare saknade strängarna och en äldre fingeravtrycksbeskrivning har behandlats. Sex äldre enhetstexter har också granskats. Se qa/settings-system-live-verified.tsv och qa/devices-reviewed-live.tsv. Beskrivningsfält och pluralformer kontrollerades separat.

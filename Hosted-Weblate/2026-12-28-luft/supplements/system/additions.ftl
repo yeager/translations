@@ -4,10 +4,11 @@ settings-users-one-app = Endast valda appar, hanteras av organisationen
 settings-users-name-title-open = Ändra ditt namn…
 settings-users-password-change-title-open = Ändra ditt lösenord…
 settings-users-password-set-title-open = Ange ett lösenord…
-settings-users-password-wait = { $seconds ->
-    [one] För många felaktiga lösenord. Försök igen om { $seconds } sekund.
-   *[other] För många felaktiga lösenord. Försök igen om { $seconds } sekunder.
-}
+settings-users-password-wait =
+    { $seconds ->
+        [one] För många felaktiga lösenord. Försök igen om { $seconds } sekund.
+       *[other] För många felaktiga lösenord. Försök igen om { $seconds } sekunder.
+    }
 settings-users-password-contains-name = Det innehåller ditt namn. Försök med något andra inte kan gissa.
 settings-users-sign-in = Loggar in
 settings-users-fingerprint-add-open = Lägg till ett fingeravtryck…
@@ -53,14 +54,15 @@ settings-updates-stay-nightly-title = Stanna på nattbyggen?
 settings-updates-stay-nightly-body = Datorn byter inte till den stabila versionen utan fortsätter att få ett nytt bygge varje dag.
 settings-updates-stay-nightly = Fortsätt med nattbyggen
 settings-updates-stay-stable-title = Stanna på stabil version?
-settings-updates-stay-stable-body = Datorn byter inte till nattbyggen utan fortsätter få stabila uppdateringar.
+settings-updates-stay-stable-body = Datorn byter inte till nattbyggen utan fortsätter att få stabila uppdateringar.
 settings-updates-stay-stable = Stanna på stabil version
 settings-about-report = Rapportera ett problem
 settings-system-more = Fler alternativ för datorn
-settings-system-firmware-count = { $count ->
-    [one] { $count } uppdatering av fast programvara
-   *[other] { $count } uppdateringar av fast programvara
-}
+settings-system-firmware-count =
+    { $count ->
+        [one] { $count } uppdatering av fast programvara
+       *[other] { $count } uppdateringar av fast programvara
+    }
 settings-about-report-description = Öppnar Lufts ärendehanterare med din version ifylld.
 settings-system-storage-of = ledigt av { $total }
 settings-about-old-system-unmeasured = Behölls när Luft ersatte det
@@ -95,7 +97,7 @@ settings-accounts-use-for = Använd för
 settings-accounts-use-files = Filer
 settings-accounts-use-calendars = Kalendrar
 settings-accounts-icloud-calendars = iCloud-kalendrar
-    .description = För åtkomst till iCloud-kalendrar krävs ett appspecifikt lösenord. Skapa ett på account.apple.com under Inloggning och säkerhet.
+    .description = Apple kräver ett appspecifikt lösenord för kalenderåtkomst. Skapa ett på account.apple.com under Inloggning och säkerhet.
 settings-accounts-app-specific-password = Appspecifikt lösenord för kalendrar
 settings-accounts-error-app-specific-password = Ange det appspecifika lösenordet
 settings-accounts-provider-google = Google Drive och Kalender, i webbläsaren
@@ -124,7 +126,7 @@ settings-calendars-delete-title = Radera { $name }?
 settings-calendars-delete-description = Alla dess händelser raderas från datorn.
 settings-calendars-subscribe = Prenumerera på en kalender…
 settings-calendars-subscription = Kalenderprenumeration
-    .description = Helgdagar, sport eller annat som publiceras som en kalenderadress
+    .description = Helgdagar, sport eller annat som publiceras som en kalenderadress.
 settings-calendars-address = Adress
 settings-calendars-error-address = Ange kalenderns adress
 settings-calendars-problem-offline = Det går inte att nå kalenderns server. Kontrollera din internetanslutning.
@@ -142,10 +144,11 @@ settings-apps-reopen = Öppna appar igen när jag loggar in
 settings-apps-reopen-description = Apparna öppnas igen där du lämnade dem när du loggade ut eller stängde av datorn
 settings-apps-drives = Diskar
 settings-apps-drives-hint = Appen kan använda allt på dessa diskar från nästa gång den öppnas.
-settings-apps-drives-count = { $count ->
-    [one] { $count } disk
-   *[other] { $count } diskar
-}
+settings-apps-drives-count =
+    { $count ->
+        [one] { $count } disk
+       *[other] { $count } diskar
+    }
 settings-apps-drive-give = Ge åtkomst till en disk
 settings-apps-drive-give-title = Ge { $app } åtkomst till en disk
 settings-apps-drive-read-only = Tillåt bara läsning
@@ -162,6 +165,6 @@ settings-erase = Radera allt
 settings-erase-description = Använd det här om du ska sälja eller ge bort datorn.
 settings-erase-open = Radera
 settings-erase-title = Radera allt?
-settings-erase-explanation = Alla konton, filer och appar på datorn tas bort permanent. Luft förblir installerat och startar som vid en nyinstallation.
+settings-erase-explanation = Alla konton, filer och appar på datorn tas bort permanent. Luft förblir installerat och startar som nytt.
 settings-erase-cancel = Avbryt
 settings-erase-confirm = Radera

@@ -1044,7 +1044,7 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
  settings-display-arrangement-main = { $name }, huvudskärm
  settings-display-use = Använd den här skärmen
  settings-display-main = Huvudskärm
-@@ -14,7 +14,7 @@
+@@ -14,10 +14,10 @@
  settings-display-resolution = { $width } × { $height }
  settings-display-refresh-rate-title = Uppdateringsfrekvens
  settings-display-refresh-rate = { NUMBER($rate, maximumFractionDigits: 2) } Hz
@@ -1052,7 +1052,11 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
 +settings-display-touch-taskbar = Aktivitetsfält för pekskärm
  settings-display-touch-taskbar-description = Visar ett aktivitetsfält anpassat för fingrar och pennor på den här skärmen
  settings-display-variable-refresh = Variabel uppdateringsfrekvens
- settings-display-variable-refresh-description = Låter skärmen följa bildfrekvensen i spel i helskärm för jämnare rörelser
+-settings-display-variable-refresh-description = Låter skärmen följa bildfrekvensen i spel i helskärm för jämnare rörelser
++settings-display-variable-refresh-description = Jämnare rörelser i spel i helskärm
+ settings-display-variable-refresh-off = Av
+ settings-display-variable-refresh-games = I spel
+ settings-display-variable-refresh-fullscreen = I alla appar i helskärm
 @@ -27,12 +27,13 @@
  settings-display-orientation-portrait-right = Stående åt höger
  settings-display-orientation-portrait-left = Stående åt vänster
@@ -1241,6 +1245,31 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
      .description = Normal prestanda och energiförbrukning
  settings-power-profile-performance = Prestanda
      .description = Snabbare och förbrukar mer energi
+@@ -204,11 +264,11 @@
+ settings-power-screen-off = Stäng av skärmen efter
+ settings-power-dim = Dämpa vid inaktivitet
+ settings-power-dim-description = Sänker ljusstyrkan strax innan skärmen stängs av
+-settings-power-suspend-plugged-in = Viloläge med laddare ansluten
+-settings-power-suspend-inactive = Viloläge vid inaktivitet
+-settings-power-suspend-battery = Viloläge på batteri
++settings-power-suspend-plugged-in = Vila när laddaren är ansluten
++settings-power-suspend-inactive = Vila vid inaktivitet
++settings-power-suspend-battery = Vila vid batteridrift
+ settings-power-button = Strömknapp
+-settings-power-button-suspend = Viloläge
++settings-power-button-suspend = Vila
+ settings-power-button-ask = Fråga vad som ska göras
+ settings-power-button-nothing = Gör ingenting
+ 
+@@ -220,7 +280,7 @@
+ settings-keyboard-source-up = Flytta upp
+ settings-keyboard-source-down = Flytta ned
+ settings-keyboard-source-remove = Ta bort
+-settings-keyboard-add-source-button = Lägg till inmatningskälla
++settings-keyboard-add-source-button = Lägg till inmatningskälla…
+ settings-keyboard-own = Egna layouter och inmatningsmetoder
+ settings-keyboard-own-layout = Skapa en layout
+ settings-keyboard-own-layout-description = Utgå från en layout och ändra vad tangenterna skriver
 @@ -258,6 +318,7 @@
  
  settings-keyboard-copilot = Copilot-tangenten
@@ -1418,7 +1447,7 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
 +settings-printers-by-address = Ange en adress
 +settings-printers-by-address-detail = För en skrivare på ett annat nätverk eller en som inte kan hittas
 +settings-printers-address = Adress
-+settings-printers-address-description = Dess IP-adress eller värdnamn, eller en fullständig ipp://-adress. Den måste kunna skriva ut utan drivrutin, som de flesta skrivare sedan 2012.
++settings-printers-address-description = Skrivarens IP-adress eller värdnamn, eller en fullständig ipp://-adress. Den måste kunna skriva ut utan drivrutin, som de flesta skrivare sedan 2012.
 +settings-printers-add-button = Lägg till
 +settings-printers-adding = Konfigurerar skrivaren…
 +settings-printers-driver-title = Välj en drivrutin för { $name }
@@ -11595,7 +11624,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-users-save = Spara
  settings-users-cancel = Avbryt
  settings-users-close = Stäng
-@@ -48,26 +52,37 @@
+@@ -48,27 +52,38 @@
  settings-users-try-again = Försök igen
  settings-users-remove = Ta bort
  settings-users-password-change-title = Ändra lösenord
@@ -11633,10 +11662,12 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-users-sign-in = Loggar in
  settings-users-fingerprints = Fingeravtryck
  settings-users-fingerprint-add = Lägg till ett fingeravtryck
+-settings-users-fingerprint-add-description = Logga in och lås upp med fingret i stället för att skriva lösenordet
 +settings-users-fingerprint-add-open = Lägg till ett fingeravtryck…
- settings-users-fingerprint-add-description = Logga in och lås upp med fingret i stället för att skriva lösenordet
++settings-users-fingerprint-add-description = Logga in och lås upp med fingeravtryck utan att skriva lösenordet
  settings-users-fingerprint-choose = Välj vilket finger du vill lägga till.
  settings-users-finger = Finger
+ settings-users-fingerprint-start = Börja
 @@ -76,6 +91,23 @@
  settings-users-fingerprint-remove = Ta bort { $finger }
  settings-users-fingerprint-remove-title = Vill du ta bort det här fingeravtrycket?
@@ -11739,7 +11770,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-updates-stay-nightly-body = Datorn byter inte till den stabila versionen utan fortsätter att få ett nytt bygge varje dag.
 +settings-updates-stay-nightly = Fortsätt med nattbyggen
 +settings-updates-stay-stable-title = Stanna på stabil version?
-+settings-updates-stay-stable-body = Datorn byter inte till nattbyggen utan fortsätter få stabila uppdateringar.
++settings-updates-stay-stable-body = Datorn byter inte till nattbyggen utan fortsätter att få stabila uppdateringar.
 +settings-updates-stay-stable = Stanna på stabil version
  settings-updates-done = Klar
  
@@ -11862,7 +11893,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-accounts-use-files = Filer
 +settings-accounts-use-calendars = Kalendrar
 +settings-accounts-icloud-calendars = iCloud-kalendrar
-+    .description = För åtkomst till iCloud-kalendrar krävs ett appspecifikt lösenord. Skapa ett på account.apple.com under Inloggning och säkerhet.
++    .description = Apple kräver ett appspecifikt lösenord för kalenderåtkomst. Skapa ett på account.apple.com under Inloggning och säkerhet.
 +settings-accounts-app-specific-password = Appspecifikt lösenord för kalendrar
 +settings-accounts-error-app-specific-password = Ange det appspecifika lösenordet
  
@@ -11926,7 +11957,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-calendars-delete-description = Alla dess händelser raderas från datorn.
 +settings-calendars-subscribe = Prenumerera på en kalender…
 +settings-calendars-subscription = Kalenderprenumeration
-+    .description = Helgdagar, sport eller annat som publiceras som en kalenderadress
++    .description = Helgdagar, sport eller annat som publiceras som en kalenderadress.
 +settings-calendars-address = Adress
 +settings-calendars-error-address = Ange kalenderns adress
 +settings-calendars-problem-offline = Det går inte att nå kalenderns server. Kontrollera din internetanslutning.
@@ -12027,7 +12058,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-erase-description = Använd det här om du ska sälja eller ge bort datorn.
 +settings-erase-open = Radera
 +settings-erase-title = Radera allt?
-+settings-erase-explanation = Alla konton, filer och appar på datorn tas bort permanent. Luft förblir installerat och startar som vid en nyinstallation.
++settings-erase-explanation = Alla konton, filer och appar på datorn tas bort permanent. Luft förblir installerat och startar som nytt.
 +settings-erase-cancel = Avbryt
 +settings-erase-confirm = Radera
  settings-apps-folder-title = Välj en mapp för appen
