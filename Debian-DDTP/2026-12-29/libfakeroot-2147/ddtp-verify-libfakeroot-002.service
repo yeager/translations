@@ -1,0 +1,9 @@
+[Unit]
+Description=Verify the public kImageAnnotator DDTP correction
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_verify_owner_correction.py --batch DDTP-libfakeroot-correction-002
+Nice=10
+TimeoutStartSec=10min
