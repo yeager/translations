@@ -1,0 +1,85 @@
+diff --git a/src/components/onboarding/OnboardingWizard.svelte b/src/components/onboarding/OnboardingWizard.svelte
+index e931883..d9a5681 100644
+--- a/src/components/onboarding/OnboardingWizard.svelte
++++ b/src/components/onboarding/OnboardingWizard.svelte
+@@ -30,6 +30,7 @@
+     ["el", "Ελληνικά"],
+     ["fa", "فارسی"],
+     ["lo", "ລາວ"],
++    ["sv", "Svenska"],
+   ];
+ 
+   let step = $state(1);
+diff --git a/src/components/settings/SettingsAppearance.svelte b/src/components/settings/SettingsAppearance.svelte
+index bffba56..2b1f9fb 100644
+--- a/src/components/settings/SettingsAppearance.svelte
++++ b/src/components/settings/SettingsAppearance.svelte
+@@ -52,6 +52,7 @@
+           <option value="el">{$t('settings.appearance.lang_el')}</option>
+           <option value="fa">{$t('settings.appearance.lang_fa')}</option>
+           <option value="lo">{$t('settings.appearance.lang_lo')}</option>
++          <option value="sv">Svenska</option>
+         </select>
+       </div>
+       <div class="divider"></div>
+diff --git a/src/lib/i18n-locale.test.ts b/src/lib/i18n-locale.test.ts
+index 24e10f3..f733b35 100644
+--- a/src/lib/i18n-locale.test.ts
++++ b/src/lib/i18n-locale.test.ts
+@@ -1,5 +1,6 @@
+ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+-import { resolveSupportedLocale, detectSystemLocale, defaultLocale } from "./i18n";
++import { resolveSupportedLocale, detectSystemLocale, defaultLocale, loadTranslations, locale, t } from "./i18n";
++import { get } from "svelte/store";
+ 
+ describe("resolveSupportedLocale", () => {
+   it("resolves Simplified Chinese locales to zh", () => {
+@@ -27,6 +28,8 @@ describe("resolveSupportedLocale", () => {
+     expect(resolveSupportedLocale("el-GR")).toBe("el");
+     expect(resolveSupportedLocale("fa-IR")).toBe("fa");
+     expect(resolveSupportedLocale("lo-LA")).toBe("lo");
++    expect(resolveSupportedLocale("sv-SE")).toBe("sv");
++    expect(resolveSupportedLocale("sv-FI")).toBe("sv");
+     expect(resolveSupportedLocale("en-US")).toBe("en");
+     expect(resolveSupportedLocale("en-GB")).toBe("en");
+   });
+@@ -69,3 +72,15 @@ describe("detectSystemLocale", () => {
+     expect(detectSystemLocale()).toBe(defaultLocale);
+   });
+ });
++
++describe("Swedish translations", () => {
++  it("loads Swedish messages", async () => {
++    await loadTranslations("sv", "/");
++    locale.set("sv");
++    try {
++      expect(get(t)("home.action_batch")).toBe("Flera länkar");
++    } finally {
++      locale.set("en");
++    }
++  });
++});
+diff --git a/src/lib/i18n/index.ts b/src/lib/i18n/index.ts
+index 5837d3c..81c44b0 100644
+--- a/src/lib/i18n/index.ts
++++ b/src/lib/i18n/index.ts
+@@ -72,6 +72,11 @@ const config = {
+       key: "",
+       loader: async () => (await import("./lo.json")).default,
+     },
++    {
++      locale: "sv",
++      key: "",
++      loader: async () => (await import("./sv.json")).default,
++    },
+   ],
+ };
+ 
+@@ -90,6 +95,7 @@ export const SUPPORTED_LOCALES = [
+   "es",
+   "fa",
+   "lo",
++  "sv",
+ ] as const;
+ 
+ export function resolveSupportedLocale(lang: string | null | undefined): string | null {
