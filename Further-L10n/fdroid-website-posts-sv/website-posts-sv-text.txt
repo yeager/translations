@@ -3420,3 +3420,27 @@ Eftersom spårningen främst utförs av företag som försöker skaffa kunder an
 Från den undersökningen sparade vi några väl valda löften från utvalda spårningsföretag
 "Glassbox erbjuder lösningar för analys av kundupplevelsen som inte bara berättar vad en kund gör. De berättar varför."
 "Rikta in dig på trafik från alla källor, inklusive de 50 % från den dolda webben där tredjepartskakor blockeras, för att öka det tillgängliga annonsutrymmet för målgruppsstyrning."
+"Samla in kund- och produktdata i realtid, varifrån som helst"
+"PlaytestCloud fångar hela spelupplevelsen och gör dig till en åskådare med superkrafter."
+"Vi spelar alltid in spelarens skärm, skärmtryckningar och vad spelaren har att säga."
+"Vi sammanställer geografiska referensdatamängder i global skala"
+"Gå från segmentering och analys över natten till realtid. Vår DMP fungerar under sessionen och ger perfekta matchningsgrader även för tillfällig trafik."
+Kartlägg spårare med hjälp av allmänheten
+Att spåra spårarna är ett slags arbete som passar mycket bra för gräsrotsinsamling. Spårningsföretag försvinner och byter namn hela tiden för att undvika alltför noggrann granskning. Men de måste fortfarande nå ut till utvecklare för att hitta kunder. Det betyder att vi kan hitta dem. Var med och leta! Även personer utan tekniska kunskaper kan bidra. När du till exempel läser nyheter om ett spårningsföretag kan du [söka](https://etip.exodus-privacy.eu.org/trackers/all) efter det i ETIP. Om det saknas kan du [skapa ett ärende](https://github.com/Exodus-Privacy/etip/issues) och be att det läggs till. Android-utvecklare med lite tid över kan lägga till kodsignaturer, domännamn och andra viktiga tekniska detaljer i ETIP. De kan också [skriva enkla skript](https://gitlab.com/trackingthetrackers/scripts/-/blob/master/find-ga_trackingId.py) med nya idéer för att upptäcka spårning.
+Det finns flera forum där du kan be om hjälp att komma igång. Vi hoppas att du hör av dig snart!
+[Bidra till Exodus Privacy](https://exodus-privacy.eu.org/en/page/contribute/)
+[F-Droids forum](https://forum.f-droid.org)
+[F-Droids chattrum](https://f-droid.org/about/#contact)
+[Guardian Projects kanaler](https://guardianproject.info/contact/)
+Köra emulatortester i GitLab CI
+GitLab CI (kontinuerlig integration) har blivit en viktig del av F-Droids gemenskapsprocesser. Det är fri programvara, bygger på öppna standarder och fungerar bra. Det sista som saknas i vårt ekosystem för testning är ett tillförlitligt sätt att köra tester i riktiga Android-emulatorer. Tack vare påtryckningar från flera personer testar Google nu faktiskt att köra [Android-emulatorerna i Docker](https://github.com/google/android-emulator-container-scripts). Och de senaste versionerna av SDK-paketet _emulator_ fungerar faktiskt utan att [krascha omedelbart](https://github.com/google/android-emulator-container-scripts/issues/21)! Det här är de mest lovande nyheterna på länge om att använda fria emulatorer för Android-testning. Det går dock inte helt smidigt ännu, och för att få emulatorerna att köra i GitLab CI krävs fortfarande en del trixande. Våra krav är
+Fungerar på de delade standardkörarna på gitlab.com.
+Fungerar utan KVM eller extra privilegier.
+Använder KVM när det finns tillgängligt.
+Det vi har nu ger oss grunden för vår vanliga CI-konfiguration för [_fdroidclient_](https://gitlab.com/fdroid/ci-images-client). Tidigare var vi begränsade till gamla _armeabi-v7a_-emulatorer, som körs nästan ofattbart långsamt. Det var de enda systemavbildningarna för emulatorer som fungerade i Docker utan KVM-stöd. Även med KVM-stöd verkar emulatorn vara ganska instabil. Det har blivit bättre, men är fortfarande inte där det borde vara.
+Det goda är att det nu är tillräckligt stabilt att köra emulatorn i Docker för att folk ska bygga saker kring det, som att köra emulatorer i [GitHub Actions](https://github.com/marketplace/actions/android-emulator-runner/). Så länge många använder Googles emulatorer bör Google fortsätta ta hand om dem. F-Droids emulatorkonfiguration är fri programvara, med en Debian-baserad avbildning på GNU/Linux-körare. Alla projekt som använder GitLab CI kan använda konfigurationen för att köra emulatorer vid exempelvis sammanslagningsförfrågningar.
+Det är viktigt att använda systemavbildningarna `default` i stället för `google_apis`. De innehåller inte binärfilerna för Google Play och Googles appar, och Googles appar verkar göra uppstarten betydligt långsammare. Dessutom verkar systemavbildningarna `android-22` till `android-27` kräva mindre resurser än de nyare, så pass mycket att de nyare sannolikt inte fungerar alls för vissa projekt.
+[microG:s förråd med systemavbildningar](https://github.com/microg/GmsCore/wiki/Development-Tools) är också [inkluderat](https://gitlab.com/fdroid/ci-images-client/-/commit/85ed9490) i F-Droids konfiguration. Det finns för närvarande två avbildningar
+`system-images;android-29;microg;x86_64`
+`system-images;android-23;microg;x86` – kräver emulator v28 eller äldre eftersom den saknar en ”ranchu”-kärna.
+Användning
