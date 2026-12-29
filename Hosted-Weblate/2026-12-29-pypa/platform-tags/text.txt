@@ -1,0 +1,35 @@
+November 2015: Specifikationen för giltiga namn godkändes genom :pep:`508 <508#names>`.
+Plattformskompatibilitetstaggar
+Plattformskompatibilitetstaggar låter byggverktyg märka distributioner som kompatibla med vissa plattformar och gör det möjligt för installationsprogram att avgöra vilka distributioner som är kompatibla med systemet där de körs.
+Taggformatet är ``{python tag}-{abi tag}-{platform tag}``.
+Python-tagg
+'py27', 'cp33'
+'cp32dmu', 'none'
+'linux_x86_64', 'any'
+Taggen ``py27-none-any`` anger till exempel kompatibilitet med Python 2.7, valfri implementation, utan krav på ABI och på valfri plattform.
+Paketformatet ``wheel`` inkluderar dessa taggar i filnamnen, på formen ``{distribution}-{version}(-{build tag})?-{python tag}-{abitag}-{platform tag}.whl``. Andra paketformat kan ha egna konventioner.
+Eventuella blanksteg i en tagg bör ersättas med ``_``.
+Python-tagg
+Python-taggen anger vilken implementation och version en distribution kräver. Större implementationer har förkortade koder, inledningsvis följande:
+py: Generisk Python (kräver inga implementationsspecifika funktioner)
+cp: CPython
+ip: IronPython
+pp: PyPy
+jy: Jython
+Andra Python-implementationer bör använda :py:data:`sys.implementation.name <sys.implementation>`.
+Versionen anges som ``py_version_nodot``. För CPython behövs ingen punkt, men om en sådan behövs används understrecket ``_`` i stället. PyPy bör troligen använda sina egna versioner här, ``pp18``, ``pp19``.
+Versionen kan för många distributioner med enbart Python-kod vara bara huvudversionen ``2`` eller ``3``, alltså ``py2`` eller ``py3``.
+Taggar med enbart huvudversionen, som ``py2`` och ``py3``, är dock inte förkortningar av ``py20`` och ``py30``. De betyder i stället att paketeraren avsiktligt har släppt en distribution som är kompatibel med flera versioner.
+En distribution med samma källkod för Python 2 och 3 kan använda den sammansatta taggen ``py2.py3``. Se `Compressed Tag Sets`_ nedan.
+ABI-tagg
+ABI-taggen anger vilket Python-ABI eventuella medföljande tilläggsmoduler kräver. För implementationsspecifika ABI:er förkortas implementationens namn på samma sätt som i Python-taggen. ``cp33d`` skulle till exempel beteckna CPython 3.3:s ABI med felsökningsstöd.
+CPythons stabila ABI är ``abi3``, som i ändelsen för delade bibliotek.
+Implementationer med ett mycket instabilt ABI kan använda de första 6 byten av SHA-256-hashvärdet för källkodsrevisionen, kompilatorflaggorna med mera, kodade som 8 base64-tecken. De har dock troligen inget stort behov av att distribuera binärdistributioner. Varje implementations gemenskap kan avgöra hur ABI-taggen bäst används.
+Plattformstagg
+Plattformstaggar beror på versionsnumren för operativsystemet eller plattformen de representerar och kan ändras över tid när sättet att versionsnumrera den underliggande plattformen ändras.
+Grundläggande plattformstaggar
+I sin enklaste form är plattformstaggen :py:func:`sysconfig.get_platform()` där alla bindestreck ``-`` och punkter ``.`` ersatts med understreck ``_``. Fram till borttagningen av :ref:`distutils` i Python 3.12 användes ``distutils.util.get_platform()``. Till exempel:
+win32
+linux_i386
+linux_x86_64
+``manylinux``
