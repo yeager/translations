@@ -1,0 +1,35 @@
+Vi går först kort igenom grammatiken och fördjupar oss sedan i innebörden av varje avsnitt.
+En distributionsspecifikation skrivs i ASCII-text. Vi använder en parsley-grammatik [#parsley]_ för att ge en exakt grammatik. Specifikationen förväntas ingå i ett större system som erbjuder inramning genom exempelvis kommentarer, stöd för flera rader via radfortsättning eller andra liknande funktioner.
+Den fullständiga grammatiken, inklusive annoteringar för att bygga ett användbart syntaxträd, finns sist i dokumentet.
+Versioner får anges enligt reglerna i :ref:`specifikationen för versionsangivelser <version-specifiers>`. (Observera att URI definieras i :rfc:`std-66 <3986>`)::
+Miljömarkörer gör att en specifikation bara får verkan i vissa miljöer::
+Valfria delar av en distribution kan anges med fältet extras::
+Det ger oss en regel för namnbaserade krav::
+Och en regel för specifikationer med direkta referenser::
+Det leder till den enhetliga regeln som kan ange ett beroende.::
+Blanktecken
+Blanktecken som inte bryter raden är för det mesta valfria och saknar semantisk betydelse. Undantagen är när slutet på ett URL-krav ska identifieras och inuti användarangivna konstanter i miljömarkörer.
+Namn
+Distributionsnamn definieras i :ref:`kärnmetadata <core-metadata-name>`. Namn fungerar som primära identifierare för distributioner. De finns i alla beroendespecifikationer och räcker på egen hand som specifikation.
+Giltiga distributionsnamn definieras i :ref:`specifikationen för namnformat <name-format>`.
+Extras
+En extra funktion är en valfri del av en distribution. Distributioner får ange så många extra funktioner de vill, och varje sådan funktion medför att distributionens ytterligare beroenden anges **när** funktionen används i en beroendespecifikation. Till exempel::
+Extra funktioner förenar de beroenden de anger med beroendena för distributionen de hör till. Exemplet ovan skulle innebära att requests och dess egna beroenden installeras, liksom alla beroenden som anges för requests extra funktion ”security”.
+Om flera extra funktioner anges förenas alla deras beroenden.
+Begränsningar för namn på extra funktioner definieras i :ref:`specifikationen för kärnmetadata <core-metadata-provides-extra>`. Publiceringsverktyg BÖR tillämpa dessa begränsningar i beroendeangivelser, medan låsnings- och installationsverktyg FÅR normalisera ogiltiga namn för att acceptera publicerade metadata som använder kärnmetadataversioner före 2.3.
+Versioner
+Se :ref:`specifikationen för versionsangivelser <version-specifiers>` för mer information om versionsnummer och versionsjämförelser. Versionsspecifikationer begränsar vilka versioner av en distribution som kan användas. De gäller bara distributioner som söks upp med namn. Distributioner som söks upp via en URL omfattas inte. Versionsjämförelser används också i miljömarkörer. De valfria parenteserna runt en version finns för kompatibilitet med :pep:`345`, men bör bara accepteras och inte skapas.
+Miljömarkörer
+Miljömarkörer gör det möjligt att i en beroendespecifikation ange en regel för när beroendet ska användas. Tänk till exempel på ett paket som behöver ``pywin32`` när det körs i Windows. Det kan uttryckas så här::
+Ett marköruttryck utvärderas till antingen True eller False för en viss installationsmiljö. När det blir False bör beroendet ignoreras.
+Markörspråket är inspirerat av Python och valdes för att det kan utvärderas säkert utan att köra godtycklig kod som skulle kunna bli en säkerhetsrisk.
+Markörer definierades först i :pep:`345`, specificerades formellt i :pep:`508` och har därefter ändrats med tiden. Ändringar sedan :pep:`508` redovisas :ref:`sist i denna specifikation <dependency-specifier-history>`.
+Typer av markörfält
+Varje miljömarkörfält definieras som en av följande typer:
+``String``: fältets innehåll behandlas alltid som en ogenomskinlig sträng.
+``Set of strings``: fältets innehåll behandlas alltid som en mängd av ogenomskinliga strängar. Vid jämförelser MÅSTE den användarangivna konstanten ändå vara en enda sträng, eftersom mängdliteraler inte ingår i markörsyntaxen.
+``Version``: fältets innehåll förväntas alltid vara en giltig :ref:`versionsangivelse <version-specifiers>`. Publiceringsverktyg BÖR rapportera ett fel om så inte är fallet, men installationsverktyg FÅR i stället behandla fältet som ett strängfält.
+``Version | String``: fältets innehåll förväntas vara en giltig :ref:`versionsangivelse <version-specifiers>` på vissa plattformar men en ogenomskinlig sträng på andra. Skillnadens närmare innebörd beror på fältet, och huruvida verktygen faktiskt gör åtskillnaden beror på verktyget.
+Jämförelser av markörer
+Alla jämförelseuttryck för markörer förväntas jämföra ett namngivet markörfält med en given användarangiven konstant. Jämförelsens typ avgörs av jämförelseoperatorn och typen för det namngivna fältet enligt :ref:`tabellen nedan <environment-marker-fields>`. Verktyg FÅR rapportera ett fel om inget markörfält anges i en jämförelse, alltså om båda operanderna är konstanter.
+Följande jämförelseoperationer definieras i grammatiken för marköruttryck:
