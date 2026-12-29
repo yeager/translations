@@ -1,0 +1,41 @@
+:ref:`Flit`,
+:ref:`Hatch`,
+:doc:`nox <nox:index>`,
+:ref:`PDM`,
+:ref:`Pipenv`,
+:ref:`Poetry`,
+:doc:`tox <tox:index>`.
+Jämförelsen av projektnamn skiljer inte på stora och små bokstäver och betraktar godtyckligt långa följder av understreck, bindestreck och/eller punkter som likvärdiga. Om du till exempel registrerar ett projekt som heter ``cool-stuff`` kan användarna ladda ned det eller ange det som beroende med någon av följande stavningar: ``Cool-Stuff``, ``cool.stuff``, ``COOL_STUFF``, ``CoOl__-.-__sTuFF``.
+Ange projektets version.
+Mer komplicerade versionsangivelser som ``2020.0.0a1`` (för en alfaversion) är möjliga. Se :ref:`specifikationen <version-specifiers>` för fullständiga detaljer.
+Det här fältet är obligatoriskt, men markeras ofta som dynamiskt med
+Det gör det till exempel möjligt att hämta versionen från ett ``__version__``-attribut eller en Git-tagg. Se diskussionen om :ref:`single-source-version` för mer information.
+Beroenden och krav
+``dependencies``/``optional-dependencies``
+Om projektet har beroenden anger du dem så här:
+Se :ref:`Beroendeangivelser <dependency-specifiers>` för den fullständiga syntaxen för att begränsa versioner.
+Du kanske vill göra vissa beroenden valfria om de bara behövs för en viss funktion i paketet. Ange dem då under ``optional-dependencies``.
+Varje nyckel definierar ett ”pakettillägg”. I exemplet ovan kan man exempelvis använda ``pip install your-project-name[gui]`` för att installera projektet med stöd för grafiskt gränssnitt, vilket lägger till beroendet PyQt5.
+Du kan också definiera ett tillägg som hänvisar tillbaka till det aktuella projektet med andra tillägg. Det är användbart för tillägg som samlar flera valfria funktioner, exempelvis ett ``all``-tillägg med beroenden från både ``gui`` och ``cli``:
+Det kombinerade tillägget behöver ingen egen, manuellt underhållen kopia av varje refererat tilläggs beroenden, som annars kan komma ur synk efter några års underhåll och felrättningar:
+De flesta pakethanterare stöder numera den här typen av tillägg, däribland :ref:`pip`, :ref:`uv`, :ref:`poetry`, :ref:`hatch`, :ref:`pdm` och :ref:`pipenv`.
+``requires-python``
+Med detta kan du ange den lägsta Python-version som du stöder [#requires-python-upper-bounds]_.
+Skapa körbara skript
+För att installera ett kommando som en del av paketet anger du det i tabellen ``[project.scripts]``.
+I det här exemplet blir kommandot ``spam-cli`` tillgängligt när projektet installerats. Att köra kommandot motsvarar att köra ``import sys; from spam import main_cli; sys.exit(main_cli())``.
+På Windows behöver skript som paketerats på det här sättet en terminal. Om du startar dem inifrån ett grafiskt program öppnar de därför en terminal. Använd tabellen ``[project.gui-scripts]`` i stället för ``[project.scripts]`` för att undvika detta.
+Om du då startar skriptet från kommandoraden får du genast tillbaka kontrollen medan skriptet körs i bakgrunden.
+Skillnaden mellan ``[project.scripts]`` och ``[project.gui-scripts]`` är bara relevant på Windows.
+Om projektet
+``authors``/``maintainers``
+Båda dessa fält innehåller listor över personer som identifieras med namn och/eller e-postadress.
+``description``
+Det här bör vara en beskrivning av projektet på en rad, som visas som ”rubrik” på projektets sida på PyPI (`exempel <pypi-pip_>`_) och på andra ställen som i listor över sökresultat (`exempel <pypi-search-pip_>`_).
+``readme``
+Det här är en längre beskrivning av projektet som visas på projektsidan på PyPI. Vanligtvis har projektet en fil som heter ``README.md`` eller ``README.rst`` och du anger bara dess filnamn här.
+README-filens format identifieras automatiskt utifrån filändelsen:
+``README.md`` → `GitHub-varianten av Markdown <gfm_>`_,
+``README.rst`` → `reStructuredText <rest_>`_ (utan Sphinx-tillägg).
+Du kan också ange formatet uttryckligen, så här:
+``license`` och ``license-files``
