@@ -1,0 +1,41 @@
+``cibuildwheel`` är ett Python-paket som bygger :term:`wheel-paket <Wheel>` för alla vanliga plattformar och Python-versioner på de flesta CI-system. Se även :ref:`multibuild`.
+distlib
+:doc:`Dokumentation <distlib:index>` | `Ärenden <https://github.com/pypa/distlib/issues>`__ | `GitHub <https://github.com/pypa/distlib>`__ | `PyPI <https://pypi.org/project/distlib>`__
+Till skillnad från det striktare projektet :ref:`packaging` nedan, som specifikt implementerar moderna standarder för samverkan inom Python-paketering, försöker ``distlib`` också erbjuda rimliga reservbeteenden för äldre paket och metadata som föregår de moderna standarderna och tillhör den grupp paket som är inkompatibla med dem.
+distutils
+Det ursprungliga systemet för Python-paketering lades till i standardbiblioteket i Python 2.0 och togs bort i 3.12.
+Det är svårt att underhålla ett paketeringssystem vars funktionsuppdateringar är så nära knutna till uppdateringar av språkets körmiljö. Därför har man aktivt avrått från att använda :ref:`distutils` direkt, och :ref:`Setuptools` är den rekommenderade ersättaren. :ref:`Setuptools` erbjuder både funktioner som ren :ref:`distutils` saknar, såsom deklaration av beroenden och ingångspunkter, och ett enhetligt bygggränssnitt och en enhetlig uppsättning funktioner för alla Python-versioner som stöds.
+Följaktligen fasades :ref:`distutils` ut i Python 3.10 genom :pep:`632` och har :doc:`tagits bort <python:whatsnew/3.12>` från standardbiblioteket i Python 3.12. Setuptools inkluderar den fristående kopian av distutils, som läses in även i Python före 3.12 om du först importerar setuptools eller använder pip.
+flit
+`Dokumentation <https://flit.readthedocs.io/en/latest/>`__ | `Ärenden <https://github.com/pypa/flit/issues>`__ | `PyPI <https://pypi.org/project/flit>`__
+Flit erbjuder ett enkelt sätt att skapa och ladda upp paket och moduler i ren Python till PyPI. För paketering fokuserar det på att `göra det enkla enkelt <flit-rationale_>`_. Flit kan generera en konfigurationsfil för att snabbt sätta upp ett enkelt projekt, bygga källdistributioner och wheel-paket och ladda upp dem till PyPI.
+Flit använder ``pyproject.toml`` för att konfigurera ett projekt. Flit behöver inte verktyg som :ref:`setuptools` för att bygga distributioner eller :ref:`twine` för att ladda upp dem till PyPI. Flit kräver Python 3, men du kan använda det för att distribuera moduler för Python 2 så länge de kan importeras i Python 3.
+Sedan oktober 2023 har `Matthias Bussonnier <https://github.com/Carreau>`__ stöttat flit-paketet via `plattformen tidelift <https://tidelift.com/lifter/search/pypi/flit>`__. Medlen skickas till PSF och öronmärks för PyPA:s verksamhet.
+hatch
+`Dokumentation <https://hatch.pypa.io/latest/>`__ | `GitHub <https://github.com/pypa/hatch>`__ | `PyPI <https://pypi.org/project/hatch>`__
+Hatch är ett samlat kommandoradsverktyg som ska göra det enkelt för Python-utvecklare att hantera beroenden och isolera miljöer. Utvecklare av Python-paket använder Hatch och dess :term:`byggmotor <Build Backend>` Hatchling för att konfigurera och versionshantera paket, ange deras beroenden och publicera dem på PyPI. Systemet för insticksprogram gör det enkelt att utöka funktionaliteten.
+packaging
+:doc:`Dokumentation <packaging:index>` | `Ärenden <https://github.com/pypa/packaging/issues>`__ | `GitHub <https://github.com/pypa/packaging>`__ | `PyPI <https://pypi.org/project/packaging>`__
+Centrala verktyg för Python-paketering som används av :ref:`pip` och :ref:`setuptools`.
+De centrala verktygen i biblioteket packaging hanterar versioner, versionsangivelser, markörer, krav, taggar och liknande attribut och uppgifter för Python-paket. De flesta Python-användare är beroende av biblioteket utan att behöva anropa det uttryckligen. Utvecklare av de andra verktygen för Python-paketering, distribution och installation som listas här använder ofta dess funktioner för att tolka, hitta och på andra sätt hantera beroendeattribut.
+Projektet fokuserar särskilt på att implementera de moderna standarder för samverkan inom Python-paketering som definieras i :ref:`packaging-specifications` och rapporterar fel för tillräckligt gamla paket som är inkompatibla med standarderna. I kontrast är projektet :ref:`distlib` ett mer tillåtande bibliotek som försöker ge en rimlig tolkning av tvetydiga metadata i fall där :ref:`packaging` i stället rapporterar ett fel.
+pip
+`Dokumentation <https://pip.pypa.io/>`__ | `Ärenden <https://github.com/pypa/pip/issues>`__ | `GitHub <https://github.com/pypa/pip>`__ | `PyPI <https://pypi.org/project/pip/>`__
+Det populäraste verktyget för att installera Python-paket, och det som ingår i moderna versioner av Python.
+Det tillhandahåller de grundläggande funktionerna för att hitta, ladda ned och installera paket från PyPI och andra Python-paketindex och kan via sitt kommandoradsgränssnitt (CLI) ingå i en mängd utvecklingsarbetsflöden.
+Pipenv
+:doc:`Dokumentation <pipenv:index>` | `Källkod <https://github.com/pypa/pipenv>`__ | `Ärenden <https://github.com/pypa/pipenv/issues>`__ | `PyPI <https://pypi.org/project/pipenv>`__
+Pipenv hjälper användare att hantera miljöer, beroenden och importerade paket på kommandoraden. Det fungerar också bra på Windows, som andra verktyg ofta ger sämre stöd för. Det skapar och kontrollerar filhashar för att säkerställa att hashbaserade beroendeangivelser följs och underlättar avinstallation av paket och beroenden.
+Pipfile
+`Källkod <https://github.com/pypa/pipfile>`__
+:file:`Pipfile` och dess motsvarighet :file:`Pipfile.lock` är ett applikationscentrerat alternativ på högre nivå till :ref:`pip`:s fil på lägre nivå, :file:`requirements.txt`.
+pipx
+`Dokumentation <https://pipx.pypa.io/>`__ | `GitHub <https://github.com/pypa/pipx>`__ | `PyPI <https://pypi.org/project/pipx/>`__
+pipx är ett verktyg för att installera och köra Python-applikationer på kommandoraden utan att orsaka beroendekonflikter med andra paket som installerats på systemet.
+:doc:`Dokumentation <index>` | `Ärenden <https://github.com/pypa/packaging.python.org/issues>`__ | `GitHub <https://github.com/pypa/packaging.python.org>`__
+Den här guiden!
+readme_renderer
+`GitHub och dokumentation <https://github.com/pypa/readme_renderer/>`__ | `PyPI <https://pypi.org/project/readme-renderer/>`__
+``readme_renderer`` är ett bibliotek som paketutvecklare använder för att återge sina dokumentationsfiler för användare (README) som HTML från märkspråk som Markdown eller reStructuredText. Utvecklare anropar det fristående eller via :ref:`twine` som en del av utgivningsprocessen för att kontrollera att paketbeskrivningarna visas korrekt på PyPI.
+Setuptools
+`Dokumentation <https://setuptools.readthedocs.io/en/latest/>`__ | `Ärenden <https://github.com/pypa/setuptools/issues>`__ | `GitHub <https://github.com/pypa/setuptools>`__ | `PyPI <https://pypi.org/project/setuptools>`__
