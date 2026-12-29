@@ -136,3 +136,4 @@ OSGeoLive OpenLayers översikt: 8 måltexter granskade, 7 uppdaterade och 1 lika
 OSGeoLive JTS och GeoExt: vardera 7 granskade ändringar, 6 uppdaterade och 1 likalydande per komponent. Samtliga måltexter återfunna i sökvyn. msgfmt och l10n-lint godkände.
 OSGeoLive GeoMoose översikt: 8 granskade måltexter, 7 uppdaterade och 1 likalydande. Samtliga återfunna i sökvyn. msgfmt och l10n-lint godkände helfil och delta.
 OSGeoLive: tre feltolkningar av client/community korrigerade i 52nSOS, QField och OpenJUMP. Samtliga tre uppdateringar återlästa i sökvyn. msgfmt och l10n-lint godkände. Komponentstatistik sparad i osgeolive-component-status.json avser tidigare serverögonblicksbild, inte en ny fullfilshämtning.
+GeoNode översikt: 7 ytterligare ändrade måltexter, återfunna i Weblates sökvy. Importkvittot kunde inte läsas på grund av timeout; sökresultaten bekräftar måltexterna. msgfmt och l10n-lint gav 0 fel.
