@@ -661,6 +661,16 @@
   },
   {
     "area": "rover",
+    "id": 11300,
+    "key": "rover-document-format",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $format ->\n    [office] { $kind ->\n        [spreadsheet] Excel (.xlsx)\n        [presentation] PowerPoint (.pptx)\n       *[document] Word (.docx)\n    }\n    [openDocument] { $kind ->\n        [spreadsheet] OpenDocument (.ods)\n        [presentation] OpenDocument (.odp)\n       *[document] OpenDocument (.odt)\n    }\n    [csv] CSV, first sheet\n    [png] PNG image\n    [svg] SVG image\n   *[pdf] PDF\n}",
+    "body": "=\n    { $format ->\n        [office]\n            { $kind ->\n                [spreadsheet] Excel (.xlsx)\n                [presentation] PowerPoint (.pptx)\n               *[document] Word (.docx)\n            }\n        [openDocument]\n            { $kind ->\n                [spreadsheet] OpenDocument (.ods)\n                [presentation] OpenDocument (.odp)\n               *[document] OpenDocument (.odt)\n            }\n        [csv] CSV, första bladet\n        [png] PNG-bild\n        [svg] SVG-bild\n       *[pdf] PDF\n    }",
+    "live": "=\n    { $format ->\n        [office]\n            { $kind ->\n                [spreadsheet] Excel (.xlsx)\n                [presentation] PowerPoint (.pptx)\n               *[document] Word (.docx)\n            }\n        [openDocument]\n            { $kind ->\n                [spreadsheet] OpenDocument (.ods)\n                [presentation] OpenDocument (.odp)\n               *[document] OpenDocument (.odt)\n            }\n        [csv] CSV, första bladet\n        [png] PNG-bild\n        [svg] SVG-bild\n       *[pdf] PDF\n    }",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
     "id": 11301,
     "key": "rover-menu-copy-link",
     "file": "apps/system/rover/locales/{lang}/rover.ftl",
@@ -1521,6 +1531,16 @@
   },
   {
     "area": "rover",
+    "id": 8624,
+    "key": "rover-menu-copy-paths",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [1] Copy path\n   *[other] Copy paths\n}",
+    "body": "=\n    { $count ->\n        [1] Kopiera sökväg\n       *[other] Kopiera sökvägar\n    }",
+    "live": "= { $count ->\n    [1] Kopiera sökväg\n    [one] { \"\" }\n   *[other] Kopiera sökvägar\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
     "id": 8625,
     "key": "rover-menu-rename",
     "file": "apps/system/rover/locales/{lang}/rover.ftl",
@@ -1911,6 +1931,36 @@
   },
   {
     "area": "rover",
+    "id": 8657,
+    "key": "rover-operation-finished",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [1] Finished\n    [one] { $count } item finished\n   *[other] { $count } items finished\n}",
+    "body": "=\n    { $count ->\n        [1] Klar\n        [one] { $count } objekt klart\n       *[other] { $count } objekt klara\n    }",
+    "live": "= { $count ->\n    [1] Klar\n    [one] { $count } objekt klart\n   *[other] { $count } objekt klara\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
+    "id": 13106,
+    "key": "rover-operation-left-out",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $count } special file left out\n   *[other] { $count } special files left out\n}",
+    "body": "=\n    { $count ->\n        [one] { $count } specialfil utelämnad\n       *[other] { $count } specialfiler utelämnade\n    }",
+    "live": "= { $count ->\n    [one] { $count } specialfil utelämnad\n   *[other] { $count } specialfiler utelämnade\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
+    "id": 8658,
+    "key": "rover-operation-items",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $done } of { $count } item\n   *[other] { $done } of { $count } items\n}",
+    "body": "=\n    { $count ->\n        [one] { $done } av { $count } objekt\n       *[other] { $done } av { $count } objekt\n    }",
+    "live": "= { $count ->\n    [one] { $done } av { $count } objekt\n   *[other] { $done } av { $count } objekt\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
     "id": 8659,
     "key": "rover-operation-bytes",
     "file": "apps/system/rover/locales/{lang}/rover.ftl",
@@ -1967,6 +2017,36 @@
     "source": "= Resume",
     "body": "= Återuppta",
     "live": "= Återuppta",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
+    "id": 8665,
+    "key": "rover-status-items",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $count } item\n   *[other] { $count } items\n}",
+    "body": "=\n    { $count ->\n        [one] { $count } objekt\n       *[other] { $count } objekt\n    }",
+    "live": "= { $count ->\n    [one] { $count } objekt\n   *[other] { $count } objekt\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
+    "id": 8666,
+    "key": "rover-status-selected",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $selected } of { $count } item selected\n   *[other] { $selected } of { $count } items selected\n}",
+    "body": "=\n    { $count ->\n        [one] { $selected } av { $count } objekt markerat\n       *[other] { $selected } av { $count } objekt markerade\n    }",
+    "live": "= { $count ->\n    [one] { $selected } av { $count } objekt markerat\n   *[other] { $selected } av { $count } objekt markerade\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
+    "id": 8667,
+    "key": "rover-status-selected-size",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $selected } of { $count } item selected · { $size }\n   *[other] { $selected } of { $count } items selected · { $size }\n}",
+    "body": "=\n    { $count ->\n        [one] { $selected } av { $count } objekt markerat · { $size }\n       *[other] { $selected } av { $count } objekt markerade · { $size }\n    }",
+    "live": "= { $count ->\n    [one] { $selected } av { $count } objekt markerat · { $size }\n   *[other] { $selected } av { $count } objekt markerade · { $size }\n}",
     "state": "translated"
   },
   {
@@ -2751,6 +2831,16 @@
   },
   {
     "area": "rover",
+    "id": 8740,
+    "key": "rover-vcs-changed-files",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $count } changed file\n   *[other] { $count } changed files\n}",
+    "body": "=\n    { $count ->\n        [one] { $count } ändrad fil\n       *[other] { $count } ändrade filer\n    }",
+    "live": "= { $count ->\n    [one] { $count } ändrad fil\n   *[other] { $count } ändrade filer\n}",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
     "id": 8742,
     "key": "rover-vcs-ahead",
     "file": "apps/system/rover/locales/{lang}/rover.ftl",
@@ -3117,6 +3207,16 @@
     "source": "= New file",
     "body": "= Ny fil",
     "live": "= Ny fil",
+    "state": "translated"
+  },
+  {
+    "area": "rover",
+    "id": 8779,
+    "key": "rover-list-items",
+    "file": "apps/system/rover/locales/{lang}/rover.ftl",
+    "source": "= { $count ->\n    [one] { $count } item\n   *[other] { $count } items\n}",
+    "body": "=\n    { $count ->\n        [one] { $count } objekt\n       *[other] { $count } objekt\n    }",
+    "live": "= { $count ->\n    [one] { $count } objekt\n   *[other] { $count } objekt\n}",
     "state": "translated"
   },
   {
