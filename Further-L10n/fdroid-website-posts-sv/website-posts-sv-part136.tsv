@@ -1,0 +1,20 @@
+4415|Det visar sig att F-Droid bland andra aviseringsappar distribuerar [Gotify](https://gotify.net/). Den kan inte *vidarebefordra aviseringar till andra appar*, men det finns [ett ärende om den funktionen](https://github.com/gotify/android/issues/29), och utvecklaren **jmattheis** verkar vara öppen för idén.
+4416|Jag hade inte arbetat med Android-utveckling då, men försökte ändå snickra ihop något. Som tur var bidrog **jmattheis** granskning mycket till att göra lösningen mindre provisorisk. Så föddes *gotify-connector*.
+4417|Av historiken för pull requesten att döma kom ”connector” från **jmattheis**, och senare lade jag till ”distributor”.
+4418|Vid det här laget hade funktionen väckt intresse hos några personer, däribland **sorunome**, **karmanyaahm** och **sparchatus**. **Sorunome**, som bidrog till FluffyChat, berättade att funktionen kunde intressera folk i Matrix-rummet för [OpenPush](https://bubu1.eu/openpush/).
+4419|Den första versionen av UnifiedPush (2020)
+4420|I slutet av 2020 tittade jag på några P2P-projekt och tänkte att det vore bra med en P2P-baserad lösning också. Då uppstod frågor om inlåsning i ekosystemet med en lösning som bara stöder Gotify, om spridning och om fragmentering. Om flera appar kan leverera pushaviseringar bör vi ha ett bibliotek som är kompatibelt med dem alla. När en ny app för pushaviseringar publiceras skulle då alla befintliga appar som stöder *det här* genast vara kompatibla med den. För att gå den vägen behövde vi först specificera hur det skulle fungera.
+4421|Jag delade idén i OpenPush-rummet och den väckte särskilt intresse hos **sparchatus**, som hjälpte mig att skriva specifikationerna. Vi diskuterade många gränsfall för att se hur allt kunde fungera.
+4422|Jag publicerade en första version av specifikationerna, ett bibliotek och en förgrening av Gotify i väntan på att stödet skulle sammanfogas.\\*
+4423|**Sorunome** ville implementera stödet i FluffyChat. Det krävde ett Flutter-bibliotek, och **karmanyaahm** skrev ett som portade det redan publicerade biblioteket till ramverket. Vi behövde också något som översatte Matrix pushprotokoll och gjorde Gotify-servern kompatibel. **karmanyaahm** skrev common-proxies för detta.
+4424|\\* Det hände faktiskt aldrig 🤷
+4425|FluffyChat, Fedilab och fler (2021)
+4426|I början av 2021 hade [FluffyChat](https://fluffy.chat/en/) stöd för UnifiedPush. Snart kom även [Fedilab](https://fedilab.app/), eftersom utvecklaren **Thomas** själv var intresserad.
+4427|Att börja med dessa två appar var en lyckträff för projektet. Vi hade stöd för Matrix och många andra chattar via Matrix-bryggor, samt för Fediversum. Det täckte tillräckligt många appar för en del entusiaster av fri programvara. Så här i efterhand kanske UnifiedPush aldrig hade kommit igång utan dessa två appar.
+4428|Därefter började fler appar implementera funktionen, till exempel en [Tox-app](https://github.com/zoff99/tox_push_msg_app) och [FMD](https://fmd-foss.org/), en lösning med fri källkod för att hitta sin enhet.
+4429|I mitten av 2021 implementerade jag stöd för UnifiedPush i [Element](https://github.com/element-hq/element-android/), vilket [SchildiChat](https://github.com/SchildiChat/SchildiChat-android/), en förgrening, snart sammanfogade. Jag tror att erfarenheterna från SchildiChat bidrog till att stödet sammanfogades i Element i mitten av 2022.
+4430|UnifiedPush för Linux (mitten av 2021)
+4431|Då kom vurpo till UnifiedPush Matrix-rum för att tala om pushaviseringar för Linux-enheter. Vi fick alltså UnifiedPush för Linux genom att spegla Android-specifikationerna för IPC via D-Bus.
+4432|ntfy, NextPush (2021)
+4433|Under 2021 dök ett nytt projekt upp på internet, [ntfy](https://ntfy.sh/). Ett projekt som liknar Gotify och kan fungera utan konto, med en publik server. Appen är mycket enkel att använda eftersom man inte behöver ställa in något. Utvecklaren **binwiederhier** var själv intresserad av att stödja UnifiedPush och göra ntfy till en *distributör*.
+4434|Det sammanfogades i början av 2022 och var ett viktigt steg för UnifiedPush. Vi har nu en distributör att rekommendera som standard.

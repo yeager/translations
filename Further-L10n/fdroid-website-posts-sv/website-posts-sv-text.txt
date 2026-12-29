@@ -5007,3 +5007,24 @@ Så jag valde en förgrening av LineageOS som inkluderar microG som standard och
 \* Det går faktiskt att använda FCM (Googles aviseringar) utan Googles bibliotek, men det visste jag inte då. Se UnifiedPush-bloggens inlägg om [pushaviseringar för decentraliserade appar](https://unifiedpush.org/news/20250131_push_for_decentralized/) eller Mollys [ärende om en FOSS-implementation av FCM](https://github.com/mollyim/mollyim-android/issues/637).
 Gotify (2020)
 Nu är det alltså 2020 och jag vill äntligen undersöka varför jag inte kan använda microG med Fedilab och Element från F-Droid, och om vi kan ersätta microG med en annan aviseringsapp.
+Det visar sig att F-Droid bland andra aviseringsappar distribuerar [Gotify](https://gotify.net/). Den kan inte *vidarebefordra aviseringar till andra appar*, men det finns [ett ärende om den funktionen](https://github.com/gotify/android/issues/29), och utvecklaren **jmattheis** verkar vara öppen för idén.
+Jag hade inte arbetat med Android-utveckling då, men försökte ändå snickra ihop något. Som tur var bidrog **jmattheis** granskning mycket till att göra lösningen mindre provisorisk. Så föddes *gotify-connector*.
+Av historiken för pull requesten att döma kom ”connector” från **jmattheis**, och senare lade jag till ”distributor”.
+Vid det här laget hade funktionen väckt intresse hos några personer, däribland **sorunome**, **karmanyaahm** och **sparchatus**. **Sorunome**, som bidrog till FluffyChat, berättade att funktionen kunde intressera folk i Matrix-rummet för [OpenPush](https://bubu1.eu/openpush/).
+Den första versionen av UnifiedPush (2020)
+I slutet av 2020 tittade jag på några P2P-projekt och tänkte att det vore bra med en P2P-baserad lösning också. Då uppstod frågor om inlåsning i ekosystemet med en lösning som bara stöder Gotify, om spridning och om fragmentering. Om flera appar kan leverera pushaviseringar bör vi ha ett bibliotek som är kompatibelt med dem alla. När en ny app för pushaviseringar publiceras skulle då alla befintliga appar som stöder *det här* genast vara kompatibla med den. För att gå den vägen behövde vi först specificera hur det skulle fungera.
+Jag delade idén i OpenPush-rummet och den väckte särskilt intresse hos **sparchatus**, som hjälpte mig att skriva specifikationerna. Vi diskuterade många gränsfall för att se hur allt kunde fungera.
+Jag publicerade en första version av specifikationerna, ett bibliotek och en förgrening av Gotify i väntan på att stödet skulle sammanfogas.\\*
+**Sorunome** ville implementera stödet i FluffyChat. Det krävde ett Flutter-bibliotek, och **karmanyaahm** skrev ett som portade det redan publicerade biblioteket till ramverket. Vi behövde också något som översatte Matrix pushprotokoll och gjorde Gotify-servern kompatibel. **karmanyaahm** skrev common-proxies för detta.
+
+\\* Det hände faktiskt aldrig 🤷
+FluffyChat, Fedilab och fler (2021)
+I början av 2021 hade [FluffyChat](https://fluffy.chat/en/) stöd för UnifiedPush. Snart kom även [Fedilab](https://fedilab.app/), eftersom utvecklaren **Thomas** själv var intresserad.
+Att börja med dessa två appar var en lyckträff för projektet. Vi hade stöd för Matrix och många andra chattar via Matrix-bryggor, samt för Fediversum. Det täckte tillräckligt många appar för en del entusiaster av fri programvara. Så här i efterhand kanske UnifiedPush aldrig hade kommit igång utan dessa två appar.
+Därefter började fler appar implementera funktionen, till exempel en [Tox-app](https://github.com/zoff99/tox_push_msg_app) och [FMD](https://fmd-foss.org/), en lösning med fri källkod för att hitta sin enhet.
+I mitten av 2021 implementerade jag stöd för UnifiedPush i [Element](https://github.com/element-hq/element-android/), vilket [SchildiChat](https://github.com/SchildiChat/SchildiChat-android/), en förgrening, snart sammanfogade. Jag tror att erfarenheterna från SchildiChat bidrog till att stödet sammanfogades i Element i mitten av 2022.
+UnifiedPush för Linux (mitten av 2021)
+Då kom vurpo till UnifiedPush Matrix-rum för att tala om pushaviseringar för Linux-enheter. Vi fick alltså UnifiedPush för Linux genom att spegla Android-specifikationerna för IPC via D-Bus.
+ntfy, NextPush (2021)
+Under 2021 dök ett nytt projekt upp på internet, [ntfy](https://ntfy.sh/). Ett projekt som liknar Gotify och kan fungera utan konto, med en publik server. Appen är mycket enkel att använda eftersom man inte behöver ställa in något. Utvecklaren **binwiederhier** var själv intresserad av att stödja UnifiedPush och göra ntfy till en *distributör*.
+Det sammanfogades i början av 2022 och var ett viktigt steg för UnifiedPush. Vi har nu en distributör att rekommendera som standard.
