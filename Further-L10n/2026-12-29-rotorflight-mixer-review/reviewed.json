@@ -1,0 +1,380 @@
+[
+  {
+    "key": "mixerCustomRules",
+    "source": "Custom Mixer Rules",
+    "before": "Anpassade Mixer Regler",
+    "after": "Anpassade mixerregler"
+  },
+  {
+    "key": "mixerCustomRulesHelp",
+    "source": "Rules beyond the standard swash and tail mixing. Each rule maps an input (a stabilized axis, RC command or RC channel) to a servo or motor output, with an optional weight and offset. Used to control additional servo or motor behavior such as landing gear, remote glow etc.",
+    "before": "Regler utöver standard swash och svansblandning. Varje regel kartlägger en ingång (en stabiliserad axel, RC-kommando eller RC-kanal) till en servo eller motorutgång, med en valfri vikt och kompensation. Används för att styra ytterligare servo eller motoriskt beteende som landningsutrustning, fjärrglöd etc.",
+    "after": "Regler utöver standardmixningen för styrskiva och stjärt. Varje regel kopplar en ingång, en stabiliserad axel, ett RC-kommando eller en RC-kanal, till en servo- eller motorutgång med valfri vikt och förskjutning. Det kan exempelvis användas för landställ, fjärrstyrd glödning eller andra extra servon och motorer."
+  },
+  {
+    "key": "mixerCustomRuleCollisionNote",
+    "source": "<span class=\"message-negative\">Warning:</span> One or more rules below use <strong>Set</strong> on an output that the current swash type already drives. That rule will override the built-in mixing on that output instead of adding to it.",
+    "before": "<span class=\"message-negative\">Varning:</span> En eller flera regler under användning <strong>Set</strong> på en utgång som den aktuella swash-typen redan kör. Den regeln kommer att åsidosätta den inbyggda blandningen på den utgången istället för att lägga till den.",
+    "after": "<span class=\"message-negative\">Varning:</span> En eller flera regler nedan använder <strong>Set</strong> på en utgång som redan styrs av den aktuella styrskivetypen. Regeln åsidosätter den inbyggda mixningen på utgången i stället för att lägga till ett värde."
+  },
+  {
+    "key": "mixerCustomRuleMissingOutputNote",
+    "source": "<span class=\"message-negative\">Warning:</span> One or more rules below drive an output this flight controller doesn't have. Those rules are kept, but they have no effect - the output reports a constant centre value rather than moving, which looks the same as a rule that simply isn't working.",
+    "before": "<span class=\"message-negative\">Varning:</span> En eller flera regler nedan kör en utgång som denna flygkontroll inte har. Dessa regler hålls, men de har ingen effekt - utgången rapporterar ett konstant centrum värde snarare än att flytta, vilket ser ut som en regel som helt enkelt inte fungerar.",
+    "after": "<span class=\"message-negative\">Varning:</span> En eller flera regler nedan styr en utgång som flygkontrollern saknar. Reglerna behålls men får ingen effekt. Utgången rapporterar ett konstant mittvärde i stället för att röra sig, precis som om regeln inte fungerade."
+  },
+  {
+    "key": "mixerCustomRuleBusSourceNote",
+    "source": "One or more rules below drive a bus channel whose <i>Source</i> is <i>RX</i>, so it currently passes the receiver straight through. Saving sets that channel's source to <i>Mixer</i> so it follows these rules.",
+    "before": "En eller flera regler nedan kör en busskanal vars <i>Källa</i> är att <i>RX</i>, så det för närvarande passerar mottagaren rakt igenom. Spara uppsättningar som kanalens källa till <i>Mixer</i> Detta följer dessa regler.",
+    "after": "En eller flera regler nedan styr en busskanal vars <i>Source</i> är <i>RX</i>, så mottagarsignalen skickas för närvarande direkt vidare. När du sparar ändras kanalens källa till <i>Mixer</i> så att den följer reglerna."
+  },
+  {
+    "key": "mixerRuleIndex",
+    "source": "#",
+    "before": "# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #",
+    "after": "#"
+  },
+  {
+    "key": "mixerRuleInput",
+    "source": "Controlled by",
+    "before": "Kontrollerad av",
+    "after": "Styrs av"
+  },
+  {
+    "key": "mixerRuleOperHelp",
+    "source": "Rules targeting the same output are applied in the order shown, each one building on the last: Set replaces the running value, Add adds to it, Mul multiplies it. Mul isn't a percentage - the multiplier is (Offset + Weight x input) / 1000, which is 0 wherever Offset + Weight x input = 0. With the default Offset of 0, that's when the input is centered, so a Mul rule left at Offset 0 only passes earlier rules' output through near full stick and squeezes it out near center. Give a Mul rule an Offset of 1000 instead if you want it to act as a neutral (1.0x, no change) multiplier when its input is centered, using Weight to control how far the input can trim it away from that.",
+    "before": "Regler som riktar sig till samma produktion tillämpas i den ordning som visas, var och en byggnad på den sista: Ställ ersätter löpvärdet, lägger till det, Mul multiplicerar det. Mul är inte en procentandel - multiplikatorn är (Offset + Vikt x ingång) / 1000, vilket är 0 varhelst Offset + Vikt x ingång = 0. Med standard Offset av 0, det är när ingången är centrerad, så en Mul-regel kvar på Offset 0 passerar bara tidigare reglering genom nära full käpp och klämma den",
+    "after": "Regler för samma utgång tillämpas i den ordning som visas. Varje regel bygger på den föregående. Set ersätter det löpande värdet, Add lägger till och Mul multiplicerar. Mul är inget procentvärde. Multiplikatorn är (Offset + Weight x input) / 1000 och blir 0 där Offset + Weight x input = 0. Med standardvärdet Offset 0 händer detta när ingången är centrerad. En Mul-regel med Offset 0 släpper därför bara igenom tidigare reglers utsignal nära fullt spakutslag och dämpar den nära mitten. Använd i stället Offset 1000 om multiplikatorn ska vara neutral (1,0x, ingen ändring) vid centrerad ingång. Weight styr hur långt ingången kan ändra den från detta värde."
+  },
+  {
+    "key": "mixerRuleOffsetHelp",
+    "source": "Added to Weight x input before the result is divided by 1000. For Set/Add this shifts the output by a fixed amount. For Mul it sets the multiplier's baseline: with the default 0, the multiplier is 0 when this rule's input is centered - use 1000 instead if you want the multiplier to be 1.0 (no change) when the input is centered, and let Weight control how far moving the input trims it away from that.",
+    "before": "Tillagd till Vikt x-ingång innan resultatet delas av 1000. För Ställ in / Lägg till detta skiftar utgången med ett fast belopp. För Mul det sätter multiplikatorns baslinje: med standard 0, multiplikatorn är 0 när denna regel ingång är centrerad - använd 1000 istället om du vill multiplikatorn att vara 1,0 (ingen förändring) när ingången är centrerad, och låt Vikt styra hur långt flytta ingången trims bort från det.",
+    "after": "Läggs till Weight x input innan resultatet divideras med 1000. För Set och Add förskjuter detta utsignalen med ett fast värde. För Mul anger det multiplikatorns basvärde. Med standardvärdet 0 blir multiplikatorn 0 när regelns ingång är centrerad. Använd 1000 om den ska vara 1,0 (ingen ändring) i mittläget och låt Weight styra hur mycket ingången ändrar den."
+  },
+  {
+    "key": "mixerRuleWeightHelp",
+    "source": "Scales the input before Offset is added and the result divided by 1000 to get the rule's actual contribution. For Set/Add, 1000 is a full 1:1 scale. For Mul, it controls how far the input pushes the multiplier away from its Offset baseline.",
+    "before": "Skalar ingången innan Offset läggs till och resultatet dividerat med 1000 för att få regelns faktiska bidrag. För Set / Add är 1000 en full 1:1-skala. För Mul kontrollerar den hur långt ingången driver multiplikatorn bort från sin Offset-baslinje.",
+    "after": "Skalar ingången innan Offset läggs till och resultatet divideras med 1000 för att få regelns faktiska bidrag. För Set och Add ger 1000 skalan 1:1. För Mul styr värdet hur långt ingången ändrar multiplikatorn från dess basvärde Offset."
+  },
+  {
+    "key": "mixerRuleMissingOutputHelp",
+    "source": "This flight controller doesn't have this output. The rule is kept, but it can't do anything until the output exists.",
+    "before": "Denna flygkontroll har inte denna utgång. Regeln hålls, men det kan inte göra någonting förrän utgången finns.",
+    "after": "Flygkontrollern saknar den här utgången. Regeln behålls men får ingen effekt förrän utgången finns."
+  },
+  {
+    "key": "mixerRuleMoveUpHelp",
+    "source": "Move this rule earlier",
+    "before": "Flytta denna regel tidigare",
+    "after": "Flytta regeln tidigare i ordningen"
+  },
+  {
+    "key": "mixerRuleMoveDownHelp",
+    "source": "Move this rule later",
+    "before": "Flytta denna regel senare",
+    "after": "Flytta regeln senare i ordningen"
+  },
+  {
+    "key": "mixerRuleDeleteHelp",
+    "source": "Remove this rule",
+    "before": "Ta bort denna regel",
+    "after": "Ta bort regeln"
+  },
+  {
+    "key": "mixerNoSpareOutput",
+    "source": "The flight controller needs a free servo or motor output before a custom mixer rule can be added.",
+    "before": "Flygkontrollen behöver en gratis servo eller motorutgång innan en anpassad mixerregel kan läggas till.",
+    "after": "Flygkontrollern behöver en ledig servo- eller motorutgång innan en anpassad mixerregel kan läggas till."
+  },
+  {
+    "key": "mixerOverrideSimulatedHelp",
+    "source": "Simulation only. A motor can't be driven from here: the flight controller only applies mixer input overrides while disarmed, but only feeds the mixer's result to the motors while armed. The value and rotation shown are calculated from this output's rules, not measured from the motor.",
+    "before": "Simulering bara. En motor kan inte köras härifrån: flygkontrollen gäller endast blandarinmatning överskrids medan den avväpnas, men endast matar mixerns resultat till motorerna medan den är beväpnad. Värdet och rotationen som visas beräknas från denna utgångs regler, inte mätt från motorn.",
+    "after": "Endast simulering. En motor kan inte drivas här. Flygkontrollern tillämpar åsidosatta mixeringångar bara när den är avaktiverad, men skickar mixerns resultat till motorerna bara när den är aktiverad. Värdet och rotationen som visas beräknas från utgångens regler och mäts inte på motorn."
+  },
+  {
+    "key": "mixerMotorisedTailCalibrationNote",
+    "source": "<span class=\"message-negative\">Warning:</span> Yaw calibration should be 100% when using a motorised tail. Do not change this value unless you know what you are doing.",
+    "before": "<span class=\"message-negative\">Varning:</span> Yaw kalibrering bör vara 100% när du använder en motoriserad svans. Ändra inte detta värde om du inte vet vad du gör.",
+    "after": "<span class=\"message-negative\">Varning:</span> Girkalibreringen ska vara 100 % när stjärten drivs av en motor. Ändra inte värdet om du inte vet vad du gör."
+  },
+  {
+    "key": "mixerSwashTypeHelp",
+    "source": "<strong>None:</strong> The mixer is disabled. Set up custom mixing in the Custom Mixer Rules section of this tab.<br><br><strong>Direct:</strong> No mixing, controls are passed through the mixer unchanged for external mixing.<br><br><strong>CCPM:</strong> Cyclic-Collective Pitch Mixing. For cyclic-pitch helicopters with three swashplate servos, at 120°, 135°, or 140° angle.<br><br><strong>FPM:</strong> Fixed Pitch Mixing. For fixed-pitch helicopters with two swashplate servos at 90° angle, either in L or V configuration.",
+    "before": "<strong>Ingen:</strong> Blandaren är inaktiverad. Ställ in anpassad blandning i avsnittet Anpassade Mixer Rules i denna flik.<br><br><strong>Direkt:</strong> Ingen blandning, kontroller passeras genom mixern oförändrad för extern blandning.<br><br><strong>CCPM:</strong> Cyklisk-kollektiv Pitch Mixing. För cyklisk-pitch helikoptrar med tre swashplate servos, vid 120°, 135° eller 140° vinkel.<br><br><strong>FPM:</strong> Fast Pitch Mixing. För fasta helikoptrar med två swashplate servos vid 90 ° vinkel, antingen i L eller V-konfiguration.",
+    "after": "<strong>None:</strong> Mixern är avstängd. Ställ in anpassad mixning under Custom Mixer Rules på den här fliken.<br><br><strong>Direct:</strong> Ingen mixning. Reglagen skickas oförändrade genom mixern för extern mixning.<br><br><strong>CCPM:</strong> Cyclic-Collective Pitch Mixing. För helikoptrar med cyklisk bladvinkel och tre styrskiveservon med 120°, 135° eller 140° mellanrum.<br><br><strong>FPM:</strong> Fixed Pitch Mixing. För helikoptrar med fast bladvinkel och två styrskiveservon med 90° mellanrum i L- eller V-konfiguration."
+  },
+  {
+    "key": "mixerTotalPitchLimit",
+    "source": "Total blade pitch limit [°]",
+    "before": "Totalt blad pitch gräns [°]",
+    "after": "Gräns för total bladvinkel [°]"
+  },
+  {
+    "key": "mixerCyclicLimit",
+    "source": "Cyclic blade pitch limit [°]",
+    "before": "Cyklisk bladhöjd gräns [°]",
+    "after": "Gräns för cyklisk bladvinkel [°]"
+  },
+  {
+    "key": "mixerCollectiveLimit",
+    "source": "Collective blade pitch limit [°]",
+    "before": "Kollektivt blad pitch gräns [°]",
+    "after": "Gräns för kollektiv bladvinkel [°]"
+  },
+  {
+    "key": "mixerSwashPhase",
+    "source": "Swashplate phase angle [°]",
+    "before": "Swashplate fasvinkel [°]",
+    "after": "Styrskivans fasvinkel [°]"
+  },
+  {
+    "key": "mixerCollectiveTiltCorrectionPos",
+    "source": "Positive Collective Tilt Correction",
+    "before": "Positiv kollektiv tit korrigering",
+    "after": "Styrskivekorrigering vid positivt kollektiv"
+  },
+  {
+    "key": "mixerCollectiveTiltCorrectionNeg",
+    "source": "Negative Collective Tilt Correction",
+    "before": "Negativ kollektiv tit korrigering",
+    "after": "Styrskivekorrigering vid negativt kollektiv"
+  },
+  {
+    "key": "mixerCollectiveTiltCorrectionHelp",
+    "source": "Corrects cyclic to collective swashplate interaction.<br /><br />At full positive and negative collective pitch, adjust the corresponding values until the swashplate pivot ball remains stationary when increasing cyclic input.",
+    "before": "Korrigerar cyklisk till kollektiv swashplate interaktion.<br /><br />Vid fullt positivt och negativt kollektivt plan, justera motsvarande värden tills swashplate pivot bollen förblir stillastående när man ökar cyklisk ingång.",
+    "after": "Korrigerar samspelet mellan cyklisk och kollektiv styrning av styrskivan.<br /><br />Vid fullt positivt och negativt kollektiv justerar du respektive värde tills styrskivans vridkula står stilla när du ökar det cykliska utslaget."
+  },
+  {
+    "key": "mixerTailRotorCalibrationHelp",
+    "source": "Adjust the yaw gain so that the values on the Yaw slider below match the pitch angle of the tail blades. Usually around 50-150% for servo driven tails, but can be wildly different for motorised tail rotors.",
+    "before": "Justera yaw-vinsten så att värdena på Yaw-reglaget under matchar vinkeln på svansbladen. Vanligtvis cirka 50-150% för servodrivna svansar, men kan vara vilt olika för motoriserade svansrotorer.",
+    "after": "Justera girförstärkningen så att värdena på reglaget Yaw nedan motsvarar stjärtrotorbladens vinkel. Vanligen cirka 50–150 % för servostyrd stjärt, men värdet kan skilja sig mycket för motordriven stjärtrotor."
+  },
+  {
+    "key": "mixerTailRotorMinYaw",
+    "source": "CW Yaw Blade Angle Limit (°)",
+    "before": "CW Yaw Blade Angle Limit (°)",
+    "after": "Bladvinkelgräns för gir medurs (°)"
+  },
+  {
+    "key": "mixerTailRotorMaxYaw",
+    "source": "CCW Yaw Blade Angle Limit (°)",
+    "before": "CCW Yaw Blade Angle Limit (°)",
+    "after": "Bladvinkelgräns för gir moturs (°)"
+  },
+  {
+    "key": "mixerTailRotorCenterTrim",
+    "source": "Yaw center trim",
+    "before": "Yaw Center Trim",
+    "after": "Girtrimning i mittläge"
+  },
+  {
+    "key": "mixerTailMotorCenterTrim",
+    "source": "Yaw center offset [%]",
+    "before": "Yaw Center kompensation [%]",
+    "after": "Girens mittlägesförskjutning [%]"
+  },
+  {
+    "key": "mixerOverrideEnableSwitchText",
+    "source": "Mixer Override forces the mixer inputs to arbitrary positions for setup purposes. If Passthrough is enabled, the positions are controlled by your TX. The override values are not saved, and will be reset in reboot.",
+    "before": "Mixer Override tvingar blandaren ingångar till godtyckliga positioner för installationsändamål. Om Passthrough är aktiverat kontrolleras positionerna av din TX. De överliggande värdena sparas inte, och kommer att återställas i omstart.",
+    "after": "Mixer Override tvingar mixerns ingångar till valda lägen vid inställning. Om Passthrough är aktiverat styrs lägena av radiosändaren. De åsidosatta värdena sparas inte och återställs vid omstart."
+  },
+  {
+    "key": "mixerPassthroughEnableSwitch",
+    "source": "<strong>Enable Mixer Passthrough</strong>",
+    "before": "<strong>Möjliggöra Mixer Passthrough</strong>",
+    "after": "<strong>Aktivera Mixer Passthrough</strong>"
+  },
+  {
+    "key": "mixerPassthroughEnable",
+    "source": "Passthrough",
+    "before": "genomgång",
+    "after": "Genomkoppling"
+  },
+  {
+    "key": "mixerOutputBus",
+    "source": "Bus $1",
+    "before": "Buss $1",
+    "after": "Buss $1"
+  },
+  {
+    "key": "mixerInputRCChannel9",
+    "source": "RC Channel 9",
+    "before": "RC Channel 9",
+    "after": "RC-kanal 9"
+  },
+  {
+    "key": "mixerInputRCChannel10",
+    "source": "RC Channel 10",
+    "before": "RC Channel 10",
+    "after": "RC-kanal 10"
+  },
+  {
+    "key": "mixerInputRCChannel11",
+    "source": "RC Channel 11",
+    "before": "RC Channel 11",
+    "after": "RC-kanal 11"
+  },
+  {
+    "key": "mixerInputRCChannel12",
+    "source": "RC Channel 12",
+    "before": "RC Channel 12",
+    "after": "RC-kanal 12"
+  },
+  {
+    "key": "mixerInputRCChannel13",
+    "source": "RC Channel 13",
+    "before": "RC Channel 13",
+    "after": "RC-kanal 13"
+  },
+  {
+    "key": "mixerInputRCChannel14",
+    "source": "RC Channel 14",
+    "before": "RC Channel 14",
+    "after": "RC-kanal 14"
+  },
+  {
+    "key": "mixerInputRCChannel15",
+    "source": "RC Channel 15",
+    "before": "RC Channel 15",
+    "after": "RC-kanal 15"
+  },
+  {
+    "key": "mixerInputRCChannel16",
+    "source": "RC Channel 16",
+    "before": "RC Channel 16",
+    "after": "RC-kanal 16"
+  },
+  {
+    "key": "mixerInputRCChannel17",
+    "source": "RC Channel 17",
+    "before": "RC Channel 17",
+    "after": "RC-kanal 17"
+  },
+  {
+    "key": "mixerInputRCChannel18",
+    "source": "RC Channel 18",
+    "before": "RC Channel 18",
+    "after": "RC-kanal 18"
+  },
+  {
+    "key": "mixerOutputServo1",
+    "source": "Servo 1",
+    "before": "Servo 1",
+    "after": "Servo 1"
+  },
+  {
+    "key": "mixerOutputServo2",
+    "source": "Servo 2",
+    "before": "Servo 2",
+    "after": "Servo 2"
+  },
+  {
+    "key": "mixerOutputServo3",
+    "source": "Servo 3",
+    "before": "Servo 3",
+    "after": "Servo 3"
+  },
+  {
+    "key": "mixerOutputServo4",
+    "source": "Servo 4",
+    "before": "Servo 4",
+    "after": "Servo 4"
+  },
+  {
+    "key": "mixerOutputServo5",
+    "source": "Servo 5",
+    "before": "Servo 5",
+    "after": "Servo 5"
+  },
+  {
+    "key": "mixerOutputServo6",
+    "source": "Servo 6",
+    "before": "Servo 6",
+    "after": "Servo 6"
+  },
+  {
+    "key": "mixerOutputServo7",
+    "source": "Servo 7",
+    "before": "Servo 7",
+    "after": "Servo 7"
+  },
+  {
+    "key": "mixerOutputServo8",
+    "source": "Servo 8",
+    "before": "Servo 8",
+    "after": "Servo 8"
+  },
+  {
+    "key": "mixerOutputMotor1",
+    "source": "Motor 1",
+    "before": "Motor 1",
+    "after": "Motor 1"
+  },
+  {
+    "key": "mixerOutputMotor2",
+    "source": "Motor 2",
+    "before": "Motor 2",
+    "after": "Motor 2"
+  },
+  {
+    "key": "mixerOutputMotor3",
+    "source": "Motor 3",
+    "before": "Motor 3",
+    "after": "Motor 3"
+  },
+  {
+    "key": "mixerOutputMotor4",
+    "source": "Motor 4",
+    "before": "Motor 4",
+    "after": "Motor 4"
+  },
+  {
+    "key": "mixerSwashType2",
+    "source": "CCPM 120°",
+    "before": "CCPM 120°",
+    "after": "CCPM 120°"
+  },
+  {
+    "key": "mixerSwashType3",
+    "source": "CCPM 135°",
+    "before": "CCPM 135°",
+    "after": "CCPM 135°"
+  },
+  {
+    "key": "mixerSwashType4",
+    "source": "CCPM 140°",
+    "before": "CCPM 140°",
+    "after": "CCPM 140°"
+  },
+  {
+    "key": "mixerSwashType5",
+    "source": "FPM 90° L",
+    "before": "FPM 90° L",
+    "after": "FPM 90° L"
+  },
+  {
+    "key": "mixerSwashType6",
+    "source": "FPM 90° V",
+    "before": "FPM 90° V",
+    "after": "FPM 90° V"
+  },
+  {
+    "key": "mixerOutputBusNamed",
+    "source": "$1 $2",
+    "before": "$1 $2",
+    "after": "$1 $2"
+  },
+  {
+    "key": "mixerOutputServoAndBus",
+    "source": "$1 + $2",
+    "before": "$1 + + + $2",
+    "after": "$1 + $2"
+  }
+]

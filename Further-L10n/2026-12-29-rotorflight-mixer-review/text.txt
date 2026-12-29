@@ -1,0 +1,63 @@
+Anpassade mixerregler
+Regler utöver standardmixningen för styrskiva och stjärt. Varje regel kopplar en ingång, en stabiliserad axel, ett RC-kommando eller en RC-kanal, till en servo- eller motorutgång med valfri vikt och förskjutning. Det kan exempelvis användas för landställ, fjärrstyrd glödning eller andra extra servon och motorer.
+<span class="message-negative">Varning:</span> En eller flera regler nedan använder <strong>Set</strong> på en utgång som redan styrs av den aktuella styrskivetypen. Regeln åsidosätter den inbyggda mixningen på utgången i stället för att lägga till ett värde.
+<span class="message-negative">Varning:</span> En eller flera regler nedan styr en utgång som flygkontrollern saknar. Reglerna behålls men får ingen effekt. Utgången rapporterar ett konstant mittvärde i stället för att röra sig, precis som om regeln inte fungerade.
+En eller flera regler nedan styr en busskanal vars <i>Source</i> är <i>RX</i>, så mottagarsignalen skickas för närvarande direkt vidare. När du sparar ändras kanalens källa till <i>Mixer</i> så att den följer reglerna.
+#
+Styrs av
+Regler för samma utgång tillämpas i den ordning som visas. Varje regel bygger på den föregående. Set ersätter det löpande värdet, Add lägger till och Mul multiplicerar. Mul är inget procentvärde. Multiplikatorn är (Offset + Weight x input) / 1000 och blir 0 där Offset + Weight x input = 0. Med standardvärdet Offset 0 händer detta när ingången är centrerad. En Mul-regel med Offset 0 släpper därför bara igenom tidigare reglers utsignal nära fullt spakutslag och dämpar den nära mitten. Använd i stället Offset 1000 om multiplikatorn ska vara neutral (1,0x, ingen ändring) vid centrerad ingång. Weight styr hur långt ingången kan ändra den från detta värde.
+Läggs till Weight x input innan resultatet divideras med 1000. För Set och Add förskjuter detta utsignalen med ett fast värde. För Mul anger det multiplikatorns basvärde. Med standardvärdet 0 blir multiplikatorn 0 när regelns ingång är centrerad. Använd 1000 om den ska vara 1,0 (ingen ändring) i mittläget och låt Weight styra hur mycket ingången ändrar den.
+Skalar ingången innan Offset läggs till och resultatet divideras med 1000 för att få regelns faktiska bidrag. För Set och Add ger 1000 skalan 1:1. För Mul styr värdet hur långt ingången ändrar multiplikatorn från dess basvärde Offset.
+Flygkontrollern saknar den här utgången. Regeln behålls men får ingen effekt förrän utgången finns.
+Flytta regeln tidigare i ordningen
+Flytta regeln senare i ordningen
+Ta bort regeln
+Flygkontrollern behöver en ledig servo- eller motorutgång innan en anpassad mixerregel kan läggas till.
+Endast simulering. En motor kan inte drivas här. Flygkontrollern tillämpar åsidosatta mixeringångar bara när den är avaktiverad, men skickar mixerns resultat till motorerna bara när den är aktiverad. Värdet och rotationen som visas beräknas från utgångens regler och mäts inte på motorn.
+<span class="message-negative">Varning:</span> Girkalibreringen ska vara 100 % när stjärten drivs av en motor. Ändra inte värdet om du inte vet vad du gör.
+<strong>None:</strong> Mixern är avstängd. Ställ in anpassad mixning under Custom Mixer Rules på den här fliken.<br><br><strong>Direct:</strong> Ingen mixning. Reglagen skickas oförändrade genom mixern för extern mixning.<br><br><strong>CCPM:</strong> Cyclic-Collective Pitch Mixing. För helikoptrar med cyklisk bladvinkel och tre styrskiveservon med 120°, 135° eller 140° mellanrum.<br><br><strong>FPM:</strong> Fixed Pitch Mixing. För helikoptrar med fast bladvinkel och två styrskiveservon med 90° mellanrum i L- eller V-konfiguration.
+Gräns för total bladvinkel [°]
+Gräns för cyklisk bladvinkel [°]
+Gräns för kollektiv bladvinkel [°]
+Styrskivans fasvinkel [°]
+Styrskivekorrigering vid positivt kollektiv
+Styrskivekorrigering vid negativt kollektiv
+Korrigerar samspelet mellan cyklisk och kollektiv styrning av styrskivan.<br /><br />Vid fullt positivt och negativt kollektiv justerar du respektive värde tills styrskivans vridkula står stilla när du ökar det cykliska utslaget.
+Justera girförstärkningen så att värdena på reglaget Yaw nedan motsvarar stjärtrotorbladens vinkel. Vanligen cirka 50–150 % för servostyrd stjärt, men värdet kan skilja sig mycket för motordriven stjärtrotor.
+Bladvinkelgräns för gir medurs (°)
+Bladvinkelgräns för gir moturs (°)
+Girtrimning i mittläge
+Girens mittlägesförskjutning [%]
+Mixer Override tvingar mixerns ingångar till valda lägen vid inställning. Om Passthrough är aktiverat styrs lägena av radiosändaren. De åsidosatta värdena sparas inte och återställs vid omstart.
+<strong>Aktivera Mixer Passthrough</strong>
+Genomkoppling
+Buss $1
+RC-kanal 9
+RC-kanal 10
+RC-kanal 11
+RC-kanal 12
+RC-kanal 13
+RC-kanal 14
+RC-kanal 15
+RC-kanal 16
+RC-kanal 17
+RC-kanal 18
+Servo 1
+Servo 2
+Servo 3
+Servo 4
+Servo 5
+Servo 6
+Servo 7
+Servo 8
+Motor 1
+Motor 2
+Motor 3
+Motor 4
+CCPM 120°
+CCPM 135°
+CCPM 140°
+FPM 90° L
+FPM 90° V
+$1 $2
+$1 + $2
