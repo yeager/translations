@@ -41,7 +41,7 @@ for r in rows:
     else:content=content.rstrip()+'\n\n'+value+'\n'
     dest.write_text(content)
     results.append((file,key,'synced'))
-with (root/'qa/babblebird/live-round-sync.tsv').open('w',newline='') as f:
+with (root/'qa/babblebird'/(Path(sys.argv[1]).stem+'-sync.tsv')).open('w',newline='') as f:
     w=csv.writer(f,delimiter='\t',lineterminator='\n');w.writerow(['file','key','result']);w.writerows(results)
 from collections import Counter
 print(Counter(r[2] for r in results))
