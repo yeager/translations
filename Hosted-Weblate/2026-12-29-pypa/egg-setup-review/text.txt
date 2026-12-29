@@ -1,0 +1,34 @@
+Alla tekniska detaljer om wheel-formatet finns i :ref:`specifikationen för wheel <binary-distribution-format>`.
+”Egg” är ett äldre paketformat som har ersatts av wheel-formatet. Det bör inte längre användas. Sedan augusti 2023 `avvisar PyPI uppladdningar av egg-filer <pypi-eggs-deprecation_>`_.
+Här följer en genomgång av de viktigaste skillnaderna mellan wheel och egg.
+Egg-formatet introducerades av :ref:`setuptools` 2004, medan wheel-formatet introducerades genom :pep:`427` 2012.
+Wheel har en :doc:`officiell standardspecifikation </specifications/binary-distribution-format>`. Det hade inte egg.
+Wheel är ett format för :term:`distribution <Distribution Package>`, alltså ett paketeringsformat. [#wheel-importable]_ Egg var både ett distributionsformat och ett installationsformat för körning om det lämnades som ett zip-arkiv, och utformades för att kunna importeras.
+Wheel-arkiv innehåller inte ``.pyc``-filer. Om distributionen bara innehåller Python-filer, alltså inga kompilerade tillägg, och är kompatibel med både Python 2 och 3, kan en wheel-fil därför vara ”universell”, ungefär som en :term:`sdist <Source Distribution (or "sdist")>`.
+Wheel använder vanliga :ref:`.dist-info-kataloger <recording-installed-packages>`. Egg använde ``.egg-info``.
+Wheel har en :ref:`mer omfattande namnkonvention för filer <wheel-file-name-spec>`. Ett enda wheel-arkiv kan ange kompatibilitet med flera versioner och implementationer av Python, ABI:er och systemarkitekturer.
+Wheel är versionshanterat. Varje wheel-fil innehåller versionen av wheel-specifikationen och av implementationen som paketerade den.
+Internt organiseras wheel efter `sysconfig-sökvägstyper <https://docs.python.org/2/library/sysconfig.html#installation-paths>`_, vilket gör det enklare att konvertera till andra format.
+Formatet bygger på e-postformatet. Det skulle knappast väljas i dag, men av hänsyn till bakåtkompatibilitet har det behållits som det vedertagna formatet. För användaren är detta oftast osynligt, eftersom användaren anger metadata på ett sätt som byggbakänden förstår, vanligtvis i ``[project]`` i ``pyproject.toml``, och byggbakänden översätter dem till ``PKG-INFO``.
+Under vissa omständigheter kan wheel-filer användas som ett importbart format vid körning, även om :ref:`detta för närvarande saknar officiellt stöd <binary-distribution-format-import-wheel>`.
+Är ``setup.py`` föråldrat?
+Nej, :term:`setup.py` och :ref:`setuptools` är inte föråldrade.
+Setuptools fungerar utmärkt som :term:`build backend` för paketering av Python-projekt. Dessutom är :file:`setup.py` en giltig konfigurationsfil för :ref:`setuptools` som råkar vara skriven i Python i stället för till exempel *TOML*. En liknande metod används av andra verktyg, som *nox* med sin konfigurationsfil :file:`noxfile.py` och *pytest* med :file:`conftest.py`.
+Däremot är ``python setup.py`` och användningen av :file:`setup.py` som kommandoradsverktyg föråldrade.
+Det innebär att kommandon som följande **INTE FÅR** köras längre:
+``python setup.py install``
+``python setup.py develop``
+``python setup.py sdist``
+``python setup.py bdist_wheel``
+``python -m pip install .``
+``python -m pip install --editable .``
+``python -m build`` [#needs-build]_
+Det kräver beroendet :ref:`build`. Rekommendationen är att alltid bygga och publicera både källdistributionen och wheel-filen för ett projekt, vilket är vad ``python -m build`` gör. Vid behov kan alternativen ``--sdist`` och ``--wheel`` användas för att bara skapa det ena eller det andra formatet.
+För att installera ett setuptools-baserat projekt brukade man köra kommandot ``install`` i :file:`setup.py`, till exempel ``python setup.py install``. Numera rekommenderas att använda :ref:`pip` direkt med ett kommando som ``python -m pip install .``. Punkten ``.`` är en sökväg i filsystemet och betecknar den aktuella katalogen. *pip* tar en sökväg till projektets källkodskatalog i det lokala filsystemet som argument till underkommandot ``install``. Därför är även ``python -m pip install path/to/project`` ett giltigt kommando.
+För installation i *develop*-läge, även kallat *editable*-läge, kan du använda alternativet ``--editable`` till pips underkommando *install* i stället för ``python setup.py develop``: ``python -m pip install --editable .``.
+En enkel och rekommenderad metod för att bygga :term:`källdistributioner <Source Distribution (or "sdist")>` och :term:`wheel-filer <Wheel>` är att använda verktyget :ref:`build` med ett kommando som ``python -m build``, vilket skapar båda distributionsformaten. Vid behov kan alternativen ``--sdist`` och ``--wheel`` användas för att bara skapa det ena eller det andra formatet. Byggverktyget måste installeras separat.
+Kommandot ``python setup.py install`` förklarades föråldrat i setuptools version *58.3.0*.
+Vad kan ersätta de andra kommandona för ``python setup.py``?
+``python setup.py test``
+Rekommendationen är att använda en testkörare som pytest_.
+``python setup.py check``, ``python setup.py register`` och ``python setup.py upload``
