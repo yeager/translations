@@ -298,5 +298,269 @@
     "source": "Setup saved. Fit the blades and do a careful first hover.",
     "before": "Setup sparad. Passa bladen och gör en försiktig första svävare.",
     "after": "Inställningarna har sparats. Montera rotorbladen och gör en försiktig första hovring."
+  },
+  {
+    "key": "setupWizardGovMode_LIMIT",
+    "source": "No governor. The throttle goes to the ESC, kept between the idle, minimum and maximum throttle.",
+    "before": "Ingen guvernör. Strypningen går till ESC, hålls mellan tomgången, minsta och maximal gas.",
+    "after": "Ingen varvtalsregulator. Gasen går till fartreglaget och hålls mellan inställd tomgång, minsta och högsta gas."
+  },
+  {
+    "key": "setupWizardGovMode_DIRECT",
+    "source": "Slow spoolup and bailout from the flight controller. The ESC's governor or a throttle curve holds the headspeed.",
+    "before": "Långsam spoolup och bailout från flygkontrollen. ESC: s guvernör eller en gaskurva håller huvudet.",
+    "after": "Flygkontrollern sköter långsam uppvarvning och återhämtning efter autorotation. Fartreglagets regulator eller en gaskurva håller rotorvarvtalet."
+  },
+  {
+    "key": "setupWizardGovMode_ELECTRIC",
+    "source": "Full governor for an electric motor: the flight controller holds the headspeed. Needs a fast RPM signal.",
+    "before": "Full guvernör för en elmotor: flygledaren håller huvudet. Behöver en snabb RPM-signal.",
+    "after": "Full varvtalsreglering för elmotor. Flygkontrollern håller rotorvarvtalet. Kräver en snabb varvtalssignal."
+  },
+  {
+    "key": "setupWizardGovMode_NITRO",
+    "source": "Full governor for an engine: the flight controller holds the headspeed. Needs a fast RPM signal.",
+    "before": "Full guvernör för en motor: flygledaren håller huvudet. Behöver en snabb RPM-signal.",
+    "after": "Full varvtalsreglering för förbränningsmotor. Flygkontrollern håller rotorvarvtalet. Kräver en snabb varvtalssignal."
+  },
+  {
+    "key": "setupWizardGovMode_PASSTHROUGH",
+    "source": "The throttle goes to the ESC, with slow spoolup and autorotation from the flight controller.",
+    "before": "Flaskan går till ESC, med långsam spoolup och autorotation från flygkontrollen.",
+    "after": "Gasen går till fartreglaget. Flygkontrollern sköter långsam uppvarvning och autorotation."
+  },
+  {
+    "key": "setupWizardGovMode_STANDARD",
+    "source": "Full governor: the flight controller holds the headspeed, like an ESC governor. Needs a fast RPM signal.",
+    "before": "Full guvernör: flygkontrollen håller huvudet, som en ESC-guvernör. Behöver en snabb RPM-signal.",
+    "after": "Full varvtalsreglering. Flygkontrollern håller rotorvarvtalet, precis som en regulator i fartreglaget. Kräver en snabb varvtalssignal."
+  },
+  {
+    "key": "setupWizardGovMode_MODE1",
+    "source": "Like STANDARD, and collective and cyclic raise the throttle ahead of the load. Needs a fast RPM signal.",
+    "before": "Liksom STANDARD, och kollektiv och cyklisk höja gasen före lasten. Behöver en snabb RPM-signal.",
+    "after": "Som STANDARD, men kollektiv- och cyklisk styrning höjer gasen i förväg när belastningen ökar. Kräver en snabb varvtalssignal."
+  },
+  {
+    "key": "setupWizardGovMode_MODE2",
+    "source": "Like MODE1, and also makes up for battery voltage sag. Needs a fast RPM signal and fast voltage measurement.",
+    "before": "Liksom MODE1, och också utgör för batterispänning sag. Behöver en snabb RPM-signal och snabbspänningsmätning.",
+    "after": "Som MODE1, med kompensation även för sjunkande batterispänning. Kräver en snabb varvtalssignal och snabb spänningsmätning."
+  },
+  {
+    "key": "setupWizardGovType_NORMAL",
+    "source": "The throttle drives the motor until the headspeed is reached, then the governor takes over. Suits an on/off throttle switch.",
+    "before": "Struktan driver motorn tills huvudet är nått, sedan guvernören tar över. Suits en on / off gasbrytare.",
+    "after": "Gasen driver motorn tills rotorvarvtalet har uppnåtts, sedan tar regulatorn över. Passar en gasbrytare med av- och påläge."
+  },
+  {
+    "key": "setupWizardGovType_SWITCH",
+    "source": "Below the handover point the throttle drives the motor directly. Above it the governor runs and the throttle position sets the headspeed. ELECTRIC and NITRO only.",
+    "before": "Nedanför överlämningspunkten driver gasen motorn direkt. Ovanför den styren körs och gaspositionen sätter huvudet. ELECTRIC och NITRO bara.",
+    "after": "Under överlämningspunkten driver gasen motorn direkt. Ovanför den arbetar regulatorn och gasläget bestämmer rotorvarvtalet. Endast ELECTRIC och NITRO."
+  },
+  {
+    "key": "setupWizardGovType_FUNCTION",
+    "source": "A 3-position throttle switch: low is idle, middle is autorotation, high is full power.",
+    "before": "En 3-positions gasbrytare: låg är tomgång, mitten är autorotation, hög är full effekt.",
+    "after": "En gasbrytare med tre lägen. Nedre läget är tomgång, mittenläget autorotation och övre läget full effekt."
+  },
+  {
+    "key": "setupWizardReceiverPortNone",
+    "source": "No port is set for the receiver yet. Choose a free one; ports in use for something else can be changed on the Configuration tab.",
+    "before": "Ingen port är inställd för mottagaren ännu. Välj en gratis; portar som används för något annat kan ändras på fliken Konfiguration.",
+    "after": "Ingen port är ännu inställd för mottagaren. Välj en ledig port. Portar som används till annat kan ändras på fliken Configuration."
+  },
+  {
+    "key": "setupWizardReceiverProtocolHelp",
+    "source": "ExpressLRS and Crossfire use TBS CRSF.",
+    "before": "ExpressLRS och Crossfire använder TBS CRSF.",
+    "after": "ExpressLRS och Crossfire använder TBS CRSF."
+  },
+  {
+    "key": "setupWizardReceiverSignalText",
+    "source": "With the radio on and bound, the receiver should show as receiving. If it doesn't, Detect wiring tries the inverted, half-duplex and pin-swap settings until one works.",
+    "before": "Med radion på och bunden, bör mottagaren visa som mottagande. Om det inte gör det, Detect ledningar försöker de inverterade, halvduplex och pin-swap inställningarna tills man fungerar.",
+    "after": "När radiosändaren är på och bunden ska mottagaren visa att den tar emot signaler. Om den inte gör det provar Detect wiring inställningarna för invertering, halvduplex och stiftbyte tills någon fungerar."
+  },
+  {
+    "key": "setupWizardReceiverSaveFirst",
+    "source": "Save and reboot first.",
+    "before": "Spara och starta om först.",
+    "after": "Spara och starta om först."
+  },
+  {
+    "key": "setupWizardReceiverChannelsTitle",
+    "source": "Channel order",
+    "before": "Kanalbeställning",
+    "after": "Kanalordning"
+  },
+  {
+    "key": "setupWizardReceiverOrderDetect",
+    "source": "Detect from the sticks",
+    "before": "Detektera från pinnen",
+    "after": "Identifiera med spakarna"
+  },
+  {
+    "key": "setupWizardReceiverOrderDetectHelp",
+    "source": "For any other order: move each stick when asked.",
+    "before": "För någon annan ordning: flytta varje pinne när du frågar.",
+    "after": "För andra kanalordningar flyttar du varje spak när du blir ombedd."
+  },
+  {
+    "key": "setupWizardReceiverDetectTitle",
+    "source": "Move each one in turn, all the way, and leave the others still.",
+    "before": "Flytta var och en i sin tur, hela vägen och lämna de andra fortfarande.",
+    "after": "För varje spak hela vägen i tur och ordning och håll de andra stilla."
+  },
+  {
+    "key": "setupWizardReceiverDetect_collective",
+    "source": "Collective: move the collective stick up and down",
+    "before": "Kollektiv: flytta kollektivet sticker upp och ner",
+    "after": "Kollektiv: för kollektivspaken upp och ned"
+  },
+  {
+    "key": "setupWizardReceiverDetect_roll",
+    "source": "Roll: move the roll stick left and right",
+    "before": "Roll: flytta rulle stick vänster och höger",
+    "after": "Roll: för rullspaken åt vänster och höger"
+  },
+  {
+    "key": "setupWizardReceiverDetect_pitch",
+    "source": "Pitch: move the pitch stick forward and back",
+    "before": "Pitch: flytta pitchen stick framåt och tillbaka",
+    "after": "Nick: för nickspaken framåt och bakåt"
+  },
+  {
+    "key": "setupWizardReceiverDetect_yaw",
+    "source": "Yaw: move the yaw stick left and right",
+    "before": "Yaw: flytta yaw stick vänster och höger",
+    "after": "Gir: för girspaken åt vänster och höger"
+  },
+  {
+    "key": "setupWizardReceiverDetect_throttle",
+    "source": "Throttle: flick the motor on/off (throttle) switch. Not the collective stick.",
+    "before": "Throttle: flick motorn på / av (throttle) switch. Inte kollektiv pinne.",
+    "after": "Gas: slå av och på motorn med gasbrytaren. Använd inte kollektivspaken."
+  },
+  {
+    "key": "setupWizardReceiverCheckText",
+    "source": "Now move each control: its bar should move the way shown.",
+    "before": "Flytta nu varje kontroll: dess bar ska flytta den väg som visas.",
+    "after": "För nu varje reglage. Dess stapel ska röra sig åt det håll som visas."
+  },
+  {
+    "key": "setupWizardReceiverTravel",
+    "source": "Each control has to reach +100 % and -100 % at its ends. A stick that stops short is fixed on the radio, in its travel and endpoints, not here.",
+    "before": "Varje kontroll måste nå +100 % och -100 % i sina ändar. En pinne som slutar kort är fastställd på radion, i dess resor och slutpunkter, inte här.",
+    "after": "Varje reglage måste nå +100 % och −100 % i ändlägena. Om en spak stannar tidigare justerar du dess utslag och ändpunkter på radiosändaren."
+  },
+  {
+    "key": "setupWizardReceiverHint_roll",
+    "source": "Right → bar right",
+    "before": "Rätt → bar rätt",
+    "after": "Höger → stapeln åt höger"
+  },
+  {
+    "key": "setupWizardReceiverHint_pitch",
+    "source": "Forward → bar right",
+    "before": "Framåt → bar rätt",
+    "after": "Framåt → stapeln åt höger"
+  },
+  {
+    "key": "setupWizardReceiverHint_yaw",
+    "source": "Right → bar right",
+    "before": "Rätt → bar rätt",
+    "after": "Höger → stapeln åt höger"
+  },
+  {
+    "key": "setupWizardReceiverHint_collective",
+    "source": "Up → bar right",
+    "before": "Up → bar rätt",
+    "after": "Upp → stapeln åt höger"
+  },
+  {
+    "key": "setupWizardReceiverHint_throttle",
+    "source": "Switch on → bar right",
+    "before": "Växla på → bar höger",
+    "after": "Brytaren på → stapeln åt höger"
+  },
+  {
+    "key": "setupWizardReceiverCheckWrong",
+    "source": "A bar that moves the wrong way: reverse that channel on the radio. The wrong bar moves: choose another channel order.",
+    "before": "En bar som rör sig fel sätt: vända den kanalen på radion. fel bar flyttar: välj en annan kanalordning.",
+    "after": "Om en stapel rör sig åt fel håll vänder du den kanalen på radiosändaren. Om fel stapel rör sig väljer du en annan kanalordning."
+  },
+  {
+    "key": "setupWizardReceiverCentreTitle",
+    "source": "Stick center",
+    "before": "Stick center",
+    "after": "Spakarnas mittläge"
+  },
+  {
+    "key": "setupWizardReceiverCentreText",
+    "source": "Not every radio sends 1500µs with the sticks centered: some send 1520µs. If the center is wrong, the helicopter reads every stick as slightly off center.",
+    "before": "Inte varje radio skickar 1500 μs med pinnen centrerad: vissa skickar 1520 μs. Om mitten är fel, läser helikoptern varje pinne som något utanför mitten.",
+    "after": "Alla radiosändare skickar inte 1500 µs när spakarna står i mitten. Vissa skickar 1520 µs. Om mittläget är fel tolkar helikoptern varje spak som något förskjuten."
+  },
+  {
+    "key": "setupWizardReceiverCentreTrims",
+    "source": "First center the roll, pitch and yaw trims on your radio, and remove any subtrim. Then center the sticks, let go, and press Detect.",
+    "before": "Först mitt rullen, planen och gäsp trims på din radio, och ta bort någon subtrim. Sedan centrera pinnarna, släpp och tryck på Detect.",
+    "after": "Centrera först trimningen för roll, nick och gir på radiosändaren och ta bort eventuell subtrim. Centrera sedan spakarna, släpp dem och tryck på Detect."
+  },
+  {
+    "key": "setupWizardReceiverCentreCurrent",
+    "source": "Center: {{1}}µs",
+    "before": "Center: {{1}}μs",
+    "after": "Mittläge: {{1}} µs"
+  },
+  {
+    "key": "setupWizardReceiverCentreDetect",
+    "source": "Detect center",
+    "before": "Detektera centrum",
+    "after": "Identifiera mittläge"
+  },
+  {
+    "key": "setupWizardReceiverCentreHint",
+    "source": "Your centered sticks read about {{1}}µs, but the center is set to {{2}}µs. Center the trims and press Detect.",
+    "before": "Din centrerade pinnar läste om {{1}}μs, men centrum är inställt på {{2}}μs. Center trims och tryck på Detect.",
+    "after": "Med spakarna centrerade är signalen cirka {{1}} µs, men mittläget är inställt på {{2}} µs. Centrera trimningen och tryck på Detect."
+  },
+  {
+    "key": "setupWizardReceiverCentreSet",
+    "source": "Center set to {{1}}µs.",
+    "before": "Center inställt på {{1}}μs.",
+    "after": "Mittläget är inställt på {{1}} µs."
+  },
+  {
+    "key": "setupWizardReceiverCentreSame",
+    "source": "Center is right: {{1}}µs.",
+    "before": "Center är rätt: {{1}}μs.",
+    "after": "Mittläget är rätt: {{1}} µs."
+  },
+  {
+    "key": "setupWizardReceiverCentreNoSignal",
+    "source": "No receiver signal. Check the receiver first.",
+    "before": "Ingen mottagare signal. kontrollera mottagaren först.",
+    "after": "Ingen mottagarsignal. Kontrollera mottagaren först."
+  },
+  {
+    "key": "setupWizardReceiverCentreMoving",
+    "source": "A stick moved. Let go of the sticks and try again.",
+    "before": "En pinne flyttade. Släpp av pinnen och försök igen.",
+    "after": "En spak rörde sig. Släpp spakarna och försök igen."
+  },
+  {
+    "key": "setupWizardReceiverCentreTrim",
+    "source": "{{1}} does not match the other sticks. Center its trim (and subtrim) on your radio, then try again.",
+    "before": "{{1}} inte matcha de andra pinnarna. Center sin trim (och subtrim) på din radio, försök sedan igen.",
+    "after": "{{1}} stämmer inte med de andra spakarna. Centrera dess trimning och subtrim på radiosändaren och försök igen."
+  },
+  {
+    "key": "setupWizardReceiverCentreRange",
+    "source": "The sticks read {{1}}µs, outside {{2}}-{{3}}µs. Check the sticks are centered and the radio's channel outputs are not offset.",
+    "before": "Pinnen läst {{1}}μs, utanför {{2}}- - -{{3}}μs. Kontrollera pinnarna är centrerade och radions kanalutgångar är inte kompenserade.",
+    "after": "Spakarna ger {{1}} µs, utanför intervallet {{2}}–{{3}} µs. Kontrollera att spakarna är centrerade och att radiosändarens kanalutgångar inte är förskjutna."
   }
 ]
