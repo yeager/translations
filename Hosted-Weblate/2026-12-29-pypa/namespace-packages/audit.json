@@ -1,0 +1,330 @@
+[
+  {
+    "id": 214745432,
+    "source": "Packaging namespace packages",
+    "before": "",
+    "after": "Paketera namnrymdspaket",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745432/"
+  },
+  {
+    "id": 214745433,
+    "source": "Namespace packages allow you to split the sub-packages and modules within a single :term:`package <Import Package>` across multiple, separate :term:`distribution packages <Distribution Package>` (referred to as **distributions** in this document to avoid ambiguity). For example, if you have the following package structure:",
+    "before": "",
+    "after": "Namnrymdspaket gör att du kan fördela underpaketen och modulerna i ett enda :term:`paket <Import Package>` över flera separata :term:`distributionspaket <Distribution Package>` (som i det här dokumentet kallas **distributioner** för att undvika tvetydighet). Om du till exempel har följande paketstruktur:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745433/"
+  },
+  {
+    "id": 214745434,
+    "source": "And you use this package in your code like so::",
+    "before": "",
+    "after": "Och använder paketet i din kod så här::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745434/"
+  },
+  {
+    "id": 214745435,
+    "source": "Then you can break these sub-packages into two separate distributions:",
+    "before": "",
+    "after": "Då kan du dela upp dessa underpaket i två separata distributioner:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745435/"
+  },
+  {
+    "id": 214745436,
+    "source": "Each sub-package can now be separately installed, used, and versioned.",
+    "before": "",
+    "after": "Varje underpaket kan nu installeras, användas och versionshanteras separat.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745436/"
+  },
+  {
+    "id": 214745437,
+    "source": "Namespace packages can be useful for a large collection of loosely-related packages (such as a large corpus of client libraries for multiple products from a single company). However, namespace packages come with several caveats and are not appropriate in all cases. A simple alternative is to use a prefix on all of your distributions such as ``import mynamespace_subpackage_a`` (you could even use ``import mynamespace_subpackage_a as subpackage_a`` to keep the import object short).",
+    "before": "",
+    "after": "Namnrymdspaket kan vara användbara för en stor samling löst sammanhängande paket, exempelvis ett stort antal klientbibliotek för flera produkter från ett och samma företag. Namnrymdspaket har dock flera begränsningar och passar inte i alla situationer. Ett enkelt alternativ är att använda ett prefix för alla distributioner, till exempel ``import mynamespace_subpackage_a`` (du kan till och med använda ``import mynamespace_subpackage_a as subpackage_a`` för att hålla namnet på det importerade objektet kort).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745437/"
+  },
+  {
+    "id": 214745438,
+    "source": "Creating a namespace package",
+    "before": "",
+    "after": "Skapa ett namnrymdspaket",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745438/"
+  },
+  {
+    "id": 214745439,
+    "source": "There are currently two different approaches to creating namespace packages, from which the latter is discouraged:",
+    "before": "",
+    "after": "Det finns för närvarande två olika metoder för att skapa namnrymdspaket. Vi avråder från den senare:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745439/"
+  },
+  {
+    "id": 214745440,
+    "source": "Use `native namespace packages`_. This type of namespace package is defined in :pep:`420` and is available in Python 3.3 and later. This is recommended if packages in your namespace only ever need to support Python 3 and installation via ``pip``.",
+    "before": "",
+    "after": "Använd `inbyggda namnrymdspaket <native namespace packages_>`_. Den här typen av namnrymdspaket definieras i :pep:`420` och finns i Python 3.3 och senare. Den rekommenderas om paketen i namnrymden bara behöver stödja Python 3 och installation med ``pip``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745440/"
+  },
+  {
+    "id": 214745441,
+    "source": "Use `legacy namespace packages`_. This comprises `pkgutil-style namespace packages`_ and `pkg_resources-style namespace packages`_.",
+    "before": "",
+    "after": "Använd `äldre namnrymdspaket <legacy namespace packages_>`_. Hit hör `namnrymdspaket av typen pkgutil <pkgutil-style namespace packages_>`_ och `namnrymdspaket av typen pkg_resources <pkg_resources-style namespace packages_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745441/"
+  },
+  {
+    "id": 214745442,
+    "source": "Native namespace packages",
+    "before": "",
+    "after": "Inbyggda namnrymdspaket",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745442/"
+  },
+  {
+    "id": 214745443,
+    "source": "Python 3.3 added **implicit** namespace packages from :pep:`420`. All that is required to create a native namespace package is that you just omit :file:`__init__.py` from the namespace package directory. An example file structure (following :ref:`src-layout <setuptools:src-layout>`):",
+    "before": "",
+    "after": "Python 3.3 lade till **implicita** namnrymdspaket enligt :pep:`420`. För att skapa ett inbyggt namnrymdspaket behöver du bara utelämna :file:`__init__.py` från namnrymdspaketets katalog. En exempelstruktur för filerna, enligt :ref:`src-layout <setuptools:src-layout>`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745443/"
+  },
+  {
+    "id": 214745444,
+    "source": "It is extremely important that every distribution that uses the namespace package omits the :file:`__init__.py` or uses a pkgutil-style :file:`__init__.py`. If any distribution does not, it will cause the namespace logic to fail and the other sub-packages will not be importable.",
+    "before": "",
+    "after": "Det är mycket viktigt att varje distribution som använder namnrymdspaketet antingen utelämnar :file:`__init__.py` eller använder en :file:`__init__.py` av typen pkgutil. Om någon distribution inte gör det slutar namnrymdsmekanismen att fungera och de andra underpaketen går inte att importera.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745444/"
+  },
+  {
+    "id": 214745445,
+    "source": "The ``src-layout`` directory structure allows automatic discovery of packages by most :term:`build backends <Build Backend>`. See :ref:`src-layout-vs-flat-layout` for more information. If however you want to manage exclusions or inclusions of packages yourself, this is possible to be configured in the top-level :file:`pyproject.toml`:",
+    "before": "",
+    "after": "Katalogstrukturen ``src-layout`` gör att de flesta :term:`byggmotorer <Build Backend>` automatiskt kan hitta paket. Mer information finns i :ref:`src-layout-vs-flat-layout`. Om du däremot vill hantera vilka paket som ska uteslutas eller inkluderas själv kan du konfigurera det i :file:`pyproject.toml` på den översta nivån:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745445/"
+  },
+  {
+    "id": 214745446,
+    "source": "The same can be accomplished with a :file:`setup.cfg`:",
+    "before": "",
+    "after": "Samma sak kan åstadkommas med :file:`setup.cfg`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745446/"
+  },
+  {
+    "id": 214745447,
+    "source": "Or :file:`setup.py`:",
+    "before": "",
+    "after": "Eller :file:`setup.py`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745447/"
+  },
+  {
+    "id": 214745448,
+    "source": ":ref:`setuptools` will search the directory structure for implicit namespace packages by default.",
+    "before": "",
+    "after": ":ref:`setuptools` söker som standard igenom katalogstrukturen efter implicita namnrymdspaket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745448/"
+  },
+  {
+    "id": 214745449,
+    "source": "A complete working example of two native namespace packages can be found in the `native namespace package example project`_.",
+    "before": "",
+    "after": "Ett fullständigt fungerande exempel med två inbyggda namnrymdspaket finns i `exempelprojektet för inbyggda namnrymdspaket <native namespace package example project_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745449/"
+  },
+  {
+    "id": 214745450,
+    "source": "Because native and pkgutil-style namespace packages are largely compatible, you can use native namespace packages in the distributions that only support Python 3 and pkgutil-style namespace packages in the distributions that need to support Python 2 and 3.",
+    "before": "",
+    "after": "Eftersom inbyggda namnrymdspaket och namnrymdspaket av typen pkgutil till stor del är kompatibla kan du använda inbyggda namnrymdspaket i distributioner som bara stöder Python 3 och paket av typen pkgutil i distributioner som behöver stödja både Python 2 och 3.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745450/"
+  },
+  {
+    "id": 214745451,
+    "source": "Legacy namespace packages",
+    "before": "",
+    "after": "Äldre namnrymdspaket",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745451/"
+  },
+  {
+    "id": 214745452,
+    "source": "These two methods, that were used to create namespace packages prior to :pep:`420`, are now considered to be obsolete and should not be used unless you need compatibility with packages already using one of these methods.",
+    "before": "",
+    "after": "Dessa två metoder, som användes för att skapa namnrymdspaket före :pep:`420`, betraktas numera som föråldrade och bör inte användas om du inte behöver kompatibilitet med paket som redan använder någon av dem.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745452/"
+  },
+  {
+    "id": 214745453,
+    "source": "To migrate an existing package, all packages sharing the namespace must be migrated simultaneously.",
+    "before": "",
+    "after": "Vid migrering av ett befintligt paket måste alla paket som delar namnrymden migreras samtidigt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745453/"
+  },
+  {
+    "id": 214745454,
+    "source": "While native namespace packages and pkgutil-style namespace packages are largely compatible, pkg_resources-style namespace packages are not compatible with the other methods. It's inadvisable to use different methods in different distributions that provide packages to the same namespace.",
+    "before": "",
+    "after": "Inbyggda namnrymdspaket och paket av typen pkgutil är till stor del kompatibla, men paket av typen pkg_resources är inte kompatibla med de andra metoderna. Det är olämpligt att använda olika metoder i distributioner som tillhandahåller paket i samma namnrymd.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745454/"
+  },
+  {
+    "id": 214745455,
+    "source": "pkgutil-style namespace packages",
+    "before": "",
+    "after": "Namnrymdspaket av typen pkgutil",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745455/"
+  },
+  {
+    "id": 214745456,
+    "source": "Python 2.3 introduced the :doc:`pkgutil <python:library/pkgutil>` module and the :py:func:`python:pkgutil.extend_path` function. This can be used to declare namespace packages that need to be compatible with both Python 2.3+ and Python 3. This was the recommended approach for the highest level of compatibility.",
+    "before": "",
+    "after": "Python 2.3 introducerade modulen :doc:`pkgutil <python:library/pkgutil>` och funktionen :py:func:`python:pkgutil.extend_path`. De kan användas för att deklarera namnrymdspaket som behöver vara kompatibla med både Python 2.3 och senare samt Python 3. Detta var den rekommenderade metoden för största möjliga kompatibilitet.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745456/"
+  },
+  {
+    "id": 214745457,
+    "source": "To create a pkgutil-style namespace package, you need to provide an :file:`__init__.py` file for the namespace package:",
+    "before": "",
+    "after": "För att skapa ett namnrymdspaket av typen pkgutil måste du tillhandahålla en :file:`__init__.py` för namnrymdspaketet:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745457/"
+  },
+  {
+    "id": 214745458,
+    "source": "The :file:`__init__.py` file for the namespace package needs to contain the following:",
+    "before": "",
+    "after": "Filen :file:`__init__.py` för namnrymdspaketet måste innehålla följande:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745458/"
+  },
+  {
+    "id": 214745459,
+    "source": "**Every** distribution that uses the namespace package must include such an :file:`__init__.py`. If any distribution does not, it will cause the namespace logic to fail and the other sub-packages will not be importable.  Any additional code in :file:`__init__.py` will be inaccessible.",
+    "before": "",
+    "after": "**Varje** distribution som använder namnrymdspaketet måste innehålla en sådan :file:`__init__.py`. Om någon distribution saknar den slutar namnrymdsmekanismen att fungera och de andra underpaketen går inte att importera. Eventuell ytterligare kod i :file:`__init__.py` blir oåtkomlig.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745459/"
+  },
+  {
+    "id": 214745460,
+    "source": "A complete working example of two pkgutil-style namespace packages can be found in the `pkgutil namespace example project`_.",
+    "before": "",
+    "after": "Ett fullständigt fungerande exempel med två namnrymdspaket av typen pkgutil finns i `exempelprojektet för namnrymder med pkgutil <pkgutil namespace example project_>`_.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745460/"
+  },
+  {
+    "id": 214745461,
+    "source": "pkg_resources-style namespace packages",
+    "before": "",
+    "after": "Namnrymdspaket av typen pkg_resources",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745461/"
+  },
+  {
+    "id": 214745462,
+    "source": "The information in this section is obsolete and is no longer functional (as of Setuptools 82.0.0). It is only retained for historical reference.",
+    "before": "",
+    "after": "Informationen i det här avsnittet är föråldrad och fungerar inte längre (från och med Setuptools 82.0.0). Den finns kvar enbart som historisk referens.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745462/"
+  },
+  {
+    "id": 214745463,
+    "source": "``pkg_resources`` has been deprecated and was fully removed in Setuptools 82.0.0.",
+    "before": "",
+    "after": "``pkg_resources`` har utfasats och togs helt bort i Setuptools 82.0.0.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745463/"
+  },
+  {
+    "id": 214745464,
+    "source": ":doc:`Setuptools <setuptools:index>` previously provided the ``pkg_resources.declare_namespace`` function and the ``namespace_packages`` argument to :func:`~setuptools.setup`. Together these could be used to declare namespace packages. While this approach is no longer supported, it may still be encountered in environments using older ``setuptools`` versions. If you are creating a new distribution within an existing namespace package that uses this method then it's recommended to continue using this as the different methods are not cross-compatible and it's not advisable to try to migrate an existing package.",
+    "before": "",
+    "after": ":doc:`Setuptools <setuptools:index>` tillhandahöll tidigare funktionen ``pkg_resources.declare_namespace`` och argumentet ``namespace_packages`` till :func:`~setuptools.setup`. Tillsammans kunde de användas för att deklarera namnrymdspaket. Metoden stöds inte längre men kan fortfarande förekomma i miljöer med äldre versioner av ``setuptools``. Om du skapar en ny distribution i ett befintligt namnrymdspaket som använder den här metoden rekommenderas att du fortsätter använda den. Metoderna är inte sinsemellan kompatibla och det är olämpligt att försöka migrera ett befintligt paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745464/"
+  },
+  {
+    "id": 214745465,
+    "source": "To create a pkg_resources-style namespace package, you need to provide an :file:`__init__.py` file for the namespace package:",
+    "before": "",
+    "after": "För att skapa ett namnrymdspaket av typen pkg_resources måste du tillhandahålla en :file:`__init__.py` för namnrymdspaketet:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745465/"
+  },
+  {
+    "id": 214745466,
+    "source": "Some older recommendations advise the following in the namespace package :file:`__init__.py`:",
+    "before": "",
+    "after": "Vissa äldre rekommendationer föreslår följande i namnrymdspaketets :file:`__init__.py`:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745466/"
+  },
+  {
+    "id": 214745467,
+    "source": "The idea behind this was that in the rare case that setuptools isn't available packages would fall-back to the pkgutil-style packages. This isn't advisable because pkgutil and pkg_resources-style namespace packages are not cross-compatible. If the presence of setuptools is a concern then the package should just explicitly depend on setuptools via ``install_requires``.",
+    "before": "",
+    "after": "Tanken var att paketen i det sällsynta fall då setuptools saknas skulle falla tillbaka på paket av typen pkgutil. Det är olämpligt eftersom namnrymdspaket av typerna pkgutil och pkg_resources inte är sinsemellan kompatibla. Om tillgången till setuptools är ett problem bör paketet i stället uttryckligen vara beroende av setuptools via ``install_requires``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745467/"
+  },
+  {
+    "id": 214745468,
+    "source": "Finally, every distribution must provide the ``namespace_packages`` argument to :func:`~setuptools.setup` in :file:`setup.py`. For example:",
+    "before": "",
+    "after": "Slutligen måste varje distribution ange argumentet ``namespace_packages`` till :func:`~setuptools.setup` i :file:`setup.py`. Till exempel:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745468/"
+  },
+  {
+    "id": 214745469,
+    "source": "Publishing package distribution releases using GitHub Actions CI/CD workflows",
+    "before": "",
+    "after": "Publicera utgåvor av distributionspaket med GitHub Actions-arbetsflöden för CI/CD",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745469/"
+  },
+  {
+    "id": 214745470,
+    "source": "`GitHub Actions CI/CD`_ allows you to run a series of commands whenever an event occurs on the GitHub platform. One popular choice is having a workflow that's triggered by a ``push`` event. This guide shows you how to publish a Python distribution whenever a tagged commit is pushed. It will use the `pypa/gh-action-pypi-publish GitHub Action`_ for publishing. It also uses GitHub's `upload-artifact`_ and `download-artifact`_ actions for temporarily storing and downloading the source packages.",
+    "before": "",
+    "after": "`GitHub Actions CI/CD`_ låter dig köra en serie kommandon när en händelse inträffar på GitHub-plattformen. Ett vanligt val är ett arbetsflöde som utlöses av en ``push``-händelse. Den här guiden visar hur du publicerar en Python-distribution när en taggad incheckning skickas till förrådet. För publiceringen används `GitHub-åtgärden pypa/gh-action-pypi-publish <pypa/gh-action-pypi-publish GitHub Action_>`_. Guiden använder också GitHubs åtgärder `upload-artifact`_ och `download-artifact`_ för att tillfälligt lagra och ladda ned källpaketen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745470/"
+  },
+  {
+    "id": 214745471,
+    "source": "This guide *assumes* that you already have a project that you know how to build distributions for and *it lives on GitHub*.  This guide also avoids details of building platform specific projects. If you have binary components, check out :ref:`cibuildwheel`'s GitHub Action examples.",
+    "before": "",
+    "after": "Guiden *förutsätter* att du redan har ett projekt som du vet hur du bygger distributioner för och att *det finns på GitHub*. Guiden går inte heller in på hur man bygger plattformsspecifika projekt. Om du har binära komponenter kan du titta på exemplen för GitHub Actions i :ref:`cibuildwheel`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745471/"
+  },
+  {
+    "id": 214745472,
+    "source": "Configuring Trusted Publishing",
+    "before": "",
+    "after": "Konfigurera Trusted Publishing",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214745472/"
+  }
+]
