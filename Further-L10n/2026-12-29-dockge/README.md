@@ -1,0 +1,24 @@
+# Dockge Swedish localization review
+
+The local Swedish draft contains all 150 keys from upstream master
+`0329dabb5003f206d4fd9f7403a6af26d7138497`. The English and Swedish upstream
+files matched the current remote files when checked. The revised catalog is
+`proposed/frontend/src/lang/sv-SE.json`.
+
+Dockge uses [Weblate](https://weblate.kuma.pet/projects/dockge/dockge/sv/).
+The instance required authentication for both API and browser access.
+No authenticated credential was available, so this draft has not been
+submitted. No translation PR was opened.
+
+## Review and validation
+
+The source-target table and terminology choices are in `qa/source-target.tsv`
+and `terminology.tsv`. Contextual edits include the console safety warnings,
+authentication and stack controls. FOSS termbank alternatives are recorded in
+`qa/termbank-matches.tsv`.
+
+Run `python3 qa/check.py` from this directory to validate keys and
+placeholders and regenerate the comparison table and validation PO. Reports
+also include l10n-lint, svlang, svlang consistency, Hunspell sv_SE and
+msgfmt. Technical names may be flagged by spelling tools. UI behavior has
+not been tested.
