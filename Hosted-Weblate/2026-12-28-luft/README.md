@@ -363,3 +363,5 @@ Tolv ytterligare texter för integritet och kraschrapporter har sparats och veri
 Ytterligare 36 skyddsinställningar har sparats och verifierats. Inventeringen visar 5 322 översatta, 38 markerade för granskning och 5 023 saknade. Omgången om sammanlagt 48 poster finns i protection-live-round.tsv.
 
 Ytterligare tolv säkerhetstexter har verifierats. Skyddsfilens samlade omgång omfattar nu 60 poster. Luft har 5 334 översatta, 38 granskningsmarkerade och 5 011 saknade poster. record-live-round.py registrerar ändringar med filsökväg och kontrollerar Fluent-syntax.
+
+Den samlade omgången för skyddsinställningar omfattar nu 109 nya verifierade texter. Secure Boot-variabler, USB-pluraler och SSH-beskrivningen finns kvar i Babblebirds Fluent-data. Inventeringen visar 5 383 översatta, 38 granskningsmarkerade och 4 962 saknade poster.
