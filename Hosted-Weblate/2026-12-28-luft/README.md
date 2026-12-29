@@ -456,3 +456,11 @@ Mailman: svenska och engelska strängar jämfördes för mailman-compose. Se qa/
 Mailman: svenska och engelska strängar jämfördes för mailman-settings. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Mailman: svenska och engelska strängar jämfördes för mailman-desktop. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+### Aktivitetsfält, utseende och fortsatt granskning
+
+Babblebirds läsvy bekräftade 262 av 262 tidigare saknade strängar i taskbar-and-start och 161 av 161 i settings-look-and-feel. Se respektive *-live-verified.tsv. Några sparningar misslyckades under arbetet och skickades in igen efter kontroll. Fluent-strukturen jämfördes med källan. Två pluraluttryck för utskrift och filskickning lagras med likvärdig placering av texten i pluralgrenarna.
+
+Barometer, Easel, Mailman och Disks har fått ytterligare lokala terminologiska och semantiska rättningar. De är lokala förslag tills Babblebird bekräftar dem. För Easels lagerlägen användes [GIMPs svenska handbok](https://docs.gimp.org/3.2/sv/gimp-concepts-layer-modes.html). De 18 äldre granskningsmarkeringarna jämfördes med aktuell engelska. Åtta lokala rättningsförslag finns i qa/stale-review-local.tsv och respektive corrections.ftl. De har ännu inte skickats in.
+
+Återstående saknade översättningar finns i Schelf, Rover, Disks, Mailman, Easel och Barometer. Aktuellt antal måste hämtas från Babblebird före varje inskickning. Lokala utkast och automatiska kontroller bevisar inte att ändringarna är publicerade.
