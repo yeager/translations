@@ -1,0 +1,5 @@
+# F-Droid webbplatsdokumentation – del 13
+
+Det svenska utkastet omfattar posterna 0–664 av 2 039. Tidigare delar innehåller TSV-underlaget som byggskriptet använder. Tekniska identifierare och kodexempel har bevarats. Utkastet är lokalt och ännu inte inskickat till Weblate.
+
+Msgfmt passerar. l10n-lint på de 665 ifyllda posterna rapporterar noll fel och varningar. svlang, svengelska, Hunspell med sv_SE och Swedish FOSS Terminology har också använts. Kod och länkar jämfördes med originalen. Språkkontrollerna ger även träffar för kod och tekniska namn. Renderad webbplats och oberoende slutgranskning återstår.

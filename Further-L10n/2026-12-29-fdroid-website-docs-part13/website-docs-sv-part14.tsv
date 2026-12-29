@@ -1,0 +1,32 @@
+625|Du kan också använda `Ignore` för att slippa söka efter paketnamnet. Detta bör bara användas i vissa särskilda fall, till exempel om appens fil `build.gradle` inte innehåller paketnamnet.
+627|Används tillsammans med [_UpdateCheckMode_](#UpdateCheckMode) `Tags` eller `HTTP`.
+629|`vercode-location` – URL (med `UpdateCheckMode: HTTP`) eller filsökväg relativt förrådets rot. Lämna tomt för att kontrollera taggnamnet i stället (med `UpdateCheckMode: Tags`).
+630|`RegEx-for-versionCode` – reguljärt uttryck som matchar `versionCode`.
+631|`versionName-location` – samma som `vercode-location`, fast för `versionName`. En punkt betyder att `vercode-location` ska användas. Lämna tomt för att kontrollera taggnamnet i stället, endast med `UpdateCheckMode: Tags`.
+632|`RegEx-for-versionName` – liknar `RegEx-for-versionCode`, fast för `versionName`.
+633|Pipe-operatorer i reguljära uttryck stöds för närvarande inte.
+634|Exempel för `UpdateCheckMode: Tags`:
+635|Flutter-app med `pubspec.yaml` i förrådets rot
+636|Använd Git-taggen som versionsnamn
+637|Ett reguljärt uttryck för att hämta versionsnamnet från taggen kan anges valfritt
+638|Om ingen fil för versionskoden har angetts kan kod och namn hämtas från taggen
+639|Obs! Använd enkla citattecken runt hela värdet om du lämnar `vercode-location` tomt
+640|Exempel för `UpdateCheckMode: HTTP`:
+644|Det [versionsnamn](https://developer.android.com/guide/topics/manifest/manifest-element.html#vname) som hör till den rekommenderade utgåvan. Det kan finnas nyare versioner av appen, till exempel instabila versioner, och det finns nästan säkert äldre. Detta bör vara den version som rekommenderas för allmän användning. Om källkoden för den aktuella versionen saknas eller om ofria bibliotek används bör detta helst vara den senaste version som fortfarande är fri. Det kan ändå vara praktiskt att behålla den automatiska uppdateringskontrollen. Se [_NoSourceSince_](#NoSourceSince).
+645|Det här fältet uppdateras normalt automatiskt. Se [_UpdateCheckMode_](#UpdateCheckMode).
+647|Den [versionskod](https://developer.android.com/guide/topics/manifest/manifest-element.html#vcode) som motsvarar fältet [_CurrentVersion_](#CurrentVersion). Båda fälten måste vara korrekta och stämma överens, även om det är den aktuella versionskoden som Android använder för att avgöra versionsordningen och F-Droid-klienten använder för att avgöra vilken version som bör rekommenderas.
+648|Om fältet inte anges rekommenderar klienterna den högsta version de kan, som om _CurrentVersionCode_ vore oändligt.
+650|Om källkoden saknas för den [_CurrentVersion_](#CurrentVersion) som ursprungsprojektet anger, eller om ofria delar har införts, anger detta den första version som började sakna källkod. Appar där källkoden bara saknas för en eller några versioner men finns för nyare versioner ska inte räknas hit. Fältet är avsett att visa vilka appar som för närvarande inte distribuerar källkod och sedan när.
+651|Utgångna eller borttagna fält
+653|Kommaseparerad lista över app-ID:n som den här appen tillhandahåller. Fältet var bara ett utkast och användes aldrig till något. Det stöddes aldrig i vare sig _index-v1.json_ eller _.yml_-metadatafiler.
+654|Konfigurera byggservern
+655|F-Droids byggserver isolerar byggena för varje paket i en ren, isolerad och säker tillfällig virtuell maskin. Att bygga tusentals appar, särskilt med automatiserade eller obevakade processer, kan betraktas som riskfyllt ur säkerhetssynpunkt. Det gäller i ännu högre grad när byggresultaten också distribueras brett och halvautomatiskt, till exempel med meddelandet att uppdateringar finns tillgängliga.
+656|Anta att ett källkodsförråd hos ursprungsprojektet har komprometterats. Här är några saker som en angripare skulle kunna göra i ett sådant läge.
+657|Använda anpassade byggsteg för att köra i stort sett vad som helst som den användare som utför bygget.
+658|Komma åt nyckellagret.
+659|Ändra byggda APK-filer eller källkodsarkiv för andra appar i förrådet.
+660|Ändra metadata för andra appar i förrådet, inklusive byggskript som också kan köra godtycklig kod.
+661|Genom fullständig isolering begränsas följderna åtminstone till den berörda appen. Byggmiljön är både ny för varje bygge och kastas bort efteråt, och den är dessutom helt isolerad från signeringsmiljön.
+662|Utöver säkerhetsfrågorna finns appar som har ovanliga krav, till exempel äldre NDK-versioner. Det vore opraktiskt, eller åtminstone mycket rörigt, att ändra och återställa SDK på ett system för flera ändamål. I en tillfällig virtuell engångsmaskin går det däremot att göra sådana ändringar.
+663|Utöver den uppenbara fördelen med en standardiserad och helt reproducerbar byggmiljö gör detta det möjligt att anpassa byggmiljöer för särskilda appar.
+664|Översikt över konfigurationen
