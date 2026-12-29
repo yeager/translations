@@ -3,7 +3,6 @@ settings-updates-standard-ready = Versionen av Luft utan NVIDIA:s drivrutin är 
 settings-updates-variant-standard = Ta bort NVIDIA:s drivrutin
 settings-about-problem-log = Luft sparar hela loggen från den sessionen om du vill rapportera problemet till NVIDIA.
 settings-region-language-description = Skrivbordet och Lufts appar byter språk direkt
-settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med databegränsning
 settings-accounts-kept =
     { $count ->
         [one] { $count } objekt sparat, resten hämtas när objekten öppnas

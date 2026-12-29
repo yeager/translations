@@ -598,3 +598,7 @@ Reviewed CLI permission and trust messages against their usage, clarified when p
 ### Schelf permission and interface review
 
 Reviewed the remaining Schelf labels against their English patterns and selected implementation contexts. Corrected permission timing, release promotion, replacement prompts and technical instructions. qa/local-review-deltas.tsv compares the local catalog with the closed proposal, including earlier changes. These corrections await Babblebird submission.
+
+### Local review against the public editor
+
+The latest comparison uses the archived local catalog, including the recent Schelf edits. It found 8,736 matches, 61 differing saved values and 1,586 missing values across Luft and Roof. See qa/live-local-summary.json and qa/live-local-differences.tsv. The existing wording for metered connections and WireGuard public keys was retained after checking its meaning and consistency. The local-review-deltas file escapes embedded newlines and tabs.

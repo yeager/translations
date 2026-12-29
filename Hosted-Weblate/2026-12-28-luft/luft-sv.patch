@@ -527,19 +527,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  
  settings-network-general = Allmänt
  settings-network-autoconnect = Anslut automatiskt
-@@ -110,15 +126,17 @@
- settings-network-autoconnect-other = Anslut när den är tillgänglig
- settings-network-all-users = Tillgänglig för alla
-     .description = Alla som loggar in här kan använda den
--settings-network-metered = Anslutning med datapriser
-+settings-network-metered = Databegränsad anslutning
- settings-network-metered-automatic = Identifiera automatiskt
--settings-network-metered-yes = Med datapriser
--settings-network-metered-no = Utan datapriser
-+settings-network-metered-yes = Databegränsad
-+settings-network-metered-no = Inte databegränsad
- 
- settings-network-security = Säkerhet
+@@ -119,6 +135,8 @@
  settings-network-security-type = Säkerhetstyp
  
  settings-network-advanced = Avancerat
@@ -667,7 +655,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  ## Network: VPN
  
  settings-network-vpn = VPN
-@@ -235,42 +336,51 @@
+@@ -235,7 +336,9 @@
  settings-network-vpn-import = Importera från en fil
      .description = WireGuard, OpenVPN och andra VPN-konfigurationsfiler
  settings-network-vpn-importing = Importerar
@@ -676,18 +664,8 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
 +    .description = Med nycklarna och servern från din leverantör
  settings-network-wireguard-dialog = Du får uppgifterna från din VPN-leverantör eller av den som äger servern.
  settings-network-wireguard-name-example = Hemma-VPN
--settings-network-wireguard-public-key = Offentlig nyckel { $key }
--settings-network-wireguard-public-key-pending = Den offentliga nyckeln att dela visas här
--settings-network-wireguard-copy = Kopiera offentlig nyckel
-+settings-network-wireguard-public-key = Publik nyckel { $key }
-+settings-network-wireguard-public-key-pending = Den publika nyckeln visas här så att du kan dela den
-+settings-network-wireguard-copy = Kopiera publik nyckel
- settings-network-wireguard-copied = Kopierad
- settings-network-wireguard-generate = Skapa en ny nyckel
- settings-network-wireguard-addresses = Datorns adresser i VPN-nätverket
--settings-network-wireguard-server-key = Serverns offentliga nyckel
-+settings-network-wireguard-server-key = Serverns publika nyckel
- settings-network-wireguard-endpoint = Serveradress
+ settings-network-wireguard-public-key = Offentlig nyckel { $key }
+@@ -249,8 +352,13 @@
  settings-network-wireguard-allowed-ips = Tillåtna IP-adresser
      .description = Trafik till de här intervallen går genom VPN-nätverket
  settings-network-wireguard-preshared-key = I förväg delad nyckel
@@ -703,10 +681,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
      .placeholder = Valfritt, i sekunder
  settings-network-wireguard-add = Lägg till
  settings-network-wireguard-adding = Lägger till
- settings-network-wireguard-error-private-key = Ange eller skapa en privat nyckel
- settings-network-wireguard-error-addresses = Ange minst en adress
--settings-network-wireguard-error-server-key = Ange serverns offentliga nyckel
-+settings-network-wireguard-error-server-key = Ange serverns publika nyckel
+@@ -260,17 +368,19 @@
  settings-network-wireguard-error-endpoint = Ange serverns adress och port
  settings-network-wireguard-error-allowed-ips = Ange minst ett intervall
  settings-network-wireguard-error-keepalive = Ange ett antal sekunder
@@ -5576,15 +5551,6 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
  check-fast-startup-off = Snabbstart är av
  check-fast-startup-off-detail = Windows stängs av helt.
  check-secure-boot-on = Secure Boot är på
-@@ -79,7 +79,7 @@
- check-firmware-key-f10 = F10
- check-firmware-key-f2-or-delete = F2 eller Delete
- check-firmware-key-delete = Delete
--check-firmware-key-volume-up = volymknappen upp
-+check-firmware-key-volume-up = volym upp
- 
- ## More of the computer's hardware
- 
 @@ -88,21 +88,23 @@
  check-tpm-missing-detail = Om du krypterar Luft frågar det efter en lösenfras varje gång det startar.
  check-graphics = Grafik
@@ -11843,7 +11809,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-about-other-system = Ta bort det för att ge dess { $size } till Luft
  settings-about-remove = Ta bort
  settings-about-software = Programvara
-@@ -195,35 +268,61 @@
+@@ -195,23 +268,48 @@
  settings-about-problem-emergency = { $when }. Datorn var tvungen att starta om utan att vänta på appar.
  settings-about-problem-help = Det här kan hjälpa
  settings-about-problem-what = Vad som hände
@@ -11894,12 +11860,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-accounts-online = Onlinekonton
  
  ## Accounts: an account's row
- 
- settings-accounts-sign-in-again-needed = Logga in igen för att fortsätta använda det
--settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med datapriser
-+settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med databegränsning
- settings-accounts-paused-battery = Synkroniseringen är pausad medan batterinivån är låg
- settings-accounts-connecting = Ansluter
+@@ -223,7 +321,8 @@
  settings-accounts-offline = Offline
  settings-accounts-offline-kept = Offline, sparade filer finns kvar
  settings-accounts-not-connected = Inte anslutet

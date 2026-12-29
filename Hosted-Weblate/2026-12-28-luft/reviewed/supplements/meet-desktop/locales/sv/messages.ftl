@@ -79,7 +79,7 @@ check-firmware-key-f2 = F2
 check-firmware-key-f10 = F10
 check-firmware-key-f2-or-delete = F2 eller Delete
 check-firmware-key-delete = Delete
-check-firmware-key-volume-up = volym upp
+check-firmware-key-volume-up = volymknappen upp
 
 ## More of the computer's hardware
 

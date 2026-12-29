@@ -315,7 +315,7 @@ settings-accounts-online = Onlinekonton
 ## Accounts: an account's row
 
 settings-accounts-sign-in-again-needed = Logga in igen för att fortsätta använda det
-settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med databegränsning
+settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med datapriser
 settings-accounts-paused-battery = Synkroniseringen är pausad medan batterinivån är låg
 settings-accounts-connecting = Ansluter
 settings-accounts-offline = Offline
