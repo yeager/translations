@@ -472,3 +472,5 @@ Läsvyn bekräftar 265 översättningar av Daniel Nylander i Barometer. Samtliga
 ### Easel, fortsatt inskickning
 
 Läsvyn bekräftar 255 tidigare saknade översättningar av Daniel Nylander, jämförda med lokala Fluent-värden i qa/easel-live-verified.tsv. I Easel återstår 156 saknade strängar. Totalt återstår 2 931 i Luft enligt senaste läsningen. De återstående lokala förslagen är ännu inte verifierat publicerade.
+
+Easel är nu komplett i Babblebirds läsvy. Alla 411 värden jämfördes med de lokala Fluent-värdena utan avvikelser. Se qa/easel-live-verified.tsv. Totalt återstår 2 775 strängar i Luft.
