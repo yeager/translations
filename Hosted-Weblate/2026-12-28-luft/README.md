@@ -396,3 +396,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Utseendeinställningar
 161 källsträngar jämförda med originalet. Mappnamn och intervallval korrigerades enligt källkoden. Se `qa/settings-look-and-feel-local-language-review.tsv`.
+
+### Appförfrågningar
+150 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/prompts-and-app-requests-local-language-review.tsv`.
