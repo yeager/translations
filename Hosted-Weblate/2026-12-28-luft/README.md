@@ -582,3 +582,7 @@ The public snapshot matches 8,760 reviewed values with no differing saved values
 ### Official delivery correction
 
 The duplicate proposal PR #23 was closed. Luft #22 and Roof #1 are both opened by the Babblebird app and remain the official delivery PRs. The local proposal is retained as review material. The public editor now matches 8,791 values with no differing saved values, including 344/723 Rover, 532/532 Disks and 57/1,270 Schelf. 1,592 remain missing from the public editor. No deployment is implied.
+
+### Further Rover language review
+
+The rename options now describe title case and case-sensitive matching in Swedish, checked against the rename implementation. The Google sign-in message names Google Drive explicitly. These three corrections are local proposals pending Babblebird saves. The editor returned a save error and the project page returned HTTP 500. The latest independently verified public snapshot matches 8,797 values, with 1,586 missing.
