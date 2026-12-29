@@ -357,3 +357,5 @@ Hefts samtliga 345 poster har nu en svensk översättning i Babblebirds offentli
 Flatbeds samtliga 116 poster har nu en svensk översättning i Babblebirds offentliga katalog. Den senaste inventeringen för hela Luft visar 5 155 översatta, 38 markerade för granskning och 5 190 saknade poster. Se qa/babblebird/flatbed-live-round.tsv och flatbed-final-round.tsv.
 
 Magpies samtliga 169 poster har nu en svensk översättning i Babblebirds offentliga katalog. Den senaste inventeringen för hela Luft visar 5 274 översatta, 38 markerade för granskning och 5 071 saknade poster. Se qa/babblebird/magpie-live-round.tsv för den verifierade omgången. De nästlade pluralvalen kontrollerades efter sparandet.
+
+Tolv ytterligare texter för integritet och kraschrapporter har sparats och verifierats i Babblebird. Inventeringen visar 5 286 översatta, 38 markerade för granskning och 5 059 saknade av 10 383 poster. Se qa/babblebird/protection-live-round.tsv.
