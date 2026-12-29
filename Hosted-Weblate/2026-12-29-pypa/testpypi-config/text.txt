@@ -1,0 +1,34 @@
+Virtuella miljöer
+``TestPyPI`` är en separat instans av :term:`Python Package Index (PyPI)` där du kan prova distributionsverktygen och processen utan att riskera att påverka det riktiga indexet. TestPyPI finns på `test.pypi.org <https://test.pypi.org>`_
+Registrera ditt konto
+Eftersom TestPyPI har en separat databas från det ordinarie PyPI behöver du ett särskilt användarkonto för TestPyPI. Gå till https://test.pypi.org/account/register/ för att registrera ditt konto.
+Databasen för TestPyPI kan rensas med jämna mellanrum, så det är inte ovanligt att användarkonton tas bort.
+Använda TestPyPI med Twine
+Du kan ladda upp dina distributioner till TestPyPI med :ref:`twine` genom att ange flaggan ``--repository``:
+Du kan se om paketet har laddats upp genom att gå till adressen ``https://test.pypi.org/project/<sampleproject>``, där ``sampleproject`` är namnet på projektet du laddade upp. Det kan ta en minut eller två innan projektet visas på webbplatsen.
+Använda TestPyPI med pip
+Du kan be :ref:`pip` ladda ned paket från TestPyPI i stället för PyPI genom att ange flaggan ``--index-url``:
+Om du vill tillåta att pip även laddar ned paket från PyPI kan du ange ``--extra-index-url`` så att den pekar på PyPI. Det är användbart när paketet du testar har beroenden:
+Konfigurera TestPyPI i :file:`.pypirc`
+Om du vill slippa ange användarnamn och lösenord varje gång kan du konfigurera TestPyPI i :file:`$HOME/.pypirc`:
+Skriva din ``pyproject.toml``
+``pyproject.toml`` är en konfigurationsfil som används av paketeringsverktyg och andra verktyg, exempelvis kodgranskare och typkontrollverktyg. Det finns tre möjliga TOML-tabeller i filen.
+Tabellen ``[build-system]`` rekommenderas **starkt**. Där kan du ange vilken :term:`byggmotor <build backend>` du använder och vilka andra beroenden som behövs för att bygga projektet.
+Tabellen ``[project]`` är det format som de flesta byggmotorer använder för att ange projektets grundläggande metadata, exempelvis beroenden och ditt namn.
+Tabellen ``[tool]`` har verktygsspecifika undertabeller, exempelvis ``[tool.hatch]``, ``[tool.black]`` och ``[tool.mypy]``. Här berör vi bara tabellen kort eftersom varje verktyg definierar dess innehåll. Se respektive verktygs dokumentation för vad den kan innehålla.
+Tabellen ``[build-system]`` bör alltid finnas med, oavsett vilken byggmotor du använder (``[build-system]`` *definierar* byggverktyget du använder).
+Tabellen ``[project]`` förstås däremot av *de flesta* byggmotorer, men vissa använder ett annat format.
+Ett tydligt undantag är Poetry_, som före version 2.0 (utgiven den 5 januari 2025) använde tabellen ``[tool.poetry]`` i stället för ``[project]``. Från och med version 2.0 stöds båda. Byggmotorn setuptools_ stöder också både tabellen ``[project]`` och det äldre formatet i ``setup.cfg`` eller ``setup.py``.
+För nya projekt bör du använda tabellen ``[project]`` och bara behålla ``setup.py`` om viss programmatisk konfiguration behövs, exempelvis för att bygga C-tillägg. Formaten med ``setup.cfg`` och ``setup.py`` är dock fortfarande giltiga. Se :ref:`setup-py-deprecated`.
+Ange byggmotorn
+Tabellen ``[build-system]`` innehåller en nyckel ``build-backend`` som anger vilken byggmotor som ska användas. Den innehåller också nyckeln ``requires``, en lista över beroenden som behövs för att bygga projektet. Vanligtvis räcker själva byggmotorpaketet, men listan kan även innehålla ytterligare beroenden. Du kan också begränsa versionerna, exempelvis ``requires = ["setuptools >= 61.0"]``.
+Vanligtvis kopierar du bara det som dokumentationen för byggmotorn föreslår (efter att du :ref:`valt byggmotor <choosing-build-backend>`). Här är värdena för några vanliga byggmotorer:
+Statiska och dynamiska metadata
+Resten av guiden ägnas åt tabellen ``[project]``.
+Oftast skriver du värdet för ett fält i ``[project]`` direkt. Exempelvis ``requires-python = ">= 3.8"`` eller ``version = "1.0"``.
+I vissa fall är det dock användbart att låta byggmotorn beräkna metadatan åt dig. Många byggmotorer kan till exempel läsa versionen från ett ``__version__``-attribut i koden, en Git-tagg eller liknande. Då bör du markera fältet som dynamiskt, till exempel så här:
+När ett fält är dynamiskt ansvarar byggmotorn för att fylla i det. Se dokumentationen för byggmotorn för att lära dig hur det går till.
+Grundläggande information
+``name``
+Ange projektets namn på PyPI. Fältet är obligatoriskt och är det enda fält som inte kan markeras som dynamiskt.
+Projektnamnet måste bestå av ASCII-bokstäver, siffror, understreck "``_``", bindestreck "``-``" och punkter "``.``". Det får inte börja eller sluta med understreck, bindestreck eller punkt.
