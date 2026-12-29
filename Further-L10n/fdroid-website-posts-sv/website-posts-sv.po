@@ -45419,6 +45419,10 @@ msgid ""
 "Kotlin multi-platform, so they can be used outside Android as well.  For "
 "example, you could use them to write a command line or even an iOS client."
 msgstr ""
+"Hittills har vi publicerat tre bibliotek. Två av dem är skrivna för Kotlin "
+"Multiplatform och kan därför användas även utanför Android. Du kan till "
+"exempel använda dem för att skriva ett kommandoradsverktyg eller till och "
+"med en iOS-klient."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45428,12 +45432,15 @@ msgid ""
 "README](https://gitlab.com/fdroid/fdroidclient/-/tree/master/libs#f-droid-"
 "libraries)  for how to include them in your project."
 msgstr ""
+"I [deras "
+"README](https://gitlab.com/fdroid/fdroidclient/-/tree/master/libs#f-droid-"
+"libraries) kan du läsa hur du tar med dem i ditt projekt."
 
 #. type: Title ###
 #: _posts/2023-05-02-three-client-libraries.md
 #, markdown-text, no-wrap
 msgid "Download library"
-msgstr ""
+msgstr "Hämtningsbiblioteket"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45444,6 +45451,10 @@ msgid ""
 " repository mirrors and takes care of the special HTTP cases that an F-Droid"
 " client can encounter."
 msgstr ""
+"Det här biblioteket innehåller allt som behövs för att hämta F-Droid-förråd "
+"och de APK-filer och bilder som ingår i dem. Det hanterar återupptagning av "
+"hämtningar, förrådsspeglar och de särskilda HTTP-fall som en F-Droid-klient "
+"kan stöta på."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45455,6 +45466,11 @@ msgid ""
 "use.  If you use Glide as an image loader, it also comes with a special "
 "`ModelLoader` to be used with Glide."
 msgstr ""
+"Android-versionen av biblioteket avvisar också TLS-versioner äldre än 1.2 "
+"och svaga chiffersviter. Den förhindrar DNS-läckor när Tor används som proxy"
+" och har en kort tidsgräns för TLS-sessioner för att förhindra spårning och "
+"återanvändning av nycklar. Om du använder Glide för att läsa in bilder ingår"
+" också en särskild `ModelLoader` för Glide."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45466,12 +45482,17 @@ msgid ""
 "library](https://gitlab.com/fdroid/fdroidclient/-/merge_requests/1083)  for "
 "an example."
 msgstr ""
+"Mer information finns i [API-"
+"dokumentationen](https://fdroid.gitlab.io/fdroidclient/libs/download/). Se "
+"[hur F-Droid gick över till "
+"hämtningsbiblioteket](https://gitlab.com/fdroid/fdroidclient/-/merge_requests/1083)"
+" för ett exempel."
 
 #. type: Title ###
 #: _posts/2023-05-02-three-client-libraries.md
 #, markdown-text, no-wrap
 msgid "Index library"
-msgstr ""
+msgstr "Indexbiblioteket"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45484,6 +45505,12 @@ msgid ""
 "Both versions have a signature verifier, so you can always make sure that "
 "the repository is properly signed before working with its data."
 msgstr ""
+"Det plattformsoberoende indexbiblioteket ger dig allt du behöver för att "
+"hantera F-Droid-förrådens index. Det finns förstås en tolk som läser indexen"
+" och representerar dem internt. För version 1-index finns också en skapare "
+"som F-Droid använder för sina egna förråd för utbyte i närheten. Båda "
+"versionerna har en signaturkontroll, så att du alltid kan försäkra dig om "
+"att förrådet är korrekt signerat innan du arbetar med dess data."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45498,6 +45525,14 @@ msgid ""
 "work only with the version 2 format internally, the library features an "
 "index converter which can convert version 1 format into version 2."
 msgstr ""
+"Utöver grunderna har biblioteket många användbara klasser som hjälper dig "
+"att välja bästa översättning utifrån användarens språkinställningar, "
+"kontrollera om en app är kompatibel med den aktuella enheten och kontrollera"
+" om en uppdatering av en app finns i förrådsindexet. Det finns klasser för "
+"att bearbeta indexdata som strömmar, så att du slipper läsa in hela indexet "
+"i minnet, vilket kan vara ett problem på enheter med lite arbetsminne. Om du"
+" föredrar att bara arbeta med version 2-formatet internt har biblioteket en "
+"indexkonverterare som kan omvandla version 1-formatet till version 2."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45507,6 +45542,9 @@ msgid ""
 "helpful classes for this, so they don't have to re-invent the wheel "
 "themselves."
 msgstr ""
+"F-Droid-klienter som vill använda differensuppdateringar i version 2 har "
+"också nytta av särskilda klasser för detta, så att de slipper utveckla egna "
+"lösningar."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45517,12 +45555,17 @@ msgid ""
 "library](https://gitlab.com/fdroid/fdroidclient/-/merge_requests/1120)  for "
 "an example."
 msgstr ""
+"Mer information finns i [API-"
+"dokumentationen](https://fdroid.gitlab.io/fdroidclient/libs/index/). Se [hur"
+" F-Droid gick över till "
+"indexbiblioteket](https://gitlab.com/fdroid/fdroidclient/-/merge_requests/1120)"
+" för ett exempel."
 
 #. type: Title ###
 #: _posts/2023-05-02-three-client-libraries.md
 #, markdown-text, no-wrap
 msgid "Database library"
-msgstr ""
+msgstr "Databasbiblioteket"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45534,6 +45577,11 @@ msgid ""
 " for them.  Under the hood, it uses a Room database which in turn uses "
 "sqlite."
 msgstr ""
+"Om du behöver spara information om F-Droid-förråd beständigt i din Android-"
+"app är det här biblioteket för dig. Det lagrar F-Droid-relaterad information"
+" som förråd, appar och deras versioner. Du kan sedan ställa frågor mot "
+"databasen och söka efter dem. Under huven används en Room-databas som i sin "
+"tur använder SQLite."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45544,6 +45592,9 @@ msgid ""
 "the internet (using the downloader library)  can be streamed directly into "
 "the database."
 msgstr ""
+"Utöver databasklasserna innehåller biblioteket för närvarande också klasser "
+"för att uppdatera förråd, så att information som hämtats från internet med "
+"hämtningsbiblioteket kan strömmas direkt till databasen."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45555,12 +45606,17 @@ msgid ""
 "library](https://gitlab.com/fdroid/fdroidclient/-/merge_requests/1135)  for "
 "an example."
 msgstr ""
+"Mer information finns i [API-"
+"dokumentationen](https://fdroid.gitlab.io/fdroidclient/libs/database/). Se "
+"[hur F-Droid gick över till "
+"databasbiblioteket](https://gitlab.com/fdroid/fdroidclient/-/merge_requests/1135)"
+" för ett exempel."
 
 #. type: Title ##
 #: _posts/2023-05-02-three-client-libraries.md
 #, markdown-text, no-wrap
 msgid "CalyxOS"
-msgstr ""
+msgstr "CalyxOS"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45571,6 +45627,10 @@ msgid ""
 "their development effort on the apps themselves and don't need to re-"
 "implement the F-Droid related bits."
 msgstr ""
+"Den första kända användaren av de nya biblioteken är CalyxOS, som redan "
+"använder dem i två av sina appar. Tack vare biblioteken kan de koncentrera "
+"utvecklingsarbetet på själva apparna och slipper implementera F-Droid-"
+"delarna på nytt."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45583,6 +45643,12 @@ msgid ""
 "repository in the internet without needing to ship APKs as part of their ROM"
 " keeping its size minimal."
 msgstr ""
+"Den första appen används som en del av installationsguiden som visas efter "
+"den första installationen. Den låter användaren välja att installera "
+"ytterligare appar, så att de inte behöver följa med som systemappar som inte"
+" kan tas bort. Fördelen för CalyxOS är att apparna kan hämtas från ett "
+"F-Droid-förråd på internet utan att APK-filerna behöver ingå i "
+"systemavbildningen, vilket håller dess storlek nere."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45593,6 +45659,10 @@ msgid ""
 "  to get an index representation from a file, making use of the index "
 "library:"
 msgstr ""
+"Det här är [deras "
+"metod](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/-/blob/e78b4e/shared/src/main/java/org/calyxos/lupin/RepoHelper.kt#L83-88)"
+" för att med indexbiblioteket hämta en intern representation av indexet från"
+" en fil"
 
 #. type: Fenced code block (kotlin)
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45602,6 +45672,9 @@ msgid ""
 "    IndexParser.parseV2(inputStream)\n"
 "}\n"
 msgstr ""
+"fun getIndex(file: File): IndexV2 = file.inputStream().use { inputStream ->\n"
+"    IndexParser.parseV2(inputStream)\n"
+"}\n"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45611,6 +45684,10 @@ msgid ""
 " a minimal UI, its main purpose is to regularly check for updates and "
 "install them in the background, once available."
 msgstr ""
+"Den andra appen använder F-Droid för att hålla sina egna viktiga appar "
+"uppdaterade. Med ett minimalt gränssnitt är huvudsyftet att regelbundet söka"
+" efter uppdateringar och installera dem i bakgrunden när de finns "
+"tillgängliga."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45619,6 +45696,8 @@ msgid ""
 "The app makes use of the `UpdateChecker` of the index library to check if "
 "updates are available:"
 msgstr ""
+"Appen använder `UpdateChecker` från indexbiblioteket för att kontrollera om "
+"det finns uppdateringar"
 
 #. type: Fenced code block (kotlin)
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45629,6 +45708,10 @@ msgid ""
 "    return updateChecker.getUpdate(packageVersions, packageInfo)\n"
 "}\n"
 msgstr ""
+"private fun getUpdate(packageName: String, packageVersions: List<PackageVersionV2>): PackageVersionV2? {\n"
+"    val packageInfo = packageManager.getPackageInfo(packageName, GET_SIGNATURES)\n"
+"    return updateChecker.getUpdate(packageVersions, packageInfo)\n"
+"}\n"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45637,6 +45720,8 @@ msgid ""
 "([Full code "
 "example](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/-/blob/e78b4e/updater/src/main/java/org/calyxos/lupin/updater/UpdateManager.kt#L154-168))"
 msgstr ""
+"([Fullständigt "
+"kodexempel](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/-/blob/e78b4e/updater/src/main/java/org/calyxos/lupin/updater/UpdateManager.kt#L154-168))"
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45646,6 +45731,10 @@ msgid ""
 "apps](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/) don't need "
 "to persist any data, so they only use the download and the index library."
 msgstr ""
+"[Ingen av dessa "
+"appar](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/) behöver "
+"lagra några data beständigt, så de använder bara hämtnings- och "
+"indexbiblioteken."
 
 #. type: Plain text
 #: _posts/2023-05-02-three-client-libraries.md
@@ -45654,12 +45743,14 @@ msgid ""
 "_The library work was funded by the [FFDW-DVD grant]({% post_url "
 "2022-02-05-decentralizing-distribution %})_"
 msgstr ""
+"_Biblioteksarbetet finansierades av [FFDW-DVD-anslaget]({% post_url "
+"2022-02-05-decentralizing-distribution %})_"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-06-16-progessive-web-client.md
 #, no-wrap
 msgid "Progressive web-app client for F-Droid"
-msgstr ""
+msgstr "Progressiv webbapp som klient för F-Droid"
 
 #. type: Plain text
 #: _posts/2023-06-16-progessive-web-client.md
@@ -45675,6 +45766,15 @@ msgid ""
 "connect to Google servers, and we couldn't figure out how to make the app "
 "GDPR compliant just yet."
 msgstr ""
+"Vi har skapat en prototyp till en progressiv [webbapp för att bläddra i "
+"F-Droid-förråd](https://gitlab.com/uniqx/fdroid-webdash). Den är byggd med "
+"[Flutter](https://flutter.dev/), som fungerar mycket bra för snabba "
+"utvecklingscykler. Det gör också att vi kan ge den samma utseende och känsla"
+" som en modern Android-app. Nackdelen är att webbappen är ganska stor (cirka"
+" 10 MB). Beroende på internetanslutningens hastighet kan den därför ta en "
+"stund att läsa in första gången. Flutter är också känt för att försöka "
+"ansluta till Googles servrar, och vi har ännu inte lyckats göra appen "
+"förenlig med GDPR."
 
 #. type: Plain text
 #: _posts/2023-06-16-progessive-web-client.md
@@ -45687,6 +45787,13 @@ msgid ""
 "to your F-Droid client; Browsing and searching for apps; Displaying app "
 "details and app downloads."
 msgstr ""
+"Eftersom det bara är en tidig prototyp är den långt ifrån lika komplett som "
+"[vår officiella Android-"
+"app](https://f-droid.org/packages/org.fdroid.fdroid/). Just nu har den bara "
+"några av de mest grundläggande funktionerna. Den visar grundläggande "
+"information om förråd, erbjuder en länk eller QR-kod för att lägga till "
+"förrådet i F-Droid-klienten, låter dig bläddra bland och söka efter appar "
+"samt visar appdetaljer och nedladdningar."
 
 #. type: Plain text
 #: _posts/2023-06-16-progessive-web-client.md
@@ -45698,6 +45805,11 @@ msgid ""
 "option for deploying it automatically to our tools for managing F-Droid "
 "repositories."
 msgstr ""
+"F-Droid-förråden själva driftsätts som webbplatser. Det går därför att lägga"
+" ut webbappen i vilket F-Droid-förråd som helst och omedelbart göra det "
+"möjligt att bläddra i förrådet på webben. Vi överväger att lägga till ett "
+"alternativ för automatisk driftsättning i våra verktyg för att hantera "
+"F-Droid-förråd."
 
 #. type: Plain text
 #: _posts/2023-06-16-progessive-web-client.md
@@ -45712,6 +45824,15 @@ msgid ""
 "everywhere, even on proprietary platforms like iOS, F-Droid will only ship "
 "on platforms that can be free software, like Android."
 msgstr ""
+"Verktygen som driver F-Droid-gemenskapen kan enkelt användas på andra "
+"plattformar som iOS. Vårt team tog fram en "
+"[experimentell](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1275)"
+" lösning för att distribuera iOS-appar via F-Droid-förråd. Vår nya "
+"progressiva webbapp ger alltså möjlighet att undersöka hur F-Droid skulle "
+"kunna ge iOS-användare en liten smak av frihet. Vi hoppas kunna bidra till "
+"att fri programvara sprids överallt, även på proprietära plattformar som "
+"iOS. F-Droid distribueras dock bara på plattformar där det kan vara fri "
+"programvara, som Android."
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2023-07-15-community-controlled-backup-ceremony.md
