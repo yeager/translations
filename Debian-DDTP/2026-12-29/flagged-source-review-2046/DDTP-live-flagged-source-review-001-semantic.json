@@ -1,0 +1,188 @@
+{
+  "batch_sha256": "c837baab883c8c790775cce4bb7ce38ea5cc045de84fda6502b478b173a6773e",
+  "model": "qwen3-local",
+  "method": "two local source comparison prompts",
+  "checked_at": 1798573459.7151737,
+  "rows": [
+    {
+      "package": "fonts-crosextra-carlito",
+      "source_sha256": "61497808bdc5a0bd20c4df66fe3ec3119312fe744ab537a8056fec9f87ed9b05",
+      "candidate_sha256": "1e2043e145df1de7bfb57132754c5ad0cf89bea8255949560f8f6b7d1c83936d",
+      "first": [
+        {
+          "index": 0,
+          "verdict": "incorrect",
+          "reason": "\"Sans-serif\" translated as \"linjärt\" is wrong; should be \"sans-serif\" or \"sans serif\". \"Linjärt\""
+        },
+        {
+          "index": 1,
+          "verdict": "uncertain",
+          "reason": "Lato mentioned in English but not in Swedish; missing reference to base font"
+        }
+      ],
+      "second": [
+        {
+          "index": 0,
+          "verdict": "incorrect",
+          "reason": "Swedish says 'linjärt teckensnitt' (linear font), but English says 'sans-serif'. 'Linjärt' ≠ 'sä"
+        },
+        {
+          "index": 1,
+          "verdict": "equivalent",
+          "reason": "All claims match: metrics, styles, coverage, glyph count, base font (Lato), and sans-serif type."
+        }
+      ],
+      "verdict": "needs_check"
+    },
+    {
+      "package": "python3-yarl",
+      "source_sha256": "3babd96f17aa7e3e61f48be6d737a1663b397b48bb1341164775898d7cc9563f",
+      "candidate_sha256": "0e6f14f1ff63eeff7ed43117378f56af0657a1ded77bde33affc7f4fe3d26619",
+      "first": [
+        {
+          "index": 0,
+          "verdict": "equivalent",
+          "reason": "Ytterligare ett URL-bibliotek för Python matchar original"
+        },
+        {
+          "index": 1,
+          "verdict": "equivalent",
+          "reason": "En URL konstrueras från en `str`: korrekt och synonymer används"
+        },
+        {
+          "index": 2,
+          "verdict": "equivalent",
+          "reason": "Kodexempel översatt korrekt, inklusive kommandon och utdata"
+        },
+        {
+          "index": 3,
+          "verdict": "equivalent",
+          "reason": "Alla URL-delar och egenskaper korrekt översatta"
+        },
+        {
+          "index": 4,
+          "verdict": "equivalent",
+          "reason": "Alla egenskaper och värden korrekt översatta, inklusive MultiDictProxy"
+        },
+        {
+          "index": 5,
+          "verdict": "equivalent",
+          "reason": "Alla URL-manipulationer ger nytt objekt – korrekt översatt"
+        },
+        {
+          "index": 6,
+          "verdict": "equivalent",
+          "reason": "Path-kombination med / korrekt och syntaxen bevaras"
+        },
+        {
+          "index": 7,
+          "verdict": "equivalent",
+          "reason": "Automatisk kodning och kanonisk representation korrekt"
+        },
+        {
+          "index": 8,
+          "verdict": "incorrect",
+          "reason": "Ð¿ÑƒÑ‚ÑŒ → путь: felaktig kodning, saknar procentkodning"
+        },
+        {
+          "index": 9,
+          "verdict": "equivalent",
+          "reason": "Avkodning och raw_ korrekt förklarad"
+        },
+        {
+          "index": 10,
+          "verdict": "incorrect",
+          "reason": "Ð¿ÑƒÑ‚ÑŒ → путь: felaktig avkodning, saknar procentkodning"
+        },
+        {
+          "index": 11,
+          "verdict": "equivalent",
+          "reason": "raw_path korrekt, procentkodning bevaras"
+        },
+        {
+          "index": 12,
+          "verdict": "equivalent",
+          "reason": "human_repr() korrekt översatt"
+        },
+        {
+          "index": 13,
+          "verdict": "incorrect",
+          "reason": "Ð¿ÑƒÑ‚ÑŒ → путь: felaktig avkodning, saknar procentkodning"
+        }
+      ],
+      "second": [
+        {
+          "index": 0,
+          "verdict": "equivalent",
+          "reason": "Ytterligare ett URL-bibliotek för Python korrekt och synonymer matchar"
+        },
+        {
+          "index": 1,
+          "verdict": "equivalent",
+          "reason": "En URL konstrueras från en `str`: korrekt och direkt motsvarar"
+        },
+        {
+          "index": 2,
+          "verdict": "equivalent",
+          "reason": "Kodexempel matchar exakt, inklusive rätt sträng och syntax"
+        },
+        {
+          "index": 3,
+          "verdict": "equivalent",
+          "reason": "Alla URL-delar och egenskaper korrekt översatt, inklusive schema och fragment"
+        },
+        {
+          "index": 4,
+          "verdict": "equivalent",
+          "reason": "Egenskaper som scheme, host, path, query_string, query, fragment korrekt och exakt"
+        },
+        {
+          "index": 5,
+          "verdict": "equivalent",
+          "reason": "Alla URL-manipulationer ger nytt objekt korrekt översatt"
+        },
+        {
+          "index": 6,
+          "verdict": "equivalent",
+          "reason": "parent / 'downloads/source' korrekt och syntaxen matchar"
+        },
+        {
+          "index": 7,
+          "verdict": "equivalent",
+          "reason": "Automatisk kodning och kanonisk representation korrekt översatt"
+        },
+        {
+          "index": 8,
+          "verdict": "incorrect",
+          "reason": "URL-översättning från Ð¿ÑƒÑ‚ÑŒ till путь är felaktig, korrekt värde är %D0%BF%D1%83%D1%82%D1%8C"
+        },
+        {
+          "index": 9,
+          "verdict": "equivalent",
+          "reason": "Avkodning och raw_ korrekt förklarad och översatt"
+        },
+        {
+          "index": 10,
+          "verdict": "incorrect",
+          "reason": "path visar путь istället för Ð¿ÑƒÑ‚ÑŒ, felaktig översättning"
+        },
+        {
+          "index": 11,
+          "verdict": "equivalent",
+          "reason": "raw_path korrekt, samma kodad sträng"
+        },
+        {
+          "index": 12,
+          "verdict": "equivalent",
+          "reason": "human_repr() korrekt och synonymer matchar"
+        },
+        {
+          "index": 13,
+          "verdict": "incorrect",
+          "reason": "human_repr() visar путь istället för Ð¿ÑƒÑ‚ÑŒ, felaktig översättning"
+        }
+      ],
+      "verdict": "needs_check"
+    }
+  ]
+}
