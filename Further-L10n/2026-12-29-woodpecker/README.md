@@ -6,8 +6,11 @@ Local draft for the UI, based on the upstream English catalog in
 
 The official channel is Weblate. The component API reported
 `new_lang=contact` and the Swedish translation endpoint returned 404.
-Swedish must be enabled by the maintainers before this catalog can be
-submitted there. No GitHub translation PR was opened.
+The UI requires maintainer contact to enable Swedish. The glossary has
+`new_lang=none` and cannot add languages through the normal workflow.
+`qa/live-status.json` records the latest public API checks. Run
+`python3 check-live.py` to refresh them. The UI catalog can be submitted
+when Swedish is enabled. No GitHub translation PR was opened.
 
 ## Review
 
