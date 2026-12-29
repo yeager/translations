@@ -335,3 +335,5 @@ Ytterligare 64 poster i åtta kataloger har sparats och verifierats. Babblebird 
 Ytterligare 65 nya översättningar verifierades i den offentliga katalogen. Babblebird visar 4 549 översatta och 5 834 saknade poster. Formen i Easel är en rektangel i källkoden.
 
 Ytterligare 64 poster har översatts. Strömsparlägets beskrivning har korrigerats med stöd av schemat för glaseffekten. Babblebird visar 4 613 översatta och 5 770 saknade poster.
+
+Ytterligare 60 nya översättningar verifierades i den offentliga katalogen. Babblebird visar 4 672 översatta och 5 711 saknade poster.
