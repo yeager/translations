@@ -1,0 +1,114 @@
+Kanalområde
+Gaskanal
+Automatiskt gasområde
+Beräknar ett lämpligt gasområde utifrån värdena för Stick Center och Stick Travel.
+Använd Tx-stiftet för både sändning och mottagning. Krävs för SBUS2, F.PORT, SRXL och SRXL2.
+<p>Återställer polariteten hos mottagarens inverterade signal. Krävs bland annat för S.BUS och F.PORT.</p><p><strong>Obs:</strong> Det här alternativet stöds INTE på F4-MCU:er. Se hjälpen.</p>
+<p>Byter plats på Rx- och Tx-stiften.</p><p><strong>Obs:</strong> Det här alternativet stöds INTE på F4-MCU:er. Se hjälpen.</p>
+Detect Wiring
+<p>Provar alla kombinationer av Inverted, Half-Duplex och Pin Swap för valt protokoll och stannar så snart en kombination ger signal. Inget sparas förrän du trycker på Save på den här fliken.</p><p><strong>Obs:</strong> Spara eller förkasta alla ändringar först. Testet använder protokollet som är sparat i flygkontrollern, inte ett ännu osparat val.</p><p>Radiosändaren måste vara på och bunden till mottagaren. Ingen kabelkombination kan hittas om mottagaren saknar signal.</p><p>Funktionen är bara tillgänglig när flygkontrollern är avaktiverad. Den växlar mottagarens anslutningsinställningar i realtid och kan avbryta styrsignalen.</p>
+Spara ändringarna först. Testet använder inställningarna som är sparade i flygkontrollern, inte ett ännu osparat val.
+Avaktivera först. Kabelidentifieringen växlar mottagaranslutningen i realtid och kan inte köras när flygkontrollern är aktiverad.
+Identifiera RX-anslutning
+Steg 1 av 2 · Söker
+Steg 2 av 2 · Resultat
+Provar kombination $1 av $2 …
+Signal hittad – Inverted: $1, Half-Duplex: $2, Pin Swap: $3. Spara och starta om för att behålla inställningen, eller välj Close för att förkasta den och återställa föregående inställning.
+Ingen signal hittades med någon anslutningskombination för protokollet. Kontrollera att radiosändaren är på och bunden till mottagaren samt att protokoll och anslutningar är rätt. Försök sedan igen.
+Anslutningsidentifieringen avvisades. Den kräver ett seriellt mottagarprotokoll med tilldelad UART, och flygkontrollern måste vara avaktiverad.
+Anslutningsidentifiering stöds inte av den här versionen av den fasta programvaran.
+Kanalvärdet när spaken står i mitten. Vanligen 1500 µs eller 1520 µs.
+Spakutslag
+Största kanalvärdet för spakens utslag från mittläget.
+Aktiveringsgräns
+Flygkontrollern kan bara aktiveras när gaskanalens värde ligger under den här gränsen.
+Minsta gas · 0 %
+Gaskanalens värde vid vilket gasen räknas som 0 %.
+<p>Gaskanalens värde vid vilket gasen räknas som 0 %.</p><p><strong>Obs:</strong> Gaskanalen måste kunna gå minst 10 µs under det här värdet för att signalera gas av och tillåta aktivering.</p>
+Maximal gas · 100 %
+Gaskanalens värde vid vilket gasen räknas som 100 %.
+Gaskanalens värde vid vilket gasen räknas som 100 %.
+Hur långt kanalvärdena för roll och nick måste röra sig från mittläget för att räknas som inmatning.
+Hur långt girkanalens värde måste röra sig från mittläget för att räknas som inmatning.
+Anpassad telemetri
+Telemetripakethastighet
+Telemetripaketförhållande
+Aktiverar Rotorflights anpassade telemetri med ELRS. Ett Lua-skript i radiosändaren krävs för att avkoda sensorerna. Telemetrin ger tillgång till många sensorer för helikoptrar.
+Radiolänkens pakethastighet för telemetri. Ställ in samma värde som ELRS-pakethastigheten i radiosändaren.
+Radiolänkens paketförhållande för telemetri. Ställ in samma värde som telemetriförhållandet i radiosändaren.
+Högst {{max}} sensorer kan aktiveras.
+Kanaltilldelning
+Tillämpa förinställning
+Välj en förinställning …
+Pulsbreddsgränser
+Ange minsta och största giltiga pulsbredd. Kanaler utanför intervallet går över till failsafe.
+Minsta pulsbredd
+Största pulsbredd
+Reservvärden för kanaler
+Ställ in failsafe-beteendet för varje kanal.<br><strong>Auto:</strong> Ställer kanalen på ett säkert värde. Mittläge för roll, nick, gir och kollektiv. Lågt värde för gas.<br><strong>Hold:</strong> Behåller kanalens senast kända läge.<br><strong>Set:</strong> Ställer kanalen på angivet värde [µs].
+GPS-latitud och longitud
+Aktiveringsflaggor
+Utslagsprofil
+Gaskontroll
+Batteriförbrukning
+Antal battericeller
+Battericellspänning
+Battericellspänningar
+Styrning (hög upplösning)
+Nickstyrning
+Rollstyrning
+Girstyrning
+Kollektivstyrning
+ESC-data
+ESC-kapacitet
+ESC eRPM
+ESC-effekt
+ESC-gas
+ESC-temperatur 1
+ESC-temperatur 2
+ESC BEC-spänning
+ESC BEC-ström
+ESC-status
+ESC-modell
+Busspänning
+MCU-spänning
+BEC-ström
+Bussström
+MCU-ström
+ESC-temperatur
+BEC-temperatur
+MCU-temperatur
+Lufttemperatur
+Motortemperatur
+Batteritemperatur
+Avgastemperatur
+Motorvarvtal
+Transmissionsvarvtal
+Attityd (hög upplösning)
+Attityd, nick
+Attityd, roll
+Attityd, gir
+Acceleration (hög upplösning)
+GPS-satelliter
+GPS PDOP
+GPS HDOP
+GPS VDOP
+GPS-koordinater
+GPS-höjd
+GPS-kurs
+GPS-markhastighet
+GPS-avstånd till hemposition
+GPS-riktning till hemposition
+GPS-datum och tid
+CPU-belastning
+Systembelastning
+Realtidsbelastning
+Flaggor som hindrar aktivering
+Räddningsstatus
+Regulatorstatus
+Regulatorflaggor
+PID-profil
+Batteriprofil
+LED-profil
+Systemstatus
+Systemkonfiguration

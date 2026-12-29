@@ -1,0 +1,114 @@
+receiverSettings	Kanalområde
+receiverSettingsThrottleChannel	Gaskanal
+receiver.channel_range.automatic_throttle_range.label	Automatiskt gasområde
+receiver.channel_range.automatic_throttle_range.help	Beräknar ett lämpligt gasområde utifrån värdena för Stick Center och Stick Travel.
+receiverSerialHalfDuplexHelp	Använd Tx-stiftet för både sändning och mottagning. Krävs för SBUS2, F.PORT, SRXL och SRXL2.
+receiverSerialInvertedHelp	<p>Återställer polariteten hos mottagarens inverterade signal. Krävs bland annat för S.BUS och F.PORT.</p><p><strong>Obs:</strong> Det här alternativet stöds INTE på F4-MCU:er. Se hjälpen.</p>
+receiverSerialPinSwapHelp	<p>Byter plats på Rx- och Tx-stiften.</p><p><strong>Obs:</strong> Det här alternativet stöds INTE på F4-MCU:er. Se hjälpen.</p>
+receiverWiringDetectButton	Detect Wiring
+receiverWiringDetectHelp	<p>Provar alla kombinationer av Inverted, Half-Duplex och Pin Swap för valt protokoll och stannar så snart en kombination ger signal. Inget sparas förrän du trycker på Save på den här fliken.</p><p><strong>Obs:</strong> Spara eller förkasta alla ändringar först. Testet använder protokollet som är sparat i flygkontrollern, inte ett ännu osparat val.</p><p>Radiosändaren måste vara på och bunden till mottagaren. Ingen kabelkombination kan hittas om mottagaren saknar signal.</p><p>Funktionen är bara tillgänglig när flygkontrollern är avaktiverad. Den växlar mottagarens anslutningsinställningar i realtid och kan avbryta styrsignalen.</p>
+receiverWiringDetectSaveFirst	Spara ändringarna först. Testet använder inställningarna som är sparade i flygkontrollern, inte ett ännu osparat val.
+receiverWiringDetectArmedFirst	Avaktivera först. Kabelidentifieringen växlar mottagaranslutningen i realtid och kan inte köras när flygkontrollern är aktiverad.
+receiverWiringDetectWizardTitle	Identifiera RX-anslutning
+receiverWiringDetectWizardStep1	Steg 1 av 2 · Söker
+receiverWiringDetectWizardStep2	Steg 2 av 2 · Resultat
+receiverWiringDetectScanning	Provar kombination $1 av $2 …
+receiverWiringDetectSuccess	Signal hittad – Inverted: $1, Half-Duplex: $2, Pin Swap: $3. Spara och starta om för att behålla inställningen, eller välj Close för att förkasta den och återställa föregående inställning.
+receiverWiringDetectFailed	Ingen signal hittades med någon anslutningskombination för protokollet. Kontrollera att radiosändaren är på och bunden till mottagaren samt att protokoll och anslutningar är rätt. Försök sedan igen.
+receiverWiringDetectRejected	Anslutningsidentifieringen avvisades. Den kräver ett seriellt mottagarprotokoll med tilldelad UART, och flygkontrollern måste vara avaktiverad.
+receiverWiringDetectUnsupported	Anslutningsidentifiering stöds inte av den här versionen av den fasta programvaran.
+receiverHelpStickCenter	Kanalvärdet när spaken står i mitten. Vanligen 1500 µs eller 1520 µs.
+receiverStickDeflection	Spakutslag
+receiverHelpStickDeflection	Största kanalvärdet för spakens utslag från mittläget.
+receiverArmingThrottle	Aktiveringsgräns
+receiverHelpArmingThrottle	Flygkontrollern kan bara aktiveras när gaskanalens värde ligger under den här gränsen.
+receiverZeroThrottle	Minsta gas · 0 %
+receiverHelpZeroThrottle	Gaskanalens värde vid vilket gasen räknas som 0 %.
+receiverHelpZeroThrottle2	<p>Gaskanalens värde vid vilket gasen räknas som 0 %.</p><p><strong>Obs:</strong> Gaskanalen måste kunna gå minst 10 µs under det här värdet för att signalera gas av och tillåta aktivering.</p>
+receiverFullThrottle	Maximal gas · 100 %
+receiverHelpFullThrottle	Gaskanalens värde vid vilket gasen räknas som 100 %.
+receiverHelpFullThrottle2	Gaskanalens värde vid vilket gasen räknas som 100 %.
+receiverHelpCyclicDeadband	Hur långt kanalvärdena för roll och nick måste röra sig från mittläget för att räknas som inmatning.
+receiverHelpYawDeadband	Hur långt girkanalens värde måste röra sig från mittläget för att räknas som inmatning.
+receiverCrsfTelemetryMode	Anpassad telemetri
+receiverCrsfTelemetryRate	Telemetripakethastighet
+receiverCrsfTelemetryRatio	Telemetripaketförhållande
+receiverHelpCrsfTelemetryMode	Aktiverar Rotorflights anpassade telemetri med ELRS. Ett Lua-skript i radiosändaren krävs för att avkoda sensorerna. Telemetrin ger tillgång till många sensorer för helikoptrar.
+receiverHelpCrsfTelemetryRate	Radiolänkens pakethastighet för telemetri. Ställ in samma värde som ELRS-pakethastigheten i radiosändaren.
+receiverHelpCrsfTelemetryRatio	Radiolänkens paketförhållande för telemetri. Ställ in samma värde som telemetriförhållandet i radiosändaren.
+receiverTelemetrySensorsExceededWarning	Högst {{max}} sensorer kan aktiveras.
+receiverBars	Kanaltilldelning
+receiverChannelOrder	Tillämpa förinställning
+receiverChannelOrderPresetPlaceholder	Välj en förinställning …
+failsafePulsrangeTitle	Pulsbreddsgränser
+failsafePulsrangeHelp	Ange minsta och största giltiga pulsbredd. Kanaler utanför intervallet går över till failsafe.
+failsafeRxMinUsecItem	Minsta pulsbredd
+failsafeRxMaxUsecItem	Största pulsbredd
+failsafeChannelFallbackSettingsTitle	Reservvärden för kanaler
+failsafeChannelFallbackSettingsHelp	Ställ in failsafe-beteendet för varje kanal.<br><strong>Auto:</strong> Ställer kanalen på ett säkert värde. Mittläge för roll, nick, gir och kollektiv. Lågt värde för gas.<br><strong>Hold:</strong> Behåller kanalens senast kända läge.<br><strong>Set:</strong> Ställer kanalen på angivet värde [µs].
+receiverTelemetrySensor_LAT_LONG	GPS-latitud och longitud
+receiverTelemetrySensor_ARMING_FLAGS	Aktiveringsflaggor
+receiverTelemetrySensor_RATES_PROFILE	Utslagsprofil
+receiverTelemetrySensor_THROTTLE_CONTROL	Gaskontroll
+receiverTelemetrySensor_BATTERY_CONSUMPTION	Batteriförbrukning
+receiverTelemetrySensor_BATTERY_CELL_COUNT	Antal battericeller
+receiverTelemetrySensor_BATTERY_CELL_VOLTAGE	Battericellspänning
+receiverTelemetrySensor_BATTERY_CELL_VOLTAGES	Battericellspänningar
+receiverTelemetrySensor_CONTROL	Styrning (hög upplösning)
+receiverTelemetrySensor_PITCH_CONTROL	Nickstyrning
+receiverTelemetrySensor_ROLL_CONTROL	Rollstyrning
+receiverTelemetrySensor_YAW_CONTROL	Girstyrning
+receiverTelemetrySensor_COLLECTIVE_CONTROL	Kollektivstyrning
+receiverTelemetrySensor_ESC_DATA	ESC-data
+receiverTelemetrySensor_ESC_CAPACITY	ESC-kapacitet
+receiverTelemetrySensor_ESC_ERPM	ESC eRPM
+receiverTelemetrySensor_ESC_POWER	ESC-effekt
+receiverTelemetrySensor_ESC_THROTTLE	ESC-gas
+receiverTelemetrySensor_ESC_TEMP1	ESC-temperatur 1
+receiverTelemetrySensor_ESC_TEMP2	ESC-temperatur 2
+receiverTelemetrySensor_ESC_BEC_VOLTAGE	ESC BEC-spänning
+receiverTelemetrySensor_ESC_BEC_CURRENT	ESC BEC-ström
+receiverTelemetrySensor_ESC_STATUS	ESC-status
+receiverTelemetrySensor_ESC_MODEL	ESC-modell
+receiverTelemetrySensor_BUS_VOLTAGE	Busspänning
+receiverTelemetrySensor_MCU_VOLTAGE	MCU-spänning
+receiverTelemetrySensor_BEC_CURRENT	BEC-ström
+receiverTelemetrySensor_BUS_CURRENT	Bussström
+receiverTelemetrySensor_MCU_CURRENT	MCU-ström
+receiverTelemetrySensor_ESC_TEMP	ESC-temperatur
+receiverTelemetrySensor_BEC_TEMP	BEC-temperatur
+receiverTelemetrySensor_MCU_TEMP	MCU-temperatur
+receiverTelemetrySensor_AIR_TEMP	Lufttemperatur
+receiverTelemetrySensor_MOTOR_TEMP	Motortemperatur
+receiverTelemetrySensor_BATTERY_TEMP	Batteritemperatur
+receiverTelemetrySensor_EXHAUST_TEMP	Avgastemperatur
+receiverTelemetrySensor_MOTOR_RPM	Motorvarvtal
+receiverTelemetrySensor_TRANS_RPM	Transmissionsvarvtal
+receiverTelemetrySensor_ATTITUDE	Attityd (hög upplösning)
+receiverTelemetrySensor_ATTITUDE_PITCH	Attityd, nick
+receiverTelemetrySensor_ATTITUDE_ROLL	Attityd, roll
+receiverTelemetrySensor_ATTITUDE_YAW	Attityd, gir
+receiverTelemetrySensor_ACCEL	Acceleration (hög upplösning)
+receiverTelemetrySensor_GPS_SATS	GPS-satelliter
+receiverTelemetrySensor_GPS_PDOP	GPS PDOP
+receiverTelemetrySensor_GPS_HDOP	GPS HDOP
+receiverTelemetrySensor_GPS_VDOP	GPS VDOP
+receiverTelemetrySensor_GPS_COORD	GPS-koordinater
+receiverTelemetrySensor_GPS_ALTITUDE	GPS-höjd
+receiverTelemetrySensor_GPS_HEADING	GPS-kurs
+receiverTelemetrySensor_GPS_GROUNDSPEED	GPS-markhastighet
+receiverTelemetrySensor_GPS_HOME_DISTANCE	GPS-avstånd till hemposition
+receiverTelemetrySensor_GPS_HOME_DIRECTION	GPS-riktning till hemposition
+receiverTelemetrySensor_GPS_DATE_TIME	GPS-datum och tid
+receiverTelemetrySensor_CPU_LOAD	CPU-belastning
+receiverTelemetrySensor_SYS_LOAD	Systembelastning
+receiverTelemetrySensor_RT_LOAD	Realtidsbelastning
+receiverTelemetrySensor_ARMING_DISABLE_FLAGS	Flaggor som hindrar aktivering
+receiverTelemetrySensor_RESCUE_STATE	Räddningsstatus
+receiverTelemetrySensor_GOVERNOR_STATE	Regulatorstatus
+receiverTelemetrySensor_GOVERNOR_FLAGS	Regulatorflaggor
+receiverTelemetrySensor_PID_PROFILE	PID-profil
+receiverTelemetrySensor_BATTERY_PROFILE	Batteriprofil
+receiverTelemetrySensor_LED_PROFILE	LED-profil
+receiverTelemetrySensor_SYSTEM_STATUS	Systemstatus
+receiverTelemetrySensor_SYSTEM_CONFIG	Systemkonfiguration
