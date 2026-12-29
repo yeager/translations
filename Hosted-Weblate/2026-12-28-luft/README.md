@@ -570,3 +570,7 @@ PR 23 at `a784335` clarifies that a stopped computer resumes the move at the nex
 The public Babblebird snapshot now contains all 532 Disks messages, with no differences from the revised catalog. The complete Luft/Roof comparison has 8,508 matches and 1,875 missing live entries, all in Rover and Schelf. The latter are included in the proposed catalogs.
 
 PR 23 at `e6f1f7a` also clarifies the old-copy removal message and the description of app caches. The public editor confirms the former wording. Native lint, 20,052 Fluent renders, catalog coverage, and patch replay passed.
+
+### Rover synchronization checkpoint
+
+The public editor now matches 181 of 723 Rover messages. Across Luft and Roof, 8,628 values match and 1,755 are missing, with no differing saved values. Disks remains complete. The open PRs contain the remaining proposals.
