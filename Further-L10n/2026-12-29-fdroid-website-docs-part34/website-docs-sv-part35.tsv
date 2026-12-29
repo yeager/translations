@@ -1,0 +1,40 @@
+1480|Samtidig körning – reproducerbarheten kan bero på antalet processorer eller kärnor
+1481|Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller inbyggd maskinkod, exempelvis Rust.
+1482|Använd bara en processor eller kärna som tillfällig lösning
+1484|Obs! Den här lösningen påverkar hela datorn, så vi rekommenderar att du använder den i en icke-beständig virtuell maskin eller container.
+1485|För Rust-kod kan du ange [`codegen-units = 1`](https://doc.rust-lang.org/rustc/codegen-options/index.html#codegen-units).
+1486|Se även [det här GitLab-ärendet](https://gitlab.com/fdroid/rfp/-/issues/1519#note_1226216164).
+1487|Inbäddade byggsökvägar
+1488|Inbäddade [byggsökvägar](https://reproducible-builds.org/docs/build-path/) orsakar reproducerbarhetsproblem för appar som byggs med exempelvis Flutter eller python-for-android eller använder maskinkod, såsom Rust, C/C++ eller valfri `libfoo.so`. Appar som helt skrivits i Java eller Kotlin brukar inte påverkas.
+1489|Ofta är den enklaste lösningen att alltid använda samma arbetskatalog när du bygger, exempelvis `/builds/fdroid/fdroiddata/build/your.app.id` för F-Droid CI, `/home/vagrant/build/your.app.id` för F-Droids byggserver eller `/tmp/build`. Du kan också skapa en katalog som motsvarar originalutvecklarens, exempelvis `/Users/runner` för macOS.
+1490|Obs! En underkatalog i den globalt skrivbara katalogen `/tmp` kan få säkerhetskonsekvenser på fleranvändarsystem.
+1491|Om SDK-sökvägen bäddas in i Flutter kan du flytta SDK:n till den sökvägen i byggreceptet och konfigurera den med `flutter config --android-sdk <path>`. Det kanske inte räcker att ange `ANDROID_SDK_ROOT`.\n
+1492|Om biblioteket inte har rensats ordentligt kan felsökningsinformation finnas kvar, och den innehåller ofta många sökvägar. Aktivera rensning med strip för att ta bort dem. Det går att göra genom att ange rätt NDK-version eller skicka `-s` till länkaren. Du kan också göra det manuellt, exempelvis med `llvm-strip`.
+1493|Inbäddade tidsstämplar
+1494|Inbäddade [tidsstämplar](https://reproducible-builds.org/docs/timestamps/) är den vanligaste orsaken till reproducerbarhetsproblem och bör undvikas.
+1495|Rensning av inbyggda bibliotek
+1496|Rensning av bibliotek med maskinkod, exempelvis `libfoo.so`, verkar ibland orsaka reproducerbarhetsproblem. Det är viktigt att använda exakt rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det att stänga av rensningen. Gradle verkar som standard rensa delade bibliotek även när appen får dem via ett AAR-bibliotek. Så här stänger du av det i Gradle
+1498|NDK:s `build-id`
+1499|På olika byggdatorer används olika sökvägar till NDK och projektet, och därmed till dess `jni`-katalog. Det ger olika sökvägar till källfilerna i felsökningssymbolerna. Länkaren skapar då ett annat `build-id` som finns kvar efter rensningen.
+1500|En möjlig lösning är att skicka `--build-id=none` till länkaren, vilket stänger av genereringen av `build-id` helt.
+1501|NDK:s hashstil
+1502|LLVM anger olika standardvärden för länkare på olika plattformar. Efter att [den här incheckningen](https://github.com/llvm/llvm-project/commit/95dcaef00379e893dabc61cf598fe51c9d03414e#diff-061e3e32cfa3dd06717856cc16465106a3b72520eb9b0c2954513f194bd1696f) införlivades i NDK används `--hash-style=gnu` som standard på Debian. För att ändra hashstilen kan du skicka `--hash-style=gnu` till länkaren.
+1503|NDK:s Clang-versionssträng i avsnittet .comment
+1504|Sedan NDK r26 skiljer sig Clang-versionssträngen i kommentarsavsnittet mellan byggen på macOS och Linux. Den ser ut så här
+1506|Det beror på att olika optimeringar är aktiverade för olika plattformar. Hela avsnittet .comment kan tas bort med
+1508|Revisioner av _platform_
+1509|År 2014 ändrades Android SDK-verktygen så att de [ändrades](https://issuetracker.google.com/issues/37132313) så att de [lade in](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/) två [dataelement](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/) i `AndroidManifest.xml` under byggprocessen, `platformBuildVersionName` och `platformBuildVersionCode`. `platformBuildVersionName` innehåller revisionen av _platform_-paketet som bygget riktas mot, exempelvis `android-23`. Olika revisioner av samma _platform_-paket kan dock inte installeras parallellt. SDK-verktygen stöder inte heller att den önskade revisionen anges i byggprocessen. Det leder ofta till att attributet `platformBuildVersionName` är den enda skillnaden mellan byggen som i övrigt är reproducerbara.
+1510|_platform_ är den del av Android SDK som motsvarar standardbiblioteket på telefonen. Versionen har två delar, en versionskod, ett heltal som anger SDK-utgåvan, och en revision som anger felrättningsversionen för varje plattform. Versionerna syns i den medföljande filen `build.prop`. Varje revision har ett annat nummer i `ro.build.version.incremental`. Gradle kan inte ange revisionen i `compileSdkVersion` eller `targetSdkVersion`. Bara en `platform-23` kan vara installerad åt gången, till skillnad från `build-tools` där varje utgåva kan installeras parallellt.
+1511|Här är två exempel där alla skillnader misstänks bero på olika revisioner av plattformen
+1514|PNG-optimering
+1515|En vanlig del av Androids byggprocess är att köra ett PNG-optimeringsverktyg, exempelvis `aapt singleCrunch`, `pngcrush`, `zopflipng` eller `optipng`. De ger inte deterministiska resultat och det är fortfarande oklart varför. Eftersom PNG-filer normalt checkas in i källkodsförrådet kan du som tillfällig lösning köra valfritt verktyg på filerna och sedan checka in ändringarna, exempelvis med `git`. Stäng därefter av standardoptimeringen av PNG genom att lägga till följande i `build.gradle`
+1517|Observera att verktyg som `svgo` kan göra liknande optimeringar av SVG-filer.
+1518|PNG-filer från vektorritbara resurser
+1519|[Androids Gradle-insticksmodul skapar PNG-resurser från vektorritbara resurser för äldre Android-versioner](https://developer.android.com/reference/tools/gradle-api/7.3/com/android/build/api/dsl/VectorDrawables#generateddensities). De skapade PNG-filerna är tyvärr inte reproducerbara.
+1483|export CPUS_MAX=1\nexport CPUS=$(getconf _NPROCESSORS_ONLN)\nfor (( c=$CPUS_MAX; c<$CPUS; c++ )) ; do echo 0 > /sys/devices/system/cpu/cpu$c/online; done\n
+1497|android {\n    packagingOptions {\n        doNotStrip '**/*.so'\n    }\n}\n
+1505|Android (12027248, +pgo, -bolt, +lto, +mlgo, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)\n
+1507|objcopy --remove-section .comment <file>\n
+1512|<https://verification.f-droid.org/de.nico.ha_manager_25.apk.diffoscope.html>
+1513|<https://verification.f-droid.org/de.nico.asura_12.apk.diffoscope.html>
+1516|android {\n    aaptOptions {\n        cruncherEnabled = false\n    }\n}\n
