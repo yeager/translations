@@ -77,7 +77,7 @@ disk-low-examine = Undersök
 disk-low-empty-trash = Töm papperskorgen
 trash-empty-title = Tömma papperskorgen?
 trash-empty = Allt i den raderas permanent.
-trash-empty-delete = Radera permanent
+trash-empty-delete = Radera för gott
 trash-empty-keep = Behåll
 
 ## USB devices plugged in while locked

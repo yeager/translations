@@ -399,3 +399,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Appförfrågningar
 150 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/prompts-and-app-requests-local-language-review.tsv`.
+
+### Skrivbordsinställningar och portaler
+133 källsträngar jämförda med originalet. Riktade korrigeringar finns i `qa/desktop-settings-and-portals-local-language-review.tsv`.
