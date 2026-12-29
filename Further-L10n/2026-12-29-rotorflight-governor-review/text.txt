@@ -1,0 +1,77 @@
+Gaskurva vid förbikoppling av regulatorn
+<p><strong>Governor Bypass Mode</strong> stänger av alla regulatorfunktioner. När läget är aktivt används kurvan från kollektiv till gas för att bestämma gasutsignalen.</p><p>Se avsnittet Governor Bypass på fliken Modes för att ställa in hur läget aktiveras.</p>
+Motorramp
+Kontroll av varvtalssensor
+Kontrollerar anslutningen av en varvtalssensor (hall- eller optisk sensor) till varvtalsingångarna. För en magnet förbi sensorn eller vrid huvudaxeln långsamt för hand. Varje puls tänder indikatorn och räknas. Ingångsnivån visar om sensorns utsignal alls ändras, exempelvis när en magnet hålls framför en hallsensor.<br /><br />Händer inget? Kontrollera sensorns strömförsörjning och signalkablage, magnetens riktning och avstånd samt CLI-inställningarna <code>freq_input_pull</code> och <code>freq_input_edge</code>.
+Ingen varvtalsingång är aktiv. Aktivera RPM Sensor på fliken Motors, spara och kontrollera att ett stift är tilldelat FREQ-ingången.
+Varvtalsingång för huvudmotorn
+Varvtalsingång för stjärtmotorn
+Varvtalsingång 3
+Varvtalsingång 4
+Väntar på pulser – för en magnet förbi sensorn eller vrid axeln för hand
+Sensorn fungerar – {{pulses}} pulser mottagna
+Ingångsnivå:
+Håll ned för att simulera en magnet
+Regulatorn har både globala parametrar och profilparametrar. Se fliken Profiles för profilspecifika parametrar.
+<p><strong>OFF:</strong> Regulatorn är avstängd och gasen från radiosändaren skickas vidare till fartreglaget.</p><p><strong>PASSTHROUGH:</strong> Gasen från radiosändaren skickas vidare med långsam uppvarvning och styrning av autorotation.</p><p><strong>STANDARD:</strong> Flygkontrollern styr motorvarvtalet, som en vanlig regulator i fartreglaget.</p><p><strong>MODE1:</strong> Som STANDARD men med förkompensering för kollektiv och cyklisk styrning. Kollektivändringar påverkar gasen i förväg, som en gaskurva i radiosändaren.</p><p><strong>MODE2:</strong> Som MODE1 men med förebyggande kompensation för sjunkande batterispänning. Kräver snabb spänningsmätning.</p>
+<p><strong>OFF:</strong> Regulatorn är avstängd. Gassignalen skickas direkt till motorn.</p><p><strong>LIMIT:</strong> Regulatorn är avstängd. Den globala gränsen <em>Idle Throttle</em> och profilens <em>Minimum Throttle</em> och <em>Maximum Throttle</em> tillämpas innan gassignalen skickas till motorn.</p><p><strong>DIRECT:</strong> Regulatorn sköter långsam uppvarvning och återhämtning efter autorotation. En extern regulator eller gaskurva stabiliserar rotorvarvtalet.</p><p><strong>ELECTRIC:</strong> Fullständig regulator för elmotorer.</p><p><strong>NITRO:</strong> Fullständig regulator för förbränningsmotorer.</p>
+Typ av gasstyrning
+<p><strong>NORMAL:</strong> Gassignalen styr motorn direkt. När målvarvtalet har uppnåtts tar regulatorn över tills gassignalen sänks under överlämningsnivån.</p><p><strong>SWITCH:</strong> Under överlämningsnivån styr gassignalen motorutsignalen direkt. Över nivån aktiveras regulatorn och gassignalen används för att justera målvarvtalet.</p><p>SWITCH kan bara användas med regulatorlägena ELECTRIC och NITRO.</p><p><strong>FUNCTION:</strong> Gassignalen används för att välja regulatorläge.</p>
+Kollektiv ➜ tomgångsgas
+<p>Tomgångsgas används när kollektivet ligger under det här värdet.</p><p><strong>Obs:</strong> Inställningen används bara när parametern <i>Throttle Curve</i> i regulatorprofilen är aktiv.
+Kollektiv ➜ full gas
+<p>Full gas används när kollektivet ligger över det här värdet.</p><p><strong>Obs:</strong> Inställningen används bara när parametern <i>Throttle Curve</i> i regulatorprofilen är aktiv.
+Gas vid överlämning
+<p>Gasnivån över vilken regulatorn aktiveras. Under nivån skickas gassignalen till fartreglaget. Över nivån aktiveras regulatorn och gassignalen används för att beräkna målvarvtalet.</p><p><strong>Obs:</strong> Motorn måste kunna starta under den här gasnivån.</p>
+<p>När gassignalen ligger över det här värdet lämnas motorstyrningen över till regulatorn.</p><p>Under värdet skickas signalen direkt till motorn.</p><p><strong>Obs:</strong> Motorn måste kunna starta under den här gasnivån.</p>
+Starttid
+Gasens ändringstakt vid start, angiven som tiden från 0 % till 100 % gas.
+Uppvarvningstid
+Gasens ändringstakt vid uppvarvning, angiven som tiden från 0 % till 100 % gas.
+Nedvarvningstid
+Gasens ändringstakt vid nedvarvning, angiven som tiden från 100 % till 0 % gas.
+Minsta gas vid uppvarvning
+<p>Minsta gasutsignal vid uppvarvning.</p><p>För elmotorer är standardvärdet 5 %. För förbränningsmotorer bör värdet vara så högt att kopplingen börjar gripa in för mjuk uppvarvning, 10–15 %.</p>
+Följningstid
+Gasens ändringstakt när målvarvtalet ändras, angiven som tiden från 0 % till 100 % gas.
+Återhämtningstid
+Gasens ändringstakt vid återhämtning, angiven som tiden från 0 % till 100 % gas.
+Tid för återhämtning efter autorotation
+Tidsgräns för autorotation
+<p>Maximal tid som autorotationsläget får vara aktivt.</p><p>När tiden har gått ut är återhämtning inte längre tillgänglig. Om motorn startas sker normal uppvarvning.</p><p><strong>Obs:</strong> Värdet måste vara större än noll för att autorotationsläget ska aktiveras.</p>
+Minsta flygtid före autorotation
+Tidsgräns för gassignal
+Tidsgräns för gasstopp
+<p>Frist efter att gasstopp aktiverats medan regulatorn är aktiv.</p><p>Om gassignalen återställs inom den här tiden sker en återhämtningsuppvarvning.</p><p>Detta skyddar mot oavsiktlig aktivering av gasstopp.</p>
+Tidsgräns för rotorvarvtalssignal
+Gränsfrekvens för rotorvarvtalsfilter
+Gränsfrekvens för batterispänningsfilter
+TTA-bandbredd
+Bandbredd för förkompensering
+D-termens gränsfrekvens
+Gränsfrekvens för regulatorns D-termfilter.
+Fullt rotorvarvtal
+Högsta gasutsignal som regulatorn får använda.
+Minsta gas
+Lägsta gasutsignal som regulatorn får använda.
+Tomgångsgas
+<p>Minsta gasutsignal när regulatorn <strong><em>inte</em></strong> aktivt reglerar rotorvarvtalet.</p><p></p>
+Autorotationsgas
+<p>Med gastypen NORMAL eller SWITCH avbryts autorotationsläget om gassignalen sänks under det här värdet. Då kan återhämtning inte ske.</p><p>Med gastypen FUNCTION är detta gasutsignalen i autorotationsläget.</p>
+Gassänkning vid reservdrift
+Minska den aktuella motorutsignalen med det här värdet om varvtalssignalen försvinner.
+Huvudförstärkning
+Framkopplingsförstärkning
+Förkompensering vid reservdrift
+Spänningskompensation
+Reglerad uppvarvning
+Justering av rotorvarvtal
+Dynamisk minsta gas
+Aktivera förkompensering i läget <code>FALLBACK</code>.
+<p>Aktivera kompensation för sjunkande batterispänning.</p><p><strong>Obs:</strong> Inställningen kräver att <i>Battery ADC</i> används som <i>Battery Voltage Source</i>. Inställningen finns på fliken <i>Power</i>.</p>
+Aktivera regulatorns PID-reglering under uppvarvning.
+<p>Justera målvarvtalet med gaskanalen.</p><p>När detta är aktiverat beräknas målvarvtalet genom att multiplicera <i>Full Headspeed</i> med gassignalen.</p>
+Förhindra att motorutsignalen sjunker kraftigt vid övervarvning.
+Tillåt läget <code>AUTOROTATION</code> i den här profilen.
+Stäng av PID-regleringen så att förkompenseringen kan justeras separat.
+Koppla förbi alla regulatorfunktioner.

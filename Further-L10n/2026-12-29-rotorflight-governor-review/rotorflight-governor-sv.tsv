@@ -1,0 +1,77 @@
+govSectionThrottleCurve	Gaskurva vid förbikoppling av regulatorn
+govSectionThrottleCurveHelp	<p><strong>Governor Bypass Mode</strong> stänger av alla regulatorfunktioner. När läget är aktivt används kurvan från kollektiv till gas för att bestämma gasutsignalen.</p><p>Se avsnittet Governor Bypass på fliken Modes för att ställa in hur läget aktiveras.</p>
+govSectionRampTime	Motorramp
+govSectionRpmSensor	Kontroll av varvtalssensor
+govRpmSensorSummary	Kontrollerar anslutningen av en varvtalssensor (hall- eller optisk sensor) till varvtalsingångarna. För en magnet förbi sensorn eller vrid huvudaxeln långsamt för hand. Varje puls tänder indikatorn och räknas. Ingångsnivån visar om sensorns utsignal alls ändras, exempelvis när en magnet hålls framför en hallsensor.<br /><br />Händer inget? Kontrollera sensorns strömförsörjning och signalkablage, magnetens riktning och avstånd samt CLI-inställningarna <code>freq_input_pull</code> och <code>freq_input_edge</code>.
+govRpmSensorNone	Ingen varvtalsingång är aktiv. Aktivera RPM Sensor på fliken Motors, spara och kontrollera att ett stift är tilldelat FREQ-ingången.
+govRpmSensorMainMotor	Varvtalsingång för huvudmotorn
+govRpmSensorTailMotor	Varvtalsingång för stjärtmotorn
+govRpmSensorInput3	Varvtalsingång 3
+govRpmSensorInput4	Varvtalsingång 4
+govRpmSensorWaiting	Väntar på pulser – för en magnet förbi sensorn eller vrid axeln för hand
+govRpmSensorWorking	Sensorn fungerar – {{pulses}} pulser mottagna
+govRpmSensorLevel	Ingångsnivå:
+govRpmSensorSimulate	Håll ned för att simulera en magnet
+govConfigurationNote	Regulatorn har både globala parametrar och profilparametrar. Se fliken Profiles för profilspecifika parametrar.
+govModeHelp	<p><strong>OFF:</strong> Regulatorn är avstängd och gasen från radiosändaren skickas vidare till fartreglaget.</p><p><strong>PASSTHROUGH:</strong> Gasen från radiosändaren skickas vidare med långsam uppvarvning och styrning av autorotation.</p><p><strong>STANDARD:</strong> Flygkontrollern styr motorvarvtalet, som en vanlig regulator i fartreglaget.</p><p><strong>MODE1:</strong> Som STANDARD men med förkompensering för kollektiv och cyklisk styrning. Kollektivändringar påverkar gasen i förväg, som en gaskurva i radiosändaren.</p><p><strong>MODE2:</strong> Som MODE1 men med förebyggande kompensation för sjunkande batterispänning. Kräver snabb spänningsmätning.</p>
+govModeHelp2	<p><strong>OFF:</strong> Regulatorn är avstängd. Gassignalen skickas direkt till motorn.</p><p><strong>LIMIT:</strong> Regulatorn är avstängd. Den globala gränsen <em>Idle Throttle</em> och profilens <em>Minimum Throttle</em> och <em>Maximum Throttle</em> tillämpas innan gassignalen skickas till motorn.</p><p><strong>DIRECT:</strong> Regulatorn sköter långsam uppvarvning och återhämtning efter autorotation. En extern regulator eller gaskurva stabiliserar rotorvarvtalet.</p><p><strong>ELECTRIC:</strong> Fullständig regulator för elmotorer.</p><p><strong>NITRO:</strong> Fullständig regulator för förbränningsmotorer.</p>
+govThrottleType	Typ av gasstyrning
+govThrottleTypeHelp	<p><strong>NORMAL:</strong> Gassignalen styr motorn direkt. När målvarvtalet har uppnåtts tar regulatorn över tills gassignalen sänks under överlämningsnivån.</p><p><strong>SWITCH:</strong> Under överlämningsnivån styr gassignalen motorutsignalen direkt. Över nivån aktiveras regulatorn och gassignalen används för att justera målvarvtalet.</p><p>SWITCH kan bara användas med regulatorlägena ELECTRIC och NITRO.</p><p><strong>FUNCTION:</strong> Gassignalen används för att välja regulatorläge.</p>
+govIdleCollective	Kollektiv ➜ tomgångsgas
+govIdleCollectiveHelp	<p>Tomgångsgas används när kollektivet ligger under det här värdet.</p><p><strong>Obs:</strong> Inställningen används bara när parametern <i>Throttle Curve</i> i regulatorprofilen är aktiv.
+govWotCollective	Kollektiv ➜ full gas
+govWotCollectiveHelp	<p>Full gas används när kollektivet ligger över det här värdet.</p><p><strong>Obs:</strong> Inställningen används bara när parametern <i>Throttle Curve</i> i regulatorprofilen är aktiv.
+govHandoverThrottle	Gas vid överlämning
+govHandoverThrottleHelp	<p>Gasnivån över vilken regulatorn aktiveras. Under nivån skickas gassignalen till fartreglaget. Över nivån aktiveras regulatorn och gassignalen används för att beräkna målvarvtalet.</p><p><strong>Obs:</strong> Motorn måste kunna starta under den här gasnivån.</p>
+govHandoverThrottleHelp2	<p>När gassignalen ligger över det här värdet lämnas motorstyrningen över till regulatorn.</p><p>Under värdet skickas signalen direkt till motorn.</p><p><strong>Obs:</strong> Motorn måste kunna starta under den här gasnivån.</p>
+govStartupTime	Starttid
+govStartupTimeHelp2	Gasens ändringstakt vid start, angiven som tiden från 0 % till 100 % gas.
+govSpoolupTime	Uppvarvningstid
+govSpoolupTimeHelp2	Gasens ändringstakt vid uppvarvning, angiven som tiden från 0 % till 100 % gas.
+govSpooldownTime	Nedvarvningstid
+govSpooldownTimeHelp	Gasens ändringstakt vid nedvarvning, angiven som tiden från 100 % till 0 % gas.
+govSpoolupMinThrottle	Minsta gas vid uppvarvning
+govSpoolupMinThrottleHelp	<p>Minsta gasutsignal vid uppvarvning.</p><p>För elmotorer är standardvärdet 5 %. För förbränningsmotorer bör värdet vara så högt att kopplingen börjar gripa in för mjuk uppvarvning, 10–15 %.</p>
+govTrackingTime	Följningstid
+govTrackingTimeHelp2	Gasens ändringstakt när målvarvtalet ändras, angiven som tiden från 0 % till 100 % gas.
+govRecoveryTime	Återhämtningstid
+govRecoveryTimeHelp2	Gasens ändringstakt vid återhämtning, angiven som tiden från 0 % till 100 % gas.
+govAutoBailoutTime	Tid för återhämtning efter autorotation
+govAutoTimeout	Tidsgräns för autorotation
+govAutoTimeoutHelp	<p>Maximal tid som autorotationsläget får vara aktivt.</p><p>När tiden har gått ut är återhämtning inte längre tillgänglig. Om motorn startas sker normal uppvarvning.</p><p><strong>Obs:</strong> Värdet måste vara större än noll för att autorotationsläget ska aktiveras.</p>
+govAutoMinEntryTime	Minsta flygtid före autorotation
+govZeroThrottleTimeout	Tidsgräns för gassignal
+govThrottleHoldTimeout	Tidsgräns för gasstopp
+govThrottleHoldTimeoutHelp	<p>Frist efter att gasstopp aktiverats medan regulatorn är aktiv.</p><p>Om gassignalen återställs inom den här tiden sker en återhämtningsuppvarvning.</p><p>Detta skyddar mot oavsiktlig aktivering av gasstopp.</p>
+govLostHeadspeedTimeout	Tidsgräns för rotorvarvtalssignal
+govHeadspeedFilterHz	Gränsfrekvens för rotorvarvtalsfilter
+govVoltageFilterHz	Gränsfrekvens för batterispänningsfilter
+govTTAFilterHz	TTA-bandbredd
+govFFFilterHz	Bandbredd för förkompensering
+govDCutoff	D-termens gränsfrekvens
+govDCutoffHelp	Gränsfrekvens för regulatorns D-termfilter.
+govHeadspeed	Fullt rotorvarvtal
+govMaxThrottleHelp	Högsta gasutsignal som regulatorn får använda.
+govMinThrottle	Minsta gas
+govMinThrottleHelp	Lägsta gasutsignal som regulatorn får använda.
+govIdleThrottle	Tomgångsgas
+govIdleThrottleHelp	<p>Minsta gasutsignal när regulatorn <strong><em>inte</em></strong> aktivt reglerar rotorvarvtalet.</p><p></p>
+govAutoThrottle	Autorotationsgas
+govAutoThrottleHelp	<p>Med gastypen NORMAL eller SWITCH avbryts autorotationsläget om gassignalen sänks under det här värdet. Då kan återhämtning inte ske.</p><p>Med gastypen FUNCTION är detta gasutsignalen i autorotationsläget.</p>
+govFallbackDrop	Gassänkning vid reservdrift
+govFallbackDropHelp	Minska den aktuella motorutsignalen med det här värdet om varvtalssignalen försvinner.
+govMasterGain	Huvudförstärkning
+govFGain	Framkopplingsförstärkning
+govFlag_FALLBACK_PRECOMP	Förkompensering vid reservdrift
+govFlag_VOLTAGE_COMP	Spänningskompensation
+govFlag_PID_SPOOLUP	Reglerad uppvarvning
+govFlag_HS_ADJUSTMENT	Justering av rotorvarvtal
+govFlag_DYN_MIN_THROTTLE	Dynamisk minsta gas
+govFlagHelp_FALLBACK_PRECOMP	Aktivera förkompensering i läget <code>FALLBACK</code>.
+govFlagHelp_VOLTAGE_COMP	<p>Aktivera kompensation för sjunkande batterispänning.</p><p><strong>Obs:</strong> Inställningen kräver att <i>Battery ADC</i> används som <i>Battery Voltage Source</i>. Inställningen finns på fliken <i>Power</i>.</p>
+govFlagHelp_PID_SPOOLUP	Aktivera regulatorns PID-reglering under uppvarvning.
+govFlagHelp_HS_ADJUSTMENT	<p>Justera målvarvtalet med gaskanalen.</p><p>När detta är aktiverat beräknas målvarvtalet genom att multiplicera <i>Full Headspeed</i> med gassignalen.</p>
+govFlagHelp_DYN_MIN_THROTTLE	Förhindra att motorutsignalen sjunker kraftigt vid övervarvning.
+govFlagHelp_AUTOROTATION	Tillåt läget <code>AUTOROTATION</code> i den här profilen.
+govFlagHelp_SUSPEND	Stäng av PID-regleringen så att förkompenseringen kan justeras separat.
+govFlagHelp_BYPASS	Koppla förbi alla regulatorfunktioner.

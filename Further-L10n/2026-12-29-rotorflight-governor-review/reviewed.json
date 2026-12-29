@@ -1,0 +1,464 @@
+[
+  {
+    "key": "govSectionThrottleCurve",
+    "source": "Governor Bypass Throttle Curve",
+    "before": "Governor Bypass Throttle Curve",
+    "after": "Gaskurva vid förbikoppling av regulatorn"
+  },
+  {
+    "key": "govSectionThrottleCurveHelp",
+    "source": "<p><strong>Governor Bypass Mode</strong> disables all governor functions. When this mode is active, the collective-to-throttle curve is used to determine throttle output.</p><p>See the Governor Bypass section in the Modes tab to configure how the mode is activated.</p>",
+    "before": "<p><strong>Governor Bypass Mode</strong> inaktiverar alla guvernörsfunktioner. När detta läge är aktivt används den kollektiva till gaskurvan för att bestämma gasutgången.</p><p>Se avsnittet Governor Bypass i fliken Modes för att konfigurera hur läget aktiveras.</p>",
+    "after": "<p><strong>Governor Bypass Mode</strong> stänger av alla regulatorfunktioner. När läget är aktivt används kurvan från kollektiv till gas för att bestämma gasutsignalen.</p><p>Se avsnittet Governor Bypass på fliken Modes för att ställa in hur läget aktiveras.</p>"
+  },
+  {
+    "key": "govSectionRampTime",
+    "source": "Motor Ramp",
+    "before": "Motor Ramp",
+    "after": "Motorramp"
+  },
+  {
+    "key": "govSectionRpmSensor",
+    "source": "RPM Sensor Check",
+    "before": "RPM Sensor Check",
+    "after": "Kontroll av varvtalssensor"
+  },
+  {
+    "key": "govRpmSensorSummary",
+    "source": "Checks the wiring of an RPM sensor (hall or optical) on the RPM signal inputs. Move a magnet past the sensor or turn the main shaft slowly by hand: every pulse lights the indicator and is counted. The input level shows if the sensor output changes at all, e.g. while a magnet is held in front of a hall sensor.<br /><br />Nothing happens? Check the sensor supply and signal wiring, the magnet orientation and distance, and the <code>freq_input_pull</code> and <code>freq_input_edge</code> CLI settings.",
+    "before": "Kontrollerar ledningarna av en RPM-sensor (hall eller optisk) på RPM-signalingångarna. Flytta en magnet förbi sensorn eller vrid huvudaxeln långsamt för hand: varje puls tänds indikatorn och räknas. Ingångsnivån visar om sensorutgången förändras alls, t.ex. medan en magnet hålls framför en hallsensor.<br /><br />Inget händer? Kontrollera sensortillförseln och signalledningen, magnetorienteringen och avståndet, och <code>Freq_input_pull</code> och <code>Freq_input_edge</code> CLI-inställningar.",
+    "after": "Kontrollerar anslutningen av en varvtalssensor (hall- eller optisk sensor) till varvtalsingångarna. För en magnet förbi sensorn eller vrid huvudaxeln långsamt för hand. Varje puls tänder indikatorn och räknas. Ingångsnivån visar om sensorns utsignal alls ändras, exempelvis när en magnet hålls framför en hallsensor.<br /><br />Händer inget? Kontrollera sensorns strömförsörjning och signalkablage, magnetens riktning och avstånd samt CLI-inställningarna <code>freq_input_pull</code> och <code>freq_input_edge</code>."
+  },
+  {
+    "key": "govRpmSensorNone",
+    "source": "No RPM signal input is active. Turn on RPM Sensor on the Motors tab, save and make sure a pin is assigned to the FREQ input.",
+    "before": "Ingen RPM-signalinmatning är aktiv. Slå på RPM-sensor på fliken Motors, spara och se till att en pin tilldelas FREQ-ingången.",
+    "after": "Ingen varvtalsingång är aktiv. Aktivera RPM Sensor på fliken Motors, spara och kontrollera att ett stift är tilldelat FREQ-ingången."
+  },
+  {
+    "key": "govRpmSensorMainMotor",
+    "source": "Main motor RPM input",
+    "before": "Huvudmotor RPM-ingång",
+    "after": "Varvtalsingång för huvudmotorn"
+  },
+  {
+    "key": "govRpmSensorTailMotor",
+    "source": "Tail motor RPM input",
+    "before": "Tail Motor RPM-ingång",
+    "after": "Varvtalsingång för stjärtmotorn"
+  },
+  {
+    "key": "govRpmSensorInput3",
+    "source": "RPM input 3",
+    "before": "RPM-ingång 3",
+    "after": "Varvtalsingång 3"
+  },
+  {
+    "key": "govRpmSensorInput4",
+    "source": "RPM input 4",
+    "before": "RPM-ingång 4",
+    "after": "Varvtalsingång 4"
+  },
+  {
+    "key": "govRpmSensorWaiting",
+    "source": "Waiting for pulses – move a magnet past the sensor or turn the shaft by hand",
+    "before": "Väntar på pulser - flytta en magnet förbi sensorn eller vrid axeln för hand",
+    "after": "Väntar på pulser – för en magnet förbi sensorn eller vrid axeln för hand"
+  },
+  {
+    "key": "govRpmSensorWorking",
+    "source": "Sensor is working – {{pulses}} pulses received",
+    "before": "Sensor arbetar - {{pulses}} pulser mottagna",
+    "after": "Sensorn fungerar – {{pulses}} pulser mottagna"
+  },
+  {
+    "key": "govRpmSensorLevel",
+    "source": "Input level:",
+    "before": "Ingångsnivå:",
+    "after": "Ingångsnivå:"
+  },
+  {
+    "key": "govRpmSensorSimulate",
+    "source": "Hold to simulate magnet",
+    "before": "Håll dig till att simulera magnet",
+    "after": "Håll ned för att simulera en magnet"
+  },
+  {
+    "key": "govConfigurationNote",
+    "source": "The Governor has both global and profile parameters. See the Profiles tab for profile specific parameters.",
+    "before": "Guvernören har både globala och profilparametrar. Se fliken Profiler för profilspecifika parametrar.",
+    "after": "Regulatorn har både globala parametrar och profilparametrar. Se fliken Profiles för profilspecifika parametrar."
+  },
+  {
+    "key": "govModeHelp",
+    "source": "<p><strong>OFF:</strong> Governor is disabled and the throttle from the Tx is passed through to the ESC.</p><p><strong>PASSTHROUGH:</strong> Throttle passthrough from the Tx, with slow spoolup and autorotation control.</p><p><strong>STANDARD:</strong> Motor speed is controlled by the FC. Equivalent to a typical ESC Governor.</p><p><strong>MODE1:</strong> Like STANDARD but with Collective and Cyclic Precompensation (i.e. collective changes are proactively changing the throttle, just like a throttle curve in the Tx).</p><p><strong>MODE2:</strong> Like MODE1, but with proactive battery voltage sag compensation. Requires fast voltage measurement.</p>",
+    "before": "<p><strong>OFF:</strong> Guvernören är inaktiverad och gasen från Tx passeras till ESC.</p><p><strong>PASSTHROUGH:</strong> Throttle passthrough från Tx, med långsam spoolup och autorotation kontroll.</p><p><strong>StANDARD:</strong> Motorhastigheten styrs av FC Equivalent till en typisk ESC-guvernör.</p><p><strong>MODE1:</strong> Liksom STANDARD men med kollektiv och cyklisk prekompensation (dvs. kollektiva förändringar är proaktivt förändrar gasen, precis som en gaskurva i Tx).</p><p><strong>MODE2:</strong> Liksom MODE1, men med proaktiv batterispänning sag kompensation. Kräver snabbspänningsmätning.</p>",
+    "after": "<p><strong>OFF:</strong> Regulatorn är avstängd och gasen från radiosändaren skickas vidare till fartreglaget.</p><p><strong>PASSTHROUGH:</strong> Gasen från radiosändaren skickas vidare med långsam uppvarvning och styrning av autorotation.</p><p><strong>STANDARD:</strong> Flygkontrollern styr motorvarvtalet, som en vanlig regulator i fartreglaget.</p><p><strong>MODE1:</strong> Som STANDARD men med förkompensering för kollektiv och cyklisk styrning. Kollektivändringar påverkar gasen i förväg, som en gaskurva i radiosändaren.</p><p><strong>MODE2:</strong> Som MODE1 men med förebyggande kompensation för sjunkande batterispänning. Kräver snabb spänningsmätning.</p>"
+  },
+  {
+    "key": "govModeHelp2",
+    "source": "<p><strong>OFF:</strong> The governor is disabled. The throttle input is sent directly to the motor.</p><p><strong>LIMIT:</strong> The governor is disabled. Global <em>Idle Throttle</em> and profile <em>Minimum Throttle</em> and <em>Maximum Throttle</em> limits are applied before sending the throttle input to the motor.</p><p><strong>DIRECT:</strong> The governor handles slow spoolup and bailout recovery. Headspeed stabilisation is left to an external governor or throttle curve.</p><p><strong>ELECTRIC:</strong> Complete governor suitable for electric motors.</p><p><strong>NITRO:</strong> Complete governor suitable for internal combustion engines.</p>",
+    "before": "<p><strong>OFF:</strong> Guvernören är handikappad. Strypposten skickas direkt till motorn.</p><p><strong>LIMIT:</strong> Guvernören är inaktiverad. Global <em>Idle Throttle</em> och profil <em>Minsta Throttle</em> och <em>Maximal gas</em> gränser tillämpas innan du skickar gasinmatningen till motorn.</p><p><strong>Direkt:</strong> Guvernören hanterar långsam spoolup och bailout återhämtning. Headspeed stabilisering lämnas till en extern guvernör eller gaskurva.</p><p><strong>Electric:</strong> Komplett guvernör lämplig för elmotorer.</p><p><strong>NITRO:</strong> Komplett guvernör som är lämplig för förbränningsmotorer.</p>",
+    "after": "<p><strong>OFF:</strong> Regulatorn är avstängd. Gassignalen skickas direkt till motorn.</p><p><strong>LIMIT:</strong> Regulatorn är avstängd. Den globala gränsen <em>Idle Throttle</em> och profilens <em>Minimum Throttle</em> och <em>Maximum Throttle</em> tillämpas innan gassignalen skickas till motorn.</p><p><strong>DIRECT:</strong> Regulatorn sköter långsam uppvarvning och återhämtning efter autorotation. En extern regulator eller gaskurva stabiliserar rotorvarvtalet.</p><p><strong>ELECTRIC:</strong> Fullständig regulator för elmotorer.</p><p><strong>NITRO:</strong> Fullständig regulator för förbränningsmotorer.</p>"
+  },
+  {
+    "key": "govThrottleType",
+    "source": "Throttle Type",
+    "before": "Throttle Type",
+    "after": "Typ av gasstyrning"
+  },
+  {
+    "key": "govThrottleTypeHelp",
+    "source": "<p><strong>NORMAL:</strong> The throttle input is directly controlling the motor. Once the target headspeed is reached, the governor takes over until the throttle input is reduced below the handover level.</p><p><strong>SWITCH:</strong> While the throttle input is below handover, it directly controls motor output. While above handover, the governor engages and the throttle input is used to adjust the headspeed target.</p><p>SWITCH can only be used with ELECTRIC and NITRO governor mode.</p><p><strong>FUNCTION:</strong> The throttle input is used to select each governor mode.</p>",
+    "before": "<p><strong>Normal:</strong> Strukturinmatningen styr direkt motorn. När målhuvudet är uppnått tar guvernören över tills gasinmatningen minskas under överlämningsnivån.</p><p><strong>Switch:</strong> Medan gasinmatningen är under överlämnande, kontrollerar den direkt motorutgången. Medan ovanstående överlämnar, engagerar guvernören och gasinmatningen används för att justera headspeedmålet.</p><p>SWITCH kan endast användas med ELECTRIC och NITRO guvernörsläge.</p><p><strong>FUNCTION:</strong> Strypinsatsen används för att välja varje guvernörsläge.</p>",
+    "after": "<p><strong>NORMAL:</strong> Gassignalen styr motorn direkt. När målvarvtalet har uppnåtts tar regulatorn över tills gassignalen sänks under överlämningsnivån.</p><p><strong>SWITCH:</strong> Under överlämningsnivån styr gassignalen motorutsignalen direkt. Över nivån aktiveras regulatorn och gassignalen används för att justera målvarvtalet.</p><p>SWITCH kan bara användas med regulatorlägena ELECTRIC och NITRO.</p><p><strong>FUNCTION:</strong> Gassignalen används för att välja regulatorläge.</p>"
+  },
+  {
+    "key": "govIdleCollective",
+    "source": "Collective ➜ Idle Throttle",
+    "before": "Kollektiv - Idle Throttle",
+    "after": "Kollektiv ➜ tomgångsgas"
+  },
+  {
+    "key": "govIdleCollectiveHelp",
+    "source": "<p>Idle throttle is applied while collective is below this value.</p><p><strong>Note:</strong> This setting is only used when the <i>Throttle Curve</i> parameter in the Governor Profile is active.",
+    "before": "<p>Idle throttle tillämpas medan kollektivet är under detta värde.</p><p><strong>Obs!:</strong> Denna inställning används endast när <i>Throttle Curve</i> parametern i guvernörsprofilen är aktiv.",
+    "after": "<p>Tomgångsgas används när kollektivet ligger under det här värdet.</p><p><strong>Obs:</strong> Inställningen används bara när parametern <i>Throttle Curve</i> i regulatorprofilen är aktiv."
+  },
+  {
+    "key": "govWotCollective",
+    "source": "Collective ➜ Full Throttle",
+    "before": "Kollektiv - Full Throttle",
+    "after": "Kollektiv ➜ full gas"
+  },
+  {
+    "key": "govWotCollectiveHelp",
+    "source": "<p>Full throttle is applied while collective is above this value.</p><p><strong>Note:</strong> This setting is only used when the <i>Throttle Curve</i> parameter in the Governor Profile is active.",
+    "before": "<p>Full gas appliceras medan kollektivet är över detta värde.</p><p><strong>Obs!:</strong> Denna inställning används endast när <i>Throttle Curve</i> parametern i guvernörsprofilen är aktiv.",
+    "after": "<p>Full gas används när kollektivet ligger över det här värdet.</p><p><strong>Obs:</strong> Inställningen används bara när parametern <i>Throttle Curve</i> i regulatorprofilen är aktiv."
+  },
+  {
+    "key": "govHandoverThrottle",
+    "source": "Handover Throttle",
+    "before": "Handover Throttle",
+    "after": "Gas vid överlämning"
+  },
+  {
+    "key": "govHandoverThrottleHelp",
+    "source": "<p>The throttle level above which the governor is activated. Below this level the input throttle is passed to the ESC - above this level the governor is enabled and the input throttle is used for calculating the target headspeed.</p><p><strong>Note:</strong> The motor must be able to start below this throttle level.</p>",
+    "before": "<p>Strypnivån ovan som guvernören aktiveras. Under denna nivå överförs ingångsstrykningen till ESC - över denna nivå är guvernören aktiverad och ingångsstryk används för att beräkna målhuvudet.</p><p><strong>Obs!:</strong> Motorn måste kunna börja under denna gasnivå.</p>",
+    "after": "<p>Gasnivån över vilken regulatorn aktiveras. Under nivån skickas gassignalen till fartreglaget. Över nivån aktiveras regulatorn och gassignalen används för att beräkna målvarvtalet.</p><p><strong>Obs:</strong> Motorn måste kunna starta under den här gasnivån.</p>"
+  },
+  {
+    "key": "govHandoverThrottleHelp2",
+    "source": "<p>While throttle input is above this value, motor control is handed over to the governor.</p><p>While throttle input is below this value, it is sent directly to the motor.</p><p><strong>Note:</strong> The motor must be able to start below this throttle level.</p>",
+    "before": "<p>Medan gasinmatning är över detta värde överlämnas motorkontrollen till guvernören.</p><p>Medan gasingången är under detta värde, skickas den direkt till motorn.</p><p><strong>Obs!:</strong> Motorn måste kunna börja under denna gasnivå.</p>",
+    "after": "<p>När gassignalen ligger över det här värdet lämnas motorstyrningen över till regulatorn.</p><p>Under värdet skickas signalen direkt till motorn.</p><p><strong>Obs:</strong> Motorn måste kunna starta under den här gasnivån.</p>"
+  },
+  {
+    "key": "govStartupTime",
+    "source": "Startup Time",
+    "before": "Starttid",
+    "after": "Starttid"
+  },
+  {
+    "key": "govStartupTimeHelp2",
+    "source": "Rate of throttle change during startup, defined as the duration from 0% to 100% throttle.",
+    "before": "Rate of throttle change under start, definierad som varaktigheten från 0% till 100% gas.",
+    "after": "Gasens ändringstakt vid start, angiven som tiden från 0 % till 100 % gas."
+  },
+  {
+    "key": "govSpoolupTime",
+    "source": "Spoolup Time",
+    "before": "Spoolup tid",
+    "after": "Uppvarvningstid"
+  },
+  {
+    "key": "govSpoolupTimeHelp2",
+    "source": "Rate of throttle change during spoolup, defined as the duration from 0% to 100% throttle.",
+    "before": "Rate of throttle change under spoolup, definierad som varaktigheten från 0% till 100% gas.",
+    "after": "Gasens ändringstakt vid uppvarvning, angiven som tiden från 0 % till 100 % gas."
+  },
+  {
+    "key": "govSpooldownTime",
+    "source": "Spooldown Time",
+    "before": "Spooldown Time",
+    "after": "Nedvarvningstid"
+  },
+  {
+    "key": "govSpooldownTimeHelp",
+    "source": "Rate of throttle change during spooldown, defined as the duration from 100% to 0% throttle.",
+    "before": "Rate of throttle change under spooldown, definierad som varaktigheten från 100% till 0% gas.",
+    "after": "Gasens ändringstakt vid nedvarvning, angiven som tiden från 100 % till 0 % gas."
+  },
+  {
+    "key": "govSpoolupMinThrottle",
+    "source": "Spoolup Minimum Throttle",
+    "before": "Spoolup Minimum Throttle",
+    "after": "Minsta gas vid uppvarvning"
+  },
+  {
+    "key": "govSpoolupMinThrottleHelp",
+    "source": "<p>Minimum throttle output during spoolup.</p><p>For electric motors the default is 5%, for nitro this should be set so the clutch starts to engage for a smooth spoolup 10-15%.</p>",
+    "before": "<p>Minsta gasutgång under spoolup.</p><p>För elmotorer är standarden 5%, för nitro bör detta ställas in så kopplingen börjar engagera sig för en smidig spoolup 10-15%.</p>",
+    "after": "<p>Minsta gasutsignal vid uppvarvning.</p><p>För elmotorer är standardvärdet 5 %. För förbränningsmotorer bör värdet vara så högt att kopplingen börjar gripa in för mjuk uppvarvning, 10–15 %.</p>"
+  },
+  {
+    "key": "govTrackingTime",
+    "source": "Tracking Time",
+    "before": "Spårningstid",
+    "after": "Följningstid"
+  },
+  {
+    "key": "govTrackingTimeHelp2",
+    "source": "Rate of throttle change when tracking headspeed target changes, defined as the duration from 0% to 100% throttle.",
+    "before": "Rate of throttle change när man spårar headspeed-målförändringar, definierade som varaktigheten från 0% till 100% gas.",
+    "after": "Gasens ändringstakt när målvarvtalet ändras, angiven som tiden från 0 % till 100 % gas."
+  },
+  {
+    "key": "govRecoveryTime",
+    "source": "Recovery Time",
+    "before": "Återhämtningstid",
+    "after": "Återhämtningstid"
+  },
+  {
+    "key": "govRecoveryTimeHelp2",
+    "source": "Rate of throttle change during recovery, defined as the duration from 0% to 100% throttle.",
+    "before": "Rate of throttle change under återhämtning, definierad som varaktigheten från 0% till 100% gas.",
+    "after": "Gasens ändringstakt vid återhämtning, angiven som tiden från 0 % till 100 % gas."
+  },
+  {
+    "key": "govAutoBailoutTime",
+    "source": "Bailout Time",
+    "before": "Bailout Time",
+    "after": "Tid för återhämtning efter autorotation"
+  },
+  {
+    "key": "govAutoTimeout",
+    "source": "Autorotation Timeout",
+    "before": "Autorotation Timeout",
+    "after": "Tidsgräns för autorotation"
+  },
+  {
+    "key": "govAutoTimeoutHelp",
+    "source": "<p>The maximum duration autorotation mode may remain engaged.</p><p>When this timeout expires, bailout is no longer available, and starting the motor will result in a normal spoolup.</p><p><strong>Note:</strong> This field must be above zero to enable autorotation mode.</p>",
+    "before": "<p>Den maximala varaktighet autorotation läge kan förbli engagerad.</p><p>När denna timeout löper ut, är bailout inte längre tillgänglig, och starta motorn kommer att resultera i en normal spoolup.</p><p><strong>Obs!:</strong> Detta fält måste vara över noll för att möjliggöra autorotationsläge.</p>",
+    "after": "<p>Maximal tid som autorotationsläget får vara aktivt.</p><p>När tiden har gått ut är återhämtning inte längre tillgänglig. Om motorn startas sker normal uppvarvning.</p><p><strong>Obs:</strong> Värdet måste vara större än noll för att autorotationsläget ska aktiveras.</p>"
+  },
+  {
+    "key": "govAutoMinEntryTime",
+    "source": "Autorotation Minimum Flight Time",
+    "before": "Autorotation Minsta Flygtid",
+    "after": "Minsta flygtid före autorotation"
+  },
+  {
+    "key": "govZeroThrottleTimeout",
+    "source": "Throttle Signal Timeout",
+    "before": "Throttle Signal Timeout",
+    "after": "Tidsgräns för gassignal"
+  },
+  {
+    "key": "govThrottleHoldTimeout",
+    "source": "Throttle Hold Timeout",
+    "before": "Throttle Hold Timeout",
+    "after": "Tidsgräns för gasstopp"
+  },
+  {
+    "key": "govThrottleHoldTimeoutHelp",
+    "source": "<p>The grace period after activating throttle hold while the governor is active.</p><p>If throttle input is restored within this period, a recovery spoolup will be performed.</p><p>This safeguards against accidental throttle cut activation.</p>",
+    "before": "<p>Nåden period efter aktivering av gas håll medan guvernören är aktiv.</p><p>Om gasinmatning återställs inom denna period, kommer en återhämtningsspoolup att utföras.</p><p>Detta skyddar mot oavsiktlig gasskärning aktivering.</p>",
+    "after": "<p>Frist efter att gasstopp aktiverats medan regulatorn är aktiv.</p><p>Om gassignalen återställs inom den här tiden sker en återhämtningsuppvarvning.</p><p>Detta skyddar mot oavsiktlig aktivering av gasstopp.</p>"
+  },
+  {
+    "key": "govLostHeadspeedTimeout",
+    "source": "Headspeed Signal Timeout",
+    "before": "Headspeed Signal Timeout",
+    "after": "Tidsgräns för rotorvarvtalssignal"
+  },
+  {
+    "key": "govHeadspeedFilterHz",
+    "source": "Headspeed Filter Cutoff",
+    "before": "Headspeed Filter Cutoff",
+    "after": "Gränsfrekvens för rotorvarvtalsfilter"
+  },
+  {
+    "key": "govVoltageFilterHz",
+    "source": "Battery Voltage Filter Cutoff",
+    "before": "Battery Voltage Filter Cutoff",
+    "after": "Gränsfrekvens för batterispänningsfilter"
+  },
+  {
+    "key": "govTTAFilterHz",
+    "source": "TTA Bandwidth",
+    "before": "TTA Bandwidth",
+    "after": "TTA-bandbredd"
+  },
+  {
+    "key": "govFFFilterHz",
+    "source": "Precomp Bandwidth",
+    "before": "Precomp bandbredd",
+    "after": "Bandbredd för förkompensering"
+  },
+  {
+    "key": "govDCutoff",
+    "source": "D-Term Cutoff",
+    "before": "D-Term Cutoff",
+    "after": "D-termens gränsfrekvens"
+  },
+  {
+    "key": "govDCutoffHelp",
+    "source": "Cutoff frequency for the governor D-term filter.",
+    "before": "Avstängningsfrekvens för guvernören D-term filter.",
+    "after": "Gränsfrekvens för regulatorns D-termfilter."
+  },
+  {
+    "key": "govHeadspeed",
+    "source": "Full Headspeed",
+    "before": "Full Headspeed",
+    "after": "Fullt rotorvarvtal"
+  },
+  {
+    "key": "govMaxThrottleHelp",
+    "source": "The maximum throttle output the governor may use.",
+    "before": "Den maximala gasutgången som guvernören kan använda.",
+    "after": "Högsta gasutsignal som regulatorn får använda."
+  },
+  {
+    "key": "govMinThrottle",
+    "source": "Minimum Throttle",
+    "before": "Minsta Throttle",
+    "after": "Minsta gas"
+  },
+  {
+    "key": "govMinThrottleHelp",
+    "source": "The minimum throttle output the governor may use.",
+    "before": "Den minsta gasutgång som guvernören kan använda.",
+    "after": "Lägsta gasutsignal som regulatorn får använda."
+  },
+  {
+    "key": "govIdleThrottle",
+    "source": "Idle Throttle",
+    "before": "Idle Throttle",
+    "after": "Tomgångsgas"
+  },
+  {
+    "key": "govIdleThrottleHelp",
+    "source": "<p>The minimum throttle output while the governor <strong><em>is not</em></strong> actively controlling the headspeed.</p><p></p>",
+    "before": "<p>Den minsta gasutgången medan guvernören <strong><em>är inte</em></strong> aktivt styra headspeed.</p><p></p>",
+    "after": "<p>Minsta gasutsignal när regulatorn <strong><em>inte</em></strong> aktivt reglerar rotorvarvtalet.</p><p></p>"
+  },
+  {
+    "key": "govAutoThrottle",
+    "source": "Auto Throttle",
+    "before": "Auto Throttle",
+    "after": "Autorotationsgas"
+  },
+  {
+    "key": "govAutoThrottleHelp",
+    "source": "<p>When using NORMAL or SWITCH throttle type, moving the throttle input below this value will cancel autorotation mode, preventing bailout.</p><p>For FUNCTION throttle type, this is the throttle output in autorotation mode.</p>",
+    "before": "<p>När du använder NORMAL- eller SWITCH-stridstypen, flyttar gasinmatningen nedanför detta värde kommer att avbryta autorotationsläge, vilket förhindrar bailout.</p><p>För FUNCTION throttle typ är detta gasutgången i autorotationsläge.</p>",
+    "after": "<p>Med gastypen NORMAL eller SWITCH avbryts autorotationsläget om gassignalen sänks under det här värdet. Då kan återhämtning inte ske.</p><p>Med gastypen FUNCTION är detta gasutsignalen i autorotationsläget.</p>"
+  },
+  {
+    "key": "govFallbackDrop",
+    "source": "Throttle Fallback Drop",
+    "before": "Throttle Fallback Drop",
+    "after": "Gassänkning vid reservdrift"
+  },
+  {
+    "key": "govFallbackDropHelp",
+    "source": "Reduce the current motor output by this value in the event the RPM signal is lost.",
+    "before": "Minska den aktuella motoreffekten med detta värde om RPM-signalen går förlorad.",
+    "after": "Minska den aktuella motorutsignalen med det här värdet om varvtalssignalen försvinner."
+  },
+  {
+    "key": "govMasterGain",
+    "source": "Master Gain",
+    "before": "Master Gain",
+    "after": "Huvudförstärkning"
+  },
+  {
+    "key": "govFGain",
+    "source": "Feedforward Gain",
+    "before": "Feedforward Gain",
+    "after": "Framkopplingsförstärkning"
+  },
+  {
+    "key": "govFlag_FALLBACK_PRECOMP",
+    "source": "Fallback Precompensation",
+    "before": "Fallback Precompensation",
+    "after": "Förkompensering vid reservdrift"
+  },
+  {
+    "key": "govFlag_VOLTAGE_COMP",
+    "source": "Voltage Compensation",
+    "before": "spänningskompensation",
+    "after": "Spänningskompensation"
+  },
+  {
+    "key": "govFlag_PID_SPOOLUP",
+    "source": "Governed Spoolup",
+    "before": "Governed Spoolup",
+    "after": "Reglerad uppvarvning"
+  },
+  {
+    "key": "govFlag_HS_ADJUSTMENT",
+    "source": "Headspeed Adjustment",
+    "before": "Headspeed Justment",
+    "after": "Justering av rotorvarvtal"
+  },
+  {
+    "key": "govFlag_DYN_MIN_THROTTLE",
+    "source": "Dynamic Minimum Throttle",
+    "before": "Dynamisk minsta gas",
+    "after": "Dynamisk minsta gas"
+  },
+  {
+    "key": "govFlagHelp_FALLBACK_PRECOMP",
+    "source": "Enable precompensation while in the <code>FALLBACK</code> state.",
+    "before": "Aktivera prekompensation medan du är i <code>FALLBACK</code> staten.",
+    "after": "Aktivera förkompensering i läget <code>FALLBACK</code>."
+  },
+  {
+    "key": "govFlagHelp_VOLTAGE_COMP",
+    "source": "<p>Enable battery voltage sag compensation.</p><p><strong>Note:</strong> This setting requires <i>Battery ADC</i> to be used as the <i>Battery Voltage Source</i>. This setting can be found on the <i>Power</i> tab.</p>",
+    "before": "<p>Aktivera batterispänning sag ersättning.</p><p><strong>Obs!:</strong> Denna inställning kräver <i>Batteri ADC</i> att användas som <i>Battery Voltage Source</i>Denna inställning finns på <i>Kraftkraft</i> Tab.</p>",
+    "after": "<p>Aktivera kompensation för sjunkande batterispänning.</p><p><strong>Obs:</strong> Inställningen kräver att <i>Battery ADC</i> används som <i>Battery Voltage Source</i>. Inställningen finns på fliken <i>Power</i>.</p>"
+  },
+  {
+    "key": "govFlagHelp_PID_SPOOLUP",
+    "source": "Enable the governors PID controller during spoolup.",
+    "before": "Möjliggöra guvernörerna PID controller under spoolup.",
+    "after": "Aktivera regulatorns PID-reglering under uppvarvning."
+  },
+  {
+    "key": "govFlagHelp_HS_ADJUSTMENT",
+    "source": "<p>Adjust the target headspeed using the throttle channel.</p><p>When enabled, the target headspeed is calculated by multiplying the <i>Full Headspeed</i> by the input throttle.</p>",
+    "before": "<p>Justera målhuvudet med hjälp av gaskanalen.</p><p>När det är aktiverat beräknas målhuvudet genom att multiplicera <i>Full Headspeed</i> av input throttle</p>",
+    "after": "<p>Justera målvarvtalet med gaskanalen.</p><p>När detta är aktiverat beräknas målvarvtalet genom att multiplicera <i>Full Headspeed</i> med gassignalen.</p>"
+  },
+  {
+    "key": "govFlagHelp_DYN_MIN_THROTTLE",
+    "source": "Prevent the motor output from dropping drastically during an over-speed.",
+    "before": "Förhindra motorutgången från att släppa drastiskt under en överhastighet.",
+    "after": "Förhindra att motorutsignalen sjunker kraftigt vid övervarvning."
+  },
+  {
+    "key": "govFlagHelp_AUTOROTATION",
+    "source": "Allow the <code>AUTOROTATION</code> state in this profile.",
+    "before": "Tillåta <code>Autorotion</code> staten i denna profil.",
+    "after": "Tillåt läget <code>AUTOROTATION</code> i den här profilen."
+  },
+  {
+    "key": "govFlagHelp_SUSPEND",
+    "source": "Disable the PID controller, allowing precompensation to be tuned in isolation.",
+    "before": "Inaktivera PID-kontrollen, så att prekompensationen kan ställas in isolering.",
+    "after": "Stäng av PID-regleringen så att förkompenseringen kan justeras separat."
+  },
+  {
+    "key": "govFlagHelp_BYPASS",
+    "source": "Bypass all governor functionality.",
+    "before": "Bypass all guvernörsfunktionalitet.",
+    "after": "Koppla förbi alla regulatorfunktioner."
+  }
+]
