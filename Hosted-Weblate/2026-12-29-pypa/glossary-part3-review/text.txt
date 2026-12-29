@@ -1,0 +1,50 @@
+2021-8-24
+2025-?
+2024-10-07
+Versionsangivelse
+Versionsdelen av en :term:`kravspecifikation <Requirement Specifier>` är till exempel ”>=1.3” i ”foo>=1.3”. Läs :ref:`specifikationen för versionsangivelser <version-specifiers>` för en fullständig beskrivning av de angivelser som Python-paketering stöder i dag. Stöd för specifikationen infördes i :ref:`setuptools` 8.0 och :ref:`pip` 6.0.
+Virtuell miljö
+En isolerad Python-miljö där paket kan installeras för en viss applikation i stället för att installeras i hela systemet. Mer information finns i avsnittet :ref:`Creating and using Virtual Environments`.
+Wheel-format
+Det standardiserade formatet för :term:`byggda distributioner <Built Distribution>` som ursprungligen infördes i :pep:`427` och definieras i specifikationen :ref:`binary-distribution-format`. Se :ref:`package-formats` för mer information. Förväxla det inte med referensimplementationen, :term:`Wheel Project`.
+Wheel-projektet
+PyPA:s referensimplementation av :term:`wheel-formatet <Wheel Format>`. Se :ref:`wheel`.
+Arbetsmängd (working set)
+En samling :term:`distributioner <Distribution Package>` som är tillgängliga för import. Det är distributionerna på sökvägen i variabeln ``sys.path``. En arbetsmängd kan innehålla högst en :term:`distribution <Distribution Package>` per projekt.
+Analysera nedladdningar av PyPI-paket
+Det här avsnittet beskriver hur du använder den offentliga datamängden med nedladdningsstatistik från PyPI för att lära dig mer om nedladdningar av ett eller flera paket som finns på PyPI. Du kan till exempel ta reda på vilka Python-versioner som används för att ladda ned ett paket och hur fördelningen ser ut.
+Bakgrund
+PyPI visar inte nedladdningsstatistik av flera skäl [#]_:
+**Svårt att kombinera med ett innehållsleveransnätverk (CDN):** Nedladdningsstatistiken ändras hela tiden. Om den visades på projektsidor, som cachas i stor omfattning, skulle cachen behöva ogiltigförklaras oftare och därmed bli mindre effektiv överlag.
+**Mycket inexakt:** Flera saker hindrar antalet nedladdningar från att bli korrekt. Några av dem är:
+Nedladdningscachen i ``pip`` (minskar antalet registrerade nedladdningar)
+Interna eller inofficiella speglar (kan både öka och minska antalet nedladdningar)
+Paket som inte finns på PyPI (vid jämförelser)
+Inofficiella skript eller försök att blåsa upp nedladdningsantalet (ökar antalet nedladdningar)
+Kända kvalitetsproblem med historiska data (minskar antalet nedladdningar)
+**Inte särskilt användbart:** Att ett projekt har laddats ned många gånger betyder inte att det är bra. På samma sätt betyder få nedladdningar inte att det är dåligt!
+Kort sagt är nyttan liten av flera skäl, samtidigt som de kompromisser som krävs är stora. Därför har detta inte varit ett effektivt sätt att använda begränsade resurser.
+Offentlig datamängd
+Förberedelser
+För att ställa frågor mot den `offentliga datamängden med nedladdningsstatistik från PyPI <public PyPI download statistics dataset_>`_ via `Google BigQuery`_ behöver du ett Google-konto och måste aktivera BigQuery-API:t i ett projekt i Google Cloud Platform. Du kan köra frågor på upp till 1 TB per månad `med BigQuerys gratisnivå utan kreditkort <https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox>`__.
+Gå till `BigQuerys webbgränssnitt <BigQuery web UI_>`_.
+Skapa ett nytt projekt.
+Aktivera `BigQuery API <https://console.developers.google.com/apis/library/bigquery-json.googleapis.com>`__.
+Dataschema
+Linehaul skriver en post i tabellen ``bigquery-public-data.pypi.file_downloads`` för varje nedladdning. Tabellen innehåller information om vilken fil som laddades ned och hur. Några användbara kolumner från `tabellschemat <https://console.cloud.google.com/bigquery?pli=1&p=bigquery-public-data&d=pypi&t=file_downloads&page=table>`__ är:
+Kolumn
+Exempel
+Datum och tid
+Paketversion
+Installationsverktyg
+pip, :ref:`bandersnatch`
+Användbara frågor
+Kör frågor i `BigQuerys webbgränssnitt <BigQuery web UI_>`_ genom att klicka på knappen ”Compose query”.
+Observera att raderna lagras i en partitionerad tabell, vilket bidrar till att begränsa kostnaden för frågor. Exempelfrågorna analyserar nedladdningar från den senaste tiden genom att filtrera på kolumnen ``timestamp``.
+Räkna paketnedladdningar
+Följande fråga räknar det totala antalet nedladdningar för projektet ”pytest”.
+För att bara räkna nedladdningar från pip filtrerar du på kolumnen ``details.installer.name``.
+Paketnedladdningar över tid
+Använd funktionen ``TIMESTAMP_TRUNC`` för att gruppera nedladdningarna per månad. Genom att också filtrera på den här kolumnen minskar du kostnaderna.
+1956741
+2344692
