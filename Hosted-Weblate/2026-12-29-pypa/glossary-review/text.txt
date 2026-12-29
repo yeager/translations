@@ -1,0 +1,62 @@
+Se :ref:`guiden om pyproject.toml <writing-pyproject-toml>` för en fullständig genomgång av konfigurationen i ``pyproject.toml``.
+Byggartefakter
+Källdistributionen (sdist)
+En källdistribution innehåller tillräckligt för att installera paketet från källkod i en slutanvändares Python-miljö. Den behöver därför innehålla paketets källkod och kan även innehålla tester och dokumentation. Dessa är användbara för slutanvändare som vill utveckla källkoden och för system där någon lokal kompilering krävs, till exempel för ett C-tillägg.
+Paketet :ref:`build` kan anropa ditt byggverktyg för att skapa en sådan::
+Ditt byggverktyg kan också ha ett eget gränssnitt för att skapa en sdist.
+De byggda distributionerna (wheel-filerna)
+En byggd distribution innehåller bara de filer som behövs i slutanvändarens Python-miljö. Inga kompileringssteg krävs vid installationen, och wheel-filen kan helt enkelt packas upp i katalogen ``site-packages``. Det gör installationen snabbare och enklare för slutanvändarna.
+Ett rent Python-paket behöver vanligtvis bara en ”generisk” wheel-fil. Ett paket med kompilerade binärtillägg behöver en wheel-fil för varje kombination av Python-tolk, operativsystem och processorarkitektur som stöds. Om ingen lämplig wheel-fil finns använder verktyg som :ref:`pip` i stället källdistributionen för installationen.
+Ditt byggverktyg kan också ha ett eget gränssnitt för att skapa en wheel-fil.
+Standardbeteendet för :ref:`build` är att skapa både en sdist och en wheel-fil från källkoden i den aktuella katalogen. Exemplen ovan är avsiktligt mer specifika.
+Ladda upp till tjänsten för paketdistribution
+Verktyget :ref:`twine` kan ladda upp byggartefakter till PyPI för distribution med ett kommando som detta::
+Ditt byggverktyg kan också ha ett eget gränssnitt för uppladdning.
+Hämta och installera
+När paketet har publicerats kan slutanvändarna hämta och installera det i sin Python-miljö. Vanligtvis görs det med :ref:`pip` och ett kommando som detta::
+Slutanvändare kan också använda andra verktyg som :ref:`pipenv`, :ref:`poetry` eller :ref:`pdm`.
+Ordlista
+Binär distribution
+En särskild sorts :term:`byggd distribution <Built Distribution>` som innehåller kompilerade tilläggsmoduler.
+Byggbakände
+Ett bibliotek som tar ett :term:`källkodsträd <Project Source Tree>` och bygger en :term:`källdistribution <Source Distribution (or "sdist")>` eller en :term:`byggd distribution <Built Distribution>` från det. En :term:`frontend <Build Frontend>` delegerar bygget till bakänden. Alla bakändar erbjuder ett standardiserat gränssnitt.
+Exempel på byggbakändar är :ref:`flit-core för Flit <flit>`, :ref:`hatchs hatchling <hatch>`, :ref:`maturin`, :ref:`meson-python`, :ref:`scikit-build-core` och :ref:`setuptools`.
+Byggfrontend
+Ett verktyg som användare kan köra och som tar godtyckliga källkodsträd eller :term:`källdistributioner <Source Distribution (or "sdist")>` och bygger källdistributioner eller :term:`wheel-filer <Wheel>` från dem. Själva bygget delegeras till respektive källkodsträds :term:`byggbakände <Build Backend>`.
+Exempel på byggfrontends är :ref:`pip` och :ref:`build`.
+Byggd distribution
+Ett :term:`distributionsformat <Distribution Package>` som innehåller filer och metadata som bara behöver flyttas till rätt plats på målsystemet för att installeras. :term:`Wheel` är ett sådant format. En :term:`källdistribution <Source Distribution (or "sdist")>` är det däremot inte, eftersom den kräver ett byggsteg före installationen. Formatet innebär inte att Python-filer måste kompileras i förväg. :term:`Wheel` innehåller avsiktligt inte kompilerade Python-filer. Se :ref:`package-formats` för mer information.
+Byggmetadata
+Den konkreta form som :term:`Core Metadata` får när de ingår i ett installerat :term:`projekt <Project>` (filen ``METADATA``) eller ett :term:`distributionsarkiv <Distribution Archive>` (``PKG-INFO`` i en :term:`sdist <Source Distribution (or "sdist")>` och ``METADATA`` i en :term:`wheel-fil <Wheel>`).
+Centrala metadata
+Den :ref:`specifikation <core-metadata>` och den uppsättning :term:`fält för centrala metadata <Core Metadata Field>` som den definierar och som beskriver viktiga statiska egenskaper hos ett :term:`distributionspaket <Distribution Package>` eller ett :term:`installerat projekt <Installed Project>`.
+Fält för centrala metadata
+Ett enskilt nyckel–värdepar, eller en följd av sådana med samma namn för fält som kan användas flera gånger, som definieras i specifikationen för :term:`Core Metadata` och lagras i :term:`byggmetadata <Built Metadata>`. Det skiljer sig från en :term:`metadatanyckel i pyproject <Pyproject Metadata Key>`.
+Distributionsarkiv
+Den fysiska distributionsartefakten, alltså en fil på disken, för ett :term:`distributionspaket <Distribution Package>`.
+Distributionspaket
+En versionsmärkt arkivfil som innehåller Python-:term:`paket <Import Package>`, :term:`moduler <Module>` och andra resursfiler som används för att distribuera en :term:`utgåva <Release>`. Arkivfilen är det som slutanvändaren hämtar från internet och installerar.
+Ett distributionspaket kallas oftast bara ”paket” eller ”distribution”, men guiden kan använda den fullständiga termen när större tydlighet behövs för att undvika förväxling med ett :term:`importpaket <Import Package>` (som också ofta kallas ”paket”) eller en annan sorts distribution, till exempel en Linux-distribution eller distributionen av Python-språket, som ofta bara kallas ”distribution”. Se :ref:`distribution-package-vs-import-package` för en genomgång av skillnaderna.
+Egg
+Ett format för :term:`byggda distributioner <Built Distribution>` som introducerades av :ref:`setuptools` och har ersatts av :term:`wheel-formatet <Wheel>`. Se :ref:`egg-format` för detaljer.
+Tilläggsmodul
+En :term:`modul <Module>` som skrivits på Python-implementationens lågnivåspråk, C/C++ för Python eller Java för Jython. Den finns vanligtvis i en enda förkompilerad fil som kan läsas in dynamiskt, till exempel en delad objektfil (.so) för Python-tillägg på Unix, en DLL (med filändelsen .pyd) för Python-tillägg på Windows eller en Java-klassfil för Jython-tillägg.
+Importpaket
+En Python-modul som kan innehålla andra moduler eller rekursivt andra paket.
+Ett importpaket kallas oftast bara ”paket”, men guiden använder den fullständiga termen när större tydlighet behövs för att undvika förväxling med ett :term:`distributionspaket <Distribution Package>`, som också ofta kallas ”paket”. Se :ref:`distribution-package-vs-import-package` för en genomgång av skillnaderna.
+Installerat projekt
+Ett :term:`projekt <Project>` som installerats för användning med en Python-tolk eller en :term:`virtuell miljö <Virtual Environment>`, enligt specifikationen :ref:`recording-installed-packages`.
+Känd fungerande uppsättning (KGS)
+En uppsättning distributioner i angivna versioner som är kompatibla med varandra. Vanligtvis körs en testsvit där alla tester måste passera innan en viss uppsättning paket förklaras fungera tillsammans. Termen används ofta av ramverk och verktygssatser som består av flera enskilda distributioner.
+Licensklassificerare
+En Trove-klassificerare i PyPI, beskriven i :ref:`core-metadata-classifier` i specifikationen för :term:`Core Metadata`, som börjar med ``License ::``.
+Licensuttryck
+SPDX-uttryck
+En sträng med giltig syntax för SPDX-licensuttryck som innehåller en eller flera SPDX-:term:`licensidentifierare <License Identifier>`. Den beskriver licenserna för ett :term:`distributionsarkiv <Distribution Archive>` och hur de förhåller sig till varandra. Exempel är ``GPL-3.0-or-later`` och ``MIT AND (Apache-2.0 OR BSD-2-Clause)``.
+Licensidentifierare
+SPDX-identifierare
+En giltig kortform av en SPDX-licensidentifierare, ursprungligen angiven i :pep:`639`. Detta omfattar alla giltiga SPDX-identifierare och de egna strängarna ``LicenseRef-[idstring]`` som följer SPDX-specifikationen. Exempel är ``MIT``, ``GPL-3.0-only`` och ``LicenseRef-My-Custom-License``.
+Modul
+Den grundläggande enheten för återanvändning av kod i Python, i någon av två former, :term:`ren modul <Pure Module>` eller :term:`tilläggsmodul <Extension Module>`.
+Paketindex
+Ett förråd med ett webbgränssnitt som automatiserar upptäckt och användning av :term:`paket <Distribution Package>`.
