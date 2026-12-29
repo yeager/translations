@@ -14,7 +14,7 @@ calendar-repeat-weekly = Varje vecka
 calendar-source = Kalender
 post-cancel = Avbryt
 post-open = Öppna
-post-show-folder = Visa i mapp
+post-show-folder = Visa i mappen
 
 notifications-settings = Notisinställningar
 

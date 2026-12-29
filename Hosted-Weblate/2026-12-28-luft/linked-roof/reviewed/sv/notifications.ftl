@@ -162,4 +162,4 @@ post-complete = Skickade till { $device }
 post-interrupted = Överföringen med { $device } stoppades
 post-open = Öppna
 post-send-text = Skicka text
-post-show-folder = Visa i mapp
+post-show-folder = Visa i mappen

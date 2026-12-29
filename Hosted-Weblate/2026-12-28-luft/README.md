@@ -369,3 +369,5 @@ Den samlade omgången för skyddsinställningar omfattar nu 109 nya verifierade 
 Skyddsinställningarnas samtliga 449 poster har nu svensk text och ingen är granskningsmarkerad i Babblebirds offentliga data. 213 nya översättningar finns i protection-live-round.tsv och sex korrigerade granskningsposter i protection-review-transitions.tsv. Hela Luft har 5 495 översatta, 30 granskningsmarkerade och 4 858 saknade poster.
 
 I snabbinställningar och aviseringar har 24 nya poster sparats och verifierats. Roof-synkroniseringen jämför fil och engelsk källtext före uppdatering. Se quick-notifications-live-round.tsv och dess roof-sync-fil. Totalt visar Babblebird 5 519 översatta, 30 granskningsmarkerade och 4 834 saknade poster.
+
+En extra lokal språkgranskning av snabbinställningarna och aviseringarna rättade ”Visa i mappen”, terminologin för tröga tangenter och åtgärden för att stänga av ljudet. Roofs formatkontroll gav noll fel. l10n-lint rapporterade 47 varningar och svlang gav stilträffar som behöver kontextuell bedömning. Dessa tre lokala rättningar har inte verifierats i Babblebird.
