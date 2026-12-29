@@ -407,7 +407,7 @@ disks-encryption-row-paused =
 disks-encryption-row-waiting =
     { $change ->
         [decrypt] Väntar på dekryptering
-       *[encrypt] Kryptering väntar
+       *[encrypt] Väntar på kryptering
     }
 disks-encryption-paused = Pausad vid { $progress }. Arbetet fortsätter när du återupptar det.
 disks-encryption-waiting = { $progress } klart. Arbetet fortsätter när disken är ansluten och upplåst.
