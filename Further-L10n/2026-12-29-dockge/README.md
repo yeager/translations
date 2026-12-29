@@ -22,3 +22,11 @@ placeholders and regenerate the comparison table and validation PO. Reports
 also include l10n-lint, svlang, svlang consistency, Hunspell sv_SE and
 msgfmt. Technical names may be flagged by spelling tools. UI behavior has
 not been tested.
+
+## Second contextual pass
+
+The pinned source UI and stack implementation were checked for the Compose
+button, hostname lookup and plural labels. Corrections are recorded in
+`context-pass-2.tsv`. Vue plural alternatives for URLs and Dockge agents
+are preserved and checked by `qa/check.py`. Run `bash qa/run.sh` to regenerate
+the language reports. The Weblate submission remains pending authentication.

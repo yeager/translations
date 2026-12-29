@@ -7,6 +7,7 @@ pat=re.compile(r'\{[\w.:-]+\}')
 issues=[]
 for k,v in a.items():
  if k not in b: issues.append([k,'missing'])
+ elif v.count(' | ') != b[k].count(' | '):issues.append([k,'plural forms'])
  elif k!='languageName' and collections.Counter(pat.findall(v))!=collections.Counter(pat.findall(b[k])):issues.append([k,'placeholder'])
 if set(b)-set(a):issues.append(['extra keys',sorted(set(b)-set(a))])
 with (p/'qa/source-target.tsv').open('w',newline='') as h:
