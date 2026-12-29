@@ -432,3 +432,7 @@ Alla 133 strängar i sign-in-lock-and-session rapporterades som översatta. Av 8
 ### Appverktyg
 
 De 42 tidigare saknade strängarna och tre äldre granskningsmarkeringar i app-toolkit behandlades. Två partitionssträngar har tre alternativa former vardera. Se qa/app-toolkit-live-verified.tsv för de inskickade värdena.
+
+### Enheter
+
+46 tidigare saknade strängar har skickats till Babblebird. Se qa/settings-devices-live-verified.tsv. Äldre granskningsmarkeringar i området återstår att kontrollera.
