@@ -1,0 +1,35 @@
+Varje post innehåller en sträng som beskriver ett paket eller en modul som blir föråldrat när det här paketet installeras. De två paketen bör därför inte installeras samtidigt. Versionsangivelser får anges.
+Det här fältet används oftast när ett paket byter namn, till exempel när Gorgon 2.3 införlivas i Torqued Python 1.0. När du installerar Torqued Python bör paketet Gorgon tas bort.
+Mars 2001: Kärnmetadata 1.0 godkändes genom :pep:`241`.
+April 2003: Kärnmetadata 1.1 godkändes genom :pep:`314`.
+Februari 2010: Kärnmetadata 1.2 godkändes genom :pep:`345`.
+Februari 2018: Kärnmetadata 2.1 godkändes genom :pep:`566`.
+Lade till ``Description-Content-Type`` och ``Provides-Extra``.
+Lade till en vedertagen metod för att omvandla metadata till JSON.
+Begränsade grammatiken för fältet ``Name``.
+Oktober 2020: Kärnmetadata 2.2 godkändes genom :pep:`643`.
+Lade till fältet ``Dynamic``.
+Mars 2022: Kärnmetadata 2.3 godkändes genom :pep:`685`.
+Begränsade namnen på valfria funktioner till normaliserad form.
+Augusti 2024: Kärnmetadata 2.4 godkändes genom :pep:`639`.
+Lade till fältet ``License-Expression``.
+Lade till fältet ``License-File``.
+Augusti 2025: Förtydligade att ``Dynamic`` bara påverkar hur fält måste behandlas när en wheel-fil byggs från en källkodsdistribution, inte när en wheel-fil ändras.
+September 2025: Kärnmetadata 2.5 godkändes genom :pep:`794`.
+Lade till fältet ``Import-Name``.
+Lade till fältet ``Import-Namespace``.
+Oktober 2025: Förtydligade att ``License-Expression`` gäller den distributionsfil som innehåller fältet och inte själva projektet.
+Januari 2026: Ersatte en föråldrad direktreferens till :pep:`508` med en hänvisning till :ref:`dependency-specifiers`.
+Maj 2026: Kärnmetadata 2.6 godkändes genom :pep:`808`.
+Tillät att värden läggs till i ett fält som kan användas flera gånger och är markerat som ``Dynamic`` i en wheel-fil som byggts från en källkodsdistribution. Wheel-filen måste bevara de värden som finns i källkodsdistributionen.
+reStructuredText-märkning https://docutils.sourceforge.io/
+Långa meddelandehuvuden enligt RFC 822: :rfc:`822#section-3.1.1`
+Beroendegrupper
+Den här specifikationen definierar beroendegrupper, en mekanism för att lagra paketkrav i ``pyproject.toml`` så att de inte ingår i projektets metadata när dessa skapas.
+Beroendegrupper lämpar sig för intern utveckling, till exempel kodkontroll och testning, och för projekt som inte byggs för distribution, såsom samlingar av relaterade skript.
+Beroendegrupper bör i grunden ses som en standardiserad delmängd av funktionerna i ``requirements.txt``-filer, som är specifika för ``pip``.
+Det här är en enkel tabell som visar grupperna ``docs`` och ``test``::
+och en liknande tabell som definierar grupperna ``docs``, ``test`` och ``coverage``::
+Tabellen ``[dependency-groups]``
+Beroendegrupper definieras i en tabell i ``pyproject.toml`` med namnet ``dependency-groups``. Tabellen ``dependency-groups`` innehåller valfritt antal användardefinierade nycklar som var och en har en lista med krav som värde.
+Nycklar i ``[dependency-groups]``, ibland kallade ”gruppnamn”, måste vara :ref:`giltiga icke-normaliserade namn <name-format>`. Verktyg som hanterar beroendegrupper MÅSTE :ref:`normalisera <name-normalization>` dessa namn före jämförelser.
