@@ -234,7 +234,7 @@ remove-appimage = { $name } och dess fil i { $folder } raderas, och appens bevil
 remove-app = { $name } tas bort från datorn. Dina filer och inställningar finns kvar.
 remove-folder = { $name } och dess mapp raderas. Dina filer och inställningar finns kvar.
 remove-system = { $name } tas bort för alla, inklusive inställningar och data.
-remove-flatpak = { $name } tas bort från datorn och förlorar åtkomsten till de diskar och mappar du gav appen. Dina filer och inställningar finns kvar.
+remove-flatpak = { $name } tas bort från datorn och förlorar åtkomsten till de diskar och mappar som du gav appen åtkomst till. Dina filer och inställningar finns kvar.
 remove-cancel = Avbryt
 remove-confirm = Ta bort
 

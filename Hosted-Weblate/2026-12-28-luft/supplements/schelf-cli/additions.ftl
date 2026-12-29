@@ -428,10 +428,10 @@ cli-row-failed = { $verb ->
        *[install] <failed>Kunde inte installera</failed> <b>{ $name }</b>: { $error }
     }
 cli-row-stopped = { $verb ->
-        [add] Slutade lägga till { $name }.
-        [remove] Slutade ta bort { $name }.
-        [update] Slutade uppdatera { $name }.
-       *[install] Slutade installera { $name }.
+        [add] Tillägget av { $name } avbröts.
+        [remove] Borttagningen av { $name } avbröts.
+        [update] Uppdateringen av { $name } avbröts.
+       *[install] Installationen av { $name } avbröts.
     }
 cli-board-more = { $count ->
         [one] Och ytterligare { $count }
@@ -465,10 +465,10 @@ cli-summary-failed = { $verb ->
        *[install] <failed>Kunde inte installera</failed> { $names }.
     }
 cli-summary-stopped = { $verb ->
-        [add] Stoppade innan { $names } lades till.
-        [remove] Stoppade innan { $names } togs bort.
-        [update] Stoppade innan { $names } uppdaterades.
-       *[install] Stoppade innan { $names } installerades.
+        [add] Åtgärden avbröts innan { $names } lades till.
+        [remove] Åtgärden avbröts innan { $names } togs bort.
+        [update] Åtgärden avbröts innan { $names } uppdaterades.
+       *[install] Åtgärden avbröts innan { $names } installerades.
     }
 
 cli-size-bytes = { $count ->

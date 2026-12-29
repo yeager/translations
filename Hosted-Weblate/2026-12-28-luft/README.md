@@ -554,3 +554,9 @@ The PR description was updated to reflect editor recovery and the outstanding li
 PR 23 now includes the clarified Swedish wording for the migration partition GUID and the unsupported system partition layout, at `fcdccc8b2a5712cc03d650a31a5cc869079824c8`. Both changes were checked against the implementation. Luft's lint and 20,052 Fluent renders passed. The PR patch replay produced the identical Git tree.
 
 The latest public Babblebird snapshot matched 8,200 of 10,383 reviewed values across Luft and its linked Roof catalog, with 52 differing and 2,131 missing. PR 23 was open and mergeable at the time of inspection. The public website still contains English text and deployment of the proposed translations has not been verified. See qa/live-pr-summary.json and qa/deployed-routes.json.
+
+### Cancellation wording and live synchronization
+
+PR 23 now also describes cancelled software operations explicitly and clarifies that removing a Flatpak app revokes access to its granted drives and folders. The changes were checked against Schelf's cancellation handling. The PR head is `0bf34a892362e332e00f7fd13ab8c76bfa7667b4`. Its patch replay matches the resulting tree, and the native lint and 20,052 render checks passed.
+
+After saving the remaining reviewed differences and six encryption messages in Babblebird, the public snapshot matches 8,258 reviewed values with no differing saved values. 2,125 remain missing from the public editor and are included in the proposed catalogs. Both the Luft and Roof PRs were open and mergeable. The proposed changes still require upstream integration for deployment.
