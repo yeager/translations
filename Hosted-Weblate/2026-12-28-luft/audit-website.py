@@ -7,7 +7,8 @@ from fluent.syntax import FluentParser, FluentSerializer, ast
 
 root = Path(__file__).resolve().parent
 repo = Path('/tmp/luft-source')
-pr = 'refs/remotes/origin/babblebird-pr-22'
+pr = 'refs/remotes/origin/luft-sv-review-23'
+bot = 'refs/remotes/origin/babblebird-pr-22'
 main = 'refs/remotes/origin/main'
 parser, serializer = FluentParser(), FluentSerializer()
 
@@ -50,8 +51,8 @@ for row in live:
     enpath = file.replace('{lang}', 'en')
     svpath = file.replace('{lang}', 'sv')
     if file not in cache:
-        cache[file] = (catalog(pr, enpath), catalog(pr, svpath), catalog(main, svpath))
-    en, sv, base = cache[file]
+        cache[file] = (catalog(pr, enpath), catalog(pr, svpath), catalog(main, svpath), catalog(bot, svpath))
+    en, sv, base, bot_sv = cache[file]
     source_ok = en.get(key) == canonical(key, row['body'])
     target = canonical(key, translation['body']) if translation else None
     pr_ok = bool(target and sv.get(key) == target)
@@ -61,14 +62,15 @@ for row in live:
     if key.startswith('home-') and target and re.fullmatch(r'= [^{}<>\n]+', translation['body']):
         sample = 'present' if plain(translation['body'][2:]) in rendered else 'absent'
     counts[(source_ok, pr_ok, main_ok, sample)] += 1
-    rows.append([file,key,source_ok,pr_ok,main_ok,sample,translation['body'] if translation else ''])
+    rows.append([file,key,source_ok,pr_ok,main_ok,sample,translation['body'] if translation else '',
+                 sv.get(key, ''),bot_sv.get(key, '')])
 out = root / 'qa/website-delivery.tsv'
 with out.open('w', newline='') as f:
     writer = csv.writer(f, delimiter='\t', lineterminator='\n')
-    writer.writerow(['file','key','source_matches_pr','babblebird_matches_pr','babblebird_matches_main','homepage_literal','babblebird_swedish'])
+    writer.writerow(['file','key','source_matches_pr','babblebird_matches_pr','babblebird_matches_main','homepage_literal','babblebird_swedish','pr23_swedish','pr22_swedish'])
     writer.writerows(rows)
 summary = {'http_status':status, 'html_lang':soup.html.get('lang') if soup.html else None,
-           'pr_head':git('rev-parse', pr).stdout.strip(), 'main_head':git('rev-parse', main).stdout.strip(),
+           'pr_head':git('rev-parse', pr).stdout.strip(), 'bot_head':git('rev-parse', bot).stdout.strip(), 'main_head':git('rev-parse', main).stdout.strip(),
            'strings':len(rows), 'counts':[{'source_matches_pr':a,'babblebird_matches_pr':b,'babblebird_matches_main':c,'homepage_literal':d,'count':n} for (a,b,c,d),n in sorted(counts.items())],
            'note':'Homepage literal matching excludes markup and Fluent expressions. Absent strings may be on other routes or conditionally rendered.'}
 (root/'qa/website-delivery.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')

@@ -520,3 +520,9 @@ Se qa/pr-23.patch, qa/pr-selected-corrections.txt, qa/pr-existing-differences.ts
 Babblebird uppdaterade målgrenen till `507b603cb67df48d25c8d6cab3cba3d84d3833df` medan PR 23 var öppen. PR:n fick då konflikter. Ändringarna stämdes av per Fluent-nyckel. 964 meddelanden fanns redan eller var likvärdiga, 2 287 lades till och 101 befintliga meddelanden rättades. De nio extra svenska pluralgrenarna med samma värde som den exakta ett-grenen behölls.
 
 PR 23 uppdaterades med `205a305179c4292574f6c00742b1a7160a5049b3` och GitHub rapporterade den som sammanslagningsbar vid kontrollen. Den aktuella patchen i qa/pr-23.patch utgår från den nya målgrenen. Se qa/pr-reconcile.tsv och reconcile-pr-fallback.py. Kontrollerna kördes om på den sammanfogade arbetskopian. Alla 9 368 engelska meddelanden hade svenska motsvarigheter med matchande referenser och attribut efter normalisering av likvärdiga pluralgrenar. PR:n är fortfarande öppen och Babblebirds publicering samt webbplatsens driftsättning är ännu inte verifierade.
+
+### Live editor and deployed routes, 29 December
+
+The public Babblebird read view confirmed 233 of 532 Disks values against the reviewed catalog, leaving 299 missing. Rover matched 24 of 723 and Schelf 1,250 of 1,270. The public project snapshot reported 2,248 missing strings in total. See qa/disks-live-verified.tsv. These figures describe the editor snapshot and may change as submissions synchronize.
+
+The deployed Swedish routes /sv, /sv/brand, /sv/download and /sv/privacy returned HTTP 200 with lang=sv. Literal comparison against the reviewed PR found 115 Swedish matches and 52 English matches across routes, including repeated shared strings. Another 37 matched neither, 32 were not comparable and 10 matched both. Dynamic expressions and markup limit this check. See audit-deployed-routes.py and qa/deployed-routes.{json,tsv}. The open PR remains necessary for the proposed catalog changes to reach the upstream branch.
