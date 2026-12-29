@@ -114,8 +114,8 @@ easel-option-kind = Typ
 easel-option-width = Linjebredd
 easel-option-filled = Fylld
 easel-option-font = Teckensnitt
-easel-option-weight = Teckensnittsvikt
-easel-option-ratio = Beskärningens proportioner
+easel-option-weight = Teckensnittets vikt
+easel-option-ratio = Beskärningsformat
 
 easel-select-new = Ny
 easel-select-add = Lägg till
