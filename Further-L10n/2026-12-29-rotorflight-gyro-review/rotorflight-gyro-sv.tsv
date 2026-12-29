@@ -1,0 +1,57 @@
+profilesBoostHelp	Detta är en extra förstärkning av framkopplingen utifrån börvärdets derivata. Högre Boost kan ge skarpare respons utan nackdelarna med hög P- eller framkopplingsförstärkning.
+profilesMasterGains	Huvudförstärkningar
+profilesCyclicMasterGain	Huvudförstärkning för cyklisk styrning [%]
+profilesCyclicMasterGainHelp	Skalar P-, I-, D- och Offset-förstärkningarna för roll och nick tillsammans med oförändrade inbördes förhållanden. Använd detta för att göra den cykliska styrningen styvare eller mjukare, exempelvis efter ändrat rotorvarvtal. Rotorns styrförmåga ökar med varvtalet, så högre varvtal kräver vanligen lägre förstärkning och lägre varvtal högre förstärkning. Framkoppling, Boost och förkompensation skalas inte, så spakresponsen förblir inställd som tidigare. En ändring under flygning påverkar inte trimningen som I och Offset redan håller, bara hur snabbt den byggs upp.
+profilesYawMasterGain	Huvudförstärkning för gir [%]
+profilesYawMasterGainHelp	Skalar stjärtens P-, I- och D-förstärkningar tillsammans och behåller både deras inbördes förhållanden och balansen mellan stoppförstärkningarna medurs och moturs. Framkoppling, Boost och förkompensation för kollektiv, cyklisk styrning och tröghet skalas inte. Ändringar under flygning påverkar inte den momentkompenserande trimning som I redan håller. Sänk värdet om stjärten pendlar eller studsar vid stopp efter piruetter. Höj det om stjärten håller dåligt eller driver.
+profilesEffectivePidGains	Effektiva PID-förstärkningar
+profilesEffectiveGainsHelp	Förstärkningarna som regulatorn faktiskt använder. P, I, D och Offset multipliceras med axelns huvudförstärkning, cyklisk för roll och nick och gir för stjärten. Framkoppling och Boost skalas inte utan visas med sina inställda värden. Värdena följer justeringar under flygning från flygkontrollern. Ändringar på den här sidan visas redan innan de sparas.
+profilesMasterGainTagHelp	Huvudförstärkningen som nu används för axeln skiljer sig från det sparade värdet, exempelvis efter en justering under flygning eller en osparad ändring. Förstärkningarna på raden inkluderar den.
+profilesErrorLimitRoll	Felgräns för rollaxeln [°]
+profilesErrorLimitPitch	Felgräns för nickaxeln [°]
+profilesErrorLimitYaw	Felgräns för giraxeln [°]
+profilesOffsetLimitRoll	HSI-offsetgräns för rollaxeln [°]
+profilesOffsetLimitPitch	HSI-offsetgräns för nickaxeln [°]
+profilesErrorDecayLimitCyclic	Maximal avklingningshastighet för fel [°/s]
+profilesErrorDecayLimitYaw	Maximal avklingningshastighet för girtfel [°/s]
+profilesYawInertiaPrecompGain	Förstärkning för tröghetskompensation
+profilesYawInertiaPrecompGainHelp	Styrkan hos huvudrotorns tröghet. Högre värden ger mer förkompensation i girstyrningen.
+profilesYawInertiaPrecompCutoff	Gränsfrekvens för tröghetskompensation
+profilesYawInertiaPrecompCutoffHelp	Derivatans gränsfrekvens för tröghetskompensationen. Högre värden ger skarpare förkompensation.
+profilesRescueLevelGainHelp	Förstärkning som styr hur kraftigt helikoptern rätar upp sig i räddningsläget.
+profilesRescueFlipGainHelp	Förstärkning som styr hur kraftigt helikoptern vänder sig vid räddning från uppochnedvänt läge.
+profilesRescueMaxRate	Maximal upprätningshastighet [°/s]
+profilesRescueMaxAccel	Maximal upprätningsacceleration [°/s²]
+gyroLowpassFilterHeading	Lågpassfilter
+gyroLowpassFilter1	Lågpassfilter 1
+gyroLowpassFilter2	Lågpassfilter 2
+gyroLowpassType	Filtertyp
+gyroLowpassDynamicCutoff	Dynamisk gränsfrekvens
+gyroLowpassDynMinFrequency	Minsta gränsfrekvens
+gyroLowpassDynMaxFrequency	Högsta gränsfrekvens
+gyroNotchFilterHeading	Spärrfilter
+gyroNotchFilter1	Spärrfilter 1
+gyroNotchFilter2	Spärrfilter 2
+gyroNotchFilterFrequency	Mittfrekvens
+gyroDynamicFilterHeading	Dynamiskt filter
+gyroDynamicNotchCount	Antal spärrar
+gyroDynamicNotchQ	Spärrfilter Q
+gyroDynamicNotchMinHz	Lägsta spärrfrekvens
+gyroDynamicNotchMinHzHelp	Ställ in den lägsta inkommande brusfrekvens som behöver filtreras bort. Den bör ligga under huvudrotorns frekvens men inte under 20 Hz, vilket motsvarar 1 200 varv/min.
+gyroDynamicNotchMaxHz	Högsta spärrfrekvens
+gyroRpmFilterSettings	RPM Filter
+gyroRpmFilterConfigNote	<i>RPM Filter</i> kräver en varvtalskälla i realtid, antingen en varvtalssensor eller dubbelriktad DShot. ESC-telemetri lämpar sig inte.
+gyroRpmFilterCustomNote	En anpassad konfiguration av varvtalsberoende spärrfilter används.<br>Använd CLI för att ändra inställningarna för RPM Filter.
+gyroRpmFilterPresetHelp	Högre styrka tar bort fler vibrationer men ger större fördröjning.
+gyroRpmFilterMinFreq	Lägsta frekvens
+gyroRpmFilterMinFreqHelp	Ställ in värdet strax under huvudrotorns frekvens vid det lägsta flygvarvtalet.
+gyroRpmFilterMinRPMGroup	Lägsta varvtal
+gyroRpmFilterMinRPMGroupHelp	Ställ in värdet strax under det lägsta flygvarvtalet.
+gyroRpmFilterCopyAxis	Kopiera till andra axlar
+gyroRpmFilterCopyAxisConfirm	Kopiera den här axelns spärrar till de andra två axlarna? Deras nuvarande spärrar ersätts.
+gyroRpmFilterBanks	Spärrar i RPM Filter
+gyroRpmFilterHelp	Alla roterande delar i en helikopter skapar vibrationer som kan påverka flygregleringen kraftigt. <i>RPM Filter</i> använder motorns varvtalssignal och modellens utväxlingsförhållanden för att avlägsna vibrationerna exakt från gyrots utsignal. Reglerkretsarna kan då arbeta med farkostens verkliga rörelse. Metoden ger betydligt mindre fördröjning än traditionell vibrationsfiltrering och förbättrar flygegenskaperna.
+gyroRpmFilterMainMotorQ	Q för huvudmotorns spärrfilter
+gyroRpmFilterTailMotorQ	Q för stjärtmotorns spärrfilter
+gyroRpmFilterNotchCountWarn	Högst 16 spärrar kan aktiveras.
+gyroRpmFilterNotchResetBtn	Återställ anpassade spärrar
