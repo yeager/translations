@@ -1,11 +1,11 @@
 
 
 usb-protection-refused-title = Nya USB-enheter väntar
-usb-protection-refused-body = Luft kunde inte bekräfta att det var ditt skrivbord som låstes upp. Tangentbord och möss fungerar fortfarande.
+usb-protection-refused-body = Luft kunde inte bekräfta att det var din skrivbordssession som låstes upp. Tangentbord och möss fungerar fortfarande.
 usb-protection-refused-settings = Inställningar
 lock-before-sleep-reason = Låser skärmen före viloläget
 window-capture-error-unknown-app = Luft kan inte avgöra vilken app som begär detta
-window-capture-error-declined = Personen vid datorn avböjde detta. Appen kan fråga igen när den har startats om.
+window-capture-error-declined = Den som använder datorn avböjde detta. Appen kan fråga igen när den har startats om.
 window-capture-error-not-allowed = Den som använder datorn tillät det inte
 window-capture-error-managed = Din organisation har stängt av skärminspelning
 changes-error-not-luft = Bara det installerade kommandot luft kan begära en granskning.

@@ -420,3 +420,7 @@ Fyra Phosphor-poster har sparats och verifierats i Babblebird. Se `qa/phosphor-l
 Phosphor: 14 poster verifierade i Babblebirds läsvy, inklusive beskrivningsattribut. Se qa/phosphor-live-verified.tsv.
 
 Phosphor: samtliga 175 poster har nu översättningsstatus translated i Babblebirds läsvy. Se qa/phosphor-live-verified.tsv. Detta bekräftar sparande i Babblebird.
+
+### Systemmeddelanden
+
+Alla 136 strängar i system-notices rapporterades som översatta via Babblebird efter inskickning. De 94 tidigare saknade strängarna finns i qa/system-notices-live-verified.tsv. Några formuleringar korrigerades under språkgranskningen. Datumets tolv former fylldes i separat. Den ursprungliga källkontrollen i TSV-filen är en ögonblicksbild före inskickning.

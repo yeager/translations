@@ -1,7 +1,7 @@
 crash-reports-name-post = Post
 crash-reports-name-search = Sök
 crash-reports-name-accounts = Onlinekonton
-crash-reports-name-printers = Skriver ut
+crash-reports-name-printers = Utskrift
 crash-reports-name-dictation = Diktering
 crash-reports-name-thumbnails = Miniatyrbilder
 crash-reports-name-updates = Uppdateringar
