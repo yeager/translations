@@ -1,0 +1,79 @@
+profilesGyroCutoff	Gyrots gränsfrekvens
+profilesDtermCutoff	D-termens gränsfrekvens
+profilesBtermCutoff	B-termens gränsfrekvens
+tabXactServoProgramming	Programmering av XACT-servon
+xactServoIntro	Programmera parametrar för XACT FBUS-servon via telemetrin. Servona rapporterar data och konfigureras via samma S.Port/FBUS-ledning som används för telemetri. Ingen separat programmeringsanslutning behövs. Sök efter anslutna servon och välj sedan ett för att redigera och skriva dess parametrar.
+xactServoSingleServoNote	Varje XACT-servo på bussen behöver ett unikt Physical ID. Två servon med samma ID kolliderar och visas som en enda post. Om de även har samma App ID kan verktyget inte skilja dem åt. Kontrollera därför enheter med fabriksinställningar innan du ansluter dem tillsammans.
+xactServoScanButton	Sök efter servon
+xactServoIdle	Klicka på Scan for Servos för att hitta anslutna XACT-servon.
+xactServoScanning	Söker efter XACT-servon …
+xactServoNotFound	Inga XACT-servon hittades. Kontrollera kablaget och försök söka igen.
+xactServoMultipleFound	Hittade {{count}} XACT-servon på bussen. Välj ett att programmera.
+xactServoListReading	Läser …
+xactServoBackToList	Tillbaka till listan
+xactServoConflictBadge	⚠ ID-konflikt
+xactServoConflictWarning	Två servon verkar dela detta Physical ID och går inte att skilja åt. Parametrarna nedan kan komma från båda. Koppla ur ett av servona, ge det kvarvarande servot ett oanvänt Physical ID, anslut sedan det andra igen och sök på nytt.
+xactServoDuplicateAppIdBadge	⚠ Duplicerat App ID
+xactServoDuplicateAppIdWarning	Ett annat hittat servo delar detta App ID. XACT-kommandon adresseras med App ID, inte enbart Physical ID. På verklig hårdvara har det bekräftats att en sparning här också kan nå det andra servot utan någon varning. Det går inte att spara förrän detta servo har fått ett annat, oanvänt App ID. Övriga ändringar sparas tillsammans med detta när ID:t är unikt.
+xactServoPhysicalIdCollisionWarning	Ett annat hittat servo använder redan detta Physical ID. Välj ett annat. Två servon med samma Physical ID kolliderar på bussen och visas som en enda opålitlig post.
+xactServoSectionDetected	Hittade servon
+xactServoSectionServo	Servoinställningar
+xactServoSectionAdvanced	Avancerade parametrar
+xactServoSectionSeries65	Alternativ för serie 65
+xactServoPhysicalIdHelp	Servots adress på FBUS/S.Port-bussen (00–1A). Den används som Physical ID för en S.Port-sensor &mdash; mottagaren kan då fråga varje enhet i tur och ordning på den delade ledningen utan kollisioner. Varje seriekopplat servo på samma buss måste ha ett annat Physical ID, annars kan svaren kollidera. Fliken varnar om det upptäcks.
+xactServoAppIdOffset	App ID
+xactServoAppIdOffsetHelp	Skiljer detta servo från andra servon av samma modell på bussen, så att telemetri och status kan kopplas till rätt fysiskt servo. Ge varje servo ett eget värde om flera finns på samma buss.
+xactServoFirmwareVersionHelp	Servots egen version av den fasta programvaran, som bara kan läsas. Används för att identifiera servon i serie 65 (version 40 och senare), som visar det extra avsnittet <strong>Series 65 Options</strong> nedan.
+xactServoRangeHelp	Servorarmens eller servoskivans totala mekaniska rörelse runt <strong>Center</strong> är 120&deg;, 90&deg; eller 180&deg;. Välj efter länkagets avsedda rörelse. Servot fördelar hela insignalen över det valda rörelseområdet.
+xactServoDirectionHelp	Åt vilket håll utgångsarmen eller skivan roterar när insignalen ökar. Använd detta för att korrigera ett servo som rör sig åt fel håll för sitt länkage i stället för att vända kanalen på annat håll.
+xactServoPulseType	Pulstyp
+xactServoPulseTypeHelp	Pulsbredden för servots mittläge vid vanlig PWM-styrning utanför FBUS. <strong>1500us</strong> är standard för radiostyrning och passar nästan alltid. Behåll värdet om du inte har en smalbandig höghastighetsuppställning för stjärtservo/FBL med <strong>760us</strong> som mittläge. De två kan inte användas omväxlande. Ett servo med mittläge på 760 µs rör sig knappt med en signal centrerad på 1500 µs. Ett servo för 1500 µs kan däremot gå så långt med en signal centrerad på 760 µs att det skadas. Ändra bara detta om mottagarsidan (gyro/FC-utgång) redan är inställd på motsvarande värde.
+xactServoDataRate	Datafrekvens
+xactServoDataRateHelp	Hur ofta servot uppdaterar sin position och telemetri via FBUS, i millisekunder (10–60000).
+xactServoChannelHelp	Vilken styrkanal (CH1–CH24) servot lyssnar på för positionskommandot. Numreringen följer flygkontrollerns övriga mixer- och utgångsinställningar.
+xactServoCenterHelp	Fintrimning av servots elektriska mittläge (−125 till 125), oberoende av eventuell subtrimning i mixern. Använd detta bara för små mekaniska avvikelser i armens eller skivans verkliga mittläge &mdash; större korrigeringar görs i mixern eller ändlägesinställningarna.
+xactServoHoldingStrength	Hållkraft
+xactServoHoldingStrengthHelp	Hur hårt servot arbetar för att hålla beordrad position (4–15). Högre värde håller fastare mot yttre belastning men ger större risk för översläng och skakningar när servot når läget. Lägre värde ger mjukare och tystare rörelse med mindre hållkraft. Om en höjning ger skakningar när servot stannar, öka <strong>Operation Smoothing</strong>. FrSkys eget verktyg kopplar detta till ett internt värde som alltid återställs till ett fast standardvärde när hållkraften ändras. Fliken gör likadant, så värdet visas inte separat.
+xactServoOperationSmoothing	Rörelsedämpning
+xactServoOperationSmoothingHelp	Dämpning som jämnar ut översläng och vibrationer (skakningar) som hög <strong>Holding Strength</strong> kan orsaka när servot når eller stannar i ett läge (0–50). Öka lite om högre hållkraft orsakar skakningar.
+xactServoDeadbandHelp	Elektroniskt dödband runt mittläget som kompenserar för mekaniskt glapp i servots återkopplingslänkage (0–90). Håll det så litet som möjligt för exakt centrering. Öka bara lite om servot tydligt söker eller skakar i vila. Ett för stort dödband ger glapp och minskar precisionen över hela rörelseområdet, inte bara i mitten.
+xactServoWorkingMode	Arbetsläge
+xactServoWorkingModeHelp	Hur servot tolkar positionskommandot. <strong>Angle mode</strong> är vanlig positionsstyrning inom <strong>Range</strong>. <strong>Range mode</strong> och <strong>Rotate mode</strong> ändrar beteendet för kontinuerlig rotation eller speciallänkage. De finns bara på servon i serie 65.
+xactServoWorkingModeAngle	Vinkelläge
+xactServoWorkingModeRange	Områdesläge
+xactServoWorkingModeRotate	Rotationsläge
+xactServoMaxAngle	Maxvinkel
+xactServoMaxAngleHelp	Största rotationsvinkel i grader (0–359). Finns bara på servon i serie 65.
+xactServoArmedWarning	Flygkontrollern är aktiverad. Avaktivera den innan du söker efter eller sparar XACT-servons inställningar.
+xactServoSaveFailed	Det <span class="message-negative">misslyckades</span> att spara XACT-servons inställningar. Flygkontrollern avvisade begäran (den måste vara avaktiverad) eller svarade inte.
+xactServoSaved	XACT-servots inställningar har <span class="message-positive">sparats</span>
+tabEscProgramming	ESC-programmering
+escProgrammingWarningTitle	Ta av propellrar och rotorblad
+escProgrammingWarningBody	Programmering av ett fartreglage kan få motorn att starta oväntat. Ta av alla propellrar eller rotorblad innan du fortsätter.
+escProgrammingWarningAcknowledge	Jag har tagit av propellrarna eller rotorbladen
+escProgrammingArmedWarning	Avaktivera farkosten för att programmera fartreglagen.
+escProgrammingSelectManufacturer	Välj tillverkare av fartreglaget
+escProgrammingRequiresFirmware	Kräver fast programvara {{version}}
+escProgrammingRequiresTelemetry	Kräver {{protocol}}-telemetri från fartreglaget
+escProgrammingTelemetryDisabled	ESC-telemetri är avstängd. Välj fartreglagets telemetriprotokoll på fliken Motors för att aktivera programmering.
+escProgrammingSelectEsc	Välj fartreglage
+escProgrammingEsc1	ESC 1 (huvudmotor)
+escProgrammingEsc2	ESC 2 (stjärt)
+escProgrammingChangeEsc	Byt fartreglage
+escProgrammingStatusSwitching	Väljer fartreglage …
+escProgrammingStatusWaiting	Väntar på ESC-bryggan …
+escProgrammingStatusPolling	Läser fartreglagets parametrar …
+escProgrammingStatusGuarding	Kontrollerar ESC-länken …
+escProgrammingSaveRefused	Fartreglaget avvisade sparningen. Ingenting skrevs.
+escProgrammingSaveNoRead	Fartreglagets värden gick inte att läsa, så ingenting skrevs. Kontrollera anslutningen och försök igen.
+escProgrammingSaveNoAnswer	Fartreglaget svarade inte på sparningen. Värdena kan ha ändrats. Kontrollera fartreglaget innan du sparar igen.
+escProgrammingSaveUnconfirmed	Sparningen kunde inte bekräftas eftersom fartreglaget inte skickade tillbaka sina värden. Kontrollera fartreglaget innan du sparar igen.
+escProgrammingBlockUnread	ESC-blocket kunde inte läsas. Ingenting skrevs.
+escProgrammingBlockCount	Fartreglaget rapporterar $1 parametrar. Konfigurationsverktyget skriver $2 till $3. Ingenting skrevs.
+escProgrammingBlockLength	ESC-blocket är $1 byte långt, men dess $2 parametrar kräver $3 byte. Ingenting skrevs.
+escProgrammingSaveMismatch	Fartreglaget har inte dessa värden efter sparningen: $1. Dina värden finns kvar i formuläret och är markerade som ändrade. Kontrollera fartreglaget och spara igen.
+escProgrammingSaveKept	Sparat. Dessa värden ändrades på fartreglaget sedan de lästes och behöll därför fartreglagets värden: $1.
+escProgrammingSaveDone	Sparat och återläst från fartreglaget.
+escProgrammingStatusFailed	Fartreglaget hittades inte. Kontrollera kablage och strömförsörjning och försök igen.
+escProgrammingStatusPowerCycle	Starta nu om fartreglaget genom att koppla bort och återansluta batteriet eller strömförsörjningen för att gå in i programmeringsläget.
+escProgrammingPowerCycleNote	Det här fartreglaget saknar fjärrlänk. Starta om det genom att bryta och återansluta strömmen efter sparning för att ändringarna ska börja gälla.
