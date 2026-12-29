@@ -564,3 +564,9 @@ After saving the remaining reviewed differences and six encryption messages in B
 ### Disk migration wording
 
 PR 23 at `a784335` clarifies that a stopped computer resumes the move at the next start, and that a failed move removes the newly created data on the destination drive. The source UI and its error state were checked. Native lint, 20,052 Fluent renders, catalog coverage, and patch replay passed.
+
+### Disks editor complete
+
+The public Babblebird snapshot now contains all 532 Disks messages, with no differences from the revised catalog. The complete Luft/Roof comparison has 8,508 matches and 1,875 missing live entries, all in Rover and Schelf. The latter are included in the proposed catalogs.
+
+PR 23 at `e6f1f7a` also clarifies the old-copy removal message and the description of app caches. The public editor confirms the former wording. Native lint, 20,052 Fluent renders, catalog coverage, and patch replay passed.
