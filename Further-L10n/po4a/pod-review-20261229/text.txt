@@ -1,0 +1,54 @@
+Om ett huvuddokument innehåller filer bör du använda flaggan B<--force>, eftersom ändringstidpunkten för dessa inkluderade filer inte beaktas.
+Obs! Detta aktiverar endast skapandet av F<.po4a-stamp>-filerna. Stämpelfilerna används alltid om de finns, och de tas bort med B<--rm-translations> eller när filen slutligen översätts.
+Ta bort de översatta filerna (innebär B<--no-translations>).
+Definiera en variabel som kommer att expanderas i konfigurationsfilen B<po4a>.  Varje förekomst av I<$(var)> kommer att ersättas med I<value>.  Denna option kan användas flera gånger.
+Slutligen åsidosätter parametrar som anges på kommandoraden för B<po4a> alla inställningar från konfigurationsfilen.
+Format på den dokumentation du vill hantera. Använd flaggan B<--help-format> för att se listan över tillgängliga format.
+Andra problem kan uppstå på grund av duplicerade strängar i antingen originalet eller översättningen. Duplicerade strängar slås samman i PO-filer, med två referenser.  Detta utgör ett problem för gettextiseringsalgoritmen, som är en enkel en-till-en-koppling mellan B<msgid>-posterna i både masterfilen och de lokaliserade filerna. Man tror dock att de senaste versionerna av po4a hanterar duplicerade strängar på ett korrekt sätt, så du bör rapportera eventuella kvarstående problem som du stöter på.
+Lyckligtvis kräver detta steg inte att man behärskar målspråken, eftersom man bara vill känna igen liknande element i varje B<msgid> och dess motsvarande B<msgstr>. Eftersom jag själv talar franska, engelska och lite tyska kan jag göra detta för alla europeiska språk, även om jag inte kan ett ord av de flesta av dessa språk. Ibland lyckas jag upptäcka matchande problem i icke-latinska språk genom att titta på stränglängd, frasstrukturer (stämmer antalet frågetecken?) och andra ledtrådar, men jag föredrar att någon annan granskar dessa språk.
+Kör B<po4a> för första gången
+När B<po4a> körs för första gången kommer den aktuella versionen av huvuddokumenten att användas för att uppdatera PO-filerna som innehåller de gamla översättningarna som du räddat genom gettextisering. Detta kan ta ganska lång tid, eftersom många av B<msgid>-posterna från gettextiseringen inte exakt matchar elementen i POT-filen som skapats från de senaste huvudfilerna. Detta tvingar gettext att söka efter den närmaste med hjälp av en kostsam strängnärhetsalgoritm.  Till exempel tog den första körningen av den franska översättningen av Perl-dokumentationen (5,5 MB PO-fil) cirka 48 timmar (ja, två dagar), medan de efterföljande bara tog några sekunder.
+Efter denna första körning är PO-filerna redo att granskas av översättarna. Alla poster har markerats som fuzzy i PO-filen av B<po4a-gettextization>, vilket innebär att de måste granskas noggrant innan de används. Översättarna bör kontrollera varje post för att verifiera att den återställda översättningen faktiskt stämmer överens med den aktuella originaltexten, uppdatera översättningen vid behov och ta bort fuzzy-markeringarna.
+För att lägga till extra innehåll till det genererade dokumentet utöver det du översatt (som översättarens namn eller ett avsnitt om översättningen) bör du använda flaggan B<--addendum>.
+Se även B<FAQ> nedan i detta dokument för en mer fullständig lista över fördelar och nackdelar med denna metod.
+Även om detta format numera har ersatts av XML, används det fortfarande för dokument som är längre än några skärmbilder. Det kan till och med användas för hela böcker.  Dokument av denna längd kan vara mycket svåra att uppdatera. B<diff> visar sig ofta vara värdelös när den ursprungliga texten har indragits på nytt efter uppdateringen.  Lyckligtvis kan po4a hjälpa dig efter den processen.
+Sedan visar I<manual editing>-blocket översättarnas arbete, som modifierar PO-filerna för att tillhandahålla översättningar till varje originalsträng och originalstycke. Detta kan göras med hjälp av antingen en specifik editor såsom B<GNOME Translation Editor>, KDE:s B<Lokalize> eller B<poedit>, eller med hjälp av en online-lokaliseringsplattform såsom B<weblate> eller B<pootle>. Översättningsresultatet är en uppsättning PO-filer, en per språk. Se gettext-dokumentationen för mer information.
+Med po4a måste du ange B<addendum>-filer, som konceptuellt kan ses som patchar som appliceras på det lokaliserade dokumentet efter bearbetning. Varje tillägg måste tillhandahållas som en separat fil, vars format dock skiljer sig mycket från de klassiska patcharna. Den första raden är en I<header line>, som definierar infogningspunkten för tillägget (med en tyvärr kryptisk syntax – se nedan), medan resten av filen läggs till ordagrant på den bestämda positionen.
+När C<position> har hittats i måldokumentet söker po4a efter nästa rad efter C<position> som matchar den angivna C<endboundary>. Tillägget läggs till direkt efter den raden med läget B<after> (eftersom vi angav en I<endboundary>, dvs. en gräns som avslutar det aktuella avsnittet).
+Även om denna kontextsökning kan anses fungera ungefär på varje rad i det översatta dokumentet (B<translated>), fungerar den i själva verket på den interna datasträngen i det översatta dokumentet. Denna interna datasträng kan vara en text som sträcker sig över ett stycke som innehåller flera rader eller kan vara en XML-tagg i sig själv. Den exakta I<insertion point> av tillägget måste vara före eller efter den interna datasträngen och kan inte finnas inom den interna datasträngen.
+Om du vill lägga till något direkt efter en viss rad (t.ex. efter raden "Copyright Big Dude"), använd en B<position> som matchar denna rad, B<mode=after>, och ange en B<beginboundary>, som matchar vilken rad som helst.
+Här beskrivs i detalj parametrarna för en B<macro>; I<name> måste vara ett giltigt makronamn och avslutas med ett understreck om målet måste översättas.
+Denna modul är fullt funktionell, eftersom den bygger på L<Locale::Po4a::Xml>-modulen. Den definierar endast översättningsbara taggar (E<lt>dia:stringE<gt>) och filtrerar interna strängar (innehållet i E<lt>dia:diagramdataE<gt> taggen) som inte är intressanta för översättning.
+Denna modul är fullt funktionell, eftersom den bygger på L<Locale::Po4a::Xml>-modulen. Den definierar endast översättningsbara taggar och attribut.
+CWE<lt>textE<gt> text med konstant bredd
+En liten verktygsfunktion som returnerar en sträng med lämpliga flaggor för C<--no-wrap>/C<--width>-gettext-verktygen som motsvarar det angivna B<wrap-po>-värdet.
+Ovanstående varningsmeddelande kommer att visas under en övergångsperiod.  För att inaktivera det, ställ in flaggan C<no-warn-simple>.
+Problemet med detta är att C<{PO4A-end}> och liknande som jag lägger till är ogiltiga i dokumentet (inte i en E<lt>pE<gt>tagg eller liknande).
+Avsnitt kan återges med radbrytning.  L<Pod::Parser>-modulen kan tillämpa särskild hantering för radbrytning, vilket gör det svårt att replikera med L<Pod::Simple>.  L<Pod::Simple> verkar dock ge ett mer naturligt resultat.
+I SimplePod innehåller C<=for>-meddelandet (t.ex. C<=for comment text>) inte något formatnamn (som C<comment>), så meddelandet består enbart av text.  Däremot behåller det nuvarande Pod-formatet formatnamnet, vilket resulterar i ett meddelande som C<comment text>.  Det förstnämnda beteendet anses vara bekvämare för översättare.
+Textblock vars POD-format är osäkert behandlas nu som C<no-wrap>.  Detta gäller till exempel innehållet i ett C<=begin html>-block.  I Pod-modulen behandlades dessa inte som C<no-wrap>, vilket ibland resulterade i radbrytningar.
+Det finns några flaggor (beskrivna i nästa avsnitt) som kan anpassa detta beteende.  Om detta inte passar ditt dokumentformat uppmuntras du att skriva din egen derivatmodul utifrån denna, för att beskriva detaljerna i ditt format.  Se avsnittet B<WRITING DERIVATE MODULES> nedan för en beskrivning av processen.
+Denna modul kan också anpassas med rader som börjar med "% po4a:" i TeX-filen. Denna process beskrivs i avsnittet B<INLINE CUSTOMIZATION>.
+Detta definierar de parametrar som accepteras av I<env>-miljön och specificerar vilka som ska översättas.
+Denna information används senare för att kontrollera antalet argument för
+\begin-kommandot.
+Syntaxen för I<parameters>-argumentet är densamma som beskrivs för
+andra kommandon.
+Den första parametern för \begin-kommandot är namnet på miljön.
+Denna parameter får inte anges i listan över parametrar. Här är
+några exempel:
+ % po4a: miljö multicols {}
+ % po4a: miljö equation
+Se avsnittet B<INLINE CUSTOMIZATION> för mer information.
+Behandla stycken som ser ut som ett kolonavgränsat nyckel-värdepar som ordagrant (med C<no-wrap>-flaggan i PO-filen). En nyckel-värdeparsträng är en sträng som C<key: value>, som innehåller ett eller flera tecken som inte är kolon eller mellanslag, följt av ett kolon och minst ett tecken som inte är mellanslag före slutet av raden.
+Ange hur tabelleringar ska hanteras. I<mode> kan vara någon av följande:
+den kolumn där vi ska bryta (standard: värdet för B<wrapcol> som angavs vid skapandet av TransTractor eller 76).
+Utnyttja C<--wrapcol> för att övervaka textbredder
+Det generiska standardvärdet för C<--wrapcol> är 76, medan Vim-hjälpfiler vanligtvis använder 78.  I de flesta fall är värdet i de flaggor som skickas till denna modul standardinställt till 76, men det är oklart om detta värde har ställts in explicit eller tillämpats implicit.
+En ytterligare I<rootpath>-parameter kan anges. Den anger rotvägen för att hitta filer som ingår i ett B<virtual>-attribut.
+Det finns några flaggor (beskrivna i nästa avsnitt) som kan anpassa detta beteende.  Om detta inte passar ditt dokumentformat uppmuntras du att skriva din egen modul som härrör från denna, för att beskriva detaljerna i ditt format.  Se avsnittet B<WRITING DERIVATE MODULES> nedan för en beskrivning av processen.
+Kanoniserar strängen som ska översättas, med hänsyn till att blanktecken inte är viktiga, och slår in det översatta dokumentet. Denna flagga kan åsidosättas av anpassade taggflaggor. Se flaggan B<translated> nedan.
+Extraherar endast de angivna taggarna i flaggan B<tags>.  Annars extraheras alla taggar utom de angivna.
+Om du har en tagg som har sin standardinställning av underklassen för denna modul men du vill ställa in en alternativ inställning, måste du lista den taggen som en del av B<nodefault>-inställningssträngen.
+Du kan verifiera det faktiska interna parametrarbeteendet genom att anropa B<po4a> med flaggan B<--debug>.
+Det är en funktion som avgör om nästa tagg är en brytande tagg eller inte.  Den bör definieras om flaggan B<breaking> inte är det.
