@@ -69,7 +69,7 @@ rover-document-trashed =
         [one] { $count } dokument finns i papperskorgen i Drive
        *[other] { $count } dokument finns i papperskorgen i Drive
     }
-rover-cloud-paused-metered = Synkroniseringen är pausad eftersom anslutningens dataförbrukning mäts
+rover-cloud-paused-metered = Synkroniseringen är pausad på en anslutning med begränsad eller avgiftsbelagd datatrafik
 rover-cloud-paused-battery = Synkroniseringen är pausad när batterinivån är låg
 rover-cloud-syncing-changes =
     { $count ->
@@ -350,7 +350,7 @@ rover-google-browser-title = Fortsätt i webbläsaren
 rover-google-browser-description = Logga in på Google där. Din Drive öppnas här när du är klar.
 rover-google-browser-again = Öppna webbläsaren igen
 rover-google-failed-title = Google Drive är inte anslutet
-rover-cloud-sidebar-paused-metered = Pausad eftersom anslutningens dataförbrukning mäts
+rover-cloud-sidebar-paused-metered = Pausad på en anslutning med begränsad eller avgiftsbelagd datatrafik
 rover-cloud-sidebar-paused-battery = Pausad när batterinivån är låg
 rover-drive-summary = { $free } ledigt av { $total }
 rover-drive-eject = Mata ut
