@@ -488,3 +488,5 @@ Rover visar nu i det lokala förslaget att kommandot ändrar filägaren. Schelfs
 ### Webbplatsens leveranskontroll
 
 Alla 195 webbplatssträngar i Babblebirds läsvy matchar den engelska källan och den svenska texten i [Lufts PR 22](https://github.com/Lantharos/Luft/pull/22) vid kontrollen. PR-huvudet var 2506edd3c28647b490888f6a1a11cdb3756582d7 och PR:n var öppen. 71 värden skiljer sig från huvudgrenen. Den publicerade sidan svarade med HTTP 200 och lang=sv, men visade fortfarande ”Start knows where everything is.” Den öppna PR:n innehåller ”Start vet var allt finns.” Full svensk driftsättning är därför inte verifierad. Se audit-website.py och qa/website-delivery.{json,tsv}. Textmatchning på startsidan omfattar endast enkla strängar utan uttryck eller HTML och kan missa andra sidors innehåll.
+
+Mailman har efter ytterligare inskickning 192 av 410 värden som matchar lokala förslag. 218 saknas. Läsningen visar inga avvikande sparade värden. Totalt återstår 2 631 strängar i Luft.
