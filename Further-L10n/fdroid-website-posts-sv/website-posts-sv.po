@@ -52385,6 +52385,12 @@ msgid ""
 "are published to make it easy for others to review the results and offer "
 "their judgement."
 msgstr ""
+"F-Droid grundades för att ge användarna verifierad fri programvara som "
+"människor har granskat. Det rör sig om ganska tekniska processer som "
+"personer utan tekniska förkunskaper sannolikt inte följer. Det innebär att "
+"de flesta användare litar på andras omdöme. F-Droids processer och de data "
+"de ger upphov till publiceras så att andra enkelt kan granska resultaten och"
+" ge sitt eget omdöme."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52399,6 +52405,14 @@ msgid ""
 "link to more information, but still, that is not the same as running a "
 "verification process themselves."
 msgstr ""
+"På samma sätt går reproducerbara byggen bara att använda för egen kontroll "
+"om man vet hur man bygger appar från källkod. Förtroendet kommer när någon "
+"faktiskt kör ombyggnadsprocessen och ser att den resulterande binärfilen är "
+"identisk. Få användare vill ens tänka på att bygga om appar. Om appar bara "
+"markeras med en kryssruta måste användarna lita på att någon har gjort rätt,"
+" utan information om hur de själva kan verifiera det. Det hjälper att låta "
+"märket länka till mer information, men det är ändå inte samma sak som att "
+"själv genomföra en verifiering."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52415,6 +52429,16 @@ msgid ""
 " and URLs.  And users understand well that a URL can represent a "
 "organization, company, or individual."
 msgstr ""
+"Reproducerbara byggen är mest användbara när de används för att upptäcka "
+"skillnader mellan byggen. Skillnaderna kan då lyftas fram och ge ledtrådar "
+"om möjliga problem. Vilken slags verifiering kan en person som inte är "
+"utvecklare utföra? HTTPS ger ett enklare tekniskt exempel. Den som vill "
+"verifiera HTTPS kan öppna webbadressen i en annan webbläsare eller använda "
+"ett verktyg som `wget`. Tröskeln för att verifiera HTTPS är inte så hög. "
+"Internetanvändare förstår i allmänhet grunderna i vad en webbadress betyder "
+"och representerar. I årtionden har man arbetat med att lära användare förstå"
+" domännamn och webbadresser. Användarna förstår också att en webbadress kan "
+"representera en organisation, ett företag eller en enskild person."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52438,6 +52462,22 @@ msgid ""
 "meaning. It no longer proves that the signed contents came from the trusted "
 "party.\n"
 msgstr ""
+"På <tt>f-droid.org</tt> kan en apps metadata innehålla en `Binaries:`-adress"
+" där originalutvecklaren kan lägga upp sina egna signerade utgåvor. "
+"Byggprocessen hämtar den signerade utgåvan därifrån för att jämföra den med "
+"versionen som just byggts på vår _buildserver_. Adressen kan också visas för"
+" användaren. Användaren kan förstå att "
+"`https://ltt.rs/fdroid/repo/Ltt.rs-0.4.4-release.apk` och "
+"`https://f-droid.org/repo/rs.ltt.android_19.apk` kommer från olika domäner "
+"som kan kontrolleras var för sig. Adresserna skulle förstås kunna peka på "
+"exakt samma fil på samma server, så ett visst förtroende krävs ändå. Sådant "
+"här är mer ett indicium än ett bevis. En signatur på en Android-app måste ha"
+" skapats med en viss signeringsnyckel. Men man måste fortfarande lita på att"
+" någon gjorde rätt val av kryptografi och hanterade signeringsnyckeln "
+"korrekt, och så vidare. Domännamnet liknar signeringsnyckeln. Ett domännamn "
+"och en signeringsnyckel *kan* vara åtskilda. Den privata signeringsnyckeln "
+"kan ha delats eller läckt ut och förlorar då sin betydelse. Den bevisar inte"
+" längre att det signerade innehållet kom från den betrodda parten.\n"
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52452,6 +52492,15 @@ msgid ""
 "and-everyone) that client apps can verify, demonstrating a method to "
 "decentralize the verification process based on URLs."
 msgstr ""
+"Vad kan användarna göra med dessa adresser? De kan hämta filerna och jämföra"
+" dem med valfritt verktyg som de vet hur man använder. Det kan vara ett "
+"enkelt webbverktyg som <https://try.diffoscope.org/> eller lokalt "
+"installerade verktyg. Ekosystemet tjänar mest på att många användare "
+"verifierar saker på många olika sätt. Keybase visar kopplingar mellan konton"
+" i sociala medier med [kryptografiska "
+"bevis](https://keybase.io/blog/keybase-proofs-for-mastodon-and-everyone) som"
+" klientappar kan verifiera. Det visar en metod för att decentralisera "
+"verifieringsprocessen med hjälp av webbadresser."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52469,12 +52518,23 @@ msgid ""
 "again.  Even non-technical users can do some kinds of verification of "
 "reproducibility, this is very fertile ground for exploration.\n"
 msgstr ""
+"I slutändan är det tydligt att reproducerbara byggen bör visas som en åtgärd"
+" man kan utföra snarare än en kryssruta som visar att någon har gjort något."
+" Därför listar sidan Reproducibility Status för varje app på "
+"<tt>f-droid.org</tt> alla verifieringsförsök för appen och länkar till "
+"utdata från diffoscope för att tydliggöra problemet. På [F-Droid-klientens "
+"sida](https://verification.f-droid.org/packages/org.fdroid.fdroid/) går det "
+"lätt att se när en uppgradering av Gradle gjorde byggena oreproducerbara. Vi"
+" använde informationen för att rätta Gradle-konfigurationen och göra byggena"
+" reproducerbara igen. Även användare utan tekniska förkunskaper kan göra "
+"vissa slags verifieringar av reproducerbarheten. Här finns mycket att "
+"utforska.\n"
 
 #. type: Title ##
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
 #, markdown-text, no-wrap
 msgid "Running a rebuilder"
-msgstr ""
+msgstr "Köra en ombyggare"
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52498,6 +52558,23 @@ msgid ""
 "server](https://f-droid.org/docs/Verification_Server/), is rooted in the Git"
 " URL and commit ID of that repository.\n"
 msgstr ""
+"I teorin innebär reproducerbara byggen att alla kan veta exakt vad som körs "
+"på deras egna datorer och andra enheter. För att reproducerbara byggen ska "
+"infria sitt fulla löfte måste tredje part självständigt verifiera och köra "
+"byggprocesserna för att bekräfta att källkoden motsvarar binärfilerna. "
+"Officiella Debian-paket byggs till exempel också om av Linux Mint och "
+"gLinux. F-Droids ekosystem är organiserat kring förråd. Varje förråd är en "
+"förtroenderot, och vi har lagt ned mycket arbete på att göra det begripligt "
+"för användarna. Det innebär att förklara saken för människor som bara känner"
+" till centraliserade ekosystem där det finns en enda ”appbutik som följde "
+"med min enhet”. Detta gäller också ombyggare, eftersom förrådet är "
+"ingångspunkten där ombyggaren hämtar all källkod. För <tt>f-droid.org</tt> "
+"heter ingångspunkten [_fdroiddata_](https://gitlab.com/fdroid/fdroiddata), "
+"för Guardian Projects förråd är den "
+"<https://gitlab.com/guardianproject/fdroid-metadata> och så vidare. En "
+"F-Droid-ombyggare, även kallad "
+"[verifieringsserver](https://f-droid.org/docs/Verification_Server/), har "
+"alltså Git-adressen och inchecknings-ID:t för förrådet som grund.\n"
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52516,12 +52593,25 @@ msgid ""
 "interested in running a rebuilder, please [reach "
 "out](https://f-droid.org/about/#contact)!\n"
 msgstr ""
+"Användare som inte kan köra egna ombyggen måste lita på att någon annan gör "
+"det. De flesta användare litar redan på många personer och organisationer. "
+"Vårt mål är att göra det riktigt enkelt för vem som helst att sätta upp och "
+"köra en ombyggare. Då kan organisationer som användarna litar på, som "
+"[EDRi](https://edri.org/), [CIPIT](https://cipit.strathmore.edu/) eller "
+"[EFF](https://www.eff.org/), köra en ombyggare och publicera resultaten. "
+"Företag skulle kunna köra egna interna ombyggare för <tt>f-droid.org</tt>, "
+"ungefär som Google bygger om Debian/testing för sitt gLinux. Dessa ombyggare"
+" [skulle kunna "
+"tillhandahålla](https://gitlab.com/fdroid/fdroidserver/-/issues/178) "
+"signerade dataströmmar som ger användarna en samlad bild av "
+"tillförlitligheten. Om du är intresserad av att driva en ombyggare får du "
+"gärna [höra av dig](https://f-droid.org/about/#contact)!\n"
 
 #. type: Title ##
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
 #, markdown-text, no-wrap
 msgid "Rewriting the _buildserver_"
-msgstr ""
+msgstr "Skriva om _buildserver_"
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52533,6 +52623,11 @@ msgid ""
 "F-Droid that is still running.  It has grown organically from the beginning "
 "of F-Droid."
 msgstr ""
+"Det här var också ett tillfälle att tänka om kring hur den centrala "
+"infrastrukturen för _buildserver_ fungerar. För att kunna bygga om i stor "
+"skala behövde byggkonfigurationen bli effektivare. Arkitekturen är en av de "
+"äldsta delarna av F-Droid som fortfarande är i drift. Den har vuxit fram "
+"organiskt sedan F-Droid startade."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52551,6 +52646,17 @@ msgid ""
 " replaced to speed things up and handle the number of apps that people want "
 "from f-droid.org."
 msgstr ""
+"Det är verkligen häpnadsväckande hur ett litet team med fri programvara kan "
+"bygga upp ett automatiserat system och hålla det stabilt och säkert. Debian "
+"ger oss den viktiga grunden för att bygga sådana system, och vi är för "
+"alltid tacksamma för Debian. Vår _buildserver_ är ett utmärkt exempel. "
+"Arkitekturen sattes upp redan 2010 och har fungerat tillförlitligt sedan "
+"dess med minimala insatser från F-Droid-teamet. Glädjande nog har vi nått en"
+" punkt där dess enkelspåriga arkitektur knappt hinner med mängden appar vi "
+"behöver bygga. Grundstrukturen utformades aldrig för så många appar som vi "
+"publicerar i dag. Med många smarta justeringar och kreativa knep hänger den "
+"fortfarande med. Men den behöver ersättas för att snabba upp arbetet och "
+"hantera det antal appar som människor vill ha från f-droid.org."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52568,6 +52674,18 @@ msgid ""
 " it was clear that an existing framework could do a job better than our "
 "code, we aimed to replace our code."
 msgstr ""
+"Vi tog därför tillfället i akt att helt [rita om "
+"arkitekturen](https://gitlab.com/fdroid/wiki/-/wikis/Internal/Buildbot) för "
+"vår [_buildserver_-"
+"infrastruktur](https://gitlab.com/fdroid/wiki/-/wikis/Buildserver/). F-Droid"
+" fungerar genom att omvandla källkodsmetadata till binära paketfiler som "
+"Androids APK-filer. Många delar av vår teknikstack kan ersättas med bättre "
+"befintlig programvara. För det första ville vi strukturera om verktygen så "
+"att de inte längre var bundna till vissa verktyg eller ramverk. Just nu är "
+"vi till exempel bundna till Vagrant för att köra virtuella maskiner, och "
+"kommandot `fdroid build` är beroende av egen kod som styr Vagrant. För det "
+"andra försökte vi ersätta vår kod när det var tydligt att ett befintligt "
+"ramverk kunde göra jobbet bättre."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52581,6 +52699,14 @@ msgid ""
 "improvement over the old, custom, undocumented, self-maintained code.  We "
 "also learned from projects that migrated away from Buildbot:"
 msgstr ""
+"Liknande projekt som Python och Blender är [byggda på "
+"Buildbot](https://github.com/buildbot/buildbot/wiki/SuccessStories). Projekt"
+" med mycket stora underhållsresurser, som WebKit och LLVM, förlitar sig "
+"också på Buildbot, vilket säkerställer att det underhålls väl. Det finns "
+"dessutom omfattande [dokumentation](https://docs.buildbot.net/current/). "
+"Allt detta är en stor förbättring jämfört med den gamla, egenutvecklade, "
+"odokumenterade kod som vi själva underhöll. Vi lärde oss också av projekt "
+"som gick bort från Buildbot"
 
 #. type: Bullet: '* '
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52594,6 +52720,13 @@ msgid ""
 "[agnostic](https://docs.flathub.org/blog/flathub-build-infrastructure-"
 "revamp#justpak) to what build automation platform was running it."
 msgstr ""
+"Vi lärde oss mycket av Flathubs Buildbot-konfiguration eftersom det "
+"projektet har en mycket liknande struktur. De har just gått över till en "
+"proprietär ersättare för att få tätare integration med GitHub, en proprietär"
+" plattform, och hantera att de förlorade sin hårdvarusponsor. Liksom i vårt "
+"arbete här gick Flathub också över till att göra sina verktyg "
+"[oberoende](https://docs.flathub.org/blog/flathub-build-infrastructure-"
+"revamp#justpak) av vilken plattform för byggautomatisering som körde dem."
 
 #. type: Bullet: '* '
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52608,6 +52741,15 @@ msgid ""
 "<tt>f-droid.org</tt> hits Chromium's scale, perhaps LUCI will be worthwhile,"
 " until then, we can grow with Buildbot like Chromium did."
 msgstr ""
+"Chromiums CI kördes på Buildbot i flera år. De [gick "
+"över](https://chromium.googlesource.com/chromium/src/+/71.0.3578.80/docs/luci_migration_faq.md)"
+" till sitt eget projekt [LUCI](https://luci.github.io/) eftersom de behövde "
+"något ännu mer komplext än Buildbot. LUCI är inget alternativ för "
+"<tt>f-droid.org</tt> eftersom det saknar dokumentation, är mycket mer "
+"komplicerat än Buildbot och inte verkar ha några andra användare än Google. "
+"När <tt>f-droid.org</tt> når Chromiums skala kanske LUCI blir värt att "
+"överväga. Fram till dess kan vi växa med Buildbot, precis som Chromium "
+"gjorde."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52624,6 +52766,17 @@ msgid ""
 " are scheduling a security audit now, and after that, we will launch this "
 "setup to production with support for parallel builds."
 msgstr ""
+"Vår nya Buildbot-instans används redan i produktion för "
+"<https://verification.f-droid.org>. Den kör fyra byggen parallellt och tar "
+"därmed det första steget mot parallellisering i stor skala. Eftersom den kör"
+" byggen i Podman i stället för Vagrant/libvirt kan den ligga på en billig "
+"VPS (virtuell privat server). Det finns nu också en testinstans av vår "
+"Buildbot-konfiguration som kör Vagrant/libvirt direkt på fysisk maskinvara. "
+"Den koden ska ersätta vår nuvarande _buildserver_ i produktion. "
+"Produktionsbyggen kräver den starka isolering som QEMU/KVM ger, så Podman är"
+" inte avsett för produktion. Vi planerar nu en säkerhetsgranskning och "
+"därefter ska vi sätta konfigurationen i produktion med stöd för parallella "
+"byggen."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52636,6 +52789,12 @@ msgid ""
 "daily schedule where all completed builds are published at the end of each "
 "day.  Then we can easily add resources as needed to keep on schedule."
 msgstr ""
+"Projektet lade grunden för att parallellisera alla produktionssteg, bland "
+"annat paketbyggen, indexgenerering och signering av APK-filer. Buildbot-"
+"konfigurationen gör det också enkelt att lägga till mer maskinvara för att "
+"köra fler saker parallellt. Huvudmålet är att införa ett fast dagligt schema"
+" där alla färdiga byggen publiceras i slutet av varje dag. Då kan vi enkelt "
+"lägga till resurser vid behov för att hålla schemat."
 
 #. type: Plain text
 #: _posts/2025-05-21-making-reproducible-builds-visible.md
@@ -52647,12 +52806,16 @@ msgid ""
 "please check out the [donation page](https://f-droid.org/donate/) and "
 "contribute what you can.)_"
 msgstr ""
+"_(Det här arbetet fick stöd av "
+"[NLnet](https://nlnet.nl/project/Reproducible-F-Droid/) och era donationer. "
+"Besök gärna [donationssidan](https://f-droid.org/donate/) och bidra med det "
+"du kan så att F-Droid kan fortsätta arbetet.)_"
 
 #. type: Yaml Front Matter Hash Value: title
 #: _posts/2025-05-25-board-appointments-2025.md
 #, no-wrap
 msgid "F-Droid Board of Directors appointments 2025"
-msgstr ""
+msgstr "Utnämningar till F-Droids styrelse 2025"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52664,6 +52827,10 @@ msgid ""
 "nomination and everyone who volunteered for their interest in serving on the"
 " Board of Directors!"
 msgstr ""
+"Vi fick in ett antal förslag från gemenskapen efter att vi [öppnat "
+"nomineringarna](https://f-droid.org/2025/03/30/board-of-directors-"
+"nominations.html). Tack till alla som nominerade någon och alla som anmälde "
+"sig frivilligt och visade intresse för att tjänstgöra i styrelsen!"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52673,6 +52840,9 @@ msgid ""
 "Directors for 2025.  Please give a warm welcome to Vishal Bakhai, Marc "
 "Prud'hommeaux and Neil Brown!"
 msgstr ""
+"Jag är glad att få tillkännage våra nya ledamöter i F-Droids styrelse för "
+"2025. Ge ett varmt välkomnande till Vishal Bakhai, Marc Prud'hommeaux och "
+"Neil Brown!"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52682,6 +52852,9 @@ msgid ""
 "Forum](https://forum.f-droid.org/), will be familiar to many of you through "
 "his extensive participation in the F-Droid community as a moderator:"
 msgstr ""
+"Vishal, som använder namnet vdbhb59 på [F-Droids "
+"forum](https://forum.f-droid.org/), är bekant för många av er genom sitt "
+"omfattande deltagande i F-Droid-gemenskapen som moderator"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52692,6 +52865,10 @@ msgid ""
 "> I also aim to assist with my moderation roles while gaining knowledge and network of far-reaching stakeholders in return.”\n"
 "> \\- Vishal Bakhai\n"
 msgstr ""
+"> ”F-Droid är en naturlig plats att lära känna gemenskapen kring fri och öppen källkod och knyta vänskapliga kontakter där.\n"
+"> Som hängiven användare av öppen källkod och F-Droid skulle jag gärna vilja vara med i styrelsen, där vi alla arbetar mot ett gemensamt mål och ger gemenskapen i stort valfrihet.\n"
+"> Jag vill också bidra i mina moderatorroller och samtidigt skaffa mig kunskap och bygga ett nätverk av aktörer med bred räckvidd.”\n"
+"> \\\\- Vishal Bakhai\n"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52701,6 +52878,9 @@ msgid ""
 "[App Fair Project](https://appfair.org/), as well as deep technical "
 "knowledge of software development for mobile devices:"
 msgstr ""
+"Marc bidrar med bred erfarenhet, bland annat som grundare av [App Fair "
+"Project](https://appfair.org/), och djupa tekniska kunskaper om "
+"programvaruutveckling för mobila enheter"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52711,6 +52891,10 @@ msgid ""
 "> As a software developer with decades of experience, and as someone who has been shipping mobile apps both independently and through the commercial app stores for 15 years, I am delighted at the opportunity to use my expertise to help guide and grow the F-Droid project in the coming months and years.”\n"
 "> \\- Marc Prud'hommeaux\n"
 msgstr ""
+"> ”I dessa oroliga tider, både tekniskt och politiskt, är projekt som F-Droid en nödvändig hållpunkt för den enskildes digitala suveränitet.\n"
+"> Möjligheten att skapa och köra programvara fri från grindvakters kontroll har aldrig varit mer hotad än nu.\n"
+"> Som programvaruutvecklare med flera årtiondens erfarenhet, och som någon som har distribuerat mobilappar både självständigt och genom kommersiella appbutiker i 15 år, gläder jag mig åt möjligheten att använda min sakkunskap för att hjälpa till att leda och utveckla F-Droid under de kommande månaderna och åren.”\n"
+"> \\\\- Marc Prud'hommeaux\n"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52721,6 +52905,9 @@ msgid ""
 "the ability of F-Droid to serve users in an increasingly complex regulatory "
 "environment:"
 msgstr ""
+"Neil är en verklig veteran i gemenskapen kring fri och öppen källkod och "
+"bidrar med juridisk sakkunskap som blir avgörande för att säkerställa att "
+"F-Droid kan betjäna användarna i ett alltmer komplext regelverk"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52730,6 +52917,9 @@ msgid ""
 "> With the ever-growing number, scope, and reach of laws and regulations around the world applying to software and online services, I'm keen to support F-Droid in providing a world-class, easy-to-use, ethical alternative to proprietary software distribution systems.”\n"
 "> \\- Neil Brown\n"
 msgstr ""
+"> ”Jag är internet- och IT-jurist med lång erfarenhet av att ge pragmatiska, välgrundade råd i svåra juridiska frågor och policyfrågor, och ännu längre erfarenhet av att använda och stödja fri programvara.\n"
+"> Med det ständigt växande antalet lagar och regler som tillämpas på programvara och nättjänster världen över, och deras allt större omfattning och räckvidd, vill jag gärna stödja F-Droid i arbetet med att erbjuda ett etiskt, lättanvänt alternativ i världsklass till proprietära system för programvarudistribution.”\n"
+"> \\\\- Neil Brown\n"
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52742,6 +52932,11 @@ msgid ""
 "Andrew Lewman.  We would like to thank them for their service to the F-Droid"
 " community."
 msgstr ""
+"Vi tar farväl av fyra personer som har varit avgörande för F-Droids styrning"
+" som [grundande ledamöter](https://f-droid.org/2023/03/20/f-droid-"
+"board.html) i styrelsen. Det är Michael Downey, Matthias Kirschner, Morgan "
+"Lemmer-Webber och Andrew Lewman. Vi vill tacka dem för deras insatser för "
+"F-Droid-gemenskapen."
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
@@ -52752,26 +52947,29 @@ msgid ""
 "Clerk.  Vishal will be Treasurer.  John and I will continue as Vice Chair "
 "and Chair respectively."
 msgstr ""
+"F-Droids styrelse har flera utsedda roller som vi har fördelat på nytt för i"
+" år. Peter blir sekreterare med Neil som vice sekreterare. Vishal blir "
+"kassör. John och jag fortsätter som vice ordförande respektive ordförande."
 
 #. type: Plain text
 #: _posts/2025-05-25-board-appointments-2025.md
 #: _posts/2026-04-28-board-appointments-2026.md
 #, markdown-text
 msgid "The composition of the Board of Directors is now as follows:"
-msgstr ""
+msgstr "Styrelsen har nu följande sammansättning"
 
 #. type: Bullet: '- '
 #: _posts/2025-05-25-board-appointments-2025.md
 #: _posts/2026-04-28-board-appointments-2026.md
 #, markdown-text
 msgid "Vishal Bakhai (Treasurer) - until 2027"
-msgstr ""
+msgstr "Vishal Bakhai (kassör) – till 2027"
 
 #. type: Bullet: '- '
 #: _posts/2025-05-25-board-appointments-2025.md
 #, markdown-text
 msgid "Neil Brown (Vice Clerk) - until 2027"
-msgstr ""
+msgstr "Neil Brown (vice sekreterare) – till 2027"
 
 #. type: Bullet: '- '
 #: _posts/2025-05-25-board-appointments-2025.md
