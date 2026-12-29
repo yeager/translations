@@ -448,3 +448,11 @@ Alla 342 strängar i install-luft-and-setup rapporteras som översatta. De 123 t
 Barometer: 211 källsträngar jämfördes med svensk text och relevanta vyer i källkoden. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Easel: 258 källsträngar jämfördes. Lagerlägen jämfördes med GIMPs svenska handbok. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Mailman: svenska och engelska strängar jämfördes för mailman. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Mailman: svenska och engelska strängar jämfördes för mailman-compose. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Mailman: svenska och engelska strängar jämfördes för mailman-settings. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Mailman: svenska och engelska strängar jämfördes för mailman-desktop. Se qa/manual-review.tsv. Ändringarna är lokala.

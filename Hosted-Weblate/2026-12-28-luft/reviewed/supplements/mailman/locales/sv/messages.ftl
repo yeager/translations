@@ -69,7 +69,7 @@ mailman-status-try-again = Försök igen
 ## Welcome
 
 mailman-welcome-title = Din e-post utan brus
-mailman-welcome-body = Lägg till ett konto för att hämta din e-post. Nya avsändare väntar på godkännande, nyhetsbrev och kvitton grupperas och allt finns ett kortkommando bort.
+mailman-welcome-body = Lägg till ett konto för att hämta din e-post. Nya avsändare väntar i Avsändargranskning, nyhetsbrev och kvitton grupperas och allt finns ett kortkommando bort.
 mailman-welcome-add = Lägg till ett konto…
 
 ## Conversation list
@@ -130,7 +130,7 @@ mailman-menu-remove-star = Ta bort stjärnmarkering
 mailman-menu-star = Stjärnmarkera
 mailman-menu-back-now = Tillbaka till inkorgen nu
 mailman-menu-move-to = Flytta till { $folder }
-mailman-menu-junk = Rapportera skräppost
+mailman-menu-junk = Markera som skräppost
 mailman-menu-screen-out = Avvisa { $sender }
 mailman-menu-delete = Radera
 mailman-menu-delete-forever = Radera permanent
@@ -272,7 +272,7 @@ mailman-command-read = Markera som läst
 mailman-command-reply = Svara
 mailman-command-reply-all = Svara alla
 mailman-command-forward = Vidarebefordra
-mailman-command-junk = Rapportera skräppost
+mailman-command-junk = Markera som skräppost
 mailman-command-inbox = Flytta till inkorgen
 mailman-command-choose = Markera eller avmarkera konversationen
 mailman-command-choose-all = Markera alla visade konversationer
@@ -288,7 +288,7 @@ mailman-command-settings = Inställningar
 mailman-command-add-account = Lägg till ett konto…
 mailman-command-screener-off = Stäng av avsändargranskningen
 mailman-command-screener-on = Slå på avsändargranskningen
-mailman-command-bundles-off = Visa grupperad e-post i inkorgen
+mailman-command-bundles-off = Visa nyhetsbrev, kvitton och uppdateringar i inkorgen
 mailman-command-bundles-on = Gruppera nyhetsbrev, kvitton och uppdateringar
 mailman-command-shortcuts = Kortkommandon
 mailman-command-quit = Avsluta Mailman
