@@ -18,3 +18,7 @@ The UI was not tested.
 
 The project prohibits agent-submitted PRs and predominantly AI-derived
 contributions. No PR was opened. This archive is for the user's review.
+
+The third pass changes the labels on the resources and Glances uptime
+widgets to “Upptid”. Their values display elapsed runtime. The live source
+comparison is reproducible with `python3 check-live.py`.
