@@ -50,13 +50,13 @@
       },
       "message": {
         "title": "Meddelande",
-        "desc": "Detta meddelande läggs till pipelinens meddelande som ytterligare information."
+        "desc": "Meddelandet läggs till som extra information i pipelinens meddelande."
       },
       "workflow": {
         "title": "Arbetsflöde",
         "desc": "Kör endast det valda arbetsflödet och dess obligatoriska beroenden.",
         "all": "Alla arbetsflöden",
-        "load_error": "Det gick inte att läsa in arbetsflödena för den här grenen. Kontrollera att grenen finns och att dess pipeline-konfiguration är giltig."
+        "load_error": "Det gick inte att läsa in arbetsflödena för den här grenen. Kontrollera att grenen finns och att pipelinekonfigurationen är giltig."
       },
       "show_pipelines": "Visa pipelines",
       "no_manual_workflows": "Inga matchande arbetsflöden hittades. Kontrollera att minst ett arbetsflöde körs vid en manuell händelse."
@@ -143,15 +143,15 @@
           "trusted": "Betrodd",
           "network": {
             "network": "Nätverk",
-            "desc": "Pipeline-behållare får tillgång till nätverksprivilegier som att byta DNS."
+            "desc": "Containrar i pipelinen får nätverksbehörigheter, till exempel för att ändra DNS."
           },
           "volumes": {
             "volumes": "Volymer",
-            "desc": "Pipelinebehållare får montera volymer."
+            "desc": "Containrar i pipelinen får montera volymer."
           },
           "security": {
             "security": "Säkerhet",
-            "desc": "Pipelinecontainrar får tillgång till säkerhetsprivilegier."
+            "desc": "Containrar i pipelinen får utökade säkerhetsbehörigheter."
           }
         },
         "timeout": {
@@ -164,15 +164,15 @@
         }
       },
       "crons": {
-        "crons": "Cron-jobb",
+        "crons": "Cronjobb",
         "desc": "Cron-jobb kan användas för att utlösa pipelines på en regelbunden basis.",
-        "show": "Visa cron-jobb",
-        "add": "Lägg till cron-jobb",
-        "none": "Det finns inga cron-jobb ännu.",
-        "save": "Spara cron-jobb",
-        "created": "Cron-jobbet har skapats",
-        "saved": "Cron-jobbet har sparats",
-        "deleted": "Cron-jobbet har tagits bort",
+        "show": "Visa cronjobb",
+        "add": "Lägg till cronjobb",
+        "none": "Det finns inga cronjobb ännu.",
+        "save": "Spara cronjobb",
+        "created": "Cronjobbet har skapats",
+        "saved": "Cronjobbet har sparats",
+        "deleted": "Cronjobbet har tagits bort",
         "next_exec_local": "Nästa körning: {local}",
         "next_exec_both": "Nästa körning: {local} ({zoned} {timezone})",
         "not_executed_yet": "Har inte körts ännu",
@@ -183,7 +183,7 @@
         },
         "name": {
           "name": "Namn",
-          "placeholder": "Namn på cron-jobbet"
+          "placeholder": "Namn på cronjobbet"
         },
         "schedule": {
           "title": "Schema",
@@ -191,8 +191,8 @@
         },
         "timezone": "Tidszon",
         "your_timezone": "I din webbläsares tidszon.",
-        "edit": "Redigera cron-jobb",
-        "delete": "Ta bort cron-jobb",
+        "edit": "Redigera cronjobb",
+        "delete": "Ta bort cronjobb",
         "enabled": "Aktiverad"
       },
       "badge": {
@@ -251,7 +251,7 @@
         "labels": "Etiketter",
         "no_labels": "Denna agent har inga anpassade etiketter",
         "not_assigned": "Ingen agent har tilldelats detta arbetsflöde ännu",
-        "loading": "Laddar agentinformation...",
+        "loading": "Läser in agentinformation …",
         "unavailable": "Ingen agentinformation är tillgänglig för detta arbetsflöde",
         "no_permission": "Du får inte se agenten för detta arbetsflöde"
       },
@@ -286,7 +286,7 @@
         "pr": "Pullförfrågan",
         "pr_closed": "Pullförfrågan sammanfogad eller stängd",
         "pr_metadata": "Metadata för pullförfrågan har ändrats",
-        "deploy": "Driftsätt",
+        "deploy": "Driftsättning",
         "cron": "Cron",
         "manual": "Manuell",
         "release": "Utgåva"
@@ -311,9 +311,9 @@
       "we_got_some_errors": "Åh nej, ett fel uppstod!",
       "parse_errors": "Tolkningsfel",
       "runtime_errors": "Körtidsfel",
-      "duration": "Pipelineens varaktighet: {duration}",
+      "duration": "Pipelinens körtid: {duration}",
       "created": "Skapad: {created}",
-      "version": "Den version av Woodpecker som körde den här pipelinen.",
+      "version": "Den version av Woodpecker som användes för att köra den här pipelinen.",
       "version_header": "Woodpecker-version",
       "cancel_info": {
         "superseded_by": "Ersatt av #{pipelineId}",
@@ -326,8 +326,8 @@
         "metadata_download_error": "Fel vid nedladdning av metadata",
         "metadata_download_successful": "Metadata har laddats ned",
         "no_permission": "Du får inte komma åt felsökningsinformationen",
-        "metadata_exec_title": "Kör pipelineen igen lokalt",
-        "metadata_exec_desc": "Ladda ned pipelinens metadata för att köra den lokalt. Då kan du åtgärda problem och testa ändringar innan du checkar in dem. Woodpecker CLI måste vara installerat lokalt i samma version som servern."
+        "metadata_exec_title": "Kör pipelinen på nytt lokalt",
+        "metadata_exec_desc": "Ladda ned metadata för pipelinen för att köra den lokalt. Då kan du åtgärda problem och testa ändringar innan du checkar in dem. Woodpeckers CLI måste vara installerat lokalt i samma version som servern."
       },
       "view": "Visa pipeline"
     }
@@ -345,7 +345,7 @@
         "desc": "Agenter registrerade för denna organisation.",
         "require_org_agents": {
           "require": "Kör pipelines endast på organisationsagenter",
-          "desc": "Arbetsflöden för denna organisations kodförråd hämtas endast av agenter som är registrerade för denna organisation, inte av serveromfattande agenter.",
+          "desc": "Arbetsflöden i organisationens kodförråd hämtas bara av agenter som är registrerade för organisationen, inte av agenter som är tillgängliga för hela servern.",
           "saved": "Organisationsinställningar sparade"
         }
       }
@@ -393,12 +393,12 @@
         },
         "capacity": {
           "capacity": "Kapacitet",
-          "desc": "Det maximala antalet parallella pipelines som exekveras av denna agent.",
+          "desc": "Det största antal pipelines som agenten kan köra parallellt.",
           "badge": "kapacitet"
         },
         "custom_labels": {
           "custom_labels": "Anpassade etiketter",
-          "desc": "De anpassade etiketter som ställs in av agentadministratören vid agentstart."
+          "desc": "De anpassade etiketter som agentadministratören anger när agenten startas."
         },
         "org": {
           "badge": "org"
@@ -406,7 +406,7 @@
         "version": "Version",
         "last_contact": {
           "last_contact": "Senaste kontakt",
-          "badge": "sista kontakten"
+          "badge": "senaste kontakt"
         },
         "never": "Aldrig",
         "delete_confirm": "Vill du verkligen ta bort den här agenten? Den kommer inte längre att kunna ansluta till servern.",
@@ -423,10 +423,10 @@
       "queue": {
         "queue": "Kö",
         "desc": "Uppgifter som väntar på att utföras av agenter.",
-        "pause": "Paus",
+        "pause": "Pausa",
         "resume": "Återuppta",
         "paused": "Kön är pausad",
-        "resumed": "Kön återupptas",
+        "resumed": "Kön har återupptagits",
         "tasks": "Uppgifter",
         "task_running": "Uppgiften körs",
         "task_pending": "Uppgiften väntar",
@@ -458,11 +458,11 @@
         "saved": "Användaren har sparats",
         "admin": {
           "admin": "Administratör",
-          "placeholder": "Användaren är admin",
+          "placeholder": "Användaren är administratör",
           "admin_warning": "Den här användaren anges i miljövariabeln WOODPECKER_ADMIN. Om administratörsbehörigheten återkallas här gäller det bara till nästa serveromstart. Ta även bort användaren från miljökonfigurationen för att återkalla behörigheten permanent.",
-          "admin_env": "Admin (env)",
-          "admin_env_desc": "Admin eftersom användaren är listad i WOODPECKER_ADMIN.",
-          "admin_revoked": "Admin tillfälligt återkallad",
+          "admin_env": "Administratör (miljö)",
+          "admin_env_desc": "Användaren är administratör eftersom den anges i WOODPECKER_ADMIN.",
+          "admin_revoked": "Administratörsbehörigheten är tillfälligt återkallad",
           "admin_revoked_desc": "Användaren anges i WOODPECKER_ADMIN-miljökonfigurationen, men administratörsbehörigheten har återkallats här. Användaren blir administratör igen vid första inloggningen efter nästa serveromstart, om användaren inte tas bort från WOODPECKER_ADMIN."
         },
         "delete_user": "Ta bort användare",
@@ -517,7 +517,7 @@
         "desc": "Användarhemligheter kan användas i pipelines för alla kodförråd som ägs av användaren."
       },
       "registries": {
-        "desc": "Användarens registeruppgifter kan läggas till för att använda privata containeravbildningar i alla personliga pipelines."
+        "desc": "Du kan lägga till registeruppgifter för att använda privata containeravbildningar i alla dina personliga pipelines."
       },
       "cli_and_api": {
         "cli_and_api": "CLI & API",
@@ -533,7 +533,7 @@
         "desc": "Agenter registrerade för kodförråden på ditt konto.",
         "require_user_agents": {
           "require": "Kör pipelines endast på dina agenter",
-          "desc": "Arbetsflöden för dina personliga kodförråd hämtas endast av agenter som är registrerade på ditt konto, inte av serveromfattande agenter.",
+          "desc": "Arbetsflöden i dina personliga kodförråd hämtas bara av agenter som är registrerade för ditt konto, inte av agenter som är tillgängliga för hela servern.",
           "saved": "Användarinställningar sparade"
         }
       }
@@ -582,7 +582,7 @@
     "delete_confirm": "Vill du verkligen ta bort det här registret?",
     "created": "Registeruppgifterna har skapats",
     "saved": "Registeruppgifterna har sparats",
-    "deleted": "Registeruppgifter raderade"
+    "deleted": "Registeruppgifterna har tagits bort"
   },
   "default": "standard",
   "info": "Information",
@@ -597,7 +597,7 @@
   "abort": "Avbryt",
   "cli_login_success": "Inloggning till CLI lyckades",
   "cli_login_failed": "Inloggning till CLI misslyckades",
-  "cli_login_denied": "Inloggning till CLI nekad",
+  "cli_login_denied": "Inloggning till CLI nekades",
   "return_to_cli": "Du kan nu stänga den här fliken och återgå till CLI.",
   "settings": "Inställningar",
   "oauth_error": "Fel vid autentisering mot OAuth-leverantör",
@@ -612,7 +612,7 @@
   "config_extension_endpoint": "Slutpunkt för konfigurationstillägg",
   "registry_extension_endpoint": "Slutpunkt för registertillägg",
   "config_extension_exclusive": "Exklusiv",
-  "config_extension_exclusive_desc": "Om detta aktiveras hoppas alla andra sätt att hämta konfiguration över, inklusive kodvärden.",
+  "config_extension_exclusive_desc": "Om detta aktiveras används inga andra sätt att hämta konfiguration, inte heller kodvärden.",
   "secret_extension_endpoint": "Slutpunkt för hemlighetstillägg",
   "extension_netrc": "Inkludera netrc-uppgifter",
   "extension_netrc_desc": "Skicka kodvärdens netrc-uppgifter till tillägget.",
@@ -651,7 +651,7 @@
   "oauth_client_secret": "OAuth-klienthemlighet",
   "oauth_host": "OAuth-värd",
   "merge_ref": "Referens för sammanfogning",
-  "merge_ref_desc": "Referens för sammanfogningsbasen. Den används för att avgöra skillnaderna i pullförfrågningar.",
+  "merge_ref_desc": "Referens för den gemensamma basen vid sammanfogning. Den används för att avgöra skillnaderna i pullförfrågningar.",
   "public_only": "Endast offentligt",
   "public_only_desc": "Visa endast offentliga kodförråd.",
   "git_username": "Git-användarnamn",
@@ -669,7 +669,7 @@
   "skip_verify": "Hoppa över SSL-verifiering",
   "skip_verify_desc": "Hoppa över SSL-verifiering för API-anslutningen. Detta rekommenderas inte för produktionsanvändning.",
   "url": "URL",
-  "forge_managed_by_env": "Den primära kodvärden hanteras av miljövariabler. Alla ändringar av denna kodvärd kommer att återställas vid en omstart.",
+  "forge_managed_by_env": "Den primära kodvärden hanteras av miljövariabler. Ändringar av denna kodvärd återställs vid omstart.",
   "oauth_redirect_url": "OAuth-omdirigeringsadress",
   "forge_created": "Kodvärden har skapats",
   "advanced_options": "Avancerade alternativ",

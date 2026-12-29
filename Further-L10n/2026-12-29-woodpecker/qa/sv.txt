@@ -32,11 +32,11 @@ Ange ytterligare variabler som ska användas i din pipeline. Variabler med samma
 Variabelnamn
 Variabelvärde
 Meddelande
-Detta meddelande läggs till pipelinens meddelande som ytterligare information.
+Meddelandet läggs till som extra information i pipelinens meddelande.
 Arbetsflöde
 Kör endast det valda arbetsflödet och dess obligatoriska beroenden.
 Alla arbetsflöden
-Det gick inte att läsa in arbetsflödena för den här grenen. Kontrollera att grenen finns och att dess pipeline-konfiguration är giltig.
+Det gick inte att läsa in arbetsflödena för den här grenen. Kontrollera att grenen finns och att pipelinekonfigurationen är giltig.
 Visa pipelines
 Inga matchande arbetsflöden hittades. Kontrollera att minst ett arbetsflöde körs vid en manuell händelse.
 Utlösa en driftsättning för den aktuella pipelinen #{pipelineId}
@@ -93,24 +93,24 @@ Insticksmoduler som får tillgång till netrc-uppgifter för att klona kodförr�
 Avbildning för insticksmodul
 Betrodd
 Nätverk
-Pipeline-behållare får tillgång till nätverksprivilegier som att byta DNS.
+Containrar i pipelinen får nätverksbehörigheter, till exempel för att ändra DNS.
 Volymer
-Pipelinebehållare får montera volymer.
+Containrar i pipelinen får montera volymer.
 Säkerhet
-Pipelinecontainrar får tillgång till säkerhetsprivilegier.
+Containrar i pipelinen får utökade säkerhetsbehörigheter.
 Timeout
 minuter
 Avbryt tidigare pipelines
 För valda händelser avbryts väntande och pågående pipelines för samma händelse innan nästa startas.
-Cron-jobb
+Cronjobb
 Cron-jobb kan användas för att utlösa pipelines på en regelbunden basis.
-Visa cron-jobb
-Lägg till cron-jobb
-Det finns inga cron-jobb ännu.
-Spara cron-jobb
-Cron-jobbet har skapats
-Cron-jobbet har sparats
-Cron-jobbet har tagits bort
+Visa cronjobb
+Lägg till cronjobb
+Det finns inga cronjobb ännu.
+Spara cronjobb
+Cronjobbet har skapats
+Cronjobbet har sparats
+Cronjobbet har tagits bort
 Nästa körning: {local}
 Nästa körning: {local} ({zoned} {timezone})
 Har inte körts ännu
@@ -118,13 +118,13 @@ Kör nu
 Gren
 Gren (standardgrenen används om fältet lämnas tomt)
 Namn
-Namn på cron-jobbet
+Namn på cronjobbet
 Schema
 Schema
 Tidszon
 I din webbläsares tidszon.
-Redigera cron-jobb
-Ta bort cron-jobb
+Redigera cronjobb
+Ta bort cronjobb
 Aktiverad
 Emblem
 Syntax
@@ -169,7 +169,7 @@ Backend
 Etiketter
 Denna agent har inga anpassade etiketter
 Ingen agent har tilldelats detta arbetsflöde ännu
-Laddar agentinformation...
+Läser in agentinformation …
 Ingen agentinformation är tillgänglig för detta arbetsflöde
 Du får inte se agenten för detta arbetsflöde
 Vill du verkligen ta bort stegloggarna?
@@ -198,7 +198,7 @@ Tagg
 Pullförfrågan
 Pullförfrågan sammanfogad eller stängd
 Metadata för pullförfrågan har ändrats
-Driftsätt
+Driftsättning
 Cron
 Manuell
 Utgåva
@@ -220,9 +220,9 @@ Visa fel
 Åh nej, ett fel uppstod!
 Tolkningsfel
 Körtidsfel
-Pipelineens varaktighet: {duration}
+Pipelinens körtid: {duration}
 Skapad: {created}
-Den version av Woodpecker som körde den här pipelinen.
+Den version av Woodpecker som användes för att köra den här pipelinen.
 Woodpecker-version
 Ersatt av #{pipelineId}
 Avbruten av {user}
@@ -232,15 +232,15 @@ Ladda ner metadata
 Fel vid nedladdning av metadata
 Metadata har laddats ned
 Du får inte komma åt felsökningsinformationen
-Kör pipelineen igen lokalt
-Ladda ned pipelinens metadata för att köra den lokalt. Då kan du åtgärda problem och testa ändringar innan du checkar in dem. Woodpecker CLI måste vara installerat lokalt i samma version som servern.
+Kör pipelinen på nytt lokalt
+Ladda ned metadata för pipelinen för att köra den lokalt. Då kan du åtgärda problem och testa ändringar innan du checkar in dem. Woodpeckers CLI måste vara installerat lokalt i samma version som servern.
 Visa pipeline
 Du får inte komma åt inställningarna för den här organisationen
 Organisationens hemligheter kan användas i pipelines för alla kodförråd som organisationen äger.
 Organisationens registeruppgifter kan läggas till för att använda privata containeravbildningar i alla organisationens pipelines.
 Agenter registrerade för denna organisation.
 Kör pipelines endast på organisationsagenter
-Arbetsflöden för denna organisations kodförråd hämtas endast av agenter som är registrerade för denna organisation, inte av serveromfattande agenter.
+Arbetsflöden i organisationens kodförråd hämtas bara av agenter som är registrerade för organisationen, inte av agenter som är tillgängliga för hela servern.
 Organisationsinställningar sparade
 Administratörsinställningar
 Du får inte komma åt serverinställningarna
@@ -268,14 +268,14 @@ plattform
 Backend
 backend
 Kapacitet
-Det maximala antalet parallella pipelines som exekveras av denna agent.
+Det största antal pipelines som agenten kan köra parallellt.
 kapacitet
 Anpassade etiketter
-De anpassade etiketter som ställs in av agentadministratören vid agentstart.
+De anpassade etiketter som agentadministratören anger när agenten startas.
 org
 Version
 Senaste kontakt
-sista kontakten
+senaste kontakt
 Aldrig
 Vill du verkligen ta bort den här agenten? Den kommer inte längre att kunna ansluta till servern.
 Redigera agent
@@ -287,10 +287,10 @@ Filtervärde
 Ta bort filter
 Kö
 Uppgifter som väntar på att utföras av agenter.
-Paus
+Pausa
 Återuppta
 Kön är pausad
-Kön återupptas
+Kön har återupptagits
 Uppgifter
 Uppgiften körs
 Uppgiften väntar
@@ -317,11 +317,11 @@ Användare raderad
 Användare skapad
 Användaren har sparats
 Administratör
-Användaren är admin
+Användaren är administratör
 Den här användaren anges i miljövariabeln WOODPECKER_ADMIN. Om administratörsbehörigheten återkallas här gäller det bara till nästa serveromstart. Ta även bort användaren från miljökonfigurationen för att återkalla behörigheten permanent.
-Admin (env)
-Admin eftersom användaren är listad i WOODPECKER_ADMIN.
-Admin tillfälligt återkallad
+Administratör (miljö)
+Användaren är administratör eftersom den anges i WOODPECKER_ADMIN.
+Administratörsbehörigheten är tillfälligt återkallad
 Användaren anges i WOODPECKER_ADMIN-miljökonfigurationen, men administratörsbehörigheten har återkallats här. Användaren blir administratör igen vid första inloggningen efter nästa serveromstart, om användaren inte tas bort från WOODPECKER_ADMIN.
 Ta bort användare
 Redigera användare
@@ -353,7 +353,7 @@ Pipelineloggar
 Fäll ihop grupper i loggarna som standard
 När du öppnar ett slutfört steg fälls alla kommandogrupper ihop så att bara översikten visas.
 Användarhemligheter kan användas i pipelines för alla kodförråd som ägs av användaren.
-Användarens registeruppgifter kan läggas till för att använda privata containeravbildningar i alla personliga pipelines.
+Du kan lägga till registeruppgifter för att använda privata containeravbildningar i alla dina personliga pipelines.
 CLI & API
 Användning av personlig åtkomsttoken, CLI och API
 Personlig åtkomsttoken
@@ -364,7 +364,7 @@ Ladda ner CLI
 Swagger UI
 Agenter registrerade för kodförråden på ditt konto.
 Kör pipelines endast på dina agenter
-Arbetsflöden för dina personliga kodförråd hämtas endast av agenter som är registrerade på ditt konto, inte av serveromfattande agenter.
+Arbetsflöden i dina personliga kodförråd hämtas bara av agenter som är registrerade för ditt konto, inte av agenter som är tillgängliga för hela servern.
 Användarinställningar sparade
 Hemligheter
 Hemligheter kan användas i alla pipelines i detta kodförråd.
@@ -400,7 +400,7 @@ Ta bort registret
 Vill du verkligen ta bort det här registret?
 Registeruppgifterna har skapats
 Registeruppgifterna har sparats
-Registeruppgifter raderade
+Registeruppgifterna har tagits bort
 standard
 Information
 Du kör Woodpecker {0}
@@ -414,7 +414,7 @@ Om du fortsätter kommer du att loggas in på CLI.
 Avbryt
 Inloggning till CLI lyckades
 Inloggning till CLI misslyckades
-Inloggning till CLI nekad
+Inloggning till CLI nekades
 Du kan nu stänga den här fliken och återgå till CLI.
 Inställningar
 Fel vid autentisering mot OAuth-leverantör
@@ -429,7 +429,7 @@ t.ex. https://example.com/api
 Slutpunkt för konfigurationstillägg
 Slutpunkt för registertillägg
 Exklusiv
-Om detta aktiveras hoppas alla andra sätt att hämta konfiguration över, inklusive kodvärden.
+Om detta aktiveras används inga andra sätt att hämta konfiguration, inte heller kodvärden.
 Slutpunkt för hemlighetstillägg
 Inkludera netrc-uppgifter
 Skicka kodvärdens netrc-uppgifter till tillägget.
@@ -464,7 +464,7 @@ OAuth-klient-ID
 OAuth-klienthemlighet
 OAuth-värd
 Referens för sammanfogning
-Referens för sammanfogningsbasen. Den används för att avgöra skillnaderna i pullförfrågningar.
+Referens för den gemensamma basen vid sammanfogning. Den används för att avgöra skillnaderna i pullförfrågningar.
 Endast offentligt
 Visa endast offentliga kodförråd.
 Git-användarnamn
@@ -482,7 +482,7 @@ Organisationens namn
 Hoppa över SSL-verifiering
 Hoppa över SSL-verifiering för API-anslutningen. Detta rekommenderas inte för produktionsanvändning.
 URL
-Den primära kodvärden hanteras av miljövariabler. Alla ändringar av denna kodvärd kommer att återställas vid en omstart.
+Den primära kodvärden hanteras av miljövariabler. Ändringar av denna kodvärd återställs vid omstart.
 OAuth-omdirigeringsadress
 Kodvärden har skapats
 Avancerade alternativ

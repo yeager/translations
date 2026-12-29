@@ -19,7 +19,11 @@ recorded in `qa/termbank-matches.tsv`; choices follow the CI/container context.
 The QA folder contains placeholder checks, l10n-lint, svlang, svlang
 consistency, Hunspell and gettext validation outputs. Technical names and
 identifiers produce spelling candidates. Automated checks do not establish
-semantic correctness. Contextual edits are recorded in the review table.
+semantic correctness. Contextual edits are recorded in the review table and
+`context-pass-2.tsv`. The second pass covered all 502 source strings and
+corrected CI terminology and Swedish inflection. The English catalog still
+matched upstream main when rechecked. Run `bash qa/run.sh` to regenerate the
+checks. Independent linguistic approval and UI testing remain outstanding.
 The PO file is a validation representation only, not the upstream format.
 
 Use the JSON file for eventual Weblate import once the locale is available.
