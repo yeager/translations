@@ -1,0 +1,243 @@
+Fullständig, reproducerbar appdistribution uppnådd!
+F-Droid har arbetat för att skapa en komplett kanal för appdistribution som kan bygga varje Android-app reproducerbart från källkoden. Det kan låta som en vardaglig detalj, men det ger många konkreta fördelar. För det första kan vem som helst kontrollera att appen de använder är till 100 % byggd från källkoden, utan några tillägg. Det visar att appen verkligen är helt fri programvara med öppen källkod.
+Det visar också att ingen skadlig kod har lagts till i appen under byggprocessen. Som [visades](https://media.ccc.de/v/31c3_-_6240_-_en_-_saal_g_-_201412271400_-_reproducible_builds_-_mike_perry_-_seth_schoen_-_hans_steiner) i [föredraget om reproducerbara byggen på 31c3](https://fahrplan.events.ccc.de/congress/2014/Fahrplan/events/6240.html) räcker det att ändra en enda bit för att skapa ett användbart angrepp mot en app.
+F-Droid-projektet går i täten med sitt system för att publicera verifierade byggen. Det bygger vidare på Guardian Projects första fullständiga exempel, där [Lil’ Debi byggs reproducerbart](https://guardianproject.info/2014/06/09/our-first-deterministic-build-lil-debi-0-4-7/). Vi började med vårt enkla lilla verktyg [Checkey](https://github.com/guardianproject/checkey), eftersom det har få rörliga delar. Först får vi en app att fungera, sedan resten.
+När du hämtar Checkey [från f-droid.org](https://f-droid.org/repo/info.guardianproject.checkey_101.apk) får du en APK som har signerats med [Guardian Projects](https://guardianproject.info/releases/Checkey-0.1.1.apk) officiella signeringsnyckel för offlinebruk och byggts av f-droid.org. Nej, Guardian Project gav inte f-droid.org en kopia av vår nyckel. I stället letar processen `fdroid publish` nu efter taggen `Binaries:` i byggreceptet. Om den hittar taggen hämtar den APK-filen, bygger sedan appen från källkoden och kontrollerar att de stämmer överens genom att jämföra APK-filernas innehåll och kontrollera att signaturen på den officiella APK-filen även är giltig för den som f-droid.org byggde.
+Nu när vår lilla Checkey fungerar kan vi arbeta för att alla våra appar ska kunna verifieras på samma sätt och därmed undanröja en hel kategori av angrepp som vi annars måste oroa oss för. Du kan följa arbetet på sidan [Reproducible Builds](https://f-droid.org/wiki/page/Deterministic,_Reproducible_Builds) i F-Droids wiki och läsa om en framtida tillämpning på sidan [Verification Server](https://f-droid.org/wiki/page/Verification_Server).
+Nästa två appar i arbetet med reproducerbara byggen är [LEAP](https://leap.se/)s [Bitmask](https://gitlab.com/fdroid/fdroiddata/-/blob/601ada1d675969702606768fdaa55e5e441dc727/metadata/se.leap.bitmaskclient.txt) och Guardian Projects [LocationPrivacy](https://gitlab.com/fdroid/fdroiddata/-/blob/601ada1d675969702606768fdaa55e5e441dc727/metadata/info.guardianproject.locationprivacy.txt).
+F-Droid stöder APK-expansionsfiler, även kallade OBB
+Många spel, kartappar och andra appar behöver stora mängder data för att fungera. APK-filen för en Android-app är begränsad till 100 MB, men en kartfil för ett enda land är ofta betydligt större än så. För att användarna ska komma igång så snabbt som möjligt bör de heller inte behöva vänta på att stora mängder data hämtas innan de ens kan starta appen första gången.
+Google skapade OBB-filer, även kallade ”[APK Expansion](https://developer.android.com/google/play/expansion-files.html)”, för att ge ett flexibelt sätt att distribuera stora mängder data. Det här upplägget sparar också mycket bandbredd eftersom APK- och OBB-filerna kan uppdateras var för sig. Ett spels resurser behöver till exempel sällan ändras och kan därför distribueras som en OBB-fil. När själva appen, alltså APK-filen, uppdateras behöver den då inte innehålla alla resurser som finns i OBB-filen.
+OBB-filer används av många appar, bland annat spel och MAPS.ME. F-Droid stöder OBB genom att hämta och installera OBB-filen före APK-filen, så att OBB-filerna redan finns på plats och är klara att användas när APK-filen har installerats. F-Droid tillhandahåller också en metod med `Intent` för appar som behöver hämta OBB-filernas adresser och själva hantera hämtning eller uppdatering. Det liknar hur det fungerar i Google Play.
+För att använda OBB-stödet behöver användarna minst F-Droid v0.102, och förrådet måste använda _fdroidserver_ v0.7.0 eller senare. Det är enkelt att lägga till OBB-filer i ett förråd. Kopiera dem bara till samma mapp som APK-filerna, alltså _/path/to/fdroid/repo/_.
+Användning för utvecklare
+En sak att tänka på när appar använder OBB-filer är att det inte är säkert att appbutiken installerar dem. Det innebär att appen kan starta utan att de förväntade OBB-filerna finns där. Då måste appen själv hämta och installera OBB-filen. Google Play rekommenderar sin proprietära tjänst [Application Licensing](https://developer.android.com/google/play/licensing/index.html) för detta. F-Droid erbjuder en enkel metod som helt består av fri programvara.
+För att hämta adresserna till de två möjliga OBB-filerna skickar du ett `Intent` till F-Droid med någon av följande _åtgärder_:
+`org.fdroid.fdroid.action.GET_OBB_MAIN_URL`
+`org.fdroid.fdroid.action.GET_OBB_PATCH_URL`
+Hämta sedan adressens innehåll med valfri metod och se till att filen till sist hamnar i _Android/obb/[package.name]_ på enhetens externa lagring.
+Mot ett nytt årtionde av diskussioner
+Vi är glada att kunna presentera F-Droids nya officiella forum på [forum.f-droid.org](https://forum.f-droid.org).
+Vi har arbetat hårt med att [omarbeta webbplatsen](https://gitlab.com/groups/fdroid/milestones/launch?title=Launch) för att göra det enklare att modernisera den, ta emot bidrag och internationalisera den. Den viktigaste delen är att byta den underliggande tekniken från WordPress till [Jekyll](https://jekyllrb.com/). Det fick oss dock att fundera på forumet, som drevs av ett WordPress-tillägg. Vi [beslutade snabbt att lägga ned det gamla forumet](https://gitlab.com/fdroid/fdroid-website/issues/6) till förmån för ett som drivs separat och valde en modern programvara som heter [Discourse](https://www.discourse.org).
+Det gamla forumet hade många nackdelar. För det första går det inte att svara via e-post. För det andra behövde F-Droids volontärer lägga tid på att radera stora mängder skräppost (25 % av innehållet i det gamla forumet var skräppost). Slutligen var användarupplevelsen dålig, och det berodde inte enbart på det ökande antalet fel i forumprogramvaran.
+Med Discourse hoppas vi ge nytt liv åt F-Droids gemenskap. Inskickning av appar har nyligen [flyttats till GitLab](https://gitlab.com/fdroid/rfp), och felrapporter och funktionsönskemål finns fortfarande i GitLab. Det nya forumet blir samlingsplatsen för alla diskussioner om F-Droid. Där kan alla F-Droid-användare hjälpa varandra, oavsett om de diskuterar klienten eller serververktygen.
+På grund av tillfälliga begränsningar hos F-Droids volontärer gick det inte att flytta det gamla forumets data till det nya. Du måste därför registrera dig på nytt. Alla gamla ämnen ligger tills vidare kvar på sina nuvarande adresser.
+En intressant ny funktion är [lokala grupper](https://forum.f-droid.org/c/other-languages). I dessa grupper kan du diskutera allt som rör F-Droid och fri programvara på Android på ditt modersmål. Just nu finns redan en [tysk grupp](https://forum.f-droid.org/c/other-languages/german).
+Om du vill skapa en egen lokal grupp kan du starta ett ämne i kategorin [”Other languages”](https://forum.f-droid.org/c/other-languages), så diskuterar vi resten där.
+Till sist en sista inblick i den pågående utvecklingen av F-Droid. Vi planerar att använda Discourse för [kommentarer på webbplatsen](https://gitlab.com/fdroid/fdroid-website/issues/36), vilket för oss närmare [kommentarer om enskilda appar](https://gitlab.com/fdroid/fdroidclient/issues/646).
+Håll utkik efter nyheterna som kommer till F-Droid under 2017. Vi är för vår del nyfikna på om du gillar det nya forumet.
+Ett nytt användargränssnitt som vuxit fram under sex år
+F-Droid har varit en del av Androids ekosystem i över sex år nu. Sedan dess har över 2 000 appar byggts för huvudförrådet, många [utmärkta funktioner har lagts till](https://gitlab.com/fdroid/fdroidclient/blob/master/CHANGELOG.md), klienten har översatts till över 40 språk och mycket mer har hänt.
+F-Droids användargränssnitt har dock inte förändrats särskilt mycket sedan [den ursprungliga layouten med tre flikar](https://f-droid.org/posts/f-droid-repository-alpha/):
+{: .gallery}
+ * ![Version 0.11]({% asset posts/2017-04-04-new-ux/0.11.png %})
+ * ![Version 0.102]({% asset posts/2017-04-04-new-ux/0.102.png %})
+
+Det ändras med den kommande versionen av F-Droid-klienten, v0.103.
+Under de senaste sex månaderna har F-Droid-teamet arbetat med att utforma ett modernt användargränssnitt som ska föra F-Droid in i nutiden. Bland de större nyheterna finns följande:
+Skärmbilder och presentationsgrafik
+Masshämtning och massinstallation
+”Kö för hämtning” i offlineläge
+Möjlighet att översätta appmetadata
+Förbättrade aviseringar om hämtningar och väntande uppdateringar
+{: .gallery}
+ * ![Vyn ”Senaste”]({% asset posts/2017-04-04-new-ux/latest.png %})
+ * ![Vyn ”Kategorier”]({% asset posts/2017-04-04-new-ux/categories.png %})
+ * ![Vyn ”I närheten”]({% asset posts/2017-04-04-new-ux/nearby.png %})
+ * ![Vyn ”Uppdateringar”]({% asset posts/2017-04-04-new-ux/updates.png %})
+ * ![Appdetaljer med skärmbilder]({% asset posts/2017-04-04-new-ux/appdetails-a.png %})
+ * ![Appdetaljer utan skärmbilder]({% asset posts/2017-04-04-new-ux/appdetails-b.png %})
+
+Dessutom har vi gjort om några av de mindre, men lika viktiga, delarna av appen. Det gäller till exempel bättre stöd för synskadade användare som använder verktyg som TalkBack och bättre stöd för att donera pengar till utvecklare av appar med öppen källkod.
+UX-designers och gemenskapen har bidragit i stor utsträckning till utformningen. Utöver användartesterna som genomfördes tidigt i designarbetet pågår nu fler fälttester för att identifiera och lösa användbarhetsproblem i den nya utformningen.
+Under de kommande veckorna kommer alfaversioner av v0.103 att släppas. Vi välkomnar dina synpunkter och förslag på hur F-Droid-klienten kan förbättras vidare.
+Det här är en av många förbättringar i det större F-Droid-ekosystemet under 2017, så håll utkik efter fler!
+Nya bibliotek presenteras: F-Droid Update Channels
+För att komplettera F-Droids distributionsekosystem presenterar vi [__F-Droid Update Channels__](https://gitlab.com/fdroid/update-channels). Det är en samling bibliotek som hjälper appar att hitta uppdateringar, oavsett var de ursprungligen hämtades. I många delar av världen är det mycket vanligt att hämta Android-APK:er utanför de appbutiker där utvecklarna laddar upp dem.
+Tredjepartsbutiker skrapar andra appbutiker efter APK-filer
+APK-filer skickas via Bluetooth, hämtas direkt och så vidare
+Användare delar APK-filer via tjänster som Aptoide
+För att din app alltid ska kunna hitta uppdateringar presenterar vi två särskilda bibliotek:
+”Get F-Droid”, även kallat [org.fdroid.getfdroid](https://gitlab.com/fdroid/update-channels/tree/master/getfdroid#f-droid-installer)
+Kontrollerar om F-Droid är installerat. Om det saknas hjälper biblioteket användaren att hämta och installera F-Droid på ett säkert sätt. F-Droid tillhandahåller sedan uppdateringskanalen för alla appar som finns i F-Droid.
+”App Updater”, även kallat [org.fdroid.appupdater](https://gitlab.com/fdroid/update-channels/tree/master/appupdater#f-droid-update-detector)
+Håller appen uppdaterad genom att kontrollera det fördefinierade appförråd som utvecklaren har skapat. Det liknar det populära biblioteket ”App Updater”, men hanterar allt säkert med metadata som signerats av F-Droid. Verktygen i _fdroidserver_ skapar och underhåller appförrådet.
+Förenligt med användarvillkoren för Google Play
+Båda biblioteken kontrollerar också om Google Play är installerat och inaktiverar sig i så fall. Appar kan därför inkludera biblioteket i APK-filer som laddas upp till Google Play utan att bryta mot Google Plays användarvillkor.
+Så för F-Droid appar till Kuba
+![]({% asset posts/2017-07-03-cuba/fdroid-logo.png %})
+Först 2015, när regeringen öppnade landets första offentliga wifi-hotspotar, blev internet tillgängligt för vanliga kubaner. Moderna mobiltelefoner hade redan hittat in i landet, men användes dessförinnan mest utan internetanslutning. Nu kan alla dessa telefoner anslutas till internet. Med ett pris på 1,50 CUC i timmen har de flesta kubaner dock fortfarande inte råd med det. Deras genomsnittliga månadslön är bara 20 CUC.
+![]({% asset posts/2017-07-03-cuba/celulares_apps_and_updates.jpg %})<br/>
+*Mobilbutik som erbjuder appar och uppdateringar*
+
+Det är därför inte förvånande att de flesta kubaner använder den lilla mängd dyr bandbredd de har till annat än att hämta appar, till exempel för att kommunicera med sina släktingar. Vill de ha appar kan de gå till någon av de många mobilreparationsbutikerna och få dem installerade för en mindre avgift.
+För att skilja sig från den hårda konkurrensen tar vissa butiker ett intressant initiativ. De <a href="https://guardianproject.info/2017/02/22/build-your-own-app-store-android-media-distribution-for-everyone/">öppnar en egen appbutik</a> i ett lokalt wifi-nät utan internetanslutning för att locka kunder.
+
+Den enda befintliga tekniken som låter alla öppna en egen appbutik heter <a href="https://f-droid.org/">F-Droid</a>. Det är ett komplett byggpaket för appbutiker med alla verktyg och all <a href="https://f-droid.org/docs/">dokumentation</a> som behövs. Där ingår en <a href="https://gitlab.com/fdroid/fdroidserver/">appbutiksserver</a>, en <a href="https://gitlab.com/fdroid/fdroidclient">app</a> för att installera apparna på telefonen och ett <a href="https://gitlab.com/fdroid/repomaker">verktyg för att välja ut appar</a> och enkelt hantera butiken.
+
+![]({% asset posts/2017-07-03-cuba/fdroid_repo.jpg %})<br/>
+*DroidT:s F-Droid-förråd*
+
+F-Droid-appen som du kan hämta innehåller normalt tusentals användbara fria program utan reklam eller användarspårning. För att hämta dem från F-Droids officiella server krävs dock en internetanslutning. Som tur är kan du lägga till andra förråd i F-Droid. De fungerar ungefär som paketförråden i GNU/Linux-distributioner. Alla kan skapa ett eget förråd, även i ett nät utan internetanslutning. Så länge människor är anslutna till samma wifi kan de använda ditt förråd för att installera och uppdatera dina appar.
+![]({% asset posts/2017-07-03-cuba/antenna_outside_shop.jpg %})<br/>
+*Wifi-antenn utanför butiken*
+
+Det är precis vad <a href="http://droid-tech.com/">butiken DroidT</a> gjorde när jag besökte den i <a href="https://en.wikipedia.org/wiki/Sancti_Sp%C3%ADritus">Sancti Spíritus</a> på Kuba. De driver ett eget förråd i sitt lokala wifi-nät. För närvarande erbjuder de fler än 2 000 appar, mest spel men också andra användbara appar, gratis till alla inom räckvidd för deras wifi-router. Butiken ligger sämre till än konkurrenternas, så tjänsten hjälper dem att locka kunder och bygga upp sitt anseende i lokalsamhället. Hittills är de den enda butiken i staden som erbjuder kunderna denna kostnadsfria och praktiska tjänst.
+
+![]({% asset posts/2017-07-03-cuba/child_apps.jpg %})<br/>
+*Ett kubanskt barn tittar igenom en utskrift av tillgängliga appar*
+
+Butikens personal hämtar apparna en gång och lägger in dem i förrådet. Sedan är de tillgängliga för ett obegränsat antal kunder utan att någon behöver ansluta till internet igen. DroidT-teamet går till och med ett steg längre och erbjuder spanska appmetadata, såsom sammanfattningar och appbeskrivningar, för att hjälpa människor att hitta appen de söker.
+Just nu arbetar de med att utnyttja den nya skärmbildsfunktionen som nyligen infördes i F-Droid-appen. Då kan kunderna bläddra bland skärmbilderna innan de bestämmer sig för om de vill installera en app.
+![]({% asset posts/2017-07-03-cuba/fdroid_repo_categories.jpg %})<br/>
+*En skärmbild av DroidT:s appkategorier*
+
+En annan bra tjänst är appuppdateringar som F-Droid levererar på ett säkert sätt. När någon som tidigare hämtat appar från deras förråd återkommer inom räckhåll för deras wifi kontrollerar F-Droid om det finns uppdateringar och erbjuder sig att installera dem. Det är en stor fördel i ett land där människor vanligtvis inte bryr sig om uppdateringar, vilket går ut över säkerheten.
+Det är därför knappast förvånande att deras slogan är ”BE UPDATE”, som till och med hänger med enorma bokstäver precis ovanför disken i butiken. Förrådet finns för övrigt på servern som du ser direkt ovanför skylten med deras slogan.
+![]({% asset posts/2017-07-03-cuba/be_update1.jpg %})
+Det är fantastiskt att se hur den fria teknik som F-Droids gemenskap arbetat med i så många år för att ge Android-användare frihet kommer till oväntad användning hos begåvade personer i andra länder som Kuba och gör skillnad där.
+<hr />
+
+För fullständighetens skull bör det dock nämnas att vanliga hämtningar och F-Droid inte är de enda sätten som kubaner skaffar appar på. Varje vecka skickas datapaket på hårddiskar med buss genom landet. Dessa <a href="https://en.wikipedia.org/wiki/El_Paquete_Semanal">Paquete Semanal</a> innehåller främst filmer och tv-program, men också nyheter och appar.
+
+Sedan finns den proprietära appen <a href="https://en.wikipedia.org/wiki/Zapya">Zapya</a>, som är mycket populär bland unga kubaner eftersom den låter dem dela appar och andra filer trådlöst mellan två telefoner. F-Droid erbjuder samma funktion, men den är ännu inte allmänt känd och håller på att förbättras för att bli lika enkel som Zapya är för kubanerna i dag.
+
+![]({% asset posts/2017-07-03-cuba/zapya_sharing.jpg %})<br/>
+*En kuban delar appar med Zapya*
+
+*Det här inlägget publicerades ursprungligen på [blog.grobox.de/2017/how-f-droid-is-bringing-apps-to-cuba](https://blog.grobox.de/2017/how-f-droid-is-bringing-apps-to-cuba/).*
+
+F-Droid är 1.0!
+Den 10 oktober, 10–10, är en perfekt dag att tillkännage F-Droid 1.0! Efter sju år, varav det senaste med intensiv utveckling, är vi redo att förklara F-Droids ekosystem redo för en bred publik. Vi anser att F-Droid är tillräckligt moget och redo för alla användare.
+Med över 60 språk, över 100 bidragsgivare, över 2 500 appar och många miljoner hämtningar används F-Droid redan i stor utsträckning. Det är till och med den inbyggda standardbutiken för två viktiga Android-ROM-projekt, [Replicant](https://www.replicant.us/) och [CopperheadOS](https://copperhead.co/android/).
+F-Droid började med målet att tillhandahålla verifierad fri programvara i ett Android-appförråd. Det är fortfarande kärnan i F-Droids gemenskaps arbete. Vi byggde mycket programvara för att nå målet och insåg på vägen att F-Droid också är ett komplett verktygspaket för appbutiker som vem som helst kan använda. Det innehåller även kompletta verktyg för att bygga och publicera appar från källkod.
+Nytt i versionen
+Det finns mycket nytt och förbättrat i 1.0, så det här inlägget tar upp några höjdpunkter. Användargränssnittet har en helt ny arkitektur och många nya små förbättringar.
+Appar kan innehålla [skärmbilder och presentationsgrafik]({{ site.baseurl }}/docs/All_About_Descriptions_Graphics_and_Screenshots)
+Donationer till apputvecklare framhävs i vyn Appdetaljer
+Knappar direkt i vyn för snabb hämtning och installation
+Alla apptexter kan [översättas]({{ site.baseurl }}/docs/Translation_and_Localization)
+Appar med [kända säkerhetssårbarheter](https://monitor.f-droid.org/anti-feature/KnownVuln) markeras
+{: .gallery}
+ * [![App Details]({% asset posts/2017-10-10-fdroid-is-1.0/screenshot-app-details.png %})](https://f-droid.org/repo/org.fdroid.fdroid/en-US/phoneScreenshots/screenshot-app-details.png)
+ * [![Search]({% asset posts/2017-10-10-fdroid-is-1.0/screenshot-search.png %})](https://f-droid.org/repo/org.fdroid.fdroid/en-US/phoneScreenshots/screenshot-search.png)
+ * [![Updates]({% asset posts/2017-10-10-fdroid-is-1.0/screenshot-updates.png %})](https://f-droid.org/repo/org.fdroid.fdroid/en-US/phoneScreenshots/screenshot-updates.png)
+
+F-Droid är nu en fullvärdig appbutik
+F-Droid kan nu vara din enda appbutik, helt integrerad i enheten med bakgrundsuppdateringar och smidiga installationer, samtidigt som den fortsätter att erbjuda samma integritet och säkerhet som tidigare. F-Droid är redan välkänt bland dem som installerar anpassade Android-ROM:ar på sina enheter. Det stöds nu mycket bättre genom F-Droids [Privileged Extension](https://f-droid.org/packages/org.fdroid.fdroid.privileged.ota/), som kan flashas på enheten som en vanlig OTA-uppdatering (Over-The-Air) i ZIP-format.
+Vi samarbetar gärna med alla ROM-projekt för att hjälpa dem integrera F-Droid som inbyggd standardbutik. Se [instruktionerna för Privileged Extension](https://gitlab.com/fdroid/privileged-extension/#how-do-i-build-it-into-my-rom) för att komma igång.
+F-Droid på ditt språk
+Alla delar av F-Droid kan nu översättas, inklusive appbeskrivningarna, webbplatsen och kommandoradsverktygen. De finns redan på många språk. När fri programvara finns på människors modersmål blir tröskeln för att börja använda den betydligt lägre. I menyn längst upp till höger på webbplatsen ser du vilka språk som finns.
+Finns F-Droid inte på ditt språk? Eller vill du hjälpa till att förbättra befintliga översättningar? [Var med och bidra!]({{ site.baseurl }}/docs/Translation_and_Localization)
+F-Droid-appen
+{: .gallery}
+ * [![Tibetanska]({% asset posts/2017-10-10-fdroid-is-1.0/fdroid-screenshot-bo.png %})]({% asset fdroid-screenshot-bo.png %})
+ * [![Spanska]({% asset posts/2017-10-10-fdroid-is-1.0/fdroid-screenshot-es.png %})]({% asset fdroid-screenshot-es.png %})
+ * [![Persiska]({% asset posts/2017-10-10-fdroid-is-1.0/fdroid-screenshot-fa.png %})]({% asset fdroid-screenshot-fa.png %})
+ * [![Ukrainska]({% asset posts/2017-10-10-fdroid-is-1.0/fdroid-screenshot-uk.png %})]({% asset fdroid-screenshot-uk.png %})
+ * [![Japanska]({% asset posts/2017-10-10-fdroid-is-1.0/fdroid-screenshot-ja.png %})]({% asset fdroid-screenshot-ja.png %})
+ * [![Kinesiska]({% asset posts/2017-10-10-fdroid-is-1.0/fdroid-screenshot-zh.png %})]({% asset fdroid-screenshot-zh.png %})
+
+Verktygen i _fdroidserver_
+$ fdroid update -h
+usage: fdroid update [-h] [-v] [-q] [--create-key] [-c] [--delete-unknown]
+                     [-b] [-i] [-I] [-e EDITOR] [-w] [--pretty] [--clean]
+                     [--nosign] [--use-date-from-apk] [--rename-apks]
+                     [--allow-disabled-algorithms] [-W W]
+
+valfria argument:
+  -h, --help            show this help message and exit
+  -v, --verbose         visa mer information än vanligt
+  -q, --quiet           visa endast varningar och fel
+  --create-key          skapa en signeringsnyckel för förrådet i nyckellagret
+  -c, --create-metadata
+                        skapa metadatafiler som saknas
+  --delete-unknown      ta bort APK- och OBB-filer utan metadata från förrådet
+  -b, --buildreport     rapportera status för byggdata
+  -i, --interactive     fråga interaktivt om uppdateringar
+  -I, --icons           ändra storlek på alla ikoner som överskrider den maximala pixelstorleken och avsluta
+
+Driv ett eget app-”förråd”
+_f-droid.org_ är bara ett av hundratals appförråd som skapats av enskilda personer runt om i världen. Oavsett om du är musiker och vill publicera din musik eller utvecklare och vill erbjuda nattliga byggen av din app kan du skapa ett eget förråd och dela det med andra, oberoende av F-Droid.org. F-Droid-förråd kan numera innehålla alla slags filer, exempelvis appar, videor, ljud, e-böcker och ZIP-filer.
+Alla kan skapa ett eget F-Droid-förråd med kommandoradsverktygen i _fdroidserver_, precis som tidigare. Det kräver kunskaper om kommandoraden, manuell redigering av ”metadatafiler” för att ändra uppgifterna i butiken om dina paket, kopiering av skärmbilder till rätt katalog och så vidare. Med [Repomaker]({{ site.baseurl }}/repomaker) finns nu en enkel webbapp för att skapa förråd, så specialkunskaper behövs inte längre. Mer information om hur man installerar Repomaker kommer snart!
+Det finns också nya alternativ för att publicera egna, fjärrlagrade förråd. Vanliga webbservrar och Amazon S3 har stötts ett tag. Nu kan du även publicera förråd direkt på GitLab eller GitHub. Dessutom har vi förbättrat arbetsflödet i _fdroidserver_ för stora samlingar av APK-filer utifrån synpunkter från utvecklarna av [Izzysoft](https://apt.izzysoft.de/fdroid/) och [Metro Tech & Solutions]({{ site.baseurl }}/2017/07/03/cuba.html).
+Var med!
+Vill du också se Android som en helt fri programvaruplattform? Var med! Det finns många sätt att [bidra]({{ site.baseurl }}/contribute).
+bygg och inkludera [fler appar](https://gitlab.com/fdroid/rfp/issues) i _f-droid.org_
+testa [nattliga byggen](https://gitlab.com/fdroid/fdroidclient-nightly)
+[översätt]({{ site.baseurl }}/docs/Translation_and_Localization/) valfri del av F-Droid
+[förbättra](https://gitlab.com/fdroid/fdroidserver/issues) serververktygen
+lägg till [funktioner som saknas](https://gitlab.com/fdroid/fdroidclient/issues) i Android-klienten
+få [Repomaker](https://gitlab.com/fdroid/repomaker/issues) att fungera bra på din plattform
+Om du letar efter en bra uppgift att börja med kan du se listan över ärenden för [förstagångsbidragsgivare](https://gitlab.com/groups/fdroid/-/issues?label_name%5B%5D=first-timer).
+Publicera ett förråd med nattliga byggen via GitLab eller Travis CI
+Att låta användare köra ”nattliga” byggen är ett bra sätt att snabbt få återkoppling på det pågående utvecklingsarbetet. Ett viktigt sätt att få sådan återkoppling är att göra det så enkelt som möjligt att installera de nattliga byggena och hålla dem uppdaterade. F-Droid-verktygen låter dig nu automatisera hela processen för appar som finns på GitLab eller GitHub med hjälp av en byggtjänst för kontinuerlig integration, som gitlab-ci eller Travis CI.
+Det nya kommandot `fdroid nightly` automatiserar hela processen för att skapa och driva förrådet. Förrådet publiceras sedan i ett eget Git-förråd på GitLab eller GitHub, där alla F-Droid-klienter kan komma åt det.
+Lär dig hur du gör för din app genom att läsa [Publicera nattliga byggen]({{ site.baseurl }}/docs/Publishing_Nightly_Builds). Se hur det fungerar i _fdroidclient_: * <https://gitlab.com/fdroid/fdroidclient-nightly> * <https://gitlab.com/fdroid/fdroidclient/blob/5f26a785/.gitlab-ci.yml>
+Med F-Droids [Update Channels]({{ site.baseurl }}/2017/06/01/announcing-new-libraries-f-droid-update-channels.html) kan du till och med låta appen uppdatera sig själv från ditt förråd med nattliga byggen.
+F-Droid och Janus-sårbarheten
+[Janus-sårbarheten](https://www.guardsquare.com/en/blog/new-android-vulnerability-allows-attackers-modify-apps-without-affecting-their-signatures) har dykt upp i Android-världen, och vi har agerat för att hålla den borta.
+<p align="center">
+  <img width="300" height="282" src="{% asset posts/2017-12-13-fdroid-and-janus/janus.png %}" />
+</p>
+
+Till att börja med genomsöktes _f-droid.org_, _guardianproject.info/fdroid_ och _apt.izzysoft.de/fdroid_ efter möjliga Janus-angrepp, och inga hittades. Det bästa skyddet mot skadlig programvara på _f-droid.org_ är kravet att allt måste byggas från källkod, att människor granskar alla appar som läggs till och att ett källkodsarkiv för varje bygge sparas för alltid. De som skriver angreppskod vill varken lämna ifrån sig källkoden till sin skadliga programvara eller få sina aktiviteter permanent loggade i _git_. Därför håller processen dem borta. Ingen skadlig programvara har hittats på _f-droid.org_ under dess sju år i drift.
+F-Droid är också ett öppet ekosystem, vilket innebär att många hämtar appar från andra källor. Därför arbetar vi med att lägga till Janus-identifiering i F-Droids Android-klient. Om en APK med ett Janus-angrepp upptäcks uppmanas användaren att avinstallera den på fliken ”Uppdateringar”. Om en sådan APK hämtas från ett förråd som har släppt igenom den blockeras installationen.
+Det finns också en oväntad god nyhet. Inget av de omkring tio Janus-exempel vi har klarar `fdroid update`. De flesta kunde inte verifieras när `fdroid update` anropade `aapt dump badging`. Den enda fil som klarade testerna var den offentligt släppta [demonstrations-APK:n för Janus](https://www.androidpolice.com/wp-content/uploads/janus-poc/HelloWorld-Janus.apk). Den hade dock märkliga datum som `2042-14-03 00:62:15` i ZIP-posterna, troligen på grund av de knep som behövdes för att sätta samman DEX+ZIP-filen. Det fick `fdroid update` att krascha när datumet för _AndroidManifest.xml_ skulle tolkas. Python klagar på att det inte finns någon fjortonde månad. Kraschen hindrar APK-filen från att läggas till i förrådet. Vi har också lagt till en [uttrycklig blockering](https://gitlab.com/fdroid/fdroidserver/merge_requests/409) för APK-filer som försöker utnyttja Janus.
+Dessutom är _apksigner_ bättre på att verifiera APK-signaturer, och många Janus-exempel underkändes. Om _apksigner_ är installerat använder `fdroid build` det. Om en APK har signerats med APK-signatur version 2 är angrepp som Janus inte möjliga. Installera därför _apksigner_ om du arbetar med APK-filer som du inte har byggt från källkod.
+Vi kan alltså med säkerhet säga att det vore svårt att av misstag lägga in ett Janus-angrepp i ett F-Droid-förråd. Med de nya skydden i Android-klienten kan ett förråd inte heller tvinga användaren att installera ett sådant.
+Nya samarbeten för att synliggöra spårning
+Sedan 2010 har F-Droids gemenskap arbetat för att bara tillhandahålla helt verifierad fri programvara och synliggöra alla former av spårning, reklam och ”[antifunktioner](https://monitor.f-droid.org/anti-features)” som är vanliga i appar. F-Droid erbjuder ett komplett appekosystem där användarna får aktiv information om spårning och reklam i appar och kan göra välgrundade val. Det har blivit möjligt tack vare många engagerade volontärer som granskar inskickade appar och märker ut det de hittar.
+Forskare vid [Exodus Privacy](https://exodus-privacy.eu.org) och [Yale Privacy Lab](https://privacylab.yale.edu) arbetar med nästa stora steg genom att skapa verktyg som automatiserar upptäckten av alla [olika former av spårning](https://theintercept.com/2017/11/24/staggering-variety-of-clandestine-trackers-found-in-popular-android-apps) som appar kan innehålla. F-Droid kommer att samarbeta med dem för att förena insatserna, göra volontärernas arbete effektivare och synliggöra hur programvara som används dagligen världen över fungerar.
+F-Droid är ett tillförlitligt sätt att skaffa appar och ett fritt och kostnadsfritt alternativ till den ”appbutiksmodell” som drivs av reklamintäkter och datainsamling. F-Droid bygger egna versioner av fri programvara som Firefox och Telegram och tar bort kod som begränsar användarnas frihet. Det vi oftast tar bort är SDK:er från tredje part (programvaruutvecklingspaket) som möjliggör spårning utan att apparnas användare får något val.
+Det finns praktiska användningsområden för spårning, såsom användbarhetstester, kraschrapportering och versionshantering. Även när sådana uppgifter samlas in på ett ”anonymt” eller ”slumpmässigt” sätt utgör de ofta en unik dataprofil för en användare som kan avslöja privata detaljer. Det gäller särskilt när uppgifterna kombineras med de omfattande datamängder som stora programvaruföretag har.
+Miljarder användare världen över kör nu mobila plattformar som bygger på fri programvara, till exempel Android. För många är mobila enheter den främsta vägen till internet. Dessa enheter samlar ofta in och överför privata detaljer om användarna, såsom beteende och plats, med komplexa och dolda metoder. Den internationella gemenskapen kring fri programvara måste fortsätta gå i täten för att skydda och återupprätta förtroendet, integriteten och säkerheten inom mobil databehandling.
+Kommande säkerhetsgranskning
+Vi har inlett arbetet med den andra säkerhetsgranskningen av F-Droids system. Granskningen utförs av [Radically Open Security](https://www.radicallyopensecurity.com), en naturlig samarbetspartner för F-Droid eftersom de delar vårt fokus på fri programvara och öppna processer. När vi har fått resultaten och åtgärdat eventuella problem publicerar vi hela den oredigerade granskningsrapporten här. Tack till [Open Tech Fund](https://opentech.fund) för att de täcker kostnaden för att anlita granskaren.
+Mer information om F-Droids säkerhetsarbete finns i dokumentationen om [säkerhetsmodellen]({{ site.baseurl }}/docs/Security_Model/).
+Tillbakablick på den första säkerhetsgranskningen
+Vi fick en [extern granskning](https://cure53.de/pentest-report_fdroid.pdf) från Cure53 år 2015, bekostad av [Open Tech Fund](https://opentech.fund). Det var den första fullständiga säkerhetsgranskningen av F-Droids centrala säkerhetsrutiner. Utöver kärnan låg fokus på de nya experimentella funktioner som öppnade F-Droid som ekosystem och frångick modellen med en central server.
+Granskningen bekräftade säkerheten i kärndelarna som anges överst på sidan. Det kan vara svårt att se eftersom rapporten bara behandlade de sårbarheter som upptäcktes. Granskningen fann kritiska problem på webbplatsen, i frivilliga betafunktioner och i några mindre funktioner som `fdroid import`, som bara används av ett fåtal personer och aldrig i den centrala infrastrukturen. Problemen på webbplatsen påverkade aldrig möjligheten att hämta appar via Android-klienten. Viktigast av allt är att alla säkerhetsproblem åtgärdades. Granskningen visade också att det är svårt att helt säkra ett system med användargenererade indata. Vi fokuserar på att ta bort allt som öppnar angreppsvägar till externa datakällor som apparnas källkodsförråd.
+Det vanliga sättet att använda F-Droid påverkades inte. När det gäller _BZ-01-004 Command Injection Flaw_ var den rootbaserade installationsmetoden till exempel markerad som experimentell, användes inte i stor utsträckning och togs bort kort efter att rapporten kom ut. TOFU-problemen _BZ-01-002_ och _BZ-01-003_ gällde aldrig standardförråden för appar eftersom förrådens nycklar är inbyggda i klienten.
+De allvarliga problemen som påverkade ekosystemet var följande.
+BZ-01-005 App med WES-behörighet kan ersätta APK-filer före installation (_åtgärdat_)
+BZ-01-008 Flera XSS-problem i WP-FDroid-insticksmodulen (_vi tog bort WordPress helt och webbplatsen genereras nu statiskt med Jekyll_)
+BZ-01-011 Beständig XSS via SVG-uppladdning i MediaWiki (_felet åtgärdades i MediaWiki, SVG-uppladdning inaktiverades och öppna wikiregistreringar inaktiverades på f-droid.org_)
+BZ-01-014 Fjärrkörning av kod via kommandot fdroid checkupdates i ett Git-förråd (_åtgärdat_)
+Dessa påverkade bara ett fåtal användare i mindre viktiga roller eller ingick i betafunktioner som måste aktiveras frivilligt.
+BZ-01-002 TOFU-förfrågningar är för lätta att känna igen och avlyssna (_åtgärdat_)
+BZ-01-003 Förrådets fingeravtryck verifieras inte vid den första hämtningen (_åtgärdat_)
+BZ-01-004 Brist som tillåter kommandoinjektion vid rootbaserad installation (_endast förrådets utgivare kunde göra detta, den rootbaserade installationsmetoden togs bort_)
+BZ-01-012 Körning av godtyckliga kommandon via `fdroid import` och SVN
+Följande problem förutsätter alla åtkomst på utvecklar- eller utgivarnivå. Vi gör inte anspråk på att skydda mot angripare med sådan åtkomst. Personer i dessa roller kan alltid publicera skadlig kod direkt utan att behöva ta till komplicerade angrepp.
+BZ-01-007 En skadlig APK via en symbolisk länk kan leda till läsning av godtyckliga filer
+BZ-01-013 Möjligt katalogtraverseringsangrepp orsakat av `fdroid import`
+BZ-01-015 Åtkomst till SVN-förråd läcker inloggningsuppgifter till lokala processer
+BZ-01-017 Obehörig åtkomst till interna nätverksresurser
+PDF-rapporten från Cure53 finns också lagrad på den här webbplatsen som [pentest-report_fdroid.pdf]({% asset posts/2018-01-20-upcoming-security-audit/pentest-report_fdroid.pdf %}).
+Fairphone Open levereras med F-Droid Privileged Extension!
+Fairphone har tagit ett [stort steg](https://web.archive.org/web/20180124000000/https://www.fairphone.com/en/2018/01/23/f-droid-auto-updates/) mot en helt fri Android-telefon! De har redan [Fairphone Open](https://web.archive.org/web/20180124000000/https://www.fairphone.com/en/2016/04/28/releasing-the-fairphone-2-open-operating-system-2/), en alternativ Android-version utan proprietära appar. Den inbyggda uppdateraren Fairphone Updater gör det mycket enkelt att byta från Googles Android-version till Fairphone Open. Nu innehåller Fairphone Open dessutom F-Droid! Det innebär att enheten är fullt fungerande utan att extra paket behöver flashas för att få en appbutik. F-Droid fungerar också utan att aktivera ”Okända källor”. Då kan Fairphone Open uppdatera appar automatiskt och göra installationen smidigare. Du behöver bara trycka på Installera en gång så slutförs processen i bakgrunden. När du vill aktivera bakgrundsuppdateringar gör du det i F-Droids inställningar.
+Stödet för F-Droid i Fairphone Open är fortfarande i beta, så tills vidare är bara [Privileged Extension](https://gitlab.com/fdroid/privileged-extension/#f-droid-privileged-extension) inbyggt i Fairphone Open. Du måste alltså fortfarande hämta F-Droid och installera det som en vanlig app. Det hittar och använder automatiskt det privilegierade tillägget som är inbyggt i Fairphone Open. Vi arbetar med ett installationsverktyg för F-Droid som en del av Fairphone Updater för att göra processen riktigt enkel.
+Tills vidare behöver du göra följande för att få alla F-Droids funktioner i Fairphone Open:
+hämta [F-Droid.apk](https://f-droid.org/F-Droid.apk) och [verifiera den](https://f-droid.org/F-Droid.apk.asc)
+aktivera ”Okända källor” under Inställningar -> Säkerhet
+hitta _FDroid.apk_ bland hämtade filer och tryck för att installera den
+bekräfta installationen på systemets installationsskärm
+inaktivera ”Okända källor”
+F-Droid presenteras på konferensen Linux.conf.au 2018
+Den australiska Linux-konferensen Linux.conf.au ägde rum i Sydney i New South Wales från måndagen den 22 januari till fredagen den 26 januari.
+F-Droids [Peter Serwylo](https://gitlab.com/pserwylo) var där torsdagen den 25 januari och höll föredraget _”F-Droid: The private, secure, free and open app store for Android”_.
+Det 45 minuter långa föredraget beskriver hur F-Droid kom till, med fokus på klienten, säkerhetsmodellen och hur F-Droid används för att ge alla tillgång till högkvalitativa appar med öppen källkod. Håll utkik efter avsnittet om ”[collateral freedom](https://en.wikipedia.org/wiki/Collateral_freedom)”. Verktygen gör det enklare för vem som helst att skapa och driva en egen appbutik med ett urval av appar.
+Det här är en bra introduktion för nya användare som vill få en inblick i hur appar blir till, från källkodsförråd till deras Android-enheter.
+<a class="youtube" href="https://youtube.com/watch?v=y3zVcYuE-WI">
+    <img src="{% asset posts/2018-02-02-linux-conf-au-fdroid-presentation/video-thumbnail.png %}" />
+</a>
+
+Uppdateringar av webbplatsen
+Webbplatsen har fått ett par viktiga uppdateringar. För det första har det länge framförts klagomål på att bara F-Droids egna donationsknappar syns tydligt, och inte apparnas. Vi vill stödja så många apputvecklare som möjligt, så appsidorna har uppdaterats för att framhäva respektive apps donationsalternativ. Se [Mastalab]({{ site.baseurl }}/packages/fr.gouv.etalab.mastodon/), [Telegram]({{ site.baseurl }}/packages/org.telegram.messenger/) eller [F-Droid självt]({{ site.baseurl }}/packages/org.fdroid.fdroid/) för att se den nya layouten.
+Sökfältet drivs nu av vår egen [söktjänst](https://gitlab.com/fdroid/fdroid-website-search). Det gör att alla delar av webbplatsen fungerar med eller utan JavaScript och stöder så många enheter och webbläsare som möjligt, inklusive Tor Browser och webbläsare på billiga mobila enheter. Den nya söktjänsten har också ett mycket mer fullständigt index, så det går nu att söka utifrån alla metadata, till exempel efter licens:
+<https://search.f-droid.org/?q=gpl-3.0>
+<https://search.f-droid.org/?q=apache-2.0>
+Det finns mycket som kan förbättras i sökningen och vi välkomnar bidrag! Det vore till exempel trevligt att fortfarande erbjuda den gamla popup-rutan med sökresultat i realtid. Det enda som behövs är att någon löser [det här ärendet](https://gitlab.com/fdroid/fdroid-website/issues/175).
+Eftersom utvecklarna skickar in alla appbeskrivningar och all grafik behöver webbplatsen extra skydd så att texten och grafiken från apputvecklarna inte kan användas för att angripa webbplatsens besökare. Läs mer om våra säkerhetsåtgärder i avsnittet ”Initial Install” i [säkerhetsmodellen]({{ site.baseurl }}/docs/Security_Model).
+Dessutom: * Senast uppdaterad ändras nu korrekt * behörighetslistan per appversion kan nu fällas ihop * avsnittet för donationer till F-Droid visas inte i sidofältet på appsidor
