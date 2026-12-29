@@ -3670,3 +3670,83 @@ Det finns nya _buildserver_-instanser för bidragsgivare som testar appbyggen i 
 Efter att ha använt Ansible-automatiseringen för bidragsgivarnas _buildserver_-instanser har konfigurationen nu bevisat sitt värde, och vi går över till den även i produktion. Det innebär att vem som helst med relativt liten ansträngning kan granska och återskapa produktionskonfigurationen.
 Vi sätter upp ny maskinvara för produktionsmiljöns _buildserver_ för att möjliggöra [parallellisering]({% post_url 2022-05-24-buildserver-overhaul-sponsored-by-calyx-institute %}) av byggprocesserna.
 Vi håller på att färdigställa vår nya juridiska enhet med en egen styrelse.
+Ordna så att fler av F-Droids centrala bidragsgivare får betalt för att arbeta med F-Droid.
+Och det är bara ett urval av allt som pågår. F-Droid kan röra sig snabbare med fler bidrag, och vi vill ha era bidrag! Det kan vara allt från [appgranskningar](https://gitlab.com/fdroid/rfp/-/issues) [i olika former](https://gitlab.com/fdroid/fdroiddata/-/merge_requests) till att ge sig i kast med att rätta [ärenden](https://gitlab.com/groups/fdroid/-/issues/?sort=updated_desc&state=opened&label_name%5B%5D=help-wanted) och att donera för att [ge fler människor möjlighet att lägga mer tid]({{ site.baseurl }}/donate/) på att förbättra F-Droid.
+Fri programvara och granskning är grunden för programvara vi kan lita på
+Att granska programvara är avgörande för att förstå vad den faktiskt gör. Fri programvara garanterar alla användare möjligheten att granska hela källkoden som de förlitar sig på. Cybersäkerhetsbranschen bygger på att granska programvara för att hitta skadlig kod och bygga upp försvar. Skannrar för skadlig kod använder stora samlingar av utmärkande signaturer för att skanna miljarder enheter, medan det krävs kodgranskning, [teknisk](https://googleprojectzero.blogspot.com/2021/12/a-deep-dive-into-nso-zero-click.html) analys och forensik för att hitta nya angrepp. Det är det mest välkända området för programvarugranskning. Det finns också frivilliga, [akademiker](https://www.cbc.ca/news/science/citizen-lab-packrat-1.3357099) och civilsamhällesorganisationer som [letar](https://cryptax.medium.com/investigating-android-malware-with-pithus-17d2143cc528) efter [spårning](https://techcrunch.com/2021/01/28/x-mode-location-google-apple-ban/), [riktade](https://www.amnesty.org/en/latest/news/2022/03/the-pegasus-project-how-amnesty-tech-uncovered-the-spyware-scandal-new-video/) [angrepp](https://www.eff.org/press/releases/eff-and-lookout-uncover-new-malware-espionage-campaign-infecting-thousands-around), beroendeframkallande [vilseledande designmönster](https://www.ftc.gov/news-events/news/press-releases/2021/10/ftc-ramp-enforcement-against-illegal-dark-patterns-trick-or-trap-consumers-subscriptions), övervakningskapitalism och andra oetiska metoder. F-Droid-gemenskapen bygger också på granskning för att säkerställa att vi levererar fri programvara och markerar [antiegenskaper]({{ site.baseurl }}/docs/Anti-Features).
+Vissa utvecklare beskriver funktionerna men utelämnar viktiga detaljer. Det kan vara ett enkelt förbiseende, eller så vet de att användarna skulle bli missnöjda och försöker därför hålla detaljerna undan offentligheten. Även utvecklare som arbetar hårt för att vara öppna och ärligt tjäna sina användare kan snärjas. Vi har enorma branscher som uppmanar utvecklare att inkludera alla slags bibliotek och tjänster i sina appar för att förbättra funktionaliteten eller utvecklingsprocessen.
+”Att hitta möjligheter att skapa intäkter borde inte vara svårt!”
+”Bra programvara för datainsamling gör det möjligt att maximera produktiviteten!”
+”Intäktsgenerering i appar är ett sätt att hjälpa dig tjäna pengar på din mobilapp utan att ta betalt för den.”
+De innehåller ofta sådant som användarna inte vill ha. Vad branscherna egentligen säger är att man ska samla in så mycket persondata som möjligt, spåra användarna, få dem att fastna med beroendeframkallande vilseledande designmönster och kräva deras uppmärksamhet för att visa dem så många annonser som möjligt. Det är sådant vi arbetar för att avslöja och vi bygger verktyg så att vi blir effektivare och fler kan delta.
+Skanning med signaturer
+En av de mest tillförlitliga metoderna för mänsklig granskning av programvara är att automatiskt tillämpa signaturer för intressanta egenskaper och presentera resultatet för en mänsklig granskare. Signaturerna kan vara delar av binär maskinkod, webbadresser, funktionsnamn, domännamn eller delar av metadata som API-nyckel-ID:n. Signaturer för binärkod är huvudmetoden som används av alla slags skannrar för skadlig kod. Forskare inom skadlig kod arbetar för att hitta små mönster som är unika för den specifika skadliga koden och inte finns någon annanstans. Här är ett exempel på en sådan signatur, YARA-profilen för trojanen _Silentbanker_:
+
+    strings:
+        $a = {6A 40 68 00 30 00 00 6A 14 8D 91}
+        $b = {8D 4D B0 2B C1 83 C0 27 99 6A 4E 59 F7 F9}
+        $c = "UVODFRYSIHLNWPEJXQZAKCBGMT"
+
+    condition:
+        $a or $b or $c
+
+F-Droid använder också signaturer för att hjälpa appunderhållare att hitta antiegenskaper och blockera ofria delar. Den äldsta varianten är kommandoradsverktyget `fdroid scanner`. F-Droids grundare Ciaran Gultnieks lade till en skanner för att hitta några ”vanliga misstänkta” för över [tio år sedan](https://gitlab.com/fdroid/fdroidserver/-/commit/4ce764c676e8114625fa07cf7e3b2008301f3543):
+    # Scan for common known non-free blobs:
+    usual_suspects = ['flurryagent',
+                      'paypal_mpl',
+                      'libgoogleanalytics',
+                      'admob-sdk-android',
+                      'googleadview',
+                      'googleadmobadssdk']
+
+Exodus Privacy har byggt upp en stor samling profiler över spårningsföretag. [ETIP](https://etip.exodus-privacy.eu.org/) är deras plattform för att skapa och hantera profiler över spårare. Data matas in och underhålls där. När profilerna har visat sig tillräckligt korrekta läggs de till i [Exodus officiella datamängd](https://reports.exodus-privacy.eu.org/api/trackers). Profilerna innehåller signaturer för att automatiskt upptäcka spårarna i APK-filerna som installeras på enheten när man installerar en app. F-Droid har länge använt Exodus-profilerna indirekt.
+id: d25d820d-4c97-420e-a7d7-72434c58a575
+name: ABTasty
+description: |
+  Du kan använda biblioteket för att nå AB Tastys slutpunkter, som kan
+  skapa ett unikt besökar-ID, tilldela en besökare till ett test och skicka
+  händelser för besök och konverteringar så att du kan analysera resultatet
+  av dina kampanjer.
+documentation:
+  - https://developers.abtasty.com/android-sdk.html
+is_in_exodus: true
+code_signature: com\.abtasty
+network_signature: abtasty\.com
+api_key_ids:
+website: https://www.abtasty.com
+maven_repository:
+  - https://sdk.abtasty.com/android/
+  - https://dl.bintray.com/abtasty/flagship-android
+  - https://dl.bintray.com/abtasty/Android-sdk
+group_id: com.abtasty
+artifact_id: librarybyapi
+gradle: com.abtasty:librarybyapi:1.1.0
+
+@IzzySoft har underhållit ett F-Droid-förråd för ”nästan fria” appar. Det innehåller egna signaturer för att upptäcka antiegenskaper som kanske inte är tillåtna på f-droid.org, liksom ytterligare ett försvar mot mer allmänna antiegenskaper som spårning.
+anti_features:
+- NonFreeDep
+- Tracking
+code_signatures:
+- com\.heapanalytics
+description: |-
+  fångar automatiskt varje interaktion på webben, i mobilen och i molnet:
+  klick, inskick, transaktioner, e-post med mera. Analysera data i efterhand
+  utan att skriva kod.
+license: Proprietary
+
+[Plexus](https://github.com/techlore/plexus) är ett projekt i Techlore-gemenskapen som kartlägger vilka appar som fungerar på enheter utan Google och vilka som fungerar med microG, den fria ersättningen för Google Play Services. De samlar resultaten av mänskliga tester i ett maskinläsbart format. Även om projektet bygger på mänskliga testare och inte på automatiserad mönstermatchning som de flesta andra projekten här, har de resulterande uppgifterna en liknande struktur och kan användas på samma sätt för att generera rapporter, till exempel med _issuebot_.
+Application: The New York Times
+Package: com.nytimes.android
+Version: 0.0.0
+DG_Rating: X
+MG_Rating: 4
+DG_Notes: X
+MG_Notes: Kan inte logga in med Google
+
+[_Mobil Sicher_](https://mobilsicher.de/) granskar också appar, med fokus på Tyskland. De har ett imponerande system för dynamisk analys av appar för att ta reda på exakt vilka tjänster de använder på internet. Med dessa data kan de markera både spårare och om en app skickar personuppgifter till tredjepartstjänster som annonsföretag, molntjänster och så vidare.
+Våra partner använder också signaturer, låt oss samarbeta!
+När vi talade med olika organisationer om deras signatursamlingar och tillämpade några av dem på apparna på f-droid.org blev det tydligt att mycket av strukturen var gemensam. Men varje system var utformat så att det såg främmande ut för de andra, med Python-kod, Django-administrationspaneler, inskick via e-post och så vidare. Andra bidragsgivare måste förstå varje projekts format för att kunna bidra. Det kan vara tidskrävande och det finns inget standardiserat format att följa. Sedan [föreslog](https://github.com/Exodus-Privacy/etip/issues/133) @pnu från Exodus Privacy att deras redigeringssystem skulle skrivas om till filer i ett Git-arkiv. Det blev upprinnelsen till insikten att ett Git-arkiv med redigerbara datafiler skulle kunna fungera för alla dessa datamängder.
+Utifrån den idén har vi lanserat F-Droid SUSS (Suspicious or Unwanted Software Signatures). Det är F-Droids samlingar av signaturer för att upptäcka antiegenskaper i Android-appar. SUSS är det första driftsatta projektet, och verktyget `fdroid scanner` [kommer att använda det](https://gitlab.com/fdroid/fdroidserver/-/merge_requests/1198). SUSS bygger på YAML-filer, en fil per profil. YAML är i grunden strukturerade data som är avsedda att redigeras av människor. All giltig JSON är till och med giltig YAML. YAML är också allmänt känt eftersom det används i F-Droids eget metadataformat .yml, GitLab CI, GitHub Actions och FUNDING.yml med mera. Dessutom finns bra stöd för det i alla slags redigerare, inklusive syntaxmarkering.
+Det här är ett steg mot bättre integration med andra organisationer som delar F-Droids mål. Standardisering kan minska friktionen vid delning och samarbete genom gemensamma verktyg, gemensamma dataformat och automatisk interoperabilitet. Den här grundarkitekturen bör vara tillräckligt flexibel för att låta underhållarna av datamängderna skapa och underhålla profiler som de själva vill. De standardiserade verktygen bör inte tvinga in människor i kontraproduktiva arbetssätt. Projektet granskade datamängder från Exodus/ETIP, IzzySoft, MobilSicher, F-Droid och TechLore Plexus. Alla hade egna specifika verktyg och arbetsflöden, men datans övergripande form följer ett gemensamt mönster.
+Det finns ett bra föredöme för den här typen av standardisering i [YARA](https://virustotal.github.io/yara/). Det är ett verktyg för signaturer för skadlig kod som startades av ett företag och nu används av dussintals. Den aspekten av YARA är direkt tillämplig på de samhällsnyttiga signatursamlingar som diskuteras här. När en standard får fäste ökar den inte bara datans allmängiltighet, vilket gör dem enklare att använda. Den kan också locka fler användare och bidragsgivare. YARA utformades för skadlig kod på datorer och fungerar tyvärr dåligt för Android. En del av orsaken är att YARA fick ett eget format som implementeras i YARA-verktyget. Det gör reglerna enkla och läsbara men har stora nackdelar. YARA är implementerat i Python, så för att använda det i andra språk måste det implementeras på nytt från grunden. Androids APK-filer är alltid ZIP-arkiv, till skillnad från binärfiler för datorprogram, som i regel är okomprimerade filer. YARA-utvecklarna beslutade att de [inte vill](https://github.com/VirusTotal/yara/issues/1145#issuecomment-542165517) inkludera kod för att köra skanningar på ZIP, XML med mera. Det begränsar därför YARA som Android-skanner.
+Hur ser gemensamma signaturer och profiler ut?
