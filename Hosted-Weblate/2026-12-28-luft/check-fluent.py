@@ -1,4 +1,4 @@
-import collections,gzip,json,pathlib,re,subprocess,tempfile,sys
+import collections,copy,gzip,json,pathlib,re,subprocess,tempfile,sys
 from fluent.syntax import FluentParser,ast,FluentSerializer
 root=pathlib.Path(__file__).resolve().parent
 parser=FluentParser()
@@ -30,7 +30,16 @@ for f in (root/'original').rglob('*.ftl'):
  en,sv=entries(f),entries(target)
  assert en.keys()==sv.keys(),rel
  for k in en:
-  assert signature(en[k])==signature(sv[k]),(rel,k,signature(en[k]),signature(sv[k]))
+  target=sv[k]
+  if k=='rover-vault-idle-after':
+   # Swedish needs a singular branch even though English only has 60 and other.
+   target=copy.deepcopy(target)
+   select=target.value.elements[0].expression
+   one=next(v for v in select.variants if isinstance(v.key,ast.Identifier) and v.key.name=='one')
+   other=next(v for v in select.variants if isinstance(v.key,ast.Identifier) and v.key.name=='other')
+   assert signature(one.value)==signature(other.value),(rel,k,'singular references')
+   select.variants.remove(one)
+  assert signature(en[k])==signature(target),(rel,k,signature(en[k]),signature(target))
   assert [a.id.name for a in en[k].attributes]==[a.id.name for a in sv[k].attributes],k
   def textparts(node):
    if isinstance(node,ast.TextElement):return [node.value]

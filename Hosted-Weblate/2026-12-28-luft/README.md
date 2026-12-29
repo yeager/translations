@@ -526,3 +526,9 @@ PR 23 uppdaterades med `205a305179c4292574f6c00742b1a7160a5049b3` och GitHub rap
 The public Babblebird read view confirmed 233 of 532 Disks values against the reviewed catalog, leaving 299 missing. Rover matched 24 of 723 and Schelf 1,250 of 1,270. The public project snapshot reported 2,248 missing strings in total. See qa/disks-live-verified.tsv. These figures describe the editor snapshot and may change as submissions synchronize.
 
 The deployed Swedish routes /sv, /sv/brand, /sv/download and /sv/privacy returned HTTP 200 with lang=sv. Literal comparison against the reviewed PR found 115 Swedish matches and 52 English matches across routes, including repeated shared strings. Another 37 matched neither, 32 were not comparable and 10 matched both. Dynamic expressions and markup limit this check. See audit-deployed-routes.py and qa/deployed-routes.{json,tsv}. The open PR remains necessary for the proposed catalog changes to reach the upstream branch.
+
+### Rover, plural and updated PR checkpoint
+
+Rovers tidsgräns för valvet fick en uttrycklig svensk singularform, ”Efter { $minutes } minut”. Den tidigare formen använde alltid ”minuter” utanför den exakta timmen. Ändringen finns i det lokala underlaget och i PR 23, commit `cd13d24c04295ee998cb9cb253d675b5449a6a4c`.
+
+Den offentliga läsvyn bekräftade nu 242 av 532 Disks-värden, 27 av 723 Rover-värden och 23 av 1 270 Schelf-värden. Totalt återstod 2 233 strängar i Babblebird. Se respektive qa/*-live-verified.tsv. PR 23 var öppen och sammanslagningsbar vid kontrollen. Den kombinerade PR-katalogen klarade Lufts lint och 20 052 renderingar utan käll- eller svenska renderingsfel. De övriga kontrollernas begränsningar redovisas ovan.

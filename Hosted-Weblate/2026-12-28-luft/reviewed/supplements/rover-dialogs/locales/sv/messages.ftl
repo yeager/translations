@@ -378,6 +378,7 @@ rover-vault-idle-never = Aldrig
 rover-vault-idle-after =
     { $minutes ->
         [60] Efter en timme
+        [one] Efter { $minutes } minut
        *[other] Efter { $minutes } minuter
     }
 rover-continue = Fortsätt
