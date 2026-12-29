@@ -331,3 +331,5 @@ Fem ytterligare kataloger har fått 50 verifierade översättningar. Babblebird 
 En omgång med 62 poster i åtta kataloger har sparats och verifierats. Babblebird visar 4 421 översatta och 5 962 saknade poster. Inställningen för mjuka kanter används vid bildmarkering.
 
 Ytterligare 64 poster i åtta kataloger har sparats och verifierats. Babblebird har 4 485 översatta och 5 898 saknade poster.
+
+Ytterligare 65 nya översättningar verifierades i den offentliga katalogen. Babblebird visar 4 549 översatta och 5 834 saknade poster. Formen i Easel är en rektangel i källkoden.
