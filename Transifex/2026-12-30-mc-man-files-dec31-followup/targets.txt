@@ -1,0 +1,37 @@
+lägg till en lodrät linje i visningsformatet.
+För att ge ett fält en fast storlek lägger du till B<:> följt av det antal tecken som fältet ska ha. Om symbolen B<+> följer efter talet anger storleken i stället fältets minsta storlek. Om programmet upptäcker att det finns mer plats på skärmen utökas fältet.
+Till exempel motsvarar visningsläget B<Full> det här formatet:
+Och B<Long> motsvarar det här formatet:
+Det här är ett praktiskt användardefinierat visningsformat:
+Panelerna kan också ställas in på följande lägen:
+Informationsvyn visar information om den valda filen och om möjligt om det aktuella filsystemet.
+Trädvyn liknar funktionen för katalogträd. Se avsnittet om den för mer information.
+I det här läget visar panelen en förenklad visare med innehållet i den valda filen. Om du väljer panelen med tabulatortangenten eller musen får du tillgång till visarens vanliga kommandon.
+Det finns åtta sorteringsordningar, efter namn, ändelse, ändringstid, åtkomsttid, tidpunkt för ändring av inodeinformation, storlek och inode samt osorterat. I dialogrutan Sort order kan du välja sorteringsordning och markera rutan för omvänd ordning.
+Som standard sorteras kataloger före filer, men du kan ändra det i panelalternativen med B<Mix all files>.
+Filterkommandot låter dig ange ett skalmönster (till exempel B<*.tar.gz>) som filerna måste matcha för att visas. Kataloger och länkar till kataloger visas alltid i katalogpanelen, oavsett filtermönstret.
+Midnight Commander använder tangenterna F1–F10 som snabbtangenter för kommandona i filmenyn. Funktionstangenternas kontrollsekvenser är terminfo-egenskaperna kf1 till kf10. På terminaler utan stöd för funktionstangenter kan du trycka på ESC och sedan en siffra från 1 till 9 eller 0, vilket motsvarar F1 till F9 respektive F10.
+Öppna den inbyggda hypertexthjälpen. I hjälpvisaren\& väljer du nästa länk med Tab och följer den med Retur. Med blanksteg och Backsteg går du framåt och bakåt på en hjälpsida. Tryck på F1 igen för en fullständig lista över tangenter som stöds.
+Öppna användarmenyn\&. Med användarmenyn kan du enkelt ge användarna en meny med extra funktioner i Midnight Commander.
+Visa den valda filen. Som standard öppnas den interna filvisaren. Om alternativet ”Use internal view” är avstängt används den externa filvisare som anges i miljövariabeln B<VIEWER>. Om B<VIEWER> saknas prövas B<PAGER>. Om även B<PAGER> saknas körs kommandot ”view”. Med F13 öppnas visaren utan att filen formateras eller förbehandlas.
+Kommandot frågar efter ett kommando och dess argument. Argumentet är som standard det valda filnamnet. Kommandots utdata visas i den interna filvisaren.
+Tryck på F4 för att redigera den markerade filen. Tryck på F14 (vanligen F14) för att öppna redigeraren med en ny, tom fil. För närvarande används B<vi>, redigeraren som anges i miljövariabeln B<EDITOR> eller den interna filredigeraren om use_internal_edit är aktiverat.
+F15 (vanligen F15) fungerar på liknande sätt men använder den valda panelens katalog som standard. Åtgärden gäller alltid den valda filen, oavsett vilka filer som är markerade.
+På vissa system kan du kopiera i bakgrunden genom att klicka på bakgrundsknappen eller trycka på Alt-b i dialogrutan. Med Background Jobs styr du bakgrundsprocessen.
+Skapa en hård länk till den aktuella filen.
+Skapa en absolut symbolisk länk till den aktuella filen.
+Skapa en relativ symbolisk länk till den aktuella filen.
+Att skapa en länk till en fil liknar att kopiera filen, men både källans och målets filnamn avser samma filinnehåll. Om du redigerar en av filerna syns ändringarna därför i båda. Vissa kallar länkar för alias eller genvägar.
+En hård länk ser ut som en vanlig fil. När den har skapats går det inte att avgöra vilken som är originalet och vilken som är länken. Om du tar bort den ena finns den andra kvar oförändrad. Det är svårt att se att filerna avser samma innehåll. Använd hårda länkar när du inte behöver veta det.
+En symbolisk länk hänvisar till originalfilens namn. Om originalfilen tas bort fungerar länken inte längre. Det är lätt att se att filerna avser samma innehåll. Midnight Commander visar ett ”@” framför filnamnet för en symbolisk länk, utom för länkar till kataloger där ett tilde (~) visas. Om I<Show mini-status> är aktiverat visas originalfilen som länken pekar på på ministatusraden. Använd symboliska länkar om du vill undvika den förvirring som hårda länkar kan orsaka.
+När du trycker på ”C-x s” fyller Midnight Commander automatiskt i originalfilens fullständiga sökväg och filnamn och föreslår ett namn på länken. Du kan ändra båda.
+Ibland vill du ändra originalets absoluta sökväg till en relativ sökväg. En absolut sökväg börjar i rotkatalogen:
+En relativ länk beskriver originalfilens plats med utgångspunkt i länkens egen plats:
+Du kan få Midnight Commander att föreslå en relativ sökväg genom att trycka på ”C-x v” i stället för ”C-x s”.
+Tryck på F6 för att öppna en inmatningsdialog där du kan kopiera den valda filen (eller de markerade filerna om minst en fil är markerad) till katalogen eller filnamnet du anger. Som standard används katalogen i den andra panelen. Se även Kopiera (F5) ovan för mer information, eftersom det mesta fungerar på samma sätt.
+F16 (vanligen F16) fungerar på liknande sätt men använder den valda panelens katalog som standard. Åtgärden gäller alltid den valda filen, oavsett vilka filer som är markerade.
+Öppna en inmatningsdialog och skapa den angivna katalogen.
+Radera den valda filen eller de markerade filerna i den aktiva panelen. Under åtgärden kan du trycka på C-c eller ESC för att avbryta.
+B<Quick cd (Alt-c)> Använd snabbt katalogbyte om kommandoraden är full och du vill byta katalog.
+Det här används för att markera en grupp filer. Midnight Commander frågar efter markeringsalternativ. Om I<Files only> är markerad väljs bara filer, annars väljs både filer och kataloger. Om I<Shell Patterns> är markerad används skalets jokertecken för filnamn (* motsvarar noll eller flera tecken och ? ett tecken). Annars används vanliga reguljära uttryck (se ed (1)). Om I<Case sensitive> är markerad skiljer urvalet på stora och små bokstäver. Annars görs ingen sådan skillnad.
+Avmarkera en grupp filer. Det är motsatsen till kommandot I<Select group>.
