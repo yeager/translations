@@ -806,3 +806,477 @@ Hittades inte: söksidan hade ingen entydig matchning. Avgör manuellt.
 {{count}} artister att slå upp
 Slå upp alla nuvarande medlemmar i dessa byråer igen, angivna med canonical_name
 Slå upp dessa personer igen, angivna med artistens canonical_name
+review_rows
+Skrivet: byråer {{count}}
+Fråga på nytt vem dessa skådespelerskor har kontrakt med nu och skriv svaret till `entity.metadata_json.agency`.
+
+Byråer delas, byter namn och köps upp, medan raden i databasen behåller svaret från dagen då det hämtades.
+LIGHT är ett exempel. Den 2026-09-05 stod det redan `ELTRA(エルトラ)旧・LIGHT` respektive `EST(エスト)旧・LIGHT`
+i fältet 「所属事務所」 för dess medlemmar på minnano-av. En byrå hade blivit två.
+
+Skriptet hanterar endast beläggen. Det skriver över `metadata.agency` med den senaste hämtningen, källan och tidsstämpeln.
+Att skapa entiteter och medlemskap utifrån detta är uppgiften för `install_agencies.py`. Primärnyckeln i
+`entity_membership` finns på medlemssidan och skrivningen sker med REPLACE, så överföringar träder naturligt i kraft
+i det steget. Skriptet ändrar inte medlemstabellen.
+
+**Registrera vad webbplatsen säger utan att dela vid parenteser.** `ELTRA(エルトラ)旧・LIGHT` lagras som hela
+strängen. Att dela upp den i nuvarande namn och alias är uppgiften för `install_agencies.py`. Om båda sidor delar upp den
+kan en regeländring på ena sidan ge två slutsatser, och granskningsfilen visar då inte vilken sida som ändrades.
+
+Personer kan väljas på två sätt som går att kombinera. `--agency` väljer en hel byrå efter nuvarande medlemskap och
+`--only` anger personer direkt. Provkörning är standard och skapar endast gransknings-CSV:n. `--apply` kräver också
+`--backup`.
+
+Kreditsträng att återställa, exakt som den registrerades vid skrivningen
+Återställ bara denna omgång. Utan den återställs allt från denna källa.
+ - önskat {{label}} objekt {{asset}} {{batch}}
+ - verifierad ersättning {{key}} återställ {{restores}}, redan ändrad {{changed}}
+ - omslag {{name}}
+ - påstående {{entity}} {{facet}}={{value}} {{source}}
+Återställ en hel omgång automatiskt lagrade resultat (ADR-0052).
+
+Vilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert`.
+Granskningssidans ”Automatiskt skrivna metadata” använder samma implementation (ADR-0141). Skriptet hanterar
+endast kommandoradsargument, utskrift av planen och säkerhetskopior.
+
+    revert_auto_landing.py --source auto:follow-creator
+    revert_auto_landing.py --source auto:performer-alias
+    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812
+    revert_auto_landing.py --source auto:performer-profile
+    revert_auto_landing.py --source script:creator-identity-wiki
+    revert_auto_landing.py --source auto:sample-images
+    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25
+    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer
+    revert_auto_landing.py --source auto:metadata-tags
+    revert_auto_landing.py --source adr-0139-official-replaces-verified
+    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3
+    revert_auto_landing.py --source auto:want-acquired
+    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z
+    revert_auto_landing.py --source upgrade:garbled-performers
+    revert_auto_landing.py --source upgrade:javdb-actor-records
+    revert_auto_landing.py --source upgrade:source-resolution-tags
+
+Som standard listas endast planen. `--apply` kräver också `--backup` och filerna raderas efter databasraderna
+inom samma körning.
+
+ - avvisning {{category}} {{key}}
+ - länka om {{old}} → {{new}} {{name}} {{batch}}
+Flöde {{id}}
+deleted_files
+{{others}} andra objekt har också kod {{code}} eller {{key}}. Deras granskningsbeslut kan inte skiljas åt.
+Råformen av {{code}} har redan kodformat och behandlas inte som ett katalognamn
+Inga objekt med code={{code}} i databasen
+{{count}} objekt under {{code}} har lokala belägg för utgivning och behandlas inte som katalognamn
+Objekt {{id}} finns inte eller saknar kod
+Objekt {{id}} code={{code}} ägs av {{owner}} och skrevs inte av filnamnsskanningen
+Filnamnet {{name}} för objekt {{id}} tolkas fortfarande som {{code}}
+Objekt {{id}} har lokala belägg för utgivning och behandlas inte som feltolkat
+{{target}} måste skrivas som <code>:<source>, till exempel 348NTR-007:r18dev
+{{code}} saknar {{source}}-krediter med käll-id:n, så det går inte att avgöra om det är en annan video
+Id:n som {{source}} returnerade matchar {{code}}. Det behandlas inte som en annan video.
+Återställ värden som misstolkats som koder och deras skrapresultat. Som standard endast läsning.
+Objekt-id:n vars kod feltolkades från filnamnet
+Signera på nytt med skriptägaren de fält som --source-mismatch tömde med användaren som ägare och som fortfarande är tomma
+Skrivet: kreditrader {{links}}, taggrader {{tags}}, tömda fält {{fields}}, tömda koder {{codes}}, avvisade beslut {{decisions}}, omsignerade ägare {{owners}}
+Avvisat: {{reason}}
+Omsignera ägare ({{key}}): {{assets}} objekt, {{cells}} fältceller {{release}}
+{{code}} (tolkad som {{key}}): {{assets}} objekt, {{links}} javinizer-kreditrader, {{decisions}} godkända beslut, {{fields}} fält att tömma
+Kunde inte godkännas av ålderskontrollen
+CSV-fil för installationskön. Granskningstabellen skrivs bredvid den som <stem>-review.csv
+Ignorera den lokala cachen och hämta igen
+Hoppa över tillgänglighetskontrollen för x.com
+X-tillgänglighet {{alive}}
+Ingen tillgänglighetskontroll vid denna körning
+Installationskö
+Granskningsrader
+Sidnamnet "{{matchedName}}" matchar flera personer: {{names}}
+{{source}} {{page}}. Sidnamnet "{{matchedName}}" matchar "{{name}}" i databasen
+{{where}}. Sidan har inga sociala länkar
+{{where}}. Databasen har redan {{url}}
+{{where}}. Databasen har ett annat konto på plattformen: {{urls}}. Dubbelkontroll behövs.
+{{where}}. Databasen har redan denna webbadress
+{{where}}. Databasen har redan denna sida
+Sidan i utloggat läge saknar profil. Kontrollkontot fungerar.
+Sidan i utloggat läge saknar profil, liksom kontrollkontot (hastighetsbegränsat)
+; visningsnamn på X "{{display}}"
+; X-kontroll: {{display}}
+; gammalt konto i databasen {{url}}: {{state}}
+aktivt
+troligen inaktivt
+X @{{handle}}: sidan matchar inget namn i namnkedjan. Detta steg är inte tillförlitligt.
+Länksidans titel och text matchar inget namn i namnkedjan. Registrerad endast för granskning: {{url}}
+Profilbilden på babepedia saknas eller är oanvändbar
+Porträttet i jae-katalogen saknas eller är oanvändbart: {{portrait}}
+Videoomslag behålls endast som kandidater och installeras inte som artistavatarer
+Hashvärdet för det cachade objektet matchar inte urvalsposten. Installationen avbryts.
+Slog samman {{carried}} obeslutade kandidater från föregående omgång ({{name}})
+Kommaseparerade entitets-id:n. Som standard körs alla som saknar avatar och har en väg angiven.
+Jämför även när en avatar redan finns (hoppas över som standard). Endast ett större ansikte ersätter den.
+Skriv vinnande avatarer som klarar gränsvärdet till --avatars. Som standard skapas bara CSV-filer.
+{{count}} att köra: {{targets}}
+[{{entityId}}] {{canonical}}: {{links}} länkar ({{automatic}} automatiska), {{candidates}} kandidater
+Automatiskt installerade
+Befintliga bättre bilder behölls
+Kandidater som CSV
+Länkar som CSV
+Granskningslänkar som CSV
+Utöka närvaron i sociala medier.
+Utgå från verifierade X-konton, följ länkar till länksamlingssidor, följ alla länkar till sociala medier och hämta avataren med högst upplösning.
+
+Standardflöde (överenskommet med användaren 2026-09-02): sociala länkar och avatarer är två resultat av samma kedja:
+
+    X/Twitter i entity_link (installerat av minnano-av-flödet och granskat av en människa)
+      → X-sida i utloggat läge: og:image ger personens avatar, og:title ger visningsnamnet (belägg för
+        namnkontrollen) och textlänkar i presentationen leder till länksamlingen
+      → länksamling (lit.link / linktr.ee / allmylinks / twpf.jp): alla externa länkar återges
+        på serversidan: Instagram, TikTok, Threads, Fantia, DMM/MGStage-sökningar …
+      → slå samman identiska avatarer från sociala plattformar och välj den största och skarpaste.
+
+Tre resultat:
+  1) en CSV-fil med länkar som ska installeras (indata till install_entity_links.py, endast rader som klarar namnkontrollen);
+  2) rader som inte klarar kontrollen registreras i en gransknings-CSV och installeras inte;
+  3) en CSV-fil med avatarkandidater (prefixet performer-avatar-candidate-, kan läsas av granskningssidan som vanligt).
+     Vinnare som klarar både kvalitets- och identitetskontrollen installeras i generated/avatars med `--apply`. Användaren har
+     uttryckligen godkänt att ”avatarer på olika sociala plattformar vanligtvis är desamma. Välj den största och
+     skarpaste och lägg till den för granskning om det inte fungerar”. De som ligger under gränsen för automatisk installation
+     hamnar ändå i granskningskön för godkännande på granskningssidan.
+
+Som standard görs en provkörning. Endast de tre CSV-filerna ovan skapas och inga andra data skrivs till disk.
+Det som kan installeras fel är ett ansikte. Det är därför granskningskön finns (KRONE-fallet med ”rätt person,
+fel sida” var av denna typ). Som för övriga skrivande skript i arkivet krävs därför uttryckligen
+`--apply` för att skriva till disk.
+
+`--apply` ersätter endast med något bättre. Före skrivning mäts bilden på disken med samma mått
+(`rank_key`), och den skrivs inte över om inte ansiktet är större. Flera flöden delar på avatarkatalogen
+och detta skripts kandidater är inte nödvändigtvis bättre än dem som andra har installerat.
+
+Avatarkällor (tillgängliga i utloggat läge. Om ingen bild kan hämtas registreras bara länken):
+  X          profile_images i original (utan storlekssuffix), annars _400x400 / _200x200
+  lit.link   personens profilbildselement och originalavataren som sidan anger
+  babepedia  /pics/<Babe>.jpg – för skaparentiteter används matchande rader i babepedia-candidates.csv
+  jae        porträtt som studiorna själva skickat in till Japan Adult Expo-katalogen. Använd matchande
+             rader i jae-performer-links-portraits.csv från harvest_directory_links.py
+Instagram-sidor i utloggat läge ger ingen avatarbild och TikToks oembed-avatar är bara omkring hundra pixlar.
+För båda registreras endast länken.
+
+Identitetskontrollen är en kedja av kontroller. En minnano-av-omdirigering som installerats i databasen → X-sidans
+og:title matchar namnleden → länksamlingens sidtitel eller innehåll matchar namnleden. Varje steg har namnbevis. Där
+kedjan bryts går resultaten efter det steget endast till granskning och skrivs aldrig automatiskt.
+
+Hämta länkar till sociala medier från källor med kataloger. Gå igenom hela webbplatsen, matcha namnen mot
+databasen och kontrollera X-kontonas tillgänglighet igen.
+
+Hämtaren för minnano-av arbetar genom att söka på namn.
+laoshi.ink (686 personer) och byråns webbplats
+bstar-pro (22 personer) arbetar åt andra hållet. Antalet sidor är begränsat, så alla sidor hämtas en gång
+och cachas lokalt. Sedan slås varje sidas namn upp i databasen. Matchningen kräver ingen nätverkstrafik,
+samma sidor kan jämföras flera gånger och både ”flera personer med samma namn” och ”ett annat konto på samma plattform”
+kan upptäckas offline i stället för att fel person kopplas in i tysthet.
+
+Källorna kan själva vara inaktuella (användaren påpekade 2026-09-02 att kopierade X- och Instagram-konton ofta
+redan är avstängda och att personen vanligtvis har flyttat till ett nytt konto). Varje hämtat X-konto
+kontrolleras därför via sidan i utloggat läge. Det räknas som aktivt endast om det har
+og:title och og:image pekar på profile_images. Instagram-, TikTok- och YouTube-sidor i utloggat läge ger
+ingen tillförlitlig signal och markeras `unverified`. Endast `alive` och `unverified` går till installationskön.
+`gone` (troligen inaktivt) går endast till granskningsbladet. Konfliktrader kontrolleras på båda
+sidor och beläggen anger om databasens gamla konto är inaktivt eller aktivt. Ett inaktivt gammalt konto och
+ett aktivt nytt är precis det användaren menade med ”det finns vanligtvis ett nytt”.
+
+Bedömningar:
+    ok            entydig matchning i databasen utan konto på plattformen ännu
+    held          samma konto finns redan i databasen (twitter.com/x.com räknas som en värd,
+                  användarnamn jämförs utan hänsyn till skiftläge)
+    conflict      databasen har ett annat konto på samma plattform: användarens efterfrågade ”dubbelkontroll”,
+                  rapporteras endast och installeras aldrig
+    ambiguous     sidans namn matchar flera artister
+    missed        sidan kunde inte hämtas eller den matchade personens sida saknar sociala länkar
+    fan-account   X-visningsnamnet anger ett fankonto. Det går endast till granskningsbladet
+
+Två CSV-filer skrivs. `<output>` innehåller endast installerbara ok-rader och matas direkt till install_entity_links.py.
+`<stem>-review.csv` innehåller alla bedömningar och är granskningsfilen.
+
+jae.tokyo är den tredje källan av detta slag, Japan Adult Expos katalog över utställande skådespelerskor,
+en uppsättning vardera för 2014, 2015 och 2017, med material från studiorna själva. Sidorna listar
+personens blogg och officiella webbplats (`公式ブログ`／`ツイッター`). Katalogen innehåller också ett porträtt, så
+källan skapar även `<stem>-portraits.csv`, som hämtas av katalogflödet i
+harvest_social_avatars.py. Avatarer och länkar kommer från samma sidor och samma namnmatchning.
+
+javdb.com (angiven av användaren 2026-09-04) är den fjärde källan, men ingångspunkten är
+omvänd. De första tre källorna har begränsade sidantal och kan gås igenom i sin helhet. javdb saknar
+en bläddringsbar skådespelerskekatalog, `/actors` visar bara några dussin rekommenderade personer och det finns ingen
+bläddringsbar lista över alla artister. Därför söks `/search?f=actor` med varje persons namnleden i
+databasen. Kolumnen `title` i sökresultaten listar alla stavningar av personen
+på webbplatsen (`三上悠亜, 三上悠亞, 鬼头桃菜`) och endast en matchning leder till profilsidan. Profilsidan
+ger Twitter- och Instagram-knappar samt en rund avatar på 250×250.
+
+laoshi.ink och bstar-pro.com nås direkt (handskakningen via proxyn misslyckas medan själva
+webbplatserna är nåbara). x.com, jae.tokyo och javdb.com nås via proxyn. bstar-pros
+models.html har en ålderskontroll. Skicka först `POST age_check=yes` i samma session. Först därefter
+returnerar GET listan.
+
+Namnkontrollen godkändes inte
+via entity_id
+entity_id {{raw}} finns inte
+Varken entity_id eller kind+name har angetts
+via kanoniskt namn
+via alias
+{{kind}} "{{name}}" hittades inte i databasen
+Finns redan. Etiketten har anpassats till granskningstabellen (lagrat: "{{label}}")
+Finns redan. Hoppar över.
+link_kind "{{linkKind}}" ingår inte i {{kinds}}
+Webbadressen kan inte användas: {{url}}
+Ingen etikett. Profilsidan använder den som länktext.
+Kan inte nås
+Kan inte nås: {{error}}
+Kan nås
+Kan inte nås och skrevs inte ({{note}})
+Granskningstabell med kolumnerna: {{fields}}
+Hoppa över kontrollen av att varje adress öppnas. Använd endast för offlinegranskning. De första 703 länkarna installerades utan kontroll och 37%% visade sig senare vara inaktiva.
+Kan inte nås
+Bekräftat borta (radera eller markera)
+Kan inte nås men utfallet är osäkert (behåll för ny kontroll)
+Före radering
+Raderade
+Markerade som borta
+[varning] Radskillnaden, integriteten eller de främmande nycklarna avviker från det förväntade. Kontrollera manuellt.
+[stopp] Kräver --input för att skriva en granskningstabell eller --prune-dead för att rensa inaktiva länkar
+Säkerhetskopierat: {{backup}}
+[varning] Tillgänglighetskontrollen hoppades över. Adresser som inte kan nås skrivs till databasen som de är.
+Indata
+Överhoppade
+Skrivna
+Omärkta på nytt
+entity_link efter skrivning
+Installera granskade entitetslänkar i databasens `entity_link`.
+
+Skriptet reparerar ett trasigt flöde. Tabellen `entity_link`, kontraktet för `links` i `q_entity`,
+visningen av favikoner på profilsidor och de icke-klickbara känsliga källorna skrevs redan i augusti 2026. Det enda som
+saknades var vägen från granskade resultat till databasen. Därför hade 8178 entiteter bara 5 länkar och inget
+av de 14 användarnamnen i `studio-x-handles.csv` som en människa hade bekräftat genom att titta på bilder hade fått effekt.
+De hade hämtats och granskats men saknade installationsväg. Det är fjärde gången samma mönster uppträder i arkivet
+(`creator_tags`, `studio_logos` och `performer_avatars` gjorde det en gång var).
+
+Som standard görs en provkörning där bara planen skrivs ut. `--apply` kräver också `--backup`: databasen ändras på riktigt.
+Skrivningarna är idempotenta (`UNIQUE(entity_id,url)`), så en ny körning skapar inga dubbla rader.
+
+Källan returnerade koden {{returned}}, inte den efterfrågade {{query}}
+Katalog med råa ögonblicksbilder. Som standard används katalogen med tidigare ögonblicksbilder, som både offlineåteranvändning och omslagshämtning läser från.
+Rotkatalog för inloggningsuppgifter (här finns kakor som klistrats in i hämtningsinställningarna och poster om väntetider)
+Verktygskatalog (här finns den virtuella miljön för amane-bryggan)
+chain: följ den formella källkedjan efter kodens innehållstyp (standard). seesaa: fråga endast Seesaa-katalogtabellerna.
+Kommaseparerade källnamn. Alla tillfrågas i angiven ordning utan att sökningen avbryts i förtid.
+Lista över omappade genrer. Utan denna fil tappas värden från källorna bort utan varning.
+Behandla endast koder som har en engelsk titel men saknar japansk titel
+Minsta lediga utrymme i GiB på systemenheten. Kontrolleras regelbundet under körningen.
+Katalogsidor i wikin att förhämta, en webbadress per rad
+Gräns för HTTP-förfrågningar per wiki i denna omgång. Varje förfrågan omfattar högst 4 MiB och wikier på samma värd delar ett intervall på minst 2 sekunder.
+Kodfilen innehåller katalognamn som lagras som koder i databasen, inte utgivningskoder: {{preview}} (ingen avskiljare och inga belägg för etikett, utgivningsdatum eller artist)
+ och {{count}} till
+Förhämtade sidor tillhör inte de wikier som angetts för denna omgång: {{pages}}
+{{source}}: nätverket stoppades för denna omgång. Redan hämtade kandidater behålls.
+{{source}}: autentiseringen misslyckades. Inga fler förfrågningar skickas dit i denna omgång: {{error}}
+{{source}}: {{count}} återförsökbara fel i följd. Väntar {{seconds}} s och återupptar sedan automatiskt: {{error}}
+{{query}}: matchade på {{source}} som {{attempt}}
+[stopp] {{reason}}
+Ledigt på systemenheten {{free}} GiB, gräns under körning {{threshold}} GiB
+Omgång med fältkandidater: profil {{profile}}, koder {{codes}}, källor {{sources}}. Skrivskyddade frågor, inga databasskrivningar.
+Klart: {{groups}} grupper med fältkandidater → {{path}}
+Källstatus → {{path}}
+Omappade genrer: {{count}} → {{path}}
+Källfel: {{count}} → {{path}}
+Källor där autentiseringen misslyckades: {{count}}. Förfrågningarna stoppades för denna omgång. Följ varje anvisning och kör sedan igen:
+opencc krävs: pip install -e .[naming]
+Läs skådespelerskornas kinesiska namn från profilsidor på javdb och skriv en mappnings-CSV
+CSV-fil med aliaskandidater: kinesiska stavningar på sidan som databasen ännu saknar
+kana: endast personer vars kanoniska namn fortfarande innehåller kana. all: alla med en utgivningskälla.
+Kinesiska namn från javdb: {{count}} rader. Mappnings-CSV: {{out}}
+Aliaskandidater från javdb: {{count}} rader ({{fresh}} nya stavningar). CSV: {{aliases}}
+Databasnamnet förekommer endast bland tidigare scennamn. Nuvarande namn på webbplatsen: {{names}}
+Sidan matchades via ett alias. Det kanoniska namnet {{name}} finns inte på raden med nuvarande namn. Nuvarande namn på webbplatsen: {{names}}
+{{zhTw}} och {{jp}} på samma rad med nuvarande namn har olika efternamn och är därför inte samma namn
+Profilens rad med nuvarande namn listar både {{zhTw}} och {{jp}}
+Profilens rad med nuvarande namn listar {{written}}
+Profilens aliasrad listar {{written}}
+{{name}} (entitet {{entityId}}) använder redan denna stavning
+Stavningar på sidan: {{names}}. Ingen är en kinesisk stavning som saknas i databasen.
+Sökte på {{count}} stavningar från namnleden. Personen finns inte på webbplatsen.
+Hittade {{count}} sidor för personer med detta namn
+Sidan kräver inloggning. Registrerar inget konto.
+{{candidate}}: ingen entydig matchning
+{{candidate}}: profiltabellen saknar byrålänk
+{{candidate}} pekar på "{{shown}}" (production={{found}}), inte på denna byrå
+Hämtat från medlemsprofilen för "{{candidate}}". Webbplatsen skriver det som "{{shown}}".
+Sidan {{page}} kunde inte hämtas ({{final}})
+{{pages}} sidor, {{people}} personer
+Sidgränsen nåddes innan allt samlats in
+Detta är allt efter att dubbletter tagits bort till och med sista sidan
+, webbplatsen anger {{total}}, {{reason}}
+{{agency}} hittades inte: {{note}}
+{{agency}} production={{production}} {{rosterNote}}, ny {{hit}}
+Registrera även varje namn i medlemslistan som saknas i databasen i granskningsfilen
+Högsta antal kända medlemmar att fråga vid uppslagning av webbplatsens id
+Högsta antal sidor per byrå. Med 30 personer per sida motsvarar 20 sidor 600 personer.
+Skrivet: id:n {{refs}}, medlemskap {{memberships}}
+{{note}}; medlemslista {{roster}}
+; denna stavning matchar flera personer i databasen: {{names}}
+{{count}} personer i medlemslistan saknas i databasen: {{names}}{{more}}
+Fyll i taggtyper, uppladdningstider och videolängder för följda objekt från rule34.xxx
+Behandla endast de första N objekten. 0 betyder alla.
+Fyll endast i saknade mp4-längder. Hoppa över dapi, läs bara filhuvudet och skriv endast längden.
+rule34xxx: {{total}} objekt, {{done}} redan skrivna, {{pending}} att fråga vid denna körning
+Inloggningsuppgifter för rule34xxx saknas: {{error}}
+rule34xxx kräver user_id och api_key. Skriv dem till peach-data/secrets/follow/rule34xxx.json
+Säkerhetskopia: {{backup}}
+{{streak}} missar i följd. Behandlar det som hastighetsbegränsning och väntar {{seconds}} s.
+{{index}}/{{total}}: uppladdningstider {{publishedAt}}, längder {{duration}}, typer {{types}}, hittades inte {{missing}}
+Korrigerade uppladdningstider {{publishedAt}}, ifyllda längder {{duration}}, ifyllda typer {{types}}, hittades inte {{missing}} → {{out}}
+Skrivet: {{summary}}. follow_item {{before}} → {{after}}
+external_id är inte ett postnummer
+dapi returnerade inga taggtyper
+dapi returnerade inget created_at
+Längden hittades inte
+Registrera de figurer som rule34video listar separat i följda objekt som character
+rule34video-objekt med registrerade typer: {{done}} avgjorda förra körningen, {{pending}} att fråga vid denna körning
+Säkerhetskopia: {{backup}}
+Hastighetsbegränsad. Väntar {{wait}} s.
+{{index}}/{{total}}: figurer registrerade på {{found}} objekt ({{names}} namn), oförändrade {{unchanged}}, hittades inte {{missing}}
+Figurer registrerade på {{found}} objekt ({{names}} namn), oförändrade {{unchanged}}, hittades inte {{missing}}, överhoppade {{skipped}} → {{out}}
+Skrivet: {{summary}}. follow_item {{before}} → {{after}}
+Högsta antal koder med olika prefix att kontrollera per etikett
+Högsta antal koder att prova per prefix (endast för att ersätta 404-svar)
+Ignorera cachen och hämta igen
+Granskningsrader
+Cacheträffar
+Slå upp fältet 製作商 på javbus med videokoden och ersätt romaniserade etikettnamn med deras ursprungliga japanska namn.
+Tillverkarnamnet {{maker}} är skrivet enbart med katakana. Behåller därför det engelska namnet enligt regeln ({{corroboration}}).
+Tillverkarnamnet matchar det nuvarande namnet ({{corroboration}})
+Tillverkarnamnet {{maker}} är också skrivet med latinska bokstäver och skiljer sig från det nuvarande namnet endast i stavningen ({{corroboration}})
+Tillverkarnamn {{maker}} ({{corroboration}})
+{{code}}: sidan saknar tillverkarfält
+Inga JAV-koder i databasen. Ingår inte i kodsystemet.
+Hämta saknade ögonblicksbilder online
+Med --fetch hämtas befintliga detaljsidor igen
+Sekunder mellan förfrågningar till samma värd
+Skriv till databasen och genererade filer (säkerhetskopierar först)
+Stoppat: webbplatsen nekade åtkomst ({{exc}}). Redan sparade ögonblicksbilder behålls.
+Hämta från den officiella koreanska MIB-webbplatsen (k-mib.com): videometadata, omslag, artistavatarer, etikettlogotyper och länkar till officiella webbplatser.
+Registrera javdb-aktörs-id:n och minnano-av-skådespelerske-id:n som entity_external_ref
+Var gransknings-CSV:n ska skrivas
+Katalog för cachade javdb-sidor
+Gransknings-CSV med entity_id och actor_id / actress_id. Kan anges flera gånger.
+Kandidater till externa post-id:n: {{count}} rader, gransknings-CSV: {{out}}
+Planerade {{planned}}, skrev {{written}} entity_external_ref-rader. integrity_check={{integrity}}, överträdelser av främmande nycklar {{violations}}
+Cache för javdb-sidor {{cache}}
+Cache för javdb-söksidor {{cache}}
+Denna entitet i databasen är inte en skådespelerska
+Samma id matchar {{count}} entiteter: {{entities}}
+Inget JAV-katalog-id. Alla {{count}} videor med kod är FC2.
+Fler än en persons kort matchar: {{ids}}
+Skannade {{scanned}} videor
+Matchade {{count}}, totalt {{size}} GB
+
+Fördelning per regel: {{hits}}
+Fyll i de följda bildernas faktiska bredd och höjd
+Rotkatalog för arkiv med råa svar (en underkatalog per källa)
+archives: kontrollera endast arkiv. probe: skicka endast förfrågningar. Som standard båda.
+Behandla endast dessa källor. Kan anges flera gånger.
+{{items}} följda objekt, {{targets}} bilder saknar mått
+{{count}} rule34.xxx-inlägg med mått i arkiven
+Hittade {{found}}/{{total}} bilder → {{out}}
+Skrev {{written}} bilder. follow_item {{before}} → {{after}}
+miniatyrbild
+mediewebbadress
+Uppslaget nekades: {{error}}
+Ingen webbadress att fråga
+Har redan mått. Oförändrat.
+Arkiv med råa kommentarer, så att en senare ändring av tolkningen inte kräver en ny genomsökning
+Enhetliga metadatakandidater för granskning av titlar och taggar
+Klart: {{count}} FC2-kandidater för metadatafält -> {{metadataLog}}
+{{count}} FC2-videor att hämta
+[{{index}}/{{total}}] Hittades inte: {{code}}. {{reason}}
+samling
+inga artistmarkeringar
+Klart: hittade {{hit}}, hittade inte {{miss}} -> {{log}}
+Kommentarerna gav {{count}} video_ids, varav {{extra}} ännu inte finns i biblioteket -> {{harvest}}
+Samling med {{count}} fristående delar. Inget omslag tilldelas.
+Etiketten "{{label}}" hittades inte i databasen eller så kolliderar dess alias
+Föräldralänkarna leder tillbaka till denna etikett: en cykel
+Redan denna studio. Hoppar över.
+Omtilldelad: studioentitet {{current}} → {{studio}}
+Nya entiteter: {{names}}
+Gransknings-CSV: label,maker,evidence
+Skapa studioentiteten när den saknas i databasen
+Säkerhetskopierat: {{backup}}
+Indata
+Överhoppade
+label_maker före skrivning
+Skrivna
+label_maker efter skrivning
+[varning] Radskillnaden, integriteten eller de främmande nycklarna avviker från det förväntade. Kontrollera manuellt.
+Installera granskade uppgifter om vilken studio en etikett tillhör i databasens `label_maker` (ADR-0049).
+källa:kod
+Rotkatalog med hemligheter, inloggningsuppgifter och proxyinställningar. Endast läsning.
+Spela in igen även om en inspelning finns
+Scenarionotering som skrivs till inspelningen
+Kan inte tolka {{sample}}. Skriv det som "source:code" med en av följande källor: {{sources}}
+Spela in testdata för återspelning av källor via nätverket. Kör en riktig `query` för en webbplats och en kod och spara interaktionerna i `tests/fixtures/source-replay/`.
+Inloggningsuppgifter förekommer i en förfrågningsadress
+Tolkningen ändrades när inloggningsuppgifterna ersattes. Ett värde från uppgifterna nådde ett tolkat fält.
+Inspelningen innehåller fortfarande inloggningsuppgifter eller en lokal sökväg
+CSV med kolumnerna studio och site
+Läs etiketternas officiella webbplatser från databasen, endast läsning
+Länkar att granska. Lämna dem till install_entity_links.py när ägarskapet har bekräftats.
+Återanvänd rader med kontobelägg. Tomma resultat och fel kontrolleras igen.
+Utdatafilerna får inte skriva över indatafilen eller databasen
+Skanningstabellen och granskningstabellen måste ha olika sökvägar
+Hittades inte
+Godkända ålderskontroller: {{count}}
+Hittades inte: omdirigerades från den officiella domänen
+Hittades inte: söksidan har ingen entydig matchning. Behöver granskas.
+Matchade skådespelerska{{foundId}}, {{count}} externa länkar
+Matchade skådespelerska{{foundId}}. Profiltabellen saknar externa länkar.
+Databassökväg
+{{count}} artister att kontrollera
+Länkrader
+Hämta länkar till sociala medier och byråer för skådespelerskor från minnano-av.
+
+Uppgiften att ”hänvisa till beegs sociala länkar” som användaren bad om saknar källa i databasen. Stash-importen gjordes för länge sedan
+och 567 artister fick med sig bara 2 adresser eftersom den lokala Stash-installationen aldrig lagrade dessa fält. minnano-av är
+för närvarande den enda ingången från en skådespelerskas namn till sociala medier och byråer.
+`docs/reference-snapshots/minnano-av-official-portraits.md` dokumenterar just detta. Där markerades ”sökformuläret för att hitta
+en sida utifrån en skådespelerskas namn” som ännu inte hämtat. Det här skriptet hämtar det.
+
+**Endast omdirigeringar är tillförlitliga.** `search_result.php?search_scope=actress&search_word=<name>` har tre möjliga utfall. En
+entydig matchning omdirigerar till `actressNNN.html`. Flera eller inga matchningar stannar på söksidan med titeln
+「「<query>」のAV女優検索結果」. Söksidans innehåll har också många länkar till `actressNNN.html` för
+”relaterade skådespelerskor”. Om innehållet tolkades skulle någon annans sociala medier kopplas till personen. Signalen finns endast i
+den slutliga adressen.
+
+Profiltabellen ser ut som `<td><span>label</span><p>value</p></td>`. Interna länkar är relativa sökvägar
+(`actress_list.php?...`) och externa länkar är absoluta adresser. Så skiljs externa länkar åt utan att
+etiketterna behöver gissas.
+
+{{note}} (provade {{names}})
+Lokalisera skådespelerskornas namn i kodsystemet med den kinesisk-japanska mappningen
+Behandla endast detta entitets-id. Kan anges flera gånger. En grupp som ska slås samman enligt mappningen måste anges i sin helhet.
+Kommaseparerade bedömningsnamn från CSV-filens verdict-kolumn. Som standard endast ok.
+Granskade {{count}} artister. Gransknings-CSV: {{reviewCsv}}
+Förteckningen skrevs inte (lägg till --apply --backup för att skriva)
+Säkerhetskopierat till {{backup}}
+Skrivresultat:
+  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}
+Ange endast en av de två mappningarna. Om de blandas blir det oklart vilken alias-källan registrerar.
+Högsta antal koder att använda som ingångspunkter per person
+Kontrollera endast dessa entity_ids (kommaseparerade) för en liten provomgång
+Ignorera cachen och hämta igen
+Granskningsrader
+Cacheträffar
+Nya försök
+Hämta skådespelerskornas japanska namn och aliaskandidater från javdatabase med databasens egna koder som ingångspunkter
+Ingen JAV-kod i databasen att utgå från
+{{code}}: videosidan saknar idollänkar
+Om detta anges, markera i granskningsfilen vad varje etikett för närvarande har i båda platserna
+Kör endast dessa kataloger. Alla om inget anges.
+Mata endast ut poster som matchar databasen. Som standard inkluderas även omatchade poster som källor färdiga för import.
+Kataloger
+Matchade databasen

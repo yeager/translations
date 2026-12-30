@@ -4989,5 +4989,2175 @@
     "source": "Look up these people again, given by performer canonical_name",
     "before": "Titta upp dessa människor igen, ges av artist canonical_name",
     "after": "Slå upp dessa personer igen, angivna med artistens canonical_name"
+  },
+  {
+    "component": "dev",
+    "key": ".resync_performer_agency.reviewRows",
+    "source": "review_rows",
+    "before": "Recension_rows",
+    "after": "review_rows"
+  },
+  {
+    "component": "dev",
+    "key": ".resync_performer_agency.written",
+    "source": "Written: agencies {{count}}",
+    "before": "Skriftligt: organ {{count}}",
+    "after": "Skrivet: byråer {{count}}"
+  },
+  {
+    "component": "dev",
+    "key": ".resync_performer_agency.description",
+    "source": "Ask again whom these actresses are signed with now, and write the answer back to `entity.metadata_json.agency`.\n\nAgencies split, rename, and get acquired, while the row in the database stays at the answer from the day it was\nfetched. LIGHT is one example: measured on 2026-09-05, its members' 「所属事務所」 on minnano-av already read\n`ELTRA(エルトラ)旧・LIGHT` and `EST(エスト)旧・LIGHT` respectively; one agency had become two.\n\nThis script does only the evidence half: it overwrites `metadata.agency` with the latest fetch, with source and\ntimestamp. Turning that into entities and memberships is the job of `install_agencies.py`: the\n`entity_membership` primary key is on the member side and it writes with REPLACE, so transfers take effect\nnaturally at that step; this script does not touch the membership table.\n\n**Record whatever the site says, without splitting parentheses.** `ELTRA(エルトラ)旧・LIGHT` is stored as the whole\nstring; splitting it into the current name and aliases is the call of `install_agencies.py`. If both sides split it,\nchanging the rule on one side would yield two conclusions, and the review file would not show which side changed.\n\nPeople can be selected in two ways, which can be combined: `--agency` selects a whole agency by current membership,\nand `--only` names people directly. Dry-run by default, producing only the review CSV; `--apply` requires `--backup`\nas well.\n",
+    "before": "Fråga igen vem dessa skådespelerskor är undertecknade med nu, och skriv svaret tillbaka till `entity.metadata_json.agency`.\n\nAgencies split, byta namn och få förvärvad, medan raden i databasen stannar på svaret från den dag det var\nfetched. LIGHT är ett exempel: mätt på 2026-09-05, dess medlemmars \" på minnano-av redan läst\n`ELTRA(エルトラ)旧・LIGHT` och `EST(エスト)旧・LIGHT` en myndighet hade blivit två.\n\nDetta skript gör bara bevis halva: det skriver över `metadata.agency` med den senaste fetchen, med källa och\ntidsstämpel. Att göra det till enheter och medlemskap är jobbet `install_agencies.py`: den\n`entity_membership` primärnyckeln är på medlemssidan och den skriver med REPLACE, så överföringar träder i kraft\nNaturligtvis vid det steget; detta skript rör inte medlemskapsbordet.\n\n**Spela in vad webbplatsen säger, utan att dela parentes.** `ELTRA(エルトラ)旧・LIGHT` lagras som helheten\nsträng; dela upp den i det nuvarande namnet och alias är uppmaning till `install_agencies.py`Om båda sidor splittras den,\nändra regeln på ena sidan skulle ge två slutsatser, och granskningsfilen skulle inte visa vilken sida som ändrades.\n\nMänniskor kan väljas på två sätt, vilket kan kombineras: `--agency` Väljer en hel byrå genom nuvarande medlemskap,\noch `--only` namnge människor direkt. torrt som standard, producerar endast granskningen CSV; `--apply` Kraven `--backup`\nockså.\n",
+    "after": "Fråga på nytt vem dessa skådespelerskor har kontrakt med nu och skriv svaret till `entity.metadata_json.agency`.\n\nByråer delas, byter namn och köps upp, medan raden i databasen behåller svaret från dagen då det hämtades.\nLIGHT är ett exempel. Den 2026-09-05 stod det redan `ELTRA(エルトラ)旧・LIGHT` respektive `EST(エスト)旧・LIGHT`\ni fältet 「所属事務所」 för dess medlemmar på minnano-av. En byrå hade blivit två.\n\nSkriptet hanterar endast beläggen. Det skriver över `metadata.agency` med den senaste hämtningen, källan och tidsstämpeln.\nAtt skapa entiteter och medlemskap utifrån detta är uppgiften för `install_agencies.py`. Primärnyckeln i\n`entity_membership` finns på medlemssidan och skrivningen sker med REPLACE, så överföringar träder naturligt i kraft\ni det steget. Skriptet ändrar inte medlemstabellen.\n\n**Registrera vad webbplatsen säger utan att dela vid parenteser.** `ELTRA(エルトラ)旧・LIGHT` lagras som hela\nsträngen. Att dela upp den i nuvarande namn och alias är uppgiften för `install_agencies.py`. Om båda sidor delar upp den\nkan en regeländring på ena sidan ge två slutsatser, och granskningsfilen visar då inte vilken sida som ändrades.\n\nPersoner kan väljas på två sätt som går att kombinera. `--agency` väljer en hel byrå efter nuvarande medlemskap och\n`--only` anger personer direkt. Provkörning är standard och skapar endast gransknings-CSV:n. `--apply` kräver också\n`--backup`.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.sourceHelp",
+    "source": "Credit string to revert, exactly as recorded when written",
+    "before": "Kreditsträng för att återgå, precis som inspelad när den skrivs",
+    "after": "Kreditsträng att återställa, exakt som den registrerades vid skrivningen"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.batchHelp",
+    "source": "Revert only this batch; without it, revert everything from this source",
+    "before": "Återgå bara denna sats, utan den, återgå allt från denna källa",
+    "after": "Återställ bara denna omgång. Utan den återställs allt från denna källa."
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.wantRow",
+    "source": " - want {{label}} item {{asset}} {{batch}}",
+    "before": " - Önska {{label}} Föremål {{asset}} {{batch}}",
+    "after": " - önskat {{label}} objekt {{asset}} {{batch}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.verifiedReplaceRow",
+    "source": " - verified replace {{key}} restore {{restores}}, already changed {{changed}}",
+    "before": " verifierad ersättare {{key}} Återställ återställning {{restores}}, redan förändrats {{changed}}",
+    "after": " - verifierad ersättning {{key}} återställ {{restores}}, redan ändrad {{changed}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.coverRow",
+    "source": " - cover {{name}}",
+    "before": " - Täck {{name}}",
+    "after": " - omslag {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.claimRow",
+    "source": " - claim {{entity}} {{facet}}={{value}} {{source}}",
+    "before": " - påståenden {{entity}} {{facet}}={{value}} {{source}}",
+    "after": " - påstående {{entity}} {{facet}}={{value}} {{source}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.description",
+    "source": "Revert a batch of auto-landing results as a whole (ADR-0052).\n\nWhich writes are recognized, how they are reverted, and what is left alone all live in `peach.auto_landing_revert`;\nthe review page's \"Auto-written metadata\" uses the same implementation (ADR-0141). This script only handles\ncommand-line arguments, printing the plan, and backups.\n\n    revert_auto_landing.py --source auto:follow-creator\n    revert_auto_landing.py --source auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py --source auto:performer-profile\n    revert_auto_landing.py --source script:creator-identity-wiki\n    revert_auto_landing.py --source auto:sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-official-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py --source auto:want-acquired\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z\n    revert_auto_landing.py --source upgrade:garbled-performers\n    revert_auto_landing.py --source upgrade:javdb-actor-records\n    revert_auto_landing.py --source upgrade:source-resolution-tags\n\nBy default it only lists the plan; `--apply` requires `--backup` as well, and files are deleted after the database\nrows, within the same run.\n",
+    "before": "Återgå ett parti autolandningsresultat som helhet (ADR-0052).\n\nVilka skrifter är erkända, hur de återgår, och vad som lämnas ensam lever alla i `peach.auto_landing_revert`;\ngranskningssidans \"Auto-skrivna metadata\" använder samma implementering (ADR-0141).\nkommandoradsargument, utskrift av planen och säkerhetskopiorna.\n\n    revert_auto_landing.py - käll auto:följ-skapare\n    Revert_auto_landing.py - käll auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py - käll auto:performer-profile\n    revert_auto_landing.py -source script:creator-identity-wiki\n    revert_auto_landing.py - käll auto: Sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-officiell-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py - käll auto: vill förvärva\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000000Z\n    revert_auto_landing.py - källuppgradering:garbled-performers\n    revert_auto_landing.py - källuppgradering:javdb-aktor-inspelningar\n    revert_auto_landing.py - källuppgradering: källresolution-taggar\n\nSom standard listar den bara planen; `--apply` Kraven `--backup` och filer raderas efter databasen\nrader, inom samma lopp.\n",
+    "after": "Återställ en hel omgång automatiskt lagrade resultat (ADR-0052).\n\nVilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert`.\nGranskningssidans ”Automatiskt skrivna metadata” använder samma implementation (ADR-0141). Skriptet hanterar\nendast kommandoradsargument, utskrift av planen och säkerhetskopior.\n\n    revert_auto_landing.py --source auto:follow-creator\n    revert_auto_landing.py --source auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py --source auto:performer-profile\n    revert_auto_landing.py --source script:creator-identity-wiki\n    revert_auto_landing.py --source auto:sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-official-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py --source auto:want-acquired\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z\n    revert_auto_landing.py --source upgrade:garbled-performers\n    revert_auto_landing.py --source upgrade:javdb-actor-records\n    revert_auto_landing.py --source upgrade:source-resolution-tags\n\nSom standard listas endast planen. `--apply` kräver också `--backup` och filerna raderas efter databasraderna\ninom samma körning.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.rejectionRow",
+    "source": " - rejection {{category}} {{key}}",
+    "before": " förkastande {{category}} {{key}}",
+    "after": " - avvisning {{category}} {{key}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.rehomeRow",
+    "source": " - relink {{old}} → {{new}} {{name}} {{batch}}",
+    "before": " Relink {{old}} → {{new}} {{name}} {{batch}}",
+    "after": " - länka om {{old}} → {{new}} {{name}} {{batch}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.feed",
+    "source": "feed {{id}}",
+    "before": "Feed {{id}}",
+    "after": "Flöde {{id}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_auto_landing.deletedFiles",
+    "source": "deleted_files",
+    "before": "Rad_files",
+    "after": "deleted_files"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.sharedKey",
+    "source": "{{others}} other items also have code {{code}} or {{key}}; their review decisions cannot be told apart",
+    "before": "{{others}} andra objekt har också kod {{code}} eller {{key}}; deras granskningsbeslut kan inte berättas isär",
+    "after": "{{others}} andra objekt har också kod {{code}} eller {{key}}. Deras granskningsbeslut kan inte skiljas åt."
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.looksLikeCode",
+    "source": "The raw form of {{code}} is already shaped like a code; not treated as a directory name",
+    "before": "Den råa formen av {{code}} är redan formad som en kod; inte behandlas som ett katalognamn",
+    "after": "Råformen av {{code}} har redan kodformat och behandlas inte som ett katalognamn"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.noAssets",
+    "source": "No items with code={{code}} in the database",
+    "before": "Inga objekt med kod ={{code}} i databasen",
+    "after": "Inga objekt med code={{code}} i databasen"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.hasReleaseEvidence",
+    "source": "{{count}} items under {{code}} have local release evidence; not treated as a directory name",
+    "before": "{{count}} föremål under {{code}} har lokalt utgivningsbevis; inte behandlat som katalognamn",
+    "after": "{{count}} objekt under {{code}} har lokala belägg för utgivning och behandlas inte som katalognamn"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.assetMissing",
+    "source": "Item {{id}} does not exist or has no code",
+    "before": "Föremål {{id}} existerar inte eller har ingen kod",
+    "after": "Objekt {{id}} finns inte eller saknar kod"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.notFromScan",
+    "source": "Item {{id}} code={{code}} is owned by {{owner}}, not written by the file name scan",
+    "before": "Föremål {{id}} kod ={{code}} ägs av {{owner}}inte skriven av filnamnsskanningen",
+    "after": "Objekt {{id}} code={{code}} ägs av {{owner}} och skrevs inte av filnamnsskanningen"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.stillParses",
+    "source": "Item {{id}} file name {{name}} still parses as {{code}}",
+    "before": "Föremål {{id}} Filnamn {{name}} fortfarande parses som {{code}}",
+    "after": "Filnamnet {{name}} för objekt {{id}} tolkas fortfarande som {{code}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.assetHasReleaseEvidence",
+    "source": "Item {{id}} has local release evidence; not treated as a misread",
+    "before": "Föremål {{id}} har lokalt släppbevis; inte behandlat som ett missvisande",
+    "after": "Objekt {{id}} har lokala belägg för utgivning och behandlas inte som feltolkat"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.targetFormat",
+    "source": "{{target}} must be written as <code>:<source>, such as 348NTR-007:r18dev",
+    "before": "{{target}} måste skrivas som <code>:<source>348NTR-007:r18dev",
+    "after": "{{target}} måste skrivas som <code>:<source>, till exempel 348NTR-007:r18dev"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.noSourceIds",
+    "source": "{{code}} has no {{source}} credits with source IDs, so it cannot tell whether it is a different video",
+    "before": "{{code}} har ingen {{source}} Krediter med käll-ID, så det kan inte berätta om det är en annan video",
+    "after": "{{code}} saknar {{source}}-krediter med käll-id:n, så det går inte att avgöra om det är en annan video"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.sourceMatches",
+    "source": "The IDs {{source}} returned match {{code}}; not treated as a different video",
+    "before": "ID:erna {{source}} returnerad match {{code}}inte behandlas som en annan video",
+    "after": "Id:n som {{source}} returnerade matchar {{code}}. Det behandlas inte som en annan video."
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.description",
+    "source": "Revert values mistaken for codes and their scrape results; read-only by default",
+    "before": "Revertera värden som misstas för koder och deras skrapresultat; läs-bara som standard",
+    "after": "Återställ värden som misstolkats som koder och deras skrapresultat. Som standard endast läsning."
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.assetIdHelp",
+    "source": "Item IDs whose code was misread from the file name",
+    "before": "Objekt ID vars kod var felaktigt från filnamnet",
+    "after": "Objekt-id:n vars kod feltolkades från filnamnet"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.releaseOwnersHelp",
+    "source": "Re-sign fields that --source-mismatch cleared under the user owner and that are still empty to the script owner",
+    "before": "Signera på nytt under skriptägaren de fält som --source-mismatch tömde under användarägaren och som fortfarande är tomma",
+    "after": "Signera på nytt med skriptägaren de fält som --source-mismatch tömde med användaren som ägare och som fortfarande är tomma"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.written",
+    "source": "Written: credit rows {{links}}, tag rows {{tags}}, cleared fields {{fields}}, cleared codes {{codes}}, rejected decisions {{decisions}}, re-signed owners {{owners}}",
+    "before": "Skriftligt: kredit rader {{links}}tag rows {{tags}}, rensade fält {{fields}}, rensade koder {{codes}}avvisade beslut {{decisions}}, omskrivna ägare {{owners}}",
+    "after": "Skrivet: kreditrader {{links}}, taggrader {{tags}}, tömda fält {{fields}}, tömda koder {{codes}}, avvisade beslut {{decisions}}, omsignerade ägare {{owners}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.refused",
+    "source": "Refused: {{reason}}",
+    "before": "Vägrar: {{reason}}",
+    "after": "Avvisat: {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.releasePlan",
+    "source": "Re-sign owners ({{key}}): {{assets}} items, {{cells}} field cells {{release}}",
+    "before": "Re-sign ägare ({{key}}): {{assets}} Varor, {{cells}} Fältceller {{release}}",
+    "after": "Omsignera ägare ({{key}}): {{assets}} objekt, {{cells}} fältceller {{release}}"
+  },
+  {
+    "component": "dev",
+    "key": ".revert_misread_code.workPlan",
+    "source": "{{code}} (taken as {{key}}): {{assets}} items, {{links}} javinizer credit rows, approved decisions {{decisions}}, fields to clear {{fields}}",
+    "before": "{{code}} (tas som {{key}}): {{assets}} Varor, {{links}} javinizer kredit rader, godkända beslut {{decisions}}fält för att rensa {{fields}}",
+    "after": "{{code}} (tolkad som {{key}}): {{assets}} objekt, {{links}} javinizer-kreditrader, {{decisions}} godkända beslut, {{fields}} fält att tömma"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.ageGateFailed",
+    "source": "Could not pass the age gate",
+    "before": "Kunde inte passera åldersporten",
+    "after": "Kunde inte godkännas av ålderskontrollen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.outputHelp",
+    "source": "Install queue CSV; the review table is written next to it as <stem>-review.csv",
+    "before": "Installera kö CSV; Granskningstabellen skrivs bredvid den <stem>-Review.csv",
+    "after": "CSV-fil för installationskön. Granskningstabellen skrivs bredvid den som <stem>-review.csv"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.refreshHelp",
+    "source": "Ignore the local cache and fetch again",
+    "before": "Ignorera den lokala cache och fetch igen",
+    "after": "Ignorera den lokala cachen och hämta igen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.noProbeHelp",
+    "source": "Skip the x.com liveness check",
+    "before": "Hoppa över x.com liveness check",
+    "after": "Hoppa över tillgänglighetskontrollen för x.com"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.probeSummary",
+    "source": "X liveness {{alive}}",
+    "before": "X liveness {{alive}}",
+    "after": "X-tillgänglighet {{alive}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.probeSkipped",
+    "source": "No liveness check this run",
+    "before": "Ingen Liveness kontrollera denna körning",
+    "after": "Ingen tillgänglighetskontroll vid denna körning"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.installQueue",
+    "source": "Install queue",
+    "before": "Installera kö",
+    "after": "Installationskö"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.reviewRows",
+    "source": "Review rows",
+    "before": "Granska rader",
+    "after": "Granskningsrader"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.matchedSeveral",
+    "source": "Page name \"{{matchedName}}\" matches several people: {{names}}",
+    "before": "Sidnamn \"{{matchedName}}matchar flera personer: {{names}}",
+    "after": "Sidnamnet \"{{matchedName}}\" matchar flera personer: {{names}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.pageMatched",
+    "source": "{{source}} {{page}}; page name \"{{matchedName}}\" matches \"{{name}}\" in the database",
+    "before": "{{source}} {{page}}; sidnamn \"{{matchedName}}\"matcher\"{{name}}\"i databasen",
+    "after": "{{source}} {{page}}. Sidnamnet \"{{matchedName}}\" matchar \"{{name}}\" i databasen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.noSocialLinks",
+    "source": "{{where}}; the page has no social links",
+    "before": "{{where}}sidan har inga sociala länkar",
+    "after": "{{where}}. Sidan har inga sociala länkar"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.alreadyHeld",
+    "source": "{{where}}; the database already has {{url}}",
+    "before": "{{where}}databasen har redan {{url}}",
+    "after": "{{where}}. Databasen har redan {{url}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.otherAccount",
+    "source": "{{where}}; the database has another account on this platform: {{urls}}; cross-check needed",
+    "before": "{{where}}databasen har ett annat konto på denna plattform: {{urls}}; cross-check behövs",
+    "after": "{{where}}. Databasen har ett annat konto på plattformen: {{urls}}. Dubbelkontroll behövs."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.urlHeld",
+    "source": "{{where}}; the database already has this URL",
+    "before": "{{where}}databasen har redan denna URL",
+    "after": "{{where}}. Databasen har redan denna webbadress"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.pageHeld",
+    "source": "{{where}}; the database already has this page",
+    "before": "{{where}}databasen har redan denna sida",
+    "after": "{{where}}. Databasen har redan denna sida"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.shellGone",
+    "source": "Logged-out page has no profile; the control account is fine",
+    "before": "Loggad ut sida har ingen profil; kontrollkontot är bra",
+    "after": "Sidan i utloggat läge saknar profil. Kontrollkontot fungerar."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.shellThrottled",
+    "source": "Logged-out page has no profile; neither does the control account (rate limited)",
+    "before": "Inloggad sida har ingen profil; inte heller kontrollkontot (ränta begränsat)",
+    "after": "Sidan i utloggat läge saknar profil, liksom kontrollkontot (hastighetsbegränsat)"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.xDisplayName",
+    "source": "; X display name \"{{display}}\"",
+    "before": "; X display namn \"{{display}}\"",
+    "after": "; visningsnamn på X \"{{display}}\""
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.xProbe",
+    "source": "; X check: {{display}}",
+    "before": "X check: {{display}}",
+    "after": "; X-kontroll: {{display}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.oldAccount",
+    "source": "; old account in the database {{url}}: {{state}}",
+    "before": "gamla konton i databasen {{url}}: {{state}}",
+    "after": "; gammalt konto i databasen {{url}}: {{state}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.stateAlive",
+    "source": "alive",
+    "before": "vid liv",
+    "after": "aktivt"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.stateGone",
+    "source": "likely dead",
+    "before": "troligen död",
+    "after": "troligen inaktivt"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.xNameMissed",
+    "source": "X @{{handle}}: the page matches no name in the name chain; this hop is not trusted",
+    "before": "X @{{handle}}sidan matchar inget namn i namnkedjan; denna hoppa är inte betrodd",
+    "after": "X @{{handle}}: sidan matchar inget namn i namnkedjan. Detta steg är inte tillförlitligt."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.aggregatorNameMissed",
+    "source": "Link page title and text match no name in the name chain; recorded for review only: {{url}}",
+    "before": "Länk sida titel och text matcha inget namn i namnkedjan; registrerad för granskning endast: {{url}}",
+    "after": "Länksidans titel och text matchar inget namn i namnkedjan. Registrerad endast för granskning: {{url}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.babepediaNotFound",
+    "source": "babepedia profile image not found or not a usable image",
+    "before": "babepedia profilbild inte hittat eller inte en användbar bild",
+    "after": "Profilbilden på babepedia saknas eller är oanvändbar"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.jaePortraitNotFound",
+    "source": "jae directory portrait not found or not a usable image: {{portrait}}",
+    "before": "jae katalog porträtt inte hittas eller inte en användbar bild: {{portrait}}",
+    "after": "Porträttet i jae-katalogen saknas eller är oanvändbart: {{portrait}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.coverNotInstallable",
+    "source": "Video covers are kept as candidates only and are not installed as performer avatars",
+    "before": "Videoomslag hålls endast som kandidater och är inte installerade som artist avatarer",
+    "after": "Videoomslag behålls endast som kandidater och installeras inte som artistavatarer"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.hashMismatch",
+    "source": "Cached object hash does not match the selection record; refusing to install",
+    "before": "Cached objekt hash matchar inte urvalsrekordet; vägrar att installera",
+    "after": "Hashvärdet för det cachade objektet matchar inte urvalsposten. Installationen avbryts."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.carriedPending",
+    "source": "Merged {{carried}} undecided candidates from the previous batch ({{name}})",
+    "before": "Sammanslagna {{carried}} osäkra kandidater från den tidigare satsen ({{name}})",
+    "after": "Slog samman {{carried}} obeslutade kandidater från föregående omgång ({{name}})"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.entitiesHelp",
+    "source": "Comma-separated entity IDs; by default runs everyone who lacks an avatar and has a route",
+    "before": "Komma-separerade enhets-ID; som standard kör alla som saknar en avatar och har en rutt",
+    "after": "Kommaseparerade entitets-id:n. Som standard körs alla som saknar avatar och har en väg angiven."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.forceHelp",
+    "source": "Also compete when an avatar already exists (skipped by default); only a larger face replaces it",
+    "before": "Tävla också när en avatar redan finns (skippad som standard); endast ett större ansikte ersätter det.",
+    "after": "Jämför även när en avatar redan finns (hoppas över som standard). Endast ett större ansikte ersätter den."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.applyHelp",
+    "source": "Write winning avatars that clear the bar to --avatars; by default only CSVs are produced",
+    "before": "Skriv avatarer som klarar gränsvärdet till --avatars. Som standard skapas bara CSV-filer.",
+    "after": "Skriv vinnande avatarer som klarar gränsvärdet till --avatars. Som standard skapas bara CSV-filer."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.targets",
+    "source": "{{count}} to run: {{targets}}",
+    "before": "{{count}} För att springa: {{targets}}",
+    "after": "{{count}} att köra: {{targets}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.entitySummary",
+    "source": "[{{entityId}}] {{canonical}}: {{links}} links ({{automatic}} automatic), {{candidates}} candidates",
+    "before": "[{{entityId}}] {{canonical}}: {{links}} länkar ({{automatic}} Automatisk), {{candidates}} kandidater",
+    "after": "[{{entityId}}] {{canonical}}: {{links}} länkar ({{automatic}} automatiska), {{candidates}} kandidater"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.autoInstalled",
+    "source": "Auto-installed",
+    "before": "Auto-installerad",
+    "after": "Automatiskt installerade"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.incumbentKept",
+    "source": "Kept better existing",
+    "before": "Skicka bättre befintlig",
+    "after": "Befintliga bättre bilder behölls"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.candidatesCsv",
+    "source": "Candidates CSV",
+    "before": "Kandidater CSV",
+    "after": "Kandidater som CSV"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.linksCsv",
+    "source": "Links CSV",
+    "before": "Länkar CSV",
+    "after": "Länkar som CSV"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.reviewLinksCsv",
+    "source": "Review links CSV",
+    "before": "Granska länkar CSV",
+    "after": "Granskningslänkar som CSV"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.description",
+    "source": "Social media presence expansion: go from verified X accounts to link-in-bio pages, expand all social links, and\nfetch the highest-resolution avatar.\n\nStandard flow (agreed with the user on 2026-09-02): social links and avatars are two outputs of the same chain:\n\n    X/Twitter in entity_link (installed by the minnano-av pipeline and reviewed by a human)\n      → X signed-out page: og:image gives the person's avatar, og:title gives the display name (evidence for\n        the name gate), and plain-text links in the bio give the link-in-bio page\n      → link-in-bio page (lit.link / linktr.ee / allmylinks / twpf.jp): every external link, rendered\n        server-side: Instagram, TikTok, Threads, Fantia, DMM/MGStage searches...\n      → deduplicate identical avatars across social platforms and take the largest, sharpest one.\n\nThree outputs:\n  1) a link install queue CSV (feeds install_entity_links.py; only rows that pass the name gate);\n  2) rows that fail the gate go into a review CSV, recorded but not installed;\n  3) an avatar candidate CSV (performer-avatar-candidate- prefix, readable by the review page as usual), whose\n     winners passing both quality and identity are installed into generated/avatars under `--apply`; the user has\n     explicitly authorized \"avatars on different social platforms are usually the same; take the largest and\n     sharpest, and if that doesn't work, add it to review\". Those below the auto-install bar still go into the\n     review queue for a human to approve on the review page.\n\nThe default is a dry run: only the three CSVs above are produced, and not a single byte is written to disk. What gets\ninstalled wrongly is a face, and faces are exactly why the review queue exists (the KRONE case of \"right person,\nwrong page\" was this kind), so like every other write script in the repository, writing to disk requires an\nexplicit `--apply`.\n\n`--apply` only swaps in something better: before writing, the image on disk is measured with the same yardstick\n(`rank_key`), and it is not overwritten unless the face is larger. The avatar directory is shared by several\npipelines, and this script's candidate pool is not necessarily better than what others installed.\n\nAvatar sources (available signed out; where none can be fetched, only the link is recorded and no avatar produced):\n  X          profile_images original (no size suffix), falling back to _400x400 / _200x200\n  lit.link   the person's profile icon node and the original avatar declared by the page\n  babepedia  /pics/<Babe>.jpg — creator entities use matching rows in babepedia-candidates.csv\n  jae        portraits submitted by studios themselves in the Japan Adult Expo directory — use matching\n             rows in jae-performer-links-portraits.csv produced by harvest_directory_links.py\nSigned-out Instagram pages give no avatar image, and TikTok's oembed avatar is only about a hundred pixels; both\nrecord the link only.\n\nThe identity gate is a chain of checks: minnano-av redirect installed into the database → X page og:title matches\nthe name chain → link-in-bio page title/body matches the name chain. Every hop has name evidence; wherever the\nchain breaks, outputs after that hop go only to review and are never written automatically.\n",
+    "before": "Social media närvaro expansion: gå från verifierade X-konton till länk-in-bio sidor, utöka alla sociala länkar och\nhämta den högst upplösning avatar.\n\nStandardflöde (enligt användaren 2026-09-02): sociala länkar och avatarer är två utgångar av samma kedja:\n\n    X/Twitter i entity_link (installerad av minnano-av-pipeline och granskad av en människa)\n      X signerad-out sida: og:image ger personens avatar, og:title ger displaynamnet (bevis för\n        namnporten), och vanliga textlänkar i bio ger länken-in-bio-sidan\n      länk-in-bio sida (lit.link / linktr.ee / allmylinks / twpf.jp): varje extern länk, rendered\n        Server-side: Instagram, TikTok, Threads, Fantia, DMM / MGStage söker...\n      Deduplicera identiska avatarer över sociala plattformar och ta den största, skarpaste.\n\nTre utgångar:\n  1) en länk installera kö CSV (feeds install_entity_links.py; endast rader som passerar namnet gate);\n  2) rader som misslyckas grinden går in i en översyn CSV, inspelad men inte installerad;\n  3) en avatarkandidat CSV (performer-avatar-kandidat-prefix, läsbar av granskningssidan som vanligt), vars\n     vinnare som passerar både kvalitet och identitet installeras i genererade/avatarer under `--apply`Användaren har\n     uttryckligen auktoriserade \"avatarer på olika sociala plattformar är vanligtvis desamma; ta den största och\n     skarpaste, och om det inte fungerar, lägg till det för att granska \"De under auto-install-baren går fortfarande in i\n     Granska kö för en människa att godkänna på granskningssidan.\n\nStandarden är en torr körning: endast de tre CSV:n ovan produceras, och inte en enda byte är skriven till disk.\ninstallerat felaktigt är ett ansikte, och ansikten är exakt varför granskningsköen existerar (KRONE-fallet \"rätt person,\nfel sida var den här typen), så som alla andra skrivskript i förvaret, skriver till disk kräver ett\nexplicit `--apply`.\n\n`--apply` bara byter i något bättre: innan du skriver mäts bilden på disken med samma yardstick\n(`rank_key`), och det är inte överskrivet om inte ansiktet är större. Avatar-katalogen delas av flera\nrörledningar, och detta manus kandidatpool är inte nödvändigtvis bättre än vad andra installerade.\n\nAvatar källor (tillgängliga utskrivna; där ingen kan hämtas, är endast länken registrerad och ingen avatar producerad):\n  X profile_images original (ingen storlek suffix), som faller tillbaka till _400x400 / _200x200\n  lit.link personens profil ikonnod och den ursprungliga avatar som deklareras av sidan\n  babepedia /pics/<Babe>.jpg - skaparenheter använder matchande rader i babepedia-candidates.csv\n  jae porträtt inlämnade av studios själva i Japan Adult Expo katalogen - använd matchning\n             rader i jae-performer-links-portraits.csv producerad av harvest_directory_links.py\nSignerade Instagram-sidor ger ingen avatarbild, och TikToks oembed avatar är bara cirka hundra pixlar; båda\nregistrera länken endast.\n\nIdentitetsporten är en kedja av kontroller: minnano-av omdirigerad installerad i databasen → X-sida og:title-matcher\nNamnkedjan → Link-in-bio-sidtitel/kropp matchar namnkedjan. Varje hopp har namnbevis; varhelst den\nKedjebrytningar, utgångar efter den hop går bara för att granska och skrivs aldrig automatiskt.\n",
+    "after": "Utöka närvaron i sociala medier.\nUtgå från verifierade X-konton, följ länkar till länksamlingssidor, följ alla länkar till sociala medier och hämta avataren med högst upplösning.\n\nStandardflöde (överenskommet med användaren 2026-09-02): sociala länkar och avatarer är två resultat av samma kedja:\n\n    X/Twitter i entity_link (installerat av minnano-av-flödet och granskat av en människa)\n      → X-sida i utloggat läge: og:image ger personens avatar, og:title ger visningsnamnet (belägg för\n        namnkontrollen) och textlänkar i presentationen leder till länksamlingen\n      → länksamling (lit.link / linktr.ee / allmylinks / twpf.jp): alla externa länkar återges\n        på serversidan: Instagram, TikTok, Threads, Fantia, DMM/MGStage-sökningar …\n      → slå samman identiska avatarer från sociala plattformar och välj den största och skarpaste.\n\nTre resultat:\n  1) en CSV-fil med länkar som ska installeras (indata till install_entity_links.py, endast rader som klarar namnkontrollen);\n  2) rader som inte klarar kontrollen registreras i en gransknings-CSV och installeras inte;\n  3) en CSV-fil med avatarkandidater (prefixet performer-avatar-candidate-, kan läsas av granskningssidan som vanligt).\n     Vinnare som klarar både kvalitets- och identitetskontrollen installeras i generated/avatars med `--apply`. Användaren har\n     uttryckligen godkänt att ”avatarer på olika sociala plattformar vanligtvis är desamma. Välj den största och\n     skarpaste och lägg till den för granskning om det inte fungerar”. De som ligger under gränsen för automatisk installation\n     hamnar ändå i granskningskön för godkännande på granskningssidan.\n\nSom standard görs en provkörning. Endast de tre CSV-filerna ovan skapas och inga andra data skrivs till disk.\nDet som kan installeras fel är ett ansikte. Det är därför granskningskön finns (KRONE-fallet med ”rätt person,\nfel sida” var av denna typ). Som för övriga skrivande skript i arkivet krävs därför uttryckligen\n`--apply` för att skriva till disk.\n\n`--apply` ersätter endast med något bättre. Före skrivning mäts bilden på disken med samma mått\n(`rank_key`), och den skrivs inte över om inte ansiktet är större. Flera flöden delar på avatarkatalogen\noch detta skripts kandidater är inte nödvändigtvis bättre än dem som andra har installerat.\n\nAvatarkällor (tillgängliga i utloggat läge. Om ingen bild kan hämtas registreras bara länken):\n  X          profile_images i original (utan storlekssuffix), annars _400x400 / _200x200\n  lit.link   personens profilbildselement och originalavataren som sidan anger\n  babepedia  /pics/<Babe>.jpg – för skaparentiteter används matchande rader i babepedia-candidates.csv\n  jae        porträtt som studiorna själva skickat in till Japan Adult Expo-katalogen. Använd matchande\n             rader i jae-performer-links-portraits.csv från harvest_directory_links.py\nInstagram-sidor i utloggat läge ger ingen avatarbild och TikToks oembed-avatar är bara omkring hundra pixlar.\nFör båda registreras endast länken.\n\nIdentitetskontrollen är en kedja av kontroller. En minnano-av-omdirigering som installerats i databasen → X-sidans\nog:title matchar namnleden → länksamlingens sidtitel eller innehåll matchar namnleden. Varje steg har namnbevis. Där\nkedjan bryts går resultaten efter det steget endast till granskning och skrivs aldrig automatiskt.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_directory_links.description",
+    "source": "Social media fetch for directory-style sources: crawl the whole site, match names back to the\ndatabase, and check X accounts once more for liveness.\n\nThe minnano-av fetcher works by \"searching by name\". laoshi.ink (686 people) and the agency site\nbstar-pro (22 people) go the other way: their page counts are limited, so all pages are fetched once\nand cached locally, then each page's name is looked up in the database. Matching costs no network\ntraffic, the same batch of pages can be compared repeatedly, and \"several people with the same name\"\nand \"another account on the same platform\" can both be detected offline instead of silently\nattaching the wrong person.\n\nThe sources themselves may be stale (the user pointed out on 2026-09-02 that copied X / Instagram\naccounts are often already suspended, and the person has usually moved to a new account). So each\nfetched X account is checked for liveness via its signed-out page: it counts as alive only if it has\nog:title and og:image points to profile_images. Signed-out Instagram / TikTok / YouTube pages give\nno reliable signal and are marked `unverified`. Only `alive` and `unverified` go into the install\nqueue; `gone` (likely dead) goes only into the review sheet. Conflict rows are checked on both\nsides, and the evidence states whether the database's old account is dead or alive: old one dead and\nnew one alive is exactly the user's \"there's usually a new one\".\n\nVerdicts:\n    ok            unique match in the database, which has no account on this platform yet\n    held          the same account is already in the database (twitter.com/x.com count as one host,\n                  handles are case-insensitive)\n    conflict      the database has a different account on the same platform: the \"cross-check\" the user\n                  asked for, reported only, never installed\n    ambiguous     the page name matches more than one performer\n    missed        the page could not be fetched, or the matched person's page has no social links\n    fan-account   the X display name says it is a fan account; goes only into the review sheet\n\nTwo CSVs are written: `<output>` contains only installable ok rows and feeds install_entity_links.py\ndirectly; `<stem>-review.csv` contains every verdict and is the review file.\n\njae.tokyo is the third such source: the Japan Adult Expo directory of exhibiting actresses, one set\neach for 2014, 2015, and 2017, with materials submitted by the studios themselves; the pages list\nthe person's blog and official site (`公式ブログ`／`ツイッター`). The directory also carries a portrait, so\nthis source produces an extra `<stem>-portraits.csv`, picked up by the directory route of\nharvest_social_avatars.py: avatars and links come from the same pages and the same name match.\n\njavdb.com (specified by the user on 2026-09-04) is the fourth source, but its entry point is\nreversed. The first three sources have limited page counts and can be crawled in full; javdb has no\nbrowsable actress directory, `/actors` shows only a few dozen recommended people, and there is no\npaginated entry for all performers. So it searches `/search?f=actor` with the name chain of each\nperson in the database: the `title` column of the search results lists every spelling of that person\non the site (`三上悠亜, 三上悠亞, 鬼头桃菜`), and only a match leads on to the profile page. The profile page\ngives Twitter and Instagram buttons and a 250×250 round avatar.\n\nlaoshi.ink and bstar-pro.com are accessed directly (the handshake through the proxy fails, while the\nsites themselves are reachable); x.com, jae.tokyo, and javdb.com go through the proxy. bstar-pro's\nmodels.html has an age gate: within the same session, `POST age_check=yes` first, and only then does\nGET return the list.\n",
+    "before": "Social media fetch för katalog stil källor: krypa hela webbplatsen, matcha namn tillbaka till\ndatabas och kolla X-konton igen för levande.\n\nMinnano-av fetcher fungerar genom att \"söka efter namn\". laoshi.ink (686 personer) och byråns webbplats\nbstar-pro (22 personer) går åt andra hållet: deras sidräkningar är begränsade, så alla sidor hämtas en gång\noch cachad lokalt, sedan varje sidas namn visas i databasen. Matchning kostar inget nätverk\ntrafik, samma sats av sidor kan jämföras upprepade gånger, och \"flera personer med samma namn\"\noch \"ett annat konto på samma plattform\" kan både upptäckas offline istället för tyst.\nAtt fästa fel person.\n\nKällorna själva kan vara förföljda (användaren påpekade på 2026-09-02 som kopierade X / Instagram\nkonton är ofta redan avstängda, och personen har vanligtvis flyttat till ett nytt konto).\nFetched X-konto kontrolleras för levande via sin signerade sida: det räknas som levande endast om det har\nog:titel och og:bildpunkter till profile_images. Signed-out Instagram / TikTok / YouTube-sidor ger\nIngen tillförlitlig signal och är markerade `unverified`Endast `alive` och `unverified` Gå in i installationen\nkö; `gone` (sannolikt död) går bara in i granskningsbladet. Konfliktrader kontrolleras på båda\nsidor, och bevisen anger om databasens gamla konto är död eller levande: gammal en död och\nNytt liv är exakt användarens \"det finns vanligtvis en ny\".\n\nBeslut:\n    ok unik match i databasen, som inte har något konto på denna plattform ännu\n    innehas samma konto redan i databasen (twitter.com/x.com räknas som en värd,\n                  Handtag är case-insensitive)\n    Konflikt databasen har ett annat konto på samma plattform: \"korskontroll\" användaren\n                  begärde, rapporterade endast, aldrig installerat\n    tvetydigt sidnamnet matchar mer än en artist\n    missade sidan inte kunde hämtas, eller den matchade personens sida har inga sociala länkar\n    fan-konto X-displayen namn säger att det är ett fan-konto; går bara in i granskningsbladet\n\nTvå CSV är skrivna: `<output>` innehåller endast installerbara rader och feeds install_entity_links.py\ndirekt; `<stem>-review.csv` innehåller varje dom och är granskningsfilen.\n\njae.tokyo är den tredje källan: Japan Adult Expo-katalogen för att visa skådespelerskor, en uppsättning\nvardera för 2014, 2015 och 2017, med material som lämnats in av studiorna själva; sidorna listar\npersonens blogg och officiella webbplats (`公式ブログ`／`ツイッター`katalogen bär också ett porträtt, så\nDenna källa producerar en extra `<stem>-portraits.csv`, plockas upp av katalogen väg av\nharvest_social_avatars.py: avatarer och länkar kommer från samma sidor och samma namnmatch.\n\njavdb.com (specificerad av användaren 2026-09-04) är den fjärde källan, men ingångspunkten är\nDe tre första källorna har begränsade sidräkningar och kan krypas i sin helhet; javdb har ingen\nbrowsable skådespelerskan katalog, `/actors` visar bara några dussin rekommenderade människor, och det finns ingen\nPaginerad inträde för alla artister. Så det söker `/search?f=actor` med namnkedjan för varje\nperson i databasen: `title` kolumn av sökresultaten listar varje stavning av den personen\npå webbplatsen (`三上悠亜, 三上悠亞, 鬼头桃菜`), och endast en match leder vidare till profilsidan. Profilsidan\nger Twitter- och Instagram-knappar och en 250 × 250 rund avatar.\n\nlaoshi.ink och bstar-pro.com är direkt tillgängliga (handskakning genom proxy misslyckas, medan\nwebbplatser själva är nåbara); x.com, jae.tokyo, och javdb.com gå igenom proxy. bstar-pro\nmodeller.html har en åldersport: inom samma session, `POST age_check=yes` först, och först då gör\nGET returnerar listan.\n",
+    "after": "Hämta länkar till sociala medier från källor med kataloger. Gå igenom hela webbplatsen, matcha namnen mot\ndatabasen och kontrollera X-kontonas tillgänglighet igen.\n\nHämtaren för minnano-av arbetar genom att söka på namn.\nlaoshi.ink (686 personer) och byråns webbplats\nbstar-pro (22 personer) arbetar åt andra hållet. Antalet sidor är begränsat, så alla sidor hämtas en gång\noch cachas lokalt. Sedan slås varje sidas namn upp i databasen. Matchningen kräver ingen nätverkstrafik,\nsamma sidor kan jämföras flera gånger och både ”flera personer med samma namn” och ”ett annat konto på samma plattform”\nkan upptäckas offline i stället för att fel person kopplas in i tysthet.\n\nKällorna kan själva vara inaktuella (användaren påpekade 2026-09-02 att kopierade X- och Instagram-konton ofta\nredan är avstängda och att personen vanligtvis har flyttat till ett nytt konto). Varje hämtat X-konto\nkontrolleras därför via sidan i utloggat läge. Det räknas som aktivt endast om det har\nog:title och og:image pekar på profile_images. Instagram-, TikTok- och YouTube-sidor i utloggat läge ger\ningen tillförlitlig signal och markeras `unverified`. Endast `alive` och `unverified` går till installationskön.\n`gone` (troligen inaktivt) går endast till granskningsbladet. Konfliktrader kontrolleras på båda\nsidor och beläggen anger om databasens gamla konto är inaktivt eller aktivt. Ett inaktivt gammalt konto och\nett aktivt nytt är precis det användaren menade med ”det finns vanligtvis ett nytt”.\n\nBedömningar:\n    ok            entydig matchning i databasen utan konto på plattformen ännu\n    held          samma konto finns redan i databasen (twitter.com/x.com räknas som en värd,\n                  användarnamn jämförs utan hänsyn till skiftläge)\n    conflict      databasen har ett annat konto på samma plattform: användarens efterfrågade ”dubbelkontroll”,\n                  rapporteras endast och installeras aldrig\n    ambiguous     sidans namn matchar flera artister\n    missed        sidan kunde inte hämtas eller den matchade personens sida saknar sociala länkar\n    fan-account   X-visningsnamnet anger ett fankonto. Det går endast till granskningsbladet\n\nTvå CSV-filer skrivs. `<output>` innehåller endast installerbara ok-rader och matas direkt till install_entity_links.py.\n`<stem>-review.csv` innehåller alla bedömningar och är granskningsfilen.\n\njae.tokyo är den tredje källan av detta slag, Japan Adult Expos katalog över utställande skådespelerskor,\nen uppsättning vardera för 2014, 2015 och 2017, med material från studiorna själva. Sidorna listar\npersonens blogg och officiella webbplats (`公式ブログ`／`ツイッター`). Katalogen innehåller också ett porträtt, så\nkällan skapar även `<stem>-portraits.csv`, som hämtas av katalogflödet i\nharvest_social_avatars.py. Avatarer och länkar kommer från samma sidor och samma namnmatchning.\n\njavdb.com (angiven av användaren 2026-09-04) är den fjärde källan, men ingångspunkten är\nomvänd. De första tre källorna har begränsade sidantal och kan gås igenom i sin helhet. javdb saknar\nen bläddringsbar skådespelerskekatalog, `/actors` visar bara några dussin rekommenderade personer och det finns ingen\nbläddringsbar lista över alla artister. Därför söks `/search?f=actor` med varje persons namnleden i\ndatabasen. Kolumnen `title` i sökresultaten listar alla stavningar av personen\npå webbplatsen (`三上悠亜, 三上悠亞, 鬼头桃菜`) och endast en matchning leder till profilsidan. Profilsidan\nger Twitter- och Instagram-knappar samt en rund avatar på 250×250.\n\nlaoshi.ink och bstar-pro.com nås direkt (handskakningen via proxyn misslyckas medan själva\nwebbplatserna är nåbara). x.com, jae.tokyo och javdb.com nås via proxyn. bstar-pros\nmodels.html har en ålderskontroll. Skicka först `POST age_check=yes` i samma session. Först därefter\nreturnerar GET listan.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_social_avatars.nameGateFailed",
+    "source": "Name gate not passed",
+    "before": "Namnporten passerade inte",
+    "after": "Namnkontrollen godkändes inte"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.byEntityId",
+    "source": "by entity_id",
+    "before": "av Entity_id",
+    "after": "via entity_id"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.entityMissing",
+    "source": "entity_id {{raw}} does not exist",
+    "before": "Entity_id {{raw}} existerar inte",
+    "after": "entity_id {{raw}} finns inte"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.noEntityKey",
+    "source": "Neither entity_id nor kind+name is given",
+    "before": "Varken entity_id eller kind+namn ges",
+    "after": "Varken entity_id eller kind+name har angetts"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.byCanonicalName",
+    "source": "by canonical name",
+    "before": "genom kanoniska namn",
+    "after": "via kanoniskt namn"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.byAlias",
+    "source": "by alias",
+    "before": "av alias",
+    "after": "via alias"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.nameNotFound",
+    "source": "{{kind}} \"{{name}}\" not found in the database",
+    "before": "{{kind}} \"{{name}}inte hittad i databasen",
+    "after": "{{kind}} \"{{name}}\" hittades inte i databasen"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.relabel",
+    "source": "Already exists; label aligned with the review table (stored: \"{{label}}\")",
+    "before": "Redan finns; etikett i linje med översynstabellen (lagras: \"{{label}}\")",
+    "after": "Finns redan. Etiketten har anpassats till granskningstabellen (lagrat: \"{{label}}\")"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.existsSkipped",
+    "source": "Already exists; skipped",
+    "before": "Redan existerar; hoppad",
+    "after": "Finns redan. Hoppar över."
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.badLinkKind",
+    "source": "link_kind \"{{linkKind}}\" is not one of {{kinds}}",
+    "before": "Link_kind \"{{linkKind}}\"är inte en av {{kinds}}",
+    "after": "link_kind \"{{linkKind}}\" ingår inte i {{kinds}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.badUrl",
+    "source": "URL unusable: {{url}}",
+    "before": "URL oanvändbar: {{url}}",
+    "after": "Webbadressen kan inte användas: {{url}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.noLabel",
+    "source": "No label; the profile page uses it as the link text",
+    "before": "Ingen etikett; profilsidan använder den som länktexten",
+    "after": "Ingen etikett. Profilsidan använder den som länktext."
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.unreachable",
+    "source": "Unreachable",
+    "before": "Unreachable",
+    "after": "Kan inte nås"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.unreachableError",
+    "source": "Unreachable: {{error}}",
+    "before": "Unreachable: {{error}}",
+    "after": "Kan inte nås: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.reachable",
+    "source": "Reachable",
+    "before": "Reachable",
+    "after": "Kan nås"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.deadSkipped",
+    "source": "Unreachable, not written ({{note}})",
+    "before": "Oåterkallelig, inte skriven (eller skriven){{note}})",
+    "after": "Kan inte nås och skrevs inte ({{note}})"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.inputHelp",
+    "source": "Review table with columns: {{fields}}",
+    "before": "Granskningsbord med kolumner: {{fields}}",
+    "after": "Granskningstabell med kolumnerna: {{fields}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.noCheckHelp",
+    "source": "Skip the check that each address opens. Use only for offline review; the first 703 links were installed unchecked and 37%% later turned out dead",
+    "before": "Hoppa över kontrollen att varje adress öppnas. Använd endast för offline granskning; de första 703 länkarna installerades okontrollerade och 37%% senare dött",
+    "after": "Hoppa över kontrollen av att varje adress öppnas. Använd endast för offlinegranskning. De första 703 länkarna installerades utan kontroll och 37%% visade sig senare vara inaktiva."
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.unreachableCount",
+    "source": "Unreachable",
+    "before": "Unreachable",
+    "after": "Kan inte nås"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.confirmedGone",
+    "source": "Confirmed gone (delete or mark)",
+    "before": "Bekräftad borta (ta bort eller markera)",
+    "after": "Bekräftat borta (radera eller markera)"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.inconclusive",
+    "source": "Unreachable but not conclusive (kept for recheck)",
+    "before": "Oåtkomlig men inte avgörande (behåll för recheck)",
+    "after": "Kan inte nås men utfallet är osäkert (behåll för ny kontroll)"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.beforeDelete",
+    "source": "Before delete",
+    "before": "Innan du tar bort",
+    "after": "Före radering"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.deleted",
+    "source": "Deleted",
+    "before": "Raderad",
+    "after": "Raderade"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.markedGone",
+    "source": "Marked gone",
+    "before": "Markerad borta",
+    "after": "Markerade som borta"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.checkMismatch",
+    "source": "[warn] Row delta, integrity, or foreign keys differ from what was expected; check manually",
+    "before": "[Varning] Row delta, integritet eller utländska nycklar skiljer sig från vad som förväntades; kontrollera manuellt",
+    "after": "[varning] Radskillnaden, integriteten eller de främmande nycklarna avviker från det förväntade. Kontrollera manuellt."
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.needInput",
+    "source": "[stop] Needs --input (write a review table) or --prune-dead (clean up dead links)",
+    "before": "[stopp] Kräver --input för att skriva en granskningstabell eller --prune-dead för att rensa döda länkar",
+    "after": "[stopp] Kräver --input för att skriva en granskningstabell eller --prune-dead för att rensa inaktiva länkar"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.backedUp",
+    "source": "Backed up: {{backup}}",
+    "before": "Backed up: {{backup}}",
+    "after": "Säkerhetskopierat: {{backup}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.checkSkipped",
+    "source": "[warn] Reachability check skipped: unreachable addresses will be written to the database as is",
+    "before": "[Varning] Reachability check skipped: oåterkalleliga adresser kommer att skrivas till databasen som det är",
+    "after": "[varning] Tillgänglighetskontrollen hoppades över. Adresser som inte kan nås skrivs till databasen som de är."
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.inputRows",
+    "source": "Input",
+    "before": "Input",
+    "after": "Indata"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.skipped",
+    "source": "Skipped",
+    "before": "Skipped",
+    "after": "Överhoppade"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.written",
+    "source": "Written",
+    "before": "Skriftligt",
+    "after": "Skrivna"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.relabeled",
+    "source": "Relabeled",
+    "before": "Relabeled",
+    "after": "Omärkta på nytt"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.linksAfter",
+    "source": "entity_link after write",
+    "before": "Entity_link efter att ha skrivit",
+    "after": "entity_link efter skrivning"
+  },
+  {
+    "component": "dev",
+    "key": ".install_entity_links.description",
+    "source": "Install reviewed entity links into the database's `entity_link`.\n\nThis script repairs a broken path, not a new feature. The `entity_link` table, the `links` contract of `q_entity`,\nfavicon rendering on profile pages, and non-clickable sensitive sources were all written back in 2026-08; the only\nthing missing was \"how reviewed results get into the database\". As a result, 8178 entities had only 5 links, and none\nof the 14 handles in `studio-x-handles.csv` that a human had confirmed by looking at images had taken effect:\nfetched, reviewed, with no install path. This is the fourth time the same pattern has appeared in this repository\n(`creator_tags`, `studio_logos`, and `performer_avatars` each did it once).\n\nDry-run by default, printing only the plan. `--apply` requires `--backup` as well: this is a real database write.\nWrites are idempotent (`UNIQUE(entity_id,url)`), so rerunning does not create duplicate rows.\n",
+    "before": "Installera granskade enhetslänkar i databasens `entity_link`.\n\nDetta manus reparerar en trasig väg, inte en ny funktion. `entity_link` tabellen, `links` Kontrakt av `q_entity`,\nfavicon rendering på profilsidor, och icke-klickbara känsliga källor var alla skrivna tillbaka i 2026-08, den enda\nsaknas var \"hur granskade resultat komma in i databasen\". Som ett resultat hade 8178 enheter endast 5 länkar, och ingen.\nav de 14 handtagen i `studio-x-handles.csv` att en människa hade bekräftat genom att titta på bilder hade verkan:\nfetched, granskad, utan installationsväg. Detta är den fjärde gången samma mönster har dykt upp i denna förvaring.\n(`creator_tags`, `studio_logos`och `performer_avatars` Var och en gjorde det en gång).\n\nTorr körs som standard, trycker bara planen. `--apply` Kraven `--backup` Det här är en riktig databasskrivare.\nSkrifter är idempotent (`UNIQUE(entity_id,url)`), så rerunning skapar inte dubbla rader.\n",
+    "after": "Installera granskade entitetslänkar i databasens `entity_link`.\n\nSkriptet reparerar ett trasigt flöde. Tabellen `entity_link`, kontraktet för `links` i `q_entity`,\nvisningen av favikoner på profilsidor och de icke-klickbara känsliga källorna skrevs redan i augusti 2026. Det enda som\nsaknades var vägen från granskade resultat till databasen. Därför hade 8178 entiteter bara 5 länkar och inget\nav de 14 användarnamnen i `studio-x-handles.csv` som en människa hade bekräftat genom att titta på bilder hade fått effekt.\nDe hade hämtats och granskats men saknade installationsväg. Det är fjärde gången samma mönster uppträder i arkivet\n(`creator_tags`, `studio_logos` och `performer_avatars` gjorde det en gång var).\n\nSom standard görs en provkörning där bara planen skrivs ut. `--apply` kräver också `--backup`: databasen ändras på riktigt.\nSkrivningarna är idempotenta (`UNIQUE(entity_id,url)`), så en ny körning skapar inga dubbla rader.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.returnedMismatch",
+    "source": "The source returned code {{returned}}, not the queried {{query}}",
+    "before": "Källan returnerade koden {{returned}}Inte den queried {{query}}",
+    "after": "Källan returnerade koden {{returned}}, inte den efterfrågade {{query}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.rawDirHelp",
+    "source": "Raw snapshot directory; defaults to the directory of earlier snapshots, which offline reuse and cover fetching both read",
+    "before": "Raw snapshot katalog; standarder till katalogen av tidigare snapshots, som offline återanvändning och täcka fetching båda läst",
+    "after": "Katalog med råa ögonblicksbilder. Som standard används katalogen med tidigare ögonblicksbilder, som både offlineåteranvändning och omslagshämtning läser från."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.secretsHelp",
+    "source": "Credentials root (the cookies pasted in fetch settings and cooldown records live here)",
+    "before": "Credentials root (cookies pasted in fetch settings and cooldown records live here)",
+    "after": "Rotkatalog för inloggningsuppgifter (här finns kakor som klistrats in i hämtningsinställningarna och poster om väntetider)"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.toolsHelp",
+    "source": "Tools directory (the venv for the amane bridge lives here)",
+    "before": "Verktyg katalog (venv för amane bridge bor här)",
+    "after": "Verktygskatalog (här finns den virtuella miljön för amane-bryggan)"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.profileHelp",
+    "source": "chain: follow the formal source chain by code content type (default); seesaa: ask only the Seesaa catalog tables",
+    "before": "kedja: följ den formella källkodskedjan med kodinnehållstyp (standard); seesaa: fråga bara tabellerna Seesaaa",
+    "after": "chain: följ den formella källkedjan efter kodens innehållstyp (standard). seesaa: fråga endast Seesaa-katalogtabellerna."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.sourcesHelp",
+    "source": "Comma-separated source names; all are asked in the given order without short-circuiting",
+    "before": "Komma-separat källnamn; alla ombeds i den givna ordningen utan kortslutning",
+    "after": "Kommaseparerade källnamn. Alla tillfrågas i angiven ordning utan att sökningen avbryts i förtid."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.unmappedHelp",
+    "source": "List of unmapped genres; without this file, values the sources gave are silently dropped",
+    "before": "Lista över genrer utan denna fil, värden som källorna gav är tyst tappade",
+    "after": "Lista över omappade genrer. Utan denna fil tappas värden från källorna bort utan varning."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.missingJapaneseHelp",
+    "source": "Only process codes that have a non-empty English title but no Japanese title",
+    "before": "Endast processkoder som har en icke tom engelska titel men ingen japansk titel",
+    "after": "Behandla endast koder som har en engelsk titel men saknar japansk titel"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.minFreeHelp",
+    "source": "Minimum free GiB on the system drive; rechecked periodically while running",
+    "before": "Minsta gratis GiB på systemdrivenheten; rechecked periodiskt medan du kör",
+    "after": "Minsta lediga utrymme i GiB på systemenheten. Kontrolleras regelbundet under körningen."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.wikiPagesHelp",
+    "source": "Wiki catalog pages to prefetch, one URL per line",
+    "before": "Wiki katalog sidor att prefetch, en URL per rad",
+    "after": "Katalogsidor i wikin att förhämta, en webbadress per rad"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.wikiBudgetHelp",
+    "source": "HTTP request cap per wiki for this batch; each request is at most 4 MiB, and wikis on the same host share an interval of at least 2 seconds",
+    "before": "HTTP begäran cap per wiki för denna sats; varje begäran är högst 4 MiB, och wikis på samma värd aktie ett intervall på minst 2 sekunder",
+    "after": "Gräns för HTTP-förfrågningar per wiki i denna omgång. Varje förfrågan omfattar högst 4 MiB och wikier på samma värd delar ett intervall på minst 2 sekunder."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.directoryLabels",
+    "source": "The codes file contains directory names stored as codes in the database, not release codes: {{preview}} (no separator and no label, release date, or performer evidence)",
+    "before": "Kodfilen innehåller katalognamn som lagras som koder i databasen, inte släpp koder: {{preview}} (ingen separator och ingen etikett, släppdatum eller artistbevis)",
+    "after": "Kodfilen innehåller katalognamn som lagras som koder i databasen, inte utgivningskoder: {{preview}} (ingen avskiljare och inga belägg för etikett, utgivningsdatum eller artist)"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.moreMissing",
+    "source": " and {{count}} more",
+    "before": " och {{count}} mer mer mer mer mer mer mer",
+    "after": " och {{count}} till"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.strayWikiPages",
+    "source": "Prefetched pages do not belong to the wikis named for this batch: {{pages}}",
+    "before": "Prefetched sidor hör inte till wikis som kallas för denna sats: {{pages}}",
+    "after": "Förhämtade sidor tillhör inte de wikier som angetts för denna omgång: {{pages}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logNetworkStopped",
+    "source": "{{source}}: network stopped for this batch; candidates already obtained are kept",
+    "before": "{{source}}Nätverk stoppas för denna sats; kandidater som redan erhållits hålls",
+    "after": "{{source}}: nätverket stoppades för denna omgång. Redan hämtade kandidater behålls."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logAuthFailed",
+    "source": "{{source}}: authentication failed; no more requests to it in this batch: {{error}}",
+    "before": "{{source}}autentisering misslyckades; inga fler förfrågningar till den i denna sats: {{error}}",
+    "after": "{{source}}: autentiseringen misslyckades. Inga fler förfrågningar skickas dit i denna omgång: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logCoolingDown",
+    "source": "{{source}}: {{count}} retryable failures in a row; cooling down {{seconds}} s, then resuming automatically: {{error}}",
+    "before": "{{source}}: {{count}} förträngliga misslyckanden i rad; kyla ner {{seconds}} och sedan återupptas automatiskt: {{error}}",
+    "after": "{{source}}: {{count}} återförsökbara fel i följd. Väntar {{seconds}} s och återupptar sedan automatiskt: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logMatchedVariant",
+    "source": "{{query}}: matched on {{source}} as {{attempt}}",
+    "before": "{{query}}matchade på {{source}} som {{attempt}}",
+    "after": "{{query}}: matchade på {{source}} som {{attempt}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logStop",
+    "source": "[stop] {{reason}}",
+    "before": "[Sluta stoppa] {{reason}}",
+    "after": "[stopp] {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logFreeSpace",
+    "source": "System drive free {{free}} GiB, runtime threshold {{threshold}} GiB",
+    "before": "Systemdrift gratis {{free}} GiB, runtime tröskel {{threshold}} GiB",
+    "after": "Ledigt på systemenheten {{free}} GiB, gräns under körning {{threshold}} GiB"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logBatch",
+    "source": "Field candidate batch: profile {{profile}}, codes {{codes}}, sources {{sources}}; read-only queries, no database writes",
+    "before": "Fältkandidat batch: profil {{profile}}, koder {{codes}}källor {{sources}}; läs-bara frågor, ingen databas skriver",
+    "after": "Omgång med fältkandidater: profil {{profile}}, koder {{codes}}, källor {{sources}}. Skrivskyddade frågor, inga databasskrivningar."
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logDone",
+    "source": "Done: {{groups}} field candidate groups → {{path}}",
+    "before": "Done: {{groups}} fältkandidatgrupper {{path}}",
+    "after": "Klart: {{groups}} grupper med fältkandidater → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logHealth",
+    "source": "Source health → {{path}}",
+    "before": "Källa hälsa → {{path}}",
+    "after": "Källstatus → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logUnmapped",
+    "source": "Unmapped genres: {{count}} → {{path}}",
+    "before": "Oanvända genrer: {{count}} → {{path}}",
+    "after": "Omappade genrer: {{count}} → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logErrors",
+    "source": "Source errors: {{count}} → {{path}}",
+    "before": "Källa fel: {{count}} → {{path}}",
+    "after": "Källfel: {{count}} → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".scrape_codes.logAuthBlocked",
+    "source": "Sources with failed authentication: {{count}}; requests stopped for this batch. Follow each note, then rerun:",
+    "before": "Källor med misslyckad autentisering: {{count}}; förfrågningar stannade för denna sats. Följ varje anteckning, sedan rerun:",
+    "after": "Källor där autentiseringen misslyckades: {{count}}. Förfrågningarna stoppades för denna omgång. Följ varje anvisning och kör sedan igen:"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.needOpencc",
+    "source": "opencc is required: pip install -e .[naming]",
+    "before": "OpenCol krävs: Pip install -e.[Namn]",
+    "after": "opencc krävs: pip install -e .[naming]"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.description",
+    "source": "Read actresses' Chinese names from javdb profile pages and write a mapping CSV",
+    "before": "Läs skådespelerskor kinesiska namn från javdb profilsidor och skriv en kartläggning CSV",
+    "after": "Läs skådespelerskornas kinesiska namn från profilsidor på javdb och skriv en mappnings-CSV"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.aliasesHelp",
+    "source": "Alias candidate CSV: Chinese spellings on the page that the database does not have yet",
+    "before": "Alias kandidat CSV: Kinesiska stavningar på sidan som databasen ännu inte har",
+    "after": "CSV-fil med aliaskandidater: kinesiska stavningar på sidan som databasen ännu saknar"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.scopeHelp",
+    "source": "kana: only people whose canonical name still has kana; all: everyone with a release source",
+    "before": "Kana: endast personer vars kanoniska namn fortfarande har kana; alla med en frisättningskälla",
+    "after": "kana: endast personer vars kanoniska namn fortfarande innehåller kana. all: alla med en utgivningskälla."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.namesWritten",
+    "source": "javdb Chinese names: {{count}} rows, mapping CSV: {{out}}",
+    "before": "javdb kinesiska namn: {{count}} rader, kartläggning av CSV: {{out}}",
+    "after": "Kinesiska namn från javdb: {{count}} rader. Mappnings-CSV: {{out}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.aliasesWritten",
+    "source": "javdb alias candidates: {{count}} rows ({{fresh}} new spellings), CSV: {{aliases}}",
+    "before": "Javdb alias kandidater: {{count}} rader ({{fresh}} nya stavningar), CSV: {{aliases}}",
+    "after": "Aliaskandidater från javdb: {{count}} rader ({{fresh}} nya stavningar). CSV: {{aliases}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.onlyFormerName",
+    "source": "The database name appears only among former stage names; current names on the site: {{names}}",
+    "before": "Databasnamnet visas endast bland tidigare etappnamn; aktuella namn på webbplatsen: {{names}}",
+    "after": "Databasnamnet förekommer endast bland tidigare scennamn. Nuvarande namn på webbplatsen: {{names}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.matchedByAlias",
+    "source": "Page matched through an alias; the canonical name {{name}} is not in the current-name row; current names on the site: {{names}}",
+    "before": "Sidan matchas genom ett alias; det kanoniska namnet {{name}} inte i den aktuella namn raden; aktuella namn på webbplatsen: {{names}}",
+    "after": "Sidan matchades via ett alias. Det kanoniska namnet {{name}} finns inte på raden med nuvarande namn. Nuvarande namn på webbplatsen: {{names}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.surnamesDiffer",
+    "source": "{{zhTw}} and {{jp}} side by side in the current-name row have different surnames; not the same name",
+    "before": "{{zhTw}} och {{jp}} sida vid sida i den aktuella raden har olika efternamn; inte samma namn",
+    "after": "{{zhTw}} och {{jp}} på samma rad med nuvarande namn har olika efternamn och är därför inte samma namn"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.bothWritten",
+    "source": "The profile's current-name row lists both {{zhTw}} and {{jp}}",
+    "before": "Profilens aktuella namn rad listar båda {{zhTw}} och {{jp}}",
+    "after": "Profilens rad med nuvarande namn listar både {{zhTw}} och {{jp}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.writtenInCurrentRow",
+    "source": "The profile's current-name row lists {{written}}",
+    "before": "Profilens aktuella namn rad listor {{written}}",
+    "after": "Profilens rad med nuvarande namn listar {{written}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.writtenInOtherRow",
+    "source": "The profile's alias row lists {{written}}",
+    "before": "Profilens alias row lists {{written}}",
+    "after": "Profilens aliasrad listar {{written}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.writingTaken",
+    "source": "{{name}} (entity {{entityId}}) already uses this spelling",
+    "before": "{{name}} (entitet) {{entityId}}) redan använder denna stavning",
+    "after": "{{name}} (entitet {{entityId}}) använder redan denna stavning"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.noNewWriting",
+    "source": "Spellings on the page: {{names}}; none is a Chinese spelling missing from the database",
+    "before": "Stavningar på sidan: {{names}}Ingen är en kinesisk stavning som saknas i databasen",
+    "after": "Stavningar på sidan: {{names}}. Ingen är en kinesisk stavning som saknas i databasen."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.noMatch",
+    "source": "Searched {{count}} spellings from the name chain; this person is not on the site",
+    "before": "Sökt {{count}} stavningar från namnkedjan; denna person är inte på webbplatsen",
+    "after": "Sökte på {{count}} stavningar från namnleden. Personen finns inte på webbplatsen."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.samePages",
+    "source": "Found {{count}} pages for people with this name",
+    "before": "Hittad {{count}} sidor för personer med detta namn",
+    "after": "Hittade {{count}} sidor för personer med detta namn"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdb_cn_names.loginWall",
+    "source": "This page requires a login; not registering an account",
+    "before": "Denna sida kräver en inloggning; inte registrera ett konto",
+    "after": "Sidan kräver inloggning. Registrerar inget konto."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.notUnique",
+    "source": "{{candidate}}: no unique match",
+    "before": "{{candidate}}Ingen unik match",
+    "after": "{{candidate}}: ingen entydig matchning"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.noAgencyLink",
+    "source": "{{candidate}}: the profile table has no agency link",
+    "before": "{{candidate}}Profiltabellen har ingen byrålänk",
+    "after": "{{candidate}}: profiltabellen saknar byrålänk"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.otherAgency",
+    "source": "{{candidate}} points to \"{{shown}}\" (production={{found}}), not this agency",
+    "before": "{{candidate}} pekar på \"{{shown}}(produktion={{found}}), inte denna byrå",
+    "after": "{{candidate}} pekar på \"{{shown}}\" (production={{found}}), inte på denna byrå"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.foundViaMember",
+    "source": "Obtained from member \"{{candidate}}\"'s profile table; the site writes it as \"{{shown}}\"",
+    "before": "Fångad från medlem \"{{candidate}}\"S profiltabell; webbplatsen skriver det som\"{{shown}}\"",
+    "after": "Hämtat från medlemsprofilen för \"{{candidate}}\". Webbplatsen skriver det som \"{{shown}}\"."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.pageFailed",
+    "source": "Page {{page}} could not be fetched ({{final}})",
+    "before": "Sidan {{page}} kan inte fetched (fastän){{final}})",
+    "after": "Sidan {{page}} kunde inte hämtas ({{final}})"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.rosterNote",
+    "source": "{{pages}} pages, {{people}} people",
+    "before": "{{pages}} sidor, {{people}} människor",
+    "after": "{{pages}} sidor, {{people}} personer"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.pageCapped",
+    "source": "page cap reached before collecting everything",
+    "before": "sid cap nås innan du samlar in allt",
+    "after": "Sidgränsen nåddes innan allt samlats in"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.lastPageDeduped",
+    "source": "this is all after deduplicating through the last page",
+    "before": "Detta är allt efter att ha deduplicerats genom sista sidan",
+    "after": "Detta är allt efter att dubbletter tagits bort till och med sista sidan"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.declaredTotal",
+    "source": ", the site declares {{total}}, {{reason}}",
+    "before": ", webbplatsen förklarar {{total}}, {{reason}}",
+    "after": ", webbplatsen anger {{total}}, {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.agencyNotFound",
+    "source": "{{agency}} Not found: {{note}}",
+    "before": "{{agency}} Inte hittat: {{note}}",
+    "after": "{{agency}} hittades inte: {{note}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.agencySummary",
+    "source": "{{agency}} production={{production}} {{rosterNote}}, new {{hit}}",
+    "before": "{{agency}} produktion ={{production}} {{rosterNote}}, ny {{hit}}",
+    "after": "{{agency}} production={{production}} {{rosterNote}}, ny {{hit}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.allNamesHelp",
+    "source": "Also record each roster name not in the database in the review file",
+    "before": "Anteckna också varje roster-namn inte i databasen i granskningsfilen",
+    "after": "Registrera även varje namn i medlemslistan som saknas i databasen i granskningsfilen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.probeHelp",
+    "source": "Maximum known members to ask when looking up the site ID",
+    "before": "Maximalt kända medlemmar att fråga när du tittar upp webbplatsen ID",
+    "after": "Högsta antal kända medlemmar att fråga vid uppslagning av webbplatsens id"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.maxPagesHelp",
+    "source": "Maximum pages per agency; 30 people per page, so 20 pages is 600 people",
+    "before": "Maximala sidor per byrå; 30 personer per sida, så 20 sidor är 600 personer",
+    "after": "Högsta antal sidor per byrå. Med 30 personer per sida motsvarar 20 sidor 600 personer."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.written",
+    "source": "Written: IDs {{refs}}, memberships {{memberships}}",
+    "before": "Skriven: IDs {{refs}}Medlemskap {{memberships}}",
+    "after": "Skrivet: id:n {{refs}}, medlemskap {{memberships}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.rosterEvidence",
+    "source": "{{note}}; roster {{roster}}",
+    "before": "{{note}}; roster {{roster}}",
+    "after": "{{note}}; medlemslista {{roster}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.sameSpelling",
+    "source": "; this spelling matches several people in the database: {{names}}",
+    "before": "Denna stavning matchar flera personer i databasen: {{names}}",
+    "after": "; denna stavning matchar flera personer i databasen: {{names}}"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_agency_rosters.absentFromLedger",
+    "source": "{{count}} people on the roster are not in the database: {{names}}{{more}}",
+    "before": "{{count}} personer på roster finns inte i databasen: {{names}}{{more}}",
+    "after": "{{count}} personer i medlemslistan saknas i databasen: {{names}}{{more}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.description",
+    "source": "Fill in tag types, upload times, and video durations for rule34.xxx follow items",
+    "before": "Fyll i tagtyper, uppladdningstider och videovaraktigheter för regel34.xx följer objekt",
+    "after": "Fyll i taggtyper, uppladdningstider och videolängder för följda objekt från rule34.xxx"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.limitHelp",
+    "source": "Only process the first N items; 0 means all",
+    "before": "Behandla endast de första N-objekten; 0 betyder allt",
+    "after": "Behandla endast de första N objekten. 0 betyder alla."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.durationOnlyHelp",
+    "source": "Only fill missing mp4 durations: skip dapi, read only the file header, write only duration",
+    "before": "Fyll bara saknade mp4-längder: hoppa över dapi, läs bara filrubriken, skriv bara varaktighet",
+    "after": "Fyll endast i saknade mp4-längder. Hoppa över dapi, läs bara filhuvudet och skriv endast längden."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.pending",
+    "source": "rule34xxx: {{total}} items, {{done}} already written, {{pending}} to ask this run",
+    "before": "Regel34xxx: {{total}} Varor, {{done}} redan skriven, {{pending}} För att fråga denna runda",
+    "after": "rule34xxx: {{total}} objekt, {{done}} redan skrivna, {{pending}} att fråga vid denna körning"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.credentialUnavailable",
+    "source": "rule34xxx credentials unavailable: {{error}}",
+    "before": "Regel34xxx-uppgifter som inte är tillgängliga: {{error}}",
+    "after": "Inloggningsuppgifter för rule34xxx saknas: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.credentialMissing",
+    "source": "rule34xxx needs user_id and api_key; write them to peach-data/secrets/follow/rule34xxx.json",
+    "before": "regel34xxx behöver användar_id och api_key; skriv dem till persika-data/hemligheter/följ/rule34xxx.json",
+    "after": "rule34xxx kräver user_id och api_key. Skriv dem till peach-data/secrets/follow/rule34xxx.json"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.backup",
+    "source": "Backup: {{backup}}",
+    "before": "Backup: {{backup}}",
+    "after": "Säkerhetskopia: {{backup}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.rateLimited",
+    "source": "{{streak}} misses in a row; treating it as rate limiting and pausing {{seconds}} s",
+    "before": "{{streak}} saknas i rad; behandla det som räntebegränsning och pausning {{seconds}} s",
+    "after": "{{streak}} missar i följd. Behandlar det som hastighetsbegränsning och väntar {{seconds}} s."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.progress",
+    "source": "{{index}}/{{total}}: upload times {{publishedAt}}, durations {{duration}}, types {{types}}, not found {{missing}}",
+    "before": "{{index}}/{{total}}Uppladdningstider {{publishedAt}}Varaktigheter {{duration}}, typer {{types}}inte hittat {{missing}}",
+    "after": "{{index}}/{{total}}: uppladdningstider {{publishedAt}}, längder {{duration}}, typer {{types}}, hittades inte {{missing}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.summary",
+    "source": "upload times corrected {{publishedAt}}, durations filled {{duration}}, types filled {{types}}, not found {{missing}} → {{out}}",
+    "before": "Uppladdningstider korrigerade {{publishedAt}}Varaktigheter fyllda {{duration}}Typer fyllda {{types}}inte hittat {{missing}} → {{out}}",
+    "after": "Korrigerade uppladdningstider {{publishedAt}}, ifyllda längder {{duration}}, ifyllda typer {{types}}, hittades inte {{missing}} → {{out}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.written",
+    "source": "Written: {{summary}}; follow_item {{before}} → {{after}}",
+    "before": "Skriftligt: {{summary}}Följ_item {{before}} → {{after}}",
+    "after": "Skrivet: {{summary}}. follow_item {{before}} → {{after}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.notPostId",
+    "source": "external_id is not a post number",
+    "before": "extern_id är inte ett postnummer",
+    "after": "external_id är inte ett postnummer"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.noTagTypes",
+    "source": "dapi returned no tag types",
+    "before": "dapi återvände inga tagtyper",
+    "after": "dapi returnerade inga taggtyper"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.noCreatedAt",
+    "source": "dapi returned no created_at",
+    "before": "dapi återvände ingen skapad",
+    "after": "dapi returnerade inget created_at"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34_details.durationMissing",
+    "source": "Duration not found",
+    "before": "Varaktighet som inte hittats",
+    "after": "Längden hittades inte"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.description",
+    "source": "Record the characters that rule34video lists separately in follow items as character",
+    "before": "Spela in de tecken som regel34video listar separat i följande objekt som tecken",
+    "after": "Registrera de figurer som rule34video listar separat i följda objekt som character"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.pending",
+    "source": "rule34video items with recorded types: {{done}} settled last run, {{pending}} to ask this run",
+    "before": "Regel34video-objekt med inspelade typer: {{done}} Förbättrad sista loppet, {{pending}} För att fråga denna runda",
+    "after": "rule34video-objekt med registrerade typer: {{done}} avgjorda förra körningen, {{pending}} att fråga vid denna körning"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.backup",
+    "source": "Backup: {{backup}}",
+    "before": "Backup: {{backup}}",
+    "after": "Säkerhetskopia: {{backup}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.cooldown",
+    "source": "Rate limited; pausing {{wait}} s",
+    "before": "Betyget begränsat; paus {{wait}} s",
+    "after": "Hastighetsbegränsad. Väntar {{wait}} s."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.progress",
+    "source": "{{index}}/{{total}}: characters recorded on {{found}} items ({{names}} names), no change {{unchanged}}, not found {{missing}}",
+    "before": "{{index}}/{{total}}: tecken inspelade på {{found}} Varor (objekt){{names}} namn), ingen förändring {{unchanged}}inte hittat {{missing}}",
+    "after": "{{index}}/{{total}}: figurer registrerade på {{found}} objekt ({{names}} namn), oförändrade {{unchanged}}, hittades inte {{missing}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.summary",
+    "source": "characters recorded on {{found}} items ({{names}} names), no change {{unchanged}}, not found {{missing}}, skipped {{skipped}} → {{out}}",
+    "before": "tecken inspelade på {{found}} Varor (objekt){{names}} namn), ingen förändring {{unchanged}}inte hittat {{missing}}, hoppade över {{skipped}} → {{out}}",
+    "after": "Figurer registrerade på {{found}} objekt ({{names}} namn), oförändrade {{unchanged}}, hittades inte {{missing}}, överhoppade {{skipped}} → {{out}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_rule34video_characters.written",
+    "source": "Written: {{summary}}; follow_item {{before}} → {{after}}",
+    "before": "Skriftligt: {{summary}}Följ_item {{before}} → {{after}}",
+    "after": "Skrivet: {{summary}}. follow_item {{before}} → {{after}}"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.codesHelp",
+    "source": "Maximum codes with different prefixes to check per label",
+    "before": "Maximala koder med olika prefix för att kontrollera per etikett",
+    "after": "Högsta antal koder med olika prefix att kontrollera per etikett"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.depthHelp",
+    "source": "Maximum codes to try per prefix (only to replace 404s)",
+    "before": "Maximala koder för att prova per prefix (endast för att ersätta 404)",
+    "after": "Högsta antal koder att prova per prefix (endast för att ersätta 404-svar)"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.refreshHelp",
+    "source": "Ignore the cache and fetch again",
+    "before": "Ignorera cache och fetch igen",
+    "after": "Ignorera cachen och hämta igen"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.reviewRows",
+    "source": "Review rows",
+    "before": "Granska rader",
+    "after": "Granskningsrader"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.cached",
+    "source": "Cache hits",
+    "before": "Cache träffar",
+    "after": "Cacheträffar"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.description",
+    "source": "Look up the 製作商 field on javbus by video code and replace romanized label names with their original Japanese names.",
+    "before": "Titta upp fältet på javbus med videokod och ersätt romaniserade etikettnamn med sina ursprungliga japanska namn.",
+    "after": "Slå upp fältet 製作商 på javbus med videokoden och ersätt romaniserade etikettnamn med deras ursprungliga japanska namn."
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.makerKatakana",
+    "source": "Maker {{maker}} is all katakana; keeping the English name by rule ({{corroboration}})",
+    "before": "Maker {{maker}} är alla katakana; att hålla det engelska namnet i regel.{{corroboration}})",
+    "after": "Tillverkarnamnet {{maker}} är skrivet enbart med katakana. Behåller därför det engelska namnet enligt regeln ({{corroboration}})."
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.makerSame",
+    "source": "Maker matches the current name ({{corroboration}})",
+    "before": "Maker matchar det aktuella namnet ({{corroboration}})",
+    "after": "Tillverkarnamnet matchar det nuvarande namnet ({{corroboration}})"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.makerLatin",
+    "source": "Maker {{maker}} is also in Latin script and differs from the current name only in spelling ({{corroboration}})",
+    "before": "Maker {{maker}} är också i latinska manus och skiljer sig från det aktuella namnet endast i stavning ({{corroboration}})",
+    "after": "Tillverkarnamnet {{maker}} är också skrivet med latinska bokstäver och skiljer sig från det nuvarande namnet endast i stavningen ({{corroboration}})"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.makerFound",
+    "source": "Maker {{maker}} ({{corroboration}})",
+    "before": "Maker {{maker}} ({{corroboration}})",
+    "after": "Tillverkarnamn {{maker}} ({{corroboration}})"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.pageNoMaker",
+    "source": "{{code}}: the page has no maker field",
+    "before": "{{code}}Sidan har inget tillverkarfält",
+    "after": "{{code}}: sidan saknar tillverkarfält"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_studio_names.noJavCodes",
+    "source": "No JAV codes in the database; not part of the code system",
+    "before": "Inga JAV-koder i databasen; inte en del av kodsystemet",
+    "after": "Inga JAV-koder i databasen. Ingår inte i kodsystemet."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_kmib.fetchHelp",
+    "source": "Fetch missing snapshots online",
+    "before": "Fetch saknas snapshots online",
+    "after": "Hämta saknade ögonblicksbilder online"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_kmib.refreshHelp",
+    "source": "With --fetch, fetch existing detail pages again",
+    "before": "Med --fetch hämtas befintliga detaljsidor på nytt",
+    "after": "Med --fetch hämtas befintliga detaljsidor igen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_kmib.intervalHelp",
+    "source": "Seconds between requests to the same host",
+    "before": "Andra mellan förfrågningar till samma värd",
+    "after": "Sekunder mellan förfrågningar till samma värd"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_kmib.applyHelp",
+    "source": "Write to the database and generated files (backs up first)",
+    "before": "Skriv till databasen och genererade filer (backs up first)",
+    "after": "Skriv till databasen och genererade filer (säkerhetskopierar först)"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_kmib.blocked",
+    "source": "Stopped: the site refused access ({{exc}}); snapshots already saved are kept",
+    "before": "Stoppad: Webbplatsen vägrade åtkomst (webbplatsen vägrade åtkomst){{exc}}); ögonblicksbilder som redan sparats hålls",
+    "after": "Stoppat: webbplatsen nekade åtkomst ({{exc}}). Redan sparade ögonblicksbilder behålls."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_kmib.description",
+    "source": "Fetch from the official Korean MIB site (k-mib.com): video metadata, covers, performer avatars, label logos, and official site links.",
+    "before": "Fånga från den officiella koreanska MIB-webbplatsen (k-mib.com): video metadata, covers, performer avatars, etikettlogotyper och officiella webbplatslänkar.",
+    "after": "Hämta från den officiella koreanska MIB-webbplatsen (k-mib.com): videometadata, omslag, artistavatarer, etikettlogotyper och länkar till officiella webbplatser."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.description",
+    "source": "Record javdb actor IDs and minnano-av actress IDs as entity_external_ref",
+    "before": "Record javdb aktör ID och minnano-av skådespelerskan IDs som entity_external_ref",
+    "after": "Registrera javdb-aktörs-id:n och minnano-av-skådespelerske-id:n som entity_external_ref"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.outHelp",
+    "source": "Where to write the review CSV",
+    "before": "Var man skriver recensionen CSV",
+    "after": "Var gransknings-CSV:n ska skrivas"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.javdbCacheHelp",
+    "source": "javdb page cache directory",
+    "before": "Javdb page cache katalog",
+    "after": "Katalog för cachade javdb-sidor"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.csvHelp",
+    "source": "Review CSV with entity_id and actor_id / actress_id; repeatable",
+    "before": "Granska CSV med entity_id och actor_id / actress_id; repeatable",
+    "after": "Gransknings-CSV med entity_id och actor_id / actress_id. Kan anges flera gånger."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.candidates",
+    "source": "External entry ID candidates: {{count}} rows, review CSV: {{out}}",
+    "before": "Externa ID-kandidater: {{count}} rader, recension CSV: {{out}}",
+    "after": "Kandidater till externa post-id:n: {{count}} rader, gransknings-CSV: {{out}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.written",
+    "source": "Planned {{planned}}, written {{written}} entity_external_ref rows; integrity_check={{integrity}}, foreign key violations {{violations}}",
+    "before": "Planerade {{planned}}, skriven {{written}} Entity_external_ref rader; Integrity_check={{integrity}}utländska viktiga kränkningar {{violations}}",
+    "after": "Planerade {{planned}}, skrev {{written}} entity_external_ref-rader. integrity_check={{integrity}}, överträdelser av främmande nycklar {{violations}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.pageCache",
+    "source": "javdb page cache {{cache}}",
+    "before": "Javdb page cache {{cache}}",
+    "after": "Cache för javdb-sidor {{cache}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.searchCache",
+    "source": "javdb search page cache {{cache}}",
+    "before": "Javdb Sök Sidan Cache {{cache}}",
+    "after": "Cache för javdb-söksidor {{cache}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.notPerformer",
+    "source": "This entity in the database is not an actress",
+    "before": "Denna enhet i databasen är inte en skådespelerska",
+    "after": "Denna entitet i databasen är inte en skådespelerska"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.idClaimed",
+    "source": "The same ID matches {{count}} entities: {{entities}}",
+    "before": "Samma ID-matcher {{count}} Entiteter: {{entities}}",
+    "after": "Samma id matchar {{count}} entiteter: {{entities}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.fc2Only",
+    "source": "No JAV directory ID; all {{count}} videos with a code are FC2",
+    "before": "Inget JAV-katalog-ID; allt {{count}} Videor med en kod är FC2",
+    "after": "Inget JAV-katalog-id. Alla {{count}} videor med kod är FC2."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_performer_entry_ids.severalCards",
+    "source": "More than one person's card matches: {{ids}}",
+    "before": "Mer än en persons kortmatcher: {{ids}}",
+    "after": "Fler än en persons kort matchar: {{ids}}"
+  },
+  {
+    "component": "dev",
+    "key": ".find_ads.scanned",
+    "source": "Scanned {{scanned}} videos",
+    "before": "Scanned {{scanned}} videor",
+    "after": "Skannade {{scanned}} videor"
+  },
+  {
+    "component": "dev",
+    "key": ".find_ads.matched",
+    "source": "Matched {{count}}, {{size}} GB in total",
+    "before": "Matched {{count}}, {{size}} GB totalt",
+    "after": "Matchade {{count}}, totalt {{size}} GB"
+  },
+  {
+    "component": "dev",
+    "key": ".find_ads.hits",
+    "source": "\nRule breakdown: {{hits}}",
+    "before": "\nRule breakdown: {{hits}}",
+    "after": "\nFördelning per regel: {{hits}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.description",
+    "source": "Fill in the intrinsic width and height of followed images",
+    "before": "Fyll i den inneboende bredden och höjden av följt bilder",
+    "after": "Fyll i de följda bildernas faktiska bredd och höjd"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.archivesHelp",
+    "source": "Root of the raw response archives (one subdirectory per source)",
+    "before": "Rot av råvaruarkiv (en underkatalog per källa)",
+    "after": "Rotkatalog för arkiv med råa svar (en underkatalog per källa)"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.modeHelp",
+    "source": "archives: only check archives; probe: only send requests; by default both",
+    "before": "arkiv: endast kontrollera arkiv; sond: skicka endast förfrågningar; som standard båda",
+    "after": "archives: kontrollera endast arkiv. probe: skicka endast förfrågningar. Som standard båda."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.providerHelp",
+    "source": "Only process these sources; repeatable",
+    "before": "Behandla endast dessa källor; repeterbara",
+    "after": "Behandla endast dessa källor. Kan anges flera gånger."
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.pending",
+    "source": "{{items}} follow items, {{targets}} images missing dimensions",
+    "before": "{{items}} följa artiklar, {{targets}} bilder som saknas dimensioner",
+    "after": "{{items}} följda objekt, {{targets}} bilder saknar mått"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.archived",
+    "source": "{{count}} rule34.xxx posts with dimensions in the archives",
+    "before": "{{count}} regel34.xxx inlägg med dimensioner i arkiven",
+    "after": "{{count}} rule34.xxx-inlägg med mått i arkiven"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.found",
+    "source": "Found {{found}}/{{total}} images → {{out}}",
+    "before": "Hittad {{found}}/{{total}} Bilder → {{out}}",
+    "after": "Hittade {{found}}/{{total}} bilder → {{out}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.written",
+    "source": "Written {{written}} images; follow_item {{before}} → {{after}}",
+    "before": "Skriftligt {{written}} Bilder; follow_item {{before}} → {{after}}",
+    "after": "Skrev {{written}} bilder. follow_item {{before}} → {{after}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.viaThumbnail",
+    "source": "thumbnail",
+    "before": "Tumbnail",
+    "after": "miniatyrbild"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.viaMediaUrl",
+    "source": "media URL",
+    "before": "Media URL",
+    "after": "mediewebbadress"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.resolverRefused",
+    "source": "Resolver refused: {{error}}",
+    "before": "Resolver vägrade: {{error}}",
+    "after": "Uppslaget nekades: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.noAddress",
+    "source": "No URL to ask",
+    "before": "Ingen URL för att fråga",
+    "after": "Ingen webbadress att fråga"
+  },
+  {
+    "component": "dev",
+    "key": ".backfill_follow_image_dims.alreadySized",
+    "source": "Already has dimensions; unchanged",
+    "before": "Redan har dimensioner, oförändrade",
+    "after": "Har redan mått. Oförändrat."
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.rawHelp",
+    "source": "Raw comment archive, so a later parsing change does not need a re-crawl",
+    "before": "Rå kommentar arkiv, så en senare parsing förändring behöver inte en omkrypning",
+    "after": "Arkiv med råa kommentarer, så att en senare ändring av tolkningen inte kräver en ny genomsökning"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.metadataLogHelp",
+    "source": "Unified metadata review candidates for titles and tags",
+    "before": "Unified metadata review kandidater för titlar och taggar",
+    "after": "Enhetliga metadatakandidater för granskning av titlar och taggar"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.rebuilt",
+    "source": "Done: {{count}} FC2 metadata field candidates -> {{metadataLog}}",
+    "before": "Done: {{count}} FC2 metadatafältkandidater -> {{metadataLog}}",
+    "after": "Klart: {{count}} FC2-kandidater för metadatafält -> {{metadataLog}}"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.pending",
+    "source": "{{count}} FC2 videos to fetch",
+    "before": "{{count}} FC2-videor till fetch",
+    "after": "{{count}} FC2-videor att hämta"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.missed",
+    "source": "[{{index}}/{{total}}] Not found {{code}}: {{reason}}",
+    "before": "[{{index}}/{{total}}] Inte hittat {{code}}: {{reason}}",
+    "after": "[{{index}}/{{total}}] Hittades inte: {{code}}. {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.collection",
+    "source": "compilation",
+    "before": "sammanställning",
+    "after": "samling"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.noPerformers",
+    "source": "no performer marks",
+    "before": "Ingen artist märker",
+    "after": "inga artistmarkeringar"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.done",
+    "source": "Done: found {{hit}}, not found {{miss}} -> {{log}}",
+    "before": "Done: hittad {{hit}}inte hittat {{miss}} -> {{log}}",
+    "after": "Klart: hittade {{hit}}, hittade inte {{miss}} -> {{log}}"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.harvested",
+    "source": "Comments yielded {{count}} video_ids, {{extra}} of them not in the library yet -> {{harvest}}",
+    "before": "Kommentarer avkastade {{count}} video_ids, {{extra}} inte i biblioteket än -> {{harvest}}",
+    "after": "Kommentarerna gav {{count}} video_ids, varav {{extra}} ännu inte finns i biblioteket -> {{harvest}}"
+  },
+  {
+    "component": "dev",
+    "key": ".fetch_fc2_metadata.collectionNote",
+    "source": "Collection of {{count}} independent parts; no cover issued",
+    "before": "Insamling av {{count}} oberoende delar; inget täcke utfärdat",
+    "after": "Samling med {{count}} fristående delar. Inget omslag tilldelas."
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.labelNotFound",
+    "source": "Label \"{{label}}\" not found in the database, or its alias collides",
+    "before": "Etikett \"{{label}}inte finns i databasen, eller dess alias kolliderar",
+    "after": "Etiketten \"{{label}}\" hittades inte i databasen eller så kolliderar dess alias"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.loop",
+    "source": "Following the parents leads back to this label: a cycle",
+    "before": "Efter föräldrarna leder tillbaka till denna etikett: en cykel",
+    "after": "Föräldralänkarna leder tillbaka till denna etikett: en cykel"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.alreadySet",
+    "source": "Already this studio; skipped",
+    "before": "Redan denna studio, hoppad",
+    "after": "Redan denna studio. Hoppar över."
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.reassigned",
+    "source": "Reassigned: studio entity {{current}} → {{studio}}",
+    "before": "Reassigned: Studio Entity {{current}} → {{studio}}",
+    "after": "Omtilldelad: studioentitet {{current}} → {{studio}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.created",
+    "source": "New entities: {{names}}",
+    "before": "Nya enheter: {{names}}",
+    "after": "Nya entiteter: {{names}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.inputHelp",
+    "source": "Review CSV: label,maker,evidence",
+    "before": "Recension CSV: etikett,maker,evidence",
+    "after": "Gransknings-CSV: label,maker,evidence"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.createMakersHelp",
+    "source": "Create the studio entity when the database has none",
+    "before": "Skapa studioenheten när databasen inte har någon",
+    "after": "Skapa studioentiteten när den saknas i databasen"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.backedUp",
+    "source": "Backed up: {{backup}}",
+    "before": "Backed up: {{backup}}",
+    "after": "Säkerhetskopierat: {{backup}}"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.inputRows",
+    "source": "Input",
+    "before": "Input",
+    "after": "Indata"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.skipped",
+    "source": "Skipped",
+    "before": "Skipped",
+    "after": "Överhoppade"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.before",
+    "source": "label_maker before write",
+    "before": "etikett_maker innan du skriver",
+    "after": "label_maker före skrivning"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.written",
+    "source": "Written",
+    "before": "Skriftligt",
+    "after": "Skrivna"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.after",
+    "source": "label_maker after write",
+    "before": "etikett_maker efter skrivande",
+    "after": "label_maker efter skrivning"
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.checkMismatch",
+    "source": "[warn] Row delta, integrity, or foreign keys differ from what was expected; check manually",
+    "before": "[Varning] Row delta, integritet eller utländska nycklar skiljer sig från vad som förväntades; kontrollera manuellt",
+    "after": "[varning] Radskillnaden, integriteten eller de främmande nycklarna avviker från det förväntade. Kontrollera manuellt."
+  },
+  {
+    "component": "dev",
+    "key": ".install_label_makers.description",
+    "source": "Install reviewed \"which studio a label belongs to\" data into the database's `label_maker` (ADR-0049).",
+    "before": "Installera granskad \"vilket studio en etikett tillhör\" data i databasen `label_maker` (ADR-0049).",
+    "after": "Installera granskade uppgifter om vilken studio en etikett tillhör i databasens `label_maker` (ADR-0049)."
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.sampleMetavar",
+    "source": "source:code",
+    "before": "Källa: Code",
+    "after": "källa:kod"
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.secretsHelp",
+    "source": "secrets root with credentials and proxy settings; read-only",
+    "before": "hemligheter rot med referenser och proxy inställningar; läs-bara",
+    "after": "Rotkatalog med hemligheter, inloggningsuppgifter och proxyinställningar. Endast läsning."
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.updateHelp",
+    "source": "Record again even when a recording exists",
+    "before": "Registrera igen även när en inspelning existerar",
+    "after": "Spela in igen även om en inspelning finns"
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.noteHelp",
+    "source": "Scenario note written into the recording",
+    "before": "Scenario note skriven i inspelningen",
+    "after": "Scenarionotering som skrivs till inspelningen"
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.badSample",
+    "source": "Cannot parse {{sample}}: write it as \"source:code\", with source one of {{sources}}",
+    "before": "Kan inte parse {{sample}}Skriv det som \"källa: kod\", med källa en av {{sources}}",
+    "after": "Kan inte tolka {{sample}}. Skriv det som \"source:code\" med en av följande källor: {{sources}}"
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.description",
+    "source": "Record source replay fixtures over the network: run one real `query` for one site and one code, and save the interactions to `tests/fixtures/source-replay/`.",
+    "before": "Record source replay fixturer över nätverket: kör en riktig `query` för en webbplats och en kod, och spara interaktionerna till `tests/fixtures/source-replay/`.",
+    "after": "Spela in testdata för återspelning av källor via nätverket. Kör en riktig `query` för en webbplats och en kod och spara interaktionerna i `tests/fixtures/source-replay/`."
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.credentialInUrl",
+    "source": "Credentials appear in a request URL",
+    "before": "Krediter visas i en begäran URL",
+    "after": "Inloggningsuppgifter förekommer i en förfrågningsadress"
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.credentialParsed",
+    "source": "Parsing changed after replacing credentials; a credential value reached a parsed field",
+    "before": "Parsing ändrades efter att ha ersatt referenser; ett referensvärde nådde ett parsed fält",
+    "after": "Tolkningen ändrades när inloggningsuppgifterna ersattes. Ett värde från uppgifterna nådde ett tolkat fält."
+  },
+  {
+    "component": "dev",
+    "key": ".record_source_fixtures.secretsLeft",
+    "source": "The recording still contains credentials or a local path",
+    "before": "Inspelningen innehåller fortfarande referenser eller en lokal väg",
+    "after": "Inspelningen innehåller fortfarande inloggningsuppgifter eller en lokal sökväg"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.inputHelp",
+    "source": "CSV with studio and site columns",
+    "before": "CSV med studio och plats kolumner",
+    "after": "CSV med kolumnerna studio och site"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.dbHelp",
+    "source": "Read label official sites from the database, read-only",
+    "before": "Läs etikett officiella webbplatser från databasen, läsbara",
+    "after": "Läs etiketternas officiella webbplatser från databasen, endast läsning"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.reviewOutputHelp",
+    "source": "Links to review; after confirming ownership, hand it to install_entity_links.py",
+    "before": "Länkar att granska; efter att ha bekräftat ägande, lämna den till install_entity_links.py",
+    "after": "Länkar att granska. Lämna dem till install_entity_links.py när ägarskapet har bekräftats."
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.resumeHelp",
+    "source": "Reuse rows with account evidence; empty results and failures are checked again",
+    "before": "Återanvänd rader med kontobevis; tomma resultat och fel kontrolleras igen",
+    "after": "Återanvänd rader med kontobelägg. Tomma resultat och fel kontrolleras igen."
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.overwritesSource",
+    "source": "Output files must not overwrite the input file or the database",
+    "before": "Utgångsfiler får inte överskriva inmatningsfilen eller databasen",
+    "after": "Utdatafilerna får inte skriva över indatafilen eller databasen"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.samePaths",
+    "source": "The scan table and the review table must use different paths",
+    "before": "Skanningsbordet och översynsbordet måste använda olika vägar",
+    "after": "Skanningstabellen och granskningstabellen måste ha olika sökvägar"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.notFound",
+    "source": "Not found",
+    "before": "Inte hittat",
+    "after": "Hittades inte"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.ageGates",
+    "source": "Age gates passed: {{count}}",
+    "before": "Åldersportar passerade: {{count}}",
+    "after": "Godkända ålderskontroller: {{count}}"
+  },
+  {
+    "component": "dev",
+    "key": ".find_studio_socials.missedOffsite",
+    "source": "Not found: redirected off the official domain",
+    "before": "Inte hittat: omdirigerad från den officiella domänen",
+    "after": "Hittades inte: omdirigerades från den officiella domänen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.notUnique",
+    "source": "Not found: the search page has no unique match; needs review",
+    "before": "Inte hittat: söksidan har ingen unik match; behöver granska",
+    "after": "Hittades inte: söksidan har ingen entydig matchning. Behöver granskas."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.foundLinks",
+    "source": "Matched actress{{foundId}}, {{count}} external links",
+    "before": "Matchad skådespelerska{{foundId}}, {{count}} externa länkar",
+    "after": "Matchade skådespelerska{{foundId}}, {{count}} externa länkar"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.foundNoLinks",
+    "source": "Matched actress{{foundId}}; the profile table has no external links",
+    "before": "Matchad skådespelerska{{foundId}}Profiltabellen har inga externa länkar",
+    "after": "Matchade skådespelerska{{foundId}}. Profiltabellen saknar externa länkar."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.dbHelp",
+    "source": "Database path",
+    "before": "Databasväg",
+    "after": "Databassökväg"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.pending",
+    "source": "{{count}} performers to check",
+    "before": "{{count}} artister för att kontrollera",
+    "after": "{{count}} artister att kontrollera"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.linkRows",
+    "source": "Link rows",
+    "before": "Länk rader",
+    "after": "Länkrader"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.description",
+    "source": "Fetch actresses' social media and agency links from minnano-av.\n\nThe \"refer to beeg's social links\" the user asked for has no source in the database: the Stash import ran long ago,\nand 567 performers brought along only 2 URLs, because the local Stash never stored those fields. minnano-av is\ncurrently the only entry point that leads from an actress's name to social media and agencies;\n`docs/reference-snapshots/minnano-av-official-portraits.md` records exactly this, and the \"search form for locating\na page from an actress's name\" in that record was marked as not fetched at the time; this script obtains it.\n\n**Only redirects are trusted.** `search_result.php?search_scope=actress&search_word=<name>` has three outcomes: a\nunique match redirects to `actressNNN.html`; multiple matches or no match both stay on the search page, titled\n「「<query>」のAV女優検索結果」. The search page body also contains a pile of `actressNNN.html` links, which are\n\"related actresses\"; parsing the body would attach someone else's social media to this person. The signal is only in\nthe final URL.\n\nThe profile table looks like `<td><span>label</span><p>value</p></td>`. Internal links are relative paths\n(`actress_list.php?...`) and external links are absolute URLs; that is how external links are told apart, without\nguessing the set of labels.\n",
+    "before": "Fetch skådespelerskor sociala medier och byrå länkar från minnano-av.\n\n\"Hänvisning till beegs sociala länkar\" som användaren bad om har ingen källa i databasen: Stash-importen sprang för länge sedan.\n567 artister tog med sig endast 2 webbadresser, eftersom den lokala stashen aldrig lagrade dessa fält. minnano-av är\nför närvarande den enda ingångspunkt som leder från en skådespelers namn till sociala medier och byråer.\n`docs/reference-snapshots/minnano-av-official-portraits.md` registrerar exakt detta, och \"sökformen för lokalisering\nen sida från en skådespelers namn i det rekordet markerades som inte hämtade vid den tiden; detta manus erhåller det.\n\n**Endast omdirigeringar är pålitliga.** `search_result.php?search_scope=actress&search_word=<name>` har tre resultat: en\nunika match omdirigeringar till `actressNNN.html`flera matcher eller ingen matchning stannar båda på söksidan, med titeln\n「「<query>Söksidan kroppen innehåller också en hög av `actressNNN.html` länkar, som är\n\"relaterade skådespelerskor\"; parsing kroppen skulle fästa någon annans sociala medier till denna person. Signalen är endast i\nDen sista URL.\n\nProfiltabellen ser ut `<td><span>label</span><p>value</p></td>`Interna länkar är relativa vägar\n(`actress_list.php?...`) och externa länkar är absoluta webbadresser; det är så externa länkar berättas ifrån varandra, utan\nGissa uppsättningen av etiketter.\n",
+    "after": "Hämta länkar till sociala medier och byråer för skådespelerskor från minnano-av.\n\nUppgiften att ”hänvisa till beegs sociala länkar” som användaren bad om saknar källa i databasen. Stash-importen gjordes för länge sedan\noch 567 artister fick med sig bara 2 adresser eftersom den lokala Stash-installationen aldrig lagrade dessa fält. minnano-av är\nför närvarande den enda ingången från en skådespelerskas namn till sociala medier och byråer.\n`docs/reference-snapshots/minnano-av-official-portraits.md` dokumenterar just detta. Där markerades ”sökformuläret för att hitta\nen sida utifrån en skådespelerskas namn” som ännu inte hämtat. Det här skriptet hämtar det.\n\n**Endast omdirigeringar är tillförlitliga.** `search_result.php?search_scope=actress&search_word=<name>` har tre möjliga utfall. En\nentydig matchning omdirigerar till `actressNNN.html`. Flera eller inga matchningar stannar på söksidan med titeln\n「「<query>」のAV女優検索結果」. Söksidans innehåll har också många länkar till `actressNNN.html` för\n”relaterade skådespelerskor”. Om innehållet tolkades skulle någon annans sociala medier kopplas till personen. Signalen finns endast i\nden slutliga adressen.\n\nProfiltabellen ser ut som `<td><span>label</span><p>value</p></td>`. Interna länkar är relativa sökvägar\n(`actress_list.php?...`) och externa länkar är absoluta adresser. Så skiljs externa länkar åt utan att\netiketterna behöver gissas.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_performer_links.triedNames",
+    "source": "{{note}} (tried {{names}})",
+    "before": "{{note}} (Trädda {{names}})",
+    "after": "{{note}} (provade {{names}})"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.description",
+    "source": "Localize actress names in the code system using the Chinese-Japanese mapping",
+    "before": "Lokalisera skådespelerskans namn i kodsystemet med den kinesisk-japanska kartläggningen",
+    "after": "Lokalisera skådespelerskornas namn i kodsystemet med den kinesisk-japanska mappningen"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.onlyHelp",
+    "source": "Only process this entity ID; repeatable; a mapping merge group must be named in full",
+    "before": "Behandla endast detta enhets-ID; repeterbar; en kartläggning sammanslagning grupp måste namnges i sin helhet",
+    "after": "Behandla endast detta entitets-id. Kan anges flera gånger. En grupp som ska slås samman enligt mappningen måste anges i sin helhet."
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.acceptHelp",
+    "source": "Comma-separated verdict names, copied from the CSV verdict column; only ok by default",
+    "before": "Komma-separerade domsnamn, kopierade från CSV-verdict-kolumnen; endast ok som standard",
+    "after": "Kommaseparerade bedömningsnamn från CSV-filens verdict-kolumn. Som standard endast ok."
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.audited",
+    "source": "Audited {{count}} performers; review CSV: {{reviewCsv}}",
+    "before": "Auditerad {{count}} artister; recensera CSV: {{reviewCsv}}",
+    "after": "Granskade {{count}} artister. Gransknings-CSV: {{reviewCsv}}"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.notWritten",
+    "source": "  Ledger not written (add --apply --backup to write)",
+    "before": "  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)",
+    "after": "Förteckningen skrevs inte (lägg till --apply --backup för att skriva)"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.backedUp",
+    "source": "  Backed up to {{backup}}",
+    "before": "  Backed up för att {{backup}}",
+    "after": "Säkerhetskopierat till {{backup}}"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.results",
+    "source": "  Write results:",
+    "before": "  Skriv resultat:",
+    "after": "Skrivresultat:"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.checks",
+    "source": "  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}",
+    "before": "  Integrity_check={{integrity}}Utländska_key_check={{foreignKeys}}",
+    "after": "  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}"
+  },
+  {
+    "component": "dev",
+    "key": ".localize_performer_names.twoMappings",
+    "source": "Give only one of the two mappings: mixing them makes it unclear which one the alias source records",
+    "before": "Ge bara en av de två kartläggningarna: blanda dem gör det oklart vilken som alias källregister",
+    "after": "Ange endast en av de två mappningarna. Om de blandas blir det oklart vilken alias-källan registrerar."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.codesHelp",
+    "source": "Maximum codes to use as entry points per person",
+    "before": "Maximala koder som ska användas som ingångspunkter per person",
+    "after": "Högsta antal koder att använda som ingångspunkter per person"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.onlyHelp",
+    "source": "Only check these entity_ids (comma-separated), for a small trial batch",
+    "before": "Kontrollera endast dessa entity_ids (komma-separerade), för en liten provsats",
+    "after": "Kontrollera endast dessa entity_ids (kommaseparerade) för en liten provomgång"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.refreshHelp",
+    "source": "Ignore the cache and fetch again",
+    "before": "Ignorera cache och fetch igen",
+    "after": "Ignorera cachen och hämta igen"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.reviewRows",
+    "source": "Review rows",
+    "before": "Granska rader",
+    "after": "Granskningsrader"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.cached",
+    "source": "Cache hits",
+    "before": "Cache träffar",
+    "after": "Cacheträffar"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.retried",
+    "source": "Retries",
+    "before": "Retries",
+    "after": "Nya försök"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.description",
+    "source": "Fetch actresses' Japanese names and alias candidates from javdatabase, using the database's own codes as entry points.",
+    "before": "Fånga skådespelerskor japanska namn och alias kandidater från javdatabasen, med hjälp av databasens egna koder som postpunkter.",
+    "after": "Hämta skådespelerskornas japanska namn och aliaskandidater från javdatabase med databasens egna koder som ingångspunkter"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.noCodes",
+    "source": "No JAV code in the database to start from",
+    "before": "Ingen JAV-kod i databasen för att starta från",
+    "after": "Ingen JAV-kod i databasen att utgå från"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_javdatabase_names.noIdolLinks",
+    "source": "{{code}}: the video page has no idol links",
+    "before": "{{code}}Videosidan har inga idollänkar",
+    "after": "{{code}}: videosidan saknar idollänkar"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_maker_directories.logoRootHelp",
+    "source": "When given, mark on the review file what each label currently has in both slots",
+    "before": "När det ges, markera på granskningsfilen vad varje etikett för närvarande har i båda slotsen",
+    "after": "Om detta anges, markera i granskningsfilen vad varje etikett för närvarande har i båda platserna"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_maker_directories.directoryHelp",
+    "source": "Only run these directories; all when omitted",
+    "before": "Endast köra dessa kataloger; allt när utelämnas",
+    "after": "Kör endast dessa kataloger. Alla om inget anges."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_maker_directories.matchedOnlyHelp",
+    "source": "Only output entries matched to the database; by default unmatched ones are included too, as ready sources for import",
+    "before": "Endast utgångsposter som matchas till databasen; som standard oöverträffade ingår också, som färdiga källor för import.",
+    "after": "Mata endast ut poster som matchar databasen. Som standard inkluderas även omatchade poster som källor färdiga för import."
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_maker_directories.directories",
+    "source": "Directories",
+    "before": "Regissör",
+    "after": "Kataloger"
+  },
+  {
+    "component": "dev",
+    "key": ".harvest_maker_directories.matched",
+    "source": "Matched to database",
+    "before": "Matchad till databas",
+    "after": "Matchade databasen"
   }
 ]
