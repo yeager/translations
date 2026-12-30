@@ -1,31 +1,16 @@
 diff --git a/public/locales/sv/common.json b/public/locales/sv/common.json
-index c2602f0..125aa7f 100644
+index c2602f0..862866f 100644
 --- a/public/locales/sv/common.json
 +++ b/public/locales/sv/common.json
-@@ -1,1311 +1,1311 @@
- {
--    "common": {
--        "bytes": "{{value, bytes}}",
--        "bits": "{{value, bytes(bits: true)}}",
--        "bbytes": "{{value, bytes(binary: true)}}",
--        "bbits": "{{value, bytes(bits: true; binary: true)}}",
--        "byterate": "{{value, rate(bits: false)}}",
--        "bibyterate": "{{value, rate(bits: false; binary: true)}}",
--        "bitrate": "{{value, rate(bits: true)}}",
--        "bibitrate": "{{value, rate(bits: true; binary: true)}}",
--        "percent": "{{value, percent}}",
--        "number": "{{value, number}}",
--        "ms": "{{value, number}}",
--        "date": "{{value, date}}",
--        "relativeDate": "{{value, relativeDate}}",
--        "duration": "{{value, duration}}",
--        "months": "mån",
--        "days": "d",
--        "hours": "h",
+@@ -17,436 +17,436 @@
+         "months": "mån",
+         "days": "d",
+         "hours": "h",
 -        "minutes": "m",
--        "seconds": "s"
--    },
--    "auth": {
++        "minutes": "min",
+         "seconds": "s"
+     },
+     "auth": {
 -        "signout": "Sign out",
 -        "loginRequired": "Login Required",
 -        "loginDescription": "Login to view your dashboard.",
@@ -36,61 +21,91 @@ index c2602f0..125aa7f 100644
 -        "invalidPassword": "Invalid password. Please try again.",
 -        "authenticationError": "Authentication error",
 -        "authenticationErrorDescription": "Auth is disabled or misconfigured."
--    },
--    "widget": {
++        "signout": "Logga ut",
++        "loginRequired": "Inloggning krävs",
++        "loginDescription": "Logga in för att se instrumentpanelen.",
++        "signIn": "Logga in",
++        "password": "Lösenord",
++        "loginVia": "Logga in via {{provider}}",
++        "redirecting": "Omdirigerar till {{provider}}",
++        "invalidPassword": "Ogiltigt lösenord. Försök igen.",
++        "authenticationError": "Autentiseringsfel",
++        "authenticationErrorDescription": "Autentisering är inaktiverad eller felkonfigurerad."
+     },
+     "widget": {
 -        "missing_type": "Saknar Widget-typ: {{type}}",
--        "api_error": "API-fel",
--        "information": "Information",
--        "status": "Status",
--        "url": "URL",
++        "missing_type": "Widgettyp saknas: {{type}}",
+         "api_error": "API-fel",
+         "information": "Information",
+         "status": "Status",
+         "url": "URL",
 -        "raw_error": "Raw Error",
 -        "response_data": "Response Data"
--    },
--    "weather": {
--        "current": "Nuvarande plats",
--        "allow": "Klicka för att tillåta",
--        "updating": "Uppdaterar",
++        "raw_error": "Rått felmeddelande",
++        "response_data": "Svarsdata"
+     },
+     "weather": {
+         "current": "Nuvarande plats",
+         "allow": "Klicka för att tillåta",
+         "updating": "Uppdaterar",
 -        "wait": "Vänligen vänta"
--    },
--    "search": {
--        "placeholder": "Sök…",
++        "wait": "Vänta"
+     },
+     "search": {
+         "placeholder": "Sök…",
 -        "provider": "Search engine: {{name}}",
 -        "select_provider": "Select search engine"
--    },
--    "resources": {
--        "cpu": "CPU",
--        "mem": "MEM",
++        "provider": "Sökmotor: {{name}}",
++        "select_provider": "Välj sökmotor"
+     },
+     "resources": {
+         "cpu": "CPU",
+         "mem": "MEM",
 -        "total": "Total",
--        "free": "Ledigt",
--        "used": "Använt",
++        "total": "Totalt",
+         "free": "Ledigt",
+         "used": "Använt",
 -        "load": "Laddar",
--        "temp": "TEMP",
++        "load": "Belastning",
+         "temp": "TEMP",
 -        "max": "Max",
 -        "uptime": "UP"
--    },
--    "unifi": {
--        "users": "Användare",
++        "max": "Max.",
++        "uptime": "Upptid"
+     },
+     "unifi": {
+         "users": "Användare",
 -        "uptime": "Uptime",
--        "days": "Dagar",
--        "wan": "WAN",
--        "lan": "LAN",
--        "wlan": "WLAN",
--        "devices": "Enheter",
++        "uptime": "Upptid",
+         "days": "Dagar",
+         "wan": "WAN",
+         "lan": "LAN",
+         "wlan": "WLAN",
+         "devices": "Enheter",
 -        "lan_devices": "LAN Devices",
 -        "wlan_devices": "WLAN Devices",
--        "lan_users": "LAN-användare",
--        "wlan_users": "WLAN-användare",
++        "lan_devices": "LAN-enheter",
++        "wlan_devices": "WLAN-enheter",
+         "lan_users": "LAN-användare",
+         "wlan_users": "WLAN-användare",
 -        "up": "UP",
 -        "down": "MOTTAGIT",
 -        "wait": "Please wait",
 -        "empty_data": "Subsystem status unknown"
--    },
--    "unifi_drive": {
++        "up": "UPPE",
++        "down": "NERE",
++        "wait": "Vänta",
++        "empty_data": "Undersystemstatus okänd"
+     },
+     "unifi_drive": {
 -        "healthy": "Healthy",
 -        "degraded": "Degraded",
 -        "no_data": "No storage data available"
--    },
--    "duplicati": {
++        "healthy": "Fungerar",
++        "degraded": "Nedsatt funktion",
++        "no_data": "Inga lagringsdata tillgängliga"
+     },
+     "duplicati": {
 -        "jobs": "Jobs",
 -        "stored": "Stored",
 -        "lastBackup": "Last Run",
@@ -98,14 +113,22 @@ index c2602f0..125aa7f 100644
 -        "running": "Running",
 -        "warnings": "Warnings",
 -        "errors": "Errors"
--    },
--    "docker": {
--        "rx": "RX",
--        "tx": "TX",
--        "mem": "MEM",
--        "cpu": "CPU",
++        "jobs": "Jobb",
++        "stored": "Lagrad",
++        "lastBackup": "Senaste körning",
++        "nextRun": "Nästa körning",
++        "running": "Körs",
++        "warnings": "Varningar",
++        "errors": "Fel"
+     },
+     "docker": {
+         "rx": "RX",
+         "tx": "TX",
+         "mem": "MEM",
+         "cpu": "CPU",
 -        "running": "Running",
--        "offline": "Offline",
++        "running": "Körs",
+         "offline": "Offline",
 -        "error": "Error",
 -        "unknown": "Unknown",
 -        "healthy": "Healthy",
@@ -119,33 +142,60 @@ index c2602f0..125aa7f 100644
 -        "restarting": "Restarting",
 -        "removing": "Removing",
 -        "dead": "Dead"
--    },
--    "ping": {
++        "error": "Fel",
++        "unknown": "Okänd",
++        "healthy": "Fungerar",
++        "starting": "Startar",
++        "unhealthy": "Fungerar inte",
++        "not_found": "Hittades inte",
++        "exited": "Avslutad",
++        "partial": "Delvis",
++        "created": "Skapad",
++        "paused": "Pausad",
++        "restarting": "Startar om",
++        "removing": "Tar bort",
++        "dead": "Död"
+     },
+     "ping": {
 -        "error": "Error",
--        "ping": "Ping",
++        "error": "Fel",
+         "ping": "Ping",
 -        "down": "Down",
 -        "up": "Up",
 -        "not_available": "Not Available"
--    },
--    "siteMonitor": {
++        "down": "Nere",
++        "up": "Uppe",
++        "not_available": "Inte tillgänglig"
+     },
+     "siteMonitor": {
 -        "http_status": "HTTP status",
 -        "error": "Error",
 -        "response": "Response",
 -        "down": "Down",
 -        "up": "Up",
 -        "not_available": "Not Available"
--    },
--    "emby": {
--        "playing": "Spelar",
--        "transcoding": "Omkodning",
++        "http_status": "HTTP-status",
++        "error": "Fel",
++        "response": "Svar",
++        "down": "Nere",
++        "up": "Uppe",
++        "not_available": "Inte tillgänglig"
+     },
+     "emby": {
+         "playing": "Spelar",
+         "transcoding": "Omkodning",
 -        "bitrate": "Bitrate",
--        "no_active": "Inga aktiva strömmar",
++        "bitrate": "Bithastighet",
+         "no_active": "Inga aktiva strömmar",
 -        "movies": "Movies",
 -        "series": "Series",
--        "episodes": "Avsnitt",
++        "movies": "Filmer",
++        "series": "Serier",
+         "episodes": "Avsnitt",
 -        "songs": "Songs"
--    },
--    "jellyfin": {
++        "songs": "Låtar"
+     },
+     "jellyfin": {
 -        "playing": "Playing",
 -        "transcoding": "Transcoding",
 -        "bitrate": "Bitrate",
@@ -155,34 +205,56 @@ index c2602f0..125aa7f 100644
 -        "episodes": "Episodes",
 -        "songs": "Songs",
 -        "albums": "Albums"
--    },
--    "esphome": {
--        "offline": "Offline",
--        "offline_alt": "Offline",
--        "online": "Online",
++        "playing": "Spelar",
++        "transcoding": "Transkodering",
++        "bitrate": "Bithastighet",
++        "no_active": "Inga aktiva strömmar",
++        "movies": "Filmer",
++        "series": "Serier",
++        "episodes": "Episoder",
++        "songs": "Låtar",
++        "albums": "Album"
+     },
+     "esphome": {
+         "offline": "Offline",
+         "offline_alt": "Offline",
+         "online": "Online",
 -        "total": "Total",
 -        "unknown": "Unknown"
--    },
--    "evcc": {
++        "total": "Totalt",
++        "unknown": "Okänd"
+     },
+     "evcc": {
 -        "pv_power": "Production",
 -        "battery_soc": "Battery",
--        "grid_power": "Grid",
++        "pv_power": "Produktion",
++        "battery_soc": "Batteri",
+         "grid_power": "Grid",
 -        "home_power": "Consumption",
 -        "charge_power": "Charger",
 -        "kilowatt": "kW"
--    },
--    "flood": {
++        "home_power": "Förbrukning",
++        "charge_power": "Laddare",
++        "kilowatt": "Kilowatter"
+     },
+     "flood": {
 -        "download": "Download",
 -        "upload": "Upload",
 -        "leech": "Leech",
 -        "seed": "Seed"
--    },
--    "freshrss": {
++        "download": "Nedladdning",
++        "upload": "Uppladdning",
++        "leech": "Hämtar",
++        "seed": "Delar"
+     },
+     "freshrss": {
 -        "subscriptions": "Subscriptions",
 -        "unread": "Unread"
--    },
--    "fritzbox": {
--        "connectionStatus": "Status",
++        "subscriptions": "Prenumerationer",
++        "unread": "Oläst"
+     },
+     "fritzbox": {
+         "connectionStatus": "Status",
 -        "connectionStatusUnconfigured": "Unconfigured",
 -        "connectionStatusConnecting": "Connecting",
 -        "connectionStatusAuthenticating": "Authenticating",
@@ -200,185 +272,306 @@ index c2602f0..125aa7f 100644
 -        "externalIPAddress": "Ext. IP",
 -        "externalIPv6Address": "Ext. IPv6",
 -        "externalIPv6Prefix": "Ext. IPv6-Prefix"
--    },
--    "caddy": {
++        "connectionStatusUnconfigured": "Inte konfigurerad",
++        "connectionStatusConnecting": "Ansluter",
++        "connectionStatusAuthenticating": "Autentiserar",
++        "connectionStatusPendingDisconnect": "Väntar på frånkoppling",
++        "connectionStatusDisconnecting": "Kopplar från",
++        "connectionStatusDisconnected": "Frånkopplad",
++        "connectionStatusConnected": "Ansluten",
++        "uptime": "Upptid",
++        "maxDown": "Max nedladdning",
++        "maxUp": "Max uppladdning",
++        "down": "Nere",
++        "up": "Uppe",
++        "received": "Mottaget",
++        "sent": "Sänd",
++        "externalIPAddress": "Extern IP",
++        "externalIPv6Address": "Extern IPv6",
++        "externalIPv6Prefix": "Externt IPv6-prefix"
+     },
+     "caddy": {
 -        "upstreams": "Upstreams",
 -        "requests": "Current requests",
 -        "requests_failed": "Failed requests"
--    },
--    "changedetectionio": {
++        "upstreams": "Uppströmsservrar",
++        "requests": "Aktuella förfrågningar",
++        "requests_failed": "Misslyckade förfrågningar"
+     },
+     "changedetectionio": {
 -        "totalObserved": "Total Observed",
 -        "diffsDetected": "Diffs Detected"
--    },
--    "channelsdvrserver": {
++        "totalObserved": "Totalt observerat",
++        "diffsDetected": "Skillnader upptäckta"
+     },
+     "channelsdvrserver": {
 -        "shows": "Shows",
 -        "recordings": "Recordings",
 -        "scheduled": "Scheduled",
 -        "passes": "Passes"
--    },
--    "tautulli": {
++        "shows": "Serier",
++        "recordings": "Inspelningar",
++        "scheduled": "Schemalagda",
++        "passes": "Passeringar"
+     },
+     "tautulli": {
 -        "playing": "Playing",
 -        "transcoding": "Transcoding",
 -        "bitrate": "Bitrate",
 -        "no_active": "No Active Streams",
 -        "plex_connection_error": "Check Plex Connection"
--    },
--    "tracearr": {
++        "playing": "Spelar",
++        "transcoding": "Transkodering",
++        "bitrate": "Bithastighet",
++        "no_active": "Inga aktiva strömmar",
++        "plex_connection_error": "Kontrollera Plex-anslutningen"
+     },
+     "tracearr": {
 -        "no_active": "No Active Streams",
 -        "streams": "Streams",
 -        "transcodes": "Transcodes",
 -        "directplay": "Direct Play",
 -        "bitrate": "Bitrate"
--    },
--    "omada": {
++        "no_active": "Inga aktiva strömmar",
++        "streams": "Strömmar",
++        "transcodes": "Omkodningar",
++        "directplay": "Direktuppspelning",
++        "bitrate": "Bithastighet"
+     },
+     "omada": {
 -        "connectedAp": "Connected APs",
 -        "activeUser": "Active devices",
 -        "alerts": "Alerts",
 -        "connectedGateways": "Connected gateways",
 -        "connectedSwitches": "Connected switches"
--    },
--    "nzbget": {
--        "rate": "Hastighet",
++        "connectedAp": "Anslutna accesspunkter",
++        "activeUser": "Aktiva enheter",
++        "alerts": "Varningar",
++        "connectedGateways": "Anslutna gateways",
++        "connectedSwitches": "Anslutna switchar"
+     },
+     "nzbget": {
+         "rate": "Hastighet",
 -        "remaining": "Återstående",
--        "downloaded": "Nedladdat"
--    },
--    "plex": {
--        "streams": "Aktiva strömmar",
++        "remaining": "Återstår",
+         "downloaded": "Nedladdat"
+     },
+     "plex": {
+         "streams": "Aktiva strömmar",
 -        "albums": "Albums",
 -        "movies": "Movies",
--        "tv": "TV-serier"
--    },
--    "sabnzbd": {
++        "albums": "Album",
++        "movies": "Filmer",
+         "tv": "TV-serier"
+     },
+     "sabnzbd": {
 -        "rate": "Rate",
--        "queue": "Kö",
--        "timeleft": "Tid kvar"
--    },
--    "rutorrent": {
++        "rate": "Hastighet",
+         "queue": "Kö",
+         "timeleft": "Tid kvar"
+     },
+     "rutorrent": {
 -        "active": "Aktiva",
 -        "upload": "Upload",
 -        "download": "Download"
--    },
--    "transmission": {
++        "active": "Aktiv",
++        "upload": "Uppladdning",
++        "download": "Nedladdning"
+     },
+     "transmission": {
 -        "download": "Download",
 -        "upload": "Upload",
 -        "leech": "Leech",
 -        "seed": "Seed"
--    },
--    "qbittorrent": {
++        "download": "Nedladdning",
++        "upload": "Uppladdning",
++        "leech": "Hämtar",
++        "seed": "Delar"
+     },
+     "qbittorrent": {
 -        "download": "Download",
 -        "upload": "Upload",
 -        "leech": "Leech",
 -        "seed": "Seed",
 -        "complete": "Complete"
--    },
--    "qui": {
++        "download": "Nedladdning",
++        "upload": "Uppladdning",
++        "leech": "Hämtar",
++        "seed": "Delar",
++        "complete": "Slutfört"
+     },
+     "qui": {
 -        "leech": "Leech",
 -        "download": "Download",
 -        "seed": "Seed",
 -        "upload": "Upload",
 -        "total": "Total",
 -        "errored": "Errored",
--        "ratio": "Ratio",
++        "leech": "Hämtar",
++        "download": "Nedladdning",
++        "seed": "Delar",
++        "upload": "Uppladdning",
++        "total": "Totalt",
++        "errored": "Felaktig",
+         "ratio": "Ratio",
 -        "freeSpace": "Free"
--    },
--    "qnap": {
++        "freeSpace": "Ledigt"
+     },
+     "qnap": {
 -        "cpuUsage": "CPU Usage",
 -        "memUsage": "MEM Usage",
 -        "systemTempC": "System Temp",
 -        "poolUsage": "Pool Usage",
 -        "volumeUsage": "Volume Usage",
 -        "invalid": "Invalid"
--    },
--    "deluge": {
++        "cpuUsage": "CPU-användning",
++        "memUsage": "Minnesanvändning",
++        "systemTempC": "Systemtemperatur",
++        "poolUsage": "Poolanvändning",
++        "volumeUsage": "Volymanvändning",
++        "invalid": "Ogiltig"
+     },
+     "deluge": {
 -        "download": "Download",
 -        "upload": "Upload",
 -        "leech": "Leech",
 -        "seed": "Seed"
--    },
--    "develancacheui": {
++        "download": "Nedladdning",
++        "upload": "Uppladdning",
++        "leech": "Hämtar",
++        "seed": "Delar"
+     },
+     "develancacheui": {
 -        "cachehitbytes": "Cache Hit Bytes",
 -        "cachemissbytes": "Cache Miss Bytes"
--    },
--    "downloadstation": {
++        "cachehitbytes": "Cacheträffar i byte",
++        "cachemissbytes": "Cachemissar i byte"
+     },
+     "downloadstation": {
 -        "download": "Download",
 -        "upload": "Upload",
 -        "leech": "Leech",
 -        "seed": "Seed"
--    },
--    "sonarr": {
++        "download": "Nedladdning",
++        "upload": "Uppladdning",
++        "leech": "Hämtar",
++        "seed": "Delar"
+     },
+     "sonarr": {
 -        "wanted": "Eftersöker",
--        "queued": "I kö",
++        "wanted": "Saknade",
+         "queued": "I kö",
 -        "series": "Series",
 -        "queue": "Queue",
 -        "unknown": "Unknown"
--    },
--    "radarr": {
++        "series": "Serier",
++        "queue": "Kö",
++        "unknown": "Okänd"
+     },
+     "radarr": {
 -        "wanted": "Wanted",
 -        "missing": "Missing",
 -        "queued": "Queued",
 -        "movies": "Movies",
 -        "queue": "Queue",
 -        "unknown": "Unknown"
--    },
--    "lidarr": {
++        "wanted": "Saknade",
++        "missing": "Saknas",
++        "queued": "I kö",
++        "movies": "Filmer",
++        "queue": "Kö",
++        "unknown": "Okänd"
+     },
+     "lidarr": {
 -        "wanted": "Wanted",
 -        "queued": "Queued",
 -        "artists": "Artists"
--    },
--    "readarr": {
++        "wanted": "Saknade",
++        "queued": "I kö",
++        "artists": "Artister"
+     },
+     "readarr": {
 -        "wanted": "Wanted",
 -        "queued": "Queued",
--        "books": "Böcker"
--    },
--    "bazarr": {
++        "wanted": "Saknade",
++        "queued": "I kö",
+         "books": "Böcker"
+     },
+     "bazarr": {
 -        "missingEpisodes": "Saknade program",
--        "missingMovies": "Saknade filmer"
--    },
--    "ombi": {
++        "missingEpisodes": "Saknade avsnitt",
+         "missingMovies": "Saknade filmer"
+     },
+     "ombi": {
 -        "pending": "Avvaktar",
 -        "approved": "Godkända",
--        "available": "Tillgänglig"
--    },
--    "seerr": {
++        "pending": "Väntande",
++        "approved": "Godkänd",
+         "available": "Tillgänglig"
+     },
+     "seerr": {
 -        "pending": "Pending",
 -        "approved": "Approved",
 -        "available": "Available",
 -        "completed": "Completed",
 -        "processing": "Processing",
 -        "issues": "Open Issues"
--    },
--    "netalertx": {
++        "pending": "Väntande",
++        "approved": "Godkänd",
++        "available": "Tillgänglig",
++        "completed": "Slutfört",
++        "processing": "Bearbetar",
++        "issues": "Öppna ärenden"
+     },
+     "netalertx": {
 -        "total": "Total",
 -        "connected": "Connected",
 -        "new_devices": "New Devices",
 -        "down_alerts": "Down Alerts"
--    },
--    "pihole": {
++        "total": "Totalt",
++        "connected": "Anslutna",
++        "new_devices": "Nya enheter",
++        "down_alerts": "Larm om frånkopplade enheter"
+     },
+     "pihole": {
 -        "queries": "Förfrågningar",
--        "blocked": "Blockerad",
++        "queries": "DNS-förfrågningar",
+         "blocked": "Blockerad",
 -        "blocked_percent": "Blocked %",
 -        "gravity": "Gravity"
--    },
--    "adguard": {
++        "blocked_percent": "Blockerat %",
++        "gravity": "Blockeringslista"
+     },
+     "adguard": {
 -        "queries": "Queries",
 -        "blocked": "Blocked",
--        "filtered": "Filtrerad",
--        "latency": "Svarstid"
--    },
--    "speedtest": {
++        "queries": "DNS-förfrågningar",
++        "blocked": "Blockerad",
+         "filtered": "Filtrerad",
+         "latency": "Svarstid"
+     },
+     "speedtest": {
 -        "upload": "Upload",
 -        "download": "Download",
--        "ping": "Ping"
--    },
--    "portainer": {
++        "upload": "Uppladdning",
++        "download": "Nedladdning",
+         "ping": "Ping"
+     },
+     "portainer": {
 -        "running": "Running",
 -        "stopped": "Stoppade",
 -        "total": "Total",
 -        "applications": "Applications",
 -        "services": "Services",
 -        "namespaces": "Namespaces"
--    },
--    "suwayomi": {
++        "running": "Körs",
++        "stopped": "Stoppad",
++        "total": "Totalt",
++        "applications": "Program",
++        "services": "Tjänster",
++        "namespaces": "Namnutrymmen"
+     },
+     "suwayomi": {
 -        "download": "Downloaded",
 -        "nondownload": "Non-Downloaded",
 -        "read": "Read",
@@ -387,8 +580,16 @@ index c2602f0..125aa7f 100644
 -        "downloadedunread": "Downloaded & Unread",
 -        "nondownloadedread": "Non-Downloaded & Read",
 -        "nondownloadedunread": "Non-Downloaded & Unread"
--    },
--    "tailscale": {
++        "download": "Nedladdat",
++        "nondownload": "Inte nedladdat",
++        "read": "Läst",
++        "unread": "Oläst",
++        "downloadedread": "Nedladdat och läst",
++        "downloadedunread": "Nedladdat och oläst",
++        "nondownloadedread": "Inte nedladdat och läst",
++        "nondownloadedunread": "Inte nedladdat och oläst"
+     },
+     "tailscale": {
 -        "address": "Address",
 -        "expires": "Expires",
 -        "never": "Never",
@@ -396,7 +597,14 @@ index c2602f0..125aa7f 100644
 -        "hostname": "Hostname",
 -        "name": "Name",
 -        "client_version": "Client Version",
--        "os": "OS",
++        "address": "Adress",
++        "expires": "Upphör att gälla",
++        "never": "Aldrig",
++        "user": "Användare",
++        "hostname": "Värdnamn",
++        "name": "Namn",
++        "client_version": "Klientversion",
+         "os": "OS",
 -        "created": "Created",
 -        "authorized": "Authorized",
 -        "is_external": "Is External",
@@ -413,8 +621,24 @@ index c2602f0..125aa7f 100644
 -        "ago": "{{value}} Ago",
 -        "true": "Yes",
 -        "false": "No"
--    },
--    "technitium": {
++        "created": "Skapad",
++        "authorized": "Auktoriserad",
++        "is_external": "Är extern",
++        "update_available": "Uppdatering tillgänglig",
++        "tags": "Taggar",
++        "last_seen": "Senast sedd",
++        "now": "Nu",
++        "years": "{{number}} år",
++        "weeks": "{{number}} v",
++        "days": "{{number}} d",
++        "hours": "{{number}} h",
++        "minutes": "{{number}} min",
++        "seconds": "{{number}} s",
++        "ago": "för {{value}} sedan",
++        "true": "Ja",
++        "false": "Nej"
+     },
+     "technitium": {
 -        "totalQueries": "Queries",
 -        "totalNoError": "Success",
 -        "totalServerFailure": "Failures",
@@ -425,107 +649,150 @@ index c2602f0..125aa7f 100644
 -        "totalCached": "Cached",
 -        "totalBlocked": "Blocked",
 -        "totalDropped": "Dropped",
--        "totalClients": "Klienter"
--    },
--    "tdarr": {
++        "totalQueries": "DNS-förfrågningar",
++        "totalNoError": "Lyckades",
++        "totalServerFailure": "Misslyckanden",
++        "totalNxDomain": "NX-domäner",
++        "totalRefused": "Nekad",
++        "totalAuthoritative": "Auktoritativ",
++        "totalRecursive": "Rekursiv",
++        "totalCached": "Cachad",
++        "totalBlocked": "Blockerad",
++        "totalDropped": "Släppt",
+         "totalClients": "Klienter"
+     },
+     "tdarr": {
 -        "queue": "Queue",
 -        "processed": "Processed",
 -        "errored": "Errored",
 -        "saved": "Saved"
--    },
--    "traefik": {
++        "queue": "Kö",
++        "processed": "Bearbetade",
++        "errored": "Felaktig",
++        "saved": "Sparat"
+     },
+     "traefik": {
 -        "routers": "Routers",
--        "services": "Tjänster",
++        "routers": "Routrar",
+         "services": "Tjänster",
 -        "middleware": "Middleware"
--    },
--    "trilium": {
--        "version": "Version",
++        "middleware": "Mellanprogramvara"
+     },
+     "trilium": {
+         "version": "Version",
 -        "notesCount": "Notes",
 -        "dbSize": "Database Size",
 -        "unknown": "Unknown"
--    },
--    "navidrome": {
++        "notesCount": "Anteckningar",
++        "dbSize": "Databasens storlek",
++        "unknown": "Okänd"
+     },
+     "navidrome": {
 -        "nothing_streaming": "No Active Streams",
 -        "please_wait": "Please Wait"
--    },
--    "npm": {
--        "enabled": "Aktiverad",
--        "disabled": "Inaktiverad",
++        "nothing_streaming": "Inga aktiva strömmar",
++        "please_wait": "Vänta"
+     },
+     "npm": {
+         "enabled": "Aktiverad",
+         "disabled": "Inaktiverad",
 -        "total": "Total"
--    },
--    "coinmarketcap": {
--        "configure": "Konfigurera en eller flera kryptovalutor att följa",
--        "1hour": "1 timme",
--        "1day": "1 dag",
--        "7days": "7 dagar",
--        "30days": "30 dagar"
--    },
--    "gotify": {
--        "apps": "Program",
++        "total": "Totalt"
+     },
+     "coinmarketcap": {
+         "configure": "Konfigurera en eller flera kryptovalutor att följa",
+@@ -457,855 +457,855 @@
+     },
+     "gotify": {
+         "apps": "Program",
 -        "clients": "Clients",
--        "messages": "Meddelande"
--    },
--    "prowlarr": {
--        "enableIndexers": "Indexerare",
--        "numberOfGrabs": "Hämtningar",
++        "clients": "Klienter",
+         "messages": "Meddelande"
+     },
+     "prowlarr": {
+         "enableIndexers": "Indexerare",
+         "numberOfGrabs": "Hämtningar",
 -        "numberOfQueries": "Queries",
--        "numberOfFailGrabs": "Misslyckade hämtningar",
++        "numberOfQueries": "Förfrågningar",
+         "numberOfFailGrabs": "Misslyckade hämtningar",
 -        "numberOfFailQueries": "Misslyckade hämtningar"
--    },
--    "jackett": {
--        "configured": "Konfigurerade",
++        "numberOfFailQueries": "Misslyckade förfrågningar"
+     },
+     "jackett": {
+         "configured": "Konfigurerade",
 -        "errored": "Errored"
--    },
--    "strelaysrv": {
--        "numActiveSessions": "Sessioner",
--        "numConnections": "Anslutningar",
++        "errored": "Felaktig"
+     },
+     "strelaysrv": {
+         "numActiveSessions": "Sessioner",
+         "numConnections": "Anslutningar",
 -        "dataRelayed": "Relayed",
 -        "transferRate": "Rate"
--    },
--    "mastodon": {
++        "dataRelayed": "Vidarebefordrade data",
++        "transferRate": "Hastighet"
+     },
+     "mastodon": {
 -        "user_count": "Users",
 -        "status_count": "Posts",
 -        "domain_count": "Domains"
--    },
--    "medusa": {
++        "user_count": "Användare",
++        "status_count": "Inlägg",
++        "domain_count": "Domäner"
+     },
+     "medusa": {
 -        "wanted": "Wanted",
 -        "queued": "Queued",
 -        "series": "Series"
--    },
--    "minecraft": {
++        "wanted": "Saknade",
++        "queued": "I kö",
++        "series": "Serier"
+     },
+     "minecraft": {
 -        "players": "Players",
--        "version": "Version",
--        "status": "Status",
--        "up": "Online",
--        "down": "Offline",
++        "players": "Spelare",
+         "version": "Version",
+         "status": "Status",
+         "up": "Online",
+         "down": "Offline",
 -        "latency": "Latency"
--    },
--    "miniflux": {
++        "latency": "Svarstid"
+     },
+     "miniflux": {
 -        "read": "Read",
 -        "unread": "Unread"
--    },
--    "authentik": {
++        "read": "Läst",
++        "unread": "Oläst"
+     },
+     "authentik": {
 -        "users": "Users",
--        "loginsLast24H": "Inloggningar (24h)",
--        "failedLoginsLast24H": "Misslyckade inloggningar (24h)",
++        "users": "Användare",
+         "loginsLast24H": "Inloggningar (24h)",
+         "failedLoginsLast24H": "Misslyckade inloggningar (24h)",
 -        "authorizationsLast24H": "Auths (24h)"
--    },
--    "proxmox": {
--        "mem": "MEM",
--        "cpu": "CPU",
--        "lxc": "LXC",
++        "authorizationsLast24H": "Autentiseringar (24 h)"
+     },
+     "proxmox": {
+         "mem": "MEM",
+         "cpu": "CPU",
+         "lxc": "LXC",
 -        "vms": "VMs"
--    },
--    "pulse": {
++        "vms": "VM:er"
+     },
+     "pulse": {
 -        "nodes": "Nodes",
 -        "vms": "VMs",
 -        "lxcs": "LXCs"
--    },
--    "glances": {
--        "cpu": "CPU",
++        "nodes": "Noder",
++        "vms": "VM:er",
++        "lxcs": "LXC:er"
+     },
+     "glances": {
+         "cpu": "CPU",
 -        "load": "Load",
 -        "wait": "Please wait",
--        "temp": "TEMP",
++        "load": "Belastning",
++        "wait": "Vänta",
+         "temp": "TEMP",
 -        "_temp": "Temp",
 -        "warn": "Warn",
 -        "uptime": "UP",
@@ -537,20 +804,36 @@ index c2602f0..125aa7f 100644
 -        "crit": "Crit",
 -        "read": "Read",
 -        "write": "Write",
--        "gpu": "GPU",
--        "mem": "Mem",
--        "swap": "Swap"
--    },
--    "quicklaunch": {
++        "_temp": "Temperatur",
++        "warn": "Varning",
++        "uptime": "Upptid",
++        "total": "Totalt",
++        "free": "Ledigt",
++        "used": "Använt",
++        "days": " d,",
++        "hours": " h",
++        "crit": "Kritiskt",
++        "read": "Läsning",
++        "write": "Skrivning",
+         "gpu": "GPU",
+         "mem": "Mem",
+         "swap": "Swap"
+     },
+     "quicklaunch": {
 -        "bookmark": "Bookmark",
 -        "service": "Service",
--        "search": "Sök",
++        "bookmark": "Bokmärke",
++        "service": "Tjänst",
+         "search": "Sök",
 -        "custom": "Custom",
 -        "visit": "Visit",
--        "url": "URL",
++        "custom": "Anpassad",
++        "visit": "Besök",
+         "url": "URL",
 -        "searchsuggestion": "Suggestion"
--    },
--    "wmo": {
++        "searchsuggestion": "Förslag"
+     },
+     "wmo": {
 -        "0-day": "Sunny",
 -        "0-night": "Clear",
 -        "1-day": "Mainly Sunny",
@@ -607,66 +890,159 @@ index c2602f0..125aa7f 100644
 -        "96-night": "Thunderstorm With Hail",
 -        "99-day": "Thunderstorm With Hail",
 -        "99-night": "Thunderstorm With Hail"
--    },
--    "homebridge": {
--        "available_update": "System",
++        "0-day": "Soligt",
++        "0-night": "Klart",
++        "1-day": "Mestadels soligt",
++        "1-night": "Mestadels klart",
++        "2-day": "Halvklart",
++        "2-night": "Halvklart",
++        "3-day": "Molnigt",
++        "3-night": "Molnigt",
++        "45-day": "Dimma",
++        "45-night": "Dimma",
++        "48-day": "Dimma",
++        "48-night": "Dimma",
++        "51-day": "Lätt duggregn",
++        "51-night": "Lätt duggregn",
++        "53-day": "Duggregn",
++        "53-night": "Duggregn",
++        "55-day": "Kraftigt duggregn",
++        "55-night": "Kraftigt duggregn",
++        "56-day": "Lätt underkylt duggregn",
++        "56-night": "Lätt underkylt duggregn",
++        "57-day": "Underkylt duggregn",
++        "57-night": "Underkylt duggregn",
++        "61-day": "Lätt regn",
++        "61-night": "Lätt regn",
++        "63-day": "Regn",
++        "63-night": "Regn",
++        "65-day": "Kraftigt regn",
++        "65-night": "Kraftigt regn",
++        "66-day": "Underkylt regn",
++        "66-night": "Underkylt regn",
++        "67-day": "Underkylt regn",
++        "67-night": "Underkylt regn",
++        "71-day": "Lätt snöfall",
++        "71-night": "Lätt snöfall",
++        "73-day": "Snö",
++        "73-night": "Snö",
++        "75-day": "Kraftigt snöfall",
++        "75-night": "Kraftigt snöfall",
++        "77-day": "Snökorn",
++        "77-night": "Snökorn",
++        "80-day": "Lätta skurar",
++        "80-night": "Lätta skurar",
++        "81-day": "Regnskurar",
++        "81-night": "Regnskurar",
++        "82-day": "Kraftiga skurar",
++        "82-night": "Kraftiga skurar",
++        "85-day": "Snöbyar",
++        "85-night": "Snöbyar",
++        "86-day": "Snöbyar",
++        "86-night": "Snöbyar",
++        "95-day": "Åska",
++        "95-night": "Åska",
++        "96-day": "Åska med hagel",
++        "96-night": "Åska med hagel",
++        "99-day": "Åska med hagel",
++        "99-night": "Åska med hagel"
+     },
+     "homebridge": {
+         "available_update": "System",
 -        "updates": "Updates",
 -        "update_available": "Update Available",
 -        "up_to_date": "Up to Date",
 -        "child_bridges": "Child Bridges",
--        "child_bridges_status": "{{ok}}/{{total}}",
++        "updates": "Uppdateringar",
++        "update_available": "Uppdatering tillgänglig",
++        "up_to_date": "Uppdaterad",
++        "child_bridges": "Underordnade bryggor",
+         "child_bridges_status": "{{ok}}/{{total}}",
 -        "up": "Up",
 -        "pending": "Pending",
 -        "down": "Down",
 -        "ok": "Ok"
--    },
--    "healthchecks": {
++        "up": "Uppe",
++        "pending": "Väntande",
++        "down": "Nere",
++        "ok": "OK"
+     },
+     "healthchecks": {
 -        "new": "New",
 -        "up": "Up",
 -        "grace": "In Grace Period",
 -        "down": "Down",
 -        "paused": "Paused",
--        "status": "Status",
++        "new": "Ny",
++        "up": "Uppe",
++        "grace": "Inom respittiden",
++        "down": "Nere",
++        "paused": "Pausad",
+         "status": "Status",
 -        "last_ping": "Last Ping",
 -        "never": "No pings yet"
--    },
--    "watchtower": {
++        "last_ping": "Senaste ping",
++        "never": "Inga ping ännu"
+     },
+     "watchtower": {
 -        "containers_scanned": "Scanned",
 -        "containers_updated": "Updated",
 -        "containers_failed": "Failed"
--    },
--    "autobrr": {
++        "containers_scanned": "Skannad",
++        "containers_updated": "Uppdaterad",
++        "containers_failed": "Misslyckades"
+     },
+     "autobrr": {
 -        "approvedPushes": "Approved",
 -        "rejectedPushes": "Rejected",
 -        "filters": "Filters",
 -        "indexers": "Indexers"
--    },
--    "tubearchivist": {
++        "approvedPushes": "Godkänd",
++        "rejectedPushes": "Avvisad",
++        "filters": "Filter",
++        "indexers": "Indekserare"
+     },
+     "tubearchivist": {
 -        "downloads": "Queue",
 -        "videos": "Videos",
 -        "channels": "Channels",
 -        "playlists": "Playlists"
--    },
--    "truenas": {
++        "downloads": "Kö",
++        "videos": "Videor",
++        "channels": "Kanaler",
++        "playlists": "Spellistor"
+     },
+     "truenas": {
 -        "load": "System Load",
 -        "uptime": "Uptime",
 -        "alerts": "Alerts"
--    },
--    "pyload": {
++        "load": "Systembelastning",
++        "uptime": "Upptid",
++        "alerts": "Varningar"
+     },
+     "pyload": {
 -        "speed": "Speed",
 -        "active": "Active",
 -        "queue": "Queue",
 -        "total": "Total"
--    },
--    "gluetun": {
++        "speed": "Hastighet",
++        "active": "Aktiv",
++        "queue": "Kö",
++        "total": "Totalt"
+     },
+     "gluetun": {
 -        "public_ip": "Public IP",
--        "region": "Region",
++        "public_ip": "Offentlig IP",
+         "region": "Region",
 -        "country": "Country",
 -        "port_forwarded": "Port Forwarded"
--    },
--    "hdhomerun": {
++        "country": "Land",
++        "port_forwarded": "Port vidarebefordrad"
+     },
+     "hdhomerun": {
 -        "channels": "Channels",
--        "hd": "HD",
++        "channels": "Kanaler",
+         "hd": "HD",
 -        "tunerCount": "Tuners",
 -        "channelNumber": "Channel",
 -        "channelNetwork": "Network",
@@ -675,77 +1051,126 @@ index c2602f0..125aa7f 100644
 -        "symbolQuality": "Quality",
 -        "networkRate": "Bitrate",
 -        "clientIP": "Client"
--    },
--    "scrutiny": {
++        "tunerCount": "Mottagare",
++        "channelNumber": "Kanal",
++        "channelNetwork": "Nätverk",
++        "signalStrength": "Styrka",
++        "signalQuality": "Kvalitet",
++        "symbolQuality": "Kvalitet",
++        "networkRate": "Bithastighet",
++        "clientIP": "Klient"
+     },
+     "scrutiny": {
 -        "passed": "Passed",
 -        "failed": "Failed",
 -        "unknown": "Unknown"
--    },
--    "paperlessngx": {
++        "passed": "Godkänd",
++        "failed": "Misslyckades",
++        "unknown": "Okänd"
+     },
+     "paperlessngx": {
 -        "inbox": "Inbox",
 -        "total": "Total"
--    },
--    "pangolin": {
++        "inbox": "Inkorg",
++        "total": "Totalt"
+     },
+     "pangolin": {
 -        "orgs": "Orgs",
 -        "sites": "Sites",
 -        "resources": "Resources",
 -        "targets": "Targets",
 -        "traffic": "Traffic",
--        "in": "In",
++        "orgs": "Organisationer",
++        "sites": "Webbplatser",
++        "resources": "Resurser",
++        "targets": "Mål",
++        "traffic": "Trafik",
+         "in": "In",
 -        "out": "Out"
--    },
--    "peanut": {
++        "out": "Ut"
+     },
+     "peanut": {
 -        "battery_charge": "Battery Charge",
 -        "ups_load": "UPS Load",
 -        "ups_status": "UPS Status",
--        "online": "Online",
++        "battery_charge": "Batteriladdning",
++        "ups_load": "UPS-belastning",
++        "ups_status": "UPS-status",
+         "online": "Online",
 -        "on_battery": "On Battery",
 -        "low_battery": "Low Battery"
--    },
--    "nextdns": {
++        "on_battery": "På batteri",
++        "low_battery": "Låg batterinivå"
+     },
+     "nextdns": {
 -        "wait": "Please Wait",
 -        "no_devices": "No Device Data Received"
--    },
--    "mikrotik": {
++        "wait": "Vänta",
++        "no_devices": "Inga data från enheten mottagits"
+     },
+     "mikrotik": {
 -        "cpuLoad": "CPU Load",
 -        "memoryUsed": "Memory Used",
 -        "uptime": "Uptime",
 -        "numberOfLeases": "Leases"
--    },
--    "xteve": {
++        "cpuLoad": "CPU-belastning",
++        "memoryUsed": "Använt minne",
++        "uptime": "Upptid",
++        "numberOfLeases": "DHCP-tilldelningar"
+     },
+     "xteve": {
 -        "streams_all": "All Streams",
 -        "streams_active": "Active Streams",
 -        "streams_xepg": "XEPG Channels"
--    },
--    "opendtu": {
++        "streams_all": "Alla strömmar",
++        "streams_active": "Aktiva strömmar",
++        "streams_xepg": "XEPG-kanaler"
+     },
+     "opendtu": {
 -        "yieldDay": "Today",
 -        "absolutePower": "Power",
 -        "relativePower": "Power %",
 -        "limit": "Limit"
--    },
--    "opnsense": {
++        "yieldDay": "I dag",
++        "absolutePower": "Effekt",
++        "relativePower": "Effekt %",
++        "limit": "Begränsning"
+     },
+     "opnsense": {
 -        "cpu": "CPU Load",
 -        "memory": "Active Memory",
 -        "wanUpload": "WAN Upload",
 -        "wanDownload": "WAN Download"
--    },
--    "moonraker": {
++        "cpu": "CPU-belastning",
++        "memory": "Aktivt minne",
++        "wanUpload": "WAN-uppladdning",
++        "wanDownload": "WAN-nedladdning"
+     },
+     "moonraker": {
 -        "printer_state": "Printer State",
 -        "print_status": "Print Status",
 -        "print_progress": "Progress",
 -        "layers": "Layers"
--    },
--    "octoprint": {
--        "printer_state": "Status",
++        "printer_state": "Skrivartillstånd",
++        "print_status": "Utskriftsstatus",
++        "print_progress": "Förlopp",
++        "layers": "Lager"
+     },
+     "octoprint": {
+         "printer_state": "Status",
 -        "temp_tool": "Tool temp",
 -        "temp_bed": "Bed temp",
 -        "job_completion": "Completion"
--    },
--    "cloudflared": {
++        "temp_tool": "Verktygstemperatur",
++        "temp_bed": "Bäddtemperatur",
++        "job_completion": "Slutförande"
+     },
+     "cloudflared": {
 -        "origin_ip": "Origin IP",
--        "status": "Status"
--    },
--    "pfsense": {
++        "origin_ip": "Ursprungs-IP",
+         "status": "Status"
+     },
+     "pfsense": {
 -        "load": "Load Avg",
 -        "memory": "Mem Usage",
 -        "wanStatus": "WAN Status",
@@ -754,162 +1179,264 @@ index c2602f0..125aa7f 100644
 -        "temp": "Temp",
 -        "disk": "Disk Usage",
 -        "wanIP": "WAN IP"
--    },
--    "proxmoxbackupserver": {
++        "load": "Genomsnittlig belastning",
++        "memory": "Minnesanvändning",
++        "wanStatus": "WAN-status",
++        "up": "Uppe",
++        "down": "Nere",
++        "temp": "Temperatur",
++        "disk": "Diskanvändning",
++        "wanIP": "WAN-IP"
+     },
+     "proxmoxbackupserver": {
 -        "datastore_usage": "Datastore",
 -        "failed_tasks_24h": "Failed Tasks 24h",
--        "cpu_usage": "CPU",
++        "datastore_usage": "Använt lagringsutrymme",
++        "failed_tasks_24h": "Misslyckade uppgifter (24 h)",
+         "cpu_usage": "CPU",
 -        "memory_usage": "Memory"
--    },
--    "immich": {
++        "memory_usage": "Minne"
+     },
+     "immich": {
 -        "users": "Users",
 -        "photos": "Photos",
 -        "videos": "Videos",
 -        "storage": "Storage"
--    },
--    "uptimekuma": {
++        "users": "Användare",
++        "photos": "Bilder",
++        "videos": "Videor",
++        "storage": "Lagring"
+     },
+     "uptimekuma": {
 -        "up": "Sites Up",
 -        "down": "Sites Down",
 -        "uptime": "Uptime",
--        "incident": "Incident",
++        "up": "Webbplatser uppe",
++        "down": "Webbplatser nere",
++        "uptime": "Upptid",
+         "incident": "Incident",
 -        "m": "m"
--    },
--    "atsumeru": {
++        "m": "min"
+     },
+     "atsumeru": {
 -        "series": "Series",
 -        "archives": "Archives",
 -        "chapters": "Chapters",
 -        "categories": "Categories"
--    },
--    "komga": {
++        "series": "Serier",
++        "archives": "Arkiv",
++        "chapters": "Kapitel",
++        "categories": "Kategorier"
+     },
+     "komga": {
 -        "libraries": "Libraries",
 -        "series": "Series",
 -        "books": "Books"
--    },
--    "diskstation": {
++        "libraries": "Bibliotek",
++        "series": "Serier",
++        "books": "Böcker"
+     },
+     "diskstation": {
 -        "days": "Days",
 -        "uptime": "Uptime",
 -        "volumeAvailable": "Available"
--    },
--    "dispatcharr": {
++        "days": "Dagar",
++        "uptime": "Upptid",
++        "volumeAvailable": "Tillgänglig"
+     },
+     "dispatcharr": {
 -        "channels": "Channels",
 -        "streams": "Streams"
--    },
--    "mylar": {
++        "channels": "Kanaler",
++        "streams": "Strömmar"
+     },
+     "mylar": {
 -        "series": "Series",
 -        "issues": "Issues",
 -        "wanted": "Wanted"
--    },
--    "photoprism": {
++        "series": "Serier",
++        "issues": "Ärenden",
++        "wanted": "Saknade"
+     },
+     "photoprism": {
 -        "albums": "Albums",
 -        "photos": "Photos",
 -        "videos": "Videos",
 -        "people": "People"
--    },
--    "fileflows": {
++        "albums": "Album",
++        "photos": "Bilder",
++        "videos": "Videor",
++        "people": "Personer"
+     },
+     "fileflows": {
 -        "queue": "Queue",
 -        "processing": "Processing",
 -        "processed": "Processed",
 -        "time": "Time",
 -        "failed": "Failed"
--    },
--    "firefly": {
++        "queue": "Kö",
++        "processing": "Bearbetar",
++        "processed": "Bearbetade",
++        "time": "Tid",
++        "failed": "Misslyckades"
+     },
+     "firefly": {
 -        "networth": "Net Worth",
--        "budget": "Budget"
--    },
--    "grafana": {
++        "networth": "Nettovärde",
+         "budget": "Budget"
+     },
+     "grafana": {
 -        "dashboards": "Dashboards",
 -        "datasources": "Data Sources",
 -        "totalalerts": "Total Alerts",
 -        "alertstriggered": "Alerts Triggered"
--    },
--    "nextcloud": {
++        "dashboards": "Instrumentpaneler",
++        "datasources": "Datakällor",
++        "totalalerts": "Totalt antal larm",
++        "alertstriggered": "Utlösta larm"
+     },
+     "nextcloud": {
 -        "cpuload": "Cpu Load",
 -        "memoryusage": "Memory Usage",
 -        "freespace": "Free Space",
 -        "activeusers": "Active Users",
 -        "numfiles": "Files",
 -        "numshares": "Shared Items"
--    },
--    "kopia": {
--        "status": "Status",
++        "cpuload": "Cpu-belastning",
++        "memoryusage": "Användning av minnet",
++        "freespace": "Ledigt utrymme",
++        "activeusers": "Aktiva användare",
++        "numfiles": "Filer",
++        "numshares": "Delade objekt"
+     },
+     "kopia": {
+         "status": "Status",
 -        "size": "Size",
 -        "lastrun": "Last Run",
 -        "nextrun": "Next Run",
 -        "failed": "Failed"
--    },
--    "unmanic": {
++        "size": "Storlek",
++        "lastrun": "Senaste körning",
++        "nextrun": "Nästa körning",
++        "failed": "Misslyckades"
+     },
+     "unmanic": {
 -        "active_workers": "Active Workers",
 -        "total_workers": "Total Workers",
 -        "records_total": "Queue Length"
--    },
--    "pterodactyl": {
++        "active_workers": "Aktiva arbetsprocesser",
++        "total_workers": "Totalt antal arbetsprocesser",
++        "records_total": "Kölängd"
+     },
+     "pterodactyl": {
 -        "servers": "Servers",
 -        "nodes": "Nodes"
--    },
--    "prometheus": {
++        "servers": "Servrar",
++        "nodes": "Noder"
+     },
+     "prometheus": {
 -        "targets_up": "Targets Up",
 -        "targets_down": "Targets Down",
 -        "targets_total": "Total Targets"
--    },
--    "gatus": {
++        "targets_up": "Mål uppe",
++        "targets_down": "Mål nere",
++        "targets_total": "Totalt antal mål"
+     },
+     "gatus": {
 -        "up": "Sites Up",
 -        "down": "Sites Down",
 -        "uptime": "Uptime"
--    },
--    "ghostfolio": {
++        "up": "Webbplatser uppe",
++        "down": "Webbplatser nere",
++        "uptime": "Upptid"
+     },
+     "ghostfolio": {
 -        "gross_percent_today": "Today",
 -        "gross_percent_1y": "One year",
 -        "gross_percent_max": "All time",
 -        "net_worth": "Net Worth"
--    },
--    "audiobookshelf": {
--        "podcasts": "Podcasts",
++        "gross_percent_today": "I dag",
++        "gross_percent_1y": "Ett år",
++        "gross_percent_max": "Alla tider",
++        "net_worth": "Nettovärde"
+     },
+     "audiobookshelf": {
+         "podcasts": "Podcasts",
 -        "books": "Books",
 -        "podcastsDuration": "Duration",
 -        "booksDuration": "Duration"
--    },
--    "homeassistant": {
++        "books": "Böcker",
++        "podcastsDuration": "Varaktighet",
++        "booksDuration": "Varaktighet"
+     },
+     "homeassistant": {
 -        "people_home": "People Home",
 -        "lights_on": "Lights On",
 -        "switches_on": "Switches On"
--    },
--    "whatsupdocker": {
++        "people_home": "Personer hemma",
++        "lights_on": "Tända lampor",
++        "switches_on": "Aktiva strömbrytare"
+     },
+     "whatsupdocker": {
 -        "monitoring": "Monitoring",
 -        "updates": "Updates"
--    },
--    "calibreweb": {
++        "monitoring": "Övervakning",
++        "updates": "Uppdateringar"
+     },
+     "calibreweb": {
 -        "books": "Books",
 -        "authors": "Authors",
 -        "categories": "Categories",
 -        "series": "Series"
--    },
--    "booklore": {
++        "books": "Böcker",
++        "authors": "Författare",
++        "categories": "Kategorier",
++        "series": "Serier"
+     },
+     "booklore": {
 -        "libraries": "Libraries",
 -        "books": "Books",
 -        "reading": "Reading",
 -        "finished": "Finished"
--    },
--    "bookorbit": {
++        "libraries": "Bibliotek",
++        "books": "Böcker",
++        "reading": "Läser",
++        "finished": "Färdiglästa"
+     },
+     "bookorbit": {
 -        "books": "Books",
 -        "authors": "Authors",
 -        "series": "Series",
 -        "storage": "Storage",
 -        "reading": "Reading",
 -        "finished": "Finished"
--    },
--    "jdownloader": {
++        "books": "Böcker",
++        "authors": "Författare",
++        "series": "Serier",
++        "storage": "Lagring",
++        "reading": "Läser",
++        "finished": "Färdiglästa"
+     },
+     "jdownloader": {
 -        "downloadCount": "Queue",
 -        "downloadBytesRemaining": "Remaining",
 -        "downloadTotalBytes": "Size",
 -        "downloadSpeed": "Speed"
--    },
--    "kavita": {
++        "downloadCount": "Kö",
++        "downloadBytesRemaining": "Återstår",
++        "downloadTotalBytes": "Storlek",
++        "downloadSpeed": "Hastighet"
+     },
+     "kavita": {
 -        "seriesCount": "Series",
 -        "totalFiles": "Files"
--    },
--    "azuredevops": {
++        "seriesCount": "Serier",
++        "totalFiles": "Filer"
+     },
+     "azuredevops": {
 -        "result": "Result",
--        "status": "Status",
++        "result": "Resultat",
+         "status": "Status",
 -        "buildId": "Build ID",
 -        "succeeded": "Succeeded",
 -        "notStarted": "Not Started",
@@ -919,49 +1446,84 @@ index c2602f0..125aa7f 100644
 -        "totalPrs": "Total PRs",
 -        "myPrs": "My PRs",
 -        "approved": "Approved"
--    },
--    "gamedig": {
--        "status": "Status",
--        "online": "Online",
--        "offline": "Offline",
++        "buildId": "Bygg-ID",
++        "succeeded": "Lyckades",
++        "notStarted": "Inte startad",
++        "failed": "Misslyckades",
++        "canceled": "Avbruten",
++        "inProgress": "Pågår",
++        "totalPrs": "Totalt antal pullförfrågningar",
++        "myPrs": "Mina pullförfrågningar",
++        "approved": "Godkänd"
+     },
+     "gamedig": {
+         "status": "Status",
+         "online": "Online",
+         "offline": "Offline",
 -        "name": "Name",
 -        "map": "Map",
 -        "currentPlayers": "Current players",
 -        "players": "Players",
 -        "maxPlayers": "Max players",
 -        "bots": "Bots",
--        "ping": "Ping"
--    },
--    "urbackup": {
++        "name": "Namn",
++        "map": "Kart",
++        "currentPlayers": "Aktuella spelare",
++        "players": "Spelare",
++        "maxPlayers": "Max antal spelare",
++        "bots": "Bottar",
+         "ping": "Ping"
+     },
+     "urbackup": {
 -        "ok": "Ok",
 -        "errored": "Errors",
 -        "noRecent": "Out of Date",
 -        "totalUsed": "Used Storage"
--    },
--    "mealie": {
++        "ok": "OK",
++        "errored": "Fel",
++        "noRecent": "Inaktuell",
++        "totalUsed": "Använt lagringsutrymme"
+     },
+     "mealie": {
 -        "recipes": "Recipes",
 -        "users": "Users",
 -        "categories": "Categories",
 -        "tags": "Tags"
--    },
--    "openmediavault": {
++        "recipes": "Uppskrifter",
++        "users": "Användare",
++        "categories": "Kategorier",
++        "tags": "Taggar"
+     },
+     "openmediavault": {
 -        "downloading": "Downloading",
 -        "total": "Total",
 -        "running": "Running",
 -        "stopped": "Stopped",
 -        "passed": "Passed",
 -        "failed": "Failed"
--    },
--    "openwrt": {
++        "downloading": "Hämtar",
++        "total": "Totalt",
++        "running": "Körs",
++        "stopped": "Stoppad",
++        "passed": "Godkänd",
++        "failed": "Misslyckades"
+     },
+     "openwrt": {
 -        "uptime": "Uptime",
 -        "cpuLoad": "CPU Load Avg (5m)",
 -        "up": "Up",
 -        "down": "Down",
 -        "bytesTx": "Transmitted",
 -        "bytesRx": "Received"
--    },
--    "uptimerobot": {
--        "status": "Status",
++        "uptime": "Upptid",
++        "cpuLoad": "Genomsnittlig CPU-belastning (5 min)",
++        "up": "Uppe",
++        "down": "Nere",
++        "bytesTx": "Överfört",
++        "bytesRx": "Mottaget"
+     },
+     "uptimerobot": {
+         "status": "Status",
 -        "uptime": "Uptime",
 -        "lastDown": "Last Downtime",
 -        "downDuration": "Downtime Duration",
@@ -973,30 +1535,57 @@ index c2602f0..125aa7f 100644
 -        "seemsdown": "Seems Down",
 -        "down": "Down",
 -        "unknown": "Unknown"
--    },
--    "calendar": {
++        "uptime": "Upptid",
++        "lastDown": "Senaste driftavbrott",
++        "downDuration": "Avbrottets längd",
++        "sitesUp": "Webbplatser uppe",
++        "sitesDown": "Webbplatser nere",
++        "paused": "Pausad",
++        "notyetchecked": "Ännu inte kontrollerad",
++        "up": "Uppe",
++        "seemsdown": "Verkar vara nere",
++        "down": "Nere",
++        "unknown": "Okänd"
+     },
+     "calendar": {
 -        "inCinemas": "In cinemas",
 -        "physicalRelease": "Physical release",
 -        "digitalRelease": "Digital release",
 -        "noEventsToday": "No events for today!",
 -        "noEventsFound": "No events found",
 -        "errorWhenLoadingData": "Error when loading calendar data"
--    },
--    "romm": {
++        "inCinemas": "På bio",
++        "physicalRelease": "Fysisk utgåva",
++        "digitalRelease": "Digital utgåva",
++        "noEventsToday": "Inga evenemang i dag!",
++        "noEventsFound": "Inga händelser hittades",
++        "errorWhenLoadingData": "Fel vid laddning av kalenderdata"
+     },
+     "romm": {
 -        "platforms": "Platforms",
 -        "totalRoms": "Games",
 -        "saves": "Saves",
 -        "states": "States",
 -        "screenshots": "Screenshots",
 -        "totalfilesize": "Total Size"
--    },
--    "mailcow": {
++        "platforms": "Plattformar",
++        "totalRoms": "Spel",
++        "saves": "Sparningar",
++        "states": "Tillstånd",
++        "screenshots": "Skärmbilder",
++        "totalfilesize": "Total storlek"
+     },
+     "mailcow": {
 -        "domains": "Domains",
 -        "mailboxes": "Mailboxes",
 -        "mails": "Mails",
 -        "storage": "Storage"
--    },
--    "maintainerr": {
++        "domains": "Domäner",
++        "mailboxes": "E-postlådor",
++        "mails": "E-postmeddelanden",
++        "storage": "Lagring"
+     },
+     "maintainerr": {
 -        "itemsHandled": "Items Handled",
 -        "episodesHandled": "Episodes Handled",
 -        "moviesHandled": "Movies Handled",
@@ -1006,42 +1595,74 @@ index c2602f0..125aa7f 100644
 -        "movieReclaimable": "Movie Reclaimable",
 -        "showReclaimable": "Show Reclaimable",
 -        "totalCapacity": "Total Capacity"
--    },
--    "netbird": {
++        "itemsHandled": "Hanterade objekt",
++        "episodesHandled": "Hanterade avsnitt",
++        "moviesHandled": "Hanterade filmer",
++        "showsHandled": "Hanterade serier",
++        "seasonsHandled": "Hanterade säsonger",
++        "reclaimable": "Utrymme som kan frigöras",
++        "movieReclaimable": "Filmutrymme som kan frigöras",
++        "showReclaimable": "Serieutrymme som kan frigöras",
++        "totalCapacity": "Total kapacitet"
+     },
+     "netbird": {
 -        "online": "Online Peers",
 -        "users": "Users",
 -        "login_expired": "Login Expired"
--    },
--    "netdata": {
++        "online": "Anslutna noder",
++        "users": "Användare",
++        "login_expired": "Inloggningen har löpt ut"
+     },
+     "netdata": {
 -        "warnings": "Warnings",
 -        "criticals": "Criticals"
--    },
--    "ntfy": {
++        "warnings": "Varningar",
++        "criticals": "Kritiska fel"
+     },
+     "ntfy": {
 -        "title": "Title",
 -        "priority": "Priority",
 -        "lastReceived": "Last Received",
 -        "message": "Message",
 -        "tags": "Tags",
 -        "none": "None",
--        "min": "Min",
++        "title": "Titel",
++        "priority": "Prioritet",
++        "lastReceived": "Senast mottaget",
++        "message": "Meddelande",
++        "tags": "Taggar",
++        "none": "Ingen",
+         "min": "Min",
 -        "low": "Low",
 -        "default": "Default",
 -        "high": "High",
 -        "urgent": "Urgent"
--    },
--    "plantit": {
++        "low": "Låg",
++        "default": "Standard",
++        "high": "Hög",
++        "urgent": "Brådskande"
+     },
+     "plantit": {
 -        "events": "Events",
 -        "plants": "Plants",
 -        "photos": "Photos",
 -        "species": "Species"
--    },
--    "gitea": {
++        "events": "Händelser",
++        "plants": "Växter",
++        "photos": "Bilder",
++        "species": "Arter"
+     },
+     "gitea": {
 -        "notifications": "Notifications",
 -        "issues": "Issues",
 -        "pulls": "Pull Requests",
 -        "repositories": "Repositories"
--    },
--    "stash": {
++        "notifications": "Aviseringar",
++        "issues": "Ärenden",
++        "pulls": "Pullförfrågningar",
++        "repositories": "Kodförråd"
+     },
+     "stash": {
 -        "scenes": "Scenes",
 -        "scenesPlayed": "Scenes Played",
 -        "playCount": "Total Plays",
@@ -1056,111 +1677,185 @@ index c2602f0..125aa7f 100644
 -        "movies": "Movies",
 -        "tags": "Tags",
 -        "oCount": "O Count"
--    },
--    "tandoor": {
++        "scenes": "Scener",
++        "scenesPlayed": "Uppspelade scener",
++        "playCount": "Totalt antal uppspelningar",
++        "playDuration": "Visningstid",
++        "sceneSize": "Scenstorlek",
++        "sceneDuration": "Scenernas längd",
++        "images": "Bilder",
++        "imageSize": "Bildstorlek",
++        "galleries": "Galerier",
++        "performers": "Medverkande",
++        "studios": "Studioer",
++        "movies": "Filmer",
++        "tags": "Taggar",
++        "oCount": "O-antal"
+     },
+     "tandoor": {
 -        "users": "Users",
 -        "recipes": "Recipes",
 -        "keywords": "Keywords"
--    },
--    "homebox": {
++        "users": "Användare",
++        "recipes": "Uppskrifter",
++        "keywords": "Nyckelord"
+     },
+     "homebox": {
 -        "items": "Items",
 -        "totalWithWarranty": "With Warranty",
 -        "locations": "Locations",
 -        "labels": "Labels",
 -        "users": "Users",
 -        "totalValue": "Total Value"
--    },
--    "crowdsec": {
++        "items": "Objekt",
++        "totalWithWarranty": "Med garanti",
++        "locations": "Platser",
++        "labels": "Etiketter",
++        "users": "Användare",
++        "totalValue": "Det totala värdet"
+     },
+     "crowdsec": {
 -        "alerts": "Alerts",
 -        "bans": "Bans"
--    },
--    "wgeasy": {
++        "alerts": "Varningar",
++        "bans": "Bannlysta"
+     },
+     "wgeasy": {
 -        "connected": "Connected",
 -        "enabled": "Enabled",
 -        "disabled": "Disabled",
 -        "total": "Total"
--    },
--    "swagdashboard": {
++        "connected": "Anslutna",
++        "enabled": "Aktiverad",
++        "disabled": "Inaktiverad",
++        "total": "Totalt"
+     },
+     "swagdashboard": {
 -        "proxied": "Proxied",
 -        "auth": "With Auth",
 -        "outdated": "Outdated",
 -        "banned": "Banned"
--    },
--    "myspeed": {
--        "ping": "Ping",
++        "proxied": "Via proxy",
++        "auth": "Med autentisering",
++        "outdated": "Föråldrad",
++        "banned": "Avstängd"
+     },
+     "myspeed": {
+         "ping": "Ping",
 -        "download": "Download",
 -        "upload": "Upload"
--    },
--    "stocks": {
++        "download": "Nedladdning",
++        "upload": "Uppladdning"
+     },
+     "stocks": {
 -        "stocks": "Stocks",
 -        "loading": "Loading",
 -        "open": "Open - US Market",
 -        "closed": "Closed - US Market",
 -        "invalidConfiguration": "Invalid Configuration"
--    },
--    "frigate": {
++        "stocks": "Aktier",
++        "loading": "Läser in",
++        "open": "Öppen – USA-marknaden",
++        "closed": "Stängd – USA-marknaden",
++        "invalidConfiguration": "Ogiltig konfiguration"
+     },
+     "frigate": {
 -        "cameras": "Cameras",
 -        "uptime": "Uptime",
--        "version": "Version"
--    },
--    "linkwarden": {
--        "links": "Länkar",
--        "collections": "Samlingar",
++        "cameras": "Kameror",
++        "uptime": "Upptid",
+         "version": "Version"
+     },
+     "linkwarden": {
+         "links": "Länkar",
+         "collections": "Samlingar",
 -        "tags": "Tags"
--    },
--    "zabbix": {
++        "tags": "Taggar"
+     },
+     "zabbix": {
 -        "unclassified": "Not classified",
--        "information": "Information",
++        "unclassified": "Inte klassificerat",
+         "information": "Information",
 -        "warning": "Warning",
 -        "average": "Average",
 -        "high": "High",
 -        "disaster": "Disaster"
--    },
--    "lubelogger": {
++        "warning": "Varning",
++        "average": "Medelvärde",
++        "high": "Hög",
++        "disaster": "En katastrof"
+     },
+     "lubelogger": {
 -        "vehicle": "Vehicle",
 -        "vehicles": "Vehicles",
 -        "serviceRecords": "Service Records",
 -        "reminders": "Reminders",
 -        "nextReminder": "Next Reminder",
 -        "none": "None"
--    },
--    "vikunja": {
++        "vehicle": "Fordon",
++        "vehicles": "Fordon",
++        "serviceRecords": "Serviceregister",
++        "reminders": "Påminnelser",
++        "nextReminder": "Nästa påminnelse",
++        "none": "Ingen"
+     },
+     "vikunja": {
 -        "projects": "Active Projects",
 -        "tasks7d": "Tasks Due This Week",
 -        "tasksOverdue": "Overdue Tasks",
 -        "tasksInProgress": "Tasks In Progress"
--    },
--    "headscale": {
++        "projects": "Aktiva projekt",
++        "tasks7d": "Uppgifter som ska göras denna vecka",
++        "tasksOverdue": "Försenade uppgifter",
++        "tasksInProgress": "Pågående uppgifter"
+     },
+     "headscale": {
 -        "name": "Name",
 -        "address": "Address",
 -        "last_seen": "Last Seen",
--        "status": "Status",
--        "online": "Online",
--        "offline": "Offline"
--    },
--    "beszel": {
++        "name": "Namn",
++        "address": "Adress",
++        "last_seen": "Senast sedd",
+         "status": "Status",
+         "online": "Online",
+         "offline": "Offline"
+     },
+     "beszel": {
 -        "name": "Name",
 -        "systems": "Systems",
 -        "up": "Up",
 -        "down": "Down",
 -        "paused": "Paused",
 -        "pending": "Pending",
--        "status": "Status",
++        "name": "Namn",
++        "systems": "System",
++        "up": "Uppe",
++        "down": "Nere",
++        "paused": "Pausad",
++        "pending": "Väntande",
+         "status": "Status",
 -        "updated": "Updated",
--        "cpu": "CPU",
--        "memory": "MEM",
--        "disk": "Disk",
--        "network": "NET",
++        "updated": "Uppdaterad",
+         "cpu": "CPU",
+         "memory": "MEM",
+         "disk": "Disk",
+         "network": "NET",
 -        "temp": "Temp",
 -        "load": "Load",
--        "gpu": "GPU",
++        "temp": "Temperatur",
++        "load": "Belastning",
+         "gpu": "GPU",
 -        "uptime": "Uptime",
 -        "services": "Services",
 -        "updates": "Updates",
 -        "battery": "Battery",
--        "agent": "Agent"
--    },
--    "argocd": {
++        "uptime": "Upptid",
++        "services": "Tjänster",
++        "updates": "Uppdateringar",
++        "battery": "Batteri",
+         "agent": "Agent"
+     },
+     "argocd": {
 -        "apps": "Apps",
 -        "synced": "Synced",
 -        "outOfSync": "Out Of Sync",
@@ -1169,31 +1864,53 @@ index c2602f0..125aa7f 100644
 -        "progressing": "Progressing",
 -        "missing": "Missing",
 -        "suspended": "Suspended"
--    },
--    "spoolman": {
++        "apps": "Appar",
++        "synced": "Synkroniserad",
++        "outOfSync": "Osynkroniserad",
++        "healthy": "Fungerar",
++        "degraded": "Nedsatt funktion",
++        "progressing": "Pågår",
++        "missing": "Saknas",
++        "suspended": "Pausad"
+     },
+     "spoolman": {
 -        "loading": "Loading"
--    },
--    "gitlab": {
++        "loading": "Läser in"
+     },
+     "gitlab": {
 -        "groups": "Groups",
 -        "issues": "Issues",
 -        "merges": "Merge Requests",
 -        "projects": "Projects"
--    },
--    "apcups": {
--        "status": "Status",
++        "groups": "Grupper",
++        "issues": "Ärenden",
++        "merges": "Sammanslagningsförfrågningar",
++        "projects": "Projekt"
+     },
+     "apcups": {
+         "status": "Status",
 -        "load": "Load",
 -        "bcharge": "Battery Charge",
 -        "timeleft": "Time Left"
--    },
--    "karakeep": {
++        "load": "Belastning",
++        "bcharge": "Batteriladdning",
++        "timeleft": "Tid kvar"
+     },
+     "karakeep": {
 -        "bookmarks": "Bookmarks",
 -        "favorites": "Favorites",
 -        "archived": "Archived",
 -        "highlights": "Highlights",
 -        "lists": "Lists",
 -        "tags": "Tags"
--    },
--    "slskd": {
++        "bookmarks": "Bokmärken",
++        "favorites": "Favoriter",
++        "archived": "Arkiverad",
++        "highlights": "Markeringar",
++        "lists": "Listor",
++        "tags": "Taggar"
+     },
+     "slskd": {
 -        "slskStatus": "Network",
 -        "connected": "Connected",
 -        "disconnected": "Disconnected",
@@ -1203,18 +1920,33 @@ index c2602f0..125aa7f 100644
 -        "downloads": "Downloads",
 -        "uploads": "Uploads",
 -        "sharedFiles": "Files"
--    },
--    "jellystat": {
++        "slskStatus": "Nätverk",
++        "connected": "Anslutna",
++        "disconnected": "Frånkopplad",
++        "updateStatus": "Uppdatering",
++        "update_yes": "Tillgänglig",
++        "update_no": "Uppdaterad",
++        "downloads": "Nedladdningar",
++        "uploads": "Uppladdningar",
++        "sharedFiles": "Filer"
+     },
+     "jellystat": {
 -        "songs": "Songs",
 -        "movies": "Movies",
 -        "episodes": "Episodes",
 -        "other": "Other"
--    },
--    "checkmk": {
++        "songs": "Låtar",
++        "movies": "Filmer",
++        "episodes": "Episoder",
++        "other": "Andra"
+     },
+     "checkmk": {
 -        "serviceErrors": "Service issues",
 -        "hostErrors": "Host issues"
--    },
--    "komodo": {
++        "serviceErrors": "Tjänsteproblem",
++        "hostErrors": "Problem med värden"
+     },
+     "komodo": {
 -        "total": "Total",
 -        "running": "Running",
 -        "stopped": "Stopped",
@@ -1224,20 +1956,37 @@ index c2602f0..125aa7f 100644
 -        "servers": "Servers",
 -        "stacks": "Stacks",
 -        "containers": "Containers"
--    },
--    "filebrowser": {
++        "total": "Totalt",
++        "running": "Körs",
++        "stopped": "Stoppad",
++        "down": "Nere",
++        "unhealthy": "Fungerar inte",
++        "unknown": "Okänd",
++        "servers": "Servrar",
++        "stacks": "Stackar",
++        "containers": "Containrar"
+     },
+     "filebrowser": {
 -        "available": "Available",
 -        "used": "Used",
 -        "total": "Total"
--    },
--    "wallos": {
++        "available": "Tillgänglig",
++        "used": "Använt",
++        "total": "Totalt"
+     },
+     "wallos": {
 -        "activeSubscriptions": "Subscriptions",
 -        "thisMonthlyCost": "This Month",
 -        "nextMonthlyCost": "Next Month",
 -        "previousMonthlyCost": "Prev. Month",
 -        "nextRenewingSubscription": "Next Payment"
--    },
--    "unraid": {
++        "activeSubscriptions": "Prenumerationer",
++        "thisMonthlyCost": "Denna månad",
++        "nextMonthlyCost": "Nästa månad",
++        "previousMonthlyCost": "Förra månaden",
++        "nextRenewingSubscription": "Nästa betalning"
+     },
+     "unraid": {
 -        "STARTED": "Started",
 -        "STOPPED": "Stopped",
 -        "NEW_ARRAY": "New Array",
@@ -1250,39 +1999,73 @@ index c2602f0..125aa7f 100644
 -        "NEW_DISK_TOO_SMALL": "New Disk Too Small",
 -        "NO_DATA_DISKS": "No Data Disks",
 -        "notifications": "Notifications",
--        "status": "Status",
--        "cpu": "CPU",
++        "STARTED": "Startad",
++        "STOPPED": "Stoppad",
++        "NEW_ARRAY": "Ny array",
++        "RECON_DISK": "Återskapar disk",
++        "DISABLE_DISK": "Disk inaktiverad",
++        "SWAP_DSBL": "Växling inaktiverad",
++        "INVALID_EXPANSION": "Ogiltig utökning",
++        "PARITY_NOT_BIGGEST": "Paritetsdisken är inte störst",
++        "TOO_MANY_MISSING_DISKS": "För många diskar saknas",
++        "NEW_DISK_TOO_SMALL": "Den nya disken är för liten",
++        "NO_DATA_DISKS": "Inga datadiskar",
++        "notifications": "Aviseringar",
+         "status": "Status",
+         "cpu": "CPU",
 -        "memoryUsed": "Memory Used",
 -        "memoryAvailable": "Memory Available",
 -        "arrayUsed": "Array Used",
 -        "arrayFree": "Array Free",
 -        "poolUsed": "{{pool}} Used",
 -        "poolFree": "{{pool}} Free"
--    },
--    "backrest": {
++        "memoryUsed": "Använt minne",
++        "memoryAvailable": "Tillgängligt minne",
++        "arrayUsed": "Använt utrymme i arrayen",
++        "arrayFree": "Ledigt utrymme i arrayen",
++        "poolUsed": "{{pool}} använt",
++        "poolFree": "{{pool}} ledigt"
+     },
+     "backrest": {
 -        "num_plans": "Plans",
 -        "num_success_30": "Successes",
 -        "num_failure_30": "Failures",
 -        "num_success_latest": "Succeeding",
 -        "num_failure_latest": "Failing",
 -        "bytes_added_30": "Bytes Added"
--    },
--    "yourspotify": {
++        "num_plans": "Planer",
++        "num_success_30": "Lyckade",
++        "num_failure_30": "Misslyckanden",
++        "num_success_latest": "Lyckas",
++        "num_failure_latest": "Misslyckas",
++        "bytes_added_30": "Byte tillagda"
+     },
+     "yourspotify": {
 -        "songs": "Songs",
 -        "time": "Time",
 -        "artists": "Artists"
--    },
--    "arcane": {
++        "songs": "Låtar",
++        "time": "Tid",
++        "artists": "Artister"
+     },
+     "arcane": {
 -        "containers": "Containers",
 -        "images": "Images",
 -        "image_updates": "Image Updates",
 -        "images_unused": "Unused",
 -        "environment_required": "Environment ID Required"
--    },
--    "dockhand": {
++        "containers": "Containrar",
++        "images": "Bilder",
++        "image_updates": "Avbildningsuppdateringar",
++        "images_unused": "Oanvända",
++        "environment_required": "Miljö-ID krävs"
+     },
+     "dockhand": {
 -        "running": "Running",
 -        "stopped": "Stopped",
--        "cpu": "CPU",
++        "running": "Körs",
++        "stopped": "Stoppad",
+         "cpu": "CPU",
 -        "memory": "Memory",
 -        "images": "Images",
 -        "volumes": "Volumes",
@@ -1292,1334 +2075,46 @@ index c2602f0..125aa7f 100644
 -        "paused": "Paused",
 -        "total": "Total",
 -        "environment_not_found": "Environment Not Found"
--    },
--    "sparkyfitness": {
++        "memory": "Minne",
++        "images": "Bilder",
++        "volumes": "Volymer",
++        "events_today": "Händelser i dag",
++        "pending_updates": "Väntande uppdateringar",
++        "stacks": "Stackar",
++        "paused": "Pausad",
++        "total": "Totalt",
++        "environment_not_found": "Miljön hittades inte"
+     },
+     "sparkyfitness": {
 -        "eaten": "Eaten",
 -        "burned": "Burned",
 -        "remaining": "Remaining",
 -        "steps": "Steps"
--    },
--    "syncthing": {
++        "eaten": "Ätet",
++        "burned": "Förbränt",
++        "remaining": "Återstår",
++        "steps": "Steg"
+     },
+     "syncthing": {
 -        "connected": "Connected",
 -        "synced": "Synced",
 -        "errors": "Errors",
 -        "storage": "Storage"
--    },
--    "sportarr": {
++        "connected": "Anslutna",
++        "synced": "Synkroniserad",
++        "errors": "Fel",
++        "storage": "Lagring"
+     },
+     "sportarr": {
 -        "wanted": "Wanted",
 -        "queued": "Queued",
 -        "leagues": "Leagues"
--    },
--    "feed": {
++        "wanted": "Önskade",
++        "queued": "I kö",
++        "leagues": "Ligor"
+     },
+     "feed": {
 -        "noItems": "No items"
--    }
-+  "common": {
-+    "bytes": "{{value, bytes}}",
-+    "bits": "{{value, bytes(bits: true)}}",
-+    "bbytes": "{{value, bytes(binary: true)}}",
-+    "bbits": "{{value, bytes(bits: true; binary: true)}}",
-+    "byterate": "{{value, rate(bits: false)}}",
-+    "bibyterate": "{{value, rate(bits: false; binary: true)}}",
-+    "bitrate": "{{value, rate(bits: true)}}",
-+    "bibitrate": "{{value, rate(bits: true; binary: true)}}",
-+    "percent": "{{value, percent}}",
-+    "number": "{{value, number}}",
-+    "ms": "{{value, number}}",
-+    "date": "{{value, date}}",
-+    "relativeDate": "{{value, relativeDate}}",
-+    "duration": "{{value, duration}}",
-+    "months": "mån",
-+    "days": "d",
-+    "hours": "h",
-+    "minutes": "min",
-+    "seconds": "s"
-+  },
-+  "auth": {
-+    "signout": "Logga ut",
-+    "loginRequired": "Inloggning krävs",
-+    "loginDescription": "Logga in för att se instrumentpanelen.",
-+    "signIn": "Logga in",
-+    "password": "Lösenord",
-+    "loginVia": "Logga in via {{provider}}",
-+    "redirecting": "Omdirigerar till {{provider}}",
-+    "invalidPassword": "Ogiltigt lösenord. Försök igen.",
-+    "authenticationError": "Autentiseringsfel",
-+    "authenticationErrorDescription": "Autentisering är inaktiverad eller felkonfigurerad."
-+  },
-+  "widget": {
-+    "missing_type": "Widgettyp saknas: {{type}}",
-+    "api_error": "API-fel",
-+    "information": "Information",
-+    "status": "Status",
-+    "url": "URL",
-+    "raw_error": "Rått felmeddelande",
-+    "response_data": "Svarsdata"
-+  },
-+  "weather": {
-+    "current": "Nuvarande plats",
-+    "allow": "Klicka för att tillåta",
-+    "updating": "Uppdaterar",
-+    "wait": "Vänta"
-+  },
-+  "search": {
-+    "placeholder": "Sök…",
-+    "provider": "Sökmotor: {{name}}",
-+    "select_provider": "Välj sökmotor"
-+  },
-+  "resources": {
-+    "cpu": "CPU",
-+    "mem": "MEM",
-+    "total": "Totalt",
-+    "free": "Ledigt",
-+    "used": "Använt",
-+    "load": "Belastning",
-+    "temp": "TEMP",
-+    "max": "Max.",
-+    "uptime": "Upptid"
-+  },
-+  "unifi": {
-+    "users": "Användare",
-+    "uptime": "Upptid",
-+    "days": "Dagar",
-+    "wan": "WAN",
-+    "lan": "LAN",
-+    "wlan": "WLAN",
-+    "devices": "Enheter",
-+    "lan_devices": "LAN-enheter",
-+    "wlan_devices": "WLAN-enheter",
-+    "lan_users": "LAN-användare",
-+    "wlan_users": "WLAN-användare",
-+    "up": "UPPE",
-+    "down": "NERE",
-+    "wait": "Vänta",
-+    "empty_data": "Undersystemstatus okänd"
-+  },
-+  "unifi_drive": {
-+    "healthy": "Fungerar",
-+    "degraded": "Nedsatt funktion",
-+    "no_data": "Inga lagringsdata tillgängliga"
-+  },
-+  "duplicati": {
-+    "jobs": "Jobb",
-+    "stored": "Lagrad",
-+    "lastBackup": "Senaste körning",
-+    "nextRun": "Nästa körning",
-+    "running": "Körs",
-+    "warnings": "Varningar",
-+    "errors": "Fel"
-+  },
-+  "docker": {
-+    "rx": "RX",
-+    "tx": "TX",
-+    "mem": "MEM",
-+    "cpu": "CPU",
-+    "running": "Körs",
-+    "offline": "Offline",
-+    "error": "Fel",
-+    "unknown": "Okänd",
-+    "healthy": "Fungerar",
-+    "starting": "Startar",
-+    "unhealthy": "Fungerar inte",
-+    "not_found": "Hittades inte",
-+    "exited": "Avslutad",
-+    "partial": "Delvis",
-+    "created": "Skapad",
-+    "paused": "Pausad",
-+    "restarting": "Startar om",
-+    "removing": "Tar bort",
-+    "dead": "Död"
-+  },
-+  "ping": {
-+    "error": "Fel",
-+    "ping": "Ping",
-+    "down": "Nere",
-+    "up": "Uppe",
-+    "not_available": "Inte tillgänglig"
-+  },
-+  "siteMonitor": {
-+    "http_status": "HTTP-status",
-+    "error": "Fel",
-+    "response": "Svar",
-+    "down": "Nere",
-+    "up": "Uppe",
-+    "not_available": "Inte tillgänglig"
-+  },
-+  "emby": {
-+    "playing": "Spelar",
-+    "transcoding": "Omkodning",
-+    "bitrate": "Bithastighet",
-+    "no_active": "Inga aktiva strömmar",
-+    "movies": "Filmer",
-+    "series": "Serier",
-+    "episodes": "Avsnitt",
-+    "songs": "Låtar"
-+  },
-+  "jellyfin": {
-+    "playing": "Spelar",
-+    "transcoding": "Transkodering",
-+    "bitrate": "Bithastighet",
-+    "no_active": "Inga aktiva strömmar",
-+    "movies": "Filmer",
-+    "series": "Serier",
-+    "episodes": "Episoder",
-+    "songs": "Låtar",
-+    "albums": "Album"
-+  },
-+  "esphome": {
-+    "offline": "Offline",
-+    "offline_alt": "Offline",
-+    "online": "Online",
-+    "total": "Totalt",
-+    "unknown": "Okänd"
-+  },
-+  "evcc": {
-+    "pv_power": "Produktion",
-+    "battery_soc": "Batteri",
-+    "grid_power": "Grid",
-+    "home_power": "Förbrukning",
-+    "charge_power": "Laddare",
-+    "kilowatt": "Kilowatter"
-+  },
-+  "flood": {
-+    "download": "Nedladdning",
-+    "upload": "Uppladdning",
-+    "leech": "Hämtar",
-+    "seed": "Delar"
-+  },
-+  "freshrss": {
-+    "subscriptions": "Prenumerationer",
-+    "unread": "Oläst"
-+  },
-+  "fritzbox": {
-+    "connectionStatus": "Status",
-+    "connectionStatusUnconfigured": "Inte konfigurerad",
-+    "connectionStatusConnecting": "Ansluter",
-+    "connectionStatusAuthenticating": "Autentiserar",
-+    "connectionStatusPendingDisconnect": "Väntar på frånkoppling",
-+    "connectionStatusDisconnecting": "Kopplar från",
-+    "connectionStatusDisconnected": "Frånkopplad",
-+    "connectionStatusConnected": "Ansluten",
-+    "uptime": "Upptid",
-+    "maxDown": "Max nedladdning",
-+    "maxUp": "Max uppladdning",
-+    "down": "Nere",
-+    "up": "Uppe",
-+    "received": "Mottaget",
-+    "sent": "Sänd",
-+    "externalIPAddress": "Extern IP",
-+    "externalIPv6Address": "Extern IPv6",
-+    "externalIPv6Prefix": "Externt IPv6-prefix"
-+  },
-+  "caddy": {
-+    "upstreams": "Uppströmsservrar",
-+    "requests": "Aktuella förfrågningar",
-+    "requests_failed": "Misslyckade förfrågningar"
-+  },
-+  "changedetectionio": {
-+    "totalObserved": "Totalt observerat",
-+    "diffsDetected": "Skillnader upptäckta"
-+  },
-+  "channelsdvrserver": {
-+    "shows": "Serier",
-+    "recordings": "Inspelningar",
-+    "scheduled": "Schemalagda",
-+    "passes": "Passeringar"
-+  },
-+  "tautulli": {
-+    "playing": "Spelar",
-+    "transcoding": "Transkodering",
-+    "bitrate": "Bithastighet",
-+    "no_active": "Inga aktiva strömmar",
-+    "plex_connection_error": "Kontrollera Plex-anslutningen"
-+  },
-+  "tracearr": {
-+    "no_active": "Inga aktiva strömmar",
-+    "streams": "Strömmar",
-+    "transcodes": "Omkodningar",
-+    "directplay": "Direktuppspelning",
-+    "bitrate": "Bithastighet"
-+  },
-+  "omada": {
-+    "connectedAp": "Anslutna accesspunkter",
-+    "activeUser": "Aktiva enheter",
-+    "alerts": "Varningar",
-+    "connectedGateways": "Anslutna gateways",
-+    "connectedSwitches": "Anslutna switchar"
-+  },
-+  "nzbget": {
-+    "rate": "Hastighet",
-+    "remaining": "Återstår",
-+    "downloaded": "Nedladdat"
-+  },
-+  "plex": {
-+    "streams": "Aktiva strömmar",
-+    "albums": "Album",
-+    "movies": "Filmer",
-+    "tv": "TV-serier"
-+  },
-+  "sabnzbd": {
-+    "rate": "Hastighet",
-+    "queue": "Kö",
-+    "timeleft": "Tid kvar"
-+  },
-+  "rutorrent": {
-+    "active": "Aktiv",
-+    "upload": "Uppladdning",
-+    "download": "Nedladdning"
-+  },
-+  "transmission": {
-+    "download": "Nedladdning",
-+    "upload": "Uppladdning",
-+    "leech": "Hämtar",
-+    "seed": "Delar"
-+  },
-+  "qbittorrent": {
-+    "download": "Nedladdning",
-+    "upload": "Uppladdning",
-+    "leech": "Hämtar",
-+    "seed": "Delar",
-+    "complete": "Slutfört"
-+  },
-+  "qui": {
-+    "leech": "Hämtar",
-+    "download": "Nedladdning",
-+    "seed": "Delar",
-+    "upload": "Uppladdning",
-+    "total": "Totalt",
-+    "errored": "Felaktig",
-+    "ratio": "Ratio",
-+    "freeSpace": "Ledigt"
-+  },
-+  "qnap": {
-+    "cpuUsage": "CPU-användning",
-+    "memUsage": "Minnesanvändning",
-+    "systemTempC": "Systemtemperatur",
-+    "poolUsage": "Poolanvändning",
-+    "volumeUsage": "Volymanvändning",
-+    "invalid": "Ogiltig"
-+  },
-+  "deluge": {
-+    "download": "Nedladdning",
-+    "upload": "Uppladdning",
-+    "leech": "Hämtar",
-+    "seed": "Delar"
-+  },
-+  "develancacheui": {
-+    "cachehitbytes": "Cacheträffar i byte",
-+    "cachemissbytes": "Cachemissar i byte"
-+  },
-+  "downloadstation": {
-+    "download": "Nedladdning",
-+    "upload": "Uppladdning",
-+    "leech": "Hämtar",
-+    "seed": "Delar"
-+  },
-+  "sonarr": {
-+    "wanted": "Saknade",
-+    "queued": "I kö",
-+    "series": "Serier",
-+    "queue": "Kö",
-+    "unknown": "Okänd"
-+  },
-+  "radarr": {
-+    "wanted": "Saknade",
-+    "missing": "Saknas",
-+    "queued": "I kö",
-+    "movies": "Filmer",
-+    "queue": "Kö",
-+    "unknown": "Okänd"
-+  },
-+  "lidarr": {
-+    "wanted": "Saknade",
-+    "queued": "I kö",
-+    "artists": "Artister"
-+  },
-+  "readarr": {
-+    "wanted": "Saknade",
-+    "queued": "I kö",
-+    "books": "Böcker"
-+  },
-+  "bazarr": {
-+    "missingEpisodes": "Saknade avsnitt",
-+    "missingMovies": "Saknade filmer"
-+  },
-+  "ombi": {
-+    "pending": "Väntande",
-+    "approved": "Godkänd",
-+    "available": "Tillgänglig"
-+  },
-+  "seerr": {
-+    "pending": "Väntande",
-+    "approved": "Godkänd",
-+    "available": "Tillgänglig",
-+    "completed": "Slutfört",
-+    "processing": "Bearbetar",
-+    "issues": "Öppna ärenden"
-+  },
-+  "netalertx": {
-+    "total": "Totalt",
-+    "connected": "Anslutna",
-+    "new_devices": "Nya enheter",
-+    "down_alerts": "Larm om frånkopplade enheter"
-+  },
-+  "pihole": {
-+    "queries": "DNS-förfrågningar",
-+    "blocked": "Blockerad",
-+    "blocked_percent": "Blockerat %",
-+    "gravity": "Blockeringslista"
-+  },
-+  "adguard": {
-+    "queries": "DNS-förfrågningar",
-+    "blocked": "Blockerad",
-+    "filtered": "Filtrerad",
-+    "latency": "Svarstid"
-+  },
-+  "speedtest": {
-+    "upload": "Uppladdning",
-+    "download": "Nedladdning",
-+    "ping": "Ping"
-+  },
-+  "portainer": {
-+    "running": "Körs",
-+    "stopped": "Stoppad",
-+    "total": "Totalt",
-+    "applications": "Program",
-+    "services": "Tjänster",
-+    "namespaces": "Namnutrymmen"
-+  },
-+  "suwayomi": {
-+    "download": "Nedladdat",
-+    "nondownload": "Inte nedladdat",
-+    "read": "Läst",
-+    "unread": "Oläst",
-+    "downloadedread": "Nedladdat och läst",
-+    "downloadedunread": "Nedladdat och oläst",
-+    "nondownloadedread": "Inte nedladdat och läst",
-+    "nondownloadedunread": "Inte nedladdat och oläst"
-+  },
-+  "tailscale": {
-+    "address": "Adress",
-+    "expires": "Upphör att gälla",
-+    "never": "Aldrig",
-+    "user": "Användare",
-+    "hostname": "Värdnamn",
-+    "name": "Namn",
-+    "client_version": "Klientversion",
-+    "os": "OS",
-+    "created": "Skapad",
-+    "authorized": "Auktoriserad",
-+    "is_external": "Är extern",
-+    "update_available": "Uppdatering tillgänglig",
-+    "tags": "Taggar",
-+    "last_seen": "Senast sedd",
-+    "now": "Nu",
-+    "years": "{{number}} år",
-+    "weeks": "{{number}} v",
-+    "days": "{{number}} d",
-+    "hours": "{{number}} h",
-+    "minutes": "{{number}} min",
-+    "seconds": "{{number}} s",
-+    "ago": "för {{value}} sedan",
-+    "true": "Ja",
-+    "false": "Nej"
-+  },
-+  "technitium": {
-+    "totalQueries": "DNS-förfrågningar",
-+    "totalNoError": "Lyckades",
-+    "totalServerFailure": "Misslyckanden",
-+    "totalNxDomain": "NX-domäner",
-+    "totalRefused": "Nekad",
-+    "totalAuthoritative": "Auktoritativ",
-+    "totalRecursive": "Rekursiv",
-+    "totalCached": "Cachad",
-+    "totalBlocked": "Blockerad",
-+    "totalDropped": "Släppt",
-+    "totalClients": "Klienter"
-+  },
-+  "tdarr": {
-+    "queue": "Kö",
-+    "processed": "Bearbetade",
-+    "errored": "Felaktig",
-+    "saved": "Sparat"
-+  },
-+  "traefik": {
-+    "routers": "Routrar",
-+    "services": "Tjänster",
-+    "middleware": "Mellanprogramvara"
-+  },
-+  "trilium": {
-+    "version": "Version",
-+    "notesCount": "Anteckningar",
-+    "dbSize": "Databasens storlek",
-+    "unknown": "Okänd"
-+  },
-+  "navidrome": {
-+    "nothing_streaming": "Inga aktiva strömmar",
-+    "please_wait": "Vänta"
-+  },
-+  "npm": {
-+    "enabled": "Aktiverad",
-+    "disabled": "Inaktiverad",
-+    "total": "Totalt"
-+  },
-+  "coinmarketcap": {
-+    "configure": "Konfigurera en eller flera kryptovalutor att följa",
-+    "1hour": "1 timme",
-+    "1day": "1 dag",
-+    "7days": "7 dagar",
-+    "30days": "30 dagar"
-+  },
-+  "gotify": {
-+    "apps": "Program",
-+    "clients": "Klienter",
-+    "messages": "Meddelande"
-+  },
-+  "prowlarr": {
-+    "enableIndexers": "Indexerare",
-+    "numberOfGrabs": "Hämtningar",
-+    "numberOfQueries": "Förfrågningar",
-+    "numberOfFailGrabs": "Misslyckade hämtningar",
-+    "numberOfFailQueries": "Misslyckade förfrågningar"
-+  },
-+  "jackett": {
-+    "configured": "Konfigurerade",
-+    "errored": "Felaktig"
-+  },
-+  "strelaysrv": {
-+    "numActiveSessions": "Sessioner",
-+    "numConnections": "Anslutningar",
-+    "dataRelayed": "Vidarebefordrade data",
-+    "transferRate": "Hastighet"
-+  },
-+  "mastodon": {
-+    "user_count": "Användare",
-+    "status_count": "Inlägg",
-+    "domain_count": "Domäner"
-+  },
-+  "medusa": {
-+    "wanted": "Saknade",
-+    "queued": "I kö",
-+    "series": "Serier"
-+  },
-+  "minecraft": {
-+    "players": "Spelare",
-+    "version": "Version",
-+    "status": "Status",
-+    "up": "Online",
-+    "down": "Offline",
-+    "latency": "Svarstid"
-+  },
-+  "miniflux": {
-+    "read": "Läst",
-+    "unread": "Oläst"
-+  },
-+  "authentik": {
-+    "users": "Användare",
-+    "loginsLast24H": "Inloggningar (24h)",
-+    "failedLoginsLast24H": "Misslyckade inloggningar (24h)",
-+    "authorizationsLast24H": "Autentiseringar (24 h)"
-+  },
-+  "proxmox": {
-+    "mem": "MEM",
-+    "cpu": "CPU",
-+    "lxc": "LXC",
-+    "vms": "VM:er"
-+  },
-+  "pulse": {
-+    "nodes": "Noder",
-+    "vms": "VM:er",
-+    "lxcs": "LXC:er"
-+  },
-+  "glances": {
-+    "cpu": "CPU",
-+    "load": "Belastning",
-+    "wait": "Vänta",
-+    "temp": "TEMP",
-+    "_temp": "Temperatur",
-+    "warn": "Varning",
-+    "uptime": "Upptid",
-+    "total": "Totalt",
-+    "free": "Ledigt",
-+    "used": "Använt",
-+    "days": " d,",
-+    "hours": " h",
-+    "crit": "Kritiskt",
-+    "read": "Läsning",
-+    "write": "Skrivning",
-+    "gpu": "GPU",
-+    "mem": "Mem",
-+    "swap": "Swap"
-+  },
-+  "quicklaunch": {
-+    "bookmark": "Bokmärke",
-+    "service": "Tjänst",
-+    "search": "Sök",
-+    "custom": "Anpassad",
-+    "visit": "Besök",
-+    "url": "URL",
-+    "searchsuggestion": "Förslag"
-+  },
-+  "wmo": {
-+    "0-day": "Soligt",
-+    "0-night": "Klart",
-+    "1-day": "Mestadels soligt",
-+    "1-night": "Mestadels klart",
-+    "2-day": "Halvklart",
-+    "2-night": "Halvklart",
-+    "3-day": "Molnigt",
-+    "3-night": "Molnigt",
-+    "45-day": "Dimma",
-+    "45-night": "Dimma",
-+    "48-day": "Dimma",
-+    "48-night": "Dimma",
-+    "51-day": "Lätt duggregn",
-+    "51-night": "Lätt duggregn",
-+    "53-day": "Duggregn",
-+    "53-night": "Duggregn",
-+    "55-day": "Kraftigt duggregn",
-+    "55-night": "Kraftigt duggregn",
-+    "56-day": "Lätt underkylt duggregn",
-+    "56-night": "Lätt underkylt duggregn",
-+    "57-day": "Underkylt duggregn",
-+    "57-night": "Underkylt duggregn",
-+    "61-day": "Lätt regn",
-+    "61-night": "Lätt regn",
-+    "63-day": "Regn",
-+    "63-night": "Regn",
-+    "65-day": "Kraftigt regn",
-+    "65-night": "Kraftigt regn",
-+    "66-day": "Underkylt regn",
-+    "66-night": "Underkylt regn",
-+    "67-day": "Underkylt regn",
-+    "67-night": "Underkylt regn",
-+    "71-day": "Lätt snöfall",
-+    "71-night": "Lätt snöfall",
-+    "73-day": "Snö",
-+    "73-night": "Snö",
-+    "75-day": "Kraftigt snöfall",
-+    "75-night": "Kraftigt snöfall",
-+    "77-day": "Snökorn",
-+    "77-night": "Snökorn",
-+    "80-day": "Lätta skurar",
-+    "80-night": "Lätta skurar",
-+    "81-day": "Regnskurar",
-+    "81-night": "Regnskurar",
-+    "82-day": "Kraftiga skurar",
-+    "82-night": "Kraftiga skurar",
-+    "85-day": "Snöbyar",
-+    "85-night": "Snöbyar",
-+    "86-day": "Snöbyar",
-+    "86-night": "Snöbyar",
-+    "95-day": "Åska",
-+    "95-night": "Åska",
-+    "96-day": "Åska med hagel",
-+    "96-night": "Åska med hagel",
-+    "99-day": "Åska med hagel",
-+    "99-night": "Åska med hagel"
-+  },
-+  "homebridge": {
-+    "available_update": "System",
-+    "updates": "Uppdateringar",
-+    "update_available": "Uppdatering tillgänglig",
-+    "up_to_date": "Uppdaterad",
-+    "child_bridges": "Underordnade bryggor",
-+    "child_bridges_status": "{{ok}}/{{total}}",
-+    "up": "Uppe",
-+    "pending": "Väntande",
-+    "down": "Nere",
-+    "ok": "OK"
-+  },
-+  "healthchecks": {
-+    "new": "Ny",
-+    "up": "Uppe",
-+    "grace": "Inom respittiden",
-+    "down": "Nere",
-+    "paused": "Pausad",
-+    "status": "Status",
-+    "last_ping": "Senaste ping",
-+    "never": "Inga ping ännu"
-+  },
-+  "watchtower": {
-+    "containers_scanned": "Skannad",
-+    "containers_updated": "Uppdaterad",
-+    "containers_failed": "Misslyckades"
-+  },
-+  "autobrr": {
-+    "approvedPushes": "Godkänd",
-+    "rejectedPushes": "Avvisad",
-+    "filters": "Filter",
-+    "indexers": "Indekserare"
-+  },
-+  "tubearchivist": {
-+    "downloads": "Kö",
-+    "videos": "Videor",
-+    "channels": "Kanaler",
-+    "playlists": "Spellistor"
-+  },
-+  "truenas": {
-+    "load": "Systembelastning",
-+    "uptime": "Upptid",
-+    "alerts": "Varningar"
-+  },
-+  "pyload": {
-+    "speed": "Hastighet",
-+    "active": "Aktiv",
-+    "queue": "Kö",
-+    "total": "Totalt"
-+  },
-+  "gluetun": {
-+    "public_ip": "Offentlig IP",
-+    "region": "Region",
-+    "country": "Land",
-+    "port_forwarded": "Port vidarebefordrad"
-+  },
-+  "hdhomerun": {
-+    "channels": "Kanaler",
-+    "hd": "HD",
-+    "tunerCount": "Mottagare",
-+    "channelNumber": "Kanal",
-+    "channelNetwork": "Nätverk",
-+    "signalStrength": "Styrka",
-+    "signalQuality": "Kvalitet",
-+    "symbolQuality": "Kvalitet",
-+    "networkRate": "Bithastighet",
-+    "clientIP": "Klient"
-+  },
-+  "scrutiny": {
-+    "passed": "Godkänd",
-+    "failed": "Misslyckades",
-+    "unknown": "Okänd"
-+  },
-+  "paperlessngx": {
-+    "inbox": "Inkorg",
-+    "total": "Totalt"
-+  },
-+  "pangolin": {
-+    "orgs": "Organisationer",
-+    "sites": "Webbplatser",
-+    "resources": "Resurser",
-+    "targets": "Mål",
-+    "traffic": "Trafik",
-+    "in": "In",
-+    "out": "Ut"
-+  },
-+  "peanut": {
-+    "battery_charge": "Batteriladdning",
-+    "ups_load": "UPS-belastning",
-+    "ups_status": "UPS-status",
-+    "online": "Online",
-+    "on_battery": "På batteri",
-+    "low_battery": "Låg batterinivå"
-+  },
-+  "nextdns": {
-+    "wait": "Vänta",
-+    "no_devices": "Inga data från enheten mottagits"
-+  },
-+  "mikrotik": {
-+    "cpuLoad": "CPU-belastning",
-+    "memoryUsed": "Använt minne",
-+    "uptime": "Upptid",
-+    "numberOfLeases": "DHCP-tilldelningar"
-+  },
-+  "xteve": {
-+    "streams_all": "Alla strömmar",
-+    "streams_active": "Aktiva strömmar",
-+    "streams_xepg": "XEPG-kanaler"
-+  },
-+  "opendtu": {
-+    "yieldDay": "I dag",
-+    "absolutePower": "Effekt",
-+    "relativePower": "Effekt %",
-+    "limit": "Begränsning"
-+  },
-+  "opnsense": {
-+    "cpu": "CPU-belastning",
-+    "memory": "Aktivt minne",
-+    "wanUpload": "WAN-uppladdning",
-+    "wanDownload": "WAN-nedladdning"
-+  },
-+  "moonraker": {
-+    "printer_state": "Skrivartillstånd",
-+    "print_status": "Utskriftsstatus",
-+    "print_progress": "Förlopp",
-+    "layers": "Lager"
-+  },
-+  "octoprint": {
-+    "printer_state": "Status",
-+    "temp_tool": "Verktygstemperatur",
-+    "temp_bed": "Bäddtemperatur",
-+    "job_completion": "Slutförande"
-+  },
-+  "cloudflared": {
-+    "origin_ip": "Ursprungs-IP",
-+    "status": "Status"
-+  },
-+  "pfsense": {
-+    "load": "Genomsnittlig belastning",
-+    "memory": "Minnesanvändning",
-+    "wanStatus": "WAN-status",
-+    "up": "Uppe",
-+    "down": "Nere",
-+    "temp": "Temperatur",
-+    "disk": "Diskanvändning",
-+    "wanIP": "WAN-IP"
-+  },
-+  "proxmoxbackupserver": {
-+    "datastore_usage": "Använt lagringsutrymme",
-+    "failed_tasks_24h": "Misslyckade uppgifter (24 h)",
-+    "cpu_usage": "CPU",
-+    "memory_usage": "Minne"
-+  },
-+  "immich": {
-+    "users": "Användare",
-+    "photos": "Bilder",
-+    "videos": "Videor",
-+    "storage": "Lagring"
-+  },
-+  "uptimekuma": {
-+    "up": "Webbplatser uppe",
-+    "down": "Webbplatser nere",
-+    "uptime": "Upptid",
-+    "incident": "Incident",
-+    "m": "min"
-+  },
-+  "atsumeru": {
-+    "series": "Serier",
-+    "archives": "Arkiv",
-+    "chapters": "Kapitel",
-+    "categories": "Kategorier"
-+  },
-+  "komga": {
-+    "libraries": "Bibliotek",
-+    "series": "Serier",
-+    "books": "Böcker"
-+  },
-+  "diskstation": {
-+    "days": "Dagar",
-+    "uptime": "Upptid",
-+    "volumeAvailable": "Tillgänglig"
-+  },
-+  "dispatcharr": {
-+    "channels": "Kanaler",
-+    "streams": "Strömmar"
-+  },
-+  "mylar": {
-+    "series": "Serier",
-+    "issues": "Ärenden",
-+    "wanted": "Saknade"
-+  },
-+  "photoprism": {
-+    "albums": "Album",
-+    "photos": "Bilder",
-+    "videos": "Videor",
-+    "people": "Personer"
-+  },
-+  "fileflows": {
-+    "queue": "Kö",
-+    "processing": "Bearbetar",
-+    "processed": "Bearbetade",
-+    "time": "Tid",
-+    "failed": "Misslyckades"
-+  },
-+  "firefly": {
-+    "networth": "Nettovärde",
-+    "budget": "Budget"
-+  },
-+  "grafana": {
-+    "dashboards": "Instrumentpaneler",
-+    "datasources": "Datakällor",
-+    "totalalerts": "Totalt antal larm",
-+    "alertstriggered": "Utlösta larm"
-+  },
-+  "nextcloud": {
-+    "cpuload": "Cpu-belastning",
-+    "memoryusage": "Användning av minnet",
-+    "freespace": "Ledigt utrymme",
-+    "activeusers": "Aktiva användare",
-+    "numfiles": "Filer",
-+    "numshares": "Delade objekt"
-+  },
-+  "kopia": {
-+    "status": "Status",
-+    "size": "Storlek",
-+    "lastrun": "Senaste körning",
-+    "nextrun": "Nästa körning",
-+    "failed": "Misslyckades"
-+  },
-+  "unmanic": {
-+    "active_workers": "Aktiva arbetsprocesser",
-+    "total_workers": "Totalt antal arbetsprocesser",
-+    "records_total": "Kölängd"
-+  },
-+  "pterodactyl": {
-+    "servers": "Servrar",
-+    "nodes": "Noder"
-+  },
-+  "prometheus": {
-+    "targets_up": "Mål uppe",
-+    "targets_down": "Mål nere",
-+    "targets_total": "Totalt antal mål"
-+  },
-+  "gatus": {
-+    "up": "Webbplatser uppe",
-+    "down": "Webbplatser nere",
-+    "uptime": "Upptid"
-+  },
-+  "ghostfolio": {
-+    "gross_percent_today": "I dag",
-+    "gross_percent_1y": "Ett år",
-+    "gross_percent_max": "Alla tider",
-+    "net_worth": "Nettovärde"
-+  },
-+  "audiobookshelf": {
-+    "podcasts": "Podcasts",
-+    "books": "Böcker",
-+    "podcastsDuration": "Varaktighet",
-+    "booksDuration": "Varaktighet"
-+  },
-+  "homeassistant": {
-+    "people_home": "Personer hemma",
-+    "lights_on": "Tända lampor",
-+    "switches_on": "Aktiva strömbrytare"
-+  },
-+  "whatsupdocker": {
-+    "monitoring": "Övervakning",
-+    "updates": "Uppdateringar"
-+  },
-+  "calibreweb": {
-+    "books": "Böcker",
-+    "authors": "Författare",
-+    "categories": "Kategorier",
-+    "series": "Serier"
-+  },
-+  "booklore": {
-+    "libraries": "Bibliotek",
-+    "books": "Böcker",
-+    "reading": "Läser",
-+    "finished": "Färdiglästa"
-+  },
-+  "bookorbit": {
-+    "books": "Böcker",
-+    "authors": "Författare",
-+    "series": "Serier",
-+    "storage": "Lagring",
-+    "reading": "Läser",
-+    "finished": "Färdiglästa"
-+  },
-+  "jdownloader": {
-+    "downloadCount": "Kö",
-+    "downloadBytesRemaining": "Återstår",
-+    "downloadTotalBytes": "Storlek",
-+    "downloadSpeed": "Hastighet"
-+  },
-+  "kavita": {
-+    "seriesCount": "Serier",
-+    "totalFiles": "Filer"
-+  },
-+  "azuredevops": {
-+    "result": "Resultat",
-+    "status": "Status",
-+    "buildId": "Bygg-ID",
-+    "succeeded": "Lyckades",
-+    "notStarted": "Inte startad",
-+    "failed": "Misslyckades",
-+    "canceled": "Avbruten",
-+    "inProgress": "Pågår",
-+    "totalPrs": "Totalt antal pullförfrågningar",
-+    "myPrs": "Mina pullförfrågningar",
-+    "approved": "Godkänd"
-+  },
-+  "gamedig": {
-+    "status": "Status",
-+    "online": "Online",
-+    "offline": "Offline",
-+    "name": "Namn",
-+    "map": "Kart",
-+    "currentPlayers": "Aktuella spelare",
-+    "players": "Spelare",
-+    "maxPlayers": "Max antal spelare",
-+    "bots": "Bottar",
-+    "ping": "Ping"
-+  },
-+  "urbackup": {
-+    "ok": "OK",
-+    "errored": "Fel",
-+    "noRecent": "Inaktuell",
-+    "totalUsed": "Använt lagringsutrymme"
-+  },
-+  "mealie": {
-+    "recipes": "Uppskrifter",
-+    "users": "Användare",
-+    "categories": "Kategorier",
-+    "tags": "Taggar"
-+  },
-+  "openmediavault": {
-+    "downloading": "Hämtar",
-+    "total": "Totalt",
-+    "running": "Körs",
-+    "stopped": "Stoppad",
-+    "passed": "Godkänd",
-+    "failed": "Misslyckades"
-+  },
-+  "openwrt": {
-+    "uptime": "Upptid",
-+    "cpuLoad": "Genomsnittlig CPU-belastning (5 min)",
-+    "up": "Uppe",
-+    "down": "Nere",
-+    "bytesTx": "Överfört",
-+    "bytesRx": "Mottaget"
-+  },
-+  "uptimerobot": {
-+    "status": "Status",
-+    "uptime": "Upptid",
-+    "lastDown": "Senaste driftavbrott",
-+    "downDuration": "Avbrottets längd",
-+    "sitesUp": "Webbplatser uppe",
-+    "sitesDown": "Webbplatser nere",
-+    "paused": "Pausad",
-+    "notyetchecked": "Ännu inte kontrollerad",
-+    "up": "Uppe",
-+    "seemsdown": "Verkar vara nere",
-+    "down": "Nere",
-+    "unknown": "Okänd"
-+  },
-+  "calendar": {
-+    "inCinemas": "På bio",
-+    "physicalRelease": "Fysisk utgåva",
-+    "digitalRelease": "Digital utgåva",
-+    "noEventsToday": "Inga evenemang i dag!",
-+    "noEventsFound": "Inga händelser hittades",
-+    "errorWhenLoadingData": "Fel vid laddning av kalenderdata"
-+  },
-+  "romm": {
-+    "platforms": "Plattformar",
-+    "totalRoms": "Spel",
-+    "saves": "Sparningar",
-+    "states": "Tillstånd",
-+    "screenshots": "Skärmbilder",
-+    "totalfilesize": "Total storlek"
-+  },
-+  "mailcow": {
-+    "domains": "Domäner",
-+    "mailboxes": "E-postlådor",
-+    "mails": "E-postmeddelanden",
-+    "storage": "Lagring"
-+  },
-+  "maintainerr": {
-+    "itemsHandled": "Hanterade objekt",
-+    "episodesHandled": "Hanterade avsnitt",
-+    "moviesHandled": "Hanterade filmer",
-+    "showsHandled": "Hanterade serier",
-+    "seasonsHandled": "Hanterade säsonger",
-+    "reclaimable": "Utrymme som kan frigöras",
-+    "movieReclaimable": "Filmutrymme som kan frigöras",
-+    "showReclaimable": "Serieutrymme som kan frigöras",
-+    "totalCapacity": "Total kapacitet"
-+  },
-+  "netbird": {
-+    "online": "Anslutna noder",
-+    "users": "Användare",
-+    "login_expired": "Inloggningen har löpt ut"
-+  },
-+  "netdata": {
-+    "warnings": "Varningar",
-+    "criticals": "Kritiska fel"
-+  },
-+  "ntfy": {
-+    "title": "Titel",
-+    "priority": "Prioritet",
-+    "lastReceived": "Senast mottaget",
-+    "message": "Meddelande",
-+    "tags": "Taggar",
-+    "none": "Ingen",
-+    "min": "Min",
-+    "low": "Låg",
-+    "default": "Standard",
-+    "high": "Hög",
-+    "urgent": "Brådskande"
-+  },
-+  "plantit": {
-+    "events": "Händelser",
-+    "plants": "Växter",
-+    "photos": "Bilder",
-+    "species": "Arter"
-+  },
-+  "gitea": {
-+    "notifications": "Aviseringar",
-+    "issues": "Ärenden",
-+    "pulls": "Pullförfrågningar",
-+    "repositories": "Kodförråd"
-+  },
-+  "stash": {
-+    "scenes": "Scener",
-+    "scenesPlayed": "Uppspelade scener",
-+    "playCount": "Totalt antal uppspelningar",
-+    "playDuration": "Visningstid",
-+    "sceneSize": "Scenstorlek",
-+    "sceneDuration": "Scenernas längd",
-+    "images": "Bilder",
-+    "imageSize": "Bildstorlek",
-+    "galleries": "Galerier",
-+    "performers": "Medverkande",
-+    "studios": "Studioer",
-+    "movies": "Filmer",
-+    "tags": "Taggar",
-+    "oCount": "O-antal"
-+  },
-+  "tandoor": {
-+    "users": "Användare",
-+    "recipes": "Uppskrifter",
-+    "keywords": "Nyckelord"
-+  },
-+  "homebox": {
-+    "items": "Objekt",
-+    "totalWithWarranty": "Med garanti",
-+    "locations": "Platser",
-+    "labels": "Etiketter",
-+    "users": "Användare",
-+    "totalValue": "Det totala värdet"
-+  },
-+  "crowdsec": {
-+    "alerts": "Varningar",
-+    "bans": "Bannlysta"
-+  },
-+  "wgeasy": {
-+    "connected": "Anslutna",
-+    "enabled": "Aktiverad",
-+    "disabled": "Inaktiverad",
-+    "total": "Totalt"
-+  },
-+  "swagdashboard": {
-+    "proxied": "Via proxy",
-+    "auth": "Med autentisering",
-+    "outdated": "Föråldrad",
-+    "banned": "Avstängd"
-+  },
-+  "myspeed": {
-+    "ping": "Ping",
-+    "download": "Nedladdning",
-+    "upload": "Uppladdning"
-+  },
-+  "stocks": {
-+    "stocks": "Aktier",
-+    "loading": "Läser in",
-+    "open": "Öppen – USA-marknaden",
-+    "closed": "Stängd – USA-marknaden",
-+    "invalidConfiguration": "Ogiltig konfiguration"
-+  },
-+  "frigate": {
-+    "cameras": "Kameror",
-+    "uptime": "Upptid",
-+    "version": "Version"
-+  },
-+  "linkwarden": {
-+    "links": "Länkar",
-+    "collections": "Samlingar",
-+    "tags": "Taggar"
-+  },
-+  "zabbix": {
-+    "unclassified": "Inte klassificerat",
-+    "information": "Information",
-+    "warning": "Varning",
-+    "average": "Medelvärde",
-+    "high": "Hög",
-+    "disaster": "En katastrof"
-+  },
-+  "lubelogger": {
-+    "vehicle": "Fordon",
-+    "vehicles": "Fordon",
-+    "serviceRecords": "Serviceregister",
-+    "reminders": "Påminnelser",
-+    "nextReminder": "Nästa påminnelse",
-+    "none": "Ingen"
-+  },
-+  "vikunja": {
-+    "projects": "Aktiva projekt",
-+    "tasks7d": "Uppgifter som ska göras denna vecka",
-+    "tasksOverdue": "Försenade uppgifter",
-+    "tasksInProgress": "Pågående uppgifter"
-+  },
-+  "headscale": {
-+    "name": "Namn",
-+    "address": "Adress",
-+    "last_seen": "Senast sedd",
-+    "status": "Status",
-+    "online": "Online",
-+    "offline": "Offline"
-+  },
-+  "beszel": {
-+    "name": "Namn",
-+    "systems": "System",
-+    "up": "Uppe",
-+    "down": "Nere",
-+    "paused": "Pausad",
-+    "pending": "Väntande",
-+    "status": "Status",
-+    "updated": "Uppdaterad",
-+    "cpu": "CPU",
-+    "memory": "MEM",
-+    "disk": "Disk",
-+    "network": "NET",
-+    "temp": "Temperatur",
-+    "load": "Belastning",
-+    "gpu": "GPU",
-+    "uptime": "Upptid",
-+    "services": "Tjänster",
-+    "updates": "Uppdateringar",
-+    "battery": "Batteri",
-+    "agent": "Agent"
-+  },
-+  "argocd": {
-+    "apps": "Appar",
-+    "synced": "Synkroniserad",
-+    "outOfSync": "Osynkroniserad",
-+    "healthy": "Fungerar",
-+    "degraded": "Nedsatt funktion",
-+    "progressing": "Pågår",
-+    "missing": "Saknas",
-+    "suspended": "Pausad"
-+  },
-+  "spoolman": {
-+    "loading": "Läser in"
-+  },
-+  "gitlab": {
-+    "groups": "Grupper",
-+    "issues": "Ärenden",
-+    "merges": "Sammanslagningsförfrågningar",
-+    "projects": "Projekt"
-+  },
-+  "apcups": {
-+    "status": "Status",
-+    "load": "Belastning",
-+    "bcharge": "Batteriladdning",
-+    "timeleft": "Tid kvar"
-+  },
-+  "karakeep": {
-+    "bookmarks": "Bokmärken",
-+    "favorites": "Favoriter",
-+    "archived": "Arkiverad",
-+    "highlights": "Markeringar",
-+    "lists": "Listor",
-+    "tags": "Taggar"
-+  },
-+  "slskd": {
-+    "slskStatus": "Nätverk",
-+    "connected": "Anslutna",
-+    "disconnected": "Frånkopplad",
-+    "updateStatus": "Uppdatering",
-+    "update_yes": "Tillgänglig",
-+    "update_no": "Uppdaterad",
-+    "downloads": "Nedladdningar",
-+    "uploads": "Uppladdningar",
-+    "sharedFiles": "Filer"
-+  },
-+  "jellystat": {
-+    "songs": "Låtar",
-+    "movies": "Filmer",
-+    "episodes": "Episoder",
-+    "other": "Andra"
-+  },
-+  "checkmk": {
-+    "serviceErrors": "Tjänsteproblem",
-+    "hostErrors": "Problem med värden"
-+  },
-+  "komodo": {
-+    "total": "Totalt",
-+    "running": "Körs",
-+    "stopped": "Stoppad",
-+    "down": "Nere",
-+    "unhealthy": "Fungerar inte",
-+    "unknown": "Okänd",
-+    "servers": "Servrar",
-+    "stacks": "Stackar",
-+    "containers": "Containrar"
-+  },
-+  "filebrowser": {
-+    "available": "Tillgänglig",
-+    "used": "Använt",
-+    "total": "Totalt"
-+  },
-+  "wallos": {
-+    "activeSubscriptions": "Prenumerationer",
-+    "thisMonthlyCost": "Denna månad",
-+    "nextMonthlyCost": "Nästa månad",
-+    "previousMonthlyCost": "Förra månaden",
-+    "nextRenewingSubscription": "Nästa betalning"
-+  },
-+  "unraid": {
-+    "STARTED": "Startad",
-+    "STOPPED": "Stoppad",
-+    "NEW_ARRAY": "Ny array",
-+    "RECON_DISK": "Återskapar disk",
-+    "DISABLE_DISK": "Disk inaktiverad",
-+    "SWAP_DSBL": "Växling inaktiverad",
-+    "INVALID_EXPANSION": "Ogiltig utökning",
-+    "PARITY_NOT_BIGGEST": "Paritetsdisken är inte störst",
-+    "TOO_MANY_MISSING_DISKS": "För många diskar saknas",
-+    "NEW_DISK_TOO_SMALL": "Den nya disken är för liten",
-+    "NO_DATA_DISKS": "Inga datadiskar",
-+    "notifications": "Aviseringar",
-+    "status": "Status",
-+    "cpu": "CPU",
-+    "memoryUsed": "Använt minne",
-+    "memoryAvailable": "Tillgängligt minne",
-+    "arrayUsed": "Använt utrymme i arrayen",
-+    "arrayFree": "Ledigt utrymme i arrayen",
-+    "poolUsed": "{{pool}} använt",
-+    "poolFree": "{{pool}} ledigt"
-+  },
-+  "backrest": {
-+    "num_plans": "Planer",
-+    "num_success_30": "Lyckade",
-+    "num_failure_30": "Misslyckanden",
-+    "num_success_latest": "Lyckas",
-+    "num_failure_latest": "Misslyckas",
-+    "bytes_added_30": "Byte tillagda"
-+  },
-+  "yourspotify": {
-+    "songs": "Låtar",
-+    "time": "Tid",
-+    "artists": "Artister"
-+  },
-+  "arcane": {
-+    "containers": "Containrar",
-+    "images": "Bilder",
-+    "image_updates": "Avbildningsuppdateringar",
-+    "images_unused": "Oanvända",
-+    "environment_required": "Miljö-ID krävs"
-+  },
-+  "dockhand": {
-+    "running": "Körs",
-+    "stopped": "Stoppad",
-+    "cpu": "CPU",
-+    "memory": "Minne",
-+    "images": "Bilder",
-+    "volumes": "Volymer",
-+    "events_today": "Händelser i dag",
-+    "pending_updates": "Väntande uppdateringar",
-+    "stacks": "Stackar",
-+    "paused": "Pausad",
-+    "total": "Totalt",
-+    "environment_not_found": "Miljön hittades inte"
-+  },
-+  "sparkyfitness": {
-+    "eaten": "Ätet",
-+    "burned": "Förbränt",
-+    "remaining": "Återstår",
-+    "steps": "Steg"
-+  },
-+  "syncthing": {
-+    "connected": "Anslutna",
-+    "synced": "Synkroniserad",
-+    "errors": "Fel",
-+    "storage": "Lagring"
-+  },
-+  "sportarr": {
-+    "wanted": "Önskade",
-+    "queued": "I kö",
-+    "leagues": "Ligor"
-+  },
-+  "feed": {
-+    "noItems": "Inga artiklar"
-+  }
++        "noItems": "Inga artiklar"
+     }
  }
