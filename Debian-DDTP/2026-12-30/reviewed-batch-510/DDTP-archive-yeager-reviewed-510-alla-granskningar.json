@@ -1,0 +1,94 @@
+{
+  "batch": "DDTP-archive-yeager-reviewed-510.json",
+  "batch_sha256": "48e9a2349ce76b02748c997336e4904191e72da1e8eb39848b028dbb677f9686",
+  "advisory_only": true,
+  "autoapproved": false,
+  "tools": [
+    "svlang",
+    "hunspell-sv",
+    "swedish-tm",
+    "l10n-lint",
+    "swedish-foss-terminology"
+  ],
+  "linter_revision": "9c6d393b3f4e58804084a3b05ddce111757f2af2",
+  "total": 1,
+  "all_five_reports_current": 1,
+  "lint_errors": 0,
+  "lint_warnings": 1,
+  "rows": [
+    {
+      "package": "r-cran-clock",
+      "description_id": 324036,
+      "source_sha256": "ffdceeb9a5ad90825a67a9f6c936aabccae832a2dc232dc594a0a005b44d2b1f",
+      "candidate_sha256": "293014704ddf9b345fb56585e3b7b9b2d2147ac8c05b3d47d92caa4b4c49ce0a",
+      "tools_current": {
+        "svlang": true,
+        "hunspell-sv": true,
+        "swedish-tm": true,
+        "l10n-lint": true,
+        "swedish-foss-terminology": true
+      },
+      "all_five_reports_current": true,
+      "qa_passes": {
+        "language_checked": true,
+        "second_pass_checked": true,
+        "third_pass_checked": false,
+        "fourth_pass_checked": false
+      },
+      "live_source_checked": true,
+      "lint_errors": [],
+      "lint_warnings": [
+        {
+          "file": "/tmp/ddtp-l10n-lint-uc6e_upr/sv.po",
+          "line": 10,
+          "severity": "warning",
+          "rule": "punctuation-mismatch",
+          "message": "Source contains ':' but translation does not",
+          "context": "Provides a comprehensive library for date-time man",
+          "package": "r-cran-clock",
+          "field": "paragraph-1"
+        }
+      ],
+      "svlang": {
+        "naturalness_score": 10.0,
+        "rare_words": [
+          {
+            "word": "varaktigheter",
+            "score": 1.0,
+            "rank": null
+          }
+        ],
+        "naturalness_issues": [],
+        "anglicisms": [],
+        "writing_issues": [],
+        "statistics": {
+          "sentence_count": 4,
+          "avg_sentence_length": 16.75,
+          "passive_ratio": 0.0,
+          "rare_word_count": 1,
+          "anglicism_count": 0,
+          "writing_issue_count": 0
+        }
+      },
+      "hunspell_unknown": [
+        "datum-",
+        "varaktigheter"
+      ],
+      "term_suggestions": [
+        {
+          "source": "Provides:~{ ~a~}~%",
+          "canonical": "Tillhandahåller ~{~a~}.~%",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        }
+      ],
+      "tm_suggestions": [
+        {
+          "english": "Provides:~{ ~a~}~%",
+          "swedish": "Tillhandahåller:~{ ~a~}~%",
+          "source_file": "/usr/share/swedish-tm/sv-tp.tmx"
+        }
+      ]
+    }
+  ]
+}
