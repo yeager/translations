@@ -1,0 +1,317 @@
+id	nyckel	kinesiska	engelska	svenska
+238900977	repair_duplicate_tags.checkFailed	账本检查失败：{{integrity}}，外键违规 {{violations}}	Database check failed: {{integrity}}, foreign key violations {{violations}}	Databaskontrollen misslyckades: {{integrity}}, överträdelser av främmande nycklar {{violations}}
+238900978	repair_duplicate_tags.applied	已整理；实体 {{entitiesBefore}} → {{entitiesAfter}}，标签标注 {{tagsBefore}} → {{tagsAfter}}；integrity_check={{integrity}}，外键违规 {{violations}}	Merged; entities {{entitiesBefore}} → {{entitiesAfter}}, tag assignments {{tagsBefore}} → {{tagsAfter}}; integrity_check={{integrity}}, foreign key violations {{violations}}	Sammanslaget. Entiteter {{entitiesBefore}} → {{entitiesAfter}}, taggtilldelningar {{tagsBefore}} → {{tagsAfter}}. integrity_check={{integrity}}, överträdelser av främmande nycklar {{violations}}
+238900979	repair_duplicate_tags.reviewOnly	仅生成复核产物，未写 ledger。	Wrote review files only; ledger not written.	Skrev bara granskningsfiler. Huvudregistret skrevs inte.
+238901006	repair_fc2_sellers_and_descriptive_names.studioRow	 - 厂牌 {{code}} {{studio}} → {{target}}	 - label {{code}} {{studio}} → {{target}}	 - etikett {{code}} {{studio}} → {{target}}
+238901007	repair_fc2_sellers_and_descriptive_names.performerRow	 - 女优 {{id}} {{name}}（{{count}} 部）	 - actress {{id}} {{name}} ({{count}} videos)	 - skådespelerska {{id}} {{name}} ({{count}} videor)
+238901008	repair_fc2_sellers_and_descriptive_names.dryRun	dry-run：厂牌 {{studios}} 部，女优 {{performers}} 位，头像文件 {{files}} 个；加 --apply --backup <路径> 才真的写。	dry-run: label on {{studios}} videos, {{performers}} actresses, {{files}} avatar files; add --apply --backup <path> to write.	Provkörning: {{studios}} märken, {{performers}} skådespelerskor, {{files}} avatarfiler. Lägg till --apply --backup <path> för att skriva.
+238901009	repair_fc2_sellers_and_descriptive_names.written	写入：厂牌改写 {{studios}}，关系改挂 {{links}}，卖家实体 {{sellers}}，女优实体 {{performers}}，演员标签 {{tags}}，撤回决定 {{decisions}}，头像文件 {{avatars}}	Written: label rewrites {{studios}}, relinked credits {{links}}, seller entities {{sellers}}, actress entities {{performers}}, performer tags {{tags}}, reverted decisions {{decisions}}, avatar files {{avatars}}	Skrev: omändrade etiketter {{studios}}, omlänkade angivelser {{links}}, säljarentiteter {{sellers}}, skådespelerskeentiteter {{performers}}, taggar för medverkande {{tags}}, återställda beslut {{decisions}}, avatarfiler {{avatars}}
+238901010	repair_fc2_sellers_and_descriptive_names.description	"存量修正：FC2 卖家当成了厂牌、描述性称呼当成了女优（ADR-0054）。
+
+两件事都是自动落库按旧判据写下的，新判据已在落库那一层拦住（`_fc2_seller_as_label`、
+`metadata_alias_resolve.is_descriptive`），这里把已经写进账本的那些改到新判据下的样子：
+
+- FC2 番号上厂牌不是 `FC2-PPV` 的作品，厂牌改成 `FC2-PPV`、关系改挂到 `FC2-PPV` 实体；
+  改完不再有作品的卖家厂牌实体删掉。卖家名留在候选证据的 `label` 上，账本没有这一列。
+- 规范名是描述性称呼、且全部关系都由自动落库写下的女优实体：连同 `演员:` 标签删掉，
+  那几条自动批准的出演者决定一并撤掉，让这几部片按新判据重新排进人工队列；头像文件
+  挪进 `avatars-superseded/`，不删。
+
+默认只列计划；`--apply` 必须同时给 `--backup`。
+"	"Backfill fix: FC2 sellers treated as labels, and descriptive names treated as actresses (ADR-0054).
+
+Both were written by auto-landing under the old criteria; the new criteria already block them at the landing layer
+(`_fc2_seller_as_label`, `metadata_alias_resolve.is_descriptive`). This script brings what is already in the
+database in line with the new criteria:
+
+- Videos with FC2 codes whose label is not `FC2-PPV` get their label changed to `FC2-PPV` and their relation moved
+  to the `FC2-PPV` entity; seller label entities left with no videos are deleted. The seller name stays in the
+  candidate evidence's `label`; the database has no column for it.
+- Actress entities whose canonical name is a descriptive name and whose relations were all written by auto-landing
+  are deleted along with their `演员:` tags, and those auto-approved performer decisions are reverted too, putting
+  these videos back in the human queue under the new criteria; avatar files are moved into `avatars-superseded/`,
+  not deleted.
+
+By default it only lists the plan; `--apply` requires `--backup` as well.
+"	"Efterhandsrättning: FC2-säljare behandlades som etiketter och beskrivande namn som skådespelerskor (ADR-0054).
+
+Båda skrevs av automatiken enligt gamla kriterier. De nya kriterierna blockerar dem redan vid inläsning
+(`_fc2_seller_as_label`, `metadata_alias_resolve.is_descriptive`).
+Skriptet anpassar det som redan finns i databasen till de nya kriterierna:
+
+- Videor med FC2-koder vars etikett inte är `FC2-PPV` får etiketten ändrad till `FC2-PPV` och relationen flyttad
+till entiteten `FC2-PPV`. Säljaretiketter utan videor raderas. Säljarnamnet
+finns kvar i kandidatunderlagets `label`. Databasen har ingen kolumn för det.
+- Skådespelerskeentiteter vars huvudnamn är beskrivande och vars relationer alla skrevs automatiskt
+raderas tillsammans med sina `演员:`-taggar. De automatiskt godkända
+besluten för medverkande återställs också, så att videorna
+återgår till manuell granskning enligt nya kriterier. Avatarfiler flyttas till `avatars-superseded/` och raderas inte.
+
+Som standard listas bara planen. `--apply` kräver även `--backup`.
+"
+238901011	repair_identity_claims.description	存量身份断言降级与目录级否定	Downgrade existing identity claims and add directory-level rejections	Sänk tillförlitlighetsgraden för befintliga identitetspåståenden och lägg till avvisningar på katalognivå
+238901012	repair_identity_claims.downgradeHelp	只处理非代码判据的 observed 降级	Only downgrade observed claims that do not come from a code rule	Sänk bara tillförlitlighetsgraden för observerade påståenden som inte kommer från en kodregel
+238901013	repair_identity_claims.directoriesHelp	只处理由作品级否定派生的目录级否定	Only add directory-level rejections derived from per-work rejections	Lägg bara till katalogavvisningar som härleds från avvisningar per verk
+238901014	repair_identity_claims.reportHelp	完整计划写成 JSON	Write the full plan as JSON	Skriv hela planen som JSON
+238901015	repair_identity_claims.selfCheckFailed	完整性或外键自检未通过	Integrity or foreign key self-check failed	Självkontrollen av integritet eller främmande nycklar misslyckades
+238901016	repair_identity_claims.dryRun	未写 ledger；加 --apply --backup <路径> 才写入	Ledger not written; add --apply --backup <path> to write	Huvudregistret skrevs inte. Lägg till --apply --backup <path> för att skriva.
+238901385	harvest_kmib.fetchHelp	联网补快照	Fetch missing snapshots online	Hämta saknade ögonblicksbilder från nätet
+238901386	harvest_kmib.refreshHelp	--fetch 时重取已有详情页	With --fetch, fetch existing detail pages again	Med --fetch hämtas befintliga detaljsidor igen
+238901387	harvest_kmib.intervalHelp	同主机请求间隔秒数	Seconds between requests to the same host	Sekunder mellan anrop till samma värd
+238901388	harvest_kmib.applyHelp	写 ledger 与生成物（先备份）	Write to the database and generated files (backs up first)	Skriv till databasen och genererade filer (säkerhetskopierar först)
+238901389	harvest_kmib.blocked	停止：站点拒绝访问（{{exc}}），已落盘的快照保留	Stopped: the site refused access ({{exc}}); snapshots already saved are kept	Stoppad: webbplatsen nekade åtkomst ({{exc}}). Redan sparade ögonblicksbilder behålls.
+238901390	harvest_kmib.description	韩国 MIB 官网（k-mib.com）采集：作品元数据、封面、演员头像、厂牌标识与官网链接。	Fetch from the official Korean MIB site (k-mib.com): video metadata, covers, performer avatars, label logos, and official site links.	Hämta från den officiella koreanska MIB-webbplatsen (k-mib.com): videometadata, omslag, avatarer för medverkande, etikettlogotyper och länkar till officiella webbplatser.
+238901408	find_ads.description	生成广告文件人工复核清单	Build a review list of ad files	Skapa en granskningslista över reklamfiler
+238901409	find_ads.minGroupTooSmall	--min-group 必须至少为 2	--min-group must be at least 2	--min-group måste vara minst 2
+238901410	find_ads.scanned	扫描 {{scanned}} 条视频	Scanned {{scanned}} videos	Genomsökte {{scanned}} videor
+238901411	find_ads.matched	命中 {{count}} 条，合计 {{size}} GB	Matched {{count}}, {{size}} GB in total	Matchade {{count}}, totalt {{size}} GB
+238901412	find_ads.level	  {{level}}: {{count}} 条  {{size}} GB	  {{level}}: {{count}} items  {{size}} GB	  {{level}}: {{count}} objekt  {{size}} GB
+238901413	find_ads.hits	"
+判据分布: {{hits}}"	"
+Rule breakdown: {{hits}}"	"
+Fördelning per regel: {{hits}}"
+238901414	find_ads.output	→ {{output}}（仅清单，未删任何文件）	→ {{output}} (list only; no files deleted)	→ {{output}} (bara lista, inga filer raderade)
+238901415	find_ads.confirmed	确认	Confirmed	Bekräftad
+238901416	find_ads.suspect	存疑	Suspect	Osäker
+238901540	harvest_maker_directories.dbHelp	账本路径	Database path	Databassökväg
+238901541	harvest_maker_directories.logoRootHelp	给了就在复核件上标出每个厂牌现在两个位置各有什么	When given, mark on the review file what each label currently has in both slots	När det anges, markera i granskningsfilen vad varje etikett har i båda fälten
+238901542	harvest_maker_directories.directoryHelp	只跑这几个名录；不给就全部	Only run these directories; all when omitted	Kör bara dessa kataloger. Alla om inget anges.
+238901543	harvest_maker_directories.matchedOnlyHelp	只输出对上账本的那些；默认连没对上的一起出，它们是入库时的现成来源	Only output entries matched to the database; by default unmatched ones are included too, as ready sources for import	Mata bara ut poster som matchar databasen. Som standard inkluderas även omatchade som färdiga importkällor.
+238901544	harvest_maker_directories.directories	名录	Directories	Kataloger
+238901545	harvest_maker_directories.total	合计	Total	Totalt
+238901546	harvest_maker_directories.matched	对上账本	Matched to database	Matchade mot databasen
+238901547	harvest_maker_directories.fetched	取页	Pages fetched	Hämtade sidor
+238901548	harvest_maker_directories.cached	命中缓存	Cache hits	Cacheträffar
+238901549	harvest_maker_directories.description	"从发行商与发行平台自己的厂牌名录取官方字标，产出可复核的 `LOGO_SOURCES` 候选。
+
+`LOGO_SOURCES` 里的 JAE 那批是人工从展会名录扒出来的，26 家、逐张看过。名录这几份动辄
+几十上百家——手抄不现实，但也不能因为量大就跳过确认，所以这里只出候选和证据，写进
+`LOGO_SOURCES` 仍是人看过之后的事。
+
+**名录给的是日文名，账本常记英文品牌名**（`ムーディーズ` 对 `MOODYZ`），两边唯一稳定的
+桥是文件名里的罗马字 slug（如 `aroma.gif`）。所以匹配分四路，每一路都把判据写进复核件的
+`how` 列：对不上的那几百家不是失败，是账本里还没有的厂牌，它们的字标现在有出处了。
+**复核件默认把没对上的也写出来**，这是这个脚本最主要的产物：别人的账本和这台机器上的
+不是同一批厂牌，名录整份留下来，换个库一样能对。
+
+存的是名录入口而不是几百条图片地址。KMP 那份的文件名带时间戳
+（`file/label_1727404339.png`），厂牌换一次标识地址就变；入口重跑一次总是当下的那份。
+
+这个脚本不判图。尺寸、内容比、方标还是字标那一套判据在 `harvest_studio_icons.py` 里已经
+有一份，第二份抄本只会两边打架。
+"	"Fetch official wordmarks from the label directories of studios and distribution platforms, producing reviewable `LOGO_SOURCES` candidates.
+
+The JAE batch in `LOGO_SOURCES` was collected by hand from the expo directory: 26 labels, each checked by eye. These
+directories easily run to dozens or hundreds of labels; copying them by hand is impractical, but volume is no reason
+to skip confirmation either, so this script produces only candidates and evidence, and writing to `LOGO_SOURCES`
+still happens after a person has looked.
+
+**Directories give Japanese names, while the database often records English brand names** (`ムーディーズ` vs
+`MOODYZ`); the only stable bridge between the two is the romanized slug in the file name (such as `aroma.gif`). So
+matching runs four ways, and each writes its criterion into the review file's `how` column: the hundreds that do not
+match are not failures but labels the database does not have yet, and their wordmarks now have a source. **The
+review file includes unmatched entries by default**, and that is this script's main output: someone else's database
+does not hold the same labels as this machine's, so keeping the whole directory lets another library match against
+it too.
+
+What is stored is the directory entry point rather than hundreds of image URLs. KMP's file names carry timestamps
+(`file/label_1727404339.png`), so the URL changes whenever a label changes its logo; rerunning from the entry point
+always gets the current version.
+
+This script does not judge images. The criteria for size, content ratio, and square mark versus wordmark already
+exist in `harvest_studio_icons.py`; a second copy would only conflict with it.
+"	"Hämta officiella ordmärken från studiornas och distributionsplattformarnas etikettkataloger och skapa granskningsbara `LOGO_SOURCES`-kandidater.
+
+JAE-omgången i `LOGO_SOURCES` samlades in manuellt från expokatalogen. 26 etiketter kontrollerades
+visuellt var för sig. Katalogerna kan ha tiotals eller hundratals etiketter. Manuell kopiering
+är opraktisk, men mängden motiverar inte att bekräftelse hoppas över. Skriptet skapar därför bara
+kandidater och underlag. En person granskar fortfarande innan något skrivs till `LOGO_SOURCES`.
+
+**Katalogerna anger japanska namn medan databasen ofta har engelska varumärken** (`ムーディーズ` mot `MOODYZ`). Den enda stabila länken är den
+romaniserade delen av filnamnet, som `aroma.gif`. Matchningen görs därför
+på fyra sätt och varje kriterium skrivs i granskningsfilens kolumn `how`.
+Hundratals utan matchning är etiketter som databasen ännu saknar och vars
+ordmärken nu har en källa. **Granskningsfilen innehåller som standard
+omatchade poster.** Det är skriptets huvudsakliga resultat. Andras databaser
+har andra etiketter, så hela katalogen gör att även de kan matcha.
+
+Katalogens ingångspunkt sparas i stället för hundratals bild-URL:er.
+KMP:s filnamn har tidsstämplar (`file/label_1727404339.png`),
+så URL:en ändras när etiketten byter logotyp. En ny körning från ingångspunkten hämtar alltid aktuell version.
+
+Skriptet bedömer inte bilder. Kriterier för storlek, innehållsförhållande och kvadratiskt märke jämfört
+med ordmärke finns redan i `harvest_studio_icons.py`. En andra kopia skulle bara kunna krocka med dem.
+"
+238901550	install_agencies.aliasTaken	旧称 {{blocked}} 是另一家现用名，不写别名	Former names {{blocked}} are another agency's current name; no aliases written	Tidigare namn {{blocked}} är en annan byrås nuvarande namn. Inga alias skrevs.
+238901551	install_agencies.outHelp	把逐家事务所的计划写成 CSV 复核产物	Write the per-agency plan as a review CSV	Skriv planen per byrå som gransknings-CSV
+238901552	install_agencies.summary	事务所 {{count}} 家，成员 {{members}} 位，有官网 {{sited}} 家	{{count}} agencies, {{members}} members, {{sited}} with official sites	{{count}} byråer, {{members}} medlemmar, {{sited}} med officiella webbplatser
+238901553	install_agencies.agencyNote	  ! {{agency}}：{{note}}	  ! {{agency}}: {{note}}	  ! {{agency}}: {{note}}
+238901554	install_agencies.dryRun	dry-run：没有写入。加 --apply --backup <路径> 才真的写。	dry-run: nothing written. Add --apply --backup <path> to write.	Provkörning, inget skrevs. Lägg till --apply --backup <path> för att skriva.
+238901555	install_agencies.written	写入：事务所 {{agencies}}，别名 {{aliases}}，归属 {{memberships}}，官网 {{sites}}	Written: agencies {{agencies}}, aliases {{aliases}}, memberships {{memberships}}, official sites {{sites}}	Skrev: byråer {{agencies}}, alias {{aliases}}, byråanknytningar {{memberships}}, officiella webbplatser {{sites}}
+238901556	install_agencies.description	"把 `entity.metadata_json.agency` 里的事务所名变成实体和成员关系。
+
+事务所此前只是女优实体元数据里的一个字符串。字符串搜不到、点不开，也回答不了反向的
+那一问——「Capsule Agency 有哪些人」。它和厂牌、系列一样是有名字、有官网、有成员的
+规范身份，缺的只是一种 `kind`；0025 补上了 `agency` 和 `entity_membership`，这个脚本
+把已经采到的 200 条归属搬进去。
+
+采到的原文留在 `metadata.agency` 不动：那是证据（哪个站、什么时候采的），实体是结论。
+两者都在，结论错了才有得回溯。
+
+名字里的括号按同一条规则拆：括号外是现用名，括号里和括号后跟着的是读音或旧名，
+一律留作别名。`GG(旧・Prime Agency)` 的现用名是 `GG`，而 `Prime Agency` 另有一家
+仍在营业——旧名撞上别家的现用名时不写别名，只报出来等人判。
+
+默认 dry-run。`--apply` 必须同时给 `--backup`：这是真实账本写入。
+"	"Turn agency names in `entity.metadata_json.agency` into entities and memberships.
+
+Agencies used to be just a string in actress entity metadata. A string cannot be searched or opened, and cannot
+answer the reverse question: ""who is in Capsule Agency?"" Like labels and series, an agency is a canonical identity
+with a name, an official site, and members; the only thing missing was a `kind`. Migration 0025 added `agency` and
+`entity_membership`, and this script moves the 200 memberships already fetched into them.
+
+The fetched original text stays in `metadata.agency`: that is the evidence (which site, when it was fetched), and the
+entity is the conclusion. Keeping both means a wrong conclusion can be traced back.
+
+Parentheses in names are split by one rule: outside the parentheses is the current name, and what is inside or
+follows them is a reading or former name, always kept as an alias. `GG(旧・Prime Agency)` has the current name
+`GG`, while a different `Prime Agency` is still operating; when a former name collides with another agency's
+current name, no alias is written, and it is only reported for a human to decide.
+
+Dry-run by default. `--apply` requires `--backup` as well: this is a real database write.
+"	"Omvandla byrånamn i `entity.metadata_json.agency` till entiteter och medlemskap.
+
+Byråer var tidigare bara en sträng i skådespelerskans entitetsmetadata. En sträng kan inte sökas eller öppnas
+och kan inte besvara den omvända frågan om vilka som ingår i Capsule Agency. Som etiketter och serier är en byrå
+en huvudidentitet med namn, officiell webbplats och medlemmar. Det enda som saknades var en `kind`. Migration
+0025 lade till `agency` och `entity_membership`, och skriptet flyttar de 200 redan hämtade medlemskapen dit.
+
+Den hämtade originaltexten stannar i `metadata.agency`. Den är underlaget, med webbplats och
+hämtningstid, medan entiteten är slutsatsen. Om båda sparas kan en felaktig slutsats spåras.
+
+Parenteser i namn delas enligt en regel. Utanför parenteserna står nuvarande namn och inuti eller
+efter dem en läsning eller ett tidigare namn, som alltid behålls som alias. `GG(旧・Prime Agency)` har
+nuvarande namn `GG`, medan en annan `Prime Agency` fortfarande är verksam. Om ett tidigare namn krockar
+med en annan byrås nuvarande namn skrivs inget alias. Det rapporteras bara för manuell bedömning.
+
+Som standard görs en provkörning. `--apply` kräver även `--backup` eftersom databasen skrivs.
+"
+238901623	harvest_company_profiles.batchPrefix	--apply 需要 {{source}}@ 开头的 --batch，撤回按这个前缀认	--apply needs a --batch starting with {{source}}@; reverts go by this prefix	--apply kräver --batch som börjar med {{source}}@. Återställningar använder prefixet.
+238901624	harvest_company_profiles.needCache	采集需要 --cache 保存原始页面	Collecting needs --cache to keep the raw pages	Insamling kräver --cache för att behålla råa sidor
+238901625	harvest_company_profiles.description	"逐家采集公开公司资料；默认只生成可复核的 JSON，不写账本。
+
+`--input` 落库时按清单里记的原始页面缓存重放判据，只写重放得出的事实：页面要是采集器
+取回的 HTTP 200 页面、落在这家已登记官网的主机上。清单里的 `aliases`、`links`、另添的
+第三方页面与手填的结论都不写。
+"	"Fetch public company profiles one by one; by default produce only reviewable JSON, without writing to the database.
+
+When writing with `--input`, the criteria are replayed against the original page cache recorded in the manifest, and
+only facts derived from the replay are written: the page must be an HTTP 200 page fetched by the fetcher and hosted
+on this company's registered official site. The manifest's `aliases`, `links`, extra third-party pages, and
+hand-filled conclusions are never written.
+"	"Hämta offentliga företagsprofiler en i taget. Som standard skapas bara granskningsbar JSON utan databasskrivning.
+
+Vid skrivning med `--input` körs kriterierna om mot den ursprungliga sidcachen
+i manifestet och bara fakta från omkörningen skrivs. Sidan måste vara ett HTTP
+200-svar från hämtaren på företagets registrerade officiella webbplats. Manifestets
+`aliases`, `links`, extra tredjepartssidor och manuella slutsatser skrivs aldrig.
+"
+238901626	harvest_company_profiles.noOfficialSite	没有可访问的已确认官网；存档官网另行复核	No reachable confirmed official site; archived sites are reviewed separately	Ingen nåbar bekräftad officiell webbplats. Arkiverade webbplatser granskas separat.
+238901627	harvest_company_profiles.redirectedAway	官网重定向到其他域名，需要身份复核	The official site redirects to another domain; identity needs review	Den officiella webbplatsen omdirigerar till en annan domän. Identiteten behöver granskas.
+238901628	harvest_company_profiles.notCompany	实体不在或不是厂牌、事务所	Entity is missing or is not a studio or agency	Entiteten saknas eller är ingen studio eller byrå
+238901629	harvest_western_artwork.tooMany	每轮至多 16 位	At most 16 per run	Högst 16 per körning
+238901630	harvest_western_artwork.batchHelp	封面边车记的批次，revert_auto_landing.py 按它整批撤回	Batch recorded in the cover sidecars; revert_auto_landing.py reverts the whole batch by it	Omgången sparas i omslagens sidofiler. revert_auto_landing.py återställer hela omgången med den.
+238901631	harvest_western_artwork.delayTooShort	请求间隔至少 1 秒	Request interval must be at least 1 second	Anropsintervallet måste vara minst 1 sekund
+238901632	harvest_western_artwork.batchPrefix	批次需要以 {{source}}@ 开头	The batch must start with {{source}}@	Omgången måste börja med {{source}}@
+238901633	harvest_western_artwork.description	"为指定的出演者保留 Babepedia 头像候选和精确匹配的官方作品封面。
+
+头像只在 Babepedia 主图与她单人作品封面比上脸时自动装，账号一律只留候选。
+封面边车记 `source` 与 `batch`，`revert_auto_landing.py --source auto:western-artwork` 按批撤回。
+"	"Keep Babepedia avatar candidates and exactly matching official video covers for the specified performers.
+
+An avatar is installed automatically only when the Babepedia main image matches the face on her solo video covers;
+accounts are always kept as candidates only. Cover sidecars record `source` and `batch`, and
+`revert_auto_landing.py --source auto:western-artwork` reverts them by batch.
+"	"Behåll Babepedia-avatarkandidater och exakt matchande officiella videoomslag för angivna medverkande.
+
+En avatar installeras automatiskt bara när Babapedias huvudbild matchar
+ansiktet på hennes solovideoomslag. Konton behålls alltid bara som kandidater.
+Omslagens sidofiler registrerar `source` och `batch`, och `revert_auto_landing.py --source auto:western-artwork` återställer dem per omgång.
+"
+238901634	harvest_western_artwork.accountNoAvatar	账号不自动装头像，只留候选	Avatars are not installed automatically for accounts; kept as candidates	Avatarer installeras inte automatiskt för konton. Behålls som kandidater.
+238901635	harvest_western_artwork.noOfficialCover	官方封面未取得：没有唯一的名字与日期匹配	Official cover not found: no unique name and date match	Officiellt omslag hittades inte: ingen entydig matchning av namn och datum
+238901636	fetch_cloudflared_macos.archiveMismatch	cloudflared 官方归档内容不符	The official cloudflared archive contents do not match	Innehållet i det officiella cloudflared-arkivet matchar inte
+238901637	fetch_cloudflared_macos.versionMismatch	cloudflared 版本不符	cloudflared version does not match	cloudflared-versionen matchar inte
+238901638	fetch_cloudflared_macos.licenseMissing	cloudflared 许可证未取得	cloudflared license not found	cloudflared-licensen hittades inte
+238901639	fetch_cloudflared_macos.manifestMismatch	cloudflared 清单与固定发行不符	The cloudflared manifest does not match the pinned release	cloudflared-manifestet matchar inte den låsta utgåvan
+238901640	fetch_cloudflared_macos.description	获取固定官方 macOS cloudflared，校验归档并保留许可证。	Fetch the pinned official macOS cloudflared, verify the archive, and keep the license.	Hämta den låsta officiella cloudflared-versionen för macOS, verifiera arkivet och behåll licensen.
+238901641	fetch_sparkle_macos.archiveMismatch	Sparkle 官方归档内容不符	The official Sparkle archive contents do not match	Innehållet i det officiella Sparkle-arkivet matchar inte
+238901642	fetch_sparkle_macos.manifestMismatch	Sparkle 清单与固定发行不符	The Sparkle manifest does not match the pinned release	Sparkle-manifestet matchar inte den låsta utgåvan
+238901643	fetch_sparkle_macos.frameworkInvalid	Sparkle 框架缺失或仍带 XPC 服务	The Sparkle framework is missing or still has XPC services	Sparkle-ramverket saknas eller innehåller fortfarande XPC-tjänster
+238901644	fetch_sparkle_macos.toolsHelp	同时取出 generate_appcast 与 sign_update	Also extract generate_appcast and sign_update	Extrahera även generate_appcast och sign_update
+238901645	fetch_sparkle_macos.description	获取固定的官方 Sparkle 2，去掉非沙盒应用用不到的 XPC 服务，按 ad-hoc 由内向外重签。	Fetch the pinned official Sparkle 2, remove the XPC services that non-sandboxed apps do not need, and re-sign ad-hoc from the inside out.	Hämta låst officiell Sparkle 2, ta bort XPC-tjänster som appar utan sandlåda inte behöver och ad hoc-signera på nytt inifrån och ut.
+238901646	fetch_release_tools.socksUnsupported	标准库下载不支持 SOCKS 代理；请改用 HTTP 代理，或在装有 httpx 的环境中运行	Standard-library downloads do not support SOCKS proxies; use an HTTP proxy, or run in an environment with httpx	Hämtningar med standardbiblioteket stöder inte SOCKS-proxy. Använd HTTP-proxy eller kör i en miljö med httpx.
+238901647	fetch_release_tools.platformUnsupported	此平台仅支持通过 --rclone-only 安装 rclone，且架构须为 amd64 或 arm64	On this platform only rclone can be installed, via --rclone-only, and the architecture must be amd64 or arm64	På plattformen kan bara rclone installeras via --rclone-only och arkitekturen måste vara amd64 eller arm64
+238901648	fetch_release_tools.shaMismatch	官方 CLI 的 SHA-256 不符：{{name}}	SHA-256 of the official CLI does not match: {{name}}	SHA-256 för officiell CLI matchar inte: {{name}}
+238901649	fetch_release_tools.binaryMissing	官方 CLI 归档缺少二进制：{{name}}	The official CLI archive is missing the binary: {{name}}	Den officiella CLI-binärfilen saknas i arkivet: {{name}}
+238901650	fetch_release_tools.verified	已校验固定版本 CLI：{{name}}	Verified pinned CLI: {{name}}	Låst CLI-version verifierad: {{name}}
+238901651	fetch_release_tools.description	从官方发行站下载固定版本 CLI，校验 SHA-256 后提取指定二进制。	Download pinned CLI versions from official release sites, verify SHA-256, and extract the specified binaries.	Hämta låsta CLI-versioner från officiella utgåvesidor, verifiera SHA-256 och extrahera angivna binärfiler.
+238901652	harvest_western_profiles.needPlan	执行需要已生成的 --plan	Applying needs a generated --plan	Tillämpning kräver en skapad --plan
+238901653	harvest_western_profiles.integrityChanged	资料写入产生完整性或外键变化	Writing profiles changed integrity or foreign keys	Skrivningen av profiler ändrade resultatet av integritetskontrollen eller kontrollen av främmande nycklar
+238901654	harvest_western_profiles.badRound	每轮 1–16 位艺人，请求间隔至少 1 秒	Each run takes 1–16 performers, and the request interval must be at least 1 second	Varje körning tar 1–16 medverkande och anropsintervallet måste vara minst 1 sekund
+238901655	harvest_western_profiles.description	读取指定艺人与真人账号的 Babepedia 资料，生成计划或备份后补空落库。	Read Babepedia profiles for the specified performers and real-person accounts, and produce a plan or, after a backup, fill empty fields in the database.	Läs Babepedia-profiler för angivna medverkande och personkonton och skapa en plan eller fyll i tomma databasfält efter säkerhetskopiering.
+238901656	harvest_western_profiles.notPerformer	艺人不存在或不是出演者、账号	The person is missing or is not a performer or account	Personen saknas eller är varken medverkande eller konto
+238901657	harvest_studio_sites.dbHelp	账本路径	Database path	Databassökväg
+238901658	harvest_studio_sites.sitesHelp	人工查到的 studio,site 表，优先于推导域名	Manually found studio,site table; takes priority over derived domains	Tabell med studio och site som hittats manuellt. Den har företräde framför härledda domäner.
+238901659	harvest_studio_sites.onlyHelp	只处理这几个厂牌，按 canonical_name 给；给了就不看作品数	Only process these labels, by canonical_name; when given, video counts are ignored	Bearbeta bara dessa märken, angivna med canonical_name. När de anges ignoreras antalet videor.
+238901660	harvest_studio_sites.description	"为厂牌找出官网的命令行入口，判据全在 `peach.studio_sites`。
+
+出一份复核 CSV，`ok` 与 `weak` 都留给人看，装进账本走 `install_entity_links.py`。
+新登记的厂牌不必跑这个：处理任务的补厂牌后继按同一份判据把 `ok` 直接登记（ADR-0052）。
+这个入口留给补历史，以及 `--seeds` 喂人工查到的地址。
+"	"Command-line entry point for finding labels' official sites; all criteria live in `peach.studio_sites`.
+
+It produces a review CSV with both `ok` and `weak` left for a human to check; installing into the database goes
+through `install_entity_links.py`. Newly added labels do not need this: the label follow-up of processing tasks
+registers `ok` results directly with the same criteria (ADR-0052). This entry point is kept for backfilling history
+and for feeding manually found URLs through `--seeds`.
+"	"Kommandoradsingång för att hitta etiketters officiella webbplatser. Alla kriterier finns i `peach.studio_sites`.
+
+Den skapar en gransknings-CSV med både `ok` och `weak` för manuell kontroll. Installation
+i databasen sker via `install_entity_links.py`. Nya etiketter behöver inte detta.
+Bearbetningsuppgifternas etikettuppföljning registrerar `ok`-resultat direkt med samma kriterier
+(ADR-0052). Ingången behålls för äldre data och manuellt hittade URL:er via `--seeds`.
+"
+238901661	import_fc2_sellers.batchPrefix	--apply 需要 script:fc2-seller@ 开头的 --batch	--apply needs a --batch starting with script:fc2-seller@	--apply kräver --batch som börjar med script:fc2-seller@
+238901662	import_fc2_sellers.integrityFailed	卖家写入完整性核查失败	Integrity check after writing sellers failed	Integritetskontrollen efter skrivning av säljare misslyckades
+238901663	import_fc2_sellers.description	从已有 FC2 来源缓存补齐卖家名册；默认预览，写入须备份。	Fill in the FC2 seller roster from existing FC2 source caches; previews by default, and writing requires a backup.	Fyll i FC2-säljarlistan från befintliga FC2-källcacher. Som standard visas en förhandsvisning och skrivning kräver säkerhetskopia.
+238901664	fetch_face_models.shaMismatch	{{name}} 的 SHA-256 不符：期望 {{sha256}}，实际 {{actual}}	SHA-256 of {{name}} does not match: expected {{sha256}}, got {{actual}}	SHA-256 för {{name}} matchar inte: förväntade {{sha256}}, fick {{actual}}
+238901665	fetch_face_models.description	"取 YuNet 与 SFace 两个人脸模型及其许可证，逐个校验 SHA-256 后放进发行包的模型目录。
+
+Windows 构建放进程序目录的 `tools/face-models`，macOS 放 `Peach.app/Contents/Resources/tools/face-models`，
+运行时由 `peach.face_detect.bundled_model` 认这一份；Docker 镜像在 Dockerfile 里按同一组地址与哈希取。
+下载先落到缓存目录，缓存里哈希对得上的文件不再联网。
+"	"Fetch the YuNet and SFace face models and their licenses, verify each SHA-256, and place them in the release package's model directory.
+
+Windows builds put them in `tools/face-models` under the program directory, macOS in
+`Peach.app/Contents/Resources/tools/face-models`, and at runtime `peach.face_detect.bundled_model` picks up this copy;
+the Docker image fetches them in the Dockerfile from the same URLs and hashes. Downloads land in a cache directory
+first; files in the cache whose hashes match are not downloaded again.
+"	"Hämta ansiktsmodellerna YuNet och SFace med licenser, verifiera varje SHA-256 och placera dem i utgåvepaketets modellkatalog.
+
+Windows-byggen lägger dem i `tools/face-models` under programkatalogen, macOS i
+`Peach.app/Contents/Resources/tools/face-models`. Vid körning använder `peach.face_detect.bundled_model`
+denna kopia. Docker-avbildningen hämtar dem i Dockerfile från samma URL:er och hashar.
+Hämtningar hamnar först i en cachekatalog. Filer med matchande hash hämtas inte igen.
+"
+238901758	build_entity_thumbs.description	缩出索引页那一档实体图派生件	Build the index-page size of derived entity images	Skapa härledda entitetsbilder i storleken för indexsidan
+238901759	build_entity_thumbs.helpAvatars	实体图目录（默认 generated/avatars）	Entity image directory (default generated/avatars)	Katalog för entitetsbilder (standard generated/avatars)
+238901760	build_entity_thumbs.found	实体图 {{count}} 张	{{count}} entity images	{{count}} entitetsbilder
+238901761	build_entity_thumbs.summary	原件 {{source}} MB，派生件 {{derived}} MB，省 {{saved}}%	Originals {{source}} MB, derived {{derived}} MB, saving {{saved}}%	Original {{source}} MB, härledda {{derived}} MB, sparar {{saved}}%
+238901762	build_entity_thumbs.skipped	{{count}} 张缩不出来，那几格取原件。	{{count}} images could not be shrunk; those cells use the originals.	{{count}} bilder kunde inte förminskas. Dessa celler använder originalen.
+238901763	build_macos_app.npmMissing	找不到 npm：前端产物（frontend/）出包前必须重建，请先装 Node 24+	npm not found: frontend bundles (frontend/) must be rebuilt before packaging; install Node 24+ first	npm hittades inte. Frontendpaketen (frontend/) måste byggas om före paketering. Installera Node 24+ först.
+238901764	build_macos_app.bundleMissing	构建之后仍然没有 {{path}}	Still no {{path}} after the build	{{path}} saknas fortfarande efter bygget
+238901765	build_macos_app.description	生成 macOS 菜单栏项的 .app 外壳	Build the .app shell for the macOS menu bar item	Bygg .app-skalet för macOS menyradsobjekt
+238901766	build_macos_app.trayMissing	找不到 peach-tray：{{path}}（先 pip install -e .）	peach-tray not found: {{path}} (run pip install -e . first)	peach-tray hittades inte: {{path}} (kör pip install -e . först)
+238901767	build_macos_app.built	已生成 {{path}}	Built {{path}}	Byggde {{path}}
+238901768	build_macos_app.registerFirst	  双击它只是踢一脚 LaunchAgent；先注册：	  Double-clicking it only kicks the LaunchAgent; register it first:	  Dubbelklick startar bara LaunchAgent. Registrera den först:
