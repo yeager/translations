@@ -1,0 +1,466 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f8279a2edf393a7b3b781b06883b708a:l:sv",
+    "source": "Django must be able to instantiate your storage system without any arguments. This means that any settings should be taken from ``django.conf.settings``::",
+    "old": "Django måste kunna instansiera ditt lagringssystem utan några argument. Detta innebär att alla inställningar ska hämtas från ``django.conf.settings``:",
+    "new": "Django måste kunna skapa en instans av ditt lagringssystem utan några argument. Detta innebär att alla inställningar ska hämtas från ``django.conf.settings``:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:34bfc959a3833079bc9b55b0c39e682f:l:sv",
+    "source": "The better way of doing this would be to make the parameter specifiable at run time -- i.e., when the class is instantiated. To do that, implement ``Field.__init__()``, like so::",
+    "old": "Ett bättre sätt är att låta parametern anges vid körning, alltså när klassen instansieras. Implementera då ``Field.__init__()`` så här::",
+    "new": "Ett bättre sätt är att låta parametern anges vid körning, alltså när en instans av klassen skapas. Implementera då ``Field.__init__()`` så här::",
+    "status": "concurrent change",
+    "live": {
+      "other": "Ett bättre sätt är att låta parametern anges vid körning, alltså när klassen instansieras. Implementera då ``Field.__init__()`` så att parametern kan anges."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:481906c313edf923bc9d33e4e037df4a:l:sv",
+    "source": "Note that it's perfectly safe to store global information that will not change throughout the life of the ``Node`` as an attribute. In the case of ``CycleNode``, the ``cyclevars`` argument doesn't change after the ``Node`` is instantiated, so we don't need to put it in the ``render_context``. But state information that is specific to the template that is currently being rendered, like the current iteration of the ``CycleNode``, should be stored in the ``render_context``.",
+    "old": "Det går bra att lagra global information som förblir oförändrad under hela livslängden för en ``Node`` som ett attribut. För ``CycleNode`` ändras inte argumentet ``cyclevars`` när noden har instansierats, så vi behöver inte lagra det i ``render_context``. Tillståndsinformation som hör till mallen som renderas, till exempel aktuell iteration i ``CycleNode``, bör däremot lagras i ``render_context``.",
+    "new": "Det går bra att lagra global information som förblir oförändrad under hela livslängden för en ``Node`` som ett attribut. För ``CycleNode`` ändras inte argumentet ``cyclevars`` när noden har skapa en instans avts, så vi behöver inte lagra det i ``render_context``. Tillståndsinformation som hör till mallen som renderas, till exempel aktuell iteration i ``CycleNode``, bör däremot lagras i ``render_context``.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:misc:s:4151646aa71cac2fe5d85e7a5e6cf6ef:l:sv",
+    "source": "Writing a view should be as simple as writing a Python function. Developers shouldn't have to instantiate a class when a function will do.",
+    "old": "Att skriva en vy borde vara lika enkelt som att skriva en Python-funktion. Utvecklare ska inte behöva instansiera en klass när det räcker med en funktion.",
+    "new": "Att skriva en vy borde vara lika enkelt som att skriva en Python-funktion. Utvecklare ska inte behöva skapa en instans av en klass när det räcker med en funktion.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:88a6da4ce5a49610b71e474495fe8148:l:sv",
+    "source": "A base class that provides common behavior for all date-based views. There won't normally be a reason to instantiate :class:`~django.views.generic.dates.BaseDateListView`; instantiate one of the subclasses instead.",
+    "old": "En basklass som ger ett gemensamt beteende för alla datumbaserade vyer. Det kommer normalt inte att finnas någon anledning att instansiera :class:`~django.views.generic.dates.BaseDateListView`; instansiera en av underklasserna istället.",
+    "new": "En basklass som ger ett gemensamt beteende för alla datumbaserade vyer. Det kommer normalt inte att finnas någon anledning att skapa en instans av :class:`~django.views.generic.dates.BaseDateListView`; skapa en instans av en av underklasserna istället.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4888463c4b6324d2ede332164beda2ed:l:sv",
+    "source": "The form class to instantiate.",
+    "old": "Den formulärklass som ska instansieras.",
+    "new": "Den formulärklass som ska instansieras.",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a81e39c6354071216e534279efecef9c:l:sv",
+    "source": "Retrieve the form class to instantiate. By default :attr:`~django.views.generic.edit.FormMixin.form_class`.",
+    "old": "Hämtar formulärklassen som ska instansieras. Som standard :attr:`~django.views.generic.edit.FormMixin.form_class`.",
+    "new": "Hämtar formulärklassen som ska instansieras. Som standard :attr:`~django.views.generic.edit.FormMixin.form_class`.",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:53dc33edb754763a04f0626a24d9782d:l:sv",
+    "source": "Build the keyword arguments required to instantiate the form.",
+    "old": "Skapa de nyckelordsargument som krävs för att instansiera formuläret.",
+    "new": "Skapa de nyckelordsargument som krävs för att skapa en instans av formuläret.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4be46f4914c93087e6175024dc3687b9:l:sv",
+    "source": "Retrieve the form class to instantiate. If :attr:`~django.views.generic.edit.FormMixin.form_class` is provided, that class will be used. Otherwise, a ``ModelForm`` will be instantiated using the model associated with the :attr:`~django.views.generic.detail.SingleObjectMixin.queryset`, or with the :attr:`~django.views.generic.detail.SingleObjectMixin.model`, depending on which attribute is provided.",
+    "old": "Hämtar formulärklassen som ska instansieras. Om :attr:`~django.views.generic.edit.FormMixin.form_class` anges kommer den klassen att användas. Annars kommer ett ``ModelForm`` att instansieras med hjälp av den modell som är associerad med :attr:`~django.views.generic.detail.SingleObjectMixin.queryset`, eller med :attr:`~django.views.generic.detail.SingleObjectMixin.model`, beroende på vilket attribut som anges.",
+    "new": "Hämtar formulärklassen som ska instansieras. Om :attr:`~django.views.generic.edit.FormMixin.form_class` anges kommer den klassen att användas. Annars kommer ett ``ModelForm`` att skapas som en instans med hjälp av den modell som är associerad med :attr:`~django.views.generic.detail.SingleObjectMixin.queryset`, eller med :attr:`~django.views.generic.detail.SingleObjectMixin.model`, beroende på vilket attribut som anges.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ceec081ed967ff98843f2472ce44516e:l:sv",
+    "source": "Returns an instance of the paginator to use for this view. By default, instantiates an instance of :attr:`paginator`.",
+    "old": "Returnerar en instans av den paginator som ska användas för den här vyn. Som standard instansieras en instans av :attr:`paginator`.",
+    "new": "Returnerar en instans av den paginator som ska användas för den här vyn. Som standard skapas en instans av :attr:`paginator`.",
+    "status": "concurrent change",
+    "live": {
+      "other": "Returnerar en instans av den sidindelare som ska användas för vyn. Som standard skapas en instans av :attr:`paginator`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bec0edee494ef1a1681f838d972e00a6:l:sv",
+    "source": "This object is a wrapper for the `OGR Geometry`__ class. These objects are instantiated directly from the given ``geom_input`` parameter, which may be a string containing WKT, HEX, GeoJSON, a ``buffer`` containing WKB data, or an :class:`OGRGeomType` object. These objects are also returned from the :class:`Feature.geom` attribute, when reading vector data from :class:`Layer` (which is in turn a part of a :class:`DataSource`).",
+    "old": "Det här objektet omsluter klassen `OGR Geometry`__. Objekten instansieras direkt från den angivna parametern ``geom_input``, som kan vara en sträng med WKT, HEX eller GeoJSON, en ``buffer`` med WKB-data eller ett :class:`OGRGeomType`-objekt. Objekten returneras också från attributet :class:`Feature.geom` när vektordata läses från :class:`Layer` (som i sin tur ingår i en :class:`DataSource`).",
+    "new": "Det här objektet omsluter klassen `OGR Geometry`__. Objekten skapas direkt från den angivna parametern ``geom_input``, som kan vara en sträng med WKT, HEX eller GeoJSON, en ``buffer`` med WKB-data eller ett :class:`OGRGeomType`-objekt. Objekten returneras också från attributet :class:`Feature.geom` när vektordata läses från :class:`Layer` (som i sin tur ingår i en :class:`DataSource`).",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ed3942ee9ffe3b4166175e0668e066ce:l:sv",
+    "source": "For raster data there is no difference between a raster instance and its data source. Unlike for the Geometry objects, :class:`GDALRaster` objects are always a data source. Temporary rasters can be instantiated in memory using the corresponding driver, but they will be of the same class as file-based raster sources.",
+    "old": "För rasterdata finns ingen skillnad mellan en rasterinstans och dess datakälla. Till skillnad från geometriobjekten är :class:`GDALRaster`-objekt alltid datakällor. Tillfälliga raster kan instansieras i minnet med motsvarande drivrutin, men de tillhör samma klass som filbaserade rasterkällor.",
+    "new": "För rasterdata finns ingen skillnad mellan en rasterinstans och dess datakälla. Till skillnad från geometriobjekten är :class:`GDALRaster`-objekt alltid datakällor. Tillfälliga raster kan skapas som instanser i minnet med motsvarande drivrutin, men de tillhör samma klass som filbaserade rasterkällor.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d9928ab69d5aac02e9a64a2438b57863:l:sv",
+    "source": "Instead of decompressing the file and instantiating the resulting raster, GDAL can directly access compressed files using the ``/vsizip/``, ``/vsigzip/``, or ``/vsitar/`` virtual filesystems:",
+    "old": "I stället för att dekomprimera filen och instansiera det resulterande rastret kan GDAL komma åt komprimerade filer direkt med de virtuella filsystemen ``/vsizip/``, ``/vsigzip/`` eller ``/vsitar/``:",
+    "new": "I stället för att dekomprimera filen och skapa en instans av det resulterande rastret kan GDAL komma åt komprimerade filer direkt med de virtuella filsystemen ``/vsizip/``, ``/vsigzip/`` eller ``/vsitar/``:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:db2646bb70247cfcd31fcb928d3e0f4b:l:sv",
+    "source": ":class:`GEOSGeometry` objects may be created in a few ways. The first is to simply instantiate the object on some spatial input -- the following are examples of creating the same geometry from WKT, HEX, WKB, and GeoJSON:",
+    "old": ":class:`GEOSGeometry`-objekt kan skapas på flera sätt. Det första är att instansiera objektet med rumsliga indata. Följande exempel skapar samma geometri från WKT, HEX, WKB och GeoJSON:",
+    "new": ":class:`GEOSGeometry`-objekt kan skapas på flera sätt. Det första är att skapa en instans av objektet med rumsliga indata. Följande exempel skapar samma geometri från WKT, HEX, WKB och GeoJSON:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d779d96b292d5ed401332e04e364809:l:sv",
+    "source": "``Point`` objects are instantiated using arguments that represent the component coordinates of the point or with a single sequence coordinates. For example, the following are equivalent:",
+    "old": "``Point``-objekt instansieras med argument som anger punktens koordinater eller med en enda koordinatsekvens. Till exempel är följande likvärdiga:",
+    "new": "``Point``-objekt skapas som en instans med argument som anger punktens koordinater eller med en enda koordinatsekvens. Till exempel är följande likvärdiga:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5094403d3f8465643d8ae137b97df862:l:sv",
+    "source": "Empty ``Point`` objects may be instantiated by passing no arguments or an empty sequence. The following are equivalent:",
+    "old": "Tomma ``Point`` objekt kan instansieras genom att skicka inga argument eller en tom sekvens. Följande är likvärdiga:",
+    "new": "Tomma ``Point`` objekt kan skapas utan argument eller genom att skicka eller en tom sekvens. Följande är likvärdiga:",
+    "status": "concurrent change",
+    "live": {
+      "other": "Tomma ``Point``-objekt kan instansieras genom att skicka inga argument eller en tom sekvens. Följande är likvärdiga:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:798292c38662cb56850070acbd37b24c:l:sv",
+    "source": "``LineString`` objects are instantiated using arguments that are either a sequence of coordinates or :class:`Point` objects. For example, the following are equivalent:",
+    "old": "``LineString``-objekt instansieras med hjälp av argument som antingen är en sekvens av koordinater eller :class:`Point`-objekt. Till exempel: är följande likvärdiga:",
+    "new": "``LineString``-objekt skapas som en instans med hjälp av argument som antingen är en sekvens av koordinater eller :class:`Point`-objekt. Till exempel: är följande likvärdiga:",
+    "status": "concurrent change",
+    "live": {
+      "other": "``LineString``-objekt instansieras med hjälp av argument som antingen är en sekvens av koordinater eller :class:`Point`-objekt. Till exempel är följande likvärdiga:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cc2daa93715f72674bdbd6c5dcdbb5c8:l:sv",
+    "source": "Empty ``LineString`` objects may be instantiated by passing no arguments or an empty sequence. The following are equivalent:",
+    "old": "Tomma ``LineString``-objekt kan instansieras genom att skicka inga argument eller en tom sekvens. Följande är likvärdiga:",
+    "new": "Tomma ``LineString``-objekt kan skapas utan argument eller genom att skicka eller en tom sekvens. Följande är likvärdiga:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ad9baa9cfdf27fd477e9ef706cddea56:l:sv",
+    "source": "``Polygon`` objects may be instantiated by passing in parameters that represent the rings of the polygon. The parameters must either be :class:`LinearRing` instances, or a sequence that may be used to construct a :class:`LinearRing`:",
+    "old": "``Polygon``-objekt kan instansieras genom att skicka parametrar som representerar polygonens ringar. Parametrarna måste antingen vara instanser av :class:`LinearRing` eller en sekvens som kan användas för att skapa en :class:`LinearRing`:",
+    "new": "``Polygon``-objekt kan skapas som instanser genom att skicka parametrar som representerar polygonens ringar. Parametrarna måste antingen vara instanser av :class:`LinearRing` eller en sekvens som kan användas för att skapa en :class:`LinearRing`:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ebaa65d99e21131323b780d7b97f35ee:l:sv",
+    "source": "``MultiPoint`` objects may be instantiated by passing in :class:`Point` objects as arguments, or a single sequence of :class:`Point` objects:",
+    "old": "``MultiPoint``-objekt kan instansieras genom att skicka in :class:`Point`-objekt som argument, eller en enda sekvens av :class:`Point`-objekt:",
+    "new": "``MultiPoint``-objekt kan skapas som instanser genom att skicka in :class:`Point`-objekt som argument, eller en enda sekvens av :class:`Point`-objekt:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c700e7b38866824244fb84e2d61fcfff:l:sv",
+    "source": "``MultiLineString`` objects may be instantiated by passing in :class:`LineString` objects as arguments, or a single sequence of :class:`LineString` objects:",
+    "old": "``MultiLineString``-objekt kan instansieras genom att skicka in :class:`LineString`-objekt som argument, eller en enda sekvens av :class:`LineString`-objekt:",
+    "new": "``MultiLineString``-objekt kan skapas som instanser genom att skicka in :class:`LineString`-objekt som argument, eller en enda sekvens av :class:`LineString`-objekt:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:14b07cb36048983456dd7293f1776703:l:sv",
+    "source": "``MultiPolygon`` objects may be instantiated by passing :class:`Polygon` objects as arguments, or a single sequence of :class:`Polygon` objects:",
+    "old": "``MultiPolygon``-objekt kan instansieras genom att skicka :class:`Polygon`-objekt som argument, eller en enda sekvens av :class:`Polygon`-objekt:",
+    "new": "``MultiPolygon``-objekt kan skapas som instanser genom att skicka :class:`Polygon`-objekt som argument, eller en enda sekvens av :class:`Polygon`-objekt:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fd6c59e9245ce52230d77e8a9e2ac9c0:l:sv",
+    "source": "``GeometryCollection`` objects may be instantiated by passing in other :class:`GEOSGeometry` as arguments, or a single sequence of :class:`GEOSGeometry` objects:",
+    "old": "``GeometryCollection``-objekt kan instansieras genom att skicka andra :class:`GEOSGeometry`-objekt som argument eller en enda sekvens av :class:`GEOSGeometry`-objekt:",
+    "new": "``GeometryCollection``-objekt kan skapas som instanser genom att skicka andra :class:`GEOSGeometry`-objekt som argument eller en enda sekvens av :class:`GEOSGeometry`-objekt:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:21c7173a089582c2c7c74239dc97e27e:l:sv",
+    "source": "The following are the arguments and keywords that may be used during instantiation of ``LayerMapping`` objects.",
+    "old": "Följande argument och nyckelord kan användas när du instansierar ``LayerMapping``-objekt.",
+    "new": "Följande argument och nyckelord kan användas när du skapa en instans avr ``LayerMapping``-objekt.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e8ea7bb710e7a6987b3d255cdfebc0a0:l:sv",
+    "source": ":class:`Distance` objects may be instantiated using a keyword argument indicating the context of the units. In the example below, two different distance objects are instantiated in units of kilometers (``km``) and miles (``mi``):",
+    "old": ":class:`Distance`-objekt kan instansieras med ett nyckelordsargument som anger enhetskontexten. I exemplet nedan instansieras två olika avståndsobjekt i enheterna kilometer (``km``) och engelska mil (``mi``):",
+    "new": ":class:`Distance`-objekt kan skapas som instanser med ett nyckelordsargument som anger enhetskontexten. I exemplet nedan skapas som en instans två olika avståndsobjekt i enheterna kilometer (``km``) och engelska mil (``mi``):",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:31bb05f1c73421740d4366dd3e713d25:l:sv",
+    "source": "To create an unbound :class:`Form` instance, instantiate the class:",
+    "old": "Skapa en obunden :class:`Form`-instans genom att instansiera klassen:",
+    "new": "Skapa en obunden :class:`Form`-instans genom att skapa en instans av klassen:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba9e085e14c64d02f70d2642246e49e8:l:sv",
+    "source": "If a :class:`~django.forms.Field` defines :attr:`~Field.initial` *and* you include :attr:`~Form.initial` when instantiating the ``Form``, then the latter ``initial`` will have precedence. In this example, ``initial`` is provided both at the field level and at the form instance level, and the latter gets precedence:",
+    "old": "Om en :class:`~django.forms.Field` definierar :attr:`~Field.initial` *och* du inkluderar :attr:`~Form.initial` när du instansierar ``Form``, så kommer den senare ``initial`` att ha företräde. I det här exemplet anges ``initial`` både på fältnivå och på formulärinstansnivå, och den senare får företräde:",
+    "new": "Om en :class:`~django.forms.Field` definierar :attr:`~Field.initial` *och* du inkluderar :attr:`~Form.initial` när du skapa en instans avr ``Form``, så kommer den senare ``initial`` att ha företräde. I det här exemplet anges ``initial`` både på fältnivå och på formulärinstansnivå, och den senare får företräde:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:092df9d62ae018d12f1203f225f5de31:l:sv",
+    "source": "You can also use the ``Form.field_order`` argument to a :class:`Form` to override the field order. If a :class:`~django.forms.Form` defines :attr:`~Form.field_order` *and* you include ``field_order`` when instantiating the ``Form``, then the latter ``field_order`` will have precedence.",
+    "old": "Du kan också använda argumentet ``Form.field_order`` till en :class:`Form` för att åsidosätta fältordningen. Om en :class:`~django.forms.Form` definierar :attr:`~Form.field_order` *och* du inkluderar ``field_order`` när du instansierar ``Form``, så kommer den senare ``field_order`` att ha företräde.",
+    "new": "Du kan också använda argumentet ``Form.field_order`` till en :class:`Form` för att åsidosätta fältordningen. Om en :class:`~django.forms.Form` definierar :attr:`~Form.field_order` *och* du inkluderar ``field_order`` när du skapa en instans avr ``Form``, så kommer den senare ``field_order`` att ha företräde.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5db0ee63e01eb1e160d99118e0402e9d:l:sv",
+    "source": "Although the primary way you'll use ``Field`` classes is in ``Form`` classes, you can also instantiate them and use them directly to get a better idea of how they work. Each ``Field`` instance has a ``clean()`` method, which takes a single argument and either raises a ``django.core.exceptions.ValidationError`` exception or returns the clean value:",
+    "old": "Även om det primära sättet du kommer att använda ``Field``-klasser är i ``Form``-klasser, kan du också instansiera dem och använda dem direkt för att få en bättre uppfattning om hur de fungerar. Varje ``Field``-instans har en ``clean()``-metod, som tar ett enda argument och antingen ger upphov till ett ``django.core.exceptions.ValidationError``-undantag eller returnerar det rena värdet:",
+    "new": "Även om det primära sättet du kommer att använda ``Field``-klasser är i ``Form``-klasser, kan du också skapa en instans av dem och använda dem direkt för att få en bättre uppfattning om hur de fungerar. Varje ``Field``-instans har en ``clean()``-metod, som tar ett enda argument och antingen ger upphov till ett ``django.core.exceptions.ValidationError``-undantag eller returnerar det rena värdet:",
+    "status": "concurrent change",
+    "live": {
+      "other": "Även om du främst använder ``Field``-klasser i ``Form``-klasser kan du också instansiera och använda dem direkt för att få en bättre bild av hur de fungerar. Varje ``Field``-instans har en ``clean()``-metod som tar ett enda argument och antingen utlöser ett ``django.core.exceptions.ValidationError``-undantag eller returnerar det rensade värdet:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a8ff32d08c8c889b532a04e7b98ea942:l:sv",
+    "source": "Scans the directory at :attr:`path` and refreshes the field's choices. This is called automatically during ``__init__()``, but it can also be called explicitly to pick up files added to the directory after the field was first instantiated (usually at server startup). For example, call it in a form's ``__init__()`` to get fresh choices per request::",
+    "old": "Genomsöker katalogen vid :attr:`path` och uppdaterar fältets val. Detta anropas automatiskt under ``__init__()``, men kan även anropas uttryckligen för att ta med filer som lagts till i katalogen efter att fältet först instansierades (vanligen vid serverstart). Anropa det exempelvis i ett formulärs ``__init__()`` för att få aktuella val för varje begäran::",
+    "new": "Genomsöker katalogen vid :attr:`path` och uppdaterar fältets val. Detta anropas automatiskt under ``__init__()``, men kan även anropas uttryckligen för att ta med filer som lagts till i katalogen efter att fältet först skapa en instans avdes (vanligen vid serverstart). Anropa det exempelvis i ett formulärs ``__init__()`` för att få aktuella val för varje begäran::",
+    "status": "concurrent change",
+    "live": {
+      "other": "Genomsöker katalogen vid :attr:`path` och uppdaterar fältets alternativ. Metoden anropas automatiskt under ``__init__()``, men kan också anropas uttryckligen för att ta med filer som lagts till i katalogen efter att fältet först instansierades (vanligen vid serverstart). Anropa den till exempel i ett formulärs ``__init__()`` för att få aktuella alternativ för varje begäran::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2de71c781a9d951abc87d7de13f45c23:l:sv",
+    "source": "If you want to make one widget instance look different from another, you will need to specify additional attributes at the time when the widget object is instantiated and assigned to a form field (and perhaps add some rules to your CSS files).",
+    "old": "Om du vill att en widgetinstans ska se annorlunda ut än en annan måste du ange ytterligare attribut när widgetobjektet instansieras och tilldelas ett formulärfält (och kanske lägga till några regler i dina CSS-filer).",
+    "new": "Om du vill att en widgetinstans ska se annorlunda ut än en annan måste du ange ytterligare attribut när widgetobjektet skapas som en instans och tilldelas ett formulärfält (och kanske lägga till några regler i dina CSS-filer).",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:37028ba02a171cd4955eeb36bafa6482:l:sv",
+    "source": "If a callable is used for ``limit_choices_to``, it will be invoked every time a new form is instantiated. It may also be invoked when a model is validated, for example by management commands or the admin. The admin constructs querysets to validate its form inputs in various edge cases multiple times, so there is a possibility your callable may be invoked several times.",
+    "old": "Om ett anropsbart objekt används för ``limit_choices_to`` anropas det varje gång ett nytt formulär instansieras. Det kan också anropas när en modell valideras, exempelvis av hanteringskommandon eller administrationsgränssnittet. Där skapas frågeuppsättningar för att validera formulärindata flera gånger i vissa gränsfall, så objektet kan anropas flera gånger.",
+    "new": "Om ett anropsbart objekt används för ``limit_choices_to`` anropas det varje gång ett nytt formulär skapas som en instans. Det kan också anropas när en modell valideras, exempelvis av hanteringskommandon eller administrationsgränssnittet. Där skapas frågeuppsättningar för att validera formulärindata flera gånger i vissa gränsfall, så objektet kan anropas flera gånger.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:59a7fbf14092c7d69b938b6a1b128c8e:l:sv",
+    "source": "In models, a field is instantiated as a class attribute and represents a particular table column, see :doc:`/topics/db/models`. It has attributes such as :attr:`null` and :attr:`unique`, and methods that Django uses to map the field value to database-specific values.",
+    "old": "I modeller är ett fält instansierat som ett klassattribut och representerar en viss tabellkolumn, se :doc:`/topics/db/models`. Det har attribut som :attr:`null` och :attr:`unique`, och metoder som Django använder för att mappa fältvärdet till databasspecifika värden.",
+    "new": "I modeller är ett fält skapa en instans avt som ett klassattribut och representerar en viss tabellkolumn, se :doc:`/topics/db/models`. Det har attribut som :attr:`null` och :attr:`unique`, och metoder som Django använder för att mappa fältvärdet till databasspecifika värden.",
+    "status": "concurrent change",
+    "live": {
+      "other": "I modeller instansieras ett fält som ett klassattribut och representerar en viss tabellkolumn, se :doc:`/topics/db/models`. Det har attribut som :attr:`null` och :attr:`unique` och metoder som Django använder för att mappa fältvärdet till databasspecifika värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc67ccab065d4333cb59804bf040b1c8:l:sv",
+    "source": "A class implementing the :ref:`descriptor protocol <descriptors>` that is instantiated and assigned to the model instance attribute. The constructor must accept a single argument, the ``Field`` instance. Overriding this class attribute allows for customizing the get and set behavior.",
+    "old": "En klass som implementerar :ref:`descriptor protocol <descriptors>` och som instansieras och tilldelas modellinstansattributet. Konstruktorn måste acceptera ett enda argument, ``Field``-instansen. Om du åsidosätter det här klassattributet kan hämtnings- och tilldelningsbeteendet anpassas.",
+    "new": "En klass som implementerar :ref:`descriptor protocol <descriptors>` och som skapas som en instans och tilldelas modellinstansattributet. Konstruktorn måste acceptera ett enda argument, ``Field``-instansen. Om du åsidosätter det här klassattributet kan hämtnings- och tilldelningsbeteendet anpassas.",
+    "status": "concurrent change",
+    "live": {
+      "other": "En klass som implementerar :ref:`deskriptorprotokollet <descriptors>` och som instansieras och tilldelas modellinstansattributet. Konstruktorn måste ta emot ett enda argument, ``Field``-instansen. Om du åsidosätter det här klassattributet kan hämtnings- och tilldelningsbeteendet anpassas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e72571d5a17e4ff838e9261cf0e8ad50:l:sv",
+    "source": "To create a new instance of a model, instantiate it like any other Python class:",
+    "old": "För att skapa en ny modellinstans instansierar du modellen som vilken annan Python-klass som helst:",
+    "new": "För att skapa en ny modellinstans skapa en instans avr du modellen som vilken annan Python-klass som helst:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2efcd8cdad1d043ca6ef7f049eaf1810:l:sv",
+    "source": "To assign exceptions to a specific field, instantiate the :exc:`~django.core.exceptions.ValidationError` with a dictionary, where the keys are the field names. We could update the previous example to assign the error to the ``pub_date`` field::",
+    "old": "För att tilldela undantag till ett specifikt fält, instansiera :exc:`~django.core.exceptions.ValidationError` med en ordbok, där nycklarna är fältnamnen. Vi kan uppdatera det föregående exemplet för att tilldela felet till fältet ``pub_date``::",
+    "new": "För att tilldela undantag till ett specifikt fält, skapa en instans av :exc:`~django.core.exceptions.ValidationError` med en ordbok, där nycklarna är fältnamnen. Vi kan uppdatera det föregående exemplet för att tilldela felet till fältet ``pub_date``::",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8a9ff2b6aea986c27c604ff5e406cfa5:l:sv",
+    "source": "Prefetches the given lookups on an iterable of model instances. This is useful in code that receives a list of model instances as opposed to a ``QuerySet``; for example, when fetching models from a cache or instantiating them manually.",
+    "old": "Läser in de angivna uppslagen i förväg för en itererbar samling modellinstanser. Det är användbart i kod som tar emot en lista med modellinstanser i stället för en ``QuerySet``, till exempel när modeller hämtas från en cache eller instansieras manuellt.",
+    "new": "Läser in de angivna uppslagen i förväg för en itererbar samling modellinstanser. Det är användbart i kod som tar emot en lista med modellinstanser i stället för en ``QuerySet``, till exempel när modeller hämtas från en cache eller skapas som en instans manuellt.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6287a3798e38f2bdb87fbd7efb7efc35:l:sv",
+    "source": "Whenever you instantiate a Django model, this signal is sent at the beginning of the model's ``__init__()`` method.",
+    "old": "När du instansierar en Django-modell skickas den här signalen i början av modellens metod ``__init__()``.",
+    "new": "När du skapa en instans avr en Django-modell skickas den här signalen i början av modellens metod ``__init__()``.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5566669e8a60e119c3d039add8cd0c8d:l:sv",
+    "source": "In a Django project where the :setting:`TEMPLATES` setting defines a :class:`~django.template.backends.django.DjangoTemplates` engine, it's possible to instantiate a :class:`Template` directly. If more than one :class:`~django.template.backends.django.DjangoTemplates` engine is defined, the first one will be used.",
+    "old": "I ett Django-projekt där inställningen :setting:`TEMPLATES` definierar en :class:`~django.template.backends.django.DjangoTemplates`-motor, är det möjligt att instansiera en :class:`Template` direkt. Om mer än en :class:`~django.template.backends.django.Django.DjangoTemplates`-motor är definierad, kommer den första att användas.",
+    "new": "I ett Django-projekt där inställningen :setting:`TEMPLATES` definierar en :class:`~django.template.backends.django.DjangoTemplates`-motor, är det möjligt att skapa en instans av en :class:`Template` direkt. Om mer än en :class:`~django.template.backends.django.Django.DjangoTemplates`-motor är definierad, kommer den första att användas.",
+    "status": "concurrent change",
+    "live": {
+      "other": "I ett Django-projekt där inställningen :setting:`TEMPLATES` definierar en :class:`~django.template.backends.django.DjangoTemplates`-motor går det att instansiera en :class:`Template` direkt. Om fler än en :class:`~django.template.backends.django.DjangoTemplates`-motor definieras används den första."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bbf5ef43170bb5e3dfc010ed284f09e1:l:sv",
+    "source": "Most of the time, you'll instantiate :class:`Context` objects by passing in a fully-populated dictionary to ``Context()``. But you can add and delete items from a ``Context`` object once it's been instantiated, too, using standard dictionary syntax:",
+    "old": "För det mesta instansierar du :class:`Context`-objekt genom att skicka in en fullständigt fylld ordbok till ``Context()``. Men du kan också lägga till och ta bort objekt från ett ``Context``-objekt när det har instantierats, med hjälp av standardordbokssyntax:",
+    "new": "För det mesta skapa en instans avr du :class:`Context`-objekt genom att skicka in en fullständigt fylld ordbok till ``Context()``. Men du kan också lägga till och ta bort objekt från ett ``Context``-objekt när det har instantierats, med hjälp av standardordbokssyntax:",
+    "status": "concurrent change",
+    "live": {
+      "other": "För det mesta instansierar du :class:`Context`-objekt genom att skicka in en fullständigt fylld ordbok till ``Context()``. Du kan också lägga till och ta bort objekt från ett ``Context``-objekt när det har instansierats, med vanlig ordbokssyntax:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5f3a0ffb8a2df87b893861a213f0e40d:l:sv",
+    "source": "If the template is instantiated directly rather than through a template loader, this is a string value of ``<unknown_source>``.",
+    "old": "Om mallen instansieras direkt i stället för via en mallladdare är detta ett strängvärde av ``<unknown_source>``.",
+    "new": "Om mallen skapas som en instans direkt i stället för via en mallladdare är detta ett strängvärde av ``<unknown_source>``.",
+    "status": "concurrent change",
+    "live": {
+      "other": "Om mallen instansieras direkt i stället för via en mall-laddare är detta ett strängvärde av ``<unknown_source>``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:666874f8f471735ebf18270c5c3b1aa5:l:sv",
+    "source": "If the template is instantiated directly rather than through a template loader, this is ``None``.",
+    "old": "Om mallen instansieras direkt i stället för via en mallladdare är detta ``None``.",
+    "new": "Om mallen skapas som en instans direkt i stället för via en mallladdare är detta ``None``.",
+    "status": "concurrent change",
+    "live": {
+      "other": "Om mallen instansieras direkt i stället för via en mall-laddare är detta ``None``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e0a0db75490df0791e61fac98e08f83f:l:sv",
+    "source": "``django.newforms.forms.SortedDictFromList`` was removed. ``django.utils.datastructures.SortedDict`` can now be instantiated with a sequence of tuples.",
+    "old": "``django.newforms.forms.SortedDictFromList`` togs bort. ``django.utils.datastructures.SortedDict`` kan nu instansieras med en sekvens av tupler.",
+    "new": "``django.newforms.forms.SortedDictFromList`` togs bort. ``django.utils.datastructures.SortedDict`` kan nu skapas som en instans med en sekvens av tupler.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:98b4fd0e87af32cc2bcddfb8f1ce68a8:l:sv",
+    "source": "Fixed a regression preventing a model field's ``limit_choices_to`` from being evaluated when a ``ModelForm`` is instantiated (:ticket:`28345`).",
+    "old": "Åtgärdade en regression som förhindrade att ett modellfälts ``limit_choices_to`` utvärderas när en ``ModelForm`` instansieras (:ticket:`28345`).",
+    "new": "Åtgärdade en regression som förhindrade att ett modellfälts ``limit_choices_to`` utvärderas när en ``ModelForm`` skapas som en instans (:ticket:`28345`).",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8635124f0862cab4dfc6c4a7685c072b:l:sv",
+    "source": "The :class:`~django.forms.PasswordInput` form widget, intended for use with form fields which represent passwords, accepts a boolean keyword argument ``render_value`` indicating whether to send its data back to the browser when displaying a submitted form with errors. Prior to Django 1.3, this argument defaulted to ``True``, meaning that the submitted password would be sent back to the browser as part of the form. Developers who wished to add a bit of additional security by excluding that value from the redisplayed form could instantiate a :class:`~django.forms.PasswordInput` passing ``render_value=False`` .",
+    "old": "Formwidgeten :class:`~django.forms.PasswordInput`, avsedd för användning med formulärfält som representerar lösenord, accepterar ett boolean nyckelordsargument ``render_value`` som anger om dess data ska skickas tillbaka till webbläsaren när ett inskickat formulär visas med fel. Före Django 1.3 var detta argument som standard ``True``, vilket innebär att det inskickade lösenordet skulle skickas tillbaka till webbläsaren som en del av formuläret. Utvecklare som ville lägga till lite extra säkerhet genom att utesluta det värdet från det återvisade formuläret kunde instansiera en :class:`~django.forms.PasswordInput` som passerade ``render_value=False`` .",
+    "new": "Formwidgeten :class:`~django.forms.PasswordInput`, avsedd för användning med formulärfält som representerar lösenord, accepterar ett boolean nyckelordsargument ``render_value`` som anger om dess data ska skickas tillbaka till webbläsaren när ett inskickat formulär visas med fel. Före Django 1.3 var detta argument som standard ``True``, vilket innebär att det inskickade lösenordet skulle skickas tillbaka till webbläsaren som en del av formuläret. Utvecklare som ville lägga till lite extra säkerhet genom att utesluta det värdet från det återvisade formuläret kunde skapa en instans av en :class:`~django.forms.PasswordInput` som passerade ``render_value=False`` .",
+    "status": "concurrent change",
+    "live": {
+      "other": "Formulärwidgeten :class:`~django.forms.PasswordInput`, som är avsedd för lösenordsfält, accepterar det booleska nyckelordsargumentet ``render_value``. Det anger om värdet ska skickas tillbaka till webbläsaren när ett inskickat formulär visas med fel. Före Django 1.3 var standardvärdet ``True``, vilket innebar att lösenordet skickades tillbaka som en del av formuläret. Utvecklare som ville ge lite extra skydd genom att utesluta värdet kunde skapa en :class:`~django.forms.PasswordInput` med ``render_value=False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c55e16160323ab811154fbee3947bdee:l:sv",
+    "source": "if you need to instantiate an empty ``FormSet``, don't pass in the data or use ``None``:",
+    "old": "om du behöver instansiera en tom ``FormSet``, skicka inte in data eller använd ``None``:",
+    "new": "om du behöver skapa en instans av en tom ``FormSet``, skicka inte in data eller använd ``None``:",
+    "status": "concurrent change",
+    "live": {
+      "other": "om du behöver instansiera en tom ``FormSet``, utelämna data eller använd ``None``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bfe66dd2cf785d37b1df698258ddc2cb:l:sv",
+    "source": "The ``django.db.models.query.EmptyQuerySet`` can't be instantiated any more - it is only usable as a marker class for checking if :meth:`~django.db.models.query.QuerySet.none` has been called: ``isinstance(qs.none(), EmptyQuerySet)``",
+    "old": "``django.db.models.query.EmptyQuerySet`` kan inte längre instansieras. Den kan bara användas som markörklass för att kontrollera om :meth:`~django.db.models.query.QuerySet.none` har anropats, exempelvis ``isinstance(qs.none(), EmptyQuerySet)``.",
+    "new": "``django.db.models.query.EmptyQuerySet`` kan inte längre skapas som en instans. Den kan bara användas som markörklass för att kontrollera om :meth:`~django.db.models.query.QuerySet.none` har anropats, exempelvis ``isinstance(qs.none(), EmptyQuerySet)``.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d47ece6f94e65712f87da1517179f482:l:sv",
+    "source": "If you instantiate cache backends directly, be aware that they aren't thread-safe any more, as :data:`django.core.cache.caches` now yields different instances per thread.",
+    "old": "Om du instansierar cache backends direkt, var medveten om att de inte är tråd-säkra längre, eftersom :data:`django.core.cache.caches` nu ger olika instanser per tråd.",
+    "new": "Om du skapa en instans avr cache backends direkt, var medveten om att de inte är tråd-säkra längre, eftersom :data:`django.core.cache.caches` nu ger olika instanser per tråd.",
+    "status": "concurrent change",
+    "live": {
+      "other": "Om du instansierar cachebakändar direkt bör du tänka på att de inte längre är trådsäkra, eftersom :data:`django.core.cache.caches` nu ger olika instanser per tråd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8fb730cb5c8f824d80f3714d8d2f3077:l:sv",
+    "source": "The ``query_string`` argument of :class:`~django.http.QueryDict` is now optional, defaulting to ``None``, so a blank ``QueryDict`` can now be instantiated with ``QueryDict()`` instead of ``QueryDict(None)`` or ``QueryDict('')``.",
+    "old": "Argumentet ``query_string`` i :class:`~django.http.QueryDict` är nu valfritt, med ``None`` som standard, så en tom ``QueryDict`` kan nu instansieras med ``QueryDict()`` istället för ``QueryDict(None)`` eller ``QueryDict('')``.",
+    "new": "Argumentet ``query_string`` i :class:`~django.http.QueryDict` är nu valfritt, med ``None`` som standard, så en tom ``QueryDict`` kan nu skapas som en instans med ``QueryDict()`` istället för ``QueryDict(None)`` eller ``QueryDict('')``.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:578c1a8de5492966570dcf11ddfee0dc:l:sv",
+    "source": "The :class:`~django.template.backends.django.DjangoTemplates` backend now performs discovery on installed template tag modules when instantiated. This update enables libraries to be provided explicitly via the ``'libraries'`` key of :setting:`OPTIONS <TEMPLATES-OPTIONS>` when defining a :class:`~django.template.backends.django.DjangoTemplates` backend. Import or syntax errors in template tag modules now fail early at instantiation time rather than when a template with a :ttag:`{% load %}<load>` tag is first compiled.",
+    "old": "Backend :class:`~django.template.backends.django.DjangoTemplates` utför nu upptäckt på installerade malltaggmoduler när den instansieras. Denna uppdatering gör det möjligt att tillhandahålla bibliotek uttryckligen via nyckeln ``'libraries'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>` när man definierar en :class:`~django.template.backends.django.DjangoTemplates`-backend. Import- eller syntaxfel i malltaggmoduler misslyckas nu tidigt vid instantiering snarare än när en mall med en :ttag:`{% load %}<load>`-tagg först kompileras.",
+    "new": "Backend :class:`~django.template.backends.django.DjangoTemplates` utför nu upptäckt på installerade malltaggmoduler när den skapas som en instans. Denna uppdatering gör det möjligt att tillhandahålla bibliotek uttryckligen via nyckeln ``'libraries'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>` när man definierar en :class:`~django.template.backends.django.DjangoTemplates`-backend. Import- eller syntaxfel i malltaggmoduler misslyckas nu tidigt vid instantiering snarare än när en mall med en :ttag:`{% load %}<load>`-tagg först kompileras.",
+    "status": "concurrent change",
+    "live": {
+      "other": ":class:`~django.template.backends.django.DjangoTemplates` söker nu efter installerade malltaggsmoduler när bakänden instansieras. Bibliotek kan därför anges uttryckligen via nyckeln ``'libraries'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>` när en :class:`~django.template.backends.django.DjangoTemplates`-bakände definieras. Import- och syntaxfel i malltaggsmoduler upptäcks nu redan vid instansieringen i stället för när en mall med en :ttag:`{% load %}<load>`-tagg först kompileras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:56b1fefdda23e50056076ea529b7f9c0:l:sv",
+    "source": "The new ``absolute_max`` argument for :func:`~django.contrib.contenttypes.forms.generic_inlineformset_factory` allows customizing the maximum number of forms that can be instantiated when supplying ``POST`` data. See :ref:`formsets-absolute-max` for more details.",
+    "old": "Det nya ``absolute_max``-argumentet för :func:`~django.contrib.contenttypes.forms.generic_inlineformset_factory` gör det möjligt att anpassa det maximala antalet formulär som kan instansieras när man tillhandahåller ``POST``-data. Se :ref:`formsets-absolute-max` för mer information.",
+    "new": "Det nya ``absolute_max``-argumentet för :func:`~django.contrib.contenttypes.forms.generic_inlineformset_factory` gör det möjligt att anpassa det maximala antalet formulär som kan skapas som instanser när man tillhandahåller ``POST``-data. Se :ref:`formsets-absolute-max` för mer information.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fe7f5574c9cef38e09488f5738698e2b:l:sv",
+    "source": "The new ``absolute_max`` argument for :func:`.formset_factory`, :func:`.inlineformset_factory`, and :func:`.modelformset_factory` allows customizing the maximum number of forms that can be instantiated when supplying ``POST`` data. See :ref:`formsets-absolute-max` for more details.",
+    "old": "Det nya ``absolute_max``-argumentet för :func:`.formset_factory`, :func:`.inlineformset_factory` och :func:`.modelformset_factory` gör det möjligt att anpassa det maximala antalet formulär som kan instansieras när man levererar ``POST``-data. Se :ref:`formsets-absolute-max` för mer information.",
+    "new": "Det nya ``absolute_max``-argumentet för :func:`.formset_factory`, :func:`.inlineformset_factory` och :func:`.modelformset_factory` gör det möjligt att anpassa det maximala antalet formulär som kan skapas som instanser när man levererar ``POST``-data. Se :ref:`formsets-absolute-max` för mer information.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1f1fcc26203c7a11144b7034dcb81e42:l:sv",
+    "source": ":class:`~django.forms.formsets.BaseFormSet` now reports a user facing error, rather than raising an exception, when the management form is missing or has been tampered with. To customize this error message, pass the ``error_messages`` argument with the key ``'missing_management_form'`` when instantiating the formset.",
+    "old": ":class:`~django.forms.formsets.BaseFormSet` rapporterar nu ett fel till användaren i stället för att kasta ett undantag när hanteringsformuläret saknas eller har manipulerats. Anpassa felmeddelandet genom att skicka argumentet ``error_messages`` med nyckeln ``'missing_management_form'`` när formuläruppsättningen instansieras.",
+    "new": ":class:`~django.forms.formsets.BaseFormSet` rapporterar nu ett fel till användaren i stället för att kasta ett undantag när hanteringsformuläret saknas eller har manipulerats. Anpassa felmeddelandet genom att skicka argumentet ``error_messages`` med nyckeln ``'missing_management_form'`` när formuläruppsättningen skapas som en instans.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:093e8c7126ba664491d06f6ddb3a01b6:l:sv",
+    "source": "While your class is instantiated for each request dispatched to it, class attributes set through the :meth:`~django.views.generic.base.View.as_view` entry point are configured only once at the time your URLs are imported.",
+    "old": "Klassen instansieras för varje begäran som skickas till den. Klassattribut som anges via ingångspunkten :meth:`~django.views.generic.base.View.as_view` konfigureras däremot bara en gång när URL:erna importeras.",
+    "new": "Klassen skapas som en instans för varje begäran som skickas till den. Klassattribut som anges via ingångspunkten :meth:`~django.views.generic.base.View.as_view` konfigureras däremot bara en gång när URL:erna importeras.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f718ecf4affb8398af23fabba0e55c42:l:sv",
+    "source": "To create an object, instantiate it using keyword arguments to the model class, then call :meth:`~django.db.models.Model.save` to save it to the database.",
+    "old": "Skapa ett objekt genom att instansiera modellklassen med nyckelordsargument. Spara sedan objektet i databasen med :meth:`~django.db.models.Model.save`.",
+    "new": "Skapa ett objekt genom att skapa en instans av modellklassen med nyckelordsargument. Spara sedan objektet i databasen med :meth:`~django.db.models.Model.save`.",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8a025c0d3481e89a2d6c8380147597bc:l:sv",
+    "source": "You now have created a formset class named ``ArticleFormSet``. Instantiating the formset gives you the ability to iterate over the forms in the formset and display them as you would with a regular form:",
+    "old": "Du har nu skapat en formulärklass med namnet ``ArticleFormSet``. Genom att instansiera formuläruppsättningen kan du iterera över formulären i formuläruppsättningen och visa dem som du skulle göra med ett vanligt formulär:",
+    "new": "Du har nu skapat en formulärklass med namnet ``ArticleFormSet``. Genom att skapa en instans av formuläruppsättningen kan du iterera över formulären i formuläruppsättningen och visa dem som du skulle göra med ett vanligt formulär:",
+    "status": "concurrent change",
+    "live": {
+      "other": "Du har nu skapat en klass för formuläruppsättningar med namnet ``ArticleFormSet``. När du instansierar klassen kan du iterera över formulären i uppsättningen och visa dem som vanliga formulär."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1b8048c99a67f4684b54a757a26280ed:l:sv",
+    "source": "Limiting the maximum number of instantiated forms",
+    "old": "Begränsa det högsta antalet instansierade formulär",
+    "new": "Begränsa det högsta antalet skapa en instans avde formulär",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cfc4f9e7ae2f9e7aa22368c41bd60882:l:sv",
+    "source": "The ``absolute_max`` parameter to :func:`.formset_factory` allows limiting the number of forms that can be instantiated when supplying ``POST`` data. This protects against memory exhaustion attacks using forged ``POST`` requests:",
+    "old": "Parametern ``absolute_max`` till :func:`.formset_factory` gör det möjligt att begränsa antalet formulär som kan instansieras när ``POST``-data levereras. Detta skyddar mot minnesutmattningsattacker med hjälp av förfalskade ``POST``-förfrågningar:",
+    "new": "Parametern ``absolute_max`` till :func:`.formset_factory` gör det möjligt att begränsa antalet formulär som kan skapas som instanser när ``POST``-data levereras. Detta skyddar mot minnesutmattningsattacker med hjälp av förfalskade ``POST``-förfrågningar:",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ce3157f9078e208567970fb55b7ce96:l:sv",
+    "source": "In order to test class-based views outside of the request/response cycle you must ensure that they are configured correctly, by calling :meth:`~django.views.generic.base.View.setup` after instantiation.",
+    "old": "Om du vill testa klassbaserade vyer utanför flödet för begäran och svar måste du konfigurera dem korrekt. Gör det genom att anropa :meth:`~django.views.generic.base.View.setup` efter att vyn har instansierats.",
+    "new": "Om du vill testa klassbaserade vyer utanför flödet för begäran och svar måste du konfigurera dem korrekt. Gör det genom att anropa :meth:`~django.views.generic.base.View.setup` efter att vyn har skapa en instans avts.",
+    "status": "verified"
+  }
+]
