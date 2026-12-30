@@ -1,0 +1,17 @@
+Granskningstabell för hela databasen, med en rad per problem och länk
+efter kanoniskt namn
+Finns redan. Etiketten anpassades till granskningslistan (lagrad etikett: ”{{label}}”)
+Med --prune-dead: kontrollera bara officiella länkar för skådespelerskor som har slutat arbeta
+[warn] Nåbarhetskontrollen hoppades över. Onåbara adresser skrivs till databasen som de är.
+Etiketter ändrade
+Installera granskade entitetslänkar i databasens `entity_link`.
+
+Skriptet återställer en bruten del av arbetsflödet. Tabellen `entity_link`, kontraktet `links` i `q_entity`, visningen av webbplatsikoner på profilsidor och spärren mot att klicka på känsliga
+källor infördes redan 2026-08. Det som saknades var hur granskade resultat kommer
+in i databasen. Därför hade 8 178 entiteter bara 5 länkar, och inget av de
+14 kontonamnen i `studio-x-handles.csv` som en person bekräftat genom att titta på bilder hade fått effekt. De var hämtade och granskade men saknade
+installationsväg. Det är fjärde gången samma mönster förekommer i kodförrådet.
+`creator_tags`, `studio_logos` och `performer_avatars` hade var sitt fall.
+
+Som standard görs en provkörning som bara skriver ut planen. `--apply` kräver även `--backup` eftersom databasen
+skrivs. Skrivningarna är idempotenta (`UNIQUE(entity_id,url)`), så en ny körning skapar inga dubbla rader.
