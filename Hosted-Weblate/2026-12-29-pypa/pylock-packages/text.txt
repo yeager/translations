@@ -1,0 +1,35 @@
+Verktyg bör uttryckligen ange en tom matris för den här nyckeln för att signalera att underlaget som användes för att skapa låsfilen saknade extra funktioner. En :ref:`pyproject.toml <pyproject-toml-spec>`-fil kan till exempel ha saknat tabellen :ref:`[project.optional-dependencies] <pyproject-toml-optional-dependencies>`. Det signalerar att låsfilen i praktiken kan användas för flera ändamål även om den bara ser ut att vara avsedd för ett.
+``dependency-groups``
+**Förebild**: :ref:`pyproject-tool-table`
+Listan över :ref:`beroendegrupper <dependency-groups>` som låsfilen stöder offentligt, alltså grupper som användarna förväntas kunna ange via ett verktygs användargränssnitt.
+Verktyg som stöder beroendegrupper MÅSTE också stödja extra funktioner.
+Verktyg BÖR uttryckligen ange en tom matris för den här nyckeln för att signalera att underlaget som användes för att skapa låsfilen saknade beroendegrupper. En :ref:`pyproject.toml <pyproject-toml-spec>`-fil kan till exempel ha saknat tabellen :ref:`[dependency-groups] <dependency-groups>`. Det signalerar att låsfilen i praktiken kan användas för flera ändamål även om den bara ser ut att vara avsedd för ett.
+``default-groups``
+**Förebild**: Poetry_, PDM_
+Namnet på syntetiska beroendegrupper som representerar det som ska installeras som standard, till exempel det som :ref:`[project.dependencies] <pyproject-toml-dependencies>` implicit representerar.
+Avsett för situationer där :ref:`pylock-packages-marker` kräver att en sådan grupp finns.
+Grupperna som anges av den här nyckeln BÖR INTE anges i :ref:`pylock-dependency-groups`, eftersom användare inte är tänkta att komma åt grupperna direkt med namn utan via ett installationsprograms gränssnitt.
+``created-by``
+**Förebild**: Verktyg som har sitt namn i låsfilens namn
+Anger namnet på verktyget som skapade låsfilen.
+Verktyg FÅR använda tabellen :ref:`pylock-tool` för att ange tillräckligt med detaljer för att det ska gå att sluta sig till vilket underlag som användes för att skapa låsfilen.
+Verktyg BÖR ange verktygets normaliserade namn om det finns som ett Python-paket, så att det blir lättare att hitta verktyget.
+``[[packages]]``
+**Typ**: matris med tabeller
+En matris med alla paket som *kan* komma att installeras.
+Paket FÅR anges flera gånger med varierande data, men för varje paket som ska installeras MÅSTE det vid installationen återstå en enda post.
+``packages.name``
+**Förebild**: :ref:`core-metadata-name`
+Paketets namn, :ref:`normaliserat <name-normalization>`.
+``packages.version``
+**Förebild**: :ref:`core-metadata-version`
+Paketets version.
+Versionen BÖR anges när den är känd som stabil, alltså när en :ref:`sdist <source-distribution-format>` eller :ref:`wheel-filer <binary-distribution-format>` anges.
+Versionen FÅR INTE anges när det inte går att garantera att den stämmer med koden som används, alltså när ett :ref:`källkodsträd <source-distribution-format-source-tree>` används.
+``packages.marker``
+**Förebild**: PDM_
+Den :ref:`miljömarkör <dependency-specifiers-environment-markers>` som anger när paketet ska installeras.
+``packages.requires-python``
+**Förebild**: :ref:`core-metadata-requires-python`
+Innehåller :ref:`version-specifiers` för paketets kompatibilitet med Python-versioner.
+``[[packages.dependencies]]``
