@@ -1,0 +1,62 @@
+id	nyckel	kinesiska	engelska	svenska
+238901501	harvest_performer_links.httpFailed	未取得：HTTP {{status}}	Not found: HTTP {{status}}	Ingen uppgift hämtades: HTTP {{status}}
+238901502	harvest_performer_links.notUnique	未取得：检索页未唯一命中，需人工消歧	Not found: the search page has no unique match; needs review	Ingen uppgift hämtades: söksidan saknar entydig matchning. Behöver granskas.
+238901503	harvest_performer_links.foundLinks	命中 actress{{foundId}}，{{count}} 条外链	Matched actress{{foundId}}, {{count}} external links	Matchade actress{{foundId}}, {{count}} externa länkar
+238901504	harvest_performer_links.foundNoLinks	命中 actress{{foundId}}，资料表没有外链	Matched actress{{foundId}}; the profile table has no external links	Matchade actress{{foundId}}. Profiltabellen saknar externa länkar.
+238901505	harvest_performer_links.dbHelp	账本路径	Database path	Databassökväg
+238901506	harvest_performer_links.pending	待查 {{count}} 位 performer	{{count}} performers to check	{{count}} medverkande att kontrollera
+238901507	harvest_performer_links.noJapaneseName	未取得：没有可用于日文站的名字	Not found: no name usable on Japanese sites	Hittades inte: inget namn kan användas på japanska webbplatser
+238901508	harvest_performer_links.error	未取得：{{error}}	Not found: {{error}}	Hittades inte: {{error}}
+238901509	harvest_performer_links.withLinks	有链接的人	People with links	Personer med länkar
+238901510	harvest_performer_links.linkRows	链接行	Link rows	Länkrader
+238901511	harvest_performer_links.description	"从 minnano-av 取女优的社媒与事务所链接。
+
+用户要的「参考 beeg 的社媒链接」在账本里没有来源：Stash 导入早已跑过，567 位 performer
+只带出 2 条 URL，因为本机 Stash 根本没存这些字段。minnano-av 是目前唯一能从女优名走到
+社媒和事务所的入口，`docs/reference-snapshots/minnano-av-official-portraits.md` 记的
+就是这件事——那份记录里「从女优名定位页面的检索形态」当时写的是未取得，本脚本把它取到了。
+
+**只采信重定向。** `search_result.php?search_scope=actress&search_word=<名字>` 有三种结果：
+唯一命中会跳到 `actressNNN.html`；多命中或无命中都停在检索页，标题写
+「「<查询>」のAV女優検索結果」。检索页正文里同样有一堆 `actressNNN.html`，那是「相关女优」，
+按正文解析会把别人的社媒安到这个人头上——信号只在最终地址里。
+
+资料表形如 `<td><span>标签</span><p>值</p></td>`。站内链接是相对路径
+（`actress_list.php?...`），站外链接是绝对 URL，用这条区分外链，不猜标签集合。
+"	"Fetch actresses' social media and agency links from minnano-av.
+
+The ""refer to beeg's social links"" the user asked for has no source in the database: the Stash import ran long ago,
+and 567 performers brought along only 2 URLs, because the local Stash never stored those fields. minnano-av is
+currently the only entry point that leads from an actress's name to social media and agencies;
+`docs/reference-snapshots/minnano-av-official-portraits.md` records exactly this, and the ""search form for locating
+a page from an actress's name"" in that record was marked as not fetched at the time; this script obtains it.
+
+**Only redirects are trusted.** `search_result.php?search_scope=actress&search_word=<name>` has three outcomes: a
+unique match redirects to `actressNNN.html`; multiple matches or no match both stay on the search page, titled
+「「<query>」のAV女優検索結果」. The search page body also contains a pile of `actressNNN.html` links, which are
+""related actresses""; parsing the body would attach someone else's social media to this person. The signal is only in
+the final URL.
+
+The profile table looks like `<td><span>label</span><p>value</p></td>`. Internal links are relative paths
+(`actress_list.php?...`) and external links are absolute URLs; that is how external links are told apart, without
+guessing the set of labels.
+"	"Hämta skådespelerskors sociala medier och byrålänkar från minnano-av.
+
+De sociala länkar från beeg som användaren efterfrågade saknar källa i databasen. Stash-importen kördes för länge sedan
+och 567 medverkande fick bara 2 URL:er eftersom lokal Stash aldrig lagrade fälten. minnano-av är för närvarande den enda
+ingången från ett skådespelarnamn till sociala medier och byråer.
+`docs/reference-snapshots/minnano-av-official-portraits.md`
+dokumenterar detta. Sökformuläret för att hitta en sida från namnet var markerat som ej hämtat där. Skriptet hämtar det.
+
+**Bara omdirigeringar är tillförlitliga.** `search_result.php?search_scope=actress&search_word=<name>` har tre
+utfall. En entydig träff omdirigerar till `actressNNN.html`.
+Flera eller inga träffar stannar på söksidan med titeln
+「「<query>」のAV女優検索結果」. Söksidan innehåller också många `actressNNN.html`-länkar till relaterade skådespelerskor.
+Att tolka sidinnehållet skulle länka någon annans sociala medier till personen. Signalen finns bara i slutlig URL.
+
+Profiltabellen ser ut som `<td><span>label</span><p>value</p></td>`.
+Interna länkar är relativa (`actress_list.php?...`) och externa länkar är absoluta
+URL:er. Så skiljs de åt utan att gissa vilka namn som används.
+"
+238901512	harvest_performer_links.triedNames	{{note}}（试过 {{names}}）	{{note}} (tried {{names}})	{{note}} (provade {{names}})
+238901513	harvest_performer_links.noCandidates	无候选	no names	inga namn
