@@ -1,0 +1,62 @@
+    Sorteringsordning…
+    Filter…
+    Läs om
+  Filmeny
+Menyn File innehåller följande kommandon med snabbtangenter inom parentes:
+    Snabbt katalogbyte
+  Kommandomeny
+Följande åtgärder är bara tillgängliga i katalogträdet. De stöds inte i trädvyn.
+Relativa sökvägar stöds också. Följande exempel visar hur du hoppar över särskilda kataloger för versionshanteringssystem:
+Observera att inmatningsfältet kan innehålla en punkt (.) för den aktuella absoluta sökvägen.
+Om du vill hantera alla symboliska länkar i den aktuella katalogen i en av panelerna kan du exempelvis använda ett externt kommando:
+Nyckeln ”type” kan ha följande värden:
+B<C-h, Backspace.> Radera söksträngens sista tecken.
+B<Any other character.> Lägg till tecknet i söksträngen och gå till nästa katalog vars namn börjar med dessa tecken.
+B<F1 (Help).> Öppna hjälpvisaren och visa det här avsnittet.
+B<Esc, F10.> Lämna katalogträdet utan att byta katalog.
+A	Visa den valda filens innehåll
+	od -c %f
+
+B	Redigera en felrapport och skicka den till root
+	I=`mktemp ${MC_TMPDIR:-/tmp}/mail.XXXXXX` || exit 1
+	vi $I
+	mail -s "Midnight Commander bug" root E<lt> $I
+	rm -f $I
+
+M	Läs e-post
+	emacs -f rmail
+
+N	Läs Usenet-nyheter
+	emacs -f gnus
+
+H	Starta hypertextvisaren info
+	info
+
+J	Kopiera den aktuella katalogen rekursivt till den andra panelen
+	tar cf - . | (cd %D && tar xvpf -)
+
+K	Skapa en utgåva av den aktuella underkatalogen
+	echo -n "Distributionsfilens namn: "
+	read tar
+	ln -s %d `dirname %d`/$tar
+	cd ..
+	tar cvhf ${tar}.tar $tar
+
+= f *.tar.gz | f *.tgz & t n
+X       Packa upp en komprimerad tar-fil
+	tar xzvf %f
+
+Villkorssyntax: 	= E<lt>sub-condE<gt>
+  eller:			= E<lt>sub-condE<gt> | E<lt>sub-condE<gt> ...
+  eller:			= E<lt>sub-condE<gt> & E<lt>sub-condE<gt> ...
+
+  y E<lt>patternE<gt>		matchar den aktuella filens syntax mönstret?
+			(endast för redigeringsmenyn)
+  f E<lt>patternE<gt>		matchar den aktuella filen mönstret?
+  F E<lt>patternE<gt>		matchar den andra filen mönstret?
+  d E<lt>patternE<gt>		matchar den aktuella katalogen mönstret?
+  D E<lt>patternE<gt>		matchar den andra katalogen mönstret?
+  t E<lt>typeE<gt>		har den aktuella filen typen?
+  T E<lt>typeE<gt>		har den andra filen typen?
+  x E<lt>filenameE<gt>		är filen körbar?
+  ! E<lt>sub-condE<gt>		negera undervillkorets resultat
