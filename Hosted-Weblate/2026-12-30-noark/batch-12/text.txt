@@ -1,0 +1,36 @@
+2.6.6
+Det bör vara möjligt att definiera relevanta tilläggsmetadata för <emphasis>mötesregistrering</emphasis> utöver de metadata som definieras i standarden.
+2.6.7
+Om en <emphasis>registrering</emphasis> är registrerad som arkiverad (avsluttetDato har angetts) ska det inte vara möjligt att lägga fler <emphasis>dokumentbeskrivningar</emphasis> till <emphasis>registreringen</emphasis>.
+Dokumentbeskrivning och dokumentobjekt
+En <emphasis>registrering</emphasis> är alltså en arkivenhet som består av metadata som beskriver ett innehåll. Det är innehållet som utgör ”dokumentet”. Ett dokument är ett informationsobjekt som kan behandlas som en enhet men som kan bestå av olika komponenter eller ha olika representationer. I Noark 5 används <emphasis>dokumentbeskrivning</emphasis> och <emphasis>dokumentobjekt</emphasis> för att skilja mellan dessa.
+I en relationsdatabas finns det typiskt ett många-till-många-förhållande mellan registrering och dokumentbeskrivning. Vid deponering eller leverans ska dock metadata för både dokumentbeskrivning och dokumentobjekt dupliceras varje gång samma dokument knyts till olika registreringar. Dessutom ska dokumentobjektet innehålla information om när dokumentet knöts till registreringen, vilken ”roll” dokumentet har i förhållande till registreringen (huvuddokument eller bilaga), ordningsnummer och så vidare. Detta är unik information för varje koppling. I Noark-4 beskrevs attributen för detta i en tabell som kallades Dokumentlink. Varje dokumentbeskrivning ska därför ha ett unikt <emphasis>systemID</emphasis>.
+<emphasis role="strong">Begreppsmässig modell för *dokumentbeskrivning* och *dokumentobjekt*</emphasis>
+<imageobject> <imagedata fileref="./media/uml-dokumentbeskrivelse-diagram.png" width="100.0%"/> </imageobject>
+<emphasis role="strong">Dokumentbeskrivning</emphasis>
+Dokumentbeskrivning var inte obligatorisk för alla typer av arkiv före version 4.0 av Noark 5. Möjligheten att ta bort denna nivå försvann i den versionen. Dokumentbeskrivning är därmed obligatorisk i alla Noark 5-lösningar.
+Den vanligaste användningen av <emphasis>dokumentbeskrivning</emphasis> är att skilja mellan huvuddokument och bilagor, där huvuddokumentet och var och en av bilagorna utgör separata dokument.<placeholder type="footnote" id="0"/> Ett dokument kan vara knutet till flera journalposter som huvuddokument.
+<emphasis role="strong">Dokumentobjekt</emphasis>
+Dokumentobjekt är den lägsta metadatanivån i arkivstrukturen. Ett dokumentobjekt ska hänvisa till en och endast en <emphasis>dokumentfil.</emphasis> Dokumentfilen innehåller själva dokumentet. Om dokumentet har arkiverats i flera <emphasis>versioner</emphasis> behövs ett dokumentobjekt och en dokumentfil för varje version. Varje version av dokumentet kan dessutom arkiveras i flera olika <emphasis>format</emphasis>, och då måste separata dokumentobjekt och dokumentfiler skapas för varje format. I vissa fall kan det också vara aktuellt att skapa <emphasis>varianter</emphasis> av enskilda dokument. Den vanligaste varianten är ett ”maskerat” dokument där sekretessbelagd information har tagits bort så att varianten kan vara offentligt tillgänglig. Dokumentobjektet innehåller fler tekniska metadata än de andra arkivenheterna, bland annat kontrollsumman för den bytesekvens som representerar dokumentet.
+Värden i formatfälten (M701, M712, M713) hämtas från PRONOM-registret över format hos det brittiska nationalarkivet. Information om PRONOM finns på dess webbplats, <literal>https://www.nationalarchives.gov.uk/PRONOM/</literal>. Sådana formatvärden består av ett prefix ”fmt” eller ”x-fmt”, ett snedstreck och ett heltal, till exempel ”fmt/13” (PNG) och ”x-fmt/18” (CSV).
+För format som saknar PRONOM-värde bör ett tillfälligt formatvärde användas. Två sådana uppsättningar av tillfälliga formatvärden har definierats. Officiella tillfälliga formatvärden som registreras av Arkivverket har prefixet ”av/”, medan tillfälliga formatvärden som fastställs av arkivbildaren får prefixet ”vnd/”. För att identifiera okända format som arkivsystemet inte känner igen ska värdet ”av/0” användas. Formatet för filer med formatkoden ”av/0” måste identifieras och få specifika formatkoder före deponering och leverans. Mer information om formatvärden och en auktoritativ lista över både permanenta och tillfälliga värden finns i tillägg D till specifikationen för Noark 5 Tjänstegränssnitt.
+Innan ett lokalt definierat värde med prefixet ”vnd/” tas i bruk bör man kontrollera om formatet redan finns i formatkatalogen och om möjligt använda ett formatvärde därifrån. När ett format med tillfälligt formatvärde får ett officiellt formatvärde från PRONOM ska värdelistan och posterna i arkivsystemet uppdateras vid första praktiska tillfälle, senast ett år efter att PRONOM har tilldelat värdet, dock alltid inför eventuell deponering och leverans av det arkivmaterial där sådana värden används.
+<emphasis role="strong">Strukturella krav på dokumentbeskrivning och dokumentobjekt</emphasis>
+Strukturella krav på <emphasis>dokumentbeskrivning</emphasis> och <emphasis>dokumentobjekt</emphasis>
+2.7.1
+Ett <emphasis>dokumentobjekt</emphasis> som är knutet till samma <emphasis>dokumentbeskrivning</emphasis> ska kunna hänvisa till olika <emphasis>versioner</emphasis> av dokumentet.
+2.7.2
+Ett <emphasis>dokumentobjekt</emphasis> som är knutet till samma <emphasis>dokumentbeskrivning</emphasis> ska kunna hänvisa till olika <emphasis>varianter</emphasis> av ett dokument.
+2.7.3
+Ett <emphasis>dokumentobjekt</emphasis> som är knutet till samma <emphasis>dokumentbeskrivning</emphasis> ska kunna hänvisa till samma dokument lagrat i olika <emphasis>format</emphasis>.
+<emphasis role="strong">Funktionella krav på dokumentbeskrivning och dokumentobjekt</emphasis>
+Funktionella krav på <emphasis>dokumentbeskrivning</emphasis> och <emphasis>dokumentobjekt</emphasis>
+2.7.4
+Det ska finnas funktioner som vid skapandet av ett nytt dokument knyter det till en <emphasis>dokumentbeskrivning</emphasis>.
+2.7.5
+Det ska vara möjligt att skapa en <emphasis>dokumentbeskrivning</emphasis> utan elektroniskt dokument.
+2.7.6
+Det ska finnas en funktion eller tjänst för att arkivera en eller flera versioner, varianter eller format av ett dokument.
+2.7.7
+Det ska inte vara möjligt att radera ett arkiverat dokument. Äldre versioner av dokumentet ska dock kunna raderas.
+2.7.8
