@@ -1,0 +1,48 @@
+Avsnittet B<[menu]> beskriver elementen i menyerna. Det gäller systemmenyn (F9) och användardefinierade menyer (F2 i panelerna och F11 i redigeraren).
+Färgen för menyposter
+Färgen för menyernas snabbtangenter
+Färgen för den aktiva menyposten
+Färgen för snabbtangenter i den aktiva menyposten
+Färgen för den inaktiva menyn
+Avsnittet B<[help]> beskriver elementen i hjälpfönstret.
+Färgpar för element med attributet B<italic>
+Färgpar för element med attributet B<bold>
+Färgen för länkar
+Färgen för den aktiva länken
+Avsnittet B<[editor]> beskriver färgerna för elementen i redigeraren.
+Färgen för markerad text
+Färgen för markering av tabulatorer och avslutande blanksteg
+Färgen för radstatusområdet
+Avsnittet B<[viewer]> beskriver färgerna för elementen i visaren.
+Färgpar för element med attributet B<underline>
+  Definitioner av färgpar
+Varje parameter i skalfilen innehåller en definition av ett färgpar.
+Ett färgpar anges med två färger och valfria attribut, åtskilda med ”;”. Det första fältet anger förgrundsfärgen, det andra bakgrundsfärgen och det tredje attributen. Alla fält kan utelämnas. Då hämtas värdet från det globala standardfärgparet eller avsnittets standardfärgpar.
+Exempel:
+Möjliga färger och attribut beskrivs i avsnittet Colors\&.
+  Rita linjer
+Avsnittet B<[Lines]> i skalfilen anger linjetecknen. Som standard används enkla linjer, men du kan ange valfria UTF-8-tecken i stället, till exempel dubbla linjer.
+I<VARNING!!!> Om du bygger Midnight Commander med skärmbiblioteket Ncurses är möjligheterna att rita linjer begränsade. Bara enkla linjer kan ritas. Kontakta utvecklarna av Ncurses med frågor och kommentarer.
+Beskrivning av parametrarna i B<[Lines]>:
+linjedel i övre vänstra hörnet.
+linjedel i övre högra hörnet.
+nedåtgående gren från en vågrät linje
+uppåtgående gren från en vågrät linje
+linjedel i nedre vänstra hörnet
+linjedel i nedre högra hörnet
+höger gren från en lodrät linje
+vänster gren från en lodrät linje
+linjekorsning
+vågrät linje
+lodrät linje
+  Kompatibilitet
+Färgtilldelning via skalfiler är helt kompatibel med den färgtilldelning som beskrivs i avsnittet Colors\&.
+I det här fallet har den separata färgtilldelningen företräde framför skalfärgerna och kompletterar dem.
+Markering av filnamn
+Avsnittet [filehighlight] i den aktuella skalfilen innehåller nyckelnamn för markeringsgrupper och färgpar som värden. Färgpar beskrivs i avsnittet Skins.
+Reglerna för markering av filnamn finns i @prefix@/share/mc/filehighlight.ini (~/.config/mc/filehighlight.ini). Avsnittsnamnen i filen måste motsvara parameternamnen i avsnittet [filehighlight] i den aktuella skalfilen.
+Nycklarna i grupperna är följande:
+filtyp. Om den anges ignoreras alla andra alternativ.
+reguljärt uttryck. Om det anges ignoreras alternativet ”extensions”.
+lista över filändelser, åtskilda med ”;”.
+(gäller bara med parametern ”extensions”) anger om regeln ”extensions” skiljer på stora och små bokstäver (true) eller inte (false).
