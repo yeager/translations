@@ -1,0 +1,16 @@
+#627: Fixa stackspårningar för AttributeErrors vid generering av autosummary.
+Åtgärda ett stackspårningsfel vid borttagning av filer med globbaserade toctree-direktiv.
+Om ett autodoc-objekt inte kan importeras visas en fullständig stackstackspårning av importfelet.
+Fixa stackspårning med ``only``-direktiv som föregås av mål.
+Åtgärdar stackspårningar som uppstår för duplicerade C++-domänobjekt.
+#515: Fixar stackspårningar i viewcode-tillägget för Python-objekt som inte har en giltig signatur.
+#512: Fixar stackspårning när ``intersphinx_mapping`` är tom.
+PR#212: Fixa stackspårning med autodoc och ``__init__``-metoder utan docstring.
+#1329: Fixa stackspårning med tom översättning msgstr i .po-filer.
+#1127: Fixa stackspårning när autodoc försöker tokenisera en icke-Python-fil.
+Lagt till stöd för tilläggsversioner (en sträng som returneras av ``setup()``, dessa kan visas i stackspårningsloggfilerna).  Versionskrav för tillägg kan anges i projekt med hjälp av det nya konfigurationsvärdet ``needs_extensions``.
+Visa stackspårning om conf.py ger upphov till ett undantag (refs: #4369)
+#11451: Förbättra stackspårningen som visas när man använder :option:`sphinx-build -T` i parallella byggen. Patch av Bénédikt Tran
+#13944: autodoc: Visa stackstackspårningen vid import i ett lättläst format. Ändring av Florian Best.
+Undantag som *inte* härrör från :exc:`SphinxError` behandlas som oväntade och visas för användaren med en del av stackspårningen (och hela stackspårningen sparas i en temporär fil).
+Visa hela stackspårningsinformationen när ett ohanterat undantag inträffar.  I annat fall visas endast en sammanfattning och stackspårningsinformationen sparas i en fil för vidare analys.
