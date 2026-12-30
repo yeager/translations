@@ -1,0 +1,63 @@
+id	nyckel	kinesiska	engelska	svenska
+238907631	tray.prepare.noOutput	退出码 {{code}}，没有输出	Exit code {{code}}, no output	Avslutningskod {{code}}, ingen utdata
+238907632	tray.prepare.timedOut	{{command}} 超过 {{seconds}} 秒没有结束，已终止	{{command}} didn't finish within {{seconds}} seconds and was stopped	{{command}} blev inte klart inom {{seconds}} sekunder och stoppades
+238907633	tray.prepare.frozen	打包进程不加载项目 venv，依赖由重启脚本核对	The packaged app does not load the project venv; the restart script checks dependencies	Den paketerade processen läser inte in projektets virtuella miljö. Omstartsskriptet kontrollerar beroendena.
+238907634	tray.prepare.noLock	没有 uv.lock：{{path}}	No uv.lock: {{path}}	uv.lock saknas: {{path}}
+238907635	tray.prepare.noVenv	没有项目 venv：{{path}}	No project venv: {{path}}	Projektets virtuella miljö saknas: {{path}}
+238907636	tray.prepare.noUv	PATH 和 winget 安装目录里都找不到 uv	uv not found in PATH or the winget install directory	uv hittades inte i PATH eller wingets installationskatalog
+238907637	tray.prepare.uvFailed	uv 没能运行：{{error}}	uv could not run: {{error}}	uv kunde inte köras: {{error}}
+238907638	tray.prepare.dependenciesCurrent	项目 venv 与 uv.lock 一致	The project venv matches uv.lock	Projektets virtuella miljö matchar uv.lock
+238907639	tray.prepare.checkFailed	核对依赖失败：{{output}}	Dependency check failed: {{output}}	Beroendekontrollen misslyckades: {{output}}
+238907640	tray.prepare.stale	项目 venv 与 uv.lock 不一致，要装 {{count}} 个包	The project venv does not match uv.lock; {{count}} packages to install	Projektets virtuella miljö matchar inte uv.lock. {{count}} paket ska installeras.
+238907641	tray.prepare.staleListed	项目 venv 与 uv.lock 不一致，要装 {{count}} 个包：{{packages}}	The project venv does not match uv.lock; {{count}} packages to install: {{packages}}	Projektets virtuella miljö matchar inte uv.lock. {{count}} paket ska installeras: {{packages}}
+238907642	tray.prepare.staleMore	项目 venv 与 uv.lock 不一致，要装 {{count}} 个包：{{packages}}等	The project venv does not match uv.lock; {{count}} packages to install: {{packages}} and more	Projektets virtuella miljö matchar inte uv.lock. {{count}} paket ska installeras: {{packages}} med flera
+238907643	tray.prepare.syncFailed	uv sync 失败：{{output}}	uv sync failed: {{output}}	uv sync misslyckades: {{output}}
+238907644	tray.prepare.synced	已按 uv.lock 同步依赖（{{check}}，用时 {{seconds}} 秒）	Dependencies synced with uv.lock ({{check}}, took {{seconds}} s)	Beroendena synkroniserades enligt uv.lock ({{check}}). Det tog {{seconds}} s.
+238907645	tray.prepare.databaseMissing	数据库不存在：{{path}}	Database not found: {{path}}	Databasen hittades inte: {{path}}
+238907646	tray.prepare.notMigrating	不迁移：{{reason}}	No migration: {{reason}}	Ingen migrering: {{reason}}
+238907647	tray.prepare.migrateStartFailed	迁移没能启动：{{error}}	Migration could not start: {{error}}	Migreringen kunde inte starta: {{error}}
+238907648	tray.prepare.statusFailed	migrate status 失败：{{output}}	migrate status failed: {{output}}	migrate status misslyckades: {{output}}
+238907649	tray.prepare.statusNoPending	migrate status 没有报待迁移数：{{output}}	migrate status did not report pending migrations: {{output}}	migrate status rapporterade inte antalet väntande migreringar: {{output}}
+238907650	tray.prepare.migrationsCurrent	数据库结构已是最新	The database structure is up to date	Databasstrukturen är aktuell
+238907651	tray.prepare.upgradeFailed	执行 {{count}} 个待迁移时失败，数据库目录里有迁移前备份：{{output}}	Running {{count}} pending migrations failed; the database directory has a pre-migration backup: {{output}}	Körningen av {{count}} väntande migreringar misslyckades. I databaskatalogen finns en säkerhetskopia från före migreringen: {{output}}
+238907652	tray.prepare.appliedVersions	已执行迁移 {{versions}}，迁移前备份 {{backup}}	Applied migrations {{versions}}, pre-migration backup {{backup}}	Tillämpade migreringarna {{versions}}, säkerhetskopia före migrering {{backup}}
+238907653	tray.prepare.appliedCount	已执行迁移 {{count}} 个，迁移前备份 {{backup}}	Applied {{count}} migrations, pre-migration backup {{backup}}	Tillämpade {{count}} migreringar, säkerhetskopia före migrering {{backup}}
+238907654	tray.prepare.notObtained	未知	Unknown	Okänd
+238907655	tray.prepare.tasksUnreadable	拒绝重启：读不了任务表（{{error}}）；确认没有任务在跑后加 --force	Restart refused: the task table cannot be read ({{error}}); add --force once no task is running	Omstart nekad: uppgiftstabellen kan inte läsas ({{error}}). Lägg till --force när ingen uppgift körs.
+238907656	tray.prepare.tasksBlocking	拒绝重启：这些任务重启后续跑不了：{{tasks}}；等它们结束，或加 --force	Restart refused: these tasks cannot resume after a restart: {{tasks}}; wait for them to finish, or add --force	Omstart nekad: dessa uppgifter kan inte återupptas efter omstart: {{tasks}}. Vänta tills de är klara eller lägg till --force.
+238907657	tray.prepare.noTaskTable	数据库里还没有可判的任务表：{{error}}	The database has no task table to check yet: {{error}}	Databasen har ännu ingen uppgiftstabell att kontrollera: {{error}}
+238907658	tray.prepare.venvInUse	拒绝重启：{{reason}}，但这些进程还在用项目 venv：PID {{pids}}；先停掉它们再重启	Restart refused: {{reason}}, but these processes still use the project venv: PID {{pids}}; stop them before restarting	Omstart nekad: {{reason}}, men dessa processer använder fortfarande projektets virtuella miljö: PID {{pids}}. Stoppa dem före omstart.
+238907659	tray.prepare.ready	服务已就绪	Services are ready	Tjänsterna är klara
+238907660	tray.prepare.stillStarting	服务仍在启动，请查看托盘状态	Services are still starting; check the tray status	Tjänsterna startar fortfarande. Kontrollera status i ikonprogrammet.
+238907661	tray.prepare.notStarted	服务未能启动，请查看托盘状态和日志	Services could not start; check the tray status and logs	Tjänsterna kunde inte starta. Kontrollera status i ikonprogrammet och loggarna.
+238907662	tray.prepare.staleHint	{{message}}；点托盘「重启服务」会整体重启托盘并同步依赖	{{message}}; choose Restart services in the tray to restart the whole tray and sync dependencies	{{message}}. Välj ”Starta om tjänster” i ikonprogrammet för att starta om hela ikonprogrammet och synkronisera beroendena.
+238907663	tray.restart.syncing	{{reason}}，正在整体重启托盘以同步依赖…	{{reason}}; restarting the whole tray to sync dependencies…	{{reason}}. Startar om hela ikonprogrammet för att synkronisera beroendena…
+238907664	tray.restart.spawnFailed	整体重启托盘没能启动（{{error}}），只重启子服务。	The full tray restart could not start ({{error}}); restarting only the services.	Hela ikonprogrammet kunde inte startas om ({{error}}). Startar bara om undertjänsterna.
+238907665	tray.restart.pending	整体重启托盘还没有结果，详情见 tray-restart.out.log。	The full tray restart has no result yet; see tray-restart.out.log.	Omstarten av hela ikonprogrammet har ännu inget resultat. Se tray-restart.out.log.
+238907666	tray.restart.exitCode	退出码 {{code}}	exit code {{code}}	avslutningskod {{code}}
+238907667	tray.restart.incomplete	整体重启托盘没有完成：{{message}}。只重启子服务。	The full tray restart did not finish: {{message}}. Restarting only the services.	Omstarten av hela ikonprogrammet slutfördes inte: {{message}}. Startar bara om tjänsterna.
+238907668	tray.restart.stillStarting	服务仍在启动，请查看托盘状态。	Services are still starting; check the tray status.	Tjänsterna startar fortfarande. Kontrollera status i systemfältet.
+238907669	tray.restart.notRecovered	服务未能在 20 秒内恢复，请查看日志。	Services did not recover within 20 seconds; check the logs.	Tjänsterna återhämtade sig inte inom 20 sekunder. Kontrollera loggarna.
+238907670	tray.restart.notRecoveredProblems	服务未能在 20 秒内恢复，请查看日志；{{problems}}。	Services did not recover within 20 seconds; check the logs; {{problems}}.	Tjänsterna återhämtade sig inte inom 20 sekunder. Kontrollera loggarna. {{problems}}.
+238907671	tray.restart.withProblems	服务已重启，但{{problems}}	Services restarted, but {{problems}}	Tjänsterna startades om, men {{problems}}
+238907672	tray.restart.strayServices	拒绝重启：旧托盘名下只有 {{count}} 个子服务，端口由不归它管的 serve 进程占着（PID {{pids}}），重启托盘换不掉它们	Restart refused: the old tray owns only {{count}} services, and serve processes it does not manage hold the ports (PID {{pids}}); restarting the tray cannot replace them	Omstart nekad: det gamla ikonprogrammet hanterar bara {{count}} tjänster. Andra serve-processer använder portarna (PID {{pids}}), och en omstart av ikonprogrammet kan inte ersätta dem.
+238907673	tray.restart.stopMessageFailed	托盘停止消息发送失败	Could not send the stop message to the tray	Kunde inte skicka stoppmeddelandet till ikonprogrammet
+238907674	tray.restart.oldTrayStillRunning	托盘未在期限内正常退出；未强杀、未另启	The tray did not exit in time; it was not killed and no new tray was started	Ikonprogrammet avslutades inte normalt i tid. Det tvångsavslutades inte och inget nytt startades.
+238907675	tray.restart.oldServicesStillRunning	旧托盘已退出，但它的子服务未在期限内退出；未另启	The old tray exited, but its services did not exit in time; no new tray was started	Det gamla ikonprogrammet avslutades, men dess tjänster avslutades inte i tid. Inget nytt startades.
+238907676	tray.restart.newTrayExited	新托盘退出，代码 {{code}}	The new tray exited with code {{code}}	Det nya ikonprogrammet avslutades med kod {{code}}
+238907677	tray.restart.newTrayMissing	新托盘窗口未在期限内出现	The new tray window did not appear in time	Det nya ikonprogrammets fönster visades inte i tid
+238907678	tray.restart.newTrayServices	新托盘（PID {{pid}}）已起，但名下只有 {{count}} 个子服务：端口可能被不归它管的进程占着	The new tray (PID {{pid}}) started but owns only {{count}} services: processes it does not manage may hold the ports	Det nya ikonprogrammet (PID {{pid}}) startade men hanterar bara {{count}} tjänster. Andra processer kan hålla portarna.
+238907679	tray.restart.rollbackFailed	{{reason}}；回滚失败，生产入口停在新二进制：{{error}}	{{reason}}; rollback failed and the production entry point is left on the new binary: {{error}}	{{reason}}. Återställningen misslyckades och produktionsstartpunkten pekar fortfarande på den nya binärfilen: {{error}}
+238907680	tray.restart.rolledBackNotStarted	{{reason}}；已回滚到备份，但旧托盘也没起来	{{reason}}; rolled back to the backup, but the old tray did not start either	{{reason}}. Återställde säkerhetskopian, men det gamla ikonprogrammet startade inte heller.
+238907681	tray.restart.rolledBack	{{reason}}；已回滚到备份并重开旧托盘	{{reason}}; rolled back to the backup and reopened the old tray	{{reason}}. Återställde säkerhetskopian och öppnade det gamla ikonprogrammet igen.
+238907682	tray.restart.notPrepared	{{result}}，但运行环境没有备齐：{{note}}	{{result}}, but the runtime environment is not ready: {{note}}	{{result}}, men körmiljön är inte klar: {{note}}
+238907683	tray.restart.targetInvalid	拒绝重启：入口不存在或不是 Peach.exe：{{path}}	Restart refused: the entry point is missing or is not Peach.exe: {{path}}	Omstart nekad: startfilen saknas eller är inte Peach.exe: {{path}}
+238907684	tray.restart.serviceMissing	拒绝重启：服务入口不存在：{{path}}	Restart refused: the service entry point is missing: {{path}}	Omstart nekad: tjänstens startpunkt saknas: {{path}}
+238907685	tray.restart.windowNotUnique	拒绝重启：没有找到唯一且路径匹配的 Peach 托盘窗口	Restart refused: no single Peach tray window with a matching path was found	Omstart nekad: inget entydigt Peach-fönster i systemfältet med matchande sökväg hittades
+238907686	tray.restart.swapFailed	换二进制失败，已按原样重开旧托盘：{{error}}	Replacing the binary failed; the old tray was reopened as is: {{error}}	Byte av binärfil misslyckades. Det gamla ikonprogrammet öppnades oförändrat: {{error}}
+238907687	tray.restart.swapFailedNotStarted	换二进制失败，且旧托盘未能重开：{{error}}	Replacing the binary failed, and the old tray could not be reopened: {{error}}	Byte av binärfil misslyckades och det gamla ikonprogrammet kunde inte öppnas igen: {{error}}
+238907688	tray.restart.restarted	托盘已正常重启并重新拥有 HTTP/HTTPS 子服务	The tray restarted normally and owns the HTTP/HTTPS services again	Systemfältsprogrammet startades om normalt och hanterar åter HTTP/HTTPS-tjänsterna
+238907689	tray.restart.sourceWindowNotUnique	拒绝重启：没有找到唯一且命令行匹配的源码托盘窗口	Restart refused: no single source tray window with a matching command line was found	Omstart nekad: inget entydigt källkodsbaserat ikonprogramsfönster med matchande kommandorad hittades
+238907690	tray.restart.notSourceTray	拒绝重启：托盘窗口的命令行里没有 peach.tray，照原样重启会起错东西	Restart refused: the tray window's command line has no peach.tray, so restarting it as is would start the wrong program	Omstart nekad: ikonfönstrets kommandorad saknar peach.tray, så en omstart med samma kommandorad skulle starta fel program
+238907691	tray.restart.sourceServiceMissing	拒绝重启：源码托盘旁没有服务入口 {{path}}	Restart refused: there is no service entry point next to the source tray: {{path}}	Omstart nekad: ingen tjänstestartpunkt finns bredvid det källkodsbaserade ikonprogrammet: {{path}}
+238907692	tray.restart.sourceRestarted	源码托盘已正常重启并重新拥有 HTTP/HTTPS 子服务	The source tray restarted normally and owns the HTTP/HTTPS services again	Det källkodsbaserade ikonprogrammet startades om normalt och hanterar åter HTTP/HTTPS-tjänsterna
