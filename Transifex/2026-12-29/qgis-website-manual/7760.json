@@ -1,0 +1,362 @@
+[
+  {
+    "index": 7760,
+    "source": "Instead of forcing all child algorithms to be immediately valid and have all parameters correctly filled, this feature defers model validation until run time or when a new \\\"Validate model\\\" action is triggered.",
+    "previous": "I stället för att kräva att alla underalgoritmer genast är giltiga och har alla parametrar korrekt ifyllda skjuter funktionen upp modellvalideringen till körning eller tills den nya åtgärden ”Validera modell” används.",
+    "reviewed": "I stället för att kräva att alla underalgoritmer genast är giltiga och har alla parametrar korrekt ifyllda skjuter funktionen upp modellvalideringen till körning eller tills den nya åtgärden ”Validera modell” används."
+  },
+  {
+    "index": 7761,
+    "source": "A common frustration with the QGIS model designer is that it constantly forces models to be valid, even work-in-progress models. This means it's impossible to add a component to a model and only partially populate its settings --- you have to fill in everything upfront. If you realise mid way through this that you need to make a change somewhere else in your model, it's impossible to do without canceling and losing all the settings you've already configured.",
+    "previous": "En vanlig källa till frustration i QGIS modelldesigner är att även modeller som fortfarande bearbetas hela tiden måste vara giltiga. Det går därför inte att lägga till en komponent och bara delvis fylla i dess inställningar. Allt måste anges direkt. Om du under tiden upptäcker att du behöver ändra något annat i modellen måste du avbryta och förlorar då alla inställningar du redan har gjort.",
+    "reviewed": "En vanlig källa till frustration i QGIS modelldesigner är att även modeller som fortfarande bearbetas hela tiden måste vara giltiga. Det går därför inte att lägga till en komponent och bara delvis fylla i dess inställningar. Allt måste anges direkt. Om du under tiden upptäcker att du behöver ändra något annat i modellen måste du avbryta och förlorar då alla inställningar du redan har gjort."
+  },
+  {
+    "index": 7762,
+    "source": "This change sees the model validation deferred until run time. Models can be temporarily invalid (e.g. having algorithm components which are only partially configured). The missing required values can now be filled at a later stage, without losing any existing settings. If a non-valid model is run, the user gets a descriptive warning informing them of the changes they need to make in order to finish configuration of the model.",
+    "previous": "Nu skjuts modellvalideringen upp till körning. Modeller får tillfälligt vara ogiltiga, till exempel när algoritmkomponenter bara är delvis konfigurerade. Du kan fylla i de obligatoriska värden som saknas senare utan att förlora befintliga inställningar. Om en ogiltig modell körs får du en beskrivande varning om vilka ändringar som behövs för att slutföra konfigurationen.",
+    "reviewed": "Nu skjuts modellvalideringen upp till körning. Modeller får tillfälligt vara ogiltiga, till exempel när algoritmkomponenter bara är delvis konfigurerade. Du kan fylla i de obligatoriska värden som saknas senare utan att förlora befintliga inställningar. Om en ogiltig modell körs får du en beskrivande varning om vilka ändringar som behövs för att slutföra konfigurationen."
+  },
+  {
+    "index": 7763,
+    "source": "Feature: Added support for different raster data types in Create constant raster layer algorithm",
+    "previous": "Funktion: Stöd för olika rasterdatatyper i algoritmen Skapa konstant rasterlager",
+    "reviewed": "Funktion: Stöd för olika rasterdatatyper i algoritmen Skapa konstant rasterlager"
+  },
+  {
+    "index": 7764,
+    "source": "With this feature we added a new advanced **OUTPUT_TYPE** parameter for the *Create constant raster layer* algorithm. Via this parameter, you can now specify an output data type for your constant raster layers.",
+    "previous": "Med den här funktionen lade vi till den nya avancerade parametern **OUTPUT_TYPE** för algoritmen *Skapa konstant rasterlager*. Med parametern kan du nu ange en datatyp för utdata för dina konstanta rasterlager.",
+    "reviewed": "Med den här funktionen lade vi till den nya avancerade parametern **OUTPUT_TYPE** för algoritmen *Skapa konstant rasterlager*. Med parametern kan du nu ange en datatyp för utdata för dina konstanta rasterlager."
+  },
+  {
+    "index": 7765,
+    "source": "Byte",
+    "previous": "Byte",
+    "reviewed": "Byte"
+  },
+  {
+    "index": 7766,
+    "source": "Integer16",
+    "previous": "16-bitars heltal",
+    "reviewed": "16-bitars heltal"
+  },
+  {
+    "index": 7767,
+    "source": "Unsigned Integer16",
+    "previous": "16-bitars heltal utan tecken",
+    "reviewed": "16-bitars heltal utan tecken"
+  },
+  {
+    "index": 7768,
+    "source": "Integer32",
+    "previous": "32-bitars heltal",
+    "reviewed": "32-bitars heltal"
+  },
+  {
+    "index": 7769,
+    "source": "Unsigned Integer32",
+    "previous": "32-bitars heltal utan tecken",
+    "reviewed": "32-bitars heltal utan tecken"
+  },
+  {
+    "index": 7770,
+    "source": "Float32",
+    "previous": "32-bitars flyttal",
+    "reviewed": "32-bitars flyttal"
+  },
+  {
+    "index": 7771,
+    "source": "Float64",
+    "previous": "64-bitars flyttal",
+    "reviewed": "64-bitars flyttal"
+  },
+  {
+    "index": 7772,
+    "source": "![image93](images/entries/b7b0b73f7d48104cb49f33ed2d453a70d188cbd6.webp)",
+    "previous": "![bild93](images/entries/b7b0b73f7d48104cb49f33ed2d453a70d188cbd6.webp)",
+    "reviewed": "![bild93](images/entries/b7b0b73f7d48104cb49f33ed2d453a70d188cbd6.webp)"
+  },
+  {
+    "index": 7773,
+    "source": "Feature: Added Round raster algorithm",
+    "previous": "Funktion: Ny algoritm för att avrunda raster",
+    "reviewed": "Funktion: Ny algoritm för att avrunda raster"
+  },
+  {
+    "index": 7774,
+    "source": "With this new processing algorithm we enable QGIS to **round Raster values**.",
+    "previous": "Med den nya bearbetningsalgoritmen kan QGIS **avrunda rastervärden**.",
+    "reviewed": "Med den nya bearbetningsalgoritmen kan QGIS **avrunda rastervärden**."
+  },
+  {
+    "index": 7775,
+    "source": "The main functionality of the algorithm is either standard up/nearest/down-rounding of floating point cell values or rounding to powers of a user specified base *n*. The algorithm can be used with rasters of all types (even byte/integer rasters when rounding to powers of n) and outputs the same raster data type. A standard floating point rounding of an integer raster will copy it and raise a warning.",
+    "previous": "Algoritmen kan antingen avrunda flyttalsvärden i celler uppåt, till närmaste heltal eller nedåt, eller avrunda till potenser av en angiven bas *n*. Den fungerar med alla rastertyper, även byte- och heltalsraster vid avrundning till potenser av n, och ger samma rasterdatatyp som utdata. Vid vanlig flyttalsavrundning av ett heltalsraster kopieras rastret och en varning visas.",
+    "reviewed": "Algoritmen kan antingen avrunda flyttalsvärden i celler uppåt, till närmaste heltal eller nedåt, eller avrunda till potenser av en angiven bas *n*. Den fungerar med alla rastertyper, även byte- och heltalsraster vid avrundning till potenser av n, och ger samma rasterdatatyp som utdata. Vid vanlig flyttalsavrundning av ett heltalsraster kopieras rastret och en varning visas."
+  },
+  {
+    "index": 7776,
+    "source": "The example shows an output raster rounded to multiples of 10",
+    "previous": "Exemplet visar ett utdata-raster avrundat till multiplar av 10",
+    "reviewed": "Exemplet visar ett utdata-raster avrundat till multiplar av 10"
+  },
+  {
+    "index": 7777,
+    "source": "![image94](images/entries/650983141141fc954abc96f79e5255e4634c5051.webp)",
+    "previous": "![bild94](images/entries/650983141141fc954abc96f79e5255e4634c5051.webp)",
+    "reviewed": "![bild94](images/entries/650983141141fc954abc96f79e5255e4634c5051.webp)"
+  },
+  {
+    "index": 7778,
+    "source": "Feature: Allow copying/cut/paste of model components",
+    "previous": "Funktion: Tillåt kopiering, urklippning och inklistring av modellkomponenter",
+    "reviewed": "Funktion: Tillåt kopiering, urklippning och inklistring av modellkomponenter"
+  },
+  {
+    "index": 7779,
+    "source": "This feature allows users to copy and paste model components, both within the same model and between different models",
+    "previous": "Användare kan kopiera och klistra in modellkomponenter både inom samma modell och mellan olika modeller",
+    "reviewed": "Användare kan kopiera och klistra in modellkomponenter både inom samma modell och mellan olika modeller"
+  },
+  {
+    "index": 7780,
+    "source": "![image95](images/entries/78641463-a099aa80-78f4-11ea-8c0b-c6b6b72f0e7d.gif)",
+    "previous": "![bild95](images/entries/78641463-a099aa80-78f4-11ea-8c0b-c6b6b72f0e7d.gif)",
+    "reviewed": "![bild95](images/entries/78641463-a099aa80-78f4-11ea-8c0b-c6b6b72f0e7d.gif)"
+  },
+  {
+    "index": 7781,
+    "source": "Refs NRCan Contract#3000707093",
+    "previous": "Referens: NRCan Contract#3000707093",
+    "reviewed": "Referens: NRCan Contract#3000707093"
+  },
+  {
+    "index": 7782,
+    "source": "Feature: Allow appending processing results to existing layers",
+    "previous": "Funktion: Tillåt att bearbetningsresultat läggs till i befintliga lager",
+    "reviewed": "Funktion: Tillåt att bearbetningsresultat läggs till i befintliga lager"
+  },
+  {
+    "index": 7783,
+    "source": "When appending results, users are given a field mapping panel choice to allow them to manually set how fields are mapped to the destination layer\\'s fields:",
+    "previous": "När resultat läggs till kan användaren välja en panel för fältmappning och manuellt ange hur fälten ska motsvara mållagrets fält:",
+    "reviewed": "När resultat läggs till kan användaren välja en panel för fältmappning och manuellt ange hur fälten ska motsvara mållagrets fält:"
+  },
+  {
+    "index": 7784,
+    "source": "![image96](images/entries/78631098-b9976100-78de-11ea-8f18-f7c7473e0945.gif)",
+    "previous": "![bild96](images/entries/78631098-b9976100-78de-11ea-8f18-f7c7473e0945.gif)",
+    "reviewed": "![bild96](images/entries/78631098-b9976100-78de-11ea-8f18-f7c7473e0945.gif)"
+  },
+  {
+    "index": 7785,
+    "source": "Feature: Allow creation of group boxes in models",
+    "previous": "Funktion: Tillåt grupperingsrutor i modeller",
+    "reviewed": "Funktion: Tillåt grupperingsrutor i modeller"
+  },
+  {
+    "index": 7786,
+    "source": "Adds the following functions to the model designer:",
+    "previous": "Lägger till följande funktioner i modelldesignern:",
+    "reviewed": "Lägger till följande funktioner i modelldesignern:"
+  },
+  {
+    "index": 7787,
+    "source": "The ability to customise the color of individual comments in a model",
+    "previous": "Möjlighet att anpassa färgen på enskilda kommentarer i en modell",
+    "reviewed": "Möjlighet att anpassa färgen på enskilda kommentarer i en modell"
+  },
+  {
+    "index": 7788,
+    "source": "Allow creation of \\\"Group Boxes\\\" in models, which are a visual indicator of logically linked model components (e.g. \\'Data Preparation Steps\\', \\'NDVI Calculation Steps\\', \\... etc). Users can customise the color and title for group boxes.",
+    "previous": "Tillåt ”grupprutor” i modeller som visuellt visar vilka modellkomponenter som hör ihop, till exempel ”Dataförberedelser” och ”NDVI-beräkningar”. Du kan anpassa grupprutornas färg och titel.",
+    "reviewed": "Tillåt ”grupprutor” i modeller som visuellt visar vilka modellkomponenter som hör ihop, till exempel ”Dataförberedelser” och ”NDVI-beräkningar”. Du kan anpassa grupprutornas färg och titel."
+  },
+  {
+    "index": 7789,
+    "source": "Allow navigation direct to group boxes from the View menu, aiding navigation of complex models.",
+    "previous": "Gör det möjligt att gå direkt till grupperingsrutor från menyn Visa, vilket underlättar navigering i komplexa modeller.",
+    "reviewed": "Gör det möjligt att gå direkt till grupperingsrutor från menyn Visa, vilket underlättar navigering i komplexa modeller."
+  },
+  {
+    "index": 7790,
+    "source": "![image97](images/entries/78090538-bba87e00-740d-11ea-9476-144163d8f1ca.gif)",
+    "previous": "![bild97](images/entries/78090538-bba87e00-740d-11ea-9476-144163d8f1ca.gif)",
+    "reviewed": "![bild97](images/entries/78090538-bba87e00-740d-11ea-9476-144163d8f1ca.gif)"
+  },
+  {
+    "index": 7791,
+    "source": "Feature: Processing: show input and output values for children after running model through designer",
+    "previous": "Funktion: Bearbetning visar in- och utdatavärden för underordnade algoritmer efter körning i designern",
+    "reviewed": "Funktion: Bearbetning visar in- och utdatavärden för underordnade algoritmer efter körning i designern"
+  },
+  {
+    "index": 7792,
+    "source": "A picture explains this best! After running the algorithm through the designer, you now see the values calculated for the inputs and outputs for each child algorithm:",
+    "previous": "En bild förklarar bäst! När du har kört algoritmen i designern visas nu de beräknade in- och utdatavärdena för varje underordnad algoritm:",
+    "reviewed": "En bild förklarar bäst! När du har kört algoritmen i designern visas nu de beräknade in- och utdatavärdena för varje underordnad algoritm:"
+  },
+  {
+    "index": 7793,
+    "source": "![image98](images/entries/77991113-5d749000-7366-11ea-986c-652f6e2229e7.webp)",
+    "previous": "![bild98](images/entries/77991113-5d749000-7366-11ea-986c-652f6e2229e7.webp)",
+    "reviewed": "![bild98](images/entries/77991113-5d749000-7366-11ea-986c-652f6e2229e7.webp)"
+  },
+  {
+    "index": 7794,
+    "source": "This is very useful for debugging models \\-- you can see a much clearer visual picture of the flow of values through the model.",
+    "previous": "Detta är mycket användbart vid felsökning av modeller eftersom värdenas flöde genom modellen blir tydligare.",
+    "reviewed": "Detta är mycket användbart vid felsökning av modeller eftersom värdenas flöde genom modellen blir tydligare."
+  },
+  {
+    "index": 7795,
+    "source": "Feature: Add \\\"Save Log to File\\\" algorithm for models",
+    "previous": "Funktion: Lägg till algoritmen ”Spara logg till fil” för modeller",
+    "reviewed": "Funktion: Lägg till algoritmen ”Spara logg till fil” för modeller"
+  },
+  {
+    "index": 7796,
+    "source": "This algorithm saves the contents of the execution log (right up to the point in the model at which the \\'save log\\' algorithm executes) to a file.",
+    "previous": "Algoritmen sparar körningsloggens innehåll till en fil, fram till den punkt i modellen där loggsparandet körs.",
+    "reviewed": "Algoritmen sparar körningsloggens innehåll till en fil, fram till den punkt i modellen där loggsparandet körs."
+  },
+  {
+    "index": 7797,
+    "source": "It can be used to automatically store the debugging log when running models for later reference and transparency.",
+    "previous": "Den kan automatiskt spara felsökningsloggen vid modellkörningar för senare granskning och transparens.",
+    "reviewed": "Den kan automatiskt spara felsökningsloggen vid modellkörningar för senare granskning och transparens."
+  },
+  {
+    "index": 7798,
+    "source": "Feature: Allow running algorithms directly on database (and other non-disk) sources without loading into projects first",
+    "previous": "Funktion: Tillåt körning av algoritmer direkt på databaskällor och andra källor utanför disken utan att först läsa in dem i projektet",
+    "reviewed": "Funktion: Tillåt körning av algoritmer direkt på databas- och andra icke diskbaserade källor utan att först läsa in dem i projektet"
+  },
+  {
+    "index": 7799,
+    "source": "This change allows users to directly browse to non disk-based layer sources for any processing feature source inputs. It allows these inputs to be taken direct from postgres, sql server, oracle, wfs, afs, etc layers directly without having to first load them into a project!",
+    "previous": "Med den här ändringen kan användare bläddra direkt till lagerkällor som inte är diskbaserade för alla objektkällor i bearbetningen. Indata kan hämtas direkt från exempelvis Postgres-, SQL Server-, Oracle-, WFS- och AFS-lager utan att först läsas in i ett projekt!",
+    "reviewed": "Med den här ändringen kan användare bläddra direkt till lagerkällor som inte är diskbaserade för alla objektkällor i bearbetningen. Indata kan hämtas direkt från exempelvis Postgres-, SQL Server-, Oracle-, WFS- och AFS-lager utan att först läsas in i ett projekt!"
+  },
+  {
+    "index": 7800,
+    "source": "We take full advantage of the QGIS browser to enable this:",
+    "previous": "Vi utnyttjar QGIS webbläsare fullt ut för detta:",
+    "reviewed": "Vi utnyttjar QGIS webbläsare fullt ut för detta:"
+  },
+  {
+    "index": 7801,
+    "source": "![image99](images/entries/77508685-fca50d80-6eb6-11ea-8190-a447847f55d9.gif)",
+    "previous": "![bild99](images/entries/77508685-fca50d80-6eb6-11ea-8190-a447847f55d9.gif)",
+    "reviewed": "![bild99](images/entries/77508685-fca50d80-6eb6-11ea-8190-a447847f55d9.gif)"
+  },
+  {
+    "index": 7802,
+    "source": "Feature: Expose per-feature-source advanced options for processing inputs",
+    "previous": "Funktion: Visa avancerade alternativ per objektkälla för indata i Bearbetning",
+    "reviewed": "Funktion: Visa avancerade alternativ per objektkälla för indata i Bearbetning"
+  },
+  {
+    "index": 7803,
+    "source": "This feature exposes per-feature-source advanced options, such as:",
+    "previous": "Funktionen visar avancerade alternativ per objektkälla, till exempel:",
+    "reviewed": "Funktionen visar avancerade alternativ per objektkälla, till exempel:"
+  },
+  {
+    "index": 7804,
+    "source": "The ability to limit the number of features read from the source. (Useful in model development, you can easily test run models using a small subset of an input layer)",
+    "previous": "Möjlighet att begränsa antalet objekt som läses från källan. Det är användbart vid modellutveckling eftersom du enkelt kan testköra modeller med en liten del av ett indatalager.",
+    "reviewed": "Möjlighet att begränsa antalet objekt som läses från källan. Det är användbart vid modellutveckling eftersom du enkelt kan testköra modeller med en liten del av ett indatalager."
+  },
+  {
+    "index": 7805,
+    "source": "The ability to override on a per-input basis the global processing option for how to handle invalid geometries. Now you can safely leave the default processing setting at the conservative \\\"Stop algorithm execution when a geometry is invalid\\\" setting while easily temporarily overriding this for one particular input!",
+    "previous": "Möjligheten att för varje indata åsidosätta den globala bearbetningsinställningen för ogiltiga geometrier. Du kan lämna standardinställningen på det försiktiga alternativet ”Stoppa algoritmkörningen när en geometri är ogiltig” och tillfälligt åsidosätta den för en viss indata!",
+    "reviewed": "Möjligheten att för varje indata åsidosätta den globala bearbetningsinställningen för ogiltiga geometrier. Du kan lämna standardinställningen på det försiktiga alternativet ”Stoppa algoritmkörningen när en geometri är ogiltig” och tillfälligt åsidosätta den för en viss indata!"
+  },
+  {
+    "index": 7806,
+    "source": "![image100](images/entries/77395930-64dbec80-6dee-11ea-9590-b7fadcd242c1.gif)",
+    "previous": "![bild100](images/entries/77395930-64dbec80-6dee-11ea-9590-b7fadcd242c1.gif)",
+    "reviewed": "![bild100](images/entries/77395930-64dbec80-6dee-11ea-9590-b7fadcd242c1.gif)"
+  },
+  {
+    "index": 7807,
+    "source": "Feature: Enable snapping to grid for models in designer",
+    "previous": "Funktion: Aktivera snappning till rutnät i modelldesignern",
+    "reviewed": "Funktion: Aktivera snappning till rutnät i modelldesignern"
+  },
+  {
+    "index": 7808,
+    "source": "This update implements two \\\"snapping\\\" features in the Processing model designer:",
+    "previous": "Uppdateringen inför två snappningsfunktioner i bearbetningens modelldesigner:",
+    "reviewed": "Uppdateringen inför två snappningsfunktioner i bearbetningens modelldesigner:"
+  },
+  {
+    "index": 7809,
+    "source": "Users can enable a new \\\"Enable Snapping\\\" option from the view menu, which will cause all component moving or resizing operations to automatically snap to grids",
+    "previous": "Användare kan aktivera det nya alternativet ”Aktivera snappning” i menyn Visa, så att alla flyttningar och storleksändringar av komponenter automatiskt snappas till rutnätet",
+    "reviewed": "Användare kan aktivera det nya alternativet ”Aktivera snappning” i menyn Visa, så att alla flyttningar och storleksändringar av komponenter automatiskt snappas till rutnätet"
+  },
+  {
+    "index": 7810,
+    "source": "After selecting some components, users can select Edit -\\> Snap Selected Components to Grid to manually snap just those selected components.",
+    "previous": "När komponenter har markerats kan användaren välja Redigera → Snappa markerade komponenter till rutnät för att snappa dem manuellt.",
+    "reviewed": "När komponenter har markerats kan användaren välja Redigera → Snappa markerade komponenter till rutnät för att snappa dem manuellt."
+  },
+  {
+    "index": 7811,
+    "source": "Additionally, I\\'ve added a helpful \\\"select all\\\" action for quickly selecting all components in a model.",
+    "previous": "Dessutom har jag lagt till åtgärden ”Markera alla” för att snabbt markera alla komponenter i en modell.",
+    "reviewed": "Dessutom har jag lagt till åtgärden ”Markera alla” för att snabbt markera alla komponenter i en modell."
+  },
+  {
+    "index": 7812,
+    "source": "Feature: Add \\\"filter by geometry type\\\" and \\\"filter by layer type\\\" algorithms to processing",
+    "previous": "Funktion: Lägg till algoritmerna ”Filtrera efter geometrityp” och ”Filtrera efter lagertyp” i Bearbetning",
+    "reviewed": "Funktion: Lägg till algoritmerna ”Filtrera efter geometrityp” och ”Filtrera efter lagertyp” i Bearbetning"
+  },
+  {
+    "index": 7813,
+    "source": "This update adds two new algorithms to processing:",
+    "previous": "Uppdateringen lägger till två nya algoritmer i Bearbetning:",
+    "reviewed": "Uppdateringen lägger till två nya algoritmer i Bearbetning:"
+  },
+  {
+    "index": 7814,
+    "source": "\\\"Filter by geometry type\\\": This algorithm filters features by their geometry type. Incoming features will be directed to different outputs based on whether they have a point, line or polygon geometry. It allows for model creation which responds to different input layer geometry types by applying different logic depending on the input geometry type.",
+    "previous": "”Filtrera efter geometrityp”: Algoritmen filtrerar objekt efter geometrityp. Inkommande objekt styrs till olika utdata beroende på om de har punkt-, linje- eller polygongeometri. Det gör att modeller kan tillämpa olika logik beroende på indatalagrets geometrityp.",
+    "reviewed": "”Filtrera efter geometrityp”: Algoritmen filtrerar objekt efter geometrityp. Inkommande objekt styrs till olika utdata beroende på om de har punkt-, linje- eller polygongeometri. Det gör att modeller kan tillämpa olika logik beroende på indatalagrets geometrityp."
+  },
+  {
+    "index": 7815,
+    "source": "\\\"Filter by layer type\\\": This algorithm allows conditional model branching based on an input layer type. For instance, it allows a model to adapt to the actual layer type of a generic \\\"map layer\\\" parameter input, and decide which branch of the model to run as a result.",
+    "previous": "”Filtrera efter lagertyp”: Algoritmen gör det möjligt att förgrena modellen villkorligt utifrån typen av indatalager. En modell kan till exempel anpassa sig till den faktiska lagertypen för en allmän parameter av typen ”kartlager” och avgöra vilken gren som ska köras.",
+    "reviewed": "”Filtrera efter lagertyp”: Algoritmen gör det möjligt att förgrena modellen villkorligt utifrån typen av indatalager. En modell kan till exempel anpassa sig till den faktiska lagertypen för en allmän parameter av typen ”kartlager” och avgöra vilken gren som ska köras."
+  },
+  {
+    "index": 7816,
+    "source": "It also adds in the required API to allow algorithms to \\\"prune\\\" model branches based on their calculated results. For example, a model which returns the new *FlagPruneModelBranchesBasedOnAlgorithmResults* flag will cause any remaining parts of the model which are dependent on the outputs of that algorithm to be entirely skipped IF the algorithm does not return that particular output. (This is a prerequisite component for a future generic \\\"conditional branching by expression\\\" algorithm, and also used by \\\"filter by layer type\\\" to control the model flow based on the input layer type)",
+    "previous": "Den lägger också till det API som krävs för att algoritmer ska kunna ”beskära” modellgrenar utifrån beräknade resultat. Om en modell exempelvis returnerar den nya flaggan *FlagPruneModelBranchesBasedOnAlgorithmResults* hoppas alla återstående delar som är beroende av ett visst utdata över om algoritmen inte returnerar det. Detta är en förutsättning för en framtida generell algoritm för ”villkorlig förgrening med uttryck” och används också av ”Filtrera efter lagertyp” för att styra modellflödet",
+    "reviewed": "Den lägger också till det API som krävs för att algoritmer ska kunna ”beskära” modellgrenar utifrån beräknade resultat. Om en modell exempelvis returnerar den nya flaggan *FlagPruneModelBranchesBasedOnAlgorithmResults* hoppas alla återstående delar som är beroende av ett visst utdata över om algoritmen inte returnerar det. Detta är en förutsättning för en framtida generell algoritm för ”villkorlig förgrening med uttryck” och används också av ”Filtrera efter lagertyp” för att styra modellflödet."
+  },
+  {
+    "index": 7817,
+    "source": "Feature: \\\"Remove Null Geometries\\\" algorithm can also remove EMPTY geometries",
+    "previous": "Funktion: Algoritmen ”Ta bort null-geometrier” kan även ta bort tomma geometrier",
+    "reviewed": "Funktion: Algoritmen ”Ta bort null-geometrier” kan även ta bort tomma geometrier"
+  },
+  {
+    "index": 7818,
+    "source": "Empty geometries do not contain coordinates. Thus, like *null* geometries, empty geometries are not spatial data in a strict sense. To make it easier for users to clean a vector layer, the *Remove Null Gometries* algorithm now has an \\\"**Also remove empty geometries**\\\" option.",
+    "previous": "Tomma geometrier innehåller inga koordinater. Precis som NULL-geometrier är de därför i strikt mening inga rumsliga data. För att göra det enklare att rensa vektorlager har algoritmen *Ta bort NULL-geometrier* nu alternativet ”**Ta även bort tomma geometrier**”.",
+    "reviewed": "Tomma geometrier innehåller inga koordinater. Precis som NULL-geometrier är de därför i strikt mening inga rumsliga data. För att göra det enklare att rensa vektorlager har algoritmen *Ta bort NULL-geometrier* nu alternativet ”**Ta även bort tomma geometrier**”."
+  },
+  {
+    "index": 7819,
+    "source": "![image101](images/entries/76703713-81b34a00-66a1-11ea-9818-ebf771885206.webp)",
+    "previous": "![bild101](images/entries/76703713-81b34a00-66a1-11ea-9818-ebf771885206.webp)",
+    "reviewed": "![bild101](images/entries/76703713-81b34a00-66a1-11ea-9818-ebf771885206.webp)"
+  }
+]
