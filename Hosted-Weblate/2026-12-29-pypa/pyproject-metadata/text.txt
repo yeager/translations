@@ -1,0 +1,35 @@
+``dependencies``
+``dynamic``
+``entry-points``
+``gui-scripts``
+``import-names``
+``import-namespaces``
+``maintainers``
+``optional-dependencies``
+Typ i TOML_: sträng
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Name <core-metadata-name>`
+Projektets namn.
+Verktyg BÖR :ref:`normalisera <name-normalization>` namnet så snart det lästs in för intern konsekvens.
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Version <core-metadata-version>`
+Projektets version enligt :ref:`specifikationen för versionsangivelser <version-specifiers>`.
+Användare BÖR i första hand ange redan normaliserade versioner.
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Summary <core-metadata-summary>`
+Projektets korta beskrivning på en rad. Verktyg FÅR rapportera ett fel om den omfattar flera rader.
+Typ i TOML_: sträng eller tabell
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Description <core-metadata-description>` och :ref:`Description-Content-Type <core-metadata-description-content-type>`
+Den fullständiga beskrivningen av projektet, alltså dess README.
+Nyckeln accepterar antingen en sträng eller en tabell. Om värdet är en sträng är det en sökväg relativt ``pyproject.toml`` till en textfil med den fullständiga beskrivningen. Verktyg MÅSTE anta att filens kodning är UTF-8. Om sökvägen slutar med ändelsen ``.md``, oavsett skiftläge, MÅSTE verktyg anta att innehållstypen är ``text/markdown``. Om sökvägen slutar med ``.rst``, oavsett skiftläge, MÅSTE verktyg anta att innehållstypen är ``text/x-rst``. Om ett verktyg känner igen fler filändelser än de som anges här FÅR det härleda innehållstypen åt användaren utan att nyckeln anges som ``dynamic``. För alla okända ändelser där ingen innehållstyp anges MÅSTE verktyg rapportera ett fel.
+Nyckeln ``readme`` kan också ha en tabell som värde. Nyckeln ``file`` har ett strängvärde som anger en sökväg relativt ``pyproject.toml`` till en fil med den fullständiga beskrivningen. Nyckeln ``text`` har ett strängvärde som är den fullständiga beskrivningen. Nycklarna utesluter varandra, så verktyg MÅSTE rapportera ett fel om metadata anger båda.
+En tabell som anges i nyckeln ``readme`` har också nyckeln ``content-type``, vars strängvärde anger innehållstypen för den fullständiga beskrivningen. Ett verktyg MÅSTE rapportera ett fel om metadata inte anger den här nyckeln i tabellen. Om metadata inte anger parametern ``charset`` antas den vara UTF-8. Verktyg FÅR stödja andra kodningar och alternativa innehållstyper som de kan omvandla till en innehållstyp som stöds av :ref:`kärnmetadata <core-metadata>`. I övriga fall MÅSTE verktyg rapportera ett fel för innehållstyper som inte stöds.
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Requires-Python <core-metadata-requires-python>`
+Projektets krav på Python-version.
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`License-Expression <core-metadata-license-expression>`
+En textsträng som är ett giltigt :term:`licensuttryck <License Expression>` enligt SPDX, specificerat i :doc:`/specifications/license-expression`. Verktyg BÖR validera uttrycket och normalisera dess skiftläge.
+Den här nyckeln bör **bara** anges om licensuttrycket för samtliga distributionsfiler som en byggbakände skapar med hjälp av :file:`pyproject.toml` är detsamma som det angivna uttrycket. Om licensuttrycket kommer att skilja sig bör det antingen anges som dynamiskt eller utelämnas helt.
+Äldre specifikation
+Typ i TOML_: tabell
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`License <core-metadata-license>`
+Tabellen får ha en av två nycklar. Nyckeln ``file`` har ett strängvärde som anger sökvägen, relativt :file:`pyproject.toml`, till filen med projektets licens. Verktyg MÅSTE anta att filens kodning är UTF-8. Nyckeln ``text`` har ett strängvärde som är projektets licens. Nycklarna utesluter varandra, så ett verktyg MÅSTE rapportera ett fel om metadata anger båda.
+Tabellens undernycklar förklarades föråldrade genom :pep:`639` till förmån för strängvärdet.
+Typ i TOML_: matris med strängar
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`License-File <core-metadata-license-file>`
