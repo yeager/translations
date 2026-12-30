@@ -1,0 +1,1 @@
+Twelve original drafts compared locally. Bazaar repository terminology and the Certbot installation wording were corrected in batch 774 and rechecked. All staged revisions have five-tool reports. No DDTSS votes cast by the comparison.
