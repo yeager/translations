@@ -1,0 +1,35 @@
+Installera från versionshanteringssystem
+Installera ett projekt från ett versionshanteringssystem i "redigerbart" läge. En fullständig genomgång av syntaxen finns i pips avsnitt om :ref:`stöd för versionshantering <pip:VCS Support>`.
+Installera från andra index
+Installera från ett alternativt index
+Sök i ytterligare ett index vid installationen, utöver :term:`PyPI <Python Package Index (PyPI)>`
+Installera från ett lokalt källkodsträd
+Installera från lokal källkod i :doc:`utvecklingsläge <setuptools:userguide/development_mode>`, så att projektet verkar vara installerat men fortfarande kan redigeras från källkodsträdet.
+Du kan också installera från källkoden på vanligt sätt
+Installera från lokala arkiv
+Installera en viss källarkivfil.
+Installera från en lokal katalog med arkiv och kontrollera inte :term:`PyPI <Python Package Index (PyPI)>`
+Installera från andra källor
+För att installera från andra datakällor, till exempel Amazon S3-lagring, kan du skapa ett hjälpprogram som presenterar data i ett format som följer :ref:`det enkla förråds-API:et <simple-repository-api>` och använda flaggan ``--extra-index-url`` för att styra pip till det indexet.
+Installera förutgåvor
+Sök efter förutgåvor och utvecklingsversioner utöver stabila versioner. Som standard hittar pip bara stabila versioner.
+Installera ”extraalternativ”
+Extraalternativ är valfria varianter av ett paket som kan omfatta ytterligare beroenden och därmed aktivera fler funktioner i paketet. Om du vill installera ett extraalternativ för ett paket som du vet tillhandahåller ett sådant kan du ange det i pips installationskommando:
+”Säkert” betyder här att använda en modern webbläsare eller ett verktyg som :command:`curl` som verifierar SSL-certifikat vid nedladdning från https-URL:er.
+Från Python 3.4 skapar ``venv``, ett alternativ i standardbiblioteket till :ref:`virtualenv`, virtualenv-miljöer med ``pip`` förinstallerat och är därmed ett likvärdigt alternativ till :ref:`virtualenv`.
+Angivelsen för kompatibel utgåva godkändes i :pep:`440` och stöd släpptes i :ref:`setuptools` 8.0 och :ref:`pip` 6.0
+Hantera programberoenden
+I :ref:`självstudien om paketinstallation <installing-packages>` gick vi igenom grunderna för att installera och uppdatera Python-paket.
+Det kan dock bli omständligt att köra dessa kommandon interaktivt även för egna projekt. Det blir ännu svårare när utvecklingsmiljöer ska konfigureras automatiskt för projekt med flera medverkande.
+Denna självstudie visar hur du använder :ref:`Pipenv` för att hantera ett programs beroenden. Du får se hur du installerar och använder verktygen som behövs och får tydliga rekommendationer om lämpliga arbetssätt.
+Tänk på att Python används för många olika ändamål och att hur du vill hantera beroenden kan variera beroende på hur du väljer att publicera programvaran. Vägledningen här gäller främst utveckling och driftsättning av nätverkstjänster, inklusive webbapplikationer, men passar också bra för att hantera utvecklings- och testmiljöer för alla slags projekt.
+För alternativ, se `Other Tools for Application Dependency Management`_.
+Installera Pipenv
+:ref:`Pipenv` är en beroendehanterare för Python-projekt. Om du känner till Node.js verktyg `npm`_ eller Rubys `bundler`_ har det ett liknande syfte. Enbart :ref:`pip` räcker ofta för eget bruk, men Pipenv rekommenderas för samarbetsprojekt eftersom det är ett verktyg på högre nivå som förenklar beroendehantering i vanliga fall.
+Använd ``pip`` för att installera Pipenv:
+Detta gör en `användarinstallation <user installation_>`__ för att undvika att skada systemomfattande paket. Om ``pipenv`` inte är tillgängligt i skalet efter installationen behöver du lägga till binärkatalogen för :py:data:`användarbasen <python:site.USER_BASE>` i ``PATH``. Se :ref:`Installation i användarens katalog <Installing to the User Site>` för mer information.
+Installera paket för ditt projekt
+Pipenv hanterar beroenden per projekt. För att installera paket, byt till projektets katalog, eller till en tom katalog för denna självstudie, och kör:
+Pipenv installerar biblioteket `Requests`_ och skapar en ``Pipfile`` i projektets katalog. :ref:`Pipfile` används för att hålla reda på projektets beroenden om de behöver installeras på nytt, till exempel när du delar projektet med andra. Du bör få utdata som liknar detta, även om de exakta sökvägarna varierar:
+Använda installerade paket
+Nu när Requests är installerat kan du skapa en enkel fil :file:`main.py` för att använda biblioteket:
