@@ -1,0 +1,36 @@
+{
+  "server": {
+    ".api.configuration.tokenFromLaunch": "Token anges med startalternativet --token eller miljövariabeln PEACH_TOKEN. Ändra det där.",
+    ".api.tasks.noTaskTable": "Databasen saknar tabellen för uppgiftshistorik. Kontrollera säkerhetskopiorna enligt driftguiden och kör sedan peach migrate upgrade --yes.",
+    ".errors.jobs.meteredSourceDenied": "Skyddet mot dataanvändning via proxy är aktiverat för {{location}} kataloger. Bekräfta budgeten och lägg sedan till --allow-metered.",
+    ".errors.organize.unverifiedBatch": "Namnbyten på de monterade platserna {{locations}} kan inte verifieras i molnet, så hela omgången avbröts. Använd den officiella verifierade kanalen, till exempel organize_library_dirs.py --pikpak-webdav.",
+    ".errors.settingsFile.fileExists": "Inställningsfilen finns redan. Lägg till --force för att skriva över den: {{path}}",
+    ".labels.dataStorage.dockerStep.copyCommand": "docker run --rm -v <volume-name>:/from -v <new-directory>:/to alpine cp -a /from/. /to/",
+    ".tray.prepare.tasksUnreadable": "Omstart nekas eftersom uppgiftstabellen inte kan läsas ({{error}}). Lägg till --force när ingen uppgift körs.",
+    ".tray.prepare.tasksBlocking": "Omstart nekas. Dessa uppgifter kan inte återupptas efter en omstart: {{tasks}}. Vänta tills de är klara eller lägg till --force."
+  },
+  "manage": {
+    ".amaneRuntime.help": "amane ({{license}}) tolkar data från dessa inbyggda webbplatser. Första gången det behövs installerar Peach den låsta versionen {{version}} eller använder versionen som följer med installationsprogrammet. Manuella installationer använder samma version och uppdateras inte automatiskt.",
+    ".amaneRuntime.checkUpstream": "Kontrollera uppströms"
+  },
+  "dev": {
+    ".organize_media.rollbackDryRun": "Utan --apply återställdes ingenting.",
+    ".organize_media.planDryRun": "Utan --apply skrevs bara planen. Inga filer ändrades.",
+    ".trash_junk.purgeDryRun": "Listan bekräftar att {{count}} ska tas bort. Utan --apply kontrollerades bara listan.",
+    ".trash_junk.dryRun": "Utan --apply skrevs bara listan. Filerna ligger kvar där de är.",
+    ".space_media_names.recomputeBatchHelp": "Logg för en tillämpad omgång orddelning. Alternativet planerar bara omberäkningen och kan inte kombineras med --apply.",
+    ".space_media_names.recomputeNoApply": "--recompute-batch skapar bara en plan. Tillämpa den med --apply --review-csv.",
+    ".space_media_names.applyNeedsReview": "--apply kräver --review-csv med de ursprungliga och avsedda namnen låsta.",
+    ".flatten_release_dirs.backupHelp": "Krävs med --apply: sökväg till SQLite-säkerhetskopian som tas före skrivning.",
+    ".flatten_release_dirs.applyNeedsBackup": "--apply kräver --backup.",
+    ".flatten_release_dirs.dryRun": "  Inget ändrades (lägg till --apply --backup för att tillämpa)",
+    ".organize_library_dirs.applyNeedsBackup": "--apply kräver --backup.",
+    ".organize_library_dirs.rollbackHelp": "Återställ omgångens genomförda åtgärder i omvänd kvittoordning. Utan --apply listas bara planen.",
+    ".creator_tags.backupRequired": "--apply-review kräver --backup.",
+    ".confirm_code_dirs.backupRequired": "--apply kräver --backup.",
+    ".confirm_code_dirs.previewOnly": "Detta är en förhandsgranskning. Huvudboken skrevs inte. Lägg till --apply --backup när du har bekräftat den.",
+    ".normalize_link_hosts.helpApply": "Skriv ändringarna. Kräver --backup.",
+    ".normalize_link_hosts.backupRequired": "[stopp] --apply skriver till den riktiga databasen och kräver --backup.",
+    ".normalize_link_hosts.dryRun": "Provkörning. Lägg till --apply --backup <path> när du har bekräftat planen."
+  }
+}
