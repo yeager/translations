@@ -1,0 +1,362 @@
+[
+  {
+    "index": 8000,
+    "source": "This feature was developed by [Lutra Consulting (Martin Dobias)](https://www.lutraconsulting.co.uk)",
+    "previous": "Den här funktionen utvecklades av [Lutra Consulting (Martin Dobias)](https://www.lutraconsulting.co.uk)",
+    "reviewed": "Den här funktionen utvecklades av [Lutra Consulting (Martin Dobias)](https://www.lutraconsulting.co.uk)"
+  },
+  {
+    "index": 8001,
+    "source": "Feature: Port processing extent parameter to new api, many other improvements",
+    "previous": "Funktion: Porta utbredningsparametern i Bearbetning till det nya API:et och gör fler förbättringar",
+    "reviewed": "Funktion: Porta utbredningsparametern i Bearbetning till det nya API:et och gör fler förbättringar"
+  },
+  {
+    "index": 8002,
+    "source": "This update ultimately ports the extent parameter to the new c++ api, but along the way it:",
+    "previous": "Uppdateringen portar utbredningsparametern till det nya C++-API:et och gör samtidigt följande:",
+    "reviewed": "Uppdateringen portar utbredningsparametern till det nya C++-API:et och gör samtidigt följande:"
+  },
+  {
+    "index": 8003,
+    "source": "Refactors the existing gui widget \\\"QgsExtentGroupBox\\\" to move the guts out to \\\"QgsExtentWidget\\\" (allowing it to be used in places where a group box is inappropriate/looks bad). It also adds a new \\\"condensed\\\" mode for the widget, because the default appearance is very space heavy.",
+    "previous": "Den befintliga grafiska komponenten ”QgsExtentGroupBox” omstruktureras så att kärnfunktionaliteten flyttas till ”QgsExtentWidget”. Då kan den användas där en gruppruta är olämplig eller ser illa ut. Ett nytt ”kompakt” läge läggs också till eftersom standardutseendet tar mycket plats.",
+    "reviewed": "Den befintliga grafiska komponenten ”QgsExtentGroupBox” omstruktureras så att kärnfunktionaliteten flyttas till ”QgsExtentWidget”. Då kan den användas där en gruppruta är olämplig eller ser illa ut. Ett nytt ”kompakt” läge läggs också till eftersom standardutseendet tar mycket plats."
+  },
+  {
+    "index": 8004,
+    "source": "The new parameter widget utilises this common QgsExtentWidget, so that we remove all the duplicate code which was previously used by the old python wrapper",
+    "previous": "Den nya parameterwidgeten använder den gemensamma QgsExtentWidget så att all duplicerad kod i det gamla Python-gränssnittet kan tas bort",
+    "reviewed": "Den nya parameterwidgeten använder den gemensamma QgsExtentWidget så att all duplicerad kod i det gamla Python-gränssnittet kan tas bort"
+  },
+  {
+    "index": 8005,
+    "source": "Allows drag and drop of project map layers from the layer tree to a QgsExtentWidget to auto-set the extent to match",
+    "previous": "Gör det möjligt att dra kartlager från lagerträdet till QgsExtentWidget för att automatiskt anpassa utbredningen",
+    "reviewed": "Gör det möjligt att dra kartlager från lagerträdet till QgsExtentWidget för att automatiskt anpassa utbredningen"
+  },
+  {
+    "index": 8006,
+    "source": "Allows QgsExtentWidget to be optionally nullable",
+    "previous": "Gör det möjligt för QgsExtentWidget att ha null som värde",
+    "reviewed": "Gör det möjligt för QgsExtentWidget att ha null som värde"
+  },
+  {
+    "index": 8007,
+    "source": "Allows QgsGeometry values to be set for extent parameter values. This is done to aid use of extent parameters with the \\\"precalculated value\\\" mode in models \\-- you can now use all the expression geometry functions to calculate a geometry and the bounding box of this is used for the parameter value in the child algorithm",
+    "previous": "Gör det möjligt att ange QgsGeometry-värden för utbredningsparametrar. Det underlättar användningen av dem i läget ”förberäknat värde” i modeller. Du kan nu använda alla uttryckets geometrifunktioner för att beräkna en geometri vars omslutande rektangel används som parametervärde i underalgoritmen",
+    "reviewed": "Gör det möjligt att ange QgsGeometry-värden för utbredningsparametrar. Det underlättar användningen av dem i läget ”förberäknat värde” i modeller. Du kan nu använda alla uttryckets geometrifunktioner för att beräkna en geometri vars omslutande rektangel används som parametervärde i underalgoritmen"
+  },
+  {
+    "index": 8008,
+    "source": "Feature: Interface and API for unified development/debugging tools",
+    "previous": "Funktion: Gränssnitt och API för gemensamma utvecklings- och felsökningsverktyg",
+    "reviewed": "Funktion: Gränssnitt och API för gemensamma utvecklings- och felsökningsverktyg"
+  },
+  {
+    "index": 8009,
+    "source": "Adds interface hooks to allow plugins (and c++) to register \\\"development/debugging\\\" tools",
+    "previous": "Lägger till gränssnittskrokar så att insticksmoduler och C++-kod kan registrera utvecklings- och felsökningsverktyg",
+    "reviewed": "Lägger till anslutningspunkter i gränssnittet så att insticksmoduler och C++-kod kan registrera utvecklings- och felsökningsverktyg"
+  },
+  {
+    "index": 8010,
+    "source": "These tools appear in a new Development/Debugging Tools dock, and provide a unified handling and place for these tools in the UI.",
+    "previous": "Verktygen visas i en ny dockningspanel för utveckling och felsökning, vilket ger dem en gemensam plats och hantering i gränssnittet.",
+    "reviewed": "Verktygen visas i en ny dockningspanel för utveckling och felsökning, vilket ger dem en gemensam plats och hantering i gränssnittet."
+  },
+  {
+    "index": 8011,
+    "source": "The intention here is that specialised development/debugging tools will be moved to this common interface, e.g.",
+    "previous": "Avsikten är att flytta specialiserade utvecklings- och felsökningsverktyg till det gemensamma gränssnittet, till exempel:",
+    "reviewed": "Avsikten är att flytta specialiserade utvecklings- och felsökningsverktyg till det gemensamma gränssnittet, till exempel:"
+  },
+  {
+    "index": 8012,
+    "source": "Network logger",
+    "previous": "Nätverkslogg",
+    "reviewed": "Nätverkslogg"
+  },
+  {
+    "index": 8013,
+    "source": "First aid style Python local variables inspector",
+    "previous": "Inspektör för lokala Python-variabler",
+    "reviewed": "Granskare för lokala Python-variabler med första hjälpen-funktioner"
+  },
+  {
+    "index": 8014,
+    "source": "Startup time debugging tools",
+    "previous": "Verktyg för felsökning av starttider",
+    "reviewed": "Verktyg för felsökning av starttider"
+  },
+  {
+    "index": 8015,
+    "source": "Layer load and rendering time debugging tools \\... ?",
+    "previous": "Verktyg för felsökning av lagrens inläsnings- och renderingstider …?",
+    "reviewed": "Verktyg för felsökning av lagrens inläsnings- och renderingstider …?"
+  },
+  {
+    "index": 8016,
+    "source": "Here\\'s an example demo showing a \\\"Python locals\\\" dev tool:",
+    "previous": "Här är en demonstration som visar ett utvecklarverktyg för ”Python locals”:",
+    "reviewed": "Här är en demonstration som visar ett utvecklarverktyg för ”Python locals”:"
+  },
+  {
+    "index": 8017,
+    "source": "![image119](images/entries/77492080-55f74780-6e8b-11ea-9141-1b96c42c29eb.webp)",
+    "previous": "![bild119](images/entries/77492080-55f74780-6e8b-11ea-9141-1b96c42c29eb.webp)",
+    "reviewed": "![bild119](images/entries/77492080-55f74780-6e8b-11ea-9141-1b96c42c29eb.webp)"
+  },
+  {
+    "index": 8018,
+    "source": "Feature: Data type support for QgsProcessingParameterMapLayer",
+    "previous": "Funktion: Stöd för datatyper i QgsProcessingParameterMapLayer",
+    "reviewed": "Funktion: Stöd för datatyper i QgsProcessingParameterMapLayer"
+  },
+  {
+    "index": 8019,
+    "source": "Allow the definition of accepted layer types for `QgsProcessingParameterMapLayer`. This is useful when an algorithm can work with different layer types (for example, points and rasters) and avoids duplication of the same algorithm with different inputs.",
+    "previous": "Gör det möjligt att definiera vilka lagertyper `QgsProcessingParameterMapLayer` accepterar. Det är användbart när en algoritm kan arbeta med olika lagertyper, till exempel punkter och raster, och undviker att samma algoritm behöver dupliceras för olika indata.",
+    "reviewed": "Gör det möjligt att definiera vilka lagertyper `QgsProcessingParameterMapLayer` accepterar. Det är användbart när en algoritm kan arbeta med olika lagertyper, till exempel punkter och raster, och undviker att samma algoritm behöver dupliceras för olika indata."
+  },
+  {
+    "index": 8020,
+    "source": "This is an API improvement and is not visible for the vast majority of users.",
+    "previous": "Detta är en API-förbättring som de flesta användare inte ser.",
+    "reviewed": "Detta är en API-förbättring som de flesta användare inte ser."
+  },
+  {
+    "index": 8021,
+    "source": "Feature: Add processing parameter types for database schema and table name",
+    "previous": "Funktion: Lägg till bearbetningsparametrar för databasschema och tabellnamn",
+    "reviewed": "Funktion: Lägg till bearbetningsparametrar för databasschema och tabellnamn"
+  },
+  {
+    "index": 8022,
+    "source": "Replaces the previous ad-hoc Python postgis widget wrappers with proper first class c++ dedicated parameters for schemas and tables, with wrappers built off the core connections api.",
+    "previous": "Ersätter de tidigare tillfälliga Python-omslagen för PostGIS-komponenter med särskilda C++-parametrar för scheman och tabeller, med omslag byggda på kärnans anslutnings-API.",
+    "reviewed": "Ersätter de tidigare tillfälliga Python-omslagen för PostGIS-komponenter med särskilda C++-parametrar för scheman och tabeller, med omslag byggda på kärnans anslutnings-API."
+  },
+  {
+    "index": 8023,
+    "source": "Getfeatureinfo does not show relation reference items for QGIS Server",
+    "previous": "GetFeatureInfo visar inte relationsreferenser för QGIS Server",
+    "reviewed": "GetFeatureInfo visar inte relationsreferenser för QGIS Server"
+  },
+  {
+    "index": 8024,
+    "source": "[#36549](https://github.com/qgis/QGIS/issues/36549)",
+    "previous": "[#36549](https://github.com/qgis/QGIS/issues/36549)",
+    "reviewed": "[#36549](https://github.com/qgis/QGIS/issues/36549)"
+  },
+  {
+    "index": 8025,
+    "source": "Turned out to be a feature request",
+    "previous": "Det visade sig vara ett funktionsönskemål",
+    "reviewed": "Det visade sig vara ett funktionsönskemål"
+  },
+  {
+    "index": 8026,
+    "source": "OGR provider QgsOgrProvider::changeAttributeValues returns true on errors",
+    "previous": "OGR-leverantörens QgsOgrProvider::changeAttributeValues returnerar true vid fel",
+    "reviewed": "OGR-leverantörens QgsOgrProvider::changeAttributeValues returnerar true vid fel"
+  },
+  {
+    "index": 8027,
+    "source": "[#36583](https://github.com/qgis/QGIS/issues/36583)",
+    "previous": "[#36583](https://github.com/qgis/QGIS/issues/36583)",
+    "reviewed": "[#36583](https://github.com/qgis/QGIS/issues/36583)"
+  },
+  {
+    "index": 8028,
+    "source": "[PR #36620](https://github.com/qgis/QGIS/pull/36620)",
+    "previous": "[PR #36620](https://github.com/qgis/QGIS/pull/36620)",
+    "reviewed": "[PR #36620](https://github.com/qgis/QGIS/pull/36620)"
+  },
+  {
+    "index": 8029,
+    "source": "GPKG transaction groups are stored with empty second pair of the key",
+    "previous": "GPKG-transaktionsgrupper lagras med ett tomt andra nyckelpar",
+    "reviewed": "GPKG-transaktionsgrupper lagras med ett tomt andra nyckelpar"
+  },
+  {
+    "index": 8030,
+    "source": "[#36525](https://github.com/qgis/QGIS/issues/36525)",
+    "previous": "[#36525](https://github.com/qgis/QGIS/issues/36525)",
+    "reviewed": "[#36525](https://github.com/qgis/QGIS/issues/36525)"
+  },
+  {
+    "index": 8031,
+    "source": "[PR #36660](https://github.com/qgis/QGIS/pull/36660)",
+    "previous": "[PR #36660](https://github.com/qgis/QGIS/pull/36660)",
+    "reviewed": "[PR #36660](https://github.com/qgis/QGIS/pull/36660)"
+  },
+  {
+    "index": 8032,
+    "source": "[PR #37157](https://github.com/qgis/QGIS/pull/37157)",
+    "previous": "[PR #37157](https://github.com/qgis/QGIS/pull/37157)",
+    "reviewed": "[PR #37157](https://github.com/qgis/QGIS/pull/37157)"
+  },
+  {
+    "index": 8033,
+    "source": "Symbology using relations does not propagate in QGIS Server",
+    "previous": "Symbologi som använder relationer sprids inte i QGIS Server",
+    "reviewed": "Symbologi som använder relationer sprids inte i QGIS Server"
+  },
+  {
+    "index": 8034,
+    "source": "[#36614](https://github.com/qgis/QGIS/issues/36614)",
+    "previous": "[#36614](https://github.com/qgis/QGIS/issues/36614)",
+    "reviewed": "[#36614](https://github.com/qgis/QGIS/issues/36614)"
+  },
+  {
+    "index": 8035,
+    "source": "cannot reproduce",
+    "previous": "Kan inte återskapa felet",
+    "reviewed": "Kan inte återskapa felet"
+  },
+  {
+    "index": 8036,
+    "source": "\\\"Loading PostGIS raster with QGIS 3.12.3 crashes\\\"",
+    "previous": "”Inläsning av PostGIS-raster med QGIS 3.12.3 orsakar en krasch”",
+    "reviewed": "”Inläsning av PostGIS-raster med QGIS 3.12.3 orsakar en krasch”"
+  },
+  {
+    "index": 8037,
+    "source": "[#36689](https://github.com/qgis/QGIS/issues/36689)",
+    "previous": "[#36689](https://github.com/qgis/QGIS/issues/36689)",
+    "reviewed": "[#36689](https://github.com/qgis/QGIS/issues/36689)"
+  },
+  {
+    "index": 8038,
+    "source": "[PR #36702](https://github.com/qgis/QGIS/pull/36702)",
+    "previous": "[PR #36702](https://github.com/qgis/QGIS/pull/36702)",
+    "reviewed": "[PR #36702](https://github.com/qgis/QGIS/pull/36702)"
+  },
+  {
+    "index": 8039,
+    "source": "not relevant",
+    "previous": "Inte relevant",
+    "reviewed": "Inte relevant"
+  },
+  {
+    "index": 8040,
+    "source": "GetFeatureInfo Fid value is different between application/json and application/vnd.ogc.gml",
+    "previous": "Fid-värdet i GetFeatureInfo skiljer sig mellan application/json och application/vnd.ogc.gml",
+    "reviewed": "Fid-värdet i GetFeatureInfo skiljer sig mellan application/json och application/vnd.ogc.gml"
+  },
+  {
+    "index": 8041,
+    "source": "[#36262](https://github.com/qgis/QGIS/issues/36262)",
+    "previous": "[#36262](https://github.com/qgis/QGIS/issues/36262)",
+    "reviewed": "[#36262](https://github.com/qgis/QGIS/issues/36262)"
+  },
+  {
+    "index": 8042,
+    "source": "[PR #36733](https://github.com/qgis/QGIS/pull/36733)",
+    "previous": "[PR #36733](https://github.com/qgis/QGIS/pull/36733)",
+    "reviewed": "[PR #36733](https://github.com/qgis/QGIS/pull/36733)"
+  },
+  {
+    "index": 8043,
+    "source": "[PR #37158](https://github.com/qgis/QGIS/pull/37158)",
+    "previous": "[PR #37158](https://github.com/qgis/QGIS/pull/37158)",
+    "reviewed": "[PR #37158](https://github.com/qgis/QGIS/pull/37158)"
+  },
+  {
+    "index": 8044,
+    "source": "GPKG (and spatialite) DB-level unique constraints are not supported by OGR (and spatialite) provider",
+    "previous": "OGR- och SpatiaLite-leverantörerna stöder inte unika begränsningar på databasnivå i GPKG respektive SpatiaLite",
+    "reviewed": "OGR- och SpatiaLite-leverantörerna stöder inte unika begränsningar på databasnivå i GPKG respektive SpatiaLite"
+  },
+  {
+    "index": 8045,
+    "source": "[#36468](https://github.com/qgis/QGIS/issues/36468)",
+    "previous": "[#36468](https://github.com/qgis/QGIS/issues/36468)",
+    "reviewed": "[#36468](https://github.com/qgis/QGIS/issues/36468)"
+  },
+  {
+    "index": 8046,
+    "source": "[PR #36802](https://github.com/qgis/QGIS/pull/36802)",
+    "previous": "[PR #36802](https://github.com/qgis/QGIS/pull/36802)",
+    "reviewed": "[PR #36802](https://github.com/qgis/QGIS/pull/36802)"
+  },
+  {
+    "index": 8047,
+    "source": "no value in the attribute form if value missing in the value map",
+    "previous": "Inget värde visas i attributformuläret om värdet saknas i värdekartan",
+    "reviewed": "Inget värde visas i attributformuläret om värdet saknas i värdekartan"
+  },
+  {
+    "index": 8048,
+    "source": "[#32756](https://github.com/qgis/QGIS/issues/32756)",
+    "previous": "[#32756](https://github.com/qgis/QGIS/issues/32756)",
+    "reviewed": "[#32756](https://github.com/qgis/QGIS/issues/32756)"
+  },
+  {
+    "index": 8049,
+    "source": "[PR #36804](https://github.com/qgis/QGIS/pull/36804)",
+    "previous": "[PR #36804](https://github.com/qgis/QGIS/pull/36804)",
+    "reviewed": "[PR #36804](https://github.com/qgis/QGIS/pull/36804)"
+  },
+  {
+    "index": 8050,
+    "source": "DB Manager does not show anymore query results",
+    "previous": "DB Manager visar inte längre frågeresultat",
+    "reviewed": "DB Manager visar inte längre frågeresultat"
+  },
+  {
+    "index": 8051,
+    "source": "[#36205](https://github.com/qgis/QGIS/issues/36205)",
+    "previous": "[#36205](https://github.com/qgis/QGIS/issues/36205)",
+    "reviewed": "[#36205](https://github.com/qgis/QGIS/issues/36205)"
+  },
+  {
+    "index": 8052,
+    "source": "[PR #36823](https://github.com/qgis/QGIS/pull/36823)",
+    "previous": "[PR #36823](https://github.com/qgis/QGIS/pull/36823)",
+    "reviewed": "[PR #36823](https://github.com/qgis/QGIS/pull/36823)"
+  },
+  {
+    "index": 8053,
+    "source": "[PR #36831](https://github.com/qgis/QGIS/pull/36831)",
+    "previous": "[PR #36831](https://github.com/qgis/QGIS/pull/36831)",
+    "reviewed": "[PR #36831](https://github.com/qgis/QGIS/pull/36831)"
+  },
+  {
+    "index": 8054,
+    "source": "GPKG browser drag&drop not working",
+    "previous": "Dra och släpp fungerar inte i GPKG-webbläsaren",
+    "reviewed": "Dra och släpp fungerar inte i GPKG-webbläsaren"
+  },
+  {
+    "index": 8055,
+    "source": "[PR #36972](https://github.com/qgis/QGIS/pull/36972)",
+    "previous": "[PR #36972](https://github.com/qgis/QGIS/pull/36972)",
+    "reviewed": "[PR #36972](https://github.com/qgis/QGIS/pull/36972)"
+  },
+  {
+    "index": 8056,
+    "source": "[PR #37159](https://github.com/qgis/QGIS/pull/37159)",
+    "previous": "[PR #37159](https://github.com/qgis/QGIS/pull/37159)",
+    "reviewed": "[PR #37159](https://github.com/qgis/QGIS/pull/37159)"
+  },
+  {
+    "index": 8057,
+    "source": "it is not possible to save a project in the geopackage",
+    "previous": "Det går inte att spara ett projekt i GeoPackage",
+    "reviewed": "Det går inte att spara ett projekt i GeoPackage"
+  },
+  {
+    "index": 8058,
+    "source": "[#36832](https://github.com/qgis/QGIS/issues/36832)",
+    "previous": "[#36832](https://github.com/qgis/QGIS/issues/36832)",
+    "reviewed": "[#36832](https://github.com/qgis/QGIS/issues/36832)"
+  },
+  {
+    "index": 8059,
+    "source": "[PR #36980](https://github.com/qgis/QGIS/pull/36980)",
+    "previous": "[PR #36980](https://github.com/qgis/QGIS/pull/36980)",
+    "reviewed": "[PR #36980](https://github.com/qgis/QGIS/pull/36980)"
+  }
+]
