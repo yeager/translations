@@ -1,0 +1,77 @@
+80	Ansiktsdetektering är inte tillgänglig ({{unavailable}}). Bilderna valdes efter bildytans storlek i den här körningen, så alla face_width är 0. Kör om omgången med --force när modellen är tillgänglig.
+81	Provkörning. Inga av avatarerna ovan skrevs. Kontrollera kandidaterna och kör sedan om med --apply.
+82	Installera länkar: python scripts/install_entity_links.py --database <db> --input {{name}} --apply --backup <backup path>
+83	, över gränsen för automatisk installation. Lägg till --apply för att skriva den
+84	Rensa bort länkar i databasen som inte längre fungerar i stället för att läsa --input
+85	Med --prune-dead: kontrollera bara den här webbplatsen och dess underdomäner, till exempel en agentur som har lagts ned
+86	Med --prune-dead: kontrollera bara officiella webbplatslänkar för skådespelerskor som slutat arbeta
+87	Provkörning. Lägg till --apply --backup <path> när det ser rätt ut.
+88	[stopp] Kräver --input för att skriva en granskningstabell eller --prune-dead för att rensa döda länkar
+89	Återanvänd lyckade resultat från samma omgång. --no-resume startar en ny omgång
+90	Filen med kandidater för återupptagning saknas. Återställ originalfilen eller använd --no-resume
+91	Argumenten för återupptagning skiljer sig från originalomgångens. Använd originalargumenten eller --no-resume
+92	Bara dessa personer: entitets-ID:n eller valfri stavning i deras namnlista, kommaseparerade och möjliga att ange flera gånger. Åsidosätter --scope
+93	--scope all utökar listan med aliaskandidater. Ange även --aliases <path>
+94	Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+95	Hoppa över poster som redan skrivits i --out och fortsätt föregående körning
+96	Provkörning: {{summary}}. Lägg till --apply --backup för att skriva
+97	Hoppa över poster i --out som redan skrivits eller inte behöver ändras och fortsätt föregående körning
+98	Hastighetsbegränsad {{limited}} gånger i följd. Stannade vid post {{index}}. Fortsätt med --resume
+99	Provkörning: {{summary}}. Lägg till --apply --backup för att skriva
+100	Med --fetch hämtas befintliga detaljsidor på nytt
+101	--min-group måste vara minst 2
+102	Provkörning: {{found}} bilder kan skrivas. Lägg till --apply --backup för att skriva.
+103	Offline: bygg om metadatakandidaterna enbart från befintlig --log
+104	Studion ”{{studio}}” saknar en entitet i databasen. Kontrollera detta och lägg sedan till --create-makers.
+105	Provkörning. Lägg till --apply --backup <path> när det ser rätt ut
+106	Originalets granskningstabell saknas vid återupptagning. Ta bort --resume för att samla in på nytt
+107	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+108	--mapping-source måste användas med --mapping-csv
+109	En mappning kräver --mapping-revision för att aliasen ska behålla sin källa
+110	Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+111	Provkörning. Lägg till --apply --backup <path> när det ser rätt ut
+112	Export och import av startpaket med entitetsfakta (ADR-0073).\n\n    seed_pack.py export --version 2026-10-23.1\n    seed_pack.py validate\n    seed_pack.py import\n    seed_pack.py import --apply --backup peach-data/database/ledger.pre-seed-<timestamp>.db\n\n`export` läser bara databasen och skriver som standard till appresursen `resources/seed/entities.json`, som en underhållare granskar och levererar med releasen. Format 2\nbevarar källans säkerhetsgrad, ärver tidigare uttryckliga återkallelser och\nbinder versionen och importuppgiften till en innehållskontrollsumma. Ändrat innehåll måste få en nyare version och\nrevision. Annat innehåll under samma version eller\nen tillbakarullad revision avvisas. `validate` kontrollerar bara paketet utan att\nöppna databasen. `import` provkör som standard och rapporterar bara hur mycket som skulle fyllas i. `--apply` kräver även `--backup`. Återställ\nmed `revert_auto_landing.py --source auto:seed`.\n
+113	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+114	--apply kräver en --batch som börjar med {{source}}@. Återställningar använder detta prefix
+115	Insamling kräver --cache för att spara originalsidorna
+116	Tillämpning kräver en genererad --plan
+117	--apply kräver en --batch som börjar med script:fc2-seller@
+118	--co-author måste ha formen Verktyg (Modellversion) <leverantörens noreply-adress>, till exempel {{example}}
+119	Kör --all-open --apply igen. Redan införda ändringar hoppas över
+120	Lägg till --apply för att införa och checka in dem en i taget
+121	Ändringarna lämnas utanför stagingområdet i arbetskatalogen. Ångra med `git restore -- {{files}}` eller lägg till --apply för att checka in dem
+122	Ingen giltig testpost. Kör auto via den gemensamma testingången eller ange en lyckad Test-körning med färdig --ci-run
+123	Inte tillgängligt. psutil saknas i den aktuella virtuella miljön. Kör först uv sync --locked --all-extras
+124	Ändringsloggen för {{version}} behöver fortfarande granskas. Skapa checklistan med scripts/changelog.py --review {{version}} --to {{path}} och fyll sedan i change för varje post
+125	--apply kräver --release
+126	Nekas: aktuell SHA-256 matchar inte --expected-sha256
+127	Nekas: aktuell revision matchar inte --expected-revision
+128	\s\sLicensfilen har ändrats. Registrerad: {{license}}, aktuell: {{file}}. Kontrollera den nya licensen och registrera den sedan med accept --license
+129	Nekas: licensfilen har ändrats. Ange den nya licensen med --license
+130	För att skapa en plan krävs --event och --base
+131	Inget --write angavs. Dokumentet visades bara och ändrades inte.
+132	Efter {{minutes}} minuter finns fortfarande ingen Test-körning på master för {{sha}}, så CI startades inte. Kontrollera reglerna som utlöser pipelinen och projektets CI-inställning. Kör --ship --apply igen när Test körs.
+133	Vi väntade i {{minutes}} minuter. Test för {{sha}} kommer inte att ge något resultat: {{jobs}}. {{url}}\nVersionsincheckningen finns redan på master. Starta rätt runner eller vänta tills den blir ledig. Kör --ship --apply igen när jobben körs.
+134	Efter {{minutes}} minuter saknar Test för {{sha}} fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när Test är klart.
+135	Efter {{minutes}} minuter finns fortfarande ingen Release-repetition för {{sha}}. Kontrollera vad som utlöser release.yml och kör --ship --apply igen när repetitionen pågår.
+136	Efter {{minutes}} minuter saknar release-repetitionen för {{sha}} fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när repetitionen är klar.
+137	Kör --ship --apply när du har bekräftat. Kommandot checkar in, skickar upp, väntar på att Test ska lyckas och skapar en tagg i ett enda steg.
+138	{{file}} saknar ett avsnitt för {{version}}. Skapa ett utkast med --bump först och finslipa det sedan.
+139	Efter {{minutes}} minuter saknar releasen {{tag}} fortfarande {{assets}}. README pekar ännu på föregående version. Kör --point-readme --apply när artefakterna är kompletta.
+140	--release-sha måste vara ett fullständigt inchecknings-SHA med 40 tecken
+141	--release-sha måste peka på ett commit-objekt
+142	Ange uttryckligen referenstext för denna --bump. Rapporten sparar hur användaren fick fram den.
+143	Genomför ändringen. Med --bump skrivs versionen och ändringsloggen. Med --ship slutförs releasen. Utan något av alternativen skapas och skickas taggen.
+144	Maximalt antal sekunder som --ship väntar på Test-arbetsflödet. Standardvärdet är {{seconds}}.
+145	--announce-tag kräver en GitHub-releasetagg i formatet vX.Y.Z
+146	--reference-evidence används bara för referenskontrollen av --bump
+147	När releasens artefakter har laddats upp, kör --point-readme --apply så att README:s nedladdningslänkar pekar på den här versionen
+148	Versionshöjning och versionstagg: den enda ingången för releaser.\n\nEn release kräver två kommandon med en mänsklig bekräftelse däremellan:\n\n    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa ett utkast till avsnittet\n    #  → kontrollera formuleringen i det nya avsnittet i `CHANGELOG.md`: de enda anteckningar användarna läser\n    python scripts/release_tag.py --ship --apply        # checka in, skicka upp, vänta på CI, tagga,\n                                                        # och ändra sedan README-länkarna när artefakterna finns\n\nDet finns bara ett bekräftelsetillfälle. Skriptet genomför alla andra\nkontroller. `--ship` vägrar att ta med andra ändringar eller tagga\ninnan Test lyckats. Om det körs om efter ett avbrott fortsätter det där det slutade. Det enda en person behöver avgöra är om formuleringen är rätt, utan att behöva hålla reda på vilket\nsteg processen nått.\n\nVersionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en nedladdningsbar artefakt, medan vanliga integrerade incheckningar identifieras med sitt\ncommit-ID (ADR-0012).\n
+149	--source kan inte kombineras med --swap-from. En källista har ingen produktionspost att byta ut
+150	--jobs godtar bara ett positivt heltal eller auto
+151	--jobs måste vara minst 1
+152	--rerun-failures används bara för riktade körningar. Den ordinarie ingången kör redan om enbart filerna som misslyckades
+153	--gate kan inte kombineras med --focus, --fresh, --resume eller alternativ för delkörningar
+154	--full-lock-held är bara för integrationsingången som håller låset för hela testsviten
+155	Innan texten publiceras, kontrollera två saker. Leta efter serialiserade listor med samlingsuppgifter och interna uttryck som utomstående\nläsare inte kan förstå.\n\nPR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub, och äldre versioner finns kvar i redigeringshistoriken. Den eller de två koder, prefix eller taggar som själva problemet kräver är tillåtna.\nEn sträng med listor över koder, personnamn eller titelfragment från databasen\nblockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`). Det finns inga\nsamlingsdata i lagringsplatsen och datorer utan databas (CI och andra bidragsgivare) godkänns alltid.\n\nLäsarna av PR:er, ärenden och kommentarer är bidragsgivare och\nanvändare. Postnummer från\nåterkopplingssammanfattningar, omgångsnummer och rundor från uppdrag, relativa uttryck som inte förklarar vad de syftar på, till exempel ”återstående moduler” eller ”översta PR:n”, och lokala\nleveransuttryck som arbetskatalog och `ready`-utdata säger dem\ninget. Se `insider_terms`.\nDen här delen läser inte databasen och kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligtvis nämna\ndem.\n\nNär det verkligen behövs, skriv en rad `peach-public-text: <reason>` i texten för att släppa igenom den.\n\nAnvändning:\n    python scripts/check_public_text.py FILE...      # kontrollera filer. `-` läser standardindata\n    python scripts/check_public_text.py --hook-event # Claude PreToolUse-hook; blockerar gh-publicering\n
+156	Ange först din egen identitet, skriv sedan om dessa incheckningar och skicka upp PR-grenen med force-push:\n  git config user.name "<your name>"\n  git config user.email "<your email>"\n  git rebase -r <base> --exec "git commit --amend --no-edit --reset-author"\n  git push --force-with-lease\n<base> är PR:ns målgren, till exempel upstream/master.

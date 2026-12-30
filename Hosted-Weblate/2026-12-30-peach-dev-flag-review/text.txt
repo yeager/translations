@@ -1,0 +1,249 @@
+Radera det skräp som bekräftats i listan permanent. Kräver --review-csv och skapar som standard bara en plan.
+--purge kräver --review-csv
+Inte i katalogen som anges med --root
+Den låsta omgången innehåller åtgärder på {{locations}}, där namnbyten på den monterade lagringen inte kan verifieras i molnet. Kör PikPak via den officiella kanalen med --location pikpak --pikpak-webdav och begränsa övrig lagring med --location.
+Återställningen innehåller åtgärder på {{locations}}, där namnbyten på den monterade lagringen inte kan verifieras i molnet. Återställ PikPak via den officiella kanalen med --location pikpak --pikpak-webdav.
+--pikpak-webdav kräver --location pikpak och en uttryckligen låst omgång med --batch
+--count måste vara minst 1
+Porträttlistan är tom. Rätta scripts/demo-portraits.json eller använd --art synthetic.
+Kodning av klipp kräver ffmpeg. Installera ffmpeg eller använd --video stub.
+1. Skapa en datakatalog för demo i Peach: peach init --data-root <directory> --no-input
+     scripts/apply_metadata_tags.py <candidate CSV> --db <database> --source local_nfo --field <field> --apply --backup <backup>
+115 SHA1-avstämning: läs fillistan på servern och skriv SHA1-värden till huvudboken efter filnamn och storlek.
+
+Kör efter att de valfria beroendena maintenance-115 installerats. Vid första inloggningen skannas en QR-kod med 115-mobilappen.
+Kakan sparas som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.
+--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig kakfil.
+--dupes-out / PEACH_115_DUPES_OUT anger rapportens plats och kräver även --dupes.
+Dubbletter rangordnas som standard efter katalogdjup och kataloger som leverantören skapat automatiskt. --deprioritize-dir kan upprepas och
+anger kataloger som prioriteras för borttagning. Bara en granskningsrapport skrivs. Inga filer raderas.
+
+Krävs med --apply: sökväg för SQLite-säkerhetskopian som tas före skrivning
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+Kontrollera de angivna resurs-ID:na på nytt utan längdfiltret. Gör detta när databasens längd skiljer sig från den verkliga filens. Sådana värden ser normala ut och missas därför av 0/-1-kontrollen i --redo.
+Kontrollerar misslyckade poster på nytt: --redo {{redo}}
+  Databasen skrevs inte (lägg till --apply --backup för att köra)
+Användning: publish_gitlab_release.py --github-release <version tag>
+Importera bara --takeout utan att läsa de aktuella webbläsardatabaserna
+Ogiltigt --source: {{value}}. BROWSER=PATH förväntades.
+--takeout-only fungerar bara med refresh och --takeout, och inte tillsammans med --source
+Endast förhandsgranskning. Databasen skrevs inte. Lägg till --apply --backup när du har bekräftat.
+Kör ett kommando medan alla maskinövergripande testplatser är låsta och släpp dem sedan.
+
+Det lokala CI-systemets bygg-, snabbtest- och bildjobb använder samma platser som lokala tester (`scripts/test_slots.py`, ADR-0172). Alla platser tas i anspråk som vid en fullständig körning.
+Om kommandot anropar teststarten igen ser den att platserna hålls av föräldern och köar inte en gång till.
+
+Användning: python scripts/machine_lock.py [--wait SECONDS] -- COMMAND ARGS...
+
+{{name}}: nedladdningslänkarna pekar på {{versions}}, inte {{allowed}}. Kör release_tag.py --point-readme --apply för att byta till den aktuella versionen.
+--repo eller GITHUB_REPOSITORY krävs
+Hantering av förfallna ärenden och releaser. expire stänger ärenden märkta needs-verification och needs-info som förfallit utan svar från författaren. release hanterar ärenden som markerats som klara med Completes-rader i releasens incheckningar. GitHub-skrivningar går via gh api. --dry-run visar bara åtgärderna.
+Endast förhandsgranskning. Lägg till --apply för att skriva sidofiler. Originalbilderna ändras aldrig.
+Endast förhandsgranskning. Kandidatfilen är oförändrad. Lägg till --apply när du har bekräftat.
+Provkörning av borttagning per instans. --apply genomför borttagningen.
+Provkörning av borttagning av utgångna ögonblicksbilder. --apply genomför den.
+Katalog för säkerhetskopior av originalbilder. Krävs med --apply.
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+Förhandsgranskningen kräver --findings och --plan
+För skrivning krävs --backup, --manifest och --plan eller --restore
+Krävs med --apply: sökväg för SQLite-säkerhetskopian som tas före skrivning
+--apply kräver --backup
+  Databasen skrevs inte (lägg till --apply --backup för att köra)
+Med --apply flyttas även logotypfiler från det gamla namnet till det nya
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+Krävs med --apply: sökväg för SQLite-säkerhetskopian som tas före skrivning
+--apply kräver --backup
+Endast förhandsgranskning. Huvudboken skrevs inte. Lägg till --apply --backup när du har bekräftat.
+Återställ den här reparationsposten. Kräver --apply --backup.
+För skrivning eller återställning krävs --apply --backup
+Reparationen kräver --repair-plan --manifest för att tillämpas
+Förhandsgranskningen kräver --output
+Skrivskyddad kontroll. Huvudboken skrevs inte. Lägg till --apply --backup när CSV-filen har bekräftats.
+Ange en --asset eller ett positivt --limit för att börja
+Skrivskyddad extraktion av videors första och sista bildrutor för att ta fram kandidater till slutkortskällor eller ofullständiga versioner.
+
+Bildrutor och OCR-sidofiler skrivs bara till generated/endcard-evidence. Databasen, mediefilerna, kvalitetsmålen och
+granskningsbesluten skrivs aldrig till. Som standard måste du ange en --asset eller ett positivt --limit för att undvika att av misstag
+starta en molnkörning för hela biblioteket.
+
+Utan --apply skrevs bara planen. Ingenting bytte namn.
+Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att radera.
+  Inga bilder installerades (lägg till --apply för att installera)
+--pair måste vara keep_id:drop_id:evidence, fick {{pair}}
+--pair {{pair}}: båda sidor avser samma entitet {{id}}. Ingen sammanslagning görs.
+--pair {{pair}}: sidan som ska behållas, {{id}}, togs redan bort i en tidigare --pair
+--pair {{pair}}: sidan som ska tas bort, {{id}}, togs redan bort i en tidigare --pair
+--pair {{pair}}: {{id}} ska behållas enligt en tidigare --pair
+--pair {{pair}}: entiteten {{id}} finns inte
+--pair {{pair}}: entiteten {{id}} finns redan i den automatiska planen
+--pair {{pair}}: sidorna har olika typer. Ingen sammanslagning görs.
+Hantera bara par som anges med --pair och hoppa över alla automatiska regler
+--pairs-only kräver minst en --pair
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+--apply kräver --backup
+Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+--batch måste börja med {{source}}@
+Efterhandsrättning av slutsatser utan kodkriterier i företagsprofilomgångar (ADR-0052, första regeln).
+
+Vid skrivning av företagsprofiler godtas bara de generella kriterierna i `company_profiles`. Skriptet kör kriterierna igen mot den ursprungliga sidcachen i hämtningsmanifestet och
+anpassar det som den angivna omgången skrev till kriterierna:
+
+- Företagsprofilceller vars nya körning ger samma värde förblir observerade. Källtexten
+  ersätts med meningen från den nya körningen. De som inte kan återskapas nedgraderas till `candidate` med orsaken
+  noterad, undantas från visningen och lämnas
+  för mänsklig granskning.
+- Alias och länkar: hämtaren skapar inga företagsalias eller länkar. Allt som omgången skrev tas därför bort med
+  ursprungsvärdena noterade i kvittot.
+
+Som standard listas bara planen med databasen
+öppnad för läsning. --apply kräver --backup.
+
+    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <review-dir>/company-profile-observed-plan.json --output <receipt.json>
+
+Provkörning: märkning av {{studios}} videor, {{performers}} skådespelerskor och {{files}} avatarfiler. Lägg till --apply --backup <path> för att skriva.
+Huvudboken skrevs inte. Lägg till --apply --backup <path> för att skriva.
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+Endast förhandsgranskning. Huvudboken skrevs inte. Lägg till --apply --backup när du har bekräftat.
+Vilka ska slås upp? Ange byråer med --agency eller namn med --only. Minst ett krävs.
+Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+Provkörning. Lägg till --apply --backup <path> när du har bekräftat.
+Signera på nytt under skriptägaren de fält som --source-mismatch tömde under användarägaren och som fortfarande är tomma
+Ange minst ett av --code, --asset-id, --source-mismatch eller --release-owners
+Provkörning. Huvudboken skrevs inte. Lägg till --apply --backup <path> för att skriva.
+Skriv avatarer som klarar gränsvärdet till --avatars. Som standard skapas bara CSV-filer.
+Ansiktsdetektering är inte tillgänglig ({{unavailable}}). Bilderna valdes efter bildytans storlek i den här körningen, så alla face_width är 0. Kör om omgången med --force när modellen är tillgänglig.
+Provkörning. Inga av avatarerna ovan skrevs. Kontrollera kandidaterna och kör sedan om med --apply.
+Installera länkar: python scripts/install_entity_links.py --database <db> --input {{name}} --apply --backup <backup path>
+, över gränsen för automatisk installation. Lägg till --apply för att skriva den
+Rensa bort länkar i databasen som inte längre fungerar i stället för att läsa --input
+Med --prune-dead: kontrollera bara den här webbplatsen och dess underdomäner, till exempel en agentur som har lagts ned
+Med --prune-dead: kontrollera bara officiella webbplatslänkar för skådespelerskor som slutat arbeta
+Provkörning. Lägg till --apply --backup <path> när det ser rätt ut.
+[stopp] Kräver --input för att skriva en granskningstabell eller --prune-dead för att rensa döda länkar
+Återanvänd lyckade resultat från samma omgång. --no-resume startar en ny omgång
+Filen med kandidater för återupptagning saknas. Återställ originalfilen eller använd --no-resume
+Argumenten för återupptagning skiljer sig från originalomgångens. Använd originalargumenten eller --no-resume
+Bara dessa personer: entitets-ID:n eller valfri stavning i deras namnlista, kommaseparerade och möjliga att ange flera gånger. Åsidosätter --scope
+--scope all utökar listan med aliaskandidater. Ange även --aliases <path>
+Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+Hoppa över poster som redan skrivits i --out och fortsätt föregående körning
+Provkörning: {{summary}}. Lägg till --apply --backup för att skriva
+Hoppa över poster i --out som redan skrivits eller inte behöver ändras och fortsätt föregående körning
+Hastighetsbegränsad {{limited}} gånger i följd. Stannade vid post {{index}}. Fortsätt med --resume
+Provkörning: {{summary}}. Lägg till --apply --backup för att skriva
+Med --fetch hämtas befintliga detaljsidor på nytt
+--min-group måste vara minst 2
+Provkörning: {{found}} bilder kan skrivas. Lägg till --apply --backup för att skriva.
+Offline: bygg om metadatakandidaterna enbart från befintlig --log
+Studion ”{{studio}}” saknar en entitet i databasen. Kontrollera detta och lägg sedan till --create-makers.
+Provkörning. Lägg till --apply --backup <path> när det ser rätt ut
+Originalets granskningstabell saknas vid återupptagning. Ta bort --resume för att samla in på nytt
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+--mapping-source måste användas med --mapping-csv
+En mappning kräver --mapping-revision för att aliasen ska behålla sin källa
+Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+Provkörning. Lägg till --apply --backup <path> när det ser rätt ut
+Export och import av startpaket med entitetsfakta (ADR-0073).
+
+    seed_pack.py export --version 2026-10-23.1
+    seed_pack.py validate
+    seed_pack.py import
+    seed_pack.py import --apply --backup peach-data/database/ledger.pre-seed-<timestamp>.db
+
+`export` läser bara databasen och skriver som standard till appresursen `resources/seed/entities.json`, som en underhållare granskar och levererar med releasen. Format 2
+bevarar källans säkerhetsgrad, ärver tidigare uttryckliga återkallelser och
+binder versionen och importuppgiften till en innehållskontrollsumma. Ändrat innehåll måste få en nyare version och
+revision. Annat innehåll under samma version eller
+en tillbakarullad revision avvisas. `validate` kontrollerar bara paketet utan att
+öppna databasen. `import` provkör som standard och rapporterar bara hur mycket som skulle fyllas i. `--apply` kräver även `--backup`. Återställ
+med `revert_auto_landing.py --source auto:seed`.
+
+  Huvudboken skrevs inte (lägg till --apply --backup för att skriva)
+--apply kräver en --batch som börjar med {{source}}@. Återställningar använder detta prefix
+Insamling kräver --cache för att spara originalsidorna
+Tillämpning kräver en genererad --plan
+--apply kräver en --batch som börjar med script:fc2-seller@
+--co-author måste ha formen Verktyg (Modellversion) <leverantörens noreply-adress>, till exempel {{example}}
+Kör --all-open --apply igen. Redan införda ändringar hoppas över
+Lägg till --apply för att införa och checka in dem en i taget
+Ändringarna lämnas utanför stagingområdet i arbetskatalogen. Ångra med `git restore -- {{files}}` eller lägg till --apply för att checka in dem
+Ingen giltig testpost. Kör auto via den gemensamma testingången eller ange en lyckad Test-körning med färdig --ci-run
+Inte tillgängligt. psutil saknas i den aktuella virtuella miljön. Kör först uv sync --locked --all-extras
+Ändringsloggen för {{version}} behöver fortfarande granskas. Skapa checklistan med scripts/changelog.py --review {{version}} --to {{path}} och fyll sedan i change för varje post
+--apply kräver --release
+Nekas: aktuell SHA-256 matchar inte --expected-sha256
+Nekas: aktuell revision matchar inte --expected-revision
+  Licensfilen har ändrats. Registrerad: {{license}}, aktuell: {{file}}. Kontrollera den nya licensen och registrera den sedan med accept --license
+Nekas: licensfilen har ändrats. Ange den nya licensen med --license
+För att skapa en plan krävs --event och --base
+Inget --write angavs. Dokumentet visades bara och ändrades inte.
+Efter {{minutes}} minuter finns fortfarande ingen Test-körning på master för {{sha}}, så CI startades inte. Kontrollera reglerna som utlöser pipelinen och projektets CI-inställning. Kör --ship --apply igen när Test körs.
+Vi väntade i {{minutes}} minuter. Test för {{sha}} kommer inte att ge något resultat: {{jobs}}. {{url}}
+Versionsincheckningen finns redan på master. Starta rätt runner eller vänta tills den blir ledig. Kör --ship --apply igen när jobben körs.
+Efter {{minutes}} minuter saknar Test för {{sha}} fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när Test är klart.
+Efter {{minutes}} minuter finns fortfarande ingen Release-repetition för {{sha}}. Kontrollera vad som utlöser release.yml och kör --ship --apply igen när repetitionen pågår.
+Efter {{minutes}} minuter saknar release-repetitionen för {{sha}} fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när repetitionen är klar.
+Kör --ship --apply när du har bekräftat. Kommandot checkar in, skickar upp, väntar på att Test ska lyckas och skapar en tagg i ett enda steg.
+{{file}} saknar ett avsnitt för {{version}}. Skapa ett utkast med --bump först och finslipa det sedan.
+Efter {{minutes}} minuter saknar releasen {{tag}} fortfarande {{assets}}. README pekar ännu på föregående version. Kör --point-readme --apply när artefakterna är kompletta.
+--release-sha måste vara ett fullständigt inchecknings-SHA med 40 tecken
+--release-sha måste peka på ett commit-objekt
+Ange uttryckligen referenstext för denna --bump. Rapporten sparar hur användaren fick fram den.
+Genomför ändringen. Med --bump skrivs versionen och ändringsloggen. Med --ship slutförs releasen. Utan något av alternativen skapas och skickas taggen.
+Maximalt antal sekunder som --ship väntar på Test-arbetsflödet. Standardvärdet är {{seconds}}.
+--announce-tag kräver en GitHub-releasetagg i formatet vX.Y.Z
+--reference-evidence används bara för referenskontrollen av --bump
+När releasens artefakter har laddats upp, kör --point-readme --apply så att README:s nedladdningslänkar pekar på den här versionen
+Versionshöjning och versionstagg: den enda ingången för releaser.
+
+En release kräver två kommandon med en mänsklig bekräftelse däremellan:
+
+    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa ett utkast till avsnittet
+    #  → kontrollera formuleringen i det nya avsnittet i `CHANGELOG.md`: de enda anteckningar användarna läser
+    python scripts/release_tag.py --ship --apply        # checka in, skicka upp, vänta på CI, tagga,
+                                                        # och ändra sedan README-länkarna när artefakterna finns
+
+Det finns bara ett bekräftelsetillfälle. Skriptet genomför alla andra
+kontroller. `--ship` vägrar att ta med andra ändringar eller tagga
+innan Test lyckats. Om det körs om efter ett avbrott fortsätter det där det slutade. Det enda en person behöver avgöra är om formuleringen är rätt, utan att behöva hålla reda på vilket
+steg processen nått.
+
+Versionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en nedladdningsbar artefakt, medan vanliga integrerade incheckningar identifieras med sitt
+commit-ID (ADR-0012).
+
+--source kan inte kombineras med --swap-from. En källista har ingen produktionspost att byta ut
+--jobs godtar bara ett positivt heltal eller auto
+--jobs måste vara minst 1
+--rerun-failures används bara för riktade körningar. Den ordinarie ingången kör redan om enbart filerna som misslyckades
+--gate kan inte kombineras med --focus, --fresh, --resume eller alternativ för delkörningar
+--full-lock-held är bara för integrationsingången som håller låset för hela testsviten
+Innan texten publiceras, kontrollera två saker. Leta efter serialiserade listor med samlingsuppgifter och interna uttryck som utomstående
+läsare inte kan förstå.
+
+PR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub, och äldre versioner finns kvar i redigeringshistoriken. Den eller de två koder, prefix eller taggar som själva problemet kräver är tillåtna.
+En sträng med listor över koder, personnamn eller titelfragment från databasen
+blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`). Det finns inga
+samlingsdata i lagringsplatsen och datorer utan databas (CI och andra bidragsgivare) godkänns alltid.
+
+Läsarna av PR:er, ärenden och kommentarer är bidragsgivare och
+användare. Postnummer från
+återkopplingssammanfattningar, omgångsnummer och rundor från uppdrag, relativa uttryck som inte förklarar vad de syftar på, till exempel ”återstående moduler” eller ”översta PR:n”, och lokala
+leveransuttryck som arbetskatalog och `ready`-utdata säger dem
+inget. Se `insider_terms`.
+Den här delen läser inte databasen och kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligtvis nämna
+dem.
+
+När det verkligen behövs, skriv en rad `peach-public-text: <reason>` i texten för att släppa igenom den.
+
+Användning:
+    python scripts/check_public_text.py FILE...      # kontrollera filer. `-` läser standardindata
+    python scripts/check_public_text.py --hook-event # Claude PreToolUse-hook; blockerar gh-publicering
+
+Ange först din egen identitet, skriv sedan om dessa incheckningar och skicka upp PR-grenen med force-push:
+  git config user.name "<your name>"
+  git config user.email "<your email>"
+  git rebase -r <base> --exec "git commit --amend --no-edit --reset-author"
+  git push --force-with-lease
+<base> är PR:ns målgren, till exempel upstream/master.

@@ -1,0 +1,80 @@
+0	Radera det skräp som bekräftats i listan permanent. Kräver --review-csv och skapar som standard bara en plan.
+1	--purge kräver --review-csv
+2	Inte i katalogen som anges med --root
+3	Den låsta omgången innehåller åtgärder på {{locations}}, där namnbyten på den monterade lagringen inte kan verifieras i molnet. Kör PikPak via den officiella kanalen med --location pikpak --pikpak-webdav och begränsa övrig lagring med --location.
+4	Återställningen innehåller åtgärder på {{locations}}, där namnbyten på den monterade lagringen inte kan verifieras i molnet. Återställ PikPak via den officiella kanalen med --location pikpak --pikpak-webdav.
+5	--pikpak-webdav kräver --location pikpak och en uttryckligen låst omgång med --batch
+6	--count måste vara minst 1
+7	Porträttlistan är tom. Rätta scripts/demo-portraits.json eller använd --art synthetic.
+8	Kodning av klipp kräver ffmpeg. Installera ffmpeg eller använd --video stub.
+9	1. Skapa en datakatalog för demo i Peach: peach init --data-root <directory> --no-input
+10	\s\s\s\s\sscripts/apply_metadata_tags.py <candidate CSV> --db <database> --source local_nfo --field <field> --apply --backup <backup>
+11	115 SHA1-avstämning: läs fillistan på servern och skriv SHA1-värden till huvudboken efter filnamn och storlek.\n\nKör efter att de valfria beroendena maintenance-115 installerats. Vid första inloggningen skannas en QR-kod med 115-mobilappen.\nKakan sparas som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.\n--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig kakfil.\n--dupes-out / PEACH_115_DUPES_OUT anger rapportens plats och kräver även --dupes.\nDubbletter rangordnas som standard efter katalogdjup och kataloger som leverantören skapat automatiskt. --deprioritize-dir kan upprepas och\nanger kataloger som prioriteras för borttagning. Bara en granskningsrapport skrivs. Inga filer raderas.\n
+12	Krävs med --apply: sökväg för SQLite-säkerhetskopian som tas före skrivning
+13	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+14	Kontrollera de angivna resurs-ID:na på nytt utan längdfiltret. Gör detta när databasens längd skiljer sig från den verkliga filens. Sådana värden ser normala ut och missas därför av 0/-1-kontrollen i --redo.
+15	Kontrollerar misslyckade poster på nytt: --redo {{redo}}
+16	\s\sDatabasen skrevs inte (lägg till --apply --backup för att köra)
+17	Användning: publish_gitlab_release.py --github-release <version tag>
+18	Importera bara --takeout utan att läsa de aktuella webbläsardatabaserna
+19	Ogiltigt --source: {{value}}. BROWSER=PATH förväntades.
+20	--takeout-only fungerar bara med refresh och --takeout, och inte tillsammans med --source
+21	Endast förhandsgranskning. Databasen skrevs inte. Lägg till --apply --backup när du har bekräftat.
+22	Kör ett kommando medan alla maskinövergripande testplatser är låsta och släpp dem sedan.\n\nDet lokala CI-systemets bygg-, snabbtest- och bildjobb använder samma platser som lokala tester (`scripts/test_slots.py`, ADR-0172). Alla platser tas i anspråk som vid en fullständig körning.\nOm kommandot anropar teststarten igen ser den att platserna hålls av föräldern och köar inte en gång till.\n\nAnvändning: python scripts/machine_lock.py [--wait SECONDS] -- COMMAND ARGS...\n
+23	{{name}}: nedladdningslänkarna pekar på {{versions}}, inte {{allowed}}. Kör release_tag.py --point-readme --apply för att byta till den aktuella versionen.
+24	--repo eller GITHUB_REPOSITORY krävs
+25	Hantering av förfallna ärenden och releaser. expire stänger ärenden märkta needs-verification och needs-info som förfallit utan svar från författaren. release hanterar ärenden som markerats som klara med Completes-rader i releasens incheckningar. GitHub-skrivningar går via gh api. --dry-run visar bara åtgärderna.
+26	Endast förhandsgranskning. Lägg till --apply för att skriva sidofiler. Originalbilderna ändras aldrig.
+27	Endast förhandsgranskning. Kandidatfilen är oförändrad. Lägg till --apply när du har bekräftat.
+28	Provkörning av borttagning per instans. --apply genomför borttagningen.
+29	Provkörning av borttagning av utgångna ögonblicksbilder. --apply genomför den.
+30	Katalog för säkerhetskopior av originalbilder. Krävs med --apply.
+31	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+32	Förhandsgranskningen kräver --findings och --plan
+33	För skrivning krävs --backup, --manifest och --plan eller --restore
+34	Krävs med --apply: sökväg för SQLite-säkerhetskopian som tas före skrivning
+35	--apply kräver --backup
+36	\s\sDatabasen skrevs inte (lägg till --apply --backup för att köra)
+37	Med --apply flyttas även logotypfiler från det gamla namnet till det nya
+38	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+39	Krävs med --apply: sökväg för SQLite-säkerhetskopian som tas före skrivning
+40	--apply kräver --backup
+41	Endast förhandsgranskning. Huvudboken skrevs inte. Lägg till --apply --backup när du har bekräftat.
+42	Återställ den här reparationsposten. Kräver --apply --backup.
+43	För skrivning eller återställning krävs --apply --backup
+44	Reparationen kräver --repair-plan --manifest för att tillämpas
+45	Förhandsgranskningen kräver --output
+46	Skrivskyddad kontroll. Huvudboken skrevs inte. Lägg till --apply --backup när CSV-filen har bekräftats.
+47	Ange en --asset eller ett positivt --limit för att börja
+48	Skrivskyddad extraktion av videors första och sista bildrutor för att ta fram kandidater till slutkortskällor eller ofullständiga versioner.\n\nBildrutor och OCR-sidofiler skrivs bara till generated/endcard-evidence. Databasen, mediefilerna, kvalitetsmålen och\ngranskningsbesluten skrivs aldrig till. Som standard måste du ange en --asset eller ett positivt --limit för att undvika att av misstag\nstarta en molnkörning för hela biblioteket.\n
+49	Utan --apply skrevs bara planen. Ingenting bytte namn.
+50	Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att radera.
+51	\s\sInga bilder installerades (lägg till --apply för att installera)
+52	--pair måste vara keep_id:drop_id:evidence, fick {{pair}}
+53	--pair {{pair}}: båda sidor avser samma entitet {{id}}. Ingen sammanslagning görs.
+54	--pair {{pair}}: sidan som ska behållas, {{id}}, togs redan bort i en tidigare --pair
+55	--pair {{pair}}: sidan som ska tas bort, {{id}}, togs redan bort i en tidigare --pair
+56	--pair {{pair}}: {{id}} ska behållas enligt en tidigare --pair
+57	--pair {{pair}}: entiteten {{id}} finns inte
+58	--pair {{pair}}: entiteten {{id}} finns redan i den automatiska planen
+59	--pair {{pair}}: sidorna har olika typer. Ingen sammanslagning görs.
+60	Hantera bara par som anges med --pair och hoppa över alla automatiska regler
+61	--pairs-only kräver minst en --pair
+62	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+63	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+64	--apply kräver --backup
+65	Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+66	--batch måste börja med {{source}}@
+67	Efterhandsrättning av slutsatser utan kodkriterier i företagsprofilomgångar (ADR-0052, första regeln).\n\nVid skrivning av företagsprofiler godtas bara de generella kriterierna i `company_profiles`. Skriptet kör kriterierna igen mot den ursprungliga sidcachen i hämtningsmanifestet och\nanpassar det som den angivna omgången skrev till kriterierna:\n\n- Företagsprofilceller vars nya körning ger samma värde förblir observerade. Källtexten\n  ersätts med meningen från den nya körningen. De som inte kan återskapas nedgraderas till `candidate` med orsaken\n  noterad, undantas från visningen och lämnas\n  för mänsklig granskning.\n- Alias och länkar: hämtaren skapar inga företagsalias eller länkar. Allt som omgången skrev tas därför bort med\n  ursprungsvärdena noterade i kvittot.\n\nSom standard listas bara planen med databasen\nöppnad för läsning. --apply kräver --backup.\n\n    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <review-dir>/company-profile-observed-plan.json --output <receipt.json>\n
+68	Provkörning: märkning av {{studios}} videor, {{performers}} skådespelerskor och {{files}} avatarfiler. Lägg till --apply --backup <path> för att skriva.
+69	Huvudboken skrevs inte. Lägg till --apply --backup <path> för att skriva.
+70	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+71	\s\sHuvudboken skrevs inte (lägg till --apply --backup för att skriva)
+72	Endast förhandsgranskning. Huvudboken skrevs inte. Lägg till --apply --backup när du har bekräftat.
+73	Vilka ska slås upp? Ange byråer med --agency eller namn med --only. Minst ett krävs.
+74	Provkörning. Ingenting skrevs. Lägg till --apply --backup <path> för att skriva.
+75	Provkörning. Lägg till --apply --backup <path> när du har bekräftat.
+76	Signera på nytt under skriptägaren de fält som --source-mismatch tömde under användarägaren och som fortfarande är tomma
+77	Ange minst ett av --code, --asset-id, --source-mismatch eller --release-owners
+78	Provkörning. Huvudboken skrevs inte. Lägg till --apply --backup <path> för att skriva.
+79	Skriv avatarer som klarar gränsvärdet till --avatars. Som standard skapas bara CSV-filer.
