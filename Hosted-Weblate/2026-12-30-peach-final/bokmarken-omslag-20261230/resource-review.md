@@ -1,0 +1,1 @@
+Full installed Swedish TMX collection (179 files) searched by normalized exact English source. No exact matches for this group. FOSS termbank yielded 82 phrase candidates, mostly generic single words; contextual review included Page URL, The same, Tomorrow night, True or false and the day after tomorrow. Candidates are not automatic replacements.
