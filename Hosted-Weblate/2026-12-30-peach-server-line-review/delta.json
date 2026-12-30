@@ -9805,5 +9805,922 @@
     "source": "The remote side rejected this task: 115 reported that the cloud download failed, most likely because nobody is seeding or the resource was refused",
     "before": "Den avlägsna sidan avvisade denna uppgift: 115 rapporterade att nedladdningen av molnet misslyckades, troligtvis eftersom ingen är sådd eller resursen vägrades.",
     "after": "Fjärrtjänsten avvisade uppgiften. 115 rapporterade att molnnedladdningen misslyckades, troligen för att ingen delar ut innehållet eller för att resursen nekades."
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.imageTimedOut",
+    "source": "This image was not found: the request timed out",
+    "before": "Den här bilden hittades inte: begäran lämnades ut",
+    "after": "Bilden hittades inte. Begäran överskred tidsgränsen."
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.coverAddressUnusable",
+    "source": "The cover address is not usable",
+    "before": "Täckningsadressen är inte användbar",
+    "after": "Omslagets adress kan inte användas"
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.missingEntityId",
+    "source": "Missing entity ID",
+    "before": "Missing Entity ID",
+    "after": "Entitets-ID saknas"
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.mibNotJav",
+    "source": "Korean MIB codes do not use JAV cover sources",
+    "before": "Koreanska MIB-koder använder inte JAV-täckningskällor",
+    "after": "Koreanska MIB-koder använder inte JAV-omslagskällor"
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.codeCoverNotFound",
+    "source": "Official sources have no cover for this code",
+    "before": "Officiella källor har ingen täckning för denna kod",
+    "after": "Officiella källor saknar omslag för den här koden"
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.codeCoverUnavailable",
+    "source": "Cannot get the cover for this code: {{error}}",
+    "before": "Kan inte få omslaget för denna kod: {{error}}",
+    "after": "Kan inte hämta omslaget för den här koden: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.routesMedia.codeCoverTimedOut",
+    "source": "Could not get the cover for this code within {{seconds}} seconds. Try again later",
+    "before": "Kunde inte få omslaget för denna kod inom {{seconds}} sekunder. Försök igen senare",
+    "after": "Kunde inte hämta omslaget för den här koden inom {{seconds}} sekunder. Försök igen senare."
+  },
+  {
+    "component": "server",
+    "key": ".errors.webDownloads.credentialsUnreadable",
+    "source": "Cannot read the credentials file on this device. Enter them again in Settings: {{error}}",
+    "before": "Kan inte läsa referensfilen på den här enheten. Ange dem igen i Inställningar: {{error}}",
+    "after": "Kan inte läsa filen med inloggningsuppgifter på den här enheten. Ange dem igen i Inställningar: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webDownloads.unknownChannel",
+    "source": "Unknown cloud download channel: {{key}}",
+    "before": "Okänd cloud download kanal: {{key}}",
+    "after": "Okänd kanal för molnnedladdning: {{key}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.placeholder",
+    "source": "The source returned a \"coming soon\" placeholder image",
+    "before": "Källan returnerade en \"kommande snart\" platshållare bild",
+    "after": "Källan returnerade en platshållarbild med texten ”coming soon”"
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.officialPlaceholderOnly",
+    "source": "The official cover URLs only return a \"coming soon\" placeholder: unreleased videos don't have official images yet, and older ones have most likely been taken down",
+    "before": "De officiella URL-adresserna returnerar bara en \"kommande snart\" platshållare: osläppta videor har inte officiella bilder ännu, och äldre har troligen tagits ner.",
+    "after": "De officiella omslagsadresserna returnerar bara en platshållare med texten ”coming soon”. Osläppta videor har ännu inga officiella bilder och äldre bilder har troligen tagits bort."
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.noCandidates",
+    "source": "No usable cover was found",
+    "before": "Inget användbart skydd hittades",
+    "after": "Inget användbart omslag hittades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.coolingDown",
+    "source": "Peach has temporarily paused requests to the cover source. Try again later. Existing images are kept",
+    "before": "Peach har tillfälligt pausade förfrågningar till omslagskällan. Försök igen senare. Befintliga bilder hålls.",
+    "after": "Peach har tillfälligt pausat begäranden till omslagskällan. Försök igen senare. Befintliga bilder behålls."
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.catalogUnfinished",
+    "source": "The official catalog lookup didn't finish, so Peach couldn't confirm whether a usable cover is available",
+    "before": "Den officiella kataloguppslagen avslutades inte, så Peach kunde inte bekräfta om ett användbart omslag är tillgängligt.",
+    "after": "Uppslaget i den officiella katalogen slutfördes inte, så Peach kunde inte bekräfta om det finns ett användbart omslag"
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.sizeChanged",
+    "source": "Size changed: log says {{expectedWidth}}x{{expectedHeight}}, now {{width}}x{{height}}",
+    "before": "Storlek ändras: log säger {{expectedWidth}}x x x x x x{{expectedHeight}}Nu, nu {{width}}x x x x x x{{height}}",
+    "after": "Storleken har ändrats. Loggen anger {{expectedWidth}}x{{expectedHeight}}, nu är den {{width}}x{{height}}."
+  },
+  {
+    "component": "server",
+    "key": ".errors.javCoverFetch.stoppedEarly",
+    "source": "Stopped early with exit code {{exitCode}}",
+    "before": "Stoppas tidigt med exit-kod {{exitCode}}",
+    "after": "Stoppades tidigt med exitkod {{exitCode}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.communityCatalog.animatedOrSmallPartlyMissed",
+    "source": "The covers from community sources are all animated or too small; {{count}} more covers weren't downloaded",
+    "before": "Omslagen från gemenskapskällor är alla animerade eller för små. {{count}} Fler covers laddades inte ner",
+    "after": "Omslagen från gemenskapskällor är alla animerade eller för små. Ytterligare {{count}} omslag hämtades inte."
+  },
+  {
+    "component": "server",
+    "key": ".errors.communityCatalog.mismatchPartlyMissed",
+    "source": "The covers from {{origins}} aren't the same image, so they can't confirm each other; {{count}} more covers weren't downloaded",
+    "before": "Omslagen från {{origins}} är inte samma bild, så de kan inte bekräfta varandra; {{count}} Fler covers laddades inte ner",
+    "after": "Omslagen från {{origins}} är inte samma bild och kan därför inte bekräfta varandra. Ytterligare {{count}} omslag hämtades inte."
+  },
+  {
+    "component": "server",
+    "key": ".errors.communityCatalog.noUnwatermarked",
+    "source": "No cover without a JavDB watermark was found",
+    "before": "Inget skydd utan ett JavDB vattenstämpel hittades",
+    "after": "Inget omslag utan JavDB-vattenstämpel hittades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.communityCatalog.noUnwatermarkedPartlyMissed",
+    "source": "No cover without a JavDB watermark was found; {{count}} more covers weren't downloaded",
+    "before": "Inget skydd utan ett JavDB vattenstämpel hittades; {{count}} Fler covers laddades inte ner",
+    "after": "Inget omslag utan JavDB-vattenstämpel hittades. Ytterligare {{count}} omslag hämtades inte."
+  },
+  {
+    "component": "server",
+    "key": ".errors.communityCatalog.noCovers",
+    "source": "Community sources have no cover for this video",
+    "before": "Gemenskapskällor har ingen täckning för denna video",
+    "after": "Gemenskapskällor saknar omslag för den här videon"
+  },
+  {
+    "component": "server",
+    "key": ".errors.javOfficialPreview.dmmUnavailable",
+    "source": "DMM preview not found. Try again later",
+    "before": "DMM förhandsgranskning hittades inte. Försök igen senare",
+    "after": "DMM-förhandsgranskningen hittades inte. Försök igen senare."
+  },
+  {
+    "component": "server",
+    "key": ".errors.javOfficialPreview.dmmUnrecognized",
+    "source": "DMM returned a preview address Peach doesn't recognize ({{host}}); retrying won't help",
+    "before": "DMM återvände en förhandsgranskning adress Peach inte känner igen ({{host}}Retrying hjälper inte",
+    "after": "DMM returnerade en förhandsgranskningsadress som Peach inte känner igen ({{host}}). Ett nytt försök hjälper inte."
+  },
+  {
+    "component": "server",
+    "key": ".errors.avbase.unrecognized",
+    "source": "The AVBase page structure wasn't recognized; it may be showing a verification check",
+    "before": "AVBase sidstrukturen var inte erkänd; det kan visa en kontrollkontroll",
+    "after": "Sidstrukturen hos AVBase kändes inte igen. Sidan kan visa en verifieringskontroll."
+  },
+  {
+    "component": "server",
+    "key": ".errors.dmm.unrecognizedCode",
+    "source": "Couldn't recognize a code that can be looked up on DMM",
+    "before": "Kunde inte känna igen en kod som kan ses upp på DMM",
+    "after": "Kunde inte känna igen någon kod att slå upp på DMM"
+  },
+  {
+    "component": "server",
+    "key": ".errors.dmm.notWorkJson",
+    "source": "DMM didn't return video JSON",
+    "before": "DMM återvände inte video JSON",
+    "after": "DMM returnerade inte video-JSON"
+  },
+  {
+    "component": "server",
+    "key": ".errors.dmm.notListJson",
+    "source": "DMM didn't return a video list JSON",
+    "before": "DMM återvände inte en videolista JSON",
+    "after": "DMM returnerade inte en videolista i JSON-format"
+  },
+  {
+    "component": "server",
+    "key": ".errors.base.cloudflareUpdateCookie",
+    "source": "{{label}} requires Cloudflare verification. Update the cookie in fetch settings",
+    "before": "{{label}} kräver Cloudflare-verifiering. Uppdatera cookien i fetchinställningar",
+    "after": "{{label}} kräver Cloudflare-verifiering. Uppdatera cookien i hämtningsinställningarna."
+  },
+  {
+    "component": "server",
+    "key": ".errors.r18dev.notWorkJson",
+    "source": "r18.dev didn't return video JSON",
+    "before": "R18.dev återvände inte video JSON",
+    "after": "r18.dev returnerade inte video-JSON"
+  },
+  {
+    "component": "server",
+    "key": ".errors.fc2ppvdb.ageGate",
+    "source": "{{label}} redirected to the age check page, and the browser didn't get past it",
+    "before": "{{label}} omdirigerad till ålderskontrollsidan, och webbläsaren kom inte förbi den",
+    "after": "{{label}} omdirigerades till ålderskontrollsidan och webbläsaren kom inte förbi den"
+  },
+  {
+    "component": "server",
+    "key": ".errors.javten.translatedPage",
+    "source": "{{label}} returned a translated page; only the original Japanese page is accepted",
+    "before": "{{label}} returneras en översatt sida; endast den ursprungliga japanska sidan accepteras.",
+    "after": "{{label}} returnerade en översatt sida. Bara den japanska originalsidan godtas."
+  },
+  {
+    "component": "server",
+    "key": ".errors.javbus.ageGate",
+    "source": "JavBus didn't return a video page; it's most likely the age check page. Paste the cookie from your browser for JavBus in fetch settings",
+    "before": "JavBus återvände inte en videosida; det är troligtvis ålderskontrollsidan. Klistra på cookien från din webbläsare för JavBus i fetchinställningar",
+    "after": "JavBus returnerade ingen videosida. Det är troligen ålderskontrollsidan. Klistra in cookien för JavBus från webbläsaren i hämtningsinställningarna."
+  },
+  {
+    "component": "server",
+    "key": ".errors.javdb.budgetExceeded",
+    "source": "The JavDB metadata lookup reached its limit",
+    "before": "JavDB metadatauppslag nådde sin gräns",
+    "after": "Uppslaget av metadata från JavDB nådde sin gräns"
+  },
+  {
+    "component": "server",
+    "key": ".errors.onepondo.unrecognizedCode",
+    "source": "This code isn't in {{label}} format",
+    "before": "Den här koden finns inte i {{label}} format format format",
+    "after": "Koden har inte formatet för {{label}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.onepondo.notFound",
+    "source": "{{label}} doesn't have this video",
+    "before": "{{label}} Har inte denna video",
+    "after": "{{label}} har inte den här videon"
+  },
+  {
+    "component": "server",
+    "key": ".errors.onepondo.notWorkJson",
+    "source": "{{label}} didn't return video JSON",
+    "before": "{{label}} Har inte återvänt video JSON",
+    "after": "{{label}} returnerade inte video-JSON"
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.notInSearch",
+    "source": "No exact video table row was found in the wiki search results",
+    "before": "Ingen exakt videobordsrad hittades i wiki sökresultaten",
+    "after": "Ingen exakt matchande rad i videotabellen hittades i wikisökresultaten"
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.notInEntries",
+    "source": "No video entry with this exact code was found in the wiki search results",
+    "before": "Ingen videoinmatning med denna exakta kod hittades i wiki sökresultaten",
+    "after": "Ingen videopost med exakt den här koden hittades i wikisökresultaten"
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.conflictingRows",
+    "source": "The wiki has conflicting rows for this exact code; review the original page",
+    "before": "Wiki har motstridiga rader för denna exakta kod; granska den ursprungliga sidan",
+    "after": "Wikin har motstridiga rader för exakt den här koden. Granska originalsidan."
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.budgetStopped",
+    "source": "Wiki requests for this batch stopped or reached the limit",
+    "before": "Wiki-förfrågningar om denna sats stoppade eller nådde gränsen",
+    "after": "Wikibegärandena för den här omgången stoppades eller nådde gränsen"
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.networkFailed",
+    "source": "The wiki network request failed",
+    "before": "Wiki-nätverksbegäran misslyckades",
+    "after": "Nätverksbegäran till wikin misslyckades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.requestTimedOut",
+    "source": "The wiki request timed out",
+    "before": "wiki-begäran lämnade ut",
+    "after": "Tidsgränsen för wikibegäran överskreds"
+  },
+  {
+    "component": "server",
+    "key": ".errors.seesaa.botCheckFailed",
+    "source": "The wiki bot check wasn't passed",
+    "before": "wiki bot check inte passerade",
+    "after": "Botkontrollen på wikin klarades inte"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.refusedWithStatus",
+    "source": "{{message}} ({{reason}}, HTTP {{status}})",
+    "before": "{{message}} ({{reason}}HTTP {{status}})",
+    "after": "{{message}} ({{reason}}, HTTP {{status}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.notFound",
+    "source": "{{label}} doesn't have this code ({{reason}})",
+    "before": "{{label}} Har inte den här koden (eller inte den här koden){{reason}})",
+    "after": "{{label}} har inte den här koden ({{reason}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.unavailable",
+    "source": "Metadata not found on {{label}} ({{reason}})",
+    "before": "Metadata som inte finns på {{label}} ({{reason}})",
+    "after": "Metadata hittades inte på {{label}} ({{reason}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.unavailableWithStatus",
+    "source": "Metadata not found on {{label}} ({{reason}}, HTTP {{status}})",
+    "before": "Metadata som inte finns på {{label}} ({{reason}}HTTP {{status}})",
+    "after": "Metadata hittades inte på {{label}} ({{reason}}, HTTP {{status}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.unavailableDetail",
+    "source": "Metadata not found on {{label}} ({{reason}}): {{detail}}",
+    "before": "Metadata som inte finns på {{label}} ({{reason}}): {{detail}}",
+    "after": "Metadata hittades inte på {{label}} ({{reason}}): {{detail}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.unavailableWithStatusDetail",
+    "source": "Metadata not found on {{label}} ({{reason}}, HTTP {{status}}): {{detail}}",
+    "before": "Metadata som inte finns på {{label}} ({{reason}}HTTP {{status}}): {{detail}}",
+    "after": "Metadata hittades inte på {{label}} ({{reason}}, HTTP {{status}}): {{detail}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.runtimeUnavailable",
+    "source": "The amane runtime isn't available",
+    "before": "Amane runtime är inte tillgänglig",
+    "after": "Körmiljön för amane är inte tillgänglig"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.bridgeMissing",
+    "source": "The amane bridge isn't installed. Rebuild it on the Sources page, or place it at {{python}}",
+    "before": "Amane bridge är inte installerad. Bygg den på sidan Källor, eller placera den på {{python}}",
+    "after": "amane-bryggan är inte installerad. Bygg om den på sidan Källor eller placera den på {{python}}."
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.bridgeScriptMissing",
+    "source": "The amane bridge script is missing: {{path}}",
+    "before": "Amane bridge script saknas: {{path}}",
+    "after": "Skriptet för amane-bryggan saknas: {{path}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.stdioDecode",
+    "source": "amane bridge encoding error (bridge_stdio_decode, {{code}}, {{sites}}, runtime={{runtime}}, expected=utf-8, bytes={{bytes}}, offset={{start}}:{{end}}, sha256={{sha256}})",
+    "before": "amane bridge kodningsfel (bridge_stdio_decode, {{code}}, {{sites}}, runtime ={{runtime}}, förväntad =utf-8, byte ={{bytes}}, offset={{start}}:{{end}}Sha256={{sha256}})",
+    "after": "Kodningsfel i amane-bryggan (bridge_stdio_decode, {{code}}, {{sites}}, runtime={{runtime}}, expected=utf-8, bytes={{bytes}}, offset={{start}}:{{end}}, sha256={{sha256}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.bridgeTimeout",
+    "source": "The amane bridge query timed out",
+    "before": "Amane bridge query ställde ut",
+    "after": "Tidsgränsen för frågan till amane-bryggan överskreds"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.bridgeNotJson",
+    "source": "The amane bridge returned non-JSON output: {{detail}}",
+    "before": "Amane bridge återvände icke-JSON-utgången: {{detail}}",
+    "after": "amane-bryggan returnerade utdata som inte är JSON: {{detail}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.bridgeFailed",
+    "source": "The amane bridge query failed (exit {{exitCode}})",
+    "before": "Amane bridge query misslyckades (utgång {{exitCode}})",
+    "after": "Frågan till amane-bryggan misslyckades (exitkod {{exitCode}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.dateIdentityUnconfirmed",
+    "source": "Could not confirm that date-based code {{code}} from {{label}} matches the local video. Check the release code and label.",
+    "before": "Kunde inte bekräfta den datumbaserade koden {{code}} Från {{label}} matchar den lokala videon. Kontrollera släppkod och etikett.",
+    "after": "Det gick inte att bekräfta att den datumbaserade koden {{code}} från {{label}} stämmer med den lokala videon. Kontrollera utgåvekoden och etiketten."
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.productMismatch",
+    "source": "The item returned by {{label}} isn't {{code}}: content_id={{contentId}}",
+    "before": "Objektet returneras av {{label}} är inte {{code}}Innehåll_id={{contentId}}",
+    "after": "Objektet som {{label}} returnerade är inte {{code}}: content_id={{contentId}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.preparing",
+    "source": "The amane runtime is being prepared. Try again later",
+    "before": "Amane runtime förbereds igen senare.",
+    "after": "Körmiljön för amane förbereds. Försök igen senare."
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.manifestUnreadable",
+    "source": "Can't read the amane bridge manifest: {{error}}",
+    "before": "Kan inte läsa amane bridge manifest: {{error}}",
+    "after": "Kan inte läsa manifestet för amane-bryggan: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.uvMissing",
+    "source": "uv wasn't found. Install uv, then rebuild the amane bridge",
+    "before": "uv hittades inte. Installera uv, bygg sedan om amane bron",
+    "after": "uv hittades inte. Installera uv och bygg sedan om amane-bryggan."
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.rebuildTimeout",
+    "source": "Rebuilding the amane bridge didn't finish within {{timeout}} seconds",
+    "before": "Ombyggnad av amanebron slutade inte inom {{timeout}} sekunder",
+    "after": "Ombyggnaden av amane-bryggan slutfördes inte inom {{timeout}} sekunder"
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.installIncomplete",
+    "source": "The amane install is incomplete: the runtime has no usable package metadata",
+    "before": "Amane-installationen är ofullständig: körtiden har ingen användbar paketmetadata",
+    "after": "amane-installationen är ofullständig. Körmiljön saknar användbara paketmetadata."
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.selfCheckFailed",
+    "source": "The amane runtime failed its self-check. Reinstall it on the Sources page",
+    "before": "Amane runtime misslyckades med sin självkontroll. Installera den på sidan Källor",
+    "after": "amanes körmiljö klarade inte självkontrollen. Installera om den på sidan Källor."
+  },
+  {
+    "component": "server",
+    "key": ".errors.metadataAmane.selfCheckUnfinished",
+    "source": "The amane runtime self-check didn't finish. Try again on the Sources page",
+    "before": "Den amane runtime självkontrollen slutade inte igen på sidan Källor",
+    "after": "Självkontrollen av amanes körmiljö slutfördes inte. Försök igen på sidan Källor."
+  },
+  {
+    "component": "server",
+    "key": ".errors.performerAliasFollowup.requestsUsedUp",
+    "source": "This item's request limit is used up",
+    "before": "Detta objekts begäran gräns används upp",
+    "after": "Gränsen för begäranden för det här objektet har nåtts"
+  },
+  {
+    "component": "server",
+    "key": ".errors.performerAliasFollowup.rateLimited",
+    "source": "The source is rate limiting requests (429)",
+    "before": "Källan är räntebegränsningsförfrågningar (429)",
+    "after": "Källan begränsar antalet begäranden (429)"
+  },
+  {
+    "component": "server",
+    "key": ".errors.performerAliasFollowup.refused",
+    "source": "The source refused access or requires a bot check",
+    "before": "Källan vägrade åtkomst eller kräver en bot check",
+    "after": "Källan nekade åtkomst eller kräver en botkontroll"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.locatorUnreadable",
+    "source": "Can't read the data directory location {{locator}}: {{error}}",
+    "before": "Kan inte läsa datakatalogen plats {{locator}}: {{error}}",
+    "after": "Kan inte läsa datakatalogens plats {{locator}}: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.locatorInvalid",
+    "source": "The data directory location is invalid or loops back: {{locator}}",
+    "before": "Datakatalogen plats är ogiltig eller slingor tillbaka: {{locator}}",
+    "after": "Datakatalogens plats är ogiltig eller leder tillbaka till sig själv: {{locator}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.locatorTooDeep",
+    "source": "The data directory location redirects more than eight times",
+    "before": "Datakatalogens plats omdirigerar mer än åtta gånger",
+    "after": "Datakatalogens plats omdirigerar fler än åtta gånger"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.notUtf8",
+    "source": "Can't read the settings file {{path}}: not UTF-8 encoded ({{error}})",
+    "before": "Kan inte läsa inställningsfilen {{path}}inte UTF-8 kodade (=){{error}})",
+    "after": "Kan inte läsa inställningsfilen {{path}} eftersom den inte är UTF-8-kodad ({{error}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.tomlSyntax",
+    "source": "Can't read the settings file {{path}}: TOML syntax error: {{error}}",
+    "before": "Kan inte läsa inställningsfilen {{path}}TOML syntaxfel: {{error}}",
+    "after": "Kan inte läsa inställningsfilen {{path}}: TOML-syntaxfel: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.notStringOrArray",
+    "source": "Can't read the settings file {{path}}: `{{key}}` must be a string or an array of strings",
+    "before": "Kan inte läsa inställningsfilen {{path}}: `{{key}}` måste vara en sträng eller en rad strängar",
+    "after": "Kan inte läsa inställningsfilen {{path}}: `{{key}}` måste vara en sträng eller en lista med strängar"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.emptyArrayItem",
+    "source": "Can't read the settings file {{path}}: the `{{key}}` array can't contain empty strings",
+    "before": "Kan inte läsa inställningsfilen {{path}}: den `{{key}}` array kan inte innehålla tomma strängar",
+    "after": "Kan inte läsa inställningsfilen {{path}}: listan `{{key}}` får inte innehålla tomma strängar"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.duplicatePaths",
+    "source": "Can't read the settings file {{path}}: the `{{key}}` array has duplicate paths",
+    "before": "Kan inte läsa inställningsfilen {{path}}: den `{{key}}` array har duplicerade vägar",
+    "after": "Kan inte läsa inställningsfilen {{path}}: listan `{{key}}` innehåller dubblerade sökvägar"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.unknownDirectories",
+    "source": "Can't read the settings file {{path}}: unknown keys in `directories`: {{keys}}",
+    "before": "Kan inte läsa inställningsfilen {{path}}Okända nycklar i `directories`: {{keys}}",
+    "after": "Kan inte läsa inställningsfilen {{path}}: okända nycklar i `directories`: {{keys}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.locationsWithoutPrefix",
+    "source": "Can't read the settings file {{path}}: these storage entries in `[media.locations]` have no directory prefix: {{keys}}",
+    "before": "Kan inte läsa inställningsfilen {{path}}Dessa lagringsposter i `[media.locations]` Har ingen katalogprefix: {{keys}}",
+    "after": "Kan inte läsa inställningsfilen {{path}}: dessa lagringsposter i `[media.locations]` saknar katalogprefix: {{keys}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.undeclaredMounts",
+    "source": "Can't read the settings file {{path}}: `[media.mounts]` has storage not declared in `[media.locations]`: {{keys}}",
+    "before": "Kan inte läsa inställningsfilen {{path}}: `[media.mounts]` har lagring inte deklarerats i `[media.locations]`: {{keys}}",
+    "after": "Kan inte läsa inställningsfilen {{path}}: `[media.mounts]` innehåller lagring som inte deklarerats i `[media.locations]`: {{keys}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.mountCountMismatch",
+    "source": "Can't read the settings file {{path}}: `[media.mounts] {{key}}` lists {{mounts}} media directories, but `[media.locations] {{key}}` lists {{prefixes}} database path prefixes. They pair up in order, so either use the same count or leave the entry empty",
+    "before": "Kan inte läsa inställningsfilen {{path}}: `[media.mounts] {{key}}` listor {{mounts}} mediekataloger, men `[media.locations] {{key}}` listor {{prefixes}} databasväg prefix. De parar upp i ordning, så antingen använda samma räkning eller lämna ingången tom",
+    "after": "Kan inte läsa inställningsfilen {{path}}: `[media.mounts] {{key}}` listar {{mounts}} mediekataloger, men `[media.locations] {{key}}` listar {{prefixes}} sökvägsprefix för databasen. De paras ihop i ordning. Använd samma antal eller lämna posten tom."
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.costInvalid",
+    "source": "Can't read the settings file {{path}}: `[media.costs]` only accepts free or metered",
+    "before": "Kan inte läsa inställningsfilen {{path}}: `[media.costs]` accepterar endast gratis eller mätt",
+    "after": "Kan inte läsa inställningsfilen {{path}}: `[media.costs]` godtar bara free eller metered"
+  },
+  {
+    "component": "server",
+    "key": ".errors.settingsFile.identityInvalid",
+    "source": "Can't read the settings file {{path}}: invalid library identity settings: {{error}}",
+    "before": "Kan inte läsa inställningsfilen {{path}}Ogiltiga biblioteksidentitetsinställningar: {{error}}",
+    "after": "Kan inte läsa inställningsfilen {{path}}: ogiltiga inställningar för biblioteksidentitet: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.pathConflict",
+    "source": "Several file records share the same normalized path (records {{ids}}): {{path}}. All records were kept; please review them. Other files continue processing",
+    "before": "Flera filposter delar samma normaliserade väg (inspelningar {{ids}}): {{path}}Alla poster hölls; vänligen granska dem. Andra filer fortsätter bearbetning",
+    "after": "Flera filposter delar samma normaliserade sökväg (poster {{ids}}): {{path}}. Alla poster behölls. Granska dem. Övriga filer bearbetas vidare."
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.unknownSource",
+    "source": "✗ Undeclared storage {{location}}; known in [media.locations]: {{known}}",
+    "before": "Odeklarerat lagringsutrymme {{location}}; känd i [media.locations]: {{known}}",
+    "after": "✗ Lagringen {{location}} är inte deklarerad. Kända i [media.locations]: {{known}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.unknownSourceNoneDeclared",
+    "source": "✗ Undeclared storage {{location}}; known in [media.locations]: (none in the settings file)",
+    "before": "Odeklarerat lagringsutrymme {{location}}; känd i [media.locations](ingen i inställningarna)",
+    "after": "✗ Lagringen {{location}} är inte deklarerad. Kända i [media.locations]: (inga i inställningsfilen)"
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.rootBelongsElsewhere",
+    "source": "✗ The scan directory doesn't match the storage: the database path prefixes of {{location}} are {{prefixes}}, but the directory to scan is {{root}} (it belongs to {{actual}})",
+    "before": "Skanningskatalogen matchar inte lagringen: databasvägens prefix {{location}} är {{prefixes}}Men katalogen att skanna är {{root}} (Det tillhör {{actual}})",
+    "after": "✗ Skanningskatalogen stämmer inte med lagringen: databassökvägens prefix för {{location}} är {{prefixes}}, men katalogen att skanna är {{root}} (den tillhör {{actual}})"
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.rootOutsideMedia",
+    "source": "✗ The scan directory doesn't match the storage: the database path prefixes of {{location}} are {{prefixes}}, but the directory to scan is {{root}} (not under any configured media directory)",
+    "before": "Skanningskatalogen matchar inte lagringen: databasvägens prefix {{location}} är {{prefixes}}Men katalogen att skanna är {{root}} (Inte under någon konfigurerad mediekatalog)",
+    "after": "Skanningskatalogen stämmer inte med lagringen: databassökvägens prefix för {{location}} är {{prefixes}}, men katalogen att skanna är {{root}} (inte under någon konfigurerad mediekatalog)"
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.noMounts",
+    "source": "✗ Storage {{location}} has no directory on this device, so the path {{path}} can't be converted. Configure the media directory in [media.mounts] first",
+    "before": "Förvaring {{location}} har ingen katalog på den här enheten, så vägen {{path}} Kan inte konverteras. Konfigurera mediekatalogen i [media.mounts] Först först",
+    "after": "✗ Lagringen {{location}} saknar katalog på den här enheten, så sökvägen {{path}} kan inte konverteras. Konfigurera först mediekatalogen i [media.mounts]."
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.outsideMounts",
+    "source": "✗ {{path}} isn't under the mount points {{mounts}} of storage {{location}}",
+    "before": "✗ {{path}} inte under monteringspunkterna {{mounts}} Förvaring {{location}}",
+    "after": "✗ {{path}} ligger inte under monteringspunkterna {{mounts}} för lagringen {{location}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.prefixWithoutMount",
+    "source": "✗ Database path prefix {{index}} of storage {{location}} has no matching directory on this device. Configure the media directories in [media.mounts] in the same order first",
+    "before": "Databasväg prefix {{index}} Förvaring {{location}} har ingen matchande katalog på den här enheten. Konfigurera mediekatalogerna i [media.mounts] i samma ordning först",
+    "after": "✗ Databassökvägens prefix {{index}} för lagringen {{location}} saknar motsvarande katalog på den här enheten. Konfigurera först mediekatalogerna i [media.mounts] i samma ordning."
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.checkpointMismatch",
+    "source": "The scan directory doesn't match the saved checkpoint. Check the mount settings",
+    "before": "Skanningskatalogen matchar inte den sparade checkpointen. Kontrollera monteringsinställningarna",
+    "after": "Skanningskatalogen stämmer inte med den sparade kontrollpunkten. Kontrollera monteringsinställningarna."
+  },
+  {
+    "component": "server",
+    "key": ".errors.scan.rootUnreadable",
+    "source": "✗ Can't list the scan directory {{root}} ({{error}}). Nothing was scanned, and no files were counted as missing",
+    "before": "Kan inte lista skanna katalogen {{root}} ({{error}}Ingenting skannades, och inga filer räknades som saknade",
+    "after": "✗ Kan inte lista skanningskatalogen {{root}} ({{error}}). Ingenting skannades och inga filer räknades som saknade."
+  },
+  {
+    "component": "server",
+    "key": ".errors.faceDetect.faceModelMissing",
+    "source": "Face model is missing: {{path}}",
+    "before": "Face modell saknas: {{path}}",
+    "after": "Ansiktsmodellen saknas: {{path}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.faceDetect.faceModelChecksum",
+    "source": "Face model checksum mismatch: expected {{expected}}, got {{actual}}",
+    "before": "Face model checksum missmatch: förväntat {{expected}}Fick {{actual}}",
+    "after": "Ansiktsmodellens kontrollsumma stämmer inte: förväntade {{expected}}, fick {{actual}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.faceDetect.matchModelMissing",
+    "source": "Face matching model is missing: {{path}}",
+    "before": "Face matching modell saknas: {{path}}",
+    "after": "Modellen för ansiktsmatchning saknas: {{path}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.faceDetect.matchModelFetchFailed",
+    "source": "Couldn't download the face matching model: {{error}}",
+    "before": "Kunde inte ladda ner ansiktet matchande modell: {{error}}",
+    "after": "Kunde inte hämta modellen för ansiktsmatchning: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.faceDetect.matchModelChecksum",
+    "source": "Face matching model checksum mismatch: expected {{expected}}, got {{actual}}",
+    "before": "Face matching modell checksum missmatch: förväntat {{expected}}Fick {{actual}}",
+    "after": "Kontrollsumman för modellen för ansiktsmatchning stämmer inte: förväntade {{expected}}, fick {{actual}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.catalogRules.codePatternsNotList",
+    "source": "Code recognition rules must be a list of regular expressions",
+    "before": "Regler för kodigenkänning måste vara en förteckning över regelbundna uttryck",
+    "after": "Regler för kodigenkänning måste vara en lista med reguljära uttryck"
+  },
+  {
+    "component": "server",
+    "key": ".errors.catalogRules.codePatternsTooMany",
+    "source": "At most {{limit}} code recognition rules are allowed",
+    "before": "högst {{limit}} Regler för kodigenkänning är tillåtna",
+    "after": "Högst {{limit}} regler för kodigenkänning är tillåtna"
+  },
+  {
+    "component": "server",
+    "key": ".errors.catalogRules.codePatternTooLong",
+    "source": "Rule {{index}} is longer than {{limit}} characters",
+    "before": "Regel {{index}} är längre än {{limit}} Karaktärer",
+    "after": "Regel {{index}} är längre än {{limit}} tecken"
+  },
+  {
+    "component": "server",
+    "key": ".errors.catalogRules.codePatternInvalid",
+    "source": "Rule {{index}} isn't a valid regular expression: {{error}}",
+    "before": "Regel {{index}} är inte ett giltigt regelbundet uttryck: {{error}}",
+    "after": "Regel {{index}} är inte ett giltigt reguljärt uttryck: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.reviewCsv.readFailed",
+    "source": "Couldn't read the review CSV {{path}} at line {{line}}: {{error}}",
+    "before": "Kunde inte läsa recensionen CSV {{path}} vid linje {{line}}: {{error}}",
+    "after": "Kunde inte läsa granskningsfilen {{path}} på rad {{line}}: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": ".errors.mediaIo.deadlinePassed",
+    "source": "The media read passed its deadline",
+    "before": "Medierna läste sin deadline",
+    "after": "Tidsgränsen för medieläsningen överskreds"
+  },
+  {
+    "component": "server",
+    "key": ".errors.mediaIo.readTimedOut",
+    "source": "Reading the media directory or companion files timed out and was skipped. You can retry",
+    "before": "Läsa mediekatalogen eller följeslagare filer ut och hoppades över. Du kan gå tillbaka.",
+    "after": "Tidsgränsen för läsning av mediekatalogen eller följeslagarfilerna överskreds. Läsningen hoppades över. Du kan försöka igen."
+  },
+  {
+    "component": "server",
+    "key": ".errors.mediaIo.readerFailed",
+    "source": "The media reader process didn't finish",
+    "before": "Media Reader-processen avslutades inte",
+    "after": "Processen för medieläsning slutfördes inte"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webStats.tasteReadStopped",
+    "source": "Taste reading stopped",
+    "before": "Smaka läsa stoppad",
+    "after": "Smakläsningen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webBatch.changedDuringQuarantine",
+    "source": "The file changed while it was being backed up",
+    "before": "Filen ändrades medan den backades upp",
+    "after": "Filen ändrades medan den säkerhetskopierades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webBatch.pathUnmapped",
+    "source": "The media path is not mapped to an accessible mount directory",
+    "before": "Mediabanan kartläggs inte till en tillgänglig fästkatalog",
+    "after": "Mediesökvägen är inte mappad till en tillgänglig monteringskatalog"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webBatch.purgingCannotRestore",
+    "source": "Items being permanently deleted can't be restored",
+    "before": "Artiklar som permanent raderas kan inte återställas",
+    "after": "Objekt som tas bort permanent kan inte återställas"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webFollow.checkStopped",
+    "source": "Follow check stopped",
+    "before": "Följ check stoppad",
+    "after": "Kontrollen av följda objekt stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webFollow.resolveStopped",
+    "source": "Follow source search stopped",
+    "before": "Följ källsökning stoppad",
+    "after": "Sökningen i följkällor stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webLinks.checkStopped",
+    "source": "Link check stopped",
+    "before": "Länkkontroll stoppad",
+    "after": "Länkkontrollen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webLinks.pruneStopped",
+    "source": "Link cleanup stopped",
+    "before": "Länk rensning stoppad",
+    "after": "Rensningen av länkar stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webMediaRepair.repairStopped",
+    "source": "Media repair stopped",
+    "before": "Media reparation stoppad",
+    "after": "Mediearbetet med reparation stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webMediaRepair.scanStopped",
+    "source": "Media check stopped",
+    "before": "Media check stoppad",
+    "after": "Mediekontrollen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webOrganize.rollbackStopped",
+    "source": "Organize rollback stopped",
+    "before": "Organisera rollback stoppad",
+    "after": "Återställningen av organiseringen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webOrganize.stopped",
+    "source": "Organizing stopped",
+    "before": "Organisera stoppad",
+    "after": "Organiseringen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webResourceSync.cacheCleanupStopped",
+    "source": "Cache cleanup stopped",
+    "before": "Cache rensning stoppad",
+    "after": "Cacherensningen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webResourceSync.cleanupStopped",
+    "source": "Resource cleanup stopped",
+    "before": "Resursrengöring stoppad",
+    "after": "Resursrensningen stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webScraping.candidateChecksFailed",
+    "source": "The candidate covers failed the checks.",
+    "before": "Kandidaten täcker misslyckade kontrollerna.",
+    "after": "Kandidatbilderna klarade inte kontrollerna."
+  },
+  {
+    "component": "server",
+    "key": ".errors.webScraping.noCoverCandidates",
+    "source": "The source returned no cover candidates for this code, so it can't tell whether an HD version exists.",
+    "before": "Källan returnerade inga cover-kandidater för den här koden, så det kan inte berätta om en HD-version finns.",
+    "after": "Källan returnerade inga omslagskandidater för den här koden och kan därför inte avgöra om en HD-version finns."
+  },
+  {
+    "component": "server",
+    "key": ".errors.webScraping.sourceAccessDenied",
+    "source": "The source denied access (HTTP {{status}}). Check the sign-in or source verification status.",
+    "before": "Källan nekad åtkomst (HTTP) {{status}}Kontrollera inloggnings- eller källverifieringsstatus.",
+    "after": "Källan nekade åtkomst (HTTP {{status}}). Kontrollera inloggningen eller källans verifieringsstatus."
+  },
+  {
+    "component": "server",
+    "key": ".errors.webScraping.sourceConnectionFailed",
+    "source": "Couldn't connect to the source, so the cover comparison didn't finish. Check the source connection settings.",
+    "before": "Kunde inte ansluta till källan, så omslagsjämförelsen slutade inte. Kontrollera källanslutningsinställningarna.",
+    "after": "Kunde inte ansluta till källan, så omslagsjämförelsen slutfördes inte. Kontrollera anslutningsinställningarna för källan."
+  },
+  {
+    "component": "server",
+    "key": ".errors.webScraping.unusableCandidate",
+    "source": "The candidate covers failed the checks: the image wasn't found, couldn't be decoded, or is narrower than 700px.",
+    "before": "Kandidaten täcker misslyckade kontrollerna: bilden hittades inte, kunde inte avkodas, eller är smalare än 700px.",
+    "after": "Omslagskandidaterna klarade inte kontrollerna. Bilden hittades inte, kunde inte avkodas eller är smalare än 700 px."
+  },
+  {
+    "component": "server",
+    "key": ".errors.webWants.scrapeStopped",
+    "source": "Wanted metadata task stopped",
+    "before": "Önskad metadatauppgift slutade",
+    "after": "Metadatauppgiften för önskat innehåll stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webWants.searchStopped",
+    "source": "Wanted resource search stopped",
+    "before": "Önskad resurssökning stoppad",
+    "after": "Resurssökningen för önskat innehåll stoppades"
+  },
+  {
+    "component": "server",
+    "key": ".errors.webTasks.runMissing",
+    "source": "Task run {{run_id}} does not exist",
+    "before": "Task run {{run_id}} existerar inte",
+    "after": "Uppgiftskörningen {{run_id}} finns inte"
+  },
+  {
+    "component": "server",
+    "key": ".errors.previews.snapshotUnavailable",
+    "source": "Preview frame files are missing",
+    "before": "Förhandsgranska ramfiler saknas",
+    "after": "Bildrutefilerna för förhandsgranskningen saknas"
+  },
+  {
+    "component": "server",
+    "key": ".errors.previews.snapshotChanged",
+    "source": "Preview frames changed while generating the preview. Try again",
+    "before": "Förhandsgranskningsramar ändrades samtidigt som man genererar förhandsgranskningen. Försök igen",
+    "after": "Bildrutorna ändrades medan förhandsgranskningen skapades. Försök igen."
+  },
+  {
+    "component": "server",
+    "key": ".errors.previews.snapshotTooDark",
+    "source": "Preview frames are too dark for an avatar",
+    "before": "Förhandsgranskningsramar är för mörka för en avatar",
+    "after": "Bildrutorna är för mörka för en avatar"
+  },
+  {
+    "component": "server",
+    "key": ".errors.previews.avatarSnapshotChanged",
+    "source": "Preview frames changed while generating the avatar. Try again",
+    "before": "Förhandsgranskningsramar ändrades samtidigt som man genererar avatar. Försök igen",
+    "after": "Bildrutorna ändrades medan avataren skapades. Försök igen."
   }
 ]
