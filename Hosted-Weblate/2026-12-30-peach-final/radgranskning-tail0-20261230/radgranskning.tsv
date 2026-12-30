@@ -1,0 +1,151 @@
+id	nyckel	kinesiska	engelska	svenska
+238900514	npm_ci.description	安装锁定的 npm 依赖，仅对明确的临时下载错误有限重试。	Install the locked npm dependencies, retrying a few times only on clear transient download errors.	Installera de låsta npm-beroendena och försök några gånger igen bara vid tydliga tillfälliga hämtningsfel.
+238900515	npm_ci.retrying	npm 依赖下载中断，保留已校验缓存重试：{{attempt}}/3	npm dependency download interrupted; retrying with the verified cache kept: {{attempt}}/3	Hämtningen av npm-beroenden avbröts. Försöker igen med verifierad cache kvar: {{attempt}}/3
+238900516	npm_audit.description	按漏洞严重性判定 npm 审计，仅为临时网络错误退避重试。	Judge the npm audit by vulnerability severity, backing off and retrying only on transient network errors.	Bedöm npm-granskningen efter sårbarheternas allvarlighetsgrad. Vänta och försök igen bara vid tillfälliga nätverksfel.
+238900517	npm_audit.notJsonObject	审计结果不是 JSON 对象	The audit result is not a JSON object	Granskningsresultatet är inget JSON-objekt
+238900518	npm_audit.timedOut	npm audit 第 {{attempt}} 次超时	npm audit timed out (attempt {{attempt}})	npm audit tog för lång tid (försök {{attempt}})
+238900519	generate_brand_assets.smallOnlyHelp	source 是已生成的 1024 方形 peach-logo.png，只重出小图	source is an already generated 1024 square peach-logo.png; only re-render the small images	Källan är en redan skapad kvadratisk peach-logo.png på 1024 pixlar. Återge bara de små bilderna på nytt.
+238900520	machine_lock.description	"占满整机测试名额运行一条命令，结束后释放。
+
+本机 CI runner 的构建、冒烟与镜像作业用它和本机测试排同一组名额（`scripts/test_slots.py`，ADR-0172），像全量一样取满全部名额；
+命令里再调用测试入口时，入口看到名额已被父进程持有，不会再排一次。
+
+用法：python scripts/machine_lock.py [--wait 秒] -- 命令 参数...
+"	"Run one command while holding every machine-wide test slot, then release them.
+
+The local CI runner's build, smoke and image jobs use it to queue on the same slots as local tests (`scripts/test_slots.py`, ADR-0172), taking all of them like a full run;
+if the command calls the test entry again, the entry sees the slots are held by its parent and does not queue a second time.
+
+Usage: python scripts/machine_lock.py [--wait SECONDS] -- COMMAND ARGS...
+"	"Kör ett kommando med alla maskinens testplatser reserverade och släpp dem sedan.
+
+Den lokala CI-körarens bygg-, rök- och bildjobb använder detta för att köa till samma platser som lokala tester (`scripts/test_slots.py`, ADR-0172) och reserverar alla platser som vid en full körning.
+Om kommandot anropar testingången igen ser den att föräldraprocessen håller platserna och köar inte en gång till.
+
+Användning: python scripts/machine_lock.py [--wait SECONDS] -- COMMAND ARGS...
+"
+238900521	machine_lock.waitHelp	最多等多少秒；CI 作业时限内足够让本机一轮全量跑完	Maximum seconds to wait; within the CI job time limit this is enough for one full local run	Maximalt antal sekunder att vänta. Inom CI-jobbets tidsgräns räcker detta för en full lokal körning.
+238900522	machine_lock.commandMissing	缺少要运行的命令	No command to run	Inget kommando att köra
+238900523	commit_subject.badForm	提交主题「{{subject}}」须为 type(scope): 描述，如 {{example}}	"Commit subject ""{{subject}}"" must be type(scope): description, e.g. {{example}}"	"Incheckningsrubriken ""{{subject}}"" måste vara type(scope): description, t.ex. {{example}}"
+238900524	commit_subject.unknownType	提交主题「{{subject}}」的类型「{{type}}」不在清单，允许：{{allowed}}	"Commit subject ""{{subject}}"" uses type ""{{type}}"", which is not in the list. Allowed: {{allowed}}"	"Incheckningsrubriken ""{{subject}}"" använder typen ""{{type}}"", som saknas i listan. Tillåtna: {{allowed}}"
+238900525	version_bump.gitFailed	git {{command}} 失败：{{error}}	git {{command}} failed: {{error}}	git {{command}} misslyckades: {{error}}
+238900526	version_bump.readmeNoLinks	{{name}}: 没有 Release 下载直链	{{name}}: no Release download links	{{name}}: inga nedladdningslänkar till utgåvan
+238900527	version_bump.readmeStaleLinks	{{name}}: 下载直链版本 {{versions}} 不是 {{allowed}}；用 release_tag.py --point-readme --apply 换到当前版本	{{name}}: download links point to {{versions}}, not {{allowed}}; run release_tag.py --point-readme --apply to switch to the current version	{{name}}: nedladdningslänkar pekar på {{versions}}, inte {{allowed}}. Kör release_tag.py --point-readme --apply för att byta till aktuell version.
+238900528	version_bump.or	 或 	 or 	 eller 
+238900529	version_bump.noCommits	{{range}} 里没有提交，没有可发布的内容	{{range}} has no commits; nothing to release	{{range}} har inga incheckningar. Inget att ge ut.
+238900530	version_bump.devOnly	{{range}} 只碰了开发过程的文件，发布物与上一个标签相同	{{range}} only touches development files; the release would be the same as the previous tag	{{range}} berör bara utvecklingsprocessens filer. Utgåvans filer är oförändrade sedan föregående tagg.
+238900531	render_star_history.description	"按 GitHub 逐日 Star 记录生成 README 用的浅色与深色累计 Star 图。
+
+数据取自 `stargazers/history`：每周一条，`days` 是周日起的逐日新增。横轴从第一个
+Star 当天开始，到生成时刻为止；当前周里尚未到来的日子不画点。
+"	Render the light and dark cumulative star charts for the README from GitHub's daily star history.	"Rita ljusa och mörka diagram över ackumulerade stjärnor för README utifrån GitHubs dagliga stjärnhistorik.
+
+Data hämtas från `stargazers/history`. Varje post motsvarar en vecka och `days` anger antalet nya stjärnor per dag med början på söndagen.
+X-axeln går från dagen för den första stjärnan till tidpunkten då diagrammet skapas. Dagar i den innevarande veckan som ännu inte har inträffat ritas inte ut.
+"
+238900532	render_star_history.fetchFailed	读取 Star 历史失败：{{error}}	Could not read the star history: {{error}}	Kunde inte läsa stjärnhistoriken: {{error}}
+238900533	render_star_history.weekNotSevenDays	{{week}} 这一周的逐日记录不是 7 天	The daily record for the week of {{week}} does not have 7 days	Dagsposterna för veckan {{week}} omfattar inte 7 dagar
+238900534	render_star_history.empty	Star 历史里没有任何记录，拒绝生成空图	The star history has no records; refusing to render an empty chart	Stjärnhistoriken saknar poster. Vägrar rita ett tomt diagram.
+238900535	render_star_history.historyFileHelp	改读已保存的接口 JSON，不访问网络	Read a saved API JSON file instead of calling the network	Läs en sparad API-JSON-fil i stället för att anropa nätverket
+238900536	render_star_history.repoMissing	需要 --repo 或 GITHUB_REPOSITORY	--repo or GITHUB_REPOSITORY is required	--repo eller GITHUB_REPOSITORY krävs
+238900537	issue_intake.description	"外部 issue 的模板检查：让命令行和 API 提交的 issue 与网页模板提交的结果一致。
+
+网页「New issue」按模板提交时，即使删光模板文字也会带上模板的 Issue Type；用 `gh` 或 API
+提交则不经过模板。作者不是维护者的新 issue 均检查正文：含有某个模板的章节时保留已有类型，
+没有类型则补上那个模板的 Issue Type；缺少模板章节则关闭；按模板补齐章节后重开并补上类型，
+关闭时留下的提示评论折叠为「已过时」。GitHub 写操作由 `.github/workflows/issue-intake.yml` 完成，
+本脚本只输出 `keep`、`close`、`type <类型>`、`reopen <类型>` 或待折叠评论的 node ID。
+"	Template check for external issues, so issues filed from the CLI or API end up like those filed with the web templates. Prints keep, close, type <type>, reopen <type>, or the node IDs of notice comments to minimize; the GitHub writes are done by .github/workflows/issue-intake.yml.	"Kontrollera mallen för externa ärenden så att ärenden från kommandoraden och API:t behandlas som ärenden som skickas in via webbens mallar.
+
+När ett ärende skickas in via ”New issue” på webben får det mallens ärendetyp även om all malltext tas bort.
+Inskickning via `gh` eller API:t går däremot inte genom mallen. Kontrollera innehållet i alla nya ärenden vars författare inte är underhållare.
+Om innehållet har avsnitten från en mall behålls befintlig typ.
+Saknas typ läggs mallens ärendetyp till. Saknas mallavsnitten stängs ärendet. När avsnitten har kompletterats enligt mallen öppnas ärendet igen och typen läggs till.
+Kommentaren med anvisningar som lämnades när ärendet stängdes markeras som inaktuell. Skrivningarna till GitHub görs av `.github/workflows/issue-intake.yml`. Skriptet skriver bara ut `keep`, `close`, `type <typ>`, `reopen <typ>` eller nod-ID:t för en informationskommentar som ska minimeras.
+"
+238900538	issue_intake.eventHelp	GitHub issues 事件载荷文件	GitHub issues event payload file	Fil med GitHub-ärendets händelsedata
+238900539	issue_intake.noticeHelp	输出关闭时的说明	Print the notice posted when closing	Skriv ut förklaringen som används när ärendet stängs
+238900540	issue_intake.noticeIdsHelp	issue 评论列表文件；逐行输出要折叠的提示评论	Issue comment list file; prints, one per line, the notice comments to minimize	Fil med ärendekommentarer. Skriver ut informationskommentarerna som ska minimeras, en per rad.
+238900558	project_board.description	按 GitHub 事实同步项目状态、关联实现与已发布版本。默认只预览。	Sync project status, linked implementations and released versions from GitHub facts. Preview only by default.	Synkronisera projektstatus, länkade implementationer och utgivna versioner utifrån GitHub. Som standard visas bara en förhandsvisning.
+238900559	project_board.ghFailed	GitHub CLI 调用失败：{{stderr}} {{stdout}}	GitHub CLI call failed: {{stderr}} {{stdout}}	Anropet till GitHubs CLI misslyckades: {{stderr}} {{stdout}}
+238900560	project_board.cursorStuck	GitHub 分页游标没有前进	GitHub pagination cursor did not advance	GitHubs sidmarkör gick inte framåt
+238900561	project_board.ancestryFailed	提交归属验证失败	Could not verify commit ancestry	Kunde inte verifiera incheckningarnas härkomst
+238900562	project_board.aliasCycle	Issue 迁移映射存在循环	The issue transfer mapping has a cycle	Mappningen för ärendeöverföring har en cykel
+238900563	project_board.fieldMissing	看板缺少字段：{{field}}	The project board is missing a field: {{field}}	Projektöversikten saknar ett fält: {{field}}
+238900564	project_board.repositoryMismatch	仓库不匹配，拒绝同步项目	Repository mismatch; refusing to sync the project	Kodförråden matchar inte. Synkronisering av projektet nekas.
+238900565	poster_crop_boxes.description	给封面算正封取景框	Compute the front-cover crop box for covers	Beräkna beskärningsrutan för omslagets framsida
+238900566	poster_crop_boxes.redoHelp	无条件重算，不看边车是否还作数	Recompute unconditionally, even when the sidecar is still valid	Beräkna om ovillkorligen, även när sidofilen fortfarande är giltig
+238900567	poster_crop_boxes.applyHelp	真的写边车	Actually write the sidecars	Skriv sidofilerna på riktigt
+238900568	poster_crop_boxes.writingStart	封面 {{covers}} 张，待处理 {{todo}} 张（写入边车）	{{covers}} covers, {{todo}} to process (writing sidecars)	{{covers}} omslag, {{todo}} att bearbeta (skriver sidofiler)
+238900569	poster_crop_boxes.previewStart	封面 {{covers}} 张，待处理 {{todo}} 张（只看不写）	{{covers}} covers, {{todo}} to process (preview only)	{{covers}} omslag, {{todo}} att bearbeta (bara förhandsvisning)
+238900570	poster_crop_boxes.unreadable	[{{index}}/{{total}}] 读图失败 {{name}}	[{{index}}/{{total}}] Could not read image {{name}}	[{{index}}/{{total}}] Kunde inte läsa bilden {{name}}
+238900571	poster_crop_boxes.summary	折痕 {{fold}}，右半居中 {{ratio}}，居中正封 {{center}}，不裁 {{none}}，读图失败 {{unreadable}}	Fold {{fold}}, right-half center {{ratio}}, centered front {{center}}, no crop {{none}}, unreadable {{unreadable}}	Vikning {{fold}}, centrerad på höger halva {{ratio}}, centrerad framsida {{center}}, ingen beskärning {{none}}, oläsbara {{unreadable}}
+238900572	poster_crop_boxes.previewOnly	只看不写。加 --apply 才写边车；原图任何一档都不改。	Preview only. Add --apply to write sidecars; original images are never changed.	Bara förhandsvisning. Lägg till --apply för att skriva sidofiler. Originalbilderna ändras aldrig.
+238900573	detect_avatar_faces.description	给实体图算人脸位置，供圆头像取景	Locate faces in entity images for round avatar framing	Lokalisera ansikten i entitetsbilder för rund avatarbeskärning
+238900574	detect_avatar_faces.avatarsHelp	实体图目录（默认 generated/avatars）	Entity image directory (default generated/avatars)	Katalog för entitetsbilder (standard generated/avatars)
+238900575	detect_avatar_faces.redoHelp	重算已有的 sidecar	Recompute existing sidecars	Beräkna om befintliga sidofiler
+238900576	detect_avatar_faces.start	实体图 {{images}} 张，待处理 {{todo}} 张	{{images}} entity images, {{todo}} to process	{{images}} entitetsbilder, {{todo}} att bearbeta
+238900577	detect_avatar_faces.unreadable	[{{index}}/{{total}}] 读图失败 {{name}}	[{{index}}/{{total}}] Could not read image {{name}}	[{{index}}/{{total}}] Kunde inte läsa bilden {{name}}
+238900578	detect_avatar_faces.summary	检出 {{face}}（其中可取景 {{focus}}），未检出 {{none}}，读图失败 {{unreadable}}	Detected {{face}} ({{focus}} usable for framing), not detected {{none}}, unreadable {{unreadable}}	Upptäckta ansikten {{face}} (varav {{focus}} kan användas för inramning), inga upptäckta {{none}}, oläsbara bilder {{unreadable}}
+238900579	detect_avatar_faces.noneNote	未检出的维持几何居中，不影响显示。	Images without a detected face stay geometrically centered; display is unaffected.	Bilder utan upptäckt ansikte förblir geometriskt centrerade. Visningen påverkas inte.
+238900580	detect_cover_faces.description	给封面算人脸位置，供取景用	Locate faces in covers for framing	Lokalisera ansikten i omslag för inramning
+238900581	detect_cover_faces.redoHelp	重算已有的 sidecar	Recompute existing sidecars	Beräkna om befintliga sidofiler
+238900582	detect_cover_faces.start	封面 {{covers}} 张，待处理 {{todo}} 张	{{covers}} covers, {{todo}} to process	{{covers}} omslag, {{todo}} att bearbeta
+238900583	detect_cover_faces.unreadable	[{{index}}/{{total}}] 读图失败 {{name}}	[{{index}}/{{total}}] Could not read image {{name}}	[{{index}}/{{total}}] Kunde inte läsa bilden {{name}}
+238900584	detect_cover_faces.summary	检出 {{face}}，未检出 {{none}}，读图失败 {{unreadable}}	Detected {{face}}, not detected {{none}}, unreadable {{unreadable}}	Upptäckta ansikten {{face}}, inga upptäckta {{none}}, oläsbara bilder {{unreadable}}
+238900585	detect_cover_faces.noneNote	未检出的会退回固定取景，不影响显示。	Covers without a detected face fall back to the fixed framing; display is unaffected.	Omslag utan upptäckt ansikte använder den fasta inramningen. Visningen påverkas inte.
+238900586	prune_follow_compilations.description	清退已入库的跨作者合集条目。默认只列清单，`--apply` 才删。	Remove stored multi-creator compilation items. Lists them by default; deletes only with `--apply`.	Ta bort lagrade samlingsposter med flera kreatörer. Som standard listas de och raderas bara med `--apply`.
+238900587	prune_follow_compilations.dbHelp	当前账本路径	Current database path	Aktuell databassökväg
+238900588	prune_follow_compilations.reviewHelp	复核 CSV 的落盘位置	Where to write the review CSV	Plats för gransknings-CSV:n
+238900589	prune_follow_compilations.applyHelp	真的删除；缺省只列清单	Actually delete; lists only by default	Radera på riktigt. Som standard listas bara posterna.
+238900590	prune_follow_compilations.jsonHelp	机器可读输出	Machine-readable output	Maskinläsbara utdata
+238900591	prune_follow_compilations.row	{{visual}} 位画面作者（名单 {{credited}} 位）  {{source}}  {{title}}	{{visual}} on-screen creators ({{credited}} credited)  {{source}}  {{title}}	{{visual}} kreatörer i bild ({{credited}} angivna)  {{source}}  {{title}}
+238900592	prune_follow_compilations.removed	已删除 {{count}} 条，复核清单 {{review}}	Deleted {{count}} items; review list {{review}}	Raderade {{count}} poster. Granskningslista {{review}}.
+238900593	prune_follow_compilations.willRemove	将删除 {{count}} 条，复核清单 {{review}}	Would delete {{count}} items; review list {{review}}	Skulle radera {{count}} poster. Granskningslista {{review}}.
+238900594	prune_follow_compilations.backup	账本备份 {{backup}}	Database backup {{backup}}	Databassäkerhetskopia {{backup}}
+238900595	drop_stale_genre_candidates.description	摘掉 genre 还停在英文的资料候选	Drop metadata candidates whose genre is still in English	Ta bort metadatakandidater vars genre fortfarande är på engelska
+238900596	drop_stale_genre_candidates.applyHelp	真的改文件；默认只报数	Actually change the file; only reports counts by default	Ändra filen på riktigt. Som standard visas bara antalet.
+238900597	drop_stale_genre_candidates.found	候选 {{rows}} 行，其中 genre 停在英文的 {{stale}} 行	{{rows}} candidate rows, {{stale}} with genre still in English	{{rows}} kandidatrader, {{stale}} med genre fortfarande på engelska
+238900598	drop_stale_genre_candidates.scope	涉及资产 {{assets}} 个、英文词 {{words}} 个	{{assets}} assets and {{words}} English words affected	{{assets}} tillgångar och {{words}} engelska ord påverkas
+238900599	drop_stale_genre_candidates.backedUp	已备份 → {{backup}}	Backed up → {{backup}}	Säkerhetskopierade → {{backup}}
+238900600	drop_stale_genre_candidates.dropped	已摘掉。下一趟「只采集」会重抓这批片子的 genre。	Dropped. The next fetch-only run will fetch the genre for these videos again.	Borttaget. Nästa körning med enbart hämtning hämtar genren för videorna igen.
+238900601	drop_stale_genre_candidates.preview	这是预览：候选文件未改。确认后再加 --apply。	Preview only: the candidate file is unchanged. Add --apply once confirmed.	Bara förhandsvisning. Kandidatfilen är oförändrad. Lägg till --apply när det är bekräftat.
+238900602	fc2_cast_review.description	FC2 作品账本里已有的演员，与 fc2cmadb 那一栏对不上的，列成一张复核清单。	List FC2 videos whose performers in the database disagree with fc2cmadb as a review list.	Lista FC2-videor där medverkande i databasen skiljer sig från fc2cmadb för granskning.
+238900603	fc2_cast_review.dbHelp	账本路径（只读）	Database path (read-only)	Databassökväg (skrivskyddad)
+238900604	fc2_cast_review.snapshotsHelp	来源快照目录	Source snapshot directory	Katalog med källögonblicksbilder
+238900605	fc2_cast_review.offlineHelp	只看本机快照，不联网	Use local snapshots only, no network	Använd bara lokala ögonblicksbilder, inget nätverk
+238900606	fc2_cast_review.limitHelp	最多看几个番号，0 为不限	Maximum number of codes to check; 0 means no limit	Högsta antal koder att kontrollera. 0 betyder ingen gräns.
+238900607	fc2_cast_review.missesHelp	站上说没有的番号记在这里，一周内不再问	Codes the site says it does not have are recorded here and not asked again for a week	Koder som webbplatsen saknar registreras här och efterfrågas inte igen på en vecka
+238900608	fc2_cast_review.intervalHelp	两次联网询问之间停几秒	Seconds to wait between two network lookups	Sekunder att vänta mellan två nätverksuppslagningar
+238900609	fc2_cast_review.stopped	{{code}}：{{error}}	{{code}}: {{error}}	{{code}}: {{error}}
+238900618	research_archive.description	将已下载的研究 gzip 附件导入独立本机归档，汇总写入私有文件。	Import downloaded research gzip attachments into a separate local archive and write summaries to private files.	Importera hämtade gzip-bilagor för forskning till ett separat lokalt arkiv och skriv sammanfattningar till privata filer.
+238900619	research_archive.archiveHelp	显式指定的私有研究归档目录	Private research archive directory, given explicitly	Privat forskningsarkivkatalog, måste anges uttryckligen
+238900620	research_archive.importHelp	导入一份已下载的 gzip 附件	Import one downloaded gzip attachment	Importera en hämtad gzip-bilaga
+238900621	research_archive.receivedAtHelp	来源事件的附件接收时间，须含时区	When the source event's attachment was received; must include a time zone	När källhändelsens bilaga togs emot. Måste innehålla tidszon.
+238900622	research_archive.instanceHelp	来自来源事件 tag 的研究实例标识	Research instance ID from the source event tag	Forskningsinstansens ID från källhändelsens tagg
+238900623	research_archive.summaryHelp	将最新快照的作品与偏好汇总写入归档目录内 summary.json	Write a summary of videos and preferences from the latest snapshot to summary.json in the archive directory	Skriv en sammanfattning av videor och preferenser från den senaste ögonblicksbilden till summary.json i arkivkatalogen
+238900624	research_archive.deleteInstanceHelp	预演按实例删除，--apply 执行	Dry-run deleting by instance; --apply to execute	Provkör radering per instans. --apply genomför den.
+238900625	research_archive.pruneHelp	预演清除到期快照，--apply 执行	Dry-run removing expired snapshots; --apply to execute	Provkör borttagning av utgångna ögonblicksbilder. --apply genomför den.
+238900626	sign_release.description	"给发布目录的 `SHA256SUMS.txt` 写 Ed25519 签名，并用客户端的校验代码核对（ADR-0137）。
+
+私钥从标准输入读，一行一把（32 字节 seed 的 base64）；轮换期同时给新旧两把，签名文件各写一行。
+源码的 `PUBLIC_KEYS` 为空且没给私钥时跳过签名；公钥已随源码发出却没给私钥时拒绝发布，
+否则这一版起的客户端再也装不上新版本。`--generate-key` 供维护者生成正式密钥对。
+"	Write Ed25519 signatures for the release directory's `SHA256SUMS.txt` and check them with the client's verification code (ADR-0137). Private keys are read from standard input, one per line.	"Skriv Ed25519-signaturer för `SHA256SUMS.txt` i utgåvekatalogen och kontrollera dem med klientens verifieringskod (ADR-0137).
+
+Privata nycklar läses från standardindata, en per rad i base64-format (32 byte seed). Under nyckelbytet anges både den nya och den gamla nyckeln och varje signatur skrivs på en egen rad.
+Om `PUBLIC_KEYS` är tom i källkoden och ingen privat nyckel anges hoppas signeringen över. Om publika nycklar redan har distribuerats med källkoden men ingen privat nyckel anges avvisas utgåvan.
+Annars kan klienter från och med den här versionen inte längre installera nya versioner. Underhållare kan använda `--generate-key` för att skapa det officiella nyckelparet.
+"
+238900627	sign_release.privateKeyMissing	源码已带发布公钥，缺少签名私钥时不能发布	The source already ships release public keys; cannot release without a signing private key	Källkoden innehåller redan offentliga utgåvenycklar. Kan inte ge ut utan privat signeringsnyckel.
+238900628	sign_release.skipped	源码没有发布公钥，也没有签名私钥	The source has no release public key and no signing private key was given	Källkoden har ingen offentlig utgåvenyckel och ingen privat signeringsnyckel angavs
+238900629	sign_release.unknownKeys	签名私钥对应的公钥不在源码的 PUBLIC_KEYS 里：{{keys}}	The public keys for these signing private keys are not in the source's PUBLIC_KEYS: {{keys}}	De offentliga nycklarna för dessa privata signeringsnycklar finns inte i källkodens PUBLIC_KEYS: {{keys}}
+238900630	sign_release.keyFileExists	{{path}} 已存在，不覆盖已有私钥	{{path}} already exists; not overwriting an existing private key	{{path}} finns redan. Skriver inte över en befintlig privat nyckel.
+238900631	sign_release.sumsHelp	发布目录里的 SHA256SUMS.txt；私钥从标准输入读	SHA256SUMS.txt in the release directory; private keys are read from standard input	SHA256SUMS.txt i utgåvekatalogen. Privata nycklar läses från standardindata.
+238900632	sign_release.generateKeyHelp	生成新密钥对，私钥写进 PATH	Generate a new key pair and write the private key to PATH	Skapa ett nytt nyckelpar och skriv den privata nyckeln till PATH
+238900633	sign_release.failed	发布签名未完成：{{error}}	Release signing not completed: {{error}}	Signeringen av utgåvan slutfördes inte: {{error}}
+238900634	research_creator_identity_wikis.description	按页名查日本资料站，产出创作者身份清单	Look up Japanese wiki sites by page name and produce a creator identity list	Slå upp japanska wikisidor efter sidnamn och skapa en lista med kreatörsidentiteter
+238900635	research_creator_identity_wikis.outputHelp	身份清单 JSON	Identity list JSON	JSON med identitetslista
+238900636	research_creator_identity_wikis.entityHelp	只查这些实体，可重复	Only look up these entities; repeatable	Slå bara upp dessa entiteter. Kan anges flera gånger.
+238900637	research_creator_identity_wikis.cacheDirHelp	页缓存，缺省与补别名、查创作者身份两条后继共用	Page cache; by default shared with the alias and creator identity follow-ups	Sidcache. Som standard delas den med uppföljningarna för alias och kreatörsidentitet.
+238900638	research_creator_identity_wikis.cooldownRootHelp	来源冷却记录，缺省与服务共用	Source cooldown records; by default shared with the service	Poster om källornas väntetider. Delas som standard med tjänsten.
