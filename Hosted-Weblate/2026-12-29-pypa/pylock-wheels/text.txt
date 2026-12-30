@@ -1,0 +1,35 @@
+Se :ref:`pylock-packages-archive-hashes`.
+``[[packages.wheels]]``
+Används för att registrera paketets wheel-filer enligt :ref:`binary-distribution-format`.
+Verktyg MÅSTE stödja wheel-filer, både vid låsning och installation.
+``packages.wheels.name``
+**Obligatoriskt?**: nej, inte om den sista delen av :ref:`pylock-packages-wheels-path`/ :ref:`pylock-packages-wheels-url` skulle ge samma värde
+Filnamnet för filen i formatet :ref:`binary-distribution-format`.
+Om värdet anges har det företräde framför filnamnet i antingen :ref:`pylock-packages-wheels-url` eller :ref:`pylock-packages-wheels-path`.
+``packages.wheels.upload-time``
+``packages.wheels.url``
+``packages.wheels.path``
+``packages.wheels.size``
+``packages.wheels.hashes``
+``[[packages.attestation-identities]]``
+**Förebild**: :ref:`provenance-object`
+En registrering av attesteringarna för **varje** fil som registrerats för paketet.
+Verktyg BÖR inkludera de attesteringsidentiteter som hittats, om de finns tillgängliga.
+Publicerarspecifika nycklar ska inkluderas i tabellen oförändrade, alltså på översta nivån, enligt specifikationen i :ref:`index-hosted-attestations`.
+``packages.attestation-identities.kind``
+Den unika identiteten för den betrodda publiceraren.
+``[packages.tool]``
+Användningen liknar den för tabellen :ref:`pylock-tool` från :ref:`pyproject-toml-spec`, men gäller på paketversionsnivå i stället för på låsfilnivå. Tabellen på låsfilnivå är också tillgänglig via :ref:`pylock-tool`.
+Data som registreras i tabellen MÅSTE kunna kastas bort, alltså FÅR de INTE påverka installationen.
+``[tool]``
+Se :ref:`pylock-packages-tool`.
+Följande beskriver stegen för installation från en låsfil. Kraven är bindande, medan de allmänna stegen och deras ordning är förslag:
+Samla in de extra funktioner och beroendegrupper som ska installeras och ange dem i ``extras`` respektive ``dependency_groups`` för utvärdering av markörer.
+``extras`` BÖR som standard vara den tomma mängden.
+``dependency_groups`` BÖR som standard vara mängden som skapas från :ref:`pylock-default-groups`.
+Kontrollera om metadataversionen som anges av :ref:`pylock-lock-version` stöds. Ett fel eller en varning MÅSTE rapporteras efter vad som är lämpligt.
+Om :ref:`pylock-requires-python` anges, kontrollera att miljön som installationen gäller uppfyller kravet. Ett fel MÅSTE rapporteras om kravet inte uppfylls.
+Om :ref:`pylock-environments` anges, kontrollera att minst ett av miljömarkörsuttrycken är sant. Ett fel MÅSTE rapporteras om inget uttryck är sant.
+För varje paket som anges i :ref:`pylock-packages`:
+Om :ref:`pylock-packages-marker` anges, kontrollera om markören är uppfylld. Om den inte är det, gå vidare till nästa paket.
+Om :ref:`pylock-packages-requires-python` anges, kontrollera att kravet är uppfyllt. Ett fel MÅSTE rapporteras om det inte är det.
