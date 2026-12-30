@@ -1,0 +1,48 @@
+Nyckeln ”type” kan ha följande värden:
+Särskilda inställningar
+De flesta inställningarna i Midnight Commander kan ändras via menyerna. Några få kan bara ändras genom att redigera konfigurationsfilen.
+Dessa variabler kan anges i ~/.config/mc/ini:
+Som standard tömmer Midnight Commander skärmen innan ett kommando körs. Om du vill se kommandots utdata längst ned på skärmen redigerar du ~/.config/mc/ini och sätter clear_before_exec till 0.
+När du trycker på F3 på en katalog öppnar MC normalt katalogen. Om flaggan är 1 frågar MC först efter bekräftelse om du har markerat filer.
+Värdet anger hur många sekunder Midnight Commander väntar innan ett nytt anslutningsförsök till en FTP-server som nekade inloggning. Om värdet är noll görs inget nytt försök.
+Anger hur många skärmuppdateringar som högst får hoppas över i den interna filvisaren. Normalt spelar värdet liten roll eftersom koden automatiskt anpassar antalet efter hur snabbt tangenttryckningarna kommer. På mycket långsamma datorer eller terminaler med snabb tangentupprepning kan ett högt värde dock ge ryckiga uppdateringar.
+Värdet 10 för max_dirt_limit verkar fungera bäst och är standardvärdet.
+Styr om musrullning i den interna filvisaren sker sida för sida eller rad för rad.
+Tillåt särskild hantering av ”+”, ”-” och ”*” på kommandoraden för att markera, avmarkera och invertera markeringen bara när raden är tom. Då behöver du inte citera tecknen mitt på kommandoraden. När raden inte är tom kan de inte användas för att ändra markeringen.
+Variabeln fungerar bara om stödet för underskal inte används. När du trycker på C-o för att återgå till användarskärmen får du ett nytt skal om variabeln är satt. Annars återgår du till Midnight Commander genom att trycka på valfri tangent.
+Ändra tidsformatet för datum som ligger mindre än sex månader från nu. Se manualsidan för strftime eller date för formatspecifikationen.
+Ändra tidsformatet för datum som är äldre än sex månader eller ligger i framtiden. Se manualsidan för strftime eller date för formatspecifikationen.
+Om flaggan är satt fungerar Home och End något annorlunda i panelerna. I stället för att flytta markeringen till första respektive sista filen gör de följande:
+Home går till mittraden om markeringen är nedanför den. Annars går den till översta raden, om den inte redan står där.
+End fungerar på motsvarande sätt nedåt. Den går till mittraden om markeringen är ovanför den, annars till nedersta raden om den inte redan står där.
+Om variabeln är aktiverad (standard) körs kommandot file för att matcha filtyperna i mc.ext\&.
+Om variabeln är aktiverad (inaktiverad som standard) läses den andra panelen automatiskt om med innehållet i den valda katalogen när du bläddrar i en trädpanel.
+Variabeln anger hur länge en katalogpost i cachen gäller, i sekunder. Standardvärdet är 900 sekunder.
+Variabeln innehåller sökvägen och eventuella alternativ till ett externt urklippsverktyg, till exempel xclip, som läser text från en fil till X-urvalet. Exempel:
+Variabeln innehåller sökvägen och eventuella alternativ till ett externt urklippsverktyg, till exempel xclip, som skriver urvalet till standardutmatningen. Exempel:
+Alternativet låter kommandot enca automatiskt identifiera teckenkodningen i textfiler i den interna visaren och redigeraren. Giltiga värden kan hämtas med kommandot `enca --list languages | cut -d : -f1`. Alternativet måste finnas i avsnittet [Misc].
+Terminaldatabaser
+Med Midnight Commander kan du korrigera systemets terminaldatabas utan root-behörighet. Programmet söker i systemets initieringsfil mc.lib i bibliotekskatalogen för Midnight Commander och i ~/.config/mc/ini efter avsnittet ”terminal:your-terminal-name” och därefter ”terminal:general”. Varje rad i avsnittet innehåller en tangentsymbol, ett likhetstecken och tangentens definition. Använd specialformen \ee för escapetecknet och ^x för Ctrl-x.
+Det innebär att Ctrl-Alt-vänster skickar kontrollsekvensen \ee[[1;6D och att Midnight Commander därför tolkar ”\ee[[1;6D” som Ctrl-Alt-vänster.
+Tangentens symbol I<complete> representerar kontrollsekvenserna som startar komplettering med Alt-Tab. Du kan definiera andra tangenter för samma uppgift.
+De fullständiga sökvägarna nedan kan variera mellan installationer. De påverkas också av miljövariabeln MC_DATADIR. Om den är satt används dess värde i stället för @prefix@/share/mc i sökvägarna nedan.
+Den systemgemensamma standardfilen för ändelser.
+Användarens egen fil för ändelser samt visnings- och redigeringskonfiguration. Om den finns ersätter den de systemgemensamma filernas innehåll.
+Systemgemensam standardkonfiguration för Midnight Commander, som bara används om användarens egen fil ~/.config/mc/ini saknas.
+Globala inställningar för Midnight Commander. Inställningarna påverkar alla användare, oavsett om de har ~/.config/mc/ini eller inte. För närvarande läses bara terminalinställningar från mc.lib.
+Användarens egen konfiguration. Om filen finns läses konfigurationen härifrån i stället för från den systemgemensamma startfilen.
+Filen innehåller tipsen som programmet visar.
+Filen innehåller den systemgemensamma standardmenyn för program.
+Användarens egen programmeny. Om filen finns används den i stället för den systemgemensamma programmenyn.
+Kataloglistan för funktionerna för katalogträd och trädvy.
+Lokal användardefinierad meny. Om filen finns används den i stället för programmets meny i hemkatalogen eller den systemgemensamma menyn.
+Midnight Commanders webbplats:
+	http://www.midnight-commander.org/
+
+Författare och bidragsgivare finns angivna i filen AUTHORS i källkodspaketet.
+Se filen TODO i distributionen för information om återstående arbete.
+Om du vill rapportera ett problem med programmet kan du skicka e-post till mc-devel@gnome.org.
+Ange en detaljerad beskrivning av felet, programmets version (I<mc -V> visar den) och operativsystemet. Om programmet kraschar får du gärna bifoga en stackspårning.
+Tryck på F5 för att öppna en dialogruta där du kan kopiera den valda filen, eller de markerade filerna om några är markerade, till den angivna katalogen eller det angivna filnamnet. Som standard används katalogen i den andra panelen. Utrymme för målfilen kan reserveras i förväg beroende på konfigureringsalternativet preallocate_space. Avbryt med C-c eller ESC. För källmasken (vanligen * eller ^\e(.*\e)$ beroende på alternativet Use shell patterns) och jokertecken i målet, se Mask copy/rename\&.
+Om ditt skal innehåller definitioner för 256 färger ska nyckeln ”256colors” sättas till TRUE i avsnittet [skin].
+Kommandot reread läser om katalogens fillista. Det är användbart om andra processer har skapat eller tagit bort filer.
