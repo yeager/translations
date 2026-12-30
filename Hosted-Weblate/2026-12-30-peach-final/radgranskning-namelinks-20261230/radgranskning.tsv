@@ -1,0 +1,79 @@
+id	nyckel	kinesiska	engelska	svenska
+238900394	link_performer_name_variants.evidence	{{code}} 上 {{keep_source}} 与 {{alias_source}} 给的是同一组人，只有这一个写法不同	On {{code}}, {{keep_source}} and {{alias_source}} list the same people; only this one spelling differs	För {{code}} listar {{keep_source}} och {{alias_source}} samma personer. Bara den här stavningen skiljer sig.
+238900395	link_performer_name_variants.description	把复核候选里同一位出演者的另一个艺名登记成别名	Add another stage name of the same performer from review candidates as an alias	Lägg till ett annat artistnamn som alias för samma medverkande utifrån granskningskandidaterna
+238900396	link_performer_name_variants.helpCandidateRoot	复核候选目录；缺省用本机默认位置	Review candidate directory; defaults to this device's usual location	Katalog för granskningskandidater. Som standard enhetens vanliga plats.
+238900397	link_performer_name_variants.found	可登记的别名 {{count}} 条，复核 CSV：{{path}}	{{count}} aliases to add, review CSV: {{path}}	{{count}} alias att lägga till, gransknings-CSV: {{path}}
+238900398	link_performer_name_variants.row	    {{alias}}（{{alias_source}}） -> 实体 {{keep_id}} {{keep_name}}（{{keep_source}}）  {{evidence}}	    {{alias}} ({{alias_source}}) -> entity {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}	    {{alias}} ({{alias_source}}) -> entitet {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}
+238900399	link_performer_name_variants.contested	  交人工：{{alias}} 被多条实体认领，一条都不写	  For review: {{alias}} is claimed by several entities; none written	  För granskning: flera entiteter gör anspråk på {{alias}}. Inget skrevs.
+238900400	link_performer_name_variants.dryRun	  未写 ledger（加 --apply --backup 才写）	  Database not written (add --apply --backup to write)	  Databasen skrevs inte. Lägg till --apply --backup för att skriva.
+238900401	link_performer_name_variants.backedUp	  已备份到 {{path}}	  Backed up to {{path}}	  Säkerhetskopierade till {{path}}
+238900402	link_performer_name_variants.written	  新登记别名 {{count}} 条	  Added {{count}} aliases	  Lade till {{count}} alias
+238900403	link_performer_name_variants.countEntities	performer 实体	performer entities	entiteter för medverkande
+238900404	link_performer_name_variants.countAliases	performer 别名	performer aliases	alias för medverkande
+238900405	link_performer_name_variants.changed	  <-- 变化	  <-- changed	  <-- ändrad
+238900406	link_performer_name_variants.foreignKeyViolations	  foreign_key_check 违规 {{count}} 条	  foreign_key_check violations: {{count}}	  överträdelser av foreign_key_check: {{count}}
+238901057	resync_performer_agency.performersWithAgency	有事务所的女优	actresses_with_agency	actresses_with_agency
+238901059	resync_performer_agency.neverAsked	未取得：一次都没问出去	Not found: no request ever went out	Ingen uppgift hämtades: ingen förfrågan skickades
+238901060	resync_performer_agency.notFound	未取得：{{reason}}	Not found: {{reason}}	Hittades inte: {{reason}}
+238901061	resync_performer_agency.ambiguous	未取得：检索页未唯一命中，需人工消歧	Not found: the search page had no unique match; disambiguate by hand	Hittades inte: söksidan hade ingen entydig matchning. Särskilj manuellt.
+238901062	resync_performer_agency.toAsk	待问 {{count}} 位 performer	{{count}} performers to look up	{{count}} medverkande att slå upp
+238901063	resync_performer_agency.noSearchableName	未取得：没有可检索的名字	Not found: no searchable name	Hittades inte: inget sökbart namn
+238901064	resync_performer_agency.agencyHelp	把这几家现在的成员全部再问一遍，按 canonical_name 给	Look up every current member of these agencies again, given by canonical_name	Slå upp alla nuvarande medlemmar i byråerna igen. Ange byråernas canonical_name.
+238901065	resync_performer_agency.onlyHelp	再问这几位，按 performer 的 canonical_name 给	Look up these people again, given by performer canonical_name	Slå upp personerna igen. Ange de medverkandes canonical_name.
+238901066	resync_performer_agency.needTargets	要问谁：--agency 给事务所，--only 给人名，至少给一个	Who to look up: give agencies with --agency or names with --only, at least one	Ange minst en byrå med --agency eller ett namn med --only
+238901067	resync_performer_agency.reviewRows	复核行	review_rows	review_rows
+238901068	resync_performer_agency.dryRun	dry-run：没有写入。加 --apply --backup <路径> 才真的写。	dry-run: nothing written. Add --apply --backup <path> to write.	Provkörning, inget skrevs. Lägg till --apply --backup <path> för att skriva.
+238901069	resync_performer_agency.written	写入：事务所 {{count}}	Written: agencies {{count}}	Skrev: byråer {{count}}
+238901070	resync_performer_agency.description	"重新问一遍这几位女优现在签在谁名下，把答案写回 `entity.metadata_json.agency`。
+
+事务所会拆、会改名、会被并购，而账本里那一行停在采集当天的答案。LIGHT 就是一例：
+2026-09-05 实测，她的成员在 minnano-av 上的「所属事務所」已经分别写着
+`ELTRA(エルトラ)旧・LIGHT` 和 `EST(エスト)旧・LIGHT`，一家变成了两家。
+
+这个脚本只做证据那一半：按最新一次采集覆盖 `metadata.agency`，带来源和时间戳。把它
+变成实体和归属是 `install_agencies.py` 的事——`entity_membership` 主键在成员一侧，
+它用 REPLACE 写，所以移籍在那一步自然成立，这里不碰归属表。
+
+**站上写什么就记什么，括号不拆。** `ELTRA(エルトラ)旧・LIGHT` 整串存下来，拆成现用名
+和别名是 `install_agencies.py` 的判断。两边各拆一次的话，改了一边的规则就会得出两种
+结论，而复核件上看不出是哪一边改的。
+
+选人有两种，可以一起给：`--agency` 按现在的归属选整家，`--only` 直接点名。默认
+dry-run，只出复核 CSV；`--apply` 必须同时给 `--backup`。
+"	"Ask again whom these actresses are signed with now, and write the answer back to `entity.metadata_json.agency`.
+
+Agencies split, rename, and get acquired, while the row in the database stays at the answer from the day it was
+fetched. LIGHT is one example: measured on 2026-09-05, its members' 「所属事務所」 on minnano-av already read
+`ELTRA(エルトラ)旧・LIGHT` and `EST(エスト)旧・LIGHT` respectively; one agency had become two.
+
+This script does only the evidence half: it overwrites `metadata.agency` with the latest fetch, with source and
+timestamp. Turning that into entities and memberships is the job of `install_agencies.py`: the
+`entity_membership` primary key is on the member side and it writes with REPLACE, so transfers take effect
+naturally at that step; this script does not touch the membership table.
+
+**Record whatever the site says, without splitting parentheses.** `ELTRA(エルトラ)旧・LIGHT` is stored as the whole
+string; splitting it into the current name and aliases is the call of `install_agencies.py`. If both sides split it,
+changing the rule on one side would yield two conclusions, and the review file would not show which side changed.
+
+People can be selected in two ways, which can be combined: `--agency` selects a whole agency by current membership,
+and `--only` names people directly. Dry-run by default, producing only the review CSV; `--apply` requires `--backup`
+as well.
+"	"Fråga igen vilka skådespelerskorna har kontrakt med nu och skriv svaret till `entity.metadata_json.agency`.
+
+Byråer delas, byter namn och köps upp, medan databasraden behåller
+svaret från hämtningstillfället. LIGHT är ett exempel. Den 2026-09-05
+stod det redan `ELTRA(エルトラ)旧・LIGHT` respektive `EST(エスト)旧・LIGHT` i medlemmarnas 「所属事務所」 på minnano-av. En byrå hade blivit två.
+
+Skriptet hanterar bara underlaget. Det skriver över `metadata.agency` med senaste
+hämtningen, källa och tidsstämpel. Att skapa entiteter och medlemskap är uppgiften för
+`install_agencies.py`. Primärnyckeln i `entity_membership` ligger på medlemssidan och
+skrivs med REPLACE, så överföringar träder i kraft där. Skriptet rör inte medlemstabellen.
+
+**Registrera vad webbplatsen säger utan att dela vid parenteser.** `ELTRA(エルトラ)旧・LIGHT` lagras som hela strängen. `install_agencies.py` avgör hur den delas till
+aktuellt namn och alias. Om båda delade den skulle en regeländring på ena sidan
+kunna ge olika slutsatser utan att granskningsfilen visar vilken sida som ändrades.
+
+Personer kan väljas på två kombinerbara sätt. `--agency` väljer
+en hel byrå efter nuvarande medlemskap och `--only` anger
+personer direkt. Som standard görs en provkörning som bara skapar gransknings-CSV:n. `--apply` kräver även `--backup`.
+"
