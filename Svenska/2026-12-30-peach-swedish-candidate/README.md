@@ -5,3 +5,5 @@ Underlaget bygger på sparade Weblate-exporter från 30 december och källkod vi
 De fyra JSON-filerna är lokala kandidater. De har inte skickats till Weblate eller lagts in i projektets källkod. Exporten använder en nyckel per enhet medan i18next behöver _one och _other. Publiceringsvägen för pluralformerna behöver verifieras i projektets Weblate-konfiguration innan uppladdning. Singularrättningarna har separat skydd mot ändrade källor och mål.
 
 Lokalt i18next-test verifierade 1 100 pluralval. Formatkontrollerna gav noll lintfel och 42 varningar, huvudsakligen skiljetecken. Stavnings-, svlang-, termbanks- och TM-resultaten bifogas för fortsatt bedömning.
+
+Uppdatering 30 december. Ytterligare fem pluralpar i manage har språkgranskats. Den ursprungliga lint- och TM-rapporten avser föregående version. Se den separata granskningsrapporten för dessa ändringar.
