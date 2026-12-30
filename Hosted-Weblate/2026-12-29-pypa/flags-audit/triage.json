@@ -1,0 +1,2702 @@
+[
+  {
+    "id": 214744103,
+    "location": "../source/contribute.rst:25",
+    "source": "By contributing to the |PyPUG|, you're expected to follow the PSF's `Code of Conduct`__.",
+    "target": "När du bidrar till |PyPUG| förväntas du följa PSF:s `Code of Conduct`__.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744107,
+    "location": "../source/contribute.rst:44",
+    "source": "Tutorials are focused on teaching the reader new concepts by accomplishing a goal. They are opinionated step-by-step guides. They do not include extraneous warnings or information. `example tutorial-style document`_.",
+    "target": "Handledningar lär läsaren nya begrepp genom att leda fram till ett mål. De ger stegvisa anvisningar enligt en bestämd metod och innehåller inga ovidkommande varningar eller upplysningar. `example tutorial-style document`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744135,
+    "location": "../source/contribute.rst:164",
+    "source": "The guide is deployed via ReadTheDocs and the configuration lives at https://readthedocs.org/projects/python-packaging-user-guide/. It's served from a custom domain and fronted by Fast.ly.",
+    "target": "Guiden publiceras via ReadTheDocs och konfigurationen finns på https://readthedocs.org/projects/python-packaging-user-guide/. Den nås via en egen domän och använder Fastly som framförliggande tjänst.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744169,
+    "location": "../source/contribute.rst:269",
+    "source": "Often, you'll address the reader directly with *you*, *your* and *yours*. Otherwise, use gender-neutral pronouns *they*, *their*, and *theirs* or avoid pronouns entirely.",
+    "target": "Ofta vänder du dig direkt till läsaren med *du*, *din* och *dina*. Använd annars könsneutrala pronomen som *hen* och *hens*, eller undvik pronomen helt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744201,
+    "location": "../source/discussions/deploying-python-applications.rst:120",
+    "source": "`pex <https://pypi.org/project/pex/>`__ is  a library for generating .pex (Python EXecutable) files which are executable Python environments in the spirit of virtualenvs. pex is an expansion upon the ideas outlined in :pep:`441` and makes the deployment of Python applications as simple as cp. pex files may even include multiple platform-specific Python distributions, meaning that a single pex file can be portable across Linux and macOS. pex is released under the Apache License 2.0.",
+    "target": "`pex <https://pypi.org/project/pex/>`__ är ett bibliotek som skapar .pex-filer (Python EXecutable), körbara Python-miljöer i likhet med virtuella miljöer. pex bygger vidare på idéerna i :pep:`441` och gör distribution av Python-program lika enkel som att använda cp. Pex-filer kan till och med innehålla flera plattformsspecifika Python-distributioner, vilket innebär att en enda pex-fil kan fungera på både Linux och macOS. pex ges ut under Apache License 2.0.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744207,
+    "location": "../source/discussions/distribution-package-vs-import-package.rst:24",
+    "source": "Note that in the Linux world, a \"distribution package\", most commonly abbreviated as \"distro package\" or just \"package\", is something provided by the system package manager of the `Linux distribution <distro_>`_, which is a different meaning.",
+    "target": "Observera att ett ”distributionspaket” i Linux-världen, oftast förkortat till ”distro-paket” eller bara ”paket”, är något som tillhandahålls av systempakethanteraren i den aktuella `Linux-distributionen <distro_>`_. Det är en annan betydelse.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744213,
+    "location": "../source/discussions/distribution-package-vs-import-package.rst:53",
+    "source": "However, this is only a convention. PyPI and other package indices *do not enforce any relationship* between the name of a distribution package and the import packages it provides. (A consequence of this is that you cannot blindly install the PyPI package ``foo`` if you see ``import foo``; this may install an unintended, and potentially even malicious package.)",
+    "target": "Detta är dock bara en konvention. PyPI och andra paketindex *kräver inget samband* mellan namnet på ett distributionspaket och de importpaket som det tillhandahåller. Du kan därför inte blint installera PyPI-paketet ``foo`` om du ser ``import foo``. Då kan du installera ett paket som du inte avsåg att installera och som till och med kan vara skadligt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744299,
+    "location": "../source/discussions/downstream-packaging.rst:395",
+    "source": "Ideally, support running your test suite via ``pytest``. pytest_ has many command-line arguments that are truly helpful to downstreams, such as the ability to conveniently deselect tests, rerun flaky tests (via pytest-rerunfailures_), add a timeout to prevent tests from hanging (via pytest-timeout_) or run tests in parallel (via pytest-xdist_). Note that test suites don't need to be *written* with ``pytest`` to be *executed* with ``pytest``: ``pytest`` is able to find and execute almost all test cases that are compatible with the standard library's ``unittest`` test discovery.",
+    "target": "Ge helst stöd för att köra testsviten via ``pytest``. pytest_ har många kommandoradsargument som är till stor hjälp för nedströmsprojekten. De kan enkelt välja bort tester, köra om instabila tester via pytest-rerunfailures_, ange en tidsgräns med pytest-timeout_ så att tester inte hänger sig, eller köra tester parallellt med pytest-xdist_. Testsviten behöver inte vara *skriven* med ``pytest`` för att *köras* med ``pytest``. pytest kan hitta och köra nästan alla testfall som är kompatibla med standardbibliotekets testsökning i ``unittest``.",
+    "missing_literals": [
+      "pytest"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214744316,
+    "location": "../source/discussions/install-requires-vs-requirements.rst:5",
+    "source": "install_requires vs requirements files",
+    "target": "install_requires och kravfiler",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744318,
+    "location": "../source/discussions/install-requires-vs-requirements.rst:11",
+    "source": "``install_requires`` is a :ref:`setuptools` :file:`setup.py` keyword that should be used to specify what a project **minimally** needs to run correctly. When the project is installed by :ref:`pip`, this is the specification that is used to install its dependencies.",
+    "target": "``install_requires`` är ett argument till :ref:`setuptools` i :file:`setup.py` som ska ange vad ett projekt *minst* behöver för att fungera korrekt. När :ref:`pip` installerar projektet används den här specifikationen för att installera dess beroenden.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744350,
+    "location": "../source/discussions/package-formats.rst:109",
+    "source": "Inside a wheel, you will find the package's files, plus an additional directory called :samp:`{package_name}-{version}.dist-info`. This directory contains various files, including a ``METADATA`` file which is the equivalent of ``PKG-INFO`` in sdists, as well as ``RECORD``. This can be useful to ensure no files are missing from your wheels.",
+    "target": "Inuti en wheel-fil finns paketets filer och en extra katalog som heter :samp:`{package_name}-{version}.dist-info`. Katalogen innehåller olika filer, bland annat ``METADATA` som motsvarar ``PKG-INFO`` i sdists, samt ``RECORD``. Det kan vara användbart för att säkerställa att inga filer saknas i dina wheel-filer.",
+    "missing_literals": [
+      "METADATA"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214744358,
+    "location": "../source/discussions/package-formats.rst:140",
+    "source": "\"Egg\" is an old package format that has been replaced with the wheel format.  It should not be used anymore. Since August 2023, PyPI `rejects egg uploads <pypi-eggs-deprecation_>`_.",
+    "target": "”Egg” är ett äldre paketformat som har ersatts av wheel-formatet. Det bör inte längre användas. Sedan augusti 2023 `avvisar PyPI uppladdningar av egg-filer <pypi-eggs-deprecation_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744463,
+    "location": "../source/discussions/setup-py-deprecated.rst:177",
+    "source": "Although the usage of :file:`setup.py` as an executable script is deprecated, its usage as a configuration file for setuptools is absolutely fine. There is likely no modification needed in :file:`setup.py`.",
+    "target": "Även om det är föråldrat att använda :file:`setup.py` som ett körbart skript går det bra att använda det som konfigurationsfil för setuptools. Filen behöver troligen inte ändras.",
+    "missing_literals": [],
+    "missing_roles": [
+      [
+        "file",
+        "setup.py"
+      ]
+    ]
+  },
+  {
+    "id": 214744488,
+    "location": "../source/discussions/single-source-version.rst:54",
+    "source": "`Flit <https://flit.pypa.io/en/stable/>`_",
+    "target": "`Flit <https://flit.pypa.io/en/stable/>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744489,
+    "location": "../source/discussions/single-source-version.rst:56",
+    "source": "`Hatchling <https://hatch.pypa.io/1.9/version/>`_",
+    "target": "`Hatchling <https://hatch.pypa.io/1.9/version/>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744491,
+    "location": "../source/discussions/single-source-version.rst:60",
+    "source": "`Setuptools <https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html#dynamic-metadata>`_",
+    "target": "`Setuptools <https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html#dynamic-metadata>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744492,
+    "location": "../source/discussions/single-source-version.rst:62",
+    "source": "`setuptools_scm <https://setuptools-scm.rtfd.io/latest>`_",
+    "target": "`setuptools_scm <https://setuptools-scm.rtfd.io/latest>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744536,
+    "location": "../source/discussions/versioning.rst:113",
+    "source": "Python projects adopting semantic versioning should abide by clauses 1-8 of the `Semantic Versioning 2.0.0 specification <semver_>`_.",
+    "target": "Python-projekt som använder semantisk versionering bör följa punkterna 1–8 i `specifikationen för Semantic Versioning 2.0.0 <semver_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744540,
+    "location": "../source/discussions/versioning.rst:131",
+    "source": "A key advantage of date-based versioning, or `calendar versioning <calver_>`_ (CalVer), is that it is straightforward to tell how old the base feature set of a particular release is given just the version number.",
+    "target": "En viktig fördel med datumbaserad versionering, eller `kalenderversionering <calver_>`_ (CalVer), är att man lätt kan avgöra hur gammal den grundläggande uppsättningen funktioner i en utgåva är enbart utifrån versionsnumret.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744556,
+    "location": "../source/discussions/versioning.rst:226",
+    "source": "Some more examples of unusual version numbers are given in a `blog post <versions-seth-larson_>`_ by Seth Larson.",
+    "target": "Fler exempel på ovanliga versionsnummer finns i ett `blogginlägg <versions-seth-larson_>`_ av Seth Larson.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744557,
+    "location": "../source/discussions/versioning.rst:229",
+    "source": "For some personal viewpoints on this issue, see these blog posts: `by Hynek Schlawak <semver-hynek-schlawack_>`_, `by Donald Stufft <semver-donald-stufft_>`_, `by Bernát Gábor <semver-bernat-gabor_>`_, `by Brett Cannon <semver-brett-cannon_>`_. For a humoristic take, read about ZeroVer_.",
+    "target": "För några personliga synpunkter på frågan, se dessa blogginlägg av `Hynek Schlawack <semver-hynek-schlawack_>`_, `Donald Stufft <semver-donald-stufft_>`_, `Bernát Gábor <semver-bernat-gabor_>`_ och `Brett Cannon <semver-brett-cannon_>`_. För ett humoristiskt perspektiv kan du läsa om ZeroVer_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744586,
+    "location": "../source/flow.rst:119, ../source/flow.rst:143",
+    "source": "The :ref:`build` package knows how to invoke your build tool to create one of these:",
+    "target": "Paketet :ref:`build` kan anropa ditt byggverktyg för att skapa en sådan::",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744594,
+    "location": "../source/flow.rst:161",
+    "source": "The :ref:`twine` tool can upload build artifacts to PyPI for distribution, using a command like:",
+    "target": "Verktyget :ref:`twine` kan ladda upp byggartefakter till PyPI för distribution med ett kommando som detta::",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744597,
+    "location": "../source/flow.rst:173",
+    "source": "Now that the package is published, end users can download and install the package into their Python environment. Typically this is done with :ref:`pip`, using a command like:",
+    "target": "När paketet har publicerats kan slutanvändarna hämta och installera det i sin Python-miljö. Vanligtvis görs det med :ref:`pip` och ett kommando som detta::",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744619,
+    "location": "../source/glossary.rst:92",
+    "source": "A versioned archive file that contains Python :term:`packages <Import Package>`, :term:`modules <Module>`, and other resource files that are used to distribute a :term:`Release`. The archive file is what an end-user will download from the internet and install.",
+    "target": "En versionsmärkt arkivfil som innehåller Python-:term:`paket <Import Package>`, :term:`moduler <Module>` och andra resursfiler som används för att distribuera en :term:`utgåva <Release>`. Arkivfilen är det som slutanvändaren hämtar från internet och installerar.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744621,
+    "location": "../source/glossary.rst:105",
+    "source": "Egg",
+    "target": "Egg",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744634,
+    "location": "../source/glossary.rst:157, ../source/specifications/license-expression.rst:3",
+    "source": "License Expression",
+    "target": "Licensuttryck",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744636,
+    "location": "../source/glossary.rst:161",
+    "source": "A string with valid SPDX license expression syntax, including one or more SPDX :term:`License Identifier`\\(s), which describes a :term:`Distribution Archive`'s license(s) and how they inter-relate. Examples: ``GPL-3.0-or-later``, ``MIT AND (Apache-2.0 OR BSD-2-Clause)``",
+    "target": "En sträng med giltig syntax för SPDX-licensuttryck som innehåller en eller flera SPDX-:term:`licensidentifierare <License Identifier>`. Den beskriver licenserna för ett :term:`distributionsarkiv <Distribution Archive>` och hur de förhåller sig till varandra. Exempel är ``GPL-3.0-or-later`` och ``MIT AND (Apache-2.0 OR BSD-2-Clause)``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744639,
+    "location": "../source/glossary.rst:173",
+    "source": "A valid SPDX short-form license identifier, originally specified in :pep:`639`. This includes all valid SPDX identifiers and the custom ``LicenseRef-[idstring]`` strings conforming to the SPDX specification. Examples: ``MIT``, ``GPL-3.0-only``, ``LicenseRef-My-Custom-License``",
+    "target": "En giltig kortform av en SPDX-licensidentifierare, ursprungligen angiven i :pep:`639`. Detta omfattar alla giltiga SPDX-identifierare och de egna strängarna ``LicenseRef-[idstring]`` som följer SPDX-specifikationen. Exempel är ``MIT``, ``GPL-3.0-only`` och ``LicenseRef-My-Custom-License``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744656,
+    "location": "../source/glossary.rst:244",
+    "source": "Metadata defined by the package author in a :term:`Project`'s :term:`source tree <Project Source Tree>`, to be transformed into :term:`Core Metadata field`\\s in the :term:`Built Metadata` by the project's :term:`build backend <Build Backend>`. Can be written as :term:`Pyproject Metadata`, or in a tool-specific format (under the ``[tool]`` table in ``pyproject.toml``, or in a tool's own configuration file).",
+    "target": "Metadata som paketets upphovsperson anger i ett :term:`projekts <Project>` :term:`källkodsträd <Project Source Tree>` och som projektets :term:`byggbakände <Build Backend>` omvandlar till :term:`fält för centrala metadata <Core Metadata Field>` i :term:`byggmetadata <Built Metadata>`. De kan skrivas som :term:`pyproject-metadata <Pyproject Metadata>` eller i ett verktygsspecifikt format, under tabellen ``[tool]`` i ``pyproject.toml`` eller i verktygets egen konfigurationsfil.",
+    "missing_literals": [],
+    "missing_roles": [
+      [
+        "term",
+        "Core Metadata field"
+      ]
+    ]
+  },
+  {
+    "id": 214744665,
+    "location": "../source/glossary.rst:284",
+    "source": "Python Packaging Authority (PyPA)",
+    "target": "Python Packaging Authority (PyPA)",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744679,
+    "location": "../source/glossary.rst:336",
+    "source": "A format used by :ref:`pip` to install packages from a :term:`Package Index`. For an EBNF diagram of the format, see :ref:`dependency-specifiers`. For example, \"foo>=1.3\" is a requirement specifier, where \"foo\" is the project name, and the \">=1.3\" portion is the :term:`Version Specifier`",
+    "target": "Ett format som :ref:`pip` använder för att installera paket från ett :term:`paketindex <Package Index>`. Ett EBNF-diagram över formatet finns i :ref:`dependency-specifiers`. I ”foo>=1.3” är till exempel ”foo” projektnamnet och ”>=1.3” den :term:`versionsangivelse <Version Specifier>` som ingår i kravspecifikationen.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744684,
+    "location": "../source/glossary.rst:352",
+    "source": "The directory under which license files are stored in a :term:`Project Source Tree`, :term:`Distribution Archive` or :term:`Installed Project`. For a :term:`Project Source Tree` or :term:`Source Distribution (or \"sdist\")`, this is the :term:`Project Root Directory`. For a :term:`Built Distribution` or :term:`Installed Project`, this is the :file:`.dist-info/licenses/` directory of the wheel archive or project folder respectively. Also, the root directory that paths recorded in the ``License-File`` :term:`Core Metadata Field` are relative to.",
+    "target": "Katalogen där licensfiler lagras i ett :term:`projekts källkodsträd <Project Source Tree>`, ett :term:`distributionsarkiv <Distribution Archive>` eller ett :term:`installerat projekt <Installed Project>`. För ett källkodsträd eller en :term:`källdistribution <Source Distribution (or \"sdist\")>` är detta :term:`projektets rotkatalog <Project Root Directory>`. För en :term:`byggd distribution <Built Distribution>` eller ett installerat projekt är det katalogen :file:`.dist-info/licenses/` i wheel-arkivet respektive projektkatalogen. Det är också rotkatalogen som sökvägarna i fältet ``License-File`` bland :term:`centrala metadata <Core Metadata Field>` är relativa till.",
+    "missing_literals": [],
+    "missing_roles": [
+      [
+        "term",
+        "Project Source Tree"
+      ],
+      [
+        "term",
+        "Installed Project"
+      ]
+    ]
+  },
+  {
+    "id": 214744704,
+    "location": "../source/glossary.rst:429",
+    "source": "A collection of :term:`distributions <Distribution Package>` available for importing. These are the distributions that are on the `sys.path` variable. At most, one :term:`Distribution <Distribution Package>` for a project is possible in a working set.",
+    "target": "En samling :term:`distributioner <Distribution Package>` som är tillgängliga för import. Det är distributionerna på sökvägen i variabeln ``sys.path``. En arbetsmängd kan innehålla högst en :term:`distribution <Distribution Package>` per projekt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744708,
+    "location": "../source/guides/analyzing-pypi-package-downloads.rst:16",
+    "source": "PyPI does not display download statistics for a number of reasons: [#]_",
+    "target": "PyPI visar inte nedladdningsstatistik av flera skäl [#]_:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744721,
+    "location": "../source/guides/analyzing-pypi-package-downloads.rst:51",
+    "source": "In order to use `Google BigQuery`_ to query the `public PyPI download statistics dataset`_, you'll need a Google account and to enable the BigQuery API on a Google Cloud Platform project. You can run up to 1TB of queries per month `using the BigQuery free tier without a credit card <https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox>`__",
+    "target": "För att ställa frågor mot den `offentliga datamängden med nedladdningsstatistik från PyPI <public PyPI download statistics dataset_>`_ via `Google BigQuery`_ behöver du ett Google-konto och måste aktivera BigQuery-API:t i ett projekt i Google Cloud Platform. Du kan köra frågor på upp till 1 TB per månad `med BigQuerys gratisnivå utan kreditkort <https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox>`__.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744722,
+    "location": "../source/guides/analyzing-pypi-package-downloads.rst:57",
+    "source": "Navigate to the `BigQuery web UI`_.",
+    "target": "Gå till `BigQuerys webbgränssnitt <BigQuery web UI_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744730,
+    "location": "../source/guides/analyzing-pypi-package-downloads.rst:77, ../source/specifications/dependency-groups.rst:23, ../source/specifications/dependency-specifiers.rst:33, ../source/specifications/direct-url-data-structure.rst:242, ../source/specifications/version-specifiers.rst:1085",
+    "source": "Examples",
+    "target": "Exempel",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744747,
+    "location": "../source/guides/analyzing-pypi-package-downloads.rst:94",
+    "source": "Run queries in the `BigQuery web UI`_ by clicking the \"Compose query\" button.",
+    "target": "Kör frågor i `BigQuerys webbgränssnitt <BigQuery web UI_>`_ genom att klicka på knappen ”Compose query”.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744814,
+    "location": "../source/guides/creating-and-discovering-plugins.rst:12",
+    "source": "`Using naming convention`_.",
+    "target": "`Använda namnkonventioner <Using naming convention_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744815,
+    "location": "../source/guides/creating-and-discovering-plugins.rst:13",
+    "source": "`Using namespace packages`_.",
+    "target": "`Använda namnrymdspaket <Using namespace packages_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744816,
+    "location": "../source/guides/creating-and-discovering-plugins.rst:14",
+    "source": "`Using package metadata`_.",
+    "target": "`Använda paketmetadata <Using package metadata_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744896,
+    "location": "../source/guides/distributing-packages-using-setuptools.rst:170",
+    "source": "See :ref:`Choosing a versioning scheme` for more information on ways to use versions to convey compatibility information to your users.",
+    "target": "Se :ref:`Choosing a versioning scheme` för mer information om hur versioner kan användas för att förmedla kompatibilitetsinformation till användarna.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744947,
+    "location": "../source/guides/distributing-packages-using-setuptools.rst:490",
+    "source": ":term:`PyPI <Python Package Index (PyPI)>` currently supports uploads of platform wheels for Windows, macOS, and the multi-distro ``manylinux*`` ABI. Details of the latter are defined in :pep:`513`.",
+    "target": ":term:`PyPI <Python Package Index (PyPI)>` stöder för närvarande uppladdning av plattformsberoende wheel-paket för Windows, macOS och ABI:t ``manylinux*`` för flera Linux-distributioner. Det senare definieras närmare i :pep:`513`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744956,
+    "location": "../source/guides/distributing-packages-using-setuptools.rst:539",
+    "source": "Now you'll create a PyPI `API token`_ so you will be able to securely upload your project.",
+    "target": "Nu skapar du en `API-token <API token_>`_ för PyPI så att du kan ladda upp projektet på ett säkert sätt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744957,
+    "location": "../source/guides/distributing-packages-using-setuptools.rst:542",
+    "source": "Go to https://pypi.org/manage/account/#api-tokens and create a new `API token`_; don't limit its scope to a particular project, since you are creating a new project.",
+    "target": "Gå till https://pypi.org/manage/account/#api-tokens och skapa en ny `API-token <API token_>`_. Begränsa inte dess räckvidd till ett visst projekt eftersom du skapar ett nytt projekt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744970,
+    "location": "../source/guides/dropping-older-python-versions.rst:9",
+    "source": "Metadata 1.2+ installers, such as Pip, will adhere to this specification by matching the current Python runtime and comparing it with the required version in the package metadata. If they do not match, it will attempt to install the last package distribution that supported that Python runtime.",
+    "target": "Installationsverktyg som stöder metadata 1.2 eller senare, exempelvis pip, följer specifikationen genom att jämföra den aktuella Python-miljön med den version som krävs enligt paketets metadata. Om de inte stämmer överens försöker verktyget installera den senaste paketdistribution som stöder den Python-miljön.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744973,
+    "location": "../source/guides/dropping-older-python-versions.rst:17",
+    "source": "This workflow requires that the user installing the package uses Pip [#]_, or another installer that supports the Metadata 1.2 specification.",
+    "target": "Arbetsflödet kräver att användaren som installerar paketet använder pip [#]_ eller något annat installationsverktyg som stöder specifikationen för metadata 1.2.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744984,
+    "location": "../source/guides/dropping-older-python-versions.rst:89",
+    "source": "If using the :ref:`setuptools` build backend, consult the `dependency-management`_ documentation for more options.",
+    "target": "Om du använder byggmotorn :ref:`setuptools`, se dokumentationen om `beroendehantering <dependency-management_>`_ för fler alternativ.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744985,
+    "location": "../source/guides/dropping-older-python-versions.rst:92",
+    "source": "Avoid adding upper bounds to the version ranges, e.g. ``\">= 3.8, < 3.10\"``. Doing so can cause different errors and version conflicts. See the `discourse-discussion`_ for more information.",
+    "target": "Undvik att lägga till övre gränser för versionsintervallen, till exempel ``\">= 3.8, < 3.10\"``. Det kan orsaka olika fel och versionskonflikter. Se `diskussionen <discourse-discussion_>`_ för mer information.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214744999,
+    "location": "../source/guides/dropping-older-python-versions.rst:138",
+    "source": "Support for the Metadata 1.2 specification has been added in Pip 9.0.",
+    "target": "Stöd för specifikationen för metadata 1.2 lades till i pip 9.0.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745079,
+    "location": "../source/guides/installing-scientific-packages.rst:100, ../source/key_projects.rst:811",
+    "source": "Spack",
+    "target": "Spack",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745109,
+    "location": "../source/guides/installing-using-linux-tools.rst:37",
+    "source": "To learn more about Python in Fedora, please visit the `official Fedora docs`_, `Python Classroom`_ or `Fedora Loves Python`_.",
+    "target": "Mer om Python i Fedora finns i `Fedoras officiella dokumentation <official Fedora docs_>`_, på `Python Classroom <Python Classroom_>`_ eller på `Fedora Loves Python <Fedora Loves Python_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745172,
+    "location": "../source/guides/installing-using-pip-and-virtual-environments.rst:289",
+    "source": "Some packages have optional `extras`_. You can tell pip to install these by specifying the extra in brackets:",
+    "target": "Vissa paket har valfria `tillägg <extras_>`_. Du kan be pip installera dem genom att ange tillägget inom hakparenteser:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745176,
+    "location": "../source/guides/installing-using-pip-and-virtual-environments.rst:347",
+    "source": "Install from version control systems",
+    "target": "Installera från versionshanteringssystem",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745179,
+    "location": "../source/guides/installing-using-pip-and-virtual-environments.rst:361",
+    "source": "Install from local archives",
+    "target": "Installera från lokala arkiv",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745375,
+    "location": "../source/guides/packaging-binary-extensions.rst:146",
+    "source": "`Cython <https://cython.org/>`__ is a mature static compiler that can compile most Python code to C extension modules. The initial compilation provides some speed increases (by bypassing the CPython interpreter layer), and Cython's optional static typing features can offer additional opportunities for speed increases. Using Cython still carries the `disadvantages`_ associated with using binary extensions, but has the benefit of having a reduced barrier to entry for Python programmers (relative to other languages like C or C++).",
+    "target": "`Cython <https://cython.org/>`__ är en mogen statisk kompilator som kan kompilera det mesta av Python-koden till C-tilläggsmoduler. Redan den första kompileringen kan ge högre hastighet genom att kringgå CPythons tolklager, och Cythons valfria statiska typning kan ge ytterligare hastighetsvinster. Cython medför fortfarande de `nackdelar <disadvantages_>`_ som hör till binära tilläggsmoduler, men har fördelen att tröskeln är lägre för Python-programmerare än med språk som C eller C++.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745426,
+    "location": "../source/guides/packaging-binary-extensions.rst:417",
+    "source": "`What are (c)python extension modules? <https://thomasnyberg.com/what_are_extension_modules.html>`_",
+    "target": "`Vad är (C)Python-tilläggsmoduler? <https://thomasnyberg.com/what_are_extension_modules.html>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745427,
+    "location": "../source/guides/packaging-binary-extensions.rst:418",
+    "source": "`Releasing the gil <https://thomasnyberg.com/releasing_the_gil.html>`_",
+    "target": "`Släppa GIL <https://thomasnyberg.com/releasing_the_gil.html>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745428,
+    "location": "../source/guides/packaging-binary-extensions.rst:419",
+    "source": "`Writing cpython extension modules using C++ <https://thomasnyberg.com/cpp_extension_modules.html>`_",
+    "target": "`Skriva CPython-tilläggsmoduler med C++ <https://thomasnyberg.com/cpp_extension_modules.html>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745440,
+    "location": "../source/guides/packaging-namespace-packages.rst:67",
+    "source": "Use `native namespace packages`_. This type of namespace package is defined in :pep:`420` and is available in Python 3.3 and later. This is recommended if packages in your namespace only ever need to support Python 3 and installation via ``pip``.",
+    "target": "Använd `inbyggda namnrymdspaket <native namespace packages_>`_. Den här typen av namnrymdspaket definieras i :pep:`420` och finns i Python 3.3 och senare. Den rekommenderas om paketen i namnrymden bara behöver stödja Python 3 och installation med ``pip``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745441,
+    "location": "../source/guides/packaging-namespace-packages.rst:71",
+    "source": "Use `legacy namespace packages`_. This comprises `pkgutil-style namespace packages`_ and `pkg_resources-style namespace packages`_.",
+    "target": "Använd `äldre namnrymdspaket <legacy namespace packages_>`_. Hit hör `namnrymdspaket av typen pkgutil <pkgutil-style namespace packages_>`_ och `namnrymdspaket av typen pkg_resources <pkg_resources-style namespace packages_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745449,
+    "location": "../source/guides/packaging-namespace-packages.rst:145",
+    "source": "A complete working example of two native namespace packages can be found in the `native namespace package example project`_.",
+    "target": "Ett fullständigt fungerande exempel med två inbyggda namnrymdspaket finns i `exempelprojektet för inbyggda namnrymdspaket <native namespace package example project_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745460,
+    "location": "../source/guides/packaging-namespace-packages.rst:206",
+    "source": "A complete working example of two pkgutil-style namespace packages can be found in the `pkgutil namespace example project`_.",
+    "target": "Ett fullständigt fungerande exempel med två namnrymdspaket av typen pkgutil finns i `exempelprojektet för namnrymder med pkgutil <pkgutil namespace example project_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745470,
+    "location": "../source/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows.rst:7",
+    "source": "`GitHub Actions CI/CD`_ allows you to run a series of commands whenever an event occurs on the GitHub platform. One popular choice is having a workflow that's triggered by a ``push`` event. This guide shows you how to publish a Python distribution whenever a tagged commit is pushed. It will use the `pypa/gh-action-pypi-publish GitHub Action`_ for publishing. It also uses GitHub's `upload-artifact`_ and `download-artifact`_ actions for temporarily storing and downloading the source packages.",
+    "target": "`GitHub Actions CI/CD`_ låter dig köra en serie kommandon när en händelse inträffar på GitHub-plattformen. Ett vanligt val är ett arbetsflöde som utlöses av en ``push``-händelse. Den här guiden visar hur du publicerar en Python-distribution när en taggad incheckning skickas till förrådet. För publiceringen används `GitHub-åtgärden pypa/gh-action-pypi-publish <pypa/gh-action-pypi-publish GitHub Action_>`_. Guiden använder också GitHubs åtgärder `upload-artifact`_ och `download-artifact`_ för att tillfälligt lagra och ladda ned källpaketen.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745491,
+    "location": "../source/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows.rst:118",
+    "source": "If you adapt this workflow to build multiple platform-specific wheels, use uniquely named artifacts for each build job and adjust the download step accordingly. The `cibuildwheel GitHub Actions examples`_ show a fuller wheel matrix layout.",
+    "target": "Om du anpassar arbetsflödet för att bygga flera plattformsspecifika wheel-paket ska du ge artefakterna för varje byggjobb unika namn och justera nedladdningssteget därefter. I `cibuildwheels GitHub Actions-exempel <cibuildwheel GitHub Actions examples_>`_ visas en mer fullständig matris för wheel-paket.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745503,
+    "location": "../source/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows.rst:197",
+    "source": "Requiring manual approvals in the ``testpypi`` GitHub Environment is typically unnecessary as it's designed to run on each commit to the main branch and is often used to indicate a healthy release publishing pipeline.",
+    "target": "Att kräva manuella godkännanden i GitHub-miljön ``testpypi`` är vanligtvis onödigt eftersom den är avsedd att köras vid varje incheckning till huvudgrenen och ofta används för att visa att publiceringsflödet fungerar.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745507,
+    "location": "../source/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows.rst:213",
+    "source": "Now, whenever you push a tagged commit to your Git repository remote on GitHub, this workflow will publish it to PyPI. And it'll publish any push to TestPyPI which is useful for providing test builds to your alpha users as well as making sure that your release pipeline remains healthy!",
+    "target": "När du nu skickar en taggad incheckning till ditt fjärrförråd på GitHub publicerar arbetsflödet den till PyPI. Det publicerar också varje push till TestPyPI, vilket är användbart för att ge dina alfa-användare testbyggen och säkerställa att utgivningsflödet fortsätter fungera!",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745589,
+    "location": "../source/guides/tool-recommendations.rst:7",
+    "source": "The Python packaging landscape consists of many different tools. For many tasks, the :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, the working group which encompasses many packaging tools and maintains this guide) purposefully does not make a blanket recommendation; for example, the reason there are many build backends is that the landscape was opened up in order to enable the development of new backends serving certain users' needs better than the previously unique backend, setuptools. This guide does point to some tools that are widely recognized, and also makes some recommendations of tools that you should *not* use because they are deprecated or insecure.",
+    "target": "Python-paketering omfattar många olika verktyg. För många uppgifter avstår :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, arbetsgruppen som omfattar många paketeringsverktyg och underhåller den här guiden) medvetet från att ge en generell rekommendation. Det finns exempelvis många byggmotorer eftersom området öppnades för utveckling av nya motorer som bättre tillgodoser vissa användares behov än setuptools, som tidigare var den enda. Guiden pekar ut verktyg som är allmänt erkända och avråder också från vissa verktyg eftersom de är föråldrade eller osäkra.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745628,
+    "location": "../source/guides/tool-recommendations.rst:154",
+    "source": "ActiveState",
+    "target": "ActiveState",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745636,
+    "location": "../source/guides/tool-recommendations.rst:178",
+    "source": ":doc:`nox <nox:index>`,",
+    "target": ":doc:`nox <nox:index>`,",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745640,
+    "location": "../source/guides/tool-recommendations.rst:182",
+    "source": ":doc:`tox <tox:index>`.",
+    "target": ":doc:`tox <tox:index>`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745670,
+    "location": "../source/guides/writing-pyproject-toml.rst:71",
+    "source": "However, in some cases, it is useful to let your build backend compute the metadata for you. For example: many build backends can read the version from a ``__version__`` attribute in your code, a Git tag, or similar. In such cases, you should mark the field as dynamic using, e.g.,",
+    "target": "I vissa fall är det dock användbart att låta byggmotorn beräkna metadatan åt dig. Många byggmotorer kan till exempel läsa versionen från ett ``__version__``-attribut i koden, en Git-tagg eller liknande. Då bör du markera fältet som dynamiskt, till exempel så här:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745703,
+    "location": "../source/guides/writing-pyproject-toml.rst:284",
+    "source": "This should be a one-line description of your project, to show as the \"headline\" of your project page on PyPI (`example <pypi-pip_>`_), and other places such as lists of search results (`example <pypi-search-pip_>`_).",
+    "target": "Det här bör vara en beskrivning av projektet på en rad, som visas som ”rubrik” på projektets sida på PyPI (`exempel <pypi-pip_>`_) och på andra ställen som i listor över sökresultat (`exempel <pypi-search-pip_>`_).",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745707,
+    "location": "../source/guides/writing-pyproject-toml.rst:308",
+    "source": "``README.md`` → `GitHub-flavored Markdown <gfm_>`_,",
+    "target": "``README.md`` → `GitHub-varianten av Markdown <gfm_>`_,",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745716,
+    "location": "../source/guides/writing-pyproject-toml.rst:339",
+    "source": "hatchling",
+    "target": "hatchling",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745718,
+    "location": "../source/guides/writing-pyproject-toml.rst:341",
+    "source": "flit-core [#flit-core-pep639]_",
+    "target": "flit-core [#flit-core-pep639]_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745719,
+    "location": "../source/guides/writing-pyproject-toml.rst:342",
+    "source": "pdm-backend",
+    "target": "pdm-backend",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745720,
+    "location": "../source/guides/writing-pyproject-toml.rst:343",
+    "source": "poetry-core",
+    "target": "poetry-core",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745721,
+    "location": "../source/guides/writing-pyproject-toml.rst:344",
+    "source": "uv-build",
+    "target": "uv-build",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745729,
+    "location": "../source/guides/writing-pyproject-toml.rst:358",
+    "source": "The new format for ``license`` is a valid :term:`SPDX license expression <License Expression>` consisting of one or more :term:`license identifiers <License Identifier>`. The full license list is available at the `SPDX license list page <spdxlicenselist_>`_. The supported list version is 3.17 or any later compatible one.",
+    "target": "Det nya formatet för ``license`` är ett giltigt :term:`SPDX-licensuttryck <License Expression>` som består av en eller flera :term:`licensidentifierare <License Identifier>`. Hela licenslistan finns på `SPDX:s licenslistsida <spdxlicenselist_>`_. Listversion 3.17 eller någon senare kompatibel version stöds.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745730,
+    "location": "../source/guides/writing-pyproject-toml.rst:371",
+    "source": "If you get a build error that ``license`` should be a dict/table, your build backend doesn't yet support the new format. See the `above section <license-and-license-files_>`_ for more context. The now deprecated format is `described in PEP 621 <https://peps.python.org/pep-0621/#license>`__.",
+    "target": "Om du får ett byggfel om att ``license`` ska vara en dict eller tabell stöder byggmotorn ännu inte det nya formatet. Se `avsnittet ovan <license-and-license-files_>`_ för mer sammanhang. Det numera utfasade formatet beskrivs i `PEP 621 <https://peps.python.org/pep-0621/#license>`__.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745732,
+    "location": "../source/guides/writing-pyproject-toml.rst:380",
+    "source": "If your :term:`Distribution Archive` is licensed with a license that doesn't have an existing SPDX identifier, you can create a custom one in format ``LicenseRef-[idstring]``. The custom identifiers must follow the SPDX specification, `clause 10.1 <spdxcustomids_>`_ of the version 2.2 or any later compatible one.",
+    "target": "Om ditt :term:`distributionsarkiv <Distribution Archive>` har en licens som saknar en befintlig SPDX-identifierare kan du skapa en egen i formatet ``LicenseRef-[idstring]``. De egna identifierarna måste följa SPDX-specifikationen, `avsnitt 10.1 <spdxcustomids_>`_ i version 2.2 eller någon senare kompatibel version.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745746,
+    "location": "../source/guides/writing-pyproject-toml.rst:438",
+    "source": "A list of PyPI classifiers that apply to your project. Check the `full list of possibilities <classifier-list_>`_.",
+    "target": "En lista över de PyPI-klassificerare som gäller för projektet. Se `hela listan med alternativ <classifier-list_>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745760,
+    "location": "../source/guides/writing-pyproject-toml.rst:606",
+    "source": "Think twice before applying an upper bound like ``requires-python = \"<= 3.10\"`` here. `This blog post <requires-python-blog-post_>`_ contains some information regarding possible problems.",
+    "target": "Tänk efter en extra gång innan du anger en övre gräns som ``requires-python = \"<= 3.10\"`` här. `Det här blogginlägget <requires-python-blog-post_>`_ tar upp några möjliga problem.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745761,
+    "location": "../source/guides/writing-pyproject-toml.rst:610",
+    "source": "flit-core `does not yet <flit-issue-735_>`_ support WITH in SPDX license expressions.",
+    "target": "flit-core har `ännu inte stöd <flit-issue-735_>`_ för WITH i SPDX-licensuttryck.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745807,
+    "location": "../source/key_projects.rst:122",
+    "source": "Flit provides a simple way to create and upload pure Python packages and modules to PyPI.  It focuses on `making the easy things easy <flit-rationale_>`_ for packaging.  Flit can generate a configuration file to quickly set up a simple project, build source distributions and wheels, and upload them to PyPI.",
+    "target": "Flit erbjuder ett enkelt sätt att skapa och ladda upp paket och moduler i ren Python till PyPI. För paketering fokuserar det på att `göra det enkla enkelt <flit-rationale_>`_. Flit kan generera en konfigurationsfil för att snabbt sätta upp ett enkelt projekt, bygga källdistributioner och wheel-paket och ladda upp dem till PyPI.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745837,
+    "location": "../source/key_projects.rst:273",
+    "source": "Setuptools",
+    "target": "Setuptools",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745870,
+    "location": "../source/key_projects.rst:451",
+    "source": "dumb-pypi",
+    "target": "dumb-pypi",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745876,
+    "location": "../source/key_projects.rst:484",
+    "source": "Flask-Pypi-Proxy",
+    "target": "Flask-Pypi-Proxy",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745883,
+    "location": "../source/key_projects.rst:515",
+    "source": "Maturin",
+    "target": "Maturin",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745885,
+    "location": "../source/key_projects.rst:520",
+    "source": "Maturin is a build backend for Rust extension modules, also written in Rust. It supports building wheels for python 3.7+ on Windows, Linux, macOS and FreeBSD, can upload them to PyPI and has basic PyPy and GraalPy support.",
+    "target": "Maturin är en byggmotor för tilläggsmoduler i Rust och är själv skriven i Rust. Det stöder bygge av wheel-paket för Python 3.7 och senare på Windows, Linux, macOS och FreeBSD, kan ladda upp dem till PyPI och har grundläggande stöd för PyPy och GraalPy.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745886,
+    "location": "../source/key_projects.rst:528",
+    "source": "meson-python",
+    "target": "meson-python",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745892,
+    "location": "../source/key_projects.rst:553",
+    "source": "nginx_pypi_cache",
+    "target": "nginx_pypi_cache",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745895,
+    "location": "../source/key_projects.rst:563",
+    "source": "pdm",
+    "target": "pdm",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745912,
+    "location": "../source/key_projects.rst:653",
+    "source": "proxpi",
+    "target": "proxpi",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745915,
+    "location": "../source/key_projects.rst:664",
+    "source": "Pulp-python",
+    "target": "Pulp-python",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745921,
+    "location": "../source/key_projects.rst:694",
+    "source": "pypiprivate",
+    "target": "pypiprivate",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745927,
+    "location": "../source/key_projects.rst:721",
+    "source": "PyScaffold",
+    "target": "PyScaffold",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745930,
+    "location": "../source/key_projects.rst:738",
+    "source": "pywharf",
+    "target": "pywharf",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745936,
+    "location": "../source/key_projects.rst:768",
+    "source": "scikit-build-core",
+    "target": "scikit-build-core",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214745942,
+    "location": "../source/key_projects.rst:798",
+    "source": "simpleindex",
+    "target": "simpleindex",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746176,
+    "location": "../source/overview.rst:285",
+    "source": "`ActiveState ActivePython <https://www.activestate.com/platform/supported-languages/python>`_",
+    "target": "`ActiveState ActivePython <https://www.activestate.com/platform/supported-languages/python>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746216,
+    "location": "../source/overview.rst:404",
+    "source": "In most deployment pipelines, the OS package manager is just one piece of the puzzle.",
+    "target": "I de flesta driftsättningsflöden är operativsystemets pakethanterare bara en del av helheten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746218,
+    "location": "../source/overview.rst:419",
+    "source": "For production deployments, do not rely on running ``python -m pip install`` from the Internet into a virtualenv, as one might do in a development environment. The overview above is full of much better solutions.",
+    "target": "För driftsättning i produktion bör du inte förlita dig på att köra ``python -m pip install`` från internet in i en virtuell miljö, som man kan göra i en utvecklingsmiljö. Översikten ovan är full av bättre lösningar.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746222,
+    "location": "../source/overview.rst:438",
+    "source": "Wrap up",
+    "target": "Sammanfattning",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746241,
+    "location": "../source/specifications/binary-distribution-format.rst:53",
+    "source": "Compile any installed .py to .pyc. (Uninstallers should be smart enough to remove .pyc even if it is not mentioned in RECORD.)",
+    "target": "Kompilera installerade .py-filer till .pyc. Avinstallationsprogram bör kunna ta bort .pyc även om filen inte nämns i RECORD.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746251,
+    "location": "../source/specifications/binary-distribution-format.rst:85, ../source/specifications/pylock-toml.rst:51",
+    "source": "File Format",
+    "target": "Filformat",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746265,
+    "location": "../source/specifications/binary-distribution-format.rst:129, ../source/specifications/platform-compatibility-tags.rst:20",
+    "source": "abi tag",
+    "target": "ABI-tagg",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746332,
+    "location": "../source/specifications/binary-distribution-format.rst:348",
+    "source": "Firstly, wheel *is* designed primarily as a distribution format, so skipping the installation step also means deliberately avoiding any reliance on features that assume full installation (such as being able to use standard tools like ``pip`` and ``virtualenv`` to capture and manage dependencies in a way that can be properly tracked for auditing and security update purposes, or integrating fully with the standard build machinery for C extensions by publishing header files in the appropriate place).",
+    "target": "För det första är wheel främst utformat som ett distributionsformat. Att hoppa över installationen innebär därför också att man medvetet avstår från funktioner som förutsätter en fullständig installation. Dit hör möjligheten att använda standardverktyg som ``pip`` och ``virtualenv`` för att samla in och hantera beroenden så att de kan spåras vid granskning och säkerhetsuppdateringar, eller att integrera fullt ut med de vanliga byggverktygen för C-tillägg genom att publicera headerfiler på rätt plats.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746334,
+    "location": "../source/specifications/binary-distribution-format.rst:374",
+    "source": "Like metaclasses, monkeypatching and metapath importers, if you're not already sure you need to take advantage of this feature, you almost certainly don't need it. If you *do* decide to use it anyway, be aware that many projects will require a failure to be reproduced with a fully installed package before accepting it as a genuine bug.",
+    "target": "Precis som med metaklasser, monkey patching och metapath-importörer behöver du med största sannolikhet inte den här funktionen om du inte redan är säker på att du behöver den. Om du ändå väljer att använda den bör du känna till att många projekt kräver att ett fel kan återskapas med ett fullständigt installerat paket innan de betraktar det som ett verkligt fel.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746349,
+    "location": "../source/specifications/build-details/index.rst:28, ../source/specifications/build-details/v1.0.rst:16, ../source/specifications/inline-script-metadata.rst:111, ../source/specifications/pylock-toml.rst:737",
+    "source": "Example",
+    "target": "Exempel",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746353,
+    "location": "../source/specifications/build-details/index.rst:48",
+    "source": "Schema",
+    "target": "Schema",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746359,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "*object*",
+    "target": "*object*",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746361,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**schema\\_version**",
+    "target": "**schema\\_version**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746364,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "For this specification version, this value is constant and **MUST** be ``1.0``.",
+    "target": "För den här specifikationsversionen är värdet konstant och MÅSTE vara ``1.0``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746365,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "Future versions of this schema **MUST** use a higher version number. Future versions of this schema **MUST NOT** use the same **major** version component as other schema version unless its specification is deemed backwards-compatible with them — it can't change, or extend, any parts of the current specification in such a way as the semantics of the interpreted data differ, or that data valid under the new specification is invalid under the older specification, with the exception of additional properties (errors caused by ``additionalProperties``).",
+    "target": "Framtida versioner av detta schema MÅSTE använda ett högre versionsnummer. Framtida versioner av detta schema FÅR INTE använda samma **huvudnummer** som andra schemaversioner om inte specifikationen anses vara bakåtkompatibel med dem. Den får inte ändra eller utöka någon del av den nuvarande specifikationen så att de tolkade uppgifternas betydelse ändras eller så att data som är giltiga enligt den nya specifikationen är ogiltiga enligt den äldre, med undantag för ytterligare egenskaper (fel orsakade av ``additionalProperties``).",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746367,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "const",
+    "target": "const",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746369,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**base\\_prefix**",
+    "target": "**base\\_prefix**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746372,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "examples",
+    "target": "examples",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746375,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "base\\_interpreter",
+    "target": "base\\_interpreter",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746378,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the installation provides an interpreter executable.",
+    "target": "Det här fältet MÅSTE finnas om installationen tillhandahåller en körbar tolk.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746380,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "bin/python",
+    "target": "bin/python",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746383,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **SHOULD** be equivalent to ``sysconfig.get_platform()``.",
+    "target": "Det här fältet BÖR motsvara ``sysconfig.get_platform()``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746385,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**language**",
+    "target": "**language**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746389,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **SHOULD** be equivalent to ``sysconfig.get_python_version()``.",
+    "target": "Det här fältet BÖR motsvara ``sysconfig.get_python_version()``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746393,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This section **SHOULD** be equivalent to :py:data:`sys.version_info`.",
+    "target": "Det här avsnittet BÖR motsvara :py:data:`sys.version_info`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746394,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "major",
+    "target": "major",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746398,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "micro",
+    "target": "micro",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746400,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "releaselevel",
+    "target": "releaselevel",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746401,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "final",
+    "target": "final",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746402,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "serial",
+    "target": "serial",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746404,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**major**",
+    "target": "**major**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746407,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**micro**",
+    "target": "**micro**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746408,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**releaselevel**",
+    "target": "**releaselevel**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746410,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "alpha, beta, candidate, final",
+    "target": "alpha, beta, candidate, final",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746411,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**serial**",
+    "target": "**serial**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746412,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "additionalProperties",
+    "target": "additionalProperties",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746414,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**implementation**",
+    "target": "**implementation**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746416,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This section **SHOULD** be equivalent to :py:data:`sys.implementation`. It follows specification defined in PEP 421, meaning that on top of the required keys, implementation-specific keys can also exist, but must be prefixed with an underscore.",
+    "target": "Det här avsnittet BÖR motsvara :py:data:`sys.implementation`. Det följer specifikationen i PEP 421, vilket innebär att det utöver de obligatoriska nycklarna också kan finnas implementationsspecifika nycklar, men att dessa måste ha ett understreck som prefix.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746419,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "cpython",
+    "target": "cpython",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746420,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "pypy",
+    "target": "pypy",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746425,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "abi",
+    "target": "abi",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746427,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**flags**",
+    "target": "**flags**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746429,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "The flags **MUST** be defined in the order they appear on the extension suffix.",
+    "target": "Flaggorna MÅSTE anges i den ordning de förekommer i tilläggets suffix.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746433,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "extension\\_suffix",
+    "target": "extension\\_suffix",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746435,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the Python implementation supports extensions, otherwise this entry will be missing.",
+    "target": "Det här fältet MÅSTE finnas om Python-implementationen stöder tillägg. Annars saknas posten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746436,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": ".cpython-314-x86\\_64-linux-gnu.so",
+    "target": ".cpython-314-x86\\_64-linux-gnu.so",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746437,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "stable\\_abi\\_suffix",
+    "target": "stable\\_abi\\_suffix",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746439,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the Python implementation has a stable ABI extension suffix, otherwise this entry will be missing.",
+    "target": "Det här fältet MÅSTE finnas om Python-implementationen har ett suffix för tillägg med stabilt ABI. Annars saknas posten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746441,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "suffixes",
+    "target": "suffixes",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746443,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This section **MUST** be present if the Python installation supports importing external files, and it **SHOULD** be equivalent to the ``importlib.machinery.*_SUFFIXES`` attributes.",
+    "target": "Det här avsnittet MÅSTE finnas om Python-installationen stöder import av externa filer och BÖR motsvara attributen i ``importlib.machinery.*_SUFFIXES``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746444,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "Additionally, if a Python implementation provides extension kinds other than the ones listed on ``importlib.machinery`` module, they **MAY** add a sub-section for them.",
+    "target": "Om en Python-implementation dessutom tillhandahåller andra slags tillägg än dem som anges i modulen ``importlib.machinery`` FÅR den lägga till ett underavsnitt för dem.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746447,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "bytecode",
+    "target": "bytecode",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746448,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": ".pyc",
+    "target": ".pyc",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746449,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "optimized_bytecode",
+    "target": "optimized_bytecode",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746450,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "debug_bytecode",
+    "target": "debug_bytecode",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746451,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "extensions",
+    "target": "extensions",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746452,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": ".cpython-313-x86\\_64-linux-gnu.so",
+    "target": ".cpython-313-x86\\_64-linux-gnu.so",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746454,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "libpython",
+    "target": "libpython",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746456,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This section **MUST** by present if Python installation provides a ``libpython`` library, otherwise this section will be missing.",
+    "target": "Det här avsnittet MÅSTE finnas om Python-installationen tillhandahåller ett ``libpython``-bibliotek. Annars saknas avsnittet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746457,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "dynamic",
+    "target": "dynamic",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746459,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the Python installation provides a dynamic ``libpython`` library, otherwise this entry will be missing.",
+    "target": "Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett dynamiskt ``libpython``-bibliotek. Annars saknas posten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746462,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "dynamic\\_stableabi",
+    "target": "dynamic\\_stableabi",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746464,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the Python installation provides a dynamic ``libpython`` library targeting the Stable ABI, otherwise this entry will be missing.",
+    "target": "Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett dynamiskt ``libpython``-bibliotek riktat mot det stabila ABI:t. Annars saknas posten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746465,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "If this key is present ``dynamic`` **MUST** also be set.",
+    "target": "Om den här nyckeln finns MÅSTE även ``dynamic`` anges.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746468,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "static",
+    "target": "static",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746470,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the Python installation provides a static ``libpython`` library, otherwise this entry will be missing.",
+    "target": "Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett statiskt ``libpython``-bibliotek. Annars saknas posten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746473,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "link\\_extensions",
+    "target": "link\\_extensions",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746478,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This section **MUST** be present if the Python implementation provides a C API, otherwise this section will be missing.",
+    "target": "Det här avsnittet MÅSTE finnas om Python-implementationen tillhandahåller ett C-API. Annars saknas avsnittet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746479,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "**headers**",
+    "target": "**headers**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746482,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "include/python3.14",
+    "target": "include/python3.14",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746483,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "pkgconfig\\_path",
+    "target": "pkgconfig\\_path",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746485,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "This field **MUST** be present if the Python implementation provides pkg-config definition files, otherwise this section will be missing.",
+    "target": "Det här fältet MÅSTE finnas om Python-implementationen tillhandahåller pkg-config-definitionsfiler. Annars saknas posten.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746487,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "lib/pkgconfig",
+    "target": "lib/pkgconfig",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746488,
+    "location": "../source/specifications/build-details/v1.0.rst:12",
+    "source": "arbitrary\\_data",
+    "target": "arbitrary\\_data",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746506,
+    "location": "../source/specifications/core-metadata.rst:66, ../source/specifications/core-metadata.rst:84, ../source/specifications/core-metadata.rst:101, ../source/specifications/core-metadata.rst:184, ../source/specifications/core-metadata.rst:199, ../source/specifications/core-metadata.rst:237, ../source/specifications/core-metadata.rst:309, ../source/specifications/core-metadata.rst:313, ../source/specifications/core-metadata.rst:317, ../source/specifications/core-metadata.rst:321, ../source/specifications/core-metadata.rst:353, ../source/specifications/core-metadata.rst:375, ../source/specifications/core-metadata.rst:393, ../source/specifications/core-metadata.rst:418, ../source/specifications/core-metadata.rst:440, ../source/specifications/core-metadata.rst:666, ../source/specifications/core-metadata.rst:701, ../source/specifications/core-metadata.rst:711, ../source/specifications/core-metadata.rst:940, ../source/specifications/core-metadata.rst:1037",
+    "source": "Example::",
+    "target": "Exempel::",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746507,
+    "location": "../source/specifications/core-metadata.rst:74",
+    "source": "Name",
+    "target": "",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746511,
+    "location": "../source/specifications/core-metadata.rst:93",
+    "source": "Version",
+    "target": "",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746526,
+    "location": "../source/specifications/core-metadata.rst:167, ../source/specifications/core-metadata.rst:473, ../source/specifications/core-metadata.rst:500, ../source/specifications/core-metadata.rst:523, ../source/specifications/core-metadata.rst:552, ../source/specifications/core-metadata.rst:593, ../source/specifications/core-metadata.rst:649, ../source/specifications/core-metadata.rst:783, ../source/specifications/core-metadata.rst:824, ../source/specifications/core-metadata.rst:881, ../source/specifications/core-metadata.rst:911, ../source/specifications/core-metadata.rst:991, ../source/specifications/core-metadata.rst:1013",
+    "source": "Examples::",
+    "target": "Exempel::",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746529,
+    "location": "../source/specifications/core-metadata.rst:193",
+    "source": "Summary",
+    "target": "",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746534,
+    "location": "../source/specifications/core-metadata.rst:231",
+    "source": "To support empty lines and lines with indentation with respect to the RFC 822 format, any CRLF character has to be suffixed by 7 spaces followed by a pipe (\"|\") char. As a result, the Description field is encoded into a folded field that can be interpreted by RFC822 parser [2]_.",
+    "target": "För att stödja tomma rader och indragna rader i RFC 822-formatet måste varje CRLF-tecken följas av sju blanksteg och ett lodstreck (\"|\"). Beskrivningsfältet kodas därmed till ett vikt fält som kan tolkas av en RFC822-tolk [2]_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746535,
+    "location": "../source/specifications/core-metadata.rst:248",
+    "source": "This encoding implies that any occurrences of a CRLF followed by 7 spaces and a pipe char have to be replaced by a single CRLF when the field is unfolded using a RFC822 reader.",
+    "target": "Kodningen innebär att varje förekomst av CRLF följt av sju blanksteg och ett lodstreck måste ersättas med ett enda CRLF när fältet viks ut av en RFC822-läsare.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746548,
+    "location": "../source/specifications/core-metadata.rst:306",
+    "source": "``GFM`` for :rfc:`GitHub-flavored Markdown <7764#section-3.2>`",
+    "target": "``GFM`` för :rfc:`GitHub-anpassad Markdown <7764#section-3.2>`",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746554,
+    "location": "../source/specifications/core-metadata.rst:346",
+    "source": "Keywords",
+    "target": "Keywords",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746572,
+    "location": "../source/specifications/core-metadata.rst:486",
+    "source": "License-Expression",
+    "target": "License-Expression",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746654,
+    "location": "../source/specifications/core-metadata.rst:1001",
+    "source": "Provides",
+    "target": "Provides",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746657,
+    "location": "../source/specifications/core-metadata.rst:1023",
+    "source": "Obsoletes",
+    "target": "Obsoletes",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746740,
+    "location": "../source/specifications/dependency-specifiers.rst:137",
+    "source": "Names",
+    "target": "Namn",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746748,
+    "location": "../source/specifications/dependency-specifiers.rst:176",
+    "source": "Versions",
+    "target": "Versioner",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746846,
+    "location": "../source/specifications/dependency-specifiers.rst:471",
+    "source": "Unlike the newer ``extras`` field, environment markers using this field SHOULD be accepted by both publishing tools and index servers. Marker evaluation environments intended for project dependency declarations will typically need to handle evaluation of ``extra`` field comparisons, while other evaluations of environment markers will not generally need to do so. The legacy ``extra`` comparison syntax is NOT permitted in lock file ``packages.marker`` fields, and installation tools SHOULD reject lock files containing such comparisons as invalid.",
+    "target": "Miljömarkörer som använder det här fältet BÖR godtas av både publiceringsverktyg och indexservrar. Miljöer som utvärderar markörer för projektberoenden behöver vanligtvis hantera jämförelser av fältet ``extra``. Vid annan utvärdering av miljömarkörer behövs det i regel inte. Den äldre jämförelsesyntaxen för ``extra`` är INTE tillåten i låsfilers fält ``packages.marker``, och installationsverktyg BÖR avvisa låsfiler med sådana jämförelser som ogiltiga.",
+    "missing_literals": [
+      "extras"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214746852,
+    "location": "../source/specifications/dependency-specifiers.rst:684",
+    "source": "July 2019: The definition of ``python_version`` was `changed <python-version-change_>`_ from ``platform.python_version()[:3]`` to ``'.'.join(platform.python_version_tuple()[:2])``, to accommodate potential future versions of Python with 2-digit major and minor versions (e.g. 3.10). [#future_versions]_",
+    "target": "Juli 2019: Definitionen av ``python_version`` `ändrades <python-version-change_>`_ från ``platform.python_version()[:3]`` till ``\".\".join(platform.python_version_tuple()[:2])`` för att hantera eventuella framtida Python-versioner med tvåsiffriga huvud- och underversioner, t.ex. 3.10. [#future_versions]_",
+    "missing_literals": [
+      "'.'.join(platform.python_version_tuple()[:2])"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214746870,
+    "location": "../source/specifications/direct-url.rst:29",
+    "source": "When the requested URL has the file:// scheme and points to a local directory that happens to contain a VCS checkout, installers MUST NOT attempt to infer any VCS information and therefore MUST NOT output any VCS related information (such as ``vcs_info``) in :file:`direct_url.json`.",
+    "target": "När den begärda URL:en använder schemat file:// och pekar på en lokal katalog som råkar innehålla en utcheckning från ett versionshanteringssystem FÅR installationsprogram inte försöka härleda någon information om versionshanteringen. De FÅR därför INTE skriva ut sådan information, till exempel ``vcs_info``, i :file:`direct_url.json`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746886,
+    "location": "../source/specifications/direct-url-data-structure.rst:9",
+    "source": "This document specifies a JSON-serializable abstract data structure that can represent URLs to python projects and distribution artifacts such as VCS source trees, local source trees, source distributions and wheels.",
+    "target": "Det här dokumentet specificerar en abstrakt datastruktur som kan serialiseras till JSON och representera URL:er till Python-projekt och distributionsartefakter, såsom källkodsträd i versionshanteringssystem, lokala källkodsträd, källkodsdistributioner och wheel-filer.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746936,
+    "location": "../source/specifications/direct-url-data-structure.rst:208",
+    "source": "A tag name, branch name, revision id.",
+    "target": "Ett taggnamn, grennamn eller revisions-ID.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746937,
+    "location": "../source/specifications/direct-url-data-structure.rst:211",
+    "source": "A revision id.",
+    "target": "Ett revisions-ID.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746950,
+    "location": "../source/specifications/direct-url-data-structure.rst:296",
+    "source": "January 2023: Added the ``archive_info.hashes`` key (`discussion <archive-info-hashes_>`_).",
+    "target": "Januari 2023: Lade till nyckeln ``archive_info.hashes`` (`diskussion <archive-info-hashes_>`_).",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746964,
+    "location": "../source/specifications/entry-points.rst:80",
+    "source": "File format",
+    "target": "Filformat",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214746986,
+    "location": "../source/specifications/externally-managed-environments.rst:39",
+    "source": "Short for \"distribution,\" a collection of various sorts of software, ideally designed to work properly together, including (in contexts relevant to this document) the Python interpreter itself, software written in Python, and software written in other languages. That is, this is the sense used in phrases such as \"Linux distro\" or \"Berkeley Software Distribution.\"",
+    "target": "Förkortning av ”distribution”, en samling olika slags programvara som helst har utformats för att fungera tillsammans. I sammanhang som är relevanta för det här dokumentet ingår själva Python-tolken, programvara skriven i Python och programvara skriven på andra språk. Det är alltså den betydelse som används i uttryck som ”Linux-distro” eller ”Berkeley Software Distribution”.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747002,
+    "location": "../source/specifications/externally-managed-environments.rst:115",
+    "source": "To shadow an installed Python package is to cause some other package to be preferred for imports without removing any files from the shadowed package. This requires multiple entries on ``sys.path``: if package A 2.0 installs module ``a.py`` in one ``sys.path`` entry, and package A 1.0 installs module ``a.py`` in a later ``sys.path`` entry, then ``import a`` returns the module from the former, and we say that A 2.0 shadows A 1.0.",
+    "target": "Att skugga ett installerat Python-paket innebär att ett annat paket prioriteras vid import utan att några filer tas bort från det skuggade paketet. Det kräver flera poster i ``sys.path``: om paket A 2.0 installerar modulen ``a.py`` i en post i ``sys.path`` och paket A 1.0 installerar modulen ``a.py`` i en senare post, returnerar ``import a`` modulen från det förra paketet. Då säger vi att A 2.0 skuggar A 1.0.",
+    "missing_literals": [
+      "sys.path"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214747062,
+    "location": "../source/specifications/file-yanking.rst:22",
+    "source": "Links in the simple repository **MAY** have a ``data-yanked`` attribute which may have no value, or may have an arbitrary string as a value. The presence of a ``data-yanked`` attribute **SHOULD** be interpreted as indicating that the file pointed to by this particular link has been \"Yanked\", and should not generally be selected by an installer, except under specific scenarios.",
+    "target": "Länkar i det enkla arkivet FÅR ha attributet ``data-yanked``, som kan sakna värde eller ha en godtycklig sträng som värde. Förekomsten av attributet ``data-yanked`` BÖR tolkas som att filen som länken pekar på har återkallats och i allmänhet inte bör väljas av ett installationsprogram annat än i särskilda fall.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747063,
+    "location": "../source/specifications/file-yanking.rst:29",
+    "source": "The value of the ``data-yanked`` attribute, if present, is an arbitrary string that represents the reason for why the file has been yanked. Tools that process the simple repository API **MAY** surface this string to end users.",
+    "target": "Värdet på attributet ``data-yanked`` är, om det finns, en godtycklig sträng som anger varför filen har återkallats. Verktyg som behandlar det enkla arkivets API FÅR visa strängen för slutanvändare.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747064,
+    "location": "../source/specifications/file-yanking.rst:34",
+    "source": "The yanked attribute is not immutable once set, and may be rescinded in the future (and once rescinded, may be reset as well). Thus API users **MUST** be able to cope with a yanked file being \"unyanked\" (and even yanked again).",
+    "target": "Attributet för återkallande är inte oföränderligt när det väl har angetts. Återkallandet kan upphävas senare och därefter återinföras. API-användare MÅSTE därför kunna hantera att en återkallad fil blir ”återaktiverad” och till och med återkallas igen.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747067,
+    "location": "../source/specifications/file-yanking.rst:49",
+    "source": "An installer **MUST** ignore yanked releases, if the selection constraints can be satisfied with a non-yanked version, and **MAY** refuse to use a yanked release even if it means that the request cannot be satisfied at all. An implementation **SHOULD** choose a policy that follows the spirit of the intention above, and that prevents \"new\" dependencies on yanked releases/files.",
+    "target": "Ett installationsprogram MÅSTE ignorera återkallade utgåvor om urvalsbegränsningarna kan uppfyllas med en utgåva som inte återkallats. Det FÅR avstå från att använda en återkallad utgåva även om begäran då inte kan uppfyllas alls. En implementation BÖR välja en policy som följer avsikten ovan och förhindrar ”nya” beroenden av återkallade utgåvor eller filer.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747070,
+    "location": "../source/specifications/file-yanking.rst:67",
+    "source": "Yanked files are always ignored, unless they are the only file that matches what a lock file (such as ``Pipfile.lock`` or ``poetry.lock``) specifies to be installed. In this case, a yanked file **SHOULD** not be used when creating or updating a lock file from some input file or command.",
+    "target": "Återkallade filer ignoreras alltid, utom när de är de enda filer som matchar det som en låsfil, till exempel ``Pipfile.lock`` eller ``poetry.lock``, anger ska installeras. I det här fallet BÖR en återkallad fil inte användas när en låsfil skapas eller uppdateras från en indatafil eller ett kommando.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747071,
+    "location": "../source/specifications/file-yanking.rst:73",
+    "source": "Regardless of the specific strategy that an installer chooses for deciding when to install yanked files, an installer **SHOULD** emit a warning when it does decide to install a yanked file. That warning **MAY** utilize the value of the ``data-yanked`` attribute (if it has a value) to provide more specific feedback to the user about why that file had been yanked.",
+    "target": "Oavsett vilken strategi installationsprogrammet väljer för att avgöra när återkallade filer ska installeras BÖR det varna när det faktiskt installerar en återkallad fil. Varningen FÅR använda värdet på attributet ``data-yanked``, om det har ett värde, för att ge användaren en mer specifik förklaring till varför filen återkallats.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747076,
+    "location": "../source/specifications/file-yanking.rst:91",
+    "source": "Mirrors **MUST NOT** mirror a yanked file without also mirroring the ``data-yanked`` attribute for it.",
+    "target": "Speglar FÅR INTE spegla en återkallad fil utan att också spegla dess attribut ``data-yanked``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747107,
+    "location": "../source/specifications/index-hosted-attestations.rst:88",
+    "source": "A full data model for each object in ``transparency_entries`` is provided in :ref:`appendix`. Attestation objects **SHOULD** include one or more transparency log entries, and **MAY** include additional keys for other sources of signed time (such as an :rfc:`3161` Time Stamping Authority or a `Roughtime <https://blog.cloudflare.com/roughtime>`__ server).",
+    "target": "En fullständig datamodell för varje objekt i ``transparency_entries`` finns i :ref:`appendix`. Attesteringsobjekt BÖR innehålla en eller flera poster från en transparenslogg och FÅR innehålla ytterligare nycklar för andra källor till signerade tidsangivelser, till exempel en tidsstämplingsutfärdare enligt :rfc:`3161` eller en `Roughtime <https://blog.cloudflare.com/roughtime>`__-server.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747116,
+    "location": "../source/specifications/index-hosted-attestations.rst:122",
+    "source": "The in-toto ``subject`` **MUST** contain only a single subject.",
+    "target": "In-toto-fältet ``subject`` MÅSTE innehålla exakt ett subjekt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747117,
+    "location": "../source/specifications/index-hosted-attestations.rst:123",
+    "source": "``subject[0].name`` is the distribution's filename, which **MUST** be a valid :ref:`source distribution <source-distribution-format>` or :ref:`wheel distribution <binary-distribution-format>` filename.",
+    "target": "``subject[0].name`` är distributionens filnamn, som MÅSTE vara ett giltigt filnamn för en :ref:`källkodsdistribution <source-distribution-format>` eller en :ref:`wheel-distribution <binary-distribution-format>`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747118,
+    "location": "../source/specifications/index-hosted-attestations.rst:126",
+    "source": "``subject[0].digest`` **MUST** contain a SHA-256 digest. Other digests **MAY** be present. The digests **MUST** be represented as hexadecimal strings.",
+    "target": "``subject[0].digest`` MÅSTE innehålla ett SHA-256-hashvärde. Andra hashvärden FÅR finnas. Hashvärdena MÅSTE anges som hexadecimala strängar.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747130,
+    "location": "../source/specifications/index-hosted-attestations.rst:228",
+    "source": "A ``kind`` key, which **MUST** be a JSON string that uniquely identifies the kind of Trusted Publisher.",
+    "target": "En nyckel ``kind``, som MÅSTE vara en JSON-sträng som entydigt identifierar typen av betrodd publicerare.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747131,
+    "location": "../source/specifications/index-hosted-attestations.rst:230",
+    "source": "A ``claims`` key, which **MUST** be a JSON object containing any context-specific claims retained by the index during Trusted Publisher authentication.",
+    "target": "En nyckel ``claims``, som MÅSTE vara ett JSON-objekt med eventuella kontextspecifika påståenden som indexservern behöll vid autentiseringen av den betrodda publiceraren.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747136,
+    "location": "../source/specifications/index-hosted-attestations.rst:248",
+    "source": "Addition of new attestations for a pre-existing signing identity: the index **MAY** choose to allow additional attestations by pre-existing signing identities, such as newer attestation versions for already uploaded files.",
+    "target": "Tillägg av nya attesteringar för en befintlig signeringsidentitet: indexservern FÅR tillåta ytterligare attesteringar från befintliga signeringsidentiteter, till exempel nyare attesteringsversioner för redan uppladdade filer.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747137,
+    "location": "../source/specifications/index-hosted-attestations.rst:253",
+    "source": "Addition of new signing identities and associated attestations: the index **MAY** choose to support attestations from sources other than the file's uploader, such as third-party auditors or the index itself. These attestations may be performed asynchronously, requiring the index to insert them into the provenance object *post facto*.",
+    "target": "Tillägg av nya signeringsidentiteter och tillhörande attesteringar: indexservern FÅR stödja attesteringar från andra källor än den som laddade upp filen, till exempel externa granskare eller indexservern själv. Dessa attesteringar kan utföras asynkront, vilket kräver att indexservern infogar dem i proveniensobjektet *i efterhand*.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747140,
+    "location": "../source/specifications/index-hosted-attestations.rst:267",
+    "source": "``version`` is ``1``. The verifier **MUST** reject any other version.",
+    "target": "``version`` är ``1``. Verifieraren MÅSTE avvisa alla andra versioner.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747143,
+    "location": "../source/specifications/index-hosted-attestations.rst:274",
+    "source": "``envelope.statement`` is a valid in-toto v1 Statement, with a subject and digest that **MUST** match the distribution's filename and contents. For the distribution's filename, matching **MUST** be performed by parsing using the appropriate source distribution or wheel filename format, as the statement's subject may be equivalent but normalized.",
+    "target": "``envelope.statement`` är ett giltigt in-toto v1 Statement med ett subjekt och ett hashvärde som MÅSTE motsvara distributionens filnamn och innehåll. Filnamnet MÅSTE matchas genom att tolka det enligt rätt filnamnsformat för en källkodsdistribution eller wheel-fil, eftersom påståendets subjekt kan vara likvärdigt men normaliserat.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747145,
+    "location": "../source/specifications/index-hosted-attestations.rst:284",
+    "source": "In addition to the above required steps, a verifier **MAY** additionally verify ``verification_material.transparency_entries`` on a policy basis, e.g. requiring at least one transparency log entry or a threshold of entries. When verifying transparency entries, the verifier **MUST** confirm that the inclusion time for each entry lies within the signing certificate's validity period.",
+    "target": "Utöver de obligatoriska stegen ovan FÅR en verifierare också verifiera ``verification_material.transparency_entries`` enligt en policy, till exempel genom att kräva minst en post från transparensloggen eller ett visst minimiantal poster. Vid verifiering av transparensposter MÅSTE verifieraren bekräfta att tidpunkten då varje post inkluderades ligger inom signeringscertifikatets giltighetstid.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747174,
+    "location": "../source/specifications/inline-script-metadata.rst:162",
+    "source": "Often tools will edit dependencies like package managers or dependency update automation in CI. The following is a crude example of modifying the content using the ``tomlkit`` library__.",
+    "target": "Verktyg som pakethanterare och automatiska beroendeuppdateringar i CI redigerar ofta beroenden. Följande är ett enkelt exempel på hur innehållet kan ändras med biblioteket `tomlkit`__.",
+    "missing_literals": [
+      "tomlkit"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214747207,
+    "location": "../source/specifications/platform-compatibility-tags.rst:18",
+    "source": "python tag",
+    "target": "Python-tagg",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747209,
+    "location": "../source/specifications/platform-compatibility-tags.rst:21",
+    "source": "'cp32dmu', 'none'",
+    "target": "'cp32dmu', 'none'",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747210,
+    "location": "../source/specifications/platform-compatibility-tags.rst:23",
+    "source": "'linux_x86_64', 'any'",
+    "target": "'linux_x86_64', 'any'",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747211,
+    "location": "../source/specifications/platform-compatibility-tags.rst:25",
+    "source": "For example, the tag ``py27-none-any`` indicates compatibility with Python 2.7 (any Python 2.7 implementation) with no abi requirement, on any platform.",
+    "target": "Taggen ``py27-none-any`` anger till exempel kompatibilitet med Python 2.7, valfri implementation, utan krav på ABI och på valfri plattform.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747214,
+    "location": "../source/specifications/platform-compatibility-tags.rst:37",
+    "source": "Python Tag",
+    "target": "Python-tagg",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747218,
+    "location": "../source/specifications/platform-compatibility-tags.rst:44",
+    "source": "ip: IronPython",
+    "target": "ip: IronPython",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747219,
+    "location": "../source/specifications/platform-compatibility-tags.rst:45",
+    "source": "pp: PyPy",
+    "target": "pp: PyPy",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747220,
+    "location": "../source/specifications/platform-compatibility-tags.rst:46",
+    "source": "jy: Jython",
+    "target": "jy: Jython",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747226,
+    "location": "../source/specifications/platform-compatibility-tags.rst:66",
+    "source": "ABI Tag",
+    "target": "ABI-tagg",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747304,
+    "location": "../source/specifications/platform-compatibility-tags.rst:304",
+    "source": "The tags are used by installers to decide which built distribution (if any) to download from a list of potential built distributions. The installer maintains a list of (pyver, abi, arch) tuples that it will support.  If the built distribution's tag is ``in`` the list, then it can be installed.",
+    "target": "Installationsprogram använder taggarna för att avgöra vilken byggd distribution, om någon, som ska hämtas från en lista med möjliga byggda distributioner. Installationsprogrammet har en lista med tupler (pyver, abi, arch) som det stöder. Om den byggda distributionens tagg finns i listan kan den installeras.",
+    "missing_literals": [
+      "in"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214747309,
+    "location": "../source/specifications/platform-compatibility-tags.rst:329",
+    "source": "cp33-abi3-linux_x86_64",
+    "target": "cp33-abi3-linux_x86_64",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747310,
+    "location": "../source/specifications/platform-compatibility-tags.rst:330",
+    "source": "cp3-abi3-linux_x86_64",
+    "target": "cp3-abi3-linux_x86_64",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747315,
+    "location": "../source/specifications/platform-compatibility-tags.rst:335",
+    "source": "cp33-none-any",
+    "target": "cp33-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747316,
+    "location": "../source/specifications/platform-compatibility-tags.rst:336",
+    "source": "cp3-none-any",
+    "target": "cp3-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747317,
+    "location": "../source/specifications/platform-compatibility-tags.rst:337",
+    "source": "py33-none-any",
+    "target": "py33-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747318,
+    "location": "../source/specifications/platform-compatibility-tags.rst:338",
+    "source": "py3-none-any",
+    "target": "py3-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747319,
+    "location": "../source/specifications/platform-compatibility-tags.rst:339",
+    "source": "py32-none-any",
+    "target": "py32-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747320,
+    "location": "../source/specifications/platform-compatibility-tags.rst:340",
+    "source": "py31-none-any",
+    "target": "py31-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747321,
+    "location": "../source/specifications/platform-compatibility-tags.rst:341",
+    "source": "py30-none-any",
+    "target": "py30-none-any",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747332,
+    "location": "../source/specifications/platform-compatibility-tags.rst:396",
+    "source": "CPython has lasted 20+ years without a 3-digit major release. This should continue for some time.  Other implementations may use _ as a delimiter, since both - and . delimit the surrounding filename.",
+    "target": "CPython har funnits i över 20 år utan en tresiffrig huvudversion. Det lär fortsätta ett tag till. Andra implementationer kan använda ``_`` som avgränsare, eftersom både ``-`` och ``.`` avgränsar de omgivande delarna av filnamnet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747357,
+    "location": "../source/specifications/project-status-markers.rst:25",
+    "source": "Indices **MAY** implement any subset of the status markers specified, as applicable to their needs.",
+    "target": "Indexservrar FÅR implementera valfri delmängd av de angivna statusmarkörerna efter sina behov.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747362,
+    "location": "../source/specifications/project-status-markers.rst:38",
+    "source": "The index hosting the project **MUST** allow uploads of new distributions to the project.",
+    "target": "Indexservern som är värd för projektet MÅSTE tillåta uppladdning av nya distributioner till projektet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747363,
+    "location": "../source/specifications/project-status-markers.rst:40, ../source/specifications/project-status-markers.rst:53",
+    "source": "The index **MUST** offer existing distributions of the project for download.",
+    "target": "Indexservern MÅSTE erbjuda projektets befintliga distributioner för nedladdning.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747367,
+    "location": "../source/specifications/project-status-markers.rst:51, ../source/specifications/project-status-markers.rst:67",
+    "source": "The index hosting the project **MUST NOT** allow uploads of new distributions to the project.",
+    "target": "Indexservern som är värd för projektet FÅR INTE tillåta uppladdning av nya distributioner till projektet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747369,
+    "location": "../source/specifications/project-status-markers.rst:57",
+    "source": "Installers **MAY** produce warnings about a project's archival.",
+    "target": "Installationsprogram FÅR varna för att ett projekt arkiverats.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747372,
+    "location": "../source/specifications/project-status-markers.rst:69",
+    "source": "The index **MUST NOT** offer any distributions of the project for download.",
+    "target": "Indexservern FÅR INTE erbjuda några av projektets distributioner för nedladdning.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747373,
+    "location": "../source/specifications/project-status-markers.rst:73",
+    "source": "Installers **MAY** produce warnings about a project's quarantine, although doing so is effectively moot (as the index will not offer any distributions for installation).",
+    "target": "Installationsprogram FÅR varna för att ett projekt satts i karantän. Det saknar dock i praktiken betydelse eftersom indexservern inte erbjuder några distributioner för installation.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747377,
+    "location": "../source/specifications/project-status-markers.rst:89",
+    "source": "Installers **MAY** produce warnings about a project's deprecation.",
+    "target": "Installationsprogram FÅR varna för att ett projekt är föråldrat.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747466,
+    "location": "../source/specifications/pylock-toml.rst:311",
+    "source": "The URL_ to the source tree.",
+    "target": "URL:en till källkodsträdet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747617,
+    "location": "../source/specifications/pypirc.rst:13",
+    "source": "The :file:`.pypirc` file **SHOULD** be UTF-8 encoded.",
+    "target": "Filen :file:`.pypirc` BÖR vara UTF-8-kodad.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747652,
+    "location": "../source/specifications/pyproject-toml.rst:117",
+    "source": "A key whose value is a list or a table of arbitrary entries MAY be specified statically *and* listed in ``dynamic`` at the same time. In that case the entries given statically are fixed and a build back-end MAY only *append* further entries to them; the back-end MUST NOT remove, reorder, or modify any statically-specified entries. See the :ref:`dynamic <pyproject-toml-dynamic>` key for details.",
+    "target": "En nyckel vars värde är en lista eller en tabell med godtyckliga poster FÅR anges statiskt och samtidigt listas i ``dynamic``. Då är de statiskt angivna posterna fasta och en byggbakände FÅR bara *lägga till* ytterligare poster. Bakänden FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. Se nyckeln :ref:`dynamic <pyproject-toml-dynamic>` för detaljer.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747655,
+    "location": "../source/specifications/pyproject-toml.rst:131",
+    "source": "The keys which are required but may be specified *either* statically or listed as dynamic are:",
+    "target": "Följande nycklar är obligatoriska men får antingen anges statiskt eller listas som dynamiska:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747692,
+    "location": "../source/specifications/pyproject-toml.rst:300, ../source/specifications/pyproject-toml.rst:383, ../source/specifications/pyproject-toml.rst:395, ../source/specifications/pyproject-toml.rst:519, ../source/specifications/pyproject-toml.rst:570",
+    "source": "TOML_ type: array of strings",
+    "target": "Typ i TOML_: matris med strängar",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747701,
+    "location": "../source/specifications/pyproject-toml.rst:325",
+    "source": "If the ``license-files`` key is present and is set to a value of an empty array, then tools MUST NOT include any license files and MUST NOT raise an error. If the ``license-files`` key is not defined, tools can decide how to handle license files. For example they can choose not to include any files or use their own logic to discover the appropriate files in the distribution.",
+    "target": "Om nyckeln ``license-files`` finns och har en tom matris som värde FÅR verktyg INTE inkludera några licensfiler och FÅR INTE rapportera ett fel. Om nyckeln inte är definierad kan verktyg själva avgöra hur licensfiler ska hanteras. De kan till exempel välja att inte inkludera några filer eller använda sin egen logik för att hitta lämpliga filer i distributionen.",
+    "missing_literals": [
+      "license-files"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214747745,
+    "location": "../source/specifications/pyproject-toml.rst:550",
+    "source": "Examples:",
+    "target": "Exempel:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747750,
+    "location": "../source/specifications/pyproject-toml.rst:595",
+    "source": "Example:",
+    "target": "Exempel:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747751,
+    "location": "../source/specifications/pyproject-toml.rst:611",
+    "source": "TOML_ type: array of string",
+    "target": "Typ i TOML_: matris med strängar",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747811,
+    "location": "../source/specifications/recording-installed-packages.rst:165",
+    "source": "If the ``RECORD`` file is missing, tools that rely on ``.dist-info`` must not attempt to uninstall or upgrade the package. (This restriction does not apply to tools that rely on other sources of information, such as system package managers in Linux distros.)",
+    "target": "Om filen ``RECORD`` saknas får verktyg som förlitar sig på ``.dist-info`` inte försöka avinstallera eller uppgradera paketet. Begränsningen gäller inte verktyg som använder andra informationskällor, till exempel systemens pakethanterare i Linux-distributioner.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747831,
+    "location": "../source/specifications/recording-installed-packages.rst:259",
+    "source": "Rename or remove the ``RECORD`` file to prevent changes via other tools (e.g. appending a suffix to create a non-standard ``RECORD.tool`` file if the tool itself needs the information, or omitting the file entirely if the package contents are tracked and managed via other means)",
+    "target": "Byt namn på eller ta bort filen ``RECORD`` för att förhindra ändringar via andra verktyg. Om verktyget självt behöver informationen kan det till exempel lägga till ett suffix och skapa en icke-standardiserad fil med namnet ``RECORD.tool``. Om paketinnehållet spåras och hanteras på annat sätt kan filen utelämnas helt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747832,
+    "location": "../source/specifications/recording-installed-packages.rst:263",
+    "source": "Write an ``INSTALLER`` file indicating the name of the tool that should be used to manage the package (this allows ``RECORD``-aware tools to provide better error notices when asked to modify affected packages)",
+    "target": "Skriv en ``INSTALLER``-fil som anger namnet på verktyget som bör användas för att hantera paketet. Det gör att verktyg med stöd för ``RECORD`` kan ge bättre felmeddelanden när de ombeds ändra berörda paket.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747834,
+    "location": "../source/specifications/recording-installed-packages.rst:272",
+    "source": "In some circumstances, it may be desirable to block even installation of additional packages via Python-specific tools. For these cases refer to :ref:`externally-managed-environments`",
+    "target": "I vissa sammanhang kan det vara önskvärt att även blockera installation av ytterligare paket med Python-specifika verktyg. Se :ref:`externally-managed-environments` för sådana fall.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747839,
+    "location": "../source/specifications/schemas/index.rst:12",
+    "source": "`direct_url.json <direct-url.schema.json>`_",
+    "target": "`direct_url.json <direct-url.schema.json>`_",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747872,
+    "location": "../source/specifications/simple-repository-api.rst:105",
+    "source": "Clients interacting with the simple API **SHOULD** introspect each response for the repository version, and if that data does not exist **MUST** assume that it is version 1.0.",
+    "target": "Klienter som använder det enkla API:et BÖR undersöka varje svar för att fastställa förrådets version och MÅSTE anta version 1.0 om uppgiften saknas.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747873,
+    "location": "../source/specifications/simple-repository-api.rst:109",
+    "source": "When encountering a major version greater than expected, clients **MUST** hard fail with an appropriate error message for the user.",
+    "target": "Om huvudversionen är högre än väntat MÅSTE klienterna avbryta med ett lämpligt felmeddelande till användaren.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747874,
+    "location": "../source/specifications/simple-repository-api.rst:112",
+    "source": "When encountering a minor version greater than expected, clients **SHOULD** warn users with an appropriate message.",
+    "target": "Om underversionen är högre än väntat BÖR klienterna varna användarna med ett lämpligt meddelande.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747875,
+    "location": "../source/specifications/simple-repository-api.rst:115",
+    "source": "Clients **MAY** still continue to use feature detection in order to determine what features a repository uses.",
+    "target": "Klienter FÅR fortfarande använda funktionsidentifiering för att avgöra vilka funktioner ett förråd använder.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747880,
+    "location": "../source/specifications/simple-repository-api.rst:137",
+    "source": "All HTML responses **MUST** be a valid HTML5 document.",
+    "target": "Alla HTML-svar MÅSTE vara giltiga HTML5-dokument.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747881,
+    "location": "../source/specifications/simple-repository-api.rst:138",
+    "source": "HTML responses **MAY** contain one or more ``meta`` tags in the ``<head>`` section. The semantics of these tags are defined below.",
+    "target": "HTML-svar FÅR innehålla en eller flera ``meta``-taggar i avsnittet ``<head>``. Dessa taggars betydelse definieras nedan.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747883,
+    "location": "../source/specifications/simple-repository-api.rst:144",
+    "source": "Within a repository, the root URL (``/`` for this spec which represents the base URL) **MUST** be a valid HTML5 page with a single anchor element per project in the repository.",
+    "target": "I ett förråd MÅSTE rot-URL:en (``/`` i denna specifikation, vilket representerar bas-URL:en) vara en giltig HTML5-sida med ett enda ankare per projekt i förrådet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747884,
+    "location": "../source/specifications/simple-repository-api.rst:148",
+    "source": "The text of each anchor tag **MUST** be the name of the project and the ``href`` attribute **MUST** link to the URL for that particular project. As an example:",
+    "target": "Texten i varje ankartagg MÅSTE vara projektets namn och attributet ``href`` MÅSTE länka till URL:en för det aktuella projektet. Ett exempel följer:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747888,
+    "location": "../source/specifications/simple-repository-api.rst:176",
+    "source": "The project detail URL must respond with a valid HTML5 page with a single anchor element per file for the project. The ``href`` attribute **MUST** be a URL that links to the location of the file for download, and the text of the anchor tag **MUST** match the final path component (the filename) of the URL.",
+    "target": "URL:en för projektinformationen måste ge en giltig HTML5-sida med ett enda ankare per fil i projektet. Attributet ``href`` MÅSTE vara en URL som länkar till filens nedladdningsplats och ankartaggens text MÅSTE motsvara URL:ens sista sökvägskomponent (filnamnet).",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747889,
+    "location": "../source/specifications/simple-repository-api.rst:181",
+    "source": "Each file URL **SHOULD** include a hash in the form of a URL fragment with the following syntax: ``#<hashname>=<hashvalue>``, where ``<hashname>`` is the lowercase name of the hash function (such as ``sha256``) and ``<hashvalue>`` is the hex encoded digest.",
+    "target": "Varje fil-URL BÖR innehålla ett hashvärde i form av ett URL-fragment med följande syntax ``#<hashname>=<hashvalue>``. Här är ``<hashname>`` hashfunktionens namn med gemener (till exempel ``sha256``) och ``<hashvalue>`` det hexadecimalt kodade hashvärdet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747891,
+    "location": "../source/specifications/simple-repository-api.rst:188",
+    "source": "All URLs which respond with an HTML5 page **MUST** end with a ``/`` and the repository **SHOULD** redirect the URLs without a ``/`` to add a ``/`` to the end.",
+    "target": "Alla URL:er som ger en HTML5-sida MÅSTE sluta med ``/`` och förrådet BÖR omdirigera URL:er utan ``/`` så att ett ``/`` läggs till sist.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747895,
+    "location": "../source/specifications/simple-repository-api.rst:201",
+    "source": "Repositories **MAY** redirect unnormalized URLs to the canonical normalized URL (e.g. ``/Foobar/`` may redirect to ``/foobar/``), however clients **MUST NOT** rely on this redirection and **MUST** request the normalized URL.",
+    "target": "Förråd FÅR omdirigera onormaliserade URL:er till den kanoniska normaliserade URL:en (till exempel kan ``/Foobar/`` omdirigeras till ``/foobar/``), men klienter FÅR INTE förlita sig på omdirigeringen och MÅSTE begära den normaliserade URL:en.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747896,
+    "location": "../source/specifications/simple-repository-api.rst:206",
+    "source": "Repositories **SHOULD** choose a hash function from one of the ones guaranteed to be available via the :py:mod:`hashlib` module in the Python standard library (currently ``md5``, ``sha1``, ``sha224``, ``sha256``, ``sha384``, ``sha512``). The current recommendation is to use ``sha256``.",
+    "target": "Förråd BÖR välja en hashfunktion bland dem som garanterat finns i modulen :py:mod:`hashlib` i Pythons standardbibliotek (för närvarande ``md5``, ``sha1``, ``sha224``, ``sha256``, ``sha384``, ``sha512``). Den nuvarande rekommendationen är att använda ``sha256``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747897,
+    "location": "../source/specifications/simple-repository-api.rst:211",
+    "source": "If there is a GPG signature for a particular distribution file it **MUST** live alongside that file with the same name with a ``.asc`` appended to it. So if the file ``/packages/HolyGrail-1.0.tar.gz`` existed and had an associated signature, the signature would be located at ``/packages/HolyGrail-1.0.tar.gz.asc``.",
+    "target": "Om en viss distributionsfil har en GPG-signatur MÅSTE den finnas bredvid filen med samma namn följt av ``.asc``. Om filen ``/packages/HolyGrail-1.0.tar.gz`` fanns och hade en tillhörande signatur skulle signaturen alltså finnas på ``/packages/HolyGrail-1.0.tar.gz.asc``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747898,
+    "location": "../source/specifications/simple-repository-api.rst:217",
+    "source": "A repository **MAY** include a ``data-core-metadata`` attribute on a file link.",
+    "target": "Ett förråd FÅR inkludera attributet ``data-core-metadata`` på en fillänk.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747899,
+    "location": "../source/specifications/simple-repository-api.rst:220",
+    "source": "The repository **SHOULD** provide the hash of the Core Metadata file as the ``data-core-metadata`` attribute's value using the syntax ``<hashname>=<hashvalue>``, where ``<hashname>`` is the lower cased name of the hash function used, and ``<hashvalue>`` is the hex encoded digest. The repository **MAY** use ``true`` as the attribute's value if a hash is unavailable.",
+    "target": "Förrådet BÖR ange hashvärdet för filen med kärnmetadata som värde för attributet ``data-core-metadata`` med syntaxen ``<hashname>=<hashvalue>``. Här är ``<hashname>`` namnet på den använda hashfunktionen med gemener och ``<hashvalue>`` det hexadecimalt kodade hashvärdet. Förrådet FÅR använda ``true`` som attributvärde om ett hashvärde saknas.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747900,
+    "location": "../source/specifications/simple-repository-api.rst:226",
+    "source": "A repository **MAY** include a ``data-dist-info-metadata`` attribute on a file link.",
+    "target": "Ett förråd FÅR inkludera attributet ``data-dist-info-metadata`` på en fillänk.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747901,
+    "location": "../source/specifications/simple-repository-api.rst:229",
+    "source": "Index clients **MAY** consume this key if present, as a legacy fallback for ``data-core-metadata``.",
+    "target": "Indexklienter FÅR använda denna nyckel om den finns, som en äldre reservlösning för ``data-core-metadata``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747903,
+    "location": "../source/specifications/simple-repository-api.rst:237",
+    "source": "A repository **MAY** include a ``data-gpg-sig`` attribute on a file link with a value of either ``true`` or ``false`` to indicate whether or not there is a GPG signature. Repositories that do this **SHOULD** include it on every link.",
+    "target": "Ett förråd FÅR inkludera attributet ``data-gpg-sig`` på en fillänk med värdet ``true`` eller ``false`` för att ange om en GPG-signatur finns. Förråd som gör detta BÖR inkludera attributet på varje länk.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747904,
+    "location": "../source/specifications/simple-repository-api.rst:241",
+    "source": "A repository **MAY** include a ``data-requires-python`` attribute on a file link. This exposes the :ref:`core-metadata-requires-python` metadata field for the corresponding release. Where this is present, installer tools **SHOULD** ignore the download when installing to a Python version that doesn't satisfy the requirement. For example:",
+    "target": "Ett förråd FÅR inkludera attributet ``data-requires-python`` på en fillänk. Det exponerar metadatafältet :ref:`core-metadata-requires-python` för motsvarande utgåva. När attributet finns BÖR installationsverktyg ignorera nedladdningen vid installation för en Python-version som inte uppfyller kravet. Ett exempel följer:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747906,
+    "location": "../source/specifications/simple-repository-api.rst:254",
+    "source": "A repository **MAY** include a ``data-yanked`` attribute on a file link.",
+    "target": "Ett förråd FÅR inkludera attributet ``data-yanked`` på en fillänk.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747907,
+    "location": "../source/specifications/simple-repository-api.rst:256",
+    "source": "The ``data-yanked`` attribute may have no value, or may have an arbitrary string as a value. The presence of a ``data-yanked`` attribute **SHOULD** be interpreted as indicating that the file pointed to by this particular link has been \"Yanked\", and should not generally be selected by an installer, except under specific scenarios.",
+    "target": "Attributet ``data-yanked`` kan sakna värde eller ha en godtycklig sträng som värde. Förekomsten av attributet BÖR tolkas som att filen som länken pekar på har dragits tillbaka och normalt inte bör väljas av ett installationsprogram, utom i särskilda fall.",
+    "missing_literals": [
+      "data-yanked"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 214747910,
+    "location": "../source/specifications/simple-repository-api.rst:270",
+    "source": "A repository **MAY** include a ``data-provenance`` attribute on a file link. The value of this attribute **MUST** be a fully qualified URL, signaling that the file's provenance can be found at that URL. This URL **MUST** represent a `secure origin <https://www.chromium.org/Home/chromium-security/prefer-secure-origins-for-powerful-new-features/>`_.",
+    "target": "Ett förråd FÅR inkludera attributet ``data-provenance`` på en fillänk. Värdet MÅSTE vara en fullständig URL som anger var filens proveniens finns. URL:en MÅSTE representera ett `säkert ursprung <https://www.chromium.org/Home/chromium-security/prefer-secure-origins-for-powerful-new-features/>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747913,
+    "location": "../source/specifications/simple-repository-api.rst:283",
+    "source": "A repository **MAY** include ``pypi:project-status`` and ``pypi:project-status-reason`` meta tags on the response itself.",
+    "target": "Ett förråd FÅR inkludera metataggarna ``pypi:project-status`` och ``pypi:project-status-reason`` i själva svaret.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747914,
+    "location": "../source/specifications/simple-repository-api.rst:286",
+    "source": "The value of ``pypi:project-status`` **MUST** be a valid project status marker, while the value of ``pypi:project-status-reason`` **MUST** be an arbitrary string if present.",
+    "target": "Värdet på ``pypi:project-status`` MÅSTE vara en giltig projektstatusmarkör, medan värdet på ``pypi:project-status-reason``, om det anges, MÅSTE vara en godtycklig sträng.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747918,
+    "location": "../source/specifications/simple-repository-api.rst:305",
+    "source": "In a simple repository's project page, each anchor tag pointing to a distribution **MAY** have a ``data-dist-info-metadata`` attribute. The presence of the attribute indicates the distribution represented by the anchor tag **MUST** contain a Core Metadata file that will not be modified when the distribution is processed and/or installed.",
+    "target": "På en projektsida i ett enkelt förråd FÅR varje ankartagg som pekar på en distribution ha attributet ``data-dist-info-metadata``. Attributets förekomst anger att distributionen som taggen representerar MÅSTE innehålla en fil med kärnmetadata som inte ändras när distributionen bearbetas eller installeras, eller båda delarna.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747919,
+    "location": "../source/specifications/simple-repository-api.rst:311",
+    "source": "If a ``data-dist-info-metadata`` attribute is present, the repository **MUST** serve the distribution's Core Metadata file alongside the distribution with a ``.metadata`` appended to the distribution's file name. For example, the Core Metadata of a distribution served at ``/files/distribution-1.0-py3.none.any.whl`` would be located at ``/files/distribution-1.0-py3.none.any.whl.metadata``. This is similar to how :ref:`the base HTML API specification <simple-repository-api-base>` specifies the GPG signature file's location.",
+    "target": "Om attributet ``data-dist-info-metadata`` finns MÅSTE förrådet tillhandahålla distributionens fil med kärnmetadata bredvid distributionen, med ``.metadata`` tillagt efter distributionens filnamn. Kärnmetadata för en distribution som tillhandahålls på ``/files/distribution-1.0-py3.none.any.whl`` skulle till exempel finnas på ``/files/distribution-1.0-py3.none.any.whl.metadata``. Detta liknar hur :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` anger platsen för GPG-signaturfilen.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747920,
+    "location": "../source/specifications/simple-repository-api.rst:320",
+    "source": "The repository **SHOULD** provide the hash of the Core Metadata file as the ``data-dist-info-metadata`` attribute's value using the syntax ``<hashname>=<hashvalue>``, where ``<hashname>`` is the lower cased name of the hash function used, and ``<hashvalue>`` is the hex encoded digest. The repository **MAY** use ``true`` as the attribute's value if a hash is unavailable.",
+    "target": "Förrådet BÖR ange hashvärdet för filen med kärnmetadata som värde för attributet ``data-dist-info-metadata`` med syntaxen ``<hashname>=<hashvalue>``. Här är ``<hashname>`` namnet på den använda hashfunktionen med gemener och ``<hashvalue>`` det hexadecimalt kodade hashvärdet. Förrådet FÅR använda ``true`` som attributvärde om ett hashvärde saknas.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747928,
+    "location": "../source/specifications/simple-repository-api.rst:367",
+    "source": "Similar to :ref:`the API versioning specification <simple-repository-api-versioning>`, the major version number **MUST** be incremented if any changes to the new format would result in no longer being able to expect existing clients to meaningfully understand the format.",
+    "target": "Liksom i :ref:`API:ets versionsspecifikation <simple-repository-api-versioning>` MÅSTE huvudversionsnumret höjas om ändringar av det nya formatet innebär att befintliga klienter inte längre kan förväntas förstå formatet på ett meningsfullt sätt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747929,
+    "location": "../source/specifications/simple-repository-api.rst:373",
+    "source": "Likewise, the minor version **MUST** be incremented if features are added or removed from the format, but existing clients would be expected to continue to meaningfully understand the format.",
+    "target": "På samma sätt MÅSTE underversionen höjas om funktioner läggs till eller tas bort från formatet, men befintliga klienter fortfarande förväntas kunna förstå formatet på ett meningsfullt sätt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747932,
+    "location": "../source/specifications/simple-repository-api.rst:385",
+    "source": "Future versions of the API may add things that can only be represented in a subset of the available serializations of that version. All serializations version numbers, within a major version, **SHOULD** be kept in sync, but the specifics of how a feature serializes into each format may differ, including whether or not that feature is present at all.",
+    "target": "Framtida API-versioner kan lägga till sådant som bara kan representeras i vissa av versionens tillgängliga serialiseringsformat. Versionsnumren för alla serialiseringsformat inom en huvudversion BÖR hållas synkroniserade, men hur en funktion serialiseras i varje format kan variera, inklusive huruvida funktionen alls finns med.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747939,
+    "location": "../source/specifications/simple-repository-api.rst:416",
+    "source": "Additional keys may be added to any dictionary objects in the API responses and clients **MUST** ignore keys that they don't understand.",
+    "target": "Ytterligare nycklar får läggas till i alla ordlisteobjekt i API-svaren och klienter MÅSTE ignorera nycklar som de inte förstår.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747954,
+    "location": "../source/specifications/simple-repository-api.rst:494",
+    "source": "``status``: If present, this **MUST** be a valid project status marker.",
+    "target": "``status``: Om värdet anges MÅSTE det vara en giltig projektstatusmarkör.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747956,
+    "location": "../source/specifications/simple-repository-api.rst:505",
+    "source": "``reason``: If present, this **MUST** be an arbitrary string description of the project status.",
+    "target": "``reason``: Om värdet anges MÅSTE det vara en godtycklig sträng som beskriver projektets status.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747962,
+    "location": "../source/specifications/simple-repository-api.rst:532",
+    "source": "Because servers may hold \"legacy\" data from before the adoption of :ref:`the version specifiers specification (VSS) <version-specifiers>`, version strings currently cannot be required to be valid VSS versions, and therefore cannot be assumed to be orderable using the VSS rules. However, servers **SHOULD** use normalized VSS versions where possible.",
+    "target": "Servrar kan innehålla \"äldre\" data från tiden före införandet av :ref:`specifikationen för versionsangivelser (VSS) <version-specifiers>`. Därför kan man för närvarande inte kräva att versionssträngar är giltiga VSS-versioner eller förutsätta att de går att sortera enligt VSS-reglerna. Servrar BÖR dock använda normaliserade VSS-versioner när det är möjligt.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747967,
+    "location": "../source/specifications/simple-repository-api.rst:546",
+    "source": "``hashes``: A dictionary mapping a hash name to a hex encoded digest of the file. Multiple hashes can be included, and it is up to the client to decide what to do with multiple hashes (it may validate all of them or a subset of them, or nothing at all). These hash names **SHOULD** always be normalized to be lowercase.",
+    "target": "``hashes``: En ordlista som mappar ett hashnamn till filens hexadecimalt kodade hashvärde. Flera hashvärden får anges och klienten avgör hur de ska hanteras. Den kan validera alla, några av dem eller inget alls. Hashnamnen BÖR alltid vara normaliserade till gemener.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747968,
+    "location": "../source/specifications/simple-repository-api.rst:551",
+    "source": "The ``hashes`` dictionary **MUST** be present, even if no hashes are available for the file, however it is **HIGHLY** recommended that at least one secure, guaranteed-to-be-available hash is always included.",
+    "target": "Ordlistan ``hashes`` MÅSTE finnas även om inga hashvärden är tillgängliga för filen. Det rekommenderas dock *starkt* att alltid inkludera minst ett säkert hashvärde som garanterat stöds.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747969,
+    "location": "../source/specifications/simple-repository-api.rst:555",
+    "source": "By default, any hash algorithm available via :py:mod:`hashlib` (specifically any that can be passed to :py:func:`hashlib.new()` and do not require additional parameters) can be used as a key for the hashes dictionary. At least one secure algorithm from :py:data:`hashlib.algorithms_guaranteed` **SHOULD** always be included. At the time of this spec, ``sha256`` specifically is recommended.",
+    "target": "Som standard kan vilken hashalgoritm som helst som är tillgänglig via :py:mod:`hashlib` användas som nyckel i ordlistan hashes, närmare bestämt varje algoritm som kan skickas till :py:func:`hashlib.new()` och inte kräver ytterligare parametrar. Minst en säker algoritm från :py:data:`hashlib.algorithms_guaranteed` BÖR alltid ingå. När denna specifikation skrevs rekommenderades särskilt ``sha256``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747970,
+    "location": "../source/specifications/simple-repository-api.rst:560",
+    "source": "``requires-python``: An **optional** key that exposes the :ref:`core-metadata-requires-python` metadata field. Where this is present, installer tools **SHOULD** ignore the download when installing to a Python version that doesn't satisfy the requirement.",
+    "target": "``requires-python``: En **valfri** nyckel som visar metadatafältet :ref:`core-metadata-requires-python`. När den finns BÖR installationsverktyg ignorera nedladdningen vid installation för en Python-version som inte uppfyller kravet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747972,
+    "location": "../source/specifications/simple-repository-api.rst:569",
+    "source": "``core-metadata``: An **optional** key that indicates that metadata for this file is available, via the same location as specified in :ref:`the API metadata file specification <simple-repository-api-metadata-file>` (``{file_url}.metadata``). Where this is present, it **MUST** be either a boolean to indicate if the file has an associated metadata file, or a dictionary mapping hash names to a hex encoded digest of the metadata's hash.",
+    "target": "``core-metadata``: En **valfri** nyckel som anger att metadata för filen finns på samma plats som anges i :ref:`API-specifikationen för metadatafiler <simple-repository-api-metadata-file>` (``{file_url}.metadata``). Om nyckeln finns MÅSTE värdet vara antingen ett booleskt värde som anger om filen har en tillhörande metadatafil eller en ordlista som mappar hashnamn till metadatafilens hexadecimalt kodade hashvärde.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747977,
+    "location": "../source/specifications/simple-repository-api.rst:590",
+    "source": "Index clients **MAY** consume this key if present, as a legacy fallback for ``core-metadata``.",
+    "target": "Indexklienter FÅR använda denna nyckel om den finns, som en äldre reservlösning för ``core-metadata``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747980,
+    "location": "../source/specifications/simple-repository-api.rst:604",
+    "source": "``yanked``: An **optional** key which may be either a boolean to indicate if the file has been yanked, or a non empty, but otherwise arbitrary, string to indicate that a file has been yanked with a specific reason. If the ``yanked`` key is present and is a truthy value, then it **SHOULD** be interpreted as indicating that the file pointed to by the ``url`` field has been \"Yanked\".",
+    "target": "``yanked``: En **valfri** nyckel som kan vara ett booleskt värde som anger om filen har dragits tillbaka, eller en icke-tom men i övrigt godtycklig sträng som anger att filen har dragits tillbaka av en viss anledning. Om nyckeln ``yanked`` finns och värdet räknas som sant BÖR det tolkas som att filen som fältet ``url`` pekar på har dragits tillbaka.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747981,
+    "location": "../source/specifications/simple-repository-api.rst:615",
+    "source": "``size``: A **mandatory** key. It **MUST** contain an integer which is the file size in bytes.",
+    "target": "``size``: En **obligatorisk** nyckel. Den MÅSTE innehålla ett heltal som anger filens storlek i byte.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747983,
+    "location": "../source/specifications/simple-repository-api.rst:621",
+    "source": "``upload-time``: An **optional** key that, if present, **MUST** contain a valid ISO 8601 date/time string in the format ``yyyy-mm-ddThh:mm:ss.ffffffZ`` which represents the time the file was uploaded to the index.",
+    "target": "``upload-time``: En **valfri** nyckel som, om den finns, MÅSTE innehålla en giltig ISO 8601-sträng för datum och tid i formatet ``yyyy-mm-ddThh:mm:ss.ffffffZ``. Den anger när filen laddades upp till indexet.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747984,
+    "location": "../source/specifications/simple-repository-api.rst:625",
+    "source": "As indicated by the ``Z`` suffix, the upload time **MUST** use the UTC timezone. The fractional seconds part of the timestamp (the ``.ffffff`` part) is optional, and if present may contain up to 6 digits of precision. If a server does not record upload time information for a file, it **MAY** omit the ``upload-time`` key.",
+    "target": "Som suffixet ``Z`` anger MÅSTE uppladdningstiden använda tidszonen UTC. Delen med bråkdelar av sekunder (``.ffffff``) är valfri och får innehålla upp till 6 siffror. Om en server inte registrerar uppladdningstiden för en fil FÅR den utelämna nyckeln ``upload-time``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214747986,
+    "location": "../source/specifications/simple-repository-api.rst:634",
+    "source": "``provenance``: An **optional** key which, if present **MUST** be either a JSON string or ``null``. If not ``null``, it **MUST** be a URL to the file's associated provenance, with the same rules as ``data-provenance`` in the :ref:`base HTML API specification <simple-repository-api-base>`.",
+    "target": "``provenance``: En **valfri** nyckel som, om den finns, MÅSTE vara antingen en JSON-sträng eller ``null``. Om värdet inte är ``null`` MÅSTE det vara en URL till filens tillhörande proveniensinformation, enligt samma regler som för ``data-provenance`` i :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748009,
+    "location": "../source/specifications/simple-repository-api.rst:754",
+    "source": "This spec does not specify which choices the server makes in regards to handling a content type that it isn't able to return, and clients **SHOULD** be prepared to handle all of the possible responses in whatever way makes the most sense for that client.",
+    "target": "Denna specifikation anger inte hur servern ska välja att hantera en innehållstyp som den inte kan returnera. Klienter BÖR vara beredda att hantera alla möjliga svar på det sätt som är mest lämpligt för respektive klient.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748011,
+    "location": "../source/specifications/simple-repository-api.rst:766",
+    "source": "This spec **does** require that if the meta version ``latest`` is being used, the server **MUST** respond with the content type for the actual version that is contained in the response (i.e. an ``Accept: application/vnd.pypi.simple.latest+json`` request that returns a ``v1.x`` response should have a ``Content-Type`` of ``application/vnd.pypi.simple.v1+json``).",
+    "target": "Specifikationen **kräver** däremot att servern, när metaversionen ``latest`` används, MÅSTE svara med innehållstypen för den faktiska version som svaret innehåller. En begäran med ``Accept: application/vnd.pypi.simple.latest+json`` som ger ett ``v1.x``-svar bör alltså ha ``Content-Type`` satt till ``application/vnd.pypi.simple.v1+json``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748017,
+    "location": "../source/specifications/simple-repository-api.rst:785",
+    "source": "The order of the content types listed in the ``Accept`` header does not have any specific meaning, and the server **SHOULD** consider all of them to be equally valid to respond with. If a client wishes to specify that they prefer a specific content type over another, they may use the ``Accept`` header's `quality value <https://developer.mozilla.org/en-US/docs/Glossary/Quality_values>`_ syntax.",
+    "target": "Ordningen på innehållstyperna i huvudet ``Accept`` har ingen särskild betydelse och servern BÖR betrakta dem som lika giltiga svarsalternativ. Om en klient vill ange att en viss innehållstyp föredras framför en annan kan den använda syntaxen för `kvalitetsvärden <https://developer.mozilla.org/en-US/docs/Glossary/Quality_values>`_ i huvudet ``Accept``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748024,
+    "location": "../source/specifications/simple-repository-api.rst:868",
+    "source": "While using HTTP's Content negotiation is considered the standard way for a client and server to coordinate to ensure that the client is getting an HTTP response that it is able to understand, there are situations where that mechanism may not be sufficient. For those cases this spec has alternative negotiation mechanisms that may *optionally* be used instead.",
+    "target": "HTTP:s innehållsförhandling betraktas som standardsättet för klient och server att samordna sig så att klienten får ett begripligt HTTP-svar. I vissa situationer räcker mekanismen dock inte till. För dessa fall anger specifikationen alternativa förhandlingsmekanismer som *valfritt* kan användas i stället.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748028,
+    "location": "../source/specifications/simple-repository-api.rst:885",
+    "source": "Supporting this parameter is optional, and clients **SHOULD NOT** rely on it for interacting with the API. This negotiation mechanism is intended to allow for easier human based exploration of the API within a browser, or to allow documentation or notes to link to a specific version+format.",
+    "target": "Stöd för parametern är valfritt och klienter BÖR INTE förlita sig på den vid kommunikation med API:et. Mekanismen är avsedd att underlätta för människor att utforska API:et i en webbläsare eller låta dokumentation och anteckningar länka till en viss version och ett visst format.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748030,
+    "location": "../source/specifications/simple-repository-api.rst:893",
+    "source": "When a server does implement this parameter, it **SHOULD** take precedence over any values in the client's ``Accept`` header, and if the server does not support the requested format, it may choose to fall back to the ``Accept`` header, or choose any of the error conditions that standard server-driven content negotiation typically has (e.g. ``406 Not Available``, ``303 Multiple Choices``, or selecting a default type to return).",
+    "target": "När en server implementerar parametern BÖR den ha företräde framför alla värden i klientens huvud ``Accept``. Om servern inte stöder det begärda formatet kan den falla tillbaka på huvudet ``Accept`` eller välja något av de svar som används vid vanlig serverstyrd innehållsförhandling, till exempel ``406 Not Available``, ``303 Multiple Choices`` eller en standardtyp.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748084,
+    "location": "../source/specifications/source-distribution-format.rst:107",
+    "source": "Tools that do not use the ``data`` filter directly (e.g. for backwards compatibility, allowing additional features, or not using Python) MUST follow this section. (At the time of this writing, the ``data`` filter also follows this section, but it may get out of sync in the future.)",
+    "target": "Verktyg som inte använder filtret ``data`` direkt, till exempel för bakåtkompatibilitet, för att tillåta ytterligare funktioner eller för att de inte använder Python, MÅSTE följa detta avsnitt. När detta skrivs följer även filtret ``data`` avsnittet, men det kan avvika i framtiden.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748088,
+    "location": "../source/specifications/source-distribution-format.rst:119",
+    "source": "Device files (including pipes).",
+    "target": "Enhetsfiler, inklusive rör.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748094,
+    "location": "../source/specifications/source-distribution-format.rst:132",
+    "source": "Leading slashes in file names MUST be dropped. (This is nowadays standard behaviour for ``tar`` unpacking.)",
+    "target": "Inledande snedstreck i filnamn MÅSTE tas bort. Detta är numera standardbeteendet vid uppackning med ``tar``.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748095,
+    "location": "../source/specifications/source-distribution-format.rst:134",
+    "source": "For each ``mode`` (Unix permission) bit, tools MUST either:",
+    "target": "För varje bit i ``mode`` (Unix-behörighet) MÅSTE verktyg antingen",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748317,
+    "location": "../source/specifications/version-specifiers.rst:1059",
+    "source": "By default, dependency resolution tools SHOULD:",
+    "target": "Som standard BÖR verktyg för beroendelösning",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748475,
+    "location": "../source/tutorials/installing-packages.rst:216",
+    "source": "Also, what if you can’t install :term:`packages <Distribution Package>` into the global site-packages directory? For instance, on a shared host.",
+    "target": "Och tänk om du inte kan installera :term:`paket <Distribution Package>` i den globala katalogen site-packages, till exempel på en delad värd?",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748507,
+    "location": "../source/tutorials/installing-packages.rst:449",
+    "source": "On Windows you can find the user base binary directory by running ``py -m site --user-site`` and replacing ``site-packages`` with ``Scripts``. For example, this could return ``C:\\Users\\Username\\AppData\\Roaming\\Python36\\site-packages`` so you would need to set your ``PATH`` to include ``C:\\Users\\Username\\AppData\\Roaming\\Python36\\Scripts``. You can set your user ``PATH`` permanently in the `Control Panel`_. You may need to log out for the ``PATH`` changes to take effect.",
+    "target": "I Windows kan du hitta användarbasens binärkatalog genom att köra ``py -m site --user-site`` och ersätta ``site-packages`` med ``Scripts``. Ett exempel på utdata är ``C:\\Users\\Username\\AppData\\Roaming\\Python36\\site-packages``, och då behöver du lägga till ``C:\\Users\\Username\\AppData\\Roaming\\Python36\\Scripts`` i ``PATH``. Du kan ändra ditt ``PATH`` permanent i `Kontrollpanelen <Control Panel_>`_. Du kan behöva logga ut för att ändringarna i ``PATH`` ska börja gälla.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748509,
+    "location": "../source/tutorials/installing-packages.rst:481",
+    "source": "Installing from VCS",
+    "target": "Installera från versionshanteringssystem",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748517,
+    "location": "../source/tutorials/installing-packages.rst:572",
+    "source": "Installing from local archives",
+    "target": "Installera från lokala arkiv",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748587,
+    "location": "../source/tutorials/packaging-projects.rst:201",
+    "source": "``version`` is the package version. (Some build backends allow it to be specified another way, such as from a file or Git tag.)",
+    "target": "``version`` är paketets version. Vissa byggbackends låter dig ange den på andra sätt, till exempel från en fil eller Git-tagg.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748600,
+    "location": "../source/tutorials/packaging-projects.rst:253",
+    "source": "It's important for every :term:`Distribution Archive` uploaded to the Python Package Index to include a license. This tells users who install your :term:`Distribution Archive` the terms under which they can use it. For help picking a license, see https://choosealicense.com/. Once you have chosen a license, open :file:`LICENSE` and enter the license text. For example, if you had chosen the MIT license:",
+    "target": "Det är viktigt att varje :term:`distributionsarkiv <Distribution Archive>` som laddas upp till Python Package Index innehåller en licens. Den anger på vilka villkor användarna får använda sitt exemplar av arkivet. För hjälp att välja licens, se https://choosealicense.com/. När du har valt licens öppnar du :file:`LICENSE` och anger licenstexten. Om du till exempel valde MIT-licensen:",
+    "missing_literals": [],
+    "missing_roles": [
+      [
+        "term",
+        "Distribution Archive"
+      ]
+    ]
+  },
+  {
+    "id": 214748614,
+    "location": "../source/tutorials/packaging-projects.rst:367",
+    "source": "To securely upload your project, you'll need a PyPI `API token`_. Create one at https://test.pypi.org/manage/account/#api-tokens, setting the \"Scope\" to \"Entire account\". **Don't close the page until you have copied and saved the token — you won't see that token again.**",
+    "target": "För att ladda upp projektet säkert behöver du en `API-token`_. Skapa en på https://test.pypi.org/manage/account/#api-tokens och välj ”Entire account” som ”Scope”. **Stäng inte sidan förrän du har kopierat och sparat tokenvärdet. Du får inte se det igen.**",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 214748623,
+    "location": "../source/tutorials/packaging-projects.rst:442",
+    "source": "pip should install the package from TestPyPI and the output should look something like this:",
+    "target": "Pip bör installera paketet från TestPyPI och utdata bör se ut ungefär så här:",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 218435651,
+    "location": "../source/discussions/package-formats.rst:10",
+    "source": "You will find files in two formats on package indices such as PyPI_: **source distributions**, or **sdists** for short, and **built distributions**, commonly called **wheels**.  For example, the `PyPI page for pip 23.3.1 <pip-pypi_>`_ lets you download two files, ``pip-23.3.1.tar.gz`` and ``pip-23.3.1-py3-none-any.whl``.  The former is an sdist, the latter is a wheel. As explained below, these serve different purposes. When publishing a package on PyPI (or elsewhere), you should always upload both an sdist and one or more wheel.",
+    "target": "På paketindex som PyPI_ hittar du filer i två format, **källdistributioner**, även kallade **sdist**, och **byggda distributioner**, vanligen kallade **wheel-arkiv**. På till exempel `PyPI-sidan för pip 23.3.1 <pip-pypi_>`_ kan du hämta två filer, ``pip-23.3.1.tar.gz`` och ``pip-23.3.1-py3-none-any.whl``. Den första är en sdist och den andra ett wheel-arkiv. Som förklaras nedan har de olika syften. När du publicerar ett paket på PyPI eller någon annanstans bör du alltid ladda upp både en sdist och ett eller flera wheel-arkiv.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 219441736,
+    "location": "../source/guides/tool-recommendations.rst:47",
+    "source": "Do **not** use ``python setup.py install`` or ``python setup.py develop``, which are deprecated (see :ref:`setup-py-deprecated` for background and :ref:`modernize-setup-py-project` for migration advice).",
+    "target": "Använd *inte* ``python setup.py install`` eller ``python setup.py develop``. De är föråldrade. Se :ref:`setup-py-deprecated` för bakgrund och :ref:`modernize-setup-py-project` för råd om migrering.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 219441737,
+    "location": "../source/guides/tool-recommendations.rst:101",
+    "source": "Another example of a deprecated feature you should **not** use is the ``setup_requires`` argument to ``setup()`` (use the :ref:`[build-system] table <pyproject-guide-build-system-table>` in :file:`pyproject.toml` instead).",
+    "target": "Ett annat exempel på en föråldrad funktion som du *inte* bör använda är argumentet ``setup_requires`` till ``setup()``. Använd i stället :ref:`tabellen [build-system] <pyproject-guide-build-system-table>` i :file:`pyproject.toml`.",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 219441738,
+    "location": "../source/key_projects.rst:73",
+    "source": "``distlib`` is a library which implements low-level functions that relate to packaging and distribution of Python software.  ``distlib`` implements several relevant PEPs (Python Enhancement Proposal standards) and is useful for developers of third-party packaging tools to make and upload built and source :term:`distributions <Distribution Package>`, achieve interoperability, resolve dependencies, manage package resources, and do other similar functions.",
+    "target": "``distlib`` är ett bibliotek som implementerar lågnivåfunktioner för paketering och distribution av Python-programvara. Det implementerar flera relevanta PEP:er, standardförslag för Python, och är användbart för utvecklare av paketeringsverktyg från tredje part som vill skapa och ladda upp byggda och källbaserade :term:`distributioner <Distribution Package>`, uppnå interoperabilitet, lösa beroenden, hantera paketresurser och utföra liknande uppgifter.",
+    "missing_literals": [
+      "distlib"
+    ],
+    "missing_roles": []
+  },
+  {
+    "id": 219607396,
+    "location": "../source/overview.rst:243",
+    "source": ":gh:`PEX <pex-tool/pex>` (Python EXecutable)",
+    "target": ":gh:`PEX <pex-tool/pex>` (Python EXecutable)",
+    "missing_literals": [],
+    "missing_roles": []
+  },
+  {
+    "id": 219607401,
+    "location": "../source/specifications/simple-repository-api.rst:729",
+    "source": "To enable this, this spec standardizes on the use of HTTP's `Server-Driven Content Negotiation <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation>`_.",
+    "target": "För att möjliggöra detta standardiserar specifikationen användningen av HTTP:s `serverstyrda innehållsförhandling <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation>`_.",
+    "missing_literals": [],
+    "missing_roles": []
+  }
+]

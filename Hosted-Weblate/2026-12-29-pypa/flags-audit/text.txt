@@ -1,0 +1,332 @@
+När du bidrar till |PyPUG| förväntas du följa PSF:s `Code of Conduct`__.
+Handledningar lär läsaren nya begrepp genom att leda fram till ett mål. De ger stegvisa anvisningar enligt en bestämd metod och innehåller inga ovidkommande varningar eller upplysningar. `example tutorial-style document`_.
+Guiden publiceras via ReadTheDocs och konfigurationen finns på https://readthedocs.org/projects/python-packaging-user-guide/. Den nås via en egen domän och använder Fastly som framförliggande tjänst.
+Ofta vänder du dig direkt till läsaren med *du*, *din* och *dina*. Använd annars könsneutrala pronomen som *hen* och *hens*, eller undvik pronomen helt.
+`pex <https://pypi.org/project/pex/>`__ är ett bibliotek som skapar .pex-filer (Python EXecutable), körbara Python-miljöer i likhet med virtuella miljöer. pex bygger vidare på idéerna i :pep:`441` och gör distribution av Python-program lika enkel som att använda cp. Pex-filer kan till och med innehålla flera plattformsspecifika Python-distributioner, vilket innebär att en enda pex-fil kan fungera på både Linux och macOS. pex ges ut under Apache License 2.0.
+Observera att ett ”distributionspaket” i Linux-världen, oftast förkortat till ”distro-paket” eller bara ”paket”, är något som tillhandahålls av systempakethanteraren i den aktuella `Linux-distributionen <distro_>`_. Det är en annan betydelse.
+Detta är dock bara en konvention. PyPI och andra paketindex *kräver inget samband* mellan namnet på ett distributionspaket och de importpaket som det tillhandahåller. Du kan därför inte blint installera PyPI-paketet ``foo`` om du ser ``import foo``. Då kan du installera ett paket som du inte avsåg att installera och som till och med kan vara skadligt.
+Ge helst stöd för att köra testsviten via ``pytest``. pytest_ har många kommandoradsargument som är till stor hjälp för nedströmsprojekten. De kan enkelt välja bort tester, köra om instabila tester via pytest-rerunfailures_, ange en tidsgräns med pytest-timeout_ så att tester inte hänger sig, eller köra tester parallellt med pytest-xdist_. Testsviten behöver inte vara *skriven* med ``pytest`` för att *köras* med ``pytest``. pytest kan hitta och köra nästan alla testfall som är kompatibla med standardbibliotekets testsökning i ``unittest``.
+install_requires och kravfiler
+``install_requires`` är ett argument till :ref:`setuptools` i :file:`setup.py` som ska ange vad ett projekt *minst* behöver för att fungera korrekt. När :ref:`pip` installerar projektet används den här specifikationen för att installera dess beroenden.
+Inuti en wheel-fil finns paketets filer och en extra katalog som heter :samp:`{package_name}-{version}.dist-info`. Katalogen innehåller olika filer, bland annat ``METADATA` som motsvarar ``PKG-INFO`` i sdists, samt ``RECORD``. Det kan vara användbart för att säkerställa att inga filer saknas i dina wheel-filer.
+”Egg” är ett äldre paketformat som har ersatts av wheel-formatet. Det bör inte längre användas. Sedan augusti 2023 `avvisar PyPI uppladdningar av egg-filer <pypi-eggs-deprecation_>`_.
+Även om det är föråldrat att använda :file:`setup.py` som ett körbart skript går det bra att använda det som konfigurationsfil för setuptools. Filen behöver troligen inte ändras.
+`Flit <https://flit.pypa.io/en/stable/>`_
+`Hatchling <https://hatch.pypa.io/1.9/version/>`_
+`Setuptools <https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html#dynamic-metadata>`_
+`setuptools_scm <https://setuptools-scm.rtfd.io/latest>`_
+Python-projekt som använder semantisk versionering bör följa punkterna 1–8 i `specifikationen för Semantic Versioning 2.0.0 <semver_>`_.
+En viktig fördel med datumbaserad versionering, eller `kalenderversionering <calver_>`_ (CalVer), är att man lätt kan avgöra hur gammal den grundläggande uppsättningen funktioner i en utgåva är enbart utifrån versionsnumret.
+Fler exempel på ovanliga versionsnummer finns i ett `blogginlägg <versions-seth-larson_>`_ av Seth Larson.
+För några personliga synpunkter på frågan, se dessa blogginlägg av `Hynek Schlawack <semver-hynek-schlawack_>`_, `Donald Stufft <semver-donald-stufft_>`_, `Bernát Gábor <semver-bernat-gabor_>`_ och `Brett Cannon <semver-brett-cannon_>`_. För ett humoristiskt perspektiv kan du läsa om ZeroVer_.
+Paketet :ref:`build` kan anropa ditt byggverktyg för att skapa en sådan::
+Verktyget :ref:`twine` kan ladda upp byggartefakter till PyPI för distribution med ett kommando som detta::
+När paketet har publicerats kan slutanvändarna hämta och installera det i sin Python-miljö. Vanligtvis görs det med :ref:`pip` och ett kommando som detta::
+En versionsmärkt arkivfil som innehåller Python-:term:`paket <Import Package>`, :term:`moduler <Module>` och andra resursfiler som används för att distribuera en :term:`utgåva <Release>`. Arkivfilen är det som slutanvändaren hämtar från internet och installerar.
+Egg
+Licensuttryck
+En sträng med giltig syntax för SPDX-licensuttryck som innehåller en eller flera SPDX-:term:`licensidentifierare <License Identifier>`. Den beskriver licenserna för ett :term:`distributionsarkiv <Distribution Archive>` och hur de förhåller sig till varandra. Exempel är ``GPL-3.0-or-later`` och ``MIT AND (Apache-2.0 OR BSD-2-Clause)``.
+En giltig kortform av en SPDX-licensidentifierare, ursprungligen angiven i :pep:`639`. Detta omfattar alla giltiga SPDX-identifierare och de egna strängarna ``LicenseRef-[idstring]`` som följer SPDX-specifikationen. Exempel är ``MIT``, ``GPL-3.0-only`` och ``LicenseRef-My-Custom-License``.
+Metadata som paketets upphovsperson anger i ett :term:`projekts <Project>` :term:`källkodsträd <Project Source Tree>` och som projektets :term:`byggbakände <Build Backend>` omvandlar till :term:`fält för centrala metadata <Core Metadata Field>` i :term:`byggmetadata <Built Metadata>`. De kan skrivas som :term:`pyproject-metadata <Pyproject Metadata>` eller i ett verktygsspecifikt format, under tabellen ``[tool]`` i ``pyproject.toml`` eller i verktygets egen konfigurationsfil.
+Python Packaging Authority (PyPA)
+Ett format som :ref:`pip` använder för att installera paket från ett :term:`paketindex <Package Index>`. Ett EBNF-diagram över formatet finns i :ref:`dependency-specifiers`. I ”foo>=1.3” är till exempel ”foo” projektnamnet och ”>=1.3” den :term:`versionsangivelse <Version Specifier>` som ingår i kravspecifikationen.
+Katalogen där licensfiler lagras i ett :term:`projekts källkodsträd <Project Source Tree>`, ett :term:`distributionsarkiv <Distribution Archive>` eller ett :term:`installerat projekt <Installed Project>`. För ett källkodsträd eller en :term:`källdistribution <Source Distribution (or "sdist")>` är detta :term:`projektets rotkatalog <Project Root Directory>`. För en :term:`byggd distribution <Built Distribution>` eller ett installerat projekt är det katalogen :file:`.dist-info/licenses/` i wheel-arkivet respektive projektkatalogen. Det är också rotkatalogen som sökvägarna i fältet ``License-File`` bland :term:`centrala metadata <Core Metadata Field>` är relativa till.
+En samling :term:`distributioner <Distribution Package>` som är tillgängliga för import. Det är distributionerna på sökvägen i variabeln ``sys.path``. En arbetsmängd kan innehålla högst en :term:`distribution <Distribution Package>` per projekt.
+PyPI visar inte nedladdningsstatistik av flera skäl [#]_:
+För att ställa frågor mot den `offentliga datamängden med nedladdningsstatistik från PyPI <public PyPI download statistics dataset_>`_ via `Google BigQuery`_ behöver du ett Google-konto och måste aktivera BigQuery-API:t i ett projekt i Google Cloud Platform. Du kan köra frågor på upp till 1 TB per månad `med BigQuerys gratisnivå utan kreditkort <https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox>`__.
+Gå till `BigQuerys webbgränssnitt <BigQuery web UI_>`_.
+Exempel
+Kör frågor i `BigQuerys webbgränssnitt <BigQuery web UI_>`_ genom att klicka på knappen ”Compose query”.
+`Använda namnkonventioner <Using naming convention_>`_.
+`Använda namnrymdspaket <Using namespace packages_>`_.
+`Använda paketmetadata <Using package metadata_>`_.
+Se :ref:`Choosing a versioning scheme` för mer information om hur versioner kan användas för att förmedla kompatibilitetsinformation till användarna.
+:term:`PyPI <Python Package Index (PyPI)>` stöder för närvarande uppladdning av plattformsberoende wheel-paket för Windows, macOS och ABI:t ``manylinux*`` för flera Linux-distributioner. Det senare definieras närmare i :pep:`513`.
+Nu skapar du en `API-token <API token_>`_ för PyPI så att du kan ladda upp projektet på ett säkert sätt.
+Gå till https://pypi.org/manage/account/#api-tokens och skapa en ny `API-token <API token_>`_. Begränsa inte dess räckvidd till ett visst projekt eftersom du skapar ett nytt projekt.
+Installationsverktyg som stöder metadata 1.2 eller senare, exempelvis pip, följer specifikationen genom att jämföra den aktuella Python-miljön med den version som krävs enligt paketets metadata. Om de inte stämmer överens försöker verktyget installera den senaste paketdistribution som stöder den Python-miljön.
+Arbetsflödet kräver att användaren som installerar paketet använder pip [#]_ eller något annat installationsverktyg som stöder specifikationen för metadata 1.2.
+Om du använder byggmotorn :ref:`setuptools`, se dokumentationen om `beroendehantering <dependency-management_>`_ för fler alternativ.
+Undvik att lägga till övre gränser för versionsintervallen, till exempel ``">= 3.8, < 3.10"``. Det kan orsaka olika fel och versionskonflikter. Se `diskussionen <discourse-discussion_>`_ för mer information.
+Stöd för specifikationen för metadata 1.2 lades till i pip 9.0.
+Spack
+Mer om Python i Fedora finns i `Fedoras officiella dokumentation <official Fedora docs_>`_, på `Python Classroom <Python Classroom_>`_ eller på `Fedora Loves Python <Fedora Loves Python_>`_.
+Vissa paket har valfria `tillägg <extras_>`_. Du kan be pip installera dem genom att ange tillägget inom hakparenteser:
+Installera från versionshanteringssystem
+Installera från lokala arkiv
+`Cython <https://cython.org/>`__ är en mogen statisk kompilator som kan kompilera det mesta av Python-koden till C-tilläggsmoduler. Redan den första kompileringen kan ge högre hastighet genom att kringgå CPythons tolklager, och Cythons valfria statiska typning kan ge ytterligare hastighetsvinster. Cython medför fortfarande de `nackdelar <disadvantages_>`_ som hör till binära tilläggsmoduler, men har fördelen att tröskeln är lägre för Python-programmerare än med språk som C eller C++.
+`Vad är (C)Python-tilläggsmoduler? <https://thomasnyberg.com/what_are_extension_modules.html>`_
+`Släppa GIL <https://thomasnyberg.com/releasing_the_gil.html>`_
+`Skriva CPython-tilläggsmoduler med C++ <https://thomasnyberg.com/cpp_extension_modules.html>`_
+Använd `inbyggda namnrymdspaket <native namespace packages_>`_. Den här typen av namnrymdspaket definieras i :pep:`420` och finns i Python 3.3 och senare. Den rekommenderas om paketen i namnrymden bara behöver stödja Python 3 och installation med ``pip``.
+Använd `äldre namnrymdspaket <legacy namespace packages_>`_. Hit hör `namnrymdspaket av typen pkgutil <pkgutil-style namespace packages_>`_ och `namnrymdspaket av typen pkg_resources <pkg_resources-style namespace packages_>`_.
+Ett fullständigt fungerande exempel med två inbyggda namnrymdspaket finns i `exempelprojektet för inbyggda namnrymdspaket <native namespace package example project_>`_.
+Ett fullständigt fungerande exempel med två namnrymdspaket av typen pkgutil finns i `exempelprojektet för namnrymder med pkgutil <pkgutil namespace example project_>`_.
+`GitHub Actions CI/CD`_ låter dig köra en serie kommandon när en händelse inträffar på GitHub-plattformen. Ett vanligt val är ett arbetsflöde som utlöses av en ``push``-händelse. Den här guiden visar hur du publicerar en Python-distribution när en taggad incheckning skickas till förrådet. För publiceringen används `GitHub-åtgärden pypa/gh-action-pypi-publish <pypa/gh-action-pypi-publish GitHub Action_>`_. Guiden använder också GitHubs åtgärder `upload-artifact`_ och `download-artifact`_ för att tillfälligt lagra och ladda ned källpaketen.
+Om du anpassar arbetsflödet för att bygga flera plattformsspecifika wheel-paket ska du ge artefakterna för varje byggjobb unika namn och justera nedladdningssteget därefter. I `cibuildwheels GitHub Actions-exempel <cibuildwheel GitHub Actions examples_>`_ visas en mer fullständig matris för wheel-paket.
+Att kräva manuella godkännanden i GitHub-miljön ``testpypi`` är vanligtvis onödigt eftersom den är avsedd att köras vid varje incheckning till huvudgrenen och ofta används för att visa att publiceringsflödet fungerar.
+När du nu skickar en taggad incheckning till ditt fjärrförråd på GitHub publicerar arbetsflödet den till PyPI. Det publicerar också varje push till TestPyPI, vilket är användbart för att ge dina alfa-användare testbyggen och säkerställa att utgivningsflödet fortsätter fungera!
+Python-paketering omfattar många olika verktyg. För många uppgifter avstår :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, arbetsgruppen som omfattar många paketeringsverktyg och underhåller den här guiden) medvetet från att ge en generell rekommendation. Det finns exempelvis många byggmotorer eftersom området öppnades för utveckling av nya motorer som bättre tillgodoser vissa användares behov än setuptools, som tidigare var den enda. Guiden pekar ut verktyg som är allmänt erkända och avråder också från vissa verktyg eftersom de är föråldrade eller osäkra.
+ActiveState
+:doc:`nox <nox:index>`,
+:doc:`tox <tox:index>`.
+I vissa fall är det dock användbart att låta byggmotorn beräkna metadatan åt dig. Många byggmotorer kan till exempel läsa versionen från ett ``__version__``-attribut i koden, en Git-tagg eller liknande. Då bör du markera fältet som dynamiskt, till exempel så här:
+Det här bör vara en beskrivning av projektet på en rad, som visas som ”rubrik” på projektets sida på PyPI (`exempel <pypi-pip_>`_) och på andra ställen som i listor över sökresultat (`exempel <pypi-search-pip_>`_).
+``README.md`` → `GitHub-varianten av Markdown <gfm_>`_,
+hatchling
+flit-core [#flit-core-pep639]_
+pdm-backend
+poetry-core
+uv-build
+Det nya formatet för ``license`` är ett giltigt :term:`SPDX-licensuttryck <License Expression>` som består av en eller flera :term:`licensidentifierare <License Identifier>`. Hela licenslistan finns på `SPDX:s licenslistsida <spdxlicenselist_>`_. Listversion 3.17 eller någon senare kompatibel version stöds.
+Om du får ett byggfel om att ``license`` ska vara en dict eller tabell stöder byggmotorn ännu inte det nya formatet. Se `avsnittet ovan <license-and-license-files_>`_ för mer sammanhang. Det numera utfasade formatet beskrivs i `PEP 621 <https://peps.python.org/pep-0621/#license>`__.
+Om ditt :term:`distributionsarkiv <Distribution Archive>` har en licens som saknar en befintlig SPDX-identifierare kan du skapa en egen i formatet ``LicenseRef-[idstring]``. De egna identifierarna måste följa SPDX-specifikationen, `avsnitt 10.1 <spdxcustomids_>`_ i version 2.2 eller någon senare kompatibel version.
+En lista över de PyPI-klassificerare som gäller för projektet. Se `hela listan med alternativ <classifier-list_>`_.
+Tänk efter en extra gång innan du anger en övre gräns som ``requires-python = "<= 3.10"`` här. `Det här blogginlägget <requires-python-blog-post_>`_ tar upp några möjliga problem.
+flit-core har `ännu inte stöd <flit-issue-735_>`_ för WITH i SPDX-licensuttryck.
+Flit erbjuder ett enkelt sätt att skapa och ladda upp paket och moduler i ren Python till PyPI. För paketering fokuserar det på att `göra det enkla enkelt <flit-rationale_>`_. Flit kan generera en konfigurationsfil för att snabbt sätta upp ett enkelt projekt, bygga källdistributioner och wheel-paket och ladda upp dem till PyPI.
+Setuptools
+dumb-pypi
+Flask-Pypi-Proxy
+Maturin
+Maturin är en byggmotor för tilläggsmoduler i Rust och är själv skriven i Rust. Det stöder bygge av wheel-paket för Python 3.7 och senare på Windows, Linux, macOS och FreeBSD, kan ladda upp dem till PyPI och har grundläggande stöd för PyPy och GraalPy.
+meson-python
+nginx_pypi_cache
+pdm
+proxpi
+Pulp-python
+pypiprivate
+PyScaffold
+pywharf
+scikit-build-core
+simpleindex
+`ActiveState ActivePython <https://www.activestate.com/platform/supported-languages/python>`_
+I de flesta driftsättningsflöden är operativsystemets pakethanterare bara en del av helheten.
+För driftsättning i produktion bör du inte förlita dig på att köra ``python -m pip install`` från internet in i en virtuell miljö, som man kan göra i en utvecklingsmiljö. Översikten ovan är full av bättre lösningar.
+Sammanfattning
+Kompilera installerade .py-filer till .pyc. Avinstallationsprogram bör kunna ta bort .pyc även om filen inte nämns i RECORD.
+Filformat
+ABI-tagg
+För det första är wheel främst utformat som ett distributionsformat. Att hoppa över installationen innebär därför också att man medvetet avstår från funktioner som förutsätter en fullständig installation. Dit hör möjligheten att använda standardverktyg som ``pip`` och ``virtualenv`` för att samla in och hantera beroenden så att de kan spåras vid granskning och säkerhetsuppdateringar, eller att integrera fullt ut med de vanliga byggverktygen för C-tillägg genom att publicera headerfiler på rätt plats.
+Precis som med metaklasser, monkey patching och metapath-importörer behöver du med största sannolikhet inte den här funktionen om du inte redan är säker på att du behöver den. Om du ändå väljer att använda den bör du känna till att många projekt kräver att ett fel kan återskapas med ett fullständigt installerat paket innan de betraktar det som ett verkligt fel.
+Exempel
+Schema
+*object*
+**schema\_version**
+För den här specifikationsversionen är värdet konstant och MÅSTE vara ``1.0``.
+Framtida versioner av detta schema MÅSTE använda ett högre versionsnummer. Framtida versioner av detta schema FÅR INTE använda samma **huvudnummer** som andra schemaversioner om inte specifikationen anses vara bakåtkompatibel med dem. Den får inte ändra eller utöka någon del av den nuvarande specifikationen så att de tolkade uppgifternas betydelse ändras eller så att data som är giltiga enligt den nya specifikationen är ogiltiga enligt den äldre, med undantag för ytterligare egenskaper (fel orsakade av ``additionalProperties``).
+const
+**base\_prefix**
+examples
+base\_interpreter
+Det här fältet MÅSTE finnas om installationen tillhandahåller en körbar tolk.
+bin/python
+Det här fältet BÖR motsvara ``sysconfig.get_platform()``.
+**language**
+Det här fältet BÖR motsvara ``sysconfig.get_python_version()``.
+Det här avsnittet BÖR motsvara :py:data:`sys.version_info`.
+major
+micro
+releaselevel
+final
+serial
+**major**
+**micro**
+**releaselevel**
+alpha, beta, candidate, final
+**serial**
+additionalProperties
+**implementation**
+Det här avsnittet BÖR motsvara :py:data:`sys.implementation`. Det följer specifikationen i PEP 421, vilket innebär att det utöver de obligatoriska nycklarna också kan finnas implementationsspecifika nycklar, men att dessa måste ha ett understreck som prefix.
+cpython
+pypy
+abi
+**flags**
+Flaggorna MÅSTE anges i den ordning de förekommer i tilläggets suffix.
+extension\_suffix
+Det här fältet MÅSTE finnas om Python-implementationen stöder tillägg. Annars saknas posten.
+.cpython-314-x86\_64-linux-gnu.so
+stable\_abi\_suffix
+Det här fältet MÅSTE finnas om Python-implementationen har ett suffix för tillägg med stabilt ABI. Annars saknas posten.
+suffixes
+Det här avsnittet MÅSTE finnas om Python-installationen stöder import av externa filer och BÖR motsvara attributen i ``importlib.machinery.*_SUFFIXES``.
+Om en Python-implementation dessutom tillhandahåller andra slags tillägg än dem som anges i modulen ``importlib.machinery`` FÅR den lägga till ett underavsnitt för dem.
+bytecode
+.pyc
+optimized_bytecode
+debug_bytecode
+extensions
+.cpython-313-x86\_64-linux-gnu.so
+libpython
+Det här avsnittet MÅSTE finnas om Python-installationen tillhandahåller ett ``libpython``-bibliotek. Annars saknas avsnittet.
+dynamic
+Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett dynamiskt ``libpython``-bibliotek. Annars saknas posten.
+dynamic\_stableabi
+Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett dynamiskt ``libpython``-bibliotek riktat mot det stabila ABI:t. Annars saknas posten.
+Om den här nyckeln finns MÅSTE även ``dynamic`` anges.
+static
+Det här fältet MÅSTE finnas om Python-installationen tillhandahåller ett statiskt ``libpython``-bibliotek. Annars saknas posten.
+link\_extensions
+Det här avsnittet MÅSTE finnas om Python-implementationen tillhandahåller ett C-API. Annars saknas avsnittet.
+**headers**
+include/python3.14
+pkgconfig\_path
+Det här fältet MÅSTE finnas om Python-implementationen tillhandahåller pkg-config-definitionsfiler. Annars saknas posten.
+lib/pkgconfig
+arbitrary\_data
+Exempel::
+
+
+Exempel::
+
+För att stödja tomma rader och indragna rader i RFC 822-formatet måste varje CRLF-tecken följas av sju blanksteg och ett lodstreck ("|"). Beskrivningsfältet kodas därmed till ett vikt fält som kan tolkas av en RFC822-tolk [2]_.
+Kodningen innebär att varje förekomst av CRLF följt av sju blanksteg och ett lodstreck måste ersättas med ett enda CRLF när fältet viks ut av en RFC822-läsare.
+``GFM`` för :rfc:`GitHub-anpassad Markdown <7764#section-3.2>`
+Keywords
+License-Expression
+Provides
+Obsoletes
+Namn
+Versioner
+Miljömarkörer som använder det här fältet BÖR godtas av både publiceringsverktyg och indexservrar. Miljöer som utvärderar markörer för projektberoenden behöver vanligtvis hantera jämförelser av fältet ``extra``. Vid annan utvärdering av miljömarkörer behövs det i regel inte. Den äldre jämförelsesyntaxen för ``extra`` är INTE tillåten i låsfilers fält ``packages.marker``, och installationsverktyg BÖR avvisa låsfiler med sådana jämförelser som ogiltiga.
+Juli 2019: Definitionen av ``python_version`` `ändrades <python-version-change_>`_ från ``platform.python_version()[:3]`` till ``".".join(platform.python_version_tuple()[:2])`` för att hantera eventuella framtida Python-versioner med tvåsiffriga huvud- och underversioner, t.ex. 3.10. [#future_versions]_
+När den begärda URL:en använder schemat file:// och pekar på en lokal katalog som råkar innehålla en utcheckning från ett versionshanteringssystem FÅR installationsprogram inte försöka härleda någon information om versionshanteringen. De FÅR därför INTE skriva ut sådan information, till exempel ``vcs_info``, i :file:`direct_url.json`.
+Det här dokumentet specificerar en abstrakt datastruktur som kan serialiseras till JSON och representera URL:er till Python-projekt och distributionsartefakter, såsom källkodsträd i versionshanteringssystem, lokala källkodsträd, källkodsdistributioner och wheel-filer.
+Ett taggnamn, grennamn eller revisions-ID.
+Ett revisions-ID.
+Januari 2023: Lade till nyckeln ``archive_info.hashes`` (`diskussion <archive-info-hashes_>`_).
+Filformat
+Förkortning av ”distribution”, en samling olika slags programvara som helst har utformats för att fungera tillsammans. I sammanhang som är relevanta för det här dokumentet ingår själva Python-tolken, programvara skriven i Python och programvara skriven på andra språk. Det är alltså den betydelse som används i uttryck som ”Linux-distro” eller ”Berkeley Software Distribution”.
+Att skugga ett installerat Python-paket innebär att ett annat paket prioriteras vid import utan att några filer tas bort från det skuggade paketet. Det kräver flera poster i ``sys.path``: om paket A 2.0 installerar modulen ``a.py`` i en post i ``sys.path`` och paket A 1.0 installerar modulen ``a.py`` i en senare post, returnerar ``import a`` modulen från det förra paketet. Då säger vi att A 2.0 skuggar A 1.0.
+Länkar i det enkla arkivet FÅR ha attributet ``data-yanked``, som kan sakna värde eller ha en godtycklig sträng som värde. Förekomsten av attributet ``data-yanked`` BÖR tolkas som att filen som länken pekar på har återkallats och i allmänhet inte bör väljas av ett installationsprogram annat än i särskilda fall.
+Värdet på attributet ``data-yanked`` är, om det finns, en godtycklig sträng som anger varför filen har återkallats. Verktyg som behandlar det enkla arkivets API FÅR visa strängen för slutanvändare.
+Attributet för återkallande är inte oföränderligt när det väl har angetts. Återkallandet kan upphävas senare och därefter återinföras. API-användare MÅSTE därför kunna hantera att en återkallad fil blir ”återaktiverad” och till och med återkallas igen.
+Ett installationsprogram MÅSTE ignorera återkallade utgåvor om urvalsbegränsningarna kan uppfyllas med en utgåva som inte återkallats. Det FÅR avstå från att använda en återkallad utgåva även om begäran då inte kan uppfyllas alls. En implementation BÖR välja en policy som följer avsikten ovan och förhindrar ”nya” beroenden av återkallade utgåvor eller filer.
+Återkallade filer ignoreras alltid, utom när de är de enda filer som matchar det som en låsfil, till exempel ``Pipfile.lock`` eller ``poetry.lock``, anger ska installeras. I det här fallet BÖR en återkallad fil inte användas när en låsfil skapas eller uppdateras från en indatafil eller ett kommando.
+Oavsett vilken strategi installationsprogrammet väljer för att avgöra när återkallade filer ska installeras BÖR det varna när det faktiskt installerar en återkallad fil. Varningen FÅR använda värdet på attributet ``data-yanked``, om det har ett värde, för att ge användaren en mer specifik förklaring till varför filen återkallats.
+Speglar FÅR INTE spegla en återkallad fil utan att också spegla dess attribut ``data-yanked``.
+En fullständig datamodell för varje objekt i ``transparency_entries`` finns i :ref:`appendix`. Attesteringsobjekt BÖR innehålla en eller flera poster från en transparenslogg och FÅR innehålla ytterligare nycklar för andra källor till signerade tidsangivelser, till exempel en tidsstämplingsutfärdare enligt :rfc:`3161` eller en `Roughtime <https://blog.cloudflare.com/roughtime>`__-server.
+In-toto-fältet ``subject`` MÅSTE innehålla exakt ett subjekt.
+``subject[0].name`` är distributionens filnamn, som MÅSTE vara ett giltigt filnamn för en :ref:`källkodsdistribution <source-distribution-format>` eller en :ref:`wheel-distribution <binary-distribution-format>`.
+``subject[0].digest`` MÅSTE innehålla ett SHA-256-hashvärde. Andra hashvärden FÅR finnas. Hashvärdena MÅSTE anges som hexadecimala strängar.
+En nyckel ``kind``, som MÅSTE vara en JSON-sträng som entydigt identifierar typen av betrodd publicerare.
+En nyckel ``claims``, som MÅSTE vara ett JSON-objekt med eventuella kontextspecifika påståenden som indexservern behöll vid autentiseringen av den betrodda publiceraren.
+Tillägg av nya attesteringar för en befintlig signeringsidentitet: indexservern FÅR tillåta ytterligare attesteringar från befintliga signeringsidentiteter, till exempel nyare attesteringsversioner för redan uppladdade filer.
+Tillägg av nya signeringsidentiteter och tillhörande attesteringar: indexservern FÅR stödja attesteringar från andra källor än den som laddade upp filen, till exempel externa granskare eller indexservern själv. Dessa attesteringar kan utföras asynkront, vilket kräver att indexservern infogar dem i proveniensobjektet *i efterhand*.
+``version`` är ``1``. Verifieraren MÅSTE avvisa alla andra versioner.
+``envelope.statement`` är ett giltigt in-toto v1 Statement med ett subjekt och ett hashvärde som MÅSTE motsvara distributionens filnamn och innehåll. Filnamnet MÅSTE matchas genom att tolka det enligt rätt filnamnsformat för en källkodsdistribution eller wheel-fil, eftersom påståendets subjekt kan vara likvärdigt men normaliserat.
+Utöver de obligatoriska stegen ovan FÅR en verifierare också verifiera ``verification_material.transparency_entries`` enligt en policy, till exempel genom att kräva minst en post från transparensloggen eller ett visst minimiantal poster. Vid verifiering av transparensposter MÅSTE verifieraren bekräfta att tidpunkten då varje post inkluderades ligger inom signeringscertifikatets giltighetstid.
+Verktyg som pakethanterare och automatiska beroendeuppdateringar i CI redigerar ofta beroenden. Följande är ett enkelt exempel på hur innehållet kan ändras med biblioteket `tomlkit`__.
+Python-tagg
+'cp32dmu', 'none'
+'linux_x86_64', 'any'
+Taggen ``py27-none-any`` anger till exempel kompatibilitet med Python 2.7, valfri implementation, utan krav på ABI och på valfri plattform.
+Python-tagg
+ip: IronPython
+pp: PyPy
+jy: Jython
+ABI-tagg
+Installationsprogram använder taggarna för att avgöra vilken byggd distribution, om någon, som ska hämtas från en lista med möjliga byggda distributioner. Installationsprogrammet har en lista med tupler (pyver, abi, arch) som det stöder. Om den byggda distributionens tagg finns i listan kan den installeras.
+cp33-abi3-linux_x86_64
+cp3-abi3-linux_x86_64
+cp33-none-any
+cp3-none-any
+py33-none-any
+py3-none-any
+py32-none-any
+py31-none-any
+py30-none-any
+CPython har funnits i över 20 år utan en tresiffrig huvudversion. Det lär fortsätta ett tag till. Andra implementationer kan använda ``_`` som avgränsare, eftersom både ``-`` och ``.`` avgränsar de omgivande delarna av filnamnet.
+Indexservrar FÅR implementera valfri delmängd av de angivna statusmarkörerna efter sina behov.
+Indexservern som är värd för projektet MÅSTE tillåta uppladdning av nya distributioner till projektet.
+Indexservern MÅSTE erbjuda projektets befintliga distributioner för nedladdning.
+Indexservern som är värd för projektet FÅR INTE tillåta uppladdning av nya distributioner till projektet.
+Installationsprogram FÅR varna för att ett projekt arkiverats.
+Indexservern FÅR INTE erbjuda några av projektets distributioner för nedladdning.
+Installationsprogram FÅR varna för att ett projekt satts i karantän. Det saknar dock i praktiken betydelse eftersom indexservern inte erbjuder några distributioner för installation.
+Installationsprogram FÅR varna för att ett projekt är föråldrat.
+URL:en till källkodsträdet.
+Filen :file:`.pypirc` BÖR vara UTF-8-kodad.
+En nyckel vars värde är en lista eller en tabell med godtyckliga poster FÅR anges statiskt och samtidigt listas i ``dynamic``. Då är de statiskt angivna posterna fasta och en byggbakände FÅR bara *lägga till* ytterligare poster. Bakänden FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. Se nyckeln :ref:`dynamic <pyproject-toml-dynamic>` för detaljer.
+Följande nycklar är obligatoriska men får antingen anges statiskt eller listas som dynamiska:
+Typ i TOML_: matris med strängar
+Om nyckeln ``license-files`` finns och har en tom matris som värde FÅR verktyg INTE inkludera några licensfiler och FÅR INTE rapportera ett fel. Om nyckeln inte är definierad kan verktyg själva avgöra hur licensfiler ska hanteras. De kan till exempel välja att inte inkludera några filer eller använda sin egen logik för att hitta lämpliga filer i distributionen.
+Exempel:
+Exempel:
+Typ i TOML_: matris med strängar
+Om filen ``RECORD`` saknas får verktyg som förlitar sig på ``.dist-info`` inte försöka avinstallera eller uppgradera paketet. Begränsningen gäller inte verktyg som använder andra informationskällor, till exempel systemens pakethanterare i Linux-distributioner.
+Byt namn på eller ta bort filen ``RECORD`` för att förhindra ändringar via andra verktyg. Om verktyget självt behöver informationen kan det till exempel lägga till ett suffix och skapa en icke-standardiserad fil med namnet ``RECORD.tool``. Om paketinnehållet spåras och hanteras på annat sätt kan filen utelämnas helt.
+Skriv en ``INSTALLER``-fil som anger namnet på verktyget som bör användas för att hantera paketet. Det gör att verktyg med stöd för ``RECORD`` kan ge bättre felmeddelanden när de ombeds ändra berörda paket.
+I vissa sammanhang kan det vara önskvärt att även blockera installation av ytterligare paket med Python-specifika verktyg. Se :ref:`externally-managed-environments` för sådana fall.
+`direct_url.json <direct-url.schema.json>`_
+Klienter som använder det enkla API:et BÖR undersöka varje svar för att fastställa förrådets version och MÅSTE anta version 1.0 om uppgiften saknas.
+Om huvudversionen är högre än väntat MÅSTE klienterna avbryta med ett lämpligt felmeddelande till användaren.
+Om underversionen är högre än väntat BÖR klienterna varna användarna med ett lämpligt meddelande.
+Klienter FÅR fortfarande använda funktionsidentifiering för att avgöra vilka funktioner ett förråd använder.
+Alla HTML-svar MÅSTE vara giltiga HTML5-dokument.
+HTML-svar FÅR innehålla en eller flera ``meta``-taggar i avsnittet ``<head>``. Dessa taggars betydelse definieras nedan.
+I ett förråd MÅSTE rot-URL:en (``/`` i denna specifikation, vilket representerar bas-URL:en) vara en giltig HTML5-sida med ett enda ankare per projekt i förrådet.
+Texten i varje ankartagg MÅSTE vara projektets namn och attributet ``href`` MÅSTE länka till URL:en för det aktuella projektet. Ett exempel följer:
+URL:en för projektinformationen måste ge en giltig HTML5-sida med ett enda ankare per fil i projektet. Attributet ``href`` MÅSTE vara en URL som länkar till filens nedladdningsplats och ankartaggens text MÅSTE motsvara URL:ens sista sökvägskomponent (filnamnet).
+Varje fil-URL BÖR innehålla ett hashvärde i form av ett URL-fragment med följande syntax ``#<hashname>=<hashvalue>``. Här är ``<hashname>`` hashfunktionens namn med gemener (till exempel ``sha256``) och ``<hashvalue>`` det hexadecimalt kodade hashvärdet.
+Alla URL:er som ger en HTML5-sida MÅSTE sluta med ``/`` och förrådet BÖR omdirigera URL:er utan ``/`` så att ett ``/`` läggs till sist.
+Förråd FÅR omdirigera onormaliserade URL:er till den kanoniska normaliserade URL:en (till exempel kan ``/Foobar/`` omdirigeras till ``/foobar/``), men klienter FÅR INTE förlita sig på omdirigeringen och MÅSTE begära den normaliserade URL:en.
+Förråd BÖR välja en hashfunktion bland dem som garanterat finns i modulen :py:mod:`hashlib` i Pythons standardbibliotek (för närvarande ``md5``, ``sha1``, ``sha224``, ``sha256``, ``sha384``, ``sha512``). Den nuvarande rekommendationen är att använda ``sha256``.
+Om en viss distributionsfil har en GPG-signatur MÅSTE den finnas bredvid filen med samma namn följt av ``.asc``. Om filen ``/packages/HolyGrail-1.0.tar.gz`` fanns och hade en tillhörande signatur skulle signaturen alltså finnas på ``/packages/HolyGrail-1.0.tar.gz.asc``.
+Ett förråd FÅR inkludera attributet ``data-core-metadata`` på en fillänk.
+Förrådet BÖR ange hashvärdet för filen med kärnmetadata som värde för attributet ``data-core-metadata`` med syntaxen ``<hashname>=<hashvalue>``. Här är ``<hashname>`` namnet på den använda hashfunktionen med gemener och ``<hashvalue>`` det hexadecimalt kodade hashvärdet. Förrådet FÅR använda ``true`` som attributvärde om ett hashvärde saknas.
+Ett förråd FÅR inkludera attributet ``data-dist-info-metadata`` på en fillänk.
+Indexklienter FÅR använda denna nyckel om den finns, som en äldre reservlösning för ``data-core-metadata``.
+Ett förråd FÅR inkludera attributet ``data-gpg-sig`` på en fillänk med värdet ``true`` eller ``false`` för att ange om en GPG-signatur finns. Förråd som gör detta BÖR inkludera attributet på varje länk.
+Ett förråd FÅR inkludera attributet ``data-requires-python`` på en fillänk. Det exponerar metadatafältet :ref:`core-metadata-requires-python` för motsvarande utgåva. När attributet finns BÖR installationsverktyg ignorera nedladdningen vid installation för en Python-version som inte uppfyller kravet. Ett exempel följer:
+Ett förråd FÅR inkludera attributet ``data-yanked`` på en fillänk.
+Attributet ``data-yanked`` kan sakna värde eller ha en godtycklig sträng som värde. Förekomsten av attributet BÖR tolkas som att filen som länken pekar på har dragits tillbaka och normalt inte bör väljas av ett installationsprogram, utom i särskilda fall.
+Ett förråd FÅR inkludera attributet ``data-provenance`` på en fillänk. Värdet MÅSTE vara en fullständig URL som anger var filens proveniens finns. URL:en MÅSTE representera ett `säkert ursprung <https://www.chromium.org/Home/chromium-security/prefer-secure-origins-for-powerful-new-features/>`_.
+Ett förråd FÅR inkludera metataggarna ``pypi:project-status`` och ``pypi:project-status-reason`` i själva svaret.
+Värdet på ``pypi:project-status`` MÅSTE vara en giltig projektstatusmarkör, medan värdet på ``pypi:project-status-reason``, om det anges, MÅSTE vara en godtycklig sträng.
+På en projektsida i ett enkelt förråd FÅR varje ankartagg som pekar på en distribution ha attributet ``data-dist-info-metadata``. Attributets förekomst anger att distributionen som taggen representerar MÅSTE innehålla en fil med kärnmetadata som inte ändras när distributionen bearbetas eller installeras, eller båda delarna.
+Om attributet ``data-dist-info-metadata`` finns MÅSTE förrådet tillhandahålla distributionens fil med kärnmetadata bredvid distributionen, med ``.metadata`` tillagt efter distributionens filnamn. Kärnmetadata för en distribution som tillhandahålls på ``/files/distribution-1.0-py3.none.any.whl`` skulle till exempel finnas på ``/files/distribution-1.0-py3.none.any.whl.metadata``. Detta liknar hur :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` anger platsen för GPG-signaturfilen.
+Förrådet BÖR ange hashvärdet för filen med kärnmetadata som värde för attributet ``data-dist-info-metadata`` med syntaxen ``<hashname>=<hashvalue>``. Här är ``<hashname>`` namnet på den använda hashfunktionen med gemener och ``<hashvalue>`` det hexadecimalt kodade hashvärdet. Förrådet FÅR använda ``true`` som attributvärde om ett hashvärde saknas.
+Liksom i :ref:`API:ets versionsspecifikation <simple-repository-api-versioning>` MÅSTE huvudversionsnumret höjas om ändringar av det nya formatet innebär att befintliga klienter inte längre kan förväntas förstå formatet på ett meningsfullt sätt.
+På samma sätt MÅSTE underversionen höjas om funktioner läggs till eller tas bort från formatet, men befintliga klienter fortfarande förväntas kunna förstå formatet på ett meningsfullt sätt.
+Framtida API-versioner kan lägga till sådant som bara kan representeras i vissa av versionens tillgängliga serialiseringsformat. Versionsnumren för alla serialiseringsformat inom en huvudversion BÖR hållas synkroniserade, men hur en funktion serialiseras i varje format kan variera, inklusive huruvida funktionen alls finns med.
+Ytterligare nycklar får läggas till i alla ordlisteobjekt i API-svaren och klienter MÅSTE ignorera nycklar som de inte förstår.
+``status``: Om värdet anges MÅSTE det vara en giltig projektstatusmarkör.
+``reason``: Om värdet anges MÅSTE det vara en godtycklig sträng som beskriver projektets status.
+Servrar kan innehålla "äldre" data från tiden före införandet av :ref:`specifikationen för versionsangivelser (VSS) <version-specifiers>`. Därför kan man för närvarande inte kräva att versionssträngar är giltiga VSS-versioner eller förutsätta att de går att sortera enligt VSS-reglerna. Servrar BÖR dock använda normaliserade VSS-versioner när det är möjligt.
+``hashes``: En ordlista som mappar ett hashnamn till filens hexadecimalt kodade hashvärde. Flera hashvärden får anges och klienten avgör hur de ska hanteras. Den kan validera alla, några av dem eller inget alls. Hashnamnen BÖR alltid vara normaliserade till gemener.
+Ordlistan ``hashes`` MÅSTE finnas även om inga hashvärden är tillgängliga för filen. Det rekommenderas dock *starkt* att alltid inkludera minst ett säkert hashvärde som garanterat stöds.
+Som standard kan vilken hashalgoritm som helst som är tillgänglig via :py:mod:`hashlib` användas som nyckel i ordlistan hashes, närmare bestämt varje algoritm som kan skickas till :py:func:`hashlib.new()` och inte kräver ytterligare parametrar. Minst en säker algoritm från :py:data:`hashlib.algorithms_guaranteed` BÖR alltid ingå. När denna specifikation skrevs rekommenderades särskilt ``sha256``.
+``requires-python``: En **valfri** nyckel som visar metadatafältet :ref:`core-metadata-requires-python`. När den finns BÖR installationsverktyg ignorera nedladdningen vid installation för en Python-version som inte uppfyller kravet.
+``core-metadata``: En **valfri** nyckel som anger att metadata för filen finns på samma plats som anges i :ref:`API-specifikationen för metadatafiler <simple-repository-api-metadata-file>` (``{file_url}.metadata``). Om nyckeln finns MÅSTE värdet vara antingen ett booleskt värde som anger om filen har en tillhörande metadatafil eller en ordlista som mappar hashnamn till metadatafilens hexadecimalt kodade hashvärde.
+Indexklienter FÅR använda denna nyckel om den finns, som en äldre reservlösning för ``core-metadata``.
+``yanked``: En **valfri** nyckel som kan vara ett booleskt värde som anger om filen har dragits tillbaka, eller en icke-tom men i övrigt godtycklig sträng som anger att filen har dragits tillbaka av en viss anledning. Om nyckeln ``yanked`` finns och värdet räknas som sant BÖR det tolkas som att filen som fältet ``url`` pekar på har dragits tillbaka.
+``size``: En **obligatorisk** nyckel. Den MÅSTE innehålla ett heltal som anger filens storlek i byte.
+``upload-time``: En **valfri** nyckel som, om den finns, MÅSTE innehålla en giltig ISO 8601-sträng för datum och tid i formatet ``yyyy-mm-ddThh:mm:ss.ffffffZ``. Den anger när filen laddades upp till indexet.
+Som suffixet ``Z`` anger MÅSTE uppladdningstiden använda tidszonen UTC. Delen med bråkdelar av sekunder (``.ffffff``) är valfri och får innehålla upp till 6 siffror. Om en server inte registrerar uppladdningstiden för en fil FÅR den utelämna nyckeln ``upload-time``.
+``provenance``: En **valfri** nyckel som, om den finns, MÅSTE vara antingen en JSON-sträng eller ``null``. Om värdet inte är ``null`` MÅSTE det vara en URL till filens tillhörande proveniensinformation, enligt samma regler som för ``data-provenance`` i :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>`.
+Denna specifikation anger inte hur servern ska välja att hantera en innehållstyp som den inte kan returnera. Klienter BÖR vara beredda att hantera alla möjliga svar på det sätt som är mest lämpligt för respektive klient.
+Specifikationen **kräver** däremot att servern, när metaversionen ``latest`` används, MÅSTE svara med innehållstypen för den faktiska version som svaret innehåller. En begäran med ``Accept: application/vnd.pypi.simple.latest+json`` som ger ett ``v1.x``-svar bör alltså ha ``Content-Type`` satt till ``application/vnd.pypi.simple.v1+json``.
+Ordningen på innehållstyperna i huvudet ``Accept`` har ingen särskild betydelse och servern BÖR betrakta dem som lika giltiga svarsalternativ. Om en klient vill ange att en viss innehållstyp föredras framför en annan kan den använda syntaxen för `kvalitetsvärden <https://developer.mozilla.org/en-US/docs/Glossary/Quality_values>`_ i huvudet ``Accept``.
+HTTP:s innehållsförhandling betraktas som standardsättet för klient och server att samordna sig så att klienten får ett begripligt HTTP-svar. I vissa situationer räcker mekanismen dock inte till. För dessa fall anger specifikationen alternativa förhandlingsmekanismer som *valfritt* kan användas i stället.
+Stöd för parametern är valfritt och klienter BÖR INTE förlita sig på den vid kommunikation med API:et. Mekanismen är avsedd att underlätta för människor att utforska API:et i en webbläsare eller låta dokumentation och anteckningar länka till en viss version och ett visst format.
+När en server implementerar parametern BÖR den ha företräde framför alla värden i klientens huvud ``Accept``. Om servern inte stöder det begärda formatet kan den falla tillbaka på huvudet ``Accept`` eller välja något av de svar som används vid vanlig serverstyrd innehållsförhandling, till exempel ``406 Not Available``, ``303 Multiple Choices`` eller en standardtyp.
+Verktyg som inte använder filtret ``data`` direkt, till exempel för bakåtkompatibilitet, för att tillåta ytterligare funktioner eller för att de inte använder Python, MÅSTE följa detta avsnitt. När detta skrivs följer även filtret ``data`` avsnittet, men det kan avvika i framtiden.
+Enhetsfiler, inklusive rör.
+Inledande snedstreck i filnamn MÅSTE tas bort. Detta är numera standardbeteendet vid uppackning med ``tar``.
+För varje bit i ``mode`` (Unix-behörighet) MÅSTE verktyg antingen
+Som standard BÖR verktyg för beroendelösning
+Och tänk om du inte kan installera :term:`paket <Distribution Package>` i den globala katalogen site-packages, till exempel på en delad värd?
+I Windows kan du hitta användarbasens binärkatalog genom att köra ``py -m site --user-site`` och ersätta ``site-packages`` med ``Scripts``. Ett exempel på utdata är ``C:\Users\Username\AppData\Roaming\Python36\site-packages``, och då behöver du lägga till ``C:\Users\Username\AppData\Roaming\Python36\Scripts`` i ``PATH``. Du kan ändra ditt ``PATH`` permanent i `Kontrollpanelen <Control Panel_>`_. Du kan behöva logga ut för att ändringarna i ``PATH`` ska börja gälla.
+Installera från versionshanteringssystem
+Installera från lokala arkiv
+``version`` är paketets version. Vissa byggbackends låter dig ange den på andra sätt, till exempel från en fil eller Git-tagg.
+Det är viktigt att varje :term:`distributionsarkiv <Distribution Archive>` som laddas upp till Python Package Index innehåller en licens. Den anger på vilka villkor användarna får använda sitt exemplar av arkivet. För hjälp att välja licens, se https://choosealicense.com/. När du har valt licens öppnar du :file:`LICENSE` och anger licenstexten. Om du till exempel valde MIT-licensen:
+För att ladda upp projektet säkert behöver du en `API-token`_. Skapa en på https://test.pypi.org/manage/account/#api-tokens och välj ”Entire account” som ”Scope”. **Stäng inte sidan förrän du har kopierat och sparat tokenvärdet. Du får inte se det igen.**
+Pip bör installera paketet från TestPyPI och utdata bör se ut ungefär så här:
+På paketindex som PyPI_ hittar du filer i två format, **källdistributioner**, även kallade **sdist**, och **byggda distributioner**, vanligen kallade **wheel-arkiv**. På till exempel `PyPI-sidan för pip 23.3.1 <pip-pypi_>`_ kan du hämta två filer, ``pip-23.3.1.tar.gz`` och ``pip-23.3.1-py3-none-any.whl``. Den första är en sdist och den andra ett wheel-arkiv. Som förklaras nedan har de olika syften. När du publicerar ett paket på PyPI eller någon annanstans bör du alltid ladda upp både en sdist och ett eller flera wheel-arkiv.
+Använd *inte* ``python setup.py install`` eller ``python setup.py develop``. De är föråldrade. Se :ref:`setup-py-deprecated` för bakgrund och :ref:`modernize-setup-py-project` för råd om migrering.
+Ett annat exempel på en föråldrad funktion som du *inte* bör använda är argumentet ``setup_requires`` till ``setup()``. Använd i stället :ref:`tabellen [build-system] <pyproject-guide-build-system-table>` i :file:`pyproject.toml`.
+``distlib`` är ett bibliotek som implementerar lågnivåfunktioner för paketering och distribution av Python-programvara. Det implementerar flera relevanta PEP:er, standardförslag för Python, och är användbart för utvecklare av paketeringsverktyg från tredje part som vill skapa och ladda upp byggda och källbaserade :term:`distributioner <Distribution Package>`, uppnå interoperabilitet, lösa beroenden, hantera paketresurser och utföra liknande uppgifter.
+:gh:`PEX <pex-tool/pex>` (Python EXecutable)
+För att möjliggöra detta standardiserar specifikationen användningen av HTTP:s `serverstyrda innehållsförhandling <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation>`_.
