@@ -1,0 +1,11 @@
+[Unit]
+Description=Drain completed Swedish DDTP reviews for %i
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=2min
+AccuracySec=30s
+Unit=ddtp-ordered-apply@%i.service
+
+[Install]
+WantedBy=timers.target
