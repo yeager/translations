@@ -16,6 +16,11 @@ fix={
 252:'Om du har problem med serververktygen, till exempel när du bygger appar själv eller driver ett eget förråd, använder du [den här ärendehanteraren](https://gitlab.com/fdroid/fdroidserver/issues).',
 261:lambda s:s.replace('information om paketen i appbutiken','paketens information för appbutiken'),
 }
+fix.update({
+250:'Om du vill föreslå att en ny app tas med i appbutiken börjar du med att söka i ärendehanteraren för appdata. Kontrollera om appen har funnits där tidigare och tagits bort. För övriga förslag om paketering (RFP) kan du skapa ett ärende i [den här ärendehanteraren](https://gitlab.com/fdroid/rfp/-/issues/).',
+260:lambda s:s.replace('nattliga byggen','nattbyggen'),
+261:lambda s:s.replace('information om paketen i appbutiken','uppgifter om paketen för appbutiken'),
+})
 for i,v in fix.items():
  e=p[i]; old=e.msgstr; new=v(old) if callable(v) else v
  assert old!=new
