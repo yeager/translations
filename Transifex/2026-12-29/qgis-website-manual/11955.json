@@ -1,0 +1,242 @@
+[
+  {
+    "index": 11955,
+    "source": "This feature was funded by Kanton Solothurn",
+    "previous": "Funktionen finansierades av Kanton Solothurn",
+    "reviewed": "Funktionen finansierades av Kanton Solothurn"
+  },
+  {
+    "index": 11956,
+    "source": "Feature: Optional minimum overlap area and circle radius for overlay_intersection",
+    "previous": "Funktion: Valfri minsta överlappningsarea och cirkelradie för overlay_intersection",
+    "reviewed": "Funktion: Valfri minsta överlappningsarea och cirkelradie för overlay_intersection"
+  },
+  {
+    "index": 11957,
+    "source": "We have added two optional arguments to the `overlay_intersection()` expression function:",
+    "previous": "Vi har lagt till två valfria argument till uttrycksfunktionen `overlay_intersection()`:",
+    "reviewed": "Vi har lagt till två valfria argument till uttrycksfunktionen `overlay_intersection()`:"
+  },
+  {
+    "index": 11958,
+    "source": "`min_overlap`: for polygons an optional minimum area in current feature squared units for the intersection (if the intersection results in multiple polygons the intersection will be returned if at least one of the polygons has an area greater or equal to the value), for lines an optional minimum length in current feature units (if the intersection results in multiple lines the intersection will be returned if at least one of the lines has a length greater or equal to the value)",
+    "previous": "`min_overlap`: För polygoner anges en valfri minsta area för skärningen i det aktuella objektets kvadrerade enheter. Om skärningen ger flera polygoner returneras den om minst en polygon har en area som är större än eller lika med värdet. För linjer anges en valfri minsta längd i det aktuella objektets enheter. Om flera linjer bildas räcker det att minst en har en längd som är större än eller lika med värdet.",
+    "reviewed": "`min_overlap`: För polygoner anges en valfri minsta area för skärningen i det aktuella objektets kvadrerade enheter. Om skärningen ger flera polygoner returneras den om minst en polygon har en area som är större än eller lika med värdet. För linjer anges en valfri minsta längd i det aktuella objektets enheter. Om flera linjer bildas räcker det att minst en har en längd som är större än eller lika med värdet."
+  },
+  {
+    "index": 11959,
+    "source": "`min_inscribed_circle_radius`: for polygons only an optional minimum radius in current feature units for the maximum inscribed circle of the intersection (if the intersection results in multiple polygons the intersection will be returned if at least one of the polygons has a radius for the maximum inscribed circle greater or equal to the value). Read more on the underlying GEOS predicate, as described in PostGIS ST_MaximumInscribedCircle function.",
+    "previous": "`min_inscribed_circle_radius`: Enbart för polygoner. Anger en valfri minsta radie i det aktuella objektets enheter för skärningens största inskrivna cirkel. Om flera polygoner bildas returneras skärningen om minst en har en sådan radie som är större än eller lika med värdet. Läs mer om det underliggande GEOS-villkoret i beskrivningen av PostGIS-funktionen ST_MaximumInscribedCircle.",
+    "reviewed": "`min_inscribed_circle_radius`: Enbart för polygoner. Anger en valfri minsta radie i det aktuella objektets enheter för skärningens största inskrivna cirkel. Om flera polygoner bildas returneras skärningen om minst en har en sådan radie som är större än eller lika med värdet. Läs mer om det underliggande GEOS-villkoret i beskrivningen av PostGIS-funktionen ST_MaximumInscribedCircle."
+  },
+  {
+    "index": 11960,
+    "source": "![image32](images/entries/c94c8c8c3879b90c6c0a602d8d932c505a9a6868.webp)",
+    "previous": "![bild32](images/entries/c94c8c8c3879b90c6c0a602d8d932c505a9a6868.webp)",
+    "reviewed": "![bild32](images/entries/c94c8c8c3879b90c6c0a602d8d932c505a9a6868.webp)"
+  },
+  {
+    "index": 11961,
+    "source": "Feature: map_prefix_keys function",
+    "previous": "Funktion: Funktionen map_prefix_keys",
+    "reviewed": "Funktion: Funktionen map_prefix_keys"
+  },
+  {
+    "index": 11962,
+    "source": "In QGIS 3.24 we\\'ve added a new `map_prefix_keys` function that takes a map and a prefix, the function returns a map with all keys prefixed by the prefix.",
+    "previous": "I QGIS 3.24 har vi lagt till funktionen `map_prefix_keys`, som tar en karta och ett prefix och returnerar en karta där alla nycklar har prefixet.",
+    "reviewed": "I QGIS 3.24 har vi lagt till funktionen `map_prefix_keys`, som tar en uppslagstabell och ett prefix och returnerar en uppslagstabell där alla nycklar har prefixet."
+  },
+  {
+    "index": 11963,
+    "source": "Example: `map_prefix_keys(map('1','one','2','two'), 'prefix-')`",
+    "previous": "Exempel: `map_prefix_keys(map('1','one','2','two'), 'prefix-')`",
+    "reviewed": "Exempel: `map_prefix_keys(map('1','one','2','two'), 'prefix-')`"
+  },
+  {
+    "index": 11964,
+    "source": "returns: `{ 'prefix-1': 'one', 'prefix-2': 'two' }`",
+    "previous": "returnerar: `{ 'prefix-1': 'one', 'prefix-2': 'two' }`",
+    "reviewed": "returnerar: `{ 'prefix-1': 'one', 'prefix-2': 'two' }`"
+  },
+  {
+    "index": 11965,
+    "source": "![image33](images/entries/f8f2becdcaaa40fb07b3bb875928b3edcbdedcfc.webp)",
+    "previous": "![bild33](images/entries/f8f2becdcaaa40fb07b3bb875928b3edcbdedcfc.webp)",
+    "reviewed": "![bild33](images/entries/f8f2becdcaaa40fb07b3bb875928b3edcbdedcfc.webp)"
+  },
+  {
+    "index": 11966,
+    "source": "Feature: densify_by_count and densify_by_distance functions",
+    "previous": "Funktion: Funktionerna densify_by_count och densify_by_distance",
+    "reviewed": "Funktion: Funktionerna densify_by_count och densify_by_distance"
+  },
+  {
+    "index": 11967,
+    "source": "This functionality, which was previously only available through the Processing toolbox, is now available for use in expressions!",
+    "previous": "Denna funktion fanns tidigare bara i verktygslådan för bearbetning och kan nu användas i uttryck!",
+    "reviewed": "Denna funktion fanns tidigare bara i verktygslådan för bearbetning och kan nu användas i uttryck!"
+  },
+  {
+    "index": 11968,
+    "source": "Feature: Rotate parts of multi-part geometries independently with \\\"rotate\\\" expression function",
+    "previous": "Funktion: Rotera delar av flerdelade geometrier oberoende med uttrycksfunktionen ”rotate”",
+    "reviewed": "Funktion: Rotera delar av flerdelade geometrier oberoende med uttrycksfunktionen ”rotate”"
+  },
+  {
+    "index": 11969,
+    "source": "The new \\\"per_part\\\" option for the \\\"rotate\\\" expression function allows you to rotate each part of a multi-part geometry around the center of each part (instead of the center of the geometry as a whole). This enhancement is designed to help out symbology when the rotate function is used as a cartographic tool as part of a geometry generator symbol layer.",
+    "previous": "Det nya alternativet ”per_part” för uttrycksfunktionen ”rotate” låter dig rotera varje del av en flerdelad geometri kring den delens mittpunkt i stället för hela geometrins mittpunkt. Förbättringen är särskilt avsedd för symbolisering när rotate används som kartografiskt verktyg i ett symbolskikt med geometrigenerator.",
+    "reviewed": "Det nya alternativet ”per_part” för uttrycksfunktionen ”rotate” låter dig rotera varje del av en flerdelad geometri kring den delens mittpunkt i stället för hela geometrins mittpunkt. Förbättringen är särskilt avsedd för symbolisering när rotate används som kartografiskt verktyg i ett symbolskikt med geometrigenerator."
+  },
+  {
+    "index": 11970,
+    "source": "![image34](images/entries/c70899168f010b55fedad4b28e90aab687158a80.gif)",
+    "previous": "![bild34](images/entries/c70899168f010b55fedad4b28e90aab687158a80.gif)",
+    "reviewed": "![bild34](images/entries/c70899168f010b55fedad4b28e90aab687158a80.gif)"
+  },
+  {
+    "index": 11971,
+    "source": "Feature: apply_dash_pattern function",
+    "previous": "Funktion: Funktionen apply_dash_pattern",
+    "reviewed": "Funktion: Funktionen apply_dash_pattern"
+  },
+  {
+    "index": 11972,
+    "source": "This exciting new expression function applies a dash pattern to a geometry, returning a MultiLineString geometry which is the input geometry stroked along each line (or ring) using a dashed line pattern.",
+    "previous": "Den nya uttrycksfunktionen tillämpar ett streckmönster på en geometri och returnerar en MultiLineString-geometri där indatageometrins linjer eller ringar har återgetts med streckmönstret.",
+    "reviewed": "Den nya uttrycksfunktionen tillämpar ett streckmönster på en geometri och returnerar en MultiLineString-geometri där indatageometrins linjer eller ringar har återgetts med streckmönstret."
+  },
+  {
+    "index": 11973,
+    "source": "Rules can be set to control how the dash pattern is adjusted at line endings. If you specify a start rule or end rule, then the \\\"adjustment\\\" option defines whether both dash and gaps, or only dash or gap sizes are adjusted to apply these rules.",
+    "previous": "Regler kan styra hur streckmönstret justeras vid linjernas ändar. Om du anger en start- eller slutregel avgör alternativet ”adjustment” om både streck och mellanrum, enbart streck eller enbart mellanrum ska justeras för att uppfylla reglerna.",
+    "reviewed": "Regler kan styra hur streckmönstret justeras vid linjernas ändar. Om du anger en start- eller slutregel avgör alternativet ”adjustment” om både streck och mellanrum, enbart streck eller enbart mellanrum ska justeras för att uppfylla reglerna."
+  },
+  {
+    "index": 11974,
+    "source": "You can also set an optional pattern offset to specify how far along the pattern the result should start at.",
+    "previous": "Du kan också ange en valfri mönsterförskjutning för att bestämma var i mönstret resultatet ska börja.",
+    "reviewed": "Du kan också ange en valfri mönsterförskjutning för att bestämma var i mönstret resultatet ska börja."
+  },
+  {
+    "index": 11975,
+    "source": "![image35](images/entries/ba54e83091593860e9e61425565b085ad082f5ff.webp)",
+    "previous": "![bild35](images/entries/ba54e83091593860e9e61425565b085ad082f5ff.webp)",
+    "reviewed": "![bild35](images/entries/ba54e83091593860e9e61425565b085ad082f5ff.webp)"
+  },
+  {
+    "index": 11976,
+    "source": "Feature: scale function",
+    "previous": "Funktion: Funktionen scale",
+    "reviewed": "Funktion: Funktionen scale"
+  },
+  {
+    "index": 11977,
+    "source": "This new expression function allows you to scale (resize) a geometry. Just like the \\'rotate\\' function, the function accepts an optional point position to apply the scaling from. If no anchor point is not specified then scaling is done from the center of the geometry\\'s bounding box.",
+    "previous": "Den nya uttrycksfunktionen låter dig skala om en geometri. Precis som funktionen rotate accepterar den en valfri punkt att utgå från vid skalningen. Om ingen förankringspunkt anges sker skalningen från mitten av geometrins begränsningsruta.",
+    "reviewed": "Den nya uttrycksfunktionen låter dig skala om en geometri. Precis som funktionen rotate accepterar den en valfri punkt att utgå från vid skalningen. Om ingen förankringspunkt anges sker skalningen från mitten av geometrins begränsningsruta."
+  },
+  {
+    "index": 11978,
+    "source": "![image36](images/entries/6dd5dd5783c501d294a289cfbdabf9ce58b4c481.webp)",
+    "previous": "![bild36](images/entries/6dd5dd5783c501d294a289cfbdabf9ce58b4c481.webp)",
+    "reviewed": "![bild36](images/entries/6dd5dd5783c501d294a289cfbdabf9ce58b4c481.webp)"
+  },
+  {
+    "index": 11979,
+    "source": "Feature: Filter by multiple attributes for get_feature function",
+    "previous": "Funktion: Filtrera efter flera attribut i funktionen get_feature",
+    "reviewed": "Funktion: Filtrera efter flera attribut i funktionen get_feature"
+  },
+  {
+    "index": 11980,
+    "source": "We extended the `get_feature` function to allow multi-attribute filtering, by adding an option to pass an array of filter values to the input.",
+    "previous": "Vi har utökat funktionen `get_feature` med stöd för filtrering efter flera attribut genom ett alternativ för att skicka en array med filtervärden.",
+    "reviewed": "Vi har utökat funktionen `get_feature` med stöd för filtrering efter flera attribut genom ett alternativ för att skicka en array med filtervärden."
+  },
+  {
+    "index": 11981,
+    "source": "This feature was developed by [Alex](https://github.com/roya0045)",
+    "previous": "Funktionen utvecklades av [Alex](https://github.com/roya0045)",
+    "reviewed": "Funktionen utvecklades av [Alex](https://github.com/roya0045)"
+  },
+  {
+    "index": 11982,
+    "source": "Feature: Multiedit support for relation editor",
+    "previous": "Funktion: Stöd för multiredigering i relationsredigeraren",
+    "reviewed": "Funktion: Stöd för multiredigering i relationsredigeraren"
+  },
+  {
+    "index": 11983,
+    "source": "We\\'ve added a new multi edit mode for the relation editor, which allows the rapid addition of child features to multiple parent features. This improves efficiency for data management operations, such as the ability to select multiple trees and adding a maintenance item to all of them in one click.",
+    "previous": "Relationsredigeraren har fått ett nytt läge för samtidig redigering där underordnade objekt snabbt kan läggas till för flera överordnade objekt. Du kan till exempel välja flera träd och lägga till en underhållspost för dem alla med ett klick.",
+    "reviewed": "Relationsredigeraren har fått ett nytt läge för samtidig redigering där underordnade objekt snabbt kan läggas till för flera överordnade objekt. Du kan till exempel välja flera träd och lägga till en underhållspost för dem alla med ett klick."
+  },
+  {
+    "index": 11984,
+    "source": "![image37](images/entries/c610c679ea1906d12ca9d4893e60796fd8a3ecab.gif)",
+    "previous": "![bild37](images/entries/c610c679ea1906d12ca9d4893e60796fd8a3ecab.gif)",
+    "reviewed": "![bild37](images/entries/c610c679ea1906d12ca9d4893e60796fd8a3ecab.gif)"
+  },
+  {
+    "index": 11985,
+    "source": "This feature was funded by [QGIS Model Baker](https://opengisch.github.io/QgisModelBaker)",
+    "previous": "Funktionen finansierades av [QGIS Model Baker](https://opengisch.github.io/QgisModelBaker)",
+    "reviewed": "Funktionen finansierades av [QGIS Model Baker](https://opengisch.github.io/QgisModelBaker)"
+  },
+  {
+    "index": 11986,
+    "source": "This feature was developed by [Damiano Lombardi, OPENGIS.ch](https://github.com/domi4484)",
+    "previous": "Funktionen utvecklades av [Damiano Lombardi, OPENGIS.ch](https://github.com/domi4484)",
+    "reviewed": "Funktionen utvecklades av [Damiano Lombardi, OPENGIS.ch](https://github.com/domi4484)"
+  },
+  {
+    "index": 11987,
+    "source": "Metadata and Metasearch",
+    "previous": "Metadata och metasökning",
+    "reviewed": "Metadata och metasökning"
+  },
+  {
+    "index": 11988,
+    "source": "Feature: Support for OGC API - Records in MetaSearch",
+    "previous": "Funktion: Stöd för OGC API – Records i MetaSearch",
+    "reviewed": "Funktion: Stöd för OGC API – Records i MetaSearch"
+  },
+  {
+    "index": 11989,
+    "source": "We updated the MetaSearch tool to provide support for the [OGC API - Records](https://ogcapi.ogc.org/records) (OARec) standard. As part of the OGC API evolution, OGC API - Records is the successor to OGC:CSW (like OGC API - Features is to WFS, etc.).",
+    "previous": "MetaSearch har uppdaterats med stöd för standarden [OGC API – Records](https://ogcapi.ogc.org/records) (OARec). I utvecklingen av OGC API efterträder Records OGC:CSW, på motsvarande sätt som OGC API – Features efterträder WFS.",
+    "reviewed": "MetaSearch har uppdaterats med stöd för standarden [OGC API – Records](https://ogcapi.ogc.org/records) (OARec). I utvecklingen av OGC API efterträder Records OGC:CSW, på motsvarande sätt som OGC API – Features efterträder WFS."
+  },
+  {
+    "index": 11990,
+    "source": "The OGC API - Records standard is currently in development and the current timeline for a public RFC by OGC is Q1 2022. This we ask you to take note of the draft status of the specification so you are aware that the specification may change a bit more over the next few months. We still need to flesh out how actionable links are handled over the next few months (which should be a significant improvement compared to the CSW publish/find/bind workflow).",
+    "previous": "Standarden OGC API – Records är under utveckling och den offentliga RFC-processen planeras för första kvartalet 2022. Observera att specifikationen är ett utkast och kan ändras ytterligare under de kommande månaderna. Hur länkar som kan användas för åtgärder ska hanteras behöver fortfarande utvecklas, vilket bör ge en betydande förbättring jämfört med arbetsflödet publicera/sök/bind i CSW.",
+    "reviewed": "Standarden OGC API – Records är under utveckling och den offentliga RFC-processen planeras för första kvartalet 2022. Observera att specifikationen är ett utkast och kan ändras ytterligare under de kommande månaderna. Hur länkar som kan användas för åtgärder ska hanteras behöver fortfarande utvecklas, vilket bör ge en betydande förbättring jämfört med arbetsflödet publicera/sök/bind i CSW."
+  },
+  {
+    "index": 11991,
+    "source": "Adding this feature to QGIS is a huge win for easier search and will help both users and providers for the long term.",
+    "previous": "Funktionen gör sökningen enklare i QGIS och hjälper både användare och leverantörer på längre sikt.",
+    "reviewed": "Funktionen gör sökningen enklare i QGIS och hjälper både användare och leverantörer på längre sikt."
+  },
+  {
+    "index": 11992,
+    "source": "![image38](images/entries/5422b5fd0f6fce0bff486b0268a425f7498b1efc.webp)",
+    "previous": "![bild38](images/entries/5422b5fd0f6fce0bff486b0268a425f7498b1efc.webp)",
+    "reviewed": "![bild38](images/entries/5422b5fd0f6fce0bff486b0268a425f7498b1efc.webp)"
+  },
+  {
+    "index": 11993,
+    "source": "This feature was developed by [Tom Kralidis](https://github.com/tomkralidis)",
+    "previous": "Funktionen utvecklades av [Tom Kralidis](https://github.com/tomkralidis)",
+    "reviewed": "Funktionen utvecklades av [Tom Kralidis](https://github.com/tomkralidis)"
+  },
+  {
+    "index": 11994,
+    "source": "Feature: Form submit actions with HTTP POST",
+    "previous": "Funktion: Åtgärder för formulärinskickning med HTTP POST",
+    "reviewed": "Funktion: Åtgärder för formulärinskickning med HTTP POST"
+  }
+]
