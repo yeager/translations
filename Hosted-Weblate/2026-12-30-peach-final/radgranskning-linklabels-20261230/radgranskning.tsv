@@ -1,0 +1,97 @@
+id	nyckel	kinesiska	engelska	svenska
+238900487	normalize_link_hosts.dropReason	同实体已有 #{{keeper}} 指向 {{url}}	Same entity already has #{{keeper}} pointing to {{url}}	Samma entitet har redan #{{keeper}} som pekar på {{url}}
+238900488	normalize_link_hosts.description	把改过名的站点在 `entity_link` 里收成一个主机，不留两套写法。	Collapse renamed sites in `entity_link` onto one host so no two spellings remain.	Samla omdöpta webbplatser under ett enda värdnamn i `entity_link` så att bara en stavning finns kvar.
+238900489	normalize_link_hosts.helpApply	真正写入；必须同时给 --backup	Actually write; requires --backup	Skriv ändringarna till databasen. Kräver --backup.
+238900490	normalize_link_hosts.helpBackup	写入前的 SQLite 备份落点	Where to put the SQLite backup before writing	Plats för SQLite-säkerhetskopian före skrivning
+238900491	normalize_link_hosts.backupRequired	[stop] --apply 是真实账本写入，必须同时给 --backup	[stop] --apply writes the real database and requires --backup	[stop] --apply skriver till den verkliga databasen och kräver --backup
+238900492	normalize_link_hosts.linksInDatabase	库内链接	links in database	länkar i databasen
+238900493	normalize_link_hosts.toRewrite	将改写	to rewrite	att skriva om
+238900494	normalize_link_hosts.toDrop	将删除（同实体已有新写法）	to delete (entity already has the new spelling)	att radera (entiteten har redan den nya stavningen)
+238900495	normalize_link_hosts.dryRun	dry-run；确认无误后加 --apply --backup <路径>	Dry run; once confirmed add --apply --backup <path>	Provkörning. Lägg till --apply --backup <path> när det är bekräftat.
+238900496	normalize_link_hosts.backedUp	已备份：{{path}}	Backed up: {{path}}	Säkerhetskopierade: {{path}}
+238900497	normalize_link_hosts.rewritten	改写	rewritten	omskrivna
+238900498	normalize_link_hosts.dropped	删除	deleted	raderade
+238900499	normalize_link_hosts.linksAfter	写入后 entity_link	entity_link after writing	entity_link efter skrivning
+238900500	normalize_link_hosts.difference	差值	difference	skillnad
+238900501	normalize_link_hosts.oldHostsLeft	残留旧主机	old hosts left	gamla värdar kvar
+238900502	normalize_link_hosts.unexpected	[warn] 前后差值、残留、完整性或外键与预期不符，请人工核对	[warn] Difference, leftovers, integrity or foreign keys are not as expected; check by hand	[warn] Skillnaden före och efter, kvarvarande poster, integriteten eller de främmande nycklarna stämmer inte med förväntningarna. Kontrollera manuellt.
+238901017	repair_link_labels.labelMatchesOwner	标签与域名归属一致	Label matches the domain owner	Etiketten stämmer med domänens ägare
+238901018	repair_link_labels.platformAccount	{{host}} 是平台账号，不是 official	{{host}} is a platform account, not official	{{host}} är ett plattformskonto, inte en officiell webbplats
+238901019	repair_link_labels.ownedBy	{{host}} 归 {{owner}}	{{host}} belongs to {{owner}}	{{host}} tillhör {{owner}}
+238901020	repair_link_labels.rejectedAgency	「{{label}}」是已驳回的事务所	"""{{label}}"" is a rejected agency"	”{{label}}” är en avvisad byrå
+238901021	repair_link_labels.ownerUnknown	{{host}} 归属未取得	Owner of {{host}} not found	Ägaren till {{host}} hittades inte
+238901022	repair_link_labels.singleEvidence	{{host}} 归属未取得，标签只有这一条孤证	Owner of {{host}} not found; this label is the only evidence	Ägaren till {{host}} hittades inte. Varumärket är det enda underlaget.
+238901023	repair_link_labels.reviewCsvHelp	复核 CSV 输出路径	Review CSV output path	Utdatasökväg för gransknings-CSV:n
+238901024	repair_link_labels.collected	{{count}} 条女优官方链接 -> {{path}}	{{count}} actress official links -> {{path}}	{{count}} officiella länkar för skådespelerskor -> {{path}}
+238901025	repair_link_labels.autoRow	    [{{id}}] {{performer}}：{{label}} -> {{newLabel}}（{{note}}）	    [{{id}}] {{performer}}: {{label}} -> {{newLabel}} ({{note}})	    [{{id}}] {{performer}}: {{label}} -> {{newLabel}} ({{note}})
+238901026	repair_link_labels.dryRun	  未写 ledger（加 --apply --backup 才写）	  Ledger not written (add --apply --backup to write)	  Huvudregistret skrevs inte. Lägg till --apply --backup för att skriva.
+238901027	repair_link_labels.backedUp	  已备份到 {{path}}	  Backed up to {{path}}	  Säkerhetskopierade till {{path}}
+238901028	repair_link_labels.result	  结果： {'改了标签': {{relabelled}}, '其中归位成 social': {{moved}}, '写下事务所': {{agencies}}}	  Result: relabelled {{relabelled}}, moved to social {{moved}}, agencies written {{agencies}}	  Resultat: bytte länknamn {{relabelled}}, flyttade till sociala länkar {{moved}}, skrev byråer {{agencies}}
+238901029	repair_link_labels.changedMark	  <-- 变化	  <-- changed	  <-- ändring
+238901030	repair_link_labels.foreignKeys	  foreign_key_check 违规 {{count}} 条	  foreign_key_check violations: {{count}}	  överträdelser av foreign_key_check: {{count}}
+238901031	repair_link_labels.performersWithAgency	有事务所的女优	actresses_with_agency	actresses_with_agency
+238901032	repair_link_labels.description	"把女优官方链接的标签改成按域名归属写，并把事务所名移到它自己的位置。
+
+采集时 `harvest_performer_links.py` 从 minnano-av 资料表读「所属事務所」，然后把这个名字
+贴到同一页找到的每一条 official 链接上。资料表里「所属事務所」和「公式サイト」是两行不同
+的事实：白石亚子的事务所是 T-POWERS，公式サイト填的却是 Prestige 的専属宣传页。于是资料页
+上出现一个同时替两家公司说话的控件——文字写着 T-POWERS，图标和落点都是 Prestige。
+
+这里做两件事，一次做完：
+
+1. **标签改成按域名归属写**（`peach.social_links.host_owners`）。域名归谁就写谁的名字；
+   账本不知道它归谁才保留原标签。Facebook 和 Linktree 此前不在平台表里、走了 official
+   分支，顺带归位成 social。
+2. **事务所名写进 `entity.metadata_json.agency`**，带来源和采集时间。它是有用的信息，
+   只是不该住在链接标签里——标签的语义是「点过去会看到什么」，装不下「她签在谁名下」。
+   女优会移籍，所以这里带时间戳、按最新覆盖。
+
+改标签可逆（原值写进复核 CSV 就能改回去），但仍按真实写入对待：默认只产出复核 CSV，
+`--apply` 才写 ledger 且必须给 `--backup`。
+"	"Rewrite the labels of actresses' official links by domain ownership, and move agency names to their
+own place.
+
+During fetching, `harvest_performer_links.py` read 「所属事務所」 from the minnano-av profile table and
+then stuck that name onto every official link found on the same page. In the profile table, 「所属事務所」
+and 「公式サイト」 are two separate facts: 白石亚子's agency is T-POWERS, but her 公式サイト is a Prestige
+exclusive-actress promo page. So the profile page showed a control speaking for two companies at
+once: the text said T-POWERS while the icon and destination were Prestige.
+
+This script does two things in one go:
+
+1. **Labels are written by domain ownership** (`peach.social_links.host_owners`). Whoever owns the
+   domain gets their name written; only when the database does not know the owner is the original
+   label kept. Facebook and Linktree were previously missing from the platform table and went down
+   the official branch; they are moved to social along the way.
+2. **Agency names are written to `entity.metadata_json.agency`**, with source and fetch time. It is
+   useful information; it just should not live in a link label: a label means ""what you see when you
+   click through"", and cannot hold ""whom she is signed with"". Actresses change agencies, so this is
+   timestamped and the latest overwrites.
+
+Relabeling is reversible (the original values are written to the review CSV, so they can be changed
+back), but it is still treated as a real write: by default it only produces the review CSV, and only
+`--apply` writes to the database, which requires `--backup`.
+"	"Anpassa texten på skådespelerskors officiella länkar efter
+domänens ägare och flytta byrånamnen till sina egna fält.
+
+Vid hämtning läste `harvest_performer_links.py` 「所属事務所」 från minnano-av:s profiltabell och satte sedan namnet på
+alla officiella länkar på sidan. I profiltabellen är 「所属事務所」
+och 「公式サイト」 två separata uppgifter. 白石亚子 har T-POWERS
+som byrå, men hennes 公式サイト är en reklamsida för en exklusiv Prestige-skådespelerska. Profilsidan visade därför
+en länkknapp som angav två företag samtidigt. Texten angav T-POWERS medan ikonen och målet var Prestige.
+
+Skriptet gör två saker:
+
+1. **Länktexten anger domänens ägare** (`peach.social_links.host_owners`).
+Namnet på domänens ägare skrivs. Bara när databasen inte känner till ägaren
+behålls det ursprungliga namnet. Facebook och Linktree saknades tidigare i
+plattformstabellen och hamnade under officiellt. De flyttas till sociala länkar.
+2. **Byrånamn skrivs till `entity.metadata_json.agency`**, med källa och hämtningstid.
+Det är användbar information, men den hör inte hemma i ett länknamn. Ett länknamn
+beskriver vad som visas när man öppnar länken och kan inte ange vem hon har kontrakt med.
+Skådespelerskor byter byrå, så tiden sparas och senaste värdet skriver över det gamla.
+
+Ändringen av länktexterna kan återställas eftersom originalvärdena sparas i
+gransknings-CSV:n. Det räknas ändå som en riktig skrivning.
+Som standard skapas bara gransknings-CSV:n och bara `--apply` skriver till databasen, vilket kräver `--backup`.
+"
