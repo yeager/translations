@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically archive completed Swedish DDTP review batches
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=15min
+Unit=ddtp-finalize-review-batches.service
+
+[Install]
+WantedBy=timers.target
