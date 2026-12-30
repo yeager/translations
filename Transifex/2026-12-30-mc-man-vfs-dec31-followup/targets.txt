@@ -1,0 +1,59 @@
+  Tar-filsystemet
+Tar-filsystemet ger skrivskyddad åtkomst till tar-filer och komprimerade tar-filer med kommandot chdir. Byt till en tar-fil med följande syntax:
+Filen mc.ext innehåller redan en genväg för tar-filer. Vanligen räcker det att välja en tar-fil och trycka på Retur för att öppna den. Se avsnittet Redigera ändelsefil för mer information.
+Det senare exemplet anger tar-arkivets fullständiga sökväg.
+  Filsystemet för filöverföring via skal
+Filsystemet fish är nätverksbaserat och låter dig hantera filer på en fjärrdator som om de vore lokala. Fjärrdatorn måste köra en fish-server eller ha ett bash-kompatibelt skal.
+För att ansluta till en fjärrdator byter du till en särskild katalog med följande namnformat:
+Delarna I<user,> I<options> och I<remote-dir> är valfria. Om du anger I<user> försöker Midnight Commander logga in på fjärrdatorn som den användaren. Annars används ditt inloggningsnamn.
+Tillgängliga I<options> är:
+  'C' - använd komprimering;
+  'r' - använd rsh i stället för ssh;
+  port - ange porten som fjärrservern använder.
+
+Om I<remote-dir> anges blir den katalogen aktuell på fjärrdatorn.
+  Filsystem för återställning av raderade filer
+På Linux finns filsystemet för återställning om du valde stöd för ext2fs-återställning vid konfigureringen. Raderade filer kan bara återställas på ext2-filsystem. Filsystemet är ett gränssnitt till ext2fs-biblioteket som hämtar namnen på raderade filer och låter dig extrahera valda filer till en vanlig partition.
+För att använda filsystemet byter du till det särskilda namnet som bildas av prefixet ”undel://” och namnet på enheten där filsystemet finns.
+För att exempelvis återställa raderade filer på den andra partitionen på den första SCSI-disken i Linux använder du följande sökväg:
+Det kan ta en stund för undelfs att läsa in nödvändig information innan du kan bläddra bland filerna.
+  SMB-filsystemet
+smbfs låter dig hantera filer på fjärrdatorer via protokollet SMB (eller CIFS), bland annat Windows for Workgroups, Windows 9x/ME/XP, Windows NT, Windows 2000 och Samba. Använd panelkommandot ”SMB link...” från menyraden eller byt direkt katalog med cd till en sökväg av följande slag:
+Delarna I<user>, I<service> och I<remote-dir> är valfria. I<user>, I<domain> och I<password> kan anges i en inmatningsdialog.
+  Externa filsystem
+Med B<extfs> kan du enkelt integrera många funktioner och filtyper i GNU Midnight Commander genom att skriva skript.
+Filsystemen i extfs kan delas in i två kategorier:
+1. Fristående filsystem som inte är knutna till någon befintlig fil. De visar vissa systemgemensamma data som ett katalogträd. Öppna dem med ”I<cd fsname://>”, där fsname är filsystemets kortnamn (se nedan). Exempel är audio för ljudspår på en cd och apt för alla Debian-paket på systemet.
+Skriv exempelvis följande för att lista ljudspåren på din cd-rom-enhet:
+2. ”Arkivfilsystem” som rpm och patchfs, vilka visar innehållet i en fil som ett katalogträd. Det kan vara verkliga filer i ett komprimerat arkiv (urar, rpm) eller virtuella filer som meddelanden i en brevlåda (mailfs) eller delar av en programfix (patchfs). Lägg till ”I<fsname://>” efter arkivnamnet för att öppna filsystemet. Arkivet kan i sin tur finnas på ett annat VFS.
+Skriv exempelvis följande för att lista innehållet i zip-arkivet documents.zip:
+Du kan i många avseenden behandla extfs som en vanlig katalog. Du kan till exempel lägga till den i favoritlistan eller gå till den via kataloghistoriken. Precis som i andra icke-lokala virtuella filsystem kan du inte köra skalkommandon inuti extfs.
+Följande vanliga extfs-skript ingår i Midnight Commander:
+åtkomst till DOS-/Windows-diskett ”A:” (I<cd a://>).
+gränssnitt till Debians pakethanteringssystem APT (I<cd apt://>).
+extrahera och spela upp ljud-cd-skivor (I<cd audio://> eller I<cd device/audio://>).
+paket för GNU/Linux-distributionen Bad Penguin (I<cd file.bpp/bpp://>).
+paket för Debian GNU/Linux (I<cd file.deb/deb://>).
+installerade Debian GNU/Linux-paket (I<cd deb://>).
+visa och kopiera filer till och från en HP48-kalkylator (I<cd hp48://>).
+bläddra i lslR-listor som finns på många FTP-servrar (I<cd filename/lslR://>).
+stöd för brevlådefiler i mbox-format (I<cd mailbox/mailfs://>).
+extfs för att hantera diffar i unified- och context-format (I<cd filename/patchfs://>).
+RPM-paket (I<cd filename/rpm://>).
+hantering av RPM-databasen (I<cd rpms://>).
+arkivhanterare (I<cd archive/xxxx://> där xxxx är I<ulha>, I<urar>, I<uzip>, I<uzoo>, I<uar> eller I<uha>).
+Du kan koppla en filtyp eller ändelse till ett visst extfs enligt avsnittet Redigera ändelsefil. Här är en exempelpost för Debian-paket:
+Färger
+Midnight Commander försöker avgöra om terminalen stöder färg med hjälp av terminaldatabasen och terminalens namn. Ibland blir det fel, så du kan tvinga färgläge med flaggan -c eller stänga av färg med -b.
+Om programmet kompilerats med skärmbiblioteket Slang i stället för ncurses kontrolleras även variabeln B<COLORTERM,>. Om den är satt har den samma effekt som flaggan -c.
+Du kan ange terminaler som alltid ska använda färgläge genom att lägga till variabeln I<color_terminals> i avsnittet Colors i initieringsfilen. Då försöker Midnight Commander inte avgöra om terminalen stöder färg. Exempel:
+Programmet kan kompileras med både ncurses och slang. ncurses har inget sätt att tvinga färgläge utan använder bara informationen i terminaldatabasen.
+Midnight Commander låter dig ändra standardfärgerna. Färgerna anges med miljövariabeln B<MC_COLOR_TABLE> eller i avsnittet Colors i initieringsfilen.
+I avsnittet Colors läses standardfärgkartan från variabeln I<base_color>. Du kan ange en annan färgkarta för en terminal genom att använda terminalnamnet som nyckel i avsnittet. Exempel:
+Formatet för färgdefinitionen är:
+Färgerna är valfria och nycklarna är: normal, selected, disabled, marked, markselect, errors, input, inputmark, inputunchanged, commandlinemark, reverse, gauge, header, inputhistory, commandhistory. Färger för knappraden är bbarhotkey och bbarbutton. Statusraden använder statusbar. Menyfärgerna är menunormal, menusel, menuhot, menuhotsel, menuinactive. Dialogfärgerna är dnormal, dfocus, dhotnormal, dhotfocus, dtitle. Feldialogernas färger är errdfocus, errdhotnormal, errdhotfocus, errdtitle. Hjälpens färger är helpnormal, helpitalic, helpbold, helplink, helpslink, helptitle. Visarens färger är viewbold, viewunderline, viewselected. Redigerarens färger är editnormal, editbold, editmarked, editwhitespace, editlinestate. Popupmenyns färger är pmenunormal, pmenusel, pmenutitle.
+MC_COLOR_TABLE="$MC_COLOR_TABLE:\e
+normal=lightgray,black:\e
+selected=black,green"
+
+mc(1), mcedit(1)
