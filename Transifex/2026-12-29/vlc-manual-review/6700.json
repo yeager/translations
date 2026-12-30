@@ -1,0 +1,602 @@
+[
+  {
+    "index": 6700,
+    "source": "PS muxer",
+    "previous": "PS-muxer",
+    "reviewed": "PS-muxer"
+  },
+  {
+    "index": 6701,
+    "source": "Video PID",
+    "previous": "Video-PID",
+    "reviewed": "Video-PID"
+  },
+  {
+    "index": 6702,
+    "source": "Assign a fixed PID to the video stream. The PCR PID will automatically be the video.",
+    "previous": "Tilldela videoströmmen ett fast PID. Videon blir automatiskt PCR-PID.",
+    "reviewed": "Tilldela videoströmmen ett fast PID. Videons PID används automatiskt som PCR-PID."
+  },
+  {
+    "index": 6703,
+    "source": "Audio PID",
+    "previous": "Ljud-PID",
+    "reviewed": "Ljud-PID"
+  },
+  {
+    "index": 6704,
+    "source": "Assign a fixed PID to the audio stream.",
+    "previous": "Tilldela ljudströmmen ett fast PID.",
+    "reviewed": "Tilldela ljudströmmen ett fast PID."
+  },
+  {
+    "index": 6705,
+    "source": "SPU PID",
+    "previous": "SPU-PID",
+    "reviewed": "SPU-PID"
+  },
+  {
+    "index": 6706,
+    "source": "Assign a fixed PID to the SPU.",
+    "previous": "Tilldela en fast PID till SPU.",
+    "reviewed": "Tilldela SPU ett fast PID."
+  },
+  {
+    "index": 6707,
+    "source": "PMT PID",
+    "previous": "PMT-PID",
+    "reviewed": "PMT-PID"
+  },
+  {
+    "index": 6708,
+    "source": "Assign a fixed PID to the PMT",
+    "previous": "Tilldela en fast PID till PMT",
+    "reviewed": "Tilldela PMT ett fast PID"
+  },
+  {
+    "index": 6709,
+    "source": "TS ID",
+    "previous": "TS-ID",
+    "reviewed": "TS-ID"
+  },
+  {
+    "index": 6710,
+    "source": "Assign a fixed Transport Stream ID.",
+    "previous": "Tilldela ett bestämt transportströms-ID.",
+    "reviewed": "Tilldela ett bestämt transportströms-ID."
+  },
+  {
+    "index": 6711,
+    "source": "NET ID",
+    "previous": "NET-ID",
+    "reviewed": "NET-ID"
+  },
+  {
+    "index": 6712,
+    "source": "Assign a fixed Network ID (for SDT table)",
+    "previous": "Tilldela ett bestämt nätverks-ID (för SDT-tabeller)",
+    "reviewed": "Tilldela ett fast nätverks-ID (för SDT-tabellen)"
+  },
+  {
+    "index": 6713,
+    "source": "PMT Program numbers",
+    "previous": "PMT-programnummer",
+    "reviewed": "PMT-programnummer"
+  },
+  {
+    "index": 6714,
+    "source": "Assign a program number to each PMT. This requires \"Set PID to ID of ES\" to be enabled.",
+    "previous": "Tilldela varje PMT ett programnummer. Alternativet ”Ange PID som ES-ID” måste vara aktiverat.",
+    "reviewed": "Tilldela varje PMT ett programnummer. Alternativet ”Ange PID som ES-ID” måste vara aktiverat."
+  },
+  {
+    "index": 6715,
+    "source": "Mux PMT (requires --sout-ts-es-id-pid)",
+    "previous": "Mux PMT (kräver --sout-ts-es-id-pid)",
+    "reviewed": "Mux PMT (kräver --sout-ts-es-id-pid)"
+  },
+  {
+    "index": 6716,
+    "source": "Define the pids to add to each pmt. This requires \"Set PID to ID of ES\" to be enabled.",
+    "previous": "Ange vilka PID:er som ska läggas till i varje PMT. Alternativet ”Ange PID som ES-ID” måste vara aktiverat.",
+    "reviewed": "Ange vilka PID:er som ska läggas till i varje PMT. Alternativet ”Ange PID som ES-ID” måste vara aktiverat."
+  },
+  {
+    "index": 6717,
+    "source": "SDT Descriptors (requires --sout-ts-es-id-pid)",
+    "previous": "SDT-beskrivare (kräver --sout-ts-es-id-pid)",
+    "reviewed": "SDT-beskrivare (kräver --sout-ts-es-id-pid)"
+  },
+  {
+    "index": 6718,
+    "source": "Defines the descriptors of each SDT. Thisrequires \"Set PID to ID of ES\" to be enabled.",
+    "previous": "Anger beskrivningarna för varje SDT. Alternativet ”Ange PID som ES-ID” måste vara aktiverat.",
+    "reviewed": "Anger beskrivningarna för varje SDT. Alternativet ”Ange PID som ES-ID” måste vara aktiverat."
+  },
+  {
+    "index": 6719,
+    "source": "Set PID to ID of ES",
+    "previous": "Ställ in PID till id för ES",
+    "reviewed": "Använd ES-ID som PID"
+  },
+  {
+    "index": 6720,
+    "source": "Sets PID to the ID if the incoming ES. This is for use with --ts-es-id-pid, and allows having the same PIDs in the input and output streams.",
+    "previous": "Använder inkommande ES-ID som PID. Detta används med --ts-es-id-pid och gör att in- och utströmmarna kan ha samma PID.",
+    "reviewed": "Använder inkommande ES-ID som PID. Detta används med --ts-es-id-pid och gör att in- och utströmmarna kan ha samma PID."
+  },
+  {
+    "index": 6721,
+    "source": "Data alignment",
+    "previous": "Datajustering",
+    "reviewed": "Datajustering"
+  },
+  {
+    "index": 6722,
+    "source": "Enforces alignment of all access units on PES boundaries. Disabling this might save some bandwidth but introduce incompatibilities.",
+    "previous": "Tvinga alla åtkomstenheter att ligga vid PES-gränser. Om detta inaktiveras kan viss bandbredd sparas, men inkompatibiliteter kan uppstå.",
+    "reviewed": "Tvinga alla åtkomstenheter att ligga vid PES-gränser. Om detta inaktiveras kan viss bandbredd sparas, men inkompatibiliteter kan uppstå."
+  },
+  {
+    "index": 6723,
+    "source": "Shaping delay (ms)",
+    "previous": "Formningsfördröjning (ms)",
+    "reviewed": "Utjämningsfördröjning (ms)"
+  },
+  {
+    "index": 6724,
+    "source": "Cut the stream in slices of the given duration, and ensure a constant bitrate between the two boundaries. This avoids having huge bitrate peaks, especially for reference frames.",
+    "previous": "Skär strömmen i skivor med den givna varaktigheten och säkerställ en konstant bithastighet mellan de två gränserna. På så sätt undviker man stora toppar i bithastigheten, särskilt för referensramar.",
+    "reviewed": "Dela upp strömmen i segment med angiven längd och säkerställ en konstant bithastighet mellan dem."
+  },
+  {
+    "index": 6725,
+    "source": "Use keyframes",
+    "previous": "Använd nyckelbildrutor",
+    "reviewed": "Använd nyckelbildrutor"
+  },
+  {
+    "index": 6726,
+    "source": "If enabled, and shaping is specified, the TS muxer will place the boundaries at the end of I pictures. In that case, the shaping duration given by the user is a worse case used when no reference frame is available. This enhances the efficiency of the shaping algorithm, since I frames are usually the biggest frames in the stream.",
+    "previous": "Om funktionen är aktiverad och shaping är specificerad, kommer TS-muxern att placera gränserna i slutet av I-bilderna. I det fallet är den shapingtid som användaren anger ett sämre fall som används när ingen referensram finns tillgänglig. Detta förbättrar effektiviteten hos shapingalgoritmen, eftersom I-bilderna vanligtvis är de största bilderna i strömmen.",
+    "reviewed": "Om funktionen är aktiverad och shaping är specificerad, kommer TS-muxern att placera gränserna i slutet av I-bilderna. I det fallet är den shapingtid som användaren anger ett sämre fall som används när ingen referensram finns tillgänglig. Detta förbättrar effektiviteten hos shapingalgoritmen, eftersom I-bilderna vanligtvis är de största bilderna i strömmen."
+  },
+  {
+    "index": 6727,
+    "source": "PCR interval (ms)",
+    "previous": "PCR-intervall (ms)",
+    "reviewed": "PCR-intervall (ms)"
+  },
+  {
+    "index": 6728,
+    "source": "Set at which interval PCRs (Program Clock Reference) will be sent (in milliseconds). This value should be below 100ms. (default is 70ms).",
+    "previous": "Ställ in med vilket intervall PCR (Program Clock Reference) ska skickas (i millisekunder). Detta värde bör ligga under 100 ms (standard är 70 ms).",
+    "reviewed": "Ställ in med vilket intervall PCR (Program Clock Reference) ska skickas (i millisekunder). Detta värde bör ligga under 100 ms (standard är 70 ms)."
+  },
+  {
+    "index": 6729,
+    "source": "Minimum B (deprecated)",
+    "previous": "Minimum B (föråldrad)",
+    "reviewed": "Minimum B (föråldrad)"
+  },
+  {
+    "index": 6730,
+    "source": "This setting is deprecated and not used anymore",
+    "previous": "Denna inställning är föråldrad och används inte längre",
+    "reviewed": "Denna inställning är föråldrad och används inte längre"
+  },
+  {
+    "index": 6731,
+    "source": "Maximum B (deprecated)",
+    "previous": "Maximum B (föråldrad)",
+    "reviewed": "Maximum B (föråldrad)"
+  },
+  {
+    "index": 6732,
+    "source": "Delay the DTS (decoding time stamps) and PTS (presentation timestamps) of the data in the stream, compared to the PCRs. This allows for some buffering inside the client decoder.",
+    "previous": "Fördröja DTS (avkodningstidsstämplar) och PTS (presentationstidsstämplar) för data i strömmen jämfört med PCR. Detta möjliggör en viss buffring i klientens avkodare.",
+    "reviewed": "Fördröja DTS (avkodningstidsstämplar) och PTS (presentationstidsstämplar) för data i strömmen jämfört med PCR. Detta möjliggör en viss buffring i klientens avkodare."
+  },
+  {
+    "index": 6733,
+    "source": "Crypt audio",
+    "previous": "Kryptera ljud",
+    "reviewed": "Kryptera ljud"
+  },
+  {
+    "index": 6734,
+    "source": "Crypt audio using CSA",
+    "previous": "Kryptera ljud med CSA",
+    "reviewed": "Kryptera ljud med CSA"
+  },
+  {
+    "index": 6735,
+    "source": "Crypt video",
+    "previous": "Kryptera video",
+    "reviewed": "Kryptera video"
+  },
+  {
+    "index": 6736,
+    "source": "Crypt video using CSA",
+    "previous": "Kryptera video med CSA",
+    "reviewed": "Kryptera video med CSA"
+  },
+  {
+    "index": 6737,
+    "source": "CSA Key in use",
+    "previous": "CSA-nyckel används",
+    "reviewed": "CSA-nyckel används"
+  },
+  {
+    "index": 6738,
+    "source": "CSA encryption key used. It can be the odd/first/1 (default) or the even/second/2 one.",
+    "previous": "CSA-krypteringsnyckel som används. Det kan vara den udda/första/1 (standard) eller den jämna/andra/2.",
+    "reviewed": "CSA-krypteringsnyckel som används. Det kan vara den udda/första/1 (standard) eller den jämna/andra/2."
+  },
+  {
+    "index": 6739,
+    "source": "Packet size in bytes to encrypt",
+    "previous": "Paketstorlek i byte att kryptera",
+    "reviewed": "Storlek i byte på paket som ska krypteras"
+  },
+  {
+    "index": 6740,
+    "source": "Size of the TS packet to encrypt. The encryption routines subtract the TS-header from the value before encrypting.",
+    "previous": "Storlek på TS-paketet som ska krypteras. Krypteringsrutinerna subtraherar TS-headern från värdet innan kryptering.",
+    "reviewed": "Storlek på TS-paketet som ska krypteras. Krypteringsrutinerna subtraherar TS-headern från värdet innan kryptering."
+  },
+  {
+    "index": 6741,
+    "source": "TS muxer (libdvbpsi)",
+    "previous": "TS-muxer (libdvbpsi)",
+    "reviewed": "TS-muxer (libdvbpsi)"
+  },
+  {
+    "index": 6742,
+    "source": "Multipart JPEG muxer",
+    "previous": "Multipart JPEG-muxer",
+    "reviewed": "Multipart JPEG-muxer"
+  },
+  {
+    "index": 6743,
+    "source": "Index interval",
+    "previous": "Indexintervall",
+    "reviewed": "Indexintervall"
+  },
+  {
+    "index": 6744,
+    "source": "Minimal index interval, in microseconds. Set to 0 to disable index creation.",
+    "previous": "Minsta indexintervall, i mikrosekunder. Sätt till 0 för att inaktivera indexskapande.",
+    "reviewed": "Minsta indexintervall, i mikrosekunder. Sätt till 0 för att inaktivera indexskapande."
+  },
+  {
+    "index": 6745,
+    "source": "Index size ratio",
+    "previous": "Indexets storleksförhållande",
+    "reviewed": "Förhållande för indexstorlek"
+  },
+  {
+    "index": 6746,
+    "source": "Set index size ratio. Alters default (60min content) or estimated size.",
+    "previous": "Ställ in indexstorleksförhållande. Ändrar standardstorlek (60min innehåll) eller uppskattad storlek.",
+    "reviewed": "Ställ in förhållandet för indexstorleken. Ändrar standardstorleken (60 minuters innehåll) eller den beräknade storleken."
+  },
+  {
+    "index": 6747,
+    "source": "Ogg/OGM muxer",
+    "previous": "Ogg/OGM-muxer",
+    "reviewed": "Ogg/OGM-muxer"
+  },
+  {
+    "index": 6748,
+    "source": "WAV muxer",
+    "previous": "WAV-muxer",
+    "reviewed": "WAV-muxer"
+  },
+  {
+    "index": 6749,
+    "source": "Growl Notification Plugin",
+    "previous": "Growl-meddelandetillägg",
+    "reviewed": "Growl-insticksmodul för aviseringar"
+  },
+  {
+    "index": 6750,
+    "source": "New input playing",
+    "previous": "Ny inmatning spelas upp",
+    "reviewed": "Ny inmatning spelas upp"
+  },
+  {
+    "index": 6751,
+    "source": "Now playing",
+    "previous": "Nu spelas",
+    "reviewed": "Nu spelas"
+  },
+  {
+    "index": 6752,
+    "source": "Timeout (ms)",
+    "previous": "Tidsgräns (ms)",
+    "reviewed": "Tidsgräns (ms)"
+  },
+  {
+    "index": 6753,
+    "source": "How long the notification will be displayed ",
+    "previous": "Hur länge notifieringen ska visas. ",
+    "reviewed": "Hur länge aviseringen ska visas "
+  },
+  {
+    "index": 6754,
+    "source": "Notify",
+    "previous": "Notifiera",
+    "reviewed": "Notifiera"
+  },
+  {
+    "index": 6755,
+    "source": "LibNotify Notification Plugin",
+    "previous": "Notifieringsinsticksmodul för libnotify",
+    "reviewed": "LibNotify-insticksmodul för aviseringar"
+  },
+  {
+    "index": 6756,
+    "source": "avparser packetizer",
+    "previous": "avparser paketerare",
+    "reviewed": "avparser-paketerare"
+  },
+  {
+    "index": 6757,
+    "source": "Copy packetizer",
+    "previous": "Kopiera paketerare",
+    "reviewed": "Paketerare för kopiering"
+  },
+  {
+    "index": 6758,
+    "source": "Dirac packetizer",
+    "previous": "Dirac paketering",
+    "reviewed": "Dirac-paketerare"
+  },
+  {
+    "index": 6759,
+    "source": "Flac audio packetizer",
+    "previous": "Flac-ljudpaketerare",
+    "reviewed": "Flac-ljudpaketerare"
+  },
+  {
+    "index": 6760,
+    "source": "H.264 video packetizer",
+    "previous": "H.264-videopaketerare",
+    "reviewed": "H.264-videopaketerare"
+  },
+  {
+    "index": 6761,
+    "source": "HEVC/H.265 video packetizer",
+    "previous": "HEVC/H.265-videopaketerare",
+    "reviewed": "HEVC/H.265-videopaketerare"
+  },
+  {
+    "index": 6762,
+    "source": "MLP/TrueHD parser",
+    "previous": "MLP/TrueHD-parser",
+    "reviewed": "MLP/TrueHD-parser"
+  },
+  {
+    "index": 6763,
+    "source": "MPEG4 audio packetizer",
+    "previous": "MPEG4-ljudpaketerare",
+    "reviewed": "MPEG4-ljudpaketerare"
+  },
+  {
+    "index": 6764,
+    "source": "MPEG4 video packetizer",
+    "previous": "MPEG4-videopaketerare",
+    "reviewed": "MPEG4-videopaketerare"
+  },
+  {
+    "index": 6765,
+    "source": "Sync on Intra Frame",
+    "previous": "Synkronisera vid intrabildruta",
+    "reviewed": "Synkronisera vid intrabildruta"
+  },
+  {
+    "index": 6766,
+    "source": "Normally the packetizer would sync on the next full frame. This flags instructs the packetizer to sync on the first Intra Frame found.",
+    "previous": "Normalt synkroniserar paketeraren vid nästa hela bildruta. Den här flaggan får den att synkronisera vid den första intrabildrutan som hittas.",
+    "reviewed": "Normalt synkroniserar paketeraren vid nästa hela bildruta. Den här flaggan får den att synkronisera vid den första intrabildrutan som hittas."
+  },
+  {
+    "index": 6767,
+    "source": "MPEG-I/II video packetizer",
+    "previous": "Videopaketerare för MPEG-I/II",
+    "reviewed": "Videopaketerare för MPEG-I/II"
+  },
+  {
+    "index": 6768,
+    "source": "MPEG Video",
+    "previous": "MPEG-video",
+    "reviewed": "MPEG-video"
+  },
+  {
+    "index": 6769,
+    "source": "VC-1 packetizer",
+    "previous": "VC-1-paketerare",
+    "reviewed": "VC-1-paketerare"
+  },
+  {
+    "index": 6770,
+    "source": "Bonjour services",
+    "previous": "Bonjour-tjänster",
+    "reviewed": "Bonjour-tjänster"
+  },
+  {
+    "index": 6771,
+    "source": "My Videos",
+    "previous": "Mina videor",
+    "reviewed": "Mina videor"
+  },
+  {
+    "index": 6772,
+    "source": "My Music",
+    "previous": "Min musik",
+    "reviewed": "Min musik"
+  },
+  {
+    "index": 6773,
+    "source": "Picture",
+    "previous": "Bild",
+    "reviewed": "Bild"
+  },
+  {
+    "index": 6774,
+    "source": "My Pictures",
+    "previous": "Mina bilder",
+    "reviewed": "Mina bilder"
+  },
+  {
+    "index": 6775,
+    "source": "MTP devices",
+    "previous": "MTP-enheter",
+    "reviewed": "MTP-enheter"
+  },
+  {
+    "index": 6776,
+    "source": "MTP Device",
+    "previous": "MTP-enhet",
+    "reviewed": "MTP-enhet"
+  },
+  {
+    "index": 6777,
+    "source": "Discs",
+    "previous": "Skivor",
+    "reviewed": "Skivor"
+  },
+  {
+    "index": 6778,
+    "source": "Local drives",
+    "previous": "Lokala enheter",
+    "reviewed": "Lokala enheter"
+  },
+  {
+    "index": 6779,
+    "source": "Podcast URLs list",
+    "previous": "Webbadresslista för poddsändningar",
+    "reviewed": "Webbadresslista för poddsändningar"
+  },
+  {
+    "index": 6780,
+    "source": "Enter the list of podcasts to retrieve, separated by '|' (pipe).",
+    "previous": "Ange listan över poddsändningar att hämta, avskiljda med '|' (vertikalstreck).",
+    "reviewed": "Ange vilka poddsändningar som ska hämtas, avgränsade med '|' (vertikalstreck)."
+  },
+  {
+    "index": 6781,
+    "source": "Podcasts",
+    "previous": "Poddsändningar",
+    "reviewed": "Poddsändningar"
+  },
+  {
+    "index": 6782,
+    "source": "Audio capture",
+    "previous": "Ljudfångst",
+    "reviewed": "Ljudfångst"
+  },
+  {
+    "index": 6783,
+    "source": "Audio capture (PulseAudio)",
+    "previous": "Ljudfångst (PulseAudio)",
+    "reviewed": "Ljudfångst (PulseAudio)"
+  },
+  {
+    "index": 6784,
+    "source": "Generic",
+    "previous": "Allmän",
+    "reviewed": "Allmän"
+  },
+  {
+    "index": 6785,
+    "source": "SAP multicast address",
+    "previous": "SAP-multicastadress",
+    "reviewed": "SAP-multicastadress"
+  },
+  {
+    "index": 6786,
+    "source": "The SAP module normally chooses itself the right addresses to listen to. However, you can specify a specific address.",
+    "previous": "SAP-modulen väljer normalt själv rätt adresser att lyssna på. Du kan dock ange en specifik adress.",
+    "reviewed": "SAP-modulen väljer normalt själv rätt adresser att lyssna på. Du kan dock ange en specifik adress."
+  },
+  {
+    "index": 6787,
+    "source": "SAP timeout (seconds)",
+    "previous": "SAP-tidsgräns (sekunder)",
+    "reviewed": "SAP-tidsgräns (sekunder)"
+  },
+  {
+    "index": 6788,
+    "source": "Delay after which SAP items get deleted if no new announcement is received.",
+    "previous": "Tid innan SAP-poster tas bort om inget nytt meddelande tas emot.",
+    "reviewed": "Tid innan SAP-poster tas bort om inget nytt meddelande tas emot."
+  },
+  {
+    "index": 6789,
+    "source": "Try to parse the announce",
+    "previous": "Försök att tolka annonseringen",
+    "reviewed": "Försök att tolka annonseringen"
+  },
+  {
+    "index": 6790,
+    "source": "This enables actual parsing of the announces by the SAP module. Otherwise, all announcements are parsed by the \"live555\" (RTP/RTSP) module.",
+    "previous": "Detta aktiverar riktig tolkning av annonseringarna av SAP-modulen. Annars tolkas alla annonseringar av ”live555” (RTP/RTSP)-modulen.",
+    "reviewed": "Detta aktiverar tolkning av annonserna i SAP-modulen. Annars tolkas alla annonser utan närmare analys."
+  },
+  {
+    "index": 6791,
+    "source": "SAP Strict mode",
+    "previous": "Strikt SAP-läge",
+    "reviewed": "Strikt SAP-läge"
+  },
+  {
+    "index": 6792,
+    "source": "When this is set, the SAP parser will discard some non-compliant announcements.",
+    "previous": "När detta är inställt kommer SAP-parsern att kassera vissa icke-kompatibla meddelanden.",
+    "reviewed": "När detta är inställt kommer SAP-parsern att kassera vissa icke-kompatibla meddelanden."
+  },
+  {
+    "index": 6793,
+    "source": "SAP",
+    "previous": "SAP",
+    "reviewed": "SAP"
+  },
+  {
+    "index": 6794,
+    "source": "Network streams (SAP)",
+    "previous": "Nätverksströmmar (SAP)",
+    "reviewed": "Nätverksströmmar (SAP)"
+  },
+  {
+    "index": 6795,
+    "source": "SDP Descriptions parser",
+    "previous": "Parser för SDP-beskrivningar",
+    "reviewed": "Parser för SDP-beskrivningar"
+  },
+  {
+    "index": 6796,
+    "source": "Session",
+    "previous": "Session",
+    "reviewed": "Session"
+  },
+  {
+    "index": 6797,
+    "source": "Tool",
+    "previous": "Verktyg",
+    "reviewed": "Verktyg"
+  },
+  {
+    "index": 6798,
+    "source": "Video capture",
+    "previous": "Videofångst",
+    "reviewed": "Videofångst"
+  },
+  {
+    "index": 6799,
+    "source": "Video capture (Video4Linux)",
+    "previous": "Videofångst (Video4Linux)",
+    "reviewed": "Videofångst (Video4Linux)"
+  }
+]
