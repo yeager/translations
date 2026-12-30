@@ -222,7 +222,10 @@ with (r/'categories-third.tsv').open() as f:
 with (r/'world-labels.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);names[src[i].msgid]=v
-selected=[e for e in src[:2770] if e.msgid not in skip]
+with (r/'calendar-npc.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v
+selected=[e for e in src[:2870] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
