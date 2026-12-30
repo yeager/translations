@@ -1,0 +1,43 @@
+id	nyckel	kinesiska	engelska	svenska
+238900110	space_media_names.description	"恢复英文媒体文件名的单词间隔，保留原字符、序号和扩展名。
+
+只插入空格，不改任何字符。以下几类不拆：撇号缩写（`Couldn't`、`Year's`）、全大写缩写
+（`POV`、`CIM`）与紧挨数字的全大写编号（`SPANKPH6`、`ASMR4K`）、网站域名及紧跟的编号
+（`xvideos.com_abcdefgh`）、Pornhub viewkey 与十六进制编号（`ph5f8a9bcdef12345`）。
+混入西里尔形近字母的词（`withсum`）按拉丁字母算切点，原字符照旧保留。
+
+`--recompute-batch` 按修正后的分词重算一个已执行批次：对日志里每条的原名重新分词，
+与现名不同的行写成复核 CSV，交给 `--apply --review-csv` 执行。
+"	"Restore word spacing in English media file names, keeping the original characters, numbering and extension.
+
+Only inserts spaces and never changes a character. These are not split: apostrophe contractions (`Couldn't`, `Year's`), all-caps abbreviations (`POV`, `CIM`) and all-caps IDs next to digits (`SPANKPH6`, `ASMR4K`), site domains and the ID right after them (`xvideos.com_abcdefgh`), Pornhub viewkeys and hex IDs (`ph5f8a9bcdef12345`). Words mixing in Cyrillic look-alike letters (`withсum`) are cut as Latin letters; the original characters stay.
+
+`--recompute-batch` recomputes an applied batch with the corrected word splitting: each original name in the log is split again, and rows that differ from the current name go into a review CSV for `--apply --review-csv`.
+"	"Återställ mellanrum mellan ord i engelska mediefilnamn och behåll originaltecken, numrering och filändelse.
+
+Endast mellanslag läggs till och inga tecken ändras. 
+Följande delas inte upp: sammandragningar med apostrof (`Couldn't`, `Year's`), förkortningar med versaler (`POV`, `CIM`) och ID:n med versaler intill siffror (`SPANKPH6`, `ASMR4K`), 
+webbdomäner och ID:t direkt efter dem (`xvideos.com_abcdefgh`), Pornhub-nycklar och hex-ID:n (`ph5f8a9bcdef12345`). 
+Ord med kyrilliska tecken som liknar latinska (`withсum`) delas som latinska ord. Originaltecknen behålls.
+
+`--recompute-batch` räknar om en tillämpad omgång med korrigerad ordindelning. 
+Varje ursprungligt namn i loggen delas igen och rader som skiljer sig från nuvarande namn läggs i en gransknings-CSV för `--apply --review-csv`.
+"
+238900111	space_media_names.charactersChanged	英文分词改变了内容字符	English word splitting changed the content characters	Engelsk ordindelning ändrade innehållets tecken
+238900112	space_media_names.directoryOffline	目录不在在线馆藏来源内	The directory is not in an online collection storage	Katalogen finns inte på någon ansluten lagringsplats för samlingen
+238900113	space_media_names.unverifiedNoPlan	来源 {{location}} 的挂载改名无法核验云端结果，不出分词计划	Renames on the {{location}} mount cannot be verified in the cloud; no splitting plan was made	Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Ingen delningsplan skapades.
+238900114	space_media_names.targetClash	分词目标重名或路径过长	A split target name is duplicated or the path is too long	Ett målnamn efter uppdelningen förekommer flera gånger eller så är sökvägen för lång
+238900115	space_media_names.skipGone	已不在库	No longer in the library	Finns inte längre i biblioteket
+238900116	space_media_names.skipRenamed	文件名已不是批次写下的名字	The file name is no longer the one the batch wrote	Filnamnet är inte längre det som omgången skrev
+238900117	space_media_names.skipOutsideRoot	不在 --root 指定的目录	Not in the directory given by --root	Inte i katalogen som --root anger
+238900118	space_media_names.recomputed	按修正后的分词重算	Recomputed with corrected word splitting	Räknades om med korrigerad ordindelning
+238900119	space_media_names.recomputeBatchHelp	已执行的分词批次日志；只出重算计划，不能与 --apply 同用	Log of an applied word-splitting batch; only plans the recompute and cannot be combined with --apply	Logg för en tillämpad ordindelningsomgång. Omräkningen skapar bara en plan och kan inte kombineras med --apply.
+238900120	space_media_names.recomputeNoApply	--recompute-batch 只出计划；执行用 --apply --review-csv	--recompute-batch only plans; apply with --apply --review-csv	--recompute-batch skapar bara en plan. Tillämpa med --apply --review-csv.
+238900121	space_media_names.applyNeedsReview	--apply 必须给 --review-csv，消费已冻结的原名与目标名	--apply requires --review-csv with the frozen original and target names	--apply kräver --review-csv med låsta original- och målnamn
+238900122	space_media_names.fileOffline	英文文件名不在在线馆藏来源内	The English file name is not in an online collection storage	Det engelska filnamnet finns inte på någon ansluten lagringsplats för samlingen
+238900123	space_media_names.unverifiedNotRun	来源 {{location}} 的挂载改名无法核验云端结果，整批未执行	Renames on the {{location}} mount cannot be verified in the cloud; the batch was not run	Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Omgången kördes inte.
+238900124	space_media_names.reviewStale	英文文件名复核已失效	The English file name review is out of date	Granskningen av det engelska filnamnet är inaktuell
+238900125	space_media_names.outsideRoot	英文分词只能在指定目录内改名	English word splitting can only rename inside the given directory	Engelsk ordindelning kan bara byta namn inom den angivna katalogen
+238900126	space_media_names.reviewCharactersChanged	英文文件名复核改变了内容字符	The English file name review changed the content characters	Granskningen av det engelska filnamnet ändrade innehållets tecken
+238900127	space_media_names.fileChanged	英文文件体积或类型变化	The English file's size or type changed	Storleken eller typen för filen med det engelska namnet ändrades
+238900128	space_media_names.verifyFailed	英文文件名核验失败	English file name check failed	Kontrollen av det engelska filnamnet misslyckades
