@@ -79,8 +79,7 @@ rows, within the same run.
 "	"Återställ en hel omgång automatiskt inskrivna resultat (ADR-0052).
 
 Vilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert` och används även av
-granskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet
-hanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.
+granskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet hanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.
 
     revert_auto_landing.py --source auto:follow-creator
     revert_auto_landing.py --source auto:performer-alias
@@ -99,13 +98,12 @@ hanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.
     revert_auto_landing.py --source upgrade:javdb-actor-records
     revert_auto_landing.py --source upgrade:source-resolution-tags
 
-Som standard listas bara planen. `--apply` kräver även `--backup`,
-och filerna raderas efter databasposterna under samma körning.
+Som standard listas bara planen. `--apply` kräver även `--backup`, och filerna raderas efter databasposterna under samma körning.
 "
 238901666	adopt_dependency_bump.ocrRuntime	OCR 独立 Python 依赖	isolated OCR Python dependencies	Isolerade Python-beroenden för OCR
 238901667	adopt_dependency_bump.stepPreflight	提交后预检（工作树根目录，PowerShell 7）：{{command}}	After committing, preflight (worktree root, PowerShell 7): {{command}}	Efter incheckning, förkontroll (arbetskatalogens rot, PowerShell 7): {{command}}
 238901668	adopt_dependency_bump.stepTest	测试：{{command}}	Test: {{command}}	Test: {{command}}
-238901669	adopt_dependency_bump.stepDeliver	交付：推送工作者分支并创建交付 PR，核对当前提交的 CI；ready 后由协调者 integrate	Deliver: push the worker branch, open a delivery PR and check CI for the current commit; after ready, the coordinator runs integrate	Leverera genom att pusha arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.
+238901669	adopt_dependency_bump.stepDeliver	交付：推送工作者分支并创建交付 PR，核对当前提交的 CI；ready 后由协调者 integrate	Deliver: push the worker branch, open a delivery PR and check CI for the current commit; after ready, the coordinator runs integrate	Leverera genom att skicka upp arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.
 238901670	adopt_dependency_bump.commandFailed	"{{command}} 退出码 {{code}}
 {{detail}}"	"{{command}} exit code {{code}}
 {{detail}}"	"{{command}} avslutningskod {{code}}
