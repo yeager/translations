@@ -1,0 +1,38 @@
+Juridisk person (privatperson eller näringsverksamhet)
+Gårds- och brukningsnummer
+<emphasis role="strong">Funktionella krav på klass</emphasis>
+Funktionella krav på <emphasis>klass</emphasis>
+2.4.4
+För att en <emphasis>klass</emphasis> ska kunna tilldelas en <emphasis>mapp</emphasis> måste den ligga på den nedersta nivån i klasshierarkin.
+Obligatoriskt för ärendearkiv.
+2.4.5
+Om värdet i <emphasis>klass</emphasis> är registrerat som avslutat (avsluttetDato) ska det inte vara möjligt att tilldela <emphasis>klassen</emphasis> nya <emphasis>mappar</emphasis>.
+Obligatoriskt om det är möjligt att avsluta klasser.
+2.4.6
+Endast auktoriserad personal får skapa klasser. Andra användare kan ges tillstånd att skapa klasser.
+Mapp
+En mapp grupperar dokument som på något sätt hör samman.
+Noark 5 möjliggör en flexibel användning av mappar. Anledningen är att dokument som tas emot och skapas i de flesta typer av system ska kunna passas in i kärnan.
+Ett <emphasis>ärende</emphasis> i Noark-4 motsvarar en särskild mapptyp i Noark 5, nämligen <emphasis>ärendemapp</emphasis>. Om ett system baserat på Noark 5 endast ska användas för ärendearkiv går det bra att använda begreppet ”ärende” i alla användargränssnitt, på samma sätt som i Noark-4. I denna standard är dock mapp den allmänna beteckningen för arkivenheten på denna nivå.
+<emphasis role="strong">Begreppsmässig modell för *mapp*</emphasis>
+<imageobject> <imagedata fileref="./media/uml-mappestrukturen-diagram.png" width="100.0%"/> </imageobject>
+<emphasis role="strong">Mapp</emphasis>
+Utgångspunkten för alla mapptyper i Noark 5 är metadata i en <emphasis>mapp</emphasis>. Den innehåller vissa grundläggande metadata, men alla är inte obligatoriska. Vissa specialiserade system behöver ytterligare metadata. Detta kan lösas antingen med <emphasis>verksamhetsspecifika metadata</emphasis> eller genom att skapa andra specialiserade mapptyper med utgångspunkt i mapp eller ärendemapp.
+<emphasis role="strong">Undermapp</emphasis>
+En mapp kan innehålla en eller flera undermappar (specificerat som en självrelation i <emphasis>mapp</emphasis>). Arv från en klass går alltid till mappen på den högsta nivån. Om mappnivån består av flera nivåer ska registreringar endast kunna knytas till den lägsta nivån. En mapp kan alltså inte innehålla både andra mappar och registreringar.
+<emphasis role="strong">Ärendemapp</emphasis>
+Dokument som omfattas av journalföringsskyldighet ska alltid läggas i specialiseringen <emphasis>Ärendemapp</emphasis>, och dessa ärendemappar ska alltid vara knutna till en klass. Mapparna ska också ha en referens till vilken arkivdel de tillhör, även om detta kan härledas från kopplingen till klass och klassificeringssystem. Ärendemappen innehåller metadata från <emphasis>mapp</emphasis> utöver egna metadata. En ärendemapp är bakåtkompatibel med ett ärende i Noark-4 men har en del nya metadata.
+För ärendearkiv är det obligatoriskt att använda en ärendemapp.
+<emphasis role="strong">Mötesmapp</emphasis>
+Dokument som produceras i samband med återkommande möten bör samlas i <emphasis>Mötesmappar</emphasis>. Detta är främst aktuellt för kommunala nämndmöten, styrelsemöten, ledningsmöten och liknande där flera mötesärenden behandlas vid varje möte. Enstaka mötesprotokoll och liknande från möten som hålls i samband med ärenden i den löpande handläggningen kan lika gärna arkiveras i den aktuella ärendemappen.
+Metadata för mötesdeltagare grupperas med metadata för mötesmapp.
+<emphasis role="strong">Strukturella krav på mapp</emphasis>
+Strukturella krav på <emphasis>mapp</emphasis>
+2.5.1
+En <emphasis>mapp</emphasis> ska kunna vara av olika typ.
+<emphasis>Detta löses i den begreppsmässiga modellen genom specialisering</emphasis>.
+2.5.2
+En <emphasis>mapp</emphasis> som innehåller <emphasis>journalposter</emphasis> ska vara en <emphasis>ärendemapp</emphasis>.
+2.5.3
+En <emphasis>mapp</emphasis> som innehåller mötesregistreringar bör vara en <emphasis>mötesmapp</emphasis>
+2.5.4
