@@ -1,0 +1,11 @@
+Här söker po4a efter den första raden som matchar C<< <section> >> efter raden som matchar C<About this document> i översättningen. Tillägget läggs till B<before> den raden eftersom vi har angett en I<beginboundary>, det vill säga en gräns som markerar början på nästa avsnitt. Rubrikraden anger alltså att tillägget ska placeras efter avsnittet som innehåller C<About this document> och att ett avsnitt börjar med en rad som innehåller taggen C<< <section> >>. Detta motsvarar föregående exempel eftersom det du vill är att lägga till tillägget antingen efter C<< </section> >> eller före C<< <section> >>.
+  <placeholder type=\"footnote\" id=\"0\"/>
+Du kan också ställa in infogningsläget I<mode> till värdet C<before>, med en liknande semantik: genom att kombinera C<mode=before> med en C<endboundary> kommer tillägget att placeras precis B<after> den matchade gränsen, det vill säga den sista potentiella gränsen före C<position>. Genom att kombinera C<mode=before> med en C<beginboundary> kommer tillägget att placeras precis B<before> den matchade gränsen, det vill säga den sista potentiella gränsen före C<position>.
+Argumentet I<attributlista> är en kommaseparerad lista som innehåller information om översättningsbara argument.  Denna lista innehåller antingen siffror, för att definiera positionsparametrar, eller namngivna attribut.
+Argumentet I<attributlista> är en kommaseparerad lista som innehåller information om översättningsbara argument.  Denna lista innehåller antingen siffror, för att definiera positionsparametrar, eller namngivna attribut.  Det första attributet är stilnamnet, det kommer inte att översättas.
+Argumentet I<parameters> är en uppsättning av [] (för att ange ett valfritt
+argument) eller {} (för att ange ett obligatoriskt argument).
+Du kan placera ett understreck (_) mellan dessa parenteser för att ange att
+parametern måste översättas. Till exempel:
+% po4a: command *chapter [_]{_}
+När det gäller kommandona kan I<env> föregås av ett plustecken (+) för att ange att kommandot \begin måste översättas med alla dess argument.
