@@ -112,7 +112,14 @@ with (r/'interface.tsv').open() as f:
 with (r/'status.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;names[src[int(i)].msgid]=v.replace('\\n','\n')
-selected=[e for e in src[:714] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description')]
+with (r/'techniques.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,n,d=row;i=int(i)
+  names[src[i].msgid]=d;names[src[i+1].msgid]=n
+with (r/'techniques-extra.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;names[src[int(i)].msgid]=v
+selected=[e for e in src[:842] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description','blade','blade_description','bomb','bomb_description','bullet','bullet_description')]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:

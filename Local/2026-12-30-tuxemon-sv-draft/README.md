@@ -1,6 +1,6 @@
 # Tuxemon – svensk lokalisering
 
-Källrevisionen anges i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 579 har svenska förslag. Övriga är tomma. review.tsv visar källtext och förslag för föremål, typbär, konstverk, mat, analysverktyg, teknikhandböcker, moduler, transformationsföremål, gränssnitt, statusnamn och stridstexter med tillhörande beskrivningar.
+Källrevisionen anges i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 579 har svenska förslag. Övriga är tomma. review.tsv visar källtext och förslag för föremål, typbär, konstverk, mat, analysverktyg, teknikhandböcker, moduler, transformationsföremål, gränssnitt, statusnamn, stridstexter och tekniknamn med tillhörande beskrivningar.
 
 Källfilen innehåller tre dubblerade nycklar. Två har motstridiga engelska värden. source-collisions.json dokumenterar dem. I utkastet finns varje nyckel en gång och kollisionsfallen är oöversatta. Källprojektet behöver reda ut de motstridiga nycklarna.
 
@@ -9,3 +9,5 @@ msgfmt passerade för den genererade katalogen. l10n-lint passerade för de 579 
 Hosted Weblate svarade med HTTP 429 vid kontrollen. Ingen uppladdning eller PR gjordes. Katalogen är ett pågående lokalt utkast.
 
 check-placeholders.py kontrollerar dynamiska fält och radbrytningar i de översatta posterna.
+
+Vissa källnycklar, däribland tvetydiga dubbletter, saknar fortfarande förslag.
