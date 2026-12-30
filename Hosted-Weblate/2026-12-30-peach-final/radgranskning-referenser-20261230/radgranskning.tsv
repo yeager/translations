@@ -1,0 +1,80 @@
+id	nyckel	kinesiska	engelska	svenska
+238901864	check_reference_updates.sha256Mismatch	拒绝接受：线上 SHA-256 与 --expected-sha256 不一致	Refused: the live SHA-256 does not match --expected-sha256	Avvisat: aktuell SHA-256 matchar inte --expected-sha256
+238901865	check_reference_updates.revisionMismatch	拒绝接受：线上 revision 与 --expected-revision 不一致	Refused: the live revision does not match --expected-revision	Avvisat: aktuell revision matchar inte --expected-revision
+238901866	check_reference_updates.helpCheck	只读检查上游是否变化	Check read-only whether upstream changed	Kontrollera skrivskyddat om uppströmskällan ändrats
+238901867	check_reference_updates.helpCadence	只查这一档；缺省查 manual 以外的全部	Only check this cadence; by default checks everything except manual	Kontrollera bara den här frekvensen. Som standard kontrolleras alla utom manual.
+238901868	check_reference_updates.helpDiff	有本机缓存的旧文时显示差异	Show the diff when this machine has the old text cached	Visa skillnaden när den gamla texten finns i lokal cache
+238901869	check_reference_updates.helpAccept	人工审阅后更新登记，并把线上原文写进本机缓存	After a human review, update the entry and write the live text to the local cache	Uppdatera posten efter manuell granskning och skriv aktuell text till lokal cache
+238901870	check_reference_updates.refNotUnique	{{label}} 无法唯一解析 {{ref}}	{{label}} cannot resolve {{ref}} uniquely	{{label}} kan inte entydigt lösa {{ref}}
+238901871	check_reference_updates.pinCount	{{id}} 在 {{manifest}} 里应恰好钉住一个 sha，实际 {{count}} 个	{{id}} should pin exactly one sha in {{manifest}}, but there are {{count}}	{{id}} ska ange exakt en SHA i {{manifest}}, men antalet är {{count}}
+238901872	check_reference_updates.duplicateId	来源 id 重复：{{id}}	Duplicate source id: {{id}}	Dubbelt käll-ID: {{id}}
+238901873	check_reference_updates.revisionNotFull	{{id}} 的 Git revision 不是完整 40 位提交	The Git revision of {{id}} is not a full 40-character commit	Git-revisionen för {{id}} är inte ett fullständigt inchecknings-ID på 40 tecken
+238901874	check_reference_updates.badCadence	{{id}} 的 cadence 必须是 {{cadences}} 之一	The cadence of {{id}} must be one of {{cadences}}	Frekvensen för {{id}} måste vara en av {{cadences}}
+238901875	check_reference_updates.volatileManual	{{id}} 每次取回都不同又没有 Git revision，只能是 manual	{{id}} differs on every fetch and has no Git revision, so it can only be manual	{{id}} skiljer sig vid varje hämtning och saknar Git-revision, så den kan bara kontrolleras manuellt
+238901876	check_reference_updates.pinInvalid	钉住的依赖登记有误：{{error}}	A pinned dependency entry is invalid: {{error}}	En låst beroendepost är ogiltig: {{error}}
+238901877	check_reference_updates.error	错误：{{problem}}	Error: {{problem}}	Fel: {{problem}}
+238901878	check_reference_updates.unknownSource	未知来源：{{source}}	Unknown source: {{source}}	Okänd källa: {{source}}
+238901879	check_reference_updates.pinMoved	"上游已前移：{{id}}
+  钉住 {{pinned}}，上游 {{live}}
+  差异 {{compare}}"	"Upstream moved on: {{id}}
+  pinned {{pinned}}, upstream {{live}}
+  diff {{compare}}"	"Uppströms har ändrats: {{id}}
+  låst {{pinned}}, uppströms {{live}}
+  jämförelse {{compare}}"
+238901880	check_reference_updates.pinUnchanged	未变化：{{id}}，钉住的就是上游 {{live}}	Unchanged: {{id}}, the pin is upstream {{live}}	Oförändrat: {{id}}, den låsta revisionen är samma som uppströmskällans {{live}}
+238901881	check_reference_updates.sourceChanged	"有更新：{{id}}
+  SHA-256 {{pinned}} -> {{live}}"	"Updated: {{id}}
+  SHA-256 {{pinned}} -> {{live}}"	"Ändring: {{id}}
+  SHA-256 {{pinned}} -> {{live}}"
+238901882	check_reference_updates.revisionMovedSuffix	，内容相同，revision 已前移到 {{revision}}	; same content, revision moved to {{revision}}	, samma innehåll, revisionen har gått vidare till {{revision}}
+238901883	check_reference_updates.revisionSuffix	，revision {{revision}}	, revision {{revision}}	, revision {{revision}}
+238901884	check_reference_updates.sourceUnchanged	未变化：{{id}}，SHA-256 {{sha256}}{{suffix}}	Unchanged: {{id}}, SHA-256 {{sha256}}{{suffix}}	Oförändrat: {{id}}, SHA-256 {{sha256}}{{suffix}}
+238901885	check_reference_updates.unknownAcceptSource	未知来源：{{source}}；钉住的依赖改清单升级，不走 accept	Unknown source: {{source}}; pinned dependencies are upgraded in their manifest, not through accept	Okänd källa: {{source}}. Låsta beroenden uppgraderas i manifestet, inte via accept.
+238901886	check_reference_updates.locked	已锁定 {{id}}；这一步没有修改任何 Peach 实现。	Locked {{id}}; this step did not change any Peach implementation.	Låste {{id}}. Steget ändrade ingen Peach-implementation.
+238901887	check_reference_updates.failed	检查失败：{{error}}	Check failed: {{error}}	Kontrollen misslyckades: {{error}}
+238901888	check_reference_updates.description	"检查登记的参考来源有没有变化，仓库里不存第三方原文。
+
+每个来源按 `cadence` 分档：`weekly` 是 Peach 代码直接消费或逐字复制的上游，随每周
+Dependabot 接管一起查；`monthly` 是设计准则与算法参考；`quarterly` 是同类产品 README，
+留给成轮调研；`manual` 只在 `--source` 点名时查。`volatile` 标记每次取回字节都不同的
+网页，这类来源只认 Git revision。`pins` 是按 40 位 sha 钉在清单里的运行依赖，
+Dependabot 推不动，由这里报出上游是否前移。逐行对照用的原文只缓存在本机 Peach 数据目录，
+作者要求退出的来源一律跳过。
+"	"Check whether registered reference sources changed; the repository stores no third-party text.
+
+Each source is tiered by `cadence`: `weekly` covers upstreams that Peach code consumes directly or copies verbatim,
+checked together with the weekly Dependabot updates; `monthly` covers design guidelines and algorithm references;
+`quarterly` covers READMEs of similar products, left for full research rounds; `manual` is checked only when named
+with `--source`. `volatile` marks web pages whose fetched bytes differ every time; these sources are matched only by
+Git revision. `pins` are runtime dependencies pinned in the manifest by 40-character sha, which Dependabot cannot
+bump; this script reports whether their upstream has moved ahead. Old text for line-by-line comparison is cached only
+in the local Peach data directory, and sources whose authors opted out are always skipped.
+"	"Kontrollera om registrerade referenskällor ändrats. Kodförrådet lagrar ingen tredjepartstext.
+
+Varje källa har en nivå enligt `cadence`. `weekly` täcker uppströmskällor som Peach använder direkt
+eller kopierar ordagrant och kontrolleras med veckans Dependabot-uppdateringar. `monthly` täcker
+designriktlinjer och algoritmreferenser. `quarterly` täcker liknande produkters README-filer och
+sparas till fullständiga researchomgångar. `manual` kontrolleras bara med `--source`. `volatile`
+markerar webbsidor vars byte skiljer sig vid varje hämtning. De matchas bara efter Git-revision.
+`pins` är körberoenden låsta i manifestet med en 40 tecken lång sha, som Dependabot inte kan höja.
+Skriptet rapporterar om uppströmskällan gått vidare. Gammal text för radjämförelse cachas bara i den lokala Peach-datakatalogen, och källor vars författare valt bort detta hoppas alltid över.
+"
+238901889	check_reference_updates.helpLicense	许可文件变了时必填：新许可的 SPDX 标识，没有就写 `NONE`	Required when the license file changed: the new SPDX identifier, or NONE when there is none	Krävs när licensfilen ändrats: den nya SPDX-identifieraren, eller `NONE` om ingen finns
+238901890	check_reference_updates.badId	来源 id 只能用小写字母、数字、点和连字符：{{id}}	Source ids may only use lowercase letters, digits, dots and hyphens: {{id}}	Käll-ID:n får bara använda små bokstäver, siffror, punkter och bindestreck: {{id}}
+238901891	check_reference_updates.unknownFields	{{id}} 有未知字段：{{fields}}	{{id}} has unknown fields: {{fields}}	{{id}} har okända fält: {{fields}}
+238901892	check_reference_updates.snapshotField	{{id}} 还有 snapshot 字段；仓库不再存第三方原文，自己写的取证笔记改用 note	{{id}} still has a snapshot field; the repository no longer stores third-party text, so our own evidence notes use note	{{id}} har fortfarande ett snapshot-fält. Kodförrådet lagrar inte längre tredjepartstext, så egna underlagsanteckningar använder note.
+238901893	check_reference_updates.noteMissing	{{id}} 的笔记不存在：{{path}}	The note of {{id}} does not exist: {{path}}	Anteckningen för {{id}} finns inte: {{path}}
+238901894	check_reference_updates.badSha256	{{id}} 的 sha256 不是 64 位十六进制	The sha256 of {{id}} is not 64 hexadecimal characters	SHA-256 för {{id}} består inte av 64 hexadecimala tecken
+238901895	check_reference_updates.volatileSha256	{{id}} 每次取回都不同，不能登记 sha256	{{id}} differs on every fetch and cannot record a sha256	{{id}} skiljer sig vid varje hämtning och kan inte ha en lagrad SHA-256
+238901896	check_reference_updates.baselineMissing	{{id}} 没有登记 sha256；只有 manual 来源可以缺基线	{{id}} has no sha256; only manual sources may lack a baseline	{{id}} saknar SHA-256. Bara manuella källor får sakna baslinje.
+238901897	check_reference_updates.licenseMissing	{{id}} 没有登记许可；核不到写 `NOASSERTION`，仓库没有许可文件写 `NONE`	{{id}} has no license entry; write NOASSERTION when it cannot be verified, or NONE when the repository has no license file	{{id}} saknar licenspost. Skriv `NOASSERTION` om den inte kan verifieras eller `NONE` om kodförrådet saknar licensfil.
+238901898	check_reference_updates.licenseFileMissing	{{id}} 是 GitHub 来源，须登记该 revision 的许可文件（没有许可文件写 null）	{{id}} comes from GitHub and must record the license file at its revision (null when there is none)	{{id}} kommer från GitHub och måste registrera licensfilen vid sin revision (null om ingen finns)
+238901899	check_reference_updates.licenseFileInvalid	{{id}} 的许可文件须有 path 与 40 位 blob	The license file of {{id}} needs a path and a 40-character blob	Licensfilen för {{id}} behöver en sökväg och ett 40 tecken långt blob-ID
+238901900	check_reference_updates.optedOutFields	{{id}} 已退出跟踪，只保留 id、name、url、opted_out，实际多出 {{fields}}	{{id}} opted out and keeps only id, name, url and opted_out; extra fields: {{fields}}	{{id}} har valt bort spårning och behåller bara id, name, url och opted_out. Extra fält: {{fields}}
+238901901	check_reference_updates.optedOutRepo	{{id}} 与已退出跟踪的 {{opted_out}} 是同一仓库，不能再登记	{{id}} is the same repository as {{opted_out}}, which opted out, and cannot be registered again	{{id}} är samma kodförråd som {{opted_out}}, som valt bort spårning, och får inte registreras igen
+238901902	check_reference_updates.optedOut	{{id}} 的作者已要求退出跟踪（{{issue}}），不检查也不接受	The author of {{id}} asked to stop tracking ({{issue}}); it is neither checked nor accepted	Författaren till {{id}} bad att spårningen skulle upphöra ({{issue}}). Källan kontrolleras eller godkänns inte.
+238901903	check_reference_updates.compare	  对比 {{url}}	  compare {{url}}	  jämför {{url}}
+238901904	check_reference_updates.licenseChanged	  许可文件变了：登记 {{license}}，线上 {{file}}；确认新许可后用 accept --license 记录	  License file changed: recorded {{license}}, live {{file}}; record the new license with accept --license after checking it	  Licensfilen ändrades: registrerad {{license}}, aktuell {{file}}. Registrera den nya licensen med accept --license efter kontroll.
+238901905	check_reference_updates.noBaseline	  本机没有与登记哈希一致的旧文缓存，只能看哈希和链接	  No cached old text on this machine matches the recorded hash; only the hash and links are available	  Ingen gammal cachad text på den här datorn matchar registrerad hash. Bara hash och länkar finns.
+238901906	check_reference_updates.licenseNeeded	拒绝接受：许可文件变了，须用 --license 写明新许可	Refused: the license file changed; name the new license with --license	Nekad: licensfilen ändrades. Ange den nya licensen med --license.
+238901907	check_reference_updates.noCache	提示：没有找到 Peach 数据目录，本机缓存未写入；登记照常更新	Note: no Peach data directory found, so the local cache was not written; the entry is still updated	Obs: ingen Peach-datakatalog hittades, så lokal cache skrevs inte. Posten uppdateras ändå.
