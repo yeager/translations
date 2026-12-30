@@ -1,0 +1,54 @@
+id	nyckel	kinesiska	engelska	svenska
+238901557	seed_pack.exportHelp	从本机账本导出种子包	Export a seed pack from this device's database	Exportera ett grunddatapaket från enhetens databas
+238901558	seed_pack.dbHelp	账本路径	Database path	Databassökväg
+238901559	seed_pack.versionHelp	包版本号，也是批次号的后半段；默认当天日期	Pack version, also the second half of the batch ID; defaults to today's date	Paketversion, även andra delen av omgångs-ID:t. Som standard dagens datum.
+238901560	seed_pack.outHelp	公共包路径；私人导出须显式指定仓库外路径	Public pack path; private exports must name a path outside the repository	Sökväg till offentligt paket. Privata exporter måste ange en sökväg utanför kodförrådet.
+238901561	seed_pack.previousHelp	继承累计撤销的上一份包；缺省读取现有输出文件	Previous pack whose cumulative withdrawals are inherited; defaults to the existing output file	Föregående paket vars samlade återkallelser ska föras vidare. Som standard läses den befintliga utdatafilen.
+238901562	seed_pack.revisionHelp	格式 2 的单调修订号；缺省由上一包递增	Monotonic revision for format 2; defaults to the previous pack plus one	Monotont ökande revisionsnummer för format 2. Som standard föregående pakets nummer plus ett.
+238901563	seed_pack.withdrawalsHelp	已复核的显式撤销 JSON 数组，原样继承历史撤销	Reviewed JSON array of explicit withdrawals; historical withdrawals are inherited as is	Granskad JSON-array med uttryckliga återkallelser. Tidigare återkallelser förs vidare oförändrade.
+238901564	seed_pack.importHelp	把种子包补进本机账本	Add a seed pack to this device's database	Lägg till ett grunddatapaket i enhetens databas
+238901565	seed_pack.packHelp	种子包路径	Seed pack path	Sökväg till grunddatapaket
+238901566	seed_pack.validateHelp	只校验种子包，不打开账本	Only validate the seed pack, without opening the database	Validera bara grunddatapaketet utan att öppna databasen
+238901567	seed_pack.withdrawalsNotArray	撤销输入必须是 JSON 数组	Withdrawal input must be a JSON array	Indata för återkallelser måste vara en JSON-array
+238901568	seed_pack.versionNotNewer	种子版本 {{version}} 必须比现有文件的 {{current}} 新：永久导入历史拒绝同版本的不同内容；换一个新版本串再导	Seed version {{version}} must be newer than the existing file's {{current}}: the permanent import history rejects different content under the same version; export again with a new version string	Grunddataversion {{version}} måste vara nyare än den befintliga filens {{current}}. Importhistoriken avvisar annat innehåll under samma version. Exportera igen med en ny versionssträng.
+238901569	seed_pack.dryRun	dry-run；确认无误后加 --apply --backup <路径>	dry-run; when it looks right, add --apply --backup <path>	provkörning. Lägg till --apply --backup <path> när det ser rätt ut.
+238901570	seed_pack.description	"实体事实种子包的导出与导入（ADR-0073）。
+
+    seed_pack.py export --version 2026-10-23.1
+    seed_pack.py validate
+    seed_pack.py import
+    seed_pack.py import --apply --backup peach-data/database/ledger.pre-seed-<时间戳>.db
+
+`export` 只读账本，默认写入应用资源的 `resources/seed/entities.json`，由维护者复核并随版本分发；
+格式 2 保留来源置信度、继承累计显式撤销，用内容摘要绑定版本与导入任务。内容变化须推进版本与修订，
+同一版本的不同内容或回退修订被拒绝。`validate` 只校验包，不打开账本。`import` 默认 dry-run，只报会补多少；
+`--apply` 必须同时给 `--backup`。撤回：`revert_auto_landing.py --source auto:seed`。
+"	"Export and import of entity fact seed packs (ADR-0073).
+
+    seed_pack.py export --version 2026-10-23.1
+    seed_pack.py validate
+    seed_pack.py import
+    seed_pack.py import --apply --backup peach-data/database/ledger.pre-seed-<timestamp>.db
+
+`export` only reads the database and by default writes to the app resource
+`resources/seed/entities.json`, which a maintainer reviews and ships with the release; format 2
+keeps source confidence, inherits cumulative explicit revocations, and binds the version and import
+task with a content digest. Changed content must advance the version and revision; different content
+under the same version, or a rolled-back revision, is rejected. `validate` only checks the pack,
+without opening the database. `import` is dry-run by default and only reports how much it would fill
+in; `--apply` requires `--backup` as well. To revert: `revert_auto_landing.py --source auto:seed`.
+"	"Export och import av grunddatapaket med entitetsfakta (ADR-0073).
+
+    seed_pack.py export --version 2026-10-23.1
+    seed_pack.py validate
+    seed_pack.py import
+    seed_pack.py import --apply --backup peach-data/database/ledger.pre-seed-<timestamp>.db
+
+`export` läser bara databasen och skriver som standard till appresursen `resources/seed/entities.json`, som en underhållare granskar och skickar med utgåvan. Format 2
+behåller källans säkerhetsgrad, ärver samlade uttryckliga återkallelser och binder
+versionen och importuppgiften till en innehållskontrollsumma. Ändrat innehåll måste höja
+version och revision. Annat innehåll under samma version eller en sänkt revision
+avvisas. `validate` kontrollerar bara paketet utan att öppna databasen. `import` är som
+standard en provkörning som bara rapporterar hur mycket som skulle fyllas i. `--apply`
+kräver även `--backup`. Återställ med `revert_auto_landing.py --source auto:seed`.
+"
