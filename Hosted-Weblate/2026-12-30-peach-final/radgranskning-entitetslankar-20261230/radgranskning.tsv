@@ -1,0 +1,200 @@
+id	nyckel	kinesiska	engelska	svenska
+238900980	repair_entity_links.sharedUrl	{{count}} 个实体共用这一个地址	{{count}} entities share this one URL	{{count}} entiteter delar den här URL:en
+238900981	repair_entity_links.hasDirectId	账本里有 {{provider}} id	The database has a {{provider}} ID	Databasen har ett {{provider}}-ID
+238900982	repair_entity_links.noDirectId	没有直达 id，不按名字拼地址	No direct id; not building an address from the name	Inget direkt ID. Bygger ingen adress från namnet.
+238900983	repair_entity_links.entityLeak	服务端收到的参数名带 amp; 前缀，真正的参数因此丢失	The server receives parameter names prefixed with amp;, so the real parameters are lost	Servern får parameternamn med prefixet amp;, så de riktiga parametrarna går förlorade
+238900984	repair_entity_links.plainHttp	账本里存的是明文 http	The database stores plain http	Databasen lagrar okrypterade HTTP-adresser
+238900985	repair_entity_links.emptySegment	路径里有空段	The path has an empty segment	Sökvägen har ett tomt segment
+238900986	repair_entity_links.duplicateLinks	该实体在这个站上有 {{count}} 条链接：{{ids}}	This entity has {{count}} links on this site: {{ids}}	Entiteten har {{count}} länkar på webbplatsen: {{ids}}
+238900987	repair_entity_links.auditOutputHelp	全库审计表：一条链接犯几条问题就写几行	Database-wide audit table: one row per problem per link	Granskningstabell för hela databasen, med en rad per problem och länk
+238900988	repair_entity_links.outputHelp	修复计划表	Repair plan table	Tabell med rättningsplan
+238900989	repair_entity_links.offlineHelp	只做审计，不发任何请求	Audit only; send no requests	Bara granskning, skicka inga förfrågningar
+238900990	repair_entity_links.intervalHelp	同一域名两次请求之间的最小间隔（秒）	Minimum interval between two requests to the same domain (seconds)	Minsta intervall mellan två förfrågningar till samma domän (sekunder)
+238900991	repair_entity_links.maxRequestsHelp	整轮的请求总量上限	Cap on total requests for the whole run	Tak för totalt antal förfrågningar under körningen
+238900992	repair_entity_links.limitHelp	只处理前若干条待修链接	Only handle the first N links to repair	Hantera bara de första N länkarna att rätta
+238900993	repair_entity_links.linksKey	链接	links	länkar
+238900994	repair_entity_links.problemRowsKey	问题行	problem_rows	problem_rows
+238900995	repair_entity_links.offlineDone	只做审计，没有发请求	Audit only; no requests sent	Bara granskning, inga förfrågningar skickades
+238900996	repair_entity_links.integrityBeforeWrite	写入前 integrity_check 不是 ok：{{result}}	integrity_check before writing is not ok: {{result}}	integrity_check före skrivning är inte ok: {{result}}
+238900997	repair_entity_links.writtenKey	写入	written	skrivet
+238900998	repair_entity_links.beforeKey	前	before	före
+238900999	repair_entity_links.afterKey	后	after	efter
+238901000	repair_entity_links.foreignKeysKey	foreign_key_check 违规	foreign_key_check violations	överträdelser av foreign_key_check
+238901001	repair_entity_links.toRepairKey	待修	to_repair	to_repair
+238901002	repair_entity_links.requestsKey	请求数	requests	förfrågningar
+238901003	repair_entity_links.description	"全库审计 `entity_link`，并把能确证的那几类修法落成计划。
+
+用户在一位女优的资料页上点开 official 链接，落到了事务所的全站模特列表。那条链接
+200、有图、也确实是那家事务所——从后台看不出任何异常。他的要求是「检查所有的并修复」，
+所以这里不挑单条，而是把全库按形状过一遍。
+
+## 问题分四类，处置各不相同
+
+- **目录页**：链接落在「有哪些人」那一层。修法是在站点索引里按名字找回本人页。
+- **检索页**：把「这个人在那边是谁」交给站内检索去猜。只有账本里存着那个站的 id
+  才换成直达页；没有 id 就标 `保留检索页` 交给用户，**不按名字拼一个直达地址**——
+  拼出来的地址打开是 404 还算好的，打开是别人才麻烦。
+- **明文 http**：站点已提供 https 时升级。
+- **HTML 实体未还原**：`model.php?alias=x&amp;id=176` 是从页面源码里抄地址时把 `&amp;`
+  一起抄了进来，服务端收到的参数名成了 `amp;id`，`id` 因此丢失。
+
+同一实体同一站点有多条链接只报不改：那可能是同一个人的两个账号，也可能有一条是别人
+的，两种都要人看过才知道，脚本删哪一条都是替用户做决定。
+
+## 换地址前必须过的那一关
+
+新地址要回 200，**并且**页面标题自述这个人。标题这一关不能省：列表页同样回 200，
+少了它，一批人会被改写成同一个列表地址，而且每一条都「能打开」。
+
+纯粹换协议或还原实体时，新旧是同一页，标题里未必有人名（博客的标题常是栏目名）。
+这时改判「新地址的标题和旧地址完全一致」——那是比人名更强的同一页证据。两条都不
+成立就写 `未取得`，不进计划。
+
+限流按 `peach-batch-jobs`：同一域名两次请求至少隔 `--interval` 秒，整轮有
+`--max-requests` 上限，取回的页面在本轮内缓存（几十条链接共用同一张索引页）。
+"	"Audit `entity_link` across the whole database and turn the kinds of fixes that can be confirmed into a plan.
+
+On an actress's profile page, the user opened an official link and landed on the agency's site-wide model list. That
+link returned 200, had images, and really was that agency: nothing looked wrong from the backend. His request was
+""check all of them and fix them"", so this script does not pick out single links; it runs the whole database through
+by shape.
+
+## Four kinds of problems, each handled differently
+
+- **Directory pages**: the link lands at the ""who's here"" level. The fix is to find the person's own page by name in
+  the site index.
+- **Search pages**: they leave ""who is this person over there"" to the site's search to guess. Only when the database
+  holds that site's id is the link replaced with the direct page; without an id it is marked `保留检索页` for the
+  user, and **no direct URL is assembled from the name**: an assembled URL that opens a 404 is the good case; one
+  that opens someone else is the real trouble.
+- **Plain http**: upgraded when the site offers https.
+- **Unescaped HTML entities**: `model.php?alias=x&amp;id=176` came from copying a URL out of page source along with
+  the `&amp;`, so the server receives a parameter named `amp;id`, and `id` is lost.
+
+Multiple links for the same site on the same entity are only reported, not changed: they could be two accounts of
+the same person, or one could be someone else's; either way a human has to look, and deleting either one would be
+the script deciding for the user.
+
+## The check every new URL must pass
+
+The new URL must return 200, **and** the page title must identify this person. The title check cannot be skipped:
+list pages also return 200, and without it a batch of people would be rewritten to the same list URL, every one of
+which ""opens fine"".
+
+When only switching protocol or unescaping entities, old and new are the same page, and the title may not contain
+the person's name (blog titles are often section names). In that case the check becomes ""the new URL's title is
+exactly the same as the old one's"", which is stronger same-page evidence than a name. If neither holds, it is
+written as `未取得` and kept out of the plan.
+
+Rate limiting follows `peach-batch-jobs`: at least `--interval` seconds between two requests to the same domain, a
+`--max-requests` cap for the whole run, and fetched pages cached for the run (dozens of links share the same index
+page).
+"	"Granska `entity_link` i hela databasen och skapa en plan för rättningar som kan bekräftas.
+
+På en skådespelerskas profilsida öppnade användaren en officiell länk som ledde till byråns fullständiga modellista. Länken gav 200, hade bilder och tillhörde verkligen byrån. Inget såg fel ut från servern. Begäran var
+”kontrollera alla och rätta dem”, så skriptet väljer inte enskilda länkar utan granskar hela databasen efter form.
+
+## Fyra slags problem, som hanteras olika
+
+- **Katalogsidor**: länken leder till nivån ”vilka finns här?”. Rättningen är att hitta personens egen sida i webbplatsens index.
+- **Söksidor**: de lämnar åt webbplatsens sökning att gissa vem personen är. Bara när databasen har webbplatsens ID ersätts länken med direktlänken. Utan ID markeras den
+`保留检索页` för användaren, och **ingen direkt-URL byggs från namnet**. En konstruerad URL som ger 404 är det bättre fallet. En som öppnar någon annan är det verkliga problemet.
+- **Vanlig http**: uppgraderas när webbplatsen erbjuder https.
+- **Oavkodade HTML-entiteter**: `model.php?alias=x&amp;id=176` kom från sidkällan tillsammans med `&amp;`, så servern får en parameter som heter `amp;id` och `id` går förlorat.
+
+Flera länkar till samma webbplats för samma entitet rapporteras bara. De kan vara två konton för samma person
+eller så kan en tillhöra någon annan. En människa måste
+titta och skriptet ska inte välja vilken som raderas.
+
+## Kontrollen som varje ny URL måste klara
+
+Den nya URL:en måste ge 200 **och** sidtiteln måste identifiera personen. Titelkontrollen får inte hoppas över.
+Listsidor ger också 200 och annars skulle en omgång personer kunna
+skrivas om till samma list-URL som alla ”öppnas utan problem”.
+
+Vid enbart protokollbyte eller avkodning av entiteter är gamla och nya sidan samma, och
+titeln kanske inte innehåller personens namn (bloggtitlar är ofta avsnittsnamn). Då blir
+kontrollen ”den nya URL:ens titel är exakt samma som den gamla”, vilket är starkare underlag
+för samma sida än ett namn. Om inget stämmer skrivs `未取得` och lämnas utanför planen.
+
+Anropsbegränsning följer `peach-batch-jobs`: minst `--interval` sekunder mellan två förfrågningar till samma domän, ett tak på `--max-requests` för hela körningen och cachade hämtade
+sidor under körningen (dussintals länkar delar samma indexsida).
+"
+238901004	repair_entity_links.requestBudgetUsed	本轮请求上限已用完	The request limit for this run is used up	Anropsgränsen för körningen är nådd
+238901005	repair_entity_links.uniqueClash	；该实体已有 id={{id}} 指向这个地址	; this entity already has id={{id}} pointing to this address	. Entiteten har redan id={{id}} som pekar på adressen
+238901208	install_entity_links.byEntityId	按 entity_id	by entity_id	efter entity_id
+238901209	install_entity_links.entityMissing	entity_id {{raw}} 不存在	entity_id {{raw}} does not exist	entity_id {{raw}} finns inte
+238901210	install_entity_links.noEntityKey	既没有 entity_id，也没有 kind+name	Neither entity_id nor kind+name is given	Varken entity_id eller kind+name angavs
+238901211	install_entity_links.byCanonicalName	按规范名	by canonical name	efter kanoniskt namn
+238901212	install_entity_links.byAlias	按别名	by alias	efter alias
+238901213	install_entity_links.nameNotFound	{{kind}} 「{{name}}」在账本里找不到	"{{kind}} ""{{name}}"" not found in the database"	"{{kind}} ""{{name}}"" hittades inte i databasen"
+238901214	install_entity_links.relabel	已存在，label 对齐复核表（库内「{{label}}」）	"Already exists; label aligned with the review table (stored: ""{{label}}"")"	Finns redan. Etiketten anpassades till granskningslistan (lagrad etikett: ”{{label}}”)
+238901215	install_entity_links.existsSkipped	已存在，跳过	Already exists; skipped	Finns redan. Hoppades över.
+238901216	install_entity_links.badLinkKind	link_kind 「{{linkKind}}」不在 {{kinds}} 内	"link_kind ""{{linkKind}}"" is not one of {{kinds}}"	"link_kind ""{{linkKind}}"" är inte ett av {{kinds}}"
+238901217	install_entity_links.badUrl	URL 不可用：{{url}}	URL unusable: {{url}}	URL oanvändbar: {{url}}
+238901218	install_entity_links.noLabel	没有 label；资料页要拿它当链接文字	No label; the profile page uses it as the link text	Etikett saknas. Profilsidan behöver den som länktext.
+238901219	install_entity_links.unreachable	取不到	Unreachable	Kan inte hämtas
+238901220	install_entity_links.unreachableError	取不到：{{error}}	Unreachable: {{error}}	Kan inte hämtas: {{error}}
+238901221	install_entity_links.reachable	可打开	Reachable	Kan nås
+238901222	install_entity_links.deadSkipped	打不开，不写入（{{note}}）	Unreachable, not written ({{note}})	Kan inte nås, skrevs inte ({{note}})
+238901223	install_entity_links.inputHelp	复核表，列：{{fields}}	Review table with columns: {{fields}}	Granskningstabell med kolumner: {{fields}}
+238901224	install_entity_links.pruneDeadHelp	改为清理库里已经打不开的链接，不读 --input	Clean up links in the database that no longer open instead of reading --input	Rensa länkar i databasen som inte längre öppnas i stället för att läsa --input
+238901225	install_entity_links.hostHelp	配合 --prune-dead：只查这个站和它的子域，例如一家已注销的事务所	With --prune-dead: only check this site and its subdomains, e.g. an agency that has closed	Med --prune-dead: kontrollera bara webbplatsen och dess underdomäner, exempelvis en nedlagd byrå
+238901226	install_entity_links.retiredHelp	配合 --prune-dead：只查已隐退女优的官网链接	With --prune-dead: only check official-site links of retired actresses	Med --prune-dead: kontrollera bara officiella länkar för skådespelerskor som har slutat arbeta
+238901227	install_entity_links.noCheckHelp	跳过「地址能不能打开」的检查。只在离线复核时用——首批 703 条就是没验直接装的，事后发现 37%% 是死链	Skip the check that each address opens. Use only for offline review; the first 703 links were installed unchecked and 37%% later turned out dead	Hoppa över kontrollen att varje adress öppnas. Använd bara vid granskning utan nätverk. De första 703 länkarna installerades utan kontroll och 37%% visade sig senare vara döda.
+238901228	install_entity_links.linksInDatabase	库内链接	Links in database	Länkar i databasen
+238901229	install_entity_links.unreachableCount	打不开	Unreachable	Kan inte nås
+238901230	install_entity_links.confirmedGone	确证已没了（删除或标记）	Confirmed gone (delete or mark)	Bekräftat borta (radera eller markera)
+238901231	install_entity_links.inconclusive	取不到但不算证据（保留待复查）	Unreachable but not conclusive (kept for recheck)	Kan inte nås men inte säkert borta (behålls för ny kontroll)
+238901232	install_entity_links.dryRun	dry-run；确认无误后加 --apply --backup <路径>	dry-run; when it looks right, add --apply --backup <path>	provkörning. Lägg till --apply --backup <path> när det ser rätt ut.
+238901233	install_entity_links.beforeDelete	删除前	Before delete	Före radering
+238901234	install_entity_links.afterDelete	删除后	After delete	Efter radering
+238901235	install_entity_links.deleted	删除	Deleted	Raderade
+238901236	install_entity_links.markedGone	标记失效	Marked gone	Markerade som borta
+238901237	install_entity_links.checkMismatch	[warn] 前后差值、完整性或外键与预期不符，请人工核对	[warn] Row delta, integrity, or foreign keys differ from what was expected; check manually	[warn] Skillnaden i rader, integriteten eller de främmande nycklarna avviker från förväntat. Kontrollera manuellt.
+238901238	install_entity_links.needInput	[stop] 需要 --input（写入复核表）或 --prune-dead（清理死链）	[stop] Needs --input (write a review table) or --prune-dead (clean up dead links)	[stop] Kräver --input (skriv granskningstabell) eller --prune-dead (rensa döda länkar)
+238901239	install_entity_links.backedUp	已备份：{{backup}}	Backed up: {{backup}}	Säkerhetskopierade: {{backup}}
+238901240	install_entity_links.checkSkipped	[warn] 已跳过可达性检查：打不开的地址会照样写进账本	[warn] Reachability check skipped: unreachable addresses will be written to the database as is	[warn] Nåbarhetskontrollen hoppades över. Onåbara adresser skrivs till databasen som de är.
+238901241	install_entity_links.inputRows	输入	Input	Indata
+238901242	install_entity_links.toWrite	将写入	To write	Att skriva
+238901243	install_entity_links.toRelabel	将改 label	To relabel	Etiketter att ändra
+238901244	install_entity_links.skipped	跳过	Skipped	Överhoppade
+238901245	install_entity_links.linksBefore	写入前 entity_link	entity_link before write	entity_link före skrivning
+238901246	install_entity_links.written	实际写入	Written	Skrivet
+238901247	install_entity_links.relabeled	实际改 label	Relabeled	Etiketter ändrade
+238901248	install_entity_links.linksAfter	写入后 entity_link	entity_link after write	entity_link efter skrivning
+238901249	install_entity_links.delta	差值	Delta	Skillnad
+238901250	install_entity_links.emptyUrl	空	empty	tom
+238901251	install_entity_links.description	"把复核过的实体链接装进 ledger 的 `entity_link`。
+
+这个脚本补的是一条断掉的链路，不是新功能。`entity_link` 表、`q_entity` 的 `links` 契约、
+资料页的 favicon 渲染和敏感来源不可点，全都在 2026-08 就写好了；缺的只有「已复核的结果
+怎么进库」。结果是 8178 个实体里只有 5 条链接，而 `studio-x-handles.csv` 里 14 个人工
+看图确认过的 handle 一条都没生效——采了、复核了、没有安装路径。这是本仓库出现过第四次
+的同一个形态（`creator_tags`、`studio_logos`、`performer_avatars` 各犯过一次）。
+
+默认 dry-run，只打印计划。`--apply` 必须同时给 `--backup`：这是真实账本写入。
+写入是幂等的（`UNIQUE(entity_id,url)`），重跑不会产生重复行。
+"	"Install reviewed entity links into the database's `entity_link`.
+
+This script repairs a broken path, not a new feature. The `entity_link` table, the `links` contract of `q_entity`,
+favicon rendering on profile pages, and non-clickable sensitive sources were all written back in 2026-08; the only
+thing missing was ""how reviewed results get into the database"". As a result, 8178 entities had only 5 links, and none
+of the 14 handles in `studio-x-handles.csv` that a human had confirmed by looking at images had taken effect:
+fetched, reviewed, with no install path. This is the fourth time the same pattern has appeared in this repository
+(`creator_tags`, `studio_logos`, and `performer_avatars` each did it once).
+
+Dry-run by default, printing only the plan. `--apply` requires `--backup` as well: this is a real database write.
+Writes are idempotent (`UNIQUE(entity_id,url)`), so rerunning does not create duplicate rows.
+"	"Installera granskade entitetslänkar i databasens `entity_link`.
+
+Skriptet återställer en bruten del av arbetsflödet. Tabellen `entity_link`, kontraktet `links` i `q_entity`, visningen av webbplatsikoner på profilsidor och spärren mot att klicka på känsliga
+källor infördes redan 2026-08. Det som saknades var hur granskade resultat kommer
+in i databasen. Därför hade 8 178 entiteter bara 5 länkar, och inget av de
+14 kontonamnen i `studio-x-handles.csv` som en person bekräftat genom att titta på bilder hade fått effekt. De var hämtade och granskade men saknade
+installationsväg. Det är fjärde gången samma mönster förekommer i kodförrådet.
+`creator_tags`, `studio_logos` och `performer_avatars` hade var sitt fall.
+
+Som standard görs en provkörning som bara skriver ut planen. `--apply` kräver även `--backup` eftersom databasen
+skrivs. Skrivningarna är idempotenta (`UNIQUE(entity_id,url)`), så en ny körning skapar inga dubbla rader.
+"
