@@ -1,0 +1,100 @@
+0	Mottagarna %s använder den. Välj andra nycklar åt dem först
+1	gNMI-gatewayen %s använder den. Rotera gatewayens nyckel eller ta bort gatewayen
+2	gNMI-gatewayen %s kan fortfarande använda den fram till %s. Välj Återkalla föregående nyckel på gatewayens sida för att avsluta användningen omedelbart
+3	Inaktuella datakällor
+4	Föräldralösa
+5	Föräldralösa, tysta och nedstängda Stream-datakällor efter hur länge de varit utan data, samt enheterna med flest sådana datakällor, från alla leverantörer
+6	Visa dem
+7	%s / %s
+8	Tysta eller föräldralösa datakällor
+9	Under 1 timme
+10	1 timme till 1 dag
+11	1 till 7 dagar
+12	Över 7 dagar
+13	Mätvärden borttagna från enhetens mätvärden
+14	Antal
+15	Enheter med flest
+16	Äldst
+17	Ingen OTLP-batch har registrerats ännu.
+18	Den senaste OTLP-begäran kl. %1$s UTC gav HTTP %2$d.
+19	OTLP kl. %1$s UTC. Godkända %2$d, avvisade %3$d. Värd %4$d, saknar stöd %5$d, ogiltiga %6$d, filtrerade %7$d.
+20	TLS, verifiera certifikatet
+21	TLS, hoppa över certifikatverifiering
+22	Ingen TLS (klartext)
+23	Protobuf (rekommenderas)
+24	JSON IETF
+25	JSON
+26	Samplingsläge
+27	Vid ändring
+28	Enligt målets inställning
+29	Väntar
+30	Ansluter
+31	Strömmar
+32	Fel
+33	Tar bort
+34	gNMI-gateway: %s
+35	Inga ännu
+36	Dold
+37	Namnet måste bestå av 1 till 64 bokstäver, siffror, punkter, bindestreck, kolon eller understreck och börja med en bokstav eller siffra.
+38	Adressen måste vara ett värdnamn eller en IP-adress.
+39	Porten måste vara mellan 1 och 65535.
+40	Användarnamnet får innehålla högst 100 utskrivbara tecken utan blanksteg.
+41	TLS-servernamnet måste vara ett värdnamn.
+42	Ursprunget får innehålla högst 64 bokstäver, siffror, punkter, bindestreck eller understreck.
+43	Välj ett värde i listan.
+44	gNMI-gatewayens enhet finns inte längre.
+45	Krypterades för gatewayen av en tidigare version. Ange värdet igen för att spara det i Cacti
+46	Kan inte läsas
+47	Angiven och lagrad krypterad
+48	Frånkopplad
+49	Gateway
+50	Autentiseringsuppgifter
+51	Den här enhetens egna
+52	Transportsäkerhet
+53	Kodning
+54	Läge
+55	Samplingsintervall
+56	Ursprung
+57	Uppdateringar
+58	Senaste uppdatering
+59	Allmänt
+60	Ytterligare sökväg
+61	Katalog
+62	Sökvägar med prenumeration
+63	Från
+64	Sökväg
+65	Inga prenumerationer på sökvägar. Redigera enheten för att välja dess klasser.
+66	Cacti-enhet
+67	Dold på grund av dina enhetsbehörigheter
+68	Ingen ännu. Enhetsautomatiseringen skapar den när data kommer in
+69	Redigera gNMI-gatewayens enhet
+70	gNMI-gateway
+71	Redigera enhet
+72	Gatewayer
+73	Mätvärdesgatewayer
+74	Stream-klasser
+75	gNMI-gatewayer
+76	Autentiseringsuppgifter för gNMI-gatewayer
+77	gNMI-gatewayenheter
+78	Låt gNMI-gatewayer registrera sig själva
+79	Låt en gNMI-gateway registrera sig med valfri Data Streams API-nyckel, även om Cacti inte skapade nyckeln åt den under Mätvärdesgatewayer > Gatewayer. Gatewayen förblir inaktiverad tills en administratör aktiverar den.
+80	Nya klasser
+81	Anger om en klass som en enhet rapporterar för första gången, till exempel cpu eller mysql_perf_schema, samlas in när ingen enhetsregel avgör det. Mätvärden från en inaktiverad klass fortsätter att komma in och visas under Data Streams > Enhetens mätvärden, men inga grafer eller datakällor skapas för dem. Aktivera eller inaktivera klasser för varje enhet under Data Streams > Enheter och för enheterna som en regel matchar på regelns flik Klasser.
+82	Inaktiverad tills den aktiveras
+83	OpenTelemetry HTTP/JSON
+84	gNMI-gatewayens HTTP (Telegraf JSON)
+85	Nycklar som fortfarande används behölls: %s
+86	behållna: %s
+87	Klicka på ”Fortsätt” för att ta bort följande API-nyckel.	Klicka på ”Fortsätt” för att ta bort följande API-nycklar. Nycklar som fortfarande används behålls.
+88	Alla valda nycklar används fortfarande, så ingen kan tas bort.
+89	Det här är API-nyckeln för gNMI-gatewayen %s. Använd i stället Rotera nyckel under Mätvärdesgatewayer > Gatewayer. Där visas den nya nyckeln tillsammans med gatewayens .env-rader, och den här nyckeln fortsätter att fungera i %d timmar medan gatewayen uppdateras.
+90	Används av
+91	Nyckeln tillhör en gNMI-gateway och används därför inte av någon mottagare. Rotera den med Rotera nyckel på gatewayens sida.
+92	API-nycklar autentiserar avsändare till HTTP/HTTPS-mottagare. Cacti genererar varje nyckel, visar den en gång och behåller bara dess hashvärde. Uppdatera ersätter en nyckel, till exempel om den kan ha läckt ut. Även gNMI-gatewayernas nycklar visas här, med respektive gateway under Används av. De skapas och roteras under Mätvärdesgatewayer > Gatewayer, inte här.
+93	Aktiv: används. Löper ut om D:H:M: gNMI-gatewayens föregående nyckel efter en rotation fungerar tills respittiden löper ut. Utgången: fungerar inte längre och tas bort vid nästa Stream-pollningscykel. Oanvänd: ingen mottagare eller gateway använder den.
+94	Upphör att gälla
+95	gNMI-gateway %s
+96	föregående nyckel, tills respittiden löper ut
+97	Upphör att gälla om %s
+98	Fungerar till %s medan gatewayen uppdateras till den nya nyckeln.
+99	Utgången

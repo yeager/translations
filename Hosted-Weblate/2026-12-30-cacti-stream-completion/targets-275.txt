@@ -1,0 +1,74 @@
+275	Strömma från den här enheten. En inaktiverad enhets gateway avslutar dess prenumerationer och kopplar från den.
+276	gNMI-gatewayenhet [redigera: %s]
+277	Gatewayen är offline
+278	Alla enheter som gNMI-gatewayarna strömmar från. Vid borttagning avslutar enhetens gateway dess prenumerationer så att enheten slutar strömma. Gatewayen kopplar sedan från enheten. Enheten tas bort när gatewayen har bekräftat det. Cacti-enheten där dess data lagras behålls.
+279	Klasser/sökvägar
+280	gNMI-sökvägarna som har prenumerationer. Klicka på raden för att visa dem.
+281	Meddelande
+282	Klass/sökväg
+283	Inga gNMI-gatewayenheter
+284	Det gick inte att läsa in detaljerna för gNMI-gatewayenheten.
+285	Stäng detaljerna för gNMI-gatewayenheten
+286	Detaljer för gNMI-gatewayenheten
+287	Online, skickar köade data
+288	Online
+289	Gatewayen har en ny API-nyckel. Den föregående nyckeln fungerar i %d timmar till. Uppdatera gatewayens .env och starta om den innan dess.
+290	Gatewayens föregående API-nyckel fungerar inte längre.
+291	Gatewayen har ingen föregående API-nyckel att återkalla.
+292	Anslut gatewayen
+293	Lägg dessa rader i .env i gatewayens Docker Compose-katalog och starta sedan med docker compose up -d. API-nyckeln visas bara nu. Rotera nyckeln för att få en ny.
+294	Anslutningen till Cacti gjordes via vanlig HTTP, som inte skyddar gatewayens API-nyckel. Enheternas lösenord krypteras alltid med gatewayens egen nyckel. Använd HTTPS där det är möjligt.
+295	Klicka på ”Fortsätt” för att aktivera följande gNMI-gatewayer. De börjar åter strömma från sina aktiverade enheter.
+296	Klicka på ”Fortsätt” för att inaktivera följande gNMI-gatewayer. De avslutar alla prenumerationer så att enheterna slutar strömma och kopplas från. Deras data nekas tills de aktiveras igen.
+297	Klicka på ”Fortsätt” för att ta bort följande gNMI-gatewayer och deras enheter. En gateway som fortfarande körs registrerar sig igen och avslutar prenumerationerna och kopplar från när den inte hittar några av sina enheter. Inaktivera i stället gatewayen för att hindra den från att strömma.
+298	Ett namn på gatewayen. När en ny gateway sparas skapas dess API-nyckel och raderna som ska läggas i dess .env visas.
+299	Var gatewayen körs eller vem som ansvarar för den.
+300	Taggar som läggs till varje värde från gatewayens enheter, en per rad i formen namn=värde, till exempel site=NYC1 eller datacenter=DC2. Enhetens egna taggar med samma namn har företräde. Enhetsregler läser dem, till exempel |tag:site| i regelns Plats, så att Cacti-enheternas plats och position följer dem även när de ändras.
+301	En inaktiverad gateway avslutar alla prenumerationer, så att dess enheter slutar strömma och deras data nekas.
+302	gNMI-gateway [ny]
+303	den föregående nyckeln fungerar till %s
+304	gNMI-gateway [redigera: %s]
+305	Gatewayens UUID
+306	Version
+307	Databasanslutning
+308	Inte ännu. Väntar på att gatewayen ska starta
+309	Registrerad via
+310	stream.php med en API-nyckel
+311	%s batcher cachade på gatewayen
+312	Kö
+313	Mottagna mätvärden
+314	Senaste batch
+315	Senast sedd
+316	Registrering
+317	Vid rotation får gatewayen en ny API-nyckel som visas en gång. Den nuvarande nyckeln fungerar i %d timmar till, så att gatewayens .env kan uppdateras utan avbrott.
+318	Rotera nyckel
+319	Föregående API-nyckel
+320	Den föregående nyckeln fungerar till %s. Återkalla den nu om gatewayen redan har sin nya nyckel eller om den föregående nyckeln kan vara känd av andra. En gateway som fortfarande använder den nekas åtkomst tills dess .env har uppdaterats.
+321	Återkalla föregående nyckel
+322	Inga gNMI-enheter. Lägg till enheterna som gatewayen ska strömma från med + ovan.
+323	gNMI-gatewayer körs i kantnätverk, ansluter till gNMI-enheter och strömmar deras telemetri till Cacti. Lägg till en gateway med + ovan. Cacti skapar dess API-nyckel och visar raderna för dess .env. Distribuera den med Docker Compose-filerna i insticksmodulens gnmi-katalog. Den registrerar sig via stream.php med nyckeln. Öppna en gateway för att lägga till enheterna den strömmar från och klasserna som ska strömmas.
+324	Fel
+325	API
+326	Databas
+327	Inga gNMI-gatewayer
+328	OpenTelemetry
+329	%d Stream-enhet utelämnades eftersom du saknar åtkomst till den.	%d Stream-enheter utelämnades eftersom du saknar åtkomst till dem.
+330	Matchande enheter
+331	Inaktiverad (inställningen för nya klasser)
+332	Aktiverad (inställningen för nya klasser)
+333	Klasser för enheterna som regeln matchar
+334	En klass som först visas på en enhet vars avsändare matchar regeln aktiveras eller inaktiveras enligt inställningen här. Annars gäller inställningen för alla enheter under Data Streams > Klasser eller, i sista hand, inställningen för nya klasser. När du aktiverar eller inaktiverar för matchande enheter ändras även klasserna som dessa %s enheter redan har. Inaktivering tar bort deras grafer och datakällor.
+335	Tillståndet som klassen får första gången den visas på en enhet som regeln matchar.
+336	Aktiverade enheter
+337	Inaktiverade enheter
+338	Avsändarna som regeln matchar har ännu inte rapporterat några klasser.
+339	Aktivera för nya och matchande enheter
+340	Inaktivera för nya och matchande enheter
+341	Inaktiverade %s klasser för regeln och dess %s matchande enheter och tog bort %s grafer och %s datakällor.
+342	Klicka på ”Fortsätt” för att inaktivera följande klasser för regelns nya enheter och dess %s matchande enheter. Deras %s grafer och %s datakällor tas bort tillsammans med de Stream-datafrågor som bara listar dem. Mätvärdena fortsätter att komma in och visas under Data Streams > Enhetens mätvärden.
+343	Klicka på ”Fortsätt” för att aktivera följande klasser för regelns nya enheter och dess %s matchande enheter. Deras grafer och datakällor skapas vid nästa Stream-pollningscykel.
+344	Klicka på ”Fortsätt” för att låta följande klasser följa inställningen för nya klasser på regelns nya enheter. Befintliga enheter behåller sina klasser.
+345	Klicka på ”Fortsätt” för att %s följande klasser när de först visas på regelns enheter. Befintliga enheter behåller sina klasser.
+346	Datafråga: en graf per index i en Stream-datafråga, till exempel för varje disk eller tabell. Datamall: en graf per enhet, från Stream-datamallar.
+347	Klassen för mätvärdena som grafen visar. Ett mönster när en datafråga matchar flera klasser.
+348	Datafråga

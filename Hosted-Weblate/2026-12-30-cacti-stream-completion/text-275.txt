@@ -1,0 +1,75 @@
+Strömma från den här enheten. En inaktiverad enhets gateway avslutar dess prenumerationer och kopplar från den.
+gNMI-gatewayenhet [redigera: %s]
+Gatewayen är offline
+Alla enheter som gNMI-gatewayarna strömmar från. Vid borttagning avslutar enhetens gateway dess prenumerationer så att enheten slutar strömma. Gatewayen kopplar sedan från enheten. Enheten tas bort när gatewayen har bekräftat det. Cacti-enheten där dess data lagras behålls.
+Klasser/sökvägar
+gNMI-sökvägarna som har prenumerationer. Klicka på raden för att visa dem.
+Meddelande
+Klass/sökväg
+Inga gNMI-gatewayenheter
+Det gick inte att läsa in detaljerna för gNMI-gatewayenheten.
+Stäng detaljerna för gNMI-gatewayenheten
+Detaljer för gNMI-gatewayenheten
+Online, skickar köade data
+Online
+Gatewayen har en ny API-nyckel. Den föregående nyckeln fungerar i %d timmar till. Uppdatera gatewayens .env och starta om den innan dess.
+Gatewayens föregående API-nyckel fungerar inte längre.
+Gatewayen har ingen föregående API-nyckel att återkalla.
+Anslut gatewayen
+Lägg dessa rader i .env i gatewayens Docker Compose-katalog och starta sedan med docker compose up -d. API-nyckeln visas bara nu. Rotera nyckeln för att få en ny.
+Anslutningen till Cacti gjordes via vanlig HTTP, som inte skyddar gatewayens API-nyckel. Enheternas lösenord krypteras alltid med gatewayens egen nyckel. Använd HTTPS där det är möjligt.
+Klicka på ”Fortsätt” för att aktivera följande gNMI-gatewayer. De börjar åter strömma från sina aktiverade enheter.
+Klicka på ”Fortsätt” för att inaktivera följande gNMI-gatewayer. De avslutar alla prenumerationer så att enheterna slutar strömma och kopplas från. Deras data nekas tills de aktiveras igen.
+Klicka på ”Fortsätt” för att ta bort följande gNMI-gatewayer och deras enheter. En gateway som fortfarande körs registrerar sig igen och avslutar prenumerationerna och kopplar från när den inte hittar några av sina enheter. Inaktivera i stället gatewayen för att hindra den från att strömma.
+Ett namn på gatewayen. När en ny gateway sparas skapas dess API-nyckel och raderna som ska läggas i dess .env visas.
+Var gatewayen körs eller vem som ansvarar för den.
+Taggar som läggs till varje värde från gatewayens enheter, en per rad i formen namn=värde, till exempel site=NYC1 eller datacenter=DC2. Enhetens egna taggar med samma namn har företräde. Enhetsregler läser dem, till exempel |tag:site| i regelns Plats, så att Cacti-enheternas plats och position följer dem även när de ändras.
+En inaktiverad gateway avslutar alla prenumerationer, så att dess enheter slutar strömma och deras data nekas.
+gNMI-gateway [ny]
+den föregående nyckeln fungerar till %s
+gNMI-gateway [redigera: %s]
+Gatewayens UUID
+Version
+Databasanslutning
+Inte ännu. Väntar på att gatewayen ska starta
+Registrerad via
+stream.php med en API-nyckel
+%s batcher cachade på gatewayen
+Kö
+Mottagna mätvärden
+Senaste batch
+Senast sedd
+Registrering
+Vid rotation får gatewayen en ny API-nyckel som visas en gång. Den nuvarande nyckeln fungerar i %d timmar till, så att gatewayens .env kan uppdateras utan avbrott.
+Rotera nyckel
+Föregående API-nyckel
+Den föregående nyckeln fungerar till %s. Återkalla den nu om gatewayen redan har sin nya nyckel eller om den föregående nyckeln kan vara känd av andra. En gateway som fortfarande använder den nekas åtkomst tills dess .env har uppdaterats.
+Återkalla föregående nyckel
+Inga gNMI-enheter. Lägg till enheterna som gatewayen ska strömma från med + ovan.
+gNMI-gatewayer körs i kantnätverk, ansluter till gNMI-enheter och strömmar deras telemetri till Cacti. Lägg till en gateway med + ovan. Cacti skapar dess API-nyckel och visar raderna för dess .env. Distribuera den med Docker Compose-filerna i insticksmodulens gnmi-katalog. Den registrerar sig via stream.php med nyckeln. Öppna en gateway för att lägga till enheterna den strömmar från och klasserna som ska strömmas.
+Fel
+API
+Databas
+Inga gNMI-gatewayer
+OpenTelemetry
+%d Stream-enhet utelämnades eftersom du saknar åtkomst till den.
+%d Stream-enheter utelämnades eftersom du saknar åtkomst till dem.
+Matchande enheter
+Inaktiverad (inställningen för nya klasser)
+Aktiverad (inställningen för nya klasser)
+Klasser för enheterna som regeln matchar
+En klass som först visas på en enhet vars avsändare matchar regeln aktiveras eller inaktiveras enligt inställningen här. Annars gäller inställningen för alla enheter under Data Streams > Klasser eller, i sista hand, inställningen för nya klasser. När du aktiverar eller inaktiverar för matchande enheter ändras även klasserna som dessa %s enheter redan har. Inaktivering tar bort deras grafer och datakällor.
+Tillståndet som klassen får första gången den visas på en enhet som regeln matchar.
+Aktiverade enheter
+Inaktiverade enheter
+Avsändarna som regeln matchar har ännu inte rapporterat några klasser.
+Aktivera för nya och matchande enheter
+Inaktivera för nya och matchande enheter
+Inaktiverade %s klasser för regeln och dess %s matchande enheter och tog bort %s grafer och %s datakällor.
+Klicka på ”Fortsätt” för att inaktivera följande klasser för regelns nya enheter och dess %s matchande enheter. Deras %s grafer och %s datakällor tas bort tillsammans med de Stream-datafrågor som bara listar dem. Mätvärdena fortsätter att komma in och visas under Data Streams > Enhetens mätvärden.
+Klicka på ”Fortsätt” för att aktivera följande klasser för regelns nya enheter och dess %s matchande enheter. Deras grafer och datakällor skapas vid nästa Stream-pollningscykel.
+Klicka på ”Fortsätt” för att låta följande klasser följa inställningen för nya klasser på regelns nya enheter. Befintliga enheter behåller sina klasser.
+Klicka på ”Fortsätt” för att %s följande klasser när de först visas på regelns enheter. Befintliga enheter behåller sina klasser.
+Datafråga: en graf per index i en Stream-datafråga, till exempel för varje disk eller tabell. Datamall: en graf per enhet, från Stream-datamallar.
+Klassen för mätvärdena som grafen visar. Ett mönster när en datafråga matchar flera klasser.
+Datafråga

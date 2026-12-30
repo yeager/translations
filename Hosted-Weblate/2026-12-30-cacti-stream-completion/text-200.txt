@@ -1,0 +1,75 @@
+Enhetens avsändare har inte rapporterat några klasser.
+Ta bort
+Ta bort Stream-delen
+Ta bort enhetens Stream-grafer, datakällor och datafrågor och koppla loss dess avsändare. Den avlästa delen fortsätter att läsas av.
+Ta bort den avlästa delen
+Ta bort de grafer, datakällor och datafrågor som Cactis poller läser av. Enheten blir en Stream-enhet som avsändarna fortsätter att skicka data till.
+Ta bort enhet
+Ta bort enheten med alla dess grafer och datakällor. Om enhetsautomatiseringen är aktiverad skapas en ny enhet för en avsändare som fortfarande rapporterar.
+Aktiverade %s klasser. Deras grafer och datakällor skapas vid nästa Stream-pollningscykel.
+Inaktiverade %s klasser och tog bort %s grafer, %s datakällor och %s datafrågor.
+Inaktivera klasser
+Aktivera klasser
+Klicka på ”Fortsätt” för att aktivera följande klasser. Deras grafer och datakällor skapas vid nästa Stream-pollningscykel.
+Klicka på ”Fortsätt” för att inaktivera följande klasser. Deras %s grafer och %s datakällor tas bort tillsammans med de Stream-datafrågor som bara listar dem och deras indexcache. Mätvärdena fortsätter att komma in och visas under Data Streams > Enhetens mätvärden, men inga samlas in.
+Den här delen av enheten kan inte tas bort.
+Det gick inte att ta bort enheten. Uppdatera listan och försök igen.
+Tog bort %s grafer, %s datakällor och %s datafrågor.
+Klicka på ”Fortsätt” för att ta bort Stream-delen av %s: %s grafer, %s datakällor och %s datafrågor med deras indexcache samt dess Stream-grafmallar. Dess avsändare (%s) kopplas loss och ansluts aldrig till den igen. Om enhetsautomatiseringen är aktiverad får en avsändare som fortfarande rapporterar en egen Stream-enhet. Den avlästa delen, %s grafer och %s datakällor, fortsätter att läsas av.
+Klicka på ”Fortsätt” för att ta bort den avlästa delen av %s: %s grafer, %s datakällor och %s datafrågor som Cactis poller läser av samt dess övriga grafmallar. Enheten blir en Stream-enhet som är igång så länge dess avsändare (%s) rapporterar och behåller sina %s Stream-grafer och %s Stream-datakällor.
+Klicka på ”Fortsätt” för att ta bort %s med alla dess %s grafer och %s datakällor. Om enhetsautomatiseringen är aktiverad får en avsändare som fortfarande rapporterar en ny enhet.
+%s av graferna visar både Stream-data och avlästa data. De tas bort när endera delen tas bort eftersom de annars inte skulle fungera.
+En annan profil för autentiseringsuppgifter har det här namnet.
+%d profiler för autentiseringsuppgifter används av gNMI-gatewayenheter och behölls. Ge först dessa enheter andra autentiseringsuppgifter.
+Klicka på ”Fortsätt” för att ta bort dessa profiler för autentiseringsuppgifter. Profiler som används av gNMI-gatewayenheter behålls.
+Profil för autentiseringsuppgifter
+Ett namn som används för att välja profilen på gNMI-gatewayenheter.
+Användarnamnet som gatewayarna använder för att logga in på enheterna.
+Lagras krypterat i Cacti och lämnas bara till gatewayarna för enheterna som använder profilen. Lämna fältet tomt för att behålla det sparade lösenordet eller välj Rensa för att ta bort det.
+Anteckningar
+Vad profilen används till eller vem som ansvarar för kontot.
+Autentiseringsuppgifter för gNMI-gateway [redigera: %s]
+Autentiseringsuppgifter för gNMI-gateway [ny]
+Profiler
+Användarnamn och lösenord som delas av gNMI-gatewayenheter, så att ett lösenord kan ändras på ett ställe. Välj en profil under enhetens Autentiseringsuppgifter. Lösenorden lagras krypterade och lämnas bara till gatewayarna för enheterna som använder dem.
+Inga autentiseringsuppgifter för gNMI-gateway
+Ta bort (stoppa strömningen, ta sedan bort)
+Glöm (ta bort nu)
+En annan gNMI-enhet har det här namnet. En enhet strömmar bara genom en gateway.
+Dessa ytterligare sökvägar består inte av ett klassnamn och en gNMI-sökväg: %s
+Välj minst en klass att strömma.
+Dessa taggar är inte namn=värde-par eller anger en tagg som gatewayen själv ställer in: %s
+Profilen för autentiseringsuppgifter finns inte längre.
+Ange lösenordet igen. En tidigare version krypterade det med den gamla gatewayens nyckel, så Cacti kan inte lämna det till en annan gateway.
+gNMI-gatewayen togs bort innan enheten sparades.
+Enheten togs bort innan den sparades eftersom dess gateway bekräftade borttagningen.
+Gatewayarna avslutar prenumerationerna för %d enheter, så att de slutar strömma, och kopplar sedan från dem. Enheterna tas bort när deras gateway har bekräftat det, inom ungefär en minut.
+Klicka på ”Fortsätt” för att aktivera följande gNMI-enheter. Deras gatewayer prenumererar på dem igen.
+Klicka på ”Fortsätt” för att inaktivera följande gNMI-enheter. Deras gatewayer avslutar prenumerationerna så att enheterna slutar strömma och kopplar sedan från enheterna.
+Klicka på ”Fortsätt” för att ta bort följande gNMI-enheter. Varje gateway avslutar först enhetens prenumerationer så att den slutar strömma, kopplar från den och bekräftar det. Sedan tas enheten bort. En enhet vars gateway är inaktiverad tas bort omedelbart. Cacti-enheter och deras grafer behålls.
+Klicka på ”Fortsätt” för att ta bort följande gNMI-enheter nu utan att vänta på deras gatewayer. En gateway som fortfarande körs slutar strömma från en enhet när den inte längre hittar den i sin konfiguration.
+gNMI-gatewayenhet [ny]
+Ingen gNMI-gateway har registrerat sig ännu. Distribuera en gateway från insticksmodulens gnmi-katalog. Den registrerar sig själv och visas sedan under Mätvärdesgatewayer > Gatewayer.
+gNMI-enhet
+gNMI-sökvägarna som gatewayen prenumererar på för den här enheten, en för varje vald klass och varje ytterligare sökväg.
+Gatewayen som ansluter till den här enheten. Om enheten flyttas till en annan gateway måste lösenordet anges igen eftersom det krypteras med respektive gateways egen nyckel.
+Namnet som enhetens data kommer in under och där avsändarens mätvärden lagras i Stream och därmed i Cacti-enheten. Enhetsregler och Anslut till befintliga enheter matchar namnet som för andra avsändare.
+Värdnamnet eller IP-adressen som gatewayen ansluter till.
+Port
+Enhetens gNMI-port är ofta 57400 (Nokia, Cisco IOS XR), 6030 (Arista), 9339 (IANA-porten) eller 32767 (Juniper).
+En profil från Mätvärdesgatewayer > Autentiseringsuppgifter som delas av flera enheter så att ett lösenord kan ändras på ett ställe, eller enhetens eget användarnamn och lösenord nedan.
+Användaren som gatewayen loggar in på enheten med när den saknar profil för autentiseringsuppgifter.
+Lagras krypterat i Cacti och lämnas bara till enhetens gateway, alltid krypterat med gatewayens egen nyckel. Om en enhet flyttas till en annan gateway eller en gateway byggs om behöver lösenordet inte anges igen. Lämna fältet tomt för att behålla det sparade lösenordet eller välj Rensa för att ta bort det.
+Hur gatewayen säkrar anslutningen. För att verifiera enhetens certifikat måste den utfärdande certifikatutfärdaren finnas i gatewayens betrodda certifikatlager (se gatewayens README).
+TLS-servernamn
+Namnet som enhetens certifikat måste innehålla när det skiljer sig från adressen.
+Prenumeration
+Protobuf bevarar 64-bitarsräknare exakt. Välj JSON IETF för enheter som saknar stöd för det.
+Sampling strömmar varje värde med varje intervall, vilket Cactis grafer behöver. Vid ändring strömmar bara värden när de ändras.
+Hur ofta enheten strömmar varje värde. Boost lagrar varje sampel, så ett intervall som är kortare än datakällornas steg skapar fler Boost-rader utan att ge fler detaljer.
+gNMI-ursprunget för prenumerationernas sökvägar, till exempel openconfig. De flesta enheter behöver inget.
+Klasser (prenumerationssökvägar)
+gNMI-sökvägarna att prenumerera på väljs bland OpenConfig-klasserna som Stream-insticksmodulen katalogiserar. Varje klass är en prenumerationssökväg som visas bredvid namnet. Dess mätvärden lagras under klassnamnet.
+Ytterligare sökvägar
+Fler gNMI-sökvägar att prenumerera på, en per rad. Ange först ett klassnamn för mätvärdena och sedan sökvägen, till exempel queues /qos/interfaces/interface/output/queues/queue/state. Deras mätvärden visas under Enhetens mätvärden och får grafer när en mall kopplats till klassen.
+Taggar som läggs till varje värde från enheten, en per rad i formen namn=värde, till exempel site=NYC1 eller location=Rack 12. De ersätter gatewayens taggar med samma namn. Enhetsregler läser dem, till exempel |tag:site| i regelns Plats, så att Cacti-enhetens plats och position följer dem även när de ändras.

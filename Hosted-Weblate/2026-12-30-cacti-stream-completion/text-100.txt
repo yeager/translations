@@ -1,0 +1,100 @@
+Aktiv
+Ingen mottagare eller gNMI-gateway använder den här nyckeln.
+Oanvänd
+Aktivera på alla enheter
+Inaktivera på alla enheter
+Aktivera för nya enheter
+Inaktivera för nya enheter
+Använd inställningen för nya klasser
+Aktiverad på alla enheter
+Inaktiverad på alla enheter
+Aktiverad på vissa enheter
+Med datakällor
+Inga grafer
+Varje klass som en avsändare rapporterar, till exempel cpu eller mysql_perf_schema, är aktiverad eller inaktiverad på varje enhet. Mätvärden från en inaktiverad klass fortsätter att komma in och visas under Enhetens mätvärden, men inga samlas in. Aktivera eller inaktivera en klass på alla enheter eller ange vad som ska gälla för enheter som rapporterar den för första gången när ingen enhetsregel avgör det. Antalen gäller per %s och räknas om av Stream-pollern var femte minut.
+nu
+Klicka på en klass för att visa dess mätvärden under Enhetens mätvärden.
+Avsändarna som rapporterar klassen. Klicka för att visa dem under Data Streams > Enheter.
+De senast lagrade värdena, ett per avsändare, instans och fält.
+Fält
+Enheterna som samlar in klassen.
+Enheterna vars mätvärden för klassen kommer in men inte samlas in.
+Nya enheter
+Vad som ska gälla för en enhet som rapporterar klassen för första gången när ingen enhetsregel avgör det.
+Inaktiverad (inställning)
+Aktiverad (inställning)
+Inga klasser hittades
+Det gick inte att uppdatera alla valda klasser. Kontrollera Stream-loggen och försök igen.
+Aktiverade %s klasser på %s enheter. Deras grafer och datakällor skapas vid nästa Stream-pollningscykel.
+Inaktiverade %s klasser på %s enheter och tog bort %s grafer och %s datakällor.
+Uppdaterade inställningen för nya enheter för %s klasser.
+Klicka på ”Fortsätt” för att inaktivera följande klasser på de %s enheter som rapporterar dem. Deras %s grafer och %s datakällor tas bort tillsammans med de Stream-datafrågor som bara listar dem. Mätvärdena fortsätter att komma in och visas under Data Streams > Enhetens mätvärden, men inga samlas in. För enheter som rapporterar dem för första gången gäller fortfarande inställningen för nya enheter.
+Klicka på ”Fortsätt” för att aktivera följande klasser på de %s enheter som rapporterar dem. Deras grafer och datakällor skapas vid nästa Stream-pollningscykel.
+Klicka på ”Fortsätt” för att låta enheter som rapporterar följande klasser för första gången följa inställningen för nya klasser när ingen enhetsregel avgör det. Enheterna behåller sina befintliga klasser.
+Klicka på ”Fortsätt” för att %s följande klasser på enheter som rapporterar dem för första gången när ingen enhetsregel avgör det. Enheterna behåller sina befintliga klasser.
+Ta bort grafer och datakällor
+Ta bort grafer, datakällor och datafrågor
+Tysta eller föräldralösa
+Över 1 dag
+Mätvärden borttagna
+Tog bort %s datakällor, %s grafer, %s datafrågeindex och %s datafrågor.
+Välj föräldralösa eller tysta datakällor eller datakällor som aldrig tagit emot värden för att ta bort dem.
+och %s till
+Klicka på ”Fortsätt” för att ta bort följande %s datakällor och de %s grafer som använder dem. De datafrågeindex som då inte längre används tas bort från sina enheter. En Stream-datafråga utan datakällor tas bort från sin enhet tillsammans med indexcachen. Även de senaste värdena för instanser som slutat komma in raderas. Om mätvärdena återkommer till en aktiverad klass skapar Stream graferna på nytt.
+Klicka på ”Fortsätt” för att ta bort följande %s datakällor och de %s grafer som använder dem samt de datafrågeindex som då inte längre används. Deras Stream-datafrågor finns kvar på enheterna. De senaste värdena för instanser som slutat komma in raderas också. Om mätvärdena återkommer till en aktiverad klass skapar Stream graferna på nytt.
+Tar emot: %s, föräldralösa: %s, tysta: %s, aldrig mottagna: %s, enheten nere: %s, enheten inaktiverad: %s. En datakälla är tyst när den inte fått något värde under längre tid än enhetens tidsgräns för Stream Device Down Timeout (%s som standard). Den är föräldralös när enhetens avsändare fortfarande rapporterar, till exempel när avsändaren slutat skicka dess klass eller instans. Aldrig mottagna betyder att inget värde någonsin skrivits till datakällan. Det är normalt under någon minut efter att den skapats. Annars kan datakällan inte matcha det avsändaren rapporterar, till exempel om den inte blev färdigskapad och saknar RRD-fil eller om dess datafråga nu indexerar instansen på ett annat sätt. Välj föräldralösa eller tysta datakällor eller datakällor som aldrig tagit emot värden för att ta bort dem med deras grafer och datafrågeindex. Värden från inaktiverade enheter kastas. Under Data Streams > Enheter visas om deras avsändare fortfarande rapporterar.
+Den avsändaren kan inte rensas.
+Rensade %s Stream-mätposter som %s slutade skicka.
+Rensa Stream-mätposter
+Stäng
+Rensar. Det kan ta en stund för en avsändare med många poster. Sidan läses in på nytt när det är klart.
+Grafer, datakällor och RRD-filer ändras inte. Ett mätvärde som kommer in igen listas på nytt. Föräldralösa datakällor finns kvar tills du tar bort dem under Data Streams > Datakällor.
+Rensa tar bort de senaste värdena för alla avsändares mätvärden som inte kommit in på längre tid än Keep Latest Metric Values (%s): %s poster. De tas bort från Data Streams > Enhetens mätvärden och från postantalen. Stream-pollern gör också detta varje minut. Rensa gör det nu.
+Inga Stream-mätposter är äldre än Keep Latest Metric Values (%s), så det finns inget att rensa. Stream-pollern rensar dem varje minut. Använd rensningsikonen på avsändarens rad för att radera poster för mätvärden som en viss avsändare slutat skicka.
+Rensa tar nu bort de %s senaste värdena för %s vars mätvärden inte kommit in på längre tid än %s, enhetens Stream Device Down Timeout, till exempel värden för klasser som avsändaren slutat skicka. Annars tar Keep Latest Metric Values (%s) bort dem senare. De tas bort från Data Streams > Enhetens mätvärden och antalet poster minskar genast.
+Alla mätvärden från %s kom in inom %s, så det finns inget att rensa.
+Du har inte åtkomst till den här enheten.
+Avsändaren saknas, datakällor finns kvar
+Rensa poster för mätvärden som slutat komma in för längre sedan än Keep Latest Metric Values
+%s enheter har fortfarande Stream-datakällor, men ingen avsändare har rapporterat för dem på en vecka.
+Enhetens värdnamn. Klicka på det för att visa avsändarens enhetsmätvärden eller någon annanstans på raden för att visa dess detaljer.
+De senaste värdena som sparats för avsändaren, ett per mätvärde och instans. Värden för mätvärden som slutat komma in sparas och visas under Enhetens mätvärden tills Keep Latest Metric Values (%s) rensar dem.
+Enhetens Stream-datakällor som tar emot värden.
+Enhetens Stream-datakällor som inte får några värden eftersom avsändaren slutat rapportera eller som är nere tillsammans med sin enhet.
+Enhetens Stream-datakällor som inte får några värden trots att avsändaren fortfarande rapporterar, till exempel när avsändaren slutat skicka deras klass eller instans. Ta bort dem under Data Streams > Datakällor.
+Hantera enhetens klasser och delar, länka avsändaren till en befintlig enhet, till exempel en SNMP-avläst router som också strömmar telemetri, eller koppla loss den.
+Hantera enhetens klasser och delar
+Rensa poster för mätvärden som avsändaren slutat skicka
+Visa avsändarens enhetsmätvärden
+Klicka på värdnamnet för att visa enhetens Stream-datakällor eller någon annanstans på raden för att visa dess detaljer.
+Typ
+Visa enhetens Stream-datakällor
+Ingen avsändare har rapporterat för den här enheten på en vecka
+Avläst enhet med Stream-data
+Stream-enhet
+Alla enheter med Stream-datakällor har en avsändare
+Läser in enhetsdetaljer…
+Det gick inte att läsa in enhetsdetaljerna.
+Stäng enhetsdetaljerna
+Enhetsdetaljer
+Avsändaren eller enheten finns inte längre.
+%s (för %s sedan)
+Inga ännu
+Stream: %s grafer, %s datakällor, %s datafrågor.
+Avlästa: %s grafer, %s datakällor, %s datafrågor.
+Inte sedd ännu
+Föräldralösa datakällor
+Hantera klasser och delar
+Enheten finns inte längre.
+%s grafer, %s datakällor, %s datafrågor
+Stream-enhet [redigera: %s]
+Inga rapporterar
+Stream-del
+Avläst del
+En klass är en typ av mätvärde som en avsändare rapporterar, till exempel cpu eller mysql_perf_schema. Aktiverade klasser får sina grafer och datakällor vid nästa Stream-pollningscykel. När en klass inaktiveras tas dess grafer, datakällor och de Stream-datafrågor som bara listar den bort. Mätvärdena fortsätter att komma in och visas under Data Streams > Enhetens mätvärden, men inga samlas in. Nya klasser får det tillstånd som enhetsregeln för enhetens avsändare anger eller annars inställningen för nya klasser.
+Avgjort av
+Administratör
+Data Streams > Klasser
+Enhetsregel
+Inställning för nya klasser
+Uppgradera

@@ -1,0 +1,393 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WeatherMap\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: Swedish translation team\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"Stream from this device.  A Disabled device's gateway ends its subscriptions"
+" and disconnects."
+msgstr ""
+"Strömma från den här enheten. En inaktiverad enhets gateway avslutar dess "
+"prenumerationer och kopplar från den."
+
+#, php-format
+msgid "gNMI Gateway Device [edit: %s]"
+msgstr "gNMI-gatewayenhet [redigera: %s]"
+
+msgid "Gateway Offline"
+msgstr "Gatewayen är offline"
+
+msgid ""
+"Every device the gNMI Gateways stream from.  Remove has the device's gateway"
+" end its subscriptions, so the device stops streaming, then disconnect; the "
+"device is deleted once the gateway confirms.  The Cacti Device its data is "
+"stored on is kept."
+msgstr ""
+"Alla enheter som gNMI-gatewayarna strömmar från. Vid borttagning avslutar "
+"enhetens gateway dess prenumerationer så att enheten slutar strömma. "
+"Gatewayen kopplar sedan från enheten. Enheten tas bort när gatewayen har "
+"bekräftat det. Cacti-enheten där dess data lagras behålls."
+
+msgid "Classes/Paths"
+msgstr "Klasser/sökvägar"
+
+msgid "The gNMI paths subscribed to.  Click the row for them."
+msgstr ""
+"gNMI-sökvägarna som har prenumerationer. Klicka på raden för att visa dem."
+
+msgid "Message"
+msgstr "Meddelande"
+
+msgid "Class/Path"
+msgstr "Klass/sökväg"
+
+msgid "No gNMI Gateway Devices"
+msgstr "Inga gNMI-gatewayenheter"
+
+msgid "The gNMI Gateway Device details could not be loaded."
+msgstr "Det gick inte att läsa in detaljerna för gNMI-gatewayenheten."
+
+msgid "Close the gNMI Gateway Device details"
+msgstr "Stäng detaljerna för gNMI-gatewayenheten"
+
+msgid "gNMI Gateway Device details"
+msgstr "Detaljer för gNMI-gatewayenheten"
+
+msgid "Online, Sending Backlog"
+msgstr "Online, skickar köade data"
+
+msgid "Online"
+msgstr "Online"
+
+#, php-format
+msgid ""
+"The gateway has a new API Key.  Its previous key keeps working for %d hours:"
+" update the gateway's .env and restart it before then."
+msgstr ""
+"Gatewayen har en ny API-nyckel. Den föregående nyckeln fungerar i %d timmar "
+"till. Uppdatera gatewayens .env och starta om den innan dess."
+
+msgid "The gateway's previous API Key no longer works."
+msgstr "Gatewayens föregående API-nyckel fungerar inte längre."
+
+msgid "The gateway has no previous API Key to revoke."
+msgstr "Gatewayen har ingen föregående API-nyckel att återkalla."
+
+msgid "Connect the Gateway"
+msgstr "Anslut gatewayen"
+
+msgid ""
+"Put these lines in the .env of the gateway's Docker Compose directory, then "
+"start it with docker compose up -d.  The API Key is shown only now; rotate "
+"the key to get a new one."
+msgstr ""
+"Lägg dessa rader i .env i gatewayens Docker Compose-katalog och starta sedan"
+" med docker compose up -d. API-nyckeln visas bara nu. Rotera nyckeln för att"
+" få en ny."
+
+msgid ""
+"Cacti was reached over plain HTTP, which does not protect the gateway's API "
+"Key.  Device passwords are always sealed to the gateway's own key.  Use "
+"HTTPS where you can."
+msgstr ""
+"Anslutningen till Cacti gjordes via vanlig HTTP, som inte skyddar gatewayens"
+" API-nyckel. Enheternas lösenord krypteras alltid med gatewayens egen "
+"nyckel. Använd HTTPS där det är möjligt."
+
+msgid ""
+"Click 'Continue' to Enable the following gNMI Gateways.  They start "
+"streaming from their Enabled devices again."
+msgstr ""
+"Klicka på ”Fortsätt” för att aktivera följande gNMI-gatewayer. De börjar "
+"åter strömma från sina aktiverade enheter."
+
+msgid ""
+"Click 'Continue' to Disable the following gNMI Gateways.  They end every "
+"subscription, so their devices stop streaming, disconnect, and their data is"
+" refused until they are Enabled."
+msgstr ""
+"Klicka på ”Fortsätt” för att inaktivera följande gNMI-gatewayer. De avslutar"
+" alla prenumerationer så att enheterna slutar strömma och kopplas från. "
+"Deras data nekas tills de aktiveras igen."
+
+msgid ""
+"Click 'Continue' to delete the following gNMI Gateways and their devices.  A"
+" gateway still running registers again and, finding none of its devices, "
+"ends their subscriptions and disconnects.  Disable a gateway to keep it from"
+" streaming instead."
+msgstr ""
+"Klicka på ”Fortsätt” för att ta bort följande gNMI-gatewayer och deras "
+"enheter. En gateway som fortfarande körs registrerar sig igen och avslutar "
+"prenumerationerna och kopplar från när den inte hittar några av sina "
+"enheter. Inaktivera i stället gatewayen för att hindra den från att strömma."
+
+msgid ""
+"A name for this gateway.  Saving a new gateway creates its API Key and shows"
+" the lines to put in its .env."
+msgstr ""
+"Ett namn på gatewayen. När en ny gateway sparas skapas dess API-nyckel och "
+"raderna som ska läggas i dess .env visas."
+
+msgid "Where the gateway runs, or who looks after it."
+msgstr "Var gatewayen körs eller vem som ansvarar för den."
+
+msgid ""
+"Tags added to every value of this gateway's devices, one name=value per "
+"line, such as site=NYC1 or datacenter=DC2.  A device's own tags of the same "
+"name override them.  Device Rules read them, as |tag:site| in a rule's Site,"
+" so the Cacti Devices' Site and Location follow them, also when they change."
+msgstr ""
+"Taggar som läggs till varje värde från gatewayens enheter, en per rad i "
+"formen namn=värde, till exempel site=NYC1 eller datacenter=DC2. Enhetens "
+"egna taggar med samma namn har företräde. Enhetsregler läser dem, till "
+"exempel |tag:site| i regelns Plats, så att Cacti-enheternas plats och "
+"position följer dem även när de ändras."
+
+msgid ""
+"A Disabled gateway ends every subscription, so its devices stop streaming, "
+"and its data is refused."
+msgstr ""
+"En inaktiverad gateway avslutar alla prenumerationer, så att dess enheter "
+"slutar strömma och deras data nekas."
+
+msgid "gNMI Gateway [new]"
+msgstr "gNMI-gateway [ny]"
+
+#, php-format
+msgid "the previous key works until %s"
+msgstr "den föregående nyckeln fungerar till %s"
+
+#, php-format
+msgid "gNMI Gateway [edit: %s]"
+msgstr "gNMI-gateway [redigera: %s]"
+
+msgid "Gateway UUID"
+msgstr "Gatewayens UUID"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Database Connection"
+msgstr "Databasanslutning"
+
+msgid "Not Yet: waiting for the gateway to start"
+msgstr "Inte ännu. Väntar på att gatewayen ska starta"
+
+msgid "Registered Via"
+msgstr "Registrerad via"
+
+msgid "stream.php with an API Key"
+msgstr "stream.php med en API-nyckel"
+
+#, php-format
+msgid "%s batches cached at the gateway"
+msgstr "%s batcher cachade på gatewayen"
+
+msgid "Backlog"
+msgstr "Kö"
+
+msgid "Metrics Received"
+msgstr "Mottagna mätvärden"
+
+msgid "Last Batch"
+msgstr "Senaste batch"
+
+msgid "Last Seen"
+msgstr "Senast sedd"
+
+msgid "Registration"
+msgstr "Registrering"
+
+#, php-format
+msgid ""
+"Rotating gives the gateway a new API Key, shown once.  The current key keeps"
+" working for %d hours, so the gateway's .env can be updated without a gap."
+msgstr ""
+"Vid rotation får gatewayen en ny API-nyckel som visas en gång. Den nuvarande"
+" nyckeln fungerar i %d timmar till, så att gatewayens .env kan uppdateras "
+"utan avbrott."
+
+msgid "Rotate Key"
+msgstr "Rotera nyckel"
+
+msgid "Previous API Key"
+msgstr "Föregående API-nyckel"
+
+#, php-format
+msgid ""
+"The previous key works until %s.  Revoke it now if the gateway already has "
+"its new key, or if the previous key may be known to others; a gateway still "
+"using it is refused until its .env is updated."
+msgstr ""
+"Den föregående nyckeln fungerar till %s. Återkalla den nu om gatewayen redan"
+" har sin nya nyckel eller om den föregående nyckeln kan vara känd av andra. "
+"En gateway som fortfarande använder den nekas åtkomst tills dess .env har "
+"uppdaterats."
+
+msgid "Revoke Previous Key"
+msgstr "Återkalla föregående nyckel"
+
+msgid ""
+"No gNMI Devices.  Add the devices this gateway should stream from with the +"
+" above."
+msgstr ""
+"Inga gNMI-enheter. Lägg till enheterna som gatewayen ska strömma från med + "
+"ovan."
+
+msgid ""
+"gNMI Gateways run on edge networks, connect to gNMI devices and stream their"
+" telemetry to Cacti.  Add a gateway with the + above: Cacti creates its API "
+"Key and shows the lines for its .env.  Deploy it with the Docker Compose "
+"files in the plugin's gnmi directory; it registers through stream.php with "
+"that key.  Open a gateway to add the devices it streams from and the classes"
+" to stream."
+msgstr ""
+"gNMI-gatewayer körs i kantnätverk, ansluter till gNMI-enheter och strömmar "
+"deras telemetri till Cacti. Lägg till en gateway med + ovan. Cacti skapar "
+"dess API-nyckel och visar raderna för dess .env. Distribuera den med Docker "
+"Compose-filerna i insticksmodulens gnmi-katalog. Den registrerar sig via "
+"stream.php med nyckeln. Öppna en gateway för att lägga till enheterna den "
+"strömmar från och klasserna som ska strömmas."
+
+msgid "Errors"
+msgstr "Fel"
+
+msgid "API"
+msgstr "API"
+
+msgid "Database"
+msgstr "Databas"
+
+msgid "No gNMI Gateways"
+msgstr "Inga gNMI-gatewayer"
+
+msgid "OpenTelemetry"
+msgstr "OpenTelemetry"
+
+#, php-format
+msgid "%d Stream Device was left out because you do not have access to it."
+msgid_plural ""
+"%d Stream Devices were left out because you do not have access to them."
+msgstr[0] "%d Stream-enhet utelämnades eftersom du saknar åtkomst till den."
+msgstr[1] "%d Stream-enheter utelämnades eftersom du saknar åtkomst till dem."
+
+msgid "Matching Devices"
+msgstr "Matchande enheter"
+
+msgid "Disabled (New Classes setting)"
+msgstr "Inaktiverad (inställningen för nya klasser)"
+
+msgid "Enabled (New Classes setting)"
+msgstr "Aktiverad (inställningen för nya klasser)"
+
+msgid "Classes of the Devices This Rule Matches"
+msgstr "Klasser för enheterna som regeln matchar"
+
+#, php-format
+msgid ""
+"A class first seen on a Device whose sender this rule matches is Enabled or "
+"Disabled as set here, else as set for every Device on Data Streams > "
+"Classes, else as the New Classes setting says.  Enabling or Disabling for "
+"the matching Devices also changes the classes those %s Devices already have;"
+" Disabling removes their graphs and data sources."
+msgstr ""
+"En klass som först visas på en enhet vars avsändare matchar regeln aktiveras"
+" eller inaktiveras enligt inställningen här. Annars gäller inställningen för"
+" alla enheter under Data Streams > Klasser eller, i sista hand, "
+"inställningen för nya klasser. När du aktiverar eller inaktiverar för "
+"matchande enheter ändras även klasserna som dessa %s enheter redan har. "
+"Inaktivering tar bort deras grafer och datakällor."
+
+msgid ""
+"The state the class takes when it is first seen on a Device this rule "
+"matches."
+msgstr ""
+"Tillståndet som klassen får första gången den visas på en enhet som regeln "
+"matchar."
+
+msgid "Devices Enabled"
+msgstr "Aktiverade enheter"
+
+msgid "Devices Disabled"
+msgstr "Inaktiverade enheter"
+
+msgid "The senders this rule matches have reported no classes yet."
+msgstr ""
+"Avsändarna som regeln matchar har ännu inte rapporterat några klasser."
+
+msgid "Enable for New and Matching Devices"
+msgstr "Aktivera för nya och matchande enheter"
+
+msgid "Disable for New and Matching Devices"
+msgstr "Inaktivera för nya och matchande enheter"
+
+#, php-format
+msgid ""
+"Disabled %s classes for this rule and its %s matching Devices, and removed "
+"%s Graphs and %s Data Sources."
+msgstr ""
+"Inaktiverade %s klasser för regeln och dess %s matchande enheter och tog "
+"bort %s grafer och %s datakällor."
+
+#, php-format
+msgid ""
+"Click 'Continue' to Disable the following classes for new Devices of this "
+"rule and for its %s matching Devices.  Their %s Graphs and %s Data Sources "
+"are removed, with the Stream Data Queries that only list them.  Their "
+"metrics still arrive and show on Data Streams > Device Metrics."
+msgstr ""
+"Klicka på ”Fortsätt” för att inaktivera följande klasser för regelns nya "
+"enheter och dess %s matchande enheter. Deras %s grafer och %s datakällor tas"
+" bort tillsammans med de Stream-datafrågor som bara listar dem. Mätvärdena "
+"fortsätter att komma in och visas under Data Streams > Enhetens mätvärden."
+
+#, php-format
+msgid ""
+"Click 'Continue' to Enable the following classes for new Devices of this "
+"rule and for its %s matching Devices, which get their graphs and data "
+"sources with the next Stream poller cycle."
+msgstr ""
+"Klicka på ”Fortsätt” för att aktivera följande klasser för regelns nya "
+"enheter och dess %s matchande enheter. Deras grafer och datakällor skapas "
+"vid nästa Stream-pollningscykel."
+
+msgid ""
+"Click 'Continue' to have the following classes follow the New Classes "
+"setting on new Devices of this rule.  Existing Devices keep their classes."
+msgstr ""
+"Klicka på ”Fortsätt” för att låta följande klasser följa inställningen för "
+"nya klasser på regelns nya enheter. Befintliga enheter behåller sina "
+"klasser."
+
+#, php-format
+msgid ""
+"Click 'Continue' to %s the following classes when they are first seen on "
+"Devices of this rule.  Existing Devices keep their classes."
+msgstr ""
+"Klicka på ”Fortsätt” för att %s följande klasser när de först visas på "
+"regelns enheter. Befintliga enheter behåller sina klasser."
+
+msgid ""
+"Data Query: one graph per index of a Stream Data Query, such as each disk or"
+" table.  Data Template: one graph per Device, of Stream Data Templates."
+msgstr ""
+"Datafråga: en graf per index i en Stream-datafråga, till exempel för varje "
+"disk eller tabell. Datamall: en graf per enhet, från Stream-datamallar."
+
+msgid ""
+"The class of metrics the graph shows.  A pattern when a Data Query matches "
+"several classes."
+msgstr ""
+"Klassen för mätvärdena som grafen visar. Ett mönster när en datafråga "
+"matchar flera klasser."
+
+msgid "Data Query"
+msgstr "Datafråga"
