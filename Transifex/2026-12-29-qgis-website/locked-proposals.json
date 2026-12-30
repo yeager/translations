@@ -7602,17 +7602,465 @@
     "status": "local proposal; publication not verified"
   },
   {
+    "index": 26946,
+    "source": "Don't try to label empty geometries",
+    "previous": "",
+    "suggested": "Försök inte etikettera tomma geometrier",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26952,
+    "source": "Another awesome release in the trail of great QGIS releases we have made across 18 years of development. This release is so jam-packed with new features and improvements big and small, it is hard to know where to start. Some of the marquee features include vector tile support, huge advances in mdal / mesh support, native support for temporal data in WMS-T, PG Raster, vector providers, and mesh layers. Users focussed on cartography and digitising haven't been left out either, with many new options for you!",
+    "previous": "",
+    "suggested": "Ännu en fantastisk version i raden av QGIS-utgåvor som vi har skapat under 18 års utveckling. Versionen är fylld av stora och små förbättringar och nya funktioner. Här försöker vi beskriva höjdpunkterna.",
+    "status": "local proposal; publication not verified"
+  },
+  {
     "index": 26953,
     "source": "We would like to thank the developers, documenters, testers, and all the many folks out there who volunteer their time and effort (or fund people to do so). From the QGIS community, we hope you enjoy this release! If you wish to donate time, money, or otherwise get involved in making QGIS more awesome, please wander along to `QGIS.ORG <qgis.org>`__ and lend a hand!",
     "previous": "",
-    "suggested": "Vi vill tacka utvecklarna, dokumentationsskribenterna, testarna och alla andra som frivilligt lägger ned tid och arbete eller finansierar sådant arbete. Vi i QGIS-gemenskapen hoppas att du uppskattar versionen! Om du vill bidra med tid eller pengar eller på annat sätt göra QGIS bättre kan du besöka `QGIS.ORG <qgis.org>`__ och hjälpa till!",
+    "suggested": "Vi vill tacka utvecklarna, dokumentationsskribenterna, testarna och alla andra som frivilligt lägger ned tid och arbete eller finansierar sådant arbete. Vi i QGIS-gemenskapen hoppas att du uppskattar versionen!",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26954,
+    "source": "QGIS is supported by donors and sustaining members. A current list of donors who have made financial contributions large and small to the project can be seen on our `donors list <https://www.qgis.org/en/site/about/sustaining_members.html#list-of-donors>`__. If you would like to become an official project sustaining member, please visit our `sustaining member page <https://www.qgis.org/en/site/getinvolved/governance/sustaining_members/sustaining_members.html#qgis-sustaining-memberships>`__ for details. Sponsoring QGIS helps us to fund our regular developer meetings, maintain project infrastructure, and fund bug fixing efforts. A complete list of current sponsors is provided below - our very great thank you to all of our sponsors!",
+    "previous": "",
+    "suggested": "QGIS får stöd från bidragsgivare och stödmedlemmar. En aktuell förteckning över dem som har bidragit ekonomiskt finns i vår `lista över bidragsgivare <https://www.qgis.org/en/site/about/sustainability.html>`__.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26955,
+    "source": "Annotations for the map canvas' grid decoration are now fully customizable including font color, buffer, etc.",
+    "previous": "",
+    "suggested": "Rutnätsdekorationens koordinatetiketter på kartytan kan nu anpassas fullt ut, inklusive teckensnittsfärg och buffert.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26958,
+    "source": "This is useful is you wish to accumulate data in your temporal visualisation instead of showing a 'moving time window' across your data.",
+    "previous": "",
+    "suggested": "Det är användbart om du vill samla data i den tidsbaserade visualiseringen i stället för att visa ett förflyttat tidsfönster.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26961,
+    "source": "Feature: Add a new \"Redraw Layer Only\" mode for temporal vector layers",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till läget ”Rita bara om lagret” för tidsbaserade vektorlager",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26962,
+    "source": "\"Single field with DateTime\": Allows selection of a single Date or DateTime field from the layer. Features will be shown whenever this field value is within the canvas time range",
+    "previous": "",
+    "suggested": "”Ett fält med datum och tid”: Välj ett enda datum- eller datumtidsfält i lagret. Objekten visas när fältets värde ligger inom kartytans tidsintervall.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26963,
+    "source": "\"Separate Fields for Start and End Date/Time\": Allows selection of start and end Date/DateTime fields from the layer. Features will be shown whenever the time interval calculated from these fields overlaps the canvas time range",
+    "previous": "",
+    "suggested": "”Separata fält för start- och slutdatum/tid”: Välj start- och slutdatum eller datumtider i lagret. Objekten visas när intervallet från fälten överlappar kartytans tidsintervall.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26964,
+    "source": "We should consider extending this in future, e.g. to add modes like \"start time + fixed duration\", \"start time + duration from field\", \"start and end time via expressions\", etc.",
+    "previous": "",
+    "suggested": "I framtiden kan detta utökas med lägen som ”starttid + fast varaktighet”, ”starttid + varaktighet från fält” och ”start- och sluttid via uttryck”.",
     "status": "local proposal; publication not verified"
   },
   {
     "index": 26965,
     "source": "Unlike the Time Manager plugin approach, the approach taken here is to rely completely on QGIS expressions and feature requests to do the filtering (Time Manager uses layer filter strings and attempts to set a native SQL filter syntax so that filtering is done on the backend). This is intentional because it provides a unified filter approach regardless of the provider used (i.e. we don't need to worry about the different SQL syntaxes used natively by the different providers). The beauty of feature request expression compilation **should** mean that the QGIS expressions are magically turned into native backend queries, BUUUUUUUUUUUT... because we lack QGIS expression support for DateTime literals, we currently rely on the \"to\\_datetime\" expression function and coerce everything through strings. None of the expression compilers handle this function, so currently \\*all\\* filtering is done on the QGIS side. We need to add functions for optimised DateTime literal creation and then ensure that the different compilers correctly map these literals across to the backend filter syntax to allow all the filtering work to be done on the database side...",
     "previous": "",
-    "suggested": "Till skillnad från insticksmodulen Time Manager använder den här metoden enbart QGIS-uttryck och objektförfrågningar för filtrering. Time Manager använder lagerfiltersträngar och försöker ange inbyggd SQL så att filtreringen sker på serversidan. Avsikten är att ge en enhetlig filtreringsmetod oavsett leverantör, utan att behöva hantera deras olika SQL-syntaxer. När uttryck för objektförfrågningar kompileras bör QGIS-uttrycken kunna omvandlas till leverantörens egna frågor. Eftersom QGIS-uttryck saknar stöd för datumtidsliteraler används dock funktionen ”to\\_datetime” och alla värden omvandlas via strängar. Ingen av uttryckskompilatorerna hanterar funktionen, så all filtrering sker för närvarande i QGIS. Funktioner för effektivt skapande av datumtidsliteraler behöver läggas till, och kompilatorerna måste översätta literalerna till leverantörens filtersyntax så att filtreringen kan ske i databasen.",
+    "suggested": "Till skillnad från insticksmodulen Time Manager använder den här metoden enbart QGIS-uttryck och objektförfrågningar för filtrering. Time Manager använder lagerfiltersträngar och försöker ange inbyggd SQL.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26966,
+    "source": "You will be able to set the project temporal range either by using manual input or by calculating it from the current project's temporal layers. The latter can be done by clicking the provided \"Calculate from Layers\" button.",
+    "previous": "",
+    "suggested": "Du kan ange projektets tidsintervall manuellt eller beräkna det från projektets tidsbaserade lager. Klicka på ”Beräkna från lager” för att göra det senare.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26967,
+    "source": "Here's an example of setting the project temporal range. |image5|",
+    "previous": "",
+    "suggested": "Här är ett exempel på hur projektets tidsintervall anges. |image5|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26968,
+    "source": "Prior discussions about QGIS temporal support can be found `here <https://github.com/qgis/QGIS-Enhancement-Proposals/issues/161>`__ and `here <https://github.com/qgis/QGIS-Enhancement-Proposals/issues/128>`__.",
+    "previous": "",
+    "suggested": "Tidigare diskussioner om tidsstöd i QGIS finns `här <https://github.com/qgis/QGIS-Enhancement-Proposals/issues/161>`__ och `här <https://github.com/qgis/QGIS-Enhancement-Proposals/issues/128>`__.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26969,
+    "source": "Below is an example of the workflow. |image6|",
+    "previous": "",
+    "suggested": "Nedan visas ett exempel på arbetsflödet. |image6|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26970,
+    "source": "You can find the API for Python by searching for 'Temporal' in the python docs (`link <https://qgis.org/pyqgis/master/search.html?q=Temporal&check_keywords=yes&area=default>`__).",
+    "previous": "",
+    "suggested": "Du hittar Python-API:t genom att söka efter ”Temporal” i Pythondokumentationen (`länk <https://qgis.org/pyqgis/master/search.html?q=Temporal&check_keywords=yes&area=default>`__).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26973,
+    "source": "Feature: Add tool button to \"Deselect Features from the Current Active layer\"",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till en verktygsknapp för att avmarkera objekt",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26995,
+    "source": "An example how to set the above labeling in Python console::",
+    "previous": "",
+    "suggested": "Ett exempel på hur etiketteringen ovan ställs in i Python-konsolen::",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26996,
+    "source": "With new \"centroid\" placement:",
+    "previous": "",
+    "suggested": "Med det nya placeringsläget ”Centroid”:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26999,
+    "source": "The temporal settings in the properties widget are only the reference time and the provider time unit: |image36|",
+    "previous": "",
+    "suggested": "De enda tidsinställningarna i egenskapskontrollen är referenstiden och leverantörens tidsenhet: |image36|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27001,
+    "source": "There is also the option to set a static dataset, that is to choose a dataset that will be rendered independently of the QGIS time controller. To do that the user can check the check box at the bottom of the temporal page of the properties widget: |image37| For now, as it was simpler to implement and allows the required dataset to be chosen directly, the user can independently choose scalar dataset and vector dataset from combo boxes with the time associated for each dataset (relative time for data without reference time). If required, a unique time could be implemented but that could lead to inconsistent results with non synchronous datasets. The static dataset settings are in the temporal page but can be easily put in the source page if wanted.",
+    "previous": "",
+    "suggested": "Du kan också ange en statisk datamängd som ritas upp oberoende av QGIS tidsstyrenhet. Markera kryssrutan längst ned på sidan med tidsinställningar för att göra detta.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27003,
+    "source": "The default method is set to \"none\" for resampling from vertices to faces and to \"neighbor average\" for resampling from faces to vertices. Then the default rendering is always smooth. |image38|",
+    "previous": "",
+    "suggested": "Standardmetoden är ”ingen” vid omsampling från hörn till ytor och ”grannmedelvärde” från ytor till hörn. Standardrenderingen blir då alltid jämn. |image38|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27004,
+    "source": "The feature also refactors the raster and vector layer properties menu style. |image42|",
+    "previous": "",
+    "suggested": "Funktionen innebär också en omarbetning av menyernas utseende för raster- och vektorlager. |image42|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27008,
+    "source": "There are new options to display 1D mesh (edges) in the mesh frame tab |image43|",
+    "previous": "",
+    "suggested": "Det finns nya alternativ för att visa endimensionella meshkanter på fliken för meshramen. |image43|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27013,
+    "source": "This spacing setting also defines the maximum size of arrows because arrows can't overlap. |image49|",
+    "previous": "",
+    "suggested": "Avståndsinställningen styr också pilarnas maximala storlek eftersom pilarna inte får överlappa. |image49|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27014,
+    "source": "This allows users to manually override the legend's default setting for \"split layers\" on a layer-by-layer basis, by double clicking a layer in the layout legend panel and choosing whether that layer:",
+    "previous": "",
+    "suggested": "Du kan åsidosätta teckenförklaringens standardinställning för att dela lager separat för varje lager. Dubbelklicka på ett lager i layoutens panel för teckenförklaringen och välj om lagret:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27015,
+    "source": "Can ALWAYS be split over multiple columns (regardless of the legend's setting)",
+    "previous": "",
+    "suggested": "Alltid får delas över flera kolumner, oavsett teckenförklaringens inställning",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27016,
+    "source": "Can NEVER be split over multiple columns (regardless of the legend's setting)",
+    "previous": "",
+    "suggested": "Aldrig får delas över flera kolumner, oavsett teckenförklaringens inställning",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27018,
+    "source": "This allows users to (optionally) customise the symbol appearance for a legend node, e.g. to tweak the colors or symbol sizes to better provide a \"representative\" patch symbol compared with how those corresponding features actually appear on the map.",
+    "previous": "",
+    "suggested": "Du kan anpassa symbolens utseende för en nod i teckenförklaringen, exempelvis färger och symbolstorlekar, så att symbolrutan bättre representerar motsvarande objekts utseende.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27019,
+    "source": "It's useful for exaggerating symbol widths, or for manually tweaking the colors of semi-transparent symbols so that the colors represent the actual appearance of the symbols when rendered on top of the map content. Or to tweak the marker interval/offset in marker lines so that the markers are nicely spaced in the legend patch.",
+    "previous": "",
+    "suggested": "Det är användbart för att göra symboler bredare eller justera färgerna hos halvtransparenta symboler så att de motsvarar hur de ser ut ovanpå kartinnehållet.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27020,
+    "source": "This allows user control over the column content, for cases when the automatic column generation doesn't result in the desired results.",
+    "previous": "",
+    "suggested": "Det ger användaren kontroll över kolumnernas innehåll när den automatiska kolumngenereringen inte ger önskat resultat.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27026,
+    "source": "Width and height can be individually overridden, with the node falling back to the default width or height when the override isn't set.",
+    "previous": "",
+    "suggested": "Bredd och höjd kan åsidosättas var för sig. Om ett värde inte anges använder noden standardbredden eller standardhöjden.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27028,
+    "source": "Gives flexibility to allow \"nesting\" legend groups/subgroups/symbols and much greater control over legend item placement.",
+    "previous": "",
+    "suggested": "Det ger frihet att ”nästla” grupper, undergrupper och symboler i teckenförklaringen och mycket större kontroll över objektens placering.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27029,
+    "source": "A new import content from clipboard feature has been added to QGIS' table editor to enable quicker layout fixed table item editing and creation.",
+    "previous": "",
+    "suggested": "En ny funktion för att importera innehåll från urklipp har lagts till i QGIS tabellediterare för att snabbare skapa och redigera fasta tabellobjekt i layouter.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27030,
+    "source": "Feature: Add numeric formatter \"fraction\" style",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till talformatet ”Bråk”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27031,
+    "source": "This style represents decimal numbers as vulgar fractions, e.g. \"3/4\" instead of 0.75.",
+    "previous": "",
+    "suggested": "Formatet visar decimaltal som allmänna bråk, till exempel 3/4 i stället för 0,75.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27032,
+    "source": "Options include using Unicode superscript and subscript characters for nicer typography, e.g. ¹⁷/₂₃ (this is the default mode, disabling this option uses the \"17/23\" format). An option also exists for using dedicated unicode characters for specific fractions (where a unicode character exists), e.g. ½ or ¾.",
+    "previous": "",
+    "suggested": "Du kan använda Unicode-tecken för upphöjda och nedsänkta siffror för snyggare typografi, till exempel ¹⁷/₂₃. Det är standard. Om alternativet stängs av används formatet ”17/23”. Det går också att använda särskilda Unicode-bråktecken.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27033,
+    "source": "Ultimately this allows for creation of scalebars with fractional representations of distances, e.g. 0 ----- ½ ----- 1 km (instead of 0 ------ 0.5 ------ 1km)",
+    "previous": "",
+    "suggested": "Det gör det möjligt att skapa skalstockar med avstånd i bråkform, till exempel 0 ----- ½ ----- 1 km i stället för 0 ------ 0,5 ------ 1 km.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27034,
+    "source": "Feature: Add \"stepped line\" and \"hollow\" scalebar styles",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till skalstocksstilarna ”Stegad linje” och ”Ihålig”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27035,
+    "source": "Hollow (aka \"South African\") style:",
+    "previous": "",
+    "suggested": "Ihålig stil (även kallad ”sydafrikansk”):",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27036,
+    "source": "Adds an explicit choice between SVG or raster image sources, which allows us to clean up the configuration panel for layout pictures by hiding options which don't apply to a certain picture source. Also permits us to:",
+    "previous": "",
+    "suggested": "Lägger till ett uttryckligt val mellan SVG- och rasterbilder som bildkälla. Därmed kan konfigurationspanelen för layoutbilder dölja alternativ som inte gäller för den valda bildkällan.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27039,
+    "source": "``make_interval`` Allows direct construction of interval values from years/months/weeks/days/hours/minutes/second values, without having to construct a string representation of the interval first",
+    "previous": "",
+    "suggested": "``make_interval`` Skapar ett intervall direkt från värden för år, månader, veckor, dagar, timmar, minuter och sekunder utan att först skapa en strängrepresentation.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27052,
+    "source": "``@map_start_time`` Start of the map's temporal time range (as a datetime value)",
+    "previous": "",
+    "suggested": "``@map_start_time`` Kartans tidsintervalls början som datum och tid",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27053,
+    "source": "``@map_end_time`` End of the map's temporal time range (as a datetime value)",
+    "previous": "",
+    "suggested": "``@map_end_time`` Kartans tidsintervalls slut som datum och tid",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27054,
+    "source": "``@map_interval:`` Duration of the map's temporal time range (as an interval value)",
+    "previous": "",
+    "suggested": "``@map_interval:`` Längden på kartans tidsintervall som ett intervallvärde",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27057,
+    "source": "This adds a feature browser to the expression builder so one can browse features to see the result of the expression |image65|",
+    "previous": "",
+    "suggested": "Det lägger till en objektbläddrare i uttrycksbyggaren så att du kan bläddra bland objekten och se uttryckets resultat. |image65|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27058,
+    "source": "A new widget is added: ``QgsFeaturePickerWidget``. For the moment, it's a simple combobox (but inherits widget so we can add a map picker button later on). It behaves the same way than the one in the relation reference widget (an editable combobox).",
+    "previous": "",
+    "suggested": "En ny kontroll har lagts till, ``QgsFeaturePickerWidget``. För närvarande är den en enkel kombinationsruta, men den ärver en kontroll så att en knapp för kartval kan läggas till senare. Den fungerar som väljaren i kontrollen för relationsreferenser.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27059,
+    "source": "It relies on the same base model (``QgsFeatureFilterModel``). A new abstract class ``QgsFeaturePickerModelBase`` regroups the logic of the, and the new model is called ``QgsFeaturePickerModel``. Basically the ``QgsFeaturePickerModel`` used the feature id to identify the features while ``QgsFeatureFilterModel`` use a list of attributes (the foreign keys of a relation). It declutters a bit the former model which was quite...cluttered.",
+    "previous": "",
+    "suggested": "Den bygger på samma basmodell, ``QgsFeatureFilterModel``. Den nya abstrakta klassen ``QgsFeaturePickerModelBase`` samlar logiken och den nya modellen heter ``QgsFeaturePickerModel``.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27060,
+    "source": "As a side note, I tried to use templates for ``QgsFeaturePickerModelBase``, but since templates cannot be mixed with Q\\_OBJECT, the alternatives sounded like the code would be less readable.",
+    "previous": "",
+    "suggested": "Jag försökte använda mallar för ``QgsFeaturePickerModelBase``, men eftersom mallar inte kan kombineras med Q\\_OBJECT skulle de andra alternativen ge mindre lättläst kod.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27062,
+    "source": "A new button is added that allows editing of saved expressions. It is only active when a user expression is selected in the expressions tree. When pressed, it opens a window that allows the currently selected user expression to be edited. Changing the label of the expression makes a copy of the currently existing one. `Demo <https://imgur.com/w3UEOoR>`__",
+    "previous": "",
+    "suggested": "En ny knapp gör det möjligt att redigera sparade uttryck. Den är bara aktiv när ett användaruttryck är markerat i uttrycksträdet.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27079,
+    "source": "Feature: Make Add Group button act as Group Selected if selected layers >= 2",
+    "previous": "",
+    "suggested": "Ny funktion: Knappen ”Lägg till grupp” fungerar som ”Gruppera markerade” om minst två lager är markerade",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27080,
+    "source": "When there is more than one layer selected and the user presses the *Add Group* button, create a new group and put the selected layers in it too! |image82|",
+    "previous": "",
+    "suggested": "Om flera lager är markerade när du trycker på *Lägg till grupp* skapas en ny grupp som också innehåller de markerade lagren. |image82|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27082,
+    "source": "Feature: Turn on/off ALL selected layers with \"Space\" button",
+    "previous": "",
+    "suggested": "Ny funktion: Slå på eller av alla markerade lager med blanksteg",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27083,
+    "source": "Toggles the visibility of the currently selected layers or groups using the space button: |image84|",
+    "previous": "",
+    "suggested": "Växla synligheten för markerade lager eller grupper med blankstegstangenten. |image84|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27085,
+    "source": "This tool, which is available from the new F12 \"dev tools\" panel, is a native port of @rduivenvoorde's network logger plugin.",
+    "previous": "",
+    "suggested": "Verktyget finns i den nya panelen ”Utvecklarverktyg” som öppnas med F12. Det är en inbyggd portering av @rduivenvoordes insticksmodul för nätverksloggning.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27086,
+    "source": "It's extremely useful, so is nice to have available out-of-the-box",
+    "previous": "",
+    "suggested": "Det är mycket användbart och därför bra att ha direkt i programmet.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27099,
+    "source": "Instead of forcing a quasi-random ordering of inputs for models, this feature exposes a new \"Reorder Model Inputs\" option in the model designer which allows users control over the exact order of inputs to show users for their model.",
+    "previous": "",
+    "suggested": "I stället för att tvinga fram en närmast slumpmässig ordning för modellernas indata finns nu alternativet ”Ändra ordning på modellindata” i modellredigeraren. Det låter användaren styra i vilken ordning indata visas.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27100,
+    "source": "No more illogical ordering like showing a field choice before the layer choice it's based on!",
+    "previous": "",
+    "suggested": "Då slipper du ologiska ordningar där ett fält måste väljas innan lagret som fältet hör till har valts!",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27101,
+    "source": "Instead of forcing all child algorithms to be immediately valid and have all parameters correctly filled, this feature defers model validation until run time or when a new \"Validate model\" action is triggered.",
+    "previous": "",
+    "suggested": "I stället för att kräva att alla underalgoritmer genast är giltiga och har rätt ifyllda parametrar skjuts modellvalideringen upp tills modellen körs eller den nya åtgärden ”Validera modell” används.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27102,
+    "source": "A common frustration with the QGIS model designer is that it constantly forces models to be valid, even work-in-progress models. This means it’s impossible to add a component to a model and only partially populate its settings — you have to fill in everything upfront. If you realise mid way through this that you need to make a change somewhere else in your model, it’s impossible to do without canceling and losing all the settings you’ve already configured.",
+    "previous": "",
+    "suggested": "En vanlig källa till frustration i QGIS modellredigerare är att även pågående modeller måste vara giltiga. Det går då inte att lägga till en komponent och bara fylla i en del av dess inställningar.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27103,
+    "source": "With this feature we added a new advanced **OUTPUT\\_TYPE** parameter for the *Create constant raster layer* algorithm. Via this parameter, you can now specify an output data type for your constant raster layers.",
+    "previous": "",
+    "suggested": "Vi har lagt till den nya avancerade parametern **OUTPUT\\_TYPE** för algoritmen *Skapa konstant rasterlager*. Med parametern kan du ange utdatas datatyp för det konstanta rasterlagret.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27104,
+    "source": "When appending results, users are given a field mapping panel choice to allow them to manually set how fields are mapped to the destination layer's fields:",
+    "previous": "",
+    "suggested": "När resultat läggs till får användaren välja ett fältmappningsalternativ för att manuellt ange hur fälten motsvarar mållagrets fält:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27105,
+    "source": "Allow creation of \"Group Boxes\" in models, which are a visual indicator of logically linked model components (e.g. 'Data Preparation Steps', 'NDVI Calculation Steps', ... etc). Users can customise the color and title for group boxes.",
+    "previous": "",
+    "suggested": "Tillåt ”grupprutor” i modeller som visuellt visar vilka modellkomponenter som hör ihop, till exempel ”Dataförberedelser” och ”NDVI-beräkningar”. Användaren kan anpassa färg och titel.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27106,
+    "source": "This is very useful for debugging models -- you can see a much clearer visual picture of the flow of values through the model.",
+    "previous": "",
+    "suggested": "Det är mycket användbart vid felsökning av modeller eftersom flödet av värden genom modellen blir tydligare.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27107,
+    "source": "Feature: Add \"Save Log to File\" algorithm for models",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till algoritmen ”Spara logg till fil” för modeller",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27108,
+    "source": "This algorithm saves the contents of the execution log (right up to the point in the model at which the 'save log' algorithm executes) to a file.",
+    "previous": "",
+    "suggested": "Algoritmen sparar körningsloggens innehåll fram till den punkt då ”Spara logg” körs i modellen till en fil.",
     "status": "local proposal; publication not verified"
   }
 ]
