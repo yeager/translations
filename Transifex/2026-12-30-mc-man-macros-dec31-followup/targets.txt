@@ -1,0 +1,38 @@
+Felfilens namn.
+Namnet på den aktuella menyn.
+Det aktuella filnamnet utan ändelse.
+Liknar makrona %t och %T, men avmarkerar dessutom filerna. Du kan bara använda makrot en gång per post i menyfilen eller ändelsefilen, eftersom inga filer då längre är markerade.
+De valda filerna är de markerade filerna om sådana finns, annars den aktuella filen.
+Det här särskilda makrot byter till katalogen som anges framför det. Det används främst som gränssnitt till det virtuella filsystemet\&.
+Det här makrot startar den interna visaren. Du kan använda det ensamt eller med argument. Argumenten ska omges av hakparenteser.
+Argumenten är I<ascii> för ASCII-läge, I<hex> för hexadecimalt läge, I<nroff> för att tolka nroff-sekvenser för fetstil och understrykning samt I<unformatted> för att inte tolka dessa nroff-kommandon.
+Fråga efter ersättningstexten. En inmatningsruta visas och texten inom klamrarna används som ledtext. Makrot ersätts med texten som användaren skriver. Användaren kan avbryta med ESC eller F10. Makrot fungerar ännu inte på kommandoraden.
+Om miljövariabeln I<ENV> saknar värde används I<default>. Annars används värdet i I<ENV>.
+  Stöd för underskal
+Stöd för underskal är ett kompileringsalternativ som fungerar med skalen bash, tcsh och zsh.
+När stödet för underskal är aktiverat startar Midnight Commander en parallell kopia av ditt skal i en pseudoterminal. Skalet anges i B<SHELL> eller, om variabeln saknas, i /etc/passwd. Varje kommando skickas till underskalet som om du hade skrivit det där. Du kan också ändra miljövariabler, använda skalfunktioner och definiera alias som gäller tills du avslutar Midnight Commander.
+Om du använder B<bash> kan du ange startkommandon för underskalet i ~/.local/share/mc/bashrc och särskilda tangentmappningar i ~/.local/share/mc/inputrc. För B<tcsh> kan du ange startkommandon i ~/.local/share/mc/tcshrc.
+När underskalet används kan du när som helst pausa program med C-o och återgå till Midnight Commander. Om du avbryter ett program kan du inte köra andra externa kommandon förrän du avslutar det avbrutna programmet.
+En fördel med underskalet är att Midnight Commander visar samma skalprompt som du använder i skalet.
+Avsnittet OPTIONS innehåller mer information om hur du styr underskalet.
+Fönstret Chmod används för att ändra attributbitar för en grupp filer och kataloger. Öppna det med C-x c.
+Fönstret Chmod har två delar, I<Permissions> och I<File>.
+I avsnittet File visas filens eller katalogens namn, behörigheter i oktal form samt ägare och grupp.
+I avsnittet Permissions finns kryssrutor som motsvarar filens attributbitar. När du ändrar bitarna ser du det oktala värdet ändras i avsnittet File.
+Använd I<arrow keys> eller I<Tab> för att växla mellan knappar och kryssrutor. Använd I<Space.> för att ändra kryssrutornas tillstånd eller välja en knapp. Du kan också aktivera knapparna med deras snabbtangenter, som visas som markerade bokstäver.
+Tryck på Retur för att ställa in attributbitarna.
+När du arbetar med en grupp filer eller kataloger klickar du på de bitar du vill sätta eller nollställa. Välj sedan en av åtgärdsknapparna, Set marked eller Clear marked.
+För att ge attributen exakt de angivna värdena kan du använda knappen B<[Set all]>, som påverkar alla markerade filer.
+B<[Marked all]> ange bara markerade attribut för alla valda filer
+B<[Set marked]> sätt markerade attributbitar för alla valda filer
+B<[Clean marked]> nollställ markerade attributbitar för alla valda filer
+B<[Set]> ange attributen för en fil
+B<[Cancel]> avbryt kommandot Chmod
+Kommandot Chown ändrar en fils ägare eller grupp. Snabbtangenten är C-x o.
+Avancerad Chown
+Kommandot Advanced Chown kombinerar Chmod och Chown i ett fönster. Du kan ändra filernas behörigheter och ägare eller grupp samtidigt.
+Filåtgärder
+När du kopierar, flyttar eller raderar filer visar Midnight Commander dialogrutan för filåtgärder. Den visar vilka filer som bearbetas och använder upp till tre förloppsindikatorer. Filindikatorn visar hur många procent av den aktuella filen som har bearbetats. Antalsindikatorn visar hur många av de markerade filerna som har hanterats. Byteindikatorn visar hur många procent av de markerade filernas totala storlek som har hanterats. Om utförligt läge är avstängt visas inte fil- och byteindikatorerna.
+Det finns två knappar längst ned i dialogrutan. Med Skip hoppar du över resten av den aktuella filen. Med Abort avbryter du hela åtgärden och hoppar över återstående filer.
+Tre andra dialogrutor kan visas under filåtgärder.
+Feldialogrutan informerar om fel och har tre val. Vanligen väljer du Skip för att hoppa över filen eller Abort för att avbryta hela åtgärden. Du kan också välja Retry om du har åtgärdat problemet från en annan terminal.
