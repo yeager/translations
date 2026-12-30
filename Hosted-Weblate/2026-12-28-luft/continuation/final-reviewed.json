@@ -1,0 +1,2270 @@
+[
+  {
+    "area": "schelf",
+    "key": "cli-candidate",
+    "source": "= { $name }, { $kind ->\n        [desktop] a desktop app\n        [command] a command-line tool\n        [system] a system package\n       *[extension] a { -luft } extension\n    } from { $source }",
+    "swedish": "=\n    { $name }, { $kind ->\n        [desktop] en skrivbordsapp\n        [command] ett kommandoradsverktyg\n        [system] ett systempaket\n       *[extension] ett tillägg till { -luft }\n    } från { $source }"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-candidate-with-id",
+    "source": "= { $name } ({ $id }), { $kind ->\n        [desktop] a desktop app\n        [command] a command-line tool\n        [system] a system package\n       *[extension] a { -luft } extension\n    } from { $source }",
+    "swedish": "=\n    { $name } ({ $id }), { $kind ->\n        [desktop] en skrivbordsapp\n        [command] ett kommandoradsverktyg\n        [system] ett systempaket\n       *[extension] ett tillägg till { -luft }\n    } från { $source }"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-update-heading-with-runtimes",
+    "source": "= { $count ->\n        [one] { $count } update\n       *[other] { $count } updates\n    }, and { $runtimes ->\n        [one] { $runtimes } runtime\n       *[other] { $runtimes } runtimes\n    } that apps run on",
+    "swedish": "= Appar med uppdateringar: { $count }, körmiljöer med uppdateringar: { $runtimes }"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-waiting",
+    "source": "= { $verb ->\n        [add] Waiting to add { $name }\n        [remove] Waiting to remove { $name }\n        [update] Waiting to update { $name }\n       *[install] Waiting to install { $name }\n    }",
+    "swedish": "= { $verb ->\n    [add] Väntar på att lägga till { $name }\n    [remove] Väntar på att ta bort { $name }\n    [update] Väntar på att uppdatera { $name }\n   *[install] Väntar på att installera { $name }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-queued",
+    "source": "= { $verb ->\n        [add] Waiting for { -schelf } to add { $name }\n        [remove] Waiting for { -schelf } to remove { $name }\n        [update] Waiting for { -schelf } to update { $name }\n       *[install] Waiting for { -schelf } to install { $name }\n    }",
+    "swedish": "= { $verb ->\n    [add] Väntar på att { -schelf } lägger till { $name }\n    [remove] Väntar på att { -schelf } tar bort { $name }\n    [update] Väntar på att { -schelf } uppdaterar { $name }\n   *[install] Väntar på att { -schelf } installerar { $name }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-waiting-for-other",
+    "source": "= { $verb ->\n        [add] Waiting to add { $name } until another change to software finishes\n        [remove] Waiting to remove { $name } until another change to software finishes\n        [update] Waiting to update { $name } until another change to software finishes\n       *[install] Waiting to install { $name } until another change to software finishes\n    }",
+    "swedish": "= { $verb ->\n    [add] Väntar med att lägga till { $name } tills en annan programändring är klar\n    [remove] Väntar med att ta bort { $name } tills en annan programändring är klar\n    [update] Väntar med att uppdatera { $name } tills en annan programändring är klar\n   *[install] Väntar med att installera { $name } tills en annan programändring är klar\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-working",
+    "source": "= { $verb ->\n        [add] Adding { $name }\n        [remove] Removing { $name }\n        [update] Updating { $name }\n       *[install] Installing { $name }\n    }",
+    "swedish": "= { $verb ->\n    [add] Lägger till { $name }\n    [remove] Tar bort { $name }\n    [update] Uppdaterar { $name }\n   *[install] Installerar { $name }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-done",
+    "source": "= { $verb ->\n        [add] <done>Added</done> <b>{ $name }</b>\n        [remove] <done>Removed</done> <b>{ $name }</b>\n        [update] <done>Updated</done> <b>{ $name }</b>\n       *[install] <done>Installed</done> <b>{ $name }</b>\n    }",
+    "swedish": "= { $verb ->\n    [add] <done>La till</done> <b>{ $name }</b>\n    [remove] <done>Tog bort</done> <b>{ $name }</b>\n    [update] <done>Uppdaterade</done> <b>{ $name }</b>\n   *[install] <done>Installerade</done> <b>{ $name }</b>\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-done-from",
+    "source": "= { $verb ->\n        [add] <done>Added</done> <b>{ $name }</b> from { $source }\n        [remove] <done>Removed</done> <b>{ $name }</b> from { $source }\n        [update] <done>Updated</done> <b>{ $name }</b> from { $source }\n       *[install] <done>Installed</done> <b>{ $name }</b> from { $source }\n    }",
+    "swedish": "= { $verb ->\n    [add] <done>La till</done> <b>{ $name }</b> från { $source }\n    [remove] <done>Tog bort</done> <b>{ $name }</b> från { $source }\n    [update] <done>Uppdaterade</done> <b>{ $name }</b> från { $source }\n   *[install] <done>Installerade</done> <b>{ $name }</b> från { $source }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-failed",
+    "source": "= { $verb ->\n        [add] <failed>Couldn't add</failed> <b>{ $name }</b>: { $error }\n        [remove] <failed>Couldn't remove</failed> <b>{ $name }</b>: { $error }\n        [update] <failed>Couldn't update</failed> <b>{ $name }</b>: { $error }\n       *[install] <failed>Couldn't install</failed> <b>{ $name }</b>: { $error }\n    }",
+    "swedish": "= { $verb ->\n    [add] <failed>Kunde inte lägga till</failed> <b>{ $name }</b>: { $error }\n    [remove] <failed>Kunde inte ta bort</failed> <b>{ $name }</b>: { $error }\n    [update] <failed>Kunde inte uppdatera</failed> <b>{ $name }</b>: { $error }\n   *[install] <failed>Kunde inte installera</failed> <b>{ $name }</b>: { $error }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-row-stopped",
+    "source": "= { $verb ->\n        [add] Stopped adding { $name }.\n        [remove] Stopped removing { $name }.\n        [update] Stopped updating { $name }.\n       *[install] Stopped installing { $name }.\n    }",
+    "swedish": "= { $verb ->\n    [add] Tillägget av { $name } avbröts.\n    [remove] Borttagningen av { $name } avbröts.\n    [update] Uppdateringen av { $name } avbröts.\n   *[install] Installationen av { $name } avbröts.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-board-starting",
+    "source": "= { $verb ->\n        [add] Adding { $names }\n        [remove] Removing { $names }\n        [update] Updating { $names }\n       *[install] Installing { $names }\n    }",
+    "swedish": "= { $verb ->\n    [add] Lägger till { $names }\n    [remove] Tar bort { $names }\n    [update] Uppdaterar { $names }\n   *[install] Installerar { $names }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-summary-all",
+    "source": "= { $verb ->\n        [add] <done>Added</done> all { $count }.\n        [remove] <done>Removed</done> all { $count }.\n        [update] <done>Updated</done> all { $count }.\n       *[install] <done>Installed</done> all { $count }.\n    }",
+    "swedish": "= { $verb ->\n    [add] <done>La till</done> alla { $count }.\n    [remove] <done>Tog bort</done> alla { $count }.\n    [update] <done>Uppdaterade</done> alla { $count }.\n   *[install] <done>Installerade</done> alla { $count }.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-summary-done",
+    "source": "= { $verb ->\n        [add] Added { $names }.\n        [remove] Removed { $names }.\n        [update] Updated { $names }.\n       *[install] Installed { $names }.\n    }",
+    "swedish": "= { $verb ->\n    [add] La till { $names }.\n    [remove] Tog bort { $names }.\n    [update] Uppdaterade { $names }.\n   *[install] Installerade { $names }.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-summary-failed",
+    "source": "= { $verb ->\n        [add] <failed>Couldn't add</failed> { $names }.\n        [remove] <failed>Couldn't remove</failed> { $names }.\n        [update] <failed>Couldn't update</failed> { $names }.\n       *[install] <failed>Couldn't install</failed> { $names }.\n    }",
+    "swedish": "= { $verb ->\n    [add] <failed>Kunde inte lägga till</failed> { $names }.\n    [remove] <failed>Kunde inte ta bort</failed> { $names }.\n    [update] <failed>Kunde inte uppdatera</failed> { $names }.\n   *[install] <failed>Kunde inte installera</failed> { $names }.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "cli-summary-stopped",
+    "source": "= { $verb ->\n        [add] Stopped before adding { $names }.\n        [remove] Stopped before removing { $names }.\n        [update] Stopped before updating { $names }.\n       *[install] Stopped before installing { $names }.\n    }",
+    "swedish": "= { $verb ->\n    [add] Åtgärden avbröts innan { $names } lades till.\n    [remove] Åtgärden avbröts innan { $names } togs bort.\n    [update] Åtgärden avbröts innan { $names } uppdaterades.\n   *[install] Åtgärden avbröts innan { $names } installerades.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "core-updates-check-failed",
+    "source": "= { $source ->\n    [flathub] Couldn't check your Flathub apps. { $reason }\n    [system] Couldn't check your system packages. { $reason }\n    [ubuntu] Couldn't check your Ubuntu apps. { $reason }\n    [store] Couldn't check your schelf.store apps. { $reason }\n   *[store-tools] Couldn't check your tools from schelf.store. { $reason }\n}",
+    "swedish": "= { $source ->\n    [flathub] Det gick inte att söka efter uppdateringar av dina Flathub-appar. { $reason }\n    [system] Det gick inte att söka efter uppdateringar av dina systempaket. { $reason }\n    [ubuntu] Det gick inte att söka efter uppdateringar av dina Ubuntu-appar. { $reason }\n    [store] Det gick inte att söka efter uppdateringar av dina appar från schelf.store. { $reason }\n   *[store-tools] Det gick inte att söka efter uppdateringar av dina verktyg från schelf.store. { $reason }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-overview-privacy-facts",
+    "source": "= { $telemetry ->\n    [opt-in] Usage data if people turn it on\n    [opt-out] Usage data unless people turn it off\n   *[none] No usage data\n}, { $ads ->\n    [yes] shows ads\n   *[no] no ads\n}, { $ai ->\n    [on-device] AI on the computer\n    [online] online AI features\n   *[none] no AI features\n}",
+    "swedish": "=\n    { $telemetry ->\n        [opt-in] Användningsdata om användarna aktiverar det\n        [opt-out] Användningsdata om användarna inte avaktiverar det\n       *[none] Inga användningsdata\n    }, { $ads ->\n        [yes] visar annonser\n       *[no] inga annonser\n    }, { $ai ->\n        [on-device] AI på datorn\n        [online] AI-funktioner online\n       *[none] inga AI-funktioner\n    }"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-releases-facts",
+    "source": "= { $promoted ->\n    [yes] { $channel } · { $date } · promoted\n   *[no] { $channel } · { $date }\n}",
+    "swedish": "= { $promoted ->\n    [yes] { $channel } · { $date } · uppflyttad från en annan kanal\n   *[no] { $channel } · { $date }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-stats-days",
+    "source": "= { $count ->\n    [one] { $count } day\n   *[other] { $count } days\n}",
+    "swedish": "= { $count ->\n    [one] { $count } dag\n   *[other] { $count } dagar\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-stats-chart",
+    "source": "= { $downloads ->\n    [yes] Downloads and updates each day\n   *[no] Installs and updates each day\n}",
+    "swedish": "= { $downloads ->\n    [yes] Hämtningar och uppdateringar per dag\n   *[no] Installationer och uppdateringar per dag\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-stats-chart-day",
+    "source": "= { $downloads ->\n    [yes] { $date }: { $installs ->\n        [one] { $installs } download\n       *[other] { $installs } downloads\n    }, { $updates ->\n        [one] { $updates } update\n       *[other] { $updates } updates\n    }\n   *[no] { $date }: { $installs ->\n        [one] { $installs } install\n       *[other] { $installs } installs\n    }, { $updates ->\n        [one] { $updates } update\n       *[other] { $updates } updates\n    }\n}",
+    "swedish": "=\n    { $downloads ->\n        [yes]\n            { $date }: { $installs ->\n                [one] { $installs } hämtning\n               *[other] { $installs } hämtningar\n            }, { $updates ->\n                [one] { $updates } uppdatering\n               *[other] { $updates } uppdateringar\n            }\n       *[no]\n            { $date }: { $installs ->\n                [one] { $installs } installation\n               *[other] { $installs } installationer\n            }, { $updates ->\n                [one] { $updates } uppdatering\n               *[other] { $updates } uppdateringar\n            }\n    }"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-channels-facts",
+    "source": "= { $gradual ->\n    [yes] Reaches people step by step\n   *[no] Reaches everyone at once\n}{ $keep ->\n    [0] {\"\"}\n   *[other] , keeps the last { $keep }\n}{ $ended ->\n    [yes] , ended into { $endedInto }\n   *[no] {\"\"}\n}",
+    "swedish": "=\n    { $gradual ->\n        [yes] Når användarna stegvis\n       *[no] Når alla på en gång\n    }{ $keep ->\n        [0] { \"\" }\n       *[other] , behåller de senaste { $keep }\n    }{ $ended ->\n        [yes] , avslutades till { $endedInto }\n       *[no] { \"\" }\n    }"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-members-make",
+    "source": "= { $role ->\n    [admin] Make admin\n   *[developer] Make developer\n}",
+    "swedish": "= { $role ->\n    [admin] Gör till administratör\n   *[developer] Gör till utvecklare\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-members-make-approval",
+    "source": "= { $role ->\n    [admin] Make { $name } admin\n   *[developer] Make { $name } developer\n}",
+    "swedish": "= { $role ->\n    [admin] Gör { $name } till administratör\n   *[developer] Gör { $name } till utvecklare\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-verification-proven-by",
+    "source": "= { $proof ->\n    [well-known] Proven by a file on the website\n    [dns] Proven by a DNS record\n   *[namespace] Proven by a namespace\n}",
+    "swedish": "= { $proof ->\n    [well-known] Styrkt med en fil på webbplatsen\n    [dns] Styrkt med en DNS-post\n   *[namespace] Styrkt med en namnrymd\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-checks-more-passed",
+    "source": "= { $count ->\n    [one] { $count } more passed\n   *[other] { $count } more passed\n}",
+    "swedish": "= { $count ->\n    [one] Ytterligare { $count } kontroll godkänd\n   *[other] Ytterligare { $count } kontroller godkända\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "developer-checks-all-passed",
+    "source": "= { $count ->\n    [one] All { $count } passed\n   *[other] All { $count } passed\n}",
+    "swedish": "= { $count ->\n    [one] Kontrollen godkändes ({ $count })\n   *[other] Alla { $count } kontroller godkändes\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "install-sensitive",
+    "source": "= { $count ->\n    [one] Asks for one kind of sensitive access\n   *[other] Asks for { $count } kinds of sensitive access\n}",
+    "swedish": "= { $count ->\n    [one] Begär en typ av känslig åtkomst\n   *[other] Begär { $count } typer av känslig åtkomst\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-sources",
+    "source": "= Software sources",
+    "swedish": "= Programkällor"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-empty",
+    "source": "= No apps here yet.",
+    "swedish": "= Inga appar här ännu."
+  },
+  {
+    "area": "schelf",
+    "key": "installed-count-apps",
+    "source": "= { $count ->\n    [one] { $count } app\n   *[other] { $count } apps\n}",
+    "swedish": "= { $count ->\n    [one] { $count } app\n   *[other] { $count } appar\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-count-packages",
+    "source": "= { $count ->\n    [one] { $count } package\n   *[other] { $count } packages\n}",
+    "swedish": "= { $count ->\n    [one] { $count } paket\n   *[other] { $count } paket\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-count-extensions",
+    "source": "= { $count ->\n    [one] { $count } extension\n   *[other] { $count } extensions\n}",
+    "swedish": "= { $count ->\n    [one] { $count } tillägg\n   *[other] { $count } tillägg\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-count-apps-size",
+    "source": "= { $count ->\n    [one] { $count } app · { $size }\n   *[other] { $count } apps · { $size }\n}",
+    "swedish": "= { $count ->\n    [one] { $count } app · { $size }\n   *[other] { $count } appar · { $size }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-count-packages-size",
+    "source": "= { $count ->\n    [one] { $count } package · { $size }\n   *[other] { $count } packages · { $size }\n}",
+    "swedish": "= { $count ->\n    [one] { $count } paket · { $size }\n   *[other] { $count } paket · { $size }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-count-extensions-size",
+    "source": "= { $count ->\n    [one] { $count } extension · { $size }\n   *[other] { $count } extensions · { $size }\n}",
+    "swedish": "= { $count ->\n    [one] { $count } tillägg · { $size }\n   *[other] { $count } tillägg · { $size }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-open",
+    "source": "= Open",
+    "swedish": "= Öppna"
+  },
+  {
+    "area": "schelf",
+    "key": "installed-more",
+    "source": "= More for { $name }",
+    "swedish": "= Fler alternativ för { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "search-on-computer",
+    "source": "= On this computer",
+    "swedish": "= På den här datorn"
+  },
+  {
+    "area": "schelf",
+    "key": "search-extensions",
+    "source": "= Extensions",
+    "swedish": "= Tillägg"
+  },
+  {
+    "area": "schelf",
+    "key": "search-apps-failed",
+    "source": "= Apps can't be searched right now. { $error }",
+    "swedish": "= Det går inte att söka efter appar just nu. { $error }"
+  },
+  {
+    "area": "schelf",
+    "key": "search-nothing",
+    "source": "= Nothing matches “{ $query }”.",
+    "swedish": "= Ingenting matchar ”{ $query }”."
+  },
+  {
+    "area": "schelf",
+    "key": "search-packages",
+    "source": "= Packages",
+    "swedish": "= Paket"
+  },
+  {
+    "area": "schelf",
+    "key": "search-packages-description",
+    "source": "= From Fedora and your software sources, for everyone on this computer.",
+    "swedish": "= Från Fedora och dina programkällor, för alla på datorn."
+  },
+  {
+    "area": "schelf",
+    "key": "search-packages-failed",
+    "source": "= Packages can't be searched right now. { $error }",
+    "swedish": "= Det går inte att söka efter paket just nu. { $error }"
+  },
+  {
+    "area": "schelf",
+    "key": "search-installed",
+    "source": "= Installed",
+    "swedish": "= Installerade"
+  },
+  {
+    "area": "schelf",
+    "key": "search-install",
+    "source": "= Install",
+    "swedish": "= Installera"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-intro",
+    "source": "= Software from companies like Docker or 1Password, which becomes part of the system and updates with { -luft }.",
+    "swedish": "= Programvara från företag som Docker eller 1Password blir en del av systemet och uppdateras tillsammans med { -luft }."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-add-title",
+    "source": "= Add a source",
+    "swedish": "= Lägg till en källa"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-add-description",
+    "source": "= Type 1password, docker, google-chrome or vscode, or paste the address its maker gives you.",
+    "swedish": "= Skriv 1password, docker, google-chrome eller vscode, eller klistra in adressen från utvecklaren."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-source",
+    "source": "= Source",
+    "swedish": "= Källa"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-checking",
+    "source": "= Checking",
+    "swedish": "= Kontrollerar"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-add",
+    "source": "= Add",
+    "swedish": "= Lägg till"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-other",
+    "source": "= Other kinds of address",
+    "swedish": "= Andra slags adresser"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-other-description",
+    "source": "= For sources that give you a file address or a project name.",
+    "swedish": "= För källor som anger en filadress eller ett projektnamn."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-show",
+    "source": "= Show",
+    "swedish": "= Visa"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-already-added",
+    "source": "= { $name } is already a software source.",
+    "swedish": "= { $name } är redan en programkälla."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-added",
+    "source": "= Added",
+    "swedish": "= Tillagd"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-installed-from",
+    "source": "= Installed from it: { $packages }",
+    "swedish": "= Installerat från källan: { $packages }"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-remove",
+    "source": "= Remove",
+    "swedish": "= Ta bort"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-remove-title",
+    "source": "= Remove { $name }?",
+    "swedish": "= Ta bort { $name }?"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-remove-nothing",
+    "source": "= Nothing installed comes from it.",
+    "swedish": "= Ingenting installerat kommer från den här källan."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-remove-packages",
+    "source": "= { $count ->\n    [one] This also removes { $packages } from the system, with everything it added.\n   *[other] This also removes { $packages } from the system, with everything they added.\n}",
+    "swedish": "= { $count ->\n    [one] Detta tar också bort { $packages } från systemet, inklusive allt som paketet lade till.\n   *[other] Detta tar också bort { $packages } från systemet, inklusive allt som paketen lade till.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-cancel",
+    "source": "= Cancel",
+    "swedish": "= Avbryt"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-repo-file",
+    "source": "= A .repo file",
+    "swedish": "= En .repo-fil"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-repo-file-description",
+    "source": "= Its full https:// address, from the maker's install instructions.",
+    "swedish": "= Hela adressen som börjar med https://, från utvecklarens installationsanvisningar."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-copr",
+    "source": "= A COPR project",
+    "swedish": "= Ett COPR-projekt"
+  },
+  {
+    "area": "schelf",
+    "key": "sources-copr-description",
+    "source": "= Community builds for Fedora, typed like copr:owner/project.",
+    "swedish": "= Gemenskapsbyggen för Fedora, angivna som copr:owner/project."
+  },
+  {
+    "area": "schelf",
+    "key": "sources-done",
+    "source": "= Done",
+    "swedish": "= Klar"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-checking",
+    "source": "= Checking for updates",
+    "swedish": "= Söker efter uppdateringar"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-title",
+    "source": "= Updates",
+    "swedish": "= Uppdateringar"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-none-found",
+    "source": "= No updates found",
+    "swedish": "= Inga uppdateringar hittades"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-up-to-date",
+    "source": "= Your apps are up to date",
+    "swedish": "= Dina appar är uppdaterade"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-available",
+    "source": "= { $count ->\n    [one] { $count } update available\n   *[other] { $count } updates available\n}",
+    "swedish": "= { $count ->\n    [one] { $count } uppdatering tillgänglig\n   *[other] { $count } uppdateringar tillgängliga\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-batch",
+    "source": "= { $count ->\n    [one] { $count } app\n   *[other] { $count } apps\n}",
+    "swedish": "= { $count ->\n    [one] { $count } app\n   *[other] { $count } appar\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-looking",
+    "source": "= Looking at schelf.store, Flathub, your AppImages and your tools",
+    "swedish": "= Kontrollerar schelf.store, Flathub, dina AppImages och dina verktyg"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-checked",
+    "source": "= Checked { $when }",
+    "swedish": "= Kontrollerade { $when }"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-checked-size",
+    "source": "= { $size } to download · Checked { $when }",
+    "swedish": "= { $size } att hämta · Kontrollerade { $when }"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-check-now",
+    "source": "= Check now",
+    "swedish": "= Kontrollera nu"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-update-all",
+    "source": "= Update all",
+    "swedish": "= Uppdatera alla"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-apps",
+    "source": "= Apps",
+    "swedish": "= Appar"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-system",
+    "source": "= System packages",
+    "swedish": "= Systempaket"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-platforms",
+    "source": "= App platforms",
+    "swedish": "= Plattformar för appar"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-platforms-description",
+    "source": "= Shared parts that apps are built on",
+    "swedish": "= Delade komponenter som appar byggs på"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-moves-inside",
+    "source": "= Approved to run inside { -luft }",
+    "swedish": "= Godkänd för körning inuti { -luft }"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-moves-out",
+    "source": "= No longer approved to run inside { -luft }",
+    "swedish": "= Inte längre godkänd för körning inuti { -luft }"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-widens",
+    "source": "= Asks for more access",
+    "swedish": "= Begär mer åtkomst"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-review",
+    "source": "= Review",
+    "swedish": "= Granska"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-update",
+    "source": "= Update",
+    "swedish": "= Uppdatera"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-with-restart",
+    "source": "= Ready for the restart",
+    "swedish": "= Redo för omstart"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-sabine-waiting",
+    "source": "= Sabine { $version } is waiting",
+    "swedish": "= Sabine { $version } väntar"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-sabine-waiting-for",
+    "source": "= Update or remove { $apps } to get it",
+    "swedish": "= Uppdatera eller ta bort { $apps } för att få den"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-sabine-stranded",
+    "source": "= Waiting for updates that run on this Sabine",
+    "swedish": "= Väntar på uppdateringar som fungerar med den här versionen av Sabine"
+  },
+  {
+    "area": "schelf",
+    "key": "updates-sabine-stranded-for",
+    "source": "= { $apps } won't open until then",
+    "swedish": "= { $apps } kan inte öppnas förrän dess"
+  },
+  {
+    "area": "schelf",
+    "key": "app-places-choose-folder",
+    "source": "= Choose a folder",
+    "swedish": "= Välj en mapp"
+  },
+  {
+    "area": "schelf",
+    "key": "-schelf",
+    "source": "= Schelf",
+    "swedish": "= Schelf"
+  },
+  {
+    "area": "schelf",
+    "key": "-luft",
+    "source": "= Luft",
+    "swedish": "= Luft"
+  },
+  {
+    "area": "schelf",
+    "key": "title-back",
+    "source": "= Back",
+    "swedish": "= Tillbaka"
+  },
+  {
+    "area": "schelf",
+    "key": "title-discover",
+    "source": "= Discover",
+    "swedish": "= Upptäck"
+  },
+  {
+    "area": "schelf",
+    "key": "title-installed",
+    "source": "= Installed",
+    "swedish": "= Installerade"
+  },
+  {
+    "area": "schelf",
+    "key": "title-updates",
+    "source": "= Updates",
+    "swedish": "= Uppdateringar"
+  },
+  {
+    "area": "schelf",
+    "key": "title-extensions",
+    "source": "= Extensions",
+    "swedish": "= Tillägg"
+  },
+  {
+    "area": "schelf",
+    "key": "title-popular",
+    "source": "= Popular",
+    "swedish": "= Populära"
+  },
+  {
+    "area": "schelf",
+    "key": "title-updated",
+    "source": "= New and updated",
+    "swedish": "= Nya och uppdaterade"
+  },
+  {
+    "area": "schelf",
+    "key": "title-search",
+    "source": "= Results for “{ $query }”",
+    "swedish": "= Resultat för ”{ $query }”"
+  },
+  {
+    "area": "schelf",
+    "key": "title-sources",
+    "source": "= Software sources",
+    "swedish": "= Programkällor"
+  },
+  {
+    "area": "schelf",
+    "key": "title-release",
+    "source": "= { $project } { $version }",
+    "swedish": "= { $project } { $version }"
+  },
+  {
+    "area": "schelf",
+    "key": "sidebar-search",
+    "source": "= Search apps",
+    "swedish": "= Sök efter appar"
+  },
+  {
+    "area": "schelf",
+    "key": "sidebar-discover",
+    "source": "= Discover",
+    "swedish": "= Upptäck"
+  },
+  {
+    "area": "schelf",
+    "key": "sidebar-installed",
+    "source": "= Installed",
+    "swedish": "= Installerade"
+  },
+  {
+    "area": "schelf",
+    "key": "sidebar-updates",
+    "source": "= Updates",
+    "swedish": "= Uppdateringar"
+  },
+  {
+    "area": "schelf",
+    "key": "sidebar-extensions",
+    "source": "= Extensions",
+    "swedish": "= Tillägg"
+  },
+  {
+    "area": "schelf",
+    "key": "sidebar-account",
+    "source": "= Account",
+    "swedish": "= Konto"
+  },
+  {
+    "area": "schelf",
+    "key": "access-title",
+    "source": "= What it can access",
+    "swedish": "= Vad appen kan komma åt"
+  },
+  {
+    "area": "schelf",
+    "key": "tile-installed",
+    "source": "= Installed",
+    "swedish": "= Installerad"
+  },
+  {
+    "area": "schelf",
+    "key": "shelf-see-all",
+    "source": "= See all",
+    "swedish": "= Visa alla"
+  },
+  {
+    "area": "schelf",
+    "key": "progress-cancel",
+    "source": "= Cancel",
+    "swedish": "= Avbryt"
+  },
+  {
+    "area": "schelf",
+    "key": "consent-cancel",
+    "source": "= Cancel",
+    "swedish": "= Avbryt"
+  },
+  {
+    "area": "schelf",
+    "key": "consent-install",
+    "source": "= Install",
+    "swedish": "= Installera"
+  },
+  {
+    "area": "schelf",
+    "key": "consent-flathub-title",
+    "source": "= Install { $name }?",
+    "swedish": "= Installera { $name }?"
+  },
+  {
+    "area": "schelf",
+    "key": "consent-flathub-description",
+    "source": "= { $name } runs in a sandbox, but asks for more than most apps need. It can use:",
+    "swedish": "= { $name } körs i en sandlåda men begär mer åtkomst än de flesta appar behöver. Appen kan använda:"
+  },
+  {
+    "area": "schelf",
+    "key": "category-office",
+    "source": "= Productivity",
+    "swedish": "= Produktivitet"
+  },
+  {
+    "area": "schelf",
+    "key": "category-graphics",
+    "source": "= Graphics & Photos",
+    "swedish": "= Grafik och foton"
+  },
+  {
+    "area": "schelf",
+    "key": "category-audiovideo",
+    "source": "= Audio & Video",
+    "swedish": "= Ljud och video"
+  },
+  {
+    "area": "schelf",
+    "key": "category-game",
+    "source": "= Games",
+    "swedish": "= Spel"
+  },
+  {
+    "area": "schelf",
+    "key": "category-development",
+    "source": "= Developer Tools",
+    "swedish": "= Utvecklingsverktyg"
+  },
+  {
+    "area": "schelf",
+    "key": "category-education",
+    "source": "= Education",
+    "swedish": "= Utbildning"
+  },
+  {
+    "area": "schelf",
+    "key": "category-science",
+    "source": "= Science",
+    "swedish": "= Vetenskap"
+  },
+  {
+    "area": "schelf",
+    "key": "category-network",
+    "source": "= Internet",
+    "swedish": "= Internet"
+  },
+  {
+    "area": "schelf",
+    "key": "category-utility",
+    "source": "= Utilities",
+    "swedish": "= Verktyg"
+  },
+  {
+    "area": "schelf",
+    "key": "category-system",
+    "source": "= System",
+    "swedish": "= System"
+  },
+  {
+    "area": "schelf",
+    "key": "screenshots-numbered",
+    "source": "= Screenshot { $number }",
+    "swedish": "= Skärmbild { $number }"
+  },
+  {
+    "area": "schelf",
+    "key": "screenshots-one",
+    "source": "= Screenshot",
+    "swedish": "= Skärmbild"
+  },
+  {
+    "area": "schelf",
+    "key": "screenshots-close",
+    "source": "= Close",
+    "swedish": "= Stäng"
+  },
+  {
+    "area": "schelf",
+    "key": "screenshots-previous",
+    "source": "= Previous screenshot",
+    "swedish": "= Föregående skärmbild"
+  },
+  {
+    "area": "schelf",
+    "key": "screenshots-next",
+    "source": "= Next screenshot",
+    "swedish": "= Nästa skärmbild"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-installing",
+    "source": "= Installing\n    .named = Installing { $name }",
+    "swedish": "= Installerar\n    .named = Installerar { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-removing",
+    "source": "= Removing\n    .named = Removing { $name }",
+    "swedish": "= Tar bort\n    .named = Tar bort { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-updating",
+    "source": "= Updating\n    .named = Updating { $name }",
+    "swedish": "= Uppdaterar\n    .named = Uppdaterar { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-waiting-install",
+    "source": "= Waiting to install\n    .named = Waiting to install { $name }",
+    "swedish": "= Väntar på installation\n    .named = Väntar på att installera { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-waiting-remove",
+    "source": "= Waiting to remove\n    .named = Waiting to remove { $name }",
+    "swedish": "= Väntar på borttagning\n    .named = Väntar på att ta bort { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-waiting-update",
+    "source": "= Waiting to update\n    .named = Waiting to update { $name }",
+    "swedish": "= Väntar på uppdatering\n    .named = Väntar på att uppdatera { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-preparing",
+    "source": "= Getting ready\n    .named = Getting ready { $name }",
+    "swedish": "= Förbereder\n    .named = Förbereder { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-downloading",
+    "source": "= Downloading\n    .named = Downloading { $name }",
+    "swedish": "= Hämtar\n    .named = Hämtar { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-transferred",
+    "source": "= { $done } of { $total }",
+    "swedish": "= { $done } av { $total }"
+  },
+  {
+    "area": "schelf",
+    "key": "operation-more-waiting",
+    "source": "= { $count ->\n    [one] { $count } more waiting\n   *[other] { $count } more waiting\n}",
+    "swedish": "= { $count ->\n    [one] Ytterligare { $count } väntar\n   *[other] Ytterligare { $count } väntar\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "source-store",
+    "source": "= schelf.store",
+    "swedish": "= schelf.store"
+  },
+  {
+    "area": "schelf",
+    "key": "source-store-extension",
+    "source": "= Extension from schelf.store",
+    "swedish": "= Tillägg från schelf.store"
+  },
+  {
+    "area": "schelf",
+    "key": "source-file",
+    "source": "= Installed from a file",
+    "swedish": "= Installerad från en fil"
+  },
+  {
+    "area": "schelf",
+    "key": "source-folder",
+    "source": "= Installed from a folder",
+    "swedish": "= Installerad från en mapp"
+  },
+  {
+    "area": "schelf",
+    "key": "source-store-tool",
+    "source": "= Command-line tool from schelf.store",
+    "swedish": "= Kommandoradsverktyg från schelf.store"
+  },
+  {
+    "area": "schelf",
+    "key": "source-ubuntu",
+    "source": "= Made for Ubuntu",
+    "swedish": "= Utvecklad för Ubuntu"
+  },
+  {
+    "area": "schelf",
+    "key": "source-system",
+    "source": "= Part of the system",
+    "swedish": "= Del av systemet"
+  },
+  {
+    "area": "schelf",
+    "key": "source-system-from",
+    "source": "= Part of the system, from { $origin }",
+    "swedish": "= Del av systemet, från { $origin }"
+  },
+  {
+    "area": "schelf",
+    "key": "source-flathub",
+    "source": "= Flathub",
+    "swedish": "= Flathub"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-files-read-only",
+    "source": "= { $count ->\n    [one] It can look at it but not change it.\n   *[other] It can look at them but not change them.\n}",
+    "swedish": "= { $count ->\n    [one] Appen kan läsa den men inte ändra den.\n   *[other] Appen kan läsa dem men inte ändra dem.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-files-read-write",
+    "source": "= { $count ->\n    [one] It can read and change it.\n   *[other] It can read and change them.\n}",
+    "swedish": "= { $count ->\n    [one] Appen kan läsa och ändra den.\n   *[other] Appen kan läsa och ändra dem.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-all-files",
+    "source": "= All files on this computer",
+    "swedish": "= Alla filer på den här datorn"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-home",
+    "source": "= Your home folder",
+    "swedish": "= Din hemkatalog"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folders",
+    "source": "= { $count ->\n    [one] { $folders } folder\n   *[other] { $folders } folders\n}",
+    "swedish": "= { $count ->\n    [one] Mappen { $folders }\n   *[other] Mapparna { $folders }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-downloads",
+    "source": "= Downloads",
+    "swedish": "= Hämtade filer"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-documents",
+    "source": "= Documents",
+    "swedish": "= Dokument"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-pictures",
+    "source": "= Pictures",
+    "swedish": "= Bilder"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-music",
+    "source": "= Music",
+    "swedish": "= Musik"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-videos",
+    "source": "= Videos",
+    "swedish": "= Videor"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-desktop",
+    "source": "= Desktop",
+    "swedish": "= Skrivbord"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-public",
+    "source": "= Public",
+    "swedish": "= Allmänt"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-folder-templates",
+    "source": "= Templates",
+    "swedish": "= Mallar"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-other-folders",
+    "source": "= Other folders",
+    "swedish": "= Andra mappar"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-outside-sandbox",
+    "source": "= Runs outside its sandbox",
+    "swedish": "= Körs utanför sin sandlåda"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-outside-sandbox-description",
+    "source": "= It can start programs or reach services with your full permissions.",
+    "swedish": "= Appen kan starta program eller nå tjänster med dina fullständiga behörigheter."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-internet",
+    "source": "= Internet",
+    "swedish": "= Internet"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-internet-description",
+    "source": "= It can go online.",
+    "swedish": "= Appen kan ansluta till internet."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-all-devices",
+    "source": "= All devices",
+    "swedish": "= Alla enheter"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-all-devices-description",
+    "source": "= Including cameras, microphones and USB devices.",
+    "swedish": "= Inklusive kameror, mikrofoner och USB-enheter."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-usb",
+    "source": "= USB devices",
+    "swedish": "= USB-enheter"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-usb-description",
+    "source": "= It can use the USB devices plugged into this computer.",
+    "swedish": "= Appen kan använda USB-enheterna som är anslutna till datorn."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-serial",
+    "source": "= Serial devices",
+    "swedish": "= Seriella enheter"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-serial-description",
+    "source": "= It can talk to boards and other devices on a serial port.",
+    "swedish": "= Appen kan kommunicera med kort och andra enheter via en seriell port."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-input",
+    "source": "= Game controllers",
+    "swedish": "= Spelkontroller"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-input-description",
+    "source": "= It can read controllers and other input devices.",
+    "swedish": "= Appen kan läsa av spelkontroller och andra inmatningsenheter."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-x11",
+    "source": "= Older way of showing windows",
+    "swedish": "= Äldre fönstersystem"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-x11-description",
+    "source": "= It can use X11, where apps can see each other’s windows and what you type in them.",
+    "swedish": "= Appen kan använda X11, där appar kan se varandras fönster och vad du skriver i dem."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-microphone",
+    "source": "= Microphone",
+    "swedish": "= Mikrofon"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-microphone-description",
+    "source": "= It can record sound, from the microphone and from what this computer plays.",
+    "swedish": "= Appen kan spela in ljud från mikrofonen och det som datorn spelar upp."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-camera",
+    "source": "= Camera",
+    "swedish": "= Kamera"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-camera-description",
+    "source": "= It can use the cameras of this computer.",
+    "swedish": "= Appen kan använda datorns kameror."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-windows",
+    "source": "= Your windows",
+    "swedish": "= Dina fönster"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-windows-description",
+    "source": "= It can record any window and show notes over full-screen games.",
+    "swedish": "= Appen kan spela in valfritt fönster och visa anteckningar över spel i helskärm."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-sound",
+    "source": "= Sound",
+    "swedish": "= Ljud"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-pulseaudio-description",
+    "source": "= It can play sound and may be able to record it.",
+    "swedish": "= Appen kan spela upp ljud och kanske även spela in det."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-playback-description",
+    "source": "= It can play sound.",
+    "swedish": "= Appen kan spela upp ljud."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-secrets",
+    "source": "= Saved passwords",
+    "swedish": "= Sparade lösenord"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-secrets-description",
+    "source": "= It can use the passwords stored on this computer.",
+    "swedish": "= Appen kan använda lösenorden som är sparade på datorn."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-keys",
+    "source": "= Your keys",
+    "swedish": "= Dina nycklar"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-keys-description",
+    "source": "= It can use your SSH or GPG keys.",
+    "swedish": "= Appen kan använda dina SSH- eller GPG-nycklar."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-printers",
+    "source": "= Printers",
+    "swedish": "= Skrivare"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-printers-description",
+    "source": "= It can print directly.",
+    "swedish": "= Appen kan skriva ut direkt."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-none",
+    "source": "= No special access",
+    "swedish": "= Ingen särskild åtkomst"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-none-description",
+    "source": "= It runs separated from your files and other apps.",
+    "swedish": "= Appen körs avskild från dina filer och andra appar."
+  },
+  {
+    "area": "schelf",
+    "key": "permission-session-bus",
+    "source": "= Talks to other apps",
+    "swedish": "= Kommunicerar med andra appar"
+  },
+  {
+    "area": "schelf",
+    "key": "permission-session-bus-description",
+    "source": "= { $count ->\n    [one] It can reach { $count } other service on your desktop.\n   *[other] It can reach { $count } other services on your desktop.\n}",
+    "swedish": "= { $count ->\n    [one] Appen kan nå { $count } annan tjänst på ditt skrivbord.\n   *[other] Appen kan nå { $count } andra tjänster på ditt skrivbord.\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-wallpaper",
+    "source": "= Draw over the wallpaper\n    .needs = draw over the wallpaper",
+    "swedish": "= Rita över bakgrundsbilden\n    .needs = rita över bakgrundsbilden"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-quick-settings",
+    "source": "= Add tiles to quick settings\n    .needs = add tiles to quick settings",
+    "swedish": "= Lägg till rutor i snabbinställningarna\n    .needs = lägga till rutor i snabbinställningarna"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-taskbar",
+    "source": "= Add buttons to the taskbar\n    .needs = add buttons to the taskbar",
+    "swedish": "= Lägg till knappar i aktivitetsfältet\n    .needs = lägga till knappar i aktivitetsfältet"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-search",
+    "source": "= Add results to search\n    .needs = add results to search",
+    "swedish": "= Lägg till sökresultat\n    .needs = lägga till sökresultat"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-notifications",
+    "source": "= Send notifications\n    .needs = send notifications",
+    "swedish": "= Skicka notiser\n    .needs = skicka notiser"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-weather",
+    "source": "= See the weather where you are\n    .needs = see the weather where you are",
+    "swedish": "= Se vädret där du är\n    .needs = se vädret där du är"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-location",
+    "source": "= See roughly where you are\n    .needs = see roughly where you are",
+    "swedish": "= Se ungefär var du är\n    .needs = se ungefär var du är"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-media",
+    "source": "= See and control what's playing\n    .needs = see and control what's playing",
+    "swedish": "= Se och styra det som spelas upp\n    .needs = se och styra det som spelas upp"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-popups",
+    "source": "= Show panels and small windows\n    .needs = show panels and small windows",
+    "swedish": "= Visa paneler och små fönster\n    .needs = visa paneler och små fönster"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-typing",
+    "source": "= Type into other apps\n    .needs = type into other apps",
+    "swedish": "= Skriva i andra appar\n    .needs = skriva i andra appar"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-sounds",
+    "source": "= Play sounds\n    .needs = play sounds",
+    "swedish": "= Spela upp ljud\n    .needs = spela upp ljud"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-audio-levels",
+    "source": "= Follow the beat of what's playing\n    .needs = follow the beat of what's playing",
+    "swedish": "= Följa takten i det som spelas upp\n    .needs = följa takten i det som spelas upp"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-calls",
+    "source": "= Know when you're in a call\n    .needs = know when you're in a call",
+    "swedish": "= Veta när du deltar i ett samtal\n    .needs = veta när du deltar i ett samtal"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-locked-sounds",
+    "source": "= Keep playing sounds while the screen is locked\n    .needs = keep playing sounds while the screen is locked",
+    "swedish": "= Fortsätta spela ljud när skärmen är låst\n    .needs = fortsätta spela ljud när skärmen är låst"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-input-sounds",
+    "source": "= Play a sound when you type and click, without seeing your keys\n    .needs = play a sound when you type and click, without seeing your keys",
+    "swedish": "= Spela ett ljud när du skriver och klickar, utan att appen ser vilka tangenter du använder\n    .needs = spela ett ljud när du skriver och klickar, utan att appen ser vilka tangenter du använder"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-do-not-disturb",
+    "source": "= Hold back notifications for a while\n    .needs = hold back notifications for a while",
+    "swedish": "= Pausa notiser en stund\n    .needs = pausa notiser en stund"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-screen-effects",
+    "source": "= Draw over and change how your windows and the whole screen look\n    .needs = draw over and change how your windows and the whole screen look",
+    "swedish": "= Rita över och ändra utseendet på dina fönster och hela skärmen\n    .needs = rita över och ändra utseendet på dina fönster och hela skärmen"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-clipboard",
+    "source": "= Copy to your clipboard\n    .needs = copy to your clipboard",
+    "swedish": "= Kopiera till urklipp\n    .needs = kopiera till urklipp"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-file-actions",
+    "source": "= Add to the menu of files and folders in Rover\n    .needs = add to the menu of files and folders in Rover",
+    "swedish": "= Lägga till alternativ i menyn för filer och mappar i Rover\n    .needs = lägga till alternativ i menyn för filer och mappar i Rover"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-calendar",
+    "source": "= See your calendars and add one of its own\n    .needs = see your calendars and add one of its own",
+    "swedish": "= Se dina kalendrar och lägga till en egen\n    .needs = se dina kalendrar och lägga till en egen"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-network",
+    "source": "= Connect to { $hosts }",
+    "swedish": "= Ansluta till { $hosts }"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-listen",
+    "source": "= { $count ->\n    [one] Take connections from devices on your network, on port { $ports }\n   *[other] Take connections from devices on your network, on ports { $ports }\n}\n    .needs = take connections from devices on your network",
+    "swedish": "= { $count ->\n    [one] Ta emot anslutningar från enheter i ditt nätverk på port { $ports }\n   *[other] Ta emot anslutningar från enheter i ditt nätverk på portarna { $ports }\n}\n    .needs = ta emot anslutningar från enheter i ditt nätverk"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-helper",
+    "source": "= Runs its own program",
+    "swedish": "= Kör ett eget program"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-access-basics",
+    "source": "= Nothing beyond the basics",
+    "swedish": "= Inget utöver grundläggande åtkomst"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-inside-luft-input",
+    "source": "= See what you type and what's on the screen",
+    "swedish": "= Se vad du skriver och vad som visas på skärmen"
+  },
+  {
+    "area": "schelf",
+    "key": "extension-inside-luft-anything",
+    "source": "= Do anything { -luft } itself can",
+    "swedish": "= Göra allt som { -luft } själv kan göra"
+  },
+  {
+    "area": "schelf",
+    "key": "full-access-files",
+    "source": "= Read, change and delete all your files",
+    "swedish": "= Läsa, ändra och radera alla dina filer"
+  },
+  {
+    "area": "schelf",
+    "key": "full-access-devices",
+    "source": "= Use every device, such as USB drives, cameras and game controllers",
+    "swedish": "= Använda alla enheter, till exempel USB-enheter, kameror och spelkontroller"
+  },
+  {
+    "area": "schelf",
+    "key": "full-access-clipboard",
+    "source": "= Read what you copy, even while it's in the background",
+    "swedish": "= Läsa det du kopierar, även i bakgrunden"
+  },
+  {
+    "area": "schelf",
+    "key": "full-access-keyring",
+    "source": "= Read the passwords and keys saved in your keyring, other apps' too",
+    "swedish": "= Läsa lösenord och nycklar som sparats i din nyckelring, även andra appars"
+  },
+  {
+    "area": "schelf",
+    "key": "full-access-programs",
+    "source": "= Start any program as you, outside a sandbox",
+    "swedish": "= Starta valfritt program med dina behörigheter utanför en sandlåda"
+  },
+  {
+    "area": "schelf",
+    "key": "verified-as",
+    "source": "= Verified as { $name }",
+    "swedish": "= Verifierad som { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "verified-flathub",
+    "source": "= Verified as Flathub",
+    "swedish": "= Verifierad som Flathub"
+  },
+  {
+    "area": "schelf",
+    "key": "verified-store",
+    "source": "= Verified by schelf.store",
+    "swedish": "= Verifierad av schelf.store"
+  },
+  {
+    "area": "schelf",
+    "key": "remove-title",
+    "source": "= Remove { $name }?",
+    "swedish": "= Ta bort { $name }?"
+  },
+  {
+    "area": "schelf",
+    "key": "remove-extension",
+    "source": "= { $name } will be removed from your desktop.",
+    "swedish": "= { $name } tas bort från ditt skrivbord."
+  },
+  {
+    "area": "schelf",
+    "key": "remove-appimage",
+    "source": "= { $name } and its file in { $folder } will be deleted, with everything you allowed it.",
+    "swedish": "= { $name } och dess fil i { $folder } raderas, och appens beviljade åtkomst återkallas."
+  },
+  {
+    "area": "schelf",
+    "key": "remove-app",
+    "source": "= { $name } will be removed from this computer. Your files and settings stay.",
+    "swedish": "= { $name } tas bort från datorn. Dina filer och inställningar finns kvar."
+  },
+  {
+    "area": "schelf",
+    "key": "remove-folder",
+    "source": "= { $name } and its folder will be deleted. Your files and settings stay.",
+    "swedish": "= { $name } och dess mapp raderas. Dina filer och inställningar finns kvar."
+  },
+  {
+    "area": "schelf",
+    "key": "remove-system",
+    "source": "= { $name } is removed for everyone, settings and data included.",
+    "swedish": "= { $name } tas bort för alla, inklusive inställningar och data."
+  },
+  {
+    "area": "schelf",
+    "key": "remove-flatpak",
+    "source": "= { $name } will be removed from this computer and loses the drives and folders you gave it. Your files and settings stay.",
+    "swedish": "= { $name } tas bort från datorn och förlorar åtkomsten till de diskar och mappar som du gav appen åtkomst till. Dina filer och inställningar finns kvar."
+  },
+  {
+    "area": "schelf",
+    "key": "remove-cancel",
+    "source": "= Cancel",
+    "swedish": "= Avbryt"
+  },
+  {
+    "area": "schelf",
+    "key": "remove-confirm",
+    "source": "= Remove",
+    "swedish": "= Ta bort"
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-title",
+    "source": "= { $name } didn't start",
+    "swedish": "= { $name } startade inte"
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-need",
+    "source": "= { $kind ->\n    [library] the library { $name }\n    [program] the program { $name }\n    [perlModule] the Perl module { $name }\n    [pythonModule] the Python module { $name }\n   *[typelib] the GObject bindings of { $name }\n}",
+    "swedish": "= { $kind ->\n    [library] biblioteket { $name }\n    [program] programmet { $name }\n    [perlModule] Perl-modulen { $name }\n    [pythonModule] Python-modulen { $name }\n   *[typelib] GObject-bindningarna för { $name }\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-missing-package",
+    "source": "= It needs { $needed }, which isn't on this computer. The { $package } package has it.",
+    "swedish": "= Appen behöver { $needed }, som saknas på datorn. Paketet { $package } innehåller det."
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-missing",
+    "source": "= It needs { $needed }, which isn't on this computer, and none of the packages { -luft } can add has it.",
+    "swedish": "= Appen behöver { $needed }, som saknas på datorn och inte finns i något av paketen som { -luft } kan lägga till."
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-crashed",
+    "source": "= It crashed right after it started.",
+    "swedish": "= Appen kraschade direkt efter starten."
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-closed",
+    "source": "= It closed right after it started.",
+    "swedish": "= Appen stängdes direkt efter starten."
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-output",
+    "source": "= The last it wrote before closing:",
+    "swedish": "= Det sista appen skrev innan den stängdes"
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-cancel",
+    "source": "= Cancel",
+    "swedish": "= Avbryt"
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-add",
+    "source": "= Add { $name }",
+    "swedish": "= Lägg till { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "open-failed-close",
+    "source": "= Close",
+    "swedish": "= Stäng"
+  },
+  {
+    "area": "schelf",
+    "key": "source-trust-add",
+    "source": "= Add source",
+    "swedish": "= Lägg till källa"
+  },
+  {
+    "area": "schelf",
+    "key": "source-trust-title",
+    "source": "= Trust { $name }?",
+    "swedish": "= Lita på { $name }?"
+  },
+  {
+    "area": "schelf",
+    "key": "source-trust-description",
+    "source": "= Whoever runs it can change software on this computer: its packages install for everyone and can run as administrator. Only add sources you trust.",
+    "swedish": "= Den som driver källan kan ändra programvaran på datorn. Paketen installeras för alla och kan köras som administratör. Lägg bara till källor du litar på."
+  },
+  {
+    "area": "schelf",
+    "key": "source-trust-keys",
+    "source": "= { $count ->\n    [one] Its packages are checked against this key:\n   *[other] Its packages are checked against these keys:\n}",
+    "swedish": "= { $count ->\n    [one] Paketen kontrolleras mot den här nyckeln\n   *[other] Paketen kontrolleras mot dessa nycklar\n}"
+  },
+  {
+    "area": "schelf",
+    "key": "file-details",
+    "source": "= Details",
+    "swedish": "= Detaljer"
+  },
+  {
+    "area": "schelf",
+    "key": "file-made-by",
+    "source": "= Made by",
+    "swedish": "= Utvecklad av"
+  },
+  {
+    "area": "schelf",
+    "key": "file-version",
+    "source": "= Version",
+    "swedish": "= Version"
+  },
+  {
+    "area": "schelf",
+    "key": "file-size",
+    "source": "= Size",
+    "swedish": "= Storlek"
+  },
+  {
+    "area": "schelf",
+    "key": "file-license",
+    "source": "= License",
+    "swedish": "= Licens"
+  },
+  {
+    "area": "schelf",
+    "key": "file-source",
+    "source": "= Source",
+    "swedish": "= Källa"
+  },
+  {
+    "area": "schelf",
+    "key": "file-needs",
+    "source": "= Needs",
+    "swedish": "= Kräver"
+  },
+  {
+    "area": "schelf",
+    "key": "file-needs-description",
+    "source": "= Installed from Flathub along with it.",
+    "swedish": "= Installeras från Flathub tillsammans med appen."
+  },
+  {
+    "area": "schelf",
+    "key": "file-updates-from",
+    "source": "= Updates from",
+    "swedish": "= Uppdateras från"
+  },
+  {
+    "area": "schelf",
+    "key": "file-updates",
+    "source": "= Updates",
+    "swedish": "= Uppdateringar"
+  },
+  {
+    "area": "schelf",
+    "key": "file-updates-bundle",
+    "source": "= Install a newer file when one comes out.",
+    "swedish": "= Installera en nyare fil när en sådan blir tillgänglig."
+  },
+  {
+    "area": "schelf",
+    "key": "file-updates-deb",
+    "source": "= From its maker's software source if it adds one. Otherwise, install a newer file.",
+    "swedish": "= Från utvecklarens programkälla om utvecklaren lägger till en sådan. Annars installerar du en nyare fil."
+  },
+  {
+    "area": "schelf",
+    "key": "file-installs-to",
+    "source": "= Installs to",
+    "swedish": "= Installeras i"
+  },
+  {
+    "area": "schelf",
+    "key": "file-installs-to-ubuntu",
+    "source": "= A separate space with Ubuntu's software that can read and change your files. The first one downloads Ubuntu, a few hundred megabytes.",
+    "swedish": "= En separat miljö med Ubuntus programvara som kan läsa och ändra dina filer. Den första installationen hämtar Ubuntu, några hundra megabyte."
+  },
+  {
+    "area": "schelf",
+    "key": "file-installs-to-appimage",
+    "source": "= Kept up to date when { -schelf } can.",
+    "swedish": "= Hålls uppdaterad när { -schelf } kan göra det."
+  },
+  {
+    "area": "schelf",
+    "key": "file-installs-to-system",
+    "source": "= For everyone on this computer, updated with { -luft }.",
+    "swedish": "= För alla på datorn, uppdateras tillsammans med { -luft }."
+  },
+  {
+    "area": "schelf",
+    "key": "file-your-account",
+    "source": "= Your account",
+    "swedish": "= Ditt konto"
+  },
+  {
+    "area": "schelf",
+    "key": "file-system",
+    "source": "= System",
+    "swedish": "= System"
+  },
+  {
+    "area": "schelf",
+    "key": "file-file",
+    "source": "= File",
+    "swedish": "= Fil"
+  },
+  {
+    "area": "schelf",
+    "key": "file-source-updates",
+    "source": "= { $name } installs from { $source }, so it keeps getting updates.",
+    "swedish": "= { $name } installeras från { $source } och får därför fortsatta uppdateringar."
+  },
+  {
+    "area": "schelf",
+    "key": "file-source-added",
+    "source": "= It's one of your software sources already.",
+    "swedish": "= Det är redan en av dina programkällor."
+  },
+  {
+    "area": "schelf",
+    "key": "file-source-adds",
+    "source": "= Installing adds it to your software sources.",
+    "swedish": "= Vid installation läggs den till bland dina programkällor."
+  },
+  {
+    "area": "schelf",
+    "key": "file-source-unusable",
+    "source": "= It brings a software source { -luft } can't use, so it installs by itself and won't get updates.",
+    "swedish": "= Den innehåller en programkälla som { -luft } inte kan använda. Därför installeras den separat och får inga uppdateringar."
+  },
+  {
+    "area": "schelf",
+    "key": "account-sign-in-title",
+    "source": "= Sign in to schelf.store",
+    "swedish": "= Logga in på schelf.store"
+  },
+  {
+    "area": "schelf",
+    "key": "account-sign-in-description",
+    "source": "= Get the apps and versions you were invited to try.",
+    "swedish": "= Hämta apparna och versionerna som du har bjudits in att prova."
+  },
+  {
+    "area": "schelf",
+    "key": "account-approve-title",
+    "source": "= Approve in your browser",
+    "swedish": "= Godkänn i webbläsaren"
+  },
+  {
+    "area": "schelf",
+    "key": "account-approve-description",
+    "source": "= Check that the page shows this code, then approve it.",
+    "swedish": "= Kontrollera att sidan visar den här koden och godkänn sedan."
+  },
+  {
+    "area": "schelf",
+    "key": "account-declined",
+    "source": "= The sign-in was declined in the browser.",
+    "swedish": "= Inloggningen nekades i webbläsaren."
+  },
+  {
+    "area": "schelf",
+    "key": "account-expired",
+    "source": "= The code ran out before it was approved.",
+    "swedish": "= Koden hann löpa ut innan den godkändes."
+  },
+  {
+    "area": "schelf",
+    "key": "account-no-invitations",
+    "source": "= You aren't invited to anything yet.",
+    "swedish": "= Du har inte bjudits in till något ännu."
+  },
+  {
+    "area": "schelf",
+    "key": "account-sign-in",
+    "source": "= Sign in",
+    "swedish": "= Logga in"
+  },
+  {
+    "area": "schelf",
+    "key": "account-sign-in-again",
+    "source": "= Sign in…",
+    "swedish": "= Logga in…"
+  },
+  {
+    "area": "schelf",
+    "key": "account-try-again",
+    "source": "= Try again",
+    "swedish": "= Försök igen"
+  },
+  {
+    "area": "schelf",
+    "key": "account-sign-out",
+    "source": "= Sign out",
+    "swedish": "= Logga ut"
+  },
+  {
+    "area": "schelf",
+    "key": "account-done",
+    "source": "= Done",
+    "swedish": "= Klar"
+  },
+  {
+    "area": "schelf",
+    "key": "account-cancel",
+    "source": "= Cancel",
+    "swedish": "= Avbryt"
+  },
+  {
+    "area": "schelf",
+    "key": "account-open-page",
+    "source": "= Open the page again",
+    "swedish": "= Öppna sidan igen"
+  },
+  {
+    "area": "schelf",
+    "key": "account-ended",
+    "source": "= Your schelf.store sign-in ended",
+    "swedish": "= Din inloggning på schelf.store har avslutats"
+  },
+  {
+    "area": "schelf",
+    "key": "account-ended-description",
+    "source": "= Sign in again to keep getting what you were invited to.",
+    "swedish": "= Logga in igen för att fortsätta få det du bjudits in till."
+  },
+  {
+    "area": "schelf",
+    "key": "account-lost-several",
+    "source": "= You no longer have access to some apps",
+    "swedish": "= Du har inte längre åtkomst till vissa appar"
+  },
+  {
+    "area": "schelf",
+    "key": "account-lost",
+    "source": "= You no longer have access to the { $channel } version of { $name }",
+    "swedish": "= Du har inte längre åtkomst till versionen { $channel } av { $name }"
+  },
+  {
+    "area": "schelf",
+    "key": "account-lost-description",
+    "source": "= What you installed stays and gets the public versions from now on.",
+    "swedish": "= Det du installerade finns kvar och får framöver de offentliga versionerna."
+  },
+  {
+    "area": "schelf",
+    "key": "account-close",
+    "source": "= Close",
+    "swedish": "= Stäng"
+  },
+  {
+    "area": "schelf",
+    "key": "account-not-now",
+    "source": "= Not now",
+    "swedish": "= Inte nu"
+  },
+  {
+    "area": "schelf",
+    "key": "schelf-managed",
+    "source": "= Managed by your organization",
+    "swedish": "= Hanteras av din organisation"
+  },
+  {
+    "area": "schelf",
+    "key": "schelf-managed-downloaded",
+    "source": "= Your organization lets only the apps that come with this computer run",
+    "swedish": "= Din organisation tillåter bara att apparna som levereras med datorn körs"
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-display-body",
+    "source": "= It only works with X11, which lets apps see each other’s windows and typing. You can allow that in Schelf.",
+    "swedish": "= Appen fungerar bara med X11, som låter appar se varandras fönster och det du skriver. Du kan tillåta det i Schelf."
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-microphone-body",
+    "source": "= It tried to use the microphone. You can allow that in Schelf.",
+    "swedish": "= Appen försökte använda mikrofonen. Du kan tillåta det i Schelf."
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-camera-body",
+    "source": "= It tried to use a camera. You can allow that in Schelf, then restart it.",
+    "swedish": "= Appen försökte använda en kamera. Tillåt det i Schelf och starta sedan om appen."
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-unreadable",
+    "source": "= Luft couldn’t read what it’s allowed to do.",
+    "swedish": "= Det gick inte att läsa vilka behörigheter appen har."
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-drive-given",
+    "source": "= { $app } can use { $drive }",
+    "swedish": "= { $app } får använda { $drive }"
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-drive-given-unnamed",
+    "source": "= { $app } can use the drive",
+    "swedish": "= { $app } får använda disken"
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-drive-restart-body",
+    "source": "= It sees the drive once it opens again.",
+    "swedish": "= Appen ser disken nästa gång den öppnas."
+  },
+  {
+    "area": "schelf",
+    "key": "sandbox-restart",
+    "source": "= Restart",
+    "swedish": "= Starta om"
+  },
+  {
+    "area": "schelf",
+    "key": "software-offline",
+    "source": "= You're offline, or the server couldn't be reached.",
+    "swedish": "= Du är offline eller så gick det inte att nå servern."
+  },
+  {
+    "area": "schelf",
+    "key": "software-missing",
+    "source": "= That isn't available any more.",
+    "swedish": "= Det är inte längre tillgängligt."
+  },
+  {
+    "area": "schelf",
+    "key": "software-download-stopped",
+    "source": "= The download stopped before it finished.",
+    "swedish": "= Hämtningen avbröts innan den blev klar."
+  },
+  {
+    "area": "schelf",
+    "key": "software-cancelled",
+    "source": "= It was cancelled.",
+    "swedish": "= Det avbröts."
+  },
+  {
+    "area": "schelf",
+    "key": "software-failed",
+    "source": "= Something went wrong.",
+    "swedish": "= Något gick fel."
+  },
+  {
+    "area": "schelf",
+    "key": "software-no-space",
+    "source": "= There isn't enough free space on this computer.",
+    "swedish": "= Det finns inte tillräckligt med ledigt utrymme på datorn."
+  },
+  {
+    "area": "schelf",
+    "key": "software-no-home",
+    "source": "= There's no home folder.",
+    "swedish": "= Hemkatalog saknas."
+  },
+  {
+    "area": "schelf",
+    "key": "software-invalid-name",
+    "source": "= That isn't a valid name.",
+    "swedish": "= Det är inte ett giltigt namn."
+  },
+  {
+    "area": "schelf",
+    "key": "software-name-taken",
+    "source": "= Another app already uses this name in the app menu.",
+    "swedish": "= En annan app använder redan det här namnet i appmenyn."
+  },
+  {
+    "area": "schelf",
+    "key": "software-app-gone",
+    "source": "= That app isn't installed any more.",
+    "swedish": "= Appen är inte längre installerad."
+  },
+  {
+    "area": "schelf",
+    "key": "software-not-removed",
+    "source": "= { $path } couldn't be removed.",
+    "swedish": "= Det gick inte att ta bort { $path }."
+  },
+  {
+    "area": "schelf",
+    "key": "software-drive-gone",
+    "source": "= That drive isn't plugged in any more.",
+    "swedish": "= Enheten är inte längre ansluten."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-unknown",
+    "source": "= This file isn't an AppImage this computer can open.",
+    "swedish": "= Filen är inte en AppImage som den här datorn kan öppna."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-no-start",
+    "source": "= This AppImage doesn't say how to start it.",
+    "swedish": "= Den här AppImage-filen anger inte hur den ska startas."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-incomplete",
+    "source": "= This app's update information is incomplete.",
+    "swedish": "= Appens uppdateringsinformation är ofullständig."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-insecure",
+    "source": "= This app's updates aren't offered over a secure connection.",
+    "swedish": "= Appens uppdateringar erbjuds inte via en säker anslutning."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-no-releases",
+    "source": "= No releases were found.",
+    "swedish": "= Inga utgåvor hittades."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-not-included",
+    "source": "= The latest release doesn't include this AppImage.",
+    "swedish": "= Den senaste utgåvan innehåller inte den här AppImage-filen."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-damaged",
+    "source": "= The download was damaged. Try again.",
+    "swedish": "= Den hämtade filen var skadad. Försök igen."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-unsigned",
+    "source": "= The update isn't signed by this app's publisher.",
+    "swedish": "= Uppdateringen är inte signerad av appens utgivare."
+  },
+  {
+    "area": "schelf",
+    "key": "software-appimage-update-unchecked",
+    "source": "= The update's signature couldn't be checked.",
+    "swedish": "= Uppdateringens signatur kunde inte kontrolleras."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-unreadable",
+    "source": "= What it asks of its sandbox can't be read: { $error }",
+    "swedish": "= Det går inte att läsa vilka behörigheter appen begär: { $error }"
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-no-reason",
+    "source": "= An app that asks to run unsandboxed has to say why.",
+    "swedish": "= En app som begär att få köras utanför sandlådan måste ange varför."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-stray-reason",
+    "source": "= A reason only goes with unsandboxed = true.",
+    "swedish": "= Ett skäl får bara anges tillsammans med unsandboxed = true."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-folder",
+    "source": "= { $folder } isn't a folder an app can ask for.",
+    "swedish": "= { $folder } är inte en mapp som en app kan begära åtkomst till."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-device",
+    "source": "= { $device } isn't a device an app can ask for.",
+    "swedish": "= { $device } är inte en enhet som en app kan begära åtkomst till."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-talk",
+    "source": "= { $name } isn't a name an app can be given.",
+    "swedish": "= { $name } är inte ett namn som en app kan tilldelas."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-own",
+    "source": "= { $name } isn't a name an app can own.",
+    "swedish": "= { $name } är inte ett namn som en app kan äga."
+  },
+  {
+    "area": "schelf",
+    "key": "software-declaration-windows",
+    "source": "= { $access } isn't something an app can do with windows.",
+    "swedish": "= { $access } är inte en åtgärd som en app kan utföra med fönster."
+  },
+  {
+    "area": "schelf",
+    "key": "software-folder-no-app",
+    "source": "= This folder doesn't hold an app.",
+    "swedish": "= Mappen innehåller ingen app."
+  },
+  {
+    "area": "schelf",
+    "key": "software-folder-not-copied",
+    "source": "= Couldn't copy { $path }.",
+    "swedish": "= Det gick inte att kopiera { $path }."
+  },
+  {
+    "area": "schelf",
+    "key": "software-flatpak-missing",
+    "source": "= Flatpak isn't installed.",
+    "swedish": "= Flatpak är inte installerat."
+  },
+  {
+    "area": "schelf",
+    "key": "software-flatpak-not-started",
+    "source": "= Flatpak didn't start.",
+    "swedish": "= Flatpak startade inte."
+  },
+  {
+    "area": "schelf",
+    "key": "software-flatpak-stopped",
+    "source": "= Flatpak stopped unexpectedly.",
+    "swedish": "= Flatpak stoppades oväntat."
+  },
+  {
+    "area": "schelf",
+    "key": "software-flatpak-unreachable",
+    "source": "= Couldn't reach the app source. Check your connection and try again.",
+    "swedish": "= Det gick inte att nå appkällan. Kontrollera anslutningen och försök igen."
+  },
+  {
+    "area": "schelf",
+    "key": "software-flatpak-refused",
+    "source": "= Permission to change the system's apps wasn't given.",
+    "swedish": "= Behörighet att ändra systemets appar beviljades inte."
+  },
+  {
+    "area": "schelf",
+    "key": "software-flatpak-not-offered",
+    "source": "= That isn't available from this source.",
+    "swedish": "= Det är inte tillgängligt från den här källan."
+  },
+  {
+    "area": "schelf",
+    "key": "software-deb-damaged",
+    "source": "= This package file is damaged or isn't a Debian package.",
+    "swedish": "= Paketfilen är skadad eller är inte ett Debian-paket."
+  },
+  {
+    "area": "schelf",
+    "key": "software-deb-unknown-packing",
+    "source": "= This package is packed in a way Schelf can't read ({ $file }).",
+    "swedish": "= Paketet är packat på ett sätt som Schelf inte kan läsa ({ $file })."
+  },
+  {
+    "area": "schelf",
+    "key": "software-package-other-computer",
+    "source": "= This package is made for { $architecture } computers, not this one.",
+    "swedish": "= Paketet är avsett för datorer med { $architecture }, inte för den här datorn."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-not-started",
+    "source": "= Ubuntu couldn't start.",
+    "swedish": "= Ubuntu kunde inte starta."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-no-account",
+    "source": "= Your account couldn't be found.",
+    "swedish": "= Ditt konto kunde inte hittas."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-lacks",
+    "source": "= It needs software that Ubuntu doesn't have, so it can't be installed here.",
+    "swedish": "= Appen kräver programvara som Ubuntu saknar och kan därför inte installeras här."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-unreachable",
+    "source": "= Couldn't reach Ubuntu's software sources. Check your connection and try again.",
+    "swedish": "= Det gick inte att nå Ubuntus programvarukällor. Kontrollera anslutningen och försök igen."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-unverified",
+    "source": "= Ubuntu's download didn't match what Ubuntu signed, so it wasn't used.",
+    "swedish": "= Det som hämtades från Ubuntu stämde inte med det som Ubuntu signerade och användes därför inte."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-unchecked",
+    "source": "= Ubuntu's download couldn't be checked.",
+    "swedish": "= Det som hämtades från Ubuntu kunde inte kontrolleras."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-not-unpacked",
+    "source": "= Ubuntu couldn't be unpacked.",
+    "swedish": "= Ubuntu kunde inte packas upp."
+  },
+  {
+    "area": "schelf",
+    "key": "software-ubuntu-no-processor",
+    "source": "= Ubuntu isn't made for this computer's processor.",
+    "swedish": "= Ubuntu är inte avsett för datorns processor."
+  },
+  {
+    "area": "schelf",
+    "key": "software-package-damaged",
+    "source": "= This package file is damaged or isn't meant for this computer.",
+    "swedish": "= Paketfilen är skadad eller är inte avsedd för den här datorn."
+  },
+  {
+    "area": "schelf",
+    "key": "software-package-unreadable",
+    "source": "= The package's files couldn't be read.",
+    "swedish": "= Paketets filer kunde inte läsas."
+  },
+  {
+    "area": "schelf",
+    "key": "software-package-not-text",
+    "source": "= { $file } isn't text.",
+    "swedish": "= { $file } är inte text."
+  },
+  {
+    "area": "schelf",
+    "key": "software-package-file-unreadable",
+    "source": "= { $file } couldn't be read from the package.",
+    "swedish": "= { $file } kunde inte läsas från paketet."
+  },
+  {
+    "area": "schelf",
+    "key": "software-packages-stopped",
+    "source": "= The system packages service stopped unexpectedly.",
+    "swedish": "= Systempakettjänsten stoppades oväntat."
+  },
+  {
+    "area": "schelf",
+    "key": "software-needs-encrypted-volume",
+    "source": "= This computer doesn't have the encrypted volume Luft keeps packages and extensions on.",
+    "swedish": "= Datorn saknar den krypterade volym där Luft förvarar paket och tillägg."
+  },
+  {
+    "area": "schelf",
+    "key": "software-origin-file",
+    "source": "= Package file",
+    "swedish": "= Paketfil"
+  },
+  {
+    "area": "schelf",
+    "key": "software-fedora-unreachable",
+    "source": "= Couldn't reach Fedora's software sources. Check your connection and try again.",
+    "swedish": "= Det gick inte att nå Fedoras programvarukällor. Kontrollera anslutningen och försök igen."
+  },
+  {
+    "area": "schelf",
+    "key": "software-source-not-copr",
+    "source": "= { $project } isn't a COPR project. Name one as copr:owner/project.",
+    "swedish": "= { $project } är inte ett COPR-projekt. Ange ett som copr:owner/project."
+  },
+  {
+    "area": "schelf",
+    "key": "software-source-insecure-key",
+    "source": "= The key at { $address } can't be fetched securely, so this source can't be checked.",
+    "swedish": "= Nyckeln på { $address } kan inte hämtas säkert, så källan kan inte kontrolleras."
+  },
+  {
+    "area": "schelf",
+    "key": "software-source-insecure",
+    "source": "= Software sources have to be fetched over HTTPS.",
+    "swedish": "= Programvarukällor måste hämtas via HTTPS."
+  },
+  {
+    "area": "schelf",
+    "key": "software-source-unknown",
+    "source": "= { $source } isn't a software source Luft knows. Give the address of its .repo file, copr:owner/project, or one of { $known }.",
+    "swedish": "= { $source } är inte en programvarukälla som Luft känner till. Ange adressen till dess .repo-fil, copr:owner/project eller någon av { $known }."
+  },
+  {
+    "area": "schelf",
+    "key": "software-updates-not-from-image",
+    "source": "= This system doesn't get its updates from an image.",
+    "swedish": "= Systemet får inte sina uppdateringar från en avbildning."
+  },
+  {
+    "area": "schelf",
+    "key": "software-update-unreachable",
+    "source": "= Couldn't reach the update server. Check your connection and try again.",
+    "swedish": "= Det gick inte att nå uppdateringsservern. Kontrollera anslutningen och försök igen."
+  },
+  {
+    "area": "schelf",
+    "key": "software-updater-stopped",
+    "source": "= The update service stopped unexpectedly.",
+    "swedish": "= Uppdateringstjänsten stoppades oväntat."
+  },
+  {
+    "area": "meet-luft",
+    "key": "linux-ready-install-description",
+    "source": "= Restart into the installer to put Luft on another drive.",
+    "swedish": "= Starta om till installationsprogrammet för att installera Luft på en annan disk."
+  }
+]
