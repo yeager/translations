@@ -1,0 +1,44 @@
+Analysera om angivna tillgångar efter ID, utan längdfiltret. Använd detta när databasens angivna längd skiljer sig från den verkliga filens längd. Sådana värden ser normala ut och fångas därför inte av --redo, som kontrollerar värdena 0 och -1.
+Rita ljusa och mörka diagram över ackumulerade stjärnor för README utifrån GitHubs dagliga stjärnhistorik.
+
+Data hämtas från `stargazers/history`. Varje post motsvarar en vecka och `days` anger antalet nya stjärnor per dag med början på söndagen.
+X-axeln går från dagen för den första stjärnan till tidpunkten då diagrammet skapas. Dagar i den innevarande veckan som ännu inte har inträffat ritas inte ut.
+
+Kontrollera mallen för externa ärenden så att ärenden från kommandoraden och API:t behandlas som ärenden som skickas in via webbens mallar.
+
+När ett ärende skickas in via ”New issue” på webben får det mallens ärendetyp även om all malltext tas bort.
+Inskickning via `gh` eller API:t går däremot inte genom mallen. Kontrollera innehållet i alla nya ärenden vars författare inte är underhållare.
+Om innehållet har avsnitten från en mall behålls befintlig typ.
+Saknas typ läggs mallens ärendetyp till. Saknas mallavsnitten stängs ärendet. När avsnitten har kompletterats enligt mallen öppnas ärendet igen och typen läggs till.
+Kommentaren med anvisningar som lämnades när ärendet stängdes markeras som inaktuell. Skrivningarna till GitHub görs av `.github/workflows/issue-intake.yml`. Skriptet skriver bara ut `keep`, `close`, `type <typ>`, `reopen <typ>` eller nod-ID:t för en informationskommentar som ska minimeras.
+
+Kontroll före utgåva.
+
+Kan varje fristående paket i en äldre version som fortfarande stöds installera den här utgåvan med sin egen uppdateringskod? Den gamla klientens uppdateringskod finns redan på användarens dator och kan inte ändras. Det enda som går att ändra är den här versionens publicerade utgåvepost och uppdateringspaket.
+Läs därför den nya utgåvan med `release_updates` och `update_packages` oförändrade från varje äldre versionstagg.
+Kontrollera att koden väljer den nya versionen,
+kan läsa verktygslistan i det valda uppdateringspaketet
+och att alla verktyg som den äldre versionen inte känner igen kan tillhandahållas av körmiljön själv (`update_packages.SELF_PROVISIONED`).
+Om någon äldre version inte klarar kontrollen ska utgåvan avvisas (ADR-0120). Det lokala testet kör kontrollen med artefakter som paketeringskoden skapar. Byggjobbet kör den igen med de verkliga artefakterna.
+
+Skriv Ed25519-signaturer för `SHA256SUMS.txt` i utgåvekatalogen och kontrollera dem med klientens verifieringskod (ADR-0137).
+
+Privata nycklar läses från standardindata, en per rad i base64-format (32 byte seed). Under nyckelbytet anges både den nya och den gamla nyckeln och varje signatur skrivs på en egen rad.
+Om `PUBLIC_KEYS` är tom i källkoden och ingen privat nyckel anges hoppas signeringen över. Om publika nycklar redan har distribuerats med källkoden men ingen privat nyckel anges avvisas utgåvan.
+Annars kan klienter från och med den här versionen inte längre installera nya versioner. Underhållare kan använda `--generate-key` för att skapa det officiella nyckelparet.
+
+Skapa en mappning från JavDB:s kategori-ID:n till originalorden på detaljsidorna utifrån ögonblicksbilder av detaljsidorna och anonyma API-uppgifter för samma verk.
+
+Indata är JSON Lines med ett verk per rad. `type` är verktypen från API:t, `api` är API-kategorierna `[{id, name}]` i ursprunglig ordning
+och `html` är kategoriorden från detaljsidan med `?locale=zh` i ursprunglig ordning.
+Ordningen är densamma på båda sidor, men API:t kan upprepa en kategori. 1. Ta bort dubbletter och para ihop poster position för position för verk där längderna då är lika.
+   Om samma (typ, id) motsvarar två originalord utesluts hela posten för manuell kontroll.
+2. För verk där API:t har extra poster men övriga positioner stämmer räknas de extra posterna som belägg för att kategorin inte visas på detaljsidan.
+   Lägg bara till en kategori i `HIDDEN` om minst två verk ger stöd och den aldrig har matchats mot ett originalord.
+3. Ta bort `HIDDEN` och para på nytt ihop verk med lika långa listor. Lägg till kategorier som bara förekommer i dessa verk.
+
+Skriv offentliga Sentry-DSN:er från byggmiljön till `sentry.json` i paketroten, som delas av Windows- och macOS-paketeringen.
+Läs endast miljövariablerna `PEACH_SENTRY_DSN` och `PEACH_LIBRARY_SENTRY_DSN`, inte `sentry.json` från källkodsträdet.
+Om ett DSN saknas vid ett lokalt bygge skrivs ett tomt värde och efter installationen visas att uppladdningstjänsten inte är konfigurerad.
+Utgåvebyggen använder `--require` och misslyckas om ett värde saknas, har ogiltigt format eller om båda pekar på samma Sentry-projekt.
+ Då skapas inget installationspaket med en tyst felkonfiguration.
