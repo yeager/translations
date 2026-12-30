@@ -1,0 +1,55 @@
+--- a/translations/README.sv.md
++++ b/translations/README.sv.md
+@@ -19,13 +19,13 @@
+ 
+ - Taligenkänning och tidssättning på ordnivå med Qwen3-ASR + Qwen3-ForcedAligner
+ 
+-- **📝 Delning av undertexter med NLP och AI**
++- **📝 Segmentering av undertexter med NLP och AI**
+ 
+ - **📚 Egen och AI-genererad terminologi för en enhetlig översättning**
+ 
+ - Direkt översättning med valfri granskning och omskrivning till naturligt språk
+ 
+-- Delning av undertexter med inställbara längdgränser
++- Segmentering av undertexter med inställbara längdgränser
+ 
+ - **🗣️ Dubbning med GPT-SoVITS, OpenAI, Edge TTS med flera**
+ 
+@@ -33,9 +33,9 @@
+ 
+ - 🌍 Streamlit-gränssnitt på flera språk
+ 
+-- 📝 Detaljerad loggning, och arbetet kan återupptas
++- 📝 Detaljerad loggning och möjlighet att återuppta arbetet
+ 
+-- 🔍 Sökruta för modeller som hämtar leverantörens hela modellista via API
++- 🔍 Sök och filtrera bland leverantörens modeller, som hämtas automatiskt via API
+ 
+ - ⏯️ Pausa, återuppta eller stoppa bearbetningen i vilket steg som helst
+ 
+@@ -126,11 +126,11 @@
+ 
+ ## Leverantörer av LLM, ASR och TTS
+ VideoLingo stöder API:er i OpenAI-format och flera TTS-gränssnitt:
+-- LLM: välj en leverantör och modell som är kompatibel med OpenAI Chat Completions och kan returnera den strukturerade JSON som arbetsflödet kräver. [OpenLux](https://www.openlux.ai/register?aff=wKYu) rekommenderas; ange API-adressen `https://api.openlux.ai/v1`. Välj GPT-6 Luna med modell-ID `gpt-6-luna` för mest valuta för pengarna, GPT-6 Sol med `gpt-6-sol` för bättre kvalitet eller Claude Opus 5.5 med `claude-opus-5-5` för bästa kvalitet. Priserna hos OpenLux finns i installationsguiden. Ställ in API-adress, nyckel och modell i sidofältet.
+-- Taligenkänning: kör Qwen3-ASR + ForcedAligner lokalt (standard), eller välj ElevenLabs eller MAI-Transcribe-2 i sidofältet. MAI fungerar med en nyckel från Azure Speech eller OpenRouter som anges i sidofältet; ljudet skickas till vald leverantör och kan medföra kostnader. WhisperX ingår inte i installationen; följ [WhisperX (manuell installation)](/docs/pages/docs/whisperx-manual.en-US.md) om du vill använda det.
+-- TTS: OpenAI, Fish Audio, SiliconFlow Fish/CosyVoice2, GPT-SoVITS, Edge TTS, F5-TTS och en egen adapter i `core/tts_backend/custom_tts.py`.
++- LLM: välj en leverantör och modell som är kompatibel med OpenAI Chat Completions och kan returnera den strukturerade JSON som arbetsflödet kräver. [OpenLux](https://www.openlux.ai/register?aff=wKYu) rekommenderas; ange API-adressen `https://api.openlux.ai/v1`. Välj GPT-6 Luna med modell-ID `gpt-6-luna` för mest valuta för pengarna, GPT-6 Sol med `gpt-6-sol` för bättre kvalitet eller Claude Opus 5.5 med `claude-opus-5-5` för bästa kvalitet. Priserna för OpenLux som förmedlingstjänst finns i installationsguiden. Ställ in API-adress, nyckel och modell i sidofältet.
++- Taligenkänning: kör Qwen3-ASR + ForcedAligner lokalt (standard), eller välj ElevenLabs Scribe v3 eller MAI-Transcribe-2 i sidofältet. MAI fungerar med en nyckel från Azure Speech eller OpenRouter som anges i sidofältet; ljudet skickas till vald leverantör och kan medföra kostnader. WhisperX är en valfri motor som installationsprogrammet kan lägga till. Se [WhisperX (valfritt)](/docs/pages/docs/whisperx-manual.en-US.md) om du vill använda det.
++- TTS: OpenAI, Fish Audio, SiliconFlow Fish/CosyVoice2, GPT-SoVITS, Edge TTS, F5-TTS, ModelBest VoxCPM och en egen adapter i `core/tts_backend/custom_tts.py`.
+ 
+-Utförliga anvisningar om installation, LLM-inställningar och användning finns i dokumentationen: [English](/docs/pages/docs/start.en-US.md) | [中文](/docs/pages/docs/start.zh-CN.md)
++Utförliga anvisningar om installation, LLM-inställningar och användning finns i dokumentationen: [English](https://docs.videolingo.io/en-US/docs/start) | [中文](https://docs.videolingo.io/docs/start). Källguiderna finns också i projektet på [engelska](/docs/pages/docs/start.en-US.md) och [kinesiska](/docs/pages/docs/start.zh-CN.md)
+ 
+ ## Nuvarande begränsningar
+ 
+@@ -148,7 +148,7 @@
+ 
+ Projektet är licensierat under Apache 2.0. Ett särskilt tack till följande projekt med öppen källkod:
+ 
+-[Qwen3-ASR](https://github.com/Qwen/Qwen3-ASR), [MLX Audio](https://github.com/Blaizzy/mlx-audio), [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)
++[Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR), [MLX Audio](https://github.com/Blaizzy/mlx-audio), [whisperX](https://github.com/m-bain/whisperX), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [json_repair](https://github.com/mangiucugna/json_repair), [BELLE](https://github.com/LianjiaTech/BELLE)
+ 
+ ## 📬 Kontakta mig
+ 
