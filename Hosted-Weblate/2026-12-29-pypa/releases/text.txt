@@ -1,0 +1,35 @@
+En utgåveserie är en mängd slutliga utgåvenummer som börjar med ett gemensamt prefix. Exempelvis ingår ``3.3.1``, ``3.3.5`` och ``3.3.9.45`` alla i utgåveserien ``3.3``.
+``X.Y`` och ``X.Y.0`` räknas inte som skilda utgåvenummer, eftersom reglerna för jämförelse av utgåvesegment implicit utökar formen med två komponenter till ``X.Y.0`` när den jämförs med ett utgåvesegment som innehåller tre komponenter.
+Datumbaserade utgåvesegment är också tillåtna. Ett exempel på ett datumbaserat versionssystem som använder utgåvans år och månad::
+Förutgåvor
+Vissa projekt använder en förutgåvecykel med alfa, beta och utgåvekandidat för att låta användarna testa före den slutliga utgåvan.
+Om dessa förutgåvor används som en del av projektets utvecklingscykel anges de genom att ett förutgåvesegment ingår i versionsidentifieraren::
+En versionsidentifierare som enbart består av ett utgåvesegment och ett förutgåvesegment kallas en "förutgåva".
+Förutgåvesegmentet består av en alfabetisk identifierare för förutgåvefasen och ett icke-negativt heltal. Förutgåvor för en given utgåva ordnas först efter fas (alfa, beta, utgåvekandidat) och sedan efter den numeriska komponenten inom fasen.
+Installationsverktyg FÅR acceptera både ``c``- och ``rc``-utgåvor för ett gemensamt utgåvesegment för att hantera vissa äldre distributioner.
+Installationsverktyg BÖR tolka ``c``-versioner som likvärdiga med ``rc``-versioner, så att ``c1`` anger samma version som ``rc1``.
+Byggverktyg, publiceringsverktyg och indexservrar BÖR förhindra att både ``rc``- och ``c``-utgåvor skapas för samma utgåvesegment.
+Efterutgåvor
+Vissa projekt använder efterutgåvor för att rätta mindre fel i en slutlig utgåva som inte påverkar den distribuerade programvaran, till exempel ett fel i utgåveanteckningarna.
+Om dessa efterutgåvor används som en del av projektets utvecklingscykel anges de genom att ett efterutgåvesegment ingår i versionsidentifieraren::
+En versionsidentifierare som innehåller ett efterutgåvesegment men saknar ett utvecklingsutgåvesegment kallas en "efterutgåva".
+Efterutgåvesegmentet består av strängen ``.post`` följd av ett icke-negativt heltal. Efterutgåvor ordnas efter sin numeriska komponent, omedelbart efter motsvarande utgåva och före alla senare utgåvor.
+Det avråds starkt från att använda efterutgåvor för underhållsutgåvor som innehåller faktiska felrättningar. I allmänhet är det bättre att använda ett längre utgåvenummer och höja den sista komponenten för varje underhållsutgåva.
+Efterutgåvor är också tillåtna för förutgåvor::
+Det avråds starkt från att skapa efterutgåvor av förutgåvor, eftersom versionsidentifieraren då blir svår att tolka för människor. I allmänhet är det betydligt tydligare att skapa en ny förutgåva genom att höja den numeriska komponenten.
+Utvecklingsutgåvor
+Vissa projekt gör regelbundna utvecklingsutgåvor, och systempaketerare, särskilt för Linux-distributioner, kan vilja skapa tidiga utgåvor direkt från versionshanteringen som inte kommer i konflikt med senare projektutgåvor.
+Om dessa utvecklingsutgåvor används som en del av projektets utvecklingscykel anges de genom att ett utvecklingsutgåvesegment ingår i versionsidentifieraren::
+En versionsidentifierare som innehåller ett utvecklingsutgåvesegment kallas en "utvecklingsutgåva".
+Utvecklingsutgåvesegmentet består av strängen ``.dev`` följd av ett icke-negativt heltal. Utvecklingsutgåvor ordnas efter sin numeriska komponent, omedelbart före motsvarande utgåva och före alla förutgåvor med samma utgåvesegment, men efter alla tidigare utgåvor, inklusive deras efterutgåvor.
+Utvecklingsutgåvor är också tillåtna för förutgåvor och efterutgåvor::
+Observera att utvecklingsutgåvor behandlas som en typ av förutgåva.
+Även om de kan vara användbara för kontinuerlig integration avråds starkt från att publicera utvecklingsutgåvor av förutgåvor på allmänna offentliga indexservrar, eftersom versionsidentifieraren då blir svår att tolka för människor. Om en sådan utgåva behöver publiceras är det betydligt tydligare att skapa en ny förutgåva genom att höja den numeriska komponenten.
+Utvecklingsutgåvor av efterutgåvor avråds också starkt, men de kan passa projekt som använder efterutgåvenotationen för fullständiga underhållsutgåvor som kan innehålla kodändringar.
+Versionsepoker
+Om en epok ingår i en versionsidentifierare står den före alla andra komponenter och skiljs från utgåvesegmentet med ett utropstecken::
+Om ingen epok anges uttryckligen är den implicita epoken ``0``.
+De flesta versionsidentifierare innehåller ingen epok, eftersom en uttrycklig epok bara behövs om ett projekt *ändrar* sitt sätt att numrera versioner så att de vanliga reglerna för versionsordning ger fel resultat. Om ett projekt exempelvis använder datumbaserade versioner som ``2014.04`` och vill byta till semantiska versioner som ``1.0`` skulle de nya utgåvorna enligt de vanliga sorteringsreglerna betraktas som *äldre* än de datumbaserade::
+Genom att ange en uttrycklig epok kan sorteringsordningen dock ändras så att alla versioner från en senare epok sorteras efter versioner från en tidigare epok::
+Användning av andra epoker än noll avråds. Nedströms paketeringssystem där Python-paket kan behöva användas saknar ofta stöd för dem eller avråder från dem. Eftersom de används så sällan kan även stödet i Pythons paketeringsverktyg vara bristfälligt.
+När versionssystemet behöver ändras är det bättre att fortsätta med monotont stigande nummer i epok noll. Versionen 2026.x skulle till exempel entydigt kunna följas av 3000.x.
