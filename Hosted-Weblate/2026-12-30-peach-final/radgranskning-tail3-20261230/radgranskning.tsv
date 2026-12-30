@@ -1,0 +1,216 @@
+id	nyckel	kinesiska	engelska	svenska
+238901769	build_macos_media.macosOnly	必须在 macOS 上编译	Must be compiled on macOS	Måste kompileras på macOS
+238901770	build_macos_media.cachedSourceMismatch	缓存源码 SHA-256 不符	Cached source SHA-256 does not match	SHA-256 för cachad källa matchar inte
+238901771	build_macos_media.nonSystemLibrary	媒体工具依赖非系统动态库：{{library}}	The media tool depends on a non-system dynamic library: {{library}}	Medieverktyget beror på ett dynamiskt bibliotek utanför systemet: {{library}}
+238901772	build_macos_media.sourceMismatch	源码 SHA-256 不符：{{name}}	Source SHA-256 does not match: {{name}}	Källans SHA-256 matchar inte: {{name}}
+238901773	build_macos_media.description	从固定源码编译 macOS 自包含媒体工具，保存完整对应源码。	Compile self-contained macOS media tools from pinned source and keep the complete corresponding source.	Kompilera självständiga macOS-medieverktyg från låst källkod och behåll all motsvarande källkod.
+238901819	check_commit_message.pendingLabel	待提交	pending commit	väntar på incheckning
+238901820	check_commit_message.trailerBlock	Co-Authored-By 须连续放在提交消息末尾的同一块，中间不要留空行。	Co-Authored-By lines must sit together in one block at the end of the commit message, with no blank lines between them.	Rader med Co-Authored-By måste ligga tillsammans i ett block sist i incheckningsmeddelandet, utan tomrader mellan dem.
+238901821	check_commit_message.checkFailed	未取得提交校验结果：{{error}}	Could not get the commit check result: {{error}}	Kunde inte hämta resultatet av incheckningskontrollen: {{error}}
+238901822	check_commit_message.description	agent/* 分支提交时的 trailer 形态检查。	Check the trailer form of commits on agent/* branches.	Kontrollera formen på slutraderna i incheckningar på grenarna agent/*.
+238901850	check_copy_final_state.finding	{{path}}:{{line}}: {{severity}}: 「{{term}}」 — {{message}}	"{{path}}:{{line}}: {{severity}}: ""{{term}}"" — {{message}}"	"{{path}}:{{line}}: {{severity}}: ""{{term}}"" — {{message}}"
+238901851	check_copy_final_state.unparsable	无法解析 Python 文案	Cannot parse the Python copy	Kan inte tolka texterna i Python-filen
+238901852	check_copy_final_state.summary	文案检查：{{errors}} 处错误，{{review}} 处待人工核对。	Copy check: {{errors}} errors, {{review}} items for human review.	Textkontroll: {{errors}} fel, {{review}} poster för manuell granskning.
+238901853	check_copy_final_state.description	核对 Python、HTML 与文档文案；JS/TS 由前端语法检查器负责。	Check copy in Python, HTML and documents; JS/TS is covered by the frontend syntax checker.	Kontrollera texter i Python, HTML och dokument. JS/TS täcks av frontendens syntaxkontroll.
+238901854	check_mdns.description	验证 peach.local 在局域网上可解析	Verify that peach.local resolves on the LAN	Verifiera att peach.local kan slås upp i LAN
+238901855	check_mdns.helpName	mDNS 名字，默认 peach	mDNS name; default peach	mDNS-namn, standard peach
+238901856	check_mdns.helpExpect	期望应答的地址；给了就核对	Address expected to answer; checked when given	Förväntad svarsadress. Kontrolleras om den anges.
+238901857	check_mdns.noResponse	{{hostname}}：无人应答	{{hostname}}: no response	{{hostname}}: inget svar
+238901858	check_mdns.noResponseHint	  服务在跑却无人应答时，先查「本地网络」权限，或确认走的是 dns-sd 后端	  If the service is running but nothing answers, check the Local Network permission first, or confirm the dns-sd backend is in use	  Om tjänsten körs men inget svarar, kontrollera först behörigheten för lokalt nätverk eller bekräfta att dns-sd används
+238901859	check_mdns.responders	{{hostname}}：{{addresses}}	{{hostname}}: {{addresses}}	{{hostname}}: {{addresses}}
+238901860	check_mdns.nameClash	  撞名：多台机器在广播同一个名字，一次只开一台，或用 PEACH_MDNS_NAME 换名	  Name clash: several machines broadcast the same name; run one at a time, or rename with PEACH_MDNS_NAME	  Namnkonflikt: flera datorer annonserar samma namn. Kör en i taget eller byt namn med PEACH_MDNS_NAME.
+238901861	check_mdns.unexpected	  期望 {{address}}，实际不在应答列表里	  Expected {{address}}, but it is not among the responders	  Förväntade {{address}}, men den finns inte bland svaren
+238901862	check_readme_impact.pythonFloor	{{name}}: Python 下限须为 {{floor}}	{{name}}: the minimum Python must be {{floor}}	{{name}}: lägsta Python-version måste vara {{floor}}
+238901863	check_readme_impact.languageLink	{{name}}: 缺少语言入口 {{counterpart}}	{{name}}: missing the language link to {{counterpart}}	{{name}}: språklänk till {{counterpart}} saknas
+238901951	co_author.missing	提交「{{label}}」须有 Co-Authored-By 写明工具与模型，如 {{example}}	"Commit ""{{label}}"" needs a Co-Authored-By naming the tool and model, such as {{example}}"	"Incheckningen ""{{label}}"" behöver en Co-Authored-By med verktyg och modell, exempelvis {{example}}"
+238901952	co_author.badForm	提交「{{label}}」的署名「{{value}}」形态不对，须为 工具 (模型 版本) <厂商 noreply>，如 {{example}}	"The co-author ""{{value}}"" of commit ""{{label}}"" is malformed; it must look like Tool (Model Version) <vendor noreply>, such as {{example}}"	"Medförfattaren ""{{value}}"" för incheckningen ""{{label}}"" är felaktig. Formatet ska vara Tool (Model Version) <vendor noreply>, exempelvis {{example}}."
+238901953	co_author.unknownTool	提交「{{label}}」的署名里，工具「{{tool}}」未登记，已登记：{{tools}}	"In the co-author of commit ""{{label}}"", the tool ""{{tool}}"" is not registered; registered: {{tools}}"	"I medförfattaren för incheckningen ""{{label}}"" är verktyget ""{{tool}}"" inte registrerat. Registrerade: {{tools}}"
+238901954	co_author.wrongMail	提交「{{label}}」里 {{tool}} 的署名地址须是 {{expected}}，不是 {{actual}}	"In commit ""{{label}}"", the co-author address for {{tool}} must be {{expected}}, not {{actual}}"	"I incheckningen ""{{label}}"" måste medförfattaradressen för {{tool}} vara {{expected}}, inte {{actual}}"
+238901993	release_due.due	该发下一版了：{{reasons}}。	Time for the next release: {{reasons}}.	Dags för nästa utgåva: {{reasons}}.
+238901994	release_due.advice	起草：`python scripts/release_tag.py --bump auto --apply`，措辞定了再 `--ship --apply`。这次不发就不用管，master 前进后会再问一次。	Draft: `python scripts/release_tag.py --bump auto --apply`, then `--ship --apply` once the wording is settled. If you skip this release, do nothing; it asks again after master moves on.	Utkast: `python scripts/release_tag.py --bump auto --apply`, sedan `--ship --apply` när formuleringarna är klara. Om du hoppar över utgåvan gör du inget. Frågan återkommer när master gått vidare.
+238901995	release_due.helpHookEvent	从 stdin 收 Claude 或 Codex 的 hook JSON，按钩子约定回话	Read Claude or Codex hook JSON from stdin and reply per the hook protocol	Läs Claude- eller Codex-hook-JSON från standardindata och svara enligt hook-protokollet
+238901996	release_due.failed	发版时机检查失败：{{error}}	Release timing check failed: {{error}}	Kontrollen av tidpunkten för utgåvan misslyckades: {{error}}
+238901997	release_due.description	"会话收尾时问一次：该发下一版了吗。不该发就一个字都不说。
+
+判据本身住在 `changelog.due()`，这里只管「什么时候问、问给谁听、问几次」。挂在会话
+结束这个时刻，是因为发版的时机没有任何自动触发点：它既不属于某次提交，也不属于某次
+集成，全靠人某天想起来去数变更日志。`integrate` 的输出里已经带了同一份判断，但那要
+恰好有分支落地才会出现，一周没集成的那几天正是最容易忘的时候。
+
+四道门先挡住不该出声的场合，任何一道不成立就静默退出：
+
+1. **不在主检出**：隔离工作树里的工作者不发版，提醒他等于提醒错人。
+2. **不在 master**：发布只从主线走，站在别的分支上收到提醒也动不了手。
+3. **工作区不干净**：此刻发不了版；等这轮改动落地、下一次收尾时再问。
+4. **这一版已经问过**：闩住 master 的 sha，同一个 sha 只问一次。master 前进了就是
+   又攒了新东西，那时再问一次是对的。
+
+用法（`--hook-event` 是给 Claude 与 Codex 的 Stop 钩子用的，人手查用不带参数那条）:
+
+    python scripts/release_due.py                  # 打印判断，读-only，不动闩
+    python scripts/release_due.py --hook-event     # 从 stdin 收 hook JSON，回 systemMessage
+"	"Asked once at the end of a session: is it time to ship the next version? If not, say nothing at all.
+
+The criterion itself lives in `changelog.due()`; this script only decides when to ask, whom to ask,
+and how many times. It hooks onto the end of a session because release timing has no automatic
+trigger: it belongs to neither a commit nor an integration, and relies entirely on someone
+remembering one day to count changelog entries. `integrate` output already carries the same
+judgment, but only when a branch happens to land, and the days in a week without integration are
+exactly when it is easiest to forget.
+
+Four gates first block occasions that should stay silent; if any one of them fails, it exits
+silently:
+
+1. **Not in the main checkout**: workers in isolated worktrees do not release; reminding them
+   reminds the wrong person.
+2. **Not on master**: releases only go out from the main line; a reminder received on another branch
+   cannot be acted on.
+3. **Working tree not clean**: no release is possible right now; ask again at the next wrap-up,
+   after this round of changes lands.
+4. **Already asked for this version**: latched to the master sha, asking only once per sha. Once
+   master moves forward, new things have accumulated, and asking again then is right.
+
+Usage (`--hook-event` is for the Claude and Codex Stop hooks; for a manual check, use the form
+without arguments):
+
+    python scripts/release_due.py                  # print the judgment, read-only, latch untouched
+    python scripts/release_due.py --hook-event     # read hook JSON from stdin, reply with systemMessage
+"	"Frågas en gång vid sessionens slut. Är det dags att ge ut nästa version? Om inte, säg ingenting.
+
+Själva kriteriet finns i `changelog.due()`. Skriptet avgör bara när, vem och hur många gånger det ska fråga. Det
+körs vid sessionens slut eftersom utgåvetidpunkten saknar automatisk utlösare. Den hör varken till en incheckning
+eller integrering och beror på att någon kommer ihåg att
+räkna posterna i ändringsloggen. Utdata från `integrate`
+har redan samma bedömning, men bara när en gren faktiskt
+landar. Veckor utan integrering är det lättast att glömma.
+
+Fyra spärrar gör först att skriptet
+avslutas tyst när det ska vara tyst.
+
+1. **Inte i huvudutcheckningen**: arbetare i isolerade arbetskataloger
+ger inte ut versioner. En påminnelse går då till fel person.
+2. **Inte på master**: utgåvor görs bara från huvudgrenen.
+En påminnelse på en annan gren kan inte följas.
+3. **Arbetskatalogen är inte ren**: ingen utgåva kan göras just
+nu. Fråga vid nästa avslutning efter att ändringarna landat.
+4. **Redan frågat för versionen**: kopplat till masters SHA, så frågan ställs bara en gång
+per SHA. När master går vidare har nytt innehåll samlats och det är rimligt att fråga igen.
+
+Användning (`--hook-event` är för Claude och Codex Stop-hooks,
+för manuell kontroll används formen utan argument):
+
+    python scripts/release_due.py                  # skriv bedömningen, skrivskyddat
+    python scripts/release_due.py --hook-event     # läs hook-JSON från standardindata, svara med systemMessage
+"
+238901998	release_forge.badHost	GitLab 主机必须是域名，可附端口	The GitLab host must be a domain name, optionally with a port	GitLab-värden måste vara ett domännamn, eventuellt med port
+238901999	release_forge.glabRequired	GitLab 发布需要官方 glab；可用 PEACH_GLAB 指定其路径	Releasing on GitLab needs the official glab; set its path with PEACH_GLAB	Utgåva på GitLab kräver officiella glab. Ange sökvägen med PEACH_GLAB.
+238902079	restart_windows_tray.description	静默无窗口地重启 Windows Peach 托盘及子服务	Silently restart the Windows Peach tray and its child services without windows	Starta om Peachs ikonprogram i Windows och dess undertjänster tyst utan fönster
+238902080	restart_windows_tray.helpSource	重启源码部署的托盘（pythonw -m peach.tray），不做换包	Restart the tray of a source deployment (pythonw -m peach.tray) without swapping packages	Starta om ikonprogrammet för en källkodsinstallation (pythonw -m peach.tray) utan att byta paket
+238902081	restart_windows_tray.helpSwapFrom	旧托盘退出后把这个暂存包换上生产入口，失败自动回退	After the old tray exits, swap this staged package into the production entry; roll back automatically on failure	När det gamla ikonprogrammet avslutats, byt produktionsstartpunkten till det förberedda paketet. Återställ automatiskt vid fel.
+238902082	restart_windows_tray.helpForce	有重启后续跑不了的任务也照样重启	Restart even if some tasks cannot resume after the restart	Starta om även om vissa uppgifter inte kan återupptas efter omstarten
+238902083	restart_windows_tray.sourceWithSwap	--source 不能与 --swap-from 同用：源码托盘没有可换的生产入口	--source cannot be combined with --swap-from: a source tray has no production entry to swap	--source kan inte kombineras med --swap-from. Ett källkodsbaserat ikonprogram saknar produktionsstartpunkt att byta.
+238902084	restart_windows_tray.noStartupRecord	；未取得新托盘的启动准备记录	; no startup preparation record found for the new tray	. Ingen post för startförberedelse hittades för det nya ikonprogrammet
+238902085	restart_windows_tray.startupFailed	；新托盘启动准备失败：{{steps}}	; startup preparation of the new tray failed: {{steps}}	. Startförberedelsen för det nya ikonprogrammet misslyckades: {{steps}}
+238902086	restart_windows_tray.stillStarting	；新托盘服务仍在启动，请查看托盘状态	; the new tray's services are still starting; check the tray status	. Det nya ikonprogrammets tjänster startar fortfarande. Kontrollera status i systemfältet.
+238902087	restart_windows_tray.startupIncomplete	；新托盘启动准备未完成	; startup preparation of the new tray is incomplete	. Startförberedelsen för det nya ikonprogrammet är ofullständig
+238902088	smoke_docker.processingNotRegistered	资料处理请求未登记测试视频	The metadata processing request did not add the test video	Begäran om metadatabearbetning lade inte till testvideon
+238902089	smoke_docker.reloadNotConsumed	配置重载请求未消费	The configuration reload request was not consumed	Begäran om omladdning av konfigurationen togs inte emot
+238902090	smoke_docker.notReady	容器未就绪：{{logs}}	Container not ready: {{logs}}	Behållaren är inte klar: {{logs}}
+238902091	smoke_macos_media.toolsMissing	未找到包内工具	Bundled tools not found	Medföljande verktyg hittades inte
+238902092	smoke_macos_media.description	无 Homebrew 路径下验收包内媒体探测、抽帧、转码与缺索引修复。	Accept the bundled media probing, frame extraction, transcoding and missing-index repair without Homebrew on the path.	Godkänn medföljande medieundersökning, bildruteextraktion, omkodning och reparation av saknade index utan Homebrew i sökvägen.
+238902100	smoke_overlay_upgrade.waitUninstall	卸载程序目录	uninstalled program directory	avinstallerad programkatalog
+238902101	smoke_overlay_upgrade.windowsOnly	覆盖升级验收需要 Windows	Overlay upgrade acceptance needs Windows	Godkännande av uppgradering på plats kräver Windows
+238902102	smoke_overlay_upgrade.cleanRunnerOnly	安装包验收只允许在干净的 Actions runner 上运行	Installer acceptance only runs on a clean Actions runner	Installationsgodkännande körs bara på en ren Actions-körare
+238902103	smoke_overlay_upgrade.existingInstall	已有 Peach 安装登记或快捷方式，停止验收	A Peach installation entry or shortcut already exists; stopping acceptance	En Peach-installationspost eller genväg finns redan. Stoppar godkännandet.
+238902104	smoke_overlay_upgrade.waitOldProcesses	安装器停止旧版全部进程	installer stopping every process of the old version	installationsprogrammet stoppar alla processer från den gamla versionen
+238902105	smoke_overlay_upgrade.digestMismatch	制品 SHA-256 不符：{{name}}	Artifact SHA-256 does not match: {{name}}	Artefaktens SHA-256 matchar inte: {{name}}
+238902106	smoke_overlay_upgrade.fileLost	文件未保留：{{path}}	File not kept: {{path}}	Filen behölls inte: {{path}}
+238902107	smoke_overlay_upgrade.description	用已发布 Windows 制品验证 ZIP 与安装包原位覆盖升级。	Verify in-place overlay upgrades of the ZIP and installer with published Windows artifacts.	Verifiera uppgraderingar på plats av ZIP och installationsprogram med publicerade Windows-artefakter.
+238902132	test_evidence.snapshotFailed	无法为文件生成验证快照：{{name}}	Cannot build a verification snapshot for file: {{name}}	Kan inte skapa en ögonblicksbild för verifiering av filen: {{name}}
+238902133	test_evidence.queueAhead	；前面还有 {{count}} 个在排队	; {{count}} ahead in the queue	. {{count}} före i kön
+238902134	test_evidence.waiting	等待 {{lock}}（{{holder}}{{place}}），{{limit}}。	Waiting for {{lock}} ({{holder}}{{place}}), {{limit}}.	Väntar på {{lock}} ({{holder}}{{place}}), {{limit}}.
+238902135	test_evidence.holderUnknown	持有者信息暂未取得	holder details not available yet	Uppgifter om låsinnehavaren saknas ännu
+238902136	test_evidence.holderGone	持有者刚退出或没留记录	holder just exited or left no record	Låsinnehavaren avslutades nyss eller lämnade ingen post
+238902137	test_evidence.holderSince	{{time}} 起	since {{time}}	sedan {{time}}
+238902138	test_evidence.waitLimit	最长 {{seconds}} 秒	up to {{seconds}} seconds	högst {{seconds}} sekunder
+238902139	test_evidence.waitQueued	按到达先后一直排队	queued in arrival order with no time limit	köar i ankomstordning utan tidsgräns
+238902140	test_focus.browserOutside	浏览器用例不存在或超出 e2e 目录：{{selector}}	Browser test missing or outside the e2e directory: {{selector}}	Webbläsartest saknas eller ligger utanför e2e-katalogen: {{selector}}
+238902141	test_focus.vitestOutside	vitest 用例不存在或超出 test 目录：{{selector}}	vitest test missing or outside the test directory: {{selector}}	vitest-test saknas eller ligger utanför testkatalogen: {{selector}}
+238902142	test_focus.badSelector	用例必须是 tests/test_*.py、Python 用例名、frontend/e2e/*.test.ts 或 frontend/test/**/*.test.ts(x)：{{selector}}	A test must be tests/test_*.py, a Python test name, frontend/e2e/*.test.ts or frontend/test/**/*.test.ts(x): {{selector}}	Ett test måste vara tests/test_*.py, ett Python-testnamn, frontend/e2e/*.test.ts eller frontend/test/**/*.test.ts(x): {{selector}}
+238902143	test_focus.focusOnly	定向调试：只运行指定用例，不签发正式记录；提交前仍需 auto。	Focused debugging: runs only the given tests and issues no formal record; auto is still required before committing.	Riktad felsökning kör bara angivna tester och skapar ingen formell post. auto krävs fortfarande före incheckning.
+238902249	test_shard_results.badFields	分片报告字段无效	Invalid shard report fields	Ogiltiga fält i delrapporten
+238902250	test_shard_results.badResults	分片结果无效	Invalid shard results	Ogiltiga delresultat
+238902251	test_shard_results.successMismatch	分片整体结果与用例结果不符	The shard's overall result contradicts its test results	Delens samlade resultat motsäger dess testresultat
+238902252	test_shard_results.badTimings	分片耗时无效	Invalid shard timings	Ogiltiga tider för delen
+238902253	test_shard_results.badFileTimings	文件耗时无效	Invalid file timings	Ogiltiga filtider
+238902254	test_shard_results.reclaiming	分片 {{index}} 已写出完成报告，正在回收其未退出的进程。	Shard {{index}} wrote its completion report; reclaiming its processes that have not exited.	Del {{index}} skrev sin slutrapport. Frigör dess processer som inte har avslutats.
+238902274	audit_catalog_versions.description	只读核查全库版本与分卷，输出每个文件的分组及待复核原因。	Read-only check of versions and parts across the whole library; outputs each file's group and why it needs review.	Skrivskyddad kontroll av versioner och delar i hela biblioteket. Skriver ut varje fils grupp och varför den behöver granskas.
+238902275	audit_jav_display.description	只读审计全部带 code 的视频，核对 JAV 番号、标题清洁与版本徽章投影。	Read-only audit of every video with a code: checks JAV codes, title cleanup, and the version-badge projection.	Granska alla videor med kod utan att skriva till databasen. Kontrollera JAV-koder, rensning av titlar och visning av versionsmärken.
+238902276	audit_performer_entry_names.description	只读审计全库艺人的 MISSAV 入口与中文名证据缺口。	Read-only audit of every performer's MISSAV entry and gaps in Chinese-name evidence.	Skrivskyddad granskning av varje medverkandes MISSAV-post och luckor i underlaget för kinesiska namn
+238902277	audit_performer_entry_names.notApplicable	不适用	Not applicable	Inte tillämpligt
+238902278	audit_performer_entry_names.directoryMissed	未取得：未取得名录条目，目标未逐页请求	Not found: no directory entry; target pages not requested one by one	Ingen katalogpost kunde hämtas, så målsidorna begärdes inte en i taget
+238902279	audit_performer_entry_names.directoryNotUnique	未取得：名录无唯一匹配	Not found: no unique match in the directory	Ingen uppgift hämtades: ingen entydig matchning i katalogen
+238902280	audit_performer_entry_names.directoryMatched	已取得：名录 href，目标未逐页请求	Found: directory href; target pages not requested one by one	Hittades: katalogens href, målsidor begärdes inte en i taget
+238902281	audit_related_ranker.description	在真实账本上只读抽样相关推荐，只输出聚合指标和资产 ID。	Read-only sampling of related recommendations on the real database; outputs only aggregate metrics and asset IDs.	Skrivskyddat stickprov av relaterade rekommendationer i den riktiga databasen. Skriver bara sammanlagda mått och objekt-ID:n.
+238902282	repair_western_single_aliases.description	"存量修正：西方资料页写下的罗马字单名别名（`performer_alias_followup.latin_rejection`）。
+
+`Lena`、`Mara`、`Kitten` 这种单个词不是艺名，同名的人很多；按别名唯一命中归并出演者时
+会把别人挂到她名下。这里把指定来源写下、按现判据不收的别名删掉。页面主名本身是单个词的
+不删：给 `--plan` 时从采集清单读每位的 `matched_name`。
+
+默认只列计划（只读打开账本）；`--apply` 必须同时给 `--backup`。
+
+    repair_western_single_aliases.py --source auto:babepedia-profile --output <回执.json>         --plan <复核目录>/babepedia-person-profiles-plan-1.json --plan <复核目录>/western-profiles-plan.json
+"	"Backfill fix: single-word romanized aliases written by Western profile pages
+(`performer_alias_followup.latin_rejection`).
+
+Single words like `Lena`, `Mara`, and `Kitten` are not stage names, and many people share them;
+merging performers on a unique alias match would attach someone else to her. This script deletes
+aliases written by the specified source that the current criteria reject. Aliases are kept when the
+page's main name is itself a single word: when `--plan` is given, each person's `matched_name` is
+read from the fetch manifest.
+
+By default it only lists the plan (opening the database read-only); `--apply` requires `--backup` as
+well.
+
+    repair_western_single_aliases.py --source auto:babepedia-profile --output <receipt.json>         --plan <review-dir>/babepedia-person-profiles-plan-1.json --plan <review-dir>/western-profiles-plan.json
+"	"Efterhandsrättning: enordiga romaniserade alias från västerländska
+profilsidor (`performer_alias_followup.latin_rejection`).
+
+Enskilda ord som `Lena`, `Mara` och `Kitten` är inte artistnamn och delas av många. Att slå ihop
+medverkande på en unik aliaskod skulle koppla fel person till henne. Skriptet raderar alias som
+den angivna källan skrev och som nuvarande kriterier
+avvisar. Alias behålls när sidans huvudnamn
+självt är ett ord. Med `--plan` läses varje persons `matched_name` från hämtningsmanifestet.
+
+Som standard listas bara planen och databasen öppnas
+skrivskyddat. `--apply` kräver även `--backup`.
+
+    repair_western_single_aliases.py --source auto:babepedia-profile --output <receipt.json>         --plan <review-dir>/babepedia-person-profiles-plan-1.json --plan <review-dir>/western-profiles-plan.json
+"
+238902283	upgrade_media_identity.description	显式升级媒体库与存储根目录的配置身份；默认仅预演，不读取账本。	Explicitly upgrade the configuration identity of media libraries and storage roots; previews only by default and does not read the database.	Uppgradera uttryckligen konfigurationsidentiteten för mediebibliotek och lagringsrötter. Som standard bara förhandsvisning, utan databasläsning.
+238902284	check_backend_copy.description	源码中文字符串逐文件只减不增	Chinese strings in source files may only go down, file by file	Kinesiska strängar i källfiler får bara minska, fil för fil
+238902285	check_backend_copy.writeHelp	按当前计数收紧基线（只调低，不调高）	Tighten the baselines to the current counts (lower only, never raise)	Skärp baslinjerna till aktuella antal. Sänk bara, höj aldrig.
+238902286	check_backend_copy.raised	{{file}}: {{count}}（基线 {{baseline}}）	{{file}}: {{count}} (baseline {{baseline}})	{{file}}: {{count}} (baslinje {{baseline}})
+238902287	check_backend_copy.written	已写入 {{path}}：{{files}} 个文件、{{count}} 条	Wrote {{path}}: {{files}} files, {{count}} strings	Skrev {{path}}: {{files}} filer, {{count}} strängar
+238902288	check_backend_copy.clean	没有超过基线的文件	No file is above its baseline	Ingen fil överskrider sin baslinje
+238902289	check_pr_identity.baseHelp	PR 的目标提交	Target commit of the PR	PR:ns målcommit
+238902290	check_pr_identity.headHelp	PR 的头提交	Head commit of the PR	PR:ns senaste commit
+238902291	check_pr_identity.notRead	未取得提交身份：{{error}}	Could not read commit identities: {{error}}	Kunde inte läsa incheckningarnas författaridentiteter: {{error}}
+238902292	check_pr_identity.impersonated	以下提交的作者是维护者：	These commits are authored as the maintainer:	Dessa incheckningar har underhållaren som författare:
+238902293	check_pr_identity.fix	"先把自己的身份配好，再重写这些提交并强推 PR 分支：
+  git config user.name ""<your name>""
+  git config user.email ""<your email>""
+  git rebase -r <base> --exec ""git commit --amend --no-edit --reset-author""
+  git push --force-with-lease
+<base> 是 PR 的目标分支，例如 upstream/master。"	"First set your own identity, then rewrite these commits and force-push the PR branch:
+  git config user.name ""<your name>""
+  git config user.email ""<your email>""
+  git rebase -r <base> --exec ""git commit --amend --no-edit --reset-author""
+  git push --force-with-lease
+<base> is the PR's target branch, e.g. upstream/master."	"Ange först din egen identitet, skriv sedan om dessa incheckningar och gör force-push av PR-grenen:
+  git config user.name ""<your name>""
+  git config user.email ""<your email>""
+  git rebase -r <base> --exec ""git commit --amend --no-edit --reset-author""
+  git push --force-with-lease
+<base> är PR:ns målgren, exempelvis upstream/master."
