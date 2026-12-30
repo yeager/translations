@@ -1,0 +1,32 @@
+Krävs när licensfilen ändrats: den nya SPDX-identifieraren, eller `NONE` om ingen finns
+{{id}} saknar licenspost. Skriv `NOASSERTION` om den inte kan verifieras eller `NONE` om kodförrådet saknar licensfil.
+Granska `entity_link` i hela databasen och skapa en plan för rättningar som kan bekräftas.
+
+På en skådespelerskas profilsida öppnade användaren en officiell länk som ledde till byråns fullständiga modellista. Länken gav 200, hade bilder och tillhörde verkligen byrån. Inget såg fel ut från servern. Begäran var
+”kontrollera alla och rätta dem”, så skriptet väljer inte enskilda länkar utan granskar hela databasen efter form.
+
+## Fyra slags problem, som hanteras olika
+
+- **Katalogsidor**: länken leder till nivån ”vilka finns här?”. Rättningen är att hitta personens egen sida i webbplatsens index.
+- **Söksidor**: de lämnar åt webbplatsens sökning att gissa vem personen är. Bara när databasen har webbplatsens ID ersätts länken med direktlänken. Utan ID markeras den
+`保留检索页` för användaren, och **ingen direkt-URL byggs från namnet**. En konstruerad URL som ger 404 är det bättre fallet. En som öppnar någon annan är det verkliga problemet.
+- **Vanlig http**: uppgraderas när webbplatsen erbjuder https.
+- **Oavkodade HTML-entiteter**: `model.php?alias=x&amp;id=176` kom från sidkällan tillsammans med `&amp;`, så servern får en parameter som heter `amp;id` och `id` går förlorat.
+
+Flera länkar till samma webbplats för samma entitet rapporteras bara. De kan vara två konton för samma person
+eller så kan en tillhöra någon annan. En människa måste
+titta och skriptet ska inte välja vilken som raderas.
+
+## Kontrollen som varje ny URL måste klara
+
+Den nya URL:en måste ge 200 **och** sidtiteln måste identifiera personen. Titelkontrollen får inte hoppas över.
+Listsidor ger också 200 och annars skulle en omgång personer kunna
+skrivas om till samma list-URL som alla ”öppnas utan problem”.
+
+Vid enbart protokollbyte eller avkodning av entiteter är gamla och nya sidan samma, och
+titeln kanske inte innehåller personens namn (bloggtitlar är ofta avsnittsnamn). Då blir
+kontrollen ”den nya URL:ens titel är exakt samma som den gamla”, vilket är starkare underlag
+för samma sida än ett namn. Om inget stämmer skrivs `未取得` och lämnas utanför planen.
+
+Anropsbegränsning följer `peach-batch-jobs`: minst `--interval` sekunder mellan två förfrågningar till samma domän, ett tak på `--max-requests` för hela körningen och cachade hämtade
+sidor under körningen (dussintals länkar delar samma indexsida).
