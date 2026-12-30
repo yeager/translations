@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically check public DDTP correction texts
+
+[Timer]
+OnBootSec=20min
+OnUnitInactiveSec=6h
+RandomizedDelaySec=10min
+Unit=ddtp-signed-live-publication.service
+
+[Install]
+WantedBy=timers.target
