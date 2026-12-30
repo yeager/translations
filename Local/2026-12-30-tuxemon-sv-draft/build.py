@@ -141,7 +141,22 @@ names['solar_synthesis']='Solsyntes'
 names['solar_synthesis_fail']='Bristen på solljus hindrar läkningen.'
 skip.update({'tip','tip_description','torch','torch_description','strangulation','strangulation_description','shrapnel','shrapnel_description','shuriken','shuriken_description','sleep_bomb','sleep_bomb_description','slice','slice_description','needle','needle_description','staff_smash','staff_smash_description','tonguespear','tonguespear_description','viper','viper_description'})
 for k in skip:names.pop(k,None)
-selected=[e for e in src[:1264] if e.msgid not in skip]
+with (r/'world.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  if len(row)==3:
+   i,n,d=row;i=int(i);names[src[i].msgid]=d;names[src[i+1].msgid]=n;continue
+  i,v=row;i=int(i)
+  if v=='@SOURCE@':v=src[i].msgstr
+  names[src[i].msgid]=v.replace('@D@',chr(36)).replace('\\n','\n')
+for i in list(range(1298,1304))+list(range(1304,1309)):
+ n=src[i].msgstr.split()[-1];names[src[i].msgid]='Väg '+n
+for i in (1312,1313,1314,1317,1318):
+ n=src[i].msgstr.split()[-1]
+ names[src[i].msgid]='Taba stridsarena – '+('stridsrum ' if i<=1314 else 'gång ')+n
+for i in (1296,1311,1356,1357,1397):
+ names[src[i].msgid]={1296:'Väg 1',1311:'Taba',1356:src[i].msgstr,1357:'Slumpmässig',1397:src[i].msgstr}[i]
+skip.update({'shuriken','water_bullet','water_bullet_description','crystal_town','crystal_town_description'})
+selected=[e for e in src[:1404] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
