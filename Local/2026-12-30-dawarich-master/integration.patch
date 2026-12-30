@@ -707,7 +707,7 @@ diff --git a/config/locales/sv.yml b/config/locales/sv.yml
 new file mode 100644
 --- /dev/null
 +++ b/config/locales/sv.yml
-@@ -0,0 +1,5492 @@
+@@ -0,0 +1,5494 @@
 +sv:
 +  admin:
 +    settings:
@@ -958,7 +958,7 @@ new file mode 100644
 +          ett lösenord? Be serveradministratören ange ett under Inställningar → Användare.)
 +        import_your_data: Importera dina data
 +        upload_a_zip_file_containing_your_exported_dawarich_data_to: Ladda upp en ZIP-fil med dina exporterade Dawarich-data
-+          för att återställa punkter, resor och inställningar. Anslutningar till integrationer (Immich, Photoprism, AirTrail,
++          för att återställa punkter, resor och inställningar. Anslutningarna till integrationerna (Immich, Photoprism, AirTrail,
 +          TeslaMate) återställs inte. Anslut dem igen under Inställningar → Integrationer.
 +        select_zip_archive: Välj ZIP-arkiv
 +        file_will_be_uploaded_directly_to_storage_please_be_patient: Filen laddas upp direkt till lagringen. Vänta medan uppladdningen
@@ -1379,14 +1379,14 @@ new file mode 100644
 +      manage_family_members_and_settings_from_your_family_page: Hantera familjemedlemmar och inställningar från familjesidan
 +      tip: '💡 Tips:'
 +      you_can_manage_your_family_members_and_privacy_settings_at: Du kan när som helst hantera familjemedlemmar och integritetsinställningar
-+        från familjens instrumentpanel.
++        i familjeöversikten.
 +      best_regards: Med vänlig hälsning,
 +      evgenii_from_dawarich: Evgenii från Dawarich
 +      great_news_someone_joined_your_family_2: Goda nyheter! Någon har gått med i din familj!
 +      stay_connected_with_your_growing_family_2: • Hålla kontakten med din växande familj
 +      manage_family_members_and_settings_from_your_family_page_2: • Hantera familjemedlemmar och inställningar från familjesidan
 +      tip_you_can_manage_your_family_members_and_privacy_settings: 'TIPS: Du kan när som helst hantera familjemedlemmar och
-+        integritetsinställningar från familjens instrumentpanel.'
++        integritetsinställningar i familjeöversikten.'
 +  imports:
 +    extraction_card:
 +      additional_data: Ytterligare data
@@ -2357,8 +2357,8 @@ new file mode 100644
 +      merge_confirmation: Slå ihop dessa platser med den valda platsen? Deras besök, taggar och anteckningar flyttas dit.
 +        Detta går inte att ångra.
 +      delete_confirmation: 'Radera dessa platser? Platser: %{places}. Aktiva besök som förlorar sin plats: %{visits}. Deras
-+        platsbeteckningar behålls. Platser med geostängsel: %{geofences}. Geostängselhändelser behålls med platsnamnet och
-+        webhook-prenumerationer tas bort. Platser med integritetszonstaggar: %{privacy}. Närliggande data kan bli synliga,
++        platsbeteckningar behålls. Platser med geostängsel: %{geofences}. Geostängselhändelserna behålls med platsnamnet och
++        webhook-prenumerationerna tas bort. Platser med integritetszonstaggar: %{privacy}. Närliggande data kan bli synliga,
 +        även via delade länkar. Detta går inte att ångra.'
 +      sources:
 +        manual: Manuell
@@ -2402,7 +2402,8 @@ new file mode 100644
 +      notes: Anteckningar
 +      save: Spara
 +      delete: Radera
-+      delete_this_place_this_cannot_be_undone: Radera den här platsen? Besöken behålls utan en kopplad plats.
++      delete_this_place_this_cannot_be_undone: Radera den här platsen? Besöken behålls, men är inte längre kopplade till någon
++        plats.
 +      manual_name_title: Du namngav platsen, så automatisk namngivning ändrar den inte. Byt namn till ”%{default_name}” för
 +        att återgå till automatisk namngivning.
 +      visit_count:
@@ -2425,7 +2426,8 @@ new file mode 100644
 +      timeline: Tidslinje
 +      places: Platser
 +      delete: Radera
-+      are_you_sure_deleting_a_place_will_result_in_deleting: Radera den här platsen? Besöken behålls utan en kopplad plats.
++      are_you_sure_deleting_a_place_will_result_in_deleting: Radera den här platsen? Besöken behålls, men är inte längre kopplade
++        till någon plats.
 +  points:
 +    address:
 +      address: 'Adress:'
@@ -2635,8 +2637,8 @@ new file mode 100644
 +          eller töm kön först.
 +        gps_noise_detection_changed_in_this_release_so_your_existing: Identifieringen av GPS-brus ändrades i den här versionen.
 +          Befintliga punkter har därför lagts i kö för en engångskontroll. Spår, statistik och sammanfattningar byggs om utifrån
-+          resultatet. För stora historiker kan det ta tid och vissa punkter kan visas eller försvinna från kartan när jobbet
-+          är klart. Inga punkter raderas. Kontrollen körs i kön med lägst prioritet.
++          resultatet. För en omfattande historik kan det ta tid, och vissa punkter kan visas eller försvinna från kartan när
++          kontrollen är klar. Inga punkter raderas. Kontrollen körs i kön med lägst prioritet, så övriga jobb går före.
 +        start_reverse_geocoding: Starta omvänd geokodning
 +        this_job_will_re_run_reverse_geocoding_process_for_all: Det här jobbet kör omvänd geokodning på nytt för alla punkter
 +          i databasen. Det kan ta dagar eller veckor beroende på antalet punkter.
@@ -2835,7 +2837,7 @@ new file mode 100644
 +        teslamate_password: HTTP Basic-lösenord (valfritt)
 +        teslamate_api_token: Bearer-token (valfritt)
 +        teslamate_authentication_help: Använd grundläggande autentisering för en skyddad omvänd proxy eller en bearer-token
-+          för en kompatibel proxy eller förgrening. TeslaMateApis ordinarie läsändpunkter använder inte dess API_TOKEN.
++          för en kompatibel proxy eller förgrening. De ordinarie läsändpunkterna i TeslaMateApi använder inte dess API_TOKEN.
 +        sync_teslamate_drives: Synkronisera körningar från TeslaMateApi
 +        teslamate_sync_help: Slutförda körningar synkroniseras automatiskt en gång om dagen. Pågående körningar och parkerade
 +          positioner är inte tillgängliga via TeslaMateApi.
@@ -3952,7 +3954,7 @@ new file mode 100644
 +        och inga ändringar görs på ditt konto. Om du fortsätter få dessa meddelanden bör du ändra ditt lösenord.
 +      link_2: 'Länk:'
 +      didn_t_request_this_ignore_this_email_the_link_expires: Begärde du inte detta? Bortse från meddelandet. Länken upphör
-+        att gälla om 15 minuter och inga ändringar görs på ditt konto. Om du fortsätter få dessa meddelanden bör du ändra
++        att gälla om 15 minuter och inga ändringar görs på ditt konto. Om du fortsätter att få dessa meddelanden bör du ändra
 +        ditt lösenord.
 +    otp_account_locked:
 +      account_temporarily_locked: Kontot är tillfälligt låst
