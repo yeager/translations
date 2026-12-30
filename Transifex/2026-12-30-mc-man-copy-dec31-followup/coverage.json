@@ -1,0 +1,324 @@
+[
+  {
+    "source": "The replace dialog is shown when you attempt to copy or move a file on the top of an existing file.  The dialog shows the dates and sizes of the both files.  Press the Yes button to overwrite the file, the No button to skip the file, the All button to overwrite all the files, the None button to never overwrite and the Update button to overwrite if the source file is newer than the target file.  You can abort the whole operation by pressing the Abort button.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The recursive delete dialog is shown when you try to delete a directory which is not empty.  Press the Yes button to delete the directory recursively, the No button to skip the directory, the All button to delete all the directories and the None button to skip all the non-empty directories.  You can abort the whole operation by pressing the Abort button.  If you selected the Yes or All button you will be asked for a confirmation.  Type \"yes\" only if you are really sure you want to do the recursive delete.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If you have tagged files and perform an operation on them only the files on which the operation succeeded are untagged. Failed and skipped files are left tagged.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Mask Copy/Rename",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The copy/move operations let you translate the names of files in an easy way.  To do it, you have to specify the correct source mask and usually in the trailing part of the destination specify some wildcards.  All the files matching the source mask are copied/renamed according to the target mask.  If there are tagged files, only the tagged files matching the source mask are renamed.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "determines whether make the symlinks and hardlinks in the source directory (recursively in subdirectories) new links in the target directory or whether would you like to copy their content.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "determines the behavior when the source directory is about to be copied, but the target directory already exists.  The default action is to copy the contents of the source directory into the target directory.  Enabling this option causes copying the source directory itself into the target directory.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "For example, you want to copy directory I</foo> containing file I<bar> to I</bla/foo>, which is an already existing directory.  Normally (when B<Dive into subdirs> is not set), mc would copy file I</foo/bar> into the file I</bla/foo/bar>.  By enabling this option the I</bla/foo/foo> directory will be created, and I</foo/bar> will be copied into I</bla/foo/foo/bar>.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "determines whether to preserve the permissions, timestamps and (if you are root) the ownership of the original files.  If this option is not set, the current value of the umask will be respected.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "When the shell patterns option is on you can use the '*' and '?' wildcards in the source mask.  They work like they do in the shell.  In the target mask only the '*' and '\\eE<lt>digitE<gt>' wildcards are allowed.  The first '*' wildcard in the target mask corresponds to the first wildcard group in the source mask, the second '*' corresponds to the second group and so on.  The '\\e1' wildcard corresponds to the first wildcard group in the source mask, the '\\e2' wildcard corresponds to the second group and so on all the way up to '\\e9'.  The '\\e0' wildcard is the whole filename of the source file.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If the source mask is \"*.tar.gz\", the destination is \"/bla/*.tgz\" and the file to be copied is \"foo.tar.gz\", the copy will be \"foo.tgz\" in \"/bla\".",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Suppose you want to swap basename and extension so that \"file.c\" would become \"c.file\" and so on.  The source mask for this is \"*.*\" and the destination is \"\\e2.\\e1\".",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "When the shell patterns option is off the MC doesn't do automatic grouping anymore. You must use '\\e(...\\e)' expressions in the source mask to specify meaning for the wildcards in the target mask. This is more flexible but also requires more typing. Otherwise target masks are similar to the situation when the shell patterns option is on.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If the source mask is \"^\\e(.*\\e)\\e.tar\\e.gz$\", the destination is \"/bla/*.tgz\" and the file to be copied is \"foo.tar.gz\", the copy will be \"/bla/foo.tgz\".",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Let's suppose you want to swap basename and extension so that \"file.c\" will become \"c.file\" and so on. The source mask for this is \"^\\e(.*\\e)\\e.\\e(.*\\e)$\" and the destination is \"\\e2.\\e1\".",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "You can also change the case of the filenames.  If you use '\\eu' or '\\el' in the target mask, the next character will be converted to uppercase or lowercase correspondingly.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If you use '\\eU' or '\\eL' in the target mask, the next characters will be converted to uppercase or lowercase correspondingly up to the next '\\eE' or next '\\eU', '\\eL' or the end of the file name.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The '\\eu' and '\\el' are stronger than '\\eU' and '\\eL'.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "For example, if the source mask is '*' (shell patterns on) or '^\\e(.*\\e)$' (shell patterns off) and the target mask is '\\eL\\eu*' the file names will be converted to have initial upper case and otherwise lower case.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "You can also use '\\e' as a quote character. For example, '\\e\\e' is a backslash and '\\e*' is an asterisk.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "commands Midnight Commander, that it should change symlinks in the target, so that they'll point to the same location as it did before. With absolute symbolic links this does nothing, but if you have a relative one, it will recompute its value, adding necessary ../ and other directory parts and making the value as short as possible (most modern filesystems keep short symlinks inside inodes and thus don't waste much disk space).",
+    "svlang": [
+      "SkrivregelIssue(rule='interpunktion', word='a .', suggestion='Ta bort mellanslaget före skiljetecknet', context='s värdet på nytt med nödvändiga ../ och andra katalogdelar så a', position=232, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The dialog of group of files and directories selection or uselection.  The input line allow enter the regular expression of filenames that will be selected/unselected.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "When I<Files only> checkbox is on, only files will be selected.  If I<Files only> is off, as files as directories will be selected.  When I<Shell Patterns> checkbox is on, the regular expression is much like the filename globbing in the shell (* standing for zero or more characters and ? standing for one character). If I<Shell Patterns> is off, then the tagging of files is done with normal regular expressions (see ed (1)). When I<Case sensitive> checkbox is on, the selection will be case sensitive characters.  If I<Case sensitive> is off, the case will be ignored.",
+    "svlang": [
+      "SkrivregelIssue(rule='interpunktion', word='h ?', suggestion='Ta bort mellanslaget före skiljetecknet', context='rar noll eller flera tecken och ? ett tecken). Annars används v', position=198, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The mcdiff is a visual diff tool. You can compare two files and edit them in-place (diffs are updated dynamically). You can browse and view a working copy from popular version control systems (GIT, Subversion, etc).",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Following shortcuts are available in internal diff viewer of Midnight Commander.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F1> Invoke the built-in hypertext help viewer.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F2> Save modified files.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F4> Edit file of the left panel in the internal editor.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F14> Edit file of the right panel in the internal editor.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F5> Merge the current hunk. Only the current hunk will be merged.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F7> Start search.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F17> Continue search.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<F10, Esc, q> Exit from diff viewer.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Alt-s, s> Toggle show of hunk status.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Alt-n, l> Toggle show of line numbers.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<f> Maximize left panel.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<\\=> Make panels equal in width.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<\\E<gt>> Reduce the size of the right panel.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<\\E<lt>> Reduce the size of the left panel.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<c> Toggle show of trailing carriage return (CR) symbol as ^M.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<2, 3, 4, 8> Set tabulation size",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<C-u> Swap contents of diff panels.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<C-r> Refresh the screen.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<C-o> Switch to the subshell and show the command screen.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Enter, Space, n> Find next diff hunk.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Backspace, p> Find previous diff hunk.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Down> Scroll one line forward.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Up> Scroll one line backward.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<PageUp> Move one page up.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<PageDown> Mves one page down.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<Home, A1> Moves to the line beginning.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<End> Moves to the line end.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<C-Home> Move to the file beginning.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  }
+]

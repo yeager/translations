@@ -1,0 +1,53 @@
+Ersättningsdialogen visas när du försöker kopiera eller flytta en fil över en befintlig fil. Dialogen visar båda filernas datum och storlekar. Med Yes skriver du över filen, med No hoppar du över den, med All skriver du över alla filer och med None hoppar du över alla. Update skriver över målfilen om källfilen är nyare. Med Abort avbryter du hela åtgärden.
+Dialogen för rekursiv radering visas när du försöker radera en katalog som inte är tom. Yes raderar katalogen rekursivt, No hoppar över den, All raderar alla kataloger och None hoppar över alla kataloger som inte är tomma. Abort avbryter hela åtgärden. Om du väljer Yes eller All får du bekräfta. Skriv ”yes” bara om du verkligen vill radera rekursivt.
+Om du utför en åtgärd på markerade filer avmarkeras bara de filer där åtgärden lyckades. Filer där den misslyckades eller som hoppades över förblir markerade.
+Mask för kopiering och namnbyte
+Vid kopiering eller flyttning kan du enkelt ändra filnamnen. Ange rätt källmask och vanligen jokertecken sist i målsökvägen. Alla filer som matchar källmasken kopieras eller byter namn enligt målmasken. Om filer är markerade ändras bara de markerade filer som matchar.
+Anger om symboliska och hårda länkar i källkatalogen och dess underkataloger ska skapas som nya länkar i målkatalogen eller om deras innehåll ska kopieras.
+Anger vad som händer när källkatalogen ska kopieras och målkatalogen redan finns. Som standard kopieras källkatalogens innehåll till målkatalogen. Om alternativet aktiveras kopieras själva källkatalogen till målkatalogen.
+Anta att du vill kopiera katalogen I</foo> med filen I<bar> till den befintliga katalogen I</bla/foo>. Normalt, när B<Dive into subdirs> är avstängt, kopierar mc I</foo/bar> till I</bla/foo/bar>. Om alternativet aktiveras skapas katalogen I</bla/foo/foo> och I</foo/bar> kopieras till I</bla/foo/foo/bar>.
+Anger om originalfilernas behörigheter, tidsstämplar och, om du är root, ägare ska bevaras. Om alternativet är avstängt används aktuellt värde för umask.
+När skalmönster är aktiverade kan du använda jokertecknen ”*” och ”?” i källmasken. De fungerar som i skalet. I målmasken tillåts bara ”*” och ”\\E<lt>digitE<gt>”. Den första ”*” i målmasken motsvarar den första jokerteckengruppen i källmasken och så vidare. ”\\e1” motsvarar den första gruppen, ”\\e2” den andra och så vidare till ”\\e9”. ”\\e0” motsvarar hela källfilens namn.
+Om källmasken är ”*.tar.gz”, målet är ”/bla/*.tgz” och filen som ska kopieras är ”foo.tar.gz” blir kopian ”foo.tgz” i ”/bla”.
+Anta att du vill byta plats på basnamnet och filändelsen så att ”file.c” blir ”c.file”. Källmasken är då ”*.*” och målet ”\\e2.\\e1”.
+När skalmönster är avstängda skapar MC inte längre grupper automatiskt. Du måste använda ”\\e(...\\e)” i källmasken för att ange vad jokertecknen i målmasken betyder. Det ger större frihet men kräver mer text. I övrigt fungerar målmaskerna som när skalmönster är aktiverade.
+Om källmasken är ”^\\e(.*\\e)\\e.tar\\e.gz$”, målet är ”/bla/*.tgz” och filen som ska kopieras är ”foo.tar.gz” blir kopian ”/bla/foo.tgz”.
+Anta att du vill byta plats på basnamnet och filändelsen så att ”file.c” blir ”c.file”. Källmasken är då ”^\\e(.*\\e)\\e.\\e(.*\\e)$” och målet ”\\e2.\\e1”.
+Du kan också ändra stora och små bokstäver i filnamnen. Om du använder ”\\eu” eller ”\\el” i målmasken ändras nästa tecken till stor respektive liten bokstav.
+Om du använder ”\\eU” eller ”\\eL” i målmasken ändras följande tecken till stora respektive små bokstäver fram till nästa ”\\eE”, ”\\eU”, ”\\eL” eller filnamnets slut.
+”\\eu” och ”\\el” har företräde framför ”\\eU” och ”\\eL”.
+Om källmasken exempelvis är ”*” med skalmönster aktiverade eller ”^\\e(.*\\e)$” med dem avstängda och målmasken är ”\\eL\\eu*” får filnamnen en inledande stor bokstav och i övrigt små bokstäver.
+Du kan också använda ”\\e” som escape-tecken. Exempelvis är ”\\e\\e” ett omvänt snedstreck och ”\\e*” en asterisk.
+Det här alternativet säger åt Midnight Commander att ändra symboliska länkar i målet så att de pekar på samma plats som tidigare. För absoluta symboliska länkar händer inget. För relativa länkar beräknas värdet på nytt med nödvändiga ../ och andra katalogdelar så att sökvägen blir så kort som möjligt. De flesta moderna filsystem lagrar korta symboliska länkar i inoder och slösar därför inte mycket diskutrymme.
+Dialogrutan markerar eller avmarkerar grupper av filer och kataloger. På inmatningsraden kan du ange ett reguljärt uttryck för filnamnen.
+Om I<Files only> är markerad väljs bara filer, annars väljs både filer och kataloger. Om I<Shell Patterns> är markerad används skalets jokertecken för filnamn (* motsvarar noll eller flera tecken och ? ett tecken). Annars används vanliga reguljära uttryck (se ed (1)). Om I<Case sensitive> är markerad skiljer urvalet på stora och små bokstäver. Annars görs ingen sådan skillnad.
+mcdiff är ett grafiskt jämförelseverktyg. Du kan jämföra två filer och redigera dem på plats medan skillnaderna uppdateras löpande. Du kan bläddra i och visa en arbetskopia från vanliga versionshanteringssystem som GIT och Subversion.
+Följande snabbtangenter är tillgängliga i Midnight Commanders interna jämförelsevisare.
+B<F1> Öppna den inbyggda hypertexthjälpen.
+B<F2> Spara ändrade filer.
+B<F4> Redigera den vänstra panelens fil i den interna redigeraren.
+B<F14> Redigera den högra panelens fil i den interna redigeraren.
+B<F5> Sammanfoga det aktuella skillnadsblocket. Bara det aktuella blocket sammanfogas.
+B<F7> Starta sökning.
+B<F17> Fortsätt sökningen.
+B<F10, Esc, q> Avsluta jämförelsevisaren.
+B<Alt-s, s> Visa eller dölj blockstatus.
+B<Alt-n, l> Visa eller dölj radnummer.
+B<f> Maximera den vänstra panelen.
+B<\=> Gör panelerna lika breda.
+B<\E<gt>> Minska den högra panelens bredd.
+B<\E<lt>> Minska den vänstra panelens bredd.
+B<c> Visa eller dölj avslutande vagnreturtecken (CR) som ^M.
+B<2, 3, 4, 8> Ange tabulatorbredd.
+B<C-u> Byt innehåll mellan jämförelsepanelerna.
+B<C-r> Uppdatera skärmen.
+B<C-o> Växla till underskalet och visa kommandoskärmen.
+B<Enter, Space, n> Hitta nästa skillnadsblock.
+B<Backspace, p> Hitta föregående skillnadsblock.
+B<Down> Rulla en rad framåt.
+B<Up> Rulla en rad bakåt.
+B<PageUp> Gå en sida uppåt.
+B<PageDown> Gå en sida nedåt.
+B<Home, A1> Gå till radens början.
+B<End> Gå till radens slut.
+B<C-Home> Gå till filens början.
