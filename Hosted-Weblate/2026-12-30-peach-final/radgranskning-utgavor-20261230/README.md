@@ -1,3 +1,3 @@
 # Utgåvor
 
-51 rader språkligt jämförda med kinesiska och engelska källtexter. Svenska måltexter hämtade från Weblate.
+28 rader språkligt jämförda med kinesiska och engelska källtexter. Svenska måltexter hämtade från Weblate.
