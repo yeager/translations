@@ -1,0 +1,242 @@
+[
+  {
+    "index": 6720,
+    "source": "In the example we have the persons:",
+    "previous": "I exemplet har vi personerna:",
+    "reviewed": "I exemplet finns följande personer:"
+  },
+  {
+    "index": 6721,
+    "source": "*George (in Cuba, in his twenties, human) Paul (in Vietnam, in his thirties, human) Ringo (in Venezuela, in his forties, cat) John (in Vietnam as well, in his forties, table)*",
+    "previous": "*George (på Kuba, i tjugoårsåldern, människa) Paul (i Vietnam, i trettioårsåldern, människa) Ringo (i Venezuela, i fyrtioårsåldern, katt) John (också i Vietnam, i fyrtioårsåldern, bord)*",
+    "reviewed": "*George (på Kuba, i tjugoårsåldern, människa) Paul (i Vietnam, i trettioårsåldern, människa) Ringo (i Venezuela, i fyrtioårsåldern, katt) John (också i Vietnam, i fyrtioårsåldern, bord)*"
+  },
+  {
+    "index": 6722,
+    "source": "And the entries in the country layer are *USSR, Cuba, Vietnam, Burma, Venezuela, North Korea*",
+    "previous": "Och posterna i landslagret är *USSR, Cuba, Vietnam, Burma, Venezuela, North Korea*",
+    "reviewed": "Och posterna i landslagret är *Sovjetunionen, Kuba, Vietnam, Burma, Venezuela, Nordkorea*"
+  },
+  {
+    "index": 6723,
+    "source": "Feature: Add expression functions for converting to/from wkb",
+    "previous": "Funktion: Lägg till uttrycksfunktioner för konvertering till och från WKB",
+    "reviewed": "Funktion: Lägg till uttrycksfunktioner för konvertering till och från WKB"
+  },
+  {
+    "index": 6724,
+    "source": "`geom_from_wkb( geom_to_wkb( make_point(4,5) ) ) → a point geometry object` Returns a geometry created from a Well-Known Binary (WKB) representation.",
+    "previous": "`geom_from_wkb( geom_to_wkb( make_point(4,5) ) ) → ett punktgeometriobjekt` Returnerar en geometri som skapats från en Well-Known Binary-representation (WKB).",
+    "reviewed": "`geom_from_wkb( geom_to_wkb( make_point(4,5) ) ) → ett punktgeometriobjekt` Returnerar en geometri som skapats från en Well-Known Binary-representation (WKB)."
+  },
+  {
+    "index": 6725,
+    "source": "`geom_to_wkb( $geometry ) → binary blob containing a geometry object` Returns the Well-Known Binary (WKB) representation of a geometry as a binary blob.",
+    "previous": "`geom_to_wkb( $geometry ) → binär blob som innehåller ett geometriobjekt` Returnerar geometrins Well-Known Binary-representation (WKB) som en binär blob.",
+    "reviewed": "`geom_to_wkb( $geometry ) → binär blob som innehåller ett geometriobjekt` Returnerar geometrins Well-Known Binary-representation (WKB) som en binär blob."
+  },
+  {
+    "index": 6726,
+    "source": "Adds geom_from_wkb and geom_to_wkb, which mirror the existing geom_from_wkt/geom_to_wkt functions but for WKB representations of geometries.",
+    "previous": "Lägger till geom_from_wkb och geom_to_wkb, som motsvarar de befintliga funktionerna geom_from_wkt/geom_to_wkt för geometrier i WKB-format.",
+    "reviewed": "Lägger till geom_from_wkb och geom_to_wkb, som motsvarar de befintliga funktionerna geom_from_wkt/geom_to_wkt för geometrier i WKB-format."
+  },
+  {
+    "index": 6727,
+    "source": "Since QGIS 3.6 we\\'ve had good support for binary blob values in expressions and field values, so adding these functions allows users to work with binary blob fields containing WKB representations of geometries (e.g. with a geometry generator showing the encoded geometries)",
+    "previous": "Sedan QGIS 3.6 har vi haft bra stöd för binära data i uttryck och fältvärden. Med de här funktionerna kan användare arbeta med binära fält som innehåller geometrier i WKB-format, till exempel med en geometrigenerator som visar de kodade geometrierna.",
+    "reviewed": "Sedan QGIS 3.6 har vi haft bra stöd för binära data i uttryck och fältvärden. Med de här funktionerna kan användare arbeta med binära fält som innehåller geometrier i WKB-format, till exempel med en geometrigenerator som visar de kodade geometrierna."
+  },
+  {
+    "index": 6728,
+    "source": "Feature: is_valid expression",
+    "previous": "Funktion: Uttrycket is_valid",
+    "reviewed": "Funktion: Uttrycket is_valid"
+  },
+  {
+    "index": 6729,
+    "source": "`is_valid(geom_from_wkt('LINESTRING(0 0, 1 1, 2 2, 0 0)')) → true` Returns true if a geometry is valid; if it is well-formed in 2D according to the OGC rules",
+    "previous": "`is_valid(geom_from_wkt('LINESTRING(0 0, 1 1, 2 2, 0 0)')) → true` Returnerar true om en geometri är giltig, alltså välformad i 2D enligt OGC:s regler",
+    "reviewed": "`is_valid(geom_from_wkt('LINESTRING(0 0, 1 1, 2 2, 0 0)')) → true` Returnerar true om en geometri är giltig, alltså välformad i 2D enligt OGC:s regler"
+  },
+  {
+    "index": 6730,
+    "source": "Add an is_valid function to the expressions, which reuses GEOS is valid and returns true if a geometry is valid; if it is well-formed in 2D according to the OGC rules.",
+    "previous": "Lägg till funktionen is_valid bland uttrycken. Den använder GEOS is valid och returnerar true om geometrin är giltig enligt OGC:s regler i 2D.",
+    "reviewed": "Lägg till funktionen is_valid bland uttrycken. Den återanvänder GEOS is valid och returnerar true om geometrin är giltig, alltså välformad i 2D enligt OGC:s regler."
+  },
+  {
+    "index": 6731,
+    "source": "This feature was developed by Pete King",
+    "previous": "Funktionen utvecklades av Pete King",
+    "reviewed": "Funktionen utvecklades av Pete King"
+  },
+  {
+    "index": 6732,
+    "source": "Feature: Add datetime_from_epoch (MSec from epoch) expression function",
+    "previous": "Funktion: Lägg till uttrycksfunktionen datetime_from_epoch (millisekunder sedan epoken)",
+    "reviewed": "Funktion: Lägg till uttrycksfunktionen datetime_from_epoch (millisekunder sedan epoken)"
+  },
+  {
+    "index": 6733,
+    "source": "`datetime_from_epoch(1483225200000) → 2017-01-01T00:00:00` Returns a datetime whose date and time are the number of milliseconds, msecs, that have passed since 1970-01-01T00:00:00.000, Coordinated Universal Time (Qt.UTC), and converted to Qt.LocalTime.",
+    "previous": "`datetime_from_epoch(1483225200000) → 2017-01-01T00:00:00` Returnerar ett datum och klockslag utifrån antalet millisekunder som har gått sedan 1970-01-01T00:00:00.000 i koordinerad universell tid (Qt.UTC), omräknat till Qt.LocalTime.",
+    "reviewed": "`datetime_from_epoch(1483225200000) → 2017-01-01T00:00:00` Returnerar ett datum och klockslag utifrån antalet millisekunder som har gått sedan 1970-01-01T00:00:00.000 i koordinerad universell tid (Qt.UTC), omräknat till Qt.LocalTime."
+  },
+  {
+    "index": 6734,
+    "source": "This feature was developed by Richard Duivenvoorde",
+    "previous": "Funktionen utvecklades av Richard Duivenvoorde",
+    "reviewed": "Funktionen utvecklades av Richard Duivenvoorde"
+  },
+  {
+    "index": 6735,
+    "source": "Feature: rotate() expression function",
+    "previous": "Funktion: Uttrycksfunktionen rotate()",
+    "reviewed": "Funktion: Uttrycksfunktionen rotate()"
+  },
+  {
+    "index": 6736,
+    "source": "`rotate($geometry, 45, make_point(4, 5)) → geometry rotated 45 degrees clockwise around the (4, 5) point` Returns a rotated version of a geometry. Calculations are in the Spatial Reference System of this geometry.",
+    "previous": "`rotate($geometry, 45, make_point(4, 5)) → geometri roterad 45 grader medurs runt punkten (4, 5)` Returnerar en roterad version av en geometri. Beräkningarna görs i geometrins referenssystem.",
+    "reviewed": "`rotate($geometry, 45, make_point(4, 5)) → geometri roterad 45 grader medurs runt punkten (4, 5)` Returnerar en roterad version av en geometri. Beräkningarna görs i geometrins referenssystem."
+  },
+  {
+    "index": 6737,
+    "source": "This feature was developed by Raymond Nijssen, Nyall Dawson",
+    "previous": "Funktionen utvecklades av Raymond Nijssen och Nyall Dawson",
+    "reviewed": "Funktionen utvecklades av Raymond Nijssen och Nyall Dawson"
+  },
+  {
+    "index": 6738,
+    "source": "Feature: allow to seed random functions",
+    "previous": "Funktion: Tillåt startvärden för slumptalsfunktioner",
+    "reviewed": "Funktion: Tillåt startvärden för slumptalsfunktioner"
+  },
+  {
+    "index": 6739,
+    "source": "`rand(10, 80, 1) → 30` Returns a random integer within the range specified by the minimum and maximum argument (inclusive). If a seed is provided, the returned will always be the same, depending on the seed.",
+    "previous": "`rand(10, 80, 1) → 30` Returnerar ett slumpmässigt heltal inom intervallet som anges av minimi- och maximivärdet, inklusive gränserna. Om ett startvärde anges blir resultatet alltid detsamma för det startvärdet.",
+    "reviewed": "`rand(10, 80, 1) → 30` Returnerar ett slumpmässigt heltal inom intervallet som anges av minimi- och maximivärdet, inklusive gränserna. Om ett startvärde anges blir resultatet alltid detsamma för det startvärdet."
+  },
+  {
+    "index": 6740,
+    "source": "`randf(10, 80, 1) → 19.37136508087729` Returns a random float within the range specified by the minimum and maximum argument (inclusive). If a seed is provided, the returned will always be the same, depending on the seed.",
+    "previous": "`randf(10, 80, 1) → 19.37136508087729` Returnerar ett slumpmässigt flyttal inom intervallet som anges av minimi- och maximivärdet, inklusive gränserna. Om ett startvärde anges blir resultatet alltid detsamma för det startvärdet.",
+    "reviewed": "`randf(10, 80, 1) → 19.37136508087729` Returnerar ett slumpmässigt flyttal inom intervallet som anges av minimi- och maximivärdet, inklusive gränserna. Om ett startvärde anges blir resultatet alltid detsamma för det startvärdet."
+  },
+  {
+    "index": 6741,
+    "source": "This feature adds an optional seed parameter to rand() and randf() functions This is very useful if you want the result to be deterministic, for instance to assign random but fixed colors to features. Using color_hsb(rand(0,360,\\$id),50,50) for instance yields always the same color for the same feature. We also improves the rand() function, which didn\\'t work for high values (over 32000) by using Qt\\'s QRandomGenerator instead of qrand (which it seems was deprecated in Qt 5.11).",
+    "previous": "Den här funktionen lägger till en valfri startvärdesparameter till rand() och randf(). Det är användbart när resultatet ska vara reproducerbart, till exempel för att tilldela objekt slumpmässiga men fasta färger. Uttrycket color_hsb(rand(0,360,\\$id),50,50) ger till exempel alltid samma färg för samma objekt. Vi förbättrar också rand(), som inte fungerade för höga värden (över 32 000), genom att använda Qt:s QRandomGenerator i stället för qrand, som verkar ha föråldrats i Qt 5.11.",
+    "reviewed": "Den här funktionen lägger till en valfri startvärdesparameter till rand() och randf(). Det är användbart när resultatet ska vara reproducerbart, till exempel för att tilldela objekt slumpmässiga men fasta färger. Uttrycket color_hsb(rand(0,360,\\$id),50,50) ger till exempel alltid samma färg för samma objekt. Vi förbättrar också rand(), som inte fungerade för höga värden (över 32 000), genom att använda Qt:s QRandomGenerator i stället för qrand, som verkar ha föråldrats i Qt 5.11."
+  },
+  {
+    "index": 6742,
+    "source": "This feature was developed by olivierdalang",
+    "previous": "Funktionen utvecklades av olivierdalang",
+    "reviewed": "Funktionen utvecklades av olivierdalang"
+  },
+  {
+    "index": 6743,
+    "source": "Feature: Language support for format_date() and to\\_{date,datetime,time}()",
+    "previous": "Funktion: Språkstöd för format_date() och to\\_{date,datetime,time}()",
+    "reviewed": "Funktion: Språkstöd för format_date() och to\\_{date,datetime,time}()"
+  },
+  {
+    "index": 6744,
+    "source": "`format_date('2012-05-15','d MMMM yyyy','fr') → '15 mai 2012'`",
+    "previous": "`format_date('2012-05-15','d MMMM yyyy','fr') → '15 mai 2012'`",
+    "reviewed": "`format_date('2012-05-15','d MMMM yyyy','fr') → '15 mai 2012'`"
+  },
+  {
+    "index": 6745,
+    "source": "`format_date('2012-05-15','d MMMM yyyy','it') → '15 maggio 2012'`",
+    "previous": "`format_date('2012-05-15','d MMMM yyyy','it') → '15 maggio 2012'`",
+    "reviewed": "`format_date('2012-05-15','d MMMM yyyy','it') → '15 maggio 2012'`"
+  },
+  {
+    "index": 6746,
+    "source": "`format_date('2012-05-15','d MMMM yyyy','en') → '15 May 2012'` Formats a date type or string into a custom string format. Uses Qt date/time format strings. See QDateTime::toString.",
+    "previous": "`format_date('2012-05-15','d MMMM yyyy','en') → '15 May 2012'` Formaterar ett datumvärde eller en sträng som en sträng i ett anpassat format. Använder Qt:s datum- och tidsformat. Se QDateTime::toString.",
+    "reviewed": "`format_date('2012-05-15','d MMMM yyyy','en') → '15 May 2012'` Formaterar ett datumvärde eller en sträng som en sträng i ett anpassat format. Använder Qt:s datum- och tidsformat. Se QDateTime::toString."
+  },
+  {
+    "index": 6747,
+    "source": "By default, those expression use the application\\'s locale. The addition of an optional language parameter allows handling of dates that wouldn\\'t match that default locale (say for e.g. an English system running QGIS trying to transform a French-formatted string into a date object).",
+    "previous": "Som standard använder uttrycken programmets språkinställning. Den valfria språkparametern gör det möjligt att hantera datum som inte motsvarar standardspråket, till exempel när QGIS på ett engelskspråkigt system ska omvandla en sträng i franskt datumformat till ett datumobjekt.",
+    "reviewed": "Som standard använder uttrycken programmets språk- och regioninställning. Den valfria språkparametern gör det möjligt att hantera datum som inte motsvarar standardinställningen, till exempel när QGIS på ett engelskspråkigt system ska omvandla en sträng i franskt datumformat till ett datumobjekt."
+  },
+  {
+    "index": 6748,
+    "source": "Feature: Edit Invalid Attributes on Copy/Paste to Another Layer",
+    "previous": "Funktion: Redigera ogiltiga attribut vid kopiering och inklistring till ett annat lager",
+    "reviewed": "Funktion: Redigera ogiltiga attribut vid kopiering och inklistring till ett annat lager"
+  },
+  {
+    "index": 6749,
+    "source": "On copy-paste features from one layer to another, in case there are constraints (e.g. not null) on the destination layer, that cannot bee fulfilled automatically by default values, a dialog pops up to fix the invalid attributes or disregard the constraints on purpose.",
+    "previous": "När objekt kopieras från ett lager och klistras in i ett annat, och mållagret har begränsningar (till exempel att ett värde inte får vara NULL) som inte kan uppfyllas automatiskt med standardvärden, visas en dialogruta där du kan rätta de ogiltiga attributen eller avsiktligt bortse från begränsningarna.",
+    "reviewed": "När objekt kopieras från ett lager och klistras in i ett annat, och mållagret har begränsningar (till exempel att ett värde inte får vara NULL) som inte kan uppfyllas automatiskt med standardvärden, visas en dialogruta där du kan rätta de ogiltiga attributen eller avsiktligt bortse från begränsningarna."
+  },
+  {
+    "index": 6750,
+    "source": "![image38](images/entries/5bd43dd39955e37ace130038b968550c6fa260c5.gif)",
+    "previous": "![bild38](images/entries/5bd43dd39955e37ace130038b968550c6fa260c5.gif)",
+    "reviewed": "![bild38](images/entries/5bd43dd39955e37ace130038b968550c6fa260c5.gif)"
+  },
+  {
+    "index": 6751,
+    "source": "This feature was funded by [Amt für Wald und Wild Zug](https://www.zg.ch/behoerden/direktion-des-innern/wald-und-wild)",
+    "previous": "Den här funktionen finansierades av [Amt für Wald und Wild Zug](https://www.zg.ch/behoerden/direktion-des-innern/wald-und-wild)",
+    "reviewed": "Den här funktionen finansierades av [Amt für Wald und Wild Zug](https://www.zg.ch/behoerden/direktion-des-innern/wald-und-wild)"
+  },
+  {
+    "index": 6752,
+    "source": "Feature: Snapping cache parallelization",
+    "previous": "Funktion: Parallell bearbetning av snappningscachen",
+    "reviewed": "Funktion: Parallell bearbetning av snappningscachen"
+  },
+  {
+    "index": 6753,
+    "source": "In previous version of QGIS, the snapping index cache was built sequentially and you had to wait for all your layers to be indexed before starting edition. Thanks to the QGIS.org grant program, QGIS now builds the snapping index cache in parallel for each layer, so it speeds up the whole process. Snapping has also been relaxed, meaning that you don\\'t have to wait for the cache to be complete, you can start editing and snapping information will appear as soon as they are ready.",
+    "previous": "I tidigare versioner av QGIS byggdes cachen för fästindexet sekventiellt, och du behövde vänta tills alla lager hade indexerats innan du kunde börja redigera. Tack vare QGIS.orgs bidragsprogram bygger QGIS nu cachen parallellt för varje lager, vilket påskyndar hela processen. Kraven för att fästa har också lättats. Du kan börja redigera innan cachen är klar och information om fästning visas så snart den är tillgänglig.",
+    "reviewed": "I tidigare versioner av QGIS byggdes cachen för snappningsindexet sekventiellt, och du behövde vänta tills alla lager hade indexerats innan du kunde börja redigera. Tack vare QGIS.orgs bidragsprogram bygger QGIS nu cachen parallellt för varje lager, vilket påskyndar hela processen. Du behöver inte heller vänta på att cachen ska bli klar innan du börjar redigera. Snappningsinformationen visas så snart den är tillgänglig."
+  },
+  {
+    "index": 6754,
+    "source": "![image39](images/entries/d77958db7175267448d9b94950532dee8b90145c.webp)",
+    "previous": "![bild39](images/entries/d77958db7175267448d9b94950532dee8b90145c.webp)",
+    "reviewed": "![bild39](images/entries/d77958db7175267448d9b94950532dee8b90145c.webp)"
+  },
+  {
+    "index": 6755,
+    "source": "We did a revamp of the DXF export process. This solidifies the export process and offers new features.",
+    "previous": "Vi har byggt om DXF-exporten. Det gör exporten mer tillförlitlig och ger nya funktioner.",
+    "reviewed": "Vi har byggt om DXF-exporten. Det gör exporten mer tillförlitlig och ger nya funktioner."
+  },
+  {
+    "index": 6756,
+    "source": "Styles of geometries are exported and blocks are used",
+    "previous": "Geometrierna exporteras med sina stilar och block används",
+    "reviewed": "Geometrierna exporteras med sina stilar och block används"
+  },
+  {
+    "index": 6757,
+    "source": "The Z coordinate of 3D geometries are preserved",
+    "previous": "Z-koordinaten för 3D-geometrier bevaras",
+    "reviewed": "Z-koordinaten för 3D-geometrier bevaras"
+  },
+  {
+    "index": 6758,
+    "source": "Labels are exported with their anchor points and horizontal and vertical alignment or quadrant settings respected",
+    "previous": "Etiketter exporteras med sina förankringspunkter och med hänsyn till vågrät och lodrät justering eller kvadrantinställningar",
+    "reviewed": "Etiketter exporteras med sina förankringspunkter och med hänsyn till vågrät och lodrät justering eller kvadrantinställningar"
+  },
+  {
+    "index": 6759,
+    "source": "The whole DXF export process has also been made ready for running in a thread. With this in place, it\\'s now only one step away from being sent to the background, allow cancellation of an ongoing export process or being exposed as a processing algorithm.",
+    "previous": "Hela DXF-exporten har också förberetts för körning i en tråd. Nu återstår bara ett steg för att kunna köra den i bakgrunden, avbryta en pågående export eller göra den tillgänglig som en bearbetningsalgoritm.",
+    "reviewed": "Hela DXF-exporten har också förberetts för körning i en tråd. Nu återstår bara ett steg för att kunna köra den i bakgrunden, avbryta en pågående export eller göra den tillgänglig som en bearbetningsalgoritm."
+  }
+]
