@@ -1,19 +1,17 @@
 # Tuxemon – svensk lokalisering
 
-Källrevisionen anges i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 4 761 har svenska förslag. Övriga är tomma. review.tsv visar källtext och förslag för föremål, typbär, konstverk, mat, analysverktyg, teknikhandböcker, moduler, transformationsföremål, gränssnitt, statusnamn, stridstexter och tekniknamn, ortnamn, menytexter, flerspelartexter, varelsebeskrivningar och kategorier, NPC-namn, skyltar och dialoger.
+Källrevisionen finns i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 5 278 har svenska förslag. De 122 återstående finns i untranslated.tsv. Förslagen är ett lokalt utkast och har inte godkänts av projektet.
 
-Källfilen innehåller tre dubblerade nycklar. Två har motstridiga engelska värden. source-collisions.json dokumenterar dem. I utkastet finns varje nyckel en gång och de motstridiga fallen är oöversatta. Källprojektet behöver reda ut de motstridiga nycklarna.
+## Granskning
 
-msgfmt passerade för den genererade katalogen. l10n-lint passerade för de 4 761 översatta posterna. Svlang, Hunspell, FOSS-terminologibanken och svenska TMX-minnen användes som stöd. Automatisk kontroll ersätter inte granskning i spelet.
+build.py bygger katalogen från de lokalt redigerade TSV-filerna. review.tsv visar källtext och förslag. project-glossary.tsv innehåller projektets terminologi.
 
-Hosted Weblate svarade med HTTP 429 vid kontrollen. Ingen uppladdning eller PR gjordes. Katalogen är ett pågående lokalt utkast.
+msgfmt kontrollerar PO-formatet. l10n-lint kontrollerar QA-katalogen med engelska visningstexter som källor. Senaste körningen gav 0 fel och 0 varningar. check-placeholders.py och audit-catalog.py kontrollerar bland annat dynamiska fält och radbrytningar. För spyder_timber_dante2 har avslutande blanksteg och radbrytning tagits bort för att PO-nyckeln och värdet ska vara förenliga med msgfmt. QA-källan normaliseras på samma sätt.
 
-check-placeholders.py kontrollerar dynamiska fält och radbrytningar i de översatta posterna.
+Svlang och Hunspell har körts. Egennamn, läten och dialogformatering ger en del träffar som behöver bedömas i sammanhang. check-memory.py söker i installerade svenska TMX-minnen och hämtar utvalda termer ur FOSS-termbanken. Dessa kontroller styrker inte att varje översättning är semantiskt korrekt. Längre dialoger behöver även kontrolleras i spelet.
 
-Vissa källnycklar, däribland tvetydiga dubbletter, saknar fortfarande förslag.
+## Återstående arbete
 
-Några tekniknycklar är fortfarande oöversatta. Källans tvetydiga nycklar är dokumenterade separat.
+source-collisions.json dokumenterar tre dubblerade källnycklar, varav två har motstridiga engelska värden. De motstridiga nycklarna är oöversatta. Övriga utelämnade nycklar behöver fortsatt granskning. Källprojektet behöver reda ut de motstridiga nycklarna.
 
-Senaste omgången omfattar 4 761 förslag. Platshållarkontrollen och l10n-lint gav inga fel eller varningar. Svlang och Hunspell flaggar bland annat egennamn och läten. De längre dialogerna behöver även kontrolleras i spelet.
-
-Den senaste omgången omfattar även mineralplaketter, forskningsanteckningar, dojon och Greenwash. Några tvetydiga eller ej färdiggranskade poster har lämnats tomma.
+Hosted Weblate svarade åter med HTTP 429 vid kontrollen. Ingen uppladdning eller PR gjordes. Arkivet är en kopia av det lokala arbetet.

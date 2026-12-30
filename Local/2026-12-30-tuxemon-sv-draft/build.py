@@ -301,7 +301,33 @@ skip.add(src[4899].msgid)
 with (r/'greenwash-following.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
-selected=[e for e in src[:4900] if e.msgid not in skip]
+with (r/'eclipse-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'lion-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'cathedral-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'park-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'classic-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'water-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'glitch-scenes.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'recovered-safe.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);skip.discard(src[i].msgid);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+# gettext requires the key and value to agree on a final newline.
+names['spyder_timber_dante2']=names['spyder_timber_dante2'].rstrip()
+selected=[e for e in src[:5403] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
@@ -316,6 +342,6 @@ with (r/'review.tsv').open('w',newline='') as f:
 q=polib.POFile();q.metadata=out.metadata
 for e in out:
  if not e.msgstr:continue
- q.append(polib.POEntry(msgid=src.find(e.msgid).msgstr,msgstr=e.msgstr,msgctxt=e.msgid))
+ q.append(polib.POEntry(msgid=src.find(e.msgid).msgstr.rstrip() if e.msgid=='spyder_timber_dante2' else src.find(e.msgid).msgstr,msgstr=e.msgstr,msgctxt=e.msgid))
 q.save(str(r/'qa.po'));(r/'text.txt').write_text('\n'.join(e.msgstr for e in out if e.msgstr))
 print('translated',len(names),'total',len(out))
