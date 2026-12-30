@@ -1,0 +1,133 @@
+id	nyckel	kinesiska	engelska	svenska
+238905336	errors.downloadPostprocess.noLandingPath	下载服务未提供文件保存位置	The download service did not provide a location for the files	Hämtningstjänsten angav ingen plats för filerna
+238905337	errors.downloadPostprocess.noVideoInLanding	下载目录里没有可识别的视频	No recognizable video in the download directory	Ingen igenkännbar video hittades i hämtningskatalogen
+238905338	errors.downloadPostprocess.mainBoundToOtherCode	正片已绑定其他番号：{{code}}	The full video is already linked to another code: {{code}}	Huvudvideon är redan kopplad till en annan kod: {{code}}
+238905339	errors.downloadPostprocess.configMismatchProbe	当前馆藏与媒体库设置不一致，无法读取下载文件的信息	The current collection doesn't match the storage settings, so Peach can't read information about the downloaded files	Den aktuella samlingen matchar inte biblioteksinställningarna, så Peach kan inte läsa information om de hämtade filerna
+238905340	errors.downloadPostprocess.configMismatchCollect	当前馆藏与媒体配置不一致，不能采集下载资料	The current collection doesn't match the storage settings, so metadata for the download can't be fetched	Den aktuella samlingen matchar inte medieinställningarna, så metadata för hämtningen kan inte hämtas
+238905341	errors.downloadPostprocess.collectFailed	资料采集失败	Fetching metadata failed	Hämtningen av metadata misslyckades
+238905342	errors.downloadPostprocess.organizeIncomplete	文件整理未完成：{{reasons}}	Organizing files didn't finish: {{reasons}}	Organiseringen av filer slutfördes inte: {{reasons}}
+238905343	errors.downloadPostprocess.integrityBefore	整理前 ledger 校验失败：integrity={{integrity}}	Database check failed before organizing: integrity={{integrity}}	Databaskontrollen före organiseringen misslyckades: integrity={{integrity}}
+238905344	errors.downloadPostprocess.integrityAfter	整理后 ledger 校验失败：integrity={{integrity}} new_foreign_keys={{count}}	Database check failed after organizing: integrity={{integrity}} new_foreign_keys={{count}}	Databaskontrollen efter organiseringen misslyckades: integrity={{integrity}} new_foreign_keys={{count}}
+238905345	errors.downloadPostprocess.notIngested	云下载任务尚未入库	The cloud download hasn't been imported yet	Molnhämtningen har ännu inte importerats
+238905578	errors.itemEdit.assetMissing	这部影片已经不在馆藏里	This video is no longer in the collection	Videon finns inte längre i samlingen
+238905579	errors.itemEdit.malformed	提交的编辑内容格式不对	The submitted edit is malformed	Den inskickade redigeringen har ett ogiltigt format
+238905580	errors.itemEdit.unknownField	不能编辑这些字段：{{fields}}	These fields can't be edited: {{fields}}	De här fälten kan inte redigeras: {{fields}}
+238905581	errors.itemEdit.restoreAndEdit	同一个字段不能既修改又恢复自动：{{fields}}	A field can't be both edited and handed back to automatic collection: {{fields}}	Ett fält kan inte både ändras och återgå till automatisk ifyllning: {{fields}}
+238905582	errors.itemEdit.controlCharacters	内容里不能有换行或控制字符	Line breaks and control characters aren't allowed	Radbrytningar och kontrolltecken är inte tillåtna
+238905583	errors.itemEdit.tooLong	内容太长，最多 1000 个字	Too long, 1000 characters at most	För långt, högst 1 000 tecken
+238905584	errors.itemEdit.releaseDateFormat	发行日期要写成 2025-11-04 这样的格式	Write the release date like 2025-11-04	Skriv utgivningsdatum som 2025-11-04
+238905585	errors.itemEdit.regionUnknown	认不出这个产地	Unrecognized region	Okänd region
+238905586	errors.itemEdit.entityMissing	选中的档案已经不在了，请重新选择	The selected profile no longer exists. Choose it again	Den valda profilen finns inte längre. Välj den igen
+238905587	errors.itemEdit.entityNameInvalid	名称不能为空，也不能超过 200 个字	Names can't be empty or longer than 200 characters	Namn får inte vara tomma eller längre än 200 tecken
+238907243	labels.settingsFile.comment.header	"Peach 设置文件。优先级：环境变量 > 本文件 > 程序默认值；手动修改后重启服务生效。
+本文件保存在 Peach 数据目录中；该目录由 PEACH_DATA_ROOT 或项目旁的 peach-data 决定。
+Docker：本文件位于 /data/config.toml；将 /data 放在数据卷中，重建容器时保留该卷。
+Docker 中的 /media 是容器内的媒体目录，宿主机目录由 Compose 挂载到这里。
+Docker 部署说明：https://github.com/peach-mitao/peach/blob/master/docs/zh-CN/deploy/DOCKER.md
+生成入口：peach init（Peach 数据目录：{{dataRoot}}）"	"Peach settings file. Priority: environment variables > this file > built-in defaults. Restart the server after editing by hand.
+This file lives in the Peach data directory, which is set by PEACH_DATA_ROOT or the peach-data directory next to the project.
+Docker: this file is /data/config.toml. Keep /data on a volume and keep that volume when you recreate the container.
+In Docker, /media is the media directory inside the container; Compose mounts the host directory there.
+Docker deployment guide: https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md
+Created by: peach init (Peach data directory: {{dataRoot}})"	"Peachs inställningsfil. Prioritet: miljövariabler > denna fil > inbyggda standardvärden. Starta om servern efter manuell redigering.
+Filen finns i Peachs datakatalog, som anges med PEACH_DATA_ROOT eller katalogen peach-data bredvid projektet.
+Docker: filen är /data/config.toml. Lagra /data på en volym och behåll volymen när behållaren återskapas.
+I Docker är /media mediekatalogen i behållaren. Compose monterar värddatorns katalog där.
+Guide för Docker: https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md
+Skapad av: peach init (Peachs datakatalog: {{dataRoot}})"
+238907244	labels.settingsFile.comment.directories	"Peach 数据目录下的子目录，例如 database、logs；省略时使用同名目录。
+也可填写绝对路径。Docker 中相对目录位于 /data 下；其他目录需要单独挂载并保留数据。"	"Subdirectories of the Peach data directory, such as database and logs. Omitted keys use a directory of the same name.
+Absolute paths also work. In Docker, relative directories are under /data; other directories need their own mount to keep their data."	"Underkataloger till Peachs datakatalog, som databas och loggar. Utelämnade nycklar använder en katalog med samma namn.
+Absoluta sökvägar fungerar också. I Docker ligger relativa kataloger under /data. Andra kataloger behöver egna monteringar för att behålla sina data."
+238907245	labels.settingsFile.comment.locations	"通常在网页的媒体目录中填写实际目录即可；Peach 保存时自动维护本表和 [media.mounts]。
+以下说明供手动编辑配置参考；已有影片按本表查找文件，改成不匹配的值会使影片无法读取。
+local、115、pikpak 等键表示媒体来源；值是数据库中影片路径的目录前缀。
+Peach 数据库在所有系统上都保存 Windows 格式的路径，例如 R:\media\a.mp4。
+因此 Docker / Linux / macOS 也使用本表；R:\media 无需在这些系统上实际存在。
+例：本表 local = 'R:\media'，[media.mounts] local = '/media'。
+Peach 会把数据库中的 R:\media\a.mp4 转换为 /media/a.mp4，再读取文件。
+本表必须匹配数据库中的路径；Docker / Linux / macOS 搬动实际目录时保留本表，修改 [media.mounts]。
+Windows 示例：local = ['D:\Videos', 'E:\Movies']，直接使用本机媒体目录。"	"Usually you only enter the real directories under Media directories on the web page; Peach keeps this table and [media.mounts] up to date when it saves.
+The notes below are for editing by hand. Existing videos are found through this table; a value that doesn't match makes them unreadable.
+Keys such as local, 115 and pikpak name the storage; values are the directory prefixes of video paths in the database.
+The Peach database stores Windows-style paths on every system, for example R:\media\a.mp4.
+So Docker, Linux and macOS use this table too; R:\media doesn't need to exist on those systems.
+Example: this table has local = 'R:\media' and [media.mounts] has local = '/media'.
+Peach turns R:\media\a.mp4 from the database into /media/a.mp4 before reading the file.
+This table must match the paths in the database. When you move the real directory on Docker, Linux or macOS, keep this table and change [media.mounts].
+Windows example: local = ['D:\Videos', 'E:\Movies'] uses the media directories on this device directly."	"Vanligen anger du bara de verkliga katalogerna under Mediekataloger på webbsidan. Peach håller tabellen och [media.mounts] uppdaterade när det sparar.
+Anvisningarna nedan gäller manuell redigering. Befintliga videor hittas via tabellen. Ett värde som inte matchar gör att de inte kan läsas.
+Nycklar som local, 115 och pikpak anger lagringen. Värdena är katalogprefix för videosökvägar i databasen.
+Peach-databasen lagrar sökvägar i Windows-format på alla system, exempelvis R:\media\a.mp4.
+Därför använder även Docker, Linux och macOS tabellen. R:\media behöver inte finnas på dessa system.
+Exempel: tabellen har local = 'R:\media' och [media.mounts] har local = '/media'.
+Peach omvandlar R:\media\a.mp4 från databasen till /media/a.mp4 innan filen läses.
+Tabellen måste matcha sökvägarna i databasen. När du flyttar den verkliga katalogen i Docker, Linux eller macOS ska du behålla tabellen och ändra [media.mounts].
+Windows-exempel: local = ['D:\Videos', 'E:\Movies'] använder enhetens mediekataloger direkt."
+238907246	labels.settingsFile.comment.libraries	"[media.locations] 中的目录前缀 -> 界面显示的媒体库名称；不写时取目录名。
+名称与路径表是身份配置的兼容投影；媒体库归属以 library_catalog 和 storage_roots 为准。"	"Directory prefix from [media.locations] -> library name shown in the interface. Without an entry, the directory name is used.
+The name and path tables mirror the identity settings for compatibility; library ownership follows library_catalog and storage_roots."	"Katalogprefix från [media.locations] -> biblioteksnamn som visas i gränssnittet. Utan en post används katalognamnet.
+Namn- och sökvägstabellerna speglar identitetsinställningarna för kompatibilitet. Vilken lagring biblioteket tillhör styrs av library_catalog och storage_roots."
+238907247	labels.settingsFile.comment.libraryIcons	"[media.locations] 中的目录前缀 -> 媒体库图标。取值是 peach.media_libraries.LIBRARY_ICONS 里的图标名，
+不认识的值忽略：只含一个来源的馆藏回落到该来源的图标，跨来源的用 database。"	"Directory prefix from [media.locations] -> library icon. Values are icon names from peach.media_libraries.LIBRARY_ICONS;
+unknown values are ignored: a library on one storage falls back to that storage's icon, one spanning several uses database."	"Katalogprefix från [media.locations] -> biblioteksikon. Värdena är ikonnamn från peach.media_libraries.LIBRARY_ICONS;
+okända värden ignoreras. Ett bibliotek i en lagring använder dess ikon som reserv, medan ett som omfattar flera använder ikonen database."
+238907248	labels.settingsFile.comment.costs	[media.locations] 中的目录前缀 -> 代理流量保护。free 关闭，metered 开启。	Directory prefix from [media.locations] -> proxy traffic protection. free turns it off, metered turns it on.	Katalogprefix från [media.locations] -> skydd för proxytrafik. free stänger av det och metered aktiverar det.
+238907249	labels.settingsFile.comment.mounts	"与 [media.locations] 使用相同的媒体来源键；值是 Peach 实际读取文件的目录。
+Docker 填容器内路径，例如 local = '/media'；宿主机目录在 Compose 的 volumes 中配置。
+Linux / macOS 也使用本机绝对路径，例如 /mnt/media 或 /Volumes/Media。
+一个来源有多个目录时，两表都写数组，目录数量和顺序必须相同。
+Docker / Linux / macOS 必须提供实际目录，否则无法读取该来源的媒体文件；媒体记录仍保留。
+Windows 直接读取 [media.locations] 中的目录，无需填写本表。"	"Uses the same storage keys as [media.locations]; values are the directories Peach actually reads files from.
+In Docker, use paths inside the container, for example local = '/media'; set the host directory in the Compose volumes.
+Linux and macOS also use absolute paths on this device, for example /mnt/media or /Volumes/Media.
+When a storage has several directories, write arrays in both tables with the same number and order of directories.
+Docker, Linux and macOS must provide the real directory, or that storage's media files can't be read; media records are kept.
+Windows reads the directories in [media.locations] directly and doesn't need this table."	"Använder samma lagringsnycklar som [media.locations]. Värdena är katalogerna som Peach faktiskt läser filer från.
+I Docker används sökvägar i behållaren, exempelvis local = '/media'. Ange värddatorns katalog i Compose-volymerna.
+Linux och macOS använder också absoluta sökvägar på enheten, exempelvis /mnt/media eller /Volumes/Media.
+När en lagring har flera kataloger ska båda tabellerna ha arrayer med samma antal kataloger i samma ordning.
+Docker, Linux och macOS måste ange den verkliga katalogen, annars kan lagringens mediefiler inte läsas. Medieposterna behålls.
+Windows läser katalogerna i [media.locations] direkt och behöver inte tabellen."
+238907250	labels.settingsFile.comment.server	"Docker 服务固定监听 0.0.0.0:8900；宿主机访问地址与端口由 Compose 配置。
+此处 host、port 用于直接运行 peach serve；Docker 入口参数优先。
+mdns_name 在局域网里必须唯一：两台机器同名会互相抢占。
+review_writer_origin 是允许修改数据库的设备的地址；只读设备通过它获取待确认资料。
+留空表示本机不显示另一台设备的待确认资料。"	"In Docker the server always listens on 0.0.0.0:8900; Compose sets the host address and port.
+host and port here apply when running peach serve directly; Docker entry arguments take priority.
+mdns_name must be unique on the LAN: two machines with the same name take it from each other.
+review_writer_origin is the address of the device allowed to change the database; read-only devices get items to review through it.
+Leave it empty to not show the other device's items to review on this device."	"I Docker lyssnar servern alltid på 0.0.0.0:8900. Compose anger värddatorns adress och port.
+host och port här gäller när peach serve körs direkt. Dockers startargument har företräde.
+mdns_name måste vara unikt i nätverket. Två datorer med samma namn tar det från varandra.
+review_writer_origin är adressen till enheten som får ändra databasen. Skrivskyddade enheter hämtar granskningsobjekt via den.
+Lämna det tomt för att dölja den andra enhetens granskningsobjekt här."
+238907251	labels.settingsFile.comment.replication	"两台电脑之间的数据库复制设置（ADR-0017）；只有一台允许修改数据库，另一台只读。
+单机与独立 Docker 部署保持 enabled = false。
+关闭时不启动同步观察器、不探测 SMB；桌面托盘不显示 Ledger 菜单项。
+shared_root 是两台电脑交换数据库副本的目录；留空时使用 Peach 数据目录旁的 peach-sync。
+smb_* 用于连接另一台电脑的共享目录；留空时不连接共享目录。"	"Database replication between two computers (ADR-0017): only one may change the database, the other is read-only.
+Single-machine and standalone Docker deployments keep enabled = false.
+When off, the sync watcher doesn't start, SMB isn't probed, and the desktop tray hides the database menu items.
+shared_root is where the two computers exchange database copies; empty uses peach-sync next to the Peach data directory.
+smb_* connects to the other computer's shared directory; leave them empty to not connect."	"Databasreplikering mellan två datorer (ADR-0017): bara en får ändra databasen, den andra är skrivskyddad.
+För en enda dator eller fristående Docker-installation behålls enabled = false.
+När funktionen är avstängd startar ingen synkroniseringsbevakning, SMB kontrolleras inte och menyalternativet Ledger döljs i systemfältet.
+shared_root är platsen där datorerna utbyter databaskopior. Tomt värde använder peach-sync bredvid Peachs datakatalog.
+smb_* ansluter till den andra datorns delade katalog. Lämna dem tomma för att inte ansluta."
+238907252	labels.settingsFile.comment.tunnel	"Cloudflare Tunnel 默认关闭；打开前必须先设置访问密码。
+按环境变量 PEACH_CLOUDFLARED、binary、内置包、PATH 的顺序寻找 cloudflared；
+设了环境变量时不读 binary。
+mode = ""quick"" 是随机地址的临时链接；""named"" 用自建命名隧道，只在源码开发
+环境可用，需要 hostname（Cloudflare 后台绑定的公开主机名）和 token（隧道令牌）。
+token 是凭据：这个文件是它唯一的存放处，不要复制到别处，也不要提交进 Git。"	"Cloudflare Tunnel is off by default; set an access password before turning it on.
+cloudflared is looked up in this order: the PEACH_CLOUDFLARED environment variable, binary, the bundled
+package, then PATH. When the variable is set, binary is not read.
+mode = ""quick"" is a temporary link with a random address; ""named"" uses your own named tunnel, only in a source
+checkout, and needs hostname (the public hostname bound in Cloudflare) and token (the tunnel token).
+token is a credential: this file is the only place it's kept. Don't copy it elsewhere or commit it to Git."	"Cloudflare Tunnel är avstängd som standard. Ange ett åtkomstlösenord innan du aktiverar den.
+cloudflared söks i denna ordning: miljövariabeln PEACH_CLOUDFLARED, binary, det medföljande
+paketet, sedan PATH. När variabeln är angiven läses inte binary.
+mode = ""quick"" är en tillfällig länk med slumpmässig adress. ""named"" använder din egen namngivna tunnel, endast i en
+källkodsutcheckning, och kräver hostname (det offentliga värdnamnet i Cloudflare) och token (tunnelns token).
+token är en inloggningsuppgift och lagras bara i den här filen. Kopiera den inte någon annanstans och checka inte in den i Git."
