@@ -1,7 +1,7 @@
 # Shadow PR 1825
 
-PR 1825 was merged on 2026-12-29. Both corrected Swedish usage strings now use the proper UID/GID placeholders. Upstream subsequently removed the duplicate trailing newlines in commit 1ea545baf984.
+PR https://github.com/shadow-maint/shadow/pull/1825 är redan sammanslagen. Aktuell master innehåller båda rättningarna.
 
-The merge commit still contained duplicate newlines, flagged by l10n-lint. The current master versions pass l10n-lint with zero errors and warnings. msgfmt format validation passes for the complete current Swedish catalog. The original PR's CI checks passed.
+Granskningen omfattade två användningsmeddelanden för newuidmap och newgidmap. GID respektive UID stämmer nu med källtexten och platshållarna är konsekventa. Ingen ytterligare ändring behövs i dessa rader.
 
-svlang and Hunspell were run on the usage strings. Hunspell flags technical identifiers. Translation memory and terminology lookup results are in tm.json and terms.json. No follow-up PR was needed because upstream already corrected the remaining issue.
+msgfmt, l10n-lint och svlang passerade utan fel eller varningar i det avgränsade underlaget. Hunspell markerade tekniska UID/GID och deras svenska platshållarvarianter. De är avsiktliga. Terminologibank och tillgängliga TMX-minnen kontrollerades. Inga exakta engelska TM-träffar hittades. CI för PR:n rapporterade godkända kontroller.
