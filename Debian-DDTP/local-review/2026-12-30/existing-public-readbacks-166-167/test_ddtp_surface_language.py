@@ -1,0 +1,104 @@
+import unittest
+from ddtp_surface_language import issues
+
+
+class SurfaceLanguageTests(unittest.TestCase):
+    def test_dictionary_labels_and_parser_examples(self):
+        self.assertEqual([], issues(dict(original_short='English_american dictionary',
+            candidate_short='Amerikansk engelsk ordbok',
+            original_long='A dictionary',candidate_long='En ordbok')))
+        examples='* next saturday\n * 5 minutes from now'
+        self.assertEqual([], issues(dict(original_short='Module to parse date/time expressions',
+            candidate_short='Modul för tolkning av datum och tid',
+            original_long=examples,candidate_long=examples)))
+
+    def test_batch_538_source_conditioned_errors(self):
+        examples = (
+            ('OpenID identity system', 'OpenID-decentraliserat'),
+            ('GTK+ image viewer', 'GTK+ bildvisning'),
+            ('computer vision library', 'datorseende bibliotek'),
+            ('C++ Standard Template Library', 'C++ Standard Mall Library'),
+            ('support devices', 'supportenheter'),
+            ('programming API', 'programmerings API'),
+            ('MariaDB compatibility', 'MariaDB kompatibilitet'),
+        )
+        for source, target in examples:
+            with self.subTest(source=source):
+                self.assertTrue(issues(dict(original_long=source, candidate_long=target)))
+
+    def test_preserves_module_identifiers(self):
+        row = dict(original_long='Carp::Always and Archive::Extract',
+                   candidate_long='Karp:: Alltid och Arkiv:Extract')
+        self.assertTrue(any('Carp::Always' in x for x in issues(row)))
+        self.assertTrue(any('Archive::Extract' in x for x in issues(row)))
+
+    def test_valid_identifier(self):
+        self.assertEqual([], issues(dict(original_long='Archive::Extract',
+                                         candidate_long='Archive::Extract är en modul.')))
+
+    def test_preserves_underscore_identifiers(self):
+        self.assertIn('saknad kodidentifierare: Ecore_File',
+                      issues(dict(original_long='Functions in Ecore_File',
+                                  candidate_long='Funktioner i Ecore File')))
+        self.assertEqual([], issues(dict(original_long='Functions in Ecore_File',
+                                         candidate_long='Funktioner i Ecore_File')))
+
+    def test_observed_errors(self):
+        self.assertTrue(issues(dict(candidate_short='Perl modul',
+                                    candidate_long='varning()ing och Caja- filhanteraren')))
+
+    def test_source_conditioned_false_friends(self):
+        examples = (
+            ('models are fitted', 'modeller monteras'),
+            ('dependence on marks', 'beroende av varumärken'),
+            ('residual plots', 'restytor'),
+            ('R wrapper', 'R-omslag'),
+            ('Win32 threading model', 'Win32-gängmodellen'),
+            ('automatic gain control', 'automatisk vinstkontroll'),
+            ('progress bar', 'förloppstangenten'),
+            ('univariate time series', 'unika tidsserier'),
+            ('JavaScript DataTables', 'JavaScript Datatabeller'),
+            ('ttkthemes supports themes', 'ttktemas stöder teman'),
+            ('trust region', 'förtroende region'),
+            ('feature engineering', 'funktionsteknik'),
+            ('routing alerts', 'routing dem'),
+        )
+        for source, target in examples:
+            with self.subTest(source=source):
+                self.assertTrue(issues(dict(original_long=source, candidate_long=target)))
+        self.assertEqual([], issues(dict(original_long='unique identifiers',
+                                         candidate_long='unika identifierare')))
+
+    def test_suspended_compounds(self):
+        for text in ('XML- och DTD-filer', 'NSS- eller PAM-uppslagningar',
+                     'Caja- och MATE-program'):
+            with self.subTest(text=text):
+                self.assertNotIn('mellanslag efter bindestreck', issues(dict(candidate_long=text)))
+        self.assertIn('mellanslag efter bindestreck',
+                      issues(dict(candidate_long='MATE- skrivbordet')))
+
+    def test_recent_source_mismatches(self):
+        examples = (
+            ('stateful firewall', 'statliga brandväggen'),
+            ('good at concurrency', 'bra på att konvergera'),
+            ('somewhat like pickle', 'något som gurka'),
+            ('header files', 'sidhuvudfiler'),
+            ('Successor of newsbeuter', 'Efterträdare till nyhetsbeuter'),
+            ('hash table in memory', 'haschbordet'),
+            ('development headers', 'utvecklingshuvudfilerna'),
+            ('plots in R', 'färger i dina tomter'),
+            ('fitting functions', 'monteringsfunktioner'),
+            ('maximum likelihood estimates', 'maximala sannolikhetsberäkningar'),
+            ('novelty detection', 'nybörjardetektering'),
+            ('R-squared values', 'R-skarvat värden'),
+            ('Snapcast client', 'Snapcast-klientName'),
+            ('Cyrus mail system', 'Cyrus postsystem'),
+            ("Tom's Obvious Markup Language", "Tom's Uppenbara Markup Language"),
+        )
+        for source, target in examples:
+            with self.subTest(source=source):
+                self.assertTrue(issues(dict(original_long=source, candidate_long=target)))
+
+
+if __name__ == '__main__':
+    unittest.main()
