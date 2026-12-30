@@ -1,0 +1,11 @@
+Den här algoritmen tilldelar polygonobjekt färgindex så att inga angränsande polygoner delar färgindex, samtidigt som antalet färger minimeras. DSATUR-algoritmen används för att optimera färgtilldelningen (Brélaz 1979).
+
+Du kan ange ett minsta avstånd mellan objekt med samma färg för att hindra att närliggande objekt som inte gränsar till varandra får samma färg.
+
+Du kan välja metod för färgtilldelningen. Standardmetoden försöker fördela färgindexen så att varje färg tilldelas ungefär lika många objekt.
+
+Läget ”efter tilldelad area” försöker i stället fördela färgerna så att objektens sammanlagda area är ungefär lika stor för varje färg. Det kan hindra stora objekt från att få en av färgerna att dominera kartan.
+
+Läget ”efter avstånd mellan färger” tilldelar färger så att avståndet mellan objekt med samma färg maximeras. Det ger en jämnare färgfördelning över kartan.
+
+Du kan vid behov ange ett minsta antal färger. Färgindexet sparas i ett nytt attribut med namnet color_id. 
