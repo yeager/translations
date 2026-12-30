@@ -1,0 +1,1 @@
+Sex korrigeringar verifierade i Weblate. l10n-lint tolkar en mall med dubbla klammerparenteser som Python-format. Denna falska träff har kontrollerats separat genom jämförelse av samtliga {{namn}}-platshållare. msgfmt och övriga verktyg körda.
