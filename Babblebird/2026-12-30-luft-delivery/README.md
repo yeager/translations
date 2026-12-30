@@ -1,11 +1,5 @@
-# Luft och Roof – svensk leveranskontroll
+# Luft och Roof – kontroll av leverans
 
-Kontrollerat 2026-12-30. Babblebirds offentliga svenska katalog hade 10 022 översatta poster utan inaktuella poster. Samtliga källor och måltexter matchade Lufts officiella PR 25 och Roofs huvudgren. Lufts PR 25 var öppen och sammanslagningsbar vid kontrollen. PR 22 och Roof PR 1 hade redan slagits samman.
+Kontrollerade aktuell Babblebird-katalog och hämtade om huvudgrenarna. Babblebird redovisade 10 022 översatta strängar utan saknade, inaktuella eller granskningsmarkerade översättningar. Mot huvudgrenarna var 7 447 Luft- och 973 Roof-texter identiska. För 1 601 Luft-nycklar saknades motsvarighet i huvudgrenen. Detta bevisar inte att webbplatsen har distribuerat texterna.
 
-Lufts huvudgren innehöll 7 447 matchande poster, en avvikande måltext och 1 601 saknade poster jämfört med den offentliga katalogen. Roofs huvudgren matchade 973 poster. Se main-delivery.json och official-delivery.json för revisioner och avgränsning.
-
-Fluent kunde tolka alla poster. Variabel- och termmängder överensstämde. msgfmt, svlang consistency, l10n-lint, svlang, svengelska och hunspell kördes. l10n-lint gav noll fel och 988 varningar, varav 973 rörde ordlistan och 15 upprepningar. Upprepningarna i de granskade exemplen kom från separata attribut eller sökord. Ordlisteträffar behöver kontextuell bedömning. FOSS-termbanken och 179 TMX-filer användes för att ta fram kandidater.
-
-Den publicerade startsidan svarade med HTTP 200 och lang=sv. Av 86 enkla texter hittades 76 ordagrant i den hämtade HTML-sidan. Detta kontrollerar inte dynamiska vyer eller andra rutter.
-
-Inga nya PR:er skapades. Leveransen följer Babblebirds befintliga PR.
+En svensk text i huvudgrenen tillför ”eller på ledigt utrymme”, vilket saknas i källan. Babblebird har redan en korrekt formulering. Se discrepancy.json. Ingen PR skapades.
