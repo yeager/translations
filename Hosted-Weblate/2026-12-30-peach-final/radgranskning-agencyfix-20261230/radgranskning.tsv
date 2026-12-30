@@ -1,0 +1,91 @@
+id	nyckel	kinesiska	engelska	svenska
+238900960	reject_agency.performerNotFound	未取得：账本里没有这位 performer	Not found: this performer is not in the database	Hittades inte: den medverkande finns inte i databasen
+238900961	reject_agency.agencyEmpty	未取得：事务所名为空	Not found: the agency name is empty	Hittades inte: byrånamnet är tomt
+238900962	reject_agency.notMember	她不在这家名下，只记驳回	She is not with this agency; recording the rejection only	Hon tillhör inte byrån. Registrerar bara avvisningen.
+238900963	reject_agency.dropMembershipAndEntity	撤归属，删实体	Remove membership and delete the entity	Ta bort byråanknytningen och radera entiteten
+238900964	reject_agency.dropMembership	撤归属，这家还有 {{others}} 人	Remove membership; other members left at this agency: {{others}}	Ta bort byråanknytningen. {{others}} andra är fortfarande knutna till byrån.
+238900965	reject_agency.relink	，改挂 {{replacement}}	, move to {{replacement}}	, flytta till {{replacement}}
+238900966	reject_agency.inputHelp	复核 CSV：performer,agency,reason[,replacement]	Review CSV: performer,agency,reason[,replacement]	Gransknings-CSV: performer,agency,reason[,replacement]
+238900967	reject_agency.planRow	{{performer}} × {{agency}}：{{note}}	{{performer}} × {{agency}}: {{note}}	{{performer}} × {{agency}}: {{note}}
+238900968	reject_agency.dryRun	dry-run：没有写入。加 --apply --backup <路径> 才真的写。	dry-run: nothing written. Add --apply --backup <path> to write.	Provkörning, inget skrevs. Lägg till --apply --backup <path> för att skriva.
+238900969	reject_agency.written	写入：驳回 {{rejected}}，归属 {{memberships}}，事务所 {{agencies}}，改挂 {{relinked}}，新建事务所 {{created}}，链接标签 {{labels}}	Written: rejections {{rejected}}, memberships {{memberships}}, agencies {{agencies}}, moved {{relinked}}, new agencies {{created}}, link labels {{labels}}	Skrev: avvisningar {{rejected}}, medlemskap {{memberships}}, byråer {{agencies}}, flyttade {{relinked}}, nya byråer {{created}}, länknamn {{labels}}
+238900970	reject_agency.description	"驳回某位女优名下的一家事务所：记进她的元数据，撤掉这条归属，这家没人了就连实体一起删。
+
+minnano-av 的「所属事務所」只记现在签在谁名下。退役后转进个人经纪公司的人，那一格写的
+是她自己的公司（三上悠亜 → 株式会社Miss），照它建出来的是一家只有一个人、却不是 AV 事务所
+的「事务所」。只删实体不够：`repair_link_labels.py`、`resync_performer_agency.py` 会把站上
+那一格重新写进 `metadata.agency`，`install_agencies.py` 再照它把实体建回来。所以驳回记在
+人身上（`peach.entities.AGENCY_REJECTED`），这几条路径读到它就跳过。
+
+输入是复核 CSV，一行一对：`performer,agency,reason[,replacement]`，名字按 canonical_name 给。
+每一行：
+
+1. 她的 `metadata.agency_rejected` 追加 `{name, reason, source, decided_at}`，同名不重复记；
+2. `metadata.agency` 写的正是这一家就移除——那是证据，但它已经被人判定为不成立；
+3. 她的归属指向这一家就删掉；
+4. 这家再没有成员就删实体，别名、链接、外部编号跟着外键级联删；
+5. 给了 `replacement`（她 AV 时期真正的事务所，写法同站上那一格，如 `ONE'S DOUBLE(ワンズダブル)`）
+   就改挂过去：按 `split_name` 拆出现用名与别名，缺实体就建，`metadata.agency` 也写成它，
+   这样 `install_agencies.py` 重跑得出的是同一个结论。
+
+默认 dry-run。`--apply` 必须同时给 `--backup`：这是真实账本写入。
+"	"Reject an agency under a given actress: record it in her metadata, remove that membership, and delete the entity too if the agency has no one left.
+
+minnano-av's 「所属事務所」 records only whom she is currently signed with. For people who moved to a personal
+management company after retiring, that cell shows her own company (三上悠亜 → 株式会社Miss), and building from it
+yields a one-person ""agency"" that is not an AV agency. Deleting the entity alone is not enough:
+`repair_link_labels.py` and `resync_performer_agency.py` write the site's cell back into `metadata.agency`, and
+`install_agencies.py` then rebuilds the entity from it. So the rejection is recorded on the person
+(`peach.entities.AGENCY_REJECTED`), and these paths skip it when they read it.
+
+The input is a review CSV, one pair per row: `performer,agency,reason[,replacement]`, with names given as
+canonical_name. For each row:
+
+1. append `{name, reason, source, decided_at}` to her `metadata.agency_rejected`, without recording the same name
+   twice;
+2. if `metadata.agency` names exactly this agency, remove it: it is evidence, but a human has judged it invalid;
+3. if her membership points to this agency, delete it;
+4. if the agency has no members left, delete the entity, with its aliases, links, and external ids removed by
+   foreign-key cascade;
+5. if `replacement` is given (her actual agency during her AV career, written the same way as the site's cell,
+   such as `ONE'S DOUBLE(ワンズダブル)`), reattach her to it: split the current name and aliases with
+   `split_name`, create the entity if missing, and write it to `metadata.agency` too, so rerunning
+   `install_agencies.py` reaches the same conclusion.
+
+Dry-run by default. `--apply` requires `--backup` as well: this is a real database write.
+"	"Avvisa en byrå för en viss skådespelerska: registrera det i hennes metadata, ta bort medlemskapet och radera även entiteten om ingen finns kvar på byrån.
+
+minnano-av:s 「所属事務所」 registrerar bara vem hon har kontrakt med nu. För personer som gick till ett eget
+bolag efter pensionering visar cellen det egna bolaget (三上悠亜 → 株式会社Miss). Det ger
+en enpersons-”byrå” som inte är en AV-byrå. Att bara radera entiteten räcker inte:
+`repair_link_labels.py` och `resync_performer_agency.py` skriver tillbaka webbplatsens cell till `metadata.agency`, och
+`install_agencies.py` återskapar sedan entiteten. Avvisningen registreras därför på personen
+(`peach.entities.AGENCY_REJECTED`) och dessa funktioner hoppar över den när de läser den.
+
+Indata är en gransknings-CSV med ett par per rad: `performer,agency,reason[,replacement]`, med namn som
+canonical_name. För varje rad:
+
+1. lägg till `{name, reason, source, decided_at}` i hennes `metadata.agency_rejected` utan att registrera samma namn två gånger;
+2. om `metadata.agency` anger exakt den här byrån, ta bort den. Det är underlag som en människa bedömt som ogiltigt;
+3. om hennes medlemskap pekar på byrån, radera det;
+4. om byrån saknar medlemmar, radera entiteten. Alias, länkar och externa ID:n tas bort genom kaskadradering av främmande nycklar;
+5. om `replacement` anges (hennes verkliga byrå under AV-karriären, skriven som på webbplatsen,
+till exempel `ONE'S DOUBLE(ワンズダブル)`), länka henne
+dit igen. Dela upp nuvarande namn och alias med
+`split_name`, skapa entiteten om den saknas och skriv
+även till `metadata.agency` så att en ny körning av
+`install_agencies.py` ger samma slutsats.
+
+Som standard görs en provkörning. `--apply` kräver också `--backup` eftersom detta skriver till databasen.
+"
+238901033	repair_r18_machine_translations.description	修复 r18.dev 早期自动落库的英文回退值	Repair English fallback values that early r18.dev imports wrote automatically	Rätta engelska reservvärden som tidiga r18.dev-importer skrev automatiskt
+238901034	repair_r18_machine_translations.snapshotsHelp	scrape_codes.py 保存的 r18.dev 原始快照目录	Directory of raw r18.dev snapshots saved by scrape_codes.py	Katalog med råa r18.dev-ögonblicksbilder sparade av scrape_codes.py
+238901035	repair_r18_machine_translations.javinizerSnapshotsHelp	Javinizer-Go 的快照目录，按 <番号>/r18dev.json 找	Javinizer-Go snapshot directory, looked up as <code>/r18dev.json	Katalog med Javinizer-Go-ögonblicksbilder, sökväg <code>/r18dev.json
+238901036	repair_r18_machine_translations.fieldsAudited	已审计 {{count}} 个 r18dev 字段；审计 CSV：{{path}}	Audited {{count}} r18dev fields; audit CSV: {{path}}	Granskade {{count}} r18dev-fält. Gransknings-CSV: {{path}}
+238901037	repair_r18_machine_translations.actions	  动作分布： {{counts}}	  Actions: {{counts}}	  Åtgärder: {{counts}}
+238901038	repair_r18_machine_translations.skipReasons	  跳过原因： {{counts}}	  Skip reasons: {{counts}}	  Skäl till att poster hoppades över: {{counts}}
+238901039	repair_r18_machine_translations.entitiesAudited	已审计 {{count}} 条英文名实体；审计 CSV：{{path}}	Audited {{count}} entities with English names; audit CSV: {{path}}	Granskade {{count}} entiteter med engelska namn. Gransknings-CSV: {{path}}
+238901040	repair_r18_machine_translations.dryRun	  未写 ledger（加 --apply --backup 才写）	  Ledger not written (add --apply --backup to write)	  Huvudregistret skrevs inte. Lägg till --apply --backup för att skriva.
+238901041	repair_r18_machine_translations.backedUp	  已备份到 {{path}}	  Backed up to {{path}}	  Säkerhetskopierade till {{path}}
+238901042	repair_r18_machine_translations.written	  写入结果： {{fields}} {{entities}}	  Written: {{fields}} {{entities}}	  Skrivet: {{fields}} {{entities}}
+238901043	repair_r18_machine_translations.selfCheck	  integrity_check={{integrity}}；foreign_key_check={{foreignKeys}}	  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}	  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}
