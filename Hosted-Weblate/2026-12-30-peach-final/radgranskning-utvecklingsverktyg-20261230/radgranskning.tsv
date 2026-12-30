@@ -1,0 +1,135 @@
+id	nyckel	kinesiska	engelska	svenska
+238901071	revert_auto_landing.sourceHelp	要撤回的归属串，与写入时记的逐字相同	Credit string to revert, exactly as recorded when written	Tillhörighetssträng att återställa, exakt som den registrerades vid skrivningen
+238901072	revert_auto_landing.batchHelp	只撤这一批；不给就撤这个来源的全部	Revert only this batch; without it, revert everything from this source	Återställ bara den här omgången. Utan den återställs allt från källan.
+238901073	revert_auto_landing.wantRow	 - 想要 {{label}} 资产 {{asset}} {{batch}}	 - want {{label}} item {{asset}} {{batch}}	 - önskad {{label}} tillgång {{asset}} {{batch}}
+238901074	revert_auto_landing.verifiedUnionRow	 - 核查并集 {{key}} {{tags}}	 - verified union {{key}} {{tags}}	 - verifierad union {{key}} {{tags}}
+238901075	revert_auto_landing.verifiedReplaceRow	 - 核查覆盖 {{key}} 还原 {{restores}} 条，已被改过 {{changed}} 条	 - verified replace {{key}} restore {{restores}}, already changed {{changed}}	 - verifierat byte {{key}} återställer {{restores}}, redan ändrade {{changed}}
+238901076	revert_auto_landing.profileRow	 - 资料 {{entity}} {{source}}	 - profile {{entity}} {{source}}	 - profil {{entity}} {{source}}
+238901077	revert_auto_landing.companyRow	 - 公司资料 {{entity}}: {{fields}}	 - company profile {{entity}}: {{fields}}	 - företagsprofil {{entity}}: {{fields}}
+238901078	revert_auto_landing.logoRow	 - 标识 {{name}}	 - logo {{name}}	 - logotyp {{name}}
+238901079	revert_auto_landing.coverRow	 - 封面 {{name}}	 - cover {{name}}	 - omslag {{name}}
+238901080	revert_auto_landing.linkRow	 - 链接 {{entity}} {{url}} {{batch}}	 - link {{entity}} {{url}} {{batch}}	 - länk {{entity}} {{url}} {{batch}}
+238901081	revert_auto_landing.aliasRow	 - 别名 {{entity}} {{alias}} {{source}}	 - alias {{entity}} {{alias}} {{source}}	 - alias {{entity}} {{alias}} {{source}}
+238901082	revert_auto_landing.chineseNameRow	 - 中文名 {{entity}} → {{previous}} {{source}}	 - Chinese name {{entity}} → {{previous}} {{source}}	 - kinesiskt namn {{entity}} → {{previous}} {{source}}
+238901083	revert_auto_landing.creatorRow	 - 建档 {{name}} {{sources}} 个来源 {{batch}}	 - new profile {{name}} {{sources}} sources {{batch}}	 - ny profil {{name}} {{sources}} källor {{batch}}
+238901084	revert_auto_landing.claimRow	 - 断言 {{entity}} {{facet}}={{value}} {{source}}	 - claim {{entity}} {{facet}}={{value}} {{source}}	 - påstående {{entity}} {{facet}}={{value}} {{source}}
+238901085	revert_auto_landing.refRow	 - 编号 {{entity}} {{provider}} {{id}} {{batch}}	 - ID {{entity}} {{provider}} {{id}} {{batch}}	 - ID {{entity}} {{provider}} {{id}} {{batch}}
+238901086	revert_auto_landing.membershipRow	 - 归属 {{entity}} {{agency}} {{source}}	 - membership {{entity}} {{agency}} {{source}}	 - byråanknytning {{entity}} {{agency}} {{source}}
+238901087	revert_auto_landing.makerRow	 - 片商 {{entity}} {{studio}} {{source}}	 - studio {{entity}} {{studio}} {{source}}	 - studio {{entity}} {{studio}} {{source}}
+238901088	revert_auto_landing.sampleRow	 - 样张 {{code}} {{count}} 张 {{source}}	 - sample images {{code}} {{count}} {{source}}	 - exempelbilder {{code}} {{count}} {{source}}
+238901089	revert_auto_landing.rejectionRow	 - 否决 {{category}} {{key}}	 - rejection {{category}} {{key}}	 - avvisning {{category}} {{key}}
+238901090	revert_auto_landing.tagRow	 - 标签 {{asset}} {{tag}} {{source}}	 - tag {{asset}} {{tag}} {{source}}	 - tagg {{asset}} {{tag}} {{source}}
+238901091	revert_auto_landing.rehomeRow	 - 接回 {{old}} → {{new}} {{name}} {{batch}}	 - relink {{old}} → {{new}} {{name}} {{batch}}	 - omlänkning {{old}} → {{new}} {{name}} {{batch}}
+238901092	revert_auto_landing.garbledRow	 - 乱码人物 {{table}} {{id}} {{label}} {{batch}}	 - garbled person {{table}} {{id}} {{label}} {{batch}}	 - person med förvanskat namn {{table}} {{id}} {{label}} {{batch}}
+238901093	revert_auto_landing.feed	订阅源 {{id}}	feed {{id}}	flöde {{id}}
+238901094	revert_auto_landing.uncensored	无码	uncensored	ocensurerad
+238901095	revert_auto_landing.censored	有码	censored	censurerad
+238901096	revert_auto_landing.qualityRow	 - 画质分档 {{asset}} {{quality}} → {{previous}} {{batch}}	 - quality band {{asset}} {{quality}} → {{previous}} {{batch}}	 - kvalitetsnivå {{asset}} {{quality}} → {{previous}} {{batch}}
+238901097	revert_auto_landing.resolutionTagRow	 - 分辨率标签 {{asset}} {{kind}} {{source}} {{batch}}	 - resolution tag {{asset}} {{kind}} {{source}} {{batch}}	 - upplösningstagg {{asset}} {{kind}} {{source}} {{batch}}
+238901098	revert_auto_landing.dryRun	dry-run；确认无误后加 --apply --backup <路径>	dry-run; once confirmed, add --apply --backup <path>	provkörning. Lägg till --apply --backup <path> när det är bekräftat.
+238901099	revert_auto_landing.deletedFiles	删除文件	deleted_files	deleted_files
+238901100	revert_auto_landing.description	"把自动落库写下的一批结果整批撤回（ADR-0052）。
+
+认哪些写入、怎么撤、哪些不动，全在 `peach.auto_landing_revert`；复核页的「自动写入的资料」
+走同一份实现（ADR-0141）。这里只管命令行参数、打印计划和备份。
+
+    revert_auto_landing.py --source auto:follow-creator
+    revert_auto_landing.py --source auto:performer-alias
+    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812
+    revert_auto_landing.py --source auto:performer-profile
+    revert_auto_landing.py --source script:creator-identity-wiki
+    revert_auto_landing.py --source auto:sample-images
+    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25
+    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer
+    revert_auto_landing.py --source auto:metadata-tags
+    revert_auto_landing.py --source adr-0139-official-replaces-verified
+    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3
+    revert_auto_landing.py --source auto:want-acquired
+    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z
+    revert_auto_landing.py --source upgrade:garbled-performers
+    revert_auto_landing.py --source upgrade:javdb-actor-records
+    revert_auto_landing.py --source upgrade:source-resolution-tags
+
+默认只列计划；`--apply` 必须同时给 `--backup`，删文件在账本行之后、同一次运行里完成。
+"	"Revert a batch of auto-landing results as a whole (ADR-0052).
+
+Which writes are recognized, how they are reverted, and what is left alone all live in `peach.auto_landing_revert`;
+the review page's ""Auto-written metadata"" uses the same implementation (ADR-0141). This script only handles
+command-line arguments, printing the plan, and backups.
+
+    revert_auto_landing.py --source auto:follow-creator
+    revert_auto_landing.py --source auto:performer-alias
+    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812
+    revert_auto_landing.py --source auto:performer-profile
+    revert_auto_landing.py --source script:creator-identity-wiki
+    revert_auto_landing.py --source auto:sample-images
+    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25
+    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer
+    revert_auto_landing.py --source auto:metadata-tags
+    revert_auto_landing.py --source adr-0139-official-replaces-verified
+    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3
+    revert_auto_landing.py --source auto:want-acquired
+    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z
+    revert_auto_landing.py --source upgrade:garbled-performers
+    revert_auto_landing.py --source upgrade:javdb-actor-records
+    revert_auto_landing.py --source upgrade:source-resolution-tags
+
+By default it only lists the plan; `--apply` requires `--backup` as well, and files are deleted after the database
+rows, within the same run.
+"	"Återställ en hel omgång automatiskt inskrivna resultat (ADR-0052).
+
+Vilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert` och används även av
+granskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet
+hanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.
+
+    revert_auto_landing.py --source auto:follow-creator
+    revert_auto_landing.py --source auto:performer-alias
+    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812
+    revert_auto_landing.py --source auto:performer-profile
+    revert_auto_landing.py --source script:creator-identity-wiki
+    revert_auto_landing.py --source auto:sample-images
+    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25
+    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer
+    revert_auto_landing.py --source auto:metadata-tags
+    revert_auto_landing.py --source adr-0139-official-replaces-verified
+    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3
+    revert_auto_landing.py --source auto:want-acquired
+    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z
+    revert_auto_landing.py --source upgrade:garbled-performers
+    revert_auto_landing.py --source upgrade:javdb-actor-records
+    revert_auto_landing.py --source upgrade:source-resolution-tags
+
+Som standard listas bara planen. `--apply` kräver även `--backup`,
+och filerna raderas efter databasposterna under samma körning.
+"
+238901666	adopt_dependency_bump.ocrRuntime	OCR 独立 Python 依赖	isolated OCR Python dependencies	Isolerade Python-beroenden för OCR
+238901667	adopt_dependency_bump.stepPreflight	提交后预检（工作树根目录，PowerShell 7）：{{command}}	After committing, preflight (worktree root, PowerShell 7): {{command}}	Efter incheckning, förkontroll (arbetskatalogens rot, PowerShell 7): {{command}}
+238901668	adopt_dependency_bump.stepTest	测试：{{command}}	Test: {{command}}	Test: {{command}}
+238901669	adopt_dependency_bump.stepDeliver	交付：推送工作者分支并创建交付 PR，核对当前提交的 CI；ready 后由协调者 integrate	Deliver: push the worker branch, open a delivery PR and check CI for the current commit; after ready, the coordinator runs integrate	Leverera genom att pusha arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.
+238901670	adopt_dependency_bump.commandFailed	"{{command}} 退出码 {{code}}
+{{detail}}"	"{{command}} exit code {{code}}
+{{detail}}"	"{{command}} avslutningskod {{code}}
+{{detail}}"
+238901671	adopt_dependency_bump.noKnownManifest	这个分支没有改动认得的清单（认得的是 {{known}}）	This branch changes no known manifest (known: {{known}})	Grenen ändrar inget känt manifest (kända: {{known}})
+238901672	adopt_dependency_bump.severalManifests	这个分支同时改了 {{count}} 份清单，逐份接管：{{manifests}}	This branch changes {{count}} manifests at once; adopt them one at a time: {{manifests}}	Grenen ändrar {{count}} manifest samtidigt. Ta in dem ett i taget: {{manifests}}
+238901673	adopt_dependency_bump.strayFiles	这个分支改了清单之外的文件：{{files}}	This branch changes files outside the manifest: {{files}}	Grenen ändrar filer utanför manifestet: {{files}}
+238901674	adopt_dependency_bump.notOpen	PR #{{pr}} 状态是 {{state}}，不是 OPEN	PR #{{pr}} is {{state}}, not OPEN	PR #{{pr}} är {{state}}, inte OPEN
+238901675	adopt_dependency_bump.conflict	origin/{{branch}} 与当前分支改到同一处，三方合并留下冲突	origin/{{branch}} and the current branch change the same place; the three-way merge left conflicts	origin/{{branch}} och aktuell gren ändrar samma ställe. Trevägssammanslagningen lämnade konflikter.
+238901676	adopt_dependency_bump.badCoAuthor	--co-author 形态须为 工具 (模型 版本) <厂商 noreply>，如 {{example}}	--co-author must look like Tool (Model Version) <vendor noreply>, such as {{example}}	--co-author måste se ut som Tool (Model Version) <vendor noreply>, exempelvis {{example}}
+238901677	adopt_dependency_bump.rebuildStray	PR #{{pr}} 重算动到了清单与派生产物之外的文件，先看清楚：{{files}}	Rebuilding PR #{{pr}} touched files outside the manifest and derived artifacts; look at them first: {{files}}	Ombygget av PR #{{pr}} berörde filer utanför manifestet och härledda artefakter. Granska dem först: {{files}}
+238901678	adopt_dependency_bump.nextResolve	解开冲突：{{files}}	Resolve conflicts: {{files}}	Lös konflikter: {{files}}
+238901679	adopt_dependency_bump.nextRebuild	重算或核对：{{command}}	Rebuild or check: {{command}}	Bygg om eller kontrollera: {{command}}
+238901680	adopt_dependency_bump.nextWithDerived	，连同重算改到的派生产物（看 git status）	, together with the derived artifacts the rebuild changed (see git status)	, tillsammans med härledda artefakter som ombygget ändrade (se git status)
+238901681	adopt_dependency_bump.nextRerun	再跑一次 --all-open --apply，已接管的会跳过	Run --all-open --apply again; adopted ones are skipped	Kör --all-open --apply igen. Redan övertagna PR:er hoppas över.
+238901682	adopt_dependency_bump.nextCloseEach	推送 master 之后逐个收尾：	After pushing master, close each one:	Efter push till master, slutför var och en:
+238901683	adopt_dependency_bump.nextApply	加 --apply 逐个接管并提交	Add --apply to adopt and commit them one by one	Lägg till --apply för att ta in och checka in dem en i taget
+238901684	adopt_dependency_bump.helpPr	Dependabot 的 PR 编号	Dependabot PR number	Dependabot-PR-nummer
+238901685	adopt_dependency_bump.helpBranch	Dependabot 的分支名，跳过 gh 查询	Dependabot branch name; skips the gh query	Dependabot-grenens namn. Hoppar över gh-frågan.
+238901686	adopt_dependency_bump.helpAllOpen	按编号从小到大接管全部 open 的 Dependabot PR	Adopt all open Dependabot PRs in ascending number order	Ta in alla öppna Dependabot-PR:er i stigande nummerordning
+238901687	adopt_dependency_bump.helpApply	暂存并提交；缺省只列计划	Stage and commit; by default only list the plan	Lägg till och checka in. Som standard listas bara planen.
+238901688	adopt_dependency_bump.helpCoAuthor	本次提交的署名，形如 Claude Code (Opus 5) <noreply@anthropic.com>	Co-author for this commit, such as Claude Code (Opus 5) <noreply@anthropic.com>	Medförfattare för incheckningen, exempelvis Claude Code (Opus 5) <noreply@anthropic.com>
+238901689	adopt_dependency_bump.mainCheckout	这是主检出。主检出只做集成，先 `scripts/agent_worktree.py create --agent <名> --task deps-<包名>`。	This is the main checkout, which only integrates. First run `scripts/agent_worktree.py create --agent <name> --task deps-<package>`.	Det här är huvudutcheckningen som bara integrerar. Kör först `scripts/agent_worktree.py create --agent <name> --task deps-<package>`.
+238901690	adopt_dependency_bump.dirty	工作区不干净。接管会往里写重算出来的产物，先把手上的改动收掉。	The working tree is not clean. Adoption writes rebuilt artifacts into it; put away your changes first.	Arbetskatalogen är inte ren. Integreringen skriver ombyggda artefakter där. Lägg undan ändringarna först.
+238901691	adopt_dependency_bump.nextUnstaged	改动留在工作区未暂存：`git restore -- {{files}}` 撤销，加 --apply 提交	Changes are left unstaged in the working tree: undo with `git restore -- {{files}}`, or add --apply to commit	Ändringarna är inte stagade. Ångra med `git restore -- {{files}}` eller lägg till --apply för att checka in.
+238901692	adopt_dependency_bump.nextClose	推送 master 之后收尾：{{command}}	After pushing master, close it: {{command}}	Slutför efter push till master: {{command}}
+238901693	adopt_dependency_bump.description	把 Dependabot 的清单升级接管到本地分支，顺手重算派生产物。默认只列计划，`--apply` 才提交。	Adopt Dependabot manifest upgrades into a local branch and rebuild derived artifacts along the way. Only lists the plan by default; `--apply` commits.	Ta in Dependabot-uppgraderingar av manifest i en lokal gren och bygg om härledda artefakter. Som standard listas bara planen. --apply checkar in ändringarna.
