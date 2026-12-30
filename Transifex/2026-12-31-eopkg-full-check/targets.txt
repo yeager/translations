@@ -1,0 +1,1327 @@
+Källfilen ”%s” finns inte
+URL:en slutar inte med ett filnamn
+Det går inte att komma åt målkatalogen ”%s”
+Det går inte att komma åt målfilen ”%s”
+Fel vid hämtning av ”%s”: %s
+Ställer in %s samtidiga hämtningar
+Ett eller flera fel uppstod vid hämtningen
+Bandbredden är begränsad till %s
+ version >= 
+ version <= 
+ version 
+ utgåva >= 
+ utgåva <= 
+ utgåva 
+Avbrott via tangentbord: Avslutar …
+Programmet avslutades.
+En cyklisk beroendekedja upptäcktes. Följande paket kan inte installeras:
+Det här är ett paketeringsfel.
+Ohanterat internt undantag. Skapa en felrapport på <https://github.com/getsolus/package-management/>.
+Systemfel. Programmet avslutades.
+Använd ”eopkg help” för allmän hjälp.
+ Bakåtspårning:
+Använd --debug för att se en bakåtspårning.
+Distribution: %s, utgåva: %s 
+Arkitektur: %s, Installerad storlek: %s
+, Paketstorlek: %s
+Ta bort förråd  Användning: remove-repo <repo1> <repo2> ... <repon>  Ta bort all förrådsinformation från systemet. 
+Ta bort överflödiga paket  Användning: remove-orphans  Ta bort oanvända överflödiga paket som installerades automatiskt som beroenden till andra paket.  Endast paket utan omvända beroenden utanför listan över automatiskt installerade paket tas bort. 
+Alternativ för remove-orphans
+Tar bort allt, inklusive ändrade konfigurationsfiler för paketet
+Lista tillgängliga komponenter  Användning: list-components  Ger en kort lista över eopkg-komponenter publicerade i förråd. 
+list-components-alternativ
+Visa i långt format
+Namn på käll- eller paketförrådet
+Inget aktivt förråd hittat
+Rengör inaktuella lås  Användning: clean  eopkg använder filsystemlås för att hantera databasåtkomst. Detta kommando tar bort oanvända lås från databaskatalogen.
+Information om paketets ansvariga och utgåva  Användning: blame <package> ... <package>  
+Alternativ för blame
+Visa ansvarig för den angivna utgåvan
+Visa ansvariga för alla utgåvor
+Namn: %s, version: %s, utgåva: %s 
+Paketansvarig: %s <%s> 
+Uppdaterare för utgåvan: %s <%s> 
+Uppdateringsdatum: %s 
+Installera eopkg-paket  Användning: install <package1> <package2> ... <packagen>  Du kan ange filnamn, URI:er eller paketnamn. Om du anger ett paketnamn måste det finnas i ett angivet förråd.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till paketnamn. 
+install-alternativ
+Installera om redan installerade paket
+Hoppa över kontroll av distributionsutgåva och arkitektur
+Ignorera filkonflikter
+Ignorera paketkonflikter
+Kontrollera inte uppdateringar av omvända beroenden till beroenden vid körning när uppdateringar finns tillgängliga.
+Installera paketen för komponenten och dess rekursiva komponenter
+Namn på komponentens förråd
+Hämta uppgraderingarna utan att installera dem.
+Vid installation av paket: ignorera paket och komponenter vars basnamn motsvarar mönstret.
+Vid installation av paket: ignorera paket och komponenter vars basnamn motsvarar något av mönstren i filen.
+Det finns ingen komponent med namnet %s
+Uppdateringar finns. Kontrollerar omvända beroenden till beroenden vid körning av säkerhetsskäl.
+Aktivera förråd  Användning: enable-repo [<repo1> <repo2> ... <repon>]  <repoi>: förrådsnamn  Inaktiverade förråd beaktas inte vid åtgärder. 
+Förrådet ”%s” finns inte. Det kan inte aktiveras.
+Lista tillgängliga paket i förråden  Användning: list-available [ <repo1> <repo2> ... repon ]  Ger en kort lista över eopkg-paket som publicerats i de angivna förråden. Om inget förråd anges listas paket från alla förråd. 
+list-available-alternativ
+Lista tillgängliga paket i den angivna komponenten
+Visa endast oinstallerade paket
+Installerade paket visas i den här färgen
+Förråd: %s 
+Sök paket  Användning: search <term1> <term2> ... <termn>  Hittar paket som innehåller angivna söktermer i fälten för sammanfattning, beskrivning och paketnamn. Sökningen utförs som standard i paketdatabasen. Använd alternativen för att söka i installationsdatabasen eller källdatabasen. 
+search-alternativ
+Språk för sammanfattning och beskrivning
+Sök i installationsdatabasen
+Sök i paketnamnet
+Sök i paketsammanfattningen
+Sök i paketbeskrivningen
+Alternativ måste anges före övriga argument
+Inget kommando angivet
+Fel vid tolkning av kommandoraden
+Okänt kommando: %s
+Lista de senaste paketen i förråden  Användning: list-newest [ <repo1> <repo2> ... repon ]  Visar en lista över eopkg-paket som nyligen publicerats i de angivna förråden. Om inget förråd anges visas de nya paketen från alla förråd. 
+list-newest-alternativ
+Lista nya paket som lagts till i förrådet efter det angivna datumet i formatet yyyy-mm-dd
+Lista nya paket som lagts till i förrådet sedan det n:e senaste förrådsuppdateringen
+Paket som lagts till i %s sedan %s: 
+Paket tillagda i %s:
+Skriver ut hjälp för angivna kommandon  Användning: help [ <command1> <command2> ... <commandn> ]  Om du kör kommandot utan parametrar visas den allmänna hjälpen.
+%prog [options] <command> [arguments]  där <command> är ett av följande:  
+ Använd "%prog help <command>" för hjälp med ett specifikt kommando. 
+Kommandot saknar namn
+Dubblett av kommando %s
+allmänna alternativ
+Ändra systemroten för eopkg-kommandon
+Svara ja på alla ja/nej-frågor
+Håll bandbreddsanvändningen under den angivna gränsen i kB.
+Ange maximalt antal återförsök när anslutningen överskrider tidsgränsen.
+Ange maximalt antal samtidiga hämtningsarbetare
+Detaljerade utdata
+Visa felsökningsinformation
+Ta bort all färgläggning av utdata från eopkg.
+Grundläggande HTTP-autentisering stöds inte längre. Konfigurera om förrådet.
+Målkatalogen %s finns inte. Skapar katalogen. 
+Du måste ha root-behörighet för att utföra den här åtgärden.
+Kommandot avslutades onormalt.
+Ta inte hänsyn till beroendeinformation
+Kringgå konfigurationsagenten comar
+Åsidosätt säkerhetslås
+Utför ingen åtgärd, visa bara vad som skulle göras
+användning: %s 
+Uppdatera paketförrådens databaser  Användning: update-repo [<repo1> <repo2> ... <repon>]  <repoi>: förrådsnamn  Synkroniserar eopkg-databaserna med det aktuella förrådet. Om inget förråd anges uppdateras alla förråd. 
+update-repo-alternativ
+Uppdatera databasen under alla omständigheter
+Varning: 
+Fel: 
+ (ja/nej)
+Inaktivera arkivet  Användning: disable-repo [<repo1> <repo2> ... <repon>]  <repoi>: förrådets namn  Inaktiverade förråd beaktas inte i verksamheten 
+Förrådet ”%s” finns inte. Det kan inte inaktiveras.
+Bygg eopkg-paket  Användning: build [<pspec.xml> | <sourcename>] ...  Du kan ange en URI till filen pspec.xml. eopkg hämtar alla filer som behövs och bygger paketet åt dig.  Du kan också ange namnet på ett källpaket som ska hämtas från ett förråd med källpaket.
+alternativ för build
+Bygg med pisi utan att skriva ut extra felsökningsinformation
+Utdatakatalog för skapade paket
+Kringgå fel från ActionsAPI
+Hoppa över teststeget
+Skapa ett statiskt paket med ar-filer
+Skapa binärpaketet i angivet format. Använd ”-F help” för att visa format som stöds.
+Använd quilt i stället för GNU patch för hantering av korrigeringar
+Begränsa inte byggprocessen till byggkatalogen
+byggsteg
+Avbryt bygget efter hämtning av källarkivet
+Avbryt bygget efter att källarkivet har packats upp, SHA-1-kontrollsumman har kontrollerats och korrigeringarna har tillämpats.
+Avbryt bygget efter konfigurationssteget
+Avbryt bygget efter kompileringssteget
+Avbryt bygget efter kontrollsteget
+Avbryt bygget efter installationssteget
+Skapa eopkg-paket
+Paketbygge stöds inte när eopkg har kompilerats med Nuitka. Använd eopkg.py i stället.
+Det här kommandot är föråldrat och kommer att tas bort i en framtida uppdatering.
+Om du använder kommandot för ett tredjepartsprogram bör du söka efter en annan installationsmetod.
+Paketformat som stöds:
+  %s (standard)
+Ta bort cachefiler  Användning: delete-cache  Källkod, paket och temporära filer lagras i katalogen /var. När de samlas på hög kan de ta upp mycket diskutrymme.
+Lista förråd  Användning: list-repo  Visar de förråd som för närvarande är registrerade.
+aktiv
+inaktiv
+%s [%s]
+Ange prioritet för ett förråd  Användning: repo-priority <repo> <priority>  <repo>: Namnet på förrådet vars prioritet ska ändras <priority>: Förrådets plats i prioritetsordningen (0 är först)
+Prioriteten måste vara ett tal.
+Det gick inte att hitta förrådsfilen. Förväntad sökväg: %s
+Förrådet %s finns inte. Kan inte ändra ordningen.
+Det gick inte att skriva till förrådsfilen
+Förrådet %s flyttades till position %s.
+Indexera eopkg-filer i en katalog  Användning: index <directory> ...  Kommandot söker igenom katalogen efter eopkg-filer, samlar in deras taggar och lagrar informationen i en XML-fil. Filen heter som standard 'eopkg-index.xml'. Både källpaket och binärpaket indexeras.  Om du anger flera kataloger fungerar kommandot ändå, men allt innehåll samlas i en enda indexfil. 
+index-alternativ
+Lagra absoluta länkar till de indexerade filerna.
+Utdatafil för indexet
+Kommaseparerade komprimeringstyper för indexfilen. Giltiga alternativ är ”xz” och ”bz2”. Standardvärdet är ”xz”.
+Signera inte indexet.
+Hämta paket  Användning: fetch [<package1> <package2> ... <packagen>]  <packagei>: paketnamn  Hämtar de angivna pisi-paketen till arbetskatalogen. 
+fetch-alternativ
+Utdatakatalog för hämtade paket
+Hämta paket från ett angivet förråd
+Uppgradera eopkg-paket  Användning: Upgrade [<package1> <package2> ... <packagen>]  <packagei>: paketnamn  Om inga paketnamn anges uppgraderas hela systemet.  Ange endast paketnamn för att välja paket, eftersom paketuppgraderingar görs i förhållande till förråd. Ett angivet paketnamn måste finnas i paketförråden. Om du bara vill installera om ett paket från en eopkg-fil använder du kommandot install.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till motsvarande paketnamn. 
+upgrade-alternativ
+Endast säkerhetsrelaterade paketuppgraderingar
+Uppdatera inte förråden.
+Uppgradera paketen för komponenten och dess rekursiva komponenter
+Namnet på förrådet för paketen som ska uppgraderas
+Ignorera paket och komponenter vars basnamn matchar mönstret när systemet uppgraderas.
+Ignorera paket och komponenter vars basnamn matchar något mönster i filen när systemet uppgraderas.
+Uppdaterar förråden.
+Uppdaterar inte förråden
+Visa paketinformation  Användning: info <package1> <package2> ... <packagen>  <packagei> är antingen ett paketnamn eller en .pisi-fil, 
+info-alternativ
+Visa en lista över paketfiler.
+Sortera filer efter namn (sökväg), storlek eller typ.
+Information om den angivna komponenten
+Visa endast sökvägar.
+Slå upp paketet i det angivna förrådet
+Visa inte detaljer
+Ge utdata i XML-format
+Det gick inte att slå upp förrådet: %s
+Okänt sorteringsalternativ: %s
+Omvända beroenden:
+Paketfil: %s
+[inst] 
+Paketet är installerat:
+Paketet %s är inte installerat
+[binary] 
+Paketet finns i förrådet %s.
+Paketet %s hittas inte i binärförråden
+Verifiera installationen  Användning: check [<package1> <package2> ... <packagen>]        check -c <component>  <packagei>: paketnamn  En kryptografisk kontrollsumma lagras för varje installerad fil. Kommandot check använder kontrollsummorna för att verifiera paketen. Ange bara paketnamnen.  Om du inte anger några paket kontrolleras alla installerade paket. 
+kontrollera alternativ
+Kontrollera installerade paket i den angivna komponenten
+Kontrollerar endast ändrade konfigurationsfiler för paketen
+Kontrollerar alla installerade paket
+Kontrollerar integriteten för %s
+Felaktigt
+Okänd
+OK
+Saknad fil: /%s
+Åtkomst nekad: /%s
+Skadad fil: /%s
+Ändrad konfigurationsfil: /%s
+Paketet %s är inte installerat.
+Dessa paket är felaktiga men finns inte i något förråd. De måste installeras om manuellt:
+Följande paket är felaktiga:
+Vill du installera om de felaktiga paketen?
+De felaktiga paketen installerades inte om.
+Det gick inte att kontrollera integriteten för paket som innehåller filer som din användare inte hade behörighet att läsa. Att köra kontrollen under en privilegierad användare kan hjälpa till att åtgärda det här problemet.
+Lista väntande paket  Listar paket som väntar på att konfigureras. 
+Inga paket väntar på att konfigureras.
+Lägg till ett förråd  Användning: add-repo <repo> <indexuri>  <repo>: namnet på förrådet som ska läggas till <indexuri>: URI till indexfilen  Obs! För närvarande stöds endast lokala filer (t.ex. /a/b/c) och adresser som börjar med http://. 
+alternativ för add-repo
+Ignorera kontrollen av förrådets distribution
+Hämtar inte förrådsindexet och kontrollerar inte att distributionen stämmer överens.
+Lägg till förrådet på den angivna platsen (0 är först)
+Lägga till förrådet %s utan att uppdatera databasen? Om du bekräftar läggs förrådet till i systemet utan att dess distribution kontrolleras. Vill du fortsätta?
+Det gick inte att nå förrådet %s. Tar bort %s från systemet.
+upgrade
+remove
+emerge
+install
+snapshot
+takeback
+förrådsuppdatering
+Historik över pisi-operationer  Användning: history  Visar tidigare åtgärder.
+history-alternativ
+Visa endast de senaste n operationerna
+Ta ögonblicksbild av det nuvarande systemet
+Återställ systemet till tillståndet efter att den angivna åtgärden slutfördes
+Åtgärd #%d: %s
+Datum: %s %s
+    * Det finns %d paket i denna ögonblicksbild.
+Bygg om databaserna  Användning: rebuilddb [ <package1> <package2> ... <packagen> ]  Bygger om eopkg-databaserna.  Om paketspecifikationer anges ska de vara namnen på paketkataloger under /var/lib/eopkg. 
+rebuild-db-alternativ
+Bygg om fildatabasen
+Vill du bygga om eopkg-databaserna?
+Ta bort eopkg-paket  Användning: autoremove <package1> <package2> ... <packagen>  Tar bort paket från systemet. Ange bara namnen på paketen som ska tas bort.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till motsvarande paketnamn.  Eventuella ytterligare paket som installerades automatiskt när paketen som tas bort installerades, tas också bort om det kan göras säkert. 
+alternativ för automatisk borttagning
+Visa en lista över alla installerade paket  Användning: list-installed 
+list-installed-alternativ
+Visa automatiskt installerade paket och deras överordnade beroende
+Visa paket som installerats på användarens initiativ
+Visa endast installerade paket som byggts på den angivna byggvärden
+Visa installerade paket i den angivna komponenten
+Visa detaljerad installationsinformation.
+Du kan inte ange både --explicit och --automatic
+Paketnamn             |St|        Version|  Utg.|  Distr.|             Datum
+Överflödigt paket
+Ta bort eopkg-paket  Användning: remove <package1> <package2> ... <packagen>  Tar bort paket från systemet. Ange bara namnen på paketen som ska tas bort.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till motsvarande paketnamn. 
+remove-alternativ
+Ta bort paketen för komponenten och dess rekursiva komponenter
+Konfigurera väntande paket  Om COMAR-konfigurationen av vissa paket inte utfördes vid installationen läggs paketen till i en lista över paket som väntar på att konfigureras. Det här kommandot konfigurerar dessa paket. 
+alternativ för configure-pending
+Skapar deltapaket  Användning: delta oldpackage1 oldpackage2 ...  newpackage         delta -t newpackage oldpackage1 oldpackage2 ...  Kommandot delta hittar ändrade filer mellan de angivna paketen genom att jämföra filernas SHA-1-kontrollsummor och skapa ett deltapaket med de ändrade filerna. 
+delta-alternativ
+Använd arg som det nya paketet och behandla andra argument som gamla paket.
+Utdatakatalog för de skapade paketen.
+Sök efter en fil  Användning: search-file <path1> <path2> ... <pathn>  Hittar det installerade paketet som innehåller den angivna filen. 
+search-file-alternativ
+Visa endast paketnamn
+Paketet %s har filen /%s
+Sökvägen '%s' tillhör inte ett installerat paket
+Söker efter %s
+Lista paket som ska uppgraderas  Användning: list-upgrades  Listar de paket som kommer att uppgraderas. 
+list-upgrades-alternativ
+Visa uppgraderingsbara paket i den angivna komponenten
+Inga paket att uppdatera.
+Inget pisi-paket som matchar %s* hittades.
+Förrådet har redan ett paket med namnet %s.
+Förrådet har inget paket med namnet %s.
+%s-%s är inte ett giltigt eopkg-versionsformat
+%s-paketet kan inte installeras förrän beroendena är uppfyllda.
+/%s från %s ersätts av paketet %s 
+/%s från %s-paketet 
+Filkonflikter: %s
+Installera om samma distributionsversion av paketet?
+Ominstallationen av paketet avböjdes.
+Nedgradera till en äldre distributionsutgåva?
+Paketnedgradering avvisades
+Det gick inte att flytta följande filer. Ominstallation av detta paket rekommenderas starkt.
+Lagrar %s
+Det gick inte att läsa fillistan för paketet %s. Fortsätter med borttagningen.
+Tar inte bort filen som orsakar konflikten: %s.
+Den installerade konfigurationsfilen %s finns inte på systemet (du har förmodligen tagit bort den manuellt).
+Den installerade filen %s finns inte i systemet [Du har troligen tagit bort den manuellt]
+Det går inte att öppna paketfilen: %s
+Paketformatet stöds inte: %s
+URL %s har redan laddats ned som %s
+Ingen signatur hittades för %s
+ ogiltig för %s
+uri måste vara av typen URI eller sträng
+Kopierar %s till överföringskatalogen
+Filen ”%s” hittades inte.
+Filintegriteten för %s har äventyrats.
+Filläget måste vara antingen File.read eller File.write
+Fjärrskrivning har inte implementerats
+FEL: gpg --detach-sig %s misslyckades
+Konfigurationssteget misslyckades.
+Make-kommandot misslyckades.
+Det gick inte att bygga Perl-paketet.
+Det gick inte att installera Perl-paketet.
+Det gick inte att hitta filen %s med information om kärnversionen.
+Ingen fil matchade mönstret ”%s”.
+ActionsAPI [doman]: Felaktig fil för manualsidan: %s
+Ingen fil matchade mönstret "%s". Åtgärden 'domove' misslyckades.
+ActionsAPI [rename]: %s: %s
+Ingen fil matchade mönstret ”%s”. Åtgärden ”dosed” misslyckades.
+dosed-metoden har inte ändrat filen '%s'.
+Filen finns inte eller åtkomst nekades: %s
+ActionsAPI [dosym]: Filen finns redan: %s
+Ingen fil matchade mönstret ”%s”.
+Det gick inte att ta bort någon fil eftersom ingen fil matchade mönstret ”%s”.
+Det gick inte att ta bort någon katalog eftersom ingen katalog matchade mönstret ”%s”.
+Projektfilen '%s' finns inte.
+Det finns flera .pro-filer. Du måste ange vilken du vill använda. (Möjliga .pro-filer: %s)
+Otillräckligt med argument.
+Ingen körbar fil matchade mönstret ”%s”.
+ !!! Bifoga config.log i felrapporten: %s/config.log
+Konfigurationsskript saknas.
+Installation misslyckades.
+Ingen Makefile hittades.
+Det gick inte att flytta källfilerna.
+Det gick inte att generera konfigurationsfiler.
+Det gick inte att bygga formatfiler.
+Det gick inte att skapa symboliska länkar från formatfiler till motorer.
+Installation av dokumentation misslyckades.
+Installation av texmf-filer misslyckades.
+Det gick inte att installera konfigurationsfilerna.
+Det gick inte att hantera konfigurationsfilerna.
+Symbolisk länk %s hoppades över (specialfall).
+Den symboliska länken %s -> %s hoppas över (texlive-core hanterar den).
+Symbolisk länk %s -> %s hoppades över.
+Symbolisk länk %s hoppades över (filen finns redan).
+Skapar symbolisk länk från %s till %s.
+Skapar /etc/texmf/%s.d.
+Flyttar /usr/share/texmf/%s till /etc/texmf/%s.d och skapar en symbolisk länk dit.
+Bygger formatfil %s.
+Map %s läggs till i %s/%s.cfg
+MixedMap %s läggs till i %s/%s.cfg
+p +%s läggs till i %s/%s-config.ps
+f %s läggs till i %s/%s-config
+Språkfilen  %s  har redan genererats.
+Ingen regel för att bearbeta %s. Rapportera felet.
+Konfigureringen misslyckades.
+Körning av %s misslyckades.
+Körning av 'ruby %s' misslyckades.
+Bifoga config.log i felrapporten: %s/config.log
+Inget konfigurationsskript hittades för CMake.
+Verktyget %s hittades inte.
+Varning: %s finns inte. Använder namnet %s utan sökväg.
+Körning av ldconfig misslyckades.
+GNU-konfigurationsuppdatering slutförd.
+Körning av libtoolize misslyckades.
+Kan inte skapa katalog %s
+ActionsAPI [echo]: Det går inte att lägga till innehåll i filen %s.
+ActionsAPI [chmod]: Ingen fil matchade mönstret "%s".
+ActionsAPI [chmod]: Åtgärden är inte tillåten: %s (behörighetsläge: 0%o)
+ActionsAPI [chmod]: Filen %s finns inte.
+ActionsAPI [chown]: Åtgärden är inte tillåten: %s (uid: %s, gid: %s)
+ActionsAPI [chown]: Filen %s finns inte.
+ActionsAPI [sym]: Åtkomst nekas från %s till %s.
+ActionsAPI [unlink]: Åtkomst nekas: %s.
+ActionsAPI [unlink]: Filen %s finns inte.
+ActionsAPI [unlinkDir]: Åtgärden är inte tillåten: %s
+ActionsAPI [unlinkDir]: Katalogen %s finns inte.
+ActionsAPI [move]: Ingen fil matchade mönstret "%s".
+ActionsAPI [move]: Åtkomst nekas från %s till %s.
+ActionsAPI [move]: Filen %s finns inte.
+ActionsAPI [copy]: Ingen fil matchade mönstret "%s".
+ActionsAPI [copy]: Åtkomst nekas från %s till %s.
+ActionsAPI [copy]: Filen %s finns inte.
+ActionsAPI [copytree] %s till %s: %s
+ActionsAPI [copytree]: Katalogen %s finns inte.
+ActionsAPI [touch]: Ingen fil matchade mönstret "%s".
+ActionsAPI [touch]: Åtkomst nekas: %s.
+Kommandot "%s" misslyckades, returvärdet var %d.
+Körning av aclocal misslyckades.
+Körning av autoconf misslyckades.
+Körning av autoreconf misslyckades.
+Körning av automake misslyckades.
+Körning av autoheader misslyckades.
+Destinationskatalogen %s finns inte. Skapar den.
+Spegelfilen %s finns inte. Det gick inte att slå upp mirrors://
+URI: %s, typ: %s, SHA-1-kontrollsumma: %s
+ eller 
+Beroendet %s för paketet %s är inte uppfyllt
+Sammanfattning: %s 
+Beskrivning: %s 
+Licenser: %s 
+Komponent: %s 
+Tillhandahåller: 
+Beroenden: 
+Filen translations.xml är felaktigt formaterad.
+Filen '%s' innehåller ogiltig XML
+Byggberoenden: 
+Kan inte binda om konstanten: %s
+Kan inte ta bort bindningen till konstanten: %s
+getNodeText: Förväntade en textnod, men fick något annat!
+Minst en tagg '{}' måste innehålla lokaliserad text.
+Språket '{0}' för taggen '{1}' är tomt.
+LocalText: kan varken hämta aktuellt språk eller standardspråk.
+Taggen bör finnas åtminstone på det aktuella språket. Om det inte går ska en engelsk eller turkisk version användas.
+autoxml.check: '{}' innehåller fel.
+autoxml.parse: Strängen '{}' innehåller fel.
+autoxml.read: Filen '{}' innehåller fel.
+autoxml.write: objektvalideringen misslyckades.
+autoxml.write: Filkodningen '{}' innehåller fel.
+gen_tag: okänd taggtyp {} i spec.
+Den obligatoriska variabeln {} saknas.
+Typfel: den lästa texten kan inte avkodas.
+Den obligatoriska tokenen {} saknas.
+Typfel: förväntade {0}, fick {1}
+Typfel: DOM kan inte avkodas.
+Ett obligatoriskt argument saknas.
+Objektet kan inte kodas.
+Objektet kan inte formateras.
+Listtypen måste innehålla exakt ett element.
+Den obligatoriska listan "{0}" under noden "{1}" är tom.
+Strängen '%s' har ogiltig XML
+Det går inte att läsa filen (%s): %s
+usysconf är inte installerat. Uppgradera först!
+Det gick inte att konfigurera systemet.
+Inget avsnitt med namnet '%s'
+Cykeln %s påträffades
+Kör 
+returvärde för "%s" är %s
+Inkluderar den externa länken '%s'
+Inkluderar katalogen '%s'
+Du saknar nödvändig läsbehörighet.
+Filen %s hittades inte
+Det går inte att beräkna SHA-1-kontrollsumman för %s.
+Kompressionstypen är ogiltig: '%s'
+Fel vid dekomprimering av %s: %s
+FEL: WorkDir (%s) finns inte 
+FEL: patch (%s) misslyckades
+FEL: patch (%s) misslyckades: %s
+strip-kommandot misslyckades för filen '%s'!
+chrpath-kommandot misslyckades för filen '%s'!
+Kommandot objcopy (keep-debug) misslyckades för filen '%s'!
+Kommandot objcopy (add-debuglink) misslyckades för filen '%s'!
+Ogiltigt paketnamn: %s
+Ogiltigt deltapaketnamn: %s
+Det gick inte att ta spärrlåset: %s
+D-Bus-anrop misslyckades: %s
+Hämtar källkod från: %s
+Källarkivet har sparats: %s/%s
+Inga speglar har definierats för %s.
+Hämtar källa från spegeln: %s
+%s [från cache]
+uppackning: check_file_hash misslyckades
+Okänd arkivtyp '%s' anges för '%s'.
+Pisi behöver %s för att packa upp det här arkivet men det är inte installerat.
+Lägger till paket i indexet:
+Lägger till paket i indexet: %s
+Paket %s: metadata är skadade. Hoppar över paketet …
+Lägger till groups.xml i indexet
+Lägger till components.xml i indexet
+Lägger till %s i källindexet
+Ogiltig versionssträng: '%s'
+comar-api-paketet är inte helt installerat
+Kan inte ansluta till COMAR:    %s 
+Konfigurerar paketet %s
+COMAR-paketet har uppdaterats. Från och med nu används den nya COMAR-demonen.
+Registrerar COMAR-skriptet %s.
+Skriptfel: %s
+Anropar hanterarna efter installation
+Kör paketets efterinstallationsskript
+Kör förberedande åtgärder inför borttagning av %s.
+Kör paketets skript före borttagning.
+Anropar hanterarna före borttagning
+Kör åtgärder efter borttagning av %s.
+Kör paketets postremove-skript
+Anropar hanterarna efter borttagning
+Avregistrerar comar-skript
+Inaktiverar tangentbordsavbrott vid filoperationer.
+Uppdaterar databaserna …
+Installerar %s först …
+Följande paket är redan installerade och kommer inte att installeras igen:
+Inga paket att installera.
+Följande paket kommer att hämtas:
+Följande paket kommer att installeras:
+Sammanlagd paketstorlek: %.2f %s
+Ytterligare paket behövs på grund av beroenden.
+Vill du fortsätta?
+Hämtningsfel: Paketet %s stämmer inte överens med paketet i förrådet.
+Pakethämtningen är klar.
+Blandning av filnamn och paketnamn stöds inte ännu.
+Paketet %s är inte kompatibelt med utgåvan %s %s av din distribution.
+Paketet %s (%s) är inte kompatibelt med din %s-arkitektur.
+Externa beroenden är inte uppfyllda: %s
+Följande paket installeras för att uppfylla beroendena:
+Externa beroenden är inte uppfyllda
+Installationsordning: 
+Ordning från topological_sort(): %s
+deterministisk ordning: %s
+final order.reverse(): %s
+Valda paket [%s] är i konflikt med varandra.
+[%s står i konflikt med: %s] 
+Följande paket har konflikter: %s
+Vill du ta bort följande paket som står i konflikt?
+Paket som står i konflikt måste tas bort för att fortsätta
+Objektet %s hittades inte i förrådet.
+Sökvägen %s tillhör flera paket
+pspec.xml förhindrar att paketet byggs för '%s'
+Bygger källpaketet: %s
+ccache upptäcktes...
+IceCream upptäcktes. Se till att bakgrundsprocessen körs …
+Bygger om för %s
+Filen component.xml hittades inte i fjärrkatalogen. Källpaketet ingår nu i en okänd komponent.
+Filen component.xml hittades inte i den överordnade katalogen. Källpaketet ingår nu i en okänd komponent.
+Packar upp arkiv...
+ uppackad (%s)
+Konfigurerar källa...
+Bygger källpaket...
+Testar paket...
+Installerar...
+Det gick inte att läsa åtgärdsskriptet (%s): %s
+Syntaxfel i åtgärdsskriptet (%s): %s
+Kan inte läsa COMAR-skript (%s): %s
+Syntaxfel i COMAR-filen (%s): %s
+Överträdelse av sandlådans regler: %s (%s -> %s)
+Bygger i en sandlåda …
+Resultat av sandlådans kontroll:
+Överträdelser av sandlådans regler!
+Det går inte att anropa funktionen från åtgärdsskriptet: %s
+Källpaketet '%s' definierar ett relativt 'Path'-element: %s
+Källpaketet '%s' definierar flera 'Path'-taggar för %s
+Säkerhetsspärr: följande ytterligare paket i system.devel kommer att installeras: 
+Säkerhetsspärr: komponenten system.devel hittades inte.
+Byggberoenden som inte är uppfyllda:
+Paketet kan inte byggas eftersom byggberoendena inte är uppfyllda.
+Byggberoende %s kan inte uppfyllas
+Vill du installera de byggberoenden som inte är uppfyllda?
+Installerar byggberoenden.
+Ignorerar byggberoenden.
+Patchfilen saknas: %s 
+Patchfilen är tom: %s
+Tillämpar korrigering: %s
+pkg-config hittades inte, men paketet tillhandahåller .pc-filer. Exporten av pkg-config-information hoppas över.
+Det gick inte att hämta versionen för pkg-config-modulen %s
+Lägger till %s i listan över pkgconfig32-moduler som paketet tillhandahåller.
+Lägger till %s i listan över tillhandahållna pkg-config-moduler
+/%s har suid-biten satt
+Ingen användare med namnet '%s' hittades på systemet
+Ingen grupp med namnet '%s' hittades i systemet
+Kvarlämnade filer finns i installationskatalogen (%s):
+Hoppar över tomt paket %s
+Bygger paketet: %s
+Skapar %s …
+Rensar byggkatalogen …
+Behåller byggkatalogen.
+Ett fel i åtgärdsskriptet upptäcktes.
+*** %d fel, %d varningar
+Senaste tillståndet var '%s'
+Du måste starta om systemet för att ändringarna i följande paket ska börja gälla:
+Varning: paketets *name* slutar med '.pisi'
+Paketet %s är inte installerat.
+Paketet %s är inte tillgängligt i förråden.
+Paketet %s finns redan i den senaste versionen %s.
+Följande paket kommer att uppdateras:
+Paketens totala storlek: %.2f %s (i cache: %.2f %s)
+Hämtningen av paketuppgraderingarna är klar.
+Beroendet %s för %s är inte uppfyllt
+Det går inte att uppgradera.
+Säkerhetsspärren kräver att följande paket installeras:
+Säkerhetsspärren kräver att följande paket uppgraderas:
+installationer och uppgraderingar (utan inbördes ordning): %s
+installationer och uppgraderingar (deterministisk ordning): %s
+Säkerhetsspärr: komponenten system.base hittades inte.
+Paketet %s finns i förrådet %s.
+Följande paket kommer att installeras: 
+Följande paket kommer att tas bort: 
+%s kunde inte hittas
+Hämtar historiska paket …
+Fel vid hämtning av historiska paket: %s
+ Följande paket hittades inte i förråden och finns inte heller i cachen: 
+Säkerhetsspärren förhindrar att följande paket tas bort: 
+Paketet %s finns inte och kan därför inte tas bort.
+Inga paket att ta bort.
+Följande paket tas bort i den ordning som krävs för att uppfylla beroendena: 
+Borttagningen av paketet avböjdes.
+Paketet %s är inte installerat och kan därför inte tas bort.
+Konflikter kvarstår.
+Inaktuella paket finns kvar
+Det ersatta paketet finns kvar
+Filen '%s' tillhör ett annat paket än '%s'. Hoppar över den …
+Paketet '%s' har samma utgåvenummer som det nya paketet. Hoppar över det …
+Alla filer i paketet '%s' skiljer sig från filerna i det nya paketet. Hoppar över det …
+Det nya paketet '%s' finns i listan över gamla paket. Hoppar över det …
+%s-förrådet har uppdaterats.
+%s uppgraderas från %s till %s med delta.
+%s uppgraderas från %s till %s.
+%s %s tas bort.
+%s %s har installerats.
+%s %s installeras om.
+%s nedgraderas från %s till %s.
+Okänd paketoperation
+Ignorerar okänd fil i arkivet: %s
+Hoppar över den sammanslagna filen %s.
+Det uppstod ett problem vid dekomprimering av %s.Z-filen
+En annan instans av eopkg körs. Endast en instans är tillåten.
+Rensar paketcachen %s …
+Rensar källarkivets cache %s...
+Rensar den tillfälliga katalogen %s...
+Tar bort cachefil %s...
+Ögonblicksbild
+Filen %s hittades inte.
+Bygger index över eopkg-filer under %s
+Indexfilen har skrivits
+Ogiltigt förrådsnamn.
+Ett förråd med namnet %s och samma URL finns redan. Tar bort det först.
+Förrådet %s har lagts till i systemet.
+Förrådet %s har tagits bort från systemet.
+Förrådet %s finns inte. Kan inte ta bort det.
+Uppdaterar förrådet %s.
+%s-förrådets information är aktuell.
+Uppdaterar databasen ändå enligt begäran
+Paketdatabasen har uppdaterats.
+Inget förråd med namnet %s hittades.
+%s hittades inte i något förråd.
+Förrådet %s finns inte.
+installerat
+installerade i väntan på konfigurering
+Tillstånd: %s Version: %s, utgåva: %s 
+Distribution: %s, installationstid: %s 
+Ignorerar inaktuell paketkatalog utan metadata: %s
+Installationsinformationen för paketet '%s' är felaktig. Installera om paketet för att åtgärda problemet.
+Installationsmetadata saknas för paketet ”%s”
+Det gick inte att läsa installationsmetadata för paketet ”%s”: %s
+Paketet %s är inte installerat
+Komponenten %s hittades inte.
+%s-förrådet behöver uppdateras.
+Det gick inte att tolka informationen i förrådsindexet. Indexfilen saknas eller är felaktig.
+Förrådet '%s' är inte kompatibelt med din distribution. Förrådet inaktiveras.
+Versionskonflikt i FilesDB eller versionsnumret saknas.
+FilesDB är ogiltig och kan inte byggas om (skrivbehörighet saknas).
+Övergår till långsam och oprecis XML-sökning …
+Bygger om FilesDB …
+Det gick inte att bygga om FilesDB: %s.
+Lägger till ”%s” …
+Okej.
+Tillagt hittills: %s
+ Totalt har %(num)d paket lagts till.
+ Totalt har %(num)d paket lagts till.
+Förrådet %s hittades inte.
+Paketet %s hittades inte.
+Gruppen %s hittades inte.
+Installerar
+Installerat
+Installerar om
+Installerat på nytt
+Uppgraderar
+Uppgraderat
+Nedgraderar
+Nedgraderat
+Tar bort
+Borttaget
+Konfigurerar
+Konfigurerat
+Hämtar
+Hämtat
+Förråden har uppdaterats
+Systemkonfiguration
+Systemet har konfigurerats
+Skapar en ögonblicksbild av systemet
+Ögonblicksbild skapad
+Återställer
+Återställt
+Installation misslyckades.
+Körning av 'ruby %s' misslyckades.
+Vänligen bifoga config.log med din felrapport: %s/config.log
+Konfigureringen misslyckades.
+Konfigurationsskript hittades ej.
+Make misslyckades.
+Körning av aclocal misslyckades.
+Körning av autoconf misslyckades.
+Körning av autoreconf misslyckades.
+Körning av automake misslyckades.
+Körning av autoheader misslyckades.
+Inget konfigurationsskript hittad för cmake.
+Ingen Make-fil funnen.
+Verktyget %s kunde inte hittas
+ Varning\: %s existerar inte, använder vanligt namn %s 
+ Vänligen bifoga config.log med din felrapport: %s/config.log
+Kan inte hitta filen med information om kärnversionen %s.
+Körning av ldconfig misslyckades.
+GNU-konfigurationsuppdatering slutförd.
+Körning av libtoolize misslyckades.
+perl-bygge misslyckades.
+perl-installation misslyckades.
+Ingen fil matchade mönstret ”%s”.
+ActionsAPI [doman]: Fel man-sidefil: %s
+Ingen fil matchade mönstret "%s". Åtgärden 'domove' misslyckades.
+ActionsAPI [rename]: %s: %s
+Ingen fil matchade mönstret ”%s”. Åtgärden ”dosed” misslyckades.
+dosed-metoden har inte ändrat filen '%s'.
+Filen finns inte eller åtkomst nekades: %s
+ActionsAPI [dosym]: Filen finns redan: %s
+Ingen fil matchade mönstret ”%s”.
+Det gick inte att ta bort någon fil eftersom ingen fil matchade mönstret ”%s”.
+Det gick inte att ta bort någon katalog eftersom ingen katalog matchade mönstret ”%s”.
+Otillräckligt med argument.
+Ingen körbar fil matchade mönstret ”%s”.
+Konfigureringen misslyckades.
+Körning av %s misslyckades.
+Projektfilen '%s' finns inte.
+Det verkar finnas mer än en .pro-fil, du måste ange en. (Möjliga .pro-filer: %s)
+Kan inte skapa katalog %s
+ActionsAPI [echo]: Kan inte lägga till till filen %s.
+ActionsAPI [chmod]: Ingen fil matchade mönstret "%s".
+ActionsAPI [chmod]: Åtgärden ej tillåten: %s (mode: 0%o)
+ActionsAPI [chmod]: Filen %s finns inte.
+ActionsAPI [chown]: Åtgärden ej tillåten: %s (uid: %s, gid: %s)
+ActionsAPI [chown]: Filen %s finns inte.
+ActionsAPI [sym]: Tillstånd nekas: %s till %s
+ActionsAPI [unlink]: Tillstånd nekas: %s.
+ActionsAPI [unlink]: Filen %s finns inte.
+ActionsAPI [unlinkDir]: Åtgärd ej tillåten: %s
+ActionsAPI [unlinkDir]: Katalogen %s finns inte.
+ActionsAPI [move]: Ingen fil matchade mönstret "%s".
+ActionsAPI [move]: Tillstånd nekas: %s till %s
+ActionsAPI [move]: Filen %s finns inte.
+ActionsAPI [copy]: Ingen fil matchade mönstret "%s".
+ActionsAPI [copy]: Tillstånd nekas: %s till %s
+ActionsAPI [copy]: Filen %s finns inte.
+ActionsAPI [copytree] %s till %s: %s
+ActionsAPI [copytree]: Katalogen %s finns inte.
+ActionsAPI [touch]: Ingen fil matchade mönstret "%s".
+ActionsAPI [touch]: Tillstånd nekas: %s
+Kommandot "%s" misslyckades, returvärdet var %d.
+Flyttning av källfilen misslyckades.
+Generering av konfigurationsfiler misslyckades.
+Byggande av formatfiler misslyckades.
+Det gick inte att skapa symboliska länkar från formatfiler till motorer.
+Installation av dokumentation misslyckades.
+Installation av texmf-filer misslyckades.
+Installation av konfigurationsfiler misslyckades.
+Hantering av konfigurationsfiler misslyckades.
+Symbolisk länk %s hoppades över (specialfall).
+Symbolisk länk %s -> %s hoppades över (texlive-core tar hand om det.
+Symbolisk länk %s -> %s hoppades över.
+Symbolisk länk %s hoppades över (filen finns redan).
+Skapar symbolisk länk från %s till %s.
+Skapar /etc/texmf/%s.d.
+Flyttar (och skapar symbolisk länk) /usr/share/texmf/%s till /etc/texmf/%s.d.
+Bygger formatfil %s.
+Map %s läggs till i %s/%s.cfg
+MixedMap %s läggs till i %s/%s.cfg
+p +%s läggs till i %s/%s-config.ps
+f %s läggs till i %s/%s-config
+Språkfilen  %s  har redan genererats.
+Ingen regel för att bearbeta %s. Rapportera felet.
+Varning: 
+Fel: 
+ (ja/nej)
+ [slutförd] 
+Installerat %s
+Tog bort %s
+Uppdaterade %s
+Anpassat paketet %s
+Packar upp filer för %s
+Ta bort eopkg-paket  Användning: autoremove <package1> <package2> ... <packagen>  Tar bort paket från systemet. Ange bara namnen på paketen som ska tas bort.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till motsvarande paketnamn.  Eventuella ytterligare paket som installerades automatiskt när paketen som tas bort installerades, tas också bort om det kan göras säkert. 
+alternativ för automatisk borttagning
+Tar bort allt, inklusive ändrade konfigurationsfiler för paketet
+Information om paketets ansvariga och utgåva  Användning: blame <package> ... <package>  
+Alternativ för blame
+Visa ansvarig för den angivna utgåvan
+Visa ansvariga för alla utgåvor
+Namn: %s, version: %s, utgåva: %s 
+Paketansvarig: %s <%s> 
+Uppdaterare för utgåvan: %s <%s> 
+Uppdateringsdatum: %s 
+Verifiera installationen  Användning: check [<package1> <package2> ... <packagen>]        check -c <component>  <packagei>: paketnamn  En kryptografisk kontrollsumma lagras för varje installerad fil. Kommandot check använder kontrollsummorna för att verifiera paketen. Ange bara paketnamnen.  Om du inte anger några paket kontrolleras alla installerade paket. 
+kontrollera alternativ
+Kontrollera installerade paket i den angivna komponenten
+Kontrollerar endast ändrade konfigurationsfiler för paketen
+Kontrollerar alla installerade paket
+Kontrollerar integriteten för %s
+Felaktigt
+Okänd
+OK
+Saknad fil: /%s
+Åtkomst nekad: /%s
+Skadad fil: /%s
+Ändrad konfigurationsfil: /%s
+Paketet %s är inte installerat.
+Dessa paket är felaktiga men finns inte i något förråd. De måste installeras om manuellt:
+Följande paket är felaktiga:
+Vill du installera om de felaktiga paketen?
+De felaktiga paketen installerades inte om.
+Det gick inte att kontrollera integriteten för paket som innehåller filer som din användare inte hade behörighet att läsa. Att köra kontrollen under en privilegierad användare kan hjälpa till att åtgärda det här problemet.
+Rengör inaktuella lås  Användning: clean  eopkg använder filsystemlås för att hantera databasåtkomst. Detta kommando tar bort oanvända lås från databaskatalogen.
+Kommandot saknar namn
+Dubblett av kommando %s
+Okänt kommando: %s
+allmänna alternativ
+Ändra systemroten för eopkg-kommandon
+Anta ja på alla ja/nej -frågor
+Håll bandbreddsanvändningen under den angivna gränsen i kB.
+Ange maximalt antal återförsök när anslutningen överskrider tidsgränsen.
+Detaljerad utmatning
+Visa debug-information
+Ta bort all färgläggning av utdata från eopkg.
+Grundläggande HTTP-autentisering stöds inte längre. Konfigurera om förrådet.
+Målkatalogen %s finns inte. Skapar katalogen. 
+Du måste vara root för den här åtgärden.
+Kommandot avslutades onormalt.
+Ta inte hänsyn till beroendeinformation
+Kringgå konfigurationsagenten comar
+Åsidosätt säkerhetslås
+Utför ingen åtgärd, visa bara vad som skulle göras
+användning: %s 
+Konfigurera väntande paket  Om COMAR-konfigurationen av vissa paket inte utfördes vid installationen läggs paketen till i en lista över paket som väntar på att konfigureras. Det här kommandot konfigurerar dessa paket. 
+alternativ för configure-pending
+Ta bort cachefiler  Användning: delete-cache  Källkod, paket och temporära filer lagras i katalogen /var. När de samlas på hög kan de ta upp mycket diskutrymme.
+Skapar deltapaket  Användning: delta oldpackage1 oldpackage2 ...  newpackage         delta -t newpackage oldpackage1 oldpackage2 ...  Kommandot delta hittar ändrade filer mellan de angivna paketen genom att jämföra filernas SHA-1-kontrollsummor och skapa ett deltapaket med de ändrade filerna. 
+delta-alternativ
+Använd arg som det nya paketet och behandla andra argument som gamla paket.
+Utdatakatalog för de skapade paketen.
+Skapa binärpaketet i angivet format. Använd ”-F help” för att visa format som stöds.
+Hanterade paketformat:
+  %s (standard)
+Inaktivera arkivet  Användning: disable-repo [<repo1> <repo2> ... <repon>]  <repoi>: förrådets namn  Inaktiverade förråd beaktas inte i verksamheten 
+Aktivera förråd  Användning: enable-repo [<repo1> <repo2> ... <repon>]  <repoi>: förrådsnamn  Inaktiverade förråd beaktas inte vid åtgärder. 
+Hämta paket  Användning: fetch [<package1> <package2> ... <packagen>]  <packagei>: paketnamn  Hämtar de angivna pisi-paketen till arbetskatalogen. 
+fetch-alternativ
+Utdatakatalog för hämtade paket
+Inget aktivt förråd hittat
+Skriver ut hjälp för angivna kommandon  Användning: help [ <command1> <command2> ... <commandn> ]  Om du kör kommandot utan parametrar visas den allmänna hjälpen.
+%prog [options] <command> [arguments]  där <command> är ett av följande:  
+ Använd "%prog help <kommando>" för att få hjälp om ett specifikt kommando. 
+upgrade
+remove
+emerge
+install
+snapshot
+takeback
+förrådsuppdatering
+Historik över pisi-operationer  Användning: history  Visar tidigare åtgärder.
+history-alternativ
+Visa endast de senaste n operationerna
+Ta ögonblicksbild av det nuvarande systemet
+Återställ systemet till tillståndet efter att den angivna åtgärden slutfördes
+Åtgärd #%d: %s
+Datum: %s %s
+    * Det finns %d paket i denna ögonblicksbild.
+Indexera eopkg-filer i en katalog  Användning: index <directory> ...  Kommandot söker igenom katalogen efter eopkg-filer, samlar in deras taggar och lagrar informationen i en XML-fil. Filen heter som standard 'eopkg-index.xml'. Både källpaket och binärpaket indexeras.  Om du anger flera kataloger fungerar kommandot ändå, men allt innehåll samlas i en enda indexfil. 
+index-alternativ
+Lagra absoluta länkar till de indexerade filerna.
+Utdatafil för indexet
+Kommaseparerade komprimeringstyper för indexfilen. Giltiga alternativ är ”xz” och ”bz2”. Standardvärdet är ”xz”.
+Signera inte indexet.
+Lista tillgängliga paket i förråden  Användning: list-available [ <repo1> <repo2> ... repon ]  Ger en kort lista över eopkg-paket som publicerats i de angivna förråden. Om inget förråd anges listas paket från alla förråd. 
+list-available-alternativ
+Visa i långt format
+Lista tillgängliga paket i den angivna komponenten
+Visa endast oinstallerade paket
+Installerade paket visas i den här färgen
+Förråd: %s 
+Lista tillgängliga komponenter  Användning: list-components  Ger en kort lista över eopkg-komponenter publicerade i förråd. 
+list-components-alternativ
+Namn på käll- eller paketförrådet
+Lista de senaste paketen i arkiven  Användning: list-newest [ <repo1> <repo2> ... repon ]  Ger en lista över eopkg nyligen publicerade paket i det angivna förråd. Om inget förråd anges listar vi det nya paket från alla förråd. 
+list-newest-alternativ
+Lista nya paket som lagts till i förrådet efter det angivna datumet i formatet yyyy-mm-dd
+Lista nya paket som lagts till i förrådet sedan det n:e senaste förrådsuppdateringen
+Paket som lagts till i %s sedan %s: 
+Paket tillagda i %s:
+Lista väntande paket  Listar paket som väntar på att konfigureras. 
+Det är inga paket som väntar på att konfigureras
+Lista förråd  Användning: list-repo  Visar de förråd som för närvarande är registrerade.
+aktiverad
+avaktiverad
+%s [%s]
+Lista paket som ska uppgraderas  Användning: list-upgrades  Listar de paket som kommer att uppgraderas. 
+list-upgrades-alternativ
+Visa uppgraderingsbara paket i den angivna komponenten
+Visa detaljerad install-information
+Inga paket att uppdatera.
+Paketnamn |St|Version|Utg.|Distro| Datum
+Alternativ måste anges före övriga argument
+Inget kommando angivet
+Fel vid tolkning av kommandoraden
+Bygg om databaserna  Användning: rebuilddb [ <package1> <package2> ... <packagen> ]  Bygger om eopkg-databaserna.  Om paketspecifikationer anges ska de vara namnen på paketkataloger under /var/lib/eopkg. 
+rebuild-db-alternativ
+Bygg om fildatabasen
+Vill du bygga om eopkg-databaserna?
+Ta bort eopkg-paket  Användning: remove <package1> <package2> ... <packagen>  Tar bort paket från systemet. Ange bara namnen på paketen som ska tas bort.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till motsvarande paketnamn. 
+remove-alternativ
+Ta bort paketen för komponenten och dess rekursiva komponenter
+Ta bort överflödiga paket  Användning: remove-orphans  Ta bort oanvända överflödiga paket som installerades automatiskt som beroenden till andra paket.  Endast paket utan omvända beroenden utanför listan över automatiskt installerade paket tas bort. 
+Alternativ för remove-orphans
+Ta bort förråd  Användning: remove-repo <repo1> <repo2> ... <repon>  Ta bort all förrådsinformation från systemet. 
+Ange prioritet för ett förråd  Användning: repo-priority <repo> <priority>  <repo>: Namnet på förrådet vars prioritet ska ändras <priority>: Förrådets plats i prioritetsordningen (0 är först)
+Prioriteten måste vara ett tal.
+Det gick inte att hitta förrådsfilen. Förväntad sökväg: %s
+Förrådet %s finns inte. Kan inte ändra ordningen.
+Det gick inte att skriva till förrådsfilen
+Förrådet %s flyttades till position %s.
+Sök paket  Användning: search <term1> <term2> ... <termn>  Hittar paket som innehåller angivna söktermer i fälten för sammanfattning, beskrivning och paketnamn. Sökningen utförs som standard i paketdatabasen. Använd alternativen för att söka i installationsdatabasen eller källdatabasen. 
+search-alternativ
+Språk för sammanfattning och beskrivning
+Sök i installationsdatabasen
+Sök i paketnamnet
+Sök i paketsammanfattningen
+Sök i paketbeskrivningen
+Sök efter en fil  Användning: search-file <path1> <path2> ... <pathn>  Hittar det installerade paketet som innehåller den angivna filen. 
+search-file-alternativ
+Visa endast paketnamn
+Paketet %s har filen /%s
+Sökvägen '%s' tillhör inte ett installerat paket
+Söker efter %s
+Uppdatera paketförrådens databaser  Användning: update-repo [<repo1> <repo2> ... <repon>]  <repoi>: förrådsnamn  Synkroniserar eopkg-databaserna med det aktuella förrådet. Om inget förråd anges uppdateras alla förråd. 
+update-repo-alternativ
+Uppdatera databasen under alla omständigheter
+Uppgradera eopkg-paket  Användning: Upgrade [<package1> <package2> ... <packagen>]  <packagei>: paketnamn  Om inga paketnamn anges uppgraderas hela systemet.  Ange endast paketnamn för att välja paket, eftersom paketuppgraderingar görs i förhållande till förråd. Ett angivet paketnamn måste finnas i paketförråden. Om du bara vill installera om ett paket från en eopkg-fil använder du kommandot install.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till motsvarande paketnamn. 
+upgrade-alternativ
+Endast säkerhetsrelaterade paketuppgraderingar
+Uppdatera inte förråden.
+Ignorera filkonflikter
+Ignorera paketkonflikter
+Uppgradera paketen för komponenten och dess rekursiva komponenter
+Namnet på förrådet för paketen som ska uppgraderas
+Hämta uppgraderingarna utan att installera dem.
+Ignorera paket och komponenter vars basnamn matchar mönstret när systemet uppgraderas.
+Ignorera paket och komponenter vars basnamn matchar något mönster i filen när systemet uppgraderas.
+Uppdaterar förråd
+Uppdaterar inte förråden
+Lägg till ett förråd  Användning: add-repo <repo> <indexuri>  <repo>: namnet på förrådet som ska läggas till <indexuri>: URI till indexfilen  Obs! För närvarande stöds endast lokala filer (t.ex. /a/b/c) och adresser som börjar med http://. 
+alternativ för add-repo
+Ignorera kontrollen av förrådets distribution
+Hämtar inte förrådsindexet och kontrollerar inte att distributionen stämmer överens.
+Lägg till förrådet på den angivna platsen (0 är först)
+Lägga till förrådet %s utan att uppdatera databasen? Om du bekräftar läggs förrådet till i systemet utan att dess distribution kontrolleras. Vill du fortsätta?
+Visa paketinformation  Användning: info <package1> <package2> ... <packagen>  <packagei> är antingen ett paketnamn eller en .pisi-fil, 
+info-alternativ
+Visa en lista över paketfiler.
+Information om den angivna komponenten
+Visa endast sökvägar.
+Slå upp paketet i det angivna förrådet
+Visa inte detaljer
+Ge utdata i XML-format
+Det gick inte att slå upp förrådet: %s
+Omvända beroenden:
+Paketfil: %s
+[inst] 
+Paketet är installerat:
+%s är inte installerad.
+[binary] 
+Paketet finns i förrådet %s.
+Paketet %s hittas inte i binärförråden
+Bygg eopkg-paket  Användning: build [<pspec.xml> | <sourcename>] ...  Du kan ange en URI till filen pspec.xml. eopkg hämtar alla filer som behövs och bygger paketet åt dig.  Du kan också ange namnet på ett källpaket som ska hämtas från ett förråd med källpaket.
+alternativ för build
+Bygg med pisi utan att skriva ut extra felsökningsinformation
+Utdatakatalog för skapade paket
+Kringgå fel från ActionsAPI
+Hoppa över teststeget
+Skapa ett statiskt paket med ar-filer
+Använd quilt i stället för GNU patch för hantering av korrigeringar
+Begränsa inte byggprocessen till byggkatalogen
+byggsteg
+Avbryt bygget efter hämtning av källarkivet
+Avbryt bygget efter att källarkivet har packats upp, SHA-1-kontrollsumman har kontrollerats och korrigeringarna har tillämpats.
+Avbryt bygget efter konfigurationssteget
+Avbryt bygget efter kompileringssteget
+Avbryt bygget efter kontrollsteget
+Avbryt bygget efter installationssteget
+Skapar eopkg-paketet
+Paketbygge stöds inte när eopkg har kompilerats med Nuitka. Använd eopkg.py i stället.
+Installera eopkg-paket  Användning: install <package1> <package2> ... <packagen>  Du kan ange filnamn, URI:er eller paketnamn. Om du anger ett paketnamn måste det finnas i ett angivet förråd.  Du kan också ange komponenter i stället för paketnamn. De expanderas då till paketnamn. 
+install-alternativ
+Installera om redan installerade paket
+Hoppa över kontroll av distributionsutgåva och arkitektur
+Kontrollera inte uppdateringar av omvända beroenden till beroenden vid körning när uppdateringar finns tillgängliga.
+Installera paketen för komponenten och dess rekursiva komponenter
+Namn på komponentens förråd
+Vid installation av paket: ignorera paket och komponenter vars basnamn motsvarar mönstret.
+Vid installation av paket: ignorera paket och komponenter vars basnamn motsvarar något av mönstren i filen.
+Det finns ingen komponent med namnet %s
+Uppdateringar finns. Kontrollerar omvända beroenden till beroenden vid körning av säkerhetsskäl.
+Visa en lista över alla installerade paket  Användning: list-installed 
+list-installed-alternativ
+Visa automatiskt installerade paket och deras överordnade beroende
+Visa paket som installerats på användarens initiativ
+Visa endast installerade paket som byggts på den angivna byggvärden
+Visa installerade paket i den angivna komponenten
+Du kan inte ange både --explicit och --automatic
+Överflödigt paket
+Gruppen %s hittades inte.
+Komponenten %s hittades inte.
+installerad
+installerade i väntan på konfigurering
+Tillstånd: %s Version: %s, Utgåva: %s: 
+Distribution: %s, Installationstid: %s 
+Installationsinformationen för paketet '%s' är felaktig. Installera om paketet för att åtgärda problemet.
+Paketet %s är inte installerat
+Förrådet %s hittades inte.
+Paketet %s hittades inte.
+%s-förrådet behöver uppdateras
+Det gick inte att tolka informationen i förrådsindexet. Indexfilen saknas eller är felaktig.
+Förrådet '%s' är inte kompatibelt med din distribution. Förrådet inaktiveras.
+%s hittades inte i något förråd.
+Paketet %s hittades ej
+Förrådet %s finns inte.
+FilesDB %s finns inte.
+FilesDB %s är skrivbar men har fel typ, ”%s”.
+FilesDB %s är läsbar men har fel typ, ”%s”.
+Det går inte att öppna FilesDB %s för skrivning. Öppnar den skrivskyddat.
+FilesDB %s av typen ”%s” finns men går inte att komma åt.
+FilesDB %s har inte ett giltigt shelve-format.
+FilesDB %s saknar versionsnummer.
+FilesDB har version %s men behöver version %s.
+FilesDB är ogiltig. Bygg om den med ”sudo eopkg.py -y rdb”.
+Övergår till långsam och oprecis XML-sökning …
+Bygger om FilesDB …
+Det gick inte att bygga om FilesDB!
+Lägger till paket i FilesDB %s:
+Lägger till ”%s” …
+Okej.
+Tillagt hittills: %s
+ Totalt har %(num)d paket lagts till.
+ Totalt har %(num)d paket lagts till.
+Ombyggnaden av FilesDB är klar (version: %s)
+Filen '%s' tillhör ett annat paket än '%s'. Hoppar över den …
+Paketet '%s' har samma utgåvenummer som det nya paketet. Hoppar över det …
+Skapar %s... 
+Alla filer i paketet '%s' skiljer sig från filerna i det nya paketet. Hoppar över det …
+Det nya paketet '%s' finns i listan över gamla paket. Hoppar över det …
+Ändrar installationsordningen så att paketen i system.base kommer först.
+install_order: %s
+ordning: %s
+Valda paket [%s] är i konflikt med varandra.
+[%s står i konflikt med: %s] 
+Följande paket har konflikter: %s
+Vill du ta bort följande paket som står i konflikt?
+Paket som står i konflikt måste tas bort för att fortsätta
+Säkerhetsspärren förhindrar borttagning av följande paket: 
+Säkerhetsspärr: Kan inte hitta komponenten system.base
+Paketet %s finns inte och kan därmed inte tas bort.
+Inga paket att ta bort.
+Följande paket tas bort i den ordning som krävs för att uppfylla beroendena:
+Vill du fortsätta?
+Paketborttagning nekades
+Inaktiverar tangentbordsavbrott vid filoperationer.
+Paketet %s är inte installerat och kan därmed inte tas bort.
+Konflikten kvarstår
+Inaktuella paket finns kvar
+Det ersatta paketet finns kvar
+Sökvägen %s tillhör flera paket
+pspec.xml förhindrar att paketet byggs för '%s'
+Bygger källpaketet: %s
+ccache upptäcktes...
+IceCream upptäcktes. Se till att bakgrundsprocessen körs …
+Bygger om för %s
+Filen component.xml hittades inte i fjärrkatalogen. Källpaketet ingår nu i en okänd komponent.
+Filen component.xml hittades inte i den överordnade katalogen. Källpaketet ingår nu i en okänd komponent.
+Packar upp arkiv...
+ uppackad (%s)
+Konfigurerar källa...
+Bygger källpaket...
+Testar paket...
+Installerar...
+Det gick inte att läsa åtgärdsskriptet (%s): %s
+Syntaxfel i åtgärdsskriptet (%s): %s
+Kan inte läsa COMAR-skript (%s): %s
+Syntaxfel i COMAR-filen (%s): %s
+Överträdelse av sandlådans regler: %s (%s -> %s)
+FEL: WorkDir (%s) finns inte 
+Bygger i en sandlåda …
+Resultat av sandlådans kontroll:
+Överträdelser av sandlådans regler!
+Det går inte att anropa funktionen från åtgärdsskriptet: %s
+Källpaketet '%s' definierar ett relativt 'Path'-element: %s
+Källpaketet '%s' definierar flera 'Path'-taggar för %s
+%s-%s är inte ett giltigt eopkg versionsformat
+Säkerhetslås: följande paket i system.devel kommer att installeras: 
+Säkerhetslås: kan inte hitta komponenten system.devel
+Byggberoenden som inte är uppfyllda:
+Paketet kan inte byggas eftersom byggberoendena inte är uppfyllda.
+Byggberoende %s kan inte uppfyllas
+Vill du installera de byggberoenden som inte är uppfyllda?
+Installerar byggberoenden.
+Ignorerar byggberoenden.
+Patchfilen saknas: %s 
+Patchfilen är tom: %s
+Tillämpar korrigering: %s
+pkg-config hittades inte, men paketet tillhandahåller .pc-filer. Exporten av pkg-config-information hoppas över.
+Det gick inte att hämta versionen för pkg-config-modulen %s
+Lägger till %s i listan över pkgconfig32-moduler som paketet tillhandahåller.
+Lägger till %s i listan över tillhandahållna pkg-config-moduler
+/%s har suid-biten satt
+Ingen användare med namnet '%s' hittades på systemet
+Ingen grupp med namnet '%s' hittades i systemet
+Kvarlämnade filer finns i installationskatalogen (%s):
+Hoppar över tomt paket %s
+Bygger paketet: %s
+Rensar byggkatalog...
+Behåller byggkatalog
+Ett fel i åtgärdsskriptet upptäcktes.
+*** %d fel, %d varning(ar)
+Senaste tillståndet var '%s'
+Paket %s hittades i förrådet %s
+%s kunde inte hittas
+%s [cachad]
+Följande paket kommer att installeras: 
+Följande paket kommer att tas bort: 
+Hämtar %d / %d
+ Följande paket hittades inte i förråden och finns inte heller i cachen: 
+Följande paket är redan installerade och kommer inte att installeras igen:
+Inga paket att installera.
+Följande paket kommer att hämtas:
+Följande paket kommer att installeras:
+Sammanlagd paketstorlek: %.2f %s
+Det finns extra paket på grund av beroenden.
+Pakethämtningen är klar.
+Installerar %d / %d
+Blandning av filnamn och paketnamn stöds inte ännu.
+Paketet %s är inte kompatibelt med utgåvan %s %s av din distribution.
+Paketet %s (%s) är inte kompatibelt med din %s-arkitektur.
+Externa beroenden är inte uppfyllda: %s
+Följande paket kommer att installeras för att uppfylla beroenden:
+Externa beroenden är inte uppfyllda
+Installationsordning: 
+Beroendet %s för paketet %s är inte uppfyllt
+Ordning från topological_sort(): %s
+deterministisk ordning: %s
+final order.reverse(): %s
+Du måste starta om ditt system för att uppdateringen av följande paket skall träda i kraft:
+Varning: paketets *name* slutar med '.pisi'
+Paketet %s är inte installerat.
+Paketet %s är inte tillgängligt i förråden.
+Paketet %s finns redan i den senaste versionen %s.
+Följande paket kommer att uppdateras:
+Hämtningen av paketuppgraderingarna är klar.
+Beroendet %s för %s är inte uppfyllt
+Uppdatering ej möjlig.
+Säkerhetsspärren påtvingar installation av följande paket:
+Säkerhetsspärren påtvingar uppdatering av följande paket:
+installationer och uppgraderingar (utan inbördes ordning): %s
+installationer och uppgraderingar (deterministisk ordning): %s
+getNodeText: Förväntade en textnod, men fick något annat!
+Strängen '%s' har ogiltig XML
+Det går inte att läsa filen (%s): %s
+Filen '%s' innehåller ogiltig XML
+Minst en tagg '{}' måste innehålla lokaliserad text.
+Språket '{0}' för taggen '{1}' är tomt.
+LocalText: kan varken hämta aktuellt språk eller standardspråk.
+Taggen bör finnas åtminstone på det aktuella språket. Om det inte går ska en engelsk eller turkisk version användas.
+autoxml.check: '{}' innehåller fel.
+autoxml.parse: Strängen '{}' innehåller fel.
+autoxml.read: Filen '{}' innehåller fel.
+autoxml.write: objektvalideringen misslyckades.
+autoxml.write: Filkodningen '{}' innehåller fel.
+gen_tag: okänd taggtyp {} i spec.
+Den obligatoriska variabeln {} saknas.
+Typfel: den lästa texten kan inte avkodas.
+Den obligatoriska tokenen {} saknas.
+Typfel: förväntade {0}, fick {1}
+Typfel: DOM kan inte avkodas.
+Ett obligatoriskt argument saknas.
+Objektet kan inte kodas.
+Objektet kan inte formateras.
+Listtypen måste innehålla exakt ett element.
+Den obligatoriska listan "{0}" under noden "{1}" är tom.
+Inget pisi-paket som matchar %s* hittades.
+Förrådet har redan ett paket med namnet %s.
+Förrådet har inget paket med namnet %s.
+Tangentbordsavbrott: Avslutar...
+Programmet avbröts.
+En cyklisk beroendekedja upptäcktes. Följande paket kan inte installeras:
+Det här är ett paketeringsfel.
+Ohanterat internt undantag. Vänligen fyll i en felrapport på <https://github.com/getsolus/package-management/>.
+Systemfel. Programmet avbröts.
+Vänligen använd 'eopkg help' för allmän hjälp.
+ Bakåtspårning:
+Använd --debug för att se en bakåtspårning.
+comar-api-paketet är inte helt installerat
+Kan inte ansluta till COMAR:    %s 
+Anpassar paketet %s...
+COMAR-paketet har uppdaterats. Från och med nu används den nya COMAR-demonen.
+Registrerar COMAR-skriptet %s.
+Skriptfel: %s
+Anropar hanterarna efter installation
+Kör paketets efterinstallationsskript
+Kör förberedande åtgärder före borttagning av %s
+Kör paketets skript före borttagning.
+Anropar hanterarna före borttagning
+Kör avslutande åtgärder efter borttagning av %s
+Kör paketets postremove-skript
+Anropar hanterarna efter borttagning
+Avregistrerar comar-skript
+Destinationskatalogen %s finns inte. Skapar den.
+Inget avsnitt med namnet '%s'
+ version >= 
+ version <= 
+ version 
+ utgåva >= 
+ utgåva <= 
+ utgåva 
+Kan inte binda om konstanten: %s
+Kan inte ta bort bindningen till konstanten: %s
+usysconf är inte installerat. Uppgradera först!
+Det gick inte att konfigurera systemet.
+Cykeln %s påträffades
+Lägger till paket i indexet:
+Lägger till paket i indexet: %s
+Paket %s: metadata är skadade. Hoppar över paketet …
+Lägger till groups.xml i indexet
+Lägger till components.xml i indexet
+Lägger till %s i källindexet
+Distribution: %s, Utgåva: %s 
+Arkitektur: %s, Installerad storlek: %s
+, Paketstorlek: %s
+Spegelfilen %s finns inte. Det gick inte att slå upp mirrors://
+Kan inte öppna paketfil: %s
+Paketformatet stöds inte: %s
+Ett problem uppstod vid hämtningen av ”%s”. Paketet kan ha uppgraderats. Försök uppgradera paketet.
+URI: %s, typ: %s, SHA-1-kontrollsumma: %s
+ eller 
+Sammandrag: %s 
+Beskrivning: %s 
+Licenser: %s 
+Komponent: %s 
+Tillhandahåller: 
+Beroenden: 
+Filen translations.xml är felaktigt formaterad.
+Byggberoenden: 
+%s-förrådet uppdaterat.
+%s uppgraderas från %s till %s med delta.
+%s uppgraderas från %s till %s.
+%s %s tas bort.
+%s %s har installerats.
+%s %s installeras om.
+%s nedgraderas från %s till %s.
+Okänd paketoperation
+Ignorerar okänd fil i arkivet: %s
+Hoppar över den sammanslagna filen %s.
+Det uppstod ett problem vid dekomprimering av %s.Z-filen
+Kör 
+returvärde för "%s" är %s
+Inkluderar den externa länken '%s'
+Inkluderar katalogen '%s'
+Du saknar nödvändig läsbehörighet.
+Filen %s hittades inte
+Det går inte att beräkna SHA-1-kontrollsumman för %s.
+Kompressionstypen är ogiltig: '%s'
+Fel vid dekomprimering av %s: %s
+FEL: patch (%s) misslyckades
+FEL: patch (%s) misslyckades: %s
+strip-kommandot misslyckades för filen '%s'!
+chrpath-kommandot misslyckades för filen '%s'!
+Kommandot objcopy (keep-debug) misslyckades för filen '%s'!
+Kommandot objcopy (add-debuglink) misslyckades för filen '%s'!
+Ogiltigt paketnamn: %s
+Ogiltigt deltapaketnamn: %s
+Det gick inte att ta spärrlåset: %s
+D-Bus-anrop misslyckades: %s
+Filnamnsfel
+Saknar skrivbehörighet till målkatalogen: ”%s”
+Åtkomst nekad till målfilen: ”%s”
+Maximalt antal försök vid hämtning nåddes: ”%s”
+ Det gick inte att hämta filen. Försök %d av %d för ”%s”: %s
+Ett problem uppstod. Kontrollera arkivets adress och eventuella behörigheter igen.
+Proxyinställningar hittades för protokollet ”%s”
+Bandbredden är begränsad till %s kB/s
+Fjärrfilen går inte att nå. Den tidigare hämtade delen av filen tas bort.
+Servern stöder inte partiella hämtningar. Den tidigare hämtade delen av filen skrivs över.
+Hämtar källkod från: %s
+Källarkivet har sparats: %s/%s
+Inga speglar har definierats för %s.
+Hämtar källa från spegeln: %s
+Det gick inte att hämta källkoden från %s speglar.
+uppackning: check_file_hash misslyckades
+Okänd arkivtyp '%s' anges för '%s'.
+Pisi behöver %s för att packa upp det här arkivet men det är inte installerat.
+En annan instans av eopkg körs. Endast en instans är tillåten.
+%s-paketet finns i %s-förrådet.
+Paketet %s har redan hämtats
+Rensar paketcachen %s …
+Rensar källarkivets cache %s...
+Rensar den tillfälliga katalogen %s...
+Tar bort cachefil %s...
+Skapar en ögonblicksbild av systemet
+Filen %s hittades inte
+Bygger index över eopkg-filer under %s
+Indexfilen har skrivits
+Ogiltigt förrådsnamn.
+Ett förråd med namnet %s och samma URL finns redan. Tar bort det först.
+Förrådet %s har lagts till i systemet.
+Förrådet %s har tagits bort från systemet.
+Förrådet %s finns inte. Kan inte ta bort det.
+Uppdaterar förråd: %s
+%s-förrådets information är aktuell.
+Uppdaterar databasen ändå enligt begäran
+Paketdatabasen har uppdaterats.
+Inget förråd med namnet %s funnet.
+Paket-URI: %s
+Hämtningsfel: Paketet matchar inte förrådspaketet.
+Paketet %s finns inte i något aktivt förråd.
+Installerar %s, version %s, utgåva %s
+Paketet %s kan inte installeras förrän beroendena är uppfyllda
+/%s från %s ersätts av %s paketet 
+/%s från %s-paketet 
+Filkonflikter: %s
+Installera om samma distributionsversion av paketet?
+Paketets ominstallation nekades
+Uppdaterar till en ny distributionsutgåva
+Nedgradera till äldre distributionsutgåva?
+Paketnedgradering avvisades
+Det gick inte att flytta följande filer. Ominstallation av detta paket rekommenderas starkt.
+Lagrar %s
+Fillistan för paketet %s kunde inte läsas, fortsätter med borttagning.
+Tar bort paketet %s
+Försöker ta bort ett obefintligt paket 
+Tar inte bort fil i konflikt: %s
+Den installerade konfigurationsfilen %s finns inte på systemet (du har förmodligen tagit bort den manuellt).
+Den installerade filen %s finns inte i systemet [Du har troligen tagit bort den manuellt]
+URL %s har redan laddats ned som %s
+Ingen signatur hittades för %s
+ ogiltig för %s
+uri måste vara av typen URI eller sträng
+Hämtar %s
+Kopierar %s till överföringskatalogen
+Filen '%s' finns inte.
+Filintegriteten för %s har äventyrats.
+Filläget måste vara antingen File.read eller File.write
+Fjärrskrivning har inte implementerats
+FEL: gpg --detach-sig %s misslyckades
+Ogiltig versionssträng: '%s'
