@@ -13,3 +13,5 @@ Kontrollen kördes med Ruby 3.3.8, Psych 5.1.2 och I18n 1.15.2. Projektet anger 
 Msgfmt och l10n-lint passerade för de ändrade texterna. Svlang, hunspell-sv, swedish-tm och swedish-foss-terminology användes som stöd. Minnesträffar är förslag.
 
 Leveransen är lokal och har inte skickats till upstream. materialize.py skapar en testkatalog från patchen och verify-i18n.rb kör interpolationskontrollen med Ruby och i18n.
+
+verify-lookups.rb provade 4 249 direkta svenska Ruby-nyckeluppslag och jämförde resultatet med interpolerad katalogtext. JavaScript-nycklar och listelement undantogs från just denna kontroll. Inga avvikelser hittades.
