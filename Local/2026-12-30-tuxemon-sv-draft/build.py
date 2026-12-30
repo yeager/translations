@@ -131,7 +131,17 @@ with (r/'techniques-more-extra.tsv').open() as f:
   i,v=row;names[src[int(i)].msgid]=v
 skip.update({'leaf_stab','leaf_stab_description','needle','needle_description','perfect_cut','perfect_cut_description','one_two','one_two_description','rust_bomb','rust_bomb_description','saber','saber_description'})
 for k in skip:names.pop(k,None)
-selected=[e for e in src[:1124] if e.msgid not in skip]
+with (r/'techniques-last.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,n,d=row;i=int(i);names[src[i].msgid]=d;names[src[i+1].msgid]=n
+with (r/'techniques-last-extra.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;names[src[int(i)].msgid]=v
+names['solar_synthesis']='Solsyntes'
+names['solar_synthesis_fail']='Bristen på solljus hindrar läkningen.'
+skip.update({'tip','tip_description','torch','torch_description','strangulation','strangulation_description','shrapnel','shrapnel_description','shuriken','shuriken_description','sleep_bomb','sleep_bomb_description','slice','slice_description','needle','needle_description','staff_smash','staff_smash_description','tonguespear','tonguespear_description','viper','viper_description'})
+for k in skip:names.pop(k,None)
+selected=[e for e in src[:1264] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
