@@ -1,0 +1,26 @@
+Kontrollera mallen för externa ärenden så att ärenden från kommandoraden och API:t behandlas som ärenden som skickas in via webbens mallar.
+
+När ett ärende skickas in via ”New issue” på webben får det mallens ärendetyp även om all malltext tas bort.
+Inskickning via `gh` eller API:t går däremot inte genom mallen. Kontrollera innehållet i alla nya ärenden vars författare inte är underhållare.
+Om innehållet har avsnitten från en mall behålls befintlig typ.
+Saknas typ läggs mallens ärendetyp till. Saknas mallavsnitten stängs ärendet. När avsnitten har kompletterats enligt mallen öppnas ärendet igen och typen läggs till.
+Kommentaren med anvisningar som lämnades när ärendet stängdes markeras som inaktuell. Skrivningarna till GitHub görs av `.github/workflows/issue-intake.yml`. Skriptet skriver bara ut `keep`, `close`, `type <type>`, `reopen <type>` eller nod-ID:t för en informationskommentar som ska minimeras.
+
+Kontrollera två saker innan texten publiceras. Den får inte innehålla uppräkningar av samlingsdetaljer eller interna termer som externa läsare inte kan förstå.
+
+PR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub och äldre versioner finns kvar i redigeringshistoriken. Det går bra att ange ett eller två nummer, prefix eller taggar som behövs för själva problemet. Strängar med uppräknade koder, personnamn eller titelfragment från databasen blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`).
+Kodförrådet innehåller inga samlingsdata och datorer utan databas, exempelvis CI och andra bidragsgivare, godkänns alltid.
+
+Läsare av PR:er, ärenden och kommentarer är bidragsgivare och användare.
+Objektnummer från återkopplingssammanfattningar, omgångsnummer,
+rundor, relativa uttryck som inte säger vad de syftar på, exempelvis ”återstående moduler” eller ”översta PR:n”, och lokala
+leveransuttryck (arbetskatalog, `ready`-utdata och liknande) betyder
+inget för dem. Se `insider_terms`. Den här delen läser inte databasen
+och kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligt nämna dem.
+
+När det verkligen behövs, skriv en rad `peach-public-text: <reason>` i brödtexten för att släppa igenom texten.
+
+Användning:
+    python scripts/check_public_text.py FILE...      # kontrollera filer, `-` läser standardindata
+    python scripts/check_public_text.py --hook-event # Claudes PreToolUse-hook, blockerar gh-publicering
+
