@@ -1,0 +1,40 @@
+Det bör vara möjligt att definiera relevanta tilläggsmetadata för <emphasis>mötesmapp</emphasis> utöver de metadata som definieras i standarden.
+2.5.5
+Om en <emphasis>mapp</emphasis> är registrerad som avslutad (avsluttetDato) ska det inte vara möjligt att lägga fler <emphasis>registreringar</emphasis> till <emphasis>mappen</emphasis>.
+<emphasis role="strong">Funktionella krav på mapp</emphasis>
+Funktionella krav på <emphasis>mapp</emphasis>
+2.5.6
+Om ett primärt klassificeringssystem har angetts för en <emphasis>arkivdel</emphasis> ska alla <emphasis>mappar</emphasis> i arkivdelen ha värden från detta klassificeringssystem som primär klass.
+Obligatoriskt om ett primärt klassificeringssystem har angetts för arkivdelen.
+Registrering
+En <emphasis>registrering</emphasis> motsvarar ”record” eller ”dokumentation” i ISO-standarder och utgör arkivens grundläggande byggstenar. En aktivitet kan delas upp i flera steg som vi kallar <emphasis>transaktioner</emphasis>. En transaktion innebär normalt att minst två personer eller enheter måste vara inblandade, men så behöver inte alltid vara fallet. Vi använder ändå begreppet transaktion generellt för alla steg som en aktivitet kan delas upp i. Det är transaktioner som skapar <emphasis>arkivhandlingar,</emphasis> och arkivhandlingen är dokumentation på att transaktionen har utförts.
+<emphasis role="strong">Begreppsmässig modell för *registrering*</emphasis>
+<imageobject> <imagedata fileref="./media/uml-registrering-diagram.png" width="100.0%"/> </imageobject>
+<emphasis role="strong">Registrering</emphasis>
+I denna version av Noark 5 har vi slagit samman registreringstyperna <emphasis>registrering</emphasis> och <emphasis>basregistrering</emphasis>, så att vi endast använder beteckningen <emphasis>registrering</emphasis>.
+På samma sätt som Noark 5 är flexibel när det gäller mappnivån är standarden också flexibel när det gäller registreringsnivån. Alla system behöver inte lika mycket metadata på denna nivå. En registrering innehåller de metadata som anses nödvändiga för att kunna arkivera dokument och metadata i alla typer av system. En registrering utgör utgångspunkten för alla andra registreringstyper.<placeholder type="footnote" id="0"/>
+<emphasis role="strong">Journalpost</emphasis>
+En <emphasis>journalpost</emphasis> utgör en ”införing i journalen”. Journalen är en kronologisk förteckning över inkommande och utgående dokument, det vill säga korrespondensdokument, som används i ärendehandläggningen och eventuellt även över interna dokument som journalförs.
+Registreringstypen <emphasis>journalpost</emphasis> är obligatorisk för ärendearkiv, och journalposter ska alltid läggas i ärendemappar. Alla dokument som omfattas av <emphasis>journalföringsskyldighet</emphasis> i offentlig förvaltning ska registreras som journalposter och ingå i ett ärendearkiv.
+<emphasis role="strong">Arkivanteckning</emphasis>
+Arkivanteckning ersätter den lösning som standarden tidigare använde för att arkivera dokument utan journalföring i ärendearkiv. Den nya registreringstypen ger interna dokument de metadata och egenskaper som behövs för att uppfylla rimliga krav på ärendehandläggningen när interna anteckningar ska arkiveras utan att journalföras.
+<emphasis>Arkivanteckning</emphasis> är en registreringstyp som används i ärendearkiv för arkivering utan journalföring.<placeholder type="footnote" id="0"/> Arkivanteckning har vissa gemensamma drag med journalpost genom att den måste vara knuten till en ärendemapp och kan kopplas till dokumentflöden och andra interna handläggningsprocesser.
+Arkivanteckning kan användas på samma sätt som man tidigare har använt interna journalposttyper, men registreringen ska inte tas med i den offentliga journalen. Förutsättningen är att verksamheten uppfyller bestämmelsernas övriga krav på journalföring för vissa typer av interna dokument.
+<emphasis role="strong">Mötesregistrering</emphasis>
+En tredje typ av specialisering är <emphasis>mötesregistrering,</emphasis> som ska knytas till en <emphasis>mötesmapp</emphasis>. En mötesregistrering innehåller dokument som producerats i samband med att ett möte har hållits.
+<emphasis role="strong">Korrespondent</emphasis>
+Korrespondent är obligatorisk för journalpost och kan förekomma en eller flera gånger, men kan även vara aktuell att registrera för andra registreringstyper. För inkommande dokument registreras avsändare och för utgående dokument mottagare. För interna dokument som ska följas upp registreras både avsändare och mottagare.
+<emphasis role="strong">Strukturella krav på registrering</emphasis>
+Strukturella krav på <emphasis>registrering</emphasis>
+2.6.1
+En <emphasis>registrering</emphasis> ska kunna vara av olika typ.
+<emphasis>Detta löses i den begreppsmässiga modellen genom specialisering.</emphasis>
+2.6.2
+Registrering av dokument som omfattas av journalföringsskyldighet ska ske genom <emphasis>journalpost</emphasis>.
+2.6.3
+<emphasis>Registrering</emphasis> av typen <emphasis>journalpost</emphasis> ska ha <emphasis>korrespondent</emphasis>.
+2.6.4
+Arkivering av ärendedokument som inte ska journalföras ska ske genom <emphasis>registrering</emphasis> av typen <emphasis>arkivanteckning</emphasis>.
+Obligatoriskt för arkivering utan journalföring i ärendearkiv.
+2.6.5
+Registrering av mötesdokument bör ske genom <emphasis>mötesregistrering</emphasis>.
