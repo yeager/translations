@@ -16623,5 +16623,404 @@
     "previous": "",
     "suggested": "När du startar Qt Creator, gör så här:",
     "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32230,
+    "source": "*File* -> *Open File or Project*",
+    "previous": "",
+    "suggested": "*Arkiv* → *Öppna fil eller projekt*",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32231,
+    "source": "Then use the resulting file selection dialog to browse to and open this file:",
+    "previous": "",
+    "suggested": "Bläddra sedan till och öppna denna fil i filväljaren:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32232,
+    "source": "Next you will be prompted for a build location. I create a specific build dir for QtCreator to work in under:",
+    "previous": "",
+    "suggested": "Därefter ombeds du ange en byggplats. Jag skapar en särskild byggkatalog för Qt Creator under:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32233,
+    "source": "Its probably a good idea to create separate build directories for different branches if you can afford the disk space.",
+    "previous": "",
+    "suggested": "Det är förmodligen klokt att skapa separata byggkataloger för olika grenar om diskutrymmet räcker.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32234,
+    "source": "Next you will be asked if you have any CMake build options to pass to CMake. We will tell CMake that we want a debug build by adding this option:",
+    "previous": "",
+    "suggested": "Därefter får du ange eventuella byggalternativ till CMake. Vi anger att vi vill ha ett felsökningsbygge genom att lägga till detta alternativ:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32235,
+    "source": "That's the basics of it. When you complete the Wizard, QtCreator will start scanning the source tree for autocompletion support and do some other housekeeping stuff in the background. We want to tweak a few things before we start to build though.",
+    "previous": "",
+    "suggested": "Det är grunderna. När du slutför guiden börjar Qt Creator söka igenom källkodsträdet för automatisk komplettering och utför annat underhåll i bakgrunden. Innan vi bygger vill vi dock justera några saker.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32236,
+    "source": "Setting up your build environment",
+    "previous": "",
+    "suggested": "Ställ in byggmiljön",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32237,
+    "source": "Click on the 'Projects' icon on the left of the QtCreator window.",
+    "previous": "",
+    "suggested": "Klicka på ikonen ”Projekt” till vänster i Qt Creator-fönstret.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32238,
+    "source": "Select the build settings tab (normally active by default).",
+    "previous": "",
+    "suggested": "Välj fliken med bygginställningar (normalt aktiv som standard).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32239,
+    "source": "We now want to add a custom process step. Why? Because QGIS can currently only run from an install directory, not its build directory, so we need to ensure that it is installed whenever we build it. Under 'Build Steps', click on the 'Add BuildStep' combo button and choose 'Custom Process Step'.",
+    "previous": "",
+    "suggested": "Nu vill vi lägga till ett anpassat processteg. QGIS kan för närvarande bara köras från installationskatalogen och behöver därför installeras vid varje bygge. Klicka under ”Byggsteg” på kombinationsknappen ”Lägg till byggsteg” och välj ”Anpassat processteg”.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32240,
+    "source": "Now we set the following details:",
+    "previous": "",
+    "suggested": "Ange nu följande uppgifter:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32241,
+    "source": "Enable custom process step: [yes]",
+    "previous": "",
+    "suggested": "Aktivera anpassat processteg: [ja]",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32242,
+    "source": "Command: make",
+    "previous": "",
+    "suggested": "Kommando: make",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32243,
+    "source": "Working directory: $HOME/dev/cpp/QGIS/build-master-qtcreator",
+    "previous": "",
+    "suggested": "Arbetskatalog: $HOME/dev/cpp/QGIS/build-master-qtcreator",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32244,
+    "source": "Command arguments: install",
+    "previous": "",
+    "suggested": "Kommandoargument: install",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32245,
+    "source": "You are almost ready to build. Just one note: QtCreator will need write permissions on the install prefix. By default (which I am using here) QGIS is going to get installed to ``/usr/local/``. For my purposes on my development machine, I just gave myself write permissions to the /usr/local directory.",
+    "previous": "",
+    "suggested": "Du är nästan redo att bygga. Qt Creator behöver skrivbehörighet till installationsprefixet. Som standard installeras QGIS i ``/usr/local/``, vilket jag använder här. På min utvecklingsdator gav jag mig själv skrivbehörighet till katalogen /usr/local.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32246,
+    "source": "To start the build, click that big hammer icon on the bottom left of the window.",
+    "previous": "",
+    "suggested": "Klicka på den stora hammarikonen längst ned till vänster i fönstret för att starta bygget.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32247,
+    "source": "Setting your run environment",
+    "previous": "",
+    "suggested": "Ställ in körmiljön",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32248,
+    "source": "As mentioned above, we cannot run QGIS from directly in the build directly, so we need to create a custom run target to tell QtCreator to run QGIS from the install dir (in my case ``/usr/local/``). To do that, return to the projects configuration screen.",
+    "previous": "",
+    "suggested": "Som nämnts kan QGIS inte köras direkt från byggkatalogen. Vi behöver därför skapa ett anpassat körmål som säger åt Qt Creator att köra QGIS från installationskatalogen (i mitt fall ``/usr/local/``). Återgå till projektens konfigurationsvy.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32249,
+    "source": "Now select the 'Run Settings' tab",
+    "previous": "",
+    "suggested": "Välj nu fliken ”Körinställningar”.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32250,
+    "source": "We need to update the default run settings from using the 'qgis' run configuration to using a custom one.",
+    "previous": "",
+    "suggested": "Vi behöver ändra standardinställningarna från körkonfigurationen ”qgis” till en anpassad konfiguration.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32251,
+    "source": "Do do that, click the 'Add v' combo button next to the Run configuration combo and choose 'Custom Executable' from the top of the list.",
+    "previous": "",
+    "suggested": "Klicka på kombinationsknappen ”Lägg till v” bredvid kombinationsrutan för körkonfiguration och välj ”Anpassad körbar fil” överst i listan.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32252,
+    "source": "Now in the properties area set the following details:",
+    "previous": "",
+    "suggested": "Ange nu följande uppgifter i egenskapsområdet:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32253,
+    "source": "Executable: /usr/local/bin/qgis",
+    "previous": "",
+    "suggested": "Körbar fil: /usr/local/bin/qgis",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32254,
+    "source": "Arguments :",
+    "previous": "",
+    "suggested": "Argument:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32255,
+    "source": "Working directory: $HOME",
+    "previous": "",
+    "suggested": "Arbetskatalog: $HOME",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32256,
+    "source": "Run in terminal: [no]",
+    "previous": "",
+    "suggested": "Kör i terminal: [nej]",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32257,
+    "source": "Debugger: C++ [yes]",
+    "previous": "",
+    "suggested": "Felsökare: C++ [ja]",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32258,
+    "source": "Qml [no]",
+    "previous": "",
+    "suggested": "Qml [nej]",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32259,
+    "source": "Then click the 'Rename' button and give your custom executable a meaningful name e.g. 'Installed QGIS'",
+    "previous": "",
+    "suggested": "Klicka sedan på ”Byt namn” och ge den anpassade körbara filen ett lämpligt namn, exempelvis ”Installerad QGIS”.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32260,
+    "source": "Running and debugging",
+    "previous": "",
+    "suggested": "Körning och felsökning",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32261,
+    "source": "Now you are ready to run and debug QGIS. To set a break point, simply open a source file and click in the left column.",
+    "previous": "",
+    "suggested": "Nu kan du köra och felsöka QGIS. Öppna en källkodsfil och klicka i vänsterkolumnen för att sätta en brytpunkt.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32262,
+    "source": "Now launch QGIS under the debugger by clicking the icon with a bug on it in the bottom left of the window.",
+    "previous": "",
+    "suggested": "Starta nu QGIS i felsökaren genom att klicka på skalbaggsikonen längst ned till vänster i fönstret.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32263,
+    "source": "Unit Testing",
+    "previous": "",
+    "suggested": "Enhetstestning",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32264,
+    "source": "As of November 2007 we require all new features going into master to be accompanied with a unit test. Initially we have limited this requirement to qgis_core, and we will extend this requirement to other parts of the code base once people are familiar with the procedures for unit testing explained in the sections that follow.",
+    "previous": "",
+    "suggested": "Sedan november 2007 kräver vi att alla nya funktioner som läggs till i master åtföljs av ett enhetstest. Till en början begränsas kravet till qgis_core. Det utökas till andra delar av kodbasen när utvecklarna har lärt sig metoderna för enhetstestning som beskrivs i följande avsnitt.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32323,
+    "source": "Run ``ccmake ..`` ( or ``cmakesetup ..`` under windows) and interactively set the ``ENABLE_TESTS`` flag to ``ON``.",
+    "previous": "",
+    "suggested": "Kör ``ccmake ..`` (eller ``cmakesetup ..`` i Windows) och sätt interaktivt flaggan ``ENABLE_TESTS`` till ``ON``.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32324,
+    "source": "Add a command line flag to cmake e.g. ``cmake -DENABLE_TESTS=true ..``",
+    "previous": "",
+    "suggested": "Lägg till en kommandoradsflagga till cmake, till exempel ``cmake -DENABLE_TESTS=true ..``.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32325,
+    "source": "Other than that, just build QGIS as per normal and the tests should build too.",
+    "previous": "",
+    "suggested": "Bygg i övrigt QGIS som vanligt så bör även testerna byggas.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32326,
+    "source": "Run your tests",
+    "previous": "",
+    "suggested": "Kör testerna",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32327,
+    "source": "The simplest way to run the tests is as part of your normal build process:",
+    "previous": "",
+    "suggested": "Det enklaste sättet att köra testerna är som del av den vanliga byggprocessen:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32328,
+    "source": "The make test command will invoke CTest which will run each test that was registered using the ADD_TEST CMake directive described above. Typical output from make test will look like this:",
+    "previous": "",
+    "suggested": "Kommandot make test anropar CTest, som kör varje test som registrerats med CMake-direktivet ADD_TEST ovan. Typiska utdata från make test ser ut så här:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32329,
+    "source": "If a test fails, you can use the ctest command to examine more closely why it failed. Use the ``-R`` option to specify a regex for which tests you want to run and ``-V`` to get verbose output:",
+    "previous": "",
+    "suggested": "Om ett test misslyckas kan du undersöka orsaken närmare med kommandot ctest. Använd alternativet ``-R`` för att ange ett reguljärt uttryck för vilka tester som ska köras och ``-V`` för utförliga utdata:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32330,
+    "source": "Well that concludes this section on writing unit tests in QGIS. We hope you will get into the habit of writing test to test new functionality and to check for regressions. Some aspects of the test system (in particular the CMakeLists.txt parts) are still being worked on so that the testing framework works in a truly platform way. I will update this document as things progress.",
+    "previous": "",
+    "suggested": "Därmed är avsnittet om att skriva enhetstester i QGIS slut. Vi hoppas att du vänjer dig vid att skriva tester för nya funktioner och för att upptäcka regressioner. Vissa delar av testsystemet, särskilt delarna i CMakeLists.txt, utvecklas fortfarande för att ramverket ska fungera på alla plattformar. Jag uppdaterar dokumentet allt eftersom arbetet fortskrider.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32332,
+    "source": "In the feature freeze phase, new features are not allowed in anymore and the focus of everyone moves from enhancing QGIS to stabilizing it.  This also turns the nightly builds effectively into :ref:`prereleases <QGIS-prereleases>`.",
+    "previous": "",
+    "suggested": "Under funktionsfrysningen får inga nya funktioner läggas till och alla fokuserar på att stabilisera QGIS. De nattliga byggena blir därmed i praktiken :ref:`förhandsutgåvor <QGIS-prereleases>`.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32333,
+    "source": "**Users** should start extensive testing of these prereleases in their environment to verify that there are no issues, they wouldn't want to see in the upcoming release.  All such issues should be reported (see :ref:`Bugs, Features and Issues <QGIS-bugreporting>`). Everything that goes unnoticed, will also end up in the next release.  Only in case of serious problems backports to a latest release will occur.  Therefore testing of the prereleases and reporting issues is very important.",
+    "previous": "",
+    "suggested": "**Användare** bör testa dessa förhandsutgåvor grundligt i sin miljö för att upptäcka problem de inte vill ha i den kommande utgåvan. Rapportera alla sådana problem (se :ref:`Fel, funktioner och ärenden <QGIS-bugreporting>`). Det som inte upptäcks följer med till nästa utgåva. Endast vid allvarliga problem görs bakåtporteringar till en aktuell utgåva. Därför är det mycket viktigt att testa förhandsutgåvorna och rapportera problem.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32334,
+    "source": "On major and minor release dates, the release branch is created and the release is tagged and tar balls are prepared.  Point releases are just tagged and tar balls are created.",
+    "previous": "",
+    "suggested": "På datum för större och mindre utgåvor skapas utgåvegrenen, utgåvan taggas och tar-arkiv förbereds. För delutgåvor skapas bara taggar och tar-arkiv.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32336,
+    "source": "The schedule is aligned to produce roughly the same dates for each year given our four monthly releases with LTRs entering the LTR repo in late february.",
+    "previous": "",
+    "suggested": "Schemat är anpassat för ungefär samma datum varje år med utgåvor var fjärde månad och LTR-versioner som når LTR-förrådet i slutet av februari.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32337,
+    "source": "Beginning after 2.12 the development phase is always 12 weeks and the freeze phase is at least 5 weeks.  Remainders are used to extend the freeze phase of LTR releases.",
+    "previous": "",
+    "suggested": "Efter 2.12 är utvecklingsfasen alltid 12 veckor och frysningsfasen minst 5 veckor. Återstående tid används för att förlänga frysningsfasen för LTR-utgåvor.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32338,
+    "source": "Point releases will happen every month on the latest release branch branch, if there are backports.   Beginning with the 3.28 release point releases are only done with new latest releases.",
+    "previous": "",
+    "suggested": "Delutgåvor kommer varje månad på den senaste utgåvegrenen om det finns bakåtporteringar. Från och med 3.28 görs delutgåvor bara för den senaste utgåvan.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32339,
+    "source": "In the first four months after its release, a new LTR is also the current LR. In this phase, the new LTR doesn't replace the previous LTR in the LTR repositories.  This happens as soon as a new LR is released.",
+    "previous": "",
+    "suggested": "Under de första fyra månaderna efter utgivningen är en ny LTR också aktuell LR. Då ersätter den nya LTR-versionen ännu inte den föregående i LTR-förråden. Det sker så snart en ny LR släpps.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32340,
+    "source": "This schedule is also available as `\"iCalendar\" </schedule.ics>`_.",
+    "previous": "",
+    "suggested": "Schemat finns också som `iCalendar </schedule.ics>`_.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32342,
+    "source": "Latest",
+    "previous": "",
+    "suggested": "Senaste",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32343,
+    "source": "Long-Term Repo",
+    "previous": "",
+    "suggested": "Långtidsförråd",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32344,
+    "source": "Freeze",
+    "previous": "",
+    "suggested": "Frysning",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32346,
+    "source": "Week #",
+    "previous": "",
+    "suggested": "Vecka nr",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32347,
+    "source": "Weeks",
+    "previous": "",
+    "suggested": "Veckor",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 32348,
+    "source": "LTR/PR",
+    "previous": "",
+    "suggested": "LTR/PR",
+    "status": "local proposal; publication not verified"
   }
 ]
