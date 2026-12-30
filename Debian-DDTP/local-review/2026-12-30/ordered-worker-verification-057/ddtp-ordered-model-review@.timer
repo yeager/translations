@@ -1,0 +1,11 @@
+# /home/yeager/.config/systemd/user/ddtp-ordered-model-review@.timer
+[Unit]
+Description=Repeat ordered Swedish DDTP local model review for %i
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=2min
+Unit=ddtp-ordered-model-review@%i.service
+
+[Install]
+WantedBy=timers.target
