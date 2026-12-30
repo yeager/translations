@@ -1,0 +1,62 @@
+Intern filvisare
+Den interna filvisaren har två visningslägen, ASCII och hexadecimal. Växla mellan dem med F4.
+Visaren försöker använda den bästa metoden som systemet eller filtypen erbjuder för att visa informationen. Vissa teckensekvenser, som oftast förekommer i förformaterade manualsidor, visas i fetstil eller understrukna så att filerna blir mer lättlästa.
+I hexadecimalt läge accepterar sökfunktionen citerad text och konstanta tal. Citerad text matchas exakt när citattecknen har tagits bort. Varje tal motsvarar en byte. Du kan blanda citerad text med konstanter så här:
+Observera att 012 är ett oktalt tal. -1 omvandlas till 0xFF.
+Här listas åtgärderna för varje tangent som Midnight Commander hanterar i den interna filvisaren.
+Du kan ange hur filvisaren ska visa en fil. Se avsnittet Redigera ändelsefil.
+Intern filredigerare
+Den interna filredigeraren är en fullfjädrad helskärmsredigerare. Den kan redigera filer på upp till 64 megabyte, även binärfiler. Öppna den med B<F4> om alternativet I<use_internal_edit> är aktiverat i initieringsfilen.
+Den stöder kopiering, flyttning, radering, urklipp och inklistring av block, ångring tangenttryckning för tangenttryckning, rullgardinsmenyer, filinfogning, makrokommandon, sökning och ersättning med reguljära uttryck, textmarkering med Skift och piltangenterna om terminalen stöder det, växling mellan infogning och överskrivning, radbrytning, automatisk indragning, justerbar tabulatorbredd och syntaxmarkering för olika filtyper. Textblock kan också skickas genom skalkommandon som indent och ispell.
+Avsnitt:
+Redigerarens alternativ i ini-filen
+Redigeraren är enkel att använda och kräver ingen handledning. Menyerna visar vad tangenterna gör. Med Skift och navigeringstangenterna markerar du text. B<Ctrl-Ins> kopierar till filen B<mcedit.clip> och B<Shift-Ins> klistrar in från mcedit.clip. B<Shift-Del> klipper ut till B<mcedit.clip> och B<Ctrl-Del> raderar markerad text. Du kan också markera med musen. Håll ned Skift medan du drar för att använda terminalens vanliga musmarkering.
+Definiera ett makro genom att trycka på B<Ctrl-R> och sedan ange de tangenttryckningar som ska utföras. Tryck på B<Ctrl-R> igen när du är klar. Tilldela sedan makrot valfri tangent genom att trycka på den. Makrot körs när du trycker på B<Ctrl-A> och därefter på den tilldelade tangenten. Det körs också om du trycker på Meta, Ctrl eller Esc och den tilldelade tangenten, förutsatt att tangenten inte används för någon annan funktion. Makrokommandona sparas i B<~/.local/share/mc/mcedit/mcedit.macros>. Ta bort ett makro genom att radera motsvarande rad i filen.
+Byt teckenuppsättning för den visade texten med M-e (Alt-e). Texten kodas om från den valda kodsidan till systemets kodsida. Välj ”E<lt>No translationE<gt>” i dialogrutan för teckenuppsättningar för att avbryta omkodningen.
+B<F19> formaterar det markerade blocket (vanlig text, B<C>-, B<C++>-kod eller annan kod). Detta styrs av filen B<@prefix@/share/mc/edit.indent.rc>, som första gången kopieras till B<~/.local/share/mc/mcedit/edit.indent.rc> i hemkatalogen.
+Redigeraren visar också tecken utanför US-ASCII (160 och högre). När du redigerar binärfiler bör du ställa in B<display bits> på 7 bitar i alternativmenyn för att bevara avstånden.
+I det här avsnittet beskrivs några av redigerarens alternativ i ini-filen. Alternativen placeras i avsnittet [Midnight-Commander].
+Skärmväxlare
+Midnight Commander stöder flera interna moduler samtidigt, till exempel redigeraren, visaren och jämförelsevisaren. Du kan växla mellan dem utan att stänga öppna filer. Det går däremot inte att köra flera filhanterare samtidigt.
+Vi kallar var och en av dessa moduler en skärm. Du kan växla mellan skärmar på tre sätt med någon av följande globala snabbtangenter:
+växla till nästa skärm;
+växla till föregående skärm;
+öppna en dialogruta med en lista över öppna skärmar eller använd menyalternativet ”Screen list”.
+Komplettering
+Låt Midnight Commander skriva åt dig.
+Försök komplettera texten före den aktuella positionen. MC försöker i tur och ordning tolka texten som en variabel (om den börjar med B<$>), ett användarnamn (B<~>), ett värdnamn (B<@>) eller ett kommando om du står på kommandoraden där ett kommando kan anges. Då ingår även skalets reserverade ord och inbyggda kommandon. Om inget matchar försöker MC komplettera ett filnamn.
+Komplettering av filnamn, användarnamn, variabler och värdnamn fungerar på alla inmatningsrader. Kommandon kompletteras bara på kommandoraden. Om flera kompletteringar är möjliga hörs en ljudsignal. Nästa steg beror på alternativet I<Complete: show all> i konfigurationsdialogen. Om det är aktiverat visas en lista intill markören där du väljer med piltangenterna och B<Enter>. Du kan också skriva de första bokstäver som skiljer alternativen åt för att begränsa listan och komplettera så långt det går. Om du trycker på B<Alt-Tab> igen visas bara den återstående delmängden, annars markeras den första posten som matchar alla angivna tecken. Dialogrutan försvinner när bara en möjlighet återstår. Du kan också stänga den med B<Esc>, B<F10> eller vänster- och högerpilen. Om Complete: show all är avstängt visas dialogrutan först när du trycker på B<Alt-Tab> en andra gång.
+Virtuellt filsystem
+Midnight Commander har ett kodlager för åtkomst till filsystem. Det kallas den virtuella filsystemsväxeln.
+Midnight Commander levereras med flera virtuella filsystem (VFS). I<local> ger åtkomst till det vanliga Unix-filsystemet, I<ftpfs> hanterar filer på fjärrsystem via FTP, I<tarfs> hanterar tar-filer och komprimerade tar-filer och I<undelfs> återställer raderade filer på ext2-filsystem. I<fish> hanterar filer via skalanslutningar som rsh och ssh. Om koden kompilerats med stöd för I<smbfs> kan du hantera filer på fjärrsystem via SMB (CIFS).
+Ett allmänt I<extfs> (EXTernal virtual File System) gör det enkelt att utöka VFS med skript och externa program.
+VFS-växeln tolkar alla använda sökvägar och skickar dem vidare till rätt filsystem. Formaten beskrivs senare i respektive avsnitt.
+FTP-filsystemet
+FTP-filsystemet (ftpfs) låter dig hantera filer på fjärrdatorer. Välj I<FTP link> på menyn eller byt direkt katalog med kommandot I<cd> till en sökväg av följande slag:
+Delarna I<user>, I<port> och I<remote-dir> är valfria. Om du anger I<user> loggar Midnight Commander in som den användaren. Annars används anonym inloggning eller inloggningsnamnet från I<~/.netrc>. Den valfria delen I<pass> är anslutningens lösenord. Undvik att ange lösenordet i VFS-katalognamnet eftersom det kan visas i klartext på skärmen och sparas i kataloghistoriken.
+Aktivera FTP-proxy genom att sätta B<!> (utropstecken) framför värdnamnet.
+Exempel:
+Se dialogrutan Virtual File System för alternativ för ftpfs.
+B<F2> Växla radbrytning.
+B<F4> Växla hexadecimalt läge.
+B<F5> Gå till rad. Ange radnumret i dialogrutan för att visa raden.
+B<F6, /.> Sök med reguljärt uttryck.
+B<?,> Sök bakåt med reguljärt uttryck.
+B<F7> Vanlig sökning eller sökning i hexadecimalt läge.
+B<C-s, F17, n.> Starta vanlig sökning om inget tidigare sökuttryck finns, annars hitta nästa träff.
+B<C-r.> Starta bakåtsökning om inget tidigare sökuttryck finns, annars hitta nästa träff.
+B<F8> Växla mellan rått och tolkat läge. Visa filen som den finns på disken eller utdata från ett bearbetningsfilter som angetts i mc.ext. Knappen visar läget du växlar till.
+B<F9> Växla mellan formaterat och oformaterat läge. I formaterat läge tolkar visaren vissa sekvenser för att visa fetstil och understrykning med olika färger. Knappen visar det andra läget.
+B<F10, Esc.> Avsluta den interna filvisaren.
+B<next-page, space, C-v.> Rulla en sida framåt.
+B<prev-page, Alt-v, C-b, Backspace.> Rulla en sida bakåt.
+B<down-key> Rulla en rad framåt.
+B<up-key> Rulla en rad bakåt.
+B<C-l> Uppdatera skärmen.
+B<[n] m> Sätt markeringen n.
+B<[n] r> Gå till markeringen n.
+B<C-f> Gå till nästa fil.
+B<C-b> Gå till föregående fil.
+B<Alt-r> Visa eller dölj linjalen.
+B<Alt-e> Byt teckenuppsättning för den visade texten med M-e (Alt-e). Texten kodas om från vald kodsida till systemets kodsida. Välj ”E<lt>No translationE<gt>” för att avbryta omkodningen.
+B<C-End, C1> Gå till filens slut.
