@@ -1,0 +1,42 @@
+4.1.13
+För en arkivdel bör det gå att ange om det ska vara tillåtet att ge <emphasis>alla</emphasis> autentiserade externa moduler, både nuvarande och framtida, läs- eller redigeringsåtkomst till ett objekt.
+(Om denna rekommendation inte införs ska det tolkas så att det <emphasis>inte</emphasis> är tillåtet att ange att alla moduler har åtkomst. Endast uttryckligen angivna moduler har åtkomst till ett objekt.)
+Rättigheter kan anges på var och en av de fem nivåerna arkivdel, klass, mapp, registrering och dokumentbeskrivning. Det är värt att notera att kärnan inte innehåller några hänvisningar till roller, profiler eller andra auktoriseringsmekanismer, eftersom dessa förutsätts hanteras i de externa modulerna. Grundprincipen är att ange vilken eller vilka moduler som har läs- respektive redigeringsåtkomst till varje objekt i arkivet. Hur flexibelt eller strikt detta kan anges varierar med de konfigurationsval som gjorts för arkivdelen.
+Om den modul som angetts som ansvarig för en mapp eller registrering ska ha automatisk åtkomst godtar kärnan alla åtgärder som är auktoriserade i den aktuella externa modulen. Andra moduler kan också få åtkomst, men endast om de anges uttryckligen eller om det anges att ”alla moduler” har åtkomst.
+Om åtkomsträttigheter som standard ärvs nedåt i hierarkin kan en viss extern modul exempelvis ges åtkomst till hela arkivdelen. Samma modul får då automatiskt åtkomst till alla underordnade mappar, utom de mappar där särskilda begränsningar av rättigheterna har angetts. Man kan också välja att inte ge några rättigheter så högt upp i hierarkin som arkivdelen. Då måste rättigheterna anges för varje mapp och ärvas av varje underordnad registrering med dess dokument, med undantag för registreringar som har särskilda rättighetsangivelser. Om arkivdelen i stället konfigureras så att uttrycklig åtkomst krävs ärvs ingen åtkomst från högre nivåer i hierarkin.
+Samma principer för angivelse av rättigheter och förhållandet mellan konfigurationsval och rättighetsangivelser gäller också om identifiering av varje enskild användare har valts för en arkivdel.
+<emphasis role="strong">Krav på angivelse av rättigheter</emphasis>
+Krav på angivelse av rättigheter
+4.1.14
+För varje arkivdel, klass, mapp, registrering och dokumentbeskrivning ska det gå att registrera vilka externa moduler som har läsåtkomst.
+4.1.15
+För varje arkivdel, klass, mapp, registrering och dokumentbeskrivning ska det gå att registrera vilka externa moduler som har skrivåtkomst.
+4.1.16
+För varje arkivdel, klass, mapp, registrering och dokumentbeskrivning bör det gå att ange läsåtkomst för <emphasis>”alla”</emphasis> externa moduler, både nuvarande och framtida.
+4.1.17
+För varje arkivdel, klass, mapp, registrering och dokumentbeskrivning ska det gå att ange uppdateringsåtkomst för <emphasis>”alla”</emphasis> externa moduler, både nuvarande och framtida.
+Obligatoriskt om krav 4.1.13 uppfylls.
+4.1.18
+För varje arkivdel, klass, mapp, registrering och dokumentbeskrivning bör det gå att registrera vilka personligen identifierade användare som har läsåtkomst.
+4.1.19
+För varje arkivdel, klass, mapp, registrering och dokumentbeskrivning bör det gå att registrera vilka personligen identifierade användare som har uppdateringsåtkomst.
+Administrativ uppbyggnad
+Noark 5 utgår från att organisationsstrukturen ska kunna administreras i externa lösningar. För att säkerställa en korrekt arkivering ställer kärnan ändå vissa krav på dessa lösningar och på hur kärnan ska kunna förhålla sig till dem.
+<emphasis role="strong">Kärnans krav på administrativ uppbyggnad</emphasis>
+Kärnans krav på administrativ uppbyggnad
+4.2.1
+Alla administrativa enheter som ska ha åtkomst till objekt i kärnan ska vara identifierade och kännas igen av kärnan.
+Obligatoriskt för lösningar där administrativa enheter ska ha åtkomst till objekt i kärnan.
+4.2.2
+En administrativ enhet som inte längre ska ha åtkomst till objekt i kärnan ska fortfarande vara identifierad i kärnan, men med en status som anger att den är ”passiv”.
+4.2.3
+Det ska finnas en översikt över de tidsperioder då varje administrativ enhet har varit aktiv.
+Användaradministration
+Noark 5 utgår från att användarna av lösningen ska kunna administreras i externa system. För att säkerställa en korrekt arkivering ställer kärnan ändå vissa krav på dessa system och på hur kärnan ska kunna förhålla sig till dem.
+<emphasis role="strong">Kärnans krav på användaradministration</emphasis>
+Kärnans krav på <emphasis>användaradministration</emphasis>
+4.3.1
+Alla användare som ska ha åtkomst till enheter i kärnan ska vara identifierade och kännas igen av kärnan.
+Obligatoriskt för lösningar där personligen identifierade användare ska vara identifierade i kärnan.
+4.3.2
+Kärnan ska kunna känna igen i vilket administrativt sammanhang användaren verkar vid varje tillfälle.
