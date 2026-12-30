@@ -1,0 +1,22 @@
+id	nyckel	kinesiska	engelska	svenska
+238900219	demo_dataset.description	生成 SFW 演示媒体库	Generate an SFW demo library	Skapa ett demobibliotek med innehåll som passar på arbetsplatsen
+238900220	demo_dataset.outputHelp	生成到这个目录（不存在则创建）	Directory to generate into (created if missing)	Katalog att skapa innehållet i (skapas om den saknas)
+238900221	demo_dataset.countHelp	作品数量	Number of videos	Antal videor
+238900222	demo_dataset.seedHelp	随机种子；同一种子生成同一套内容	Random seed; the same seed generates the same content	Slumpfrö. Samma frö skapar samma innehåll.
+238900223	demo_dataset.artHelp	portrait 按清单取人像排版；synthetic 用几何图与 lavfi 画面，不联网	portrait lays out covers from the portrait list; synthetic uses geometric art and lavfi footage, offline	portrait placerar omslag från porträttlistan. synthetic använder geometrisk grafik och lavfi-material utan nätverksanslutning.
+238900224	demo_dataset.videoHelp	ffmpeg 真实编码短片；stub 只写占位字节，给规模测试用	ffmpeg encodes real short clips; stub writes placeholder bytes only, for scale tests	ffmpeg kodar riktiga korta klipp. stub skriver bara platshållardata för storskaliga tester.
+238900225	demo_dataset.durationHelp	每条短片的秒数（ffmpeg 模式）	Length of each clip in seconds (ffmpeg mode)	Varje klipps längd i sekunder (ffmpeg-läge)
+238900226	demo_dataset.ffmpegHelp	显式指定 ffmpeg 可执行文件	Path to the ffmpeg executable	Sökväg till ffmpeg-programmet
+238900227	demo_dataset.countTooSmall	--count 至少为 1	--count must be at least 1	--count måste vara minst 1
+238900228	demo_dataset.ffmpegFailed	ffmpeg 生成 {{name}} 失败：{{error}}	ffmpeg failed to generate {{name}}: {{error}}	ffmpeg kunde inte skapa {{name}}: {{error}}
+238900229	demo_dataset.portraitsEmpty	人像清单是空的；修好 scripts/demo-portraits.json，或改用 --art synthetic	The portrait list is empty; fix scripts/demo-portraits.json, or use --art synthetic	Porträttlistan är tom. Rätta scripts/demo-portraits.json eller använd --art synthetic.
+238900230	demo_dataset.ffmpegMissing	需要 ffmpeg 才能编码短片；装好 ffmpeg，或改用 --video stub	Encoding clips needs ffmpeg; install ffmpeg, or use --video stub	Kodning av klipp kräver ffmpeg. Installera ffmpeg eller använd --video stub.
+238900231	demo_dataset.nextSteps	下一步：	Next steps:	Nästa steg:
+238900232	demo_dataset.stepInit	1. 建一个演示 Peach 数据目录：peach init --data-root <目录> --no-input	1. Create a demo Peach data directory: peach init --data-root <directory> --no-input	1. Skapa en demo-datakatalog för Peach: peach init --data-root <directory> --no-input
+238900233	demo_dataset.stepDeclareRoot	2. 在该 Peach 数据目录的设置文件里声明来源根：	2. Declare the source root in that data directory's settings file:	2. Ange källroten i datakatalogens inställningsfil:
+238900234	demo_dataset.stepScan	3. peach scan local，再 peach process；候选在复核页全选通过，或按字段跑	3. peach scan local, then peach process; approve all candidates on the Review page, or run per field	3. peach scan local, sedan peach process. Godkänn alla kandidater på granskningssidan eller kör per fält.
+238900235	demo_dataset.stepApplyTags	     scripts/apply_metadata_tags.py <候选 CSV> --db <账本> --source local_nfo --field <字段> --apply --backup <备份>	     scripts/apply_metadata_tags.py <candidate CSV> --db <database> --source local_nfo --field <field> --apply --backup <backup>	     scripts/apply_metadata_tags.py <candidate CSV> --db <database> --source local_nfo --field <field> --apply --backup <backup>
+238900236	demo_dataset.stepSheets	4. 要卡片有九宫格就再跑 scripts/probe.py 与 scripts/sheets.py；然后 peach serve 截图。	4. For preview grids on cards, also run scripts/probe.py and scripts/sheets.py; then take screenshots with peach serve.	4. För att visa förhandsbilder i rutnät på korten, kör även scripts/probe.py och scripts/sheets.py. Ta sedan skärmbilder med peach serve.
+238900237	demo_dataset.manifest	清单：{{path}}	Manifest: {{path}}	Manifest: {{path}}
+238900238	demo_dataset.generated	✓ 生成 {{total}} 条：番号型 {{coded}}、创作者型 {{creator}}、裸文件 {{bare}}	✓ Generated {{total}}: {{coded}} with codes, {{creator}} by creators, {{bare}} bare files	✓ Skapade {{total}}: {{coded}} med koder, {{creator}} efter kreatör, {{bare}} fristående filer
+238900239	demo_dataset.portraitsUsed	  画面用了清单里的 {{count}} 位；人像缓存在 {{cache}}	  Used {{count}} people from the portrait list; portraits cached in {{cache}}	  Använde {{count}} personer från porträttlistan. Porträtten sparades i cachen i {{cache}}.
