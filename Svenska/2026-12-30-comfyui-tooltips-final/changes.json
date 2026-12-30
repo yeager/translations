@@ -1,0 +1,3432 @@
+[
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "mesh",
+      "tooltip"
+    ],
+    "en": "The UV-unwrapped mesh that was rendered.",
+    "sv": "Det UV-uppackade nät som renderades."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "One image per camera, in camera order (Batch Images). Any resolution with the render's aspect ratio; higher gives a sharper bake.",
+    "sv": "En bild per kamera i kameraordning (Batch Images). Valfri upplösning med renderingens bildförhållande. Högre upplösning ger en skarpare bakning."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "Square texture resolution. 0 = the mesh's current texture size (2048 if it has none); otherwise the current texture is resampled to it.",
+    "sv": "Kvadratisk texturupplösning. 0 ger nätets nuvarande texturstorlek (2048 om det saknar textur). Annars samplas den nuvarande texturen om till detta mått."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "blend_exponent",
+      "tooltip"
+    ],
+    "en": "Views are weighted by cos(view angle)^exponent. Higher favours the most head-on view (sharper, harder seams); lower averages more views (softer).",
+    "sv": "Vyer viktas med cos(vyvinkel)^exponent. Högre värden gynnar den mest rakt framifrån riktade vyn, med skarpare och tydligare skarvar. Lägre värden blandar fler vyer och ger mjukare skarvar."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "fill_unseen",
+      "tooltip"
+    ],
+    "en": "Texels no view sees take colour grown from the seen surface instead of the mesh's own texture or vertex colours. For views that replace the whole texture.",
+    "sv": "Texlar som ingen vy ser får färg från den synliga ytan i stället för nätets egen textur eller vertexfärger. För vyer som ersätter hela texturen."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "camera_info",
+      "tooltip"
+    ],
+    "en": "The cameras the images were rendered with, as connected to Render Mesh. Join rigs with Batch Cameras. None: Render Mesh's auto-framed front view.",
+    "sv": "Kamerorna som bilderna renderades med, anslutna som i Render Mesh. Sammanfoga riggar med Batch Cameras. Utan kameror används Render Mesh automatiskt inramade frontvy."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "inputs",
+      "mask",
+      "tooltip"
+    ],
+    "en": "Edited areas per view; only masked pixels are projected. A single mask applies to every view.",
+    "sv": "Redigerade områden per vy. Bara maskerade bildpunkter projiceras. En enda mask gäller alla vyer."
+  },
+  {
+    "path": [
+      "BakeTextureFromViews",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "Per texel, how head-on the best view saw it, 0 = unseen. Render it as the texture from another rig to see what those views still need to cover.",
+    "sv": "För varje texel, hur rakt framifrån den bästa vyn såg den. 0 betyder osedd. Rendera den som textur från en annan rigg för att se vad de vyerna ännu behöver täcka."
+  },
+  {
+    "path": [
+      "BreezeTextToSpeech",
+      "inputs",
+      "text",
+      "tooltip"
+    ],
+    "en": "Up to 1000 characters. Audio tags such as (laughs) or (sighs) are performed, not read.",
+    "sv": "Upp till 1 000 tecken. Ljudtaggar som (laughs) eller (sighs) framförs och läses inte upp."
+  },
+  {
+    "path": [
+      "BreezeTextToSpeech",
+      "inputs",
+      "language",
+      "tooltip"
+    ],
+    "en": "Language of the text. English and Chinese can use either model; other languages use Breeze TTS 2 Multilingual. A voice sounds best in its own language: for another language, use a copy made with Breeze Voice Localize.",
+    "sv": "Textens språk. Engelska och kinesiska kan använda båda modellerna. Andra språk använder Breeze TTS 2 Multilingual. En röst låter bäst på sitt eget språk. För ett annat språk kan du använda en kopia från Breeze Voice Localize."
+  },
+  {
+    "path": [
+      "BreezeTextToSpeech",
+      "inputs",
+      "speed",
+      "tooltip"
+    ],
+    "en": "Changes the tempo without changing the pitch.",
+    "sv": "Ändrar tempot utan att ändra tonhöjden."
+  },
+  {
+    "path": [
+      "BreezeVoiceClone",
+      "inputs",
+      "audio",
+      "tooltip"
+    ],
+    "en": "One speaker, at least 3 seconds. Only the first 60 seconds are used.",
+    "sv": "En talare, minst 3 sekunder. Bara de första 60 sekunderna används."
+  },
+  {
+    "path": [
+      "BreezeVoiceDesign",
+      "inputs",
+      "description",
+      "tooltip"
+    ],
+    "en": "Describe the voice, 3 to 500 characters: age, gender, accent, tone, pace.",
+    "sv": "Beskriv rösten med 3 till 500 tecken, exempelvis ålder, kön, accent, ton och tempo."
+  },
+  {
+    "path": [
+      "BreezeVoiceDesign",
+      "inputs",
+      "preview_text",
+      "tooltip"
+    ],
+    "en": "The line the new voice speaks in the preview, up to 500 characters. Write it in the selected language: the voice is built from this preview.",
+    "sv": "Repliken som den nya rösten läser i förhandsvisningen, upp till 500 tecken. Skriv den på valt språk eftersom rösten skapas från förhandsvisningen."
+  },
+  {
+    "path": [
+      "BreezeVoiceDesign",
+      "inputs",
+      "language",
+      "tooltip"
+    ],
+    "en": "Language of the preview text. English and Chinese can use either model; other languages use Breeze TTS 2 Multilingual.",
+    "sv": "Förhandsvisningstextens språk. Engelska och kinesiska kan använda båda modellerna. Andra språk använder Breeze TTS 2 Multilingual."
+  },
+  {
+    "path": [
+      "BreezeVoiceDesign",
+      "inputs",
+      "strength",
+      "tooltip"
+    ],
+    "en": "How closely the voice follows the description.",
+    "sv": "Hur nära rösten följer beskrivningen."
+  },
+  {
+    "path": [
+      "BreezeVoiceLocalize",
+      "inputs",
+      "language",
+      "tooltip"
+    ],
+    "en": "Language the new voice speaks.",
+    "sv": "Språket som den nya rösten talar."
+  },
+  {
+    "path": [
+      "BreezeVoiceRemix",
+      "inputs",
+      "strength",
+      "tooltip"
+    ],
+    "en": "Higher values change the voice more.",
+    "sv": "Högre värden förändrar rösten mer."
+  },
+  {
+    "path": [
+      "BriaUpscaleExact",
+      "inputs",
+      "upscale_factor",
+      "tooltip"
+    ],
+    "en": "Factor to multiply the image width and height by. The output is limited to 70 megapixels.",
+    "sv": "Faktor som bildens bredd och höjd multipliceras med. Utdata begränsas till 70 megapixlar."
+  },
+  {
+    "path": [
+      "BriaUpscaleExact",
+      "inputs",
+      "seed",
+      "tooltip"
+    ],
+    "en": "Seed controls the fine details the model adds; the same seed and image give the same result.",
+    "sv": "Fröet styr de fina detaljer som modellen lägger till. Samma frö och bild ger samma resultat."
+  },
+  {
+    "path": [
+      "BriaUpscaleExact",
+      "inputs",
+      "auto_downscale",
+      "tooltip"
+    ],
+    "en": "Lower the factor when the output would exceed 70 megapixels, and downscale images over 16.8 megapixels first.",
+    "sv": "Sänk faktorn om utdata skulle överstiga 70 megapixlar och skala först ned bilder över 16,8 megapixlar."
+  },
+  {
+    "path": [
+      "BriaUpscaleExact",
+      "inputs",
+      "moderation",
+      "tooltip"
+    ],
+    "en": "Moderation settings",
+    "sv": "Modereringsinställningar"
+  },
+  {
+    "path": [
+      "ByteDance2DraftToFinalVideoNode",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "Resolution of the final video.",
+    "sv": "Slutvideons upplösning."
+  },
+  {
+    "path": [
+      "ByteDanceSeedAudio15",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Write the exact words to speak or sing in quotes; the model refuses prompts without spoken words, so prompts with only sound effects or music fail. Describe voices, emotion and sounds outside the quotes. Refer to voice clips as @Audio1, @Audio2, ... in socket order. For a set length use timestamps like [0.0s:5.0s] or say what fills the rest (for example 'music continues to the end'), otherwise the model may babble. Up to 6 minutes.",
+    "sv": "Skriv de exakta orden som ska talas eller sjungas inom citattecken. Modellen avvisar prompter utan talade ord, så enbart ljudeffekter eller musik fungerar inte. Beskriv röster, känslor och ljud utanför citattecknen. Hänvisa till röstklipp som {'@'}Audio1, {'@'}Audio2, ... i kontakternas ordning. För en bestämd längd kan du ange tider som [0.0s:5.0s] eller beskriva vad som fyller resten, exempelvis att musiken fortsätter till slutet. Annars kan modellen babbla. Upp till 6 minuter."
+  },
+  {
+    "path": [
+      "ByteDanceSeedAudio15",
+      "inputs",
+      "speech_rate",
+      "tooltip"
+    ],
+    "en": "Speeds up (positive) or slows down (negative) the finished speech.",
+    "sv": "Ökar talhastigheten med positiva värden och sänker den med negativa i det färdiga talet."
+  },
+  {
+    "path": [
+      "ByteDanceSeedAudio15VideoToAudio",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "4 seconds to 6 minutes. Videos larger than 1920x1080 are scaled down, and the output video keeps that size.",
+    "sv": "4 sekunder till 6 minuter. Videor större än 1920x1080 skalas ned och utvideon behåller den storleken."
+  },
+  {
+    "path": [
+      "ByteDanceSeedAudio15VideoToAudio",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Write the exact words to speak or sing in quotes; the model refuses prompts without spoken words, so prompts with only sound effects or music fail. Describe voices, emotion and sounds outside the quotes. Refer to voice clips as @Audio1, @Audio2, ... in socket order. On a video where someone talks, write what that person says; that person keeps their own voice. The audio is as long as the video.",
+    "sv": "Skriv de exakta orden som ska talas eller sjungas inom citattecken. Modellen avvisar prompter utan talade ord, så enbart ljudeffekter eller musik fungerar inte. Beskriv röster, känslor och ljud utanför citattecknen. Hänvisa till röstklipp som {'@'}Audio1, {'@'}Audio2, ... i kontakternas ordning. Om någon talar i videon ska du skriva vad personen säger. Personen behåller sin egen röst. Ljudet blir lika långt som videon."
+  },
+  {
+    "path": [
+      "ByteDanceSeedAudio15VideoTranslation",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "4 seconds to 6 minutes, with audible speech. Videos larger than 1920x1080 are scaled down, and the output video keeps that size.",
+    "sv": "4 sekunder till 6 minuter med hörbart tal. Videor större än 1920x1080 skalas ned och utvideon behåller den storleken."
+  },
+  {
+    "path": [
+      "ByteDanceSeedAudio15VideoTranslation",
+      "inputs",
+      "dialogue_enhancement",
+      "tooltip"
+    ],
+    "en": "Raises the dubbed voice over the background music.",
+    "sv": "Höjer den dubbade rösten över bakgrundsmusiken."
+  },
+  {
+    "path": [
+      "ByteDanceSeedTTS3",
+      "inputs",
+      "text",
+      "tooltip"
+    ],
+    "en": "Up to 10,000 characters. Audio tags such as [excited], [whispering], [laughs] or [sighs] change the delivery from where they appear; anything in square brackets is never spoken.",
+    "sv": "Upp till 10 000 tecken. Ljudtaggar som [excited], [whispering], [laughs] eller [sighs] ändrar framförandet från sin position. Det som står inom hakparenteser läses aldrig upp."
+  },
+  {
+    "path": [
+      "ByteDanceSeedTTS3",
+      "inputs",
+      "voice",
+      "tooltip"
+    ],
+    "en": "Every voice can speak every language.",
+    "sv": "Alla röster kan tala alla språk."
+  },
+  {
+    "path": [
+      "ByteDanceSeedTTS3",
+      "inputs",
+      "language",
+      "tooltip"
+    ],
+    "en": "Sets the accent or dialect; it does not translate the text. auto detects it from the text.",
+    "sv": "Anger accent eller dialekt och översätter inte texten. Med auto identifieras den från texten."
+  },
+  {
+    "path": [
+      "ByteDanceSeedTTS3",
+      "inputs",
+      "markdown_filter",
+      "tooltip"
+    ],
+    "en": "Removes Markdown such as # and ** so it is not read aloud.",
+    "sv": "Tar bort Markdown som # och ** så att det inte läses upp."
+  },
+  {
+    "path": [
+      "ByteDanceSeedTTS3",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "SRT, one cue per sentence. Empty for languages without subtitles and when ByteDance returns timings for only part of a long text.",
+    "sv": "SRT med en undertext per mening. Tomt för språk utan undertexter och när ByteDance bara returnerar tider för en del av en lång text."
+  },
+  {
+    "path": [
+      "Chat",
+      "inputs",
+      "media_tags",
+      "tooltip"
+    ],
+    "en": "Maps media sockets to tag names, for example {\"media0\":\"image2\",\"media1\":\"image1\"}. Unassigned sockets use <image>.",
+    "sv": "Kopplar mediekontakter till taggnamn, till exempel {'{'}\"media0\":\"image2\",\"media1\":\"image1\"{'}'}. Kontakter utan tilldelning använder <image>."
+  },
+  {
+    "path": [
+      "ColorTransfer",
+      "inputs",
+      "method",
+      "tooltip"
+    ],
+    "en": "reinhard_lab: match Lab mean and spread. mkl_lab: match Lab covariance. histogram: match RGB histograms. wavelet: take low frequencies from the reference, keeping fine detail. Needs the same picture as reference (e.g. the input before upscaling) and ignores source_stats.",
+    "sv": "reinhard_lab matchar medelvärde och spridning i Lab. mkl_lab matchar kovarians i Lab. histogram matchar RGB-histogram. wavelet hämtar låga frekvenser från referensen och behåller fina detaljer. Kräver samma bild som referens. Exempelvis kan indatan före uppskalning användas. source_stats ignoreras."
+  },
+  {
+    "path": [
+      "CreateCameraInfo",
+      "inputs",
+      "mesh",
+      "tooltip"
+    ],
+    "en": "Frame this mesh: positions, target and distance count from its bounding-box centre in units of its bounding-sphere diameter, so the same settings frame any mesh.",
+    "sv": "Rama in detta nät. Positioner, mål och avstånd räknas från begränsningsboxens mitt i enheter av den omslutande sfärens diameter. Samma inställningar kan därför rama in valfritt nät."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "camera_info",
+      "tooltip"
+    ],
+    "en": "First camera of the orbit. A camera list orbits every camera in it. A mesh starts from a front camera that frames it.",
+    "sv": "Första kameran i omloppet. En kameralista ger ett omlopp för varje kamera. Ett nät utgår från en frontkamera som ramar in det."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "count",
+      "tooltip"
+    ],
+    "en": "Cameras evenly spaced along the sweep.",
+    "sv": "Kameror jämnt fördelade längs svepet."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "yaw",
+      "tooltip"
+    ],
+    "en": "Total turn around the target, in Create Camera Info's yaw direction. Whole turns stop one step short of the first camera; other sweeps end on the last camera.",
+    "sv": "Total vridning runt målet i girriktningen från Create Camera Info. Hela varv stannar ett steg före första kameran. Andra svep slutar vid sista kameran."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "pitch",
+      "tooltip"
+    ],
+    "en": "Total tilt over the target, positive rising like Create Camera Info's pitch; past 90 the cameras pass over the top. Whole turns loop like yaw.",
+    "sv": "Total lutning över målet. Positiva värden höjer kameran som lutningen i Create Camera Info. Efter 90 passerar kamerorna över toppen. Hela varv upprepas som girvinkeln."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "poles",
+      "tooltip"
+    ],
+    "en": "Views straight down and/or up at the target, added after the orbit. Their image top points away from the input camera.",
+    "sv": "Vyer rakt uppifrån och/eller underifrån mot målet, tillagda efter omloppet. Bildens överkant pekar bort från indatakameran."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "start_yaw",
+      "tooltip"
+    ],
+    "en": "Turn from the input camera to the first camera of the orbit, in Create Camera Info's yaw direction.",
+    "sv": "Vridning från indatakameran till omloppets första kamera i girriktningen från Create Camera Info."
+  },
+  {
+    "path": [
+      "CreateCameraOrbit",
+      "inputs",
+      "start_pitch",
+      "tooltip"
+    ],
+    "en": "Tilt from the input camera to the first camera of the orbit, positive rising like Create Camera Info's pitch.",
+    "sv": "Lutning från indatakameran till omloppets första kamera. Positiva värden höjer kameran som lutningen i Create Camera Info."
+  },
+  {
+    "path": [
+      "CreateVideo",
+      "inputs",
+      "chroma_subsampling",
+      "tooltip"
+    ],
+    "en": "444 keeps full color resolution, 422 halves horizontal color resolution, and 420 halves both axes. Auto uses the codec default. Unsupported choices use the closest supported mode and print a console warning.",
+    "sv": "444 behåller full färgupplösning, 422 halverar den vågrätt och 420 halverar båda riktningarna. Auto använder kodekens standardvärde. Värden som inte stöds ersätts med närmaste läge och en varning skrivs i konsolen."
+  },
+  {
+    "path": [
+      "CreatifyAurora2AvatarNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "At least 256 pixels on each side, aspect ratio between 1:4 and 4:1. The video keeps the photo's aspect ratio.",
+    "sv": "Minst 256 bildpunkter per sida, bildförhållande mellan 1:4 och 4:1. Videon behåller fotots bildförhållande."
+  },
+  {
+    "path": [
+      "CreatifyAurora2AvatarNode",
+      "inputs",
+      "audio",
+      "tooltip"
+    ],
+    "en": "Speech or song, up to 60 seconds (14 at 2k). Billed per started second.",
+    "sv": "Tal eller sång, upp till 60 sekunder (14 vid 2k). Debiteras per påbörjad sekund."
+  },
+  {
+    "path": [
+      "CreatifyAurora2AvatarNode",
+      "inputs",
+      "text_prompt",
+      "tooltip"
+    ],
+    "en": "Optional: scene, camera, lighting, expression or motion.",
+    "sv": "Valfritt: scen, kamera, ljus, ansiktsuttryck eller rörelse."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3ReferenceVideoNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Refer to references as @Image1, @Video1, @Audio1.",
+    "sv": "Hänvisa till referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3ReferenceVideoNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "auto follows the first reference image, otherwise the first reference video.",
+    "sv": "auto följer den första referensbilden eller annars den första referensvideon."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3ReferenceVideoNode",
+      "inputs",
+      "reference_images",
+      "tooltip"
+    ],
+    "en": "Up to 9 images, referred to in the prompt as @Image1..@Image9 in connection order. At least one image or video is required, 12 references at most in total.",
+    "sv": "Upp till 9 bilder som anges i prompten som {'@'}Image1..{'@'}Image9 i anslutningsordning. Minst en bild eller video krävs, med högst 12 referenser totalt."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3ReferenceVideoNode",
+      "inputs",
+      "reference_videos",
+      "tooltip"
+    ],
+    "en": "Up to 3 videos of at least 1 second, referred to as @Video1..@Video3. Billed for at most 15 seconds of video in total. Their sound is reused when the prompt asks to continue it; a new line in the prompt replaces it.",
+    "sv": "Upp till 3 videor på minst 1 sekund som anges som {'@'}Video1..{'@'}Video3. Högst 15 sekunders video debiteras totalt. Ljudet återanvänds när prompten ber om en fortsättning. En ny replik i prompten ersätter det."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3ReferenceVideoNode",
+      "inputs",
+      "reference_audios",
+      "tooltip"
+    ],
+    "en": "Up to 3 clips, referred to as @Audio1..@Audio3. Speech guides the voice, not the words; instrumental music can become the soundtrack.",
+    "sv": "Upp till 3 klipp som anges som {'@'}Audio1..{'@'}Audio3. Tal styr rösten, inte orden. Instrumental musik kan bli ljudspåret."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3VideoNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "Used without a first frame. With a first frame keep auto: the video follows the frame's ratio.",
+    "sv": "Används utan första bildruta. Med en första bildruta bör auto behållas så att videon följer dess bildförhållande."
+  },
+  {
+    "path": [
+      "CreatifyBorealH3VideoNode",
+      "inputs",
+      "last_frame",
+      "tooltip"
+    ],
+    "en": "Needs a first frame.",
+    "sv": "Kräver en första bildruta."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "clip_vision",
+      "tooltip"
+    ],
+    "en": "DINOv3 ViT-H/16+.",
+    "sv": "DINOv3 ViT-H/16+."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "SDF grid of this stage; use the model of the same resolution. The images are also encoded for the later stages.",
+    "sv": "SDF-rutnät för detta steg. Använd modellen med samma upplösning. Bilderna kodas också för senare steg."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "mesh",
+      "tooltip"
+    ],
+    "en": "The coarse mesh in the orientation of the front image.",
+    "sv": "Det grova nätet i frontbildens orientering."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "front_image",
+      "tooltip"
+    ],
+    "en": "The front image, aligned with the mesh. Clay renders or normal-map images give the most surface detail; detail that is only painted in a colour photo is mostly lost.",
+    "sv": "Frontbilden, inpassad mot nätet. Lergrå renderingar eller normalkartebilder ger mest ytdetaljer. Detaljer som bara målats på ett färgfoto går till stor del förlorade."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "front_mask",
+      "tooltip"
+    ],
+    "en": "Foreground mask, e.g. from Remove Background. Without one the whole image is the subject.",
+    "sv": "Förgrundsmask, exempelvis från Remove Background. Utan mask är hela bilden motivet."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "left_image",
+      "tooltip"
+    ],
+    "en": "The character's left side, seen square on, lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+    "sv": "Figurens vänstra sida rakt från sidan, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "left_mask",
+      "tooltip"
+    ],
+    "en": "Foreground mask of the left image.",
+    "sv": "Förgrundsmask för vänsterbilden."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "back_image",
+      "tooltip"
+    ],
+    "en": "The character's back side, seen square on, lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+    "sv": "Figurens baksida rakt bakifrån, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "back_mask",
+      "tooltip"
+    ],
+    "en": "Foreground mask of the back image.",
+    "sv": "Förgrundsmask för bakbilden."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "right_image",
+      "tooltip"
+    ],
+    "en": "The character's right side, seen square on, lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+    "sv": "Figurens högra sida rakt från sidan, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "right_mask",
+      "tooltip"
+    ],
+    "en": "Foreground mask of the right image.",
+    "sv": "Förgrundsmask för högerbilden."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "top_image",
+      "tooltip"
+    ],
+    "en": "The character's top, seen from straight above with its back at the top of the image, lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+    "sv": "Figurens ovansida rakt uppifrån med ryggen överst i bilden, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "top_mask",
+      "tooltip"
+    ],
+    "en": "Foreground mask of the top image.",
+    "sv": "Förgrundsmask för toppbilden."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "bottom_image",
+      "tooltip"
+    ],
+    "en": "The character's underside, seen from straight below with its back at the top of the image, lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+    "sv": "Figurens undersida rakt underifrån med ryggen överst i bilden, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn."
+  },
+  {
+    "path": [
+      "Direct3DV3Conditioning",
+      "inputs",
+      "bottom_mask",
+      "tooltip"
+    ],
+    "en": "Foreground mask of the bottom image.",
+    "sv": "Förgrundsmask för bottenbilden."
+  },
+  {
+    "path": [
+      "Direct3DV3UpsampleStage",
+      "inputs",
+      "positive",
+      "tooltip"
+    ],
+    "en": "The positive of the previous stage.",
+    "sv": "Den positiva konditioneringen från föregående steg."
+  },
+  {
+    "path": [
+      "Direct3DV3UpsampleStage",
+      "inputs",
+      "samples",
+      "tooltip"
+    ],
+    "en": "The previous stage's sampled latent.",
+    "sv": "Föregående stegs samplade latenta representation."
+  },
+  {
+    "path": [
+      "Direct3DV3UpsampleStage",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "SDF grid of this stage; use the model of the same resolution.",
+    "sv": "SDF-rutnät för detta steg. Använd modellen med samma upplösning."
+  },
+  {
+    "path": [
+      "FishAudioSpeechToText",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "Model to use for speech-to-text.",
+    "sv": "Modell för taligenkänning."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "What to generate, or the edit to make. Refer to references as image 1, image 2, and to boxes as <box_1>, <box_2>.",
+    "sv": "Vad som ska genereras eller vilken redigering som ska göras. Hänvisa till referenser som image 1, image 2 och till rutor som <box_1>, <box_2>."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Optional reference images, up to 10 (9 with a mask). The mask and 'match image 1' apply to image 1.",
+    "sv": "Valfria referensbilder, upp till 10 (9 med mask). Masken och 'match image 1' gäller image 1."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "mode",
+      "tooltip"
+    ],
+    "en": "quality is better at text, many references and fine detail; fast costs less.",
+    "sv": "quality är bättre för text, många referenser och fina detaljer. fast kostar mindre."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "'auto' picks from the prompt or follows a single reference; 'match image 1' keeps image 1's framing.",
+    "sv": "Med 'auto' väljs formatet från prompten eller följer en enda referens. 'match image 1' behåller den första bildens inramning."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "'match image 1' keeps image 1's size, up to 4K.",
+    "sv": "'match image 1' behåller den första bildens storlek, upp till 4K."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "grounding",
+      "tooltip"
+    ],
+    "en": "Let the model search the web for facts and reference images. 'auto' searches when the prompt needs it; 'force' always does.",
+    "sv": "Låt modellen söka på webben efter fakta och referensbilder. 'auto' söker när prompten kräver det och 'force' söker alltid."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "mask",
+      "tooltip"
+    ],
+    "en": "White areas of image 1 may change, black areas stay as they are. Must have image 1's aspect ratio.",
+    "sv": "Vita områden i image 1 får ändras, svarta förblir som de är. Måste ha samma bildförhållande som image 1."
+  },
+  {
+    "path": [
+      "Flux31ImageNode",
+      "inputs",
+      "bounding_boxes",
+      "tooltip"
+    ],
+    "en": "Optional boxes from Create Bounding Boxes that place objects or text. Positions are relative to the output frame. A click places an object at that point, about 10% of the frame.",
+    "sv": "Valfria rutor från Create Bounding Boxes som placerar föremål eller text. Positionerna är relativa till utdatabilden. Ett klick placerar ett föremål där, ungefär 10 % av bildrutan stort."
+  },
+  {
+    "path": [
+      "Flux31ImageToVideoNode",
+      "inputs",
+      "start_frame",
+      "tooltip"
+    ],
+    "en": "The opening frame of the clip.",
+    "sv": "Klippets första bildruta."
+  },
+  {
+    "path": [
+      "Flux31ReferenceToVideoNode",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Reference images, addressed in the prompt as @Image1, @Image2 and so on.",
+    "sv": "Referensbilder som anges i prompten som {'@'}Image1, {'@'}Image2 och så vidare."
+  },
+  {
+    "path": [
+      "Flux31ReferenceToVideoNode",
+      "inputs",
+      "videos",
+      "tooltip"
+    ],
+    "en": "Reference clips, addressed as @Video1, @Video2 and so on. Only the first 20 seconds of each are used.",
+    "sv": "Referensklipp som anges som {'@'}Video1, {'@'}Video2 och så vidare. Bara de första 20 sekunderna av varje klipp används."
+  },
+  {
+    "path": [
+      "Flux31ReferenceToVideoNode",
+      "inputs",
+      "audios",
+      "tooltip"
+    ],
+    "en": "Reference audio of up to 60 seconds each, addressed as @Audio1, @Audio2 and so on.",
+    "sv": "Referensljud på upp till 60 sekunder vardera som anges som {'@'}Audio1, {'@'}Audio2 och så vidare."
+  },
+  {
+    "path": [
+      "Flux31ReferenceToVideoNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "What the clip should show and sound like, and what each reference is for; address them as @Image1, @Video1 and @Audio1. To edit a clip, connect it as a video and say what changes and what stays.",
+    "sv": "Vad klippet ska visa och låta som och vad varje referens används till. Ange dem som {'@'}Image1, {'@'}Video1 och {'@'}Audio1. För att redigera ett klipp ansluter du det som video och anger vad som ska ändras och behållas."
+  },
+  {
+    "path": [
+      "FluxVideoUpscaleNodeV2",
+      "inputs",
+      "target_resolution",
+      "tooltip"
+    ],
+    "en": "2K, 4K and 1080p fit the output inside 2560x1440, 3840x2160 or 1920x1080 (turned for portrait clips). A source too small to fill it at the maximum 3x is upscaled 3x and comes out smaller.",
+    "sv": "2K, 4K och 1080p anpassar utdata till 2560x1440, 3840x2160 respektive 1920x1080, med omvända mått för stående klipp. Om källan är för liten för att fylla måttet vid högst 3 gånger uppskalning skalas den upp 3 gånger och blir mindre."
+  },
+  {
+    "path": [
+      "FluxVideoUpscaleNodeV2",
+      "inputs",
+      "auto_downscale",
+      "tooltip"
+    ],
+    "en": "Downscale sources that are too large instead of rejecting them: above 2560x1440 pixels in area, or above two thirds of the target resolution (the minimum factor is 1.5x). Aspect ratio is preserved.",
+    "sv": "För stora källor skalas ned i stället för att avvisas, över 2560x1440 bildpunkter till ytan eller över två tredjedelar av målupplösningen. Minsta faktor är 1,5. Bildförhållandet bevaras."
+  },
+  {
+    "path": [
+      "GeminiDecisionPickImage",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "The images to choose from, 2 to 64.",
+    "sv": "Bilderna att välja mellan, 2 till 64."
+  },
+  {
+    "path": [
+      "GeminiDecisionScore",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "`result` is true when the score is at least this value. Clean, sharp images score about 7 to 8.5, badly damaged ones about 2 to 5.",
+    "sv": "`result` är sant när betyget är minst detta värde. Rena, skarpa bilder får cirka 7 till 8,5 och svårt skadade bilder cirka 2 till 5."
+  },
+  {
+    "path": [
+      "GeminiDecisionYesNo",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "The answer is yes when the probability of yes is at least this value. Clear yes answers score about 0.97 to 0.99 with gemini-decision-2 and about 0.85 to 0.92 with gemini-decision-1.",
+    "sv": "Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga ja-svar får cirka 0,97 till 0,99 med gemini-decision-2 och cirka 0,85 till 0,92 med gemini-decision-1."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Optional reference images, up to 14.",
+    "sv": "Valfria referensbilder, upp till 14."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Text prompt describing the image to generate or the edits to apply.",
+    "sv": "Textprompt som beskriver bilden som ska genereras eller redigeringarna som ska göras."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "Output size. 'custom' sets exact pixels: width × height at most 2048 × 2048 pixels in total, aspect ratio up to 8:1.",
+    "sv": "Utdatastorlek. 'custom' anger exakta bildpunkter med högst 2048 × 2048 totalt och bildförhållande upp till 8:1."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "background",
+      "tooltip"
+    ],
+    "en": "'transparent' returns images with an alpha channel. 'auto' lets the model decide.",
+    "sv": "'transparent' returnerar bilder med alfakanal. Med 'auto' avgör modellen."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "mask",
+      "tooltip"
+    ],
+    "en": "Paint what should change in image 1 in white, including shadows, and describe only that change. Gray above 50% counts as white, so soft edges have no effect, and the edit can blend slightly past the edge. The output keeps image 1's size, resized into the 512 x 512 to 2048 x 2048 range if needed - resolution is ignored.",
+    "sv": "Måla det som ska ändras i image 1 vitt, inklusive skuggor, och beskriv bara den ändringen. Grått över 50 % räknas som vitt, så mjuka kanter har ingen effekt och redigeringen kan blandas något utanför kanten. Utdata behåller image 1:s storlek, vid behov omskalad till intervallet 512 x 512 till 2048 x 2048. resolution ignoreras."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "system_prompt",
+      "tooltip"
+    ],
+    "en": "Foundational instructions that dictate an AI's behavior. Not sent with a mask: Google's mask edits do not accept a system prompt.",
+    "sv": "Grundläggande instruktioner som styr en AI:s beteende. Skickas inte med en mask eftersom Googles maskredigering inte tar emot en systemprompt."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3",
+      "inputs",
+      "input_detail",
+      "tooltip"
+    ],
+    "en": "How much detail the model reads from each input image. It rarely changes results; higher levels cost slightly more. 'auto' uses Google's default (high). With a mask, image 1 always uses the default.",
+    "sv": "Hur mycket detalj modellen läser från varje indatabild. Det ändrar sällan resultatet och högre nivåer kostar något mer. 'auto' använder Googles standard (high). Med en mask använder image 1 alltid standardvärdet."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3SVG",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Optional designs to convert or reference images, up to 14.",
+    "sv": "Valfria designer att konvertera eller referensbilder, upp till 14."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3SVG",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describe the SVG to create, or the conversion and edits to apply to the input design.",
+    "sv": "Beskriv SVG:n som ska skapas eller konverteringen och redigeringarna som ska tillämpas på indatadesignen."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3SVG",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "Sharpness of the photos embedded in the SVG when zoomed in or printed. Both look the same at normal size.",
+    "sv": "Skärpan hos fotona som bäddats in i SVG:n vid inzoomning eller utskrift. Båda ser likadana ut i normal storlek."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3SVG",
+      "inputs",
+      "thinking_level",
+      "tooltip"
+    ],
+    "en": "Higher levels add more vector detail but take longer and cost more.",
+    "sv": "Högre nivåer ger fler vektordetaljer men tar längre tid och kostar mer."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3SVG",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "Google's own render of the final design.",
+    "sv": "Googles egen rendering av den slutliga designen."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3Upscale",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Each image of a batch is upscaled and billed separately.",
+    "sv": "Varje bild i en batch skalas upp och debiteras separat."
+  },
+  {
+    "path": [
+      "GeminiNanoBanana3Upscale",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "2K: 2x, up to about 4 MP. 4K: 4x for inputs up to about 2 MP, otherwise 2x, up to about 16.7 MP. 8K: 4x, needs an input larger than about 2 MP or with a 4096 px long side. Inputs already at the limit come back at the limit size, which can be smaller than the input.",
+    "sv": "2K ger 2 gånger upp till cirka 4 MP. 4K ger 4 gånger för indata upp till cirka 2 MP, annars 2 gånger upp till cirka 16,7 MP. 8K ger 4 gånger och kräver indata över cirka 2 MP eller med en långsida på 4096 px. Indata som redan når gränsen returneras i gränsstorleken, vilket kan vara mindre än indatan."
+  },
+  {
+    "path": [
+      "GeminiTextToDialog",
+      "inputs",
+      "text",
+      "tooltip"
+    ],
+    "en": "One line per turn as 'Name: text', using the speaker names below, up to 5,000 characters. 'Name (whispering): text' sets a style for that line. Lines without a name continue the previous turn.",
+    "sv": "En rad per replik som 'Namn: text', med talarnas namn nedan, upp till 5 000 tecken. 'Namn (whispering): text' anger en stil för raden. Rader utan namn fortsätter föregående replik."
+  },
+  {
+    "path": [
+      "GeminiTextToSpeech",
+      "inputs",
+      "text",
+      "tooltip"
+    ],
+    "en": "Spoken word for word, up to 5,000 characters. Tags such as <laugh>, <sigh> or <short pause> are performed; directions like 'cheerfully' belong in style, otherwise they are read aloud.",
+    "sv": "Läses upp ordagrant, upp till 5 000 tecken. Taggar som <laugh>, <sigh> eller <short pause> framförs. Anvisningar som 'cheerfully' hör hemma i style, annars läses de upp."
+  },
+  {
+    "path": [
+      "GeminiTextToSpeech",
+      "inputs",
+      "style",
+      "tooltip"
+    ],
+    "en": "How to speak, e.g. 'warm and calm' or 'whispering'. Leave empty for the voice's natural delivery.",
+    "sv": "Hur talet ska framföras, exempelvis 'warm and calm' eller 'whispering'. Lämna tomt för röstens naturliga framförande."
+  },
+  {
+    "path": [
+      "HeyGenAvatar6IdentityToVideoNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "'auto' follows the avatar's source footage.",
+    "sv": "'auto' följer avatarens källmaterial."
+  },
+  {
+    "path": [
+      "HeyGenAvatar6IdentityToVideoNode",
+      "inputs",
+      "motion_prompt",
+      "tooltip"
+    ],
+    "en": "Gestures, expression, posture and camera movement.",
+    "sv": "Gester, ansiktsuttryck, kroppshållning och kamerarörelse."
+  },
+  {
+    "path": [
+      "HeyGenAvatar6IdentityToVideoNode",
+      "inputs",
+      "motion_expressiveness",
+      "tooltip"
+    ],
+    "en": "'less' gives fewer, smaller gestures. The motion prompt takes precedence where they overlap.",
+    "sv": "'less' ger färre och mindre gester. Rörelseprompten har företräde där de överlappar."
+  },
+  {
+    "path": [
+      "HeyGenDecisionChoice",
+      "inputs",
+      "question",
+      "tooltip"
+    ],
+    "en": "The question the options answer. With several inputs, refer to them as image_1, image_2, audio_1 or video_1, for example 'Which season is shown in image_1?'",
+    "sv": "Frågan som alternativen besvarar. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Vilken årstid visas i image_1?'"
+  },
+  {
+    "path": [
+      "HeyGenDecisionScore",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "`result` is true when the score is at least this value. Clean, sharp images score about 7, badly damaged ones about 3 to 5.",
+    "sv": "`result` är sant när betyget är minst detta värde. Rena, skarpa bilder får cirka 7 och svårt skadade bilder cirka 3 till 5."
+  },
+  {
+    "path": [
+      "HeyGenDecisionYesNo",
+      "inputs",
+      "question",
+      "tooltip"
+    ],
+    "en": "A question with a yes or no answer about what is connected. Ask it so that yes is the case you act on. With several inputs, refer to them as image_1, image_2, audio_1 or video_1, for example 'Does image_2 show the same person as image_1?'",
+    "sv": "En ja/nej-fråga om anslutna data. Formulera den så att ja är fallet du vill agera på. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Visar image_2 samma person som image_1?'"
+  },
+  {
+    "path": [
+      "HeyGenDecisionYesNo",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "The answer is yes when the probability of yes is at least this value. Clear answers are close to 0 or 1.",
+    "sv": "Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga svar ligger nära 0 eller 1."
+  },
+  {
+    "path": [
+      "Hi3DImageToModelNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "Flash is fastest and picks its own face count.",
+    "sv": "Flash är snabbast och väljer själv antalet ansikten."
+  },
+  {
+    "path": [
+      "Hi3DImageToReliefNode",
+      "inputs",
+      "width_mm",
+      "tooltip"
+    ],
+    "en": "Width of the whole image, transparent margins included.",
+    "sv": "Hela bildens bredd inklusive genomskinliga marginaler."
+  },
+  {
+    "path": [
+      "Hi3DImageToReliefNode",
+      "inputs",
+      "height_mm",
+      "tooltip"
+    ],
+    "en": "Relief height.",
+    "sv": "Reliefens höjd."
+  },
+  {
+    "path": [
+      "Hi3DImageToReliefNode",
+      "inputs",
+      "background",
+      "tooltip"
+    ],
+    "en": "Remove cuts the relief to the subject's outline; keep builds it on a base plate.",
+    "sv": "Remove skär reliefen efter motivets kontur. Keep bygger den på en bottenplatta."
+  },
+  {
+    "path": [
+      "Hi3DMulticolorModelNode",
+      "inputs",
+      "model_3d",
+      "tooltip"
+    ],
+    "en": "A textured GLB model.",
+    "sv": "En texturerad GLB-modell."
+  },
+  {
+    "path": [
+      "Hi3DMulticolorModelNode",
+      "inputs",
+      "colors",
+      "tooltip"
+    ],
+    "en": "0 uses as many colours as needed.",
+    "sv": "0 använder så många färger som behövs."
+  },
+  {
+    "path": [
+      "Hi3DMulticolorModelNode",
+      "inputs",
+      "format",
+      "tooltip"
+    ],
+    "en": "3MF opens in slicers; it has no preview.",
+    "sv": "3MF öppnas i skivningsprogram. Det saknar förhandsvisning."
+  },
+  {
+    "path": [
+      "Hi3DSplitModelNode",
+      "inputs",
+      "model_3d",
+      "tooltip"
+    ],
+    "en": "GLB, STL or OBJ model up to 200 MB.",
+    "sv": "GLB-, STL- eller OBJ-modell på upp till 200 MB."
+  },
+  {
+    "path": [
+      "Hi3DTextureModelNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "Flash makes a 4096 px texture, Quality 8192 px.",
+    "sv": "Flash ger en textur på 4096 px, Quality på 8192 px."
+  },
+  {
+    "path": [
+      "Ideogram46MagicPrompt",
+      "inputs",
+      "clip",
+      "tooltip"
+    ],
+    "en": "Qwen3-VL-8B with the magic prompt LoRA applied. Encode the caption with the text encoder without the LoRA.",
+    "sv": "Qwen3-VL-8B med LoRA för magiska prompter. Koda bildtexten med textkodaren utan LoRA."
+  },
+  {
+    "path": [
+      "Ideogram46MagicPrompt",
+      "inputs",
+      "temperature",
+      "tooltip"
+    ],
+    "en": "0 is greedy decoding. The defaults are the LoRA's sampling settings.",
+    "sv": "0 ger girig avkodning. Standardvärdena är LoRA-modellens samplingsinställningar."
+  },
+  {
+    "path": [
+      "Ideogram46MagicPrompt",
+      "inputs",
+      "width",
+      "tooltip"
+    ],
+    "en": "Output size, only its aspect ratio is used and only without reference images. Without width and height the magic prompt picks the framing itself, so changing the output size doesn't rerun it.",
+    "sv": "Utdatastorlek. Bara bildförhållandet används och bara utan referensbilder. Utan bredd och höjd väljer den magiska prompten inramningen själv, så en ändrad utdatastorlek kör inte om den."
+  },
+  {
+    "path": [
+      "Ideogram46MagicPrompt",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Reference images, the first is the image being edited. Same order as the ReferenceLatent chain.",
+    "sv": "Referensbilder. Den första är bilden som redigeras. Samma ordning som ReferenceLatent-kedjan."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "The decoded edit.",
+    "sv": "Den avkodade redigeringen."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "reference",
+      "tooltip"
+    ],
+    "en": "The image being edited (the first reference).",
+    "sv": "Bilden som redigeras (den första referensen)."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "change_threshold",
+      "tooltip"
+    ],
+    "en": "Mean RGB difference (0-255), after blurring, from which a pixel counts as changed.",
+    "sv": "Genomsnittlig RGB-skillnad (0–255) efter oskärpa, från vilken en bildpunkt räknas som ändrad."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "blur",
+      "tooltip"
+    ],
+    "en": "Gaussian sigma of the difference before the threshold.",
+    "sv": "Gaussiskt sigma för skillnaden före tröskelvärdet."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "feather",
+      "tooltip"
+    ],
+    "en": "Width in pixels of the blend from the changed areas to the reference.",
+    "sv": "Bredd i bildpunkter på blandningen från ändrade områden till referensen."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "shade_match",
+      "tooltip"
+    ],
+    "en": "Shift the edit's colors to match the reference just outside the changed areas.",
+    "sv": "Justera redigeringens färger så att de matchar referensen strax utanför de ändrade områdena."
+  },
+  {
+    "path": [
+      "Ideogram46Snapback",
+      "inputs",
+      "mask",
+      "tooltip"
+    ],
+    "en": "Areas that always keep the edited pixels.",
+    "sv": "Områden som alltid behåller de redigerade bildpunkterna."
+  },
+  {
+    "path": [
+      "Ideogram4Scheduler",
+      "inputs",
+      "steps",
+      "tooltip"
+    ],
+    "en": "20 for Ideogram 4, 12 for Ideogram 4.6.",
+    "sv": "20 för Ideogram 4, 12 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "Ideogram4Scheduler",
+      "inputs",
+      "mu",
+      "tooltip"
+    ],
+    "en": "0.0 for Ideogram 4, 1.25 for Ideogram 4.6.",
+    "sv": "0,0 för Ideogram 4, 1,25 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "Ideogram4Scheduler",
+      "inputs",
+      "std",
+      "tooltip"
+    ],
+    "en": "1.75 for Ideogram 4, 2.25 for Ideogram 4.6.",
+    "sv": "1,75 för Ideogram 4, 2,25 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "Ideogram4Scheduler",
+      "inputs",
+      "alpha",
+      "tooltip"
+    ],
+    "en": "Resolution shift of the schedule mean: mu + alpha * log(pixels / 512^2). 0.5 for Ideogram 4, 0.25 for Ideogram 4.6.",
+    "sv": "Upplösningens förskjutning av schemats medelvärde: mu + alpha * log(pixels / 512^2). 0,5 för Ideogram 4, 0,25 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "ImageOffset",
+      "inputs",
+      "unit",
+      "tooltip"
+    ],
+    "en": "Offset as a percentage of the image size or in pixels.",
+    "sv": "Förskjutning som procent av bildstorleken eller i bildpunkter."
+  },
+  {
+    "path": [
+      "ImageOffset",
+      "inputs",
+      "repeat_x",
+      "tooltip"
+    ],
+    "en": "Number of copies stitched side by side.",
+    "sv": "Antal kopior som fogas samman i sidled."
+  },
+  {
+    "path": [
+      "ImageOffset",
+      "inputs",
+      "repeat_y",
+      "tooltip"
+    ],
+    "en": "Number of copies stitched top to bottom.",
+    "sv": "Antal kopior som fogas samman uppifrån och ned."
+  },
+  {
+    "path": [
+      "KandinskyImageSRScheduler",
+      "inputs",
+      "scale",
+      "tooltip"
+    ],
+    "en": "The factor the image was upscaled by, 4 for anything larger. Values between 1, 2 and 4 interpolate between the reference levels.",
+    "sv": "Faktorn som bilden skalades upp med, 4 för allt större. Värden mellan 1, 2 och 4 interpolerar mellan referensnivåerna."
+  },
+  {
+    "path": [
+      "KandinskyImageSRScheduler",
+      "inputs",
+      "creativity",
+      "tooltip"
+    ],
+    "en": "Higher generates more new detail. Fractional values interpolate between the reference levels.",
+    "sv": "Högre värden genererar fler nya detaljer. Bråkvärden interpolerar mellan referensnivåerna."
+  },
+  {
+    "path": [
+      "Kling4ImageNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Refer to the reference images as @Image1, @Image2, ...",
+    "sv": "Hänvisa till referensbilderna som {'@'}Image1, {'@'}Image2, ..."
+  },
+  {
+    "path": [
+      "Kling4ImageNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "auto follows the reference images, otherwise the prompt.",
+    "sv": "auto följer referensbilderna eller annars prompten."
+  },
+  {
+    "path": [
+      "Kling4ImageNode",
+      "inputs",
+      "series_amount",
+      "tooltip"
+    ],
+    "en": "Generate a series of related images that keep the same characters and style. auto lets the model choose 2-10 images.",
+    "sv": "Generera en serie relaterade bilder med samma figurer och stil. Med auto väljer modellen 2–10 bilder."
+  },
+  {
+    "path": [
+      "LtxApiVideoAlphaGen",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "At most 3840x2160 in either orientation, short side at least 480. Up to 3072 frames at 1080p, 2800 frames at 1440p and 720 frames at 4K.",
+    "sv": "Högst 3840x2160 i båda riktningarna, kortsidan minst 480. Upp till 3072 bildrutor vid 1080p, 2800 vid 1440p och 720 vid 4K."
+  },
+  {
+    "path": [
+      "LtxApiVideoAlphaGen",
+      "inputs",
+      "mask_count",
+      "tooltip"
+    ],
+    "en": "How many subject masks to send. With 0, LTX mattes the main subject. Start with a mask on frame 0; more masks spread over the clip keep a fast subject tracked.",
+    "sv": "Hur många motivmasker som skickas. Med 0 frilägger LTX huvudmotivet. Börja med en mask på bildruta 0. Fler masker fördelade över klippet hjälper till att följa ett snabbt motiv."
+  },
+  {
+    "path": [
+      "LtxApiVideoCompositing",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "The rough composite: the element already placed over the footage. 20 to 60 fps, up to 20 seconds, at least 448x256 and at most 3840x2176 in either orientation. Up to 761 frames at 1080p, 417 frames at 1440p and 185 frames at 4K.",
+    "sv": "Den grova kompositionen med elementet redan placerat över videon. 20–60 bilder/s, upp till 20 sekunder, minst 448x256 och högst 3840x2176 i båda riktningarna. Upp till 761 bildrutor vid 1080p, 417 vid 1440p och 185 vid 4K."
+  },
+  {
+    "path": [
+      "LtxApiVideoCompositing",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Optional. Describe the finished shot: the pasted element and where it sits, where the light comes from, and the shadows or reflections you want. Naming another object or position makes LTX add one.",
+    "sv": "Valfritt. Beskriv den färdiga bildsekvensen, det inklistrade elementet och dess placering, ljuskällan och önskade skuggor eller reflexer. Om du nämner ett annat föremål eller en annan position lägger LTX till det."
+  },
+  {
+    "path": [
+      "LtxApiVideoLayoutToRender",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "The layout. 20 to 60 fps, up to 385 frames, long side at most 1920, short side at least 512.",
+    "sv": "Layouten. 20–60 bilder/s, upp till 385 bildrutor, långsidan högst 1920 och kortsidan minst 512."
+  },
+  {
+    "path": [
+      "LtxApiVideoLayoutToRender",
+      "inputs",
+      "look",
+      "tooltip"
+    ],
+    "en": "The layout's first frame rendered in the final look, e.g. with an image-edit model. It is center-cropped to the video. A look showing another scene replaces the layout's content.",
+    "sv": "Layoutens första bildruta renderad i slutlig stil, exempelvis med en bildredigeringsmodell. Den beskärs från mitten till videons storlek. En bild med en annan scen ersätter layoutens innehåll."
+  },
+  {
+    "path": [
+      "LtxApiVideoLayoutToRender",
+      "inputs",
+      "keyframes",
+      "tooltip"
+    ],
+    "en": "How many more rendered layout frames to pin to the clip.",
+    "sv": "Hur många ytterligare renderade layoutbildrutor som ska låsas till klippet."
+  },
+  {
+    "path": [
+      "LtxApiVideoLayoutToRender",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describe the render. The look image drives the result, so the default works when it matches the layout. Objects named here can appear even if the layout has none.",
+    "sv": "Beskriv renderingen. Stilbilden styr resultatet, så standardvärdet fungerar när den matchar layouten. Föremål som nämns här kan dyka upp även om de saknas i layouten."
+  },
+  {
+    "path": [
+      "LtxApiVideoReframe",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "Up to 60 seconds and 1800 frames, each side 64-4096 pixels.",
+    "sv": "Upp till 60 sekunder och 1800 bildrutor, 64–4096 bildpunkter per sida."
+  },
+  {
+    "path": [
+      "LtxApiVideoReframe",
+      "inputs",
+      "placement",
+      "tooltip"
+    ],
+    "en": "Where the original video sits in the new frame. The video always fills one side of the frame, so an anchor moves it along the other side only.",
+    "sv": "Var originalvideon placeras i den nya bildrutan. Videon fyller alltid ena sidan av bildrutan, så ankaret flyttar den bara längs den andra sidan."
+  },
+  {
+    "path": [
+      "LtxApiVideoSdrToHdr",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "At most 3840x2160 in either orientation. Up to 273 frames at 1080p, 193 frames at 1440p and 65 frames at 4K.",
+    "sv": "Högst 3840x2160 i båda riktningarna. Upp till 273 bildrutor vid 1080p, 193 vid 1440p och 65 vid 4K."
+  },
+  {
+    "path": [
+      "LtxApiVideoShotEdit",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "20 to 30 fps, up to 241 frames, at most 1920x1080 in either orientation.",
+    "sv": "20–30 bilder/s, upp till 241 bildrutor, högst 1920x1080 i båda riktningarna."
+  },
+  {
+    "path": [
+      "LtxApiVideoShotEdit",
+      "inputs",
+      "stills",
+      "tooltip"
+    ],
+    "en": "How many edited stills to pin to the clip. One at frame 0 is enough for a continuous shot; add one right after each cut and one where a pan reveals new content.",
+    "sv": "Gester, uttryck, hållning och kamerarörelse."
+  },
+  {
+    "path": [
+      "LtxApiVideoShotEdit",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describe the edit. The stills drive the result, so the default works when they show the edit.",
+    "sv": "'less' ger färre och mindre gester. Rörelseprompten har företräde där de överlappar."
+  },
+  {
+    "path": [
+      "LtxApiVideoShotEdit",
+      "inputs",
+      "edit_strength",
+      "tooltip"
+    ],
+    "en": "How firmly the edit holds across the clip. Below about 0.85 edits fade back toward the source; raise it when a relight or restyle fades.",
+    "sv": "Frågan som alternativen besvarar. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Vilken årstid visas i image_1?'"
+  },
+  {
+    "path": [
+      "LtxApiVideoUpscale",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "Short side at least 480 pixels, at most 7680x4320 in either orientation. Up to 2401 frames for 1080p, 601 frames for 4k and 241 frames for 8k.",
+    "sv": "`result` är sant när betyget är minst detta värde. Rena, skarpa bilder får cirka 7 och svårt skadade bilder cirka 3 till 5."
+  },
+  {
+    "path": [
+      "LtxApiVideoUpscale",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "The output is as large as fits in 1920x1080, 3840x2160 or 7680x4320 (turned for portrait videos).",
+    "sv": "En ja/nej-fråga om anslutna data. Formulera den så att ja är fallet du vill agera på. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Visar image_2 samma person som image_1?'"
+  },
+  {
+    "path": [
+      "Magi2ImageToVideoApi",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "auto picks the ratio closest to the first frame. MAGI-2 stretches the frames to the chosen ratio.",
+    "sv": "Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga svar ligger nära 0 eller 1."
+  },
+  {
+    "path": [
+      "Magi2ReferenceToVideoApi",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Refer to references as @Image1, @Video1, @Audio1 (numbered per type, in input order; every image of a batch counts).",
+    "sv": "Flash är snabbast och väljer själv antalet ansikten."
+  },
+  {
+    "path": [
+      "Magi2ReferenceToVideoApi",
+      "inputs",
+      "reference_images",
+      "tooltip"
+    ],
+    "en": "Up to 10 images in total.",
+    "sv": "Hela bildens bredd inklusive genomskinliga marginaler."
+  },
+  {
+    "path": [
+      "MeshyAnimateModelNode",
+      "inputs",
+      "motion_task_id",
+      "tooltip"
+    ],
+    "en": "A Video to Motion clip to play instead of action_id. The rig must be biped.",
+    "sv": "Reliefens höjd."
+  },
+  {
+    "path": [
+      "MeshyEditModelNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "One sentence describing a change of shape: add, remove, enlarge or reshape a part. The whole model may change. For colour or material use Texture Model.",
+    "sv": "Remove skär reliefen efter motivets kontur. Keep bygger den på en bottenplatta."
+  },
+  {
+    "path": [
+      "MeshyEditModelNode",
+      "inputs",
+      "seed",
+      "tooltip"
+    ],
+    "en": "Not sent to Meshy. Change it to run the edit again with the same inputs.",
+    "sv": "En texturerad GLB-modell."
+  },
+  {
+    "path": [
+      "MeshyEditModelNode",
+      "inputs",
+      "meshy_task_id",
+      "tooltip"
+    ],
+    "en": "Task id of an untextured Meshy model: Text to Model, Image or Multi-Image to Model with texture off, or an earlier edit. Textured, Smart Topology and low-poly models are refused. Link either this or model_3d.",
+    "sv": "0 använder så många färger som behövs."
+  },
+  {
+    "path": [
+      "MeshyEditModelNode",
+      "inputs",
+      "model_3d",
+      "tooltip"
+    ],
+    "en": "An untextured, watertight GLB file to edit instead of a task id; Meshy refuses textured files and files with holes. Link either this or meshy_task_id.",
+    "sv": "3MF öppnas i skivningsprogram. Det saknar förhandsvisning."
+  },
+  {
+    "path": [
+      "MeshyEditModelNode",
+      "inputs",
+      "reference_images",
+      "tooltip"
+    ],
+    "en": "Up to 5 images showing what the change should look like.",
+    "sv": "GLB-, STL- eller OBJ-modell på upp till 200 MB."
+  },
+  {
+    "path": [
+      "MeshyEditModelNode",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "Untextured high-poly GLB. Texture Model takes it as is; it is above the rigging limit, so Rig Model refuses it.",
+    "sv": "Flash ger en textur på 4096 px, Quality på 8192 px."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Dark artwork on a light background is raised. Transparency is dropped before upload, so flatten a transparent logo onto a white background first.",
+    "sv": "Qwen3-VL-8B med LoRA för magiska prompter. Koda bildtexten med textkodaren utan LoRA."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "relief_type",
+      "tooltip"
+    ],
+    "en": "low: shallow carving for laser engraving, CNC and plaques. high: deeper carving for 3D-printed pieces.",
+    "sv": "0 ger girig avkodning. Standardvärdena är LoRA-modellens samplingsinställningar."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "size_mm",
+      "tooltip"
+    ],
+    "en": "Length of the photo's longer side on the model, measured flat before any bend.",
+    "sv": "Utdatastorlek. Bara bildförhållandet används och bara utan referensbilder. Utan bredd och höjd väljer den magiska prompten inramningen själv, så en ändrad utdatastorlek kör inte om den."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "carving_mode",
+      "tooltip"
+    ],
+    "en": "emboss raises the nearer parts of the photo, engrave cuts them in.",
+    "sv": "Referensbilder. Den första är bilden som redigeras. Samma ordning som ReferenceLatent-kedjan."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "base",
+      "tooltip"
+    ],
+    "en": "none cuts the background away and builds no plate.",
+    "sv": "Den avkodade redigeringen."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "bend",
+      "tooltip"
+    ],
+    "en": "convex bulges the front outward, concave curves it inward.",
+    "sv": "Bilden som redigeras (den första referensen)."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "seed",
+      "tooltip"
+    ],
+    "en": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed. Change it to request an output that was connected after the last run.",
+    "sv": "Genomsnittlig RGB-skillnad (0–255) efter oskärpa, från vilken en bildpunkt räknas som ändrad."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "mesh_resolution",
+      "tooltip"
+    ],
+    "en": "Mesh points along the photo's longer side. At 1024 the GLB is about 50 MB and the STL about 105 MB, at 2048 about 200 MB and 420 MB; a bend doubles them.",
+    "sv": "Gaussiskt sigma för skillnaden före tröskelvärdet."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "inputs",
+      "color_mapping",
+      "tooltip"
+    ],
+    "en": "Color the GLB, OBJ, FBX and USDZ files with the photo. STL and 3MF stay white.",
+    "sv": "Bredd i bildpunkter på blandningen från ändrade områden till referensen."
+  },
+  {
+    "path": [
+      "MeshyImageToReliefNode",
+      "outputs",
+      "6",
+      "tooltip"
+    ],
+    "en": "Depth map with the full 16-bit range; Save Image (Advanced) writes it as a 16-bit PNG.",
+    "sv": "Justera redigeringens färger så att de matchar referensen strax utanför de ändrade områdena."
+  },
+  {
+    "path": [
+      "MeshyMultiImageToModelNode",
+      "inputs",
+      "ultra_resolution",
+      "tooltip"
+    ],
+    "en": "Resolution of the ultra pass: 2k runs it at 2048³, 4k at 4096³ for the finest surface detail. 4k requires meshy-7.5 or latest. Used only when ultra_mode is enabled.",
+    "sv": "Områden som alltid behåller de redigerade bildpunkterna."
+  },
+  {
+    "path": [
+      "MeshyRiggingCheckNode",
+      "inputs",
+      "meshy_task_id",
+      "tooltip"
+    ],
+    "en": "Task id of a finished Meshy model: Text, Image or Multi-Image to Model, Texture Model or Edit Model output.",
+    "sv": "20 för Ideogram 4, 12 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "MeshyRiggingCheckNode",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "Whether Animate Model can animate the model once it is rigged.",
+    "sv": "0,0 för Ideogram 4, 1,25 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "MeshyRiggingCheckNode",
+      "outputs",
+      "2",
+      "tooltip"
+    ],
+    "en": "biped, quadruped or other. Set animation_type on Rig Model to quadruped when it says so.",
+    "sv": "1,75 för Ideogram 4, 2,25 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "MeshyRiggingCheckNode",
+      "outputs",
+      "3",
+      "tooltip"
+    ],
+    "en": "Why the model cannot be rigged or animated, one reason per line. Empty when it can.",
+    "sv": "Upplösningens förskjutning av schemats medelvärde: mu + alpha * log(pixels / 512^2). 0,5 för Ideogram 4, 0,25 för Ideogram 4.6."
+  },
+  {
+    "path": [
+      "MeshyRigModelNode",
+      "inputs",
+      "animation_type",
+      "tooltip"
+    ],
+    "en": "biped for a humanoid, quadruped for a four-legged animal. Rigging Check tells which one fits.",
+    "sv": "Förskjutning som procent av bildstorleken eller i bildpunkter."
+  },
+  {
+    "path": [
+      "MeshyTextureN1Node",
+      "inputs",
+      "front_view",
+      "tooltip"
+    ],
+    "en": "The view Meshy treats as the front. One image textures the front and leaves the back plain; add back and side views in extra_views for a faithful back.",
+    "sv": "Antal kopior som fogas samman i sidled."
+  },
+  {
+    "path": [
+      "MeshyTextureN1Node",
+      "inputs",
+      "extra_views",
+      "tooltip"
+    ],
+    "en": "Further views of the same object, in any order. Together with front_view at most 4 images.",
+    "sv": "Antal kopior som fogas samman uppifrån och ned."
+  },
+  {
+    "path": [
+      "MeshyTextureNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "Every option textures with meshy-7.",
+    "sv": "Faktorn som bilden skalades upp med, 4 för allt större. Värden mellan 1, 2 och 4 interpolerar mellan referensnivåerna."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "The model to apply context windows to during sampling.",
+    "sv": "Högre värden genererar fler nya detaljer. Bråkvärden interpolerar mellan referensnivåerna."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "context_length",
+      "tooltip"
+    ],
+    "en": "The length of the context window in real frames. Must be 17*n + 5.",
+    "sv": "Hänvisa till referensbilderna som {'@'}Image1, {'@'}Image2, ..."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "context_overlap",
+      "tooltip"
+    ],
+    "en": "The overlap of the context window in real frames. Must be 17*n + 5.",
+    "sv": "auto följer referensbilderna eller annars prompten."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "fuse_method",
+      "tooltip"
+    ],
+    "en": "The method to use to fuse the context windows.",
+    "sv": "Generera en serie relaterade bilder med samma figurer och stil. Med auto väljer modellen 2–10 bilder."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "freenoise",
+      "tooltip"
+    ],
+    "en": "Whether to apply FreeNoise noise shuffling, improves window blending.",
+    "sv": "Högst 3840x2160 i båda riktningarna, kortsidan minst 480. Upp till 3072 bildrutor vid 1080p, 2800 vid 1440p och 720 vid 4K."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "split_conds_to_windows",
+      "tooltip"
+    ],
+    "en": "Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index.",
+    "sv": "Hur många motivmasker som skickas. Med 0 frilägger LTX huvudmotivet. Börja med en mask på bildruta 0. Fler masker fördelade över klippet hjälper till att följa ett snabbt motiv."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "sequential_steps",
+      "tooltip"
+    ],
+    "en": "Steps sampled window by window before the joint finish, each window continuing from the end of the previous one. Keeps long text-to-video shots continuous and replaces FreeNoise; 0 samples every step jointly.",
+    "sv": "Den grova kompositionen med elementet redan placerat över videon. 20–60 bilder/s, upp till 20 sekunder, minst 448x256 och högst 3840x2176 i båda riktningarna. Upp till 761 bildrutor vid 1080p, 417 vid 1440p och 185 vid 4K."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "inputs",
+      "carry_frames",
+      "tooltip"
+    ],
+    "en": "Frames at the end of the previous window that each window keeps fixed during the sequential steps. Must be 17*n + 5; values at or above the overlap keep the whole overlap.",
+    "sv": "Valfritt. Beskriv den färdiga bildsekvensen, det inklistrade elementet och dess placering, ljuskällan och önskade skuggor eller reflexer. Om du nämner ett annat föremål eller en annan position lägger LTX till det."
+  },
+  {
+    "path": [
+      "MiniMaxH3ContextWindows",
+      "outputs",
+      "0",
+      "tooltip"
+    ],
+    "en": "The model with context windows applied during sampling.",
+    "sv": "Layouten. 20–60 bilder/s, upp till 385 bildrutor, långsidan högst 1920 och kortsidan minst 512."
+  },
+  {
+    "path": [
+      "MiniMaxH3ImageConditioning",
+      "inputs",
+      "width",
+      "tooltip"
+    ],
+    "en": "0 uses the width of image_1 after its reference scaling, or 2048 without images. The model is tuned for 2048x2048 pixels of area",
+    "sv": "Layoutens första bildruta renderad i slutlig stil, exempelvis med en bildredigeringsmodell. Den beskärs från mitten till videons storlek. En bild med en annan scen ersätter layoutens innehåll."
+  },
+  {
+    "path": [
+      "MiniMaxH3ImageConditioning",
+      "inputs",
+      "height",
+      "tooltip"
+    ],
+    "en": "0 uses the height of image_1 after its reference scaling, or 2048 without images.",
+    "sv": "Hur många ytterligare renderade layoutbildrutor som ska låsas till klippet."
+  },
+  {
+    "path": [
+      "MiniMaxH3ImageConditioning",
+      "inputs",
+      "vae",
+      "tooltip"
+    ],
+    "en": "The MiniMax-H3-Image VAE. With it the pictures are also anchored as reference latents, without it they only condition the text encoder.",
+    "sv": "Beskriv renderingen. Stilbilden styr resultatet, så standardvärdet fungerar när den matchar layouten. Föremål som nämns här kan dyka upp även om de saknas i layouten."
+  },
+  {
+    "path": [
+      "MinimaxH3ImageNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "With reference images connected, the prompt can be at most 8,000 characters.",
+    "sv": "Upp till 60 sekunder och 1800 bildrutor, 64–4096 bildpunkter per sida."
+  },
+  {
+    "path": [
+      "MinimaxH3ImageNode",
+      "inputs",
+      "size",
+      "tooltip"
+    ],
+    "en": "2K and 4K derive the size from the aspect ratio; custom sets an exact width and height.",
+    "sv": "Var originalvideon placeras i den nya bildrutan. Videon fyller alltid ena sidan av bildrutan, så ankaret flyttar den bara längs den andra sidan."
+  },
+  {
+    "path": [
+      "MinimaxH3ImageNode",
+      "inputs",
+      "enhance_prompt",
+      "tooltip"
+    ],
+    "en": "MiniMax rewrites the prompt into a detailed scene description before generating. Image edits are always enhanced. When off, pick an aspect ratio or a custom size.",
+    "sv": "Högst 3840x2160 i båda riktningarna. Upp till 273 bildrutor vid 1080p, 193 vid 1440p och 65 vid 4K."
+  },
+  {
+    "path": [
+      "MinimaxH3ImageNode",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Optional reference images to edit or combine, referred to in the prompt as @Image1..@Image16 in connection order. Up to 16.",
+    "sv": "20–30 bilder/s, upp till 241 bildrutor, högst 1920x1080 i båda riktningarna."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "What to generate. With bounding boxes, describe the overall scene and style here. Prompt and boxes together work best below 10,000 characters.",
+    "sv": "Hur många redigerade stillbilder som ska låsas till klippet. En vid bildruta 0 räcker för en sammanhängande sekvens. Lägg till en direkt efter varje klipp och en där en panorering visar nytt innehåll."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "SFT renders text more reliably. Base is the model before fine-tuning, with a different look.",
+    "sv": "Beskriv redigeringen. Stillbilderna styr resultatet, så standardvärdet fungerar när de visar redigeringen."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "negative_prompt",
+      "tooltip"
+    ],
+    "en": "What to show less of. Has no effect at guidance scale 1.",
+    "sv": "Hur beständigt redigeringen följer klippet. Under cirka 0,85 tonas redigeringen tillbaka mot källan. Höj värdet om en ljus- eller stiländring tonas bort."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "prompt_enhance",
+      "tooltip"
+    ],
+    "en": "Let MOSS rewrite the prompt with more detail, which helps short prompts most. Results then vary even with the same seed. Not used or charged when bounding boxes are connected.",
+    "sv": "Kortsidan minst 480 bildpunkter, högst 7680x4320 i båda riktningarna. Upp till 2401 bildrutor för 1080p, 601 för 4K och 241 för 8K."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "guidance_scale",
+      "tooltip"
+    ],
+    "en": "How closely to follow the prompt. MOSS recommends 3 to 6, higher for short prompts.",
+    "sv": "Utdata blir så stort som ryms inom 1920x1080, 3840x2160 eller 7680x4320, med omvända mått för stående videor."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "steps",
+      "tooltip"
+    ],
+    "en": "Fewer steps are faster but less detailed. MOSS recommends at least 50.",
+    "sv": "auto väljer bildförhållandet närmast den första bildrutan. MAGI-2 sträcker bildrutorna till valt förhållande."
+  },
+  {
+    "path": [
+      "MossImageNode",
+      "inputs",
+      "bounding_boxes",
+      "tooltip"
+    ],
+    "en": "Optional boxes from Create Bounding Boxes that place objects or text in the image. Positions are relative to the canvas, so give it the image's aspect ratio.",
+    "sv": "Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1, numrerade per typ i indatas ordning. Varje bild i en batch räknas."
+  },
+  {
+    "path": [
+      "OpenAIChatNodeV2",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "The model used to generate the response.",
+    "sv": "Upp till 10 bilder totalt."
+  },
+  {
+    "path": [
+      "OpenModelState",
+      "inputs",
+      "mode",
+      "tooltip"
+    ],
+    "en": "load state continues an existing state or starts empty if missing. create state always starts empty and overwrites the existing state if any.",
+    "sv": "Ett Video to Motion-klipp som spelas i stället för action_id. Riggen måste vara tvåbent."
+  },
+  {
+    "path": [
+      "PatinaMaterialExtractNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Image to extract a texture from.",
+    "sv": "En mening som beskriver en formändring, exempelvis att lägga till, ta bort, förstora eller forma om en del. Hela modellen kan ändras. Använd Texture Model för färg eller material."
+  },
+  {
+    "path": [
+      "PatinaMaterialExtractNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describe which texture to extract from the image (e.g. \"the wall\").",
+    "sv": "Skickas inte till Meshy. Ändra värdet för att köra redigeringen igen med samma indata."
+  },
+  {
+    "path": [
+      "PatinaMaterialExtractNode",
+      "inputs",
+      "strength",
+      "tooltip"
+    ],
+    "en": "How much to transform the input image.",
+    "sv": "Uppgifts-ID för en otexturerad Meshy-modell från Text to Model, Image eller Multi-Image to Model med textur avstängd, eller en tidigare redigering. Texturerade modeller, Smart Topology och modeller med få polygoner avvisas. Anslut antingen detta eller model_3d."
+  },
+  {
+    "path": [
+      "PatinaMaterialNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describe the material/texture to generate.",
+    "sv": "En otexturerad, vattentät GLB-fil att redigera i stället för ett uppgifts-ID. Meshy avvisar texturerade filer och filer med hål. Anslut antingen denna eller meshy_task_id."
+  },
+  {
+    "path": [
+      "PatinaMaterialNode",
+      "inputs",
+      "strength",
+      "tooltip"
+    ],
+    "en": "How much to transform the input image. Only used when an image is provided.",
+    "sv": "Upp till 5 bilder som visar hur ändringen ska se ut."
+  },
+  {
+    "path": [
+      "PatinaMaterialNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Optional source image. Provided alone = img2img; with mask = inpaint.",
+    "sv": "Otexturerad GLB med många polygoner. Texture Model använder den som den är. Den överskrider riggningsgränsen och avvisas därför av Rig Model."
+  },
+  {
+    "path": [
+      "PatinaMaterialNode",
+      "inputs",
+      "mask",
+      "tooltip"
+    ],
+    "en": "Optional inpaint mask (requires image). White = regenerate, black = keep.",
+    "sv": "Mörk grafik på ljus bakgrund höjs. Genomskinlighet tas bort före uppladdning. Lägg därför en genomskinlig logotyp på vit bakgrund först."
+  },
+  {
+    "path": [
+      "PatinaPBRMapsNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Input photograph or render to derive PBR maps from.",
+    "sv": "low ger grund gravyr för lasergravyr, CNC och skyltar. high ger djupare gravyr för 3D-utskrift."
+  },
+  {
+    "path": [
+      "PatinaPBRMapsNode",
+      "inputs",
+      "seed",
+      "tooltip"
+    ],
+    "en": "Seed for reproducible denoising.",
+    "sv": "Fotots längre sida på modellen, mätt plant före eventuell böjning."
+  },
+  {
+    "path": [
+      "PatinaPBRMapsNode",
+      "inputs",
+      "auto_downscale",
+      "tooltip"
+    ],
+    "en": "Automatically downscale an input image whose longest side exceeds 2048px (the model's input limit), preserving aspect ratio; smaller images are left as-is. Disable to raise an error on oversized images instead.",
+    "sv": "emboss höjer fotots närmaste delar, engrave skär in dem."
+  },
+  {
+    "path": [
+      "PH3ImageConditioning",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "With images a short instruction gets \"Edit <Picture 1>. \" in front; an instruction that starts with \"Edit <Picture\" and an edit brief from the prompt upsampler are used as they are.",
+    "sv": "none skär bort bakgrunden och bygger ingen platta."
+  },
+  {
+    "path": [
+      "PH3ImageConditioning",
+      "inputs",
+      "width",
+      "tooltip"
+    ],
+    "en": "0 uses the width of image_1 after scaling, or 2912 without images.",
+    "sv": "convex buktar fram framsidan, concave böjer den inåt."
+  },
+  {
+    "path": [
+      "PH3ImageConditioning",
+      "inputs",
+      "height",
+      "tooltip"
+    ],
+    "en": "0 uses the height of image_1 after scaling, or 2912 without images.",
+    "sv": "Fröet styr om noden ska köras igen. Resultaten är icke-deterministiska oavsett frö. Ändra det för att begära en utdata som anslutits efter förra körningen."
+  },
+  {
+    "path": [
+      "PH3ImageConditioning",
+      "inputs",
+      "vae",
+      "tooltip"
+    ],
+    "en": "The p-h3-image VAE. With it the pictures are also anchored as reference latents, without it they only condition the text encoder.",
+    "sv": "Nätpunkter längs fotots längre sida. Vid 1024 är GLB cirka 50 MB och STL cirka 105 MB, vid 2048 cirka 200 MB och 420 MB. En böjning fördubblar storlekarna."
+  },
+  {
+    "path": [
+      "PikaH3FlexReferenceVideoNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Refer to references as @Image1, @Video1, @Audio1, or as <Picture 1>, <Video 1>, <Audio 1>.",
+    "sv": "Färglägg GLB-, OBJ-, FBX- och USDZ-filerna med fotot. STL och 3MF förblir vita."
+  },
+  {
+    "path": [
+      "PikaH3FlexReferenceVideoNode",
+      "inputs",
+      "reference_video_audio",
+      "tooltip"
+    ],
+    "en": "The sound of connected videos is copied to the output. Turn this off for new ambience or motion transfer with new music. A talking head with no dialogue in the prompt then gets invented speech.",
+    "sv": "Djupkarta med hela 16-bitarsintervallet. Save Image (Advanced) skriver den som en 16-bitars PNG."
+  },
+  {
+    "path": [
+      "PikaH3FlexReferenceVideoNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "auto follows a reference video, otherwise the prompt. Reference images do not affect it.",
+    "sv": "Upplösning för ultrasteget. 2k kör det i 2048³ och 4k i 4096³ för finast ytstruktur. 4k kräver meshy-7.5 eller senare. Används bara när ultra_mode är aktiverat."
+  },
+  {
+    "path": [
+      "PikaH3FlexReferenceVideoNode",
+      "inputs",
+      "reference_images",
+      "tooltip"
+    ],
+    "en": "Up to 9 images, referred to in the prompt as @Image1..@Image9 in connection order. At least one image or video is required.",
+    "sv": "Uppgifts-ID för en färdig Meshy-modell från Text, Image eller Multi-Image to Model, Texture Model eller Edit Model."
+  },
+  {
+    "path": [
+      "PikaH3FlexReferenceVideoNode",
+      "inputs",
+      "reference_videos",
+      "tooltip"
+    ],
+    "en": "Up to 3 videos, referred to in the prompt as @Video1..@Video3 in connection order. 2-15 seconds each, 15 seconds in total. Billed per second.",
+    "sv": "Huruvida Animate Model kan animera modellen när den har riggats."
+  },
+  {
+    "path": [
+      "PikaH3FlexReferenceVideoNode",
+      "inputs",
+      "reference_audios",
+      "tooltip"
+    ],
+    "en": "Up to 3 clips, referred to in the prompt as @Audio1..@Audio3. 2-15 seconds each, 15 seconds in total. When copied to the output, clips play in connection order, ahead of the sound of connected videos, whichever number the prompt names.",
+    "sv": "biped, quadruped eller other. Ange animation_type till quadruped i Rig Model när svaret är det."
+  },
+  {
+    "path": [
+      "PikaH3FlexVideoNode",
+      "inputs",
+      "aspect_ratio",
+      "tooltip"
+    ],
+    "en": "auto follows the first connected frame, otherwise the prompt.",
+    "sv": "Varför modellen inte kan riggas eller animeras, ett skäl per rad. Tomt om det går."
+  },
+  {
+    "path": [
+      "PikaSoundtrackNode",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "Up to 10 minutes.",
+    "sv": "biped för en humanoid, quadruped för ett fyrfotadjur. Rigging Check anger vilket som passar."
+  },
+  {
+    "path": [
+      "PikaSoundtrackNode",
+      "inputs",
+      "instruction",
+      "tooltip"
+    ],
+    "en": "What the audio should be: sound effects, ambience, music or style. Leave empty to derive it from the picture.",
+    "sv": "Vyn som Meshy behandlar som framsida. En bild texturerar framsidan och lämnar baksidan slät. Lägg till bak- och sidovyer i extra_views för en trogen baksida."
+  },
+  {
+    "path": [
+      "PrunaAvatarNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Portrait the video starts from. The video keeps its aspect ratio from 1:2 to 4:1; more extreme images, such as 1:5, are cropped to 9:16 or 16:9.",
+    "sv": "Ytterligare vyer av samma föremål i valfri ordning. Tillsammans med front_view högst 4 bilder."
+  },
+  {
+    "path": [
+      "PrunaAvatarNode",
+      "inputs",
+      "speech",
+      "tooltip"
+    ],
+    "en": "Drive the video with a text-to-speech script or your own audio.",
+    "sv": "Alla alternativ texturerar med meshy-7."
+  },
+  {
+    "path": [
+      "PrunaAvatarNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describes what the video shows. Up to 5000 characters.",
+    "sv": "Modellen som kontextfönstren ska tillämpas på under sampling."
+  },
+  {
+    "path": [
+      "PrunaAvatarNode",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "1080p, 2k and 4k upscale the 768p video. 2k is limited to 150 seconds and 4k to 60 seconds.",
+    "sv": "Kontextfönstrets längd i faktiska bildrutor. Måste vara 17*n + 5."
+  },
+  {
+    "path": [
+      "PrunaAvatarNode",
+      "inputs",
+      "enhance_prompt",
+      "tooltip"
+    ],
+    "en": "Add the motion seen in the portrait, such as background, lights and body movement, to the prompt. Turn it off to use the prompt as written and to reproduce a result exactly with the same seed.",
+    "sv": "Kontextfönstrets överlappning i faktiska bildrutor. Måste vara 17*n + 5."
+  },
+  {
+    "path": [
+      "PrunaAvatarNode",
+      "inputs",
+      "seed",
+      "tooltip"
+    ],
+    "en": "Seed for the generation. The same seed reproduces a result exactly only when enhance_prompt is off.",
+    "sv": "Metoden för att sammanfoga kontextfönstren."
+  },
+  {
+    "path": [
+      "PrunaPVideoUpscaleNode",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "Video to upscale, up to 512 MiB.",
+    "sv": "Huruvida FreeNoise ska blanda bruset, vilket förbättrar övergångarna mellan fönstren."
+  },
+  {
+    "path": [
+      "PrunaPVideoUpscaleNode",
+      "inputs",
+      "target",
+      "tooltip"
+    ],
+    "en": "Output pixel area: 720p about 0.9 megapixels, 1080p 2.1, 2K 3.7, 4K 8.3. A video already this large keeps its size and is only enhanced. Maximum length: 2400, 1200, 600 or 300 frames, about 100, 50, 25 or 12.5 seconds at 24 fps.",
+    "sv": "Huruvida flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex."
+  },
+  {
+    "path": [
+      "PrunaPVideoUpscaleNode",
+      "inputs",
+      "fps",
+      "tooltip"
+    ],
+    "en": "Output frame rate. 'source' keeps the rate of the video, up to 60. A higher rate is interpolated. Output above 30 fps costs twice as much, except with turbo.",
+    "sv": "Steg som samplas fönster för fönster före den gemensamma avslutningen. Varje fönster fortsätter där det förra slutade. Det håller långa text-till-video-sekvenser sammanhängande och ersätter FreeNoise. Med 0 samplas alla steg gemensamt."
+  },
+  {
+    "path": [
+      "PrunaPVideoUpscaleNode",
+      "inputs",
+      "turbo",
+      "tooltip"
+    ],
+    "en": "Faster upscale with softer detail, at a lower price.",
+    "sv": "Bildrutor i slutet av föregående fönster som varje fönster håller fasta under de sekventiella stegen. Måste vara 17*n + 5. Värden som är minst lika stora som överlappningen behåller hela överlappningen."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "subjects",
+      "tooltip"
+    ],
+    "en": "One icon subject per line, up to 9. Subjects must differ from each other; blank lines are ignored.",
+    "sv": "Modellen med kontextfönster tillämpade under sampling."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "Model to draw the set with. Telos reasons more about structure and holds detail better on complex icons, for about the same price.",
+    "sv": "0 använder bredden på image_1 efter referensskalning, eller 2048 utan bilder. Modellen är optimerad för 2048x2048 bildpunkter."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "style_reference_images",
+      "tooltip"
+    ],
+    "en": "Up to 14 existing icons to copy the style from.",
+    "sv": "0 använder höjden på image_1 efter referensskalning, eller 2048 utan bilder."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "style_prompt",
+      "tooltip"
+    ],
+    "en": "The look shared by every icon in the set, such as stroke weight, line ends, corners, colour and how much detail to use.",
+    "sv": "VAE för MiniMax-H3-Image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "style_ref",
+      "tooltip"
+    ],
+    "en": "A saved style id from an earlier run, to draw new subjects in that same style. Takes precedence over the style prompt, reference images and the style widgets below.",
+    "sv": "Med anslutna referensbilder får prompten vara högst 8 000 tecken."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "save_style",
+      "tooltip"
+    ],
+    "en": "Ask Quiver to save this run's style and return its id, so later runs can extend the set. Subject to your Quiver organization's storage policy.",
+    "sv": "2K och 4K härleder storleken från bildförhållandet. custom anger exakt bredd och höjd."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "colors",
+      "tooltip"
+    ],
+    "en": "Comma-separated hex colours the set should be drawn from, such as #0f172a, #f97316. Leave empty to let the model choose.",
+    "sv": "MiniMax skriver om prompten till en detaljerad scenbeskrivning före generering. Bildredigeringar förtydligas alltid. När funktionen är avstängd väljer du bildförhållande eller egen storlek."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "stroke_width",
+      "tooltip"
+    ],
+    "en": "Exact stroke width for every outline, in user units. 0 lets the model choose.",
+    "sv": "Valfria referensbilder att redigera eller kombinera, angivna i prompten som {'@'}Image1..{'@'}Image16 i anslutningsordning. Upp till 16."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "line_cap",
+      "tooltip"
+    ],
+    "en": "How open stroke ends are drawn.",
+    "sv": "Vad som ska genereras. Med begränsningsrutor beskriver du hela scenen och stilen här. Prompt och rutor fungerar bäst under 10 000 tecken tillsammans."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "fill_style",
+      "tooltip"
+    ],
+    "en": "Whether the icons are drawn as outlines or as filled shapes.",
+    "sv": "SFT återger text säkrare. Base är modellen före finjustering och har ett annat utseende."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "width",
+      "tooltip"
+    ],
+    "en": "Width of the output SVG canvas (viewBox), in user units. Set both width and height to control the output size and aspect ratio; leave either at 0 to let the model choose, which usually gives a square canvas.",
+    "sv": "Vad som ska visas mindre av. Har ingen effekt vid vägledningsskala 1."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "inputs",
+      "height",
+      "tooltip"
+    ],
+    "en": "Height of the output SVG canvas (viewBox), in user units. Set both width and height to control the output size and aspect ratio; leave either at 0 to let the model choose, which usually gives a square canvas.",
+    "sv": "Låt MOSS skriva om prompten med fler detaljer, vilket hjälper mest för korta prompter. Resultaten varierar då även med samma frö. Funktionen används inte och debiteras inte när begränsningsrutor är anslutna."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "outputs",
+      "0",
+      "tooltip"
+    ],
+    "en": "One SVG per subject, in the order the subjects were listed.",
+    "sv": "Hur nära prompten ska följas. MOSS rekommenderar 3 till 6, högre för korta prompter."
+  },
+  {
+    "path": [
+      "QuiverIconsNode",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "The saved style id, when save_style asked for one and Quiver saved it. Feed it back into style_ref to add subjects in the same style.",
+    "sv": "Färre steg går snabbare men ger färre detaljer. MOSS rekommenderar minst 50."
+  },
+  {
+    "path": [
+      "RecastProNode",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "Source video, 5 to 45 seconds long, at least 256x256.",
+    "sv": "Valfria rutor från Create Bounding Boxes som placerar föremål eller text i bilden. Positionerna är relativa till bildytan, så ange bildens bildförhållande."
+  },
+  {
+    "path": [
+      "RecastProNode",
+      "inputs",
+      "reference_images",
+      "tooltip"
+    ],
+    "en": "1 to 10 photos of the new person or animal, or of the two new ones, at least 256x256 with an aspect ratio from 0.4 to 2.5. Without a prompt, all photos must show the same one.",
+    "sv": "Modellen som används för att generera svaret."
+  },
+  {
+    "path": [
+      "RecastProNode",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Optional: who becomes whom. Refer to the photos as @Image1, @Image2, ..., e.g. 'Replace the man on the left with @Image1, and the woman with @Image2.' Name every photo or none. At most two people or animals.",
+    "sv": "load state fortsätter ett befintligt tillstånd eller börjar tomt om det saknas. create state börjar alltid tomt och skriver över ett eventuellt befintligt tillstånd."
+  },
+  {
+    "path": [
+      "RecastProNode",
+      "inputs",
+      "keep_original_outfit",
+      "tooltip"
+    ],
+    "en": "On: the new people always keep the clothes of the people they replace. Off: they keep them too unless the prompt asks for the outfit of the photos.",
+    "sv": "Bild att extrahera en textur från."
+  },
+  {
+    "path": [
+      "RecraftVectorizeImageNode",
+      "inputs",
+      "version",
+      "tooltip"
+    ],
+    "en": "v1_pro (Vectorizer Pro) gives cleaner SVGs with smooth curves, straight lines and sharp corners, best for lettering and intricate shapes.",
+    "sv": "Beskriv vilken textur som ska extraheras från bilden, exempelvis \"väggen\"."
+  },
+  {
+    "path": [
+      "RecraftVectorizeImageNode",
+      "inputs",
+      "shape_stacking",
+      "tooltip"
+    ],
+    "en": "hierarchical layers shapes on top of each other; cut_out makes shapes that never overlap, for plotters, vinyl cutters and screen printing.",
+    "sv": "Hur mycket indatabilden ska förändras."
+  },
+  {
+    "path": [
+      "RelayVSRConditioning",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "The low-quality video at its native resolution, the model decides the upscale factor.",
+    "sv": "Beskriv materialet eller texturen som ska genereras."
+  },
+  {
+    "path": [
+      "RemoveBackground",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "Square size the image is resized to before inference. Use the size the model was trained at, e.g. 1024 for BiRefNet and 2048 for BiRefNet_HR.",
+    "sv": "Hur mycket indatabilden ska förändras. Används bara när en bild anges."
+  },
+  {
+    "path": [
+      "RenderMesh",
+      "inputs",
+      "texture",
+      "tooltip"
+    ],
+    "en": "Shown instead of the mesh's own texture, e.g. a Bake Texture From Views output without Apply Texture to Mesh.",
+    "sv": "Valfri källbild. Ensam ger den img2img, med mask ger den inpaint."
+  },
+  {
+    "path": [
+      "Rodin3D_Rigging",
+      "inputs",
+      "skeleton",
+      "tooltip"
+    ],
+    "en": "auto picks the closest skeleton. Choose one yourself to add an animation.",
+    "sv": "Valfri mask för inpaint (kräver bild). Vitt genereras om, svart behålls."
+  },
+  {
+    "path": [
+      "Rodin3D_Rigging",
+      "inputs",
+      "skinning_method",
+      "tooltip"
+    ],
+    "en": "How the surface follows the bones. Try the other one if parts stretch or tear.",
+    "sv": "Indatafoto eller rendering som PBR-kartorna ska härledas från."
+  },
+  {
+    "path": [
+      "Rodin3D_Rigging",
+      "inputs",
+      "rodin_task_id",
+      "tooltip"
+    ],
+    "en": "Task id from a Rodin Gen-2.5 node. Link either this or model_3d.",
+    "sv": "Frö för reproducerbar brusreducering."
+  },
+  {
+    "path": [
+      "Rodin3D_Rigging",
+      "inputs",
+      "model_3d",
+      "tooltip"
+    ],
+    "en": "A GLB, FBX, OBJ, STL or USDZ file of one character, standing upright and facing forward: +Y up and +Z forward, or +Z up and -Y forward for STL. Link either this or rodin_task_id.",
+    "sv": "Skala automatiskt ned en indatabild vars längsta sida överstiger 2048 px, modellens indatagräns, och bevara bildförhållandet. Mindre bilder lämnas som de är. Stäng av för att i stället få ett fel för för stora bilder."
+  },
+  {
+    "path": [
+      "SaveModelState",
+      "outputs",
+      "0",
+      "tooltip"
+    ],
+    "en": "The saved state, for chaining or ending a loop.",
+    "sv": "Med bilder får en kort instruktion prefixet \"Edit <Picture 1>. \". En instruktion som börjar med \"Edit <Picture\" och en redigeringsbeskrivning från promptutökaren används som de är."
+  },
+  {
+    "path": [
+      "SenseNovaConditioning",
+      "inputs",
+      "task",
+      "tooltip"
+    ],
+    "en": "Select the task. Its prompt template and stopping behavior are set automatically.",
+    "sv": "0 använder bredden på image_1 efter skalning, eller 2912 utan bilder."
+  },
+  {
+    "path": [
+      "SenseNovaConditioning",
+      "inputs",
+      "max_tokens",
+      "tooltip"
+    ],
+    "en": "Maximum tokens generated during this call.",
+    "sv": "0 använder höjden på image_1 efter skalning, eller 2912 utan bilder."
+  },
+  {
+    "path": [
+      "SenseNovaConditioning",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "Text generated by this call. Use SenseNova Interleave Decode for the complete result.",
+    "sv": "VAE för p-h3-image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren."
+  },
+  {
+    "path": [
+      "SenseNovaConditioning",
+      "outputs",
+      "2",
+      "tooltip"
+    ],
+    "en": "Updated negative conditioning for interleave and self-correction.",
+    "sv": "Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1 eller som <Picture 1>, <Video 1>, <Audio 1>."
+  },
+  {
+    "path": [
+      "SenseNovaInterleaveDecode",
+      "inputs",
+      "samples",
+      "tooltip"
+    ],
+    "en": "Last KSampler pixel latent, if the loop ended on an image request.",
+    "sv": "Ljudet från anslutna videor kopieras till utdata. Stäng av för nya atmosfärljud eller rörelseöverföring med ny musik. Ett talande huvud utan dialog i prompten får då påhittat tal."
+  },
+  {
+    "path": [
+      "SoniloMusic15",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Describe the song: genre, mood, instruments and vocals. To set the words, add a 'Lyrics:' block with [Verse] / [Chorus] tags; without one, the model writes its own lyrics. Maximum: 2000 characters.",
+    "sv": "auto följer en referensvideo eller annars prompten. Referensbilder påverkar inte värdet."
+  },
+  {
+    "path": [
+      "SoniloMusic15",
+      "inputs",
+      "duration",
+      "tooltip"
+    ],
+    "en": "'auto' fits the song length to the lyrics. A custom length cuts lyrics that do not fit and repeats short ones.",
+    "sv": "Upp till 9 bilder som anges i prompten som {'@'}Image1..{'@'}Image9 i anslutningsordning. Minst en bild eller video krävs."
+  },
+  {
+    "path": [
+      "SplatToMesh",
+      "inputs",
+      "solid",
+      "tooltip"
+    ],
+    "en": "Fill the inside from the gaussians' orientation, for a single closed surface. Off: the raw density contour, which keeps a hidden inner wall behind the surface.",
+    "sv": "Upp till 3 videor som anges i prompten som {'@'}Video1..{'@'}Video3 i anslutningsordning. 2–15 sekunder vardera, totalt 15 sekunder. Debiteras per sekund."
+  },
+  {
+    "path": [
+      "SplatToMesh",
+      "inputs",
+      "fill",
+      "tooltip"
+    ],
+    "en": "Solid only. Cost of closing an opening relative to following the surface. Lower closes larger openings: around 3 seals hollow objects, but also puts lids on cups and collars.",
+    "sv": "Upp till 3 klipp som anges som {'@'}Audio1..{'@'}Audio3. 2–15 sekunder vardera, totalt 15 sekunder. När de kopieras till utdata spelas de i anslutningsordning före ljudet från anslutna videor, oavsett vilket nummer prompten anger."
+  },
+  {
+    "path": [
+      "TencentHunyuan3D36ImageToModelNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Front view.",
+    "sv": "auto följer den första anslutna bildrutan eller annars prompten."
+  },
+  {
+    "path": [
+      "TencentHunyuan3D36TextToModelNode",
+      "inputs",
+      "style",
+      "tooltip"
+    ],
+    "en": "qinghuaci is blue-and-white porcelain.",
+    "sv": "Upp till 10 minuter."
+  },
+  {
+    "path": [
+      "TextEncodeAceMusicFlash",
+      "inputs",
+      "duration",
+      "tooltip"
+    ],
+    "en": "Maximum duration in seconds. The song can finish earlier.",
+    "sv": "Hur ljudet ska vara, exempelvis ljudeffekter, atmosfärljud, musik eller stil. Lämna tomt för att härleda det från bilden."
+  },
+  {
+    "path": [
+      "TextEncodeAceMusicFlash",
+      "inputs",
+      "use_abc",
+      "tooltip"
+    ],
+    "en": "Generate a score here if the ABC input is empty.",
+    "sv": "Porträtt som videon börjar från. Videon behåller bildförhållandet från 1:2 till 4:1. Extremare bilder, exempelvis 1:5, beskärs till 9:16 eller 16:9."
+  },
+  {
+    "path": [
+      "TextEncodeAceMusicFlash",
+      "inputs",
+      "abc",
+      "tooltip"
+    ],
+    "en": "Connect Generate ABC, paste a score, or leave empty for music without a score.",
+    "sv": "Styr videon med ett manus för talsyntes eller eget ljud."
+  },
+  {
+    "path": [
+      "TextEncodeMOSSImageEdit",
+      "inputs",
+      "image_strength",
+      "tooltip"
+    ],
+    "en": "Scales how much the model attends to the images the text encoder sees (ai-toolkit formats, or no VAE): 0 ignores them, 1 is unchanged, above 1 emphasizes them.",
+    "sv": "Beskriver vad videon visar. Upp till 5 000 tecken."
+  },
+  {
+    "path": [
+      "TextEncodeMOSSImageEdit",
+      "inputs",
+      "vae",
+      "tooltip"
+    ],
+    "en": "Encodes the images as reference latents for the edit LoRA.",
+    "sv": "1080p, 2k och 4k skalar upp videon från 768p. 2k är begränsat till 150 sekunder och 4k till 60 sekunder."
+  },
+  {
+    "path": [
+      "TripoSmartUVNode",
+      "inputs",
+      "bake",
+      "tooltip"
+    ],
+    "en": "Bake the existing textures onto the new UV layout. Off skips the bake and returns the model without its colour textures.",
+    "sv": "Lägg till rörelsen i porträttet, exempelvis bakgrund, ljus och kroppsrörelser, i prompten. Stäng av för att använda prompten som den är och reproducera resultatet exakt med samma frö."
+  },
+  {
+    "path": [
+      "TypeSafeJevChoice",
+      "inputs",
+      "options",
+      "tooltip"
+    ],
+    "en": "One option per line. Add an option such as `other` for inputs that fit none of them.",
+    "sv": "Frö för genereringen. Samma frö reproducerar resultatet exakt bara när enhance_prompt är avstängt."
+  },
+  {
+    "path": [
+      "TypeSafeJevPickImage",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "The images to choose from, 2 to 32.",
+    "sv": "Video att skala upp på högst 512 MiB."
+  },
+  {
+    "path": [
+      "TypeSafeJevPickImage",
+      "outputs",
+      "0",
+      "tooltip"
+    ],
+    "en": "Position of the picked image in the batch, starting at 0.",
+    "sv": "Utdatans bildpunktsyta är cirka 0,9 megapixlar vid 720p, 2,1 vid 1080p, 3,7 vid 2K och 8,3 vid 4K. En video som redan är så stor behåller storleken och förbättras bara. Maxlängd 2400, 1200, 600 respektive 300 bildrutor, cirka 100, 50, 25 eller 12,5 sekunder vid 24 bilder/s."
+  },
+  {
+    "path": [
+      "TypeSafeJevScore",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "`result` is true when the score is at least this value.",
+    "sv": "Utdatans bildfrekvens. 'source' behåller videons frekvens upp till 60. Högre frekvens interpoleras. Utdata över 30 bilder/s kostar dubbelt så mycket, utom med turbo."
+  },
+  {
+    "path": [
+      "TypeSafeJevYesNo",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "The answer is yes when the probability of yes is at least this value.",
+    "sv": "Snabbare uppskalning med mjukare detaljer till lägre pris."
+  },
+  {
+    "path": [
+      "UltraTexConditioning",
+      "inputs",
+      "conditioning",
+      "tooltip"
+    ],
+    "en": "Text conditioning; UltraTex was trained with an empty prompt.",
+    "sv": "Ett ikonmotiv per rad, upp till 9. Motiven måste skilja sig åt. Tomma rader ignoreras."
+  },
+  {
+    "path": [
+      "UltraTexConditioning",
+      "inputs",
+      "normals",
+      "tooltip"
+    ],
+    "en": "Render Mesh 'world normal' renders: the 6 canonical views, or the 4 side views.",
+    "sv": "Modellen som ritar uppsättningen. Telos resonerar mer om strukturen och bevarar detaljer bättre i komplexa ikoner till ungefär samma pris."
+  },
+  {
+    "path": [
+      "UltraTexConditioning",
+      "inputs",
+      "masks",
+      "tooltip"
+    ],
+    "en": "Render Mesh masks of the same views.",
+    "sv": "Upp till 14 befintliga ikoner att kopiera stilen från."
+  },
+  {
+    "path": [
+      "UltraTexConditioning",
+      "inputs",
+      "reference",
+      "tooltip"
+    ],
+    "en": "The object as it should look, seen from the front camera's side.",
+    "sv": "Föremålet som det ska se ut från frontkamerans sida."
+  },
+  {
+    "path": [
+      "UltraTexConditioning",
+      "inputs",
+      "extra_views",
+      "tooltip"
+    ],
+    "en": "More references: the object seen from the other views, each tied to its view as the reference is to the front.",
+    "sv": "Fler referenser med föremålet från andra vyer. Varje referens hör till sin vy, precis som frontreferensen hör till fronten."
+  },
+  {
+    "path": [
+      "UltraTexConditioning",
+      "inputs",
+      "reference_mask",
+      "tooltip"
+    ],
+    "en": "Object mask of the reference (white = object)",
+    "sv": "Objektmask för referensen (vitt = objekt)"
+  },
+  {
+    "path": [
+      "VAEComputeDtype",
+      "inputs",
+      "dtype",
+      "tooltip"
+    ],
+    "en": "Default keeps the input VAE's compute dtype.",
+    "sv": "Default behåller indatas VAE-beräkningstyp."
+  },
+  {
+    "path": [
+      "VeedDubbingNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "standard: lower price, mono audio; Spanish is Latin American and Portuguese is Brazilian. pro: regional accents and stereo audio.",
+    "sv": "standard kostar mindre och ger monoljud. Spanska är latinamerikansk och portugisiska brasiliansk. pro ger regionala accenter och stereoljud."
+  },
+  {
+    "path": [
+      "VeedFabric2Node",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Image with a clearly visible face. The video is 16:9, 9:16, 1:1 or close to 3:2 or 2:3; the image is cropped to the nearest of these.",
+    "sv": "Bild med ett tydligt synligt ansikte. Videon är 16:9, 9:16, 1:1 eller nära 3:2 eller 2:3. Bilden beskärs till det närmaste formatet."
+  },
+  {
+    "path": [
+      "VeedFabric2Node",
+      "inputs",
+      "audio",
+      "tooltip"
+    ],
+    "en": "Speech to lip-sync to, 1 to 300 seconds. Sets the video length.",
+    "sv": "Tal att läppsynkronisera till, 1 till 300 sekunder. Bestämmer videons längd."
+  },
+  {
+    "path": [
+      "VeedFabricH3Node",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "Image with a clearly visible face. The video keeps its aspect ratio.",
+    "sv": "Bild med ett tydligt synligt ansikte. Videon behåller bildförhållandet."
+  },
+  {
+    "path": [
+      "VeedFabricH3Node",
+      "inputs",
+      "audio",
+      "tooltip"
+    ],
+    "en": "Speech to lip-sync to, 1 to 14 seconds. Sets the video length.",
+    "sv": "Tal att läppsynkronisera till, 1 till 14 sekunder. Bestämmer videons längd."
+  },
+  {
+    "path": [
+      "VeedFabricH3Node",
+      "inputs",
+      "prompt",
+      "tooltip"
+    ],
+    "en": "Optional. Describe what you want to see: gestures, objects, emotion and one camera move, e.g. 'Lifts the mug, takes a sip, then keeps talking. Static camera.' Don't write the spoken words.",
+    "sv": "Valfritt. Beskriv vad du vill se, exempelvis gester, föremål, känslor och en kamerarörelse. 'Lyfter muggen, tar en klunk och fortsätter sedan tala. Fast kamera.' Skriv inte de talade orden."
+  },
+  {
+    "path": [
+      "VeedFabricH3Node",
+      "inputs",
+      "resolution",
+      "tooltip"
+    ],
+    "en": "Short side of the video. The model renders 768p; 1080p and 2k are upscaled from it.",
+    "sv": "Videons kortsida. Modellen renderar 768p. 1080p och 2k skalas upp från det."
+  },
+  {
+    "path": [
+      "VideoDeflicker",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "Flickering frames, e.g. a video upscaled or processed frame by frame.",
+    "sv": "Bildrutor med flimmer, exempelvis en video som skalats upp eller bearbetats bildruta för bildruta."
+  },
+  {
+    "path": [
+      "VideoDeflicker",
+      "inputs",
+      "strength",
+      "tooltip"
+    ],
+    "en": "How strongly each frame follows its neighbours. Higher removes more flicker and softens more fine detail.",
+    "sv": "Hur starkt varje bildruta följer sina grannar. Högre värden tar bort mer flimmer och mjukar upp fler fina detaljer."
+  },
+  {
+    "path": [
+      "VideoDeflicker",
+      "inputs",
+      "direction",
+      "tooltip"
+    ],
+    "en": "bidirectional averages a forward and a backward pass, which avoids trailing behind motion at twice the time.",
+    "sv": "bidirectional medelvärdesbildar en framåt- och en bakåtpassage. Det undviker eftersläpning vid rörelse men tar dubbelt så lång tid."
+  },
+  {
+    "path": [
+      "VideoDeflicker",
+      "inputs",
+      "threshold",
+      "tooltip"
+    ],
+    "en": "Changes larger than this between a frame and its motion-compensated neighbour count as real and are smoothed less. 0 smooths every change alike.",
+    "sv": "Ändringar större än detta mellan en bildruta och dess rörelsekompenserade granne räknas som verkliga och jämnas ut mindre. 0 jämnar ut alla ändringar lika."
+  },
+  {
+    "path": [
+      "VideoDeflicker",
+      "inputs",
+      "guide",
+      "tooltip"
+    ],
+    "en": "Stable source frames to follow the motion of, at any resolution. Defaults to images, which removes less flicker.",
+    "sv": "Stabila källbildrutor vars rörelse ska följas, i valfri upplösning. Standard är images, vilket tar bort mindre flimmer."
+  },
+  {
+    "path": [
+      "ViggleRemakeNode",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "The driving video, up to 100 MB: 5-16 s for normal and planner, 5-60 s for agent. The output is 24 fps.",
+    "sv": "Källvideo för rörelsen, upp till 100 MB. 5–16 s för normal och planner, 5–60 s för agent. Utdata är 24 bilder/s."
+  },
+  {
+    "path": [
+      "ViggleRemakeNode",
+      "inputs",
+      "mode",
+      "tooltip"
+    ],
+    "en": "planner plans the edit first, about 736p. normal is the cheapest: 480p, one character, and it may restyle the scene. agent lets an AI agent run the whole edit, about 736p, and takes videos up to 60 s.",
+    "sv": "planner planerar redigeringen först, cirka 736p. normal är billigast, 480p med en figur, och kan ändra scenens stil. agent låter en AI-agent göra hela redigeringen, cirka 736p, och tar videor på upp till 60 s."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "The character that replaces the main person in the video. One image.",
+    "sv": "Figuren som ersätter huvudpersonen i videon. En bild."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixNode",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "The motion source. Only the main (front, center) person is replaced; others stay. 0.5-90 s, up to 100 MB.",
+    "sv": "Källa för rörelsen. Bara huvudpersonen längst fram i mitten ersätts. Övriga är kvar. 0,5–90 s, upp till 100 MB."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "V4 keeps the character's proportions and details; V3 slims the character toward human proportions.",
+    "sv": "V4 behåller figurens proportioner och detaljer. V3 gör figuren smalare mot mänskliga proportioner."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixNode",
+      "inputs",
+      "background",
+      "tooltip"
+    ],
+    "en": "original keeps the video's scene; solid paints a flat color behind the character.",
+    "sv": "original behåller videons scen. solid målar en enfärgad bakgrund bakom figuren."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixTransparentNode",
+      "inputs",
+      "image",
+      "tooltip"
+    ],
+    "en": "The character that replaces the main person in the video. One image.",
+    "sv": "Figuren som ersätter huvudpersonen i videon. En bild."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixTransparentNode",
+      "inputs",
+      "video",
+      "tooltip"
+    ],
+    "en": "The motion source. Only the main (front, center) person is replaced; others stay. 0.5-60 s, up to 100 MB.",
+    "sv": "Källa för rörelsen. Bara huvudpersonen längst fram i mitten ersätts. Övriga är kvar. 0,5–60 s, upp till 100 MB."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixTransparentNode",
+      "inputs",
+      "model",
+      "tooltip"
+    ],
+    "en": "V4 keeps the character's proportions and details; V3 slims the character toward human proportions.",
+    "sv": "V4 behåller figurens proportioner och detaljer. V3 gör figuren smalare mot mänskliga proportioner."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixTransparentNode",
+      "outputs",
+      "0",
+      "tooltip"
+    ],
+    "en": "Frames at 25 fps.",
+    "sv": "Bildrutor vid 25 bilder/s."
+  },
+  {
+    "path": [
+      "ViggleVideoRemixTransparentNode",
+      "outputs",
+      "1",
+      "tooltip"
+    ],
+    "en": "1 where the background is. Use Join Image with Alpha and Save WEBM for a transparent video; add Invert Mask before Image Composite Masked.",
+    "sv": "1 där bakgrunden finns. Använd Join Image with Alpha och Save WEBM för en genomskinlig video. Lägg till Invert Mask före Image Composite Masked."
+  },
+  {
+    "path": [
+      "VSRDecode",
+      "inputs",
+      "images",
+      "tooltip"
+    ],
+    "en": "The same low-quality video given to the conditioning node.",
+    "sv": "Samma video med låg kvalitet som gavs till konditioneringsnoden."
+  },
+  {
+    "path": [
+      "VSRDecode",
+      "inputs",
+      "detail",
+      "tooltip"
+    ],
+    "en": "How much of the detail the decoder adds to the bicubic upscale of each frame is kept, 1 is the full model output.",
+    "sv": "Hur mycket av detaljen som avkodaren lägger till i den bikubiska uppskalningen av varje bildruta som behålls. 1 ger modellens fullständiga utdata."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "inputs",
+      "clip",
+      "tooltip"
+    ],
+    "en": "A WeVisOne-VL text encoder.",
+    "sv": "En WeVisOne-VL-textkodare."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "inputs",
+      "task",
+      "tooltip"
+    ],
+    "en": "segmentation: boxes and alpha mattes. detection and point take one label per line.",
+    "sv": "segmentation ger rutor och alfamattor. detection och point tar en etikett per rad."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "inputs",
+      "query",
+      "tooltip"
+    ],
+    "en": "What to find. freeform sends it as the whole prompt.",
+    "sv": "Vad som ska hittas. freeform skickar det som hela prompten."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "inputs",
+      "individual_masks",
+      "tooltip"
+    ],
+    "en": "Output one mask per box, in bboxes order with the frames in sequence, instead of one union per frame.",
+    "sv": "Ge en mask per ruta i bboxes ordning med bildrutorna i följd, i stället för en gemensam mask per bildruta."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "inputs",
+      "bboxes",
+      "tooltip"
+    ],
+    "en": "Reference boxes for visual_prompt.",
+    "sv": "Referensrutor för visual_prompt."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "outputs",
+      "2",
+      "tooltip"
+    ],
+    "en": "Points as JSON [{\"x\", \"y\", \"label\", \"frame\"}] in pixels, for the point and count_point tasks.",
+    "sv": "Punkter som JSON [{'{'}\"x\", \"y\", \"label\", \"frame\"{'}'}] i bildpunkter för uppgifterna point och count_point."
+  },
+  {
+    "path": [
+      "WeVisOneDetect",
+      "outputs",
+      "3",
+      "tooltip"
+    ],
+    "en": "The raw answer.",
+    "sv": "Det råa svaret."
+  },
+  {
+    "path": [
+      "YuE2EncodeAceMusicFlashAudioCodes",
+      "inputs",
+      "clip",
+      "tooltip"
+    ],
+    "en": "CLIP from the YuE2 checkpoint.",
+    "sv": "CLIP från YuE2-kontrollpunkten."
+  },
+  {
+    "path": [
+      "YuE2EncodeAceMusicFlashAudioCodes",
+      "inputs",
+      "conditioning",
+      "tooltip"
+    ],
+    "en": "Conditioning from ACE Music Flash Generate Music.",
+    "sv": "Konditionering från ACE Music Flash Generate Music."
+  }
+]

@@ -1,0 +1,343 @@
+Det UV-uppackade nät som renderades.
+En bild per kamera i kameraordning (Batch Images). Valfri upplösning med renderingens bildförhållande. Högre upplösning ger en skarpare bakning.
+Kvadratisk texturupplösning. 0 ger nätets nuvarande texturstorlek (2048 om det saknar textur). Annars samplas den nuvarande texturen om till detta mått.
+Vyer viktas med cos(vyvinkel)^exponent. Högre värden gynnar den mest rakt framifrån riktade vyn, med skarpare och tydligare skarvar. Lägre värden blandar fler vyer och ger mjukare skarvar.
+Texlar som ingen vy ser får färg från den synliga ytan i stället för nätets egen textur eller vertexfärger. För vyer som ersätter hela texturen.
+Kamerorna som bilderna renderades med, anslutna som i Render Mesh. Sammanfoga riggar med Batch Cameras. Utan kameror används Render Mesh automatiskt inramade frontvy.
+Redigerade områden per vy. Bara maskerade bildpunkter projiceras. En enda mask gäller alla vyer.
+För varje texel, hur rakt framifrån den bästa vyn såg den. 0 betyder osedd. Rendera den som textur från en annan rigg för att se vad de vyerna ännu behöver täcka.
+Upp till 1 000 tecken. Ljudtaggar som (laughs) eller (sighs) framförs och läses inte upp.
+Textens språk. Engelska och kinesiska kan använda båda modellerna. Andra språk använder Breeze TTS 2 Multilingual. En röst låter bäst på sitt eget språk. För ett annat språk kan du använda en kopia från Breeze Voice Localize.
+Ändrar tempot utan att ändra tonhöjden.
+En talare, minst 3 sekunder. Bara de första 60 sekunderna används.
+Beskriv rösten med 3 till 500 tecken, exempelvis ålder, kön, accent, ton och tempo.
+Repliken som den nya rösten läser i förhandsvisningen, upp till 500 tecken. Skriv den på valt språk eftersom rösten skapas från förhandsvisningen.
+Förhandsvisningstextens språk. Engelska och kinesiska kan använda båda modellerna. Andra språk använder Breeze TTS 2 Multilingual.
+Hur nära rösten följer beskrivningen.
+Språket som den nya rösten talar.
+Högre värden förändrar rösten mer.
+Faktor som bildens bredd och höjd multipliceras med. Utdata begränsas till 70 megapixlar.
+Fröet styr de fina detaljer som modellen lägger till. Samma frö och bild ger samma resultat.
+Sänk faktorn om utdata skulle överstiga 70 megapixlar och skala först ned bilder över 16,8 megapixlar.
+Modereringsinställningar
+Slutvideons upplösning.
+Skriv de exakta orden som ska talas eller sjungas inom citattecken. Modellen avvisar prompter utan talade ord, så enbart ljudeffekter eller musik fungerar inte. Beskriv röster, känslor och ljud utanför citattecknen. Hänvisa till röstklipp som {'@'}Audio1, {'@'}Audio2, ... i kontakternas ordning. För en bestämd längd kan du ange tider som [0.0s:5.0s] eller beskriva vad som fyller resten, exempelvis att musiken fortsätter till slutet. Annars kan modellen babbla. Upp till 6 minuter.
+Ökar talhastigheten med positiva värden och sänker den med negativa i det färdiga talet.
+4 sekunder till 6 minuter. Videor större än 1920x1080 skalas ned och utvideon behåller den storleken.
+Skriv de exakta orden som ska talas eller sjungas inom citattecken. Modellen avvisar prompter utan talade ord, så enbart ljudeffekter eller musik fungerar inte. Beskriv röster, känslor och ljud utanför citattecknen. Hänvisa till röstklipp som {'@'}Audio1, {'@'}Audio2, ... i kontakternas ordning. Om någon talar i videon ska du skriva vad personen säger. Personen behåller sin egen röst. Ljudet blir lika långt som videon.
+4 sekunder till 6 minuter med hörbart tal. Videor större än 1920x1080 skalas ned och utvideon behåller den storleken.
+Höjer den dubbade rösten över bakgrundsmusiken.
+Upp till 10 000 tecken. Ljudtaggar som [excited], [whispering], [laughs] eller [sighs] ändrar framförandet från sin position. Det som står inom hakparenteser läses aldrig upp.
+Alla röster kan tala alla språk.
+Anger accent eller dialekt och översätter inte texten. Med auto identifieras den från texten.
+Tar bort Markdown som # och ** så att det inte läses upp.
+SRT med en undertext per mening. Tomt för språk utan undertexter och när ByteDance bara returnerar tider för en del av en lång text.
+Kopplar mediekontakter till taggnamn, till exempel {'{'}"media0":"image2","media1":"image1"{'}'}. Kontakter utan tilldelning använder <image>.
+reinhard_lab matchar medelvärde och spridning i Lab. mkl_lab matchar kovarians i Lab. histogram matchar RGB-histogram. wavelet hämtar låga frekvenser från referensen och behåller fina detaljer. Kräver samma bild som referens. Exempelvis kan indatan före uppskalning användas. source_stats ignoreras.
+Rama in detta nät. Positioner, mål och avstånd räknas från begränsningsboxens mitt i enheter av den omslutande sfärens diameter. Samma inställningar kan därför rama in valfritt nät.
+Första kameran i omloppet. En kameralista ger ett omlopp för varje kamera. Ett nät utgår från en frontkamera som ramar in det.
+Kameror jämnt fördelade längs svepet.
+Total vridning runt målet i girriktningen från Create Camera Info. Hela varv stannar ett steg före första kameran. Andra svep slutar vid sista kameran.
+Total lutning över målet. Positiva värden höjer kameran som lutningen i Create Camera Info. Efter 90 passerar kamerorna över toppen. Hela varv upprepas som girvinkeln.
+Vyer rakt uppifrån och/eller underifrån mot målet, tillagda efter omloppet. Bildens överkant pekar bort från indatakameran.
+Vridning från indatakameran till omloppets första kamera i girriktningen från Create Camera Info.
+Lutning från indatakameran till omloppets första kamera. Positiva värden höjer kameran som lutningen i Create Camera Info.
+444 behåller full färgupplösning, 422 halverar den vågrätt och 420 halverar båda riktningarna. Auto använder kodekens standardvärde. Värden som inte stöds ersätts med närmaste läge och en varning skrivs i konsolen.
+Minst 256 bildpunkter per sida, bildförhållande mellan 1:4 och 4:1. Videon behåller fotots bildförhållande.
+Tal eller sång, upp till 60 sekunder (14 vid 2k). Debiteras per påbörjad sekund.
+Valfritt: scen, kamera, ljus, ansiktsuttryck eller rörelse.
+Hänvisa till referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1.
+auto följer den första referensbilden eller annars den första referensvideon.
+Upp till 9 bilder som anges i prompten som {'@'}Image1..{'@'}Image9 i anslutningsordning. Minst en bild eller video krävs, med högst 12 referenser totalt.
+Upp till 3 videor på minst 1 sekund som anges som {'@'}Video1..{'@'}Video3. Högst 15 sekunders video debiteras totalt. Ljudet återanvänds när prompten ber om en fortsättning. En ny replik i prompten ersätter det.
+Upp till 3 klipp som anges som {'@'}Audio1..{'@'}Audio3. Tal styr rösten, inte orden. Instrumental musik kan bli ljudspåret.
+Används utan första bildruta. Med en första bildruta bör auto behållas så att videon följer dess bildförhållande.
+Kräver en första bildruta.
+DINOv3 ViT-H/16+.
+SDF-rutnät för detta steg. Använd modellen med samma upplösning. Bilderna kodas också för senare steg.
+Det grova nätet i frontbildens orientering.
+Frontbilden, inpassad mot nätet. Lergrå renderingar eller normalkartebilder ger mest ytdetaljer. Detaljer som bara målats på ett färgfoto går till stor del förlorade.
+Förgrundsmask, exempelvis från Remove Background. Utan mask är hela bilden motivet.
+Figurens vänstra sida rakt från sidan, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn.
+Förgrundsmask för vänsterbilden.
+Figurens baksida rakt bakifrån, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn.
+Förgrundsmask för bakbilden.
+Figurens högra sida rakt från sidan, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn.
+Förgrundsmask för högerbilden.
+Figurens ovansida rakt uppifrån med ryggen överst i bilden, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn.
+Förgrundsmask för toppbilden.
+Figurens undersida rakt underifrån med ryggen överst i bilden, belyst som frontbilden. Varje steg förutsäger också nätet från varje extra vy och blandar in det där ytan vetter mot vyn.
+Förgrundsmask för bottenbilden.
+Den positiva konditioneringen från föregående steg.
+Föregående stegs samplade latenta representation.
+SDF-rutnät för detta steg. Använd modellen med samma upplösning.
+Modell för taligenkänning.
+Vad som ska genereras eller vilken redigering som ska göras. Hänvisa till referenser som image 1, image 2 och till rutor som <box_1>, <box_2>.
+Valfria referensbilder, upp till 10 (9 med mask). Masken och 'match image 1' gäller image 1.
+quality är bättre för text, många referenser och fina detaljer. fast kostar mindre.
+Med 'auto' väljs formatet från prompten eller följer en enda referens. 'match image 1' behåller den första bildens inramning.
+'match image 1' behåller den första bildens storlek, upp till 4K.
+Låt modellen söka på webben efter fakta och referensbilder. 'auto' söker när prompten kräver det och 'force' söker alltid.
+Vita områden i image 1 får ändras, svarta förblir som de är. Måste ha samma bildförhållande som image 1.
+Valfria rutor från Create Bounding Boxes som placerar föremål eller text. Positionerna är relativa till utdatabilden. Ett klick placerar ett föremål där, ungefär 10 % av bildrutan stort.
+Klippets första bildruta.
+Referensbilder som anges i prompten som {'@'}Image1, {'@'}Image2 och så vidare.
+Referensklipp som anges som {'@'}Video1, {'@'}Video2 och så vidare. Bara de första 20 sekunderna av varje klipp används.
+Referensljud på upp till 60 sekunder vardera som anges som {'@'}Audio1, {'@'}Audio2 och så vidare.
+Vad klippet ska visa och låta som och vad varje referens används till. Ange dem som {'@'}Image1, {'@'}Video1 och {'@'}Audio1. För att redigera ett klipp ansluter du det som video och anger vad som ska ändras och behållas.
+2K, 4K och 1080p anpassar utdata till 2560x1440, 3840x2160 respektive 1920x1080, med omvända mått för stående klipp. Om källan är för liten för att fylla måttet vid högst 3 gånger uppskalning skalas den upp 3 gånger och blir mindre.
+För stora källor skalas ned i stället för att avvisas, över 2560x1440 bildpunkter till ytan eller över två tredjedelar av målupplösningen. Minsta faktor är 1,5. Bildförhållandet bevaras.
+Bilderna att välja mellan, 2 till 64.
+`result` är sant när betyget är minst detta värde. Rena, skarpa bilder får cirka 7 till 8,5 och svårt skadade bilder cirka 2 till 5.
+Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga ja-svar får cirka 0,97 till 0,99 med gemini-decision-2 och cirka 0,85 till 0,92 med gemini-decision-1.
+Valfria referensbilder, upp till 14.
+Textprompt som beskriver bilden som ska genereras eller redigeringarna som ska göras.
+Utdatastorlek. 'custom' anger exakta bildpunkter med högst 2048 × 2048 totalt och bildförhållande upp till 8:1.
+'transparent' returnerar bilder med alfakanal. Med 'auto' avgör modellen.
+Måla det som ska ändras i image 1 vitt, inklusive skuggor, och beskriv bara den ändringen. Grått över 50 % räknas som vitt, så mjuka kanter har ingen effekt och redigeringen kan blandas något utanför kanten. Utdata behåller image 1:s storlek, vid behov omskalad till intervallet 512 x 512 till 2048 x 2048. resolution ignoreras.
+Grundläggande instruktioner som styr en AI:s beteende. Skickas inte med en mask eftersom Googles maskredigering inte tar emot en systemprompt.
+Hur mycket detalj modellen läser från varje indatabild. Det ändrar sällan resultatet och högre nivåer kostar något mer. 'auto' använder Googles standard (high). Med en mask använder image 1 alltid standardvärdet.
+Valfria designer att konvertera eller referensbilder, upp till 14.
+Beskriv SVG:n som ska skapas eller konverteringen och redigeringarna som ska tillämpas på indatadesignen.
+Skärpan hos fotona som bäddats in i SVG:n vid inzoomning eller utskrift. Båda ser likadana ut i normal storlek.
+Högre nivåer ger fler vektordetaljer men tar längre tid och kostar mer.
+Googles egen rendering av den slutliga designen.
+Varje bild i en batch skalas upp och debiteras separat.
+2K ger 2 gånger upp till cirka 4 MP. 4K ger 4 gånger för indata upp till cirka 2 MP, annars 2 gånger upp till cirka 16,7 MP. 8K ger 4 gånger och kräver indata över cirka 2 MP eller med en långsida på 4096 px. Indata som redan når gränsen returneras i gränsstorleken, vilket kan vara mindre än indatan.
+En rad per replik som 'Namn: text', med talarnas namn nedan, upp till 5 000 tecken. 'Namn (whispering): text' anger en stil för raden. Rader utan namn fortsätter föregående replik.
+Läses upp ordagrant, upp till 5 000 tecken. Taggar som <laugh>, <sigh> eller <short pause> framförs. Anvisningar som 'cheerfully' hör hemma i style, annars läses de upp.
+Hur talet ska framföras, exempelvis 'warm and calm' eller 'whispering'. Lämna tomt för röstens naturliga framförande.
+'auto' följer avatarens källmaterial.
+Gester, ansiktsuttryck, kroppshållning och kamerarörelse.
+'less' ger färre och mindre gester. Rörelseprompten har företräde där de överlappar.
+Frågan som alternativen besvarar. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Vilken årstid visas i image_1?'
+`result` är sant när betyget är minst detta värde. Rena, skarpa bilder får cirka 7 och svårt skadade bilder cirka 3 till 5.
+En ja/nej-fråga om anslutna data. Formulera den så att ja är fallet du vill agera på. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Visar image_2 samma person som image_1?'
+Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga svar ligger nära 0 eller 1.
+Flash är snabbast och väljer själv antalet ansikten.
+Hela bildens bredd inklusive genomskinliga marginaler.
+Reliefens höjd.
+Remove skär reliefen efter motivets kontur. Keep bygger den på en bottenplatta.
+En texturerad GLB-modell.
+0 använder så många färger som behövs.
+3MF öppnas i skivningsprogram. Det saknar förhandsvisning.
+GLB-, STL- eller OBJ-modell på upp till 200 MB.
+Flash ger en textur på 4096 px, Quality på 8192 px.
+Qwen3-VL-8B med LoRA för magiska prompter. Koda bildtexten med textkodaren utan LoRA.
+0 ger girig avkodning. Standardvärdena är LoRA-modellens samplingsinställningar.
+Utdatastorlek. Bara bildförhållandet används och bara utan referensbilder. Utan bredd och höjd väljer den magiska prompten inramningen själv, så en ändrad utdatastorlek kör inte om den.
+Referensbilder. Den första är bilden som redigeras. Samma ordning som ReferenceLatent-kedjan.
+Den avkodade redigeringen.
+Bilden som redigeras (den första referensen).
+Genomsnittlig RGB-skillnad (0–255) efter oskärpa, från vilken en bildpunkt räknas som ändrad.
+Gaussiskt sigma för skillnaden före tröskelvärdet.
+Bredd i bildpunkter på blandningen från ändrade områden till referensen.
+Justera redigeringens färger så att de matchar referensen strax utanför de ändrade områdena.
+Områden som alltid behåller de redigerade bildpunkterna.
+20 för Ideogram 4, 12 för Ideogram 4.6.
+0,0 för Ideogram 4, 1,25 för Ideogram 4.6.
+1,75 för Ideogram 4, 2,25 för Ideogram 4.6.
+Upplösningens förskjutning av schemats medelvärde: mu + alpha * log(pixels / 512^2). 0,5 för Ideogram 4, 0,25 för Ideogram 4.6.
+Förskjutning som procent av bildstorleken eller i bildpunkter.
+Antal kopior som fogas samman i sidled.
+Antal kopior som fogas samman uppifrån och ned.
+Faktorn som bilden skalades upp med, 4 för allt större. Värden mellan 1, 2 och 4 interpolerar mellan referensnivåerna.
+Högre värden genererar fler nya detaljer. Bråkvärden interpolerar mellan referensnivåerna.
+Hänvisa till referensbilderna som {'@'}Image1, {'@'}Image2, ...
+auto följer referensbilderna eller annars prompten.
+Generera en serie relaterade bilder med samma figurer och stil. Med auto väljer modellen 2–10 bilder.
+Högst 3840x2160 i båda riktningarna, kortsidan minst 480. Upp till 3072 bildrutor vid 1080p, 2800 vid 1440p och 720 vid 4K.
+Hur många motivmasker som skickas. Med 0 frilägger LTX huvudmotivet. Börja med en mask på bildruta 0. Fler masker fördelade över klippet hjälper till att följa ett snabbt motiv.
+Den grova kompositionen med elementet redan placerat över videon. 20–60 bilder/s, upp till 20 sekunder, minst 448x256 och högst 3840x2176 i båda riktningarna. Upp till 761 bildrutor vid 1080p, 417 vid 1440p och 185 vid 4K.
+Valfritt. Beskriv den färdiga bildsekvensen, det inklistrade elementet och dess placering, ljuskällan och önskade skuggor eller reflexer. Om du nämner ett annat föremål eller en annan position lägger LTX till det.
+Layouten. 20–60 bilder/s, upp till 385 bildrutor, långsidan högst 1920 och kortsidan minst 512.
+Layoutens första bildruta renderad i slutlig stil, exempelvis med en bildredigeringsmodell. Den beskärs från mitten till videons storlek. En bild med en annan scen ersätter layoutens innehåll.
+Hur många ytterligare renderade layoutbildrutor som ska låsas till klippet.
+Beskriv renderingen. Stilbilden styr resultatet, så standardvärdet fungerar när den matchar layouten. Föremål som nämns här kan dyka upp även om de saknas i layouten.
+Upp till 60 sekunder och 1800 bildrutor, 64–4096 bildpunkter per sida.
+Var originalvideon placeras i den nya bildrutan. Videon fyller alltid ena sidan av bildrutan, så ankaret flyttar den bara längs den andra sidan.
+Högst 3840x2160 i båda riktningarna. Upp till 273 bildrutor vid 1080p, 193 vid 1440p och 65 vid 4K.
+20–30 bilder/s, upp till 241 bildrutor, högst 1920x1080 i båda riktningarna.
+Gester, uttryck, hållning och kamerarörelse.
+'less' ger färre och mindre gester. Rörelseprompten har företräde där de överlappar.
+Frågan som alternativen besvarar. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Vilken årstid visas i image_1?'
+`result` är sant när betyget är minst detta värde. Rena, skarpa bilder får cirka 7 och svårt skadade bilder cirka 3 till 5.
+En ja/nej-fråga om anslutna data. Formulera den så att ja är fallet du vill agera på. Vid flera indata hänvisar du till dem som image_1, image_2, audio_1 eller video_1, exempelvis 'Visar image_2 samma person som image_1?'
+Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga svar ligger nära 0 eller 1.
+Flash är snabbast och väljer själv antalet ansikten.
+Hela bildens bredd inklusive genomskinliga marginaler.
+Reliefens höjd.
+Remove skär reliefen efter motivets kontur. Keep bygger den på en bottenplatta.
+En texturerad GLB-modell.
+0 använder så många färger som behövs.
+3MF öppnas i skivningsprogram. Det saknar förhandsvisning.
+GLB-, STL- eller OBJ-modell på upp till 200 MB.
+Flash ger en textur på 4096 px, Quality på 8192 px.
+Qwen3-VL-8B med LoRA för magiska prompter. Koda bildtexten med textkodaren utan LoRA.
+0 ger girig avkodning. Standardvärdena är LoRA-modellens samplingsinställningar.
+Utdatastorlek. Bara bildförhållandet används och bara utan referensbilder. Utan bredd och höjd väljer den magiska prompten inramningen själv, så en ändrad utdatastorlek kör inte om den.
+Referensbilder. Den första är bilden som redigeras. Samma ordning som ReferenceLatent-kedjan.
+Den avkodade redigeringen.
+Bilden som redigeras (den första referensen).
+Genomsnittlig RGB-skillnad (0–255) efter oskärpa, från vilken en bildpunkt räknas som ändrad.
+Gaussiskt sigma för skillnaden före tröskelvärdet.
+Bredd i bildpunkter på blandningen från ändrade områden till referensen.
+Justera redigeringens färger så att de matchar referensen strax utanför de ändrade områdena.
+Områden som alltid behåller de redigerade bildpunkterna.
+20 för Ideogram 4, 12 för Ideogram 4.6.
+0,0 för Ideogram 4, 1,25 för Ideogram 4.6.
+1,75 för Ideogram 4, 2,25 för Ideogram 4.6.
+Upplösningens förskjutning av schemats medelvärde: mu + alpha * log(pixels / 512^2). 0,5 för Ideogram 4, 0,25 för Ideogram 4.6.
+Förskjutning som procent av bildstorleken eller i bildpunkter.
+Antal kopior som fogas samman i sidled.
+Antal kopior som fogas samman uppifrån och ned.
+Faktorn som bilden skalades upp med, 4 för allt större. Värden mellan 1, 2 och 4 interpolerar mellan referensnivåerna.
+Högre värden genererar fler nya detaljer. Bråkvärden interpolerar mellan referensnivåerna.
+Hänvisa till referensbilderna som {'@'}Image1, {'@'}Image2, ...
+auto följer referensbilderna eller annars prompten.
+Generera en serie relaterade bilder med samma figurer och stil. Med auto väljer modellen 2–10 bilder.
+Högst 3840x2160 i båda riktningarna, kortsidan minst 480. Upp till 3072 bildrutor vid 1080p, 2800 vid 1440p och 720 vid 4K.
+Hur många motivmasker som skickas. Med 0 frilägger LTX huvudmotivet. Börja med en mask på bildruta 0. Fler masker fördelade över klippet hjälper till att följa ett snabbt motiv.
+Den grova kompositionen med elementet redan placerat över videon. 20–60 bilder/s, upp till 20 sekunder, minst 448x256 och högst 3840x2176 i båda riktningarna. Upp till 761 bildrutor vid 1080p, 417 vid 1440p och 185 vid 4K.
+Valfritt. Beskriv den färdiga bildsekvensen, det inklistrade elementet och dess placering, ljuskällan och önskade skuggor eller reflexer. Om du nämner ett annat föremål eller en annan position lägger LTX till det.
+Layouten. 20–60 bilder/s, upp till 385 bildrutor, långsidan högst 1920 och kortsidan minst 512.
+Layoutens första bildruta renderad i slutlig stil, exempelvis med en bildredigeringsmodell. Den beskärs från mitten till videons storlek. En bild med en annan scen ersätter layoutens innehåll.
+Hur många ytterligare renderade layoutbildrutor som ska låsas till klippet.
+Beskriv renderingen. Stilbilden styr resultatet, så standardvärdet fungerar när den matchar layouten. Föremål som nämns här kan dyka upp även om de saknas i layouten.
+Upp till 60 sekunder och 1800 bildrutor, 64–4096 bildpunkter per sida.
+Var originalvideon placeras i den nya bildrutan. Videon fyller alltid ena sidan av bildrutan, så ankaret flyttar den bara längs den andra sidan.
+Högst 3840x2160 i båda riktningarna. Upp till 273 bildrutor vid 1080p, 193 vid 1440p och 65 vid 4K.
+20–30 bilder/s, upp till 241 bildrutor, högst 1920x1080 i båda riktningarna.
+Hur många redigerade stillbilder som ska låsas till klippet. En vid bildruta 0 räcker för en sammanhängande sekvens. Lägg till en direkt efter varje klipp och en där en panorering visar nytt innehåll.
+Beskriv redigeringen. Stillbilderna styr resultatet, så standardvärdet fungerar när de visar redigeringen.
+Hur beständigt redigeringen följer klippet. Under cirka 0,85 tonas redigeringen tillbaka mot källan. Höj värdet om en ljus- eller stiländring tonas bort.
+Kortsidan minst 480 bildpunkter, högst 7680x4320 i båda riktningarna. Upp till 2401 bildrutor för 1080p, 601 för 4K och 241 för 8K.
+Utdata blir så stort som ryms inom 1920x1080, 3840x2160 eller 7680x4320, med omvända mått för stående videor.
+auto väljer bildförhållandet närmast den första bildrutan. MAGI-2 sträcker bildrutorna till valt förhållande.
+Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1, numrerade per typ i indatas ordning. Varje bild i en batch räknas.
+Upp till 10 bilder totalt.
+Ett Video to Motion-klipp som spelas i stället för action_id. Riggen måste vara tvåbent.
+En mening som beskriver en formändring, exempelvis att lägga till, ta bort, förstora eller forma om en del. Hela modellen kan ändras. Använd Texture Model för färg eller material.
+Skickas inte till Meshy. Ändra värdet för att köra redigeringen igen med samma indata.
+Uppgifts-ID för en otexturerad Meshy-modell från Text to Model, Image eller Multi-Image to Model med textur avstängd, eller en tidigare redigering. Texturerade modeller, Smart Topology och modeller med få polygoner avvisas. Anslut antingen detta eller model_3d.
+En otexturerad, vattentät GLB-fil att redigera i stället för ett uppgifts-ID. Meshy avvisar texturerade filer och filer med hål. Anslut antingen denna eller meshy_task_id.
+Upp till 5 bilder som visar hur ändringen ska se ut.
+Otexturerad GLB med många polygoner. Texture Model använder den som den är. Den överskrider riggningsgränsen och avvisas därför av Rig Model.
+Mörk grafik på ljus bakgrund höjs. Genomskinlighet tas bort före uppladdning. Lägg därför en genomskinlig logotyp på vit bakgrund först.
+low ger grund gravyr för lasergravyr, CNC och skyltar. high ger djupare gravyr för 3D-utskrift.
+Fotots längre sida på modellen, mätt plant före eventuell böjning.
+emboss höjer fotots närmaste delar, engrave skär in dem.
+none skär bort bakgrunden och bygger ingen platta.
+convex buktar fram framsidan, concave böjer den inåt.
+Fröet styr om noden ska köras igen. Resultaten är icke-deterministiska oavsett frö. Ändra det för att begära en utdata som anslutits efter förra körningen.
+Nätpunkter längs fotots längre sida. Vid 1024 är GLB cirka 50 MB och STL cirka 105 MB, vid 2048 cirka 200 MB och 420 MB. En böjning fördubblar storlekarna.
+Färglägg GLB-, OBJ-, FBX- och USDZ-filerna med fotot. STL och 3MF förblir vita.
+Djupkarta med hela 16-bitarsintervallet. Save Image (Advanced) skriver den som en 16-bitars PNG.
+Upplösning för ultrasteget. 2k kör det i 2048³ och 4k i 4096³ för finast ytstruktur. 4k kräver meshy-7.5 eller senare. Används bara när ultra_mode är aktiverat.
+Uppgifts-ID för en färdig Meshy-modell från Text, Image eller Multi-Image to Model, Texture Model eller Edit Model.
+Huruvida Animate Model kan animera modellen när den har riggats.
+biped, quadruped eller other. Ange animation_type till quadruped i Rig Model när svaret är det.
+Varför modellen inte kan riggas eller animeras, ett skäl per rad. Tomt om det går.
+biped för en humanoid, quadruped för ett fyrfotadjur. Rigging Check anger vilket som passar.
+Vyn som Meshy behandlar som framsida. En bild texturerar framsidan och lämnar baksidan slät. Lägg till bak- och sidovyer i extra_views för en trogen baksida.
+Ytterligare vyer av samma föremål i valfri ordning. Tillsammans med front_view högst 4 bilder.
+Alla alternativ texturerar med meshy-7.
+Modellen som kontextfönstren ska tillämpas på under sampling.
+Kontextfönstrets längd i faktiska bildrutor. Måste vara 17*n + 5.
+Kontextfönstrets överlappning i faktiska bildrutor. Måste vara 17*n + 5.
+Metoden för att sammanfoga kontextfönstren.
+Huruvida FreeNoise ska blanda bruset, vilket förbättrar övergångarna mellan fönstren.
+Huruvida flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex.
+Steg som samplas fönster för fönster före den gemensamma avslutningen. Varje fönster fortsätter där det förra slutade. Det håller långa text-till-video-sekvenser sammanhängande och ersätter FreeNoise. Med 0 samplas alla steg gemensamt.
+Bildrutor i slutet av föregående fönster som varje fönster håller fasta under de sekventiella stegen. Måste vara 17*n + 5. Värden som är minst lika stora som överlappningen behåller hela överlappningen.
+Modellen med kontextfönster tillämpade under sampling.
+0 använder bredden på image_1 efter referensskalning, eller 2048 utan bilder. Modellen är optimerad för 2048x2048 bildpunkter.
+0 använder höjden på image_1 efter referensskalning, eller 2048 utan bilder.
+VAE för MiniMax-H3-Image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren.
+Med anslutna referensbilder får prompten vara högst 8 000 tecken.
+2K och 4K härleder storleken från bildförhållandet. custom anger exakt bredd och höjd.
+MiniMax skriver om prompten till en detaljerad scenbeskrivning före generering. Bildredigeringar förtydligas alltid. När funktionen är avstängd väljer du bildförhållande eller egen storlek.
+Valfria referensbilder att redigera eller kombinera, angivna i prompten som {'@'}Image1..{'@'}Image16 i anslutningsordning. Upp till 16.
+Vad som ska genereras. Med begränsningsrutor beskriver du hela scenen och stilen här. Prompt och rutor fungerar bäst under 10 000 tecken tillsammans.
+SFT återger text säkrare. Base är modellen före finjustering och har ett annat utseende.
+Vad som ska visas mindre av. Har ingen effekt vid vägledningsskala 1.
+Låt MOSS skriva om prompten med fler detaljer, vilket hjälper mest för korta prompter. Resultaten varierar då även med samma frö. Funktionen används inte och debiteras inte när begränsningsrutor är anslutna.
+Hur nära prompten ska följas. MOSS rekommenderar 3 till 6, högre för korta prompter.
+Färre steg går snabbare men ger färre detaljer. MOSS rekommenderar minst 50.
+Valfria rutor från Create Bounding Boxes som placerar föremål eller text i bilden. Positionerna är relativa till bildytan, så ange bildens bildförhållande.
+Modellen som används för att generera svaret.
+load state fortsätter ett befintligt tillstånd eller börjar tomt om det saknas. create state börjar alltid tomt och skriver över ett eventuellt befintligt tillstånd.
+Bild att extrahera en textur från.
+Beskriv vilken textur som ska extraheras från bilden, exempelvis "väggen".
+Hur mycket indatabilden ska förändras.
+Beskriv materialet eller texturen som ska genereras.
+Hur mycket indatabilden ska förändras. Används bara när en bild anges.
+Valfri källbild. Ensam ger den img2img, med mask ger den inpaint.
+Valfri mask för inpaint (kräver bild). Vitt genereras om, svart behålls.
+Indatafoto eller rendering som PBR-kartorna ska härledas från.
+Frö för reproducerbar brusreducering.
+Skala automatiskt ned en indatabild vars längsta sida överstiger 2048 px, modellens indatagräns, och bevara bildförhållandet. Mindre bilder lämnas som de är. Stäng av för att i stället få ett fel för för stora bilder.
+Med bilder får en kort instruktion prefixet "Edit <Picture 1>. ". En instruktion som börjar med "Edit <Picture" och en redigeringsbeskrivning från promptutökaren används som de är.
+0 använder bredden på image_1 efter skalning, eller 2912 utan bilder.
+0 använder höjden på image_1 efter skalning, eller 2912 utan bilder.
+VAE för p-h3-image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren.
+Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1 eller som <Picture 1>, <Video 1>, <Audio 1>.
+Ljudet från anslutna videor kopieras till utdata. Stäng av för nya atmosfärljud eller rörelseöverföring med ny musik. Ett talande huvud utan dialog i prompten får då påhittat tal.
+auto följer en referensvideo eller annars prompten. Referensbilder påverkar inte värdet.
+Upp till 9 bilder som anges i prompten som {'@'}Image1..{'@'}Image9 i anslutningsordning. Minst en bild eller video krävs.
+Upp till 3 videor som anges i prompten som {'@'}Video1..{'@'}Video3 i anslutningsordning. 2–15 sekunder vardera, totalt 15 sekunder. Debiteras per sekund.
+Upp till 3 klipp som anges som {'@'}Audio1..{'@'}Audio3. 2–15 sekunder vardera, totalt 15 sekunder. När de kopieras till utdata spelas de i anslutningsordning före ljudet från anslutna videor, oavsett vilket nummer prompten anger.
+auto följer den första anslutna bildrutan eller annars prompten.
+Upp till 10 minuter.
+Hur ljudet ska vara, exempelvis ljudeffekter, atmosfärljud, musik eller stil. Lämna tomt för att härleda det från bilden.
+Porträtt som videon börjar från. Videon behåller bildförhållandet från 1:2 till 4:1. Extremare bilder, exempelvis 1:5, beskärs till 9:16 eller 16:9.
+Styr videon med ett manus för talsyntes eller eget ljud.
+Beskriver vad videon visar. Upp till 5 000 tecken.
+1080p, 2k och 4k skalar upp videon från 768p. 2k är begränsat till 150 sekunder och 4k till 60 sekunder.
+Lägg till rörelsen i porträttet, exempelvis bakgrund, ljus och kroppsrörelser, i prompten. Stäng av för att använda prompten som den är och reproducera resultatet exakt med samma frö.
+Frö för genereringen. Samma frö reproducerar resultatet exakt bara när enhance_prompt är avstängt.
+Video att skala upp på högst 512 MiB.
+Utdatans bildpunktsyta är cirka 0,9 megapixlar vid 720p, 2,1 vid 1080p, 3,7 vid 2K och 8,3 vid 4K. En video som redan är så stor behåller storleken och förbättras bara. Maxlängd 2400, 1200, 600 respektive 300 bildrutor, cirka 100, 50, 25 eller 12,5 sekunder vid 24 bilder/s.
+Utdatans bildfrekvens. 'source' behåller videons frekvens upp till 60. Högre frekvens interpoleras. Utdata över 30 bilder/s kostar dubbelt så mycket, utom med turbo.
+Snabbare uppskalning med mjukare detaljer till lägre pris.
+Ett ikonmotiv per rad, upp till 9. Motiven måste skilja sig åt. Tomma rader ignoreras.
+Modellen som ritar uppsättningen. Telos resonerar mer om strukturen och bevarar detaljer bättre i komplexa ikoner till ungefär samma pris.
+Upp till 14 befintliga ikoner att kopiera stilen från.
+Föremålet som det ska se ut från frontkamerans sida.
+Fler referenser med föremålet från andra vyer. Varje referens hör till sin vy, precis som frontreferensen hör till fronten.
+Objektmask för referensen (vitt = objekt)
+Default behåller indatas VAE-beräkningstyp.
+standard kostar mindre och ger monoljud. Spanska är latinamerikansk och portugisiska brasiliansk. pro ger regionala accenter och stereoljud.
+Bild med ett tydligt synligt ansikte. Videon är 16:9, 9:16, 1:1 eller nära 3:2 eller 2:3. Bilden beskärs till det närmaste formatet.
+Tal att läppsynkronisera till, 1 till 300 sekunder. Bestämmer videons längd.
+Bild med ett tydligt synligt ansikte. Videon behåller bildförhållandet.
+Tal att läppsynkronisera till, 1 till 14 sekunder. Bestämmer videons längd.
+Valfritt. Beskriv vad du vill se, exempelvis gester, föremål, känslor och en kamerarörelse. 'Lyfter muggen, tar en klunk och fortsätter sedan tala. Fast kamera.' Skriv inte de talade orden.
+Videons kortsida. Modellen renderar 768p. 1080p och 2k skalas upp från det.
+Bildrutor med flimmer, exempelvis en video som skalats upp eller bearbetats bildruta för bildruta.
+Hur starkt varje bildruta följer sina grannar. Högre värden tar bort mer flimmer och mjukar upp fler fina detaljer.
+bidirectional medelvärdesbildar en framåt- och en bakåtpassage. Det undviker eftersläpning vid rörelse men tar dubbelt så lång tid.
+Ändringar större än detta mellan en bildruta och dess rörelsekompenserade granne räknas som verkliga och jämnas ut mindre. 0 jämnar ut alla ändringar lika.
+Stabila källbildrutor vars rörelse ska följas, i valfri upplösning. Standard är images, vilket tar bort mindre flimmer.
+Källvideo för rörelsen, upp till 100 MB. 5–16 s för normal och planner, 5–60 s för agent. Utdata är 24 bilder/s.
+planner planerar redigeringen först, cirka 736p. normal är billigast, 480p med en figur, och kan ändra scenens stil. agent låter en AI-agent göra hela redigeringen, cirka 736p, och tar videor på upp till 60 s.
+Figuren som ersätter huvudpersonen i videon. En bild.
+Källa för rörelsen. Bara huvudpersonen längst fram i mitten ersätts. Övriga är kvar. 0,5–90 s, upp till 100 MB.
+V4 behåller figurens proportioner och detaljer. V3 gör figuren smalare mot mänskliga proportioner.
+original behåller videons scen. solid målar en enfärgad bakgrund bakom figuren.
+Figuren som ersätter huvudpersonen i videon. En bild.
+Källa för rörelsen. Bara huvudpersonen längst fram i mitten ersätts. Övriga är kvar. 0,5–60 s, upp till 100 MB.
+V4 behåller figurens proportioner och detaljer. V3 gör figuren smalare mot mänskliga proportioner.
+Bildrutor vid 25 bilder/s.
+1 där bakgrunden finns. Använd Join Image with Alpha och Save WEBM för en genomskinlig video. Lägg till Invert Mask före Image Composite Masked.
+Samma video med låg kvalitet som gavs till konditioneringsnoden.
+Hur mycket av detaljen som avkodaren lägger till i den bikubiska uppskalningen av varje bildruta som behålls. 1 ger modellens fullständiga utdata.
+En WeVisOne-VL-textkodare.
+segmentation ger rutor och alfamattor. detection och point tar en etikett per rad.
+Vad som ska hittas. freeform skickar det som hela prompten.
+Ge en mask per ruta i bboxes ordning med bildrutorna i följd, i stället för en gemensam mask per bildruta.
+Referensrutor för visual_prompt.
+Punkter som JSON [{'{'}"x", "y", "label", "frame"{'}'}] i bildpunkter för uppgifterna point och count_point.
+Det råa svaret.
+CLIP från YuE2-kontrollpunkten.
+Konditionering från ACE Music Flash Generate Music.
