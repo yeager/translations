@@ -1,0 +1,242 @@
+[
+  {
+    "index": 3080,
+    "source": "Authentication method plugin architecture (like data providers)",
+    "previous": "Arkitektur för insticksmoduler med autentiseringsmetoder (liknande den för dataleverantörer)",
+    "reviewed": "Arkitektur för insticksmoduler med autentiseringsmetoder (liknande den för dataleverantörer)"
+  },
+  {
+    "index": 3081,
+    "source": "Basic auth method plugin",
+    "previous": "Insticksmoduler för grundläggande autentisering",
+    "reviewed": "Insticksmodul för grundläggande autentisering"
+  },
+  {
+    "index": 3082,
+    "source": "Basic plugin integrated with PostGIS and OWS provider connections",
+    "previous": "Insticksmodulen för grundläggande autentisering är integrerat med PostGIS- och OWS-anslutningar",
+    "reviewed": "Insticksmodulen för grundläggande autentisering är integrerad med PostGIS- och OWS-anslutningar"
+  },
+  {
+    "index": 3083,
+    "source": "Inline with current username/password setup (still fully functional)",
+    "previous": "Fungerar parallellt med den befintliga inställningen för användarnamn och lösenord (som fortfarande fungerar fullt ut)",
+    "reviewed": "Fungerar parallellt med den befintliga inställningen för användarnamn och lösenord (som fortfarande fungerar fullt ut)"
+  },
+  {
+    "index": 3084,
+    "source": "SSL server connection configurations (save exceptions or custom configs for SSL connection errors)",
+    "previous": "Konfigurationer för SSL-serveranslutningar (spara undantag eller egna inställningar för SSL-anslutningsfel)",
+    "reviewed": "Konfigurationer för SSL-serveranslutningar (spara undantag eller egna inställningar för SSL-anslutningsfel)"
+  },
+  {
+    "index": 3085,
+    "source": "PKI authentication related:",
+    "previous": "Relaterat till PKI-autentisering:",
+    "reviewed": "Relaterat till PKI-autentisering:"
+  },
+  {
+    "index": 3086,
+    "source": "Import extra Certificate Authorities, intermediate cert issuers and personal identity bundles",
+    "previous": "Importera ytterligare certifikatutfärdare, mellanliggande utfärdare och paket med personliga identiteter",
+    "reviewed": "Importera ytterligare certifikatutfärdare, mellanliggande utfärdare och paket med personliga identiteter"
+  },
+  {
+    "index": 3087,
+    "source": "Manage certificate components like in Firefox",
+    "previous": "Hantera certifikatens delar på samma sätt som i Firefox",
+    "reviewed": "Hantera certifikatens delar på samma sätt som i Firefox"
+  },
+  {
+    "index": 3088,
+    "source": "Authentication method plugins for PEM and PKCS#12 bundles on disk, and for stored personal identities",
+    "previous": "Insticksmoduler för autentiseringsmetoder för PEM- och PKCS#12-paket på disken samt för lagrade personliga identiteter",
+    "reviewed": "Insticksmoduler för autentiseringsmetoder för PEM- och PKCS#12-paket på disken samt för lagrade personliga identiteter"
+  },
+  {
+    "index": 3089,
+    "source": "Integrated with OWS provider connections (PostGIS and other databases will take a bit more work)",
+    "previous": "Integrerat med OWS-leverantörsanslutningar (PostGIS och andra databaser kräver lite mer arbete)",
+    "reviewed": "Integrerat med OWS-leverantörsanslutningar (PostGIS och andra databaser kräver lite mer arbete)"
+  },
+  {
+    "index": 3090,
+    "source": "For shared project scenarios, including a network drive setup, you can edit the authentication configuration (authcfg) ID to something that is shared across users.",
+    "previous": "För delade projekt, även sådana på en nätverksenhet, kan du ändra ID:t för autentiseringskonfigurationen (authcfg) till ett värde som delas av användarna.",
+    "reviewed": "För delade projekt, även sådana på en nätverksenhet, kan du ändra ID:t för autentiseringskonfigurationen (authcfg) till ett värde som delas av användarna."
+  },
+  {
+    "index": 3091,
+    "source": "Since the authcfg ID is embedded in the project file, each user just needs to make an auth config that has their specific credentials for that resource, then edit the ID (upon creation of config or after) to the same ID in the project file. Then, when the resource loads, the same configuration will be queried on everyone\\'s QGIS, just with their respective credentials for the authentication method used.",
+    "previous": "Eftersom authcfg-ID:t finns i projektfilen behöver varje användare bara skapa en autentiseringskonfiguration med sina egna inloggningsuppgifter för resursen och sedan ändra dess ID till samma ID som i projektfilen, antingen när konfigurationen skapas eller senare. När resursen läses in hämtar varje användares QGIS då samma konfiguration med användarens egna uppgifter för den aktuella autentiseringsmetoden.",
+    "reviewed": "Eftersom authcfg-ID:t finns i projektfilen behöver varje användare bara skapa en autentiseringskonfiguration med sina egna inloggningsuppgifter för resursen och sedan ändra dess ID till samma ID som i projektfilen, antingen när konfigurationen skapas eller senare. När resursen läses in hämtar varje användares QGIS då samma konfiguration med användarens egna uppgifter för den aktuella autentiseringsmetoden."
+  },
+  {
+    "index": 3092,
+    "source": "For the Handle Bad Layers dialog, users can Add/Edit/Remove auth configs within the dialog and have the data source URI updated to match. So, in the scenario of a shared project, the user could immediately add an appropriate new auth config (and see exactly what shared authcfg ID should be used) upon project loading .",
+    "previous": "I dialogrutan för att hantera felaktiga lager kan du lägga till, redigera och ta bort autentiseringskonfigurationer och låta datakällans URI uppdateras så att den stämmer. När ett delat projekt läses in kan användaren alltså genast lägga till en lämplig konfiguration och se exakt vilket gemensamt authcfg-ID som ska användas.",
+    "reviewed": "I dialogrutan för att hantera felaktiga lager kan du lägga till, redigera och ta bort autentiseringskonfigurationer och låta datakällans URI uppdateras så att den stämmer. När ett delat projekt läses in kan användaren alltså genast lägga till en lämplig konfiguration och se exakt vilket gemensamt authcfg-ID som ska användas."
+  },
+  {
+    "index": 3093,
+    "source": "Currently, the master password auto-set can be set via Python, or by way of a custom C++ plugin, on launch setups using a call to `QgsAuthManager::instance()->setMasterPassword( \"mypassword\", true )`, or by QGIS_AUTH_PASSWORD_FILE environment variable to set the path to a file with the master password.",
+    "previous": "För närvarande kan huvudlösenordet anges automatiskt vid start via Python eller en egen insticksmodul i C++ med anropet `QgsAuthManager::instance()->setMasterPassword( \"mypassword\", true )`. Du kan också använda miljövariabeln QGIS_AUTH_PASSWORD_FILE för att ange sökvägen till en fil med huvudlösenordet.",
+    "reviewed": "För närvarande kan huvudlösenordet anges automatiskt vid start via Python eller en egen insticksmodul i C++ med anropet `QgsAuthManager::instance()->setMasterPassword( \"mypassword\", true )`. Du kan också använda miljövariabeln QGIS_AUTH_PASSWORD_FILE för att ange sökvägen till en fil med huvudlösenordet."
+  },
+  {
+    "index": 3094,
+    "source": "**Note:** for Server, you can also use QGIS_AUTH_DB_DIR_PATH to set the path to a qgis-auth.db directory and QGIS_AUTH_PASSWORD_FILE to set the path to a file with the master password on the server.",
+    "previous": "**Obs:** För Server kan du också använda QGIS_AUTH_DB_DIR_PATH för att ange sökvägen till en katalog med qgis-auth.db och QGIS_AUTH_PASSWORD_FILE för att ange sökvägen till en fil med huvudlösenordet på servern.",
+    "reviewed": "**Obs:** För Server kan du också använda QGIS_AUTH_DB_DIR_PATH för att ange sökvägen till en katalog med qgis-auth.db och QGIS_AUTH_PASSWORD_FILE för att ange sökvägen till en fil med huvudlösenordet på servern."
+  },
+  {
+    "index": 3095,
+    "source": "PKI example docs: <https://github.com/dakcarto/QGIS-Enhancement-Proposals/blob/auth-system/extras/auth-system/pkiuser.rst>",
+    "previous": "Dokumentation med PKI-exempel: <https://github.com/dakcarto/QGIS-Enhancement-Proposals/blob/auth-system/extras/auth-system/pkiuser.rst>",
+    "reviewed": "Dokumentation med PKI-exempel: <https://github.com/dakcarto/QGIS-Enhancement-Proposals/blob/auth-system/extras/auth-system/pkiuser.rst>"
+  },
+  {
+    "index": 3096,
+    "source": "**This feature was developed by:** Larry Shaffer",
+    "previous": "**Funktionen utvecklades av:** Larry Shaffer",
+    "reviewed": "**Funktionen utvecklades av:** Larry Shaffer"
+  },
+  {
+    "index": 3097,
+    "source": "**This feature was funded by:** [Boundless Spatial, Inc.](http://boundlessgeo.com/)",
+    "previous": "**Funktionen finansierades av:** [Boundless Spatial, Inc.](http://boundlessgeo.com/)",
+    "reviewed": "**Funktionen finansierades av:** [Boundless Spatial, Inc.](http://boundlessgeo.com/)"
+  },
+  {
+    "index": 3098,
+    "source": "![image4](images/entries/d6c9305a8dcaea3a5a6c039dec40d50e0caf23ff.webp)",
+    "previous": "![bild4](images/entries/d6c9305a8dcaea3a5a6c039dec40d50e0caf23ff.webp)",
+    "reviewed": "![bild4](images/entries/d6c9305a8dcaea3a5a6c039dec40d50e0caf23ff.webp)"
+  },
+  {
+    "index": 3099,
+    "source": "Feature: Improvements to PostGIS connections in browser",
+    "previous": "Funktion: Förbättrade PostGIS-anslutningar i bläddraren",
+    "reviewed": "Funktion: Förbättrade PostGIS-anslutningar i bläddraren"
+  },
+  {
+    "index": 3100,
+    "source": "The QGIS browser now supports additional functionality for PostGIS connections, including the ability to **create, rename and delete schemas**, **support for renaming and truncating layers** and to **copy tables from one schema to an other**.",
+    "previous": "QGIS-bläddraren stöder nu fler funktioner för PostGIS-anslutningar, bland annat att **skapa, byta namn på och ta bort scheman**, **byta namn på och tömma lager** samt **kopiera tabeller från ett schema till ett annat**.",
+    "reviewed": "QGIS-bläddraren stöder nu fler funktioner för PostGIS-anslutningar, bland annat att **skapa, byta namn på och ta bort scheman**, **byta namn på och tömma lager** samt **kopiera tabeller från ett schema till ett annat**."
+  },
+  {
+    "index": 3101,
+    "source": "**Table copying by:** Jürgen Fischer at [norBIT GmbH](http://www.norbit.de/)",
+    "previous": "**Tabellkopiering av:** Jürgen Fischer på [norBIT GmbH](http://www.norbit.de/)",
+    "reviewed": "**Tabellkopiering av:** Jürgen Fischer på [norBIT GmbH](http://www.norbit.de/)"
+  },
+  {
+    "index": 3102,
+    "source": "![image5](images/entries/00820dbcf67c97b61154e7e1f41af0397009b548.webp)",
+    "previous": "![bild5](images/entries/00820dbcf67c97b61154e7e1f41af0397009b548.webp)",
+    "reviewed": "![bild5](images/entries/00820dbcf67c97b61154e7e1f41af0397009b548.webp)"
+  },
+  {
+    "index": 3103,
+    "source": "Feature: PostGIS provider improvements",
+    "previous": "Funktion: Förbättrad PostGIS-leverantör",
+    "reviewed": "Funktion: Förbättrad PostGIS-leverantör"
+  },
+  {
+    "index": 3104,
+    "source": "The following improvements were made to the PostGIS provider:",
+    "previous": "Följande förbättringar har gjorts av PostGIS-leverantören:",
+    "reviewed": "Följande förbättringar har gjorts av PostGIS-leverantören:"
+  },
+  {
+    "index": 3105,
+    "source": "performance improvements for rule based renderer for PostGIS layers",
+    "previous": "bättre prestanda för regelbaserad rendering av PostGIS-lager",
+    "reviewed": "bättre prestanda för regelbaserad rendering av PostGIS-lager"
+  },
+  {
+    "index": 3106,
+    "source": "added support for compound keys on views",
+    "previous": "stöd för sammansatta nycklar i vyer",
+    "reviewed": "stöd för sammansatta nycklar i vyer"
+  },
+  {
+    "index": 3107,
+    "source": "**Compound keys developed by:** Jürgen Fischer at [norBIT GmbH](http://www.norbit.de/)",
+    "previous": "**Stödet för sammansatta nycklar utvecklades av:** Jürgen Fischer på [norBIT GmbH](http://www.norbit.de/)",
+    "reviewed": "**Stödet för sammansatta nycklar utvecklades av:** Jürgen Fischer på [norBIT GmbH](http://www.norbit.de/)"
+  },
+  {
+    "index": 3108,
+    "source": "![image6](images/entries/bc56564581d97034137956cd27e945b3d3ceb3df.webp)",
+    "previous": "![bild6](images/entries/bc56564581d97034137956cd27e945b3d3ceb3df.webp)",
+    "reviewed": "![bild6](images/entries/bc56564581d97034137956cd27e945b3d3ceb3df.webp)"
+  },
+  {
+    "index": 3109,
+    "source": "Feature: DBManager Improvements",
+    "previous": "Funktion: Förbättringar av DB Manager",
+    "reviewed": "Funktion: Förbättringar av DB Manager"
+  },
+  {
+    "index": 3110,
+    "source": "There have been a number of improvements to the DB Manager tool:",
+    "previous": "Verktyget DB Manager har fått flera förbättringar:",
+    "reviewed": "Verktyget DB Manager har fått flera förbättringar:"
+  },
+  {
+    "index": 3111,
+    "source": "In the DB Manager you can now export your data to any OGR supported data format instead of the Shapefile only that was available in the previous version.",
+    "previous": "I DB Manager kan du nu exportera data till alla format som OGR stöder. I föregående version gick det bara att exportera till shapefiler.",
+    "reviewed": "I DB Manager kan du nu exportera data till alla format som OGR stöder. I föregående version gick det bara att exportera till shapefiler."
+  },
+  {
+    "index": 3112,
+    "source": "Oracle Spatial is now supported in the DBManager",
+    "previous": "DB Manager stöder nu Oracle Spatial",
+    "reviewed": "DB Manager stöder nu Oracle Spatial"
+  },
+  {
+    "index": 3113,
+    "source": "When importing data into a table you can use the new **import only selected features** option to restrict what will be imported.",
+    "previous": "När du importerar data till en tabell kan du begränsa importen med det nya alternativet **importera endast markerade objekt**.",
+    "reviewed": "När du importerar data till en tabell kan du begränsa importen med det nya alternativet **importera endast markerade objekt**."
+  },
+  {
+    "index": 3114,
+    "source": "New query windows are now created as tabs to reduce the number of dialogs",
+    "previous": "Nya frågefönster skapas nu som flikar för att minska antalet dialogrutor",
+    "reviewed": "Nya frågefönster skapas nu som flikar för att minska antalet dialogrutor"
+  },
+  {
+    "index": 3115,
+    "source": "![image7](images/entries/daa22cc4517b58f2457d78781d4dbab12663ce9d.webp)",
+    "previous": "![bild7](images/entries/daa22cc4517b58f2457d78781d4dbab12663ce9d.webp)",
+    "reviewed": "![bild7](images/entries/daa22cc4517b58f2457d78781d4dbab12663ce9d.webp)"
+  },
+  {
+    "index": 3116,
+    "source": "Feature: Conditional formatting for attribute table cells",
+    "previous": "Funktion: Villkorsstyrd formatering av celler i attributtabellen",
+    "reviewed": "Funktion: Villkorsstyrd formatering av celler i attributtabellen"
+  },
+  {
+    "index": 3117,
+    "source": "This is a major improvement to QGIS\\'s attribute table rendering support. You can now style table cells according to rules. For example you can colour all cells with a population of less than 50 000 in red. The option is enabled via a new icon on the table toolbar at the top right of the attribute table window. You can read more about this feature on [Nathan Woodrow\\'s blog article](http://nathanw.net/2015/08/20/mixing-a-bit-of-excel-into-qgis-conditional-formatted-table-cells/).",
+    "previous": "Det här är en stor förbättring av hur QGIS återger attributtabeller. Du kan nu formatera tabellceller enligt regler. Du kan till exempel färga alla celler med ett invånarantal under 50 000 röda. Alternativet aktiveras med en ny ikon i tabellens verktygsfält högst upp till höger i attributtabellens fönster. Läs mer om funktionen i [Nathan Woodrows bloggartikel](http://nathanw.net/2015/08/20/mixing-a-bit-of-excel-into-qgis-conditional-formatted-table-cells/).",
+    "reviewed": "Det här är en stor förbättring av hur QGIS återger attributtabeller. Du kan nu formatera tabellceller enligt regler. Du kan till exempel färga alla celler med ett invånarantal under 50 000 röda. Alternativet aktiveras med en ny ikon i tabellens verktygsfält högst upp till höger i attributtabellens fönster. Läs mer om funktionen i [Nathan Woodrows bloggartikel](http://nathanw.net/2015/08/20/mixing-a-bit-of-excel-into-qgis-conditional-formatted-table-cells/)."
+  },
+  {
+    "index": 3118,
+    "source": "![image8](images/entries/ae9afefda043d31ef7718528d506d98e90e7a1f7.webp)",
+    "previous": "![bild8](images/entries/ae9afefda043d31ef7718528d506d98e90e7a1f7.webp)",
+    "reviewed": "![bild8](images/entries/ae9afefda043d31ef7718528d506d98e90e7a1f7.webp)"
+  },
+  {
+    "index": 3119,
+    "source": "Feature: Support for relative paths in widgets",
+    "previous": "Funktion: Stöd för relativa sökvägar i widgetar",
+    "reviewed": "Funktion: Stöd för relativa sökvägar i widgetar"
+  }
+]
