@@ -17,3 +17,9 @@ Leveransen är lokal och har inte skickats till upstream. materialize.py skapar 
 verify-lookups.rb provade 4 249 direkta svenska Ruby-nyckeluppslag och jämförde resultatet med interpolerad katalogtext. JavaScript-nycklar och listelement undantogs från just denna kontroll. Inga avvikelser hittades.
 
 verify-plurals.rb kontrollerade även 79 svenska pluralgrupper med antalen 0, 1, 2 och 1 000. Alla 316 uppslag gav förväntad pluralform med I18n 1.15.2.
+
+## JavaScript
+
+Dawarichs egen app/javascript/i18n.js kördes med Node 24 mot svenska katalogen och en sammanfogad engelsk reservkatalog. 711 uppslag, inklusive 168 pluraluppslag, gav inga avvikelser. JavaScripts %{format} fungerar med projektets egen interpolator. Ruby I18n exporterade också JavaScripts formatplatshållare oförändrad.
+
+verify-js.py och verify-js.mjs innehåller testet. Kör dem via `python3 verify-js.py /sökväg/till/git-repo /sökväg/till/materialiserad-katalog` med Node och PyYAML installerade.
