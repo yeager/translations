@@ -1,0 +1,42 @@
+3.1.20
+För lösningar där Noark-kärnan ska integreras fullständigt med verksamhetssystemet bör tjänstegränssnittet för Noark 5 användas.
+Massimport
+Ärendehandläggning, dokumenthantering och dokumentutbyte använder ständigt nya kanaler. Arkivsystemen bör inte hindra effektivisering på dessa områden, samtidigt som det är särskilt viktigt att säkerställa dokumentens autenticitet och integritet. <emphasis>Massimport</emphasis> ska göra det möjligt att importera flera dokument till Noark 5-lösningen i en och samma sekvens.
+Dokument kan komma i omgångar till kärnan på många sätt, till exempel:
+en massimport från ett dokumentlager.
+en massimport från exempelvis ett skanningssystem.
+en massimport från ett operativsystems mappar.
+en massimport från en webbplats
+Noark 5 måste kunna ta emot dessa och måste innehålla lösningar för att hantera infångning och bevarande av de importerade dokumentens innehåll och struktur.
+Vid massimport måste kärnan fånga in samma information som vid en vanlig import, nämligen dokumentet och dess metadata.
+Massimport måste hantera undantag och fel. Detta kan vara aktuellt vid exempelvis elektroniska remisser via en webbserver på internet, dokumentproduktion i samarbetsrum, ”ärendehandläggning” med e-postsystemet som utbyteskanal eller i andra fall där en relativt omfattande dokumenthantering har ägt rum utan att arkivbildning skett samtidigt. Noark 5-lösningen kan exempelvis erbjuda funktioner som låter användaren välja filer på en eller flera filservrar, FTP-servrar eller liknande för import. Användaren ska enkelt kunna knyta filerna till en mapp eller en registrering i en viss mapp. Massimport kan också hanteras av exempelvis en sökmotor där dokumenten fångas in, förses med metadata och importeras till en definierad arkivenhet i en automatiserad process.
+Kraven på massimport nedan är generella och oberoende av verktyg och teknik.
+<emphasis role="strong">Krav på massimport som utlöses från Noark 5-kärnan</emphasis>
+Krav på massimport som utlöses från Noark 5-kärnan
+3.1.21
+Noark 5-lösningen bör innehålla funktioner för massimport som hämtar dokument från en angiven plats och knyter dem till klasser, mappar, registreringar eller dokumentbeskrivningar.
+3.1.22
+Vid massimport bör det vara möjligt att välja om alla importerade dokument ska knytas till en och samma arkivenhet på samma nivå i arkivstrukturen eller om varje enskilt dokument ska knytas till olika arkivenheter i arkivstrukturen.
+3.1.23
+Vid massimport bör det vara möjligt att knyta importerade dokument till en befintlig klass, mapp, registrering eller dokumentbeskrivning.
+3.1.24
+Vid massimport bör det vara möjligt att definiera och fylla i uppsättningen metadata för de dokument som ska importeras endast en gång.
+3.1.25
+Noark 5-kärnan bör ha automatisk infångning av dokument som har skapats och överförts från andra system.
+3.1.26
+Noark 5-kärnan bör kunna hantera en inmatningskö vid massimport.
+<emphasis>Anmärkning. För hantering av inmatningskön kan det till exempel vara önskvärt att visa köerna, pausa en eller flera köer, starta om en eller alla köer samt radera en kö.</emphasis>
+3.1.27
+Noark 5-kärnan bör automatiskt kunna fånga in metadata som är knutna till alla dokument som överförs. Det bör vara möjligt att åsidosätta detta vid saknade eller felaktiga metadata.
+3.1.28
+Vid automatiserad massimport ska det finnas funktioner för automatisk validering av metadata och tillhörande dokument för att säkerställa att dataintegriteten bevaras.
+Obligatoriskt för funktionen för automatiserad massimport.
+3.1.29
+Vid massimport ska det vara möjligt att importera logginformation om de importerade dokumenten, och logginformationen ska ingå i importen som ett eller flera separata dokument.
+Krav på låsning av metadata och dokument
+Arkivhandlingar ska bevaras så att autenticitet, tillförlitlighet, integritet och användbarhet upprätthålls. Metadata som ger information om varje arkivhandling och knyter den till den handling som skapade den är grundläggande för att säkerställa detta. Dessutom måste metadata och dokument vid behov skyddas mot ändringar.
+Kraven i detta kapitel fastställer minimikraven för vilka metadata som måste låsas vid vilka statusvärden för <emphasis>mapp</emphasis>, <emphasis>registrering</emphasis> och <emphasis>dokumentbeskrivning</emphasis>, samt förutsättningarna för att användarna ska få avsluta dessa. Att låsa själva dokumentet är en viktig del av detta. Kapitlet fokuserar alltså på vad som måste låsas och när.
+Dessa krav kan dock inte ensamma styra vad alla användare ska få göra i en Noark-lösning. De måste ses tillsammans med kraven på behörigheter och uppbyggnaden av roller och rollprofiler.
+<emphasis role="strong">Krav på låsning av metadata för mapp</emphasis>
+Krav på låsning av metadata för <emphasis>mapp</emphasis>
+3.2.1
