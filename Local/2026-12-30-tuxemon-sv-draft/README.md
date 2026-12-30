@@ -11,3 +11,5 @@ Hosted Weblate svarade med HTTP 429 vid kontrollen. Ingen uppladdning eller PR g
 check-placeholders.py kontrollerar dynamiska fält och radbrytningar i de översatta posterna.
 
 Vissa källnycklar, däribland tvetydiga dubbletter, saknar fortfarande förslag.
+
+Några tekniknycklar är fortfarande oöversatta. Källans tvetydiga nycklar är dokumenterade separat.

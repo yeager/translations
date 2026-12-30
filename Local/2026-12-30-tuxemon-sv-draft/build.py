@@ -119,7 +119,11 @@ with (r/'techniques.tsv').open() as f:
 with (r/'techniques-extra.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;names[src[int(i)].msgid]=v
-selected=[e for e in src[:842] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description','blade','blade_description','bomb','bomb_description','bullet','bullet_description')]
+with (r/'techniques-next.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,n,d=row;i=int(i);names[src[i].msgid]=d;names[src[i+1].msgid]=n
+skip={'tm_all_in_description','ox_stick','ox_stick_description','blade','blade_description','bomb','bomb_description','bullet','bullet_description','depth_charge','depth_charge_description','depth_charge_success','depth_charge_fail','flamethrower','flamethrower_description','harpoon','harpoon_description','hook','hook_description','icicle_spear','icicle_spear_description','horn','horn_description','implosion','implosion_description'}
+selected=[e for e in src[:984] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
