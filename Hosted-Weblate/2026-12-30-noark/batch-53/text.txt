@@ -1,0 +1,42 @@
+Metadata i katalogen grupperas efter innehåll, se nedan. Varje grupp har sin egen nummerserie och det finns gott om utrymme för ytterligare metadata i senare versioner.
+I senare versioner kan befintliga metadata tas bort om de bedöms vara onödiga. Det skapar ”luckor” i nummerföljden.
+Metadata specificeras bara en gång, även om samma element kan förekomma i många olika arkivenheter.
+Det anges i vilka arkivenheter de olika elementen förekommer. Om det anges att ett element förekommer i en mapp eller registrering innebär det att det förekommer i alla specialiseringar av mappar och registreringar. Om det anges att det förekommer i en ärendemapp eller journalpost behöver det inte förekomma i en mapp eller registrering.
+För varje metadataelement anges om det är obligatoriskt eller valfritt. Observera att en grupp metadata kan vara valfri, men om gruppen förekommer kan vissa av dess metadataelement vara obligatoriska. Mer information finns i bilaga 2, ”Metadata grupperade efter objekt”. Detsamma gäller antalet förekomster.
+Alla arkivenheter ska innehålla en entydig systemidentifierare, <emphasis>systemID</emphasis>.
+Arkivenheterna klass, mapp och registrering ska också innehålla en logisk identifierare, till exempel arkivkod och ärendenummer.
+Grupper av metadata
+M001-M019: Identifiering
+M020-M029: Kärnmetadata (enligt Dublin Core)
+M030-M049: Nationella identifierare
+M050-M079: Status
+M080-M099: Typer
+M100-M199: Datum
+M200-M299: Referenser
+M300-M369: Arkiv- och ärendehanteringsfunktioner
+M370-M399: Möteshantering
+M400-M449: Korrespondens
+M450-M499: Bevarande och gallring
+M500-M579: Åtkomstbegränsning och gradering
+M580-M599: Användaradministration och administrativ uppbyggnad
+M600-M659: Loggning av händelser
+M660-M679: Loggning av arbetsflöden
+M680-M699: Loggning av ändringar
+M700-M799: Tekniska metadata
+Leveransuttag
+De allra flesta av nedanstående metadata ingår i filen arkivstruktur.xml. Det har också definierats metadata som endast ingår i filerna <emphasis>endringslogg.xml, loependeJournal.xml</emphasis> och <emphasis>offentligJournal.xml</emphasis>.
+Metadata grupperade efter objekt
+I denna översikt grupperas metadata i Noark 5 efter objekt. Tabellerna nedan ligger till grund för de XML-scheman som specificerar leveransformatet. De flesta av objekten nedan ingår i arkivstrukturen och ska ordnas i en sammanhängande hierarkisk struktur.
+Varje arkivenhet i arkivstrukturen ska ha en <emphasis>systemID</emphasis>. Det innebär att arkiv, arkivdel, klassificeringssystem, klass, mapp, registrering, dokumentbeskrivning och dokumentobjekt har en systemID. Andra objekt, som part och korrespondenspart, ska grupperas in i den arkivenhet de tillhör och behöver därför inget systemID när informationen levereras.
+Många metadataelement i Noark 5 är identiska med attribut i Noark 4. Hänvisningar från metadataelement till attribut finns därför med i tabellerna nedan och kan ge värdefull information om bakåtkompatibilitet. Om attributet anges inom parentes finns ingen direkt överensstämmelse mellan metadata och attribut. Attributen i Noark 4 kan exempelvis vara identifierare (nyckelfält) som används för uppslag i hjälptabeller. I Noark 5 ska inga sådana nyckelfält eller kodvärden levereras. Alla koder ska ersättas med så självförklarande text som möjligt. Journalposttyp (Noark dokumenttype i Noark 4) ska exempelvis levereras som <emphasis>"Inkommande dokument"</emphasis> och <emphasis>"Utgående dokument"</emphasis>, inte med koderna I och U.
+Förklaring till metadatatabellen i denna bilaga:
+<emphasis role="strong">Nr.</emphasis>
+<emphasis role="strong">Namn</emphasis>
+<emphasis role="strong">Noark 4</emphasis>
+<emphasis role="strong">Förek.</emphasis>
+<emphasis role="strong">Lev.</emphasis>
+<emphasis role="strong">Datatyp</emphasis>
+<emphasis role="strong">Nr:</emphasis>
+Hänvisning till det entydiga numret i metadatakatalogen (separat bilaga)
+<emphasis role="strong">Namn:</emphasis>
+Namn som ska användas vid leverans och eventuell annan export
