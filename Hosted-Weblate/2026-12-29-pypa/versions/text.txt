@@ -1,0 +1,35 @@
+De kanoniska offentliga versionsidentifierarna MÅSTE följa följande schema::
+Offentliga versionsidentifierare FÅR INTE innehålla inledande eller avslutande blanktecken.
+Offentliga versionsidentifierare MÅSTE vara unika inom en given distribution.
+Installationsverktyg BÖR ignorera offentliga versioner som inte följer detta schema men MÅSTE också inkludera de normaliseringar som anges nedan. Installationsverktyg FÅR varna användaren när de upptäcker versioner som inte följer schemat eller är tvetydiga.
+Se även :ref:`version-specifiers-regex`, som tillhandahåller ett reguljärt uttryck för att kontrollera strikt överensstämmelse med det kanoniska formatet och ett mer tillåtande reguljärt uttryck som accepterar indata som kan behöva normaliseras i efterhand.
+Offentliga versionsidentifierare delas upp i upp till fem segment:
+Epoksegment: ``N!``
+Utgåvesegment: ``N(.N)*``
+Förutgåvesegment: ``{a|b|rc}N``
+Efterutgåvesegment: ``.postN``
+Utvecklingsutgåvesegment: ``.devN``
+En given utgåva är en "slutlig utgåva", "förutgåva", "efterutgåva" eller "utvecklingsutgåva" enligt definitionerna i följande avsnitt.
+Alla numeriska komponenter MÅSTE vara icke-negativa heltal som representeras av följder av ASCII-siffror.
+Alla numeriska komponenter MÅSTE tolkas och ordnas efter sitt numeriska värde, inte som textsträngar.
+Alla numeriska komponenter FÅR vara noll. Förutom vad som anges nedan för utgåvesegmentet har en numerisk komponent med värdet noll ingen särskild betydelse utöver att alltid vara det lägsta möjliga värdet i versionsordningen.
+Schemat tillåter vissa svårlästa versionsidentifierare för att bättre rymma det stora antalet sätt att versionsnumrera som används i befintliga offentliga och privata Python-projekt.
+Specifikationen avråder därför starkt nya projekt från vissa sätt att versionsnumrera som den tekniskt sett tillåter. De närmare detaljerna anges i respektive avsnitt.
+Lokala versionsidentifierare MÅSTE följa följande schema::
+De består av en vanlig offentlig versionsidentifierare enligt föregående avsnitt och en godtycklig "lokal versionsetikett" som skiljs från den offentliga identifieraren med ett plustecken. Lokala versionsetiketter har ingen tilldelad särskild betydelse, men vissa syntaktiska begränsningar gäller.
+Lokala versionsidentifierare används för att beteckna korrigerade versioner av uppströmsprojekt som är helt API-kompatibla och, där det är tillämpligt, ABI-kompatibla. Exempelvis kan programutvecklare och systemintegratörer skapa dem genom att bakåtportera specifika felrättningar när en uppgradering till en ny uppströmsutgåva skulle störa programmet eller ett annat integrerat system, såsom en Linux-distribution, alltför mycket.
+Den lokala versionsetiketten gör det möjligt att skilja uppströmsutgåvor från potentiellt ändrade ombyggen av nedströmsintegratörer. En lokal versionsidentifierare påverkar inte vilken typ av utgåva det är, men när den används för en källdistribution anger den att distributionen kanske inte innehåller exakt samma kod som motsvarande uppströmsutgåva.
+För att lokala versionsidentifierare enkelt ska kunna ingå i filnamn och URL:er och för att undvika inkonsekvent formatering av hexadecimala hashvärden MÅSTE lokala versionsetiketter begränsas till följande tillåtna tecken:
+ASCII-bokstäver (``[a-zA-Z]``)
+ASCII-siffror (``[0-9]``)
+punkter (``.``)
+Lokala versionsetiketter MÅSTE börja och sluta med en ASCII-bokstav eller ASCII-siffra.
+Vid jämförelse och sortering av lokala versioner betraktas varje segment separat. Segmenten skiljs åt med ``.``. Om ett segment enbart består av ASCII-siffror bör det betraktas som ett heltal vid jämförelsen. Om det innehåller ASCII-bokstäver jämförs det lexikografiskt utan hänsyn till skiftläge. Ett numeriskt segment räknas alltid som större än ett lexikografiskt segment. En lokal version med fler segment räknas också alltid som större än en med färre segment, förutsatt att den kortare versionens segment exakt motsvarar början av den längre versionens segment.
+Ett "uppströmsprojekt" är ett projekt som definierar sina egna offentliga versioner. Ett "nedströmsprojekt" följer och återdistribuerar ett uppströmsprojekt och kan även bakåtportera säkerhets- och felrättningar från senare versioner av uppströmsprojektet.
+Lokala versionsidentifierare BÖR INTE användas när uppströmsprojekt publiceras på en offentlig indexserver, men FÅR användas för att identifiera privata byggen som skapats direkt från projektets källkod. Nedströmsprojekt BÖR använda lokala versionsidentifierare när de släpper en version som är API-kompatibel med den uppströmsversion som den offentliga versionsidentifieraren anger men innehåller ytterligare ändringar, såsom felrättningar. Eftersom Python Package Index enbart är avsett att indexera och lagra uppströmsprojekt FÅR det INTE tillåta lokala versionsidentifierare.
+Slutliga utgåvor
+En versionsidentifierare som enbart består av ett utgåvesegment och eventuellt en epokidentifierare kallas en "slutlig utgåva".
+Utgåvesegmentet består av ett eller flera icke-negativa heltal som skiljs åt med punkter::
+Slutliga utgåvor inom ett projekt MÅSTE numreras i konsekvent stigande ordning, annars kan automatiserade verktyg inte uppgradera dem korrekt.
+Vid jämförelse och sortering av utgåvesegment betraktas varje komponents numeriska värde i tur och ordning. När segment med olika antal komponenter jämförs fylls det kortare segmentet vid behov ut med nollor.
+Även om schemat tillåter valfritt antal ytterligare komponenter efter den första används vanligen två komponenter ("major.minor") eller tre komponenter ("major.minor.micro").
