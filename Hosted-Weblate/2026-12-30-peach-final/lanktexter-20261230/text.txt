@@ -1,0 +1,40 @@
+Versionshöjning och versionstagg. Den enda ingången för utgåvor.
+
+En utgåva kräver två kommandon med en manuell bekräftelse däremellan:
+
+    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa avsnittets utkast
+    #  → kontrollera formuleringarna i det nya avsnittet i `CHANGELOG.md`: de enda noteringar användarna läser
+    python scripts/release_tag.py --ship --apply        # checka in, pusha, vänta på CI, tagga,
+                                                        # peka sedan om direktlänkarna i README till den nya versionen när alla artefakter finns
+
+Det finns bara en bekräftelsepunkt. Skriptet genomdriver övriga
+kontroller. `--ship` vägrar ta med andra ändringar eller tagga före
+godkänt Test och fortsätter där det slutade om det körs om efter
+ett avbrott. Personens enda beslut är om formuleringarna är rätt.
+
+Versionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en hämtningsbar artefakt,
+medan dagliga integrerade ändringar identifieras med incheckningen (ADR-0012).
+
+Anpassa texten på skådespelerskors officiella länkar efter
+domänens ägare och flytta byrånamnen till sina egna fält.
+
+Vid hämtning läste `harvest_performer_links.py` 「所属事務所」 från minnano-av:s profiltabell och satte sedan namnet på
+alla officiella länkar på sidan. I profiltabellen är 「所属事務所」
+och 「公式サイト」 två separata uppgifter. 白石亚子 har T-POWERS
+som byrå, men hennes 公式サイト är en reklamsida för en exklusiv Prestige-skådespelerska. Profilsidan visade därför
+en kontroll som talade för två företag samtidigt. Texten angav T-POWERS medan ikonen och målet var Prestige.
+
+Skriptet gör två saker:
+
+1. **Länktexten anger domänens ägare** (`peach.social_links.host_owners`).
+Namnet på domänens ägare skrivs. Bara när databasen inte känner till ägaren
+behålls det ursprungliga namnet. Facebook och Linktree saknades tidigare i
+plattformstabellen och hamnade under officiellt. De flyttas till socialt.
+2. **Byrånamn skrivs till `entity.metadata_json.agency`**, med källa och hämtningstid.
+Det är användbar information, men den hör inte hemma i ett länknamn. Ett länknamn
+beskriver vad som visas när man öppnar länken och kan inte ange vem hon har kontrakt med.
+Skådespelerskor byter byrå, så tiden sparas och senaste värdet skriver över det gamla.
+
+Ändringen av länktexterna kan återställas eftersom originalvärdena sparas i
+gransknings-CSV:n. Det räknas ändå som en riktig skrivning.
+Som standard skapas bara gransknings-CSV:n och bara `--apply` skriver till databasen, vilket kräver `--backup`.
