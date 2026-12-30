@@ -276,7 +276,20 @@ skip.add(src[4238].msgid)
 with (r/'dialogue-fourteenth.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
-selected=[e for e in src[:4270] if e.msgid not in skip]
+skip.update(src[i].msgid for i in (4316,4317,4319,4322,4323,4328,4329,4333))
+with (r/'dialogue-fifteenth.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'npc-names.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v
+with (r/'npc-names-next.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+with (r/'scene-next.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+selected=[e for e in src[:4675] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
