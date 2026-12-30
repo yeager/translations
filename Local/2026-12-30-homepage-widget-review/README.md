@@ -1,18 +1,9 @@
-# Homepage – Swedish widget labels
+# Homepage – lokal svensk granskning
 
-Reviewed 23 local labels against their widget implementations. The changes
-clarify count labels, align transcoding terminology and use the SI symbol
-kW where the widget appends the unit to a numeric value. See changes.tsv.
+Källrevisionen finns i revision.txt. Engelskan och den befintliga svenska katalogen jämfördes med föregående revision och var oförändrade.
 
-The source snapshots match dev at cf1fa658b72dd5a7c2818436a4486a0aaaef57a0.
-review.patch applies to the previous local Swedish proposal. Patch application
-and byte-for-byte comparison passed. The real Homepage formatter rendered
-all 967 strings without unresolved interpolation.
+Tio ytterligare etiketter har granskats mot widgetarnas användning av värdena. changes.tsv redovisar förslagen och skälen. common-sv.json innehåller hela det lokala utkastet. review.patch gäller den svenska upstream-filen i revisionen.
 
-Msgfmt and l10n-lint passed. Svlang, hunspell-sv, Swedish FOSS terminology
-and 15 Swedish TMX memories were used as supporting checks.
+Allt material i utkastet har tagits fram med AI-stöd. Projektets CONTRIBUTING.md och AGENTS.md förbjuder agentinlämnade och huvudsakligen AI-genererade PR:er. Ingen PR eller annan rapport har skickats.
 
-All changes are AI-assisted local proposals. Homepage's contribution rules
-prohibit agent-submitted PRs and predominantly AI-derived contributions.
-No PR was opened. Independent human review and full widget UI testing
-remain outstanding.
+Samtliga 967 strängar kontrollerades för interpolationsfält och renderades med projektets formatterare. Msgfmt och l10n-lint passerade för de tio ändringarna. Svlang och Hunspell användes som stöd. Tidigare terminologi- och TM-kontroller finns i föregående granskningsarkiv. Fullständig widgetvisuell kontroll och oberoende mänsklig språkgranskning återstår.
