@@ -1,0 +1,35 @@
+Ett förråd FÅR inkludera attributet ``data-yanked`` på en fillänk.
+Attributet ``data-yanked`` kan sakna värde eller ha en godtycklig sträng som värde. Förekomsten av attributet BÖR tolkas som att filen som länken pekar på har dragits tillbaka och normalt inte bör väljas av ett installationsprogram, utom i särskilda fall.
+Värdet på attributet ``data-yanked`` är, om det finns, en godtycklig sträng som anger varför filen har dragits tillbaka.
+Hur verktyg bör hantera tillbakadragna filer beskrivs i :ref:`file-yanking`.
+Ett förråd FÅR inkludera attributet ``data-provenance`` på en fillänk. Värdet MÅSTE vara en fullständig URL som anger var filens proveniens finns. URL:en MÅSTE representera ett `säkert ursprung <https://www.chromium.org/Home/chromium-security/prefer-secure-origins-for-powerful-new-features/>`_.
+Attributet ``data-provenance`` lades till i API-version 1.3.
+Formatet för den länkade proveniensinformationen definieras i :ref:`index-hosted-attestations`.
+Ett förråd FÅR inkludera metataggarna ``pypi:project-status`` och ``pypi:project-status-reason`` i själva svaret.
+Värdet på ``pypi:project-status`` MÅSTE vara en giltig projektstatusmarkör, medan värdet på ``pypi:project-status-reason``, om det anges, MÅSTE vara en godtycklig sträng.
+Giltiga projektstatusmarkörer och deras betydelser beskrivs i :ref:`project-status-markers`.
+Metataggarna ``pypi:project-status`` och ``pypi:project-status-reason`` lades till i API-version 1.4.
+Tillhandahåll distributionsmetadata i det enkla förråds-API:et
+På en projektsida i ett enkelt förråd FÅR varje ankartagg som pekar på en distribution ha attributet ``data-dist-info-metadata``. Attributets förekomst anger att distributionen som taggen representerar MÅSTE innehålla en fil med kärnmetadata som inte ändras när distributionen bearbetas eller installeras, eller båda delarna.
+Om attributet ``data-dist-info-metadata`` finns MÅSTE förrådet tillhandahålla distributionens fil med kärnmetadata bredvid distributionen, med ``.metadata`` tillagt efter distributionens filnamn. Kärnmetadata för en distribution som tillhandahålls på ``/files/distribution-1.0-py3.none.any.whl`` skulle till exempel finnas på ``/files/distribution-1.0-py3.none.any.whl.metadata``. Detta liknar hur :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` anger platsen för GPG-signaturfilen.
+Förrådet BÖR ange hashvärdet för filen med kärnmetadata som värde för attributet ``data-dist-info-metadata`` med syntaxen ``<hashname>=<hashvalue>``. Här är ``<hashname>`` namnet på den använda hashfunktionen med gemener och ``<hashvalue>`` det hexadecimalt kodade hashvärdet. Förrådet FÅR använda ``true`` som attributvärde om ett hashvärde saknas.
+Bakåtkompatibilitet
+Om en ankartagg saknar attributet ``data-dist-info-metadata`` förväntas verktygen återgå till sitt nuvarande beteende att ladda ned distributionen för att granska metadata.
+Äldre verktyg som saknar stöd för det nya attributet ``data-dist-info-metadata`` förväntas ignorera attributet och fortsätta ladda ned distributionen för att granska metadata. Detta liknar hur tidigare tillägg av ``data-``-attribut förväntas fungera med befintliga verktyg.
+JSON-baserat enkelt API för Python-paketindex
+För att möjliggöra tolkning av svar med enbart standardbiblioteket anger denna specifikation att alla svar, utom själva filerna och HTML-svaren från :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>`, bör serialiseras med hjälp av `JSON <https://www.json.org/>`_.
+För att möjliggöra identifiering utan konfiguration och minimera antalet ytterligare HTTP-begäranden utökar denna specifikation :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` så att alla API-ändpunkter, utom själva filerna, använder HTTP-innehållsförhandling för att låta klient och server välja rätt serialiseringsformat, det vill säga HTML eller JSON.
+Versioneringen följer formatet (``Major.Minor``) i :ref:`API:ets versionsspecifikation <simple-repository-api-versioning>`, som har fastställt de befintliga HTML-svarens version till ``1.0``. Eftersom denna specifikation beskriver ett annat serialiseringsformat för befintliga funktioner och inte inför nya API-funktioner ändrar den inte versionen ``1.0``, utan beskriver hur dessa svar serialiseras till JSON.
+Liksom i :ref:`API:ets versionsspecifikation <simple-repository-api-versioning>` MÅSTE huvudversionsnumret höjas om ändringar av det nya formatet innebär att befintliga klienter inte längre kan förväntas förstå formatet på ett meningsfullt sätt.
+På samma sätt MÅSTE underversionen höjas om funktioner läggs till eller tas bort från formatet, men befintliga klienter fortfarande förväntas kunna förstå formatet på ett meningsfullt sätt.
+Ändringar som inte hindrar befintliga klienter från att förstå formatet på ett meningsfullt sätt och som inte innebär att funktioner läggs till eller tas bort får göras utan att versionsnumret ändras.
+Detta är avsiktligt vagt formulerat eftersom specifikationen anser att framtida specifikationer som ändrar API:et bäst kan utreda och avgöra om ändringen bör höja huvudversionen eller underversionen.
+Framtida API-versioner kan lägga till sådant som bara kan representeras i vissa av versionens tillgängliga serialiseringsformat. Versionsnumren för alla serialiseringsformat inom en huvudversion BÖR hållas synkroniserade, men hur en funktion serialiseras i varje format kan variera, inklusive huruvida funktionen alls finns med.
+Avsikten med denna specifikation är att API:et ska betraktas som URL-ändpunkter som returnerar data vars tolkning definieras av uppgifternas version och som sedan serialiseras till det avsedda formatet.
+JSON-serialisering
+URL-strukturen från :ref:`den grundläggande HTML API-specifikationen <simple-repository-html-serialization>` gäller fortfarande, eftersom denna specifikation bara lägger till ett serialiseringsformat för det befintliga API:et.
+Följande begränsningar gäller för alla JSON-serialiserade svar som beskrivs i denna specifikation:
+Alla JSON-svar kommer *alltid* att vara ett JSON-objekt i stället för en matris eller någon annan typ.
+JSON har ingen inbyggd URL-typ, men alla värden som representerar en URL i detta API får vara absoluta eller relativa så länge de pekar på rätt plats. Relativa URL:er är relativa till den aktuella URL:en på samma sätt som i HTML.
+Ytterligare nycklar får läggas till i alla ordlisteobjekt i API-svaren och klienter MÅSTE ignorera nycklar som de inte förstår.
+Alla JSON-svar kommer att ha en ``meta``-nyckel som innehåller information om själva svaret snarare än om svarets innehåll.
