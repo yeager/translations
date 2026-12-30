@@ -1,3 +1,16 @@
+diff --git a/app/services/exports/create.rb b/app/services/exports/create.rb
+index e39e6f2c..b58a9677 100644
+--- a/app/services/exports/create.rb
++++ b/app/services/exports/create.rb
+@@ -59,7 +59,7 @@ class Exports::Create
+     case file_format.to_sym
+     when :json then Exports::PointGeojsonSerializer.new(time_framed_points).call
+     when :gpx  then Exports::PointGpxSerializer.new(time_framed_points, export.name).call
+-    else raise ArgumentError, I18n.t('services.exports.create.unsupported_file_format', format: file_format)
++    else raise ArgumentError, I18n.t('services.exports.create.unsupported_file_format', file_format: file_format)
+     end
+   end
+ 
 diff --git a/config/application.rb b/config/application.rb
 index fd15a5ea..bc543118 100644
 --- a/config/application.rb
@@ -371,6 +384,19 @@ index 00000000..1924e13c
 +      not_saved:
 +        one: '1 fel hindrade %{resource} från att sparas:'
 +        other: '%{count} fel hindrade %{resource} från att sparas:'
+diff --git a/config/locales/en.yml b/config/locales/en.yml
+index 431fc935..0b867487 100644
+--- a/config/locales/en.yml
++++ b/config/locales/en.yml
+@@ -3841,7 +3841,7 @@ en:
+         export_name_successfully_finished: Export "%{name}" successfully finished.
+         export_failed: Export failed
+         export_name_failed_message: "Export \"%{name}\" failed: %{message}"
+-        unsupported_file_format: 'Unsupported file format: %{format}'
++        unsupported_file_format: 'Unsupported file format: %{file_format}'
+     families:
+       auto_create:
+         default_name: My Family
 diff --git a/config/locales/first_admin_setup.sv.yml b/config/locales/first_admin_setup.sv.yml
 new file mode 100644
 index 00000000..918cc7f4
@@ -718,7 +744,7 @@ index 00000000..92bfa20a
 +      geofence_boundary: Geografisk avgränsning
 diff --git a/config/locales/sv.yml b/config/locales/sv.yml
 new file mode 100644
-index 00000000..23cce220
+index 00000000..bd34736a
 --- /dev/null
 +++ b/config/locales/sv.yml
 @@ -0,0 +1,5574 @@
@@ -4975,7 +5001,7 @@ index 00000000..23cce220
 +        export_name_successfully_finished: Exporten ”%{name}” slutfördes.
 +        export_failed: Exporten misslyckades
 +        export_name_failed_message: 'Exporten ”%{name}” misslyckades: %{message}'
-+        unsupported_file_format: 'Filformatet stöds inte: %{format}'
++        unsupported_file_format: 'Filformatet stöds inte: %{file_format}'
 +    families:
 +      auto_create:
 +        default_name: Min familj

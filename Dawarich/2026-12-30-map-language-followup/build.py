@@ -33,14 +33,30 @@ with tempfile.TemporaryDirectory() as temp:
    writer.writerow([key,get(en,key),old,new])
    raw=re.sub(pattern,lambda _:new,raw,count=1)
  yaml.safe_load(raw)
- blob=git('hash-object','-w','--stdin',data=raw.encode()).decode().strip()
- git('update-index','--cacheinfo','100644,'+blob+','+path)
+ def stage(filename,content):
+  blob=git('hash-object','-w','--stdin',data=content.encode()).decode().strip()
+  git('update-index','--cacheinfo','100644,'+blob+','+filename)
+ # Ruby I18n reserves :format. Keep the JavaScript placeholder unchanged.
+ old_sv='Filformatet stöds inte: %{format}'
+ assert raw.count(old_sv)==1
+ raw=raw.replace(old_sv,'Filformatet stöds inte: %{file_format}')
+ stage(path,raw)
+ en_path='config/locales/en.yml'
+ english=git('show',':'+en_path).decode()
+ old_en='Unsupported file format: %{format}'
+ assert english.count(old_en)==1
+ stage(en_path,english.replace(old_en,'Unsupported file format: %{file_format}'))
+ ruby_path='app/services/exports/create.rb'
+ ruby=git('show',':'+ruby_path).decode()
+ old_call="I18n.t('services.exports.create.unsupported_file_format', format: file_format)"
+ assert ruby.count(old_call)==1
+ stage(ruby_path,ruby.replace(old_call,"I18n.t('services.exports.create.unsupported_file_format', file_format: file_format)"))
  (root/'swedish-localization.patch').write_bytes(git('diff','--cached','--binary',base))
  target=pathlib.Path(temp)/'verify'
  loc=target/'config/locales';loc.mkdir(parents=True)
  for f in git('ls-tree','-r','--name-only',base,'--','config/locales').decode().splitlines():
   if f.endswith('.en.yml') or f=='config/locales/en.yml':
-   (loc/pathlib.Path(f).name).write_bytes(git('show',base+':'+f))
+   (loc/pathlib.Path(f).name).write_bytes(git('show',':'+f))
  for f in git('diff','--cached','--name-only',base).decode().splitlines():
   if f.startswith('config/locales/') and (f.endswith('.sv.yml') or f==path):
    (loc/pathlib.Path(f).name).write_bytes(git('show',':'+f))
