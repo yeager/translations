@@ -1,0 +1,1 @@
+Reconciles exact ordered live-public receipts with the signed Forky snapshot. Live publication and signed archive inclusion are reported separately. Tested with unit tests and the running dashboard API.
