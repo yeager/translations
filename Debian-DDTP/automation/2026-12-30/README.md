@@ -7,3 +7,5 @@ For resolved batches, the service writes receipts, checks public visibility at a
 Run `python3 ddtp_finalize_review_batches.py --dry-run` to inspect eligibility and `python3 -m unittest -v test_ddtp_finalize_review_batches` to test disposition handling. The systemd units use the local workspace path and require adjustment on another host. Existing submission workers and their shared lock remain responsible for network pacing.
 
 The submission snapshot is revalidated under the shared lock after waiting. The resume helper waits for higher-priority batches and distinguishes an active writer from an interrupted attempt.
+
+The finalizer also handles model-generated batches from 523 onward when exact review evidence identifies the batch, source and candidate. Already archived batch files are skipped, including those stored in grouped archives. Model-generated batches include their review evidence and workbench source in the archive.

@@ -7,8 +7,15 @@ base="DDTP-archive-yeager-reviewed-$batch"
 prefix="DDTP-batch-$batch"
 files=("$base.json" "$base-alla-granskningar.json" "$base-l10n-lint.json"
        "$base-terminologi.sources.json" "$base-terminologi.jsonl" "$base.sprakcheck.jsonl"
-       "$prefix-save-receipts.json" "$prefix-public-verification.jsonl"
-       "ddtp_stage_source_review_$batch.py")
+       "$prefix-save-receipts.json" "$prefix-public-verification.jsonl")
+if [[ -f "ddtp_stage_source_review_$batch.py" ]]; then
+ files+=("ddtp_stage_source_review_$batch.py")
+elif [[ -f "$prefix-review-evidence.json" ]]; then
+ files+=("ddtp_workbench_semantic_stage.py")
+else
+ echo "Missing review provenance" >&2; exit 1
+fi
+if [[ -f "$prefix-review-evidence.json" ]]; then files+=("$prefix-review-evidence.json"); fi
 if [[ -f "ddtp_refine_source_review_$batch.py" ]]; then files+=("ddtp_refine_source_review_$batch.py"); fi
 if [[ -f "$prefix-disposition.json" ]]; then files+=("$prefix-disposition.json"); fi
 for file in "${files[@]}"; do test -f "$file"; done

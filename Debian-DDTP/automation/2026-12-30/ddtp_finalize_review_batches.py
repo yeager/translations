@@ -49,12 +49,13 @@ def main():
         except BlockingIOError:return
         history=records(ROOT/'DDTP-archive-yeager-submissions.jsonl')
         evidence={r['package']:r for r in json.loads((ROOT/'DDTP-separate-language-reviews.json').read_text())}
+        archived={p.name for p in (REPO/'Debian-DDTP').rglob(
+            'DDTP-archive-yeager-reviewed-*.json')}
         for batch in sorted(ROOT.glob('DDTP-archive-yeager-reviewed-*.json')):
             suffix=batch.stem.rsplit('-',1)[-1]
-            if not suffix.isdigit() or int(suffix)<727:continue
+            if not suffix.isdigit() or int(suffix)<523 or batch.name in archived:continue
             if list((REPO/'Debian-DDTP').glob(f'*/*batch-{suffix}')):continue
             stage=ROOT/f'ddtp_stage_source_review_{suffix}.py'
-            if not stage.exists():continue
             qa_path=batch.with_name(batch.stem+'-alla-granskningar.json')
             if not qa_path.exists():continue
             qa=json.loads(qa_path.read_text());rows=json.loads(batch.read_text())
@@ -64,10 +65,30 @@ def main():
             result=disposition(rows,history,evidence)
             if result is None:continue
             receipts,superseded=result
+            proofs=[]
+            for row in rows:
+                proof=evidence.get(row['package'],{})
+                if (proof.get('batch')==batch.name
+                    and proof.get('source_sha256')==row['source_sha256']
+                    and proof.get('candidate_sha256')==candidate_sha(row)
+                    and proof.get('review_method') in (
+                        'local_assistant_source_comparison',
+                        'local_model_separate_source_comparisons')):
+                    proofs.append(proof)
+                elif not any(x['package']==row['package'] for x in superseded):
+                    break
+            else:
+                pass
+            if len(proofs)+len(superseded)!=len(rows):continue
+            if not stage.exists() and not all(
+                p['review_method']=='local_model_separate_source_comparisons' for p in proofs):
+                continue
             if args.dry_run:
                 print(suffix,'ready',len(receipts),'saved',len(superseded),'superseded',flush=True)
                 continue
             prefix=ROOT/f'DDTP-batch-{suffix}'
+            Path(str(prefix)+'-review-evidence.json').write_text(
+                json.dumps(proofs,ensure_ascii=False,indent=2)+'\n')
             receipt_path=Path(str(prefix)+'-save-receipts.json')
             public_path=Path(str(prefix)+'-public-verification.jsonl')
             receipt_path.write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n')
