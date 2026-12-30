@@ -1,0 +1,119 @@
+--- a/sv.json
++++ b/sv.json
+@@ -339,7 +339,7 @@
+         "desc": "Organisationens hemligheter kan användas i pipelines för alla kodförråd som organisationen äger."
+       },
+       "registries": {
+-        "desc": "Organisationens registeruppgifter kan läggas till för att använda privata containeravbildningar i alla organisationens pipelines."
++        "desc": "Du kan lägga till inloggningsuppgifter för containerregister för att använda privata containeravbildningar i alla organisationens pipelines."
+       },
+       "agents": {
+         "desc": "Agenter registrerade för denna organisation.",
+@@ -360,8 +360,8 @@
+         "warning": "Dessa hemligheter är tillgängliga för alla användare."
+       },
+       "registries": {
+-        "desc": "Globala registeruppgifter kan läggas till för att använda privata containeravbildningar i alla pipelines.",
+-        "warning": "Dessa registeruppgifter är tillgängliga för alla användare."
++        "desc": "Du kan lägga till globala inloggningsuppgifter för containerregister för användning i alla pipelines.",
++        "warning": "Dessa inloggningsuppgifter för containerregister är tillgängliga för alla användare."
+       },
+       "agents": {
+         "agents": "Agenter",
+@@ -393,7 +393,7 @@
+         },
+         "capacity": {
+           "capacity": "Kapacitet",
+-          "desc": "Det största antal pipelines som agenten kan köra parallellt.",
++          "desc": "Maximalt antal pipelines som agenten kan köra samtidigt.",
+           "badge": "kapacitet"
+         },
+         "custom_labels": {
+@@ -443,7 +443,7 @@
+       },
+       "users": {
+         "users": "Användare",
+-        "desc": "Användare registrerade för denna server.",
++        "desc": "Användare som är registrerade på den här servern.",
+         "login": "Användarnamn",
+         "email": "E-post",
+         "avatar_url": "Avatar-URL",
+@@ -461,7 +461,7 @@
+           "placeholder": "Användaren är administratör",
+           "admin_warning": "Den här användaren anges i miljövariabeln WOODPECKER_ADMIN. Om administratörsbehörigheten återkallas här gäller det bara till nästa serveromstart. Ta även bort användaren ur miljövariabeln för att återkalla behörigheten permanent.",
+           "admin_env": "Administratör (miljö)",
+-          "admin_env_desc": "Användaren är administratör eftersom den anges i WOODPECKER_ADMIN.",
++          "admin_env_desc": "Användaren är administratör eftersom användaren anges i WOODPECKER_ADMIN.",
+           "admin_revoked": "Administratörsbehörigheten är tillfälligt återkallad",
+           "admin_revoked_desc": "Användaren anges i WOODPECKER_ADMIN-miljökonfigurationen, men administratörsbehörigheten har återkallats här. Användaren blir administratör igen vid första inloggningen efter nästa serveromstart, om användaren inte tas bort från WOODPECKER_ADMIN."
+         },
+@@ -517,7 +517,7 @@
+         "desc": "Användarhemligheter kan användas i pipelines för alla kodförråd som ägs av användaren."
+       },
+       "registries": {
+-        "desc": "Du kan lägga till registeruppgifter för att använda privata containeravbildningar i alla dina personliga pipelines."
++        "desc": "Du kan lägga till inloggningsuppgifter för containerregister för att använda privata containeravbildningar i alla dina personliga pipelines."
+       },
+       "cli_and_api": {
+         "cli_and_api": "CLI & API",
+@@ -565,24 +565,24 @@
+     "delete": "Ta bort hemlighet"
+   },
+   "registries": {
+-    "registries": "Register",
+-    "credentials": "Registeruppgifter",
+-    "desc": "Registeruppgifter kan läggas till för att använda privata containeravbildningar i pipelines.",
+-    "none": "Det finns inga registeruppgifter ännu.",
++    "registries": "Containerregister",
++    "credentials": "Inloggningsuppgifter för containerregister",
++    "desc": "Du kan lägga till inloggningsuppgifter för containerregister för att använda privata containeravbildningar i pipelines.",
++    "none": "Det finns inga inloggningsuppgifter för containerregister ännu.",
+     "address": {
+       "address": "Adress",
+-      "desc": "Registeradress (t.ex. docker.io)"
+-    },
+-    "show": "Visa register",
+-    "save": "Spara registret",
+-    "add": "Lägg till register",
+-    "view": "Visa registret",
+-    "edit": "Redigera registret",
+-    "delete": "Ta bort registret",
+-    "delete_confirm": "Vill du verkligen ta bort det här registret?",
+-    "created": "Registeruppgifterna har skapats",
+-    "saved": "Registeruppgifterna har sparats",
+-    "deleted": "Registeruppgifterna har tagits bort"
++      "desc": "Containerregistrets adress (t.ex. docker.io)"
++    },
++    "show": "Visa containerregister",
++    "save": "Spara containerregister",
++    "add": "Lägg till containerregister",
++    "view": "Visa containerregister",
++    "edit": "Redigera containerregister",
++    "delete": "Ta bort containerregister",
++    "delete_confirm": "Vill du verkligen ta bort det här containerregistret?",
++    "created": "Inloggningsuppgifterna för containerregistret har skapats",
++    "saved": "Inloggningsuppgifterna för containerregistret har sparats",
++    "deleted": "Inloggningsuppgifterna för containerregistret har tagits bort"
+   },
+   "default": "standard",
+   "info": "Information",
+@@ -590,8 +590,8 @@
+   "update_woodpecker": "Uppdatera din Woodpecker-instans till {0}",
+   "global_level_secret": "global hemlighet",
+   "org_level_secret": "organisationshemlighet",
+-  "global_level_registry": "globalt register",
+-  "org_level_registry": "organisationsregistret",
++  "global_level_registry": "globalt containerregister",
++  "org_level_registry": "organisationens containerregister",
+   "login_to_cli": "Logga in på CLI",
+   "login_to_cli_description": "Om du fortsätter kommer du att loggas in på CLI.",
+   "abort": "Avbryt",
+@@ -610,7 +610,7 @@
+   "extensions_description": "Tillägg är HTTP-tjänster som Woodpecker kan anropa i stället för de inbyggda tjänsterna.",
+   "extension_endpoint_placeholder": "t.ex. https://example.com/api",
+   "config_extension_endpoint": "Slutpunkt för konfigurationstillägg",
+-  "registry_extension_endpoint": "Slutpunkt för registertillägg",
++  "registry_extension_endpoint": "Slutpunkt för tillägget för containerregister",
+   "config_extension_exclusive": "Exklusiv",
+   "config_extension_exclusive_desc": "Om detta aktiveras hoppas alla andra sätt att hämta konfiguration över, även hämtning från kodvärden.",
+   "secret_extension_endpoint": "Slutpunkt för hemlighetstillägg",
