@@ -1,0 +1,1 @@
+Manuell granskning av hjälptexter mot kinesiska original och Peachs navigering. Nio korrigeringar verifierade i Weblate. Menynamn återger originalens betydelse och bör även kontrolleras i den svenska körande appen.
