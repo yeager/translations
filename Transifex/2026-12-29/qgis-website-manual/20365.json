@@ -1,0 +1,152 @@
+[
+  {
+    "index": 20365,
+    "source": "Feature: Add support for 3d points in pointsAreCollinear method of QgsGeometryutils",
+    "previous": "Funktion: Stöd för 3D-punkter i metoden pointsAreCollinear i QgsGeometryUtils",
+    "reviewed": "Funktion: Stöd för 3D-punkter i metoden pointsAreCollinear i QgsGeometryUtils"
+  },
+  {
+    "index": 20366,
+    "source": "Previous versions of the `QgsGeometryUtilsBase::pointsAreCollinear` method only worked for 2D points; it has now been extended to support 2D and 3D points and calls the corresponding `QgsGeometryUtilsBase` function. A new `QgsGeometryUtilsBase::points3DAreCollinear` has also been introduced, which works for 3D points.",
+    "previous": "Tidigare fungerade `QgsGeometryUtilsBase::pointsAreCollinear` bara för 2D-punkter. Metoden stöder nu både 2D- och 3D-punkter och anropar motsvarande funktion i `QgsGeometryUtilsBase`. Den nya metoden `QgsGeometryUtilsBase::points3DAreCollinear` fungerar för 3D-punkter.",
+    "reviewed": "Tidigare fungerade `QgsGeometryUtilsBase::pointsAreCollinear` bara för 2D-punkter. Metoden stöder nu både 2D- och 3D-punkter och anropar motsvarande funktion i `QgsGeometryUtilsBase`. Den nya metoden `QgsGeometryUtilsBase::points3DAreCollinear` fungerar för 3D-punkter."
+  },
+  {
+    "index": 20367,
+    "source": "Feature: Implement QgsVectorLayer.as_geopandas()",
+    "previous": "Funktion: Implementera QgsVectorLayer.as_geopandas()",
+    "reviewed": "Funktion: Implementera QgsVectorLayer.as_geopandas()"
+  },
+  {
+    "index": 20368,
+    "source": "The PyQgis API now provides a method to natively convert QgsVectorLayer objects to Geopandas dataframes, including the attributes. Note that this requires the GeoPandas library as a dependency in the QGIS Environment.",
+    "previous": "PyQGIS-API:t har nu en metod för att direkt konvertera QgsVectorLayer-objekt till GeoPandas-dataramar, inklusive attributen. Det kräver biblioteket GeoPandas i QGIS-miljön.",
+    "reviewed": "PyQGIS-API:t har nu en metod för att direkt konvertera QgsVectorLayer-objekt till GeoPandas-dataramar, inklusive attributen. Det kräver biblioteket GeoPandas i QGIS-miljön."
+  },
+  {
+    "index": 20369,
+    "source": "<img src=\"images/entries/cf6f4588f8da7d899a519e10117847b68fcbe292.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/cf6f4588f8da7d899a519e10117847b68fcbe292.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/cf6f4588f8da7d899a519e10117847b68fcbe292.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20370,
+    "source": "Feature: Expose 3D map tools to PyQgis API",
+    "previous": "Funktion: Gör 3D-kartverktyg tillgängliga i PyQGIS-API:t",
+    "reviewed": "Funktion: Gör 3D-kartverktyg tillgängliga i PyQGIS-API:t"
+  },
+  {
+    "index": 20371,
+    "source": "Users can now create custom map tools to interact with the 3D map canvas using the `Qgs3DMapTool` base class.",
+    "previous": "Användaren kan nu skapa egna kartverktyg för att interagera med 3D-kartduken med basklassen `Qgs3DMapTool`.",
+    "reviewed": "Användaren kan nu skapa egna kartverktyg för att interagera med 3D-kartduken med basklassen `Qgs3DMapTool`."
+  },
+  {
+    "index": 20372,
+    "source": "This feature was funded by [SIGNON Deutschland GmbH](https://signon-group.com/en)",
+    "previous": "Funktionen finansierades av [SIGNON Deutschland GmbH](https://signon-group.com/en)",
+    "reviewed": "Funktionen finansierades av [SIGNON Deutschland GmbH](https://signon-group.com/en)"
+  },
+  {
+    "index": 20373,
+    "source": "Feature: Expose 3D map canvas cross section mode to PyQgis API",
+    "previous": "Funktion: Gör 3D-kartdukens tvärsnittsläge tillgängligt i PyQGIS-API:t",
+    "reviewed": "Funktion: Gör 3D-kartdukens tvärsnittsläge tillgängligt i PyQGIS-API:t"
+  },
+  {
+    "index": 20374,
+    "source": "The 3D *Cross section tool* functionality is now exposed to the PyQgis API. One can now easily create and apply the four clipping planes to a 3D map view using Python and a 3D view's map coordinates.",
+    "previous": "Funktionen *Tvärsnittsverktyg* i 3D är nu tillgänglig i PyQGIS-API:t. Med Python och kartkoordinaterna i en 3D-vy går det enkelt att skapa och tillämpa de fyra klippningsplanen i vyn.",
+    "reviewed": "Funktionen *Tvärsnittsverktyg* i 3D är nu tillgänglig i PyQGIS-API:t. Med Python och kartkoordinaterna i en 3D-vy går det enkelt att skapa och tillämpa de fyra klippningsplanen i vyn."
+  },
+  {
+    "index": 20375,
+    "source": "Feature: Refactor ray casting and expose to PyQgis API",
+    "previous": "Funktion: Omstrukturera funktionerna för strålkastning och gör dem tillgängliga i PyQGIS-API:t",
+    "reviewed": "Funktion: Omstrukturera funktionerna för strålkastning och gör dem tillgängliga i PyQGIS-API:t"
+  },
+  {
+    "index": 20376,
+    "source": "The duplicated `Ray3D` class has been removed in favor of `QgsRay3D`, which has had missing methods added accordingly. The exposure of `Qgs3DMapCanvas::castRay()` to the PyQgis API will effectively allow Python plugins to perform ray casting in 3D map canvases and manage the resulting hits.",
+    "previous": "Den duplicerade klassen `Ray3D` har tagits bort till förmån för `QgsRay3D`, som har fått de metoder som saknades. Genom att göra `Qgs3DMapCanvas::castRay()` tillgänglig i PyQGIS-API:t kan Python-insticksmoduler kasta strålar i 3D-kartdukar och hantera träffarna.",
+    "reviewed": "Den duplicerade klassen `Ray3D` har tagits bort till förmån för `QgsRay3D`, som har fått de metoder som saknades. Genom att göra `Qgs3DMapCanvas::castRay()` tillgänglig i PyQGIS-API:t kan Python-insticksmoduler kasta strålar i 3D-kartdukar och hantera träffarna."
+  },
+  {
+    "index": 20377,
+    "source": "Feature: TemplatedLineSymbolLayer to enable blank areas implementation",
+    "previous": "Funktion: TemplatedLineSymbolLayer för stöd för tomma områden",
+    "reviewed": "Funktion: TemplatedLineSymbolLayer för stöd för tomma områden"
+  },
+  {
+    "index": 20378,
+    "source": "The QGIS API was extended to support the implementation of blank area operations in line with [QEP \\#345](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/345).",
+    "previous": "QGIS API har utökats för att stödja åtgärder för tomma områden enligt [QEP \\#345](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/345).",
+    "reviewed": "QGIS API har utökats för att stödja åtgärder för tomma områden enligt [QEP \\#345](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/345)."
+  },
+  {
+    "index": 20379,
+    "source": "Feature: Port Hub distance algorithm to C++",
+    "previous": "Funktion: Portera algoritmen Hub distance till C++",
+    "reviewed": "Funktion: Portera algoritmen Hub distance till C++"
+  },
+  {
+    "index": 20380,
+    "source": "The Processing Hub distance algorithm has been ported from Python to C++.<br />This algorithm replaces Distance to nearest hub (points) and Distance to nearest hub (line to hub) algorithms as it produces two optional outputs as these two algorithms. The original algorithms are marked as deprecated.",
+    "previous": "Processing-algoritmen Hub distance har porterats från Python till C++.<br />Den ersätter algoritmerna Distance to nearest hub (points) och Distance to nearest hub (line to hub) genom att erbjuda deras två utdata som valfria alternativ. De ursprungliga algoritmerna har markerats som föråldrade.",
+    "reviewed": "Processing-algoritmen Hub distance har porterats från Python till C++.<br />Den ersätter algoritmerna Distance to nearest hub (points) och Distance to nearest hub (line to hub) genom att erbjuda deras två utdata som valfria alternativ. De ursprungliga algoritmerna har markerats som föråldrade."
+  },
+  {
+    "index": 20381,
+    "source": "Feature: Add support for SFCGAL library",
+    "previous": "Funktion: Stöd för biblioteket SFCGAL",
+    "reviewed": "Funktion: Stöd för biblioteket SFCGAL"
+  },
+  {
+    "index": 20382,
+    "source": "Native support for SFCGAL, an advanced geometric computations library, has been added to QGIS in line with [QEP \\#340](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/340).<br />This feature adds two primary additional classes to the QGIS API:",
+    "previous": "Inbyggt stöd för SFCGAL, ett bibliotek för avancerade geometriska beräkningar, har lagts till i QGIS enligt [QEP \\#340](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/340).<br />Funktionen lägger till två huvudsakliga klasser i QGIS API:",
+    "reviewed": "Inbyggt stöd för SFCGAL, ett bibliotek för avancerade geometriska beräkningar, har lagts till i QGIS enligt [QEP \\#340](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/340).<br />Funktionen lägger till två huvudsakliga klasser i QGIS API:"
+  },
+  {
+    "index": 20383,
+    "source": "QgsSfcgalEngine: Exposes SFCGAL C API to QGIS. Also adds memory and error management.",
+    "previous": "QgsSfcgalEngine: Gör SFCGAL:s C-API tillgängligt för QGIS. Lägger också till minnes- och felhantering.",
+    "reviewed": "QgsSfcgalEngine: Gör SFCGAL:s C-API tillgängligt för QGIS. Lägger också till minnes- och felhantering."
+  },
+  {
+    "index": 20384,
+    "source": "QgsSfcgalGeometry: Keeps a handle to SFCGAL geometry representation to reduce geometry conversion between QGIS and SFCGAL<br />Developed with support from:",
+    "previous": "QgsSfcgalGeometry: Behåller en referens till SFCGAL:s geometrirepresentation för att minska antalet geometrikonverteringar mellan QGIS och SFCGAL.<br />Utvecklat med stöd från:",
+    "reviewed": "QgsSfcgalGeometry: Behåller en referens till SFCGAL:s geometrirepresentation för att minska antalet geometrikonverteringar mellan QGIS och SFCGAL.<br />Utvecklat med stöd från:"
+  },
+  {
+    "index": 20385,
+    "source": "CEA/DAM",
+    "previous": "CEA/DAM",
+    "reviewed": "CEA/DAM"
+  },
+  {
+    "index": 20386,
+    "source": "CP4SC/France Relance/European Union",
+    "previous": "CP4SC/France Relance/Europeiska unionen",
+    "reviewed": "CP4SC/France Relance/Europeiska unionen"
+  },
+  {
+    "index": 20387,
+    "source": "Stadt Frankfurt am Main",
+    "previous": "Stadt Frankfurt am Main",
+    "reviewed": "Stadt Frankfurt am Main"
+  },
+  {
+    "index": 20388,
+    "source": "OPENGIS.ch",
+    "previous": "OPENGIS.ch",
+    "reviewed": "OPENGIS.ch"
+  },
+  {
+    "index": 20389,
+    "source": "QGIS Server won't render VRT in WMS requests",
+    "previous": "QGIS Server återger inte VRT i WMS-begäranden",
+    "reviewed": "QGIS Server återger inte VRT i WMS-begäranden"
+  }
+]
