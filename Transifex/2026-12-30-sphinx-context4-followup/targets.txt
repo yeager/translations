@@ -1,0 +1,336 @@
+Adrián Chaves (Gallaecio) – förbättringar av täckningsutdatagenereraren
+Alastair Houghton – Apple Help-utdatagenererare
+Antonio Valentino – qthelp-utdatagenereraren och arv av dokumentsträngar
+Brecht Machiels -- ingångspunkter för utdatagenererare
+Buck Evan -- attrapputdatagenererare
+John Waltman -- Texinfo-utdatagenererare
+Josip Dzolonga -- täckningsutdatagenererare
+Julien Palard – stöd för colspan och rowspan i textutdatagenereraren
+Nathan Damon – rättning av validering av statiska sökvägar i HTML-utdatagenererare
+Roland Meister -- epub-utdatagenererare
+Taku Shimizu – epub3-utdatagenereraren
+Thomas Lamb – länkgranskningsutdatagenereraren
+Will Maier -- HTML-utdatagenererare för katalog
+sphinx.builder: Hantera saknade innehållsförteckningsrelationer (föregående/nästa kapitel) smidigare i HTML-utdatagenereraren.
+sphinx.builder: Känn inte igen HTML-utdatagenererarens kopierade källfiler (under ``_sources``) som indatafiler om källsuffixet är ``.txt``.
+Bilddirektivet stöder nu tillägget ``.*``, vilket gör att utdatagenereraren väljer det som passar bäst. Tack till Sebastian Wiesner.
+Åtgärdat fel med kataloger i den statiska sökvägen för HTML-utdatagenereraren.
+Fotnoter hanteras nu korrekt i LaTeX-utdatagenereraren: de visas på den plats i texten där fotnotreferensen finns, inte i slutet av ett avsnitt.  Tack till Andrew McNamara för den första korrigeringen.
+``SerializingHTMLBuilder`` lades till som en ny abstrakt utdatagenererare som kan subklassas för att serialisera byggd HTML i ett specifikt format.  ``PickleHTMLBuilder`` är en konkret subklass av den som använder pickle som serialiseringsimplementering.
+De nya tilläggen ``sphinx.ext.jsmath`` och ``sphinx.ext.pngmath`` ger matematiskt stöd för både HTML- och LaTeX-utdatagenererare.
+Åtgärda en bugg som förhindrade att vissa referenser genererades i LaTeX-utdatagenereraren.
+Åtgärda ett problem med Qt-hjälpprojektet som genereras av ``qthelp``-utdatagenereraren som kunde leda till att inget innehåll visades i Qt-assistenten.
+#409: Få konfigurationsvärdet ``highlight_language`` att fungera korrekt i LaTeX-utdatagenereraren.
+#377: Fixa krasch i länkcheckutdatagenereraren.
+#321: Fixa länkgenerering i LaTeX-utdatagenereraren.
+Åtgärda en bugg som förhindrar inkrementella ombyggnader för ``dirhtml``-utdatagenereraren.
+#292: Fixa sökvägen till sökindexet för ``dirhtml``-utdatagenereraren.
+#232: Stöd för icke-ASCII-metadata i Qt:s hjälputdatagenererare.
+#208: Använd MS-sanktionerade lokalinställningar, som bestäms av konfigurationsalternativet ``language``, i HTML-hjälputdatagenereraren.
+Lagt till ett ``only``-direktiv som selektivt kan inkludera text baserat på aktiverade "taggar".  Taggar kan anges på kommandoraden.  Dessutom är det aktuella utdataformatet för utdatagenereraren (t.ex. "html" eller "latex") alltid en definierad tagg.
+Utdatagenerare:
+HTML-utdatagenereraren lagrar nu en liten fil med namnet ``.buildinfo`` i sin utdatakatalog.  Den lagrar en hash av konfigurationsvärden som kan användas för att avgöra om en fullständig ombyggnad behöver göras (t.ex. efter ändring av ``html_theme``).
+Ny utdatagenererare för Qt-hjälpsamlingar, av Antonio Valentino.
+#96: LaTeX-utdatagenereraren stöder nu figurer som är omslutna av text, när alternativet ``figwidth`` och höger/vänsterjustering används.
+#574: Lägg till specialkod för bättre stöd för japanska dokument i LaTeX-utdatagenereraren.
+#565: I LaTeX-utdatagenereraren kräver inte bara bokstavliga block olika tabellhantering, utan även en hel del andra listliknande blockelement.
+Fixa byggandet med JSON-utdatagenereraren.
+Nya utdatagenererare:
+Lagt till en utdatagenererare för Epub-formatet.
+Lade till en utdatagenererare för manualsidor.
+Lagt till en HTML-utdatagenererare för enstaka filer.
+#445: Fixar länkar till resultatsidor när man använder sökfunktionen i HTML byggd med ``dirhtml``-utdatagenereraren.
+Nya utdatagenererare och delsystem:
+Lagt till en Texinfo-utdatagenererare.
+Lagt till i18n-stöd för innehåll, en ``gettext``-utdatagenererare och relaterade verktyg.
+Biblioteket och utdatagenereraren ``websupport`` har lagts till.
+HTML-utdatagenererare:
+Övriga utdatagenererare:
+#472: Utdatagenerare av länkcheck: Kontrollera länkar parallellt, använd HTTP HEAD-förfrågningar och gör det möjligt att konfigurera timeout.  Nya konfigurationsvärden: :confval:`linkcheck_timeout` och :confval:`linkcheck_workers`.
+#28: Stöd för celler som sträcker sig över flera rader eller kolumner i LaTeX-utdatagenereraren.
+#1147: Skapa inte en sökruta i sidofältet i "singlehtml"-utdatagenereraren.
+Utdatagenerare: bygga om i18n-måldokument när katalogen uppdateras.
+#1162, PR#139: singlehtml-utdatagenereraren kopierade inte bilder till _images/.
+PR#99: Förenkla seealso-direktiv till vanliga admonitioner. Det tar bort ovanliga CSS-klasser (admonition-see-also), inkonsekventa LaTeX-rubriker (”See Also” i stället för ”See also”) och felaktig indragning i textutdatagenereraren.
+HTML-utdatagenererare
+Texinfo-utdatagenererare
+noderna ``system_message`` och ``problematic`` formateras nu på ett liknande sätt som görs av textutdatagenereraren.
+LaTeX-utdatagenererare:
+Konfigurationsvärdena för ``latex_documents``, ``texinfo_documents`` och ``man_pages`` kommer att sättas till standardvärden baserade på :confval:`master_doc` om de inte uttryckligen anges i :file:`conf.py`. Tidigare, om dessa värden inte var inställda, skulle ingen utdata genereras av deras respektive utdatagenererare.
+Lade till Docutils-nativa XML- och pseudo-XML-utdatagenererare.  Se :class:`~sphinx.builders.xml.XMLBuilder` och :class:`~sphinx.builders.xml.PseudoXMLBuilder`.
+PR#45: Linkcheck-utdatagenereraren kontrollerar nu att ``#anchor`` finns.
+PR#123, #1106: Lägg till konfigurationsvärdet ``epub_use_index``.  Om det anges kommer det att användas istället för ``html_use_index`` för epub-utdatagenereraren.
+Rätta felet där textutdatagenereraren inte tar hänsyn till breda tecken vid beräkning av rubrikunderstrykning, tabellayout och radbrytning.
+#1028: Korrigera utdata för radblock i textutdatagenereraren.
+#1018: Åtgärdat hantering av "container"-direktiv i textutdatagenereraren.
+Fixa radnummer visades inte på varningar i LaTeX- och texinfo-utdatagenererare
+#2026: Fix LaTeX-utdatagenereraren ger upphov till fel om analyserad bokstav innehåller länkar
+#1949: Använd ``safe_getattr`` i täckningsutdatagenereraren för att undvika avbrott med deskriptorer som har anpassat beteende.
+#1987: Fixa att ampersand ignoreras i ``:menuselection:`` och ``:guilabel:`` i LaTeX-utdatagenereraren
+#1675: En ny utdatagenererare, AppleHelpBuilder, har lagts till för att bygga Apples hjälpböcker.
+#1745: latexutdatagenereraren orsakade att maximalt rekursionsdjup överskreds när en fotnot själv har ett fotnotsmärke.
+gettext-utdatagenererare: gettext skickar inte ut uuid-information till genererade pot-filer som standard. Vänligen ställ in ``True`` till ``gettext_uuid`` för att skicka ut uuid-information. Dessutom, om ``python-levenshtein`` 3rd-party paketet är installerat, kommer det att förbättra beräkningstiden.
+gettext-utdatagenererare: inaktivera extrahering/tillämpning av 'index'-noden som standard. Ställ in 'index' på ``gettext_enables`` för att aktivera extrahering av indexposter.
+PR#294: I LaTeX-utdatagenereraren omsluts literal_block av en float-miljö för att hålla bildtext och innehåll tillsammans. Tack till Takeshi Komiya.
+PR#297, #1571: Lägg till egenskapen imgpath i alla utdatagenererare. Det gör det enklare att utveckla tillägg för utdatagenererare. Tack till Takeshi Komiya.
+#2867: Linkcheck-utdatagenereraren kraschar med six-1.4.  Nu är Sphinx beroende av six-1.5 eller senare
+#2846: ``singlehtml``-utdatagenereraren tar inte med figurnummer
+webbtypsnittsfiler i woff-format stöds nu av epub-utdatagenereraren.
+#2700: HtmlHelp-utdatagenereraren har hårdkodad index.html
+#2456: C++, åtgärda krasch relaterad till sammanslagning av dokument (t.ex. singlehtml- och Latex-utdatagenererare).
+#2465: latexutdatagenereraren misslyckas om inget alternativ för bildtext anges i toctree-direktivet
+#2558: uppackningsfel på devhelp-utdatagenererare
+#2561: Infoutdatagenereraren kraschar när en fotnot innehåller en länk
+#2408: dummy-utdatagenererare inte tillgänglig i Makefile och make.bat
+#2412: hyperlänkmål är trasiga i LaTeX-utdatagenereraren
+#2251: Tidigare, under glossary directives, konverterades flera termer för en definition till en enda ``term``-nod och varje term i termnoden separerades med ``termsep``-noden. I den nya implementeringen konverteras varje term till enskilda ``term``-noder och ``termsep``-noden tas bort. Genom denna förändring ändras utdatalayouten för varje utdatagenererare lite.
+#2200: Stöd för XeTeX och LuaTeX för LaTeX-utdatagenereraren.
+#1939: Lade till ``dummy``-utdatagenereraren: syntaxkontroll utan utdata.
+#1779: Lägg till EPUB 3-utdatagenererare
+#1099: Lägg till konfigurerbara försök i länkcheckutdatagenereraren. Tack till Alex Gaynor.  Kontrollera inte heller ankare som börjar med ``!``.
+#2366: Fixa tom hyperref som genereras på toctree i HTML-utdatagenereraren.
+#3657: EPUB-utdatagenereraren kraschar om det finns ett dokument som börjar med genindex
+#2073, #3443, #3490: gettext-utdatagenereraren skriver pot-filer bara om innehållet, bortsett från skapandedatumet, har ändrats. Tack till Yoshiki Shibukawa.
+#3294: ``add_latex_package()`` gör att icke-LaTeX-utdatagenererare kraschar
+#3308: Parsed-literals slår inte om mycket långa rader med pdf-utdatagenereraren (ref #3340)
+#3214: Tillåt att undertrycka "unknown mimetype"-varningar från epub-utdatagenereraren med :confval:`suppress_warnings`.
+#2469: Ignorera uppdateringar av katalogfiler för gettext-utdatagenereraren. Tack till Hiroshi Ohkubo.
+Fixa :download: roll på epub/qthelp-utdatagenererare. De ignorerar rollen eftersom de inte stöder den.
+``sphinx.ext.viewcode`` inaktiverad på singlehtml-utdatagenererare.
+Använd epub3-utdatagenererare som standard.  Och den gamla epub-utdatagenereraren byter namn till epub2.
+Byt till biblioteket requests i länkutdatagenereraren för bättre hantering av kodning
+#2725: latexutdatagenererare: möjlighet att använda användardefinierad mallfil (experimentell)
+#1604: epub3-utdatagenererare: Följ teckensnittsrelaterad CSS vid visning i iBooks.
+#2926: EPUB3-utdatagenereraren stöder vertikalt läge (alternativet ``epub3_writing_mode``)
+#3008: ``linkcheck``-utdatagenereraren ignorerar URL för självsignerade certifikat
+#1797: textutdatagenererare infogar tom rad överst
+#2874: gettext-utdatagenereraren kunde inte extrahera all text under direktiven ``only``
+#3860: URI:er för fjärrbilder utan filnamn får utdatagenererare utan stöd för fjärrbilder att krascha
+#3754: HTML-utdatagenereraren kraschar om HTML-temat lägger till egna stilmallar
+#3817: Latex-utdatagenereraren ger upphov till AttributeError
+#3639: Om ``html_experimental_html5_writer`` är tillgänglig, använder epub-utdatagenereraren den som standard.
+#3476: setuptools: Stöd för flera utdatagenererare
+#2803: Upptäckt av utdatagenererare via ingångspunkt
+#3589: Stöd för fjärrbilder på icke-HTML-utdatagenererare
+#3589: Stöd för bilder i Data URI på icke-HTML-utdatagenererare
+Lägg till ett nytt tillägg; ``sphinx.ext.imgconverter``. Det konverterar bilder i dokumentet till lämpligt format för utdatagenererare
+#3669: gettext-utdatagenereraren misslyckas med "ValueError: substring hittades inte"
+#3221: epub2-utdatagenereraren är föråldrad
+#4915, #4916: länkar på söksidan är trasiga när man använder dirhtml-utdatagenereraren
+#4720: meddelandet när en bild inte passar för en utdatagenererare är inte tydligt
+#1435: qthelp-utdatagenererare bör htmlescape nyckelord
+#4093: sphinx-build skapar tomma kataloger för okända mål/utdatagenererare
+#4354: sphinx-build skickar nu ut ett slutmeddelande.  Utdatagenerare kan ändra det genom attributet ``Builder.epilog``
+epub2-utdatagenererare
+#5563: latex: footnote_references som skapas av ett tillägg får LaTeX-utdatagenereraren att krascha
+#5035: qthelp-utdatagenereraren tillåter bindestreck i :confval:`qthelp_namespace`
+Tillämpa :confval:`trim_doctest_flags` på alla utdatagenererare (jfr text, manpages)
+quickstart: epub-utdatagenereraren är aktiverad som standard
+#5246: Lägg till :confval:`singlehtml_sidebars` för att konfigurera sidopaneler för singlehtml-utdatagenereraren
+LaTeX-utdatagenereraren kräver nu TeX Live 2015 eller senare.
+LaTeX-utdatagenereraren (med ``'pdflatex'`` :confval:`latex_engine`) behandlar grekiska Unicode-bokstäver i text (utanför matematiska uttryck) med textens typsnitt utan att maskera dem som matematik. Se beskrivningen av nyckeln ``'fontenc'`` i :confval:`latex_elements`. Sådant valfritt stöd för grekiska kräver exempelvis på Ubuntu xenial paketen ``texlive-lang-greek`` och, om standardtypsnitten inte ändrats, ``cm-super(-minimal)`` utöver Sphinx LaTeX-krav.
+LaTeX-utdatagenereraren med :confval:`latex_engine` satt till ``'xelatex'`` eller ``'lualatex'`` kräver som standard typsnitten ``FreeFont``. De tillhandahålls exempelvis av paketet ``fonts-freefont-otf`` i Ubuntu xenial och ``texlive-gnu-freefont`` i Fedora 29.
+#6655: Bild-URL:er som innehåller ``data:`` orsakar krasch i gettext-utdatagenereraren
+#6244, #6387: html-sökning: Sökningen bryts/hänger när den byggs med dirhtml-utdatagenereraren
+#6564: html: en bredd på tabellen ignorerades i HTML-utdatagenereraren
+#7806: viewcode: Det gick inte att lösa viewcode-referenser för utdatagenererare från tredje part
+#7628: imgconverter: Kör imagemagick i onödan en gång för utdatagenererare som inte stöder bilder
+#8289: epub: Tillåt att undertrycka "duplicerad ToC-post hittades"-varningar från epub-utdatagenereraren med :confval:`suppress_warnings`.
+#8093: Markeringsvarningen har fel plats i vissa utdatagenererare (LaTeX, singlehtml och så vidare)
+#6629: linkcheck: Utdatagenereraren hanterar nu hastighetsbegränsningar. Se :confval:`linkcheck_rate_limit_timeout` för detaljer.
+#8936: LaTeX: En anpassad LaTeX-utdatagenererare misslyckas med okänt nodfel
+#8649: imgconverter: Hoppa över tillgänglighetskontroll om utdatagenereraren stöder bildtypen
+Stödjer Docutils 0.17.  Observera att det ändrar utdata från HTML-utdatagenereraren. Vissa teman har inte stöd för det och du måste uppdatera din anpassade CSS för att uppgradera det.
+#9387: xml: XML-utdatagenereraren ignorerar anpassade besökare
+#9961: html: Stöd för nästlade <kbd> HTML-element i andra HTML-utdatagenererare
+#10443: epub: EPUB-utdatagenereraren kan inte upptäcka mimetypen för .webp-filen
+#10702: Återställ kompatibilitet med tredjepartsutdatagenererare.
+#11119: Undertrycka ``ValueError`` i ``linkcheck``-utdatagenereraren
+#11486: Använd MIME-typerna :rfc:`8081` för teckensnittsfiler i EPUB-utdatagenereraren. Genom att använda rätt MIME-typ förhindras varningar från ``epubcheck`` och en giltig EPUB genereras.
+#11529: Radblock i LaTeX-utdatagenereraren ger ut en falsk tom token. Patch av Adrian Vollmer.
+#9428: Exkludera substitutionsdefinitioner när ``gettext``-utdatagenereraren körs. Patch av Alvin Wong.
+Manpage-utdatagenereraren lägger nu till `OSC 8`_-ankare till hyperlänkar med hjälp av kommandot `groff`_ device control.
+#9686: html-utdatagenererare: Fixa MathJax lata laddning när ekvationer visas i titlar. Patch av Bénédikt Tran.
+#11483: utdatagenererare för enkel html: Fixa MathJax lata laddning när indexet inte innehåller några matematiska ekvationer. Patch av Bénédikt Tran.
+#11894: Lägg inte till kontrollsummor i css-filer om du bygger med htmlhelp-utdatagenereraren. Patch av reduerK akiM.
+#11970: singlehtml-utdatagenererare: gör mål-URI:er till referenser till samma dokument i enlighet med :rfc:`RFC 3986, §4.4 <3986#section-4.4>`, t.ex. blir ``index.html#foo`` ``#foo``. Patch av Eric Norige.
+#11592: Lägg till :confval:`coverage_modules` i täckningsutdatagenereraren för att uttryckligen ange vilka moduler som ska dokumenteras. Patch av Stephen Finucane.
+#12331: Rätta regressionen vid extrahering av bilder från data-URI:er sedan v7.3.0 för utdatagenererare utan inbyggt stöd för sådana URI:er i utdataformatet. Patch av James Addison.
+#12425: Använd Docutils SVG-bearbetning i HTML-utdatagenereraren och ta bort Sphinx anpassade logik. Patch av Tunç Başar Köse.
+#12652: LaTeX: Lägg till :confval:`math_numsep`-stöd till latexutdatagenereraren. Patch av Thomas Fanning och Jean-François B.
+#12852: Stöd ett :attr:`.Builder.supported_linkcode`-attribut för utdatagenererare för att möjliggöra användning av :mod:`sphinx.ext.linkcode`-genererade referenser. Patch av James Knight.
+#11970, #12551: singlehtml-utdatagenererare: gör mål-URI:er till referenser till samma dokument i enlighet med :rfc:`RFC 3986, §4.4 <3986#section-4.4>`, t.ex. blir ``index.html#foo`` ``#foo``. (obs: fortsättning på en partiell fix som lades till i Sphinx 7.3.0) Patch av James Addison (med hänvisning till tidigare arbete av Eric Norige).
+#12767: :py:meth:`.Builder.write` är typad som ``final``, vilket innebär att :event:`write-started`-händelsen kan användas av tillägg. En ny metod :py:meth:`.Builder.write_documents` har lagts till för att styra hur dokument skrivs. Detta är avsett för utdatagenererare som inte skriver ut en fil för varje dokument. Patch av Adam Turner.
+#13664: HTML-utdatagenereraren: :meth:`!sphinx.builders.html.StandaloneHTMLBuilder.render_partial` returnerar nu endast nycklarna ``fragment`` och ``title``. Ändring av Adam Turner.
+#13688: HTML-utdatagenereraren: Ersätt ``<em class="property">`` med ``<span class="property">`` för typannoteringar av attribut, så att den semantiska HTML-strukturen förbättras (`semantisk HTML-struktur <https://html.spec.whatwg.org/multipage/text-level-semantics.html>`__). Ändring av Mark Ostroth.
+#13885: Täckningsutdatagenereraren: Åtgärda TypeError när en varning om saknade moduler visas. Ändring av Damien Ayers.
+#13741: Textutdatagenereraren: Åtgärda en oändlig loop vid bearbetning av CSV-tabeller. Ändring av Bénédikt Tran.
+Konfigurera utdatagenererare
+Hitta utdatagenererare via ingångspunkter
+Tillägg för :term:`utdatagenererare` kan identifieras med hjälp av `entry points`_ (startpunkter), så att de inte behöver anges i värdet för konfigurationsalternativet :confval:`extensions`.
+Byggartillägg bör definiera en startpunkt i gruppen ``"sphinx.builders"``. Startpunktens namn måste stämma med utdatagenererarens attribut :attr:`~.Builder.name`, alltså namnet som skickas till alternativet :option:`sphinx-build --builder`. Startpunktsvärdet ska vara det punktseparerade namnet på tilläggsmodulen. Här är ett exempel på hur startpunkten för ”mybuilder” kan definieras i tilläggets ``pyproject.toml``
+Observera att utdatagenereraren fortfarande måste registreras med :meth:`~.Sphinx.add_builder` i tilläggets funktion :func:`setup`.
+Du kan :ref:`skriva en anpassad utdatagenererare <writing-builders>` som härstammar från :class:`~sphinx.builders.html.StandaloneHTMLBuilder` och anropar din valfria mallmotor.
+Namnet på utdatagenereraren (t.ex. ``html`` eller ``htmlhelp``).
+Dokumentationens titel (värdet av :confval:`html_title`), utom när utdatagenereraren "single-file" används, då den sätts till ``None``.
+Värdet på utdatagenererarens attribut :attr:`~.SerializingHTMLBuilder.out_suffix`, dvs. det filnamnstillägg som utdatafilerna kommer att få.  För en standard HTML-utdatagenererare är detta vanligtvis ``.html``.
+En sträng som innehåller sidans innehåll i HTML-format som det produceras av HTML-utdatagenereraren, innan temat tillämpas.
+Händelsen :event:`doctree-resolved` sänds ut för varje dokument som är på väg att skrivas i slutet av :ref:`fas 3 (resolving) <build-phases>` och gör att anpassad resolving kan göras på det dokumentet. Den hanterare vi har skrivit för den här händelsen är lite mer komplicerad. Om konfigurationsvärdet ``todo_include_todos`` (som vi kommer att beskriva inom kort) är false, tas alla noder ``todo`` och ``todolist`` bort från dokumenten. Om inte, förblir ``todo``-noderna bara där och hur de är.  noderna i ``todolist`` ersätts av en lista över todo-poster, komplett med bakåtlänkar till den plats där de kommer ifrån.  Listobjekten består av noderna från ``todo``-posten och docutils-noder som skapas i farten: ett stycke för varje post, som innehåller text som anger platsen, och en länk (referensnod som innehåller en kursiv nod) med bakreferensen. Referens-URI:n byggs upp av :meth:`sphinx.builders.Builder.get_relative_uri` som skapar en lämplig URI beroende på vilken utdatagenererare som används, och lägger till todo-nodens (målets) ID som ankarnamn.
+Registrera en ny utdatagenererare.
+Om värdet är True installeras utdatagenereraren ändå, även om en annan utdatagenererare redan har registrerats under samma namn
+Namnet på utdatagenereraren för återgivaren
+Besöksfunktioner för varje utdatagenererare (se nedan)
+Besöksfunktioner för varje utdatagenererare (samma som :meth:`add_node`)
+Anropas av utdatagenereraren för att initiera mallsystemet.
+Anropas av utdatagenereraren för att avgöra om utdatafilerna är inaktuella på grund av malländringar.  Returnerar mtime för den nyaste mallfilen som ändrades.  Standardimplementeringen returnerar ``0``.
+Anropas av utdatagenereraren för att rendera en mall som anges med ett filnamn och en angiven kontext (en Python-ordbok).
+Anropas av utdatagenereraren för att rendera en mall som anges som en sträng och en angiven kontext (en Python-ordbok).
+API för utdatagenererare
+Detta är basklassen för alla utdatagenererare.
+Dessa klassattribut bör ställas in på underklasser till utdatagenererare:
+Utdatagenererarens namn. Detta är det värde som används för att välja utdatagenererare på kommandoraden.
+Utdatagenererarens utdataformat, eller '' om inget utdatadokument produceras. Detta är vanligen filtillägget, t.ex. "html", men alla strängvärden accepteras. Utdatagenererarens formatsträng kan användas av olika komponenter, t.ex. :class:`.SphinxPostTransform` eller tillägg, för att avgöra om de är kompatibla med utdatagenereraren.
+Listan över MIME-typer för bildformat som stöds av utdatagenereraren. Bildfiler söks i den ordning de visas här.
+Utdatagenereraren kan producera utdatadokument som kan hämta externa bilder när de öppnas.
+Det filformat som produceras av utdatagenereraren gör det möjligt att bädda in bilder med hjälp av data-URI.
+standardklass för översättare för utdatagenereraren.  Detta kan åsidosättas med :py:meth:`~sphinx.application.Sphinx.set_translator`.
+Dessa måste implementeras i underklasser till utdatagenererare:
+Om utdatagenereraren inte skriver ut enskilda filer som motsvarar källfilerna, returneras en sträng här.  Om den gör det, returneras en iterabel med de filer som behöver skrivas.
+*typ* kan användas för att precisera länkegenskapen för enskilda utdatagenererare.
+Dessa metoder kan åsidosättas i utdatagenererarens underklasser:
+Denna metod kan åsidosättas om en utdatagenererare inte skapar utdatafiler för varje dokument.
+Attribut som kan anropas från utdatagenererarens instans:
+Som standard infogar tillägget :mod:`linkcode <sphinx.ext.linkcode>` endast referenser för en ``html``-utdatagenererare. Klassattributet ``supported_linkcode`` kan definieras i en icke-HTML-utdatagenererare för att stödja hantering av referenser som genereras av linkcode. Det förväntade värdet för detta attribut är ett uttryck som är kompatibelt med :rst:dir:`only`.
+Om en utdatagenererare t.ex. har namnet ``custom-builder`` kan följande användas:
+Sänds ut innan utdatagenereraren börjar lösa och skriva dokument.
+Dessa händelser avges av specifika utdatagenererare.
+Sänds ut när HTML-utdatagenereraren börjar skriva sidor som inte är dokument.
+Sänds ut när HTML-utdatagenereraren har skapat en kontextordbok för att rendera en mall. Detta kan användas för att lägga till egna element i kontexten.
+Utlöses när linkcheck-utdatagenereraren samlar in hyperlänkar från dokumentet.
+**Utdatagenerare**
+Byggarobjektet (vanligtvis kallat ``utdatagenererare``) är en instans av en specifik underklass av :class:`.Builder`.  Varje byggarklass vet hur man konverterar de analyserade dokumenten till ett utdataformat, eller på annat sätt bearbetar dem (t.ex. kontrollerar externa länkar).
+Om du har applikationsobjektet finns utdatagenereraren tillgänglig som ``app.builder``.
+Vissa utdatagenererare avviker från denna byggplan. Utdatagenereraren som kontrollerar externa länkar behöver till exempel bara de tolkade dokumentträden och har därför inga faser 2–4.
+En uppsättning klasser som ärver :class:`desc_sig_element`. Varje nodklass förväntas hanteras av utdatagenererarens översättarklass om den senare inte ärver från SphinxTranslator.
+Node för att markera början på en ny fil, används endast i LaTeX-utdatagenereraren.
+Utdatagenerare som ska användas.
+Kontrollera att transformeringen fungerar för den aktuella utdatagenereraren.
+En bildkonverterare är en typ av transformmodul i Docutils. Den används för att konvertera bildfiler som utdatagenereraren inte stöder till ett format som den stöder.
+`rinohtype`_ tillhandahåller en PDF-utdatagenererare som kan ersätta LaTeX-utdatagenereraren direkt.
+utdatagenererare
+En klass (som ärver från :class:`~sphinx.builders.Builder`) som tar emot tolkade dokument och utför en åtgärd på dem. Vanligtvis omvandlar utdatagenererare dokumenten till ett utdataformat, men de kan också kontrollera om dokumentationen innehåller brutna länkar eller sammanställa täckningsinformation.
+Filerna :file:`searchindex.js` som finns i katalogerna :file:`tests/js/fixtures/*` genereras genom att använda Sphinx HTML-standardutdatagenererare på motsvarande indataprojekt som finns i :file:`tests/js/roots/*`. Fixturerna tillhandahåller testdata som används av Sphinx JavaScript-enhetstester och kan återskapas genom att köra skriptet :file:`utils/generate_js_fixtures.py`.
+Till skillnad från :ref:`HTML-utdatagenererarna <html-themes>` har ``latex``-utdatagenereraren inga färdiga teman. :ref:`latex-options` och särskilt variabeln :ref:`latex_elements <latex_elements_confval>` utgör en stor del av gränssnittet för anpassning. Till exempel
+LaTeX-paketfilen :file:`sphinx.sty` laddar olika komponenter med stödmakron (även kallade kommandon) och miljöer. De används i markeringen från ``latex``-utdatagenereraren innan den konverteras till ``pdf`` med LaTeX-verktygen. Klassfilerna :file:`sphinxhowto.cls` och :file:`sphinxmanual.cls` definierar eller anpassar också vissa miljöer. Alla dessa filer finns i LaTeX-byggkatalogen.
+:program:`sphinx-build` kan skapa dokumentation i olika format.  Ett format väljs genom att ange namnet på utdatagenereraren på kommandoraden; standard är HTML.  Byggprogrammen kan också utföra andra uppgifter som är relaterade till dokumentationshantering.  En lista över tillgängliga utdatagenererare finns i :doc:`/usage/builders/index`.
+Välj en utdatagenererare med hjälp av *make-mode*. Se :doc:`/usage/builders/index` för en lista över alla inbyggda utdatagenererare i Sphinx. Tillägg kan lägga till egna utdatagenererare.
+Väljer en utdatagenererare.
+Se :doc:`/usage/builders/index` för en lista över alla Sphinx inbyggda utdatagenererare. Tillägg kan lägga till sina egna utdatagenererare.
+Om alternativet anges skrivs alltid alla utdatafiler. Som standard skrivs bara utdatafiler för nya och ändrade källfiler. (Detta kanske inte gäller för alla utdatagenererare.)
+Eftersom Sphinx måste läsa och analysera alla källfiler innan den kan skriva en utdatafil, cachas de analyserade källfilerna som "doctree pickles". Normalt placeras dessa filer i en katalog som heter :file:`.doctrees` under byggkatalogen; med det här alternativet kan du välja en annan cachekatalog (doctrees kan delas mellan alla utdatagenererare).
+Distribuera byggandet över *N* parallella processer för att göra byggandet på multiprocessormaskiner mer effektivt. Den här funktionen fungerar endast på system som stöder "fork". Windows stöds inte. Observera att inte alla delar och inte alla utdatagenererare av Sphinx kan parallelliseras. Om argumentet ``auto`` anges, använder Sphinx antalet processorer som *N*. Standardvärdet är 1.
+Ett exempel. Du har dokumentet :file:`usage.rst` i ditt Sphinx-projekt. *gettext*-utdatagenereraren placerar dess meddelanden i :file:`usage.pot`. Anta att du har spanska översättningar [2]_ lagrade i :file:`usage.po`. Följ dessa instruktioner för att översätta dina byggen:
+Anropas av utdatagenereraren för att initiera sökindexeraren. `changed` är en lista över sidnamn som ska indexeras på nytt. Du kan ta bort dem ur sökindexet innan indexeringen börjar.
+Anropas av utdatagenereraren när skrivningen är klar. Använd metoden för att slutföra eller rensa upp efter indexeringen.
+Anropas av utdatagenereraren för att lägga till ett dokumentträd i indexet. Metoden omvandlar `doctree` till text och skickar den till :meth:`add_document`. Du behöver troligen bara åsidosätta den om du måste komma åt `doctree`. Annars åsidosätter du :meth:`add_document`.
+Utdatagenerare
+Det här är Sphinx inbyggda utdatagenererare. Fler utdatagenererare kan läggas till med :doc:`tillägg </usage/extensions/index>`.
+Utdatagenererarens ”namn” måste anges med kommandoradsalternativet **-M** eller **-b** för :program:`sphinx-build` för att välja utdatagenereraren.
+Bygg HTML-sidor. Detta är standardutdatagenereraren.
+Detta är standardutdatagenereraren för HTML. Utdata är en katalog med HTML-filer, stilmallar och eventuellt reStructuredText-källfilerna. Flera konfigurationsvärden anpassar utdatagenererarens utdata. Se kapitlet :ref:`html-options` för mer information.
+Detta är en underklass till den vanliga HTML-utdatagenereraren. Utdata är en katalog med HTML-filer där varje fil heter ``index.html`` och placeras i en underkatalog med sidans namn. Dokumentet ``markup/rest.rst`` ger exempelvis filen ``markup/rest/index.html`` i stället för ``markup/rest.html``. När länkar mellan sidor skapas utelämnas ``index.html``, så webbadressen blir ``markup/rest/``.
+Den här HTML-utdatagenereraren sammanfogar hela projektet i en utdatafil. Det fungerar bara för mindre projekt. Filen får samma namn som rotdokumentet. Inga index skapas.
+Utdatagenereraren skapar samma utdata som den fristående HTML-utdatagenereraren och dessutom stödfiler för HTML Help så att Microsoft HTML Help Workshop kan kompilera dem till en CHM-fil.
+Utdatagenereraren skapar samma utdata som den fristående HTML-utdatagenereraren och dessutom stödfiler för samlingen i `Qt help`_ så att Qt:s samlingsgenerator kan kompilera dem.
+Utdatagenereraren skapar en Apple Help Book baserad på samma utdata som den fristående HTML-utdatagenereraren.
+För att skapa en giltig hjälpbok behöver utdatagenereraren kommandoradsverktyget :program:`hiutil`, som endast finns på Mac OS X 10.6 och senare. Du kan inaktivera indexeringen genom att sätta :confval:`applehelp_disable_external_tools` till ``True``. Utdata blir då giltiga först när :program:`hiutil` har körts på alla ``.lproj``-kataloger i paketet.
+Utdatagenereraren skapar samma utdata som den fristående HTML-utdatagenereraren och dessutom en stödfil för `GNOME Devhelp <https://wiki.gnome.org/Apps/Devhelp>`__ så att GNOME Devhelp kan visa filerna.
+Utdatagenereraren skapar samma utdata som den fristående HTML-utdatagenereraren och dessutom en *epub*-fil för e-boksläsare. Se :ref:`epub-faq` för mer information. Formatet beskrivs på `https://idpf.org/epub`_ och `https://en.wikipedia.org/wiki/EPUB`_. Utdatagenereraren skapar filer i *EPUB 3*-format.
+Sedan Sphinx 1.5 används epub3-utdatagenereraren som standard för epub.
+Utdatagenereraren skapar LaTeX-källfiler i utdatakatalogen. PDF-filerna måste sedan byggas i ett separat steg i den katalogen. Kör exempelvis :program:`make all-pdf` där. För att kombinera stegen använder du :option:`sphinx-build -M` (alltså ``-M latexpdf``, inte ``-b latexpdf``) eller :program:`make latexpdf` i projektroten.
+Observera att `rinohtype`_ tillhandahåller en direkt PDF-utdatagenererare med namnet ``rinoh``. Se `rinohtype manual`_ för mer information.
+Utdatagenereraren skapar en textfil för varje reStructuredText-fil. Den motsvarar i stort sett reStructuredText-källan, men många formateringsmarkeringar har tagits bort för bättre läsbarhet.
+Utdatagenereraren skapar manualsidor i groff-format. Ange vilka dokument som ska ingå i respektive manualsida med konfigurationsvärdet :confval:`man_pages`.
+Utdatagenereraren skapar Texinfo-filer som kan bearbetas till Info-filer med programmet :program:`makeinfo`. Ange vilka dokument som ska ingå i dessa Texinfo-filer med konfigurationsvärdet :confval:`texinfo_documents`.
+Utdatagenereraren använder en modul som implementerar Pythons serialiserings-API (``pickle``, ``simplejson``, ``phpserialize`` med flera) för att skriva den genererade HTML-dokumentationen. Pickle-utdatagenereraren är en underklass till den.
+En konkret underklass till utdatagenereraren som serialiserar till formatet `PHP serialization`_ kan se ut så här::
+Utdatagenereraren skapar en katalog med pickle-filer som främst innehåller HTML-fragment och information om innehållsförteckningen. De kan användas av ett webbprogram eller ett eget efterbearbetningsverktyg som inte använder standardmallarna för HTML.
+Utdatagenereraren skapar en katalog med JSON-filer som främst innehåller HTML-fragment och information om innehållsförteckningen. Filerna kan användas av ett webbprogram eller ett eget efterbearbetningsverktyg som inte använder standardmallarna för HTML.
+Utdatagenereraren skapar meddelandekataloger i gettext-format. Varje fil eller underkatalog på översta nivån får en egen katalogmall med ändelsen ``.pot``.
+Utdatagenereraren skapar en HTML-översikt över alla direktiv av typen :rst:dir:`versionadded`, :rst:dir:`versionchanged`, :rst:dir:`deprecated` och :rst:dir:`versionremoved` för aktuell :confval:`version`. Det är exempelvis användbart för att skapa en ändringslogg.
+Utdatagenereraren skapar inga utdata. Indata tolkas och kontrolleras endast för att hitta inkonsekvenser. Det är användbart vid statisk kontroll.
+Utdatagenereraren söker igenom alla dokument efter externa länkar, försöker öppna dem med ``requests`` och skriver en översikt över brutna länkar till standardutmatningen och till :file:`output.txt` i utdatakatalogen.
+Sedan Sphinx 1.5 använder linkcheck-utdatagenereraren modulen requests.
+linkcheck-utdatagenereraren försöker öppna länkarna igen när servrar begränsar antalet förfrågningar.
+Utdatagenereraren skapar XML-filer i Docutils eget format. Utdata kan omvandlas till andra format med vanliga XML-verktyg, exempelvis XSLT-processorer.
+Utdatagenereraren används för att felsöka Sphinx/Docutils bearbetningskedja från läsare via transformeringar till skrivare. Den skapar kompakta, formaterade ”pseudo-XML”-filer där indrag visar nästlingen utan avslutande taggar. Externa attribut för alla element och interna attribut för kvarvarande ”pending”-element skrivs också ut.
+Inbyggda Sphinx-tillägg som erbjuder fler utdatagenererare är:
+Detaljer om serialiseringsutdatagenereraren
+Alla serialiseringsutdatagenererare skapar en fil per källfil och några särskilda filer. De kopierar också reStructuredText-källfilerna till katalogen ``_sources`` under utdatakatalogen.
+Namnet på utdatagenereraren som används. För pickle-filer är det alltid ``'pickle'``.
+Byggmiljön. Den är alltid en pickle-fil, oberoende av utdatagenererare, och är en kopia av miljön som användes när utdatagenereraren startades.
+Det finns ett speciellt objekt som heter ``tags`` tillgängligt i config-filen, som exponerar :ref:`project tags <tags>`. Taggar definieras antingen via kommandoradsalternativet :option:`--tag <sphinx-build --tag>` eller :code-py:`tags.add('tag')`. Observera att taggarna för utdatagenererarens namn och format inte är tillgängliga i :file:`conf.py`.
+Om :code-py:`True`, numreras figurer, tabeller och kodblock automatiskt om de har en bildtext. Rollen :rst:role:`numref` är aktiverad. Följs än så länge bara av HTML- och LaTeX-utdatagenererare.
+LaTeX-utdatagenereraren tilldelar alltid nummer oavsett om detta alternativ är aktiverat eller inte.
+LaTeX-utdatagenereraren följer denna inställning om :confval:`numfig` är inställd på :code-py:`True`.
+Koden för det språk som dokumenten är skrivna på. All text som genereras automatiskt av Sphinx kommer att vara på det språket. Sphinx kommer också att försöka ersätta enskilda stycken från dina dokument med de översättningsuppsättningar som hämtas från :confval:`locale_dirs`. Sphinx söker efter språkspecifika figurer som namnges med :confval:`figure_language_filename` (t.ex. kommer den tyska versionen av ``myfigure.png`` att vara ``myfigure.de.png`` som standardinställning) och ersätter dem med originalfigurer. I LaTeX-utdatagenereraren kommer ett lämpligt språk att väljas som ett alternativ för *Babel*-paketet.
+En ”logisk rad” liknar en tvingad radbrytning. Utdatagenerare eller teman kan välja att radbryta en enskild logisk rad vid visning, och den här inställningen påverkar inte det beteendet.
+Ersätter den numera borttagna :confval:`!html_use_smartypants`. Den gäller som standard för alla utdatagenererare utom ``man`` och ``text`` (se :confval:`smartquotes_excludes`.)
+Ett alternativt sätt att effektivt avaktivera (eller anpassa) de smarta citaten för en viss utdatagenererare, t.ex. ``latex``, är att använda ``make`` på detta sätt:
+En sträng med det fullständigt kvalificerade namnet på en anropsbar funktion (eller helt enkelt en klass) som returnerar en instans av :class:`~sphinx.application.TemplateBridge`. Instansen används sedan för att rendera HTML-dokument och eventuellt utdata från andra utdatagenererare (för närvarande ändringsutdatagenereraren). (Observera att mallbryggan måste vara tema­medveten om HTML-teman ska användas.) Exempel:
+Alternativ för utdatagenererare
+Dessa alternativ påverkar HTML-utdata. Olika andra utdatagenererare härleds från HTML-utdata och använder sig också av dessa alternativ.
+Dessa alternativ påverkar Single HTML-utdata. Denna utdatagenererare härstammar från HTML-utdatagenereraren, så HTML-alternativen gäller också där så är lämpligt.
+Dessa alternativ påverkar utmatningen av HTML-hjälp. Denna utdatagenererare härstammar från HTML-utdatagenereraren, så HTML-alternativen gäller också där så är lämpligt.
+Basnamn för utdatafilen för HTML-hjälputdatagenereraren. Standardvärdet är :confval:`project name <project>` utan mellanslag med ``doc`` tillagt sist.
+Dessa alternativ påverkar utmatningen av Apple Hjälp. Denna utdatagenererare härstammar från HTML-utdatagenereraren, så HTML-alternativen gäller också där så är lämpligt.
+Dessa alternativ påverkar EPUB-utmatningen. Denna utdatagenererare härstammar från HTML-utdatagenereraren, så HTML-alternativen gäller också där så är lämpligt.
+Använd Xindy_ för att förbereda indexet över allmänna termer. Som standard använder LaTeX-utdatagenereraren :program:`makeindex` för att förbereda indexet över allmänna termer. Om du använder Xindy_ kommer ord med UTF-8-tecken att ordnas korrekt för :confval:`language`.
+Dessa alternativ påverkar qthelps utdata. Denna utdatagenererare härstammar från HTML-utdatagenereraren, så HTML-alternativen gäller också där så är lämpligt.
+Alternativ för länkkontrollutdatagenereraren
+Dessa alternativ styr vilka länkar som *linkcheck*-utdatagenereraren kontrollerar och vilka fel och omdirigeringar den ignorerar.
+En ordbok som mappar ett mönster för käll-URI:n till ett mönster för den kanoniska URI:n. Utdatagenereraren *linkcheck* behandlar den omdirigerade länken som "fungerande" när:
+Utdatagenereraren *linkcheck* avger en varning när den hittar omdirigerade länkar som inte uppfyller reglerna ovan. Det kan vara användbart för att upptäcka oväntade omdirigeringar när du använder :option:`the fail-on-warnings mode <sphinx-build --fail-on-warning>`.
+Att ställa in :confval:`!linkcheck_allowed_redirects` till en tom ordbok kan nu användas för att varna för alla omdirigeringar som påträffas av *linkcheck*-utdatagenereraren.
+En lista med reguljära uttryck som matchar ankare som *linkcheck*-utdatagenereraren ska hoppa över när den kontrollerar giltigheten för ankare i länkar. Detta gör det t.ex. möjligt att hoppa över ankare som lagts till av webbplatsens JavaScript.
+En lista eller tupel av reguljära uttryck som matchar URL:er för vilka *linkcheck*-utdatagenereraren inte ska kontrollera giltigheten hos ankare. Detta gör det möjligt att hoppa över kontroller av ankare per sida samtidigt som giltigheten för själva sidan kontrolleras.
+En lista med reguljära uttryck som matchar dokument där *linkcheck*-utdatagenereraren inte ska kontrollera länkarnas giltighet. Detta kan användas för att tillåta länkförfall i äldre eller historiska delar av dokumentationen.
+Dessa alternativ styr hur *linkcheck*-utdatagenereraren gör HTTP-begäranden, inklusive hur den hanterar omdirigeringar och autentisering, och antalet arbetare som ska användas.
+En samling reguljära uttryck som matchar webbadresser där utdatagenereraren *linkcheck* ska göra skiftlägesokänsliga jämförelser. Detta är användbart för länkar till webbplatser som inte skiljer på stora och små bokstäver eller som normaliserar skiftläget i webbadresser.
+Om :confval:`linkcheck_timeout` går ut medan du väntar på svar från en hyperlänk, kommer *linkcheck*-utdatagenereraren att rapportera länken som en ``timeout`` som standard.  För att istället rapportera timeouts som ``broken`` kan du ställa in :confval:`linkcheck_report_timeouts_as_broken` till :code-py:`True`.
+Antalet gånger som *linkcheck*-utdatagenereraren försöker kontrollera en URL innan den förklaras som trasig.
+Den tid, i sekunder, som *linkcheck*-utdatagenereraren väntar på svar efter varje hyperlänksbegäran.
+Det här tillägget innehåller en extra utdatagenererare: :class:`CoverageBuilder`.
+:mod:`~sphinx.ext.coverage` **importerar** modulerna som ska dokumenteras. Om en modul har sidoeffekter vid import körs dessa när täckningsutdatagenereraren startas med ``sphinx-build``.
+Aktivera täckningstillägget i konfigurationsfilen och kör ``sphinx-build -M coverage`` på kommandoraden för att använda den här utdatagenereraren.
+Det finns flera konfigurationsvärden som anger vad utdatagenereraren ska kontrollera:
+Tillägget gör det möjligt att testa sådana kodavsnitt direkt i dokumentationen. Om du markerar kodblocken enligt exemplen nedan samlar utdatagenereraren ``doctest`` in och kör dem som doctest-tester.
+När dokumentationen byggs med utdatagenereraren ``doctest`` samlas grupperna in för varje dokument och körs en i taget. Först körs blocken med startkod och sedan testblocken i den ordning de förekommer i filen.
+Ett block med startkod. Koden visas inte i utdata från andra utdatagenererare, men körs före doctest-testerna i de grupper som blocket tillhör.
+Ett block med avslutande kod. Koden visas inte i utdata från andra utdatagenererare, men körs efter doctest-testerna i de grupper som blocket tillhör.
+Dölj doctest-blocket för andra utdatagenererare. Som standard visas det som ett syntaxmarkerat doctest-block.
+En kommaseparerad lista med doctest-flaggor som gäller för varje exempel i testerna. Du kan fortfarande ange flaggor för enskilda exempel med doctest-kommentarer, men då visas de även i andra utdatagenererare.
+Dölj kodblocket för andra utdatagenererare. Som standard visas det som ett syntaxmarkerat kodblock.
+En lista med kataloger som läggs till i :data:`sys.path` när doctest-utdatagenereraren används. Se till att den innehåller absoluta sökvägar.
+Om värdet behålls som standardvärdet tolkar doctest-utdatagenereraren exemplet ovan precis som följande::
+Eftersom länkar genereras av rollen i läsfasen visas de som vanliga länkar, till exempel för utdatagenereraren ``linkcheck``.
+Matematikstöd för andra utdatagenererare än HTML-utdatagenererare ingår i sphinx-core. Tillägget mathbase behövs därför inte längre.
+Tillägget fungerar bara med HTML-relaterade utdatagenererare, till exempel ``html``, ``applehelp``, ``devhelp``, ``htmlhelp`` och ``qthelp``, men inte med ``singlehtml``. Som standard stöder utdatagenereraren ``epub`` inte tillägget (se :confval:`viewcode_enable_epub`).
+Om värdet är ``True`` aktiveras viewcode-tillägget även när du använder EPUB-utdatagenererare. Tillägget skapar sidor utanför innehållsförteckningen, vilket inte rekommenderas för EPUB-formatet.
+där *sourcedir* är :term:`källkatalog`, och *outputdir* är den katalog där du vill placera den byggda dokumentationen. Alternativet :option:`-M <sphinx-build -M>` väljer en utdatagenererare; i detta exempel kommer Sphinx att bygga HTML-filer.
+Skriptet :program:`sphinx-quickstart` skapar dock en :file:`Makefile` och en :file:`make.bat` som gör livet ännu enklare för dig. Dessa kan köras genom att köra :command:`make` med namnet på utdatagenereraren. Till exempel.
+``make latexpdf`` kör :mod:`LaTeX-utdatagenereraren <sphinx.builders.latex.LaTeXBuilder>` och startar automatiskt pdfTeX-verktygskedjan.
+Vi rekommenderar :rst:role:`ref` framför vanliga reStructuredText-länkar till avsnitt (till exempel ```Section title`_```), eftersom rollen fungerar mellan filer, varnar om referensen är felaktig, fungerar när rubriker ändras och stöds av alla utdatagenererare som har korsreferenser.
+Sphinx söker sedan efter alla bilder som matchar mönstret och avgör deras typ. Varje utdatagenererare väljer därefter den bästa bilden bland kandidaterna. Om filnamnet ``gnu.*`` anges och både :file:`gnu.pdf` och :file:`gnu.png` finns i källträdet väljer LaTeX-utdatagenereraren den första medan HTML-utdatagenereraren föredrar den andra. Bildtyper och deras prioritet beskrivs i :doc:`/usage/builders/index`.
+”TOC-trädet” återges olika i varje utdataformat. Utdatagenerare som skapar flera filer, exempelvis HTML, behandlar det som en samling länkar. Utdatagenerare som skapar en enda fil, exempelvis LaTeX och manualsidor, ersätter det med innehållet i dokumenten i trädet.
+Direktivet måste innehålla en punktlista. Det omvandlar den till en kompaktare lista genom att placera flera poster bredvid varandra eller minska avståndet mellan dem, beroende på utdatagenereraren.
+Den aktuella utdatagenererarens *format* och *namn* (``html``, ``latex`` eller ``text``) anges alltid som taggar. [#]_ För att tydliggöra skillnaden läggs de också till med prefixen ``format_`` och ``builder_``. Epub-utdatagenereraren anger exempelvis taggarna ``html``, ``epub``, ``format_html`` och ``builder_epub``.
+Utdatagenererarens namn och prefixen har lagts till.
+Det partiella stödet i LaTeX-utdatagenereraren för att nästla tabeller har utökats. Tidigare gav Sphinx ett fel om klassen ``longtable`` angavs för en tabell med en nästlad tabell. I vissa fall uppstod felet först vid LaTeX-bygget av PDF-filen. Ämnet är komplext och resultatet kan ibland förbättras med direktivet :rst:dir:`tabularcolumns`.
+Om både :rst:dir:`tabularcolumns` och alternativet ``:widths:`` för tabelldirektiven används ignorerar LaTeX-utdatagenereraren ``:widths:``. Övriga utdatagenererare följer alternativet.
+Återgivningsalternativ för matematik med HTML-utdatagenererare.
+Förklarar hur LaTeX-utdatagenereraren konfigureras för att stödja bokstavliga Unicode-tecken i matematisk formatering.
+För de flesta utdatagenererare är namn och format samma sak. För närvarande skiljer bara utdatagenererare som härletts från HTML-utdatagenereraren mellan utdatagenererarens format och namn.
+Observera att taggen för den aktuella utdatagenereraren inte är tillgänglig i ``conf.py``. Den blir tillgänglig först när utdatagenereraren har initierats.
+Sphinx tillhandahåller ett antal utdatagenererare för HTML och HTML-baserade format.
+Ett tema för epub-utdatagenereraren.  Det här temat försöker spara visuellt utrymme, vilket är en knapp resurs på ebokläsare.  Följande alternativ stöds:
