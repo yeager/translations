@@ -1,0 +1,362 @@
+[
+  {
+    "index": 15285,
+    "source": "Feature: Better handling of classification flags",
+    "previous": "Funktion: Bättre hantering av klassificeringsflaggor",
+    "reviewed": "Funktion: Bättre hantering av klassificeringsflaggor"
+  },
+  {
+    "index": 15286,
+    "source": "LAS/LAZ files may include four flags for each point (synthetic, key-point, withheld, overlap). In older QGIS releases, they have all been exposed in `ClassificationFlags` as a combined single value. This has been impractical when a user needs to use one of those flags for filtering or visualization.",
+    "previous": "LAS/LAZ-filer kan innehålla fyra flaggor för varje punkt: synthetic, key-point, withheld och overlap. I äldre QGIS-versioner visades de tillsammans som ett enda värde i `ClassificationFlags`. Det har varit opraktiskt när användaren behöver en enskild flagga för filtrering eller visualisering.",
+    "reviewed": "LAS/LAZ-filer kan innehålla fyra flaggor för varje punkt: synthetic, key-point, withheld och overlap. I äldre QGIS-versioner visades de tillsammans som ett enda värde i `ClassificationFlags`. Det har varit opraktiskt när användaren behöver en enskild flagga för filtrering eller visualisering."
+  },
+  {
+    "index": 15287,
+    "source": "For version 3.36, we reworked things so that these flags are available as separate attributes both for visualization (eg using the Classification renderer) and for filtering in expressions. Accordingly, we've removed the older `ClassificationFlags` attribute.",
+    "previous": "I version 3.36 har detta gjorts om så att flaggorna finns som separata attribut för både visualisering, exempelvis med klassificeringsrenderaren, och filtrering i uttryck. Det äldre attributet `ClassificationFlags` har därför tagits bort.",
+    "reviewed": "I version 3.36 har detta gjorts om så att flaggorna finns som separata attribut för både visualisering, exempelvis med klassificeringsrenderaren, och filtrering i uttryck. Det äldre attributet `ClassificationFlags` har därför tagits bort."
+  },
+  {
+    "index": 15288,
+    "source": "Feature: Alias of minimum/maximum for min/max in aggregates",
+    "previous": "Funktion: Alias för minimum och maximum i aggregeringar",
+    "reviewed": "Funktion: Alias för minimum och maximum i aggregeringar"
+  },
+  {
+    "index": 15289,
+    "source": "We've added some new aliases for arguments to the aggregate expression functions, so that \"minimum\" and \"maximum\" can be used instead of \"min\" and\"max\" for these functions.",
+    "previous": "Nya argumentalias för uttryckens aggregeringsfunktioner gör att \\\"minimum\\\" och \\\"maximum\\\" kan användas i stället för \\\"min\\\" och \\\"max\\\".",
+    "reviewed": "Nya argumentalias för uttryckens aggregeringsfunktioner gör att \\\"minimum\\\" och \\\"maximum\\\" kan användas i stället för \\\"min\\\" och \\\"max\\\"."
+  },
+  {
+    "index": 15290,
+    "source": "![](images/entries/7f06f7f34b8a3fb756e8a982bb734d0439eadbdd.webp)",
+    "previous": "![](images/entries/7f06f7f34b8a3fb756e8a982bb734d0439eadbdd.webp)",
+    "reviewed": "![](images/entries/7f06f7f34b8a3fb756e8a982bb734d0439eadbdd.webp)"
+  },
+  {
+    "index": 15291,
+    "source": "This feature was developed by [Harrissou Sant-anna](https://github.com/DelazJ)",
+    "previous": "Funktionen utvecklades av [Harrissou Sant-anna](https://github.com/DelazJ)",
+    "reviewed": "Funktionen utvecklades av [Harrissou Sant-anna](https://github.com/DelazJ)"
+  },
+  {
+    "index": 15292,
+    "source": "Feature: @counter variable for array\\_foreach",
+    "previous": "Funktion: Variabeln @counter för array\\_foreach",
+    "reviewed": "Funktion: Variabeln @counter för array\\_foreach"
+  },
+  {
+    "index": 15293,
+    "source": "We've added a new \"@counter\" variable to the `array_foreach` function in expressions. Among other things, this lets you combine values across multiple array fields.",
+    "previous": "Uttrycksfunktionen `array_foreach` har fått en ny variabel, \\\"@counter\\\". Den gör det bland annat möjligt att kombinera värden från flera arrayfält.",
+    "reviewed": "Uttrycksfunktionen `array_foreach` har fått en ny variabel, \\\"@counter\\\". Den gör det bland annat möjligt att kombinera värden från flera arrayfält."
+  },
+  {
+    "index": 15294,
+    "source": "`array_foreach( \"field_1\", @element || ' ' || \"field_2\"[@counter] )`",
+    "previous": "`array_foreach( \"field_1\", @element || ' ' || \"field_2\"[@counter] )`",
+    "reviewed": "`array_foreach( \"field_1\", @element || ' ' || \"field_2\"[@counter] )`"
+  },
+  {
+    "index": 15295,
+    "source": "Feature: Improved expression insertion",
+    "previous": "Funktion: Förbättrad infogning av uttryck",
+    "reviewed": "Funktion: Förbättrad infogning av uttryck"
+  },
+  {
+    "index": 15296,
+    "source": "To make QGIS 3.36 even more user-friendly, we've tweaked the \"Insert/Edit Expression\" behavior. Now,",
+    "previous": "För att göra QGIS 3.36 mer lättanvänt har beteendet för \\\"Insert/Edit Expression\\\" ändrats. Nu gäller följande,",
+    "reviewed": "För att göra QGIS 3.36 mer lättanvänt har beteendet för \\\"Insert/Edit Expression\\\" ändrats. Nu gäller följande:"
+  },
+  {
+    "index": 15297,
+    "source": "If some text is selected and your selection is within an expression (i.e. between \"\\[%\" and \"%\\]\"), the expression editor will select the whole expression",
+    "previous": "Om text är markerad inom ett uttryck, det vill säga mellan \\[% och %\\], markerar uttrycksredigeraren hela uttrycket",
+    "reviewed": "Om text är markerad inom ett uttryck, det vill säga mellan \\[% och %\\], markerar uttrycksredigeraren hela uttrycket"
+  },
+  {
+    "index": 15298,
+    "source": "If no text is selected, and your cursor is inside an expression, the whole expression is selected",
+    "previous": "Om ingen text är markerad och pekaren är i ett uttryck markeras hela uttrycket",
+    "reviewed": "Om ingen text är markerad och pekaren är i ett uttryck markeras hela uttrycket"
+  },
+  {
+    "index": 15299,
+    "source": "Otherwise, the expression editor will open with your existing selection.",
+    "previous": "Annars öppnas uttrycksredigeraren med den befintliga markeringen.",
+    "reviewed": "Annars öppnas uttrycksredigeraren med den befintliga markeringen."
+  },
+  {
+    "index": 15300,
+    "source": "Additionally, we added a new \"Insert/Edit Expression\" button to the vector layer properties MapTip tab.",
+    "previous": "En ny knapp, \\\"Insert/Edit Expression\\\", har också lagts till på fliken Karttips i vektorlagrets egenskaper.",
+    "reviewed": "En ny knapp, \\\"Insert/Edit Expression\\\", har också lagts till på fliken Karttips i vektorlagrets egenskaper."
+  },
+  {
+    "index": 15301,
+    "source": "This new expression editing behavior also applies to Print Layout labels, Titles, and Copyright decorations, as well as Annotation items.",
+    "previous": "Det nya beteendet för uttrycksredigering gäller även etiketter i utskriftslayouter, titlar, upphovsrättsdekorationer och annoteringsobjekt.",
+    "reviewed": "Det nya beteendet för uttrycksredigering gäller även etiketter i utskriftslayouter, titlar, upphovsrättsdekorationer och annoteringsobjekt."
+  },
+  {
+    "index": 15302,
+    "source": "![](images/entries/47a92c468b14da4ef7fc15ad131e52bb3ee4e477.gif)",
+    "previous": "![](images/entries/47a92c468b14da4ef7fc15ad131e52bb3ee4e477.gif)",
+    "reviewed": "![](images/entries/47a92c468b14da4ef7fc15ad131e52bb3ee4e477.gif)"
+  },
+  {
+    "index": 15303,
+    "source": "Feature: Toggle Selection in the Organize columns window",
+    "previous": "Funktion: Växla markering i fönstret för att ordna kolumner",
+    "reviewed": "Funktion: Växla markering i fönstret för att ordna kolumner"
+  },
+  {
+    "index": 15304,
+    "source": "We added a Toggle Selection button to the Organize Columns dialog to improve your ability to manage datasets with a large number of fields.",
+    "previous": "En knapp för att växla markering har lagts till i dialogrutan Ordna kolumner. Den underlättar hanteringen av dataset med många fält.",
+    "reviewed": "En knapp för att växla markering har lagts till i dialogrutan Ordna kolumner. Den underlättar hanteringen av dataset med många fält."
+  },
+  {
+    "index": 15305,
+    "source": "The new Toggle Selection button (as well as the Deselect or Select All buttons) will only appear when there are more than 5 fields in a layer.",
+    "previous": "Den nya knappen för att växla markering, liksom knapparna Avmarkera och Markera alla, visas bara när ett lager har fler än 5 fält.",
+    "reviewed": "Den nya knappen för att växla markering, liksom knapparna Avmarkera och Markera alla, visas bara när ett lager har fler än 5 fält."
+  },
+  {
+    "index": 15306,
+    "source": "![](images/entries/d42005a9561cdc035cfa20f034b7a33fc9829522.gif)",
+    "previous": "![](images/entries/d42005a9561cdc035cfa20f034b7a33fc9829522.gif)",
+    "reviewed": "![](images/entries/d42005a9561cdc035cfa20f034b7a33fc9829522.gif)"
+  },
+  {
+    "index": 15307,
+    "source": "Feature: --skip-loading-plugins flag for qgis\\_process",
+    "previous": "Funktion: Flaggan `--skip-loading-plugins` för qgis_process",
+    "reviewed": "Funktion: Flaggan `--skip-loading-plugins` för qgis_process"
+  },
+  {
+    "index": 15308,
+    "source": "The `qgis_process` command line interface tool benefits from a new `--skip-loading-plugins` argument. If specified, this can result in faster execution times for commands such as `qgis_process plugins`, which can now list the installed plugins \\*\\*without\\*\\* loading them.",
+    "previous": "Kommandoradsverktyget `qgis_process` har fått det nya argumentet `--skip-loading-plugins`. Det kan ge snabbare körning för kommandon som `qgis_process plugins`, som nu kan lista installerade insticksmoduler **utan** att läsa in dem.",
+    "reviewed": "Kommandoradsverktyget `qgis_process` har fått det nya argumentet `--skip-loading-plugins`. Det kan ge snabbare körning för kommandon som `qgis_process plugins`, som nu kan lista installerade insticksmoduler **utan** att läsa in dem."
+  },
+  {
+    "index": 15309,
+    "source": "This feature was funded by [Research Institute for Nature and Forest (INBO)](http://www.inbo.be/en)",
+    "previous": "Funktionen finansierades av [Research Institute for Nature and Forest (INBO)](http://www.inbo.be/en)",
+    "reviewed": "Funktionen finansierades av [Research Institute for Nature and Forest (INBO)](http://www.inbo.be/en)"
+  },
+  {
+    "index": 15310,
+    "source": "Feature: Click to open output paths in processing logs",
+    "previous": "Funktion: Klicka för att öppna utdatasökvägar i bearbetningsloggar",
+    "reviewed": "Funktion: Klicka för att öppna utdatasökvägar i bearbetningsloggar"
+  },
+  {
+    "index": 15311,
+    "source": "A super-helpful new shortcut we added to 3.36 is that any output paths (such as file, folder, or HTML outputs) in the Processing log are now clickable, allowing you to directly open the containing folder and preselect the generated file!",
+    "previous": "I bearbetningsloggen i 3.36 går det nu att klicka på utdatasökvägar, exempelvis för filer, mappar eller HTML-utdata. Då öppnas den innehållande mappen direkt och den skapade filen markeras!",
+    "reviewed": "I bearbetningsloggen i 3.36 går det nu att klicka på utdatasökvägar, exempelvis för filer, mappar eller HTML-utdata. Då öppnas den aktuella mappen direkt och den skapade filen markeras!"
+  },
+  {
+    "index": 15312,
+    "source": "![](images/entries/52699edf93f7fb8710fe715ccc5482ac2f299c9c.webp)",
+    "previous": "![](images/entries/52699edf93f7fb8710fe715ccc5482ac2f299c9c.webp)",
+    "reviewed": "![](images/entries/52699edf93f7fb8710fe715ccc5482ac2f299c9c.webp)"
+  },
+  {
+    "index": 15313,
+    "source": "Feature: Vector coverage algorithms",
+    "previous": "Funktion: Algoritmer för vektortäckningar",
+    "reviewed": "Funktion: Algoritmer för vektortäckningar"
+  },
+  {
+    "index": 15314,
+    "source": "QGIS 3.36 introduces a number of new tools for working with vector coverage layers. \"Vector coverages\" are polygon layers where the features are expected to neighbour each other, without overlaps or gaps, such as administrative boundary layers. These new Processing algorithms expose tools for working with coverages, including:",
+    "previous": "QGIS 3.36 innehåller flera nya verktyg för vektortäckningslager. Vektortäckningar är polygonlager där objekten förväntas gränsa till varandra utan överlappningar eller luckor, till exempel administrativa gränslager. De nya bearbetningsalgoritmerna omfattar följande verktyg:",
+    "reviewed": "QGIS 3.36 innehåller flera nya verktyg för vektortäckningslager. Vektortäckningar är polygonlager där objekten förväntas gränsa till varandra utan överlappningar eller luckor, till exempel administrativa gränslager. De nya bearbetningsalgoritmerna omfattar följande verktyg:"
+  },
+  {
+    "index": 15315,
+    "source": "**Validate coverage**: This algorithm analyzes a coverage to find places where the assumption of exactly matching edges is not met.",
+    "previous": "**Validate coverage**: Algoritmen analyserar en täckning och hittar platser där kanterna inte sammanfaller exakt.",
+    "reviewed": "**Validate coverage**: Algoritmen analyserar en täckning och hittar platser där kanterna inte sammanfaller exakt."
+  },
+  {
+    "index": 15316,
+    "source": "**Simplify coverage**: This algorithm applies a Visvalingam–Whyatt simplification to the edges in a coverage, while retaining a valid coverage (ie no edges will cross or touch after the simplification)",
+    "previous": "**Simplify coverage**: Algoritmen förenklar täckningens kanter enligt Visvalingam–Whyatt och bevarar en giltig täckning. Inga kanter korsar eller vidrör då varandra efter förenklingen",
+    "reviewed": "**Simplify coverage**: Algoritmen förenklar täckningens kanter enligt Visvalingam–Whyatt och bevarar en giltig täckning. Inga kanter korsar eller vidrör då varandra efter förenklingen"
+  },
+  {
+    "index": 15317,
+    "source": "**Dissolve coverage**: This algorithm provides a heavily optimised approach for unioning polygons from a coverage layer, when compared against the standard Dissolve tools.",
+    "previous": "**Dissolve coverage**: Algoritmen förenar polygoner från ett täckningslager på ett sätt som är starkt optimerat jämfört med de vanliga verktygen för sammansmältning.",
+    "reviewed": "**Dissolve coverage**: Algoritmen förenar polygoner från ett täckningslager på ett sätt som är starkt optimerat jämfört med de vanliga verktygen för sammansmältning."
+  },
+  {
+    "index": 15318,
+    "source": "These new tools rely on functionality from the GEOS geometry handling library. Our thanks go to the GEOS maintainers for making this work possible!",
+    "previous": "De nya verktygen bygger på funktioner i geometribiblioteket GEOS. Vi tackar dem som underhåller GEOS för att de gjort arbetet möjligt!",
+    "reviewed": "De nya verktygen bygger på funktioner i geometribiblioteket GEOS. Vi tackar dem som underhåller GEOS för att de gjort arbetet möjligt!"
+  },
+  {
+    "index": 15319,
+    "source": "![](images/entries/c9fa268bf003676d082860bdc8f8bfe53bee66d8.webp)",
+    "previous": "![](images/entries/c9fa268bf003676d082860bdc8f8bfe53bee66d8.webp)",
+    "reviewed": "![](images/entries/c9fa268bf003676d082860bdc8f8bfe53bee66d8.webp)"
+  },
+  {
+    "index": 15320,
+    "source": "<div class=\"col-lg-8 col-md-offset-1\">\n",
+    "previous": "<div class=\"col-lg-8 col-md-offset-1\">\n",
+    "reviewed": "<div class=\"col-lg-8 col-md-offset-1\">\n"
+  },
+  {
+    "index": 15321,
+    "source": "</div>\n",
+    "previous": "</div>\n",
+    "reviewed": "</div>\n"
+  },
+  {
+    "index": 15322,
+    "source": "Feature: Improved Export Layers to DXF algorithm",
+    "previous": "Funktion: Förbättrad algoritm för export av lager till DXF",
+    "reviewed": "Funktion: Förbättrad algoritm för export av lager till DXF"
+  },
+  {
+    "index": 15323,
+    "source": "We've introduced a number of new parameters to the \"Export Layers to DXF\" algorithm , to match the functionality of its non-Processing counterpart:",
+    "previous": "Flera nya parametrar har lagts till i algoritmen \\\"Export Layers to DXF\\\" för att motsvara funktionen utanför bearbetningsramverket:",
+    "reviewed": "Flera nya parametrar har lagts till i algoritmen \\\"Export Layers to DXF\\\" för att motsvara funktionen utanför bearbetningsramverket:"
+  },
+  {
+    "index": 15324,
+    "source": "An extent parameter to filter features to be exported",
+    "previous": "En utbredningsparameter för att filtrera vilka objekt som exporteras",
+    "reviewed": "En utbredningsparameter för att filtrera vilka objekt som exporteras"
+  },
+  {
+    "index": 15325,
+    "source": "A map theme parameter to override the layers' symbology when exporting",
+    "previous": "En karttemaparameter för att åsidosätta lagrens symbolisering vid export",
+    "reviewed": "En karttemaparameter för att åsidosätta lagrens symbolisering vid export"
+  },
+  {
+    "index": 15326,
+    "source": "We've also fixed several shortcomings in the algorithm, including skipping layers within which no features were exported.",
+    "previous": "Flera brister i algoritmen har också rättats, bland annat att lager där inga objekt exporterades hoppades över.",
+    "reviewed": "Flera brister i algoritmen har också rättats, bland annat att lager där inga objekt exporterades hoppades över."
+  },
+  {
+    "index": 15327,
+    "source": "![](images/entries/c151ba5e35152faf79d23401181bf21da3f46bca.webp)",
+    "previous": "![](images/entries/c151ba5e35152faf79d23401181bf21da3f46bca.webp)",
+    "reviewed": "![](images/entries/c151ba5e35152faf79d23401181bf21da3f46bca.webp)"
+  },
+  {
+    "index": 15328,
+    "source": "This feature was funded by [QGIS Swiss User Group (QGIS-CH)](https://www.qgis.ch/)",
+    "previous": "Funktionen finansierades av [QGIS Swiss User Group (QGIS-CH)](https://www.qgis.ch/)",
+    "reviewed": "Funktionen finansierades av [QGIS Swiss User Group (QGIS-CH)](https://www.qgis.ch/)"
+  },
+  {
+    "index": 15329,
+    "source": "Feature: Faster GRASS Provider startup",
+    "previous": "Funktion: Snabbare start för GRASS-leverantören",
+    "reviewed": "Funktion: Snabbare start för GRASS-leverantören"
+  },
+  {
+    "index": 15330,
+    "source": "We've reworked the backend of the Processing GRASS Provider, which helps reduce the startup times for this plugin (especially on Windows installations!). This is especially beneficial for users of the `qgis_process` tool, who will experience noticeably faster execution times for this tool.",
+    "previous": "Bakänden för bearbetningens GRASS-leverantör har gjorts om, vilket förkortar insticksmodulens starttid, särskilt i Windows. Det gynnar framför allt användare av `qgis_process`, som får märkbart snabbare körningar.",
+    "reviewed": "Den interna implementationen av GRASS-leverantören för bearbetning har gjorts om, vilket förkortar insticksmodulens starttid, särskilt i Windows. Det gynnar framför allt användare av `qgis_process`, som får märkbart snabbare körningar."
+  },
+  {
+    "index": 15331,
+    "source": "Feature: Faster qgis\\_process startup",
+    "previous": "Funktion: Snabbare start för qgis_process",
+    "reviewed": "Funktion: Snabbare start för qgis_process"
+  },
+  {
+    "index": 15332,
+    "source": "For 3.36, we've substantially improved the startup speed of the `qgis_process` command. This was done by applying a variety of optimisations inside QGIS, such as lazy loading of the authentication and style library frameworks so that these frameworks are only initialised when required, and by reworking the logic for migrating user settings between different QGIS versions to avoid unnecessary work.",
+    "previous": "I 3.36 har starten av kommandot `qgis_process` blivit betydligt snabbare. Optimeringarna i QGIS omfattar bland annat att ramverken för autentisering och stilbibliotek läses in först när de behövs. Logiken för att flytta användarinställningar mellan QGIS-versioner har också gjorts om för att undvika onödigt arbete.",
+    "reviewed": "I 3.36 har starten av kommandot `qgis_process` blivit betydligt snabbare. Optimeringarna i QGIS omfattar bland annat att ramverken för autentisering och stilbibliotek läses in först när de behövs. Logiken för att flytta användarinställningar mellan QGIS-versioner har också gjorts om för att undvika onödigt arbete."
+  },
+  {
+    "index": 15333,
+    "source": "Together, these improvements have reduced `qgis_process` startup times from multiple seconds to less than one second!",
+    "previous": "Tillsammans har förbättringarna minskat starttiden för `qgis_process` från flera sekunder till mindre än en sekund!",
+    "reviewed": "Tillsammans har förbättringarna minskat starttiden för `qgis_process` från flera sekunder till mindre än en sekund!"
+  },
+  {
+    "index": 15334,
+    "source": "Feature: \"localhost\" option for OAuth2 Redirects",
+    "previous": "Funktion: Alternativet \\\"localhost\\\" för OAuth2-omdirigeringar",
+    "reviewed": "Funktion: Alternativet \\\"localhost\\\" för OAuth2-omdirigeringar"
+  },
+  {
+    "index": 15335,
+    "source": "Some OAuth2 providers, like Microsoft Sharepoint, require specific redirect hosts for security reasons. They may not accept the standard \"http://127.0.0.1\" redirect, but instead allow only \"https://127.0.0.1\" or \"http://localhost\".",
+    "previous": "Vissa OAuth2-leverantörer, till exempel Microsoft SharePoint, kräver särskilda omdirigeringsvärdar av säkerhetsskäl. De kanske inte godtar standardadressen \\\"http://127.0.0.1\\\", utan tillåter endast \\\"https://127.0.0.1\\\" eller \\\"http://localhost\\\".",
+    "reviewed": "Vissa OAuth2-leverantörer, till exempel Microsoft SharePoint, kräver särskilda omdirigeringsvärdar av säkerhetsskäl. De kanske inte godtar standardadressen \\\"http://127.0.0.1\\\", utan tillåter endast \\\"https://127.0.0.1\\\" eller \\\"http://localhost\\\"."
+  },
+  {
+    "index": 15336,
+    "source": "To ensure compatibility with these providers without the complexity of setting up HTTPS, we added a new option to use \"localhost\" as the redirect host for OAuth2 authentication.",
+    "previous": "För att stödja dessa leverantörer utan att behöva konfigurera HTTPS finns nu ett alternativ för att använda \\\"localhost\\\" som omdirigeringsvärd för OAuth2-autentisering.",
+    "reviewed": "För att stödja dessa leverantörer utan att behöva konfigurera HTTPS finns nu ett alternativ för att använda \\\"localhost\\\" som omdirigeringsvärd för OAuth2-autentisering."
+  },
+  {
+    "index": 15337,
+    "source": "Feature: Serial port sensor baudrate selection",
+    "previous": "Funktion: Välj överföringshastighet för sensorer med seriell port",
+    "reviewed": "Funktion: Välj överföringshastighet för sensorer med seriell port"
+  },
+  {
+    "index": 15338,
+    "source": "For 3.36 you can now customize the connection speed (baud rate) to use for serial port sensors. Previously, this parameter was hardcoded at 9600 baud, limiting compatibility with various sensor types, such as NMEA sensors requiring 4800 baud. You can now connect to a wider array of sensors by adjusting the baud rate to meet specific requirements.",
+    "previous": "I 3.36 går det att anpassa anslutningshastigheten för sensorer med seriell port. Tidigare var den fast på 9 600 baud, vilket begränsade stödet för sensorer som kräver 4 800 baud, exempelvis vissa NMEA-sensorer. Med justerbar baudhastighet stöds fler sensortyper.",
+    "reviewed": "I 3.36 går det att anpassa anslutningshastigheten för sensorer med seriell port. Tidigare var den fast på 9 600 baud, vilket begränsade stödet för sensorer som kräver 4 800 baud, exempelvis vissa NMEA-sensorer. Med justerbar baudhastighet stöds fler sensortyper."
+  },
+  {
+    "index": 15339,
+    "source": "![](images/entries/5c594b33da01255f2c3b2b126ee2221ff484fc6f.webp)",
+    "previous": "![](images/entries/5c594b33da01255f2c3b2b126ee2221ff484fc6f.webp)",
+    "reviewed": "![](images/entries/5c594b33da01255f2c3b2b126ee2221ff484fc6f.webp)"
+  },
+  {
+    "index": 15340,
+    "source": "This feature was developed by [Jorge Tornero](https://github.com/jtornero)",
+    "previous": "Funktionen utvecklades av [Jorge Tornero](https://github.com/jtornero)",
+    "reviewed": "Funktionen utvecklades av [Jorge Tornero](https://github.com/jtornero)"
+  },
+  {
+    "index": 15341,
+    "source": "Feature: Open layers with Datasource Manager from browser",
+    "previous": "Funktion: Öppna lager i datakällhanteraren från webbläsaren",
+    "reviewed": "Funktion: Öppna lager i datakällhanteraren från webbläsaren"
+  },
+  {
+    "index": 15342,
+    "source": "We've introduced a new option in the QGIS browser context menu for \"Open with Datasource Manager...\". This option is available for layers which use the OGR provider (including GPKG sources), GDAL provider (raster layers), and Spatialite layers. When activated, a dialog will open on the data source tab of the layer properties, with relevant field values prepopulated to open the layer directly in QGIS, which allows you to set more comprehensive file opening options directly from the browser.",
+    "previous": "QGIS-webbläsarens snabbmeny har fått alternativet \\\"Open with Datasource Manager...\\\". Det finns för lager som använder OGR-leverantören, inklusive GPKG-källor, GDAL-leverantören för rasterlager och SpatiaLite-lager. När alternativet aktiveras öppnas en dialogruta på fliken Datakälla i lageregenskaperna. Relevanta fält är redan ifyllda så att lagret kan öppnas direkt i QGIS. Det ger fler möjligheter att ange filöppningsalternativ direkt från webbläsaren.",
+    "reviewed": "QGIS-webbläsarens snabbmeny har fått alternativet \\\"Open with Datasource Manager...\\\". Det finns för lager som använder OGR-leverantören, inklusive GPKG-källor, GDAL-leverantören för rasterlager och SpatiaLite-lager. När alternativet aktiveras öppnas en dialogruta på fliken Datakälla i lageregenskaperna. Relevanta fält är redan ifyllda så att lagret kan öppnas direkt i QGIS. Det ger fler möjligheter att ange filöppningsalternativ direkt från webbläsaren."
+  },
+  {
+    "index": 15343,
+    "source": "This functionality brings with it the `ConfigureFromUri` method which has been developed for the Python and C++ APIs. This method will enable source selection widgets to open and configure the data source manager directly from a data source URI, allowing the development of more sophisticated data loading options such as within plugins and when using the Change Data Source utility.",
+    "previous": "Funktionen omfattar metoden `ConfigureFromUri` för Python- och C++-API:erna. Metoden låter widgetar för källval öppna och konfigurera datakällhanteraren direkt från en datakälle-URI. Det möjliggör mer avancerad datainläsning, exempelvis i insticksmoduler och verktyget för att ändra datakälla.",
+    "reviewed": "Funktionen omfattar metoden `ConfigureFromUri` för Python- och C++-API:erna. Metoden låter widgetar för källval öppna och konfigurera datakällhanteraren direkt från en datakälle-URI. Det möjliggör mer avancerad datainläsning, exempelvis i insticksmoduler och verktyget för att ändra datakälla."
+  },
+  {
+    "index": 15344,
+    "source": "![](images/entries/b4ae363066776c62fe90d2dd926089f7a764d37f.gif)",
+    "previous": "![](images/entries/b4ae363066776c62fe90d2dd926089f7a764d37f.gif)",
+    "reviewed": "![](images/entries/b4ae363066776c62fe90d2dd926089f7a764d37f.gif)"
+  }
+]
