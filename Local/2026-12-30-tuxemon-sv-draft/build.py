@@ -156,7 +156,22 @@ for i in (1312,1313,1314,1317,1318):
 for i in (1296,1311,1356,1357,1397):
  names[src[i].msgid]={1296:'Väg 1',1311:'Taba',1356:src[i].msgstr,1357:'Slumpmässig',1397:src[i].msgstr}[i]
 skip.update({'shuriken','water_bullet','water_bullet_description','crystal_town','crystal_town_description'})
-selected=[e for e in src[:1404] if e.msgid not in skip]
+with (r/'menus-next.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('\\n','\n')
+skip.update(src[i].msgid for i in (1603,1604,1655,1656))
+with (r/'bestiary-next.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
+for i in range(1556,1680,2):
+ if i not in (1604,1656): names[src[i].msgid]=src[i].msgstr
+skip.update(src[i].msgid for i in (1733,1734))
+with (r/'bestiary-more.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
+for i in range(1680,1770,2):
+ if i != 1734: names[src[i].msgid]=src[i].msgstr
+selected=[e for e in src[:1770] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
