@@ -1,0 +1,35 @@
+``username``: Det registrerade användarnamnet i förrådet.
+``password``: Lösenordet som används för att autentisera användarnamnet.
+Observera att lösenordet då lagras i klartext. För bättre säkerhet kan du överväga alternativ som `keyring`_, miljövariabler eller att ange lösenordet på kommandoraden.
+Ställ annars in behörigheterna för :file:`.pypirc` så att bara du kan läsa eller ändra filen. Kör till exempel följande i Linux eller macOS:
+Vanliga konfigurationer
+Dessa exempel gäller :ref:`twine`. Andra projekt, till exempel :ref:`flit`, använder också :file:`.pypirc` men med andra standardvärden. Se respektive projekts dokumentation för mer information och användningsanvisningar.
+Twines standardkonfiguration motsvarar en :file:`.pypirc` med förrådsavsnitt för PyPI och TestPyPI:
+Twine lägger till ytterligare konfiguration från :file:`$HOME/.pypirc`, kommandoraden och miljövariablerna i denna standardkonfiguration.
+Använda en PyPI-token
+För att ange din `API-token`_ för PyPI kan du skapa en :file:`$HOME/.pypirc` som liknar följande:
+För :ref:`TestPyPI <using-test-pypi>` lägger du till ett ``[testpypi]``-avsnitt med API-token från ditt TestPyPI-konto.
+Använda ett annat paketindex
+För att konfigurera ytterligare ett förråd behöver du definiera om fältet ``index-servers`` så att förrådets namn ingår. Här är ett fullständigt exempel på :file:`$HOME/.pypirc` för PyPI, TestPyPI och ett privat förråd:
+Ett alternativ till fältet ``password`` är att spara API-token och lösenord säkert med `keyring`_, som Twine installerar:
+Specifikation för ``pyproject.toml``
+Det här är en **teknisk, formell specifikation**. För en lättillgänglig guide till ``pyproject.toml`` kan du läsa :ref:`writing-pyproject-toml`.
+Filen ``pyproject.toml`` fungerar som konfigurationsfil för paketeringsverktyg och andra verktyg.
+Filen ``pyproject.toml`` skrivs i `TOML <https://toml.io>`_. Tre tabeller anges för närvarande, nämligen :ref:`[build-system] <pyproject-build-system-table>`, :ref:`[project] <pyproject-project-table>` och :ref:`[tool] <pyproject-tool-table>`. Andra tabeller är reserverade för framtida bruk. Verktygsspecifik konfiguration bör använda tabellen ``[tool]``.
+Byggsystemets beroenden: tabellen ``[build-system]``
+Tabellen ``[build-system]`` anger de beroenden på Python-nivå som måste installeras för att projektets byggsystem ska kunna köras.
+Ett exempel på en ``[build-system]``-tabell för ett projekt som byggs med ``setuptools`` är följande:
+Byggverktyg förväntas använda konfigurationen i exemplet ovan som standard när en fil med namnet ``pyproject.toml`` saknas.
+Verktyg bör inte kräva att tabellen ``[build-system]`` finns. En ``pyproject.toml``-fil kan användas för att lagra andra konfigurationsuppgifter än byggdata och därför med rätta sakna tabellen ``[build-system]``. Om filen finns men tabellen ``[build-system]`` saknas bör de standardvärden som anges ovan användas. Om tabellen anges men obligatoriska fält saknas bör verktyget betrakta det som ett fel.
+Verktyg kan välja att visa ett fel för användaren om filen finns, tabellen ``[build-system]`` saknas och inget tydligt visar att projektet ska byggas, till exempel om setup.py, setup.cfg och andra byggkonfigurationsfiler saknas och ingen ``[project]``-tabell finns.
+För att enbart illustrera hur data från TOML-filen kan representeras med angivna typer skulle följande `JSON Schema <https://json-schema.org>`_ motsvara dataformatet:
+Projektmetadata: tabellen ``[project]``
+Tabellen ``[project]`` anger projektets :ref:`kärnmetadata <core-metadata>`.
+Det finns två slags metadata: *statiska* och *dynamiska*. Statiska metadata anges direkt i filen ``pyproject.toml`` och får inte anges eller ändras av ett verktyg. Detta omfattar även data som metadata *hänvisar till*, till exempel innehållet i filer som de refererar till. Dynamiska metadata anges via nyckeln ``dynamic`` och avser metadata som ett verktyg senare tillhandahåller. Nyckeln definieras längre fram i specifikationen.
+En nyckel vars värde är en lista eller en tabell med godtyckliga poster FÅR anges statiskt och samtidigt listas i ``dynamic``. Då är de statiskt angivna posterna fasta och en byggbakände FÅR bara *lägga till* ytterligare poster. Bakänden FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. Se nyckeln :ref:`dynamic <pyproject-toml-dynamic>` för detaljer.
+Om tabellen ``[project]`` saknas innebär det att :term:`byggbakänden <Build Backend>` tillhandahåller alla nycklar dynamiskt.
+De enda nycklar som måste definieras statiskt är följande:
+Följande nycklar är obligatoriska men får antingen anges statiskt eller listas som dynamiska:
+Alla andra nycklar är valfria och får anges statiskt, listas som dynamiska eller lämnas ospecificerade.
+Den fullständiga listan över tillåtna nycklar i tabellen ``[project]`` är följande:
+``authors``
