@@ -1,0 +1,152 @@
+[
+  {
+    "index": 20085,
+    "source": "There are two new algorithms for noise filtering of point clouds (using statistical method or using radius).<br />Noise filtering algorithms identify and remove outlier points in a point cloud that result from sensor errors, multipath reflections, or atmospheric interference. They analyze each point's local neighborhood and flag points that deviate significantly from their surroundings.",
+    "previous": "Det finns två nya algoritmer för brusfiltrering av punktmoln, en statistisk och en radiebaserad.<br />Brusfiltreringsalgoritmer identifierar och tar bort avvikande punkter i ett punktmoln som orsakas av sensorfel, flervägsreflektioner eller atmosfäriska störningar. De analyserar varje punkts lokala omgivning och markerar punkter som avviker tydligt från den.",
+    "reviewed": "Det finns två nya algoritmer för brusfiltrering av punktmoln, en statistisk och en radiebaserad.<br />Brusfiltreringsalgoritmer identifierar och tar bort avvikande punkter i ett punktmoln som orsakas av sensorfel, flervägsreflektioner eller atmosfäriska störningar. De analyserar varje punkts lokala omgivning och markerar punkter som avviker tydligt från den."
+  },
+  {
+    "index": 20086,
+    "source": "Feature: New processing algorithm: Transform point cloud",
+    "previous": "Funktion: Ny Processing-algoritm: Transformera punktmoln",
+    "reviewed": "Funktion: Ny Processing-algoritm: Transformera punktmoln"
+  },
+  {
+    "index": 20087,
+    "source": "The transformation algorithm applies translation, rotation, and scaling to align a point cloud layer, without changing its shape.<br />This is commonly used for correcting systematic offsets between surveys, using known control points or correspondences.",
+    "previous": "Transformationsalgoritmen tillämpar förflyttning, rotation och skalning för att passa in ett punktmolnslager utan att ändra dess form.<br />Det används ofta för att korrigera systematiska förskjutningar mellan mätningar med hjälp av kända kontrollpunkter eller punktmotsvarigheter.",
+    "reviewed": "Transformationsalgoritmen tillämpar förflyttning, rotation och skalning för att passa in ett punktmolnslager utan att ändra dess form.<br />Det används ofta för att korrigera systematiska förskjutningar mellan mätningar med hjälp av kända kontrollpunkter eller punktmotsvarigheter."
+  },
+  {
+    "index": 20088,
+    "source": "Feature: Add horizontal alignment control for layout map grid annotations",
+    "previous": "Funktion: Styr vågrät justering av rutnätsannoteringar i layoutkartor",
+    "reviewed": "Funktion: Styr vågrät justering av rutnätsannoteringar i layoutkartor"
+  },
+  {
+    "index": 20089,
+    "source": "Instead of always left-aligning grid annotations on layout maps, a new control allows users to choose the alignment. This is especially useful for multi-line annotations, which may be unappealing when left-aligned on the left side of the map.",
+    "previous": "En ny inställning låter användaren välja justering för rutnätsannoteringar i layoutkartor. Det är särskilt användbart för flerradiga annoteringar som kan se mindre bra ut när de alltid vänsterjusteras på kartans vänstra sida.",
+    "reviewed": "En ny inställning låter användaren välja justering för rutnätsannoteringar i layoutkartor. Det är särskilt användbart för flerradiga annoteringar som kan se mindre bra ut när de alltid vänsterjusteras på kartans vänstra sida."
+  },
+  {
+    "index": 20090,
+    "source": "Feature: Rework handling of initial layer set and synchronization on Layout Legends",
+    "previous": "Funktion: Omarbeta hanteringen av ursprungliga lager och synkronisering i layoutens teckenförklaringar",
+    "reviewed": "Funktion: Omarbeta hanteringen av ursprungliga lager och synkronisering i layoutens teckenförklaringar"
+  },
+  {
+    "index": 20091,
+    "source": "QGIS has introduced layer synchronisation modes for the legends in Print Layouts, in line with [QEP 253](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/253).<br />This removes the existing \"Auto update\" checkbox for layout legends, and instead introduces a user-friendly combobox showing legend population modes, including:",
+    "previous": "QGIS har infört synkroniseringslägen för lager i utskriftslayouternas teckenförklaringar enligt [QEP 253](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/253).<br />Den befintliga kryssrutan ”Uppdatera automatiskt” har ersatts med en kombinationsruta för hur teckenförklaringen fylls i, med bland annat följande lägen:",
+    "reviewed": "QGIS har infört synkroniseringslägen för lager i utskriftslayouternas teckenförklaringar enligt [QEP 253](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/253).<br />Den befintliga kryssrutan ”Uppdatera automatiskt” har ersatts med en kombinationsruta för hur teckenförklaringen fylls i, med bland annat följande lägen:"
+  },
+  {
+    "index": 20092,
+    "source": "**Synchronize to All Project Layers**: This option matches the current behaviour of the \"Auto sync\" checkbox. If selected, then all new layers added to the project will appear immediately in the legend, and any changes made to these layers will immediately be applied to the legend.",
+    "previous": "**Synkronisera med alla projektlager**: Motsvarar det nuvarande beteendet för kryssrutan ”Synkronisera automatiskt”. Alla nya lager i projektet visas då omedelbart i teckenförklaringen, och ändringar i lagren tillämpas direkt på den.",
+    "reviewed": "**Synkronisera med alla projektlager**: Motsvarar det nuvarande beteendet för kryssrutan ”Synkronisera automatiskt”. Alla nya lager i projektet visas då omedelbart i teckenförklaringen, och ändringar i lagren tillämpas direkt på den."
+  },
+  {
+    "index": 20093,
+    "source": "**Synchronize to Visible Layers**: This option will consider which layers are currently visible in the map linked to the legend item (or main project layer tree, if no map is linked to the legend). When this mode is active, any changes to the set of layers visible in the map will cause the legend layers to be matched to this set of visible layers. Note that this mode differs from the existing \"Only show items in the linked map\" option because the \"Synchronize to Visible Layers\" mode does not consider the linked map extent at all - if a layer is checked and visible for the map, then it will be shown in the legend regardless of whether or not all features in the layer fall outside the visible map extent. Like the \"Synchronize to All Project Layers\" option, any changes made to the names or other legend-related settings in the main project layer tree will automatically be propagated to the layout legend.",
+    "previous": "**Synkronisera med synliga lager**: Läget utgår från lagren som är synliga i kartan som är länkad till teckenförklaringen, eller i huvudprojektets lagerträd om ingen karta är länkad. När de synliga lagren ändras anpassas teckenförklaringens lager därefter. Till skillnad från ”Visa endast element i den länkade kartan” tar läget inte hänsyn till kartans utbredning. Ett markerat och synligt lager visas även om alla dess objekt ligger utanför den synliga utbredningen. Precis som i läget för alla projektlager överförs ändringar av namn och andra teckenförklaringsinställningar i projektets lagerträd automatiskt till layoutens teckenförklaring.",
+    "reviewed": "**Synkronisera med synliga lager**: Läget utgår från lagren som är synliga i kartan som är länkad till teckenförklaringen, eller i huvudprojektets lagerträd om ingen karta är länkad. När de synliga lagren ändras anpassas teckenförklaringens lager därefter. Till skillnad från ”Visa endast element i den länkade kartan” tar läget inte hänsyn till kartans utbredning. Ett markerat och synligt lager visas även om alla dess objekt ligger utanför den synliga utbredningen. Precis som i läget för alla projektlager överförs ändringar av namn och andra teckenförklaringsinställningar i projektets lagerträd automatiskt till layoutens teckenförklaring."
+  },
+  {
+    "index": 20094,
+    "source": "**Manual Layer Selection**: All content for the legend can be controlled manually by the user, and no auto-synchronization of which layers are included will apply. This is the same behaviour as currently happens in QGIS if the \"auto update\" option is unchecked.",
+    "previous": "**Manuellt lagerval**: Användaren styr allt innehåll i teckenförklaringen och inga lager synkroniseras automatiskt. Det motsvarar nuvarande beteende när ”Uppdatera automatiskt” är avmarkerat.",
+    "reviewed": "**Manuellt lagerval**: Användaren styr allt innehåll i teckenförklaringen och inga lager synkroniseras automatiskt. Det motsvarar nuvarande beteende när ”Uppdatera automatiskt” är avmarkerat."
+  },
+  {
+    "index": 20095,
+    "source": "The previous \"Update All\" operation on legends has been changed to a new \"Reset\" function, which will restore the legend configuration respecting the selected mode.<br />This change includes a new global setting that has been added to the Options - Layout page, allowing users to control the default mode for newly created legends. By default, QGIS will use the \"Synchronize to Visible Layers\" mode in order to provide a better out-of-the-box experience for users with large projects; however, users can restore the previous default behaviour by changing this setting accordingly.",
+    "previous": "Den tidigare åtgärden ”Uppdatera alla” för teckenförklaringar har ändrats till funktionen ”Återställ”, som återställer teckenförklaringens konfiguration enligt valt läge.<br />En ny global inställning på sidan Alternativ – Layout styr standardläget för nya teckenförklaringar. Som standard använder QGIS ”Synkronisera med synliga lager” för att ge bättre prestanda i stora projekt. Det tidigare standardbeteendet kan återställas genom att ändra inställningen.",
+    "reviewed": "Den tidigare åtgärden ”Uppdatera alla” för teckenförklaringar har ändrats till funktionen ”Återställ”, som återställer teckenförklaringens konfiguration enligt valt läge.<br />En ny global inställning på sidan Alternativ – Layout styr standardläget för nya teckenförklaringar. Som standard använder QGIS ”Synkronisera med synliga lager” för att göra arbetet med stora projekt enklare. Det tidigare standardbeteendet kan återställas genom att ändra inställningen."
+  },
+  {
+    "index": 20096,
+    "source": "<img src=\"images/entries/3b47cf11887bdd0717b6cef55fdcb5f7b7ac0c13.gif\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/3b47cf11887bdd0717b6cef55fdcb5f7b7ac0c13.gif\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/3b47cf11887bdd0717b6cef55fdcb5f7b7ac0c13.gif\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20097,
+    "source": "This feature was funded by QGIS Danish User Group",
+    "previous": "Funktionen finansierades av QGIS Danish User Group",
+    "reviewed": "Funktionen finansierades av QGIS Danish User Group"
+  },
+  {
+    "index": 20098,
+    "source": "Feature: Add data-defined control over layout map grid annotation visibility, and additional expression variables for grids",
+    "previous": "Funktion: Datadefinierad styrning av synligheten för rutnätsannoteringar i layoutkartor och fler uttrycksvariabler för rutnät",
+    "reviewed": "Funktion: Datadefinierad styrning av synligheten för rutnätsannoteringar i layoutkartor och fler uttrycksvariabler för rutnät"
+  },
+  {
+    "index": 20099,
+    "source": "This allows for PER-ANNOTATION control over the map grid text visibility. i.e., it allows for individual grid annotations to be selectively hidden or shown. The `@grid_axis` and `@grid_number` expression variables are available for use in the expression. New expression variables have also been introduced, making it easy to do things like hide the first/last grid annotations selectively:",
+    "previous": "Detta ger styrning av kartans rutnätstext för VARJE annotering, så att enskilda rutnätsannoteringar kan döljas eller visas. Uttrycksvariablerna `@grid_axis` och `@grid_number` kan användas i uttrycket. Nya uttrycksvariabler gör det också enkelt att exempelvis dölja den första och sista rutnätsannoteringen:",
+    "reviewed": "Detta ger styrning av kartans rutnätstext för VARJE annotering, så att enskilda rutnätsannoteringar kan döljas eller visas. Uttrycksvariablerna `@grid_axis` och `@grid_number` kan användas i uttrycket. Nya uttrycksvariabler gör det också enkelt att exempelvis dölja den första och sista rutnätsannoteringen:"
+  },
+  {
+    "index": 20100,
+    "source": "@grid_count: Total number of visible grid lines for the current grid axis.",
+    "previous": "@grid_count: Totalt antal synliga rutnätslinjer för den aktuella rutnätsaxeln.",
+    "reviewed": "@grid_count: Totalt antal synliga rutnätslinjer för den aktuella rutnätsaxeln."
+  },
+  {
+    "index": 20101,
+    "source": "@grid_index: The index of the grid line currently being drawn (starting at 1 for the first grid line). The index is specific to the current grid axis.",
+    "previous": "@grid_index: Index för rutnätslinjen som nu ritas, med början på 1 för den första linjen. Indexet gäller den aktuella rutnätsaxeln.",
+    "reviewed": "@grid_index: Index för rutnätslinjen som nu ritas, med början på 1 för den första linjen. Indexet gäller den aktuella rutnätsaxeln."
+  },
+  {
+    "index": 20102,
+    "source": "Feature: Allow for atlas geometries to reshape the frame of map items",
+    "previous": "Funktion: Låt atlasgeometrier forma om kartelementens ramar",
+    "reviewed": "Funktion: Låt atlasgeometrier forma om kartelementens ramar"
+  },
+  {
+    "index": 20103,
+    "source": "A new clip frame function has been added that, when enabled, reshapes layout map items frames to match the (polygon) geometry of the current atlas feature. This allows flexible clipping and masking in atlas items, especially where canvas background color is an integral part of the rendering (e.g., vector tile base maps).",
+    "previous": "En ny funktion för ramklippning formar vid aktivering om layoutkartornas ramar så att de följer det aktuella atlasobjektets polygongeometri. Det möjliggör flexibel klippning och maskering av atlaselement, särskilt när kartdukens bakgrundsfärg är en viktig del av återgivningen, exempelvis för baskartor med vektorplattor.",
+    "reviewed": "En ny funktion för ramklippning formar vid aktivering om layoutkartornas ramar så att de följer det aktuella atlasobjektets polygongeometri. Det möjliggör flexibel klippning och maskering av atlaselement, särskilt när kartdukens bakgrundsfärg är en viktig del av återgivningen, exempelvis för baskartor med vektorplattor."
+  },
+  {
+    "index": 20104,
+    "source": "<img src=\"images/entries/6cadd40d1ebfa64b6190c75334df0340c00a4d93.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/6cadd40d1ebfa64b6190c75334df0340c00a4d93.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/6cadd40d1ebfa64b6190c75334df0340c00a4d93.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20105,
+    "source": "Feature: Brand new pie chart plot type",
+    "previous": "Funktion: Nytt diagram för cirkeldiagram",
+    "reviewed": "Funktion: Nytt diagram för cirkeldiagram"
+  },
+  {
+    "index": 20106,
+    "source": "A new pie chart has been added to the available plot types in QGIS and its layout designer.",
+    "previous": "Ett nytt cirkeldiagram har lagts till bland diagramtyperna i QGIS och dess layoutredigerare.",
+    "reviewed": "En ny diagramtyp, cirkeldiagram, har lagts till i QGIS och dess layoutredigerare."
+  },
+  {
+    "index": 20107,
+    "source": "<img src=\"images/entries/ae30dae66281636965dbff50915b96b6ecbabacc.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/ae30dae66281636965dbff50915b96b6ecbabacc.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/ae30dae66281636965dbff50915b96b6ecbabacc.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20108,
+    "source": "Feature: Print Layout Charts Implementation",
+    "previous": "Funktion: Diagram i utskriftslayouter",
+    "reviewed": "Funktion: Diagram i utskriftslayouter"
+  },
+  {
+    "index": 20109,
+    "source": "A new layout chart item has been added, which allows users to leverage chart rendering into their print and atlas layouts. Chart configurations are defined using an extensive set of properties provided in the properties panel and a number of sub-panels.<br />The chart item builds visualizations from data series of X and Y values, which are derived from a source layer that is configured through the item properties' data source group. Each series is defined using expressions to evaluate the X and Y values, as well as the possibility to filter the source layer, with each property configured via a subpanel. Iteration through the source layer can be ordered, which will be taken into account by the bar/line charts.",
+    "previous": "Ett nytt diagramelement gör det möjligt att återge diagram i utskrifts- och atlaslayouter. Diagrammen konfigureras med ett omfattande antal egenskaper i egenskapspanelen och dess underpaneler.<br />Diagramelementet skapar visualiseringar från dataserier med X- och Y-värden som hämtas från ett källager. Lagret anges under Datakälla i elementets egenskaper. Varje serie definieras med uttryck som utvärderar X- och Y-värdena. Det går också att filtrera källagret. Egenskaperna ställs in i en underpanel. Genomgången av källagret kan sorteras, vilket stapel- och linjediagrammen tar hänsyn till.",
+    "reviewed": "Ett nytt diagramelement gör det möjligt att återge diagram i utskrifts- och atlaslayouter. Diagrammen konfigureras med ett omfattande antal egenskaper i egenskapspanelen och dess underpaneler.<br />Diagramelementet skapar visualiseringar från dataserier med X- och Y-värden som hämtas från ett källager. Lagret anges under Datakälla i elementets egenskaper. Varje serie definieras med uttryck som utvärderar X- och Y-värdena. Det går också att filtrera källagret. Egenskaperna ställs in i en underpanel. Genomgången av källagret kan sorteras, vilket stapel- och linjediagrammen tar hänsyn till."
+  }
+]

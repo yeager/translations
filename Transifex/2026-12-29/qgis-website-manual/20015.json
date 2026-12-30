@@ -1,0 +1,242 @@
+[
+  {
+    "index": 20015,
+    "source": "**Split label text lines over parts**: This is a brand new behavior, which splits the label text over the parts of a multi-geometry feature. The label text will be split at new line characters, and each line will be placed separately over the corresponding parts from the input feature geometry. Note that the splitting will occur AFTER the existing setting for \"Wrap on character\" is applied, so any custom new line character the user has configured for that setting will be respected when placing labels for multipart geometries. If the multipart geometry does not contain sufficient parts for the label text, then the excess lines will be ignored.",
+    "previous": "**Fördela etikettextens rader över delarna**: Det nya läget delar upp etikettexten över delarna i ett flerdelsobjekt. Texten delas vid radbrytningar och varje rad placeras separat över motsvarande del av indatageometrin. Delningen sker EFTER att inställningen ”Bryt vid tecken” har tillämpats, så ett eget radbrytningstecken som angetts där respekteras även för flerdelsgeometrier. Om geometrin har för få delar ignoreras överflödiga textrader.",
+    "reviewed": "**Fördela etikettextens rader över delarna**: Det nya läget delar upp etikettexten över delarna i ett flerdelsobjekt. Texten delas vid radbrytningar och varje rad placeras separat över motsvarande del av indatageometrin. Delningen sker EFTER att inställningen ”Bryt vid tecken” har tillämpats, så ett eget radbrytningstecken som angetts där respekteras även för flerdelsgeometrier. Om geometrin har för få delar ignoreras överflödiga textrader."
+  },
+  {
+    "index": 20016,
+    "source": "<img src=\"images/entries/69d0f632877a1a7380e957dd0b4d7321906d7005.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/69d0f632877a1a7380e957dd0b4d7321906d7005.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/69d0f632877a1a7380e957dd0b4d7321906d7005.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20017,
+    "source": "Feature: Placement modes for curved label placement",
+    "previous": "Funktion: Placeringslägen för böjda etiketter",
+    "reviewed": "Funktion: Placeringslägen för böjda etiketter"
+  },
+  {
+    "index": 20018,
+    "source": "Newly added placement \"modes\" are now available for use with curved labels, allowing for much more fine-grained control over how text is positioned when using curved labels, in line with [QEP 404](https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-404-curved-placement-modes.md).<br />These additional modes are exposed as options that are visible and enabled whenever a line geometry type layer is set to curved label placement. A data-defined override is available for the new curved placement modes, allowing mixed use of different modes for features within a single layer.<br />New modes include:",
+    "previous": "Nya placeringslägen för böjda etiketter ger mer detaljerad kontroll över textens placering enligt [QEP 404](https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-404-curved-placement-modes.md).<br />Lägena visas och aktiveras när ett lager med linjegeometri använder böjd etikettplacering. De kan också åsidosättas med datadefinierade värden, så att olika lägen används för objekt i samma lager.<br />De nya lägena omfattar:",
+    "reviewed": "Nya placeringslägen för böjda etiketter ger mer detaljerad kontroll över textens placering enligt [QEP 404](https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-404-curved-placement-modes.md).<br />Lägena visas och aktiveras när ett lager med linjegeometri använder böjd etikettplacering. De kan också åsidosättas med datadefinierade värden, så att olika lägen används för objekt i samma lager.<br />De nya lägena omfattar:"
+  },
+  {
+    "index": 20019,
+    "source": "**Default**: Existing behavior, no change. Glyphs are placed at regular character and word spacing along the curved line geometry.",
+    "previous": "**Standard**: Befintligt beteende utan ändring. Glyfer placeras med vanliga tecken- och ordavstånd längs den böjda linjegeometrin.",
+    "reviewed": "**Standard**: Befintligt beteende utan ändring. Glyfer placeras med vanliga tecken- och ordavstånd längs den böjda linjegeometrin."
+  },
+  {
+    "index": 20020,
+    "source": "**Place characters at vertices**: When this mode is selected, each individual character from the label text is placed such that their left-baseline position is located at a corresponding vertex from the curved line geometry, i.e., the first character will be placed at the start of the line, the second at the second vertex, the third at the third vertex, etc. If the curved line geometry does not contain sufficient vertices for the characters present in the label text, then the excess characters are ignored and will not be rendered. If the label’s “distance” setting is non-zero, then the character will be vertically offset from the vertex position by this distance. Characters are rotated to follow the line angle at the vertex.",
+    "previous": "**Placera tecken vid vertex**: Varje tecken i etikettexten placeras med sin vänstra baslinjepunkt vid motsvarande vertex i den böjda linjen. Det första tecknet placeras i linjens början, det andra vid andra vertex och så vidare. Om det finns färre vertex än tecken ignoreras de överflödiga tecknen. Om etikettens avståndsinställning inte är noll förskjuts tecknet lodrätt från vertex med detta avstånd. Tecknen roteras efter linjens vinkel vid respektive vertex.",
+    "reviewed": "**Placera tecken vid brytpunkter**: Varje tecken i etikettexten placeras med sin vänstra baslinjepunkt vid motsvarande brytpunkt i den böjda linjen. Det första tecknet placeras i linjens början, det andra vid den andra brytpunkten och så vidare. Om det finns färre brytpunkter än tecken ignoreras de överflödiga tecknen. Om etikettens avståndsinställning inte är noll förskjuts tecknet lodrätt från brytpunkten med detta avstånd. Tecknen roteras efter linjens vinkel vid respektive brytpunkt."
+  },
+  {
+    "index": 20021,
+    "source": "**Stretch character spacing to fit line**: When selected, this mode increases (or decreases) the character spacing used for each label in order to fit the entire text over the actual length of the curved line geometry.",
+    "previous": "**Anpassa teckenavståndet till linjen**: Läget ökar eller minskar teckenavståndet för varje etikett så att hela texten ryms längs den böjda linjens faktiska längd.",
+    "reviewed": "**Anpassa teckenavståndet till linjen**: Läget ökar eller minskar teckenavståndet för varje etikett så att hela texten ryms längs den böjda linjens faktiska längd."
+  },
+  {
+    "index": 20022,
+    "source": "**Stretch word spacing to fit line**: When selected, this mode increases (or decreases) the word spacing used for each label in order to fit the entire text over the actual length of the curved line geometry.",
+    "previous": "**Anpassa ordavståndet till linjen**: Läget ökar eller minskar ordavståndet för varje etikett så att hela texten ryms längs den böjda linjens faktiska längd.",
+    "reviewed": "**Anpassa ordavståndet till linjen**: Läget ökar eller minskar ordavståndet för varje etikett så att hela texten ryms längs den böjda linjens faktiska längd."
+  },
+  {
+    "index": 20023,
+    "source": "<img src=\"images/entries/1c0ce144f536089eabaaf9066453d60a5ae2ca01.gif\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/1c0ce144f536089eabaaf9066453d60a5ae2ca01.gif\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/1c0ce144f536089eabaaf9066453d60a5ae2ca01.gif\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20024,
+    "source": "Feature: Introduce selective masking presets",
+    "previous": "Funktion: Förinställningar för selektiv maskering",
+    "reviewed": "Funktion: Förinställningar för selektiv maskering"
+  },
+  {
+    "index": 20025,
+    "source": "Users can now use a drop-down under Mask Sources when configuring a layer's masking and select from a number of presets to efficiently apply masking without complex management. This is especially useful for large projects when many different layers need to reference the same complex set of mask sources, such when many layers are masked by the same set of distinct labeled layers.<br />The default value is \"custom\", which replicates the existing ad-hoc per-layer configuration, but users are able to create, rename, or remove selective masking sets as needed, and any changes to a preset's checked sources will automatically apply the changes to ALL layers linked to the preset.",
+    "previous": "Vid konfigurering av ett lagers maskering kan användaren nu välja bland förinställningar i en rullgardinsmeny under Maskkällor. Det förenklar hanteringen, särskilt i stora projekt där flera lager behöver samma uppsättning maskkällor, exempelvis när de maskeras av samma etiketterade lager.<br />Standardvärdet ”anpassad” motsvarar den tidigare separata inställningen per lager. Användaren kan skapa, byta namn på och ta bort uppsättningar för selektiv maskering. Ändringar av valda källor i en förinställning tillämpas automatiskt på ALLA lager som är kopplade till den.",
+    "reviewed": "Vid konfigurering av ett lagers maskering kan användaren nu välja bland förinställningar i en rullgardinsmeny under Maskkällor. Det förenklar hanteringen, särskilt i stora projekt där flera lager behöver samma uppsättning maskkällor, exempelvis när de maskeras av samma etiketterade lager.<br />Standardvärdet ”anpassad” motsvarar den tidigare separata inställningen per lager. Användaren kan skapa, byta namn på och ta bort uppsättningar för selektiv maskering. Ändringar av valda källor i en förinställning tillämpas automatiskt på ALLA lager som är kopplade till den."
+  },
+  {
+    "index": 20026,
+    "source": "<img src=\"images/entries/a73331ff4395c78b8152d289d1759a55aeafd04d.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/a73331ff4395c78b8152d289d1759a55aeafd04d.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/a73331ff4395c78b8152d289d1759a55aeafd04d.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20027,
+    "source": "Feature: Add an option to disable terrain export on 3D scene exports",
+    "previous": "Funktion: Alternativ för att inaktivera terrängexport vid export av 3D-scener",
+    "reviewed": "Funktion: Alternativ för att inaktivera terrängexport vid export av 3D-scener"
+  },
+  {
+    "index": 20028,
+    "source": "A new option to enable or disable terrain export is provided on the dialog for 3D scene exports. Terrain options are always activated, even when terrain rendering is disabled. The `terrain resolution` option is only relevant for DTM or online terrain - it must be disabled for other terrain types.",
+    "previous": "Dialogrutan för export av 3D-scener har nu ett alternativ för att aktivera eller inaktivera terrängexport. Terrängalternativen är alltid aktiverade, även när terrängåtergivningen är avstängd. Alternativet `terrain resolution` är bara relevant för DTM eller terräng från webben och måste vara inaktiverat för andra terrängtyper.",
+    "reviewed": "Dialogrutan för export av 3D-scener har nu ett alternativ för att aktivera eller inaktivera terrängexport. Terrängalternativen är alltid aktiverade, även när terrängåtergivningen är avstängd. Alternativet `terrain resolution` är bara relevant för DTM eller terräng från webben och måste vara inaktiverat för andra terrängtyper."
+  },
+  {
+    "index": 20029,
+    "source": "<img src=\"images/entries/45d755c8e01bb45c2b728dd1dc59dc6afabe8856.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/45d755c8e01bb45c2b728dd1dc59dc6afabe8856.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/45d755c8e01bb45c2b728dd1dc59dc6afabe8856.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20030,
+    "source": "Feature: Highlight identified features in 3d views",
+    "previous": "Funktion: Markera identifierade objekt i 3D-vyer",
+    "reviewed": "Funktion: Markera identifierade objekt i 3D-vyer"
+  },
+  {
+    "index": 20031,
+    "source": "QGIS now supports highlighting of vector features in 3D Views. The identified polygon features are highlighted in 3D views using a semi-transparent overlay and a thick silhouette line, similar to the highlight effect in the 2D map canvas, with a matching color and transparency. The highlight effect is always rendered on top of other entities. When highlighted features overlap in the current point of view, one aggregated silhouette is rendered at the perceived perimeter.",
+    "previous": "QGIS stöder nu markering av vektorobjekt i 3D-vyer. Identifierade polygonobjekt markeras med ett halvtransparent överlägg och en tjock silhuettlinje, liknande markeringen på 2D-kartduken och med motsvarande färg och transparens. Markeringen återges alltid ovanpå andra objekt. När markerade objekt överlappar varandra ur det aktuella perspektivet ritas en gemensam silhuett längs den synliga yttergränsen.",
+    "reviewed": "QGIS stöder nu markering av vektorobjekt i 3D-vyer. Identifierade polygonobjekt markeras med ett halvtransparent överlägg och en tjock silhuettlinje, liknande markeringen på 2D-kartduken och med motsvarande färg och transparens. Markeringen återges alltid ovanpå andra objekt. När markerade objekt överlappar varandra ur det aktuella perspektivet ritas en gemensam silhuett längs den synliga yttergränsen."
+  },
+  {
+    "index": 20032,
+    "source": "<img src=\"images/entries/49c5a902146f5890162179a952c10a44757a8437.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/49c5a902146f5890162179a952c10a44757a8437.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/49c5a902146f5890162179a952c10a44757a8437.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20033,
+    "source": "This feature was funded by [QGIS 3D for Open Source Digital Twins (crowdfunding campaign)](https://www.lutraconsulting.co.uk/crowdfunding/qgis-3d-for-open-source-digital-twins)",
+    "previous": "Funktionen finansierades av [QGIS 3D for Open Source Digital Twins (gräsrotsfinansieringskampanj)](https://www.lutraconsulting.co.uk/crowdfunding/qgis-3d-for-open-source-digital-twins)",
+    "reviewed": "Funktionen finansierades av [QGIS 3D for Open Source Digital Twins (gräsrotsfinansieringskampanj)](https://www.lutraconsulting.co.uk/crowdfunding/qgis-3d-for-open-source-digital-twins)"
+  },
+  {
+    "index": 20034,
+    "source": "This feature was developed by [Stefanos Natsis (Lutra Consulting)](https://github.com/uclaros)",
+    "previous": "Funktionen utvecklades av [Stefanos Natsis (Lutra Consulting)](https://github.com/uclaros)",
+    "reviewed": "Funktionen utvecklades av [Stefanos Natsis (Lutra Consulting)](https://github.com/uclaros)"
+  },
+  {
+    "index": 20035,
+    "source": "Feature: Cross sections: use fixed tolerance (width) and nudge left/right",
+    "previous": "Funktion: Använd fast tolerans (bredd) och förskjutning åt vänster eller höger för tvärsnitt",
+    "reviewed": "Funktion: Använd fast tolerans (bredd) och förskjutning åt vänster eller höger för tvärsnitt"
+  },
+  {
+    "index": 20036,
+    "source": "When defining a cross section, user normally picks two endpoints, and then with the third mouse click, cross section width (tolerance) is chosen. The new version allows to lock the tolerance, so that user only picks two endpoints, without having to pick the width (tolerance) every time. Moreover, it is possible to modify tolerance of the active cross section by editing the tolerance value in the GUI.<br />3D map views now also allow nudging the active cross-section left or right in the same fashion as the elevation profile widget does (either via menu buttons or using keyboard shortcuts).",
+    "previous": "När ett tvärsnitt definieras väljer användaren normalt två ändpunkter och anger sedan tvärsnittets bredd (tolerans) med ett tredje klick. Den nya versionen låter användaren låsa toleransen så att bara två ändpunkter behöver väljas. Toleransen för det aktiva tvärsnittet kan också ändras i gränssnittet.<br />I 3D-kartvyer går det nu också att förskjuta det aktiva tvärsnittet åt vänster eller höger på samma sätt som i höjdprofilkomponenten, via menyknappar eller kortkommandon.",
+    "reviewed": "När ett tvärsnitt definieras väljer användaren normalt två ändpunkter och anger sedan tvärsnittets bredd (tolerans) med ett tredje klick. Den nya versionen låter användaren låsa toleransen så att bara två ändpunkter behöver väljas. Toleransen för det aktiva tvärsnittet kan också ändras i gränssnittet.<br />I 3D-kartvyer går det nu också att förskjuta det aktiva tvärsnittet åt vänster eller höger på samma sätt som i höjdprofilkomponenten, via menyknappar eller kortkommandon."
+  },
+  {
+    "index": 20037,
+    "source": "<img src=\"images/entries/d6998552d0292c6f65ef77d8ad881abdd252e88f.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/d6998552d0292c6f65ef77d8ad881abdd252e88f.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/d6998552d0292c6f65ef77d8ad881abdd252e88f.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20038,
+    "source": "This feature was funded by [Danish Agency for Climate Data](https://www.klimadatastyrelsen.dk/)",
+    "previous": "Funktionen finansierades av [Danish Agency for Climate Data](https://www.klimadatastyrelsen.dk/)",
+    "reviewed": "Funktionen finansierades av [Danish Agency for Climate Data](https://www.klimadatastyrelsen.dk/)"
+  },
+  {
+    "index": 20039,
+    "source": "This feature was developed by [Dominik Cindric (Lutra Consulting)](https://github.com/ViperMiniQ)",
+    "previous": "Funktionen utvecklades av [Dominik Cindric (Lutra Consulting)](https://github.com/ViperMiniQ)",
+    "reviewed": "Funktionen utvecklades av [Dominik Cindric (Lutra Consulting)](https://github.com/ViperMiniQ)"
+  },
+  {
+    "index": 20040,
+    "source": "Feature: Dynamic vector chunking",
+    "previous": "Funktion: Dynamisk uppdelning av vektorlager i delar",
+    "reviewed": "Funktion: Dynamisk uppdelning av vektorlager i delar"
+  },
+  {
+    "index": 20041,
+    "source": "In previous versions of QGIS, vector layers were chunked in 3D views using fixed zoom levels. This behaviour has been modified to dynamically adjust the depth of the quadtree, and each zoom level will only load a maximum number of features constrained by the user-specified \"Maximum features per chunk\" value. This allows rendering larger layers without needing to load all their features when zoomed out.",
+    "previous": "I tidigare QGIS-versioner delades vektorlager i delar i 3D-vyer med fasta zoomnivåer. Nu anpassas kvartsträdets djup dynamiskt och varje zoomnivå läser bara in högst det antal objekt som anges i ”Maximalt antal objekt per del”. Det gör att större lager kan återges utan att alla objekt behöver läsas in vid utzoomning.",
+    "reviewed": "I tidigare QGIS-versioner delades vektorlager i delar i 3D-vyer med fasta zoomnivåer. Nu anpassas kvartsträdets djup dynamiskt och varje zoomnivå läser bara in högst det antal objekt som anges i ”Maximalt antal objekt per del”. Det gör att större lager kan återges utan att alla objekt behöver läsas in vid utzoomning."
+  },
+  {
+    "index": 20042,
+    "source": "<img src=\"images/entries/7d0ed17befd3fb5d351c9d3ea603ae1ea4741fdd.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/7d0ed17befd3fb5d351c9d3ea603ae1ea4741fdd.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/7d0ed17befd3fb5d351c9d3ea603ae1ea4741fdd.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20043,
+    "source": "Feature: Render floors of extruded polygons",
+    "previous": "Funktion: Återge golv på extruderade polygoner",
+    "reviewed": "Funktion: Återge golv på extruderade polygoner"
+  },
+  {
+    "index": 20044,
+    "source": "Polygon 3D symbols can now optionally include floors when rendering features. These were previously not included, and rendering of volumetric data as boxes would miss the lower part.",
+    "previous": "Polygonernas 3D-symboler kan nu även återge golv. Tidigare saknades de, vilket gjorde att underdelen försvann när volymdata återgavs som lådor.",
+    "reviewed": "Polygonernas 3D-symboler kan nu även återge golv. Tidigare saknades de, vilket gjorde att underdelen försvann när volymdata återgavs som lådor."
+  },
+  {
+    "index": 20045,
+    "source": "<img src=\"images/entries/74053b5b39cc9e15d7175643786aa48edb459486.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/74053b5b39cc9e15d7175643786aa48edb459486.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/74053b5b39cc9e15d7175643786aa48edb459486.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20046,
+    "source": "Feature: Add support for a 2d map overlay",
+    "previous": "Funktion: Lägg till stöd för ett överlägg med 2D-kartan",
+    "reviewed": "Funktion: Lägg till stöd för ett överlägg med 2D-kartan"
+  },
+  {
+    "index": 20047,
+    "source": "A new feature for 3D map views allows users to display an overlay of the 2d map, centered around the position of the 3D camera, and optionally display the camera frustum.",
+    "previous": "I 3D-kartvyer kan användaren nu visa ett överlägg med 2D-kartan centrerat kring 3D-kamerans position och vid behov visa kamerans synvolym.",
+    "reviewed": "I 3D-kartvyer kan användaren nu visa ett överlägg med 2D-kartan centrerat kring 3D-kamerans position och vid behov visa kamerans synvolym."
+  },
+  {
+    "index": 20048,
+    "source": "<img src=\"images/entries/0c322a45de5780379e95e0f0d7467482e1d6661a.png\" class=\"img-responsive img-rounded\" />",
+    "previous": "<img src=\"images/entries/0c322a45de5780379e95e0f0d7467482e1d6661a.png\" class=\"img-responsive img-rounded\" />",
+    "reviewed": "<img src=\"images/entries/0c322a45de5780379e95e0f0d7467482e1d6661a.png\" class=\"img-responsive img-rounded\" />"
+  },
+  {
+    "index": 20049,
+    "source": "Feature: Esri Scene Layers",
+    "previous": "Funktion: Esri Scene Layers",
+    "reviewed": "Funktion: Esri Scene Layers"
+  },
+  {
+    "index": 20050,
+    "source": "A new data provider for tiled scene layers has been added for ESRI I3S (aka \"scene layers\" / \"scene servers\"). Rendering of data is available in both 2D and 3D map views.<br />How to load I3S data:",
+    "previous": "En ny dataleverantör för plattindelade scenlager har lagts till för ESRI I3S, även kallat ”scene layers” eller ”scene servers”. Data kan återges i både 2D- och 3D-kartvyer.<br />Så här läses I3S-data in:",
+    "reviewed": "En ny dataleverantör för plattindelade scenlager har lagts till för ESRI I3S, även kallat ”scene layers” eller ”scene servers”. Data kan återges i både 2D- och 3D-kartvyer.<br />Så här läses I3S-data in:"
+  },
+  {
+    "index": 20051,
+    "source": "from ArcGIS REST servers - via data sources manager or browser dock (previously the scene layers would not show up, now they do)",
+    "previous": "från ArcGIS REST-servrar via datakällhanteraren eller webbläsarpanelen. Tidigare visades inte scenlagren, vilket de nu gör",
+    "reviewed": "från ArcGIS REST-servrar via datakällhanteraren eller webbläsarpanelen. Tidigare visades inte scenlagren, vilket de nu gör"
+  },
+  {
+    "index": 20052,
+    "source": "open a local SLPK file - via drag'n'drop from file browser, or using browser dock, or data sources manager (Scene tab)<br />Notes:",
+    "previous": "öppna en lokal SLPK-fil genom att dra den från filbläddraren eller använda webbläsarpanelen eller datakällhanteraren (fliken Scen)<br />Observera:",
+    "reviewed": "öppna en lokal SLPK-fil genom att dra den från filbläddraren eller använda webbläsarpanelen eller datakällhanteraren (fliken Scen)<br />Observera:"
+  },
+  {
+    "index": 20053,
+    "source": "supporting I3S \\>= 1.7",
+    "previous": "stöd för I3S \\>= 1.7",
+    "reviewed": "stöd för I3S \\>= 1.7"
+  },
+  {
+    "index": 20054,
+    "source": "supporting 3DObject and IntegratedMesh layer types",
+    "previous": "stöd för lagertyperna 3DObject och IntegratedMesh",
+    "reviewed": "stöd för lagertyperna 3DObject och IntegratedMesh"
+  }
+]
