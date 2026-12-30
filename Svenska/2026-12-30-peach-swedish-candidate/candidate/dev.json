@@ -658,7 +658,7 @@
   "sign_release": {
     "description": "Skriv Ed25519-signaturer för `SHA256SUMS.txt` i utgåvekatalogen och kontrollera dem med klientens verifieringskod (ADR-0137).\n\nPrivata nycklar läses från standardindata, en per rad i base64-format (32 byte seed). Under nyckelbytet anges både den nya och den gamla nyckeln och varje signatur skrivs på en egen rad.\nOm `PUBLIC_KEYS` är tom i källkoden och ingen privat nyckel anges hoppas signeringen över. Om publika nycklar redan har distribuerats med källkoden men ingen privat nyckel anges avvisas utgåvan.\nAnnars kan klienter från och med den här versionen inte längre installera nya versioner. Underhållare kan använda `--generate-key` för att skapa det officiella nyckelparet.\n",
     "privateKeyMissing": "Källkoden innehåller redan offentliga utgåvenycklar. Kan inte ge ut utan privat signeringsnyckel.",
-    "skipped": "Källan saknar offentlig utgåvenyckel och ingen privat signeringsnyckel angavs",
+    "skipped": "Källkoden saknar en offentlig nyckel för utgåvor och ingen privat signeringsnyckel angavs",
     "unknownKeys": "De offentliga nycklarna för dessa privata signeringsnycklar finns inte i källkodens PUBLIC_KEYS: {{keys}}",
     "keyFileExists": "{{path}} finns redan. Skriver inte över en befintlig privat nyckel.",
     "sumsHelp": "SHA256SUMS.txt i utgåvekatalogen. Privata nycklar läses från standardindata.",
@@ -2115,7 +2115,7 @@
     "licenseFileInvalid": "Licensfilen för {{id}} behöver en sökväg och ett 40 tecken långt blob-ID",
     "optedOutFields": "{{id}} har valt bort spårning och behåller bara id, name, url och opted_out. Extra fält: {{fields}}",
     "optedOutRepo": "{{id}} är samma kodförråd som {{opted_out}}, som valt bort spårning, och får inte registreras igen",
-    "optedOut": "Författaren till {{id}} bad att spårningen skulle upphöra ({{issue}}). Källan kontrolleras eller godtas inte.",
+    "optedOut": "Författaren till {{id}} bad att spårningen skulle upphöra ({{issue}}). Referensen kontrolleras eller godtas inte.",
     "compare": "  jämför {{url}}",
     "licenseChanged": "  Licensfilen ändrades: registrerad {{license}}, aktuell {{file}}. Registrera den nya licensen med accept --license efter kontroll.",
     "noBaseline": "  Ingen gammal cachad text på den här datorn matchar registrerad hash. Bara hash och länkar finns.",

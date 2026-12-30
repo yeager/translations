@@ -9,3 +9,5 @@ Lokalt i18next-test verifierade 1 100 pluralval. Formatkontrollerna gav noll lin
 Uppdatering 30 december. Ytterligare fem pluralpar i manage har språkgranskats. Den ursprungliga lint- och TM-rapporten avser föregående version. Se den separata granskningsrapporten för dessa ändringar.
 
 Ytterligare sex utvecklingssträngar har nu översatts. JSON-utkastet innehåller därmed 78 granskade singularrättningar. Den äldre samlade lint- och TM-rapporten gäller föregående version. Se 2026-12-30-peach-untranslated-dev för de nya kontrollerna.
+
+Två slutliga språkjusteringar finns i 2026-12-30-peach-final-grammar. Den köade manifestfilen har uppdaterats.
