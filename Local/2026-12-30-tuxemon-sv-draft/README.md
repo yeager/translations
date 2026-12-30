@@ -1,6 +1,6 @@
 # Tuxemon – svensk lokalisering
 
-Källrevisionen finns i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 5 278 har svenska förslag. De 122 återstående finns i untranslated.tsv. Förslagen är ett lokalt utkast och har inte godkänts av projektet.
+Källrevisionen finns i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 5 293 har svenska förslag. De 107 återstående finns i untranslated.tsv. Förslagen är ett lokalt utkast och har inte godkänts av projektet.
 
 ## Granskning
 

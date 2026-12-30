@@ -327,6 +327,9 @@ with (r/'recovered-safe.tsv').open() as f:
   i,v=row;i=int(i);skip.discard(src[i].msgid);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
 # gettext requires the key and value to agree on a final newline.
 names['spyder_timber_dante2']=names['spyder_timber_dante2'].rstrip()
+with (r/'recovered-techniques.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);skip.discard(src[i].msgid);names[src[i].msgid]=v
 selected=[e for e in src[:5403] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
