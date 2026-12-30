@@ -1,0 +1,35 @@
+Enkel versionsnumrering med "major.minor.micro"::
+Versionsnumrering med "major.minor" och förutgåvor i form av alfa, beta och utgåvekandidater::
+Versionsnumrering med "major.minor", utvecklingsutgåvor, utgåvekandidater och efterutgåvor för mindre rättningar::
+Datumbaserade utgåvor med ett löpnummer som ökar inom varje år och börjar på ett::
+Sammanfattning av tillåtna suffix och deras inbördes ordning
+Detta avsnitt riktar sig främst till dem som utvecklar verktyg som automatiskt bearbetar distributionsmetadata snarare än till utvecklare av Python-distributioner som väljer versionssystem.
+Epoksegmentet i versionsidentifierare MÅSTE sorteras efter epokens numeriska värde. Om ett epoksegment saknas är det implicita numeriska värdet ``0``.
+Versionsidentifierarnas utgåvesegment MÅSTE sorteras i samma ordning som Pythons tuppelsortering när det normaliserade utgåvesegmentet tolkas enligt följande::
+Alla utgåvesegment som ingår i jämförelsen MÅSTE omvandlas till samma längd genom att kortare segment vid behov fylls ut med nollor.
+Inom en numerisk utgåva (``1.0``, ``2.7.3``) är följande suffix tillåtna och MÅSTE ordnas enligt nedan::
+Observera att ``c`` anses ha samma betydelse som ``rc`` och måste sorteras som ``rc``. Verktyg FÅR avvisa fallet där samma ``N`` används för både ``c`` och ``rc`` i samma utgåvesegment som tvetydigt och ändå följa specifikationen.
+Inom en alfa (``1.0a1``), beta (``1.0b1``) eller utgåvekandidat (``1.0rc1``, ``1.0c1``) är följande suffix tillåtna och MÅSTE ordnas enligt nedan::
+Inom en efterutgåva (``1.0.post1``) är följande suffix tillåtna och MÅSTE ordnas enligt nedan::
+Observera att ``devN`` och ``postN`` ALLTID MÅSTE föregås av en punkt, även direkt efter en numerisk version, till exempel ``1.0.dev456`` och ``1.0.post1``.
+Inom ett förutgåve-, efterutgåve- eller utvecklingsutgåvesegment med gemensamt prefix MÅSTE ordningen bestämmas av den numeriska komponentens värde.
+Följande exempel täcker många av de möjliga kombinationerna::
+Versionsordning för olika metadataversioner
+Metadata v1.0 (:pep:`241`) och v1.1 (:pep:`314`) anger inget standardiserat system för versionsidentifiering eller sortering. Metadata v1.2 (:pep:`345`) anger däremot ett system som definieras i :pep:`386`.
+Det enkla installations-API:ets utformning gör att ett installationsprogram inte kan veta vilken metadataversion en viss distribution använde. Installationsprogram behövde dessutom kunna skapa en rimligt prioriterad lista med alla, eller så många som möjligt, av ett projekts versioner för att avgöra vilka de bör installera. Dessa krav gör det nödvändigt att standardisera en enda tolkningsmekanism för alla versioner av ett projekt.
+Därför MÅSTE denna specifikation användas för alla metadataversioner och ersätter :pep:`386` även för metadata v1.2. Verktyg BÖR ignorera versioner som inte kan tolkas enligt reglerna här, men FÅR använda implementationsdefinierade system för tolkning och sortering om inga versioner som följer specifikationen är tillgängliga.
+Distributionsanvändare kan vilja uttryckligen ta bort versioner som inte följer specifikationen från privata paketindex som de styr över.
+Kompatibilitet med andra versionssystem
+Vissa projekt kan välja ett versionssystem som kräver översättning för att följa det offentliga versionssystem som definieras här. I sådana fall kan projektets egen version lagras i metadata medan den översatta offentliga versionen publiceras i versionsfältet.
+Det gör att automatiserade distributionsverktyg kan ordna publicerade utgåvor konsekvent och korrekt samtidigt som utvecklare får använda det interna versionssystem de föredrar.
+`Semantisk versionsnumrering <Semantic versioning_>`__ är ett populärt system för versionsidentifiering som är mer föreskrivande än denna specifikation när det gäller betydelsen av ett utgåvenummers olika delar. Även om ett projekt väljer att inte följa alla detaljer är systemet värt att förstå, eftersom det täcker många problem som kan uppstå när man är beroende av andra distributioner eller publicerar en distribution som andra är beroende av.
+De delar av semantisk versionsnumrering som gäller "Major.Minor.Patch" (här kallat "major.minor.micro") i punkterna 1–8 i specifikation 2.0.0 är helt kompatibla med versionssystemet här och bör följas.
+Semantiska versioner som innehåller bindestreck (förutgåvor, punkt 10) eller plustecken (byggen, punkt 11) är *inte* kompatibla med denna specifikation och får inte användas i det offentliga versionsfältet.
+Ett sätt att översätta sådana källetiketter baserade på semantisk versionsnumrering till kompatibla offentliga versioner är att använda suffixet ``.devN`` för att ange rätt versionsordning.
+Byggspecifik information kan också ingå i lokala versionsetiketter.
+Versionsetiketter baserade på DVCS
+Många byggverktyg integreras med distribuerade versionshanteringssystem som Git och Mercurial för att lägga till ett identifierande hashvärde i versionsidentifieraren. Eftersom hashvärden inte kan ordnas tillförlitligt är sådana versioner inte tillåtna i det offentliga versionsfältet.
+Liksom för semantisk versionsnumrering kan det offentliga suffixet ``.devN`` användas för att identifiera sådana utgåvor entydigt vid publicering, medan den ursprungliga DVCS-baserade etiketten kan lagras i projektets metadata.
+Identifierande hashinformation kan också ingå i lokala versionsetiketter.
+Versionsnumrering för Olson-databasen
+Projektet ``pytz`` ärver sitt versionssystem från motsvarande system för Olsons tidszonsdatabas, med årtalet följt av en gemen som anger databasversionen inom det året.
