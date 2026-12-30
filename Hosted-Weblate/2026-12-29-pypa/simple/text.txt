@@ -1,0 +1,35 @@
+Juni 2009: Den ursprungliga versionen av denna specifikation godkändes genom :pep:`376`. Då kallades den *Database of Installed Python Distributions*.
+Mars 2020: Specifikationen för filen ``direct_url.json`` godkändes genom :pep:`610`. Den nämns endast på denna sida. Se :ref:`direct-url` för den fullständiga definitionen.
+September 2020: Flera ändringar och förtydliganden godkändes genom :pep:`627`.
+`direct_url.json <direct-url.schema.json>`_
+`build-details.json <build-details-v1.0.schema.json>`_
+`pylock.toml <pylock.schema.json>`_
+Filformat för paketdistributioner
+Metadata för paketdistributioner
+Metadata för paketinstallationer
+Gränssnitt för paketindex
+Format för Python-beskrivningar
+Reproducerbara miljöer
+Enkelt förråds-API
+Nyckelorden "**MUST**", "**MUST NOT**", "**REQUIRED**", "**SHALL**", "**SHALL NOT**", "**SHOULD**", "**SHOULD NOT**", "**RECOMMENDED**", "**MAY**" och "**OPTIONAL**" i detta dokument ska tolkas enligt :rfc:`2119`.
+Gränssnittet för att fråga efter tillgängliga paketversioner och hämta paket från en indexserver finns i två former, :ref:`HTML <simple-repository-html-serialization>` och :ref:`JSON <json-serialization>`.
+Grundläggande API
+Ett förråd som implementerar det enkla API:et definieras av sin bas-URL. Detta är den översta URL som alla ytterligare URL:er ligger under. API:et kallas det "enkla" förrådet eftersom PyPI:s bas-URL är ``https://pypi.org/simple/``.
+Alla efterföljande URL:er i detta dokument är relativa till denna bas-URL. Med PyPI:s URL skulle exempelvis ``/foo/`` bli ``https://pypi.org/simple/foo/``.
+Normaliserade namn
+Denna specifikation använder begreppet "normaliserat" projektnamn. Enligt :ref:`specifikationen för namnnormalisering <name-normalization>` är de enda giltiga tecknen i ett namn ASCII-bokstäver, ASCII-siffror, ``.``, ``-`` och ``_``. Namnet ska skrivas med gemener och varje följd av tecknen ``.``, ``-`` eller ``_`` ska ersättas med ett enda ``-``. Detta kan implementeras i Python med modulen ``re``::
+Versionering av PyPI:s enkla API
+Denna specifikation föreslår att ett metataggelement tas med i svaren på varje lyckad begäran till en sida i det enkla API:et. Elementet innehåller namnattributet ``pypi:repository-version`` och ett innehåll som är ett versionsnummer förenligt med :ref:`specifikationen för versionsangivelser <version-specifiers>`. Numret begränsas ytterligare till enbart Major.Minor och får inte använda några av de ytterligare funktioner som stöds av :ref:`specifikationen för versionsangivelser <version-specifiers>`.
+Det skulle då se ut så här:
+Följande gäller vid tolkning av förrådets version:
+När huvudversionen höjs signalerar det en bakåtinkompatibel ändring, så att befintliga klienter inte längre förväntas kunna använda API:et på ett meningsfullt sätt.
+När underversionen höjs signalerar det en bakåtkompatibel ändring, så att befintliga klienter fortfarande förväntas kunna använda API:et på ett meningsfullt sätt.
+Det överlåts åt framtida specifikationer att avgöra exakt vad som utgör en bakåtinkompatibel respektive bakåtkompatibel ändring. Den övergripande rekommendationen är att befintliga klienter ska kunna fortsätta använda API:et "meningsfullt". Ändringar kan innefatta att lägga till, ändra eller ta bort befintliga funktioner.
+Denna specifikation utgår från att huvudversionen aldrig kommer att höjas och att framtida större förändringar av API:et använder en annan mekanism. Huvudversionen tas ändå med för att skilja den från framtida versioner, till exempel ett hypotetiskt enkelt API v2 på /v2/. Det skulle bli förvirrande om repository-version samtidigt sattes till en version >= 2.
+Historik för API-versioner
+Detta avsnitt innehåller endast en förkortad historik över ändringar som markerats med API:ets versionsnummer. För en fullständig historik, inklusive ändringar före API-versioneringen, se :ref:`Historik <simple-repository-history>`.
+API-version 1.0: Första versionen av API:et, fastställd genom :pep:`629`.
+API-version 1.1: Lade till metadata för ``versions``, ``files[].size`` och ``files[].upload-time`` i JSON-serialiseringen, fastställt genom :pep:`700`.
+API-version 1.2: Lade till förrådets "tracks"-metadata, fastställt genom :pep:`708`.
+API-version 1.3: Lade till proveniensmetadata, fastställt genom :pep:`740`.
+API-version 1.4: Lade till statusmarkörer, fastställt genom :pep:`792`.
