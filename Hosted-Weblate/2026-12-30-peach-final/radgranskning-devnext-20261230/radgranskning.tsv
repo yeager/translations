@@ -1,0 +1,156 @@
+id	nyckel	kinesiska	engelska	svenska
+238900264	sync_sha1_115.description	"115 SHA1 对账：读取服务端文件清单，按文件名和大小写入 ledger。
+
+安装 maintenance-115 可选依赖后运行；首次登录使用 115 手机 App 扫码。
+Cookie 默认存入配置 Peach 数据目录的 secrets/115-cookies.txt，重复报告存入 review/。
+--cookie-file / PEACH_115_COOKIE_FILE 可指定已有 Cookie 文件；
+--dupes-out / PEACH_115_DUPES_OUT 可指定重复报告位置，需同时启用 --dupes。
+重复项默认按目录深度与 Provider 自动目录排序；--deprioritize-dir 可重复指定
+优先删除的目录名，只生成复核报告，不删除文件。
+"	"115 SHA1 reconciliation: read the server-side file list and write SHA1 values into the ledger by file name and size.
+
+Run after installing the optional maintenance-115 dependencies; the first sign-in scans a QR code with the 115 mobile app.
+The cookie is stored in secrets/115-cookies.txt under the configured Peach data directory by default; duplicate reports go to review/.
+--cookie-file / PEACH_115_COOKIE_FILE point to an existing cookie file;
+--dupes-out / PEACH_115_DUPES_OUT set the duplicate report location and need --dupes as well.
+Duplicates are ranked by directory depth and provider auto-created directories by default; --deprioritize-dir (repeatable)
+names directories to prefer for deletion. Only a review report is written; no files are deleted.
+"	"115 SHA1-avstämning. Läs serverns fillista och skriv SHA1-värden till huvudregistret efter filnamn och storlek.
+
+Kör efter installation av de valfria maintenance-115-beroendena. Vid första inloggningen skannar du en QR-kod med 115-mobilappen.
+Cookien lagras som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.
+--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig cookiefil.
+--dupes-out / PEACH_115_DUPES_OUT anger dubblettrapportens plats och kräver även --dupes.
+Dubbletter rangordnas som standard efter katalogdjup och leverantörens automatiskt skapade kataloger. --deprioritize-dir kan upprepas och anger kataloger som föredras för radering. Bara en granskningsrapport skrivs, inga filer raderas.
+"
+238900265	sync_sha1_115.cookieFileHelp	115 Cookie 文件，默认使用配置 Peach 数据目录的 secrets 目录	115 cookie file; defaults to the secrets directory of the configured Peach data directory	115-cookiefil. Som standard secrets-katalogen i Peachs konfigurerade datakatalog.
+238900266	sync_sha1_115.dupesHelp	写入后生成 SHA1 重复报告	Write a SHA1 duplicate report after updating	Skriv en SHA1-dubblettrapport efter uppdatering
+238900267	sync_sha1_115.dupesOutHelp	重复报告路径，默认使用配置 Peach 数据目录的 review 目录	Duplicate report path; defaults to the review directory of the configured Peach data directory	Sökväg till dubblettrapporten. Som standard används granskningskatalogen i Peachs konfigurerade datakatalog.
+238900268	sync_sha1_115.deprioritizeDirHelp	重复报告中优先删除的目录名，可重复指定	Directory name to prefer for deletion in the duplicate report; repeatable	Katalognamn som prioriteras för radering i dubblettrapporten. Kan anges flera gånger.
+238900269	sync_sha1_115.missingDependency	缺少 maintenance-115 可选依赖，请安装后运行。	The optional maintenance-115 dependencies are missing; install them and run again.	De valfria maintenance-115-beroendena saknas. Installera dem och kör igen.
+238900270	sync_sha1_115.databaseMissing	账本不存在：{{path}}	Database not found: {{path}}	Databasen hittades inte: {{path}}
+238900271	sync_sha1_115.logSavedCookie	用已保存的 Cookie 登录：{{path}}	Signing in with the saved cookie: {{path}}	Loggar in med sparad cookie: {{path}}
+238900272	sync_sha1_115.logScanQr	首次运行，需要扫码登录（用 115 手机 App 扫终端里的二维码）	First run: scan the QR code in the terminal with the 115 mobile app to sign in	Första körningen: skanna QR-koden i terminalen med 115-mobilappen för att logga in
+238900273	sync_sha1_115.logCookieSaved	Cookie 已保存到 {{path}}（仅本机，勿外传）	Cookie saved to {{path}} (this device only; do not share)	Cookie sparad till {{path}} (endast den här enheten, dela den inte)
+238900274	sync_sha1_115.logFetching	开始拉取全量文件清单（只读元数据，不下载任何文件内容）…	Fetching the full file list (metadata only; no file content is downloaded)...	Hämtar hela fillistan (endast metadata, inget filinnehåll hämtas)…
+238900275	sync_sha1_115.logFetchProgress	  {{count}} 条  {{seconds}}s	  {{count}} items  {{seconds}}s	  {{count}} objekt  {{seconds}} s
+238900276	sync_sha1_115.logFetched	共 {{count}} 条带 SHA1 的文件，耗时 {{seconds}}s	{{count}} files with SHA1 in {{seconds}}s	{{count}} filer med SHA1 på {{seconds}} s
+238900277	sync_sha1_115.logLedgerRecords	账本里 115 的记录 {{count}} 条	115 records in the database: {{count}}	115-poster i databasen: {{count}}
+238900278	sync_sha1_115.logWritten	已写入 SHA1 {{written}} 条；云端有但账本没匹配上的 {{missed}} 条	Wrote {{written}} SHA1 values; {{missed}} cloud files matched nothing in the database	Skrev {{written}} SHA1-värden. {{missed}} molnfiler matchade inget i databasen.
+238900279	sync_sha1_115.logDuplicates	SHA1 精确重复：{{count}} 组，可回收 {{size}} GB	Exact SHA1 duplicates: {{count}} groups, {{size}} GB reclaimable	Exakta SHA1-dubbletter: {{count}} grupper, {{size}} GB kan frigöras
+238900280	sync_sha1_115.logReportPath	→ {{path}}	→ {{path}}	→ {{path}}
+238900368	match_babepedia_creators.unknownPage	{{query}}: 未知页面形态 HTTP {{status}}	{{query}}: unknown page shape, HTTP {{status}}	{{query}}: okänd sidstruktur, HTTP {{status}}
+238900369	match_babepedia_creators.description	把拉丁名出演者与网黄博主回配到 babepedia	Match Latin-named performers and creators to babepedia	Matcha medverkande och kreatörer med latinska namn mot babepedia
+238900370	match_babepedia_creators.helpDelay	请求间隔秒；实测 1.8 秒并发其它探测时会被 Cloudflare 打到 429	Seconds between requests; 1.8 s alongside other probes got 429 from Cloudflare	Sekunder mellan anrop. 1,8 s tillsammans med andra kontroller gav 429 från Cloudflare.
+238900371	match_babepedia_creators.helpResume	跳过 CSV 里已有确定结论的行；限流行会重试	Skip rows already settled in the CSV; rate-limited rows are retried	Hoppa över redan avgjorda rader i CSV:n. Försök igen med rader som begränsades av anropsgränsen.
+238900372	match_babepedia_creators.started	拉丁名人物候选 {{todo}} 个（已完成 {{checked}} 个），间隔 {{delay}}s	{{todo}} Latin-named people to check ({{checked}} already checked), {{delay}}s apart	{{todo}} personer med latinska namn att kontrollera ({{checked}} redan kontrollerade), {{delay}} s mellan anropen
+238900373	match_babepedia_creators.matched	[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} （写法 {{variant}}，重合 {{overlap}}，{{videos}} 部）	[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (spelling {{variant}}, overlap {{overlap}}, {{videos}} videos)	[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (stavning {{variant}}, överlappning {{overlap}}, {{videos}} videor)
+238900374	match_babepedia_creators.rateLimited	[{{index}}/{{total}}] 限流未取得 {{name}}	[{{index}}/{{total}}] rate-limited, not found: {{name}}	[{{index}}/{{total}}] kunde inte hämta {{name}} på grund av anropsgränsen
+238900375	match_babepedia_creators.verdicts	判定分布：	Verdicts:	Bedömningar:
+238900376	match_babepedia_creators.candidateCsv	候选 CSV → {{path}}	Candidate CSV → {{path}}	Kandidat-CSV → {{path}}
+238900377	match_babepedia_creators.notTruth	这是候选，不是真相：命中项仍需人工确认后才能写 ledger 或下载头像。	These are candidates, not facts: matches still need review before writing the database or downloading avatars.	Det här är kandidater, inte fakta. Träffarna måste granskas innan databasen skrivs eller avatarer hämtas.
+238900378	match_babepedia_creators.verdictMatched	命中	Matched	Matchad
+238900379	match_babepedia_creators.verdictNeedsReview	需人工确认	Needs review	Behöver granskas
+238900441	run_performer_profiles.errored	出错：{{kind}}: {{error}}	Error: {{kind}}: {{error}}	Fel: {{kind}}: {{error}}
+238900442	run_performer_profiles.noOutcome	无结论	No outcome	Inget resultat
+238900443	run_performer_profiles.progress	{{index}}/{{total}} {{name}}：{{outcome}}	{{index}}/{{total}} {{name}}: {{outcome}}	{{index}}/{{total}} {{name}}: {{outcome}}
+238900444	run_performer_profiles.stopped	连续 {{count}} 位未取得，停下：多半是站点冷却或网络断了，稍后原样重跑即可接着来	{{count}} in a row not found, stopping: the site is probably cooling down or the network dropped; rerun the same command later to continue	{{count}} kunde inte hämtas i följd. Stoppar eftersom webbplatsens väntetid troligen inte löpt ut eller nätverket brutits. Kör samma kommando senare för att fortsätta.
+238900445	run_performer_profiles.stoppedAt	停在	Stopped at	Stannade vid
+238900446	run_performer_profiles.description	一次补完库里女优的资料：逐条跑补女优资料后继（ADR-0067），不等处理任务按名额排。	Fill in metadata for every actress in the library now, running the actress profile follow-up one by one instead of waiting for processing slots.	Fyll nu i metadata för varje skådespelerska i biblioteket genom att följa upp profilerna en i taget i stället för att vänta på bearbetningsplatser.
+238900447	run_performer_profiles.helpLimit	这一趟最多跑几位	At most this many actresses in this run	Högst så här många skådespelerskor i körningen
+238900448	run_performer_profiles.pending	待补资料的女优：{{count}} 位	Actresses to fill in: {{count}}	Skådespelerskor att komplettera: {{count}}
+238900449	run_performer_profiles.backup	备份：{{path}}	Backup: {{path}}	Säkerhetskopia: {{path}}
+238900450	run_performer_profiles.tally	结论：{{tally}}	Outcomes: {{tally}}	Resultat: {{tally}}
+238900451	run_performer_profiles.batch	批次：{{source}}@{{run_id}}；判词：{{path}}	Batch: {{source}}@{{run_id}}; verdicts: {{path}}	Omgång: {{source}}@{{run_id}}. Bedömningar: {{path}}
+238900452	run_performer_profiles.integrity	integrity_check：{{integrity}}；外键违规：{{violations}}	integrity_check: {{integrity}}; foreign key violations: {{violations}}	integrity_check: {{integrity}}. Överträdelser av främmande nyckelvillkor: {{violations}}
+238900463	rediscover_entity_links.description	死链里有多少只是站点改了结构、页面其实还在。	Find which dead links are only moved by a site restructure while the page still exists.	Hitta döda länkar som bara flyttats vid en webbplatsändring medan sidan finns kvar.
+238900464	rediscover_entity_links.helpDb	账本路径	Database path	Databassökväg
+238900465	rediscover_entity_links.helpDeadList	entity-link-check CSV，只处理其中 status 为 404/410 的行	entity-link-check CSV; only rows with status 404/410 are processed	CSV med länkkontroll för entiteter. Bara rader med status 404/410 bearbetas.
+238900466	rediscover_entity_links.pending	待复查 {{count}} 条 404	{{count}} 404 links to recheck	{{count}} 404-länkar att kontrollera igen
+238900467	rediscover_entity_links.moved	搬走了	moved	flyttad
+238900468	rediscover_entity_links.notFound	没找到	not found	hittades inte
+238900469	rediscover_entity_links.checked	复查	checked	kontrollerad
+238900470	rediscover_entity_links.stillThere	实际还在（换了地址）	still there (new address)	finns kvar (ny adress)
+238900471	rediscover_entity_links.gone	确实没了	really gone	verkligen borta
+238900472	rediscover_entity_links.noJapaneseName	没有可用于日文站的名字	No name usable on Japanese sites	Inget namn kan användas på japanska webbplatser
+238900473	rediscover_entity_links.noTitleMatch	在 {{count}} 个候选里没有标题自述该人的页面	None of {{count}} candidates has a title naming this person	Ingen av {{count}} kandidater har en titel som namnger personen
+238901354	backfill_rule34video_characters.description	把 rule34video 追更条目里站方单列的角色改记成 character	Record the characters that rule34video lists separately in follow items as character	Registrera karaktärerna som rule34video listar separat i följda poster som character
+238901355	backfill_rule34video_characters.limitHelp	只处理前 N 条，0 为全部	Only process the first N items; 0 means all	Bearbeta bara de första N posterna. 0 betyder alla.
+238901356	backfill_rule34video_characters.resumeHelp	跳过 --out 里已经写入或无需改动的条目，接着上一趟跑	Skip items in --out already written or needing no change, and continue the previous run	Hoppa över poster i --out som redan skrivits eller inte behöver ändras och fortsätt föregående körning
+238901357	backfill_rule34video_characters.pending	rule34video 已记类型的条目：上一趟问定 {{done}} 条，本趟待问 {{pending}} 条	rule34video items with recorded types: {{done}} settled last run, {{pending}} to ask this run	rule34video-poster med registrerade typer: {{done}} avgjorda förra gången, {{pending}} att fråga nu
+238901358	backfill_rule34video_characters.backup	备份：{{backup}}	Backup: {{backup}}	Säkerhetskopia: {{backup}}
+238901359	backfill_rule34video_characters.stopped	连续 {{limited}} 次被限流，停在第 {{index}} 条；用 --resume 接着跑	Rate limited {{limited}} times in a row; stopped at item {{index}}; continue with --resume	Anropsgränsen nåddes {{limited}} gånger i följd. Stannade vid post {{index}}. Fortsätt med --resume.
+238901360	backfill_rule34video_characters.cooldown	被限流，静默 {{wait}} 秒	Rate limited; pausing {{wait}} s	Anropsgränsen nådd. Pausar {{wait}} s.
+238901361	backfill_rule34video_characters.progress	{{index}}/{{total}}：改记角色 {{found}} 条（{{names}} 个名字），无需改动 {{unchanged}}，未取得 {{missing}}	{{index}}/{{total}}: characters recorded on {{found}} items ({{names}} names), no change {{unchanged}}, not found {{missing}}	{{index}}/{{total}}: karaktärer registrerade på {{found}} poster ({{names}} namn), oförändrade {{unchanged}}, saknas {{missing}}
+238901362	backfill_rule34video_characters.summary	改记角色 {{found}} 条（{{names}} 个名字），无需改动 {{unchanged}}，未取得 {{missing}}，跳过 {{skipped}} → {{out}}	characters recorded on {{found}} items ({{names}} names), no change {{unchanged}}, not found {{missing}}, skipped {{skipped}} → {{out}}	Karaktärer registrerade på {{found}} poster ({{names}} namn), oförändrade {{unchanged}}, saknas {{missing}}, överhoppade {{skipped}} → {{out}}
+238901363	backfill_rule34video_characters.dryRun	dry-run：{{summary}}；加 --apply --backup 才真正写入	dry-run: {{summary}}; add --apply --backup to write	provkörning: {{summary}}. Lägg till --apply --backup för att skriva.
+238901364	backfill_rule34video_characters.written	已写入：{{summary}}；follow_item {{before}} → {{after}}	Written: {{summary}}; follow_item {{before}} → {{after}}	Skrev: {{summary}}. follow_item {{before}} → {{after}}
+238901365	backfill_rule34video_characters.notDetailPage	url 不是详情页	The URL is not a detail page	URL:en är ingen detaljsida
+238901366	backfill_rule34video_characters.noDetail	详情页没有解析出细节	No details could be parsed from the detail page	Inga uppgifter kunde tolkas från detaljsidan
+238901486	find_studio_socials.inputHelp	含 studio,site 两列的 CSV	CSV with studio and site columns	CSV med kolumnerna studio och site
+238901487	find_studio_socials.dbHelp	只读账本里的厂牌官网	Read label official sites from the database, read-only	Läs studiornas officiella webbadresser från databasen utan att ändra den
+238901488	find_studio_socials.reviewOutputHelp	待复核链接表，确认归属后交 install_entity_links.py	Links to review; after confirming ownership, hand it to install_entity_links.py	Länkar att granska. Lämna dem till install_entity_links.py efter bekräftat ägarskap.
+238901489	find_studio_socials.resumeHelp	复用有账号证据的行；空结果与失败重新检查	Reuse rows with account evidence; empty results and failures are checked again	Återanvänd rader med kontounderlag. Tomma resultat och fel kontrolleras igen.
+238901490	find_studio_socials.overwritesSource	输出文件不能覆盖输入文件或账本	Output files must not overwrite the input file or the database	Utdatafiler får inte skriva över indatafilen eller databasen
+238901491	find_studio_socials.samePaths	扫描表与复核表必须使用不同路径	The scan table and the review table must use different paths	Genomsökningstabellen och granskningstabellen måste ha olika sökvägar
+238901492	find_studio_socials.resumeMissingReview	续跑缺少原复核表；去掉 --resume 可重新采集	Resume is missing the original review table; drop --resume to collect again	Ursprunglig granskningstabell saknas vid återupptagning. Ta bort --resume för att samla in igen.
+238901493	find_studio_socials.notFound	未取得	Not found	hittades inte
+238901494	find_studio_socials.linksOnSite	官网页面直接给出社交链接	The official site lists social links directly	Den officiella webbplatsen listar sociala länkar direkt
+238901495	find_studio_socials.noLinksOnPage	页面无社交链接	The page has no social links	Sidan saknar sociala länkar
+238901496	find_studio_socials.ageGates	穿过 {{count}} 层年龄门	Age gates passed: {{count}}	Ålderskontroller klarade: {{count}}
+238901497	find_studio_socials.reviewOwnership	待复核账号归属	Confirm who owns this account	Bekräfta vem som äger kontot
+238901498	find_studio_socials.missedHttp	未取得：HTTP {{status}}	Not found: HTTP {{status}}	Ingen uppgift hämtades: HTTP {{status}}
+238901499	find_studio_socials.missedOffsite	未取得：重定向离开官网域名	Not found: redirected off the official domain	Hittades inte: omdirigerades från den officiella domänen
+238901500	find_studio_socials.missedError	未取得：{{error}}	Not found: {{error}}	Ingen uppgift hämtades: {{error}}
+238901528	harvest_javdatabase_names.codesHelp	每人最多用几个番号做入口	Maximum codes to use as entry points per person	Högsta antal koder att använda som ingång per person
+238901529	harvest_javdatabase_names.onlyHelp	只查这些 entity_id（逗号分隔），用来先跑小批	Only check these entity_ids (comma-separated), for a small trial batch	Kontrollera bara dessa entity_ids (kommaseparerade), för en liten provkörning
+238901530	harvest_javdatabase_names.refreshHelp	忽略缓存重抓	Ignore the cache and fetch again	Ignorera cachen och hämta igen
+238901531	harvest_javdatabase_names.reviewRows	复核行	Review rows	Granskningsrader
+238901532	harvest_javdatabase_names.fetched	取页	Pages fetched	Hämtade sidor
+238901533	harvest_javdatabase_names.cached	命中缓存	Cache hits	Cacheträffar
+238901534	harvest_javdatabase_names.retried	重试	Retries	Nya försök
+238901535	harvest_javdatabase_names.description	从 javdatabase 采女优的日文名与别名候选，用账本自己的番号做入口。	Fetch actresses' Japanese names and alias candidates from javdatabase, using the database's own codes as entry points.	Hämta skådespelerskors japanska namn och aliaskandidater från javdatabase med databasens egna koder som ingångar.
+238901536	harvest_javdatabase_names.noCodes	账本里没有 JAV 番号可做入口	No JAV code in the database to start from	Ingen JAV-kod i databasen att utgå från
+238901537	harvest_javdatabase_names.noIdolLinks	{{code}}: 作品页没有 idol 链接	{{code}}: the video page has no idol links	{{code}}: videosidan saknar idol-länkar
+238901538	harvest_javdatabase_names.matchedSeveral	{{where}}；页面名字同时对上：{{names}}	{{where}}; the page names also match: {{names}}	{{where}}. Sidans namn matchar samtidigt: {{names}}
+238901539	harvest_javdatabase_names.noIdolMatched	作品页上的 idol 都对不上账本这个人	None of the idols on the video pages match this person in the database	Ingen idol på videosidorna matchar personen i databasen
+238901585	fetch_studio_avatar_candidates.noAvatarUrl	没有可用的头像地址	No usable avatar URL	Ingen användbar avatar-URL
+238901586	fetch_studio_avatar_candidates.inputHelp	缺 Logo 的厂牌清单，需含 studio 列	Labels missing a logo; must have a studio column	Etiketter som saknar logotyp. Måste ha en studio-kolumn.
+238901587	fetch_studio_avatar_candidates.handlesHelp	studio,handle 映射 CSV；没有它就不解析	studio,handle mapping CSV; nothing is resolved without it	CSV med mappning mellan studio och handle. Ingen uppslagning görs utan den.
+238901588	fetch_studio_avatar_candidates.guessHandlesHelp	按厂牌名猜 handle，产出一律标记 needs_confirmation	Guess handles from label names; output is always marked needs_confirmation	Gissa kontonamn från etikettnamn. Utdata markeras alltid needs_confirmation.
+238901589	fetch_studio_avatar_candidates.imageDirHelp	落盘目录；默认放在 output 同级的 studio-logos/	Output directory; defaults to studio-logos/ next to output	Utdatakatalog. Som standard studio-logos/ bredvid utdatafilen.
+238901590	fetch_studio_avatar_candidates.noHandle	未取得该厂牌的社交 handle	No social handle found for this studio	Inget socialt kontonamn hittades för studion
+238901591	fetch_studio_avatar_candidates.unresolved	解析不到头像地址	Could not resolve an avatar URL	Kunde inte hitta en avatar-URL
+238901592	fetch_studio_avatar_candidates.downloadFailed	取图失败：{{error}}	Image download failed: {{error}}	Bildhämtningen misslyckades: {{error}}
+238901593	fetch_studio_avatar_candidates.notImage	无法解析为图片	Could not be read as an image	Kunde inte läsas som bild
+238901594	fetch_studio_avatar_candidates.bakeFailed	烤方图失败	Could not make a square image	Kunde inte skapa en kvadratisk bild
+238901595	fetch_studio_avatar_candidates.sameAsInstalled	与已安装 Logo 内容一致	Same content as the installed logo	Samma innehåll som den installerade logotypen
+238901596	fetch_studio_avatar_candidates.duplicateOf	与 {{studio}} 内容重复	Same content as {{studio}}	Samma innehåll som {{studio}}
+238901611	harvest_studio_icons.targets	目标厂牌	Target labels	Måletiketter
+238901612	harvest_studio_icons.reviewRows	复核行	Review rows	Granskningsrader
+238901613	harvest_studio_icons.logoRows	logo 行	logo rows	logotyprader
+238901614	harvest_studio_icons.portraitRejected	人像闸退回	Rejected by portrait gate	Underkänd i porträttkontrollen
+238901615	harvest_studio_icons.portraitGateOff	人像闸未生效	Portrait gate not active	Porträttkontrollen är inte aktiv
+238901616	harvest_studio_icons.installed	已安装	Installed	Installerad
+238901617	harvest_studio_icons.avatarsHelp	人在登录态解出来的社媒头像地址，按账本名	Social avatar URLs resolved by a signed-in person, keyed by database name	Sociala avatar-URL:er som en inloggad person hittat, med databasnamn som nyckel
+238901618	harvest_studio_icons.onlyHelp	只处理这几个，按 canonical_name 给	Only process these, by canonical_name	Bearbeta bara dessa, efter canonical_name
+238901619	harvest_studio_icons.kindHelp	这一趟补的是哪一类公司的标识	Which kind of company's marks this run fills in	Vilken sorts företagsmärken som kompletteras under körningen
+238901620	harvest_studio_icons.noFaceGateHelp	不检人脸；只在没法取模型又必须出一轮复核件时用	Skip face detection; only when the model is unavailable and a review file is still needed	Hoppa över ansiktsdetektering, bara när modellen saknas och en granskningsfil ändå behövs
+238901621	harvest_studio_icons.installHelp	把可装的候选写成 <safe>.icon.img / <safe>.logo.img	Write installable candidates as <safe>.icon.img / <safe>.logo.img	Skriv installerbara kandidater som <safe>.icon.img / <safe>.logo.img
+238901622	harvest_studio_icons.description	"给厂牌或事务所补标识的命令行入口，判据全在 `peach.studio_icons`。
+
+默认只出复核 CSV 和候选 PNG，不碰已安装的目录。`--install` 才写 `<safe>.icon.img`
+与 `<safe>.logo.img`；`<safe>.img` 只在尚不存在时补写一份，已有的一个字节都不动。
+新登记的厂牌不必跑这个：处理任务的补厂牌后继按同一份判据自动补（ADR-0052）。
+这个入口留给补历史、换指定来源和事务所。
+"	"Command-line entry point for filling in label or agency logos; all criteria live in `peach.studio_icons`.
+
+By default it produces only a review CSV and candidate PNGs, without touching the installed directory. Only
+`--install` writes `<safe>.icon.img` and `<safe>.logo.img`; `<safe>.img` is written only when it does not exist yet,
+and an existing one is left untouched, byte for byte. Newly added labels do not need this: the label follow-up of
+processing tasks fills them in automatically with the same criteria (ADR-0052). This entry point is kept for
+backfilling history, switching to a specified source, and agencies.
+"	"Kommandoradsverktyg för att komplettera etikett- eller byrålogotyper. Alla kriterier finns i `peach.studio_icons`.
+
+Som standard skapas bara en gransknings-CSV och kandidatbilder i PNG-format utan att den installerade katalogen ändras. Bara `--install` skriver `<safe>.icon.img` och `<safe>.logo.img`. `<safe>.img` skrivs bara om den saknas, och en befintlig fil lämnas byte för byte orörd. Nya etiketter behöver inte detta. Uppföljningen av etiketter i bearbetningsuppgifterna kompletterar dem automatiskt med samma kriterier (ADR-0052). Verktyget behålls för att komplettera äldre data, byta till en angiven källa och hantera byråer.
+"
