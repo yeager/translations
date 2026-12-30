@@ -7082,5 +7082,320 @@
     "previous": "",
     "suggested": "Ny funktion: Ny algoritm för att byta namn på ett tabellfält",
     "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26600,
+    "source": "``geom_from_wkb( geom_to_wkb( make_point(4,5) ) ) → a point geometry object`` Returns a geometry created from a Well-Known Binary (WKB) representation.",
+    "previous": "",
+    "suggested": "``geom_from_wkb( geom_to_wkb( make_point(4,5) ) ) → ett punktgeometriobjekt`` Returnerar en geometri skapad från en binär välkänd representation (WKB).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26601,
+    "source": "``geom_to_wkb( $geometry ) → binary blob containing a geometry object`` Returns the Well-Known Binary (WKB) representation of a geometry as a binary blob.",
+    "previous": "",
+    "suggested": "``geom_to_wkb( $geometry ) → binärt block med ett geometriobjekt`` Returnerar en geometris WKB-representation som ett binärt block.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26602,
+    "source": "Adds geom\\_from\\_wkb and geom\\_to\\_wkb, which mirror the existing geom\\_from\\_wkt/geom\\_to\\_wkt functions but for WKB representations of geometries.",
+    "previous": "",
+    "suggested": "Lägger till geom\\_from\\_wkb och geom\\_to\\_wkb, som motsvarar de befintliga funktionerna geom\\_from\\_wkt/geom\\_to\\_wkt men använder WKB för geometrier.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26603,
+    "source": "Since QGIS 3.6 we've had good support for binary blob values in expressions and field values, so adding these functions allows users to work with binary blob fields containing WKB representations of geometries (e.g. with a geometry generator showing the encoded geometries)",
+    "previous": "",
+    "suggested": "Sedan QGIS 3.6 har uttryck och fältvärden haft bra stöd för binära block. De nya funktionerna gör det möjligt att arbeta med binära fält som innehåller WKB-representationer av geometrier.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26604,
+    "source": "Feature: is\\_valid expression",
+    "previous": "",
+    "suggested": "Ny funktion: Uttrycket is\\_valid",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26605,
+    "source": "``is_valid(geom_from_wkt('LINESTRING(0 0, 1 1, 2 2, 0 0)')) → true`` Returns true if a geometry is valid; if it is well-formed in 2D according to the OGC rules",
+    "previous": "",
+    "suggested": "``is_valid(geom_from_wkt('LINESTRING(0 0, 1 1, 2 2, 0 0)')) → true`` Returnerar sant om geometrin är giltig, det vill säga korrekt utformad i 2D enligt OGC:s regler.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26606,
+    "source": "Add an is\\_valid function to the expressions, which reuses GEOS is valid and returns true if a geometry is valid; if it is well-formed in 2D according to the OGC rules.",
+    "previous": "",
+    "suggested": "Lägger till funktionen is\\_valid i uttrycken. Den använder GEOS giltighetskontroll och returnerar sant om geometrin är korrekt utformad i 2D enligt OGC:s regler.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26607,
+    "source": "Feature: Add datetime\\_from\\_epoch (MSec from epoch) expression function",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till uttrycksfunktionen datetime\\_from\\_epoch (millisekunder sedan epoken)",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26608,
+    "source": "``datetime_from_epoch(1483225200000) → 2017-01-01T00:00:00`` Returns a datetime whose date and time are the number of milliseconds, msecs, that have passed since 1970-01-01T00:00:00.000, Coordinated Universal Time (Qt.UTC), and converted to Qt.LocalTime.",
+    "previous": "",
+    "suggested": "``datetime_from_epoch(1483225200000) → 2017-01-01T00:00:00`` Returnerar datum och tid utifrån antalet millisekunder sedan 1970-01-01T00:00:00.000 i koordinerad universell tid (Qt.UTC).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26609,
+    "source": "``rotate($geometry, 45, make_point(4, 5)) → geometry rotated 45 degrees clockwise around the (4, 5) point`` Returns a rotated version of a geometry. Calculations are in the Spatial Reference System of this geometry.",
+    "previous": "",
+    "suggested": "``rotate($geometry, 45, make_point(4, 5)) → geometri roterad 45 grader medurs kring punkten (4, 5)`` Returnerar en roterad geometri. Beräkningarna görs i geometrins koordinatreferenssystem.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26610,
+    "source": "``rand(10, 80, 1) → 30`` Returns a random integer within the range specified by the minimum and maximum argument (inclusive). If a seed is provided, the returned will always be the same, depending on the seed.",
+    "previous": "",
+    "suggested": "``rand(10, 80, 1) → 30`` Returnerar ett slumpmässigt heltal inom intervallet mellan minimi- och maximivärdet, inklusive gränserna. Med ett frö blir resultatet alltid detsamma för samma frö.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26611,
+    "source": "``randf(10, 80, 1) →  19.37136508087729`` Returns a random float within the range specified by the minimum and maximum argument (inclusive). If a seed is provided, the returned will always be the same, depending on the seed.",
+    "previous": "",
+    "suggested": "``randf(10, 80, 1) → 19.37136508087729`` Returnerar ett slumpmässigt flyttal inom intervallet mellan minimi- och maximivärdet, inklusive gränserna. Med ett frö blir resultatet alltid detsamma för samma frö.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26612,
+    "source": "This feature adds an optional seed parameter to rand() and randf() functions This is very useful if you want the result to be deterministic, for instance to assign random but fixed colors to features. Using color\\_hsb(rand(0,360,$id),50,50) for instance yields always the same color for the same feature. We also improves the rand() function, which didn't work for high values (over 32000) by using Qt's QRandomGenerator instead of qrand (which it seems was deprecated in Qt 5.11).",
+    "previous": "",
+    "suggested": "Funktionen lägger till en valfri fröparameter i rand() och randf(). Det är användbart när resultatet ska vara reproducerbart, till exempel för att tilldela objekt slumpmässiga men fasta färger med color_hsb().",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26613,
+    "source": "Feature: Language support for format\\_date() and to\\_{date,datetime,time}()",
+    "previous": "",
+    "suggested": "Ny funktion: Språkstöd för format\\_date() och to\\_{date,datetime,time}()",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26617,
+    "source": "By default, those expression use the application's locale. The addition of an optional language parameter allows handling of dates that wouldn't match that default locale (say for e.g. an English system running QGIS trying to transform a French-formatted string into a date object).",
+    "previous": "",
+    "suggested": "Som standard använder uttrycksfunktionerna programmets språkinställning. En valfri språkparameter gör det möjligt att hantera datum som inte motsvarar standardspråket, till exempel på ett engelskt system.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26619,
+    "source": "In previous version of QGIS, the snapping index cache was built sequentially and you had to wait for all your layers to be indexed before starting edition. Thanks to the QGIS.org grant program, QGIS now builds the snapping index cache in parallel for each layer, so it speeds up the whole process. Snapping has also been relaxed, meaning that you don't have to wait for the cache to be complete, you can start editing and snapping information will appear as soon as they are ready.",
+    "previous": "",
+    "suggested": "I tidigare QGIS-versioner byggdes fästningsindexets cache sekventiellt, så du fick vänta tills alla lager indexerats innan du kunde börja redigera. Med stöd från QGIS.orgs bidragsprogram bygger QGIS nu indexen parallellt.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26620,
+    "source": "The whole DXF export process has also been made ready for running in a thread. With this in place, it's now only one step away from being sent to the background, allow cancellation of an ongoing export process or being exposed as a processing algorithm.",
+    "previous": "",
+    "suggested": "Hela DXF-exportprocessen har också förberetts för körning i en tråd. Därmed återstår bara ett steg för att kunna köra den i bakgrunden, avbryta en pågående export eller göra den tillgänglig som bearbetningsalgoritm.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26622,
+    "source": "We added the ability to add a new feature and digitize its geometry directly from within the relation editor widget. It's now easier to add a geometric feature related to your currently displayed parent feature.",
+    "previous": "",
+    "suggested": "Vi har lagt till möjligheten att skapa ett nytt objekt och digitalisera dess geometri direkt i relationsredigeraren. Det är nu enklare att lägga till ett geometriskt objekt som är relaterat till det överordnade objekt som visas.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26624,
+    "source": "From the relation editor widget, you can link your currently displayed feature with existing features. The feature selection dialog allows you to choose these features. Thanks to the QWAT user group, feature selection is now shared with the canvas' one so it is easy to find out and pick the feature you want to link. We have also added the ability to filter displayed features (selected ones, visible on map, matching an expression...) reusing the same widgets already existing in attribute form.",
+    "previous": "",
+    "suggested": "I relationsredigeraren kan du länka det visade objektet till befintliga objekt. I dialogrutan för objektval väljer du vilka objekt som ska länkas. Med stöd från QWAT-gruppen delas nu urvalet med kartytan, vilket gör det lätt att hitta rätt objekt. Du kan också filtrera de visade objekten efter markering, synlighet på kartan eller ett uttryck med samma kontroller som redan finns i attributformuläret.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26625,
+    "source": "Feature: UX improvements in drag'n'drop form designer",
+    "previous": "",
+    "suggested": "Ny funktion: Förbättrad användarupplevelse i formulärredigeraren för dra och släpp",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26626,
+    "source": "The drag'n'drop form designer has received some nice UX improvements",
+    "previous": "",
+    "suggested": "Formulärredigeraren för dra och släpp har fått flera förbättringar av användarupplevelsen.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26632,
+    "source": "A new algorithm in QGIS’s analysis library API to export directly contour lines and polygons is added. The method is not based on GDAL algorithms, but directly uses mesh layer triangular mesh interpolation methods. It is both fast and with smooth shapes, matching rendered images from QGIS. You can try the new processing algorithm in Crayfish processing toolbox.",
+    "previous": "",
+    "suggested": "En ny algoritm i QGIS analysbiblioteks-API exporterar nivåkurvor och polygoner direkt. Metoden bygger inte på GDAL-algoritmer utan använder interpolering i meshlagrets triangelnät. Den är snabb och ger jämna former som motsvarar bilderna som QGIS ritar upp. Du kan prova den nya bearbetningsalgoritmen i Crayfish-verktygslådan.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26634,
+    "source": "The Fuzzify raster (small membership) algorithm is a native implementation of a fuzzy logic algorithm. It transforms an input raster to a fuzzified raster and thereby assigns values between 0 and 1 following the 'small' fuzzy membership function. The value of 0 implies no membership with the defined fuzzy set, a value of 1 depicts full membership. In between, the degree of membership of raster values follows the 'small' membership function. The 'small' function is constructed using two user-defined input raster values which set the point of half membership (midpoint, results to 0.5) and a predefined function spread which controls the function uptake.",
+    "previous": "",
+    "suggested": "Algoritmen Fuzzify raster (liten medlemskap) är en inbyggd implementation av en algoritm för luddig logik. Den omvandlar ett inmatat raster till ett raster med medlemskapsvärden mellan 0 och 1 enligt funktionen för liten medlemskap. Värdet 0 innebär inget medlemskap i den definierade luddiga mängden och 1 innebär fullt medlemskap. Mellanvärdena följer medlemskapsfunktionen. Funktionen konstrueras med två användarangivna rastervärden som anger punkten för halvt medlemskap (0,5) och en fördefinierad spridning som styr funktionens förlopp.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26635,
+    "source": "The Fuzzify raster (large membership) algorithm is a native implementation of a fuzzy logic algorithm. It transforms an input raster to a fuzzified raster and thereby assigns values between 0 and 1 following the 'large' fuzzy membership function. The value of 0 implies no membership with the defined fuzzy set, a value of 1 depicts full membership. In between, the degree of membership of raster values follows the 'large' membership function.The 'large' function is constructed using two user-defined input raster values which set the point of half membership (midpoint, results to 0.5) and a predefined function spread which controls the function uptake.",
+    "previous": "",
+    "suggested": "Algoritmen Fuzzify raster (stor medlemskap) är en inbyggd implementation av en algoritm för luddig logik. Den omvandlar ett inmatat raster till ett raster med medlemskapsvärden mellan 0 och 1 enligt funktionen för stor medlemskap. Värdet 0 innebär inget medlemskap i den definierade luddiga mängden och 1 innebär fullt medlemskap. Mellanvärdena följer medlemskapsfunktionen. Funktionen konstrueras med två användarangivna rastervärden som anger punkten för halvt medlemskap (0,5) och en fördefinierad spridning som styr funktionens förlopp.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26636,
+    "source": "The Fuzzify raster (gaussian membership) algorithm is a native implementation of a fuzzy logic algorithm. It transforms an input raster to a fuzzified raster and thereby assigns values between 0 and 1 following the 'gaussian' fuzzy membership function. The value of 0 implies no membership with the defined fuzzy set, a value of 1 depicts full membership. In between, the degree of membership of raster values follows the 'gaussian' membership function. The gaussian function is constructed using two user-defined input values which set the midpoint of the gaussian function (midpoint, results to 1) and a predefined function spread which controls the function spread.",
+    "previous": "",
+    "suggested": "Algoritmen Fuzzify raster (Gaussisk medlemskap) är en inbyggd implementation av en algoritm för luddig logik. Den omvandlar ett inmatat raster till ett raster med medlemskapsvärden mellan 0 och 1 enligt medlemskapsfunktionen. Värdet 0 innebär inget medlemskap i den definierade luddiga mängden och 1 innebär fullt medlemskap. Mellanvärdena följer funktionen, som konstrueras med två användarangivna värden: mittpunkten (som ger 1) och en fördefinierad spridning som styr funktionens bredd.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26637,
+    "source": "The Fuzzify raster (near membership) algorithm is a native implementation of a fuzzy logic algorithm. It transforms an input raster to a fuzzified raster and thereby assigns values between 0 and 1 following the 'near' fuzzy membership function. The value of 0 implies no membership with the defined fuzzy set, a value of 1 depicts full membership. In between, the degree of membership of raster values follows the 'near' membership function. The near function is constructed using two user-defined input values which set the midpoint of the near function (midpoint, results to 1) and a predefined function spread which controls the function spread.",
+    "previous": "",
+    "suggested": "Algoritmen Fuzzify raster (närhet medlemskap) är en inbyggd implementation av en algoritm för luddig logik. Den omvandlar ett inmatat raster till ett raster med medlemskapsvärden mellan 0 och 1 enligt medlemskapsfunktionen. Värdet 0 innebär inget medlemskap i den definierade luddiga mängden och 1 innebär fullt medlemskap. Mellanvärdena följer funktionen, som konstrueras med två användarangivna värden: mittpunkten (som ger 1) och en fördefinierad spridning som styr funktionens bredd.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26638,
+    "source": "We ported the Densify by count algorithm to C++ in order to enhance it's speed when compared to the previous Python implementation. The new algorithm also exposes the count parameter as dynamic parameter so that it can be controlled by expressions or field values.",
+    "previous": "",
+    "suggested": "Vi har porterat algoritmen Densifiera efter antal till C++ för att öka hastigheten jämfört med den tidigare Python-implementationen. Antalsparametern är också dynamisk och kan styras av uttryck eller fältvärden.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26639,
+    "source": "We ported the Random points in extent algorithm to C++. This boosts it's speed when comparing it to the previous Python implementation. The new algorithm also exposes an advanced parameter of maximum numbers of retrys for the algorithm when searching for randomly placed points that respect a certain distance between all points.",
+    "previous": "",
+    "suggested": "Vi har porterat algoritmen Slumpmässiga punkter i utbredning till C++, vilket gör den snabbare än den tidigare Python-implementationen. Ett avancerat alternativ anger det maximala antalet försök att placera slumpmässiga punkter som uppfyller kravet på ett visst minimiavstånd mellan punkterna.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26640,
+    "source": "Feature: New algorithm \"Repair Shapefile\"",
+    "previous": "",
+    "suggested": "Ny funktion: Ny algoritm för att reparera shapefiler",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26641,
+    "source": "Feature: Add new algorithm \"Detect Dataset Changes\"",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till algoritmen ”Identifiera ändringar i datamängd”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26642,
+    "source": "Feature: New mode to \"Join Attributes by Location\" to take attributes from matching feature with largest area of overlap only",
+    "previous": "",
+    "suggested": "Ny funktion: Nytt läge för ”Sammanfoga attribut efter position” som bara hämtar attribut från det matchande objekt som har störst överlappande area",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26643,
+    "source": "This allows for easy polygon->polygon joins, where you expect there to be only a single matching feature and don't want to include features which are just touching or have just tiny sliver polygon overlaps.",
+    "previous": "",
+    "suggested": "Det underlättar sammanfogning av polygoner när du väntar dig ett enda matchande objekt och vill utesluta objekt som bara vidrör varandra eller överlappar mycket lite.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26644,
+    "source": "Feature: add gdal\\_viewshed algorithm",
+    "previous": "",
+    "suggested": "Ny funktion: Lägg till algoritmen gdal\\_viewshed",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26645,
+    "source": "Expose new gdal\\_viewshed tool via Processing toolbox. Note: this requires GDAL >= 3.1.",
+    "previous": "",
+    "suggested": "Gör det nya verktyget gdal\\_viewshed tillgängligt i verktygslådan för bearbetning. Det kräver GDAL 3.1 eller senare.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26646,
+    "source": "Add customization of the items shown in browser to the Interface Customization dialog. User can hide some of the root items in the browser panel (e.g. Favourites, PostGIS provider, MSSQL, Oracle, Volumes, ...)",
+    "previous": "",
+    "suggested": "Lägg till anpassning av webbläsarens objekt i dialogrutan för gränssnittsanpassning. Användaren kan dölja vissa rotobjekt i webbläsarpanelen, till exempel Favoriter, PostGIS, MSSQL, Oracle och Volymer.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26648,
+    "source": "Feature: Show \"Open Document...\" action in browser",
+    "previous": "",
+    "suggested": "Ny funktion: Visa åtgärden ”Öppna dokument …” i webbläsaren",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26649,
+    "source": "Works with PDF, ODS, XLS(X), CSV, TXT, PNG, JPEG, TIFF, SVG (other types will likely need more work, since they aren't currently shown in the browser).",
+    "previous": "",
+    "suggested": "Fungerar med PDF, ODS, XLS(X), CSV, TXT, PNG, JPEG, TIFF och SVG. Andra typer kan kräva mer arbete eftersom de inte visas i webbläsaren för närvarande.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26650,
+    "source": "You can now customize items shown in the browser. User can decide (in the Interface Customization dialog) to hide some of the root items in the browser panel (e.g. Favourites, or POSTGIS provider, ...)",
+    "previous": "",
+    "suggested": "Du kan nu anpassa vilka objekt som visas i webbläsaren. I dialogrutan för gränssnittsanpassning kan du dölja vissa rotobjekt i webbläsarpanelen, exempelvis Favoriter eller PostGIS-leverantören.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26660,
+    "source": "The situation was that we had two different code paths for handling GDAL side attribute decoding OR QGIS side decoding. Unfortunately, they are both incompatible with each other, and due to GDAL API for this, we can't unify the two approaches. (More technical detail in the commit log message!)",
+    "previous": "",
+    "suggested": "Tidigare fanns två kodvägar för avkodning av attribut, antingen på GDAL:s sida eller på QGIS sida. De är inte kompatibla med varandra, och begränsningar i GDAL:s API gör att vi inte kan kombinera dem.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26661,
+    "source": "always do the decoding on QGIS' side. This allows users to manually override a shapefile's declared encoding because they are often incorrect!",
+    "previous": "",
+    "suggested": "Avkoda alltid på QGIS sida. Då kan användare åsidosätta en shapefils deklarerade kodning manuellt, eftersom den ofta är felaktig!",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26662,
+    "source": "use a port of GDAL's shapefile detection logic (it's not exposed in GDAL API, so I had to re-implement it here) so that we default to reading shapefiles by respecting the embedded encoding information (via CPG files or DBF LDID information)",
+    "previous": "",
+    "suggested": "Använd en portering av GDAL:s logik för identifiering av shapefiler. Den exponeras inte i GDAL:s API och behövde därför implementeras på nytt. Som standard läses shapefiler nu med den inbäddade kodningsinformationen från CPG-filer eller DBF.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26663,
+    "source": "Completely remove the confusing/broken \"Ignore shapefile encoding declaration\" option, as it's no longer required -- users are ALWAYS able to manually change the encoding of shapefiles layers if needed",
+    "previous": "",
+    "suggested": "Ta helt bort det förvirrande och felaktiga alternativet ”Ignorera shapefilens kodningsdeklaration”. Det behövs inte längre eftersom användare alltid kan ändra lagrets kodning manuellt.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26664,
+    "source": "Always show users the detected embedded encoding in the layer properties, instead of always showing \"UTF-8\" when the embedded encoding information is used",
+    "previous": "",
+    "suggested": "Visa alltid den identifierade inbäddade kodningen i lageregenskaperna i stället för att alltid visa ”UTF-8” när den inbäddade kodningen används.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26665,
+    "source": "This should give the best of both worlds -- a nice default behavior resulting in shapefiles being read with the correct encoding, whilst still allowing users to override this on a layer-by-layer basis as needed.",
+    "previous": "",
+    "suggested": "Det ger korrekt kodning som standard när shapefiler läses in, samtidigt som användaren kan åsidosätta den för enskilda lager vid behov.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26666,
+    "source": "map tile showing up while rendering (with GDAL it's blank map until everything is loaded)",
+    "previous": "",
+    "suggested": "Kartplattor visas under rendering (med GDAL är kartan tom tills allt har lästs in)",
+    "status": "local proposal; publication not verified"
   }
 ]
