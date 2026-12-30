@@ -1,0 +1,18 @@
+{
+  "[editor]\nctrl-W=ExecuteScript:25;\n": "[editor]\nctrl-W=ExecuteScript:25;\n",
+  "l       comment selection\n\tTMPFILE=`mktemp ${MC_TMPDIR:-/tmp}/up.XXXXXX` || exit 1\n\techo #if 0 E<gt> $TMPFILE\n\tcat %b E<gt>E<gt> $TMPFILE\n\techo #endif E<gt>E<gt> $TMPFILE\n\tcat $TMPFILE E<gt> %b\n\trm -f $TMPFILE\n": "l       kommentera markering\n\tTMPFILE=`mktemp ${MC_TMPDIR:-/tmp}/up.XXXXXX` || exit 1\n\techo #if 0 E<gt> $TMPFILE\n\tcat %b E<gt>E<gt> $TMPFILE\n\techo #endif E<gt>E<gt> $TMPFILE\n\tcat $TMPFILE E<gt> %b\n\trm -f $TMPFILE\n",
+  "ctags -e --language-force=C -R ./": "ctags -e --language-force=C -R ./",
+  "file .\\e*\\e\\e.c C\\esProgram\\esFile (#include|/\\e\\e\\e*)\n": "file .\\e*\\e\\e.c C\\esProgram\\esFile (#include|/\\e\\e\\e*)\n",
+  "wholechars abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_\n": "wholechars abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_\n",
+  "# default colors\ndefine  comment   brown\ncontext default\n  keyword  whole  if       yellow\n  keyword  whole  else     yellow\n  keyword  whole  for      yellow\n  keyword  whole  while    yellow\n  keyword  whole  do       yellow\n  keyword  whole  switch   yellow\n  keyword  whole  case     yellow\n  keyword  whole  static   yellow\n  keyword  whole  extern   yellow\n  keyword         {        brightcyan\n  keyword         }        brightcyan\n  keyword         '*'      green\n": "# standardfärger\ndefine  comment   brown\ncontext default\n  keyword  whole  if       yellow\n  keyword  whole  else     yellow\n  keyword  whole  for      yellow\n  keyword  whole  while    yellow\n  keyword  whole  do       yellow\n  keyword  whole  switch   yellow\n  keyword  whole  case     yellow\n  keyword  whole  static   yellow\n  keyword  whole  extern   yellow\n  keyword         {        brightcyan\n  keyword         }        brightcyan\n  keyword         '*'      green\n",
+  "# C comments\ncontext /\\e* \\e*/ comment\n": "# C-kommentarer\ncontext /\\e* \\e*/ comment\n",
+  "# C preprocessor directives\ncontext linestart # \\en red\n  keyword  \\e\\e\\en  brightred\n": "# C-preprocessordirektiv\ncontext linestart # \\en red\n  keyword  \\e\\e\\en  brightred\n",
+  "# C string constants\ncontext \" \" green\n  keyword  %d    brightgreen\n  keyword  %s    brightgreen\n  keyword  %c    brightgreen\n  keyword  \\e\\e\"   brightgreen\n": "# C-strängkonstanter\ncontext \" \" green\n  keyword  %d    brightgreen\n  keyword  %s    brightgreen\n  keyword  %c    brightgreen\n  keyword  \\e\\e\"   brightgreen\n",
+  "  keyword         '*'      green\n": "  keyword         '*'      green\n",
+  "  keyword         \"*\"      green\n": "  keyword         \"*\"      green\n",
+  "  keyword  \\e\\e\\en  brightgreen\n": "  keyword  \\e\\e\\en  brightgreen\n",
+  "keyword  #include  red/Orange\n": "keyword  #include  red/Orange\n",
+  "MC_COLOR_TABLE=\"$MC_COLOR_TABLE:\\e\neditnormal=lightgray,black:\\e\neditbold=yellow,black:\\e\neditmarked=black,cyan\"\n": "MC_COLOR_TABLE=\"$MC_COLOR_TABLE:\\e\neditnormal=lightgray,black:\\e\neditbold=yellow,black:\\e\neditmarked=black,cyan\"\n",
+  "B<Enter search string>\n(%d,%d,%d)\nB<Enter replace string>\napples %d oranges %d\nB<Enter replacement argument order>\n3,2\n": "B<Ange söksträng>\n(%d,%d,%d)\nB<Ange ersättningssträng>\näpplen %d apelsiner %d\nB<Ange ordning för ersättningsargumenten>\n3,2\n",
+  "This option is ignored when invoking B<mcedit>.": "Alternativet ignoreras när B<mcedit> startas."
+}

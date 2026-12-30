@@ -1,0 +1,67 @@
+[editor]
+ctrl-W=ExecuteScript:25;
+
+l       kommentera markering
+	TMPFILE=`mktemp ${MC_TMPDIR:-/tmp}/up.XXXXXX` || exit 1
+	echo #if 0 E<gt> $TMPFILE
+	cat %b E<gt>E<gt> $TMPFILE
+	echo #endif E<gt>E<gt> $TMPFILE
+	cat $TMPFILE E<gt> %b
+	rm -f $TMPFILE
+
+ctags -e --language-force=C -R ./
+file .\e*\e\e.c C\esProgram\esFile (#include|/\e\e\e*)
+
+wholechars abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_
+
+# standardfärger
+define  comment   brown
+context default
+  keyword  whole  if       yellow
+  keyword  whole  else     yellow
+  keyword  whole  for      yellow
+  keyword  whole  while    yellow
+  keyword  whole  do       yellow
+  keyword  whole  switch   yellow
+  keyword  whole  case     yellow
+  keyword  whole  static   yellow
+  keyword  whole  extern   yellow
+  keyword         {        brightcyan
+  keyword         }        brightcyan
+  keyword         '*'      green
+
+# C-kommentarer
+context /\e* \e*/ comment
+
+# C-preprocessordirektiv
+context linestart # \en red
+  keyword  \e\e\en  brightred
+
+# C-strängkonstanter
+context " " green
+  keyword  %d    brightgreen
+  keyword  %s    brightgreen
+  keyword  %c    brightgreen
+  keyword  \e\e"   brightgreen
+
+  keyword         '*'      green
+
+  keyword         "*"      green
+
+  keyword  \e\e\en  brightgreen
+
+keyword  #include  red/Orange
+
+MC_COLOR_TABLE="$MC_COLOR_TABLE:\e
+editnormal=lightgray,black:\e
+editbold=yellow,black:\e
+editmarked=black,cyan"
+
+B<Ange söksträng>
+(%d,%d,%d)
+B<Ange ersättningssträng>
+äpplen %d apelsiner %d
+B<Ange ordning för ersättningsargumenten>
+3,2
+
+Alternativet ignoreras när B<mcedit> startas.
