@@ -1,0 +1,56 @@
+Avsluta Midnight Commander. Shift-F10 används när du vill avsluta och använder skalomslaget. Med Shift-F10 stannar skalet i katalogen där du startade Midnight Commander i stället för att gå till den senast besökta katalogen.
+Kommandot är användbart om kommandoraden är full och du vill byta katalog utan att klippa ut och klistra in kommandoraden. En liten dialogruta öppnas där du skriver det du skulle ha skrivit efter B<cd> på kommandoraden och sedan trycker på Retur. Alla funktioner i det interna cd-kommandot är tillgängliga\&.
+Kommandot Directory tree visar ett katalogträd.
+Med kommandot ”Find file” kan du söka efter en viss fil.
+Kommandot ”Swap panels” byter innehåll mellan de två katalogpanelerna.
+Kommandot ”Switch panels on/off” visar utdata från det senaste skalkommandot. Det fungerar bara i xterm och på Linux- och FreeBSD-konsoler.
+Kommandot ”Compare directories” jämför katalogpanelerna med varandra. Du kan sedan använda Kopiera (F5) för att göra panelerna identiska. Det finns tre jämförelsemetoder. Den snabba metoden jämför bara filstorlek och fildatum. Den grundliga metoden jämför varje byte och är inte tillgänglig om systemet saknar stöd för systemanropet mmap(2). Metoden som bara jämför storlek kontrollerar varken innehåll eller tidsstämplar.
+Med ”External panelize” kan du köra ett externt program och visa dess utdata som innehåll i den aktiva panelen.
+Kommandot ”Command history” visar en lista över tidigare angivna kommandon. Det valda kommandot kopieras till kommandoraden. Du kan också öppna kommandohistoriken med Alt-p eller Alt-n.
+Med ”Directory hotlist” går det snabbare att byta till ofta använda kataloger.
+Kommandot ”Screen list” visar en dialogruta med en lista över interna redigerare, visare och andra MC-moduler som stöder läget och körs just nu.
+Med ”Edit extension file” kan du ange vilka program som ska köras när du försöker köra, visa, redigera eller på annat sätt hantera filer med vissa ändelser.
+Kommandot ”Edit menu file” kan användas för att redigera användarmenyn som visas när du trycker på F2.
+    Katalogträd
+Kommandot Directory Tree visar ett katalogträd. Du kan välja en katalog i trädet och Midnight Commander byter till den.
+Det finns två sätt att öppna trädet. Själva kommandot för katalogträdet finns på menyn Commands. Du kan också välja trädvyn på menyn Left eller Right.
+För att undvika långa väntetider skapar Midnight Commander trädet genom att söka igenom bara en liten del av alla kataloger. Om en katalog saknas går du till dess överordnade katalog och trycker på C-r (eller F2).
+Du kan använda följande tangenter:
+De allmänna navigeringstangenterna stöds.
+B<Enter.> I katalogträdet avslutas trädvyn och den aktuella panelen byter till den valda katalogen. I trädvyn byter den andra panelen till katalogen medan den aktuella panelen fortsätter visa trädet.
+B<C-r, F2 (Rescan).> Sök igenom katalogen på nytt. Använd detta när trädet inte är aktuellt, till exempel om underkataloger saknas eller om det visar underkataloger som inte längre finns.
+B<F3 (Forget).> Ta bort katalogen från trädet för att göra det mer överskådligt. För att visa katalogen igen trycker du på F2 i dess överordnade katalog.
+B<F4 (Static/Dynamic).> Växla mellan dynamisk navigering (standard) och statisk navigering.
+I statiskt läge kan du välja katalog med uppåt- och nedåtpilarna. Alla kända kataloger visas.
+I dynamiskt läge väljer du en syskonkatalog med uppåt- och nedåtpilarna, går till den överordnade katalogen med vänsterpilen och till en underkatalog med högerpilen. Bara den överordnade katalogen, syskonkatalogerna och underkatalogerna visas. Trädet ändras när du navigerar.
+B<F5 (Copy).> Kopiera katalogen.
+B<F6 (RenMov).> Flytta katalogen.
+B<F7 (Mkdir).> Skapa en underkatalog här.
+B<F8 (Delete).> Radera katalogen från filsystemet.
+B<C-s, Alt-s.> Sök efter nästa katalog som matchar söksträngen. Om ingen sådan katalog finns flyttar tangenterna en rad nedåt.
+Musen stöds. Ett dubbelklick fungerar som Retur. Se även avsnittet om musstöd\&.
+    Sök efter fil
+Funktionen Find File frågar först efter katalogen där sökningen ska börja och filnamnet att söka efter. Med knappen Tree kan du välja startkatalog i katalogträdet.
+Alternativ för hela ord, som grep -w.
+Starta sökningen med knappen OK. Under sökningen kan du pausa med Stop och fortsätta med Start.
+Du kan bläddra i fillistan med uppåt- och nedåtpilarna. Chdir byter till den valda filens katalog. Again frågar efter parametrar för en ny sökning. Quit avslutar sökningen. Panelize placerar de hittade filerna i den aktuella katalogpanelen så att du kan visa, kopiera, flytta, radera och på annat sätt hantera dem. Tryck sedan på C-r för att återgå till den vanliga fillistan.
+Kryssrutan ”Enable ignore directories” och inmatningsfältet under den låter dig ange kataloger som ska hoppas över vid filsökning. Du kanske exempelvis vill undvika sökningar på en cd-rom eller i en NFS-katalog som monterats via en långsam länk. Skilj listans delar åt med kolon, till exempel:
+För vissa åtgärder kan du använda kommandot External panelize. Find file är avsett för enkla sökningar, medan External panelize låter dig göra så avancerade sökningar du vill.
+    Extern panelvisning
+Med External panelize kan du köra ett externt program och visa dess utdata som innehåll i den aktiva panelen.
+När kommandot är klart visar panelen alla filer som är symboliska länkar i stället för den aktuella katalogens vanliga innehåll.
+Om du vill visa alla filer som hämtats från din FTP-server i panelen kan du använda följande awk-kommando för att extrahera filnamnen ur överföringsloggarna:
+Du kan spara ofta använda panelkommandon under beskrivande namn för att snabbt hämta dem igen. Skriv kommandot på inmatningsraden och tryck på Add new. Ange sedan namnet som kommandot ska sparas under. Nästa gång väljer du bara kommandot från listan.
+    Favoritlista
+Kommandot Directory hotlist visar etiketterna för katalogerna i favoritlistan. Midnight Commander byter till katalogen som motsvarar den valda etiketten. I dialogrutan kan du ta bort befintliga etikett- och katalogpar eller lägga till nya. Med Add to hotlist (C-x h) lägger du snabbt till den aktuella katalogen och behöver bara ange dess etikett.
+Det gör cd till ofta använda kataloger snabbare. Du kan också använda variabeln CDPATH enligt beskrivningen av det interna cd-kommandot.
+    Redigera ändelsefil
+Det här öppnar redigeraren med filen I<~/.local/share/mc/mc.ext>. Filens format följer nedan:
+Alla rader som börjar med # och alla tomma rader ignoreras.
+Rader som börjar i första kolumnen ska ha följande format:
+I<keyword/expr>, det vill säga allt efter snedstrecket fram till radslutet är I<expr>.
+I<keyword> kan vara:
+- I<expr> är en filändelse utan jokertecken. Filen matchar om namnet slutar med I<expr>. Exempelvis matchar I<shell/.tar> I<*.tar>.
+- I<expr> är ett reguljärt uttryck. Filen matchar om namnet matchar uttrycket.
+- I<expr> är ett reguljärt uttryck. Filen matchar om den är en katalog och dess namn matchar uttrycket.
+- I<expr> är ett reguljärt uttryck. Filen matchar om utdata från I<file %f>, utan den inledande delen ”filename:”, matchar uttrycket I<expr>.
