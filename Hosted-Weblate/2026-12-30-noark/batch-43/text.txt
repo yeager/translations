@@ -1,0 +1,59 @@
+Kontrollsummor för alla XML-filer och XML-scheman i arkivuttaget, utom arkivuttrekk.xml och addml.xsd.
+6.4.23
+För uttag där arkivstruktur.xml innehåller verksamhetsspecifika metadata ska information om de XML-scheman som definierar dessa ingå i arkivuttrekk.xml. Informationen ska ligga i strukturen under dataobjektet arkivstruktur på samma sätt som de övriga schemana för arkivstruktur.
+<emphasis role="strong">Om mallen</emphasis>
+I Riksarkivarens Noark 5-mall för arkivuttrekk.xml har strukturen för beskrivningen av ett Noark 5-uttag skapats i förväg. Själva mallen och XML-schemat för ADDML (addml.xsd) finns på Arkivverkets webbplats.
+De platser där Noark 5-lösningen måste ange värden markeras med hakparenteser. Ett exempel är angivelsen av arkivuttagets period:
+Här används ett tilläggselement, archivalPeriod, för att omsluta informationen om uttagets start- och slutdatum. Start- och slutdatum anges som egenskaper för perioden, startDate respektive endDate. Lösningen ska ersätta [ÅÅÅÅ-MM-DD] med aktuellt datum. Observera att hakparenteserna inte ska ingå i det faktiska värdet.
+Strukturen i mallen består huvudsakligen av två delar. Den första innehåller övergripande information om uttaget som passar in i den allmänna delen av datamängdsbeskrivningen. Den andra beskriver det som är specifikt för Noark 5. Exemplet ovan är hämtat från den allmänna delen, <emphasis>reference</emphasis>.
+Det som är specifikt för Noark 5 är organiserat i en struktur av dataobjekt (<emphasis>dataObjects</emphasis>/<emphasis>dataObject</emphasis>) med tillhörande egenskaper (<emphasis>properties</emphasis>/<emphasis>property</emphasis>). Den första delen av denna dataobjektsstruktur innehåller övergripande information om uttaget som inte registrerades i den allmänna delen. Den andra delen innehåller information om de filer som arkivuttaget består av. Exempel på information om varje fil är kontrollsummor och kvantitativa uppgifter.
+Tabellen nedan visar obligatoriska element i arkivuttrekk.xml och vilka namn de har fått i mallen.
+<emphasis role="strong">Obligatoriska element i arkivuttrekk.xml</emphasis>
+<emphasis role="strong">Namn i förteckningen över obligatoriska informationstyper</emphasis>
+<emphasis role="strong">Namn i arkivstruktur.xml</emphasis>
+<emphasis role="strong">Kommentar / placering i mallen</emphasis>
+Arkivbildarens namn
+recordCreator
+I den allmänna delen.
+Kan förekomma flera gånger.
+Systemets eller lösningens namn
+systemName
+I den allmänna delen
+Arkivets namn
+archive
+Uttagets startdatum
+archivalPeriod - startDate
+Uttagets slutdatum
+archivalPeriod - endDate
+Periodisering – föregående period
+periode - inngaaendeSkille
+I Noark 5-delen – additionalInfo
+Periodisering – denna period
+periode - utgaaendeSkille
+Uppgift om huruvida uttaget innehåller avskärmad information
+inneholderSkjermetInformasjon
+Uppgift om huruvida uttaget omfattar dokument som har kasserats
+omfatterDokumenterSomErKassert
+Uppgift om huruvida uttaget innehåller dokument som ska kasseras senare
+inneholderDokumenterSomSkalKasseres
+Uppgift om huruvida arkivstruktur.xml innehåller verksamhetsspecifika metadata
+inneholderVirksomhetsspesifikkeMetadata
+Antal mappar i arkivstruktur.xml
+.
+.
+&lt;content&gt;
+  &lt;additionalElements&gt;
+    &lt;additionalElement name="archivalPeriod"&gt;
+      &lt;properties&gt;
+        &lt;property name="startDate"&gt;
+          &lt;value&gt;[ÅÅÅÅ-MM-DD]&lt;/value&gt;
+        &lt;/property&gt;
+        &lt;property name="endDate"&gt;
+          &lt;value&gt;[ÅÅÅÅ-MM-DD]&lt;/value&gt;
+        &lt;/property&gt;
+      &lt;/properties&gt;
+    &lt;/additionalElement&gt;
+  &lt;/additionalElements&gt;
+&lt;/content&gt;
+.
+.
