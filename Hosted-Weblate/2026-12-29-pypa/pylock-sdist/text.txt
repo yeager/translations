@@ -1,0 +1,35 @@
+``packages.archive.upload-time``
+**Typ**: datum och tid
+**Förebild**: :ref:`simple-repository-api`
+Tidpunkten då filen laddades upp.
+Datum och tid MÅSTE anges i UTC.
+``[packages.archive.hashes]``
+**Typ**: tabell med strängar
+**Förebild**: PDM_, Poetry_, uv_, :ref:`simple-repository-api`
+En tabell över kända hashvärden för filen där nyckeln är hashalgoritmen och värdet är hashvärdet.
+Tabellen MÅSTE innehålla minst en post.
+Nycklar för hashalgoritmer BÖR skrivas med gemener.
+Minst en säker algoritm från :py:data:`hashlib.algorithms_guaranteed` BÖR alltid ingå. När detta skrivs rekommenderas särskilt sha256.
+``packages.archive.subdirectory``
+``packages.index``
+Bas-URL:en för paketindexet enligt :ref:`simple-repository-api` där källkodsdistributionen och/eller wheel-filerna hittades, till exempel ``https://pypi.org/simple/``.
+När det är möjligt BÖR detta anges för att underlätta skapandet av `software bill of materials`_, så kallade SBOM:er, och för att underlätta sökning efter en fil om en URL blir ogiltig.
+Verktyg FÅR stödja installation från ett index om den URL som registrerats för en viss fil inte längre är giltig, till exempel om den ger HTTP-felkoden 404.
+``[packages.sdist]``
+**Obligatoriskt?**: nej, får inte förekomma tillsammans med :ref:`pylock-packages-vcs`, :ref:`pylock-packages-directory` eller :ref:`pylock-packages-archive`
+Uppgifter om paketets :ref:`källkodsdistribution <source-distribution-format-sdist>`.
+Verktyg FÅR välja att inte stödja källkodsdistributioner, vare sig vid låsning eller installation.
+Verktyg BÖR ge användare möjlighet att aktivera eller avaktivera användningen av källkodsdistributioner.
+``packages.sdist.name``
+**Obligatoriskt?**: nej, inte om den sista delen av :ref:`pylock-packages-sdist-path`/ :ref:`pylock-packages-sdist-url` skulle ge samma värde
+Filnamnet för :ref:`källkodsdistributionsfilen <source-distribution-format-sdist>`.
+Om värdet anges har det företräde framför filnamnet i antingen :ref:`pylock-packages-sdist-url` eller :ref:`pylock-packages-sdist-path`.
+``packages.sdist.upload-time``
+Se :ref:`pylock-packages-archive-upload-time`.
+``packages.sdist.url``
+Se :ref:`pylock-packages-archive-url`.
+``packages.sdist.path``
+Se :ref:`pylock-packages-archive-path`.
+``packages.sdist.size``
+Se :ref:`pylock-packages-archive-size`.
+``packages.sdist.hashes``
