@@ -1,0 +1,69 @@
+Hämta skådespelerskors sociala medier och byrålänkar från minnano-av.
+
+De sociala länkarna från beeg som användaren efterfrågade saknar källa i databasen. Stash-importen kördes för länge sedan
+och 567 medverkande fick bara 2 URL:er eftersom lokal Stash aldrig lagrade fälten. minnano-av är för närvarande den enda
+ingången från ett skådespelarnamn till sociala medier och byråer.
+`docs/reference-snapshots/minnano-av-official-portraits.md`
+dokumenterar detta. Sökformuläret för att hitta en sida från namnet var markerat som ej hämtat där. Skriptet hämtar det.
+
+**Bara omdirigeringar är tillförlitliga.** `search_result.php?search_scope=actress&search_word=<name>` har tre
+utfall. En entydig träff omdirigerar till `actressNNN.html`.
+Flera eller inga träffar stannar på söksidan med titeln
+「「<query>」のAV女優検索結果」. Söksidan innehåller också många `actressNNN.html`-länkar till relaterade skådespelerskor.
+Att tolka sidinnehållet skulle länka någon annans sociala medier till personen. Signalen finns bara i slutlig URL.
+
+Profiltabellen ser ut som `<td><span>label</span><p>value</p></td>`.
+Interna länkar är relativa (`actress_list.php?...`) och externa länkar är absoluta
+URL:er. Så skiljs de åt utan att gissa vilka namn som används.
+
+Fråga igen vilka byråer skådespelerskorna har kontrakt med nu och skriv svaret till `entity.metadata_json.agency`.
+
+Byråer delas, byter namn och köps upp, medan databasraden behåller
+svaret från hämtningstillfället. LIGHT är ett exempel. Den 2026-09-05
+stod det redan `ELTRA(エルトラ)旧・LIGHT` respektive `EST(エスト)旧・LIGHT` i medlemmarnas 「所属事務所」 på minnano-av. En byrå hade blivit två.
+
+Skriptet hanterar bara underlaget. Det skriver över `metadata.agency` med senaste
+hämtningen, källa och tidsstämpel. Att skapa entiteter och medlemskap är uppgiften för
+`install_agencies.py`. Primärnyckeln i `entity_membership` ligger på medlemssidan och
+skrivs med REPLACE, så överföringar träder i kraft där. Skriptet rör inte medlemstabellen.
+
+**Registrera vad webbplatsen säger utan att dela vid parenteser.** `ELTRA(エルトラ)旧・LIGHT` lagras som hela strängen. `install_agencies.py` avgör hur den delas till
+aktuellt namn och alias. Om båda delade den skulle en regeländring på ena sidan
+kunna ge olika slutsatser utan att granskningsfilen visar vilken sida som ändrades.
+
+Personer kan väljas på två kombinerbara sätt. `--agency` väljer
+en hel byrå efter nuvarande medlemskap och `--only` anger
+personer direkt. Som standard görs en provkörning som bara skapar gransknings-CSV:n. `--apply` kräver även `--backup`.
+
+Fyll i byråmedlemskap från minnano-av:s byrålistor. Vem som tillhör en byrå, inte bara vilken byrå en person tillhör.
+
+Alla 200 medlemskap i databasen kommer från raden 「所属事務所」
+på skådespelerskornas sidor, som hämtats en person i taget. Den
+vägen når bara personer som redan tillfrågats. `harvest_performer_links.py` använder som standard `--min-assets 3`,
+så bara 200 av 559 medverkande har tillfrågats. Resten saknar ännu medlemskap. Byråsidans lista över medverkande
+måste besvara den omvända frågan. Just nu visar den bara de tillfrågade, så en byrå kan se ut att ha tre personer.
+
+Listsidan besvarar den omvända frågan. `actress_list.php?production=<id>` listar 30 personer per sida och dess JSON-LD innehåller byråns totala
+antal (マインズ: 249, uppmätt 2026-09-05). Att hämta en byrå i taget kräver ungefär hundra gånger färre anrop än att fråga person för person.
+
+**ID:t kan bara hämtas via en person.** Webbplatsen saknar byråindex. ID:t finns bara i den interna länken i cellen 「所属事務所」 på
+en skådespelerskas sida. Därför söks först kända medlemmar upp,
+deras sidor öppnas, ID:t läses och namnet i cellen kontrolleras
+mot byrån. En koppling enbart utifrån ett nummer skulle göra ett fel osynligt i granskningsfilen. Om det inte kan bekräftas
+registreras 「未取得」 (inte hämtat). Ingen gissning görs. ID:t skrivs
+till `entity_external_ref` så att nästa körning slipper fråga igen.
+
+**Namnen i listan måste matchas mot databasen.** En medverkandes huvudnamn kan vara på förenklad kinesiska
+(`凉森玲梦`) och den japanska stavningen finnas i `entity_alias` (`涼森れむ`). Därför måste även alias matchas.
+Namn utan träff registreras som 「不在库」 (saknas i biblioteket). Det är personer som byrån har men som vi saknar och
+inget fel. En stavning som matchar två personer
+registreras som 「重名」 (dubbelt namn) för manuell bedömning.
+
+**Personer som redan har medlemskap lämnas orörda.** Primärnyckeln i `entity_membership`
+ligger på medlemssidan, så en person har bara ett aktuellt medlemskap. Om listan anger
+A och databasen B är det antingen en övergång eller ett hämtningsfel. Båda kräver mänsklig
+bedömning. Det registreras som 「另有归属」 (annat medlemskap) och `--apply` rör det inte.
+
+Som standard görs en provkörning som bara skapar gransknings-CSV:n.
+`--apply` kräver även `--backup` eftersom databasen skrivs.
+
