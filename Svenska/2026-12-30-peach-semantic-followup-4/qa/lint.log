@@ -1,0 +1,42 @@
+
+📁 catalog.po
+  ⚠️ Line 199: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "Fetch FC2 video metadata and human-made tags from the comment sections on fc2cmadb.
+
+FC2 has no code system like JAV; official pages carry only the titles sellers write themselves, and performers are
+rarely listed. fc2cmadb's value is not the main text but the **comment section**: users maintain two kinds of tags
+there over the long term.
+
+Performer tags, `<video_id>　<名前>`, separated by a full-width space; one line can list several performers:
+
+    2724256　未歩なな　皐月
+    1934545　ゆう
+
+Equivalence tags, which map releases of the same content under different video_ids to each other:
+
+    3312576-4 = 2471432 = 3090722-1 = 4605413
+
+Equivalence is the criterion for compilations, and the main reason this script exists. `FC2PPV-3312576` is a
+21-part compilation, stored locally as parts like `FC2PPV-3312576-1.mp4`. **A compilation cover must never be
+applied to each part**: that would make 21 videos with different content show the same image. So when something is
+judged to be a compilation, `cover_url` is left empty and the note says so, letting the parts fall back to their
+own thumbnails.
+
+The pages are Laravel + Inertia, with data in `<script type="application/json">`, so no HTML parsing is needed.
+Requests carry the Cookie the user pasted into the fetch settings, getting the page as the signed-in user sees it.
+Parsing of page URLs, props, and comment tags lives in the site parser `peach.sources.fc2cmadb`; this script only
+handles aggregation, the harvest table, and review candidates.
+
+Comments are written by anonymous users and are always treated only as candidates: the output is a CSV for human
+review, and truth fields are never touched. When the same performer name is mentioned by two or more independent
+comments, confidence is higher; this is recorded in `performer_votes`.
+
+**Only video pages already in the library are fetched, but every comment on each page is kept.** One page of
+comments often tags performers for dozens of video_ids, of which only two or three match locally; keeping only the
+matching ones would throw away the value of the comment section. So there are three outputs: a candidate CSV per
+local asset (for the review page), a full harvest CSV aggregated by video_id, and the raw comments as JSONL. The raw
+text is kept because the regexes that parse the tags will certainly miss some way of writing them, and with the raw
+text there is no need to crawl again for that.
+..."
+
+📊 Summary: 1 file(s), 0 error(s), 1 warning(s)
