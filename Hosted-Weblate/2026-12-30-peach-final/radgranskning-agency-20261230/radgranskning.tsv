@@ -1,0 +1,114 @@
+id	nyckel	kinesiska	engelska	svenska
+238901312	harvest_agency_rosters.notUnique	{{candidate}} 未唯一命中	{{candidate}}: no unique match	{{candidate}}: ingen entydig matchning
+238901313	harvest_agency_rosters.noAgencyLink	{{candidate}} 的资料表没有事务所链接	{{candidate}}: the profile table has no agency link	{{candidate}}: profiltabellen saknar byrålänk
+238901314	harvest_agency_rosters.otherAgency	{{candidate}} 指向「{{shown}}」（production={{found}}），不是这家	"{{candidate}} points to ""{{shown}}"" (production={{found}}), not this agency"	{{candidate}} pekar på ”{{shown}}” (production={{found}}), inte på den här byrån
+238901315	harvest_agency_rosters.foundViaMember	由成员「{{candidate}}」的资料表取得，站上写作「{{shown}}」	"Obtained from member ""{{candidate}}""'s profile table; the site writes it as ""{{shown}}"""	"Hämtat från profiltabellen för medlemmen ""{{candidate}}"". Webbplatsen skriver det som ""{{shown}}""."
+238901316	harvest_agency_rosters.noKnownMembers	这家在账本里没有已知成员，无从取得编号	This agency has no known members in the database, so its ID cannot be obtained	Byrån har inga kända medlemmar i databasen, så dess ID kan inte hämtas
+238901317	harvest_agency_rosters.pageFailed	第 {{page}} 页取不回来（{{final}}）	Page {{page}} could not be fetched ({{final}})	Sida {{page}} kunde inte hämtas ({{final}})
+238901318	harvest_agency_rosters.rosterNote	{{pages}} 页、{{people}} 位	{{pages}} pages, {{people}} people	{{pages}} sidor, {{people}} personer
+238901319	harvest_agency_rosters.pageCapped	页数封顶没采全	page cap reached before collecting everything	Sidgränsen nåddes innan allt samlats in
+238901320	harvest_agency_rosters.lastPageDeduped	翻到最后一页去重后就这些	this is all after deduplicating through the last page	Detta är samtliga efter att sista sidan hämtats och dubbletter tagits bort
+238901321	harvest_agency_rosters.declaredTotal	，站点声明 {{total}} 位，{{reason}}	, the site declares {{total}}, {{reason}}	, webbplatsen anger {{total}}, {{reason}}
+238901322	harvest_agency_rosters.productionKnown	账本里已经记着这个编号	The database already records this ID	Databasen registrerar redan detta ID
+238901323	harvest_agency_rosters.agencyNotFound	{{agency}} 未取得：{{note}}	{{agency}} Not found: {{note}}	{{agency}} hittades inte: {{note}}
+238901324	harvest_agency_rosters.agencySummary	{{agency}} production={{production}} {{rosterNote}}，新增 {{hit}}	{{agency}} production={{production}} {{rosterNote}}, new {{hit}}	{{agency}} production={{production}} {{rosterNote}}, nya {{hit}}
+238901325	harvest_agency_rosters.onlyHelp	只采这几家，按 canonical_name 给	Only collect these agencies, by canonical_name	Samla bara in dessa byråer, angivna med canonical_name
+238901326	harvest_agency_rosters.allNamesHelp	名册上不在账本里的人也逐个记进复核件	Also record each roster name not in the database in the review file	Registrera även varje namn i medlemslistan som saknas i databasen i granskningsfilen
+238901327	harvest_agency_rosters.probeHelp	为取站内编号最多问几位已知成员	Maximum known members to ask when looking up the site ID	Högsta antal kända medlemmar att fråga vid uppslagning av webbplatsens ID
+238901328	harvest_agency_rosters.maxPagesHelp	一家最多翻几页；30 位一页，20 页是 600 位	Maximum pages per agency; 30 people per page, so 20 pages is 600 people	Högsta antal sidor per byrå. 30 personer per sida, så 20 sidor är 600 personer.
+238901329	harvest_agency_rosters.reviewRows	复核行	Review rows	Granskningsrader
+238901330	harvest_agency_rosters.dryRun	dry-run：没有写入。加 --apply --backup <路径> 才真的写。	dry-run: nothing written. Add --apply --backup <path> to write.	Provkörning, inget skrevs. Lägg till --apply --backup <path> för att skriva.
+238901331	harvest_agency_rosters.written	写入：编号 {{refs}}，归属 {{memberships}}	Written: IDs {{refs}}, memberships {{memberships}}	Skrev: ID:n {{refs}}, byråanknytningar {{memberships}}
+238901332	harvest_agency_rosters.description	"从 minnano-av 的事务所名册补成员关系：这家有哪些人，而不只是这个人属于哪家。
+
+账本里的 200 条归属全部来自女优页的「所属事務所」那一行——一个人一个人问出来的。
+那条路只走得到已经问过的人：`harvest_performer_links.py` 默认 `--min-assets 3`，
+559 位 performer 里只有 200 位被问过，剩下的归属至今空着。而事务所页那个「艺人」
+名册要回答的是反向的一问，它现在只显示问出来的那一部分，看起来像这家只有三个人。
+
+名册页正是反向那一问的答案：`actress_list.php?production=<编号>` 一页 30 位，
+JSON-LD 里带这家的总人数（マインズ 249 位，2026-09-05 实测）。一次取一家，比按人
+逐个问省下两个数量级的请求。
+
+**编号只能从人身上取。** 站点没有事务所索引页，编号只出现在女优页「所属事務所」那一格的
+站内链接里。所以先拿这家已知的成员去检索，落到女优页，读出编号，并核对那一格里写的
+名字确实是这家——只凭一个数字装上去，装错了在复核件上看不出来。核不上就写「未取得」，
+不猜。取到的编号写进 `entity_external_ref`，下一趟不必再问一遍。
+
+**名册上的名字要对回账本。** 账本里 performer 的规范名是简体中文（`凉森玲梦`），
+日文写法在 `entity_alias` 里（`涼森れむ`），所以对名字必须连别名一起对。对不上的记
+「不在库」——那是这家有、我们没有的人，不是错误；同一个写法对上两个人的记「重名」，
+留给人判。
+
+**已经有归属的人不动。** `entity_membership` 主键在成员一侧，一个人只有一条现役归属。
+名册说这个人属于 A、账本里写着 B，这是移籍或采错，两种都要人来定：记「另有归属」，
+`--apply` 不碰它。
+
+默认 dry-run，只出复核 CSV。`--apply` 必须同时给 `--backup`：这是真实账本写入。
+"	"Fill in agency memberships from minnano-av agency rosters: who belongs to an agency, not just which agency a person belongs to.
+
+All 200 memberships in the database come from the 「所属事務所」 row on actress pages, asked one person at a time.
+That path only reaches people who have already been asked: `harvest_performer_links.py` defaults to
+`--min-assets 3`, so only 200 of 559 performers have been asked, and the rest still have no membership. The agency
+page's ""Performers"" roster has to answer the reverse question, and right now it shows only the part that was asked,
+making it look as though the agency has three people.
+
+The roster page is the answer to that reverse question: `actress_list.php?production=<id>` lists 30 people per page,
+and its JSON-LD carries the agency's total headcount (マインズ: 249, measured 2026-09-05). Fetching one agency at a
+time saves two orders of magnitude of requests compared with asking person by person.
+
+**The id can only be obtained through a person.** The site has no agency index page; the id appears only in the
+internal link in the 「所属事務所」 cell of an actress page. So known members of the agency are searched first,
+landing on an actress page, reading the id, and checking that the name in that cell really is this agency;
+attaching on the strength of a number alone means a mistake would be invisible in the review file. If it cannot be
+confirmed, it is recorded as 「未取得」 (not fetched); no guessing. The id obtained is written to
+`entity_external_ref`, so the next run does not have to ask again.
+
+**Names on the roster must be matched back to the database.** A performer's canonical name in the database is in
+Simplified Chinese (`凉森玲梦`), with the Japanese spelling in `entity_alias` (`涼森れむ`), so names must be matched
+together with aliases. Unmatched names are recorded as 「不在库」 (not in library): people this agency has and we do
+not, which is not an error. A spelling that matches two people is recorded as 「重名」 (duplicate name) and left for a
+human to decide.
+
+**People who already have a membership are left alone.** The `entity_membership` primary key is on the member side,
+so a person has only one current membership. If the roster says this person belongs to A and the database says B,
+that is either a transfer or a fetch error, and both need a human: it is recorded as 「另有归属」 (other
+membership), and `--apply` does not touch it.
+
+Dry-run by default, producing only the review CSV. `--apply` requires `--backup` as well: this is a real database
+write.
+"	"Fyll i byråmedlemskap från minnano-av:s byrålistor. Vem som tillhör en byrå, inte bara vilken byrå en person tillhör.
+
+Alla 200 medlemskap i databasen kommer från raden 「所属事務所」
+på skådespelerskornas sidor, som hämtats en person i taget. Den
+vägen når bara personer som redan tillfrågats. `harvest_performer_links.py` använder som standard `--min-assets 3`,
+så bara 200 av 559 medverkande har tillfrågats. Resten saknar ännu medlemskap. Byråsidans lista över medverkande
+måste besvara den omvända frågan. Just nu visar den bara de tillfrågade, så en byrå kan se ut att ha tre personer.
+
+Listsidan besvarar den omvända frågan. `actress_list.php?production=<id>` listar 30 personer per sida och dess JSON-LD innehåller byråns totala
+antal (マインズ: 249, uppmätt 2026-09-05). Att hämta en byrå i taget kräver ungefär hundra gånger färre anrop än att fråga person för person.
+
+**ID:t kan bara hämtas via en person.** Webbplatsen saknar byråindex. ID:t finns bara i den interna länken i cellen 「所属事務所」 på
+en skådespelerskas sida. Därför söks först kända medlemmar upp,
+deras sidor öppnas, ID:t läses och namnet i cellen kontrolleras
+mot byrån. En koppling enbart utifrån ett nummer skulle göra ett fel osynligt i granskningsfilen. Om det inte kan bekräftas
+registreras 「未取得」 (inte hämtat). Ingen gissning görs. ID:t skrivs
+till `entity_external_ref` så att nästa körning slipper fråga igen.
+
+**Namnen i listan måste matchas mot databasen.** En medverkandes huvudnamn kan vara på förenklad kinesiska
+(`凉森玲梦`) och den japanska stavningen finnas i `entity_alias` (`涼森れむ`). Därför måste även alias matchas.
+Namn utan träff registreras som 「不在库」 (saknas i biblioteket). Det är personer byrån har men vi saknar och
+inget fel. En stavning som matchar två personer
+registreras som 「重名」 (dubbelt namn) för manuell bedömning.
+
+**Personer som redan har medlemskap lämnas orörda.** Primärnyckeln i `entity_membership`
+ligger på medlemssidan, så en person har bara ett aktuellt medlemskap. Om listan anger
+A och databasen B är det antingen en övergång eller ett hämtningsfel. Båda kräver mänsklig
+bedömning. Det registreras som 「另有归属」 (annat medlemskap) och `--apply` rör det inte.
+
+Som standard görs en provkörning som bara skapar gransknings-CSV:n.
+`--apply` kräver även `--backup` eftersom databasen skrivs.
+"
+238901333	harvest_agency_rosters.rosterEvidence	{{note}}；名册 {{roster}}	{{note}}; roster {{roster}}	{{note}}. Medlemslista {{roster}}
+238901334	harvest_agency_rosters.sameSpelling	；账本里这个写法对上 {{names}}	; this spelling matches several people in the database: {{names}}	, stavningen matchar flera personer i databasen: {{names}}
+238901335	harvest_agency_rosters.absentFromLedger	名册上 {{count}} 位不在账本里：{{names}}{{more}}	{{count}} people on the roster are not in the database: {{names}}{{more}}	{{count}} personer i listan saknas i databasen: {{names}}{{more}}
