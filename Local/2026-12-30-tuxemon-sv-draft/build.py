@@ -81,7 +81,11 @@ pairs=[
 ('app_tuxepedia','Tuxepedia-app','Håll reda på information om Tuxemon här och dela den med världen.'),
 ]
 for k,n,d in pairs:names[k]=n;names[k+'_description']=d
-selected=src[:170]
+import csv
+with (r/'next-items.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  k,n,d=row;names[k]=n;names[k+'_description']=d
+selected=src[:270]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
@@ -94,7 +98,7 @@ with (r/'review.tsv').open('w',newline='') as f:
  w=csv.writer(f,delimiter='\t');w.writerow(['key','english','swedish'])
  for e in selected:w.writerow([e.msgid,e.msgstr,names[e.msgid]])
 q=polib.POFile();q.metadata=out.metadata
-for e in out[:170]:
+for e in out[:270]:
  q.append(polib.POEntry(msgid=src.find(e.msgid).msgstr,msgstr=e.msgstr,msgctxt=e.msgid))
-q.save(str(r/'qa.po'));(r/'text.txt').write_text('\n'.join(e.msgstr for e in out[:170]))
+q.save(str(r/'qa.po'));(r/'text.txt').write_text('\n'.join(e.msgstr for e in out[:270]))
 print('translated',len(names),'total',len(out))
