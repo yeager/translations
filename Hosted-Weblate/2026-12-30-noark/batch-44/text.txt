@@ -1,0 +1,42 @@
+numberOfOccurrences - mappe
+I Noark 5-delen – dataObject för arkivstruktur
+Antal registreringar i arkivstruktur.xml, loependeJournal.xml och offentligJournal.xml
+numberOfOccurrences - registrering
+I Noark 5-delen – dataObject för arkivstruktur, loependeJournal och offentligJournal
+Antal dokumentfiler i uttaget
+antallDokumentfiler
+Kontrollsummor för alla XML-filer och XML-scheman i arkivuttaget
+checksum
+I Noark 5-delen – dataObject – file för alla filer i uttaget, men endast vid den första förekomsten av metadatakatalog.xsd i beskrivningen
+Metadata om arkivhandlingarna: <emphasis>arkivstruktur.xml</emphasis>
+Metadata om de arkivhandlingar som ingår i leveranspaketet ska samlas i en fil med namnet <emphasis role="strong">arkivstruktur.xml</emphasis>. Metadata för alla arkivenheter och de objekt som kan ingå i dessa ska nästlas in i varandra så att de bildar en samlad hierarkisk struktur. Alla metadataelement som markerats med ”A” i kolumnen ”Avl.” ska tas med i uttaget om de har tilldelats värden i lösningen. Tomma element ska alltså inte ingå. Bilaga 2 ”Metadata grupperade efter objekt” ger en samlad översikt över alla definierade metadata i Noark 5.
+I denna hierarkiska struktur når inte alla grenar ned till den lägsta nivån. Det finns klasser som inte innehåller mappar, mappar utan registreringar (exempelvis om mappen utgår eftersom alla registreringar har flyttats till en annan mapp), registreringar utan dokumentbeskrivning (när arkivhandlingen är fysisk) och dokumentbeskrivningar utan dokumentobjekt (när dokumentet har kasserats).
+Om arkivhandlingar i ett ärendearkiv har kasserats ska metadata för dessa dokument ändå ingå. Detta gäller alla metadata ned till dokumentbeskrivningen, men inte dokumentobjekten. På dokumentbeskrivningen ska det loggas att kassation har utförts (<emphasis>M630 kassertDato</emphasis> och <emphasis>M631 kassertAv</emphasis>).
+<emphasis role="strong">Krav på metadata i arkivuttaget</emphasis>
+Krav på metadata i arkivuttaget
+6.4.24
+Ett leveranspaket ska innehålla en fil med metadata för de arkivhandlingar som ingår i paketet. Alla metadataelement ska vara nästlade i en sammanhängande hierarkisk struktur.
+6.4.25
+Alla metadataelement som markerats med ”A” i kolumnen ”Avl.” i bilagan ”Metadata grupperade efter objekt” ska ingå i arkivuttaget, förutsatt att de har tilldelats värden.
+6.4.26
+Varje förekomst av en arkivenhet i arkivstrukturen ska ha en entydig identifikation. Identifikationen ska vara entydig för alla arkivuttag som en arkivbildare framställer.
+6.4.27
+Metadata för arkivhandlingar som har kasserats innan arkivuttaget framställs ska ingå i uttaget. Dessa metadata ska omfatta alla arkivenheter ned till dokumentbeskrivningen, där även logginformation om kassationen ska finnas.
+Loggning av ändringar i metadata: <emphasis>endringslogg.xml</emphasis>
+Viss logginformation är obligatorisk och ska därför följa med vid deponering eller leverans. Varje organ avgör hur omfattande loggning som behövs utöver det obligatoriska. Obligatorisk loggning regleras i särskilda krav. Två huvudtyper av loggning skiljs åt, nämligen <emphasis>loggning av händelser</emphasis> och <emphasis>loggning av ändringar.</emphasis>
+Nedan följer en översikt över de vanligaste händelserna som ska loggas och vilken arkivenhet loggningen omfattar.
+Skapande av arkivenheter (arkiv, arkivdel, klassificeringssystem, klass, mapp, registrering, dokumentbeskrivning, dokumentobjekt)
+Avslutning av arkivenheter (arkiv, arkivdel, klassificeringssystem, klass och mapp)
+Arkivering av ett dokument (registrering)
+Avskrivning av ett dokument (journalpost)
+Dokumentflöde (journalpost)
+Ändring av avskärmning
+Tilldelning av anmärkningar (mapp, registrering, dokumentbeskrivning)
+Verifiering av elektronisk signatur (journalpost, dokumentbeskrivning, dokumentobjekt)
+Kassation av ett dokument (dokumentbeskrivning)
+Radering av inaktuella versioner (dokumentbeskrivning)
+De obligatoriska händelser som ska loggas definieras som egna metadataelement (från M600 till M659) och ingår därför i filen <emphasis role="strong">arkivstruktur.xml</emphasis> tillsammans med övriga metadata.
+Alla loggade ändringar av metadatavärden behöver inte levereras. Endast när en ändring har viktig kontextuell betydelse ska sådan logginformation ingå. Sådana ändringar kan påverka dokumentens autenticitet, och därför är det avgörande att de levereras tillsammans med andra metadata om dokumenten. De kan också synliggöra ändringar i handläggningsprocesser och ha värde för framtida tillgängliggörande. Exempel på sådana ändringar är följande.
+Omklassificering av en mapp
+Flyttning av en registrering från en mapp till en annan
+Ändring av ärendeansvarig
