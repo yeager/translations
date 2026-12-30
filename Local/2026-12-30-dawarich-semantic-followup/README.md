@@ -1,7 +1,11 @@
-# Dawarich – svensk språkgranskning
+# Dawarich – svensk semantisk uppföljning
 
-Sju texter i reseinställningar, platsarkivering och geostaket har bearbetats. Bland annat används nu ”Till” konsekvent för periodens slut, historik används för resor och HTTP-huvudet namnges tydligt.
+Utgångspunkt är dev-revision 6473705a4a38d82a216b20874826ab489aa78990 och den tidigare lokala svenska patchen. Den uppdaterade patchen innehåller hela språkregistreringen och de 15 svenska katalogerna.
 
-followup.patch tillämpas efter integration.patch i Dawarich-underlaget från revision 9865dc2c1585c28388715c9af895fe00c652897b. Patchen applicerades i en separat katalog och resultatet jämfördes med proposed/. YAML och platshållare kontrollerades. Msgfmt och l10n-lint passerade utan fel. Svlang, hunspell-sv, svensk FOSS-terminologi och 15 svenska TMX-minnen användes som stöd.
+13 förekomster ändrades i två filer. Obegränsad historik skiljs från oändlig historik, överlappande tid förklaras, en upprepning tas bort, IP-baserad stadsuppskattning förtydligas och importmeddelanden får naturligare svensk meningsbyggnad. changes.json redovisar ersättningarna.
 
-Ändringarna är lokala och har inte skickats till upstream. Rails-gränssnittet har inte körts och hela katalogen har inte genomgått en ny manuell språkgranskning.
+Patchen klarade git apply --cached --check mot en ren indexkopia av revisionen. YAML- och strukturkontrollen gav 4 886 strängar och noll avvikelser. msgfmt och svlangs konsistenskontroll passerade. Hunspell, svlangs språkregler och svengelska, svenska TMX-minnen och FOSS-termbanken kördes som stöd.
+
+L10n-lint rapporterar en printf-varning med felklassning som fel och 134 varningar, precis som före ändringarna. Felet gäller datumformatet %b %-d, %A där fälten avsiktligt byter ordning på svenska. Datumformatet provades med strftime. Inga nya lintfynd tillkom. Automatiska fynd och minnesträffar kräver kontextuell bedömning.
+
+Granskningen omfattar utvalda riskfall. Hela katalogen är inte oberoende manuellt språkgranskad. Rails och webbläsargränssnittet har inte körts. Ingen PR har skickats.
