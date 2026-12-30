@@ -15,3 +15,5 @@ Msgfmt och l10n-lint passerade för de ändrade texterna. Svlang, hunspell-sv, s
 Leveransen är lokal och har inte skickats till upstream. materialize.py skapar en testkatalog från patchen och verify-i18n.rb kör interpolationskontrollen med Ruby och i18n.
 
 verify-lookups.rb provade 4 249 direkta svenska Ruby-nyckeluppslag och jämförde resultatet med interpolerad katalogtext. JavaScript-nycklar och listelement undantogs från just denna kontroll. Inga avvikelser hittades.
+
+verify-plurals.rb kontrollerade även 79 svenska pluralgrupper med antalen 0, 1, 2 och 1 000. Alla 316 uppslag gav förväntad pluralform med I18n 1.15.2.
