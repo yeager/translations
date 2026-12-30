@@ -1,0 +1,35 @@
+``dependencies`` listar projektets förväntade beroenden som en matris med strängar.
+Varje sträng representerar ett beroende för projektet och MÅSTE vara formaterad som en giltig :ref:`beroendeangivelse <dependency-specifiers>`.
+Varje sträng motsvarar direkt en :ref:`Requires-Dist <core-metadata-requires-dist>`-post.
+Beroenden i den här matrisen beaktas alltid vid installation, men kan innehålla miljömarkörer som gör att de hoppas över i vissa miljöer.
+Typ i TOML_: tabell med strängnycklar som motsvarar matriser med strängar i form av :ref:`beroendeangivelser <dependency-specifiers>` (``optional-dependencies``)
+Motsvarande :ref:`kärnmetadatafält <core-metadata>`: :ref:`Requires-Dist <core-metadata-requires-dist>` och :ref:`Provides-Extra <core-metadata-provides-extra>`
+``optional-dependencies`` är en tabell där varje nyckel anger en extra funktion och värdet är en matris med strängar i samma format som i matrisen ``dependencies``. Strängarna i matriserna måste vara giltiga :ref:`beroendeangivelser <dependency-specifiers>`.
+Nycklarna MÅSTE vara giltiga värden för :ref:`Provides-Extra <core-metadata-provides-extra>`. Varje värde i matrisen blir därmed en motsvarande :ref:`Requires-Dist <core-metadata-requires-dist>`-post för motsvarande :ref:`Provides-Extra <core-metadata-provides-extra>`-metadata.
+Att beroendena är valfria registreras genom att miljömarkörsvillkoret i berörda ``Requires-Dist``-poster ändras så att det kontrollerar namnet på den extra funktionen. Valfria beroenden beaktas därför för installation endast om den tillhörande funktionen begärs.
+Beroendeangivelser för en extra funktion får hänvisa till andra extra funktioner i samma projekt, till exempel ``all = ["your-project-name[gui, cli]"]``. Se :ref:`självrefererande extras <self-referential-extras>` för ett exempel. De flesta pakethanterare stöder numera detta, däribland :ref:`pip`, :ref:`uv`, :ref:`poetry`, :ref:`hatch`, :ref:`pdm` och :ref:`pipenv`.
+Motsvarande :ref:`kärnmetadatafält <core-metadata>`: :ref:`Import-Name <core-metadata-import-name>`
+En matris med strängar som anger de importnamn som projektet ensamt tillhandahåller när det installeras. Varje sträng MÅSTE vara en giltig Python-identifierare eller vara tom. Ett importnamn FÅR följas av ett semikolon och termen ”private”, till exempel ``"; private"``, med valfritt antal blanktecken runt semikolonet.
+Projekt BÖR ange alla de kortaste importnamn som de ensamma tillhandahåller. Om något av de kortaste namnen innehåller punkter bör även alla mellanliggande namn upp till namnet på översta nivån anges på lämpligt sätt i ``import-names`` och/eller ``import-namespaces``. Ett projekt som består av ett enda paket med namnet spam och flera undermoduler skulle till exempel bara ange ``project.import-names = ["spam"]``. Ett projekt som anger ``spam.bacon.eggs`` skulle också behöva ta hänsyn till ``spam`` och ``spam.bacon`` i ``import-names`` och ``import-namespaces``. Att ange alla namn fungerar som en kontroll av att importnamnen har den avsedda betydelsen. Projekt BÖR också ange alla importnamn, publika och privata, med modifieraren ``; private`` där den är tillämplig.
+Om ett projekt anger samma namn i både ``import-names`` och ``import-namespaces`` MÅSTE verktyg rapportera ett fel eftersom namnet är tvetydigt.
+Projekt FÅR sätta ``import-names`` till en tom matris för att representera ett projekt utan importnamn, alltså ett projekt vars distributionsfil saknar Python-moduler av alla slag.
+Byggbakänder FÅR stödja dynamisk beräkning av värdet om användaren anger nyckeln i ``project.dynamic``.
+Exempel:
+Motsvarande :ref:`kärnmetadatafält <core-metadata>`: :ref:`Import-Namespace <core-metadata-import-namespace>`
+En matris med strängar som anger de importnamn som projektet tillhandahåller när det installeras tillsammans med andra projekt som också tillhandahåller namnen. Varje sträng MÅSTE vara en giltig Python-identifierare. Ett importnamn FÅR följas av ett semikolon och termen ”private”, till exempel ``"; private"``, med valfritt antal blanktecken runt semikolonet. Observera att ``import-namespaces`` INTE KAN vara en tom matris, till skillnad från ``import-names``.
+Projekt BÖR ange alla de kortaste importnamn som de ensamma tillhandahåller. Om något av de kortaste namnen innehåller punkter bör även alla mellanliggande namn upp till namnet på översta nivån anges på lämpligt sätt i ``import-names`` och/eller ``import-namespaces``.
+Det här fältet används för namnrymdspaket där flera projekt kan bidra till samma importnamnrymd. Projekt som alla anger samma importnamn i ``import-namespaces`` kan installeras tillsammans utan att skugga varandra.
+Exempel:
+Typ i TOML_: matris med strängar
+Motsvarande :ref:`kärnmetadatafält <core-metadata>`: :ref:`Dynamic <core-metadata-dynamic>`
+Anger vilka nycklar som avsiktligt lämnats ospecificerade enligt denna PEP så att ett annat verktyg kan eller kommer att tillhandahålla motsvarande metadata dynamiskt. Det klargör vilka metadata som avsiktligt saknas och förväntas fortsätta saknas respektive kommer att tillhandahållas av verktyg senare.
+En byggbakände MÅSTE respektera statiskt angivna metadata, alltså metadata där nyckeln inte finns i ``dynamic``.
+En byggbakände MÅSTE rapportera ett fel om metadata anger ``name`` i ``dynamic``.
+Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Required” MÅSTE metadata ange nyckeln statiskt eller lista den i ``dynamic``. Byggbakänder MÅSTE annars rapportera ett fel. En obligatorisk nyckel måste alltså anges på något sätt i tabellen ``[project]``.
+Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Optional” FÅR metadata lista det i ``dynamic`` om en byggbakände förväntas tillhandahålla värdet för nyckeln senare.
+Byggbakänder MÅSTE rapportera ett fel om metadata både anger en nyckel statiskt och listar den i ``dynamic``, *såvida inte* nyckeln motsvarar en lista eller godtycklig tabell som kan utökas enligt listan nedan.
+Om metadata inte listar en nyckel i ``dynamic`` KAN en byggbakände INTE fylla i motsvarande metadata åt användaren. ``dynamic`` är det enda sättet att låta ett verktyg fylla i metadata, och användaren måste uttryckligen välja det.
+Byggbakänder MÅSTE rapportera ett fel om metadata anger en nyckel i ``dynamic`` men byggbakänden inte kunde fastställa dess data. Det är tillåtet att utelämna data om det är det korrekta värdet.
+En nyckel vars värde är en lista eller en tabell med godtyckliga poster FÅR anges statiskt och samtidigt listas i ``dynamic``. Följande nycklar omfattas:
+När en sådan nyckel både anges statiskt och listas i ``dynamic``:
+En byggbakände FÅR bara *lägga till* poster sist i värdet. Den FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. För tabeller, till exempel ``optional-dependencies`` eller ``entry-points``, innebär det att en bakände FÅR lägga till nya nycklar och lägga till poster sist i befintliga nycklars värden om dessa är listor. Den FÅR INTE ändra eller ta bort de statiskt angivna posterna.
