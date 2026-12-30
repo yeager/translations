@@ -1,0 +1,1 @@
+Local source-comparison snapshots. Five-tool reports validate the candidate files as originally named by the staging scripts. These snapshots do not establish DDTSS acceptance or public publication. Later submission archives contain exact readback receipts and publication checks.
