@@ -7600,5 +7600,19 @@
     "previous": "",
     "suggested": "`Diskuterat på e-postlistan för QGIS-utvecklare <https://lists.osgeo.org/pipermail/qgis-developer/2020-February/060108.html>`__",
     "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26953,
+    "source": "We would like to thank the developers, documenters, testers, and all the many folks out there who volunteer their time and effort (or fund people to do so). From the QGIS community, we hope you enjoy this release! If you wish to donate time, money, or otherwise get involved in making QGIS more awesome, please wander along to `QGIS.ORG <qgis.org>`__ and lend a hand!",
+    "previous": "",
+    "suggested": "Vi vill tacka utvecklarna, dokumentationsskribenterna, testarna och alla andra som frivilligt lägger ned tid och arbete eller finansierar sådant arbete. Vi i QGIS-gemenskapen hoppas att du uppskattar versionen! Om du vill bidra med tid eller pengar eller på annat sätt göra QGIS bättre kan du besöka `QGIS.ORG <qgis.org>`__ och hjälpa till!",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 26965,
+    "source": "Unlike the Time Manager plugin approach, the approach taken here is to rely completely on QGIS expressions and feature requests to do the filtering (Time Manager uses layer filter strings and attempts to set a native SQL filter syntax so that filtering is done on the backend). This is intentional because it provides a unified filter approach regardless of the provider used (i.e. we don't need to worry about the different SQL syntaxes used natively by the different providers). The beauty of feature request expression compilation **should** mean that the QGIS expressions are magically turned into native backend queries, BUUUUUUUUUUUT... because we lack QGIS expression support for DateTime literals, we currently rely on the \"to\\_datetime\" expression function and coerce everything through strings. None of the expression compilers handle this function, so currently \\*all\\* filtering is done on the QGIS side. We need to add functions for optimised DateTime literal creation and then ensure that the different compilers correctly map these literals across to the backend filter syntax to allow all the filtering work to be done on the database side...",
+    "previous": "",
+    "suggested": "Till skillnad från insticksmodulen Time Manager använder den här metoden enbart QGIS-uttryck och objektförfrågningar för filtrering. Time Manager använder lagerfiltersträngar och försöker ange inbyggd SQL så att filtreringen sker på serversidan. Avsikten är att ge en enhetlig filtreringsmetod oavsett leverantör, utan att behöva hantera deras olika SQL-syntaxer. När uttryck för objektförfrågningar kompileras bör QGIS-uttrycken kunna omvandlas till leverantörens egna frågor. Eftersom QGIS-uttryck saknar stöd för datumtidsliteraler används dock funktionen ”to\\_datetime” och alla värden omvandlas via strängar. Ingen av uttryckskompilatorerna hanterar funktionen, så all filtrering sker för närvarande i QGIS. Funktioner för effektivt skapande av datumtidsliteraler behöver läggas till, och kompilatorerna måste översätta literalerna till leverantörens filtersyntax så att filtreringen kan ske i databasen.",
+    "status": "local proposal; publication not verified"
   }
 ]
