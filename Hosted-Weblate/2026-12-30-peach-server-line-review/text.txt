@@ -2069,3 +2069,156 @@ Kan inte köra: {{names}}
 FFmpeg saknar en AV1-avkodare i programvara
 Medieverktygen körs och AV1-avkodaren i programvara är tillgänglig
 Inställningarna för åtkomstlösenordet kan inte läsas
+Lyssnar bara på den här enheten
+Ingen lokal lagring har konfigurerats
+Kontrollen av monteringen är inte klar
+Det går inte att skriva till datakatalogen
+Testskrivning och rensning lyckades
+Lyssningsadressen är ingen IP-adress, så portstatusen är otillgänglig
+Porten används
+Portstatus är otillgänglig
+Porten är tillgänglig
+Poster om misslyckade uppgifter är otillgängliga
+Inga misslyckade uppgifter registrerade
+Vissa misslyckade uppgifter registrerades
+Peach {{peach}} · Python {{python}}
+Åtgärda inställningsfilen på den här enheten
+Slutför förstagångskonfigurationen
+Kontrollera databasmigreringar och säkerhetskopior på den här enheten
+Kontrollera inställningarna för åtkomstlösenordet på den här enheten
+Aktivera åtkomstlösenordet i inställningarna
+Kontrollera mediekataloger och monteringar
+Åtgärda skrivrättigheten för datakatalogen
+Granska misslyckade uppgifter i Uppgifter
+Omslag saknas
+Längd saknas
+Källan kräver inloggning eller nekar den aktuella utgången
+Källan stängde tillfälligt av det inloggade kontot
+Källan begränsar antalet begäranden
+Källans tjänst fungerar inte
+Den senaste sökningen gav inget
+Tolkades tidigare. Den senaste tolkningens status behöver kontrolleras igen.
+Anslutningskontrollen lyckades. Tolkningsstatus är otillgänglig.
+Kontrollerades tidigare. Tolkningsstatus behöver kontrolleras igen.
+Har ännu inte kontrollerats eller tolkats. Kontrollera anslutningen i Källor.
+Peachs inställningsfil. Prioritet: miljövariabler > den här filen > inbyggda standardvärden. Starta om servern efter manuell redigering.
+Filen finns i Peachs datakatalog, som anges av PEACH_DATA_ROOT eller är katalogen peach-data bredvid projektet.
+Docker: filen är /data/config.toml. Behåll /data på en volym och behåll volymen när du återskapar containern.
+I Docker är /media mediekatalogen i containern. Compose monterar värdkatalogen där.
+Guide för Docker-installation: https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md
+Skapad av: peach init (Peachs datakatalog: {{dataRoot}})
+Underkataloger till Peachs datakatalog, till exempel databas och loggar. Utelämnade nycklar använder en katalog med samma namn.
+Absoluta sökvägar fungerar också. I Docker ligger relativa kataloger under /data. Andra kataloger behöver egna monteringar för att deras data ska bevaras.
+Vanligen anger du bara de faktiska katalogerna under Mediekataloger på webbsidan. Peach håller den här tabellen och [media.mounts] uppdaterade när inställningarna sparas.
+Anvisningarna nedan gäller manuell redigering. Befintliga videor hittas via den här tabellen. Ett värde som inte stämmer gör dem oläsbara.
+Nycklar som local, 115 och pikpak anger lagringen. Värdena är katalogprefixen för videosökvägarna i databasen.
+Peachs databas lagrar Windows-sökvägar på alla system, till exempel R:\media\a.mp4.
+Därför använder även Docker, Linux och macOS den här tabellen. R:\media behöver inte finnas på de systemen.
+Exempel: den här tabellen har local = 'R:\media' och [media.mounts] har local = '/media'.
+Peach omvandlar R:\media\a.mp4 från databasen till /media/a.mp4 innan filen läses.
+Tabellen måste stämma med sökvägarna i databasen. När du flyttar den faktiska katalogen i Docker, Linux eller macOS behåller du den här tabellen och ändrar [media.mounts].
+Windows-exempel: local = ['D:\Videos', 'E:\Movies'] använder mediekatalogerna på den här enheten direkt.
+Katalogprefix från [media.locations] -> biblioteksnamn som visas i gränssnittet. Utan en post används katalogens namn.
+Namn- och sökvägstabellerna speglar identitetsinställningarna för kompatibilitet. Biblioteksägarskap följer library_catalog och storage_roots.
+Katalogprefix från [media.locations] -> biblioteksikon. Värdena är ikonnamn från peach.media_libraries.LIBRARY_ICONS.
+Okända värden ignoreras. Ett bibliotek på en lagring använder lagringens ikon som reserv. Ett bibliotek som omfattar flera lagringar använder databasikonen.
+Katalogprefix från [media.locations] -> skydd för proxytrafik. free stänger av det och metered slår på det.
+Använder samma lagringsnycklar som [media.locations]. Värdena är katalogerna som Peach faktiskt läser filer från.
+I Docker använder du sökvägar inuti containern, till exempel local = '/media'. Ange värdkatalogen i Compose-volymerna.
+Linux och macOS använder också absoluta sökvägar på den här enheten, till exempel /mnt/media eller /Volumes/Media.
+När en lagring har flera kataloger anger du listor i båda tabellerna med samma antal kataloger i samma ordning.
+Docker, Linux och macOS måste få den faktiska katalogen angiven, annars kan lagringens mediefiler inte läsas. Medieposterna behålls.
+Windows läser katalogerna i [media.locations] direkt och behöver inte den här tabellen.
+I Docker lyssnar servern alltid på 0.0.0.0:8900. Compose anger värdadressen och porten.
+host och port här gäller när peach serve körs direkt. Dockers startargument har företräde.
+mdns_name måste vara unikt i LAN: två datorer med samma namn tar det från varandra.
+review_writer_origin är adressen till enheten som får ändra databasen. Skrivskyddade enheter hämtar poster att granska via den.
+Lämna det tomt om den andra enhetens granskningsposter inte ska visas på den här enheten.
+Databasreplikering mellan två datorer (ADR-0017). Bara en får ändra databasen, den andra är skrivskyddad.
+Installationer på en enda dator och fristående Docker-installationer behåller enabled = false.
+När funktionen är avstängd startar inte synkroniseringsbevakningen, SMB undersöks inte och skrivbordets systemfält döljer databasens menyval.
+shared_root är platsen där datorerna utbyter databaskopior. Ett tomt värde använder peach-sync bredvid Peachs datakatalog.
+smb_* ansluter till den andra datorns delade katalog. Lämna dem tomma om ingen anslutning ska göras.
+Cloudflare Tunnel är avstängd som standard. Ange ett åtkomstlösenord innan du aktiverar den.
+cloudflared söks i följande ordning. Miljövariabeln PEACH_CLOUDFLARED, binary, det medföljande
+paketet och sedan PATH. 
+När variabeln är satt läses inte binary.
+mode = "quick" ger en tillfällig länk med slumpmässig adress. "named" använder din egen namngivna tunnel, bara i en källkodsutcheckning, och kräver hostname (det offentliga värdnamnet i Cloudflare) och token (tunneltokenen).
+token är en inloggningsuppgift och lagras bara i den här filen. Kopiera den inte någon annanstans och checka inte in den i Git.
+Målet är ingen katalog
+Kontrollerar
+Kontrollen svarade inte
+Exakt matchning av webbplatsens ID
+Taggen {{tag}} har inlägg på webbplatsen
+Taggen {{tag}} finns på webbplatsen
+Taggen {{tag}} har {{count}} inlägg på webbplatsen
+En tagg börjar med den här termen: {{tag}} har {{count}} inlägg
+{{evidence}}; webbplatsen placerar den under {{kind}}
+Skapare
+Tagg
+Webbplatssökningen matchade titeln ”{{query}}”
+Webbplatssökningen matchade en titel som börjar med ”{{query}}”
+{{evidence}}; forumetiketter: {{labels}}
+Matchade i {{category}}
+Användarnamn {{handle}} från profilen i F95:s första inlägg: {{evidence}}
+Används för att hämta bild- och videolistor från Gofile-sidor. Gofile kräver för närvarande Premium för innehålls-API:et. Utan det behålls ändå sidlänken.
+Offentliga videor fungerar utan inloggning. Begränsade videor kräver ett konto med åtkomst och giltiga inloggningsuppgifter.
+Webbplatsen ligger bakom en Cloudflare-CAPTCHA. Peach kringgår inte CAPTCHA och använder därför det officiella API:et.
+Uppdateringar kan hittas utan inloggning. Bara bilagor och maskerade nedladdningslänkar kräver en session.
+Webbplatsen låter inte gäster läsa trådar, så uppdateringskontrollen kräver en inloggad session. DDoS-Guard utmanar inte en vanlig skrivbordswebbläsaridentitet och Peach löser inga utmaningar. En utgången cookie rapporteras som den är.
+Logga in på FANBOX och kopiera sedan hela Cookie-begärandehuvudet från en lyckad begäran till api.fanbox.cc/post.info.
+Logga in på ett Premium-konto hos Gofile och kopiera API-tokenen från profilsidan.
+Logga in på Iwara och kopiera sedan värdet efter Bearer i Authorization-huvudet från en lyckad begäran till apiq.iwara.tv/video till access_token. Kopiera det igen när tokenen löper ut.
+Logga in, skapa en API-nyckel i kontoinställningarna och lägg user_id och api_key i filen med inloggningsuppgifter.
+Logga in, kopiera hela Cookie-begärandehuvudet från webbläsaren och lägg det i cookie-fältet i filen med inloggningsuppgifter.
+Logga in, kopiera hela Cookie-begärandehuvudet från webbläsaren och lägg det i cookie-fältet i filen med inloggningsuppgifter.
+Kinesiska
+Engelska
+Japanska
+kör igen med andra inloggningsuppgifter
+Källan returnerade {{status}}; {{advice}}
+JavDB:s inloggningssida
+Källan returnerade {{status}}. Antingen har inloggningsuppgifterna löpt ut eller så är den utgående IP-adressen blockerad. Kontrollera om webbplatsen ber dig logga in innan du avgör om du ska byta uppgifter eller vänta.
+Källan returnerade {{count}} länkar. Kandidaten behåller de första {{limit}}. Hela listan finns kvar i den råa ögonblicksbilden.
+Källans värde upprepades och normaliserades: {{original}} → {{name}}
+{{minutes}} min
+Affisch ({{host}})
+Omslag ({{host}})
+Trailer ({{host}})
+{{count}} skärmbilder ({{hosts}} och fler)
+Inloggningen på JavDB slutfördes inte inom {{minutes}} minuter. Öppna ett nytt inloggningsfönster.
+Ingen webbläsare som stöds hittades lokalt. Importera JavDB-cookien manuellt.
+Logga in i webbläsarfönstret. Sessionen sparas när den har bekräftats.
+Anslutningen lyckades och inloggningssessionen sparades.
+Inloggningen avbröts.
+Sessionen kunde inte bekräftas inom {{minutes}} minuter. Öppna ett nytt inloggningsfönster.
+Kunde inte spara inloggningssessionen. Anslut igen eller konfigurera inloggningsuppgifterna manuellt.
+Ingen webbläsare som stöds hittades lokalt. Konfigurera inloggningsuppgifterna manuellt.
+Webbläsaren kan inte använda en proxy som kräver autentisering. Kontrollera anslutningsinställningarna eller konfigurera inloggningsuppgifterna manuellt.
+Provet {{code}} hämtades och matchade.
+Provet {{code}} hittades inte. Kontrollera om uppslag är tillgängligt för den här källan.
+Identiteten eller titeln för provet {{code}} kunde inte verifieras.
+På China Mobiles bredband kopplas direkta anslutningar till DMM:s bildvärdar ofta ned efter handskakningen. Ställ in anslutningen till DMM / FANZA på Peachs proxy.
+Källsida
+Bild-CDN
+Proxyanslutningen misslyckades. Kontrollera Peachs proxy.
+Anslutningen till källan överskred tidsgränsen. Försök igen senare eller kontrollera anslutningsmetoden.
+Kan inte ansluta. Källan kan behöva en proxy. Kontrollera anslutningsmetoden.
+Källan begränsar antalet begäranden. Försök igen senare.
+Kontrolladressen finns inte hos källan. Kontrollera webbplatsens adress.
+Källan kräver inloggning eller verifiering. Logga in på den officiella webbplatsen och försök sedan igen.
+Spara först en JavDB-cookie.
+Inloggningssessionen för JavDB är giltig.
+Kunde inte bekräfta inloggningsstatusen för JavDB. Kontrollera om din profil öppnas där.
+Studiowebbplatser väljs efter kod. Ange en kod från samlingen för att kontrollera HD-omslaget.
+Inloggning eller verifiering
+Studiowebbplatser
+{{provider}} hoppades över den här gången eftersom antalet begäranden begränsas. Försök igen om {{seconds}} sekunder.
+Ta bort gamla ögonblicksbilder
+Underlaget sparades inte ({{path}} är inte skrivbar: {{error}})
+Likvärdighet mellan anonyma kommentarer är bara en kandidat
+Innehåller en sammanställning. Granska bara delarnas relation och slå inte samman dem som helhet.
+En av koderna finns ännu inte i den lokala databasen
+{{left}} ↔ {{right}}; underlag: {{kinds}}
+Olika FC2-konton använder samma säljarnamn
+Källorna för videon listar olika säljarkonton
