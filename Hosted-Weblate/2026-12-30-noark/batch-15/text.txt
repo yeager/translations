@@ -1,0 +1,42 @@
+<imageobject> <imagedata fileref="./media/uml-kryssreferanse-diagram.png" width="50.0%"/> </imageobject>
+<emphasis role="strong">Funktionella krav på korsreferens</emphasis>
+Funktionella krav på <emphasis>korsreferens</emphasis>
+2.8.4
+Det ska finnas en tjänst eller funktion som kan <emphasis>lagra, återsöka, ändra och radera</emphasis> en korsreferens mellan:
+Mappar
+Registreringar
+eller för referenser mellan dessa.
+Obligatoriskt för ärendearkiv, aktuellt för många verksamhetssystem.
+2.8.5
+Det bör finnas en tjänst eller funktion som kan <emphasis>lagra, återsöka, ändra och radera</emphasis> en korsreferens mellan:
+Klasser
+En eller flera anmärkningar ska kunna knytas till en mapp, registrering eller dokumentbeskrivning. Anmärkningar ska användas för att dokumentera särskilda förhållanden kring ärendehandläggningen och arkiveringen av dokument, och denna information ska tas med i arkivuttaget. En anmärkning kan till exempel användas för att dokumentera processteg knutna till en (ärende)mapp, registrering eller dokumentbeskrivning som inte nödvändigtvis kommer till uttryck i ett dokument som ska bli en egen registrering.
+<emphasis role="strong">Begreppsmässig modell för *anmärkning*</emphasis>
+<imageobject> <imagedata fileref="./media/uml-merknad-diagram.png" width="50.0%"/> </imageobject>
+<emphasis role="strong">Funktionella krav på anmärkning</emphasis>
+Funktionella krav på <emphasis>anmärkning</emphasis>
+2.8.6
+Det ska finnas en tjänst eller funktion som kan registrera en <emphasis>anmärkning</emphasis> för <emphasis>mapp</emphasis> eller <emphasis>registrering</emphasis>.
+2.8.7
+Om mer än en anmärkning är knuten till en <emphasis>mapp</emphasis> eller en <emphasis>registrering</emphasis> måste metadata grupperas tillsammans vid export och utbyte.
+2.8.8
+Det bör vara möjligt att fritt definiera typer av anmärkningar.
+Part
+I tidigare versioner av standarden kallades detta ärendepart och kunde endast knytas till ärendemapp. Från och med denna version har partsbegreppet generaliserats och kan knytas till flera arkivenheter för att öka flexibiliteten vid användning av olika typer av parter i lösningarna.
+Det ska vara möjligt att knyta parter till mappar, registreringar eller dokumentbeskrivningar.<placeholder type="footnote" id="0"/> Partsbegreppet är juridiskt och har olika betydelse inom förvaltningsrätten, privaträtten och straffrätten. Inom förvaltningsrätten är en part en ”person som ett avgörande riktar sig mot eller som ärendet annars direkt gäller”, medan det inom straffrätten normalt endast är den som anklagats för att ha begått en straffbar handling som är part i målet.
+Noark 5 utgår från att verksamhetens behov styr användningen av <emphasis>part</emphasis>, och en part kan vara ”vem som helst” som verksamheten behöver registrera som intressent för en mapp, registrering eller dokumentbeskrivning. Förutsättningen är att olika roller definieras för parterna, vilka kan användas för att styra olika funktioner, rätt till insyn och så vidare.
+<emphasis role="strong">Begreppsmässig modell för *part*</emphasis>
+<imageobject> <imagedata fileref="./media/uml-part-diagram.png" width="70.0%"/> </imageobject>
+<emphasis role="strong">Krav på part</emphasis>
+Krav på <emphasis>part</emphasis>
+2.8.9
+Det ska vara möjligt att tilldela <emphasis>mapp, registrering</emphasis> eller <emphasis>dokumentbeskrivning</emphasis> ett valfritt antal <emphasis>parter</emphasis>.
+Obligatoriskt för lösningar som omfattar <emphasis>parter</emphasis>.
+2.8.10
+Det ska finnas en tjänst eller funktion för att uppdatera <emphasis>part</emphasis> för <emphasis>mapp</emphasis>, <emphasis>registrering</emphasis> och <emphasis>dokumentbeskrivning</emphasis>.
+2.8.11
+<emphasis>Part</emphasis> ska kunna avskärmas helt eller delvis
+Prejudikat
+Med prejudikat avses ett (rättsligt) avgörande som senare kan tjäna som riktlinje i liknande fall eller ärenden. Ett prejudikat kan också vara ett ärende som bildar norm för handläggningen av motsvarande ärenden. Oftast rör det sig om ett förvaltningsbeslut, det vill säga ett beslut i ett enskilt fall som fattats inom det aktuella organets förvaltningsområde och innehåller en rättsuppfattning som senare läggs till grund i andra liknande fall. Principavgöranden knutna till olika ärendeområden ska därför kunna upprättas på ett lämpligt sätt och vara tillgängliga för handläggare.
+Man talar vanligen om prejudikatärenden, men det är oftast ett eller några få av dokumenten i ärendet som bildar prejudikat. Förutom att registrera hela ärendet måste man därför kunna identifiera det eller de dokument som innehåller prejudicerande avgöranden. Om uppgifter om prejudikat har registrerats är prejudikat obligatoriskt vid leverans.
+<emphasis role="strong">Begreppsmässig modell för *prejudikat*</emphasis>
