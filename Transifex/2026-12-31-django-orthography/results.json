@@ -1,0 +1,200 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d154c0b4706e72c84af73f1a6f5dc397:l:sv",
+    "source": "With :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` set to ``True``, the template loader will look in the app's templates directory and find the templates.",
+    "new": "Om :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` är inställd på ``True`` kommer laddaren för mallar att leta i appens mallkatalog och hitta mallarna.",
+    "old": {
+      "other": "Om :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` är inställd på ``True`` kommer mallinläsaren att leta i appens mallkatalog och hitta mallarna."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:4334206b1c5dbb4508ae3d4536ba0fc1:l:sv",
+    "source": "Fork the repository on GitHub, clone your fork to your machine, and configure a remote reference to Django's upstream repository:",
+    "new": "Forka kodförrådet på GitHub, klona din fork till din dator och konfigurera en referens till fjärrförrådet till Djangos uppströmskodförråd:",
+    "old": {
+      "other": "Skapa en fork av kodförrådet på GitHub, klona den till din dator och lägg till en fjärrreferens till Djangos ursprungliga kodförråd:"
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9a2e87dffebf82fc0f473afc4dca1b59:l:sv",
+    "source": "The ``supports_recursion`` check for template loaders will be removed from:",
+    "new": "``supports_recursion``-kontrollen för laddare för mallar kommer att tas bort från:",
+    "old": {
+      "other": "``supports_recursion``-kontrollen för mall-laddare kommer att tas bort från:"
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:b677a3b64602e9d4f5ce78af74544a8b:l:sv",
+    "source": "The ``load_template()`` and ``load_template_sources()`` template loader methods will be removed.",
+    "new": "Metoderna för att ladda mallar ``load_template()`` och ``load_template_sources()`` kommer att tas bort.",
+    "old": {
+      "other": "Mall-laddningsmetoderna ``load_template()`` och ``load_template_sources()`` kommer att tas bort."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:68f009405805dbe64e2b7ef2a974e43f:l:sv",
+    "source": "The ``template_dirs`` argument for template loaders will be removed:",
+    "new": "Argumentet ``template_dirs`` för laddare för mallar kommer att tas bort:",
+    "old": {
+      "other": "Argumentet ``template_dirs`` för mall-laddare kommer att tas bort:"
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:2afa43fa1e6a9240adf0dfccc37f6d62:l:sv",
+    "source": "Application labels (that is, the final part of the dotted path to application packages) *must* be unique in :setting:`INSTALLED_APPS`. Avoid using the same label as any of the Django :doc:`contrib packages </ref/contrib/index>`, for example ``auth``, ``admin``, or ``messages``.",
+    "new": "Appsetiketter (det vill säga den sista delen av den prickade sökvägen till applikationspaket) *måste* vara unika i :setting:`INSTALLED_APPS`. Undvik att använda samma etikett som någon av Django :doc:`contrib-paketen </ref/contrib/index>`, till exempel ``auth``, ``admin`` eller ``messages``.",
+    "old": {
+      "other": "Appetiketter (det vill säga den sista delen av den punktavgränsade sökvägen till apppaket) *måste* vara unika i :setting:`INSTALLED_APPS`. Undvik samma etikett som något av Djangos :doc:`contrib-paket </ref/contrib/index>`, till exempel ``auth``, ``admin`` eller ``messages``."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:0ccabae4b575063a81dad4f6cfb49328:l:sv",
+    "source": "Within the ``templates`` directory you have just created, create another directory called ``polls``, and within that create a file called ``index.html``. In other words, your template should be at ``polls/templates/polls/index.html``. Because of how the ``app_directories`` template loader works as described above, you can refer to this template within Django as ``polls/index.html``.",
+    "new": "I katalogen ``templates`` som du just har skapat, skapar du en annan katalog som heter ``polls``, och i den skapar du en fil som heter ``index.html``. Med andra ord bör din mall ligga på ``polls/templates/polls/index.html``. På grund av hur laddaren för mallar ``app_directories`` fungerar enligt beskrivningen ovan, kan du hänvisa till denna mall inom Django som ``polls/index.html``.",
+    "old": {
+      "other": "I katalogen ``templates`` som du just har skapat skapar du en katalog som heter ``polls`` och i den en fil som heter ``index.html``. Din mall ska alltså ligga på ``polls/templates/polls/index.html``. Mallladdaren ``app_directories`` fungerar som beskrivits ovan, så du kan hänvisa till mallen i Django som ``polls/index.html``."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:27f6f27883683f97593eb8a13f510761:l:sv",
+    "source": "Astute readers will ask: But if :setting:`DIRS <TEMPLATES-DIRS>` was empty by default, how was Django finding the default admin templates? The answer is that, since :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` is set to ``True``, Django automatically looks for a ``templates/`` subdirectory within each application package, for use as a fallback (don't forget that ``django.contrib.admin`` is an application).",
+    "new": "Smarta läsare kommer att fråga: Men om :setting:`DIRS <TEMPLATES-DIRS>` var tom som standard, hur hittade Django standardmallarna för admin? Svaret är att, eftersom :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` är inställd på ``True``, letar Django automatiskt efter en ``templates/`` underkatalog inom varje applikationspaket, för användning som en fallback (glöm inte att ``django.contrib.admin`` är en app).",
+    "old": {
+      "other": "Uppmärksamma läsare kanske undrar hur Django hittade standardmallarna för administrationen när :setting:`DIRS <TEMPLATES-DIRS>` som standard var tom. Eftersom :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` är satt till ``True`` letar Django automatiskt efter en underkatalog med namnet ``templates/`` i varje apppaket om ingen annan mall hittas. Kom ihåg att ``django.contrib.admin`` är en app."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0ffdc60db1912d7cc8bef6c42a2f4b12:l:sv",
+    "source": "In most cases, Django can automatically detect and set this, but you can also provide an explicit override as a class attribute on your :class:`~django.apps.AppConfig` subclass. In a few situations this is required; for instance if the app package is a `namespace package`_ with multiple paths.",
+    "new": "I de flesta fall kan Django automatiskt identifiera och ange detta, men du kan också uttryckligen ange ett annat värde som klassattribut i din :class:`~django.apps.AppConfig`-underklass. I vissa situationer krävs det, till exempel om applikationspaketet är ett `namespace package`_ med flera sökvägar.",
+    "old": {
+      "other": "I de flesta fall kan Django automatiskt identifiera och ange detta, men du kan också uttryckligen ange ett annat värde som klassattribut i din :class:`~django.apps.AppConfig`-underklass. I vissa situationer krävs det, till exempel om app-paketet är ett `namespace package`_ med flera sökvägar."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:097f5ae81e9d585ed3b8ed142a616523:l:sv",
+    "source": "(Note: The sitemap application doesn't install any database tables. The only reason it needs to go into :setting:`INSTALLED_APPS` is so that the :func:`~django.template.loaders.app_directories.Loader` template loader can find the default templates.)",
+    "new": "(Obs: Appen för webbplatskartan installerar inga databastabeller. Den enda anledningen till att den behöver läggas in i :setting:`INSTALLED_APPS` är så att :func:`~django.template.loaders.app_directories.Loader` laddaren för mallar kan hitta standardmallarna)",
+    "old": {
+      "other": "(Obs! Appen för webbplatskartor installerar inga databastabeller. Den behöver finnas i :setting:`INSTALLED_APPS` enbart för att mallinläsaren :func:`~django.template.loaders.app_directories.Loader` ska kunna hitta standardmallarna.)"
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0016bf44c15d758d6e5f854f4076c1fb:l:sv",
+    "source": "Application :attr:`names <django.apps.AppConfig.name>` — the dotted Python path to the application package — must be unique. There is no way to include the same application twice, short of duplicating its code under another name.",
+    "new": "Application :attr:`names <django.apps.AppConfig.name>` - den punktseparerade Python-sökvägen till applikationspaketet - måste vara unik. Det finns inget sätt att inkludera samma app två gånger, förutom att duplicera dess kod under ett annat namn.",
+    "old": {
+      "other": "Programmets :attr:`namn <django.apps.AppConfig.name>`, den punktseparerade Python-sökvägen till programpaketet, måste vara unikt. Samma program kan bara inkluderas två gånger om dess kod dupliceras under ett annat namn."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:972506d1d5b91be10198b08c508b47cd:l:sv",
+    "source": "These rules apply regardless of whether :setting:`INSTALLED_APPS` references application configuration classes or application packages.",
+    "new": "Reglerna gäller oavsett om :setting:`INSTALLED_APPS` hänvisar till appkonfigurationsklasser eller applikationspaket.",
+    "old": {
+      "other": "Reglerna gäller oavsett om :setting:`INSTALLED_APPS` hänvisar till appkonfigurationsklasser eller app-paket."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c3735eeb34789b59d9aa3b37dbddf42:l:sv",
+    "source": "Django searches for template directories in a number of places, depending on your template loading settings (see \"Loader types\" below), but the most basic way of specifying template directories is by using the :setting:`DIRS <TEMPLATES-DIRS>` option.",
+    "new": "Django söker efter mallkataloger på ett antal ställen, beroende på dina inställningar för laddning av mallar (se \"Laddningstyper\" nedan), men det mest grundläggande sättet att ange mallkataloger är genom att använda alternativet :setting:`DIRS <TEMPLATES-DIRS>`.",
+    "old": {
+      "other": "Django söker efter mallkataloger på ett antal ställen, beroende på dina inställningar för mall-laddning (se \"Laddningstyper\" nedan), men det mest grundläggande sättet att ange mallkataloger är genom att använda alternativet :setting:`DIRS <TEMPLATES-DIRS>`."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:63f191a160b29e52eb27aeb011506231:l:sv",
+    "source": "You can manually specify template caching with some custom template loaders using settings like this::",
+    "new": "Du kan manuellt ange cachning av mallar med vissa anpassade laddare för mallar med inställningar som denna::",
+    "old": {
+      "other": "Du kan manuellt ange cachning av mallar med anpassade mallinläsare med inställningar som dessa::"
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee6e3db9ee311f8eca82689a7d2ef1ea:l:sv",
+    "source": "In general, it is enough to define :meth:`get_template_sources` and :meth:`get_contents` for custom template loaders. ``get_template()`` will usually not need to be overridden.",
+    "new": "I allmänhet räcker det med att definiera :meth:`get_template_sources` och :meth:`get_contents` för anpassade laddare för mallar. ``get_template()`` behöver vanligtvis inte åsidosättas.",
+    "old": {
+      "other": "I allmänhet räcker det med att definiera :meth:`get_template_sources` och :meth:`get_contents` för anpassade mall-laddare. ``get_template()`` behöver vanligtvis inte åsidosättas."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9cf02a8fd238741c9a3110fbf627d65b:l:sv",
+    "source": "The path to the template as returned by the template loader. For loaders that read from the file system, this is the full path to the template.",
+    "new": "Sökvägen till mallen som returneras av laddaren för mallar. För laddare som läser från filsystemet är detta den fullständiga sökvägen till mallen.",
+    "old": {
+      "other": "Sökvägen till mallen som returneras av mall-laddaren. För laddare som läser från filsystemet är detta den fullständiga sökvägen till mallen."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5f3a0ffb8a2df87b893861a213f0e40d:l:sv",
+    "source": "If the template is instantiated directly rather than through a template loader, this is a string value of ``<unknown_source>``.",
+    "new": "Om mallen instansieras direkt i stället för via en laddare för mallar är detta ett strängvärde av ``<unknown_source>``.",
+    "old": {
+      "other": "Om mallen instansieras direkt i stället för via en mall-laddare är detta ett strängvärde av ``<unknown_source>``."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ae79de215a56f38ac8d66bbc220c83de:l:sv",
+    "source": "The relative path to the template as passed into the template loader.",
+    "new": "Den relativa sökvägen till mallen som skickas till laddaren för mallar.",
+    "old": {
+      "other": "Den relativa sökvägen till mallen som skickas till mall-laddaren."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:666874f8f471735ebf18270c5c3b1aa5:l:sv",
+    "source": "If the template is instantiated directly rather than through a template loader, this is ``None``.",
+    "new": "Om mallen instansieras direkt i stället för via en laddare för mallar är detta ``None``.",
+    "old": {
+      "other": "Om mallen instansieras direkt i stället för via en mall-laddare är detta ``None``."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8bbcda4a89980590ead21d6a79324ee:l:sv",
+    "source": "The template loader instance that constructed this ``Origin``.",
+    "new": "Den instans av laddaren för mallar som skapade denna ``Origin``.",
+    "old": {
+      "other": "Den instans av mall-laddaren som skapade denna ``Origin``."
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f95b12fb34fe4188f57d2e9b32827689:l:sv",
+    "source": "Class-based template loaders",
+    "new": "Klassbaserade laddare för mallar",
+    "old": {
+      "other": "Klassbaserade mall-laddare"
+    },
+    "status": "concurrent change"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d99a46a88c94c6bd5560d9ae7516ef46:l:sv",
+    "source": "Function-based template loaders",
+    "new": "Funktionsbaserade laddare för mallar",
+    "old": {
+      "other": "Funktionsbaserade mall-laddare"
+    },
+    "status": "concurrent change"
+  }
+]

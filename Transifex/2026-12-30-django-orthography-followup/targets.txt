@@ -1,0 +1,22 @@
+Om :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` är inställd på ``True`` kommer laddaren för mallar att leta i appens mallkatalog och hitta mallarna.
+Forka kodförrådet på GitHub, klona din fork till din dator och konfigurera en referens till fjärrförrådet till Djangos uppströmskodförråd:
+``supports_recursion``-kontrollen för laddare för mallar kommer att tas bort från:
+Metoderna för att ladda mallar ``load_template()`` och ``load_template_sources()`` kommer att tas bort.
+Argumentet ``template_dirs`` för laddare för mallar kommer att tas bort:
+Appsetiketter (det vill säga den sista delen av den prickade sökvägen till applikationspaket) *måste* vara unika i :setting:`INSTALLED_APPS`. Undvik att använda samma etikett som någon av Django :doc:`contrib-paketen </ref/contrib/index>`, till exempel ``auth``, ``admin`` eller ``messages``.
+I katalogen ``templates`` som du just har skapat, skapar du en annan katalog som heter ``polls``, och i den skapar du en fil som heter ``index.html``. Med andra ord bör din mall ligga på ``polls/templates/polls/index.html``. På grund av hur laddaren för mallar ``app_directories`` fungerar enligt beskrivningen ovan, kan du hänvisa till denna mall inom Django som ``polls/index.html``.
+Smarta läsare kommer att fråga: Men om :setting:`DIRS <TEMPLATES-DIRS>` var tom som standard, hur hittade Django standardmallarna för admin? Svaret är att, eftersom :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` är inställd på ``True``, letar Django automatiskt efter en ``templates/`` underkatalog inom varje applikationspaket, för användning som en fallback (glöm inte att ``django.contrib.admin`` är en app).
+I de flesta fall kan Django automatiskt identifiera och ange detta, men du kan också uttryckligen ange ett annat värde som klassattribut i din :class:`~django.apps.AppConfig`-underklass. I vissa situationer krävs det, till exempel om applikationspaketet är ett `namespace package`_ med flera sökvägar.
+(Obs: Appen för webbplatskartan installerar inga databastabeller. Den enda anledningen till att den behöver läggas in i :setting:`INSTALLED_APPS` är så att :func:`~django.template.loaders.app_directories.Loader` laddaren för mallar kan hitta standardmallarna)
+Application :attr:`names <django.apps.AppConfig.name>` - den punktseparerade Python-sökvägen till applikationspaketet - måste vara unik. Det finns inget sätt att inkludera samma app två gånger, förutom att duplicera dess kod under ett annat namn.
+Reglerna gäller oavsett om :setting:`INSTALLED_APPS` hänvisar till appkonfigurationsklasser eller applikationspaket.
+Django söker efter mallkataloger på ett antal ställen, beroende på dina inställningar för laddning av mallar (se "Laddningstyper" nedan), men det mest grundläggande sättet att ange mallkataloger är genom att använda alternativet :setting:`DIRS <TEMPLATES-DIRS>`.
+Du kan manuellt ange cachning av mallar med vissa anpassade laddare för mallar med inställningar som denna::
+I allmänhet räcker det med att definiera :meth:`get_template_sources` och :meth:`get_contents` för anpassade laddare för mallar. ``get_template()`` behöver vanligtvis inte åsidosättas.
+Sökvägen till mallen som returneras av laddaren för mallar. För laddare som läser från filsystemet är detta den fullständiga sökvägen till mallen.
+Om mallen instansieras direkt i stället för via en laddare för mallar är detta ett strängvärde av ``<unknown_source>``.
+Den relativa sökvägen till mallen som skickas till laddaren för mallar.
+Om mallen instansieras direkt i stället för via en laddare för mallar är detta ``None``.
+Den instans av laddaren för mallar som skapade denna ``Origin``.
+Klassbaserade laddare för mallar
+Funktionsbaserade laddare för mallar
