@@ -1,0 +1,35 @@
+Kontrollera att ingen annan, motstridig instans av paketet är planerad för installation. Annars MÅSTE ett fel om tvetydigheten rapporteras.
+Kontrollera att paketets källa anges på lämpligt sätt, alltså att paketposten inte innehåller motstridiga källor. Om problem upptäcks MÅSTE ett fel rapporteras.
+Lägg till paketet i mängden paket som ska installeras.
+För varje paket som ska installeras:
+Om :ref:`pylock-packages-vcs` anges:
+Klona förrådet och checka ut det ändrings-ID som anges i :ref:`pylock-packages-vcs-commit-id`.
+:ref:`Bygg <source-distribution-format-source-tree>` paketet med hänsyn till :ref:`pylock-packages-vcs-subdirectory`.
+:ref:`Installera <binary-distribution-format>`.
+Annars, om :ref:`pylock-packages-directory` anges:
+:ref:`Bygg <source-distribution-format-source-tree>` paketet med hänsyn till :ref:`pylock-packages-directory-subdirectory`.
+Annars, om :ref:`pylock-packages-archive` anges:
+Hämta filen.
+Validera med :ref:`pylock-packages-archive-size` och :ref:`pylock-packages-archive-hashes`.
+:ref:`Bygg <source-distribution-format-source-tree>` paketet med hänsyn till :ref:`pylock-packages-archive-subdirectory`.
+Annars, om det finns poster för :ref:`pylock-packages-wheels`:
+Sök efter lämplig wheel-fil utifrån :ref:`pylock-packages-wheels-name`. Om ingen hittas, gå vidare till :ref:`pylock-packages-sdist` eller rapportera ett fel om att projektet saknar källa.
+Hämta filen:
+Om :ref:`pylock-packages-wheels-path` anges, använd den.
+Annars, om :ref:`pylock-packages-wheels-url` anges, försök använda den. Verktyg FÅR vid behov använda :ref:`pylock-packages-index` eller någon verktygsspecifik mekanism för att hämta den valda wheel-filen. Verktyg FÅR INTE försöka ändra vilken wheel-fil som hämtas utifrån vad som är tillgängligt. För reproducerbarhet bör valet av fil att installera göras utan nätåtkomst.
+Validera med :ref:`pylock-packages-wheels-size` och :ref:`pylock-packages-wheels-hashes`.
+Annars, om ingen :ref:`pylock-packages-wheels`-fil hittas eller om endast :ref:`pylock-packages-sdist` anges:
+Om :ref:`pylock-packages-sdist-path` anges, använd den.
+Annars, om :ref:`pylock-packages-sdist-url` anges, försök använda den. Verktyg FÅR använda :ref:`pylock-packages-index` eller någon verktygsspecifik mekanism för att hämta filen.
+Validera med :ref:`pylock-packages-sdist-size` och :ref:`pylock-packages-sdist-hashes`.
+:ref:`Bygg <source-distribution-format-sdist>` paketet.
+April 2025: Första versionen, godkänd genom :pep:`751`.
+Mars 2026: Förtydligade filnamnens företräde för arkiv, källkodsdistributioner och wheel-filer.
+Filen :file:`.pypirc`
+Med en :file:`.pypirc`-fil kan du ange konfigurationen för :term:`paketindex <Package Index>`, här kallade ”förråd”, så att du slipper ange URL, användarnamn eller lösenord varje gång du laddar upp ett paket med :ref:`twine` eller :ref:`flit`.
+Filen :file:`.pypirc` BÖR vara UTF-8-kodad.
+Verktyg som läser eller skriver :file:`.pypirc`-filer kanske inte fungerar korrekt om en annan teckenkodning används.
+Formatet, som ursprungligen definierades av paketet :ref:`distutils`, är följande:
+Avsnittet ``distutils`` definierar fältet ``index-servers``, som listar namnen på alla avsnitt som beskriver ett förråd.
+Varje avsnitt som beskriver ett förråd definierar tre fält:
+``repository``: Förrådets URL.
