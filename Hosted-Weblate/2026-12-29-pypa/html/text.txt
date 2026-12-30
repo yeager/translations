@@ -1,0 +1,35 @@
+Klienter
+Klienter som använder det enkla API:et BÖR undersöka varje svar för att fastställa förrådets version och MÅSTE anta version 1.0 om uppgiften saknas.
+Om huvudversionen är högre än väntat MÅSTE klienterna avbryta med ett lämpligt felmeddelande till användaren.
+Om underversionen är högre än väntat BÖR klienterna varna användarna med ett lämpligt meddelande.
+Klienter FÅR fortfarande använda funktionsidentifiering för att avgöra vilka funktioner ett förråd använder.
+HTML-serialisering
+HTML-representationen betraktas som "fryst" och förväntas inte uppdateras. Producenter och konsumenter av det enkla API:et bör föredra :ref:`JSON-representationen <json-serialization>`.
+Se :pep:`833` för mer information om HTML-representationens status.
+Följande begränsningar gäller för alla HTML-serialiserade svar som beskrivs i denna specifikation:
+Alla HTML-svar MÅSTE vara giltiga HTML5-dokument.
+HTML-svar FÅR innehålla en eller flera ``meta``-taggar i avsnittet ``<head>``. Dessa taggars betydelse definieras nedan.
+Projektlista
+I ett förråd MÅSTE rot-URL:en (``/`` i denna specifikation, vilket representerar bas-URL:en) vara en giltig HTML5-sida med ett enda ankare per projekt i förrådet.
+Texten i varje ankartagg MÅSTE vara projektets namn och attributet ``href`` MÅSTE länka till URL:en för det aktuella projektet. Ett exempel följer:
+Projektinformation
+Under rot-URL:en finns en annan URL för varje enskilt projekt i förrådet. Formatet är ``/<project>/``, där ``<project>`` ersätts med projektets normaliserade namn.
+Ett projekt med namnet "HolyGrail" skulle till exempel ha en URL som ``/holygrail/``.
+URL:en för projektinformationen måste ge en giltig HTML5-sida med ett enda ankare per fil i projektet. Attributet ``href`` MÅSTE vara en URL som länkar till filens nedladdningsplats och ankartaggens text MÅSTE motsvara URL:ens sista sökvägskomponent (filnamnet).
+Varje fil-URL BÖR innehålla ett hashvärde i form av ett URL-fragment med följande syntax ``#<hashname>=<hashvalue>``. Här är ``<hashname>`` hashfunktionens namn med gemener (till exempel ``sha256``) och ``<hashvalue>`` det hexadecimalt kodade hashvärdet.
+Utöver ovanstående gäller följande begränsningar för API:et:
+Alla URL:er som ger en HTML5-sida MÅSTE sluta med ``/`` och förrådet BÖR omdirigera URL:er utan ``/`` så att ett ``/`` läggs till sist.
+URL:er får vara absoluta eller relativa så länge de pekar på rätt plats.
+Det finns inga begränsningar för var filerna måste lagras i förhållande till förrådet.
+API-sidorna får innehålla andra HTML-element så länge de obligatoriska ankarelementen finns.
+Förråd FÅR omdirigera onormaliserade URL:er till den kanoniska normaliserade URL:en (till exempel kan ``/Foobar/`` omdirigeras till ``/foobar/``), men klienter FÅR INTE förlita sig på omdirigeringen och MÅSTE begära den normaliserade URL:en.
+Förråd BÖR välja en hashfunktion bland dem som garanterat finns i modulen :py:mod:`hashlib` i Pythons standardbibliotek (för närvarande ``md5``, ``sha1``, ``sha224``, ``sha256``, ``sha384``, ``sha512``). Den nuvarande rekommendationen är att använda ``sha256``.
+Om en viss distributionsfil har en GPG-signatur MÅSTE den finnas bredvid filen med samma namn följt av ``.asc``. Om filen ``/packages/HolyGrail-1.0.tar.gz`` fanns och hade en tillhörande signatur skulle signaturen alltså finnas på ``/packages/HolyGrail-1.0.tar.gz.asc``.
+Ett förråd FÅR inkludera attributet ``data-core-metadata`` på en fillänk.
+Förrådet BÖR ange hashvärdet för filen med kärnmetadata som värde för attributet ``data-core-metadata`` med syntaxen ``<hashname>=<hashvalue>``. Här är ``<hashname>`` namnet på den använda hashfunktionen med gemener och ``<hashvalue>`` det hexadecimalt kodade hashvärdet. Förrådet FÅR använda ``true`` som attributvärde om ett hashvärde saknas.
+Ett förråd FÅR inkludera attributet ``data-dist-info-metadata`` på en fillänk.
+Indexklienter FÅR använda denna nyckel om den finns, som en äldre reservlösning för ``data-core-metadata``.
+``data-dist-info-metadata`` standardiserades genom :pep:`658` och döptes om till ``data-core-metadata`` genom :pep:`714`.
+Ett förråd FÅR inkludera attributet ``data-gpg-sig`` på en fillänk med värdet ``true`` eller ``false`` för att ange om en GPG-signatur finns. Förråd som gör detta BÖR inkludera attributet på varje länk.
+Ett förråd FÅR inkludera attributet ``data-requires-python`` på en fillänk. Det exponerar metadatafältet :ref:`core-metadata-requires-python` för motsvarande utgåva. När attributet finns BÖR installationsverktyg ignorera nedladdningen vid installation för en Python-version som inte uppfyller kravet. Ett exempel följer:
+I attributvärdet måste < och > HTML-kodas som ``&lt;`` respektive ``&gt;``.
