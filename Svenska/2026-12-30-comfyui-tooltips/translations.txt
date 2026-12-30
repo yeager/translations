@@ -1,0 +1,65 @@
+Fröet styr om noden ska köras igen. Resultaten är icke-deterministiska oavsett frö.
+Texten som frågan gäller, till exempel en prompt eller ett LLM-svar.
+Tolerans för moderering. 0 är striktast.
+Skala upp indatabilden före generering (för Text till modell används den genererade konceptbilden). Stor förbättring för bilder under cirka 256 px, liten förbättring över det. Endast med model_version v3.5-20261108.
+Frö som avgör om noden ska köras igen. FLUX väljer ett eget frö, så resultaten är icke-deterministiska oavsett värdet.
+meshy-7 körs som meshy-7.1.
+Antal senaste token som kontrolleras för upprepning. Noll stänger av straffet.
+Tonhöjdsförskjutning i halvtoner.
+'quality' ger bäst resultat, särskilt med referenser. 'fast' ger snabbare resultat och kostar mindre per sekund.
+Bildförhållande för utdata. Med 'auto' väljs det utifrån prompten och eventuella indata.
+Upplösning för utdata. Måtten är multiplar av 32, så 720p i 16:9 blir 1280x704.
+Valfria bilder som kontext för modellen. Upp till 16 bilder.
+Valfritt ljudklipp som kontext för modellen.
+Valfritt videoklipp som kontext för modellen.
+Det valda alternativets position i listan, med början på 0.
+Vad som ska bedömas på en skala från 1 till 10. Ange vad 1 och 10 betyder, som i exemplet.
+Alla röster kan tala andra språk. I listan grupperas rösterna efter sin ursprungliga accent.
+grok-imagine-image-quality och grok-imagine-image-pro har tagits ur bruk av xAI och körs nu som grok-imagine-image-2.0 med låg kvalitet.
+Högst 4 bilder totalt, där varje bild i en batch räknas. De numreras image_1 till image_4 i kontakternas ordning. En batch med 2 bilder i första kontakten blir alltså image_1 och image_2.
+Ljud på upp till 30 minuter.
+Video på upp till 60 sekunder.
+När fröet ändras körs noden igen. Resultaten från MAGI-2 varierar även med samma frö.
+Generera grundfärgskartan (albedo).
+Generera normalkartan.
+Generera grovhetskartan.
+Generera metalliskhetskartan.
+Generera höjd-/förskjutningskartan.
+Bilderna som frågan gäller. Högst 32 bilder totalt. Fler än 4 skickas i mindre storlek.
+Antal pass genom språkmodellens delade lager för varje genererad token.
+Fin ytstruktur börjar vid hög. Modeller med låg och medelhög nivå är cirka 2 enheter breda, medan hög och däröver är cirka 1.
+Vid 2k är maxlängden 14 sekunder.
+auto och ads skriver om prompten för en videoreklam och kan lägga till repliker. general skriver om den för annan video. none återger prompten som den är.
+Fröet styr om noden ska köras igen. Creatify väljer egen slumpmässighet. Med prompt_enhancement satt till none ger samma indata samma video.
+Frågan som alternativen besvarar. Använd kontaktnamnen vid flera indata, till exempel 'Vilken årstid visas i image_1?'
+Ett alternativ per rad, exakt som det skrivs. Lägg till ett alternativ som `other` för indata som inte passar något av dem.
+Vilken bild som ska väljas. Anslut prompten till `text` för att välja bilden som bäst matchar den.
+Texten som frågan gäller, till exempel prompten som bilderna skapades från.
+En ja/nej-fråga om anslutna data. Formulera den så att ja är fallet du vill agera på. Använd kontaktnamnen vid flera indata, till exempel 'Visar image_2 samma person som image_1?'
+Modellen ignorerar fröet. Ändra det för att köra noden igen med samma indata.
+Bilder med samma storlek kommer ut i en batch. Om storlekarna skiljer sig kommer varje bild ut separat och följande noder körs en gång per bild.
+Flash-Lite är snabbare och billigare men kan hoppa över slutet av lång kinesisk eller japansk text och misstolka långa talföljder.
+Gäller alla repliker för denna talare om en replik inte anger en egen stil.
+Valfri GLB-modell, med eller utan textur.
+Lägg till en metalliskhets- och grovhetskarta.
+Kling-ID för ett resultat i 480p. Anslut det till Kling 4.5 Draft to Final för att rendera slutversionen i 1080p.
+Klipp längre än 30 s kortas till de första 30 s och varje typ kortas till totalt 30 s. Ljud kortare än 2 s fylls ut med tystnad. Video måste vara minst 2 s.
+Storlek på utdatatexturen. Välj 'custom' för bredd och höjd mellan 512 och 2048. Ett 8K-resultat fås genom att skala upp kartorna 4 gånger.
+Sömlös uppskalning av PBR-kartorna med SeedVR. Grundtexturen skalas inte upp.
+Frö för reproducerbar generering.
+Riktning för plattsättning. Alla riktningar, vågrätt eller lodrätt.
+Antal brusreduceringssteg för texturgenerering.
+Plattstorlek i latent rymd (64 = 512 px, 128 = 1024 px).
+Steglängd mellan plattor i latent rymd.
+Utöka prompten med en språkmodell för rikare texturdetaljer. Avstängt som standard eftersom utökningen omformulerar prompten som ett foto och tenderar att försvaga metalliskhetskartan.
+1080p och högre renderas i 768p och skalas upp en gång. Samma frö i 480p ger en annan video.
+Längden följer ett bildrutemönster. 5 sekunder ger 124 bildrutor, cirka 5,17 sekunder.
+Låt Pika utöka prompten först. Samma frö ger då en annan video vid varje körning.
+Med rewrite_prompt avstängd upprepar samma frö videon exakt. En lokal körning med samma frö ger ett annat resultat.
+Skickas inte till Rodin. Ändra värdet för att köra igen med samma indata.
+Ungefärligt mål. Resultatet kan skilja sig.
+Geometrin returneras bara som ett otexturerat nät i GLB, vilket även följer med OBJ-utdata.
+Fortsätter konversationen i detta modelltillstånd och utökar den med denna tur. Prompten bör vara en enda texttur.
+En kopia av indatatillståndet utökad med denna tur. Indata lämnas oförändrade.
+Modellen i källmodellens format. FBX för en FBX-källa som ett fyrkantigt nät, annars GLB. GLB och FBX innehåller samma fil.
+Hur säker Jev är, från 0 (ingen tydlig vinnare) till 1 (säker).
