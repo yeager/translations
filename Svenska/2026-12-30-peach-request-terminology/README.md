@@ -1,0 +1,1 @@
+Peach: ytterligare nio manuellt granskade strängar om förfrågningar. Lokalt validerade med msgfmt, l10n-lint, svlang, hunspell-sv, termbank och översättningsminne. Lint varnar för skiljetecken där källan saknar avslutande punkt. Ingen exakt TM-träff. Förslagen är ännu inte inskickade. Weblate har en aktiv begränsning.
