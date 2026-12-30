@@ -1,0 +1,101 @@
+id	nyckel	kinesiska	engelska	svenska
+238902028	release_tag.noTestRun	此提交没有 master 的 Test 工作流记录	This commit has no master Test workflow run	Ingen Test-körning på master finns registrerad för incheckningen
+238902029	release_tag.testNotPassed	此提交最新 Test 尚未通过：{{url}}	This commit's latest Test has not passed: {{url}}	Senaste Test för incheckningen har inte godkänts: {{url}}
+238902030	release_tag.noTags	无	none	inga
+238902031	release_tag.jobStalledOffline	{{job}}（tags：{{tags}}）排队 {{minutes}} 分钟未开始，带这些 tags 的 runner 都不在线或已暂停	{{job}} (tags: {{tags}}) has been queued {{minutes}} minutes without starting; every runner with these tags is offline or paused	{{job}} (taggar: {{tags}}) har stått i kö i {{minutes}} minuter utan att starta. Alla körare med dessa taggar är frånkopplade eller pausade.
+238902032	release_tag.jobStalledUnknown	{{job}}（tags：{{tags}}）排队 {{minutes}} 分钟未开始；确认不了有没有带这些 tags 的在线 runner（列表要维护者权限，共享 runner 也未必列出），runner 不在线或一直被占着都会这样	{{job}} (tags: {{tags}}) has been queued {{minutes}} minutes without starting; cannot confirm whether an online runner has these tags (the list needs maintainer access and may omit shared runners). An offline or constantly busy runner both look like this	{{job}} (taggar: {{tags}}) har stått i kö i {{minutes}} minuter utan att starta. Det går inte att bekräfta om en aktiv körare har taggarna. Listan kräver underhållarbehörighet och kan utelämna delade körare. En frånkopplad eller ständigt upptagen körare ser likadan ut.
+238902033	release_tag.noTestRunAfterPush	推送后 {{minutes}} 分钟仍没有 {{sha}} 的 master Test 记录，CI 没有被触发；检查流水线触发规则与项目的 CI 开关，Test 跑起来后再跑一次 --ship --apply	{{minutes}} minutes after the push there is still no master Test run for {{sha}}, so CI was not triggered. Check the pipeline trigger rules and the project's CI switch, and run --ship --apply again once Test is running	{{minutes}} minuter efter push saknas fortfarande Test-körning på master för {{sha}}, så CI utlöstes inte. Kontrollera pipeline-reglerna och projektets CI-brytare. Kör --ship --apply igen när Test körs.
+238902034	release_tag.testStalled	"已等 {{minutes}} 分钟，{{sha}} 的 Test 等不到结果：{{jobs}}。{{url}}
+版本提交已在 master 上：启动对应 runner（或等它空出来）、这些任务开始运行后，再跑一次 --ship --apply"	"Waited {{minutes}} minutes; Test for {{sha}} will not produce a result: {{jobs}}. {{url}}
+The version commit is already on master: start the matching runner (or wait for it to free up), and once these jobs are running, run --ship --apply again"	"Väntade {{minutes}} minuter utan resultat för Test på {{sha}}: {{jobs}}. {{url}}
+Versionsincheckningen finns redan på master. Starta motsvarande körarprocess eller vänta tills den är ledig och jobben startar. Kör sedan --ship --apply igen."
+238902035	release_tag.testTimedOut	等了 {{minutes}} 分钟，{{sha}} 的 Test 还没有结果；版本提交已在 master 上，等它跑完再跑一次 --ship --apply	Waited {{minutes}} minutes and Test for {{sha}} still has no result. The version commit is already on master; run --ship --apply again once it finishes	Väntade {{minutes}} minuter och Test för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när den är klar.
+238902036	release_tag.rehearsalFailed	版本提交的发布演练没有通过，不打标签：{{url}}	The release rehearsal for the version commit failed; not tagging: {{url}}	Provkörningen inför utgåvan för versionsincheckningen misslyckades. Taggar inte: {{url}}
+238902037	release_tag.noRehearsalAfterPush	推送后 {{minutes}} 分钟仍没有 {{sha}} 的 Release 演练记录；检查 release.yml 的触发条件，演练跑起来后再跑一次 --ship --apply	{{minutes}} minutes after the push there is still no Release rehearsal run for {{sha}}. Check the release.yml triggers, and run --ship --apply again once the rehearsal is running	{{minutes}} minuter efter push saknas fortfarande provkörning av Release för {{sha}}. Kontrollera utlösarna i release.yml och kör --ship --apply igen när provkörningen har startat.
+238902038	release_tag.rehearsalTimedOut	等了 {{minutes}} 分钟，{{sha}} 的发布演练还没有结果；版本提交已在 master 上，演练跑完后再跑一次 --ship --apply	Waited {{minutes}} minutes and the release rehearsal for {{sha}} still has no result. The version commit is already on master; run --ship --apply again once the rehearsal finishes	Väntade {{minutes}} minuter och provkörningen inför utgåvan för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när provkörningen är klar.
+238902039	release_tag.notOnMaster	发布提交不属于远端 master 历史	The release commit is not in the remote master history	Utgåvans incheckning finns inte i fjärrgrenens master-historik
+238902040	release_tag.dirty	工作区不干净	The working tree is not clean	Arbetskatalogen är inte ren
+238902041	release_tag.runFromMaster	请从 master 主检出执行	Run this from the master main checkout	Kör detta från master i huvudutcheckningen
+238902042	release_tag.tagExists	{{tag}} 已存在，不覆盖；发布新版本请先推进 __version__	{{tag}} already exists and will not be overwritten; bump __version__ first to release a new version	{{tag}} finns redan och skrivs inte över. Höj __version__ först för en ny utgåva.
+238902043	release_tag.auditFailed	依赖审计发现高危漏洞（{{projects}}）；先升级依赖再发布	The dependency audit found high-severity vulnerabilities ({{projects}}); upgrade dependencies before releasing	Beroendegranskningen hittade sårbarheter med hög allvarlighetsgrad ({{projects}}). Uppgradera beroendena före utgåvan.
+238902044	release_tag.noticeMissing	{{version}} 还没有更新公告：先在 src/peach/release_notices.py 写好这一版的新入口与自动进行的事	{{version}} has no update notice yet: first write this version's new entry points and automatic tasks in src/peach/release_notices.py	{{version}} saknar uppdateringsmeddelande. Skriv först versionens nya ingångar och automatiska uppgifter i src/peach/release_notices.py.
+238902045	release_tag.noticeReviewMissing	{{version}} 的更新公告还没审阅：按 src/peach/release_notices.py 的规则逐条判断，写进 {{path}}（version、digest={{digest}}、items 每条的 perceptible 与 icon 理由、omitted 写其余更新日志条目为什么不进公告）	The {{version}} update notice has not been reviewed: judge each entry against the rules in src/peach/release_notices.py and write {{path}} (version, digest={{digest}}, items with perceptible and icon reasons per entry, omitted explaining why the other changelog entries stay out)	Uppdateringsmeddelandet för {{version}} har inte granskats. Bedöm varje post enligt reglerna i src/peach/release_notices.py och skriv {{path}} (version, digest={{digest}}, items med perceptible- och icon-skäl per post, omitted med skäl till att övriga ändringsposter utelämnas).
+238902046	release_tag.noticeReviewStale	{{version}} 的公告审阅对不上当前公告（版本或摘要变了，当前 digest={{digest}}），按改后的公告重新审阅	The {{version}} notice review does not match the current notice (version or digest changed, current digest={{digest}}); review the updated notice again	Granskningen av meddelandet för {{version}} matchar inte aktuellt meddelande. Versionen eller kontrollsumman ändrades, aktuell digest={{digest}}. Granska igen.
+238902047	release_tag.noticeReviewIncomplete	{{version}} 的公告审阅缺理由或理由太短：{{items}}	The {{version}} notice review is missing reasons or they are too short: {{items}}	Granskningen av meddelandet för {{version}} saknar skäl eller har för korta skäl: {{items}}
+238902048	release_tag.nextReview	核对上面 {{version}} 那一节的措辞，它是使用者唯一读到的说明	Check the wording of the {{version}} section above; it is the only description users read	Kontrollera formuleringarna i avsnittet {{version}} ovan. Det är den enda beskrivning användarna läser.
+238902049	release_tag.nextShip	确认后跑 --ship --apply：提交、推送、等 Test 转绿、打标签一次做完	Once confirmed, run --ship --apply: it commits, pushes, waits for Test to turn green and tags in one go	Kör --ship --apply när det är bekräftat. Det checkar in, pushar, väntar på godkänt Test och taggar i ett steg.
+238902050	release_tag.sectionMissing	{{file}} 缺少 {{version}} 一节；先用 --bump 起草再润色	{{file}} has no {{version}} section; draft it with --bump first, then polish it	{{file}} saknar avsnittet {{version}}. Skapa först ett utkast med --bump och bearbeta sedan texten.
+238902051	release_tag.localTagExists	本地 {{tag}} 已存在，请先检查它的归属	Local {{tag}} already exists; check where it came from first	Lokala {{tag}} finns redan. Kontrollera först varifrån den kom.
+238902052	release_tag.extraChanges	工作区除了版本号与变更日志还有别的改动：{{files}}	The working tree has changes besides the version number and changelog: {{files}}	Arbetskatalogen har ändringar utöver versionsnumret och ändringsloggen: {{files}}
+238902053	release_tag.extraReadmeChanges	工作区除了 README 还有别的改动：{{files}}	The working tree has changes besides the README: {{files}}	Arbetskatalogen har ändringar utöver README: {{files}}
+238902054	release_tag.noReadmeLinks	README 里没有 Release 下载直链	The README has no direct Release download links	README saknar direkta hämtningslänkar till utgåvan
+238902055	release_tag.assetsMissing	等了 {{minutes}} 分钟，{{tag}} 的 Release 仍缺 {{assets}}；README 仍指向上一版，制品齐了以后跑 --point-readme --apply	Waited {{minutes}} minutes and the {{tag}} Release still lacks {{assets}}. The README still points to the previous version; run --point-readme --apply once the artifacts are complete	Väntade {{minutes}} minuter och utgåvan {{tag}} saknar fortfarande {{assets}}. README pekar ännu på föregående version. Kör --point-readme --apply när artefakterna är kompletta.
+238902056	release_tag.headMismatch	本地 HEAD 与发布平台 master 不一致，请先完成同步	Local HEAD does not match master on the release platform; sync first	Lokala HEAD matchar inte master på utgåveplattformen. Synkronisera först.
+238902057	release_tag.releaseShaFormat	--release-sha 必须是完整的 40 位提交 SHA	--release-sha must be a full 40-character commit SHA	--release-sha måste vara en fullständig 40 tecken lång commit-SHA
+238902058	release_tag.releaseShaCommit	--release-sha 必须指向提交对象	--release-sha must point to a commit object	--release-sha måste peka på ett commit-objekt
+238902059	release_tag.noVersion	选定提交没有有效的 __version__	The selected commit has no valid __version__	Den valda incheckningen saknar giltig __version__
+238902060	release_tag.selectedSectionMissing	选定提交的 {{file}} 缺少 {{version}} 一节	{{file}} in the selected commit has no {{version}} section	{{file}} i den valda incheckningen saknar avsnittet {{version}}
+238902061	release_tag.helpReferenceEvidence	为 --bump 明确提供本次参考正文，报告保留用户取证渠道	Explicitly supply reference text for this --bump; the report keeps how the user obtained it	Ange uttryckligen referenstext för denna --bump. Rapporten sparar hur användaren hämtade den.
+238902062	release_tag.helpApply	真的动手：带 --bump 时写版本号与变更日志，带 --ship 时走完发布，都不带时创建并推送标签	Actually do it: with --bump, write the version and changelog; with --ship, complete the release; with neither, create and push the tag	Utför åtgärden. Med --bump skrivs version och ändringslogg, med --ship slutförs utgåvan. Om ingen av flaggorna anges skapas och pushas taggen.
+238902063	release_tag.helpTimeout	--ship 等 Test 工作流的秒数上限，默认 {{seconds}}	Maximum seconds --ship waits for the Test workflow; default {{seconds}}	Maximalt antal sekunder som --ship väntar på Test-arbetsflödet. Standardvärde {{seconds}}.
+238902064	release_tag.helpBump	推进 __version__ 并起草变更日志，为下一次发布做准备	Bump __version__ and draft the changelog to prepare the next release	Höj __version__ och skapa utkast till ändringsloggen inför nästa utgåva
+238902065	release_tag.helpShip	把定好版的工作区送到标签：提交、推送、等 Test 转绿、打标签	Take the finalized working tree to a tag: commit, push, wait for Test to turn green, tag	Checka in och pusha den färdiga arbetskopian, vänta på godkänt Test och skapa sedan taggen.
+238902066	release_tag.helpPointReadme	当前版本的 Release 制品齐了以后，把 README 下载直链换过去并推送 master	Once the current version's Release artifacts are complete, point the README download links to them and push master	När utgåvans artefakter för aktuell version är kompletta, ändra README:s hämtningslänkar till dem och pusha master
+238902067	release_tag.helpAnnounceTag	为已存在的 GitHub 版本标签补做公告	Resume the announcement for an existing GitHub release tag	Återuppta utgåvemeddelandet för en befintlig GitHub-utgåvetagg
+238902068	release_tag.announceTagFormat	--announce-tag 需要 vX.Y.Z 格式的 GitHub 版本标签	--announce-tag requires a GitHub release tag in vX.Y.Z format	--announce-tag kräver en GitHub-utgåvetagg i formatet vX.Y.Z
+238902069	release_tag.announcementNotConfigured	本机 Git 配置尚未设置 {{key}}	{{key}} is missing from the local Git configuration	{{key}} saknas i lokal Git-konfiguration
+238902070	release_tag.announcementPath	{{key}} 必须是已有脚本文件的绝对路径	{{key}} must be the absolute path of an existing script	{{key}} måste vara den absoluta sökvägen till ett befintligt skript
+238902071	release_tag.announcementReceipt	{{key}} 指定的脚本须返回 JSON 对象作为回执	The script configured in {{key}} must return a JSON object as its receipt	Skriptet i {{key}} måste returnera ett JSON-objekt som kvitto
+238902072	release_tag.helpVerifySha	仅核对指定提交的主线归属与 CI，供 Release 工作流使用	Only check that the given commit is on master and passed CI; used by the Release workflow	Kontrollera bara att angiven incheckning finns på master och godkänts av CI. Används av Release-arbetsflödet.
+238902073	release_tag.helpReleaseSha	为完整 SHA 指定的已通过 CI 的主线提交补打标签	Tag a master commit that passed CI, given by its full SHA	Tagga en master-incheckning som godkänts av CI, angiven med fullständig SHA
+238902074	release_tag.referenceEvidenceBumpOnly	--reference-evidence 仅用于 --bump 的参考检查	--reference-evidence is only for the reference check of --bump	--reference-evidence är bara för referenskontrollen av --bump
+238902075	release_tag.masterMoved	检查期间 master 已更新，请重新执行	master was updated during the check; run it again	master uppdaterades under kontrollen. Kör igen.
+238902076	release_tag.nextPointReadme	Release 制品上传完以后跑 --point-readme --apply，把 README 下载直链换到这一版	After the Release artifacts finish uploading, run --point-readme --apply to point the README download links to this version	När utgåveartefakterna laddats upp, kör --point-readme --apply för att rikta README:s hämtningslänkar till versionen
+238902077	release_tag.checkFailed	发布检查未通过：{{detail}}	Release check failed: {{detail}}	Utgåvekollen misslyckades: {{detail}}
+238902078	release_tag.description	"版本号推进与版本标签：发布的唯一入口。
+
+一次发布走两条命令，中间夹一次人的确认：
+
+    python scripts/release_tag.py --bump auto --apply   # 推版本号、起草那一节
+    #  → 人看一眼 `CHANGELOG.md` 新那一节的措辞，这是使用者唯一读到的说明
+    python scripts/release_tag.py --ship --apply        # 提交、推送、等 CI、打标签，
+                                                        # 制品齐了再把 README 直链换到新版本
+
+确认点只有一个，剩下的判据都由脚本挡：`--ship` 拒绝夹带别的改动，拒绝在 Test 转绿前
+打标签，中途停下再跑一次就接着走。人要决定的只是措辞对不对，不是流程走到哪一步了。
+
+版本号只在这里动：每个 `X.Y.Z` 都对应一份可下载的制品，日常集成的提交由 commit
+标识（ADR-0012）。
+"	"Version bump and version tag: the only entry point for releases.
+
+A release takes two commands, with one human confirmation in between:
+
+    python scripts/release_tag.py --bump auto --apply   # bump the version, draft that section
+    #  → check the wording of the new section in `CHANGELOG.md`: the only notes users read
+    python scripts/release_tag.py --ship --apply        # commit, push, wait for CI, tag,
+                                                        # then repoint README links once artifacts exist
+
+There is only one confirmation point; the script enforces every other check: `--ship` refuses to
+carry other changes, refuses to tag before Test turns green, and picks up where it left off when
+rerun after stopping midway. The only decision for a person is whether the wording is right, not
+which step the process has reached.
+
+Version numbers change only here: every `X.Y.Z` corresponds to a downloadable artifact, while
+day-to-day integrated commits are identified by commit (ADR-0012).
+"	"Versionshöjning och versionstagg. Den enda ingången för utgåvor.
+
+En utgåva kräver två kommandon med en manuell bekräftelse däremellan:
+
+    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa avsnittets utkast
+    #  → kontrollera formuleringarna i det nya avsnittet i `CHANGELOG.md`: de enda noteringar användarna läser
+    python scripts/release_tag.py --ship --apply        # checka in, pusha, vänta på CI, tagga,
+                                                        # peka sedan om direktlänkarna i README till den nya versionen när alla artefakter finns
+
+Det finns bara en bekräftelsepunkt. Skriptet kräver att övriga
+kontroller klaras. `--ship` vägrar ta med andra ändringar eller tagga före
+godkänt Test och fortsätter där det slutade om det körs om efter
+ett avbrott. Användarens enda beslut är om formuleringarna är rätt.
+
+Versionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en hämtningsbar artefakt,
+medan dagliga integrerade ändringar identifieras med incheckningen (ADR-0012).
+"
