@@ -1,0 +1,172 @@
+id	nyckel	kinesiska	engelska	svenska
+238901128	harvest_directory_links.ageGateFailed	年龄门没过	Could not pass the age gate	Ålderskontrollen kunde inte klaras
+238901129	harvest_directory_links.outputHelp	安装队列 CSV；复核表写到同目录的 <stem>-review.csv	Install queue CSV; the review table is written next to it as <stem>-review.csv	CSV med installationskö. Granskningstabellen skrivs bredvid den som <stem>-review.csv.
+238901130	harvest_directory_links.limitHelp	每个来源最多看几页（试跑用）	Maximum pages to read per source (for trial runs)	Högsta antal sidor att läsa per källa (för provkörningar)
+238901131	harvest_directory_links.refreshHelp	忽略本地缓存重新抓	Ignore the local cache and fetch again	Ignorera den lokala cachen och hämta igen
+238901132	harvest_directory_links.noProbeHelp	不去 x.com 验活	Skip the x.com liveness check	Hoppa över tillgänglighetskontrollen för x.com
+238901133	harvest_directory_links.performersLoaded	账本可比对 performer {{count}} 位	{{count}} performers in the database to compare against	{{count}} medverkande i databasen att jämföra med
+238901134	harvest_directory_links.sourceFailed	[{{source}}] 未取得：{{error}}: {{exc}}	[{{source}}] Not found: {{error}}: {{exc}}	[{{source}}] Ingen uppgift hämtades: {{error}}: {{exc}}
+238901135	harvest_directory_links.sourceSummary	[{{source}}] 页面 {{pages}}，网络 {{fetched}} / 缓存 {{cached}}，站方账号 {{siteLinks}} 条已剔除，{{stats}}	[{{source}}] {{pages}} pages, network {{fetched}} / cache {{cached}}, {{siteLinks}} site-owned accounts removed, {{stats}}	[{{source}}] {{pages}} sidor, nätverk {{fetched}} / cache {{cached}}, {{siteLinks}} webbplatsägda konton borttagna, {{stats}}
+238901136	harvest_directory_links.probeSummary	X 验活 {{alive}}	X liveness {{alive}}	X-kontroll av tillgänglighet: {{alive}}
+238901137	harvest_directory_links.probeSkipped	本轮未验活	No liveness check this run	Ingen tillgänglighetskontroll den här körningen
+238901138	harvest_directory_links.installQueue	安装队列	Install queue	Installationskö
+238901139	harvest_directory_links.reviewRows	复核行	Review rows	Granskningsrader
+238901140	harvest_directory_links.portraitCandidates	人像候选	Portrait candidates	Porträttkandidater
+238901141	harvest_directory_links.description	"目录型来源的社媒采集：整站翻一遍，按名字对回账本，X 账号再验一次活。
+
+minnano-av 采集器是「拿名字去搜」。laoshi.ink（686 位）和事务所官网 bstar-pro（22 位）
+反过来：页面数有限，一次全部抓下来缓存在本地，再拿每页的名字去账本里找人。比对不花
+网络，同一批页面能反复对比；「同名多人」「同平台另有账号」都能在离线阶段判出来，
+不会静默装错人。
+
+来源本身可能是旧数据（用户 2026-09-02 指出：抄来的 X / Instagram 账号点进去已经封停，
+本人一般早换了新号）。所以采到的 X 账号逐个取登出页验活：有 og:title 且 og:image 指向
+profile_images 才算活。Instagram / TikTok / YouTube 登出页给不出可靠信号，标 `unverified`（未验）。
+只有 `alive`（活）和 `unverified` 的进安装队列；`gone`（疑似失效）只进复核表。冲突行两边都验，证据里写明
+账本旧号是死是活——旧号死、新号活，就是用户说的「一般都会有新的」。
+
+判定（verdict）：
+    ok            账本唯一命中，该平台该账号账本还没有
+    held          同账号已在账本（twitter.com/x.com 视为同一主机，handle 不分大小写）
+    conflict      同平台账本另有账号——用户要的「交叉对比」，只报不装
+    ambiguous     页面名字对上不止一位 performer
+    missed        页面抓不到，或命中的人页面上没有社交链接
+    fan-account   X 显示名写明是应援号，只进复核表
+
+输出两份 CSV：`<output>` 只含可装的 ok 行，直接喂 install_entity_links.py；
+`<stem>-review.csv` 含全部判定，是复核产物。
+
+jae.tokyo 是第三个这样的来源：Japan Adult Expo 的参展女优名录，2014／2015／2017 三届
+各一套片商自己交的资料，页面上写明本人的博客与官网（`公式ブログ`／`ツイッター`）。
+名录同时带一张人像，所以这个来源多产一份 `<stem>-portraits.csv`，由
+harvest_social_avatars.py 的名录路线接着走——头像与链接出自同一批页面、同一次名字判定。
+
+javdb.com（用户 2026-09-04 指定）是第四个来源，但它的入口反过来。前三个来源页面数有限、
+能整站翻一遍；javdb 没有可翻的女优名录，`/actors` 只给推荐的几十位，全站演员没有分页入口。
+所以它拿账本每个人的名字链去 `/search?f=actor` 搜——搜索结果的 `title` 一栏就列着这个人在
+站上的全部写法（`三上悠亜, 三上悠亞, 鬼头桃菜`），对得上才点进资料页。资料页给 Twitter 与
+Instagram 按钮和一张 250×250 的圆头像。
+
+laoshi.ink 与 bstar-pro.com 直连（经代理握手失败，站点本身可达）；x.com、jae.tokyo 与
+javdb.com 走代理。bstar-pro 的 models.html 有年龄门：同一会话先 `POST age_check=yes`，
+之后的 GET 才给列表。
+"	"Social media fetch for directory-style sources: crawl the whole site, match names back to the
+database, and check X accounts once more for liveness.
+
+The minnano-av fetcher works by ""searching by name"". laoshi.ink (686 people) and the agency site
+bstar-pro (22 people) go the other way: their page counts are limited, so all pages are fetched once
+and cached locally, then each page's name is looked up in the database. Matching costs no network
+traffic, the same batch of pages can be compared repeatedly, and ""several people with the same name""
+and ""another account on the same platform"" can both be detected offline instead of silently
+attaching the wrong person.
+
+The sources themselves may be stale (the user pointed out on 2026-09-02 that copied X / Instagram
+accounts are often already suspended, and the person has usually moved to a new account). So each
+fetched X account is checked for liveness via its signed-out page: it counts as alive only if it has
+og:title and og:image points to profile_images. Signed-out Instagram / TikTok / YouTube pages give
+no reliable signal and are marked `unverified`. Only `alive` and `unverified` go into the install
+queue; `gone` (likely dead) goes only into the review sheet. Conflict rows are checked on both
+sides, and the evidence states whether the database's old account is dead or alive: old one dead and
+new one alive is exactly the user's ""there's usually a new one"".
+
+Verdicts:
+    ok            unique match in the database, which has no account on this platform yet
+    held          the same account is already in the database (twitter.com/x.com count as one host,
+                  handles are case-insensitive)
+    conflict      the database has a different account on the same platform: the ""cross-check"" the user
+                  asked for, reported only, never installed
+    ambiguous     the page name matches more than one performer
+    missed        the page could not be fetched, or the matched person's page has no social links
+    fan-account   the X display name says it is a fan account; goes only into the review sheet
+
+Two CSVs are written: `<output>` contains only installable ok rows and feeds install_entity_links.py
+directly; `<stem>-review.csv` contains every verdict and is the review file.
+
+jae.tokyo is the third such source: the Japan Adult Expo directory of exhibiting actresses, one set
+each for 2014, 2015, and 2017, with materials submitted by the studios themselves; the pages list
+the person's blog and official site (`公式ブログ`／`ツイッター`). The directory also carries a portrait, so
+this source produces an extra `<stem>-portraits.csv`, picked up by the directory route of
+harvest_social_avatars.py: avatars and links come from the same pages and the same name match.
+
+javdb.com (specified by the user on 2026-09-04) is the fourth source, but its entry point is
+reversed. The first three sources have limited page counts and can be crawled in full; javdb has no
+browsable actress directory, `/actors` shows only a few dozen recommended people, and there is no
+paginated entry for all performers. So it searches `/search?f=actor` with the name chain of each
+person in the database: the `title` column of the search results lists every spelling of that person
+on the site (`三上悠亜, 三上悠亞, 鬼头桃菜`), and only a match leads on to the profile page. The profile page
+gives Twitter and Instagram buttons and a 250×250 round avatar.
+
+laoshi.ink and bstar-pro.com are accessed directly (the handshake through the proxy fails, while the
+sites themselves are reachable); x.com, jae.tokyo, and javdb.com go through the proxy. bstar-pro's
+models.html has an age gate: within the same session, `POST age_check=yes` first, and only then does
+GET return the list.
+"	"Hämta sociala medier från katalogbaserade källor. Genomsök hela webbplatsen,
+matcha namn mot databasen och kontrollera X-kontonas tillgänglighet igen.
+
+Hämtaren för minnano-av söker efter namn. För laoshi.ink
+(686 personer) och byråsidan bstar-pro (22 personer) görs
+det omvänt. Antalet sidor är begränsat, så alla hämtas en gång och cachas lokalt. Sedan slås varje sidnamn upp
+i databasen. Matchning kräver ingen nätverkstrafik och
+samma sidor kan jämföras flera gånger. Både flera personer
+med samma namn och andra konton på samma plattform kan upptäckas lokalt utan att fel person länkas i tysthet.
+
+Källorna kan själva vara inaktuella. Användaren påpekade 2026-09-02 att kopierade X- och
+Instagram-konton ofta redan är avstängda och att personen vanligen har ett nytt konto. Varje
+hämtat X-konto kontrolleras därför via dess utloggade sida. Det räknas som aktivt bara om
+og:title finns och og:image pekar på profile_images. Utloggade Instagram-, TikTok- och
+YouTube-sidor ger ingen tillförlitlig signal och markeras `unverified`. Bara `alive` och
+`unverified` går till installationskön. `gone` (troligen borta) går bara till granskningsbladet.
+Konflikter kontrolleras på båda sidor och underlaget anger om databasens gamla konto är aktivt
+eller borta. Ett gammalt dött och ett nytt aktivt konto är just det användaren beskrev.
+
+Bedömningar:
+    ok            entydig matchning i databasen utan konto på plattformen ännu
+    held          samma konto finns redan (twitter.com och
+    x.com räknas som en värd, kontonamn är skiftlägesokänsliga)
+    conflict      databasen har ett annat konto på
+    plattformen. Rapporteras för kontroll, installeras aldrig.
+    ambiguous     sidnamnet matchar flera medverkande
+    missed        sidan kunde inte hämtas eller den matchade personen saknar sociala länkar
+    fan-account   X:s visningsnamn anger ett fankonto. Går bara till granskningsbladet.
+
+Två CSV-filer skrivs. `<output>` innehåller bara installerbara ok-rader och används direkt av
+install_entity_links.py. `<stem>-review.csv` innehåller alla bedömningar och är granskningsfilen.
+
+jae.tokyo är den tredje källan. Det är Japan Adult Expo-katalogen
+över utställande skådespelerskor, med en uppsättning
+vardera för 2014, 2015 och 2017 och material från studiorna själva. Sidorna listar personens blogg och officiella
+webbplats (`公式ブログ`／`ツイッター`). Katalogen har också porträtt, så källan skapar en extra `<stem>-portraits.csv` som
+läses via katalogvägen i harvest_social_avatars.py. Avatarer och länkar kommer från samma sidor och namnmatchning.
+
+javdb.com (angiven av användaren 2026-09-04) är den fjärde källan, men ingången
+är omvänd. De första tre har begränsade sidantal och kan genomsökas helt.
+javdb har ingen bläddringsbar skådespelarkatalog. `/actors` visar bara ett
+fåtal rekommenderade personer och det finns ingen sidindelad lista över alla.
+Sök därför med varje persons namnserie i databasen på `/search?f=actor`. Kolumnen `title` i sökresultaten listar alla stavningar för personen på
+webbplatsen (`三上悠亜, 三上悠亞, 鬼头桃菜`), och bara en matchning leder till profilsidan.
+Den visar knappar för Twitter och Instagram samt en rund avatar på 250×250.
+
+laoshi.ink och bstar-pro.com nås direkt. Handskakningen via proxyn misslyckas
+medan webbplatserna själva kan nås. x.com, jae.tokyo och javdb.com
+går via proxyn. bstar-pro:s models.html har ålderskontroll. Skicka först
+`POST age_check=yes` i samma session, sedan returnerar GET listan.
+"
+238901142	harvest_directory_links.pageFailed	未取得：{{error}}: {{exc}}	Not found: {{error}}: {{exc}}	Ingen uppgift hämtades: {{error}}: {{exc}}
+238901143	harvest_directory_links.javdbNoMatch	搜过名字链的 {{count}} 个写法，javdb 上没有这个人	Searched {{count}} spellings from the name chain; this person is not on javdb	Sökte efter {{count}} stavningar från namnserien. Personen finns inte på javdb.
+238901144	harvest_directory_links.javdbLoginWall	javdb 这一页要登录才给，不注册账号	javdb requires a login for this page; not registering an account	javdb kräver inloggning för sidan. Registrerar inget konto.
+238901145	harvest_directory_links.matchedSeveral	页面名「{{matchedName}}」对上多位：{{names}}	"Page name ""{{matchedName}}"" matches several people: {{names}}"	"Sidnamnet ""{{matchedName}}"" matchar flera personer: {{names}}"
+238901146	harvest_directory_links.pageMatched	{{source}} {{page}}；页面名「{{matchedName}}」对上数据库「{{name}}」	"{{source}} {{page}}; page name ""{{matchedName}}"" matches ""{{name}}"" in the database"	"{{source}} {{page}}. Sidnamnet ""{{matchedName}}"" matchar ""{{name}}"" i databasen."
+238901147	harvest_directory_links.noSocialLinks	{{where}}；页面上没有社交链接	{{where}}; the page has no social links	{{where}}. Sidan saknar sociala länkar.
+238901148	harvest_directory_links.alreadyHeld	{{where}}；账本已有 {{url}}	{{where}}; the database already has {{url}}	{{where}}. Databasen har redan {{url}}.
+238901149	harvest_directory_links.otherAccount	{{where}}；账本同平台另有 {{urls}}，需交叉核对	{{where}}; the database has another account on this platform: {{urls}}; cross-check needed	{{where}}. Databasen har ett annat konto på plattformen: {{urls}}. Behöver jämföras.
+238901150	harvest_directory_links.urlHeld	{{where}}；账本已有此地址	{{where}}; the database already has this URL	{{where}}. Databasen har redan den här URL:en.
+238901151	harvest_directory_links.pageHeld	{{where}}；账本已有此页	{{where}}; the database already has this page	{{where}}. Databasen har redan den här sidan.
+238901152	harvest_directory_links.shellGone	登出页无资料，对照账号正常	Logged-out page has no profile; the control account is fine	Sidan utan inloggning saknar profil. Kontrollkontot fungerar.
+238901153	harvest_directory_links.shellThrottled	登出页无资料，对照账号也无（限流）	Logged-out page has no profile; neither does the control account (rate limited)	Sidan utan inloggning saknar profil. Det gör även kontrollkontot (anropsgräns).
+238901154	harvest_directory_links.xDisplayName	；X 显示名「{{display}}」	"; X display name ""{{display}}"""	"; X-visningsnamn ""{{display}}"""
+238901155	harvest_directory_links.xProbe	；X 验活：{{display}}	; X check: {{display}}	; X-kontroll: {{display}}
+238901156	harvest_directory_links.oldAccount	；数据库旧号 {{url}}：{{state}}	; old account in the database {{url}}: {{state}}	; gammalt konto i databasen {{url}}: {{state}}
+238901157	harvest_directory_links.stateAlive	活	alive	tillgängligt
+238901158	harvest_directory_links.stateGone	疑似失效	likely dead	troligen otillgängligt
+238901159	harvest_directory_links.stateUnverified	未验	unverified	overifierat
+238901160	harvest_directory_links.stateUnknown	未取得	not found	hittades inte
