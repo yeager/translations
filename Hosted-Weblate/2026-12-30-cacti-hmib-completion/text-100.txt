@@ -1,0 +1,85 @@
+baslinje %s MB, nu %s MB
+ingen baslinje ännu, nu %s MB
+Väntar på den första avläsningen
+Inlärd
+Ökade fortfarande under inlärningen. Acceptera eller fastställ en ny baslinje
+Inaktuell eftersom regeln ändrats. Fastställ en ny baslinje
+Baslinjer
+Minnesbaslinjer
+Baslinje
+Senaste ändring
+Nu
+Normalt intervall
+%s av %s
+tidigare %s MB
+Inga baslinjer ännu. Enhetens första baslinje lärs in automatiskt från nästa insamling.
+Åtgärd
+Processen som ska övervakas, som enheten rapporterar den. Skiftlägeskänsligt. Klicka för att välja en process som körs nu på enheten eller dess operativsystem nedan, eller skriv namnet. En regel med jokertecken får använda * och ?. Bara delen före ett eventuellt / i det rapporterade namnet behålls, så / är inte tillåtet.
+Utlös ett larm när färre än detta antal matchande processer körs, 1 till 1000. Använd 0 för en regel som bara övervakar minne eller omstarter eller bara lägger till grafer.
+Allvarlighetsgraden för larmet när för få processer körs.
+Minsta drifttid
+Utlös ett larm när en matchande process startar eller startas om, tills den har körts så här länge, till exempel 15m, högst 24h. Omstarter inom den här tiden efter en omstart av enheten utlöser inga larm. Lämna tomt för att inte larma.
+Allvarlighetsgrad vid omstart
+Allvarlighetsgraden för larmet vid omstart eller kort drifttid.
+Skicka aviseringar
+Skicka larmen från den här regeln. När alternativet är avstängt visas larmen fortfarande i Host MIB. En ändring gäller från nästa larm.
+Skicka aviseringar till
+Vart larmen från den här regeln skickas när Skicka aviseringar är aktiverat.
+E-postadresser
+Används bara när insticksmodulen Alarm Manager inte är aktiverad. Larmen från regeln skickas till dessa kommaseparerade adresser. Lämna tomt för att använda aviseringsadresserna i Host MIB-inställningarna.
+Graf
+Lägg till grafer för totalt minne, CPU-tid och antalet matchande processer på varje enhet. Kräver paketet Host_Mib_Device_Level_Application_Stats i insticksmodulens katalog templates. Ett jokertecken lägger till grafer för varje process det matchar.
+Processminne
+Övervaka minne
+Utlös larm för de matchande processernas minnesanvändning. Om du stänger av detta rensas regelns minneskontroller.
+Mät
+Vad minneskontrollerna nedan granskar när flera matchande processer körs.
+Största enskilda process
+Summan för alla processer
+Visa avancerade alternativ
+Visa även uppvärmningstid, allvarlighetsgrad, minsta ökning och hur larmet stängs för varje kontroll. De gäller även när de inte visas.
+Undanta processens minnesanvändning så här länge efter start och efter varje omstart. Använd m för minuter, h för timmar eller d för dagar, till exempel 30m, 24h eller 2d. Lämna tomt för ingen uppvärmningstid. En process som redan körs när regeln läggs till får sin uppvärmningstid från den tidpunkten.
+Uppvärmningstid
+Utlös ett larm när minnesanvändningen ligger kvar över en fast gräns. Ingen baslinje behövs.
+Fast gräns
+Gräns (MB)
+Utlös ett larm när minnesanvändningen ligger kvar över detta värde under tiden nedan.
+Under
+Hur länge värdet måste ligga över gränsen utan avbrott, till exempel 30m.
+Allvarlighetsgraden för det här larmet.
+Lär in processens normala minnesanvändning på varje enhet och utlös ett larm när den ligger kvar över den nivån. En baslinje lärs in en gång. Omstarter ändrar den inte, och bara en administratör kan begära ny inlärning. Om du stänger av detta behålls den inlärda baslinjen men används inte.
+Över baslinjen (%)
+Utlös ett larm när minnesanvändningen ligger kvar mer än så här många procent över enhetens baslinje.
+Hur länge värdet måste ligga över utan avbrott, till exempel 30m.
+Minsta ökning (MB)
+Bara om ökningen också är minst så här många MB. Lämna tomt för ingen miniminivå.
+Hur länge processen övervakas för att lära in baslinjen, exklusive uppvärmningstiden, från 1h till 90d. En vecka fångar skillnaden mellan arbetsdagar och helger.
+Lär in under
+Utlös ett larm när minnesanvändningen ökar snabbt. Om en baslinje har lärts in gäller det bara när användningen också ligger över det normala intervallet.
+Snabb tillväxt
+Ökning (%)
+Utlös ett larm när minnesanvändningen har ökat med den här procentsatsen inom tiden nedan.
+Tiden som ökningen mäts över, från 30m till 24h. Den bör omfatta minst sex insamlingar.
+Inom
+Minsta ökning (MB)
+Bara om ökningen också är minst så här många MB. Lämna tomt för ingen miniminivå.
+Håll öppet tills det rensas
+Larmet förblir öppet, även om minnesanvändningen sjunker eller processen startas om, tills någon rensar det eller begär ny inlärning av baslinjen. När alternativet är avstängt återgår larmet till normalt när minnesanvändningen slutar öka.
+Långsiktig tillväxt
+Utlös ett larm när minnesanvändningen har ökat under en lång period, som vid en långsam minnesläcka.
+Tillväxt (%)
+Utlös ett larm när minnesanvändningen har ökat med mer än den här procentsatsen under perioden.
+Minsta tillväxt (MB)
+Bara om tillväxten också är minst så här många MB. Lämna tomt för ingen miniminivå.
+Period
+Tiden som tillväxten mäts över, till exempel 14d. Den kan bedömas först när processen har körts så här länge efter uppvärmningstiden.
+Utlös ett larm när minnesanvändningen överskrider en gräns upprepade gånger.
+Upprepad användning
+Utlös ett larm när insamlingarna visar minnesanvändning över det här värdet så många gånger som anges nedan.
+Antal gånger
+Tiden då de räknas, till exempel 4h. Den måste räcka för så många insamlingar.
+Aviseringar
+%d minuter
+%d timme
+%d timmar
+%d dag

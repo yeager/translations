@@ -1,0 +1,85 @@
+100	baslinje %s MB, nu %s MB
+101	ingen baslinje ännu, nu %s MB
+102	Väntar på den första avläsningen
+103	Inlärd
+104	Ökade fortfarande under inlärningen. Acceptera eller fastställ en ny baslinje
+105	Inaktuell eftersom regeln ändrats. Fastställ en ny baslinje
+106	Baslinjer
+107	Minnesbaslinjer
+108	Baslinje
+109	Senaste ändring
+110	Nu
+111	Normalt intervall
+112	%s av %s
+113	tidigare %s MB
+114	Inga baslinjer ännu. Enhetens första baslinje lärs in automatiskt från nästa insamling.
+115	Åtgärd
+116	Processen som ska övervakas, som enheten rapporterar den. Skiftlägeskänsligt. Klicka för att välja en process som körs nu på enheten eller dess operativsystem nedan, eller skriv namnet. En regel med jokertecken får använda * och ?. Bara delen före ett eventuellt / i det rapporterade namnet behålls, så / är inte tillåtet.
+117	Utlös ett larm när färre än detta antal matchande processer körs, 1 till 1000. Använd 0 för en regel som bara övervakar minne eller omstarter eller bara lägger till grafer.
+118	Allvarlighetsgraden för larmet när för få processer körs.
+119	Minsta drifttid
+120	Utlös ett larm när en matchande process startar eller startas om, tills den har körts så här länge, till exempel 15m, högst 24h. Omstarter inom den här tiden efter en omstart av enheten utlöser inga larm. Lämna tomt för att inte larma.
+121	Allvarlighetsgrad vid omstart
+122	Allvarlighetsgraden för larmet vid omstart eller kort drifttid.
+123	Skicka aviseringar
+124	Skicka larmen från den här regeln. När alternativet är avstängt visas larmen fortfarande i Host MIB. En ändring gäller från nästa larm.
+125	Skicka aviseringar till
+126	Vart larmen från den här regeln skickas när Skicka aviseringar är aktiverat.
+127	E-postadresser
+128	Används bara när insticksmodulen Alarm Manager inte är aktiverad. Larmen från regeln skickas till dessa kommaseparerade adresser. Lämna tomt för att använda aviseringsadresserna i Host MIB-inställningarna.
+129	Graf
+130	Lägg till grafer för totalt minne, CPU-tid och antalet matchande processer på varje enhet. Kräver paketet Host_Mib_Device_Level_Application_Stats i insticksmodulens katalog templates. Ett jokertecken lägger till grafer för varje process det matchar.
+131	Processminne
+132	Övervaka minne
+133	Utlös larm för de matchande processernas minnesanvändning. Om du stänger av detta rensas regelns minneskontroller.
+134	Mät
+135	Vad minneskontrollerna nedan granskar när flera matchande processer körs.
+136	Största enskilda process
+137	Summan för alla processer
+138	Visa avancerade alternativ
+139	Visa även uppvärmningstid, allvarlighetsgrad, minsta ökning och hur larmet stängs för varje kontroll. De gäller även när de inte visas.
+140	Undanta processens minnesanvändning så här länge efter start och efter varje omstart. Använd m för minuter, h för timmar eller d för dagar, till exempel 30m, 24h eller 2d. Lämna tomt för ingen uppvärmningstid. En process som redan körs när regeln läggs till får sin uppvärmningstid från den tidpunkten.
+141	Uppvärmningstid
+142	Utlös ett larm när minnesanvändningen ligger kvar över en fast gräns. Ingen baslinje behövs.
+143	Fast gräns
+144	Gräns (MB)
+145	Utlös ett larm när minnesanvändningen ligger kvar över detta värde under tiden nedan.
+146	Under
+147	Hur länge värdet måste ligga över gränsen utan avbrott, till exempel 30m.
+148	Allvarlighetsgraden för det här larmet.
+149	Lär in processens normala minnesanvändning på varje enhet och utlös ett larm när den ligger kvar över den nivån. En baslinje lärs in en gång. Omstarter ändrar den inte, och bara en administratör kan begära ny inlärning. Om du stänger av detta behålls den inlärda baslinjen men används inte.
+150	Över baslinjen (%)
+151	Utlös ett larm när minnesanvändningen ligger kvar mer än så här många procent över enhetens baslinje.
+152	Hur länge värdet måste ligga över utan avbrott, till exempel 30m.
+153	Minsta ökning (MB)
+154	Bara om ökningen också är minst så här många MB. Lämna tomt för ingen miniminivå.
+155	Hur länge processen övervakas för att lära in baslinjen, exklusive uppvärmningstiden, från 1h till 90d. En vecka fångar skillnaden mellan arbetsdagar och helger.
+156	Lär in under
+157	Utlös ett larm när minnesanvändningen ökar snabbt. Om en baslinje har lärts in gäller det bara när användningen också ligger över det normala intervallet.
+158	Snabb tillväxt
+159	Ökning (%)
+160	Utlös ett larm när minnesanvändningen har ökat med den här procentsatsen inom tiden nedan.
+161	Tiden som ökningen mäts över, från 30m till 24h. Den bör omfatta minst sex insamlingar.
+162	Inom
+163	Minsta ökning (MB)
+164	Bara om ökningen också är minst så här många MB. Lämna tomt för ingen miniminivå.
+165	Håll öppet tills det rensas
+166	Larmet förblir öppet, även om minnesanvändningen sjunker eller processen startas om, tills någon rensar det eller begär ny inlärning av baslinjen. När alternativet är avstängt återgår larmet till normalt när minnesanvändningen slutar öka.
+167	Långsiktig tillväxt
+168	Utlös ett larm när minnesanvändningen har ökat under en lång period, som vid en långsam minnesläcka.
+169	Tillväxt (%)
+170	Utlös ett larm när minnesanvändningen har ökat med mer än den här procentsatsen under perioden.
+171	Minsta tillväxt (MB)
+172	Bara om tillväxten också är minst så här många MB. Lämna tomt för ingen miniminivå.
+173	Period
+174	Tiden som tillväxten mäts över, till exempel 14d. Den kan bedömas först när processen har körts så här länge efter uppvärmningstiden.
+175	Utlös ett larm när minnesanvändningen överskrider en gräns upprepade gånger.
+176	Upprepad användning
+177	Utlös ett larm när insamlingarna visar minnesanvändning över det här värdet så många gånger som anges nedan.
+178	Antal gånger
+179	Tiden då de räknas, till exempel 4h. Den måste räcka för så många insamlingar.
+180	Aviseringar
+181	%d minuter
+182	%d timme
+183	%d timmar
+184	%d dag
