@@ -1,0 +1,12 @@
+[Unit]
+Description=Advisory source comparison of saved DDTP text via Malin session
+After=qwen-local.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=DDTP_MODEL_URL=http://127.0.0.1:8080/v1/chat/completions
+ExecStartPre=/usr/bin/curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/health
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_postsave_malin_compare.py --limit 3
+Nice=10
+TimeoutStartSec=3h
