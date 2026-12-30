@@ -1,41 +1,35 @@
-:ref:`Flit`,
-:ref:`Hatch`,
-:doc:`nox <nox:index>`,
-:ref:`PDM`,
-:ref:`Pipenv`,
-:ref:`Poetry`,
-:doc:`tox <tox:index>`.
-Jämförelsen av projektnamn skiljer inte på stora och små bokstäver och betraktar godtyckligt långa följder av understreck, bindestreck och/eller punkter som likvärdiga. Om du till exempel registrerar ett projekt som heter ``cool-stuff`` kan användarna ladda ned det eller ange det som beroende med någon av följande stavningar: ``Cool-Stuff``, ``cool.stuff``, ``COOL_STUFF``, ``CoOl__-.-__sTuFF``.
-Ange projektets version.
-Mer komplicerade versionsangivelser som ``2020.0.0a1`` (för en alfaversion) är möjliga. Se :ref:`specifikationen <version-specifiers>` för fullständiga detaljer.
-Det här fältet är obligatoriskt, men markeras ofta som dynamiskt med
-Det gör det till exempel möjligt att hämta versionen från ett ``__version__``-attribut eller en Git-tagg. Se diskussionen om :ref:`single-source-version` för mer information.
-Beroenden och krav
-``dependencies``/``optional-dependencies``
-Om projektet har beroenden anger du dem så här:
-Se :ref:`Beroendeangivelser <dependency-specifiers>` för den fullständiga syntaxen för att begränsa versioner.
-Du kanske vill göra vissa beroenden valfria om de bara behövs för en viss funktion i paketet. Ange dem då under ``optional-dependencies``.
-Varje nyckel definierar ett ”pakettillägg”. I exemplet ovan kan man exempelvis använda ``pip install your-project-name[gui]`` för att installera projektet med stöd för grafiskt gränssnitt, vilket lägger till beroendet PyQt5.
-Du kan också definiera ett tillägg som hänvisar tillbaka till det aktuella projektet med andra tillägg. Det är användbart för tillägg som samlar flera valfria funktioner, exempelvis ett ``all``-tillägg med beroenden från både ``gui`` och ``cli``:
-Det kombinerade tillägget behöver ingen egen, manuellt underhållen kopia av varje refererat tilläggs beroenden, som annars kan komma ur synk efter några års underhåll och felrättningar:
-De flesta pakethanterare stöder numera den här typen av tillägg, däribland :ref:`pip`, :ref:`uv`, :ref:`poetry`, :ref:`hatch`, :ref:`pdm` och :ref:`pipenv`.
-``requires-python``
-Med detta kan du ange den lägsta Python-version som du stöder [#requires-python-upper-bounds]_.
-Skapa körbara skript
-För att installera ett kommando som en del av paketet anger du det i tabellen ``[project.scripts]``.
-I det här exemplet blir kommandot ``spam-cli`` tillgängligt när projektet installerats. Att köra kommandot motsvarar att köra ``import sys; from spam import main_cli; sys.exit(main_cli())``.
-På Windows behöver skript som paketerats på det här sättet en terminal. Om du startar dem inifrån ett grafiskt program öppnar de därför en terminal. Använd tabellen ``[project.gui-scripts]`` i stället för ``[project.scripts]`` för att undvika detta.
-Om du då startar skriptet från kommandoraden får du genast tillbaka kontrollen medan skriptet körs i bakgrunden.
-Skillnaden mellan ``[project.scripts]`` och ``[project.gui-scripts]`` är bara relevant på Windows.
-Om projektet
-``authors``/``maintainers``
-Båda dessa fält innehåller listor över personer som identifieras med namn och/eller e-postadress.
-``description``
-Det här bör vara en beskrivning av projektet på en rad, som visas som ”rubrik” på projektets sida på PyPI (`exempel <pypi-pip_>`_) och på andra ställen som i listor över sökresultat (`exempel <pypi-search-pip_>`_).
-``readme``
-Det här är en längre beskrivning av projektet som visas på projektsidan på PyPI. Vanligtvis har projektet en fil som heter ``README.md`` eller ``README.rst`` och du anger bara dess filnamn här.
-README-filens format identifieras automatiskt utifrån filändelsen:
-``README.md`` → `GitHub-varianten av Markdown <gfm_>`_,
-``README.rst`` → `reStructuredText <rest_>`_ (utan Sphinx-tillägg).
-Du kan också ange formatet uttryckligen, så här:
-``license`` och ``license-files``
+En matris med sökvägar i projektets källkodsträd, relativa till projektets rotkatalog, alltså katalogen med :file:`pyproject.toml` eller äldre projektkonfigurationsfiler som :file:`setup.py` och :file:`setup.cfg`. Sökvägarna går till filer med licenser och andra juridiska meddelanden som ska distribueras med paketet.
+Strängarna MÅSTE innehålla giltiga globmönster enligt :doc:`/specifications/glob-patterns`.
+Mönstren är relativa till katalogen som innehåller :file:`pyproject.toml`,
+Verktyg MÅSTE anta att licensfilerna innehåller giltig UTF-8-kodad text och BÖR validera detta och rapportera ett fel om så inte är fallet.
+Byggverktyg:
+MÅSTE inkludera alla filer som matchar ett angivet mönster i samtliga distributionsarkiv.
+MÅSTE ange varje matchande fils sökväg i ett License-File-fält i kärnmetadata.
+Om nyckeln ``license-files`` finns och har en tom matris som värde FÅR verktyg INTE inkludera några licensfiler och FÅR INTE rapportera ett fel. Om nyckeln inte är definierad kan verktyg själva avgöra hur licensfiler ska hanteras. De kan till exempel välja att inte inkludera några filer eller använda sin egen logik för att hitta lämpliga filer i distributionen.
+Typ i TOML_: matris med inbäddade tabeller med strängar som nycklar och värden
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Author <core-metadata-author>`, :ref:`Author-email <core-metadata-author-email>`, :ref:`Maintainer <core-metadata-maintainer>` och :ref:`Maintainer-email <core-metadata-maintainer-email>`
+De personer eller organisationer som betraktas som projektets ”författare”. Den exakta innebörden är öppen för tolkning. Det kan vara de ursprungliga eller främsta författarna, nuvarande underhållare eller paketets ägare.
+Nyckeln ”maintainers” liknar ”authors” genom att den exakta innebörden är öppen för tolkning.
+Dessa nycklar accepterar en matris med tabeller med två nycklar, ``name`` och ``email``. Båda värdena måste vara strängar. Värdet på ``name`` MÅSTE vara ett giltigt namn i en e-postadress, alltså något som kan anges som namn före adressen enligt :rfc:`822`, och får inte innehålla kommatecken. Värdet på ``email`` MÅSTE vara en giltig e-postadress. Båda nycklarna är valfria, men minst en av dem måste anges i tabellen.
+Uppgifterna används för att fylla i :ref:`kärnmetadata <core-metadata>` enligt följande:
+Om endast ``name`` anges hamnar värdet i :ref:`Author <core-metadata-author>` eller :ref:`Maintainer <core-metadata-maintainer>` efter vad som är lämpligt.
+Om endast ``email`` anges hamnar värdet i :ref:`Author-email <core-metadata-author-email>` eller :ref:`Maintainer-email <core-metadata-maintainer-email>` efter vad som är lämpligt.
+Om både ``email`` och ``name`` anges hamnar värdet i :ref:`Author-email <core-metadata-author-email>` eller :ref:`Maintainer-email <core-metadata-maintainer-email>` efter vad som är lämpligt, i formatet ``{name} <{email}>``.
+Flera värden bör skiljas åt med kommatecken.
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Keywords <core-metadata-keywords>`
+Projektets nyckelord.
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Classifier <core-metadata-classifier>`
+Trove-klassificeringar som gäller projektet.
+Användningen av klassificerare av typen ``License ::`` är föråldrad och verktyg FÅR varna användarna om detta. Byggverktyg FÅR rapportera ett fel om både strängvärdet för ``license``, som motsvarar metadatafältet ``License-Expression``, och klassificerare av typen ``License ::`` används.
+Typ i TOML_: tabell med strängar som nycklar och värden
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Project-URL <core-metadata-project-url>`
+En tabell med URL:er där nyckeln är URL:ens etikett och värdet är själva URL:en. Se :ref:`well-known-project-urls` för normaliseringsregler och regler om välkända etiketter vid bearbetning av metadata för visning.
+Ingångspunkter
+Typ i TOML_: tabell (``[project.scripts]``, ``[project.gui-scripts]`` och ``[project.entry-points]``)
+:ref:`Specifikation för ingångspunkter <entry-points>`
+Tre tabeller rör ingångspunkter. Tabellen ``[project.scripts]`` motsvarar gruppen ``console_scripts`` i :ref:`specifikationen för ingångspunkter <entry-points>`. Tabellens nyckel är ingångspunktens namn och värdet är objektreferensen.
+Tabellen ``[project.gui-scripts]`` motsvarar gruppen ``gui_scripts`` i :ref:`specifikationen för ingångspunkter <entry-points>`. Formatet är detsamma som för ``[project.scripts]``.
+Tabellen ``[project.entry-points]`` är en samling tabeller. Varje undertabells namn är en ingångspunktsgrupp. Nycklar och värden har samma innebörd som i ``[project.scripts]``. Användare FÅR INTE skapa nästlade undertabeller utan måste hålla ingångspunktsgrupperna till en enda nivå.
+Byggbakänder MÅSTE rapportera ett fel om metadata definierar en tabell ``[project.entry-points.console_scripts]`` eller ``[project.entry-points.gui_scripts]``, eftersom de skulle bli tvetydiga i förhållande till ``[project.scripts]`` respektive ``[project.gui-scripts]``.
+Typ i TOML_: matris med strängar som är :ref:`beroendeangivelser <dependency-specifiers>` (``dependencies``)
+Motsvarande fält i :ref:`kärnmetadata <core-metadata>`: :ref:`Requires-Dist <core-metadata-requires-dist>`

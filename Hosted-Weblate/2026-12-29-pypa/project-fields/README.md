@@ -1,3 +1,3 @@
-# PyPA Swedish — project fields
+# PyPA svensk lokalisering – projektfält för licenser, författare och beroenden
 
-41 entries verified via Weblate API. Prose and code references reviewed. Automated checks also flag Sphinx markup and identifiers.
+Strängarna har språkgranskats och verifierats via Weblate API. Kodreferenser, filnamn och tekniska förklaringar kontrollerades. Automatiska kontroller omfattar även terminologi och översättningsminne.
