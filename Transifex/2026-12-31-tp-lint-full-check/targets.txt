@@ -1,0 +1,193 @@
+TP-LINT
+Februari 2026
+tp-lint 1.8.3
+Användarkommandon
+NAMN
+tp-lint – kontrollera översättningar från Translation Project (TP)
+SYNOPSIS
+B<tp-lint> [I<SPRÅK>] [I<FLAGGOR>]
+BESKRIVNING
+B<tp-lint> hämtar PO-filer från GNU Translation Project (translationproject.org) och kontrollerar dem med l10n-lint. Verktyget hämtar översättningsfiler för ett valt språk och visar statistik och rapporter.
+Verktyget hämtar PO-filer till en tillfällig katalog (eller en angiven utdatakatalog) och analyserar dem sedan med l10n-lints kontrollmotor. Resultaten kan grupperas efter paket eller översättare.
+Avslutningskoder: 0 = inga fel, 1 = fel upptäckta, 2 = användningsfel.
+POSITIONSARGUMENT
+I<SPRÅK>
+Språkkod att kontrollera (t.ex. B<sv>, B<de>, B<fr>). Om den utelämnas fungerar vissa flaggor, till exempel B<--list> och B<--stats>, ändå.
+FLAGGOR
+B<-l>, B<--list>
+Lista alla tillgängliga språk i översättningsprojektet. Visar språkkoder och namn.
+B<-s>, B<--stats> [I<SPRÅK>]
+Visa översättningsstatistik. Utan ett språkargument visas global statistik för alla språk. Med en språkkod visas detaljerad statistik för språket, bland annat antal översatta paket, färdigställandegrad och översättare med flest bidrag.
+B<-d>, B<--domain> I<PAKET>
+Visa statistik för ett visst paket eller en viss domän för alla språk. Exempel: B<--domain coreutils> visar översättningsstatus för GNU coreutils på alla språk.
+B<-n>, B<--top> I<N>
+Antal objekt i topplistorna (till exempel de mest översatta paketen och översättarna med flest bidrag). Standardvärde: 15.
+B<-r>, B<--report> [I<SPRÅK>]
+Generera en detaljerad rapport. Utan ett språkargument genereras en global rapport. Med en språkkod genereras en språkspecifik rapport med kvalitetspoäng per paket.
+B<--report-format> I<FORMAT>
+Utdataformat för rapport. Alternativ: B<markdown> (standard), B<html>.
+B<--report-output> I<FIL>
+Spara rapporten i en fil i stället för att skriva den till standardutmatningen.
+B<-j>, B<--json>
+Skriv ut resultaten som JSON. Förkortning för B<--format json>.
+B<-q>, B<--quiet>
+Dölj mindre viktig utdata. Visa endast fel.
+B<-f>, B<--format> I<FORMAT>
+Utdataformat. Alternativ: B<text> (standard, lättläst), B<json> (strukturerad utdata), B<github> (annoteringar för GitHub Actions).
+B<--strict>
+Behandla varningar som fel. Användbart i CI-arbetsflöden.
+B<-k>, B<--keep>
+Behåll hämtade PO-filer efter kontrollen. Som standard tas den tillfälliga katalogen bort när processen är klar.
+B<-o>, B<--output> I<KAT>
+Utdatakatalog för hämtade PO-filer. Medför B<--keep>. Användbart för arkivering eller fortsatt manuell granskning.
+B<-p>, B<--package> I<PAKET>
+Kontrollera endast angivna paket. Flaggan kan användas flera gånger: B<-p coreutils -p bash>. Övriga paket hoppas över.
+B<--no-lint>
+Hämta endast PO-filer utan att köra kontroller. Användbart tillsammans med B<-o> för att hämta filer för manuell granskning.
+B<-t>, B<--by-translator>
+Gruppera kontrollresultat efter översättare (från PO-filens Last-Translator-rubrik) i stället för efter paket. Användbart för att hitta översättare som kan behöva vägledning.
+B<-V>, B<--verbose>
+Visa detaljerat förlopp, inklusive varje fil som hämtas och kontrolleras.
+B<-h>, B<--help>
+Visa hjälpinformation och avsluta.
+B<-v>, B<--version>
+Visa versionsnummer och avsluta.
+AVSLUTNINGSSTATUS
+B<0>
+Inga fel hittades vid kontrollen.
+B<1>
+Kontrollfel hittades (eller varningar med B<--strict>).
+B<2>
+Användningsfel eller hämtningsfel.
+EXEMPEL
+Kontrollera alla svenska översättningar från Translation Project:
+tp-lint sv 
+Lista alla tillgängliga språk:
+tp-lint --list 
+Visa svensk översättningsstatistik:
+tp-lint --stats sv 
+Kontrollera endast coreutils och bash och behåll filerna:
+tp-lint sv -p coreutils -p bash --keep 
+Generera en HTML-rapport:
+tp-lint sv --report --report-format html --report-output report.html 
+Gruppera resultat per översättare:
+tp-lint sv --by-translator 
+Hämta filer utan att köra kontroller:
+tp-lint sv --no-lint -o ~/tp-sv/ 
+SE ÄVEN
+B<l10n-lint>(1), B<po-translate>(1), B<po-diff>(1)
+UPPHOVSPERSON
+Daniel Nylander E<lt>daniel@danielnylander.seE<gt>
+FEL
+Rapportera fel på: https://github.com/yeager/tp-lint/issues
+UPPHOVSRÄTT
+Copyright \(co 2026 Daniel Nylander. Licens: GPL-3.0-or-later.
+Fel vid hämtning av matris: {error}
+📊 Statistik för Translation Project
+📈 Översikt
+  Språk: {count}
+  Domäner (paket): {count}
+  Totalt antal översättningar: {count}
+  Total täckning: {pct:.1f} %
+⚠️  Språket '{lang}' hittades inte i matrisen
+   Tillgängliga: {langs}
+🔍 Statistik för: {lang}
+  Total täckning: {pct} %
+  Översatta: {count}/{total} paket
+✅ Fullständigt översatta (100 %):
+     … och {more} till
+     (inga)
+🔶 Delvisa översättningar:
+❌ Ej översatta:
+     (inga – alla paket är översatta!)
+⚠️  Domänen '{domain}' hittades inte. Menade du:
+⚠️  Domänen '{domain}' hittades inte
+🔍 Statistik för paket: {domain}
+  Översättningar: {count}/{total} språk
+✅ Fullständigt översatta (100 %): {count}
+🔶 Delvis översatta: {count}
+❌ Saknas: {count}
+🏆 {n} språk med högst täckning
+📉 {n} språk med lägst täckning
+📦 Paket med högst täckning (flest översättningar)
+🆘 Paket med lägst täckning (behöver fler översättningar)
+Rapport sparad till: {path}
+Fel vid hämtning av teamindex: {error}
+Språket '{lang}' hittades inte i Translation Project
+Fel vid hämtning av teamsidan: {error}
+Fel vid hämtning av {url}: {error}
+Fel: l10n-lint hittades inte. Installera först l10n-lint.
+positionsargument
+flaggor
+⚠️ Varning: l10n-lint hittades inte. Installera verktyget för att kunna kontrollera översättningar:
+   sudo apt install l10n-lint
+   pip install l10n-lint
+Kontrollera PO-filer från Translation Project (translationproject.org)
+Exempel:   tp-lint -l                    Lista alla tillgängliga språk   tp-lint -s                    Visa global översättningsstatistik   tp-lint -s sv                 Visa statistik för svenska   tp-lint sv                    Kontrollera alla svenska PO-filer   tp-lint -d coreutils sv       Kontrollera endast coreutils för svenska   tp-lint --no-lint sv          Endast hämtning, ingen kontroll   tp-lint -r sv --report-format html --report-output sv.html                                 Generera HTML-rapport för svenska
+Språkkod att kontrollera (t.ex. sv, de, fr)
+Lista alla tillgängliga språk
+Visa statistik (valfritt för ett specifikt språk)
+Visa statistik för ett specifikt paket/domän
+Antal objekt i topplistor (standard: 15)
+Skapa en rapport (valfritt för ett visst språk)
+Rapportformat (standard: markdown)
+Spara rapporten i en fil
+JSON-utdata (förkortning för --format json)
+Dölj mindre viktig utdata (visa endast fel)
+Utdataformat (standard: text)
+Behandla varningar som fel
+Behåll hämtade PO-filer (ta inte bort den tillfälliga katalogen)
+Utdatakatalog för hämtade PO-filer (medför --keep)
+Kontrollera endast angivna paket (flaggan kan upprepas)
+Hämta endast filer, kör inte l10n-lint
+Gruppera resultat efter översättare
+Visa detaljerat förlopp
+Visa detta hjälpmeddelande och avsluta
+Visa versionsnummer och avsluta
+⏱️ Total tid: {elapsed:.2f} s
+🔧 tp-lint {version} startar...
+   Läge: Lista språk
+Hämtar språk från Translation Project...
+Kunde inte hämta språklistan
+Tillgängliga språk ({count}):
+   Läge: Generera rapport
+   Format: {fmt}
+   Utdatafil: {file}
+Hämtar översättningsmatris...
+   Ansluter till translationproject.org/extra/matrix.html…
+   Matris inläst: {langs} språk, {domains} domäner
+   Läge: Statistik
+   Domänfilter: {domain}
+   Läge: Kontrollerar språket '{lang}'
+   Utdataformat: {fmt}
+   Strikt läge: {strict}
+   Domänfilter (via -d): {domain}
+   Paketfilter: {pkgs}
+Hämtar PO-filer för '{lang}'...
+   Ansluter till translationproject.org…
+   {count} översättare har tilldelats
+Inga PO-filer hittades för språket '{lang}'
+Inga matchande paket hittades
+Hittade {count} PO-filer
+Hämtar PO-filer…
+   Utdatakatalog: {dir}
+  [{current}/{total}] {filename}
+       Storlek: {size} byte, {elapsed:.2f} s ({speed:.1f} KB/s)
+Hämtade {count} filer
+   Hämtat totalt: {size:.1f} KB på {elapsed:.2f} s
+   Genomsnittlig hastighet: {speed:.1f} KB/s
+Inga filer hämtades
+❌ Fel: l10n-lint hittades inte. Installera det först:
+Kör l10n-lint...
+   Grupperat efter översättare: {by_translator}
+   Filer att kontrollera: {count}
+Okänd
+Resultat efter översättare:
+   Filer: {count}
+   Fel: {count}
+   Preliminära: {count}
+   Varningar: {count}
+Totalt: {files} filer, {errors} fel, {fuzzy} preliminära, {warnings} varningar
+✅ Hämtade {count} filer till {path}
+   Kör med --lint för att kontrollera om det finns några problem
+PO-filer sparade till: {path}
