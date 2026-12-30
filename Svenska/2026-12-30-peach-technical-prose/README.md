@@ -1,0 +1,1 @@
+Fyra längre tekniska beskrivningar har översatts på nytt mot källtexten. Radbrytningar och kodreferenser kontrollerade. msgfmt godkänd, l10n-lint utan fel och med tre varningar. Stavning, svlang, termbank och TM granskade. Ändringarna är lokala och väntar på Weblate.
