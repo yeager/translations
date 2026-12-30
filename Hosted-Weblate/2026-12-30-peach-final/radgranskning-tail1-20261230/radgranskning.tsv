@@ -1,0 +1,284 @@
+id	nyckel	kinesiska	engelska	svenska
+238900639	research_creator_identity_wikis.maxRequestsHelp	每站本批请求上限	Request limit per site for this batch	Anropsgräns per webbplats för den här omgången
+238900640	generate_genre_simplified.description	为已登记中文来源词生成有限简体别名；运行时不做语言转换。	Generate a limited set of Simplified Chinese aliases for registered Chinese source words; no language conversion happens at runtime.	Skapa en begränsad uppsättning förenklade kinesiska alias för registrerade kinesiska källord. Ingen språkkonvertering sker vid körning.
+238900641	generate_genre_simplified.aliasConflict	简体别名冲突：{{alias}}	Simplified alias conflict: {{alias}}	Konflikt mellan förenklade alias: {{alias}}
+238900642	generate_genre_simplified.contentConflict	内容与非内容别名冲突：{{aliases}}	Content and non-content aliases conflict: {{aliases}}	Alias för innehåll och annat än innehåll står i konflikt: {{aliases}}
+238900643	generate_genre_simplified.blockMissing	词表需要唯一的简体别名区块	The vocabulary needs exactly one simplified alias block	Ordlistan behöver exakt ett block med förenklade alias
+238900644	generate_genre_simplified.done	内容别名 {{content}} 项，非内容别名 {{excluded}} 项	{{content}} content aliases, {{excluded}} non-content aliases	{{content}} innehållsalias, {{excluded}} övriga alias
+238900645	generate_javdb_genres.description	"从同一作品的 JavDB 详情页快照与匿名接口资料生成类别 id 到详情页原词的对照。
+
+输入是 JSON Lines，每行一部作品：`type`（接口作品类型）、`api`（接口类别 `[{id, name}]`，原样顺序）、
+`html`（详情页 `?locale=zh` 的类别原词，原样顺序）。两边顺序相同，接口里同一类别可能重复。
+
+1. 去重后长度相等的作品逐位对齐；同一个 (类型, id) 对到两个原词时整项排除，交人核对。
+2. 接口多出几项、其余逐位对得上的作品，多出的那几项算「详情页不显示」的证据；至少两部作品为证、
+   从没对到过原词的才收进 `HIDDEN`。
+3. 去掉 `HIDDEN` 后长度相等的作品再对齐一轮，补上只在这些作品里出现的类别。
+"	Build the mapping from JavDB genre IDs to the original detail-page words, from detail-page snapshots and anonymous API data of the same videos. Input is JSON Lines, one video per line: `type`, `api` and `html`.	"Skapa en mappning från JavDB:s kategori-ID:n till originalorden på detaljsidorna utifrån ögonblicksbilder av detaljsidorna och anonyma API-uppgifter för samma verk.
+
+Indata är JSON Lines med ett verk per rad. `type` är verktypen från API:t, `api` är API-kategorierna `[{id, name}]` i ursprunglig ordning
+och `html` är kategoriorden från detaljsidan med `?locale=zh` i ursprunglig ordning.
+Ordningen är densamma på båda sidor, men API:t kan upprepa en kategori. 1. Ta bort dubbletter och para ihop poster position för position för verk där längderna då är lika.
+   Om samma (typ, id) motsvarar två originalord utesluts hela posten för manuell kontroll.
+2. För verk där API:t har extra poster men övriga positioner stämmer räknas de extra posterna som belägg för att kategorin inte visas på detaljsidan.
+   Lägg bara till en kategori i `HIDDEN` om minst två verk ger stöd och den aldrig har matchats mot ett originalord.
+3. Ta bort `HIDDEN` och para på nytt ihop verk med lika långa listor. Lägg till kategorier som bara förekommer i dessa verk.
+"
+238900646	generate_javdb_genres.alignedHelp	对齐样本 JSON Lines	Aligned sample JSON Lines	Matchat JSON Lines-urval
+238900647	generate_javdb_genres.blockMissing	需要唯一的 JavDB 类别区块	Exactly one JavDB genre block is required	Exakt ett JavDB-genreblock krävs
+238900648	generate_javdb_genres.done	对照 {{table}} 项，详情页不显示 {{hidden}} 项，冲突 {{conflicts}} 项，未对齐 {{skipped}} 部	{{table}} mapped, {{hidden}} hidden on detail pages, {{conflicts}} conflicts, {{skipped}} videos not aligned	{{table}} mappade poster, {{hidden}} visas inte på detaljsidorna, {{conflicts}} konflikter, {{skipped}} videor kunde inte matchas
+238900649	generate_javdb_genres.conflict	冲突 {{key}}：{{words}}	Conflict {{key}}: {{words}}	Konflikt {{key}}: {{words}}
+238900650	clear_camera_filename_codes.description	清掉账本里由相机文件名派生出来的伪番号（`VIDEO-2022`、`IMG-1734` 这类）。	Clear fake codes derived from camera file names (such as `VIDEO-2022`, `IMG-1734`) from the database.	Rensa falska koder som härletts från kamerafilnamn (som `VIDEO-2022`, `IMG-1734`) ur databasen.
+238900651	clear_camera_filename_codes.jsonHelp	机器可读输出	Machine-readable output	Maskinläsbara utdata
+238900652	clear_camera_filename_codes.clearedRow	已清除  #{{id}}  {{code}} {{name}}	Cleared  #{{id}}  {{code}} {{name}}	Rensade  #{{id}}  {{code}} {{name}}
+238900653	clear_camera_filename_codes.willClearRow	将清除  #{{id}}  {{code}} {{name}}	Would clear  #{{id}}  {{code}} {{name}}	Skulle rensa  #{{id}}  {{code}} {{name}}
+238900654	clear_camera_filename_codes.keptRow	保留    #{{id}}  {{code}} {{name}}（归属 {{owner}}）	Kept    #{{id}}  {{code}} {{name}} (owned by {{owner}})	Behöll    #{{id}}  {{code}} {{name}} (tillhör {{owner}})
+238900655	clear_camera_filename_codes.clearedSummary	已清除 {{clear}} 行，保留 {{kept}} 行；相机式番号 {{before}} → {{after}}	Cleared {{clear}} rows, kept {{kept}}; camera-style codes {{before}} → {{after}}	Rensade {{clear}} rader, behöll {{kept}}. Kamerakoder {{before}} → {{after}}
+238900656	clear_camera_filename_codes.willClearSummary	将清除 {{clear}} 行，保留 {{kept}} 行；相机式番号 {{before}} → {{after}}	Would clear {{clear}} rows, keep {{kept}}; camera-style codes {{before}} → {{after}}	Skulle rensa {{clear}} rader, behålla {{kept}}. Kamerakoder {{before}} → {{after}}
+238900657	write_reporting_config.description	"把构建环境里的公开 Sentry DSN 写成包根 `sentry.json`，Windows 与 macOS 打包共用。
+
+只读环境变量 `PEACH_SENTRY_DSN` 与 `PEACH_LIBRARY_SENTRY_DSN`，不读检出里的 `sentry.json`。
+本地构建缺 DSN 时写空值，安装后显示上传服务未配置；发行构建带 `--require`，
+缺失、格式不合法或两项指向同一 Sentry 项目都直接失败，不产出静默的安装包。
+"	Write the public Sentry DSNs from the build environment to `sentry.json` at the package root, shared by Windows and macOS packaging. Release builds pass `--require` and fail if a DSN is missing, malformed, or both point at the same Sentry project.	"Skriv offentliga Sentry-DSN:er från byggmiljön till `sentry.json` i paketroten, som delas av Windows- och macOS-paketeringen.
+Läs endast miljövariablerna `PEACH_SENTRY_DSN` och `PEACH_LIBRARY_SENTRY_DSN`, inte `sentry.json` från källkodsträdet.
+Om ett DSN saknas vid ett lokalt bygge skrivs ett tomt värde och efter installationen visas att uppladdningstjänsten inte är konfigurerad.
+Utgåvebyggen använder `--require` och misslyckas om ett värde saknas, har ogiltigt format eller om båda pekar på samma Sentry-projekt.
+ Då skapas inget installationspaket med en tyst felkonfiguration.
+"
+238900658	write_reporting_config.missingVariables	发行构建缺少 CI 变量：{{names}}	The release build is missing CI variables: {{names}}	Utgåvebygget saknar CI-variabler: {{names}}
+238900659	write_reporting_config.badDsn	PEACH_SENTRY_DSN 不是 Sentry 托管服务的公开 DSN	PEACH_SENTRY_DSN is not a public DSN of the hosted Sentry service	PEACH_SENTRY_DSN är inte en offentlig DSN för Sentrys värdtjänst
+238900660	write_reporting_config.badLibraryDsn	PEACH_LIBRARY_SENTRY_DSN 不是公开 DSN，或与错误诊断指向同一 Sentry 项目	PEACH_LIBRARY_SENTRY_DSN is not a public DSN, or it points at the same Sentry project as error diagnostics	PEACH_LIBRARY_SENTRY_DSN är inte en offentlig DSN eller pekar på samma Sentry-projekt som feldiagnostiken
+238900661	write_reporting_config.badPosthog	请同时提供有效的 POSTHOG_PROJECT_TOKEN 和 PostHog Cloud 接收地址 POSTHOG_HOST	Configure both a valid POSTHOG_PROJECT_TOKEN and a PostHog Cloud ingestion URL in POSTHOG_HOST	Konfigurera både en giltig POSTHOG_PROJECT_TOKEN och en PostHog Cloud-URL för inläsning i POSTHOG_HOST
+238900662	write_reporting_config.requireHelp	发行构建：两项 DSN 必须齐全且合法	Release build: both DSNs must be present and valid	Utgåvebygge: båda DSN:erna måste finnas och vara giltiga
+238900663	scrub_avatar_watermarks.description	头像去水印	Remove watermarks from avatars	Ta bort vattenstämplar från avatarer
+238900664	scrub_avatar_watermarks.marksHelp	人工确认或补写的框，CSV，列 file,x,y,w,h	Manually confirmed or added boxes, CSV with columns file,x,y,w,h	Manuellt bekräftade eller tillagda rutor, CSV med kolumnerna file,x,y,w,h
+238900665	scrub_avatar_watermarks.modelHelp	文字检测模型，默认按固定 URL 取	Text detection model; fetched from a fixed URL by default	Textdetekteringsmodell. Hämtas som standard från en fast URL.
+238900666	scrub_avatar_watermarks.forceHelp	已经处理过的也重新处理	Process again even if already processed	Bearbeta igen även om det redan är gjort
+238900667	scrub_avatar_watermarks.applyHelp	真的写盘	Actually write to disk	Skriv till disk på riktigt
+238900668	demo_portraits.tooLarge	{{name}} 的图超过 {{limit}} 字节，取错了东西	The image for {{name}} is larger than {{limit}} bytes; the wrong thing was fetched	Bilden för {{name}} är större än {{limit}} byte. Fel sak hämtades.
+238900669	demo_portraits.digestMismatch	{{name}} 的图与清单对不上：清单 {{expected}}，取到 {{actual}}。图库换了这一张，重新人工看过再更新清单。	The image for {{name}} does not match the manifest: expected {{expected}}, got {{actual}}. The gallery replaced this image; review it again by hand before updating the manifest.	Bilden för {{name}} matchar inte manifestet. Förväntade {{expected}}, fick {{actual}}. Galleriet ersatte bilden. Granska den manuellt igen innan manifestet uppdateras.
+238900670	make_macos_icon.description	生成 macOS 风格的 .icns 图标	Generate a macOS-style .icns icon	Skapa en ikon i macOS-formatet .icns
+238900671	make_macos_icon.sourceMissing	找不到源图：{{source}}	Source image not found: {{source}}	Källbilden hittades inte: {{source}}
+238900672	make_macos_icon.done	已生成 {{output}}（{{size}} KB）	Generated {{output}} ({{size}} KB)	Skapade {{output}} ({{size}} KB)
+238900673	normalize_studio_logos.description	把已安装的厂牌 Logo 归一成不透明方图	Normalize installed studio logos to opaque square images	Normalisera installerade studiologotyper till ogenomskinliga kvadratiska bilder
+238900674	normalize_studio_logos.backupInsideRoot	备份目录必须在 Logo 目录之外	The backup directory must be outside the logo directory	Säkerhetskopiekatalogen måste ligga utanför logotypkatalogen
+238900675	normalize_studio_logos.backupHelp	原图备份目录；--apply 必需	Backup directory for original images; required with --apply	Säkerhetskopiekatalog för originalbilder. Krävs med --apply.
+238900676	quarantine_javdb_covers.description	将有 JavDB 来源证据的封面移入可恢复备份区，正式封面目录只保留合格图源。	Move covers with JavDB source evidence into a recoverable backup area, keeping only covers from qualified sources in the cover directory.	Flytta omslag med underlag från JavDB till en återställbar säkerhetskopia. Behåll bara omslag från godkända källor i omslagskatalogen.
+238900677	quarantine_javdb_covers.reportOutsideReview	备份区必须位于当前 Peach 数据目录的 review 内	The backup area must be inside review in the current Peach data directory	Säkerhetskopieringsområdet måste ligga under review i den aktuella Peach-datakatalogen
+238900678	upgrade_audited_covers.description	按核查清单重探官方高清候选，逐番号保留备份和处理结果。	Re-check official high-resolution candidates from the audit list, keeping a backup and result for each code.	Kontrollera officiella högupplösta kandidater från granskningslistan igen och behåll en säkerhetskopia och ett resultat per kod.
+238900679	upgrade_audited_covers.liveHelp	通过现有官方链在线补查，无需已有快照	Look up online through the existing official chain; no existing snapshot needed	Slå upp via den befintliga officiella kedjan på nätet. Ingen befintlig ögonblicksbild behövs.
+238900680	judge_cover_portraits.description	取 DMM 配套竖版图，给已装的封面补判是不是封套，独立海报装成竖版正封。	Fetch the matching DMM portrait to re-judge whether installed covers are sleeves, installing separately designed posters as the front image.	Hämta motsvarande stående DMM-bild för att bedöma om de installerade bilderna visar hela omslaget. Installera fristående affischer som stående framsidesbilder.
+238900681	judge_cover_portraits.allHelp	标准封套比例上已找到折痕的也一起补判	Also re-judge standard-ratio sleeves whose fold was already found	Bedöm även omslagsbilder med standardproportioner där vikningen redan har hittats
+238900682	judge_cover_portraits.coversHelp	改判这个目录里的封面（默认是数据根的 generated/covers），先在副本上试用	Judge the covers in this directory instead of the data root's generated/covers, e.g. a copy for a trial run	Bedöm omslagen i den här katalogen på nytt. Som standard används generated/covers under dataroten. Prova först på en kopia.
+238900683	sync_brand_marks.description	把本机已取得的厂牌标识收进 `resources/marks/`，随仓库分发（ADR-0026）。	Copy the label marks already on this device into `resources/marks/` so they ship with the repository (ADR-0026).	Kopiera etiketternas märken som redan finns på enheten till `resources/marks/` så att de följer med kodförrådet (ADR-0026).
+238900705	apply_entity_identity_research.description	身份来源分类与出演署名衔接	Classify identity sources and link them to cast credits	Klassificera identitetskällor och länka dem till angivna medverkande
+238900706	apply_entity_identity_research.previewNeeds	预览需要 --findings 和 --plan	Preview needs --findings and --plan	Förhandsvisning kräver --findings och --plan
+238900707	apply_entity_identity_research.applyNeeds	写入需要 --backup --manifest 和 --plan 或 --restore	Writing needs --backup, --manifest, and --plan or --restore	Skrivning kräver --backup, --manifest och --plan eller --restore
+238900708	apply_entity_identity_research.manifestExists	回执路径已经存在	The manifest path already exists	Sökvägen till manifestet finns redan
+238900709	apply_entity_identity_research.planDigestMismatch	计划摘要不匹配	Plan digest does not match	Planens kontrollsumma matchar inte
+238900710	apply_entity_identity_research.integrityFailed	账本完整性检查未通过	Database integrity check failed	Databasens integritetskontroll misslyckades
+238900711	apply_entity_identity_research.writeChangedIntegrity	身份写入产生了完整性或外键变化	The identity write changed integrity or foreign key results	Identitetsskrivningen ändrade resultatet av integritetskontrollen eller kontrollen av främmande nycklar
+238900746	audit_code_creators.description	清理被投影成创作者的番号目录名	Clean up code directory names projected as creators	Rensa kodkatalognamn som tolkats som kreatörer
+238900747	audit_code_creators.applyHelp	写 ledger；默认只出 CSV	Write the ledger; by default only writes the CSV	Skriv till huvudregistret. Som standard skrivs bara CSV:n.
+238900748	audit_code_creators.backupHelp	--apply 必需：写库前的 SQLite 备份路径	Required with --apply: SQLite backup path taken before writing	Krävs med --apply: sökväg till SQLite-säkerhetskopia före skrivning
+238900749	audit_code_creators.applyNeedsBackup	--apply 必须同时给 --backup	--apply requires --backup	--apply kräver --backup
+238900750	audit_code_creators.matched	命中番号形态的创作者 {{count}} 个	Creators shaped like codes: {{count}}	Kreatörer som liknar koder: {{count}}
+238900751	audit_code_creators.verdicts	  判定分布： {{counts}}	  Verdicts: {{counts}}	  Bedömningar: {{counts}}
+238900752	audit_code_creators.backedUp	已备份 → {{path}}	Backed up → {{path}}	Säkerhetskopierade → {{path}}
+238900753	audit_code_creators.written	已写入：删创作者关系 {{links}} 条、删实体 {{entities}} 个、补 code {{codes}} 条、清扁平字段 {{flat}} 条	Written: removed {{links}} creator links and {{entities}} entities, filled {{codes}} codes, cleared {{flat}} flat fields	Skrev: tog bort {{links}} kreatörslänkar och {{entities}} entiteter, fyllde i {{codes}} koder, tömde {{flat}} platta fält
+238900754	audit_code_creators.reviewCsv	复核 CSV → {{path}}	Review CSV → {{path}}	Gransknings-CSV → {{path}}
+238900755	audit_code_creators.previewOnly	这是预览：未写 ledger。确认后再加 --apply --backup。	Preview only: ledger not written. Add --apply --backup once confirmed.	Bara förhandsvisning. Huvudregistret skrevs inte. Lägg till --apply --backup när det är bekräftat.
+238900756	audit_cover_artwork.applyHelp	备份并更新可重建的取景边车	Back up and update the rebuildable crop sidecars	Säkerhetskopiera och uppdatera de sidofiler med inramningsdata som kan återskapas
+238900757	audit_cover_artwork.refreshFacesHelp	按当前人脸算法重算过期缓存	Recompute stale face caches with the current face algorithm	Beräkna om inaktuella ansiktscachefiler med den aktuella ansiktsalgoritmen
+238900758	audit_cover_artwork.description	逐张核对封面尺寸、来源、版次、人脸与正封框，保存可重放的核查清单。	Check each cover's size, source, edition, face, and front-cover box one by one, and save a replayable audit list.	Kontrollera varje omslags storlek, källa, utgåva, ansikte och framsidesruta och spara en granskningslista som kan spelas upp igen.
+238900796	audit_fc2_similarity.evidenceHelp	所有跨号证据；库外 counterpart 留在这里，不占 /review	All cross-code evidence; counterparts outside the library stay here and do not use /review	Allt underlag mellan koder. Motparter utanför biblioteket stannar här och använder inte /review.
+238900797	audit_fc2_similarity.failed	FC2 相似候选失败：{{error}}	FC2 similarity candidates failed: {{error}}	Kunde inte ta fram likhetskandidater för FC2: {{error}}
+238900798	audit_fc2_similarity.healthReport	健康报告 → {{path}}	Health report → {{path}}	Hälsorapport → {{path}}
+238900799	audit_fc2_similarity.candidates	FC2 跨号候选 {{count}} 条 → {{path}}	FC2 cross-code candidates: {{count}} → {{path}}	FC2-kandidater mellan koder: {{count}} → {{path}}
+238900800	audit_fc2_similarity.evidence	全部跨号证据 {{count}} 条 → {{path}}	All cross-code evidence: {{count}} → {{path}}	Allt underlag mellan koder: {{count}} → {{path}}
+238900801	audit_fc2_similarity.sourceHealth	来源健康 → {{path}}	Source health → {{path}}	Källornas status → {{path}}
+238900802	audit_fc2_similarity.candidatesOnly	只生成候选：未修改 ledger、番号、资产关系或复核决定。	Candidates only: ledger, codes, item relations and review decisions are unchanged.	Bara kandidater. Huvudregistret, koderna, objektrelationerna och granskningsbesluten är oförändrade.
+238900803	audit_fc2_similarity.description	"把现有 FC2 评论收获与只读 ledger 媒体事实合成跨号相似候选。
+
+不联网、不调用第三方 organizer，不依赖 FC2-Leak-Detector/JavSP。输入只复用 Peach 已有的
+fc2-comment-harvest、fc2-candidate-log 和 ledger；输出候选与健康 CSV，不改番号、不合并资产、
+不写 review_decision。
+"	"Combine existing FC2 comment harvests with read-only media facts from the database into cross-code similarity candidates.
+
+No network access, no third-party organizer calls, and no dependency on FC2-Leak-Detector/JavSP. Inputs reuse only
+Peach's existing fc2-comment-harvest, fc2-candidate-log, and database; outputs are candidate and health CSVs, without
+changing codes, merging assets, or writing review_decision.
+"	"Kombinera befintliga FC2-kommentarer med skrivskyddade mediefakta från databasen till likhetskandidater mellan koder.
+
+Ingen nätverksåtkomst, inga externa organisatörsanrop och inget beroende av FC2-Leak-Detector/JavSP. Indata återanvänder bara
+Peachs befintliga fc2-comment-harvest, fc2-candidate-log och databas. Utdata är kandidat- och hälsorapporter i CSV utan att
+ändra koder, slå ihop tillgångar eller skriva review_decision.
+"
+238900831	audit_scraped_identity.description	重判已落库刮削归属的来源身份；只读，只出复核 CSV	Recheck the source identity of scraped credits already in the database; read-only, writes a review CSV only	Kontrollera källidentiteten för redan lagrade, insamlade angivelser på nytt. Endast läsning och en gransknings-CSV.
+238900832	audit_scraped_identity.unrecognized	认不出所查番号的归属行：{{tiers}}	Credits whose source does not match the requested code: {{tiers}}	Angivelser vars källa inte matchar den begärda koden: {{tiers}}
+238900833	audit_scraped_identity.none	无	none	inga
+238900834	audit_scraped_identity.row	  {{tier}} {{code}} 查 {{review}} → {{source}}：资产 {{count}} 条	  {{tier}} {{code}} looked up as {{review}} → {{source}}: {{count}} items	  {{tier}} {{code}} uppslagen som {{review}} → {{source}}: {{count}} objekt
+238900835	audit_scraped_identity.reviewCsv	复核 CSV → {{path}}	Review CSV → {{path}}	Gransknings-CSV → {{path}}
+238900836	audit_video_endcards.offsetsNotSeconds	抽帧偏移必须是逗号分隔的秒数	Frame offsets must be comma-separated seconds	Bildrutornas tidsförskjutningar måste anges som kommaseparerade sekunder
+238900837	audit_video_endcards.offsetsNotPositive	抽帧偏移必须全部大于 0	All frame offsets must be greater than 0	Alla bildrutornas tidsförskjutningar måste vara större än 0
+238900838	audit_video_endcards.needsTarget	必须点名 --asset，或给正数 --limit 才会启动	Name an --asset or give a positive --limit to start	Ange ett --asset eller ett positivt --limit för att starta
+238900839	audit_video_endcards.failed	首尾帧审计失败：{{error}}	Opening and ending frame audit failed: {{error}}	Granskningen av första och sista bildrutorna misslyckades: {{error}}
+238900840	audit_video_endcards.healthReport	健康报告 → {{path}}	Health report → {{path}}	Hälsorapport → {{path}}
+238900841	audit_video_endcards.candidates	首尾帧候选 {{count}} 条 → {{path}}	Opening and ending frame candidates: {{count}} → {{path}}	Kandidater från första och sista bildrutorna: {{count}} → {{path}}
+238900842	audit_video_endcards.sourceHealth	来源健康 → {{path}}	Source health → {{path}}	Källornas status → {{path}}
+238900843	audit_video_endcards.candidatesOnly	只生成候选：未修改 ledger、quality goal、媒体文件或复核决定。	Candidates only: ledger, quality goal, media files and review decisions are unchanged.	Bara kandidater. Huvudregistret, kvalitetsmålet, mediefilerna och granskningsbesluten är oförändrade.
+238900844	audit_video_endcards.description	"只读抽取视频首尾帧并生成片尾出处/不完整版候选。
+
+帧和 OCR sidecar 只写 generated/endcard-evidence；ledger、媒体文件、quality goal 与复核决定
+都不写。默认必须点名 --asset 或给正数 --limit，避免无意启动全库云盘批处理。
+"	"Read-only extraction of the first and last frames of videos to generate end-card source / incomplete-version candidates.
+
+Frames and OCR sidecars are written only to generated/endcard-evidence; the database, media files, quality goals, and
+review decisions are never written. By default you must name an --asset or give a positive --limit, to avoid
+accidentally starting a library-wide cloud-drive batch.
+"	"Skrivskyddad extraktion av videors första och sista bildrutor för kandidater om slutbildens källa och ofullständiga versioner.
+
+Bildrutor och OCR-sidofiler skrivs bara till generated/endcard-evidence. Databasen, mediefilerna, kvalitetsmålen och
+granskningsbesluten skrivs aldrig. Som standard måste du ange --asset eller ett positivt --limit för att undvika
+att av misstag starta en molnkörning för hela biblioteket.
+"
+238900857	dedupe_entity_links.sameDestination	与 {{link}} 同一个去处	Same destination as {{link}}	Samma mål som {{link}}
+238900858	dedupe_entity_links.outHelp	把逐条判定写成 CSV 复核产物	Write each verdict to a review CSV	Skriv varje bedömning till en gransknings-CSV
+238900859	dedupe_entity_links.summary	重复组 {{groups}}，多余链接 {{doomed}}	Duplicate groups {{groups}}, extra links {{doomed}}	Dubblettgrupper {{groups}}, extra länkar {{doomed}}
+238900860	dedupe_entity_links.deleteRow	  删 {{link}} {{entity}}  {{url}}	  delete {{link}} {{entity}}  {{url}}	  radera {{link}} {{entity}}  {{url}}
+238900861	dedupe_entity_links.dryRun	dry-run：没有写入。加 --apply --backup <路径> 才真的删。	dry-run: nothing written. Add --apply --backup <path> to delete.	Provkörning, inget skrevs. Lägg till --apply --backup <path> för att radera.
+238900862	dedupe_entity_links.removed	删除 {{count}} 条	Deleted {{count}}	Raderade {{count}}
+238900863	dedupe_entity_links.description	"把同一条实体上指向同一个去处的链接合并成一条。
+
+`entity_link` 的 `UNIQUE(entity_id,url)` 只认字面，而同一个去处有很多种写法：
+
+    http://kawakami-yuu.livedoor.biz      http://kawakami-yuu.livedoor.biz/
+    https://x.com/yu_kinao               https://x.com/yu_kinao/status/1221041995415580672
+    …/talent/%e6%b6%bc%e6%a3%ae…/        …/talent/%E6%B6%BC%E6%A3%AE…/
+
+第一组差一个斜杠，第二组是同一个账号的主页和它的一条推文，第三组只差百分号转义的
+大小写。三组在资料页上都是并排两枚一模一样的图标，点下去到同一个人那里。采集器还在
+跑，所以这不是一次性清理：不同来源对同一个账号的写法本来就不同，这条路要留着复用。
+
+判据分两种，因为「同一个去处」在社媒和普通网站上不是一回事：
+  * 社媒按账号算。平台加 handle 就是身份，路径后面挂什么（status、photo、媒体页）
+    都还是同一个人的账号。
+  * 其余按主机加路径算，路径末尾的斜杠不算差别。查询串和片段照算——`?id=3` 换一个
+    值多半就是另一个页面。
+
+路径先解回字节再比：`%E6` 和 `%e6` 是同一个字节，而日文艺人页的路径整段都是转义的
+假名，两个来源各按自己的习惯写大小写。解成字节而不是文字，是因为路径不保证是 UTF-8。
+
+同组保留 URL 最短的那条：最短的就是账号主页或站点根，也就是点进去最有用的那个。
+
+默认 dry-run。`--apply` 必须同时给 `--backup`：这是真实账本写入。
+"	"Merge links on the same entity that point to the same destination into one.
+
+The `UNIQUE(entity_id,url)` constraint on `entity_link` compares only literal strings, but the same destination can
+be written many ways:
+
+    http://kawakami-yuu.livedoor.biz      http://kawakami-yuu.livedoor.biz/
+    https://x.com/yu_kinao               https://x.com/yu_kinao/status/1221041995415580672
+    …/talent/%e6%b6%bc%e6%a3%ae…/        …/talent/%E6%B6%BC%E6%A3%AE…/
+
+The first pair differs by a slash, the second is an account's profile and one of its posts, and the third differs
+only in the case of percent escapes. On the profile page, each pair shows up as two identical icons side by side
+that lead to the same person. The fetchers are still running, so this is not a one-off cleanup: different sources
+naturally write the same account differently, and this path has to stay reusable.
+
+There are two criteria, because ""the same destination"" means different things for social media and ordinary
+websites:
+  * Social media is compared by account. Platform plus handle is the identity; whatever follows in the path
+    (status, photo, media pages) is still the same person's account.
+  * Everything else is compared by host plus path, ignoring a trailing slash. Query strings and fragments still
+    count: changing the value of `?id=3` usually means a different page.
+
+Paths are decoded back to bytes before comparing: `%E6` and `%e6` are the same byte, and the paths of Japanese
+performer pages are entirely escaped kana, with each source using its own case convention. They are decoded to
+bytes rather than text because paths are not guaranteed to be UTF-8.
+
+Within each group, the link with the shortest URL is kept: the shortest is the account profile or site root, which
+is the most useful one to open.
+
+Dry-run by default. `--apply` requires `--backup` as well: this is a real database write.
+"	"Slå ihop länkar på samma entitet som pekar på samma mål.
+
+Begränsningen `UNIQUE(entity_id,url)` på `entity_link` jämför bara bokstavliga strängar, men samma mål kan
+skrivas på många sätt:
+
+    http://kawakami-yuu.livedoor.biz      http://kawakami-yuu.livedoor.biz/
+    https://x.com/yu_kinao               https://x.com/yu_kinao/status/1221041995415580672
+    …/talent/%e6%b6%bc%e6%a3%ae…/        …/talent/%E6%B6%BC%E6%A3%AE…/
+
+Det första paret skiljer sig med ett snedstreck, det andra är en kontoprofil och ett av dess inlägg, och det tredje skiljer sig
+bara i procentkodningens skiftläge. På profilsidan visas varje par som två identiska ikoner bredvid varandra
+som leder till samma person. Hämtarna kör fortfarande, så detta är en återkommande rensning. Olika källor
+skriver naturligt samma konto på olika sätt och funktionen måste kunna återanvändas.
+
+Det finns två kriterier eftersom ”samma mål” betyder olika saker för sociala medier och vanliga
+webbplatser:
+  * Sociala medier jämförs per konto. Plattform plus kontonamn är identiteten. Det som följer i sökvägen
+    (status-, foto- och mediasidor) tillhör fortfarande samma persons konto.
+  * Allt annat jämförs efter värd och sökväg, utan avslutande snedstreck. Frågesträngar och
+fragment räknas fortfarande. En ändring av värdet i `?id=3` betyder vanligen en annan sida.
+
+Sökvägar avkodas till byte före jämförelsen. `%E6` och `%e6` är samma byte, och sökvägarna till japanska
+medverkandesidor består helt av kodad kana, där varje källa använder sitt eget skiftläge. De avkodas till
+byte i stället för text eftersom sökvägar inte måste vara UTF-8.
+
+I varje grupp behålls länken med kortast URL. Den kortaste är kontoprofilen eller webbplatsroten, som
+är mest användbar att öppna.
+
+Som standard görs en provkörning. `--apply` kräver även `--backup` eftersom detta skriver till den verkliga databasen.
+"
+238900971	repair_company_profile_landing.batchPrefix	--batch 必须以 {{source}}@ 开头	--batch must start with {{source}}@	--batch måste börja med {{source}}@
+238900972	repair_company_profile_landing.dropAlias	 - 删别名   {{entity}} {{alias}}	 - drop alias {{entity}} {{alias}}	 - ta bort alias {{entity}} {{alias}}
+238900973	repair_company_profile_landing.dropLink	 - 删链接   {{entity}} {{url}}	 - drop link  {{entity}} {{url}}	 - ta bort länk  {{entity}} {{url}}
+238900974	repair_company_profile_landing.description	"存量修正：公司资料批次里没有代码判据的结论（ADR-0052 第一条）。
+
+公司资料落库只认 `company_profiles` 的通用判据。这里按采集清单记下的原始页面缓存重放一遍
+判据，把指定批次写下的内容改到判据下的样子：
+
+- 公司资料格：重放得出同一个值的保持 observed，原文换成重放得出的那一句；得不出的降为
+  `candidate`，记下原因，不进入显示契约，等人复核。
+- 别名与链接：采集器不产出公司别名和链接，这一批写下的全部删掉，原值记进回执。
+
+默认只列计划（只读打开账本）；`--apply` 必须同时给 `--backup`。
+
+    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <复核目录>/company-profile-observed-plan.json --output <回执.json>
+"	"Backfill fix: conclusions without code criteria in company profile batches (ADR-0052, first rule).
+
+Company profile writes accept only the generic criteria of `company_profiles`. This script replays
+the criteria against the original page cache recorded in the fetch manifest, and brings what the
+specified batch wrote in line with the criteria:
+
+- Company profile cells: those whose replay yields the same value stay observed, with the source
+  text replaced by the sentence the replay produced; those it cannot reproduce are downgraded to
+  `candidate` with the reason recorded, kept out of the display contract, and left for human review.
+- Aliases and links: the fetcher does not produce company aliases or links, so everything this batch
+  wrote is deleted, with the original values recorded in the receipt.
+
+By default it only lists the plan (opening the database read-only); `--apply` requires `--backup` as
+well.
+
+    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <review-dir>/company-profile-observed-plan.json --output <receipt.json>
+"	"Efterhandsrättning: slutsatser utan kodkriterier i företagsprofilomgångar (ADR-0052, första regeln).
+
+Företagsprofiler får bara skrivas med de generella kriterierna i `company_profiles`. Skriptet kör om
+kriterierna mot den ursprungliga sidcachen i hämtningsmanifestet och anpassar den angivna omgångens
+värden till kriterierna:
+
+- Företagsprofilceller som ger samma värde vid omkörning förblir observerade, med källtexten
+ersatt av meningen från omkörningen. De som inte kan återskapas blir `candidate` med
+skäl registrerat, hålls utanför visningskontraktet och lämnas för manuell granskning.
+- Alias och länkar: hämtaren skapar inga företagsalias eller länkar, så allt som omgången
+skrev raderas, med originalvärdena sparade i kvittot.
+
+Som standard listas bara planen och databasen öppnas skrivskyddat. `--apply` kräver även
+`--backup`.
+
+    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <review-dir>/company-profile-observed-plan.json --output <receipt.json>
+"
+238900975	repair_duplicate_tags.description	整理登记同义词与字符差异造成的重复标签	Merge duplicate tags caused by known synonyms and character variants	Slå ihop dubbla taggar som orsakats av kända synonymer och teckenvarianter
+238900976	repair_duplicate_tags.planned	重复标签 {{groups}} 组，涉及 {{assets}} 个资源；复核 CSV：{{csv}}	{{groups}} duplicate tag groups across {{assets}} items; review CSV: {{csv}}	{{groups}} grupper med dubbla taggar över {{assets}} objekt. Gransknings-CSV: {{csv}}
