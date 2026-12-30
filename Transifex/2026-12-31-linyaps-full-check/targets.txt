@@ -1,0 +1,252 @@
+Autentisering krävs för att installera paket
+Installera paket
+Autentisering krävs för att uppdatera paket
+Uppdatera paket
+Autentisering krävs för att avinstallera paket
+Avinstallera paket
+Autentisering krävs för att installera paket från lokala filer
+Installera paket från lokala filer
+Autentisering krävs för att rensa paketcachen
+Rensa paketcache
+Autentisering krävs för att ändra pakethanterarens konfiguration
+Ändra pakethanterarens konfiguration
+Felsökningsläget är aktiverat. Anslut från en annan terminal med gdb:
+Felsökningsläget är aktiverat. Anslut från en annan terminal med:
+Genererat gdb-anslutningsskript:
+Basen {} saknar utvecklingsmodulen. Den installeras nu.
+{} är inte en vanlig fil. En .layer- eller .uab-fil förväntades.
+Filformatet {} stöds inte. En .layer- eller .uab-fil förväntades.
+Paketfilen {} finns inte.
+Programmet {} är inte installerat.
+{} är inte ett program.
+Installera först programmet för att kunna installera modulen.
+Modulen är redan installerad.
+Modulen hittades inte i fjärrförrådet.
+Programmet är redan installerat
+Programmet {} finns inte i fjärrförrådet.
+Det går inte att ange en version när en modul installeras.
+Den senaste versionen är installerad. Använd ”ll-cli install {} --force” om du vill ersätta den
+Installation misslyckades
+Programmet körs just nu och kan inte avinstalleras. Stäng programmet och försök igen.
+Programmet är inte installerat.
+Flera versioner av paketet är installerade. Ange en version att avinstallera: {}
+Basen eller körmiljön kan inte avinstalleras. Använd ”ll-cli prune”.
+Avinstallation misslyckades
+Uppgradering misslyckades
+Nätverksanslutningen misslyckades. Gör följande: 1. Kontrollera internetanslutningen 2. Kontrollera eventuella proxyinställningar
+Paketet hittades inte
+Åtgärden avbröts
+Åtkomst nekad. Autentisering krävs
+Indataparametern är tom. Ange i stället en giltig parameter
+Kör ett program
+Ange program-ID
+Användning: ll-cli run [FLAGGOR] APP [KOMMANDO...]   Exempel: # kör program efter program-ID ll-cli run org.deepin.demo # kör kommandon i behållaren i stället för att köra programmet ll-cli run org.deepin.demo bash ll-cli run org.deepin.demo -- bash ll-cli run org.deepin.demo -- bash -x /sökväg/till/bash/script
+Vidarebefordra fil till program som körs i en sandlåda
+Skicka URL till program som körs i en sandlåda
+Ange miljövariabler för programmet
+Indataparametern är ogiltig. Ange i stället en giltig parameter
+Ange den bas som används för att köra programmet
+Ange den körmiljö som programmet använder
+Ange arbetskatalogen där programmet körs
+Ange tilläggsmoduler som programmet använder
+Aktivera eller inaktivera integration med xdg-desktop-portal i sandlådan
+Aktivera montering av PipeWire-socketen i sandlådan
+Aktivera montering av AT-SPI-socketen i sandlådan
+JSON-sträng för körkontext
+Kör programmet i privilegierat läge
+Lägg till behörigheter för programmet
+CDI-specifikationskatalog
+Lägg till CDI-enheter
+Lägg till enhetsalternativ
+Ange behållarinstansens namn för återanvändning eller identifiering
+Kör programmet med gdbserver
+Ange gdbserverns lyssningsadress
+Ange debuginfod-URL:er för felsökning
+Ange katalogen som gdb använder för att läsa in felsökningssymboler
+Kör kommandon i en behållare som körs
+Lista program som körs
+Förkorta inte behållar-ID:n
+Användning: ll-cli ps [ALTERNATIV]
+Gå in i namnrymden där programmet körs
+Ange programmets körande instans (den visas av kommandot ps)
+Ange arbetskatalog
+Stoppa program som körs
+Användning: ll-cli kill [ALTERNATIV] APP
+Ange signalen som ska skickas till programmet
+Ange det körande programmet
+Installerar ett program eller en körmiljö
+Användning: ll-cli install [ALTERNATIV] APP  Exempel: # installera program med program-ID ll-cli install org.deepin.demo # installera program med ett Linyaps-lagerpaket ll-cli install ./demo_0.0.0.1_x86_64_binary.layer # installera program med ett Linyaps-UAB-paket ll-cli install ./demo_x86_64_0.0.0.1_main.uab # installera angiven modul för program-ID ll-cli install org.deepin.demo --module=binary # installera angiven version av program-ID ll-cli install org.deepin.demo/0.0.0.1 # installera program med detaljerad referens ll-cli install stable:org.deepin.demo/0.0.0.1/x86_64     
+Ange program-ID. Det kan även vara en .uab- eller .layer-fil
+Installera en angiven modul
+Installera från ett visst förråd
+Tvinga installation av programmet
+Svara ja automatiskt på alla frågor
+Ta inte bort oanvända beroenden automatiskt
+Avinstallera programmet eller körmiljöerna
+Användning: ll-cli uninstall [ALTERNATIV] APP
+Ange program-ID
+Avinstallera en angiven modul
+Tvinga avinstallation av basen eller körmiljön
+Ta bort alla oanvända moduler
+Avinstallera alla moduler
+Uppgradera programmet eller körmiljöerna
+Användning: ll-cli upgrade [ALTERNATIV] [APP]
+Ange program-ID. Om det inte anges uppgraderas alla program
+Uppgradera endast programmets beroenden
+Sök i fjärrförrådet efter program och körmiljöer vars namn innehåller den angivna texten
+Användning: ll-cli search [ALTERNATIV] NYCKELORD  Exempel: # sök efter program, baser eller körmiljöer i fjärrförrådet med nyckelord ll-cli search org.deepin.demo # sök efter alla program i fjärrförrådet ll-cli search . # sök efter alla baser i fjärrförrådet ll-cli search . --type=base # sök efter alla körmiljöer i fjärrförrådet ll-cli search . --type=runtime
+Ange nyckelorden
+Filtrera resultat efter angiven typ: ”runtime”, ”base”, ”app” eller ”all”
+Ange förrådet
+Inkludera utvecklingsprogram i resultatet
+Visa alla versioner av program, baser eller körmiljöer
+Lista installerade program, baser eller körmiljöer
+Användning: ll-cli list [ALTERNATIV]  Exempel: # visa installerade program, baser eller körmiljöer ll-cli list # visa installerade baser ll-cli list --type=base # visa installerade körmiljöer ll-cli list --type=runtime # visa senaste versionen av installerade program ll-cli list --upgradable 
+Visa de senaste tillgängliga versionerna av installerade program, baser eller körmiljöer
+Visa installerade modulstorlekar och förrådets verkliga storlek
+Användning: ll-cli analyze size [ALTERNATIV]  Exempel: # visa installerade modulstorlekar ll-cli analyze size 
+Sortera resultat efter angivet fält: ”actual”, ”logical”, ”exclusive”, ”shared” eller ”id”
+Sortera i stigande ordning
+Analysera installerade program
+Användning: ll-cli analyze DELKOMMANDO [ALTERNATIV]
+Visa beroendeträd för installerade program
+Användning: ll-cli analyze depends [APP]  Exempel: # visa beroendeträdet för alla installerade program ll-cli analyze depends # visa beroendeträdet för ett installerat program ll-cli analyze depends org.deepin.demo 
+Ange installerat program-ID
+Visa information om installerade program eller körmiljöer
+Användning: ll-cli info [ALTERNATIV] APP
+Ange program-ID. Det kan även vara en .layer-fil
+Visa exporterade filer för installerat program
+Användning: ll-cli content [ALTERNATIV] APP
+Ta bort oanvänd bas eller körmiljö
+Användning: ll-cli prune [ALTERNATIV]
+Visa information om det installerade programmet
+Användning: ll-cli inspect DELKOMMANDO [ALTERNATIV]
+Visa datakatalogen (bundle) för det installerade eller körande programmet
+Användning: ll-cli inspect dir [ALTERNATIV] APP
+Ange program-ID. Det kan även vara en referens
+Ange katalogtypen (layer eller bundle). Standardtypen är layer
+Ange modultypen (binary eller develop). Fungerar bara om typen är layer
+linyaps CLI Ett kommandoradsprogram för att köra och hantera program och körmiljöer 
+Skriv ut detta hjälpmeddelande och avsluta
+Visa all hjälp
+Användning: ll-cli [ALTERNATIV] [DELKOMMANDO]
+Om du stöter på problem när du använder programmet, kan du rapportera fel till Linyaps-teamet i projektets felhanterare: https://github.com/OpenAtom-Linyaps/linyaps/issues
+Visa version
+Använd direktanslutning via D-Bus när D-Bus-tjänsten inte är tillgänglig
+Använd JSON-format för resultatet
+Visa felsökningsinformation. Upprepa för att aktivera anropsspårning
+Visa ingen förloppsinformation
+Hantera installerade program och körmiljöer
+Hantera program som körs
+Sök efter program och körmiljöer
+Hantera fjärrförråd
+Linyaps CLI-version 
+ID
+Namn
+Version
+Kanal
+Modul
+Beskrivning
+Inga paket hittades i fjärrförrådet.
+Förråd
+Inga containrar körs.
+Program
+Behållar-ID
+PID
+URL
+Alias
+Prioritet
+Inga program kan uppdateras.
+Installerad
+Ny
+Exklusiv
+Delad
+Logisk
+Faktisk
+Beräknad total logisk storlek: 
+Exklusiv: 
+Delad: 
+Beräknad faktisk total storlek: 
+Förrådets faktiska storlek: 
+Linyaps byggverktyg för kommandoraden Ett kommandoradsprogram för att bygga Linyaps-program 
+Användning: ll-builder [ALTERNATIV] [DELKOMMANDO]
+Om du stöter på problem när du använder programmet kan du rapportera fel i projektet på https://github.com/OpenAtom-Linyaps/linyaps/issues
+Skapa en projektmall för Linyaps-bygge
+Användning: ll-builder create [ALTERNATIV] NAMN
+Projektnamn
+Bygg ett linyaps-projekt
+Användning: ll-builder build [ALTERNATIV] [KOMMANDO...]
+Sökväg till linglong.yaml
+Gå in i containern för att köra kommandon i stället för att bygga program
+Använd endast lokala filer. Då anges även --skip-fetch-source och --skip-pull-depend
+Bygg fullständiga utvecklingspaket. Körmiljö krävs
+Hoppa över hämtning av källkod
+Hoppa över hämtning av beroenden
+Hoppa över att starta containern
+Hoppa över incheckning av byggresultatet
+Hoppa över utdatavalidering
+Hoppa över att ta bort felsökningssymboler
+Bygg i en isolerad nätverksmiljö
+Kör byggt Linyaps-program
+Användning: ll-builder run [ALTERNATIV] [KOMMANDO...]
+Kör en angiven modul. Exempel: --modules binary,develop
+Gå in i containern för att köra kommandon i stället för att starta programmet
+Kör i felsökningsläge (aktiverar utvecklingsmodulen)
+Ange tilläggsmoduler som programmet använder
+Lista byggda Linyaps-program
+Användning: ll-builder list [ALTERNATIV]
+Ta bort byggda Linyaps-program
+Användning: ll-builder remove [ALTERNATIV] [APP...]
+Rensa inte objektfiler innan program tas bort
+Exportera till ett Linyaps-lager eller UAB
+Användning: ll-builder export [ALTERNATIV]
+UAB-ikon (valfri)
+Exportera till en Linyaps-lagerfil (föråldrat)
+Exportera en körbar UABX-fil
+Använd egen laddare
+Exportera inte utvecklingsmodulen
+Utdatafil
+Paketets referens
+Moduler att exportera
+Skicka upp Linyaps-program till fjärrförråd
+Användning: ll-builder push [ALTERNATIV]
+URL till fjärrförråd
+Namn på fjärrförråd
+Skicka upp en enskild modul
+Importera Linyaps-lager till byggförrådet
+Användning: ll-builder import [ALTERNATIV] LAYER
+Sökväg till lagerfil
+Importera Linyaps-lagerkatalog till byggförrådet
+Användning: ll-builder import-dir SÖKVÄG
+Sökväg till lagerkatalog
+Extrahera Linyaps-lager till katalog
+Användning: ll-builder extract [ALTERNATIV] LAGER KATALOG
+Målkatalog
+Rensa byggartefakter
+Användning: ll-builder clean
+linyaps byggverktyg, version 
+Tvinga installation även om en påminnelse visats nyligen
+Sök endast efter drivrutiner utan att installera eller visa aviseringar
+Installera endast drivrutiner utan aviseringar
+Grafikdrivrutin finns tillgänglig
+Ett grafikdrivrutinspaket finns tillgängligt och kan förbättra prestandan för vissa Linyaps-program. Vill du installera det?
+Installera nu
+Påminn inte
+Installationen av grafikdrivrutinen är klar
+Grafikdrivrutinspaketet har installerats. Starta om Linyaps-programmet för att dra nytta av den förbättrade prestandan.
+Användning: 
+Visa eller ändra information om det aktiva förrådet
+Lägg till ett nytt förråd
+Ange förrådsnamnet
+Förrådets URL
+Alias för förrådsnamnet
+Ändra förrådets URL
+Ta bort ett förråd
+Uppdatera förrådets URL
+Ange namnet på standardförrådet
+Visa förrådsinformation
+Ange förrådets prioritet
+Förrådets prioritet
+Aktivera spegling för förrådet
+Regionkod för val av spegel, till exempel CN, US
+Inaktivera spegling för förrådet
