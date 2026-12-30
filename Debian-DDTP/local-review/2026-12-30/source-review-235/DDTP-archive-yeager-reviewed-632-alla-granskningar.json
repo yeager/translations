@@ -1,0 +1,121 @@
+{
+  "batch": "DDTP-archive-yeager-reviewed-632.json",
+  "batch_sha256": "118726a9f414aa7f82d68d44f4ede06033f4ef15b0ba78cde268934525df5745",
+  "advisory_only": true,
+  "autoapproved": false,
+  "tools": [
+    "svlang",
+    "hunspell-sv",
+    "swedish-tm",
+    "l10n-lint",
+    "swedish-foss-terminology"
+  ],
+  "linter_revision": "9c6d393b3f4e58804084a3b05ddce111757f2af2",
+  "total": 1,
+  "all_five_reports_current": 1,
+  "lint_errors": 0,
+  "lint_warnings": 1,
+  "rows": [
+    {
+      "package": "python3-pydevd",
+      "description_id": 314996,
+      "source_sha256": "a2d7c6854e9161e32cf3e94f7bf4149339656e17f1d6aa9ca30b69a847292041",
+      "candidate_sha256": "557944d1967e7328a45e81a4fd4c97f807e428a2500c4a3459ca347e72bd9ff2",
+      "tools_current": {
+        "svlang": true,
+        "hunspell-sv": true,
+        "swedish-tm": true,
+        "l10n-lint": true,
+        "swedish-foss-terminology": true
+      },
+      "all_five_reports_current": true,
+      "qa_passes": {
+        "language_checked": true,
+        "second_pass_checked": true,
+        "third_pass_checked": false,
+        "fourth_pass_checked": false
+      },
+      "live_source_checked": true,
+      "lint_errors": [],
+      "lint_warnings": [
+        {
+          "file": "/tmp/ddtp-l10n-lint-0a26be81/sv.po",
+          "line": 6,
+          "severity": "warning",
+          "rule": "inconsistent-capitalization",
+          "message": "Source starts with uppercase, translation with lowercase",
+          "context": "Debugger used by debugpy",
+          "package": "python3-pydevd",
+          "field": "short"
+        }
+      ],
+      "svlang": {
+        "naturalness_score": 8.823529411764707,
+        "rare_words": [
+          {
+            "word": "debugpy",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "ipython",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "spyder",
+            "score": 1.0,
+            "rank": null
+          }
+        ],
+        "naturalness_issues": [
+          {
+            "category": "passive",
+            "description": "Hög andel passiva konstruktioner (5.9%) kan tyda på maskinöversättning",
+            "severity": 0.5882352941176471
+          }
+        ],
+        "anglicisms": [],
+        "writing_issues": [],
+        "statistics": {
+          "sentence_count": 2,
+          "avg_sentence_length": 17.0,
+          "passive_ratio": 0.058823529411764705,
+          "rare_word_count": 3,
+          "anglicism_count": 0,
+          "writing_issue_count": 0
+        }
+      },
+      "hunspell_unknown": [
+        "IPython",
+        "Spyder.",
+        "debugpy"
+      ],
+      "term_suggestions": [
+        {
+          "source": "which is:",
+          "canonical": "som är:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        }
+      ],
+      "tm_suggestions": [
+        {
+          "english": "which is:",
+          "swedish": "som är:",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "which is:",
+          "swedish": "som är:",
+          "source_file": "/usr/share/swedish-tm/sv-gnome.tmx"
+        },
+        {
+          "english": "which is:",
+          "swedish": "som är:",
+          "source_file": "/usr/share/swedish-tm/sv-kde.tmx"
+        }
+      ]
+    }
+  ]
+}
