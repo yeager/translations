@@ -260,7 +260,11 @@ skip.update(src[i].msgid for i in (3835,3836,3847,3848,3849,3851,3865))
 with (r/'dialogue-tenth.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
-selected=[e for e in src[:3870] if e.msgid not in skip]
+skip.update(src[i].msgid for i in (3872,3873,3874,3875,3890,3894,3895,3964,3967,3968,3969))
+with (r/'dialogue-eleventh.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v.replace('@D@',chr(36)).replace('@N@',chr(10))
+selected=[e for e in src[:3970] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
