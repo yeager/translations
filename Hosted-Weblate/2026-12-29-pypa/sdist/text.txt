@@ -1,0 +1,35 @@
+Det enda undantaget från rekommendationen är att du *bör* ange värdet ``;q=0.01`` för den äldre innehållstypen ``text/html``, såvida det inte är den enda innehållstyp du begär.
+Välj uttryckligen vilka versioner som efterfrågas i stället för att använda metaversionen ``latest`` vid normal drift.
+Kontrollera svarets ``Content-Type`` och säkerställ att den motsvarar något du förväntade dig.
+September 2015: Första versionen av HTML-formatet i :pep:`503`
+Juli 2016: Metadata för Requires-Python i en uppdatering av :pep:`503`
+Maj 2019: Stöd för att dra tillbaka filer i :pep:`592`
+Juli 2020: Konvention och metadata för API-versionering samt beteckning av HTML-formatet som API v1 i :pep:`629`
+Maj 2021: Tillhandahållande av paketmetadata oberoende av paketet i :pep:`658`
+Maj 2022: Första versionen av JSON-formatet, med en mekanism för klienter att välja mellan formaten, samt beteckning av båda formaten som API v1 i :pep:`691`
+Oktober 2022: Projektversioner samt filstorlek och uppladdningstid i JSON-formatet i :pep:`700`
+Juni 2023: Namnbyte för fältet som tillhandahåller paketmetadata oberoende av paketet i :pep:`714`
+November 2024: Proveniensmetadata i HTML- och JSON-formaten i :pep:`740`
+Juli 2025: Projektstatusmarkörer i HTML- och JSON-formaten i :pep:`792`
+Juli 2025: Ändrad disposition med en separat sida om tillbakadragning av filer och en introduktion av begreppen före API-detaljerna
+Juni 2026: :pep:`833` ”fryser” formellt HTML-representationen av det enkla API:et
+Format för källdistributioner
+Det nuvarande standardformatet för källdistributioner kännetecknas av att filen :file:`pyproject.toml` finns i distributionsarkivet. Strukturen för en sådan distribution angavs ursprungligen i :pep:`517` och dokumenteras formellt här.
+Det finns också ett äldre format för källdistributioner, som implicit definieras av hur modulen ``distutils`` i standardbiblioteket beter sig när :command:`setup.py sdist` körs. Detta dokument försöker inte standardisera formatet, men anger att om en äldre källdistribution innehåller en fil ``PKG-INFO`` med metadataversion 2.2 eller senare MÅSTE den följa de regler för källdistributioner som definieras i metadataspecifikationen.
+Källdistributioner kallas också kort och gott *sdists*.
+Källkodsträd
+Ett *källkodsträd* är en samling filer och kataloger, som en utcheckning från ett versionshanteringssystem, som innehåller en fil :file:`pyproject.toml`. Den kan användas för att bygga en källdistribution av filerna och katalogerna. :pep:`517` och :pep:`518` anger vad :file:`pyproject.toml` måste innehålla för att samlingen ska räknas som ett källkodsträd.
+Källdistributionens filnamn
+Filnamnets namn- och versionsdelar MÅSTE motsvara värdena i de metadata som lagras i filen.
+Kod som skapar en källdistributionsfil MÅSTE ge filen ett namn som följer denna specifikation. Detta omfattar kroken ``build_sdist`` i en :term:`byggbackend <Build Backend>`.
+Kod som bearbetar källdistributionsfiler FÅR känna igen dem på suffixet ``.tar.gz`` och att filnamnet innehåller exakt *ett* bindestreck. Koden får då använda distributionsnamnet och versionen från filnamnet utan ytterligare kontroll.
+Källdistributionens filformat
+En källdistribution i formatet ``.tar.gz`` (sdist) innehåller en enda översta katalog med namnet ``{name}-{version}`` (till exempel ``foo-1.0``) som innehåller paketets källfiler. Namnet och versionen MÅSTE motsvara de lagrade metadata. Katalogen måste också innehålla en :file:`pyproject.toml` i formatet som definieras i :ref:`pyproject-toml-spec` och en fil :file:`PKG-INFO` med metadata i formatet som beskrivs i specifikationen :ref:`core-metadata`. Dessa metadata MÅSTE följa minst version 2.2 av metadataspecifikationen.
+Om metadataversionen är 2.4 eller högre MÅSTE källdistributionen innehålla alla licensfiler som anges i fältet ``License-File`` i :file:`PKG-INFO`, på respektive sökväg relativt sdist-arkivets rotkatalog där :file:`pyproject.toml` och :file:`PKG-INFO` finns.
+Inget annat innehåll i en sdist krävs eller definieras. Byggsystem får lagra den information de behöver i sdist-arkivet för att bygga projektet.
+Tar-arkivet måste använda det moderna pax-tar-formatet enligt POSIX.1-2001, som anger UTF-8-baserade filnamn. Källdistributionsfiler måste i synnerhet kunna läsas med standardbibliotekets tarfile-modul med öppningsflaggan 'r:gz'.
+Funktioner i källdistributionsarkiv
+Eftersom det är farligt att extrahera tar-filer som de är och resultaten är plattformsberoende begränsas funktionerna i källdistributionernas arkiv.
+Uppackning med datafiltret
+När verktyg extraherar en källdistribution MÅSTE de antingen använda :py:func:`tarfile.data_filter` (till exempel :py:meth:`TarFile.extractall(..., filter='data') <tarfile.TarFile.extractall>`) ELLER följa avsnittet *Uppackning utan datafiltret* nedan.
+Som undantag FÅR verktyg som normalt använder filtret, direkt eller indirekt, varna användaren och bortse från specifikationen på Python-tolkar som saknar :py:func:`hasattr(tarfile, 'data_filter') <tarfile.data_filter>` (:pep:`706`). Verktyget får i detta fall avgöra avvägningen mellan användbarhet, exempelvis att lita helt på arkivet, och säkerhet, exempelvis att vägra packa upp det.
