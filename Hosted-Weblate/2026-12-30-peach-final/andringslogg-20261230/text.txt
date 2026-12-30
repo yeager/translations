@@ -1,0 +1,27 @@
+{{entries}} poster överskrider redan veckogränsen. Det finns ingen anledning att vänta tills veckan har gått.
+Det finns brådskande poster ({{groups}}) som inte behöver vänta tills cykeln är slut.
+Skapa en granskningslista från ändringsloggen vid den angivna utgåvans incheckning för att kunna lägga till taggen i efterhand.
+Ändringsloggen för {{version}} har poster där ändringen jämfört med den publicerade versionen inte har angetts: {{preview}}{{remainder}}
+Ändringslogg: skapa utkast från Conventional Commits och färdigställ avsnittet Unreleased vid utgåva.
+
+Formatet följer Keep a Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/) och
+versionsnumren följer Semantic Versioning 2.0.0 (https://semver.org/spec/v2.0.0.html).
+`## [Unreleased]` finns alltid, varje utgåva får ett avsnitt `## [X.Y.Z] - YYYY-MM-DD`,
+grupprubrikerna är fasta och jämförelselänkarna finns längst ned.
+
+Utkastet grupperar incheckningar efter ämne och en person måste skriva om texten så att användarna förstår den.
+Specifikationens första princip är att ändringsloggen skrivs
+för människor och inte är en dump av `git log`. Incheckningar
+som bara berör utvecklingsprocessen (`docs`, `test`, `chore`, `refactor`) tas inte med. Vid utgåvan flyttas det språkligt
+bearbetade innehållet i Unreleased till versionsavsnittet i sin helhet. Utkastet används bara om avsnittet är tomt.
+
+Varje post har också en områdestagg. Grupprubrikerna följer ändringens art och taggarna anger vilket område användaren ser. Kända scopes ersätts automatiskt med taggar. Utkast med engelskt scope väntar på att någon väljer en tagg.
+
+Varje rad har engelska först och kinesiska sedan, åtskilda med ` / `:
+`- **Playback**: English (#1). / **播放**：中文（#1）。` Utgåvenoteringar
+och appens ändringslogg delar varje rad vid första ` / `.
+
+    python scripts/changelog.py                                # skapa utkast för ej utgivet intervall
+    python scripts/changelog.py --range v0.16.0..v0.27.1       # skapa utkast för valfritt intervall
+    python scripts/changelog.py --release 0.30.0 --apply       # färdigställ Unreleased som 0.30.0
+    python scripts/changelog.py --notes 0.30.0 --to NOTES.md   # skapa utgåvenoteringar för versionen
