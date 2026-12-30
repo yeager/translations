@@ -1,0 +1,1 @@
+Exact-memory index now includes documented local source comparisons. Six full matches reviewed; one new draft staged. librelp0 has a newly active description, confirmed unpublished and not pending. Guarded replacement binds both IDs and source hashes; live revalidation remains mandatory.
