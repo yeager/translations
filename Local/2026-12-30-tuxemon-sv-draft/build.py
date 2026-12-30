@@ -175,7 +175,19 @@ with (r/'bestiary-third.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
 for i in range(1770,1870,2): names[src[i].msgid]=src[i].msgstr
-selected=[e for e in src[:1870] if e.msgid not in skip]
+skip.update(src[i].msgid for i in (1939,1940))
+with (r/'bestiary-fourth.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
+for i in range(1870,1970,2):
+ if i != 1940: names[src[i].msgid]=src[i].msgstr
+skip.update(src[i].msgid for i in (1983,1984,2021,2022))
+with (r/'bestiary-fifth.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
+for i in range(1970,2070,2):
+ if i not in (1984,2022): names[src[i].msgid]=src[i].msgstr
+selected=[e for e in src[:2070] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
