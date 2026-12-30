@@ -1,0 +1,138 @@
+[
+  {
+    "source": "With :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` set to ``True``, the template loader will look in the app's templates directory and find the templates.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The ``supports_recursion`` check for template loaders will be removed from:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The ``load_template()`` and ``load_template_sources()`` template loader methods will be removed.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The ``template_dirs`` argument for template loaders will be removed:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Application labels (that is, the final part of the dotted path to application packages) *must* be unique in :setting:`INSTALLED_APPS`. Avoid using the same label as any of the Django :doc:`contrib packages </ref/contrib/index>`, for example ``auth``, ``admin``, or ``messages``.",
+    "svlang": [
+      "SkrivregelIssue(rule='stavfel', word='apppaket', suggestion='Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden', context='av den prickade sökvägen till apppaket) *måste* vara unika i :settin', position=75, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Within the ``templates`` directory you have just created, create another directory called ``polls``, and within that create a file called ``index.html``. In other words, your template should be at ``polls/templates/polls/index.html``. Because of how the ``app_directories`` template loader works as described above, you can refer to this template within Django as ``polls/index.html``.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Astute readers will ask: But if :setting:`DIRS <TEMPLATES-DIRS>` was empty by default, how was Django finding the default admin templates? The answer is that, since :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` is set to ``True``, Django automatically looks for a ``templates/`` subdirectory within each application package, for use as a fallback (don't forget that ``django.contrib.admin`` is an application).",
+    "svlang": [
+      "SkrivregelIssue(rule='stavfel', word='apppaket', suggestion='Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden', context='es/`` underkatalog inom varje apppaket, för användning som en fallba', position=304, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "In most cases, Django can automatically detect and set this, but you can also provide an explicit override as a class attribute on your :class:`~django.apps.AppConfig` subclass. In a few situations this is required; for instance if the app package is a `namespace package`_ with multiple paths.",
+    "svlang": [
+      "SkrivregelIssue(rule='stavfel', word='apppaketet', suggestion='Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden', context='er krävs det, till exempel om apppaketet är ett `namespace package`_ m', position=234, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "(Note: The sitemap application doesn't install any database tables. The only reason it needs to go into :setting:`INSTALLED_APPS` is so that the :func:`~django.template.loaders.app_directories.Loader` template loader can find the default templates.)",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Application :attr:`names <django.apps.AppConfig.name>` — the dotted Python path to the application package — must be unique. There is no way to include the same application twice, short of duplicating its code under another name.",
+    "svlang": [
+      "SkrivregelIssue(rule='stavfel', word='apppaketet', suggestion='Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden', context='parerade Python-sökvägen till apppaketet - måste vara unik. Det finns ', position=98, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "These rules apply regardless of whether :setting:`INSTALLED_APPS` references application configuration classes or application packages.",
+    "svlang": [
+      "SkrivregelIssue(rule='stavfel', word='apppaket', suggestion='Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden', context='ppkonfigurationsklasser eller apppaket.', position=98, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Django searches for template directories in a number of places, depending on your template loading settings (see \"Loader types\" below), but the most basic way of specifying template directories is by using the :setting:`DIRS <TEMPLATES-DIRS>` option.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "You can manually specify template caching with some custom template loaders using settings like this::",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "In general, it is enough to define :meth:`get_template_sources` and :meth:`get_contents` for custom template loaders. ``get_template()`` will usually not need to be overridden.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The path to the template as returned by the template loader. For loaders that read from the file system, this is the full path to the template.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If the template is instantiated directly rather than through a template loader, this is a string value of ``<unknown_source>``.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The relative path to the template as passed into the template loader.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If the template is instantiated directly rather than through a template loader, this is ``None``.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The template loader instance that constructed this ``Origin``.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Class-based template loaders",
+    "svlang": [],
+    "term": "Klassbaserade mallladdare",
+    "tm": null
+  },
+  {
+    "source": "Function-based template loaders",
+    "svlang": [],
+    "term": "Funktionsbaserade mallladdare",
+    "tm": null
+  }
+]
