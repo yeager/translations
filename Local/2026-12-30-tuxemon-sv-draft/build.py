@@ -333,6 +333,13 @@ with (r/'recovered-techniques.tsv').open() as f:
 with (r/'recovered-dialogue.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);skip.discard(src[i].msgid);names[src[i].msgid]=v.replace('@N@',chr(10))
+with (r/'dialogue-context-review.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);skip.discard(src[i].msgid);names[src[i].msgid]=v.replace('@N@',chr(10))
+with (r/'semantic-review.tsv').open() as f:
+ for key,value in csv.reader(f,delimiter='\t'):
+  assert key in names,key
+  names[key]=value
 selected=[e for e in src[:5403] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()

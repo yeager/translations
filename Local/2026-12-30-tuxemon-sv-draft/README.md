@@ -1,6 +1,6 @@
 # Tuxemon – svensk lokalisering
 
-Källrevisionen finns i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 5 296 har svenska förslag. De 107 återstående finns i untranslated.tsv. Förslagen är ett lokalt utkast och har inte godkänts av projektet.
+Källrevisionen finns i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 5 299 har svenska förslag. De 107 återstående finns i untranslated.tsv. Förslagen är ett lokalt utkast och har inte godkänts av projektet.
 
 ## Granskning
 
@@ -15,3 +15,5 @@ Svlang och Hunspell har körts. Egennamn, läten och dialogformatering ger en de
 source-collisions.json dokumenterar tre dubblerade källnycklar, varav två har motstridiga engelska värden. De motstridiga nycklarna är oöversatta. Övriga utelämnade nycklar behöver fortsatt granskning. Källprojektet behöver reda ut de motstridiga nycklarna.
 
 Hosted Weblate svarade åter med HTTP 429 vid kontrollen. Ingen uppladdning eller PR gjordes. Arkivet är en kopia av det lokala arbetet.
+
+En riktad betydelsegranskning har också förtydligat fem föremåls- och teknikbeskrivningar.
