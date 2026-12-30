@@ -1,0 +1,35 @@
+Versionsuteslutning
+Ett versionsuteslutningsvillkor innehåller operatorn ``!=`` och en versionsidentifierare.
+De tillåtna versionsidentifierarna och jämförelsens innebörd är desamma som för operatorn `versionsmatchning <Version matching_>`__, men resultatet av en matchning är omvänt.
+Inkluderande ordningsjämförelse
+Ett inkluderande ordningsjämförelsevillkor innehåller en jämförelseoperator och en versionsidentifierare. Det matchar varje version där jämförelsen stämmer utifrån kandidatversionens och den angivna versionens relativa placering i det standardiserade `versionssystemet <Version scheme_>`__.
+Operatorerna för inkluderande ordningsjämförelse är ``<=`` och ``>=``.
+Som vid versionsmatchning fylls utgåvesegmentet vid behov ut med nollor så att segmenten jämförs med samma längd.
+Lokala versionsidentifierare är INTE tillåtna i denna versionsangivelse.
+Exkluderande ordningsjämförelse
+De exkluderande ordningsjämförelserna ``>`` och ``<`` liknar de inkluderande genom att de bygger på kandidatversionens och den angivna versionens relativa placering enligt det standardiserade `versionssystemet <Version scheme_>`__. De utesluter dock uttryckligen förutgåvor, efterutgåvor och lokala versioner av den angivna versionen.
+Den exkluderande ordningsjämförelsen ``>V`` **FÅR INTE** tillåta en efterutgåva av den angivna versionen om inte ``V`` självt är en efterutgåva. Du kan kräva utgåvor som är senare än en viss efterutgåva, inklusive ytterligare efterutgåvor, genom att använda ``>V.postN``. Exempelvis tillåter ``>1.7`` ``1.7.1`` men inte ``1.7.0.post1`` medan ``>1.7.post2`` tillåter ``1.7.1`` och ``1.7.0.post3`` men inte ``1.7.0``.
+Den exkluderande ordningsjämförelsen ``>V`` **FÅR INTE** matcha en lokal version av den angivna versionen.
+Den exkluderande ordningsjämförelsen ``<V`` **FÅR INTE** tillåta en förutgåva av den angivna versionen om inte versionen själv är en förutgåva. För att tillåta förutgåvor som är tidigare än men inte lika med en viss förutgåva kan man använda ``<V.rc1`` eller liknande.
+Godtycklig likhet
+Jämförelser med godtycklig likhet är enkla strängjämförelser som inte tar hänsyn till semantisk information som nollutfyllnad eller lokala versioner. Jämförelsen MÅSTE behandla ASCII-bokstäver utan hänsyn till skiftläge, till exempel genom att använda gemener. Beteendet för text utanför ASCII är ospecificerat. Operatorn stöder inte heller prefixmatchning som operatorn ``==`` gör.
+Det främsta användningsområdet för godtycklig likhet är att ange en version som denna specifikation annars inte kan representera. Operatorn fungerar som en särskild möjlighet för den som använder ett verktyg som implementerar specifikationen att ändå installera en äldre version som i övrigt är oförenlig med den.
+Ett exempel är ``===foobar`` som skulle matcha versionen ``foobar``.
+Operatorn kan också användas för att uttryckligen kräva en okorrigerad version av ett projekt, till exempel ``===1.0``, som inte skulle matcha versionen ``1.0+downstream1``.
+Det avråds starkt från att använda denna operator och verktyg FÅR visa en varning när den används.
+Hantering av förutgåvor
+Förutgåvor av alla slag, inklusive utvecklingsutgåvor, utesluts implicit från alla versionsangivelser, *såvida* de inte redan finns på systemet, uttryckligen begärs av användaren eller är den enda tillgängliga versionen som uppfyller versionsangivelsen.
+Som standard BÖR verktyg för beroendelösning
+acceptera redan installerade förutgåvor för alla versionsangivelser
+acceptera förutgåvor som är tillgängliga från en fjärrserver när ingen slutlig utgåva eller efterutgåva uppfyller versionsangivelsen
+utesluta alla andra förutgåvor
+Verktyg för beroendelösning FÅR varna om en förutgåva behövs för att uppfylla en versionsangivelse.
+Verktyg för beroendelösning BÖR också låta användare begära följande alternativa beteenden:
+acceptera förutgåvor för alla versionsangivelser
+utesluta förutgåvor för alla versionsangivelser och rapportera ett fel eller en varning om en förutgåva redan är installerad lokalt eller är det enda sättet att uppfylla en viss angivelse
+Verktyg för beroendelösning FÅR också låta användare styra dessa beteenden per distribution.
+Efterutgåvor och slutliga utgåvor behandlas inte särskilt i versionsangivelser. De ingår alltid om de inte uttryckligen utesluts.
+``~=3.1``: version 3.1 eller senare, men inte version 4.0 eller senare.
+``~=3.1.2``: version 3.1.2 eller senare, men inte version 3.2.0 eller senare.
+``~=3.1a1``: version 3.1a1 eller senare, men inte version 4.0 eller senare.
+``== 3.1``: specifikt version 3.1 (eller 3.1.0), med alla förutgåvor, efterutgåvor, utvecklingsutgåvor och underhållsutgåvor av typen 3.1.x uteslutna.
