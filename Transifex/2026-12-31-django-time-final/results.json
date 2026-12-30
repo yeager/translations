@@ -1,0 +1,36 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f96ff1da80f23dd5670a2c146f725cc1:l:sv",
+    "source": "It includes the time zone for aware datetime objects. It raises an exception for aware time objects.",
+    "old": "Det inkluderar tidszonen för medvetna datetime-objekt. Det ger upphov till ett undantag för medvetna tidsobjekt.",
+    "new": "För datetime-objekt med tidszon inkluderas tidszonen. För time-objekt med tidszon utlöses ett undantag.",
+    "status": "concurrent change",
+    "live": {
+      "other": "Den tar med tidszonen för datetime-objekt med tidszonsinformation. För tidsobjekt med tidszonsinformation ger den upphov till ett undantag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2e8149a6d74f7f7143aa1911ace901d1:l:sv",
+    "source": "The MySQL database is known to \"typecast\" on certain queries; for example, when querying a table which contains string values, but using a query which filters based on an integer value, MySQL will first silently coerce the strings to integers and return a result based on that.",
+    "old": "MySQL-databasen är känd för att \"typecast\" på vissa frågor; till exempel, när du frågar en tabell som innehåller strängvärden, men använder en fråga som filtrerar baserat på ett heltalsvärde, kommer MySQL först tyst att tvinga strängarna till heltal och returnera ett resultat baserat på det.",
+    "new": "MySQL kan typkonvertera värden vid vissa frågor. Om en fråga mot en tabell med strängvärden till exempel filtrerar på ett heltal konverterar MySQL först strängarna till heltal utan att varna och returnerar sedan resultatet utifrån dessa.",
+    "status": "concurrent change",
+    "live": {
+      "other": "MySQL-databasen är känd för att typkonvertera värden vid vissa frågor. När du till exempel frågar en tabell med strängvärden och filtrerar på ett heltal konverterar MySQL först tyst strängarna till heltal och returnerar sedan ett resultat utifrån dem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3d2608b918681a0a1038d48dbda97d70:l:sv",
+    "source": "The :djadmin:`collectstatic` command will raise an error rather than default to using the current working directory if :setting:`STATIC_ROOT` is not set. Combined with the ``--clear`` option, the previous behavior could wipe anything below the current working directory (:ticket:`21581`).",
+    "old": "Kommandot :djadmin:`collectstatic` kommer att ge upphov till ett fel istället för att som standard använda den aktuella arbetskatalogen om :setting:`STATIC_ROOT` inte är inställt. Kombinerat med alternativet ``--clear`` kunde det tidigare beteendet radera allt under den aktuella arbetskatalogen (:ticket:`21581`).",
+    "new": "Kommandot :djadmin:`collectstatic` utlöser ett fel i stället för att använda den aktuella arbetskatalogen om :setting:`STATIC_ROOT` inte har angetts. Med alternativet ``--clear`` kunde det tidigare beteendet radera allt under den aktuella arbetskatalogen (:ticket:`21581`).",
+    "status": "verified"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0757e787637b6ea40bd0dd845687ba15:l:sv",
+    "source": ":class:`django.db.models.BinaryField` now validates Base64 input strictly. Invalid Base64 strings now raise ``ValidationError`` instead of being silently accepted.",
+    "old": ":class:`django.db.models.BinaryField` validerar nu Base64-indata strikt. Ogiltiga Base64-strängar ger nu upphov till ``ValidationError`` i stället för att tyst accepteras.",
+    "new": ":class:`django.db.models.BinaryField` validerar nu Base64-indata strikt. Ogiltiga Base64-strängar utlöser nu ``ValidationError`` i stället för att godtas utan varning.",
+    "status": "verified"
+  }
+]
