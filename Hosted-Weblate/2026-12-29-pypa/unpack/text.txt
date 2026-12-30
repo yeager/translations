@@ -1,0 +1,35 @@
+Uppackning utan datafiltret
+Verktyg som inte använder filtret ``data`` direkt, till exempel för bakåtkompatibilitet, för att tillåta ytterligare funktioner eller för att de inte använder Python, MÅSTE följa detta avsnitt. När detta skrivs följer även filtret ``data`` avsnittet, men det kan avvika i framtiden.
+Följande filer är ogiltiga i ett *sdist*-arkiv. Om verktyg stöter på en sådan post BÖR de meddela användaren, FÅR INTE packa upp posten och FÅR avbryta med ett fel:
+Filer som skulle placeras utanför målkatalogen.
+Länkar (symboliska länkar eller hårda länkar) som pekar utanför målkatalogen.
+Enhetsfiler, inklusive rör.
+Följande är också ogiltiga. Verktyg FÅR behandla dem som ovan, men BEHÖVER INTE göra det:
+Filer vars filnamn eller länkmål innehåller en komponent med värdet ``..``.
+Länkar som pekar på en fil som inte ingår i arkivet.
+Verktyg FÅR packa upp länkar, både symboliska och hårda, som vanliga filer med innehåll från arkivet.
+När *sdist*-arkiv packas upp gäller följande:
+Inledande snedstreck i filnamn MÅSTE tas bort. Detta är numera standardbeteendet vid uppackning med ``tar``.
+För varje bit i ``mode`` (Unix-behörighet) MÅSTE verktyg antingen
+använda plattformens standardvärde för en ny fil respektive katalog,
+ställa in biten enligt arkivet eller
+använda biten från ``rw-r--r--`` (``0o644``) för icke körbara filer eller ``rwxr-xr-x`` (``0o755``) för körbara filer och kataloger.
+De höga bitarna i ``mode`` (setuid, setgid och sticky) MÅSTE nollställas.
+Det REKOMMENDERAS att ägarens *exekveringsbit* bevaras.
+Ytterligare råd
+De som utvecklar verktyg uppmuntras att överväga hur *råden för ytterligare verifiering* i dokumentationen för ``tarfile`` gäller för deras verktyg.
+November 2020: Den ursprungliga versionen av denna specifikation godkändes genom :pep:`643`.
+Juli 2021: Begreppet källkodsträd definierades.
+September 2022: Filnamnet för en källdistribution standardiserades genom :pep:`625`.
+Augusti 2023: Funktionerna i källdistributionsarkiv standardiserades genom :pep:`721`.
+December 2024: Inkludering av licensfiler i källdistributioner standardiserades genom :pep:`639`.
+Versionsangivelser
+Denna specifikation beskriver ett system för att identifiera versioner av Python-programvarudistributioner och ange beroenden av vissa versioner.
+Definitioner
+Nyckelorden "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY" och "OPTIONAL" i detta dokument ska tolkas enligt :rfc:`2119`.
+"Indexservrar" är aktiva distributionsregister som publicerar versions- och beroendemetadata och begränsar vilka metadata som tillåts.
+"Automatiserade verktyg" är en samlingsterm för byggverktyg, indexservrar, publiceringsverktyg, integrationsverktyg och annan programvara som producerar eller använder metadata om distributionsversioner och beroenden.
+Versionssystem
+Distributioner identifieras med en offentlig versionsidentifierare som stöder alla definierade versionsjämförelser
+Versionssystemet används både för att beskriva vilken distributionsversion ett visst distributionsarkiv tillhandahåller och för att ange begränsningar för versionerna av de beroenden som behövs för att bygga eller köra programvaran.
+Offentliga versionsidentifierare
