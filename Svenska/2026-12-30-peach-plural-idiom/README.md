@@ -1,0 +1,1 @@
+Fem pluralpar i Peach korrigerades mot engelska källtexter. Platshållare verifierade. msgfmt och l10n-lint godkända. svlang, hunspell-sv, termbank och TM körda. Lokala ändringar, ännu ej inskickade. Separat från de 76 förberedda singularändringarna.
