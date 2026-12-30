@@ -1,0 +1,47 @@
+- matchar alla filer. I<expr> ignoreras.
+- anger ett gemensamt avsnitt. I<expr> är avsnittets namn.
+Övriga rader ska börja med ett blanksteg eller en tabulator och ha formatet I<keyword=command> utan blanksteg kring =. I<keyword> ska vara I<Open> (vid Retur eller dubbelklick), I<View> (F3), I<Edit> (F4) eller I<Include> (för att lägga till regler från det gemensamma avsnittet). I<command> är ett enradigt skalkommando med enkel makroersättning\&.
+Reglerna matchas uppifrån och ned, så ordningen är viktig. Om den aktuella åtgärden saknas fortsätter sökningen som om regeln inte matchade. Om en fil exempelvis matchar de två första posterna och åtgärden View saknas i den första används View från den andra när du trycker på F3. I<default> bör matcha alla åtgärder.
+    Bakgrundsjobb
+Här kan du styra bakgrundsprocesser i Midnight Commander. Bara kopiering och flyttning kan göras i bakgrunden. Du kan stoppa, återuppta och avsluta ett bakgrundsjobb här.
+    Redigera menyfil
+Användarmenyn innehåller användbara åtgärder som du kan anpassa. När du öppnar den används filen .mc.menu i den aktuella katalogen om den finns, förutsatt att den ägs av användaren eller root och inte är skrivbar för alla. Annars prövas ~/.local/share/mc/menu med samma villkor. I sista hand används den systemgemensamma standardmenyn @prefix@/share/mc/mc.menu.
+Menyfilens format är enkelt. Rader som börjar med annat än blanksteg eller tabulator är menyposter. För att kunna använda posten som snabbtangent bör första tecknet vara en bokstav. Rader som börjar med blanksteg eller tabulator är kommandon som körs när posten väljs.
+När ett alternativ väljs kopieras alla dess kommandorader till en tillfällig fil i den tillfälliga katalogen (vanligen /usr/tmp), och filen körs sedan. Därmed kan du använda vanliga skalkonstruktioner i menyerna. Enkel makroersättning sker också innan menykoden körs. Se makroersättning för mer information\&.
+Här är ett exempel på en mc.menu-fil:
+Varje menypost kan föregås av ett villkor. Villkoret måste börja i första kolumnen med tecknet ”=”. Om villkoret är sant blir menyposten standardposten.
+Ett undervillkor är ett av följande:
+
+Mönstret är ett vanligt skalmönster eller ett reguljärt uttryck beroende på alternativet för skalmönster. Du kan åsidosätta det globala värdet genom att skriva ”shell_patterns=x” på menyfilens första rad, där ”x” är 0 eller 1.
+Typen är ett eller flera av följande tecken:
+Exempelvis betyder ”rlf” antingen vanlig fil, länk eller FIFO. Typen ”t” är speciell eftersom den gäller panelen i stället för filen. Villkoret ”=t t” är sant om det finns markerade filer i den aktuella panelen och annars falskt.
+Om villkoret börjar med ”=?” i stället för ”=” visas spårningsinformation för felsökning varje gång villkorets värde beräknas.
+Villkoren beräknas från vänster till höger. Det betyder att
+beräknas som
+Här är ett exempel på hur villkor används:
+Om villkoret börjar med ”+” (eller ”+?”) i stället för ”=” (eller ”=?”) är det ett tilläggsvillkor. Om villkoret är sant tas menyposten med i menyn. Annars utelämnas den.
+Kommentarer börjar med ”#”. Följande kommentarsrader måste börja med ”#”, blanksteg eller tabulator.
+  Alternativmeny
+Midnight Commander har flera alternativ som kan aktiveras och inaktiveras i dialogrutor som öppnas från den här menyn. Aktiverade alternativ har en asterisk eller ett ”x” framför sig.
+Kommandot Configuration öppnar en dialogruta där du kan ändra de flesta inställningarna i Midnight Commander.
+Kommandot Layout öppnar en dialogruta där du kan ange hur mc ska se ut på skärmen.
+Kommandot Panel options öppnar en dialogruta där du kan ange alternativ för filhanterarens paneler.
+Alternativen i dialogrutan är indelade i grupperna ”File operation options”, ”Esc key mode”, ”Pause after run” och ”Other options”.
+I<Verbose operation.> Det här styr om filåtgärderna Kopiera, Byt namn och Radera visar en dialogruta för varje åtgärd. Om terminalen är långsam kan du vilja stänga av detta. Alternativet stängs automatiskt av om terminalens hastighet är lägre än 9600 bit/s.
+I<Compute totals.> Om alternativet är aktiverat beräknar Midnight Commander den sammanlagda storleken i byte och det totala antalet filer före åtgärderna Kopiera, Byt namn och Radera. Det ger en noggrannare förloppsindikator men tar lite extra tid. Alternativet saknar effekt om I<Verbose operation> är avstängt.
+I<Classic progressbar.> Om alternativet är aktiverat fylls förloppsindikatorn för kopiering, flyttning och radering alltid från vänster till höger. Annars följer riktningen åtgärdens riktning mellan panelerna. Aktiverat som standard.
+I<Mkdir autoname> När du trycker på F7 för att skapa en katalog fylls dialogrutans inmatningsrad med namnet på den aktuella filen eller katalogen i den aktiva panelen. Inaktiverat som standard.
+Som standard behandlar Midnight Commander ESC som ett tangentprefix. Därför behöver du trycka två gånger på Esc för att stänga en dialogruta. Det går också att använda ett enda tryck på ESC för detta.
+I<Single press.> Alternativet är inaktiverat som standard. Om du aktiverar det fungerar ESC som prefix under det angivna tidsintervallet (se I<Timeout> nedan). Om inga fler tangenter registreras tolkas ESC som avbryt (ESC ESC).
+I<Timeout.> Här anger du tidsintervallet i mikrosekunder för ett enstaka tryck på ESC. Standardvärdet är en sekund (1000000 mikrosekunder). Du kan också ange tiden med miljövariabeln KEYBOARD_KEY_TIMEOUT_US i mikrosekunder. Den har företräde framför alternativet Timeout.
+Efter att ha kört dina kommandon kan Midnight Commander pausa så att du kan granska kommandots utdata. Variabeln har tre möjliga värden:
+I<Never>. Du vill aldrig se kommandots utdata. På Linux- eller FreeBSD-konsolen eller i en xterm kan du se utdata genom att trycka på C-o.
+I<On>dumbI<terminals>. Pausmeddelandet visas på terminaler som inte kan visa utdata från det senast körda kommandot (andra än xterm och Linux-konsolen).
+I<Use internal editor.> Om alternativet är aktiverat används den inbyggda filredigeraren. Annars används redigeraren som anges i miljövariabeln B<EDITOR>. Om ingen redigerare anges används B<vi>. Se avsnittet om den interna filredigeraren\&.
+I<Use internal viewer.> Om alternativet är aktiverat används den inbyggda filvisaren. Annars används visaren som anges i miljövariabeln B<PAGER>. Om ingen visare anges används kommandot B<view>. Se avsnittet om den interna filvisaren\&.
+I<Drop down menus.> Om alternativet är aktiverat öppnas rullgardinsmenyerna direkt när du trycker på F9. Annars visas bara menyrubriken och du måste aktivera menyn med piltangenterna eller snabbtangenterna. Alternativet rekommenderas om du använder snabbtangenter.
+I<Shell Patterns.> Som standard använder kommandona Markera, Avmarkera och Filtrera skälliknande reguljära uttryck. För att åstadkomma detta ersätts ”*” med ”.*” (noll eller flera tecken), ”?” med ”.” (exakt ett tecken) och ”.” med en bokstavlig punkt. Om alternativet är avstängt används de reguljära uttryck som beskrivs i ed(1).
+I<Complete: show all.> Som standard visar Midnight Commander alla möjliga kompletteringar vid tvetydighet först när du trycker på B<Alt-Tab> en andra gång. Första gången kompletteras så långt det går och en ljudsignal hörs vid tvetydighet. Aktivera alternativet för att visa alla förslag redan första gången.
+I<Cd follows links.> Om alternativet är aktiverat följer Midnight Commander den logiska katalogkedjan när du byter katalog i panelerna eller med cd-kommandot. Det är standardbeteendet i bash. Annars följs den verkliga katalogstrukturen. Om du gick in i katalogen via en länk tar cd .. dig då till katalogens verkliga överordnade katalog och inte till katalogen där länken fanns.
+I<Safe delete.> Om alternativet är aktiverat blir det svårare att av misstag radera filer och poster i favoritlistan. Standardvalet i bekräftelsedialogerna för radering ändras från ”Yes” till ”No”. Alternativet är inaktiverat som standard.
+Layoutdialogen låter dig ändra skärmens allmänna utformning. Alternativen är indelade i grupperna ”Panel split”, ”Console output” och ”Other options”.

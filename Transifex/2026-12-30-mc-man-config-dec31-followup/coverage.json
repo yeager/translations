@@ -1,0 +1,283 @@
+[
+  {
+    "source": "- matches any file.  I<expr> is ignored.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "- denotes a common section.  I<expr> is the name of the section.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Other lines should start with a space or tab and should be of the format: I<keyword=command> (with no spaces around =), where I<keyword> should be: I<Open> (invoked on Enter or double click), I<View> (F3), I<Edit> (F4) or I<Include> (to add rules from the common section).  I<command> is any one-line shell command, with the simple macro substitution\\&.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Rules are matched from top to bottom, thus the order is important.  If the appropriate action is missing, search continues as if this rule didn't match (i.e. if a file matches the first and second entry and View action is missing in the first one, then on pressing F3 the View action from the second entry will be used).  I<default> should match all the actions.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "    Background Jobs",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "This lets you control the state of any background Midnight Commander process (only copy and move files operations can be done in the background).  You can stop, restart and kill a background job from here.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "    Menu File Edit",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The user menu is a menu of useful actions that can be customized by the user. When you access the user menu, the file .mc.menu from the current directory is used if it exists, but only if it is owned by user or root and is not world-writable.  If no such file found, ~/.local/share/mc/menu is tried in the same way, and otherwise mc uses the default system-wide menu @prefix@/share/mc/mc.menu.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The format of the menu file is very simple. Lines that start with anything but space or tab are considered entries for the menu (in order to be able to use it like a hot key, the first character should be a letter). All the lines that start with a space or a tab are the commands that will be executed when the entry is selected.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "When an option is selected all the command lines of the option are copied to a temporary file in the temporary directory (usually /usr/tmp) and then that file is executed. This allows the user to put normal shell constructs in the menus. Also simple macro substitution takes place before executing the menu code. For more information, see macro substitution\\&.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Here is a sample mc.menu file:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Each menu entry may be preceded by a condition. The condition must start from the first column with a '=' character. If the condition is true, the menu entry will be the default entry.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Sub-condition is one of following:\n",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Pattern is a normal shell pattern or a regular expression, according to the shell patterns option. You can override the global value of the shell patterns option by writing \"shell_patterns=x\" on the first line of the menu file (where \"x\" is either 0 or 1).",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Type is one or more of the following characters:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "For example 'rlf' means either regular file, link or fifo. The 't' type is a little special because it acts on the panel instead of the file. The condition '=t t' is true if there are tagged files in the current panel and false if not.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If the condition starts with '=?' instead of '=' a debug trace will be shown whenever the value of the condition is calculated.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The conditions are calculated from left to right. This means",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "is calculated as",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Here is a sample of the use of conditions:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "If the condition begins with '+' (or '+?') instead of '=' (or '=?') it is an addition condition. If the condition is true the menu entry will be included in the menu. If the condition is false the menu entry will not be included in the menu.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "Comments are started with '#'. The additional comment lines must start with '#', space or tab.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "  Options Menu",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The Midnight Commander has some options that may be toggled on and off in several dialogs which are accessible from this menu. Options are enabled if they have an asterisk or \"x\" in front of them.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The Configuration command pops up a dialog from which you can change most of settings of the Midnight Commander.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The Layout command pops up a dialog from which you specify a bunch of options how mc looks like on the screen.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The Panel options command pops up a dialog from which you specify options of file manager panels.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The options in this dialog are divided into several groups: \"File operation options\", \"Esc key mode\", \"Pause after run\" and \"Other options\".",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Verbose operation.> This toggles whether the file Copy, Rename and Delete operations are verbose (i.e., display a dialog box for each operation). If you have a slow terminal, you may wish to disable the verbose operation. It is automatically turned off if the speed of your terminal is less than 9600 bps.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Compute totals.> If this option is enabled, the Midnight Commander computes total byte sizes and total number of files prior to any Copy, Rename and Delete operations. This will provide you with a more accurate progress bar at the expense of some speed. This option has no effect, if I<Verbose operation> is disabled.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Classic progressbar.> If this option is enabled, the progressbar of Copy/Move/Delete operations is always grown form left to right. If disabled, the growing direction of progressbar follows to direction of Copy/Move/Delete operation: from left panel to right one and vice versa. Enabled by default.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Mkdir autoname> When you press F7 to create a new directory, the input line in popup dialog will be filled by name of current file or directory in active panel.  Disabled by default.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "By default the Midnight Commander treats the ESC key as a key prefix.  Therefore, you should press Esc code twice to exit a dialog. But there is a possibility to use a single press of ESC key for that action.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Single press.> By default this option is disabled. If you'll enable it, the ESC key will act as a prefix key for set up time interval (see I<Timeout> option below), and if no extra keys have arrived, then the ESC key is interpreted as a cancel key (ESC ESC).",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Timeout.> This options is used to setup the time interval (in microseconds)  for single press of ESC key. By default, this inrerval is one second (1000000 microseconds). Also the timeout can be set via KEYBOARD_KEY_TIMEOUT_US environment variable (also in microseconds), which has higher priority than Timeout option value.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "After executing your commands, the Midnight Commander can pause, so that you can examine the output of the command.  There are three possible settings for this variable:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Never>.  Means that you do not want to see the output of your command.  If you are using the Linux or FreeBSD console or an xterm, you will be able to see the output of the command by typing C-o.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<On>dumbI<terminals>.  You will get the pause message on terminals that are not capable of showing the output of the last command executed (any terminal that is not an xterm or the Linux console).",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Use internal editor.> If this option is enabled, the built-in file editor is used to edit files. If the option is disabled, the editor specified in the B<EDITOR> environment variable is used.  If no editor is specified, B<vi> is used.  See the section on the internal file editor\\&.",
+    "svlang": [
+      "Anglicism(word='editor', suggestion='redigerare', context='I<Use internal editor.> Om alternativet är aktivera', position=15)",
+      "Anglicism(word='EDITOR', suggestion='redigerare', context=' som anges i miljövariabeln B<EDITOR>. Om ingen redigerare anges a', position=146)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Use internal viewer.> If this option is enabled, the built-in file viewer is used to view files. If the option is disabled, the pager specified in the B<PAGER> environment variable is used.  If no pager is specified, the B<view> command is used.  See the section on the internal file viewer\\&.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Drop down menus.> When this option is enabled, the pull down menus will be activated as soon as you press the F9 key. Otherwise, you will only get the menu title, and you will have to activate the menu either with the arrow keys or with the hotkeys. It is recommended if you are using hotkeys.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Shell Patterns.> By default the Select, Unselect and Filter commands will use shell-like regular expressions. The following conversions are performed to achieve this: the '*' is replaced by '.*' (zero or more characters); the '?' is replaced by '.' (exactly one character) and '.' by the literal dot. If the option is disabled, then the regular expressions are the ones described in ed(1).",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Complete: show all.> By default the Midnight Commander pops up all possible completions if the completion is ambiguous only when you press B<Alt-Tab> for the second time.  For the first time, it just completes as much as possible and beeps in the case of ambiguity.  Enable this option if you want to see all possible completions even after pressing B<Alt-Tab> the first time.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Cd follows links.> This option, if set, causes the Midnight Commander to follow the logical chain of directories when changing current directory either in the panels, or using the cd command. This is the default behavior of bash. When unset, the Midnight Commander follows the real directory structure, so cd .. if you've entered that directory through a link will move you to the current directory's real parent and not to the directory where the link was present.",
+    "svlang": [
+      "SkrivregelIssue(rule='interpunktion', word='d .', suggestion='Ta bort mellanslaget före skiljetecknet', context=' i katalogen via en länk tar cd .. dig då till katalogens verkl', position=280, line=1)"
+    ],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "I<Safe delete.> If this option is enabled, deleting files and directory hotlist entries unintentionally becomes more difficult.  The default selection in the confirmation dialogs for deletion changes from \"Yes\" to \"No\".  This option is disabled by default.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The layout dialog gives you a possibility to change the general layout of screen. The options in this dialog are divided into several groups: \"Panel split\", \"Console output\" and \"Other options\".",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  }
+]
