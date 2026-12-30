@@ -1,0 +1,28 @@
+Externa skript (filter) kan tilldelas valfri snabbtangent genom att redigera B<mc.macros> enligt följande:
+Det innebär att snabbtangenten Ctrl-W startar åtgärden I<ExecuteScript(25)>. Redigeraren kör då skalskriptet B<~/.local/share/mc/mcedit/macros.d/macro.25.sh>.
+Externa skript lagras i katalogen B<~/.local/share/mc/mcedit/macros.d/> och måste heta B<macro.XXXX.sh>, där B<XXXX> är ett tal från 0 till 9999. Se B<Menu File Edit> för mer information om makrofilens format.
+Följande makrodefinition och direktiv kan användas:
+Om direktivet anges startas skriptet utan ett interaktivt underskal.
+Numret på kolumnen där markören står.
+Indraget i blanktecken, lika med markörens kolumnposition.
+Syntaxen för den aktuella filen.
+Blockfilens namn.
+Det aktuella filnamnet.
+Endast det aktuella filnamnet utan filändelse.
+Den aktuella filens filändelse.
+Namnet på den aktuella katalogen.
+Den aktuella filen i den ovalda panelen.
+Namnet på katalogen i den ovalda panelen.
+De markerade filerna.
+De markerade filerna i den ovalda panelen.
+och I<%U> Fungerar som makrona I<%t> och I<%T>, men avmarkerar dessutom filerna. Du kan bara använda makrot en gång per post i menyfilen eller filändelsefilen, eftersom inga filer då längre är markerade.
+och I<%S> De valda filerna. Om några filer är markerade används de, annars används den aktuella filen.
+Du kan redigera filerna vid behov. Här är ett exempel på ett externt skript:
+Om vissa tangenter inte fungerar kan du använda B<Lär in tangenter> i menyn B<Alternativ>.
+B<Meta-Enter> visar en lista där du kan välja objektet under markören (markören ska stå sist i ordet).
+B<Meta-Minus>, där minus är tecknet ”-”, går till föregående funktion i navigeringslistan (som Bakåt i en webbläsare).
+B<Meta-Equal>, där lika med är tecknet ”=”, går till nästa funktion i navigeringslistan (som Framåt i en webbläsare).
+Filen är indelad i avsnitt som vart och ett börjar med en rad med kommandot B<file>. Avsnitten placeras vanligtvis i separata filer med kommandot B<include>.
+Varje kontext börjar med en rad av formen:
+Varje regel är en rad av formen:
+Alternativet B<exclusive> gör att texten mellan avgränsarna färgmarkeras, medan själva avgränsarna lämnas ofärgade.
