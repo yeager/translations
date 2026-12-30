@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically find DDTP description aliases
+
+[Timer]
+OnBootSec=30min
+OnUnitInactiveSec=6h
+RandomizedDelaySec=5min
+Unit=ddtp-alias-workbench.service
+
+[Install]
+WantedBy=timers.target
