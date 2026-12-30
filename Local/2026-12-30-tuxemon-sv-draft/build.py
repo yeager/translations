@@ -109,7 +109,10 @@ for k,t in types.items():
 with (r/'interface.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;names[src[int(i)].msgid]=v.replace('\\n','\n')
-selected=[e for e in src[:584] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description')]
+with (r/'status.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;names[src[int(i)].msgid]=v.replace('\\n','\n')
+selected=[e for e in src[:714] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description')]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
