@@ -106,7 +106,10 @@ names['xp_feeder_description']=names['xp_feeder_description'].replace(' Resten',
 for k,t in types.items():
  names[k+'_mantle']=t+'mantel' if k not in ('cosmic','heroic','normal') else {'cosmic':'Kosmisk mantel','heroic':'Heroisk mantel','normal':'Normal mantel'}[k]
  names[k+'_mantle_description']='Ger motståndskraft mot typen '+t.lower()+'.'
-selected=[e for e in src[:484] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description')]
+with (r/'interface.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;names[src[int(i)].msgid]=v.replace('\\n','\n')
+selected=[e for e in src[:584] if e.msgid not in ('tm_all_in_description','ox_stick','ox_stick_description')]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
