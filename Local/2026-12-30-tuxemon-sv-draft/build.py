@@ -211,7 +211,15 @@ for i in range(2270,2370):
 with (r/'categories.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,v=row;i=int(i);names[src[i].msgid]=v
-selected=[e for e in src[:2470] if e.msgid not in skip]
+skip.update(src[i].msgid for i in (2505,2506))
+with (r/'categories-next.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v
+skip.add(src[2591].msgid)
+with (r/'categories-third.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i);names[src[i].msgid]=v
+selected=[e for e in src[:2670] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
