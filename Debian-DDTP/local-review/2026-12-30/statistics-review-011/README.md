@@ -1,0 +1,1 @@
+Two statistical descriptions source-compared and checked with five tools; queued for paced owner submission. Ecore and SQL owner save/readback receipts included. Publication and independent approval unverified.
