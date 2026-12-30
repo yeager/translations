@@ -1,0 +1,29 @@
+Samla omdöpta webbplatser under ett enda värdnamn i `entity_link` så att bara en stavning finns kvar.
+{{host}} är ett plattformskonto, inte en officiell webbplats
+”{{label}}” är en avvisad byrå
+Ägaren till {{host}} hittades inte. Varumärket är det enda underlaget.
+  Resultat: bytte länknamn {{relabelled}}, flyttade till sociala länkar {{moved}}, skrev byråer {{agencies}}
+  överträdelser av foreign_key_check: {{count}}
+Anpassa texten på skådespelerskors officiella länkar efter
+domänens ägare och flytta byrånamnen till sina egna fält.
+
+Vid hämtning läste `harvest_performer_links.py` 「所属事務所」 från minnano-av:s profiltabell och satte sedan namnet på
+alla officiella länkar på sidan. I profiltabellen är 「所属事務所」
+och 「公式サイト」 två separata uppgifter. 白石亚子 har T-POWERS
+som byrå, men hennes 公式サイト är en reklamsida för en exklusiv Prestige-skådespelerska. Profilsidan visade därför
+en länkknapp som angav två företag samtidigt. Texten angav T-POWERS medan ikonen och målet var Prestige.
+
+Skriptet gör två saker:
+
+1. **Länktexten anger domänens ägare** (`peach.social_links.host_owners`).
+Namnet på domänens ägare skrivs. Bara när databasen inte känner till ägaren
+behålls det ursprungliga namnet. Facebook och Linktree saknades tidigare i
+plattformstabellen och hamnade under officiellt. De flyttas till sociala länkar.
+2. **Byrånamn skrivs till `entity.metadata_json.agency`**, med källa och hämtningstid.
+Det är användbar information, men den hör inte hemma i ett länknamn. Ett länknamn
+beskriver vad som visas när man öppnar länken och kan inte ange vem hon har kontrakt med.
+Skådespelerskor byter byrå, så tiden sparas och senaste värdet skriver över det gamla.
+
+Ändringen av länktexterna kan återställas eftersom originalvärdena sparas i
+gransknings-CSV:n. Det räknas ändå som en riktig skrivning.
+Som standard skapas bara gransknings-CSV:n och bara `--apply` skriver till databasen, vilket kräver `--backup`.
