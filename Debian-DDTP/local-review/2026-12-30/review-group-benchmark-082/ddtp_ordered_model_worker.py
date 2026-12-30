@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Compare and review live revisions in account order using the local model."""
+import argparse, csv, fcntl, json, time
+from pathlib import Path
+import ddtp_network_backoff as network
+from ddtp_queue_correct_worker import dc, candidate_sha, sha, append
+from ddtp_queue_review_corrected import canon, count, queue_item, review_one
+from ddtp_current_submitted_revisions import current_submitted_index, review_quality_rows
+from ddtp_account_language_pass import EVIDENCE, load_passes, account_pass
+from ddtp_model_account_review import compare, compare_group, comparison_groups, MODEL
+from ddtp_write_gate import documented_additional_assistant_review
+from ddtp_content_scope import requires_scope_review
+from ddtp_local_translate import RISK
+from ddtp_structure_gate import structure_issues
+from ddtp_package_flags import blocked_revisions, flag
+from ddtp_review_priority import correction_keys, priority
+from ddtp_worker_heartbeat import job_heartbeat
+
+ROOT=Path(__file__).resolve().parent
+LOG=ROOT/'DDTP-assistent-ordered-reviews-001.jsonl'
+
+def read(path):
+ return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+
+def previous_time(reviews, key, account):
+ previous='malin' if account=='axel' else 'axel'
+ before=0 if previous=='malin' else 1
+ matches=[r['timestamp'] for r in reviews if
+          (r.get('package'),r.get('source_sha256'),r.get('candidate_sha256'))==key
+          and r.get('account')==previous and r.get('status')=='reviewed'
+          and r.get('owner')=='yeager' and r.get('review_count_before')==before
+          and r.get('review_count_after')==before+1]
+ return max(matches,default=None)
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ ap.add_argument('--account',choices=('axel','alma'),required=True)
+ ap.add_argument('--package',help='Restrict to one exact package and wait for its account worker lock')
+ ap.add_argument('--limit',type=int,default=3)
+ ap.add_argument('--phase',choices=('compare','apply'),required=True)
+ args=ap.parse_args()
+ if not 1<=args.limit<=20: ap.error('limit must be 1..20')
+ if network.waiting(): print('DDTSS transport cooldown');return
+ with (ROOT/f'.ddtp-ordered-model-{args.account}.lock').open('a') as lock:
+  try: fcntl.flock(lock,fcntl.LOCK_EX if args.package else fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError: print('Account worker already running');return
+  records,rows=current_submitted_index(ROOT)
+  rows=review_quality_rows(ROOT,rows)
+  reviews=read(ROOT/'DDTP-documented-malin-reviews.jsonl')+read(LOG)
+  passes=load_passes(); blocked=blocked_revisions()
+  history=read(LOG)
+  attempted={(r.get('package'),r.get('source_sha256'),r.get('candidate_sha256'),r.get('account'))
+             for r in history}
+  with (ROOT/'.ddtp-current-popcon.tsv').open() as f:
+   ranks={r['paket']:int(r['popcon_rank']) for r in csv.DictReader(f,delimiter='\t')}
+  dc._XDG=Path.home()/f'.config/ddtp-translate/accounts/{args.account}'
+  client=dc.DDTSSClient('sv')
+  if not client.is_logged_in(args.account): raise RuntimeError('Account unavailable')
+  queue={r['package']:r for r in client.get_package_statuses()['pending_review']}
+  expected=1 if args.account=='axel' else 2
+  corrections=correction_keys()
+  jobs=[]
+  for n,r in rows.items():
+   if args.package and n!=args.package: continue
+   key=(n,r['source_sha256'],candidate_sha(r))
+   q=queue.get(n); prev=previous_time(reviews,key,args.account)
+   if (not q or q['reviewed_by_you'] or count(q['note'])!=expected or not prev
+       or (*key,args.account) in attempted or key in blocked
+       or sha(r['original_short'],r['original_long'])!=key[1]
+       or requires_scope_review(r['original_short'],r['original_long'])
+       or RISK.search(r['original_short']+' '+r['original_long'])
+       or structure_issues(r['original_long'],r['candidate_long'])): continue
+   decision=account_pass(passes,args.account,r,key[2])
+   valid=bool(decision and decision.get('compared_at',0)>=prev and
+              decision.get('method') in ('assistant_separate_source_comparison','local_model_source_comparison'))
+   if args.phase=='apply' and not valid: continue
+   if args.phase=='compare' and valid: continue
+   jobs.append((priority(n,r,ranks,corrections),n,r,prev))
+  selected=sorted(jobs)[:args.limit]
+  if args.phase=='compare':
+   # Group only locally checked, exact live revisions. Evidence remains per package.
+   eligible=[]
+   for rank,n,r,prev in selected:
+    try:
+     # The initial queue snapshot selects comparisons only. Apply rechecks
+     # the live count immediately before writing.
+     page=client.get_review_page(n)
+     if (page['owner']!='yeager' or canon(page['short_orig'])!=canon(r['original_short'])
+         or canon(page['long_orig'])!=canon(r['original_long'])
+         or canon(page['short_trans'])!=canon(r['candidate_short'])
+         or canon(page['long_trans'])!=canon(r['candidate_long'])):
+      raise ValueError('Live revision changed')
+     eligible.append((rank,(args.account,n,r['source_sha256'],candidate_sha(r)),r))
+    except Exception as exc:
+     print(n,'deferred',str(exc)[:160],flush=True)
+     if network.transport_error(exc): network.record_failure();return
+   group_limits = dict(max_rows=5, max_chars=6000) if args.account == 'axel' else {}
+   for group in comparison_groups(eligible, **group_limits):
+    try:
+     try:
+      with job_heartbeat([key[1] for _,key,_ in group],'compare_'+args.account,args.account):
+       results=compare_group(group)
+     except (ValueError,KeyError,TypeError):
+      # A malformed grouped response must not strand otherwise valid revisions.
+      results={key:compare(r,args.account) for _,key,r in group}
+     for _,key,r in group:
+      _,n,source,candidate=key
+      parts=results[key]
+      if not all(p['verdict']=='equivalent' for p in parts):
+       append(ROOT/'DDTP-ordered-model-findings.jsonl',dict(
+        package=n,source_sha256=source,candidate_sha256=candidate,
+        account=args.account,segments=parts,timestamp=time.time()))
+       flag(n,'manual_hold',args.account+': model comparison uncertain or incorrect',source,candidate)
+       print(n,'held for review',flush=True)
+       continue
+      record=dict(package=n,account=args.account,source_sha256=source,candidate_sha256=candidate,
+                  method='local_model_source_comparison',model=MODEL,status='passed',
+                  segments=parts,compared_at=time.time(),
+                  note='Separat källjämförelse med lokal språkmodell på uppdrag.')
+      with EVIDENCE.open('a') as evidence:
+       fcntl.flock(evidence,fcntl.LOCK_EX)
+       evidence.write(json.dumps(record,ensure_ascii=False)+'\n')
+       evidence.flush()
+      print(n,'model comparison passed',flush=True)
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+     print('Grouped comparison deferred',str(exc)[:160],flush=True)
+     if isinstance(exc,OSError): return
+   return
+  for _,n,r,prev in selected:
+   with job_heartbeat([n],'review_'+args.account,args.account):
+    source=r['source_sha256']; candidate=candidate_sha(r)
+    key=dict(package=n,account=args.account,source_sha256=source,candidate_sha256=candidate)
+    def check_queue():
+     q=queue_item(client,n)
+     if not q or q['reviewed_by_you'] or count(q['note'])!=expected:
+      raise ValueError('Live review count changed')
+    try:
+     page=client.get_review_page(n)
+     if (page['owner']!='yeager' or canon(page['short_orig'])!=canon(r['original_short'])
+         or canon(page['long_orig'])!=canon(r['original_long'])
+         or canon(page['short_trans'])!=canon(r['candidate_short'])
+         or canon(page['long_trans'])!=canon(r['candidate_long'])):
+      raise ValueError('Live revision changed')
+     if args.phase=='compare':
+      try: segments=compare(r,args.account)
+      except (OSError,ValueError,KeyError,TypeError) as exc:
+       append(ROOT/'DDTP-ordered-model-errors.jsonl',dict(key,error=str(exc)[:200],timestamp=time.time()))
+       print(n,'local model deferred',str(exc)[:120],flush=True)
+       return
+      if not all(s['verdict']=='equivalent' for s in segments):
+       flag(n,'manual_hold',args.account+': model comparison uncertain or incorrect',source,candidate)
+       print(n,'held for review',flush=True)
+      else:
+       with EVIDENCE.open('a') as evidence:
+        fcntl.flock(evidence,fcntl.LOCK_EX)
+        evidence.write(json.dumps(dict(key,method='local_model_source_comparison',model=MODEL,
+                           status='passed',segments=segments,compared_at=time.time(),
+                           note='Lokalt modellpass efter föregående granskningskvitto.'),ensure_ascii=False)+'\n')
+        evidence.flush()
+       print(n,'model comparison passed',flush=True)
+     else:
+      def before_post():
+       check_queue()
+       append(LOG,dict(key,status='attempt_started',timestamp=time.time()))
+      with documented_additional_assistant_review(n,args.account,source,candidate,item=r):
+       result=review_one(client,args.account,r,r,expected_owner='yeager',
+                 description_ids=[records[n]['description_id']],before_post=before_post,
+                 queue_snapshot=queue.get(n), review_comment='Separat källjämförelse med lokal språkmodell på uppdrag.')
+      append(LOG,dict(key,**result,review_method='local_model_source_comparison',
+                      review_note='Separat lokalt modellpass.',timestamp=time.time()))
+      print(n,result['status'],flush=True)
+    except Exception as exc:
+     if args.phase=='apply':
+      append(LOG,dict(key,status='needs_check',error=str(exc)[:200],timestamp=time.time()))
+     else:
+      append(ROOT/'DDTP-ordered-model-errors.jsonl',dict(key,error=str(exc)[:200],timestamp=time.time()))
+     print(n,'deferred',str(exc)[:160],flush=True)
+     if network.transport_error(exc):
+      network.record_failure();return
+   time.sleep(15)
+if __name__=='__main__':main()
