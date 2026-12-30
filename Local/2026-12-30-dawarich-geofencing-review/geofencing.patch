@@ -1,0 +1,84 @@
+--- a/config/locales/geofencing.sv.yml
++++ b/config/locales/geofencing.sv.yml
+@@ -12,21 +12,21 @@
+     notifications:
+       deactivated:
+         title: Webhook avstängd
+-        content: Webhooken ”%{name}” misslyckades med fem leveranser i rad och stängdes av. Kontrollera mottagarens
+-          URL och slå sedan på den igen under Inställningar → Geofencing.
++        content: Webhooken ”%{name}” stängdes av efter fem misslyckade leveranser i rad. Kontrollera mottagarens
++          URL och slå sedan på den igen under Inställningar → Geostängsel.
+   settings:
+     navigation:
+-      geofencing: Geofencing
++      geofencing: Geostängsel
+     geofencing:
+       show:
+-        title: Geofencing
++        title: Geostängsel
+         intro: Dawarich registrerar när du går in på eller lämnar en plats där ”Avisera vid ankomst och avfärd”
+           är aktiverat. Uppgifterna rapporteras av telefonen eller härleds från mottagna positioner. Varje händelse
+           kan skickas till dina egna tjänster.
+         webhooks: Webhooks
+         webhooks_intro: Varje händelse skickas som en signerad JSON-POST. Jämför rubriken X-Dawarich-Signature med
+           en HMAC-SHA256 som beräknats på innehållet med din hemlighet.
+-        no_webhooks: Inga webbhooks än.
++        no_webhooks: Inga webhooks ännu.
+         new_webhook: Ny webhook
+         upgrade_title: Webhooks ingår i Pro
+         upgrade_text: Skicka ankomst- och avfärdshändelser till Home Assistant, Node-RED, n8n eller en egen tjänst.
+@@ -38,11 +38,11 @@
+           och avfärd”.
+         open_places: Öppna platser
+         place: Plats
+-        all_places: Alla ställen
++        all_places: Alla platser
+         from: Från
+         to: Till
+         filter: Filter
+-        time: Tiden
++        time: Tid
+         event: Händelse
+         source: Källa
+         deliveries: Leveranser
+@@ -66,8 +66,8 @@
+         places: Platser
+         places_hint: Lämna alla omarkerade för att få händelser för alla platser som aviserar.
+         home_assistant_hint: Home Assistant svarar med 200 på varje begäran, även om webhook-ID:t är fel. ”Levererad”
+-          här bevisar därför inte att automatiseringen kördes. Kontrollera dess spårning i Home Assistant. Home
+-          Assistant kan inte kontrollera signaturen. Det är webhook-ID:t i URL:en som håller den privat.
++          här innebär därför inte att automatiseringen kördes. Kontrollera dess spårning i Home Assistant. Home
++          Assistant kan inte kontrollera signaturen. Webhooken hålls privat genom webhook-ID:t i webbadressen.
+         home_assistant_cloud_hint: Som standard accepterar Home Assistant bara webhooks från sitt eget nätverk.
+           Använd en Nabu Casa-webhook-URL eller stäng av local_only i utlösarens webhook-inställningar.
+         active: Aktiv
+@@ -81,8 +81,8 @@
+         places_count:
+           one: '%{count} plats'
+           other: '%{count} platser'
+-        last_success: Senast levererad för %{time} sedan
+-        never_delivered: Inget levererat än.
++        last_success: Senaste leverans för %{time} sedan
++        never_delivered: Inga leveranser ännu
+         failures:
+           one: '%{count} misslyckad leverans i rad'
+           other: '%{count} misslyckade leveranser i rad'
+@@ -99,14 +99,14 @@
+         copy: Kopiera
+       show:
+         title: 'Leveranser: %{name}'
+-        back: Tillbaka till geofencing
+-        empty: Ingen leverans än.
+-        time: Tiden
++        back: Tillbaka till geostängsel
++        empty: Inga leveranser ännu.
++        time: Tid
+         event: Händelse
+         status: Status
+         attempts: Försök
+         response: Svar
+-        retry: Försök igen.
++        retry: Försök igen
+         test: Test
+         statuses:
+           pending: Väntande

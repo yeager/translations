@@ -1,0 +1,91 @@
+måste använda https
+Du kan ha upp till %{count} webhooks.
+Webhook avstängd
+Webhooken ”%{name}” stängdes av efter fem misslyckade leveranser i rad. Kontrollera mottagarens URL och slå sedan på den igen under Inställningar → Geostängsel.
+Geostängsel
+Geostängsel
+Dawarich registrerar när du går in på eller lämnar en plats där ”Avisera vid ankomst och avfärd” är aktiverat. Uppgifterna rapporteras av telefonen eller härleds från mottagna positioner. Varje händelse kan skickas till dina egna tjänster.
+Webhooks
+Varje händelse skickas som en signerad JSON-POST. Jämför rubriken X-Dawarich-Signature med en HMAC-SHA256 som beräknats på innehållet med din hemlighet.
+Inga webhooks ännu.
+Ny webhook
+Webhooks ingår i Pro
+Skicka ankomst- och avfärdshändelser till Home Assistant, Node-RED, n8n eller en egen tjänst.
+Uppgradera till Pro
+Händelser
+Inga ankomst- eller avfärdshändelser ännu. De visas när telefonen eller spårningsappen rapporterar en position inom en av dessa platser.
+Ingen plats rapporterar ankomst och avfärd ännu. Öppna en plats och aktivera ”Avisera vid ankomst och avfärd”.
+Öppna platser
+Plats
+Alla platser
+Från
+Till
+Filter
+Tid
+Händelse
+Källa
+Leveranser
+Ankomst
+Avfärd
+Telefon
+Platspunkter
+OwnTracks
+%{count} levererade
+%{count} misslyckats
+%{count} på gång
+Inte skickat: anlände mer än %{minutes} minuter för sent
+Inte skickat: fler än %{count} ankomst- och avfärdshändelser under en timme
+Namn
+URL
+Händelser
+Platser
+Lämna alla omarkerade för att få händelser för alla platser som aviserar.
+Home Assistant svarar med 200 på varje begäran, även om webhook-ID:t är fel. ”Levererad” här innebär därför inte att automatiseringen kördes. Kontrollera dess spårning i Home Assistant. Home Assistant kan inte kontrollera signaturen. Webhooken hålls privat genom webhook-ID:t i webbadressen.
+Som standard accepterar Home Assistant bara webhooks från sitt eget nätverk. Använd en Nabu Casa-webhook-URL eller stäng av local_only i utlösarens webhook-inställningar.
+Aktiv
+Spara
+Lägg till webhook
+Aktiv
+Avstängd
+Misslyckas
+Alla platser
+%{count} plats
+%{count} platser
+Senaste leverans för %{time} sedan
+Inga leveranser ännu
+%{count} misslyckad leverans i rad
+%{count} misslyckade leveranser i rad
+Skicka test
+Leveranser
+Ny hemlighet
+Ta bort
+Redigera
+Skapa en ny hemlighet? Den gamla slutar fungera omedelbart.
+Ta bort den här webhooken?
+Signeringshemlighet för %{name}
+Kopiera den nu. Den visas inte igen.
+Kopiera
+Leveranser: %{name}
+Tillbaka till geostängsel
+Inga leveranser ännu.
+Tid
+Händelse
+Status
+Försök
+Svar
+Försök igen
+Test
+Väntande
+Levererad
+Misslyckad
+Försöker igen
+Webhooken har lagts till.
+Webhooken har sparats.
+Webhooken har tagits bort.
+Testhändelsen har skickats.
+Aktivera först ”Avisera vid ankomst och avfärd” för en plats för att skicka en testhändelse.
+För många testförsök. Vänta en minut och försök igen.
+Leveransen har lagts i kön igen.
+Avisera vid ankomst och avfärd
+Använder besöksradien (%{radius} m).
+Händelser och webhooks
