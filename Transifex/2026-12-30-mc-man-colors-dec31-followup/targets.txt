@@ -1,0 +1,33 @@
+I<input> anger färgen för inmatningsrader i frågedialoger.
+I<gauge> anger färgen på den fyllda delen av förloppsindikatorn, som visar hur långt en filåtgärd som kopiering har kommit.
+I<disabled> anger färgen för ett element som inte kan väljas.
+Dialogrutorna använder följande färger. I<dnormal> används för vanlig text, I<dfocus> för det valda elementet, I<dhotnormal> för att utmärka snabbtangenter i vanliga element och I<dhotfocus> för att utmärka dem i det valda elementet.
+Menyer använder samma princip men med taggarna menunormal, menusel, menuhot, menuhotsel och menuinactive.
+Hjälpen använder följande färger. I<helpnormal> används för vanlig text, I<helpitalic> för kursiverad text i manualsidan, I<helpbold> för fetstilad text, I<helplink> för ej valda länkar och I<helpslink> för den valda länken.
+Popupmenyn använder följande färger. I<pmenunormal> används för ej valda poster och som bakgrundsfärg i menyn, I<pmenusel> för den valda posten och I<pmenutitle> för menyrubriken.
+Möjliga färger är black, gray, red, brightred, green, brightgreen, brown, yellow, blue, brightblue, magenta, brightmagenta, cyan, brightcyan, lightgray och white. Det särskilda nyckelordet ”default” ger genomskinlig bakgrund och får bara användas för bakgrundsfärgen. Nyckelordet ”base” betyder mc:s huvudfärger. Med 256 färger kan de anges som color16 till color255 eller som rgb000 till rgb555 och gray0 till gray23. Exempel:
+Attributen kan vara bold, underline, reverse och blink. Skilj dem åt med plustecken om du vill ange flera. Det särskilda ordet ”none” betyder inga attribut, utan att falla tillbaka på base_color. Exempel:
+Du kan ändra utseendet på Midnight Commander genom att ange en fil som beskriver färger och linjer för ramar. Färger kan också definieras om enligt avsnittet Colors\&.
+En skalfil söks i följande ordning tills en hittas:
+Kommandoradsalternativet, miljövariabeln och parametern i konfigurationsfilen kan innehålla den absoluta sökvägen till skalfilen, med eller utan filändelsen .ini. Filen söks på följande platser tills den hittas:
+Mer information finns i:
+Beskrivning av avsnitt och parametrar
+Definitioner av färgpar
+Rita linjer
+Kompatibilitet
+  Beskrivning av avsnitt och parametrar
+Avsnittet B<[skin]> innehåller metadata för skalfilen. Parametern I<description> innehåller en kort beskrivning av skalet.
+Avsnittet B<[filehighlight]> beskriver färgpar för markering av filnamn. Parameternamnen måste motsvara avsnittsnamnen i filhighlight.ini. Se Filenames Highlight för mer information.
+Avsnittet B<[core]> beskriver element som används överallt.
+Standardfärgparet. Används i alla andra avsnitt som saknar färgdefinitioner
+markör
+markerade data
+markör på markerade data
+färgen på den fyllda delen av förloppsindikatorn
+färgen för inmatningsrader i frågedialoger
+färgen för markerad inmatning
+färgen för inmatning före den första ändringen eller markörförflyttningen
+färgen för markerad text på kommandoraden
+omvänd färg
+Avsnittet B<[dialog]> beskriver elementen i dialogfönster, utom feldialoger.
+Standardfärgen för avsnittet. Om den saknas används [core]._default_
