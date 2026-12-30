@@ -1,0 +1,2669 @@
+MCEDIT
+
+
+
+
+mcedit – intern filredigerare i GNU Midnight Commander.
+
+
+
+BESKRIVNING
+
+
+
+Gå till den angivna raden (sätt inget blanksteg mellan tecknet I<+> och numret).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tips: Använd C-x t för att kopiera markerade filers namn till kommandoraden.
+Tips: Använd C-x p för att kopiera den aktuella sökvägen till kommandoraden.
+Tips: Komplettering: använd M-Tab (eller Esc+Tab). Tryck två gånger för att visa en lista.
+Tips: Använd M-p och M-n för att komma åt kommandohistoriken.
+Tips: Behöver du skriva ett tecken ordagrant? Tryck Control-q och sedan tecknet.
+Tips: Vill du slippa de här meddelandena? Stäng av dem i menyn Alternativ/Layout.
+Tips: Lägg till ett snedstreck sist i matchningsmönstret för att välja kataloger.
+Tips: Om terminalen saknar funktionstangenter kan du använda tangentsekvensen ESC + siffra.
+Tips: GNU Midnight Commanders webbplats: https://midnight-commander.org
+Tips: Skicka felrapporter till https://github.com/MidnightCommander/mc/issues
+Tips: Tab växlar mellan panelerna.
+Tips: Tryck på Retur på en tar-fil för att visa innehållet i VFS.
+Tips: Vi har också en trevlig manualsida.
+Tips: Vill du använda navigering i Lynx-stil? Aktivera det i konfigurationsdialogrutan.
+Tips: %-makron fungerar även på kommandoraden.
+Tips: Med M-! kan du köra program och visa utdata i visaren.
+Tips: Fillistans format kan anpassas. Kör ”man mc” för mer information.
+Tips: %D/%T ersätts med de markerade filerna i den motsatta katalogen.
+Tips: Vill du använda det vanliga skalet? Tryck på C-o. Tryck på C-o igen för att återgå till MC.
+Tips: Om du anger variabeln CDPATH kan du spara tangenttryckningar när du använder cd.
+Tips: Om du vill visa dolda filer som börjar med punkt ställer du in det i konfigurationsdialogrutan.
+Tips: Om du vill visa säkerhetskopior som slutar på *~ ställer du in det i konfigurationsdialogrutan.
+Tips: Komplettering fungerar på alla inmatningsrader i alla dialogrutor. Tryck på M-Tab.
+Tips: På långsamma terminaler kan flaggan -s hjälpa.
+Tips: Använd knappen Panelisera i Sök efter fil för att arbeta med de hittade filerna.
+Tips: Vill du göra avancerade sökningar? Använd kommandot Extern panelisering.
+Tips: Byt katalog medan du skriver ett kommando med M-c (snabbt katalogbyte).
+Tips: Skalkommandon fungerar inte när du använder ett fjärranslutet filsystem.
+Tips: Få tillbaka texten med C-y.
+Tips: Fungerar inte vissa tangenter? Titta under Alternativ/Lär in tangenter.
+Tips: Visa utdata från ett kommando i visaren med M-!
+Tips: F13 (eller Skift-F3) öppnar visaren i råläge.
+Tips: Du kan ange vilken redigerare F4 ska starta med skalvariabeln EDITOR.
+Tips: Du kan ange den externa visaren med skalvariablerna VIEWER eller PAGER.
+Tips: Du kan stänga av alla bekräftelsefrågor i Alternativ/Bekräftelse.
+Tips: Hoppa direkt till ofta använda kataloger med C-\.
+Tips: Du kan använda anonym FTP i mc med kommandot 'cd ftp://machine.edu'
+Tips: FTP-stöd finns inbyggt i Midnight Commander. Öppna menyn Fil/FTP-länk.
+Tips: M-t växlar snabbt mellan fillistningslägena.
+Tips: Ange användarnamnet för FTP så här: 'cd ftp://user@machine.edu'
+Tips: Du kan bläddra bland RPM-filer genom att trycka på Retur på en RPM-fil.
+Tips: Lägg till ett snedstreck om du vill markera kataloger i filvalsdialogrutan.
+Tips: Du kan behöva hålla ned Skift för att klippa ut och klistra in med musen
+Tips: Lägg till FTP-platser som du ofta besöker i snabbvalslistan genom att trycka på C-\.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Skinn
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ingen översättning
+Varning: kan inte läsa in listan över teckenkodningar
+7-bitars ASCII
+Kan inte översätta från %s till %s
+Händelsesystemet är redan initierat
+Misslyckades med att initiera händelsesystemet
+Händelsesystemet är inte initierat
+Kontrollera indata! Vissa parametrar är NULL!
+Kan inte skapa gruppen '%s' för händelser!
+Kan inte skapa händelsen '%s'!
+Copyright (C) 1996-%zu Free Software Foundation
+Filen ”%s” redigeras redan. Användare: %s Process-ID: %d
+Fil låst
+&Ta över låset
+&Ignorera lås
+Kan inte skapa katalogen %s
+ALLVARLIGT FEL: inte en katalog:
+Talet är utanför tillåtet intervall (ska rymmas i en byte, 0 <= n <= 0xFF, angivet hexadecimalt)
+Otillåtet tecken
+Omatchat citattecken
+Det hexadecimala mönstret är fel vid position %d: %s.
+Söksträngen hittades inte
+Ännu inte implementerat
+Antalet ersättningstoken skiljer sig från antalet hittade token
+Otillåtet symbolnummer %d
+Fel i reguljärt uttryck
+No&rmal
+Re&guljärt uttryck
+He&xadecimal
+&Jokerteckensökning
+Det gick inte att läsa in temat ”%s”.\nStandardtemat har lästs in
+Det gick inte att tolka temat ”%s”.\nStandardtemat har lästs in
+Temat '%s' med fullfärgsstöd kan inte användas: %s Förinställt tema har laddats
+Kan inte använda temat ”%s” med stöd för 256 färger: %s Standardtemat har lästs in
+ Om din terminal har stöd för 256 färger måste du ställa in din TERM- miljövariabel så att den matchar din terminal, kanske med hjälp av en *-256color- eller *-direct256-variant. Använd kommandot ’toe -a’ för att lista alla tillgängliga varianter på ditt system. 
+För 24-bitars färg krävs ncurses-biblioteket version 6.1 eller senare med stöd för breda tecken och ABI 6 eller senare. Uppgradera ditt system. 
+ Om terminalen stöder 24-bitars färg måste du ange miljövariabeln TERM till en variant av typen *-direct256, *-direct16 eller *-direct. Kommandot 'toe -a' listar alla tillgängliga varianter på ditt system. 
+Fullfärg stöds inte i den här versionen av S-Lang.
+ Om terminalen stöder 24-bitars färg måste du ange miljövariabeln TERM till en variant av typen *-direct256, *-direct16 eller *-direct. Kommandot 'toe -a' listar alla tillgängliga varianter på ditt system. Du kan även ange COLORTERM=truecolor. 
+Escape
+Funktionstangent 1
+Funktionstangent 2
+Funktionstangent 3
+Funktionstangent 4
+Funktionstangent 5
+Funktionstangent 6
+Funktionstangent 7
+Funktionstangent 8
+Funktionstangent 9
+Funktionstangent 10
+Funktionstangent 11
+Funktionstangent 12
+Funktionstangent 13
+Funktionstangent 14
+Funktionstangent 15
+Funktionstangent 16
+Funktionstangent 17
+Funktionstangent 18
+Funktionstangent 19
+Funktionstangent 20
+Komplettering/M-tab
+Bakåttabb/S-tab
+Backsteg
+Uppåtpil
+Nedåtpil
+Vänsterpil
+Högerpil
+Infoga
+Ta bort
+Hem
+End
+Sida upp
+Sida ned
+/ på det numeriska tangentbordet
+* på det numeriska tangentbordet
+- på det numeriska tangentbordet
++ på det numeriska tangentbordet
+Vänsterpil, numeriskt tangentbord
+Högerpil, numeriskt tangentbord
+Uppåtpil, numeriskt tangentbord
+Nedåtpil, numeriskt tangentbord
+Home, numeriskt tangentbord
+End, numeriskt tangentbord
+Sida ned, numeriskt tangentbord
+Sida upp, numeriskt tangentbord
+Infoga, numeriskt tangentbord
+Ta bort, numeriskt tangentbord
+Retur, numeriskt tangentbord
+Funktionstangent 21
+Funktionstangent 22
+Funktionstangent 23
+Funktionstangent 24
+A1-tangenten
+C1-tangenten
+Asterisk
+Minus
+Plus
+Punkt
+Mindre än
+Större än
+Lika med
+Komma
+Apostrof
+Kolon
+Semikolon
+Utropstecken
+Frågetecken
+Et-tecken (&)
+Dollartecken
+Citationstecken
+Procenttecken
+Cirkumflex
+Tilde
+Primtecken
+Understreck
+Understreck
+Vertikalstreck
+Vänster parentes
+Höger parentes
+Vänster hakparentes
+Höger hakparentes
+Vänster klammerparentes
+Höger klammerparentes
+Retur
+Tabulator
+Mellanslag
+Snedstreck
+Omvänt snedstreck
+Nummertecken #
+Snabel-a
+Ctrl
+Alt
+Skift
+Miljövariabeln TERM är inte angiven! 
+Kan inte kontrollera SIGWINCH-röret
+ Det går inte att skapa ett rör för SIGWINCH: %s (%d) 
+ Det går inte att konfigurera skrivänden på SIGWINCH-röret: %s (%d) 
+ Det går inte att konfigurera läsänden på SIGWINCH-röret: %s (%d) 
+Skärmstorleken %d×%d stöds inte. Kontrollera miljövariabeln TERM. 
+B
+kB
+KiB
+MB
+MiB
+GB
+GiB
+Kan inte skapa rörbeskrivare
+Kan inte skapa rörströmmar
+Oväntat fel i select() vid läsning av data från en underprocess: %s
+Det går inte att stänga rörbeskrivaren (p == NULL)
+Oväntat fel i waitpid(): %s
+Cacheminnet för katalogen har löpt ut för %s
+%s: %s: %s %3d%% (%lld) byte överförda
+%s: %s: %s %lld byte överförda
+Startar linjär överföring...
+Hämtar fil
+Ändringar i filen gick förlorade: %s
+Ändringar i filen gick förlorade
+Det går inte att skapa en tillfällig katalog %s: %s. Tillfälliga filer kommer inte att skapas 
+Tryck på valfri tangent för att fortsätta...
+Kunde inte tolka:
+Resten av tolkningsfelen ignoreras.
+Internt fel:
+Lösenord:
+Skärmar
+Historik
+DialogTitle|Rensa historik
+Vill du rensa den här historiken?
+&Ja
+&Nej
+&OK
+&Avbryt
+Bakgrundsprocess:
+Fel
+%s (%d)
+&Avbryt
+Visa den aktuella versionen
+Skriv ut datakatalog
+Skriv ut extra information om använda datakataloger
+Skriv ut konfigurationsalternativ
+Skriv ut den senaste arbetskatalogen till angiven fil
+<fil>
+Aktiverar stöd för underskal (standardval)
+Stäng av stöd för underskal
+Logga FTP-dialogen till angiven fil
+Startar filvisaren
+Redigera filer
+<fil> ...
+Tvinga fram xterm-funktioner
+Stäng av stöd för X11
+Försöker använda äldre musklicksspårning med markering
+Stäng av musstödet i textversionen
+Försöker använda termcap istället för terminfo
+För körning på långsamma terminaler
+Använd '+', '-' och '|' för att rita
+Läs in tangentbindningar från angiven fil
+Läs inte in tangentbindningar från fil, använd standardvärden
+Begär körning i svartvitt
+Begär körning i färgläge
+Visa mc med angivet tema
+<sträng>
+[+radnr] fil1[:radnr] [fil2[:radnr]...]
+fil
+fil1 fil2
+[denna_katalog] [andra_panelens_katalog]
+ Skicka alla felrapporter (inklusive utdata från '%s -V') som ärenden på %s 
+Huvudalternativ
+Terminalalternativ
+Färgalternativ
+Det gick inte att tolka argumenten!
+MC har byggts utan inbyggd redigerare.
+Inga argument angavs till filvisaren.
+Två filer krävs för att starta diffvisaren.
+Fel i bakgrundsprotokollet
+Läsning misslyckades
+Fel i bakgrundsprocess
+Okänt fel i underprocessen
+Underprocessen avslutades oväntat
+En bakgrundsprocess begärde fler argument än vad som kan hanteras.
+&Stäng
+Ange söksträng:
+&Skiftlägeskänsligt
+&Bakåt
+&Hela ord
+Alla te&ckenkodningar
+Sök
+Sök är inaktiverat
+Kan inte skapa en tillfällig jämförelsefil
+Kan inte skapa säkerhetskopia %s~~~
+Det går inte att skapa en tillfällig sammanslagningsfil
+&Snabbast (anta stora filer)
+&Minimal (hitta så få ändringar som möjligt)
+Jämförelsealgoritm
+Extra alternativ för jämförelsen
+&Ignorera skiftläge
+Ignorera &tabexpansion
+Ignorera &ändringar i blanksteg
+Ignorera alla &blanktecken
+Ta bort avslutande &vagnretur
+Jämförelsealternativ
+Redigera
+Redigering inaktiverad
+Gå till rad (vänster)
+Gå till rad (höger)
+Ange rad:
+ButtonBar|Hjälp
+ButtonBar|Spara
+ButtonBar|Redig
+ButtonBar|Sammanfoga
+ButtonBar|Sök
+ButtonBar|Inst
+ButtonBar|Avslut
+Filer har ändrats. Spara när du avslutar?
+%s håller på att stängas ner. Spara modifierade filer?
+Avsluta
+Diff:
+Filnamnet är tomt!
+%s är en katalog
+Kan inte läsa filstatus för %s
+Jämförelsevisaren: ogiltigt läge
+Två filer krävs för jämförelsen
+Läser in: %3d%%
+Laddar...
+Kan inte öppna %s
+Ladda fil
+Fel vid läsning av %s
+%s är inte en vanlig fil
+Filen "%s" är för stor. Öppna ändå?
+Varning
+Fel vid läsning från rör: %s
+Kan inte öppna rör för läsning %s
+Filen har hårda länkar. Koppla loss den innan den sparas?
+Filen har ändrats under tiden. Spara ändå?
+Fel vid skrivning till rör: %s
+Det går inte att öppna filen %s för skrivning
+Filen som du sparar slutar inte med en radbrytning.
+F&ortsätt
+Ändra i&nte
+&Unix-format (LF)
+&Windows/DOS-format (CR LF)
+&Macintosh-format (CR)
+Ange filnamn:
+Ändra radbrytningar till:
+Spara som
+Det går inte att skapa en katalog %s
+S&nabbspara
+&Spara säkert
+&Skapa säkerhetskopior med följande filnamnstillägg:
+Kontrollera &POSIX-radslut
+Inställningar för att spara filer
+Det går inte att spara %s: inte en vanlig fil
+En fil med detta namn finns redan
+&Skriv över
+Kan inte spara fil
+Bekräfta att filen ska sparas: ”%s”
+Spara fil
+&Spara
+Ladda
+Redigera syntaxfil
+Vilken syntaxfil vill du redigera?
+&Användarens
+&Systemets
+Menyredigering
+Vilken menyfil vill du redigera?
+&Lokal
+[Namnlös]
+Filen %s har ändrats. Spara innan nedstängning?
+Stäng fil
+%s håller på att stängas ner. Spara modifierade filen %s?
+Denna funktion är inte implementerad
+Kan inte spara till fil
+Gå till rad
+Spara block
+Det går inte att spara block
+Infoga fil
+Kan inte infoga fil
+Du måste först markera ett textblock
+Kör sortering
+Ange sorteringsalternativ, åtskilda med blanktecken (se manualsidan för sort(1)):
+Sorteringskommandot kunde inte köras
+Sorteringens returvärde var inte noll: %s
+Klistra in utmatning från externt kommando
+Ange skalkommandon:
+Kan inte utföra externt kommando
+mail -s <ämne> -c <kopia> <till>
+Till
+Ämne
+Kopior till
+E-post
+Infoga bokstavligt tecken
+Tryck på valfri tangent:
+Den aktuella texten har ändrats utan att sparas i en fil. Om du fortsätter går ändringarna förlorade.
+Avbryt
+Samlar in kompletteringar
+Namnlös
+Spara makro
+Tryck på en ny snabbtangent för makrot:
+Ta bort makro
+Tryck på makrots snabbtangent:
+Makro togs inte bort
+Repetera senaste kommandon
+Antal upprepningar:
+Öppna &fil...
+&Ny
+S&täng
+&Historik…
+Spara &som...
+&Infoga fil...
+&Kopiera till fil...
+Användar&meny...
+&Om...
+&Avsluta
+Å&ngra
+&Gör om
+&Växla mellan infogning och överskrivning
+Vä&xla markering
+&Markera kolumner
+Markera &allt
+Avmarke&ra
+&Kopiera
+&Flytta
+&Ta bort
+Ko&piera till urklippsfil
+K&lipp ut till urklippsfil
+Kl&istra in från urklippsfil
+&Början
+&Slut
+&Sök...
+Sök &igen
+&Ersätt...
+&Växla bokmärke
+&Nästa bokmärke
+&Föregående bokmärke
+&Rensa bokmärken
+&Gå till rad...
+Växla &radnummer
+Gå till &matchande parentes
+Växla s&yntaxmarkering
+Växla &höger marginal
+&Hitta deklaration
+Tillbaks från &deklaration
+&Framåt till deklaration
+&Teckenkodning...
+Rita &om skärmen
+&Börja/sluta spela in makro
+T&a bort makro...
+Spela in/repetera å&tgärder
+&Stavningskontroll
+&Kontrollera ord
+Ändra s&pråk för stavning...
+&E-posta...
+Infoga &bokstavligt tecken…
+Infoga &datum/tid
+&Formatera paragraf
+&Sortera...
+&Klistra in utmatning från...
+&Extern formatterare
+Fl&ytta
+&Ändra storlek
+&Växla fullskärm
+&Nästa
+&Föregående
+&Lista...
+&Allmänt...
+&Sparläge...
+Lär in &tangenter...
+Sy&ntaxmarkering...
+S&yntaxfil
+&Menyfil
+&Spara inställningar
+&Fil
+R&edigera
+&Sök
+&Kommando
+For&mat
+&Fönster
+&Alternativ
+I&ngen
+&Dynamisk styckeindelning
+&Skrivmaskinsradbrytning
+Radbrytning
+Tabulering
+Falska &halva tabbar
+&Backsteg över tabulatorer
+F&yll tabbar med mellanslag
+Tabbredd:
+Andra alternativ
+&Retur ger automatiskt indrag
+Bekräfta &innan du sparar
+Spara fil&position
+Synliga avslutande &blanksteg
+Synliga &tabulatorer
+Synta&xmarkering
+&Placera markören efter infogat block
+Fast ma&rkering
+Mar&kör bortom radslut
+&Gruppera ångra-åtgärder
+Radbrytning vid längd:
+Redigerarinställningar
+&I markerat
+Hi&tta alla
+Söker %s: %3d%%
+Söker efter %s
+Ange ersättningssträng:
+Ersätt
+Ersätt med:
+&Ersätt
+A&lla
+&Hoppa över
+Bekräfta ersättning
+%ld ersättningar gjordes
+En användarvänlig textredigerare skriven för %s.
+Om
+Öppna filer
+Redigera: 
+ButtonBar|Marker
+ButtonBar|Ersätt
+ButtonBar|Kopiera
+ButtonBar|Flytta
+ButtonBar|TaBort
+ButtonBar|DraNer
+Bretonska
+Tjeckiska
+Walesiska
+Danska
+Tyska
+Grekiska
+Engelska
+Brittisk engelska
+Kanadensisk engelska
+Amerikansk engelska
+Esperanto
+Spanska
+Färöiska
+Franska
+Italienska
+Nederländska
+Norska
+Polska
+Portugisiska
+Rumänska
+Ryska
+Slovakiska
+Svenska
+Ukrainska
+&Lägg till ord
+Språk
+Felstavad
+Kontrollera ord
+Föreslå
+Välj språk
+Välj syntaxmarkering
+< Auto >
+< Läs om aktuell syntax >
+Det går inte att öppna filen %s
+Läs in syntaxfil
+Fel i filen %s på rad %d
+Commander kan inte byta katalog till den som underskalet hävdar att du är i. Kanske har du tagit bort din arbetskatalog, eller gett dig själv extra rättigheter med "su"-kommandot?
+En lokal kopia av %s kunde inte hämtas
+Skalet kör redan ett kommando
+Varken xterm eller Linux-konsol; underskalet kan inte växlas.
+Skriv "exit" för att återgå till %s
+&Ställ in alla
+Ho&ppa över
+&Sätt
+ägare
+grupp
+andra
+Flagga
+Rättigheter (oktalt): %o
+Avancerat chown-kommando
+Kan inte ändra rättigheter för %sn%s
+Kan inte ändra ägare för %sn%s
+Kan inte ändra rättigheter för %s
+Kan inte ändra ägare för %s
+<Standard>
+Teman
+Kör
+Stannad
+Identifierad teckenkodning för skärmen: %s
+Vald teckenkodning för filinmatning/utmatning: %s
+Klassisk terminalfilhanterare inspirerad av Norton Commander.
+Al&drig
+På &enkla terminaler
+All&tid
+Filåtgärder
+&Utförlig information
+&Beräkna totaler
+Klassisk visning av &förlopp
+Automatiskt namn vid &katalogskapande
+&Förallokera utrymme
+Esc-tangentläge
+&Enkel tryckning
+Tidsgräns:
+Paus efter körning
+Använd intern &redigerare
+Använd intern &visare
+Be om &namn på ny fil
+Automen&yer
+&Rullgardinsmenyer
+&Skalmönster
+&Komplettera: visa alla
+&Roterande streck
+&Cd följer länkar
+Säker bort&tagning
+Säker överskrivning
+A&utospara inställningar
+Inställningar
+Tema:
+&Skuggor
+Utseende
+Skiftlä&gesokänsligt
+Använd panelens &sorteringsläge
+Visa filstatus&rad
+An&vänd SI-storleksenheter
+B&landa filer och kataloger
+Visa &säkerhetskopior
+Visa &dolda filer
+Snabb &katalogomladdning
+Markering flyttar &nedåt
+&Invertera endast filmarkeringen
+Enkelt &platsbyte
+A&utospara panelinställningar
+Navigering
+Lyn&x-liknande rörelser
+Sid&rullning
+&Centrerad rullning
+&Sidrullning med musen
+Filfärgkodning
+Fil&typer
+&Rättigheter
+Snabbsök
+Panelalternativ
+Information
+Snabb omläsning kanske inte visar katalogens exakta innehåll. I så fall behöver du läsa om katalogen manuellt. Se manualsidan för detaljer.
+&Fullständig fillista
+&Kortfattad fillista:
+&Lång fillista
+&Användardefinierad:
+kolumner
+Fil&statusrad
+Listformat
+&Körbara först
+O&mvänd
+Sorteringsordning
+Confirmation|&Ta bort
+Confirmation|&Skriv över
+Confirmation|&Exekvera
+Confirmation|A&vsluta
+Confirmation|Ta bort &katalogfavoriter
+Confirmation|&Historikrensning
+Bekräftelse
+Katalogträd
+Tidsgräns för att frigöra alla VFS (sek):
+Anonymt FTP-lösenord:
+Tidsgräns för FTP-katalogcache (sek):
+A&nvänd alltid FTP-proxy:
+An&vänd ~/.netrc
+Använd &passivt läge
+Använd passivt läge genom pro&xy
+Inställningar för virtuella filsystem
+cd
+Snabb cd
+Existerande filnamn (filnamnet som symlänken kommer att peka mot):
+Länknamn:
+Symbolisk länk
+&Stoppa
+&Fortsätt
+&Döda
+Bakgrundsjobb
+Det går inte att ändra katalog till %s
+Säker radering
+Återställ
+Synkrona uppdateringar
+Synkrona kataloguppdateringar
+Oföränderlig
+Lägg bara till
+Ingen dumpning
+Uppdatera inte åtkomsttid
+Komprimera
+Komprimerade kluster
+Överhoppad, åtkomst nekad
+Rå åtkomst till komprimerade data
+Krypterad inode
+Journalförda data
+Indexerad katalog
+Ingen sammanslagning av svansar
+Överst i kataloghierarkier
+Inode använder extenter
+Mycket stor fil
+Fil med casefold
+Direkt åtkomst för filer
+Fil med skiftlägesokänsliga namn
+Inode har inline-data
+Projekthierarki
+Verity-skyddad inode
+Skriv &markerade
+Sä&tt markerade
+N&ollställ markerade
+Chattr-kommando
+Kan inte ändra filattribut för %sn%s
+Det går inte att få ext2-attribut för %s
+Kan inte ändra filattribut för %s
+Sätt användar-I&D vid körning
+Sätt &grupp-ID vid körning
+sticky-&biten
+&Läsning för ägaren
+s&krivning av ägaren
+&exekvering/sökning av ägaren
+läsning av gru&ppen
+sk&rivning av gruppen
+e&xekvering/sökning av gruppen
+läs&ning av andra
+skr&ivning av andra
+exek&vering/sökning av andra
+Namn:
+Rättigheter (oktalt):
+Ägarnamn:
+Gruppnamn:
+Chmod-kommando
+Rättighet
+Fil
+Sätt &grupper
+Sätt a&nvändare
+Namn
+Ägarnamn
+Gruppnamn
+Storlek
+Chown-kommando
+Användarnamn
+<Okänd användare>
+<Okänd grupp>
+Ange maskinnamn (F1 för detaljer):
+Filerna är markerade, vill du byta katalog?
+Länka %s till:
+Länk
+Kan inte skapa länk %s
+Kan inte skapa symbolisk länk %s
+Visa fil
+Filnamn:
+Filtrerad vy
+Filterkommando och argument:
+Redigera fil
+Skapa en ny katalog
+Ange katalognamn:
+Redigera filändelsefil
+Vilken filändelsefil vill du redigera?
+&Systemets
+Redigera fil med färgkodningsgrupper
+Vilken färgkodningsfil vill du redigera?
+Jämför kataloger
+Välj jämförelsemetod:
+&Snabb
+&Endast storlek
+&Noggrann
+Båda panelerna måste vara i fillistläge för att använda detta kommando
+'%s' är inte en symbolisk länk
+Symlänk '%s' pekar på:
+Redigera symlänk
+Redigera symlänk, kan inte ta bort %s
+Kan inte redigera symlänk %s
+FTP till maskin
+SFTP till maskin
+Skallänk till maskin
+Kataloginläsning
+Inställningar
+Inställningar sparade till %s
+Inställningar kunde inte sparas till %s
+Kan inte köra kommandon på filsystem som inte är lokala
+Parameter
+Kan inte skapa temporär kommandofil
+Kunde inte skapa rör
+Du har en föråldrad %s-fil. %s använder nu %s-filen. Kopiera dina ändringar av den gamla filen till den nya.
+Formatet för %s%s filen har ändrats med version 4.0. Det verkar som om installationen har misslyckats. Hämta en ny kopia från %s-paketet.
+Formatet för %s filen har ändrats i och med version 4.0. Du kanske antingen vill kopiera den från %s%s eller använda den filen som ett exempel på hur den ska skrivas.
+DialogTitle|Kopiera
+DialogTitle|Flytta
+DialogTitle|Ta bort
+FileOperation|Kopiera
+FileOperation|Flytta
+FileOperation|Ta bort
+%o %f%n"%s"%m
+%o %d %f%m
+filer
+katalog
+kataloger
+filer/kataloger
+ med källfilter:
+Kan inte läsa status för hårdlänkens källfil %s
+Kan inte skapa hårdlänk för mål %s
+Kan inte läsa källans länk %s
+Stabila symlänkar över ickelokala filsystem kan inte skapas:  Inställningen 'stabila symlänkar' kommer att slås av
+Kan inte skapa målsymlänk %s
+"%s" och "%s" är samma katalog
+"%s" och "%s" är samma fil
+I&gnorera
+Ignorera a&lla
+Försök &igen
+Katalog %s är inte tom. Ta bort den rekursivt?
+Bakgrundsprocess: Katalog %s är inte tom. Ta bort den rekursivt?
+&Ingen
+Det går inte att ta bort filen %s
+Kan inte läsa filstatus för %s
+Katalogen "%s" kan inte skrivas över
+Det går inte att flytta filen %s till %s
+Det går inte att ta bort katalogen %s
+Det går inte att komma in i katalogen %s
+Det går inte att skriva över katalogen %s
+Kan inte skriva över fil %s
+Det går inte att flytta katalogen %s till %s
+Kan inte använda ".."!
+Kan inte läsa status för källfilen %s
+Det går inte att få ext2-attribut för källfilen %s
+Det går inte att ange ext2-attribut för målfilen %s
+Det går inte att skapa en särskild fil %s
+Kan inte ändra ägare för målfilen %s
+Kan inte ändra rättigheter för målfilen %s
+Det går inte att öppna källfilen %s
+Omhämtning misslyckades. Filen kommer att skrivas över
+Kan inte läsa status för den öppna källfilen %s
+Kan inte skapa målfil %s
+Kan inte läsa status för den öppna målfilen %s
+Det går inte att allokera utrymme för målfilen i förväg %s
+Det går inte att läsa källfilen %s
+Det går inte att skriva målfilen %s
+(avstannad)
+En ofullständig fil hämtades
+&Behåll
+&Fortsätt kopiera
+Det går inte att stänga källfilen %s
+Det går inte att stänga målfilen %s
+Det går inte att ange ext2-attribut för målfilen %s
+Kan inte läsa status för källkatalogen %s
+Det går inte att få ext2-attribut för källkatalogen %s
+Källan "%s" är inte en katalog %s
+Kan inte kopiera cyklisk symbolisk länk ”%s”
+Destination %s måste vara en katalog %s
+Det går inte att skapa målkatalog %s
+Kan inte ändra ägare för målkatalogen %s
+Kataloger: %zu, total storlek: %s
+Jobbet kunde tyvärr inte göras i bakgrunden
+Pa&usa
+&Fortsätt
+%d:%02d:%02d
+ETA %s
+%.2f MB/s
+%.2f kB/s
+%ld B/s
+Ny      :
+Existerande:
+Skriv över denna fil?
+&Lägg till
+&Hämta om
+Skriv över alla filer?
+Skriv inte över med &tom fil
+&Äldre
+M&indre
+&Storlek skiljer sig
+Filen finns
+Bakgrundsprocessen: Filen finns
+Bearbetade filer: %zu / %zu
+Bearbetade filer: %zu
+Tid: %s %s
+Tid: %s %s (%s)
+Tid: %s
+Tid: %s (%s)
+ Totalt: %s 
+ Totalt: %s / %s 
+Källa
+Mål
+Tar bort
+Använd skal&mönster
+till:
+Följ &länkar
+B&ibehåll attribut
+Bevara e&xt2-attribut
+Gå in i &underkatalog om den finns
+&Stabila symlänkar
+&Bakgrund
+Otillåtet källfilter '%s'
+Fillist&a
+&Snabbvy
+&Info
+&Träd
+Pa&nelisera
+&Listformat...
+&Sorteringsordning...
+&Filter...
+&Teckenkodning...
+FT&P-länk...
+S&kallänk...
+SFTP-lä&nk...
+Läs in i&gen
+&Visa
+Visa &fil...
+Filtrerad v&y
+&Kopiera
+C&hmod
+&Länk
+&Symlänk
+&Relativ symlänk
+Redigera sy&mlänk
+Ch&own
+Ava&ncerad chown
+Cha&ttr
+&Döp om/flytta
+Ska&pa katalog
+Snabb &cd
+Välj &grupp
+Av&markera grupp
+&Invertera markering
+&Avsluta
+&Användarmeny
+Katalog&träd
+&Sök fil
+B&yt plats på paneler
+Visa/dölj &paneler
+Jämför &kataloger
+&Jämför filer
+&Panelisera externt kommando
+V&isa katalogstorlekar
+Kommando&historik
+Hi&storik över visade/redigerade filer
+Katalog&favoriter
+Aktiv &VFS-lista
+&Bakgrundsjobb
+Skä&rmlista
+Redigera &listningsformatet
+Redigera &filändelsefil
+Redigera &menyfilen
+Redigera filen med &färgkodningsgrupper
+K&onfiguration...
+&Layout...
+&Panelalternativ...
+&Bekräftelse...
+&Utseende...
+&Virtuellt FS...
+Paneler:
+Du har %zu öppnad skärm. Avsluta ändå?
+Du har %zu öppnade skärmar. Avsluta ändå?
+Vill du verkligen sluta?
+&Ovanför
+&Vänster
+&Under
+&Höger
+ButtonBar|Meny
+ButtonBar|Visa
+ButtonBar|DöpFly
+ButtonBar|NyKat
+&Byt katalog
+&Igen
+&Panelisera
+&Visa - F3
+&Redigera - F4
+Träffar: %lu
+Felaktigt reguljärt uttryck
+Filnamn:
+Sök i &underkataloger
+Följ s&ymlänkar
+Ignorera &dolda
+Innehåll:
+Sök efter &innehåll
+Ski&ftlägeskänsligt
+A&lla teckenkodningar
+För&sta träff
+Sök fil
+Börja vid:
+&Ignorera dessa kataloger:
+Söker i %s
+Klar
+Klar (ignorerade %zu katalog)
+Klar (ignorerade %zu kataloger)
+Sök fil: ”%s”. Innehåll: ”%s”
+Sök fil: ”%s”
+Söker
+Ändra &till
+&Frigör alla VFS
+U&ppdatera
+Lägg till nu&varande
+&Upp
+Ny &grupp
+&Ny post
+&Infoga
+&Ta bort
+Undergrupp - tryck ENTER för att se listan
+Aktiva VFS-kataloger
+Katalogfavoriter
+Toppnivågrupp
+Katalogsökväg
+Flyttar %s
+Katalogetikett
+&Lägg till
+Lägg till ny favorit
+Katalogetikett:
+Katalogsökväg:
+Ny favoritgrupp
+Namn på ny grupp:
+Är du säker på att du vill ta bort posten "%s"?
+Gruppen "%s" är inte tom. Ta bort den?
+Ladda favoriter
+MC kunde inte skriva filen %s. Dina gamla favoritposter har inte tagits bort
+Etikett för "%s":
+Lägg till favoriter
+Fil: %s
+Ingen nodinformation
+Fria noder:
+Ingen information om ledigt utrymme
+Fritt utrymme: %s / %s (%d%%)
+Typ:        %s
+icke-lokalt vfs
+Enhet:      %s
+Filsystem:  %s
+Åtkomstdatum: %s
+Modifierad: %s
+Ändrad:     %s
+Enhetstyp: huvudnummer %lu, undernummer %lu
+Storlek:    %s
+ (%lu block)
+ (%lu block)
+Ägare:      %s/%s
+Länkar:     %d
+Attribut: %s
+Attribut: inte tillgängliga
+Läge:       %s (%04o)
+Plats:      %Xh:%Xh
+&Dela på mitten
+&Menyraden synlig
+Kommando-&prompt
+&Tangentraden synlig
+T&ipsraden synlig
+&XTerm-fönstertitel
+Visa &ledigt utrymme
+Paneldelning
+Terminalutmatning
+&Vertikal
+&Horisontell
+Utmatningsrader:
+Layout
+Minnet är fullt!
+sort|o
+Oso&rterad
+sort|n
+&Namn
+sort|v
+&Version
+sort|e
+&Filändelse
+sort|s
+&Storlek
+Blockstorlek
+sort|m
+Tid för &innehållsändring
+sort|a
+&Åtkomsttid
+sort|ä
+Änd&ringstid
+Perm
+NI
+sort|i
+&Inod
+UID
+GID
+Ägare
+Grupp
+[enh]
+UPPKAT
+SYMLÄNK
+UNDERKAT
+<kunde inte läsa länken>
+%s i %d fil
+%s i %d filer
+Panelisera
+Okänt nyckelord i filvisningsformatet:
+Endast &filer
+&Skiftlägeskänsligt
+Markera
+Avmarkera
+Filter
+Vill du verkligen exekvera?
+Kan inte läsa kataloginnehåll
+Det angivna formatet verkar ogiltigt. Återgår till standardformatet.
+Lägg till &Ny
+Extern panelisering
+Annat kommando
+Kommando
+Lägg till extern panelisering
+Ange kommandoetikett:
+Extern panelisering: %s
+Extern panelisering: Det gick inte att läsa data från underprocessens standardutmatning:
+Extern panelisering kan inte köras på en icke-lokal katalog
+Ändrade git-filer
+Sök efter ratade patchdelar
+Sök *.orig efter patchning
+Sök SUID- och SGID-program
+Kan inte öppna filen %s för skrivning: %s 
+Kopiera katalogen ”%s” till:
+Flytta katalogen ”%s” till:
+Kan inte läsa status för målet %s
+Destination %s måste vara en katalog
+Ta bort %s?
+ButtonBar|Statis
+ButtonBar|Dynami
+ButtonBar|Läs om
+ButtonBar|Glöm
+ButtonBar|TaBKat
+Kan inte skriva till filen %s: %s 
+Formatfel i hjälpfilen 
+Internt fel: Länkarea-start i en länkarea
+Noden %s i hjälpfilen kan inte hittas
+Hjälp
+ButtonBar|Index
+ButtonBar|Föreg
+Lär MC dina tangenter
+Lär mig en tangent
+Tryck på %s och vänta tills meddelandet försvinner.  Tryck sedan på tangenten igen och se om OK visas bredvid knappen.  Om du vill avbryta trycker du på Escape en gång och väntar.
+Kan inte acceptera den här tangenten. Du har angett "%s"
+OK
+Det verkar som om alla dina tangenter fungerar. Det är toppen.
+&Förkasta
+Toppen! Nu har du en komplett terminaldatabas! Alla dina tangenter fungerar.
+Tryck på alla tangenter som nämns här. Kontrollera sedan vilka som saknar markeringen OK. Tryck på mellanslag på den saknade tangenten eller klicka med musen för att definiera den. Använd Tab för att flytta mellan tangenterna.
+Körning misslyckades: %s 
+Hemkatalogsökvägen är inte absolut
+%s körs redan på den här terminalen. Subshell-stödet kommer att inaktiveras.
+ Fel vid stängning: %s 
+Välj teckenkodning
+-  < Ingen översättning >
+%e %b  %Y
+%e %b %H.%M
+Kan inte spara filen %s: %s
+Varning: Kan inte byta till %s. 
+Kan inte öppna den namngivna kanalen %s 
+Skalet är fortfarande aktivt. Avsluta ändå?
+Med inbyggd redigerare och stöd för aspell
+Med inbyggd redigerare
+Med valfritt stöd för underskal
+Med stöd för underskal som standard
+Med stöd för bakgrundsåtgärder
+Med musstöd på xterm och Linux-konsol
+Med musstöd på xterm
+Med stöd för X11-händelser
+Med stöd för internationalisering
+Med stöd för ext2fs-attribut
+Byggd med GLib %d.%d.%d (med hjälp av GLib %u.%u.%u) 
+Byggd med S-Lang
+ och terminfo-databasen (med S-Lang %s) 
+Byggd med %s
+ (använder %s) 
+Byggd med libssh2 %d.%d.%d 
+Virtuella filsystem:
+Datatyper:
+Hemkatalog:
+Profilens rotkatalog:
+Systemdata
+Konfigurationskatalog:
+Datakatalog:
+Hanterare för filändelser:
+VFS-insticksmoduler och skript:
+Användardata
+Cachekatalog:
+Felsök
+FEL:
+Sant:
+Falskt:
+Kunde inte anropa programmet
+Varning - ignorerar fil
+Fil %s ägs varken av dig eller root, eller är skrivbar för alla. Att använda den kan äventyra din säkerhet
+Formatfel i filändelsefilen
+%%var-makrot saknar standardvärde
+%%var-makrot saknar variabel
+Inga passande poster hittades i %s
+Användarmeny
+Kan inte öppna cpio-arkivet %s
+För tidigt slut på cpio-arkivet %s
+Inkonsekventa hårda länkar för %s i cpio-arkivet %s
+%s innehåller dubbla poster! Hoppar över den!
+Felaktig cpio-header påträffad i %s
+Oväntat filslut %s
+Inkonsekvent arkiv
+Det går inte att öppna %s arkiv %s
+Det går inte att öppna %s arkiv %s: %s
+EXTFS virtuellt filsystem: %s
+EXTFS virtuellt filsystem: fel filnamn
+EXTFS virtuellt filsystem: fel arkivnamn
+Varning: Öppning av katalogen %s misslyckades 
+ftpfs: Kopplar ned från %s
+FTP: Lösenord krävs för %s
+ftpfs: sänder loginnamn
+ftpfs: sänder användarlösenord
+FTP: Konto krävs för användare %s
+Konto:
+ftpfs: skickar användarkonto
+ftpfs: inloggad
+ftpfs: Inloggningen felaktig för användare %s 
+ftpfs: Ogiltigt värdnamn.
+ftpfs: %s
+ftpfs: skapar anslutning till %s
+ftpfs: anslutningen har avbrutits av användaren
+ftpfs: misslyckades att ansluta till servern: %s
+Väntar på att försöka igen... %d (Control-G för att avbryta)
+ftpfs: kunde inte göra översättning av adress till namn: %s
+ftpfs: försök att återansluta till servern, försök %u
+ftpfs: kunde inte få uttagsnamn: %s
+ftpfs: kunde inte återansluta till servern
+ftpfs: felaktig adressfamilj
+ftpfs: kunde inte skapa en sockel: %s
+ftpfs: kan inte sätta upp passivt läge
+ftpfs: avbryter överföringen.
+ftpfs: abort-fel: %s
+ftpfs: abort-kommandot misslyckades
+ftpfs: CWD kommandot misslyckades.
+ftpfs: kunde inte hitta filen som den symboliska länken pekar på
+Analyserar en symbolisk länk...
+ftpfs: Läser FTP-katalogen %s... %s%s
+(strikt rfc959)
+(chdir först)
+ftpfs: misslyckades: det finns ingenstans att falla tillbaka på
+%s: fel
+%s: klar.
+ftpfs: sparar fil
+Filen ~/.netrc har fel åtkomsträttigheter Ta bort lösenordet eller korrigera rättigheterna
+SFS virtuellt filsystem: %s
+%s: Varning: filen %s hittades inte 
+Varning: Ogiltig rad i %s: %s 
+Varning: Flaggan %c i %s är ogiltig: %s 
+sftp: ett fel uppstod vid läsning av %s: %s
+sftp: Nuvarande användarnamn kunde inte hämtas.
+sftp: Ogiltigt värdnamn.
+sftp: %s
+sftp: misslyckades med att konvertera fjärrvärdens IP-adress till textform
+sftp: kopplar upp mot %s
+sftp: uppkoppling avbruten av användare
+sftp: uppkoppling mot server misslyckades: %s
+sftp: kan inte öppna %s: %s
+sftp: hittade värdnyckel av typ som inte stöds: RSA1
+sftp: okänd värdnyckeltyp:
+Permanent tillagd %s (%s) till listan över kända värdar.
+sftp: kan inte hämta fjärrvärdens nyckel
+sftp: nyckeltyp som inte stöds, kan inte kontrollera fjärrvärdens nyckel
+sftp: kan inte beräkna värdnyckelns fingeravtryck
+Värdens äkthet %s (%s) kan inte fastställas! %s-nyckelns fingeravtryck är SHA1:%s. Vill du lägga till den i listan över kända värdar och fortsätta ansluta?
+%s (%s) finns i listan över kända värdar men NYCKLARNA MATCHAR INTE! DET KAN VARA EN MITM-ATTACK! Är du säker på att du vill lägga till den i listan över kända värdar och fortsätta ansluta?
+sftp: verifieringen av värdnyckeln misslyckades
+sftp: Mata in lösenfras för %s 
+sftp: Lösenfrasen är tom.
+sftp: Mata in lösenord för %s 
+sftp: Lösenordet är tomt.
+sftp: kunde inte upprätta en SSH-session
+sftp: data för filhanteraren saknas vid läsning av filen
+sftp: socket-fel: %s
+sftp: (Ctrl-G avbryter) Listar... %s
+sftp: Listning klar.
+skal: Kopplar bort från %s
+skal: Väntar på första raden...
+Anslutningar med lösenordsautentisering stöds inte för närvarande.
+skal: Lösenord krävs för %s
+skal: Skickar lösenord...
+skal: Sänder första raden...
+skal: Hämtar värdinformation ...
+skal: Läser katalog %s...
+skal: lagra %s: skickar kommando...
+skal: lokal läsning misslyckades, skickar nollor
+skal: sparar fil
+Avbryter överföringen...
+Ett fel rapporterades efter avbrottet.
+Avbruten överföring skulle ha varit lyckad.
+Inkonsistensfel i tararkivet
+Oväntad filslut i arkivfilen
+Kan inte öppna tarfilen %s
+%s ser inte ut som ett tar-arkiv
+tar: mc_lseek inte stoppad vid en postgräns
+Ogiltigt värde
+Filen har ändrats. Spara vid nedstängning?
+%s håller på att stängas ned. Spara den ändrade filen?
+&Radnummer
+&Procent
+&Decimal position
+He&xadecimal position
+Gå till
+ButtonBar|Ascii
+ButtonBar|HexSök
+ButtonBar|BrytEj
+ButtonBar|BrytRd
+ButtonBar|Hex
+ButtonBar|GåTill
+ButtonBar|Rå
+ButtonBar|Tolkad
+ButtonBar|Oform
+ButtonBar|Format
+Snabbvy
+Kunde inte läsa data från underprocessens standardutmatning
+Fel vid stängning av filen: %s Det är oklart om data har skrivits
+Kan inte spara fil: %s
+Visa: 
+Kan inte visa %s Inte en vanlig fil
+Kan inte öppna %s i parse-läge %s
+Sökning klar
+Fortsätt från början?
+Kan inte hämta en lokal kopia av /ftp://some.host/editme.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
