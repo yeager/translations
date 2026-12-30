@@ -1,0 +1,47 @@
+Dela upp ett aliasfält med flera artistnamn i flera namn för samma person.
+
+r18.dev visar det romaniserade namnfältet som `nuvarande namn (tidigare namn, tidigare namn)`, och importen skriver en rad per fält,
+så `Ako Momona (Kou Akemi, Mari Koizumi)` blev ett enda alias. Som alias är det oanvändbart eftersom ingen del matchar
+en sökning, och det passar ännu sämre som huvudnamn. Samma entitets kana- och kanjistavningar har redan egna rader.
+Bara de romaniserade namnen saknas, så uppdelningen tillför information.
+
+**Endast romaniserade personnamn delas** (kriterier i `peach.entities.COMPOSITE_PERSON_NAME`). Databasen har fyra andra
+helt olika slags ”namn följt av parenteser”. De lämnas orörda och skrivs bara till gransknings-CSV:n för manuell bedömning.
+
+- `AV DEBUT（本物人妻）`: parenteserna innehåller en etikett som skiljer tre liknamniga serier åt. En uppdelning skulle slå ihop dem.
+- `アスナ(SAO)`: källans särskiljning av karaktärstaggar. Databasen har över femhundra.
+- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: parenteserna innehåller uppdragsstatus eller ett meddelande.
+- `kitty(1)`, `Mana(23)`: dubblettsuffix eller nummer.
+
+Former som inte går att skilja åt skickas till granskning. Sätt `verdict` till `split` (dela aliaset i flera) eller
+`strip` (ersätt huvudnamnet med `target` och behåll det gamla som alias), fyll i `target` och kör med `--from-review`.
+
+Uppdelningen kan inte ångras. Som standard skrivs bara gransknings-CSV:n. `--apply` skriver till databasen och kräver `--backup`.
+
+Innan text publiceras, kontrollera två saker. Uppräknade samlingsdetaljer och interna termer som externa läsare inte kan förstå.
+
+PR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub och äldre versioner finns kvar i redigeringshistoriken. Det går bra att ange ett eller två nummer, prefix eller taggar som behövs för själva problemet. Strängar med uppräknade koder, personnamn eller titelfragment från databasen blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`).
+Kodförrådet innehåller inga samlingsdata och datorer utan databas, exempelvis CI och andra bidragsgivare, godkänns alltid.
+
+Läsare av PR:er, ärenden och kommentarer är bidragsgivare och användare.
+Objektnummer från återkopplingssammanfattningar, omgångsnummer,
+rundor, relativa uttryck som inte säger vad de syftar på, exempelvis ”återstående moduler” eller ”översta PR:n”, och lokala
+leveransuttryck (arbetskatalog, `ready`-utdata och liknande) betyder
+inget för dem. Se `insider_terms`. Den här delen läser inte databasen
+och kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligt nämna dem.
+
+När det verkligen behövs, skriv en rad `peach-public-text: <理由>` i beskrivningen för att släppa igenom texten.
+
+Användning:
+    python scripts/check_public_text.py FILE...      # kontrollera filer, `-` läser standardindata
+    python scripts/check_public_text.py --hook-event # Claudes PreToolUse-hook, blockerar gh-publicering
+
+Återställ mellanrum mellan ord i engelska mediefilnamn och behåll originaltecken, numrering och filändelse.
+
+Endast mellanslag läggs till och inga tecken ändras. 
+Följande delas inte upp: sammandragningar med apostrof (`Couldn't`, `Year's`), förkortningar med versaler (`POV`, `CIM`) och ID:n med versaler intill siffror (`SPANKPH6`, `ASMR4K`), 
+webbdomäner och ID:t direkt efter dem (`xvideos.com_abcdefgh`), Pornhub-nycklar och hex-ID:n (`ph5f8a9bcdef12345`). 
+Ord med kyrilliska tecken som liknar latinska (`withсum`) delas som latinska ord. Originaltecknen behålls.
+
+`--recompute-batch` räknar om en tillämpad omgång med korrigerad ordindelning. 
+Varje ursprungligt namn i loggen delas igen och rader som skiljer sig från nuvarande namn läggs i en gransknings-CSV för `--apply --review-csv`.
