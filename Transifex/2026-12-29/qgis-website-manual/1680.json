@@ -1,0 +1,242 @@
+[
+  {
+    "index": 1680,
+    "source": "![](../images/china_hydro2.jpg)",
+    "previous": "![](../images/china_hydro2.jpg)",
+    "reviewed": "![](../images/china_hydro2.jpg)"
+  },
+  {
+    "index": 1681,
+    "source": "Story",
+    "previous": "Berättelse",
+    "reviewed": "Berättelse"
+  },
+  {
+    "index": 1682,
+    "source": "With some trial and error I was able to produce an arcHYDRO like output from QGIS. Beginning with a USGS Hydrosheds DEM which was converted into a Regularized Spline with Tension using the GRASS functions inside QGIS and training by Helena Mitsova. The RST surface was analyzed this surface to find the catchments and flow paths, and resulting vector topologies were cleaned up in QGIS to generate the Hydrologic network and also to build up the attribute tables.",
+    "previous": "Efter en del försök och misstag kunde jag skapa resultat liknande dem från arcHYDRO i QGIS. Jag började med en digital höjdmodell från USGS Hydrosheds som omvandlades till en regulariserad spline med spänning med hjälp av GRASS-funktionerna i QGIS och utbildning av Helena Mitsova. Ytan analyserades för att hitta avrinningsområden och flödesvägar. De resulterande vektortopologierna rensades i QGIS för att skapa det hydrologiska nätverket och bygga upp attributtabellerna.",
+    "reviewed": "Efter en del försök och misstag kunde jag skapa resultat liknande dem från arcHYDRO i QGIS. Jag började med en digital höjdmodell från USGS Hydrosheds som omvandlades till en regulariserad spline med spänning med hjälp av GRASS-funktionerna i QGIS och utbildning av Helena Mitsova. Ytan analyserades för att hitta avrinningsområden och flödesvägar. De resulterande vektortopologierna rensades i QGIS för att skapa det hydrologiska nätverket och bygga upp attributtabellerna."
+  },
+  {
+    "index": 1683,
+    "source": "![](../images/china_hydro3.jpg)",
+    "previous": "![](../images/china_hydro3.jpg)",
+    "reviewed": "![](../images/china_hydro3.jpg)"
+  },
+  {
+    "index": 1684,
+    "source": "This network was ranked by r.stream extension in GRASS to build Hortons and Hacks stream ordering. Then a distance to outlet surface grid was generated and analyzed by zonal statistics to find the farthest point. Next, r.drain in GRASS to trace a time of concentration line. Finally v.net in GRASS was used to build a network of pour points, flow paths, TOC paths, and HMDP for each watershed. In this workflow, the QGIS tool attribute by location was invaluable.",
+    "previous": "Nätverket rangordnades med r.stream-tillägget i GRASS enligt Hortons och Hacks system för vattendragsordning. Sedan skapades ett raster över avståndet till utloppet och analyserades med zonstatistik för att hitta den längst bort belägna punkten. Därefter användes r.drain i GRASS för att spåra en linje för koncentrationstiden. Slutligen användes v.net i GRASS för att bygga ett nätverk av utloppspunkter, flödesvägar, TOC-vägar och HMDP för varje avrinningsområde. I detta arbetsflöde var QGIS-verktyget för attribut efter läge ovärderligt.",
+    "reviewed": "Nätverket rangordnades med r.stream-tillägget i GRASS enligt Hortons och Hacks system för vattendragsordning. Sedan skapades ett raster över avståndet till utloppet och analyserades med zonstatistik för att hitta den längst bort belägna punkten. Därefter användes r.drain i GRASS för att spåra en linje för koncentrationstiden. Slutligen användes v.net i GRASS för att bygga ett nätverk av utloppspunkter, flödesvägar, TOC-vägar och HMDP för varje avrinningsområde. I detta arbetsflöde var QGIS-verktyget för attribut efter läge ovärderligt."
+  },
+  {
+    "index": 1685,
+    "source": "![](../images/china_hydro4.jpg)",
+    "previous": "![](../images/china_hydro4.jpg)",
+    "reviewed": "![](../images/china_hydro4.jpg)"
+  },
+  {
+    "index": 1686,
+    "source": "After the basic hydrologic network was finished I used UN FAO soils database with table joins to classify soils. Then using query functions in QGIS the FAO soils were converted to USDA soils. A previously downloaded USGS ETM7+ grid was classified with the i.cluser and r.maxlik in GRASS into a NLCD grid. By using reclassification tables I converted the landcover to Manning\\'s n-value grid for overland flow. Finally I wrote a lookup table in r.mapcalc and merged the soil and landcover grids into and NRCS TR-55 curve numbers following the arcHYDRO methodology.",
+    "previous": "När det grundläggande hydrologiska nätverket var klart använde jag FN:s och FAO:s jordartsdatabas och tabellsammanfogningar för att klassificera jordarterna. Med frågefunktionerna i QGIS omvandlades sedan FAO:s jordartsklasser till USDA:s. Ett tidigare nedladdat USGS-raster för ETM7+ klassificerades med i.cluster och r.maxlik i GRASS till ett NLCD-raster. Med omklassificeringstabeller omvandlade jag marktäcket till ett raster med Mannings n-värden för ytavrinning. Slutligen skrev jag en uppslagstabell i r.mapcalc och slog samman jordarts- och marktäckesrastren till kurvtal enligt NRCS TR-55 med metoden från arcHYDRO.",
+    "reviewed": "När det grundläggande hydrologiska nätverket var klart använde jag FN:s och FAO:s jordartsdatabas och tabellsammanfogningar för att klassificera jordarterna. Med frågefunktionerna i QGIS omvandlades sedan FAO:s jordartsklasser till USDA:s. Ett tidigare nedladdat USGS-raster för ETM7+ klassificerades med i.cluster och r.maxlik i GRASS till ett NLCD-raster. Med omklassificeringstabeller omvandlade jag marktäcket till ett raster med Mannings n-värden för ytavrinning. Slutligen skrev jag en uppslagstabell i r.mapcalc och slog samman jordarts- och marktäckesrastren till kurvtal enligt NRCS TR-55 med metoden från arcHYDRO."
+  },
+  {
+    "index": 1687,
+    "source": "![](../images/china_hydro5.jpg)",
+    "previous": "![](../images/china_hydro5.jpg)",
+    "reviewed": "![](../images/china_hydro5.jpg)"
+  },
+  {
+    "index": 1688,
+    "source": "To create the rainfall grids I performed statistical analysis on GHCN tables to find rainfall depths for design storms of 1,2,5,10,50,100 year returns. Then I downloaded a free sample grid of PRISM for China and assuming a linear relationship, converted average cell values to maximum cell values in order to build maximum rainfall intensity grids.",
+    "previous": "För att skapa regnrastret gjorde jag en statistisk analys av GHCN-tabeller för att bestämma nederbördsdjup för dimensionerande regn med återkomsttider på 1, 2, 5, 10, 50 och 100 år. Sedan laddade jag ned ett kostnadsfritt exempelraster från PRISM för Kina och omvandlade, med antagandet att sambandet var linjärt, cellernas medelvärden till maximivärden för att skapa raster över maximal regnintensitet.",
+    "reviewed": "För att skapa regnrastret gjorde jag en statistisk analys av GHCN-tabeller för att bestämma nederbördsdjup för dimensionerande regn med återkomsttider på 1, 2, 5, 10, 50 och 100 år. Sedan laddade jag ned ett kostnadsfritt exempelraster från PRISM för Kina och omvandlade, med antagandet att sambandet var linjärt, cellernas medelvärden till maximivärden för att skapa raster över maximal regnintensitet."
+  },
+  {
+    "index": 1689,
+    "source": "I began using QGIS out of desperation for lack of arcMAP but now I never want to go back. The investment of time in FOSS is worthwhile because you can take it with you to any job. The combination of GRASS QGIS PostGIS gives you the full functionality of expensive GIS systems. The online learning resources provided were as valuable as the actual software. I was able to learn QGIS fast enough to produce a great project in a fast based real world industry environment.",
+    "previous": "Jag började använda QGIS av desperation när jag saknade arcMAP, men nu vill jag aldrig gå tillbaka. Tiden jag lägger på fri programvara med öppen källkod är väl värd det, eftersom jag kan ta med mig kunskaperna till vilket jobb som helst. Kombinationen av GRASS, QGIS och PostGIS ger samma fulla funktionalitet som dyra GIS-system. Utbildningsmaterialet på nätet var lika värdefullt som själva programvaran. Jag lärde mig QGIS tillräckligt snabbt för att genomföra ett utmärkt projekt i en tidspressad branschmiljö.",
+    "reviewed": "Jag började använda QGIS av desperation när jag saknade arcMAP, men nu vill jag aldrig gå tillbaka. Tiden jag lägger på fri programvara med öppen källkod är väl värd det, eftersom jag kan ta med mig kunskaperna till vilket jobb som helst. Kombinationen av GRASS, QGIS och PostGIS ger samma fulla funktionalitet som dyra GIS-system. Utbildningsmaterialet på nätet var lika värdefullt som själva programvaran. Jag lärde mig QGIS tillräckligt snabbt för att genomföra ett utmärkt projekt i en tidspressad branschmiljö."
+  },
+  {
+    "index": 1690,
+    "source": "<figure>\n<img src=\"../images/china_hydro6.jpg\" class=\"align-left\" height=\"220\" alt=\"china_hydro6.jpg\" />\n<figcaption>Robert Ward</figcaption>\n</figure>\n",
+    "previous": "<figure>\n<img src=\"../images/china_hydro6.jpg\" class=\"align-left\" height=\"220\" alt=\"china_hydro6.jpg\" />\n<figcaption>Robert Ward</figcaption>\n</figure>\n",
+    "reviewed": "<figure>\n<img src=\"../images/china_hydro6.jpg\" class=\"align-left\" height=\"220\" alt=\"china_hydro6.jpg\" />\n<figcaption>Robert Ward</figcaption>\n</figure>\n"
+  },
+  {
+    "index": 1691,
+    "source": "Robert Ward is an Urban Designer and GIS Analyst at Parsons Brinkerhoff working at the intersection of high technology and high art. He has taught at Tongji University and Autodesk University. He is interested in GIS-based Hydrologic & Hydraulic modelling, Landscape Ecology modelling, Ecosystem Valuation, Transportation Modelling and GIS-Based Design Visualization.",
+    "previous": "Robert Ward är stadsdesigner och GIS-analytiker vid Parsons Brinkerhoff, i skärningspunkten mellan avancerad teknik och konst. Han har undervisat vid Tongji University och Autodesk University. Han är intresserad av GIS-baserad hydrologisk och hydraulisk modellering, landskapsekologisk modellering, värdering av ekosystem, transportmodellering och GIS-baserad designvisualisering.",
+    "reviewed": "Robert Ward är stadsdesigner och GIS-analytiker vid Parsons Brinkerhoff, i skärningspunkten mellan avancerad teknik och konst. Han har undervisat vid Tongji University och Autodesk University. Han är intresserad av GIS-baserad hydrologisk och hydraulisk modellering, landskapsekologisk modellering, värdering av ekosystem, transportmodellering och GIS-baserad designvisualisering."
+  },
+  {
+    "index": 1692,
+    "source": "QGIS as major GIS software in the Laboratory on Experimental and Applied Geography",
+    "previous": "QGIS som huvudsakligt GIS-program vid laboratoriet för experimentell och tillämpad geografi",
+    "reviewed": "QGIS som huvudsakligt GIS-program vid laboratoriet för experimentell och tillämpad geografi"
+  },
+  {
+    "index": 1693,
+    "source": "images/czech_brno1.jpg",
+    "previous": "images/czech_brno1.jpg",
+    "reviewed": "images/czech_brno1.jpg"
+  },
+  {
+    "index": 1694,
+    "source": "<p class=\"is-size-6 is-italic has-text-weight-medium\">\n  <span class=\"icon\">\n    <i class=\"fas fa-calendar-alt\"></i>\n  </span>\n  <span>November 01, 2010</span>\n</p>\n",
+    "previous": "<p class=\"is-size-6 is-italic has-text-weight-medium\">\n  <span class=\"icon\">\n    <i class=\"fas fa-calendar-alt\"></i>\n  </span>\n  <span>01 november 2010</span>\n</p>\n",
+    "reviewed": "<p class=\"is-size-6 is-italic has-text-weight-medium\">\n  <span class=\"icon\">\n    <i class=\"fas fa-calendar-alt\"></i>\n  </span>\n  <span>01 november 2010</span>\n</p>\n"
+  },
+  {
+    "index": 1695,
+    "source": "Laboratory on Experimental and Applied Geography (LEAG) is part of College of Hotel and Business Management, Ltd. In Brno, Czech Republic (Vysoká škola obchodní a hotelová, s.r.o.) which offers higher education at tourism, business and hotel management. LEAG is focused on modeling socio-economic spatial processes, analyzing spatial patterns, describing and monitoring the reality of localities and regions.",
+    "previous": "Laboratoriet för experimentell och tillämpad geografi (LEAG) ingår i College of Hotel and Business Management, Ltd. i Brno i Tjeckien (Vysoká škola obchodní a hotelová, s.r.o.), som erbjuder högre utbildning inom turism, företagande och hotelladministration. LEAG arbetar med att modellera socioekonomiska processer i rummet, analysera rumsliga mönster samt beskriva och övervaka förhållandena på olika orter och i regioner.",
+    "reviewed": "Laboratoriet för experimentell och tillämpad geografi (LEAG) ingår i College of Hotel and Business Management, Ltd. i Brno i Tjeckien (Vysoká škola obchodní a hotelová, s.r.o.), som erbjuder högre utbildning inom turism, företagande och hotelladministration. LEAG arbetar med att modellera socioekonomiska processer i rummet, analysera rumsliga mönster samt beskriva och övervaka förhållandena på olika orter och i regioner."
+  },
+  {
+    "index": 1696,
+    "source": "<figure>\n<img src=\"../images/czech_brno1.jpg\" class=\"align-right\" alt=\"czech_brno1.jpg\" />\n<figcaption>QGIS while modeling 3D objects (interpolation), terrain analysis</figcaption>\n</figure>\n",
+    "previous": "<figure>\n<img src=\"../images/czech_brno1.jpg\" class=\"align-right\" alt=\"czech_brno1.jpg\" />\n<figcaption>QGIS vid modellering av 3D-objekt (interpolering) och terränganalys</figcaption>\n</figure>\n\n",
+    "reviewed": "<figure>\n<img src=\"../images/czech_brno1.jpg\" class=\"align-right\" alt=\"czech_brno1.jpg\" />\n<figcaption>QGIS vid modellering av 3D-objekt (interpolering) och terränganalys</figcaption>\n</figure>\n\n"
+  },
+  {
+    "index": 1697,
+    "source": "LEAG plays important role in academic research held in College of Business and Hotel Management. The need of spatial modeling requires also excellent software. The philosophy of minimum cost and maximum efficiency led to choice of open source solutions. This step resulted in using core open source SW such as LibreOffice, GIMP, Inkscape and QGIS. QGIS does not stand alone — we use MapWindow, OpenJump, gvSIG, SAGA and others. But QGIS plays the major role.",
+    "previous": "LEAG spelar en viktig roll i forskningen vid College of Business and Hotel Management. Rumslig modellering kräver också bra programvara. Strävan efter låga kostnader och hög effektivitet ledde till valet av program med öppen källkod. Därför använder vi bland annat LibreOffice, GIMP, Inkscape och QGIS. Vi använder också MapWindow, OpenJump, gvSIG, SAGA och andra program, men QGIS spelar den största rollen.",
+    "reviewed": "LEAG spelar en viktig roll i forskningen vid College of Business and Hotel Management. Rumslig modellering kräver också bra programvara. Strävan efter låga kostnader och hög effektivitet ledde till valet av program med öppen källkod. Därför använder vi bland annat LibreOffice, GIMP, Inkscape och QGIS. Vi använder också MapWindow, OpenJump, gvSIG, SAGA och andra program, men QGIS spelar den största rollen."
+  },
+  {
+    "index": 1698,
+    "source": "Use of QGIS",
+    "previous": "Användning av QGIS",
+    "reviewed": "Användning av QGIS"
+  },
+  {
+    "index": 1699,
+    "source": "QGIS is the leading software and stands in current versions (because of the \"experimental\" character of LEAG we are using the latest unstable releases instead of LTS versions) for several reasons:",
+    "previous": "QGIS är det främsta programmet och vi använder aktuella versioner av flera skäl. Eftersom LEAG har en experimentell inriktning använder vi de senaste instabila utgåvorna i stället för LTS-versionerna:",
+    "reviewed": "QGIS är det främsta programmet och vi använder aktuella versioner av flera skäl. Eftersom LEAG har en experimentell inriktning använder vi de senaste instabila utgåvorna i stället för LTS-versionerna:"
+  },
+  {
+    "index": 1700,
+    "source": "Graphical User Interface (close to commercial products)",
+    "previous": "Grafiskt användargränssnitt (liknar kommersiella produkter)",
+    "reviewed": "Grafiskt användargränssnitt (liknar kommersiella produkter)"
+  },
+  {
+    "index": 1701,
+    "source": "Quick development and integrating user-wanted features",
+    "previous": "Snabb utveckling och införande av funktioner som användarna efterfrågar",
+    "reviewed": "Snabb utveckling och införande av funktioner som användarna efterfrågar"
+  },
+  {
+    "index": 1702,
+    "source": "Stability and interoperability (we are using Windows and Ubuntu Linux platforms)",
+    "previous": "Stabilitet och samverkan mellan plattformar (vi använder Windows och Ubuntu Linux)",
+    "reviewed": "Stabilitet och samverkan mellan plattformar (vi använder Windows och Ubuntu Linux)"
+  },
+  {
+    "index": 1703,
+    "source": "Others (mentioned e.g. in the case study written by Dr. Horst Düster)",
+    "previous": "Övrigt (nämns till exempel i fallstudien av dr Horst Düster)",
+    "reviewed": "Övrigt (nämns till exempel i fallstudien av dr Horst Düster)"
+  },
+  {
+    "index": 1704,
+    "source": "Spatial analysis are done mainly using basic geoprocessing functions and Python-based plugins. Recent projects where QGIS was used:",
+    "previous": "Rumslig analys görs främst med grundläggande geobearbetningsfunktioner och Python-baserade insticksmoduler. Nyligen genomförda projekt där QGIS användes:",
+    "reviewed": "Rumslig analys görs främst med grundläggande geobearbetningsfunktioner och Python-baserade insticksmoduler. Nyligen genomförda projekt där QGIS användes:"
+  },
+  {
+    "index": 1705,
+    "source": "Modeling patterns between spatial location and inhabitants",
+    "previous": "Modellera mönster mellan geografiskt läge och invånare",
+    "reviewed": "Modellera samband mellan geografiskt läge och befolkning"
+  },
+  {
+    "index": 1706,
+    "source": "Creating 3D models for terrain visualization (and further use as hill-shadowing)",
+    "previous": "Skapa 3D-modeller för terrängvisualisering (och vidare användning för terrängskuggning)",
+    "reviewed": "Skapa 3D-modeller för terrängvisualisering (och vidare användning för terrängskuggning)"
+  },
+  {
+    "index": 1707,
+    "source": "Storing, creating and editing database of small and medium enterprises (+ further visualization)",
+    "previous": "Lagra, skapa och redigera en databas över små och medelstora företag (och visualisera den)",
+    "reviewed": "Skapa, lagra och redigera en databas över små och medelstora företag samt visualisera den"
+  },
+  {
+    "index": 1708,
+    "source": "Homogenizing of free-to-use geodata and creation of \"geo-data-bank\" for students and researchers at College of Business and Hotel Management",
+    "previous": "Harmonisera fritt tillgängliga geodata och skapa en geodatabank för studenter och forskare vid College of Business and Hotel Management",
+    "reviewed": "Harmonisera fritt tillgängliga geodata och skapa en geodatabank för studenter och forskare vid College of Business and Hotel Management"
+  },
+  {
+    "index": 1709,
+    "source": "QGIS is used with synergy to other open source products. For example the final layout is mostly create using Inkscape or GIMP (less in LibreOffice Draw). Web-based maps are editing using Inkscape (after SVG export) and raster maps are pre-edited using GIMP.",
+    "previous": "QGIS används tillsammans med andra program med öppen källkod. Den slutliga layouten skapas oftast i Inkscape eller GIMP och mer sällan i LibreOffice Draw. Webbkartor redigeras i Inkscape efter SVG-export och rasterkartor förredigeras i GIMP.",
+    "reviewed": "QGIS används tillsammans med andra program med öppen källkod. Den slutliga layouten skapas oftast i Inkscape eller GIMP och mer sällan i LibreOffice Draw. Webbkartor redigeras i Inkscape efter SVG-export och rasterkartor förredigeras i GIMP."
+  },
+  {
+    "index": 1710,
+    "source": "QGIS is also great educational tool. College of Business and Hotel Management offers students subjects like \"Geographical Information Systems I. and II.\" or \"Selected chapters from geoinformatic literacy\" where QGIS is used as main platform for teaching students how to use GIS and how to produce high-quality maps. Recently, the QGIS was used as main product during GIS Day held at our school on November 2010.",
+    "previous": "QGIS är också ett utmärkt undervisningsverktyg. College of Business and Hotel Management erbjuder kurser som ”Geographical Information Systems I och II” och ”Selected chapters from geoinformatic literacy”, där QGIS är huvudplattformen för att lära studenterna använda GIS och skapa kartor av hög kvalitet. QGIS användes nyligen som huvudprogram under GIS Day på skolan i november 2010.",
+    "reviewed": "QGIS är också ett utmärkt undervisningsverktyg. College of Business and Hotel Management erbjuder kurser som ”Geographical Information Systems I och II” och ”Selected chapters from geoinformatic literacy”, där QGIS är huvudplattformen för att lära studenterna använda GIS och skapa kartor av hög kvalitet. QGIS användes nyligen som huvudprogram under GIS Day på skolan i november 2010."
+  },
+  {
+    "index": 1711,
+    "source": "<figure>\n<img src=\"../images/czech_brno2.jpg\" class=\"align-right\" alt=\"czech_brno2.jpg\" />\n<figcaption>Using diagrams comparing population between two censuses</figcaption>\n</figure>\n",
+    "previous": "<figure>\n<img src=\"../images/czech_brno2.jpg\" class=\"align-right\" alt=\"czech_brno2.jpg\" />\n<figcaption>Diagram som jämför befolkningen mellan två folkräkningar</figcaption>\n</figure>\n\n",
+    "reviewed": "<figure>\n<img src=\"../images/czech_brno2.jpg\" class=\"align-right\" alt=\"czech_brno2.jpg\" />\n<figcaption>Diagram som jämför befolkningen mellan två folkräkningar</figcaption>\n</figure>\n\n"
+  },
+  {
+    "index": 1712,
+    "source": "With no cost and high efficiency the Laboratory on Experimental and Applied Geography produces high-quality analysis, maps and visualizations. Using QGIS large databases are being created and further testing of new functions are being done. Finally, one of the highest impact of using QGIS could be seen in education —— QGIS is the first software, which is presented to students. During regular workshops students learn how to legally work with QGIS and how to create their own maps.",
+    "previous": "Laboratoriet för experimentell och tillämpad geografi producerar analyser, kartor och visualiseringar av hög kvalitet utan programkostnader och med hög effektivitet. Med QGIS skapas stora databaser och nya funktioner testas vidare. En av de största effekterna av QGIS syns inom utbildningen. Det är det första program som studenterna får möta. Under regelbundna workshoppar lär de sig att använda QGIS lagligt och att skapa egna kartor.",
+    "reviewed": "Laboratoriet för experimentell och tillämpad geografi producerar analyser, kartor och visualiseringar av hög kvalitet utan programkostnader och med hög effektivitet. Med QGIS skapas stora databaser och nya funktioner testas vidare. En av de största effekterna av QGIS syns inom utbildningen. Det är det första program som studenterna får möta. Under regelbundna workshoppar lär de sig att använda QGIS lagligt och att skapa egna kartor."
+  },
+  {
+    "index": 1713,
+    "source": "<figure>\n<img src=\"../images/czech_brnoaut.jpg\" class=\"align-left\" height=\"200\" alt=\"czech_brnoaut.jpg\" />\n<figcaption>Jakub Trojan</figcaption>\n</figure>\n",
+    "previous": "<figure>\n<img src=\"../images/czech_brnoaut.jpg\" class=\"align-left\" height=\"200\" alt=\"czech_brnoaut.jpg\" />\n<figcaption>Jakub Trojan</figcaption>\n</figure>\n",
+    "reviewed": "<figure>\n<img src=\"../images/czech_brnoaut.jpg\" class=\"align-left\" height=\"200\" alt=\"czech_brnoaut.jpg\" />\n<figcaption>Jakub Trojan</figcaption>\n</figure>\n"
+  },
+  {
+    "index": 1714,
+    "source": "This article was contributed in November 2010 by Jakub Trojan. He is an academic researcher at College of Business and Hotel Management, Ltd. (Brno, CZ) where he founded and leads Laboratory on Experimental and Applied Geography. He is also a doctoral student at Institute of Geography, Faculty of Science, Masaryk university (Brno, CZ).",
+    "previous": "Artikeln skrevs i november 2010 av Jakub Trojan. Han är akademisk forskare vid College of Business and Hotel Management, Ltd. i Brno i Tjeckien, där han grundade och leder laboratoriet för experimentell och tillämpad geografi. Han är också doktorand vid geografiska institutionen, naturvetenskapliga fakulteten, Masaryk University i Brno.",
+    "reviewed": "Artikeln skrevs i november 2010 av Jakub Trojan. Han är akademisk forskare vid College of Business and Hotel Management, Ltd. i Brno i Tjeckien, där han grundade och leder laboratoriet för experimentell och tillämpad geografi. Han är också doktorand vid geografiska institutionen, naturvetenskapliga fakulteten, Masaryk University i Brno."
+  },
+  {
+    "index": 1715,
+    "source": "Lynx habitat analysis in the Southern Carpathians",
+    "previous": "Analys av lodjurens livsmiljö i södra Karpaterna",
+    "reviewed": "Analys av lodjurens livsmiljö i södra Karpaterna"
+  },
+  {
+    "index": 1716,
+    "source": "images/europe_lynx1.png",
+    "previous": "images/europe_lynx1.png",
+    "reviewed": "images/europe_lynx1.png"
+  },
+  {
+    "index": 1717,
+    "source": "<p class=\"is-size-6 is-italic has-text-weight-medium\">\n  <span class=\"icon\">\n    <i class=\"fas fa-calendar-alt\"></i>\n  </span>\n  <span>February 01, 2015</span>\n</p>\n",
+    "previous": "<p class=\"is-size-6 is-italic has-text-weight-medium\">\n  <span class=\"icon\">\n    <i class=\"fas fa-calendar-alt\"></i>\n  </span>\n  <span>01 februari 2015</span>\n</p>\n",
+    "reviewed": "<p class=\"is-size-6 is-italic has-text-weight-medium\">\n  <span class=\"icon\">\n    <i class=\"fas fa-calendar-alt\"></i>\n  </span>\n  <span>01 februari 2015</span>\n</p>\n"
+  },
+  {
+    "index": 1718,
+    "source": "A case study to promote basic understanding of wildlife habitat modeling for students based on open source data.",
+    "previous": "En fallstudie som främjar studenters grundläggande förståelse av modellering av vilda djurs livsmiljöer med hjälp av öppna data.",
+    "reviewed": "En fallstudie som främjar studenters grundläggande förståelse av modellering av vilda djurs livsmiljöer med hjälp av öppna data."
+  },
+  {
+    "index": 1719,
+    "source": "Challenged with the task of GIS based modeling for the first time, a working group of undergraduate forestry students of the University for Sustainable Development Eberswalde (HNEE) conducted literature research for habitat suitability and behavior of the Eurasian Lynx (*Lynx lynx*). In the module 'Applied GIS in Natural Resource Management', under the guidance of Prof. Mund, the students quickly discovered the subject's complexity, especially within regard to the adaptability of species to changing environments. With limited research published in English about lynx habitat on the Romanian side, we continued the project based on only freely available data sets and open-source software, aiming to establish conceptual knowledge of habitat modeling, strengthening skills on widely applied QGIS tools and to create a **basic expert model** in the process.",
+    "previous": "En grupp skogsvetarstudenter vid University for Sustainable Development Eberswalde (HNEE) fick för första gången i uppgift att modellera med GIS och gick igenom litteratur om den europeiska lodjursartens (*Lynx lynx*) livsmiljöer och beteende. I kursmodulen ”Applied GIS in Natural Resource Management” upptäckte studenterna under ledning av professor Mund snabbt ämnets komplexitet, särskilt arternas förmåga att anpassa sig till förändringar i miljön. Eftersom få studier om lodjurets livsmiljö på den rumänska sidan fanns publicerade på engelska fortsatte vi projektet med enbart fritt tillgängliga dataset och program med öppen källkod. Målet var att bygga upp begreppsliga kunskaper om modellering av livsmiljöer, stärka färdigheterna i vanligt använda QGIS-verktyg och skapa en **grundläggande expertmodell**.",
+    "reviewed": "En grupp skogsvetarstudenter vid University for Sustainable Development Eberswalde (HNEE) fick för första gången i uppgift att modellera med GIS och gick igenom litteratur om den europeiska lodjursartens (*Lynx lynx*) livsmiljöer och beteende. I kursmodulen ”Applied GIS in Natural Resource Management” upptäckte studenterna under ledning av professor Mund snabbt ämnets komplexitet, särskilt arternas förmåga att anpassa sig till förändringar i miljön. Eftersom få studier om lodjurets livsmiljö på den rumänska sidan fanns publicerade på engelska fortsatte vi projektet med enbart fritt tillgängliga dataset och program med öppen källkod. Målet var att bygga upp begreppsliga kunskaper om modellering av livsmiljöer, stärka färdigheterna i vanligt använda QGIS-verktyg och skapa en **grundläggande expertmodell**."
+  }
+]
