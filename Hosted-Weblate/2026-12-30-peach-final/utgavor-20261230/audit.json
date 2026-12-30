@@ -1,0 +1,82 @@
+[
+  {
+    "id": 238902031,
+    "source": "{{job}}（tags：{{tags}}）排队 {{minutes}} 分钟未开始，带这些 tags 的 runner 都不在线或已暂停",
+    "before": "{{job}} (taggar: {{tags}}) har köat i {{minutes}} minuter utan start. Alla körare med dessa taggar är frånkopplade eller pausade.",
+    "after": "{{job}} (taggar: {{tags}}) har stått i kö i {{minutes}} minuter utan att starta. Alla körare med dessa taggar är frånkopplade eller pausade.",
+    "url": "https://hosted.weblate.org/api/units/238902031/",
+    "state": 20
+  },
+  {
+    "id": 238902032,
+    "source": "{{job}}（tags：{{tags}}）排队 {{minutes}} 分钟未开始；确认不了有没有带这些 tags 的在线 runner（列表要维护者权限，共享 runner 也未必列出），runner 不在线或一直被占着都会这样",
+    "before": "{{job}} (taggar: {{tags}}) har köat i {{minutes}} minuter utan start. Det går inte att bekräfta om en aktiv körare har taggarna. Listan kräver underhållarbehörighet och kan utelämna delade körare. En frånkopplad eller ständigt upptagen körare ser likadan ut.",
+    "after": "{{job}} (taggar: {{tags}}) har stått i kö i {{minutes}} minuter utan att starta. Det går inte att bekräfta om en aktiv körare har taggarna. Listan kräver underhållarbehörighet och kan utelämna delade körare. En frånkopplad eller ständigt upptagen körare ser likadan ut.",
+    "url": "https://hosted.weblate.org/api/units/238902032/",
+    "state": 20
+  },
+  {
+    "id": 238902036,
+    "source": "版本提交的发布演练没有通过，不打标签：{{url}}",
+    "before": "Utgåverepetitionen för versionsincheckningen misslyckades. Taggar inte: {{url}}",
+    "after": "Provkörningen inför utgåvan för versionsincheckningen misslyckades. Taggar inte: {{url}}",
+    "url": "https://hosted.weblate.org/api/units/238902036/",
+    "state": 20
+  },
+  {
+    "id": 238902037,
+    "source": "推送后 {{minutes}} 分钟仍没有 {{sha}} 的 Release 演练记录；检查 release.yml 的触发条件，演练跑起来后再跑一次 --ship --apply",
+    "before": "{{minutes}} minuter efter push saknas fortfarande Release rehearsal-körning för {{sha}}. Kontrollera utlösarna i release.yml och kör --ship --apply igen när repetitionen körs.",
+    "after": "{{minutes}} minuter efter push saknas fortfarande provkörning av Release för {{sha}}. Kontrollera utlösarna i release.yml och kör --ship --apply igen när provkörningen har startat.",
+    "url": "https://hosted.weblate.org/api/units/238902037/",
+    "state": 20
+  },
+  {
+    "id": 238902038,
+    "source": "等了 {{minutes}} 分钟，{{sha}} 的发布演练还没有结果；版本提交已在 master 上，演练跑完后再跑一次 --ship --apply",
+    "before": "Väntade {{minutes}} minuter och utgåverepetitionen för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när repetitionen är klar.",
+    "after": "Väntade {{minutes}} minuter och provkörningen inför utgåvan för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när provkörningen är klar.",
+    "url": "https://hosted.weblate.org/api/units/238902038/",
+    "state": 20
+  },
+  {
+    "id": 238902063,
+    "source": "--ship 等 Test 工作流的秒数上限，默认 {{seconds}}",
+    "before": "Högsta antal sekunder --ship väntar på Test-arbetsflödet. Standard {{seconds}}.",
+    "after": "Maximalt antal sekunder som --ship väntar på Test-arbetsflödet. Standardvärde {{seconds}}.",
+    "url": "https://hosted.weblate.org/api/units/238902063/",
+    "state": 20
+  },
+  {
+    "id": 238902065,
+    "source": "把定好版的工作区送到标签：提交、推送、等 Test 转绿、打标签",
+    "before": "För den färdiga arbetskatalogen till en tagg: checka in, pusha, vänta på godkänt Test och tagga",
+    "after": "Checka in och pusha den färdiga arbetskopian, vänta på godkänt Test och skapa sedan taggen.",
+    "url": "https://hosted.weblate.org/api/units/238902065/",
+    "state": 20
+  },
+  {
+    "id": 238902066,
+    "source": "当前版本的 Release 制品齐了以后，把 README 下载直链换过去并推送 master",
+    "before": "När utgåveartefakterna för aktuell version är kompletta, ändra README:s hämtningslänkar till dem och pusha master",
+    "after": "När utgåvans artefakter för aktuell version är kompletta, ändra README:s hämtningslänkar till dem och pusha master",
+    "url": "https://hosted.weblate.org/api/units/238902066/",
+    "state": 20
+  },
+  {
+    "id": 238902067,
+    "source": "为已存在的 GitHub 版本标签补做公告",
+    "before": "Återuppta annonseringen för en befintlig GitHub-utgåvetagg",
+    "after": "Återuppta utgåvemeddelandet för en befintlig GitHub-utgåvetagg",
+    "url": "https://hosted.weblate.org/api/units/238902067/",
+    "state": 20
+  },
+  {
+    "id": 238902078,
+    "source": "版本号推进与版本标签：发布的唯一入口。\n\n一次发布走两条命令，中间夹一次人的确认：\n\n    python scripts/release_tag.py --bump auto --apply   # 推版本号、起草那一节\n    #  → 人看一眼 `CHANGELOG.md` 新那一节的措辞，这是使用者唯一读到的说明\n    python scripts/release_tag.py --ship --apply        # 提交、推送、等 CI、打标签，\n                                                        # 制品齐了再把 README 直链换到新版本\n\n确认点只有一个，剩下的判据都由脚本挡：`--ship` 拒绝夹带别的改动，拒绝在 Test 转绿前\n打标签，中途停下再跑一次就接着走。人要决定的只是措辞对不对，不是流程走到哪一步了。\n\n版本号只在这里动：每个 `X.Y.Z` 都对应一份可下载的制品，日常集成的提交由 commit\n标识（ADR-0012）。\n",
+    "before": "Versionshöjning och versionstagg. Den enda ingången för utgåvor.\n\nEn utgåva kräver två kommandon med en manuell bekräftelse däremellan:\n\n    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa avsnittets utkast\n    #  → kontrollera formuleringarna i det nya avsnittet i `CHANGELOG.md`: de enda noteringar användarna läser\n    python scripts/release_tag.py --ship --apply        # checka in, pusha, vänta på CI, tagga,\n                                                        # peka sedan om direktlänkarna i README till den nya versionen när alla artefakter finns\n\nDet finns bara en bekräftelsepunkt. Skriptet genomdriver övriga\nkontroller. `--ship` vägrar ta med andra ändringar eller tagga före\ngodkänt Test och fortsätter där det slutade om det körs om efter\nett avbrott. Personens enda beslut är om formuleringarna är rätt.\n\nVersionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en hämtningsbar artefakt,\nmedan dagliga integrerade ändringar identifieras med incheckningen (ADR-0012).\n",
+    "after": "Versionshöjning och versionstagg. Den enda ingången för utgåvor.\n\nEn utgåva kräver två kommandon med en manuell bekräftelse däremellan:\n\n    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa avsnittets utkast\n    #  → kontrollera formuleringarna i det nya avsnittet i `CHANGELOG.md`: de enda noteringar användarna läser\n    python scripts/release_tag.py --ship --apply        # checka in, pusha, vänta på CI, tagga,\n                                                        # peka sedan om direktlänkarna i README till den nya versionen när alla artefakter finns\n\nDet finns bara en bekräftelsepunkt. Skriptet kräver att övriga\nkontroller klaras. `--ship` vägrar ta med andra ändringar eller tagga före\ngodkänt Test och fortsätter där det slutade om det körs om efter\nett avbrott. Användarens enda beslut är om formuleringarna är rätt.\n\nVersionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en hämtningsbar artefakt,\nmedan dagliga integrerade ändringar identifieras med incheckningen (ADR-0012).\n",
+    "url": "https://hosted.weblate.org/api/units/238902078/",
+    "state": 20
+  }
+]

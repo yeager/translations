@@ -1,0 +1,25 @@
+{{job}} (taggar: {{tags}}) har stått i kö i {{minutes}} minuter utan att starta. Alla körare med dessa taggar är frånkopplade eller pausade.
+{{job}} (taggar: {{tags}}) har stått i kö i {{minutes}} minuter utan att starta. Det går inte att bekräfta om en aktiv körare har taggarna. Listan kräver underhållarbehörighet och kan utelämna delade körare. En frånkopplad eller ständigt upptagen körare ser likadan ut.
+Provkörningen inför utgåvan för versionsincheckningen misslyckades. Taggar inte: {{url}}
+{{minutes}} minuter efter push saknas fortfarande provkörning av Release för {{sha}}. Kontrollera utlösarna i release.yml och kör --ship --apply igen när provkörningen har startat.
+Väntade {{minutes}} minuter och provkörningen inför utgåvan för {{sha}} saknar fortfarande resultat. Versionsincheckningen finns redan på master. Kör --ship --apply igen när provkörningen är klar.
+Maximalt antal sekunder som --ship väntar på Test-arbetsflödet. Standardvärde {{seconds}}.
+Checka in och pusha den färdiga arbetskopian, vänta på godkänt Test och skapa sedan taggen.
+När utgåvans artefakter för aktuell version är kompletta, ändra README:s hämtningslänkar till dem och pusha master
+Återuppta utgåvemeddelandet för en befintlig GitHub-utgåvetagg
+Versionshöjning och versionstagg. Den enda ingången för utgåvor.
+
+En utgåva kräver två kommandon med en manuell bekräftelse däremellan:
+
+    python scripts/release_tag.py --bump auto --apply   # höj versionen, skapa avsnittets utkast
+    #  → kontrollera formuleringarna i det nya avsnittet i `CHANGELOG.md`: de enda noteringar användarna läser
+    python scripts/release_tag.py --ship --apply        # checka in, pusha, vänta på CI, tagga,
+                                                        # peka sedan om direktlänkarna i README till den nya versionen när alla artefakter finns
+
+Det finns bara en bekräftelsepunkt. Skriptet kräver att övriga
+kontroller klaras. `--ship` vägrar ta med andra ändringar eller tagga före
+godkänt Test och fortsätter där det slutade om det körs om efter
+ett avbrott. Användarens enda beslut är om formuleringarna är rätt.
+
+Versionsnummer ändras bara här. Varje `X.Y.Z` motsvarar en hämtningsbar artefakt,
+medan dagliga integrerade ändringar identifieras med incheckningen (ADR-0012).
