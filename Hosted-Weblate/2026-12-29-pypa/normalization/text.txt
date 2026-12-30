@@ -1,0 +1,35 @@
+Se diskussionen `Discouraging use of epoch segments in versions <https://discuss.python.org/t/discouraging-use-of-epoch-segments-in-versions/105811>`__ för mer information.
+Normalisering
+För att behålla bättre kompatibilitet med befintliga versioner finns ett antal ”alternativa” syntaxer som MÅSTE beaktas när versioner tolkas. Syntaxerna MÅSTE beaktas vid tolkningen, men bör ”normaliseras” till standardsyntaxen som definieras ovan.
+Skillnad mellan stora och små bokstäver
+Alla ASCII-bokstäver bör tolkas utan hänsyn till skiftläge i en version och normalformen använder gemener. Därmed normaliseras exempelvis ``1.1RC1`` till ``1.1rc1``.
+Normalisering av heltal
+Alla heltal tolkas med den inbyggda funktionen ``int()`` och normaliseras till resultatets strängform. Heltalet ``00`` normaliseras därför till ``0``, medan ``09000`` blir ``9000``. Detta gäller inte heltal i ett alfanumeriskt segment i en lokal version, till exempel ``1.0+foo0100``, som redan är i normalform.
+Avgränsare för förutgåvor
+Förutgåvor bör tillåta ``.``, ``-`` eller ``_`` som avgränsare mellan utgåvesegmentet och förutgåvesegmentet. Normalformen saknar avgränsare. Exempelvis normaliseras ``1.1.a1`` och ``1.1-a1`` till ``1.1a1``. En avgränsare bör också tillåtas mellan förutgåvebeteckningen och siffran. Då normaliseras exempelvis ``1.0a.1`` till ``1.0a1``.
+Stavning av förutgåvor
+För förutgåvor tillåts även stavningarna ``alpha``, ``beta``, ``c``, ``pre`` och ``preview`` för respektive ``a``, ``b``, ``rc``, ``rc`` och ``rc``. Exempelvis normaliseras ``1.1alpha1``, ``1.1beta2`` och ``1.1c3`` till ``1.1a1``, ``1.1b2`` respektive ``1.1rc3``. De alternativa stavningarna bör alltid betraktas som likvärdiga med sina normalformer.
+Underförstått nummer för förutgåvor
+Förutgåvor får sakna sifferdelen, som då implicit antas vara ``0``. Normalformen anger ``0`` uttryckligen. Exempelvis normaliseras ``1.2a`` till ``1.2a0``.
+Avgränsare för efterutgåvor
+Efterutgåvor tillåter ``.``, ``-`` eller ``_`` som avgränsare och får även sakna avgränsare. Normalformen använder ``.``. Exempelvis normaliseras ``1.2-post2`` och ``1.2post2`` till ``1.2.post2``. Liksom för förutgåvor tillåts en valfri avgränsare mellan efterutgåvans beteckning och siffran. Då normaliseras exempelvis ``1.2.post-2`` till ``1.2.post2``.
+Stavning av efterutgåvor
+Efterutgåvor tillåter även stavningarna ``rev`` och ``r``. Exempelvis normaliseras ``1.0-r4`` till ``1.0.post4``. Liksom för förutgåvor bör de alternativa stavningarna betraktas som likvärdiga med normalformerna.
+Underförstått nummer för efterutgåvor
+Efterutgåvor får sakna sifferdelen, som då implicit antas vara ``0``. Normalformen anger ``0`` uttryckligen. Exempelvis normaliseras ``1.2.post`` till ``1.2.post0``.
+Underförstådda efterutgåvor
+Efterutgåvor får helt utelämna beteckningen ``post``. I den formen MÅSTE avgränsaren vara ``-`` och ingen annan form är tillåten. Exempelvis kan ``1.0-1`` normaliseras till ``1.0.post1``. Denna normalisering FÅR INTE kombineras med regeln om underförstått nummer för efterutgåvor. Med andra ord är ``1.0-`` *inte* en giltig version och normaliseras *inte* till ``1.0.post0``.
+Avgränsare för utvecklingsutgåvor
+Utvecklingsutgåvor tillåter ``.``, ``-`` eller ``_`` som avgränsare och får även sakna avgränsare. Normalformen använder ``.``. Exempelvis normaliseras ``1.2-dev2`` och ``1.2dev2`` till ``1.2.dev2``.
+Underförstått nummer för utvecklingsutgåvor
+Utvecklingsutgåvor får sakna sifferdelen, som då implicit antas vara ``0``. Normalformen anger ``0`` uttryckligen. Exempelvis normaliseras ``1.2.dev`` till ``1.2.dev0``.
+Lokala versionssegment
+I en lokal version får segmenten skiljas åt med ``-`` och ``_`` utöver ``.``. Normalformen använder tecknet ``.``. Exempelvis normaliseras ``1.0+ubuntu-1`` till ``1.0+ubuntu.1``.
+Inledande tecken v
+För att stödja den vanliga versionsbeteckningen ``v1.0`` får versioner föregås av ett enda bokstavligt tecken ``v``. Tecknet MÅSTE ignoreras i alla sammanhang och bör utelämnas från alla normaliserade former av versionen. Samma version med och utan ``v`` betraktas som likvärdig.
+Inledande och avslutande blanktecken
+Inledande och avslutande blanktecken måste ignoreras utan varning och tas bort från alla normaliserade former av en version. Detta omfattar ````, ``\t``, ``\n``, ``\r``, ``\f`` och ``\v``. Därmed hanteras oavsiktliga blanktecken på ett rimligt sätt, till exempel när en version som ``1.0\n`` normaliseras till ``1.0``.
+Exempel på versionssystem som följer specifikationen
+Det standardiserade versionssystemet är utformat för att omfatta många sätt att identifiera versioner i offentliga och privata Python-projekt. I praktiken skulle ett enskilt projekt som utnyttjar systemets fulla flexibilitet göra det svårt för människor att avgöra versionernas inbördes ordning, även om reglerna ovan säkerställer att alla verktyg som följer dem ordnar versionerna konsekvent.
+Följande exempel visar ett litet urval av hur projekt kan välja att identifiera sina utgåvor och samtidigt göra det enkelt för både människor och automatiserade verktyg att avgöra vilken som är den ”senaste utgåvan” och den ”senaste stabila utgåvan”.
+Enkel versionsnumrering med "major.minor"::
