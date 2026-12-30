@@ -1,0 +1,82 @@
+[
+  {
+    "id": 238901071,
+    "source": "要撤回的归属串，与写入时记的逐字相同",
+    "before": "Angivelsesträng att återställa, exakt som den skrevs",
+    "after": "Tillhörighetssträng att återställa, exakt som den registrerades vid skrivningen",
+    "url": "https://hosted.weblate.org/api/units/238901071/",
+    "state": 20
+  },
+  {
+    "id": 238901075,
+    "source": " - 核查覆盖 {{key}} 还原 {{restores}} 条，已被改过 {{changed}} 条",
+    "before": " - verifierad överskrivning {{key}} återställer {{restores}}, redan ändrade {{changed}}",
+    "after": " - verifierat byte {{key}} återställer {{restores}}, redan ändrade {{changed}}",
+    "url": "https://hosted.weblate.org/api/units/238901075/",
+    "state": 20
+  },
+  {
+    "id": 238901083,
+    "source": " - 建档 {{name}} {{sources}} 个来源 {{batch}}",
+    "before": " - skapa profil {{name}} {{sources}} källor {{batch}}",
+    "after": " - ny profil {{name}} {{sources}} källor {{batch}}",
+    "url": "https://hosted.weblate.org/api/units/238901083/",
+    "state": 20
+  },
+  {
+    "id": 238901084,
+    "source": " - 断言 {{entity}} {{facet}}={{value}} {{source}}",
+    "before": " - anspråk {{entity}} {{facet}}={{value}} {{source}}",
+    "after": " - påstående {{entity}} {{facet}}={{value}} {{source}}",
+    "url": "https://hosted.weblate.org/api/units/238901084/",
+    "state": 20
+  },
+  {
+    "id": 238901092,
+    "source": " - 乱码人物 {{table}} {{id}} {{label}} {{batch}}",
+    "before": " - felkodade personnamn {{table}} {{id}} {{label}} {{batch}}",
+    "after": " - person med förvanskat namn {{table}} {{id}} {{label}} {{batch}}",
+    "url": "https://hosted.weblate.org/api/units/238901092/",
+    "state": 20
+  },
+  {
+    "id": 238901669,
+    "source": "交付：推送工作者分支并创建交付 PR，核对当前提交的 CI；ready 后由协调者 integrate",
+    "before": "Leverera genom att pusha arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.",
+    "after": "Leverera genom att pusha arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.",
+    "url": "https://hosted.weblate.org/api/units/238901669/",
+    "state": 20
+  },
+  {
+    "id": 238901681,
+    "source": "再跑一次 --all-open --apply，已接管的会跳过",
+    "before": "Kör --all-open --apply igen. Redan intagna hoppas över.",
+    "after": "Kör --all-open --apply igen. Redan övertagna PR:er hoppas över.",
+    "url": "https://hosted.weblate.org/api/units/238901681/",
+    "state": 20
+  },
+  {
+    "id": 238901682,
+    "source": "推送 master 之后逐个收尾：",
+    "before": "Efter push till master, stäng var och en:",
+    "after": "Efter push till master, slutför var och en:",
+    "url": "https://hosted.weblate.org/api/units/238901682/",
+    "state": 20
+  },
+  {
+    "id": 238901693,
+    "source": "把 Dependabot 的清单升级接管到本地分支，顺手重算派生产物。默认只列计划，`--apply` 才提交。",
+    "before": "Ta in Dependabot-uppgraderingar av manifest i en lokal gren och bygg om härledda artefakter. Som standard listas bara planen. `--apply` checkar in.",
+    "after": "Ta in Dependabot-uppgraderingar av manifest i en lokal gren och bygg om härledda artefakter. Som standard listas bara planen. --apply checkar in ändringarna.",
+    "url": "https://hosted.weblate.org/api/units/238901693/",
+    "state": 20
+  },
+  {
+    "id": 238901100,
+    "source": "把自动落库写下的一批结果整批撤回（ADR-0052）。\n\n认哪些写入、怎么撤、哪些不动，全在 `peach.auto_landing_revert`；复核页的「自动写入的资料」\n走同一份实现（ADR-0141）。这里只管命令行参数、打印计划和备份。\n\n    revert_auto_landing.py --source auto:follow-creator\n    revert_auto_landing.py --source auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py --source auto:performer-profile\n    revert_auto_landing.py --source script:creator-identity-wiki\n    revert_auto_landing.py --source auto:sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-official-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py --source auto:want-acquired\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z\n    revert_auto_landing.py --source upgrade:garbled-performers\n    revert_auto_landing.py --source upgrade:javdb-actor-records\n    revert_auto_landing.py --source upgrade:source-resolution-tags\n\n默认只列计划；`--apply` 必须同时给 `--backup`，删文件在账本行之后、同一次运行里完成。\n",
+    "before": "Återställ en hel omgång automatiskt inlästa resultat (ADR-0052).\n\nVilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert` och används även av\ngranskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet\nhanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.\n\n    revert_auto_landing.py --source auto:follow-creator\n    revert_auto_landing.py --source auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py --source auto:performer-profile\n    revert_auto_landing.py --source script:creator-identity-wiki\n    revert_auto_landing.py --source auto:sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-official-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py --source auto:want-acquired\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z\n    revert_auto_landing.py --source upgrade:garbled-performers\n    revert_auto_landing.py --source upgrade:javdb-actor-records\n    revert_auto_landing.py --source upgrade:source-resolution-tags\n\nSom standard listas bara planen. `--apply` kräver även `--backup`,\noch filer raderas efter databasraderna under samma körning.\n",
+    "after": "Återställ en hel omgång automatiskt inskrivna resultat (ADR-0052).\n\nVilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert` och används även av\ngranskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet\nhanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.\n\n    revert_auto_landing.py --source auto:follow-creator\n    revert_auto_landing.py --source auto:performer-alias\n    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812\n    revert_auto_landing.py --source auto:performer-profile\n    revert_auto_landing.py --source script:creator-identity-wiki\n    revert_auto_landing.py --source auto:sample-images\n    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25\n    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer\n    revert_auto_landing.py --source auto:metadata-tags\n    revert_auto_landing.py --source adr-0139-official-replaces-verified\n    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3\n    revert_auto_landing.py --source auto:want-acquired\n    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z\n    revert_auto_landing.py --source upgrade:garbled-performers\n    revert_auto_landing.py --source upgrade:javdb-actor-records\n    revert_auto_landing.py --source upgrade:source-resolution-tags\n\nSom standard listas bara planen. `--apply` kräver även `--backup`,\noch filerna raderas efter databasposterna under samma körning.\n",
+    "url": "https://hosted.weblate.org/api/units/238901100/",
+    "state": 20
+  }
+]

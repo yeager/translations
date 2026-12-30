@@ -1,0 +1,34 @@
+Tillhörighetssträng att återställa, exakt som den registrerades vid skrivningen
+ - verifierat byte {{key}} återställer {{restores}}, redan ändrade {{changed}}
+ - ny profil {{name}} {{sources}} källor {{batch}}
+ - påstående {{entity}} {{facet}}={{value}} {{source}}
+ - person med förvanskat namn {{table}} {{id}} {{label}} {{batch}}
+Leverera genom att pusha arbetsgrenen, öppna en leverans-PR och kontrollera CI för aktuell incheckning. När den är redo kör samordnaren integrate.
+Kör --all-open --apply igen. Redan övertagna PR:er hoppas över.
+Efter push till master, slutför var och en:
+Ta in Dependabot-uppgraderingar av manifest i en lokal gren och bygg om härledda artefakter. Som standard listas bara planen. --apply checkar in ändringarna.
+Återställ en hel omgång automatiskt inskrivna resultat (ADR-0052).
+
+Vilka skrivningar som känns igen, hur de återställs och vad som lämnas orört finns i `peach.auto_landing_revert` och används även av
+granskningssidans ”Automatiskt skrivna metadata” (ADR-0141). Skriptet
+hanterar bara kommandoradsargument, utskrift av planen och säkerhetskopior.
+
+    revert_auto_landing.py --source auto:follow-creator
+    revert_auto_landing.py --source auto:performer-alias
+    revert_auto_landing.py --source auto:performer-alias --batch auto:performer-alias@812
+    revert_auto_landing.py --source auto:performer-profile
+    revert_auto_landing.py --source script:creator-identity-wiki
+    revert_auto_landing.py --source auto:sample-images
+    revert_auto_landing.py --source auto:seed --batch auto:seed@2026-09-25
+    revert_auto_landing.py --source adr-0079-fc2-descriptive-performer
+    revert_auto_landing.py --source auto:metadata-tags
+    revert_auto_landing.py --source adr-0139-official-replaces-verified
+    revert_auto_landing.py --source auto:vanished-reattach --batch auto:vanished-reattach@3
+    revert_auto_landing.py --source auto:want-acquired
+    revert_auto_landing.py --source auto:western-artwork --batch auto:western-artwork@20261008T000000Z
+    revert_auto_landing.py --source upgrade:garbled-performers
+    revert_auto_landing.py --source upgrade:javdb-actor-records
+    revert_auto_landing.py --source upgrade:source-resolution-tags
+
+Som standard listas bara planen. `--apply` kräver även `--backup`,
+och filerna raderas efter databasposterna under samma körning.
