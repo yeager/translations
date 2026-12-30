@@ -1,0 +1,1 @@
+Sex engelska uttryck i Peachs utvecklingsverktyg översattes efter kontroll av användningen i källkoden. msgfmt och l10n-lint utan fel. Övriga granskningsresultat bifogas. Ändringarna är lokala och förberedda för Weblate.
