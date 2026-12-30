@@ -1,0 +1,35 @@
+Nu när du har registrerat dig kan du använda :ref:`twine` för att ladda upp distributionspaketen. Du behöver installera Twine:
+När det är installerat kör du Twine för att ladda upp alla arkiv i :file:`dist`:
+Du blir ombedd att ange en API-token. Använd tokenvärdet inklusive prefixet ``pypi-``. Inmatningen döljs, så se till att du klistrar in rätt värde.
+När kommandot är klart bör du se utdata som liknar detta:
+När paketet har laddats upp bör det gå att visa på TestPyPI, till exempel på ``https://test.pypi.org/project/example_package_YOUR_USERNAME_HERE``.
+Installera ditt nyss uppladdade paket
+Du kan använda :ref:`pip` för att installera paketet och kontrollera att det fungerar. Skapa en :ref:`virtuell miljö <Creating and using Virtual Environments>` och installera paketet från TestPyPI:
+Se till att ange ditt användarnamn i paketnamnet!
+Pip bör installera paketet från TestPyPI och utdata bör se ut ungefär så här:
+Detta exempel använder flaggan ``--index-url`` för att ange TestPyPI i stället för det riktiga PyPI. Dessutom anges ``--no-deps``. Eftersom TestPyPI inte har samma paket som det riktiga PyPI kan försök att installera beroenden misslyckas eller installera något oväntat. Exempelpaketet har inga beroenden, men det är lämpligt att undvika att installera beroenden när du använder TestPyPI.
+Du kan testa att installationen lyckades genom att importera paketet. Kontrollera att du fortfarande är i din virtuella miljö och kör sedan Python:
+och importera paketet:
+**Grattis, du har paketerat och distribuerat ett Python-projekt!** ✨ 🍰 ✨
+Tänk på att självstudien visade hur du laddar upp paketet till TestPyPI, som inte är ett permanent lager. Testsystemet tar ibland bort paket och konton. Använd helst TestPyPI för tester och experiment som denna självstudie.
+När du är redo att ladda upp ett riktigt paket till Python Package Index kan du göra ungefär som i självstudien, med följande viktiga skillnader:
+Välj ett minnesvärt och unikt namn för paketet. Du behöver inte lägga till ditt användarnamn som i självstudien, men du får inte använda ett befintligt namn.
+Registrera ett konto på https://pypi.org. Observera att detta är två separata servrar och att inloggningsuppgifterna från testservern inte delas med huvudservern.
+Installera paketet från det riktiga PyPI med ``python3 -m pip install [your-package]``.
+Om du nu vill läsa mer om paketering av Python-bibliotek kan du göra följande:
+Läs om avancerad konfiguration för den byggbackend du valt, exempelvis `Hatchling <hatchling-config_>`_, :doc:`setuptools <setuptools:userguide/pyproject_config>`, :doc:`Flit <flit:pyproject_toml>` eller `PDM <pdm-config_>`_.
+Läs webbplatsens :doc:`handledningar </guides/index>` för mer avancerad praktisk information eller dess :doc:`diskussioner </discussions/index>` för förklaringar och bakgrund till särskilda ämnen.
+Överväg paketeringsverktyg som erbjuder ett enda kommandoradsgränssnitt för projekthantering och paketering, till exempel :ref:`hatch`, :ref:`flit`, :ref:`pdm` och :ref:`poetry`.
+Anteckningar
+Tekniskt sett kan du också skapa Python-paket utan en fil ``__init__.py``, men de kallas :doc:`namnrymdspaket </guides/packaging-namespace-packages>` och räknas som ett **avancerat ämne** som inte behandlas i denna självstudie. Om du precis har börjat med Python-paketering rekommenderas *vanliga paket* och ``__init__.py``, även om filen är tom.
+Se :ref:`well-known-labels` för en lista över etiketter som PyPI och andra paketeringsverktyg känner till, och `PyPI:s dokumentation om projektmetadata <https://docs.pypi.org/project_metadata/#project-links>`_ för PyPI-specifik URL-hantering.
+Tabellen ``[build-system]`` lagrar byggrelaterade data. Inledningsvis är bara en nyckel i tabellen giltig och obligatorisk, ``requires``. Nyckelns värde måste vara en lista med strängar som anger de beroenden som krävs för att köra byggsystemet. Strängarna i listan följer :ref:`specifikationen för beroendeangivelser <dependency-specifiers>`.
+När processen är klar finns HTML-utdata i katalogen ``./build/html``. Du kan öppna filen ``index.html`` för att visa guiden i en webbläsare, men det rekommenderas att du serverar guiden med en HTTP-server.
+För projekt som publiceras via en plattform för kontinuerlig integration och leverans som stöds rekommenderar vi :ref:`betrodd publicering <trusted-publishing>` i stället för att lagra en långlivad API-token. Den länkade guiden visar hur du konfigurerar detta med GitHub Actions.
+Vid manuell uppladdning använder du ``twine upload dist/*`` för att ladda upp paketet och anger inloggningsuppgifterna för kontot du registrerade på det riktiga PyPI. När du laddar upp till produktion behöver du inte ange ``--repository``. Paketet laddas som standard upp till https://pypi.org/.
+Så fungerar binära tilläggsmoduler
+C-API:et (Application Programming Interface) är kontraktet på källkodsnivå som används när kod kompileras. Det definierar funktioner, typer, konstanter och hur anroparen använder dem. C-ABI:t (Application Binary Interface) är motsvarande kontrakt på binärnivå för redan kompilerad kod och omfattar bland annat exporterade symboler, anropskonventioner och datalayout.
+CPython tillhandahåller ett omfattande C-API, men tillägg som byggs mot hela API:et är normalt bundna till den CPython-funktionsversion och plattform som de kompilerades för, eftersom hela ABI:t inte är stabilt mellan funktionsversioner. Tillägg som bara använder CPythons begränsade API kan i stället rikta sig mot :ref:`det stabila ABI:t <cpython-stable-abi>`, vilket låter ett enda ``abi3``-wheel-arkiv fungera med flera Python 3-funktionsversioner på samma plattform.
+Binära tillägg låter Python-program använda befintliga plattformsbibliotek. Att underhålla handkodade omslagsmoduler är dock mödosamt, så alternativa arbetssätt bör övervägas.
+Python 3.14. Våra byggskript testas vanligen bara med Python 3.14. Se :doc:`installationsanvisningarna i Hitchhiker’s Guide to Python <python-guide:starting/installation>` för att installera Python 3.14 på ditt operativsystem.
+Klicka här för att visa hela definitionen av GitHubs arbetsflöde för CI/CD
