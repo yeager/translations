@@ -1,0 +1,35 @@
+Sedan kan du köra skriptet med ``pipenv run``:
+Du bör få liknande utdata:
+Med ``pipenv run`` är de installerade paketen tillgängliga för skriptet. Du kan också starta ett nytt skal med ``pipenv shell`` så att alla kommandon får tillgång till de installerade paketen.
+Nästa steg
+Grattis, nu vet du hur du effektivt hanterar beroenden och utvecklingsmiljöer i ett gemensamt Python-projekt! ✨ 🍰 ✨
+Om du vill skapa och distribuera egna Python-paket, se :ref:`självstudien om paketering och distribution av paket <distributing-packages>`.
+När ditt program innehåller definitioner av Python-källkodspaket kan de och deras beroenden läggas till i din ``pipenv``-miljö med ``pipenv install -e <relative-path-to-source-directory>``, till exempel ``pipenv install -e .`` eller ``pipenv install -e src``.
+Andra verktyg för hantering av programberoenden
+Om detta sätt att hantera programberoenden inte fungerar bra för dig eller ditt användningsfall kan du undersöka dessa andra verktyg och tekniker i alfabetisk ordning för att se om något passar bättre:
+`hatch <https://github.com/pypa/hatch>`_ för rekommenderade arbetssätt i ännu fler steg av projekthanteringen, till exempel att höja versionsnummer och skapa nya projekt från mallar.
+`micropipenv <https://github.com/thoth-station/micropipenv>`_ för ett lättviktsskal runt pip som stöder ``requirements.txt`` samt låsfiler från Pipenv och Poetry, eller konverterar dem till utdata som är kompatibla med pip-tools. Det är utformat för containerbaserade Python-program men är inte begränsat till dem.
+`PDM <https://github.com/pdm-project/pdm>`_ för modern hantering av Python-paket med stöd i standarder som :pep:`517` och :pep:`621`.
+`Poetry <https://github.com/python-poetry/poetry>`__ för ett verktyg med ungefär samma omfattning som Pipenv, men med större fokus på fall där projektet är ett distribuerbart Python-paket med en giltig ``pyproject.toml``-fil. Pipenv undviker däremot uttryckligen antagandet att programmet som hanteras kan distribueras som ett Python-paket som kan installeras med ``pip``.
+`uv <https://docs.astral.sh/uv/>`__ för ett enda verktyg som täcker hela projekthanteringen, inklusive beroendehantering, paketering och publicering.
+Paketera Python-projekt
+Denna självstudie visar hur du paketerar ett enkelt Python-projekt. Du får se hur du lägger till de filer och den struktur som behövs för att skapa paketet, bygger det och laddar upp det till Python Package Index (PyPI).
+Om du får problem med kommandona i denna självstudie, kopiera kommandot och dess utdata och `öppna ett ärende <open an issue_>`__ i GitHub-förrådet `packaging-problems`_. Vi gör vårt bästa för att hjälpa dig!
+Vissa kommandon kräver en nyare version av :ref:`pip`, så börja med att kontrollera att du har den senaste versionen installerad:
+Ett enkelt projekt
+Denna självstudie använder ett enkelt projekt med namnet ``example_package_YOUR_USERNAME_HERE``. Om ditt användarnamn är ``me`` blir paketets namn ``example_package_me``. Då får paketet ett unikt namn som inte krockar med paket som andra deltagare laddar upp. Vi rekommenderar att du följer självstudien som den är med detta projekt innan du paketerar ditt eget.
+Skapa följande filstruktur lokalt:
+Katalogen som innehåller Python-filerna bör ha samma namn som projektet. Det förenklar konfigurationen och gör strukturen tydligare för dem som installerar paketet.
+Vi rekommenderar att du skapar filen :file:`__init__.py` eftersom filen :file:`__init__.py` gör att användare kan importera katalogen som ett vanligt paket, även när :file:`__init__.py` är tom, som i denna självstudie. [#namespace-packages]_
+:file:`example.py` är ett exempel på en modul i paketet som kan innehålla paketets logik, såsom funktioner, klasser och konstanter. Öppna filen och ange följande innehåll:
+Om du inte känner till Pythons :term:`moduler <Module>` och :term:`importpaket <Import Package>`, läs igenom `Python documentation for packages and modules`_.
+När du har skapat strukturen bör du köra alla kommandon i självstudien i katalogen ``packaging_tutorial``.
+Skapa paketfilerna
+Nu ska du lägga till filer som förbereder projektet för distribution. När du är klar ser projektstrukturen ut så här:
+Skapa en testkatalog
+:file:`tests/` är en platshållare för testfiler. Lämna den tom tills vidare.
+Välja en byggbackend
+Verktyg som :ref:`pip` och :ref:`build` omvandlar inte själva källkoden till ett :term:`distributionspaket <Distribution Package>`, till exempel ett wheel-arkiv. Det gör en :term:`byggbackend <Build Backend>`. Byggbackendens uppgift är att avgöra hur projektet anger sin konfiguration, inklusive metadata som projektets namn och taggarna som visas på PyPI, samt indatafiler. Byggbackend skiljer sig åt i fråga om funktioner, till exempel stöd för att bygga :term:`tilläggsmoduler <Extension Module>`. Välj en som passar dina behov och önskemål.
+Du kan välja bland flera byggbackends. Denna självstudie använder :ref:`Hatchling <hatch>` som standard, men fungerar likadant med :ref:`setuptools`, :ref:`Flit <flit>`, :ref:`PDM <pdm>` och andra som stöder tabellen ``[project]`` för :ref:`metadata <configuring metadata>`.
+Vissa byggbackends ingår i större verktyg med ett kommandoradsgränssnitt och funktioner för att initiera projekt, hantera versioner samt bygga, ladda upp och installera paket. Denna självstudie använder verktyg med ett enda syfte som fungerar oberoende av varandra.
+Filen :file:`pyproject.toml` anger för verktyg som :ref:`pip` och :ref:`build`, vilka är :term:`byggfrontends <Build Frontend>`, vilken byggbackend projektet ska använda. Nedan följer några exempel på vanliga byggbackends. Läs även dokumentationen för den backend du väljer.
