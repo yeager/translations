@@ -1,0 +1,1 @@
+Sixteen ranked descriptions passed five-tool local QA. Additional exact-revision decisions document inspected triage false positives for batches 749–759. These decisions do not constitute independent approval.
