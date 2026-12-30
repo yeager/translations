@@ -1,0 +1,42 @@
+3.4.15
+Rapporten ska innehålla följande uppgifter om de finns i lösningen.
+<emphasis>klasseID och tittel</emphasis>
+<emphasis>saksbehandler</emphasis>
+Säkerhet och åtkomst
+Säkerhet och säkerhetskonfiguration
+Grundmodellen för åtkomststyrning och skydd mot ändringar i Noark 5 innebär att kärnan anger vilka villkor som gäller för åtkomst till objekt, medan moduler utanför kärnan styrker att villkoren är uppfyllda.
+En extern modul ska vara känd för kärnan. Kärnan ska alltså inte lämna ut uppgifter eller utföra åtgärder på begäran av en oidentifierad modul. För många Noark 5-arkiv räcker det att den externa modulen är känd. Kärnan ”litar” då på den externa modulen och godtar dess försäkran om att uppgifterna får användas.
+Olika arkiv kan dock ha olika krav på hur exakt rättigheterna till objekt måste anges och på hur säker kärnan måste vara på att den faktiskt kommunicerar med en modul som det finns skäl att lita på.
+I vissa särskilda fall kan kärnan också behöva ha en översikt över vilka enskilda användare som ska ha åtkomst till vilka objekt. Det bör även gå att konfigurera kärnan så att den <emphasis>inte</emphasis> ”litar på” de externa modulerna. För att förenkla integrationen och få en enhetlig säkerhetspolicy i verksamhetens olika it-system rekommenderas dock säkerhetsfunktioner som möjliggör användarkataloger utanför Noark 5-kärnan.
+Säkerhetskraven i Noark 5 delas därför in i följande huvudområden.
+Säkerhetskonfiguration
+Angivelse av rättigheter
+Säkerhetskonfigurationen omfattar de val som görs om hur stränga åtkomstkraven ska vara inom varje arkivdel. Syftet är flexibilitet, eftersom säkerhetskraven varierar mellan verksamheter. Angivelse av rättigheter innebär att objekt i arkivet kopplas till de tjänster eller, alternativt, enskilda användare som har åtkomsträttigheter till dem.
+<emphasis role="strong">Krav på säkerhet i kärnan</emphasis>
+Krav på säkerhet i kärnan
+4.1.1
+Alla moduler eller system utanför kärnan som ska kommunicera med eller ha åtkomst till objekt i Noark 5-kärnan ska vara identifierade och kännas igen av kärnan.
+4.1.2
+En extern modul som inte längre ska ha åtkomst till tjänster ska fortfarande vara identifierad i kärnan, men med en status som anger att den är ”passiv”.
+4.1.3
+Det ska finnas en översikt över de tidsperioder då varje extern modul har varit aktiv.
+4.1.4
+4.1.5
+Inloggningsidentifieraren för en arkivadministratör som inte längre ska ha åtkomst till kärnan ska kunna sättas till statusen ”passiv”, vilket förhindrar inloggning.
+4.1.6
+Det ska finnas en översikt över de tidsperioder då inloggningsidentifieraren har varit aktiv.
+4.1.7
+Minimikravet på autentiseringsstyrka vid inloggning som arkivadministratör är lösenord. Det ska gå att ange krav på lösenordets styrka, såsom komplexitet, längd och giltighetstid.
+4.1.8
+Andra och starkare autentiseringsmetoder bör kunna användas som alternativ till lösenord.
+Säkerhetskonfigurationen är unik för varje arkivdel. Varje val anger i vilken grad kärnan ska lita på de externa modulerna. Att kärnan i hög grad litar på externa moduler innebär inte nödvändigtvis att informationssäkerheten försvagas, om verksamhetens säkerhetsåtgärder generellt hänger väl samman.
+<emphasis role="strong">Krav på säkerhetskonfiguration</emphasis>
+Krav på säkerhetskonfiguration
+4.1.9
+För en arkivdel bör det gå att ange vilka autentiseringsmetoder som krävs för de externa moduler som ska få åtkomst till tjänster i kärnan.
+4.1.10
+För en arkivdel bör det gå att ange om endast den enskilda externa modulen ska identifieras eller om varje enskild användare också måste identifieras i kärnan.
+4.1.11
+För en arkivdel bör det gå att ange om den modul eller den enskilda användare som har registrerats som ansvarig för en mapp eller registrering <emphasis>automatiskt</emphasis> ska ha läs- och redigeringsåtkomst till den, eller om rättigheterna måste anges uttryckligen även för den ansvariga.
+4.1.12
+För en arkivdel bör det gå att ange om åtkomsträttigheter som standard ärvs nedåt i hierarkin eller om åtkomsträttigheter måste anges uttryckligen på varje nivå.
