@@ -1,0 +1,32 @@
+Skriv den senast använda arbetskatalogen till den angivna filen. Alternativet är inte avsett att användas direkt, utan används av ett särskilt skalskript som automatiskt ändrar skalets aktuella katalog till den sista katalog som Midnight Commander besökte. Läs in filen B<@prefix@/share/mc/bin/mc.sh> (för användare av bash och zsh) eller B<@prefix@/share/mc/bin/mc.csh> (för användare av tcsh) för att definiera B<mc> som ett alias för motsvarande skalskript.
+Använd alternativ lägesritning för ramar. Om avsnittet [Lines] inte är ifyllt används ett blanksteg som symbol för den pseudografiska ramen, annars hämtas ramtecknen från följande parametrar.
+Starta den interna visaren för att visa den angivna filen. Se även B<mcview (1)>.
+Visa programmets version.
+Tvinga xterm-läge. Används på terminaler med stöd för xterm, som har två skärmlägen och kan skicka musens kontrollsekvenser.
+Tvinga musläget ”normal tracking”. Används på terminaler med stöd för xterm (tmux/screen).
+Om sökvägar anges är den första katalogen den som visas i den aktiva panelen och den andra katalogen den som visas i den andra panelen.
+Översikt
+Midnight Commanders skärm är indelad i fyra delar. Nästan hela skärmytan upptas av två katalogpaneler. Som standard är den näst nedersta raden skalets kommandorad och den nedersta visar funktionstangenternas beteckningar. Den översta raden är menyraden\&. Den kan vara dold, men visas om du klickar på den översta raden med musen eller trycker på F9.
+Midnight Commander visar två kataloger samtidigt. En av panelerna är aktiv och innehåller en markeringsrad. Nästan alla åtgärder utförs i den aktiva panelen. Vissa filåtgärder, som Byt namn och Kopiera, använder som standard katalogen i den andra panelen som mål. De ber alltid om bekräftelse först. Mer information finns i avsnitten om Directory Panels\&, Left and Right Menus och File Menu\&.
+Du kan köra systemkommandon från Midnight Commander genom att helt enkelt skriva dem. Allt du skriver visas på skalets kommandorad. När du trycker på Retur kör Midnight Commander kommandot. Läs avsnitten Shell Command Line och Input Line Keys för mer information om kommandoraden.
+Midnight Commander har musstöd. Det aktiveras när du använder en B<xterm(1)>-terminal, även vid anslutning till en annan dator via telnet, ssh eller rlogin från xterm, eller när du använder en Linux-konsol med musstjänsten B<gpm> igång.
+När du vänsterklickar på en fil i katalogpanelerna väljs filen. Om du högerklickar markeras eller avmarkeras filen beroende på dess tidigare tillstånd.
+Om du dubbelklickar på en fil försöker programmet köra den om den är körbar. Om ett program anges för filens ändelse i filändelsefilen körs det programmet.
+Du kan också köra kommandona som tilldelats funktionstangenternas etiketter genom att klicka på dem.
+Standardintervallet för upprepning av musknappar är 400 millisekunder. Du kan ändra det genom att redigera \&~/.config/mc/ini och ändra parametern I<mouse_repeat_rate>.
+Om du kör Midnight Commander med musstöd kan du använda musens vanliga funktioner för att klippa ut och klistra in text genom att hålla ned Skift.
+Vissa kommandon i Midnight Commander använder tangenterna I<Control> (ibland märkta CTRL eller CTL) och I<Meta> (ibland märkta ALT eller till och med Compose). I den här handboken använder vi följande förkortningar.
+betyder att du håller ned Control medan du skriver tecknet E<lt>chrE<gt>. C-f betyder alltså att du håller ned Control och skriver f.
+betyder att du håller ned Meta eller Alt medan du skriver E<lt>chrE<gt>. Om det inte finns någon Meta- eller Alt-tangent trycker du på I<ESC>, släpper den och skriver sedan tecknet E<lt>chrE<gt>.
+betyder att du håller ned Skift medan du skriver E<lt>chrE<gt>.
+Alla inmatningsrader i Midnight Commander använder en ungefärlig motsvarighet till GNU Emacs vanliga tangentbindningar.
+Du kan definiera om tangentbindningarna. Se I<redefine hotkey bindings>
+för mer information. Alla andra tangentbindningar som beskrivs i handboken avser standardbeteendet.
+Det finns många avsnitt som beskriver tangenterna. Följande är de viktigaste.
+Avsnittet File Menu beskriver snabbtangenterna för kommandona i menyn File. Här ingår funktionstangenterna. De flesta av dessa kommandon finns också i andra menyer.
+Avsnittet Directory Panels beskriver tangenterna som väljer en fil eller markerar filer för en senare åtgärd, vanligen ett kommando i filmenyn.
+Avsnittet Shell Command Line listar tangenterna som används för att skriva och redigera kommandorader. De flesta av dem kopierar filnamn och liknande från katalogpanelerna.
+Input Line Keys används för att redigera inmatningsrader, både kommandoraden och inmatningsraderna i frågedialoger.
+  Definiera om snabbtangenter
+Snabbtangenter kan läsas från en extern fil (tangentmappningsfil). Följande sökordning används tills en fil hittas.
+Kommandoradsalternativet, miljövariabeln och parametern i konfigurationsfilen kan innehålla den absoluta sökvägen till tangentmappningsfilen, med eller utan filändelsen .keymap. Filen söks på följande platser tills den hittas.
