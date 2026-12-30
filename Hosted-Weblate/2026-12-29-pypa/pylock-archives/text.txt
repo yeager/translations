@@ -1,0 +1,35 @@
+**Obligatoriskt?**: nej, får inte förekomma tillsammans med :ref:`pylock-packages-vcs`, :ref:`pylock-packages-archive`, :ref:`pylock-packages-sdist` eller :ref:`pylock-packages-wheels`
+**Förebild**: :ref:`direct-url-data-structure-local-directory`
+Ange uppgifter om den lokala katalogen för det :ref:`källkodsträd <source-distribution-format-source-tree>` som paketet innehåller.
+Verktyg FÅR välja att inte stödja lokala kataloger, vare sig vid låsning eller installation.
+Verktyg BÖR ge användare möjlighet att aktivera eller avaktivera användningen av lokala kataloger.
+Installation från en katalog anses ha sitt ursprung i en :ref:`direkt URL-referens <direct-url>`.
+``packages.directory.path``
+Den lokala katalog där källkodsträdet finns.
+Om sökvägen är relativ MÅSTE den vara relativ till låsfilens plats.
+Om sökvägen är relativ FÅR sökvägsavgränsare i POSIX-stil användas uttryckligen för att underlätta portabilitet.
+``packages.directory.editable``
+**Typ**: booleskt värde
+**Obligatoriskt?**: nej, standardvärdet är ``false``
+En flagga som anger om källkodsträdet var installerat i redigerbart läge när låsfilen skapades.
+Ett installationsprogram FÅR välja att ignorera flaggan om användarens åtgärder eller sammanhanget gör en installation i redigerbart läge onödig eller olämplig. Ett exempel är en behållaravbild som inte ska monteras för utveckling utan användas i produktion där den skulle vara skrivskyddad.
+``packages.directory.subdirectory``
+Se :ref:`pylock-packages-vcs-subdirectory`.
+``[packages.archive]``
+**Förebild**: :ref:`direct-url-data-structure-archive`
+En direkt referens till en arkivfil att installera från. Det kan vara wheel-filer och källkodsdistributioner eller andra arkivformat som innehåller ett källkodsträd.
+Verktyg FÅR välja att inte stödja arkivfiler, vare sig vid låsning eller installation.
+Verktyg BÖR ge användare möjlighet att aktivera eller avaktivera användningen av arkivfiler.
+Installation från en arkivfil anses ha sitt ursprung i en :ref:`direkt URL-referens <direct-url>`.
+``packages.archive.url``
+**Obligatoriskt?**: om :ref:`pylock-packages-archive-path` inte anges
+Arkivets URL_.
+``packages.archive.path``
+**Obligatoriskt?**: om :ref:`pylock-packages-archive-url` inte anges
+Sökvägen till arkivet.
+Om även :ref:`pylock-packages-archive-url` anges har filnamnet som anges med den här nyckeln företräde.
+``packages.archive.size``
+**Typ**: heltal
+**Förebild**: uv_, :ref:`simple-repository-api`
+Arkivfilens storlek.
+Verktyg BÖR ange filstorleken när det rimligen är möjligt, till exempel om den finns i huvudet Content-Length_ från en HTTP-förfrågan med HEAD_.
