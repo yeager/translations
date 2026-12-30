@@ -85,7 +85,21 @@ import csv
 with (r/'next-items.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   k,n,d=row;names[k]=n;names[k+'_description']=d
-selected=src[:270]
+with (r/'more-items.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  k,n,d=row;names[k]=n;names[k+'_description']=d
+moves={'all_in':'Allt in','solar_synthesis':'Solsyntes','blade':'Klinga','panjandrum':'Panjandrum','scope':'Sikte','shadow_boxing':'Skuggboxning','avalanche':'Lavinsnö','acid':'Syra','frostbite':'Frostbett','ubuntu':'Ubuntu','leaf_barrage':'Lövskur','ice_shield':'Issköld','supernova':'Supernova','vorpal':'Vorpal','blossom':'Blomning','surf':'Surf','altitude':'Höjd'}
+moves.update({'solar_synthesis':'Syntes av solljus','shadow_boxing':'Skuggboxning','avalanche':'Lavinsnö'})
+for k,n in moves.items():
+ names['tm_'+k]='Teknikhandbok: '+n
+ if k!='all_in':names['tm_'+k+'_description']='En teknikhandbok som lär ut tekniken '+n+'.'
+# The source reuses tm_all_in_description for two different techniques.
+for k,n in {'earth':'jord','fire':'eld','metal':'metall','water':'vatten','wood':'trä'}.items():
+ names['tm_'+k]='Teknikhandbok ('+n+')'
+ names['tm_'+k+'_description']='Lär ut den aktuella tekniken av typen '+n+'.'
+ names['mm_'+k]='Teknikmodul ('+n+')'
+ names['mm_'+k+'_description']='Lär ut den aktuella tekniken av typen '+n+'. Sedan förbrukas modulen.'
+selected=[e for e in src[:378] if e.msgid!='tm_all_in_description']
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
@@ -98,7 +112,8 @@ with (r/'review.tsv').open('w',newline='') as f:
  w=csv.writer(f,delimiter='\t');w.writerow(['key','english','swedish'])
  for e in selected:w.writerow([e.msgid,e.msgstr,names[e.msgid]])
 q=polib.POFile();q.metadata=out.metadata
-for e in out[:270]:
+for e in out:
+ if not e.msgstr:continue
  q.append(polib.POEntry(msgid=src.find(e.msgid).msgstr,msgstr=e.msgstr,msgctxt=e.msgid))
-q.save(str(r/'qa.po'));(r/'text.txt').write_text('\n'.join(e.msgstr for e in out[:270]))
+q.save(str(r/'qa.po'));(r/'text.txt').write_text('\n'.join(e.msgstr for e in out if e.msgstr))
 print('translated',len(names),'total',len(out))
