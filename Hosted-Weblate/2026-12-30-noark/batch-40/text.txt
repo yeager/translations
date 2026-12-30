@@ -1,0 +1,42 @@
+Arkivuttaget ska utgöra ett leveranspaket (Submission Information Package) enligt definitionen i ISO 14721 OAIS.
+6.4.3
+Formatet för metadata, ändringslogg och journalrapporter i arkivuttaget ska vara XML (XML 1.0).
+6.4.4
+Teckenuppsättningen för alla XML-filer ska vara UTF-8.
+6.4.5
+Metadataelement som saknar värde ska utelämnas från arkivuttaget. Uttaget ska med andra ord inte innehålla tomma element med enbart start- och sluttagg.
+6.4.6
+Alfanumeriska värden i arkivuttaget ska representeras med datatypen string i XML Schema 1.0.
+6.4.7
+Datum utan klockslag i arkivuttaget ska representeras med datatypen date i XML Schema 1.0.
+6.4.8
+Datum med klockslag i arkivuttaget ska representeras med datatypen dateTime i XML Schema 1.0.
+6.4.9
+Heltal i arkivuttaget ska representeras med datatypen integer i XML Schema 1.0.
+6.4.10
+Formatet för arkivhandlingar i arkivuttaget ska vara ett av de arkivformat som definieras i § 5-17 i <emphasis>riksarkivariens föreskrift.</emphasis>
+6.4.11
+Organiseringen av filerna i arkivuttaget ska följa <emphasis>riksarkivariens föreskrift kapitel 5,</emphasis> i den mån bestämmelserna är relevanta.
+Noark 5-leveranspaket
+Alla arkivuttag ska överföras till en depå som del av en arkivversion eller ett leveranspaket. Ett leveranspaket är en självdokumenterande enhet som innehåller arkivhandlingar, journalrapporter, metadata och ändringslogg för en avgränsad tidsperiod. Om endast fysiska arkivhandlingar ska levereras innehåller leveranspaketet inga arkivhandlingar. Vid leverans från verksamhetssystem som inte innehåller korrespondensdokument ingår inga journalrapporter i paketet.
+En enskild leverans ska omfatta innehållet i en <emphasis>arkivperiod</emphasis> och kan bestå av en eller flera avslutade arkivdelar. En period som består av både ämnesordnat och objektordnat arkivmaterial omfattar typiskt två arkivdelar. Endast mappar som har avslutats under perioden ska levereras, tillsammans med alla tillhörande registreringar och arkivhandlingar.
+Innehållet i ändringsloggen ska bara hänvisa till metadata och arkivhandlingar i det paket där loggen ingår. Journalrapporterna ska täcka samma tidsperiod som resten av innehållet i leveranspaketet.
+Från vissa verksamhetssystem kan det vara aktuellt att framställa uttag utifrån ett startdatum och ett slutdatum, oavsett om mapparna är avslutade eller vilken arkivdel de tillhör. Journaldatum kan då exempelvis vara ett lämpligt urvalskriterium.
+Det är inte önskvärt att data ”rensas” innan uttaget framställs, exempelvis genom att användare med administratörsbehörighet går direkt in i databasen och gör ändringar. Det kan lätt leda till att nödvändiga data går förlorade och att uttagens autenticitet kan ifrågasättas. Om det exempelvis finns mappar eller registreringar som markerats med ”Utgår” på grund av felregistrering ska de ändå ingå i uttaget. Dokumentfiler som är knutna till den registrering som utgår ska inte ingå i arkivuttaget.
+Hela klassificeringsstrukturen ska ingå i uttaget, även klasser som är ”oanvända” eftersom inga mappar är knutna till klassen (arkivkoden). Klassificeringssystemet ger användbar information om arkivbildarens funktioner och aktiviteter (arbetsområden) och tillför därmed viktig kontextinformation till paketet. Undantag kan göras om klassificeringssystemet är mycket omfattande, exempelvis vid objektbaserad klassifikation. Om sekundär klassifikation har använts ska även det sekundära klassificeringssystemet ingå. Klasserna i detta system ska dock inte innehålla några mappar. Alla mappar ska ligga under sin primära klassifikation men kan samtidigt ha referenser till en eller flera sekundära klasser.
+<emphasis role="strong">Krav på innehållet i ett leveranspaket</emphasis>
+Krav på innehållet i ett leveranspaket
+6.4.12
+Ett arkivuttag ska omfatta en avslutad arkivperiod och bestå av innehållet i en eller flera avslutade arkivdelar.
+6.4.13
+Hela klassificeringsstrukturen, det vill säga alla klasser i ett klassificeringssystem, ska ingå i varje leveranspaket. Sekundära klassificeringssystem kan också ingå, men klasserna i dessa ska inte innehålla mappar.
+6.4.14
+Det bör gå att framställa ett arkivuttag utifrån ett startdatum och ett slutdatum, oberoende av tillhörighet till arkivdel och av om mapparna är avslutade eller inte.
+Kravet gäller särskilt vid migrering.
+6.4.15
+Filerna i ett leveranspaket ska ligga under en gemensam överordnad filkatalog med namnet <emphasis role="strong">avleveringspakke.</emphasis>
+Leveranspaketet ska innehålla följande filer.
+<emphasis role="strong">arkivuttrekk.xml</emphasis> (dokumentation av arkivuttagets innehåll)
+<emphasis role="strong">arkivstruktur.xml</emphasis> (metadata om dokumenten)
+<emphasis role="strong">endringslogg.xml</emphasis> (loggning av ändrade metadata)
+Om leveranspaketet innehåller arkivuttag med information som omfattas av journalföringsskyldighet ska det dessutom innehålla följande filer:
