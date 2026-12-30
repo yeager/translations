@@ -1,0 +1,35 @@
+Alla JSON-svar kommer att ha en nyckel ``meta.api-version`` som innehåller en sträng med versionsnumret ``Major.Minor`` enligt :ref:`API:ets versionsspecifikation <simple-repository-api-versioning>`. Samma regler för fel och varningar gäller som i :ref:`versionsspecifikationen <simple-repository-api-versioning>`.
+Alla krav i :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` som inte är specifika för HTML gäller fortfarande.
+Nycklar på alla nivåer som börjar med understreck är reserverade för indexserverns privata bruk. Ingen framtida standard kommer att tilldela någon sådan nyckel en betydelse.
+Rot-URL:en ``/`` i denna specifikation, som representerar bas-URL:en, ger en JSON-kodad ordlista med två nycklar:
+``projects``: En matris där varje post är en ordlista med en enda nyckel, ``name``, vars värde är projektets namn som sträng.
+``meta``: Allmänna metadata om svaret enligt den tidigare `beskrivningen ovan <json-serialization_>`__.
+Ett exempel följer:
+Fältet ``name`` är detsamma som i :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>`, som inte anger om det är det onormaliserade visningsnamnet eller det normaliserade namnet. I praktiken gör olika implementationer olika val. Den som förlitar sig på endera formen förlitar sig därför på en implementationsdetalj i det aktuella förrådet.
+Nyckeln ``projects`` innehåller en matris och har därför någon form av ordning. Varken :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` eller denna specifikation kräver dock någon särskild ordning eller att den är densamma mellan begäranden. Det är bäst att tänka på innehållet som en mängd, men varken JSON eller HTML har stöd för mängder.
+URL:ens format är ``/<project>/`` där ``<project>`` ersätts med projektets normaliserade namn enligt :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>`. Ett projekt med namnet "Silly_Walk" skulle alltså ha en URL som ``/silly-walk/``.
+Denna URL måste ge en JSON-kodad ordlista med upp till fem nycklar:
+``name``: Projektets normaliserade namn.
+``project-status``: En valfri ordlista som innehåller följande:
+``status``: Om värdet anges MÅSTE det vara en giltig projektstatusmarkör.
+Nyckeln ``status`` lades till i API-version 1.4.
+``reason``: Om värdet anges MÅSTE det vara en godtycklig sträng som beskriver projektets status.
+Nyckeln ``reason`` lades till i API-version 1.4.
+Nyckeln ``project-status`` lades till i API-version 1.4.
+``files``: En lista med ordlistor som var och en representerar en enskild fil.
+``versions``: En lista med versionssträngar som anger alla projektversioner som laddats upp för detta projekt. Värdet på ``versions`` är logiskt sett en mängd och får därför inte innehålla dubbletter. Versionernas ordning saknar betydelse.
+Alla filer som listas under nyckeln ``files`` MÅSTE vara kopplade till en av versionerna under ``versions``. Nyckeln ``versions`` FÅR innehålla versioner utan tillhörande filer, för att representera versioner som saknar uppladdade filer om servern stöder ett sådant begrepp.
+Servrar kan innehålla "äldre" data från tiden före införandet av :ref:`specifikationen för versionsangivelser (VSS) <version-specifiers>`. Därför kan man för närvarande inte kräva att versionssträngar är giltiga VSS-versioner eller förutsätta att de går att sortera enligt VSS-reglerna. Servrar BÖR dock använda normaliserade VSS-versioner när det är möjligt.
+Nyckeln ``versions`` lades till i API-version 1.1.
+Varje ordlista för en enskild fil har följande nycklar:
+``filename``: Filens namn.
+``url``: URL:en som filen kan hämtas från.
+``hashes``: En ordlista som mappar ett hashnamn till filens hexadecimalt kodade hashvärde. Flera hashvärden får anges och klienten avgör hur de ska hanteras. Den kan validera alla, några av dem eller inget alls. Hashnamnen BÖR alltid vara normaliserade till gemener.
+Ordlistan ``hashes`` MÅSTE finnas även om inga hashvärden är tillgängliga för filen. Det rekommenderas dock *starkt* att alltid inkludera minst ett säkert hashvärde som garanterat stöds.
+Som standard kan vilken hashalgoritm som helst som är tillgänglig via :py:mod:`hashlib` användas som nyckel i ordlistan hashes, närmare bestämt varje algoritm som kan skickas till :py:func:`hashlib.new()` och inte kräver ytterligare parametrar. Minst en säker algoritm från :py:data:`hashlib.algorithms_guaranteed` BÖR alltid ingå. När denna specifikation skrevs rekommenderades särskilt ``sha256``.
+``requires-python``: En **valfri** nyckel som visar metadatafältet :ref:`core-metadata-requires-python`. När den finns BÖR installationsverktyg ignorera nedladdningen vid installation för en Python-version som inte uppfyller kravet.
+Till skillnad från ``data-requires-python`` i :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` kräver nyckeln ``requires-python`` ingen särskild teckenescapning utöver den som JSON utför automatiskt.
+``core-metadata``: En **valfri** nyckel som anger att metadata för filen finns på samma plats som anges i :ref:`API-specifikationen för metadatafiler <simple-repository-api-metadata-file>` (``{file_url}.metadata``). Om nyckeln finns MÅSTE värdet vara antingen ett booleskt värde som anger om filen har en tillhörande metadatafil eller en ordlista som mappar hashnamn till metadatafilens hexadecimalt kodade hashvärde.
+När värdet är en ordlista med hashvärden i stället för ett booleskt värde gäller samma krav och rekommendationer för denna nyckel som för ``hashes``.
+Om nyckeln saknas kan metadatafilen finnas eller saknas. Om värdet räknas som sant finns metadatafilen, och om det räknas som falskt saknas den.
+Servrar rekommenderas att tillhandahålla hashvärden för metadatafilen om möjligt.
