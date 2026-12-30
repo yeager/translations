@@ -1,0 +1,42 @@
+3.1.9
+Det ska inte finnas någon begränsning av antalet dokument som kan arkiveras i lösningen.
+3.1.10
+Det ska finnas funktioner som säkerställer att alla komponenter i ett sammansatt dokument fångas in.
+3.1.11
+Det ska finnas funktioner som säkerställer att ett sammansatt elektroniskt dokument hanteras som en enhet och att relationerna mellan komponenterna och dokumentets inre struktur bevaras.
+Obligatoriskt om lösningen hanterar sammansatta dokument.
+Kryptering och elektronisk signatur
+Vid elektronisk kommunikation måste det gå att ange säkerhetskrav. Detta omfattar krav på kryptering och elektronisk signatur samt dokumentation av säkerheten för dokument som har skickats eller tagits emot elektroniskt. Säkerhetskrav måste också kunna anges på olika nivåer i arkivstrukturen.
+<emphasis role="strong">Krav på metadata för dokument som tagits emot eller skickats med elektronisk signatur</emphasis>
+Krav på metadata för dokument som tagits emot eller skickats med elektronisk signatur
+3.1.12
+Elektroniska dokument som tas emot i krypterad form ska dekrypteras vid mottagandet. Metadata om säkerhetsnivå och verifiering av oavvislighet ska lagras med <emphasis>registreringen</emphasis> eller <emphasis>dokumentbeskrivningen</emphasis>.
+Obligatoriskt för arkiv som tar emot krypterade dokument.
+3.1.13
+När ett elektroniskt dokument skickas från organet i krypterad form ska metadata om säkerhetsnivå och verifiering av oavvislighet lagras med registreringen.
+Obligatoriskt för arkiv som skickar krypterade dokument.
+3.1.14
+På följande nivåer i arkivstrukturen bör arkivadministratören kunna ange vilken säkerhetsnivå som ska krävas och om elektronisk signatur ska krävas för inkommande dokument:
+3.1.15
+På följande nivåer i arkivstrukturen bör arkivadministratören kunna ange vilken säkerhetsnivå som ska användas och om elektronisk signatur ska användas när dokument skickas elektroniskt:
+3.1.16
+Noark 5-lösningen ska kunna konfigureras så att alla dokument som skickas eller tas emot krypterade lagras i okrypterad form i arkivet.
+Obligatoriskt för arkiv som tar emot eller skickar krypterade dokument.
+3.1.17
+Noark 5-lösningen bör kunna konfigureras så att dokument som skickas eller tas emot krypterade också lagras krypterade i arkivet.
+3.1.18
+Om lösningen tillåter att dokument lagras i krypterad form måste tillräckliga metadata lagras för att en behörig användare ska kunna dekryptera dokumentet vid behov.
+Obligatoriskt för lösningar som tillåter lagring av krypterade dokument.
+Tjänstegränssnitt
+Kraven i Noark 5 kan realiseras som en kärnmodul, det vill säga ett minimisystem som endast uppfyller kärnkraven och måste integreras med andra system. Det innebär att data utbyts mellan ett verksamhetssystem och en Noark 5-kärna, vilket kräver ett standardiserat gränssnitt (API). Det specificerar både de operationer som kan utföras och formatet på de data som utbyts.
+Det finns två olika standarder för tjänstegränssnitt som är anpassade till Noark 5.
+<ulink url="https://geointegrasjon.no/">https://geointegrasjon.no/</ulink>
+GeoIntegrasjon-standarden betonar integrationer med verksamhetssystem i kommunsektorn och förvaltas gemensamt av Kartverket och KS.<placeholder type="footnote" id="0"/> Utgångspunkten är verksamhetssystem med kartdata och geografisk information, men standarden kan också användas för andra typer av integrationer.
+<ulink url="https://www.arkivverket.no/forvaltning-og-utvikling/noark-standarden/noark-5/tjenestegrensesnitt-noark5">https://www.arkivverket.no/forvaltning-og-utvikling/noark-standarden/noark-5/tjenestegrensesnitt-noark5</ulink>
+Tjänstegränssnittet för Noark 5 definierar tjänster som omfattar alla arkivenheter och objekt i Noark 5 och kan därmed användas vid integration med alla typer av verksamhetssystem, även sådana som inte innehåller ärendedokument som omfattas av journalföringsskyldighet, oavsett om de används i kommunal eller statlig sektor. Tjänstegränssnittet för Noark 5 förvaltas av Arkivverket.<placeholder type="footnote" id="0"/>
+Tjänstegränssnittet definierar vilka tjänster Noark 5-systemet kan utföra och hur klientsystemet kan få tjänsterna utförda. En tjänsteorienterad arkitektur är i princip teknikoberoende, men i dag är det främst aktuellt att realisera tjänster som <emphasis>web services</emphasis>. Tjänstegränssnittet realiseras genom ett REST-gränssnitt (Representational State Transfer), medan GeoIntegrasjon-standarden har realiserats med SOAP (Simple Object Access Protocol) och WSDL (Web Services Description Language).
+Standarderna för tjänstegränssnitt specificerar tjänster som täcker krav och metadataelement som definieras i Noark-standarden. Många specialiserade system har funktioner och informationselement som inte definieras i Noark men som ändå omfattas av krav på, eller behov av, att informationen bevaras i anslutning till dokumentationen i Noark-kärnan. Verksamhetsspecifik information i sådana lösningar kan vara strukturerat eller ostrukturerat innehåll eller strukturerade metadata som kan knytas till objekt i datamodellen. Vid utveckling av integrationslösningar är det därför viktigt att kartlägga vad standarden täcker och vad den inte täcker samt ta ställning till hur informationselementen från verksamhetssystemen ska tas om hand i anslutning till arkivstrukturen. Metadata som inte definieras i Noark men kan knytas till objekt i arkivstrukturen kan överföras som verksamhetsspecifika metadata, se kapitel 6.4.8.
+<emphasis role="strong">Krav på tjänstegränssnitt</emphasis>
+Krav på tjänstegränssnitt
+3.1.19
+För lösningar där Noark-kärnan ska integreras med ett verksamhetssystem med förenklad ärendearkivfunktionalitet kan GeoIntegrasjon-standarden väljas som tjänstegränssnitt.
