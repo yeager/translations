@@ -11,3 +11,5 @@ l10n-lint, svlang, hunspell-sv, svensk terminologibank och installerade svenska 
 Weblate trimmar avslutande blanksteg i vissa sammansättningsfragment. Exempel är dev.common.commaSeparator och dev.common.clauseSeparator. Försök att spara blanksteg via API gav återläsning utan blanksteg. De berörda nycklarna används som avskiljare i kod. Detta kräver en ändring av hur avskiljare byggs eller lagras. Se även separat arkiv för försöket. Inga ändringar av dessa två värden kunde verifieras.
 
 catalog.po är en arbetskatalog där msgid innehåller engelsk källtext och msgctxt anger komponent och nyckel. build.py förutsätter tidigare lokala källfiler och Weblate-exporter i /tmp. Rapporten är en ögonblicksbild och ska jämföras med aktuell upstream innan ändringar skickas.
+
+Svlang-rapporten korrigerades 2026-12-30 efter att ett tidigare anrop hade fel syntax. Rapporten innehåller nu resultat från svlang check.
