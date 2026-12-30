@@ -123,7 +123,15 @@ with (r/'techniques-next.tsv').open() as f:
  for row in csv.reader(f,delimiter='\t'):
   i,n,d=row;i=int(i);names[src[i].msgid]=d;names[src[i+1].msgid]=n
 skip={'tm_all_in_description','ox_stick','ox_stick_description','blade','blade_description','bomb','bomb_description','bullet','bullet_description','depth_charge','depth_charge_description','depth_charge_success','depth_charge_fail','flamethrower','flamethrower_description','harpoon','harpoon_description','hook','hook_description','icicle_spear','icicle_spear_description','horn','horn_description','implosion','implosion_description'}
-selected=[e for e in src[:984] if e.msgid not in skip]
+with (r/'techniques-more.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,n,d=row;i=int(i);names[src[i].msgid]=d;names[src[i+1].msgid]=n
+with (r/'techniques-more-extra.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;names[src[int(i)].msgid]=v
+skip.update({'leaf_stab','leaf_stab_description','needle','needle_description','perfect_cut','perfect_cut_description','one_two','one_two_description','rust_bomb','rust_bomb_description','saber','saber_description'})
+for k in skip:names.pop(k,None)
+selected=[e for e in src[:1124] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
