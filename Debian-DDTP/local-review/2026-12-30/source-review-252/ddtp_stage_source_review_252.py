@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Stage directly source-compared Swedish DDTP revisions from checkpoint 252."""
+import fcntl, hashlib, json, time
+from ddtp_queue_correct_worker import candidate_sha
+from ddtp_workbench_semantic_stage import ROOT, draft, stage, append
+
+SOURCE=ROOT/'DDTP-source-review-252.json'
+SOURCE_HASH='f52e57576873b3753c6512f5965f1dc76c74a498b3788a58fbed8cdea2ac688e'
+REVIEW={'python3-portalocker': ('enkelt API för fillåsning', ['Portalocker är ett plattformsoberoende bibliotek som tillhandahåller ett enkelt API för fillåsning.'], 'Plattformsoberoende och fillåsning återges.'), 'jupyter-nbconvert': ('konvertering av Jupyter-anteckningsböcker (skript)', ['Jupyter nbconvert konverterar anteckningsböcker till olika andra format med hjälp av Jinja-mallar.', 'Detta paket installerar skriptet jupyter-nbconvert.'], 'Jinja och skriptnamnet återges.'), 'kuiviewer': ('visare för Qt Designer-filer med användargränssnitt', ['KUIViewer är ett verktyg för att visa och kontrollera filer (.ui) med användargränssnitt som skapats i Qt Designer. Gränssnitten kan visas med en mängd olika komponentstilar för att säkerställa att de visas korrekt i alla miljöer.', 'Själva Qt Designer finns i paketet qttools5-dev-tools.', 'Detta paket ingår i KDE:s modul för programvaruutveckling.'], 'Filändelse, paketnamn och KDE-modul återges.'), 'xsct': ('ställ in skärmens färgtemperatur i X11', ['xsct är ett litet C-program för att ändra skärmens färgtemperatur. Det kan användas för att minska eller öka mängden blått ljus som skärmen avger.', 'Verktyget xsct ställer in skärmens färgtemperatur via xrandr, liksom redshift. Till skillnad från redshift består det av bara 80 rader C och ändrar inte skärmens temperatur automatiskt.'], 'xrandr, redshift och antalet kodrader återges.'), 'libdleyna-connector-dbus-1.0-1': ('DBus-anslutningsmodul för dLeyna-tjänsterna', ['dleyna-connector-dbus är den inläsbara modulen som tillhandahåller DBus-anslutning till dLeyna-tjänsterna.', 'dLeyna är ett samlingsprojekt för flera mellanvarukomponenter som utformats för att göra det enkelt för utvecklare att integrera DLNA-funktioner i sina program.'], 'DBus, modulnamn och DLNA återges.'), 'libdvbv5-0t64': ('bibliotek för styrning, kanalsökning och kanalbyte för digital-tv', ['Detta bibliotek tillhandahåller funktioner för att arbeta med DVB-enheter som implementerar DVB v5-API:t.', 'Detta paket innehåller de delade biblioteken.'], 'DVB v5 och de delade biblioteken återges.'), 'corectrl': ('styr datorns maskinvara med programprofiler', ['CoreCtrl gör det möjligt att styra processorn (CPU) och AMD-grafikprocessorer (GPU:er) genom att ställa in anpassade profiler för program. Målet är att vara flexibelt, bekvämt och tillgängligt för vanliga användare.'], 'CPU, AMD-GPU:er och programprofiler återges.'), 'libsuperlu-dev': ('direkt lösning av stora glesa system av linjära ekvationer', ['Utvecklingsfiler för SuperLU.', 'SuperLU är ett bibliotek för allmänna ändamål för direkt lösning av stora, glesa, osymmetriska system av linjära ekvationer på högpresterande datorer.', 'Biblioteket är skrivet i C och kan anropas från både C och Fortran. Biblioteksrutinerna utför LU-uppdelning med partiellt huvudvärdesval och löser triangulära system genom framåt- och bakåtsubstitution. Rutinerna för LU-faktorisering kan hantera icke-kvadratiska matriser, men de triangulära systemen löses endast för kvadratiska matriser. Matriserna kan få sina kolumner förordnade före faktoriseringen, antingen med bibliotekets rutiner eller med användarens egna. Denna förordning med hänsyn till gleshet är helt skild från faktoriseringen. Förbättringsrutiner med iterativ förfining i arbetsprecision tillhandahålls för bättre bakåtstabilitet. Det finns också rutiner för att ekvilibrera systemet, uppskatta konditionstalet, beräkna det relativa bakåtfelet och uppskatta felgränser för de förfinade lösningarna.', 'Detta paket innehåller header- och utvecklingsfiler för att bygga mot SuperLU.'], 'LU, substitutionsmetoder, matrisbegränsningar och feluppskattningar återges.'), 'fonts-cascadia-code': ('typsnitt med fast bredd för Windows Terminal', ['Cascadia Code är ett typsnitt med fast bredd som distribueras av Microsoft. Det innehåller programmeringsligaturer och är avsett för både terminalprogram och textredigerare.'], 'Ursprung, ligaturer och användningsområden återges.'), 'node-long': ('klass för 64-bitars heltal i tvåkomplementsform', ['En Long-klass för att representera ett 64-bitars heltal i tvåkomplementsform, härledd från Closure Library för fristående användning och utökad med stöd för teckenlösa heltal.', 'Detta är en klass som används av olika moduler som inte använder nyare bigint.', 'Node.js är en händelsebaserad JavaScript-motor på serversidan.'], 'Tvåkomplement, Closure Library, bigint och Node.js återges.'), 'libhttpasyncclient-java': ('asynkron HTTP-agent för HTTP/1.1', ['HttpAsyncClient är en implementation av en HTTP-agent som följer HTTP/1.1. Den är utformad för att bygga HTTP-medvetna klientprogram baserade på en asynkron, händelsestyrd I/O-modell.'], 'HTTP/1.1 och den händelsestyrda I/O-modellen återges.'), 'libmojolicious-plugin-openapi-perl': ('OpenAPI/Swagger-insticksprogram för Mojolicious', ['Mojolicious::Plugin::OpenAPI är ett Mojolicious-insticksprogram som lägger till rutter och validering av in- och utdata i ditt Mojolicious-program utifrån en OpenAPI-specifikation (Swagger).'], 'Modulnamn, rutter och validering återges.'), 'python3-billiard': ('utökningar av multiprocessing-poolen för Python (Python 3)', ['Detta paket innehåller tillägg till multiprocessing.Pool. Det utökar multiprocessing.Pool med en billiard.pool.DynamicPool som kan växa.', 'Detta paket innehåller Python 3-versionen av biblioteket.'], 'Klassnamn, dynamisk storlek och Python-version återges.'), 'python3-debtcollector': ('samling mönster för att samla teknisk skuld – Python 3.x', ['Debcollector är en samling Python-mönster som hjälper till att samla teknisk skuld på ett icke-destruktivt sätt genom att följa mönster och strategier för utfasning med mera.', 'Detta paket tillhandahåller Python 3.x-modulen.'], 'Utfasningsmönster och Python-version återges.')}
+
+def main():
+ if hashlib.sha256(SOURCE.read_bytes()).hexdigest()!=SOURCE_HASH:
+  raise ValueError('Reviewed snapshot changed')
+ with (ROOT/'.ddtp-workbench-stage.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX)
+  staged={r['package'] for r in json.loads((ROOT/'DDTP-separate-language-reviews.json').read_text())}
+  jobs=[]
+  for raw in json.loads(SOURCE.read_text()):
+   name=raw['package']
+   if name not in REVIEW or name in staged:continue
+   short,paragraphs,note=REVIEW[name]
+   row=draft(dict(raw,local_short=short,local_paragraphs=paragraphs))
+   if not row:
+    print(name,'held by draft checks',flush=True)
+    continue
+   entry=dict(package=name,source_sha256=row['source_sha256'],candidate_sha256=candidate_sha(row),
+      item=row,status='compared',protocol='local-assistant-source-v1',
+      manual_note='Assistentens direkta källjämförelse. '+note,
+      compared_at=time.time(),timestamp=time.time())
+   jobs.append((row,entry))
+  if jobs:
+   stage(jobs)
+   for _,entry in jobs:append(entry)
+  print('Source-compared candidates processed',len(jobs),flush=True)
+
+if __name__=='__main__':main()
