@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Stage directly source-compared Swedish DDTP revisions from checkpoint 298."""
+import fcntl, hashlib, json, time
+from ddtp_queue_correct_worker import candidate_sha
+from ddtp_workbench_semantic_stage import ROOT, draft, stage, append
+
+SOURCE=ROOT/'DDTP-source-review-298.json'
+SOURCE_HASH='cf6330f6a3d734c6b287aa6484e1c64d407bd5161a8542becc3c48cad91ac998'
+REVIEW={'libtest-tcp-perl': ('Modul för att testa TCP/IP-program', ['Test::TCP är ett testverktyg i Perl för TCP/IP-program, särskilt sådana som skrivits i Perl. För att till exempel testa en klient eller server skriven i Perl anger man helt enkelt kod för att starta servern på en godtycklig port och tillhandahåller motsvarande kod för att köra en klient som ansluter till den.', 'Modulen stöder också körning av flera servrar i samma testfil.'], 'Compared test framework and multiple servers.'), 'libphonon4qt5-4t64': ('Multimedieramverk från KDE med Qt 5 – kärnbibliotek', ['Phonon är ett Qt 5-API för multimedia som tillhandahåller ett uppgiftsorienterat abstraktionslager för att fånga, blanda, bearbeta och spela upp ljud- och videoinnehåll.', 'Detta paket innehåller kärnbiblioteket för KDE:s plattformsoberoende multimedieramverk Phonon. Det krävs för att köra program som använder Phonon.'], 'Compared API functions and core library role.'), 'libroutino0': ('Routino-ruttningsbibliotek', ['Routino är ett program för att hitta en väg mellan två punkter med hjälp av de topografiska data som samlats in av OpenStreetMap', 'Detta paket innehåller det delade biblioteket libroutino.'], 'Compared routing data source and shared library.'), 'libsofthsm2': ('Kryptografiskt lager som nås via ett PKCS #11', ['OpenDNSSEC är ett komplett system för signering av DNSSEC-zoner som är mycket lätt att använda med stabilitet och säkerhet i åtanke. Det finns många detaljer att hantera när zonfiler signeras med DNSSEC och OpenDNSSEC täcker de flesta av dem.', 'SoftHSM 2 är en programvaruimplementation av en generell kryptografisk enhet med ett kryptografiskt token-gränssnitt enligt PKCS #11.', 'Detta paket innehåller det delade biblioteket.'], 'Compared DNSSEC context and PKCS #11 interface.'), 'node-sinon': ('JavaScript-spioner, stubbar och mockobjekt', ['Fristående JavaScript-spioner, stubbar och mockobjekt som är oberoende av testverktyg.'], 'Compared testing facilities.'), 'piuparts-common': ('Gemensamma piuparts-komponenter', ['piupartslib är ett gemensamt bibliotek som används av piuparts-master, -report, -analyze och -slave.', 'Se https://piuparts.debian.org eller paketet piuparts för mer information om piuparts.'], 'Compared component names and URL.'), 'node-shebang-command': ('Hämta kommandot från en shebang-rad', ['Denna modul tillhandahåller funktioner för att hämta tolkommandot som anges i ett skripts shebang-rad. Den stöder shebang-rader som anropar tolkar direkt och sådana som använder /usr/bin/env för att hitta den körbara filen. Modulen returnerar endast kommandodelen, så att verktyg på högre nivå kan avgöra vilken tolk som passar för ett visst skript.', 'En shebang är teckenföljden "#!" som placeras i början av ett skript för att ange vilken tolk som ska köra det. Den anger vanligen antingen en direkt sökväg till tolken eller ett anrop via /usr/bin/env för miljöbaserad sökning.', 'Node.js är en händelsebaserad JavaScript-motor på serversidan.'], 'Compared direct and env interpreter resolution.'), 'openclipart-libreoffice': ('Clipart för galleriet i OpenOffice.org/LibreOffice', ['Open Clip Art Library är en samling bilder som är 100% licensfria, royaltyfria och fria från begränsningar och som du kan använda för valfritt ändamål.', 'Bilderna i detta paket är sorterade efter ämne (t.ex. sport). Openclipart 2 är sorterat efter konstnär (den som skapade bilden) och är mycket större.', 'Detta paket innehåller informationsfilerna för galleriet i OpenOffice.org/LibreOffice.'], 'Compared licensing description, sorting and gallery files.'), 'python3-pysol-cards': ('Dela ut PySol FC-kort', ['Python-modulerna pysol-cards låter Python-utvecklare generera de inledande kortgivarna för vissa PySol FC-spel. De stöder också äldre PySol-givar och givarna i Microsoft FreeCell / Freecell Pro.'], 'Compared supported deals.'), 'openclipart-png': ('Clipart i PNG-format', ['Open Clip Art Library är en samling bilder som är 100% licensfria, royaltyfria och fria från begränsningar och som du kan använda för valfritt ändamål.', 'Bilderna i detta paket är sorterade efter ämne (t.ex. sport). Openclipart 2 är sorterat efter konstnär (den som skapade bilden) och är mycket större.', 'Detta paket innehåller bilderna i Portable Network Graphics (PNG).'], 'Compared image format and sorting.'), 'php-dev': ('Filer för utveckling av PHP-moduler (standard)', ['Huvudfiler och annat som behövs för att kompilera ytterligare moduler till PHP.', 'PHP (en rekursiv akronym för PHP: Hypertext Preprocessor) är ett välanvänt skriptspråk med öppen källkod för allmänna ändamål som lämpar sig särskilt väl för webbutveckling och kan bäddas in i HTML.', 'Detta är ett beroendepaket som beror på standardversionen av PHP (för närvarande 8.6).'], 'Compared default version and module development.'), 'ruby-railties': ('Verktyg för att skapa, arbeta med och köra Rails-program', ['Detta paket innehåller Rails interna delar, dvs. komponenter som implementerar och/eller styr programstart, insticksmoduler, generatorer och rake-uppgifter.'], 'Compared Rails components.'), 'scdoc': ('Enkel generator för manualsidor skriven i C99 för POSIX-system', ['scdoc är ett verktyg som är utformat för att göra det enklare att skriva manualsidor. Det läser scdoc-syntax från standard in och skriver roff till standard ut, lämpligt för läsning med man(1).'], 'Compared input, output and POSIX/C99.'), 'source-extractor': ('Källextraktor för astronomiska bilder', ['Hittar källor i astronomiska bilder. Bilderna är i FITS-format och analyseras för att identifiera källor, med möjlighet att skilja mellan stjärnor och galaxer med hjälp av en teknik med neurala nätverk.'], 'Compared FITS analysis and classification.')}
+
+def main():
+ if hashlib.sha256(SOURCE.read_bytes()).hexdigest()!=SOURCE_HASH:
+  raise ValueError('Reviewed snapshot changed')
+ with (ROOT/'.ddtp-workbench-stage.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX)
+  staged={r['package'] for r in json.loads((ROOT/'DDTP-separate-language-reviews.json').read_text())}
+  jobs=[]
+  for raw in json.loads(SOURCE.read_text()):
+   name=raw['package']
+   if name not in REVIEW or name in staged:continue
+   short,paragraphs,note=REVIEW[name]
+   row=draft(dict(raw,local_short=short,local_paragraphs=paragraphs))
+   if not row:
+    print(name,'held by draft checks',flush=True)
+    continue
+   entry=dict(package=name,source_sha256=row['source_sha256'],candidate_sha256=candidate_sha(row),
+      item=row,status='compared',protocol='local-assistant-source-v1',
+      manual_note='Assistentens direkta källjämförelse. '+note,
+      compared_at=time.time(),timestamp=time.time())
+   jobs.append((row,entry))
+  if jobs:
+   stage(jobs)
+   for _,entry in jobs:append(entry)
+  print('Source-compared candidates processed',len(jobs),flush=True)
+
+if __name__=='__main__':main()
