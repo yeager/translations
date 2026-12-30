@@ -1,0 +1,39 @@
+id	nyckel	kinesiska	engelska	svenska
+238900551	update_compat.description	"发布前核对：仍在支持范围内的旧版独立包，用它们自己的更新代码能不能装上这一版。
+
+旧客户端的更新代码装在用户机器上，改不了；能改的只有这一版发出去的发布条目与更新包。
+所以拿每个旧版本标签里的 `release_updates` 与 `update_packages` 原样去读这一版：选得中新版本，
+选中应用更新包时读得了它的工具清单，清单里旧版不认得的工具都是运行时自己能补齐的
+（`update_packages.SELF_PROVISIONED`）。有一个旧版本过不了就拒绝发布（ADR-0120）。
+
+本机测试用打包代码合成的制品跑这道核对，构建作业用真实制品再跑一遍。
+"	Pre-release check: can each still-supported standalone package install this release with its own update code? Any old version that fails blocks the release (ADR-0120).	"Kontroll före utgåva.
+
+Kan varje fristående paket i en äldre version som fortfarande stöds installera den här utgåvan med sin egen uppdateringskod? Den gamla klientens uppdateringskod finns redan på användarens dator och kan inte ändras. Det enda som går att ändra är den här versionens publicerade utgåvepost och uppdateringspaket.
+Läs därför den nya utgåvan med `release_updates` och `update_packages` oförändrade från varje äldre versionstagg.
+Kontrollera att koden väljer den nya versionen,
+kan läsa verktygslistan i det valda uppdateringspaketet
+och att alla verktyg som den äldre versionen inte känner igen kan tillhandahållas av körmiljön själv (`update_packages.SELF_PROVISIONED`).
+Om någon äldre version inte klarar kontrollen ska utgåvan avvisas (ADR-0120). Det lokala testet kör kontrollen med artefakter som paketeringskoden skapar. Byggjobbet kör den igen med de verkliga artefakterna.
+"
+238900552	update_compat.noClientTags	没有可核对的旧版本标签（{{oldest}} 起）；检出须带发布标签	No old version tags to check (from {{oldest}} on); the checkout must include release tags	Inga äldre versionstaggar att kontrollera (från {{oldest}} och framåt). Utcheckningen måste innehålla utgåvetaggar.
+238900553	update_compat.noOutput	无输出	no output	inga utdata
+238900554	update_compat.notSelected	检查结果是 {{state}}、{{latest}}，选不中 {{version}}	Check returned {{state}}, {{latest}}; it does not pick {{version}}	Kontrollen gav {{state}}, {{latest}} och väljer inte {{version}}
+238900555	update_compat.unreadable	读不了这一版：{{error}}	Cannot read this release: {{error}}	Kan inte läsa utgåvan: {{error}}
+238900556	update_compat.orphanedTools	清单里有它不认得、运行时也补不齐的工具：{{tools}}	The manifest has tools it does not know and cannot provision at runtime: {{tools}}	Manifestet har okända verktyg som inte kan tillhandahållas vid körning: {{tools}}
+238900557	update_compat.packagesHelp	package_windows_release.py 的输出目录	Output directory of package_windows_release.py	Utdatakatalog för package_windows_release.py
+238900610	media_build_cache.description	按源码、构建脚本、平台和工具链核对媒体工具缓存，包含对应源码包。	Check the media tool cache, including the matching source packages, against sources, build scripts, platform and toolchain.	Kontrollera medieverktygscachen, inklusive motsvarande källkodspaket, mot källkoden, byggskripten, plattformen och verktygskedjan.
+238900611	media_build_cache.cleanupOutsideBuild	媒体缓存清理路径越出构建目录	The media cache cleanup path is outside the build directory	Sökvägen för rensning av mediecachen ligger utanför byggkatalogen
+238900612	media_build_cache.pathHasSymlink	媒体缓存路径包含软链接	The media cache path contains a symlink	Sökvägen till mediecachen innehåller en symbolisk länk
+238900613	media_build_cache.cacheHasSymlink	媒体缓存包含软链接	The media cache contains a symlink	Mediecachen innehåller en symbolisk länk
+238900614	media_build_cache.cacheOutsideBuild	媒体缓存位置越出构建目录	The media cache location is outside the build directory	Mediecachens plats ligger utanför byggkatalogen
+238900615	media_build_cache.missingTools	媒体构建缺少已核验工具或对应源码包	The media build is missing verified tools or their source packages	Mediebygget saknar verifierade verktyg eller deras källkodspaket
+238900616	media_build_cache.githubKeyHelp	只输出包含工具链身份的 Actions 缓存键	Only print the Actions cache key, which includes the toolchain identity	Skriv bara ut Actions-cachenyckeln, som innehåller verktygskedjans identitet
+238900617	media_build_cache.windowsArch	Windows 媒体工具只构建 x86_64	Windows media tools are built for x86_64 only	Windows-medieverktyg byggs bara för x86_64
+238902093	smoke_online_update.waitPrepared	下载、SHA-256 校验与解压	download, SHA-256 check and extraction	hämtning, SHA-256-kontroll och extraktion
+238902094	smoke_online_update.waitHelperExit	更新助手退出	update helper exiting	uppdateringshjälpen avslutas
+238902095	smoke_online_update.helpApply	运行临时实例并安装更新；缺省只输出验收计划	Run a temporary instance and install the update; by default only print the acceptance plan	Kör en tillfällig instans och installera uppdateringen. Som standard skrivs bara godkännandeplanen ut.
+238902096	smoke_online_update.windowsOnly	在线更新制品验收需要 Windows	Online update artifact acceptance needs Windows	Godkännande av filer för nätuppdatering kräver Windows
+238902097	smoke_online_update.waitRollback	回滚到旧版	rollback to the old version	återställning till den gamla versionen
+238902098	smoke_online_update.waitInstall	重启安装新版	restart and install the new version	starta om och installera den nya versionen
+238902099	smoke_online_update.description	在临时馆藏中用已发布 Windows 包验证真实在线更新与回滚。	Verify real online updates and rollback with published Windows packages in a temporary collection.	Verifiera faktiska nätuppdateringar och återställning med publicerade Windows-paket i en tillfällig samling.
