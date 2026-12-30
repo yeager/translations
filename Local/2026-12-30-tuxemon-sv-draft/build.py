@@ -193,7 +193,15 @@ with (r/'bestiary-sixth.tsv').open() as f:
   i,v=row;i=int(i);names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
 for i in range(2070,2170,2):
  if i not in (2090,2108): names[src[i].msgid]=src[i].msgstr
-selected=[e for e in src[:2170] if e.msgid not in skip]
+skip.update(src[i].msgid for i in (2089,2090,2107,2108))
+with (r/'bestiary-seventh.tsv').open() as f:
+ for row in csv.reader(f,delimiter='\t'):
+  i,v=row;i=int(i)
+  names[src[i].msgid]=v+(' ' if src[i].msgstr.endswith(' ') else '')
+for i in range(2170,2270,2):
+ names[src[i].msgid]=src[i].msgstr
+names[src[2223].msgid]=src[2223].msgstr
+selected=[e for e in src[:2270] if e.msgid not in skip]
 assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
 seen=set()
 for e in src:
