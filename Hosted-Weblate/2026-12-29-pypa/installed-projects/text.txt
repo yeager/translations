@@ -1,0 +1,35 @@
+En byggbakände BÖR rapportera ett fel om en nyckel anges i ``dynamic`` och bakänden inte stöder utökning av den nyckeln.
+Godtycklig verktygskonfiguration: tabellen ``[tool]``
+Det behövs en mekanism för att tilldela namn inom namnrymden ``tool.*`` så att olika projekt inte försöker använda samma undertabell och orsakar en konflikt. Regeln är att ett projekt får använda undertabellen ``tool.$NAME`` om och endast om det äger posten för ``$NAME`` i Cheeseshop/PyPI.
+Maj 2016: Den första specifikationen för filen ``pyproject.toml``, med enbart en ``[build-system]``-tabell med nyckeln ``requires`` och en ``[tool]``-tabell, godkändes genom :pep:`518`.
+November 2020: Specifikationen för tabellen ``[project]`` godkändes genom :pep:`621`.
+December 2024: Nyckeln ``license`` omdefinierades, nyckeln ``license-files`` lades till och klassificerare av typen ``License::`` förklarades föråldrade genom :pep:`639`.
+September 2025: Förtydligade att nyckeln ``license`` gäller alla distributionsfiler som skapas från filen :file:`pyproject.toml`.
+Oktober 2025: Nycklarna ``import-names`` och ``import-namespaces`` lades till genom :pep:`794`.
+Maj 2026: List- och tabellnycklar fick anges statiskt och samtidigt listas i ``dynamic``, där byggbakänder bara får lägga till poster sist, genom :pep:`808`.
+Augusti 2026: Dokumenterade självrefererande extras som en funktion som stöds av många moderna pakethanterare för Python.
+Registrering av installerade projekt
+Det här dokumentet specificerar ett gemensamt format för att registrera information om :term:`Python-projekt <Project>` som installerats i en miljö. Ett gemensamt metadataformat gör det möjligt för verktyg att fråga efter, hantera eller avinstallera projekt oavsett hur de installerades.
+Nästan all information är valfri. Det gör att verktyg utanför Pythons ekosystem, till exempel pakethanterare för Linux, kan integreras så långt som möjligt med Pythons verktyg. Även om ett installationsprogram exempelvis inte enkelt kan ange en lista över installerade filer i ett format för Pythons verktyg bör det fortfarande registrera det installerade projektets namn och version.
+Varje projekt som installeras från en distribution måste utöver filerna installera en ``.dist-info``-katalog bredvid importerbara moduler och paket, vanligen i katalogen ``site-packages``.
+Katalogen namnges som ``{name}-{version}.dist-info``, där fälten ``name`` och ``version`` motsvarar :ref:`kärnmetadata <core-metadata>`. Båda fälten måste normaliseras enligt :ref:`specifikationen för namnnormalisering <name-normalization>` och :ref:`specifikationen för versionsnormalisering <version-specifiers-normalization>`. Dessutom ersätts bindestreck (``-``) med understreck (``_``), så att katalogen ``.dist-info`` alltid har exakt ett bindestreck (``-``) i sitt grundnamn, som avskiljare mellan fälten ``name`` och ``version``.
+Historiskt har verktyg ibland inte ersatt punkter eller normaliserat skiftläget i fältet ``name`` och ibland inte normaliserat fältet ``version``. Verktyg som läser ``.dist-info``-kataloger bör förvänta sig sådana onormaliserade fält och behandla dem som likvärdiga med de normaliserade motsvarigheterna. Nya verktyg som skriver ``.dist-info``-kataloger MÅSTE normalisera båda fälten ``name`` och ``version`` enligt reglerna ovan. Befintliga verktyg uppmuntras att börja normalisera dem.
+Namnet på katalogen ``.dist-info`` formateras så att det entydigt representerar en distribution som en sökväg i filsystemet. Verktyg som visar ett distributionsnamn för användaren bör undvika det normaliserade namnet. De bör i stället visa det angivna namnet före upplösning till ett installerat paket, eller läsa motsvarande fält i Core Metadata, där värdena är oescapade och återger distributionen korrekt. Bibliotek bör tillhandahålla ett API så att sådana verktyg kan komma åt det onormaliserade namnet när de visar distributionsinformation.
+Katalogen ``.dist-info`` kan innehålla följande filer, som beskrivs närmare nedan:
+``METADATA``: innehåller projektets metadata
+``RECORD``: registrerar listan över installerade filer.
+``INSTALLER``: registrerar namnet på verktyget som installerade projektet.
+``entry_points.txt``: se :ref:`entry-points` för detaljer
+``direct_url.json``: se :ref:`direct-url` för detaljer
+Filen ``METADATA`` är obligatorisk. Övriga filer får utelämnas efter installationsverktygets bedömning. Ytterligare installationsspecifika filer kan förekomma.
+Katalogen :file:`.dist-info/` kan innehålla följande kataloger, som beskrivs närmare nedan:
+:file:`licenses/`: innehåller licensfiler.
+:file:`sboms/`: innehåller filer med programvaruförteckningar (SBOM).
+Specifikationen :ref:`binary-distribution-format` beskriver ytterligare filer som kan förekomma i katalogen ``.dist-info`` för en :term:`Wheel`. Sådana filer får kopieras till katalogen ``.dist-info`` för ett installerat projekt.
+Tidigare versioner av specifikationen angav också en fil med namnet ``REQUESTED``. Filen betraktas nu som ett verktygsspecifikt tillägg men kan standardiseras igen i framtiden. Se `PEP 376 <https://www.python.org/dev/peps/pep-0376/#requested>`_ för dess ursprungliga betydelse.
+Filen METADATA
+Filen ``METADATA`` innehåller metadata enligt specifikationen :ref:`core-metadata`, version 1.1 eller senare.
+Filen ``METADATA`` är obligatorisk. Om den inte kan skapas eller om obligatoriska kärnmetadata saknas måste installationsprogram rapportera ett fel och avbryta installationen av projektet.
+Filen RECORD
+Filen ``RECORD`` innehåller listan över installerade filer. Den är en CSV-fil med en post, alltså en rad, per installerad fil.
+CSV-dialekten måste kunna läsas med standardinställningarna för ``reader`` i Pythons modul ``csv``:
