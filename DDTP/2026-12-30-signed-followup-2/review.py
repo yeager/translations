@@ -29,6 +29,8 @@ for f in folder.glob('DDTP-signed-qa-inventory-???.json'):
   long='\n .\n'.join(kept)
   row=dict(r,candidate_long=long,previous_sha256=candidate_sha(r),release_sha256=release,
    advisory_only=True,language_checked=True,second_pass_checked=False)
+  if name=='qml-module-org-kde-kirigami2':
+   row['candidate_short']='QtQuick-komponenter för mobila enheter'
   validate(row)
   assert not structure_issues(r['original_long'],long),(name,structure_issues(r['original_long'],long))
   assert not issues(row),(name,issues(row))
