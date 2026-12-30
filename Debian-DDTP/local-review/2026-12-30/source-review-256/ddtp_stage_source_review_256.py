@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Stage directly source-compared Swedish DDTP revisions from checkpoint 256."""
+import fcntl, hashlib, json, time
+from ddtp_queue_correct_worker import candidate_sha
+from ddtp_workbench_semantic_stage import ROOT, draft, stage, append
+
+SOURCE=ROOT/'DDTP-source-review-256.json'
+SOURCE_HASH='03d54182e389ebf7d86ab109ab40bc1f536f2fd67e112226cf41d004c0971707'
+REVIEW={'libjetbrains-annotations-java': ('annoteringar för kodinspektion och koddokumentation', ['JetBrains Annotations är en uppsättning annoteringar som används för att stödja kodinspektion och koddokumentation. Det ingår i IntelliJ IDEA Community Edition och kan bland annat användas för att annotera String-fält, lokala variabler, metodparametrar och metoder som returnerar String.'], 'IntelliJ IDEA och användningsområdena för annoteringar återges.'), 'libmariadbd19t64': ('MariaDB inbäddad databas, delat bibliotek', ['MariaDB är en snabb och stabil SQL-databasserver med fullständigt stöd för flera användare och trådar. SQL (Structured Query Language) är världens populäraste språk för databasfrågor. MariaDB:s främsta mål är snabbhet, robusthet och användarvänlighet.', 'Detta paket innehåller ett delat bibliotek för program med inbäddad MariaDB.'], 'SQL, flerrådighetsstödet och det delade biblioteket återges.'), 'libhpdf-2.3.0': ('C-bibliotek för att skapa PDF-filer', ['Haru är ett fritt och plattformsoberoende C-bibliotek med öppen källkod för att skapa PDF-filer. Det stöder följande funktioner:\n  1. Skapande av PDF-filer med linjer, text och bilder.\n  2. Dispositioner samt text- och länkhänvisningar.\n  3. Dokumentkomprimering med deflate-decode.\n  4. Inbäddade PNG- och Jpeg-bilder.\n  5. Inbäddade Type1- och TrueType-typsnitt.\n  6. Skapande av krypterade PDF-filer.\n  7. Användning av olika teckenuppsättningar (ISO8859-1~16, MSCP1250~8, KOI8-R).\n  8. Stöd för CJK-typsnitt och -kodningar.'], 'Samtliga åtta funktioner och teckenuppsättningar återges.'), 'libopendbx1-sqlite3': ('SQLite3-bakände för OpenDBX', ['OpenDBX tillhandahåller ett enkelt och lättviktigt API för att använda inbyggda relationsdatabas-API:er på ett enhetligt sätt. Med OpenDBX-API:t behöver du inte själv anpassa programmet till de olika databas-API:erna.', 'Detta paket innehåller SQLite3-bakänden.'], 'OpenDBX:s enhetliga gränssnitt och SQLite3 återges.'), 'liblomiri-online-accounts-client1': ('Qt 5-bibliotek för Lomiris panel för nätkonton', ['Biblioteket LomiriOnlineAccountsClient erbjuder ett Qt 5-baserat API för program att anropa Lomiris systeminställningar för nätkonton för att begära att konton skapas eller konfigureras.'], 'Biblioteket, Qt 5 och kontohanteringen återges.'), 'liblomiri-online-accounts-daemon1': ('förenklat Lomiri Online Accounts-API – Qt 5-bibliotek', ['D-Bus-tjänst som implementerar det förenklade API:t för nätkonton.', 'Detta paket innehåller implementationen av Lomiris förenklade API för nätkonton, baserad på Qt 5.'], 'D-Bus, Qt 5 och det förenklade API:t återges.'), 'libreoffice-writer2xhtml': ('tillägg för LibreOffice som konverterar Writer/Calc till XHTML', ['Ett LibreOffice-tillägg och fristående bibliotek för att konvertera textdokument till HTML och EPUB.', 'Detta paket innehåller tillägget som tillhandahåller writer2xhtml för LibreOffice.'], 'HTML, EPUB och tilläggsnamnet återges.'), 'librtr0t64': ('liten utbyggbar RPKI-RTR-klient', ['RTRlib implementerar klienten för RPKI/Router Protocol. Biblioteket kan hämta och lagra validerade data om prefixursprung från en RTR-cache och verifiera prefixens ursprung. Det stöder olika typer av transportsessioner (till exempel SSH och oskyddad TCP) och är lätt att utöka.'], 'RPKI, prefixvalidering och transporttyper återges.'), 'libspring-oxm-java': ('modulärt Java/J2EE-ramverk – objekt/XML-mappning', ['Spring är ett skiktat Java/J2EE-ramverk som ger Java-utvecklare stor frihet och samtidigt tillhandahåller väldokumenterade och lättanvända lösningar för vanliga behov i branschen.', 'Detta paket tillhandahåller org.springframework.oxm.jar för serialisering och deserialisering av XML med JAXB-kontext och JiBX-bindningsfabriker.'], 'Spring, JAXB, JiBX och JAR-filen återges.'), 'libspring-web-java': ('modulärt Java/J2EE-ramverk – webb', ['Spring är ett skiktat Java/J2EE-ramverk som ger Java-utvecklare stor frihet och samtidigt tillhandahåller väldokumenterade och lättanvända lösningar för vanliga behov i branschen.', 'Detta paket tillhandahåller org.springframework.web.jar med webbprogramkontext, multipart-tolkare och stöd för fjärranrop via HTTP.'], 'JAR-filen och de tre webbfunktionerna återges.'), 'libxmu-dev': ('diverse hjälpbibliotek för X11 (headerfiler för utveckling)', ['libXmu tillhandahåller en uppsättning diverse hjälpfunktioner som X-bibliotek kan använda. libXmuu är en lättare version som inte beror på libXt eller libXext. Se libxmuu1 för mer information.', 'Detta paket innehåller headerfilerna för utveckling för biblioteket i libxmu6. De som inte utvecklar program har troligen liten nytta av paketet.', 'Mer information om X.Org finns på: <URL:http://www.X.org>', 'Modulen finns på git://anongit.freedesktop.org/git/xorg/lib/libXmu'], 'Biblioteksberoenden, URL och Git-adress återges.'), 'node-is-stream': ('kontrollera om något är en Node.js-ström', ['En ström är ett abstrakt gränssnitt för att arbeta med strömmande data i Node.js. Strömmodulen tillhandahåller ett grundläggande API som gör det enkelt att bygga objekt som implementerar strömgränssnittet.', 'Node.js är en händelsebaserad JavaScript-motor på serversidan.'], 'Strömgränssnittet och Node.js återges.'), 'parley': ('ordförrådstränare', ['Parley är ett verktyg för att träna ordförråd när du lär dig ett främmande språk. Det är avsett att ersätta minneskort.', 'Detta paket ingår i KDE:s utbildningsmodul.'], 'Ordförrådsträning, minneskort och KDE-modul återges.'), 'parley-data': ('datafiler för ordförrådstränaren Parley', ['Detta paket innehåller arkitekturoberoende datafiler för ordförrådstränaren Parley.', 'Detta paket ingår i KDE:s utbildningsmodul.'], 'Arkitekturoberoende data och KDE-modul återges.')}
+
+def main():
+ if hashlib.sha256(SOURCE.read_bytes()).hexdigest()!=SOURCE_HASH:
+  raise ValueError('Reviewed snapshot changed')
+ with (ROOT/'.ddtp-workbench-stage.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX)
+  staged={r['package'] for r in json.loads((ROOT/'DDTP-separate-language-reviews.json').read_text())}
+  jobs=[]
+  for raw in json.loads(SOURCE.read_text()):
+   name=raw['package']
+   if name not in REVIEW or name in staged:continue
+   short,paragraphs,note=REVIEW[name]
+   row=draft(dict(raw,local_short=short,local_paragraphs=paragraphs))
+   if not row:
+    print(name,'held by draft checks',flush=True)
+    continue
+   entry=dict(package=name,source_sha256=row['source_sha256'],candidate_sha256=candidate_sha(row),
+      item=row,status='compared',protocol='local-assistant-source-v1',
+      manual_note='Assistentens direkta källjämförelse. '+note,
+      compared_at=time.time(),timestamp=time.time())
+   jobs.append((row,entry))
+  if jobs:
+   stage(jobs)
+   for _,entry in jobs:append(entry)
+  print('Source-compared candidates processed',len(jobs),flush=True)
+
+if __name__=='__main__':main()
