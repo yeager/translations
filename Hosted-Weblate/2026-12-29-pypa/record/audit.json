@@ -1,0 +1,282 @@
+[
+  {
+    "id": 214747800,
+    "source": "field delimiter: ``,`` (comma),",
+    "before": "",
+    "after": "Fältavgränsare: ``,`` (kommatecken),",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747800/"
+  },
+  {
+    "id": 214747801,
+    "source": "quoting char: ``\"`` (straight double quote),",
+    "before": "",
+    "after": "Citeringstecken: ``\"`` (rakt dubbelt citattecken),",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747801/"
+  },
+  {
+    "id": 214747802,
+    "source": "line terminator: either ``\\r\\n`` or ``\\n``.",
+    "before": "",
+    "after": "Radavslutare: antingen ``\\r\\n`` eller ``\\n``.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747802/"
+  },
+  {
+    "id": 214747803,
+    "source": "Each record is composed of three elements: the file's **path**, the **hash** of the contents, and its **size**.",
+    "before": "",
+    "after": "Varje post består av tre delar, nämligen filens **sökväg**, innehållets **hashvärde** och filens **storlek**.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747803/"
+  },
+  {
+    "id": 214747804,
+    "source": "The *path* may be either absolute, or relative to the directory containing the ``.dist-info`` directory (commonly, the ``site-packages`` directory). On Windows, directories may be separated either by forward- or backslashes (``/`` or ``\\``).",
+    "before": "",
+    "after": "*Sökvägen* får vara absolut eller relativ till katalogen som innehåller katalogen ``.dist-info``, vanligen katalogen ``site-packages``. I Windows får kataloger avgränsas med antingen snedstreck eller omvända snedstreck (``/`` eller ``\\``).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747804/"
+  },
+  {
+    "id": 214747805,
+    "source": "The *hash* is either an empty string or the name of a hash algorithm from :py:data:`hashlib.algorithms_guaranteed`, followed by the equals character ``=`` and the digest of the file's contents, encoded with the urlsafe-base64-nopad encoding (:py:func:`base64.urlsafe_b64encode(digest) <base64.urlsafe_b64encode()>` with trailing ``=`` removed).",
+    "before": "",
+    "after": "*Hashvärdet* är antingen en tom sträng eller namnet på en hashalgoritm från :py:data:`hashlib.algorithms_guaranteed`, följt av likhetstecknet ``=`` och hashvärdet för filens innehåll, kodat med urlsafe-base64-nopad (:py:func:`base64.urlsafe_b64encode(digest) <base64.urlsafe_b64encode()>` med avslutande ``=`` borttagna).",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747805/"
+  },
+  {
+    "id": 214747806,
+    "source": "The *size* is either the empty string, or file's size in bytes, as a base 10 integer.",
+    "before": "",
+    "after": "*Storleken* är antingen den tomma strängen eller filens storlek i byte, angiven som ett heltal i bas 10.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747806/"
+  },
+  {
+    "id": 214747807,
+    "source": "For any file, either or both of the *hash* and *size* fields may be left empty. Commonly, entries for ``.pyc`` files and the ``RECORD`` file itself have empty *hash* and *size*. For other files, leaving the information out is discouraged, as it prevents verifying the integrity of the installed project.",
+    "before": "",
+    "after": "För varje fil får fälten för *hashvärde* och *storlek* lämnas tomma, var för sig eller båda två. Poster för ``.pyc``-filer och själva filen ``RECORD`` har ofta tomma fält för *hashvärde* och *storlek*. För andra filer avråds det från att utelämna informationen, eftersom det hindrar kontroll av det installerade projektets integritet.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747807/"
+  },
+  {
+    "id": 214747808,
+    "source": "If the ``RECORD`` file is present, it must list all installed files of the project, except ``.pyc`` files corresponding to ``.py`` files listed in ``RECORD``, which are optional. Notably, the contents of the ``.dist-info`` directory (including the ``RECORD`` file itself) must be listed. Directories should not be listed.",
+    "before": "",
+    "after": "Om filen ``RECORD`` finns måste den lista alla projektets installerade filer, utom ``.pyc``-filer som motsvarar ``.py``-filer i ``RECORD``, vilka är valfria att lista. Innehållet i katalogen ``.dist-info``, inklusive själva filen ``RECORD``, måste särskilt anges. Kataloger bör inte listas.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747808/"
+  },
+  {
+    "id": 214747809,
+    "source": "To completely uninstall a package, a tool needs to remove all files listed in ``RECORD``, all ``.pyc`` files (of all optimization levels) corresponding to removed ``.py`` files, and any directories emptied by the uninstallation.",
+    "before": "",
+    "after": "För att helt avinstallera ett paket behöver ett verktyg ta bort alla filer som listas i ``RECORD``, alla ``.pyc``-filer på samtliga optimeringsnivåer som motsvarar borttagna ``.py``-filer samt alla kataloger som blir tomma vid avinstallationen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747809/"
+  },
+  {
+    "id": 214747810,
+    "source": "Here is an example snippet of a possible ``RECORD`` file::",
+    "before": "",
+    "after": "Här är ett exempel på ett utdrag ur en möjlig ``RECORD``-fil::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747810/"
+  },
+  {
+    "id": 214747811,
+    "source": "If the ``RECORD`` file is missing, tools that rely on ``.dist-info`` must not attempt to uninstall or upgrade the package. (This restriction does not apply to tools that rely on other sources of information, such as system package managers in Linux distros.)",
+    "before": "",
+    "after": "Om filen ``RECORD`` saknas får verktyg som förlitar sig på ``.dist-info`` inte försöka avinstallera eller uppgradera paketet. Begränsningen gäller inte verktyg som använder andra informationskällor, till exempel systemens pakethanterare i Linux-distributioner.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747811/"
+  },
+  {
+    "id": 214747812,
+    "source": "It is *strongly discouraged* for an installed package to modify itself (e.g., store cache files under its namespace in ``site-packages``). Changes inside ``site-packages`` should be left to specialized installer tools such as pip. If a package is nevertheless modified in this way, then the ``RECORD`` must be updated, otherwise uninstalling the package will leave unlisted files in place (possibly resulting in a zombie namespace package).",
+    "before": "",
+    "after": "Det avråds *bestämt* från att ett installerat paket ändrar sig självt, till exempel genom att lagra cachefiler i sin namnrymd i ``site-packages``. Ändringar i ``site-packages`` bör överlåtas åt specialiserade installationsverktyg som pip. Om ett paket ändå ändras på detta sätt måste ``RECORD`` uppdateras. Annars lämnar avinstallationen filer som inte finns med i listan kvar, vilket kan leda till ett överblivet namnrymdspaket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747812/"
+  },
+  {
+    "id": 214747813,
+    "source": "The INSTALLER file",
+    "before": "",
+    "after": "Filen INSTALLER",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747813/"
+  },
+  {
+    "id": 214747814,
+    "source": "If present, ``INSTALLER`` is a single-line text file naming the tool used to install the project. If the installer is executable from the command line, ``INSTALLER`` should contain the command name. Otherwise, it should contain a printable ASCII string.",
+    "before": "",
+    "after": "Om ``INSTALLER`` finns är den en textfil med en enda rad som anger namnet på verktyget som installerade projektet. Om installationsprogrammet kan köras från kommandoraden bör ``INSTALLER`` innehålla kommandonamnet. Annars bör filen innehålla en utskrivbar ASCII-sträng.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747814/"
+  },
+  {
+    "id": 214747815,
+    "source": "The file can be terminated by zero or more ASCII whitespace characters.",
+    "before": "",
+    "after": "Filen kan avslutas med noll eller flera ASCII-blanktecken.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747815/"
+  },
+  {
+    "id": 214747816,
+    "source": "Here are examples of two possible ``INSTALLER`` files::",
+    "before": "",
+    "after": "Här är exempel på två möjliga ``INSTALLER``-filer::",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747816/"
+  },
+  {
+    "id": 214747817,
+    "source": "This value should be used for informational purposes only. For example, if a tool is asked to uninstall a project but finds no ``RECORD`` file, it may suggest that the tool named in ``INSTALLER`` may be able to do the uninstallation.",
+    "before": "",
+    "after": "Värdet bör endast användas som information. Om ett verktyg till exempel ombeds avinstallera ett projekt men inte hittar någon ``RECORD``-fil kan det föreslå att verktyget som anges i ``INSTALLER`` kanske kan utföra avinstallationen.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747817/"
+  },
+  {
+    "id": 214747818,
+    "source": "The entry_points.txt file",
+    "before": "",
+    "after": "Filen entry_points.txt",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747818/"
+  },
+  {
+    "id": 214747819,
+    "source": "This file MAY be created by installers to indicate when packages contain components intended for discovery and use by other code, including console scripts and other applications that the installer has made available for execution.",
+    "before": "",
+    "after": "Filen FÅR skapas av installationsprogram för att ange att paket innehåller komponenter som är avsedda att upptäckas och användas av annan kod, inklusive konsolskript och andra program som installationsprogrammet har gjort körbara.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747819/"
+  },
+  {
+    "id": 214747820,
+    "source": "Its detailed specification is at :ref:`entry-points`.",
+    "before": "",
+    "after": "Den detaljerade specifikationen finns i :ref:`entry-points`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747820/"
+  },
+  {
+    "id": 214747821,
+    "source": "The direct_url.json file",
+    "before": "",
+    "after": "Filen direct_url.json",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747821/"
+  },
+  {
+    "id": 214747822,
+    "source": "This file MUST be created by installers when installing a distribution from a requirement specifying a direct URL reference (including a VCS URL).",
+    "before": "",
+    "after": "Installationsprogram MÅSTE skapa filen när de installerar en distribution från ett krav som anger en direkt URL-referens, inklusive en VCS-URL.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747822/"
+  },
+  {
+    "id": 214747823,
+    "source": "Its detailed specification is at :ref:`direct-url`.",
+    "before": "",
+    "after": "Den detaljerade specifikationen finns i :ref:`direct-url`.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747823/"
+  },
+  {
+    "id": 214747824,
+    "source": "The :file:`licenses/` subdirectory",
+    "before": "",
+    "after": "Underkatalogen :file:`licenses/`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747824/"
+  },
+  {
+    "id": 214747825,
+    "source": "If the metadata version is 2.4 or greater and one or more ``License-File`` fields is specified, the :file:`.dist-info/` directory MUST contain a :file:`licenses/` subdirectory which MUST contain the files listed in the ``License-File`` fields in the :file:`METADATA` file at their respective paths relative to the :file:`licenses/` directory. Any files in this directory MUST be copied from wheels by the install tools.",
+    "before": "",
+    "after": "Om metadataversionen är 2.4 eller högre och ett eller flera fält av typen ``License-File`` anges MÅSTE katalogen :file:`.dist-info/` innehålla underkatalogen :file:`licenses/`. Den MÅSTE innehålla filerna som anges i fälten ``License-File`` i filen :file:`METADATA` på respektive sökväg relativt katalogen :file:`licenses/`. Installationsverktygen MÅSTE kopiera alla filer i katalogen från wheel-filerna.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747825/"
+  },
+  {
+    "id": 214747826,
+    "source": "The :file:`sboms/` subdirectory",
+    "before": "",
+    "after": "Underkatalogen :file:`sboms/`",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747826/"
+  },
+  {
+    "id": 214747827,
+    "source": "All files contained within the :file:`.dist-info/sboms/` directory MUST be Software Bill-of-Materials (SBOM) files that describe software contained within the installed package. Any files in this directory MUST be copied from wheels by the install tools.",
+    "before": "",
+    "after": "Alla filer i katalogen :file:`.dist-info/sboms/` MÅSTE vara filer med programvaruförteckningar (SBOM) som beskriver programvaran i det installerade paketet. Installationsverktygen MÅSTE kopiera alla filer i katalogen från wheel-filerna.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747827/"
+  },
+  {
+    "id": 214747828,
+    "source": "Intentionally preventing changes to installed packages",
+    "before": "",
+    "after": "Avsiktligt förhindrande av ändringar i installerade paket",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747828/"
+  },
+  {
+    "id": 214747829,
+    "source": "In some cases (such as when needing to manage external dependencies in addition to Python ecosystem dependencies), it is desirable for a tool that installs packages into a Python environment to ensure that other tools are not used to uninstall or otherwise modify that installed package, as doing so may cause compatibility problems with the wider environment.",
+    "before": "",
+    "after": "I vissa fall, till exempel när även externa beroenden behöver hanteras utöver beroenden inom Pythons ekosystem, är det önskvärt att ett verktyg som installerar paket i en Python-miljö kan förhindra att andra verktyg avinstallerar eller på annat sätt ändrar det installerade paketet. Sådana ändringar kan orsaka kompatibilitetsproblem i den större miljön.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747829/"
+  },
+  {
+    "id": 214747830,
+    "source": "To achieve this, affected tools should take the following steps:",
+    "before": "",
+    "after": "För att uppnå detta bör berörda verktyg vidta följande åtgärder:",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747830/"
+  },
+  {
+    "id": 214747831,
+    "source": "Rename or remove the ``RECORD`` file to prevent changes via other tools (e.g. appending a suffix to create a non-standard ``RECORD.tool`` file if the tool itself needs the information, or omitting the file entirely if the package contents are tracked and managed via other means)",
+    "before": "",
+    "after": "Byt namn på eller ta bort filen ``RECORD`` för att förhindra ändringar via andra verktyg. Om verktyget självt behöver informationen kan det till exempel lägga till ett suffix och skapa en icke-standardiserad fil med namnet ``RECORD.tool``. Om paketinnehållet spåras och hanteras på annat sätt kan filen utelämnas helt.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747831/"
+  },
+  {
+    "id": 214747832,
+    "source": "Write an ``INSTALLER`` file indicating the name of the tool that should be used to manage the package (this allows ``RECORD``-aware tools to provide better error notices when asked to modify affected packages)",
+    "before": "",
+    "after": "Skriv en ``INSTALLER``-fil som anger namnet på verktyget som bör användas för att hantera paketet. Det gör att verktyg med stöd för ``RECORD`` kan ge bättre felmeddelanden när de ombeds ändra berörda paket.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747832/"
+  },
+  {
+    "id": 214747833,
+    "source": "Python runtime providers may also prevent inadvertent modification of platform provided packages by modifying the default Python package installation scheme to use a location other than that used by platform provided packages (while also ensuring both locations appear on the default Python import path).",
+    "before": "",
+    "after": "De som tillhandahåller Python-körtidsmiljöer kan också förhindra oavsiktliga ändringar av plattformens paket genom att ändra standardschemat för installation av Python-paket så att det använder en annan plats än plattformens paket. Båda platserna måste samtidigt finnas i Pythons standardsökväg för import.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747833/"
+  },
+  {
+    "id": 214747834,
+    "source": "In some circumstances, it may be desirable to block even installation of additional packages via Python-specific tools. For these cases refer to :ref:`externally-managed-environments`",
+    "before": "",
+    "after": "I vissa sammanhang kan det vara önskvärt att även blockera installation av ytterligare paket med Python-specifika verktyg. Se :ref:`externally-managed-environments` för sådana fall.",
+    "state": 0,
+    "url": "https://hosted.weblate.org/api/units/214747834/"
+  }
+]

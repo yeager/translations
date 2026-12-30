@@ -1,0 +1,35 @@
+Fältavgränsare: ``,`` (kommatecken),
+Citeringstecken: ``"`` (rakt dubbelt citattecken),
+Radavslutare: antingen ``\r\n`` eller ``\n``.
+Varje post består av tre delar, nämligen filens **sökväg**, innehållets **hashvärde** och filens **storlek**.
+*Sökvägen* får vara absolut eller relativ till katalogen som innehåller katalogen ``.dist-info``, vanligen katalogen ``site-packages``. I Windows får kataloger avgränsas med antingen snedstreck eller omvända snedstreck (``/`` eller ``\``).
+*Hashvärdet* är antingen en tom sträng eller namnet på en hashalgoritm från :py:data:`hashlib.algorithms_guaranteed`, följt av likhetstecknet ``=`` och hashvärdet för filens innehåll, kodat med urlsafe-base64-nopad (:py:func:`base64.urlsafe_b64encode(digest) <base64.urlsafe_b64encode()>` med avslutande ``=`` borttagna).
+*Storleken* är antingen den tomma strängen eller filens storlek i byte, angiven som ett heltal i bas 10.
+För varje fil får fälten för *hashvärde* och *storlek* lämnas tomma, var för sig eller båda två. Poster för ``.pyc``-filer och själva filen ``RECORD`` har ofta tomma fält för *hashvärde* och *storlek*. För andra filer avråds det från att utelämna informationen, eftersom det hindrar kontroll av det installerade projektets integritet.
+Om filen ``RECORD`` finns måste den lista alla projektets installerade filer, utom ``.pyc``-filer som motsvarar ``.py``-filer i ``RECORD``, vilka är valfria att lista. Innehållet i katalogen ``.dist-info``, inklusive själva filen ``RECORD``, måste särskilt anges. Kataloger bör inte listas.
+För att helt avinstallera ett paket behöver ett verktyg ta bort alla filer som listas i ``RECORD``, alla ``.pyc``-filer på samtliga optimeringsnivåer som motsvarar borttagna ``.py``-filer samt alla kataloger som blir tomma vid avinstallationen.
+Här är ett exempel på ett utdrag ur en möjlig ``RECORD``-fil::
+Om filen ``RECORD`` saknas får verktyg som förlitar sig på ``.dist-info`` inte försöka avinstallera eller uppgradera paketet. Begränsningen gäller inte verktyg som använder andra informationskällor, till exempel systemens pakethanterare i Linux-distributioner.
+Det avråds *bestämt* från att ett installerat paket ändrar sig självt, till exempel genom att lagra cachefiler i sin namnrymd i ``site-packages``. Ändringar i ``site-packages`` bör överlåtas åt specialiserade installationsverktyg som pip. Om ett paket ändå ändras på detta sätt måste ``RECORD`` uppdateras. Annars lämnar avinstallationen filer som inte finns med i listan kvar, vilket kan leda till ett överblivet namnrymdspaket.
+Filen INSTALLER
+Om ``INSTALLER`` finns är den en textfil med en enda rad som anger namnet på verktyget som installerade projektet. Om installationsprogrammet kan köras från kommandoraden bör ``INSTALLER`` innehålla kommandonamnet. Annars bör filen innehålla en utskrivbar ASCII-sträng.
+Filen kan avslutas med noll eller flera ASCII-blanktecken.
+Här är exempel på två möjliga ``INSTALLER``-filer::
+Värdet bör endast användas som information. Om ett verktyg till exempel ombeds avinstallera ett projekt men inte hittar någon ``RECORD``-fil kan det föreslå att verktyget som anges i ``INSTALLER`` kanske kan utföra avinstallationen.
+Filen entry_points.txt
+Filen FÅR skapas av installationsprogram för att ange att paket innehåller komponenter som är avsedda att upptäckas och användas av annan kod, inklusive konsolskript och andra program som installationsprogrammet har gjort körbara.
+Den detaljerade specifikationen finns i :ref:`entry-points`.
+Filen direct_url.json
+Installationsprogram MÅSTE skapa filen när de installerar en distribution från ett krav som anger en direkt URL-referens, inklusive en VCS-URL.
+Den detaljerade specifikationen finns i :ref:`direct-url`.
+Underkatalogen :file:`licenses/`
+Om metadataversionen är 2.4 eller högre och ett eller flera fält av typen ``License-File`` anges MÅSTE katalogen :file:`.dist-info/` innehålla underkatalogen :file:`licenses/`. Den MÅSTE innehålla filerna som anges i fälten ``License-File`` i filen :file:`METADATA` på respektive sökväg relativt katalogen :file:`licenses/`. Installationsverktygen MÅSTE kopiera alla filer i katalogen från wheel-filerna.
+Underkatalogen :file:`sboms/`
+Alla filer i katalogen :file:`.dist-info/sboms/` MÅSTE vara filer med programvaruförteckningar (SBOM) som beskriver programvaran i det installerade paketet. Installationsverktygen MÅSTE kopiera alla filer i katalogen från wheel-filerna.
+Avsiktligt förhindrande av ändringar i installerade paket
+I vissa fall, till exempel när även externa beroenden behöver hanteras utöver beroenden inom Pythons ekosystem, är det önskvärt att ett verktyg som installerar paket i en Python-miljö kan förhindra att andra verktyg avinstallerar eller på annat sätt ändrar det installerade paketet. Sådana ändringar kan orsaka kompatibilitetsproblem i den större miljön.
+För att uppnå detta bör berörda verktyg vidta följande åtgärder:
+Byt namn på eller ta bort filen ``RECORD`` för att förhindra ändringar via andra verktyg. Om verktyget självt behöver informationen kan det till exempel lägga till ett suffix och skapa en icke-standardiserad fil med namnet ``RECORD.tool``. Om paketinnehållet spåras och hanteras på annat sätt kan filen utelämnas helt.
+Skriv en ``INSTALLER``-fil som anger namnet på verktyget som bör användas för att hantera paketet. Det gör att verktyg med stöd för ``RECORD`` kan ge bättre felmeddelanden när de ombeds ändra berörda paket.
+De som tillhandahåller Python-körtidsmiljöer kan också förhindra oavsiktliga ändringar av plattformens paket genom att ändra standardschemat för installation av Python-paket så att det använder en annan plats än plattformens paket. Båda platserna måste samtidigt finnas i Pythons standardsökväg för import.
+I vissa sammanhang kan det vara önskvärt att även blockera installation av ytterligare paket med Python-specifika verktyg. Se :ref:`externally-managed-environments` för sådana fall.
