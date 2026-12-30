@@ -1,0 +1,42 @@
+Krav på grundprincip för auktorisering
+4.5.1
+All redigerings- och skrivåtkomst i Noark 5-lösningen ska bygga på grundprincipen ”need to know”.
+Obligatoriskt när sådan åtkomst ges från en extern modul.
+4.5.2
+Grundprincipen ”need to protect” kan väljas för läsåtkomst i en eller flera externa lösningar.
+Auktoriseringar består av två huvudkomponenter. Den första är <emphasis>funktionella rättigheter</emphasis>, det vill säga åtkomst för att utföra bestämda åtgärder som att skapa, ändra, läsa och söka. De funktionella rättigheterna kan oftast knytas till vissa menyval, skärmbilder, kommandon och liknande i ett användargränssnitt. Tillstånd att göra ett funktionsanrop från ett externt verksamhetssystem är också en funktionell rättighet. Den andra komponenten är objektåtkomst, eller rättighetens <emphasis>tillämpningsområde</emphasis>. Objektåtkomst avgränsar vilka föremål och personer i omvärlden, representerade som dataobjekt, de funktionella rättigheterna ska gälla för.
+En <emphasis>roll</emphasis> är ett begrepp inom åtkomstkontroll som grupperar likartade arbetsuppgifter, så att auktoriseringen kan tilldelas flera personer med samma roll i stället för att tilldelas varje person direkt. Det bör också gå att ange olika slags samband mellan roller. I vissa verksamheter behöver exempelvis den som har rollen ”chef” för en enhet åtkomst till samma information som alla underordnade. Möjligheten att ärva åtkomst från en roll till en annan gäller dock inte generellt för alla relationer mellan chef och underordnad i varje verksamhet. Eventuella samband mellan olika roller måste förankras i arkivbildarens egen säkerhetspolicy.
+<emphasis role="strong">Krav på funktionella roller</emphasis>
+Krav på funktionella roller
+4.5.3
+Det ska inte gå att skapa roller som upphäver de allmänna begränsningar som definierats i lösningen.
+4.5.4
+Olika kombinationer av funktionella krav på användarens auktorisering bör kunna sammanställas till olika funktionella roller som motsvarar typiska befattningskategorier eller uppgifter i verksamheten.
+4.5.5
+För varje funktionell roll bör det gå att definiera en uppsättning regler för processrelaterade rättigheter, se tabellen nedan.
+4.5.6
+En användare bör kunna ha flera olika roller.
+Processrelaterade rättigheter är ett verktyg för att ange olika villkor för auktorisering att utföra en viss åtgärd. Verksamhetens säkerhetspolicy kan exempelvis kräva att man har en viss roll, såsom ”chef”, för att ändra statusen för en registrering eller mapp till ”avslutad”.
+<emphasis role="strong">Krav på processrelaterade funktionella rättigheter och begränsningar</emphasis>
+Krav på processrelaterade funktionella rättigheter och begränsningar
+4.5.7
+Rollprofilens regeluppsättning ska inte kunna utöka de allmänna funktionella rättigheterna. Endast begränsningar av de åtkomsträttigheter användaren annars har ska kunna uttryckas.
+4.5.8
+En regeluppsättning bör kunna ange tillåtna åtgärder utifrån mappens, registreringens, dokumentbeskrivningens eller dokumentets status.
+4.5.9
+En regeluppsättning bör kunna ange tillåtna åtgärder utifrån andra metadata som uttrycks genom entydiga, fasta kodvärden.
+4.5.10
+Regler i en regeluppsättning bör kunna uttrycka krav på uppdelning av arbetsuppgifter (”separation of duties”), så att det kan krävas att fler än en användare godkänner en viss åtgärd.
+4.5.11
+En regel om uppdelning av arbetsuppgifter kan ställa villkor om att en åtgärd bekräftas innan den genomförs slutgiltigt. Det bör gå att ställa olika slags krav på vem som får bekräfta åtgärden, exempelvis någon av följande personer.
+Vilken annan behörig användare som helst
+En användare med en särskilt angiven roll, exempelvis ”chef” eller ”kontrollant”
+En uttryckligen angiven annan användare som registrerats som kontrasignerande på mapp- eller registreringsnivå.
+4.5.12
+Regler i en regeluppsättning bör kunna kräva att partens samtycke inhämtas och registreras för att vissa åtgärder ska tillåtas. Kravet är mest relevant när uppgifter lämnas till tredje part i fall där utlämnandet annars skulle ha begränsats av tystnadsplikt.
+4.5.13
+Ett inhämtat samtycke kan registreras för den enskilda händelsen eller ges som ett ”stående samtycke” (varaktigt) för alla uppgifter i ett ärende.
+4.5.14
+Om ett ”stående samtycke” har lämnats ska det finnas funktioner för att återkalla samtycket.
+Obligatoriskt om 4.5.13 uppfylls.
+4.5.15
