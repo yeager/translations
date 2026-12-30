@@ -1,0 +1,87 @@
+id	nyckel	kinesiska	engelska	svenska
+238900313	split_composite_aliases.description	"把一格装了多个艺名的别名拆成一人多名。
+
+r18.dev 的罗马字字段本身就是 `现用名 (曾用名, 曾用名)` 这个渲染格式，导入时一个字段
+写一行，于是 `Ako Momona (Kou Akemi, Mari Koizumi)` 整串成了一条别名。它做别名是死的：
+按任何一段都搜不到，选成统称更不成立。同一条实体的假名和汉字写法本来就各自成行，缺的
+只是这几个罗马字，所以拆开是补信息，不是丢信息。
+
+**只拆罗马字人名这一种形状**（判据见 `peach.entities.COMPOSITE_PERSON_NAME`）。账本里
+「名字后面跟一对括号」的还有四类完全不同的东西，一律不动，只写进复核 CSV 交人工：
+
+- `AV DEBUT（本物人妻）`：括号里是厂牌，用来把三个同名系列分开。拆了就撞成一个。
+- `アスナ(SAO)`：角色标签的出处消歧，账本里有五百多条。
+- `快慢扳机（接稿中）`、`るかぴあ（X：復帰しました）`：括号里是接稿状态或公告。
+- `kitty(1)`、`Mana(23)`：去重后缀或数字。
+
+形状分不开的那些交人工：在复核 CSV 里把 `verdict` 改成 `split`（别名拆成几条）或
+`strip`（规范名换成 `target`，旧名留作别名），填好 `target`，再用 `--from-review` 跑。
+
+拆分不可逆。默认只产出复核 CSV，`--apply` 才写 ledger 且必须给 `--backup`。
+"	"Split an alias cell that holds several stage names into one person with several names.
+
+r18.dev renders its romanized name field as `current name (former name, former name)`, and import writes one row per field,
+so `Ako Momona (Kou Akemi, Mari Koizumi)` became a single alias. As an alias it is dead: no part of it matches a search,
+and it is even less fit to be the canonical name. The kana and kanji spellings of the same entity already have their own rows;
+only these romanized names are missing, so splitting adds information rather than losing it.
+
+**Only romanized person names are split** (criteria in `peach.entities.COMPOSITE_PERSON_NAME`). The database holds four other,
+completely different kinds of ""name followed by brackets""; they are left alone and only written to the review CSV for a person:
+
+- `AV DEBUT（本物人妻）`: the brackets hold a label that tells three same-named series apart. Splitting would merge them.
+- `アスナ(SAO)`: source disambiguation for character tags; the database has over five hundred.
+- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: the brackets hold commission status or an announcement.
+- `kitty(1)`, `Mana(23)`: deduplication suffixes or numbers.
+
+Shapes that cannot be told apart go to review: in the review CSV set `verdict` to `split` (split the alias into several)
+or `strip` (replace the canonical name with `target`, keeping the old name as an alias), fill in `target`, then run with `--from-review`.
+
+Splitting cannot be undone. By default only the review CSV is written; `--apply` writes the database and requires `--backup`.
+"	"Dela upp ett aliasfält med flera artistnamn i flera namn för samma person.
+
+r18.dev visar det romaniserade namnfältet som `nuvarande namn (tidigare namn, tidigare namn)`, och importen skriver en rad per fält,
+så `Ako Momona (Kou Akemi, Mari Koizumi)` blev ett enda alias. Som alias är det oanvändbart eftersom ingen del matchar
+en sökning, och det passar ännu sämre som huvudnamn. Samma entitets kana- och kanjistavningar har redan egna rader.
+Bara de romaniserade namnen saknas, så uppdelningen tillför information.
+
+**Endast romaniserade personnamn delas** (kriterier i `peach.entities.COMPOSITE_PERSON_NAME`). Databasen har fyra andra
+helt olika slags ”namn följt av parenteser”. De lämnas orörda och skrivs bara till gransknings-CSV:n för manuell bedömning.
+
+- `AV DEBUT（本物人妻）`: parenteserna innehåller en etikett som skiljer tre liknamniga serier åt. En uppdelning skulle slå ihop dem.
+- `アスナ(SAO)`: källans särskiljning av karaktärstaggar. Databasen har över femhundra.
+- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: parenteserna innehåller uppdragsstatus eller ett meddelande.
+- `kitty(1)`, `Mana(23)`: dubblettsuffix eller nummer.
+
+Former som inte går att skilja åt skickas till granskning. Sätt `verdict` till `split` (dela aliaset i flera) eller
+`strip` (ersätt huvudnamnet med `target` och behåll det gamla som alias), fyll i `target` och kör med `--from-review`.
+
+Uppdelningen kan inte ångras. Som standard skrivs bara gransknings-CSV:n. `--apply` skriver till databasen och kräver `--backup`.
+"
+238900314	split_composite_aliases.blocked	{{value}}：{{reason}}	{{value}}: {{reason}}	{{value}}: {{reason}}
+238900315	split_composite_aliases.reviewCsvHelp	复核 CSV 输出路径	Output path of the review CSV	Sökväg för gransknings-CSV:n
+238900316	split_composite_aliases.fromReviewHelp	按这份人工判定过的 CSV 执行 split / strip，不再重新扫描	Run split / strip from this manually reviewed CSV without rescanning	Kör split / strip från denna manuellt granskade CSV utan att söka igen
+238900317	split_composite_aliases.changed	  <-- 变化	  <-- changed	  <-- ändrad
+238900318	split_composite_aliases.foreignKeyViolations	  foreign_key_check 违规 {{count}} 条	  foreign_key_check violations: {{count}}	  överträdelser av foreign_key_check: {{count}}
+238900319	split_composite_aliases.reviewedRows	人工判定 {{count}} 行：{{path}}	{{count}} manually reviewed rows: {{path}}	{{count}} manuellt granskade rader: {{path}}
+238900320	split_composite_aliases.notWritten	  未写 ledger（加 --apply --backup 才写）	  Ledger not written (add --apply --backup to write)	  Huvudregistret skrevs inte. Lägg till --apply --backup för att skriva.
+238900321	split_composite_aliases.backedUp	  已备份到 {{path}}	  Backed up to {{path}}	  Säkerhetskopierade till {{path}}
+238900322	split_composite_aliases.result	  结果：	  Result:	  Resultat:
+238900323	split_composite_aliases.bracketedNames	带括号的名字 {{count}} 条，复核 CSV：{{path}}	{{count}} names with brackets, review CSV: {{path}}	{{count}} namn med parenteser, gransknings-CSV: {{path}}
+238900324	split_composite_aliases.verdicts	  判定分布：	  Verdicts:	  Bedömningar:
+238900325	split_composite_aliases.autoSplit	    拆 [{{id}}] {{name}}：{{value}} -> {{parts}}	    Split [{{id}}] {{name}}: {{value}} -> {{parts}}	    Delade [{{id}}] {{name}}: {{value}} -> {{parts}}
+238900326	split_composite_aliases.forReview	  交人工：	  For review:	  För granskning:
+238900327	split_composite_aliases.splitResult	  拆分结果：	  Split result:	  Resultat av uppdelning:
+238901571	localize_series_names.description	用官方日文证据本地化系列规范名	Localize series canonical names using official Japanese evidence	Lokalisera seriernas huvudnamn med officiellt japanskt underlag
+238901572	localize_series_names.audited	已审计 series {{count}} 个；审计 CSV：{{auditCsv}}	Audited {{count}} series; audit CSV: {{auditCsv}}	Granskade {{count}} serier. Gransknings-CSV: {{auditCsv}}
+238901573	localize_series_names.actions	  动作分布：	  Actions:	  Åtgärder:
+238901574	localize_series_names.notWritten	  未写 ledger（加 --apply --backup 才写）	  Ledger not written (add --apply --backup to write)	  Huvudregistret skrevs inte. Lägg till --apply --backup för att skriva.
+238901575	localize_series_names.backedUp	  已备份到 {{backup}}	  Backed up to {{backup}}	  Säkerhetskopierade till {{backup}}
+238901576	localize_series_names.results	  写入结果：	  Write results:	  Skrivresultat:
+238901577	localize_series_names.checks	  integrity_check={{integrity}}；foreign_key_check={{foreignKeys}}	  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}	  integrity_check={{integrity}}; foreign_key_check={{foreignKeys}}
+238901578	localize_series_names.projectionMismatch	asset.series 与规范系列关系不一致：{{assets}}	asset.series disagrees with the canonical series link: {{assets}}	asset.series skiljer sig från den kanoniska serierelationen: {{assets}}
+238901579	localize_series_names.noLatin	规范名已无拉丁字母	The canonical name has no Latin letters left	Inga latinska bokstäver finns kvar i huvudnamnet
+238901580	localize_series_names.noJapaneseEvidence	没有可验证的官方日文系列名	No verifiable official Japanese series name	Inget verifierbart officiellt japanskt serienamn
+238901581	localize_series_names.evidenceConflict	同一系列关联番号返回多个日文名：{{names}}	Codes in the same series return several Japanese names: {{names}}	Koder i samma serie ger flera japanska namn: {{names}}
+238901582	localize_series_names.sourceSame	官方日文原文与当前规范名相同	The official Japanese name matches the current canonical name	Det officiella japanska namnet matchar nuvarande huvudnamn
+238901583	localize_series_names.targetExists	日文规范实体已存在	A canonical entity with the Japanese name already exists	En entitet med det japanska huvudnamnet finns redan
+238901584	localize_series_names.uniqueEvidence	官方日文翻译证据唯一	Official Japanese evidence is unique	Det officiella japanska underlaget är entydigt
