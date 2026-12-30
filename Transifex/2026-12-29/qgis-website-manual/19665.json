@@ -1,0 +1,302 @@
+[
+  {
+    "index": 19665,
+    "source": "This feature was funded by [QCooperative](https://www.qcooperative.net)",
+    "previous": "Funktionen finansierades av [QCooperative](https://www.qcooperative.net)",
+    "reviewed": "Funktionen finansierades av [QCooperative](https://www.qcooperative.net)"
+  },
+  {
+    "index": 19666,
+    "source": "Feature: Much Improved Coordinate Transform Handling",
+    "previous": "Funktion: Mycket förbättrad hantering av koordinattransformationer",
+    "reviewed": "Funktion: Mycket förbättrad hantering av koordinattransformationer"
+  },
+  {
+    "index": 19667,
+    "source": "Thanks to underlying work from the tireless PROJ and GDAL teams, QGIS now sports many huge improvements in geodetic and transformation capabilities! Highlights include:",
+    "previous": "Tack vare det ihärdiga arbetet i PROJ- och GDAL-grupperna har QGIS nu stora förbättringar av geodetiska funktioner och transformationer. Bland nyheterna finns:",
+    "reviewed": "Tack vare det ihärdiga arbetet i PROJ- och GDAL-grupperna har QGIS nu stora förbättringar av geodetiska funktioner och transformationer. Bland nyheterna finns:"
+  },
+  {
+    "index": 19668,
+    "source": "The PROJ CRS database is now used to populate QGIS\\' CRS selection lists, removing the custom database we used in previous releases. This means that ALL responsibility for CRS definitions and updating these sit were they belong, upstream in the PROJ library \\-- and consequently you can expect to see QGIS CRS definitions being a closer match to the official definitions, and newer CRS definitions will be added much faster than in previous releases.. This change also means we\\'ll be an exact match for projection handling as all other open-source geospatial tools which have completed the port to the latest PROJ version, such as GDAL 3.0.",
+    "previous": "PROJ:s CRS-databas används nu för QGIS listor för val av CRS och ersätter den egna databas som användes tidigare. Ansvaret för CRS-definitioner och uppdateringar ligger därmed helt hos PROJ-biblioteket. QGIS definitioner kommer därför att ligga närmare de officiella, och nya definitioner läggs till mycket snabbare. Hanteringen av projektioner överensstämmer också med andra geospatiala verktyg med öppen källkod som har övergått till den senaste PROJ-versionen, exempelvis GDAL 3.0.",
+    "reviewed": "PROJ:s CRS-databas används nu för QGIS listor för val av CRS och ersätter den egna databas som användes tidigare. Ansvaret för CRS-definitioner och uppdateringar ligger därmed helt hos PROJ-biblioteket. QGIS definitioner kommer därför att ligga närmare de officiella, och nya definitioner läggs till mycket snabbare. Hanteringen av projektioner överensstämmer också med andra geospatiala verktyg med öppen källkod som har övergått till den senaste PROJ-versionen, exempelvis GDAL 3.0."
+  },
+  {
+    "index": 19669,
+    "source": "We now rely entirely on PROJ\\'s wonderful logic for generating the best coordinate operation to transform between CRS pairs. This means (amongst other stuff), we correctly support complex things like operations which require a \\\"pivot datum\\\", e.g. transformation to and from the GDA2020 coordinate systems.",
+    "previous": "Vi förlitar oss nu helt på PROJ:s logik för att välja den bästa koordinatoperationen mellan två CRS. Det ger korrekt stöd för komplexa operationer som kräver ett mellanliggande datum, exempelvis vid transformation till och från GDA2020.",
+    "reviewed": "Vi förlitar oss nu helt på PROJ:s logik för att välja den bästa koordinatoperationen mellan två CRS. Det ger korrekt stöd för komplexa operationer som kräver ett mellanliggande datum, exempelvis vid transformation till och från GDA2020."
+  },
+  {
+    "index": 19670,
+    "source": "Instead of the older approach QGIS used for datum transformations (carrying around our own table of when grid shift files can be used), we now use PROJ to determine these. This considerably changes the user interface shown when a user has opted into selecting manually a transform to use when multiple transforms exist, and we now show a simplified list of available (and non-available) pathways.",
+    "previous": "Tidigare använde QGIS en egen tabell för att avgöra när rutnätsfiler för datumtransformation kunde användas. Nu avgör PROJ detta. Det förändrar gränssnittet för manuellt val mellan flera transformationer, och en förenklad lista visar nu vilka transformationsvägar som är tillgängliga och vilka som inte är det.",
+    "reviewed": "Tidigare använde QGIS en egen tabell för att avgöra när rutnätsfiler för datumtransformation kunde användas. Nu avgör PROJ detta. Det förändrar gränssnittet för manuellt val mellan flera transformationer, och en förenklad lista visar nu vilka transformationsvägar som är tillgängliga och vilka som inte är det."
+  },
+  {
+    "index": 19671,
+    "source": "We also use PROJ\\'s database to populate lists of available ellipsoids for use in distance and area calculations. This has cleaned up the ellipsoid choices considerably, and added many additional ellipsoid definitions as a result.",
+    "previous": "Vi använder också PROJ:s databas för att fylla i listorna över tillgängliga ellipsoider för avstånds- och areaberäkningar. Det har rensat upp bland alternativen och lagt till många nya ellipsoiddefinitioner.",
+    "reviewed": "Vi använder också PROJ:s databas för att fylla i listorna över tillgängliga ellipsoider för avstånds- och areaberäkningar. Det har rensat upp bland alternativen och lagt till många nya ellipsoiddefinitioner."
+  },
+  {
+    "index": 19672,
+    "source": "The UX for notifying users about issues in coordinate transforms is greatly improved, e.g. users are now alerted when a more accurate transform is possible, but not usable on their system (due to missing .GSB grid shift files). Wherever possible, we present users with direct download links to obtain these required/desired grid shift files. The intention here is to ensure users are informed when transforms can be improved, instead of silently falling back to less accurate options.",
+    "previous": "Gränssnittet för att meddela användaren om problem med koordinattransformationer har förbättrats avsevärt. Nu varnas användaren exempelvis när en noggrannare transformation är möjlig men inte kan användas på systemet eftersom .GSB-rutnätsfiler saknas. Där det är möjligt visas direkta nedladdningslänkar till de önskade eller nödvändiga filerna. Syftet är att informera om möjliga förbättringar i stället för att tyst välja ett mindre exakt alternativ.",
+    "reviewed": "Gränssnittet för att meddela användaren om problem med koordinattransformationer har förbättrats avsevärt. Nu varnas användaren exempelvis när en noggrannare transformation är möjlig men inte kan användas på systemet eftersom .GSB-rutnätsfiler saknas. Där det är möjligt visas direkta nedladdningslänkar till de önskade eller nödvändiga filerna. Syftet är att informera om möjliga förbättringar i stället för att tyst välja ett mindre exakt alternativ."
+  },
+  {
+    "index": 19673,
+    "source": "Users also now have the option of placing grid shift files in a \\\"proj\\\" folder under their QGIS user profile. This change means users can install grid shift files and make them available in QGIS without requiring administrative rights.",
+    "previous": "Användaren kan nu också placera rutnätsfiler för transformationer i en katalog som heter ”proj” under QGIS användarprofil. Därmed kan filerna installeras och göras tillgängliga i QGIS utan administratörsbehörighet.",
+    "reviewed": "Användaren kan nu också placera rutnätsfiler för transformationer i en katalog som heter ”proj” under QGIS användarprofil. Därmed kan filerna installeras och göras tillgängliga i QGIS utan administratörsbehörighet."
+  },
+  {
+    "index": 19674,
+    "source": "We\\'ve also completed a project which began back in the lead-up to 3.0, which ensures that project-specific transformation pathway settings are correctly respected EVERYWHERE a coordinate transform is performed. This also means we\\'re ready for the next stage in handling 4d temporal based coordinate transforms (when these start to land in 2020 and beyond).",
+    "previous": "Vi har också slutfört ett arbete som påbörjades inför 3.0 och som säkerställer att projektets inställningar för transformationsvägar följs ÖVERALLT där en koordinattransformation utförs. Det innebär också att vi är redo för nästa steg med tidsberoende 4D-transformationer när de börjar införas från 2020 och framåt.",
+    "reviewed": "Vi har också slutfört ett arbete som påbörjades inför 3.0 och som säkerställer att projektets inställningar för transformationsvägar följs ÖVERALLT där en koordinattransformation utförs. Det innebär också att vi är redo för nästa steg med tidsberoende 4D-transformationer när de börjar införas från 2020 och framåt."
+  },
+  {
+    "index": 19675,
+    "source": "A lot of this is only possible thanks to improvements in the underlying PROJ and GDAL libraries, which landed as a result of the GDAL \\\"barn raising\\\" effort. On the QGIS side, it was ONLY possible thanks to funding from the Australian ICSM.",
+    "previous": "Mycket av detta är möjligt tack vare förbättringar i biblioteken PROJ och GDAL genom GDAL:s gemensamma utvecklingsinsats. För QGIS del var finansieringen från australiska ICSM helt avgörande.",
+    "reviewed": "Mycket av detta är möjligt tack vare förbättringar i biblioteken PROJ och GDAL genom GDAL:s gemensamma utvecklingsinsats. För QGIS del var finansieringen från australiska ICSM helt avgörande."
+  },
+  {
+    "index": 19676,
+    "source": "This feature was funded by [ICSM](https://www.icsm.gov.au/)",
+    "previous": "Funktionen finansierades av [ICSM](https://www.icsm.gov.au/)",
+    "reviewed": "Funktionen finansierades av [ICSM](https://www.icsm.gov.au/)"
+  },
+  {
+    "index": 19677,
+    "source": "Feature: postgres provider: add support for generated identity columns",
+    "previous": "Funktion: PostgreSQL-leverantören får stöd för genererade identitetskolumner",
+    "reviewed": "Funktion: PostgreSQL-leverantören får stöd för genererade identitetskolumner"
+  },
+  {
+    "index": 19678,
+    "source": "This feature was developed by jef-n",
+    "previous": "Funktionen utvecklades av jef-n",
+    "reviewed": "Funktionen utvecklades av jef-n"
+  },
+  {
+    "index": 19679,
+    "source": "Feature: String List support for compatible layers",
+    "previous": "Funktion: Stöd för stränglistor i kompatibla lager",
+    "reviewed": "Funktion: Stöd för stränglistor i kompatibla lager"
+  },
+  {
+    "index": 19680,
+    "source": "QGIS 3.8 now fully supports disk-based layers with String List fields, allowing you to take advantage of QGIS\\' flexible handling of list field types with these formats.",
+    "previous": "QGIS 3.8 har nu fullt stöd för lager på disk med stränglistfält. Därmed kan du använda QGIS flexibla hantering av listfält med dessa format.",
+    "reviewed": "QGIS 3.8 har nu fullt stöd för lager på disk med stränglistfält. Därmed kan du använda QGIS flexibla hantering av listfält med dessa format."
+  },
+  {
+    "index": 19681,
+    "source": "Feature: Much Improved ArcGIS MapServer Handling",
+    "previous": "Funktion: Mycket förbättrad hantering av ArcGIS MapServer",
+    "reviewed": "Funktion: Mycket förbättrad hantering av ArcGIS MapServer"
+  },
+  {
+    "index": 19682,
+    "source": "We rebuilt the ArcGIS MapServer provider, adding significant improvements over previous versions:",
+    "previous": "Vi har byggt om ArcGIS MapServer-leverantören och gjort stora förbättringar jämfört med tidigare versioner:",
+    "reviewed": "Vi har byggt om ArcGIS MapServer-leverantören och gjort stora förbättringar jämfört med tidigare versioner:"
+  },
+  {
+    "index": 19683,
+    "source": "Tiled layers are now loaded progressively, with immediate feedback",
+    "previous": "Plattindelade lager läses nu in stegvis med omedelbar återkoppling",
+    "reviewed": "Plattindelade lager läses nu in stegvis med omedelbar återkoppling"
+  },
+  {
+    "index": 19684,
+    "source": "We significantly optimised the provider, resulting in much faster map redraws",
+    "previous": "Leverantören har optimerats avsevärt, vilket ger mycket snabbare omritning av kartor",
+    "reviewed": "Leverantören har optimerats avsevärt, vilket ger mycket snabbare omritning av kartor"
+  },
+  {
+    "index": 19685,
+    "source": "MapServer layers now correctly respect authentication settings and HTTP referrer settings.",
+    "previous": "MapServer-lager följer nu inställningarna för autentisering och HTTP-referens korrekt.",
+    "reviewed": "MapServer-lager följer nu inställningarna för autentisering och HTTP-referens korrekt."
+  },
+  {
+    "index": 19686,
+    "source": "\\\"Nested\\\" services are correctly shown in the QGIS browser panel",
+    "previous": "”Nästlade” tjänster visas korrekt i QGIS webbläsarpanel",
+    "reviewed": "”Nästlade” tjänster visas korrekt i QGIS webbläsarpanel"
+  },
+  {
+    "index": 19687,
+    "source": "ImageServer services can be added using the provider",
+    "previous": "ImageServer-tjänster kan läggas till via leverantören",
+    "reviewed": "ImageServer-tjänster kan läggas till via leverantören"
+  },
+  {
+    "index": 19688,
+    "source": "End result: MapServer layers are now silky smooth in QGIS!",
+    "previous": "Resultatet: MapServer-lager fungerar nu smidigt i QGIS!",
+    "reviewed": "Resultatet: MapServer-lager fungerar nu smidigt i QGIS!"
+  },
+  {
+    "index": 19689,
+    "source": "This feature was developed by Nyall Dawson (North Road) & Mathieu Pellerin (iMHere Asia)",
+    "previous": "Funktionen utvecklades av Nyall Dawson (North Road) och Mathieu Pellerin (iMHere Asia)",
+    "reviewed": "Funktionen utvecklades av Nyall Dawson (North Road) och Mathieu Pellerin (iMHere Asia)"
+  },
+  {
+    "index": 19690,
+    "source": "Feature: SQL Server: handle v2 geometries, including curved and Z/M geometries",
+    "previous": "Funktion: SQL Server: Hantera version 2-geometrier, inklusive böjda och Z-/M-geometrier",
+    "reviewed": "Funktion: SQL Server: Hantera version 2-geometrier, inklusive böjda och Z-/M-geometrier"
+  },
+  {
+    "index": 19691,
+    "source": "SQL Server users rejoice: QGIS now fully supports curved geometry types (and other \\\"version 2\\\" geometry fields)!",
+    "previous": "Glädjande nyheter för SQL Server-användare: QGIS har nu fullt stöd för böjda geometrityper och andra geometrifält av version 2!",
+    "reviewed": "Glädjande nyheter för SQL Server-användare: QGIS har nu fullt stöd för böjda geometrityper och andra geometrifält av version 2!"
+  },
+  {
+    "index": 19692,
+    "source": "In past QGIS versions, the SQL Server provider would only handle version 1 type geometries, and could only show straight feature types. In 3.8, we\\'ve added full support for version 2 geometries. This change also allows full support for Z or M enabled geometry types! Additionally, we fixed several known issues with geography field types.",
+    "previous": "I tidigare QGIS-versioner hanterade SQL Server-leverantören bara geometrier av version 1 och kunde endast visa raka objekttyper. I 3.8 har vi lagt till fullt stöd för version 2. Ändringen ger också fullt stöd för geometrityper med Z eller M. Dessutom har flera kända problem med geografifälttyper åtgärdats.",
+    "reviewed": "I tidigare QGIS-versioner hanterade SQL Server-leverantören bara geometrier av version 1 och kunde endast visa raka objekttyper. I 3.8 har vi lagt till fullt stöd för version 2. Ändringen ger också fullt stöd för geometrityper med Z eller M. Dessutom har flera kända problem med geografifälttyper åtgärdats."
+  },
+  {
+    "index": 19693,
+    "source": "This feature was developed by [Tamas Szekeres](https://github.com/szekerest)",
+    "previous": "Funktionen utvecklades av [Tamas Szekeres](https://github.com/szekerest)",
+    "reviewed": "Funktionen utvecklades av [Tamas Szekeres](https://github.com/szekerest)"
+  },
+  {
+    "index": 19694,
+    "source": "Feature: WMS: Define one filter for several layers",
+    "previous": "Funktion: WMS: Ange ett filter för flera lager",
+    "reviewed": "Funktion: WMS: Ange ett filter för flera lager"
+  },
+  {
+    "index": 19695,
+    "source": "Sometimes, you need to define the same filter for every selected layer when making a WMS request (e.g. when accessing user-specific data). In previous QGIS versions we had to define the filter using the format:",
+    "previous": "Ibland behöver du ange samma filter för varje valt lager i en WMS-begäran, exempelvis när användarspecifika data hämtas. I tidigare QGIS-versioner behövde filtret anges så här:",
+    "reviewed": "Ibland behöver du ange samma filter för varje valt lager i en WMS-begäran, exempelvis när användarspecifika data hämtas. I tidigare QGIS-versioner behövde filtret anges så här:"
+  },
+  {
+    "index": 19696,
+    "source": "`&FILTER=layer1:\"column1\" = 'value1';layer2:\"column1\" = 'value1';layer3:\"column1\" = 'value1'`",
+    "previous": "`&FILTER=layer1:\"column1\" = 'value1';layer2:\"column1\" = 'value1';layer3:\"column1\" = 'value1'`",
+    "reviewed": "`&FILTER=layer1:\"column1\" = 'value1';layer2:\"column1\" = 'value1';layer3:\"column1\" = 'value1'`"
+  },
+  {
+    "index": 19697,
+    "source": "With QGIS 3.8, we\\'ve simplified this, and now allow the filter format:",
+    "previous": "I QGIS 3.8 har detta förenklats och följande filterformat stöds nu:",
+    "reviewed": "I QGIS 3.8 har detta förenklats och följande filterformat stöds nu:"
+  },
+  {
+    "index": 19698,
+    "source": "`&FILTER=layer1,layer2,layer3:\"column1\" = 'value1'`",
+    "previous": "`&FILTER=layer1,layer2,layer3:\"column1\" = 'value1'`",
+    "reviewed": "`&FILTER=layer1,layer2,layer3:\"column1\" = 'value1'`"
+  },
+  {
+    "index": 19699,
+    "source": "This feature was funded by VEOLIA",
+    "previous": "Funktionen finansierades av VEOLIA",
+    "reviewed": "Funktionen finansierades av VEOLIA"
+  },
+  {
+    "index": 19700,
+    "source": "Feature: Support for curves in DXF export",
+    "previous": "Funktion: Stöd för kurvor vid DXF-export",
+    "reviewed": "Funktion: Stöd för kurvor vid DXF-export"
+  },
+  {
+    "index": 19701,
+    "source": "You can now export curved geometry layers to DXF format without segmentizing the features --- no more loss of curves!",
+    "previous": "Det går nu att exportera lager med böjda geometrier till DXF utan att dela objekten i raka segment. Kurvorna bevaras!",
+    "reviewed": "Det går nu att exportera lager med böjda geometrier till DXF utan att dela objekten i raka segment. Kurvorna bevaras!"
+  },
+  {
+    "index": 19702,
+    "source": "![image41](images/entries/d0543abc36459754e4e3630e3703f0f1169ba7b3.webp)",
+    "previous": "![bild41](images/entries/d0543abc36459754e4e3630e3703f0f1169ba7b3.webp)",
+    "reviewed": "![bild41](images/entries/d0543abc36459754e4e3630e3703f0f1169ba7b3.webp)"
+  },
+  {
+    "index": 19703,
+    "source": "This feature was developed by Jürgen Fischer in collaboration with Matthias Kuhn",
+    "previous": "Funktionen utvecklades av Jürgen Fischer i samarbete med Matthias Kuhn",
+    "reviewed": "Funktionen utvecklades av Jürgen Fischer i samarbete med Matthias Kuhn"
+  },
+  {
+    "index": 19704,
+    "source": "Feature: Allow configuring size for GetLegendGraphics",
+    "previous": "Funktion: Konfigurera storleken för GetLegendGraphics",
+    "reviewed": "Funktion: Konfigurera storleken för GetLegendGraphics"
+  },
+  {
+    "index": 19705,
+    "source": "| For this release we improved how the legend for QGIS servers handles the size of symbols which are scaled by map units. | Whenever possible, the server will determine the legend size based on the map canvas and resolution. Even more, for cases where this information is not available in the GetLegend request, it is now possible to configure a *default scale* in the project, symbols in the legend will then be drawn in the size they will have when rendered at this scale.",
+    "previous": "I den här utgåvan har vi förbättrat hur QGIS Servers teckenförklaring hanterar storleken på symboler som skalas i kartenheter. När det är möjligt avgör servern storleken utifrån kartduken och upplösningen. Om informationen saknas i GetLegend-begäran går det nu att ange en *standardskala* i projektet. Symbolerna i teckenförklaringen ritas då i den storlek de får vid återgivning i denna skala.",
+    "reviewed": "I den här utgåvan har vi förbättrat hur QGIS Servers teckenförklaring hanterar storleken på symboler som skalas i kartenheter. När det är möjligt avgör servern storleken utifrån kartduken och upplösningen. Om informationen saknas i GetLegend-begäran går det nu att ange en *standardskala* i projektet. Symbolerna i teckenförklaringen ritas då i den storlek de får vid återgivning i denna skala."
+  },
+  {
+    "index": 19706,
+    "source": "This feature was developed by [David Signer, OPENGIS.ch](https://www.opengis.ch)",
+    "previous": "Funktionen utvecklades av [David Signer, OPENGIS.ch](https://www.opengis.ch)",
+    "reviewed": "Funktionen utvecklades av [David Signer, OPENGIS.ch](https://www.opengis.ch)"
+  },
+  {
+    "index": 19707,
+    "source": "Feature: Support for plugin dependencies",
+    "previous": "Funktion: Stöd för beroenden mellan insticksmoduler",
+    "reviewed": "Funktion: Stöd för beroenden mellan insticksmoduler"
+  },
+  {
+    "index": 19708,
+    "source": "In QGIS 3.8, we\\'ve introduced a long-sought-after feature for QGIS plugin developers: the ability to specify dependencies for your plugins.",
+    "previous": "I QGIS 3.8 har en efterlängtad funktion för utvecklare av QGIS-insticksmoduler införts: Det går nu att ange beroenden för en insticksmodul.",
+    "reviewed": "I QGIS 3.8 har en efterlängtad funktion för utvecklare av QGIS-insticksmoduler införts: Det går nu att ange beroenden för en insticksmodul."
+  },
+  {
+    "index": 19709,
+    "source": "To add a plugin dependancy, you can use the new metadata \\\"plugin_dependencies\\\". The format is a comma-separated list of PIP-like plugin names (with optional version). E.g:",
+    "previous": "För att lägga till ett beroende använder du det nya metadatafältet ”plugin_dependencies”. Formatet är en kommaseparerad lista med namn på insticksmoduler enligt PIP-formatet, med valfri version. Exempel:",
+    "reviewed": "För att lägga till ett beroende använder du det nya metadatafältet ”plugin_dependencies”. Formatet är en kommaseparerad lista med namn på insticksmoduler enligt PIP-formatet, med valfri version. Exempel:"
+  },
+  {
+    "index": 19710,
+    "source": "`plugin_dependencies=GeoCoding,IPyConsole==1.9`",
+    "previous": "`plugin_dependencies=GeoCoding,IPyConsole==1.9`",
+    "reviewed": "`plugin_dependencies=GeoCoding,IPyConsole==1.9`"
+  },
+  {
+    "index": 19711,
+    "source": "The example above will require:",
+    "previous": "Exemplet ovan kräver:",
+    "reviewed": "Exemplet ovan kräver:"
+  },
+  {
+    "index": 19712,
+    "source": "Any version of GeoCoding",
+    "previous": "Valfri version av GeoCoding",
+    "reviewed": "Valfri version av GeoCoding"
+  },
+  {
+    "index": 19713,
+    "source": "Version 1.9 of IPyConsole",
+    "previous": "Version 1.9 av IPyConsole",
+    "reviewed": "Version 1.9 av IPyConsole"
+  },
+  {
+    "index": 19714,
+    "source": "When a plugin is installed, the metadata is parsed and a user will be prompted with a dialog listing the dependencies. The user can then decide what to do with the dependencies:",
+    "previous": "När en insticksmodul installeras läses metadata in och en dialogruta visar beroendena. Användaren kan sedan välja vad som ska göras med dem:",
+    "reviewed": "När en insticksmodul installeras läses metadata in och en dialogruta visar beroendena. Användaren kan sedan välja vad som ska göras med dem:"
+  }
+]
