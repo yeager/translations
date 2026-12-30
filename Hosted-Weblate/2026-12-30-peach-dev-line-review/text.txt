@@ -1,0 +1,401 @@
+Organisera filnamn och kataloger enligt mallar. Som standard skapas bara en plan.
+Filnamnsmall utan filändelse
+Katalogmall relativt källroten. Lämna tomt för att byta namn på plats.
+Plats för planens CSV-fil och batchloggen
+Återställ den senaste organiseringsomgången till föregående läge
+Skannade {{total}}: {{change}} att ändra, {{unchanged}} har redan målnamnet, {{skip}} överhoppade
+Senaste omgången: {{batch}}
+Återställde {{restored}}, {{failed}} misslyckades
+Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning
+Organiserade {{moved}}, {{failed}} misslyckades
+Omgångslogg: {{path}}
+Databaskontrollen efter skrivning misslyckades: integrity={{integrity}} new_foreign_keys={{introduced}}
+Databasen kontrollerades. {{count}} befintliga problem med främmande nycklar.
+Listan för borttagning saknar en sökväg eller underlag, eller innehåller samma tillgång flera gånger
+Listan för borttagning har en bekräftelsesäkerhet under 0,95
+Listan för borttagning har en negativ filstorlek
+Inte längre i granskningskön för skräpfiler
+Listan för borttagning är inaktuell. Tillgångens lagring eller sökväg stämmer inte.
+Sökvägen som ska tas bort ligger inte under en monterad källrot
+Listan för borttagning är inaktuell. Filen saknas eller dess typ eller storlek har ändrats.
+Flytta kvarlämnade annonser med hög säkerhet till papperskorgen
+Lägsta skräppoäng, standard {{score}}. På den nivån är hela namnet kampanjtext. Underlag från kataloger för fasta namn och videor utan uppmätt längd kan inte ensamt nå nivån.
+Granskningslista per fil med ID, sökväg, storlek, beslut, säkerhet och motivering
+{{count}} kandidater med poäng ≥ {{score}} / {{size}} GB, per lagring {{locations}} → {{output}}
+  … {{count}} till i CSV-filen
+Databaskontrollen efter skrivning misslyckades: integrity={{integrity}} foreign_keys={{foreignKeys}}
+Flyttade {{count}} till papperskorgen. Papperskorgen {{before}} → {{after}}. Säkerhetskopia {{backup}}. Inga filer raderades. De raderas först när papperskorgen töms.
+Återställ mellanrum mellan ord i engelska mediefilnamn och behåll originaltecknen, numreringen och filändelsen.
+
+Infogar bara mellanslag och ändrar aldrig något tecken. Följande delas inte: sammandragningar med apostrof (`Couldn't`, `Year's`), förkortningar med versaler (`POV`, `CIM`) och ID:n med versaler intill siffror (`SPANKPH6`, `ASMR4K`), webbplatsdomäner och ID:t direkt efter dem (`xvideos.com_abcdefgh`), Pornhub-visningsnycklar och hexadecimala ID:n (`ph5f8a9bcdef12345`). Ord med liknande kyrilliska tecken (`withсum`) delas som latinska ord. Originaltecknen behålls.
+
+`--recompute-batch` räknar om en tillämpad omgång med korrigerad orddelning. Varje originalnamn i loggen delas igen och rader som skiljer sig från det aktuella namnet läggs i en CSV-fil för granskning med `--apply --review-csv`.
+
+Den engelska orddelningen ändrade innehållets tecken
+Katalogen finns inte i en lagring för onlinesamlingar
+Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Ingen delningsplan skapades.
+Ett målnamn efter delningen är dubblerat eller sökvägen är för lång
+Filnamnet är inte längre det som omgången skrev
+Räknades om med korrigerad orddelning
+Det engelska filnamnet finns inte i en lagring för onlinesamlingar
+Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Omgången kördes inte.
+Granskningen av de engelska filnamnen är inaktuell
+Engelsk orddelning kan bara byta namn inom den angivna katalogen
+Granskningen av de engelska filnamnen ändrade innehållets tecken
+Den engelska filens storlek eller typ har ändrats
+Kontrollen av det engelska filnamnet misslyckades
+Överhoppad: källkatalogen saknas eller är inte monterad
+Överhoppad: kan inte läsa den överordnade katalogen ({{error}})
+Överhoppad: målposten finns redan ({{name}})
+Överhoppad: kan inte läsa underkatalogen ({{error}})
+Överhoppad: målnamnet finns redan
+Sökvägstabellen stöds inte
+Kataloger som är symboliska länkar tillåts inte
+Målposten finns redan
+Katalogens tillfälliga plats finns redan
+Ta bort överflödiga nivåer i utgåvekataloger och annonsmarkörer i katalognamn
+Ändra filer och databasen. Som standard skapas bara en plan.
+Den låsta sökvägsplanen är inaktuell
+Det gick inte att uppdatera sökvägarna i databasen
+Nya problem med främmande nycklar uppstod
+--apply kräver --backup
+{{total}} planerade, {{ready}} klara (sammanföring {{collapse}}, namnbyte {{rename}}). {{assets}} sökvägar till tillgångar och {{subtitles}} sökvägar till undertexter påverkas.
+  Planens CSV-fil: {{path}}
+  CSV-fil med sökvägar: {{path}}
+  CSV-fil med undertexter: {{path}}
+Inget är klart att tillämpas
+Säkerhetskopierade till {{path}}
+Tillämpade {{count}}. Tillgångar {{before}} -> {{after}}
+Det gick inte att uppdatera databasens sökvägar: {{table}}
+Inte under en källrot
+Katalogen ligger inte under en deklarerad källrot
+Sökvägen är för lång
+Lagringen är offline. Lämnades på plats.
+Koden i databasen stämmer inte med numret i filnamnet. Bekräftelse krävs.
+Redan i den kanoniska kategorikatalogen
+Följeslagarfilen saknar en tydlig videokatalog. Lämnades på plats.
+Krediteringen är tydlig, men katalogen är blandad, har ett olämpligt namn eller så är sökvägen för lång. Lämnades på plats.
+Krediteringen bekräftades inte. Lämnades på plats.
+Katalogplanen omfattar vissa tillgångar två gånger. Granska undertexterna eller krediteringen för hela paketet.
+Överflödig katalognivå eller annonsmarkör
+Förkontrollen av katalogen överskred tidsgränsen
+Symboliska länkar tillåts inte
+Katalogposterna överskrider den här omgångens budget
+Motstridigt sökvägstillstånd vid återställning
+Den tillfälliga katalogen finns redan
+Målfilerna för den slutförda omgången hittades inte
+Databasen ändrades på andra sätt sedan den avbrutna omgången
+Källrötterna stämmer inte överens
+Lagringen är inte monterad eller så går åtgärden utanför rotkatalogen
+Källsökvägen är ingen katalog eller är inte monterad
+Kataloger som är symboliska länkar tillåts inte
+Målet för sammanföringen är inte den direkt överordnade katalogen
+Den låsta planen är inaktuell. Sökvägar eller metadata har ändrats.
+Den låsta planen är inaktuell. Sökvägarna till undertexterna har ändrats.
+Den låsta planen är inaktuell. Skaparens identitet har ändrats.
+En grupperad fil hittades inte, är en symbolisk länk eller står i konflikt med målet.
+Den tillfälliga katalogen står i konflikt eller ligger utanför rotkatalogen
+En målpost står i konflikt eller är en symbolisk länk
+Den tillfälliga katalogen ligger utanför rotkatalogen
+Målet hittades inte efter flytten
+Kontrollen av målets databassökväg misslyckades
+Den mellanliggande namnbytessökvägen vid sammanföring av en katalog behöver granskas separat
+Den mellanliggande sökvägen vid namnbyte inom samma överordnade katalog står i konflikt eller ligger utanför tillåtet område
+Databasen sparades men det gick inte att spara kvittot. Filerna ligger kvar där de är så att nästa körning kan kontrollera dem.
+Filåterställningen slutfördes inte. Stoppar den här omgången.
+Databasens antal eller integritetskontroll misslyckades efter katalogåtgärderna
+--apply kräver --backup
+Planformatet stöds inte. Lås en plan med ett nytt omgångs-ID.
+Alla filer kunde inte flyttas tillbaka vid återställningen. Stoppar omgången och markerar posten som rollback_failed i kvittot.
+Filerna flyttades tillbaka men databassökvägarna kunde inte skrivas. Stoppar omgången.
+Den låsta omgången saknar tillgångar på deklarerad PikPak-lagring
+En fil med samma namn måste avvisas
+Kontrollen av den tillfälliga katalogen godkändes: omslag, undertexter, återställning, avvisning av samma namn och sökvägsgränser.
+Kör en PikPak-omgång via CloudDrives officiella namnbyte och flytt, verifierade mot den fullständiga officiella kataloglistningen. Krävs för PikPak-åtgärder.
+Omgångens ID får bara innehålla bokstäver, siffror, understreck och bindestreck
+Slumpfrö. Samma frö ger samma innehåll.
+portrait ordnar omslag från porträttlistan. synthetic använder geometrisk konst och lavfi-material, offline.
+ffmpeg kodar riktiga korta klipp. stub skriver bara platshållarbyte för skaltester.
+Längd för varje klipp i sekunder (ffmpeg-läge)
+Sökväg till ffmpeg-programmet
+2. Ange källroten i inställningsfilen för den datakatalogen:
+3. Kör peach scan local och sedan peach process. Godkänn alla kandidater på granskningssidan eller kör per fält.
+4. För rutnät med förhandsgranskningar på korten kör du även scripts/probe.py och scripts/sheets.py. Ta sedan skärmbilder med peach serve.
+✓ Skapade {{total}}: {{coded}} med koder, {{creator}} efter skapare, {{bare}} utan kod
+  Använde {{count}} personer från porträttlistan. Porträtten cachades i {{cache}}
+--apply-review kräver --backup
+Övervakar dataanvändningen via Peachs proxy och stoppar jobb som överskrider budgeten
+Räkna även direkta nedladdningar mot stoppbudgeten. Annars saknar en debiterad källa med direktanslutning en gräns.
+gränsen måste vara större än 0 och intervallet minst 1 sekund
+Kan inte nå Clash-kanalen: {{error}}
+{{scope}} nedladdningsökning {{used}} GB (gräns {{limit}} GB)
+Ej räknat under samma period: {{uncounted}} GB
+Värdar med störst räknad trafik:
+Stoppade Peach-jobb:
+Övervakningen startade. Totalt för mihomo (inklusive direkt) {{total}} GB, aktiva anslutningar {{connections}}
+Mätning: både proxytrafik och direkt nedladdningsökning räknas. Avläsningarna ger en undre gräns.
+Mätning: bara nedladdningsökningar som inte är DIRECT räknas. Avläsningarna ger en undre gräns.
+Gräns {{limit}} GB, varning vid {{warn}} GB, kontroll var {{interval}} s
+Läsningen misslyckades ({{error}}). Hoppar över den här omgången.
+Ökningen {{used}} GB överskrider gränsen {{limit}} GB. Stoppar de egna jobben.
+Trafikvarningen skrevs till {{path}}. Stoppade {{count}} jobb.
+Ökningen nådde {{used}} GB, nära stoppgränsen
+proxy+direkt {{used}}/{{limit}} GB (ej räknat {{uncounted}} GB) anslutningar {{connections}}
+proxy {{used}}/{{limit}} GB (ej räknat {{uncounted}} GB) anslutningar {{connections}}
+115 SHA1-avstämning: läs fillistan på servern och skriv SHA1-värden till registret efter filnamn och storlek.
+
+Kör efter att de valfria beroendena maintenance-115 installerats. Vid första inloggningen skannar du en QR-kod med 115-mobilappen.
+Kakan sparas som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.
+--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig kakfil.
+--dupes-out / PEACH_115_DUPES_OUT anger rapportens plats och kräver även --dupes.
+Dubbletter rangordnas som standard efter katalogdjup och kataloger som leverantören skapat automatiskt. --deprioritize-dir kan upprepas
+och anger kataloger som prioriteras för borttagning. Bara en granskningsrapport skrivs. Inga filer raderas.
+
+115-kakfil. Standard är secrets-katalogen i den konfigurerade Peach-datakatalogen.
+Skriv en rapport över SHA1-dubbletter efter uppdateringen
+Sökväg till dubblettrapporten. Standard är granskningskatalogen i den konfigurerade Peach-datakatalogen.
+Katalognamn som föredras för borttagning i dubblettrapporten. Kan upprepas.
+De valfria beroendena maintenance-115 saknas. Installera dem och kör igen.
+Databasen hittades inte: {{path}}
+Loggar in med sparad cookie: {{path}}
+Cookie sparad till {{path}} (bara denna enhet, dela inte)
+Hämtar hela fillistan (bara metadata, inget filinnehåll hämtas)...
+115-poster i databasen: {{count}}
+Skrev {{written}} SHA1-värden. {{missed}} molnfiler matchade inget i databasen.
+Exakta SHA1-dubbletter: {{count}} grupper, {{size}} GB kan frigöras
+Kan inte läsa arbetskopians status: {{error}}
+Arbetskopian har ändringar. Produktionsbinärer byggs bara från en ren arbetskopia. Checka in eller städa först.
+Kan inte läsa incheckningen HEAD.
+Bygget av det nya systemfältsprogrammet misslyckades. Produktionsstartpunkten är orörd. Se loggen på {{log}}.
+Det förberedda paketet hittades inte: {{path}}
+Det förberedda paketet klarade inte kontrollen av migreringsresurserna i paketet. Produktionsstartpunkten är orörd. Se loggen på {{log}}.
+Det nya systemfältsprogrammet är på plats, men /healthz på produktionens HTTPS-port svarade inte i tid
+; senaste försöket: {{detail}}
+Det nya systemfältsprogrammet är på plats, men /healthz rapporterar bygget {{served}}, inte {{commit}} som byggdes den här gången.
+Det nya systemfältsprogrammet är på plats, men produktionsstartpunktens hashvärde är {{landed}}, inte {{built}} som byggdes den här gången.
+Produktionsstartpunkten kör nu systemfältsprogrammet byggt från {{commit}}. /healthz rapporterar {{version}}.
+Bygg och ersätt Windows produktionsbinär för systemfältsprogrammet
+Antal sekunder att vänta på svar från /healthz på produktionens HTTPS-port
+r18dev gav ingen längd
+{{note}}; gemenskapskällor: {{error}}
+{{note}}; gemenskapskällorna gav ingen längd
+ja
+nej
+Bekräfta osäkra kodkataloger utifrån längden
+Skriv till registret. Som standard skrivs bara CSV-filen.
+Säkerhetskopierade till {{path}}
+Skrev: tog bort {{links}} skaparlänkar och {{entities}} entiteter, lade till {{codes}} koder, rensade {{flat}} platta fält
+CSV-fil för granskning → {{path}}
+Dela en aliasscell som innehåller flera artistnamn så att en person får flera namn.
+
+r18.dev visar det romaniserade namnfältet som `current name (former name, former name)` och importen skriver en rad per fält,
+så `Ako Momona (Kou Akemi, Mari Koizumi)` blev ett enda alias. Som alias fungerar det inte: ingen del matchar en sökning,
+och det passar ännu sämre som kanoniskt namn. Samma entitets kana- och kanjistavningar har redan egna rader.
+Bara dessa romaniserade namn saknas, så delningen tillför information utan att förlora något.
+
+**Bara romaniserade personnamn delas** (kriterier i `peach.entities.COMPOSITE_PERSON_NAME`). Databasen har fyra andra,
+helt olika typer av "namn följt av parenteser". De lämnas orörda och skrivs bara till granskningsfilen för manuell bedömning:
+
+- `AV DEBUT（本物人妻）`: parenteserna innehåller en etikett som skiljer tre likadant namngivna serier åt. En delning skulle slå samman dem.
+- `アスナ(SAO)`: källans särskiljning för karaktärstaggar. Databasen har över femhundra.
+- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: parenteserna innehåller uppdragsstatus eller ett tillkännagivande.
+- `kitty(1)`, `Mana(23)`: suffix eller nummer för att skilja dubbletter åt.
+Former som inte går att skilja åt skickas till granskning. Sätt `verdict` till `split` (dela aliaset i flera)
+eller `strip` (ersätt det kanoniska namnet med `target` och behåll det gamla som alias) i granskningsfilen, fyll i `target`
+och kör sedan med `--from-review`.
+
+Delningen kan inte ångras. Som standard skrivs bara granskningsfilen. `--apply` skriver till databasen och kräver `--backup`.
+
+Sökväg till CSV-filen för granskning
+Kör split / strip från den manuellt granskade CSV-filen utan att skanna om
+  foreign_key_check-överträdelser: {{count}}
+  Säkerhetskopierade till {{path}}
+{{count}} namn med parenteser, CSV-fil för granskning: {{path}}
+    Dela [{{id}}] {{name}}: {{value}} -> {{parts}}
+  Resultat av delning:
+Bygg hela det portabla paketet, appens uppdateringspaket och ZIP-filer per verktyg.
+Utgåvekatalogen innehåller en länk eller en fil utanför den
+Inno Setup-kompilatorn hittades inte. Ange PEACH_ISCC.
+Lite-installationsprogrammet skapades inte
+Ogiltig utgåveversion
+Utdata för utgåvan måste ligga utanför programkatalogen
+Utgåvekatalogen är inget fristående Windows-paket
+Hela programkatalogen innehåller ett uppdateringsmanifest
+Verktyget {{tool}} eller dess distributionsfiler saknas i utgåvekatalogen
+Kompilera även lite-installationsprogrammet som hämtar verktyg vid behov
+Sökväg till Inno Setup-kompilatorn
+Skapa 3×3-ark med nyckelbildrutor för videor
+Sekunder mellan nya kontroller av ledigt utrymme under körningen. 0 kontrollerar varje objekt.
+Fånga bara angivna tillgångs-ID:n och gå förbi käll- och omgångsfiltren. För att rätta några misslyckade objekt utan att köra om hela källans kö.
+antalet arbetare måste vara större än 0, antalet bildrutor minst 2 och gränsen inte negativ
+Debiterade källor uttryckligen tillåtna
+Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning
+{{total}} videor att bearbeta, arbetare={{workers}} bildrutor={{frames}} logg={{path}}
+Inget att bearbeta. Förkontrollen kan behöva köras först.
+[fel] tillgång {{asset}} {{reason}} {{path}}
+{{done}}/{{total}} misslyckade {{failed}} befintliga {{existing}} återstår {{hours}} h
+[stopp] {{reason}}
+Klart {{done}}, misslyckade {{failed}}, befintliga {{existing}}, tog {{hours}} h
+Orsaker till fel: {{reasons}}
+Sekunder mellan nya kontroller av ledigt utrymme under körningen. 0 kontrollerar varje objekt.
+Mät även registrerade men ogiltiga längder på nytt. zero=0 (mjukt fel), failed=-1 (hårt fel), all=båda.
+antalet arbetare måste vara större än 0. Intervall och gräns får inte vara negativa.
+tidsgränsen måste vara större än 0
+Debiterade källor uttryckligen tillåtna
+{{total}} videor att bearbeta, arbetare={{workers}} intervall={{interval}} s logg={{path}}
+{{done}}/{{total}} misslyckade {{failed}} {{rate}}/s återstår {{minutes}} min
+[stopp] {{reason}}
+Klart {{done}}, misslyckade {{failed}}, tog {{minutes}} min
+Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning
+{{query}}: okänd sidstruktur, HTTP {{status}}
+Matcha medverkande och skapare med latinska namn mot babepedia
+Sekunder mellan begäranden. 1,8 s tillsammans med andra kontroller gav 429 från Cloudflare.
+Hoppa över rader som redan avgjorts i CSV-filen. Rader med frekvensbegränsning försöks igen.
+{{todo}} personer med latinska namn att kontrollera ({{checked}} redan kontrollerade), med {{delay}} s mellanrum
+[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (stavning {{variant}}, överlappning {{overlap}}, {{videos}} videor)
+[{{index}}/{{total}}] frekvensbegränsad, inte hittad: {{name}}
+CSV-fil med kandidater → {{path}}
+Dessa är kandidater som fortfarande behöver granskas innan databasen skrivs eller avatarer hämtas.
+Matchad
+Behöver granskas
+Söklista och sammanslagning av kandidater för videor utan kod
+Bygg listan för identifiering på nätet
+Katalogprefix som lagrats i databasen, till exempel B:\xxr\0208 (23)
+Lista bara dem med minst metadata (ingen skapare, titel, etikett, serie eller medverkande)
+Slå samman kontrollerade resultat till fältkandidater
+{{count}} att identifiera → {{path}}
+bild
+ ledtråd till medverkande={{guess}}
+  … {{count}} till i CSV-filen
+Slog samman {{applied}} kandidater, hoppade över {{skipped}}, {{groups}} kandidatgrupper → {{path}}
+Kontrollera var och en under Metadatafält på /review. Bara godkända poster skrivs.
+För {{code}} listar {{keep_source}} och {{alias_source}} samma personer. Bara den här stavningen skiljer sig.
+Lägg till ett annat artistnamn för samma medverkande som alias från granskningskandidaterna
+Katalog med granskningskandidater. Standard är enhetens vanliga plats.
+{{count}} alias att lägga till, CSV-fil för granskning: {{path}}
+    {{alias}} ({{alias_source}}) -> entitet {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}
+  För granskning: flera entiteter gör anspråk på {{alias}}. Inget skrevs.
+  Databasen skrevs inte (lägg till --apply --backup för att skriva)
+  Säkerhetskopierade till {{path}}
+  Lade till {{count}} alias
+entiteter för medverkande
+entiteter för medverkande
+  avvikelser i foreign_key_check: {{count}}
+Bygg visuella stilöversikter från varje skapares videor
+Sekunder mellan nya kontroller av ledigt utrymme under körningen. 0 kontrollerar varje objekt.
+{{count}} skapare att skapa översikter för, {{workers}} arbetare
+  {{index}}/{{total}} bildrutor, {{captured}} hämtade, {{rate}} bildrutor/min
+{{count}} bildrutor cachade, inga översikter byggda. Frigör diskutrymme och kör igen för att fortsätta.
+  {{rank}}. {{creator}} bara {{frames}} användbara bildrutor, hoppades över
+  {{rank}}. {{creator}} videor {{videos}} bildrutor {{frames}} → {{name}}
+Byggde {{count}} → {{path}}
+{{count}} skapare kan få översikter som täcker {{videos}} otaggade videor
+  {{rank}}. {{creator}} videor {{videos}} samplade {{sampled}} → {{name}}
+GitGud-speglingsfilerna stämmer inte med utgåvans manifest
+SHA-256 för en GitGud-speglingsfil stämmer inte
+GitGud-spegeln kräver en uttrycklig versionstagg
+GitGud-projektet måste använda en HTTPS-URL utan inloggningsuppgifter
+GitGud har redan en paketfil med detta namn men annat innehåll. Behåller originalet: {{name}}
+Alla GitGud-paketfiler är inte registrerade. Skapar ingen utgåva.
+En utgåva kräver en uttrycklig versionstagg och fullständig SHA för incheckningen
+Taggen pekar inte på den godkända incheckningen
+Utgåveanteckningar saknas
+Samla in och analysera webbhistorik från Firefox, Zen, Chrome och Safari stegvis
+Analysera bara poster efter den här ISO-tiden
+Importera den här Google Takeout-ZIP-filen. Kan upprepas.
+Lägg till den här webbläsardatabasen. Kan upprepas.
+Webbhistorikens databas hittades inte: {{path}}
+Takeout hittades inte: {{path}}
+Historiklagret hittades inte: {{path}}
+{{count}} i följd hittades inte. Stoppar: webbplatsen behöver troligen en paus eller så bröts nätverksanslutningen. Kör samma kommando senare för att fortsätta.
+Stoppade vid
+Komplettera nu metadata för varje skådespelerska i biblioteket genom att följa upp profilerna en i taget i stället för att vänta på bearbetningsplatser.
+Högst så många skådespelerskor i den här körningen
+Säkerhetskopia: {{path}}
+Omgång: {{source}}@{{run_id}}; beslut: {{path}}
+integrity_check: {{integrity}}; avvikelser i främmande nycklar: {{violations}}
+Byt namn på utgångna taggar till deras kanoniska namn och ta bort återkallade breda kategorier
+{{names}} utgångna namn, {{total}} taggar att ändra, {{kept}} källformuleringar behålls
+  {{old}} → {{new}}: ändra {{assets}}, slå samman {{merged}}, entitet {{entity}}
+  {{old}} återkallad: radera {{assets}}, entitet {{entity}}
+Skrev: {{tags}} taggar ändrade, {{dropped}} dubbletter eller återkallade borttagna, {{entities}} entiteter berörda
+  taggar {{tags_before}} → {{tags_after}}, entiteter {{entities_before}} → {{entities_after}}
+  Självkontroll: integrity_check={{integrity}}, {{violations}} avvikelser i främmande nycklar
+CSV-fil för granskning → {{path}}
+Hitta döda länkar där sidan fortfarande finns men har flyttats vid en omstrukturering av webbplatsen
+Databassökväg
+CSV-fil från entity-link-check. Bara rader med status 404/410 behandlas.
+{{count}} 404-länkar att kontrollera igen
+Flyttad
+Verkligen borta
+Inget namn som kan användas på japanska webbplatser
+Rensa gamla databassäkerhetskopior enligt `{{pattern}}`. Som standard listas planen. Raderar bara med `--apply`.
+Sökväg till aktuell databas
+Rensa säkerhetskopior från organisering i stället. Tar en genererad katalog och använder aktuell konfiguration som standard.
+Antal av de senaste säkerhetskopiorna som behålls oavsett ålder
+Säkerhetskopior yngre än så här många timmar behålls alltid
+Radera faktiskt. Som standard skrivs bara planen ut.
+Maskinläsbara utdata
+Behåll  {{name}}
+{{verb}}  {{name}} (huvudfilen är redan borta)
+{{verb}} {{count}} säkerhetskopior och {{orphans}} föräldralösa sidofiler, cirka {{size}} MB
+Rensningen nekades: {{reason}}
+Samma entitet har redan #{{keeper}} som pekar på {{url}}
+Samla omdöpta webbplatser i `entity_link` på en värd så att inga dubbla stavningar återstår.
+Plats för SQLite-säkerhetskopian före skrivning
+Säkerhetskopierade: {{path}}
+omskrivna
+borttagna
+entity_link efter skrivning
+skillnad
+[varning] Skillnad, rester, integritet eller främmande nycklar stämmer inte med förväntningarna. Kontrollera manuellt.
+Ogiltig sökväg för FFmpeg-artefakt: {{name}}
+FFmpeg-artefaktfilen saknas eller ligger utanför katalogen: {{name}}
+Plattformen eller arkitekturen för medieverktyget stämmer inte med macOS
+FFmpeg-manifestet saknar version eller GPL-licensmeddelande
+FFmpeg-manifestet saknar fullständiga källursprung
+Ett FFmpeg-källursprung saknar låst revision eller hashvärde
+Namnet på medieverktygets motsvarande källarkiv stämmer inte
+Verifiera och kopiera Windows medieverktyg och deras motsvarande källartefakter.
+Installera de låsta npm-beroendena. Försök bara igen några gånger vid tydligt tillfälliga nedladdningsfel.
+Nedladdningen av npm-beroenden avbröts. Försöker igen med den verifierade cachen kvar: {{attempt}}/3
+Bedöm npm-granskningen efter sårbarheternas allvarlighetsgrad. Vänta och försök igen bara vid tillfälliga nätverksfel.
+npm-granskningen överskred tidsgränsen (försök {{attempt}})
+källan är en redan skapad kvadratisk peach-logo.png på 1024 pixlar. Återge bara de små bilderna.
+Högsta antal sekunder att vänta. Inom CI-jobbets tidsgräns räcker detta för en fullständig lokal körning.
+Inget kommando att köra
+Incheckningens ämnesrad ”{{subject}}” måste vara type(scope): description, till exempel {{example}}
+Incheckningens ämnesrad ”{{subject}}” använder typen ”{{type}}”, som inte finns i listan. Tillåtna: {{allowed}}
+git {{command}} misslyckades: {{error}}
+{{name}}: inga nedladdningslänkar till utgåvan
+{{range}} har inga incheckningar. Inget att ge ut.
+{{range}} berör bara utvecklingsfiler. Utgåvan skulle vara densamma som föregående tagg.
+Skapa ljusa och mörka kumulativa stjärndiagram för README från GitHubs dagliga stjärnhistorik.
+Kunde inte läsa stjärnhistoriken: {{error}}
+Dagsposten för veckan {{week}} har inte 7 dagar
+Stjärnhistoriken saknar poster. Vägrar skapa ett tomt diagram.
+Läs en sparad JSON-fil från API:et i stället för att anropa nätverket
+Mallkontroll för externa ärenden så att ärenden från CLI eller API hanteras som de från webbmallarna. Skriver ut keep, close, type <type>, reopen <type> eller nod-ID:n för informationskommentarer som ska minimeras. GitHub-skrivningarna görs av .github/workflows/issue-intake.yml.
+Fil med GitHub-ärendehändelsens data
+Fil med ärendekommentarer. Skriver ut informationskommentarerna som ska minimeras, en per rad.
+Målförråd. Standard är GH_REPO.
+Skriv bara ut åtgärderna. Gör inga skrivningar till GitHub.
+Stäng förfallna ärenden med status:needs-verification och status:needs-info om författaren inte svarat
+Hantera ärenden som markerats som klara med Completes-rader i incheckningar mellan den här och föregående publicerade utgåvan
+Tagg för den publicerade utgåvan, till exempel v0.64.0
+Rättningen finns i en publicerad utgåva och ingen återkoppling har kommit på 21 dagar. Ärendet stängs därför tills vidare. Svara här om du fortfarande kan återskapa problemet.
+De begärda uppgifterna har inte lämnats på 30 dagar, så ärendet stängs tills vidare. Svara här när du har detaljerna.
+Utgiven i [{{tag}}]({{url}}).
+Rättningen finns i [{{tag}}]({{url}}). Uppgradera och bekräfta om problemet är löst. Utan återkoppling på 21 dagar stängs ärendet automatiskt.
+Kontroll före utgåvan: kan varje fristående paket som fortfarande stöds installera den här utgåvan med sin egen uppdateringskod? En äldre version som misslyckas blockerar utgåvan (ADR-0120).
+Inga äldre versionstaggar att kontrollera (från {{oldest}} och framåt). Arbetskopian måste innehålla utgåvans taggar.
+inga utdata
+Kontrollen returnerade {{state}}, {{latest}}. Den väljer inte {{version}}.
+Manifestet innehåller verktyg som det inte känner till och inte kan tillhandahålla under körning: {{tools}}
+Utdatakatalog för package_windows_release.py
+Synkronisera projektstatus, länkade implementationer och utgivna versioner från GitHub. Som standard visas bara en förhandsgranskning.
+Anropet till GitHubs CLI misslyckades: {{stderr}} {{stdout}}
+GitHubs pagineringsmarkör flyttades inte framåt
+Kunde inte verifiera incheckningens härkomst
+Mappningen för ärendeöverföring innehåller en cykel
+Projekttavlan saknar ett fält: {{field}}

@@ -1,0 +1,2585 @@
+[
+  {
+    "component": "dev",
+    "key": ".organize_media.description",
+    "source": "Organize file names and directories from templates; only plans by default",
+    "before": "Organisera filnamn och kataloger från mallar; endast planer som standard",
+    "after": "Organisera filnamn och kataloger enligt mallar. Som standard skapas bara en plan."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.fileTemplateHelp",
+    "source": "File name template, without the extension",
+    "before": "Filnamn mall, utan förlängning",
+    "after": "Filnamnsmall utan filändelse"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.dirTemplateHelp",
+    "source": "Directory template, relative to the source root; leave empty to rename in place",
+    "before": "katalogmall, i förhållande till källan roten; lämna tom för att byta namn på plats",
+    "after": "Katalogmall relativt källroten. Lämna tomt för att byta namn på plats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.generatedRootHelp",
+    "source": "Where the plan CSV and batch log go",
+    "before": "Där planen CSV och batch log go",
+    "after": "Plats för planens CSV-fil och batchloggen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.rollbackLastHelp",
+    "source": "Roll back the most recent organize batch as it was",
+    "before": "Rulla tillbaka den senaste organisera satsen som det var",
+    "after": "Återställ den senaste organiseringsomgången till föregående läge"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.planSummary",
+    "source": "Scanned {{total}}: {{change}} to change, {{unchanged}} already have the target name, {{skip}} skipped",
+    "before": "Scanned {{total}}: {{change}} att förändra, {{unchanged}} redan har målnamnet, {{skip}} Skippad",
+    "after": "Skannade {{total}}: {{change}} att ändra, {{unchanged}} har redan målnamnet, {{skip}} överhoppade"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.lastBatch",
+    "source": "Last batch: {{batch}}",
+    "before": "Sista satsen: {{batch}}",
+    "after": "Senaste omgången: {{batch}}"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.rolledBack",
+    "source": "Rolled back {{restored}}, {{failed}} failed",
+    "before": "Rolled back {{restored}}, {{failed}} Misslyckades",
+    "after": "Återställde {{restored}}, {{failed}} misslyckades"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.junkCheck",
+    "source": "Junk check: {{isolated}} isolated, {{review}} awaiting review",
+    "before": "Skräp check: {{isolated}} isolerad, {{review}} Väntar på recension",
+    "after": "Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.organized",
+    "source": "Organized {{moved}}, {{failed}} failed",
+    "before": "Organiserad {{moved}}, {{failed}} Misslyckades",
+    "after": "Organiserade {{moved}}, {{failed}} misslyckades"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.batchLog",
+    "source": "Batch log: {{path}}",
+    "before": "Batch log: {{path}}",
+    "after": "Omgångslogg: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.verifyFailed",
+    "source": "Database check failed after writing: integrity={{integrity}} new_foreign_keys={{introduced}}",
+    "before": "Databaskontroll misslyckades efter att ha skrivit: integritet={{integrity}} new_foreign_keys={{introduced}}",
+    "after": "Databaskontrollen efter skrivning misslyckades: integrity={{integrity}} new_foreign_keys={{introduced}}"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_media.verified",
+    "source": "Database checked; {{count}} existing foreign key issues",
+    "before": "Databas kontrollerad; {{count}} befintliga utländska nyckelfrågor",
+    "after": "Databasen kontrollerades. {{count}} befintliga problem med främmande nycklar."
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.reviewIncomplete",
+    "source": "The delete list is missing a path or evidence, or repeats an asset",
+    "before": "Ta bort listan saknas en väg eller bevis, eller upprepar en tillgång",
+    "after": "Listan för borttagning saknar en sökväg eller underlag, eller innehåller samma tillgång flera gånger"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.reviewLowConfidence",
+    "source": "The delete list has a confirmation confidence below 0.95",
+    "before": "Ta bort listan har en bekräftelse förtroende under 0,95",
+    "after": "Listan för borttagning har en bekräftelsesäkerhet under 0,95"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.reviewNegativeSize",
+    "source": "The delete list has a negative file size",
+    "before": "Ta bort listan har en negativ filstorlek",
+    "after": "Listan för borttagning har en negativ filstorlek"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.skipLeftQueue",
+    "source": "No longer in the junk review queue",
+    "before": "Inte längre i skräp recension kö",
+    "after": "Inte längre i granskningskön för skräpfiler"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.reviewStaleSource",
+    "source": "The delete list is out of date: asset storage or path does not match",
+    "before": "Ta bort listan är ur datum: tillgångslagring eller väg matchar inte",
+    "after": "Listan för borttagning är inaktuell. Tillgångens lagring eller sökväg stämmer inte."
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.pathOutsideRoot",
+    "source": "The path to delete is not inside a mounted source root",
+    "before": "Vägen att ta bort är inte inuti en monterad källa rot",
+    "after": "Sökvägen som ska tas bort ligger inte under en monterad källrot"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.reviewStaleFile",
+    "source": "The delete list is out of date: the file is missing or its type or size changed",
+    "before": "Ta bort listan är ur datum: filen saknas eller dess typ eller storlek ändras",
+    "after": "Listan för borttagning är inaktuell. Filen saknas eller dess typ eller storlek har ändrats."
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.description",
+    "source": "Move high-confidence leftover ads to the Trash",
+    "before": "Flytta hög förtroende vänsterannonser till papperskorgen",
+    "after": "Flytta kvarlämnade annonser med hög säkerhet till papperskorgen"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.minScoreHelp",
+    "source": "Minimum junk score; default {{score}} (the tier where the whole name is promo text; directory evidence for fixed names and videos without a probed duration cannot reach it alone)",
+    "before": "Minsta skräppoäng; standard {{score}} (den nivå där hela namnet är promo text; katalogbevis för fasta namn och videor utan en probed varaktighet kan inte nå den ensam)",
+    "after": "Lägsta skräppoäng, standard {{score}}. På den nivån är hela namnet kampanjtext. Underlag från kataloger för fasta namn och videor utan uppmätt längd kan inte ensamt nå nivån."
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.reviewCsvHelp",
+    "source": "Per-file review list with id, path, size, decision, confidence and why",
+    "before": "Per-fil översynslista med id, väg, storlek, beslut, förtroende och varför",
+    "after": "Granskningslista per fil med ID, sökväg, storlek, beslut, säkerhet och motivering"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.selected",
+    "source": "{{count}} candidates with score ≥ {{score}} / {{size}} GB, by storage {{locations}} → {{output}}",
+    "before": "{{count}} kandidater med poäng ≥ {{score}} / {{size}} GB, förvaring {{locations}} → {{output}}",
+    "after": "{{count}} kandidater med poäng ≥ {{score}} / {{size}} GB, per lagring {{locations}} → {{output}}"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.moreInCsv",
+    "source": "  … {{count}} more in the CSV",
+    "before": "  … {{count}} Mer i CSV",
+    "after": "  … {{count}} till i CSV-filen"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.verifyAfterWriteFailed",
+    "source": "Database check failed after writing: integrity={{integrity}} foreign_keys={{foreignKeys}}",
+    "before": "Databaskontroll misslyckades efter att ha skrivit: integritet={{integrity}} Utländska_keys={{foreignKeys}}",
+    "after": "Databaskontrollen efter skrivning misslyckades: integrity={{integrity}} foreign_keys={{foreignKeys}}"
+  },
+  {
+    "component": "dev",
+    "key": ".trash_junk.trashed",
+    "source": "Moved {{count}} to the Trash; Trash {{before}} → {{after}}. Backup {{backup}}; no files were deleted, they are deleted only when the Trash is emptied.",
+    "before": "Flyttas {{count}} Till papperskorgen; Trash {{before}} → {{after}}Backup {{backup}}; inga filer raderades, de raderas endast när papperskorgen töms.",
+    "after": "Flyttade {{count}} till papperskorgen. Papperskorgen {{before}} → {{after}}. Säkerhetskopia {{backup}}. Inga filer raderades. De raderas först när papperskorgen töms."
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.description",
+    "source": "Restore word spacing in English media file names, keeping the original characters, numbering and extension.\n\nOnly inserts spaces and never changes a character. These are not split: apostrophe contractions (`Couldn't`, `Year's`), all-caps abbreviations (`POV`, `CIM`) and all-caps IDs next to digits (`SPANKPH6`, `ASMR4K`), site domains and the ID right after them (`xvideos.com_abcdefgh`), Pornhub viewkeys and hex IDs (`ph5f8a9bcdef12345`). Words mixing in Cyrillic look-alike letters (`withсum`) are cut as Latin letters; the original characters stay.\n\n`--recompute-batch` recomputes an applied batch with the corrected word splitting: each original name in the log is split again, and rows that differ from the current name go into a review CSV for `--apply --review-csv`.\n",
+    "before": "Återställ ord som rymmer i engelska mediefilnamn, hålla originalkaraktärerna, numrering och förlängning.\n\nEndast sätter in utrymmen och ändrar aldrig en karaktär. Dessa är inte splittrade: apostropfekontraktioner (Apostrophe kontraktioner)`Couldn't`, `Year's`All-caps förkortningar ()`POV`, `CIM`) och all-caps IDs bredvid siffrorna (`SPANKPH6`, `ASMR4K`), webbplatsdomäner och ID direkt efter dem (`xvideos.com_abcdefgh`), Pornhub kalkoner och hex IDs (ID)`ph5f8a9bcdef12345`Ord som blandar i kyrilliska look-alike bokstäver (`withсum`) skärs som latinska bokstäver; de ursprungliga karaktärerna stannar.\n\n`--recompute-batch` rekomputerar en tillämpad sats med det korrigerade ordet splittring: varje originalnamn i loggen delas igen, och rader som skiljer sig från det aktuella namnet går in i en recension CSV för `--apply --review-csv`.\n",
+    "after": "Återställ mellanrum mellan ord i engelska mediefilnamn och behåll originaltecknen, numreringen och filändelsen.\n\nInfogar bara mellanslag och ändrar aldrig något tecken. Följande delas inte: sammandragningar med apostrof (`Couldn't`, `Year's`), förkortningar med versaler (`POV`, `CIM`) och ID:n med versaler intill siffror (`SPANKPH6`, `ASMR4K`), webbplatsdomäner och ID:t direkt efter dem (`xvideos.com_abcdefgh`), Pornhub-visningsnycklar och hexadecimala ID:n (`ph5f8a9bcdef12345`). Ord med liknande kyrilliska tecken (`withсum`) delas som latinska ord. Originaltecknen behålls.\n\n`--recompute-batch` räknar om en tillämpad omgång med korrigerad orddelning. Varje originalnamn i loggen delas igen och rader som skiljer sig från det aktuella namnet läggs i en CSV-fil för granskning med `--apply --review-csv`.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.charactersChanged",
+    "source": "English word splitting changed the content characters",
+    "before": "Engelska ordet splittring ändrade innehållspersonerna",
+    "after": "Den engelska orddelningen ändrade innehållets tecken"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.directoryOffline",
+    "source": "The directory is not in an online collection storage",
+    "before": "Katalogen är inte i en online-samling lagringsutrymme",
+    "after": "Katalogen finns inte i en lagring för onlinesamlingar"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.unverifiedNoPlan",
+    "source": "Renames on the {{location}} mount cannot be verified in the cloud; no splitting plan was made",
+    "before": "Namn på {{location}} montering kan inte verifieras i molnet; ingen uppdelningsplan gjordes",
+    "after": "Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Ingen delningsplan skapades."
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.targetClash",
+    "source": "A split target name is duplicated or the path is too long",
+    "before": "Ett delat målnamn är duplicerat eller vägen är för lång",
+    "after": "Ett målnamn efter delningen är dubblerat eller sökvägen är för lång"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.skipRenamed",
+    "source": "The file name is no longer the one the batch wrote",
+    "before": "Filnamnet är inte längre den som partiet skrev",
+    "after": "Filnamnet är inte längre det som omgången skrev"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.recomputed",
+    "source": "Recomputed with corrected word splitting",
+    "before": "Rekommenderas med korrigerade ord splittring",
+    "after": "Räknades om med korrigerad orddelning"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.fileOffline",
+    "source": "The English file name is not in an online collection storage",
+    "before": "Det engelska filnamnet är inte i en online-samlingsförvaring",
+    "after": "Det engelska filnamnet finns inte i en lagring för onlinesamlingar"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.unverifiedNotRun",
+    "source": "Renames on the {{location}} mount cannot be verified in the cloud; the batch was not run",
+    "before": "Namn på {{location}} montering kan inte verifieras i molnet; satsen kördes inte",
+    "after": "Namnbyten på monteringen {{location}} kan inte verifieras i molnet. Omgången kördes inte."
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.reviewStale",
+    "source": "The English file name review is out of date",
+    "before": "Den engelska filnamnsrecensionen är från datum",
+    "after": "Granskningen av de engelska filnamnen är inaktuell"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.outsideRoot",
+    "source": "English word splitting can only rename inside the given directory",
+    "before": "Engelska ordet splittring kan bara byta namn inuti den givna katalogen",
+    "after": "Engelsk orddelning kan bara byta namn inom den angivna katalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.reviewCharactersChanged",
+    "source": "The English file name review changed the content characters",
+    "before": "Den engelska filnamnsrecensionen ändrade innehållspersonerna",
+    "after": "Granskningen av de engelska filnamnen ändrade innehållets tecken"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.fileChanged",
+    "source": "The English file's size or type changed",
+    "before": "Den engelska filens storlek eller typ ändras",
+    "after": "Den engelska filens storlek eller typ har ändrats"
+  },
+  {
+    "component": "dev",
+    "key": ".space_media_names.verifyFailed",
+    "source": "English file name check failed",
+    "before": "Engelska filnamnet check misslyckades",
+    "after": "Kontrollen av det engelska filnamnet misslyckades"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.skipSourceMissing",
+    "source": "Skipped: the source directory is missing or not mounted",
+    "before": "Skippad: Källkabriken saknas eller inte monteras",
+    "after": "Överhoppad: källkatalogen saknas eller är inte monterad"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.skipParentUnreadable",
+    "source": "Skipped: cannot read the parent directory ({{error}})",
+    "before": "Skippad: kan inte läsa förälderkatalogen (förälderkatalogen){{error}})",
+    "after": "Överhoppad: kan inte läsa den överordnade katalogen ({{error}})"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.skipEntryExists",
+    "source": "Skipped: the target entry already exists ({{name}})",
+    "before": "Skippad: målinmatningen finns redan ({{name}})",
+    "after": "Överhoppad: målposten finns redan ({{name}})"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.skipChildUnreadable",
+    "source": "Skipped: cannot read the subdirectory ({{error}})",
+    "before": "Skippad: kan inte läsa underkatalogen ({{error}})",
+    "after": "Överhoppad: kan inte läsa underkatalogen ({{error}})"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.skipTargetExists",
+    "source": "Skipped: the target name already exists",
+    "before": "Skipped: målnamnet finns redan",
+    "after": "Överhoppad: målnamnet finns redan"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.unsupportedTable",
+    "source": "Unsupported path table",
+    "before": "Unsupported path table",
+    "after": "Sökvägstabellen stöds inte"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.symlinkRefused",
+    "source": "Symbolic link directories are refused",
+    "before": "Symboliska länkkataloger vägras",
+    "after": "Kataloger som är symboliska länkar tillåts inte"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.entryExists",
+    "source": "The target entry already exists",
+    "before": "Målinmatningen finns redan",
+    "after": "Målposten finns redan"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.stagingExists",
+    "source": "The directory staging location already exists",
+    "before": "Katalogen staging plats redan finns",
+    "after": "Katalogens tillfälliga plats finns redan"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.description",
+    "source": "Remove redundant release directory levels and ad markers in directory names",
+    "before": "Ta bort redundant release katalognivåer och annonsmarkörer i katalognamn",
+    "after": "Ta bort överflödiga nivåer i utgåvekataloger och annonsmarkörer i katalognamn"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.applyHelp",
+    "source": "Change files and the database; only plans by default",
+    "before": "Ändra filer och databasen; endast planer som standard",
+    "after": "Ändra filer och databasen. Som standard skapas bara en plan."
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.planStale",
+    "source": "The frozen path plan is out of date",
+    "before": "Den frusna vägplanen är från datum",
+    "after": "Den låsta sökvägsplanen är inaktuell"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.pathUpdateFailed",
+    "source": "Failed to update paths in the database",
+    "before": "Underlåten att uppdatera vägar i databasen",
+    "after": "Det gick inte att uppdatera sökvägarna i databasen"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.newForeignKeyIssues",
+    "source": "New foreign key issues appeared",
+    "before": "Nya utländska nyckelfrågor dök upp",
+    "after": "Nya problem med främmande nycklar uppstod"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.applyNeedsBackup",
+    "source": "--apply requires --backup",
+    "before": "--apply kräver --backup.",
+    "after": "--apply kräver --backup"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.planSummary",
+    "source": "{{total}} planned, {{ready}} ready (collapse {{collapse}}, rename {{rename}}); {{assets}} asset paths and {{subtitles}} subtitle paths affected",
+    "before": "{{total}} planerat, {{ready}} redo (kollapsa) {{collapse}}, byta namn {{rename}}); {{assets}} tillgångsvägar och {{subtitles}} Undertiteln vägar påverkade",
+    "after": "{{total}} planerade, {{ready}} klara (sammanföring {{collapse}}, namnbyte {{rename}}). {{assets}} sökvägar till tillgångar och {{subtitles}} sökvägar till undertexter påverkas."
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.planCsv",
+    "source": "  Plan CSV: {{path}}",
+    "before": "  Plan CSV: {{path}}",
+    "after": "  Planens CSV-fil: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.pathCsv",
+    "source": "  Path CSV: {{path}}",
+    "before": "  Path CSV: {{path}}",
+    "after": "  CSV-fil med sökvägar: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.subtitleCsv",
+    "source": "  Subtitle CSV: {{path}}",
+    "before": "  Subtitle CSV: {{path}}",
+    "after": "  CSV-fil med undertexter: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.nothingReady",
+    "source": "  Nothing ready to apply",
+    "before": "  Ingenting redo att tillämpa",
+    "after": "Inget är klart att tillämpas"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.backedUp",
+    "source": "  Backed up to {{path}}",
+    "before": "  Backed up för att {{path}}",
+    "after": "Säkerhetskopierade till {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".flatten_release_dirs.applied",
+    "source": "  Applied {{count}}; assets {{before}} -> {{after}}",
+    "before": "  Tillämpad {{count}}tillgångar {{before}} -> {{after}}",
+    "after": "Tillämpade {{count}}. Tillgångar {{before}} -> {{after}}"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pathUpdateFailed",
+    "source": "Failed to update database paths: {{table}}",
+    "before": "Underlåtenhet att uppdatera databasvägar: {{table}}",
+    "after": "Det gick inte att uppdatera databasens sökvägar: {{table}}"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.outsideRoot",
+    "source": "Not inside a source root",
+    "before": "Inte inuti en källa rot",
+    "after": "Inte under en källrot"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.directoryOutsideRoot",
+    "source": "The directory is not inside a declared source root",
+    "before": "Katalogen är inte inuti en deklarerad källa rot",
+    "after": "Katalogen ligger inte under en deklarerad källrot"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pathTooLong",
+    "source": "Path too long",
+    "before": "Vägen för länge",
+    "after": "Sökvägen är för lång"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pendingOffline",
+    "source": "Storage offline; left in place",
+    "before": "Lagring offline; vänster på plats",
+    "after": "Lagringen är offline. Lämnades på plats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pendingCodeConflict",
+    "source": "The code in the database does not match the number in the file name; needs confirmation",
+    "before": "Koden i databasen matchar inte siffran i filnamnet; behöver bekräftelse",
+    "after": "Koden i databasen stämmer inte med numret i filnamnet. Bekräftelse krävs."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pendingInPlace",
+    "source": "Already in the canonical category directory",
+    "before": "Redan i den kanoniska kategorin katalogen",
+    "after": "Redan i den kanoniska kategorikatalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pendingSidecar",
+    "source": "Accompanying file has no clear video directory; left in place",
+    "before": "Ledande fil har ingen tydlig videokatalog; kvar på plats",
+    "after": "Följeslagarfilen saknar en tydlig videokatalog. Lämnades på plats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pendingMixed",
+    "source": "Credit is clear, but the directory is mixed, poorly named or the path is too long; left in place",
+    "before": "Krediten är tydlig, men katalogen är blandad, dåligt namngiven eller vägen är för lång; vänster på plats.",
+    "after": "Krediteringen är tydlig, men katalogen är blandad, har ett olämpligt namn eller så är sökvägen för lång. Lämnades på plats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pendingUnknown",
+    "source": "Credit not confirmed; left in place",
+    "before": "Kredit inte bekräftat; vänster på plats",
+    "after": "Krediteringen bekräftades inte. Lämnades på plats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.overlappingPlan",
+    "source": "The directory plan covers some assets twice; review the subtitles or the credit of the whole pack",
+    "before": "Katalogplanen täcker vissa tillgångar två gånger; granska undertexterna eller krediten för hela förpackningen",
+    "after": "Katalogplanen omfattar vissa tillgångar två gånger. Granska undertexterna eller krediteringen för hela paketet."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.redundantLayer",
+    "source": "Redundant directory level or ad marker",
+    "before": "Redundant katalognivå eller annonsmarkör",
+    "after": "Överflödig katalognivå eller annonsmarkör"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.precheckTimeout",
+    "source": "Directory pre-check timed out",
+    "before": "Directory pre-check timed out",
+    "after": "Förkontrollen av katalogen överskred tidsgränsen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.symlinkRefused",
+    "source": "Symbolic links are refused",
+    "before": "Symboliska länkar vägras",
+    "after": "Symboliska länkar tillåts inte"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.entryBudgetExceeded",
+    "source": "Directory entries exceed this batch's budget",
+    "before": "Katalogposter överstiger denna sats budget",
+    "after": "Katalogposterna överskrider den här omgångens budget"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.restoreConflict",
+    "source": "Conflicting path state while restoring",
+    "before": "Konflikt tillstånd på vägen medan du återställer",
+    "after": "Motstridigt sökvägstillstånd vid återställning"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.stagingExists",
+    "source": "The staging directory already exists",
+    "before": "Staging-katalogen finns redan",
+    "after": "Den tillfälliga katalogen finns redan"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.committedTargetMissing",
+    "source": "Target files of the committed batch were not found",
+    "before": "Målfiler av den engagerade satsen hittades inte",
+    "after": "Målfilerna för den slutförda omgången hittades inte"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.interruptedLedgerChanged",
+    "source": "The database changed in other ways since the interrupted batch",
+    "before": "Databasen ändrades på andra sätt sedan den avbrutna satsen",
+    "after": "Databasen ändrades på andra sätt sedan den avbrutna omgången"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.rootMismatch",
+    "source": "Source roots do not match",
+    "before": "Källans rötter matchar inte",
+    "after": "Källrötterna stämmer inte överens"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.sourceOffline",
+    "source": "The storage is not mounted or the operation goes outside the root directory",
+    "before": "Lagringen är inte monterad eller operationen går utanför rotkatalogen",
+    "after": "Lagringen är inte monterad eller så går åtgärden utanför rotkatalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.sourceNotDirectory",
+    "source": "The source path is not a directory or is not mounted",
+    "before": "Källan väg är inte en katalog eller inte monteras",
+    "after": "Källsökvägen är ingen katalog eller är inte monterad"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.symlinkDirectoryRefused",
+    "source": "Symbolic link directories are refused",
+    "before": "Symboliska länkkataloger vägras",
+    "after": "Kataloger som är symboliska länkar tillåts inte"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.collapseNotParent",
+    "source": "The collapse target is not the direct parent directory",
+    "before": "Kollapsmålet är inte direkt föräldrakatalogen",
+    "after": "Målet för sammanföringen är inte den direkt överordnade katalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.staleRows",
+    "source": "The frozen plan is out of date: paths or metadata changed",
+    "before": "Den frusna planen är föråldrad: vägar eller metadata ändras",
+    "after": "Den låsta planen är inaktuell. Sökvägar eller metadata har ändrats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.staleSubtitles",
+    "source": "The frozen plan is out of date: subtitle paths changed",
+    "before": "Den frusna planen är föråldrad: undertextningsvägar ändrade",
+    "after": "Den låsta planen är inaktuell. Sökvägarna till undertexterna har ändrats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.staleIdentity",
+    "source": "The frozen plan is out of date: creator identity changed",
+    "before": "Den frusna planen är föråldrad: skaparidentitet ändras",
+    "after": "Den låsta planen är inaktuell. Skaparens identitet har ändrats."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.groupFileProblem",
+    "source": "A grouped file was not found, is a symbolic link or conflicts with the target",
+    "before": "En grupperad fil hittades inte, är en symbolisk länk eller konflikter med målet.",
+    "after": "En grupperad fil hittades inte, är en symbolisk länk eller står i konflikt med målet."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.stagingConflict",
+    "source": "The staging directory conflicts or is outside the root directory",
+    "before": "Staging katalogen konflikter eller är utanför rotkatalogen",
+    "after": "Den tillfälliga katalogen står i konflikt eller ligger utanför rotkatalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.targetEntryConflict",
+    "source": "A target entry conflicts or is a symbolic link",
+    "before": "En målinmatningskonflikt eller är en symbolisk länk",
+    "after": "En målpost står i konflikt eller är en symbolisk länk"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.stagingOutsideRoot",
+    "source": "The staging directory is outside the root directory",
+    "before": "Staging-katalogen ligger utanför rotkatalogen",
+    "after": "Den tillfälliga katalogen ligger utanför rotkatalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.movedTargetMissing",
+    "source": "The target was not found after moving",
+    "before": "Målet hittades inte efter att ha flyttat",
+    "after": "Målet hittades inte efter flytten"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.targetPathCheckFailed",
+    "source": "Target database path check failed",
+    "before": "Måldatabasvägkontroll misslyckades",
+    "after": "Kontrollen av målets databassökväg misslyckades"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.intermediateNeedsReview",
+    "source": "The intermediate rename path of a directory collapse needs a separate review",
+    "before": "Den mellanliggande bytesvägen för en katalog kollaps behöver en separat granskning",
+    "after": "Den mellanliggande namnbytessökvägen vid sammanföring av en katalog behöver granskas separat"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.intermediateConflict",
+    "source": "The intermediate path of a same-parent rename conflicts or is out of bounds",
+    "before": "Den mellanliggande vägen för en samma förälders namnkonflikter eller är av gränser",
+    "after": "Den mellanliggande sökvägen vid namnbyte inom samma överordnade katalog står i konflikt eller ligger utanför tillåtet område"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.receiptSaveFailed",
+    "source": "The database was committed but saving the receipt failed; files stay where they are for the next run to check",
+    "before": "Databasen begicks men spara kvittot misslyckades; filer stanna där de är för nästa körning för att kontrollera",
+    "after": "Databasen sparades men det gick inte att spara kvittot. Filerna ligger kvar där de är så att nästa körning kan kontrollera dem."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.restoreIncomplete",
+    "source": "File restore did not finish; stopping this batch",
+    "before": "Filåterställning slutade inte; stoppa denna sats",
+    "after": "Filåterställningen slutfördes inte. Stoppar den här omgången."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.verifyFailed",
+    "source": "Database count or integrity check failed after the directory operations",
+    "before": "Databasräkning eller integritetskontroll misslyckades efter katalogen",
+    "after": "Databasens antal eller integritetskontroll misslyckades efter katalogåtgärderna"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.applyNeedsBackup",
+    "source": "--apply requires --backup",
+    "before": "--apply kräver --backup.",
+    "after": "--apply kräver --backup"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.unsupportedPlan",
+    "source": "Unsupported plan format; freeze a plan with a new batch ID",
+    "before": "Unsupported Plan format; frysa en plan med ett nytt sats-ID",
+    "after": "Planformatet stöds inte. Lås en plan med ett nytt omgångs-ID."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.revertFilesFailed",
+    "source": "Not all files could be moved back while reverting; stopping this batch, and this entry is marked rollback_failed in the receipt",
+    "before": "Inte alla filer kan flyttas tillbaka när du återgår; stoppa denna sats, och denna post är markerad rullback_sviken i kvittot",
+    "after": "Alla filer kunde inte flyttas tillbaka vid återställningen. Stoppar omgången och markerar posten som rollback_failed i kvittot."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.revertPathsFailed",
+    "source": "Files were moved back but writing database paths failed; stopping this batch",
+    "before": "Filer flyttades tillbaka men att skriva databasvägar misslyckades; stoppa denna sats",
+    "after": "Filerna flyttades tillbaka men databassökvägarna kunde inte skrivas. Stoppar omgången."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.noPikpakRows",
+    "source": "The frozen batch has no assets on declared PikPak storage",
+    "before": "Den frusna satsen har inga tillgångar på deklarerad PikPak-lagring",
+    "after": "Den låsta omgången saknar tillgångar på deklarerad PikPak-lagring"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.selfCheckSameName",
+    "source": "A file with the same name must be refused",
+    "before": "En fil med samma namn måste vägras",
+    "after": "En fil med samma namn måste avvisas"
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.selfCheckPassed",
+    "source": "Temporary directory check passed: covers, subtitles, restore, same-name refusal and path boundaries.",
+    "before": "Tillfällig katalogkontroll passerade: covers, subtitles, restaurering, samma namn vägran och väggränser.",
+    "after": "Kontrollen av den tillfälliga katalogen godkändes: omslag, undertexter, återställning, avvisning av samma namn och sökvägsgränser."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.pikpakWebdavHelp",
+    "source": "Run a PikPak batch through CloudDrive's official rename and move, verified against the official full directory listing; required for PikPak operations",
+    "before": "Kör en PikPak-sats genom CloudDrives officiella namn och flytt, verifierad mot den officiella fullständiga katalogen notering; krävs för PikPak-operationer",
+    "after": "Kör en PikPak-omgång via CloudDrives officiella namnbyte och flytt, verifierade mot den fullständiga officiella kataloglistningen. Krävs för PikPak-åtgärder."
+  },
+  {
+    "component": "dev",
+    "key": ".organize_library_dirs.batchIdInvalid",
+    "source": "The batch ID may contain only letters, digits, underscores and hyphens",
+    "before": "Batch ID kan endast innehålla bokstäver, siffror, understryker och hyfens",
+    "after": "Omgångens ID får bara innehålla bokstäver, siffror, understreck och bindestreck"
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.seedHelp",
+    "source": "Random seed; the same seed generates the same content",
+    "before": "Slumpmässigt utsäde; samma frö genererar samma innehåll",
+    "after": "Slumpfrö. Samma frö ger samma innehåll."
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.artHelp",
+    "source": "portrait lays out covers from the portrait list; synthetic uses geometric art and lavfi footage, offline",
+    "before": "porträtt lägger ut täcker från porträttlistan; syntetisk använder geometrisk konst och lavfi-bilder, offline",
+    "after": "portrait ordnar omslag från porträttlistan. synthetic använder geometrisk konst och lavfi-material, offline."
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.videoHelp",
+    "source": "ffmpeg encodes real short clips; stub writes placeholder bytes only, for scale tests",
+    "before": "ffmpeg kodar riktiga korta klipp; stub skriver endast placeholder byte, för skala tester",
+    "after": "ffmpeg kodar riktiga korta klipp. stub skriver bara platshållarbyte för skaltester."
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.durationHelp",
+    "source": "Length of each clip in seconds (ffmpeg mode)",
+    "before": "Längd på varje klipp på några sekunder (ffmpeg-läge)",
+    "after": "Längd för varje klipp i sekunder (ffmpeg-läge)"
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.ffmpegHelp",
+    "source": "Path to the ffmpeg executable",
+    "before": "Vägen till ffmpeg executable",
+    "after": "Sökväg till ffmpeg-programmet"
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.stepDeclareRoot",
+    "source": "2. Declare the source root in that data directory's settings file:",
+    "before": "2. förklara källan roten i den datakatalogens inställningsfil:",
+    "after": "2. Ange källroten i inställningsfilen för den datakatalogen:"
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.stepScan",
+    "source": "3. peach scan local, then peach process; approve all candidates on the Review page, or run per field",
+    "before": "3. persika skanna lokal, sedan persika process; godkänna alla kandidater på granskningssidan, eller kör per fält",
+    "after": "3. Kör peach scan local och sedan peach process. Godkänn alla kandidater på granskningssidan eller kör per fält."
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.stepSheets",
+    "source": "4. For preview grids on cards, also run scripts/probe.py and scripts/sheets.py; then take screenshots with peach serve.",
+    "before": "För förhandsgranskningsnät på kort, även köra skript / probe.py och skript / blad.py; sedan ta skärmdumpar med persika server.",
+    "after": "4. För rutnät med förhandsgranskningar på korten kör du även scripts/probe.py och scripts/sheets.py. Ta sedan skärmbilder med peach serve."
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.generated",
+    "source": "✓ Generated {{total}}: {{coded}} with codes, {{creator}} by creators, {{bare}} bare files",
+    "before": "Genererad {{total}}: {{coded}} med koder, {{creator}} av skaparna, {{bare}} bare filer",
+    "after": "✓ Skapade {{total}}: {{coded}} med koder, {{creator}} efter skapare, {{bare}} utan kod"
+  },
+  {
+    "component": "dev",
+    "key": ".demo_dataset.portraitsUsed",
+    "source": "  Used {{count}} people from the portrait list; portraits cached in {{cache}}",
+    "before": "  Används {{count}} människor från porträttlistan; porträtt cachade in {{cache}}",
+    "after": "  Använde {{count}} personer från porträttlistan. Porträtten cachades i {{cache}}"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_tags.backupRequired",
+    "source": "--apply-review requires --backup",
+    "before": "--apply-review kräver --backup.",
+    "after": "--apply-review kräver --backup"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.description",
+    "source": "Peach proxy data usage watchdog that stops jobs over budget",
+    "before": "Peach proxy dataanvändning vakthund som stoppar jobb över budget",
+    "after": "Övervakar dataanvändningen via Peachs proxy och stoppar jobb som överskrider budgeten"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.countDirectHelp",
+    "source": "Count direct downloads toward the stop budget too; without it, a metered source on a direct connection has no gate",
+    "before": "Räkna direkt nedladdningar mot stoppbudgeten också; utan det, en mätt källa på en direkt anslutning har ingen gate",
+    "after": "Räkna även direkta nedladdningar mot stoppbudgeten. Annars saknar en debiterad källa med direktanslutning en gräns."
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.badLimits",
+    "source": "limit must be greater than 0 and interval at least 1 second",
+    "before": "gränsen måste vara större än 0 och intervall minst 1 sekund",
+    "after": "gränsen måste vara större än 0 och intervallet minst 1 sekund"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.pipeUnreachable",
+    "source": "Cannot reach the Clash pipe: {{error}}",
+    "before": "Kan inte nå Clash Pipe: {{error}}",
+    "after": "Kan inte nå Clash-kanalen: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.alertUsed",
+    "source": "{{scope}} download delta {{used}} GB (limit {{limit}} GB)",
+    "before": "{{scope}} Ladda ner delta {{used}} GB (gräns) {{limit}} GB)",
+    "after": "{{scope}} nedladdningsökning {{used}} GB (gräns {{limit}} GB)"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.alertUncounted",
+    "source": "Uncounted in the same period: {{uncounted}} GB",
+    "before": "Oräknad under samma period: {{uncounted}} GB",
+    "after": "Ej räknat under samma period: {{uncounted}} GB"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.alertTopHosts",
+    "source": "Top counted hosts:",
+    "before": "Topp räknade värdar:",
+    "after": "Värdar med störst räknad trafik:"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.alertStopped",
+    "source": "Stopped Peach jobs:",
+    "before": "Stopped Peach jobb:",
+    "after": "Stoppade Peach-jobb:"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logStarted",
+    "source": "Watcher started. mihomo total (incl. direct) {{total}} GB, active connections {{connections}}",
+    "before": "Watcher startade. mihomo total (inkl. direkt) {{total}} GB, aktiva anslutningar {{connections}}",
+    "after": "Övervakningen startade. Totalt för mihomo (inklusive direkt) {{total}} GB, aktiva anslutningar {{connections}}"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logMeteringDirect",
+    "source": "Metering: proxy and direct download deltas both count; this is a polling lower bound",
+    "before": "Mätning: proxy och direkt nedladdning deltas båda räknas; Detta är en opinionsundersökning lägre bunden",
+    "after": "Mätning: både proxytrafik och direkt nedladdningsökning räknas. Avläsningarna ger en undre gräns."
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logMeteringProxy",
+    "source": "Metering: only non-DIRECT download deltas count; this is a polling lower bound",
+    "before": "Mätning: endast icke-DIRECT nedladdning deltas räkna; Detta är en opinionsundersökning lägre bunden",
+    "after": "Mätning: bara nedladdningsökningar som inte är DIRECT räknas. Avläsningarna ger en undre gräns."
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logLimits",
+    "source": "Limit {{limit}} GB, warning at {{warn}} GB, checking every {{interval}}s",
+    "before": "Begränsning {{limit}} GB, varning på {{warn}} GB, kontrollera varje {{interval}}s",
+    "after": "Gräns {{limit}} GB, varning vid {{warn}} GB, kontroll var {{interval}} s"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logReadFailed",
+    "source": "Read failed ({{error}}); skipping this round",
+    "before": "Läs misslyckades ({{error}}); hoppa över denna runda",
+    "after": "Läsningen misslyckades ({{error}}). Hoppar över den här omgången."
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logOverLimit",
+    "source": "Delta {{used}} GB exceeds the {{limit}} GB limit; stopping owned jobs",
+    "before": "Delta {{used}} GB överstiger {{limit}} GB-gräns; stoppa ägda jobb",
+    "after": "Ökningen {{used}} GB överskrider gränsen {{limit}} GB. Stoppar de egna jobben."
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logAlertWritten",
+    "source": "Traffic alert written to {{path}}; stopped {{count}} job(s)",
+    "before": "Trafikvarning skriven till {{path}}; stoppad {{count}} jobb(s)",
+    "after": "Trafikvarningen skrevs till {{path}}. Stoppade {{count}} jobb."
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logNearLimit",
+    "source": "Delta reached {{used}} GB, close to the stop line",
+    "before": "Delta nådde {{used}} GB, nära stopplinjen",
+    "after": "Ökningen nådde {{used}} GB, nära stoppgränsen"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logUsageDirect",
+    "source": "proxy+direct {{used}}/{{limit}} GB (uncounted {{uncounted}} GB) connections {{connections}}",
+    "before": "Proxy+direct {{used}}/{{limit}} GB (Oräknad {{uncounted}} GB) anslutningar {{connections}}",
+    "after": "proxy+direkt {{used}}/{{limit}} GB (ej räknat {{uncounted}} GB) anslutningar {{connections}}"
+  },
+  {
+    "component": "dev",
+    "key": ".traffic_watch.logUsageProxy",
+    "source": "proxy {{used}}/{{limit}} GB (uncounted {{uncounted}} GB) connections {{connections}}",
+    "before": "Proxy {{used}}/{{limit}} GB (Oräknad {{uncounted}} GB) anslutningar {{connections}}",
+    "after": "proxy {{used}}/{{limit}} GB (ej räknat {{uncounted}} GB) anslutningar {{connections}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.description",
+    "source": "115 SHA1 reconciliation: read the server-side file list and write SHA1 values into the ledger by file name and size.\n\nRun after installing the optional maintenance-115 dependencies; the first sign-in scans a QR code with the 115 mobile app.\nThe cookie is stored in secrets/115-cookies.txt under the configured Peach data directory by default; duplicate reports go to review/.\n--cookie-file / PEACH_115_COOKIE_FILE point to an existing cookie file;\n--dupes-out / PEACH_115_DUPES_OUT set the duplicate report location and need --dupes as well.\nDuplicates are ranked by directory depth and provider auto-created directories by default; --deprioritize-dir (repeatable)\nnames directories to prefer for deletion. Only a review report is written; no files are deleted.\n",
+    "before": "115 SHA1-avstämning: läs fillistan på servern och skriv SHA1-värden till huvudboken efter filnamn och storlek.\n\nKör efter att de valfria beroendena maintenance-115 installerats. Vid första inloggningen skannas en QR-kod med 115-mobilappen.\nKakan sparas som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.\n--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig kakfil.\n--dupes-out / PEACH_115_DUPES_OUT anger rapportens plats och kräver även --dupes.\nDubbletter rangordnas som standard efter katalogdjup och kataloger som leverantören skapat automatiskt. --deprioritize-dir kan upprepas och\nanger kataloger som prioriteras för borttagning. Bara en granskningsrapport skrivs. Inga filer raderas.\n",
+    "after": "115 SHA1-avstämning: läs fillistan på servern och skriv SHA1-värden till registret efter filnamn och storlek.\n\nKör efter att de valfria beroendena maintenance-115 installerats. Vid första inloggningen skannar du en QR-kod med 115-mobilappen.\nKakan sparas som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.\n--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig kakfil.\n--dupes-out / PEACH_115_DUPES_OUT anger rapportens plats och kräver även --dupes.\nDubbletter rangordnas som standard efter katalogdjup och kataloger som leverantören skapat automatiskt. --deprioritize-dir kan upprepas\noch anger kataloger som prioriteras för borttagning. Bara en granskningsrapport skrivs. Inga filer raderas.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.cookieFileHelp",
+    "source": "115 cookie file; defaults to the secrets directory of the configured Peach data directory",
+    "before": "115 cookie-fil; standarder till katalogen över de konfigurerade Peach-datakatalogen",
+    "after": "115-kakfil. Standard är secrets-katalogen i den konfigurerade Peach-datakatalogen."
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.dupesHelp",
+    "source": "Write a SHA1 duplicate report after updating",
+    "before": "Skriv en SHA1 dubbla rapport efter uppdatering",
+    "after": "Skriv en rapport över SHA1-dubbletter efter uppdateringen"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.dupesOutHelp",
+    "source": "Duplicate report path; defaults to the review directory of the configured Peach data directory",
+    "before": "Duplicera rapportväg; standarder till granskningskatalogen för den konfigurerade Peach-datakatalogen",
+    "after": "Sökväg till dubblettrapporten. Standard är granskningskatalogen i den konfigurerade Peach-datakatalogen."
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.deprioritizeDirHelp",
+    "source": "Directory name to prefer for deletion in the duplicate report; repeatable",
+    "before": "Katalognamn för att föredra borttagning i dubblettrapporten; repeterbar",
+    "after": "Katalognamn som föredras för borttagning i dubblettrapporten. Kan upprepas."
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.missingDependency",
+    "source": "The optional maintenance-115 dependencies are missing; install them and run again.",
+    "before": "Det frivilliga underhållet-115 beroendet saknas; installera dem och kör igen.",
+    "after": "De valfria beroendena maintenance-115 saknas. Installera dem och kör igen."
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.databaseMissing",
+    "source": "Database not found: {{path}}",
+    "before": "Databas som inte finns: {{path}}",
+    "after": "Databasen hittades inte: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.logSavedCookie",
+    "source": "Signing in with the saved cookie: {{path}}",
+    "before": "Logga in med sparad cookie: {{path}}",
+    "after": "Loggar in med sparad cookie: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.logCookieSaved",
+    "source": "Cookie saved to {{path}} (this device only; do not share)",
+    "before": "Cookie sparad till {{path}} (endast denna enhet; dela inte)",
+    "after": "Cookie sparad till {{path}} (bara denna enhet, dela inte)"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.logFetching",
+    "source": "Fetching the full file list (metadata only; no file content is downloaded)...",
+    "before": "Fånga hela fillistan (endast metadata; inget filinnehåll laddas ner)",
+    "after": "Hämtar hela fillistan (bara metadata, inget filinnehåll hämtas)..."
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.logLedgerRecords",
+    "source": "115 records in the database: {{count}}",
+    "before": "115 poster i databasen: {{count}}",
+    "after": "115-poster i databasen: {{count}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.logWritten",
+    "source": "Wrote {{written}} SHA1 values; {{missed}} cloud files matched nothing in the database",
+    "before": "Wrote {{written}} SHA1-värden; {{missed}} molnfiler matchade ingenting i databasen",
+    "after": "Skrev {{written}} SHA1-värden. {{missed}} molnfiler matchade inget i databasen."
+  },
+  {
+    "component": "dev",
+    "key": ".sync_sha1_115.logDuplicates",
+    "source": "Exact SHA1 duplicates: {{count}} groups, {{size}} GB reclaimable",
+    "before": "Exakt SHA1 dubbletter: {{count}} grupper, {{size}} GB reclaimable",
+    "after": "Exakta SHA1-dubbletter: {{count}} grupper, {{size}} GB kan frigöras"
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.statusUnreadable",
+    "source": "Cannot read the checkout status: {{error}}",
+    "before": "Kan inte läsa checkout status: {{error}}",
+    "after": "Kan inte läsa arbetskopians status: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.checkoutDirty",
+    "source": "The checkout is not clean: production binaries are built only from a clean checkout. Commit or clean up first.",
+    "before": "Kassan är inte ren: produktionsbinärer byggs endast från en ren kassan. Begå eller städa upp först.",
+    "after": "Arbetskopian har ändringar. Produktionsbinärer byggs bara från en ren arbetskopia. Checka in eller städa först."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.headUnreadable",
+    "source": "Cannot read the HEAD commit.",
+    "before": "Kan inte läsa HEAD begå.",
+    "after": "Kan inte läsa incheckningen HEAD."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.buildFailed",
+    "source": "Building the new tray failed; the production entry is untouched. See the log at {{log}}.",
+    "before": "Att bygga det nya brickan misslyckades; produktionsinmatningen är orörd. Se loggen på {{log}}.",
+    "after": "Bygget av det nya systemfältsprogrammet misslyckades. Produktionsstartpunkten är orörd. Se loggen på {{log}}."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.stagedMissing",
+    "source": "Staged package not found: {{path}}",
+    "before": "Staged-paketet hittades inte: {{path}}",
+    "after": "Det förberedda paketet hittades inte: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.migrationsFailed",
+    "source": "The staged package failed the packaged migration resource check; the production entry is untouched. See the log at {{log}}.",
+    "before": "Det iscensatta paketet misslyckades med den förpackade migrationsresurskontrollen; produktionsposten är orörd. Se loggen på {{log}}.",
+    "after": "Det förberedda paketet klarade inte kontrollen av migreringsresurserna i paketet. Produktionsstartpunkten är orörd. Se loggen på {{log}}."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.healthzSilent",
+    "source": "The new tray is in place, but /healthz on the production HTTPS port did not answer in time",
+    "before": "Det nya brickan är på plats, men /hälsa på produktionen HTTPS-porten svarade inte i tid.",
+    "after": "Det nya systemfältsprogrammet är på plats, men /healthz på produktionens HTTPS-port svarade inte i tid"
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.lastAttempt",
+    "source": "; last attempt: {{detail}}",
+    "before": "sista försöket: {{detail}}",
+    "after": "; senaste försöket: {{detail}}"
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.wrongBuild",
+    "source": "The new tray is in place, but /healthz reports build {{served}}, not {{commit}} built this time.",
+    "before": "Det nya brickan är på plats, men /healthz rapporter bygger {{served}}inte, inte {{commit}} byggd denna gång.",
+    "after": "Det nya systemfältsprogrammet är på plats, men /healthz rapporterar bygget {{served}}, inte {{commit}} som byggdes den här gången."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.wrongDigest",
+    "source": "The new tray is in place, but the production entry's digest is {{landed}}, not {{built}} built this time.",
+    "before": "Det nya brickan är på plats, men produktionspostens smälta är {{landed}}inte, inte {{built}} byggd denna gång.",
+    "after": "Det nya systemfältsprogrammet är på plats, men produktionsstartpunktens hashvärde är {{landed}}, inte {{built}} som byggdes den här gången."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.swapped",
+    "source": "The production entry now runs the tray built from {{commit}}; /healthz reports {{version}}.",
+    "before": "Produktionsinträdet driver nu brickan byggd från {{commit}}; /healthz rapporterar {{version}}.",
+    "after": "Produktionsstartpunkten kör nu systemfältsprogrammet byggt från {{commit}}. /healthz rapporterar {{version}}."
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.description",
+    "source": "Build and swap in the Windows production tray binary",
+    "before": "Bygg och byta i Windows produktionsfacket binär",
+    "after": "Bygg och ersätt Windows produktionsbinär för systemfältsprogrammet"
+  },
+  {
+    "component": "dev",
+    "key": ".deploy_windows_tray.timeoutHelp",
+    "source": "Seconds to wait for /healthz on the production HTTPS port to answer",
+    "before": "Sekunder att vänta på /healthz på produktionen HTTPS-porten för att svara",
+    "after": "Antal sekunder att vänta på svar från /healthz på produktionens HTTPS-port"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.r18devNoRuntime",
+    "source": "r18dev gave no runtime",
+    "before": "R18dev gav ingen runtime",
+    "after": "r18dev gav ingen längd"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.communityError",
+    "source": "{{note}}; community sources: {{error}}",
+    "before": "{{note}}gemenskapskällor: {{error}}",
+    "after": "{{note}}; gemenskapskällor: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.communityNoRuntime",
+    "source": "{{note}}; community sources gave no runtime",
+    "before": "{{note}}gemenskapskällor gav ingen runtime",
+    "after": "{{note}}; gemenskapskällorna gav ingen längd"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.yes",
+    "source": "yes",
+    "before": "ja ja",
+    "after": "ja"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.no",
+    "source": "no",
+    "before": "Ingen Ingen Ingen Ingen Ingen",
+    "after": "nej"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.description",
+    "source": "Confirm doubtful code directories by runtime",
+    "before": "Bekräfta tvivelaktiga kodkataloger genom runtime",
+    "after": "Bekräfta osäkra kodkataloger utifrån längden"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.applyHelp",
+    "source": "Write to the ledger; by default only writes the CSV",
+    "before": "Skriv till huvudboken, som standard bara skriver CSV",
+    "after": "Skriv till registret. Som standard skrivs bara CSV-filen."
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.backedUp",
+    "source": "Backed up → {{path}}",
+    "before": "Backed up → {{path}}",
+    "after": "Säkerhetskopierade till {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.written",
+    "source": "Written: removed {{links}} creator links and {{entities}} entities, added {{codes}} codes, cleared {{flat}} flat fields",
+    "before": "Skriven: borttagen {{links}} Skaparlänkar och {{entities}} Entiteter, tillagda {{codes}} koder, rensade {{flat}} platta fält",
+    "after": "Skrev: tog bort {{links}} skaparlänkar och {{entities}} entiteter, lade till {{codes}} koder, rensade {{flat}} platta fält"
+  },
+  {
+    "component": "dev",
+    "key": ".confirm_code_dirs.reviewCsv",
+    "source": "Review CSV → {{path}}",
+    "before": "Granska CSV {{path}}",
+    "after": "CSV-fil för granskning → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.description",
+    "source": "Split an alias cell that holds several stage names into one person with several names.\n\nr18.dev renders its romanized name field as `current name (former name, former name)`, and import writes one row per field,\nso `Ako Momona (Kou Akemi, Mari Koizumi)` became a single alias. As an alias it is dead: no part of it matches a search,\nand it is even less fit to be the canonical name. The kana and kanji spellings of the same entity already have their own rows;\nonly these romanized names are missing, so splitting adds information rather than losing it.\n\n**Only romanized person names are split** (criteria in `peach.entities.COMPOSITE_PERSON_NAME`). The database holds four other,\ncompletely different kinds of \"name followed by brackets\"; they are left alone and only written to the review CSV for a person:\n\n- `AV DEBUT（本物人妻）`: the brackets hold a label that tells three same-named series apart. Splitting would merge them.\n- `アスナ(SAO)`: source disambiguation for character tags; the database has over five hundred.\n- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: the brackets hold commission status or an announcement.\n- `kitty(1)`, `Mana(23)`: deduplication suffixes or numbers.\n\nShapes that cannot be told apart go to review: in the review CSV set `verdict` to `split` (split the alias into several)\nor `strip` (replace the canonical name with `target`, keeping the old name as an alias), fill in `target`, then run with `--from-review`.\n\nSplitting cannot be undone. By default only the review CSV is written; `--apply` writes the database and requires `--backup`.\n",
+    "before": "Dela en alias cell som har flera scennamn i en person med flera namn.\n\nr18.dev gör sitt romaniserade namnfält som `current name (former name, former name)`och importen skriver en rad per fält,\nSå `Ako Momona (Kou Akemi, Mari Koizumi)` Som ett alias är det dött: ingen del av det matchar en sökning\nOch det är ännu mindre passande att vara det kanoniska namnet. Kana och kanji stavningar av samma enhet har redan sina egna rader.\nEndast dessa romaniserade namn saknas, så splittring lägger till information snarare än att förlora den.\n\n**Endast romaniserade personnamn delas** Kriterier i `peach.entities.COMPOSITE_PERSON_NAME`databasen har fyra andra,\nhelt olika typer av \"namn följt av fästen\"; de lämnas ensamma och skrivs endast till granskningen CSV för en person:\n\n- `AV DEBUT（本物人妻）`: fästen håller en etikett som berättar tre samma namngivna serien isär. Splitting skulle sammanfoga dem.\n- `アスナ(SAO)`källa disambiguation för tecken tags; databasen har över fem hundra.\n- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`Fästen har provision status eller ett tillkännagivande.\n- `kitty(1)`, `Mana(23)`Deduplicering suffix eller siffror.\n\nFormar som inte kan berättas isär går för att granska: i granskningen CSV set `verdict` att `split` (Splittra alias i flera)\neller `strip` (ersätt det kanoniska namnet med `target`, hålla det gamla namnet som ett alias , fylla i `target`och sedan springa med `--from-review`.\n\nSplitting kan inte ångras. Som standard skrivs endast granskningen CSV. `--apply` Skriver databasen och kräver `--backup`.\n",
+    "after": "Dela en aliasscell som innehåller flera artistnamn så att en person får flera namn.\n\nr18.dev visar det romaniserade namnfältet som `current name (former name, former name)` och importen skriver en rad per fält,\nså `Ako Momona (Kou Akemi, Mari Koizumi)` blev ett enda alias. Som alias fungerar det inte: ingen del matchar en sökning,\noch det passar ännu sämre som kanoniskt namn. Samma entitets kana- och kanjistavningar har redan egna rader.\nBara dessa romaniserade namn saknas, så delningen tillför information utan att förlora något.\n\n**Bara romaniserade personnamn delas** (kriterier i `peach.entities.COMPOSITE_PERSON_NAME`). Databasen har fyra andra,\nhelt olika typer av \"namn följt av parenteser\". De lämnas orörda och skrivs bara till granskningsfilen för manuell bedömning:\n\n- `AV DEBUT（本物人妻）`: parenteserna innehåller en etikett som skiljer tre likadant namngivna serier åt. En delning skulle slå samman dem.\n- `アスナ(SAO)`: källans särskiljning för karaktärstaggar. Databasen har över femhundra.\n- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: parenteserna innehåller uppdragsstatus eller ett tillkännagivande.\n- `kitty(1)`, `Mana(23)`: suffix eller nummer för att skilja dubbletter åt.\nFormer som inte går att skilja åt skickas till granskning. Sätt `verdict` till `split` (dela aliaset i flera)\neller `strip` (ersätt det kanoniska namnet med `target` och behåll det gamla som alias) i granskningsfilen, fyll i `target`\noch kör sedan med `--from-review`.\n\nDelningen kan inte ångras. Som standard skrivs bara granskningsfilen. `--apply` skriver till databasen och kräver `--backup`.\n"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.reviewCsvHelp",
+    "source": "Output path of the review CSV",
+    "before": "Utgångsväg för granskningen CSV",
+    "after": "Sökväg till CSV-filen för granskning"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.fromReviewHelp",
+    "source": "Run split / strip from this manually reviewed CSV without rescanning",
+    "before": "Kör split / remsa från denna manuellt granskade CSV utan rescanning",
+    "after": "Kör split / strip från den manuellt granskade CSV-filen utan att skanna om"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.foreignKeyViolations",
+    "source": "  foreign_key_check violations: {{count}}",
+    "before": "  Utländska_key_check kränkningar: {{count}}",
+    "after": "  foreign_key_check-överträdelser: {{count}}"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.backedUp",
+    "source": "  Backed up to {{path}}",
+    "before": "  Backed up för att {{path}}",
+    "after": "  Säkerhetskopierade till {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.bracketedNames",
+    "source": "{{count}} names with brackets, review CSV: {{path}}",
+    "before": "{{count}} namn med fästen, recension CSV: {{path}}",
+    "after": "{{count}} namn med parenteser, CSV-fil för granskning: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.autoSplit",
+    "source": "    Split [{{id}}] {{name}}: {{value}} -> {{parts}}",
+    "before": "    Split [{{id}}] {{name}}: {{value}} -> {{parts}}",
+    "after": "    Dela [{{id}}] {{name}}: {{value}} -> {{parts}}"
+  },
+  {
+    "component": "dev",
+    "key": ".split_composite_aliases.splitResult",
+    "source": "  Split result:",
+    "before": "  Split resultat:",
+    "after": "  Resultat av delning:"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.description",
+    "source": "Build the full portable package, the app update package and per-tool ZIPs.",
+    "before": "Bygg hela bärbara paketet, appuppdateringspaketet och per verktygs-ZIP.",
+    "after": "Bygg hela det portabla paketet, appens uppdateringspaket och ZIP-filer per verktyg."
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.linkOrOutsideFile",
+    "source": "The release directory contains a link or a file outside it",
+    "before": "Release katalogen innehåller en länk eller en fil utanför den",
+    "after": "Utgåvekatalogen innehåller en länk eller en fil utanför den"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.innoSetupMissing",
+    "source": "Inno Setup compiler not found; set PEACH_ISCC.",
+    "before": "Inno Setup-kompilator hittades inte; Sätt PEACH_ISCC.",
+    "after": "Inno Setup-kompilatorn hittades inte. Ange PEACH_ISCC."
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.liteInstallerMissing",
+    "source": "The lite installer was not produced.",
+    "before": "Den lilla installatören producerades inte.",
+    "after": "Lite-installationsprogrammet skapades inte"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.invalidVersion",
+    "source": "Invalid release version",
+    "before": "Invalid release version",
+    "after": "Ogiltig utgåveversion"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.outputInsideSource",
+    "source": "The release output directory must be outside the program directory",
+    "before": "Release output katalogen måste vara utanför programkatalogen",
+    "after": "Utdata för utgåvan måste ligga utanför programkatalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.notStandalone",
+    "source": "The release directory is not a standalone Windows package",
+    "before": "Release katalogen är inte ett fristående Windows-paket",
+    "after": "Utgåvekatalogen är inget fristående Windows-paket"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.manifestInFullPackage",
+    "source": "The full program directory contains an update manifest",
+    "before": "Den fullständiga programkatalogen innehåller en uppdatering manifest",
+    "after": "Hela programkatalogen innehåller ett uppdateringsmanifest"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.toolFilesMissing",
+    "source": "The release directory is missing the {{tool}} tool or its distribution files",
+    "before": "Release katalogen saknas {{tool}} Verktyg eller dess distributionsfiler",
+    "after": "Verktyget {{tool}} eller dess distributionsfiler saknas i utgåvekatalogen"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.helpLiteInstaller",
+    "source": "Also compile the lite installer that downloads tools on demand",
+    "before": "Kompilera också den lite installatör som laddar ner verktyg på efterfrågan",
+    "after": "Kompilera även lite-installationsprogrammet som hämtar verktyg vid behov"
+  },
+  {
+    "component": "dev",
+    "key": ".package_windows_release.helpIscc",
+    "source": "Path to the Inno Setup compiler",
+    "before": "Vägen till Inno Setup Compiler",
+    "after": "Sökväg till Inno Setup-kompilatorn"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.description",
+    "source": "Generate 3×3 keyframe sheets for videos",
+    "before": "Generera 3×3 keyframe-ark för videor",
+    "after": "Skapa 3×3-ark med nyckelbildrutor för videor"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.helpDiskCheckSecs",
+    "source": "Seconds between free-space rechecks while running; 0 checks on every item",
+    "before": "Sekunder mellan fri-space rechecks medan du kör; 0 kontrollerar varje objekt",
+    "after": "Sekunder mellan nya kontroller av ledigt utrymme under körningen. 0 kontrollerar varje objekt."
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.helpAsset",
+    "source": "Only capture the given asset ids, bypassing source and batch filters. For fixing a few failed items without rerunning a whole source's queue",
+    "before": "Fånga bara de givna tillgångsiderna, kringgå käll- och batchfilter. För att fixa några misslyckade objekt utan att köra en hel källas kö",
+    "after": "Fånga bara angivna tillgångs-ID:n och gå förbi käll- och omgångsfiltren. För att rätta några misslyckade objekt utan att köra om hela källans kö."
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.badArguments",
+    "source": "workers must be greater than 0, frames at least 2, and limit not negative",
+    "before": "arbetstagare måste vara större än 0, ramar minst 2 och begränsa inte negativa",
+    "after": "antalet arbetare måste vara större än 0, antalet bildrutor minst 2 och gränsen inte negativ"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logMeteredAllowed",
+    "source": "Metered sources explicitly allowed",
+    "before": "Metered källor explicit tillåtna",
+    "after": "Debiterade källor uttryckligen tillåtna"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logJunkCheck",
+    "source": "Junk check: {{isolated}} isolated, {{review}} awaiting review",
+    "before": "Skräp check: {{isolated}} isolerad, {{review}} Väntar på recension",
+    "after": "Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logPending",
+    "source": "{{total}} videos to process workers={{workers}} frames={{frames}} log={{path}}",
+    "before": "{{total}} videor för att bearbeta arbetstagare ={{workers}} Frames={{frames}} Log={{path}}",
+    "after": "{{total}} videor att bearbeta, arbetare={{workers}} bildrutor={{frames}} logg={{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logNothing",
+    "source": "Nothing to process; probe may need to run first",
+    "before": "Inget att bearbeta; sond kan behöva springa först",
+    "after": "Inget att bearbeta. Förkontrollen kan behöva köras först."
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logFailed",
+    "source": "[fail] asset {{asset}} {{reason}} {{path}}",
+    "before": "[misslyckas] tillgång {{asset}} {{reason}} {{path}}",
+    "after": "[fel] tillgång {{asset}} {{reason}} {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logProgress",
+    "source": "{{done}}/{{total}} failed {{failed}} existing {{existing}} remaining {{hours}} h",
+    "before": "{{done}}/{{total}} Misslyckades {{failed}} befintliga {{existing}} Återstående {{hours}} h h h h h h h h h h h h h h h h h h h h h h",
+    "after": "{{done}}/{{total}} misslyckade {{failed}} befintliga {{existing}} återstår {{hours}} h"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logStop",
+    "source": "[stop] {{reason}}",
+    "before": "[Sluta stoppa] {{reason}}",
+    "after": "[stopp] {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logDone",
+    "source": "Done {{done}}, failed {{failed}}, existing {{existing}}, took {{hours}} h",
+    "before": "Done {{done}}, misslyckades {{failed}}befintliga {{existing}}tog {{hours}} h h h h h h h h h h h h h h h h h h h h h h",
+    "after": "Klart {{done}}, misslyckade {{failed}}, befintliga {{existing}}, tog {{hours}} h"
+  },
+  {
+    "component": "dev",
+    "key": ".sheets.logFailureReasons",
+    "source": "Failure reasons: {{reasons}}",
+    "before": "Misslyckande skäl: {{reasons}}",
+    "after": "Orsaker till fel: {{reasons}}"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.helpDiskCheckSecs",
+    "source": "Seconds between free-space rechecks while running; 0 checks on every item",
+    "before": "Sekunder mellan fri-space rechecks medan du kör; 0 kontrollerar varje objekt",
+    "after": "Sekunder mellan nya kontroller av ledigt utrymme under körningen. 0 kontrollerar varje objekt."
+  },
+  {
+    "component": "dev",
+    "key": ".probe.helpRedo",
+    "source": "Also re-probe recorded but invalid durations: zero=0 (soft failure), failed=-1 (hard failure), all=both",
+    "before": "Även re-probe inspelade men ogiltiga varaktigheter: noll = 0 (mjukt fel), misslyckades =-1 (hårt misslyckande), allt = båda",
+    "after": "Mät även registrerade men ogiltiga längder på nytt. zero=0 (mjukt fel), failed=-1 (hårt fel), all=båda."
+  },
+  {
+    "component": "dev",
+    "key": ".probe.badArguments",
+    "source": "workers must be greater than 0; interval/limit cannot be negative",
+    "before": "arbetstagare måste vara större än 0, intervall/gräns kan inte vara negativa",
+    "after": "antalet arbetare måste vara större än 0. Intervall och gräns får inte vara negativa."
+  },
+  {
+    "component": "dev",
+    "key": ".probe.badTimeout",
+    "source": "timeout must be greater than 0",
+    "before": "timeout måste vara större än 0",
+    "after": "tidsgränsen måste vara större än 0"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.logMeteredAllowed",
+    "source": "Metered sources explicitly allowed",
+    "before": "Metered källor explicit tillåtna",
+    "after": "Debiterade källor uttryckligen tillåtna"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.logPending",
+    "source": "{{total}} videos to process workers={{workers}} interval={{interval}}s log={{path}}",
+    "before": "{{total}} videor för att bearbeta arbetstagare ={{workers}} intervall={{interval}}s log={{path}}",
+    "after": "{{total}} videor att bearbeta, arbetare={{workers}} intervall={{interval}} s logg={{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.logProgress",
+    "source": "{{done}}/{{total}} failed {{failed}} {{rate}}/s remaining {{minutes}} min",
+    "before": "{{done}}/{{total}} Misslyckades {{failed}} {{rate}}/s återstående {{minutes}} Min min min min min",
+    "after": "{{done}}/{{total}} misslyckade {{failed}} {{rate}}/s återstår {{minutes}} min"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.logStop",
+    "source": "[stop] {{reason}}",
+    "before": "[Sluta stoppa] {{reason}}",
+    "after": "[stopp] {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.logDone",
+    "source": "Done {{done}}, failed {{failed}}, took {{minutes}} min",
+    "before": "Done {{done}}, misslyckades {{failed}}tog {{minutes}} Min min min min min",
+    "after": "Klart {{done}}, misslyckade {{failed}}, tog {{minutes}} min"
+  },
+  {
+    "component": "dev",
+    "key": ".probe.logJunkCheck",
+    "source": "Junk check: {{isolated}} isolated, {{review}} awaiting review",
+    "before": "Skräp check: {{isolated}} isolerad, {{review}} Väntar på recension",
+    "after": "Skräpkontroll: {{isolated}} isolerade, {{review}} väntar på granskning"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.unknownPage",
+    "source": "{{query}}: unknown page shape, HTTP {{status}}",
+    "before": "{{query}}Okänd sidoform, HTTP {{status}}",
+    "after": "{{query}}: okänd sidstruktur, HTTP {{status}}"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.description",
+    "source": "Match Latin-named performers and creators to babepedia",
+    "before": "Match latinska namngivna artister och skapare till babepedia",
+    "after": "Matcha medverkande och skapare med latinska namn mot babepedia"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.helpDelay",
+    "source": "Seconds between requests; 1.8 s alongside other probes got 429 from Cloudflare",
+    "before": "Sekunder mellan förfrågningar; 1,8 s tillsammans med andra sonder fick 429 från Cloudflare",
+    "after": "Sekunder mellan begäranden. 1,8 s tillsammans med andra kontroller gav 429 från Cloudflare."
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.helpResume",
+    "source": "Skip rows already settled in the CSV; rate-limited rows are retried",
+    "before": "Hoppa över rader som redan bosatte sig i CSV; räntebegränsade rader hämtas",
+    "after": "Hoppa över rader som redan avgjorts i CSV-filen. Rader med frekvensbegränsning försöks igen."
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.started",
+    "source": "{{todo}} Latin-named people to check ({{checked}} already checked), {{delay}}s apart",
+    "before": "{{todo}} latinska namn personer att kontrollera ({{checked}} redan kontrollerat), {{delay}}s apart",
+    "after": "{{todo}} personer med latinska namn att kontrollera ({{checked}} redan kontrollerade), med {{delay}} s mellanrum"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.matched",
+    "source": "[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (spelling {{variant}}, overlap {{overlap}}, {{videos}} videos)",
+    "before": "[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (Springling) {{variant}}Överlappning {{overlap}}, {{videos}} videor)",
+    "after": "[{{index}}/{{total}}] {{verdict}} {{name}} -> {{found}} (stavning {{variant}}, överlappning {{overlap}}, {{videos}} videor)"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.rateLimited",
+    "source": "[{{index}}/{{total}}] rate-limited, not found: {{name}}",
+    "before": "[{{index}}/{{total}}] räntebegränsad, inte hittad: {{name}}",
+    "after": "[{{index}}/{{total}}] frekvensbegränsad, inte hittad: {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.candidateCsv",
+    "source": "Candidate CSV → {{path}}",
+    "before": "Kandidat CSV {{path}}",
+    "after": "CSV-fil med kandidater → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.notTruth",
+    "source": "These are candidates, not facts: matches still need review before writing the database or downloading avatars.",
+    "before": "Det här är kandidater, inte fakta: matcher behöver fortfarande granskas innan du skriver databasen eller laddar ner avatarer.",
+    "after": "Dessa är kandidater som fortfarande behöver granskas innan databasen skrivs eller avatarer hämtas."
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.verdictMatched",
+    "source": "Matched",
+    "before": "Matched",
+    "after": "Matchad"
+  },
+  {
+    "component": "dev",
+    "key": ".match_babepedia_creators.verdictNeedsReview",
+    "source": "Needs review",
+    "before": "Behovsrecension",
+    "after": "Behöver granskas"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.description",
+    "source": "Search worklist and candidate merge for videos without a code",
+    "before": "Sök arbetslista och kandidat slås samman för videor utan en kod",
+    "after": "Söklista och sammanslagning av kandidater för videor utan kod"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.helpWorklist",
+    "source": "Build the online identification worklist",
+    "before": "Bygg online-identifieringsarbetslista",
+    "after": "Bygg listan för identifiering på nätet"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.helpRoot",
+    "source": "Directory prefix as stored in the database, e.g. B:\\xxr\\0208 (23)",
+    "before": "Katalogprefix som lagras i databasen, t.ex. B: xxxr\\0208 (23)",
+    "after": "Katalogprefix som lagrats i databasen, till exempel B:\\xxr\\0208 (23)"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.helpSparseOnly",
+    "source": "Only list those with the least metadata (no creator / title / label / series / performers)",
+    "before": "Lista bara de med minst metadata (ingen skapare/titel/serie/artister)",
+    "after": "Lista bara dem med minst metadata (ingen skapare, titel, etikett, serie eller medverkande)"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.helpIngest",
+    "source": "Merge checked results into field candidates",
+    "before": "Sammanslagna kontrollerade resultat i fältkandidater",
+    "after": "Slå samman kontrollerade resultat till fältkandidater"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.worklistWritten",
+    "source": "{{count}} to identify → {{path}}",
+    "before": "{{count}} För att identifiera → {{path}}",
+    "after": "{{count}} att identifiera → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.hasImage",
+    "source": "image",
+    "before": "bild bild bild bild bild bild bild bild",
+    "after": "bild"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.performerHint",
+    "source": " performer hint={{guess}}",
+    "before": " artist hint={{guess}}",
+    "after": " ledtråd till medverkande={{guess}}"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.moreInCsv",
+    "source": "  … {{count}} more in the CSV",
+    "before": "  … {{count}} Mer i CSV",
+    "after": "  … {{count}} till i CSV-filen"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.ingested",
+    "source": "Merged {{applied}} candidates, skipped {{skipped}}, {{groups}} candidate groups → {{path}}",
+    "before": "Sammanslagna {{applied}} kandidater, hoppade över {{skipped}}, {{groups}} kandidatgrupper {{path}}",
+    "after": "Slog samman {{applied}} kandidater, hoppade över {{skipped}}, {{groups}} kandidatgrupper → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".identify_resources.reviewHint",
+    "source": "Check each one under Metadata fields on /review; only approved ones are written.",
+    "before": "Kontrollera var och en under Metadata-fälten på /review; endast godkända är skrivna.",
+    "after": "Kontrollera var och en under Metadatafält på /review. Bara godkända poster skrivs."
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.evidence",
+    "source": "On {{code}}, {{keep_source}} and {{alias_source}} list the same people; only this one spelling differs",
+    "before": "På {{code}}, {{keep_source}} och {{alias_source}} lista samma personer; endast denna stavning skiljer sig åt",
+    "after": "För {{code}} listar {{keep_source}} och {{alias_source}} samma personer. Bara den här stavningen skiljer sig."
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.description",
+    "source": "Add another stage name of the same performer from review candidates as an alias",
+    "before": "Lägg till ett annat scennamn på samma artist från granskningskandidater som ett alias",
+    "after": "Lägg till ett annat artistnamn för samma medverkande som alias från granskningskandidaterna"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.helpCandidateRoot",
+    "source": "Review candidate directory; defaults to this device's usual location",
+    "before": "Granska kandidatkatalogen; standarder för den här enhetens vanliga plats",
+    "after": "Katalog med granskningskandidater. Standard är enhetens vanliga plats."
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.found",
+    "source": "{{count}} aliases to add, review CSV: {{path}}",
+    "before": "{{count}} alias att lägga till, granska CSV: {{path}}",
+    "after": "{{count}} alias att lägga till, CSV-fil för granskning: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.row",
+    "source": "    {{alias}} ({{alias_source}}) -> entity {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}",
+    "before": "    {{alias}} ({{alias_source}}) -> Entitet {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}",
+    "after": "    {{alias}} ({{alias_source}}) -> entitet {{keep_id}} {{keep_name}} ({{keep_source}})  {{evidence}}"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.contested",
+    "source": "  For review: {{alias}} is claimed by several entities; none written",
+    "before": "  För granskning: {{alias}} hävdas av flera enheter; ingen skriftlig",
+    "after": "  För granskning: flera entiteter gör anspråk på {{alias}}. Inget skrevs."
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.dryRun",
+    "source": "  Database not written (add --apply --backup to write)",
+    "before": "  Databasen skrevs inte (lägg till --apply --backup för att köra)",
+    "after": "  Databasen skrevs inte (lägg till --apply --backup för att skriva)"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.backedUp",
+    "source": "  Backed up to {{path}}",
+    "before": "  Backed up för att {{path}}",
+    "after": "  Säkerhetskopierade till {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.written",
+    "source": "  Added {{count}} aliases",
+    "before": "  Tillagd {{count}} alias",
+    "after": "  Lade till {{count}} alias"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.countEntities",
+    "source": "performer entities",
+    "before": "performerentities",
+    "after": "entiteter för medverkande"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.countAliases",
+    "source": "performer aliases",
+    "before": "artist alias",
+    "after": "entiteter för medverkande"
+  },
+  {
+    "component": "dev",
+    "key": ".link_performer_name_variants.foreignKeyViolations",
+    "source": "  foreign_key_check violations: {{count}}",
+    "before": "  Utländska_key_check kränkningar: {{count}}",
+    "after": "  avvikelser i foreign_key_check: {{count}}"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.description",
+    "source": "Build visual style boards across each creator's videos",
+    "before": "Bygg visuell stil brädor över varje skapare videor",
+    "after": "Bygg visuella stilöversikter från varje skapares videor"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.helpDiskCheckSecs",
+    "source": "Seconds between free-space rechecks while running; 0 checks on every item",
+    "before": "Sekunder mellan fri-space rechecks medan du kör; 0 kontrollerar varje objekt",
+    "after": "Sekunder mellan nya kontroller av ledigt utrymme under körningen. 0 kontrollerar varje objekt."
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.pending",
+    "source": "{{count}} creators to board; {{workers}} workers",
+    "before": "{{count}} Skapare till styrelse; {{workers}} arbetare",
+    "after": "{{count}} skapare att skapa översikter för, {{workers}} arbetare"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.progress",
+    "source": "  {{index}}/{{total}} frames, {{captured}} captured, {{rate}} frames/min",
+    "before": "  {{index}}/{{total}} ramar, {{captured}} fångad, {{rate}} ramar/min",
+    "after": "  {{index}}/{{total}} bildrutor, {{captured}} hämtade, {{rate}} bildrutor/min"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.cachedNoBoards",
+    "source": "{{count}} frames cached, no boards built; rerun after freeing disk space to resume.",
+    "before": "{{count}} ramar cachade, inga brädor byggda; rerun efter frigöring disk utrymme att återuppta.",
+    "after": "{{count}} bildrutor cachade, inga översikter byggda. Frigör diskutrymme och kör igen för att fortsätta."
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.tooFewFrames",
+    "source": "  {{rank}}. {{creator}} only {{frames}} usable frames, skipped",
+    "before": "  {{rank}}. {{creator}} endast endast endast {{frames}} användbara ramar, skipped",
+    "after": "  {{rank}}. {{creator}} bara {{frames}} användbara bildrutor, hoppades över"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.videoBoard",
+    "source": "  {{rank}}. {{creator}} videos {{videos}} frames {{frames}} → {{name}}",
+    "before": "  {{rank}}. {{creator}} videor {{videos}} Frames {{frames}} → {{name}}",
+    "after": "  {{rank}}. {{creator}} videor {{videos}} bildrutor {{frames}} → {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.made",
+    "source": "Built {{count}} → {{path}}",
+    "before": "Byggd {{count}} → {{path}}",
+    "after": "Byggde {{count}} → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.ranked",
+    "source": "{{count}} creators can be boarded, covering {{videos}} untagged videos",
+    "before": "{{count}} Skapare kan gå ombord, täcker {{videos}} Untagged Videos",
+    "after": "{{count}} skapare kan få översikter som täcker {{videos}} otaggade videor"
+  },
+  {
+    "component": "dev",
+    "key": ".creator_boards.snapshotBoard",
+    "source": "  {{rank}}. {{creator}} videos {{videos}} sampled {{sampled}} → {{name}}",
+    "before": "  {{rank}}. {{creator}} videor {{videos}} Provtagning {{sampled}} → {{name}}",
+    "after": "  {{rank}}. {{creator}} videor {{videos}} samplade {{sampled}} → {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.assetMismatch",
+    "source": "GitGud mirror files do not match the release manifest",
+    "before": "GitGud spegelfiler matchar inte släpp manifestet",
+    "after": "GitGud-speglingsfilerna stämmer inte med utgåvans manifest"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.assetDigestMismatch",
+    "source": "SHA-256 of a GitGud mirror file does not match",
+    "before": "SHA-256 av en GitGud spegelfil matchar inte",
+    "after": "SHA-256 för en GitGud-speglingsfil stämmer inte"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.mirrorNeedsTag",
+    "source": "The GitGud mirror needs an explicit version tag",
+    "before": "GitGud spegel behöver en explicit version tag",
+    "after": "GitGud-spegeln kräver en uttrycklig versionstagg"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.projectUrlUnsafe",
+    "source": "The GitGud project must use an HTTPS URL without credentials",
+    "before": "GitGud-projektet måste använda en HTTPS-adress utan referenser",
+    "after": "GitGud-projektet måste använda en HTTPS-URL utan inloggningsuppgifter"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.packageConflict",
+    "source": "GitGud already has a package file with this name but different content; keeping the original: {{name}}",
+    "before": "GitGud har redan en paketfil med detta namn men annat innehåll; att hålla originalet: {{name}}",
+    "after": "GitGud har redan en paketfil med detta namn men annat innehåll. Behåller originalet: {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.packagesNotRegistered",
+    "source": "Not all GitGud package files are registered; not creating the Release",
+    "before": "Inte alla GitGud-paketfiler är registrerade; inte skapa Släpp",
+    "after": "Alla GitGud-paketfiler är inte registrerade. Skapar ingen utgåva."
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.releaseNeedsTagAndSha",
+    "source": "A Release needs an explicit version tag and a full commit SHA",
+    "before": "En release behöver en explicit versionslapp och en full begå SHA",
+    "after": "En utgåva kräver en uttrycklig versionstagg och fullständig SHA för incheckningen"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.tagMismatch",
+    "source": "The tag does not point to the accepted commit",
+    "before": "taggen pekar inte på den accepterade begåvningen",
+    "after": "Taggen pekar inte på den godkända incheckningen"
+  },
+  {
+    "component": "dev",
+    "key": ".publish_gitlab_release.notesMissing",
+    "source": "Release notes are missing",
+    "before": "Släpp anteckningar saknas",
+    "after": "Utgåveanteckningar saknas"
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.description",
+    "source": "Incrementally collect and analyze Firefox, Zen, Chrome and Safari browsing history",
+    "before": "Incrementally samla in och analysera Firefox, Zen, Chrome och Safari surf historia",
+    "after": "Samla in och analysera webbhistorik från Firefox, Zen, Chrome och Safari stegvis"
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.helpSince",
+    "source": "Only analyze records after this ISO time",
+    "before": "Analysera endast rekord efter denna ISO-tid",
+    "after": "Analysera bara poster efter den här ISO-tiden"
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.helpTakeout",
+    "source": "Import this Google Takeout ZIP; repeatable",
+    "before": "Importera denna Google Takeout ZIP; repeterbar",
+    "after": "Importera den här Google Takeout-ZIP-filen. Kan upprepas."
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.helpSource",
+    "source": "Add this browser database; repeatable",
+    "before": "Lägg till den här webbläsarens databas; repeterbar",
+    "after": "Lägg till den här webbläsardatabasen. Kan upprepas."
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.sourceMissing",
+    "source": "Browsing history database not found: {{path}}",
+    "before": "Webbläsardatabasen hittades inte: {{path}}",
+    "after": "Webbhistorikens databas hittades inte: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.takeoutMissing",
+    "source": "Takeout not found: {{path}}",
+    "before": "Takeout hittade inte: {{path}}",
+    "after": "Takeout hittades inte: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".taste_history.storeMissing",
+    "source": "History store not found: {{path}}",
+    "before": "Historik butik hittade inte: {{path}}",
+    "after": "Historiklagret hittades inte: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.stopped",
+    "source": "{{count}} in a row not found, stopping: the site is probably cooling down or the network dropped; rerun the same command later to continue",
+    "before": "{{count}} i en rad som inte hittats, stoppar: webbplatsen är förmodligen kylning eller nätverket tappade; kör samma kommando senare för att fortsätta",
+    "after": "{{count}} i följd hittades inte. Stoppar: webbplatsen behöver troligen en paus eller så bröts nätverksanslutningen. Kör samma kommando senare för att fortsätta."
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.stoppedAt",
+    "source": "Stopped at",
+    "before": "Stoppad på",
+    "after": "Stoppade vid"
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.description",
+    "source": "Fill in metadata for every actress in the library now, running the actress profile follow-up one by one instead of waiting for processing slots.",
+    "before": "Fyll i metadata för varje skådespelerska i biblioteket nu, kör skådespelerskan profil uppföljning en efter en i stället för att vänta på bearbetningsplatser.",
+    "after": "Komplettera nu metadata för varje skådespelerska i biblioteket genom att följa upp profilerna en i taget i stället för att vänta på bearbetningsplatser."
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.helpLimit",
+    "source": "At most this many actresses in this run",
+    "before": "I de flesta fall många skådespelerskor i denna körning",
+    "after": "Högst så många skådespelerskor i den här körningen"
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.backup",
+    "source": "Backup: {{path}}",
+    "before": "Backup: {{path}}",
+    "after": "Säkerhetskopia: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.batch",
+    "source": "Batch: {{source}}@{{run_id}}; verdicts: {{path}}",
+    "before": "Batch: {{source}}@{{run_id}}; domar: {{path}}",
+    "after": "Omgång: {{source}}@{{run_id}}; beslut: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".run_performer_profiles.integrity",
+    "source": "integrity_check: {{integrity}}; foreign key violations: {{violations}}",
+    "before": "Integrity_check: {{integrity}}Utländska nyckelöverträdelser: {{violations}}",
+    "after": "integrity_check: {{integrity}}; avvikelser i främmande nycklar: {{violations}}"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.description",
+    "source": "Rename retired tags to their canonical names and delete withdrawn broad buckets",
+    "before": "Rename pensionerade taggar till sina kanoniska namn och ta bort uttagna breda hinkar",
+    "after": "Byt namn på utgångna taggar till deras kanoniska namn och ta bort återkallade breda kategorier"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.summary",
+    "source": "{{names}} retired names, {{total}} tags to change; {{kept}} source wordings kept",
+    "before": "{{names}} pensionerade namn, {{total}} taggar för att ändra; {{kept}} Källa ordalydelser hålls",
+    "after": "{{names}} utgångna namn, {{total}} taggar att ändra, {{kept}} källformuleringar behålls"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.renameRow",
+    "source": "  {{old}} → {{new}}: change {{assets}}, merge {{merged}}, entity {{entity}}",
+    "before": "  {{old}} → {{new}}Förändring {{assets}}, sammanfoga {{merged}}Entity {{entity}}",
+    "after": "  {{old}} → {{new}}: ändra {{assets}}, slå samman {{merged}}, entitet {{entity}}"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.dropRow",
+    "source": "  {{old}} withdrawn: delete {{assets}}, entity {{entity}}",
+    "before": "  {{old}} Återtagen: radera {{assets}}Entity {{entity}}",
+    "after": "  {{old}} återkallad: radera {{assets}}, entitet {{entity}}"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.written",
+    "source": "Written: {{tags}} tags changed, {{dropped}} duplicate or withdrawn removed, {{entities}} entities touched",
+    "before": "Skriftligt: {{tags}} taggar ändrade, {{dropped}} duplicera eller dras tillbaka bort, {{entities}} Entiteter berörda",
+    "after": "Skrev: {{tags}} taggar ändrade, {{dropped}} dubbletter eller återkallade borttagna, {{entities}} entiteter berörda"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.counts",
+    "source": "  tags {{tags_before}} → {{tags_after}}, entities {{entities_before}} → {{entities_after}}",
+    "before": "  taggar {{tags_before}} → {{tags_after}}Entities {{entities_before}} → {{entities_after}}",
+    "after": "  taggar {{tags_before}} → {{tags_after}}, entiteter {{entities_before}} → {{entities_after}}"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.selfCheck",
+    "source": "  Self-check: integrity_check={{integrity}}, {{violations}} foreign key violations",
+    "before": "  Självkontroll: Integrity_check={{integrity}}, {{violations}} Utländska viktiga kränkningar",
+    "after": "  Självkontroll: integrity_check={{integrity}}, {{violations}} avvikelser i främmande nycklar"
+  },
+  {
+    "component": "dev",
+    "key": ".rename_retired_tags.reviewCsv",
+    "source": "Review CSV → {{path}}",
+    "before": "Granska CSV {{path}}",
+    "after": "CSV-fil för granskning → {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.description",
+    "source": "Find which dead links are only moved by a site restructure while the page still exists.",
+    "before": "Hitta vilka döda länkar som bara flyttas av en webbplats omstrukturering medan sidan fortfarande finns.",
+    "after": "Hitta döda länkar där sidan fortfarande finns men har flyttats vid en omstrukturering av webbplatsen"
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.helpDb",
+    "source": "Database path",
+    "before": "Databasväg",
+    "after": "Databassökväg"
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.helpDeadList",
+    "source": "entity-link-check CSV; only rows with status 404/410 are processed",
+    "before": "Entity-link-check CSV; endast rader med status 404/410 behandlas",
+    "after": "CSV-fil från entity-link-check. Bara rader med status 404/410 behandlas."
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.pending",
+    "source": "{{count}} 404 links to recheck",
+    "before": "{{count}} 404 länkar till recheck",
+    "after": "{{count}} 404-länkar att kontrollera igen"
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.moved",
+    "source": "moved",
+    "before": "Förflyttad",
+    "after": "Flyttad"
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.gone",
+    "source": "really gone",
+    "before": "riktigt borta",
+    "after": "Verkligen borta"
+  },
+  {
+    "component": "dev",
+    "key": ".rediscover_entity_links.noJapaneseName",
+    "source": "No name usable on Japanese sites",
+    "before": "Inget namn användbart på japanska webbplatser",
+    "after": "Inget namn som kan användas på japanska webbplatser"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.description",
+    "source": "Clean up old database backups `{{pattern}}`. Lists the plan by default; deletes only with `--apply`.",
+    "before": "Rengör upp gamla databas säkerhetskopior `{{pattern}}`listar planen som standard; raderar endast med `--apply`.",
+    "after": "Rensa gamla databassäkerhetskopior enligt `{{pattern}}`. Som standard listas planen. Raderar bara med `--apply`."
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.helpDb",
+    "source": "Current database path",
+    "before": "Nuvarande databasväg",
+    "after": "Sökväg till aktuell databas"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.helpOrganize",
+    "source": "Clean up organize backups instead; takes a generated directory, defaults to the current configuration",
+    "before": "Rengör upp organisera säkerhetskopior istället; tar en genererad katalog, standarder till den aktuella konfigurationen",
+    "after": "Rensa säkerhetskopior från organisering i stället. Tar en genererad katalog och använder aktuell konfiguration som standard."
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.helpKeep",
+    "source": "Number of most recent backups kept regardless of age",
+    "before": "Antal senaste säkerhetskopior hålls oavsett ålder",
+    "after": "Antal av de senaste säkerhetskopiorna som behålls oavsett ålder"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.helpMinAge",
+    "source": "Backups younger than this many hours are always kept",
+    "before": "Säkerhetskopior yngre än så många timmar hålls alltid",
+    "after": "Säkerhetskopior yngre än så här många timmar behålls alltid"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.helpApply",
+    "source": "Actually delete; by default only print the plan",
+    "before": "Ta bort; som standard skriv bara ut planen",
+    "after": "Radera faktiskt. Som standard skrivs bara planen ut."
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.helpJson",
+    "source": "Machine-readable output",
+    "before": "Maskinläsbar utgång",
+    "after": "Maskinläsbara utdata"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.keepRow",
+    "source": "Keep  {{name}}",
+    "before": "Håll  {{name}}",
+    "after": "Behåll  {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.orphanRow",
+    "source": "{{verb}}  {{name}} (main file already gone)",
+    "before": "{{verb}}  {{name}} (Huvudfil redan borta)",
+    "after": "{{verb}}  {{name}} (huvudfilen är redan borta)"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.summary",
+    "source": "{{verb}} {{count}} backups and {{orphans}} orphaned side files, about {{size}} MB",
+    "before": "{{verb}} {{count}} backups och {{orphans}} föräldralösa sidofiler, om {{size}} MB",
+    "after": "{{verb}} {{count}} säkerhetskopior och {{orphans}} föräldralösa sidofiler, cirka {{size}} MB"
+  },
+  {
+    "component": "dev",
+    "key": ".prune_ledger_backups.refused",
+    "source": "Cleanup refused: {{reason}}",
+    "before": "Rengöring vägrade: {{reason}}",
+    "after": "Rensningen nekades: {{reason}}"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.dropReason",
+    "source": "Same entity already has #{{keeper}} pointing to {{url}}",
+    "before": "Samma enhet har redan #{{keeper}} pekar på {{url}}",
+    "after": "Samma entitet har redan #{{keeper}} som pekar på {{url}}"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.description",
+    "source": "Collapse renamed sites in `entity_link` onto one host so no two spellings remain.",
+    "before": "Collapse bytte namn på webbplatser i `entity_link` på en värd så inga två stavningar kvar.",
+    "after": "Samla omdöpta webbplatser i `entity_link` på en värd så att inga dubbla stavningar återstår."
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.helpBackup",
+    "source": "Where to put the SQLite backup before writing",
+    "before": "Var ska man sätta SQLite backup innan du skriver",
+    "after": "Plats för SQLite-säkerhetskopian före skrivning"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.backedUp",
+    "source": "Backed up: {{path}}",
+    "before": "Backed up: {{path}}",
+    "after": "Säkerhetskopierade: {{path}}"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.rewritten",
+    "source": "rewritten",
+    "before": "omskriven",
+    "after": "omskrivna"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.dropped",
+    "source": "deleted",
+    "before": "borttagen",
+    "after": "borttagna"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.linksAfter",
+    "source": "entity_link after writing",
+    "before": "Entity_link efter att ha skrivit",
+    "after": "entity_link efter skrivning"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.difference",
+    "source": "difference",
+    "before": "skillnad skillnad",
+    "after": "skillnad"
+  },
+  {
+    "component": "dev",
+    "key": ".normalize_link_hosts.unexpected",
+    "source": "[warn] Difference, leftovers, integrity or foreign keys are not as expected; check by hand",
+    "before": "[Varning] Skillnad, rester, integritet eller utländska nycklar är inte som förväntat; kontrollera för hand",
+    "after": "[varning] Skillnad, rester, integritet eller främmande nycklar stämmer inte med förväntningarna. Kontrollera manuellt."
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.invalidPath",
+    "source": "Invalid FFmpeg artifact path: {{name}}",
+    "before": "Ogiltig FFmpeg artefakt väg: {{name}}",
+    "after": "Ogiltig sökväg för FFmpeg-artefakt: {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.fileMissing",
+    "source": "FFmpeg artifact file missing or outside the directory: {{name}}",
+    "before": "FFmpeg artefakt fil saknas eller utanför katalogen: {{name}}",
+    "after": "FFmpeg-artefaktfilen saknas eller ligger utanför katalogen: {{name}}"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.platformMismatch",
+    "source": "macOS media tool platform or architecture does not match",
+    "before": "macOS media tool plattform eller arkitektur matchar inte",
+    "after": "Plattformen eller arkitekturen för medieverktyget stämmer inte med macOS"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.licenseMissing",
+    "source": "The FFmpeg manifest lacks a version or the GPL license notice",
+    "before": "FFmpeg manifest saknar en version eller GPL licensmeddelande",
+    "after": "FFmpeg-manifestet saknar version eller GPL-licensmeddelande"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.sourcesMissing",
+    "source": "The FFmpeg manifest lacks complete source origins",
+    "before": "FFmpeg-manifestet saknar fullständig ursprung från källan",
+    "after": "FFmpeg-manifestet saknar fullständiga källursprung"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.sourceUnpinned",
+    "source": "An FFmpeg source origin lacks a pinned revision or hash",
+    "before": "En FFmpeg ursprung saknar en fast revidering eller hash",
+    "after": "Ett FFmpeg-källursprung saknar låst revision eller hashvärde"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.archiveNameMismatch",
+    "source": "The media tool's corresponding source archive name does not match",
+    "before": "Medieverktygets motsvarande källarkivnamn matchar inte",
+    "after": "Namnet på medieverktygets motsvarande källarkiv stämmer inte"
+  },
+  {
+    "component": "dev",
+    "key": ".media_tool_bundle.description",
+    "source": "Verify and copy the Windows media tools and their corresponding source artifacts.",
+    "before": "Kontrollera och kopiera Windows-medieverktygen och deras motsvarande källkonstefakter.",
+    "after": "Verifiera och kopiera Windows medieverktyg och deras motsvarande källartefakter."
+  },
+  {
+    "component": "dev",
+    "key": ".npm_ci.description",
+    "source": "Install the locked npm dependencies, retrying a few times only on clear transient download errors.",
+    "before": "Installera de låsta npm-beroendena, retrying några gånger bara på tydliga övergående nedladdningsfel.",
+    "after": "Installera de låsta npm-beroendena. Försök bara igen några gånger vid tydligt tillfälliga nedladdningsfel."
+  },
+  {
+    "component": "dev",
+    "key": ".npm_ci.retrying",
+    "source": "npm dependency download interrupted; retrying with the verified cache kept: {{attempt}}/3",
+    "before": "npm beroende nedladdning avbruten; försöka med den verifierade cache hålls: {{attempt}}/3",
+    "after": "Nedladdningen av npm-beroenden avbröts. Försöker igen med den verifierade cachen kvar: {{attempt}}/3"
+  },
+  {
+    "component": "dev",
+    "key": ".npm_audit.description",
+    "source": "Judge the npm audit by vulnerability severity, backing off and retrying only on transient network errors.",
+    "before": "Döm npm-revisionen genom sårbarhetsstörning, backa av och försöka endast på övergående nätverksfel.",
+    "after": "Bedöm npm-granskningen efter sårbarheternas allvarlighetsgrad. Vänta och försök igen bara vid tillfälliga nätverksfel."
+  },
+  {
+    "component": "dev",
+    "key": ".npm_audit.timedOut",
+    "source": "npm audit timed out (attempt {{attempt}})",
+    "before": "npm revision timed out (försök {{attempt}})",
+    "after": "npm-granskningen överskred tidsgränsen (försök {{attempt}})"
+  },
+  {
+    "component": "dev",
+    "key": ".generate_brand_assets.smallOnlyHelp",
+    "source": "source is an already generated 1024 square peach-logo.png; only re-render the small images",
+    "before": "källa är en redan genererad 1024 kvadrat persika-logo.png; endast återge de små bilderna",
+    "after": "källan är en redan skapad kvadratisk peach-logo.png på 1024 pixlar. Återge bara de små bilderna."
+  },
+  {
+    "component": "dev",
+    "key": ".machine_lock.waitHelp",
+    "source": "Maximum seconds to wait; within the CI job time limit this is enough for one full local run",
+    "before": "Maximala sekunder att vänta; inom CI arbetstidsgränsen är detta tillräckligt för en full lokal körning",
+    "after": "Högsta antal sekunder att vänta. Inom CI-jobbets tidsgräns räcker detta för en fullständig lokal körning."
+  },
+  {
+    "component": "dev",
+    "key": ".machine_lock.commandMissing",
+    "source": "No command to run",
+    "before": "Inget kommando att springa",
+    "after": "Inget kommando att köra"
+  },
+  {
+    "component": "dev",
+    "key": ".commit_subject.badForm",
+    "source": "Commit subject \"{{subject}}\" must be type(scope): description, e.g. {{example}}",
+    "before": "Kommit subjekt \"{{subject}}\"Var typ(scope): beskrivning, t.ex. {{example}}",
+    "after": "Incheckningens ämnesrad ”{{subject}}” måste vara type(scope): description, till exempel {{example}}"
+  },
+  {
+    "component": "dev",
+    "key": ".commit_subject.unknownType",
+    "source": "Commit subject \"{{subject}}\" uses type \"{{type}}\", which is not in the list. Allowed: {{allowed}}",
+    "before": "Kommit subjekt \"{{subject}}\"Använder typ\"{{type}}\"Det som inte finns i listan. Tillåts: {{allowed}}",
+    "after": "Incheckningens ämnesrad ”{{subject}}” använder typen ”{{type}}”, som inte finns i listan. Tillåtna: {{allowed}}"
+  },
+  {
+    "component": "dev",
+    "key": ".version_bump.gitFailed",
+    "source": "git {{command}} failed: {{error}}",
+    "before": "git {{command}} Misslyckades: {{error}}",
+    "after": "git {{command}} misslyckades: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".version_bump.readmeNoLinks",
+    "source": "{{name}}: no Release download links",
+    "before": "{{name}}Ingen Release download links",
+    "after": "{{name}}: inga nedladdningslänkar till utgåvan"
+  },
+  {
+    "component": "dev",
+    "key": ".version_bump.noCommits",
+    "source": "{{range}} has no commits; nothing to release",
+    "before": "{{range}} har inga förpliktelser; ingenting att släppa",
+    "after": "{{range}} har inga incheckningar. Inget att ge ut."
+  },
+  {
+    "component": "dev",
+    "key": ".version_bump.devOnly",
+    "source": "{{range}} only touches development files; the release would be the same as the previous tag",
+    "before": "{{range}} endast berör utvecklingsfiler; frisättningen skulle vara densamma som den tidigare taggen",
+    "after": "{{range}} berör bara utvecklingsfiler. Utgåvan skulle vara densamma som föregående tagg."
+  },
+  {
+    "component": "dev",
+    "key": ".render_star_history.description",
+    "source": "Render the light and dark cumulative star charts for the README from GitHub's daily star history.",
+    "before": "Gör de ljusa och mörka kumulativa stjärndiagrammen för README från GitHubs dagliga stjärnhistoria.",
+    "after": "Skapa ljusa och mörka kumulativa stjärndiagram för README från GitHubs dagliga stjärnhistorik."
+  },
+  {
+    "component": "dev",
+    "key": ".render_star_history.fetchFailed",
+    "source": "Could not read the star history: {{error}}",
+    "before": "Kunde inte läsa stjärnans historia: {{error}}",
+    "after": "Kunde inte läsa stjärnhistoriken: {{error}}"
+  },
+  {
+    "component": "dev",
+    "key": ".render_star_history.weekNotSevenDays",
+    "source": "The daily record for the week of {{week}} does not have 7 days",
+    "before": "Det dagliga rekordet för veckan av {{week}} inte har 7 dagar",
+    "after": "Dagsposten för veckan {{week}} har inte 7 dagar"
+  },
+  {
+    "component": "dev",
+    "key": ".render_star_history.empty",
+    "source": "The star history has no records; refusing to render an empty chart",
+    "before": "Stjärnhistorien har inga poster; vägrar att göra ett tomt diagram",
+    "after": "Stjärnhistoriken saknar poster. Vägrar skapa ett tomt diagram."
+  },
+  {
+    "component": "dev",
+    "key": ".render_star_history.historyFileHelp",
+    "source": "Read a saved API JSON file instead of calling the network",
+    "before": "Läs en sparad API JSON-fil istället för att ringa nätverket",
+    "after": "Läs en sparad JSON-fil från API:et i stället för att anropa nätverket"
+  },
+  {
+    "component": "dev",
+    "key": ".issue_intake.description",
+    "source": "Template check for external issues, so issues filed from the CLI or API end up like those filed with the web templates. Prints keep, close, type <type>, reopen <type>, or the node IDs of notice comments to minimize; the GitHub writes are done by .github/workflows/issue-intake.yml.",
+    "before": "Malla check för externa problem, så problem som lämnats in från CLI eller API hamnar som de som lämnats in med webbmallarna. Skrivningar håller, stänger, skriver <type>Återöppna <type>, eller nod-ID:n av meddelande kommentarer för att minimera; GitHub skriver görs av .github/workflows/issue-intake.yml.",
+    "after": "Mallkontroll för externa ärenden så att ärenden från CLI eller API hanteras som de från webbmallarna. Skriver ut keep, close, type <type>, reopen <type> eller nod-ID:n för informationskommentarer som ska minimeras. GitHub-skrivningarna görs av .github/workflows/issue-intake.yml."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_intake.eventHelp",
+    "source": "GitHub issues event payload file",
+    "before": "GitHub problem händelse payload fil",
+    "after": "Fil med GitHub-ärendehändelsens data"
+  },
+  {
+    "component": "dev",
+    "key": ".issue_intake.noticeIdsHelp",
+    "source": "Issue comment list file; prints, one per line, the notice comments to minimize",
+    "before": "Frågekommentarlista fil; utskrifter, en per rad, meddelandet kommenterar för att minimera",
+    "after": "Fil med ärendekommentarer. Skriver ut informationskommentarerna som ska minimeras, en per rad."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.repoHelp",
+    "source": "Target repository; defaults to GH_REPO",
+    "before": "Mållager; standarder till GH_REPO",
+    "after": "Målförråd. Standard är GH_REPO."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.dryRunHelp",
+    "source": "Only print the actions; make no GitHub writes",
+    "before": "Skriv bara ut handlingarna; gör ingen GitHub skriver",
+    "after": "Skriv bara ut åtgärderna. Gör inga skrivningar till GitHub."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.expireHelp",
+    "source": "Close status:needs-verification and status:needs-info issues that are past due without a reply from the author",
+    "before": "Nära status: Behovsverifiering och status: Behov-info-problem som är förbi utan svar från författaren",
+    "after": "Stäng förfallna ärenden med status:needs-verification och status:needs-info om författaren inte svarat"
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.releaseHelp",
+    "source": "Handle issues marked done by Completes lines in commits between this and the previous published release",
+    "before": "Hantera problem markerade av Completes-linjerna mellan detta och den tidigare publicerade utgåvan",
+    "after": "Hantera ärenden som markerats som klara med Completes-rader i incheckningar mellan den här och föregående publicerade utgåvan"
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.tagHelp",
+    "source": "Tag of the published release, such as v0.64.0",
+    "before": "Tag av den publicerade utgåvan, till exempel v0.64.0",
+    "after": "Tagg för den publicerade utgåvan, till exempel v0.64.0"
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.verificationExpired",
+    "source": "The fix is in a published release and there has been no feedback for 21 days, so this is closed for now. If you can still reproduce it, reply here.",
+    "before": "Fixen är i en publicerad release och det har inte varit någon feedback i 21 dagar, så det är stängd för nu. Om du fortfarande kan reproducera det, svara här.",
+    "after": "Rättningen finns i en publicerad utgåva och ingen återkoppling har kommit på 21 dagar. Ärendet stängs därför tills vidare. Svara här om du fortfarande kan återskapa problemet."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.infoExpired",
+    "source": "The requested information has not been provided for 30 days, so this is closed for now. Reply here once you have the details.",
+    "before": "Den begärda informationen har inte lämnats i 30 dagar, så detta är stängt för nu. Svara här när du har detaljerna.",
+    "after": "De begärda uppgifterna har inte lämnats på 30 dagar, så ärendet stängs tills vidare. Svara här när du har detaljerna."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.releasedMaintainer",
+    "source": "Released in [{{tag}}]({{url}}).",
+    "before": "Släppt i [{{tag}}]({{url}}).",
+    "after": "Utgiven i [{{tag}}]({{url}})."
+  },
+  {
+    "component": "dev",
+    "key": ".issue_lifecycle.releasedExternal",
+    "source": "The fix is released in [{{tag}}]({{url}}). Please upgrade and confirm whether the problem is solved. Without feedback for 21 days, this closes automatically.",
+    "before": "Fixen släpps i [{{tag}}]({{url}})Uppgradera och bekräfta om problemet är löst. Utan feedback i 21 dagar stängs det automatiskt.",
+    "after": "Rättningen finns i [{{tag}}]({{url}}). Uppgradera och bekräfta om problemet är löst. Utan återkoppling på 21 dagar stängs ärendet automatiskt."
+  },
+  {
+    "component": "dev",
+    "key": ".update_compat.description",
+    "source": "Pre-release check: can each still-supported standalone package install this release with its own update code? Any old version that fails blocks the release (ADR-0120).",
+    "before": "Kontrollera förhandsmeddelande: kan varje stillstödd fristående paket installera denna release med sin egen uppdateringskod? Alla gamla versioner som misslyckas blockerar lanseringen (ADR-0120).",
+    "after": "Kontroll före utgåvan: kan varje fristående paket som fortfarande stöds installera den här utgåvan med sin egen uppdateringskod? En äldre version som misslyckas blockerar utgåvan (ADR-0120)."
+  },
+  {
+    "component": "dev",
+    "key": ".update_compat.noClientTags",
+    "source": "No old version tags to check (from {{oldest}} on); the checkout must include release tags",
+    "before": "Inga gamla versionstaggar för att kontrollera (från {{oldest}} på); kassan måste innehålla utgivningstaggar",
+    "after": "Inga äldre versionstaggar att kontrollera (från {{oldest}} och framåt). Arbetskopian måste innehålla utgåvans taggar."
+  },
+  {
+    "component": "dev",
+    "key": ".update_compat.noOutput",
+    "source": "no output",
+    "before": "Ingen output",
+    "after": "inga utdata"
+  },
+  {
+    "component": "dev",
+    "key": ".update_compat.notSelected",
+    "source": "Check returned {{state}}, {{latest}}; it does not pick {{version}}",
+    "before": "Kontrollera returnerad {{state}}, {{latest}}Den väljer inte {{version}}",
+    "after": "Kontrollen returnerade {{state}}, {{latest}}. Den väljer inte {{version}}."
+  },
+  {
+    "component": "dev",
+    "key": ".update_compat.orphanedTools",
+    "source": "The manifest has tools it does not know and cannot provision at runtime: {{tools}}",
+    "before": "Den manifesterade har verktyg som den inte känner till och kan inte tillhandahålla under runtime: {{tools}}",
+    "after": "Manifestet innehåller verktyg som det inte känner till och inte kan tillhandahålla under körning: {{tools}}"
+  },
+  {
+    "component": "dev",
+    "key": ".update_compat.packagesHelp",
+    "source": "Output directory of package_windows_release.py",
+    "before": "Utgångskatalog över Pack_windows_release.py",
+    "after": "Utdatakatalog för package_windows_release.py"
+  },
+  {
+    "component": "dev",
+    "key": ".project_board.description",
+    "source": "Sync project status, linked implementations and released versions from GitHub facts. Preview only by default.",
+    "before": "Synkronisera projektstatus, länkade implementeringar och släppta versioner från GitHub-fakta. Förhandsgranska endast som standard.",
+    "after": "Synkronisera projektstatus, länkade implementationer och utgivna versioner från GitHub. Som standard visas bara en förhandsgranskning."
+  },
+  {
+    "component": "dev",
+    "key": ".project_board.ghFailed",
+    "source": "GitHub CLI call failed: {{stderr}} {{stdout}}",
+    "before": "GitHub CLI-samtal misslyckades: {{stderr}} {{stdout}}",
+    "after": "Anropet till GitHubs CLI misslyckades: {{stderr}} {{stdout}}"
+  },
+  {
+    "component": "dev",
+    "key": ".project_board.cursorStuck",
+    "source": "GitHub pagination cursor did not advance",
+    "before": "GitHub pagination cursor inte förskott",
+    "after": "GitHubs pagineringsmarkör flyttades inte framåt"
+  },
+  {
+    "component": "dev",
+    "key": ".project_board.ancestryFailed",
+    "source": "Could not verify commit ancestry",
+    "before": "Kunde inte kontrollera att begå förfäder",
+    "after": "Kunde inte verifiera incheckningens härkomst"
+  },
+  {
+    "component": "dev",
+    "key": ".project_board.aliasCycle",
+    "source": "The issue transfer mapping has a cycle",
+    "before": "Emissionsöverföringskartläggningen har en cykel",
+    "after": "Mappningen för ärendeöverföring innehåller en cykel"
+  },
+  {
+    "component": "dev",
+    "key": ".project_board.fieldMissing",
+    "source": "The project board is missing a field: {{field}}",
+    "before": "Projektstyrelsen saknar ett fält: {{field}}",
+    "after": "Projekttavlan saknar ett fält: {{field}}"
+  }
+]
