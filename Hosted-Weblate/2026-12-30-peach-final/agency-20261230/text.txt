@@ -1,0 +1,36 @@
+{{candidate}} pekar på ”{{shown}}” (production={{found}}), inte på den här byrån
+{{agency}} hittades inte: {{note}}
+Samla bara in dessa byråer, angivna med canonical_name
+Registrera även varje namn i medlemslistan som saknas i databasen i granskningsfilen
+Högsta antal kända medlemmar att fråga vid uppslagning av webbplatsens ID
+Fyll i byråmedlemskap från minnano-av:s byrålistor. Vem som tillhör en byrå, inte bara vilken byrå en person tillhör.
+
+Alla 200 medlemskap i databasen kommer från raden 「所属事務所」
+på skådespelerskornas sidor, som hämtats en person i taget. Den
+vägen når bara personer som redan tillfrågats. `harvest_performer_links.py` använder som standard `--min-assets 3`,
+så bara 200 av 559 medverkande har tillfrågats. Resten saknar ännu medlemskap. Byråsidans lista över medverkande
+måste besvara den omvända frågan. Just nu visar den bara de tillfrågade, så en byrå kan se ut att ha tre personer.
+
+Listsidan besvarar den omvända frågan. `actress_list.php?production=<id>` listar 30 personer per sida och dess JSON-LD innehåller byråns totala
+antal (マインズ: 249, uppmätt 2026-09-05). Att hämta en byrå i taget kräver ungefär hundra gånger färre anrop än att fråga person för person.
+
+**ID:t kan bara hämtas via en person.** Webbplatsen saknar byråindex. ID:t finns bara i den interna länken i cellen 「所属事務所」 på
+en skådespelerskas sida. Därför söks först kända medlemmar upp,
+deras sidor öppnas, ID:t läses och namnet i cellen kontrolleras
+mot byrån. En koppling enbart utifrån ett nummer skulle göra ett fel osynligt i granskningsfilen. Om det inte kan bekräftas
+registreras 「未取得」 (inte hämtat). Ingen gissning görs. ID:t skrivs
+till `entity_external_ref` så att nästa körning slipper fråga igen.
+
+**Namnen i listan måste matchas mot databasen.** En medverkandes huvudnamn kan vara på förenklad kinesiska
+(`凉森玲梦`) och den japanska stavningen finnas i `entity_alias` (`涼森れむ`). Därför måste även alias matchas.
+Namn utan träff registreras som 「不在库」 (saknas i biblioteket). Det är personer byrån har men vi saknar och
+inget fel. En stavning som matchar två personer
+registreras som 「重名」 (dubbelt namn) för manuell bedömning.
+
+**Personer som redan har medlemskap lämnas orörda.** Primärnyckeln i `entity_membership`
+ligger på medlemssidan, så en person har bara ett aktuellt medlemskap. Om listan anger
+A och databasen B är det antingen en övergång eller ett hämtningsfel. Båda kräver mänsklig
+bedömning. Det registreras som 「另有归属」 (annat medlemskap) och `--apply` rör det inte.
+
+Som standard görs en provkörning som bara skapar gransknings-CSV:n.
+`--apply` kräver även `--backup` eftersom databasen skrivs.
