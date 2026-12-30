@@ -1,0 +1,109 @@
+1)  B<~/.local/share/mc>
+2)  B<@sysconfdir@/mc/>
+3)  B<@prefix@/share/mc/>
+half type name | size | mtime
+full perm space nlink space owner space group space size space mtime space name
+half name | size:7 | type mode:3
+/cdrom:/nfs/wuarchive:/afs
+
+/cdrom:/nfs/wuarchive:/afs:.svn:.git:CVS
+
+find . -type l -print
+
+awk '$9 ~! /incoming/ { print $9 }' E<lt> /var/log/xferlog
+
+  n	inte en katalog
+  r	vanlig fil
+  d	katalog
+  l	länk
+  c	teckenenhet
+  b	blockenhet
+  f	FIFO (rör)
+  s	socket
+  x	executable file
+  t	tagged
+
+	= f *.tar.gz | f *.tgz & t n
+
+	( (f *.tar.gz) | (f *.tgz) ) & (t n)
+
+= f *.tar.gz | f *.tgz & t n
+L	Lista innehållet i ett komprimerat tar-arkiv
+	gzip -cd %f | tar xvf -
+
+"String" -1 0xBB 012 "more text"
+
+    ftp://ftp.nuclecu.unam.mx/linux/local
+    ftp://tsx-11.mit.edu/pub/linux/packages
+    ftp://!behind.firewall.edu/pub
+    ftp://guest@remote-host.com:40/pub
+    ftp://miguel:xxx@server/pub
+
+    mc-3.0.tar.gz/utar://mc-3.0/vfs
+    /ftp/GCC/gcc-2.7.0.tar/utar://
+
+    sh://onlyrsh.mx:r/linux/local
+    sh://joe@want.compression.edu:C/private
+    sh://joe@noncompressed.ssh.edu/private
+    sh://joe@somehost.ssh.edu:2222/private
+
+    undel://sda2
+
+    smb://machine/Share
+    smb://other_machine
+    smb://guest@machine/Public/Irlex
+
+  cd audio://
+
+  cd documents.zip/uzip://
+
+  regex/.deb$
+          Open=%cd %p/deb://
+
+[Colors]
+color_terminals=linux,xterm
+color_terminals=terminal-name1,terminal-name2...
+
+[Colors]
+base_color=
+xterm=menu=magenta:marked=,magenta:markselect=,red
+
+  E<lt>keywordE<gt>=E<lt>fgcolorE<gt>,E<lt>bgcolorE<gt>,E<lt>attributesE<gt>:E<lt>keywordE<gt>=...
+
+[Colors]
+base_color=normal=white,default:marked=magenta,default
+
+menuhotsel=yellow;black;bold+underline
+
+1) kommandoradsalternativet B<-S \E<lt>skin\E<gt>> eller B<--skin=\E<lt>skin\E<gt>>
+2) miljövariabeln B<MC_SKIN>
+3) parametern B<skin> i avsnittet B<[Midnight-Commander]> i konfigurationsfilen.
+4) filen B<@sysconfdir@/mc/skins/default.ini>
+5) filen B<@prefix@/share/mc/skins/default.ini>
+1)  B<~/.local/share/mc/skins/>
+2)  B<@sysconfdir@/mc/skins/>
+3)  B<@prefix@/share/mc/skins/>
+[core]
+    # grönt på svart
+    _default_=green;black
+    # grönt (standard) på blått
+    selected=;blue
+    # gult på svart (default)
+    # underlined gult på svart (default)
+    marked=yellow;;underline
+
+clipboard_store=xclip -i
+
+clipboard_pastee=xclip -o
+
+autodetect_codeset=russian
+
+insert=\ee[Op
+
+    ctrl-alt-right=\ee[[1;6C
+    ctrl-alt-left=\ee[[1;6D
+
+ed(1), gpm(1), terminfo(1), view(1), sh(1), bash(1), tcsh(1), zsh(1).
+MC_COLOR_TABLE="$MC_COLOR_TABLE:\e
+normal=lightgray,black:\e
+selected=black,green"
