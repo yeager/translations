@@ -1,0 +1,58 @@
+[
+  {
+    "id": 238901975,
+    "source": "<!-- 由 scripts/job_status.py 生成，勿手改；数字现算于账本与产物 -->",
+    "before": "<!-- Skapad av scripts/job_status.py. Redigera inte manuellt. Antal beräknas från databasen och artefakterna -->",
+    "after": "<!-- Skapad av scripts/job_status.py. Redigera inte manuellt. Siffrorna beräknas från databasen och artefakterna -->",
+    "url": "https://hosted.weblate.org/api/units/238901975/",
+    "state": 20
+  },
+  {
+    "id": 238901977,
+    "source": "- 最近自动交接：状态文件不可读；本次账本数字仍已重新计算。",
+    "before": "- Senaste automatiska överlämning: tillståndsfilen kan inte läsas. Databasens antal beräknades ändå om.",
+    "after": "- Senaste automatiska överlämning: tillståndsfilen kan inte läsas. Antalen i databasen beräknades ändå om.",
+    "url": "https://hosted.weblate.org/api/units/238901977/",
+    "state": 20
+  },
+  {
+    "id": 238901979,
+    "source": "- 待抽帧（可抽 / 缺时长待 probe / 合计）：",
+    "before": "- Väntar på bildruteextraktion (klara / saknar längd, behöver mätas / totalt):",
+    "after": "- Väntar på bildruteextraktion (klara / saknar längd, behöver mätas / totalt):",
+    "url": "https://hosted.weblate.org/api/units/238901979/",
+    "state": 20
+  },
+  {
+    "id": 238902259,
+    "source": "这次要发到 GitHub 的文字成串列出了本机账本里的馆藏细节（{{findings}}）。按 peach-issue-delivery：规则效果写类型和定性结论，只留问题本身需要的一两个例子。",
+    "before": "Texten som ska publiceras på GitHub listar biblioteksdetaljer från det lokala registret ({{findings}}). Enligt peach-issue-delivery ska du beskriva vad en regel gör genom typ och kvalitativt resultat och bara behålla det eller de två exempel som problemet behöver.",
+    "after": "Texten som ska publiceras på GitHub listar biblioteksdetaljer från det lokala registret ({{findings}}). Enligt peach-issue-delivery ska du beskriva vad en regel gör genom typ och kvalitativt resultat och bara behålla ett eller två exempel som problemet behöver.",
+    "url": "https://hosted.weblate.org/api/units/238902259/",
+    "state": 20
+  },
+  {
+    "id": 238902263,
+    "source": "从 stdin 收 PreToolUse 钩子 JSON",
+    "before": "Läs en PreToolUse-hook-JSON från standardindata",
+    "after": "Läs JSON-data för en PreToolUse-hook från standardindata",
+    "url": "https://hosted.weblate.org/api/units/238902263/",
+    "state": 20
+  },
+  {
+    "id": 238901980,
+    "source": "  抽帧流量参考（2026-08-15 实测）：PikPak 走代理 9 帧 163 MB / 13.7 秒，直连 30.5 MB / 64.2 秒——慢约 4.7 倍但流量少约 5 倍且不占代理预算；全量抽帧约 773 GB（代理口径），按创作者采样 88 板直连约 2.7 GB；115 直连一张九宫格约 285 MB。",
+    "before": "  Referens för dataåtgång vid bildruteextraktion (uppmätt 2026-08-15): PikPak via proxyn, 9 bildrutor 163 MB / 13,7 s. Direkt 30,5 MB / 64,2 s, cirka 4,7 gånger långsammare men cirka 5 gånger mindre data och ingen proxybudget. Full extraktion är cirka 773 GB via proxy. Stickprov på 88 blad per kreatör är cirka 2,7 GB direkt. Ett 115-kartblad direkt är cirka 285 MB.",
+    "after": "  Referens för dataåtgång vid bildruteextraktion (uppmätt 2026-08-15): PikPak via proxyn, 9 bildrutor 163 MB / 13,7 s. Direkt 30,5 MB / 64,2 s, cirka 4,7 gånger långsammare men cirka 5 gånger mindre data och ingen proxybudget. Full extraktion är cirka 773 GB via proxy. Stickprov på 88 kontaktkartor fördelade efter kreatör är cirka 2,7 GB med direktanslutning. En kontaktkarta från 115 med direktanslutning är cirka 285 MB.",
+    "url": "https://hosted.weblate.org/api/units/238901980/",
+    "state": 20
+  },
+  {
+    "id": 238902273,
+    "source": "要公开的文字发出去之前，查两样：成串列出的馆藏细节，和外部读者看不懂的内部用语。\n\nPR、issue、评论与提交说明都公开在 GitHub 上，编辑后旧版仍留在编辑历史里。问题本身需要的\n一两个番号、前缀或标签照常写；把账本里的作品番号、人物名、标题片段成串列出来就拦下。\n判据只读本机账本（SQLite `mode=ro`），仓库里不带任何馆藏数据；没有账本的机器（CI、\n其他贡献者）一律放行。\n\nPR、issue 与评论的读者是社区贡献者和用户：反馈汇总的条目编号、派单的批次号与轮次、\n「剩余模块」「最上层 PR」这类不说明指谁的相对说法、本机交付流程的说法（工作树、`ready` 输出等）\n他们看不懂，见 `insider_terms`。这一项不看账本，\n也不查提交说明——改工作树脚本的提交本来就要写工作树。\n\n确有必要时，在正文里写一行 `peach-public-text: <理由>` 放行。\n\n用法：\n    python scripts/check_public_text.py FILE...      # 检查文件，`-` 读 stdin\n    python scripts/check_public_text.py --hook-event # Claude PreToolUse 钩子：拦 gh 发布命令\n",
+    "before": "Innan text publiceras, kontrollera två saker. Uppräknade samlingsdetaljer och interna termer som externa läsare inte kan förstå.\n\nPR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub och äldre versioner finns kvar i redigeringshistoriken. Det går bra att ange ett eller två nummer, prefix eller taggar som behövs för själva problemet. Strängar med uppräknade koder, personnamn eller titelfragment från databasen blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`).\nKodförrådet innehåller inga samlingsdata och datorer utan databas, exempelvis CI och andra bidragsgivare, godkänns alltid.\n\nLäsare av PR:er, ärenden och kommentarer är bidragsgivare och användare.\nObjektnummer från återkopplingssammanfattningar, omgångsnummer,\nrundor, relativa uttryck som inte säger vad de syftar på, exempelvis ”återstående moduler” eller ”översta PR:n”, och lokala\nleveransuttryck (arbetskatalog, `ready`-utdata och liknande) betyder\ninget för dem. Se `insider_terms`. Den här delen läser inte databasen\noch kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligt nämna dem.\n\nNär det verkligen behövs, skriv en rad `peach-public-text: <skäl>` i brödtexten för att släppa igenom texten.\n\nAnvändning:\n    python scripts/check_public_text.py FILE...      # kontrollera filer, `-` läser standardindata\n    python scripts/check_public_text.py --hook-event # Claudes PreToolUse-hook, blockerar gh-publicering\n",
+    "after": "Kontrollera två saker innan texten publiceras. Den får inte innehålla uppräkningar av samlingsdetaljer eller interna termer som externa läsare inte kan förstå.\n\nPR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub och äldre versioner finns kvar i redigeringshistoriken. Det går bra att ange ett eller två nummer, prefix eller taggar som behövs för själva problemet. Strängar med uppräknade koder, personnamn eller titelfragment från databasen blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`).\nKodförrådet innehåller inga samlingsdata och datorer utan databas, exempelvis CI och andra bidragsgivare, godkänns alltid.\n\nLäsare av PR:er, ärenden och kommentarer är bidragsgivare och användare.\nObjektnummer från återkopplingssammanfattningar, omgångsnummer,\nrundor, relativa uttryck som inte säger vad de syftar på, exempelvis ”återstående moduler” eller ”översta PR:n”, och lokala\nleveransuttryck (arbetskatalog, `ready`-utdata och liknande) betyder\ninget för dem. Se `insider_terms`. Den här delen läser inte databasen\noch kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligt nämna dem.\n\nNär det verkligen behövs, skriv en rad `peach-public-text: <skäl>` i brödtexten för att släppa igenom texten.\n\nAnvändning:\n    python scripts/check_public_text.py FILE...      # kontrollera filer, `-` läser standardindata\n    python scripts/check_public_text.py --hook-event # Claudes PreToolUse-hook, blockerar gh-publicering\n",
+    "url": "https://hosted.weblate.org/api/units/238902273/",
+    "state": 20
+  }
+]

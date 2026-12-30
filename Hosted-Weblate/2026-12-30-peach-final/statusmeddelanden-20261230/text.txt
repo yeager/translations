@@ -1,0 +1,23 @@
+<!-- Skapad av scripts/job_status.py. Redigera inte manuellt. Siffrorna beräknas från databasen och artefakterna -->
+- Senaste automatiska överlämning: tillståndsfilen kan inte läsas. Antalen i databasen beräknades ändå om.
+- Väntar på bildruteextraktion (klara / saknar längd, behöver mätas / totalt):
+Texten som ska publiceras på GitHub listar biblioteksdetaljer från det lokala registret ({{findings}}). Enligt peach-issue-delivery ska du beskriva vad en regel gör genom typ och kvalitativt resultat och bara behålla ett eller två exempel som problemet behöver.
+Läs JSON-data för en PreToolUse-hook från standardindata
+  Referens för dataåtgång vid bildruteextraktion (uppmätt 2026-08-15): PikPak via proxyn, 9 bildrutor 163 MB / 13,7 s. Direkt 30,5 MB / 64,2 s, cirka 4,7 gånger långsammare men cirka 5 gånger mindre data och ingen proxybudget. Full extraktion är cirka 773 GB via proxy. Stickprov på 88 kontaktkartor fördelade efter kreatör är cirka 2,7 GB med direktanslutning. En kontaktkarta från 115 med direktanslutning är cirka 285 MB.
+Kontrollera två saker innan texten publiceras. Den får inte innehålla uppräkningar av samlingsdetaljer eller interna termer som externa läsare inte kan förstå.
+
+PR:er, ärenden, kommentarer och incheckningsmeddelanden är offentliga på GitHub och äldre versioner finns kvar i redigeringshistoriken. Det går bra att ange ett eller två nummer, prefix eller taggar som behövs för själva problemet. Strängar med uppräknade koder, personnamn eller titelfragment från databasen blockeras. Kontrollen läser bara den lokala databasen (SQLite `mode=ro`).
+Kodförrådet innehåller inga samlingsdata och datorer utan databas, exempelvis CI och andra bidragsgivare, godkänns alltid.
+
+Läsare av PR:er, ärenden och kommentarer är bidragsgivare och användare.
+Objektnummer från återkopplingssammanfattningar, omgångsnummer,
+rundor, relativa uttryck som inte säger vad de syftar på, exempelvis ”återstående moduler” eller ”översta PR:n”, och lokala
+leveransuttryck (arbetskatalog, `ready`-utdata och liknande) betyder
+inget för dem. Se `insider_terms`. Den här delen läser inte databasen
+och kontrollerar inte heller incheckningsmeddelanden. Incheckningar som ändrar skript för arbetskataloger måste naturligt nämna dem.
+
+När det verkligen behövs, skriv en rad `peach-public-text: <skäl>` i brödtexten för att släppa igenom texten.
+
+Användning:
+    python scripts/check_public_text.py FILE...      # kontrollera filer, `-` läser standardindata
+    python scripts/check_public_text.py --hook-event # Claudes PreToolUse-hook, blockerar gh-publicering
