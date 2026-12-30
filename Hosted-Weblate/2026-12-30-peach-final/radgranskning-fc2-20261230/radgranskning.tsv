@@ -1,0 +1,121 @@
+id	nyckel	kinesiska	engelska	svenska
+238901436	fetch_fc2_metadata.notOnSite	站上无此作品	The site has no such video	Webbplatsen saknar videon
+238901437	fetch_fc2_metadata.noInertia	页面没有 Inertia 数据，可能被挡在登录或人机验证外	The page has no Inertia data; it may be blocked by sign-in or a human check	Sidan saknar Inertia-data. Den kan vara blockerad av inloggning eller en kontroll av att du är människa.
+238901438	fetch_fc2_metadata.harvestHelp	评论里出现过的所有 video_id，不限于库里有的	Every video_id seen in comments, not only those in the library	Alla video_id som syns i kommentarer, inte bara de i biblioteket
+238901439	fetch_fc2_metadata.rawHelp	原始评论存档；解析规则以后改了不必重爬	Raw comment archive, so a later parsing change does not need a re-crawl	Arkiv med råa kommentarer så att en senare ändring av tolkningen inte kräver en ny genomsökning
+238901440	fetch_fc2_metadata.metadataLogHelp	标题与标签的统一元数据复核候选	Unified metadata review candidates for titles and tags	Samordnade metadatakandidater för granskning av titlar och taggar
+238901441	fetch_fc2_metadata.rebuildHelp	不联网，只用既有 --log 重建元数据候选	Offline: rebuild metadata candidates from the existing --log only	Utan nätverk: återskapa metadatakandidater enbart från befintlig --log
+238901442	fetch_fc2_metadata.rebuilt	完成：{{count}} 个 FC2 元数据字段候选 -> {{metadataLog}}	Done: {{count}} FC2 metadata field candidates -> {{metadataLog}}	Klart: {{count}} FC2-förslag för metadatafält → {{metadataLog}}
+238901443	fetch_fc2_metadata.pending	待抓 {{count}} 个 FC2 作品	{{count}} FC2 videos to fetch	{{count}} FC2-videor att hämta
+238901444	fetch_fc2_metadata.missed	[{{index}}/{{total}}] 未取得 {{code}}：{{reason}}	[{{index}}/{{total}}] Not found {{code}}: {{reason}}	[{{index}}/{{total}}] Kunde inte hämta {{code}}: {{reason}}
+238901445	fetch_fc2_metadata.collection	合集	compilation	sammanställning
+238901446	fetch_fc2_metadata.noPerformers	无演员标记	no performer marks	inga taggar för medverkande
+238901447	fetch_fc2_metadata.hit	[{{index}}/{{total}}] 取得 {{code}} {{mark}}	[{{index}}/{{total}}] Found {{code}} {{mark}}	[{{index}}/{{total}}] Hittade {{code}} {{mark}}
+238901448	fetch_fc2_metadata.done	完成：取得 {{hit}}，未取得 {{miss}} -> {{log}}	Done: found {{hit}}, not found {{miss}} -> {{log}}	Klart: hittade {{hit}}, hittade inte {{miss}} → {{log}}
+238901449	fetch_fc2_metadata.harvested	评论收获 {{count}} 个 video_id，其中 {{extra}} 个库里还没有 -> {{harvest}}	Comments yielded {{count}} video_ids, {{extra}} of them not in the library yet -> {{harvest}}	Kommentarerna gav {{count}} video_ids, varav {{extra}} ännu saknas i biblioteket → {{harvest}}
+238901450	fetch_fc2_metadata.description	"从 fc2cmadb 抓 FC2 作品元数据与评论区的人工标记。
+
+FC2 没有 JAV 那样的番号体系，官方页面只有卖家自己填的标题，演员基本不写。
+fc2cmadb 的价值不在正文而在**评论区**：那里有用户长期维护的两类标记。
+
+演员标记，`<video_id>　<名前>`，全角空格分隔，一行可以有多个演员：
+
+    2724256　未歩なな　皐月
+    1934545　ゆう
+
+等价标记，把同一段内容在不同 video_id 下的发布对应起来：
+
+    3312576-4 = 2471432 = 3090722-1 = 4605413
+
+等价关系是合集的判据，也是本脚本存在的主要理由。`FC2PPV-3312576` 是一个
+21 段的合集，本地就按 `FC2PPV-3312576-1.mp4` 分片存着。**合集封面绝不能套给
+每个分片**——那会让 21 个不同内容的视频显示同一张图。所以判定为合集时
+`cover_url` 留空并在 note 里写明，让分片回落到自己的缩略图。
+
+页面是 Laravel + Inertia，数据在 `<script type=""application/json"">` 里，
+不用解析 HTML。请求带用户在采集设置里贴的 Cookie，按登录用户看到的那一页取。页面地址、props 与评论标记的解析
+在站点解析器 `peach.sources.fc2cmadb`，本脚本只管汇总、收获表与复核候选。
+
+评论是匿名用户写的，一律只作候选：产出 CSV 交人工复核，不碰真相字段。
+同一个演员名被两条以上独立评论提到时置信度更高，写在 `performer_votes` 里。
+
+**只抓库里有的作品页，但每页评论全量留存。** 一页评论往往给几十个 video_id
+标了演员，本地只对上其中两三个；只留对得上的那几条，等于把评论区的价值丢掉。
+所以产出三份：按本地资产的候选 CSV（复核页用）、按 video_id 汇总的全量收获
+CSV、以及原始评论 JSONL。留原文是因为解析标记的那些正则一定会漏掉某种写法，
+有原文就不必为此重爬一遍。
+"	"Fetch FC2 video metadata and human-made tags from the comment sections on fc2cmadb.
+
+FC2 has no code system like JAV; official pages carry only the titles sellers write themselves, and performers are
+rarely listed. fc2cmadb's value is not the main text but the **comment section**: users maintain two kinds of tags
+there over the long term.
+
+Performer tags, `<video_id>　<名前>`, separated by a full-width space; one line can list several performers:
+
+    2724256　未歩なな　皐月
+    1934545　ゆう
+
+Equivalence tags, which map releases of the same content under different video_ids to each other:
+
+    3312576-4 = 2471432 = 3090722-1 = 4605413
+
+Equivalence is the criterion for compilations, and the main reason this script exists. `FC2PPV-3312576` is a
+21-part compilation, stored locally as parts like `FC2PPV-3312576-1.mp4`. **A compilation cover must never be
+applied to each part**: that would make 21 videos with different content show the same image. So when something is
+judged to be a compilation, `cover_url` is left empty and the note says so, letting the parts fall back to their
+own thumbnails.
+
+The pages are Laravel + Inertia, with data in `<script type=""application/json"">`, so no HTML parsing is needed.
+Requests carry the Cookie the user pasted into the fetch settings, getting the page as the signed-in user sees it.
+Parsing of page URLs, props, and comment tags lives in the site parser `peach.sources.fc2cmadb`; this script only
+handles aggregation, the harvest table, and review candidates.
+
+Comments are written by anonymous users and are always treated only as candidates: the output is a CSV for human
+review, and truth fields are never touched. When the same performer name is mentioned by two or more independent
+comments, confidence is higher; this is recorded in `performer_votes`.
+
+**Only video pages already in the library are fetched, but every comment on each page is kept.** One page of
+comments often tags performers for dozens of video_ids, of which only two or three match locally; keeping only the
+matching ones would throw away the value of the comment section. So there are three outputs: a candidate CSV per
+local asset (for the review page), a full harvest CSV aggregated by video_id, and the raw comments as JSONL. The raw
+text is kept because the regexes that parse the tags will certainly miss some way of writing them, and with the raw
+text there is no need to crawl again for that.
+"	"Hämta FC2-videometadata och mänskligt skapade taggar från kommentarsfälten på fc2cmadb.
+
+FC2 saknar ett kodsystem som JAV. Officiella sidor har bara de titlar säljarna själva skriver och medverkande anges
+sällan. Värdet hos fc2cmadb ligger i **kommentarsfältet**,
+där användare under lång tid underhåller två slags taggar.
+
+Taggar för medverkande, `<video_id>　<名前>`, separerade med ett fullbreddsmellanslag. En rad kan lista flera medverkande:
+
+    2724256　未歩なな　皐月
+    1934545　ゆう
+
+Likvärdighetstaggar som kopplar utgåvor av samma innehåll med olika video_ids till varandra:
+
+    3312576-4 = 2471432 = 3090722-1 = 4605413
+
+Likvärdighet är kriteriet för samlingar och huvudskälet till skriptet. `FC2PPV-3312576` är en samling i 21
+delar, lagrad lokalt som exempelvis `FC2PPV-3312576-1.mp4`.
+**Ett samlingsomslag får aldrig användas för varje
+del** eftersom 21 videor med olika innehåll då skulle visa samma bild. När något bedöms vara en samling
+lämnas därför `cover_url` tomt och anteckningen anger det, så att delarna använder sina egna miniatyrbilder.
+
+Sidorna använder Laravel och Inertia med data i `<script type=""application/json"">`, så HTML-tolkning behövs
+inte. Förfrågningarna innehåller cookien som användaren klistrat in i hämtningsinställningarna och ger
+sidan som den inloggade användaren ser. Tolkning av sid-URL:er, egenskaper och kommentartaggar finns i
+`peach.sources.fc2cmadb`. Skriptet hanterar bara sammanställning, hämtningstabellen och granskningskandidater.
+
+Kommentarer skrivs av anonyma användare och behandlas alltid bara som
+kandidater. Utdata är en CSV för manuell granskning och sanningsfälten
+rörs aldrig. När minst två oberoende kommentarer nämner samma medverkande är säkerheten högre. Det registreras i `performer_votes`.
+
+**Bara videosidor som redan finns i biblioteket hämtas, men alla kommentarer
+på varje sida behålls.** En kommentarsida taggar ofta medverkande
+för dussintals video_ids, av vilka bara två eller tre matchar lokalt.
+Att bara behålla matchningarna skulle förlora värdet i kommentarsfältet.
+Därför skapas tre resultat: en kandidat-CSV per lokalt objekt för granskningssidan, en fullständig CSV sammanställd efter video_id och råa
+kommentarer som JSONL. Råtexten behålls eftersom reguljära uttryck säkert missar något skrivsätt. Med råtexten behövs ingen ny genomsökning.
+"
+238901451	fetch_fc2_metadata.collectionNote	合集，{{count}} 个分片各自独立，封面不下发	Collection of {{count}} independent parts; no cover issued	Samling med {{count}} fristående delar. Inget omslag angavs.
+238901452	fetch_fc2_metadata.delisted	FC2 官方页已下架	The official FC2 page has been taken down	Den officiella FC2-sidan har tagits bort
