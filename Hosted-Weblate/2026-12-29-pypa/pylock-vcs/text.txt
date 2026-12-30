@@ -1,0 +1,35 @@
+Anger vilka andra poster i :ref:`pylock-packages` som är direkta beroenden för det här paketet.
+Varje post är en tabell med den minsta mängd information som krävs för att avgöra vilken annan paketpost den motsvarar. En jämförelse nyckel för nyckel ska entydigt identifiera rätt paket. Om det till exempel finns två poster för paketet ``spam`` kan du ange versionsnumret, som i ``{name = "spam", version = "1.0.0"}``, eller källan, som i ``{name = "spam", vcs = { url = "..."}``.
+Verktyg FÅR INTE använda den här informationen vid installation. Den är endast avsedd för granskningsändamål.
+``[packages.vcs]``
+**Typ**: tabell
+**Obligatoriskt?**: nej, får inte förekomma tillsammans med :ref:`pylock-packages-directory`, :ref:`pylock-packages-archive`, :ref:`pylock-packages-sdist` eller :ref:`pylock-packages-wheels`
+**Förebild**: :ref:`direct-url-data-structure`
+Ange uppgifter om versionshanteringssystemet för det :ref:`källkodsträd <source-distribution-format-source-tree>` som paketet innehåller.
+Verktyg FÅR välja att inte stödja versionshanteringssystem, vare sig vid låsning eller installation.
+Verktyg FÅR välja att bara stödja en delmängd av tillgängliga VCS-typer.
+Verktyg BÖR ge användare möjlighet att aktivera eller avaktivera användningen av versionshanteringssystem.
+Installation från ett versionshanteringssystem anses ha sitt ursprung i en :ref:`direkt URL-referens <direct-url>`.
+``packages.vcs.type``
+**Typ**: sträng med värden som stöds enligt :ref:`direct-url-data-structure-registered-vcs`
+**Förebild**: :ref:`direct-url-data-structure-vcs`
+Typen av versionshanteringssystem som används.
+``packages.vcs.url``
+**Obligatoriskt?**: om :ref:`pylock-packages-vcs-path` inte anges
+URL:en till källkodsträdet.
+``packages.vcs.path``
+**Obligatoriskt?**: om :ref:`pylock-packages-vcs-url` inte anges
+Sökvägen till källkodsträdets lokala katalog.
+Om en relativ sökväg används MÅSTE den vara relativ till den här filens plats.
+Om sökvägen är relativ FÅR den uttryckligen använda sökvägsavgränsare i POSIX-stil för att underlätta portabilitet.
+``packages.vcs.requested-revision``
+Den gren, tagg, referens, ändring, revision eller liknande som användaren begärde.
+Det här är enbart information som underlättar skrivningen av :ref:`direct-url-data-structure`. Den FÅR INTE användas för att checka ut förrådet.
+``packages.vcs.commit-id``
+Det exakta ändrings- eller revisionsnumret som ska installeras.
+Om versionshanteringssystemet stöder revisionsidentifierare baserade på ändringars hashvärden MÅSTE ett sådant hashvärde användas som ändrings-ID för att hänvisa till en oföränderlig version av källkoden.
+``packages.vcs.subdirectory``
+**Förebild**: :ref:`direct-url-data-structure-subdirectories`
+Underkatalogen i :ref:`källkodsträdet <source-distribution-format-source-tree>` där projektets rot finns, till exempel där filen :ref:`pyproject.toml <pyproject-toml-spec>` ligger.
+Sökvägen MÅSTE vara relativ till källkodsträdets rot.
+``[packages.directory]``
