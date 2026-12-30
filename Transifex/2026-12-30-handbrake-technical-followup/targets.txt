@@ -1,0 +1,22 @@
+Minimera fördröjningen mellan kodarens indata och avkodarens utdata.
+
+Detta är användbart vid direktsändning.
+
+Eftersom HandBrake inte lämpar sig för direktsändningar har inställningen begränsat värde här.
+Styr metoden för rörelseberäkning.
+
+Rörelseberäkningen uppskattar hur varje block av bildpunkter i en bildruta har flyttats.
+En bättre sökmetod för rörelse förbättrar komprimeringen på bekostnad av hastigheten.
+
+Diamant: Gör en mycket snabb och enkel sökning med ett diamantmönster.
+Hexagon: Gör en något effektivare men lite långsammare sökning med ett hexagonmönster.
+Ojämn flerhexagon: Gör en mycket omfattande sökning med olika mönster och fångar komplexa rörelser bättre.
+Uttömmande: Söker igenom varje bildpunkt i ett stort område. Betydligt långsammare för en liten komprimeringsvinst.
+Transformerad uttömmande: Som uttömmande, men fattar ännu mer precisa beslut. Något långsammare och ger bara en liten förbättring.
+Trellis finjusterar avrundningen av transformkoefficienterna för att
+öka komprimeringen med ytterligare 3–5 % på bekostnad av viss hastighet.
+
+”Alltid” använder Trellis både under huvudkodningen och under analysen.
+Det förbättrar komprimeringen ytterligare men kostar mycket i hastighet.
+
+Trellis kostar mer hastighet vid högre bithastigheter och kräver CABAC.
