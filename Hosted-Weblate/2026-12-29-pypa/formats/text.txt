@@ -1,0 +1,25 @@
+2023-12-14
+2023-11-08
+2021-07-26
+2013-12-08
+false
+true
+På paketindex som PyPI_ hittar du filer i två format, **källdistributioner**, även kallade **sdist**, och **byggda distributioner**, vanligen kallade **wheel-arkiv**. På till exempel `PyPI-sidan för pip 23.3.1 <pip-pypi_>`_ kan du hämta två filer, ``pip-23.3.1.tar.gz`` och ``pip-23.3.1-py3-none-any.whl``. Den första är en sdist och den andra ett wheel-arkiv. Som förklaras nedan har de olika syften. När du publicerar ett paket på PyPI eller någon annanstans bör du alltid ladda upp både en sdist och ett eller flera wheel-arkiv.
+De allra flesta nedströms paketansvariga föredrar att bygga paket från källkod i stället för att använda wheel-arkiv från uppströmsprojektet. I vissa fall krävs faktiskt källkod för att paketet ska kunna ingå i distributionen. Det gäller även rena Python-paket som tillhandahåller universella wheel-arkiv. Skäl att använda källdistributioner kan vara följande:
+:file:`MANIFEST.in` påverkar inte byggda distributioner som wheel-arkiv.
+Använd *inte* ``python setup.py install`` eller ``python setup.py develop``. De är föråldrade. Se :ref:`setup-py-deprecated` för bakgrund och :ref:`modernize-setup-py-project` för råd om migrering.
+Ett annat exempel på en föråldrad funktion som du *inte* bör använda är argumentet ``setup_requires`` till ``setup()``. Använd i stället :ref:`tabellen [build-system] <pyproject-guide-build-system-table>` i :file:`pyproject.toml`.
+``distlib`` är ett bibliotek som implementerar lågnivåfunktioner för paketering och distribution av Python-programvara. Det implementerar flera relevanta PEP:er, standardförslag för Python, och är användbart för utvecklare av paketeringsverktyg från tredje part som vill skapa och ladda upp byggda och källbaserade :term:`distributioner <Distribution Package>`, uppnå interoperabilitet, lösa beroenden, hantera paketresurser och utföra liknande uppgifter.
+Setuptools är en samling förbättringar av Pythons distutils som gör det enklare att bygga och distribuera Python-:term:`distributioner <Distribution Package>`, särskilt sådana som är beroende av andra paket.
+Se även `auditwheel <https://github.com/pypa/auditwheel>`__, ett verktyg som paketutvecklare använder för att kontrollera och rätta wheel-arkiv med inbyggd kod. Det kan upptäcka beroenden, kontrollera att metadata följer reglerna och reparera arkivet och dess metadata så att externa delade bibliotek länkas och inkluderas korrekt i paketet.
+Byggda Python-distributioner
+Byggda distributioner fungerar bäst när motsvarande källdistributioner följer med. Även om du inte laddar upp wheel-arkiv för alla operativsystem gör en uppladdad sdist det möjligt för användare på andra plattformar att själva bygga paketet. Publicera som standard både sdist- och wheel-arkiv tillsammans, *såvida* du inte skapar artefakter för ett mycket specifikt användningsfall där du vet att mottagaren bara behöver det ena eller det andra.
+Format för wheel-distributioner
+Denna sida specificerar wheel-formatet för Python-paket.
+Dokumentet använder kortformen ”distro” eftersom termen ”distribution” har en annan betydelse vid Python-paketering, nämligen ett källbaserat eller byggt distributionspaket för en enskild Python-programvara, i betydelsen av ``setuptools.dist.Distribution`` eller ”sdist”. För att undvika förvirring använder dokumentet inte den fristående termen ”distribution”. I Python-paketeringens betydelse används hela uttrycket ”distribution package” eller bara ”package”, se nedan.
+Ett verktyg för att installera, uppgradera och ta bort Python-paket i enlighet med Pythons paketeringsstandarder. Den populäraste Python-specifika pakethanteraren är pip_. Ett annat populärt exempel är uv_.
+Filnamnet för en sdist standardiserades i :pep:`625`. Det måste ha formen ``{name}-{version}.tar.gz``, där ``{name}`` normaliseras enligt samma regler som för wheel-arkiv, se :ref:`binary-distribution-format`, och ``{version}`` är den kanoniska formen av projektversionen, se :ref:`version-specifiers`.
+”Byggverktyg” är automatiserade verktyg avsedda att köras på utvecklingssystem och skapa källbaserade och byggda distributionsarkiv. Integrationsverktyg kan också anropa byggverktyg för att bygga programvara som distribueras som sdist i stället för byggda distributionsarkiv.
+”Publiceringsverktyg” är automatiserade verktyg som är avsedda att köras på utvecklingssystem och ladda upp källbaserade och byggda distributionsarkiv till indexservrar.
+”Installationsverktyg” är integrationsverktyg som är särskilt avsedda att köras på målsystem för driftsättning. De hämtar källbaserade och byggda distributionsarkiv från en indexserver eller annan angiven plats och driftsätter dem på målsystemet.
+Beroende på användningsfallet kan en sdist eller ett wheel-arkiv vara ett lämpligt mål för en direkt URL-referens. Exakt vilka URL:er och mål som stöds beror på verktyget.
