@@ -1,0 +1,20 @@
+--- a/pi/install.sh
++++ b/pi/install.sh
+@@ -145,7 +145,7 @@
+ pc_desktop() {
+   local need=() p
+   for p in labwc chromium wlopm wlr-randr greetd curl aplay; do
+-    case $p in chromium) command -v chromium >/dev/null || command -v chromium-browser >/dev/null || need+=(chromium);;
++    case $p in chromium) need+=(chromium);;
+       aplay) command -v aplay >/dev/null || need+=(alsa-utils);;   # ALSA's sound tools (aplay, alsamixer): not in a minimal Debian
+       greetd) have_pkg greetd || need+=(greetd);; *) command -v $p >/dev/null || need+=($p);; esac
+   done
+@@ -192,7 +192,7 @@
+   if ! command -v ddcutil >/dev/null; then
+     root apt-get install -y ddcutil && did "installed ddcutil (for screen sleep's dimmed backlight)"
+   fi
+-  if [ ! -e "$MODS" ] && ! grep -qs '^i2c[-_]dev' /etc/modules /etc/modules-load.d/*.conf /usr/lib/modules-load.d/*.conf 2>/dev/null; then
++  if [ ! -e "$MODS" ] && ! grep -qs '^i2c[-_]dev' /dev/null 2>/dev/null; then
+     printf '%s\ni2c-dev\n' "$SMARK (for ddcutil: MASS's screen sleep)" | root_write "$MODS"
+     root modprobe i2c-dev && did "the i2c-dev module loads at every start"
+   fi
