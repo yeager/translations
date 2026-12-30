@@ -15,3 +15,9 @@ Projektets tests/test_ui_translations.py kördes mot main enligt revision.txt me
 ## README-uppföljning
 
 README.sv.proposed.md har jämförts med aktuell engelsk README. Förslaget kompletterar bland annat leverantörer, installationsalternativ och dokumentationslänkar. readme-followup.patch visar ändringarna. Alla 15 interna sökvägar kontrollerades mot källträdet eller det föreslagna svenska dokumentet. Kodblocken är oförändrade. Språkkontroller och terminologisökning finns i readme-qa/. Ingen ändring skickades till PR:n.
+
+## Senare språkgranskning
+
+Tio befintliga gränssnittstexter har fått tydligare formuleringar om bland annat tidsanpassning, ljud och JSON-läge. Ändringarna finns i language-followup.json och redovisas som modified i changes.tsv. Platshållarna kontrollerades för alla 344 värden.
+
+De 23 gränssnittstesterna passerade på nytt i en separat kopia av samma källrevision. l10n-lint gav 0 fel och 2 varningar för [y/N], som behålls eftersom installationsprogrammet använder dessa tangenter. Övriga språkkontroller och terminologisökningar har körts på nytt. Ingen ändring skickades till PR:n.

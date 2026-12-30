@@ -30,6 +30,10 @@ new.update({
 'VoxCPM Reference Transcript Required':'Ett referensklipp har laddats upp. Hög ljudtrohet kräver också dess exakta transkription.',
 })
 out={k:old[k] if k in old else new[k] for k in en}
+reviewed=json.loads((r/'language-followup.json').read_text())
+assert set(reviewed)<=set(en)
+out.update(reviewed)
+
 # Keep the interface label used by the source while translating explanatory prose.
 out['whisperx {version} is ready. Select it under Local ASR Backend in the sidebar.']='whisperx {version} är klart. Välj det under Lokal taligenkänningsmotor i sidofältet.'
 pat=re.compile(r'(?<!\{)\{[\w.]+(?:![rsa])?(?::[^{}]+)?\}(?!\})')
@@ -41,9 +45,11 @@ assert not issues,issues
 with (r/'changes.tsv').open('w',newline='') as f:
  w=csv.writer(f,delimiter='\t');w.writerow(['status','key','swedish'])
  for k in missing:w.writerow(['added',k,out[k]])
+ for k in reviewed:
+  if k in old and old[k]!=out[k]:w.writerow(['modified',k,out[k]])
  for k in old:
   if k not in en:w.writerow(['removed',k,old[k]])
 p=polib.POFile();p.metadata={'Content-Type':'text/plain; charset=UTF-8','Language':'sv'}
-for k in missing:p.append(polib.POEntry(msgid=en[k],msgstr=out[k]))
-p.save(str(r/'delta.po'));(r/'text.txt').write_text('\n'.join(out[k] for k in missing))
+for k in dict.fromkeys(missing+list(reviewed)):p.append(polib.POEntry(msgid=en[k],msgstr=out[k]))
+p.save(str(r/'delta.po'));(r/'text.txt').write_text('\n'.join(out[k] for k in dict.fromkeys(missing+list(reviewed))))
 print('Keys',len(out),'added',len(missing),'removed',len(old.keys()-en.keys()),'placeholder errors',len(issues))
