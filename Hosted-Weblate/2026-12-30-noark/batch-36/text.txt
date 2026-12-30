@@ -1,0 +1,42 @@
+6.1.10
+Det ska gå att ange att arv av metadata om bevarande och kassation också ska omfatta registrering och dokumentbeskrivning.
+6.1.11
+Metadata om bevarande och kassation som ärvs från ett arkivobjekt till alla underordnade arkivobjekt ska kunna skrivas över.
+Kassation av dokumenttyper
+Ett exempel är reklambilagor som följer med inlämnade anbud.
+Utgångspunkten är alltså att bevarande och kassation knyts till metadata som ärvs från klassen eller eventuellt arkivdelen till alla underordnade mappar. Det ska också gå att genomgående kassera vissa dokumenttyper. Därför bör det vara möjligt att knyta bevarande och kassation till registreringstyper, dokumenttyper eller andra egendefinierade typer.<placeholder type="footnote" id="0"/>
+Kassation av dokumenttyper kan införas genom att vissa registrerings- eller dokumenttyper automatiskt knyts till en arkivdel som innehåller beslutet om bevarande och kassation för den aktuella typen. Beslutet ska då ärvas av registreringen eller dokumentbeskrivningen. Funktionen kan också införas på andra sätt utan att använda en arkivdel.
+<emphasis role="strong">Funktionella krav på kassation av dokumenttyper</emphasis>
+6.1.12
+Det bör finnas en tjänst eller funktion som automatiskt knyter en viss typ av registreringar eller dokumentbeskrivningar till ett beslut om bevarande och kassation.
+6.1.13
+Metadata om bevarande och kassation ska då ärvas av alla skapade registreringar eller dokumentbeskrivningar av samma typ.
+Obligatoriskt om 6.1.12 uppfylls.
+Översikt över dokument som ska kasseras eller bedömas på nytt
+Innan kassationen genomförs ska det gå att visa en översikt över dokument som ska kasseras. Översikten ska innehålla de viktigaste metadata, inklusive alla metadata om bevarande och kassation. Från översikten ska det också gå att öppna själva dokumentet för att kontrollera innehållet. Om översikten innehåller dokument som inte ska kasseras vid detta tillfälle ska det gå att ändra metadata direkt från översikten. Översikten ska kunna begränsas till ett urval av dokument, exempelvis sådana som är knutna till en viss klass.
+På samma sätt ska det gå att visa en översikt över dokument som ska bedömas för bevarande och kassation vid ett senare tillfälle. Detta är främst aktuellt för arkivmaterial som dokumenterar enskilda personers eller verksamheters rättigheter och där det är osäkert om dokumentationsbehovet är varaktigt. För andra typer av material är det inte önskvärt att använda möjligheten till senare bedömning. Även från denna översikt ska det gå att ändra metadata direkt.
+En sådan funktion behövs bara när en arkivdel innehåller både information som ska kasseras och information som ska bevaras. För vanliga ärendearkivsystem är funktionen obligatorisk. Det finns tänkbara lösningar där en sådan avancerad funktion inte behövs och där det inte krävs någon funktion för att öppna dokument från presentationen av gallringsbara dokument eller för att skapa en särskild översikt över dem.
+<emphasis role="strong">Funktionella krav på översikt över dokument som ska kasseras</emphasis>
+6.1.14
+Det ska gå att visa en översikt över dokument som ska kasseras efter en viss tidpunkt. Översikten ska kunna begränsas till ett mindre urval dokument.
+6.1.15
+Det ska gå att visa en översikt över dokument som ska bedömas på nytt för bevarande eller kassation efter en viss tidpunkt. Översikten ska kunna begränsas till ett mindre urval dokument.
+6.1.16
+Översikten ska innehålla dokumentens viktigaste metadata, inklusive metadata för bevarande och kassation.
+6.1.17
+Det bör gå att öppna ett dokument och visa dess innehåll direkt från översikten.
+6.1.18
+Behöriga användare bör kunna ändra metadata för bevarande och kassation för enskilda dokument direkt från översikten.
+Radering av dokument och metadata
+Kriteriet för att ett dokument ska få kasseras är att metadata för kassationsbeslut har värdet ”Kasseras” och att dagens datum har passerat bevarandedatumet. Lösningen bör kontrollera att prejudikatärenden aldrig får kasseras.
+Kassation av elektroniska dokument innebär att referensen mellan metadata och dokument raderas så att dokumenten inte längre kan hämtas med hjälp av metadata. Detta sker genom att alla metadata om dokumentobjektet tas bort. Alla versioner, varianter eller format av dokumentet ska omfattas av kassationen. Om samma dokument (dokumentbeskrivning) är knutet till flera registreringar får dokumentet inte raderas från filsystemet. Om ingen sådan koppling finns ska även dokumentet raderas.
+Kassation av dokument är alltså en kritisk funktion som många kan dra sig för att använda. Det bör därför gå att ångra en kassation och återställa kopplingen till de kasserade dokumenten, på liknande sätt som operativsystem kan återställa dokument som har kastats i papperskorgen.
+Själva kassationsfunktionen ska kunna begränsas till utvalda dokument, exempelvis alla dokument som tillhör en viss klass. Det ska gå att utföra kassationen automatiskt, men också att få en fråga om huruvida kassation ska ske för varje enskilt dokument.
+Kassation av dokument innebär inte att metadata ska raderas. Arkivföreskriften innehåller ett krav på bevarande av ”journaldatabaser”. Det innebär att metadata om kasserade dokument som utgångspunkt ska bevaras och levereras till depån. Det ska ändå gå att ange att kassation också innebär radering av tillhörande metadata. Detta är särskilt aktuellt för vissa typer av verksamhetssystem eller ”enhetliga serier”. I sådana fall ska varken metadata eller dokument bevaras.
+<emphasis role="strong">Funktionella krav på radering av dokument och metadata</emphasis>
+6.1.19
+Det ska finnas en funktion för att kassera alla dokument som har värdet ”Kasseras” som kassationsbeslut och vars bevarandedatum är tidigare än dagens datum. Funktionen ska kunna begränsas till ett mindre urval dokument.
+Obligatoriskt i lösningar där kassation ska ske och där det behövs en åtskillnad mellan dokument som får respektive inte får kasseras.
+6.1.20
+Det ska inte gå att ange kassationsbeslutet ”Kasseras” för en mapp som registrerats som prejudikatärende.
+6.1.21
