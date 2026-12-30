@@ -1,0 +1,35 @@
+Vid körning kan virtuella miljöer identifieras genom att :py:data:`sys.prefix` (filsystemets plats för den körande tolken) har ett annat värde än :py:data:`sys.base_prefix` (standardplatsen i filsystemet för standardbibliotekets kataloger).
+Avsnittet :ref:`venv-explanation` i Python-standardbibliotekets dokumentation för modulen :py:mod:`venv` beskriver detta tillsammans med begreppet att ”aktivera” en virtuell miljö i ett interaktivt operativsystemsskal. Aktiveringen är valfri, så ändringarna den gör kan inte användas för att säkert avgöra om ett Python-program körs i en virtuell miljö.
+Deklarera installationsmiljöer som virtuella Python-miljöer
+Som beskrivs i :pep:`405` består en virtuell Python-miljö i sin enklaste form av en kopia av eller symbolisk länk till Python-binärfilen, tillsammans med en katalog ``site-packages`` och en fil ``pyvenv.cfg`` med en nyckel ``home`` som anger var Python-standardbibliotekets moduler finns.
+Denna uppdelade installation med filen ``pyvenv.cfg`` utformades för standardmodulen :py:mod:`venv`, men kan användas av *alla* som tillhandahåller Python-installationer och vill att Python-specifika verktyg ska veta att de redan körs i en virtuell miljö och att ytterligare nästling varken krävs eller önskas.
+Även utan en fil ``pyvenv.cfg`` kommer varje metod, till exempel ``sitecustomize.py`` eller en ändring av den installerade Python-körtidsmiljön, att identifieras som och fungera som en virtuell Python-miljö om :py:data:`sys.prefix` och :py:data:`sys.base_prefix` får olika värden och ett motsvarande standardschema för paketinstallation samtidigt tillhandahålls i :py:mod:`sysconfig`.
+Maj 2012: Denna specifikation godkändes genom :pep:`405`.
+Välkända projekt-URL:er i metadata
+Detta dokument är främst avsett för dem som *använder* metadata. De bör använda normaliseringsreglerna och listan över välkända etiketter nedan för att presentera projekt-URL:er enhetligt i Pythons ekosystem.
+De som *producerar* metadata, exempelvis byggverktyg och enskilda paketansvariga, får fortsätta använda valfria etiketter inom de övergripande längdgränserna för ``Project-URL``. När det är möjligt *uppmuntras* användarna dock att välja meningsfulla etiketter som normaliseras till välkända etiketter.
+Se :ref:`Skriva din pyproject.toml – URL:er <writing-pyproject-toml-urls>` för vägledning om hur du väljer projektets URL-etiketter i paketets metadata.
+Denna specifikation definierades ursprungligen i :pep:`753`.
+:pep:`753` utfasar metadatafälten :ref:`core-metadata-home-page` och :ref:`core-metadata-download-url` till förmån för :ref:`core-metadata-project-url`. Den definierar också en procedur för normalisering och uppslagning som avgör om en ``Project-URL`` är ”välkänd”, det vill säga har den betydelse som tilldelats ``Home-page``, ``Download-URL`` eller andra vanliga projekt-URL:er.
+Detta gör att index, såsom Python Package Index, och andra efterföljande metadataanvändare kan presentera projekt-URL:er på ett enhetligt sätt.
+Normalisering av etiketter
+Normalisering av etiketter utförs av dem som *använder* metadata, inte av dem som producerar dem.
+För att avgöra om en ``Project-URL``-etikett är ”välkänd” bör metadataanvändare normalisera etiketten innan de jämför den med :ref:`listan över välkända etiketter <well-known-labels>`.
+Normaliseringsproceduren för ``Project-URL``-etiketter definieras av följande Python-funktion:
+Med vanliga ord *normaliseras* en etikett genom att all ASCII-interpunktion och alla blanktecken tas bort och resultatet sedan skrivs med gemener.
+Följande tabell visar exempel på etiketter före (råformat) och efter normalisering:
+Ursprunglig
+Normaliserad
+``Homepage``
+``homepage``
+``Home-page``
+``Home page``
+``Change_Log``
+``changelog``
+``What's New?``
+``whatsnew``
+``github``
+Välkända etiketter
+Listan över välkända etiketter är en levande standard som underhålls som en del av detta dokument.
+Följande tabell listar etiketter som är välkända för att anpassa presentationen av ``Project-URL``-metadata:
+Etikett (läsbar motsvarighet)
