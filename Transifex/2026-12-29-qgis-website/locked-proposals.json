@@ -8062,5 +8062,369 @@
     "previous": "",
     "suggested": "Algoritmen sparar körningsloggens innehåll fram till den punkt då ”Spara logg” körs i modellen till en fil.",
     "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27110,
+    "source": "This update implements two \"snapping\" features in the Processing model designer:",
+    "previous": "",
+    "suggested": "Uppdateringen inför två funktioner för fästning i bearbetningens modelldesigner:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27111,
+    "source": "Users can enable a new \"Enable Snapping\" option from the view menu, which will cause all component moving or resizing operations to automatically snap to grids",
+    "previous": "",
+    "suggested": "Användare kan aktivera det nya alternativet ”Aktivera fästning” på menyn Visa. Då fästs alla komponenter automatiskt mot rutnätet när de flyttas eller storleksändras.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27112,
+    "source": "After selecting some components, users can select Edit -> Snap Selected Components to Grid to manually snap just those selected components.",
+    "previous": "",
+    "suggested": "När användaren har markerat några komponenter går det att välja Redigera → Fäst markerade komponenter mot rutnätet för att fästa enbart dessa manuellt.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27113,
+    "source": "Additionally, I've added a helpful \"select all\" action for quickly selecting all components in a model.",
+    "previous": "",
+    "suggested": "Jag har också lagt till en åtgärd för att snabbt markera alla komponenter i en modell.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27114,
+    "source": "Feature: Add \"filter by geometry type\" and \"filter by layer type\" algorithms to processing",
+    "previous": "",
+    "suggested": "Funktion: Lägg till algoritmerna ”filtrera efter geometrityp” och ”filtrera efter lagertyp” i bearbetningsverktygen",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27115,
+    "source": "\"Filter by geometry type\": This algorithm filters features by their geometry type. Incoming features will be directed to different outputs based on whether they have a point, line or polygon geometry. It allows for model creation which responds to different input layer geometry types by applying different logic depending on the input geometry type.",
+    "previous": "",
+    "suggested": "”Filtrera efter geometrityp”: Algoritmen filtrerar objekt efter deras geometrityp. Inkommande objekt styrs till olika utdata beroende på om de har punkt-, linje- eller polygongeometri. Det gör att modeller kan tillämpa olika logik beroende på indatalagrets geometrityp.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27116,
+    "source": "\"Filter by layer type\": This algorithm allows conditional model branching based on an input layer type. For instance, it allows a model to adapt to the actual layer type of a generic \"map layer\" parameter input, and decide which branch of the model to run as a result.",
+    "previous": "",
+    "suggested": "”Filtrera efter lagertyp”: Algoritmen möjliggör villkorlig förgrening av modeller utifrån indatalagrets typ. En modell kan till exempel anpassa sig till den faktiska lagertypen för en allmän parameter av typen ”kartlager” och välja vilken gren som ska köras.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27117,
+    "source": "It also adds in the required API to allow algorithms to \"prune\" model branches based on their calculated results. For example, a model which returns the new *FlagPruneModelBranchesBasedOnAlgorithmResults* flag will cause any remaining parts of the model which are dependent on the outputs of that algorithm to be entirely skipped IF the algorithm does not return that particular output. (This is a prerequisite component for a future generic \"conditional branching by expression\" algorithm, and also used by \"filter by layer type\" to control the model flow based on the input layer type)",
+    "previous": "",
+    "suggested": "Den lägger också till det API som krävs för att algoritmer ska kunna ”beskära” modellgrenar utifrån beräknade resultat. Om en modell returnerar den nya flaggan *FlagPruneModelBranchesBasedOnAlgorithmResults* hoppas alla återstående delar som är beroende av algoritmens utdata över om algoritmen inte returnerar just dessa utdata. (Detta behövs för en framtida generell algoritm för ”villkorlig förgrening efter uttryck” och används också av ”filtrera efter lagertyp” för att styra modellflödet utifrån indatalagrets typ.)",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27118,
+    "source": "Feature: \"Remove Null Geometries\" algorithm can also remove EMPTY geometries",
+    "previous": "",
+    "suggested": "Funktion: Algoritmen ”Ta bort nullgeometrier” kan även ta bort tomma geometrier",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27119,
+    "source": "Empty geometries do not contain coordinates. Thus, like *null* geometries, empty geometries are not spatial data in a strict sense. To make it easier for users to clean a vector layer, the *Remove Null Gometries* algorithm now has an \"**Also remove empty geometries**\" option.",
+    "previous": "",
+    "suggested": "Tomma geometrier innehåller inga koordinater. Precis som *null*-geometrier är de därför i strikt mening inte rumsliga data. För att förenkla rensningen av vektorlager har algoritmen *Ta bort nullgeometrier* nu alternativet ”**Ta även bort tomma geometrier**”.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27121,
+    "source": "Improved model designer \"tool\" interaction, following the layout designer approach (e.g. alt + space = zoom drag mode, and selection tools follow their counterparts in layouts so shift+selection adds to selection, ctrl+selection removes, etc)",
+    "previous": "",
+    "suggested": "Förbättrad hantering av modelldesignerns verktyg enligt samma principer som i layoutdesignern (till exempel aktiverar Alt + blanksteg zoomning genom dragning, och markeringsverktygen fungerar som i layouter så att Skift + markering lägger till och Ctrl + markering tar bort från markeringen).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27124,
+    "source": "This change causes the parameters used when running the model from the designer to be remembered and saved into the model, so that each time you run the model from the designer you don't have to re-set all the input parameter values to the desired test ones.",
+    "previous": "",
+    "suggested": "Ändringen gör att parametrarna som används när modellen körs från designern sparas i modellen. Därmed behöver användaren inte återställa alla indataparametrar till önskade testvärden varje gång modellen körs därifrån.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27125,
+    "source": "Also includes a partial port of the model designer dialog from Python to c++, because c++ >> Python.",
+    "previous": "",
+    "suggested": "En del av modelldesignerns dialogruta har också porterats från Python till C++, eftersom C++ >> Python.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27126,
+    "source": "This new qgis\\_process tool allows users to run processing algorithms (both built-in, and those provided by plugins) directly from the console.",
+    "previous": "",
+    "suggested": "Det nya verktyget qgis\\_process gör att användare kan köra bearbetningsalgoritmer direkt från konsolen, både inbyggda algoritmer och sådana som tillhandahålls av insticksmoduler.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27127,
+    "source": "``qgis_process list`` will output a complete list of all available algorithms, grouped by provider.",
+    "previous": "",
+    "suggested": "``qgis_process list`` skriver ut en fullständig lista över alla tillgängliga algoritmer, grupperade efter leverantör.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27128,
+    "source": "``qgis_process plugins`` lists available and activated plugins which advertise the hasProcessingProvider metadata option (only these plugins are loaded by the tool)",
+    "previous": "",
+    "suggested": "``qgis_process plugins`` listar tillgängliga och aktiverade insticksmoduler som anger metadataalternativet hasProcessingProvider (verktyget läser bara in dessa insticksmoduler).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27129,
+    "source": "``qgis_process help algid`` outputs the help and input descriptions for the specified algorithm, e.g. ``qgis_process help native:centroids``",
+    "previous": "",
+    "suggested": "``qgis_process help algid`` visar hjälpen och indatabeskrivningarna för den angivna algoritmen, till exempel ``qgis_process help native:centroids``",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27130,
+    "source": "``qgis_process run``: runs an algorithm. Parameters are specified by a ``--param=value`` syntax. E.g.",
+    "previous": "",
+    "suggested": "``qgis_process run``: kör en algoritm. Parametrar anges med syntaxen ``--param=value``. Exempelvis",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27131,
+    "source": "An optional condition expression can be specified to control whether or not the warning/exception is raised, allowing logic like \"if the output layer from another algorithm contains more than 10 features, then abort the model execution\".",
+    "previous": "",
+    "suggested": "Ett valfritt villkorsuttryck kan anges för att styra om varningen eller undantaget ska utlösas. Det går till exempel att avbryta modellkörningen om utdatalagret från en annan algoritm innehåller fler än 10 objekt.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27132,
+    "source": "Feature: Show \"template layer\" field constraints in the \"Refactor Fields\" algorithm interface",
+    "previous": "",
+    "suggested": "Funktion: Visa fältbegränsningarna för ”mallager” i gränssnittet för algoritmen ”Omstrukturera fält”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27133,
+    "source": "The \"Refactor Fields\" algorithm now highlights constraints, and even lets you know more about them via tool-tips.",
+    "previous": "",
+    "suggested": "Algoritmen ”Omstrukturera fält” markerar nu begränsningar och visar mer information om dem i verktygstips.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27134,
+    "source": "Feature: Add @layers, @layer\\_ids project scope variables",
+    "previous": "",
+    "suggested": "Funktion: Lägg till projektvariablerna @layers och @layer\\_ids",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27135,
+    "source": "Add @layers, @layer\\_ids project scope variables which contain lists of map layers and map layers ids for all layers from the current project",
+    "previous": "",
+    "suggested": "Lägg till projektvariablerna @layers och @layer\\_ids som innehåller listor över kartlager respektive kartlager-ID:n för alla lager i det aktuella projektet",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27136,
+    "source": "This mimics the existing @map\\_layers, @map\\_layer\\_ids, but unlike the @map variants these return ALL project layers, not just those associated with the current context's map settings.",
+    "previous": "",
+    "suggested": "Detta efterliknar de befintliga @map\\_layers och @map\\_layer\\_ids, men till skillnad från varianterna med @map returnerar dessa ALLA projektlager, även de som inte hör till kartinställningarna i det aktuella sammanhanget.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27137,
+    "source": "Allows the user to add attributes directly in the New Scratch Layer dialog making it more consistent with other dialogs like New Shapefile/Geopackage. |image108|",
+    "previous": "",
+    "suggested": "Gör att användaren kan lägga till attribut direkt i dialogrutan Nytt tillfälligt lager, vilket gör den mer lik dialogrutor som Ny shapefil/Geopackage. |image108|",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27138,
+    "source": "Allow creating \"plain\" DBF files without associated geometries from the New Shapefile dialog.",
+    "previous": "",
+    "suggested": "Gör det möjligt att skapa ”rena” DBF-filer utan tillhörande geometrier från dialogrutan Ny shapefil.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27139,
+    "source": "Creating DBF tables can be useful in some cases and having to use third-party tools for this instead of doing it from within QGIS is inconvenient. This also makes the New Shapefile dialog more consistent with the New Geopackage dialog, which already allows \"geometryless\" tables to be created.",
+    "previous": "",
+    "suggested": "Det kan vara användbart att skapa DBF-tabeller i vissa fall, och det är besvärligt att behöva använda externa verktyg för detta i stället för att göra det i QGIS. Det gör också dialogrutan Ny shapefil mer lik dialogrutan Ny Geopackage, där det redan går att skapa ”geometrilösa” tabeller.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27142,
+    "source": "(As soon as oracle, db2, ... have the connections API implemented we'll instantly gain direct write support for those too!)",
+    "previous": "",
+    "suggested": "(Så snart anslutnings-API:t har implementerats för Oracle, DB2, … får vi direkt skrivstöd även för dem!)",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27143,
+    "source": "We do this via a nice inline version of the new \"new database table name\" widget.",
+    "previous": "",
+    "suggested": "Vi gör detta via en smidig inbäddad version av den nya komponenten ”nytt databastabellnamn”.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27144,
+    "source": "You can actually write scripts which output direct to ANY qgis data provider (including oracle and db2)... it's just that these don't get exposed in the UI because they don't yet support the connections API",
+    "previous": "",
+    "suggested": "Det går faktiskt att skriva skript som skickar utdata direkt till VALFRI dataleverantör i QGIS (inklusive Oracle och DB2) … de visas bara inte i gränssnittet eftersom de ännu inte stöder anslutnings-API:t.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27145,
+    "source": "Filter can be set from the legend tree's context menu (as for vector layers)",
+    "previous": "",
+    "suggested": "Filter kan anges från legendträdets snabbmeny (som för vektorlager)",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27147,
+    "source": "Feature: Add QGIS\\_SERVER\\_IGNORE\\_BAD\\_LAYERS config option",
+    "previous": "",
+    "suggested": "Funktion: Lägg till konfigurationsalternativet QGIS\\_SERVER\\_IGNORE\\_BAD\\_LAYERS",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27149,
+    "source": "Feature: Server project settings, add 'expanded' attribute",
+    "previous": "",
+    "suggested": "Funktion: Lägg till attributet ”expanded” i serverns projektinställningar",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27150,
+    "source": "In addition to the 'visible' and 'mutuallyExclusive' attribute, this update adds 'expanded' to the GetProjectSettings response of the server. The update allows a web client to see which layer tree elements are expanded / collapsed and to then present them the same way in the web map layer list.",
+    "previous": "",
+    "suggested": "Utöver attributen ”visible” och ”mutuallyExclusive” lägger uppdateringen till ”expanded” i serverns GetProjectSettings-svar. Det gör att en webbklient kan se vilka element i lagerträdet som är utfällda eller hopfällda och visa dem på samma sätt i webbkartans lagerlista.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27152,
+    "source": "QGIS server now supports the new parameters ``NO_MTEXT`` and ``FORCE_2D`` to control text and line symbology for generated DXF files.",
+    "previous": "",
+    "suggested": "QGIS Server stöder nu de nya parametrarna ``NO_MTEXT`` och ``FORCE_2D`` för att styra text- och linjesymbolik i genererade DXF-filer.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27156,
+    "source": "Feature: Allow plugins to register custom \"Project Open\" handlers",
+    "previous": "",
+    "suggested": "Funktion: Låt insticksmoduler registrera egna hanterare för ”Öppna projekt”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27157,
+    "source": "These allow plugins to extend the \"Open Project\" dialog by adding in support for new file filters, which appear in the formats drop down list alongside the existing \"QGS Projects\" entry.",
+    "previous": "",
+    "suggested": "De gör det möjligt för insticksmoduler att utöka dialogrutan ”Öppna projekt” med stöd för nya filfilter som visas i formatlistan tillsammans med den befintliga posten ”QGS-projekt”.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27158,
+    "source": "This change makes no difference for users who haven't checked the *enable experimental* option.",
+    "previous": "",
+    "suggested": "Ändringen påverkar inte användare som inte har markerat alternativet *aktivera experimentella funktioner*.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27160,
+    "source": "Models with static outputs for child algorithms, e.g. always saving a child algorithm's output to a geopackage or postgres layer",
+    "previous": "",
+    "suggested": "Modeller med statiska utdata för underordnade algoritmer, till exempel att alltid spara en underordnad algoritms utdata till ett GeoPackage- eller Postgres-lager",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27161,
+    "source": "Models with expression based output values for child algorithms, e.g. generating an automatic file name based on today's date and saving outputs to that file",
+    "previous": "",
+    "suggested": "Modeller med uttrycksbaserade utdatavärden för underordnade algoritmer, till exempel att automatiskt skapa ett filnamn utifrån dagens datum och spara utdata i den filen",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27162,
+    "source": "It's now possible to use expression-based layer sources in processing models.",
+    "previous": "",
+    "suggested": "Det går nu att använda uttrycksbaserade lagerkällor i bearbetningsmodeller.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27164,
+    "source": "So far this only includes changes to the qgis\\_core library.",
+    "previous": "",
+    "suggested": "Hittills omfattar detta endast ändringar i biblioteket qgis\\_core.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27165,
+    "source": "You can load a vector tile layer from Python console, e.g.::",
+    "previous": "",
+    "suggested": "Du kan läsa in ett vektortilelager från Python-konsolen, till exempel::",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27166,
+    "source": "It is also possible to load vector tiles from a local MBTiles file - for \"type\" use \"mbtiles\" and for \"url\" use a local path (e.g. \"/home/martin/x.mbtiles\").",
+    "previous": "",
+    "suggested": "Det går också att läsa in vektortiles från en lokal MBTiles-fil. Använd ”mbtiles” för ”type” och en lokal sökväg för ”url” (till exempel ”/home/martin/x.mbtiles”).",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27169,
+    "source": "Refactors the existing gui widget \"QgsExtentGroupBox\" to move the guts out to \"QgsExtentWidget\" (allowing it to be used in places where a group box is inappropriate/looks bad). It also adds a new \"condensed\" mode for the widget, because the default appearance is very space heavy.",
+    "previous": "",
+    "suggested": "Det befintliga GUI-elementet ”QgsExtentGroupBox” omstruktureras så att kärnfunktionaliteten flyttas till ”QgsExtentWidget”. Då kan den användas där en gruppruta är olämplig eller ser illa ut. Ett nytt ”kompakt” läge läggs också till eftersom standardutseendet tar mycket plats.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27170,
+    "source": "Allows QgsGeometry values to be set for extent parameter values. This is done to aid use of extent parameters with the \"precalculated value\" mode in models -- you can now use all the expression geometry functions to calculate a geometry and the bounding box of this is used for the parameter value in the child algorithm",
+    "previous": "",
+    "suggested": "Gör det möjligt att ange QgsGeometry-värden för utbredningsparametrar. Detta underlättar användningen av utbredningsparametrar i modellernas läge ”förberäknat värde” – nu kan alla geometrifunktioner för uttryck användas för att beräkna en geometri vars omslutande rektangel används som parametervärde i den underordnade algoritmen.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27171,
+    "source": "Adds interface hooks to allow plugins (and c++) to register \"development/debugging\" tools",
+    "previous": "",
+    "suggested": "Lägger till gränssnitt som låter insticksmoduler (och C++) registrera verktyg för ”utveckling/felsökning”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27172,
+    "source": "Layer load and rendering time debugging tools ... ?",
+    "previous": "",
+    "suggested": "Felsökningsverktyg för lagerinläsning och renderingstid …?",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27173,
+    "source": "Here's an example demo showing a \"Python locals\" dev tool:",
+    "previous": "",
+    "suggested": "Här är en demonstration som visar ett utvecklarverktyg för ”Python-lokala variabler”:",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27174,
+    "source": "Allow the definition of accepted layer types for ``QgsProcessingParameterMapLayer``. This is useful when an algorithm can work with different layer types (for example, points and rasters) and avoids duplication of the same algorithm with different inputs.",
+    "previous": "",
+    "suggested": "Gör det möjligt att definiera godtagna lagertyper för ``QgsProcessingParameterMapLayer``. Det är användbart när en algoritm kan arbeta med olika lagertyper (till exempel punkter och raster) och undviker att samma algoritm behöver dupliceras med olika indata.",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27182,
+    "source": "\"Loading PostGIS raster with QGIS 3.12.3 crashes\"",
+    "previous": "",
+    "suggested": "”Inläsning av PostGIS-raster med QGIS 3.12.3 kraschar”",
+    "status": "local proposal; publication not verified"
+  },
+  {
+    "index": 27199,
+    "source": "It is possible to store text into a numeric field, while it shouldn't be, using the Date/Time edit widget",
+    "previous": "",
+    "suggested": "Det går att lagra text i ett numeriskt fält med redigeringskomponenten Datum/tid, trots att det inte borde vara möjligt.",
+    "status": "local proposal; publication not verified"
   }
 ]
