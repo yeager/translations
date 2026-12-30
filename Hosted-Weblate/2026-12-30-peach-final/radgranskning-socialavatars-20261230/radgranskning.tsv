@@ -1,0 +1,169 @@
+id	nyckel	kinesiska	engelska	svenska
+238901161	harvest_social_avatars.xNotFound	X @{{handle}} 未取得（HTTP {{status}}）	X @{{handle}} not found (HTTP {{status}})	X @{{handle}} hittades inte (HTTP {{status}})
+238901162	harvest_social_avatars.xNameMissed	X @{{handle}} 页面没有命中名字链，此跳不采信	X @{{handle}}: the page matches no name in the name chain; this hop is not trusted	X @{{handle}}: sidan matchar inget namn i namnserien. Det här steget är inte tillförlitligt.
+238901163	harvest_social_avatars.aggregatorNotFound	集链页未取得：{{url}}（HTTP {{status}}）	Link page not found: {{url}} (HTTP {{status}})	Länksidan kunde inte hämtas: {{url}} (HTTP {{status}})
+238901164	harvest_social_avatars.aggregatorNameMissed	集链页标题与正文没有命中名字链，只记复核：{{url}}	Link page title and text match no name in the name chain; recorded for review only: {{url}}	Länksidans titel och text matchar inget namn i namnserien. Registreras bara för granskning: {{url}}
+238901165	harvest_social_avatars.babepediaNotFound	babepedia 档案像未取得或不是可用图片	babepedia profile image not found or not a usable image	Profilbilden på babepedia saknas eller är oanvändbar
+238901166	harvest_social_avatars.jaePortraitNotFound	jae 名录人像未取得或不是可用图片：{{portrait}}	jae directory portrait not found or not a usable image: {{portrait}}	Porträttet i jae-katalogen saknas eller är oanvändbart: {{portrait}}
+238901167	harvest_social_avatars.coverNotInstallable	作品封面只作为候选留档，不安装为人物头像	Video covers are kept as candidates only and are not installed as performer avatars	Videoomslag behålls bara som kandidater och installeras inte som avatarer för medverkande
+238901168	harvest_social_avatars.hashMismatch	缓存对象与竞选记录的哈希不一致，拒绝安装	Cached object hash does not match the selection record; refusing to install	Det cachade objektets hash matchar inte urvalsposten. Vägrar installera.
+238901169	harvest_social_avatars.carriedPending	并入上一批未判定候选 {{carried}} 条（{{name}}）	Merged {{carried}} undecided candidates from the previous batch ({{name}})	Slog ihop {{carried}} oavgjorda kandidater från föregående omgång ({{name}})
+238901170	harvest_social_avatars.entitiesHelp	逗号分隔的 entity id；缺省跑全部缺头像且有路线的人	Comma-separated entity IDs; by default runs everyone who lacks an avatar and has a route	Kommaseparerade entitets-ID:n. Som standard bearbetas alla som saknar avatar och har en väg genom kedjan.
+238901171	harvest_social_avatars.forceHelp	已有头像也参加竞选（默认跳过）；只有脸更大才覆盖	Also compete when an avatar already exists (skipped by default); only a larger face replaces it	Ta även med befintliga avatarer i urvalet (de hoppas normalt över). Ersätt bara om ansiktet är större.
+238901172	harvest_social_avatars.applyHelp	把过线的赢家头像落盘到 --avatars；缺省只产 CSV 不写盘	Write winning avatars that clear the bar to --avatars; by default only CSVs are produced	Skriv de vinnande avatarer som klarar gränsen till --avatars. Som standard skapas bara CSV-filer.
+238901173	harvest_social_avatars.targets	待跑 {{count}} 人：{{targets}}	{{count}} to run: {{targets}}	{{count}} att köra: {{targets}}
+238901174	harvest_social_avatars.entitySummary	[{{entityId}}] {{canonical}}：链接 {{links}} 条（自动 {{automatic}}）、候选 {{candidates}} 张	[{{entityId}}] {{canonical}}: {{links}} links ({{automatic}} automatic), {{candidates}} candidates	[{{entityId}}] {{canonical}}: {{links}} länkar ({{automatic}} automatiska), {{candidates}} kandidater
+238901175	harvest_social_avatars.faceDetectionUnavailable	人脸检测未取得（{{unavailable}}）：本轮按画布尺寸挑图，face_width 一列全是 0；模型可用后加 --force 重跑该批。	Face detection unavailable ({{unavailable}}): this run picked images by canvas size, so face_width is all 0; rerun the batch with --force once the model is available.	Ansiktsdetektering är otillgänglig ({{unavailable}}). Bilder valdes efter bildytans storlek och face_width är därför 0 för alla. Kör om med --force när modellen finns.
+238901176	harvest_social_avatars.dryRun	空跑：以上一张头像都没落盘；确认候选无误后加 --apply 重跑。	Dry run: none of the avatars above were written; after checking the candidates, rerun with --apply.	Provkörning. Inga avatarer ovan skrevs. Kontrollera kandidaterna och kör igen med --apply.
+238901177	harvest_social_avatars.candidates	候选	Candidates	Kandidater
+238901178	harvest_social_avatars.autoInstalled	自动安装	Auto-installed	Automatiskt installerade
+238901179	harvest_social_avatars.incumbentKept	在位的更好未覆盖	Kept better existing	Behöll de bättre befintliga
+238901180	harvest_social_avatars.withFace	带脸候选	Candidates with faces	Kandidater med ansikten
+238901181	harvest_social_avatars.linksToInstall	链接待装	Links to install	Länkar att installera
+238901182	harvest_social_avatars.linksToReview	链接待复核	Links to review	Länkar att granska
+238901183	harvest_social_avatars.candidatesCsv	候选 CSV	Candidates CSV	CSV med kandidater
+238901184	harvest_social_avatars.linksCsv	链接 CSV	Links CSV	CSV med länkar
+238901185	harvest_social_avatars.reviewLinksCsv	复核链接 CSV	Review links CSV	CSV med länkar för granskning
+238901186	harvest_social_avatars.installLinksHint	链接装账：python scripts/install_entity_links.py --database <db> --input {{name}} --apply --backup <备份路径>	Install links: python scripts/install_entity_links.py --database <db> --input {{name}} --apply --backup <backup path>	Installera länkar: python scripts/install_entity_links.py --database <db> --input {{name}} --apply --backup <backup path>
+238901187	harvest_social_avatars.description	"社媒存在感扩张：从已核实的 X 账号走到集链页，扩张全部社媒链接并取最高清头像。
+
+规范化流程（2026-09-02 与用户约定）：社媒链接与头像是同一条链路的两个产出——
+
+    entity_link 里的 X/Twitter（minnano-av 管线已装、人工复核过的）
+      → X 登出页：og:image 给本人头像、og:title 给显示名（名字闸门的证据）、
+        简介文本里的明文外链给集链页
+      → 集链页（lit.link / linktr.ee / allmylinks / twpf.jp）：服务端直出的
+        全部外链——Instagram、TikTok、Threads、Fantia、DMM/MGStage 检索……
+      → 各社媒头像同图去重，取最大的最清晰的一张。
+
+产出三份东西：
+  1) 链接安装队列 CSV（喂 install_entity_links.py；只含名字闸门通过的行）；
+  2) 闸门没过的行进复核 CSV，只记录不安装；
+  3) 头像候选 CSV（performer-avatar-candidate- 前缀，复核页照常可读），其中质量、
+     身份都过关的赢家在 `--apply` 下装进 generated/avatars——用户已明确授权
+     「不同社媒头像一般是一样的，取最大的最清晰的；不行就加入复核」。
+     达不到自动安装线的照样进复核队列，由人在复核页批准。
+
+缺省是空跑：只产上面三份 CSV，一个字节都不落盘。装错的是人脸，而人脸正是复核
+队列存在的理由（KRONE 那次「人对、页面错」就是这一类），所以本脚本和仓库里其余
+写入脚本一样，写盘必须显式 `--apply`。
+
+`--apply` 只往好里换：落盘前先按同一把尺（`rank_key`）量一次盘上那张，脸没有更大就
+不覆盖。头像目录是几条管线共用的，本脚本的候选池未必比别人装的强。
+
+头像源（登出可取；取不到的只记链接，不产头像）：
+  X          profile_images 原图（无尺寸后缀），失败退 _400x400 / _200x200
+  lit.link   本人 profile icon 节点与页面声明的头像原图
+  babepedia  /pics/<Babe>.jpg —— creator 实体走 babepedia-candidates.csv 的命中行
+  jae        Japan Adult Expo 名录里片商自己交的人像 —— 走
+             harvest_directory_links.py 产的 jae-performer-links-portraits.csv 命中行
+Instagram 登出页拿不到头像图；TikTok 的 oembed 头像只有百来像素——都只记链接。
+
+身份闸门是链式核验：minnano-av 重定向装进账本 → X 页 og:title 命中名字链 →
+集链页标题/正文命中名字链。每一跳都有名字证据，断在哪一跳，那一跳之后的产出
+就只进复核不自动写入。
+"	"Social media presence expansion: go from verified X accounts to link-in-bio pages, expand all social links, and
+fetch the highest-resolution avatar.
+
+Standard flow (agreed with the user on 2026-09-02): social links and avatars are two outputs of the same chain:
+
+    X/Twitter in entity_link (installed by the minnano-av pipeline and reviewed by a human)
+      → X signed-out page: og:image gives the person's avatar, og:title gives the display name (evidence for
+        the name gate), and plain-text links in the bio give the link-in-bio page
+      → link-in-bio page (lit.link / linktr.ee / allmylinks / twpf.jp): every external link, rendered
+        server-side: Instagram, TikTok, Threads, Fantia, DMM/MGStage searches...
+      → deduplicate identical avatars across social platforms and take the largest, sharpest one.
+
+Three outputs:
+  1) a link install queue CSV (feeds install_entity_links.py; only rows that pass the name gate);
+  2) rows that fail the gate go into a review CSV, recorded but not installed;
+  3) an avatar candidate CSV (performer-avatar-candidate- prefix, readable by the review page as usual), whose
+     winners passing both quality and identity are installed into generated/avatars under `--apply`; the user has
+     explicitly authorized ""avatars on different social platforms are usually the same; take the largest and
+     sharpest, and if that doesn't work, add it to review"". Those below the auto-install bar still go into the
+     review queue for a human to approve on the review page.
+
+The default is a dry run: only the three CSVs above are produced, and not a single byte is written to disk. What gets
+installed wrongly is a face, and faces are exactly why the review queue exists (the KRONE case of ""right person,
+wrong page"" was this kind), so like every other write script in the repository, writing to disk requires an
+explicit `--apply`.
+
+`--apply` only swaps in something better: before writing, the image on disk is measured with the same yardstick
+(`rank_key`), and it is not overwritten unless the face is larger. The avatar directory is shared by several
+pipelines, and this script's candidate pool is not necessarily better than what others installed.
+
+Avatar sources (available signed out; where none can be fetched, only the link is recorded and no avatar produced):
+  X          profile_images original (no size suffix), falling back to _400x400 / _200x200
+  lit.link   the person's profile icon node and the original avatar declared by the page
+  babepedia  /pics/<Babe>.jpg — creator entities use matching rows in babepedia-candidates.csv
+  jae        portraits submitted by studios themselves in the Japan Adult Expo directory — use matching
+             rows in jae-performer-links-portraits.csv produced by harvest_directory_links.py
+Signed-out Instagram pages give no avatar image, and TikTok's oembed avatar is only about a hundred pixels; both
+record the link only.
+
+The identity gate is a chain of checks: minnano-av redirect installed into the database → X page og:title matches
+the name chain → link-in-bio page title/body matches the name chain. Every hop has name evidence; wherever the
+chain breaks, outputs after that hop go only to review and are never written automatically.
+"	"Utöka närvaron i sociala medier. Gå från verifierade X-konton till
+länksamlarens sida, hämta alla sociala länkar och den högupplösta avatarbilden.
+
+Standardflöde (överenskommet med användaren 2026-09-02). Sociala länkar och avatarer är två resultat från samma kedja:
+
+    X/Twitter i entity_link (installerat via minnano-av och granskat av en person)
+      → utloggad X-sida: og:image ger avataren, og:title ger visningsnamnet som underlag
+      för namnkontrollen och vanliga textlänkar i presentationen ger länksamlarens sida
+      → länksamlarens sida (lit.link / linktr.ee / allmylinks / twpf.jp): alla externa länkar
+      som återges på servern, exempelvis Instagram, TikTok, Threads, Fantia och DMM/MGStage-sökningar
+      → ta bort identiska avatarer från olika plattformar och välj den största och skarpaste.
+
+Tre resultat:
+  1) en CSV med länkar att installera för install_entity_links.py, bara rader som klarar namnkontrollen
+  2) rader som inte klarar kontrollen går till en gransknings-CSV och installeras inte
+  3) en CSV med avatarkandidater (prefix performer-avatar-candidate-, kan läsas av granskningssidan). Vinnare som
+  klarar kvalitets- och identitetskontrollen installeras i
+  generated/avatars med --apply. Användaren har uttryckligen
+  godkänt att den största och skarpaste bilden väljs när avatarer på olika plattformar är samma, och att övriga
+  går till granskning. De som ligger under gränsen för automatisk installation går till kön för manuell granskning.
+
+Som standard görs en provkörning. Bara de tre CSV-filerna skapas och inga bilder
+skrivs till disk. En felaktigt installerad bild kan visa ett ansikte. Det är därför
+granskningskön finns. KRONE-fallet med rätt person men fel sida var av det slaget.
+Precis som andra skrivande skript kräver bildskrivning ett uttryckligt --apply.
+
+--apply ersätter bara med något bättre. Före skrivning mäts den befintliga
+bilden med samma mått (rank_key) och skrivs inte över om ansiktet
+inte är större. Flera flöden delar avatarkatalogen och den här kandidatgruppen är inte nödvändigtvis bättre än redan installerade bilder.
+
+Avatarkällor (tillgängliga utloggad. Om ingen bild kan hämtas registreras bara länken):
+  X          originalet i profile_images utan storlekssuffix, med _400x400 / _200x200 som reserv
+  lit.link   personens profilikon och originalavataren som sidan anger
+  babepedia  /pics/<Babe>.jpg, kreatörsentiteter använder matchande rader i babepedia-candidates.csv
+  jae        porträtt från studiorna själva i Japan Adult Expo-katalogen. Använd
+  matchande rader i jae-performer-links-portraits.csv från harvest_directory_links.py
+Utloggade Instagram-sidor ger ingen avatarbild och TikToks oembed-avatar
+är bara omkring hundra pixlar. För båda registreras bara länken.
+
+Identitetskontrollen är en kedja. Omdirigeringen från minnano-av är installerad
+i databasen → X-sidans og:title matchar namnserien → länksamlarens sidtitel
+eller innehåll matchar namnserien. Varje steg har namnunderlag. Om kedjan bryts går senare resultat bara till granskning och skrivs aldrig automatiskt.
+"
+238901188	harvest_social_avatars.bioLink	X @{{handle}} 简介外链	Link in X @{{handle}} bio	Länk i X @{{handle}}-presentation
+238901189	harvest_social_avatars.xAvatar	X @{{handle}} 头像 {{width}}×{{height}}	X @{{handle}} avatar {{width}}×{{height}}	X @{{handle}} avatar {{width}}×{{height}}
+238901190	harvest_social_avatars.pageAnchor	{{host}} 页面锚点	Link on {{host}}	Länk på {{host}}
+238901191	harvest_social_avatars.pageAnchorTitled	{{host}} 页面锚点，标题「{{title}}」	"Link on {{host}}, page title ""{{title}}"""	"Länk på {{host}}, sidtitel ""{{title}}"""
+238901192	harvest_social_avatars.pageAvatar	{{host}} 头像 {{width}}×{{height}}	{{host}} avatar {{width}}×{{height}}	{{host}}-avatar {{width}}×{{height}}
+238901193	harvest_social_avatars.babepediaPortrait	babepedia「{{name}}」档案像 {{width}}×{{height}}，回配判定「{{verdict}}」	"babepedia ""{{name}}"" profile photo {{width}}×{{height}}, match verdict ""{{verdict}}"""	"babepedia ""{{name}}"" profilfoto {{width}}×{{height}}, matchningsbedömning ""{{verdict}}"""
+238901194	harvest_social_avatars.jaePortrait	jae 名录「{{matched}}」人像 {{width}}×{{height}}，页面 {{page}}	"jae directory ""{{matched}}"" portrait {{width}}×{{height}}, page {{page}}"	"jae-katalog ""{{matched}}"" porträtt {{width}}×{{height}}, sida {{page}}"
+238901195	harvest_social_avatars.coverFallback	单人作品 {{code}} 完整封面	Full cover of solo video {{code}}	Fullständigt omslag för solovideo {{code}}
+238901196	harvest_social_avatars.sameImage	；{{evidence}}（同图）	; {{evidence}} (same image)	; {{evidence}} (samma bild)
+238901197	harvest_social_avatars.winnerNoFace	竞选赢家但检不出真人脸（多半是动漫头像），不自动安装，待复核	Winner, but no real face detected (probably an anime avatar); not installed automatically, needs review	Vinnare, men inget verkligt ansikte upptäcktes (troligen en anime-avatar). Installeras inte automatiskt, behöver granskas.
+238901198	harvest_social_avatars.winnerPassed	竞选赢家；质量与身份过关	Winner; quality and identity pass	Vinnare, kvalitet och identitet godkända
+238901199	harvest_social_avatars.belowAutoBar	，未达自动安装线，待复核	, below the auto-install bar; needs review	, under gränsen för automatisk installation, behöver granskas
+238901200	harvest_social_avatars.aboveAutoBar	，已过自动安装线；加 --apply 才落盘	, above the auto-install bar; add --apply to write it	, över gränsen för automatisk installation, lägg till --apply för att skriva
+238901201	harvest_social_avatars.incumbentLarger	，盘上那张的脸更大（{{incumbent}} px vs {{candidate}} px），不覆盖	, the face in the installed photo is larger ({{incumbent}} px vs {{candidate}} px); not replaced	, ansiktet i det installerade fotot är större ({{incumbent}} px mot {{candidate}} px), ersattes inte
+238901202	harvest_social_avatars.installedAs	，已安装 {{name}}	, installed as {{name}}	, installerad som {{name}}
+238901203	harvest_social_avatars.winnerUnverified	竞选赢家但身份未核实；先核链接再装	Winner, but identity not verified; check the links before installing	Vinnare, men identiteten är inte verifierad. Kontrollera länkarna före installation.
+238901204	harvest_social_avatars.runnerUp	竞选落选（同图或脸更小）；留档备查	Not chosen (same image or smaller face); kept for reference	Inte vald (samma bild eller mindre ansikte). Behålls som referens.
+238901205	harvest_social_avatars.verdictMatched	命中	Matched	Matchade
+238901206	harvest_social_avatars.verdictNeedsReview	需人工确认	Needs review	Behöver granskas
+238901207	harvest_social_avatars.nameGateFailed	名字闸门未过	Name gate not passed	Namnkontrollen godkändes inte
