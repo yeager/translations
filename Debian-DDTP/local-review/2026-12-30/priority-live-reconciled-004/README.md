@@ -1,0 +1,1 @@
+Four live owner revisions compared with English sources and checked with five QA tools. Read-only observations. No independent approval or publication claimed. libxtst-dev excluded because the source changed.
