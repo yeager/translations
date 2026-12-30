@@ -1,0 +1,35 @@
+Detta kan översättas till en offentlig versionsidentifierare som följer specifikationen, ``<year>.<serial>``, där löpnumret börjar på noll eller ett (för utgåvan "<year>a") och höjs vid varje efterföljande databasuppdatering under året.
+Liksom för andra översatta versionsidentifierare kan motsvarande version av Olson-databasen anges i projektets metadata.
+En versionsangivelse består av en serie versionsvillkor som skiljs åt med kommatecken. Till exempel::
+Jämförelseoperatorn avgör vilken typ av versionsvillkor det är:
+``~=``: Villkoret `kompatibel utgåva <Compatible release_>`__
+``==``: Villkoret `versionsmatchning <Version matching_>`__
+``!=``: Villkoret `versionsuteslutning <Version exclusion_>`__
+``<=``, ``>=``: Villkoret `inkluderande ordningsjämförelse <Inclusive ordered comparison_>`__
+``<``, ``>``: Villkoret `exkluderande ordningsjämförelse <Exclusive ordered comparison_>`__
+``===``: Villkoret `godtycklig likhet <Arbitrary equality_>`__.
+Kommat (”,”) motsvarar ett logiskt **och**. En kandidatversion måste uppfylla alla angivna versionsvillkor för att matcha versionsangivelsen som helhet.
+Blanktecken mellan en villkorsoperator och den följande versionsidentifieraren är valfria, liksom blanktecken runt kommatecknen.
+När flera kandidatversioner matchar en versionsangivelse BÖR den senaste versionen enligt ordningen i det standardiserade `versionssystemet <Version scheme_>`__ föredras. Hur förutgåvor hanteras som kandidatversioner BÖR följa avsnittet `Hantering av förutgåvor <Handling of pre-releases_>`__.
+Utom där det särskilt anges nedan FÅR lokala versionsidentifierare INTE förekomma i versionsangivelser. Lokala versionsetiketter MÅSTE helt ignoreras när verktyg kontrollerar om kandidatversioner matchar en given versionsangivelse.
+Kompatibel utgåva
+Ett villkor för kompatibel utgåva består av operatorn ``~=`` och en versionsidentifierare. Det matchar varje kandidatversion som förväntas vara kompatibel med den angivna versionen.
+Den angivna versionsidentifieraren måste ha standardformatet som beskrivs i `Versionssystem <Version scheme_>`__. Lokala versionsidentifierare är INTE tillåtna i denna versionsangivelse.
+För en given utgåveidentifierare ``V.N`` motsvarar villkoret för kompatibel utgåva ungefär följande två jämförelsevillkor::
+Operatorn FÅR INTE användas med ett versionsnummer som bara har ett segment, till exempel ``~=1``.
+Följande grupper av versionsvillkor är till exempel likvärdiga::
+Om en förutgåva, efterutgåva eller utvecklingsutgåva anges i ett villkor för kompatibel utgåva som ``V.N.suffix`` ignoreras suffixet när den nödvändiga prefixmatchningen fastställs::
+Utfyllnadsreglerna för jämförelse av utgåvesegment gör att den förväntade framåtkompatibiliteten i ett villkor för kompatibel utgåva kan styras genom att lägga till fler nollor i versionsangivelsen::
+Versionsmatchning
+Ett versionsmatchningsvillkor innehåller versionsmatchningsoperatorn ``==`` och en versionsidentifierare.
+Den angivna versionsidentifieraren måste ha standardformatet som beskrivs i `Versionssystem <Version scheme_>`__, men offentliga versionsidentifierare får avslutas med ``.*`` enligt beskrivningen nedan.
+Som standard bygger versionsmatchningsoperatorn på strikt likhet. Den angivna versionen måste vara exakt densamma som den begärda versionen. Den *enda* omvandlingen är att utgåvesegmentet fylls ut med nollor så att segmenten jämförs med samma längd.
+Om strikt versionsmatchning är lämplig beror på versionsangivelsens användningsfall. Automatiserade verktyg BÖR åtminstone varna och FÅR helt avvisa olämplig strikt versionsmatchning.
+Prefixmatchning kan begäras i stället för strikt jämförelse genom att lägga till ``.*`` sist i versionsidentifieraren i matchningsvillkoret. Då ignoreras ytterligare avslutande segment när verktyget avgör om en versionsidentifierare matchar villkoret. Om den angivna versionen bara innehåller ett utgåvesegment ignoreras även avslutande komponenter i detta segment, eller att de saknas.
+För versionen ``1.1.post1`` skulle exempelvis följande villkor matcha eller inte matcha enligt nedan::
+Vid prefixmatchning anses förutgåvesegmentet ha en underförstådd inledande ``.``. För versionen ``1.1a1`` skulle följande villkor därför matcha eller inte matcha enligt nedan::
+En exakt matchning räknas också som en prefixmatchning, vilket följer av de vanliga reglerna för nollutfyllnad av versionsidentifierarnas utgåvesegment. För versionen ``1.1`` skulle följande villkor matcha eller inte matcha enligt nedan::
+En prefixmatchning får inte innehålla en utvecklingsutgåva eller lokal utgåva, såsom ``1.0.dev1.*`` eller ``1.0+foo1.*``. Ett eventuellt utvecklingsutgåvesegment är alltid det sista segmentet i den offentliga versionen, och den lokala versionen ignoreras vid jämförelse. Därför vore det meningslöst att använda något av dem i en prefixmatchning.
+Det avråds starkt från att använda ``==`` utan åtminstone jokerteckensuffixet när beroenden för publicerade distributioner definieras, eftersom det försvårar införandet av säkerhetsrättningar. Den strikta jämförelseoperatorn är främst avsedd för beroenden vid reproducerbara *driftsättningar av program* som använder ett gemensamt distributionsindex.
+Om den angivna versionsidentifieraren är offentlig, utan lokal versionsetikett, MÅSTE kandidatversionernas lokala versionsetiketter ignoreras vid matchningen.
+Om den angivna versionsidentifieraren är lokal MÅSTE kandidatversionernas lokala versionsetiketter beaktas vid matchningen. Den offentliga versionsidentifieraren matchas enligt beskrivningen ovan och den lokala etikettens likvärdighet kontrolleras med strikt strängjämförelse.
