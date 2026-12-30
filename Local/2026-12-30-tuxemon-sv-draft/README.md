@@ -1,0 +1,9 @@
+# Tuxemon – svensk lokalisering
+
+Källrevisionen anges i revision.txt. Katalogen base.sv.po innehåller 5 400 unika nycklar, varav 170 har svenska förslag. Övriga är tomma. review.tsv visar källtext och förslag för föremål, typbär och tillhörande beskrivningar.
+
+Källfilen innehåller tre dubblerade nycklar. Två har motstridiga engelska värden. source-collisions.json dokumenterar dem. I utkastet finns varje nyckel en gång och kollisionsfallen är oöversatta. Källprojektet behöver reda ut de motstridiga nycklarna.
+
+msgfmt passerade för den genererade katalogen. l10n-lint passerade för de 170 översatta posterna. Svlang, Hunspell, FOSS-terminologibanken och svenska TMX-minnen användes som stöd. Automatisk kontroll ersätter inte granskning i spelet.
+
+Hosted Weblate svarade med HTTP 429 vid kontrollen. Ingen uppladdning eller PR gjordes. Katalogen är ett pågående lokalt utkast.

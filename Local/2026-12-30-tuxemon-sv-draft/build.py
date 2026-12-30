@@ -1,0 +1,100 @@
+from pathlib import Path
+import polib,re,json,csv
+r=Path(__file__).parent
+src=polib.pofile(str(r/'base.en.po'))
+out=polib.POFile()
+out.metadata=dict(src.metadata,Language='sv',**{'Language-Team':'Swedish','Last-Translator':'Swedish localization draft','X-Generator':'Local review draft'})
+types={'cosmic':'Kosmisk','earth':'Jord','fire':'Eld','frost':'Frost','heroic':'Heroisk','metal':'Metall','lightning':'Blixt','normal':'Normal','shadow':'Skugga','sky':'Himmel','venom':'Gift','water':'Vatten','wood':'Trä'}
+names={}
+for k,t in types.items():
+ names[k+'_berry']=t+'bär' if k not in ('cosmic','heroic','normal') else {'cosmic':'Kosmiskt bär','heroic':'Heroiskt bär','normal':'Normalt bär'}[k]
+ names[k+'_berry_description']='Ändrar Tuxemonens typ till '+t.lower()+'.'
+for k,n in {'potion':'Dryck','super_potion':'Superdryck','imperial_potion':'Kejsardryck','mega_potion':'Megadryck','ancient_tea':'Forntida te','imperial_tea':'Kejsarte','mystery_tea':'Mystiskt te','tea':'Te','revive':'Återupplivare','tuxeball':'Tuxeball'}.items():names[k]=n
+for k in ('potion','super_potion','imperial_potion','mega_potion'):
+ e=src.find(k+'_description');n=re.search(r'by (\d+) HP',e.msgstr).group(1)
+ names[k+'_description']='Återställer '+n+' HP hos en Tuxemon.'
+for k in ('ancient_tea','imperial_tea','mystery_tea','tea'):
+ e=src.find(k+'_description');n=re.search(r'[\d,]+',e.msgstr).group().replace(',',' ')
+ names[k+'_description']='Ger en Tuxemon '+n+' XP.'
+names.update({
+'revive_description':'Återupplivar en utslagen Tuxemon och återställer hälften av dess HP.',
+'tuxeball_description':'Fångar en Tuxemon.',
+})
+for k,t in {'earth':'jord','fire':'eld','metal':'metall','water':'vatten','wood':'trä'}.items():
+ names['tuxeball_'+k]=t.capitalize()+'-Tuxeball'
+ names['tuxeball_'+k+'_description']='Fångar Tuxemon av typen '+t+' lättare.'
+for k,n,desc in [
+ ('male','Hane-Tuxeball','Fångar Tuxemon av hankön lättare.'),
+ ('female','Hona-Tuxeball','Fångar Tuxemon av honkön lättare.'),
+ ('neuter','Könsneutral Tuxeball','Fångar könsneutrala Tuxemon lättare.'),
+ ('park','Park-Tuxeball','Parkens officiella fångstredskap. Det fungerar bara inne i parken.'),
+ ('candy','Godis-Tuxeball','Fångar en Tuxemon och höjer dess nivå med ett vid fångsten.'),
+ ('lavish','Lyx-Tuxeball','Har betydligt högre fångstchans än ädel-Tuxeball.'),
+ ('ancient','Forntida Tuxeball','En Tuxeball från förr som kan fånga vilken Tuxemon som helst utan att misslyckas.'),
+ ('crusher','Krossar-Tuxeball','Den här Tuxeballen bryter igenom försvaret och får högre fångstchans ju högre motståndarens försvar är. Den misslyckas om ett skyddande tillstånd är aktivt.'),
+ ('xero','Xero-Tuxeball','Den här ovanliga Tuxeballen ökar fångstchansen om motståndarens Tuxemon har en annan typ än din, men minskar den om typerna är desamma.'),
+ ('omni','Omni-Tuxeball','Den här ovanliga Tuxeballen ökar fångstchansen om motståndarens Tuxemon har samma typ som din, men minskar den om typerna skiljer sig åt.'),
+ ('hardened','Härdad Tuxeball','Fångar en Tuxemon och går inte sönder om fångsten misslyckas.'),
+ ('hearty','Mustig Tuxeball','Vid fångst ändras Tuxemonens positiva smak till mustig.'),
+ ('peppy','Sprallig Tuxeball','Vid fångst ändras Tuxemonens positiva smak till sprallig.'),
+ ('refined','Förfinad Tuxeball','Vid fångst ändras Tuxemonens positiva smak till förfinad.'),
+ ('salty','Salt Tuxeball','Vid fångst ändras Tuxemonens positiva smak till salt.'),
+ ('zesty','Kryddig Tuxeball','Vid fångst ändras Tuxemonens positiva smak till kryddig.'),
+ ('grand','Storartad Tuxeball','Ger ännu högre fångstchans än lyx-Tuxeball.'),
+ ('majestic','Majestätisk Tuxeball','Det främsta valet för att fånga även de mest svårfångade Tuxemon.'),
+ ('noble','Ädel Tuxeball','En måttlig förbättring av den vanliga Tuxeballen.'),
+ ('diurnal','Dag-Tuxeball','Fångar lättare på dagen men är betydligt mindre effektiv på natten.'),
+ ('nocturnal','Natt-Tuxeball','Fångar lättare på natten men är betydligt mindre effektiv på dagen.'),
+ ('gambler','Spelarens Tuxeball','Den här Tuxeballens fångstchans varierar kraftigt, från mycket låg till exceptionellt hög.'),
+ ]:
+ names['tuxeball_'+k]=n;names['tuxeball_'+k+'_description']=desc
+for k,n in {'armour':'rustning','dodge':'undvikande','melee':'närkamp','ranged':'avståndsförmåga','speed':'hastighet'}.items():
+ names['boost_'+k]='Stärk '+n
+ names['boost_'+k+'_description']='Höjer värdet för '+n+' med två steg under resten av striden.'
+for k,n,gem in [('armour','rustning','diamanten'),('dodge','undvikande','opalen'),('hp','HP','kvartsen'),('melee','närkamp','rubinen'),('ranged','avståndsförmåga','smaragden'),('speed','hastighet','spinellen')]:
+ names['raise_'+k]='Höj '+n
+ names['raise_'+k+'_description']='Lär av '+gem+' och träna upp '+n+'.'
+pairs=[
+('alpha_seep','Alfadoftsekret','Tjockt slemhaltigt sekret från doftkörtlarna hos rovdjur högst upp i näringskedjan, insamlat när deras revircykel når sin höjdpunkt.'),
+('repellent','Avskräckningssprej','Håll vilda möten borta med den här illaluktande sprejen.'),
+('fishing_rod','Fiskespö','Fånga fisk.'),
+('poseidon','Poseidon','Fiskespö för proffs.'),
+('neptune','Neptunus','Avancerat fiskespö.'),
+('hatchet','Yxa','Röj undan besvärliga stockar med yxan.'),
+('surfboard','Surfbräda','Från din mamma. Den låter dig färdas snabbare.'),
+('gold_pass','Guldkort','Njut av katedralens lyxtjänster.'),
+('dojo_pass','Dojo-kort','Ger en person tillträde till elementens dojo.'),
+('book_wishes','Önskeboken','Prestationsmaniakens lista över prestationer du kan försöka uppnå.'),
+('earthmover_key','Jordflyttarnyckel','Kan vara till nytta om en gigantisk jordflyttare blockerar vägen.'),
+('sledgehammer','Slägga','Slå sönder grå stenblock.'),
+('shammer_fossil','Shammer-fossil','Det liknar skallen från en forntida hund, men är hårt som sten.'),
+('rhincus_fossil','Rhincus-fossil','Det liknar skallen från en tandförsedd fågel, men är hårt som sten.'),
+('nu_phone','Nu-telefon','Med den kan du göra mycket, till exempel ringa hem.'),
+('bivouac','Bivack','Vila som på ett riktigt läkecenter. Förbrukas när den används.'),
+('drone','Drönare','Byt ut en Tuxemon i laget mot en från förvaringen.'),
+('spyder_pass','Spyder-pass','Det här borde ge dig tillträde till platser som bara Spyders konspiratörer får besöka.'),
+('app_radio','Radioapp','Lyssna på lokala sändningar, uppdragsnyheter och bakgrundsprat från hela regionen.'),
+('app_banking','Bankapp','Kom åt dina pengar när du är i en stad.'),
+('app_contacts','Kontaktapp','Ring dina vänner och utmana valfria personer på strid.'),
+('app_map','Kartapp','Använd den här på telefonen för att se var du är.'),
+('app_renaming','Namnapp','Ge din Tuxemon en ny identitet med ett nytt namn. Gör den till din egen!'),
+('app_tuxepedia','Tuxepedia-app','Håll reda på information om Tuxemon här och dela den med världen.'),
+]
+for k,n,d in pairs:names[k]=n;names[k+'_description']=d
+selected=src[:170]
+assert set(e.msgid for e in selected)==set(names),(set(e.msgid for e in selected)-set(names),set(names)-set(e.msgid for e in selected))
+seen=set()
+for e in src:
+ if e.msgid in seen:continue
+ seen.add(e.msgid)
+ n=polib.POEntry(msgid=e.msgid,msgstr=names.get(e.msgid,''),comment='English: '+e.msgstr,occurrences=e.occurrences)
+ out.append(n)
+out.save(str(r/'base.sv.po'))
+with (r/'review.tsv').open('w',newline='') as f:
+ w=csv.writer(f,delimiter='\t');w.writerow(['key','english','swedish'])
+ for e in selected:w.writerow([e.msgid,e.msgstr,names[e.msgid]])
+q=polib.POFile();q.metadata=out.metadata
+for e in out[:170]:
+ q.append(polib.POEntry(msgid=src.find(e.msgid).msgstr,msgstr=e.msgstr,msgctxt=e.msgid))
+q.save(str(r/'qa.po'));(r/'text.txt').write_text('\n'.join(e.msgstr for e in out[:170]))
+print('translated',len(names),'total',len(out))
