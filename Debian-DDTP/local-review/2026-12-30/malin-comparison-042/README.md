@@ -1,0 +1,1 @@
+Separate local Malin-role source comparison. No DDTSS votes cast. Ecore equivalent; python3-gdbm flagged for missing package, but Beroendepaket explicitly includes paket. Source and candidate checked locally. Model output is advisory.
