@@ -1,0 +1,1 @@
+Source comparisons and five-tool QA. Ecore and language corrections prepared for paced owner submission. Submission and publication are tracked separately in local journals. Two live language revisions were observed read-only.
