@@ -1,0 +1,62 @@
+[
+  {
+    "source": "mcedit is a link to B<mc>, the main GNU Midnight Commander executable.  Executing GNU Midnight Commander under this name requests staring the internal editor and opening the I<file> specified on the command line.  The editor is based on the terminal version of B<cooledit> - standalone editor for X Window System.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The internal file editor is a full-featured full screen editor.  It can edit files up to 64 megabytes.  It is possible to edit binary files.  The features it presently supports are: block copy, move, delete, cut, paste; key for key undo; pull-down menus; file insertion; macro commands; regular expression search and replace (and our own scanf-printf search and replace); shift-arrow text highlighting (if supported by the terminal); insert-overwrite toggle; word wrap; autoindent; tunable tab size; syntax highlighting for various file types; and an option to pipe text blocks through shell commands like indent and ispell.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "In addition to that, Shift combined with arrows does text highlighting (if supported by the terminal): B<Ctrl-Ins> copies to the file B<~/.cache/mc/mcedit/mcedit.clip>, B<Shift-Ins> pastes from B<~/.cache/mc/mcedit/mcedit.clip>, B<Shift-Del> cuts to B<~/.cache/mc/mcedit/mcedit.clip>, and B<Ctrl-Del> deletes highlighted text.  Mouse highlighting also works on some terminals.  To use the standard mouse support provided by your terminal, hold the Shift key.  Please note that the mouse support in the terminal doesn't share the clipboard with B<mcedit>.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "This means that ctrl-W hotkey initiates the I<ExecuteScript(25)> action, then editor handler translates this into execution of B<~/.local/share/mc/mcedit/macros.d/macro.25.sh> shell script.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "External scripts are stored in B<~/.local/share/mc/mcedit/macros.d/> directory and must be named as B<macro.XXXX.sh> where B<XXXX> is the number from 0 to 9999.  See B<Menu File Edit> for more detail about format of the script.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "and I<%U> Similar to the I<%t> and I<%T> macros, but in addition the files are untagged. You can use this macro only once per menu file entry or extension file entry, because next time there will be no tagged files.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "B<mcedit> can be used to navigation through code with tags files created by etags or ctags commands. If there is no file TAGS code navigation would not work.  In example, in case of exuberant-ctags for C language command will be:",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The file is divided into sections, each beginning with a line with the B<file> command.  The sections are normally put into separate files using the B<include> command.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "The B<file> command has three arguments.  The first argument is a regular expression that is applied to the file name to determine if the following section applies to the file.  The second argument is the description of the file type.  It is used in B<cooledit>; future versions of B<mcedit> may use it as well.  The third optional argument is a regular expression to match the first line of text of the file.  The rules in the following section apply if either the file name or the first line of text matches.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  },
+  {
+    "source": "A section ends with the start of another section.  Each section is divided into contexts, and each context contains rules.  A context is a scope within the text that a particular set of rules belongs to.  For instance, the text within a C style comment (i.e. between B</*> and B<*/>)  has its own color.  This is a context, although it has no further rules inside it because there is probably nothing that we want highlighted within a C comment.",
+    "svlang": [],
+    "term": null,
+    "tm": null
+  }
+]
