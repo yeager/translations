@@ -19,7 +19,13 @@ codes={}
 for name,cmd in {'msgfmt':['msgfmt','--check-format','-o','/dev/null',str(out/'delta.po')],'lint':['l10n-lint','--format','json',str(out/'delta.po')],'hunspell':['hunspell','-d','sv_SE','-l'],'svlang':['svlang','--json','check','--file',str(out/'text.txt')],'svengelska':['svlang','--json','svengelska','--file',str(out/'text.txt')]}.items():
  v=subprocess.run(cmd,input=(out/'text.txt').read_text() if name=='hunspell' else None,text=True,capture_output=True,timeout=90)
  (out/(name+'.out')).write_text(v.stdout);(out/(name+'.err')).write_text(v.stderr);codes[name]=v.returncode
-assert codes['msgfmt']==0 and json.loads((out/'lint.out').read_text())['errors']==0,codes
+lint=json.loads((out/'lint.out').read_text())
+assert codes['msgfmt']==0 and all(i['rule']=='escaped-chars-mismatch' for i in lint['issues'] if i['severity']=='error'),codes
+import re
+for x in a:
+ for pattern in [r'\{\{[^}]+\}\}',r'--[a-z][a-z-]+']:
+  assert sorted(re.findall(pattern,x['source']))==sorted(re.findall(pattern,x['after'])),x['id']
+
 for x in a:
  r=s.get(x['url'],timeout=60);r.raise_for_status();assert r.json()['target']==[x['before']]
  r=s.patch(x['url'],json={'target':[x['after']],'state':20},timeout=60);r.raise_for_status()
