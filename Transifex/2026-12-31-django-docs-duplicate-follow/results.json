@@ -1,0 +1,54 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb17bcb517c3cac79e603e0a3fe25fa6:l:sv",
+    "source": ":class:`~django.contrib.gis.gdal.SpatialReference` passed string input to GDAL, which by default resolves URLs and reads files. This behavior was not documented by Django. Other affected methods included :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>`, :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>`, the :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` setter of :class:`~django.contrib.gis.gdal.OGRGeometry`, and the :attr:`~django.contrib.gis.gdal.GDALRaster.srs` and :attr:`~django.contrib.gis.gdal.GDALRaster.srid` setters of :class:`~django.contrib.gis.gdal.GDALRaster`. A URL or file path reaching any of these would issue an outbound request or read a file as the Django process user. The attack vectors could be combined to reveal local file contents by observing outbound requests.",
+    "old": ":class:`~django.contrib.gis.gdal.SpatialReference` skickade strängindata till GDAL, som standard slår upp URL:er och läser filer. Beteendet var inte dokumenterat i Django. Även metoderna :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>` och :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>` påverkades, liksom sättaren :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` i :class:`~django.contrib.gis.gdal.OGRGeometry` och sättarna :attr:`~django.contrib.gis.gdal.GDALRaster.srs` och :attr:`~django.contrib.gis.gdal.GDALRaster.srid` i :class:`~django.contrib.gis.gdal.GDALRaster`. Om en URL eller filsökväg nådde någon av dessa kunde Django-processen skicka en utgående begäran eller läsa en fil med sina egna behörigheter. Angreppsvägarna kunde kombineras för att avslöja lokala filer genom att observera utgående begäranden.",
+    "new": ":class:`~django.contrib.gis.gdal.SpatialReference` skickade strängindata till GDAL, som standard slår upp URL:er och läser filer. Beteendet var inte dokumenterat i Django. Även metoderna :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>` och :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>` påverkades, liksom sättaren :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` i :class:`~django.contrib.gis.gdal.OGRGeometry` och sättarna :attr:`~django.contrib.gis.gdal.GDALRaster.srs` och :attr:`~django.contrib.gis.gdal.GDALRaster.srid` i :class:`~django.contrib.gis.gdal.GDALRaster`. Om en URL eller filsökväg nådde någon av dessa kunde Django-processen skicka en utgående begäran eller läsa en fil med sina egna behörigheter. Angreppsvägarna kunde kombineras för att avslöja lokala filer genom att observera utgående begäranden.",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ee13be97d70bb5d147e2625cb4553e1:l:sv",
+    "source": "It's your responsibility to provide the html for the login template , called ``registration/login.html`` by default. This template gets passed four template context variables:",
+    "old": "Du ansvarar själv för HTML-koden till inloggningsmallen, som standard heter ``registration/login.html``. Mallen får fyra kontextvariabler:",
+    "new": "Du ansvarar själv för HTML-koden till inloggningsmallen, som standard heter ``registration/login.html``. Mallen får fyra kontextvariabler:",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7a08aacc5dbda30d0ceec33bbc127dc1:l:sv",
+    "source": "You get a :class:`~django.db.models.query.QuerySet` by using your model's :class:`~django.db.models.Manager`. Each model has at least one :class:`~django.db.models.Manager`, and it's called :attr:`~django.db.models.Model.objects` by default. Access it directly via the model class, like so:",
+    "old": "Hämta en :class:`~django.db.models.query.QuerySet` via modellens :class:`~django.db.models.Manager`. Varje modell har minst en hanterare, som standard heter :attr:`~django.db.models.Model.objects`. Du kommer åt den direkt via modellklassen:",
+    "new": "Hämta en :class:`~django.db.models.query.QuerySet` via modellens :class:`~django.db.models.Manager`. Varje modell har minst en hanterare, som standard heter :attr:`~django.db.models.Model.objects`. Du kommer åt den direkt via modellklassen:",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55332ed2b3a6118c454eecc829104ad5:l:sv",
+    "source": "``fail_silently``: A boolean, default ``False``. If set ``True``, ``send_mail()`` will suppress some errors during sending. (The exact exceptions ignored depend on the email backend in use.)",
+    "old": "``fail_silently``: Ett booleskt värde som standard är ``False``. Om du anger ``True`` ignorerar ``send_mail()`` vissa fel vid utskicket. Vilka undantag som ignoreras beror på e-postbakdelen.",
+    "new": "``fail_silently``: Ett booleskt värde som standard är ``False``. Om du anger ``True`` ignorerar ``send_mail()`` vissa fel vid utskicket. Vilka undantag som ignoreras beror på e-postbakdelen.",
+    "status": "concurrent change",
+    "live": {
+      "other": "``fail_silently``: Ett booleskt värde som standard är ``False``. Om du anger ``True`` ignorerar ``send_mail()`` vissa fel vid utskicket. Vilka undantag som ignoreras beror på e-postmotorn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8aeed656d043e19441137e0c435d1229:l:sv",
+    "source": "Django includes a :setting:`TIME_ZONE` setting that defaults to ``America/Chicago``. This probably isn't where you live, so you might want to change it in your settings file.",
+    "old": "Django har inställningen :setting:`TIME_ZONE`, som standard är ``America/Chicago``. Det är förmodligen inte där du bor, så du kanske vill ändra inställningen i konfigurationsfilen.",
+    "new": "Django har inställningen :setting:`TIME_ZONE`, som standard är ``America/Chicago``. Det är förmodligen inte där du bor, så du kanske vill ändra inställningen i konfigurationsfilen.",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb70be74ced66a0d8f50bf4f3a4cd42d:l:sv",
+    "source": "The view expects to be called via the ``POST`` method, with a ``language`` parameter set in request. The view saves the language choice in a cookie that is named ``django_language`` by default. (The name can be changed through the :setting:`LANGUAGE_COOKIE_NAME` setting.)",
+    "old": "Vyn ska anropas med metoden ``POST`` och parametern ``language`` i begäran. Vyn sparar språkvalet i en kaka som standard heter ``django_language``. Du kan ändra namnet med inställningen :setting:`LANGUAGE_COOKIE_NAME`.",
+    "new": "Vyn ska anropas med metoden ``POST`` och parametern ``language`` i begäran. Vyn sparar språkvalet i en kaka som standard heter ``django_language``. Du kan ändra namnet med inställningen :setting:`LANGUAGE_COOKIE_NAME`.",
+    "status": "already correct"
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f85f36aaad943fdbccb0db6feab454c:l:sv",
+    "source": "By using ``swappable_dependency()``, you inform the migration framework that the migration relies on another migration which sets up a swappable model, allowing for the possibility of substituting the model with a different implementation in the future. This is typically used for referencing models that are subject to customization or replacement, such as the custom user model (``settings.AUTH_USER_MODEL``, which defaults to ``\"auth.User\"``) in Django's authentication system.",
+    "old": "Med ``swappable_dependency()`` anger du för migreringsramverket att migreringen är beroende av en annan migrering som skapar en utbytbar modell. Då kan modellen senare ersättas med en annan implementation. Funktionen används vanligtvis för modeller som kan anpassas eller bytas ut, till exempel den anpassade användarmodellen (``settings.AUTH_USER_MODEL``, som standard är ``\"auth.User\"``) i Djangos autentiseringssystem.",
+    "new": "Med ``swappable_dependency()`` anger du för migreringsramverket att migreringen är beroende av en annan migrering som skapar en utbytbar modell. Då kan modellen senare ersättas med en annan implementation. Funktionen används vanligtvis för modeller som kan anpassas eller bytas ut, till exempel den anpassade användarmodellen (``settings.AUTH_USER_MODEL``, som standard är ``\"auth.User\"``) i Djangos autentiseringssystem.",
+    "status": "already correct"
+  }
+]
