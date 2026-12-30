@@ -1,0 +1,302 @@
+[
+  {
+    "index": 16865,
+    "source": "In line with [QEP\\#283](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/283), new expression functions allow for the retrieval of colors that include:",
+    "previous": "I enlighet med [QEP#283](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/283) gör nya uttrycksfunktioner det möjligt att hämta färger som innehåller:",
+    "reviewed": "I enlighet med [QEP#283](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/283) gör nya uttrycksfunktioner det möjligt att hämta färger som innehåller:"
+  },
+  {
+    "index": 16866,
+    "source": "color\\_rgbf",
+    "previous": "color\\_rgbf",
+    "reviewed": "color\\_rgbf"
+  },
+  {
+    "index": 16867,
+    "source": "color\\_cmykf",
+    "previous": "color\\_cmykf",
+    "reviewed": "color\\_cmykf"
+  },
+  {
+    "index": 16868,
+    "source": "color\\_hsvf",
+    "previous": "color\\_hsvf",
+    "reviewed": "color\\_hsvf"
+  },
+  {
+    "index": 16869,
+    "source": "color\\_hslf",
+    "previous": "color\\_hslf",
+    "reviewed": "color\\_hslf"
+  },
+  {
+    "index": 16870,
+    "source": "These functions differ from the existing color retrieval expression functions (e.g. color\\_rgb) by returning color values with different internal data types. This improves performance and fidelity by avoiding unnecessary color conversions in specific contexts, such as writing PDFs with native CMYK colors derived from expression values.",
+    "previous": "Till skillnad från befintliga uttrycksfunktioner för färghämtning (till exempel color\\_rgb) returnerar dessa funktioner färgvärden med andra interna datatyper. Det förbättrar prestandan och färgtroheten genom att undvika onödiga färgkonverteringar i vissa sammanhang, som när PDF-filer skrivs med ursprungliga CMYK-färger från uttrycksvärden.",
+    "reviewed": "Till skillnad från befintliga uttrycksfunktioner för färghämtning (till exempel color\\_rgb) returnerar dessa funktioner färgvärden med andra interna datatyper. Det förbättrar prestandan och färgtroheten genom att undvika onödiga färgkonverteringar i vissa sammanhang, som när PDF-filer skrivs med ursprungliga CMYK-färger från uttrycksvärden."
+  },
+  {
+    "index": 16871,
+    "source": "Feature: Allow users to save expression functions in QGIS project file",
+    "previous": "Funktion: Låt användaren spara uttrycksfunktioner i QGIS-projektfilen",
+    "reviewed": "Funktion: Låt användaren spara uttrycksfunktioner i QGIS-projektfilen"
+  },
+  {
+    "index": 16872,
+    "source": "A new `[Project Functions]` element is now available within the expression builder dialog, allowing QGIS to store custom user-defined functions embedded in the project file.",
+    "previous": "I uttrycksbyggaren finns nu ett nytt element, `[Project Functions]`, som gör det möjligt att bädda in egna funktioner i projektfilen.",
+    "reviewed": "I uttrycksbyggaren finns nu ett nytt element, `[Project Functions]`, som gör det möjligt att bädda in egna funktioner i projektfilen."
+  },
+  {
+    "index": 16873,
+    "source": "This reduces the need to manually share Python code snippets and copy them to the user profile directory or import them into the expression builder dialog.",
+    "previous": "Det minskar behovet av att manuellt dela Python-kodavsnitt och kopiera dem till användarprofilens katalog eller importera dem till uttrycksbyggaren.",
+    "reviewed": "Det minskar behovet av att manuellt dela Python-kodavsnitt och kopiera dem till användarprofilens katalog eller importera dem till uttrycksbyggaren."
+  },
+  {
+    "index": 16874,
+    "source": "Project functions are unloaded when a project is closed, and user functions are reloaded to avoid any potential overwrite by activated project functions.",
+    "previous": "Projektfunktionerna avlastas när ett projekt stängs och användarfunktionerna läses in igen för att undvika att aktiverade projektfunktioner skriver över dem.",
+    "reviewed": "Projektfunktionerna avaktiveras när ett projekt stängs och användarfunktionerna läses in igen för att undvika att aktiverade projektfunktioner skriver över dem."
+  },
+  {
+    "index": 16875,
+    "source": "For security reasons, the handling of whether to load or not load these functions on project startup is configurable in the user settings with the same rationale used for managing project macros.",
+    "previous": "Av säkerhetsskäl kan inläsningen av dessa funktioner när projektet öppnas styras i användarinställningarna, enligt samma princip som för projektmakron.",
+    "reviewed": "Av säkerhetsskäl kan inläsningen av dessa funktioner när projektet öppnas styras i användarinställningarna, enligt samma princip som för projektmakron."
+  },
+  {
+    "index": 16876,
+    "source": "![](images/entries/fb459ca9362a65771713ed9b571b12a265e0b45d.webp)",
+    "previous": "![](images/entries/fb459ca9362a65771713ed9b571b12a265e0b45d.webp)",
+    "reviewed": "![](images/entries/fb459ca9362a65771713ed9b571b12a265e0b45d.webp)"
+  },
+  {
+    "index": 16877,
+    "source": "This feature was funded by [the QGIS user group Switzerland](https://qgis.ch)",
+    "previous": "Funktionen finansierades av [QGIS användargrupp i Schweiz](https://qgis.ch)",
+    "reviewed": "Funktionen finansierades av [QGIS användargrupp i Schweiz](https://qgis.ch)"
+  },
+  {
+    "index": 16878,
+    "source": "Feature: Add info about usable \"expression dialect\" to filter dialog",
+    "previous": "Funktion: Visa information om vilken uttrycksdialekt som kan användas i filterdialogrutan",
+    "reviewed": "Funktion: Visa information om vilken uttrycksdialekt som kan användas i filterdialogrutan"
+  },
+  {
+    "index": 16879,
+    "source": "The query builder used for entering filter expressions on vector layers now shows the supported expression dialect.",
+    "previous": "Frågebyggaren där filteruttryck för vektorlager anges visar nu vilken uttrycksdialekt som stöds.",
+    "reviewed": "Frågebyggaren där filteruttryck för vektorlager anges visar nu vilken uttrycksdialekt som stöds."
+  },
+  {
+    "index": 16880,
+    "source": "![](images/entries/1bd0096fbd0fac4d612b2ca98bc7ef86cedac36e.webp)",
+    "previous": "![](images/entries/1bd0096fbd0fac4d612b2ca98bc7ef86cedac36e.webp)",
+    "reviewed": "![](images/entries/1bd0096fbd0fac4d612b2ca98bc7ef86cedac36e.webp)"
+  },
+  {
+    "index": 16881,
+    "source": "This feature was funded by WhereGroup GmbH.",
+    "previous": "Funktionen finansierades av WhereGroup GmbH.",
+    "reviewed": "Funktionen finansierades av WhereGroup GmbH."
+  },
+  {
+    "index": 16882,
+    "source": "This feature was developed by [Hannes](https://github.com/kannes)",
+    "previous": "Funktionen utvecklades av [Hannes](https://github.com/kannes)",
+    "reviewed": "Funktionen utvecklades av [Hannes](https://github.com/kannes)"
+  },
+  {
+    "index": 16883,
+    "source": "Feature: Add project\\_color\\_object and ramp\\_color\\_object functions",
+    "previous": "Funktion: Lägg till funktionerna project\\_color\\_object och ramp\\_color\\_object",
+    "reviewed": "Funktion: Lägg till funktionerna project\\_color\\_object och ramp\\_color\\_object"
+  },
+  {
+    "index": 16884,
+    "source": "In line with [QEP\\#283](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/283), new expression functions provide support for setting project and ramp colors using CMYK color values using expressions",
+    "previous": "I enlighet med [QEP#283](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/283) ger nya uttrycksfunktioner stöd för att ange projekt- och rampfärger med CMYK-värden i uttryck",
+    "reviewed": "I enlighet med [QEP#283](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/283) ger nya uttrycksfunktioner stöd för att ange projekt- och rampfärger med CMYK-värden i uttryck"
+  },
+  {
+    "index": 16885,
+    "source": "This feature was funded by Bordeaux Metropole",
+    "previous": "Funktionen finansierades av Bordeaux Métropole",
+    "reviewed": "Funktionen finansierades av Bordeaux Métropole"
+  },
+  {
+    "index": 16886,
+    "source": "Feature: Add circles intersection digitizing tool",
+    "previous": "Funktion: Lägg till ett digitaliseringsverktyg för cirklars skärningspunkt",
+    "reviewed": "Funktion: Lägg till ett digitaliseringsverktyg för cirklars skärningspunkt"
+  },
+  {
+    "index": 16887,
+    "source": "A new advanced digitizing tool allows users to pick/ digitize a point at the intersection of two circles",
+    "previous": "Ett nytt verktyg för avancerad digitalisering gör det möjligt att välja och digitalisera en punkt där två cirklar skär varandra",
+    "reviewed": "Ett nytt verktyg för avancerad digitalisering gör det möjligt att välja och digitalisera en punkt där två cirklar skär varandra"
+  },
+  {
+    "index": 16888,
+    "source": "To support this functionality, the QGIS API has been extended with a new abstract class for supporting similar \"COGO\" development in the future, as well as providing Python bindings for developing advanced digitization utilities and plugins.",
+    "previous": "För att stödja funktionen har QGIS API utökats med en ny abstrakt klass för liknande COGO-utveckling i framtiden. Python-bindningar har också lagts till för utveckling av avancerade digitaliseringsverktyg och insticksmoduler.",
+    "reviewed": "För att stödja funktionen har QGIS API utökats med en ny abstrakt klass för liknande COGO-utveckling i framtiden. Python-bindningar har också lagts till för utveckling av avancerade digitaliseringsverktyg och insticksmoduler."
+  },
+  {
+    "index": 16889,
+    "source": "![](images/entries/990ee4bd78f0d0732ca02562ce953bed4c9443a8.webp)",
+    "previous": "![](images/entries/990ee4bd78f0d0732ca02562ce953bed4c9443a8.webp)",
+    "reviewed": "![](images/entries/990ee4bd78f0d0732ca02562ce953bed4c9443a8.webp)"
+  },
+  {
+    "index": 16890,
+    "source": "Feature: Visual construction guides for advanced digitizing",
+    "previous": "Funktion: Visuella konstruktionshjälplinjer för avancerad digitalisering",
+    "reviewed": "Funktion: Visuella konstruktionshjälplinjer för avancerad digitalisering"
+  },
+  {
+    "index": 16891,
+    "source": "Visual construction guides have been added to the advanced digitizing dock widget, which builds on the existing CAD construction mode.",
+    "previous": "Visuella konstruktionshjälplinjer har lagts till i dockningspanelen för avancerad digitalisering och bygger vidare på det befintliga konstruktionsläget för CAD.",
+    "reviewed": "Visuella konstruktionshjälplinjer har lagts till i dockningspanelen för avancerad digitalisering och bygger vidare på det befintliga konstruktionsläget för CAD."
+  },
+  {
+    "index": 16892,
+    "source": "When recording construction guides, QGIS will render all construction steps taken as dashed lines which will remain visible for as long as advanced digitizing is enabled. The guides are snap-able, allowing for construction steps to begin mid-way into a previous set of steps too.",
+    "previous": "När du spelar in konstruktionshjälplinjer ritar QGIS alla utförda konstruktionssteg som streckade linjer. De förblir synliga så länge avancerad digitalisering är aktiverad. Det går att fästa mot hjälplinjerna och därmed börja nya konstruktionssteg mitt i en tidigare följd av steg.",
+    "reviewed": "När du spelar in konstruktionshjälplinjer ritar QGIS alla utförda konstruktionssteg som streckade linjer. De förblir synliga så länge avancerad digitalisering är aktiverad. Det går att fästa mot hjälplinjerna och därmed börja nya konstruktionssteg mitt i en tidigare följd av steg."
+  },
+  {
+    "index": 16893,
+    "source": "The construction guides are stored in a vector layer, which is exposed through the advanced digitizing dock widget, allowing for further customization of the guides via other application processes, such as Python plugins.",
+    "previous": "Konstruktionshjälplinjerna lagras i ett vektorlager som är tillgängligt via panelen för avancerad digitalisering. Det gör att hjälplinjerna kan anpassas ytterligare genom andra processer i programmet, till exempel Python-insticksmoduler.",
+    "reviewed": "Konstruktionshjälplinjerna lagras i ett vektorlager som är tillgängligt via panelen för avancerad digitalisering. Det gör att hjälplinjerna kan anpassas ytterligare genom andra processer i programmet, till exempel Python-insticksmoduler."
+  },
+  {
+    "index": 16894,
+    "source": "![](images/entries/d77759a3bc23a050b3e8e9cc5a5d3bb5cc91dff3.webp)",
+    "previous": "![](images/entries/d77759a3bc23a050b3e8e9cc5a5d3bb5cc91dff3.webp)",
+    "reviewed": "![](images/entries/d77759a3bc23a050b3e8e9cc5a5d3bb5cc91dff3.webp)"
+  },
+  {
+    "index": 16895,
+    "source": "Feature: Allow setting VSI credentials when loading OGR/GDAL layers",
+    "previous": "Funktion: Ange VSI-inloggningsuppgifter när OGR-/GDAL-lager läses in",
+    "reviewed": "Funktion: Ange VSI-inloggningsuppgifter när OGR-/GDAL-lager läses in"
+  },
+  {
+    "index": 16896,
+    "source": "VSI credential options are now exposed for user control when adding OGR vector/GDAL raster layers from the Data Source Manager, allowing users to define credentials on a per-layer basis for layers retrieved from cloud services (rather than use a single set of credentials for an entire QGIS session using an environment variable or similar approach).",
+    "previous": "När OGR-vektorlager eller GDAL-rasterlager läggs till via hanteraren för datakällor kan användaren nu ange VSI-inloggningsuppgifter. Uppgifterna kan anges separat för varje lager som hämtas från molntjänster, så att man slipper använda samma uppgifter under hela QGIS-sessionen via en miljövariabel eller liknande.",
+    "reviewed": "När OGR-vektorlager eller GDAL-rasterlager läggs till via hanteraren för datakällor kan användaren nu ange VSI-inloggningsuppgifter. Uppgifterna kan anges separat för varje lager som hämtas från molntjänster, så att man slipper använda samma uppgifter under hela QGIS-sessionen via en miljövariabel eller liknande."
+  },
+  {
+    "index": 16897,
+    "source": "Requires GDAL 3.5+",
+    "previous": "Kräver GDAL 3.5 eller senare",
+    "reviewed": "Kräver GDAL 3.5 eller senare"
+  },
+  {
+    "index": 16898,
+    "source": "![](images/entries/e824e2a5aef50de87656d6beced8ea0ae0f60e41.webp)",
+    "previous": "![](images/entries/e824e2a5aef50de87656d6beced8ea0ae0f60e41.webp)",
+    "reviewed": "![](images/entries/e824e2a5aef50de87656d6beced8ea0ae0f60e41.webp)"
+  },
+  {
+    "index": 16899,
+    "source": "Feature: Allow reordering fields in new vector layer dialogs",
+    "previous": "Funktion: Ändra fältordningen när ett nytt vektorlager skapas",
+    "reviewed": "Funktion: Ändra fältordningen när ett nytt vektorlager skapas"
+  },
+  {
+    "index": 16900,
+    "source": "When creating a new vector layer, including scratch, shp, gpkg, and spatialite, users will now be able to reorder the field definitions.",
+    "previous": "När ett nytt vektorlager skapas, även ett tillfälligt lager eller ett shp-, gpkg- eller SpatiaLite-lager, går det nu att ändra ordningen på fältdefinitionerna.",
+    "reviewed": "När ett nytt vektorlager skapas, även ett tillfälligt lager eller ett shp-, gpkg- eller SpatiaLite-lager, går det nu att ändra ordningen på fältdefinitionerna."
+  },
+  {
+    "index": 16901,
+    "source": "![](images/entries/3623fff590c84705c9e75fa22c3e0cc9c537c9e0.webp)",
+    "previous": "![](images/entries/3623fff590c84705c9e75fa22c3e0cc9c537c9e0.webp)",
+    "reviewed": "![](images/entries/3623fff590c84705c9e75fa22c3e0cc9c537c9e0.webp)"
+  },
+  {
+    "index": 16902,
+    "source": "This feature was funded by QGIS User Group Denmark",
+    "previous": "Funktionen finansierades av QGIS User Group Denmark",
+    "reviewed": "Funktionen finansierades av QGIS User Group Denmark"
+  },
+  {
+    "index": 16903,
+    "source": "Feature: Add metadata setting to override widget wrapper used for a parameter",
+    "previous": "Funktion: Åsidosätt parameterns komponentomslag via metadata",
+    "reviewed": "Funktion: Åsidosätt parameterns widgetomslag via metadata"
+  },
+  {
+    "index": 16904,
+    "source": "While it was possible to add new widget wrappers for Processing parameters, it was not possible to override the standard widget wrappers defined for each parameter type.",
+    "previous": "Det gick tidigare att lägga till nya komponentomslag för Processing-parametrar, men inte att åsidosätta de standardomslag som definierats för varje parametertyp.",
+    "reviewed": "Det gick tidigare att lägga till nya komponentomslag för Processing-parametrar, men inte att åsidosätta de standardomslag som definierats för varje parametertyp."
+  },
+  {
+    "index": 16905,
+    "source": "A new parameter metadata setting for \"widget\\_type\" has been added, which provides developers to override the standard widget wrapper for a parameter for more control of application dialogues.",
+    "previous": "En ny metadatainställning för parametern, ”widget\\_type”, gör det möjligt för utvecklare att åsidosätta standardomslaget för en parameter och få större kontroll över programmets dialogrutor.",
+    "reviewed": "En ny metadatainställning för parametern, ”widget\\\\_type”, gör det möjligt för utvecklare att åsidosätta standardomslaget för en parameter och få större kontroll över programmets dialogrutor."
+  },
+  {
+    "index": 16906,
+    "source": "`param.setMetadata( } )`",
+    "previous": "`param.setMetadata( } )`",
+    "reviewed": "`param.setMetadata( } )`"
+  },
+  {
+    "index": 16907,
+    "source": "Feature: Open file or URL Algorithm",
+    "previous": "Funktion: Algoritmen Öppna fil eller webbadress",
+    "reviewed": "Funktion: Algoritmen Öppna fil eller webbadress"
+  },
+  {
+    "index": 16908,
+    "source": "A simple native algorithm has been added to allow for the opening of local files using the corresponding system programs, or URLs in a web browser.",
+    "previous": "En enkel inbyggd algoritm har lagts till för att öppna lokala filer i systemets motsvarande program eller webbadresser i en webbläsare.",
+    "reviewed": "En enkel inbyggd algoritm har lagts till för att öppna lokala filer i systemets motsvarande program eller webbadresser i en webbläsare."
+  },
+  {
+    "index": 16909,
+    "source": "Useful in combination with the Download File Algorithm to open the resulting file, or to display results after models triggering external systems.",
+    "previous": "Användbar tillsammans med algoritmen Hämta fil för att öppna den hämtade filen eller visa resultat efter att modeller har startat externa system.",
+    "reviewed": "Användbar tillsammans med algoritmen Hämta fil för att öppna den hämtade filen eller visa resultat efter att modeller har startat externa system."
+  },
+  {
+    "index": 16910,
+    "source": "![](images/entries/2ab9a02e47e9d3dc7a0c4e1dc5f65d195244869b.webp)",
+    "previous": "![](images/entries/2ab9a02e47e9d3dc7a0c4e1dc5f65d195244869b.webp)",
+    "reviewed": "![](images/entries/2ab9a02e47e9d3dc7a0c4e1dc5f65d195244869b.webp)"
+  },
+  {
+    "index": 16911,
+    "source": "Feature: Add processing parameter types for Area and Volume",
+    "previous": "Funktion: Lägg till parametertyper för area och volym",
+    "reviewed": "Funktion: Lägg till parametertyper för area och volym"
+  },
+  {
+    "index": 16912,
+    "source": "Adds dedicated parameter types for Area and Volume values.",
+    "previous": "Lägger till särskilda parametertyper för area- och volymvärden.",
+    "reviewed": "Lägger till särskilda parametertyper för area- och volymvärden."
+  },
+  {
+    "index": 16913,
+    "source": "Modeled closely off the existing Distance parameter type.",
+    "previous": "De är utformade med den befintliga parametertypen för avstånd som förebild.",
+    "reviewed": "De är utformade med den befintliga parametertypen för avstånd som förebild."
+  },
+  {
+    "index": 16914,
+    "source": "![](images/entries/8324f615ac89f6d617619f34f6cc37ee2ae55a2a.webp)",
+    "previous": "![](images/entries/8324f615ac89f6d617619f34f6cc37ee2ae55a2a.webp)",
+    "reviewed": "![](images/entries/8324f615ac89f6d617619f34f6cc37ee2ae55a2a.webp)"
+  }
+]
