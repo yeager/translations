@@ -1,0 +1,710 @@
+[
+  {
+    "key": "ContextWindowsManual.inputs.model.tooltip",
+    "source": "The model to apply context windows to during sampling.",
+    "before": "Modellen som kontextfönster ska användas på under sampling.",
+    "after": "Modellen som kontextfönstren ska tillämpas på under sampling."
+  },
+  {
+    "key": "ContextWindowsManual.inputs.fuse_method.tooltip",
+    "source": "The method to use to fuse the context windows.",
+    "before": "Metoden som används för att sammanfoga kontextfönstren.",
+    "after": "Metod för att sammanfoga kontextfönstren."
+  },
+  {
+    "key": "ContextWindowsManual.inputs.freenoise.tooltip",
+    "source": "Whether to apply FreeNoise noise shuffling, improves window blending.",
+    "before": "Om FreeNoise-brusblandning ska användas, vilket förbättrar fönstersammanslagningen.",
+    "after": "Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren."
+  },
+  {
+    "key": "ContextWindowsManual.inputs.split_conds_to_windows.tooltip",
+    "source": "Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index.",
+    "before": "Om flera konditioneringar (skapade av ConditionCombine) ska delas till varje fönster baserat på regionindex.",
+    "after": "Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex."
+  },
+  {
+    "key": "LtxApiVideoShotEdit.inputs.stills.tooltip",
+    "source": "How many edited stills to pin to the clip. One at frame 0 is enough for a continuous shot; add one right after each cut and one where a pan reveals new content.",
+    "before": "Gester, uttryck, hållning och kamerarörelse.",
+    "after": "Hur många redigerade stillbilder som ska fästas i klippet. En vid bildruta 0 räcker för en sammanhängande sekvens. Lägg till en direkt efter varje klipp och en där en panorering visar nytt innehåll."
+  },
+  {
+    "key": "LtxApiVideoShotEdit.inputs.prompt.tooltip",
+    "source": "Describe the edit. The stills drive the result, so the default works when they show the edit.",
+    "before": "'less' ger färre och mindre gester. Rörelseprompten har företräde där de överlappar.",
+    "after": "Beskriv redigeringen. Stillbilderna styr resultatet, så standardvärdet fungerar när de visar ändringen."
+  },
+  {
+    "key": "LTXVContextWindows.inputs.model.tooltip",
+    "source": "The model to apply context windows to during sampling.",
+    "before": "Modellen som kontextfönster ska tillämpas på vid sampling.",
+    "after": "Modellen som kontextfönstren ska tillämpas på under sampling."
+  },
+  {
+    "key": "LTXVContextWindows.inputs.fuse_method.tooltip",
+    "source": "The method to use to fuse the context windows.",
+    "before": "Metoden som ska användas för att sammanfoga kontextfönstren.",
+    "after": "Metod för att sammanfoga kontextfönstren."
+  },
+  {
+    "key": "LTXVContextWindows.inputs.freenoise.tooltip",
+    "source": "Whether to apply FreeNoise noise shuffling, improves window blending.",
+    "before": "Om FreeNoise-brusblandning ska tillämpas, vilket förbättrar fönsterblandningen.",
+    "after": "Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren."
+  },
+  {
+    "key": "LTXVContextWindows.inputs.split_conds_to_windows.tooltip",
+    "source": "Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index.",
+    "before": "Om flera konditioneringar (skapade av ConditionCombine) ska delas till varje fönster utifrån regionsindex.",
+    "after": "Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex."
+  },
+  {
+    "key": "LTXVContextWindows.outputs.0.tooltip",
+    "source": "The model with context windows applied during sampling.",
+    "before": "Modellen med kontextfönster tillämpade vid sampling.",
+    "after": "Modellen med kontextfönster tillämpade under sampling."
+  },
+  {
+    "key": "Magi2ImageToVideoApi.inputs.aspect_ratio.tooltip",
+    "source": "auto picks the ratio closest to the first frame. MAGI-2 stretches the frames to the chosen ratio.",
+    "before": "Svaret är ja när sannolikheten för ja är minst detta värde. Tydliga svar ligger nära 0 eller 1.",
+    "after": "auto väljer bildförhållandet närmast den första bildrutan. MAGI-2 sträcker bildrutorna till det valda förhållandet."
+  },
+  {
+    "key": "Magi2ReferenceToVideoApi.inputs.prompt.tooltip",
+    "source": "Refer to references as @Image1, @Video1, @Audio1 (numbered per type, in input order; every image of a batch counts).",
+    "before": "Flash är snabbast och väljer själv antalet ansikten.",
+    "after": "Ange referenser som {'@'}Image1, {'@'}Video1 och {'@'}Audio1. De numreras per typ i indatas ordning och varje bild i ett bildparti räknas."
+  },
+  {
+    "key": "MeshyEditModelNode.inputs.prompt.tooltip",
+    "source": "One sentence describing a change of shape: add, remove, enlarge or reshape a part. The whole model may change. For colour or material use Texture Model.",
+    "before": "Remove skär reliefen efter motivets kontur. Keep bygger den på en bottenplatta.",
+    "after": "Beskriv formändringen i en mening. Lägg till, ta bort, förstora eller forma om en del. Hela modellen kan ändras. Använd Texture Model för färg eller material."
+  },
+  {
+    "key": "MeshyEditModelNode.inputs.seed.tooltip",
+    "source": "Not sent to Meshy. Change it to run the edit again with the same inputs.",
+    "before": "En texturerad GLB-modell.",
+    "after": "Skickas inte till Meshy. Ändra värdet för att köra redigeringen igen med samma indata."
+  },
+  {
+    "key": "MeshyEditModelNode.inputs.meshy_task_id.tooltip",
+    "source": "Task id of an untextured Meshy model: Text to Model, Image or Multi-Image to Model with texture off, or an earlier edit. Textured, Smart Topology and low-poly models are refused. Link either this or model_3d.",
+    "before": "0 använder så många färger som behövs.",
+    "after": "Uppgifts-ID för en otexturerad Meshy-modell från Text to Model, Image eller Multi-Image to Model med textur avstängd, eller en tidigare redigering. Texturerade modeller, Smart Topology och lågpolymodeller avvisas. Anslut antingen detta eller model_3d."
+  },
+  {
+    "key": "MeshyEditModelNode.inputs.model_3d.tooltip",
+    "source": "An untextured, watertight GLB file to edit instead of a task id; Meshy refuses textured files and files with holes. Link either this or meshy_task_id.",
+    "before": "3MF öppnas i skivningsprogram. Det saknar förhandsvisning.",
+    "after": "En otexturerad, vattentät GLB-fil att redigera i stället för ett uppgifts-ID. Meshy avvisar texturerade filer och filer med hål. Anslut antingen denna eller meshy_task_id."
+  },
+  {
+    "key": "MeshyEditModelNode.inputs.reference_images.tooltip",
+    "source": "Up to 5 images showing what the change should look like.",
+    "before": "GLB-, STL- eller OBJ-modell på upp till 200 MB.",
+    "after": "Upp till fem bilder som visar hur ändringen ska se ut."
+  },
+  {
+    "key": "MeshyEditModelNode.outputs.1.tooltip",
+    "source": "Untextured high-poly GLB. Texture Model takes it as is; it is above the rigging limit, so Rig Model refuses it.",
+    "before": "Flash ger en textur på 4096 px, Quality på 8192 px.",
+    "after": "Otexturerad GLB med många polygoner. Texture Model använder den som den är. Den överskrider riggningsgränsen och avvisas därför av Rig Model."
+  },
+  {
+    "key": "MeshyImageToReliefNode.inputs.image.tooltip",
+    "source": "Dark artwork on a light background is raised. Transparency is dropped before upload, so flatten a transparent logo onto a white background first.",
+    "before": "Qwen3-VL-8B med LoRA för magiska prompter. Koda bildtexten med textkodaren utan LoRA.",
+    "after": "Mörka motiv på ljus bakgrund höjs. Genomskinlighet tas bort före uppladdning. Lägg därför en genomskinlig logotyp på vit bakgrund först."
+  },
+  {
+    "key": "MeshyImageToReliefNode.inputs.relief_type.tooltip",
+    "source": "low: shallow carving for laser engraving, CNC and plaques. high: deeper carving for 3D-printed pieces.",
+    "before": "0 ger girig avkodning. Standardvärdena är LoRA-modellens samplingsinställningar.",
+    "after": "low ger grund gravyr för lasergravyr, CNC och skyltar. high ger djupare gravyr för 3D-utskrift."
+  },
+  {
+    "key": "MeshyImageToReliefNode.inputs.size_mm.tooltip",
+    "source": "Length of the photo's longer side on the model, measured flat before any bend.",
+    "before": "Utdatastorlek. Bara bildförhållandet används och bara utan referensbilder. Utan bredd och höjd väljer den magiska prompten inramningen själv, så en ändrad utdatastorlek kör inte om den.",
+    "after": "Fotots längre sida på modellen, mätt plant före eventuell böjning."
+  },
+  {
+    "key": "MeshyImageToReliefNode.inputs.carving_mode.tooltip",
+    "source": "emboss raises the nearer parts of the photo, engrave cuts them in.",
+    "before": "Referensbilder. Den första är bilden som redigeras. Samma ordning som ReferenceLatent-kedjan.",
+    "after": "emboss höjer fotots närmaste delar. engrave skär in dem."
+  },
+  {
+    "key": "MeshyImageToReliefNode.inputs.color_mapping.tooltip",
+    "source": "Color the GLB, OBJ, FBX and USDZ files with the photo. STL and 3MF stay white.",
+    "before": "Bredd i bildpunkter på blandningen från ändrade områden till referensen.",
+    "after": "Färglägg GLB-, OBJ-, FBX- och USDZ-filerna med fotot. STL och 3MF förblir vita."
+  },
+  {
+    "key": "MeshyImageToReliefNode.outputs.6.tooltip",
+    "source": "Depth map with the full 16-bit range; Save Image (Advanced) writes it as a 16-bit PNG.",
+    "before": "Justera redigeringens färger så att de matchar referensen strax utanför de ändrade områdena.",
+    "after": "Djupkarta med hela 16-bitarsintervallet. Save Image (Advanced) skriver den som en 16-bitars PNG."
+  },
+  {
+    "key": "MeshyRiggingCheckNode.outputs.3.tooltip",
+    "source": "Why the model cannot be rigged or animated, one reason per line. Empty when it can.",
+    "before": "Upplösningens förskjutning av schemats medelvärde: mu + alpha * log(pixels / 512^2). 0,5 för Ideogram 4, 0,25 för Ideogram 4.6.",
+    "after": "Varför modellen inte kan riggas eller animeras, ett skäl per rad. Tomt om det går."
+  },
+  {
+    "key": "MeshyRigModelNode.inputs.animation_type.tooltip",
+    "source": "biped for a humanoid, quadruped for a four-legged animal. Rigging Check tells which one fits.",
+    "before": "Förskjutning som procent av bildstorleken eller i bildpunkter.",
+    "after": "biped för en humanoid, quadruped för ett fyrbent djur. Rigging Check anger vilket som passar."
+  },
+  {
+    "key": "MeshyTextureN1Node.inputs.front_view.tooltip",
+    "source": "The view Meshy treats as the front. One image textures the front and leaves the back plain; add back and side views in extra_views for a faithful back.",
+    "before": "Antal kopior som fogas samman i sidled.",
+    "after": "Vyn som Meshy behandlar som framsida. En bild texturerar framsidan och lämnar baksidan slät. Lägg till bak- och sidovyer i extra_views för en trogen baksida."
+  },
+  {
+    "key": "MeshyTextureN1Node.inputs.extra_views.tooltip",
+    "source": "Further views of the same object, in any order. Together with front_view at most 4 images.",
+    "before": "Antal kopior som fogas samman uppifrån och ned.",
+    "after": "Fler vyer av samma objekt i valfri ordning. Tillsammans med front_view högst fyra bilder."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.model.tooltip",
+    "source": "The model to apply context windows to during sampling.",
+    "before": "Högre värden genererar fler nya detaljer. Bråkvärden interpolerar mellan referensnivåerna.",
+    "after": "Modellen som kontextfönstren ska tillämpas på under sampling."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.context_length.tooltip",
+    "source": "The length of the context window in real frames. Must be 17*n + 5.",
+    "before": "Hänvisa till referensbilderna som {'@'}Image1, {'@'}Image2, ...",
+    "after": "Kontextfönstrets längd i faktiska bildrutor. Måste vara 17*n + 5."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.context_overlap.tooltip",
+    "source": "The overlap of the context window in real frames. Must be 17*n + 5.",
+    "before": "auto följer referensbilderna eller annars prompten.",
+    "after": "Kontextfönstrets överlappning i faktiska bildrutor. Måste vara 17*n + 5."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.fuse_method.tooltip",
+    "source": "The method to use to fuse the context windows.",
+    "before": "Generera en serie relaterade bilder med samma figurer och stil. Med auto väljer modellen 2–10 bilder.",
+    "after": "Metod för att sammanfoga kontextfönstren."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.freenoise.tooltip",
+    "source": "Whether to apply FreeNoise noise shuffling, improves window blending.",
+    "before": "Högst 3840x2160 i båda riktningarna, kortsidan minst 480. Upp till 3072 bildrutor vid 1080p, 2800 vid 1440p och 720 vid 4K.",
+    "after": "Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.split_conds_to_windows.tooltip",
+    "source": "Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index.",
+    "before": "Hur många motivmasker som skickas. Med 0 frilägger LTX huvudmotivet. Börja med en mask på bildruta 0. Fler masker fördelade över klippet hjälper till att följa ett snabbt motiv.",
+    "after": "Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.sequential_steps.tooltip",
+    "source": "Steps sampled window by window before the joint finish, each window continuing from the end of the previous one. Keeps long text-to-video shots continuous and replaces FreeNoise; 0 samples every step jointly.",
+    "before": "Den grova kompositionen med elementet redan placerat över videon. 20–60 bilder/s, upp till 20 sekunder, minst 448x256 och högst 3840x2176 i båda riktningarna. Upp till 761 bildrutor vid 1080p, 417 vid 1440p och 185 vid 4K.",
+    "after": "Steg som samplas fönster för fönster före den gemensamma avslutningen. Varje fönster fortsätter där det föregående slutar. Det håller långa text-till-video-sekvenser sammanhängande och ersätter FreeNoise. Värdet 0 samplar alla steg gemensamt."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.inputs.carry_frames.tooltip",
+    "source": "Frames at the end of the previous window that each window keeps fixed during the sequential steps. Must be 17*n + 5; values at or above the overlap keep the whole overlap.",
+    "before": "Valfritt. Beskriv den färdiga bildsekvensen, det inklistrade elementet och dess placering, ljuskällan och önskade skuggor eller reflexer. Om du nämner ett annat föremål eller en annan position lägger LTX till det.",
+    "after": "Bildrutor i slutet av föregående fönster som varje fönster håller fasta under de sekventiella stegen. Måste vara 17*n + 5. Värden som är minst lika stora som överlappningen behåller hela överlappningen."
+  },
+  {
+    "key": "MiniMaxH3ContextWindows.outputs.0.tooltip",
+    "source": "The model with context windows applied during sampling.",
+    "before": "Layouten. 20–60 bilder/s, upp till 385 bildrutor, långsidan högst 1920 och kortsidan minst 512.",
+    "after": "Modellen med kontextfönster tillämpade under sampling."
+  },
+  {
+    "key": "MiniMaxH3ImageConditioning.inputs.vae.tooltip",
+    "source": "The MiniMax-H3-Image VAE. With it the pictures are also anchored as reference latents, without it they only condition the text encoder.",
+    "before": "Beskriv renderingen. Stilbilden styr resultatet, så standardvärdet fungerar när den matchar layouten. Föremål som nämns här kan dyka upp även om de saknas i layouten.",
+    "after": "VAE för MiniMax-H3-Image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren."
+  },
+  {
+    "key": "MinimaxH3ImageNode.inputs.size.tooltip",
+    "source": "2K and 4K derive the size from the aspect ratio; custom sets an exact width and height.",
+    "before": "Var originalvideon placeras i den nya bildrutan. Videon fyller alltid ena sidan av bildrutan, så ankaret flyttar den bara längs den andra sidan.",
+    "after": "2K och 4K härleder storleken från bildförhållandet. custom anger exakt bredd och höjd."
+  },
+  {
+    "key": "MinimaxH3ImageNode.inputs.enhance_prompt.tooltip",
+    "source": "MiniMax rewrites the prompt into a detailed scene description before generating. Image edits are always enhanced. When off, pick an aspect ratio or a custom size.",
+    "before": "Högst 3840x2160 i båda riktningarna. Upp till 273 bildrutor vid 1080p, 193 vid 1440p och 65 vid 4K.",
+    "after": "MiniMax skriver om prompten till en detaljerad scenbeskrivning före generering. Bildredigeringar förbättras alltid. När funktionen är avstängd väljer du bildförhållande eller egen storlek."
+  },
+  {
+    "key": "MinimaxH3ImageNode.inputs.images.tooltip",
+    "source": "Optional reference images to edit or combine, referred to in the prompt as @Image1..@Image16 in connection order. Up to 16.",
+    "before": "20–30 bilder/s, upp till 241 bildrutor, högst 1920x1080 i båda riktningarna.",
+    "after": "Valfria referensbilder att redigera eller kombinera. Ange dem i prompten som {'@'}Image1 till {'@'}Image16 i anslutningsordning. Högst 16."
+  },
+  {
+    "key": "MossImageNode.inputs.model.tooltip",
+    "source": "SFT renders text more reliably. Base is the model before fine-tuning, with a different look.",
+    "before": "Beskriv redigeringen. Stillbilderna styr resultatet, så standardvärdet fungerar när de visar redigeringen.",
+    "after": "SFT återger text säkrare. Base är modellen före finjustering och har ett annat utseende."
+  },
+  {
+    "key": "MossImageNode.inputs.negative_prompt.tooltip",
+    "source": "What to show less of. Has no effect at guidance scale 1.",
+    "before": "Hur beständigt redigeringen följer klippet. Under cirka 0,85 tonas redigeringen tillbaka mot källan. Höj värdet om en ljus- eller stiländring tonas bort.",
+    "after": "Vad som ska visas mindre av. Har ingen effekt vid vägledningsskala 1."
+  },
+  {
+    "key": "MossImageNode.inputs.prompt_enhance.tooltip",
+    "source": "Let MOSS rewrite the prompt with more detail, which helps short prompts most. Results then vary even with the same seed. Not used or charged when bounding boxes are connected.",
+    "before": "Kortsidan minst 480 bildpunkter, högst 7680x4320 i båda riktningarna. Upp till 2401 bildrutor för 1080p, 601 för 4K och 241 för 8K.",
+    "after": "Låt MOSS skriva om prompten med fler detaljer, vilket hjälper mest för korta prompter. Resultaten varierar då även med samma frö. Används och debiteras inte när begränsningsrutor är anslutna."
+  },
+  {
+    "key": "MossImageNode.inputs.guidance_scale.tooltip",
+    "source": "How closely to follow the prompt. MOSS recommends 3 to 6, higher for short prompts.",
+    "before": "Utdata blir så stort som ryms inom 1920x1080, 3840x2160 eller 7680x4320, med omvända mått för stående videor.",
+    "after": "Hur noga prompten ska följas. MOSS rekommenderar 3 till 6, med högre värden för korta prompter."
+  },
+  {
+    "key": "MossImageNode.inputs.steps.tooltip",
+    "source": "Fewer steps are faster but less detailed. MOSS recommends at least 50.",
+    "before": "auto väljer bildförhållandet närmast den första bildrutan. MAGI-2 sträcker bildrutorna till valt förhållande.",
+    "after": "Färre steg går snabbare men ger färre detaljer. MOSS rekommenderar minst 50."
+  },
+  {
+    "key": "MossImageNode.inputs.bounding_boxes.tooltip",
+    "source": "Optional boxes from Create Bounding Boxes that place objects or text in the image. Positions are relative to the canvas, so give it the image's aspect ratio.",
+    "before": "Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1, numrerade per typ i indatas ordning. Varje bild i en batch räknas.",
+    "after": "Valfria rutor från Create Bounding Boxes som placerar objekt eller text i bilden. Positionerna är relativa till bildytan, så ange bildens bildförhållande."
+  },
+  {
+    "key": "OpenModelState.inputs.mode.tooltip",
+    "source": "load state continues an existing state or starts empty if missing. create state always starts empty and overwrites the existing state if any.",
+    "before": "Ett Video to Motion-klipp som spelas i stället för action_id. Riggen måste vara tvåbent.",
+    "after": "load state fortsätter ett befintligt tillstånd eller börjar tomt om det saknas. create state börjar alltid tomt och skriver över ett eventuellt befintligt tillstånd."
+  },
+  {
+    "key": "PatinaMaterialExtractNode.inputs.prompt.tooltip",
+    "source": "Describe which texture to extract from the image (e.g. \"the wall\").",
+    "before": "Skickas inte till Meshy. Ändra värdet för att köra redigeringen igen med samma indata.",
+    "after": "Beskriv vilken textur som ska extraheras från bilden, exempelvis \"väggen\"."
+  },
+  {
+    "key": "PatinaMaterialNode.inputs.image.tooltip",
+    "source": "Optional source image. Provided alone = img2img; with mask = inpaint.",
+    "before": "Otexturerad GLB med många polygoner. Texture Model använder den som den är. Den överskrider riggningsgränsen och avvisas därför av Rig Model.",
+    "after": "Valfri källbild. Enbart bild ger img2img. Med mask ger den inpaint."
+  },
+  {
+    "key": "PatinaPBRMapsNode.inputs.image.tooltip",
+    "source": "Input photograph or render to derive PBR maps from.",
+    "before": "low ger grund gravyr för lasergravyr, CNC och skyltar. high ger djupare gravyr för 3D-utskrift.",
+    "after": "Indatafoto eller rendering som PBR-kartorna ska härledas från."
+  },
+  {
+    "key": "PH3ImageConditioning.inputs.prompt.tooltip",
+    "source": "With images a short instruction gets \"Edit <Picture 1>. \" in front; an instruction that starts with \"Edit <Picture\" and an edit brief from the prompt upsampler are used as they are.",
+    "before": "none skär bort bakgrunden och bygger ingen platta.",
+    "after": "Med bilder får en kort instruktion prefixet \"Edit <Picture 1>. \". Instruktioner som börjar med \"Edit <Picture\" och redigeringsunderlag från promptförbättraren används som de är."
+  },
+  {
+    "key": "PH3ImageConditioning.inputs.vae.tooltip",
+    "source": "The p-h3-image VAE. With it the pictures are also anchored as reference latents, without it they only condition the text encoder.",
+    "before": "Nätpunkter längs fotots längre sida. Vid 1024 är GLB cirka 50 MB och STL cirka 105 MB, vid 2048 cirka 200 MB och 420 MB. En böjning fördubblar storlekarna.",
+    "after": "VAE för p-h3-image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren."
+  },
+  {
+    "key": "PikaH3FlexReferenceVideoNode.inputs.prompt.tooltip",
+    "source": "Refer to references as @Image1, @Video1, @Audio1, or as <Picture 1>, <Video 1>, <Audio 1>.",
+    "before": "Färglägg GLB-, OBJ-, FBX- och USDZ-filerna med fotot. STL och 3MF förblir vita.",
+    "after": "Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1 eller som <Picture 1>, <Video 1>, <Audio 1>."
+  },
+  {
+    "key": "PikaH3FlexReferenceVideoNode.inputs.reference_video_audio.tooltip",
+    "source": "The sound of connected videos is copied to the output. Turn this off for new ambience or motion transfer with new music. A talking head with no dialogue in the prompt then gets invented speech.",
+    "before": "Djupkarta med hela 16-bitarsintervallet. Save Image (Advanced) skriver den som en 16-bitars PNG.",
+    "after": "Ljudet från anslutna videor kopieras till utdata. Stäng av detta för nya atmosfärljud eller rörelseöverföring med ny musik. Ett talande huvud utan dialog i prompten får då påhittat tal."
+  },
+  {
+    "key": "PikaH3FlexReferenceVideoNode.inputs.reference_images.tooltip",
+    "source": "Up to 9 images, referred to in the prompt as @Image1..@Image9 in connection order. At least one image or video is required.",
+    "before": "Uppgifts-ID för en färdig Meshy-modell från Text, Image eller Multi-Image to Model, Texture Model eller Edit Model.",
+    "after": "Upp till nio bilder som anges i prompten som {'@'}Image1 till {'@'}Image9 i anslutningsordning. Minst en bild eller video krävs."
+  },
+  {
+    "key": "PikaH3FlexReferenceVideoNode.inputs.reference_videos.tooltip",
+    "source": "Up to 3 videos, referred to in the prompt as @Video1..@Video3 in connection order. 2-15 seconds each, 15 seconds in total. Billed per second.",
+    "before": "Huruvida Animate Model kan animera modellen när den har riggats.",
+    "after": "Upp till tre videor som anges i prompten som {'@'}Video1 till {'@'}Video3 i anslutningsordning. 2–15 sekunder vardera, totalt 15 sekunder. Debiteras per sekund."
+  },
+  {
+    "key": "PikaH3FlexReferenceVideoNode.inputs.reference_audios.tooltip",
+    "source": "Up to 3 clips, referred to in the prompt as @Audio1..@Audio3. 2-15 seconds each, 15 seconds in total. When copied to the output, clips play in connection order, ahead of the sound of connected videos, whichever number the prompt names.",
+    "before": "biped, quadruped eller other. Ange animation_type till quadruped i Rig Model när svaret är det.",
+    "after": "Upp till tre klipp som anges i prompten som {'@'}Audio1 till {'@'}Audio3. 2–15 sekunder vardera, totalt 15 sekunder. Om de kopieras till utdata spelas klippen i anslutningsordning före ljudet från anslutna videor, oavsett vilket nummer prompten anger."
+  },
+  {
+    "key": "PikaH3FlexVideoNode.inputs.aspect_ratio.tooltip",
+    "source": "auto follows the first connected frame, otherwise the prompt.",
+    "before": "Varför modellen inte kan riggas eller animeras, ett skäl per rad. Tomt om det går.",
+    "after": "auto följer en referensvideo, annars prompten. Referensbilder påverkar inte värdet."
+  },
+  {
+    "key": "PikaSoundtrackNode.inputs.instruction.tooltip",
+    "source": "What the audio should be: sound effects, ambience, music or style. Leave empty to derive it from the picture.",
+    "before": "Vyn som Meshy behandlar som framsida. En bild texturerar framsidan och lämnar baksidan slät. Lägg till bak- och sidovyer i extra_views för en trogen baksida.",
+    "after": "Ange hur ljudet ska vara, exempelvis ljudeffekter, atmosfärljud eller musik, eller ange en stil. Lämna tomt för att härleda det från bilden."
+  },
+  {
+    "key": "PrunaAvatarNode.inputs.image.tooltip",
+    "source": "Portrait the video starts from. The video keeps its aspect ratio from 1:2 to 4:1; more extreme images, such as 1:5, are cropped to 9:16 or 16:9.",
+    "before": "Ytterligare vyer av samma föremål i valfri ordning. Tillsammans med front_view högst 4 bilder.",
+    "after": "Porträtt som videon börjar från. Videon behåller bildförhållandet från 1:2 till 4:1. Extremare bilder, exempelvis 1:5, beskärs till 9:16 eller 16:9."
+  },
+  {
+    "key": "PrunaAvatarNode.inputs.speech.tooltip",
+    "source": "Drive the video with a text-to-speech script or your own audio.",
+    "before": "Alla alternativ texturerar med meshy-7.",
+    "after": "Styr videon med ett manus för talsyntes eller med eget ljud."
+  },
+  {
+    "key": "PrunaAvatarNode.inputs.enhance_prompt.tooltip",
+    "source": "Add the motion seen in the portrait, such as background, lights and body movement, to the prompt. Turn it off to use the prompt as written and to reproduce a result exactly with the same seed.",
+    "before": "Kontextfönstrets överlappning i faktiska bildrutor. Måste vara 17*n + 5.",
+    "after": "Lägg till rörelsen i porträttet, exempelvis bakgrund, ljus och kroppsrörelser, i prompten. Stäng av för att använda prompten som den är och kunna återskapa resultatet exakt med samma frö."
+  },
+  {
+    "key": "PrunaAvatarNode.inputs.seed.tooltip",
+    "source": "Seed for the generation. The same seed reproduces a result exactly only when enhance_prompt is off.",
+    "before": "Metoden för att sammanfoga kontextfönstren.",
+    "after": "Frö för genereringen. Samma frö återskapar resultatet exakt bara när enhance_prompt är avstängt."
+  },
+  {
+    "key": "PrunaPVideoUpscaleNode.inputs.fps.tooltip",
+    "source": "Output frame rate. 'source' keeps the rate of the video, up to 60. A higher rate is interpolated. Output above 30 fps costs twice as much, except with turbo.",
+    "before": "Steg som samplas fönster för fönster före den gemensamma avslutningen. Varje fönster fortsätter där det förra slutade. Det håller långa text-till-video-sekvenser sammanhängande och ersätter FreeNoise. Med 0 samplas alla steg gemensamt.",
+    "after": "Bildfrekvens för utdata. source behåller videons frekvens upp till 60. En högre frekvens interpoleras. Utdata över 30 bilder/s kostar dubbelt så mycket, utom med turbo."
+  },
+  {
+    "key": "PrunaPVideoUpscaleNode.inputs.turbo.tooltip",
+    "source": "Faster upscale with softer detail, at a lower price.",
+    "before": "Bildrutor i slutet av föregående fönster som varje fönster håller fasta under de sekventiella stegen. Måste vara 17*n + 5. Värden som är minst lika stora som överlappningen behåller hela överlappningen.",
+    "after": "Snabbare uppskalning med mjukare detaljer till lägre pris."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.subjects.tooltip",
+    "source": "One icon subject per line, up to 9. Subjects must differ from each other; blank lines are ignored.",
+    "before": "Modellen med kontextfönster tillämpade under sampling.",
+    "after": "Ett ikonmotiv per rad, högst nio. Motiven måste skilja sig åt. Tomma rader ignoreras."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.model.tooltip",
+    "source": "Model to draw the set with. Telos reasons more about structure and holds detail better on complex icons, for about the same price.",
+    "before": "0 använder bredden på image_1 efter referensskalning, eller 2048 utan bilder. Modellen är optimerad för 2048x2048 bildpunkter.",
+    "after": "Modellen som ritar uppsättningen. Telos resonerar mer om strukturen och bevarar detaljer bättre i komplexa ikoner till ungefär samma pris."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.style_reference_images.tooltip",
+    "source": "Up to 14 existing icons to copy the style from.",
+    "before": "0 använder höjden på image_1 efter referensskalning, eller 2048 utan bilder.",
+    "after": "Upp till 14 befintliga ikoner att hämta stilen från."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.style_prompt.tooltip",
+    "source": "The look shared by every icon in the set, such as stroke weight, line ends, corners, colour and how much detail to use.",
+    "before": "VAE för MiniMax-H3-Image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren.",
+    "after": "Det gemensamma utseendet för alla ikoner i uppsättningen, exempelvis linjetjocklek, linjeändar, hörn, färg och detaljnivå."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.style_ref.tooltip",
+    "source": "A saved style id from an earlier run, to draw new subjects in that same style. Takes precedence over the style prompt, reference images and the style widgets below.",
+    "before": "Med anslutna referensbilder får prompten vara högst 8 000 tecken.",
+    "after": "Ett sparat stil-ID från en tidigare körning för att rita nya motiv i samma stil. Har företräde framför stilprompten, referensbilderna och stilreglagen nedan."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.save_style.tooltip",
+    "source": "Ask Quiver to save this run's style and return its id, so later runs can extend the set. Subject to your Quiver organization's storage policy.",
+    "before": "2K och 4K härleder storleken från bildförhållandet. custom anger exakt bredd och höjd.",
+    "after": "Be Quiver spara körningens stil och returnera dess ID så att senare körningar kan utöka uppsättningen. Lagringen beror på organisationens Quiver-policy."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.stroke_width.tooltip",
+    "source": "Exact stroke width for every outline, in user units. 0 lets the model choose.",
+    "before": "Valfria referensbilder att redigera eller kombinera, angivna i prompten som {'@'}Image1..{'@'}Image16 i anslutningsordning. Upp till 16.",
+    "after": "Exakt linjebredd för varje kontur, i användarenheter. Värdet 0 låter modellen välja."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.fill_style.tooltip",
+    "source": "Whether the icons are drawn as outlines or as filled shapes.",
+    "before": "SFT återger text säkrare. Base är modellen före finjustering och har ett annat utseende.",
+    "after": "Om ikonerna ritas som konturer eller fyllda former."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.width.tooltip",
+    "source": "Width of the output SVG canvas (viewBox), in user units. Set both width and height to control the output size and aspect ratio; leave either at 0 to let the model choose, which usually gives a square canvas.",
+    "before": "Vad som ska visas mindre av. Har ingen effekt vid vägledningsskala 1.",
+    "after": "Bredd på SVG-ytan (viewBox) i användarenheter. Ange både bredd och höjd för att styra storlek och bildförhållande. Lämna någon av dem på 0 för att låta modellen välja. Det ger oftast en kvadratisk yta."
+  },
+  {
+    "key": "QuiverIconsNode.inputs.height.tooltip",
+    "source": "Height of the output SVG canvas (viewBox), in user units. Set both width and height to control the output size and aspect ratio; leave either at 0 to let the model choose, which usually gives a square canvas.",
+    "before": "Låt MOSS skriva om prompten med fler detaljer, vilket hjälper mest för korta prompter. Resultaten varierar då även med samma frö. Funktionen används inte och debiteras inte när begränsningsrutor är anslutna.",
+    "after": "Höjd på SVG-ytan (viewBox) i användarenheter. Ange både bredd och höjd för att styra storlek och bildförhållande. Lämna någon av dem på 0 för att låta modellen välja. Det ger oftast en kvadratisk yta."
+  },
+  {
+    "key": "QuiverIconsNode.outputs.0.tooltip",
+    "source": "One SVG per subject, in the order the subjects were listed.",
+    "before": "Hur nära prompten ska följas. MOSS rekommenderar 3 till 6, högre för korta prompter.",
+    "after": "En SVG-fil per motiv, i den ordning motiven angavs."
+  },
+  {
+    "key": "QuiverIconsNode.outputs.1.tooltip",
+    "source": "The saved style id, when save_style asked for one and Quiver saved it. Feed it back into style_ref to add subjects in the same style.",
+    "before": "Färre steg går snabbare men ger färre detaljer. MOSS rekommenderar minst 50.",
+    "after": "Det sparade stil-ID:t när save_style begärde ett och Quiver sparade det. Använd det i style_ref för att lägga till motiv i samma stil."
+  },
+  {
+    "key": "RecastProNode.inputs.prompt.tooltip",
+    "source": "Optional: who becomes whom. Refer to the photos as @Image1, @Image2, ..., e.g. 'Replace the man on the left with @Image1, and the woman with @Image2.' Name every photo or none. At most two people or animals.",
+    "before": "load state fortsätter ett befintligt tillstånd eller börjar tomt om det saknas. create state börjar alltid tomt och skriver över ett eventuellt befintligt tillstånd.",
+    "after": "Valfritt. Ange vem som blir vem. Hänvisa till fotona som {'@'}Image1, {'@'}Image2 och så vidare, exempelvis 'Replace the man on the left with {'@'}Image1, and the woman with {'@'}Image2.' Namnge alla foton eller inga. Högst två personer eller djur."
+  },
+  {
+    "key": "RecraftVectorizeImageNode.inputs.version.tooltip",
+    "source": "v1_pro (Vectorizer Pro) gives cleaner SVGs with smooth curves, straight lines and sharp corners, best for lettering and intricate shapes.",
+    "before": "Beskriv vilken textur som ska extraheras från bilden, exempelvis \"väggen\".",
+    "after": "v1_pro (Vectorizer Pro) ger renare SVG-filer med jämna kurvor, raka linjer och skarpa hörn. Passar bäst för bokstäver och detaljerade former."
+  },
+  {
+    "key": "RecraftVectorizeImageNode.inputs.shape_stacking.tooltip",
+    "source": "hierarchical layers shapes on top of each other; cut_out makes shapes that never overlap, for plotters, vinyl cutters and screen printing.",
+    "before": "Hur mycket indatabilden ska förändras.",
+    "after": "hierarchical lägger former i lager ovanpå varandra. cut_out skapar former som aldrig överlappar och passar för plottrar, vinylskärare och screentryck."
+  },
+  {
+    "key": "RelayVSRConditioning.inputs.images.tooltip",
+    "source": "The low-quality video at its native resolution, the model decides the upscale factor.",
+    "before": "Beskriv materialet eller texturen som ska genereras.",
+    "after": "Videon med låg kvalitet i sin ursprungliga upplösning. Modellen väljer uppskalningsfaktorn."
+  },
+  {
+    "key": "RenderMesh.inputs.texture.tooltip",
+    "source": "Shown instead of the mesh's own texture, e.g. a Bake Texture From Views output without Apply Texture to Mesh.",
+    "before": "Valfri källbild. Ensam ger den img2img, med mask ger den inpaint.",
+    "after": "Visas i stället för nätets egen textur, exempelvis utdata från Bake Texture From Views utan Apply Texture to Mesh."
+  },
+  {
+    "key": "Rodin3D_Rigging.inputs.skeleton.tooltip",
+    "source": "auto picks the closest skeleton. Choose one yourself to add an animation.",
+    "before": "Valfri mask för inpaint (kräver bild). Vitt genereras om, svart behålls.",
+    "after": "auto väljer det närmaste skelettet. Välj ett själv för att lägga till en animation."
+  },
+  {
+    "key": "Rodin3D_Rigging.inputs.skinning_method.tooltip",
+    "source": "How the surface follows the bones. Try the other one if parts stretch or tear.",
+    "before": "Indatafoto eller rendering som PBR-kartorna ska härledas från.",
+    "after": "Hur ytan följer benen. Prova den andra metoden om delar sträcks eller slits isär."
+  },
+  {
+    "key": "Rodin3D_Rigging.inputs.model_3d.tooltip",
+    "source": "A GLB, FBX, OBJ, STL or USDZ file of one character, standing upright and facing forward: +Y up and +Z forward, or +Z up and -Y forward for STL. Link either this or rodin_task_id.",
+    "before": "Skala automatiskt ned en indatabild vars längsta sida överstiger 2048 px, modellens indatagräns, och bevara bildförhållandet. Mindre bilder lämnas som de är. Stäng av för att i stället få ett fel för för stora bilder.",
+    "after": "En GLB-, FBX-, OBJ-, STL- eller USDZ-fil med en upprätt figur vänd framåt. +Y uppåt och +Z framåt, eller +Z uppåt och -Y framåt för STL. Anslut antingen denna eller rodin_task_id."
+  },
+  {
+    "key": "SaveModelState.outputs.0.tooltip",
+    "source": "The saved state, for chaining or ending a loop.",
+    "before": "Med bilder får en kort instruktion prefixet \"Edit <Picture 1>. \". En instruktion som börjar med \"Edit <Picture\" och en redigeringsbeskrivning från promptutökaren används som de är.",
+    "after": "Det sparade tillståndet för att kedja körningar eller avsluta en loop."
+  },
+  {
+    "key": "SenseNovaConditioning.inputs.task.tooltip",
+    "source": "Select the task. Its prompt template and stopping behavior are set automatically.",
+    "before": "0 använder bredden på image_1 efter skalning, eller 2912 utan bilder.",
+    "after": "Välj uppgift. Dess promptmall och stoppbeteende ställs in automatiskt."
+  },
+  {
+    "key": "SenseNovaConditioning.outputs.1.tooltip",
+    "source": "Text generated by this call. Use SenseNova Interleave Decode for the complete result.",
+    "before": "VAE för p-h3-image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren.",
+    "after": "Text som genererats av detta anrop. Använd SenseNova Interleave Decode för hela resultatet."
+  },
+  {
+    "key": "SenseNovaConditioning.outputs.2.tooltip",
+    "source": "Updated negative conditioning for interleave and self-correction.",
+    "before": "Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1 eller som <Picture 1>, <Video 1>, <Audio 1>.",
+    "after": "Uppdaterad negativ konditionering för sammanflätning och självkorrigering."
+  },
+  {
+    "key": "SenseNovaInterleaveDecode.inputs.samples.tooltip",
+    "source": "Last KSampler pixel latent, if the loop ended on an image request.",
+    "before": "Ljudet från anslutna videor kopieras till utdata. Stäng av för nya atmosfärljud eller rörelseöverföring med ny musik. Ett talande huvud utan dialog i prompten får då påhittat tal.",
+    "after": "Senaste pixel-latenten från KSampler, om loopen avslutades med en bildbegäran."
+  },
+  {
+    "key": "SoniloMusic15.inputs.duration.tooltip",
+    "source": "'auto' fits the song length to the lyrics. A custom length cuts lyrics that do not fit and repeats short ones.",
+    "before": "Upp till 9 bilder som anges i prompten som {'@'}Image1..{'@'}Image9 i anslutningsordning. Minst en bild eller video krävs.",
+    "after": "auto anpassar låtens längd till texten. En egen längd klipper bort text som inte ryms och upprepar korta texter."
+  },
+  {
+    "key": "SplatToMesh.inputs.solid.tooltip",
+    "source": "Fill the inside from the gaussians' orientation, for a single closed surface. Off: the raw density contour, which keeps a hidden inner wall behind the surface.",
+    "before": "Upp till 3 videor som anges i prompten som {'@'}Video1..{'@'}Video3 i anslutningsordning. 2–15 sekunder vardera, totalt 15 sekunder. Debiteras per sekund.",
+    "after": "Fyll insidan utifrån gaussfördelningarnas orientering för en enda sluten yta. Avstängt ger den råa densitetskonturen, som behåller en dold innervägg bakom ytan."
+  },
+  {
+    "key": "SplatToMesh.inputs.fill.tooltip",
+    "source": "Solid only. Cost of closing an opening relative to following the surface. Lower closes larger openings: around 3 seals hollow objects, but also puts lids on cups and collars.",
+    "before": "Upp till 3 klipp som anges som {'@'}Audio1..{'@'}Audio3. 2–15 sekunder vardera, totalt 15 sekunder. När de kopieras till utdata spelas de i anslutningsordning före ljudet från anslutna videor, oavsett vilket nummer prompten anger.",
+    "after": "Gäller bara Solid. Kostnaden för att stänga en öppning i förhållande till att följa ytan. Lägre värden stänger större öppningar. Omkring 3 tätar ihåliga objekt men lägger också lock på koppar och kragar."
+  },
+  {
+    "key": "TextEncodeAceMusicFlash.inputs.duration.tooltip",
+    "source": "Maximum duration in seconds. The song can finish earlier.",
+    "before": "Hur ljudet ska vara, exempelvis ljudeffekter, atmosfärljud, musik eller stil. Lämna tomt för att härleda det från bilden.",
+    "after": "Maximal längd i sekunder. Låten kan sluta tidigare."
+  },
+  {
+    "key": "TextEncodeAceMusicFlash.inputs.use_abc.tooltip",
+    "source": "Generate a score here if the ABC input is empty.",
+    "before": "Porträtt som videon börjar från. Videon behåller bildförhållandet från 1:2 till 4:1. Extremare bilder, exempelvis 1:5, beskärs till 9:16 eller 16:9.",
+    "after": "Generera ett partitur här om ABC-indatan är tom."
+  },
+  {
+    "key": "TextEncodeAceMusicFlash.inputs.abc.tooltip",
+    "source": "Connect Generate ABC, paste a score, or leave empty for music without a score.",
+    "before": "Styr videon med ett manus för talsyntes eller eget ljud.",
+    "after": "Anslut Generate ABC, klistra in ett partitur eller lämna tomt för musik utan partitur."
+  },
+  {
+    "key": "TextEncodeMOSSImageEdit.inputs.image_strength.tooltip",
+    "source": "Scales how much the model attends to the images the text encoder sees (ai-toolkit formats, or no VAE): 0 ignores them, 1 is unchanged, above 1 emphasizes them.",
+    "before": "Beskriver vad videon visar. Upp till 5 000 tecken.",
+    "after": "Skalar hur mycket modellen tar hänsyn till bilderna som textkodaren ser, med ai-toolkit-format eller utan VAE. 0 ignorerar dem, 1 lämnar dem oförändrade och värden över 1 betonar dem."
+  },
+  {
+    "key": "TextEncodeMOSSImageEdit.inputs.vae.tooltip",
+    "source": "Encodes the images as reference latents for the edit LoRA.",
+    "before": "1080p, 2k och 4k skalar upp videon från 768p. 2k är begränsat till 150 sekunder och 4k till 60 sekunder.",
+    "after": "Kodning av bilderna som latenta referenser för redigeringens LoRA."
+  },
+  {
+    "key": "TextGenerate.inputs.mtp.tooltip",
+    "source": "Speculative decoding. auto uses adaptive native MTP when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed.",
+    "before": "Spekulativ avkodning med kontrollpunktens huvud för förutsägelse av flera token. Har ingen effekt utan MTP-vikter. auto anpassar utkastets djup och bredd efter observerade tokenmatchningar och körkostnad. 2–5 låser ett konstant utkastdjup. Trädlägen låser både bredd och djup. Samplad utdata förblir korrekt fördelad men skiljer sig från utdata utan MTP för samma slumptal.",
+    "after": "Spekulativ avkodning. auto använder adaptiv inbyggd MTP när den finns. dflash8 och dflash16 låser verifieringsbredden för medföljande DFlash. dflash auto anpassar sig mellan dem. off använder vanlig generering. Samplat resultat skiljer sig från vanlig generering med samma frö."
+  },
+  {
+    "key": "TextGenerateLTX2Prompt.inputs.mtp.tooltip",
+    "source": "Speculative decoding. auto uses adaptive native MTP when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed.",
+    "before": "Spekulativ avkodning med kontrollpunktens huvud för förutsägelse av flera token. Har ingen effekt utan MTP-vikter. auto anpassar utkastets djup och bredd efter observerade tokenmatchningar och körkostnad. 2–5 låser ett konstant utkastdjup. Trädlägen låser både bredd och djup. Samplad utdata förblir korrekt fördelad men skiljer sig från utdata utan MTP för samma slumptal.",
+    "after": "Spekulativ avkodning. auto använder adaptiv inbyggd MTP när den finns. dflash8 och dflash16 låser verifieringsbredden för medföljande DFlash. dflash auto anpassar sig mellan dem. off använder vanlig generering. Samplat resultat skiljer sig från vanlig generering med samma frö."
+  },
+  {
+    "key": "TextGenerateV2.inputs.mtp.tooltip",
+    "source": "Speculative decoding. auto uses adaptive native MTP when available. dflash8 and dflash16 fix the bundled DFlash verification width; dflash auto adapts between them. off uses ordinary generation. Sampled output differs from ordinary generation for the same seed.",
+    "before": "Spekulativ avkodning med kontrollpunktens huvud för förutsägelse av flera token. Har ingen effekt utan MTP-vikter. auto anpassar utkastets djup och bredd efter observerade tokenmatchningar och körkostnad. 2–5 låser ett konstant utkastdjup. Trädlägen låser både bredd och djup. Samplad utdata förblir korrekt fördelad men skiljer sig från utdata utan MTP för samma slumptal.",
+    "after": "Spekulativ avkodning. auto använder adaptiv inbyggd MTP när den finns. dflash8 och dflash16 låser verifieringsbredden för medföljande DFlash. dflash auto anpassar sig mellan dem. off använder vanlig generering. Samplat resultat skiljer sig från vanlig generering med samma frö."
+  },
+  {
+    "key": "TripoP1ImageToModelNode.inputs.compress_geometry.tooltip",
+    "source": "Apply meshopt geometry compression (EXT_meshopt_compression). Smaller files, but ComfyUI's 3D preview cannot display them; decompress before editing.",
+    "before": "Tillämpa geometribaserad komprimering. Dekomprimera före redigering.",
+    "after": "Använd meshopt-komprimering av geometrin (EXT_meshopt_compression). Filerna blir mindre, men ComfyUI:s 3D-förhandsvisning kan inte visa dem. Dekomprimera före redigering."
+  },
+  {
+    "key": "TripoP1MultiviewToModelNode.inputs.compress_geometry.tooltip",
+    "source": "Apply meshopt geometry compression (EXT_meshopt_compression). Smaller files, but ComfyUI's 3D preview cannot display them; decompress before editing.",
+    "before": "Tillämpa geometribaserad komprimering. Dekomprimera före redigering.",
+    "after": "Använd meshopt-komprimering av geometrin (EXT_meshopt_compression). Filerna blir mindre, men ComfyUI:s 3D-förhandsvisning kan inte visa dem. Dekomprimera före redigering."
+  },
+  {
+    "key": "TripoP1TextToModelNode.inputs.compress_geometry.tooltip",
+    "source": "Apply meshopt geometry compression (EXT_meshopt_compression). Smaller files, but ComfyUI's 3D preview cannot display them; decompress before editing.",
+    "before": "Tillämpa geometribaserad komprimering. Dekomprimera före redigering.",
+    "after": "Använd meshopt-komprimering av geometrin (EXT_meshopt_compression). Filerna blir mindre, men ComfyUI:s 3D-förhandsvisning kan inte visa dem. Dekomprimera före redigering."
+  },
+  {
+    "key": "TripoSmartUVNode.inputs.bake.tooltip",
+    "source": "Bake the existing textures onto the new UV layout. Off skips the bake and returns the model without its colour textures.",
+    "before": "Lägg till rörelsen i porträttet, exempelvis bakgrund, ljus och kroppsrörelser, i prompten. Stäng av för att använda prompten som den är och reproducera resultatet exakt med samma frö.",
+    "after": "Baka befintliga texturer till den nya UV-layouten. Avstängt hoppar över bakningen och returnerar modellen utan färgtexturerna."
+  },
+  {
+    "key": "TypeSafeJevChoice.inputs.options.tooltip",
+    "source": "One option per line. Add an option such as `other` for inputs that fit none of them.",
+    "before": "Frö för genereringen. Samma frö reproducerar resultatet exakt bara när enhance_prompt är avstängt.",
+    "after": "Ett alternativ per rad. Lägg till ett alternativ som `other` för indata som inte passar något av dem."
+  },
+  {
+    "key": "TypeSafeJevPickImage.outputs.0.tooltip",
+    "source": "Position of the picked image in the batch, starting at 0.",
+    "before": "Utdatans bildpunktsyta är cirka 0,9 megapixlar vid 720p, 2,1 vid 1080p, 3,7 vid 2K och 8,3 vid 4K. En video som redan är så stor behåller storleken och förbättras bara. Maxlängd 2400, 1200, 600 respektive 300 bildrutor, cirka 100, 50, 25 eller 12,5 sekunder vid 24 bilder/s.",
+    "after": "Den valda bildens position i bildpartiet, med början på 0."
+  },
+  {
+    "key": "TypeSafeJevScore.inputs.threshold.tooltip",
+    "source": "`result` is true when the score is at least this value.",
+    "before": "Utdatans bildfrekvens. 'source' behåller videons frekvens upp till 60. Högre frekvens interpoleras. Utdata över 30 bilder/s kostar dubbelt så mycket, utom med turbo.",
+    "after": "`result` är sant när betyget är minst detta värde."
+  },
+  {
+    "key": "TypeSafeJevYesNo.inputs.threshold.tooltip",
+    "source": "The answer is yes when the probability of yes is at least this value.",
+    "before": "Snabbare uppskalning med mjukare detaljer till lägre pris.",
+    "after": "Svaret är ja när sannolikheten för ja är minst detta värde."
+  },
+  {
+    "key": "UltraTexConditioning.inputs.conditioning.tooltip",
+    "source": "Text conditioning; UltraTex was trained with an empty prompt.",
+    "before": "Ett ikonmotiv per rad, upp till 9. Motiven måste skilja sig åt. Tomma rader ignoreras.",
+    "after": "Textkonditionering. UltraTex tränades med en tom prompt."
+  },
+  {
+    "key": "UltraTexConditioning.inputs.normals.tooltip",
+    "source": "Render Mesh 'world normal' renders: the 6 canonical views, or the 4 side views.",
+    "before": "Modellen som ritar uppsättningen. Telos resonerar mer om strukturen och bevarar detaljer bättre i komplexa ikoner till ungefär samma pris.",
+    "after": "Återge nätets världsnormalkartor från de sex standardvyerna eller de fyra sidovyerna."
+  },
+  {
+    "key": "WanContextWindowsManual.inputs.model.tooltip",
+    "source": "The model to apply context windows to during sampling.",
+    "before": "Modellen som kontextfönster ska användas på under sampling.",
+    "after": "Modellen som kontextfönstren ska tillämpas på under sampling."
+  },
+  {
+    "key": "WanContextWindowsManual.inputs.fuse_method.tooltip",
+    "source": "The method to use to fuse the context windows.",
+    "before": "Metoden som ska användas för att sammanfoga kontextfönstren.",
+    "after": "Metod för att sammanfoga kontextfönstren."
+  },
+  {
+    "key": "WanContextWindowsManual.inputs.freenoise.tooltip",
+    "source": "Whether to apply FreeNoise noise shuffling, improves window blending.",
+    "before": "Om FreeNoise-brusblandning ska användas, vilket förbättrar blandningen av fönster.",
+    "after": "Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren."
+  },
+  {
+    "key": "WanContextWindowsManual.inputs.split_conds_to_windows.tooltip",
+    "source": "Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index.",
+    "before": "Om flera villkor (skapade av ConditionCombine) ska delas upp till varje fönster utifrån regionindex.",
+    "after": "Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex."
+  },
+  {
+    "key": "WanContextWindowsManual.outputs.0.tooltip",
+    "source": "The model with context windows applied during sampling.",
+    "before": "Modellen med kontextfönster använda under sampling.",
+    "after": "Modellen med kontextfönster tillämpade under sampling."
+  }
+]

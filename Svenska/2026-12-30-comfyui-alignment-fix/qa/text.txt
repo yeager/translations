@@ -1,0 +1,118 @@
+Modellen som kontextfönstren ska tillämpas på under sampling.
+Metod för att sammanfoga kontextfönstren.
+Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren.
+Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex.
+Hur många redigerade stillbilder som ska fästas i klippet. En vid bildruta 0 räcker för en sammanhängande sekvens. Lägg till en direkt efter varje klipp och en där en panorering visar nytt innehåll.
+Beskriv redigeringen. Stillbilderna styr resultatet, så standardvärdet fungerar när de visar ändringen.
+Modellen som kontextfönstren ska tillämpas på under sampling.
+Metod för att sammanfoga kontextfönstren.
+Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren.
+Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex.
+Modellen med kontextfönster tillämpade under sampling.
+auto väljer bildförhållandet närmast den första bildrutan. MAGI-2 sträcker bildrutorna till det valda förhållandet.
+Ange referenser som {'@'}Image1, {'@'}Video1 och {'@'}Audio1. De numreras per typ i indatas ordning och varje bild i ett bildparti räknas.
+Beskriv formändringen i en mening. Lägg till, ta bort, förstora eller forma om en del. Hela modellen kan ändras. Använd Texture Model för färg eller material.
+Skickas inte till Meshy. Ändra värdet för att köra redigeringen igen med samma indata.
+Uppgifts-ID för en otexturerad Meshy-modell från Text to Model, Image eller Multi-Image to Model med textur avstängd, eller en tidigare redigering. Texturerade modeller, Smart Topology och lågpolymodeller avvisas. Anslut antingen detta eller model_3d.
+En otexturerad, vattentät GLB-fil att redigera i stället för ett uppgifts-ID. Meshy avvisar texturerade filer och filer med hål. Anslut antingen denna eller meshy_task_id.
+Upp till fem bilder som visar hur ändringen ska se ut.
+Otexturerad GLB med många polygoner. Texture Model använder den som den är. Den överskrider riggningsgränsen och avvisas därför av Rig Model.
+Mörka motiv på ljus bakgrund höjs. Genomskinlighet tas bort före uppladdning. Lägg därför en genomskinlig logotyp på vit bakgrund först.
+low ger grund gravyr för lasergravyr, CNC och skyltar. high ger djupare gravyr för 3D-utskrift.
+Fotots längre sida på modellen, mätt plant före eventuell böjning.
+emboss höjer fotots närmaste delar. engrave skär in dem.
+Färglägg GLB-, OBJ-, FBX- och USDZ-filerna med fotot. STL och 3MF förblir vita.
+Djupkarta med hela 16-bitarsintervallet. Save Image (Advanced) skriver den som en 16-bitars PNG.
+Varför modellen inte kan riggas eller animeras, ett skäl per rad. Tomt om det går.
+biped för en humanoid, quadruped för ett fyrbent djur. Rigging Check anger vilket som passar.
+Vyn som Meshy behandlar som framsida. En bild texturerar framsidan och lämnar baksidan slät. Lägg till bak- och sidovyer i extra_views för en trogen baksida.
+Fler vyer av samma objekt i valfri ordning. Tillsammans med front_view högst fyra bilder.
+Modellen som kontextfönstren ska tillämpas på under sampling.
+Kontextfönstrets längd i faktiska bildrutor. Måste vara 17*n + 5.
+Kontextfönstrets överlappning i faktiska bildrutor. Måste vara 17*n + 5.
+Metod för att sammanfoga kontextfönstren.
+Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren.
+Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex.
+Steg som samplas fönster för fönster före den gemensamma avslutningen. Varje fönster fortsätter där det föregående slutar. Det håller långa text-till-video-sekvenser sammanhängande och ersätter FreeNoise. Värdet 0 samplar alla steg gemensamt.
+Bildrutor i slutet av föregående fönster som varje fönster håller fasta under de sekventiella stegen. Måste vara 17*n + 5. Värden som är minst lika stora som överlappningen behåller hela överlappningen.
+Modellen med kontextfönster tillämpade under sampling.
+VAE för MiniMax-H3-Image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren.
+2K och 4K härleder storleken från bildförhållandet. custom anger exakt bredd och höjd.
+MiniMax skriver om prompten till en detaljerad scenbeskrivning före generering. Bildredigeringar förbättras alltid. När funktionen är avstängd väljer du bildförhållande eller egen storlek.
+Valfria referensbilder att redigera eller kombinera. Ange dem i prompten som {'@'}Image1 till {'@'}Image16 i anslutningsordning. Högst 16.
+SFT återger text säkrare. Base är modellen före finjustering och har ett annat utseende.
+Vad som ska visas mindre av. Har ingen effekt vid vägledningsskala 1.
+Låt MOSS skriva om prompten med fler detaljer, vilket hjälper mest för korta prompter. Resultaten varierar då även med samma frö. Används och debiteras inte när begränsningsrutor är anslutna.
+Hur noga prompten ska följas. MOSS rekommenderar 3 till 6, med högre värden för korta prompter.
+Färre steg går snabbare men ger färre detaljer. MOSS rekommenderar minst 50.
+Valfria rutor från Create Bounding Boxes som placerar objekt eller text i bilden. Positionerna är relativa till bildytan, så ange bildens bildförhållande.
+load state fortsätter ett befintligt tillstånd eller börjar tomt om det saknas. create state börjar alltid tomt och skriver över ett eventuellt befintligt tillstånd.
+Beskriv vilken textur som ska extraheras från bilden, exempelvis "väggen".
+Valfri källbild. Enbart bild ger img2img. Med mask ger den inpaint.
+Indatafoto eller rendering som PBR-kartorna ska härledas från.
+Med bilder får en kort instruktion prefixet "Edit <Picture 1>. ". Instruktioner som börjar med "Edit <Picture" och redigeringsunderlag från promptförbättraren används som de är.
+VAE för p-h3-image. Med den förankras bilderna också som latenta referenser. Utan den styr de bara textkodaren.
+Ange referenser som {'@'}Image1, {'@'}Video1, {'@'}Audio1 eller som <Picture 1>, <Video 1>, <Audio 1>.
+Ljudet från anslutna videor kopieras till utdata. Stäng av detta för nya atmosfärljud eller rörelseöverföring med ny musik. Ett talande huvud utan dialog i prompten får då påhittat tal.
+Upp till nio bilder som anges i prompten som {'@'}Image1 till {'@'}Image9 i anslutningsordning. Minst en bild eller video krävs.
+Upp till tre videor som anges i prompten som {'@'}Video1 till {'@'}Video3 i anslutningsordning. 2–15 sekunder vardera, totalt 15 sekunder. Debiteras per sekund.
+Upp till tre klipp som anges i prompten som {'@'}Audio1 till {'@'}Audio3. 2–15 sekunder vardera, totalt 15 sekunder. Om de kopieras till utdata spelas klippen i anslutningsordning före ljudet från anslutna videor, oavsett vilket nummer prompten anger.
+auto följer en referensvideo, annars prompten. Referensbilder påverkar inte värdet.
+Ange hur ljudet ska vara, exempelvis ljudeffekter, atmosfärljud eller musik, eller ange en stil. Lämna tomt för att härleda det från bilden.
+Porträtt som videon börjar från. Videon behåller bildförhållandet från 1:2 till 4:1. Extremare bilder, exempelvis 1:5, beskärs till 9:16 eller 16:9.
+Styr videon med ett manus för talsyntes eller med eget ljud.
+Lägg till rörelsen i porträttet, exempelvis bakgrund, ljus och kroppsrörelser, i prompten. Stäng av för att använda prompten som den är och kunna återskapa resultatet exakt med samma frö.
+Frö för genereringen. Samma frö återskapar resultatet exakt bara när enhance_prompt är avstängt.
+Bildfrekvens för utdata. source behåller videons frekvens upp till 60. En högre frekvens interpoleras. Utdata över 30 bilder/s kostar dubbelt så mycket, utom med turbo.
+Snabbare uppskalning med mjukare detaljer till lägre pris.
+Ett ikonmotiv per rad, högst nio. Motiven måste skilja sig åt. Tomma rader ignoreras.
+Modellen som ritar uppsättningen. Telos resonerar mer om strukturen och bevarar detaljer bättre i komplexa ikoner till ungefär samma pris.
+Upp till 14 befintliga ikoner att hämta stilen från.
+Det gemensamma utseendet för alla ikoner i uppsättningen, exempelvis linjetjocklek, linjeändar, hörn, färg och detaljnivå.
+Ett sparat stil-ID från en tidigare körning för att rita nya motiv i samma stil. Har företräde framför stilprompten, referensbilderna och stilreglagen nedan.
+Be Quiver spara körningens stil och returnera dess ID så att senare körningar kan utöka uppsättningen. Lagringen beror på organisationens Quiver-policy.
+Exakt linjebredd för varje kontur, i användarenheter. Värdet 0 låter modellen välja.
+Om ikonerna ritas som konturer eller fyllda former.
+Bredd på SVG-ytan (viewBox) i användarenheter. Ange både bredd och höjd för att styra storlek och bildförhållande. Lämna någon av dem på 0 för att låta modellen välja. Det ger oftast en kvadratisk yta.
+Höjd på SVG-ytan (viewBox) i användarenheter. Ange både bredd och höjd för att styra storlek och bildförhållande. Lämna någon av dem på 0 för att låta modellen välja. Det ger oftast en kvadratisk yta.
+En SVG-fil per motiv, i den ordning motiven angavs.
+Det sparade stil-ID:t när save_style begärde ett och Quiver sparade det. Använd det i style_ref för att lägga till motiv i samma stil.
+Valfritt. Ange vem som blir vem. Hänvisa till fotona som {'@'}Image1, {'@'}Image2 och så vidare, exempelvis 'Replace the man on the left with {'@'}Image1, and the woman with {'@'}Image2.' Namnge alla foton eller inga. Högst två personer eller djur.
+v1_pro (Vectorizer Pro) ger renare SVG-filer med jämna kurvor, raka linjer och skarpa hörn. Passar bäst för bokstäver och detaljerade former.
+hierarchical lägger former i lager ovanpå varandra. cut_out skapar former som aldrig överlappar och passar för plottrar, vinylskärare och screentryck.
+Videon med låg kvalitet i sin ursprungliga upplösning. Modellen väljer uppskalningsfaktorn.
+Visas i stället för nätets egen textur, exempelvis utdata från Bake Texture From Views utan Apply Texture to Mesh.
+auto väljer det närmaste skelettet. Välj ett själv för att lägga till en animation.
+Hur ytan följer benen. Prova den andra metoden om delar sträcks eller slits isär.
+En GLB-, FBX-, OBJ-, STL- eller USDZ-fil med en upprätt figur vänd framåt. +Y uppåt och +Z framåt, eller +Z uppåt och -Y framåt för STL. Anslut antingen denna eller rodin_task_id.
+Det sparade tillståndet för att kedja körningar eller avsluta en loop.
+Välj uppgift. Dess promptmall och stoppbeteende ställs in automatiskt.
+Text som genererats av detta anrop. Använd SenseNova Interleave Decode för hela resultatet.
+Uppdaterad negativ konditionering för sammanflätning och självkorrigering.
+Senaste pixel-latenten från KSampler, om loopen avslutades med en bildbegäran.
+auto anpassar låtens längd till texten. En egen längd klipper bort text som inte ryms och upprepar korta texter.
+Fyll insidan utifrån gaussfördelningarnas orientering för en enda sluten yta. Avstängt ger den råa densitetskonturen, som behåller en dold innervägg bakom ytan.
+Gäller bara Solid. Kostnaden för att stänga en öppning i förhållande till att följa ytan. Lägre värden stänger större öppningar. Omkring 3 tätar ihåliga objekt men lägger också lock på koppar och kragar.
+Maximal längd i sekunder. Låten kan sluta tidigare.
+Generera ett partitur här om ABC-indatan är tom.
+Anslut Generate ABC, klistra in ett partitur eller lämna tomt för musik utan partitur.
+Skalar hur mycket modellen tar hänsyn till bilderna som textkodaren ser, med ai-toolkit-format eller utan VAE. 0 ignorerar dem, 1 lämnar dem oförändrade och värden över 1 betonar dem.
+Kodning av bilderna som latenta referenser för redigeringens LoRA.
+Spekulativ avkodning. auto använder adaptiv inbyggd MTP när den finns. dflash8 och dflash16 låser verifieringsbredden för medföljande DFlash. dflash auto anpassar sig mellan dem. off använder vanlig generering. Samplat resultat skiljer sig från vanlig generering med samma frö.
+Spekulativ avkodning. auto använder adaptiv inbyggd MTP när den finns. dflash8 och dflash16 låser verifieringsbredden för medföljande DFlash. dflash auto anpassar sig mellan dem. off använder vanlig generering. Samplat resultat skiljer sig från vanlig generering med samma frö.
+Spekulativ avkodning. auto använder adaptiv inbyggd MTP när den finns. dflash8 och dflash16 låser verifieringsbredden för medföljande DFlash. dflash auto anpassar sig mellan dem. off använder vanlig generering. Samplat resultat skiljer sig från vanlig generering med samma frö.
+Använd meshopt-komprimering av geometrin (EXT_meshopt_compression). Filerna blir mindre, men ComfyUI:s 3D-förhandsvisning kan inte visa dem. Dekomprimera före redigering.
+Använd meshopt-komprimering av geometrin (EXT_meshopt_compression). Filerna blir mindre, men ComfyUI:s 3D-förhandsvisning kan inte visa dem. Dekomprimera före redigering.
+Använd meshopt-komprimering av geometrin (EXT_meshopt_compression). Filerna blir mindre, men ComfyUI:s 3D-förhandsvisning kan inte visa dem. Dekomprimera före redigering.
+Baka befintliga texturer till den nya UV-layouten. Avstängt hoppar över bakningen och returnerar modellen utan färgtexturerna.
+Ett alternativ per rad. Lägg till ett alternativ som `other` för indata som inte passar något av dem.
+Den valda bildens position i bildpartiet, med början på 0.
+`result` är sant när betyget är minst detta värde.
+Svaret är ja när sannolikheten för ja är minst detta värde.
+Textkonditionering. UltraTex tränades med en tom prompt.
+Återge nätets världsnormalkartor från de sex standardvyerna eller de fyra sidovyerna.
+Modellen som kontextfönstren ska tillämpas på under sampling.
+Metod för att sammanfoga kontextfönstren.
+Om FreeNoise ska blanda bruset för att förbättra övergångarna mellan fönstren.
+Om flera konditioneringar från ConditionCombine ska delas upp per fönster efter regionindex.
+Modellen med kontextfönster tillämpade under sampling.
