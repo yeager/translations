@@ -1,0 +1,1 @@
+Fem pluralpar i Peachs administrationsgränssnitt förbättrades efter kontroll mot engelskan. Formatkontroll och lint utan fel eller varningar. Övriga granskningsresultat bifogas. Ändringarna är lokala och ingår i JSON-utkastet.
