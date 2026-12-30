@@ -1,0 +1,314 @@
+[
+  {
+    "id": 214744368,
+    "source": "This format is email-based. Although this would be unlikely to be chosen today, backwards compatibility considerations lead to it being kept as the canonical format. From the user point of view, this is mostly invisible, since the metadata is specified by the user in a way understood by the build backend, typically ``[project]`` in ``pyproject.toml``, and translated by the build backend into ``PKG-INFO``.",
+    "before": "Formatet bygger på e-postformatet. Det skulle knappast väljas i dag, men av hänsyn till bakåtkompatibilitet har det behållits som det vedertagna formatet. För användaren är detta oftast osynligt, eftersom användaren anger metadata på ett sätt som byggbakänden förstår, vanligtvis i ``[project]`` i ``pyproject.toml``, och byggbakänden översätter dem till ``PKG-INFO``.",
+    "after": "Formatet bygger på e-postformatet. Det skulle knappast väljas i dag, men av hänsyn till bakåtkompatibilitet har det behållits som det vedertagna formatet. För användaren är detta oftast osynligt, eftersom användaren anger metadata på ett sätt som byggmotorn förstår, vanligtvis i ``[project]`` i ``pyproject.toml``, och byggmotorn översätter dem till ``PKG-INFO``.",
+    "url": "https://hosted.weblate.org/api/units/214744368/",
+    "state": 20
+  },
+  {
+    "id": 214744467,
+    "source": "The standard fallback behavior for a :term:`build frontend <Build Frontend>` in the absence of a :file:`pyproject.toml` file and its ``[build-system]`` table is to assume that the :term:`build backend <Build Backend>` is setuptools.",
+    "before": "Om en :term:`byggfrontend <Build Frontend>` saknar en :file:`pyproject.toml` och dess tabell ``[build-system]``, antar den enligt standardbeteendet att :term:`byggbakänden <Build Backend>` är setuptools.",
+    "after": "Om en :term:`byggfrontend <Build Frontend>` saknar en :file:`pyproject.toml` och dess tabell ``[build-system]``, antar den enligt standardbeteendet att :term:`byggmotorn <Build Backend>` är setuptools.",
+    "url": "https://hosted.weblate.org/api/units/214744467/",
+    "state": 20
+  },
+  {
+    "id": 214744469,
+    "source": "One way to look at it is that the scope of setuptools has now been reduced to the role of a build backend.",
+    "before": "Ett sätt att se på saken är att användningsområdet för setuptools nu har begränsats till rollen som byggbakände.",
+    "after": "Ett sätt att se på saken är att användningsområdet för setuptools nu har begränsats till rollen som byggmotor.",
+    "url": "https://hosted.weblate.org/api/units/214744469/",
+    "state": 20
+  },
+  {
+    "id": 214744578,
+    "source": "With such a table in the :file:`pyproject.toml` file, a \":term:`frontend <Build Frontend>`\" tool like :ref:`build` can run your chosen build tool's \":term:`backend <Build Backend>`\" to create the build artifacts. Your build tool may also provide its own frontend. An install tool like :ref:`pip` also acts as a frontend when it runs your build tool's backend to install from a source distribution.",
+    "before": "Med en sådan tabell i :file:`pyproject.toml` kan ett :term:`byggfrontend <Build Frontend>` som :ref:`build` köra det valda byggverktygets :term:`byggbakände <Build Backend>` för att skapa byggartefakterna. Byggverktyget kan också erbjuda en egen frontend. Ett installationsverktyg som :ref:`pip` fungerar också som frontend när det kör byggverktygets backend för att installera från en källdistribution.",
+    "after": "Med en sådan tabell i :file:`pyproject.toml` kan ett :term:`byggfrontend <Build Frontend>` som :ref:`build` köra det valda byggverktygets :term:`byggmotor <Build Backend>` för att skapa byggartefakterna. Byggverktyget kan också erbjuda en egen frontend. Ett installationsverktyg som :ref:`pip` fungerar också som frontend när det kör byggverktygets backend för att installera från en källdistribution.",
+    "url": "https://hosted.weblate.org/api/units/214744578/",
+    "state": 20
+  },
+  {
+    "id": 214744602,
+    "source": "Build Backend",
+    "before": "Byggbakände",
+    "after": "Byggmotor",
+    "url": "https://hosted.weblate.org/api/units/214744602/",
+    "state": 20
+  },
+  {
+    "id": 214744604,
+    "source": "Examples of build backends are :ref:`flit's flit-core <flit>`, :ref:`hatch's hatchling <hatch>`, :ref:`maturin`, :ref:`meson-python`, :ref:`scikit-build-core`, and :ref:`setuptools`.",
+    "before": "Exempel på byggbakändar är :ref:`flit-core för Flit <flit>`, :ref:`hatchs hatchling <hatch>`, :ref:`maturin`, :ref:`meson-python`, :ref:`scikit-build-core` och :ref:`setuptools`.",
+    "after": "Exempel på byggmotorer är :ref:`flit-core för Flit <flit>`, :ref:`hatchs hatchling <hatch>`, :ref:`maturin`, :ref:`meson-python`, :ref:`scikit-build-core` och :ref:`setuptools`.",
+    "url": "https://hosted.weblate.org/api/units/214744604/",
+    "state": 20
+  },
+  {
+    "id": 214744606,
+    "source": "A tool that users might run that takes arbitrary source trees or :term:`source distributions <Source Distribution (or \"sdist\")>` and builds source distributions or :term:`wheels <Wheel>` from them. The actual building is delegated to each source tree's :term:`build backend <Build Backend>`.",
+    "before": "Ett verktyg som användare kan köra och som tar godtyckliga källkodsträd eller :term:`källdistributioner <Source Distribution (or \"sdist\")>` och bygger källdistributioner eller :term:`wheel-filer <Wheel>` från dem. Själva bygget delegeras till respektive källkodsträds :term:`byggbakände <Build Backend>`.",
+    "after": "Ett verktyg som användare kan köra och som tar godtyckliga källkodsträd eller :term:`källdistributioner <Source Distribution (or \"sdist\")>` och bygger källdistributioner eller :term:`wheel-filer <Wheel>` från dem. Själva bygget delegeras till respektive källkodsträds :term:`byggmotor <Build Backend>`.",
+    "url": "https://hosted.weblate.org/api/units/214744606/",
+    "state": 20
+  },
+  {
+    "id": 214744656,
+    "source": "Metadata defined by the package author in a :term:`Project`'s :term:`source tree <Project Source Tree>`, to be transformed into :term:`Core Metadata field`\\s in the :term:`Built Metadata` by the project's :term:`build backend <Build Backend>`. Can be written as :term:`Pyproject Metadata`, or in a tool-specific format (under the ``[tool]`` table in ``pyproject.toml``, or in a tool's own configuration file).",
+    "before": "Metadata som paketets upphovsperson anger i ett :term:`projekts <Project>` :term:`källkodsträd <Project Source Tree>` och som projektets :term:`byggbakände <Build Backend>` omvandlar till :term:`fält för centrala metadata <Core Metadata field>` i :term:`byggmetadata <Built Metadata>`. De kan skrivas som :term:`pyproject-metadata <Pyproject Metadata>` eller i ett verktygsspecifikt format, under tabellen ``[tool]`` i ``pyproject.toml`` eller i verktygets egen konfigurationsfil.",
+    "after": "Metadata som paketets upphovsperson anger i ett :term:`projekts <Project>` :term:`källkodsträd <Project Source Tree>` och som projektets :term:`byggmotor <Build Backend>` omvandlar till :term:`fält för centrala metadata <Core Metadata field>` i :term:`byggmetadata <Built Metadata>`. De kan skrivas som :term:`pyproject-metadata <Pyproject Metadata>` eller i ett verktygsspecifikt format, under tabellen ``[tool]`` i ``pyproject.toml`` eller i verktygets egen konfigurationsfil.",
+    "url": "https://hosted.weblate.org/api/units/214744656/",
+    "state": 20
+  },
+  {
+    "id": 214745319,
+    "source": "This is the standardized method of letting :term:`build frontends <Build Frontend>` know that :ref:`setuptools` is the :term:`build backend <Build Backend>` for this project.",
+    "before": "Det här är det standardiserade sättet att tala om för :term:`byggfrontend <Build Frontend>` att :ref:`setuptools` är projektets :term:`byggbackend <Build Backend>`.",
+    "after": "Det här är det standardiserade sättet att tala om för :term:`byggfrontend <Build Frontend>` att :ref:`setuptools` är projektets :term:`byggmotor <Build Backend>`.",
+    "url": "https://hosted.weblate.org/api/units/214745319/",
+    "state": 20
+  },
+  {
+    "id": 214746303,
+    "source": "RECORD.jws and RECORD.p7s are deprecated.  Where they are still used, neither RECORD.jws nor RECORD.p7s are mentioned in RECORD. Build backends and other tools must not add them to wheels anymore, installers should be aware that these files may still be part of some wheels.",
+    "before": "RECORD.jws och RECORD.p7s är föråldrade. Där de fortfarande används nämns varken RECORD.jws eller RECORD.p7s i RECORD. Byggbakändar och andra verktyg får inte längre lägga till dem i wheel-filer. Installationsprogram bör känna till att filerna fortfarande kan ingå i vissa wheel-filer.",
+    "after": "RECORD.jws och RECORD.p7s är föråldrade. Där de fortfarande används nämns varken RECORD.jws eller RECORD.p7s i RECORD. Byggmotorer och andra verktyg får inte längre lägga till dem i wheel-filer. Installationsprogram bör känna till att filerna fortfarande kan ingå i vissa wheel-filer.",
+    "url": "https://hosted.weblate.org/api/units/214746303/",
+    "state": 20
+  },
+  {
+    "id": 214746704,
+    "source": "Build backends MUST NOT include Dependency Group data in built distributions as package metadata. This means that sdist ``PKG-INFO`` and wheel ``METADATA`` files should not include referenceable fields containing dependency groups.",
+    "before": "Byggbakändar FÅR INTE inkludera data från beroendegrupper som paketmetadata i byggda distributioner. Det innebär att filerna ``PKG-INFO`` i källkodsdistributioner och ``METADATA`` i wheel-filer inte bör innehålla fält med beroendegrupper som kan refereras till.",
+    "after": "Byggmotorer FÅR INTE inkludera data från beroendegrupper som paketmetadata i byggda distributioner. Det innebär att filerna ``PKG-INFO`` i källkodsdistributioner och ``METADATA`` i wheel-filer inte bör innehålla fält med beroendegrupper som kan refereras till.",
+    "url": "https://hosted.weblate.org/api/units/214746704/",
+    "state": 20
+  },
+  {
+    "id": 214747652,
+    "source": "A key whose value is a list or a table of arbitrary entries MAY be specified statically *and* listed in ``dynamic`` at the same time. In that case the entries given statically are fixed and a build back-end MAY only *append* further entries to them; the back-end MUST NOT remove, reorder, or modify any statically-specified entries. See the :ref:`dynamic <pyproject-toml-dynamic>` key for details.",
+    "before": "En nyckel vars värde är en lista eller en tabell med godtyckliga poster FÅR anges statiskt och samtidigt listas i ``dynamic``. Då är de statiskt angivna posterna fasta och en byggbakände FÅR bara *lägga till* ytterligare poster. Bakänden FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. Se nyckeln :ref:`dynamic <pyproject-toml-dynamic>` för detaljer.",
+    "after": "En nyckel vars värde är en lista eller en tabell med godtyckliga poster FÅR anges statiskt och samtidigt listas i ``dynamic``. Då är de statiskt angivna posterna fasta och en byggmotor FÅR bara *lägga till* ytterligare poster. Bakänden FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. Se nyckeln :ref:`dynamic <pyproject-toml-dynamic>` för detaljer.",
+    "url": "https://hosted.weblate.org/api/units/214747652/",
+    "state": 20
+  },
+  {
+    "id": 214747653,
+    "source": "The lack of a ``[project]`` table implicitly means the :term:`build backend <Build Backend>` will dynamically provide all keys.",
+    "before": "Om tabellen ``[project]`` saknas innebär det att :term:`byggbakänden <Build Backend>` tillhandahåller alla nycklar dynamiskt.",
+    "after": "Om tabellen ``[project]`` saknas innebär det att :term:`byggmotorn <Build Backend>` tillhandahåller alla nycklar dynamiskt.",
+    "url": "https://hosted.weblate.org/api/units/214747653/",
+    "state": 20
+  },
+  {
+    "id": 214747686,
+    "source": "This key should **only** be specified if the license expression for any and all distribution files created by a build backend using the :file:`pyproject.toml` is the same as the one specified. If the license expression will differ then it should either be specified as dynamic or not set at all.",
+    "before": "Den här nyckeln bör **bara** anges om licensuttrycket för samtliga distributionsfiler som en byggbakände skapar med hjälp av :file:`pyproject.toml` är detsamma som det angivna uttrycket. Om licensuttrycket kommer att skilja sig bör det antingen anges som dynamiskt eller utelämnas helt.",
+    "after": "Den här nyckeln bör **bara** anges om licensuttrycket för samtliga distributionsfiler som en byggmotor skapar med hjälp av :file:`pyproject.toml` är detsamma som det angivna uttrycket. Om licensuttrycket kommer att skilja sig bör det antingen anges som dynamiskt eller utelämnas helt.",
+    "url": "https://hosted.weblate.org/api/units/214747686/",
+    "state": 20
+  },
+  {
+    "id": 214747726,
+    "source": "Build back-ends MUST raise an error if the metadata defines a ``[project.entry-points.console_scripts]`` or ``[project.entry-points.gui_scripts]`` table, as they would be ambiguous in the face of ``[project.scripts]`` and ``[project.gui-scripts]``, respectively.",
+    "before": "Byggbakänder MÅSTE rapportera ett fel om metadata definierar en tabell ``[project.entry-points.console_scripts]`` eller ``[project.entry-points.gui_scripts]``, eftersom de skulle bli tvetydiga i förhållande till ``[project.scripts]`` respektive ``[project.gui-scripts]``.",
+    "after": "Byggmotorer MÅSTE rapportera ett fel om metadata definierar en tabell ``[project.entry-points.console_scripts]`` eller ``[project.entry-points.gui_scripts]``, eftersom de skulle bli tvetydiga i förhållande till ``[project.scripts]`` respektive ``[project.gui-scripts]``.",
+    "url": "https://hosted.weblate.org/api/units/214747726/",
+    "state": 20
+  },
+  {
+    "id": 214747744,
+    "source": "Build back-ends MAY support dynamically calculating the value if the user declares the key in ``project.dynamic``.",
+    "before": "Byggbakänder FÅR stödja dynamisk beräkning av värdet om användaren anger nyckeln i ``project.dynamic``.",
+    "after": "Byggmotorer FÅR stödja dynamisk beräkning av värdet om användaren anger nyckeln i ``project.dynamic``.",
+    "url": "https://hosted.weblate.org/api/units/214747744/",
+    "state": 20
+  },
+  {
+    "id": 214747754,
+    "source": "A build back-end MUST honour statically-specified metadata (which means the metadata did not list the key in ``dynamic``).",
+    "before": "En byggbakände MÅSTE respektera statiskt angivna metadata, alltså metadata där nyckeln inte finns i ``dynamic``.",
+    "after": "En byggmotor MÅSTE respektera statiskt angivna metadata, alltså metadata där nyckeln inte finns i ``dynamic``.",
+    "url": "https://hosted.weblate.org/api/units/214747754/",
+    "state": 20
+  },
+  {
+    "id": 214747755,
+    "source": "A build back-end MUST raise an error if the metadata specifies ``name`` in ``dynamic``.",
+    "before": "En byggbakände MÅSTE rapportera ett fel om metadata anger ``name`` i ``dynamic``.",
+    "after": "En byggmotor MÅSTE rapportera ett fel om metadata anger ``name`` i ``dynamic``.",
+    "url": "https://hosted.weblate.org/api/units/214747755/",
+    "state": 20
+  },
+  {
+    "id": 214747756,
+    "source": "If the :ref:`core metadata <core-metadata>` specification lists a field as \"Required\", then the metadata MUST specify the key statically or list it in ``dynamic`` (build back-ends MUST raise an error otherwise, i.e. it should not be possible for a required key to not be listed somehow in the ``[project]`` table).",
+    "before": "Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Required” MÅSTE metadata ange nyckeln statiskt eller lista den i ``dynamic``. Byggbakänder MÅSTE annars rapportera ett fel. En obligatorisk nyckel måste alltså anges på något sätt i tabellen ``[project]``.",
+    "after": "Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Required” MÅSTE metadata ange nyckeln statiskt eller lista den i ``dynamic``. Byggmotorer MÅSTE annars rapportera ett fel. En obligatorisk nyckel måste alltså anges på något sätt i tabellen ``[project]``.",
+    "url": "https://hosted.weblate.org/api/units/214747756/",
+    "state": 20
+  },
+  {
+    "id": 214747757,
+    "source": "If the :ref:`core metadata <core-metadata>` specification lists a field as \"Optional\", the metadata MAY list it in ``dynamic`` if the expectation is a build back-end will provide the data for the key later.",
+    "before": "Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Optional” FÅR metadata lista det i ``dynamic`` om en byggbakände förväntas tillhandahålla värdet för nyckeln senare.",
+    "after": "Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Optional” FÅR metadata lista det i ``dynamic`` om en byggmotor förväntas tillhandahålla värdet för nyckeln senare.",
+    "url": "https://hosted.weblate.org/api/units/214747757/",
+    "state": 20
+  },
+  {
+    "id": 214747758,
+    "source": "Build back-ends MUST raise an error if the metadata specifies a key statically as well as being listed in ``dynamic``, *unless* the key represents a list or arbitrary table that can be extended, listed below.",
+    "before": "Byggbakänder MÅSTE rapportera ett fel om metadata både anger en nyckel statiskt och listar den i ``dynamic``, *såvida inte* nyckeln motsvarar en lista eller godtycklig tabell som kan utökas enligt listan nedan.",
+    "after": "Byggmotorer MÅSTE rapportera ett fel om metadata både anger en nyckel statiskt och listar den i ``dynamic``, *såvida inte* nyckeln motsvarar en lista eller godtycklig tabell som kan utökas enligt listan nedan.",
+    "url": "https://hosted.weblate.org/api/units/214747758/",
+    "state": 20
+  },
+  {
+    "id": 214747759,
+    "source": "If the metadata does not list a key in ``dynamic``, then a build back-end CANNOT fill in the requisite metadata on behalf of the user (i.e. ``dynamic`` is the only way to allow a tool to fill in metadata and the user must opt into the filling in).",
+    "before": "Om metadata inte listar en nyckel i ``dynamic`` KAN en byggbakände INTE fylla i motsvarande metadata åt användaren. ``dynamic`` är det enda sättet att låta ett verktyg fylla i metadata, och användaren måste uttryckligen välja det.",
+    "after": "Om metadata inte listar en nyckel i ``dynamic`` KAN en byggmotor INTE fylla i motsvarande metadata åt användaren. ``dynamic`` är det enda sättet att låta ett verktyg fylla i metadata, och användaren måste uttryckligen välja det.",
+    "url": "https://hosted.weblate.org/api/units/214747759/",
+    "state": 20
+  },
+  {
+    "id": 214747760,
+    "source": "Build back-ends MUST raise an error if the metadata specifies a key in ``dynamic`` but the build back-end was unable to determine the data for it (omitting the data, if determined to be the accurate value, is acceptable).",
+    "before": "Byggbakänder MÅSTE rapportera ett fel om metadata anger en nyckel i ``dynamic`` men byggbakänden inte kunde fastställa dess data. Det är tillåtet att utelämna data om det är det korrekta värdet.",
+    "after": "Byggmotorer MÅSTE rapportera ett fel om metadata anger en nyckel i ``dynamic`` men byggmotorn inte kunde fastställa dess data. Det är tillåtet att utelämna data om det är det korrekta värdet.",
+    "url": "https://hosted.weblate.org/api/units/214747760/",
+    "state": 20
+  },
+  {
+    "id": 214747763,
+    "source": "A build back-end MAY only *append* entries to the value; it MUST NOT remove, reorder, or modify any statically-specified entries. For tables (such as ``optional-dependencies`` or ``entry-points``) this means a back-end MAY add new keys and MAY append to the values of existing keys (in the case of a list), but MUST NOT change or remove the entries given statically.",
+    "before": "En byggbakände FÅR bara *lägga till* poster sist i värdet. Den FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. För tabeller, till exempel ``optional-dependencies`` eller ``entry-points``, innebär det att en bakände FÅR lägga till nya nycklar och lägga till poster sist i befintliga nycklars värden om dessa är listor. Den FÅR INTE ändra eller ta bort de statiskt angivna posterna.",
+    "after": "En byggmotor FÅR bara *lägga till* poster sist i värdet. Den FÅR INTE ta bort, ändra ordningen på eller ändra några statiskt angivna poster. För tabeller, till exempel ``optional-dependencies`` eller ``entry-points``, innebär det att en bakände FÅR lägga till nya nycklar och lägga till poster sist i befintliga nycklars värden om dessa är listor. Den FÅR INTE ändra eller ta bort de statiskt angivna posterna.",
+    "url": "https://hosted.weblate.org/api/units/214747763/",
+    "state": 20
+  },
+  {
+    "id": 214747764,
+    "source": "A build back-end SHOULD raise an error if a key is listed in ``dynamic`` and it does not support extending that key.",
+    "before": "En byggbakände BÖR rapportera ett fel om en nyckel anges i ``dynamic`` och bakänden inte stöder utökning av den nyckeln.",
+    "after": "En byggmotor BÖR rapportera ett fel om en nyckel anges i ``dynamic`` och bakänden inte stöder utökning av den nyckeln.",
+    "url": "https://hosted.weblate.org/api/units/214747764/",
+    "state": 20
+  },
+  {
+    "id": 214747773,
+    "source": "May 2026: Allowed list and table keys to be specified statically as well as listed in ``dynamic``, with build back-ends only able to append entries, through :pep:`808`.",
+    "before": "Maj 2026: List- och tabellnycklar fick anges statiskt och samtidigt listas i ``dynamic``, där byggbakänder bara får lägga till poster sist, genom :pep:`808`.",
+    "after": "Maj 2026: List- och tabellnycklar fick anges statiskt och samtidigt listas i ``dynamic``, där byggmotorer bara får lägga till poster sist, genom :pep:`808`.",
+    "url": "https://hosted.weblate.org/api/units/214747773/",
+    "state": 20
+  },
+  {
+    "id": 214748071,
+    "source": "Code that produces a source distribution file MUST give the file a name that matches this specification. This includes the ``build_sdist`` hook of a :term:`build backend <Build Backend>`.",
+    "before": "Kod som skapar en källdistributionsfil MÅSTE ge filen ett namn som följer denna specifikation. Detta omfattar kroken ``build_sdist`` i en :term:`byggbackend <Build Backend>`.",
+    "after": "Kod som skapar en källdistributionsfil MÅSTE ge filen ett namn som följer denna specifikation. Detta omfattar kroken ``build_sdist`` i en :term:`byggmotor <Build Backend>`.",
+    "url": "https://hosted.weblate.org/api/units/214748071/",
+    "state": 20
+  },
+  {
+    "id": 214748575,
+    "source": "Choosing a build backend",
+    "before": "Välja en byggbackend",
+    "after": "Välja en byggmotor",
+    "url": "https://hosted.weblate.org/api/units/214748575/",
+    "state": 20
+  },
+  {
+    "id": 214748576,
+    "source": "Tools like :ref:`pip` and :ref:`build` do not actually convert your sources into a :term:`distribution package <Distribution Package>` (like a wheel); that job is performed by a :term:`build backend <Build Backend>`. The build backend determines how your project will specify its configuration, including metadata (information about the project, for example, the name and tags that are displayed on PyPI) and input files. Build backends have different levels of functionality, such as whether they support building :term:`extension modules <Extension Module>`, and you should choose one that suits your needs and preferences.",
+    "before": "Verktyg som :ref:`pip` och :ref:`build` omvandlar inte själva källkoden till ett :term:`distributionspaket <Distribution Package>`, till exempel ett wheel-arkiv. Det gör en :term:`byggbackend <Build Backend>`. Byggbackendens uppgift är att avgöra hur projektet anger sin konfiguration, inklusive metadata som projektets namn och taggarna som visas på PyPI, samt indatafiler. Byggbackend skiljer sig åt i fråga om funktioner, till exempel stöd för att bygga :term:`tilläggsmoduler <Extension Module>`. Välj en som passar dina behov och önskemål.",
+    "after": "Verktyg som :ref:`pip` och :ref:`build` omvandlar inte själva källkoden till ett :term:`distributionspaket <Distribution Package>`, till exempel ett wheel-arkiv. Det gör en :term:`byggmotor <Build Backend>`. Byggmotorns uppgift är att avgöra hur projektet anger sin konfiguration, inklusive metadata som projektets namn och taggarna som visas på PyPI, samt indatafiler. Byggmotor skiljer sig åt i fråga om funktioner, till exempel stöd för att bygga :term:`tilläggsmoduler <Extension Module>`. Välj en som passar dina behov och önskemål.",
+    "url": "https://hosted.weblate.org/api/units/214748576/",
+    "state": 20
+  },
+  {
+    "id": 214748577,
+    "source": "You can choose from a number of backends; this tutorial uses :ref:`Hatchling <hatch>` by default, but it will work identically with :ref:`setuptools`, :ref:`Flit <flit>`, :ref:`PDM <pdm>`, and others that support the ``[project]`` table for :ref:`metadata <configuring metadata>`.",
+    "before": "Du kan välja bland flera byggbackends. Denna självstudie använder :ref:`Hatchling <hatch>` som standard, men fungerar likadant med :ref:`setuptools`, :ref:`Flit <flit>`, :ref:`PDM <pdm>` och andra som stöder tabellen ``[project]`` för :ref:`metadata <configuring metadata>`.",
+    "after": "Du kan välja bland flera byggmotorer. Denna självstudie använder :ref:`Hatchling <hatch>` som standard, men fungerar likadant med :ref:`setuptools`, :ref:`Flit <flit>`, :ref:`PDM <pdm>` och andra som stöder tabellen ``[project]`` för :ref:`metadata <configuring metadata>`.",
+    "url": "https://hosted.weblate.org/api/units/214748577/",
+    "state": 20
+  },
+  {
+    "id": 214748578,
+    "source": "Some build backends are part of larger tools that provide a command-line interface with additional features like project initialization and version management, as well as building, uploading, and installing packages. This tutorial uses single-purpose tools that work independently.",
+    "before": "Vissa byggbackends ingår i större verktyg med ett kommandoradsgränssnitt och funktioner för att initiera projekt, hantera versioner samt bygga, ladda upp och installera paket. Denna självstudie använder verktyg med ett enda syfte som fungerar oberoende av varandra.",
+    "after": "Vissa byggmotorer ingår i större verktyg med ett kommandoradsgränssnitt och funktioner för att initiera projekt, hantera versioner samt bygga, ladda upp och installera paket. Denna självstudie använder verktyg med ett enda syfte som fungerar oberoende av varandra.",
+    "url": "https://hosted.weblate.org/api/units/214748578/",
+    "state": 20
+  },
+  {
+    "id": 214748579,
+    "source": "The :file:`pyproject.toml` tells :term:`build frontend <Build Frontend>` tools like :ref:`pip` and :ref:`build` which backend to use for your project. Below are some examples for common build backends, but check your backend's own documentation for more details.",
+    "before": "Filen :file:`pyproject.toml` anger för verktyg som :ref:`pip` och :ref:`build`, vilka är :term:`byggfrontends <Build Frontend>`, vilken byggbackend projektet ska använda. Nedan följer några exempel på vanliga byggbackends. Läs även dokumentationen för den backend du väljer.",
+    "after": "Filen :file:`pyproject.toml` anger för verktyg som :ref:`pip` och :ref:`build`, vilka är :term:`byggfrontends <Build Frontend>`, vilken byggmotor projektet ska använda. Nedan följer några exempel på vanliga byggmotorer. Läs även dokumentationen för den backend du väljer.",
+    "url": "https://hosted.weblate.org/api/units/214748579/",
+    "state": 20
+  },
+  {
+    "id": 214748582,
+    "source": "Both of these values will be provided by the documentation for your build backend, or generated by its command line interface. There should be no need for you to customize these settings.",
+    "before": "Båda dessa värden anges i dokumentationen för din byggbackend eller genereras av dess kommandoradsgränssnitt. Du bör inte behöva anpassa inställningarna.",
+    "after": "Båda dessa värden anges i dokumentationen för din byggmotor eller genereras av dess kommandoradsgränssnitt. Du bör inte behöva anpassa inställningarna.",
+    "url": "https://hosted.weblate.org/api/units/214748582/",
+    "state": 20
+  },
+  {
+    "id": 214748583,
+    "source": "Additional configuration of the build tool will either be in a ``tool`` section of the ``pyproject.toml``, or in a special file defined by the build tool. For example, when using ``setuptools`` as your build backend, additional configuration may be added to a ``setup.py`` or ``setup.cfg`` file, and specifying ``setuptools.build_meta`` in your build allows the tools to locate and use these automatically.",
+    "before": "Ytterligare konfiguration av byggverktyget finns antingen i ett avsnitt ``tool`` i ``pyproject.toml`` eller i en särskild fil som byggverktyget definierar. När du till exempel använder ``setuptools`` som byggbackend kan ytterligare konfiguration läggas i en fil ``setup.py`` eller ``setup.cfg``. Genom att ange ``setuptools.build_meta`` i byggkonfigurationen kan verktygen hitta och använda dessa filer automatiskt.",
+    "after": "Ytterligare konfiguration av byggverktyget finns antingen i ett avsnitt ``tool`` i ``pyproject.toml`` eller i en särskild fil som byggverktyget definierar. När du till exempel använder ``setuptools`` som byggmotor kan ytterligare konfiguration läggas i en fil ``setup.py`` eller ``setup.cfg``. Genom att ange ``setuptools.build_meta`` i byggkonfigurationen kan verktygen hitta och använda dessa filer automatiskt.",
+    "url": "https://hosted.weblate.org/api/units/214748583/",
+    "state": 20
+  },
+  {
+    "id": 214748587,
+    "source": "``version`` is the package version. (Some build backends allow it to be specified another way, such as from a file or Git tag.)",
+    "before": "``version`` är paketets version. Vissa byggbackends låter dig ange den på andra sätt, till exempel från en fil eller Git-tagg.",
+    "after": "``version`` är paketets version. Vissa byggmotorer låter dig ange den på andra sätt, till exempel från en fil eller Git-tagg.",
+    "url": "https://hosted.weblate.org/api/units/214748587/",
+    "state": 20
+  },
+  {
+    "id": 214748601,
+    "source": "Most build backends automatically include license files in packages. See your backend's documentation for more details. If you include the path to license in the ``license-files`` key of :file:`pyproject.toml`, and your build backend supports :pep:`639`, the file will be automatically included in the package.",
+    "before": "De flesta byggbackends inkluderar licensfiler i paket automatiskt. Se dokumentationen för din backend för detaljer. Om du anger sökvägen till licensen i nyckeln ``license-files`` i :file:`pyproject.toml` och din byggbackend stöder :pep:`639`, inkluderas filen automatiskt i paketet.",
+    "after": "De flesta byggmotorer inkluderar licensfiler i paket automatiskt. Se dokumentationen för din backend för detaljer. Om du anger sökvägen till licensen i nyckeln ``license-files`` i :file:`pyproject.toml` och din byggmotor stöder :pep:`639`, inkluderas filen automatiskt i paketet.",
+    "url": "https://hosted.weblate.org/api/units/214748601/",
+    "state": 20
+  },
+  {
+    "id": 214748603,
+    "source": "The files listed above will be included automatically in your :term:`source distribution <Source Distribution (or \"sdist\")>`. If you want to include additional files, see the documentation for your build backend.",
+    "before": "Filerna ovan inkluderas automatiskt i din :term:`källdistribution <Source Distribution (or \"sdist\")>`. Om du vill inkludera ytterligare filer, se dokumentationen för din byggbackend.",
+    "after": "Filerna ovan inkluderas automatiskt i din :term:`källdistribution <Source Distribution (or \"sdist\")>`. Om du vill inkludera ytterligare filer, se dokumentationen för din byggmotor.",
+    "url": "https://hosted.weblate.org/api/units/214748603/",
+    "state": 20
+  },
+  {
+    "id": 214748635,
+    "source": "Read about advanced configuration for your chosen build backend: `Hatchling <hatchling-config_>`_, :doc:`setuptools <setuptools:userguide/pyproject_config>`, :doc:`Flit <flit:pyproject_toml>`, `PDM <pdm-config_>`_.",
+    "before": "Läs om avancerad konfiguration för den byggbackend du valt, exempelvis `Hatchling <hatchling-config_>`_, :doc:`setuptools <setuptools:userguide/pyproject_config>`, :doc:`Flit <flit:pyproject_toml>` eller `PDM <pdm-config_>`_.",
+    "after": "Läs om avancerad konfiguration för den byggmotor du valt, exempelvis `Hatchling <hatchling-config_>`_, :doc:`setuptools <setuptools:userguide/pyproject_config>`, :doc:`Flit <flit:pyproject_toml>` eller `PDM <pdm-config_>`_.",
+    "url": "https://hosted.weblate.org/api/units/214748635/",
+    "state": 20
+  },
+  {
+    "id": 221170022,
+    "source": "This file is generated by the :term:`build backend <Build Backend>` when it generates the source package. The file contains a set of keys and values defined by the :ref:`Core Metadata specification <core-metadata>`.",
+    "before": "Filen skapas av den :term:`byggbackend <Build Backend>` som genererar källpaketet. Den innehåller en uppsättning nycklar och värden som definieras i :ref:`specifikationen för kärnmetadata <core-metadata>`.",
+    "after": "Filen skapas av den :term:`byggmotor <Build Backend>` som genererar källpaketet. Den innehåller en uppsättning nycklar och värden som definieras i :ref:`specifikationen för kärnmetadata <core-metadata>`.",
+    "url": "https://hosted.weblate.org/api/units/221170022/",
+    "state": 20
+  }
+]
