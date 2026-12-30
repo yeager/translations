@@ -1,0 +1,149 @@
+Generera ett ABC-partitur och en YAML-plan. Båda kan redigeras eller anslutas till Generate Music.
+Projicerar bilder tillbaka på nätets UV-layout. Rendera med Render Mesh, redigera eller generera om bilderna och baka dem sedan med samma nät och kameror. Texlar som ingen vy täcker behåller nätets egen textur eller vertexfärger. Ger den bakade texturbilden för Apply Texture to Mesh och en konfidensmask som visar hur väl vyerna täckte varje texel. Rendering med en modelltransform i visaren ger inte rätt inpassning.
+Sammanfogar kameror och omlopp till en kameralista i indatas ordning.
+Välj bland anslutna indata efter namn. Du kan byta namn på dem genom att dubbelklicka.
+Omvandla text till tal med Breeze TTS 2.
+Skapa en röst från en inspelning av en talare.
+Skapa en ny röst från en textbeskrivning.
+Skapa en kopia av en röst som talar ett annat språk som modersmål.
+Skapa en förändrad kopia av en röst på samma språk utifrån en beskrivning eller förinställning.
+Välj en utvald Breeze-röst eller ange valfritt Breeze-röst-ID.
+Skala upp en bild upp till 4 gånger med Bria Upscale Exact, som bevarar originalets detaljer. Indata får vara upp till 16,8 megapixlar och utdata upp till 70 megapixlar.
+Gör ett ottexturerat 3D-nät av foton på ett föremål med ByteDance Seed3D 3.0, för 3D-utskrift eller som basmodell. En frontvy krävs. En bakvy korrigerar den sida som frontvyn inte visar.
+Gör en texturerad 3D-modell av foton på ett föremål med ByteDance Seed3D 3.0. En frontvy krävs. En bakvy korrigerar den sida som frontvyn inte visar.
+Generera tal, dialog mellan flera talare och sånger med text, med atmosfärljud, ljudeffekter och musik runt dem, från en enda prompt med ByteDance Seed Audio 1.5. Klona upp till 6 röster från klipp, välj en förinställd röst eller låt en karaktärsbild styra röstvalet. Upp till 6 minuters ljud.
+Delar upp ljud på 2 s–6 min i sång, ljudeffekter och musik med ByteDance Seed Audio 1.5. Fungerar bäst med dialog, filmer och videor. ByteDances innehållsfilter avvisar ofta sånger.
+Ge en video ljud med ByteDance Seed Audio 1.5. Talet synkroniseras med bilden tillsammans med passande atmosfärljud, ljudeffekter och musik. Klona upp till 6 röster från klipp eller välj en förinställd röst. Returnerar videon med det nya ljudspåret, enbart ljudspåret och undertexter.
+Översätt talet i en video till ett annat språk med ByteDance Seed Audio 1.5 och bevara talarnas röster, bakgrundsmusiken och ljudeffekterna. Returnerar den dubbade videon, dess nya ljudspår och undertexter på mål- och källspråket.
+Omvandla text till tal med ByteDance Seed TTS 3.0. Det finns 538 röster för 119 språk och dialekter. Ljudtaggar som [laughs] eller [whispering] i texten styr framförandet. Returnerar ljudet och SRT-undertexter.
+Animera ett porträtt till en läppsynkroniserad video där personen talar eller sjunger till ljudet.
+Chattutskrift, inbäddade medier och lagring av modelltillstånd. En arbetsflödeskörning motsvarar en tur.
+Tar emot ett meddelande från Chat och läser in dess sparade modelltillstånd.
+Konditionering utan prompt för modeller som inte använder någon. Ingen textkodare behövs.
+Flera kameror runt den första kamerans mål. Som standard används en cirkelrörelse runt objektet, vid behov lutat, samt vyer rakt uppifrån och underifrån. Render Mesh renderar en bild per kamera och Bake Texture From Views projicerar dem tillbaka. Anslut ett nät i stället för en kamera för ett omlopp kring en frontkamera som ramar in nätet.
+Creatify Aurora 2.0 gör en talande eller sjungande video av ett foto och ett tal- eller sångklipp. Videon är lika lång som ljudet och behåller det oförändrat.
+Creatify Boreal-H3 är Creatifys eftertränade H3-modell för videoreklam. Generera video med ljud utifrån referensbilder, videor och ljud.
+Creatify Boreal-H3 är Creatifys eftertränade H3-modell för videoreklam. Generera video med ljud från text, med valfri första och sista bildruta.
+Kodar bilderna och voxeliserar nätet till den glesa strukturen i Direct3D-V3:s första steg. Stegen är 512, 1024 och 1536 och har var sin modell. Kaskaden kan börja i vilket steg som helst och Direct3D-V3 Upsample Stage förbereder de senare stegen.
+Extraherar ytan från det samplade SDF-fältet (Surface Nets) i indatanätets koordinatsystem.
+Förbereder nästa steg i kaskaden från föregående stegs samplade latenta representation genom att avkoda och voxelisera den vid högre upplösning med bildegenskaperna från första steget.
+Genererar en bild med FLUX 3.1 Image från en prompt eller redigerar och kombinerar upp till 10 referensbilder. Hänvisa till dem i prompten som image 1, image 2 och så vidare.
+Animera en bild med FLUX 3.1 så att den blir första bildrutan i ett klipp med synkroniserat ljud.
+Genererar en video med synkroniserat ljud från 1 till 8 referenser via FLUX 3.1. Bilder anger motiv och miljöer, ett klipp bidrar med rörelse eller redigeras på plats och ljud blir musik eller röst. Hänvisa till dem i prompten som {'@'}Image1, {'@'}Video1 och {'@'}Audio1.
+Genererar en video med synkroniserat ljud från en textprompt via FLUX 3.1.
+Skala upp en video till 1080p, 2K eller 4K, eller 1,5 till 3 gånger, med FLUX superupplösning. Källan bevaras exakt eller får kreativt förbättrade detaljer.
+Välj ett av dina alternativ för text, bilder, ljud eller video. Anslut `choice` till en Branch-nod vars indata bär alternativnamnen, eller använd `option_index`.
+Välj en bild från en batch. Anslut `index` till Get Image from Batch för att behålla den valda bilden.
+Betygsätt text, bilder, ljud eller video från 1 till 10. Anslut `result` till en If/Else Switch-nod för att agera på betyget.
+Ställ en ja/nej-fråga om text, bilder, ljud eller video. Anslut `result` till en If/Else Switch-nod för att välja mellan två vägar.
+Generera eller redigera bilder med Gemini Nano Banana 3.
+Gör en design till en redigerbar SVG med lager, redigera den eller skapa en ny från en prompt med Gemini Nano Banana 3.
+Skala upp bilder med Gemini Nano Banana 3. Modellen ritar om fina detaljer, så liten text och texturer kan ändras.
+Gör ett dialogspår av ett manus för två personer med Googles Gemini 3.8 TTS-modeller. Skriv en rad per replik som 'Namn: text'.
+Omvandla text till tal med Googles Gemini 3.8 TTS-modeller och röster grupperade efter språk och accent.
+Genererar en video som börjar med en första bildruta, slutar med en sista eller båda, med HappyWan-modellen.
+Genererar en video från en textprompt och valfria referensbilder, videor och ljud med HappyWan. Medierna kan kombineras fritt och anges i prompten som {'@'}Image1, {'@'}Video1, {'@'}Audio1.
+Redigerar en video med textinstruktioner och valfria referensbilder, videor och ljud med HappyWan. Utdata behåller indatavideons längd och format.
+Förlänger en video framåt eller bakåt med HappyWan. Utdata innehåller bara den nya delen. Sammanfoga den med originalet med Concatenate Video.
+Generera en talande video av en HeyGen-avatar med HeyGen Avatar 6 från ett textmanus eller eget ljud.
+Låt en person eller figur från ett foto eller en video tala med det anslutna ljudet med HeyGen Avatar 6. Anslut en bild, en video eller båda.
+Klona en röst från en inspelning av en talare och läs upp text med den med HeyGen Voice 1.0.
+Generera en 3D-modell från en bild med Hi3D v3.0.
+Gör ett utskrivbart reliefnät av en bild med Hi3D. Måtten anges i millimeter.
+Minska en texturerad modell till några få enfärgade ytor för 3D-utskrift med flera material med Hi3D.
+Generera en 3D-modell från en frontvy och valfria vyer bakifrån, från vänster och från höger med Hi3D v3.0.
+Dela en modell i utskrivbara delar med Hi3D. Varje del är ett separat nät i GLB-filen.
+Måla en befintlig GLB-modell från en frontvy och valfria vyer bakifrån, från vänster och från höger med Hi3D. Geometrin behålls.
+Måla en befintlig GLB-modell från en referensbild med Hi3D. Geometrin behålls.
+Utökar en prompt till den JSON-bildtext som Ideogram 4.6 läser, på det sätt som LoRA-modellen för magiska prompter tränades. Med referensbilder skriver den en bildtext med redigeringsinstruktioner.
+Återställer de bildpunkter från referensen som redigeringen inte ändrade, så att de inte gradvis förändras vid upprepade redigeringar. En redigering som ändrar hela bilden bara lite, exempelvis en subtil stiländring, kan delvis återställas. En bild som genererats med referensens mått avrundade nedåt till multiplar av 32 skalas först tillbaka till referensens storlek. Bilder med andra mått passerar oförändrade.
+Förskjuter bilden med omslag vid kanterna och upprepar den vid behov i ett rutnät för att kontrollera att den kan plattsättas sömlöst.
+Sigmavärden för Kandinsky ImageSR, som samplar i ett enda Euler-steg. Creativity anger startvärdet för sigma. Skala upp bilden bikubiskt enligt skalfaktorn, dela den i plattor på minst 1024x1024 med 25{'%'} överlappning, koda dem med FLUX.1 VAE och sammanfoga de avkodade plattorna med samma överlappning. Större plattor ger något bättre resultat och använder mer grafikminne.
+Rendera ett 480p-utkast från Kling 4.5 som samma video i 1080p med samma bildsekvenser, rörelse och ljud. Varje körning debiteras på nytt enligt 1080p-priset för utkastets längd.
+Generera en video med ljud som börjar med en första bildruta, slutar med en sista eller båda, 3 till 45 sekunder lång. Videon får bildförhållandet från den första bildrutan, eller från den sista om det är den enda.
+Generera en video med ljud från en textprompt, 3 till 45 sekunder lång.
+Redigera en video med en textprompt och valfria referensbilder och videor. Resultatet är lika långt som indatavideon.
+Generera eller redigera bilder från en textprompt och upp till 10 referensbilder, som en bild eller en serie relaterade bilder.
+Generera en video med ljud via upp till 10 nyckelbildrutor med kling-4.0 eller från en första bildruta med kling-4.0-flash. Mellanliggande bildrutor fördelas jämnt och videon får den första nyckelbildrutans bildförhållande.
+Generera en hög bild med en webbdesign eller en produktdetaljsida för e-handel.
+Generera en video med ljud från referensbilder och videor, med valfri angiven första eller sista bildruta.
+Generera en video med ljud från en textprompt.
+Extrahera en gråskalig alfamatta (vitt är förgrund) som matchar indatavideon bildruta för bildruta. Valfria masker väljer vilket motiv som ska tas ut. Använd Get Video Components och Image To Mask för att göra mattan till en mask. Ljudet behålls inte.
+Blanda in ett element som klistrats över videon i bildsekvensen. LTX matchar ljus och färg, mjukar upp kanterna och lägger till kontaktskuggor och reflexer. Storlek, bildfrekvens, antal bildrutor och ljud behålls.
+Rendera en 3D-layout, exempelvis en lergrå rendering eller en förhandsvisning från visningsfönstret, med en referensbilds utseende. Layouten styr kamera, rörelse och timing och referensbilden blir första bildrutan. Storlek, bildfrekvens, antal bildrutor och ljud behålls.
+Beskär om en video till en ny upplösning och ett nytt bildförhållande. Områden utanför originalvideon genereras så att de matchar den.
+Konvertera en SDR-video till 10-bitars HDR-video (BT.2020, HLG) med samma upplösning. Ljudet behålls inte.
+Redigera en bildsekvens från redigerade bildrutor. LTX för över ändringen i stillbilderna (ändra färg, ta bort, ersätta, lägga till, ändra ljus eller stil) till hela klippet. Storlek, bildfrekvens, antal bildrutor och ljud behålls.
+Skala upp en video till 1080p, 4K eller 8K och behåll bildförhållande, bildfrekvens och ljud.
+Animera en första bildruta eller gå från en första till en sista bildruta till en 1080p-video på 4 till 30 sekunder med modellgenererat ljud.
+Generera en 1080p-video på 4 till 30 sekunder med modellgenererat ljud utifrån referensbilder, videor och ljud för att hålla figurer, platser, kamerarörelser eller röster konsekventa.
+Generera en 1080p-video på 4 till 30 sekunder med modellgenererat ljud från en textprompt.
+Ändra formen på en otexturerad Meshy-modell med en prompt på en mening. Resultatet är en ny otexturerad GLB med många polygoner.
+Gör en basreliefmodell och en 16-bitars djupkarta av ett foto för 3D-utskrift, lasergravyr och CNC-fräsning. Bara anslutna utdata genereras och hämtas. Utan ansluten modellutdata returneras bara djupkartan.
+Fråga Meshy om en färdig modell kan riggas och animeras och vilken animationstyp som passar innan du kör Rig Model.
+Texturera en tidigare skapad modell med Meshy N1 från 1 till 4 referensvyer av samma föremål.
+Gör ett rörelseklipp för Animate Model av en video med en person. Filma en person med hela kroppen i bild i 2 till 60 sekunder.
+Genererar en video med ljud från en textprompt, vid behov styrd av referensbilder och ljud, med Metas Muse Video-modell.
+Redigerar eller följer befintliga videor utifrån en textprompt med Metas Muse Video-modell.
+Förlänger en befintlig video utifrån en textprompt med Metas Muse Video-modell.
+Ange kontextfönster för MiniMax H3. Fönstren börjar vid modellens block om 17 bildrutor för att hålla video och ljud synkroniserade.
+Text till bild, eller redigering styrd av bilder om sådana anges. Prompten hänvisar till dem som <Picture 1>, <Picture 2>, ...
+Generera bilder från text eller redigera och kombinera upp till 16 referensbilder med MiniMax H3-Image. Hänvisa till dem i ordning som {'@'}Image1, {'@'}Image2 och så vidare.
+Ändrar videons storlek i en latent MiniMax H3-representation med en modell för latent uppskalning. Ljudet passerar oförändrat.
+Generera en video som börjar med bilden och för kameran till en ny vinkel och ett nytt avstånd runt motivet.
+Fortsätt en video med nytt material utifrån en prompt och valfria ljudreferenser.
+Ersätt delen av en video mellan start- och återupptagningstiden med en nygenererad scen utifrån en prompt och valfria referensbilder och videor.
+Animera en bild så att munrörelserna följer ljudet. Videon blir lika lång som ljudet.
+Ersätt personerna i en video med personerna från referensfotona och behåll originalets rörelse, kamera, klipp och ljud.
+Anpassa en video till ett nytt bildförhållande genom att placera den på en ny bildyta och generera områdena runt den. Originalets timing och ljud behålls.
+Slå samman två kompatibla MiniMax H3-modeller per komponent. Varje förhållande anger andelen av model1. Buffertarna hämtas från model1.
+Genererar en bild med MOSS Image från en prompt, med valfria begränsningsrutor som placerar föremål och text.
+Generera textsvar med OpenAI:s GPT-modeller. Ange en textprompt och vid behov bilder eller filer som kontext.
+Genererar en animerad GIF via OpenAI:s GPT Image-slutpunkt och returnerar bildrutorna och bildfrekvensen.
+Genererar och redigerar bilder via OpenAI:s GPT Image-slutpunkt, med redigering styrd av markeringar.
+Genererar en SVG via OpenAI:s GPT Image-slutpunkt.
+Läser in ett modelltillstånd från models/model_states eller startar ett nytt.
+Extrahera ett sömlöst plattsättbart PBR-material (texturbild och PBR-kartor) från ett område i en indatabild utifrån en prompt.
+Generera ett komplett sömlöst plattsättbart PBR-material (texturbild och PBR-kartor) från en textprompt, upp till 8K. Styr det vid behov med en indatabild (img2img) eller en bild och mask (inpaint).
+Generera PBR-materialkartor (grundfärg, normal, grovhet, metalliskhet, höjd) från en texturbild.
+Text till bild, eller redigering av image_1 med övriga bilder som referenser. Prompten hänvisar till dem som <Picture 1>, <Picture 2>, ... Modellen kräver ModelSamplingMiniMaxH3 vid 1.0/1.0.
+Pika H3 Flex är Pikas eftertränade MiniMax H3. Generera eller redigera video med synkroniserat ljud utifrån referensbilder, videor och ljud.
+Pika H3 Flex är Pikas eftertränade MiniMax H3. Generera video med synkroniserat ljud från text och valfria första och sista bildrutor.
+Generera musik från en textbeskrivning och valfri sångtext, eller gör en cover av en låt, med Pika.
+Generera en ljudeffekt från en textbeskrivning med Pika.
+Generera ett synkroniserat ljudspår för en video med Pika. Bilden och längden behålls. Bara ljudet ersätts.
+Animerar en bild till en video på upp till 60 sekunder med PixVerse V7, med valfritt modellgenererat ljud. Utdata behåller indatabildens bildförhållande.
+Genererar en video på upp till 60 sekunder från referensbilder, videor och ljud med PixVerse V7. Ange referenserna i prompten, till exempel '{'@'}Image1 dances like {'@'}Video1 to the beat of {'@'}Audio1'.
+Genererar en video på upp till 60 sekunder från en textprompt med PixVerse V7, med valfritt modellgenererat ljud.
+Genererar en talande video från ett porträtt och tal med Pruna P-Video-2 Pro Avatar. Använd eget ljud eller ett manus som läses upp med talsyntes.
+Skala upp en video till 720p, 1080p, 2K eller 4K med Pruna P-Video Upscale och behåll bildförhållandet och ljudet.
+Genererar en video från en prompt utifrån referensbilder, videor och ljud med Prunas videomodeller.
+Generera en samordnad uppsättning SVG-ikoner utifrån en gemensam stilbeskrivning med Quiver AI.
+Ersätt en eller två personer eller djur i en video med dem i dina foton och behåll videons rörelse, kamera, klipp och ljud.
+Konditionering och tom latent representation för uppskalning av video med RelayVSR. Sampla med 1 steg och cfg 1. Bara var femtonde bildruta går genom modellen. VSR Decode återställer alla bildrutor.
+Skapa en ren modell med få polygoner från bilder, text, en Rodin-uppgift eller en befintlig 3D-modell.
+Lägg till ett skelett och hudvikter till en 3D-figur eller varelse, med en valfri standardanimation.
+Skriver ett modelltillstånd till models/model_states och lägger automatiskt till .safetensors.
+Låter modellen generera bilder som kan plattsättas sömlöst genom att låta uppmärksamheten löpa runt bildkanterna. Stöder Flux.1, Flux.3, Krea 2, Qwen Image och Qwen Image Edit, Qwen Image 2.1, Z-Image, Ideogram 4 och 4.6, MOSS-Image, MiniMax H3 (varje videobildruta omsluts) och MiniMax H3 Image. Kombinera med Seamless Tiling (VAE).
+Låter VAE koda och avkoda med omslag vid bildkanterna så att plattsatta bilder saknar skarvar.
+Koda referensbilder, bildresonemang, sammanflätad text eller självkorrigering med CLIP. Anslut HiDream-O1 Reference Images före denna nod och använd en vanlig samplare för bilder. Text till bild utan resonemang behöver bara CLIP Text Encode. För enbart textutdata går det att använda Generate Text.
+Extrahera genererad text, bilder och resonemang från historiken med sammanflätade data som SenseNova Conditioning skapar, inklusive självkorrigering i U1.6. I slingor används End Loop med accumulate avstängt. Referensbilder från indata utesluts. Bildförbrukande noder hoppas över om inga bilder genererades.
+Generera en sång med sångstämma från en textprompt med Sonilo Music 1.5.
+Delar upp en bild i röda, gröna och blå bilder samt en alfamask.
+Generera textsvar med Tencents Hy4-modell. Ange en textprompt och eventuellt en eller flera bilder som kontext.
+Generera musiktoken och konditionering med ACE Music v1 Flash (https://acemusic.ai). Anslut sekunder till Empty ACE Music Flash Latent Audio.
+Gör om UV-kartläggningen för en modell och överför texturer, rigg och animation till den nya layouten. Indata får ha högst 80 000 trianglar (en fyrhörning räknas som två). Minska större modeller först med Tripo: Retopology eller face_limit.
+Välj ett av dina alternativ för text eller bilder. Anslut `choice` till en Branch-nod vars indata bär alternativnamnen, eller använd `option_index`.
+Betygsätt text eller bilder från 1 till 10. Anslut `result` till en If/Else Switch-nod för att agera på betyget.
+Ställ en ja/nej-fråga om text eller bilder. Anslut `result` till en If/Else Switch-nod för att välja mellan två vägar.
+Konditionering för FLUX.2 Klein 9B med UltraTex LoRA. Överför referensbildens utseende till ett nät med en bild per vy. Vyerna kommer från Render Mesh (världsnormaler) med Create Camera Orbit på 4 plus en vy ovanifrån och en underifrån. Baka resultatet med Bake Texture From Views.
+Ställer in beräkningens datatyp för VAE-kodning och avkodning utan att påverka andra grenar.
+Översätt talet i en video till ett annat språk med VEED. Varje talares röst klonas och läpparna synkroniseras med översättningen.
+Gör en talande, läppsynkroniserad video av en stillbild och ett talspår med VEED Fabric 2.0. Avsedd för långa tagningar på upp till 5 minuter. Videon är lika lång som ljudet.
+Gör en talande, läppsynkroniserad video av en stillbild och ett talspår med VEED Fabric H3. Prompten kan styra gester, föremål, känslor och kamerarörelser. Videon är lika lång som ljudet.
+Temporal konsistens enligt Bonneel med flera 2015, med en term som motverkar avdrift. Varje bildruta behåller sina detaljer och följer sina grannar längs referensvideons optiska flöde.
+Ersätt personer i en video med figurer från bilder med Viggle Remake och behåll videons rörelse, kamera, timing och ljud. Kostnaden beror på källvideons längd.
+Ersätt huvudpersonen i en video med en figur från en bild med Viggle och behåll videons rörelse. Kostnaden beror på utdatans längd.
+Ersätt huvudpersonen i en video med en figur från en bild med Viggle och returnera bildrutorna plus en mask för figuren. Använd Join Image with Alpha och Save WEBM för att skriva en transparent video. Kostnaden beror på utdatans längd.
+Avkoda RelayVSR:s latenta representationer med RelayVSR Flash-avkodaren, som även läser bildrutorna med låg kvalitet.
+Kodar ljudkoderna från ACE Music Flash Generate Music med YuE2-textkodaren. Anslut sekunder till Empty YuE2 Latent Audio.
