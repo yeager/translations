@@ -1,0 +1,35 @@
+Eller mer allmänt, tänk om du vill installera ett program och sedan låta det vara? Om ett program fungerar kan varje ändring av dess bibliotek eller bibliotekens versioner få programmet att sluta fungera.
+Och tänk om du inte kan installera :term:`paket <Distribution Package>` i den globala katalogen site-packages, till exempel på en delad värd?
+I alla dessa fall kan virtuella miljöer hjälpa dig. De har egna installationskataloger och delar inte bibliotek med andra virtuella miljöer.
+Det finns för närvarande två vanliga verktyg för att skapa virtuella Python-miljöer:
+:doc:`venv <python:library/venv>` är tillgängligt som standard i Python 3.3 och senare och installerar :ref:`pip` i skapade virtuella miljöer i Python 3.4 och senare. Python-versioner före 3.12 installerade även :ref:`setuptools`.
+:ref:`virtualenv` måste installeras separat men stöder Python 2.7+ och Python 3.3+. Som standard installeras :ref:`pip`, :ref:`setuptools` och :ref:`wheel` i skapade virtuella miljöer. Observera att ``setuptools`` inte längre ingår som standard från Python 3.12 och att ``virtualenv`` följer samma beteende.
+Grundläggande användning ser ut så här:
+Med :doc:`venv <python:library/venv>`:
+Med :ref:`virtualenv`:
+Mer information finns i dokumentationen för :doc:`venv <python:library/venv>` eller :doc:`virtualenv <virtualenv:index>`.
+Kommandot :command:`source` i Unix-skal säkerställer att den virtuella miljöns variabler ställs in i det aktuella skalet och inte i en underprocess som sedan försvinner utan någon användbar effekt.
+I båda fallen ovan bör Windows-användare *inte* använda kommandot :command:`source` utan i stället köra skriptet :command:`activate` direkt från kommandoskalet så här:
+Det kan bli omständligt att hantera flera virtuella miljöer direkt. Därför introducerar :ref:`handledningen om beroendehantering <managing-dependencies>` verktyget :ref:`Pipenv`, som automatiskt hanterar en separat virtuell miljö för varje projekt och program du arbetar med.
+Installera med pip
+:ref:`pip` är det rekommenderade installationsprogrammet. Nedan går vi igenom de vanligaste användningsfallen. Mer information finns i :doc:`dokumentationen för pip <pip:index>`, som innehåller en fullständig :doc:`referensguide <pip:cli/index>`.
+Installera från PyPI
+Det vanligaste sättet att använda :ref:`pip` är att installera från :term:`Python Package Index <Python Package Index (PyPI)>` med en :term:`kravspecifikation <Requirement Specifier>`. En kravspecifikation består vanligen av ett projektnamn följt av en valfri :term:`versionsangivelse <Version Specifier>`. En fullständig beskrivning av de angivelser som stöds finns i :ref:`specifikationen för versionsangivelser <version-specifiers>`. Här följer några exempel.
+För att installera den senaste versionen av ”SomeProject”:
+För att installera en viss version:
+För att installera en version som är större än eller lika med en version och mindre än en annan:
+För att installera en version som är :ref:`kompatibel <version-specifiers-compatible-release>` med en viss version: [4]_
+I det här fallet innebär det att installera en version som matchar ”==1.4.*” och samtidigt är ”>=1.4.2”.
+Källdistributioner och wheel-arkiv
+:ref:`pip` kan installera från både :term:`källdistributioner (sdist) <Source Distribution (or "sdist")>` och :term:`wheel-arkiv <Wheel>`. Om båda finns på PyPI föredrar pip dock ett kompatibelt :term:`wheel-arkiv <Wheel>`. Du kan åsidosätta pips standardbeteende genom att till exempel använda alternativet :ref:`--no-binary <pip:install_--no-binary>`.
+:term:`Wheel-arkiv <Wheel>` är ett förbyggt :term:`distributionsformat <Distribution Package>` som ger snabbare installation än :term:`källdistributioner (sdist) <Source Distribution (or "sdist")>`, särskilt när ett projekt innehåller kompilerade tillägg.
+Om :ref:`pip` inte hittar något wheel-arkiv att installera bygger det ett lokalt och lagrar det i cachen för framtida installationer, så att källdistributionen inte behöver byggas om senare.
+Uppgradera ett redan installerat ``SomeProject`` till den senaste versionen från PyPI.
+Installera i användarens katalog
+För att installera :term:`paket <Distribution Package>` enbart för den aktuella användaren, använd flaggan ``--user``:
+Mer information finns i avsnittet `User Installs <https://pip.pypa.io/en/latest/user_guide/#user-installs>`_ i pips dokumentation.
+Observera att flaggan ``--user`` inte har någon effekt i en virtuell miljö. Alla installationskommandon påverkar den virtuella miljön.
+Om ``SomeProject`` definierar kommandoradsskript eller konsolstartpunkter gör ``--user`` att de installeras i binärkatalogen under `user base`_, som kanske redan finns i skalets :envvar:`PATH`. Från version 10 visar pip en varning när skript installeras i en katalog utanför :envvar:`PATH`. Om skripten inte är tillgängliga i skalet efter installationen behöver du lägga till katalogen i :envvar:`PATH`:
+I Linux och macOS kan du hitta användarbasens binärkatalog genom att köra ``python -m site --user-base`` och lägga till ``bin`` sist. Detta skriver exempelvis vanligen ut ``~/.local``, där ``~`` ersätts med den absoluta sökvägen till hemkatalogen. Lägg då till ``~/.local/bin`` i ``PATH``. Du kan ställa in ``PATH`` permanent genom att `ändra ~/.profile <modifying ~/.profile_>`__.
+I Windows kan du hitta användarbasens binärkatalog genom att köra ``py -m site --user-site`` och ersätta ``site-packages`` med ``Scripts``. Ett exempel på utdata är ``C:\Users\Username\AppData\Roaming\Python36\site-packages``, och då behöver du lägga till ``C:\Users\Username\AppData\Roaming\Python36\Scripts`` i ``PATH``. Du kan ändra ditt ``PATH`` permanent i `Kontrollpanelen <Control Panel_>`_. Du kan behöva logga ut för att ändringarna i ``PATH`` ska börja gälla.
+Installera en lista med krav som anges i en :ref:`kravfil <pip:Requirements Files>`.
