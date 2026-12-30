@@ -1,0 +1,92 @@
+[
+  {
+    "index": 10420,
+    "source": "Feature: Restrict table list for a Oracle database connection to a preset schema",
+    "previous": "Funktion: Begränsa tabellistan för en Oracle-anslutning till ett förinställt schema",
+    "reviewed": "Funktion: Begränsa tabellistan för en Oracle-anslutning till ett förinställt schema"
+  },
+  {
+    "index": 10421,
+    "source": "This change allows a schema to be set in the connection properties for an Oracle database connection. If set, only tables within that schema will be scanned and listed for the connection.",
+    "previous": "Ändringen gör det möjligt att ange ett schema i egenskaperna för en Oracle-databasanslutning. Då genomsöks och listas endast tabeller i det schemat för anslutningen.",
+    "reviewed": "Ändringen gör det möjligt att ange ett schema i egenskaperna för en Oracle-databasanslutning. Då genomsöks och listas endast tabeller i det schemat för anslutningen."
+  },
+  {
+    "index": 10422,
+    "source": "Previously the option existed to restrict the scan to tables which belong to the user, but this option does not support the use case where a connection must access tables from a different user, and the default \\\"scan everything\\\" setting is too expensive (since it often takes multiple minutes to perform, especially when geometryless tables are shown).",
+    "previous": "Tidigare gick det att begränsa sökningen till tabeller som tillhör användaren. Det fungerar inte när en anslutning behöver komma åt en annan användares tabeller. Standardalternativet ”sök igenom allt” är samtidigt för resurskrävande, eftersom det ofta tar flera minuter, särskilt när tabeller utan geometri visas.",
+    "reviewed": "Tidigare gick det att begränsa sökningen till tabeller som tillhör användaren. Det fungerar inte när en anslutning behöver komma åt en annan användares tabeller. Standardalternativet ”sök igenom allt” är samtidigt för resurskrävande, eftersom det ofta tar flera minuter, särskilt när tabeller utan geometri visas."
+  },
+  {
+    "index": 10423,
+    "source": "This feature was funded by [Open Spatial](http://www.openspatial.com)",
+    "previous": "Funktionen finansierades av [Open Spatial](http://www.openspatial.com)",
+    "reviewed": "Funktionen finansierades av [Open Spatial](http://www.openspatial.com)"
+  },
+  {
+    "index": 10424,
+    "source": "Feature: Read only support for curved Oracle geometries",
+    "previous": "Funktion: Skrivskyddat stöd för böjda Oracle-geometrier",
+    "reviewed": "Funktion: Skrivskyddat stöd för böjda Oracle-geometrier"
+  },
+  {
+    "index": 10425,
+    "source": "Previously these geometries were silently discarded.",
+    "previous": "Tidigare utelämnades dessa geometrier utan meddelande.",
+    "reviewed": "Tidigare utelämnades dessa geometrier utan meddelande."
+  },
+  {
+    "index": 10426,
+    "source": "Feature: Adding query history in DB Manager",
+    "previous": "Funktion: Lägg till frågehistorik i DB Manager",
+    "reviewed": "Funktion: Lägg till frågehistorik i DB Manager"
+  },
+  {
+    "index": 10427,
+    "source": "In 3.2 it is possible to store SQL queries. The query history is available into the SQL Window tab of the DB Manager plugin.",
+    "previous": "I 3.2 går det att spara SQL-frågor. Frågehistoriken finns på fliken SQL-fönster i insticksmodulen DB Manager.",
+    "reviewed": "I 3.2 går det att spara SQL-frågor. Frågehistoriken finns på fliken SQL-fönster i insticksmodulen DB Manager."
+  },
+  {
+    "index": 10428,
+    "source": "![image33](images/entries/9c6074aaf1e989c460833535788d0b396a677e34.png.400x300_q85_crop.webp)",
+    "previous": "![bild33](images/entries/9c6074aaf1e989c460833535788d0b396a677e34.png.400x300_q85_crop.webp)",
+    "reviewed": "![bild33](images/entries/9c6074aaf1e989c460833535788d0b396a677e34.png.400x300_q85_crop.webp)"
+  },
+  {
+    "index": 10429,
+    "source": "Feature: DB Manager SQL execution in background",
+    "previous": "Funktion: Kör SQL i DB Manager i bakgrunden",
+    "reviewed": "Funktion: Kör SQL i DB Manager i bakgrunden"
+  },
+  {
+    "index": 10430,
+    "source": "Feature: 3D Polygons: Optionally generate back faces",
+    "previous": "Funktion: 3D-polygoner – skapa vid behov baksidor",
+    "reviewed": "Funktion: 3D-polygoner – skapa vid behov baksidor"
+  },
+  {
+    "index": 10431,
+    "source": "Sometimes datasets with 3D polygons do not have consistent ordering of vertices (clockwise vs. counter-clockwise) and that caused sub-optimal results in the 3D view: either some polygons (walls) seem to be missing if back-face culling is enabled - or some polygons are shaded incorrectly if back-face culling is disabled. With the new option **Add back faces** enabled, the tessellator will generate triangles in both directions (front and back) which greatly improves the rendering quality for such datasets.",
+    "previous": "Ibland har datamängder med 3D-polygoner inte en enhetlig ordning på brytpunkterna (medurs eller moturs). Det ger sämre resultat i 3D-vyn. Antingen verkar vissa polygoner (väggar) saknas när bortsortering av baksidor är aktiverad, eller så skuggas vissa polygoner fel när den är avstängd. Med det nya alternativet **Lägg till baksidor** aktiverat skapar tesselleraren trianglar i båda riktningarna, vilket förbättrar återgivningskvaliteten avsevärt för sådana datamängder.",
+    "reviewed": "Ibland har datamängder med 3D-polygoner inte en enhetlig ordning på brytpunkterna (medurs eller moturs). Det ger sämre resultat i 3D-vyn. Antingen verkar vissa polygoner (väggar) saknas när bortsortering av baksidor är aktiverad, eller så skuggas vissa polygoner fel när den är avstängd. Med det nya alternativet **Lägg till baksidor** aktiverat skapar tesselleraren trianglar i båda riktningarna, vilket förbättrar återgivningskvaliteten avsevärt för sådana datamängder."
+  },
+  {
+    "index": 10432,
+    "source": "The only downside when using this option is that more graphical memory is used (double amount of vertex data). Make sure to set culling mode to \\\"Back\\\" when using this option, otherwise there would be no visible difference as the scene would still render polygons with incorrect shading.",
+    "previous": "Den enda nackdelen med alternativet är att mer grafikminne används (dubbelt så mycket brytpunktsdata). Se till att välja ”Bak” som bortsorteringsläge, annars syns ingen skillnad eftersom scenen fortfarande återger polygoner med felaktig skuggning.",
+    "reviewed": "Den enda nackdelen med alternativet är att mer grafikminne används (dubbelt så mycket brytpunktsdata). Se till att välja ”Bak” som bortsorteringsläge, annars syns ingen skillnad eftersom scenen fortfarande återger polygoner med felaktig skuggning."
+  },
+  {
+    "index": 10433,
+    "source": "The image contains freely available Prague 3D buildings dataset.",
+    "previous": "Bilden innehåller en fritt tillgänglig datamängd med Prags 3D-byggnader.",
+    "reviewed": "Bilden innehåller en fritt tillgänglig datamängd med Prags 3D-byggnader."
+  },
+  {
+    "index": 10434,
+    "source": "![image34](images/entries/875e423e7a857a509812da6f46d468486fb7fd99.png.400x300_q85_crop.webp)",
+    "previous": "![bild34](images/entries/875e423e7a857a509812da6f46d468486fb7fd99.png.400x300_q85_crop.webp)",
+    "reviewed": "![bild34](images/entries/875e423e7a857a509812da6f46d468486fb7fd99.png.400x300_q85_crop.webp)"
+  }
+]
