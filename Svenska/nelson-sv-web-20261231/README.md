@@ -43,3 +43,5 @@ Ytterligare 86 texter om filer, körning och gränssnitt har kompletterats. Anta
 Ytterligare 90 poster har kompletterats, inklusive numeriska felkoder och filfilter. Antalet ännu ogranskade poster är 633.
 
 Ytterligare 90 poster har kompletterats. Antalet ännu ogranskade poster är 633. Formatkontrollen skiljer nu procenttal från printf-format.
+
+Ytterligare 175 poster har kompletterats. Antalet ännu ogranskade poster är 458.
