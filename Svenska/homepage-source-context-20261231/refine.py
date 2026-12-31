@@ -41,7 +41,10 @@ fix={
 for w in ['fritzbox','rutorrent','transmission','qbittorrent','qui','deluge','downloadstation','speedtest','myspeed','flood']:
  fix[w+'.download']='Nedladdningshastighet'
  fix[w+'.upload']='Uppladdningshastighet'
-ledger=load('ledger.json');out=load('sv-common.json');source=load('source-en.json')
+fix['flood.seed']='Slutförda'
+for w in ['transmission','qbittorrent','deluge','downloadstation']:
+ fix[w+'.leech']='Ofullständiga'
+ledger=load('base-ledger.json');out=load('base-common.json');source=load('source-en.json')
 rows={x['key']:x for x in ledger};changes=[]
 for key,new in fix.items():
  parts=key.split('.');node=out;en=source
