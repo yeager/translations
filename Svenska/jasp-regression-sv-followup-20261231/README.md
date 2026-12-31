@@ -7,3 +7,11 @@ sv-live-candidate.po är ett svenskt utkast för de 408 aktuella posterna. trans
 build.py bygger utkasten. verify.py kontrollerar täckning och HTML-markeringar. Msgfmt och formatkontroller passerade. L10n-lint rapporterade 0 fel och 44 varningar, främst skiljetecken och interpunktion. Svlang, Hunspell, svensk FOSS-termbank och 15 svenska översättningsminnen användes som stöd. Träffar i dessa verktyg är förslag och behöver bedömas i sammanhanget. Gitleaks fann inga läckor.
 
 Weblate rapporterade komponenten som låst vid avläsningen. Inga ändringar skickades till Weblate och låset ändrades inte. Projektets ordinarie veckokörning genererar katalogerna och Weblate hanterar översättnings-PR:er. De 29 tilläggen kan bedömas mot den nya katalogen när källkods-PR:n har införlivats och extraherats. Fullständig R- och JASP-körning för detta språkunderlag har inte genomförts.
+
+## Kontextkontroll av ovanlig pluralpost
+
+Källkoden använder ngettext för att välja mellan ”Regression Plot” och
+”Partial Regression Plot” utifrån antalet prediktorer. Det förklarar varför
+denna katalogpost har två olika diagramnamn i pluralfälten. Den svenska
+kandidaten behåller båda formerna. Den kontrollerade revisionen och kodraden
+finns i plural-context.json.
