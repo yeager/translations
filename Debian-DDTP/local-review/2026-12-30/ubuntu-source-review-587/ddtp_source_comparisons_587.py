@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'librbac-client-clojure':('Lättviktiga API-klienter för PE-tjänster',
+ wrap('Det här paketet innehåller ett Clojure-bibliotek med lättviktiga API-klienter för PE-tjänster. Klienterna är avsedda att tillhandahålla alternativa versioner av Trapperkeeper-tjänsterna.')),
+'libsoftware-licensemoreutils-perl':('Fler verktyg och en sammanfattning för Software::License',
+ wrap('Perlmodulen Software::LicenseMoreUtils tillhandahåller fler verktyg för Software::License:')+P+bullets(['Fler korta nyckelord för att skapa licensobjekt','Licenssammanfattningar som hänvisar till /usr/share/common-licenses'],'*')),
+'libsratom-dev':('LV2-atomer till och från Turtle – utvecklingsfiler för Sratom',
+ wrap('Sratom är ett nytt C-bibliotek för att serialisera LV2-atomer till och från Turtle. Det är avsett att vara en komplett serialiseringslösning för LV2-atomer som låter implementationer serialisera binära atomer till strängar och läsa tillbaka dem. Detta är särskilt användbart för att spara insticksmodulers tillstånd eller implementera styrning av dem via nätverk. Sratom använder Serd och Sord för arbetet. Det är ett litet bibliotek implementerat i en enda källfil som kan inkluderas direkt i projekt om man vill undvika ett beroende.')+P+wrap('Det här paketet tillhandahåller utvecklingsfilerna för Sratom.')),
+'libtext-english-perl':('Perlmodul som implementerar Porter-algoritmen för stambildning',
+ wrap('Text::English implementerar Porter-algoritmen för stambildning helt i Perl.')+P+wrap('Porter-algoritmen för stambildning är en metod för att ta bort de vanligare morfologiska och böjningsmässiga ändelserna från engelska ord. Den används främst som en del av normaliseringen av termer när man bygger system för informationsåtervinning.')),
+'libtext-format-perl':('Modul för att formatera oformaterad text',
+ wrap('Text::Format är en Perlmodul som tillhandahåller olika hjälpfunktioner för att formatera oformaterad text. Modulen liknar Text::Wrap (som ingår i Perl) men är kraftfullare. Den kan formatera godtyckliga rader till stycken, centrera text, hantera indrag och vänster- och högermarginaler samt konvertera mellan tabbar och blanksteg.')),
+'libtrapperkeeper-authorization-clojure':('Auktoriseringstjänst för tjänsteramverket Trapperkeeper',
+ wrap("Det här projektet tillhandahåller en auktoriseringstjänst för tjänsteramverket Trapperkeeper. Målet är att porta funktionen auth.conf i Puppet till Clojure och Trapperkeeper-ramverket, med ett annat sätt att uttrycka auktoriseringsregler.")),
+'libtrapperkeeper-filesystem-watcher-clojure':('Tjänst för övervakning av filsystemet i Trapperkeeper',
+ wrap('Det här biblioteket innehåller en Trapperkeeper-tjänst som tillhandahåller ett API för att övervaka sökvägar i filsystemet efter ändringar och utföra åtgärder när de ändras.')),
+'libunac1':('Programmeringsbiblioteket unac – körningsversion',
+ wrap('Unac är ett bibliotek för C-programmerare som tar bort accenter från en sträng.')+P+wrap('Det här paketet innehåller bara det delade biblioteket libunac.so.* och upphovsrättsinformation. Det behövs bara för program som använder biblioteket. Om du planerar att utveckla med Unac behöver du även det tillhörande -dev-paketet.')),
+'lomiri-indicator-network':('Tjänst för systeminställningsmenyn – nätverksindikator',
+ wrap('Tjänsten Lomiri-indicator-network ansvarar för att exportera systeminställningsmenyn via D-Bus.')+P+wrap('Indikatorn är i grunden en Ayatana-systemindikator, men har utformats särskilt för Lomiris operativmiljö. Om du försöker använda den med en annan skrivbordsmiljö bör du vara medveten om att det är oprövad mark.')),
+'mupen64plus-audio-sdl':('SDL-insticksmodul för ljudutmatning i mupen64plus',
+ wrap('Insticksmodul för ljudutmatning i mupen64plus som kan användas med alla ljudenheter som stöds av Simple DirectMedia Layer. Den stöder maskinvarubaserad volymkontroll via oss-mixern eller programspecifik volymkontroll via SDL.')),
+'mupen64plus-input-sdl':('SDL-insticksmodul för inmatningsenheter i mupen64plus',
+ wrap('Insticksmodul för inmatningsenheter i mupen64plus som kan använda antingen tangentbordet eller alla inmatningsenheter som stöds av SDL. Alla enheter konfigureras automatiskt med en databas som medföljer paketet eller genom manuella knappkopplingar i den lokala konfigurationen av mupen64plus.')),
+'mupen64plus-video-all':('Nintendo 64-emulator med insticksmoduler, video',
+ wrap('Flexibel N64-emulator för Linux som fungerar med många allmänt tillgängliga ROM-avbilder. Den består av separata komponenter för användargränssnitt, ljud- och grafikutmatning, inmatning från handkontroller, hjälpprocessoremulering och en emulatorkärna.')+P+wrap('Det här metapaketet innehåller alla videoinsticksmoduler som kan användas med mupen64plus.')),
+}
