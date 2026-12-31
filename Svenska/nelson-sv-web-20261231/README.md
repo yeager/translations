@@ -71,3 +71,5 @@ Tre ytterligare texter om tät och gles representation rättades. reviewed-densi
 Ytterligare 23 texter fick konsekventa termer för sträng- och teckenarrayer samt en förtydligad gränssnittsetikett. reviewed-text-arrays.json dokumenterar ändringarna. Formatkontrollerna passerade och l10n-lint gav 0 fel och 155 varningar.
 
 Ytterligare 29 typkrav och felmeddelanden har fått idiomatisk meningsbyggnad. reviewed-prose.json redovisar före och efter. Alla formatkontroller passerade, med 0 fel och 155 varningar från l10n-lint.
+
+Ytterligare elva texter har granskats med stöd av gränssnitts- och felmeddelandenas sammanhang. Bland annat rättades urklippsmenyn, böjning av argumentetiketter, MPI-termen kommunikator och namnet subsasgn. Se reviewed-ui-signals.json. Formatkontrollerna passerade. L10n-lint rapporterade 0 fel och 154 varningar. Utkastet är ännu lokalt eftersom svensk komponent inte kunde skapas via API:t.

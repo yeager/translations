@@ -126,6 +126,7 @@ array_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-array.json
 density_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-density.json").read_text())}
 text_array_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-text-arrays.json").read_text())}
 prose_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-prose.json").read_text())}
+ui_signal_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-ui-signals.json").read_text())}
 for k in src:
  v,method=(menus[k],"context") if k in menus else (misc[k],"context") if k in misc else translate(k)
  if k in prose_review:v,method=prose_review[k],"reviewed-prose"
@@ -144,6 +145,7 @@ for k in src:
   v=wrong_value(k) or unsupported(k) or numerical(k) or implementation(k) or pair_translate(k) or syntax(k) or diagnostic(k) or translate_must(k) or extra_translate(k)
   if v is not None:method='template'
   else:v=draft[k];method='unreviewed'
+ if k in ui_signal_review:v,method=ui_signal_review[k],"reviewed-ui-signals"
  out[k]=v;methods[method]+=1
  ledger.append({'source':k,'target':v,'method':method})
 (r/'sv-refined.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
