@@ -1,0 +1,24 @@
+[
+  {
+    "package": "elpa-inheritenv",
+    "popcon_rank": 21762,
+    "description_id": 300906,
+    "description_md5": "7dc2a8cefdb210ad3f792f1500ff1f2a",
+    "source_sha256": "6527f3438ec8b299e7afc38e358d28de5a8efc4e46524b865b0b11961cae52df",
+    "original_short": "Make temp buffers inherit buffer-local environment variables",
+    "original_long": "Environment variables in Emacs can be set buffer-locally, like many\n Emacs preferences, which allows users to have different buffer-local\n paths for executables in different projects, specified by a\n \".dir-locals.el\" file or via a \"direnv\" integration like\n envrc (see https://github.com/purcell/envrc).\n .\n However, there's a fairly common pitfall when Emacs libraries run\n background processes on behalf of a user: many such libraries run\n processes in temporary buffers that do not inherit the calling\n buffer's environment.  This can result in executables not being found,\n or the wrong versions of executables being picked up.\n .\n An example is the Emacs built-in command\n `shell-command-to-string'.  Whatever buffer-local `process-environment'\n (or `exec-path') the user has set, that command will always use the\n Emacs-wide default.  This is *specified* behaviour, but not *expected*\n or *helpful*.\n .\n `inheritenv' provides a couple of tools for dealing with this\n issue:\n .\n 1. Library authors can wrap code that plans to execute processes in\n temporary buffers with the `inheritenv' macro.\n 2. End users can modify commands like `shell-command-to-string' using\n the `inheritenv-add-advice' macro.",
+    "candidate_short": "Låt tillfälliga buffertar ärva buffertlokala miljövariabler",
+    "candidate_long": " Miljövariabler i Emacs kan anges lokalt för varje buffert, liksom många\n Emacs-inställningar. Det låter användare ha olika buffertlokala sökvägar till\n körbara filer i olika projekt, angivna i en \".dir-locals.el\"-fil eller via en\n \"direnv\"-integration som envrc (se https://github.com/purcell/envrc).\n .\n Ett vanligt problem uppstår dock när Emacs-bibliotek kör bakgrundsprocesser åt\n användaren. Många sådana bibliotek kör processer i tillfälliga buffertar som\n inte ärver den anropande buffertens miljö. Det kan leda till att körbara filer\n inte hittas eller att fel versioner används.\n .\n Ett exempel är det inbyggda Emacs-kommandot `shell-command-to-string'. Oavsett\n vilka buffertlokala värden användaren har angett för `process-environment'\n (eller `exec-path') använder kommandot alltid Emacs globala standardvärde. Det\n här beteendet är *specificerat*, men inte *förväntat* eller *hjälpsamt*.\n .\n Inheritenv erbjuder ett par verktyg för att hantera problemet:\n .\n 1. Biblioteksförfattare kan omsluta kod som ska köra processer i tillfälliga\n buffertar med makrot `inheritenv'.\n   2. Slutanvändare kan ändra kommandon som `shell-command-to-string' med makrot\n `inheritenv-add-advice'.",
+    "language_checked": true,
+    "live_source_checked": true,
+    "second_pass_checked": false,
+    "draft_variant": "ubuntu",
+    "ubuntu_sources": [
+      "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+    ],
+    "local_comparison_passes": 1,
+    "independent_account_review": false,
+    "review_stage": "yeager_local",
+    "review_note": "Compared source paragraphs, lists and technical identifiers with cached Debian descriptions."
+  }
+]
