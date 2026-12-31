@@ -1,0 +1,1 @@
+Twelve additional Ubuntu-derived drafts locally compared with signed English sources. Five-tool reports and structure checks passed. One selected draft remains held. No submission or independent approval claimed.
