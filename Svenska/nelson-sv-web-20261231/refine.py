@@ -105,6 +105,7 @@ def translate(k):
  return None,None
 from extra import tr as extra_translate, expected_rule
 from must import translate_must
+from diagnostics import translate as diagnostic
 cannot=dict(line.split("|",1) for line in (r/"cannot.tsv").read_text().splitlines() if "|" in line)
 values=dict(line.split("|",1) for line in (r/"value.tsv").read_text().splitlines() if "|" in line)
 misc=dict(line.split("|",1) for line in (r/"misc.tsv").read_text().splitlines() if "|" in line)
@@ -120,7 +121,7 @@ for k in src:
   v=expected_rule(k)
   if v is not None:method='expected-template'
  if v is None:
-  v=translate_must(k) or extra_translate(k)
+  v=diagnostic(k) or translate_must(k) or extra_translate(k)
   if v is not None:method='template'
   else:v=draft[k];method='unreviewed'
  out[k]=v;methods[method]+=1
