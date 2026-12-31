@@ -1,0 +1,11 @@
+[Unit]
+Description=Continue local Swedish DDTP source comparisons for %i
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=2min
+AccuracySec=30s
+Unit=ddtp-local-account-compare@%i.service
+
+[Install]
+WantedBy=timers.target

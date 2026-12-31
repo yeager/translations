@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDTP · Svenska</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#132237;--border:#263b53;--muted:#91a7bf;--text:#e9f1fb;--teal:#50d5bd;--blue:#70aaff;--violet:#b69aff;--amber:#f5bc68;--pink:#ef89ac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1b3450 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.35 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.shell{max-width:1800px;margin:auto;padding:16px 22px;display:grid;gap:12px;min-height:100vh;grid-template-rows:auto auto minmax(210px,1fr) minmax(170px,.72fr)}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#35adad,#20647d);display:grid;place-items:center;box-shadow:0 4px 18px #25b8b329}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,34px);letter-spacing:-.045em;line-height:1.15}h2{font-size:16px;letter-spacing:-.025em}.sub,.muted{color:var(--muted);font-size:12px}.live{display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px #50d5bd80}.offline .dot{background:var(--pink)}.coverage{width:min(37vw,510px)}.coverage-top,.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.coverage strong{font-size:20px;color:var(--teal)}.track{height:6px;border-radius:10px;background:#293b52;overflow:hidden;margin:5px 0}.track i{display:block;height:100%;background:linear-gradient(90deg,#239eae,var(--teal));border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{border:1px solid var(--border);border-radius:15px;background:linear-gradient(145deg,#182a41,var(--panel));box-shadow:0 5px 16px #0002;min-width:0}.card{padding:12px 15px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:15px;right:15px;height:2px;background:var(--accent);opacity:.85}.card-label{color:var(--muted);font-size:12px;font-weight:600}.number{font-size:clamp(23px,2.5vw,39px);font-weight:750;letter-spacing:-.05em;line-height:1.16;color:var(--text)}.card .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.charts,.bottom{display:grid;gap:12px;min-height:0}.charts{grid-template-columns:1.55fr 1fr}.bottom{grid-template-columns:1.25fr 1fr .85fr}.panel{padding:13px 15px;display:flex;flex-direction:column;min-height:0;overflow:hidden}.panel-head{flex-wrap:wrap;margin-bottom:8px}.seg{display:flex;gap:2px;padding:3px;background:#0d192a;border:1px solid var(--border);border-radius:9px}.seg button{border:0;background:transparent;color:var(--muted);padding:4px 9px;border-radius:6px;font-size:12px}.seg button[aria-pressed=true]{background:#28425e;color:#fff}.legend{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:11px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:9px;height:9px;border-radius:3px;display:inline-block}.plot{flex:1;min-height:100px;position:relative}.plot svg{width:100%;height:100%;display:block;position:absolute;inset:0}.chart-note{font-size:10px;color:var(--muted);margin-top:3px}.rows{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#34506e transparent}.entry{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #26384d;font-size:12px}.entry:last-child{border:0}.entry .primary{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.entry .tail{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:11px}.tag{border-radius:6px;background:#243c55;padding:2px 6px;font-size:10px;white-space:nowrap;color:#c3d6e9}.statusline{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}.statusline:last-child{border:0}.statusline .dot{width:6px;height:6px;flex-shrink:0}.statusline .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.empty{color:var(--muted);font-size:12px;padding:8px 0}.more{border:1px solid var(--border);background:#192c44;border-radius:8px;padding:4px 8px;font-size:11px;color:var(--muted)}dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;width:min(760px,94vw);max-height:85vh;padding:20px}dialog::backdrop{background:#0009}.details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.detail{padding:8px;background:#1a2e45;border-radius:8px}.detail strong{display:block;font-size:18px}
+@media(min-width:1000px) and (min-height:650px){.shell{height:100vh;min-height:0;grid-template-rows:auto auto minmax(180px,1fr) minmax(145px,.72fr);overflow:hidden}}
+@media(max-width:999px){.shell{grid-template-rows:auto;min-height:100vh}.charts{grid-template-columns:1fr 1fr}.plot{height:210px;flex:auto}.bottom{grid-template-columns:1fr 1fr}.bottom .panel{min-height:170px}.bottom .panel:last-child{grid-column:span 2}}
+@media(max-width:650px){.shell{padding:12px;gap:10px}header{align-items:flex-start;flex-direction:column;gap:10px}.coverage{width:100%}.cards{grid-template-columns:1fr 1fr;gap:8px}.charts,.bottom{grid-template-columns:1fr}.bottom .panel:last-child{grid-column:auto}.details-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:600px) and (max-width:999px) and (min-height:700px){
+ .shell{height:100vh;min-height:0;padding:12px;gap:8px;grid-template-rows:auto auto minmax(175px,1fr) minmax(145px,.8fr);overflow:hidden}
+ header{flex-direction:row;align-items:center;gap:12px}.brand{gap:7px}.mark{width:32px;height:32px;border-radius:9px}
+ h1{font-size:clamp(18px,2.7vw,25px)}h2{font-size:14px}.coverage{width:37%}.coverage strong{font-size:15px}
+ .sub,.muted{font-size:10px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.card{padding:9px}.card-label{font-size:10px}.number{font-size:25px}
+ .charts{grid-template-columns:1.35fr 1fr;gap:8px}.bottom{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .bottom .panel:last-child{grid-column:auto}.bottom .panel{min-height:0}.panel{padding:9px}.plot{height:auto;flex:1}
+ .seg button{padding:3px 5px;font-size:10px}.panel-head{gap:4px;margin-bottom:5px}.entry{gap:4px}.entry .tail{font-size:9px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+<div class="brand"><div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/><path d="M2 21h20" opacity=".6"/></svg></div><div><div class="eyebrow">Debian DDTP · Svenska</div><h1>Översättningsöversikt</h1><div class="sub live" id="live"><i class="dot"></i><span>Hämtar status …</span></div></div></div>
+<button id="watchdogOpen" type="button">Watchdog …</button>
+<div class="coverage"><div class="coverage-top"><span class="sub">Arkivtäckning · Forky main + contrib</span><strong id="percent">–</strong></div><div class="track"><i id="coverageBar" style="width:0%"></i></div><div class="sub" id="coverageText">–</div><div class="sub" id="target">–</div><div class="sub" id="siteCoverage">–</div><div class="sub" id="publicationLag"></div></div>
+</header>
+<section class="cards" aria-label="Nyckeltal">
+<div class="card" style="--accent:var(--blue)"><div class="card-label">Forky · inskickade</div><div class="number" id="submitted">–</div><div class="muted" id="submittedHint">Återlästa i DDTSS</div></div>
+<div class="card" style="--accent:var(--violet)"><div class="card-label">Malin · kontokvitton</div><div class="number" id="reviewed">–</div><div class="muted" id="reviewHint">Automatiska källjämförelser</div></div>
+<div class="card" style="--accent:var(--teal)"><div class="card-label">Signerad · svenska i Forky</div><div class="number" id="published">–</div><div class="muted" id="publishedRate">–</div></div>
+<div class="card" style="--accent:var(--amber)"><div class="card-label">Behöver åtgärd</div><div class="number" id="blocked">–</div><div class="muted" id="blockedHint">–</div></div>
+</section>
+<div class="charts">
+<section class="panel"><div class="panel-head"><div><h2>Arbete över tid</h2><div class="sub">Lokala kvitton per steg · kan omfatta assistentkontroller</div></div><div class="seg" aria-label="Tidsintervall"><button data-range="24h" aria-pressed="true">24 h</button><button data-range="7d" aria-pressed="false">7 dagar</button><button data-range="30d" aria-pressed="false">30 dagar</button></div></div>
+<div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>Inskickade</span><span><i class="swatch" style="background:var(--teal)"></i><b id="dailyMalin">Malin</b></span><span><i class="swatch" style="background:var(--violet)"></i><b id="dailyAxel">Axel</b></span><span><i class="swatch" style="background:var(--amber)"></i><b id="dailyAlma">Alma</b></span></div>
+<div class="plot" id="trend"></div><div class="chart-note" id="trendNote">Journalförda unika paket per steg.</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Verifierade arkivkontroller</h2><div class="sub" id="verifyTotal">–</div></div><span class="tag" id="bucketLabel">Per timme</span></div><div class="plot" id="verifyPlot"></div><div class="chart-note">Registrerade kontroller av exakt arkivtext.</div></section>
+</div>
+<div class="bottom">
+<section class="panel"><div class="panel-head"><h2>Senaste aktivitet</h2><span class="tag">Journal</span></div><div class="rows" id="events"></div></section>
+<section class="panel"><div class="panel-head"><h2>Pågående arbete</h2><span class="tag" id="activeCount">–</span></div><div class="rows" id="active"></div><div class="chart-note">Paketjobb och aktiva tjänster visas separat.</div></section>
+<section class="panel"><div class="panel-head"><h2>Närmast i kön</h2><button class="more" id="detailsOpen">Underlag ↗</button></div><div class="rows" id="queue"></div><div class="chart-note" id="freshness">–</div></section>
+</div>
+</main>
+<dialog id="details"><div class="panel-head"><h2>Underlag och status</h2><button class="more" id="detailsClose">Stäng</button></div><div class="details-grid" id="sources"></div><p><a href="/api/package-flags" target="_blank" rel="noopener">Visa paketflaggor (JSON)</a></p><h2 style="margin-top:16px">Separata granskningsunderlag</h2><p class="sub">Öppna din omgång, granska texten själv och exportera besluten till Hämtningar.</p><div id="reviewPackets"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n==null?'–':Number(n).toLocaleString('sv-SE'),time=n=>n?new Date(n*1000).toLocaleString('sv-SE',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+const stages={compare_axel:'Källjämförelse · Axel',compare_alma:'Källjämförelse · Alma',submit:'Insändning',review:'QA',correction:'Rättning',review_malin:'Malin',review_axel:'Axel',review_alma:'Alma',review_yeager:'Yeager',publish:'Publicering'},states={queued:'Redo',leased:'Pågår',done:'Klar',failed:'Fel',needs_check:'Kontroll',published:'Publicerad'};
+let range='24h',busy=false,historyRequest=0;
+function node(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function entry(primary,tag,tail){let e=node('div','entry');e.append(node('span','primary',primary),node('span','tag',tag),node('span','tail',tail));return e}
+function empty(target,msg){$(target).replaceChildren(node('div','empty',msg))}
+const ns='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs={},txt){let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!=null)e.textContent=txt;return e}
+function chart(target,buckets,series,bars=false){
+ let host=$(target),w=Math.max(280,host.clientWidth),h=Math.max(110,host.clientHeight),l=35,r=12,t=12,b=25,iw=w-l-r,ih=h-t-b;
+ let svg=svgEl('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':bars?'Stapeldiagram över verifierade kontroller':'Linjediagram över resultat per steg'});
+ let max=Math.max(1,...buckets.flatMap(v=>series.map(s=>v[s.key]||0))),rough=max/4,pow=10**Math.floor(Math.log10(rough)),step=Math.max(1,[1,2,5,10].find(v=>v*pow>=rough)*pow);max=Math.ceil(max/step)*step;
+ let y=v=>t+ih-v/max*ih,x=i=>l+(bars?(i+.5)/buckets.length:i/Math.max(1,buckets.length-1))*iw;
+ for(let v=0;v<=max;v+=step){svg.append(svgEl('line',{x1:l,x2:w-r,y1:y(v),y2:y(v),stroke:'#30445c','stroke-dasharray':v?'3 4':'0'}),svgEl('text',{x:l-6,y:y(v)+4,fill:'#91a7bf','font-size':10,'text-anchor':'end'},fmt(v)))}
+ let ticks=Math.min(5,buckets.length);
+ for(let j=0;j<ticks;j++){let i=Math.round(j*(buckets.length-1)/Math.max(1,ticks-1)),d=new Date(buckets[i].at*1000),label=range==='24h'?d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('sv-SE',{month:'2-digit',day:'2-digit'});svg.append(svgEl('text',{x:x(i),y:h-5,fill:'#91a7bf','font-size':10,'text-anchor':j===0?'start':j===ticks-1?'end':'middle'},label))}
+ for(let s of series){
+  if(bars){let bw=Math.max(2,iw/buckets.length*.64);buckets.forEach((v,i)=>{let rect=svgEl('rect',{x:x(i)-bw/2,y:y(v[s.key]||0),width:bw,height:Math.max(0,y(0)-y(v[s.key]||0)),rx:2,fill:s.color});rect.append(svgEl('title',{},time(v.at)+' · '+fmt(v[s.key])));svg.append(rect)});continue}
+  let pts=buckets.map((v,i)=>`${x(i)},${y(v[s.key]||0)}`).join(' ');svg.append(svgEl('polyline',{points:pts,fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  buckets.forEach((v,i)=>{if(!v[s.key])return;let c=svgEl('circle',{cx:x(i),cy:y(v[s.key]),r:3,fill:s.color});c.append(svgEl('title',{},s.label+' · '+time(v.at)+' · '+fmt(v[s.key])));svg.append(c)})
+ }
+ host.replaceChildren(svg);
+}
+const series=[{key:'submit',color:'#70aaff',label:'Inskickade'},{key:'malin',color:'#50d5bd',label:'Malin'},{key:'axel',color:'#b69aff',label:'Axel'},{key:'alma',color:'#f5bc68',label:'Alma'}];let lastHistory;
+function draw(){if(!lastHistory)return;let b=lastHistory.buckets;chart('trend',b,series);chart('verifyPlot',b,[{key:'verified',color:'#50d5bd'}],true);$('verifyTotal').textContent=fmt(b.reduce((a,v)=>a+v.verified,0))+' i perioden';$('bucketLabel').textContent={'24h':'Per timme','7d':'Per 6 timmar','30d':'Per dygn'}[range];$('trendNote').textContent=lastHistory.unavailable.length?'Journal saknas för '+lastHistory.unavailable.join(', '):'Lokala kvitton per steg · personintyg visas separat';}
+async function loadHistory(){let req=++historyRequest;try{let r=await fetch('/api/history?range='+range);if(!r.ok)throw Error();let data=await r.json();if(req!==historyRequest)return;lastHistory=data;draw()}catch(e){if(req===historyRequest)$('trendNote').textContent='Historiken kunde inte hämtas.'}}
+document.querySelectorAll('[data-range]').forEach(btn=>btn.onclick=()=>{range=btn.dataset.range;document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));loadHistory()});
+function renderActive(s){
+ let active=s.active||[],jobs=s.background_jobs||[],box=$('active');box.replaceChildren();$('activeCount').textContent=fmt(active.length)+' paketlån / QA';
+ if(!active.length)box.append(node('div','empty','Inga giltiga paketlån eller identifierade QA-processer.'));
+ for(let x of active)box.append(entry(x.package,stages[x.stage]||x.stage,x.worker||'–'));
+ if(jobs.length){box.append(node('div','sub','Aktiva tjänster · processer'));for(let j of jobs){let line=node('div','statusline');line.append(node('i','dot'),node('span','name',j.label),node('span','tail','PID '+j.pid));box.append(line)}}
+}
+function renderStats(s,a,q){
+ let c=s.archive_coverage||{};$('percent').textContent=c.total?Number(c.percent).toLocaleString('sv-SE')+' %':'–';$('coverageBar').style.width=Math.min(100,c.percent||0)+'%';$('coverageText').textContent=c.total?fmt(c.published)+' / '+fmt(c.total)+' unika beskrivningar · '+time(c.release_timestamp):'Arkivbild saknas';
+ let lag=s.publication_lag||{};$('publicationLag').textContent=Number.isInteger(lag.active_without_signed_swedish)?'DDTP-kontrollerade · '+fmt(lag.active_without_signed_swedish)+' saknas i signerad bild':'';
+ let se=s.signed_exact_publication||{};if(se.counts){$('publicationLag').textContent='Exakt i signerad bild · '+fmt(se.counts.signed_exact||0)+' / '+fmt(se.total);$('publicationLag').title='Jämförelse av svensk text och engelsk källtext mot signerad Forky-utgåva';}
+ $('publicationLag').title=lag.newest_public_check?'Senaste exakta DDTP-kontroll '+time(lag.newest_public_check)+'; kontrollerna kan vara äldre än arkivbilden.':'Ingen verifierad jämförelse';
+ let g=s.ddtp_site_stats||{};let site=$('siteCoverage');site.replaceChildren();if(g.active_descriptions){let link=node('a','','DDTP totalt');link.href='https://ddtp.debian.org/';link.style.color='var(--teal)';site.append(link,document.createTextNode(' · '+fmt(g.swedish_active)+' / '+fmt(g.active_descriptions)+' ('+Number(g.percent).toLocaleString('sv-SE')+' %)'));site.title='Officiell översikt, hämtad '+time(Date.parse(g.checked_at)/1000)}else{site.textContent='Officiell DDTP-statistik saknas'}
+ let t=s.deadline_target;
+ let rate=Number.isInteger(t?.required_per_day)?t.required_per_day:null;
+ $('target').textContent=t?fmt(t.duration_days)+'-dagarsmål · '+(rate===null?'måltakt saknas':fmt(rate)+' arkivbeskrivningar/dygn behövs')+(t.signed_trend?' · arkivnetto '+fmt(t.signed_trend.net_per_day)+'/dygn':''):'Tidsplan saknas';
+ $('target').title='Måltakten beräknas från svenska beskrivningar i den signerade Forky-bilden, main och contrib. Kontokvitton är separata från arkivpublicering.';
+ for(let [id,v] of Object.entries({submitted:s.archive_saved_verified==null?null:s.archive_saved_verified+(s.priority_direct_saved||0),reviewed:s.assistant_malin_reviews,published:c.published,blocked:s.blocked}))$(id).textContent=fmt(v);
+ $('submittedHint').textContent='Återlästa i DDTSS · direkt '+fmt(s.priority_direct_saved);
+ $('reviewHint').textContent='Registrerade automatiska granskningar';
+ $('publishedRate').textContent='Unika beskrivningar · main + contrib';
+ $('publishedRate').title='Antal svenska beskrivningar i signerad Forky-bild. Kontokvitton redovisas separat och visar inte oberoende granskning.';
+ $('blockedHint').textContent=fmt(s.needs_qa_review)+' granskning · '+fmt(s.needs_qa_submit)+' insändning';
+ $('live').classList.remove('offline');$('live').querySelector('span').textContent='Uppdaterad '+time(s.as_of);
+ $('events').replaceChildren(...a.events.map(x=>entry(x.package,stages[x.stage]||x.stage,time(x.updated_at))));if(!a.events.length)empty('events','Ingen registrerad aktivitet.');
+ $('queue').replaceChildren(...q.jobs.map(x=>entry(x.package,stages[x.stage]||x.stage,x.priority===2147483647?'–':'#'+x.priority)));if(!q.jobs.length)empty('queue','Inga jobb i kön.');
+ renderActive(s);
+ $('freshness').textContent='DDTSS-kontroll '+time(s.ddtss_checked_at);
+ let sources=[['Ordning verifierad · tre kontokvitton',s.ordered_account_chains],['Ordning och offentlig text verifierade',s.ordered_public_exact],['Assistent · Malin, kontokvitton',s.assistant_malin_reviews],['Assistent · Axel, kontokvitton',s.assistant_axel_reviews],['Assistent · Alma, kontokvitton',s.assistant_alma_reviews],['Assistent · tre konton och offentlig text',s.assistant_three_public],['Tre självintygade granskningar och verifierad publicering',s.self_attested_three_public],['Malin · självintygade granskningar',s.self_attested_malin_reviews],['Malin · självintyg och verifierad publicering',s.self_attested_malin_public],['Paket med flagghistorik',s.flagged_package_history],['Arkiv · återöversatta (råd)',s.archive_backtranslation_checked],['Arkiv · återöversättningsflaggor',s.archive_backtranslation_flagged],['Arkiv · källjämförda utan ändring',s.archive_source_comparisons],['Minnesförslag · ogranskade',s.memory_review_candidates],['Minnesförslag · strukturflaggor',s.memory_review_structure_flags],['Publicerade · tidigare separat granskad version',s.public_alternate_reviewed],['Rättningar · separat granskade',s.targeted_separately_reviewed],['Rättningar · publicering verifierad',s.targeted_public_verified],['Oförändrade · separat granskade',s.unchanged_live_reviewed],['Oförändrade · publicerade',s.unchanged_live_published],['Inventerade',s.inventoried],['Återstår',s.inventory_remaining],['Språkgranskade utkast',s.language_checked],['Redo',s.ready],['Jobb i kö',s.queued],['Fem verktyg',s.five_tool_current],['Återöversatta',s.backtranslation_checked],['Kontrollflaggor',s.backtranslation_flagged],['Lintfel',s.lint_errors],['Varningar',s.warnings_triage],['DDTSS väntar',s.ddtss_pending_review],['QA-klara',s.review_qa_passed],['Ubuntu-match QA',s.ubuntu_match_advisory],['Utkast QA',s.ubuntu_draft_qa],['Arkiv · inskickade, senaste revision',s.archive_saved_verified],['Malin · personintygat i arkivet',s.archive_reviewed_exact],['Jobbdatabas · inskickade',s.submitted],['Alla lokala publiceringsträffar',s.published],['Offentliga kontroller · 1 h',s.published_last_hour],['Offentliga kontroller · 24 h',s.published_last_day],['Offentliga kontroller · 7 d',s.published_last_week],['Arkiv · publiceringskedja',s.archive_published_chain],['Arkiv · källjämförda, inkl. i efterhand',s.archive_compared_exact],['Arkiv · assistentens tre konton och publicering',s.archive_three_account_complete],['Live · assistentens tre konton och publicering',s.observed_live_three_account_complete],['Arkiv · saknar tre kontons belägg',s.archive_three_account_missing],['Arkiv · separat källjämförelse och publicering',s.archive_complete_exact],['Arkiv · verifierade',s.archive_public_exact],['Återvunna · QA',s.recovered_qa_ready],['Återvunna · kontroll',s.recovered_needs_check],['Separat attestkö · sparade',s.autonomous_saved],['Separat attestkö · verifierade',s.autonomous_verified],['Popcon-kö',s.snapshot_size]];
+ sources.push(['Signerat · likvärdiga enligt modell',s.signed_semantic_equivalent],
+  ['Signerat · kräver källgranskning',s.signed_semantic_needs_check],
+  ['Signerat · återstår för modellkontroll',s.signed_semantic_remaining]);
+ sources.push(['Malins session · likvärdiga modellkontroller',s.postsave_malin_equivalent],
+  ['Malins session · modellkontroller kräver åtgärd',s.postsave_malin_needs_check],
+  ['Malins session · ej längre i granskning',s.postsave_malin_unavailable]);
+ sources.push(['Riktade rättningar · exakt offentlig text',s.targeted_revision_public_verified],
+  ['Riktade rättningar · källjämförd offentlig alternativtext',s.targeted_revision_public_alternatives],
+  ['Riktade rättningar · väntar eller avviker',s.targeted_revision_public_pending]);
+ let cr=s.chain_publication_reconciliation||{};
+ sources.push(['Ordning + offentlig text · saknas i signerad bild',cr.signed_no_swedish],['Ordning + offentlig text · annan signerad text',cr.signed_other_translation],['Ordning + offentlig text · exakt signerad',cr.signed_exact_after_ordered_live]);
+ sources.push(['Signerade · separata kontroller i efterhand',s.verified_completion?.postpublication_checked_unique_descriptions]);
+ sources.push(['Signerade · fem verktyg i efterhand',s.signed_qa?.current_five_tool_reports],
+  ['Signerade · lintfel i efterhandskontroll',s.signed_qa?.lint_errors]);
+ $('sources').replaceChildren(...sources.map(([k,v])=>{let e=node('div','detail');e.append(node('span','sub',k),node('strong','',fmt(v)));return e}));
+}
+async function refresh(){if(busy)return;busy=true;try{let responses=await Promise.all(['/api/stats','/api/activity?limit=8','/api/jobs?state=queued&limit=8'].map(u=>fetch(u)));if(responses.some(r=>!r.ok))throw Error();let [s,a,q]=await Promise.all(responses.map(r=>r.json()));renderStats(s,a,q)}catch(e){$('live').classList.add('offline');$('live').querySelector('span').textContent='Status kunde inte uppdateras'}finally{busy=false}}
+async function loadReviewPackets(){
+ const host=$('reviewPackets');host.textContent='Hämtar underlag …';
+ try{
+  const res=await fetch('/api/review-packets');if(!res.ok)throw Error();
+  const {packets}=await res.json();host.replaceChildren();
+  for(const p of packets){
+   const row=document.createElement('p');row.style.margin='6px 0';
+   const label=document.createElement('span');label.textContent='Omgång '+p.batch.toUpperCase()+' · '+p.account+' · '+fmt(p.ready)+' redo ';row.append(label);
+   if(p.ready){const link=document.createElement('a');link.href='/review/'+p.batch+'/'+p.account;link.target='_blank';link.rel='noopener';link.textContent='Öppna';row.append(link)}
+   host.append(row);
+  }
+  if(!packets.length)host.textContent='Inga underlag tillgängliga.';
+ }catch(e){host.textContent='Kunde inte hämta granskningsunderlag.'}
+}
+$('detailsOpen').onclick=()=>{$('details').showModal();loadReviewPackets()};$('detailsClose').onclick=()=>$('details').close();
+new ResizeObserver(()=>draw()).observe($('trend'));refresh();loadHistory();setInterval(refresh,15000);setInterval(loadHistory,120000);
+</script>
+<dialog id="watchdogDetails"><h2>Watchdog · drift och tidsplan</h2><p id="watchdogSummary" class="sub"></p><ul id="watchdogAlerts"></ul><button id="watchdogClose">Stäng</button></dialog>
+<script>
+async function loadDailyAccounts(){
+ try{
+  const response=await fetch('/api/daily-accounts',{cache:'no-store'});if(!response.ok)throw Error();
+  const serverNow=Date.parse(response.headers.get('Date')||'')||Date.now();
+  const data=await response.json(), updated=Date.parse(data.updated_at);
+  const stale=!Number.isFinite(updated)||serverNow-updated>15*60*1000||new Date(updated).toDateString()!==new Date(serverNow).toDateString();
+  for(const [account,label] of [['malin','Malin'],['axel','Axel'],['alma','Alma']]){
+   const el=$('daily'+label),v=data.accounts[account];
+   el.textContent=label+' '+fmt(v.reviewed??0)+'/'+fmt(v.target)+' kvitt. · '+fmt(v.local_source_passed??0)+' källjämf.'+(stale?' *':'');
+   el.title=stale?'Inaktuell dygnsstatistik':
+    'Lokala kvitton '+fmt(v.reviewed??0)+' · assistentkontroller '+fmt(v.assistant_source_checked??0)+' · DDTSS väntande '+(v.live_queue?.pending_review===undefined?'–':fmt(v.live_queue.pending_review))+' · kontrollerad '+(v.live_queue?.checked_at||'–')+' · godkända lokala källjämförelser '+fmt(v.local_source_passed??0)+' · lokala kontroller '+fmt(v.local_checked??0)+' · kräver åtgärd '+fmt(v.local_needs_check??0)+' · självintygat '+fmt(v.self_attested_reviewed??0);
+  }
+ }catch(e){for(const label of ['Malin','Axel','Alma']){$('daily'+label).textContent=label+' –';$('daily'+label).title='Dygnsstatistik saknas'}}
+}
+loadDailyAccounts();setInterval(loadDailyAccounts,60000);
+async function loadWatchdog(){
+ try{
+  const r=await fetch('/api/watchdog',{cache:'no-store'});if(!r.ok)throw Error();
+  const serverNow=Date.parse(r.headers.get('Date')||'')||Date.now();
+  const w=await r.json(), stale=!Number.isFinite(w.checked_at)||serverNow/1000-w.checked_at>600;
+  $('watchdogOpen').textContent=stale?'Watchdog · inaktuell':w.level==='ok'?'Watchdog · OK':'Watchdog · '+w.alerts.length+' larm';
+  $('watchdogOpen').style.color=stale||w.level!=='ok'?'#f5bc68':'#50d5bd';
+  let wp=w.verified_schedule||w.schedule;
+  $('watchdogSummary').textContent='Kontrollerad '+time(w.checked_at)+' · '+fmt(wp.published)+' kompletta i signerad bild'+(wp.release_timestamp?' från '+time(wp.release_timestamp):'')+' · '+fmt(wp.required_per_day)+' per dygn behövs';
+  $('watchdogAlerts').replaceChildren(...w.alerts.map(a=>{let li=document.createElement('li');li.textContent=a.message;return li}));
+ }catch(e){$('watchdogOpen').textContent='Watchdog · saknar status'}
+}
+$('watchdogOpen').onclick=()=>$('watchdogDetails').showModal();
+$('watchdogClose').onclick=()=>$('watchdogDetails').close();
+loadWatchdog();setInterval(loadWatchdog,120000);
+</script>
+</body>
+</html>
