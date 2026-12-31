@@ -7,10 +7,10 @@ Två nycklar har motstridiga engelska värden, tm_all_in_description och
 crystal_town. De behöver separata nycklar i källprojektet. Katalogen använder
 det första värdet för respektive nyckel.
 
-Arton riktade korrigeringar dokumenteras i corrections.json. Två ovanliga
+Tjugotre riktade korrigeringar dokumenteras i corrections.json. Två ovanliga
 formatfält i dialogen har återställts till källans exakta form och en avslutande
 radbrytning har återställts. Ortnamnet Crystal och två texter för tangentbindningar har korrigerats.
-Tre dialograder har fått tydligare och mer idiomatisk svenska. Tekniknamnen
+Tre dialograder och fem artbeskrivningar har fått tydligare och mer idiomatisk svenska. Tekniknamnen
 Analys och Solsyntes används konsekvent i handböcker och dialog.
 terminology.tsv och check-terminology.py dokumenterar och kontrollerar detta.
 Två par identiska engelska texter har också fått enhetliga svenska värden.
@@ -43,3 +43,5 @@ make-context-qa.py återskapar den engelskt kontextualiserade QA-katalogen.
 
 Ingen fil skickades till Weblate. Den tidigare kontrollen fick HTTP 403 vid
 aktivering och Weblates engelska export skiljde sig från utvecklingsgrenen.
+
+Kör bash run-qa.sh för att upprepa de automatiska kontrollerna och projektets katalogtest.
