@@ -3,11 +3,11 @@ import polib,json
 d=Path(__file__).parent
 p=polib.pofile(str(d.parent/'fdroid-style-guide-review-20261231/website-docs.sv.po'))
 rules={
-1413:[('reproduktion av byggen','att reproducera byggen')],
+1413:[('för att underlätta reproduktion av byggen','för att göra det enkelt att reproducera byggen')],
 1414:[('Vi följer problem','Vi följer upp problem'),('tillfälliga lösningar','kringlösningar')],
 1416:[('kan reproducera en app','kan reproducera bygget av en app')],
 1419:[('så ZIP-metadata och ordningsföljd saknar betydelse','(exempelvis saknar ZIP-metadata och ordningsföljd betydelse)')],
-1426:[('påverkas av sorteringsordningen, och så vidare','påverkas av sorteringsordningen eller har liknande egenskaper')],
+1426:[('påverkas av sorteringsordningen och så vidare','påverkas av sorteringsordningen eller har liknande egenskaper')],
 1432:[('hämtas och direktivet','hämtas, och direktivet'),('från receptet i _fdroiddata_ publiceras','från receptet i _fdroiddata_, publiceras')],
 1437:[('I stället för lokala filer','Utöver lokala filer kan du även använda')],
 1438:[('en v1-signatur med manifest','en v1-signatur med ett manifest')],
