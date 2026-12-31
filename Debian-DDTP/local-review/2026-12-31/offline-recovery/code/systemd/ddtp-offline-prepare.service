@@ -1,0 +1,8 @@
+[Unit]
+Description=Prepare and check cached Swedish DDTP candidates offline
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_offline_review.py --mode prepare-qa
+Nice=10
+TimeoutStartSec=45min

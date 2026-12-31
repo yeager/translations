@@ -1,0 +1,8 @@
+[Unit]
+Description=Recheck offline DDTP comparisons when DDTSS is available
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_offline_review.py --mode promote
+Nice=10
+TimeoutStartSec=20min

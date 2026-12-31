@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Review cached Ubuntu candidates against signed Debian sources without DDTSS."""
+import argparse,fcntl,hashlib,json,os,re,sqlite3,subprocess,sys,textwrap,time
+from pathlib import Path
+from ddtp_autonomous_intake import write_json
+from ddtp_batch_paths import archive_batches
+from ddtp_build_debian_fallback import INDEX,descriptions,verify_indexes
+from ddtp_content_scope import requires_scope_review
+from ddtp_local_translate import RISK
+from ddtp_queue_correct_worker import sha,candidate_sha
+from ddtp_structure_gate import source_list_markers,structure_issues
+from ddtp_advisory_triage import triage
+from ddtp_verify_signed_publications import text_key
+from ddtp_workbench_semantic_stage import (compare_draft_group,stage,source_held,
+ revision_blocked,blocked_revisions,comparison_metadata,EVIDENCE)
+
+ROOT=Path(__file__).resolve().parent
+SPOOL=ROOT/'.ddtp-offline-review'
+SOURCE=ROOT/'DDTP-review-workbench-ubuntu-current-signed.json'
+
+def connect():
+ SPOOL.mkdir(exist_ok=True)
+ db=sqlite3.connect(SPOOL/'queue.sqlite3')
+ db.execute("""CREATE TABLE IF NOT EXISTS jobs (
+  package TEXT, source TEXT, candidate TEXT, rank INTEGER, release TEXT,
+  item TEXT, status TEXT, evidence TEXT, retry REAL DEFAULT 0,
+  PRIMARY KEY(package,source,candidate))""")
+ return db
+
+def records(db,status,limit):
+ return [(p,s,c,json.loads(item)) for p,s,c,item in db.execute(
+  'SELECT package,source,candidate,item FROM jobs WHERE status=? AND retry<=? ORDER BY rank,package LIMIT ?',
+  (status,time.time(),limit))]
+
+def prepare(db,limit):
+ verify_indexes()
+ release=hashlib.sha256((INDEX/'InRelease').read_bytes()).hexdigest()
+ signed_sv={md5 for md5,_,_ in descriptions(INDEX/'Translation-sv.bz2')}
+ used={p for p, in db.execute(
+  "SELECT DISTINCT package FROM jobs WHERE status NOT IN ('source_not_current','signed_present') OR release=?",
+  (release,))}
+ for path in archive_batches(ROOT):
+  used.update(r['package'] for r in json.loads(path.read_text()))
+ rows=json.loads(SOURCE.read_text())
+ # Locally generated fallback drafts can be checked even when no Ubuntu
+ # translation exists or DDTSS has never returned a live description.
+ for path in sorted(ROOT.glob('DDTP-review-workbench-fallback-*.json')):
+  try:
+   fallback=json.loads(path.read_text())
+   if isinstance(fallback,list):rows.extend(fallback)
+  except (OSError,ValueError):
+   continue
+ selected={}
+ for r in sorted(rows,key=lambda x:(int(x.get('popcon_rank') or 2147483647),
+                                    x['package'],not bool(x.get('ubuntu_short')))):
+  name=r['package']
+  if name in used or name in selected or r.get('description_md5') in signed_sv:continue
+  variant='ubuntu' if r.get('ubuntu_short') and r.get('ubuntu_paragraphs') else 'local'
+  if not r.get(variant+'_short') or not r.get(variant+'_paragraphs'):continue
+  if not all(k in r for k in ('description_md5','description_id','source_sha256',
+                               'original_short','original_long')):continue
+  short,long=r['original_short'],r['original_long']
+  if (sha(short,long)!=r.get('source_sha256') or requires_scope_review(short,long)
+      or RISK.search(short+' '+long) or source_list_markers(long)):continue
+  paras=r[variant+'_paragraphs']
+  if len(paras)!=len(re.split(r'\n[ \t]*\.[ \t]*\n',long.strip())):continue
+  target='\n .\n'.join(textwrap.fill(p.strip(),79,initial_indent=' ',subsequent_indent=' ',
+       break_long_words=False,break_on_hyphens=False) for p in paras)
+  item={k:r[k] for k in ('package','description_md5','description_id','source_sha256',
+                          'original_short','original_long')}
+  item.update(popcon_rank=int(r.get('popcon_rank') or 2147483647),
+    candidate_short=r[variant+'_short'],candidate_long=target,ubuntu_sources=r.get('ubuntu_sources',[]),
+    live_source_checked=False,language_checked=False,second_pass_checked=False,advisory_only=True,
+    provenance=variant+' candidate; signed Debian source pending verification',draft_variant=variant)
+  if structure_issues(long,target) or triage(item)['issues'] or source_held(item):continue
+  selected[name]=item
+  if len(selected)>=limit:break
+ if not selected:return 0
+ matched={}
+ for file in ('Translation-en.xz','Translation-contrib-en.xz'):
+  for md5,name,lines in descriptions(INDEX/file):
+   if name not in selected or not lines or not lines[0].startswith('Description-en: '):continue
+   item=selected[name]
+   if text_key(lines[0].split(': ',1)[1],'\n'.join(lines[1:]))==text_key(item['original_short'],item['original_long']):
+    matched[name]=md5
+ count=0
+ with db:
+  for name,item in selected.items():
+   md5=matched.get(name)
+   status=('source_not_current' if md5!=item['description_md5'] else
+           'signed_present' if md5 in signed_sv else 'qa_pending')
+   item['signed_release_sha256']=release
+   db.execute('INSERT OR REPLACE INTO jobs(package,source,candidate,rank,release,item,status) VALUES(?,?,?,?,?,?,?)',
+     (name,item['source_sha256'],candidate_sha(item),item['popcon_rank'],release,
+      json.dumps(item,ensure_ascii=False),status))
+   count+=int(status=='qa_pending')
+ return count
+
+def qa(db,limit):
+ rows=records(db,'qa_pending',limit)
+ if not rows:return 0
+ items=[r[3] for r in rows]
+ token=hashlib.sha256(json.dumps(items,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:20]
+ path=SPOOL/('batch-'+token+'.json')
+ if not path.exists():write_json(path,items)
+ subprocess.run([sys.executable,str(ROOT/'ddtp_alla_granskningar.py'),str(path)],check=True,timeout=900)
+ report=json.loads(path.with_name(path.stem+'-alla-granskningar.json').read_text())
+ assert report['batch_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+ checks={r['package']:r for r in report['rows']}
+ with db:
+  for name,source,candidate,item in rows:
+   q=checks[name]
+   good=q['all_five_reports_current'] and not q['lint_errors'] and q['candidate_sha256']==candidate and q['source_sha256']==source
+   status='model_pending' if good else 'needs_check'
+   db.execute('UPDATE jobs SET status=?,evidence=? WHERE package=? AND source=? AND candidate=?',
+      (status,json.dumps({'qa_report':str(path.with_name(path.stem+'-alla-granskningar.json'))}),name,source,candidate))
+ return len(rows)
+
+def model(db,limit):
+ rows=records(db,'model_pending',limit)
+ if not rows:return 0
+ entries=compare_draft_group([(r[3],'offline-signed-cache') for r in rows])
+ with db:
+  for (name,source,candidate,item),entry in zip(rows,entries):
+   assert entry['package']==name and entry['candidate_sha256']==candidate
+   status='local_compared' if entry['status']=='compared' else 'needs_check' if entry['status']=='needs_check' else 'model_pending'
+   retry=time.time()+1800 if status=='model_pending' else 0
+   db.execute('UPDATE jobs SET status=?,evidence=?,retry=? WHERE package=? AND source=? AND candidate=?',
+      (status,json.dumps(entry,ensure_ascii=False),retry,name,source,candidate))
+ return len(rows)
+
+def reconcile_staging(db,after_stage=False):
+ """Recover a locally staged transaction only from matching QA and comparison evidence."""
+ rows=records(db,'staging',1000)
+ if not rows:return
+ batches={}
+ for path in archive_batches(ROOT):
+  for r in json.loads(path.read_text()):
+   batches[(r['package'],r.get('source_sha256'),candidate_sha(r))]=(path,r)
+ with (ROOT/'.ddtp-independent-evidence.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX)
+  evidence=json.loads(EVIDENCE.read_text())
+  changed=False
+  for name,source,candidate,item in rows:
+   key=(name,source,candidate)
+   found=batches.get(key)
+   status='needs_check' if after_stage else 'local_compared'
+   if found:
+    path,row=found
+    qa_path=path.with_name(path.stem+'-alla-granskningar.json')
+    record=db.execute('SELECT evidence FROM jobs WHERE package=? AND source=? AND candidate=?',key).fetchone()
+    comparison=json.loads(record[0])
+    try:
+     qa_report=json.loads(qa_path.read_text())
+     q=next(q for q in qa_report['rows'] if q['package']==name)
+     valid=(qa_report['batch_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+       and q['candidate_sha256']==candidate and q['all_five_reports_current']
+       and not q['lint_errors'] and comparison_metadata(comparison)['second_pass_checked'])
+    except (OSError,ValueError,KeyError,StopIteration):
+     valid=False
+    if valid:
+     matches=[e for e in evidence if (e.get('package'),e.get('source_sha256'),e.get('candidate_sha256'))==key]
+     if not matches:
+      if any(e.get('package')==name for e in evidence):
+       status='needs_check'
+      else:
+       evidence.append(dict(batch=path.name,package=name,source_sha256=source,
+        candidate_sha256=candidate,review_method='local_model_separate_source_comparisons',
+        review_note='Two local model comparisons. Independent approval unverified.',
+        compared_at=comparison['compared_at']))
+       changed=True
+       status='staged'
+     else:status='staged'
+    else:status='needs_check'
+   with db:db.execute('UPDATE jobs SET status=?,retry=0 WHERE package=? AND source=? AND candidate=?',
+                      (status,name,source,candidate))
+  if changed:write_json(EVIDENCE,evidence)
+
+def promote(db,limit):
+ # No writes to DDTSS here. The normal owner worker handles submission after staging.
+ reconcile_staging(db)
+ from ddtp_queue_correct_worker import dc
+ from ddtp_send_parallel import verify_description,validate
+ client=dc.DDTSSClient('sv')
+ try:
+  pending={r['package'] for r in client.get_package_statuses()['pending_review']}
+ except Exception as exc:
+  print('DDTSS unavailable; local queue retained:',type(exc).__name__,flush=True)
+  return 0
+ rows=records(db,'local_compared',limit)
+ existing={}
+ for path in archive_batches(ROOT):
+  for row in json.loads(path.read_text()):
+   existing.setdefault(row['package'],set()).add(row.get('source_sha256'))
+ accepted=[]
+ for name,source,candidate,item in rows:
+  if name in existing:
+   status='existing_stage' if source in existing[name] else 'needs_check'
+   with db:db.execute('UPDATE jobs SET status=? WHERE package=? AND source=? AND candidate=?',
+                      (status,name,source,candidate))
+   continue
+  if name in pending:
+   with db:db.execute('UPDATE jobs SET retry=? WHERE package=? AND source=? AND candidate=?',
+                      (time.time()+3600,name,source,candidate))
+   continue
+  try:
+   time.sleep(8)
+   desc,published=verify_description(item,with_publication=True,delay=8)
+   if published:
+    status='already_published'
+   else:
+    entry=json.loads(db.execute('SELECT evidence FROM jobs WHERE package=? AND source=? AND candidate=?',
+                  (name,source,candidate)).fetchone()[0])
+    item.update(description_id=desc,live_source_checked=True,language_checked=True,
+                second_pass_checked=True,review_stage='yeager_local')
+    validate(item)
+    if source_held(item) or revision_blocked(item,blocked_revisions()):continue
+    accepted.append((item,entry))
+    status='staging'
+   with db:db.execute('UPDATE jobs SET status=? WHERE package=? AND source=? AND candidate=?',
+                      (status,name,source,candidate))
+  except Exception as exc:
+   print(name,'live check deferred',type(exc).__name__,flush=True)
+   with db:db.execute('UPDATE jobs SET retry=? WHERE package=? AND source=? AND candidate=?',
+                      (time.time()+1800,name,source,candidate))
+ if accepted:
+  try:
+   stage(accepted)
+  finally:
+   reconcile_staging(db,after_stage=True)
+ return len(accepted)
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ ap.add_argument('--mode',choices=['prepare','qa','prepare-qa','model','promote','all'],default='all')
+ args=ap.parse_args()
+ SPOOL.mkdir(exist_ok=True)
+ with (SPOOL/('worker-'+args.mode+'.lock')).open('a') as lock:
+  try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError:return
+  db=connect()
+  if args.mode in ('prepare','prepare-qa','all'):print('Prepared',prepare(db,50),flush=True)
+  if args.mode in ('qa','prepare-qa','all'):print('QA',qa(db,50),flush=True)
+  if args.mode in ('model','all'):print('Compared',model(db,3),flush=True)
+  if args.mode in ('promote','all'):print('Staged',promote(db,3),flush=True)
+  print(dict(db.execute('SELECT status,count(*) FROM jobs GROUP BY status')),flush=True)
+if __name__=='__main__':main()
