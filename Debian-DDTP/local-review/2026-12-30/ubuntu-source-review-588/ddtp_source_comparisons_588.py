@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'nitrokey-udev':('udev-regler för Nitrokey-enheter',
+ wrap('Det här paketet innehåller udev-regler för följande Nitrokey-enheter:')+P+bullets(['Nitrokey 3','Nitrokey HSM','Nitrokey FIDO U2F','Nitrokey FIDO2','Nitrokey Passkey','Nitrokey Pro','Nitrokey Storage','Nitrokey Start','Nitrokey U2F'],'*')),
+'node-assert':('Enkelt bibliotek för assertioner i JavaScript',
+ wrap("Den här modulen används för att skriva enhetstester för dina program. Du kan komma åt den med require('assert').")+P+wrap('API:et härleds från specifikationen för enhetstestning i commonjs 1.0 och assert-modulen i node.js.')),
+'node-jsonstream':('Strömbaserad JSON.parse och serialisering',
+ wrap('JSONStream.parse(pattern, map) tillhandahåller en funktion som kan användas för att mappa eller filtrera JSON-utdata. map får värdet vid den aktuella noden i mönstret. Om map returnerar ett värde som inte är null eller undefined skickas värdet ut i strömmen. Om det returnerar ett sådant tomt värde skickas inget ut.')+P+wrap("JSONStream skickar också händelserna 'header' och 'footer'. Händelsen 'header' innehåller allt i utdata före den första träffen och 'footer' allt efter den sista träffen.")),
+'powerstat':('Verktyg för att mäta strömförbrukning på bärbara datorer',
+ wrap('Powerstat mäter strömförbrukningen hos en mobil dator som drivs av ett batteri. Utdata liknar vmstat men visar också statistik över strömförbrukningen. När en körning är klar beräknar powerstat medelvärde, standardavvikelse samt minimi- och maximivärden för insamlade data.')),
+'python3-collada':('Python 3-modul för att skapa, redigera och läsa in COLLADA',
+ wrap('Pycollada är en Python-modul för att skapa, redigera och läsa in COLLADA, som är ett samarbete för att fastställa ett filformat för informationsutbyte mellan interaktiva 3D-program. Biblioteket låter dig läsa in en COLLADA-fil och arbeta med den som ett Python-objekt. Det stöder också att skapa ett collada-objekt från grunden i Python och att redigera det på plats.')+P+wrap('Det här paketet innehåller Python 3-filerna för Pycollada.')),
+'python3-execnet':('Snabb distribution mellan Python-tolkar (Python 3)',
+ wrap('execnet tillhandahåller noggrant testade möjligheter att interagera med Python-tolkar vid behov över versions-, plattforms- och nätverksgränser. Det erbjuder ett litet och snabbt API för följande användningsområden:')+P+bullets(['Fördela uppgifter till lokala eller fjärranslutna processorer','Skriva och distribuera hybrida flerprocessprogram','Skriva skript för att administrera en samling exec-miljöer'],'*')+P+wrap('Det här paketet innehåller execnet för Python 3.')),
+'python3-hdmedians':('Högdimensionella medianer i Python 3',
+ wrap('Det finns flera definitioner av en högdimensionell median och det här Python-paketet tillhandahåller ett antal snabba implementationer av dessa. Medianer är särskilt användbara tack vare sin höga brytpunkt (upp till 50 % kontaminering) och har flera tillämpningar inom maskininlärning, datorseende och högdimensionell statistik.')+P+wrap('Paketet har för närvarande implementationer av medoid och geometrisk median med stöd för saknade data genom NaN.')),
+'recoverjpeg':('Återställ JFIF-bilder (JPEG) och MOV-filmer',
+ wrap('recoverjpeg försöker återställa JFIF-bilder (JPEG) och MOV-filmer från en perifer enhet. Det kan vara användbart om du av misstag skriver över en partition eller om en enhet som ett minneskort till en digitalkamera är defekt.')+P+wrap('Det här paketet tillhandahåller programmen recoverjpeg, recovermov, remove-duplicates och sort-pictures. remove-duplicates är användbart för att ta bort hittade dubbletter. sort-pictures kan användas för att sortera bilder efter exif-datum.')+P+wrap('Paketet fungerar som ett verktyg för datautskärning och är användbart vid forensiska undersökningar.')),
+'reuse':('Verktyg för REUSE:s rekommendationer om upphovsrätt och licenser',
+ wrap('Att hantera upphovsrätt och licenser är svårt, särskilt när programvara återanvänds från olika projekt som publicerats under olika licenser. REUSE startades av Free Software Foundation Europe (FSFE) för att tillhandahålla rekommendationer som underlättar licensiering av dina projekt med fri programvara. Rekommendationerna gör det enklare både att ange vilka licenser dina verk ges ut under och för datorer att förstå hur ditt projekt är licensierat.')+P+wrap('Det här paketet innehåller ett verktyg för att kontrollera och underlätta efterlevnaden av REUSE:s rekommendationer.')),
+'revelation':('Lösenordshanterare för GNOME3',
+ wrap('Revelation är en lösenordshanterare för skrivbordet GNOME 3. Den organiserar konton i en trädstruktur och lagrar dem som AES-krypterad XML.')),
+'ruby-faraday-net-http':('Faraday-adapter för Net::HTTP',
+ wrap('Det här gem-paketet är en Faraday-adapter för biblioteket Net::HTTP.')),
+'ruby-yajl':('Ruby-gränssnitt till Yajl, en strömbaserad JSON-tolk',
+ wrap('Funktioner som stöds är bland annat')+P+wrap('Tolkning och kodning av JSON direkt från och till en IO-ström (fil, socket etc.) eller en sträng. Tolkning och kodning av komprimerade strömmar stöds för Bzip2, Gzip och Deflate.')+P+wrap('Tolka och koda *flera* JSON-objekt kontinuerligt från och till strömmar eller strängar.')+P+wrap('Ett API som är kompatibelt med JSON-gem och låter yajl-ruby ersätta JSON-gem direkt.')+P+wrap('En enkel HTTP-klient (för närvarande stöds bara GET-anrop) som tolkar JSON direkt från svarets innehåll *medan det tas emot*.')),
+}
