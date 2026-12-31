@@ -33,3 +33,5 @@ Ytterligare 38 texter om fel och systemdiagnostik har översatts. Avgränsare i 
 Ytterligare 61 korta etiketter, kommandon och veckodagar har översatts. Enstaka tvetydiga förkortningar lämnades för kontextgranskning.
 
 Ytterligare 77 texter och diagnostiska fragment har kompletterats. Antalet ännu ogranskade poster är 966.
+
+Ytterligare 84 gränssnitts- och diagnostiktexter har kompletterats. Antalet ännu ogranskade poster är 882.
