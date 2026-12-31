@@ -1,0 +1,1095 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Swedish (Peach)\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 13:01+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/peach/cli/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+#, i18next-interpolation
+msgctxt "listSeparator"
+msgid "、"
+msgstr ","
+
+#, i18next-interpolation
+msgctxt "settingsUnreadable"
+msgid ""
+"{{error}}\n"
+"修好这个文件，或者用 `peach init --force` 重新生成。"
+msgstr ""
+"{{error}}\n"
+"Åtgärda filen eller skapa om den med `peach init --force`."
+
+#, i18next-interpolation
+msgctxt "notInitialized"
+msgid "这台机器还没初始化过，先跑 `peach init`。"
+msgstr "Den här datorn har ännu inte initierats. Kör `peach init` först."
+
+#, i18next-interpolation
+msgctxt "serve.mdnsLoopback"
+msgid ""
+"mDNS 未发布：--host {{host}} 只允许本机访问，发布 peach.local 会指向一个连不上的地址。需要局域网访问就用 --host"
+" 0.0.0.0。"
+msgstr ""
+"mDNS publiceras inte. --host {{host}} tillåter bara lokal åtkomst, så "
+"peach.local skulle peka på en adress som inte kan nås. Använd --host 0.0.0.0"
+" för åtkomst från det lokala nätverket."
+
+#, i18next-interpolation
+msgctxt "serve.noAuthNotLoopback"
+msgid ""
+"拒绝启动：--no-auth 仅允许监听本机地址时使用，而 --host {{host}} 不是。\n"
+"在局域网地址上关掉登录，等于把整个馆藏和写接口交给同网段的任何设备。"
+msgstr ""
+"Starten avbryts. --no-auth är bara tillåtet när tjänsten lyssnar på en lokal adress, och --host {{host}} är inte en sådan adress.\n"
+"Om inloggningen stängs av på en adress i det lokala nätverket får alla enheter i nätverket åtkomst till hela samlingen och API:erna för skrivning."
+
+#, i18next-interpolation
+msgctxt "serve.noToken"
+msgid ""
+"拒绝启动：--host {{host}} 允许其他设备访问，而这台机器还没有访问口令。\n"
+"这样起服务，同网段的任何设备都能读整个馆藏并调用写接口。\n"
+"先跑 `peach token` 生成并查看口令（存在 {{path}}），再重新启动；只给本机用就改成 --host 127.0.0.1。"
+msgstr ""
+"Starten avbryts. --host {{host}} tillåter andra enheter att ansluta och datorn har ännu ingen åtkomsttoken.\n"
+"Om tjänsten startas så här kan alla enheter i nätverket läsa hela samlingen och anropa API:erna för skrivning.\n"
+"Kör `peach token` för att skapa och visa tokenen (lagras i {{path}}) och starta sedan igen. För enbart lokal användning väljer du --host 127.0.0.1."
+
+#, i18next-interpolation
+msgctxt "sync.disabled"
+msgid "数据库角色：disabled · replication.enabled = false，允许本机独立修改数据库"
+msgstr ""
+"Databasroll: avstängd · replication.enabled = false, den här enheten får "
+"ändra databasen på egen hand"
+
+#, i18next-interpolation
+msgctxt "sync.role"
+msgid "数据库角色：{{status}} · {{detail}}"
+msgstr "Databasroll: {{status}} · {{detail}}"
+
+#, i18next-interpolation
+msgctxt "sync.conflict"
+msgid "  服务转只读。请人工选定一份数据库：本地 {{local}}，共享 {{shared}}。"
+msgstr ""
+"  Tjänsten är skrivskyddad. Välj databas manuellt: lokal {{local}}, delad "
+"{{shared}}."
+
+#, i18next-interpolation
+msgctxt "sync.result"
+msgid "数据库同步：{{action}} · {{result}}"
+msgstr "Databassynkronisering: {{action}} · {{result}}"
+
+#, i18next-interpolation
+msgctxt "sync.pull"
+msgid "已从共享副本拉取"
+msgstr "Hämtade från den delade kopian"
+
+#, i18next-interpolation
+msgctxt "sync.push"
+msgid "已推送到共享副本"
+msgstr "Skickade till den delade kopian"
+
+#, i18next-interpolation
+msgctxt "sync.inSync"
+msgid "两侧已经一致"
+msgstr "Båda kopiorna stämmer redan överens"
+
+#, i18next-interpolation
+msgctxt "sync.takeOwnership"
+msgid "本机已成为唯一写入端"
+msgstr "Den här enheten är nu den enda primära datorn"
+
+#, i18next-interpolation
+msgctxt "migrate.notWriter"
+msgid "本机不能迁移账本：{{reason}}；请先在写入端迁移并同步"
+msgstr ""
+"Den här datorn kan inte migrera databasen: {{reason}}. Migrera först på den "
+"primära datorn och synkronisera sedan."
+
+#, i18next-interpolation
+msgctxt "status.missingDb"
+msgid "数据库不存在：{{path}}"
+msgstr "Databasen hittades inte: {{path}}"
+
+#, i18next-interpolation
+msgctxt "status.database"
+msgid "数据库 {{path}}"
+msgstr "Databas {{path}}"
+
+#, i18next-interpolation
+msgctxt "status.locationRow"
+msgid "  {{location}}{{count}} 条{{size}} TB"
+msgstr "  {{location}}{{count}} objekt{{size}} TB"
+
+#, i18next-interpolation
+msgctxt "status.total"
+msgid "合计"
+msgstr "Totalt"
+
+#, i18next-interpolation
+msgctxt "status.media"
+msgid ""
+"\n"
+"  媒介构成："
+msgstr ""
+"\n"
+"  Medietyper:"
+
+#, i18next-interpolation
+msgctxt "status.processing"
+msgid ""
+"\n"
+"  加工进度（本机视频 {{total}} 条）："
+msgstr ""
+"\n"
+"  Bearbetning ({{total}} lokala videor):"
+
+#, i18next-interpolation
+msgctxt "status.measure.duration"
+msgid "有时长 (ffprobe)"
+msgstr "Har varaktighet (ffprobe)"
+
+#, i18next-interpolation
+msgctxt "status.measure.snapshot"
+msgid "有九宫格"
+msgstr "Har kontaktark"
+
+#, i18next-interpolation
+msgctxt "status.measure.hash"
+msgid "有哈希"
+msgstr "Har hashvärde"
+
+#, i18next-interpolation
+msgctxt "status.measure.creator"
+msgid "有创作者归属"
+msgstr "Har skapare"
+
+#, i18next-interpolation
+msgctxt "status.measure.activity"
+msgid "有消费记录"
+msgstr "Har visningshistorik"
+
+#, i18next-interpolation
+msgctxt "status.context"
+msgid ""
+"\n"
+"  情境层："
+msgstr ""
+"\n"
+"  Sammanhang:"
+
+#, i18next-interpolation
+msgctxt "status.contextLength"
+msgid "时长档"
+msgstr "Längd"
+
+#, i18next-interpolation
+msgctxt "status.contextOrient"
+msgid "屏向"
+msgstr "Orientering"
+
+#, i18next-interpolation
+msgctxt "status.contextQuality"
+msgid "画质"
+msgstr "Kvalitet"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.landscape"
+msgid "横屏"
+msgstr "horisontell"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.long"
+msgid "长"
+msgstr "över 40 min"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.low"
+msgid "低画质"
+msgstr "låg"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.medium"
+msgid "中"
+msgstr "15–40 min"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.portrait"
+msgid "竖屏"
+msgstr "vertikal"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.quick"
+msgid "速食"
+msgstr "under 5 min"
+
+#, i18next-interpolation
+msgctxt "status.contextValue.short"
+msgid "短"
+msgstr "5–15 min"
+
+#, i18next-interpolation
+msgctxt "status.migrations"
+msgid ""
+"\n"
+"  迁移：共 {{total}} 个，待应用 {{pending}} 个"
+msgstr ""
+"\n"
+"  Migreringar: {{total}} totalt, {{pending}} väntande"
+
+#, i18next-interpolation
+msgctxt "status.sync"
+msgid "  同步：{{action}} · {{reason}}；写入端 {{writer}}"
+msgstr "  Synkronisering: {{action}} · {{reason}}; primär dator {{writer}}"
+
+#, i18next-interpolation
+msgctxt "status.writerLocal"
+msgid "本机"
+msgstr "den här enheten"
+
+#, i18next-interpolation
+msgctxt "status.writerUnknown"
+msgid "未确定"
+msgstr "okänd"
+
+#, i18next-interpolation
+msgctxt "mount.badFormat"
+msgid "--mount 要写成 来源ID=路径，收到：{{value}}"
+msgstr "--mount kräver STORAGE_ID=PATH, fick: {{value}}"
+
+#, i18next-interpolation
+msgctxt "mount.unknownSource"
+msgid "--mount 的来源 ID 未在 [media.locations] 声明：{{key}}（已知：{{known}}）"
+msgstr ""
+"Lagrings-ID för --mount är inte deklarerat i [media.locations]: {{key}} "
+"(kända: {{known}})"
+
+#, i18next-interpolation
+msgctxt "mount.noneDeclared"
+msgid "尚未声明媒体来源"
+msgstr "ingen lagring har deklarerats ännu"
+
+#, i18next-interpolation
+msgctxt "init.exists"
+msgid "设置文件已存在：{{path}}"
+msgstr "Inställningsfilen finns redan: {{path}}"
+
+#, i18next-interpolation
+msgctxt "init.forceHint"
+msgid "要重新生成就加 --force；它会覆盖这个文件，不动数据。"
+msgstr ""
+"Lägg till --force för att skapa om filen. Det skriver över filen och lämnar "
+"dina data orörda."
+
+#, i18next-interpolation
+msgctxt "init.forceHintInteractive"
+msgid "要重新生成就跑 `peach init --force`；它会覆盖这个文件，不动数据。"
+msgstr ""
+"Kör `peach init --force` för att skapa om filen. Det skriver över filen och "
+"lämnar dina data orörda."
+
+#, i18next-interpolation
+msgctxt "init.brokenNote"
+msgid "注意：{{error}}"
+msgstr "Obs! {{error}}"
+
+#, i18next-interpolation
+msgctxt "init.brokenRebuilt"
+msgid "新设置文件使用内建默认值和环境变量。旧文件中的自定义值未保留。"
+msgstr ""
+"Den nya inställningsfilen använder inbyggda standardvärden och "
+"miljövariabler. Anpassade värden från den gamla filen har inte behållits."
+
+#, i18next-interpolation
+msgctxt "init.brokenRepeat"
+msgid "旧文件里自定义过的坐标要在这次命令里用对应参数重新给一遍。"
+msgstr ""
+"Ange på nytt de inställningsvärden du anpassade i den gamla filen med "
+"motsvarande alternativ i det här kommandot."
+
+#, i18next-interpolation
+msgctxt "init.settingsFile"
+msgid "设置文件：{{path}}"
+msgstr "Inställningsfil: {{path}}"
+
+#, i18next-interpolation
+msgctxt "init.interviewIntro"
+msgid "首次运行问答：每一题直接回车就接受方括号里的默认值。"
+msgstr ""
+"Frågor vid första körningen: tryck på Enter för att godta standardvärdet "
+"inom hakparenteser."
+
+#, i18next-interpolation
+msgctxt "init.aborted"
+msgid "{{reason}}已退出，没有写任何文件。"
+msgstr "{{reason}} Avslutade utan att skriva några filer."
+
+#, i18next-interpolation
+msgctxt "init.dataRoot"
+msgid "Peach 数据目录：{{path}}"
+msgstr "Peachs datakatalog: {{path}}"
+
+#, i18next-interpolation
+msgctxt "init.scanSkipped"
+msgid "{{reason}}跳过扫描，之后可以跑 `peach scan local`。"
+msgstr ""
+"{{reason}} Genomsökningen hoppades över. Kör `peach scan local` senare."
+
+#, i18next-interpolation
+msgctxt "init.scanResult"
+msgid "  扫描结果：{{summary}}"
+msgstr "  Genomsökningsresultat: {{summary}}"
+
+#, i18next-interpolation
+msgctxt "scan.offline"
+msgid "{{location}}：挂载点离线，未扫描"
+msgstr ""
+"{{location}}: monteringspunkten är inte tillgänglig och genomsöktes inte"
+
+#, i18next-interpolation
+msgctxt "scan.unknownSource"
+msgid "✗ 未声明的来源 {{location}}；[media.locations] 里已知：{{known}}"
+msgstr ""
+"✗ Lagringen {{location}} är inte deklarerad. Kända i [media.locations]: "
+"{{known}}"
+
+#, i18next-interpolation
+msgctxt "scan.noneDeclared"
+msgid "（设置文件里一个都没有）"
+msgstr "(inga i inställningsfilen)"
+
+#, i18next-interpolation
+msgctxt "process.progress"
+msgid "{{stage}}：{{checked}}/{{total}}"
+msgstr "{{stage}}: {{checked}}/{{total}}"
+
+#, i18next-interpolation
+msgctxt "process.discovered"
+msgid "{{stage}}：已发现 {{count}} 个文件"
+msgstr "{{stage}}: hittade {{count}} filer"
+
+#, i18next-interpolation
+msgctxt "process.cancelled"
+msgid "任务已取消，已保存结果保留。"
+msgstr "Uppgiften avbröts. Sparade resultat finns kvar."
+
+#, i18next-interpolation
+msgctxt "process.followups"
+msgid "后继：声明 {{declared}} 条，入队 {{queued}} 条，已在排队 {{duplicates}} 条"
+msgstr ""
+"Uppföljningar: {{declared}} deklarerade, {{queued}} köade, {{duplicates}} "
+"redan köade"
+
+#, i18next-interpolation
+msgctxt "tree.dbExists"
+msgid "数据库已存在，跳过建库：{{path}}"
+msgstr "Databasen finns redan och skapades därför inte: {{path}}"
+
+#, i18next-interpolation
+msgctxt "tree.fromExistingHint"
+msgid "要为现有部署生成设置文件，用 `peach init --from-existing`。"
+msgstr ""
+"Använd `peach init --from-existing` för att skapa en inställningsfil för en "
+"befintlig installation."
+
+#, i18next-interpolation
+msgctxt "tree.database"
+msgid "数据库：{{path}}（已应用 {{count}} 个迁移）"
+msgstr "Databas: {{path}} ({{count}} migreringar tillämpade)"
+
+#, i18next-interpolation
+msgctxt "tree.ca"
+msgid "本机 CA：{{path}}"
+msgstr "Lokal certifikatutfärdare: {{path}}"
+
+#, i18next-interpolation
+msgctxt "tree.noCa"
+msgid "未生成本机 CA（{{error}}）。装好 openssl 后重跑 `peach init --force` 补上。"
+msgstr ""
+"Det lokala CA-certifikatet skapades inte ({{error}}). Installera openssl och"
+" kör `peach init --force` igen för att lägga till det."
+
+#, i18next-interpolation
+msgctxt "token.path"
+msgid "访问口令：{{path}}"
+msgstr "Åtkomsttoken: {{path}}"
+
+#, i18next-interpolation
+msgctxt "token.reused"
+msgid "（沿用已有的那份）"
+msgstr "(återanvänder befintlig)"
+
+#, i18next-interpolation
+msgctxt "token.lanHint"
+msgid "绑局域网地址的服务必须读得到它，`peach token` 看内容。"
+msgstr ""
+"Tjänster som är bundna till en adress i det lokala nätverket måste kunna "
+"läsa den. Visa den med `peach token`."
+
+#, i18next-interpolation
+msgctxt "token.file"
+msgid "口令文件：{{path}}"
+msgstr "Tokenfil: {{path}}"
+
+#, i18next-interpolation
+msgctxt "token.value"
+msgid "口令：{{token}}"
+msgstr "Token: {{token}}"
+
+#, i18next-interpolation
+msgctxt "token.relogin"
+msgid "已经登录过的浏览器要再登录一次；正在跑的服务要重启才会读到这份口令。"
+msgstr ""
+"Webbläsare som var inloggade måste logga in igen. Tjänster som körs läser in"
+" den här tokenen efter en omstart."
+
+#, i18next-interpolation
+msgctxt "token.shared"
+msgid "两台机器互取复核结果时发的是自己的口令，reader 要用和 writer 相同的这份文件。"
+msgstr ""
+"När två datorer hämtar varandras granskningsresultat skickar de sin egen "
+"token. Datorn som hämtar resultaten måste därför använda samma tokenfil som "
+"datorn som skrev dem."
+
+#, i18next-interpolation
+msgctxt "tunnel.state"
+msgid "状态：{{state}}"
+msgstr "Tillstånd: {{state}}"
+
+#, i18next-interpolation
+msgctxt "tunnel.url"
+msgid "地址：{{url}}"
+msgstr "Adress: {{url}}"
+
+#, i18next-interpolation
+msgctxt "tunnel.reason"
+msgid "原因：{{reason}}"
+msgstr "Orsak: {{reason}}"
+
+#, i18next-interpolation
+msgctxt "tunnel.public"
+msgid "公网入口：{{url}}"
+msgstr "Offentlig adress: {{url}}"
+
+#, i18next-interpolation
+msgctxt "tunnel.stopping"
+msgid "正在停止临时链接…"
+msgstr "Stoppar den tillfälliga länken…"
+
+#, i18next-interpolation
+msgctxt "blanks.header"
+msgid "未配置的项目（单机部署可留空）："
+msgstr ""
+"Ej konfigurerade inställningar (valfria vid installation på en enda enhet):"
+
+#, i18next-interpolation
+msgctxt "blanks.row"
+msgid "  {{field}} 留空 → {{effect}}；要填就重跑并加 {{flag}}"
+msgstr ""
+"  {{field}} är tomt → {{effect}}. Kör igen med {{flag}} för att ange det."
+
+#, i18next-interpolation
+msgctxt "blanks.writerOriginFlag"
+msgid "--writer-origin https://<writer 的地址>"
+msgstr "--writer-origin https://<den primära nodens adress>"
+
+#, i18next-interpolation
+msgctxt "blanks.writerOriginEffect"
+msgid "reader 不做复核镜像"
+msgstr "läsaren speglar inte granskningarna"
+
+#, i18next-interpolation
+msgctxt "blanks.smbHostFlag"
+msgid "--smb-host <writer 的主机名>"
+msgstr "--smb-host <den primära nodens värdnamn>"
+
+#, i18next-interpolation
+msgctxt "blanks.smbUserFlag"
+msgid "--smb-user <钥匙串里的账号>"
+msgstr "--smb-user <konto i nyckelringen>"
+
+#, i18next-interpolation
+msgctxt "blanks.noSharedMount"
+msgid "不挂载共享传输点"
+msgstr "den delade överföringspunkten är inte monterad"
+
+#, i18next-interpolation
+msgctxt "blanks.mounts"
+msgid ""
+"  [media.mounts] 为空 → 无法读取媒体来源的目录；可用 --mount <媒体来源ID>=<媒体目录> "
+"指定目录（已知来源：{{known}}）"
+msgstr ""
+"  [media.mounts] är tomt → mediekällornas kataloger kan inte läsas. Ange dem"
+" med --mount <STORAGE_ID>=<MEDIA_DIR> (kända källor: {{known}})"
+
+#, i18next-interpolation
+msgctxt "next.header"
+msgid ""
+"\n"
+"下一步："
+msgstr ""
+"\n"
+"Nästa steg:"
+
+#, i18next-interpolation
+msgctxt "next.existing1"
+msgid "  1. 核对设置文件中的 [media.mounts] 和 [replication]。"
+msgstr ""
+"  1. Granska inställningsfilen, särskilt [media.mounts] och [replication]."
+
+#, i18next-interpolation
+msgctxt "next.existing2"
+msgid "  2. 重启服务让它生效。这一步之前，运行行为和现在完全一样。"
+msgstr ""
+"  2. Starta om tjänsten för att tillämpa ändringarna. Fram till dess ändras "
+"inget."
+
+#, i18next-interpolation
+msgctxt "next.existing3"
+msgid "  3. `peach token` 取口令：绑局域网地址的服务读不到它就起不来，已经在用的设备也要重新登录一次。"
+msgstr ""
+"  3. Hämta tokenen med `peach token`. Tjänster som är bundna till en adress "
+"i det lokala nätverket startar inte utan den, och enheter som redan används "
+"måste logga in igen."
+
+#, i18next-interpolation
+msgctxt "next.open"
+msgid "  2. 浏览器打开 http://127.0.0.1:{{port}}/ 确认页面可用。"
+msgstr ""
+"  2. Öppna http://127.0.0.1:{{port}}/ i en webbläsare för att kontrollera "
+"att sidan fungerar."
+
+#, i18next-interpolation
+msgctxt "next.lanLoopback"
+msgid "  3. 要在局域网访问就改 --host 0.0.0.0，并把本机 CA 装进各设备的信任列表。访问密码为可选项，在配置页设置。"
+msgstr ""
+"  3. För åtkomst från det lokala nätverket använder du --host 0.0.0.0 och "
+"installerar det lokala CA-certifikatet på varje enhet. Du kan ange ett "
+"åtkomstlösenord på konfigurationssidan."
+
+#, i18next-interpolation
+msgctxt "next.lan"
+msgid "  3. 局域网设备要装本机 CA。访问密码为可选项，在配置页设置。"
+msgstr ""
+"  3. Enheter i det lokala nätverket behöver ha det lokala CA-certifikatet "
+"installerat. Du kan ange ett åtkomstlösenord på konfigurationssidan."
+
+#, i18next-interpolation
+msgctxt "sources.intro"
+msgid "检查来源页面与图片 CDN；连通不代表作品资料或登录会话已验证。"
+msgstr ""
+"Kontrollerar källsidor och bild-CDN:er. Att de går att nå innebär inte att "
+"metadata eller inloggningssessioner har verifierats."
+
+#, i18next-interpolation
+msgctxt "help.localImage"
+msgid "读取单张配套图片"
+msgstr "Läs en tillhörande bild"
+
+#, i18next-interpolation
+msgctxt "help.mediaRead"
+msgid "限时读取媒体目录与配套文件"
+msgstr "Läs en mediekatalog och tillhörande filer med en tidsgräns"
+
+#, i18next-interpolation
+msgctxt "help.init"
+msgid "首次运行：不带参数在终端里问答；带任何参数或 --no-input 走非交互"
+msgstr ""
+"Första körningen: utan argument ställs frågor i terminalen. Med något "
+"argument eller --no-input körs kommandot utan frågor."
+
+#, i18next-interpolation
+msgctxt "help.noInput"
+msgid "不进入问答，按参数与内建默认直接生成"
+msgstr ""
+"Hoppa över frågorna och generera från alternativen och de inbyggda "
+"standardvärdena"
+
+#, i18next-interpolation
+msgctxt "help.dataRoot"
+msgid "Peach 数据目录；默认沿用当前发现结果"
+msgstr ""
+"Peachs datakatalog. Som standard används den katalog som redan har hittats."
+
+#, i18next-interpolation
+msgctxt "help.fromExisting"
+msgid "只为已在运行的部署生成设置文件，不建目录、不建库"
+msgstr ""
+"Skapa bara en inställningsfil för en installation som körs. Skapa inga "
+"kataloger eller någon databas."
+
+#, i18next-interpolation
+msgctxt "help.force"
+msgid "覆盖已存在的设置文件"
+msgstr "Skriv över en befintlig inställningsfil"
+
+#, i18next-interpolation
+msgctxt "help.host"
+msgid "服务监听地址"
+msgstr "Adress som tjänsten lyssnar på"
+
+#, i18next-interpolation
+msgctxt "help.port"
+msgid "服务端口"
+msgstr "Tjänsteport"
+
+#, i18next-interpolation
+msgctxt "help.mdnsName"
+msgid "本机在局域网发布的名字（<name>.local）"
+msgstr "Namnet som datorn publicerar i det lokala nätverket (<name>.local)"
+
+#, i18next-interpolation
+msgctxt "help.writerOrigin"
+msgid "reader 复核镜像要读的 writer 源"
+msgstr ""
+"Adressen till den primära nod som den läsande noden hämtar "
+"granskningsresultat från"
+
+#, i18next-interpolation
+msgctxt "help.writerProxy"
+msgid "只对 writer 源生效的 HTTP 代理"
+msgstr "HTTP-proxy som endast används för den primära nodens adress"
+
+#, i18next-interpolation
+msgctxt "help.sharedRoot"
+msgid "ledger 复制的共享传输点"
+msgstr "Delad överföringspunkt för replikering av databasen"
+
+#, i18next-interpolation
+msgctxt "help.smbHost"
+msgid "共享传输点所在主机"
+msgstr "Värd för den delade överföringspunkten"
+
+#, i18next-interpolation
+msgctxt "help.smbShare"
+msgid "共享名"
+msgstr "Namn på utdelningen"
+
+#, i18next-interpolation
+msgctxt "help.smbUser"
+msgid "挂载共享用的账号"
+msgstr "Konto som används för att montera utdelningen"
+
+#, i18next-interpolation
+msgctxt "help.mountMetavar"
+msgid "来源ID=路径"
+msgstr "STORAGE_ID=PATH"
+
+#, i18next-interpolation
+msgctxt "help.mount"
+msgid "媒体来源 ID 与本机媒体目录的对应关系，例如 local=/mnt/media；可重复指定"
+msgstr ""
+"Koppla en mediekällas ID till en lokal mediekatalog, till exempel "
+"local=/mnt/media. Kan anges flera gånger."
+
+#, i18next-interpolation
+msgctxt "help.setup"
+msgid "只提供首次运行表单：忽略发现到的 Peach 数据目录，也不要口令"
+msgstr ""
+"Visa bara formuläret för första körningen. Ignorera den hittade "
+"datakatalogen för Peach och kräv ingen åtkomsttoken."
+
+#, i18next-interpolation
+msgctxt "help.noAuth"
+msgid "跳过登录页；仅允许本机访问时可用，不读取或修改口令文件"
+msgstr ""
+"Hoppa över inloggningssidan. Tillåts bara för lokal åtkomst. Tokenfilen "
+"läses eller ändras aldrig."
+
+#, i18next-interpolation
+msgctxt "help.scan"
+msgid "扫描一个媒体来源的目录，将文件信息保存到数据库"
+msgstr ""
+"Genomsök katalogerna för en lagring och spara filuppgifter i databasen"
+
+#, i18next-interpolation
+msgctxt "help.scanLocation"
+msgid "来源 ID（asset.location），要在 [media.locations] 里声明过"
+msgstr "Lagrings-ID (asset.location), deklarerat i [media.locations]"
+
+#, i18next-interpolation
+msgctxt "help.scanRoot"
+msgid "要扫描的媒体目录；省略时读取该来源的配置（非 Windows 系统使用 [media.mounts]）"
+msgstr ""
+"Mediekatalog att genomsöka. Om den utelämnas används mediekällans "
+"konfiguration ([media.mounts] utanför Windows)."
+
+#, i18next-interpolation
+msgctxt "help.process"
+msgid "扫描文件并补全馆藏资料"
+msgstr "Genomsök filer och fyll i samlingens metadata"
+
+#, i18next-interpolation
+msgctxt "help.token"
+msgid "查看局域网访问口令，没有就生成一份"
+msgstr "Visa åtkomsttokenen för det lokala nätverket och skapa en vid behov"
+
+#, i18next-interpolation
+msgctxt "help.rotate"
+msgid "换一个新口令，已签发的 cookie 立即失效"
+msgstr ""
+"Byt åtkomsttoken. Tidigare utfärdade sessionskakor blir omedelbart ogiltiga"
+
+#, i18next-interpolation
+msgctxt "help.tunnel"
+msgid "运行或查看 Cloudflare Tunnel（默认要求已设置访问密码）"
+msgstr ""
+"Kör eller inspektera Cloudflare Tunnel (ett åtkomstlösenord måste som "
+"standard vara angivet)"
+
+#, i18next-interpolation
+msgctxt "help.httpsPort"
+msgid "源码服务的实际 HTTPS 端口（macOS 默认 8443，其他平台默认 443）"
+msgstr ""
+"Den faktiska HTTPS-porten för ursprungsinstallationen (standard 8443 på "
+"macOS, 443 på övriga plattformar)"
+
+#, i18next-interpolation
+msgctxt "help.checkSources"
+msgid "安装后有界检测外部资料源与图片 CDN，不读取影片"
+msgstr ""
+"Kontrollera externa metadatakällor och bild-CDN:er med en tidsgräns efter "
+"installationen, utan att läsa videor"
+
+#, i18next-interpolation
+msgctxt "help.source"
+msgid "只检查指定来源 ID；可重复指定，默认检查全部资料源"
+msgstr ""
+"Kontrollera bara detta käll-ID. Kan anges flera gånger. Som standard "
+"kontrolleras alla metadatakällor."
+
+#, i18next-interpolation
+msgctxt "help.sourcesJson"
+msgid "输出不含凭据的 JSON 结果"
+msgstr "Skriv ut JSON-resultat utan autentiseringsuppgifter"
+
+#, i18next-interpolation
+msgctxt "help.doctor"
+msgid "逐项诊断本机配置、数据库、工具与挂载，不执行修复"
+msgstr ""
+"Diagnostisera konfiguration, databas, verktyg och monteringspunkter var för "
+"sig utan att reparera något"
+
+#, i18next-interpolation
+msgctxt "help.doctorJson"
+msgid "输出脱敏 JSON 报告"
+msgstr "Skriv ut en maskerad JSON-rapport"
+
+#, i18next-interpolation
+msgctxt "help.doctorHost"
+msgid "诊断指定的服务监听地址"
+msgstr "Diagnostisera adressen som tjänsten lyssnar på"
+
+#, i18next-interpolation
+msgctxt "help.doctorPort"
+msgid "诊断指定的服务端口"
+msgstr "Diagnostisera tjänstens port"
+
+#, i18next-interpolation
+msgctxt "help.doctorStartupDiagnostics"
+msgid "查看启动诊断，或由脚本要求保留下次记录"
+msgstr "Läs startdiagnostik eller spara nästa rapport för ett skript"
+
+#, i18next-interpolation
+msgctxt "help.aiConfigure"
+msgid "保存 AI 接入，输入时隐藏 API 密钥"
+msgstr "Spara en AI-anslutning med dold inmatning av API-nyckeln"
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.manage"
+msgid "管理本实例的 ChatGPT 订阅"
+msgstr "Hantera ChatGPT-prenumerationen på den här instansen"
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.disconnected"
+msgid "已断开订阅并撤销授权。"
+msgstr "Prenumerationen kopplades från och behörigheten återkallades."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.localDisconnect"
+msgid "已移除本实例连接。未取得 OpenAI 撤销确认。"
+msgstr ""
+"Anslutningen togs bort från den här instansen. Återkallandet hos OpenAI "
+"kunde inte bekräftas."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.shareFlag"
+msgid "免登录时允许局域网设备使用本次授权的 ChatGPT 额度"
+msgstr ""
+"Tillåt enheter i det lokala nätverket att använda den här ChatGPT-planen när"
+" Peach är öppet utan lösenord"
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.shareOn"
+msgid "已允许局域网设备在免登录模式使用此订阅。"
+msgstr ""
+"Enheter i det lokala nätverket kan nu använda planen utan att logga in i "
+"Peach."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.shareOff"
+msgid "已关闭免登录设备的订阅访问。"
+msgstr "Åtkomst till planen för enheter utan inloggning är avstängd."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.shareFailed"
+msgid "无法更改共享设置。请检查当前实例的订阅连接。"
+msgstr ""
+"Det gick inte att ändra delningen. Kontrollera prenumerationsanslutningen på"
+" den här instansen."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.help"
+msgid "通过 SSH 为 Peach 容器迁入一次新的 ChatGPT 授权"
+msgstr "Godkänn en ny ChatGPT-session för en Peach-container via SSH"
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.sshHost"
+msgid "NAS 的 SSH 地址或已配置的主机别名"
+msgstr "SSH-mål eller konfigurerat värdalias"
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.container"
+msgid "正在运行的 Peach 容器名"
+msgstr "Namnet på Peach-containern som körs"
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.saved"
+msgid "迁移完成。请刷新 NAS 的「AI 接入」。"
+msgstr "Överföringen är klar. Uppdatera AI-anslutningarna på NAS-enheten."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.destination"
+msgid "请输入有效的 SSH 地址和容器名。"
+msgstr "Ange ett giltigt SSH-mål och containernamn."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.alreadyConfigured"
+msgid "NAS 已有 ChatGPT 注册，请先在「AI 接入」断开原连接。"
+msgstr ""
+"NAS-enheten har redan en ChatGPT-registrering. Koppla från den under AI-"
+"anslutningar innan du ersätter den."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.expired"
+msgid "授权已过期，请重新发起迁移。"
+msgstr "Auktoriseringen har löpt ut. Starta en ny överföring."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.permission_required"
+msgid "迁移会话需要先同意使用 ChatGPT 订阅额度。"
+msgstr "Bevilja åtkomst till ChatGPT-planen innan du överför sessionen."
+
+#, i18next-interpolation
+msgctxt "chatgptTransfer.failed"
+msgid "迁移失败，请检查 SSH 连接、Docker 权限和授权结果。"
+msgstr ""
+"Överföringen misslyckades. Kontrollera SSH-anslutningen, Docker-"
+"behörigheterna och resultatet av godkännandet."
+
+#, i18next-interpolation
+msgctxt "aiConfigure.provider"
+msgid "内置服务商 ID、custom 或现有自定义连接 ID"
+msgstr ""
+"Inbyggt leverantörs-ID, custom eller ett befintligt ID för en anpassad "
+"anslutning"
+
+#, i18next-interpolation
+msgctxt "aiConfigure.model"
+msgid "模型 ID"
+msgstr "Modell-ID"
+
+#, i18next-interpolation
+msgctxt "aiConfigure.baseUrl"
+msgid "API 基地址"
+msgstr "API:ets bas-URL"
+
+#, i18next-interpolation
+msgctxt "aiConfigure.protocol"
+msgid "自定义连接的 API 协议"
+msgstr "API-protokoll för en anpassad anslutning"
+
+#, i18next-interpolation
+msgctxt "aiConfigure.label"
+msgid "自定义连接的显示名称"
+msgstr "Visningsnamn för en anpassad anslutning"
+
+#, i18next-interpolation
+msgctxt "aiConfigure.prompt"
+msgid "AI API 密钥（隐藏输入）："
+msgstr "AI-API-nyckel (dold):"
+
+#, i18next-interpolation
+msgctxt "aiConfigure.terminal"
+msgid "请打开交互终端，在隐藏输入时输入密钥。"
+msgstr "Öppna en interaktiv terminal för att ange nyckeln utan att den visas."
+
+#, i18next-interpolation
+msgctxt "aiConfigure.cancelled"
+msgid "未输入密钥，连接未保存。"
+msgstr "Ingen nyckel angavs. Anslutningen sparades inte."
+
+#, i18next-interpolation
+msgctxt "aiConfigure.saveFailed"
+msgid "无法保存连接，请检查 Peach 数据目录的写入权限。"
+msgstr ""
+"Anslutningen kunde inte sparas. Kontrollera skrivbehörigheten till Peachs "
+"datakatalog."
+
+#, i18next-interpolation
+msgctxt "aiConfigure.saved"
+msgid "AI 接入已保存，可到设置中的「AI 接入」测试连接。"
+msgstr ""
+"AI-anslutningen sparades. Öppna AI-anslutningar i Inställningar för att "
+"testa den."
+
+#, i18next-interpolation
+msgctxt "server.description"
+msgid "运行通过浏览器管理的 Peach 服务"
+msgstr "Kör Peach-tjänsten som hanteras från webbläsaren"
+
+#, i18next-interpolation
+msgctxt "server.accessIgnored"
+msgid "已有访问设置，忽略 {{env}}；要改访问密码请到配置页「网络与访问」。"
+msgstr ""
+"Åtkomsten är redan konfigurerad. {{env}} ignoreras. Ändra åtkomstlösenordet "
+"i Inställningar under Nätverk och åtkomst."
+
+#, i18next-interpolation
+msgctxt "server.accessRejected"
+msgid "{{env}} 未采用：{{error}}。浏览器打开 Peach 后会进入访问设置。"
+msgstr ""
+"{{env}} användes inte: {{error}}. När du öppnar Peach i en webbläsare kommer"
+" du till åtkomstinställningarna."
+
+#, i18next-interpolation
+msgctxt "server.accessWriteFailed"
+msgid "{{env}} 未能写入：{{error}}"
+msgstr "{{env}} kunde inte sparas: {{error}}"
+
+#, i18next-interpolation
+msgctxt "server.accessSet"
+msgid "已按 {{env}} 设置访问密码。"
+msgstr "Åtkomstlösenordet angavs från {{env}}."
+
+#, i18next-interpolation
+msgctxt "server.processFailed"
+msgid "资料处理失败，退出码 {{code}}"
+msgstr "Biblioteksbearbetningen misslyckades med avslutningskod {{code}}"
+
+#, i18next-interpolation
+msgctxt "server.updateTokenFailed"
+msgid "一键更新令牌未能生成：{{error}}"
+msgstr "Tokenen för uppdatering med ett klick kunde inte skapas: {{error}}"
+
+#, i18next-interpolation
+msgctxt "server.listening"
+msgid "Peach 服务监听：{{host}}:{{port}}。容器外部访问地址以宿主机端口映射为准。"
+msgstr ""
+"Peach lyssnar på {{host}}:{{port}}. Åtkomst utanför containern följer "
+"värdens portmappning."
+
+#, i18next-interpolation
+msgctxt "server.firstSetup"
+msgid "首次设置：从部署机器或局域网的浏览器打开 Peach，按页面完成设置。"
+msgstr ""
+"Första konfigurationen: öppna Peach i en webbläsare på värden eller i det "
+"lokala nätverket och följ anvisningarna på sidan."
+
+#, i18next-interpolation
+msgctxt "server.firstOpen"
+msgid "首次打开：从部署机器或局域网的浏览器打开 Peach，设置访问密码或选择免登录。"
+msgstr ""
+"Första öppningen: öppna Peach i en webbläsare på värden eller i det lokala "
+"nätverket och ange sedan ett åtkomstlösenord eller stäng av inloggningen."
+
+#, i18next-interpolation
+msgctxt "server.firstSignIn"
+msgid "首次登录：在运行 Peach 的环境中执行 peach token 查看口令，登录后设置访问密码。"
+msgstr ""
+"Första inloggningen: kör peach token där Peach körs för att visa "
+"åtkomsttokenen. Ange sedan ett åtkomstlösenord när du har loggat in."
+
+#, i18next-interpolation
+msgctxt "server.lanAccess"
+msgid "NAS / 局域网访问：Compose 的 PEACH_BIND 应为宿主机局域网 IP；127.0.0.1 只允许宿主机访问。"
+msgstr ""
+"Åtkomst från NAS eller lokalt nätverk: ange värdens IP-adress i det lokala "
+"nätverket som PEACH_BIND i Compose. 127.0.0.1 tillåter bara värden."
+
+#, i18next-interpolation
+msgctxt "trayCommand.description"
+msgid "启动 Peach 托盘（macOS 上是菜单栏项）并接管本机服务；通常不带参数直接运行。"
+msgstr ""
+"Starta Peachs ikon i systemfältet (menyraden på macOS) och hantera tjänster "
+"på den här enheten. Körs vanligtvis utan argument."
+
+#, i18next-interpolation
+msgctxt "trayCommand.silent"
+msgid "启动后仅显示托盘"
+msgstr "Visa bara ikonen i systemfältet efter start"
+
+#, i18next-interpolation
+msgctxt "trayCommand.show"
+msgid "启动后打开浏览器"
+msgstr "Öppna webbläsaren efter start"
+
+#, i18next-interpolation
+msgctxt "nasSetup.description"
+msgid "生成可导入 NAS 容器管理器的 Compose；不连接 Docker，不启动或覆盖已有部署。"
+msgstr ""
+"Generera en Compose-fil för en containerhanterare på en NAS. Kommandot "
+"kontaktar inte Docker och startar eller skriver inte över någon befintlig "
+"installation."
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.bind"
+msgid "NAS 的局域网 IP"
+msgstr "IP-adress för NAS-enheten i det lokala nätverket"
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.media"
+msgid "宿主机上已有的媒体目录，容器里是只读的 /media"
+msgstr ""
+"Befintlig mediekatalog på värden. /media är skrivskyddad inuti containern."
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.hostname"
+msgid "重建容器后保持这个名称，任务仍归同一执行端"
+msgstr ""
+"Behåll namnet så att uppgifterna stannar hos samma arbetsnod när containern "
+"återskapas."
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.uid"
+msgid "运行 Peach 的数字 UID，默认 1000，用于沿用 NAS 共享目录的权限"
+msgstr ""
+"Numeriskt användar-ID (UID) som Peach körs med. Standardvärdet är 1000. "
+"Använd det för att behålla behörigheterna till NAS-delningen."
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.gid"
+msgid "运行 Peach 的数字 GID，默认 1000"
+msgstr "Numeriskt grupp-ID (GID) som Peach körs med. Standardvärdet är 1000."
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.prepareRender"
+msgid "渲染节点权限为 0600 时由容器入口把它交给服务的组；不修改宿主机节点"
+msgstr ""
+"Om enhetsnoden för rendering har läget 0600 tilldelar containerns "
+"startskript den till tjänstens grupp. Enhetsnoden på värden ändras inte."
+
+#, i18next-interpolation
+msgctxt "nasSetup.help.output"
+msgid "保存为新文件，文件已存在时拒绝覆盖；默认写到标准输出"
+msgstr ""
+"Spara i en ny fil och vägra skriva över en befintlig fil. Som standard "
+"skrivs resultatet till standardutmatningen."
