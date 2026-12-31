@@ -6,7 +6,7 @@ rules={
 89:[('som är signerad med en JAR-signatur och en GPG-signatur och listar','som är signerad med både en JAR-signatur och en GPG-signatur. Den listar')],
 93:[('Indexformatet för v1-förråd','Förrådsindexet i v1-format')],
 101:[('Signerindex','Index över signerare')],
-102:[('den officiella <tt>f-droid.org</tt>-signeraren','den officiella signaturen från <tt>f-droid.org</tt>')],
+102:[('den officiella <tt>f-droid.org</tt>-signeraren','den officiella signeraren för <tt>f-droid.org</tt>')],
 108:[('Apparnas byggmetadata','Byggmetadata för appar')],
 118:[('Båda tillhandahåller en enda stor JSON-logg','Vart och ett tillhandahåller en stor JSON-logg')],
 123:[('bygger om de officiella utgåvorna','återskapar de officiella utgåvorna genom att bygga dem på nytt')],
