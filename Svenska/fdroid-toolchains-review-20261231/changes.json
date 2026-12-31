@@ -1,0 +1,50 @@
+[
+  {
+    "index": 1536,
+    "source": "While we understand that developers build and test during their normal workflow, please upload release APKs built after tagging, from a clean tree at the actual tagged commit (i.e. without local changes or remaining artefacts from previous builds). Only in exceptional cases, when you cannot do this, should `vcsInfo` be disabled (as this might otherwise cause problems), which can be done as follows:",
+    "before": "Vi förstår att utvecklare bygger och testar under det vanliga arbetet, men ladda upp utgåve-APK-filer som byggts efter taggningen, från ett rent arbetsområde vid den taggade incheckningen, utan lokala ändringar eller kvarvarande filer från tidigare byggen. Stäng bara i undantagsfall av `vcsInfo` när det inte går att göra så, eftersom informationen annars kan orsaka problem. Det gör du så här:",
+    "after": "Vi förstår att utvecklare bygger och testar under det vanliga arbetet, men ladda upp APK-filer för utgåvor som byggts efter taggningen, från ett rent arbetsträd vid den taggade incheckningen, utan lokala ändringar eller kvarvarande filer från tidigare byggen. Stäng bara i undantagsfall av `vcsInfo` när det inte går att göra så, eftersom informationen annars kan orsaka problem. Det gör du så här:"
+  },
+  {
+    "index": 1541,
+    "source": "Mismatched Toolchains",
+    "before": "Verktygskedjor som skiljer sig åt",
+    "after": "Olika verktygskedjor"
+  },
+  {
+    "index": 1543,
+    "source": "The APK diff will have entries in the `classes.dex` files like this, e.g. Java 17 vs Java 11:",
+    "before": "Jämförelsen av APK-filerna visar poster i `classes.dex`-filerna som dessa, exempelvis för Java 17 jämfört med Java 11:",
+    "after": "Jämförelsen av APK-filerna visar poster i `classes.dex`-filerna som i de här exemplen, för Java 17 jämfört med Java 11:"
+  },
+  {
+    "index": 1549,
+    "source": "Or like this, e.g. Java 17 vs Java 21:",
+    "before": "Eller så här, exempelvis för Java 17 jämfört med Java 21",
+    "after": "Eller så här, exempelvis för Java 17 jämfört med Java 21:"
+  },
+  {
+    "index": 1555,
+    "source": "Different NDK versions also produce different binaries. Generally this can be recognized via the metadata, e.g. LLD version, in the native libs. However, since NDK r26d a weird behaviour is observed that sometimes only the `.shstrtab` sections in ELF of the native libs are changed when NDK is installed. The native libs may be built along with the app or fetched from maven repo. If AGP finds that the NDK is installed, it will use NDK to strip the native lib but in fact it only messes up the `.shstrtab` section of the native lib. The NDK setup needs to be checked carefully to ensure it matches upstream setup, including the NDK version and if it's used by AGP.",
+    "before": "Olika NDK-versioner ger också olika binärfiler. Det går vanligtvis att se via metadata, exempelvis LLD-versionen, i de inbyggda biblioteken. Sedan NDK r26d har dock ett märkligt beteende observerats. Ibland ändras bara `.shstrtab`-avsnitten i bibliotekens ELF-filer när NDK är installerat. Biblioteken kan byggas tillsammans med appen eller hämtas från ett Maven-förråd. Om AGP hittar en installerad NDK använder det NDK för att rensa biblioteket, men i praktiken ändras bara `.shstrtab`-avsnittet. Kontrollera noga att NDK-konfigurationen motsvarar originalutvecklarens, inklusive NDK-versionen och om AGP använder den.",
+    "after": "Olika NDK-versioner ger också olika binärfiler. Det går vanligtvis att se via metadata, exempelvis LLD-versionen, i de nativa biblioteken. Sedan NDK r26d har dock ett märkligt beteende observerats. Ibland ändras bara `.shstrtab`-avsnitten i bibliotekens ELF-filer när NDK är installerat. Biblioteken kan byggas tillsammans med appen eller hämtas från ett Maven-förråd. Om AGP hittar en installerad NDK använder det NDK för att rensa biblioteket, men i praktiken ändras bara `.shstrtab`-avsnittet. Kontrollera noga att NDK-konfigurationen motsvarar originalutvecklarens, inklusive NDK-versionen och om AGP använder den."
+  },
+  {
+    "index": 1566,
+    "source": "Native libraries may be built with various tools and languages. Though they suffer from similar reproducible build issues, the methods for fixing them are different. Some known solutions are listed below:",
+    "before": "Bibliotek med maskinkod kan byggas med olika verktyg och språk. De kan ha liknande problem med reproducerbara byggen, men metoderna för att rätta dem skiljer sig åt. Nedan finns några kända lösningar.",
+    "after": "Nativa bibliotek kan byggas med olika verktyg och språk. De kan ha liknande problem med reproducerbara byggen, men metoderna för att rätta dem skiljer sig åt. Nedan finns några kända lösningar."
+  },
+  {
+    "index": 1568,
+    "source": "`LOCAL_CFLAGS += <compiler args>` and `LOCAL_LDFLAGS += -Wl,<linker args>` can be added to `Android.mk` files or to\n`build.gradle`/`build.gradle.kts`:\n",
+    "before": "Du kan lägga till `LOCAL_CFLAGS += <compiler args>` och `LOCAL_LDFLAGS += -Wl,<linker args>`\ni `Android.mk` -filer eller i `build.gradle` /`build.gradle.kts`:\n",
+    "after": "Du kan lägga till `LOCAL_CFLAGS += <compiler args>` och `LOCAL_LDFLAGS += -Wl,<linker args>`\ni `Android.mk`-filer eller i `build.gradle`/`build.gradle.kts`:\n"
+  },
+  {
+    "index": 1575,
+    "source": "And this can also be used to change the behavior of libs from pub for Flutter apps, e.g. for `jni` pub:",
+    "before": "Det här kan också användas för att ändra beteendet hos bibliotek från pub för Flutter-appar, exempelvis för `jni`-paketet från pub:",
+    "after": "Det här kan också användas för att ändra beteendet hos Flutter-appars bibliotek från pub, exempelvis för `jni`-paketet från pub:"
+  }
+]
