@@ -1,0 +1,267 @@
+0|Enkel provtagningsplan
+1|Bedöm attributplan
+2|Multipel provtagningsplan
+3|Bedöm provtagningsplan
+4|Partistorlek (N)
+5|Stickprovsstorlek (n)
+6|k
+7|Standardavvikelse (historisk) känd
+8|Bedöm variabelplan
+9|*Bayesiansk tillståndsrymdsprovtagning* utför acceptansprovtagning med en bayesiansk tillståndsrymdsmodell för andelen defekta över flera partier.
+10|Datakrav
+11|Använd en rad per parti. Raderna sorteras efter partinummer och det aktuella partiet är det med högst nummer. Dubbla partinummer avvisas. Om fler enheter från samma parti inspekteras ska du uppdatera befintlig stickprovsstorlek och antal defekta i stället för att lägga till en ny rad med ackumulerad inspektion.
+12|Partinumren avgör endast ordningen: Avståndet mellan dem ändrar inte variansen för tillståndsövergången. Partier numrerade 1, 2, 3 och 1, 10, 100 har samma modellövergångar om övriga data är identiska.
+13|Antal defekta, stickprovsstorlek och partistorlek måste vara finita, icke-negativa heltal med antal defekta ≤ stickprovsstorlek ≤ partistorlek. Bråktal avvisas i stället för att trunkeras. Antalen måste vara mindre än 2 147 483 647 för att rymmas i heltalsindexeringen. Noll inspekterade enheter, noll observerade defekta, enbart defekta inspekterade enheter och fullständig inspektion stöds. Ett parti med storleken noll tillåts endast med noll inspekterade enheter och noll observerade defekta. Det har fortfarande en plats i tillståndssekvensen. Ett enda parti stöds utan prediktor.
+14|Alla tilldelade kolumner måste vara kompletta. Ett saknat eller icke-finit värde i partinummer, antal defekta, stickprovsstorlek, partistorlek eller en tilldelad kovariat stoppar analysen med ett fel som anger fältet. Inget acceptansbeslut tas fram. Partier tas inte bort automatiskt och saknade värden imputeras inte eller behandlas som noll. För ett helt oinspekterat parti anger du stickprovsstorlek = 0 och antal defekta = 0. Ersätt inte ett okänt antal från ett inspekterat stickprov med noll.
+15|Med kovariater krävs minst två partier och varje vald kovariat måste innehålla varierande, finita numeriska värden. Varje kovariat centreras kring sitt eget medelvärde och divideras med sin egen standardavvikelse beräknad från alla angivna rader, utan viktning efter stickprovsstorlek. När partier läggs till kan skalningen och därmed innebörden av en effekt per standardavvikelse ändras. Modellavsnittet förklarar koefficienterna och deras priorfördelningar.
+16|Analysen avvisar linjärt beroende kovariater, till exempel dubblerade variabler eller en variabel som efter centrering är en exakt linjärkombination av de andra. Ta bort överflödiga kovariater före anpassningen. Starkt korrelerade kovariater kan ändå vara svåra att skilja åt, liksom tidsberoende kovariater och förändringar i den latenta basnivån. Använd ett litet antal sakligt motiverade kovariater för korta serier.
+17|Uppdatera data och anpassa på nytt
+18|Varje anpassning använder alla angivna partier gemensamt. Om fler enheter från det aktuella partiet inspekteras uppdaterar du dess ackumulerade stickprovsstorlek och antal defekta på befintlig rad och kör analysen igen. Lägg bara till en rad för ett nytt parti. Gränssnittet inspekterar inte enheter automatiskt och kör ingen slinga med valfritt stopp efter varje enhet.
+19|Ändringar i angivna data, kovariattilldelningar, priorfördelningar eller MCMC-inställningar kräver en ny anpassning av serien. Ändringar i kvalitetsgränser, beslutströsklar eller visade utdata återanvänder posteriora stickprov och ändrar inte modellens posteriorfördelning.
+20|Utdata
+21|- **Posterior sammanfattning (aktuellt parti)**: observerade defekta, posterior prediktiv sammanfattning och acceptansbeslut. En beslutsspecifik kommentar förklarar förslaget utifrån valda sannolikhetströsklar. De beräknade sannolikheterna finns kvar i tabellen.\n- **Prediktorkoefficienter** (visas automatiskt när kovariater ingår): posterior medelvärde, median och 95-procentigt trovärdighetsintervall med lika stora svansar (2,5:e och 97,5:e percentilen) för varje koefficient. Dessa beskriver ändringen i logoddset för en defekt per standardavvikelses ökning av kovariatet, med latent basnivå och övriga kovariater konstanta.
+22|Beslutsregel
+23|AQL och RQL är **andelar** defekta och anges mellan 0 och 1. En AQL på 0,025 motsvarar till exempel 25 defekta i ett parti med 1 000 enheter. Låt %1 vara det totala antalet defekta i aktuellt parti, %2 dess storlek och %3 alla angivna observationer. Beslutet använder de posteriora prediktiva sannolikheterna
+24|Låt a vara **acceptansgränsen** (standardvärde 0.10) och r **avvisningsgränsen** (standardvärde 0.05). Resultatet är:
+25|- **Överväg att acceptera** om H &lt; a.\n- **Överväg att avvisa** om H &gt; a och L &lt; r.\n- **Överväg att fortsätta** annars.
+26|Fälten bredvid **Acceptera om** och **Avvisa om** anger a respektive r. Avvisningsetiketten visar även aktuellt värde på a så att båda villkoren syns.
+27|Alla olikheter är strikta. Om H = a blir beslutet Fortsätt. Antal exakt vid en kvalitetsgräns ingår inte i motsvarande strikta svans. Produkter som ligger inom flyttalsprecisionen för ett heltal behandlas som det heltalet. Gränser med en verklig bråkdel avrundas inte. Sannolikheterna gäller det totala antalet defekta i det ändliga partiet, inklusive observerade och oinspekterade enheter, inte enbart den latenta defektsannolikheten. De antalbaserade uttrycken gäller även för ett parti av storlek noll, där andelen defekta är odefinierad.
+28|Trösklarna uttrycker modellbaserade posteriora beslutskriterier. De garanterar i sig inte producentens eller konsumentens frekventistiska felfrekvenser över upprepade stickprov.
+29|Diagram
+30|Läsa tillståndsbanan
+31|Banan visar de partispecifika sannolikheterna för defekter, inklusive eventuella kovariatbidrag. Den betingas på alla angivna observationer. Skattningar för tidigare partier använder därför även senare observationer. Detta är **utjämning**. Skattningarna kan ändras när fler partier läggs till och ska inte läsas som de skattningar eller beslut som hade varit tillgängliga när respektive tidigare parti inspekterades. Det aktuella partiet är det sista i den angivna sekvensen och dess prediktion använder observationerna i den datauppsättningen.
+32|Prediktion för aktuellt parti
+33|För aktuellt parti %1 med totalt %2 enheter, varav %3 inspekterade med %4 observerade defekta, predikterar modellen %5 återstående och %6 totalt enligt
+34|Den posteriora prediktiva fördelningen beräknar ett genomsnitt av denna betingade fördelning över den posteriora osäkerheten i %1. Den kombinerar osäkerhet om defektsannolikheten med binomial variation bland de oinspekterade enheterna.
+35|Det prediktiva diagrammet visar ungefär det centrala intervallet på 99,8 % (0,1:a–99,9:e percentilen), utökat för att omfatta antalgränserna för AQL/RQL och avrundade axelgränser. Mycket små svansar kan hamna utanför det visade intervallet. Intervallen innehåller lika många heltalsvärden för antalet defekta, med en stapel per antal för korta intervall. Staplarna visar sannolikhetsmassan i varje intervall och **normaliseras inte om** när visningsintervallet valts. Sammanfattningens sannolikheter och beslut använder alltid hela den prediktiva fördelningen, inklusive svansar som inte visas.
+36|Giltiga prediktioner sträcker sig från observerat antal defekta till detta antal plus antalet oinspekterade enheter. För ett helt inspekterat parti är sannolikheten ett vid det observerade totalantalet. Om prediktiva drag saknas, är icke-finita, inte är heltal eller ligger utanför intervallet, eller om sannolikheterna inte summerar till ett, rapporterar analysen ett fel i stället för ett acceptansbeslut. En divergerande övergång gör inte i sig ett prediktivt drag ogiltigt. Dessa drag behålls och deras beräkningsvarningar bör undersökas.
+37|Diagram för prediktorkoefficienter
+38|Koefficienternas täthetsdiagram använder alla posteriora drag och sträcker sig utanför det samplade intervallet så att svansarna närmar sig noll. Standardaxlarna inkluderar även noll som referens. Justering av axlarna ändrar visningen, inte de posteriora dragen eller koefficientsammanfattningarna. Vid svagt identifierade effekter kan Cauchyfördelningens svansar göra koefficienternas medelvärden och standardavvikelser instabila eller odefinierade. Kontrollera beräkningsdiagnostiken och bedöm priorkänsligheten innan du tolkar sådana sammanfattningar.
+39|Modell
+40|För parti %1 betecknar %2 antalet observerade defekta, %3 antalet inspekterade enheter och %4 den latenta defektsannolikheten. Observationsmodellen är
+41|Låt %1 beteckna den initiala sannolikheten på basnivån (som styrs av priorinställningarna %2 i gränssnittet) och %3 basnivåns logodds. Över partierna,
+42|med innovationer
+43|Det andra argumentet i %1 är variansen. Den reguljära komponenten har standardavvikelsen %2, den **skala för basnivåns innovationer** som skattas från data. Den breda komponenten har standardavvikelsen %3 och medger större förändringar. Båda är centrerade kring noll och tillåter att kvaliteten förbättras eller försämras. Basnivåns skala är inte hela blandningens standardavvikelse.
+44|Blandningsvikten %1 och den ytterligare spridningen %2 är fasta modellinställningar. %2 ligger på logitskalan. Givet den gemensamma basnivåskalan är innovationerna oberoende drag från blandningen. En viss övergång kan få starkare posteriorstöd för den breda komponenten, men den gemensamma priorvikten förblir 0,05. Modellen skattar inte sannolikheter för byte mellan bestående regimer.
+45|Utan prediktorer gäller %1. Med %2 numeriska kovariater,
+46|där %1 är kovariatet %2:s standardavvikelse över de angivna partierna och varje koefficient %3 är gemensam för partierna. Ekvivalent är logoddsvektorn %4, där %5 innehåller de standardiserade kovariatkolumnerna. Ingen ytterligare interceptterm ingår eftersom den latenta basnivån redan ger den.
+47|En ökning av kovariatet %1 med en standardavvikelse ändrar logoddset med %2 när övriga kovariater och basnivån hålls konstanta. Oddset multipliceras med %3. I detta läge är %4 det första partiets basnivåsannolikhet när alla kovariater ligger vid sina medelvärden. Den faktiska defektsannolikheten omfattar också kovariaternas sammanlagda bidrag.
+48|Priorfördelningar
+49|Följande priorfördelningar är oberoende. Deras hyperparametrar kan justeras i modellavsnittet.
+50|| Parameter | Priorfördelning | Standardinställningar |\n|---|---|---|\n| Initial sannolikhet på basnivån %1 | Beta | Formparametrar 1 och 1 (likformig) |\n| Skala för basnivåns innovationer %2 | Halvnormal | Skala 1 |\n| Varje prediktorkoefficient %3 | Oberoende Cauchy, centrerad kring noll | Gemensam skala 0,707 |
+51|Att lägga till kovariater kan bredda priorfördelningen för deras sammanlagda bidrag till logoddset även om den enskilda koefficientens skala är oförändrad. Modellen ökar inte automatiskt krympningen när fler kovariater läggs till. Välj kovariater och priorfördelningar utifrån kunskap om processen och bedöm känsligheten när serien är kort eller effekterna är svagt identifierade.
+52|MCMC-diagnostik
+53|Kontrollera beräkningsdiagnostiken innan du tolkar resultaten. Välj **MCMC-diagnostik → Diagnostikrapport** för att se hela rapporten. Kontrollerna körs även när alternativet är avstängt och alla varningar visas tillsammans med resultaten. Alla behållna drag efter uppvärmningen används, även de som hör till divergerande övergångar. Varningarna påverkar hur de posteriora sammanfattningarna och besluten bör tolkas. De tar inte bort drag eller döljer dessa utdata.
+54|Kontrollerna bedömer alla samplade parametrar, däribland initialt logodds på basnivån (`mu1`), skalan för basnivåns innovationer, variablerna som används för att konstruera innovationerna (`z_raw`) och varje prediktorkoefficient om sådana finns. De rapporterar divergenser, träffar på maximalt träddjup, rangnormaliserat delat R-hat (det högsta av vikt och ovikt värde), ESS för fördelningens mitt och svansar samt E-BFMI per kedja. RStans funktioner `Rhat()`, `ess_bulk()` och `ess_tail()` beräknar blandningsdiagnostiken från kedjor i iterationsordning. E-BFMI är `mean(diff(energy)^2) / var(energy)` och beräknas separat för varje kedja.
+55|Varningar flaggar varje behållen divergens eller träff på maximalt träddjup, R-hat på minst 1,01, ESS för mitten eller svansarna under 100 gånger antalet kedjor och E-BFMI under 0,3. Gränserna används för kontroll och garanterar inte konvergens. Divergenser och dålig blandning kan försämra skattningarna. Maximerat träddjup kan minska effektiviteten. Se [Stans diagnostikvägledning](https://mc-stan.org/learn-stan/diagnostics-warnings.html) för undersökning och åtgärder.
+56|En enda kedja kan inte visa överensstämmelse mellan kedjor, så kontrollen av rangnormaliserat delat R-hat är inte tillgänglig. Minst sex behållna drag per kedja krävs för att beräkna blandningsdiagnostiken. Det är bara ett beräkningsmässigt minimum. Konstanta eller icke-finita kedjor för samplade parametrar och saknad diagnostik ger uttryckliga förbehåll. Konstanta genererade storheter, till exempel ett känt totalantal efter fullständig inspektion, tyder inte i sig på att samplaren har misslyckats. Otillgängliga kontroller ska inte tolkas som belägg för konvergens.
+57|Antal defekta
+58|Observerat antal defekta i varje provtaget parti.
+59|Stickprovsstorlek (testade enheter)
+60|Antal testade enheter per parti.
+61|Partistorlek (totalt antal enheter)
+62|Totalt antal enheter per parti.
+63|Partinummer
+64|Unikt numeriskt ordningsindex för varje parti med mättypen **Skala** eller **Ordinal**. Ordinalkolumner måste ha numeriska etiketter. Deras värden avgör ordningen oavsett kategorinivåernas ordning. Ordnade textetiketter stöds inte.
+65|Unikt numeriskt index som anger partiernas ordning (Skala eller Ordinal med numeriska etiketter).
+66|Kovariater (valfritt)
+67|Tilldela en eller flera numeriska kovariater för att inkludera deras additiva effekter i modellen. Lämna fältet tomt för att anpassa modellen utan prediktorer. Om en kovariat läggs till eller tas bort anpassas modellen på nytt. Den gemensamma priorskalan för koefficienterna kan anges under Modell innan kovariater tilldelas. Koefficientdiagram och diagnostikinställningar visas när kovariater har tilldelats. Kategoriska prediktorer och interaktionstermer stöds inte.
+68|Valfria numeriska kovariater med additiva effekter i modellen. Lämna tomt för att anpassa utan prediktorer.
+69|Kvalitetsnivåer och gränser för posteriora prediktiva sannolikheter som avgör beslutet att överväga acceptans, avvisning eller fortsatt provtagning.
+70|Kvalitetsnivåer
+71|Acceptabel kvalitetsnivå (AQL)
+72|Acceptabel kvalitetsnivå (AQL), uttryckt som andel defekta mellan 0 och 1.
+73|Avvisningsbar kvalitetsnivå (RQL eller LTPD)
+74|Avvisningsbar kvalitetsnivå (RQL), även kallad LTPD. Ange en andel mellan 0 och 1 (till exempel betyder 0,10 10 %).
+75|Acceptera om P(över RQL) <
+76|Acceptansgräns a (standardvärde 0.10). Överväg att acceptera när H &lt; a, där H är den posteriora prediktiva sannolikheten att det totala antalet defekta i aktuellt parti överstiger RQL gånger partistorleken.
+77|Acceptansgräns a (standardvärde 0.10): Överväg att acceptera när P(över RQL) är mindre än a.
+78|Avvisa om P(över RQL) > %1 och P(under AQL) <
+79|Avvisningsgräns r (standardvärde 0.05). Överväg att avvisa när H &gt; a och L &lt; r, där H är den posteriora prediktiva sannolikheten att antalet defekta överstiger RQL gånger partistorleken och L sannolikheten att antalet understiger AQL gånger partistorleken. Vid likhet med acceptansgränsen blir beslutet Fortsätt.
+80|Avvisningsgräns r (standardvärde 0.05): Överväg att avvisa när P(över RQL) överstiger acceptansgränsen a och P(under AQL) är mindre än r.
+81|Fortsätt provta om inget av villkoren uppfylls.
+82|Rita banan för andelen defekta, prediktionen för aktuellt parti och posteriorfördelningarna.
+83|Latent tillståndsbana
+84|Tillståndsbana för andelen defekta över partierna med posteriora medelvärden och punktvisa 95-procentiga trovärdighetsintervall.
+85|Posterior prediktion för aktuellt parti
+86|Posterior prediktiv fördelning för totalt antal defekta i aktuellt parti, det vill säga observerade defekta plus predikterade defekta bland oinspekterade enheter. Antalet kan inte vara mindre än det redan observerade. Efter fullständig inspektion är totalantalet känt.
+87|Posterior prediktiv fördelning för totalt antal defekta i aktuellt parti, inklusive oinspekterade enheter.
+88|Posteriorfördelning för senaste andelen defekta
+89|Posteriorfördelning för senaste andelen defekta.
+90|Posteriorfördelningar för prediktorkoefficienter
+91|Posteriorfördelningar för prediktorkoefficienterna med kovariatetiketter.
+92|Priorfördelningar för den initiala sannolikheten på basnivån, skalan för basnivåns innovationer och prediktorkoefficienterna.
+93|Initial sannolikhet på basnivån
+94|Betaprior för det första partiets defektsannolikhet utan prediktorer eller dess basnivåsannolikhet när alla kovariater ligger vid sina medelvärden.
+95|θ₁ alfa
+96|Första formparametern i betapriorn för den initiala sannolikheten på basnivån. Standardvärdena 1 och 1 ger en likformig prior.
+97|θ₁ beta
+98|Andra formparametern i betapriorn för den initiala sannolikheten på basnivån. Standardvärdena 1 och 1 ger en likformig prior.
+99|Skala för basnivåns innovationer
+100|Halvnormal priorskala
+101|**Halvnormal priorskala** är standardavvikelsen för den underliggande nollcentrerade normalfördelningen innan den begränsas till positiva värden. Den är inte standardavvikelsen för den resulterande halvnormalfördelningen. Inställningen anger bredden på priorfördelningen för %1, som skattas från data. Halvnormalpriorn gynnar mindre skalor för basnivån men tillåter större värden.
+102|Skala för halvnormalpriorn för basnivåns innovationer (den underliggande normalfördelningens standardavvikelse före trunkering).
+103|Prediktorkoefficienter
+104|Cauchyskala
+105|Gemensam skala för de oberoende nollcentrerade Cauchypriorerna för prediktorkoefficienterna. Den kan anges innan kovariater tilldelas. Varje koefficient är ändringen i logodds per standardavvikelses ökning av kovariatet när övriga kovariater och basnivån hålls konstanta.
+106|Inställningen **Cauchyskala** gäller separat för varje koefficient. Koefficienterna behöver inte vara lika. Varje prior anges per standardavvikelse för sitt kovariat. I ursprungliga kovariatenheter är koefficienten %1 och dess priorskala den valda Cauchyskalan dividerad med %2. Eftersom kovariaterna standardiseras över angivna data vid varje anpassning kan tillagda partier ändra dessa priorer i ursprungliga enheter.
+107|Gemensam skala för de nollcentrerade Cauchypriorerna för prediktorkoefficienterna, per standardavvikelse för respektive kovariat.
+108|Beräkningsdiagnostik för samplaren. Varningar visas även när dessa utdata är avstängda.
+109|Diagnostikrapport
+110|Visa samplar- och konvergenskontroller för alla samplade parametrar.
+111|Under **MCMC-diagnostik** visar **Diagnostikrapport** hela beräkningsrapporten och är avstängd som standard. Kontrollerna körs alltid och varningar om problem eller otillgängliga kontroller visas oavsett inställning. **Översiktstabell** visar separat posteriora sammanfattningar och traditionell MCMC-diagnostik för valda parametrar.
+112|Översiktstabell
+113|Visa medelvärde, standardavvikelse, ESS och R-hat för valda parametrar.
+114|**Översiktstabell** sammanfattar de parametrar som väljs nedanför. **Sigma (tillståndsbrus)** avser skalan för basnivåns innovationer %1. Tabellens kolumner för ESS (`n_eff`) och R-hat använder RStans traditionella ESS för råa drag och orankat delat R-hat. Dessa skiljer sig från den rangbaserade diagnostiken i den fullständiga rapporten. Odefinierad diagnostik för konstanta genererade storheter ska inte tolkas som godkända konvergenskontroller.
+115|Valda parametrar
+116|Theta[t]
+117|Ta med defektsannolikheten för varje parti i översiktstabellen.
+118|Sigma (tillståndsbrus)
+119|Ta med skalan för basnivåns innovationer %1 i översiktstabellen.
+120|y_pred (prediktion)
+121|Ta med prediktionen för totalt antal defekta i aktuellt parti i översiktstabellen.
+122|Beta (prediktorkoefficienter)
+123|Ta med prediktorkoefficienterna i översiktstabellen.
+124|Avancerat
+125|MCMC
+126|Uppvärmning
+127|Uppvärmningsiterationer per kedja.
+128|Stickprov
+129|Iterationer efter uppvärmningen per kedja, före förtunning.
+130|Kedjor
+131|Antal parallella kedjor.
+132|Förtunning
+133|Förtunningsintervall.
+134|När Förtunning är större än 1 omfattar antalen divergenser och träffar på träddjupsgränsen bara behållna övergångar. Händelser i utelämnade iterationer kan inte räknas. E-BFMI saknas eftersom sparade energier inte är på varandra följande. Använd Förtunning = 1 för fullständiga samplarkontroller.
+135|Förtunningsintervall. Använd 1 för fullständiga samplarkontroller.
+136|Slumpfrö
+137|Slumpfrö.
+138|Adapt delta
+139|Målsannolikhet för acceptans vid HMC-anpassning (standardvärde 0.97). Ett högre värde ger i allmänhet mindre integrationssteg och kan hjälpa mot divergenser, men förlänger beräkningstiden.
+140|Maximalt träddjup
+141|Gräns för djupet vid HMC:s konstruktion av banor (standardvärde 15). Att nå gränsen kan minska samplingens effektivitet. En höjning tillåter längre banor och kan öka beräkningstiden.
+142|Bayesiansk provtagning stöder bayesiansk planering och inferens för acceptansprovtagning med en betaprior för partiets andel defekta. Förfarandet beskriver hypoteserna och arbetsgången. Planeringen hittar möjliga provtagningsplaner. Inferensen uppdaterar den valda priorn med det observerade stickprovet och predikterar antalet defekta i partiet.
+143|Numeriska detaljer
+144|Bayesfaktorer beräknas från logaritmerade sannolikheter utan att begränsa hypotesområdenas sannolikheter. Planering, acceptanstal och bedömning av stödet använder dessa värden på loggskalan. Skillnader inom en liten tolerans för flyttalsavrundning behandlas som lika, så numerisk likhet uppfyller målet. Mycket stora eller små Bayesfaktorer visas i vetenskaplig notation. Visade områdessannolikheter kan avrundas till 0 eller 1 utan att Bayesfaktorn påverkas.
+145|För den opartiska priorn med två områden kontrollerar kalibreringen de returnerade betaparametrarna. Den valda formen måste gälla strikt och lägesparametern samt sannolikheten under RQL måste motsvara de begärda värdena inom ett absolut fel på 1e-8. Ett fel rapporteras i stället för att använda en approximativ prior utanför toleransen.
+146|För den opartiska priorn med tre områden används två nästlade rotsökningar för att matcha de kumulativa sannolikheterna vid AQL och RQL till 1/3 och 2/3. Alla tre områdessannolikheter måste ligga inom ett absolut fel på 1e-8 från 1/3. Detta är en kontroll av numerisk noggrannhet, inget statistiskt osäkerhetsintervall. Sökningen har ingen fast övre gräns för betaparametrarna. Mycket närliggande kvalitetsgränser kan ge en starkt koncentrerad prior. Om noggrannheten inte kan verifieras visas ett uttryckligt kalibreringsfel. Formgränserna alfa = 1 eller beta = 1 tillåts endast om den resulterande priorn också klarar samma sannolikhetskontroller.
+147|Sannolikheter för betabinomiala antal beräknas med kvoter mellan intilliggande antal och normaliseras över hela stödet. Det undviker precisionsförlust för starkt koncentrerade priorfördelningar utan att ändra den posteriora prediktiva modellen.
+148|1. Planering
+149|I standardförfarandet med två hypoteser söker planeringen stöd för huruvida partiets andel defekta ligger under RQL.
+150|2. Inferens
+151|Ogiltiga stickprovsantal, partistorlekar eller mål för Bayesfaktorn ger ett förklarande fel. Resultaten återkommer när indata rättas.
+152|Välj kvalitetsgränser, priorfördelning, maximal stickprovsstorlek och minsta målvärde för Bayesfaktorn.
+153|För den förvalda unimodala opartiska priorn med två hypoteser anger AQL typvärdet (toppen), om inget eget typvärde anges. Priorn ger 50 % sannolikhet under RQL och 50 % över. För en U-formad opartisk prior anger AQL i stället det inre minimivärdet, om inget eget minimum anges. I förfarandet med tre hypoteser skiljer AQL områdena Bra och Mellan åt.
+154|Gräns för andelen defekta vid oacceptabel kvalitet och den huvudsakliga gränsen i planering och inferens med två hypoteser.
+155|Kallas även LTPD. Ange en andel mellan 0 och 1 (till exempel betyder 0,10 10 %).
+156|Betaprior
+157|Välj en betaprior för partiets andel defekta. Den används för både planering och inferens.
+158|Opartisk (två områden)
+159|Tilldelar 50 % av priorns sannolikhet under RQL och 50 % över. Välj en unimodal prior med en inre topp eller en U-formad prior med ett inre minimum mellan ändpunkternas toppar. Lägesparametern är som standard AQL. Oförenliga kombinationer ger ett fel. Analysen ändrar inte automatiskt formen, lägesparametern eller sannolikhetsfördelningen mellan områdena.
+160|Tilldelar 50 % prior­sannolikhet under RQL och 50 % över.
+161|Priorform för två områden
+162|Båda formerna tilldelar hälften av priorns sannolikhet under RQL. För Unimodal (standard) är lägesparametern toppen och RQL måste ligga strikt mellan typvärdet och 0,5. För U-formad är lägesparametern det inre minimumet, och minimum och RQL måste ligga på var sin sida om 0,5. Både lägesparametern och RQL måste ligga strikt mellan 0 och 1.
+163|Om både lägesparametern och RQL är 0,5 finns oändligt många möjliga priorer av båda formerna. Välj Anpassad för att ange önskade parametrar.
+164|Unimodal placerar priorns topp vid lägesparametern. U-formad placerar ett inre minimum där.
+165|Unimodal
+166|U-formad
+167|Anpassat minimum
+168|Anpassat typvärde
+169|Anpassad lägesparameter för två områden
+170|När rutan är avmarkerad används AQL som lägesparameter. Vid formbyte behålls lägesparametern och oförenliga kombinationer ger ett fel.
+171|Priors lägesparameter
+172|(standard AQL)
+173|Läget för den inre toppen vid Unimodal eller det inre minimumet vid U-formad, mellan 0 och 1. Värdet behålls när formen ändras.
+174|Opartisk (tre områden)
+175|Ger Bra (under AQL), Mellan (mellan AQL och RQL) och Dålig (över RQL) vardera en tredjedel av priorns sannolikhet. Gränserna måste uppfylla 0 < AQL < RQL < 1.
+176|Formbegränsning för tre områden
+177|Valfri form (standard) innebär ingen ytterligare formbegränsning. Alternativt kan U-former uteslutas (alfa >= 1 eller beta >= 1), eller båda parametrarna krävas vara minst 1. Priorn med lika tredjedelar måste uppfylla vald begränsning. Oförenliga kvalitetsgränser och formbegränsningar ger ett fel. Ändra gränserna eller begränsningen. Sannolikhetsfördelningen mellan områdena ändras inte.
+178|Använder betapriorn med lika tredjedelar utan ytterligare formbegränsningar.
+179|Kräver att minst en av alfa och beta är minst 1, vilket tillåter monotona priorer men utesluter U-formade priorer.
+180|Kräver att både alfa och beta är minst 1 och utesluter även monotona priorer med någon parameter under 1.
+181|Valfri form
+182|Uteslut U-form
+183|α ≥ 1 och β ≥ 1
+184|Likformig
+185|Använder en Beta(1, 1)-prior.
+186|Anpassad
+187|Ange betapriorns två positiva formparametrar.
+188|α
+189|Första formparametern (alfa) i den anpassade betapriorn.
+190|β
+191|Andra formparametern (beta) i den anpassade betapriorn.
+192|Planeringskriterier
+193|Maximal stickprovsstorlek (n)
+194|Största stickprovsstorlek som genomsöks efter möjliga provtagningsplaner.
+195|Bayesfaktor (min)
+196|Minsta önskade Bayesfaktor till stöd för en andel defekta under RQL. Målet används för planering samt för acceptanstalet och målstatusen under Inferens. Likhet uppfyller målet. Att målet inte nås innebär inte i sig avvisning. Ett mål på högst 1 kan nås utan stöd för en andel defekta under RQL.
+197|Minsta önskade Bayesfaktor till stöd för en andel defekta under RQL.
+198|Utdataval
+199|Plantabell
+200|Visa möjliga provtagningsplaner som uppfyller det valda minimimålet för Bayesfaktorn inom maximal stickprovsstorlek.
+201|Priordiagram
+202|Rita den valda betapriorn. Diagrammet är tillgängligt även om stickprovsgränsen och målet för Bayesfaktorn inte ger någon möjlig plan. Adaptiva rutnät återger smala toppar och båda svansarna. Om tätheten divergerar vid 0 eller 1 fortsätter kurvan utanför det ändliga vertikala visningsintervallet. Detta påverkar bara visningen, inte sannolikheterna eller Bayesfaktorerna.
+203|Rita den valda betapriorn.
+204|BF-tabell för tre hypoteser
+205|Visa jämförelser av Bayesfaktorer för områdena Bra, Mellan och Dålig som definieras av AQL och RQL.
+206|Använd vald prior och observerat stickprov för att beräkna posteriorfördelningen, stödet enligt Bayesfaktorn och posteriora prediktiva sannolikheter för partiets kvalitet.
+207|Posteriorfördelning
+208|Uppdatera den valda betapriorn med stickprovsstorleken n och observerat antal defekta d. Antalen måste uppfylla 0 <= d <= n <= N. Indatafälten behåller oförenliga antal så att analysen kan förklara problemet. Om d överstiger n eller n överstiger N ska du rätta den felaktiga uppgiften. Beroende inferensresultat återkommer när indata är giltiga.
+209|Uppdatera den valda betapriorn med stickprovsstorleken n och observerat antal defekta d.
+210|Antal inspekterade enheter i stickprovet. Det får inte överstiga partistorleken.
+211|Observerat antal defekta (d)
+212|Antal defekta enheter som observerats i stickprovet. Det får inte överstiga stickprovsstorleken.
+213|Totalt antal enheter i partiet, inklusive inspekterade och oinspekterade.
+214|Beslutstabell för inferens
+215|Visa posteriorstöd enligt Bayesfaktorn och målstatus. Bedömningen beskriver stödet för en andel defekta under respektive vid eller över RQL. Det redovisas separat om målet nås. Båda använder Bayesfaktorn före avrundning. Acceptanstalet c är det största observerade antalet defekta som uppfyller målet vid angiven stickprovsstorlek för inferens. ”Inte tillgänglig” betyder att inget antal uppfyller målet vid denna storlek.
+216|Visa posteriorstöd enligt Bayesfaktorn, målstatus och acceptanstalet c.
+217|Posteriordiagram
+218|Rita den uppdaterade betaposteriorn med stöd enligt Bayesfaktorn och målstatus. Adaptiva rutnät återger smala toppar och båda svansarna. Om tätheten divergerar vid 0 eller 1 fortsätter kurvan utanför det ändliga vertikala visningsintervallet. Detta påverkar bara visningen, inte sannolikheterna eller Bayesfaktorerna.
+219|Rita den uppdaterade betaposteriorn med stöd enligt Bayesfaktorn och målstatus.
+220|Diagram för posterior prediktiv fördelning
+221|Rita den posteriora prediktiva fördelningen för antalet defekta i partiet, betingad på observerade stickprovsdata.
+222|Mätning
+223|Ange stickprovsstatistik direkt (används om datauppsättningen saknas)
+224|Stickprovsmedelvärde
+225|Stickprovets standardavvikelse
+226|k                        
+227|Specifikationsgränser
+228|Nedre specifikationsgräns (LSL)
+229|Övre specifikationsgräns (USL)
+230|Standardavvikelse (historisk)
+231|Kvalitetskrav
+232|Avvisningsbar kvalitetsnivå (RQL / LTPD)
+233|Acceptansprovtagning
+234|Provtagning för acceptans
+235|Attributprovtagning
+236|Skapa attributplan
+237|Analysera attributplan
+238|Variabelprovtagning
+239|Skapa variabelplan
+240|Analysera variabelplan
+241|Acceptera eller avvisa partier
+242|Acceptera eller avvisa partier (k-metoden)
+243|Bayesiansk provtagning
+244|Bayesiansk tillståndsrymdsprovtagning
+245|Fördelning
+246|Binomial
+247|Hypergeometrisk
+248|Poisson
+249|Sammanfattningstabell
+250|OC-kurva
+251|AOQ-kurva (plan med korrigerande inspektion)
+252|ATI-kurva (plan med korrigerande inspektion)
+253|ASN-kurva
+254|Antal steg
+255|Steg
+256|Acceptanstal (c)
+257|Avvisningstal (r)
+258|n %1
+259|c %1
+260|r %1
+261|Andel avvikande enheter
+262|Från
+263|Till
+264|Stegstorlek
+265|Producentrisk (α)
+266|Konsumentrisk (β)
