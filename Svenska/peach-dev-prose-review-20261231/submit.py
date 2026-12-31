@@ -44,7 +44,7 @@ for row in rows:
         e.msgstr=row['proposed_sv']
         changed+=1
 if changed:
-    response=call('POST',data={'method':'translate','conflicts':'replace-approved'},files={'file':('sv.po',str(po).encode(),'text/x-gettext-translation')})
+    response=call('POST',data={'method':'translate','conflicts':'replace-translated'},files={'file':('sv.po',str(po).encode(),'text/x-gettext-translation')})
     print('Upload response',response.status_code)
     if response.status_code==202:
         task=response.json()['task_url']
