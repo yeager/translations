@@ -1,0 +1,51 @@
+Efterhandsrättning: företagsprofilslutsatser som saknar stöd i kodens kriterier (ADR-0052, första regeln).
+
+Företagsprofiler får bara skrivas med de generella kriterierna i `company_profiles`. Skriptet kör om
+kriterierna mot den ursprungliga sidcachen i hämtningsmanifestet och anpassar den angivna omgångens
+värden till kriterierna:
+
+- Företagsprofilceller som ger samma värde vid omkörning förblir observerade, med källtexten
+ersatt av meningen från omkörningen. De som inte kan återskapas blir `candidate` med
+skäl registrerat, hålls utanför visningskontraktet och lämnas för manuell granskning.
+- Alias och länkar: hämtaren skapar inga företagsalias eller länkar, så allt som omgången
+skrev raderas, med originalvärdena sparade i kvittot.
+
+Som standard listas bara planen och databasen öppnas skrivskyddat. `--apply` kräver även
+`--backup`.
+
+    repair_company_profile_landing.py --batch auto:company-profile@20261007-company         --plan <review-dir>/company-profile-observed-plan.json --output <receipt.json>
+
+Frågas en gång vid sessionens slut. Är det dags att ge ut nästa version? Om inte, säg ingenting.
+
+Själva kriteriet finns i `changelog.due()`. Skriptet avgör bara när, vem och hur många gånger det ska fråga. Det
+körs vid sessionens slut eftersom utgåvetidpunkten saknar automatisk utlösare. Den hör varken till en incheckning
+eller integrering och beror på att någon kommer ihåg att
+räkna posterna i ändringsloggen. Utdata från `integrate`
+har redan samma bedömning, men bara när en gren faktiskt
+landar. De dagar i veckan då ingen integrering sker är det lättast att glömma.
+
+Fyra spärrar gör först att skriptet
+avslutas tyst när det ska vara tyst.
+
+1. **Inte i huvudutcheckningen**: arbetare i isolerade arbetskataloger
+ger inte ut versioner. En påminnelse går då till fel person.
+2. **Inte på master**: utgåvor görs bara från huvudgrenen.
+En påminnelse på en annan gren kan inte följas.
+3. **Arbetskatalogen är inte ren**: ingen utgåva kan göras just
+nu. Fråga vid nästa avslutning efter att ändringarna landat.
+4. **Redan frågat för versionen**: kopplat till masters SHA, så frågan ställs bara en gång
+per SHA. När master går vidare har nytt innehåll samlats och det är rimligt att fråga igen.
+
+Användning (`--hook-event` är för Claude och Codex Stop-hooks,
+för manuell kontroll används formen utan argument):
+
+    python scripts/release_due.py                  # skriv bedömningen, skrivskyddat
+    python scripts/release_due.py --hook-event     # läs hook-JSON från standardindata, svara med systemMessage
+
+Hämta ansiktsmodellerna YuNet och SFace med licenser, verifiera varje fils SHA-256-kontrollsumma och placera dem i utgåvepaketets modellkatalog.
+
+Windows-byggen lägger dem i `tools/face-models` under programkatalogen, macOS i
+`Peach.app/Contents/Resources/tools/face-models`. Vid körning använder `peach.face_detect.bundled_model`
+denna kopia. Docker-avbildningen hämtar dem i Dockerfile från samma URL:er och hashar.
+Hämtningar hamnar först i en cachekatalog. Filer med matchande hash hämtas inte igen.
+
