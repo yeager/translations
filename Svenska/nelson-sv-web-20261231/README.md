@@ -35,3 +35,5 @@ Ytterligare 61 korta etiketter, kommandon och veckodagar har översatts. Enstaka
 Ytterligare 77 texter och diagnostiska fragment har kompletterats. Antalet ännu ogranskade poster är 966.
 
 Ytterligare 84 gränssnitts- och diagnostiktexter har kompletterats. Antalet ännu ogranskade poster är 882.
+
+Ytterligare 73 texter för filhantering, körning och diagnostik har kompletterats. Antalet ännu ogranskade poster är 809.
