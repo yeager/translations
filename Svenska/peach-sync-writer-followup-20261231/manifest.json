@@ -1,0 +1,100 @@
+[
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.notWriter",
+    "source_zh": "目标实例当前不是 ledger writer",
+    "expected_sv": "Målinstansen är för närvarande inte primärdatorn",
+    "proposed_sv": "Målinstansen får för närvarande inte skriva till databasen."
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.readFailed",
+    "source_zh": "无法读取写入端：{{type}}: {{error}}",
+    "expected_sv": "Kunde inte läsa från primärdatorn: {{type}}: {{error}}",
+    "proposed_sv": "Kunde inte läsa från enheten som får skriva till databasen: {{type}}: {{error}}"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.readFailedWithCurl",
+    "source_zh": "无法读取写入端：{{type}}: {{error}}；系统网络通道：{{curl}}",
+    "expected_sv": "Kunde inte läsa från primärdatorn: {{type}}: {{error}}. Systemets nätverkskanal: {{curl}}",
+    "proposed_sv": "Kunde inte läsa från enheten som får skriva till databasen: {{type}}: {{error}}. Systemets nätverkskanal: {{curl}}"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.responseTooLarge",
+    "source_zh": "写入端复核响应超过 8 MiB 上限",
+    "expected_sv": "Granskningssvaret från primärdatorn överskrider gränsen på 8 MiB",
+    "proposed_sv": "Granskningssvaret från enheten med skrivbehörighet överskrider gränsen på 8 MiB"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.invalidJson",
+    "source_zh": "写入端返回的不是有效 JSON",
+    "expected_sv": "Primärdatorn returnerade inte giltig JSON",
+    "proposed_sv": "Enheten med skrivbehörighet returnerade inte giltig JSON"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.notObject",
+    "source_zh": "写入端返回的不是 JSON 对象",
+    "expected_sv": "Primärdatorn returnerade inte ett JSON-objekt",
+    "proposed_sv": "Enheten med skrivbehörighet returnerade inte ett JSON-objekt"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.responseMissingKey",
+    "source_zh": "写入端复核响应缺少 {{key}}",
+    "expected_sv": "Granskningssvaret från primärdatorn saknar {{key}}",
+    "proposed_sv": "Granskningssvaret från enheten med skrivbehörighet saknar {{key}}"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.queuesMissing",
+    "source_zh": "写入端未提供复核状态，请更新写入端",
+    "expected_sv": "Primärdatorn angav inget granskningstillstånd. Uppdatera Peach på primärdatorn",
+    "proposed_sv": "Enheten med skrivbehörighet angav inget granskningstillstånd. Uppdatera Peach på den enheten."
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.queueMissing",
+    "source_zh": "无法查询写入端的复核状态 {{key}}",
+    "expected_sv": "Granskningstillståndet {{key}} från primärdatorn hittades inte",
+    "proposed_sv": "Granskningstillståndet {{key}} från enheten med skrivbehörighet hittades inte"
+  },
+  {
+    "component": "server",
+    "key": "errors.reviewMirror.strictHttpsMissing",
+    "source_zh": "未配置可严格校验的写入端 HTTPS",
+    "expected_sv": "Ingen strikt verifierbar HTTPS-adress för primärdatorn har angetts",
+    "proposed_sv": "Ingen HTTPS-adress som kan verifieras strikt har angetts för enheten med skrivbehörighet"
+  },
+  {
+    "component": "server",
+    "key": "errors.standaloneUpdate.secondaryNeedsPrimary",
+    "source_zh": "本机不能迁移账本：{{reason}}；请先在写入端迁移并同步",
+    "expected_sv": "Enheten kan inte migrera databasen: {{reason}}. Migrera först på huvuddatorn och synkronisera sedan.",
+    "proposed_sv": "Enheten kan inte migrera databasen: {{reason}}. Migrera först på enheten med skrivbehörighet och synkronisera sedan."
+  },
+  {
+    "component": "server",
+    "key": "labels.runtimePrepare.writer.standalone",
+    "source_zh": "replication.enabled = false，按独立写者",
+    "expected_sv": "replication.enabled = false, kör som enda primära dator",
+    "proposed_sv": "replication.enabled = false, kör fristående med skrivrätt till databasen"
+  },
+  {
+    "component": "server",
+    "key": "tray.sparkle.noMigrationHead",
+    "source_zh": "本机不能迁移账本：{{reason}}；更新源未给出新版本的迁移号，请先在写入端更新并同步",
+    "expected_sv": "Den här enheten kan inte migrera databasen: {{reason}}. Uppdateringskällan angav inte den nya versionens migreringsnummer. Uppdatera och synkronisera först på den primära datorn.",
+    "proposed_sv": "Den här enheten kan inte migrera databasen: {{reason}}. Uppdateringskällan angav inte den nya versionens migreringsnummer. Uppdatera först enheten med skrivbehörighet och synkronisera sedan."
+  },
+  {
+    "component": "server",
+    "key": "tray.sparkle.needsMigration",
+    "source_zh": "本机不能迁移账本：{{reason}}；请先在写入端更新并同步",
+    "expected_sv": "Den här enheten kan inte migrera databasen: {{reason}}. Uppdatera och synkronisera först på den primära datorn.",
+    "proposed_sv": "Den här enheten kan inte migrera databasen: {{reason}}. Uppdatera först enheten med skrivbehörighet och synkronisera sedan."
+  }
+]
