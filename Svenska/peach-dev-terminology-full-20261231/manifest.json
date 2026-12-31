@@ -1,0 +1,58 @@
+[
+  {
+    "component": "dev",
+    "key": "normalize_studio_logos.description",
+    "source": "把已安装的厂牌 Logo 归一成不透明方图",
+    "old": "Normalisera installerade etikettlogotyper till ogenomskinliga kvadratiska bilder",
+    "new": "Normalisera installerade varumärkeslogotyper till ogenomskinliga kvadratiska bilder"
+  },
+  {
+    "component": "dev",
+    "key": "sync_brand_marks.description",
+    "source": "把本机已取得的厂牌标识收进 `resources/marks/`，随仓库分发（ADR-0026）。",
+    "old": "Kopiera etiketternas märken som redan finns på enheten till `resources/marks/` så att de följer med kodförrådet (ADR-0026).",
+    "new": "Kopiera varumärkenas symboler som redan finns på enheten till `resources/marks/` så att de följer med kodförrådet (ADR-0026)."
+  },
+  {
+    "component": "dev",
+    "key": "harvest_kmib.description",
+    "source": "韩国 MIB 官网（k-mib.com）采集：作品元数据、封面、演员头像、厂牌标识与官网链接。",
+    "old": "Hämta från den officiella koreanska MIB-webbplatsen (k-mib.com): videometadata, omslag, avatarer för medverkande, etikettlogotyper och länkar till officiella webbplatser.",
+    "new": "Hämta från den officiella koreanska MIB-webbplatsen (k-mib.com): videometadata, omslag, avatarer för medverkande, varumärkeslogotyper och länkar till officiella webbplatser."
+  },
+  {
+    "component": "dev",
+    "key": "fetch_studio_avatar_candidates.inputHelp",
+    "source": "缺 Logo 的厂牌清单，需含 studio 列",
+    "old": "Etiketter som saknar logotyp. Måste ha en studio-kolumn.",
+    "new": "Varumärken som saknar logotyp. Måste ha en studio-kolumn."
+  },
+  {
+    "component": "dev",
+    "key": "fetch_studio_avatar_candidates.guessHandlesHelp",
+    "source": "按厂牌名猜 handle，产出一律标记 needs_confirmation",
+    "old": "Gissa kontonamn från etikettnamn. Utdata markeras alltid needs_confirmation.",
+    "new": "Gissa kontonamn från varumärkesnamn. Utdata markeras alltid needs_confirmation."
+  },
+  {
+    "component": "dev",
+    "key": "harvest_studio_icons.description",
+    "source": "给厂牌或事务所补标识的命令行入口，判据全在 `peach.studio_icons`。\n\n默认只出复核 CSV 和候选 PNG，不碰已安装的目录。`--install` 才写 `<safe>.icon.img`\n与 `<safe>.logo.img`；`<safe>.img` 只在尚不存在时补写一份，已有的一个字节都不动。\n新登记的厂牌不必跑这个：处理任务的补厂牌后继按同一份判据自动补（ADR-0052）。\n这个入口留给补历史、换指定来源和事务所。\n",
+    "old": "Startpunkt för att komplettera logotyper för etiketter eller byråer från kommandoraden. Alla kriterier finns i `peach.studio_icons`.\n\nSom standard skapas bara en granskningsfil i CSV-format och förslag på PNG-bilder. Katalogen med installerade\nbilder lämnas orörd. Endast `--install` skriver `<safe>.icon.img` och `<safe>.logo.img`. `<safe>.img` skrivs\nbara om filen saknas. En befintlig fil lämnas helt orörd. Nyupptäckta etiketter behöver ingen sådan körning.\nDe fylls i automatiskt när bearbetningsuppgifterna följer upp etiketterna enligt samma kriterier (ADR-0052).\nKommandot finns kvar för att komplettera äldre uppgifter, byta till en angiven källa och hantera byråer.\n",
+    "new": "Startpunkt för att komplettera logotyper för varumärken eller agenturer från kommandoraden. Alla kriterier finns i `peach.studio_icons`.\n\nSom standard skapas bara en granskningsfil i CSV-format och förslag på PNG-bilder. Katalogen med installerade\nbilder lämnas orörd. Endast `--install` skriver `<safe>.icon.img` och `<safe>.logo.img`. `<safe>.img` skrivs\nbara om filen saknas. En befintlig fil lämnas helt orörd. Nyupptäckta varumärken behöver ingen sådan körning.\nLogotyperna kompletteras automatiskt när bearbetningsuppgifterna följer upp varumärkena enligt samma kriterier (ADR-0052).\nKommandot finns kvar för att komplettera äldre uppgifter, byta till en angiven källa och hantera agenturer.\n"
+  },
+  {
+    "component": "dev",
+    "key": "harvest_western_artwork.description",
+    "source": "为指定的出演者保留 Babepedia 头像候选和精确匹配的官方作品封面。\n\n头像只在 Babepedia 主图与她单人作品封面比上脸时自动装，账号一律只留候选。\n封面边车记 `source` 与 `batch`，`revert_auto_landing.py --source auto:western-artwork` 按批撤回。\n",
+    "old": "Behåll Babepedia-avatarkandidater och exakt matchande officiella videoomslag för angivna medverkande.\n\nEn avatar installeras automatiskt bara när Babapedias huvudbild matchar\nansiktet på hennes solovideoomslag. Konton behålls alltid bara som kandidater.\nOmslagens sidofiler registrerar `source` och `batch`, och `revert_auto_landing.py --source auto:western-artwork` återställer dem per omgång.\n",
+    "new": "Behåll Babepedia-avatarkandidater och exakt matchande officiella videoomslag för angivna medverkande.\n\nEn avatar installeras automatiskt bara när Babepedias huvudbild matchar\nansiktet på hennes solovideoomslag. Konton behålls alltid bara som kandidater.\nOmslagens sidofiler registrerar `source` och `batch`, och `revert_auto_landing.py --source auto:western-artwork` återställer dem per omgång.\n"
+  },
+  {
+    "component": "dev",
+    "key": "harvest_studio_sites.description",
+    "source": "为厂牌找出官网的命令行入口，判据全在 `peach.studio_sites`。\n\n出一份复核 CSV，`ok` 与 `weak` 都留给人看，装进账本走 `install_entity_links.py`。\n新登记的厂牌不必跑这个：处理任务的补厂牌后继按同一份判据把 `ok` 直接登记（ADR-0052）。\n这个入口留给补历史，以及 `--seeds` 喂人工查到的地址。\n",
+    "old": "Startpunkt för att hitta etiketternas officiella webbplatser från kommandoraden. Alla kriterier finns i `peach.studio_sites`.\n\nKommandot skapar en granskningsfil i CSV-format med både `ok` och `weak` för manuell kontroll. Uppgifterna\ninstalleras i databasen via `install_entity_links.py`. Nyupptäckta etiketter behöver ingen sådan körning.\nBearbetningsuppgifternas uppföljning av etiketter registrerar `ok`-resultat direkt enligt samma kriterier (ADR-0052).\nKommandot finns kvar för att komplettera äldre uppgifter och mata in manuellt hittade adresser via `--seeds`.\n",
+    "new": "Startpunkt för att hitta varumärkenas officiella webbplatser från kommandoraden. Alla kriterier finns i `peach.studio_sites`.\n\nKommandot skapar en granskningsfil i CSV-format med både `ok` och `weak` för manuell kontroll. Uppgifterna\ninstalleras i databasen via `install_entity_links.py`. Nyupptäckta varumärken behöver ingen sådan körning.\nBearbetningsuppgifternas uppföljning av varumärken registrerar `ok`-resultat direkt enligt samma kriterier (ADR-0052).\nKommandot finns kvar för att komplettera äldre uppgifter och mata in manuellt hittade adresser via `--seeds`.\n"
+  }
+]
