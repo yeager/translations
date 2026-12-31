@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1840,
+    "source": "Understand the build metadata",
+    "before": "Förstå byggmetadata",
+    "after": "Så fungerar byggmetadata"
+  },
+  {
+    "index": 1850,
+    "source": "First, the source code is cloned from the `Repo`. Then the `commit` is checkout. The work directory is set to `app`. Before build, the scanner runs on the source code and binary files in the paths defined in `scandelete` is removed. Then _fdroidserver_ runs Gradle command to build the app:",
+    "before": "Först klonas källkoden från `Repo`. Sedan checkas `commit` ut. Arbetskatalogen sätts till `app`. Före bygget körs skannern på källkoden och binärfilerna på sökvägarna i `scandelete` tas bort. Därefter kör _fdroidserver_ ett Gradle-kommando för att bygga appen:",
+    "after": "Först klonas källkoden från `Repo`. Sedan hämtas den angivna incheckningen `commit`. Arbetskatalogen sätts till `app`. Före bygget körs skannern på källkoden och binärfilerna på sökvägarna i `scandelete` tas bort. Därefter kör _fdroidserver_ ett Gradle-kommando för att bygga appen:"
+  },
+  {
+    "index": 1853,
+    "source": "The last part is about how we should update the app, including `AutoUpdateMode`, `UpdateCheckMode`, `UpdateCheckIgnore`, `VercodeOperation`, `UpdateCheckName`, `UpdateCheckData`, `CurrentVersion`, and `CurrentVersionCode`. The checkupdates runner runs everyday, checking the repo and finding new versions. If there is a new version, the metadata is updated and a merge request will be opened.",
+    "before": "Den sista delen beskriver hur appen ska uppdateras och omfattar `AutoUpdateMode`, `UpdateCheckMode`, `UpdateCheckIgnore`, `VercodeOperation`, `UpdateCheckName`, `UpdateCheckData`, `CurrentVersion` och `CurrentVersionCode`. Köraren för checkupdates går varje dag igenom förrådet och letar efter nya versioner. Om en ny version hittas uppdateras metadata och en sammanslagningsbegäran öppnas.",
+    "after": "Den sista delen beskriver hur appen ska uppdateras och omfattar `AutoUpdateMode`, `UpdateCheckMode`, `UpdateCheckIgnore`, `VercodeOperation`, `UpdateCheckName`, `UpdateCheckData`, `CurrentVersion` och `CurrentVersionCode`. Verktyget `checkupdates` går varje dag igenom förrådet och letar efter nya versioner. Om en ny version hittas uppdateras metadata och en sammanslagningsbegäran öppnas."
+  },
+  {
+    "index": 1863,
+    "source": "Currently there is no special support for ABI split. So every APK should be added\nas a build block, with different version code and build steps. You can use different\nGradle flavors or properties to build different native libs. You can also patch\nthe code in `prebuild` to control the ABI. These APKs with different ABIs will be\nbuilt one by one. Please note that the version codes of different ABIs must be\nset specially. F-Droid clients always updates the app to the APK with the highest\nversion code that can be installed on the device, so generally the version codes should\nhave such an order: armeabi-v7a < arm64-v8a < x86 < x86\\_64. Because _fdroidserver_\nonly keeps the APKs with the highest version codes in the `repo` and others are moved\nto `archive`, the version codes of a new version must be higher than the version codes\nof an old version. In other words, the digits representing the ABI must be put at the lowest\nposition of the version codes. The `VercodeOperation` needs to be set to calculate the\nversion codes, e.g.\n",
+    "before": "Det finns för närvarande inget särskilt stöd för ABI-uppdelning. Varje APK-fil\nbör därför läggas till som ett byggblock med en egen versionskod\noch egna byggsteg. Du kan använda olika Gradle-byggvarianter eller egenskaper för\natt bygga olika bibliotek med maskinkod. Du kan också ändra koden\ni `prebuild` för att styra ABI. APK-filerna med olika ABI:er byggs\nen i taget. Observera att versionskoderna för olika ABI:er måste anges\npå ett särskilt sätt. F-Droid-klienterna uppdaterar alltid appen till APK-filen med\nhögst versionskod som kan installeras på enheten. Versionskoderna bör därför generellt\nfölja ordningen armeabi-v7a < arm64-v8a < x86 < x86\\_64. Eftersom _fdroidserver_\nbara behåller APK-filerna med högst versionskoder i `repo` och flyttar övriga\ntill `archive` måste versionskoderna för en ny version vara högre än\nför en gammal. Siffrorna som representerar ABI måste alltså ligga sist\ni versionskoderna. `VercodeOperation` behöver anges för att beräkna versionskoderna, exempelvis:\n",
+    "after": "Det finns för närvarande inget särskilt stöd för ABI-uppdelning. Varje APK-fil\nbör därför läggas till som ett byggblock med en egen versionskod\noch egna byggsteg. Du kan använda olika Gradle-byggvarianter eller egenskaper för\natt bygga olika nativa bibliotek. Du kan också ändra koden\ni `prebuild` för att styra ABI. APK-filerna med olika ABI:er byggs\nen i taget. Observera att versionskoderna för olika ABI:er måste anges\npå ett särskilt sätt. F-Droid-klienterna uppdaterar alltid appen till APK-filen med\nhögst versionskod som kan installeras på enheten. Versionskoderna bör därför generellt\nfölja ordningen armeabi-v7a < arm64-v8a < x86 < x86\\_64. Eftersom _fdroidserver_\nbara behåller APK-filerna med högst versionskoder i `repo` och flyttar övriga\ntill `archive` måste versionskoderna för en ny version vara högre än\nför en gammal. Siffrorna som representerar ABI måste alltså ligga sist\ni versionskoderna. `VercodeOperation` behöver anges för att beräkna versionskoderna, exempelvis:\n"
+  },
+  {
+    "index": 1869,
+    "source": "Some apps -- especially those without native code, using only Kotlin/Java -- are very easy to make reproducible. Others may require more work. Sadly, some apps cannot be made reproducible at all.",
+    "before": "Vissa appar, särskilt de som bara använder Kotlin eller Java och saknar maskinkod, är mycket enkla att göra reproducerbara. Andra kan kräva mer arbete. Tyvärr går det inte alls att göra vissa appar reproducerbara.",
+    "after": "Vissa appar, särskilt de som bara använder Kotlin eller Java och saknar nativ kod, är mycket enkla att göra reproducerbara. Andra kan kräva mer arbete. Tyvärr går det inte alls att göra vissa appar reproducerbara."
+  },
+  {
+    "index": 1877,
+    "source": "The initial build metadata may not work as expect. We need to test it. If you have\n_fdroidserver_ installed, run `fdroid lint <appid>` to get some hints about general\nissues and `fdroid rewritemeta <appid>` to format the metadata file. Then we can\ntry building the APK with the metadata. If you want to go the hard way, please read\n[the doc](../Build_Server_Setup) about how to run the build locally. Instead, you\ncan use our CI to test your metadata easily. Commit and push your changes to your\nfork. The pipelines will be triggered automatically. If all the pipelines pass,\ncongratulations! You have a working build metadata now. If some pipelines fail,\nplease read the log and fix the metadata accordingly.\n",
+    "before": "De första byggmetadatan kanske inte fungerar som väntat. Vi behöver testa dem.\nOm du har _fdroidserver_ installerat kör du `fdroid lint <appid>` för att få\ntips om allmänna problem och `fdroid rewritemeta <appid>` för att formatera metadatafilen. Sedan\nkan vi prova att bygga APK-filen med dessa metadata. Om du\nvill göra det manuellt kan du läsa [dokumentationen](../Build_Server_Setup) om hur du\nkör bygget lokalt. Du kan i stället använda vår CI för\natt enkelt testa dina metadata. Checka in och skicka ändringarna till\ndin förgrening. Pipelinerna startas automatiskt. Om alla lyckas har du fungerande\nbyggmetadata. Om några misslyckas läser du loggen och rättar metadata därefter.\n",
+    "after": "De ursprungliga bygguppgifterna kanske inte fungerar som väntat. Vi behöver testa dem.\nOm du har _fdroidserver_ installerat kör du `fdroid lint <appid>` för att få\ntips om allmänna problem och `fdroid rewritemeta <appid>` för att formatera metadatafilen. Sedan\nkan vi prova att bygga APK-filen med dessa metadata. Om du\nvill göra det manuellt kan du läsa [dokumentationen](../Build_Server_Setup) om hur du\nkör bygget lokalt. Du kan i stället använda vår CI för\natt enkelt testa dina metadata. Checka in och skicka ändringarna till\ndin förgrening. Pipelinerna startas automatiskt. Om alla lyckas har du fungerande\nbyggmetadata. Om några misslyckas läser du loggen och rättar metadata därefter.\n"
+  },
+  {
+    "index": 1881,
+    "source": "60 MB: shallow-clone _fdroiddata_ and _fdroidserver_",
+    "before": "60 MB för att klona _fdroiddata_ och _fdroidserver_ ytligt",
+    "after": "60 MB för att klona _fdroiddata_ och _fdroidserver_ med begränsad historik"
+  }
+]
