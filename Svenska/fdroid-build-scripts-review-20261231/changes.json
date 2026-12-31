@@ -1,0 +1,56 @@
+[
+  {
+    "index": 491,
+    "source": ":   The SDK location in the repo is in an old format, or the _build.xml_\n    is expecting such. The 'new' format is `sdk.dir` while the VERY OLD\n    format is `sdk-location`. Typically, if you get a message along the\n    lines of: \"com.android.ant.SetupTask cannot be found\" when trying to\n    build, then try enabling this option.\n",
+    "before": ":   SDK-platsen i förrådet har ett gammalt format eller så\nförväntar sig _build.xml_ ett sådant. Det ”nya” formatet är `sdk.dir`\nmedan det MYCKET GAMLA formatet är `sdk-location`. Om\ndu vid byggning får ett meddelande i stil med ”com.android.ant.SetupTask\ncannot be found” kan du prova att aktivera detta.\n",
+    "after": ":   SDK-sökvägen i förrådet har ett gammalt format eller så\nförväntar sig _build.xml_ ett sådant. Det ”nya” formatet är `sdk.dir`\nmedan det mycket gamla formatet är `sdk-location`. Om\ndu vid byggning får ett meddelande i stil med ”com.android.ant.SetupTask\ncannot be found” kan du prova att aktivera detta.\n"
+  },
+  {
+    "index": 495,
+    "source": "    In the case of an Ant project, it modifies _project.properties_ of the\n    app and possibly sub-projects. This is likely to cause the whole\n    _build.xml_ to be rewritten, which is fine if it's a 'standard'\n    Android file or doesn't already exist, but not a good idea if it's\n    heavily customised.\n",
+    "before": "    För ett Ant-projekt ändrar det `project.properties` för appen och\n    eventuellt underprojekten. Det leder sannolikt till att hela\n    `build.xml` skrivs om. Det är bra om det är\n    en ”standardfil” för Android eller om den inte\n    redan finns, men olämpligt om den är kraftigt anpassad.\n",
+    "after": "    För ett Ant-projekt ändrar det `project.properties` för appen och\n    eventuellt underprojekten. Det leder sannolikt till att hela\n    `build.xml` skrivs om. Det fungerar bra om det är\n    en ”standardfil” för Android eller om den inte\n    redan finns, men olämpligt om den är kraftigt anpassad.\n"
+  },
+  {
+    "index": 499,
+    "source": "    Otherwise, the value can be a comma-separated list of directories in\n    which to run 'android update' relative to the application directory.\n",
+    "before": "    Alternativt kan värdet vara en kommaseparerad lista över kataloger,\n    relativa till appens katalog, där ”android update” ska köras.\n",
+    "after": "    Alternativt kan värdet vara en kommaseparerad lista över kataloger där ”android update” ska köras,\n    med sökvägar relativa till appens katalog.\n"
+  },
+  {
+    "index": 501,
+    "source": ":   Adds a `java.encoding` property to _local.properties_ with the\n    given value. Generally the value will be 'utf-8'. This is picked up\n    by the SDK's ant rules, and forces the Java compiler to interpret\n    source files with this encoding. If you receive warnings during the\n    compile about character encodings, you probably need this.\n",
+    "before": ":   Lägger till egenskapen `java.encoding` i _local.properties_ med det\nangivna värdet. Vanligen är värdet ”utf-8”. Det läses\nav SDK:ns Ant-regler och tvingar Java-kompilatorn att tolka\nkällfilerna med denna teckenkodning. Om du får varningar\nom teckenkodning vid kompileringen behöver du förmodligen detta.\n",
+    "after": ":   Lägger till egenskapen `java.encoding` i _local.properties_ med det\nangivna värdet. Vanligen är värdet ”utf-8”. Egenskapen läses\nav SDK:ns Ant-regler och tvingar Java-kompilatorn att tolka\nkällfilerna med denna teckenkodning. Om du får varningar\nom teckenkodning vid kompileringen behöver du förmodligen detta.\n"
+  },
+  {
+    "index": 512,
+    "source": ":   Specifies the relative paths of files or directories to delete\n    before the build is started. The paths are relative to the base of the\n    build directory - i.e. the root of the directory structure checked\n    out from the source repository - not necessarily the directory that\n    contains _AndroidManifest.xml_.\n",
+    "before": ":   Anger relativa sökvägar till filer eller kataloger som\nska tas bort innan bygget startar. Sökvägarna är\nrelativa till byggkatalogens bas, det vill säga roten\nav katalogstrukturen som checkats ut från källkodsförrådet. Det\nbehöver inte vara katalogen som innehåller _AndroidManifest.xml_.\n",
+    "after": ":   Anger relativa sökvägar till filer eller kataloger som\nska tas bort innan bygget startar. Sökvägarna är\nrelativa till byggkatalogens bas, det vill säga roten\ni katalogstrukturen som checkats ut från källkodsförrådet. Det\nbehöver inte vara katalogen som innehåller _AndroidManifest.xml_.\n"
+  },
+  {
+    "index": 515,
+    "source": ":   Comma-separated list of external libraries (jar files) from the\n    `build/extlib` library, which will be placed in the `libs` directory\n    of the project.\n",
+    "before": ":   Kommaseparerad lista över externa bibliotek\n(jar-filer) från biblioteket `build/extlib` som placeras\ni projektets katalog `libs`.\n",
+    "after": ":   Kommaseparerad lista över externa bibliotek\n(JAR-filer) från biblioteket `build/extlib` som placeras\ni projektets katalog `libs`.\n"
+  },
+  {
+    "index": 517,
+    "source": ":   Comma-separated list of source libraries or Android projects. Each\n    item is of the form name@rev where name is the predefined source\n    library name and rev is the revision or tag to use in the respective\n    source control.\n",
+    "before": ":   Kommaseparerad lista över källkodsbibliotek eller Android-projekt. Varje post\nhar formen name@rev där name är det fördefinierade\nkällkodsbibliotekets namn och rev är den revision eller\ntagg som ska användas i respektive versionshantering.\n",
+    "after": ":   Kommaseparerad lista över källkodsbibliotek eller Android-projekt. Varje post\nhar formen `name@rev` där `name` är det fördefinierade\nkällkodsbibliotekets namn och `rev` är den revision eller\ntagg som ska användas i respektive versionshantering.\n"
+  },
+  {
+    "index": 520,
+    "source": "    Currently srclibs are used when upstream uses jar files or\n    pulls dependencies from non-trusted repositories. Because srclibs\n    can't be updated automatically, git submodule is a better choice.\n",
+    "before": "    För närvarande används srclibs när ursprungsprojektet använder jar-filer eller hämtar\n    beroenden från förråd som inte är betrodda. Eftersom srclibs inte\n    kan uppdateras automatiskt är en Git-undermodul ett bättre val.\n",
+    "after": "    För närvarande används srclibs när ursprungsprojektet använder JAR-filer eller hämtar\n    beroenden från förråd som inte är betrodda. Eftersom srclibs inte\n    kan uppdateras automatiskt är en Git-undermodul ett bättre val.\n"
+  },
+  {
+    "index": 527,
+    "source": "    You can use `$$name$$` to substitute the path to a referenced\n    srclib - see the `srclib` directory for details of this.\n",
+    "before": "    Du kan använda `$$name$$` för att ersätta det med sökvägen\n    till ett refererat srclib. Se katalogen `srclib` för detaljer.\n",
+    "after": "    Du kan använda `$$name$$` för att ersätta det med sökvägen\n    till ett srclib-bibliotek som det hänvisas till. Se katalogen `srclib` för detaljer.\n"
+  }
+]
