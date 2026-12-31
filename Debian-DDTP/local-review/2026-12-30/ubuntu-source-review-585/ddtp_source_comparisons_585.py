@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'dreamchess':('Schackspel i 3D',
+ wrap('DreamChess har 3D-grafik med OpenGL och erbjuder flera schackbräden, från klassiska träbräden till platta varianter.')+P+wrap('En måttligt stark schackmotor ingår, Dreamer. Om den är för svag kan du använda någon annan XBoard-kompatibel schackmotor, däribland de populära Crafty och GNU Chess.')+P+wrap('Andra funktioner är draglistor på skärmen med SAN-notation, möjlighet att ångra drag och sparade partier i PGN-format.')),
+'dreamchess-data':('Datafiler för dreamchess',
+ wrap('Det här paketet tillhandahåller datafilerna för DreamChess, däribland flera schackbräden från klassiska träbräden till platta varianter, 3D-modeller av schackpjäserna, grafik och ljud.')),
+'erlang-eunit':('Erlang/OTP-modul för enhetstestning',
+ wrap('Programmet EUnit innehåller moduler med stöd för enhetstestning.')),
+'fonts-bpg-georgian':('BPG:s georgiska typsnitt',
+ wrap('Det här paketet tillhandahåller en samling med tre georgiska typsnitt från BPG-InfoTech.')),
+'fonts-femkeklaver':('Enkelt handskriftstypsnitt',
+ wrap('FemkeKlaver är ett enkelt handskriftstypsnitt med kraftig, upprepad pennföring. Stilen liknar den som används i illustrerade dagböcker, med runda, sammanbundna gemener och konturtecknade versaler i blockstil.')),
+'fonts-montserrat':('Typsnitt inspirerat av gamla stadsskyltar och affischer',
+ wrap('Gamla affischer och skyltar i den traditionella stadsdelen Montserrat i Buenos Aires inspirerade utformningen av detta typsnitt, som tar till vara skönheten i stadstypografin från 1900-talets första hälft. Det är sådana bokstavsformer som får staden att se så vacker ut.')),
+'fonts-mplus':('Sans serif-typsnitt från M+ med olika vikter',
+ wrap('Det här är en samling sans serif-typsnitt med olika vikter, inklusive japanska tecken.')+P+wrap('Alla typsnitt har kompletterats med Basic Latin, Latin-1 Supplement och Latin Extended-A. De flesta utökade tecken och symboler har också tagits fram. Typsnitten överensstämmer därmed med ISO-8859-1, 2, 3, 4, 7, 9, 10, 13, 14, 15, 16, windows-1252 och T1-kodning.')+P+wrap('De proportionella typsnitten M+ P Type-1 och M+ P Type-2 har dessutom kompletterats med Latin Extended-B, Latin Extended Additional och ISO-8859-5. Många grekiska och kyrilliska tecken, IPA Extensions-tecken och symboler har också utökats. Dessa ytterligare tecken ingår preliminärt i M+ C.')),
+'fonts-sil-scheherazade':('Unicode-typsnitt med avancerat stöd för arabiska',
+ wrap('Scheherazade, uppkallat efter hjältinnan i den klassiska berättelsen om Tusen och en natt, har utformats i samma stil som traditionella typsnitt som Monotype Naskh, utökat för att täcka hela Unicodes arabiska teckenuppsättning.')+P+wrap('Målet var att skapa en enda Unicode-baserad typsnittsfamilj med ett omfattande urval av glyfer som behövs för nästan alla arabiskbaserade skriftsystem. Typsnittet använder modern typsnittsteknik för att hantera komplex typografi.')+P+wrap('Typsnittet återger arabisk skrift i förenklad form med grundläggande sammanbindande glyfer, utan ett stort urval av ytterligare ligaturer eller kontextberoende varianter (endast de obligatoriska lam-alef-ligaturerna). Den förenklade stilen föredras ofta för tydlighetens skull, särskilt i andra språk än arabiska, men kan anses mindre tilltalande i mer traditionella och skriftvanda miljöer.')+P+wrap('En variant av denna typsnittsfamilj ingår i utgåvan')+'\n'+bullets(['Scheherazade Regular'])+P+wrap('Utgåvan stöder praktiskt taget hela den arabiska teckenuppsättningen i Unicode 5.0 (med undantag för blocken Arabic Presentation Forms, som inte rekommenderas för normal användning). Typsnittets avancerade funktioner har implementerats med OpenType-teknik. Webbläsarversioner av typsnittet samt exempel i HTML/CSS finns också tillgängliga.')+P+wrap('De fullständiga källfilerna för typsnittet finns offentligt på https://github.com/silnrsi/font-awami Ett öppet arbetsflöde används för att bygga, testa och publicera utgåvor.')),
+'fonts-staypuft':('Fritt TrueType-typsnitt',
+ wrap('Stay-Puft är ett typsnitt som ritats på fri hand med ett minimum av splines. Det är genomgående rundat och påminner lite om marshmallows, så upphovspersonen kallade det Stay-Puft Marshmallow Font (se Ghostbusters om du inte förstår). Resultatet liknar ungefär Comic Sans MS. Det är lite sött och kan passa till lättsamma saker som födelsedagskort.')+P+wrap('Det täcker bara språk som använder latin1 (ISO-8859-1).')),
+'freeradius-dhcp':('DHCP-modul för FreeRADIUS-servern',
+ wrap('FreeRADIUS-servern kan fungera som DHCP-server, och den här modulen behövs för det.')),
+'gdmap':('Verktyg för att visualisera diskutrymme',
+ wrap('GdMap är ett verktyg som låter dig visualisera diskutrymme. Har du undrat varför hårddisken är full eller vilka kataloger och filer som tar mest plats? Med GdMap kan du snabbt få svar på dessa frågor. Katalogstrukturer visas med hjälp av kuddträdkartor som visualiserar en hel mapp eller till och med hela hårddisken i en enda bild.')),
+'goverlay':('Grafiskt gränssnitt för att hantera Vulkan- och OpenGL-överlägg',
+ wrap('GOverlay kan konfigurera överlägg för Vulkan och OpenGL med förhandsvisning. För närvarande stöds MangoHud, vkBasalt och ReplaySorcery.')),
+}
