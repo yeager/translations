@@ -1,0 +1,58 @@
+[
+  {
+    "component": "dev",
+    "key": "quarantine_javdb_covers.description",
+    "source_zh": "将有 JavDB 来源证据的封面移入可恢复备份区，正式封面目录只保留合格图源。",
+    "source_en": "Move covers with JavDB source evidence into a recoverable backup area, keeping only covers from qualified sources in the cover directory.",
+    "expected_sv": "Flytta omslag med underlag från JavDB till en återställbar säkerhetskopia. Behåll bara omslag från godkända källor i omslagskatalogen.",
+    "proposed_sv": "Flytta omslag med belägg för JavDB som källa till en säkerhetskopieringskatalog där de kan återställas. Behåll bara omslag från godkända källor i omslagskatalogen."
+  },
+  {
+    "component": "dev",
+    "key": "audit_creator_attributions.description",
+    "source_zh": "全库创作者归属审计与可回滚修复",
+    "source_en": "Audit creator credits across the database, with a repair that can be rolled back",
+    "expected_sv": "Granska angivelser av kreatörer i databasen med en reparation som kan återställas",
+    "proposed_sv": "Granska tillskrivningen av skapare i hela databasen och rätta den med en ändring som kan ångras."
+  },
+  {
+    "component": "dev",
+    "key": "audit_scraped_identity.description",
+    "source_zh": "重判已落库刮削归属的来源身份；只读，只出复核 CSV",
+    "source_en": "Recheck the source identity of scraped credits already in the database; read-only, writes a review CSV only",
+    "expected_sv": "Kontrollera källidentiteten för redan lagrade, insamlade angivelser på nytt. Endast läsning och en gransknings-CSV.",
+    "proposed_sv": "Kontrollera på nytt källidentiteten för redan lagrade, insamlade angivelser. Läs bara från databasen och skriv endast en CSV-fil för granskning."
+  },
+  {
+    "component": "dev",
+    "key": "upgrade_media_identity.description",
+    "source_zh": "显式升级媒体库与存储根目录的配置身份；默认仅预演，不读取账本。",
+    "source_en": "Explicitly upgrade the configuration identity of media libraries and storage roots; previews only by default and does not read the database.",
+    "expected_sv": "Uppgradera uttryckligen konfigurationsidentiteten för mediebibliotek och lagringsrötter. Som standard bara förhandsvisning, utan databasläsning.",
+    "proposed_sv": "Uppgradera konfigurationsidentiteten för mediebibliotek och lagringsrötter på uttrycklig begäran. Som standard visas bara en förhandsvisning, utan databasläsning."
+  },
+  {
+    "component": "dev",
+    "key": "audit_video_endcards.description",
+    "source_zh": "只读抽取视频首尾帧并生成片尾出处/不完整版候选。\n\n帧和 OCR sidecar 只写 generated/endcard-evidence；ledger、媒体文件、quality goal 与复核决定\n都不写。默认必须点名 --asset 或给正数 --limit，避免无意启动全库云盘批处理。\n",
+    "source_en": "Read-only extraction of the first and last frames of videos to generate end-card source / incomplete-version candidates.\n\nFrames and OCR sidecars are written only to generated/endcard-evidence; the database, media files, quality goals, and\nreview decisions are never written. By default you must name an --asset or give a positive --limit, to avoid\naccidentally starting a library-wide cloud-drive batch.\n",
+    "expected_sv": "Skrivskyddad extraktion av videors första och sista bildrutor för kandidater om slutbildens källa och ofullständiga versioner.\n\nBildrutor och OCR-sidofiler skrivs bara till generated/endcard-evidence. Databasen, mediefilerna, kvalitetsmålen och\ngranskningsbesluten skrivs aldrig. Som standard måste du ange --asset eller ett positivt --limit för att undvika\natt av misstag starta en molnkörning för hela biblioteket.\n",
+    "proposed_sv": "Skrivskyddad extraktion av videors första och sista bildrutor för kandidater om slutbildens källa och ofullständiga versioner.\n\nBildrutor och OCR-sidofiler skrivs bara till generated/endcard-evidence. Databasen, mediefilerna, kvalitetsmålen och\ngranskningsbesluten ändras inte av skriptet. Som standard måste du ange --asset eller ett positivt --limit för att undvika\natt av misstag starta en molnkörning för hela biblioteket.\n"
+  },
+  {
+    "component": "dev",
+    "key": "sync_sha1_115.description",
+    "source_zh": "115 SHA1 对账：读取服务端文件清单，按文件名和大小写入 ledger。\n\n安装 maintenance-115 可选依赖后运行；首次登录使用 115 手机 App 扫码。\nCookie 默认存入配置 Peach 数据目录的 secrets/115-cookies.txt，重复报告存入 review/。\n--cookie-file / PEACH_115_COOKIE_FILE 可指定已有 Cookie 文件；\n--dupes-out / PEACH_115_DUPES_OUT 可指定重复报告位置，需同时启用 --dupes。\n重复项默认按目录深度与 Provider 自动目录排序；--deprioritize-dir 可重复指定\n优先删除的目录名，只生成复核报告，不删除文件。\n",
+    "source_en": "115 SHA1 reconciliation: read the server-side file list and write SHA1 values into the ledger by file name and size.\n\nRun after installing the optional maintenance-115 dependencies; the first sign-in scans a QR code with the 115 mobile app.\nThe cookie is stored in secrets/115-cookies.txt under the configured Peach data directory by default; duplicate reports go to review/.\n--cookie-file / PEACH_115_COOKIE_FILE point to an existing cookie file;\n--dupes-out / PEACH_115_DUPES_OUT set the duplicate report location and need --dupes as well.\nDuplicates are ranked by directory depth and provider auto-created directories by default; --deprioritize-dir (repeatable)\nnames directories to prefer for deletion. Only a review report is written; no files are deleted.\n",
+    "expected_sv": "115 SHA1-avstämning. Läs serverns fillista och skriv SHA1-värden till huvudregistret efter filnamn och storlek.\n\nKör efter installation av de valfria maintenance-115-beroendena. Vid första inloggningen skannar du en QR-kod med 115-mobilappen.\nCookien lagras som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.\n--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig cookiefil.\n--dupes-out / PEACH_115_DUPES_OUT anger dubblettrapportens plats och kräver även --dupes.\nDubbletter rangordnas som standard efter katalogdjup och leverantörens automatiskt skapade kataloger. --deprioritize-dir kan upprepas och anger kataloger som föredras för radering. Bara en granskningsrapport skrivs, inga filer raderas.\n",
+    "proposed_sv": "115 SHA1-avstämning. Läs serverns fillista och skriv SHA1-värden till databasen efter filnamn och storlek.\n\nKör efter installation av de valfria maintenance-115-beroendena. Vid första inloggningen skannar du en QR-kod med 115-mobilappen.\nCookien lagras som standard i secrets/115-cookies.txt under Peachs konfigurerade datakatalog. Dubblettrapporter hamnar i review/.\n--cookie-file / PEACH_115_COOKIE_FILE pekar på en befintlig cookiefil.\n--dupes-out / PEACH_115_DUPES_OUT anger dubblettrapportens plats och kräver även --dupes.\nDubbletter rangordnas som standard efter katalogdjup och leverantörens automatiskt skapade kataloger. --deprioritize-dir kan upprepas och anger kataloger som föredras för radering. Bara en granskningsrapport skrivs, inga filer raderas.\n"
+  },
+  {
+    "component": "dev",
+    "key": "write_reporting_config.description",
+    "source_zh": "把构建环境里的公开 Sentry DSN 写成包根 `sentry.json`，Windows 与 macOS 打包共用。\n\n只读环境变量 `PEACH_SENTRY_DSN` 与 `PEACH_LIBRARY_SENTRY_DSN`，不读检出里的 `sentry.json`。\n本地构建缺 DSN 时写空值，安装后显示上传服务未配置；发行构建带 `--require`，\n缺失、格式不合法或两项指向同一 Sentry 项目都直接失败，不产出静默的安装包。\n",
+    "source_en": "Write the public Sentry DSNs from the build environment to `sentry.json` at the package root, shared by Windows and macOS packaging. Release builds pass `--require` and fail if a DSN is missing, malformed, or both point at the same Sentry project.",
+    "expected_sv": "Skriv offentliga Sentry-DSN:er från byggmiljön till `sentry.json` i paketroten, som delas av Windows- och macOS-paketeringen.\nLäs endast miljövariablerna `PEACH_SENTRY_DSN` och `PEACH_LIBRARY_SENTRY_DSN`, inte `sentry.json` från källkodsträdet.\nOm ett DSN saknas vid ett lokalt bygge skrivs ett tomt värde och efter installationen visas att uppladdningstjänsten inte är konfigurerad.\nUtgåvebyggen använder `--require` och misslyckas om ett värde saknas, har ogiltigt format eller om båda pekar på samma Sentry-projekt.\n Då skapas inget installationspaket med en tyst felkonfiguration.\n",
+    "proposed_sv": "Skriv offentliga Sentry-DSN:er från byggmiljön till `sentry.json` i paketroten, som delas av Windows- och macOS-paketeringen.\nLäs endast miljövariablerna `PEACH_SENTRY_DSN` och `PEACH_LIBRARY_SENTRY_DSN`, inte `sentry.json` från källkodsträdet.\nOm ett DSN saknas vid ett lokalt bygge skrivs ett tomt värde och efter installationen visas att uppladdningstjänsten inte är konfigurerad.\nByggen för utgåvor använder `--require` och misslyckas om ett värde saknas, har ogiltigt format eller om båda pekar på samma Sentry-projekt.\n Då skapas inget installationspaket med en tyst felkonfiguration.\n"
+  }
+]
