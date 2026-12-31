@@ -8,6 +8,8 @@ for x in a:
  if x['source']:p.append(polib.POEntry(msgid=x['source'],msgstr=x['target']))
 p.save('catalog.po')
 open('text.txt','w').write('\n'.join(x['target'] for x in a)+'\n')
-bad=[x['source'] for x in a if collections.Counter(protected.findall(x['source']))!=collections.Counter(protected.findall(x['target']))]
+def tokens(s):
+ return collections.Counter(m.group() for m in protected.finditer(s) if not (m.group().startswith('% ') and m.start()>0 and s[m.start()-1].isdigit()))
+bad=[x['source'] for x in a if tokens(x['source'])!=tokens(x['target'])]
 print('Formatavvikelser',len(bad));print(bad[:5])
 if bad:raise SystemExit(1)
