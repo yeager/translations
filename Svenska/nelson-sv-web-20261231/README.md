@@ -57,3 +57,5 @@ Ytterligare 287 poster har kompletterats. Sex korta eller tvetydiga fragment kr�
 Slutlig syntax- och grammatikkontroll rättade böjningen av förväntad och bevarade typfragment. Sex tvetydiga kortfragment är ännu inte kontextgranskade.
 
 De fem korta veckodagsbeteckningarna identifierades med stöd av franska Weblate-översättningar. Alla poster har nu ett förslag. Semantisk slutgranskning återstår, särskilt för mallar och TM-träffar.
+
+En ytterligare kontroll av negationer, tal, radbrytningar och kvarvarande engelska ord gjordes med semantic-audit.py. Talträffarna omfattar bland annat utskrivna svenska tal. Kandidatlistan är ett granskningsstöd.
