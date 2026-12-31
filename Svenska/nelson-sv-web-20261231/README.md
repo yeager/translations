@@ -69,3 +69,5 @@ Terminologigenomgången skiljer nu generella arrayer från matriser i 68 texter.
 Tre ytterligare texter om tät och gles representation rättades. reviewed-density.json redovisar ändringarna. ”Full” i matrisernas lagringskontext återges med ”tät”, i enlighet med [MathWorks beskrivning av full](https://www.mathworks.com/help/matlab/ref/full.html). Formatkontrollerna passerade. L10n-lint gav 0 fel och 155 varningar.
 
 Ytterligare 23 texter fick konsekventa termer för sträng- och teckenarrayer samt en förtydligad gränssnittsetikett. reviewed-text-arrays.json dokumenterar ändringarna. Formatkontrollerna passerade och l10n-lint gav 0 fel och 155 varningar.
+
+Ytterligare 29 typkrav och felmeddelanden har fått idiomatisk meningsbyggnad. reviewed-prose.json redovisar före och efter. Alla formatkontroller passerade, med 0 fel och 155 varningar från l10n-lint.

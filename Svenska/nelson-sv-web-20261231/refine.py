@@ -125,8 +125,10 @@ out={};methods=collections.Counter();ledger=[]
 array_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-array.json").read_text())}
 density_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-density.json").read_text())}
 text_array_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-text-arrays.json").read_text())}
+prose_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-prose.json").read_text())}
 for k in src:
  v,method=(menus[k],"context") if k in menus else (misc[k],"context") if k in misc else translate(k)
+ if k in prose_review:v,method=prose_review[k],"reviewed-prose"
  if k in text_array_review:v,method=text_array_review[k],"reviewed-text-array"
  if k in density_review:v,method=density_review[k],"reviewed-density"
  if k in array_review:v,method=array_review[k],"reviewed-array"
