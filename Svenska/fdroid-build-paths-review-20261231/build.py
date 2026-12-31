@@ -8,7 +8,7 @@ rules={
 1496:[('Rensning av bibliotek med maskinkod','Strippning av nativa bibliotek'),('stänga av rensningen','stänga av strippningen'),('rensa delade bibliotek','strippa delade bibliotek')],
 1498:[('NDK:s `build-id`','`build-id` i NDK')],
 1503:[('NDK:s Clang-versionssträng i avsnittet .comment','Clang-versionssträng från NDK i avsnittet `.comment`')],
-1509:[('ändrades Android SDK-verktygen så att de [ändrades]','[ändrades]')],
+1509:[('ändrades Android SDK-verktygen så att de [ändrades]','[ändrades] Android SDK-verktygen')],
 1518:[('vektorritbara resurser','vektorbaserade ritbara resurser')],
 1524:[('ange de optimerade klasserna','ange de klasser som optimeras')],
 1530:[('Resursminskning','Borttagning av oanvända resurser')]
