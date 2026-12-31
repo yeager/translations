@@ -1,0 +1,86 @@
+"""Resumable, paced DDTP source lookup for offline-reviewed drafts."""
+import hashlib
+import html
+import json
+import re
+import sqlite3
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from ddtp_send_parallel import DescriptionUnavailable, normalized
+
+ROOT = Path(__file__).resolve().parent
+CACHE = ROOT / '.ddtp-offline-review/live-lookups.sqlite3'
+TTL = 6 * 3600
+
+
+class LookupDeferred(RuntimeError):
+    """More historical IDs remain; continue on a later pass."""
+
+
+def parse_description(body, entry):
+    if 'This Description was in forky' not in body and 'This Description is in forky' not in body:
+        return None
+    pre = re.search(r'<pre>\s*Source:.*?Description: ([^\n]*)\n(.*?)\n</pre>', body, re.S)
+    if not pre:
+        return None
+    short, long = (html.unescape(re.sub(r'<[^>]+>', '', part)) for part in pre.groups())
+    if (normalized(short) != normalized(entry['original_short'])
+            or normalized(long) != normalized(entry['original_long'])):
+        return None
+    return bool(re.search(r'This Description is translated to\s*<a[^>]*>sv</a>', body))
+
+
+def lookup(entry, delay=8, max_ids=3, cache=CACHE):
+    if not 1 <= max_ids <= 10:
+        raise ValueError('Invalid lookup budget')
+    package = entry['package']
+    source = entry['source_sha256']
+    cache.parent.mkdir(exist_ok=True)
+    db = sqlite3.connect(cache)
+    try:
+        db.execute('CREATE TABLE IF NOT EXISTS lookups (package TEXT, source TEXT, '
+                   'ids TEXT, cursor INTEGER, fetched REAL, PRIMARY KEY(package,source))')
+        row = db.execute('SELECT ids,cursor,fetched FROM lookups WHERE package=? AND source=?',
+                         (package, source)).fetchone()
+        if row and time.time() - row[2] < TTL:
+            ids, cursor, fetched = json.loads(row[0]), row[1], row[2]
+        else:
+            time.sleep(delay)
+            query = urllib.parse.urlencode({'package': package})
+            with urllib.request.urlopen('https://ddtp.debian.org/ddt.cgi?' + query, timeout=30) as r:
+                body = r.read().decode('utf-8', 'replace')
+            ids = list(dict.fromkeys(re.findall(r'ddt\.cgi\?desc_id=(\d+)', body)))
+            if entry.get('description_id'):
+                ids = [str(entry['description_id'])] if str(entry['description_id']) in ids else []
+            cursor, fetched = 0, time.time()
+            with db:
+                db.execute('INSERT OR REPLACE INTO lookups VALUES(?,?,?,?,?)',
+                           (package, source, json.dumps(ids), cursor, fetched))
+        # Prefer an exact known ID if one was supplied after the cache was created.
+        if entry.get('description_id'):
+            ids = [str(entry['description_id'])] if str(entry['description_id']) in ids else []
+            cursor = 0
+        if not ids:
+            raise DescriptionUnavailable(package + ': no DDTP description ID')
+        for _ in range(max_ids):
+            if cursor >= len(ids):
+                break
+            desc = ids[cursor]
+            time.sleep(delay)
+            with urllib.request.urlopen('https://ddtp.debian.org/ddt.cgi?desc_id=' + desc,
+                                        timeout=30) as r:
+                body = r.read().decode('utf-8', 'replace')
+            published = parse_description(body, entry)
+            if published is not None:
+                return int(desc), published
+            cursor += 1
+            with db:
+                db.execute('UPDATE lookups SET cursor=? WHERE package=? AND source=?',
+                           (cursor, package, source))
+        if cursor < len(ids):
+            raise LookupDeferred(package + ': remaining historical IDs')
+        raise DescriptionUnavailable(package + ': no matching active Forky description')
+    finally:
+        db.close()
