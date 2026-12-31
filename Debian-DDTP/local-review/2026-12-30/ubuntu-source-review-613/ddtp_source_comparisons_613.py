@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'libfile-mmagic-perl':('Perlmodul för att avgöra filtyp',
+ wrap('File-MMagic är en Perl-modul som gissar filtypen utifrån innehållet, som kommandot file(1). Det har inbyggda magiposter exporterade från Apache-modulen mod_mime_magic.')),
+'libjodycode4':('Delat bibliotek för program skrivna av Jody Bruchon (körningsbibliotek)',
+ wrap('libjodycode är ett programbibliotek med kod som delas av flera program skrivna av Jody Bruchon, till exempel imagepile, jdupes, winregfs och zeromerge. Dessa koddelar kopierades mellan programmen när de uppdaterades. När antalet program ökade och det blev allt besvärligare att hålla koddelarna synkroniserade beslutade man att samla dem i ett enda återanvändbart delat bibliotek.')+P+wrap('Det här paketet tillhandahåller körningsbiblioteket för libjodycode.')),
+'liblwpx-paranoidagent-perl':('”Paranoid” underklass till LWP::UserAgent',
+ wrap('LWPx::ParanoidAgent är en underklass till LWP::UserAgent med extra skydd mot angripare. Den är avsedd för att hämta en fjärresurs på uppdrag av en möjligen illvillig användare.')+P+wrap('Klassen kan göra allt som LWP::UserAgent kan (återanrop, uppladdning från filer med mera).')+P+wrap('Stöd för proxyservrar har tagits bort eftersom skyddet i så fall bör hanteras i proxyservern.')+P+wrap('URI-scheman är begränsade till http och https.')),
+'libmedley-clojure':('Hjälpbibliotek för Clojure/ClojureScript',
+ wrap('Medley är ett resurssnålt bibliotek för Clojure/ClojureScript med användbara, huvudsakligen rena funktioner som ”saknas” i clojure.core. Medley har ett tydligt fokus och begränsar sig till en liten uppsättning allmänna funktioner.')),
+'libmoosex-types-loadableclass-perl':('Typvillkor för ClassName med typomvandling för att läsa in klassen',
+ wrap('MooseX::Types::LoadableClass och MooseX::Types::LoadableRole är typvillkor med typomvandling för att läsa in en klass eller roll.')),
+'libqsastime0':('Bibliotek för konvertering av tidsformat',
+ wrap('Biblioteket qsastime är ett enkelt bibliotek för att konvertera tidsformat. Det övervinner begränsningarna i POSIX tidsrutiner genom att tillåta tidsvariabler med hög precision över ett stort datumintervall och hantera skottsekunder korrekt. Det utformades med behoven vid vetenskaplig dataplottning i åtanke. Det här paketet tillhandahåller körningsbiblioteket.')+P+wrap('Källkoden för biblioteket ingår i källkodspaketet plplot.')),
+'libspreadsheet-parsexlsx-perl':('Perlmodul för att tolka XLSX-filer',
+ wrap('Spreadsheet::ParseXLSX är en adapter för Spreadsheet::ParseExcel som läser XLSX-filer. Dokumentation om vilka data du kan hämta från dessa klasser finns i Spreadsheet::ParseExcel, Spreadsheet::ParseExcel::Workbook, Spreadsheet::ParseExcel::Worksheet och Spreadsheet::ParseExcel::Cell.')),
+'libt4k-common0t64':('Gemensamt bibliotek för tux4kids',
+ wrap('t4k_common är ett bibliotek med kod som delas av tuxmath och tuxtype.')),
+'libtools-macro-clojure':('Clojure-verktyg för att skriva makron',
+ wrap('Det här implementerar verktyg för att skriva makron.')+P+wrap('Det är ett av Clojures standardbibliotek.')),
+'libucl1':('Portabelt komprimeringsbibliotek – körningsbibliotek',
+ wrap('UCL är ett portabelt bibliotek för förlustfri datakomprimering skrivet i ANSI C. Det implementerar flera komprimeringsalgoritmer som ger utmärkt kompressionsgrad samtidigt som de tillåter *mycket* snabb dekomprimering. Dekomprimering kräver inget ytterligare minne.')),
+'libudns0t64':('DNS-stubblösarbibliotek med stöd för asynkron körning',
+ wrap('Paketet libudns0t64 tillhandahåller det delade biblioteket libudns som behövs för att köra program som använder det.')),
+'libutf8-all-perl':('Perl-pragma för att aktivera UTF-8 överallt',
+ wrap('Pragmat utf8 låter dig skriva Perl-källkod kodad i UTF-8. Det omfattar UTF-8-strängar, variabelnamn och reguljära uttryck. utf8::all går längre och ser till att @ARGV är kodat och att filhandtag öppnas med UTF-8-kodning som standard (inklusive STDIN, STDOUT och STDERR). Om du inte vill ha UTF-8 för ett visst filhandtag måste du anropa binmode $filehandle.')),
+}
