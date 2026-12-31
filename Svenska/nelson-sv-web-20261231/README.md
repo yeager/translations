@@ -29,3 +29,5 @@ Ytterligare 56 texter om ogiltiga argument, odefinierade funktioner och byggkonf
 Ytterligare 64 texter om förväntade argument och värden har översatts.
 
 Ytterligare 38 texter om fel och systemdiagnostik har översatts. Avgränsare i terminologilistan kodas så att även operatorer med lodstreck bevaras.
+
+Ytterligare 61 korta etiketter, kommandon och veckodagar har översatts. Enstaka tvetydiga förkortningar lämnades för kontextgranskning.
