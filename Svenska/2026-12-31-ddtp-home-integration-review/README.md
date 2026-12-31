@@ -1,0 +1,3 @@
+# Swedish DDTP home integration review
+
+Eight descriptions were compared with the English source for NX584, Risco, Tedee, StarLine, Sure Petcare, Tessie, Verisure and Z-Wave.Me. Corrections address technical terminology, product names and paragraph structure. All five review tools ran with zero lint errors. Eight revisions were staged as DDTP-archive-yeager-reviewed-1461.json after live source and publication checks. Publication and human approval remain unconfirmed.
