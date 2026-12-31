@@ -1,0 +1,10 @@
+[Unit]
+Description=Repair flagged local Swedish DDTP drafts
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=DDTP_MODEL_PRIORITY=background
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_offline_repair.py
+Nice=10
+TimeoutStartSec=2h
