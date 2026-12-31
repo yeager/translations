@@ -1,6 +1,6 @@
 # Strata – diagnostik och mål, delutkast
 
-720 svenska texter har översatts mot källkatalogen. De sex TSV-filerna innehåller nycklar och texter. build.py kontrollerar formatmarkörer och bygger words-sv.partial.json samt remaining.json med återstående källtexter.
+840 svenska texter har översatts mot källkatalogen. De sju TSV-filerna innehåller nycklar och texter. build.py kontrollerar formatmarkörer och bygger words-sv.partial.json samt remaining.json med återstående källtexter.
 
 Msgfmt passerade. L10n-lint gav 0 fel och 0 varningar. Svlang, Hunspell, svensk FOSS-termbank och 15 svenska TMX-minnen användes som stöd.
 
