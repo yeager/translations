@@ -92,7 +92,7 @@ def main():
                     or key in reconciled or not row.get('language_checked')
                     or not row.get('review_note') or not row.get('signed_previous_sha256')
                     or (prior.get('batch') == batch and (
-                        prior.get('status') in ('public_equivalent','saved_verified','pending_exact','needs_check')
+                        prior.get('status') in ('public_equivalent','saved_verified','needs_check')
                         or prior.get('timestamp',0) > time.time() - (
                             900 if prior.get('status') == 'preflight_deferred' else 86400)))):
                     continue
