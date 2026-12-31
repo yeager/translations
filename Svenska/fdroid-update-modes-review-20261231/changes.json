@@ -1,0 +1,38 @@
+[
+  {
+    "index": 594,
+    "source": "This determines the method used for auto-generating new builds when new releases are available - in other words, adding a new Build Version line to the metadata. This happens in conjunction with the [_UpdateCheckMode_](#UpdateCheckMode) functionality - i.e. when an update is detected by that, it is also processed by this.",
+    "before": "Detta avgör hur nya byggen skapas automatiskt när nya utgåvor blir tillgängliga, det vill säga hur en ny Build Version-rad läggs till i metadata. Det sker tillsammans med funktionen [_UpdateCheckMode_](#UpdateCheckMode). När den upptäcker en uppdatering bearbetas uppdateringen också av den här inställningen.",
+    "after": "Detta avgör hur nya byggen skapas automatiskt när nya utgåvor blir tillgängliga, det vill säga hur en ny Build Version-rad läggs till i metadata. Det sker tillsammans med funktionen [_UpdateCheckMode_](#UpdateCheckMode). När den upptäcker en uppdatering bearbetas uppdateringen också enligt den här inställningen."
+  },
+  {
+    "index": 606,
+    "source": "`RepoManifest` - At the most recent commit, the _AndroidManifest.xml_ and _build.gradle_ files are looked for in the directory where they were found in the most recent build. The appropriateness of this method depends on the development process used by the application's developers. You should not specify this method unless you're sure it's appropriate. For example, some developers bump the version when commencing development instead of when publishing. It will return an error if the _AndroidManifest.xml_ has moved to a different directory or if the package name has changed. The current version that it gives may not be accurate, since not all versions are fit to be published. Therefore, before building, it is often necessary to check if the current version has been published somewhere by the upstream developers, either by checking for APKs that they distribute or for tags in the source code repository.",
+    "before": "`RepoManifest` – vid den senaste incheckningen letas _AndroidManifest.xml_ och _build.gradle_ upp i katalogen där de fanns i det senaste bygget. Om metoden passar beror på apputvecklarnas arbetsprocess. Ange den bara om du är säker på att den passar. Vissa utvecklare höjer till exempel versionen när utvecklingen inleds i stället för vid publicering. Den ger ett fel om _AndroidManifest.xml_ har flyttats till en annan katalog eller om paketnamnet har ändrats. Den aktuella version som anges behöver inte vara korrekt, eftersom inte alla versioner lämpar sig för publicering. Före bygget behöver du därför ofta kontrollera om ursprungsutvecklarna har publicerat versionen någonstans, antingen genom att kontrollera deras APK-filer eller taggarna i källkodsförrådet.",
+    "after": "`RepoManifest` – vid den senaste incheckningen letas _AndroidManifest.xml_ och _build.gradle_ upp i katalogen där de fanns i det senaste bygget. Om metoden passar beror på apputvecklarnas arbetsprocess. Ange den bara om du är säker på att den passar. Vissa utvecklare höjer till exempel versionen när utvecklingen inleds i stället för vid publicering. Kontrollen ger ett fel om _AndroidManifest.xml_ har flyttats till en annan katalog eller om paketnamnet har ändrats. Den aktuella version som anges behöver inte vara korrekt, eftersom inte alla versioner lämpar sig för publicering. Före bygget behöver du därför ofta kontrollera om ursprungsutvecklarna har publicerat versionen någonstans, antingen genom att kontrollera deras APK-filer eller taggarna i källkodsförrådet."
+  },
+  {
+    "index": 608,
+    "source": "`Tags` - The _AndroidManifest.xml_ and _build.gradle_ files in all tagged revisions in the source repository are checked, looking for the highest version code. The appropriateness of this method depends on the development process used by the application's developers. You should not specify this method unless you're sure it's appropriate. It shouldn't be used if the developers like to tag unstable versions or are known to forget to tag releases. Like `RepoManifest`, it will not return the correct value if the _AndroidManifest.xml_ were moved to another directory. Despite these caveats, it is often the favourite _UpdateCheckMode_.",
+    "before": "`Tags` – filerna _AndroidManifest.xml_ och _build.gradle_ i alla taggade revisioner i källkodsförrådet kontrolleras för att hitta den högsta versionskoden. Om metoden passar beror på apputvecklarnas arbetsprocess. Ange den bara om du är säker på att den passar. Den bör inte användas om utvecklarna taggar instabila versioner eller brukar glömma att tagga utgåvor. Precis som `RepoManifest` ger den inte rätt värde om _AndroidManifest.xml_ har flyttats till en annan katalog. Trots dessa förbehåll är detta ofta det föredragna _UpdateCheckMode_.",
+    "after": "`Tags` – filerna _AndroidManifest.xml_ och _build.gradle_ i alla taggade revisioner i källkodsförrådet kontrolleras för att hitta den högsta versionskoden. Om metoden passar beror på apputvecklarnas arbetsprocess. Ange den bara om du är säker på att den passar. Den bör inte användas om utvecklarna taggar instabila versioner eller brukar glömma att tagga utgåvor. Precis som `RepoManifest` ger den inte rätt värde om _AndroidManifest.xml_ har flyttats till en annan katalog. Trots dessa förbehåll är detta ofta det föredragna läget för _UpdateCheckMode_."
+  },
+  {
+    "index": 609,
+    "source": "  It currently only works for `git` repositories.\n",
+    "before": "  För närvarande fungerar det bara för `git` -förråd.\n",
+    "after": "  För närvarande fungerar det bara för `git`-förråd.\n"
+  },
+  {
+    "index": 613,
+    "source": "  Firstly, if `urlcode` is non-empty, the document from that URL is\n  retrieved, and matched against the regular expression `excode`, with\n  the first group becoming the version code.\n",
+    "before": "  Först hämtas dokumentet från `urlcode` om fältet inte\n  är tomt och matchas mot det reguljära uttrycket\n  `excode`. Den första gruppen blir versionskoden.\n",
+    "after": "  Först hämtas dokumentet från adressen i `urlcode` om fältet inte\n  är tomt och matchas mot det reguljära uttrycket\n  `excode`. Den första gruppen blir versionskoden.\n"
+  },
+  {
+    "index": 614,
+    "source": "  Secondly, if `urlver` is non-empty, the document from that URL is\n  retrieved, and matched against the regular expression `exver`, with\n  the first group becoming the version name. The `urlver` field can be\n  set to simply '.' which says to use the same document returned for\n  the version code again, rather than retrieving a different one.\n",
+    "before": "  Sedan hämtas dokumentet från `urlver` om fältet inte är tomt\n  och matchas mot det reguljära uttrycket `exver`. Den första\n  gruppen blir versionsnamnet. Fältet `urlver` kan anges som enbart ”.”,\n  vilket betyder att samma dokument som hämtades för versionskoden ska\n  användas igen i stället för att ett annat hämtas.\n",
+    "after": "  Sedan hämtas dokumentet från adressen i `urlver` om fältet inte är tomt\n  och matchas mot det reguljära uttrycket `exver`. Den första\n  gruppen blir versionsnamnet. Fältet `urlver` kan anges som enbart ”.”,\n  vilket betyder att samma dokument som hämtades för versionskoden ska\n  användas igen i stället för att ett annat hämtas.\n"
+  }
+]
