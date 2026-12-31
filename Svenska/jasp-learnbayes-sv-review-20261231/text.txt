@@ -1,0 +1,325 @@
+Den här analysen visar <b>binär klassificering</b>, ett vanligt statistiskt förfarande där observationer delas in i två grupper enligt en klassificeringsregel.
+Binär klassificering innebär att uppgifter om en observation delas upp för att ge ett binärt beslut, till exempel ja/nej eller sant/falskt.
+
+Vanliga tillämpningar av binär klassificering är
+
+<ul>
+  <li><b>Medicinsk testning och diagnostik</b>, där klassificeringen avgör om en patient har en viss sjukdom.</li>
+  <li><b>Identifiering av skräppost</b>, där klassificeringen avgör om ett meddelande, till exempel ett e-postmeddelande, är skräppost.</li>
+  <li><b>Kvalitetskontroll</b>, där klassificeringen avgör om en branschstandard är uppfylld.</li>
+</ul>
+
+Eftersom binär klassificering ofta används vid medicinsk testning liknar terminologin den medicinska, med begrepp som prevalens, tillstånd och markör.
+
+I praktiken är det viktigt att skilja mellan observationens <i>verkliga</i> tillstånd och den <i>tilldelade etikett</i> som klassificeringsregeln ger.
+I JASP kallas det verkliga tillståndet <b>tillstånd</b> (positivt/negativt) och den tilldelade etiketten kallas <b>test</b> (positivt/negativt).
+I många tillämpningar är tillstånden eller testen inte symmetriska. Därför är olika typer av fel intressanta utöver ett övergripande mått på träffsäkerhet.
+Felen skiljer exempelvis mellan att en patient har en sjukdom men får ett negativt testresultat (falskt negativt) och att en patient saknar sjukdomen men får ett positivt resultat (falskt positivt).
+
+Testets egenskaper beskrivs vanligen med dess <b>sensitivitet</b> och <b>specificitet</b>.
+Sensitiviteten är sannolikheten för ett positivt testresultat givet ett positivt tillstånd.
+Specificiteten är sannolikheten för ett negativt testresultat givet ett negativt tillstånd.
+En egenskap hos tillståndet är dess <b>prevalens</b>, det vill säga andelen av populationen som har tillståndet.
+Asymmetriska testegenskaper eller prevalensen kan leda till situationer som för ett ovant öga verkar paradoxala.
+I vissa situationer är det till exempel mer sannolikt att en patient inte har en viss sjukdom än att patienten har den, även efter ett positivt testresultat.
+
+Formellt beräknas sannolikheten att en observation har tillståndet efter ett positivt testresultat, alltså det positiva prediktiva värdet, med <b>Bayes sats</b>:
+
+%s
+
+<h5>Referenser</h5>
+Pepe, M. S. (2003). <i>The statistical evaluation of medical tests for classification and prediction</i>. Oxford University Press.
+
+<a href="https://wikipedia.org/wiki/Binary_classification">https://wikipedia.org/wiki/Binary_classification</a>
+
+<a href="https://wikipedia.org/wiki/Evaluation_of_binary_classifiers">https://wikipedia.org/wiki/Evaluation_of_binary_classifiers</a>
+
+<a href="https://wikipedia.org/wiki/Bayes%%27_theorem">https://wikipedia.org/wiki/Bayes%%27_theorem</a>
+Välkommen till binär klassificering med JASP!
+JAGS kräver strikt positiva parametrar för betafördelningarnas priorer. Ange {α, β} > 0 för priorfördelningarna för prevalens, sensitivitet och specificitet.
+Några av de angivna färgerna är ogiltiga.
+Variabeln ”Positivt tillstånd (binär)” måste ha två nivåer!
+Varje tillstånd behöver minst en observation.
+Markörens medelvärde vid positivt tillstånd (%1$s) måste vara större än medelvärdet vid negativt tillstånd (%2$s).
+Skattar parametrar för varierande tröskelvärden …
+Tabeller
+Statistik
+Skattning
+Medelvärde
+Median
+SD
+%s%% trovärdighetsintervall
+Nedre
+Övre
+R̂
+Diagnostik
+Effektiv stickprovsstorlek
+Notation
+Tolkning
+Förväxlingsmatris
+%s%% KI
+Positivt test
+Utfall
+Nedre %s
+Övre %s
+Negativt test
+Positiva/totalt
+Negativa/totalt
+Totalt
+Positivt tillstånd
+Negativt tillstånd
+Sant/totalt
+Prevalens
+Sällsynthet
+Priorer och posteriorer
+Parameter
+Prior
+Posterior
+Sensitivitet
+Specificitet
+beta(%1$s,%2$s)
+Diagram
+Sannolikhet för positivt utfall
+Inte testad
+Testad
+Negativ
+Positiv
+Testresultat
+P(Tillstånd = positivt)
+Ikondiagram
+Sant positiv
+Falskt positiv
+Falskt negativ
+Sant negativ
+Areadiagram
+ROC-kurva
+Andel falskt positiva (1 − specificitet)
+Andel sant positiva (sensitivitet)
+Total operating characteristic-kurva
+Sant positiva + falskt positiva
+Sant positiva
+Precision–recall
+Sensitivitet (recall)
+Positivt prediktivt värde (precision)
+Testegenskaper efter tröskelvärde
+Testtröskel
+Egenskap
+PPV och NPV efter tröskelvärde
+Prediktivt värde
+PPV och NPV efter prevalens
+Alluvialdiagram
+Tillstånd
+Test
+Andel av populationen
+Signaldetektion
+Markör
+Densitet
+Antal
+Skattningar
+Positivt prediktivt värde
+Negativt prediktivt värde
+Andel falskt upptäckta
+Andel falskt utelämnade
+Andel falskt positiva
+Andel falskt negativa
+Träffsäkerhet
+Odds före test
+Positiv sannolikhetskvot
+Negativ sannolikhetskvot
+F-mått
+Andel av populationen som har tillståndet.
+(Sensitivitet) Andel av dem som har tillståndet och får ett korrekt positivt testresultat.
+(Specificitet) Andel av dem som saknar tillståndet och får ett korrekt negativt testresultat.
+Andel av populationen som har tillståndet och får ett korrekt positivt testresultat.
+Andel av populationen som saknar tillståndet och får ett felaktigt positivt testresultat.
+Andel av populationen som saknar tillståndet och får ett korrekt negativt testresultat.
+Andel av populationen som har tillståndet och får ett felaktigt negativt testresultat.
+Andel av dem som testat positivt som har tillståndet.
+Andel av dem som testat negativt som saknar tillståndet.
+Andel falskt positiva bland dem som testat positivt.
+Andel falskt negativa bland dem som testat negativt.
+Komplementet till specificiteten.
+Komplementet till sensitiviteten.
+Andel av populationen som är sant positiv eller sant negativ.
+P(Test = positivt | Tillstånd = positivt)
+P(Test = negativt | Tillstånd = negativt)
+P(Tillstånd = positivt %s Test = positivt)
+P(Tillstånd = negativt %s Test = positivt)
+P(Tillstånd = negativt %s Test = negativt)
+P(Tillstånd = positivt %s Test = negativt)
+P(Tillstånd = positivt | Test = positivt)
+P(Tillstånd = negativt | Test = negativt)
+P(Tillstånd = negativt | Test = positivt)
+P(Tillstånd = positivt | Test = negativt)
+P(Test = positivt | Tillstånd = negativt)
+P(Test = negativt | Tillstånd = positivt)
+P(Tillstånd = positivt %1$s Test = positivt %2$s Tillstånd = negativt %1$s Test = negativt)
+Centrala trovärdighetsintervall baseras på %i stickprov.
+Parameterskattningarna baseras på %i MCMC-dragningar.
+positiv
+negativ
+Datainmatning
+Datasammanfattning
+Antal
+Andel
+Framgångar
+Misslyckanden
+Punktmassa vid %s
+beta(%1$s, %2$s)
+beta(%1$s, %2$s)T[%3$s, %4$s]
+binomial(%1$i, %2$s)
+betabinomial(%1$i, %2$s, %3$s)
+binomial(%1$s, beta(%2$s, %3$s)T[%4$s, %5$s])
+Medelvärdet ligger utanför trunkeringsgränserna – fel i numerisk precision.
+Stickprovsandel
+Skattningssammanfattning
+Modell
+Prior (%s)
+Prior %s
+Posterior (%s)
+Posterior %s
+Ange antal framgångar och misslyckanden.
+Varning:
+Dessa resultat baseras på %1$i %2$s och %3$i %4$s.
+Observation
+Diagrammet kunde inte skapas eftersom den numeriska precisionen är otillräcklig för %1$s.
+Populationsandel
+Prior = posterior
+Trovärdighetsintervall med fler än två toppar stöds inte i diagrammet för sekventiell analys.
+%i%% KI
+%i%% HPD
+SI (BF=%s)
+Prediktion (framgångar)
+Prediktion %s
+Prediktionens standardavvikelse
+Prediktionen för %1$s %2$s baseras på %3$s %4$s och %5$s %6$s.
+Predicerade stickprovsandelar
+Predicerat antal framgångar
+Sannolikhet
+Den övre KI-gränsen är högre än antalet framtida observationer. Ändra den övre KI-gränsen i inställningspanelen.
+Den nedre KI-gränsen är högre än antalet framtida observationer. Ändra den nedre KI-gränsen i inställningspanelen.
+Den nedre KI-gränsen är högre än den övre. Ändra KI-gränserna i inställningspanelen.
+Andel framgångar
+Testsammanfattning
+BF%s
+log(BF%s)
+Hypotes
+P(H)
+log(likelihood)
+P(H|data)
+Sammanfattningen av %1$s kunde inte beräknas. Den troligaste orsaken är otillräcklig numerisk precision när data och trunkeringsintervallet står i konflikt med varandra, det vill säga när större delen av posteriorfördelningen ligger utanför intervallet.
+Bayesfaktorer och posteriora sannolikheter kunde inte beräknas eftersom de marginella likelihooderna saknas för vissa modeller.
+Dessa resultat baseras på %1$i framgångar och %2$i misslyckanden
+Diagrammet kunde inte skapas eftersom de posteriora modellsannolikheterna inte är definierade för alla modeller.
+P(Framgångar|%s)
+P(Framgångar)
+Tabellen kunde inte skapas eftersom de posteriora modellsannolikheterna inte är definierade för alla modeller.
+Ange en hypotes för jämförelse.
+Villkorlig sannolikhet
+Gemensam sannolikhet
+Posterior sannolikhet
+Diagrammet kan inte skapas eftersom en av Bayesfaktorerna är oändlig.
+Observationer
+Minst 2 hypoteser måste anges.
+Posteriora sannolikheter och den marginella prediktionen kunde inte beräknas eftersom de marginella likelihooderna saknas för vissa modeller.
+Prediktionen för %1$i observationer baseras på %2$i framgångar och %3$i misslyckanden
+Sammanfattningstabell
+Kast
+Kryss
+ML-skattning för %s
+Intervallmassa
+Median för %s
+Prior och posterior för andelen kryss
+Andel kryss
+%1$s%% KI: [%2$s, %3$s]
+Implicit prior och posterior för %s
+Implicit posterior
+Implicit prior
+Nåldiagram
+Implicit prior och posterior för  %s
+Parametern ”%1$s” för modellen eller hypotesen ”%2$s” måste vara positiv.
+Trunkeringsintervallet för modellen eller hypotesen ”%s” måste ligga inom [0, 1].
+Parametern ”%1$s” för modellen eller hypotesen ”%2$s” måste ligga mellan 0 och 1.
+Ta bort dubblerade hypotesnamn.
+Ta bort dubblerade modellnamn.
+”Framgångar”
+ingen
+och
+%1$s %2$s – diagram
+Diagram över prior och posterior
+Sekventiell analys – punktskattning
+%s sekventiell analys – intervall
+Sekventiell analys – staplad
+Sekventiell posterior uppdatering
+Prediktionssammanfattning
+%s – prediktionsdiagram
+Villkorliga priordiagram
+Villkorliga posteriordiagram
+Gemensamma priordiagram
+Gemensamma posteriordiagram
+Marginella priordiagram
+Marginella posteriordiagram
+%1$s %2$s – prediktionsdiagram
+%s – diagram över prior och posterior
+%s – diagram över prediktiv träffsäkerhet
+%s – sekventiell analys
+medelvärde
+median
+typvärde
+Välkommen till analysen Binomialskattning i modulen Learn Bayes. Analysen visar bayesiansk skattning med binomialexempel.
+Välkommen till analysen Binomialtestning i modulen Learn Bayes. Analysen visar bayesiansk testning med binomialexempel.
+Välkommen till analysen Gaussisk skattning i modulen Learn Bayes. Analysen visar bayesiansk skattning med gaussiska exempel.
+Välkommen till analysen Gaussisk testning i modulen Learn Bayes. Analysen visar bayesiansk testning med gaussiska exempel.
+I avsnittet ”Data” anger du analysens indata. Med ”Välj variabel” väljer du en variabel (”Vald”) från en datamängd som laddats in i JASP. Variabelns nivåer behöver också klassificeras som framgångar (”Framgångar”) eller misslyckanden (”Misslyckanden”).
+I avsnittet ”Data” anger du analysens indata. Med ”Välj variabel” väljer du en variabel (”Vald”) från en datamängd som laddats in i JASP. Ange också standardavvikelsen för populationens normalfördelning (”SD”).
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange antalet framgångar (”Framgångar”) och antalet misslyckanden (”Misslyckanden”). Modellerna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange antalet framgångar (”Framgångar”) och antalet misslyckanden (”Misslyckanden”). Hypoteserna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange det observerade medelvärdet (”Medelvärde”), standardavvikelsen för populationens normalfördelning (”SD”) och antalet observationer (”Observationer”). Modellerna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange det observerade medelvärdet (”Medelvärde”), standardavvikelsen för populationens normalfördelning (”SD”) och antalet observationer (”Observationer”). Hypoteserna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange sekvens” kan du mata in observationerna manuellt i en viss ordning. Ange de enskilda observerade utfallen i ”Kommaseparerad observationssekvens” och klassificera observationstyperna som framgångar (”Framgångar”) eller misslyckanden (”Misslyckanden”).
+I avsnittet ”Data” anger du analysens indata. Med ”Ange sekvens” kan du mata in observationerna manuellt i en viss ordning. Ange de enskilda numeriska utfallen i ”Kommaseparerad observationssekvens” och standardavvikelsen för populationens normalfördelning (”SD”).
+Med ”Prediktiv träffsäkerhet” kan du jämföra den prediktiva träffsäkerheten för alla hypoteser. Den avser hur sannolika data är givet hypoteserna.
+Alternativet ”Villkorlig” visar alla prediktiva träffsäkerheter var för sig, som om de vore enskilda modeller utan andra hypoteser.
+Alternativet ”Gemensam” visar alla prediktiva träffsäkerheter med hänsyn till hypotesernas priora sannolikheter genom att multiplicera de villkorliga träffsäkerheterna med dessa sannolikheter.
+Alternativet ”Normaliserad” visar de prediktiva träffsäkerheterna tillsammans med hänsyn till övriga hypoteser. De gemensamma träffsäkerheterna normaliseras med sannolikheten för data, vilket ger hypotesernas posteriora sannolikheter.
+Alternativet ”Testresultat” visar ett diagram över hur den prediktiva träffsäkerheten för alla hypoteser förändras sekventiellt (y-axeln). Figuren visar uppdateringen som om de enskilda observationerna kom en i taget (x-axeln).
+Alternativet ”Normaliserad” visar de prediktiva träffsäkerheterna tillsammans med hänsyn till övriga hypoteser. De gemensamma träffsäkerheterna normaliseras med sannolikheten för data, vilket ger hypotesernas posteriora sannolikheter vid den aktuella tidpunkten.
+Med ”Bayesfaktor” kan du jämföra hypotesernas prediktiva träffsäkerhet med övriga hypoteser (”mot alla”), den bästa hypotesen (”mot bästa”) eller en viss hypotes som du väljer i listan ”mot” (den valda hypotesen motsvarar ”0” i BF%1$s%2$s). Du kan byta plats på täljare och nämnare genom att välja ”BF%2$s%1$s”, vilket kvantifierar stödet för den andra hypotesen, eller välja logaritmisk skala med ”log(BF%1$s%2$s)”.
+Alternativet ”Uppdateringstabell” skapar en numerisk sammanfattning av den visade figuren.
+<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Typvärde
+Varning! Sannolikheterna att vinna en poäng får inte alla vara noll. Justera indata!
+Varning! Antalet spelare måste vara minst 2. Justera indata!
+Varning! Antalet spelare får vara högst 9. Justera indata!
+Varning! Minst 1 poäng krävs för att vinna. Justera indata!
+Varning! Spelare %1$s har redan vunnit spelet. Justera indata!
+Varning! Indata får inte innehålla negativa värden. Justera indata!
+Spelare
+p(vinna 1 poäng)
+Vunna poäng
+Analytiskt
+p(vinna spelet)
+Simulerat
+Sannolikhet att spelare A vinner
+Antal simulerade spel
+p(A vinner spelet)
+Antalet spelare (%1$i) stämmer inte med antalet poäng per spelare när spelet avbröts (%2$i). Kontrollera de aktuella inställningarna.
+Prior för spelskicklighet
+Endast numeriska värden är tillåtna.
+normal (%1$s, %2$s)
+normal (%1$.2f, %2$.2f)
+normal (%1$s, %2$.2f)
+Stickprovsmedelvärde
+Prior (μ)
+Priorns medelvärde
+Posterior (μ)
+Posteriorns medelvärde
+Populationsmedelvärde
+Prediktion
+Prediktionens medelvärde
+Ange datas standardavvikelse.
+Prediktionen för %1$s framtida %2$s baseras på %3$s.
+Stickprovsmedelvärden
+Framtida data
+Inklusions-BF
