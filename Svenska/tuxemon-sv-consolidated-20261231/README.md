@@ -45,3 +45,12 @@ Ingen fil skickades till Weblate. Den tidigare kontrollen fick HTTP 403 vid
 aktivering och Weblates engelska export skiljde sig från utvecklingsgrenen.
 
 Kör bash run-qa.sh för att upprepa de automatiska kontrollerna och projektets katalogtest.
+
+## Fördjupad dialoggranskning
+
+Sju ytterligare rättningar har gjorts efter jämförelse med engelsk dialog.
+De omfattar bland annat talet vid Omnichannels jubileum, radioprogrammet
+och dialogen om Drokoron. Rättningarna finns i corrections.json och
+refine-dialogue.py. Projektets språkläsare laddade åter alla 5 400 värden.
+Automatisk granskning gav 0 lintfel och 3 varningar. En oberoende manuell
+granskning av samtliga 5 400 poster återstår.
