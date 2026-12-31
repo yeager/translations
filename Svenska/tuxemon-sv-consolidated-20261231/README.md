@@ -7,9 +7,9 @@ Två nycklar har motstridiga engelska värden, tm_all_in_description och
 crystal_town. De behöver separata nycklar i källprojektet. Katalogen använder
 det första värdet för respektive nyckel.
 
-Tre riktade korrigeringar dokumenteras i corrections.json. Två ovanliga
+Fem riktade korrigeringar dokumenteras i corrections.json. Två ovanliga
 formatfält i dialogen har återställts till källans exakta form och en avslutande
-radbrytning har återställts. Ortnamnet Crystal har korrigerats.
+radbrytning har återställts. Ortnamnet Crystal har korrigerats och två texter för tangentbindningar har förtydligats.
 
 ## Verifiering
 
