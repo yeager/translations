@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'libppix-utils-perl':('Hjälpfunktioner för PPI',
+ wrap('PPIx::Utils är en samling hjälpfunktioner för att arbeta med PPI-dokument. Funktionerna är ordnade i undermoduler och kan importeras från respektive undermodul eller via den här modulen.')+P+wrap('Funktionerna kom ursprungligen från Perl::Critic::Utils och relaterade moduler och har brutits ut till den här distributionen för användning utanför Perl::Critic.')),
+'libqt5contact5-plugin-sqlite':('SQLite-baserad insticksmodul för QtPIM Contacts',
+ wrap('Bakände för QtContacts-API:et som lagrar kontaktinformation i en lokal SQLite-databas.')),
+'libsoap-wsdl-perl':('Perlmodul för SOAP med WSDL-stöd',
+ wrap('SOAP::WSDL ger enkel åtkomst till webbtjänster med WSDL-beskrivningar.')+P+wrap('WSDL-beskrivningen tolkas och lagras i minnet. Dina data serialiseras enligt reglerna i WSDL. De enda transportmekanismer som för närvarande stöds är http och https.')),
+'libtemplate-plugin-javascript-perl':('Perlmodul för att anpassa text för JavaScript',
+ wrap('Template::Plugin::JavaScript är ett Template Toolkit-filter som automatiskt anpassar din text så att den kan användas säkert i JavaScript-citat. Du behöver bara aktivera filtret inuti en JavaScript-sträng så att alla metatecken automatiskt maskeras.')),
+'libtigris-clojure':('Strömbaserad JSON-maskering för Clojure',
+ wrap('Tigris tillhandahåller en ström för att maskera JSON-strängar medan de läses från en annan ström. Den här strängkodningen från ström till ström gör det enkelt att integrera JSON-maskering i en databehandlingskedja.')),
+'mactelnet-locales':('Språkfiler för mactelnet-client och mactelnet-server',
+ wrap('Det här är språkfiler för verktygen mactelnet-client och mndp samt inloggningstjänsten mactelnet-server.')),
+'megatools':('Kommandoradsklient för molnlagringstjänsten Mega',
+ wrap('Megatools är en samling program för åtkomst till tjänsten Mega.co.nz från kommandoraden.')+P+wrap('Med Megatools kan du kopiera både enskilda filer och hela katalogträd till och från molnet. Du kan också strömma ned filer, till exempel för att förhandsvisa video och ljud utan att först behöva hämta hela filen.')+P+wrap('Megatools är robusta och optimerade för att arbeta så snabbt som Mega-servrarna tillåter. Minnesbehovet och CPU-användningen hålls på ett minimum.')),
+'node-mathjax-full':('JavaScript-bibliotek för att visa matematik i webbläsare',
+ wrap('MathJax är en visningsmotor med öppen källkod i JavaScript för notation i LaTeX, MathML och AsciiMath som fungerar i alla moderna webbläsare. Den utformades för att samla de senaste framstegen inom webbteknik i en enhetlig plattform för matematik på webben med stöd för de viktigaste webbläsarna och operativsystemen. Användaren behöver inte göra några inställningar (inga insticksmoduler eller program behöver installeras). Författaren kan därför skriva webbdokument med matematik och vara säker på att användarna kan visa den naturligt och enkelt. Inkludera bara MathJax och lite matematik på en webbsida så sköter MathJax resten.')),
+'openarena-server':('Server och spellogik för OpenArena',
+ wrap('OpenArena är ett innehållspaket med öppen källkod för ioQuake3 som licensieras under GPL och i praktiken skapar ett fritt fristående spel. Även om OpenArena är ett fritt alternativ till id Software Inc:s Quake 3 Arena är det INTE kompatibelt med det proprietära spelet!')+P+wrap('Det här paketet installerar OpenArenas dedikerade server och dess init-skript.')),
+'pg-activity':('Verktyg för realtidsövervakning av PostgreSQL-servrar',
+ wrap('PgActivity är ett curses-baserat verktyg för att visa information från en körande PostgreSQL-databasserver i realtid.')+P+wrap('Det är utformat efter standardverktyget top och visar information som:')+'\n'+bullets(['Körande, väntande och blockerande frågor','CPU-, minnes- och I/O-användning för varje fråga','Frågornas körtid'])+P+wrap('Det tillhandahåller också interaktiva kommandon för att sortera, filtrera, bläddra i och utöka den visade listan med frågor.')),
+'pgcluu':('Verktyg för prestandaövervakning och granskning av PostgreSQL',
+ wrap('pgCluu är ett verktyg för prestandaövervakning och granskning av PostgreSQL. Det är ett Perl-program för fullständig granskning av prestanda hos PostgreSQL-kluster och systemet. Det är uppdelat i tre delar:')+P+wrap('pgcluu_collectd: samlar in statistik för PostgreSQL-klustret med kommandoradsverktyget psql och sar från paketet sysstat')+P+wrap('pgcluu: genererar statiska HTML-utdata med diagram och grafer')+P+wrap('pgcluu.cgi: genererar dynamiska HTML-utdata med diagram och grafer')),
+'php-email-validator':('Bibliotek för e-postvalidering enligt flera RFC:er',
+ wrap('EmailValidator kan användas för strikt validering av e-postadresser enligt RFC-standarderna.')),
+}
