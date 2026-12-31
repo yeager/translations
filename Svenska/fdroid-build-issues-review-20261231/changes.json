@@ -1,0 +1,38 @@
+[
+  {
+    "index": 1448,
+    "source": "The scripts from [reproducible-apk-tools](https://github.com/obfusk/reproducible-apk-tools)  (available in _fdroiddata_ as a `srclib`) may help to make builds reproducible, e.g. by fixing newlines (CRLF vs LF) or making ZIP ordering deterministic, if removing the cause of the differences is not a realistic option.  Depending on specifics, these scripts need to be used by upstream developers before signing their APKs, by the _fdroiddata_ recipe, or both.",
+    "before": "Skripten från [reproducible-apk-tools](https://github.com/obfusk/reproducible-apk-tools), som finns i _fdroiddata_ som en `srclib`, kan hjälpa till att göra byggen reproducerbara. De kan exempelvis rätta radslut (CRLF respektive LF) eller göra ordningen i ZIP-filer deterministisk om det inte är realistiskt att undanröja orsaken till skillnaderna. Beroende på omständigheterna behöver originalutvecklarna använda skripten innan de signerar APK-filerna, byggreceptet i _fdroiddata_ använda dem eller båda delarna.",
+    "after": "Skripten från [reproducible-apk-tools](https://github.com/obfusk/reproducible-apk-tools), som finns i _fdroiddata_ som en `srclib`, kan hjälpa till att göra byggen reproducerbara. De kan exempelvis rätta radslut (CRLF respektive LF) eller göra ordningen i ZIP-filer deterministisk om det inte är realistiskt att undanröja orsaken till skillnaderna. Beroende på omständigheterna behöver originalutvecklarna använda skripten innan de signerar APK-filerna, användas i byggreceptet i _fdroiddata_ eller användas på båda sätten."
+  },
+  {
+    "index": 1449,
+    "source": "Originally created to inject non-determinism in build processes, [disorderfs](https://salsa.debian.org/reproducible-builds/disorderfs) can also do the opposite: make reading from the filesystem deterministic.  In some cases this can make e.g. `resources.arsc` reproducible.  Here is an example from an existing recipe:",
+    "before": "[disorderfs](https://salsa.debian.org/reproducible-builds/disorderfs) skapades ursprungligen för att införa icke-determinism i byggprocesser. Det kan också göra motsatsen och göra läsning från filsystemet deterministisk. I vissa fall kan detta exempelvis göra `resources.arsc` reproducerbar. Här är ett exempel från ett befintligt byggrecept:",
+    "after": "[disorderfs](https://salsa.debian.org/reproducible-builds/disorderfs) skapades ursprungligen för att införa icke-determinism i byggprocesser. Det kan också göra motsatsen och göra läsningen från filsystemet deterministisk. I vissa fall kan detta exempelvis göra `resources.arsc` reproducerbar. Här är ett exempel från ett befintligt byggrecept:"
+  },
+  {
+    "index": 1452,
+    "source": "There are various ways builds can be unreproducible.  Some are relatively easy to avoid, others are hard to fix.  We've tried to list some common sources below.",
+    "before": "Det finns flera sätt som byggen kan bli omöjliga att reproducera på. Vissa är relativt enkla att undvika och andra svåra att rätta. Nedan listar vi några vanliga orsaker.",
+    "after": "Det finns flera orsaker till att byggen inte går att reproducera. Vissa är relativt enkla att undvika och andra svåra att rätta. Nedan listar vi några vanliga orsaker."
+  },
+  {
+    "index": 1456,
+    "source": "NB: this should be fixed in Android Gradle plugin (`com.android.tools.build:gradle` / `com.android.application`) `7.1.X` and later.",
+    "before": "Obs! Detta bör vara rättat i Gradle-insticksmodulen för Android (`com.android.tools.build:gradle` / `com.android.application`) från `7.1.X` och senare.",
+    "after": "Obs! Detta bör vara rättat i Gradle-insticksmodulen för Android (`com.android.tools.build:gradle` / `com.android.application`) i version `7.1.X` och senare."
+  },
+  {
+    "index": 1462,
+    "source": "Using `apksigner` from build-tools version 34 produces APKs verifiable by `apksigcopier`, but newer versions will fail.  We are tracking this issue in [#3299](https://gitlab.com/fdroid/fdroiddata/-/issues/3299) and there's more info in [apksigcopier issues 105](https://github.com/obfusk/apksigcopier/issues/105). Github Actions CI Ubuntu images starting July 2024 have version 35 included, so one needs to manually select the `apksigner` version from 34 instead of the default templated \"latest version\".",
+    "before": "Med `apksigner` från build-tools version 34 skapas APK-filer som kan verifieras med `apksigcopier`, men med nyare versioner misslyckas verifieringen. Vi följer problemet i [#3299](https://gitlab.com/fdroid/fdroiddata/-/issues/3299) och mer information finns i [ärende 105 för apksigcopier](https://github.com/obfusk/apksigcopier/issues/105). Ubuntu-avbildningarna för GitHub Actions CI har sedan juli 2024 version 35, så du behöver manuellt välja `apksigner` från version 34 i stället för standardvärdet ”latest version” i mallen.",
+    "after": "Med `apksigner` från build-tools version 34 skapas APK-filer som kan verifieras med `apksigcopier`, men med nyare versioner misslyckas verifieringen. Vi följer problemet i [#3299](https://gitlab.com/fdroid/fdroiddata/-/issues/3299) och mer information finns i [ärende 105 för apksigcopier](https://github.com/obfusk/apksigcopier/issues/105). Ubuntu-avbildningarna för GitHub Actions CI har sedan juli 2024 version 35, så du behöver manuellt välja `apksigner` från version 34 i stället för mallens standardvärde ”latest version”."
+  },
+  {
+    "index": 1481,
+    "source": "This can affect `.dex` files (though that seems to be rare) or native code (e.g.  Rust).",
+    "before": "Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller inbyggd maskinkod, exempelvis Rust.",
+    "after": "Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller nativ kod, exempelvis kod skriven i Rust."
+  }
+]
