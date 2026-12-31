@@ -27,3 +27,5 @@ Ytterligare 61 feltexter har översatts. Inbäddade radbrytningar i källtextern
 Ytterligare 56 texter om ogiltiga argument, odefinierade funktioner och byggkonfiguration har översatts.
 
 Ytterligare 64 texter om förväntade argument och värden har översatts.
+
+Ytterligare 38 texter om fel och systemdiagnostik har översatts. Avgränsare i terminologilistan kodas så att även operatorer med lodstreck bevaras.

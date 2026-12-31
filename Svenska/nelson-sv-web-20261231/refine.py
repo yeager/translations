@@ -104,6 +104,7 @@ def translate(k):
  if m:return f"Odefinierad funktion '{m[1]}' för indataargumenten.",'undefined'
  return None,None
 from extra import tr as extra_translate, expected_rule
+from pairs import translate as pair_translate
 from must import translate_must
 from diagnostics import translate as diagnostic
 from syntax_messages import translate as syntax
@@ -112,6 +113,7 @@ values=dict(line.split("|",1) for line in (r/"value.tsv").read_text().splitlines
 misc=dict(line.split("|",1) for line in (r/"misc.tsv").read_text().splitlines() if "|" in line)
 menus=dict(line.split("|",1) for line in (r/"menus.tsv").read_text().splitlines() if "|" in line)
 technical=dict(line.split("|",1) for line in (r/"technical.tsv").read_text().splitlines() if "|" in line)
+technical.update({k.replace("{PIPE}","|"):v.replace("{PIPE}","|") for k,v in list(technical.items())})
 technical.update({k.replace("\\n","\n").replace("\\t","\t"):v.replace("\\n","\n").replace("\\t","\t") for k,v in list(technical.items())})
 tm=json.loads((r/"tm-matches.json").read_text())
 out={};methods=collections.Counter();ledger=[]
@@ -125,7 +127,7 @@ for k in src:
   v=expected_rule(k)
   if v is not None:method='expected-template'
  if v is None:
-  v=syntax(k) or diagnostic(k) or translate_must(k) or extra_translate(k)
+  v=pair_translate(k) or syntax(k) or diagnostic(k) or translate_must(k) or extra_translate(k)
   if v is not None:method='template'
   else:v=draft[k];method='unreviewed'
  out[k]=v;methods[method]+=1
