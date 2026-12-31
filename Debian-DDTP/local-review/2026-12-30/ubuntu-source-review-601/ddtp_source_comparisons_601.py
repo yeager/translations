@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'python3-httptools':('Ramverksoberoende HTTP-verktyg (Python 3-version)',
+ wrap('httptools är en Python-bindning för nodejs HTTP-tolk. Det innehåller två klasser, httptools.HttpRequestParser och httptools.HttpResponseParser, samt en funktion för att tolka URL:er, httptools.parse_url.')),
+'python3-zstd':('Python-bindningar för komprimeringsbiblioteket ZSTD av Yann Collet',
+ wrap('Zstandard, eller kort och gott zstd, är en snabb algoritm för förlustfri komprimering, inriktad på realtidskomprimering med hastighet i nivå med zlib och bättre kompressionsgrad.')),
+'qml6-module-org-kde-kirigamiaddons-tableview':('Modul för tabellvyer i QML',
+ wrap('Det här paketet innehåller QML-modulen tableview. Det är en QML-modul för körning som tillhandahåller verktyg för tabellvyer.')),
+'rtags':('Klient/server-indexerare för C/C++ med Emacs-integration',
+ wrap('RTags är ett klient/server-program som indexerar C/C++-kod och lagrar en beständig filbaserad databas med referenser, deklarationer, definitioner, symbolnamn med mera. Det finns också begränsat stöd för ObjC/ObjC++. Du kan hitta symboler efter namn, även inom nästlade klasser och namnrymder. Framför allt ger det bra stöd för att följa symboler och hitta referenser. Det har också praktiska funktioner som namnbyte av symboler och integration med clangs ”fixits” (https://clang.llvm.org/diagnostics.html).')),
+'ruby-atomic':('Implementation av atomära referenser för JRuby, Rubinius och MRI',
+ wrap('En implementation av atomära referenser för JRuby, Rubinius och MRI.')+P+wrap('Det här biblioteket tillhandahåller en Atomic-klass som garanterar atomära uppdateringar av sitt lagrade värde.')),
+'ruby-msgpack':('Ruby-bibliotek för MessagePack',
+ wrap('ruby-msgpack är ett Ruby-bibliotek för MessagePack, en effektiv binär objektsserialisering. Det gör det möjligt att utbyta strukturerade objekt mellan många språk, liksom JSON. Till skillnad från JSON är det mycket snabbt och kompakt.')),
+'ruby-thread-safe':('Trådsäkra samlingar och verktyg för Ruby',
+ wrap('Det här Ruby-biblioteket innehåller en samling datastrukturer med trådsäkra versioner av arrayer och avbildningar. Datastrukturerna låser själva objekten vid varje metodanrop så att bara en tråd i taget kan läsa eller skriva.')+P+wrap('Dessa datastrukturer och verktygen i biblioteket gör det enklare att programmera trådsäkert i Ruby.')),
+'spfquery':('Fråga SPF (Sender Policy Framework) för att validera e-postavsändare',
+ wrap('Sender Policy Framework (SPF) är ena delen av protokollparet SPF/SRS. SPF låter e-postsystem som Sendmail, Postfix, Exim, Zmailer och MS Exchange kontrollera SPF-poster och säkerställa att e-post är auktoriserad av domännamnet den kommer från. Detta förhindrar förfalskning av e-post som ofta används av skräppostavsändare, bedragare och e-postvirus eller -maskar.')+P+wrap('Det här paketet innehåller enkla verktyg som använder libspf2 för att testa och fråga efter SPF-poster.')),
+'ssdeep':('Verktyg för rekursiv styckevis hashning',
+ wrap('ssdeep är ett verktyg för rekursiv beräkning och jämförelse av kontextutlöst styckevis hashning (även kallad ungefärlig hashning).')+P+wrap('Ungefärlig hashning är en metod för att jämföra filer som liknar varandra men inte är identiska. Verktyget kan jämföra filer som vanlig hashning gör (som md5sum eller sha1sum) men hittar även liknande filer med små skillnader.')+P+wrap('Det kan till exempel identifiera ändrade versioner av kända filer även om data har lagts till, ändrats eller tagits bort i de nya filerna.')+P+wrap('Det här paketet är användbart vid forensiska undersökningar.')),
+'subnetcalc':('Undernätskalkylator för IPv4/IPv6',
+ wrap('SubNetCalc är en kalkylator för undernätsadresser i IPv4/IPv6. För en angiven IPv4- eller IPv6-adress och nätmask eller prefixlängd beräknar den nätverksadress, bredsändningsadress, maximalt antal värdar och värdadressintervall. Utdata färgläggs för bättre läsbarhet, exempelvis nätverks- och värddelen. Den skriver också ut adresserna i binär form för att göra dem lättare att förstå. Dessutom kan den identifiera adresstypen, till exempel multicast, unique local eller site local, och extrahera ytterligare information från adressen, såsom typ, räckvidd och gränssnitts-ID. Slutligen kan den generera IPv6-prefix för unika lokala adresser.')),
+'sxid':('Kontroll av filer och kataloger med suid och sgid',
+ wrap('Det här programmet körs som ett cron-jobb. Det spårar ändringar i dina s[ug]id-filer och kataloger. Om det finns nya sådana, om bitarna inte längre är satta eller om bitarna eller andra lägen har ändrats rapporterar det ändringarna. Du kan också köra det manuellt för stickprov.')+P+wrap('Det spårar s[ug]id-filer med SHA-256-kontrollsummor. Det hjälper till att upptäcka om filer har manipulerats på ett sätt som inte skulle synas vid vanlig kontroll av namn och rättigheter. Kataloger spåras med inoder.')),
+'tdom':('Snabbt XML/DOM/XPath/XSLT/HTML/JSON-tillägg för Tcl skrivet i C',
+ wrap('tDOM använder Expat, XML-tolken av James Clark, med stöd för namnrymder och DTD. Det innehåller en ändrad version av Tclexpat, Tcl-gränssnittet till Expat, med händelsebaserad push-tolkning (liknande SAX) och pull-tolkning (liknande StAX) av XML. tDOM har en (partiell) implementation av DOM-I och DOM-II i C för maximal prestanda och minimalt minnesbehov. En mycket komplett, standardenlig och snabb XPath-implementation ingår. En snabb XSLT-implementation i C kompletterar grundfunktionerna. tDOM har ett gränssnitt till HTML5-tolken gumbo och tillhandahåller en robust JSON-tolk och -serialiserare för konvertering från JSON till JSON. Dokumentation finns i TMML, HTML och nroff-format.')),
+}
