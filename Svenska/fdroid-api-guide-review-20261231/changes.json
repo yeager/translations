@@ -1,0 +1,50 @@
+[
+  {
+    "index": 89,
+    "source": "As of index-v2, there is support for files that only contain the changes, known as \"diff\" files.  There is also a separate entry point, which is signed by a JAR and a GPG signature and lists the available index and diff files.",
+    "before": "Från och med index-v2 finns stöd för filer som bara innehåller ändringarna, så kallade diff-filer. Det finns också en separat ingångspunkt som är signerad med en JAR-signatur och en GPG-signatur och listar tillgängliga index- och diff-filer.",
+    "after": "Från och med index-v2 finns stöd för filer som bara innehåller ändringarna, så kallade diff-filer. Det finns också en separat ingångspunkt som är signerad med både en JAR-signatur och en GPG-signatur. Den listar tillgängliga index- och diff-filer."
+  },
+  {
+    "index": 93,
+    "source": "The v1 repo index formats come in the form of a signed JAR file that contains _index-v1.json_.  The best method is to verify the JAR signature, then extract _index-v1.json_ if it validates. The _fdroidserver_ Python library provides `fdroidserver.download_repo_index()` to make this easy to do.",
+    "before": "Indexformatet för v1-förråd tillhandahålls som en signerad JAR-fil som innehåller _index-v1.json_. Bäst är att först verifiera JAR-signaturen och sedan extrahera _index-v1.json_ om verifieringen lyckas. Python-biblioteket *fdroidserver* tillhandahåller `fdroidserver.download_repo_index()` för att förenkla detta.",
+    "after": "Förrådsindexet i v1-format tillhandahålls som en signerad JAR-fil som innehåller _index-v1.json_. Bäst är att först verifiera JAR-signaturen och sedan extrahera _index-v1.json_ om verifieringen lyckas. Python-biblioteket *fdroidserver* tillhandahåller `fdroidserver.download_repo_index()` för att förenkla detta."
+  },
+  {
+    "index": 101,
+    "source": "Signer index",
+    "before": "Signerindex",
+    "after": "Index över signerare"
+  },
+  {
+    "index": 102,
+    "source": "There is a simple index file that lists the SHA-256 fingerprint of each [signer](https://source.android.com/docs/security/features/apksigning/v2#apk-signature-scheme-v2-block) used by <tt>f-droid.org</tt> to sign each package.  This is the source of truth for determining the official <tt>f-droid.org</tt> signer for any given APK.  In order to know whether a given APK signed by <tt>f-droid.org</tt>, check the signer index:\n",
+    "before": "Det finns en enkel indexfil som listar SHA-256-fingeravtrycket för varje [signerare](https://source.android.com/docs/security/features/apksigning/v2#apk-signature-scheme-v2-block) som <tt>f-droid.org</tt> använder för att signera varje paket. Den är den auktoritativa källan för att avgöra vem som är den officiella <tt>f-droid.org</tt>-signeraren för en viss APK. Kontrollera signerindexet för att avgöra om en viss APK är signerad av <tt>f-droid.org</tt>:\n",
+    "after": "Det finns en enkel indexfil som listar SHA-256-fingeravtrycket för varje [signerare](https://source.android.com/docs/security/features/apksigning/v2#apk-signature-scheme-v2-block) som <tt>f-droid.org</tt> använder för att signera varje paket. Den är den auktoritativa källan för att avgöra vem som är den officiella signaturen från <tt>f-droid.org</tt> för en viss APK. Kontrollera signerindexet för att avgöra om en viss APK är signerad av <tt>f-droid.org</tt>:\n"
+  },
+  {
+    "index": 108,
+    "source": "App build metadata",
+    "before": "Apparnas byggmetadata",
+    "after": "Byggmetadata för appar"
+  },
+  {
+    "index": 118,
+    "source": "[_mirror-monitor_](https://gitlab.com/fdroid/mirror-monitor) and [_repo-monitor_](https://gitlab.com/fdroid/repo-monitor) are automated jobs that check various stats about _f-droid.org_ mirrors and third party repos respectively.  They each provide a single, large JSON log of all the times the checks where run:",
+    "before": "[_mirror-monitor_](https://gitlab.com/fdroid/mirror-monitor) och [_repo-monitor_](https://gitlab.com/fdroid/repo-monitor) är automatiserade jobb som kontrollerar olika mätvärden för _f-droid.org_:s speglar respektive tredjepartsförråd. Båda tillhandahåller en enda stor JSON-logg över alla tillfällen då kontrollerna kördes:",
+    "after": "[_mirror-monitor_](https://gitlab.com/fdroid/mirror-monitor) och [_repo-monitor_](https://gitlab.com/fdroid/repo-monitor) är automatiserade jobb som kontrollerar olika mätvärden för _f-droid.org_:s speglar respektive tredjepartsförråd. Vart och ett tillhandahåller en stor JSON-logg över alla tillfällen då kontrollerna kördes:"
+  },
+  {
+    "index": 123,
+    "source": "_verification.f-droid.org_ is a rebuilder that rebuilds the official releases from _f-droid.org_, then checks to see if they were [reproducibly built](https://reproducible-builds.org/). There is an entry point for each package based on the package name: <https://verification.f-droid.org/org.fdroid.fdroid.json>",
+    "before": "_verification.f-droid.org_ bygger om de officiella utgåvorna från _f-droid.org_ och kontrollerar sedan om de [byggdes reproducerbart](https://reproducible-builds.org/). Det finns en ingångspunkt för varje paket utifrån paketnamnet: <https://verification.f-droid.org/org.fdroid.fdroid.json>",
+    "after": "_verification.f-droid.org_ återskapar de officiella utgåvorna genom att bygga dem på nytt från _f-droid.org_ och kontrollerar sedan om de [byggdes reproducerbart](https://reproducible-builds.org/). Det finns en ingångspunkt för varje paket utifrån paketnamnet: <https://verification.f-droid.org/org.fdroid.fdroid.json>"
+  },
+  {
+    "index": 124,
+    "source": "Then there is a JSON file per APK that has been checked, where the filename\nfollows the pattern `<ApplicationId>_<VersionCode>.apk.json`, for example:\n<https://verification.f-droid.org/org.fdroid.fdroid_1010050.apk.json>\n",
+    "before": "Sedan finns en JSON-fil per kontrollerad APK, där filnamnet\nföljer mönstret `<ApplicationId>_<VersionCode>.apk.json`, till exempel:\n<https://verification.f-droid.org/org.fdroid.fdroid_1010050.apk.json>\n",
+    "after": "Därefter finns en JSON-fil per kontrollerad APK, där filnamnet\nföljer mönstret `<ApplicationId>_<VersionCode>.apk.json`, till exempel:\n<https://verification.f-droid.org/org.fdroid.fdroid_1010050.apk.json>\n"
+  }
+]
