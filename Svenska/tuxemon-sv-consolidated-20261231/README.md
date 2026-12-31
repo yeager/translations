@@ -7,12 +7,15 @@ Två nycklar har motstridiga engelska värden, tm_all_in_description och
 crystal_town. De behöver separata nycklar i källprojektet. Katalogen använder
 det första värdet för respektive nyckel.
 
-Fjorton riktade korrigeringar dokumenteras i corrections.json. Två ovanliga
+Arton riktade korrigeringar dokumenteras i corrections.json. Två ovanliga
 formatfält i dialogen har återställts till källans exakta form och en avslutande
 radbrytning har återställts. Ortnamnet Crystal och två texter för tangentbindningar har korrigerats.
 Tre dialograder har fått tydligare och mer idiomatisk svenska. Tekniknamnen
 Analys och Solsyntes används konsekvent i handböcker och dialog.
 terminology.tsv och check-terminology.py dokumenterar och kontrollerar detta.
+Två par identiska engelska texter har också fått enhetliga svenska värden.
+check-duplicate-text.py söker efter olika översättningar av identiska källtexter
+längre än 20 tecken. Inga sådana skillnader återstår i katalogen.
 
 ## Verifiering
 
