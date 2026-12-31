@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'licenserecon':('Jämför licenser i debian/copyright med licensecheck',
+ wrap("lrc använder licensecheck för att fastställa filernas licenser och jämför dem med Dep5-filen debian/copyright om resultatet inte är 'UNKNOWN'.")),
+'pipewire-v4l2':('V4L2-insticksmodul för PipeWire',
+ wrap('PipeWire är en server och ett API i användarutrymmet för att hantera multimediekedjor. Detta omfattar:')+P+bullets(['Tillgängliggöra ljud- och videokällor (till exempel från inspelningsenheter eller strömmar från program) och multiplexera dem till klienter.','Komma åt ljud- och videokällor för konsumtion.','Generera grafer för ljud- och videobearbetning.'],'-')+P+wrap('Det här paketet innehåller V4L2-insticksmodulen.')),
+'python3-caldav':('CalDAV-klientbibliotek (RFC4791) för Python 3',
+ wrap('Ett enkelt DAV-klientbibliotek för Python')+P+wrap('Det här innehåller Python 3-biblioteket')),
+'python3-convertdate':('Konverterar mellan gregorianska datum och andra kalendersystem (Python 3)',
+ wrap('Convertdate låter dig generera kalendrar enligt olika historiska eller moderna system:')+P+wrap('Tillgängliga kalendrar:')+P+bullets(['Bahai','Koptisk (alexandrinsk)','Franska revolutionskalendern','Gregoriansk','Hebreisk','Indisk civil','Islamisk','Juliansk','Mayansk','Persisk','Positivistisk','Mayansk','ISO','Ordinal (dag på året)','Dublins dagräkning','Juliansk dagräkning'],'*')+P+wrap('Modulen holidays tillhandahåller också användbara beräkningar av helgdagar, med fokus på nordamerikanska och judiska helgdagar.')+P+wrap('Det här paketet innehåller Python 3-versionen.')),
+'python3-feedgenerator':('Bibliotek för att generera syndikeringsflöden (Python 3-version)',
+ wrap("Feedgenerator är en fristående version av Djangos feedgenerator, ett bibliotek för att generera syndikeringsflöden som används för att skapa RSS.")+P+wrap('Det här är Python 3-versionen av modulen feedgenerator.')),
+'python3-pyqt6.qtdesigner':('Python-bindningar för Qt 6 Designer-modulen',
+ wrap('Qt Designer-API:et gör det möjligt att konstruera användargränssnitt från UI-filer vid körning.')+P+wrap('Det här paketet innehåller QtDesigner-modulen i PyQt6 och insticksmodulen pyqt6 för Qt Designer.')),
+'python3-serial-asyncio':('Asynkront I/O-tillägg för pyserial',
+ wrap('Tilläggspaket för asynkront I/O till Python-tillägget för seriella portar för OSX, Linux och BSD. Det beror på pySerial och är kompatibelt med Python 3.5 och senare.')),
+'python3-standard-mailcap':('mailcap från Pythons standardbibliotek (Python 3)',
+ wrap('mailcap ingick i Pythons standardbibliotek men har nu tagits bort från Python. Se PEP-594.')),
+'qtractor':('Flerspårssekvenserare för MIDI och ljud',
+ wrap('Det här är en flerspårssekvenserare för MIDI och ljud, skriven i C++ med stöd för värdskap för LV2, VST3, CLAP, VST2, DSSI och LADSPA.')+P+wrap('Jack Audio Connection Kit (JACK) för ljud och Advanced Linux Sound Architecture (ALSA) för MIDI är de huvudsakliga infrastrukturerna för en grafisk Linux-arbetsstation (GUI) för ljud med många funktioner, särskilt avsedd för den personliga hemmastudion.')),
+'ruby-pygments.rb':('Omslag för pygments i Ruby',
+ wrap('Ett Ruby-omslag för syntaxfärgläggaren pygments i Python.')+P+wrap('pygments.rb fungerar genom att kommunicera via ett enkelt rör med en långlivad Python-underprocess. Biblioteket ersätter albino samt en version av pygments.rb som använde en inbäddad Pythontolk.')+P+wrap("Varje Ruby-process som körs har sin egen 'personliga Python'. 4 Unicorn-arbetare har till exempel var sin Python-process. Om en Python-process dör startas en ny vid nästa pygments.rb-förfrågan.")),
+'ruby-rdiscount':('Markdown-tolkaren Discount för Ruby',
+ wrap("Discount är en implementation i C av John Grubers märkspråk Markdown. Den implementerar hela språket som beskrivs i Markdown-syntaxdokumentet och klarar testsviten för Markdown 1.0.")+P+wrap('RDiscount är ett Ruby-tilläggsbibliotek för Discount. Det kan användas som ett fristående program eller inifrån ett annat Ruby-program.')),
+'selinux-basics':('Grundläggande stöd för SELinux',
+ wrap('Det här paketet hämtar grundläggande SELinux-komponenter för att underlätta installationen och tillhandahåller skript och hjälpfunktioner för att hantera vanliga problem.')),
+}
