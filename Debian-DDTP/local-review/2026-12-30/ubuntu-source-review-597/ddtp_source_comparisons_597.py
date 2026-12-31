@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'postfix-cdb':('Stöd för CDB-avbildningar i Postfix (tomt övergångspaket)',
+ wrap('Det här paketet tillhandahöll tidigare stöd för CDB-avbildningar i Postfix. Nu ingår stödet i grundpaketet postfix, så det här paketet kan tas bort utan problem.')),
+'python3-blockdiag':('Skapa blockdiagram som bild från textspecifikation för Python 3',
+ wrap('För Python 3. Genererar blockdiagram från dot-liknande text med flerspråkiga nodetiketter. Endast UTF-8 stöds. Det kan bäddas in i Sphinx med hjälp av python-sphinxcontrib-blockdiag.')),
+'python3-flask-sqlalchemy':('SQLAlchemy-stöd för Flask-program i Python 3',
+ wrap('Flask är ett litet ramverk för webbprogram i Python, baserat på Werkzeug, Jinja 2 och goda avsikter.')+P+wrap('Det här Python 3-paketet lägger till stöd för SQLAlchemy i Flask. Målet med SQLAlchemy är att göra det enklare att utföra vanliga uppgifter i Flask-program genom att tillhandahålla användbara standardvärden och extra hjälpfunktioner.')),
+'python3-grammalecte':('Fransk stavnings- och grammatikkontroll (Python-bibliotek)',
+ wrap('Det här paketet innehåller python3-grammalecte, en stavningskontroll, grammatikkontroll och avstavare för franska.')),
+'python3-wordcloud':('Enkel ordmolnsgenerator i Python',
+ wrap('Jämfört med andra ordmoln har den här algoritmen fördelen att den')+'\n'+bullets(['fyller allt tillgängligt utrymme.','kan använda godtyckliga masker.','är mycket enkel (med en effektiv implementation) och lätt att ändra.'])),
+'python3-xgboost':('Skalbar och flexibel gradientförstärkning (Python 3)',
+ wrap('XGBoost är ett optimerat distribuerat bibliotek för gradientförstärkning som är utformat för att vara mycket effektivt, flexibelt och portabelt. Det implementerar algoritmer för maskininlärning inom ramverket gradientförstärkning. XGBoost tillhandahåller parallell trädförstärkning (även kallad GBDT, GBM) som löser många datavetenskapliga problem snabbt och korrekt. Samma kod körs i stora distribuerade miljöer (Kubernetes, Hadoop, SGE, MPI, Dask) och kan lösa problem med fler än miljarder exempel.')+P+wrap('Det här paketet innehåller Python 3-bindningarna för xgboost.')),
+'python3-xopen':('Python 3-modul för transparent öppning av komprimerade filer',
+ wrap('Den här lilla Python 3-modulen tillhandahåller en xopen-funktion som fungerar som den inbyggda funktionen open men också kan hantera komprimerade filer. Komprimeringsformaten gzip, bzip2 och xz stöds. De identifieras automatiskt utifrån filändelserna .gz, .bz2 eller .xz.')+P+wrap('Fokus ligger på att vara så effektiv som möjligt på alla Python-versioner som stöds. Till exempel är det långsamt att bara använda gzip.open i äldre Python-versioner, medan en gzip-underprocess är mycket snabbare.')+P+wrap('Modulen utvecklades ursprungligen som en del av verktyget cutadapt som används inom bioinformatik för att bearbeta sekvenseringsdata. Den har använts framgångsrikt i det programmet i flera år.')+P+wrap('Det här är Python 3-versionen.')),
+'python3.15-gdbm':('Stöd för GNU dbm-databaser i Python (v3.15)',
+ wrap('Databasmodul för GNU dbm i Python. Installera den om du vill skapa eller läsa GNU dbm-databasfiler med Python.')),
+'qml-module-lomiri-settings-vpn':('VPN-relaterade inställningskomponenter för Lomiri',
+ wrap('Inställningskomponenter för Lomiri Desktop Environment')+P+wrap('Det här paketet innehåller VPN-relaterade komponenter.')),
+'qml-module-qmenumodel1':('Qt 5-bindning för GMenuModel – QML-modul',
+ wrap('Qt-bindningen för GMenuModel gör det möjligt att ansluta till en menymodell som exponeras på D-Bus och presenterar den som en listmodell. Den kan användas för att exponera indikator- eller programmenyer för program som använder Qt-ramverket.')+P+wrap('Det här paketet innehåller QML-modulen för att bygga program med biblioteket QMenuModel (Qt 5-varianten).')),
+'rblcheck':('Verktyg för att fråga DNSBL-servrar',
+ wrap('Det här programmet är ett mycket grundläggande gränssnitt till DNS-blocklistor. Grundidén med filtret är att när någon har svartlistats för någon form av e-postmissbruk slås ett nytt domännamn av formen "2.0.0.127.domain.name.com" upp. Här är 2.0.0.127 den missbrukande IP-adressen i omvänd ordning (till exempel skulle 2.0.0.127 vara IP-adressen 127.0.0.2), och "domain.name.com" är basdomännamnet för filtreringstjänsten.')),
+'ruby-molinillo':('Generisk algoritm för att lösa beroenden',
+ wrap('Tillhandahåller en implementation av en algoritm för att lösa beroenden, som sådana som vanligen finns i pakethanterare. Den här implementationen har ersatt de äldre lösarna i CocoaPads och Bundler.')),
+}
