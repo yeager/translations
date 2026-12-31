@@ -1,0 +1,10 @@
+[Unit]
+Description=Capture changed DDTP revisions for local review
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_capture_live_changes.py --limit 8
+TimeoutStartSec=15min
+Nice=10

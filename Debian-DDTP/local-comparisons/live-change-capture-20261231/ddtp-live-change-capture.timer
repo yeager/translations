@@ -1,0 +1,11 @@
+[Unit]
+Description=Check changed DDTP revisions periodically
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=30min
+AccuracySec=1min
+Unit=ddtp-live-change-capture.service
+
+[Install]
+WantedBy=timers.target
