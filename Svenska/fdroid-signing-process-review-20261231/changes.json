@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1789,
+    "source": "_CurrentVersionCode_ provides a handy way to deploy beta releases in the same stream as your full releases. You can set _CurrentVersionCode_ to your current stable release, then add APKs to your repo. Users will only be updated automatically to the version code you specify. Any APKs for a given app in your repo that have a newer version code will not be automatically installed. Instead, the user can see them in the app detail view in the client, and can manually install them.",
+    "before": "_CurrentVersionCode_ är ett smidigt sätt att distribuera betaversioner i samma ström som de fullständiga utgåvorna. Ange den aktuella stabila utgåvan i _CurrentVersionCode_ och lägg sedan till APK-filer i förrådet. Användarna uppdateras automatiskt bara till den versionskod du anger. APK-filer med en nyare versionskod för en viss app installeras inte automatiskt. Användaren kan i stället se dem i klientens appdetaljvy och installera dem manuellt.",
+    "after": "_CurrentVersionCode_ är ett smidigt sätt att distribuera betaversioner i samma utgivningsflöde som de ordinarie utgåvorna. Ange den aktuella stabila utgåvan i _CurrentVersionCode_ och lägg sedan till APK-filer i förrådet. Användarna uppdateras automatiskt bara till den versionskod du anger. APK-filer med en nyare versionskod för en viss app installeras inte automatiskt. Användaren kan i stället se dem i klientens appdetaljvy och installera dem manuellt."
+  },
+  {
+    "index": 1797,
+    "source": "Cryptographic signatures using public/private key parts are central to [how F-Droid](../Security_Model) provides secure app distribution. Signing keys are required to make your own releases with the F-Droid tools.  Consider the location, security and backup status of your key files carefully.  The keys need to remain secure for the entire lifetime of an F-Droid repo, or an Android app.  The signing key is central the identity of an Android app and an F-Droid repo, so those keys must be kept safe, secure and well backed up! Also, take note that Google's directions for [securing these private keys](https://developer.android.com/studio/publish/app-signing.html#secure-key)  provides only the minimal steps to take to safeguard the keys.",
+    "before": "Kryptografiska signaturer med publika och privata nyckeldelar är centrala för [hur F-Droid](../Security_Model) tillhandahåller säker appdistribution. Du behöver signeringsnycklar för att skapa egna utgåvor med F-Droids verktyg. Tänk noga på var nyckelfilerna finns, hur de skyddas och om de är säkerhetskopierade. Nycklarna måste förbli säkra under hela livslängden för ett F-Droid-förråd eller en Android-app. Signeringsnyckeln är central för både Android-appens och F-Droid-förrådets identitet, så förvara nycklarna säkert och säkerhetskopiera dem ordentligt! Observera också att Googles anvisningar för att [skydda dessa privata nycklar](https://developer.android.com/studio/publish/app-signing.html#secure-key) bara omfattar de minsta nödvändiga åtgärderna.",
+    "after": "Kryptografiska signaturer med publika och privata nycklar är centrala för [hur F-Droid](../Security_Model) tillhandahåller säker appdistribution. Du behöver signeringsnycklar för att skapa egna utgåvor med F-Droids verktyg. Tänk noga på var nyckelfilerna finns, hur de skyddas och om de är säkerhetskopierade. Nycklarna måste förbli säkra under hela livslängden för ett F-Droid-förråd eller en Android-app. Signeringsnyckeln är central för både Android-appens och F-Droid-förrådets identitet, så förvara nycklarna säkert och säkerhetskopiera dem ordentligt! Observera också att Googles anvisningar för att [skydda dessa privata nycklar](https://developer.android.com/studio/publish/app-signing.html#secure-key) bara omfattar de minsta nödvändiga åtgärderna."
+  },
+  {
+    "index": 1805,
+    "source": "In the above, replace _my.keystore_ with the name of the keystore file to be created, and 'repokey' with a name to identify the repo index key by.  You'll be asked for a password for the keystore, AND a password for the key. They shouldn't be the same. In between, you'll be asked for some identifying details which will go in the certificate.",
+    "before": "Ersätt `my.keystore` ovan med namnet på nyckellagerfilen som ska skapas och ”repokey” med ett namn som identifierar förrådsindexets nyckel. Du får ange ett lösenord för nyckellagret och ett för nyckeln. De bör vara olika. Däremellan får du ange identifierande uppgifter som läggs in i certifikatet.",
+    "after": "Ersätt `my.keystore` ovan med namnet på den nyckellagerfil som ska skapas och ”repokey” med ett namn som identifierar förrådsindexets nyckel. Du får ange ett lösenord för nyckellagret och ett för nyckeln. De bör vara olika. Däremellan får du ange identifierande uppgifter som läggs in i certifikatet."
+  },
+  {
+    "index": 1809,
+    "source": "To set up `fdroid publish`, do these steps on the same machine where you copy APKs to and run `fdroid update`.  First, set _keydname_ in _config.yml_, it should be something like this:",
+    "before": "För att konfigurera `fdroid publish` gör du följande på samma dator som du kopierar APK-filer till och kör `fdroid update` på. Ange först _keydname_ i _config.yml_, ungefär så här:",
+    "after": "För att konfigurera `fdroid publish` gör du följande på den dator dit du kopierar APK-filerna och där du kör `fdroid update`. Ange först _keydname_ i _config.yml_, ungefär så här:"
+  },
+  {
+    "index": 1811,
+    "source": "Create a dir called _unsigned/_ next to the _metadata/_ and _repo/_ dirs, and run these commands to move the APK into place with a new name based on _Application ID_ and _Version Code_:",
+    "before": "Skapa en katalog som heter _unsigned/_ bredvid katalogerna _metadata/_ och _repo/_. Kör sedan dessa kommandon för att flytta APK-filen på plats med ett nytt namn baserat på _Application ID_ och _Version Code_::",
+    "after": "Skapa en katalog som heter _unsigned/_ bredvid katalogerna _metadata/_ och _repo/_. Kör sedan dessa kommandon för att flytta APK-filen på plats med ett nytt namn baserat på _Application ID_ och _Version Code_:"
+  },
+  {
+    "index": 1824,
+    "source": "Prepare and compliance check",
+    "before": "Förberedelser och kontroll av efterlevnad",
+    "after": "Förberedelser och kontroll av att kraven följs"
+  },
+  {
+    "index": 1829,
+    "source": "Each official release commit in the application's upstream Git repository should have a tag. For example, if its AndroidManifest contains `versionName: '1.0'`, the commit needs a `v1.0` tag. It is strongly encouraged to add metadata in the application's source repo, too:",
+    "before": "Varje incheckning för en officiell utgåva i appens ursprungliga Git-förråd bör ha en tagg. Om AndroidManifest exempelvis innehåller `versionName: '1.0'` behöver incheckningen taggen `v1.0`. Vi rekommenderar starkt att du också lägger till metadata i appens källkodsförråd:",
+    "after": "Varje incheckning för en officiell utgåva i originalprojektets Git-förråd bör ha en tagg. Om AndroidManifest exempelvis innehåller `versionName: '1.0'` behöver incheckningen taggen `v1.0`. Vi rekommenderar starkt att du också lägger till metadata i appens källkodsförråd:"
+  }
+]
