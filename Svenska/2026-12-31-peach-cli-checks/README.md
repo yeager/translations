@@ -1,0 +1,1 @@
+Fem svenska texter i CLI och navigering förbättrades efter granskning av Weblates kontrollvarningar. Alla fem skickades och lästes tillbaka. Övriga kontrollvarningar bedömdes i källans sammanhang. Msgfmt, l10n-lint, svlang, hunspell-sv, termbank och TM kördes.
