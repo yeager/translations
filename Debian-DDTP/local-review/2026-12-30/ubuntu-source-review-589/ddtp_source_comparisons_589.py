@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'split-select':('Verktyg för uppdelning och val av APK',
+ wrap('Genererar logiken för att välja en delad APK utifrån en viss konfiguration för en Android-enhet.')+P+wrap('Flaggan --generate skriver ut ett JSON-kodat regelträd med de regler som måste uppfyllas för att den angivna delade APK:n ska kunna installeras. Med flaggan --target och enhetskonfigurationen skrivs i stället den uppsättning delade APK-filer ut som ska installeras enligt samma logik.')),
+'sqopv':('Tillståndslöst kommandoradsgränssnitt för OpenPGP-verifiering med Sequoia',
+ wrap('sqopv erbjuder en Rust-baserad implementation av den del av det tillståndslösa kommandoradsgränssnittet för OpenPGP som enbart gäller verifiering (även kallad "sopv").')+P+wrap('Det här standardbaserade gränssnittet är en implementation av')+'\n https://datatracker.ietf.org/doc/draft-dkg-openpgp-stateless-cli/\n'+wrap('och är avsett för interoperabilitetstester och enkla OpenPGP-kommandon utan att lämna spår i filsystemet. Detta paket innehåller följande körbara filer byggda från Rust-paketet "sequoia-sop":')+'\n'+bullets(['sqopv'])),
+'systemd-standalone-tmpfiles':('Fristående tmpfiles-program för system utan systemd',
+ wrap('Fristående tmpfiles-program med minimala beroenden. Det här paketet står i konflikt med huvudpaktet systemd och är avsett för system utan systemd.')),
+'tdsodbc':('ODBC-drivrutin för anslutning till MS SQL- och Sybase SQL-servrar',
+ wrap('FreeTDS är en implementation av protokollet Tabular DataStream som används för att ansluta till MS SQL- och Sybase-servrar via TCP/IP.')+P+wrap('Det här paketet innehåller ODBC-drivrutinen för FreeTDS, avsedd för UnixODBC eller iODBC.')),
+'tlog':('Inspelning och uppspelning av terminalens in- och utdata',
+ wrap('Tlog är ett paket för inspelning och uppspelning av terminalens in- och utdata, lämpligt för centraliserad inspelning av användarsessioner. Inspelade data skickas till en loggtjänst. Både standardgränssnitten syslog och journald stöds. Data lagras i JSON-format, vilket gör att de kan lagras i ElasticSearch där de kan sökas igenom, efterfrågas och spelas upp.')+P+wrap('Det här paketet innehåller tlog-rec, tlog-rec-session och tlog-play.')),
+'watchman':('Tjänst för filövervakning',
+ wrap('Watchman kan övervaka filer och registrera när de faktiskt ändras. Det kan utlösa åtgärder, till exempel att bygga om resurser, när filer som matchar ett mönster ändras. Om du behöver utföra en åtgärd beroende på om en fil ändras kan watchman vara rätt verktyg. Genom att ge watchman ett mönster och en åtgärd att utföra när filerna ändras kan du utlösa en aktivitet.')),
+'wike':('Wikipedia-läsare för GNOME-skrivbordet',
+ wrap('Wike ger tillgång till allt innehåll i detta uppslagsverk på nätet i ett inbyggt program med en enklare och mer ostörd artikelvy.')+P+wrap('Wike är ett program i GNOME Circle.')),
+'bats':('Automatiserat testsystem för Bash',
+ wrap('Bats är ett testramverk för Bash som följer TAP. Det ger ett enkelt sätt att kontrollera att de UNIX-program du skriver fungerar som förväntat. Bats är särskilt användbart när du testar program skrivna i Bash, men du kan använda det för att testa alla UNIX-program.')),
+'bookworm':('Enkel e-boksläsare',
+ wrap('Bookworm hjälper dig att läsa e-böcker i olika format, däribland epub, pdf, mobi och cbr. Det ger en lättanvänd och enkel layout för att läsa böcker oavsett e-boksformat.')),
+'claws-mail-bogofilter':('Bogofilter-insticksmodul för Claws Mail',
+ wrap('Den här insticksmodulen för Claws Mail granskar mottagna meddelanden med Bogofilter för att avgöra om de är skräppost. Användare kan också lära Bogofilter att känna igen skräppost eller legitim post genom motsvarande menyval.')),
+'clazy':('Clang-insticksmodul för ytterligare varningar',
+ wrap('Clazy är en insticksmodul för Clang som utökar kompilatorn med över 50 varningar om rekommenderade arbetssätt för Qt, från onödiga minnesallokeringar till felaktig API-användning. Det är ett projekt med öppen källkod som uppstod ur KDAB:s forsknings- och utvecklingsarbete för bättre C++-verktyg.')),
+'cpufetch':('Enkelt men snyggt verktyg för att hämta CPU-arkitektur',
+ wrap('Visar CPU-information med processortillverkarens logotyp. Cpufetch är ett plattformsoberoende och lättanvänt kommandoradsskript som samlar in information om din processor och visar den i terminalen bredvid en bild.')),
+}
