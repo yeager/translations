@@ -53,3 +53,5 @@ Ytterligare 86 poster har kompletterats. Antalet ännu ogranskade poster är 371
 Ytterligare 164 poster har kompletterats. Antalet ännu ogranskade poster är 293.
 
 Ytterligare 287 poster har kompletterats. Sex korta eller tvetydiga fragment kräver fortfarande källkontext. Alla övriga metodkategorier behöver också slutgranskning före publicering.
+
+Slutlig syntax- och grammatikkontroll rättade böjningen av förväntad och bevarade typfragment. Sex tvetydiga kortfragment är ännu inte kontextgranskade.

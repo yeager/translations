@@ -96,7 +96,7 @@ def expected_rule(k):
  m2=re.fullmatch(r"""((?:['"][^'"]+['"])(?:(?:,\s*| or )(?:['"][^'"]+['"]))*?)(?: (option|argument|method|class|type|scope|value|parameter))?""",phrase,re.I)
  if m2:
   label={'option':'alternativ','argument':'argument','method':'metod','class':'klass','type':'typ','scope':'räckvidd','value':'värde','parameter':'parameter'}.get((m2[2] or '').lower(),'värde')
-  return 'Förväntat '+label+': '+re.sub(r'\bor\b','eller',m2[1])+(m[2] or '.')
+  return ('Förväntad ' if label in ('klass','typ','räckvidd','metod','parameter') else 'Förväntat ')+label+': '+re.sub(r'\bor\b','eller',m2[1])+(m[2] or '.')
  m2=re.fullmatch(r'(vector|matrix) (\d+x\d+)',phrase,re.I)
  if m2:return 'Förväntat: '+{'vector':'vektor','matrix':'matris'}[m2[1].lower()]+' '+m2[2]+(m[2] or '.')
  return None
