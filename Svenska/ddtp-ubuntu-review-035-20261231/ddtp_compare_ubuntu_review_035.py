@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Source-compared Swedish revisions for Ubuntu review 035."""
+import json,textwrap
+from pathlib import Path
+from ddtp_queue_correct_worker import sha
+ROOT=Path(__file__).resolve().parent
+T={
+'python3-yaspin':('Lättviktig aktivitetsindikator för Python-terminaler','yaspin (Yet Another Terminal Spinner for Python) tillhandahåller en funktionsrik aktivitetsindikator för terminalen som visar att långvariga operationer pågår.'),
+'fonts-compagnon':('Typsnittsfamilj med fem särpräglade stilar','Typsnittsfamiljen hämtar inspiration från Typewriter Databases nätarkiv med exempel och förenar olika perioder i skrivmaskinstypsnittens historia. Varje vikt bygger på särskilda förebilder från betydelsefulla perioder för att framhäva utvecklingen av de så kallade skrivmaskinstecknen.'),
+'fonts-cwtex-yen':('TrueType-teckensnitt från cwTeX – Yen','Dessa cwttf-teckensnitt i TrueType-format har konverterats från cwTeX Traditional Chinese Type 1-teckensnitt och kombinerats med Alexej Kryukovs CM-LGC och Koanughi Uns Un-Fonts.'),
+'fonts-eurofurence':('Familj av geometriska, rundade sans serif-typsnitt','Eurofurence är en typsnittsfamilj som Tobias Köhler formgav 1995–2000, ursprungligen för kongressen som familjen är uppkallad efter.\n\nFöljande varianter ingår:\n* eurofurence (normal, fet, kursiv, fet kursiv) – för skyltar, märken och rubriker.\n* eurofurence classic (normal, fet, kursiv, fet kursiv, ljus, ljus kursiv) – liknar Futura och passar för brödtext.\n* unifur (endast normal) – saknar upp- och nedstaplar och är endast avsett för titlar och logotyper.\nEn breddfast variant, ”monofur”, finns i ett separat paket.'),
+'fonts-fantasma':('Typsnitt med rundade bokstäver och spetsiga avslut','Detta är ett proportionellt sans serif-typsnitt med något rundade bokstäver och spetsiga, kantiga avslut. Det kan användas för rubriker eller grafik.'),
+'fonts-ldco':('Hebreiska teckensnitt av Louis Davis & Co.','En uppsättning hebreiska teckensnitt av Louis Davis and Co. i formaten OTF, TTF och WOFF.\n\nTeckensnitt: Amit, Daniel, ECO, HarSinai, Hidekel, Josef, Kimchi, Lilach, Miso, Mixer, Neo, Noam, PatchSans, PatchSerif, PatchStencil, Sayphan, Skechers, Sticks, Strokes, Yamsuf.'),
+'fonts-meera-inimai':('Fritt typsnitt för tamilsk skrift','Paketet tillhandahåller familjen Meera med fria typsnitt för tamilsk skrift, som används i delstaten Tamil Nadu på den indiska subkontinenten och i Sri Lanka.'),
+'fonts-millimetre':('Geometriskt, konstruerat sans serif-typsnitt','Stilmässigt är Millimetre ett geometriskt, konstruerat sans serif-typsnitt med ganska breda proportioner, även om flera glyfers bredd kan tyda på annat. Med sitt rektangulära utseende och slutna ändformer påminner det om 60-talets sans serif-typsnitt, exempelvis Aldo Novareses Eurostile. Millimetre tar fasta på de retrofuturistiska, arkitektoniska och tekniska associationerna, liksom associationerna till science fiction, som följer med denna grafiska stil.'),
+'fonts-misaki':('Japanskt gotiskt typsnitt och Mincho från bitmappstypsnittet Misaki','Misaki skapades ursprungligen som ett japanskt bitmappstypsnitt på 8 × 8 pixlar för den lilla datorn PC-E500. Det var därför litet, vackert och lättläst. Nu har det konverterats till TrueType.'),
+'fonts-mmcedar':('MMCedar – Motoya L Cedar kombinerat med M+','Typsnitten MMCedar och MMCedar-P består av Motoya L Cedar och M+.\n\nMotoya L Cedar saknar vissa tecken, som därför hämtas från M+. Typsnittens radavstånd har också anpassats för programmering.'),
+'fonts-rampart':('Konturtypsnitt med skugga i form av 3-dimensionella block','Rampart är ett unikt konturtypsnitt med skugga, utformat som 3-dimensionella block. Det passar bäst när man vill ge extra effekt eller visa styrka och stabilitet.\n\nSe https://fontworks.co.jp/fontsearch/RampartStd-EB/'),
+'fonts-roadgeek':('Typsnitt som återger olika vägskyltars typsnitt','Detta är en uppsättning typsnitt som återger de bokstavsformer som används på landsvägsskyltar i olika länder.'),
+'fonts-tagbanwa':('Typsnitt för tagbanwaskriften','Ett fritt TrueType-teckensnitt med Unicode-stöd för tagbanwaskriften.'),
+'libxml-tokeparser-perl':('Förenklat gränssnitt till XML::Parser','XML::TokeParser tillhandahåller ett procedurorienterat gränssnitt i hämtläge (pull mode) till XML::Parser, på ungefär samma sätt som Gisle Aas HTML::TokeParser tillhandahåller ett sådant gränssnitt till HTML::Parser. XML::TokeParser delar upp XML-indata i token som var och en motsvarar en XML::Parser-händelse.\n\nEn token är en objektreferens till en array vars första element är en sträng med händelsetypen och vars sista element är den exakta texten i XML-indata som gav upphov till händelsen. Mellanliggande element varierar med händelsetypen.\n\nVarje token är ett objekt av typen XML::TokeParser::Token. Läs om XML::TokeParser::Token på manualsidan XML::TokeParser(3pm) för att se vilka metoder som finns för att undersöka token och hämta data från dem.'),
+'libyaml-shell-perl':('Testskal för YAML','Paketet tillhandahåller ysh, ett interaktivt testskal för att experimentera med Perls YAML-moduler. Datastrukturer som anges i Perl återges i YAML och tvärtom.'),
+'python3-aiofile':('Asynkrona filoperationer med asyncio-stöd','Modulen stöder äkta asynkrona filoperationer med Linux AIO API och Python-modulen asyncio.'),
+'python3-apptools':('ETS-verktyg för applikationer (Python 3)','Projektet AppTools omfattar paket som Enthought har funnit användbara vid utveckling av olika applikationer. De implementerar funktioner som ofta behövs i många applikationer.\n\nDetta är Python 3-versionen av paketet.'),
+'python3-barcode':('Skapa standardstreckkoder med Python','python-barcode erbjuder ett enkelt sätt att skapa streckkoder i Python.\n\nInga externa beroenden krävs för att skapa SVG-filer. Pillow krävs för att skapa bilder, exempelvis PNG-filer.'),
+'python3-bashate':('Stilkontroll för Bash-skript (Python 3.x)','Programmet försöker automatisera stilkontrollen av Bash-skript och fylla samma roll vid kodgranskning som pep8 gör i de flesta OpenStack-projekt. Det började i liten skala i DevStack-projektet och kommer att fortsätta utvecklas.\n\nDetta paket innehåller Python 3.x-modulen och kommandoradsverktyget.'),
+'python3-can':('Gränssnittsmodul för CAN (Controller Area Network)','Controller Area Network (CAN), även kallat CAN-buss, är en bussstandard som låter mikrokontroller och enheter kommunicera med varandra. Den använder prioritetsbaserad bussarbitrering och ger tillförlitlig, deterministisk kommunikation. Den används bland annat i bilar, lastbilar, båtar och rullstolar.\n\nPaketet can ger Python-utvecklare stöd för CAN genom gemensamma abstraktioner för olika maskinvaruenheter och verktyg för att skicka och ta emot meddelanden på en CAN-buss.\n\nDetta paket innehåller bindningarna för Python 3.x och vissa loggningsverktyg.'),
+}
+def wrap(s):
+ return '\n .\n'.join('\n'.join(textwrap.fill(line,76,initial_indent=' ',subsequent_indent='   ' if line.startswith('* ') else ' ',break_long_words=False,break_on_hyphens=False) for line in p.splitlines()) for p in s.split('\n\n'))
+rows=json.loads((ROOT/'DDTP-ubuntu-review-selection-035.json').read_text())
+assert {r['package'] for r in rows}==set(T)
+out=[]
+for r in rows:
+ s,l=T[r['package']]; l=wrap(l)
+ out.append(dict(r,candidate_short=s,candidate_long=l,previous_sha256=r['candidate_sha256'],candidate_sha256=sha(s,l),language_checked=True,review_note='Compared source and revised grammar, terminology and identifiers.'))
+(ROOT/'DDTP-ubuntu-proposals-035.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+print('Reviewed',len(out))
