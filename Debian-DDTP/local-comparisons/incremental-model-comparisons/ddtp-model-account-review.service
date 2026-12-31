@@ -1,0 +1,11 @@
+[Unit]
+Description=Separate local model source comparisons for Swedish DDTP accounts
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_model_account_review.py --limit 12
+ExecStartPost=-/usr/bin/python3 /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_verified_completion.py
+Nice=10
+TimeoutStartSec=90min
