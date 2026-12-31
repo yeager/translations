@@ -1,0 +1,823 @@
+Den här analysen visar <b>binär klassificering</b>, ett vanligt statistiskt förfarande där observationer delas in i två grupper enligt en klassificeringsregel.
+Binär klassificering innebär att uppgifter om en observation delas upp för att ge ett binärt beslut, till exempel ja/nej eller sant/falskt.
+
+Vanliga tillämpningar av binär klassificering är
+
+<ul>
+  <li><b>Medicinsk testning och diagnostik</b>, där klassificeringen avgör om en patient har en viss sjukdom.</li>
+  <li><b>Identifiering av skräppost</b>, där klassificeringen avgör om ett meddelande, till exempel ett e-postmeddelande, är skräppost.</li>
+  <li><b>Kvalitetskontroll</b>, där klassificeringen avgör om en branschstandard är uppfylld.</li>
+</ul>
+
+Eftersom binär klassificering ofta används vid medicinsk testning liknar terminologin den medicinska, med begrepp som prevalens, tillstånd och markör.
+
+I praktiken är det viktigt att skilja mellan observationens <i>verkliga</i> tillstånd och den <i>tilldelade etikett</i> som klassificeringsregeln ger.
+I JASP kallas det verkliga tillståndet <b>tillstånd</b> (positivt/negativt) och den tilldelade etiketten kallas <b>test</b> (positivt/negativt).
+I många tillämpningar är tillstånden eller testen inte symmetriska. Därför är olika typer av fel intressanta utöver ett övergripande mått på träffsäkerhet.
+Felen skiljer exempelvis mellan att en patient har en sjukdom men får ett negativt testresultat (falskt negativt) och att en patient saknar sjukdomen men får ett positivt resultat (falskt positivt).
+
+Testets egenskaper beskrivs vanligen med dess <b>sensitivitet</b> och <b>specificitet</b>.
+Sensitiviteten är sannolikheten för ett positivt testresultat givet ett positivt tillstånd.
+Specificiteten är sannolikheten för ett negativt testresultat givet ett negativt tillstånd.
+En egenskap hos tillståndet är dess <b>prevalens</b>, det vill säga andelen av populationen som har tillståndet.
+Asymmetriska testegenskaper eller prevalensen kan leda till situationer som för ett ovant öga verkar paradoxala.
+I vissa situationer är det till exempel mer sannolikt att en patient inte har en viss sjukdom än att patienten har den, även efter ett positivt testresultat.
+
+Formellt beräknas sannolikheten att en observation har tillståndet efter ett positivt testresultat, alltså det positiva prediktiva värdet, med <b>Bayes sats</b>:
+
+%s
+
+<h5>Referenser</h5>
+Pepe, M. S. (2003). <i>The statistical evaluation of medical tests for classification and prediction</i>. Oxford University Press.
+
+<a href="https://wikipedia.org/wiki/Binary_classification">https://wikipedia.org/wiki/Binary_classification</a>
+
+<a href="https://wikipedia.org/wiki/Evaluation_of_binary_classifiers">https://wikipedia.org/wiki/Evaluation_of_binary_classifiers</a>
+
+<a href="https://wikipedia.org/wiki/Bayes%%27_theorem">https://wikipedia.org/wiki/Bayes%%27_theorem</a>
+Välkommen till binär klassificering med JASP!
+JAGS kräver strikt positiva parametrar för betafördelningarnas priorer. Ange {α, β} > 0 för priorfördelningarna för prevalens, sensitivitet och specificitet.
+Några av de angivna färgerna är ogiltiga.
+Variabeln ”Positivt tillstånd (binär)” måste ha två nivåer!
+Varje tillstånd behöver minst en observation.
+Markörens medelvärde vid positivt tillstånd (%1$s) måste vara större än medelvärdet vid negativt tillstånd (%2$s).
+Skattar parametrar för varierande tröskelvärden …
+Tabeller
+Statistik
+Skattning
+Medelvärde
+Median
+SD
+%s%% trovärdighetsintervall
+Nedre
+Övre
+R̂
+Diagnostik
+Effektiv stickprovsstorlek
+Notation
+Tolkning
+Förväxlingsmatris
+%s%% KI
+Positivt test
+Utfall
+Nedre %s
+Övre %s
+Negativt test
+Positiva/totalt
+Negativa/totalt
+Totalt
+Positivt tillstånd
+Negativt tillstånd
+Sant/totalt
+Prevalens
+Sällsynthet
+Priorer och posteriorer
+Parameter
+Prior
+Posterior
+Sensitivitet
+Specificitet
+beta(%1$s,%2$s)
+Diagram
+Sannolikhet för positivt utfall
+Inte testad
+Testad
+Negativ
+Positiv
+Testresultat
+P(Tillstånd = positivt)
+Ikondiagram
+Sant positiv
+Falskt positiv
+Falskt negativ
+Sant negativ
+Areadiagram
+ROC-kurva
+Andel falskt positiva (1 − specificitet)
+Andel sant positiva (sensitivitet)
+Total operating characteristic-kurva
+Sant positiva + falskt positiva
+Sant positiva
+Precision–recall
+Sensitivitet (recall)
+Positivt prediktivt värde (precision)
+Testegenskaper efter tröskelvärde
+Testtröskel
+Egenskap
+PPV och NPV efter tröskelvärde
+Prediktivt värde
+PPV och NPV efter prevalens
+Alluvialdiagram
+Tillstånd
+Test
+Andel av populationen
+Signaldetektion
+Markör
+Densitet
+Antal
+Skattningar
+Positivt prediktivt värde
+Negativt prediktivt värde
+Andel falskt upptäckta
+Andel falskt utelämnade
+Andel falskt positiva
+Andel falskt negativa
+Träffsäkerhet
+Odds före test
+Positiv sannolikhetskvot
+Negativ sannolikhetskvot
+F-mått
+Andel av populationen som har tillståndet.
+(Sensitivitet) Andel av dem som har tillståndet och får ett korrekt positivt testresultat.
+(Specificitet) Andel av dem som saknar tillståndet och får ett korrekt negativt testresultat.
+Andel av populationen som har tillståndet och får ett korrekt positivt testresultat.
+Andel av populationen som saknar tillståndet och får ett felaktigt positivt testresultat.
+Andel av populationen som saknar tillståndet och får ett korrekt negativt testresultat.
+Andel av populationen som har tillståndet och får ett felaktigt negativt testresultat.
+Andel av dem som testat positivt som har tillståndet.
+Andel av dem som testat negativt som saknar tillståndet.
+Andel falskt positiva bland dem som testat positivt.
+Andel falskt negativa bland dem som testat negativt.
+Komplementet till specificiteten.
+Komplementet till sensitiviteten.
+Andel av populationen som är sant positiv eller sant negativ.
+P(Test = positivt | Tillstånd = positivt)
+P(Test = negativt | Tillstånd = negativt)
+P(Tillstånd = positivt %s Test = positivt)
+P(Tillstånd = negativt %s Test = positivt)
+P(Tillstånd = negativt %s Test = negativt)
+P(Tillstånd = positivt %s Test = negativt)
+P(Tillstånd = positivt | Test = positivt)
+P(Tillstånd = negativt | Test = negativt)
+P(Tillstånd = negativt | Test = positivt)
+P(Tillstånd = positivt | Test = negativt)
+P(Test = positivt | Tillstånd = negativt)
+P(Test = negativt | Tillstånd = positivt)
+P(Tillstånd = positivt %1$s Test = positivt %2$s Tillstånd = negativt %1$s Test = negativt)
+Centrala trovärdighetsintervall baseras på %i stickprov.
+Parameterskattningarna baseras på %i MCMC-dragningar.
+positiv
+negativ
+Datainmatning
+Datasammanfattning
+Antal
+Andel
+Framgångar
+Misslyckanden
+Punktmassa vid %s
+beta(%1$s, %2$s)
+beta(%1$s, %2$s)T[%3$s, %4$s]
+binomial(%1$i, %2$s)
+betabinomial(%1$i, %2$s, %3$s)
+binomial(%1$s, beta(%2$s, %3$s)T[%4$s, %5$s])
+Medelvärdet ligger utanför trunkeringsgränserna – fel i numerisk precision.
+Stickprovsandel
+Skattningssammanfattning
+Modell
+Prior (%s)
+Prior %s
+Posterior (%s)
+Posterior %s
+Ange antal framgångar och misslyckanden.
+Varning:
+Dessa resultat baseras på %1$i %2$s och %3$i %4$s.
+Observation
+Diagrammet kunde inte skapas eftersom den numeriska precisionen är otillräcklig för %1$s.
+Populationsandel
+Prior = posterior
+Trovärdighetsintervall med fler än två toppar stöds inte i diagrammet för sekventiell analys.
+%i%% KI
+%i%% HPD
+SI (BF=%s)
+Prediktion (framgångar)
+Prediktion %s
+Prediktionens standardavvikelse
+Prediktionen för %1$s %2$s baseras på %3$s %4$s och %5$s %6$s.
+Predicerade stickprovsandelar
+Predicerat antal framgångar
+Sannolikhet
+Den övre KI-gränsen är högre än antalet framtida observationer. Ändra den övre KI-gränsen i inställningspanelen.
+Den nedre KI-gränsen är högre än antalet framtida observationer. Ändra den nedre KI-gränsen i inställningspanelen.
+Den nedre KI-gränsen är högre än den övre. Ändra KI-gränserna i inställningspanelen.
+Andel framgångar
+Testsammanfattning
+BF%s
+log(BF%s)
+Hypotes
+P(H)
+log(likelihood)
+P(H|data)
+Sammanfattningen av %1$s kunde inte beräknas. Den troligaste orsaken är otillräcklig numerisk precision när data och trunkeringsintervallet står i konflikt med varandra, det vill säga när större delen av posteriorfördelningen ligger utanför intervallet.
+Bayesfaktorer och posteriora sannolikheter kunde inte beräknas eftersom de marginella likelihooderna saknas för vissa modeller.
+Dessa resultat baseras på %1$i framgångar och %2$i misslyckanden
+Diagrammet kunde inte skapas eftersom de posteriora modellsannolikheterna inte är definierade för alla modeller.
+P(Framgångar|%s)
+P(Framgångar)
+Tabellen kunde inte skapas eftersom de posteriora modellsannolikheterna inte är definierade för alla modeller.
+Ange en hypotes för jämförelse.
+Villkorlig sannolikhet
+Gemensam sannolikhet
+Posterior sannolikhet
+Diagrammet kan inte skapas eftersom en av Bayesfaktorerna är oändlig.
+Observationer
+Minst 2 hypoteser måste anges.
+Posteriora sannolikheter och den marginella prediktionen kunde inte beräknas eftersom de marginella likelihooderna saknas för vissa modeller.
+Prediktionen för %1$i observationer baseras på %2$i framgångar och %3$i misslyckanden
+Sammanfattningstabell
+Kast
+Kryss
+ML-skattning för %s
+Intervallmassa
+Median för %s
+Prior och posterior för andelen kryss
+Andel kryss
+%1$s%% KI: [%2$s, %3$s]
+Implicit prior och posterior för %s
+Implicit posterior
+Implicit prior
+Nåldiagram
+Implicit prior och posterior för  %s
+Parametern ”%1$s” för modellen eller hypotesen ”%2$s” måste vara positiv.
+Trunkeringsintervallet för modellen eller hypotesen ”%s” måste ligga inom [0, 1].
+Parametern ”%1$s” för modellen eller hypotesen ”%2$s” måste ligga mellan 0 och 1.
+Ta bort dubblerade hypotesnamn.
+Ta bort dubblerade modellnamn.
+”Framgångar”
+ingen
+och
+%1$s %2$s – diagram
+Diagram över prior och posterior
+Sekventiell analys – punktskattning
+%s sekventiell analys – intervall
+Sekventiell analys – staplad
+Sekventiell posterior uppdatering
+Prediktionssammanfattning
+%s – prediktionsdiagram
+Villkorliga priordiagram
+Villkorliga posteriordiagram
+Gemensamma priordiagram
+Gemensamma posteriordiagram
+Marginella priordiagram
+Marginella posteriordiagram
+%1$s %2$s – prediktionsdiagram
+%s – diagram över prior och posterior
+%s – diagram över prediktiv träffsäkerhet
+%s – sekventiell analys
+medelvärde
+median
+typvärde
+Välkommen till analysen Binomialskattning i modulen Learn Bayes. Analysen visar bayesiansk skattning med binomialexempel.
+Välkommen till analysen Binomialtestning i modulen Learn Bayes. Analysen visar bayesiansk testning med binomialexempel.
+Välkommen till analysen Gaussisk skattning i modulen Learn Bayes. Analysen visar bayesiansk skattning med gaussiska exempel.
+Välkommen till analysen Gaussisk testning i modulen Learn Bayes. Analysen visar bayesiansk testning med gaussiska exempel.
+Analysen är indelad i 5 avsnitt:
+      <ol> <li> Data – för att ange indata till beräkningarna. Du kan använda en variabel från en datamängd som laddats in i JASP, ange en aggregerad sammanställning av data eller mata in observationerna en i taget och uppdatera dem under analysen. </li>
+           <li> Modell – för att ange modeller som ska användas vid skattning. Du kan ange modellens namn, priorfördelningen för parametern %1$s (populationens andel framgångar) och de parametrar som definierar fördelningen. </li>
+           <li> Inferens – för att dra slutsatser utifrån de angivna modellerna. Alternativen omfattar visning av priorfördelningar, posteriorfördelningar samt prior- och posteriorfördelningar. De olika modellernas posteriordiagram kan också visas i en figur (”Alla”), med en djupeffekt (”Staplad”) eller i separata figurer (”Enskilda”). </li>
+           <li> Sekventiell analys – för att visa resultaten av bayesiansk skattning en observation i taget (endast tillgängligt för icke-aggregerade data). Alternativen omfattar uppdatering av punktskattningen, det angivna intervallet och de resulterande fördelningarna. </li>
+           <li> Posterior prediktion – för att bedöma prediktionerna från de uppdaterade modellerna. Flera modeller kan också visas i en figur (”Alla”), med en djupeffekt (”Staplad”) eller i enskilda figurer (”Enskilda”). </li> </ol>
+Analysen är indelad i 5 avsnitt:
+      <ol> <li> Data – för att ange indata till beräkningarna. Du kan använda en variabel från en datamängd som laddats in i JASP, ange en aggregerad sammanställning av data eller mata in observationerna en i taget och uppdatera dem under analysen. </li>
+           <li> Hypotes – för att ange hypoteser som ska användas vid testning. Du kan ange hypotesens namn, den priora sannolikheten, priorfördelningen för parametern %1$s (populationens andel framgångar) och de parametrar som definierar fördelningen. </li>
+           <li> Inferens – för att dra slutsatser utifrån den angivna hypotesen. Alternativen omfattar visning av priorfördelningar, priorprediktiva fördelningar, posteriorfördelningar, prior- och posteriorfördelningar samt prediktiv träffsäkerhet. Flera hypoteser kan visas var för sig (”Villkorlig”), efter viktning med respektive sannolikhet (”Gemensam”) eller sammanslagna (”Marginell”). </li>
+           <li> Sekventiell analys – för att visa hur bayesiansk evidens ackumuleras en observation i taget (endast tillgängligt för icke-aggregerade data). </li>
+           <li> Posterior prediktion – för att bedöma prediktionerna från de uppdaterade hypoteserna. Prediktioner från flera hypoteser kan visas var för sig (”Villkorlig”), efter multiplikation med den posteriora sannolikheten (”Gemensam”) eller sammanslagna (”Marginell”). </li> </ol>
+Analysen är indelad i 5 avsnitt:
+      <ol> <li> Data – för att ange indata till beräkningarna. Du kan använda en variabel från en datamängd som laddats in i JASP, ange en aggregerad sammanställning av data eller mata in observationerna en i taget och uppdatera dem under analysen. </li>
+           <li> Modell – för att ange modeller som ska användas vid skattning. Du kan ange modellens namn, priorfördelningen för parametern %1$s (populationsmedelvärdet, med antagen känd varians) och de parametrar som definierar fördelningen. </li>
+           <li> Inferens – för att dra slutsatser utifrån de angivna modellerna. Alternativen omfattar visning av priorfördelningar, posteriorfördelningar samt prior- och posteriorfördelningar. De olika modellernas posteriordiagram kan också visas i en figur (”Alla”), med en djupeffekt (”Staplad”) eller i separata figurer (”Enskilda”). </li>
+           <li> Sekventiell analys – för att visa resultaten av bayesiansk skattning en observation i taget (endast tillgängligt för icke-aggregerade data). Alternativen omfattar uppdatering av punktskattningen, det angivna intervallet och de resulterande fördelningarna. </li>
+           <li> Posterior prediktion – för att bedöma prediktionerna från de uppdaterade modellerna. Flera modeller kan också visas i en figur (”Alla”), med en djupeffekt (”Staplad”) eller i enskilda figurer (”Enskilda”). </li> </ol>
+Analysen är indelad i 5 avsnitt:
+      <ol> <li> Data – för att ange indata till beräkningarna. Du kan använda en variabel från en datamängd som laddats in i JASP, ange en aggregerad sammanställning av data eller mata in observationerna en i taget och uppdatera dem under analysen. </li>
+           <li> Hypotes – för att ange hypoteser som ska användas vid testning. Du kan ange hypotesens namn, den priora sannolikheten, priorfördelningen för parametern %1$s (populationsmedelvärdet, med antagen känd varians) och de parametrar som definierar fördelningen. </li>
+           <li> Inferens – för att dra slutsatser utifrån den angivna hypotesen. Alternativen omfattar visning av priorfördelningar, priorprediktiva fördelningar, posteriorfördelningar, prior- och posteriorfördelningar samt prediktiv träffsäkerhet. Flera hypoteser kan visas var för sig (”Villkorlig”), efter viktning med respektive sannolikhet (”Gemensam”) eller sammanslagna (”Marginell”). </li>
+           <li> Sekventiell analys – för att visa hur bayesiansk evidens ackumuleras en observation i taget (endast tillgängligt för icke-aggregerade data). </li>
+           <li> Posterior prediktion – för att bedöma prediktionerna från de uppdaterade hypoteserna. Prediktioner från flera hypoteser kan visas var för sig (”Villkorlig”), efter multiplikation med den posteriora sannolikheten (”Gemensam”) eller sammanslagna (”Marginell”). </li> </ol>
+I avsnittet ”Data” anger du analysens indata. Med ”Välj variabel” väljer du en variabel (”Vald”) från en datamängd som laddats in i JASP. Variabelns nivåer behöver också klassificeras som framgångar (”Framgångar”) eller misslyckanden (”Misslyckanden”).
+I avsnittet ”Data” anger du analysens indata. Med ”Välj variabel” väljer du en variabel (”Vald”) från en datamängd som laddats in i JASP. Ange också standardavvikelsen för populationens normalfördelning (”SD”).
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange antalet framgångar (”Framgångar”) och antalet misslyckanden (”Misslyckanden”). Modellerna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange antalet framgångar (”Framgångar”) och antalet misslyckanden (”Misslyckanden”). Hypoteserna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange det observerade medelvärdet (”Medelvärde”), standardavvikelsen för populationens normalfördelning (”SD”) och antalet observationer (”Observationer”). Modellerna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange antal” kan du använda aggregerade data. Du behöver ange det observerade medelvärdet (”Medelvärde”), standardavvikelsen för populationens normalfördelning (”SD”) och antalet observationer (”Observationer”). Hypoteserna uppdateras då bara en gång med alla data. Eftersom observationernas ordning är okänd går det inte att göra en sekventiell analys.
+I avsnittet ”Data” anger du analysens indata. Med ”Ange sekvens” kan du mata in observationerna manuellt i en viss ordning. Ange de enskilda observerade utfallen i ”Kommaseparerad observationssekvens” och klassificera observationstyperna som framgångar (”Framgångar”) eller misslyckanden (”Misslyckanden”).
+I avsnittet ”Data” anger du analysens indata. Med ”Ange sekvens” kan du mata in observationerna manuellt i en viss ordning. Ange de enskilda numeriska utfallen i ”Kommaseparerad observationssekvens” och standardavvikelsen för populationens normalfördelning (”SD”).
+Analysen ”Binomialskattning” erbjuder två typer av priorfördelningar för parametern %1$s, som anger den underliggande andelen framgångar i populationen:
+        <ul><li>”Punktmassa(%2$s)” – för att samla all sannolikhetsmassa i en punkt (%2$s). Detta motsvarar en prior övertygelse om att populationsandelen med säkerhet är %2$s. Övertygelsen är så stark att inga data kan ändra denna priora uppfattning. Posteriorfördelningen blir därför också en punktmassa vid %2$s. Priorns och posteriorns medelvärde motsvarar då punktmassans läge.</li><li>”Beta(%3$s, %4$s)” – för att fördela sannolikhetstätheten över alla värden på parametern %1$s enligt en betafördelning med parametrarna %3$s och %4$s. Priorns medelvärde kan beräknas som %3$s / (%3$s + %4$s). Efter att ha observerat ”S” framgångar och ”F” misslyckanden uppdateras posteriorfördelningen till beta(%3$s + S, %4$s + F), med ett medelvärde som beräknas därefter.</li></ul>
+Analysen ”Binomialskattning” erbjuder två typer av priorfördelningar för parametern %1$s, som anger den underliggande andelen framgångar i populationen:
+        <ul><li>”Punktmassa(%2$s)” – för att samla all sannolikhetsmassa i en punkt (%2$s). Detta motsvarar en prior övertygelse om att populationsandelen med säkerhet är %2$s. Övertygelsen är så stark att inga data kan ändra denna priora uppfattning. Posteriorfördelningen blir därför också en punktmassa vid %2$s. Priorns och posteriorns median motsvarar då punktmassans läge.</li><li>”Beta(%3$s, %4$s)” – för att fördela sannolikhetstätheten över alla värden på parametern %1$s enligt en betafördelning med parametrarna %3$s och %4$s. Priorns median kan approximeras som (%3$s - 1/3) / (%3$s + %4$s - 2/3) om %3$s, %4$s > 1. Efter att ha observerat ”S” framgångar och ”F” misslyckanden uppdateras posteriorfördelningen till beta(%3$s + S, %4$s + F), med en median som beräknas därefter.</li></ul>
+Analysen ”Binomialskattning” erbjuder två typer av priorfördelningar för parametern %1$s, som anger den underliggande andelen framgångar i populationen:
+        <ul><li>”Punktmassa(%2$s)” – för att samla all sannolikhetsmassa i en punkt (%2$s). Detta motsvarar en prior övertygelse om att populationsandelen med säkerhet är %2$s. Övertygelsen är så stark att inga data kan ändra denna priora uppfattning. Posteriorfördelningen blir därför också en punktmassa vid %2$s. Priorns och posteriorns typvärde motsvarar då punktmassans läge.</li><li>”Beta(%3$s, %4$s)” – för att fördela sannolikhetstätheten över alla värden på parametern %1$s enligt en betafördelning med parametrarna %3$s och %4$s. Priorns typvärde kan beräknas som (%3$s - 1) / (%3$s + %4$s - 2) om %3$s, %4$s > 1. Efter att ha observerat ”S” framgångar och ”F” misslyckanden uppdateras posteriorfördelningen till beta(%3$s + S, %4$s + F), med ett typvärde som beräknas därefter.</li></ul>
+Analysen ”Gaussisk skattning” erbjuder två typer av priorfördelningar för parametern %1$s i en normalfördelning, Normal(%1$s, %2$s), med känd standardavvikelse %2$s:
+        <ul><li>”Punktmassa(%3$s)” – för att samla all sannolikhetsmassa i en punkt (%3$s). Detta motsvarar en prior övertygelse om att populationsmedelvärdet med säkerhet är %3$s. Övertygelsen är så stark att inga data kan ändra denna priora uppfattning. Posteriorfördelningen blir därför också en punktmassa vid %3$s. Priorns och posteriorns medelvärden, medianer och typvärden motsvarar punktmassans läge.</li><li>”Normal(%3$s, %4$s)” – för att fördela sannolikhetstätheten över alla värden på parametern %1$s enligt en normalfördelning med medelvärde %3$s och standardavvikelse %4$s. Priorns medelvärde, median och typvärde motsvarar medelvärdesparametern %3$s i normalfördelningen. Efter att ha observerat ”N” observationer med medelvärde %5$s uppdateras posteriorfördelningen till normal( (%4$s%6$s*%5$s)/( (%2$s%6$s/N) + %4$s%6$s) + (%2$s%6$s*%3$s)/( (%2$s%6$s/N) + %4$s%6$s), 1/%7$s(1/%4$s%6$s + N/%2$s%6$s) ), där medelvärdet, medianen och typvärdet motsvarar posteriorfördelningens medelvärde.</li></ul>
+Tabellen ”Skattningssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Prior (%1$s)” – den angivna priorfördelningen för parametern %1$s</li><li>”Priorns medelvärde” – priorfördelningens medelvärde</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s, alltså priorfördelningen uppdaterad med data</li><li>”Posteriorns medelvärde” – posteriorfördelningens medelvärde</li></ul>
+Tabellen ”Skattningssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Prior (%1$s)” – den angivna priorfördelningen för parametern %1$s</li><li>”Priorns median” – priorfördelningens median</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s, alltså priorfördelningen uppdaterad med data</li><li>”Posteriorns median” – posteriorfördelningens median</li></ul>
+Tabellen ”Skattningssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Prior (%1$s)” – den angivna priorfördelningen för parametern %1$s</li><li>”Priorns typvärde” – priorfördelningens typvärde</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s, alltså priorfördelningen uppdaterad med data</li><li>”Posteriorns typvärde” – posteriorfördelningens typvärde</li></ul>
+Analysen ”Binomialtestning” erbjuder två typer av priorfördelningar för parametern %1$s, som anger den underliggande andelen framgångar i populationen:
+        <ul><li>”Punktmassa(%2$s)” – för att samla all sannolikhetstäthet på ett ställe (%2$s). Den marginella likelihooden motsvarar en binomialtäthet beräknad vid det observerade antalet framgångar, med storlek lika med antalet observationer och sannolikhetsparameter lika med punktmassans läge.</li><li>”Beta(%3$s, %4$s)” – för att fördela sannolikhetstätheten över alla värden på parametern %1$s enligt en betafördelning med parametrarna %3$s och %4$s. Den marginella likelihooden motsvarar en betabinomialtäthet beräknad vid det observerade antalet framgångar, med storlek lika med antalet observationer och parametrarna %3$s och %4$s som formparametrar för priorns betafördelning.</li></ul>
+Analysen ”Gaussisk testning” erbjuder två typer av priorfördelningar för parametern %1$s, som anger populationsmedelvärdet för en normalfördelning, Normal(%1$s, %2$s), med känd standardavvikelse %2$s:
+        <ul><li>”Punktmassa(%3$s)” – för att samla all sannolikhetstäthet på ett ställe (%3$s). Den marginella likelihooden motsvarar en normaltäthet beräknad vid det observerade medelvärdet, med medelvärde lika med punktmassans läge och standardavvikelse %2$s/%6$sN, där ”N” står för antalet observationer.</li><li>”Normal(%3$s, %4$s)” – för att fördela sannolikhetstätheten över alla värden på parametern %1$s enligt en normalfördelning med medelvärde %3$s och standardavvikelse %4$s. Den marginella likelihooden motsvarar en normaltäthet beräknad vid det observerade medelvärdet, med medelvärde lika med priorfördelningens medelvärde och standardavvikelse %6$s( %2$s%5$s/N + %4$s%5$s ).</li></ul>
+De posteriora sannolikheterna ”P(H|data)” beräknas sedan med Bayes formel,
+        <center>P(H|data) = P(H) * P(data|H) / P(data),</center> där ”P(H)” är hypotesens priora sannolikhet, ”P(data|H)” den marginella likelihooden för data givet hypotesen och ”P(data)” sannolikheten för data. Faktorn ”P(data)” är summan av de marginella likelihooderna multiplicerade med de priora sannolikheterna, P(data) = %1$s P(data|H%2$s)*P(H%2$s).
+Bayesfaktorerna ”BF” kan beräknas genom att dividera posterioroddset för två modeller med deras priorodds,
+        <center>BF%1$s%2$s = ( P(H%1$s|data)/P(H%2$s|data) ) / ( P(H%1$s)/P(H%2$s) ),</center> där ”BF%1$s%2$s” betecknar Bayesfaktorn till förmån för den första modellen jämfört med den andra modellen (vald i rullgardinsmenyn ”mot”) och kan tolkas som ett naturligt mått på relativ prediktiv förmåga. Det går också att beräkna en Bayesfaktor som jämför hypotesen med de återstående hypoteserna. Med ”mot alla” ersätts den andra hypotesen av summan av de övriga, vilket ger
+        <center>BF%1$s%2$s = ( P(H%1$s|data)/(1-P(H%1$s|data)) ) / ( P(H%1$s)/(1-P(H%1$s)) ).</center>Täljaren och nämnaren kan byta plats genom alternativet ”BF%2$s%1$s”, som mäter stödet för den andra hypotesen, eller omvandlas till logaritmisk skala med ”log(BF%1$s%2$s)”.
+Tabellen ”Testsammanfattning” visar numeriska sammanfattningar för hypoteserna. Den består av följande kolumner:
+    <ul><li>”Hypotes” – de angivna hypotesnamnen</li><li>”P(H)” – hypotesens priora sannolikhet</li><li>”log(likelihood)” – logaritmen av hypotesens marginella likelihood</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Inklusions-BF” – hypotesens inklusions-Bayesfaktor, förändringen från priorodds till posteriorodds för att inkludera hypotesen</li></ul>
+Tabellen ”Testsammanfattning” visar numeriska sammanfattningar för hypoteserna. Den består av följande kolumner:
+    <ul><li>”Hypotes” – de angivna hypotesnamnen</li><li>”P(H)” – hypotesens priora sannolikhet</li><li>”log(likelihood)” – logaritmen av hypotesens marginella likelihood</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”BF” – Bayesfaktorn som jämför den aktuella hypotesens prediktiva förmåga med den bäst presterande hypotesens</li></ul>
+Tabellen ”Testsammanfattning” visar numeriska sammanfattningar för hypoteserna. Den består av följande kolumner:
+    <ul><li>”Hypotes” – de angivna hypotesnamnen</li><li>”P(H)” – hypotesens priora sannolikhet</li><li>”log(likelihood)” – logaritmen av hypotesens marginella likelihood</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”BF” – Bayesfaktorn som jämför den aktuella hypotesens prediktiva förmåga med hypotesen som valts i rullgardinsmenyn ”mot”</li></ul>
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Alla” visar samtliga priorfördelningar för parametern %1$s ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln.
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Staplad” visar alla priorfördelningar för parametern %1$s i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Enskilda” visar priorfördelningarna för parametern %1$s var för sig i separata figurer. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Alla” visar samtliga posteriorfördelningar för parametern %1$s ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln.
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Staplad” visar alla posteriorfördelningar för parametern %1$s i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Enskilda” visar posteriorfördelningarna för parametern %1$s var för sig i separata figurer. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Alla” visar samtliga priorfördelningar för parametern %1$s ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln.
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Staplad” visar alla priorfördelningar för parametern %1$s i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Enskilda” visar priorfördelningarna för parametern %1$s var för sig i separata figurer. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Alla” visar samtliga posteriorfördelningar för parametern %1$s ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln.
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Staplad” visar alla posteriorfördelningar för parametern %1$s i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Enskilda” visar posteriorfördelningarna för parametern %1$s var för sig i separata figurer. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Villkorlig” visar alla priorfördelningar för parametern %1$s oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Gemensam” visar alla priorfördelningar för parametern %1$s tillsammans med hänsyn till övriga hypoteser genom att multiplicera varje priorfördelnings täthet med hypotesens priora sannolikhet. Alternativet ”Överlagrade” visar alla priorfördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Alternativet ”Marginell” slår samman alla enskilda priorfördelningar och viktar dem med deras priora sannolikhet. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Kryssrutan ”Observerad andel” visar den observerade andelen framgångar som ett svart kryss i figuren. Alternativet ”Villkorlig” visar alla posteriorfördelningar för parametern %1$s oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Kryssrutan ”Observerad andel” visar den observerade andelen framgångar som ett svart kryss i figuren. Alternativet ”Gemensam” visar alla posteriorfördelningar för parametern %1$s tillsammans med hänsyn till övriga hypoteser genom att multiplicera varje posteriorfördelnings täthet med hypotesens posteriora sannolikhet. Alternativet ”Överlagrade” visar alla posteriorfördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Kryssrutan ”Observerad andel” visar den observerade andelen framgångar som ett svart kryss i figuren. Alternativet ”Marginell” slår samman alla enskilda posteriorfördelningar och viktar dem med deras posteriora sannolikhet. Resultatet är den bästa skattningen när alla hypoteser och våra priora uppfattningar om dem beaktas tillsammans. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Villkorlig” visar alla priorfördelningar för parametern %1$s oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Gemensam” visar alla priorfördelningar för parametern %1$s tillsammans med hänsyn till övriga hypoteser genom att multiplicera varje priorfördelnings täthet med hypotesens priora sannolikhet. Alternativet ”Överlagrade” visar alla priorfördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Priorfördelning” visar diagram över priorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Alternativet ”Marginell” slår samman alla enskilda priorfördelningar och viktar dem med deras priora sannolikhet. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Kryssrutan ”Observerade data” visar det observerade medelvärdet som ett svart kryss i figuren. Alternativet ”Villkorlig” visar alla posteriorfördelningar för parametern %1$s oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Kryssrutan ”Observerade data” visar det observerade medelvärdet som ett svart kryss i figuren. Alternativet ”Gemensam” visar alla posteriorfördelningar för parametern %1$s tillsammans med hänsyn till övriga hypoteser genom att multiplicera varje posteriorfördelnings täthet med hypotesens posteriora sannolikhet. Alternativet ”Överlagrade” visar alla posteriorfördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Posteriorfördelning” visar diagram över posteriorfördelningen för parametern %1$s. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Kryssrutan ”Observerade data” visar det observerade medelvärdet som ett svart kryss i figuren. Alternativet ”Marginell” slår samman alla enskilda posteriorfördelningar och viktar dem med deras posteriora sannolikhet. Resultatet är den bästa skattningen när alla hypoteser och våra priora uppfattningar om dem beaktas tillsammans. Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+Alternativet ”Prior- och posteriorfördelning” visar prior- och posteriorfördelningen för parametern %1$s för de enskilda modellerna. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Priorfördelningar visas som streckade grå linjer och posteriorfördelningen som heldragna svarta linjer. Den observerade datasammanfattningen kan också visas som ett svart kryss genom att markera ”Observerad andel”.
+Alternativet ”Prior- och posteriorfördelning” visar prior- och posteriorfördelningen för parametern %1$s för de enskilda modellerna. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Priorfördelningar visas som streckade grå linjer och posteriorfördelningen som heldragna svarta linjer. Den observerade datasammanfattningen kan också visas som ett svart kryss genom att markera ”Observerade data”.
+Alternativet ”Prior- och posteriorfördelning” visar prior- och posteriorfördelningen för parametern %1$s för de enskilda hypoteserna. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och betafördelningar visas som heldragna linjer. Priorfördelningar visas som streckade grå linjer och posteriorfördelningen som heldragna svarta linjer. Den observerade datasammanfattningen kan också visas som ett svart kryss genom att markera ”Observerad andel”.
+Alternativet ”Prior- och posteriorfördelning” visar prior- och posteriorfördelningen för parametern %1$s för de enskilda hypoteserna. Priorfördelningar med en punktmassa visas som pilar eftersom tätheten är oändlig där, och normalfördelningar visas som heldragna linjer. Priorfördelningar visas som streckade grå linjer och posteriorfördelningen som heldragna svarta linjer. Den observerade datasammanfattningen kan också visas som ett svart kryss genom att markera ”Observerat medelvärde”.
+Alternativet ”Villkorlig” visar alla prior- och posteriorfördelningar för parametern %1$s oberoende av varandra, som enskilda modeller utan andra hypoteser.
+Alternativet ”Gemensam” visar alla prior- och posteriorfördelningar för parametern %1$s tillsammans med hänsyn till övriga hypoteser. Alternativet ”Överlagrade” visar alla fördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Marginell” slår samman alla enskilda prior- och posteriorfördelningar och viktar dem med deras priora och posteriora sannolikheter.
+Alternativet ”Punktskattning” visar ett diagram över hur punktskattningen %1$s uppdateras sekventiellt (y-axeln). Figuren visar uppdateringen som om de enskilda observationerna kom en efter en (x-axeln). Det går att visa olika typer av punktskattningar (”Punktskattning”) och trovärdighetsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Uppdateringstabell” skapar en numerisk sammanfattning av de visade figurerna.
+Alternativet ”Staplade fördelningar” visar hur posteriorfördelningens täthet uppdateras sekventiellt (x- och y-axeln). Figuren visar uppdateringen som om de enskilda observationerna kom en efter en och skapade en djupeffekt (z-axeln).
+Alternativet ”Intervall” visar ett sekventiellt diagram över sannolikheten att parametern %s ligger i intervallet från ”nedre” till ”övre” (y-axeln). Figuren visar uppdateringen som om de enskilda observationerna kom en efter en (x-axeln).
+Alternativet ”Alla” visar sannolikheten att parametern %s ligger inom det angivna intervallet för alla modeller i en figur för enklare jämförelse.
+Alternativet ”Staplad” visar intervallet för varje modells uppdateringar av priorfördelningen i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Tabell över posterior uppdatering” skapar en numerisk sammanfattning av uppdateringsprocessen för parametern %s. Kolumnen ”Observation” visar hur många observationer som hittills har gjorts för motsvarande posteriorfördelning. Den första raden (observation = 0) motsvarar priorfördelningen och den sista raden motsvarar den slutliga posteriorfördelningen efter att priorfördelningen uppdaterats med alla observationer.
+Avsnittet ”Posterior prediktion” gör det möjligt att predicera framtida data utifrån de skattade modellerna. Om du vill göra priorbaserade prediktioner kan du ta bort data från avsnittet ”Data”. Utan observationer är posteriorfördelningen lika med priorfördelningen.
+Avsnittet ”Posterior prediktion” gör det möjligt att predicera framtida data utifrån de skattade modellerna och att beräkna den marginella prediktionen utifrån hypoteserna viktade med de posteriora sannolikheterna.
+För en modell med en punktmassa som priorfördelning för parametern %1$s följer prediktionerna för ”N” framtida observationer (”Antal framtida försök”) en binomialfördelning med storlek N och sannolikhetsparameter %2$s lika med punktmassans läge. Prediktionens medelvärde kan beräknas som N*%2$s. För en modell med en betafördelning som priorfördelning för parametern %1$s är prediktionsfördelningen en betabinomialfördelning med storlek N och posteriora betaparametrar %3$s och %4$s. Prediktionernas medelvärde kan beräknas som N*%3$s/( %3$s + %4$s ).
+För en modell med en punktmassa som priorfördelning för parametern %1$s följer prediktionerna för ”N” framtida observationer (”Antal framtida försök”) en binomialfördelning med storlek N och sannolikhetsparameter %2$s lika med punktmassans läge.  För en modell med en betafördelning som priorfördelning för parametern %1$s är prediktionsfördelningen en betabinomialfördelning med storlek N och posteriora betaparametrar %3$s och %4$s.
+För en modell med en punktmassa som priorfördelning för parametern %1$s följer prediktionerna för ”N” framtida observationer (”Antal framtida försök”) en binomialfördelning med storlek N och sannolikhetsparameter %2$s lika med punktmassans läge. Prediktionens typvärde kan vanligen beräknas som (N + 1)*%2$s avrundat nedåt till närmaste heltal om 0 < %2$s < 1. För en modell med en betafördelning som priorfördelning för parametern %1$s är prediktionsfördelningen en betabinomialfördelning med storlek N och posteriora betaparametrar %3$s och %4$s.
+För en modell med en punktmassa som priorfördelning för parametern %1$s följer prediktionerna för ”N” framtida observationer (”Antal framtida försök”) med standardavvikelse %2$s (”SD”) en normalfördelning med medelvärde lika med punktmassans läge och standardavvikelse %2$s/%4$sN. För en modell med en normal priorfördelning för parametern %1$s är prediktionsfördelningen en normalfördelning vars medelvärde är posteriorfördelningens medelvärde och vars standardavvikelse baseras på posteriorfördelningens standardavvikelse (%3$s) och nya datas förväntade standardavvikelse (%2$s/%4$sN), %4$s( %3$s%5$s + (%2$s/%4$sN)%5$s ). I båda fallen är prediktionsfördelningens medelvärde, median och typvärde lika med dess medelvärdesparameter.
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”Posterior medelvärde” – posteriorfördelningens medelvärde</li><li>”Prediktion (framgångar)” – prediktionsfördelningen för nya data</li><li>”Prediktionens medelvärde” – predicerade datas medelvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”Posterior median” – posteriorfördelningens median</li><li>”Prediktion (framgångar)” – prediktionsfördelningen för nya data</li><li>”Prediktionens median” – predicerade datas median</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”Posterior typvärde” – posteriorfördelningens typvärde</li><li>”Prediktion (framgångar)” – prediktionsfördelningen för nya data</li><li>”Prediktionens typvärde” – predicerade datas typvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”Posterior medelvärde” – posteriorfördelningens medelvärde</li><li>”Prediktion” – prediktionsfördelningen för nya data</li><li>”Prediktionens medelvärde” – predicerade datas medelvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”Posterior median” – posteriorfördelningens median</li><li>”Prediktion” – prediktionsfördelningen för nya data</li><li>”Prediktionens median” – predicerade datas median</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”Posterior typvärde” – posteriorfördelningens typvärde</li><li>”Prediktion” – prediktionsfördelningen för nya data</li><li>”Prediktionens typvärde” – predicerade datas typvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Posterior medelvärde” – posteriorfördelningens medelvärde</li><li>”Prediktion (framgångar)” – prediktionsfördelningen för nya data</li><li>”Prediktionens medelvärde” – predicerade datas medelvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Posterior median” – posteriorfördelningens median</li><li>”Prediktion (framgångar)” – prediktionsfördelningen för nya data</li><li>”Prediktionens median” – predicerade datas median</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Posterior typvärde” – posteriorfördelningens typvärde</li><li>”Prediktion (framgångar)” – prediktionsfördelningen för nya data</li><li>”Prediktionens typvärde” – predicerade datas typvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Posterior medelvärde” – posteriorfördelningens medelvärde</li><li>”Prediktion” – prediktionsfördelningen för nya data</li><li>”Prediktionens medelvärde” – predicerade datas medelvärde</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Posterior median” – posteriorfördelningens median</li><li>”Prediktion” – prediktionsfördelningen för nya data</li><li>”Prediktionens median” – predicerade datas median</li></ul>
+Tabellen ”Prediktionssammanfattning” visar numeriska sammanfattningar för de enskilda modellerna. Den visade punktskattningen kan ändras med alternativet ”Punktskattning”. Tabellen består av följande kolumner:
+    <ul><li>”Modell” – de angivna modellnamnen</li><li>”Posterior (%1$s)” – den skattade posteriorfördelningen för parametern %1$s (används för prediktion)</li><li>”P(H|data)” – hypotesens posteriora sannolikhet efter uppdatering med data</li><li>”Posterior typvärde” – posteriorfördelningens typvärde</li><li>”Prediktion” – prediktionsfördelningen för nya data</li><li>”Prediktionens typvärde” – predicerade datas typvärde</li></ul>
+Alternativet ”Fördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Som stickprovsandel” omvandlar figurerna med predicerade data (antal framgångar) till figurer med stickprovsandelar. Alternativet ”Alla” visar alla posteriorprediktiva fördelningar ovanpå varandra för enklare jämförelse med en gemensam sannolikhetsskala på y-axeln.
+Alternativet ”Fördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Som stickprovsandel” omvandlar figurerna med predicerade data (antal framgångar) till figurer med stickprovsandelar. Alternativet ”Staplad” visar alla posteriorprediktiva fördelningar i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Fördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Som stickprovsandel” omvandlar figurerna med predicerade data (antal framgångar) till figurer med stickprovsandelar. Alternativet ”Enskilda” visar varje modells posteriorprediktiva fördelning i en separat figur. Det går att visa olika typer av punktskattningar (”Punktskattning”) och prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Fördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Visa stickprovsmedelvärden” omvandlar figurerna med predicerade data till figurer med stickprovsmedelvärden. Alternativet ”Alla” visar alla posteriorprediktiva fördelningar ovanpå varandra för enklare jämförelse med en gemensam täthetsskala på y-axeln.
+Alternativet ”Fördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Visa stickprovsmedelvärden” omvandlar figurerna med predicerade data till figurer med stickprovsmedelvärden. Alternativet ”Staplad” visar alla posteriorprediktiva fördelningar i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Fördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Visa stickprovsmedelvärden” omvandlar figurerna med predicerade data till figurer med stickprovsmedelvärden. Alternativet ”Enskilda” visar varje modells posteriorprediktiva fördelning i en separat figur. Det går att visa olika typer av punktskattningar (”Punktskattning”) och prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Fördelningsdiagram” i avsnittet ”Priorprediktiv utvärdering” visar prediktiva fördelningar baserade på de enskilda modellernas priorfördelningar. Kryssrutan ”Observerat antal framgångar” visar det observerade antalet framgångar som ett svart kryss i figuren. Alternativet ”Villkorlig” visar alla priorprediktiva fördelningar oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Fördelningsdiagram” i avsnittet ”Priorprediktiv utvärdering” visar prediktiva fördelningar baserade på de enskilda modellernas priorfördelningar. Kryssrutan ”Observerat antal framgångar” visar det observerade antalet framgångar som ett svart kryss i figuren. Alternativet ”Gemensam” visar alla priorprediktiva fördelningar tillsammans med hänsyn till övriga hypoteser genom att vikta varje prediktiv fördelning med hypotesens priora sannolikhet. Alternativet ”Överlagrade” visar alla priorprediktiva fördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Fördelningsdiagram” i avsnittet ”Priorprediktiv utvärdering” visar prediktiva fördelningar baserade på de enskilda modellernas priorfördelningar. Kryssrutan ”Observerat antal framgångar” visar det observerade antalet framgångar som ett svart kryss i figuren. Alternativet ”Marginell” slår samman alla enskilda priorprediktiva fördelningar och viktar dem med deras priora sannolikhet. Det går att visa olika typer av punktskattningar (”Punktskattning”) och prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Prediktionsfördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Som stickprovsandel” omvandlar figurerna med predicerade data (antal framgångar) till figurer med stickprovsandelar, och ”Prediktionstabell” visar exakta sannolikheter för varje predicerat antal framgångar. Alternativet ”Villkorlig” visar alla posteriorprediktiva fördelningar oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Prediktionsfördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Som stickprovsandel” omvandlar figurerna med predicerade data (antal framgångar) till figurer med stickprovsandelar, och ”Prediktionstabell” visar exakta sannolikheter för varje predicerat antal framgångar. Alternativet ”Gemensam” visar alla posteriorprediktiva fördelningar tillsammans med hänsyn till övriga hypoteser genom att vikta varje prediktiv fördelning med hypotesens posteriora sannolikhet. Alternativet ”Överlagrade” visar alla posteriorprediktiva fördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Prediktionsfördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Som stickprovsandel” omvandlar figurerna med predicerade data (antal framgångar) till figurer med stickprovsandelar, och ”Prediktionstabell” visar exakta sannolikheter för varje predicerat antal framgångar. Alternativet ”Marginell” slår samman alla enskilda posteriorprediktiva fördelningar och viktar dem med deras posteriora sannolikhet. Resultatet är den bästa skattningen när alla hypoteser och våra priora uppfattningar om dem beaktas tillsammans. Det går att visa olika typer av punktskattningar (”Punktskattning”) och prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Fördelningsdiagram” i avsnittet ”Priorprediktiv utvärdering” visar prediktiva fördelningar baserade på de enskilda modellernas priorfördelningar. Kryssrutan ”Observerat medelvärde” visar det observerade medelvärdet som ett svart kryss i figuren. Alternativet ”Villkorlig” visar alla priorprediktiva fördelningar oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Fördelningsdiagram” i avsnittet ”Priorprediktiv utvärdering” visar prediktiva fördelningar baserade på de enskilda modellernas priorfördelningar. Kryssrutan ”Observerat medelvärde” visar det observerade medelvärdet som ett svart kryss i figuren. Alternativet ”Gemensam” visar alla priorprediktiva fördelningar tillsammans med hänsyn till övriga hypoteser genom att vikta varje prediktiv fördelning med hypotesens priora sannolikhet. Alternativet ”Överlagrade” visar alla priorprediktiva fördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Fördelningsdiagram” i avsnittet ”Priorprediktiv utvärdering” visar prediktiva fördelningar baserade på de enskilda modellernas priorfördelningar. Kryssrutan ”Observerat medelvärde” visar det observerade medelvärdet som ett svart kryss i figuren. Alternativet ”Marginell” slår samman alla enskilda priorprediktiva fördelningar och viktar dem med deras priora sannolikhet. Det går att visa olika typer av punktskattningar (”Punktskattning”) och prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Prediktionsfördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Stickprovsmedelvärden” omvandlar figurerna med predicerade data till figurer med stickprovsmedelvärden. Alternativet ”Villkorlig” visar alla posteriorprediktiva fördelningar oberoende av varandra, som enskilda modeller utan andra hypoteser. Det går att visa olika typer av prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Alternativet ”Prediktionsfördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Stickprovsmedelvärden” omvandlar figurerna med predicerade data till figurer med stickprovsmedelvärden. Alternativet ”Gemensam” visar alla posteriorprediktiva fördelningar tillsammans med hänsyn till övriga hypoteser genom att vikta varje prediktiv fördelning med hypotesens posteriora sannolikhet. Alternativet ”Överlagrade” visar alla posteriorprediktiva fördelningar ovanpå varandra för enklare jämförelse med en gemensam täthets- och sannolikhetsskala på y-axeln, medan ”Staplad” visar dem i en figur med en djupeffekt genom att placera de övriga fördelningarna ”längre bort” på z-axeln.
+Alternativet ”Prediktionsfördelningsdiagram” i avsnittet ”Posterior prediktion” visar prediktiva fördelningar baserade på de enskilda modellernas posteriorfördelningar. Kryssrutan ”Stickprovsmedelvärden” omvandlar figurerna med predicerade data till figurer med stickprovsmedelvärden. Alternativet ”Marginell” slår samman alla enskilda posteriorprediktiva fördelningar och viktar dem med deras posteriora sannolikhet. Resultatet är den bästa skattningen när alla hypoteser och våra priora uppfattningar om dem beaktas tillsammans. Det går att visa olika typer av punktskattningar (”Punktskattning”) och prediktionsintervall (”KI”):<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av prediktionsfördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% av prediktionsfördelningen med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att predicerade data ligger inom det angivna intervallet.</li></ul>
+Med ”Prediktiv träffsäkerhet” kan du jämföra den prediktiva träffsäkerheten för alla hypoteser. Den avser hur sannolika data är givet hypoteserna.
+Alternativet ”Villkorlig” visar alla prediktiva träffsäkerheter var för sig, som om de vore enskilda modeller utan andra hypoteser.
+Alternativet ”Gemensam” visar alla prediktiva träffsäkerheter med hänsyn till hypotesernas priora sannolikheter genom att multiplicera de villkorliga träffsäkerheterna med dessa sannolikheter.
+Alternativet ”Normaliserad” visar de prediktiva träffsäkerheterna tillsammans med hänsyn till övriga hypoteser. De gemensamma träffsäkerheterna normaliseras med sannolikheten för data, vilket ger hypotesernas posteriora sannolikheter.
+Alternativet ”Testresultat” visar ett diagram över hur den prediktiva träffsäkerheten för alla hypoteser förändras sekventiellt (y-axeln). Figuren visar uppdateringen som om de enskilda observationerna kom en i taget (x-axeln).
+Alternativet ”Normaliserad” visar de prediktiva träffsäkerheterna tillsammans med hänsyn till övriga hypoteser. De gemensamma träffsäkerheterna normaliseras med sannolikheten för data, vilket ger hypotesernas posteriora sannolikheter vid den aktuella tidpunkten.
+Med ”Bayesfaktor” kan du jämföra hypotesernas prediktiva träffsäkerhet med övriga hypoteser (”mot alla”), den bästa hypotesen (”mot bästa”) eller en viss hypotes som du väljer i listan ”mot” (den valda hypotesen motsvarar ”0” i BF%1$s%2$s). Du kan byta plats på täljare och nämnare genom att välja ”BF%2$s%1$s”, vilket kvantifierar stödet för den andra hypotesen, eller välja logaritmisk skala med ”log(BF%1$s%2$s)”.
+Alternativet ”Uppdateringstabell” skapar en numerisk sammanfattning av den visade figuren.
+<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li><li>”support” – ett stödsintervall som omfattar alla parametervärden där BF överstiger ”BF”</li></ul>
+<ul><li>”central” – ett centralt intervall (eller en kvantil) som täcker den centrala ”massan”%% av fördelningen</li><li>”HPD” – ett intervall med högsta täthet som täcker ”massan”%% med kortast möjliga intervall</li><li>”custom” – ett intervall som definieras av en ”nedre” och en ”övre” gräns. Det ger sannolikheten att parametern ligger inom det angivna intervallet.</li></ul>
+Typvärde
+Varning! Sannolikheterna att vinna en poäng får inte alla vara noll. Justera indata!
+Varning! Antalet spelare måste vara minst 2. Justera indata!
+Varning! Antalet spelare får vara högst 9. Justera indata!
+Varning! Minst 1 poäng krävs för att vinna. Justera indata!
+Varning! Spelare %1$s har redan vunnit spelet. Justera indata!
+Varning! Indata får inte innehålla negativa värden. Justera indata!
+Spelare
+p(vinna 1 poäng)
+Vunna poäng
+Analytiskt
+p(vinna spelet)
+Simulerat
+Sannolikhet att spelare A vinner
+Antal simulerade spel
+p(A vinner spelet)
+Antalet spelare (%1$i) stämmer inte med antalet poäng per spelare när spelet avbröts (%2$i). Kontrollera de aktuella inställningarna.
+Prior för spelskicklighet
+Endast numeriska värden är tillåtna.
+normal (%1$s, %2$s)
+normal (%1$.2f, %2$.2f)
+normal (%1$s, %2$.2f)
+Stickprovsmedelvärde
+Prior (μ)
+Priorns medelvärde
+Posterior (μ)
+Posteriorns medelvärde
+Populationsmedelvärde
+Prediktion
+Prediktionens medelvärde
+Ange datas standardavvikelse.
+Prediktionen för %1$s framtida %2$s baseras på %3$s.
+Stickprovsmedelvärden
+Framtida data
+Inklusions-BF
+Lär dig Bayes
+Lär dig bayesiansk statistik med enkla exempel och förklarande text
+Binär klassificering
+Antal
+Binomialskattning
+Binomialtestning
+Poängproblemet
+Slumpspelet
+Skicklighetsspelet
+Buffons nål
+Simulera Buffons nål
+Manipulera Buffons nål
+Indatatyp
+Punktskattningar
+Osäkra skattningar
+Läs in data och ange tröskelvärde
+Skattningar
+Prevalens
+Sensitivitet
+Specificitet
+Priorer
+~ Beta(α = 
+)
+Data
+Markör
+Positivt tillstånd (binär)
+Testtröskel
+Sant positiv
+Falskt positiv
+Falskt negativ
+Sant negativ
+Observerade testresultat
+Positiva testresultat
+Negativa testresultat
+Uppdatera prevalens
+Beakta ordningsvillkoret
+Tabeller
+Förväxlingsmatris
+Text
+Antal
+Båda
+Ytterligare information
+Statistik
+Ytterligare statistik
+Priorer och posteriorer
+Diagram
+Sannolikhet för positivt utfall
+Visa hela fördelningen
+Ikondiagram
+Areadiagram
+Alluvialdiagram
+Signaldetektion
+ROC-kurva
+Lägg till dragningar från posteriorfördelningen
+TOC-kurva
+Precision–recall
+Testegenskaper efter tröskelvärde
+PPV och NPV efter tröskelvärde
+PPV och NPV efter prevalens
+Andel sant positiva
+Andel falskt positiva
+Andel sant negativa
+Andel falskt negativa
+Positivt prediktivt värde
+Negativt prediktivt värde
+Andel falskt upptäckta
+Andel falskt utelämnade
+Träffsäkerhet
+Diagramtyp
+Intervall
+Halvöga
+Alternativ
+Beräkna resultat
+Färger
+Trovärdighetsintervall
+MCMC-parametrar
+För huvudmodellen
+Antal dragningar
+Antal inledande dragningar
+Gallring
+Antal kedjor
+För varierande tröskelvärde
+Modell
+Fördelning
+Parameter (θ)
+Trunkering
+Modell 
+Beta
+Punktmassa
+α
+β
+θ₀
+Nedre
+Övre
+Hypotes
+A priori-sannolikhet
+Fördelning
+Parameter (θ)
+Trunkering
+Hypotes 
+P(H)
+Beta
+Punktmassa
+α
+β
+θ₀
+Nedre
+Övre
+Nållängd i förhållande till linjeavstånd:
+%
+Antal kast:
+Antal kors:
+Prior för andelen kors
+Priorparameter α: 
+Priorparameter β:
+Trovärdighetsintervall
+Diagram
+Prior och posterior för andelen kors
+Teckenförklaring
+Implicit prior och posterior för π
+Markera intervall
+från
+till
+Nållängd i förhållande till linjeavstånd:
+%
+Antal kast:
+Prior för andelen kors
+Betaprior: parameter a
+Betaprior: parameter b
+Trovärdighetsintervall
+Diagram
+Nåldiagram
+Färglägg nålar som korsar en linje
+Prior och posterior för andelen kors
+Teckenförklaring
+Implicit prior och posterior för π
+Markera intervall
+från
+till
+Spelare
+Lägg till spelare
+Ta bort spelare
+p(vinna 1 poäng)
+Vunna poäng
+Poäng som krävs för att vinna spelet
+Antal simulerade spel
+95 % HPD
+Spelare
+Lägg till spelare
+Ta bort spelare
+Priorparameter för spelskicklighet
+Vunna poäng
+Poäng som krävs för att vinna spelet
+Antal simulerade spel
+95 % HPD
+Modell
+Fördelning
+Parameter (μ)
+Normal
+Punktmassa
+μ₀
+σ₀
+Observerade data
+Visa stickprovsmedelvärden
+Hypotes
+Fördelning
+Parameter (μ)
+Normal
+Punktmassa
+μ₀
+σ₀
+Observerade data
+Observerat medelvärde
+Stickprovsmedelvärden
+Data
+Indatatyp
+Välj variabel
+Ange antal
+Ange sekvens
+Antalsdata
+Framgångar
+Misslyckanden
+Kommaseparerad observationssekvens
+Nivåer
+Tillgängliga
+Valda
+Datasammanfattning
+Posterior prediktion
+Antal framtida försök
+Sammanfattningstabell
+Punktskattning
+Medelvärde
+Median
+Typvärde
+Diagram
+Fördelningsdiagram
+Typ
+Alla
+Staplad
+Enskilda
+KI
+Central
+HPD
+Anpassad
+Massa
+Nedre
+Övre
+Som stickprovsandel
+Prediktionstabell
+Prior- och posteriorfördelningar
+Punktskattning
+Medelvärde
+Median
+Typvärde
+Priorfördelning
+Typ
+Alla
+Staplad
+Enskilda
+KI
+Central
+HPD
+Anpassad
+Massa
+Nedre
+Övre
+Posteriorfördelning
+Stöd
+BF
+Observerad andel
+Sekventiell analys
+Punktskattningsdiagram
+Typ
+Medelvärde
+Median
+Typvärde
+KI
+Central
+HPD
+Stöd
+Massa
+BF
+Uppdateringstabell
+Intervallskattningsdiagram
+Nedre
+Övre
+Alla
+Staplad
+Diagram över staplade fördelningar
+Tabell över posterior uppdatering
+Data
+Indatatyp
+Välj variabel
+Ange datasammanfattning
+Ange sekvens
+Datasammanfattning
+Medelvärde
+SD
+Observationer
+Kommaseparerad observationssekvens
+Tillgängliga
+Valda
+Inledande text
+Posterior prediktion
+Antal framtida försök
+Sammanfattningstabell
+Punktskattning
+Medelvärde
+Median
+Typvärde
+Prediktionsfördelningsdiagram
+Typ
+Villkorlig
+KI
+Central
+HPD
+Anpassad
+massa
+nedre
+övre
+Gemensam
+Överlagrade
+Staplad
+Marginell
+Massa
+Nedre
+Övre
+Som stickprovsandel
+Prediktionstabell
+Priorprediktiv utvärdering
+Fördelningsdiagram
+Typ
+Villkorlig
+Punktskattning
+Medelvärde
+Median
+Typvärde
+KI
+Central
+HPD
+Anpassad
+Massa
+Nedre
+Övre
+Gemensam
+Överlagrade
+Staplad
+Marginell
+Observerat antal framgångar
+Prediktionstabell
+Diagram över prediktiv träffsäkerhet
+Normaliserad
+Bayesfaktor
+Jämförelse
+mot
+mot övriga
+mot bästa
+BF₁₀
+BF₀₁
+log(BF₁₀)
+Prior och posterior
+Priorfördelning
+Typ
+Villkorlig
+Punktskattning
+Medelvärde
+Median
+Typvärde
+KI
+Central
+HPD
+Anpassad
+Massa
+Nedre
+Övre
+Gemensam
+Överlagrade
+Staplad
+Marginell
+Posteriorfördelning
+Stöd
+BF
+Observerad andel
+Prior- och posteriorfördelning
+Sekventiell analys
+Prediktiv träffsäkerhet
+Typ
+Villkorlig
+Gemensam
+Normaliserad
+Bayesfaktor
+Jämförelse
+mot alla
+mot bästa
+mot
+BF₁₀
+BF₀₁
+log(BF₁₀)
+Uppdateringstabell
