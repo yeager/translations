@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'ruby-rotp':('Ruby-bibliotek för att generera och verifiera engångslösenord',
+ wrap('Ett Ruby-bibliotek för att generera engångslösenord (HOTP och TOTP) enligt RFC 4226 och RFC 6238. Det fungerar med både HOTP och TOTP och omfattar provisionering med QR-koder.')),
+'snowflake-proxy':('WebRTC-transportmodul för Tor (proxy)',
+ wrap('Snowflake hjälper användare att kringgå censur genom att upprätta en WebRTC-anslutning till frivilliga proxyservrar. Dessa vidarebefordrar Tor-trafik till en Snowflake-brygga och sedan vidare genom Tor-nätverket.')+P+wrap('Det här paketet tillhandahåller proxyservern.')),
+'swi-prolog-x':('Gränssnittsbibliotek för SWI-Prolog med X-stöd',
+ wrap('SWI-Prolog är en snabb och kraftfull Prolog-kompilator i ISO/Edinburgh-stil med ett rikt utbud av inbyggda predikat. Det erbjuder en snabb, robust och liten miljö där omfattande program kan utvecklas.')+P+wrap('SWI-Prolog erbjuder dessutom följande')+P+bullets(['Ett kraftfullt modulsystem','Skräpsamling','Hantering av Unicodes teckenuppsättning','Aritmetik med obegränsat stora heltal och rationella tal','Stöd för flera trådar','Ett kraftfullt C/C++-gränssnitt','GNU Readline-gränssnitt'],'*')+P+wrap('XPCE är en objektorienterad symbolisk programmeringsmiljö för användargränssnitt. Även om XPCE utformades för att vara språkoberoende har det blivit mest populärt tillsammans med Prolog.')),
+'tcl-signal':('Tillägget Signal för Tcl',
+ wrap('Det här tillägget ger Tcl/Tk-skript dynamiskt laddningsbar signalhantering. Det tillhandahåller en mycket begränsad del av funktionerna i tclX (bara signaldelen och ungefär 3/4 av funktionerna för signaler), men är därför ganska litet och snabbt att ladda.')),
+'vboot-utils':('Verktyg för verifierad U-Boot för Chrome OS',
+ wrap('Det här paketet innehåller en uppsättning verktyg för att hantera Chromebooks interna funktioner och den verifierade versionen av U-Boot, närmare bestämt bmpblk_font bmpblk_utility chromeos-tpm-recovery crossystem dev_debug_vboot dev_make_keypair dumpRSAPublicKey eficompress efidecompress enable_dev_usb_boot load_kernel_test pad_digest_utility signature_digest_utility tpm-nvsize tpm_init_temp_fix tpmc vbutil_what_key verify_data.')+P+wrap('Programmen dump_fmap dump_kernel_config futility gbb_utility vbutil_firmware vbutil_key vbutil_keyblock ingick tidigare i paketet och har nu samlats i programmet futility i paketet vboot-kernel-utils.')+P+wrap('De flesta användare behöver inte det här paketet utan bör i stället leta efter paketen cgpt och vboot-kernel-utils.')),
+'virtnbdbackup':('Säkerhetskopieringsverktyg för libvirt',
+ wrap('Skapa fullständiga, inkrementella eller differentiella säkerhetskopior av dina kvm/qemu-virtuella maskiner medan de körs, med tunn allokering.')),
+'vivid':('Hanterare för LS_COLORS med flera teman',
+ wrap('vivid genererar miljövariabeln LS_COLORS som styr färgutskrifterna från ls, tree, fd, bfs, dust och många andra verktyg.')+P+wrap('Det använder ett YAML-konfigurationsformat för filtypsdatabasen och färgtemana. Till skillnad från dircolors lagras databasen och temana i olika filer. Det gör att du kan välja och anpassa färgteman oberoende av samlingen filändelser. I stället för svårtydda ANSI-escape-sekvenser kan färger anges i RRGGBB-format och översätts till antingen ANSI-koder för äkta färger (24 bitar) eller 8-bitarskoder för äldre terminalemulatorer.')),
+'x86info':('Visa diagnostikinformation om i386-kompatibla processorer',
+ wrap('x86info visar diagnostikinformation om processorerna i i386-kompatibla system. Detta omfattar information om processorns (CPU:ns) cachekonfiguration, hastighet och funktioner som stöds.')+P+wrap('Vissa funktioner kräver att kärnans cpuid-drivrutin är tillgänglig.')),
+'xwallpaper':('Verktyg för att ange bildfiler som bakgrund i X',
+ wrap('Verktyget xwallpaper låter dig ange bildfiler som bakgrund i X. Bildformaten JPEG, PNG och XPM stöds och kan alla konfigureras, så inga fasta beroenden krävs.')+P+wrap('Bakgrundsbilden görs också känd för program som stöder halvtransparenta bakgrunder.')),
+'aspell-am':('Amharisk ordbok för aspell',
+ wrap('Det här paketet innehåller alla filer som behövs för att lägga till stöd för amhariska i stavningskontrollen aspell.')),
+'bibletime':('Bibelstudieverktyg för Qt',
+ wrap('BibleTime är ett fritt och lättanvänt verktyg för bibelstudier. Det använder programbiblioteken Qt och SWORD. BibleTime gör det enkelt att hantera digitaliserade texter (biblar, kommentarer och lexikon) och har kraftfulla funktioner för att arbeta med dem (söka i texter, skriva egna anteckningar, spara, skriva ut med mera) i SWORD-modulformat.')),
+'bibletime-data':('Dokumentation och data för bibelstudieverktyget bibletime',
+ wrap('BibleTime är ett fritt och lättanvänt verktyg för bibelstudier.')+P+wrap('Det här paketet innehåller de hjälpfiler, den onlinedokumentation och de datafiler som BibleTime använder.')),
+}
