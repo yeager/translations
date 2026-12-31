@@ -28,7 +28,7 @@
 27|Fel:
 28|Tabellen redovisar den valda stickprovsstorleken samt mål- och uppnådda sannolikheter för avgörande evidens under varje designpriorfördelning.
 29|Tabellen utvärderar den valda fasta stickprovsstorleken. De uppnådda sannolikheterna anger hur sannolikt det är att den planerade studien ger avgörande evidens i önskad riktning när data genereras från motsvarande designpriorfördelning.
-30|Raderna är betingade på den designpriorfördelning som används för att generera hypotetiska data. Diagonalcellerna visar avgörande evidens för den sanna hypotesen, övriga celler vilseledande evidens och mittkolumnen sannolikheten för att evidensen förblir otillräcklig.
+30|Raderna är betingade på den designpriorfördelning som används för att generera hypotetiska data. Diagonalcellerna visar avgörande evidens för den sanna hypotesen, cellerna utanför diagonalen visar vilseledande evidens och mittkolumnen sannolikheten för att evidensen förblir otillräcklig.
 31|Analyspriorfördelningen används för att beräkna Bayesfaktorn från data. Designpriorfördelningen beskriver de effektstorlekar som antas vid planeringen och kan skilja sig från analyspriorfördelningen.
 32|Sammanfattningsstatistiken är de datasammanfattningar som används för att beräkna den observerade Bayesfaktorn.
 33|Den observerade Bayesfaktorn jämförs med de planerade evidenströsklarna för att avgöra om datainsamlingen ska stoppas till förmån för någon av hypoteserna eller fortsätta.
@@ -208,3 +208,502 @@
 207|Normal-moment
 208|a = %1$s, b = %2$s
 209|läge = %1$s, skala = %2$s
+210|läge = %1$s, skala = %2$s, df = %3$s
+211|läge = %1$s
+212|medelvärde = %1$s, sd = %2$s
+213|spridning = %1$s, %2$s
+214|typvärde = %1$s
+215|typvärden = (%1$s, %2$s)
+216|p = %1$s
+217|p ≤ %1$s
+218|θ ≥ %1$s
+219|θ ≤ %1$s
+220|Analyspriorfördelning under H₀
+221|Analyspriorfördelning under H₁
+222|Sekventiell Bayesfaktordesign
+223|Operationella egenskaper för stickprovsstorlekar
+224|Kumulativa evidenssannolikheter per analystillfälle
+225|Inkrementella stoppsannolikheter per analystillfälle
+226|Stoppgränser
+227|Snabb adaptiv sökning efter maximal stickprovsstorlek är aktiverad. När diskreta interimistiska analyser gör styrkekurvan icke-monoton är det inte säkert att sökningen hittar den minsta möjliga maximala stickprovsstorleken. Välj ”Sample-size search: Exhaustive” i avsnittet ”Advanced” för att hitta den minsta möjliga maximala stickprovsstorleken.
+228|Exakt integration över alla regioner är aktiverad. Det kan gå långsamt för designer med många analystillfällen.
+229|Exakt integration över alla regioner är avstängd. Välj ”Exact integration over all regions” i avsnittet ”Advanced” för exakta beräkningar av den sekventiella designen.
+230|Tvåsidiga sekventiella beräkningar av stickprovsstorlek och statistisk styrka kan ta lång tid. För snabbare utforskande beräkningar kan du sätta ”Exact integration over all regions” till FALSE.
+231|Varning:
+232|schema för stickprovsstorlekar
+233|Det egna schemat för stickprovsstorlekar måste innehålla minst ett analystillfälle.
+234|Alla stickprovsstorlekar i det egna schemat måste vara minst 2.
+235|Det egna schemat för stickprovsstorlekar måste vara strikt växande.
+236|Stickprovsstorleken vid det första analystillfället måste vara mindre än eller lika med den maximala stickprovsstorleken.
+237|Fler än ett analystillfälle kräver en maximal stickprovsstorlek som är större än storleken vid det första tillfället.
+238|Antalet analystillfällen är för stort för de valda stickprovsstorlekarna vid första tillfället och maximalt.
+239|Ökningen av stickprovsstorleken måste vara minst 1.
+240|Det genererade schemat innehåller stickprovsstorlekar som är mindre än 2.
+241|Det genererade schemat för stickprovsstorlekar är inte strikt växande. Öka den maximala stickprovsstorleken eller justera ökningen av stickprovsstorleken.
+242|schema för stickprovsstorlekar i grupp 2
+243|De egna schemana för stickprovsstorlekar i grupp 1 och 2 måste ha lika många analystillfällen.
+244|Alla stickprovsstorlekar för grupp 2 i det egna schemat måste vara minst 2.
+245|Det egna schemat för stickprovsstorlekar i grupp 2 måste vara strikt växande.
+246|%1$s får bara innehålla ändliga numeriska värden.
+247|%1$s får bara innehålla positiva värden.
+248|Söker efter maximal stickprovsstorlek
+249|Ogiltigt mål ”%1$s”.
+250|Sökningen efter maximal stickprovsstorlek misslyckades: %1$s
+251|bfpwr-sökningen efter stickprovsstorlek returnerade ingen sekventiell design.
+252|Resultatet från bfpwr-sökningen efter stickprovsstorlek innehöll inget schema för stickprovsstorlekar.
+253|Tabeller och diagram över evidens per steg utvärderas fram till den största beräknade maximala stickprovsstorleken.
+254|Det genererade schemat för stickprovsstorlekar är inte strikt växande. Öka den maximala stickprovsstorleken eller justera informationsandelarna.
+255|schema för informationsandelar
+256|Schemat för informationsandelar måste innehålla minst ett analystillfälle.
+257|Informationsandelarna måste vara mindre än eller lika med 1.
+258|Schemat för informationsandelar måste vara strikt växande.
+259|Schemat för informationsandelar måste sluta vid 1.
+260|Det gick inte att beräkna den sekventiella Bayesfaktordesignen: %1$s
+261|På grund av heltalsscheman för stickprovsstorlekar kan Pr(avgörande evidens) överstiga målsannolikheten.
+262|För oberoende stickprov är N₁ stickprovsstorleken i grupp 1 och N₂ avrundas uppåt utifrån det angivna förhållandet N₂/N₁, om inget eget schema för grupp 2 anges.
+263|Maximalt N₁
+264|Maximalt N₂
+265|Maximalt N
+266|Tabellen redovisar det schema för maximala stickprovsstorlekar som krävs för att nå målsannolikheten för avgörande evidens vid de planerade analystillfällena.
+267|Tabellen utvärderar den valda sekventiella designen fram till det sista analystillfället. De uppnådda sannolikheterna är kumulativa stoppsannolikheter för avgörande evidens under motsvarande designpriorfördelning.
+268|Medelvärdet för stickprovsstorleken och SD beskriver hur mycket data den sekventiella designen förväntas använda under varje designpriorfördelning. De är genomsnitt över hypotetiska upprepningar av den planerade studien.
+269|Raderna är betingade på den designpriorfördelning som används för att generera hypotetiska sekventiella studier. Diagonalcellerna visar avgörande evidens för den sanna hypotesen, cellerna utanför diagonalen visar vilseledande evidens och mittkolumnen sannolikheten för att nå det sista analystillfället utan en slutsats.
+270|De kumulativa sannolikheterna visar sannolikheten för att studien har stoppats senast vid respektive analystillfälle. Kolumnen för otillräcklig evidens visar sannolikheten för att ingen stoppgräns ännu har passerats.
+271|Varje rad visar sannolikheten för att en evidenströskel nås för första gången vid det aktuella analystillfället. Summan över analystillfällena ger den kumulativa sannolikheten för att stoppa vid den tröskeln.
+272|Stoppgränserna är de värden på teststatistikan som motsvarar de valda Bayesfaktortrösklarna vid varje analystillfälle. Om en gräns passeras stoppas studien för H₁ eller H₀.
+273|Det gick inte att beräkna sammanfattningen av stickprovsstorleken: %1$s
+274|Analystillfällen
+275|Första analystillfället
+276|Maximal stickprovsstorlek
+277|Genomsnittlig stickprovsstorlek
+278|Standardavvikelse
+279|Det angivna BF-målet kunde inte nås inom den valda maximala stickprovsstorleken för %1$s. Poster som förutsätter att målet nås lämnas tomma.
+280|Det angivna BF-målet kunde inte nås inom den valda maximala stickprovsstorleken för %1$s. Resultaten per analystillfälle utvärderas fram till sökningens övre gräns.
+281|För att uppfylla båda designpriorfördelningarna i en och samma sekventiella design, använd ett sista analystillfälle med N₁ = %1$s och N₂ = %2$s (totalt N = %3$s).
+282|För att uppfylla båda designpriorfördelningarna i en och samma sekventiella design, använd ett sista analystillfälle med N = %1$s.
+283|Sannolikheterna är kumulativa fram till det sista analystillfälle som krävs för respektive designpriorfördelning. Under H₁ gäller N₁ = %1$s och N₂ = %2$s, under H₀ N₁ = %3$s och N₂ = %4$s.
+284|Sannolikheterna är kumulativa fram till det sista analystillfälle som krävs för respektive designpriorfördelning. Under H₁ gäller N = %1$s, under H₀ N = %2$s.
+285|Sannolikheterna är kumulativa fram till det valda sista analystillfället. Raderna använder motsvarande designpriorfördelning under H₁ eller H₀.
+286|Sannolikheterna är kumulativa fram till det valda sista analystillfället, N₁ = %1$s och N₂ = %2$s (totalt N = %3$s). Raderna använder motsvarande designpriorfördelning under H₁ eller H₀.
+287|Sannolikheterna är kumulativa fram till det valda sista analystillfället, N = %1$s. Raderna använder motsvarande designpriorfördelning under H₁ eller H₀.
+288|Det gick inte att beräkna de kumulativa evidenssannolikheterna: %1$s
+289|Det gick inte att beräkna de inkrementella stoppsannolikheterna per steg: %1$s
+290|Designpriorfördelning: %1$s
+291|Analystillfälle
+292|Evidens för H₁
+293|Evidens för H₀
+294|Alla stopp
+295|Det gick inte att beräkna stoppgränserna: %1$s
+296|Gränserna visas på teststatistikans skala. Tomma celler betyder att inget ändligt värde på teststatistikan når evidenströskeln vid det analystillfället.
+297|Designpriorfördelningarna använder separata scheman för analystillfällen. Gränserna visas för schemat som slutar vid N = %1$s.
+298|Nedre teststatistika
+299|Övre teststatistika
+300|Stoppa för H₁: %1$s
+301|Stoppa för H₀: %1$s
+302|De sekventiella t-testberäkningarna i bfpwr görs på effektstorleksskalan med nollhypotesens värde som mittpunkt.
+303|Rapporten kunde inte skapas eftersom den sekventiella Bayesfaktordesignen inte kunde slutföras med de aktuella inställningarna
+304|Vi gjorde en sekventiell Bayesfaktordesignberäkning för att bestämma den maximala stickprovsstorlek som krävs för %1$s.
+305|Vi gjorde en sekventiell Bayesfaktordesignberäkning för %1$s.
+306|Stickprovsstorlekar och batchstorlekar räknar deltagare. Varje deltagare bidrar med två parade observationer.
+307|Stickprovsstorlekar och batchstorlekar anges separat för grupperna 1 och 2.
+308|Stickprovsstorlekar och batchstorlekar uttrycks i de enheter som används för standardavvikelsen per informationsenhet.
+309|Stickprovsstorlekar och batchstorlekar räknar observationer i det enda stickprovet.
+310|$n_max,1 = %1$s$ och $n_max,2 = %2$s$ (totalt %3$s observationer)
+311|Det planerade schemat gick från $n_min,1 = %1$s$ och $n_min,2 = %2$s$ till %3$s med %4$s.
+312|Det planerade schemat gick från $n_min = %1$s$ till $n_max = %3$s$ med %2$s.
+313|Sökningen nådde inte målsannolikheten för avgörande evidens för %1$s inom det angivna intervallet för stickprovsstorleken.
+314|$n_max,1 = %1$s$ och $n_max,2 = %2$s$
+315|$n_max = %1$s$
+316|Den valda maximala stickprovsstorleken %1$s uppfyllde inte båda målen.
+317|Den minsta planerade maximala stickprovsstorleken som uppfyllde båda målen var %1$s.
+318|Båda målen uppfylldes vid den valda maximala stickprovsstorleken %1$s.
+319|Under designpriorfördelningen %1$s gick det planerade schemat från $n_min,1 = %2$s$ och $n_min,2 = %3$s$ till %4$s med %5$s.
+320|Under designpriorfördelningen %1$s gick det planerade schemat från $n_min = %2$s$ till $n_max = %4$s$ med %3$s.
+321|ett enda planerat analystillfälle
+322|batcher om %1$s i grupp 1 och %2$s i grupp 2
+323|stickprovsstorlekar på %1$s i grupp 1 och %2$s i grupp 2 vid på varandra följande analystillfällen
+324|batcher om %1$s
+325|stickprovsstorlekar på %1$s vid på varandra följande analystillfällen
+326|Under designpriorfördelningen för H₁ var de förväntade stickprovsstorlekarna $E(n₁) = %1$s$ ($SD(n₁) = %2$s$) och $E(n₂) = %3$s$ ($SD(n₂) = %4$s$). Under designpriorfördelningen för H₀ var de $E(n₁) = %5$s$ ($SD(n₁) = %6$s$) och $E(n₂) = %7$s$ ($SD(n₂) = %8$s$).
+327|Under designpriorfördelningen för H₁ var den förväntade stickprovsstorleken $E(n) = %1$s$ ($SD(n) = %2$s$). Under designpriorfördelningen för H₀ var den $E(n) = %3$s$ ($SD(n) = %4$s$).
+328|R-koden kunde inte genereras eftersom den sekventiella designen inte kunde beräknas.
+329|Det gick inte att beräkna stoppsannolikheterna: %1$s
+330|Kumulativ sannolikhet
+331|Kurvorna för avgörande och vilseledande evidens visar sannolikheten för att respektive evidenströskel har nåtts senast vid varje analystillfälle. Kurvan för otillräcklig evidens visar sannolikheten för att ingen av trösklarna har nåtts vid det tillfället.
+332|Inga ändliga stoppgränser är tillgängliga med de aktuella inställningarna.
+333|Mål
+334|Gräns
+335|Varje kurva visar det %1$s som motsvarar en stopptröskel för Bayesfaktorn vid ett analystillfälle. Om en gräns passeras stoppas studien för H₁ eller H₀.
+336|kritiskt t-värde
+337|Kritiskt t-värde
+338|kritiskt z-värde
+339|Kritiskt z-värde
+340|kritiskt värde
+341|Kritiskt värde
+342|Nedre
+343|Övre
+344|BF₁₀ ≥ %1$s
+345|BF₀₁ ≥ %1$s
+346|Analyspriorfördelningen ”%1$s” är inte tillgänglig för z-test.
+347|Punktproportion
+348|a = %1$s, b = %2$s, nedre = %3$s, övre = %4$s
+349|Förklaring:
+350|Förklaring
+351|Tvåsidig
+352|Mindre (ensidigt)
+353|Större (ensidigt)
+354|Den statistiska styrkan måste vara mindre än 1.
+355|Inledning
+356|Syftet med ett %s är att utvärdera en designs och ett tests känslighet.
+357|oberoende t-test för stickprov
+358|parat t-test
+359|t-test för ett stickprov
+360|z-test för ett stickprov
+361|proportionstest för ett stickprov
+362|proportionstest för två stickprov
+363|varianstest för ett stickprov
+364|varianstest för två stickprov
+365|test av Poissonintensitet för ett stickprov
+366|test av Poissonintensiteter för två stickprov
+367|vid användning av
+368|Du har valt att beräkna den minsta stickprovsstorlek som gör experimentet tillräckligt känsligt för att konsekvent upptäcka den angivna hypotetiska effektstorleken
+369|Du har valt att beräkna den minsta hypotetiska effektstorlek för vilken den valda designen har den angivna känsligheten
+370|Du har valt att beräkna den valda designens känslighet för att upptäcka den angivna effektstorleken
+371|Det gick inte att beräkna den statistiska styrkan. Prova att ange mindre extrema parametervärden.
+372|statistisk styrka < alfa
+373|Ogiltigt alternativ.
+374|Den statistiska styrkan kan inte vara 1
+375|Effektstorleken kan inte vara 0 med en tvåsidig alternativhypotes.
+376|Effektstorleken måste vara mindre än 0 med en alternativhypotes om ett mindre värde.
+377|Effektstorleken måste vara större än 0 med en alternativhypotes om ett större värde.
+378|p0 är ett obligatoriskt argument
+379|exakt ett av p, n, power och sig.level måste vara NULL
+380|antalet observationer i den första gruppen måste vara minst 2
+381|sig.level måste ligga mellan 0 och 1
+382|power måste ligga mellan 0 och 1
+383|proportionen måste ligga mellan 0 och 1
+384|ingen lösning hittades
+385|internt fel
+386|exakt ett av p1, n, n.ratio, power och sig.level måste vara NULL
+387|förhållandet mellan gruppstorlekarna måste vara positivt
+388|proportionerna måste ligga mellan 0 och 1
+389|exakt ett av rho, n, power och sig.level måste vara NULL
+390|rho måste vara positivt
+391|exakt ett av rho, n, n.ratio, power och sig.level måste vara NULL
+392|exakt ett av n, lambda1, lambda0, power och sig.level måste vara NULL
+393|%1$s måste vara numeriskt och ligga i [0, 1].
+394|exakt ett av n1, lambda1, lambda2, power och sig.level måste vara NULL
+395|Den angivna designen leder till en eller flera olösbara ekvationer när styrkekurvan skapas. Prova att ange mindre extrema parametervärden.
+396|Felmeddelande:
+397|Stickprovsstorlek (grupp 2)
+398|Hypotetisk effektstorlek (%s)
+399|Statistisk styrka
+400|Observerad effektstorlek (%s)
+401|Sannolikhetstäthet
+402|Hazardkvoten under alternativhypotesen måste skilja sig från hazardkvoten under nollhypotesen.
+403|Överlevnadsberäkningen med deltagare och händelser stöder bara hazardkvoten 1 under nollhypotesen. Använd enbart händelser eller sekventiell rekrytering i grupper om hazardkvotsmarginalen under nollhypotesen inte är 1.
+404|Överlevnadsberäkningen med deltagare och händelser gav ingen ändlig stickprovsstorlek. Vid exponentiellt inträde händer detta när inträdesintensiteten γ är 0 eller lika med summan av en grupps händelse- och bortfallsintensitet. Ändra γ något.
+405|sannolikhet för händelse i grupp 1
+406|sannolikhet för händelse i grupp 2
+407|sannolikhet för händelse i baslinjen
+408|Den binära effekten under alternativhypotesen måste vara ändlig.
+409|Riskkvoter och oddskvoter under alternativhypotesen måste vara större än 0.
+410|Händelsesannolikheten i baslinjen och den binära effekten under alternativhypotesen ger en händelsesannolikhet i grupp 2 utanför intervallet (0, 1).
+411|%1$s måste vara större än 0 och mindre än 1.
+412|Ensidig
+413|Tvåsidig symmetrisk
+414|Tvåsidig asymmetrisk β-fördelning av felrisk (bindande futility)
+415|Tvåsidig asymmetrisk β-spendering (icke-bindande regel för utsiktslöshet)
+416|Kanonisk effekt (δ)
+417|Standardiserad medelvärdesskillnad (ett stickprov/parade stickprov)
+418|Standardiserad medelvärdesskillnad (oberoende stickprov)
+419|Medelvärdesskillnad (ett stickprov/parade stickprov)
+420|Medelvärdesskillnad (oberoende stickprov)
+421|Binärt utfall för två stickprov
+422|Hazardkvot för överlevnad
+423|Informationskvot
+424|Värde för fast design
+425|O’Brien–Fleming-spendering
+426|Pocock-spendering
+427|Hwang–Shih–DeCani
+428|Kim–DeMets styrkefunktion
+429|O’Brien–Fleming
+430|Pocock
+431|Wang–Tsiatis
+432|Schemat för informationsandelar måste innehålla K eller K − 1 värden.
+433|När K informationsandelar anges måste det sista värdet vara 1.
+434|När K − 1 informationsandelar anges måste alla värden vara mindre än 1.
+435|Informationsandelarna måste vara större än 0 och högst 1.
+436|Informationsandelarna måste vara strikt växande.
+437|Gruppsekventiell design
+438|Design
+439|α
+440|Statistisk styrka (1 − β)
+441|Planeringsmått
+442|Det gick inte att beräkna den klassiska gruppsekventiella designen: %1$s
+443|Inflationskvot
+444|α är den ensidiga risken för typ I-fel. För symmetriska tvåsidiga designer är den totala risken för typ I-fel 2α.
+445|Detaljer om stickprovsstorlek och händelser
+446|Storhet
+447|Fast design
+448|Maximal/slutlig
+449|Förväntad
+450|Det gick inte att beräkna detaljer om stickprovsstorlek och händelser: %1$s
+451|Stickprovsstorlek i grupp 1
+452|Stickprovsstorlek i grupp 2
+453|Inkluderade deltagare
+454|Förväntad analystid
+455|Studielängd
+456|Gruppstorlekarna fördelas från den totala stickprovsstorleken med fördelningskvoten N₂/N₁. De förväntade värdena är sannolikhetsvägda förväntade totala stickprovsstorlekar som fördelas med samma kvot.
+457|Antal deltagare och analystider för överlevnadsanalysen härleds från antagandena om rekrytering. Värden för fast design kommer från motsvarande överlevnadsberäkning för fast design, medan maximala eller slutliga värden kommer från den gruppsekventiella designen. Händelseinformationen sammanfattas i huvudtabellen för designen och i schemat för analystillfällen.
+458|Omvandlingar mellan effektskalor
+459|Värde
+460|Beskrivning
+461|Kanonisk δ under H₁
+462|Standardiserad medelvärdesskillnad
+463|Medelvärdesskillnaden dividerad med utfallets SD eller SD för parade differenser.
+464|Medelvärdesskillnaden dividerad med den gemensamma standardavvikelsen för utfallet.
+465|Effekt under alternativhypotesen som används för att härleda händelsesannolikheten i grupp 2.
+466|Händelsesannolikhet i grupp 1
+467|Händelsesannolikhet i baslinjen under alternativhypotesen.
+468|Händelsesannolikhet i grupp 1 under alternativhypotesen.
+469|Händelsesannolikhet i grupp 2
+470|Härledd från händelsesannolikheten i baslinjen och den valda binära effekten under alternativhypotesen.
+471|Händelsesannolikhet i grupp 2 under alternativhypotesen.
+472|Riskskillnad under alternativhypotesen
+473|Riskkvot under alternativhypotesen
+474|Oddskvot under alternativhypotesen
+475|Effekt på informationsskalan som används i de sekventiella beräkningarna.
+476|Den standardiserade medelvärdesskillnaden för ett stickprov eller parade stickprov används direkt som effekt på informationsskalan.
+477|Härledd från den totala stickprovsstorleken för fast design, beräknad från den standardiserade medelvärdesskillnaden för oberoende stickprov och fördelningskvoten.
+478|Medelvärdesskillnaden på ursprunglig skala divideras med relevant SD och används som effekt på informationsskalan.
+479|Härledd från den totala stickprovsstorleken för fast design, beräknad från medelvärdesskillnaden, gemensam SD och fördelningskvoten.
+480|Härledd från den totala stickprovsstorleken för fast design, beräknad från de angivna händelsesannolikheterna eller från händelsesannolikheten i baslinjen och den binära effekten under alternativhypotesen.
+481|Härledd från den händelseinformation som följer av hazardkvoten under alternativhypotesen, hazardkvoten under nollhypotesen, fördelningskvoten och den valda metoden för överlevnadsinformation.
+482|Ja
+483|Nej
+484|Fast informationskvot
+485|Maximal informationskvot
+486|Förväntad informationskvot
+487|Informationskvot
+488|informationskvot
+489|Värde för fast design
+490|Maximalt värde
+491|Förväntat värde
+492|Planerat värde
+493|värde för fast design
+494|Total stickprovsstorlek för fast design
+495|Maximal total stickprovsstorlek
+496|Förväntad total stickprovsstorlek
+497|Total stickprovsstorlek
+498|total stickprovsstorlek
+499|Händelser för fast design
+500|Maximalt antal händelser
+501|Förväntat antal händelser
+502|Händelser
+503|händelser
+504|Informationsenheter för fast design
+505|Maximalt antal informationsenheter
+506|Förväntat antal informationsenheter
+507|Informationsenheter
+508|informationsenheter
+509|I läget för informationskvot är informationen för fast design och den maximala informationen relativa värden, inte observationer eller händelser.
+510|I läget för fast designvärde anger det inmatade värdet skalan för de maximala och förväntade värdena. Beroende på utfallet kan det avse informationsenheter, total stickprovsstorlek eller händelser.
+511|Kanonisk δ är effekten på informationsskalan. Den är i allmänhet inte Cohens d. Tabellen redovisar informationsenheter.
+512|För normala designer med ett stickprov eller parade stickprov använder den standardiserade medelvärdesskillnaden utfallets SD eller SD för parade differenser. Tabellen redovisar informationsenheter.
+513|För normala designer med oberoende stickprov avser total stickprovsstorlek det totala antalet observationer i båda grupperna. Fördelningskvoten avgör fördelningen mellan grupperna.
+514|För designer med medelvärdesskillnader i ett stickprov eller parade stickprov är δ medelvärdesskillnaden dividerad med utfallets SD eller SD för parade differenser. Tabellen redovisar informationsenheter.
+515|För binära utfall i två stickprov avser total stickprovsstorlek alla observationer i båda grupperna. De angivna eller härledda händelsesannolikheterna och den valda marginalen under nollhypotesen definierar utfallet.
+516|I överlevnadsläget med enbart händelser avser händelser det antal händelser som krävs. Läget skattar inte antalet inkluderade deltagare eller analystiderna.
+517|I överlevnadsläget med deltagare och händelser avser händelser antalet händelser. Raderna för inkluderade deltagare anger planerade eller förväntade deltagarantal enligt rekryteringsantagandena, inte antal händelser.
+518|I överlevnadsläget med gruppsekventiell rekrytering avser händelser händelseinformation. Förväntad analystid mäts från försöksstart i samma tidsenhet som indata för överlevnadsanalysen.
+519|Gränserna bygger på valda informationsandelar, målen för α och β samt gränsfamiljen. Övre = %1$s.
+520|Gränserna bygger på valda informationsandelar, målen för α och β samt den symmetriska gränsfamiljen. Övre/nedre = %1$s.
+521|Gränserna bygger på valda informationsandelar, målen för α och β samt gränsfamiljerna. Övre = %1$s, nedre = %2$s.
+522|%1$s (parameter = %2$s)
+523|Nedre gräns
+524|Övre gräns
+525|Informationsandel
+526|p för övre svansen
+527|p för nedre svansen
+528|Nominella p-värden är ensidiga svansareor för att passera den visade Z-gränsen.
+529|För asymmetriska designer är den nedre gränsen en gräns för utsiktslöshet.
+530|För asymmetriska designer implementeras valen O’Brien–Fleming och Pocock som Lan–DeMets-spenderingsfunktioner.
+531|Schema för analystillfällen
+532|Information
+533|Det gick inte att beräkna schemat för analystillfällen: %1$s
+534|Förväntad analystid
+535|Förväntat antal inkluderade deltagare
+536|Förväntat antal inträffade händelser
+537|Förväntat antal inkluderade deltagare och inträffade händelser beräknas av rekryteringsmodellen vid varje analystid. Händelsekolumnen anger den planerade händelseinformation som används för att konstruera gränserna.
+538|Effektgräns
+539|Övre effektgräns
+540|Nedre effektgräns
+541|Gräns för utsiktslöshet
+542|Slutliga sannolikheter för gränspassage
+543|Antagande
+544|Passerar effektgränsen
+545|Ingen gräns passeras
+546|Det gick inte att beräkna de slutliga sannolikheterna för gränspassage: %1$s
+547|Sannolikheterna är kumulativa fram till det sista planerade analystillfället.
+548|Kumulativa sannolikheter för gränspassage per analystillfälle
+549|Ingen gräns har passerats ännu
+550|Det gick inte att beräkna de kumulativa sannolikheterna för gränspassage: %1$s
+551|De kumulativa sannolikheterna visar sannolikheten för att en gräns har passerats senast vid respektive analystillfälle.
+552|Nya gränspassager per analystillfälle
+553|Det gick inte att beräkna nya gränspassager: %1$s
+554|Sannolikheterna för nya passager avser gränspassager som sker för första gången vid det aktuella analystillfället.
+555|Beräkning av icke-bindande risk för typ I-fel
+556|Passage av effektgränsen per steg
+557|Kumulativ passage av effektgränsen
+558|Det gick inte att beräkna den icke-bindande risken för typ I-fel: %1$s
+559|Dessa sannolikheter utvärderar risken för typ I-fel för effektregeln när en passage av gränsen för utsiktslöshet inte skulle tvinga fram ett stopp.
+560|Passerar den nedre effektgränsen
+561|Passerar gränsen för utsiktslöshet
+562|Annat
+563|Den begärda klassiska gruppsekventiella designen kunde inte slutföras med de aktuella inställningarna.
+564|Maximalt %1$s: %2$s (motsvarande fast design: %3$s).
+565|Detta är en ensidig klassisk gruppsekventiell design med %1$s planerade analystillfällen, inklusive den slutliga analysen.
+566|Detta är en tvåsidig symmetrisk klassisk gruppsekventiell design med %1$s planerade analystillfällen, inklusive den slutliga analysen.
+567|Detta är en tvåsidig asymmetrisk klassisk gruppsekventiell design med β-spendering och bindande stoppregel vid utsiktslöshet, med %1$s planerade analystillfällen inklusive den slutliga analysen.
+568|Detta är en tvåsidig asymmetrisk klassisk gruppsekventiell design med β-spendering och icke-bindande stoppregel vid utsiktslöshet, med %1$s planerade analystillfällen inklusive den slutliga analysen.
+569|R-koden kunde inte genereras eftersom den klassiska gruppsekventiella designen inte kunde beräknas.
+570|Det gick inte att beräkna diagrammet över stoppgränser: %1$s
+571|Informationsandel
+572|Sannolikheter för gränspassage
+573|Det gick inte att beräkna diagrammet över sannolikheter för gränspassage: %1$s
+574|Under
+575|Övre (icke-bindande)
+576|Effektstorleken kan inte vara 0.
+577|Jämförelseproportionen kan inte vara lika med den hypotetiska proportionen vid en tvåsidig alternativhypotes.
+578|Jämförelseproportionen måste vara mindre än den hypotetiska proportionen vid alternativhypotesen ”Mindre”.
+579|Jämförelseproportionen måste vara större än den hypotetiska proportionen vid alternativhypotesen ”Större”.
+580|Jämförelseproportionen kan inte vara lika med baslinjeproportionen vid en tvåsidig alternativhypotes.
+581|Jämförelseproportionen måste vara mindre än baslinjeproportionen vid alternativhypotesen ”Mindre”.
+582|Jämförelseproportionen måste vara större än baslinjeproportionen vid alternativhypotesen ”Större”.
+583|Varianskvoten kan inte vara 1 vid en tvåsidig alternativhypotes.
+584|Varianskvoten måste vara mindre än 1 vid alternativhypotesen ”Mindre”.
+585|Varianskvoten måste vara större än 1 vid alternativhypotesen ”Större”.
+586|A priori-analys av statistisk styrka
+587|Cohens %s
+588|Statistisk styrka efter effektstorlek
+589|Sann effektstorlek
+590|Statistisk styrka för att upptäcka effekten
+591|Missas sannolikt
+592|God chans att missa
+593|Upptäcks troligen
+594|Upptäcks nästan säkert
+595|Konturdiagrammet över statistisk styrka visar hur testets känslighet förändras med den hypotetiska effektstorleken och designens stickprovsstorlekar. Med större stickprov kan mindre effektstorlekar upptäckas tillförlitligt.
+596|Om det räcker att tillförlitligt upptäcka större effekter behövs däremot mindre stickprov. Punkten visar den statistiska styrkan för den angivna designen och effektstorleken.
+597|en stickprovsstorlek på %1$s
+598|ha en statistisk styrka på minst %1$s
+599|bara vara tillräckligt känsligt (styrka >%1$s)
+600|Styrkekurvan ovan visar hur testets och designens känslighet ökar med effektstorleken. Om vi fick %1$s skulle vårt test och vår design %2$s för effektstorlekar på %3$s%4$s.
+601|Vi skulle sannolikt missa effektstorlekar mindre än %1$s%2$s (statistisk styrka under 50%%).
+602|en stickprovsstorlek på minst %1$s
+603|Styrkekurvan ovan visar hur testets och designens känslighet ökar med effektstorleken. För att vårt test och vår design ska ha tillräcklig känslighet (styrka > %1$s) för att upptäcka att %2$s när effektstorleken är %3$s eller större skulle vi behöva %4$s.
+604|Figuren ovan visar två stickprovsfördelningar: fördelningen för effektstorleken %1$s när %2$s (vänster) och när %3$s%4$s (höger).
+605|Båda antar %1$s.
+606|De lodräta streckade linjerna visar det %1$s som vi skulle sätta för ett %2$s-test med %3$s.
+607|När den observerade effektstorleken ligger tillräckligt långt från 0 för att vara mer extrem än %1$s säger vi att vi ”förkastar” nollhypotesen.
+608|Om nollhypotesen vore sann och %1$s skulle evidensen leda oss att felaktigt förkasta nollhypotesen högst %2$s%% av gångerna.
+609|Om däremot %1$s%2$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %3$s &mdash; minst %4$s%% av gångerna.
+610|Designens statistiska styrka för att upptäcka effekter på %1$s%2$s är alltså %3$s.
+611|På grund av avrundningen av stickprovsstorleken kan den faktiska statistiska styrkan avvika från målet.
+612|Faktisk statistisk styrka:
+613|Vi skulle behöva %1$s för att tillförlitligt (med sannolikhet minst %2$s) upptäcka en effektstorlek på %3$s%4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+614|En design med %1$s upptäcker tillförlitligt (med sannolikhet minst %2$s) effektstorlekar på %3$s%4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+615|En design med %1$s kan upptäcka effektstorlekar på %2$s%3$s med en sannolikhet på minst %4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+616|För att utvärdera designen i tabellen kan vi undersöka hur känslig den är för allt större sanna effekter. Kan vi med tillräcklig sannolikhet dra den korrekta slutsatsen att %1$s när effektstorleken är tillräckligt stor för att vara relevant?
+617|Den angivna designen leder till en eller flera olösbara ekvationer när värdena för styrketabellen beräknas. Prova att ange mindre extrema parametervärden.
+618||h|
+619|Konturdiagram över statistisk styrka
+620|Styrkekurva efter effektstorlek
+621|Styrkekurva efter N
+622|Demonstration av statistisk styrka
+623|Syntetisk datamängd
+624|Egenskaper
+625|Post hoc-analys av statistisk styrka
+626|Den genererade datamängden måste sparas som en .csv- eller .txt-fil.
+627|Det gick inte att spara den genererade datamängden. Kontrollera att den angivna sökvägen finns och att den angivna CSV-filen är stängd.
+628|Den syntetiska datamängden sparas som %s
+629|Hypotetisk frekvens (%s)
+630|Jämförelsefrekvens (%s)
+631|Effektstorlek (%s)
+632|Sann effektstorlek (%s)
+633|effektstorlekar på %s
+634|Vi skulle behöva %1$s för att tillförlitligt (med sannolikhet större än %2$s) upptäcka %3$s%4$s%5$s, med ett detektionskriterium på %6$s som tillåter högst %7$s risk för typ I-fel.
+635|En design med %1$s upptäcker tillförlitligt (med sannolikhet större än %2$s) %3$s%4$s%5$s, med ett detektionskriterium på %6$s som tillåter högst %7$s risk för typ I-fel.
+636|En design med %1$s kan upptäcka %2$s%3$s%4$s med en sannolikhet på minst %5$s, med ett detektionskriterium på %6$s som tillåter högst %7$s risk för typ I-fel.
+637|För att utvärdera designen i tabellen kan vi undersöka hur känslig den är för allt större sanna effekter. Kan vi med tillräcklig sannolikhet dra den korrekta slutsatsen att %s när effektstorleken är tillräckligt stor för att vara relevant?
+638|effektstorlek
+639|absolut skillnad i proportioner
+640|Om det räcker att tillförlitligt upptäcka större effekter behövs däremot mindre stickprov. Den svarta heldragna kurvan i konturdiagrammet visar kombinationer av stickprovsstorlek och effektstorlek med en statistisk styrka på %1$s. Punkten visar den angivna designen och %2$s.
+641|effektstorlekar
+642|absoluta skillnader i proportioner
+643|ha en statistisk styrka på minst %s
+644|bara vara tillräckligt känsligt (styrka >%s)
+645|Figuren ovan visar två stickprovsfördelningar: fördelningen för effektstorleken %1$s när %2$s (vänster) och när %3$s (höger).
+646|Båda antar %s.
+647|När den observerade effektstorleken ligger tillräckligt långt från 0 för att vara mer extrem än %s säger vi att vi ”förkastar” nollhypotesen.
+648|Om däremot %1$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %2$s &mdash; minst %3$s%% av gångerna.
+649|Varianskvot (%s)
+650|Statistisk styrka efter varianskvot
+651|Sann varianskvot (%s)
+652|Konturdiagrammet över statistisk styrka visar hur testets känslighet förändras med den hypotetiska varianskvoten och designens stickprovsstorlekar. Med större stickprov kan mindre varianskvoter upptäckas tillförlitligt.
+653|Om det räcker att tillförlitligt upptäcka större varianskvoter behövs däremot mindre stickprov. Punkten visar den angivna designens statistiska styrka för varianskvoten.
+654|bara vara tillräckligt känsligt (styrka > %1$s)
+655|Styrkekurvan ovan visar hur testets och designens känslighet ökar med större varianskvoter. Om vi fick %1$s skulle vårt test och vår design %2$s för varianskvoter på %3$s%4$s.
+656|Vi skulle sannolikt missa varianskvoter på %s (statistisk styrka under 50%%).
+657|Styrkekurvan ovan visar hur testets och designens känslighet ökar med stickprovsstorleken. För att vårt test och vår design ska ha tillräcklig känslighet (styrka > %1$s) för att upptäcka att %2$s när varianskvoten är %3$s eller mer extrem skulle vi behöva %4$s.
+658|Figuren ovan visar två stickprovsfördelningar: fördelningen för varianskvoten %1$s när %2$s och när %3$s%4$s.
+659|När den observerade varianskvoten ligger tillräckligt långt från 1 för att vara mer extrem än %1$s säger vi att vi ”förkastar” nollhypotesen.
+660|Vi skulle behöva %1$s för att tillförlitligt (med sannolikhet större än %2$s) upptäcka en varianskvot på %3$s, med ett detektionskriterium på %4$s som tillåter högst %5$s risk för typ I-fel.
+661|En design med %1$s upptäcker tillförlitligt (med sannolikhet större än %2$s) varianskvoter på %3$s, med ett detektionskriterium på %4$s som tillåter högst %5$s risk för typ I-fel.
+662|En design med %1$s kan upptäcka varianskvoter på %2$s med en sannolikhet på minst %3$s, med ett detektionskriterium på %4$s som tillåter högst %5$s risk för typ I-fel.
+663|För att utvärdera designen i tabellen kan vi undersöka hur känslig den är för allt större sanna effekter. Kan vi med tillräcklig sannolikhet dra den korrekta slutsatsen att %1$s när varianskvoten är tillräckligt stor för att vara relevant?
+664|För att göra styrketabellen lättare att läsa vid en tvåsidig alternativhypotes visas bara intervallen i den angivna varianskvotens riktning under ”Sann varianskvot”.
+665|Styrkekurva efter varianskvot
+666|Alternativhypotes
+667|Statistisk styrka efter effektstorlek
+668|en stickprovsstorlek på %1$s i varje grupp
+669|gruppstorlekar på %1$s respektive %2$s,
+670|En design med %1$s upptäcker tillförlitligt (med sannolikhet minst %2$s) effektstorlekar på %3$s%4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+671|Om det räcker att tillförlitligt upptäcka större effekter behövs däremot mindre stickprov. Punkten visar den angivna designens statistiska styrka för effektstorleken.
+672|stickprovsstorlekar på %1$s i varje grupp
+673|gruppstorlekar på %1$s och %2$s respektive
+674|stickprovsstorlekar på minst %1$s i varje grupp
+675|gruppstorlekar på minst %1$s respektive %2$s
+676|Om däremot %1$s%2$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %3$s &mdash; minst %4$s%% av gångerna.
+677|Statistisk styrka efter Poissonintensitetskvot
+678|Sann Poissonintensitetskvot
+679|en stickprovsstorlek på %s i varje grupp
+680|Vi skulle behöva %1$s för att tillförlitligt (med sannolikhet större än %2$s) upptäcka en Poissonintensitetskvot på %3$s%4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+681|En design med %1$s upptäcker tillförlitligt (med sannolikhet större än %2$s) Poissonintensitetskvoter på %3$s%4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+682|En design med %1$s kan upptäcka Poissonintensitetskvoter på %2$s%3$s med en sannolikhet på minst %4$s, med ett detektionskriterium på %5$s som tillåter högst %6$s risk för typ I-fel.
+683|Konturdiagrammet över statistisk styrka visar hur testets känslighet förändras med den hypotetiska Poissonintensitetskvoten och designens stickprovsstorlekar. Med större stickprov kan Poissonintensitetskvoter närmare 1 upptäckas tillförlitligt.
+684|Om det räcker att tillförlitligt upptäcka större effekter behövs däremot mindre stickprov. Den svarta heldragna kurvan visar kombinationer av stickprovsstorlek och Poissonintensitetskvot med en statistisk styrka på %s. Punkten visar den angivna designen och Poissonintensitetskvoten.
+685|stickprovsstorlekar på %s i varje grupp
+686|stickprovsstorlekar på minst %s i varje grupp
+687|Sann varianskvot
+688|För att utvärdera designen i tabellen kan vi undersöka hur känslig den är för allt större sanna effekter. Kan vi med tillräcklig sannolikhet dra den korrekta slutsatsen att %1$s när varianskvoten är tillräckligt extrem för att vara relevant?
+689|Konturdiagrammet över statistisk styrka visar hur testets känslighet förändras med den hypotetiska varianskvoten och designens stickprovsstorlekar. Med större stickprov kan mindre extrema varianskvoter upptäckas tillförlitligt.
+690|Om det räcker att tillförlitligt upptäcka mer extrema varianskvoter behövs däremot mindre stickprov. Punkten visar den angivna designens statistiska styrka för varianskvoten.
+691|Styrkekurvan ovan visar hur testets och designens känslighet ökar med mer extrema varianskvoter. Om vi fick %1$s skulle vårt test och vår design %2$s för varianskvoter på %3$s%4$s.
+692|Vi skulle sannolikt missa varianskvoter på %1$s (statistisk styrka under 50%%).
+693|Den angivna designen leder till en eller flera olösbara ekvationer när kurvorna för demonstrationen av statistisk styrka konstrueras. Prova att ange mindre extrema parametervärden.
+694|Obs.
+695|När varianskvoten är mindre än 1 visas dess invers. Därför har de första och andra frihetsgraderna bytt plats i båda F-fördelningarna.
+696|%1$sFiguren ovan visar två stickprovsfördelningar: fördelningen för varianskvoten %2$s när %3$s (vänster) och när %4$s%5$s (höger).
+697|Om däremot %1$s skulle evidensen överskrida kriteriet &mdash; och vi skulle därmed korrekt hävda att %2$s1 &mdash; minst %3$s%% av gångerna.
+698|Designens statistiska styrka för att upptäcka effekter på %1$s%2$s%3$s är alltså %4$s.
+699|Styrkekurvan ovan visar hur testets och designens känslighet ökar med stickprovsstorleken. För att vårt test och vår design ska ha tillräcklig känslighet (styrka > %1$s) för att upptäcka att %2$s när effektstorleken är %3$s eller större skulle vi behöva %4$s.
+700|Konturdiagrammet över statistisk styrka visar hur testets känslighet förändras med den hypotetiska effektstorleken och antalet par i designen. Med fler par kan mindre effektstorlekar upptäckas tillförlitligt.
+701|Om det räcker att tillförlitligt upptäcka större effektstorlekar behövs däremot färre par. Punkten visar den angivna designens statistiska styrka för effektstorleken.
+702|%1$s par
+703|minst %1$s par
+704|På grund av avrundningen av antalet par kan den faktiska statistiska styrkan avvika från målet.
+705|%1$s försök
+706|%1$s informationsenhet
+707|%1$s observation totalt
+708|%1$s deltagare (som bidrar med två parade observationer)

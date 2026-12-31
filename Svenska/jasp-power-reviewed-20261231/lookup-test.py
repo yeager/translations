@@ -3,16 +3,16 @@ from pathlib import Path
 import polib
 here=Path(__file__).resolve().parent
 root=Path.home()/'.cache/jasp-native-r-20261231/root'
-po=polib.pofile(str(here/'R-sv-partial.po'))
+po=polib.pofile(str(here/'R-sv.po'))
 def quote(s):return json.dumps(s,ensure_ascii=False)
 with tempfile.TemporaryDirectory(prefix='jasp-sv-lookup-') as tmp:
  t=Path(tmp);mo=t/'sv/LC_MESSAGES/R-jaspPower.mo';mo.parent.mkdir(parents=True)
- subprocess.run(['msgfmt','--check','--check-format','-o',str(mo),str(here/'R-sv-partial.po')],check=True)
+ subprocess.run(['msgfmt','--check','--check-format','-o',str(mo),str(here/'R-sv.po')],check=True)
  lines=['args <- commandArgs(trailingOnly=TRUE)',
         'bindtextdomain("R-jaspPower", args[[1]])',
         'domain <- "R-jaspPower"', 'nchecks <- 0L']
  for e in po:
-  if not e.msgstr: continue
+  if not e.msgstr and not e.msgstr_plural: continue
   if e.msgid_plural:
    for n,expected in [(1,e.msgstr_plural[0]),(2,e.msgstr_plural[1]),(0,e.msgstr_plural[1])]:
     lines.append(f'stopifnot(identical(ngettext({n}, {quote(e.msgid)}, {quote(e.msgid_plural)}, domain=domain), {quote(expected)})); nchecks <- nchecks+1L')

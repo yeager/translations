@@ -1,11 +1,16 @@
-# JASP Power – pågående svensk radgranskning
+# JASP Power – svensk katalog
 
-Källrevision [cc3d5b3](https://github.com/jasp-stats/jaspPower/commit/cc3d5b3bdca146e896e7f058400d8c8f03d7ba86) från PR 143.
+Lokalt granskningsunderlag för [PR 143](https://github.com/jasp-stats/jaspPower/pull/143), revision cc3d5b3bdca146e896e7f058400d8c8f03d7ba86.
 
-210 av 709 R-poster och 145 av 558 unika Qt-källtexter har fått kontextgranskade svenska förslag. Qt-förslagen täcker 162 av 644 poster. Återstående värden är tomma i delkatalogerna. TSV-filerna innehåller granskningens index och svenska text. build.py återskapar katalogerna och verify.py jämför formatfält.
+R-sv.po innehåller 709 extraherade poster och sex kompletterande exakta gettext-strängar. En separat litteralinventering hittade 709 R-nycklar, samtliga täckta. Fyra pluralposter har båda svenska formerna. QML-sv.po innehåller 644 kontextposter för 558 unika källtexter.
 
-Granskningen omfattar bland annat design- och analyspriorfördelningar, evidenströsklar, stickprovsstorlekar och gränssnittets indata. Maskinöversatt arbetsmaterial har utelämnats eftersom det innehåller betydelsefel.
+Granskningen omfattar bland annat Bayesfaktordesign, sekventiella designer, stoppgränser, styrkeanalyser och överlevnadsanalys. TSV-filerna innehåller svenska förslag, plural-sv.tsv pluralformerna och supplement.json de ytterligare R-strängarna. build.py återskapar katalogerna. Källunderlaget finns i R-source.pot och QML-source.ts.
 
-GNU msgfmt, 210 native R-uppslag, 72 sprintf-fall och 162 Qt-uppslag passerade. L10n-lint gav 0 fel och 5 interpunktionsvarningar. Svlang, hunspell-sv, svensk FOSS-terminologi och 15 svenska översättningsminnen kördes. Gitleaks fann inga träffar.
+## Kontroller
 
-Ingen uppladdning eller ändring av PR:n gjordes. Projektet genererar kataloger från Weblate. Fullständig JASP-körning och granskning av återstående poster återstår.
+- GNU msgfmt och formatjämförelsen passerade.
+- 723 native R-uppslag, 235 sprintf-fall och 644 Qt-uppslag passerade.
+- L10n-lint kontrollerade 1 359 poster och gav 0 fel och 26 varningar, huvudsakligen interpunktion och versalisering. En varning gäller identiska svenska pluralformer för ”försök”.
+- Svlang, hunspell-sv, svensk FOSS-terminologi och 15 svenska översättningsminnen kördes. Träffarna är granskningsstöd. Gitleaks fann inga träffar.
+
+Fullständig JASP-körning har inte gjorts. Förslagen har inte laddats upp till Weblate. Projektets genererade kataloger har lämnats orörda enligt dess översättningsguide.
