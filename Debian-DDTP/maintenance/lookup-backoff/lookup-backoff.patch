@@ -1,0 +1,11 @@
+--- a/ddtp_offline_review.py
++++ b/ddtp_offline_review.py
+@@ -373,7 +373,7 @@
+    # A missing DDTP description generally persists across many polling
+    # intervals. Leave room for other packages while retaining a retry.
+    delay=(21600 if isinstance(exc,DescriptionUnavailable) else
+-          60 if isinstance(exc,LookupDeferred) else 1800)
++          900 if isinstance(exc,LookupDeferred) else 1800)
+    with db:db.execute("UPDATE jobs SET retry=? WHERE package=? AND source=? AND candidate=? AND status IN ('local_compared','assistant_compared')",
+                       (time.time()+delay,name,source,candidate))
+  if accepted:
