@@ -112,6 +112,7 @@ values=dict(line.split("|",1) for line in (r/"value.tsv").read_text().splitlines
 misc=dict(line.split("|",1) for line in (r/"misc.tsv").read_text().splitlines() if "|" in line)
 menus=dict(line.split("|",1) for line in (r/"menus.tsv").read_text().splitlines() if "|" in line)
 technical=dict(line.split("|",1) for line in (r/"technical.tsv").read_text().splitlines() if "|" in line)
+technical.update({k.replace("\\n","\n").replace("\\t","\t"):v.replace("\\n","\n").replace("\\t","\t") for k,v in list(technical.items())})
 tm=json.loads((r/"tm-matches.json").read_text())
 out={};methods=collections.Counter();ledger=[]
 for k in src:

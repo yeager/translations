@@ -21,3 +21,5 @@ Ytterligare 72 tekniska texter har lagts till i terminologi- och kontextlistan.
 Ytterligare 81 valideringsmeddelanden har översatts med stöd av källtexterna.
 
 Ytterligare 69 felmeddelanden om otillåtna och ej stödda operationer har översatts.
+
+Ytterligare 61 feltexter har översatts. Inbäddade radbrytningar i källtexterna hanteras även i terminologilistan.
