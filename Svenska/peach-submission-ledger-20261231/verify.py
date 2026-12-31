@@ -24,6 +24,11 @@ for c in sorted({c for c,k in history}):
   if component!=c:continue
   latest=versions[-1];e=live.get(key)
   state='submission_unverified' if not latest['verified'] else 'missing' if not e else 'source_changed' if e.msgid!=latest['source'] else 'current' if e.msgstr==latest['target'] else 'different'
+  if not latest['verified'] and e:
+   if e.msgid!=latest['source']:state='unverified_source_changed'
+   elif e.msgstr==latest['target']:state='unverified_live_exact'
+   elif e.msgstr.strip()==latest['target'].strip():state='unverified_edge_whitespace'
+   else:state='unverified_different'
   out.append(dict(component=c,key=key,latest_batch=latest['batch'],state=state,history=[v['batch'] for v in versions]))
  time.sleep(2)
 (p/'ledger.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
