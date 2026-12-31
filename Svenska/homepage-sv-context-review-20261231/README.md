@@ -1,6 +1,6 @@
 # Homepage – svensk arbetskatalog
 
-Den aktuella utvecklingsgrenen hade 967 svenska värden, varav 902 var identiska med engelskan. Arbetsutkastet innehåller 782 ändrade förekomster. ledger.json visar före och efter per nyckel. Återstående oförändrade värden omfattar bland annat tekniska namn, enheter och formatuttryck.
+Den aktuella utvecklingsgrenen hade 967 svenska värden, varav 902 var identiska med engelskan. Arbetsutkastet innehåller 812 ändrade förekomster. ledger.json visar före och efter per nyckel. Återstående oförändrade värden omfattar bland annat tekniska namn, enheter och formatuttryck.
 
 Arbetet är AI-assisterat och kräver självständig mänsklig kontextgranskning. Katalogen är ett arbetsutkast. Gränssnittet kördes inte.
 
