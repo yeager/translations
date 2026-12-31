@@ -1,7 +1,7 @@
-# F-Droid – svenska webbplatsinlägg
+# F-Droid – svensk webbplatsöversättning
 
-Den fullständiga lokala katalogen finns i `website-posts.sv.po`. `changes.json` och `catalog.po` redovisar 24 ändrade poster jämfört med ursprungsfilen. Källtexterna är oförändrade. Posterna 0–264 har nu jämförts i ordning med engelskan. Övriga poster har tidigare kontrollerats riktat och behöver fortsatt manuell granskning.
+Den fullständiga lokala katalogen innehåller 4 890 poster. Källtexterna är oförändrade. Ändringarna jämfört med ursprungsfilen redovisas i changes.json och catalog.po. Katalogen har granskats i ordning med särskilda kontroller av återkommande versionsrader och kod. Granskningen har utförts med språkmodell och kompletterande kontroller och är inte en oberoende mänsklig granskning.
 
-Msgfmt godkänner formatet. L10n-lint rapporterar 0 fel och 852 varningar i hela katalogen, samt 0 fel och 3 varningar för ändringarna. Varningarna behöver bedömas i sitt sammanhang. Svlang och Hunspell har körts på ändringarna. Terminologisökningen gav 46 träffar och sökningen i 15 svenska översättningsminnen gav ingen exakt träff. Länkar och Liquid-taggar i ändringarna stämmer med källtexterna.
+Msgfmt godkänner formatet. L10n-lint rapporterar 0 fel och 851 varningar för hela katalogen. Ändringskatalogens varningar och informationsmeddelanden behöver bedömas i sitt sammanhang. Svlang och hunspell har körts på ändringarna. Terminologisökningen gav 279 träffar och sökningen i 15 svenska översättningsminnen gav ingen exakt träff. Länkar och Liquid-taggar i ändringarna stämmer med källtexterna.
 
-Svensk aktivering i Weblate nekades tidigare med HTTP 403. Ingen uppladdning eller publicering är verifierad.
+Ingen uppladdning till Weblate är verifierad.
