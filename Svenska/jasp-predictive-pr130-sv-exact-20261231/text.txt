@@ -1,0 +1,253 @@
+Felaktiga indatakolumner
+Kontrollsammanfattning
+Variabel
+Giltiga
+Saknas
+Utanför gränserna – antal
+Utanför gränserna – andel
+Alla
+Styrdiagram
+Övergripande styrdiagram
+Andel utanför gränserna i procent
+Antal utanför gränserna
+Tid
+Fel
+Kör binomial tillståndsmodell
+Skattad multivariat andel – sammanfattningsfönster: %s
+Skattad multivariat andel
+<p style="color:tomato;"><b>Varning!</b></p>
+                           <p>Gränsen för andelen mätvärden utanför styrgränserna, %1$.2f, överskrids första gången vid datapunkt %2$i under skattningsperioden. Då skattas i genomsnitt %3$.2f datapunkter ligga utanför styrgränserna, med en nedre gräns på %4$.2f och en övre gräns på %5$.2f.</p>
+<p>Ingen varning. Gränsen %1$.2f överskrids inte under skattningsperioden.</p>
+Andel
+Predicerad andel
+<p style="color:tomato;"><b>Varning!</b></p>
+                           <p>Gränsen för andelen mätvärden utanför styrgränserna, %1$.2f, överskrids första gången %2$i datapunkter in i prediktionsperioden. Då beräknas i genomsnitt %3$.2f datapunkter hamna utanför styrgränserna, med en nedre gräns på %4$.2f och en övre gräns på %5$.2f.</p>
+<p>Ingen varning. Gränsen %1$.2f överskrids inte under prediktionsperioden.</p>
+Prediktionstabell
+Klass
+Tidsklass
+Nedre
+Prediktionsintervall för andel
+Övre
+Antal
+Prediktionsintervall för antal
+Stickprovsstorlek
+”Tid” måste ha ett datumformat (t.ex. yyyy-mm-dd hh:mm:ss eller yyyy-mm-dd)
+När ”Kovariater” eller ”Faktorer” anges måste de också finnas för den framtida prediktionsperioden. Ange variabeln ”Ta med i träningen”, där värdet 1 anger att perioden ska användas för träning och utvärdering och värdet 0 att den ska användas för prediktion. Utfallsvariabelns värden får saknas under prediktionsperioden. Du kan också ta bort kovariaterna och välja den tidsperiod som ska predikteras under ”Framtida prediktion” → ”Regelbundna tidssteg”. Då utökas datamängden automatiskt framåt i tiden enligt dina inställningar.
+Om du bara vill kontrollera hur väl prediktionerna fungerar på historiska data kan du välja ”Ingen prognos – endast utvärdering”
+Den angivna variabeln ”Ta med i träningen” består inte av en obruten följd av ettor (1) följd av en obruten följd av nollor (0).
+Detta krävs eftersom modulen utvärderar prognoser på historiska data för att göra framtida prediktioner utanför träningsmaterialet. Eftersom tidsseriedata är beroende över tid kan ettorna och nollorna i ”Ta med i träningen” inte fördelas slumpmässigt.
+Ange en annan variabel för ”Ta med i träningen” eller välj att bara utvärdera prognoser eller göra prediktioner med regelbundna tidssteg.
+Deskriptiv statistik
+Diagnostik
+Prognosverifiering
+Modellval
+Bayesiansk modellmedelvärdesbildning
+Framtida prediktion
+Grundläggande styrdiagram
+Grundläggande styrdiagram – avgränsat
+Varning! Tröskeln för andelen utanför gränserna har överskridits. %s%% av data ligger utanför gränserna.
+Ingen varning. Endast %s%% av data ligger utanför styrgränserna.
+Autokorrelationsdiagram
+Lagg
+Partiell ACF
+Autokorrelationsfunktion
+Partiell autokorrelationsfunktion
+Histogram
+Antal
+Diagnostabeller
+Kontrollområde
+Medelvärde
+Standardavvikelse
+Minimum
+Maximum
+Procent
+Genomsnittlig avvikelse
+Tabell över avvikare – avgränsad
+Tabell över avvikare
+Kontrollområde
+Värde
+Avvikelse
+För lite träningsdata! Variabeln ”Ta med i träningen” anger vilka observationer som ska användas för träning och utvärdering genom att ge dem värdet 1. De valda observationerna räcker inte för angivna tränings- och prediktionsfönster. Ange en variabel för ”Ta med i träningen” som omfattar fler träningsobservationer eller minska tränings- och prediktionsfönstren.
+Träningsfönstret är kortare än antalet laggar som valts under ”Konstruktion av prediktorer”. Därför går det inte att beräkna alla värden för den laggade utfallsvariabeln: träningsmaterialet är för litet. Öka träningsfönstret eller minska antalet laggar.
+Plan för prognosutvärdering
+Kör modeller
+Tidsperiod
+Ett försök gjordes att anpassa prediktionsmodellen %s, men modellen kräver att utfallsvariabelns varians är större än noll. Öka träningsfönstret eller välj en annan prediktionsmodell.
+Tabell över prognosutvärderingsmått
+CRPS
+DSS
+Logaritmiskt poängmått
+Täckning
+Systematiskt fel
+PIT
+MAE
+RMSE
+R%s
+Densitetsdiagram för grupperad PIT
+Densitet
+Prediktionsdiagram
+Typ
+Kör BMA
+BMA – modellvikter
+Modell
+Delperiod %i
+Vikter
+Det går inte att träna modeller för framtida prediktion. Träningsmaterialet innehåller enbart saknade värden eller har variansen noll, vilket omöjliggör prediktion. Ange bättre data eller ändra träningsfönstret för framtida prediktion.
+Tränar modeller för framtida prediktion
+Diagram över framtida prediktion
+Du har utökat tidsserien med regelbundna tidssteg. Kontrollera att tidsavstånden i träningsmaterialet stämmer med det angivna antalet perioder och den valda tidsenheten.
+Varning! Enligt prediktionen överskrider processen tröskeln för sannolikheten att hamna utanför styrgränserna för första gången vid tidpunkten %1s.
+Ingen varning. Enligt prediktionen överskrider processen inte tröskeln för sannolikheten att hamna utanför styrgränserna. Den högsta sannolikheten att hamna utanför styrgränserna är %.2f%%
+Inom
+Över
+Under
+Träning
+Test
+Data
+Prediktiv analys
+Den här modulen predicerar tidsserier och kombinerar dem med statistisk processtyrning. På så sätt går det att förutsäga om en process kommer att passera en angiven gräns i framtiden.
+Kontrollvariabler
+Ta endast med de senaste
+datapunkter
+Övergripande kontrollsammanfattning
+Ordna tabellen efter andel
+Transponera tabellen
+Övergripande styrdiagram
+Punkter
+Linje
+Båda
+Lägg till jitter
+Mått för värden utanför gränserna
+Antal
+Andel
+Andelsgränser för rapportering
+Skattningsgräns
+Prediktionsgräns
+Skattning av andel
+Sammanfatta efter
+MCMC-dragningar
+Multivariat binärt styrdiagram
+Prediktion
+Prediktionshorisont
+Prognosdiagram
+Prediktionstabell
+Visa predicerat antal
+Gruppera prediktioner i intervall om
+Beroende variabel
+Tidsserievariabeln som ska prediceras. (krävs)
+Tid
+Tidsvariabel som anger tidsstämpeln för varje observation. Följande format stöds: ['YYYY-MM-DD', 'YYYY/MM/DD', 'YYYY-MM-DD HH:MM:SS', 'YYYY/MM/DD HH:MM:SS'] (krävs)
+Kovariater
+Kovariater som ska användas i prediktionsmodellen. (valfritt)
+Faktorer
+Ta med i träningen
+Logisk variabel med värdena 0 eller 1 som anger vilka observationer som ska användas för träning och verifiering av modellerna (= 1) och vilka som ska prediceras (= 0). Variabeln krävs för prediktion när kovariater och faktorer anges.
+Deskriptiv tidsseriestatistik
+Metod för val av felgränser
+Databaserad
+Manuella gränser
+Medelvärde
+Övre gräns
+Nedre gräns
+Tröskel för σ
+Trimmat medelvärde
+Procent
+Anpassad period
+Start
+Slut
+Styrdiagram
+Visa styrdiagram
+Fördela punkterna jämnt
+Punkter
+Linje
+Båda
+Gräns för y-axeln:
+Alla data
+Styrgränser
+Aktivera rutnät
+Anpassat diagramutsnitt
+Rapporteringsläge
+Procenttröskel för värden utanför gränserna
+Diagnostik
+Tabeller
+Kontrollsammanfattning
+Tabell över avvikare
+Transponera tabellen
+Anpassat tabellutsnitt
+Diagram
+Histogram
+Autokorrelationsfunktion
+Laggar
+Partiell autokorrelationsfunktion
+Konstruktion av prediktorer
+Antal laggar
+Automatiska tidsbaserade prediktorer
+Imputera saknade värden
+Prognosutvärdering
+Utvärderingsplan
+Prediktionsfönster
+Träningsfönster
+Steg mellan träningsperioder
+Välj perioder från:
+Maximalt antal perioder
+Ackumulerad träning
+Visa utvärderingsplan
+Högsta antal visade perioder:
+Val av modell
+Linjär regression – y ~ tid
+bsts – linjär trendmodell
+bsts – autoregressiv modell
+Prophet
+Linjär regression – regression
+bsts – linjär trendmodell – regression
+bsts – autoregressiv modell – regression
+Prophet – regression
+bart – regression
+Linjär regression – regression + lagg
+bart – regression + lagg
+Utvärderingsmått
+Probabilistiska
+Kontinuerlig rangordnad sannolikhetspoäng
+Dawid–Sebastiani-poäng
+Logaritmisk poäng
+Täckning
+Systematiskt fel
+Sannolikhetsintegraltransform
+Deterministiska
+Genomsnittligt absolut fel
+Roten ur medelkvadratfelet
+R²
+Densitetsdiagram för grupperad PIT
+Prediktionsdiagram
+Modeller att visa i diagram
+Bayesiansk modellmedelvärdesbildning för ensembler
+Utför eBMA
+Metod
+Förväntningsmaximering
+Gibbs-sampling
+Utvärderingsmetod
+Nästa testperiod
+Samma testperiod
+Sista
+% av data
+Modellvikter
+Visa per period
+Framtida prediktion
+Typ av prediktion
+Ingen prognos – endast verifiering
+Träningsindikator
+Regelbundna tidssteg
+Antal perioder
+Enhet
+Sekunder
+Minuter
+Timmar
+Dagar
+Veckor
+Månader
+År
+datapunkter
+Alla datapunkter
+Diagram över framtida prediktion
+Tröskel för sannolikhet att hamna utanför gränserna
