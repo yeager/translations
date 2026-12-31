@@ -1,0 +1,35 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'lmdb-utils':('Verktyg för minnesmappade Lightning-databaser',
+ wrap('Det här paketet tillhandahåller verktyg för att hantera LMDB-databaser:')+'\n'+bullets(['mdb_stat – statusverktyg för LMDB-miljöer','mdb_copy – verktyg för att kopiera LMDB-miljöer'],'*')+P+wrap('Lightning Memory-Mapped Database (LMDB) är ett mycket snabbt och kompakt inbäddat nyckel/värde-datalager som utvecklades för OpenLDAP-projektet. Det använder minnesmappade filer och har därför läsprestandan hos en ren minnesdatabas samtidigt som det erbjuder beständig lagring som vanliga diskbaserade databaser. Storleken begränsas endast av det virtuella adressutrymmet, inte av mängden fysiskt RAM.')),
+'mailnag':('Utökningsbar aviseringstjänst för e-post',
+ wrap('Mailnag är en bakgrundstjänst som kontrollerar POP3- och IMAP-servrar efter ny e-post. När e-post anländer utför den olika åtgärder som tillhandahålls av insticksmoduler. Mailnag levereras med en uppsättning skrivbordsoberoende standardmoduler för visuella aviseringar, ljudaviseringar, skriptkörning med mera och kan enkelt utökas med fler insticksmoduler.')),
+'node-deepmerge':('Node.js-modul för rekursiv sammanslagning av objekts egenskaper',
+ wrap('deepmerge är en Node.js-modul som är skriven för att slå samman JavaScript-objekt rekursivt.')),
+'node-emittery':('Enkel modern asynkron händelsehanterare för Node.js',
+ wrap('Det är viktigt att skicka händelser asynkront i produktionskod där man vill ha så få synkrona operationer som möjligt. Eftersom JavaScript är enkeltrådat kan ingen annan kod köras medan synkrona operationer pågår. För Node.js innebär det att andra förfrågningar blockeras, vilket motverkar plattformens styrka, skalbarheten genom asynkronitet. I webbläsaren kan en synkron operation orsaka fördröjningar och blockera användarinteraktion.')+P+wrap('emittery löser detta genom att tillhandahålla ett enkelt men kraftfullt API.')),
+'node-prompts':('Lättviktiga, snygga och lättanvända interaktiva frågor för Node.js',
+ wrap('prompts gör det enkelt att använda frågor på kommandoraden för att be användare om information:')+'\n'+bullets([
+ 'Användarvänligt: prompt använder layout och färger för att skapa tilltalande kommandoradsgränssnitt.',
+ 'Löftesbaserat: använder promises och `async`/`await`. Inget krångel med återanrop.',
+ 'Flexibelt: alla frågor är oberoende och kan användas var för sig.',
+ 'Testbart: det går att skicka in svar programmatiskt.',
+ 'Enhetligt: konsekvent användning för alla [frågor](#-types).'],'*')),
+'node-pure-rand':('Snabb pseudoslumptalsgenerator för Node.js',
+ wrap('node-pure-rand är en snabb pseudoslumptalsgenerator med fokus på renhet. Det innebär att instansen ”rng” aldrig ändras på plats. Den kan anropas om och om igen och returnerar alltid samma värde, men returnerar också nästa ”rng”.')),
+'node-react-shallow-renderer':('Ytlig renderare för testning av ReactJS-moduler',
+ wrap('När man skriver enhetstester för React kan ytlig rendering vara till hjälp. Ytlig rendering låter dig rendera en komponent ”en nivå djupt” och kontrollera egenskaper hos det som dess render-metod returnerar utan att behöva bekymra dig om underkomponenternas beteende. De instansieras eller renderas inte. Detta kräver ingen DOM.')),
+'node-sane':('Snabb, liten och pålitlig filsystemsövervakare för Node.js',
+ wrap('Sane strävar efter att vara en snabb, liten och pålitlig filsystemsövervakare. Det gör den genom att:')+'\n'+bullets([
+ 'Som standard undvika avfrågning av filsystemet eftersom det är mycket långsamt och processorintensivt',
+ 'Använda `fs.watch` som standard och på ett genomtänkt sätt kringgå olika problem',
+ 'Ha ett konsekvent API på olika plattformar',
+ 'Där `fs.watch` inte är tillförlitligt kan du välja följande alternativ:'],'*')+'\n    * Facebooks watchman-bibliotek (inbäddat)\n    * watchexec-biblioteket (inbäddat)\n    * avfrågning'),
+'node-scheduler':('JavaScript-bibliotek för kooperativ schemaläggning i webbläsaren',
+ wrap('node-react är ett bibliotek för att bygga användargränssnitt i JavaScript.')+P+wrap('Det här paketet tillhandahåller ett bibliotek för kooperativ schemaläggning i en webbläsarmiljö. Det används för närvarande internt av node-react.')),
+'node-sinclair-typebox':('JSON-schema-byggare med statisk typtolkning för TypeScript',
+ wrap('@sinclair/typeBox är ett bibliotek som skapar JSON Schema-objekt i minnet som statiskt kan härledas som TypeScript-typer. Scheman som skapas av biblioteket är utformade för att följa TypeScript-kompilatorns regler för statisk typkontroll. TypeBox låter dig skapa en enhetlig typ som både kan kontrolleras statiskt av TypeScript-kompilatorn och vid körning med standardvalidering för JSON Schema.')+P+wrap('@sinclair/typeBox kan användas som ett enkelt verktyg för att bygga upp komplexa scheman eller integreras i RPC- eller REST-tjänster för att validera mottagna JSON-data. TypeBox tillhandahåller ingen validering av JSON-schema. Använd bibliotek som AJV för att validera scheman som byggts med det här biblioteket.')),
+'nyx':('Statusövervakare för tor i terminalen',
+ wrap('Den anonymiserande reläövervakaren är en statusövervakare i terminalen för Tor-reläer, avsedd för kommandoradsentusiaster, ssh-anslutningar och alla som sitter vid en tty-terminal. Den fungerar ungefär som top för systemanvändning och tillhandahåller realtidsstatistik för:')+P+bullets(['Bandbredd, CPU- och minnesanvändning','Reläets aktuella konfiguration','Loggade händelser','Anslutningsinformation (IP, värdnamn, fingeravtryck och konsensusdata)','med mera'],'-')),
+}
