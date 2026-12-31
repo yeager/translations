@@ -1,9 +1,9 @@
 # Homepage – svensk arbetskatalog
 
-Den aktuella utvecklingsgrenen hade 967 svenska värden, varav 902 var identiska med engelskan. Många identiska värden är namn, förkortningar eller tekniska termer. En lokal katalog innehåller 304 ändrade förekomster av återkommande gränssnittstexter. ledger.json visar varje ändring och terms.json de valda termerna.
+Den aktuella utvecklingsgrenen hade 967 svenska värden, varav 902 var identiska med engelskan. Arbetsutkastet innehåller 782 ändrade förekomster. ledger.json visar före och efter per nyckel. Återstående oförändrade värden omfattar bland annat tekniska namn, enheter och formatuttryck.
 
-Arbetet är AI-assisterat. Det kräver självständig mänsklig kontextgranskning. Katalogen är ett arbetsutkast och inte en färdig leverans. Övriga engelska värden har behållits.
+Arbetet är AI-assisterat och kräver självständig mänsklig kontextgranskning. Katalogen är ett arbetsutkast. Gränssnittet kördes inte.
 
-Msgfmt, l10n-lint, svlang, Hunspell, svenska TMX-minnen och FOSS-termbanken användes. L10n-lint gav noll fel och varningar för ändringarna. Hunspell markerade provider i platshållaren. Gränssnittet kördes inte.
+Msgfmt, l10n-lint, svlang, Hunspell, svenska TMX-minnen och FOSS-termbanken användes. L10n-lint gav noll fel och varningar för ändringarna. Stavningsverktygen rapporterar även tekniska termer och platshållare.
 
 Projektets AGENTS.md och CONTRIBUTING.md tillåter inte agentinskickade eller huvudsakligen AI-genererade PR:er. Ingen PR eller annan inlämning gjordes.
