@@ -1,0 +1,12 @@
+[Unit]
+Description=Documented automated Malin source reviews for saved DDTP revisions
+After=qwen-local.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=DDTP_MODEL_PRIORITY=background
+ExecStartPre=/usr/bin/curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/health
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_malin_model_worker.py --limit 10
+Nice=10
+TimeoutStartSec=3h
