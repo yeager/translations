@@ -1,0 +1,56 @@
+[
+  {
+    "index": 1488,
+    "source": "Embedded [build paths](https://reproducible-builds.org/docs/build-path/) are a source of reproducibility issues affecting apps built with e.g. Flutter, python-for-android, or using native code (e.g. Rust, C/C++, any kind of `libfoo.so`).  Apps completely written in Java and/or Kotlin tend to be unaffected.",
+    "before": "Inbäddade [byggsökvägar](https://reproducible-builds.org/docs/build-path/) orsakar reproducerbarhetsproblem för appar som byggs med exempelvis Flutter eller python-for-android eller använder maskinkod, såsom Rust, C/C++ eller valfri `libfoo.so`. Appar som helt skrivits i Java eller Kotlin brukar inte påverkas.",
+    "after": "Inbäddade [byggsökvägar](https://reproducible-builds.org/docs/build-path/) orsakar reproducerbarhetsproblem för appar som byggs med exempelvis Flutter eller python-for-android eller använder nativ kod, exempelvis Rust, C/C++ eller ett `libfoo.so`-bibliotek. Appar som helt skrivits i Java eller Kotlin brukar inte påverkas."
+  },
+  {
+    "index": 1495,
+    "source": "Native library stripping",
+    "before": "Rensning av inbyggda bibliotek",
+    "after": "Strippning av nativa bibliotek"
+  },
+  {
+    "index": 1496,
+    "source": "It seems that the stripping of native libraries, e.g. `libfoo.so`, can cause intermittent reproducibility issues.  It is important to use the exact NDK version when rebuilding, e.g. `r21e`.  Disabling stripping can sometimes help.  Gradle seems to strip shared libraries by default, even the app is receiving the shared libraries via an AAR library.  Here is how to disable it in Gradle:",
+    "before": "Rensning av bibliotek med maskinkod, exempelvis `libfoo.so`, verkar ibland orsaka reproducerbarhetsproblem. Det är viktigt att använda exakt rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det att stänga av rensningen. Gradle verkar som standard rensa delade bibliotek även när appen får dem via ett AAR-bibliotek. Så här stänger du av det i Gradle:",
+    "after": "Strippning av nativa bibliotek, exempelvis `libfoo.so`, verkar ibland orsaka reproducerbarhetsproblem. Det är viktigt att använda exakt rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det att stänga av strippningen. Gradle verkar som standard strippa delade bibliotek även när appen får dem via ett AAR-bibliotek. Så här stänger du av det i Gradle:"
+  },
+  {
+    "index": 1498,
+    "source": "NDK _build-id_",
+    "before": "NDK:s `build-id`",
+    "after": "`build-id` i NDK"
+  },
+  {
+    "index": 1503,
+    "source": "NDK clang version string in .comment section",
+    "before": "NDK:s Clang-versionssträng i avsnittet .comment",
+    "after": "Clang-versionssträng från NDK i avsnittet `.comment`"
+  },
+  {
+    "index": 1509,
+    "source": "In 2014, the Android SDK tools [were changed](https://issuetracker.google.com/issues/37132313) to [stick two](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/)  [data elements](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/)  in `AndroidManifest.xml` as part of the build process: `platformBuildVersionName` and `platformBuildVersionCode`.  `platformBuildVersionName` includes the \"revision\" of the _platform_ package built against (e.g. `android-23`), however different \"revisions\" of the same _platform_ package cannot be installed in parallel.  Plus the SDK tools do not support specifying the required revision as part of the build process.  This often results in an otherwise reproducible build where the only difference is the `platformBuildVersionName` attribute.",
+    "before": "År 2014 ändrades Android SDK-verktygen så att de [ändrades](https://issuetracker.google.com/issues/37132313) så att de [lade in](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/) två [dataelement](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/) i `AndroidManifest.xml` under byggprocessen, `platformBuildVersionName` och `platformBuildVersionCode`. `platformBuildVersionName` innehåller revisionen av _platform_-paketet som bygget riktas mot, exempelvis `android-23`. Olika revisioner av samma _platform_-paket kan dock inte installeras parallellt. SDK-verktygen stöder inte heller att den önskade revisionen anges i byggprocessen. Det leder ofta till att attributet `platformBuildVersionName` är den enda skillnaden mellan byggen som i övrigt är reproducerbara.",
+    "after": "År 2014 [ändrades](https://issuetracker.google.com/issues/37132313) så att de [lade in](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/) två [dataelement](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/) i `AndroidManifest.xml` under byggprocessen, `platformBuildVersionName` och `platformBuildVersionCode`. `platformBuildVersionName` innehåller revisionen av _platform_-paketet som bygget riktas mot, exempelvis `android-23`. Olika revisioner av samma _platform_-paket kan dock inte installeras parallellt. SDK-verktygen stöder inte heller att den önskade revisionen anges i byggprocessen. Det leder ofta till att attributet `platformBuildVersionName` är den enda skillnaden mellan byggen som i övrigt är reproducerbara."
+  },
+  {
+    "index": 1518,
+    "source": "PNGs generated from vector drawables",
+    "before": "PNG-filer från vektorritbara resurser",
+    "after": "PNG-filer från vektorbaserade ritbara resurser"
+  },
+  {
+    "index": 1524,
+    "source": "For instance, R8 tries to optimize `ServiceLoader` usage making a static list of all services in the code.  The order of this list may be different (or even incomplete) on each build run.  The only way to avoid this behaviour is disabling such optimizations declaring optimized classes in `proguard-rules.pro`:",
+    "before": "R8 försöker till exempel optimera användningen av `ServiceLoader` genom att skapa en statisk lista över alla tjänster i koden. Ordningen i listan kan variera mellan byggena, och listan kan till och med vara ofullständig. Det enda sättet att undvika detta beteende är att stänga av sådana optimeringar genom att ange de optimerade klasserna i `proguard-rules.pro`:",
+    "after": "R8 försöker till exempel optimera användningen av `ServiceLoader` genom att skapa en statisk lista över alla tjänster i koden. Ordningen i listan kan variera mellan byggena, och listan kan till och med vara ofullständig. Det enda sättet att undvika detta beteende är att stänga av sådana optimeringar genom att ange de klasser som optimeras i `proguard-rules.pro`:"
+  },
+  {
+    "index": 1530,
+    "source": "Resource Shrinker",
+    "before": "Resursminskning",
+    "after": "Borttagning av oanvända resurser"
+  }
+]
