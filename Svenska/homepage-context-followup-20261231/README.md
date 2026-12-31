@@ -7,3 +7,5 @@ followup.json redovisar ändringarna. prepare.py bygger katalogen från base-led
 Msgfmt och l10n-lint passerade för de ändrade posterna. Svlang, Hunspell, svensk termbank och svenskt översättningsminne användes som stöd. Gränssnittet kördes inte.
 
 Ingen PR skickades. Projektets AGENTS.md och CONTRIBUTING.md avråder från agentinskickade och huvudsakligen AI-genererade bidrag. Utkastet är AI-assisterat och behöver självständig mänsklig granskning.
+
+Gitleaks rapporterade 40 generiska träffar. Samtliga motsvarade offentliga vädernycklar i språkfilen, exempelvis WMO-koder. check-leak-findings.py och gitleaks-triage.json dokumenterar klassningen utan att skriva ut matchade värden.
