@@ -8,7 +8,7 @@ rules={
 173:[('Icke-fria resurser','Ofria resurser')],
 175:[('icke-fria resurser','ofria resurser')],
 176:[('Icke-fria beroenden','Ofria beroenden')],
-177:[('behöver sådant som inte är fri programvara för att kunna köras','behöver annan än fri programvara för att kunna köras')],
+177:[('behöver sådant som inte är fri programvara för att kunna köras','behöver programvara som inte är fri för att kunna köras')],
 178:[('inte fungerar eller är till nytta','inte fungerar eller inte är till nytta')],
 179:[('icke-fria beroenden','ofria beroenden')],
 180:[('Icke-fria nätverkstjänster','Ofria nätverkstjänster')],
