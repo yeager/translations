@@ -9,3 +9,5 @@ Weblate nekade tidigare aktivering av svenska i Website Docs. Ingen uppladdning 
 Ytterligare två formuleringar förtydligar copyleftlicenser och vilka applänkar som är relevanta. Full katalog uppdaterad.
 
 Versionsangivelsen för Gradles Android-insticksmodul förtydligades. Versionsnumret 2.2.2 är bevarat.
+
+Bidragsguiden anger nu uttryckligen att de avvisade biblioteken är ofria.
