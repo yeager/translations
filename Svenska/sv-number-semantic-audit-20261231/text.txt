@@ -1,0 +1,39 @@
+                                   master.doc
+                                       |
+                                       V
+     +<-----<----+<-----<-----<--------+------->-------->-------+
+     :           |                     |                        :
+{översättning}   |          {uppdatering av master.doc}         :
+     :           |                     |                        :
+   XX.doc        |                     V                        V
+ (valfri)        |                 master.doc ->-------->------>+
+     :           |                   (ny)                       |
+     V           V                     |                        |
+  [po4a-gettextize]   doc.XX.po -->+   |                        |
+          |            (gammal)    |   |                        |
+          |              ^         V   V                        |
+          |              |   [po4a uppdaterar po]               |
+          V              |           |                          V
+   translation.pot       ^           V                          |
+          |              |        doc.XX.po                     |
+          |              |         (osäker)                     |
+    {översättning}       |           |                          |
+          |              ^           V                          V
+          |              |     {manuell redigering}             |
+          |              |           |                          |
+          V              |           V                          V
+      doc.XX.po --->---->+<---<-- doc.XX.po    addendum     master.doc
+      (inledande)               (aktuell)     (valfri)     (aktuell)   
+          :                          |            |             |
+          :                          V            |             |
+          +----->----->----->------> +            |             |
+                                     |            |             |
+                                     V            V             V
+                                     +------>-----+------<------+
+                                                  |
+                                                  V
+                                     [po4a uppdaterar översättningar]
+                                                  |
+                                                  V
+                                                XX.doc
+                                             (aktuell)
