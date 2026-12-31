@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'python3-rarfile':('Modul för att läsa RAR-arkiv i Python',
+ wrap('Rarfile är en Python-modul för att läsa RAR-arkiv. Gränssnittet liknar zipfile så mycket som möjligt. Det stöder arkiven RAR3 och RAR5, flerdelade arkiv, Unicode-filnamn och lösenordsskyddade arkiv.')),
+'python3-readability':('Extraherar och rensar huvudtexten i HTML-dokument',
+ wrap('Modulen extraherar och rensar huvudtexten i ett HTML-dokument. Den skiljer det meningsfulla innehållet som hör till ämnet från sådant som navigeringslänkar, annonser, fotnoter och innehåll i sidofält. Den här Python-modulen bygger på Ruby-projektet arc90 readability.')),
+'python3-skbio':('Datastrukturer, algoritmer och utbildningsresurser för bioinformatik i Python 3',
+ wrap('Scikit-bio är ett Python-paket som tillhandahåller datastrukturer, algoritmer och utbildningsresurser för bioinformatik.')+P+wrap('Det här är paketet för Python 3.')),
+'python3-tld':('Extraherar toppdomänen (TLD) från en angiven URL (Python 3)',
+ wrap('Det här paketet innehåller en modul som extraherar toppdomänen (TLD) från den angivna URL:en. Listan med toppdomännamn hämtas från Mozilla.')+P+wrap('Modulen kan valfritt kasta undantag för toppdomäner som inte finns eller misslyckas utan felmeddelande (om argumentet fail_silently sätts till True).')),
+'python3-tpm2-pkcs11-tools':('PKCS#11-bibliotek för TPM 2 – Python-bibliotek',
+ wrap('tpm2-pkcs11 är ett verktyg som tillhandahåller en PKCS#11-bakände för ett TPM 2.0-chip (Trusted Platform Module) för åtkomst till kryptografiska tjänster från tokenenheter, exempelvis maskinvarusäkerhetsmoduler (HSM), smartkort och liknande.')+P+wrap('Det här paketet tillhandahåller Python-biblioteket.')),
+'qml-module-lomiri-connectivity':('Qt 5 QML-komponenter för Lomiris anslutnings-API',
+ wrap('Qt 5 QML-bindningar för Lomiris anslutnings-API.')+P+wrap('Det här paketet innehåller Qt 5 QML-bindningarna för Lomiris anslutnings-API.')),
+'ruby-regexp-parser':('Skanner, lexer och parser för Rubys reguljära uttryck',
+ wrap('Ett bibliotek för att dela upp i token, göra lexikal analys av och tolka reguljära uttryck i Ruby.')+P+bullets(['I flera lager'],'*')+'\n    * En skanner/tokeniserare baserad på Ragel\n    * En lexer som skapar en "ström" av tokenobjekt\n    * En parser som skapar ett "träd" av Expression-objekt (OO-API)\n  * Körs med Ruby 1.9, 2.x och JRuby (i 1.9-läge).\n  * Känner igen reguljära uttryck i Ruby 1.8, 1.9 och 2.x.'),
+'ruby-request-store':('Lagring av globala variabler per begäran för Rack-baserade webbservrar',
+ wrap('RequestStore ger dig global lagring av variabler per begäran för Rack-kompatibla webbservrar. Det är avsett som ett alternativ till Thread.current för att undvika fel i flertrådade serverimplementationer. RequestStore stöder Rails 3 och senare direkt men kan konfigureras för Rails 2.x och miljöer utan Rails.')),
+'squeekboard':('Skärmtangentbord för Wayland',
+ wrap("Virtuellt tangentbord för Wayland med stöd för protokollen 'input-method', 'text-input' och 'virtual-keyboard'. Squeekboard är främst avsett för mobila enheter som telefoner och surfplattor.")),
+'tipp10':('Gratis program för fingerskrivning med öppen källkod',
+ wrap('TIPP10 är ett gratis övningsprogram för fingerskrivning för Windows, Mac OS och Linux. Det fiffiga med programmet är dess intelligenta funktion som låter tecken som skrivs fel återkomma oftare. Nybörjare hittar genast rätt och kan börja öva utan problem.')+P+wrap('Användbara stödfunktioner, omfattande uppföljning av framsteg, ämnesbaserade lektioner och möjligheten att skapa egna övningslektioner gör det enkelt att lära sig skriva.')),
+'vcsh':('Versionshantering för $HOME – flera Git-förråd i $HOME',
+ wrap('vcsh låter dig ha flera git-förråd som alla har sina arbetskataloger i $HOME utan att skriva över varandras filer. Det innebär att du kan ha ett förråd per uppsättning konfigurationsfiler (zsh, vim, ssh osv.) och välja vilka konfigurationer du vill använda på respektive dator.')),
+'xosd-bin':('Bibliotek för skärmvisning i X – binärfiler',
+ wrap("Det här paketet innehåller binärfiler som följer med X OSD-biblioteket:")+'\n'+wrap("osd_cat – ett program som liknar cat och visar sina utdata i ett OSD-liknande fönster")),
+}
