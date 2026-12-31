@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'grml-rescueboot':('Starta Grml från GRUB',
+ wrap('Tillhandahåller integration med GRUB för att starta Grml, till exempel som räddningssystem utan USB-minne eller CD. Du kan använda update-grml-rescueboot för att hämta den aktuella Grml-ISO-avbilden till ditt system.')),
+'icatalan':('Katalansk ordbok för ispell',
+ wrap('Det här är den katalanska ordboken för ispell, sammanställd av Joan Moratinos med data från olika källor.')),
+'kgames':('Ärevördigt urval av Xaw-baserade spel',
+ wrap('Det här är ett urval av olika spel som använder Xaw-verktygslådan. De är alla från 80- och 90-talen och ser också ut därefter. De är därför mycket resurssnåla. Här finns flera varianter av patiens, mille bournes, cribbage och dominospel.')),
+'libchdr0':('Fristående bibliotek för att läsa MAME-formaten CHDv1–v5',
+ wrap('Koden bygger på MAME:s äldre C-kodbas som kunde läsa upp till CHDv4, med operativsystemberoende funktioner borttagna och stöd för CHDv5 bakåtportat från MAME:s nuvarande C++-kodbas.')+P+wrap('CHD är ett format för förlustfri komprimering som ursprungligen utvecklades för MAME och hårddiskinnehållet i vissa arkadmaskiner. Det har sedan dess använts i flera andra emulatorer för att lagra speldata på CD-ROM. För CD-baserade spel komprimeras innehållet i en skivavbild (.cue- och .bin-filer) till en enda .chd-fil.')),
+'libfile-path-expand-perl':('Expandera användarkataloger i filnamn',
+ wrap('File::Path::Expand expanderar användarkataloger i filnamn. I det enkla fallet motsvarar det bara s{^~/}{$HOME/}, men i andra fall använder det getpwent och hanterar dem på rätt sätt.')),
+'libgnome-desktop-3-dev':('Hjälpbibliotek för GNOME-skrivbordet – utvecklingsfiler (GTK 3)',
+ wrap('Det här paketet tillhandahåller inklusionsfilerna och det statiska biblioteket för GNOME-skrivbordets biblioteksfunktioner.')),
+'libio-pipely-perl':('Portabelt sätt att skapa pipe()- eller pipeliknande handtag',
+ wrap('IO::Pipely tillhandahåller ett par funktioner för att portabelt skapa enkelriktade och dubbelriktade rör samt pipeliknande socketpar. Det tar hänsyn till och kringgår kända plattformsproblem åt dig.')+P+wrap('IO::Pipely hanterar för närvarande pipe(), socketpair() för UNIX-domänen och vanliga lokala IPv4-socklar. Det använder olika slags rör eller socklar beroende på operativsystemets funktioner och antalet riktningar som begärs. Den automatiska identifieringen kan åsidosättas genom att ange en viss rörtyp.')+P+wrap('IO::Pipely är en avknoppning av POE-projektets portabla rör. Tidigare versioner av koden har testats och använts i produktionssystem i över ett decennium.')),
+'libjson-any-perl':('Omslutande klass för olika JSON-klasser',
+ wrap('Modulen JSON::Any tillhandahåller ett enhetligt API som samlar de olika JSON-moduler som för närvarande finns på CPAN. Med den här modulen kan du programmera mot ett valfritt JSON-API och få det att fungera oavsett vilken JSON-modul som faktiskt är installerad.')+P+wrap('JSON::Any är föråldrad. Om du skriver ny kod rekommenderas JSON::MaybeXS, som vid behov använder Cpanel::JSON::XS för bättre hastighet.')),
+'libmath-int64-perl':('Modul för att hantera 64-bitars heltal i Perl',
+ wrap('Math::Int64 lägger till stöd för 64-bitars heltal med och utan tecken i Perl.')),
+'libnanoxml2-java':('Liten XML-tolk för Java',
+ wrap('NanoXML är en (egentligen flera) liten XML-tolk för Java. Det tillhandahåller Java-paketen net.n3.nanoxml.*, net.n3.nanoxml.sax.* och nanoxml.* i nanoxml2.jar, nanoxml2-sax.jar och nanoxml2-lite.jar. Paketet nanoxml.* är källkodskompatibelt med NanoXML 1 men mer restriktivt med vad det tolkar.')),
+'libplexus-xml-java':('XML-verktyg för Plexus',
+ wrap('Det här biblioteket är en samling olika hjälpklasser som underlättar arbete med XML i Maven.')),
+'libplib1t64':('Portabilitetsbibliotek: körningspaket',
+ wrap('Tillhandahåller ett styrspaksgränssnitt, ett enkelt grafiskt gränssnitt (GUI) ovanpå OpenGL, några standardfunktioner för geometri, ett ljudbibliotek och ett enkelt API för scengrafer byggt ovanpå OpenGL.')+P+wrap('Det här paketet innehåller de delade biblioteken. Det installeras automatiskt av paket som behöver det.')),
+}
