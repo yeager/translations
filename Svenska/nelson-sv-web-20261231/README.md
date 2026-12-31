@@ -25,3 +25,5 @@ Ytterligare 69 felmeddelanden om otillåtna och ej stödda operationer har över
 Ytterligare 61 feltexter har översatts. Inbäddade radbrytningar i källtexterna hanteras även i terminologilistan.
 
 Ytterligare 56 texter om ogiltiga argument, odefinierade funktioner och byggkonfiguration har översatts.
+
+Ytterligare 64 texter om förväntade argument och värden har översatts.
