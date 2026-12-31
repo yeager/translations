@@ -47,3 +47,5 @@ Ytterligare 90 poster har kompletterats. Antalet ännu ogranskade poster är 633
 Ytterligare 175 poster har kompletterats. Antalet ännu ogranskade poster är 458.
 
 Ytterligare 175 poster har kompletterats. Antalet ännu ogranskade poster är 457.
+
+Ytterligare 86 poster har kompletterats. Antalet ännu ogranskade poster är 371.

@@ -104,6 +104,7 @@ def translate(k):
  if m:return f"Odefinierad funktion '{m[1]}' för indataargumenten.",'undefined'
  return None,None
 from extra import tr as extra_translate, expected_rule
+from unsupported import translate as unsupported
 from numerical import translate as numerical
 from implementations import translate as implementation
 from pairs import translate as pair_translate
@@ -129,7 +130,7 @@ for k in src:
   v=expected_rule(k)
   if v is not None:method='expected-template'
  if v is None:
-  v=numerical(k) or implementation(k) or pair_translate(k) or syntax(k) or diagnostic(k) or translate_must(k) or extra_translate(k)
+  v=unsupported(k) or numerical(k) or implementation(k) or pair_translate(k) or syntax(k) or diagnostic(k) or translate_must(k) or extra_translate(k)
   if v is not None:method='template'
   else:v=draft[k];method='unreviewed'
  out[k]=v;methods[method]+=1
