@@ -123,8 +123,10 @@ technical.update({k.replace("\\n","\n").replace("\\t","\t"):v.replace("\\n","\n"
 tm=json.loads((r/"tm-matches.json").read_text())
 out={};methods=collections.Counter();ledger=[]
 array_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-array.json").read_text())}
+density_review={x["source"]:x["after"] for x in json.loads((r/"reviewed-density.json").read_text())}
 for k in src:
  v,method=(menus[k],"context") if k in menus else (misc[k],"context") if k in misc else translate(k)
+ if k in density_review:v,method=density_review[k],"reviewed-density"
  if k in array_review:v,method=array_review[k],"reviewed-array"
  if k in reviewed:v,method=reviewed[k],"reviewed-terminology"
  if v is None and k in technical:v,method=technical[k],"technical"
