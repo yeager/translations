@@ -10,3 +10,7 @@ The Weblate components use URL-based new-language requests. The existing draft M
 
 - Activation request https://gitlab.com/fdroid/fdroid-website/-/merge_requests/1688
 - Upstream launch check https://gitlab.com/fdroid/fdroid-website/-/blob/master/tools/print-language-status.py
+
+## Förnyat API-försök
+
+Weblates dokumenterade POST-endpoint för nya översättningar svarade HTTP 403 (permission_denied) för website-pages, website-posts och website-docs. Svaret anger att kontot saknar behörighet att lägga till översättningsfilen. Se fdroid-swedish-creation-attempt-20261231.json. Kategoriernas svenska texter har däremot kompletterats via helfilsuppladdning.
