@@ -1,0 +1,26 @@
+[
+  {
+    "index": 531,
+    "source": "    When scanning the source tree for problems, matching files whose\n    relative paths start with any of the paths given here are ignored.\n",
+    "before": "    När källkodsträdet skannas efter problem ignoreras matchande filer vars relativa\n    sökvägar börjar med någon av de sökvägar som anges här.\n",
+    "after": "    När källkodsträdet skannas efter problem ignoreras filer som matchar vars relativa\n    sökvägar börjar med någon av de sökvägar som anges här.\n"
+  },
+  {
+    "index": 540,
+    "source": ":   Enables building of native code via the `ndk-build` script before\n    doing the main Ant build. The value may be a list of directories\n    relative to the main application directory in which to run\n    ndk-build, or 'yes' which corresponds to '.' . Using explicit list\n    may be useful to build multi-component projects.\n",
+    "before": ":   Aktiverar byggning av inbyggd kod med skriptet `ndk-build` före\nhuvudbygget med Ant. Värdet kan vara en lista över\nkataloger relativa till appens huvudkatalog där ndk-build ska köras,\neller ”yes” som motsvarar ”.”. En uttrycklig lista kan\nvara användbar för att bygga projekt med flera komponenter.\n",
+    "after": ":   Aktiverar bygge av nativ kod med skriptet `ndk-build` före\nhuvudbygget med Ant. Värdet kan vara en lista över\nkataloger relativa till appens huvudkatalog där `ndk-build` ska köras,\neller ”yes” som motsvarar ”.”. En uttrycklig lista kan\nvara användbar för att bygga projekt med flera komponenter.\n"
+  },
+  {
+    "index": 541,
+    "source": "    The build and scan processes will complain (refuse to build) if this\n    parameter is not defined, but there is a `jni` directory present. If\n    the native code is being built by other means like a Gradle task,\n    you can specify `no` here to avoid that. However, if the native code\n    is actually not required or used, remove the directory instead\n    (using [`rm: jni`](#build_rm) for example). Using `buildjni: no` when the\n    jni code isn't used nor built will result in an error saying that native\n    libraries were expected in the resulting package.\n",
+    "before": "    Bygg- och skanningsprocesserna vägrar att bygga om den här parametern\n    inte är angiven men katalogen `jni` finns. Om den inbyggda\n    koden byggs på annat sätt, till exempel med en Gradle-uppgift,\n    kan du ange `no` här för att undvika det. Om\n    koden faktiskt inte behövs eller används ska du i stället\n    ta bort katalogen, till exempel med [`rm: jni`](#build_rm). Att använda\n    `buildjni: no` när jni-koden varken används eller byggs leder till ett\n    fel om att inbyggda bibliotek förväntades i det resulterande paketet.\n",
+    "after": "    Bygg- och skanningsprocesserna vägrar att bygga om den här parametern\n    inte är angiven men katalogen `jni` finns. Om den nativa\n    koden byggs på annat sätt, till exempel med en Gradle-uppgift,\n    kan du ange `no` här för att undvika det. Om\n    koden faktiskt inte behövs eller används ska du i stället\n    ta bort katalogen, till exempel med [`rm: jni`](#build_rm). Att använda\n    `buildjni: no` när jni-koden varken används eller byggs leder till ett\n    fel om att nativa bibliotek förväntades i det resulterande paketet.\n"
+  },
+  {
+    "index": 546,
+    "source": "    If only one flavour is given and it is 'yes', no flavour will be\n    used. Note that for projects with flavours, you must specify at\n    least one valid flavour since 'yes' will build all of\n    them separately. The Gradle task will be `assembel<flavors>Release`.\n",
+    "before": "    Om bara en variant anges och den är ”yes”\n    används ingen variant. För projekt med varianter måste du\n    ange minst en giltig variant, eftersom ”yes” bygger\n    dem alla var för sig. Gradle-uppgiften blir `assembel<flavors>Release`.\n",
+    "after": "    Om bara en variant anges och den är ”yes”\n    används ingen variant. För projekt med varianter måste du\n    ange minst en giltig variant, eftersom ”yes” bygger\n    dem alla var för sig. Gradle-uppgiften blir `assemble<flavors>Release`.\n"
+  }
+]
