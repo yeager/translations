@@ -6,4 +6,4 @@ Samtliga exporter kontrollerades med msgfmt och kontroller av platshållare mot 
 
 Detta är en automatiserad kontroll av hela ögonblicksbilden med riktad manuell granskning. Alla strängar har inte fått en fullständig manuell genomgång. Rättelser skickades separat och kvitterades i respektive arkiv. Den separata ordlistan är fortfarande ett lokalt utkast eftersom Weblate angav strängarna som skrivskyddade.
 
-Skripten förutsätter lokala exporter och källreferenser. De hämtar inte eller publicerar inga hemligheter i arkivet.
+Granskningsskripten använder lokala exporter och källreferenser. Hämtningsskriptet läser Weblate-token från nyckelringen. Token ingår inte i arkivet.
