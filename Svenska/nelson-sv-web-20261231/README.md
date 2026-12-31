@@ -59,3 +59,5 @@ Slutlig syntax- och grammatikkontroll rättade böjningen av förväntad och bev
 De fem korta veckodagsbeteckningarna identifierades med stöd av franska Weblate-översättningar. Alla poster har nu ett förslag. Semantisk slutgranskning återstår, särskilt för mallar och TM-träffar.
 
 En ytterligare kontroll av negationer, tal, radbrytningar och kvarvarande engelska ord gjordes med semantic-audit.py. Talträffarna omfattar bland annat utskrivna svenska tal. Kandidatlistan är ett granskningsstöd.
+
+Försök att skapa svenska via Weblate API nekades med HTTP 403 (Can not create translation). Se language-creation-result.json. Ingen översättningsfil skickades. Strukturerade formatmarkörer kontrollerades med check-structured-tokens.py. Kontrollen fann inga avvikelser i de mönster som omfattas.
