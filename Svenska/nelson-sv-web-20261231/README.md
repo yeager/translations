@@ -37,3 +37,5 @@ Ytterligare 77 texter och diagnostiska fragment har kompletterats. Antalet ännu
 Ytterligare 84 gränssnitts- och diagnostiktexter har kompletterats. Antalet ännu ogranskade poster är 882.
 
 Ytterligare 73 texter för filhantering, körning och diagnostik har kompletterats. Antalet ännu ogranskade poster är 809.
+
+Ytterligare 86 texter om filer, körning och gränssnitt har kompletterats. Antalet ännu ogranskade poster är 723.
