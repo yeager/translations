@@ -2,8 +2,10 @@
 
 Weblates engelska export innehåller 2 521 nycklar. Komponenten saknar svensk översättning. Källnycklarna har bevarats oförändrade i sv-refined.json.
 
-Arbetet innehåller en lokal maskinöversättning samt riktade kontextkorrigeringar för bland annat felmeddelanden och menyer. Ledger.json anger metod per post. 1 880 poster är fortfarande maskinbaserade och ogranskade. Utkastet är därför inte färdigt för publicering. Inget skickades till Weblate.
+Arbetet innehåller en lokal maskinöversättning samt riktade kontextkorrigeringar för bland annat felmeddelanden och menyer. Ledger.json anger metod per post. 1 707 poster är fortfarande maskinbaserade och ogranskade. Utkastet är därför inte färdigt för publicering. Inget skickades till Weblate.
 
 Formatmarkörer och radbrytningar jämfördes separat utan avvikelser. Msgfmt passerade. L10n-lint rapporterade noll fel och 161 varningar. Svlang, Hunspell, svenska TMX-minnen och FOSS-termbanken användes som stöd. Kontrollerna styrker inte att översättningarna är semantiskt korrekta.
 
 Translate.py använder den lokala Argos-modellen. Refine.py tillämpar de dokumenterade ordlistorna, mallarna och TM-träffarna. Fullständig kontextgranskning och därefter publicering återstår.
+
+Den senaste genomgången omfattar fler tekniska felmeddelanden och typkrav. Mallöversättningar och TM-träffar behöver fortsatt kontextkontroll. Formatmarkörer kontrollerades utan avvikelser.

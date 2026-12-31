@@ -78,3 +78,25 @@ def tr(k):
   v='det jämförda värdet' if m[2]=='compared value' else m[2]
   return f'Värdet måste vara {op} {v}.'
  return None
+
+from pathlib import Path
+terms_expected={}
+for line in (Path(__file__).parent/'expected.tsv').read_text().splitlines():
+ if '|' in line:
+  a,b=line.split('|',1);terms_expected[a.lower()]=b
+def expected_rule(k):
+ m=re.fullmatch(r'(.+?) expected([.!:]?)',k,re.I)
+ if not m:return None
+ phrase=m[1];p=phrase.lower()
+ for prefix in ('a ','an '):
+  if p.startswith(prefix):p=p[len(prefix):];break
+ value=terms_expected.get(p)
+ if value is not None:return 'Förväntat: '+value+(m[2] or '.') 
+ # Literal options are part of the program interface and must not be translated.
+ m2=re.fullmatch(r"""((?:['"][^'"]+['"])(?:(?:,\s*| or )(?:['"][^'"]+['"]))*?)(?: (option|argument|method|class|type|scope|value|parameter))?""",phrase,re.I)
+ if m2:
+  label={'option':'alternativ','argument':'argument','method':'metod','class':'klass','type':'typ','scope':'räckvidd','value':'värde','parameter':'parameter'}.get((m2[2] or '').lower(),'värde')
+  return 'Förväntat '+label+': '+re.sub(r'\bor\b','eller',m2[1])+(m[2] or '.')
+ m2=re.fullmatch(r'(vector|matrix) (\d+x\d+)',phrase,re.I)
+ if m2:return 'Förväntat: '+{'vector':'vektor','matrix':'matris'}[m2[1].lower()]+' '+m2[2]+(m[2] or '.')
+ return None

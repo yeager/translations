@@ -103,7 +103,8 @@ def translate(k):
  m=re.fullmatch(r"Undefined function '([^']+)' for input arguments\.",k)
  if m:return f"Odefinierad funktion '{m[1]}' för indataargumenten.",'undefined'
  return None,None
-from extra import tr as extra_translate
+from extra import tr as extra_translate, expected_rule
+from must import translate_must
 cannot=dict(line.split("|",1) for line in (r/"cannot.tsv").read_text().splitlines() if "|" in line)
 values=dict(line.split("|",1) for line in (r/"value.tsv").read_text().splitlines() if "|" in line)
 misc=dict(line.split("|",1) for line in (r/"misc.tsv").read_text().splitlines() if "|" in line)
@@ -116,7 +117,10 @@ for k in src:
  if v is None and k in values:v,method=values[k],"context"
  if v is None and k in tm and len(tm[k])==1:v,method=tm[k][0],"tm"
  if v is None:
-  v=extra_translate(k)
+  v=expected_rule(k)
+  if v is not None:method='expected-template'
+ if v is None:
+  v=translate_must(k) or extra_translate(k)
   if v is not None:method='template'
   else:v=draft[k];method='unreviewed'
  out[k]=v;methods[method]+=1
