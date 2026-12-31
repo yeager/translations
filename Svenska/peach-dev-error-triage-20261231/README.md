@@ -1,0 +1,1 @@
+Inspected interpolation tokens in all 29 dev lint errors. No missing or extra double-brace tokens were detected. 28 errors concern newline counts and one concerns Python-format parsing. Paragraph semantics and literal formatting still need contextual review.
