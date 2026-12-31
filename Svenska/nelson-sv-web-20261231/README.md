@@ -67,3 +67,5 @@ Ytterligare 18 meddelanden om ogiltiga värden och typer har fått idiomatiska s
 Terminologigenomgången skiljer nu generella arrayer från matriser i 68 texter. reviewed-array.json redovisar före och efter. Distinktionen stöds av [MathWorks beskrivning av matriser och arrayer](https://www.mathworks.com/help/matlab/learn_matlab/matrices-and-arrays.html). Formatkontrollerna passerade efter ombyggnad. L10n-lint gav 0 fel och 154 varningar. Utkastet är fortfarande lokalt och kräver fortsatt kontextgranskning.
 
 Tre ytterligare texter om tät och gles representation rättades. reviewed-density.json redovisar ändringarna. ”Full” i matrisernas lagringskontext återges med ”tät”, i enlighet med [MathWorks beskrivning av full](https://www.mathworks.com/help/matlab/ref/full.html). Formatkontrollerna passerade. L10n-lint gav 0 fel och 155 varningar.
+
+Ytterligare 23 texter fick konsekventa termer för sträng- och teckenarrayer samt en förtydligad gränssnittsetikett. reviewed-text-arrays.json dokumenterar ändringarna. Formatkontrollerna passerade och l10n-lint gav 0 fel och 155 varningar.

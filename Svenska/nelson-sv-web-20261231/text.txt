@@ -175,7 +175,7 @@ Formatet 'table' har ännu inte implementerats.
 (%lu,%lu)
 argumentlista (eventuellt tom) efter '('
 -file måste vara det första argumentet.
-En tvådimensionell teckenmatris förväntades.
+En tvådimensionell teckenarray förväntades.
 : 
 : Den här modulen används redan: 
 : Den här modulen är registrerad men saknar sökväg.
@@ -187,7 +187,7 @@ A och B måste vara av typen single eller double.
 A och E måste ha samma storlek.
 Förväntat: cell med befintliga filnamn.
 Förväntat: cell med strängar.
-Förväntat: cell- eller strängmatris.
+Förväntat: cell- eller strängarray.
 Förväntat: kolonnvektor.
 En kombination av alternativen '%s' och '%s' stöds inte.
 Förväntat: befintligt filnamn.
@@ -310,7 +310,7 @@ Minst ett indataargument måste vara skalärt.
 Minst ett index måste vara ':' när du tar bort rader eller variabler genom att tilldela [].
 Minst ett index måste vara : när du tar bort rader eller variabler genom att tilldela [].
 Minst två argument.
-Försök att använda innehållsindexering på ett objekt som varken är en cellmatris eller en strängmatris.
+Försök att använda innehållsindexering på ett objekt som varken är en cellmatris eller en strängarray.
 Försök att använda innehållsindexering på ett objekt som inte är en cellmatris.
 Försök att använda innehållsindexering på ett objekt som inte är en cellmatris.
 Försök att använda fältindexering på ett objekt som inte är en strukturarray.
@@ -383,10 +383,10 @@ Kan inte konvertera arrayer med grafiska handtag till någon annan typ.
 Kan inte konvertera arrayer med handtag till index.
 Kan inte konvertera arrayer med handtag till någon annan typ.
 Kan inte konvertera ett saknat element.
-Kan inte konvertera strängmatriser till index.
+Kan inte konvertera strängarrayer till index.
 Kan inte konvertera strängdatatyper till index.
 Kan inte konvertera strängen till den förväntade teckenuppsättningen.
-Kan inte konvertera strängmatriser till någon annan typ.
+Kan inte konvertera strängarrayer till någon annan typ.
 Kan inte konvertera strukturarrayer till någon annan typ.
 Kan inte konvertera strukturarrayer till index.
 Kan inte konvertera till 
@@ -435,7 +435,7 @@ Det går inte att öppna:
 Kan inte konvertera till en array av en annan klass.
 Kan inte konvertera till en klassarray.
 Kan inte konvertera till en array med function_handle-värden.
-Kan inte upphöja till en strängmatris.
+Kan inte konvertera till en strängarray.
 Kan inte läsa attributet.
 Kan inte läsa ljudfilen.
 Kan inte läsa datauppsättningen.
@@ -479,7 +479,7 @@ Fallet hanteras inte.
 Fallet hanteras inte. Rapportera detta.
 Fallet hanteras ännu inte.
 Celldefinitionen måste ha samma antal element på varje rad
-Cellen måste innehålla skalära strängar eller teckenmatriser.
+Cellen måste innehålla skalära strängar eller teckenarrayer.
 Förväntat: cell med strängar.
 Celler med andra celler eller objekt stöds inte.
 Byt aktuell katalog
@@ -506,7 +506,7 @@ Kodrader som kördes
 Fäll ihop alla
 Kolonoperatorns operander måste alla ha samma typ eller kombineras med en reell double-skalär.
 Kolonoperatorns operander måste alla ha samma typ eller kombineras med reella double-skalärer.
-Färgen måste vara en sträng, en teckenmatris eller ett numeriskt värde.
+Färgen måste vara en sträng, en teckenarray eller ett numeriskt värde.
 Färgvektorn måste ha värden mellan 0 och 1.
 Färgkartan ignoreras för RGB-bilder.
 Färgkartans indexvektor är endast giltig när X och Y är vektorer.
@@ -621,7 +621,7 @@ Konvertering av byteordning stöds inte för den här filidentifieraren.
 Kontrollera att argumentets datatyp är korrekt i anropet till funktionen %s.
 Ange radnumret att gå till: 
 Ange ett nytt namn:
-Miljönamnen måste anges som en strängmatris, en cellmatris med teckenvektorer eller en teckenmatris.
+Miljönamnen måste anges som en strängarray, en cellmatris med teckenvektorer eller en teckenarray.
 Felaktig formatspecifikation 
 Fel
 Fel i CLSIDFromProgID.
@@ -935,7 +935,7 @@ Indata måste vara ändliga.
 Indata måste vara icke-negativa.
 Indata måste vara av typen single eller double.
 Indata måste vara kvadratiska.
-Indata bör vara en sträng eller en teckenmatris.
+Indata bör vara en sträng eller en teckenarray.
 Indatasträngarna måste ha en rad.
 Indata till BALANCE får inte innehålla NaN eller Inf.
 Indata till LU får inte innehålla NaN eller Inf.
@@ -1016,7 +1016,7 @@ Ogiltig datatyp. Första argumentet måste vara numeriskt eller logiskt.
 Ogiltig datatyp. Andra argumentet måste vara numeriskt eller logiskt.
 Ogiltig datatyp. Tredje argumentet måste vara numeriskt eller logiskt.
 Ogiltigt datumformat (dubblerat fält): 
-Ogiltigt datum- eller tidsformat. Indata måste vara en sträng, en teckenmatris eller ett numeriskt värde.
+Ogiltigt datum- eller tidsformat. Indata måste vara en sträng, en teckenarray eller ett numeriskt värde.
 Ogiltiga avgränsardimensioner.
 Ogiltig avgränsartyp.
 Ogiltig ordbok.
@@ -1064,7 +1064,7 @@ Ogiltigt alternativ.
 Ogiltigt alternativ:
 Ogiltigt ursprung.
 Ogiltigt utdataargument.
-Ogiltigt parameternamn. Namnet måste vara en sträng eller teckenmatris som inte är tom.
+Ogiltigt parameternamn. Namnet måste vara en sträng eller teckenarray som inte är tom.
 Ogiltig parameter.
 Ogiltiga parameter–värde-par.
 Felaktiga parametrar
@@ -1200,7 +1200,7 @@ Flera rader är inte tillåtna på vänster sida av ett multifunktionsuttryck
 Måste vara en färgkartsmatris med tre kolumner.
 Måste innehålla generatorinställningar som sparats tidigare.
 Argument som skickas via referens måste vara ett lvalue
-En Mx3-matris med RGB-tripplar, en teckenvektor, en cellmatris med teckenvektorer eller en strängmatris förväntades.
+En Mx3-matris med RGB-tripplar, en teckenvektor, en cellmatris med teckenvektorer eller en strängarray förväntades.
 En array med N dimensioner stöds inte.
 N måste vara 2^k*p, där p = 1, 12, 20.
 N måste vara en skalär om DIM anges.
@@ -1216,7 +1216,7 @@ NaN och Inf är inte tillåtna.
 Namn
 Namnet "%s" hittades inte i tabellen.
 Namnet hittades inte.
-Inbyggd ackumulering för teckenmatriser stöds inte.
+Inbyggd ackumulering för teckenarrayer stöds inte.
 Överlagring krävs!
 Nelson
 Nelsons &webbplats
@@ -1532,7 +1532,7 @@ Tillståndsmodell med %d utgångar, %d ingångar och %d tillstånd.
 Satsen A(...) = [] får bara innehålla ett index som inte är ett kolon.
 Stegsvar
 Stoppa körningen
-Förväntat: strängmatris.
+Förväntat: strängarray.
 Strängklassen stöds inte.
 En färgsträng eller ett numeriskt värde förväntades.
 Förväntat: sträng eller tecken.
@@ -1592,7 +1592,7 @@ Specialvariabeln 'varargout' definierades inte som en cellmatris.
 Specialvariabeln 'varargout' definierades inte som förväntat.
 Strängen är inte ett fullständigt JSON-paket. Fler byte förväntades.
 Texten i det andra indataargumentet måste motsvara strukturens fältnamn.
-Värdet måste vara en teckenvektor med '|' som avgränsare, en strängmatris eller en cellmatris med teckenvektorer.
+Värdet måste vara en teckenvektor med '|' som avgränsare, en strängarray eller en cellmatris med teckenvektorer.
 Det finns inga olästa Future-objekt att hämta.
 Det tredje argumentet måste vara 'local'.
 Det tredje argumentet måste vara en numerisk skalär.
@@ -1806,14 +1806,14 @@ Förväntat: giltigt tagg- eller grennamn.
 Förväntat: giltig teckenkodning.
 Förväntat: giltigt variabelnamn.
 Värde
-Det tilldelade värdet måste vara en cell med tecken eller en strängmatris.
+Det tilldelade värdet måste vara en cell med tecken eller en strängarray.
 Det tilldelade värdet måste ha samma storlek som det befintliga värdet.
 Det tilldelade värdet måste ha samma storlek som den indexerade delen av tabellen.
 Ett värde mellan 0 och 255 förväntades.
 Värdet ligger utanför intervallet %f <= värde <= %f.
 Värdet måste vara 'inclusive', 'exclusive', 'exclude-lower' eller 'exclude-upper'.
 Värdet måste vara en teckenvektor eller en skalär sträng.
-Värdet måste vara en teckenvektor, en strängmatris eller en cellmatris med teckenvektorer.
+Värdet måste vara en teckenvektor, en strängarray eller en cellmatris med teckenvektorer.
 Värdet måste vara en kolonnvektor.
 Värdet måste vara ett flyttal.
 Värdet måste vara en matris.
@@ -1991,7 +1991,7 @@ Fel typ för argument #1. Förväntat: gles double-matris.
 Fel typ för argument #1. Förväntat: gles matris.
 Fel typ för argument #1. Förväntat: gles logisk matris.
 Fel typ för argument #1. En tillståndsmodell förväntades.
-Fel typ för argument #1. En strängmatris, en teckenvektor eller en cellmatris med teckenvektorer förväntades.
+Fel typ för argument #1. En strängarray, en teckenvektor eller en cellmatris med teckenvektorer förväntades.
 Fel typ för argument #1. Förväntat: sträng.
 Fel typ för argument #1. En sträng eller en cell förväntades.
 Fel typ för argument #1. En sträng eller double förväntades.
@@ -2011,7 +2011,7 @@ Fel typ för argument #2. Förväntat: single.
 Fel typ för argument #2. Förväntat: gles double-matris.
 Fel typ för argument #2. Förväntat: gles matris.
 Fel typ för argument #2. Förväntat: gles logisk matris.
-Fel typ för argument #2. En strängmatris, en teckenvektor eller en cellmatris med teckenvektorer förväntades.
+Fel typ för argument #2. En strängarray, en teckenvektor eller en cellmatris med teckenvektorer förväntades.
 Fel typ för argument #2. Förväntat: sträng.
 Fel typ för argument #2. En sträng eller en cell förväntades.
 Fel typ för argument #3. Förväntat: double.
@@ -2383,7 +2383,7 @@ Förväntat: matris 3x3.
 Förväntat: matris 4x4.
 Metoden hittades inte.
 MEX-tillägget stöds ännu inte.
-minimera huvudfönstret (endast grafiskt gränssnitt)
+minimera huvudfönstret (endast i grafiskt gränssnitt)
 parenteserna stämmer inte överens
 saknas.
 Ett modulnamn eller en befintlig installerad katalog förväntades.
@@ -2513,7 +2513,7 @@ Okänt läge.
 Okänd egenskap '%s'.
 Fall som inte hanteras.
 ospecificerad
-oavslutad teckenmatris
+oavslutad teckenarray
 oavslutad sträng
 Vid användning av operatorn '*' 
  måste matrisernas dimensioner stämma överens.
@@ -2529,7 +2529,7 @@ Förväntat: vektor 1x3.
 Förväntat: vektor 1x4.
 Förväntat: vektor 1x6.
 Förväntat: vektor 1x7.
-En double-vektor, en teckenvektor eller en strängmatris förväntades.
+En double-vektor, en teckenvektor eller en strängarray förväntades.
 Förväntat: vektor.
 Filversionen stöds inte.
 vertcat är inte tillåtet för klassen pyargs.
