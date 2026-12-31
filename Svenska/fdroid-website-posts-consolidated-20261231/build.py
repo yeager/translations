@@ -4,7 +4,7 @@ d=Path(__file__).parent
 base=polib.pofile(str(d.parent/'fdroid-website-posts-sv-review/base.po'))
 p=polib.pofile(str(d.parent/'fdroid-posts-review-4750-4889-20261231/website-posts.sv.po'))
 assert len(base)==len(p)
-for i,old,new in [(932,"nl.devluuk.sleepyWi-Fi","nl.devluuk.sleepywifi"),(3347,"Hur fungerar UnifiedPush i praktiken?","Hur fungerar UnifiedPush rent tekniskt?"),(2892,"de många dussinen bidragsgivare","tiotals bidragsgivare")]:
+for i,old,new in [(3504,"Båda dessa appar behöver inte lagra några data","Ingen av dessa båda appar behöver lagra några data"),(932,"nl.devluuk.sleepyWi-Fi","nl.devluuk.sleepywifi"),(3347,"Hur fungerar UnifiedPush i praktiken?","Hur fungerar UnifiedPush rent tekniskt?"),(2892,"de många dussinen bidragsgivare","tiotals bidragsgivare")]:
  assert old in p[i].msgstr,(i,old)
  p[i].msgstr=p[i].msgstr.replace(old,new)
 delta=polib.POFile();delta.metadata=p.metadata
