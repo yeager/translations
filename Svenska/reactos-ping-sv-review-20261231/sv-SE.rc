@@ -1,0 +1,65 @@
+/*
+ * FILE:        base/applications/network/ping/lang/sv-SE.rc
+ * PURPOSE:     Swedish translations for ReactOS Ping Command
+ * TRANSLATORS: Jaix Bly
+ */
+
+LANGUAGE LANG_SWEDISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "\n\
+Syntax: ping [-t] [-a] [-n antal] [-l storlek] [-f] [-i TTL] [-v TOS]\n\
+            [-w tidsgräns] [-4] [-6] mål\n\
+\n\
+Alternativ:\n\
+    -t          Pinga den angivna värden tills kommandot avbryts.\n\
+                Tryck på Control-Break för att visa statistik och fortsätta.\n\
+                Tryck på Control-C för att avbryta.\n\
+    -a          Slå upp adresser till värdnamn.\n\
+    -n antal    Antal ekobegäranden som ska skickas.\n\
+    -l storlek  Sändbuffertens storlek.\n\
+    -f          Ange flaggan Don't Fragment i paketet (endast IPv4).\n\
+    -i TTL      Livslängd (TTL).\n\
+    -v TOS      Tjänsttyp (endast IPv4). Inställningen är föråldrad och\n\
+                påverkar inte tjänsttypsfältet i IP-huvudet.\n\
+    -w tidsgräns Vänta högst angivet antal millisekunder på varje svar.\n\
+    -4          Tvinga användning av IPv4.\n\
+    -6          Tvinga användning av IPv6.\n\
+\n"
+
+    IDS_CTRL_BREAK "Control-Break\n"
+    IDS_CTRL_C "Control-C\n"
+    IDS_NO_RESOURCES "Det finns inte tillräckligt med resurser.\n"
+    IDS_MISSING_ADDRESS "En IP-adress måste anges.\n"
+    IDS_MISSING_VALUE "Ett värde måste anges för alternativet %s.\n"
+    IDS_BAD_OPTION "Ogiltigt alternativ %s.\n"
+    IDS_BAD_PARAMETER "Ogiltig parameter %s.\n"
+    IDS_BAD_VALUE "Ogiltigt värde för alternativet %s. Giltigt intervall är %u till %u.\n"
+    IDS_WRONG_FAMILY "Alternativet %s stöds endast för %s.\n"
+    IDS_UNKNOWN_HOST "Ping kunde inte hitta värden %s. Kontrollera namnet och försök igen.\n"
+    IDS_PINGING_ADDRESS "\nPingar %s "
+    IDS_PINGING_HOSTNAME "\nPingar %s [%s] "
+    IDS_SOURCE_ADDRESS "från %s %s"
+    IDS_PING_SIZE "med %lu byte data:\n\n"
+    IDS_REPLY_FROM "Svar från %s: "
+    IDS_REPLY_BYTES "byte=%d "
+    IDS_REPLY_TIME_MS "tid=%lums "
+    IDS_REPLY_TIME_0MS "tid<1ms "
+    IDS_REPLY_TTL "TTL=%d\n"
+    IDS_REPLY_STATUS "Ekosvaret gav status %lu.\n"
+    IDS_DEST_HOST_UNREACHABLE "Målvärden kan inte nås.\n"
+    IDS_DEST_NET_UNREACHABLE "Målnätverket kan inte nås.\n"
+    IDS_REQUEST_TIMED_OUT "Tidsgränsen för begäran överskreds.\n"
+    IDS_TTL_EXPIRED "TTL löpte ut under överföringen.\n"
+    IDS_TRANSMIT_FAILED "PING: överföringen misslyckades. (Fel %u)\n"
+
+    IDS_STATISTICS "\n\
+Pingstatistik för %s:\n\
+    Paket: Skickade = %d, Mottagna = %d, Förlorade = %d (%d %% förlust),\n"
+
+    IDS_APPROXIMATE_RTT "Ungefärliga tur- och returtider i millisekunder:\n\
+    Minsta = %lums, Största = %lums, Genomsnitt = %lums\n"
+
+    IDS_WINSOCK_FAIL "Kunde inte initiera WinSock: %i\n"
+END
