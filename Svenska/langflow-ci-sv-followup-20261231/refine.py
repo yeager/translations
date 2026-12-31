@@ -14,6 +14,21 @@ for item in ledger:
     item['target']=target
     item['method']='terminology' if src in terms else item['method']
     draft[item['key']]=target
+overrides=dict(line.split('|',1) for line in (r/'context-overrides.tsv').read_text().splitlines() if line)
+bykey={item['key']:item for item in ledger}
+for key,target in overrides.items():
+    item=bykey[key]
+    if sorted(re.findall(r'{{.*?}}',item['source']))!=sorted(re.findall(r'{{.*?}}',target)):
+        raise ValueError(key)
+    item['target']=target
+    item['method']='context'
+    draft[key]=target
+for item in ledger:
+    if item['key'].startswith('triggers.provider.') and item['source'] in ['Google','Microsoft']:
+        item['target']=item['source']
+        item['method']='context'
+        draft[item['key']]=item['source']
+(r/'review-ledger.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')
 draft.update(json.loads((r/'existing-fixes.json').read_text()))
 (r/'sv-refined.json').write_text(json.dumps(draft,ensure_ascii=False,indent=2)+'\n')
 (r/'review-ledger.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')

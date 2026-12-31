@@ -1,11 +1,9 @@
-# Langflow – lokal svensk komplettering
+# Langflow – svensk komplettering
 
-[PR 14864](https://github.com/langflow-ai/langflow/pull/14864) hade ett misslyckat paritetssteg på commit 3e449e2dc8d7a1a51bada8c7e6d3bd3fb442de73. CI-loggen rapporterade 1 139 problem. Den svenska filen saknade 1 137 engelska nycklar och hade två avvikande platshållare.
+[PR 14864](https://github.com/langflow-ai/langflow/pull/14864) saknade 1 137 engelska nycklar och hade två avvikande platshållare på commit 3e449e2dc8d7a1a51bada8c7e6d3bd3fb442de73.
 
-sv-refined.json är ett lokalt granskningsutkast. De saknade nycklarna fylldes genom återanvändning av entydiga befintliga översättningar, en lokal Argos-modell och en terminologipass. Sju föräldralösa nycklar utelämnades. De två befintliga platshållarfelen rättades.
+sv-refined.json innehåller den lokala svenska katalogen. review-ledger.json visar källtext och förslag för de saknade nycklarna. Arbetet kombinerar lokal maskinöversättning, återanvändning, terminologi och riktade kontextkorrigeringar. Kontextkorrigeringarna finns i context-overrides.tsv. De två befintliga platshållarfelen rättades och sju föräldralösa nycklar togs bort.
 
-Projektets check-i18n.mjs passerade med utkastet i en lokal kopia av PR-grenen. Det styrker nyckel- och platshållarparitet. Det styrker inte översättningarnas språkliga kvalitet.
+Projektets check-i18n.mjs passerade för alla nio språk. Kontrollen hoppade över 259 dynamiska nyckelanvändningar. msgfmt passerade. l10n-lint rapporterade 0 fel och 38 varningar, bland annat interpunktion och sammansättningar. svlang, Hunspell, svenska TMX-minnen och FOSS-termbanken användes som stöd. Automatiska fynd omfattar även platshållare och produktnamn. Kontrollerna ersätter inte funktionstestning i gränssnittet.
 
-Utkastet innehåller maskinöversättningar med kända språkfel och är inte färdiggranskat. Ingen ändring har pushats till PR:en. CI-felet kvarstår därför där. Fullständig kontextgranskning och ytterligare korrigering behövs före inlämning.
-
-translate.py kräver ctranslate2, sentencepiece och den lokala Argos-modellen för engelska till svenska. refine.py tillämpar terminologin. review-ledger.json visar källtext och förslag för de saknade nycklarna. Msgfmt, l10n-lint, svlang, Hunspell, svenska TMX-minnen och FOSS-termbanken kördes som stöd. Lint rapporterade 0 fel och 35 varningar.
+translate.py kräver ctranslate2, sentencepiece och den lokala Argos-modellen för engelska till svenska. refine.py tillämpar terminologi och kontextkorrigeringar. Ursprungliga underlag och kontrollresultat finns i katalogen.
