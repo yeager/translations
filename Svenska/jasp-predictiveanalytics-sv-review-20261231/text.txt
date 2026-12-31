@@ -1,0 +1,41 @@
+Felaktiga indatakolumner
+<p style="color:tomato;"><b>Varning!</b></p>
+<p>Gränsen för andelen mätvärden utanför styrgränserna, %1$.2f, överskrids första gången vid steg %2$i under skattningsperioden. Då skattas i genomsnitt %3$.2f mätvärden ligga utanför styrgränserna, med en nedre gräns på %4$.2f och en övre gräns på %5$.2f.</p>
+<p>Ingen varning. Gränsen %1$.2f överskrids inte under skattningsperioden.</p>
+<p style="color:tomato;"><b>Varning!</b></p>
+<p>Gränsen för andelen mätvärden utanför styrgränserna, %1$.2f, överskrids första gången %2$i steg in i prediktionsperioden. Då predikteras i genomsnitt %3$.2f mätvärden ligga utanför styrgränserna, med en nedre gräns på %4$.2f och en övre gräns på %5$.2f.</p>
+<p>Ingen varning. Gränsen %1$.2f överskrids inte under prediktionsperioden.</p>
+”Tid” måste ha ett datumformat (t.ex. yyyy-mm-dd hh:mm:ss eller yyyy-mm-dd)
+När ”Kovariater” eller ”Faktorer” anges måste de också finnas för den framtida prediktionsperioden. Ange variabeln ”Ta med i träningen”, där värdet 1 anger att perioden ska användas för träning och utvärdering och värdet 0 att den ska användas för prediktion. Utfallsvariabelns värden får saknas under prediktionsperioden. Du kan också ta bort kovariaterna och välja den tidsperiod som ska predikteras under ”Framtida prediktion” → ”Regelbundna tidssteg”. Då utökas datamängden automatiskt framåt i tiden enligt dina inställningar.
+Om du bara vill kontrollera hur väl prediktionerna fungerar på historiska data kan du välja ”Ingen prognos – endast utvärdering”
+Den angivna variabeln ”Ta med i träningen” består inte av en obruten följd av ettor (1) följd av en obruten följd av nollor (0).
+Detta krävs eftersom modulen utvärderar prognoser på historiska data för att göra framtida prediktioner utanför träningsmaterialet. Eftersom tidsseriedata är beroende över tid kan ettorna och nollorna i ”Ta med i träningen” inte fördelas slumpmässigt.
+Ange en annan variabel för ”Ta med i träningen” eller välj att bara utvärdera prognoser eller göra prediktioner med regelbundna tidssteg.
+Grundläggande styrdiagram
+Autokorrelationsdiagram
+Histogram
+Medelvärde
+Standardavvikelse
+Minimum
+Maximum
+Giltiga
+Procent
+Genomsnittlig avvikelse
+För lite träningsdata! Variabeln ”Ta med i träningen” anger vilka observationer som ska användas för träning och utvärdering genom att ge dem värdet 1. De valda observationerna räcker inte för angivna tränings- och prediktionsfönster. Ange en variabel för ”Ta med i träningen” som omfattar fler träningsobservationer eller minska tränings- och prediktionsfönstren.
+Träningsfönstret är kortare än antalet laggar som valts under ”Konstruktion av prediktorer”. Därför går det inte att beräkna alla värden för den laggade utfallsvariabeln: träningsmaterialet är för litet. Öka träningsfönstret eller minska antalet laggar.
+Kör modeller
+Ett försök gjordes att anpassa prediktionsmodellen %s, men modellen kräver att utfallsvariabelns varians är större än noll. Öka träningsfönstret eller välj en annan prediktionsmodell.
+CRPS
+DSS
+Logaritmiskt poängmått
+Täckning
+Systematiskt fel
+PIT
+MAE
+RMSE
+R%s
+Det går inte att träna modeller för framtida prediktion. Träningsmaterialet innehåller enbart saknade värden eller har variansen noll, vilket omöjliggör prediktion. Ange bättre data eller ändra träningsfönstret för framtida prediktion.
+Tränar modeller för framtida prediktion
+Du har utökat tidsserien med regelbundna tidssteg. Kontrollera att tidsavstånden i träningsmaterialet stämmer med det angivna antalet perioder och den valda tidsenheten.
+Varning! Enligt prediktionen överskrider processen tröskeln för sannolikheten att hamna utanför styrgränserna för första gången vid tidpunkten %1s.
+Ingen varning. Enligt prediktionen överskrider processen inte tröskeln för sannolikheten att hamna utanför styrgränserna. Den högsta sannolikheten att hamna utanför styrgränserna är %.2f%%
