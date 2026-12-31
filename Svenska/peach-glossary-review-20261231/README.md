@@ -1,5 +1,3 @@
-# Peach glossary proposals
+# Peach Swedish glossary review
 
-185 Chinese glossary concepts were retrieved through the Weblate unit API and given local Swedish proposals. The API returned empty target arrays despite reporting the units as translated. The proposals have not been submitted to the shared TBX glossary.
-
-The CSV preserves unit IDs and duplicate source terms. Context-dependent terms require confirmation against their UI usage. Format, spelling, language, terminology and translation-memory checks were run. These tools do not verify Chinese semantic equivalence.
+185 terms were drafted against the pinned source glossary and English reference. The source and context are recorded in the manifest. Automated checks ran locally. The glossary entries are read-only on Weblate (state 100); both whole-file imports skipped all 185 and a direct edit returned HTTP 403. No glossary translations were saved online. The draft requires maintainer action to unlock or update the source glossary. The terminology and translation-memory matches are advisory and do not establish semantic correctness.
