@@ -1,7 +1,7 @@
-# Peach – granskning av avatarbeskrivning
+# Peach – svenska språkgranskningar
 
-Lokalt förslag till förbättrad svenska i `harvest_social_avatars.description`. Hela utvecklarkatalogen finns i dev-staged.po. Ändringen förtydligar bildurvalet och markerar tekniska namn och flaggor som kod.
+Två lokala korrigeringar väntar på Weblates anropsgräns. Avatarbeskrivningen förtydligar bildurval och kodmarkeringar. Inställningsetiketten ”Studior och varumärken” återger båda kategorierna i den kinesiska källtexten.
 
-Kontrollerade hela PO-filen med msgfmt och den ändrade posten med l10n-lint, svlang, Hunspell, svensk FOSS-terminologi och 15 svenska översättningsminnen. Lint rapporterade inga fel eller varningar för ändringen.
+Hela svenska kataloger finns i dev-staged.po och settings-staged.po. Msgfmt kördes på båda filerna. De ändrade posterna kontrollerades med l10n-lint, svlang, Hunspell, svensk FOSS-terminologi och 15 svenska översättningsminnen.
 
-Ändringen är ännu inte uppladdad. Weblate nådde sin anropsgräns. Före uppladdning måste den aktuella filen hämtas och ändringen jämföras med det dåvarande värdet.
+Ett aktivt användartimerjobb ska hämta aktuella kataloger och jämföra de gamla värdena före uppladdning. Inget har skickats i denna omgång ännu. Efter verifierad uppladdning uppdateras arkivet med de inskickade filerna och submission.json.
