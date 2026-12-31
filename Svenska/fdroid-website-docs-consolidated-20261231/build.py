@@ -4,6 +4,13 @@ d=Path(__file__).parent
 base=polib.pofile(str(d.parent/'fdroid-website-docs-sv-review/base.po'))
 p=polib.pofile(str(d.parent/'fdroid-format-corrections-review-20261231/website-docs.sv.po'))
 assert len(base)==len(p)
+for old,new in [
+ ('Det förinstallerade startskärmsappen','Den förinstallerade startskärmsappen'),
+ ('hämta ett annat','hämta en annan'),
+]:
+ assert old in p[949].msgstr
+ p[949].msgstr=p[949].msgstr.replace(old,new)
+
 delta=polib.POFile();delta.metadata=p.metadata
 changes=[]
 for i,(a,b) in enumerate(zip(base,p,strict=True)):
