@@ -1,0 +1,9 @@
+[Unit]
+Description=Reconcile reviewed live Swedish DDTP text against signed indexes
+After=ddtp-archive-index.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_reconcile_existing_live.py --apply
+Nice=10
