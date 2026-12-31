@@ -1,0 +1,22 @@
+import json
+import textwrap
+from pathlib import Path
+from ddtp_send_parallel import validate
+from ddtp_queue_correct_worker import sha
+from ddtp_structure_gate import structure_issues
+from ddtp_advisory_triage import triage
+from ddtp_surface_language import issues
+
+root = Path(__file__).resolve().parent
+reviews = {'python3-pysuez': ('Bibliotek för att hämta vattenförbrukningsdata från ett Suez-konto', 'Biblioteket hämtar vattenförbrukningsdata från användarens Suez-konto på webbplatsen Tout Sur Mon Eau. Det ger tillgång till daglig förbrukning för innevarande och föregående månad, månadsförbrukning för de senaste 26 månaderna, den högsta månadsförbrukningen och total förbrukning för innevarande och tidigare år. Vattenmätarens ID finns på användarkontot och behövs för att hämta uppgifterna.'), 'python3-pyswitchbee': ('Styr SwitchBee-enheter för smarta hem via ett lokalt nätverk', 'Biblioteket kommunicerar med SwitchBee-enheter för smarta hem via ett lokalt nätverk. Det hanterar enheter som strömbrytare, jalusier, lampor och termostater. Användare kan bland annat justera dimmern, ändra jalusiernas läge och hantera tidsstyrda strömbrytare.'), 'python3-pytouchlinesl': ('Bibliotek för Roths styrsystem TouchlineSL', 'Biblioteket fungerar som klient för Roths styrsystem TouchlineSL, som hanterar golvvärme, kylning och radiatorer. Användare kan autentisera sig med sitt Roth TouchlineSL-konto för att hämta en lista över tillhörande moduler och hantera värmezoner. Det går att hämta uppgifter om enskilda zoner och gemensamma värmescheman, ange konstanta måltemperaturer och tilldela zoner till särskilda scheman. En enda slutpunkt hämtar data för alla zoner som är kopplade till en modul och cachelagrar resultaten för att förbättra effektiviteten. Det minskar antalet upprepade API-anrop när användare till exempel ställer in temperaturer eller tilldelar scheman.'), 'python3-pytraccar': ('Python-bibliotek för kommunikation med en Traccar-server via HTTP', 'Biblioteket kommunicerar med en Traccar-server och gör det möjligt att hämta och övervaka GPS-spårningsdata för enheter som stöds. Via serverns API hämtar det bland annat enheternas positioner, rörelsestatus, hastighet, geostakethändelser, batterinivå och annan telemetri från konfigurerade spårare. Det kan också hämta händelsedata, inklusive passager över geostaket, larm och statusuppdateringar för varje registrerad enhet. Biblioteket fungerar med en mängd GPS-kompatibla enheter som stöder Traccar och ger tillgång till bland annat enhetsidentifierare, rörelsestatus, adressinformation, höjd och Wi-Fi-relaterade attribut när de finns tillgängliga.'), 'python3-pytrafikverket': ('Hämta data från Trafikverkets API', 'Biblioteket ger ett gränssnitt till Trafikverkets API och låter användare komma åt olika datamängder från Trafikverket. Det kan hämta väderinformation från väderstationer, uppgifter om tågstationer, tågtidtabeller, färjerutter och annan transportrelaterad information.'), 'python3-pytrydan': ('Bibliotek för kommunikation med V2C Trydan EVSE', 'Biblioteket ger ett gränssnitt till V2C Trydan, laddutrustning för elfordon (EVSE), och gör det möjligt att styra dess funktioner. Det kommunicerar med Trydan-enheten för att hämta statusuppdateringar och telemetridata som aktuell laddningseffekt, överförd energi och laddningssessionens längd. Biblioteket kan också pausa laddningssessioner, justera strömstyrkan och övervaka hushållets energiförbrukning via strömtänger när sådana finns tillgängliga.')}
+source = json.loads((root.parent / "DDTP-review-workbench-local-072.json").read_text())
+rows = []
+for name, (short, long) in reviews.items():
+    meta = next(r for r in source if r["package"] == name)
+    assert sha(meta["original_short"], meta["original_long"]) == meta["source_sha256"]
+    row = {k: meta[k] for k in ("package", "description_id", "description_md5", "popcon_rank", "original_short", "original_long", "source_sha256")}
+    row.update(candidate_short=short, candidate_long=textwrap.fill(long, 79, initial_indent=" ", subsequent_indent=" ", break_long_words=False, break_on_hyphens=False), language_checked=True, live_source_checked=True, second_pass_checked=False, approved=False, submitted=False)
+    validate(row)
+    print(name, "structure", structure_issues(row["original_long"], row["candidate_long"]), "triage", triage(row)["issues"], "surface", issues(row))
+    rows.append(row)
+(root / "draft.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
