@@ -1,0 +1,12 @@
+[Unit]
+Description=Continue documented automated DDTP review for %i
+
+[Timer]
+OnBootSec=12min
+OnUnitInactiveSec=10min
+RandomizedDelaySec=30
+Persistent=true
+Unit=ddtp-documented-ordered-review@%i.service
+
+[Install]
+WantedBy=timers.target
