@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'iwidgets4':('[incr Widgets] Tk-baserad komponentkollektion – körningsfiler',
+ wrap('[incr Widgets] (eller iwidgets) är en objektorienterad uppsättning "mega-widgets", en samling gränssnittskomponenter på hög nivå baserad på den populära Tk-verktygslådan och det objektorienterade ramverket itcl/itk. Iwidgets innehåller över 50 färdiga megakomponenter, däribland calendar, canvasprintdialog, combobox, fileselectiondialog, hyperhelp, notebook, radiobox och spinner.')),
+'kernel-wedge':('Byggverktyg för udeb-paket för Debian-Installer',
+ wrap('kernel-wedge delar ut udeb-paket från en deb-fil med en kärnavbild. Udeb-paketen används av Debian-Installer.')),
+'kupfer':('Snabb och resurssnål programstartare för skrivbordet',
+ wrap('Kupfer är en programstartare i stil med Quicksilver eller GNOME Do. Den kan söka och bläddra bland dina filer och snabbare starta önskade program och objekt du behöver.')+P+wrap('Kupfer är skrivet i Python 3 och har en flexibel arkitektur med insticksmoduler för att utöka funktionerna.')),
+'libclipboard-perl':('Modul för att använda X-urval (urklipp) från Perl',
+ wrap('Clipboard är en modul för att komma åt urklipp i X. Den tillhandahåller funktionerna copy() och paste() och använder xclip(1) internt.')+P+wrap('Dessutom innehåller paketet några skript för att arbeta med urklipp:')+P+bullets(['clipaccumulate','clipbrowse','clipedit','clipfilter','clipjoin'])+P+wrap('Modulen Clipboard::WaylandClipboard stöder Wayland genom att använda wl-copy(1) och läses in om WAYLAND_DISPLAY är satt och wl-copy är tillgängligt.')),
+'libcxxtools10':('Bibliotek med fristående men användbara C++-klasser',
+ wrap('cxxtools innehåller en argumenttolk, en base-64-kodare och -avkodare, ett C++-gränssnitt till iconv, md5-stream för enkel MD5-beräkning, trådklasser, socketklasser, en dynamisk undantagssäker buffert, ett omslag för dlopen/dlsym, en poolmall (till exempel för en anslutningspool i ett flertrådat program), query_params samt en klass för enkel tolkning av CGI-parametrar (GET och POST) i ett CGI-program.')),
+'libhkl5':('Bibliotek för beräkningar och styrning av diffraktometrar',
+ wrap('Biblioteket hkl är ett ramverk för diffraktionsberäkningar och styrning av diffraktometrar som används flitigt vid synkrotronen SOLEIL. Det stöder flera diffraktometergeometrier, däribland eulersk 4-cirkel, eulersk 6-cirkel, kappa 4-cirkel, kappa 6-cirkel och z-axelgeometri. För var och en tillhandahåller det flera numeriskt beräknade lägen, till exempel bisektor och konstant psi.')+P+wrap('Det här paketet tillhandahåller körningsbiblioteket hkl.')),
+'liblocale-po-perl':('Perlmodul för att hantera .po-poster från GNU gettext',
+ wrap('Locale::PO tillhandahåller metoder för att hantera objekt som representerar poster i en gettext-po-fil (översatta och oöversatta strängar med tillhörande kommentarer). Det kan läsa in och spara kompletta po-filer.')),
+'libmediawiki-api-perl':('Perl-gränssnitt till MediaWiki-API:et',
+ wrap('MediaWiki::API är en Perlmodul som tillhandahåller ett gränssnitt till MediaWiki-API:et (se <URL:http://www.mediawiki.org/wiki/API>), vilket gör det möjligt att skapa skript som automatiserar redigering och hämtning av data från MediaWiki-baserade webbplatser som Wikipedia.')),
+'libpam-script':('PAM-modul som kan köra ett skript',
+ wrap('Den här modulen låter dig köra skript vid auktorisering, lösenordsändringar och sessioner. Det är mycket användbart om ditt nuvarande säkerhetsprogram saknar PAM-stöd men kan nås med Perl eller andra skript.')),
+'libpe1t64':('Bibliotek för att läsa Windows PE-filer',
+ wrap('Paketet libpe1t64 tillhandahåller ett delat bibliotek som kan läsa 32- och 64-bitars PE-filer. Tredjepartsprogram är beroende av paketet för att läsa innehållet i PE-filer.')+P+wrap('Det här biblioteket ingår i readpe.')),
+'libraw-bin':('Bibliotek för avkodning av råbilder (verktyg)',
+ wrap('LibRaw är ett bibliotek för att läsa RAW-filer från digitala stillbildskameror (CRW/CR2, NEF, RAF, DNG och andra).')+P+wrap('Det här paketet innehåller några verktyg för att hantera RAW-filer.')),
+'libsereal-perl':('Snabbt och kompakt omslag för binär serialisering och deserialisering',
+ wrap('Sereal är ett effektivt och funktionsrikt binärt serialiseringsprotokoll med kompakt utdata. Perl-kodaren är implementerad som modulen Sereal::Encoder och avkodaren som Sereal::Decoder. De distribueras separat, i Debian som libsereal-decoder-perl och libsereal-encoder-perl.')+P+wrap('Den här Sereal-modulen är ett mycket tunt omslag kring både Sereal::Encoder och Sereal::Decoder. Den beror på och läser in båda. Om du använder både kodaren och avkodaren räcker det att bero på en viss version av Sereal för att få de senaste utgivna versionerna av Sereal::Encoder och Sereal::Decoder.')),
+}
