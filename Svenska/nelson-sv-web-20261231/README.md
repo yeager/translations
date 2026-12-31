@@ -23,3 +23,5 @@ Ytterligare 81 valideringsmeddelanden har översatts med stöd av källtexterna.
 Ytterligare 69 felmeddelanden om otillåtna och ej stödda operationer har översatts.
 
 Ytterligare 61 feltexter har översatts. Inbäddade radbrytningar i källtexterna hanteras även i terminologilistan.
+
+Ytterligare 56 texter om ogiltiga argument, odefinierade funktioner och byggkonfiguration har översatts.
