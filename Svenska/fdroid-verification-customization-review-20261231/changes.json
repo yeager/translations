@@ -1,0 +1,56 @@
+[
+  {
+    "index": 1987,
+    "source": "The idea of a [verification server](https://verification.f-droid.org)  is to automatically reproduce official releases published by f-droid.org (or any other server).  Another name for this is a [rebuilder](https://reproducible-builds.org/tools/#rebuilder-backends).  This process ensures that everything in the release APK came from the source code, and nothing was inserted or included during the build process.  This is also useful for verifying that the build process is not including proprietary libraries.",
+    "before": "Syftet med en [verifieringsserver](https://verification.f-droid.org) är att automatiskt reproducera officiella utgåvor som publicerats av f-droid.org eller någon annan server. Den kallas också en [ombyggare](https://reproducible-builds.org/tools/#rebuilder-backends). Processen säkerställer att allt i utgåvans APK-fil kommer från källkoden och att inget har lagts till under bygget. Det är också användbart för att kontrollera att byggprocessen inte inkluderar proprietära bibliotek.",
+    "after": "Syftet med en [verifieringsserver](https://verification.f-droid.org) är att automatiskt reproducera officiella utgåvor som publicerats av f-droid.org eller någon annan server. Den kallas också en [tjänst för ombyggen](https://reproducible-builds.org/tools/#rebuilder-backends). Processen säkerställer att allt i utgåvans APK-fil kommer från källkoden och att inget har lagts till under bygget. Det är också användbart för att kontrollera att byggprocessen inte inkluderar proprietära bibliotek."
+  },
+  {
+    "index": 1988,
+    "source": "The ultimate goal is a simple installation that any third party can make, that will continuously check for new published packages, make its own builds, and confirm that the binaries match exactly. There are many issues to resolve to get to this final destination, but the basic concept is already tested and working. (see the 'fdroid verify' command).",
+    "before": "Slutmålet är en enkel installation som vem som helst kan göra och som kontinuerligt kontrollerar nya publicerade paket, bygger dem själv och bekräftar att binärfilerna stämmer exakt. Många problem återstår att lösa innan vi når dit, men grundidén har redan testats och fungerar. Se kommandot `fdroid verify`.",
+    "after": "Slutmålet är en lösning som vem som helst enkelt kan installera och som kontinuerligt kontrollerar nya publicerade paket, bygger dem själv och bekräftar att binärfilerna stämmer exakt. Många problem återstår att lösa innan vi når dit, men grundidén har redan testats och fungerar. Se kommandot `fdroid verify`."
+  },
+  {
+    "index": 1993,
+    "source": "The verification server is managed via an [Ansible Playbook](https://gitlab.com/fdroid/fdroid-verification-server) which is installed on a server running Debian/stable that is configured to run containers with rootless Podman. This is what runs <https://verification.f-droid.org>, but it is still pretty raw, so expect some tinkering.  We welcome contributions.  It is a goal that this setup become generic enough that the maintainer of any F-Droid compatible repository can use this setup as a rebuilder.",
+    "before": "Verifieringsservern hanteras med en [Ansible-körbok](https://gitlab.com/fdroid/fdroid-verification-server) som installeras på en server med Debian stable och som är konfigurerad för att köra containrar med Podman utan root. Det är den som driver <https://verification.f-droid.org>, men lösningen är fortfarande ganska rå, så räkna med en del justeringar. Vi välkomnar bidrag. Målet är att konfigurationen ska bli tillräckligt generell för att underhållare av alla F-Droid-kompatibla förråd ska kunna använda den för ombyggen.",
+    "after": "Verifieringsservern hanteras med en [Ansible-körbok](https://gitlab.com/fdroid/fdroid-verification-server) som installeras på en server med stabila Debian, konfigurerad för att köra containrar med Podman utan root. Det är den som driver <https://verification.f-droid.org>, men lösningen är fortfarande ganska rå, så räkna med en del justeringar. Vi välkomnar bidrag. Målet är att konfigurationen ska bli tillräckligt generell för att underhållare av alla F-Droid-kompatibla förråd ska kunna använda den för ombyggen."
+  },
+  {
+    "index": 1995,
+    "source": "Some details on this can be found in our documentation at [Release Channels and Signing Keys](../Release_Channels_and_Signing_Keys). To make it easier to understand for non-devs, here are the steps in short:",
+    "before": "Du hittar fler detaljer i dokumentationen om [utgåvekanaler och signeringsnycklar](../Release_Channels_and_Signing_Keys). För att göra det lättare att förstå för den som inte är utvecklare följer här stegen i korthet",
+    "after": "Du hittar fler detaljer i dokumentationen om [utgivningskanaler och signeringsnycklar](../Release_Channels_and_Signing_Keys). För att göra det lättare att förstå för den som inte är utvecklare följer här stegen i korthet"
+  },
+  {
+    "index": 2006,
+    "source": "Whitelabel Builds",
+    "before": "Ommärkta byggen",
+    "after": "Varumärkesanpassade byggen"
+  },
+  {
+    "index": 2008,
+    "source": "F-Droid can be rebranded and embedded in Android ROMs, building upon F-Droid as the \"white-label\" version. This is a basic introduction for how to do that. For this, [\"_gradle_ flavors\"](https://developer.android.com/studio/build/build-variants.html)  are used for building rebranded, configured versions of F-Droid.",
+    "before": "F-Droid kan märkas om och byggas in i Android-ROM:ar som en anpassad version. Det här är en grundläggande introduktion till hur du gör det. För att bygga ommärkta och konfigurerade versioner av F-Droid används [byggvarianter i Gradle](https://developer.android.com/studio/build/build-variants.html).",
+    "after": "F-Droid kan anpassas till ett annat varumärke och byggas in i Android-ROM:ar som en anpassad version. Det här är en grundläggande introduktion till hur du gör det. För att bygga ommärkta och konfigurerade versioner av F-Droid används [byggvarianter i Gradle](https://developer.android.com/studio/build/build-variants.html)."
+  },
+  {
+    "index": 2015,
+    "source": "Assets: _app/src/mycompany/assets_",
+    "before": "Tillgångar: _app/src/mycompany/assets_",
+    "after": "Resursfiler: _app/src/mycompany/assets_"
+  },
+  {
+    "index": 2026,
+    "source": "The old method of adding repositories using an XML file will not work in F-Droid 2.0. We suggest to ship both, the JSON and the XML file as soon as possible until F-Droid 2.0 has stabilized.",
+    "before": "Den gamla metoden för att lägga till förråd med en XML-fil fungerar inte i F-Droid 2.0. Vi rekommenderar att du skickar med både JSON- och XML-filen så snart som möjligt. Skicka med båda tills F-Droid 2.0 har stabiliserats.",
+    "after": "Den gamla metoden för att lägga till förråd med en XML-fil fungerar inte i F-Droid 2.0. Vi rekommenderar att du skickar med både JSON- och XML-filen så snart som möjligt. Skicka med båda filerna tills F-Droid 2.0 har stabiliserats."
+  },
+  {
+    "index": 2028,
+    "source": "F-Droid itself already has two flavors built-in: _basic_ and _full_.  _full_ is the app known as _F-Droid_, while _basic_ is the most minimal possible version of the app that still provides the core app store functionality.  Since those are in a separate _flavorDimension_, the added customizations will apply to both.  Choosing which one to build is done by specifying the \"Build Variant\" in Android Studio, and the _gradle_ target, .e.g `./gradlew assembleMycompanyFullDebug`.",
+    "before": "F-Droid har redan två inbyggda varianter, _basic_ och _full_. _full_ är appen som kallas _F-Droid_, medan _basic_ är den minsta möjliga versionen som fortfarande har appbutikens kärnfunktioner. Eftersom de ligger i en separat _flavorDimension_ gäller anpassningarna för båda. Välj vilken du vill bygga genom att ange ”Build Variant” i Android Studio och målet i _gradle_, exempelvis `./gradlew assembleMycompanyFullDebug`.",
+    "after": "F-Droid har redan två inbyggda varianter, _basic_ och _full_. _full_ är appen som kallas _F-Droid_, medan _basic_ är den minsta möjliga versionen som fortfarande har appbutikens kärnfunktioner. Eftersom de ligger i en separat _flavorDimension_ gäller anpassningarna för båda. Välj vilken du vill bygga genom att ange ”Build Variant” i Android Studio och målet för _gradle_, exempelvis `./gradlew assembleMycompanyFullDebug`."
+  }
+]
