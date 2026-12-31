@@ -45,3 +45,5 @@ Ytterligare 90 poster har kompletterats, inklusive numeriska felkoder och filfil
 Ytterligare 90 poster har kompletterats. Antalet ännu ogranskade poster är 633. Formatkontrollen skiljer nu procenttal från printf-format.
 
 Ytterligare 175 poster har kompletterats. Antalet ännu ogranskade poster är 458.
+
+Ytterligare 175 poster har kompletterats. Antalet ännu ogranskade poster är 457.
