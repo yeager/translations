@@ -1,0 +1,56 @@
+[
+  {
+    "index": 1850,
+    "source": "First, the source code is cloned from the `Repo`. Then the `commit` is checkout. The work directory is set to `app`. Before build, the scanner runs on the source code and binary files in the paths defined in `scandelete` is removed. Then _fdroidserver_ runs Gradle command to build the app:",
+    "before": "Först klonas källkoden från `Repo`. Sedan hämtas den angivna incheckningen `commit`. Arbetskatalogen sätts till `app`. Före bygget körs skannern på källkoden och binärfilerna på sökvägarna i `scandelete` tas bort. Därefter kör _fdroidserver_ ett Gradle-kommando för att bygga appen:",
+    "after": "Först klonas källkoden från `Repo`. Sedan checkas den angivna revisionen `commit` ut. Arbetskatalogen sätts till `app`. Före bygget körs skannern på källkoden och binärfilerna på sökvägarna i `scandelete` tas bort. Därefter kör _fdroidserver_ ett Gradle-kommando för att bygga appen:"
+  },
+  {
+    "index": 1892,
+    "source": "If any command, such as `fdroid readmeta`, returns an error, edit _~/fdroiddata/metadata/com.example.yml_ accordingly and try running the command again. After a successful build, exit the container, commit your metadata file with a `New App` label, and push it to your fork:",
+    "before": "Om något kommando, exempelvis `fdroid readmeta`, ger ett fel rättar du _~/fdroiddata/metadata/com.example.yml_ och försöker köra kommandot igen. När bygget lyckats lämnar du containern, checkar in metadatafilen med etiketten `New App` och skickar den till din förgrening:",
+    "after": "Om något kommando, exempelvis `fdroid readmeta`, ger ett fel rättar du _~/fdroiddata/metadata/com.example.yml_ och försöker köra kommandot igen. När bygget lyckats lämnar du containern, checkar in metadatafilen med meddelandet `New App` och skickar den till din förgrening:"
+  },
+  {
+    "index": 1898,
+    "source": "Once the inclusion proposal is filed, the application will enter a reviewing process where F-Droid staff look into the applications source code and determine whether it fits for inclusion (and when it's not, determine all necessary steps to make it so).",
+    "before": "När förslaget om inkludering har skickats in går appen igenom en granskning där F-Droids personal undersöker källkoden och avgör om appen passar för inkludering. Om den inte gör det avgör de vilka steg som behövs för att den ska passa.",
+    "after": "När förslaget om inkludering har skickats in går appen igenom en granskning där F-Droids personal undersöker källkoden och avgör om appen uppfyller kraven för att tas med. Om den inte gör det avgör de vilka steg som behövs för att uppfylla kraven."
+  },
+  {
+    "index": 1901,
+    "source": "They will go to your source code repository, and look for copyright notices in license files, including _README_, to check that the proposed application is released under a [recognized Free Software and/or OSI license(s)](https://spdx.org/licenses/).",
+    "before": "De går till ditt källkodsförråd och letar efter upphovsrättsmeddelanden i licensfiler, inklusive _README_, för att kontrollera att appen ges ut under en [erkänd licens för fri programvara eller OSI-licens](https://spdx.org/licenses/).",
+    "after": "De går till ditt källkodsförråd och letar efter upphovsrättsmeddelanden i licensfiler, inklusive _README_, för att kontrollera att appen ges ut under en [erkänd licens för fri programvara eller OSI-godkänd licens](https://spdx.org/licenses/)."
+  },
+  {
+    "index": 1905,
+    "source": "They will check if your application uses any pre-compiled libraries or binary blobs.",
+    "before": "De kontrollerar om appen använder förkompilerade bibliotek eller binärblock.",
+    "after": "De kontrollerar om appen använder förkompilerade bibliotek eller binära datablobbar."
+  },
+  {
+    "index": 1907,
+    "source": "They will skim through the source code to see if your application uses Non-Free dependencies, shows advertisements, tracks users, promotes or depends on Non-Free or non-changeable services/applications, or does anything that is harmful or otherwise undesirable for users.",
+    "before": "De ögnar igenom källkoden för att se om appen använder ofria beroenden, visar annonser, spårar användare, främjar eller är beroende av ofria eller oföränderliga tjänster eller appar, eller gör något som skadar användarna eller annars är oönskat.",
+    "after": "De ögnar igenom källkoden för att se om appen använder ofria beroenden, visar annonser, spårar användare, främjar eller är beroende av ofria eller tjänster eller appar som inte går att ändra, eller gör något som skadar användarna eller annars är oönskat."
+  },
+  {
+    "index": 1913,
+    "source": "Usually the Gitlab CI will be used, but for apps that need more resources _(storage, memory, time)_ than what the runners can offer, they might use local machines to prepare and test the metadata.",
+    "before": "Vanligtvis används GitLab CI, men för appar som kräver mer resurser _(lagring, minne, tid)_ än körarna kan erbjuda kan lokala datorer användas för att förbereda och testa metadata.",
+    "after": "Vanligtvis används GitLab CI, men för appar som kräver mer resurser _(lagring, minne, tid)_ än CI-körarna kan erbjuda kan lokala datorer användas för att förbereda och testa metadata."
+  },
+  {
+    "index": 1919,
+    "source": "After the application metadata is added to _fdroiddata_ GitLab repository, the next step is for the main F-Droid build server to fetch the applications source code and related components, build the application, and publish it on the main F-Droid repository.",
+    "before": "När appens metadata har lagts till i GitLab-förrådet _fdroiddata_ är nästa steg att F-Droids huvudbyggserver hämtar appens källkod och tillhörande komponenter, bygger appen och publicerar den i F-Droids huvudförråd.",
+    "after": "När appens metadata har lagts till i GitLab-förrådet _fdroiddata_ är nästa steg att F-Droids centrala byggserver hämtar appens källkod och tillhörande komponenter, bygger appen och publicerar den i F-Droids huvudförråd."
+  },
+  {
+    "index": 1935,
+    "source": "The official f-droid.org repository is a distribution service/platform for FOSS apps and will be called downstream in the remainder of this document.  F-Droid does not hold any rights to the apps in the official f-droid.org repository other than those granted by their respective license.  The authors/copyright holders of said apps will be called upstream in the remainder of this document.",
+    "before": "Det officiella förrådet på f-droid.org är en distributionstjänst och plattform för appar med fri och öppen källkod. I resten av dokumentet kallas det distributören. F-Droid har inga rättigheter till apparna i förrådet utöver dem som respektive licens ger. Apparnas upphovspersoner eller rättighetsinnehavare kallas i resten av dokumentet originalutvecklarna.",
+    "after": "Det officiella förrådet på f-droid.org är en distributionstjänst och plattform för appar med fri och öppen källkod. I resten av dokumentet kallas det nedströms (downstream). F-Droid har inga rättigheter till apparna i förrådet utöver dem som respektive licens ger. Apparnas upphovspersoner eller rättighetsinnehavare kallas i resten av dokumentet uppströms (upstream)."
+  }
+]
