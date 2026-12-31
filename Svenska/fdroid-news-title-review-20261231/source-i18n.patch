@@ -1,0 +1,43 @@
+diff --git a/_data/strings.json b/_data/strings.json
+index 7357016..930af8c 100644
+--- a/_data/strings.json
++++ b/_data/strings.json
+@@ -137,6 +137,7 @@
+         "translate_on_weblate": "Translate on Weblate"
+     },
+     "news": {
++        "page": "page",
+         "date_format": "%b %d, %Y",
+         "newer_posts": "← Newer Posts",
+         "older_posts": "Older Posts →",
+diff --git a/_pages/news.html b/_pages/news.html
+index 2003c41..1080431 100644
+--- a/_pages/news.html
++++ b/_pages/news.html
+@@ -1,6 +1,6 @@
+ ---
+ layout: page
+-title: News
++title: strings.navigation.news
+ permalink: /news/
+ redirect_from:
+   - /news-and-reviews/
+diff --git a/_plugins/parse-titles.rb b/_plugins/parse-titles.rb
+index 0f7f131..d37e90c 100644
+--- a/_plugins/parse-titles.rb
++++ b/_plugins/parse-titles.rb
+@@ -3,6 +3,14 @@
+ # site.data hash, then it will be translated to the matching value.
+ #
+ Jekyll::Hooks.register :site, :post_read do |site|
++  site.pages.each do |page|
++    Jekyll::ParseTitles.parse_frontmatter(page, "title")
++    if page.data["permalink"] == "/news/" && page.data["pagination"].is_a?(Hash)
++      page_word = site.data.dig("strings", "news", "page") || "page"
++      page.data["pagination"]["title"] = ":title - #{page_word} :num"
++    end
++  end
++
+   site.documents.each do |document|
+     document.data.each do |key, value|
+       Jekyll::ParseTitles.parse_frontmatter(document, key)
