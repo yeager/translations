@@ -1,0 +1,28 @@
+from ddtp_source_comparisons_446 import wrap,bullets
+P='\n .\n'
+REVIEW={
+'libdata-json-clojure':('JSON-tolk och -generator för Clojure-datastrukturer',
+ wrap('Det här paketet tillhandahåller ett Clojure-bibliotek som tolkar och genererar JSON till och från Clojure-datastrukturer. Det följer specifikationerna på http://json.org/.')),
+'libdatetime-format-flexible-perl':('Perlmodul för att omvandla strängar till DateTime-objekt',
+ wrap('DateTime::Format::Flexible är avsett att omvandla godtyckliga datum- och tidssträngar till DateTime-objekt. För närvarande kan det tolka och extrahera datuminformation från över 2500 varianter av datum- och tidssträngar.')+P+wrap('Även om den här modulen liknar DateTime::Format::Natural (se libdatetime-format-natural-perl) kan den för närvarande inte tolka mer än 2000 av de format som den modulen kan tolka.')),
+'libgraphics-colorutils-perl':('Perlmodul för färger och konvertering mellan färgrymder',
+ wrap('Graphics::ColorUtilss tillhandahåller några hjälpfunktioner för att hantera färger och konvertera mellan färgrymder.')+P+wrap('Gränssnittet har hållits enkelt så att de flesta funktionerna kan anropas direkt vid anrop till grafikbibliotek som GD och Tk eller när HTML/CSS genereras.')),
+'libhiccup-clojure':('Snabbt bibliotek för rendering av HTML i Clojure',
+ wrap('Hiccup är ett bibliotek för att representera HTML i Clojure. Det använder vektorer för att representera element och avbildningar för att representera ett elements attribut.')),
+'liblemonldap-ng-portal-perl':('Autentiseringsportalen i Lemonldap::NG',
+ wrap('Lemonldap::NG är ett komplett system för webb-SSO som kan köras med omvända proxyservrar eller direkt på programmens webbservrar. Det kan användas tillsammans med OpenID-Connect-, CAS- och SAML-system som identitets- eller tjänsteleverantör. Det kan också användas som proxy mellan dessa federationssystem.')+P+wrap('Det hanterar både autentisering och auktorisering och tillhandahåller huvuden för redovisning. Därmed kan du få fullständigt AAA-skydd. Auktoriseringar byggs genom att koppla ett reguljärt uttryck till en regel. Uttrycket tillämpas på den begärda URL:en och regeln beräknar om användaren är behörig. ')+P+wrap('Lemonldap::NG::Portal tillhandahåller autentiseringsportalen.')+P+wrap('Du kan behöva installera några av de föreslagna paketen beroende på vilka insticksmoduler du aktiverat. Till exempel behövs libgd-perl om du vill använda Captcha med mera.')),
+'libliberator-clojure':('Bibliotek för att bygga REST-baserade program',
+ wrap('Liberator är ett Clojure-bibliotek för att bygga REST-baserade program. Liberator hette tidigare compojure-rest och fick sitt nya namn i juli 2012. Det är löst baserat på webmachine och delar målen med Bishop.')),
+'libmail-pop3client-perl':('POP3-klientmodul för Perl',
+ wrap('Mail::POP3Client tillhandahåller ett objektorienterat gränssnitt till en POP3-server. Det kan användas för att skriva Perl-baserade e-postaviserare, e-postläsare eller andra program.')),
+'libmath-base-convert-perl':('Modul för mycket snabb konvertering mellan talbaser',
+ wrap('Math::Base::Convert tillhandahåller snabba funktioner och metoder för konvertering mellan godtyckliga talbaser från 2 (binär) till 65535.')+P+wrap('Modulen är skriven helt i Perl, har inga externa beroenden och är bakåtkompatibel med äldre versioner av Perl 5.')),
+'libring-json-clojure':('Ring-mellanprogram för JSON-förfrågningar och svar',
+ wrap('Det här paketet innehåller standardfunktionerna i Ring-mellanprogrammet för att hantera JSON-förfrågningar och svar.')),
+'libsemver-clojure':('Tolkning, jämförelse och hantering av semantiska versionssträngar',
+ wrap('Det här Clojure-biblioteket tillhandahåller funktioner för att tolka, jämföra och hantera semantiska versionssträngar. Avsikten är att implementera själva specifikationen, inklusive korrekta jämförelser av förhandsutgåvor och byggfält.')),
+'libshell-utils-clojure':('Gemensamma verktyg för skalkörning i Puppets Clojure-projekt',
+ wrap('Det här paketet innehåller ett bibliotek för skalkörning som är gemensamt för Puppets Clojure-projekt.')),
+'libtrapperkeeper-comidi-metrics-clojure':('Ring-mellanprogram för automatisk mätning av förfrågningar',
+ wrap('trapperkeeper-comidi-metrics är ett bibliotek som tillhandahåller Ring-mellanprogram för att automatiskt samla in mätvärden för förfrågningar till alla dina comidi HTTP-rutter.')),
+}
