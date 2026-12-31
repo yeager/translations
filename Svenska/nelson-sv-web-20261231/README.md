@@ -2,7 +2,7 @@
 
 Weblates engelska export innehåller 2 521 nycklar. Komponenten saknar svensk översättning. Källnycklarna har bevarats oförändrade i sv-refined.json.
 
-Arbetet innehåller en lokal maskinöversättning samt riktade kontextkorrigeringar för bland annat felmeddelanden och menyer. Ledger.json anger metod per post. 1 392 poster är fortfarande maskinbaserade och ogranskade. Utkastet är därför inte färdigt för publicering. Inget skickades till Weblate.
+Arbetet innehåller en lokal maskinöversättning samt riktade kontextkorrigeringar för bland annat felmeddelanden och menyer. Ledger.json anger metod per post. 1 323 poster är fortfarande maskinbaserade och ogranskade. Utkastet är därför inte färdigt för publicering. Inget skickades till Weblate.
 
 Formatmarkörer och radbrytningar jämfördes separat utan avvikelser. Msgfmt passerade. L10n-lint rapporterade noll fel och 161 varningar. Svlang, Hunspell, svenska TMX-minnen och FOSS-termbanken användes som stöd. Kontrollerna styrker inte att översättningarna är semantiskt korrekta.
 
@@ -19,3 +19,5 @@ Ytterligare 60 tekniska texter har fått kontextbaserade översättningar i tech
 Ytterligare 72 tekniska texter har lagts till i terminologi- och kontextlistan.
 
 Ytterligare 81 valideringsmeddelanden har översatts med stöd av källtexterna.
+
+Ytterligare 69 felmeddelanden om otillåtna och ej stödda operationer har översatts.
