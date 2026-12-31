@@ -1,5 +1,7 @@
-# Peach format audit
+# Peach – svensk formatgranskning
 
-Live Swedish PO exports were checked for interpolation variables, printf tokens and a limited set of HTML-like tags. The remaining four tag warnings were inspected and refer to literal code placeholders or regular-expression syntax. They are not evidence of broken HTML.
+En läsning av hela svenska kataloger i Weblate jämfördes med den engelska källan vid revision 945ae9bbcc3f6fb3a98271d8ac22a6a347497041. Inga avvikelser i de kontrollerade interpolationsuttrycken hittades i 13 183 poster. Täckningen finns i coverage.json.
 
-The glossary PO export returned HTTP 400 and was not checked. This audit does not establish semantic accuracy or validate every possible formatting syntax.
+En kompletterande lokal ögonblicksbild från de senast inskickade filerna granskades med l10n-lint, svlang, Hunspell, svensk FOSS-terminologi och 15 svenska översättningsminnen. Ögonblicksbildens ursprung anges i snapshot-sources.json och är inte en ny Weblate-export. Lint rapporterade 6 fel om radbrytningar och 1 599 varningar. För de sex posterna saknades inga kodmarkeringar i jämförelsen. Källornas styckeindelning kan skilja sig och bedömningen är inte en fullständig semantisk kontroll.
+
+Kodmarkeringarna granskades separat. En förbättring av avatarbeskrivningen finns i den separata katalogen peach-avatar-correction-20261231 och väntar på Weblates anropsgräns.
