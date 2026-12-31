@@ -1,0 +1,1 @@
+Reviewed seven apparent negation mismatches using the Chinese source and, for metadata failures, the server code. Swedish was retained. English reference wording can differ from the actual source and runtime semantics. No translations were changed.
