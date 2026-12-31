@@ -61,3 +61,5 @@ De fem korta veckodagsbeteckningarna identifierades med stöd av franska Weblate
 En ytterligare kontroll av negationer, tal, radbrytningar och kvarvarande engelska ord gjordes med semantic-audit.py. Talträffarna omfattar bland annat utskrivna svenska tal. Kandidatlistan är ett granskningsstöd.
 
 Försök att skapa svenska via Weblate API nekades med HTTP 403 (Can not create translation). Se language-creation-result.json. Ingen översättningsfil skickades. Strukturerade formatmarkörer kontrollerades med check-structured-tokens.py. Kontrollen fann inga avvikelser i de mönster som omfattas.
+
+Ytterligare 18 meddelanden om ogiltiga värden och typer har fått idiomatiska svenska formuleringar. reviewed-invalid.tsv innehåller de granskade uttrycken och refine.py tillämpar dem före den generiska mallen. Formatkontrollerna passerade utan avvikelser. L10n-lint rapporterade 0 fel och 154 varningar. Publicering återstår och språkaktiveringen nekades tidigare av Weblate.
