@@ -1,0 +1,44 @@
+[
+  {
+    "component": "server",
+    "key": "repairCenter.items.follow-evidence.summary",
+    "source_zh": "每个关注来源只留最近 3 份原始快照和条目引用的那几份，其余删除，删除后不能恢复",
+    "expected_sv": "Behåller de tre senaste råa ögonblicksbilderna per följd källa och alla som objekt fortfarande hänvisar till. Resten raderas permanent.",
+    "proposed_sv": "Behåller de tre senaste råa ögonblicksbilderna per följd källa och alla som objekt fortfarande hänvisar till. Resten raderas och kan inte återställas."
+  },
+  {
+    "component": "server",
+    "key": "errors.scrapingAccess.accountSuspended",
+    "source_zh": "{{label}} 账号被临时停用（站方判定浏览太快），{{time}} 自动恢复；停的是账号，换出口没用，Peach 先暂停向它请求",
+    "expected_sv": "{{label}} stängde tillfälligt av kontot eftersom bläddringen gick för snabbt. Spärren hävs {{time}}. Det hjälper inte att byta utgående anslutning eftersom kontot är spärrat. Peach pausar därför förfrågningar till kontot tills dess.",
+    "proposed_sv": "{{label}} stängde tillfälligt av kontot eftersom bläddringen gick för snabbt. Spärren hävs {{time}}. Det hjälper inte att byta utgående IP-adress eftersom kontot är spärrat. Peach pausar därför förfrågningar till kontot tills dess."
+  },
+  {
+    "component": "server",
+    "key": "errors.scrapingAccess.geoRestricted",
+    "source_zh": "{{label}} 不对当前出口所在的地区开放，请在代理里给它换一个它接受的地区的出口；暂停向它请求 {{minutes}} 分钟",
+    "expected_sv": "{{label}} är inte tillgänglig i regionen för din aktuella utgångspunkt. Styr trafiken via en godkänd region i proxyn. Förfrågningarna pausas i {{minutes}} minuter",
+    "proposed_sv": "{{label}} är inte tillgänglig i regionen för din utgående IP-adress. Välj en utgående anslutning i en tillåten region i proxyn. Förfrågningarna pausas i {{minutes}} minuter."
+  },
+  {
+    "component": "server",
+    "key": "errors.scrapingAccess.ipBanned",
+    "source_zh": "{{label}} 封禁了当前出口 IP，暂停向它请求一段时间，也可以在代理里给它换一个出口",
+    "expected_sv": "{{label}} har blockerat din aktuella utgående IP-adress. Förfrågningarna pausas en stund. Du kan också styra dem via en annan utgång i proxyn",
+    "proposed_sv": "{{label}} har blockerat din aktuella utgående IP-adress. Förfrågningarna pausas en stund. Du kan också välja en annan utgående anslutning i proxyn."
+  },
+  {
+    "component": "server",
+    "key": "errors.scrapingAccess.refusedNamed",
+    "source_zh": "{{label}} 拒绝了当前出口的请求，多半是请求太频繁或出口被拦；暂停约 {{minutes}} 分钟，也可以在代理里给它换一个出口",
+    "expected_sv": "{{label}} nekade förfrågningar från den aktuella utgången, troligen på grund av för många förfrågningar eller en blockerad utgång. Pausat i cirka {{minutes}} min. Du kan också välja en annan utgång i proxyn",
+    "proposed_sv": "{{label}} nekade förfrågningar från din utgående IP-adress, troligen på grund av för många förfrågningar eller en blockerad IP-adress. Förfrågningarna pausas i cirka {{minutes}} min. Du kan också välja en annan utgående anslutning i proxyn."
+  },
+  {
+    "component": "server",
+    "key": "errors.scrapingAccess.refusedCookieNamed",
+    "source_zh": "{{label}} 拒绝了请求：可能是请求太频繁、出口被拦，或贴过的 Cookie 已过期；暂停约 {{minutes}} 分钟，可以换个出口或重贴 Cookie",
+    "expected_sv": "{{label}} nekade förfrågan: för många förfrågningar, blockerad utgång eller utgången cookie. Pausat i cirka {{minutes}} min. Prova en annan utgång eller klistra in en ny cookie",
+    "proposed_sv": "{{label}} nekade förfrågan, möjligen på grund av för många förfrågningar, en blockerad utgående IP-adress eller en cookie som har löpt ut. Förfrågningarna pausas i cirka {{minutes}} min. Prova en annan utgående anslutning eller klistra in en ny cookie."
+  }
+]
