@@ -1,0 +1,895 @@
+En modell körs redan från terminalen
+En modell som startade med strata-lansering använder port {0}, så Strata öppnade på port {1} istället. Terminalens sida på port {0} frågar efter sin egen API-nyckel, och den här appen använder inte den sidan. För att ladda en modell här, stoppa terminalens en först (strata lansering --stop). Chattar och inställningar sparade på port {0} visas inte här.
+Några tidigare bilder saknas
+Bilder från tidigare meddelanden lagras inte längre i den här webbläsaren, så modellen ser dem inte i det här svaret. Fäst dem igen om de spelar någon roll.
+Använd lokala modellfiler (.strata eller .gguf)...
+Har du redan en modell som stöds på den här datorn, till exempel en kompatibel finjustering eller kvantisering? Välj den mapp som innehåller dess filer, eller en av dess .strata- eller .gguf-filer. Strata kontrollerar dem, förbereder modellen och laddar den. Ingenting kopieras eller laddas ner, och dina filer ändras aldrig.
+Mapp med modellfilerna, eller en .strata- eller .gguf-fil
+Strata kör Qwen3.8-Flash-Next, Qwen3.6-35B-A3B, HY-4 Flash och Inkling-2-Mini, och kompatibla finjusteringar och kvantiseringar av dem. Ladda ner en från Models, eller välj dess .strata- eller .gguf-filer.
+Kontrollera att mappen innehåller fullständiga .strata- eller .gguf-filer och försök sedan igen. Filen som heter under Detaljer säger vad som är fel med den.
+Specialbyggd
+Närmaste konstruktion:
+Så här listas modellen i Strata. Dina filer stannar där de är.
+Ge denna modell ett namn.
+Ta bort från Strata
+Anpassad · Inte laddad. Öppna Modeller för att ladda den.
+Lokal modellfil ·
+Välj modellens .strata- eller .gguf-fil. För en delad .gguf-modell, välj valfri skärva; Strata hittar den första och kontrollerar hela uppsättningen.
+Inga modellfiler här
+Endast mappar och .strata- eller .gguf-filer visas. LoRA-adaptrar och bildprojektorer behöver separat stöd.
+Välj en komplett textmodellfil (.strata eller .gguf).
+Ta bort den här modellen från Strata?
+Behåll modell
+Endast posten i Strata tas bort. Dina .strata- eller .gguf-filer stannar där de är och ändras inte.
+Steg {0} av {1}
+Avslutade {0}-steg
+Inspektera arbetsyta och sammanhang
+Skriv och uppdatera filer
+Verifiera i webbläsare och förhandsgranska
+Kör kommandon och kontroller
+Slå upp referenser
+Kör projektverktyg
+Ingen aktivitet för {0}s
+Läser sammanhang...
+Genererar nästa steg...
+Bara prata — kan inte läsa dina filer eller köra kommandon
+Frågar din tillåtelse innan du kör kommandon eller redigerar filer
+Läser filer och planerar steg utan att ändra något
+Läser, redigerar filer och kör kommandon automatiskt
+Hur brädet fungerar
+Unsloth GGUF · Hög noggrannhet
+GSQ-RCO GGUF · Balanserad hastighet och kvalitet
+Närmast full modell
+Balanserad kvalitet och minne
+Mindre minnesyta
+flaggskepp
+Högsta kvalitet
+Förlustfri
+1 steg
+Chattar
+Kod
+Sökväg
+Modell med endast CPU. Förfrågningar och sammanhang är anpassade till denna modell; systemmått är delade värdmätningar.
+Ta bort färdighet
+Ladda ner motorn
+Uppföljning
+Direktstyrning
+Ingen API-nyckel: alla med länken kan använda den
+Ingenting hölls från denna körning. Dina filer ändrades inte.
+Spara skicklighet
+Se alla
+Stoppa laddningen
+Adressen ändras varje gång. Stäng av streaming i din klient; svar kommer på en gång.
+Försök igen.
+Version B bevaras
+Utan en API-nyckel kan alla som hittar länken använda din modell.
+Dina filer är oförändrade. Välj den version du vill lägga i din mapp; du kan byta senare.
+Tunnel-URL
+URL för tunneltjänst
+URL för lokalt nätverk
+Cloudflare-tunnel-URL
+mall för begäran
+Hur schemalagda uppgifter fungerar
+GGUF · NVIDIA
+Hel modell
+Mindre RAM
+FP16 är exakt och använder mer minne för konversationscachen än INT8.
+Det här bygget vill ha ungefär {0} GB RAM och den här datorn har {1} GB: experterna som inte passar läses från SSD, vilket är mycket långsammare.
+Bygget med mindre RAM behöver ungefär {0} GB.
+Tänkande som standard
+Ling-3.2-Air tänker bara när en förfrågan ber om det (Thinking-menyn i en chatt gör det). På får varje begäran som inte säger något att tänka först: långsammare, bättre på svåra frågor.
+Auto: motorn laddar MTP utkastlagret endast där den snabbar upp svaren på detta kort (den mäter länken när den startar). På tvingar den, Av laddar den aldrig. Filen är 1 GB.
+Experthopp
+Snabbare svar med en liten kostnad i noggrannhet. Av (standard) ger de exakta svaren. Medium låter motorn hoppa över de experter som betyder minst för varje ord den skriver: ungefär 1 ord av 60 skiljer sig. Gäller nästa gång modellen laddas.
+Custom (inställd i körkonfigurationen)
+loop (2 steg)
+Insats som standard
+Hur hårt Qwen4-35B-A3B tänker när en förfrågan inte säger något (resoneringsmenyn i en chatt gör det). Avstängda svar direkt; Låg, Hög och X-Hög tänker först, längre varje steg: långsammare, bättre på svåra frågor.
+X-High
+Ultra
+Loop (2 steg) - kommer snart
+Kommer snart: Loop (2 steg) behöver motorstöd som inte finns i den här versionen ännu. Den är avstängd tills vidare.
+Draftlager (MTP) - kommer med motorn
+Kommer med motorn: utkastlagret (MTP) och bildläsning finns inte i motorn för denna konstruktion ännu. De är lediga för tillfället.
+Auto aktiverar utkastlagret för grafikkort på 6 GB eller mer. På tvingar den, Av laddar den aldrig. Filen är 0,4 GB.
+Loop (2 steg) kör en begäran åt gången.
+Håller 20 % av minnet fritt för andra program.
+Håller 2 GB minne ledigt för systemet.
+Looped transformator loopar över varje ord två gånger. Prestanda kommer att vara långsammare men kvaliteten på responsen blir högre med mycket mindre tänkande.
+Ladda ner utkastlagret ({0} GB) för snabbare svar
+Ladda ner
+Inte nu
+{0} (ladda ner {1} GB)
+Bildläsning för denna version kommer senare.
+Grafikkortet visas här när motorn för den här modellen har hämtats. Motorn följer med modellen.
+Förbered igen & läs in
+De här inställningarna finjusterades för en äldre motor och används därför inte ännu. En kort kontroll (cirka 2 minuter) gör att de kan användas igen.
+Återställ inställningar
+Vill du återställa inställningarna för den här modellen?
+Behåll mina inställningar
+Återställ och förbered igen
+Kontrollerar vad som ändras vid återställningen…
+Modellfilerna finns kvar på den här datorn.
+Nedladdningskälla
+Var modellfiler hämtas när Hugging Face och ModelScope har samma fil. Automatiskt läge mäter båda källorna i några sekunder och väljer den snabbaste. Varje fil kontrolleras mot samma SHA-256 oavsett källa. Gäller nästa nedladdning.
+Automatiskt (den snabbaste källan)
+Följande återställs till Stratas aktuella standardinställningar för modellen:
+Extra motoralternativ som du har lagt till
+Extra miljöinställningar som du har lagt till
+Val som appen har sparat för modellen
+Dina val för: {0}
+Inställningar som lades till av en äldre version av Strata
+Motorsökväg från en äldre installation
+Sparade finjusteringar för den här modellen: {0}
+Den sparade finjusteringen för den här datorn
+Modellens sparade startinställningar, som skrivs om när den förbereds
+Följande behålls: modellfiler, förberedda filer, utkastlager, bildläsare, motorn och appens egna inställningar.
+Sparade profiler som läser modellens inställningar finns kvar: {0}.
+Samtidiga förfrågningar
+Hoppa över lager
+Avlasta när inaktiv
+Promptcache
+Resoneringsnivå
+Grafikminne att hålla ledigt
+Använd Stratas huvudmotor
+Använd alltid Stratas huvudmotor för Compact/Balanced/Ultra (sätter STRATA_QWEN4_ON_MAIN=1). Bara AMD behöver detta: på NVIDIA, Intel och Mac körs alla nivåer i Stratas huvudmotor (en motor, 0.2.32).
+Uppdatering tillgänglig: v3
+En nyare fil (v3) av den här modellen finns tillgänglig. Den nuvarande filen fortsätter att fungera. Uppdateringen hämtar {0} och ersätter filen först när den nya är komplett och kontrollerad.
+Senare
+v3 kan vara långsammare på den här datorn.
+Uppdateringen installerar först den nyare Qwen4-motorn och hämtar sedan den nya filen. Om motorn inte kan installeras ändras inget annat.
+Ordtabell
+{0} · +{1} GB hämtning
+{0} · +{1} GB hämtning · läses från disken här
+Ordtabell med standardprecision
+Ordtabell med full precision
+Något närmare originalmodellen på de större byggena (upp till några procent på Q4_K_S), ingen skillnad på det minsta.
+På den här datorn läses den från disken: svaren börjar lite långsammare.
+Hur mycket NemoChonk-Nano-95B-A7B resonerar när en begäran inte anger något (menyn Resonemang i en chatt gör det). Hög är modellens eget standardläge. Av utelämnar resonemangsinställningen och svarar direkt; Låg går snabbt; Max är grundligast och kräver utrymme för långa svar.
+DMTP5 är utkastaren för NemoChonk-Nano-95B-A7B: en fil på 1,00 GB (NemoChonk-Nano-95B-A7B-DMTP5.strata) som installationsprogrammet hämtar intill modellen och motorn läser in vid start. Auto och På använder den för utkast, Av läser aldrig in den.
+Bilder: läses på processorn (kräver cirka 1,6 GiB RAM)
+Bilder: läses på grafikkortet (använder cirka 1,6 GiB grafikminne)
+Inte tillgängligt här ännu
+Modellen får grafikkortets minne minus detta värde, som reserveras för andra appar. Tomt (standard) innebär att modellen får allt grafikminne.
+Användning
+Vad kan jag hjälpa till med?
+Skriv ett meddelande nedan eller välj en utgångspunkt.
+Hjälp mig att skriva ett e-postmeddelande om
+Skriv ett e-postutkast
+Förklara med enkla ord
+Förklara ett ämne
+Visa mätvärden i verktygsfältet
+PDF, text, CSV, kod, PNG, JPEG, WebP
+Skapa färdighet
+Importera färdighet…
+Skriv instruktioner eller importera en mapp som innehåller SKILL.md.
+Välj en mapp som innehåller SKILL.md.
+Välj en modell att köra på den här datorn.
+Du kan använda lokala filer eller hämta en modell.
+Börja med ett exempel och välj sedan när det ska köras och vad det får göra.
+Prova en veckosammanfattning
+Veckosammanfattning
+Sammanfatta vad som har ändrats i projektet de senaste sju dagarna. Lista öppna frågor och nästa steg.
+Välj behörigheter…
+Exempel
+Inga exempel ännu
+Tidsintervallet är inte tillgängligt
+Inaktuella data
+Använd piltangenterna för att granska exemplen.
+Ett större kontextfönster kräver mer minne.
+Körs · {0} · {1} kontext
+{0} har valts för nästa inläsning.
+Vid inläsning ersätts {0}.
+Endast den här datorn
+Andra enheter kan ansluta
+Delningsalternativ
+Mina modeller
+Upptäck
+API-anslutningar
+Konfigurera
+Konfigurera {0}
+Rekommenderas för den här datorn
+Redo att läsas in
+Kontrollerar installerade modeller…
+Bläddra bland modeller
+Importera modell
+Inga modeller har hämtats ännu
+Hämta en modell eller importera filer från den här datorn.
+{0} kontext
+{0} på disk
+Förbered och läs in
+Konvertera och läs in
+Återuppta och läs in
+Tillämpa och starta om
+Reparera och läs in
+Filer saknas
+Förbered igen
+Hämta bildfiler och läs in
+Sök efter modeller och versioner
+Får troligen plats
+Inga matchande modeller
+Kan läsa bilder
+{0} versioner
+1 version
+{0} kvar att hämta
+Ofullständig
+Reparera
+Konvertera
+Ändringen kräver förberedelser före inläsning.
+Bildfilerna hämtas vid inläsningen.
+{0} kvar
+Läs in {0}
+Avlasta {0}
+Modellen startas om för att tillämpa inställningarna.
+Återuppta · {0}
+Avlasta och hämta
+Om {0} hämtas avlastas {1}.
+{0} kan nu läsas in under Mina modeller.
+Modellen har hämtats
+Listan över modeller som körs har ändrats. Försök igen.
+Nedladdningens storlek har ändrats. Kontrollera den innan du fortsätter.
+Motorinställningar
+Vill du förkasta ändringarna?
+Inga matchande parametrar
+Spara eller förkasta ändringarna innan du läser in modellen.
+Nedladdningens storlek är inte tillgänglig
+Kontrollera hämtningen
+Åtgärder
+Kunde inte kontrollera installerade modeller.
+Kunde inte läsa in API-anslutningarna.
+Det här tar längre tid än vanligt.
+Visar den senast kända listan.
+Modellen är inte längre tillgänglig. Uppdatera listan och försök igen.
+Hämtningen stoppades
+Inläsningen avbröts
+{0} är nu standardmodell för chatten.
+Sök filer
+Inga matchande filer
+Inga matchande rader
+Filen är tom.
+Gör en plan
+Hjälp mig att göra en plan för
+Aviseringar
+Kunde inte läsa in färdigheterna.
+Kunde inte läsa in hämtningarna.
+Tabell
+Genererar ett svar
+Läser ditt meddelande
+API-modell
+Genomsnittlig hastighet
+Cachelagrade token
+Kontextfördelning
+Kopiera prestandasammanfattning
+Aktuellt svar
+Avkodningshastighet
+Tidigare svar
+Uppskattat diagram
+Uppskattad topphastighet
+Uppskattad hastighet
+Träffandel för expertcache
+Senaste svar
+Läs in en modell för att börja chatta.
+Topphastighet
+Samma modell i den här chatten
+Delat minne
+Hastighet och tidsuppgifter visas med det första svaret.
+Systemet just nu
+Verktygsanrop
+Verktygstiden omfattar parallella anrop.
+Skriver
+{0} av {1} token
+{0} jämfört med föregående genomsnitt
+Motordetaljer
+Backend
+Minnesstorlek okänd
+{0} RAM
+Okänd
+{0} · Delat minne
+Uppskattat delat minne · {0}
+Sök versioner
+Inga matchande hämtningar
+Modellkatalogen är inte tillgänglig
+Kunde inte läsa in modellkatalogen.
+Uppdatera
+Versionen har ändrats. Uppdatera modellistan och försök igen.
+Versionen är inte längre tillgänglig.
+Uppdatera för att kontrollera igen eller stäng inställningarna för att välja en annan version.
+Kunde inte kontrollera hämtningen. Försök igen.
+Storleken på återstående hämtning är okänd. Fortsätt bara om du vill hämta de filer som behövs.
+Granska uppdateringen
+Uppdateringen avlastar modellen.
+GPU krävs
+Granska GPU-inställningarna
+Använd rekommenderad GPU
+Det sparade GPU-valet är inte tillgängligt.
+Välj en kompatibel GPU för att läsa in modellen.
+Ingen kompatibel GPU är tillgänglig
+Ingen kompatibel GPU
+Väntar på GPU-information…
+Installera en kompatibel motor för att läsa in modellen.
+Det sparade GPU-valet är inte tillgängligt. Granska modellinställningarna.
+Lokala modeller kräver en GPU som stöds. Kontrollera grafikdrivrutinen eller använd en API-anslutning.
+Kräver en NVIDIA-GPU.
+Det här bygget kräver en annan GPU.
+Versionen kräver Intel Arc.
+Versionen är inte tillgänglig på Metal.
+Punkterna för lagerdelning måste öka från 1 till 47.
+auto eller {0}
+Lokal inferens kräver en GPU som stöds.
+Ingen kompatibel GPU hittades
+Uppdatera modellistan och försök igen.
+Versionen erbjuds inte längre.
+De valda filerna har ändrats. Kontrollera dem igen innan du importerar.
+Kunde inte identifiera den importerade modellen. Kontrollera Mina modeller innan du läser in den.
+De förberedda filerna motsvarar inte den valda modellen.
+Kunde inte bekräfta borttagningen. Uppdatera Mina modeller och kontrollera filerna innan du försöker igen.
+Välj identifierade grafikkort. En sparad GPU är inte tillgänglig.
+Modellen stöds inte.
+Välj minst en identifierad GPU.
+Lokal inferens kräver en GPU. Aktivera GPU-lager.
+Partiell placering av lager på GPU kräver en verifierad fördelningsplan. Välj Automatiskt eller Alla lager.
+Lokala modeller kräver en GPU som stöds. Kontrollera grafikdrivrutinen eller använd en API-anslutning.
+Det sparade GPU-valet är inte tillgängligt. Granska modellinställningarna.
+Anslut ett API
+Läs in en modell på datorn för att börja chatta.
+Modellen får plats på datorn.
+Granska hämtningen
+Granska motorn
+Installera en kompatibel motor för att köra en modell här.
+Välj en modell eller anslut ett API för att börja chatta.
+Kontrollerar hämtningen…
+Hämta till
+Välj Läs in efter hämtningen för att börja chatta.
+Modellen har ändrats. Granska ditt val och försök igen.
+Granska modellfiler
+Välj en hämtad modell
+Förbereder modellfiler…
+Granska filer
+Hämtningen är pausad
+Kunde inte kontrollera datorn.
+Modellen hämtas.
+Modellen läses in…
+Väntar på motorn…
+Modellfiler hittades
+Kontrollerar dina modeller…
+Läsning av cirka {0} från SSD:n kan göra svaren långsammare.
+Kompatibelt alternativ
+Varför den här modellen?
+Den föreslagna versionen är inte tillgänglig på datorn.
+Delat grafikminne räknas bara en gång.
+Längre konversationer använder mer minne.
+Vi kunde inte bekräfta att den föreslagna versionen får plats i minnet.
+Hämtningsmappen har ändrats. Granska den innan du fortsätter.
+Kan läsa från SSD
+Kunde inte kontrollera hämtningen. Försök igen om en stund.
+Kunde inte nå Strata. Kontrollera anslutningen och försök igen.
+Strata kunde inte bekräfta ändringen. Kontrollera om den sparades innan du försöker igen.
+Vänta tills svaret är klart innan du skickar dokument.
+Vänta tills chatten är redo innan du skickar filer.
+Utkastet har ändrats. Granska det innan du skickar.
+Alternativen har ändrats. Välj ett alternativ.
+Inga alternativ är tillgängliga.
+Den här chatten använder en ansluten modell. Meddelanden skickas till den valda servern.
+Modellen är redo.
+Installerar motorn…
+Läs in en hämtad modell, välj en ny eller anslut ett API.
+Modellhjälp
+Kontrollera den här datorn
+Hämtningen har ändrats. Granska den innan du fortsätter.
+Avlasta modellerna som körs innan du installerar en motor.
+Filen kunde inte användas.
+Motorn kör lokala modeller på datorn. Du kan välja modell separat.
+Välj en hämtad fil…
+Inställningar → Om
+Frigör {0} eller välj en annan mapp.
+Lagringsutrymme som behövs
+Minst {0}
+Kontrollera datorn, välj en modell eller anslut ett API
+Kunde inte kontrollera ledigt utrymme. Försök igen eller välj en annan mapp.
+Minst {0} ledigt efter installationen
+Mindre hämtning
+Ryms i GPU-minnet
+Använder GPU-minne och RAM
+Kontrollera lagringsutrymmet
+Läsning från SSD:n kan göra svaren långsammare.
+2,25 bpw · 44,4 GB huvudmodell + delad 126,7 GB BF16 Engram · Q8 DFly2.1
+2,75 bpw · 54,1 GB huvudmodell + delad 126,7 GB BF16 Engram · Q8 DFly2.1
+3,00 bpw · 58,9 GB huvudmodell + delad 126,7 GB BF16 Engram · Q8 DFly2.1
+3,50 bpw · 68,7 GB huvudmodell + delad 126,7 GB BF16 Engram · Q8 DFly2.1
+Minst GGUF
+Smartast GGUF
+Kompakt GSQ-RCO
+Balanserad GSQ-RCO
+Smartast GSQ-RCO
+Använd 2 till 4 för samtidiga textbegäranden. Varje begäran behöver egen kontext. Utkast och konversationsparkering stängs av. Bilder körs separat.
+Rekommenderad · 99,9 % grundkvalitet
+Nästan förlustfri · 99,8 % grundkvalitet
+Balanserad · 98,7 % kvalitet (~95 % i 32 GB VRAM)
+Kompakt · ryms i 32 GB VRAM
+Rekommenderad · 26,2 GiB, gott om plats i 32 GB VRAM
+Lämna plats för mitt arbete
+Håller 5-8 GB minne ledigt för andra program.
+Stäng andra program och försök igen, eller välj "Lämna plats för mitt arbete". I Expertläge kan du även slå på låg-RAM-alternativet, så en del av modellen läses från SSD:n.
+Levereras till
+Arbetsmapp
+{0} filer
+Om {0}
+Uppdateringar pausade
+Avlastar
+Filtrera modeller
+Aktiva eller köade
+Senaste avläsning
+Inga aktiva begäranden
+Senast slutförda svar
+Senaste uppdatering okänd
+{0} av {1} token lästa
+{0} köade
+{0} token genererade
+Genereringshastigheten anger hur många token modellen skriver per sekund (avkodning). Promptläsningen anger hur snabbt den bearbetar indata (förinläsning).
+Väntar på en ledig plats
+Ingen avläsning ännu
+Väntar på hastighetsdata
+Hastigheten är inte tillgänglig
+Senast observerade avläsning
+Senast observerat resonemang
+Senast observerade generering
+Senaste uppdatering
+Senaste begäran
+Utdatagräns använd
+Försök ansluta igen
+Senast kända kontext
+Kontext för senaste svaret
+Kontextfönster
+{0} av {1} token använda
+{0} token använda
+Ungefär {0} token kvar
+{0} token återstår
+Genomsnittlig generering
+Den valda modellen avlastades.
+{0} GB tillgängligt
+Totalvärde saknas
+{0} processorer
+{0} kärnor
+Varmaste GPU
+Maximal generering {0}
+Diskläsning / skrivning
+Motorn är frånkopplad
+Läs in en modell för att se svarshastigheten
+Avlastar modellen
+Modellen slutade svara
+Redo för ett meddelande
+Dela ögonblicksbild
+Öppna chatt
+Systemresurser
+Omfattar alla appar på enheten
+Uppdateringar från enheten kan vara fördröjda.
+Delas av CPU och GPU
+Energiförbrukningen och den uppskattade kostnaden omfattar alla uppmätta GPU:er sedan Strata startades.
+Exportera diagnostik
+{0} nya begäranden
+Filtrera begäranden
+Alla begäranden
+Visa mer
+Startar
+{0} bortträngda
+Genereringshistorik
+Historik för promptläsning
+1 mätvärde
+Senaste {0} mätvärdena
+Historiken är pausad
+Det fästa mätvärdet har gått ut
+Äldst
+Klicka eller tryck för att fästa. Tryck på Escape för att släppa.
+Sparade {0}
+Texten har kopierats
+Bilden har kopierats
+Markera texten och kopiera den manuellt.
+Bilden kan inte kopieras. Välj Spara PNG i stället.
+Kunde inte spara bilden. Försök hämta den i stället.
+Hämtningen misslyckades. Försök igen.
+Ögonblicksbildens källa
+Vid insamlingen
+Senaste svar
+Kopiera text
+Kopiera sammanfattning
+Kopiera bild
+Spara text
+Hämta PNG
+Spara PNG
+Anpassa bilden till fönstret
+Visa i full storlek
+Förhandsvisningen kunde inte förberedas.
+Förbereder bilden…
+GPU-namn
+Systemavläsningar
+Senaste begäranden ({0})
+Endast texten som visas ovan exporteras.
+Endast uppgifterna ovan ingår. Ingenting publiceras.
+Öppna utkast
+Detta öppnar ett utkast med sammanfattningen. Bifoga bilden manuellt.
+Öppna utkast för X
+Öppna utkast för Reddit
+Exempeldata
+Kö för begäranden
+Lokal modell
+Aktiva begäranden
+Genomsnittlig generering · senaste svaret
+Senaste genereringshastighet
+Genereringshastighet vid insamlingen
+Alla modeller
+Inga slutförda svar
+{0} token lästa
+Köade begäranden
+{0} mätvärden
+Ingen genereringshistorik
+Totalt RAM
+Avläsningen är inte tillgänglig
+Enhetsavläsningar pausade
+Uppskattad användning
+Använd i chatten
+{0} aktiva
+Modellen är inte tillgänglig
+Systemavläsningar · alla appar
+Vill du förkasta osparade ändringar?
+Sparar ändringar…
+Gå tillbaka
+Ändringar som du inte har sparat går förlorade.
+Vänta tills ändringarna har sparats innan du stänger inställningarna.
+Inställningar
+Gränssnitt
+Gränssnittsspråk
+Tema
+Befintliga konversationer behåller sina inställningar.
+För längre svar och bakgrundsjobb.
+När läget Fråga först väntar på dig i bakgrunden.
+Låt Strata fortsätta köra när du stänger fönstret. Gäller vid nästa start.
+Endast när modellen är klar på disken.
+Automatiskt läge kontrollerar båda källorna vid nästa hämtning.
+Inställningen är inte tillgänglig på den här enheten.
+Tillåt aviseringar i webbläsaren först.
+Kunde inte läsa in inställningen.
+Sparat för nästa start
+Sparat för nästa modellinläsning
+Gäller alla chattar
+Nya svar använder reglerna direkt. Lägg instruktioner för en enskild konversation i den chatten.
+Kopiera utkast
+Visa hämtningar
+Visa kortkommando
+Detta ersätter alla dina anpassade kortkommandon.
+Återanvändbara instruktioner för matchande meddelanden
+Importera…
+Tillgänglig här
+Endast i en annan arbetsyta
+Inga instruktioner
+Färdighets-ID
+Mötesanteckningar
+Gör om mötesanteckningar till beslut, ansvariga och tidsfrister. Markera datum som saknas.
+Skapa din första färdighet
+Ge Strata instruktioner att återanvända. Prova ”Gör om mötesanteckningar till beslut, ansvariga och tidsfrister.”
+Använd det här exemplet
+Strata kan använda instruktionerna när ett meddelande matchar.
+Granska importerad färdighet
+Granska instruktionerna innan du kopierar mappen till biblioteket.
+Importera färdighet
+Beskrivning och utlösande fraser
+Behåll färdighet
+Om du tar bort en inbyggd färdighet döljs den i biblioteket och dina ändringar rensas.
+Strata arkiverar den lokala mappen i skills-removed om den finns och rensar dina ändringar.
+Granska igen
+Ursprungliga instruktioner
+Kunde inte uppdatera färdigheterna. Visar den senast kända listan.
+Välj en tillgänglig arbetsyta.
+Använd högst {0} tecken.
+Ett namn krävs.
+Instruktioner krävs.
+Stäng av
+Gå till första felet
+Försök spara igen
+Tillagd
+Borttagen
+Gå till begäranden
+Läs in en modell
+Återuppta begäranden
+Nya begäranden pausade
+API-status okänd
+Senaste uppdatering · {0}
+Återanslut för att kontrollera vem som kan nå API:et.
+Starta om Stratas värd och kontrollera sedan API:et igen.
+Pågående begäranden kan slutföras. Återuppta för att ta emot nya.
+Standardmodellens ID
+Lokala verktyg
+Var körs din app?
+Välj en adress
+Adressen är inte längre tillgänglig. Välj en annan.
+Modellen är inte längre tillgänglig. Välj en annan.
+Exempel på begäran och Docker
+Skicka ett meddelande från appen och kontrollera sedan klient och status under Begäranden.
+Den gamla nyckeln slutar fungera för alla klienter. Uppdatera varje app med den nya nyckeln.
+Tunneln misslyckades
+Hanteras utanför Strata
+Stoppa den externa anslutaren för att avsluta anslutningen.
+Hantera lokal delning
+Offentlig tunnel
+Vänta tills ändringarna har sparats.
+{0} aktiva · {1} i kö · {2} slutförda · {3} misslyckade
+Begärans ID
+Kopiera begärans ID
+Prompttext sparas inte i den här begärandeloggen.
+Slutpunkt
+Avbryt {0}
+Skicka ett meddelande från en ansluten app för att se dess status här.
+Sök begäranden…
+Vänta tills svaret är klart innan du skickar filer.
+Visa tidigare meddelanden
+Visa alla {0} meddelanden
+Visa nyare meddelanden
+Kunde inte bekräfta projektmappen. Kontrollera mappen och försök igen.
+Leveransen är inte bekräftad
+Utkastet stannar här tills du skickar det efter det här svaret.
+Retur köar detta till nästa steg eller tills svaret är klart.
+Kontrollera vad som ändrades innan du upprepar arbetet.
+Skicka en ny begäran för att fortsätta det här svaret.
+Be om att fortsätta här
+Webbkällor
+Öppnad
+Avböjd
+Omdirigerad
+Obekräftad
+{0} klara
+{0} avböjda
+{0} misslyckades
+Begäran har ändrats. Granska den senaste frågan.
+Tillåt den här ändringen av {0}?
+Kontrollera mappen igen
+Jämförelsen är inte tillgänglig
+Delvis förhandsvisning · Granska ändringar
+Tillåt den här ändringen
+Tillåt kommando
+Ingen körning pågår
+Statusen är inte bekräftad
+Senast registrerade steg. Granska eventuella ändringar innan du upprepar arbetet.
+Anslut till Strata för att använda webbundersökning.
+Välj läget Fråga först för att använda webbundersökning.
+Ta bort bilagorna innan du startar webbundersökning.
+Undersök på webben
+Lägg till /research i utkastet. Granska det innan du skickar.
+Senaste
+Filen eller mappen har ändrats. Be om en ny ändring att granska.
+Kontrollera grafiken
+Välj en mapp med tillräckligt utrymme för modellen.
+Välj en modell för att börja chatta.
+Jämför versioner och kontrollera vilka som får plats.
+Hämta en modell en gång för att chatta på den här datorn.
+Hämtningsförlopp
+Hitta en modell
+Slutför hämtningen av modellen.
+Läs in modellen för att börja chatta.
+Lokal motor
+Visa aktivitet
+Visa modeller
+Du kan fortsätta skriva här.
+Du kan skriva medan modellen hämtas.
+Välj modell
+Meddelanden och bifogade filer skickas till {0}.
+Du kan skriva din fråga nu…
+Ditt utkast finns här. Skicka det när modellen är redo.
+1 chatt pågår
+Kunde inte byta till {0}. Visar fortfarande {1}.
+Ändringarna gäller från ditt nästa meddelande. I läget Fråga först behöver Strata ditt tillstånd för att ändra något på datorn.
+I läget Fråga först frågar Strata en gång per chatt innan den söker eller läser webbsidor. Aktivera detta för att slippa frågan. Webbläsarstyrning har separata behörigheter.
+Styr en webbläsare
+Strata kan öppna sidor, klicka och skriva i {0}. I läget Fråga först kräver varje webbläsaråtgärd ditt tillstånd.
+Webbläsarstyrning är inte installerad. Webbsökning och sidläsning har separata inställningar ovan.
+I läget Fråga först kräver kommandon och servrar ditt tillstånd.
+När Fråga först väntar på ett beslut i en annan chatt.
+GPU-medelv.
+Vid insamlingen används den senaste avläsningen
+Senaste historik vid insamlingen
+{0} GPU:er
+{0} väntar på dig
+Slutför eller stoppa det aktuella svaret för att byta.
+Kontrollera återstående storlek vid granskningen
+Lägg till filerna igen
+{0} har valts för den här sessionen.
+Visa aktiva chattar
+Alla ändringar
+Utkast är avstängda medan Loop är aktiverat.
+Stäng av Loop för att använda {0} igen.
+Senast rapporterade steg
+Alla rader skickas med.
+Annan webbaktivitet
+Anslutningen har återställts. Ditt meddelande har inte skickats igen.
+Modellservern svarade inte.
+Kontrollera serveradressen och se till att modellen körs.
+Behöver godkännas
+Servern är inte tillgänglig
+Kontrollerar anslutningen…
+Modellen är tillgänglig
+Återanslut
+Fokusera det redigerade utkastet
+Spara originalet
+Senast slutförda svar i alla chattar
+Skicka utan filer
+Servern svarade men listade inte modellen. Kontrollera modell-ID:t.
+Hämta {0} GB
+Kunde inte kontrollera lokala filer.
+Kontrollerar lokala filer…
+Auto använder {0} på den här datorn.
+Auto startar utan utkast.
+Övriga utkastmodeller förblir installerade. Läs in modellen för att tillämpa ditt val.
+Vissa tidigare meddelanden utelämnades · Granska
+Delar av konversationen följde med · Granska
+Utelämnade meddelanden: {0}
+Förkortade meddelanden: {0}
+Tidigare bilder som utelämnades: {0}
+Tidigare filinnehåll som utelämnades: {0}
+Originalmeddelandena finns kvar i chatten. Upprepa viktiga detaljer eller bifoga filerna igen vid behov.
+Använde 1 sparad regel
+Använde {0} sparade regler
+Spara eller granska arbetsytans regler
+Arbetsytans regler
+Glöm regel
+Spara för alla arbetsytor
+Spara för den här arbetsytan
+Nya agentchattar kan använda sparade regler. Ändringar raderar inte tidigare konversationshistorik.
+Arbetsytans minne är avstängt. Nya agentchattar använder inte dessa regler.
+Glöm den här regeln i alla arbetsytor?
+Glöm den här regeln i den här arbetsytan?
+Granska och ersätt den här regeln
+Granska texten som ska sparas
+Förkorta regeln till högst 4 000 tecken.
+En regel som användes här har ändrats eller är inte längre tillgänglig i den här arbetsytan.
+Användes här
+Obekräftad · utelämnas tills du sparar den
+Godkänd i chatten
+Sparad av dig
+Ersätt
+Glöm
+Spara den här regeln för framtida chattar i arbetsytan?
+Ta bort den här sparade regeln från arbetsytan?
+Ändringar av sparade regler kräver uttryckligt godkännande. Använd arbetsytans regler i chatten.
+Avlastad · läses in när du skickar
+Läser in modellen…
+Inga nya utdata på {0}s
+Modellen nådde sin tokengräns. Delvisa utdata har sparats.
+Modellen gav inget slutligt svar. Delvisa utdata har sparats.
+Svaret avslutades i förtid. Delvisa utdata har sparats.
+Modellen skickade en ogiltig strömhändelse. Delvisa utdata har sparats.
+Svaret avbröts. Värden skickade en ogiltig svarshändelse.
+Kunde inte läsa konversationens cache.
+Sparad cache har tömts. Dina konversationer är oförändrade.
+Gäller nästa gång modellen läses in.
+Återanvänd kompatibel kontext efter att modellen startats om. Sparade chattar hanteras separat.
+Behåll cache efter omstart
+{0} sparat på disk
+Gräns på {0} per kompatibel version
+Inte tillgängligt med den aktuella motorn eller de anpassade inställningarna.
+Avlasta modellen för att ändra eller tömma dess cache.
+En kompatibel motor krävs.
+Töm sparad cache för modellen? Nästa svar kan ta längre tid.
+Töm sparad cache
+Inaktiverat av miljön.
+Sparad cache är inaktiv för den här körningen.
+Aktiv cachegräns för körningen är {0}.
+Bilden är inte tillgänglig. Bifoga den igen innan du skickar.
+Kunde inte stoppa jobbet. Försök igen.
+Granska innan du skickar
+Granska meddelandet och bilagorna. Om du skickar igen kan tidigare åtgärder upprepas.
+Utkastet är för långt för att återställa. Förkorta eller kopiera det innan du stänger.
+Utkastet kan inte återställas. Kopiera meddelandet innan du stänger.
+Öppna nytt försök
+Anslutningen har återställts.
+Begäran avbröts. Delvisa utdata har sparats.
+Uppdatera Strata Control för att hantera sparad cache.
+Cachelagringen är inte tillgänglig. Kontrollera enheten och försök igen.
+Endast arbetsytans regler kan sparas här.
+Granska den exakta regeln för arbetsytan innan du tar bort den.
+Mappen är inte tillgänglig.
+Mappen har ändrats. Granska reglerna igen.
+Bekräfta regeln och dess omfattning innan du sparar.
+Regeln har ändrats. Öppna arbetsytans regler och granska den igen.
+Granska och godkänn regeln innan du sparar den.
+Använd 1 till 4 000 tecken för regeln.
+Välj en giltig omfattning för regeln.
+Ta bort en gammal regel innan du sparar en ny.
+Kontrollsumma för modellkonfigurationen saknas.
+Motorn stöder inte sparad konversationscache.
+Modellinställningarna har ändrats. Uppdatera och försök igen.
+Okänd cacheåtgärd.
+Avlasta modellen och slutför den aktuella åtgärden först.
+Avlasta modellen i alla instanser innan du ändrar dess cache.
+Modellen har anpassade cacheinställningar eller en motor som inte stöds.
+Läser in {0}…
+{0} / {1} token ({2} %)
+{0} / {1} token
+I kö · väntar på modellen…
+Läser prompten…
+{0} av {1} token lästa ({2} %)
+Arbetade i {0} · {1}
+Arbetade · {0}
+{0} är redo för chatt.
+{0} behöver åtgärdas före inläsning.
+Öppnar Modeller för att kontrollera versionen.
+Arbetar · 1 steg
+Arbetar · {0} steg
+Granskade
+Redigerar
+Redigerade
+Skrev
+Söker
+Sökte
+Söker på webben
+Öppnar
+Kontrollerar
+Kontrollerade
+Tänker · {0}
+Välj en lokal modell eller en molnmodell
+Sparat i
+Spara bild
+Dela till X
+Dela till Reddit
+Bilden har kopierats — tryck Ctrl+V (⌘V på Mac) för att bifoga den på X
+Bilden har kopierats — tryck Ctrl+V (⌘V på Mac) för att bifoga den på Reddit
+Bilden har sparats — bifoga den på X
+Bilden har sparats — bifoga den på Reddit
+Kunde inte kopiera bilden. Spara den först och bifoga den på X.
+Kunde inte kopiera bilden. Spara den först och bifoga den på Reddit.
+Prestandatest {0}
+Kunde inte läsa in modellen.
+Prestandatestet slutfördes utan mätbar hastighet.
+Kunde inte läsa resultatet från prestandatestet.
+Bilden för delningskortet kunde inte ritas upp. De uppmätta hastigheterna visas nedan.
+Kortstil
+Rankningskort
+Standardkort
+Starta prestandatest
+Läs in och testa prestanda
+Visa senaste resultatet
+Visa föregående resultat
+Inläst och redo
+Läses in före prestandatestet
+Kör fyra korta tester i följd – konversation, strukturerad JSON, löptext och förinläsning – och skapar ett delningsbart prestandakort.
+Förbereder modellen. Prestandatestet i fyra steg startar automatiskt när modellen har lästs in.
+~{0} kvar
+Prestandatestets förlopp
+Prestandatestet stoppades
+Ditt tidigare slutförda testresultat behölls.
+Inget delresultat sparades.
+Ritar upp prestandakortet…
+Endast maskinvaran som kontrollerades ovan visas på kortet. Ingenting publiceras.
+Läs in en modell innan du kör ett prestandatest.
+Slutför den aktuella åtgärden före prestandatestet.
+Vänta tills modellen är klar innan du testar prestandan.
+Öppnar prestandatestet…
+Tekniskt svar
+Strukturerad JSON
+Uppsatsförfattande
+Läsning av lång prompt
+Löptext
+Förinläsning
+Den anpassade uppdateringsspegeln har sparats.
+Använder standardflödet för uppdateringar.
+Adress till anpassat uppdateringsflöde eller spegel
+Valfri adress till anpassat uppdateringsflöde (https://…)
+Automatiskt läge kontrollerar tillgängliga källor för modellhämtningar och Strata-uppdateringar.
+Control har uppdaterats. Motoruppdateringen väntar fortfarande – installera den under Modeller → Motorer för att slutföra uppdateringen.
+Hugging Face / Officiell
+ModelScope (Kina)
+HF-spegel
+Utdata som JSON-array
+Avkoda
+Tekniska frågor och svar · upp till 1 200 token
+JSON med 200 objekt · upp till 2 048 token
+Lång uppsats · upp till 1 200 token
+Läshastighet för prompt på 16K token
+Inte inläst
+Prestandatestets ordning
+Läs in modellen
+Kör testpaket i fyra steg
+Skapa delningskort
+Uppmätta arbetslaster
+4 körningar i följd · tänkande avstängt
+Modellens motor är ännu inte installerad. Strata installerar den automatiskt när du lägger till modellen, eller så kan du installera den senare från Mina modeller.
+Modellen har lagts till
+Öppna i Mina modeller
+Motorn hämtas automatiskt om den är tillgänglig, eller så kan du installera den från Mina modeller före inläsningen.
