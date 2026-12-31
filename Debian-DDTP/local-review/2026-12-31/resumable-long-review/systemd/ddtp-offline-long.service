@@ -1,0 +1,10 @@
+[Unit]
+Description=Compare one resumable chunk of a long Swedish DDTP description
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=DDTP_MODEL_PRIORITY=background
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_offline_review.py --mode long
+Nice=10
+TimeoutStartSec=2h
