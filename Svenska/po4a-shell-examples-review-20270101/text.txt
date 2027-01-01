@@ -1,0 +1,9 @@
+I delat läge skapar B<po4a> ett tillfälligt kompendium under PO-uppdateringen för att dela översättningarna mellan alla PO-filer. Om två PO-filer har olika översättningar för samma sträng markerar B<po4a> denna sträng som fuzzy och skickar båda översättningarna i alla PO-filer som innehåller denna sträng. När översättaren har tagit bort fuzzy-markeringen används den automatiskt i alla PO-filer.
+HUR MAN ANVÄNDER DET
+  cp myfile.pot myfile.pot.orig
+Nu har rättningen av stavfelet markerat alla översättningar som fuzzy. Den här olyckliga ändringen är den enda skillnaden mellan PO-filerna i huvudkatalogen och filerna i po_fridge. Så här löser du detta.
+- Kasta bort de fuzzy-markerade översättningarna och återställ dem från po_fridge.
+  msguntypot -o myfile.pot.orig -n myfile.pot *.po
+  rm -rf myfile.pot.orig po_fridge
+Du är klar. Stavfelet har tagits bort från msgstr i både dina POT- och PO-filer, och PO-filerna har inte markerats som fuzzy under processen. Dina översättare älskar dig redan.
+Trots sitt namn ingår detta verktyg inte i gettext-verktygssviten. Det ingår istället i po4a. Mer exakt är det ett Perl-skript som använder de fina po4a-modulerna. För mer information om po4a, se:

@@ -1,0 +1,14 @@
+{
+  "http": 202,
+  "verified": [
+    "  cp myfile.pot myfile.pot.orig",
+    "  msguntypot -o myfile.pot.orig -n myfile.pot *.po",
+    "  rm -rf myfile.pot.orig po_fridge",
+    "- Discard fuzzy translation, restore the ones from the fridge.",
+    "At this point, the typo fix fuzzied all the translations, and this unfortunate change is the only one between the PO files of your main directory and the one from the fridge. Here is how to solve this.",
+    "Despite its name, this tool is not part of the gettext tool suite. It is instead part of po4a. More precisely, it's a random Perl script using the fine po4a modules. For more information about po4a, please see:",
+    "HOW TO USE IT",
+    "In split mode, B<po4a> builds a temporary compendium during the PO update, to share the translations between all the PO files. If two PO files have different translations for the same string, B<po4a> will mark this string as fuzzy and will submit both translations in all the PO files containing this string. When unfuzzied by the translator, the translation is automatically used in every PO files.",
+    "You're done. The typo was eradicated from msgstr of both your POT and PO files, and the PO files were not fuzzyied in the process. Your translators love you already."
+  ]
+}
