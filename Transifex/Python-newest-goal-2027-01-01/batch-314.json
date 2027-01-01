@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c855c9e3b248847b426513400fbd8388:l:sv",
+    "source": "This structure holds pointers to the functions which an object uses to implement the number protocol.  Each function is used by the function of similar name documented in the :ref:`number` section.",
+    "previous": "Denna struktur innehåller pekare till de funktioner som ett objekt använder för att implementera nummerprotokollet.  Varje funktion används av funktionen med liknande namn som dokumenteras i avsnittet :ref:`number`.",
+    "proposal": "Denna struktur innehåller pekare till de funktioner som ett objekt använder för att implementera talprotokollet. Varje funktion används av den funktion med liknande namn som dokumenteras i avsnittet :ref:`number`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:810b4746c14a5233a43d9951742e562d:l:sv",
+    "source": "Here is the structure definition::",
+    "previous": "Här är strukturdefinitionen::",
+    "proposal": "Här är strukturdefinitionen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6dba53e9de6cb30da6d2c4d9313126cb:l:sv",
+    "source": "typedef struct {\n     binaryfunc nb_add;\n     binaryfunc nb_subtract;\n     binaryfunc nb_multiply;\n     binaryfunc nb_remainder;\n     binaryfunc nb_divmod;\n     ternaryfunc nb_power;\n     unaryfunc nb_negative;\n     unaryfunc nb_positive;\n     unaryfunc nb_absolute;\n     inquiry nb_bool;\n     unaryfunc nb_invert;\n     binaryfunc nb_lshift;\n     binaryfunc nb_rshift;\n     binaryfunc nb_and;\n     binaryfunc nb_xor;\n     binaryfunc nb_or;\n     unaryfunc nb_int;\n     void *nb_reserved;\n     unaryfunc nb_float;\n\n     binaryfunc nb_inplace_add;\n     binaryfunc nb_inplace_subtract;\n     binaryfunc nb_inplace_multiply;\n     binaryfunc nb_inplace_remainder;\n     ternaryfunc nb_inplace_power;\n     binaryfunc nb_inplace_lshift;\n     binaryfunc nb_inplace_rshift;\n     binaryfunc nb_inplace_and;\n     binaryfunc nb_inplace_xor;\n     binaryfunc nb_inplace_or;\n\n     binaryfunc nb_floor_divide;\n     binaryfunc nb_true_divide;\n     binaryfunc nb_inplace_floor_divide;\n     binaryfunc nb_inplace_true_divide;\n\n     unaryfunc nb_index;\n\n     binaryfunc nb_matrix_multiply;\n     binaryfunc nb_inplace_matrix_multiply;\n} PyNumberMethods;",
+    "previous": "typedef struct {\n     binärfunktion nb_add;\n     binärfunktion nb_subtrahera;\n     binärfunktion nb_multiplicera;\n     binaryfunc nb_remainder;\n     binärfunktion nb_divmod;\n     ternaryfunc nb_power;\n     unaryfunc nb_negative;\n     unaryfunc nb_positive;\n     unaryfunc nb_absolute;\n     förfrågan nb_bool;\n     unaryfunc nb_invert;\n     binärfunktion nb_lshift;\n     binaryfunc nb_rshift;\n     binärfunktion nb_and;\n     binärfunktion nb_xor;\n     binärfunktion nb_or;\n     unaryfunc nb_int;\n     void *nb_reserved;\n     unaryfunc nb_float;\n\n     binärfunktion nb_inplace_add;\n     binaryfunc nb_inplace_subtract;\n     binärfunktion nb_inplace_multiplicera;\n     binärfunktion nb_inplace_remainder;\n     ternaryfunc nb_inplace_power;\n     binärfunktion nb_inplace_lshift;\n     binärfunktion nb_inplace_rshift;\n     binärfunktion nb_inplace_and;\n     binärfunktion nb_inplace_xor;\n     binärfunktion nb_inplace_or;\n\n     binärfunktion nb_floor_divide;\n     binaryfunc nb_true_divide;\n     binaryfunc nb_inplace_floor_divide;\n     binaryfunc nb_inplace_true_divide;\n\n     unaryfunc nb_index;\n\n     binärfunktion nb_matris_multiplicera;\n     binärfunktion nb_inplace_matrix_multiply;\n} PyNumberMethods;",
+    "proposal": "typedef struct {\n     binaryfunc nb_add;\n     binaryfunc nb_subtract;\n     binaryfunc nb_multiply;\n     binaryfunc nb_remainder;\n     binaryfunc nb_divmod;\n     ternaryfunc nb_power;\n     unaryfunc nb_negative;\n     unaryfunc nb_positive;\n     unaryfunc nb_absolute;\n     inquiry nb_bool;\n     unaryfunc nb_invert;\n     binaryfunc nb_lshift;\n     binaryfunc nb_rshift;\n     binaryfunc nb_and;\n     binaryfunc nb_xor;\n     binaryfunc nb_or;\n     unaryfunc nb_int;\n     void *nb_reserved;\n     unaryfunc nb_float;\n\n     binaryfunc nb_inplace_add;\n     binaryfunc nb_inplace_subtract;\n     binaryfunc nb_inplace_multiply;\n     binaryfunc nb_inplace_remainder;\n     ternaryfunc nb_inplace_power;\n     binaryfunc nb_inplace_lshift;\n     binaryfunc nb_inplace_rshift;\n     binaryfunc nb_inplace_and;\n     binaryfunc nb_inplace_xor;\n     binaryfunc nb_inplace_or;\n\n     binaryfunc nb_floor_divide;\n     binaryfunc nb_true_divide;\n     binaryfunc nb_inplace_floor_divide;\n     binaryfunc nb_inplace_true_divide;\n\n     unaryfunc nb_index;\n\n     binaryfunc nb_matrix_multiply;\n     binaryfunc nb_inplace_matrix_multiply;\n} PyNumberMethods;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:14c9e11037f20e9a23448f2226b764c1:l:sv",
+    "source": "Binary and ternary functions must check the type of all their operands, and implement the necessary conversions (at least one of the operands is an instance of the defined type).  If the operation is not defined for the given operands, binary and ternary functions must return ``Py_NotImplemented``, if another error occurred they must return ``NULL`` and set an exception.",
+    "previous": "Binära och ternära funktioner måste kontrollera typen av alla sina operander och implementera nödvändiga konverteringar (minst en av operanderna är en instans av den definierade typen).  Om operationen inte är definierad för de givna operanderna måste binära och ternära funktioner returnera ``Py_NotImplemented``, om ett annat fel inträffade måste de returnera ``NULL`` och ange ett undantag.",
+    "proposal": "Binära och ternära funktioner måste kontrollera typen av alla sina operander och implementera nödvändiga konverteringar (minst en av operanderna är en instans av den definierade typen).  Om operationen inte är definierad för de givna operanderna måste binära och ternära funktioner returnera ``Py_NotImplemented``, om ett annat fel inträffade måste de returnera ``NULL`` och ange ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c29184be7718aad313ad455a03b80f7b:l:sv",
+    "source": "The :c:member:`~PyNumberMethods.nb_reserved` field should always be ``NULL``.  It was previously called :c:member:`!nb_long`, and was renamed in Python 3.0.1.",
+    "previous": "Fältet :c:member:`~PyNumberMethods.nb_reserved` bör alltid vara ``NULL``.  Det kallades tidigare :c:member:`!nb_long`, och döptes om i Python 3.0.1.",
+    "proposal": "Fältet :c:member:`~PyNumberMethods.nb_reserved` bör alltid vara ``NULL``.  Det kallades tidigare :c:member:`!nb_long`, och döptes om i Python 3.0.1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b20b1b827dc91d1d6b3e4149a975095b:l:sv",
+    "source": "Mapping Object Structures",
+    "previous": "Mappning av objektstrukturer",
+    "proposal": "Strukturer för avbildningsobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4947df204ce1a5e18b4c08197cac7280:l:sv",
+    "source": "This function is used by :c:func:`PyMapping_Size` and :c:func:`PyObject_Size`, and has the same signature.  This slot may be set to ``NULL`` if the object has no defined length.",
+    "previous": "Denna funktion används av :c:func:`PyMapping_Size` och :c:func:`PyObject_Size`, och har samma signatur.  Denna slot kan sättas till ``NULL`` om objektet inte har någon definierad längd.",
+    "proposal": "Denna funktion används av :c:func:`PyMapping_Size` och :c:func:`PyObject_Size`, och har samma signatur.  Denna plats kan sättas till ``NULL`` om objektet inte har någon definierad längd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3ba95514f409366e396f8269b21afad0:l:sv",
+    "source": "This function is used by :c:func:`PyObject_GetItem` and :c:func:`PySequence_GetSlice`, and has the same signature as :c:func:`!PyObject_GetItem`.  This slot must be filled for the :c:func:`PyMapping_Check` function to return ``1``, it can be ``NULL`` otherwise.",
+    "previous": "Denna funktion används av :c:func:`PyObject_GetItem` och :c:func:`PySequence_GetSlice`, och har samma signatur som :c:func:`!PyObject_GetItem`.  Denna slot måste vara fylld för att funktionen :c:func:`PyMapping_Check` ska returnera ``1``, annars kan den vara ``NULL``.",
+    "proposal": "Denna funktion används av :c:func:`PyObject_GetItem` och :c:func:`PySequence_GetSlice`, och har samma signatur som :c:func:`!PyObject_GetItem`.  Denna plats måste vara fylld för att funktionen :c:func:`PyMapping_Check` ska returnera ``1``, annars kan den vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:80a8a41262d05d0e16e326ec38f7d2d5:l:sv",
+    "source": "This function is used by :c:func:`PyObject_SetItem`, :c:func:`PyObject_DelItem`, :c:func:`PySequence_SetSlice` and :c:func:`PySequence_DelSlice`.  It has the same signature as :c:func:`!PyObject_SetItem`, but *v* can also be set to ``NULL`` to delete an item.  If this slot is ``NULL``, the object does not support item assignment and deletion.",
+    "previous": "Denna funktion används av :c:func:`PyObject_SetItem`, :c:func:`PyObject_DelItem`, :c:func:`PySequence_SetSlice` och :c:func:`PySequence_DelSlice`.  Den har samma signatur som :c:func:`!PyObject_SetItem`, men *v* kan också sättas till ``NULL`` för att radera ett objekt.  Om denna slot är ``NULL`` har objektet inte stöd för tilldelning och borttagning av objekt.",
+    "proposal": "Denna funktion används av :c:func:`PyObject_SetItem`, :c:func:`PyObject_DelItem`, :c:func:`PySequence_SetSlice` och :c:func:`PySequence_DelSlice`.  Den har samma signatur som :c:func:`!PyObject_SetItem`, men *v* kan också sättas till ``NULL`` för att radera ett objekt.  Om denna plats är ``NULL`` har objektet inte stöd för tilldelning och borttagning av objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:181596ecaea67243de4d5bf91a097030:l:sv",
+    "source": "Sequence Object Structures",
+    "previous": "Strukturer för sekvensobjekt",
+    "proposal": "Strukturer för sekvensobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:98762ee44ef606fc7688d8d694116c29:l:sv",
+    "source": "This function is used by :c:func:`PySequence_Size` and :c:func:`PyObject_Size`, and has the same signature.  It is also used for handling negative indices via the :c:member:`~PySequenceMethods.sq_item` and the :c:member:`~PySequenceMethods.sq_ass_item` slots.",
+    "previous": "Denna funktion används av :c:func:`PySequence_Size` och :c:func:`PyObject_Size`, och har samma signatur.  Den används också för att hantera negativa index via :c:member:`~PySequenceMethods.sq_item` och :c:member:`~PySequenceMethods.sq_ass_item`.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_Size` och :c:func:`PyObject_Size`, och har samma signatur.  Den används också för att hantera negativa index via :c:member:`~PySequenceMethods.sq_item` och :c:member:`~PySequenceMethods.sq_ass_item`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:186690eb4432bf492e7a33c16aae1d13:l:sv",
+    "source": "This function is used by :c:func:`PySequence_Concat` and has the same signature.  It is also used by the ``+`` operator, after trying the numeric addition via the :c:member:`~PyNumberMethods.nb_add` slot.",
+    "previous": "Denna funktion används av :c:func:`PySequence_Concat` och har samma signatur.  Den används också av operatorn ``+``, efter att ha försökt numerisk addition via :c:member:`~PyNumberMethods.nb_add` slot.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_Concat` och har samma signatur.  Den används också av operatorn ``+``, efter att ha försökt numerisk addition via :c:member:`~PyNumberMethods.nb_add`-platsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5185c5e460d92a7206948d226892defc:l:sv",
+    "source": "This function is used by :c:func:`PySequence_Repeat` and has the same signature.  It is also used by the ``*`` operator, after trying numeric multiplication via the :c:member:`~PyNumberMethods.nb_multiply` slot.",
+    "previous": "Denna funktion används av :c:func:`PySequence_Repeat` och har samma signatur.  Den används också av operatorn ``*``, efter att ha försökt numerisk multiplikation via :c:member:`~PyNumberMethods.nb_multiply` slot.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_Repeat` och har samma signatur.  Den används också av operatorn ``*``, efter att ha försökt numerisk multiplikation via :c:member:`~PyNumberMethods.nb_multiply`-platsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5a528cc77e4ea4511c560781e8d3e94b:l:sv",
+    "source": "This function is used by :c:func:`PySequence_GetItem` and has the same signature.  It is also used by :c:func:`PyObject_GetItem`, after trying the subscription via the :c:member:`~PyMappingMethods.mp_subscript` slot. This slot must be filled for the :c:func:`PySequence_Check` function to return ``1``, it can be ``NULL`` otherwise.",
+    "previous": "Denna funktion används av :c:func:`PySequence_GetItem` och har samma signatur.  Den används också av :c:func:`PyObject_GetItem`, efter att ha provat prenumerationen via :c:member:`~PyMappingMethods.mp_subscript` slot. Denna slot måste vara fylld för att funktionen :c:func:`PySequence_Check` skall returnera ``1``, annars kan den vara ``NULL``.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_GetItem` och har samma signatur.  Den används också av :c:func:`PyObject_GetItem`, efter att ha provat indexeringen via :c:member:`~PyMappingMethods.mp_subscript`-platsen. Denna plats måste vara fylld för att funktionen :c:func:`PySequence_Check` ska returnera ``1``, annars kan den vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:facc39b6581e2fe3f2b278e9fc3d8a26:l:sv",
+    "source": "Negative indexes are handled as follows: if the :c:member:`~PySequenceMethods.sq_length` slot is filled, it is called and the sequence length is used to compute a positive index which is passed to  :c:member:`~PySequenceMethods.sq_item`.  If :c:member:`!sq_length` is ``NULL``, the index is passed as is to the function.",
+    "previous": "Negativa index hanteras på följande sätt: om :c:member:`~PySequenceMethods.sq_length` är fylld, anropas den och sekvenslängden används för att beräkna ett positivt index som skickas till :c:member:`~PySequenceMethods.sq_item`.  Om :c:member:`!sq_length` är ``NULL``, skickas indexet som det är till funktionen.",
+    "proposal": "Negativa index hanteras på följande sätt: om :c:member:`~PySequenceMethods.sq_length` är fylld, anropas den och sekvenslängden används för att beräkna ett positivt index som skickas till :c:member:`~PySequenceMethods.sq_item`.  Om :c:member:`!sq_length` är ``NULL``, skickas indexet som det är till funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:de7529d69c895c314786540daf7dcce6:l:sv",
+    "source": "This function is used by :c:func:`PySequence_SetItem` and has the same signature.  It is also used by :c:func:`PyObject_SetItem` and :c:func:`PyObject_DelItem`, after trying the item assignment and deletion via the :c:member:`~PyMappingMethods.mp_ass_subscript` slot. This slot may be left to ``NULL`` if the object does not support item assignment and deletion.",
+    "previous": "Denna funktion används av :c:func:`PySequence_SetItem` och har samma signatur.  Den används också av :c:func:`PyObject_SetItem` och :c:func:`PyObject_DelItem`, efter att ha försökt tilldelning och borttagning av objekt via :c:member:`~PyMappingMethods.mp_ass_subscript` slot. Denna slot kan lämnas till ``NULL`` om objektet inte stöder tilldelning och borttagning av objekt.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_SetItem` och har samma signatur.  Den används också av :c:func:`PyObject_SetItem` och :c:func:`PyObject_DelItem`, efter att ha försökt tilldelning och borttagning av objekt via :c:member:`~PyMappingMethods.mp_ass_subscript`-platsen. Denna plats kan lämnas till ``NULL`` om objektet inte stöder tilldelning och borttagning av objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:90be92bf4929f81eaa20b7dc3333c3dc:l:sv",
+    "source": "This function may be used by :c:func:`PySequence_Contains` and has the same signature.  This slot may be left to ``NULL``, in this case :c:func:`!PySequence_Contains` simply traverses the sequence until it finds a match.",
+    "previous": "Denna funktion kan användas av :c:func:`PySequence_Contains` och har samma signatur.  Denna plats kan lämnas till ``NULL``, i detta fall kommer :c:func:`!PySequence_Contains` helt enkelt att korsa sekvensen tills den hittar en matchning.",
+    "proposal": "Denna funktion kan användas av :c:func:`PySequence_Contains` och har samma signatur.  Denna plats kan lämnas till ``NULL``, i detta fall kommer :c:func:`!PySequence_Contains` helt enkelt att gå igenom sekvensen tills den hittar en matchning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a97d6fc0178429f6e30ce0c90a20f06a:l:sv",
+    "source": "This function is used by :c:func:`PySequence_InPlaceConcat` and has the same signature.  It should modify its first operand, and return it.  This slot may be left to ``NULL``, in this case :c:func:`!PySequence_InPlaceConcat` will fall back to :c:func:`PySequence_Concat`.  It is also used by the augmented assignment ``+=``, after trying numeric in-place addition via the :c:member:`~PyNumberMethods.nb_inplace_add` slot.",
+    "previous": "Denna funktion används av :c:func:`PySequence_InPlaceConcat` och har samma signatur.  Den bör modifiera sin första operand och returnera den.  Denna plats kan lämnas till ``NULL``, i detta fall kommer :c:func:`!PySequence_InPlaceConcat` att falla tillbaka till :c:func:`PySequence_Concat`.  Den används också av den utökade tilldelningen ``+=``, efter att ha försökt numerisk in-place addition via :c:member:`~PyNumberMethods.nb_inplace_add` slot.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_InPlaceConcat` och har samma signatur.  Den bör modifiera sin första operand och returnera den.  Denna plats kan lämnas till ``NULL``, i detta fall kommer :c:func:`!PySequence_InPlaceConcat` att falla tillbaka till :c:func:`PySequence_Concat`.  Den används också av den utökade tilldelningen ``+=``, efter att ha försökt numerisk addition på plats via :c:member:`~PyNumberMethods.nb_inplace_add`-platsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b799d5f18881a398425817007ce37da9:l:sv",
+    "source": "This function is used by :c:func:`PySequence_InPlaceRepeat` and has the same signature.  It should modify its first operand, and return it.  This slot may be left to ``NULL``, in this case :c:func:`!PySequence_InPlaceRepeat` will fall back to :c:func:`PySequence_Repeat`.  It is also used by the augmented assignment ``*=``, after trying numeric in-place multiplication via the :c:member:`~PyNumberMethods.nb_inplace_multiply` slot.",
+    "previous": "Denna funktion används av :c:func:`PySequence_InPlaceRepeat` och har samma signatur.  Den bör modifiera sin första operand och returnera den.  Denna plats kan lämnas till ``NULL``, i detta fall kommer :c:func:`!PySequence_InPlaceRepeat` att falla tillbaka till :c:func:`PySequence_Repeat`.  Den används också av den utökade tilldelningen ``*=``, efter att ha försökt numerisk multiplikation på plats via :c:member:`~PyNumberMethods.nb_inplace_multiply` slot.",
+    "proposal": "Denna funktion används av :c:func:`PySequence_InPlaceRepeat` och har samma signatur.  Den bör modifiera sin första operand och returnera den.  Denna plats kan lämnas till ``NULL``, i detta fall kommer :c:func:`!PySequence_InPlaceRepeat` att falla tillbaka till :c:func:`PySequence_Repeat`.  Den används också av den utökade tilldelningen ``*=``, efter att ha försökt numerisk multiplikation på plats via :c:member:`~PyNumberMethods.nb_inplace_multiply`-platsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d2e0716e40df3c5f6390d953accd0e44:l:sv",
+    "source": "Buffer Object Structures",
+    "previous": "Strukturer för buffertobjekt",
+    "proposal": "Strukturer för buffertobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

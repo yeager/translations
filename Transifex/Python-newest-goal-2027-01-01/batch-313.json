@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a5b18ecb87230dfc13cfc10aa5a5fcff:l:sv",
+    "source": "Before version 3.8 it was necessary to set the :c:macro:`Py_TPFLAGS_HAVE_FINALIZE` flags bit in order for this field to be used.  This is no longer required.",
+    "previous": "Före version 3.8 var det nödvändigt att sätta flaggbiten :c:macro:`Py_TPFLAGS_HAVE_FINALIZE` för att detta fält skulle kunna användas.  Detta är inte längre nödvändigt.",
+    "proposal": "Före version 3.8 var det nödvändigt att sätta flaggbiten :c:macro:`Py_TPFLAGS_HAVE_FINALIZE` för att detta fält skulle kunna användas.  Detta är inte längre nödvändigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:bcaa05cbb503de6e2240b9458f2231bb:l:sv",
+    "source": ":pep:`442`: \"Safe object finalization\"",
+    "previous": ":pep:`442`: \"Säkert objekt färdigställs\"",
+    "proposal": ":pep:`442`: ”Säker objektfinalisering”",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:87e324855923d287a43203286df014e9:l:sv",
+    "source": "A :ref:`vectorcall function <vectorcall>` to use for calls of this type object (rather than instances). In other words, ``tp_vectorcall`` can be used to optimize ``type.__call__``, which typically returns a new instance of *type*.",
+    "previous": "En :ref:`vectorcall-funktion <vectorcall>` att använda för anrop av detta typobjekt (snarare än instanser). Med andra ord kan ``tp_vectorcall`` användas för att optimera ``type.__call__``, som vanligtvis returnerar en ny instans av *type*.",
+    "proposal": "En :ref:`vectorcall-funktion <vectorcall>` att använda för anrop av detta typobjekt (snarare än instanser). Med andra ord kan ``tp_vectorcall`` användas för att optimera ``type.__call__``, som vanligtvis returnerar en ny instans av *type*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cc0496b2442b7fbe0526364df7900e7d:l:sv",
+    "source": "As with any vectorcall function, if ``tp_vectorcall`` is ``NULL``, the *tp_call* protocol (``Py_TYPE(type)->tp_call``) is used instead.",
+    "previous": "Som med alla vectorcall-funktioner, om ``tp_vectorcall`` är ``NULL``, används *tp_call*-protokollet (``Py_TYPE(type)->tp_call``) istället.",
+    "proposal": "Som med alla vectorcall-funktioner, om ``tp_vectorcall`` är ``NULL``, används *tp_call*-protokollet (``Py_TYPE(type)->tp_call``) i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a1153f090e2b2eaff2cfb5147242ee61:l:sv",
+    "source": "The :ref:`vectorcall protocol <vectorcall>` requires that the vectorcall function has the same behavior as the corresponding ``tp_call``. This means that ``type->tp_vectorcall`` must match the behavior of ``Py_TYPE(type)->tp_call``.",
+    "previous": ":ref:``vectorcall protokollet <vectorcall>`` kräver att vectorcall funktionen har samma beteende som motsvarande ``tp_call``. Detta innebär att ``type-&gt;tp_vectorcall`` måste matcha beteendet hos ``Py_TYPE(type)-&gt;tp_call``.",
+    "proposal": ":ref:`Vektorprotokollet <vectorcall>` kräver att vektoranropsfunktionen har samma beteende som motsvarande ``tp_call``. Det innebär att ``type->tp_vectorcall`` måste motsvara beteendet hos ``Py_TYPE(type)->tp_call``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c9ac832c6abc633f721544ae02ae049e:l:sv",
+    "source": "calls ``type->tp_new``,",
+    "previous": "anropar ``type->tp_new``,",
+    "proposal": "anropar ``type->tp_new``,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:aa39d062e61d18474d2c5f455fd05a65:l:sv",
+    "source": "if the result is a subclass of *type*, calls ``type->tp_init`` on the result of ``tp_new``, and",
+    "previous": "om resultatet är en subklass av *type*, anropar ``type->tp_init`` på resultatet av ``tp_new``, och",
+    "proposal": "om resultatet är en subklass av *type*, anropar ``type->tp_init`` på resultatet av ``tp_new``, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b33588adc76ecda40be31d82b807abe8:l:sv",
+    "source": "returns the result of ``tp_new``.",
+    "previous": "returnerar resultatet av ``tp_new``.",
+    "proposal": "returnerar resultatet av ``tp_new``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7ea30769db1d97faea1f1ab2d1e31942:l:sv",
+    "source": "Typically, ``tp_vectorcall`` is overridden to optimize this process for specific :c:member:`~PyTypeObject.tp_new` and :c:member:`~PyTypeObject.tp_init`. When doing this for user-subclassable types, note that both can be overridden (using :py:func:`~object.__new__` and :py:func:`~object.__init__`, respectively).",
+    "previous": "Vanligtvis är ``tp_vectorcall`` åsidosatt för att optimera denna process för specifika :c:member:`~PyTypeObject.tp_new` och :c:member:`~PyTypeObject.tp_init`. När du gör detta för användarsubklassbara typer, notera att båda kan åsidosättas (med :py:func:`~object.__new__` respektive :py:func:`~object.__init__`).",
+    "proposal": "Vanligtvis är ``tp_vectorcall`` åsidosatt för att optimera denna process för specifika :c:member:`~PyTypeObject.tp_new` och :c:member:`~PyTypeObject.tp_init`. När du gör detta för typer som användare kan skapa underklasser av, tänk på att båda kan åsidosättas (med :py:func:`~object.__new__` respektive :py:func:`~object.__init__`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e655290e611b3a7ff78c89db87fb9266:l:sv",
+    "source": "This field is never inherited.",
+    "previous": "Detta fält är aldrig ärftligt.",
+    "proposal": "Detta fält är aldrig ärftligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5d612da084e3804ce4140a014c244095:l:sv",
+    "source": "(the field exists since 3.8 but it's only used since 3.9)",
+    "previous": "(fältet har funnits sedan 3.8 men det används bara sedan 3.9)",
+    "proposal": "(fältet har funnits sedan 3.8 men det används bara sedan 3.9)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:dc9c6d0bbc328d87402bf65df6e5240e:l:sv",
+    "source": "Internal. Do not use.",
+    "previous": "Internt. Får inte användas.",
+    "proposal": "Internt. Får inte användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:955d789c514b6281d7e7307cff9aa028:l:sv",
+    "source": "Static Types",
+    "previous": "Statiska typer",
+    "proposal": "Statiska typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d66dfb96732e26658f4b99af60287fe4:l:sv",
+    "source": "Traditionally, types defined in C code are *static*, that is, a static :c:type:`PyTypeObject` structure is defined directly in code and initialized using :c:func:`PyType_Ready`.",
+    "previous": "Traditionellt är typer som definieras i C-kod *statiska*, det vill säga en statisk :c:type:`PyTypeObject`-struktur definieras direkt i koden och initieras med :c:func:`PyType_Ready`.",
+    "proposal": "Traditionellt är typer som definieras i C-kod *statiska*, det vill säga en statisk :c:type:`PyTypeObject`-struktur definieras direkt i koden och initialiseras med :c:func:`PyType_Ready`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:015fb2f0c9a19b241c1d26f9f5857331:l:sv",
+    "source": "Static type objects are shared across :ref:`sub-interpreters <sub-interpreter-support>`, so they should not include any subinterpreter-specific state.",
+    "previous": "Statiska typobjekt delas mellan :ref:`undertolkare <sub-interpreter-support>`, så de bör inte innehålla något undertolkarspecifikt tillstånd.",
+    "proposal": "Statiska typobjekt delas mellan :ref:`undertolkare <sub-interpreter-support>`, så de bör inte innehålla något undertolkarspecifikt tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0efa5e0a016923b93f4d439294fdc115:l:sv",
+    "source": "Also, since :c:type:`PyTypeObject` is only part of the :ref:`Limited API <limited-c-api>` as an opaque struct, any extension modules using static types must be compiled for a specific Python minor version.",
+    "previous": "Eftersom :c:type:`PyTypeObject` endast är en del av :ref:`Limited API <limited-c-api>` som en opak struktur, måste alla tilläggsmoduler som använder statiska typer kompileras för en specifik mindre Python-version.",
+    "proposal": "Eftersom :c:type:`PyTypeObject` endast ingår i :ref:`Limited API <limited-c-api>` som en opak struktur måste dessutom alla tilläggsmoduler som använder statiska typer kompileras för en specifik mindre Python-version.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:13f7805f41833c139490b90a37ba6e60:l:sv",
+    "source": "Heap Types",
+    "previous": "Typer av högar",
+    "proposal": "Heaptyper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cf402c9abf98a1d6cebfdc4ccb32d5d2:l:sv",
+    "source": "An alternative to :ref:`static types <static-types>` is *heap-allocated types*, or *heap types* for short, which correspond closely to classes created by Python's ``class`` statement. Heap types have the :c:macro:`Py_TPFLAGS_HEAPTYPE` flag set.",
+    "previous": "Ett alternativ till :ref:``static types <static-types>`` är *heap-allocated types*, eller kort och gott *heap types*, som nära motsvarar klasser skapade av Pythons ``class``-sats. Heap-typer har flaggan :c:macro:`Py_TPFLAGS_HEAPTYPE` inställd.",
+    "proposal": "Ett alternativ till :ref:`statiska typer <static-types>` är *heapallokerade typer*, eller kort *heaptyper*, som nära motsvarar klasser skapade av Pythons ``class``-sats. Heaptyper har flaggan :c:macro:`Py_TPFLAGS_HEAPTYPE` inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:470c1cbb41201bd1a76270a4cc378b22:l:sv",
+    "source": "This is done by filling a :c:type:`PyType_Spec` structure and calling :c:func:`PyType_FromSpec`, :c:func:`PyType_FromSpecWithBases`, :c:func:`PyType_FromModuleAndSpec`, or :c:func:`PyType_FromMetaclass`.",
+    "previous": "Detta görs genom att fylla en :c:type:`PyType_Spec`-struktur och anropa :c:func:`PyType_FromSpec`, :c:func:`PyType_FromSpecWithBases`, :c:func:`PyType_FromModuleAndSpec`, eller :c:func:`PyType_FromMetaclass`.",
+    "proposal": "Detta görs genom att fylla en :c:type:`PyType_Spec`-struktur och anropa :c:func:`PyType_FromSpec`, :c:func:`PyType_FromSpecWithBases`, :c:func:`PyType_FromModuleAndSpec`, eller :c:func:`PyType_FromMetaclass`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2dc12713e1c4b383344e6072151d45b2:l:sv",
+    "source": "Number Object Structures",
+    "previous": "Strukturer för nummerobjekt",
+    "proposal": "Strukturer för nummerobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

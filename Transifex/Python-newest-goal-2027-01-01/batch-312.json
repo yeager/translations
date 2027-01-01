@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:659cf68b4cec28bc625e88994f8f62e4:l:sv",
+    "source": "void tp_finalize(PyObject *self);",
+    "previous": "void tp_finalize(PyObject *self);",
+    "proposal": "void tp_finalize(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:98e6ed37ea02f438b31e05676944d376:l:sv",
+    "source": "The primary purpose of finalization is to perform any non-trivial cleanup that must be performed before the object is destroyed, while the object and any other objects it directly or indirectly references are still in a consistent state.  The finalizer is allowed to execute arbitrary Python code.",
+    "previous": "Det primära syftet med finalization är att utföra alla icke-triviala rensningar som måste utföras innan objektet förstörs, medan objektet och alla andra objekt som det direkt eller indirekt refererar till fortfarande är i ett konsekvent tillstånd.  Finalizern tillåts exekvera godtycklig Python-kod.",
+    "proposal": "Det främsta syftet med finalisering är att utföra all icke-trivial rensning som krävs innan objektet förstörs, medan objektet och alla andra objekt som det direkt eller indirekt refererar till fortfarande är i ett konsekvent tillstånd. Finaliseraren får köra godtycklig Python-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a23fe43431f1a975323ef41859dcbf9e:l:sv",
+    "source": "Before Python automatically finalizes an object, some of the object's direct or indirect referents might have themselves been automatically finalized. However, none of the referents will have been automatically cleared (:c:member:`~PyTypeObject.tp_clear`) yet.",
+    "previous": "Innan Python automatiskt finaliserar ett objekt kan några av objektets direkta eller indirekta referenter själva ha finaliserats automatiskt. Ingen av referenterna kommer dock att ha blivit automatiskt rensade (:c:member:`~PyTypeObject.tp_clear`) ännu.",
+    "proposal": "Innan Python automatiskt finaliserar ett objekt kan några av objektets direkta eller indirekta referenter själva ha finaliserats automatiskt. Ingen av referenterna kommer dock att ha blivit automatiskt rensade (:c:member:`~PyTypeObject.tp_clear`) ännu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:ce9fe0371ee48da4025b78a0b4b03d97:l:sv",
+    "source": "After Python automatically finalizes an object, Python might start automatically clearing (:c:member:`~PyTypeObject.tp_clear`) the object and its referents (direct and indirect).  Cleared objects are not guaranteed to be in a consistent state; a finalized object must be able to tolerate cleared referents.",
+    "previous": "Efter att Python automatiskt har slutfört ett objekt kan Python automatiskt börja rensa (:c:member:`~PyTypeObject.tp_clear`) objektet och dess referenter (direkta och indirekta).  Rensade objekt garanteras inte att vara i ett konsekvent tillstånd; ett färdigställt objekt måste kunna tolerera rensade referenter.",
+    "proposal": "Efter att Python automatiskt har slutfört ett objekt kan Python automatiskt börja rensa (:c:member:`~PyTypeObject.tp_clear`) objektet och dess referenter (direkta och indirekta).  Rensade objekt garanteras inte att vara i ett konsekvent tillstånd; ett färdigställt objekt måste kunna tolerera rensade referenter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:24f2a8318544d281095083b733a6cab4:l:sv",
+    "source": "An object is not guaranteed to be automatically finalized before its destructor (:c:member:`~PyTypeObject.tp_dealloc`) is called.  It is recommended to call :c:func:`PyObject_CallFinalizerFromDealloc` at the beginning of :c:member:`!tp_dealloc` to guarantee that the object is always finalized before destruction.",
+    "previous": "Det är inte garanterat att ett objekt automatiskt finaliseras innan dess destruktor (:c:member:`~PyTypeObject.tp_dealloc`) anropas.  Det rekommenderas att anropa :c:func:`PyObject_CallFinalizerFromDealloc` i början av :c:member:`!tp_dealloc` för att garantera att objektet alltid slutförs innan det förstörs.",
+    "proposal": "Det är inte garanterat att ett objekt automatiskt finaliseras innan dess destruktor (:c:member:`~PyTypeObject.tp_dealloc`) anropas.  Det rekommenderas att anropa :c:func:`PyObject_CallFinalizerFromDealloc` i början av :c:member:`!tp_dealloc` för att garantera att objektet alltid finaliseras innan det förstörs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0f0d772dcdb7bd9d971f87f61054de22:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_finalize` function can be called from any thread, although the :term:`GIL` will be held.",
+    "previous": "Funktionen :c:member:`~PyTypeObject.tp_finalize` kan anropas från valfri tråd, även om :term:`GIL` kommer att hållas kvar.",
+    "proposal": "Funktionen :c:member:`~PyTypeObject.tp_finalize` kan anropas från valfri tråd, även om :term:`GIL` kommer att hållas kvar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b240527f4f4f6518f88948e34b440cca:l:sv",
+    "source": "The :c:member:`!tp_finalize` function can be called during shutdown, after some global variables have been deleted.  See the documentation of the :meth:`~object.__del__` method for details.",
+    "previous": "Funktionen :c:member:`!tp_finalize` kan anropas under nedstängning, efter att vissa globala variabler har tagits bort.  Se dokumentationen för metoden :meth:`~object.__del__` för detaljer.",
+    "proposal": "Funktionen :c:member:`!tp_finalize` kan anropas under nedstängning, efter att vissa globala variabler har tagits bort.  Se dokumentationen för metoden :meth:`~object.__del__` för detaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:ea0d5b9adfdab33ef4b94a4236483513:l:sv",
+    "source": "Python might mark the object as *finalized*.  Currently, Python always marks objects whose type supports garbage collection (i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set in :c:member:`~PyTypeObject.tp_flags`) and never marks other types of objects; this might change in a future version.",
+    "previous": "Python kan markera objektet som *finalized*.  För närvarande markerar Python alltid objekt vars typ stöder garbage collection (dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd i :c:member:`~PyTypeObject.tp_flags`) och markerar aldrig andra typer av objekt; detta kan ändras i en framtida version.",
+    "proposal": "Python kan markera objektet som *finalized*.  För närvarande markerar Python alltid objekt vars typ stöder garbage collection (dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd i :c:member:`~PyTypeObject.tp_flags`) och markerar aldrig andra typer av objekt; detta kan ändras i en framtida version.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:716212548177ba43f16b31c07444fe54:l:sv",
+    "source": "If the object is not marked as *finalized* and its :c:member:`!tp_finalize` finalizer function is non-``NULL``, the finalizer function is called.",
+    "previous": "Om objektet inte är markerat som *finalized* och dess :c:member:`!tp_finalize` finalizer-funktion är icke-``NULL``, anropas finalizer-funktionen.",
+    "proposal": "Om objektet inte är markerat som *finalized* och dess :c:member:`!tp_finalize` finaliseringsfunktion är icke-``NULL``, anropas finaliseringsfunktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2ccea4a8c547b0cb17bff9913e408c45:l:sv",
+    "source": "If the finalizer function was called and the finalizer made the object reachable (i.e., there is a reference to the object and it is not a member of a :term:`cyclic isolate`), then the finalizer is said to have *resurrected* the object.  It is unspecified whether the finalizer can also resurrect the object by adding a new reference to the object that does not make it reachable, i.e., the object is (still) a member of a cyclic isolate.",
+    "previous": "Om finalizer-funktionen anropades och finalizer gjorde objektet nåbart (dvs. det finns en referens till objektet och det är inte medlem i ett :term:`cykliskt isolat`), sägs finalizer ha *återuppväckt* objektet.  Det är ospecificerat om finalizern också kan återuppliva objektet genom att lägga till en ny referens till objektet som inte gör det nåbart, dvs. objektet är (fortfarande) medlem i ett cykliskt isolat.",
+    "proposal": "Om finaliseringsfunktionen anropades och finaliseraren gjorde objektet nåbart (dvs. det finns en referens till objektet och det är inte medlem i ett :term:`cyclic isolate`), sägs finaliseraren ha *återuppväckt* objektet.  Det är ospecificerat om finaliseraren också kan återuppliva objektet genom att lägga till en ny referens till objektet som inte gör det nåbart, dvs. objektet är (fortfarande) medlem i ett cykliskt isolat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6baaa00820d5d48342a8a97f72ab2524:l:sv",
+    "source": "If the finalizer resurrected the object, the object's pending destruction is canceled and the object's *finalized* mark might be removed if present.  Currently, Python never removes the *finalized* mark; this might change in a future version.",
+    "previous": "Om finalizer återuppväckte objektet avbryts objektets väntande förstörelse och objektets *finalized*-märke kan tas bort om det finns.  För närvarande tar Python aldrig bort *finalized*-markeringen; detta kan ändras i en framtida version.",
+    "proposal": "Om finaliseraren återuppväckte objektet avbryts objektets väntande förstörelse och objektets *finalized*-märke kan tas bort om det finns.  För närvarande tar Python aldrig bort *finalized*-markeringen; detta kan ändras i en framtida version.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:dbc2457685a89730ff7b7ea68f750de8:l:sv",
+    "source": "*Automatic finalization* refers to any finalization performed by Python except via calls to :c:func:`PyObject_CallFinalizer` or :c:func:`PyObject_CallFinalizerFromDealloc`.  No guarantees are made about when, if, or how often an object is automatically finalized, except:",
+    "previous": "*Automatisk finalisering* avser all finalisering som utförs av Python utom via anrop till :c:func:`PyObject_CallFinalizer` eller :c:func:`PyObject_CallFinalizerFromDealloc`.  Inga garantier ges för när, om eller hur ofta ett objekt automatiskt slutförs, förutom:",
+    "proposal": "*Automatisk finalisering* avser all finalisering som utförs av Python utom via anrop till :c:func:`PyObject_CallFinalizer` eller :c:func:`PyObject_CallFinalizerFromDealloc`.  Inga garantier ges för när, om eller hur ofta ett objekt automatiskt slutförs, förutom:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:60334e7acca496d2247494b3f8bcb690:l:sv",
+    "source": "Python will not automatically finalize an object if finalizing it would not mark the object as *finalized*.  Currently, this applies to objects whose type does not support garbage collection, i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is not set.  Such objects can still be manually finalized by calling :c:func:`PyObject_CallFinalizer` or :c:func:`PyObject_CallFinalizerFromDealloc`.",
+    "previous": "Python kommer inte automatiskt att slutföra ett objekt om det inte skulle markera objektet som *slutfört*.  För närvarande gäller detta för objekt vars typ inte stöder garbage collection, dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inte inställd.  Sådana objekt kan fortfarande slutföras manuellt genom att anropa :c:func:`PyObject_CallFinalizer` eller :c:func:`PyObject_CallFinalizerFromDealloc`.",
+    "proposal": "Python kommer inte automatiskt att finalisera ett objekt om det inte skulle markera objektet som *finalized*.  För närvarande gäller detta för objekt vars typ inte stöder garbage collection, dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inte inställd.  Sådana objekt kan fortfarande finaliseras manuellt genom att anropa :c:func:`PyObject_CallFinalizer` eller :c:func:`PyObject_CallFinalizerFromDealloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4b42ea3d6f1914776a28605d7748a14a:l:sv",
+    "source": "Python will not automatically finalize an object after it has automatically cleared (:c:member:`~PyTypeObject.tp_clear`) the object.",
+    "previous": "Python kommer inte automatiskt att slutföra ett objekt efter att det automatiskt har rensat (:c:member:`~PyTypeObject.tp_clear`) objektet.",
+    "proposal": "Python kommer inte automatiskt att finalisera ett objekt efter att det automatiskt har rensat (:c:member:`~PyTypeObject.tp_clear`) objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:04d329505ee3393f97687d39089088fd:l:sv",
+    "source": "If an object is a member of a :term:`cyclic isolate`, Python will not automatically finalize it after automatically clearing (see :c:member:`~PyTypeObject.tp_clear`) any other member.",
+    "previous": "Om ett objekt är medlem i ett :term:`cykliskt isolat`, kommer Python inte automatiskt att slutföra det efter att automatiskt ha rensat (se :c:member:`~PyTypeObject.tp_clear`) någon annan medlem.",
+    "proposal": "Om ett objekt är medlem i ett :term:`cyclic isolate`, kommer Python inte automatiskt att finalisera det efter att automatiskt ha rensat (se :c:member:`~PyTypeObject.tp_clear`) någon annan medlem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:55740f5bfc85eb21397cf001ad925430:l:sv",
+    "source": "If Python is going to automatically clear an object (:c:member:`~PyTypeObject.tp_clear`), it will automatically finalize the object first.",
+    "previous": "Om Python automatiskt ska rensa ett objekt (:c:member:`~PyTypeObject.tp_clear`), kommer det automatiskt att slutföra objektet först.",
+    "proposal": "Om Python automatiskt ska rensa ett objekt (:c:member:`~PyTypeObject.tp_clear`), kommer det automatiskt att finalisera objektet först.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:eb028693d51805bb57ab003d7e816e15:l:sv",
+    "source": "Python currently only automatically finalizes objects that are members of a :term:`cyclic isolate`, but future versions might finalize objects regularly before their destruction.",
+    "previous": "Python slutför för närvarande endast automatiskt objekt som är medlemmar i en :term:`cykliskt isolat`, men framtida versioner kan komma att slutföra objekt regelbundet innan de förstörs.",
+    "proposal": "Python slutför för närvarande endast automatiskt objekt som är medlemmar i en :term:`cyclic isolate`, men framtida versioner kan komma att finalisera objekt regelbundet innan de förstörs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:eb2ac89fdf0e7b059f9f6d4f093d3a2e:l:sv",
+    "source": "To manually finalize an object, do not call this function directly; call :c:func:`PyObject_CallFinalizer` or :c:func:`PyObject_CallFinalizerFromDealloc` instead.",
+    "previous": "Om du vill slutföra ett objekt manuellt ska du inte anropa den här funktionen direkt, utan anropa istället :c:func:`PyObject_CallFinalizer` eller :c:func:`PyObject_CallFinalizerFromDealloc`.",
+    "proposal": "Om du vill finalisera ett objekt manuellt ska du inte anropa den här funktionen direkt, utan anropa i stället :c:func:`PyObject_CallFinalizer` eller :c:func:`PyObject_CallFinalizerFromDealloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:25103fcb51acd72d721983967b2a18d7:l:sv",
+    "source": ":c:member:`~PyTypeObject.tp_finalize` should leave the current exception status unchanged.  The recommended way to write a non-trivial finalizer is to back up the exception at the beginning by calling :c:func:`PyErr_GetRaisedException` and restore the exception at the end by calling :c:func:`PyErr_SetRaisedException`.  If an exception is encountered in the middle of the finalizer, log and clear it with :c:func:`PyErr_WriteUnraisable` or :c:func:`PyErr_FormatUnraisable`.  For example::",
+    "previous": ":c:member:`~PyTypeObject.tp_finalize` bör lämna den aktuella undantagsstatusen oförändrad.  Det rekommenderade sättet att skriva en icke-trivial finalizer är att säkerhetskopiera undantaget i början genom att anropa :c:func:`PyErr_GetRaisedException` och återställa undantaget i slutet genom att anropa :c:func:`PyErr_SetRaisedException`.  Om ett undantag påträffas i mitten av finalizer, logga och rensa det med :c:func:`PyErr_WriteUnraisable` eller :c:func:`PyErr_FormatUnraisable`.  Till exempel::",
+    "proposal": ":c:member:`~PyTypeObject.tp_finalize` bör lämna den aktuella undantagsstatusen oförändrad.  Det rekommenderade sättet att skriva en icke-trivial finaliserare är att säkerhetskopiera undantaget i början genom att anropa :c:func:`PyErr_GetRaisedException` och återställa undantaget i slutet genom att anropa :c:func:`PyErr_SetRaisedException`.  Om ett undantag påträffas under finaliseringen, logga och rensa det med :c:func:`PyErr_WriteUnraisable` eller :c:func:`PyErr_FormatUnraisable`.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:fbf898dce5dfdf98b5b58b7b1d8b5ff2:l:sv",
+    "source": "static void\nfoo_finalize(PyObject *self)\n{\n    // Save the current exception, if any.\n    PyObject *exc = PyErr_GetRaisedException();\n\n    // ...\n\n    if (do_something_that_might_raise() != success_indicator) {\n        PyErr_WriteUnraisable(self);\n        goto done;\n    }\n\ndone:\n    // Restore the saved exception.  This silently discards any exception\n    // raised above, so be sure to call PyErr_WriteUnraisable first if\n    // necessary.\n    PyErr_SetRaisedException(exc);\n}",
+    "previous": "statiskt void\nfoo_finalize(PyObject *self)\n{\n    // Spara det aktuella undantaget, om det finns något.\n    PyObject *exc = PyErr_GetRaisedException();\n\n    // ...\n\n    if (do_something_that_might_raise() != success_indicator) {\n        PyErr_WriteUnraisable(self);\n        goto done;\n    }\n\ndone:\n    // Återställer det sparade undantaget.  Detta förkastar i tysthet alla undantag\n    // som tagits upp ovan, så se till att anropa PyErr_WriteUnraisable först om\n    // nödvändigt.\n    PyErr_SetRaisedException(exc);\n}",
+    "proposal": "static void\nfoo_finalize(PyObject *self)\n{\n    // Save the current exception, if any.\n    PyObject *exc = PyErr_GetRaisedException();\n\n    // ...\n\n    if (do_something_that_might_raise() != success_indicator) {\n        PyErr_WriteUnraisable(self);\n        goto done;\n    }\n\ndone:\n    // Restore the saved exception.  This silently discards any exception\n    // raised above, so be sure to call PyErr_WriteUnraisable first if\n    // necessary.\n    PyErr_SetRaisedException(exc);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
