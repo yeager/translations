@@ -1,0 +1,50 @@
+[
+  {
+    "project": "retroarch",
+    "stringId": 6214167,
+    "source": "With Threaded Video, start each core frame as late as the next display refresh allows, from measured core and render times, instead of on a fixed timer. Lowers latency to what Frame Delay reaches on unthreaded video, and a frame that runs long is repeated rather than missed. With Driver Pacing in effect, the driver releases each frame, and the hold only keeps it on the display's refresh. Off: the timer paces, as before.",
+    "old": "Med trådad video: startas varje bildruta från kärnan så sent som nästa skärmuppdatering tillåter, baserat på uppmätta tider för kärnan och renderingen, i stället för med en fast timer. Det ger samma låga fördröjning som Bildfördröjning med otrådad video. Om en bildruta tar för lång tid upprepas den i stället för att hoppas över. När drivrutinssynkronisering används släpper drivrutinen varje bildruta; väntan ser bara till att den visas fram till nästa skärmuppdatering. Om funktionen är avstängd styr timern takten som tidigare.",
+    "text": "Med trådad video startas varje bildruta från kärnan så sent som nästa skärmuppdatering tillåter, utifrån uppmätta tider för kärnan och renderingen. Ingen fast timer behövs. Det ger samma låga latens som Bildrutefördröjning vid otrådad video. Om en bildruta tar för lång tid upprepas den i stället för att hoppas över. När drivrutinssynkronisering används släpper drivrutinen varje bildruta och väntan ser bara till att den visas i takt med skärmen. När funktionen är avstängd styr timern takten som tidigare.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6214169,
+    "source": "Let the graphics driver pace frames with late input and a short queue. Uses NVIDIA Reflex (Vulkan VK_NV_low_latency2, D3D11/12 NVAPI, or Vulkan via DXGI) or Vulkan AMD Anti-Lag (VK_AMD_anti_lag). See Statistics/System Information for status. 'On + Boost' raises GPU clocks. Unavailable with Scanline Sync. Threaded Video Display Pacing preserves display refresh; the driver limits content rate when no other limiter does. Frame Delay stands aside while active.",
+    "old": "Låt grafikdrivrutinen synkronisera bildrutor med sen inmatning och en kort kö. Använder NVIDIA Reflex (Vulkan VK_NV_low_latency2, D3D11/12 NVAPI eller Vulkan via DXGI) eller Vulkan AMD Anti-Lag (VK_AMD_anti_lag). Se Statistik/Systeminformation för status. ”På + Boost” höjer GPU-klockfrekvenserna. Inte tillgänglig med Scanline Sync. Bildskärmssynkronisering med trådad video bevarar skärmens uppdateringsfrekvens; drivrutinen begränsar innehållshastigheten när ingen annan begränsare gör det. Bildfördröjning åsidosätts när funktionen är aktiv.",
+    "text": "Låt grafikdrivrutinen styra bildrutornas takt med sen inmatning och en kort kö. Använder NVIDIA Reflex (Vulkan VK_NV_low_latency2, D3D11/12 NVAPI eller Vulkan via DXGI) eller Vulkan AMD Anti-Lag (VK_AMD_anti_lag). Se Statistik/Systeminformation för status. ”På + förstärkning” höjer grafikprocessorns klockfrekvenser. Inte tillgängligt med skanningslinjesynkronisering. Trådad videoskärmsynkronisering bevarar skärmens uppdateringsfrekvens. Drivrutinen begränsar innehållets hastighet när ingen annan gör det. Bildrutefördröjning är inaktiv medan funktionen används.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215163,
+    "source": "How long, in milliseconds, a controller's press is held back for the rest of a press of several buttons at once to arrive with it. Use it if a pad's simultaneous presses are taken one frame apart (Android only).",
+    "old": "Hur länge, i millisekunder, ett knapptryck från en handkontroll hålls tillbaka så att resten av ett samtidigt tryck på flera knappar hinner fram. Använd detta om en handkontroll registrerar samtidiga tryck med en bildruta emellan (endast Android).",
+    "text": "Hur länge ett knapptryck på en spelkontroll fördröjs, i millisekunder, så att övriga knappar vid ett samtidigt tryck hinner registreras. Använd detta om samtidiga tryck registreras med en bildruta emellan (endast Android).",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215285,
+    "source": "How far fullscreen media controls seek forwards or backwards.",
+    "old": "Anger hur långt kontrollerna för helskärmsuppspelning söker framåt eller bakåt.",
+    "text": "Anger hur långt framåt eller bakåt kontrollerna för helskärmsuppspelning söker.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215289,
+    "source": "Hide idle fullscreen playback controls after this delay. Zero keeps controls visible. Controls remain visible while paused, seeking or in use.",
+    "old": "Dölj vilande kontroller för helskärmsuppspelning efter denna fördröjning. Noll innebär att kontrollerna alltid visas. Kontrollerna förblir synliga när uppspelningen är pausad, vid sökning eller när de används.",
+    "text": "Dölj kontrollerna för helskärmsuppspelning efter den här tiden när de inte används. Noll innebär att de alltid visas. Kontrollerna förblir synliga när uppspelningen är pausad, vid sökning eller när de används.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215533,
+    "source": "Tell the first shader pass the image has the size below rather than its real size, so resolution-sensitive shaders behave on large images as they do on small ones.",
+    "old": "Informera det första shaderpasset om att bilden har storleken nedan i stället för sin verkliga storlek, så att upplösningskänsliga shaders beter sig likadant för stora och små bilder.",
+    "text": "Ange för det första skuggningspasset att bilden har storleken nedan i stället för sin verkliga storlek. Då beter sig upplösningskänsliga skuggningar likadant för stora och små bilder.",
+    "status": "verified"
+  }
+]
