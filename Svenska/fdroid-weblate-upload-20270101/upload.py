@@ -44,6 +44,8 @@ def request(method,url,**kw):
   state['not_before']=time.time()+600;state['status']='server-error';save(state);raise SystemExit(75)
  if not r.ok:
   state['status']='http-error';state['http']=r.status_code;save(state)
+  try: print('Weblate error:',r.json())
+  except ValueError: print('Weblate HTTP error:',r.status_code)
   raise SystemExit(1)
  return r
 def file_url(slug,lang):
@@ -53,6 +55,7 @@ def getfile(slug,lang):
 def main():
  global session,state
  state=read(statefile) if statefile.exists() else {}
+ state.pop('http',None)
  if time.time()<max(EARLIEST,state.get('not_before',0)):
   print('Waiting for rate-limit window');raise SystemExit(75)
  tokenpath=Path.home()/'.config/weblate/hosted.token'
@@ -81,18 +84,29 @@ def main():
    rec['task_url']=task;save(state)
    for _ in range(60):
     taskstate=request('GET',task).json()
-    if taskstate.get('completed'):break
+    if taskstate.get('completed'):
+     rec['task_result']=taskstate.get('result',{})
+     break
     time.sleep(2)
    else:
     rec['status']='pending-readback';save(state);raise SystemExit(75)
   reread=dict(flatten(getfile(slug,'sv')))
-  if not all(reread.get(k)==v for k,v in delta.items()):
-   rec['status']='readback-mismatch';save(state);raise SystemExit(1)
+  mismatches={k:v for k,v in delta.items() if reread.get(k)!=v}
+  if mismatches and slug=='website' and (root/'protected-suggestion.json').exists():
+   suggestion=read(root/'protected-suggestion.json')
+   key=tuple(suggestion['context'].split('.'))
+   if mismatches=={key:suggestion['target']}:
+    url=BASE+'/api/units/'+str(suggestion['unit_id'])+'/suggestions/'
+    items=request('GET',url).json().get('results',[])
+    if any(x.get('id')==suggestion['suggestion_id'] and x.get('target')==[suggestion['target']] for x in items):
+     rec.update(status='verified-with-suggestion',suggestion_id=suggestion['suggestion_id']);save(state);continue
+  if mismatches:
+   rec['status']='readback-mismatch';save(state);continue
   rec['status']='verified';save(state)
- state['status']='verified' if all(state['components'].get(s,{}).get('status')=='verified' for s in SLUGS) else 'conflict'
+ state['status']='verified' if all(state['components'].get(s,{}).get('status') in ('verified','verified-with-suggestion') for s in SLUGS) else 'conflict'
  save(state)
  if state['status']!='verified':raise SystemExit(1)
- print('Both components verified')
+ print('Both components verified; protected translations may have a verified suggestion')
 if __name__=='__main__':
  if '--self-test' in sys.argv:
   for slug in SLUGS:
