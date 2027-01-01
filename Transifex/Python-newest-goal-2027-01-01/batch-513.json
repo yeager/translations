@@ -1,0 +1,184 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:3ee40657917b5b795e8870731c60955a:l:sv",
+    "source": "The following is an example implementation that locates the main thread state::",
+    "previous": "Följande är ett exempel på en implementering som lokaliserar huvudtrådens tillstånd::",
+    "proposal": "Följande är ett exempel på en implementering som lokaliserar huvudtrådens tillstånd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:431be94190340625b7a6baf39107a5a2:l:sv",
+    "source": "The following example demonstrates how to locate a thread by its native thread ID::",
+    "previous": "Följande exempel visar hur du hittar en tråd med hjälp av dess ursprungliga tråd-ID::",
+    "proposal": "Följande exempel visar hur du hittar en tråd med hjälp av dess systemets tråd-ID::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:7ec34f3e035cbb6057d1a6b6b28f1ac9:l:sv",
+    "source": "Once a valid thread state has been located, the debugger can proceed with modifying its control fields and scheduling execution, as described in the next section.",
+    "previous": "När ett giltigt trådtillstånd har hittats kan felsökaren fortsätta med att modifiera dess kontrollfält och schemalägga exekveringen, enligt beskrivningen i nästa avsnitt.",
+    "proposal": "När ett giltigt trådtillstånd har hittats kan felsökaren fortsätta med att modifiera dess kontrollfält och schemalägga exekveringen, enligt beskrivningen i nästa avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:9d427efd233c6df53023078ff3d82253:l:sv",
+    "source": "Writing control information",
+    "previous": "Skriva kontrollinformation",
+    "proposal": "Skriva kontrollinformation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:5845f176b7ecb7a38c920b554add8b27:l:sv",
+    "source": "Once a valid ``PyThreadState`` structure has been identified, the debugger may modify control fields within it to schedule the execution of a specified Python script. These control fields are checked periodically by the interpreter, and when set correctly, they trigger the execution of remote code at a safe point in the evaluation loop.",
+    "previous": "När en giltig ``PyThreadState``\\ -struktur har identifierats kan felsökaren ändra kontrollfälten i den för att schemalägga exekveringen av ett angivet Python-skript. Dessa kontrollfält kontrolleras regelbundet av tolken och när de är korrekt inställda utlöser de exekvering av fjärrkod vid en säker punkt i utvärderingsloopen.",
+    "proposal": "När en giltig ``PyThreadState``\\ -struktur har identifierats kan felsökaren ändra kontrollfälten i den för att schemalägga exekveringen av ett angivet Python-skript. Dessa kontrollfält kontrolleras regelbundet av tolken och när de är korrekt inställda utlöser de exekvering av fjärrkod vid en säker punkt i utvärderingsloopen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:63e40c38270236ff4599bfe2e589598c:l:sv",
+    "source": "Each ``PyThreadState`` contains a ``_PyRemoteDebuggerSupport`` structure used for communication between the debugger and the interpreter. The locations of its fields are defined by the ``_Py_DebugOffsets`` structure and include the following:",
+    "previous": "Varje ``PyThreadState`` innehåller en ``_PyRemoteDebuggerSupport`` -struktur som används för kommunikation mellan felsökaren och tolken. Platserna för dess fält definieras av strukturen ``_Py_DebugOffsets`` och inkluderar följande:",
+    "proposal": "Varje ``PyThreadState`` innehåller en ``_PyRemoteDebuggerSupport`` -struktur som används för kommunikation mellan felsökaren och tolken. Platserna för dess fält definieras av strukturen ``_Py_DebugOffsets`` och inkluderar följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:a0671e688e8dd767b11e7954fad11c96:l:sv",
+    "source": "Once these fields are set, the debugger may resume the process (if it was suspended).  The interpreter will process the request at the next safe evaluation point, load the script from disk, and execute it.",
+    "previous": "När dessa fält har ställts in kan debuggern återuppta processen (om den avbröts).  Tolken kommer att behandla begäran vid nästa säkra utvärderingspunkt, ladda skriptet från disken och exekvera det.",
+    "proposal": "När dessa fält har ställts in kan felsökaren återuppta processen (om den pausades).  Tolken kommer att behandla begäran vid nästa säkra utvärderingspunkt, ladda skriptet från disken och exekvera det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:f6d8921e7d4c874e0de744edadf8bb16:l:sv",
+    "source": "It is the responsibility of the debugger to ensure that the script file remains present and accessible to the target process during execution.",
+    "previous": "Det är felsökarens ansvar att se till att skriptfilen finns kvar och är tillgänglig för målprocessen under körningen.",
+    "proposal": "Det är felsökarens ansvar att se till att skriptfilen finns kvar och är tillgänglig för målprocessen under körningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:817582b7ffddb954d1645d1825c05e6a:l:sv",
+    "source": "Script execution is asynchronous. The script file cannot be deleted immediately after injection. The debugger should wait until the injected script has produced an observable effect before removing the file. This effect depends on what the script is designed to do. For example, a debugger might wait until the remote process connects back to a socket before removing the script. Once such an effect is observed, it is safe to assume the file is no longer needed.",
+    "previous": "Exekveringen av skriptet är asynkron. Skriptfilen kan inte tas bort omedelbart efter injektionen. Felsökaren bör vänta tills det injicerade skriptet har gett en observerbar effekt innan filen tas bort. Denna effekt beror på vad skriptet är utformat för att göra. En felsökare kan t.ex. vänta tills fjärrprocessen ansluter tillbaka till ett uttag innan skriptet tas bort. När en sådan effekt har observerats är det säkert att anta att filen inte längre behövs.",
+    "proposal": "Exekveringen av skriptet är asynkron. Skriptfilen kan inte tas bort omedelbart efter injektionen. Felsökaren bör vänta tills det injicerade skriptet har gett en observerbar effekt innan filen tas bort. Denna effekt beror på vad skriptet är utformat för att göra. En felsökare kan t.ex. vänta tills fjärrprocessen ansluter tillbaka till en socket innan skriptet tas bort. När en sådan effekt har observerats är det säkert att anta att filen inte längre behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:1300f86974cafc2d65eb1f082a26bdf1:l:sv",
+    "source": "Summary",
+    "previous": "Sammanfattning",
+    "proposal": "Sammanfattning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:8543d05020ed4df55cc61a6c03984971:l:sv",
+    "source": "Resume the process (if suspended). The script will execute at the next safe evaluation point.",
+    "previous": "Återuppta processen (om den har avbrutits). Skriptet kommer att exekveras vid nästa säkra utvärderingspunkt.",
+    "proposal": "Återuppta processen (om den har avbrutits). Skriptet kommer att exekveras vid nästa säkra utvärderingspunkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:ffc34bbb4b86366fe0a8119928f4d917:l:sv",
+    "source": "Abstract",
+    "previous": "Abstrakt",
+    "proposal": "Abstrakt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:26e9c7accff3995956b90f8b90543b31:l:sv",
+    "source": "Sockets are used nearly everywhere, but are one of the most severely misunderstood technologies around. This is a 10,000 foot overview of sockets. It's not really a tutorial - you'll still have work to do in getting things operational. It doesn't cover the fine points (and there are a lot of them), but I hope it will give you enough background to begin using them decently.",
+    "previous": "Socklar används nästan överallt, men är en av de mest missförstådda teknikerna som finns. Detta är en 10 000 fot översikt över socklar. Det är inte riktigt en handledning - du kommer fortfarande att ha arbete att göra för att få saker att fungera. Det täcker inte de fina punkterna (och det finns många av dem), men jag hoppas att det kommer att ge dig tillräckligt med bakgrund för att börja använda dem anständigt.",
+    "proposal": "Socklar används nästan överallt, men hör till de mest missförstådda teknikerna. Det här är en översikt på hög nivå. Du behöver fortfarande arbeta en del för att få allt att fungera. Översikten täcker inte detaljerna, och de är många, men förhoppningsvis ger den tillräcklig bakgrund för att du ska kunna börja använda socklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:e912e6af0d32d9a88a626a97e9ab3b2c:l:sv",
+    "source": "Sockets",
+    "previous": "Uttag",
+    "proposal": "Socklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:82e23209f20008cc043de85cfbedcbc8:l:sv",
+    "source": "Part of the trouble with understanding these things is that \"socket\" can mean a number of subtly different things, depending on context. So first, let's make a distinction between a \"client\" socket - an endpoint of a conversation, and a \"server\" socket, which is more like a switchboard operator. The client application (your browser, for example) uses \"client\" sockets exclusively; the web server it's talking to uses both \"server\" sockets and \"client\" sockets.",
+    "previous": "En del av problemet med att förstå dessa saker är att \"socket\" kan betyda ett antal subtilt olika saker, beroende på sammanhang. Så låt oss först skilja mellan ett \"klient\" -socket - en slutpunkt för en konversation och ett \"server\" -socket, som är mer som en växeloperator. Klientapplikationen (till exempel din webbläsare) använder uteslutande \"klient\" -socket; webbservern som den pratar med använder både \"server\" -socket och \"klient\" -socket.",
+    "proposal": "En del av svårigheten är att ordet ”socket” kan betyda flera saker beroende på sammanhanget. Vi skiljer därför mellan en klientsocket, som är en ändpunkt i en kommunikation, och en serversocket, som mer liknar en telefonväxel. Klientprogrammet, till exempel din webbläsare, använder bara klientsocklar. Webbservern som det kommunicerar med använder både server- och klientsocklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:c0bdaf5867f2ac7af234e84e930275fd:l:sv",
+    "source": "History",
+    "previous": "Historik",
+    "proposal": "Historik",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:27df65cc3f8166443559a9866b2fae73:l:sv",
+    "source": "Of the various forms of :abbr:`IPC (Inter Process Communication)`, sockets are by far the most popular.  On any given platform, there are likely to be other forms of IPC that are faster, but for cross-platform communication, sockets are about the only game in town.",
+    "previous": "Av de olika formerna av :abbr:`IPC (Inter Process Communication)` är sockets de överlägset mest populära.  På en viss plattform finns det sannolikt andra former av IPC som är snabbare, men för plattformsoberoende kommunikation är sockets i stort sett det enda som gäller.",
+    "proposal": "Av de olika formerna av :abbr:`IPC (Inter Process Communication)` är socklar de överlägset mest populära.  På en viss plattform finns det sannolikt andra former av IPC som är snabbare, men för plattformsoberoende kommunikation är socklar i stort sett det enda tillgängliga alternativet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:d23a13ba0405c6b09951474b34d4a507:l:sv",
+    "source": "They were invented in Berkeley as part of the BSD flavor of Unix. They spread like wildfire with the internet. With good reason --- the combination of sockets with INET makes talking to arbitrary machines around the world unbelievably easy (at least compared to other schemes).",
+    "previous": "De uppfanns i Berkeley som en del av BSD-varianten av Unix. De spred sig som en löpeld med internet. Med goda skäl --- kombinationen av sockets med INET gör det otroligt enkelt att prata med godtyckliga maskiner runt om i världen (åtminstone jämfört med andra system).",
+    "proposal": "De uppfanns i Berkeley som en del av BSD-varianten av Unix. De spred sig som en löpeld med internet. Med goda skäl --- kombinationen av socklar med INET gör det otroligt enkelt att kommunicera med valfria datorer runt om i världen (åtminstone jämfört med andra system).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:aa7c2100e651f0c3b5d7e4a51873384b:l:sv",
+    "source": "Creating a Socket",
+    "previous": "Skapa en socket",
+    "proposal": "Skapa en socket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:d550a6183600494b3e3d73cb42ee0c53:l:sv",
+    "source": "Roughly speaking, when you clicked on the link that brought you to this page, your browser did something like the following::",
+    "previous": "När du klickade på länken som förde dig till den här sidan gjorde din webbläsare ungefär följande::",
+    "proposal": "När du klickade på länken som förde dig till den här sidan gjorde din webbläsare ungefär följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:f2206668e3a35fcb08b2a7bb86e34907:l:sv",
+    "source": "# create an INET, STREAMing socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n# now connect to the web server on port 80 - the normal http port\ns.connect((\"www.python.org\", 80))",
+    "previous": "# skapa ett INET, STREAMing-socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n# anslut nu till webbservern på port 80 - den normala http-porten\ns.connect((\"www.python.org\", 80))",
+    "proposal": "# skapa ett INET, strömmande INET-socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n# anslut nu till webbservern på port 80 - den normala http-porten\ns.connect((\"www.python.org\", 80))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:8d4427907bf17cc1c952e9bb6ef3affc:l:sv",
+    "source": "When the ``connect`` completes, the socket ``s`` can be used to send in a request for the text of the page. The same socket will read the reply, and then be destroyed. That's right, destroyed. Client sockets are normally only used for one exchange (or a small set of sequential exchanges).",
+    "previous": "När ``connect`` är klar kan sockeln ``s`` användas för att skicka en begäran om texten på sidan. Samma socket kommer att läsa svaret och sedan förstöras. Just det, förstörs. Klientsocklar används normalt bara för ett utbyte (eller en liten uppsättning sekventiella utbyten).",
+    "proposal": "När ``connect`` är klar kan socketen ``s`` användas för att skicka en begäran om texten på sidan. Samma socket kommer att läsa svaret och sedan avslutas. Just det, förstörs. Klientsocklar används normalt bara för ett utbyte (eller en liten uppsättning sekventiella utbyten).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:e756b5363d48ac955d69303f3cf82f2c:l:sv",
+    "source": "What happens in the web server is a bit more complex. First, the web server creates a \"server socket\"::",
+    "previous": "Vad som händer i webbservern är lite mer komplicerat. Först skapar webbservern ett \"serversocket\"::",
+    "proposal": "Vad som händer i webbservern är lite mer komplicerat. Först skapar webbservern en serversocket::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:d7d1343842d5c249d8473adc0629de35:l:sv",
+    "source": "# create an INET, STREAMing socket\nserversocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n# bind the socket to a public host, and a well-known port\nserversocket.bind((socket.gethostname(), 80))\n# become a server socket\nserversocket.listen(5)",
+    "previous": "# skapa ett INET, STREAMing-socket\nserversocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n# binda socketet till en offentlig värd och en välkänd port\nserversocket.bind((socket.gethostname(), 80))\n# bli ett serversocket\nserversocket.lyssna(5)",
+    "proposal": "# create an INET, STREAMing socket\nserversocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n# bind the socket to a public host, and a well-known port\nserversocket.bind((socket.gethostname(), 80))\n# become a server socket\nserversocket.listen(5)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:9f6915e2b69c2c157313ffb254fe9a5f:l:sv",
+    "source": "A couple things to notice: we used ``socket.gethostname()`` so that the socket would be visible to the outside world.  If we had used ``s.bind(('localhost', 80))`` or ``s.bind(('127.0.0.1', 80))`` we would still have a \"server\" socket, but one that was only visible within the same machine.  ``s.bind(('', 80))`` specifies that the socket is reachable by any address the machine happens to have.",
+    "previous": "Ett par saker att notera: vi använde ``socket.gethostname()`` så att socketet skulle vara synligt för omvärlden.  Om vi hade använt ``s.bind(('localhost', 80))`` eller ``s.bind(('127.0.0.1', 80))`` skulle vi fortfarande ha ett \"server\"-socket, men ett som bara var synligt inom samma maskin.  ``s.bind(('', 80))`` anger att socketet är nåbart med vilken adress som helst som maskinen råkar ha.",
+    "proposal": "Ett par saker att notera: vi använde ``socket.gethostname()`` så att socketet skulle vara synligt för omvärlden.  Om vi hade använt ``s.bind(('localhost', 80))`` eller ``s.bind(('127.0.0.1', 80))`` skulle vi fortfarande ha ett \"server\"-socket, men ett som bara var synligt inom samma maskin.  ``s.bind(('', 80))`` anger att socketet är nåbart med vilken adress som helst som maskinen råkar ha.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:36a50eaa73c67295e9eb37c92fbe74a5:l:sv",
+    "source": "A second thing to note: low number ports are usually reserved for \"well known\" services (HTTP, SNMP etc). If you're playing around, use a nice high number (4 digits).",
+    "previous": "En annan sak att notera: portar med låga nummer är vanligtvis reserverade för \"välkända\" tjänster (HTTP, SNMP etc). Om du vill leka lite, använd ett högt nummer (4 siffror).",
+    "proposal": "En annan sak att notera: portar med låga nummer är vanligtvis reserverade för \"välkända\" tjänster (HTTP, SNMP etc). Om du vill experimentera, använd ett högt nummer (4 siffror).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

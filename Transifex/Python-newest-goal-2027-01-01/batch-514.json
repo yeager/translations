@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:612e114a443fc517f4e6ebbec9683cc7:l:sv",
+    "source": "Finally, the argument to ``listen`` tells the socket library that we want it to queue up as many as 5 connect requests (the normal max) before refusing outside connections. If the rest of the code is written properly, that should be plenty.",
+    "previous": "Slutligen talar argumentet till ``listen`` om för socket-biblioteket att vi vill att det ska köa upp till 5 anslutningsbegäranden (det normala maxantalet) innan det nekar anslutningar utifrån. Om resten av koden är korrekt skriven borde det räcka.",
+    "proposal": "Slutligen talar argumentet till ``listen`` om för socket-biblioteket att vi vill att det ska köa upp till 5 anslutningsbegäranden (det normala maxantalet) innan det nekar anslutningar utifrån. Om resten av koden är korrekt skriven borde det räcka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:98ea95ba113d8222e6737ed2490506e2:l:sv",
+    "source": "Now that we have a \"server\" socket, listening on port 80, we can enter the mainloop of the web server::",
+    "previous": "Nu när vi har ett \"server\"-socket som lyssnar på port 80 kan vi gå in i webbserverns huvudloop::",
+    "proposal": "Nu när vi har en serversocket som lyssnar på port 80 kan vi gå in i webbserverns huvudloop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:5465858b14857a87a679dc82daad7959:l:sv",
+    "source": "while True:\n    # accept connections from outside\n    (clientsocket, address) = serversocket.accept()\n    # now do something with the clientsocket\n    # in this case, we'll pretend this is a threaded server\n    ct = make_client_thread(clientsocket)\n    ct.start()",
+    "previous": "while True:\n    # accept connections from outside\n    (clientsocket, address) = serversocket.accept()\n    # now do something with the clientsocket\n    # in this case, we'll pretend this is a threaded server\n    ct = make_client_thread(clientsocket)\n    ct.start()",
+    "proposal": "while True:\n    # accept connections from outside\n    (clientsocket, address) = serversocket.accept()\n    # now do something with the clientsocket\n    # in this case, we'll pretend this is a threaded server\n    ct = make_client_thread(clientsocket)\n    ct.start()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:f4ee4764beb430b875a3de8ef75202e7:l:sv",
+    "source": "There's actually 3 general ways in which this loop could work - dispatching a thread to handle ``clientsocket``, create a new process to handle ``clientsocket``, or restructure this app to use non-blocking sockets, and multiplex between our \"server\" socket and any active ``clientsocket``\\ s using ``select``. More about that later. The important thing to understand now is this: this is *all* a \"server\" socket does. It doesn't send any data. It doesn't receive any data. It just produces \"client\" sockets. Each ``clientsocket`` is created in response to some *other* \"client\" socket doing a ``connect()`` to the host and port we're bound to. As soon as we've created that ``clientsocket``, we go back to listening for more connections. The two \"clients\" are free to chat it up - they are using some dynamically allocated port which will be recycled when the conversation ends.",
+    "previous": "Det finns faktiskt tre allmänna sätt på vilka den här slingan kan fungera - skicka en tråd för att hantera ``clientsocket``, skapa en ny process för att hantera ``clientsocket``, eller omstrukturera den här appen för att använda icke-blockerande socket och multiplexera mellan vårt \"server\" -socket och alla aktiva ``clientsocket`` med ``select``. Mer om det senare. Det viktiga att förstå nu är detta: det här är * allt * ett \"server\" -socket gör. Den skickar inte någon data. Den tar inte emot några data. Den producerar bara \"klient\"-socket. Varje ``clientsocket`` skapas som svar på att någon *annan* \"client\" socket gör en ``connect()`` till den host och port vi är bundna till. Så snart vi har skapat det ``clientsocket``, går vi tillbaka till att lyssna efter fler anslutningar. De två \"klienterna\" är fria att chatta - de använder en dynamiskt allokerad port som kommer att återvinnas när konversationen avslutas.",
+    "proposal": "Det finns tre huvudsakliga sätt att utforma slingan. Du kan starta en tråd eller en ny process för att hantera §§clientsocket§§. Du kan också strukturera om programmet så att det använder icke-blockerande socklar och växlar mellan serversocketen och alla aktiva §§clientsocket§§ med §§select§§. Mer om det senare. Det viktiga just nu är att en serversocket enbart skapar klientsocklar. Den skickar eller tar inte emot några data. Varje §§clientsocket§§ skapas som svar på att en annan klientsocket gör ett §§connect()§§-anrop till den värd och port som serversocketen är bunden till. Så snart vi har skapat den återgår vi till att lyssna efter fler anslutningar. De två klienterna kan kommunicera fritt via en dynamiskt tilldelad port som återanvänds när kommunikationen avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:f827f64ed2db1b9c75edf5011241b679:l:sv",
+    "source": "IPC",
+    "previous": "IPC",
+    "proposal": "IPC",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:a539a7dfb04690b8ea023a6a4b9971bd:l:sv",
+    "source": "If you need fast IPC between two processes on one machine, you should look into pipes or shared memory.  If you do decide to use AF_INET sockets, bind the \"server\" socket to ``'localhost'``. On most platforms, this will take a shortcut around a couple of layers of network code and be quite a bit faster.",
+    "previous": "Om du behöver snabb IPC mellan två processer på en maskin bör du titta på pipes eller delat minne.  Om du bestämmer dig för att använda AF_INET-sockets, bind \"server\"-socketen till ``'localhost``. På de flesta plattformar kommer detta att ta en genväg runt ett par lager av nätverkskod och vara ganska mycket snabbare.",
+    "proposal": "Om du behöver snabb IPC mellan två processer på en maskin bör du titta på rör eller delat minne.  Om du bestämmer dig för att använda AF_INET-socklar, bind \"server\"-socketen till ``'localhost``. På de flesta plattformar kommer detta att ta en genväg runt ett par lager av nätverkskod och vara ganska mycket snabbare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:29c1f218a2b427f02c8e8afcd154c777:l:sv",
+    "source": "The :mod:`multiprocessing` integrates cross-platform IPC into a higher-level API.",
+    "previous": ":mod:`multiprocessing` integrerar plattformsoberoende IPC i ett API på högre nivå.",
+    "proposal": ":mod:`multiprocessing` integrerar plattformsoberoende IPC i ett API på högre nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:a8bdeb871873e4a78f8edea069e45e11:l:sv",
+    "source": "Using a Socket",
+    "previous": "Använda ett socket",
+    "proposal": "Använda en socket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:43da4c0b0cac1958cb319eb3b31656b4:l:sv",
+    "source": "The first thing to note, is that the web browser's \"client\" socket and the web server's \"client\" socket are identical beasts. That is, this is a \"peer to peer\" conversation. Or to put it another way, *as the designer, you will have to decide what the rules of etiquette are for a conversation*. Normally, the ``connect``\\ ing socket starts the conversation, by sending in a request, or perhaps a signon. But that's a design decision - it's not a rule of sockets.",
+    "previous": "Det första man bör notera är att webbläsarens \"klient\"-socket och webbserverns \"klient\"-socket är identiska. Det vill säga, det här är en \"peer to peer\"-konversation. Eller för att uttrycka det på ett annat sätt, *som designer måste du bestämma vilka etikettregler som gäller för en konversation*. Normalt startar ``connect`` ing-socketet konversationen genom att skicka in en begäran eller kanske en signon. Men det är ett designbeslut - det är inte en regel för sockets.",
+    "proposal": "Webbläsarens klientsocket och webbserverns klientsocket är identiska. Kommunikationen sker alltså mellan jämbördiga parter. Som konstruktör måste du bestämma vilka regler som ska gälla för kommunikationen. Vanligtvis inleder den socket som gör §§connect§§ kommunikationen genom att skicka en begäran eller kanske en inloggning. Det är ett konstruktionsbeslut och ingen regel för socklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:5021b5def4380fc5ad73bcf977b8c2d3:l:sv",
+    "source": "Now there are two sets of verbs to use for communication. You can use ``send`` and ``recv``, or you can transform your client socket into a file-like beast and use ``read`` and ``write``. The latter is the way Java presents its sockets. I'm not going to talk about it here, except to warn you that you need to use ``flush`` on sockets. These are buffered \"files\", and a common mistake is to ``write`` something, and then ``read`` for a reply. Without a ``flush`` in there, you may wait forever for the reply, because the request may still be in your output buffer.",
+    "previous": "Nu finns det två uppsättningar verb att använda för kommunikation. Du kan använda ``send`` och ``recv``, eller så kan du omvandla din klientsocket till ett filliknande djur och använda ``read`` och ``write``. Det senare är det sätt som Java presenterar sina socket. Jag kommer inte att prata om det här, förutom att varna dig för att du måste använda ``flush`` på sockets. Dessa är buffrade \"filer\", och ett vanligt misstag är att ``write`` något, och sedan ``read`` för ett svar. Utan en ``flush`` där kan du vänta för evigt på svaret, eftersom begäran fortfarande kan finnas i din utmatningsbuffert.",
+    "proposal": "Nu finns det två uppsättningar verb att använda för kommunikation. Du kan använda ``send`` och ``recv``, eller så kan du omvandla din klientsocket till ett filliknande objekt och använda ``read`` och ``write``. Det senare är det sätt som Java presenterar sina socklar. Jag kommer inte att prata om det här, förutom att varna dig för att du måste använda ``flush`` för socklar. Dessa är buffrade \"filer\", och ett vanligt misstag är att ``write`` något, och sedan ``read`` för ett svar. Utan en ``flush`` där kan du vänta för evigt på svaret, eftersom begäran fortfarande kan finnas i din utmatningsbuffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:cc53cde24aacafc16ec77aac8803519d:l:sv",
+    "source": "Now we come to the major stumbling block of sockets - ``send`` and ``recv`` operate on the network buffers. They do not necessarily handle all the bytes you hand them (or expect from them), because their major focus is handling the network buffers. In general, they return when the associated network buffers have been filled (``send``) or emptied (``recv``). They then tell you how many bytes they handled. It is *your* responsibility to call them again until your message has been completely dealt with.",
+    "previous": "Nu kommer vi till den stora stötestenen för sockets - ``end`` och ``recv`` arbetar med nätverksbuffertarna. De hanterar inte nödvändigtvis alla bytes du ger dem (eller förväntar dig av dem), eftersom deras huvudfokus är att hantera nätverksbuffertarna. I allmänhet återkommer de när de associerade nätverksbuffertarna har fyllts (``end``) eller tömts (``recv``). De berättar sedan hur många byte de hanterade. Det är *ditt* ansvar att anropa dem igen tills ditt meddelande har behandlats fullständigt.",
+    "proposal": "Nu kommer vi till den stora stötestenen för socklar - ``end`` och ``recv`` arbetar med nätverksbuffertarna. De hanterar inte nödvändigtvis alla bytes du ger dem (eller förväntar dig av dem), eftersom deras huvudfokus är att hantera nätverksbuffertarna. I allmänhet returnerar de när de associerade nätverksbuffertarna har fyllts (``end``) eller tömts (``recv``). De berättar sedan hur många byte de hanterade. Det är *ditt* ansvar att anropa dem igen tills ditt meddelande har behandlats fullständigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:650ddfe9a601eca3b2ca1d9ee0cfe157:l:sv",
+    "source": "When a ``recv`` returns 0 bytes, it means the other side has closed (or is in the process of closing) the connection.  You will not receive any more data on this connection. Ever.  You may be able to send data successfully; I'll talk more about this later.",
+    "previous": "När en ``recv`` returnerar 0 byte betyder det att den andra sidan har stängt (eller håller på att stänga) anslutningen.  Du kommer inte att få några fler data på den här anslutningen. Alltid.  Du kanske kan skicka data framgångsrikt; jag kommer att prata mer om detta senare.",
+    "proposal": "När en ``recv`` returnerar 0 byte betyder det att den andra sidan har stängt (eller håller på att stänga) anslutningen.  Du kommer inte att få några fler data på den här anslutningen. Någonsin igen.  Du kanske kan skicka data framgångsrikt; jag kommer att prata mer om detta senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:a4425b5f2ed435527380bb88a773122f:l:sv",
+    "source": "A protocol like HTTP uses a socket for only one transfer. The client sends a request, then reads a reply.  That's it. The socket is discarded. This means that a client can detect the end of the reply by receiving 0 bytes.",
+    "previous": "Ett protokoll som HTTP använder en socket för endast en överföring. Klienten skickar en begäran och läser sedan ett svar.  Sedan är det slut. Uttaget kasseras. Detta innebär att en klient kan upptäcka slutet på svaret genom att ta emot 0 byte.",
+    "proposal": "Ett protokoll som HTTP använder en socket för endast en överföring. Klienten skickar en begäran och läser sedan ett svar.  Sedan är det slut. Socketen kasseras. Detta innebär att en klient kan upptäcka slutet på svaret genom att ta emot 0 byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:0357f67afe7961dda483d08c4f3cc07a:l:sv",
+    "source": "But if you plan to reuse your socket for further transfers, you need to realize that *there is no* :abbr:`EOT (End of Transfer)` *on a socket.* I repeat: if a socket ``send`` or ``recv`` returns after handling 0 bytes, the connection has been broken.  If the connection has *not* been broken, you may wait on a ``recv`` forever, because the socket will *not* tell you that there's nothing more to read (for now).  Now if you think about that a bit, you'll come to realize a fundamental truth of sockets: *messages must either be fixed length* (yuck), *or be delimited* (shrug), *or indicate how long they are* (much better), *or end by shutting down the connection*. The choice is entirely yours, (but some ways are righter than others).",
+    "previous": "Men om du planerar att återanvända din socket för ytterligare överföringar måste du inse att *det inte finns någon* :abbr:`EOT (End of Transfer)` *på en socket.* Jag upprepar: om en socket ``send`` eller ``recv`` returnerar efter att ha hanterat 0 byte har anslutningen brutits.  Om anslutningen *inte* har brutits kan du vänta på en ``recv`` för alltid, eftersom socketet *inte* kommer att berätta att det inte finns något mer att läsa (för tillfället).  Om du nu tänker lite på det kommer du att inse en grundläggande sanning om socket: *meddelanden måste antingen ha en fast längd* (usch), *eller vara avgränsade* (axelryckning), *eller ange hur långa de är* (mycket bättre), *eller avslutas med att anslutningen stängs*. Valet är helt och hållet ditt, (men vissa sätt är mer rätt än andra).",
+    "proposal": "Men om du planerar att återanvända din socket för ytterligare överföringar måste du inse att *det inte finns någon* :abbr:`EOT (End of Transfer)` *på en socket.* Jag upprepar: om en socket ``send`` eller ``recv`` returnerar efter att ha hanterat 0 byte har anslutningen brutits.  Om anslutningen *inte* har brutits kan du vänta på en ``recv`` för alltid, eftersom socketet *inte* kommer att berätta att det inte finns något mer att läsa (för tillfället).  Om du nu tänker lite på det kommer du att inse en grundläggande sanning om socket: *meddelanden måste antingen ha en fast längd* (usch), *eller vara avgränsade* (axelryckning), *eller ange hur långa de är* (mycket bättre), *eller avslutas med att anslutningen stängs*. Valet är helt och hållet ditt, (men vissa sätt är mer rätt än andra).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:79a3cb6c7f799b7422e41158506f650a:l:sv",
+    "source": "Assuming you don't want to end the connection, the simplest solution is a fixed length message::",
+    "previous": "Förutsatt att du inte vill avsluta anslutningen är den enklaste lösningen ett meddelande med fast längd::",
+    "proposal": "Förutsatt att du inte vill avsluta anslutningen är den enklaste lösningen ett meddelande med fast längd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:9ececd9ce9a481daaf31cab1a825f6aa:l:sv",
+    "source": "class MySocket:\n    \"\"\"demonstration class only\n      - coded for clarity, not efficiency\n    \"\"\"\n\n    def __init__(self, sock=None):\n        if sock is None:\n            self.sock = socket.socket(\n                            socket.AF_INET, socket.SOCK_STREAM)\n        else:\n            self.sock = sock\n\n    def connect(self, host, port):\n        self.sock.connect((host, port))\n\n    def mysend(self, msg):\n        totalsent = 0\n        while totalsent < MSGLEN:\n            sent = self.sock.send(msg[totalsent:])\n            if sent == 0:\n                raise RuntimeError(\"socket connection broken\")\n            totalsent = totalsent + sent\n\n    def myreceive(self):\n        chunks = []\n        bytes_recd = 0\n        while bytes_recd < MSGLEN:\n            chunk = self.sock.recv(min(MSGLEN - bytes_recd, 2048))\n            if chunk == b'':\n                raise RuntimeError(\"socket connection broken\")\n            chunks.append(chunk)\n            bytes_recd = bytes_recd + len(chunk)\n        return b''.join(chunks)",
+    "previous": "class MySocket:\n    \"\"\"demonstration class only\n      - coded for clarity, not efficiency\n    \"\"\"\n\n    def __init__(self, sock=None):\n        if sock is None:\n            self.sock = socket.socket(\n                            socket.AF_INET, socket.SOCK_STREAM)\n        else:\n            self.sock = sock\n\n    def connect(self, host, port):\n        self.sock.connect((host, port))\n\n    def mysend(self, msg):\n        totalsent = 0\n        while totalsent < MSGLEN:\n            sent = self.sock.send(msg[totalsent:])\n            if sent == 0:\n                raise RuntimeError(\"socket connection broken\")\n            totalsent = totalsent + sent\n\n    def myreceive(self):\n        chunks = []\n        bytes_recd = 0\n        while bytes_recd < MSGLEN:\n            chunk = self.sock.recv(min(MSGLEN - bytes_recd, 2048))\n            if chunk == b'':\n                raise RuntimeError(\"socket connection broken\")\n            chunks.append(chunk)\n            bytes_recd = bytes_recd + len(chunk)\n        return b''.join(chunks)",
+    "proposal": "class MySocket:\n    \"\"\"demonstration class only\n      - coded for clarity, not efficiency\n    \"\"\"\n\n    def __init__(self, sock=None):\n        if sock is None:\n            self.sock = socket.socket(\n                            socket.AF_INET, socket.SOCK_STREAM)\n        else:\n            self.sock = sock\n\n    def connect(self, host, port):\n        self.sock.connect((host, port))\n\n    def mysend(self, msg):\n        totalsent = 0\n        while totalsent < MSGLEN:\n            sent = self.sock.send(msg[totalsent:])\n            if sent == 0:\n                raise RuntimeError(\"socket connection broken\")\n            totalsent = totalsent + sent\n\n    def myreceive(self):\n        chunks = []\n        bytes_recd = 0\n        while bytes_recd < MSGLEN:\n            chunk = self.sock.recv(min(MSGLEN - bytes_recd, 2048))\n            if chunk == b'':\n                raise RuntimeError(\"socket connection broken\")\n            chunks.append(chunk)\n            bytes_recd = bytes_recd + len(chunk)\n        return b''.join(chunks)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:63a30097a4448d73c8c7420e1800e2e9:l:sv",
+    "source": "The sending code here is usable for almost any messaging scheme - in Python you send strings, and you can use ``len()`` to determine its length (even if it has embedded ``\\0`` characters). It's mostly the receiving code that gets more complex. (And in C, it's not much worse, except you can't use ``strlen`` if the message has embedded ``\\0``\\ s.)",
+    "previous": "Sändningskoden här kan användas för nästan alla meddelandesystem – i Python skickar du strängar och kan använda ``len()`` för att bestämma längden (även om den innehåller inbäddade ``\\0`` -tecken). Det är främst mottagningskoden som blir mer komplex. (Och i C är det inte mycket värre, förutom att du inte kan använda ``strlen`` om meddelandet innehåller inbäddade ``\\0``\\ s.)",
+    "proposal": "Sändningskoden här kan användas för nästan alla meddelandesystem – i Python skickar du strängar och kan använda ``len()`` för att bestämma längden (även om den innehåller inbäddade ``\\0`` -tecken). Det är främst mottagningskoden som blir mer komplex. (Och i C är det inte mycket värre, förutom att du inte kan använda ``strlen`` om meddelandet innehåller inbäddade ``\\0``\\ s.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:fe714225e2ccc65c6720e4ed0daa71f2:l:sv",
+    "source": "The easiest enhancement is to make the first character of the message an indicator of message type, and have the type determine the length. Now you have two ``recv``\\ s - the first to get (at least) that first character so you can look up the length, and the second in a loop to get the rest. If you decide to go the delimited route, you'll be receiving in some arbitrary chunk size, (4096 or 8192 is frequently a good match for network buffer sizes), and scanning what you've received for a delimiter.",
+    "previous": "Den enklaste förbättringen är att göra det första tecknet i meddelandet till en indikator på meddelandetyp och låta typen bestämma längden. Nu har du två ``recv`` - den första för att få (åtminstone) det första tecknet så att du kan slå upp längden, och den andra i en slinga för att få resten. Om du väljer den avgränsade vägen tar du emot i någon godtycklig storlek (4096 eller 8192 är ofta en bra matchning för nätverkets buffertstorlekar) och skannar det du har fått efter en avgränsare.",
+    "proposal": "Den enklaste förbättringen är att göra det första tecknet i meddelandet till en indikator på meddelandetyp och låta typen bestämma längden. Nu har du två ``recv`` - den första för att få (åtminstone) det första tecknet så att du kan slå upp längden, och den andra i en slinga för att få resten. Om du väljer den avgränsade vägen tar du emot i någon godtyckligt stora delar (4096 eller 8192 är ofta lämpligt för nätverkets buffertstorlekar) och skannar det du har fått efter en avgränsare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:f0471c335b725d0d4e3b26b03f8653a7:l:sv",
+    "source": "One complication to be aware of: if your conversational protocol allows multiple messages to be sent back to back (without some kind of reply), and you pass ``recv`` an arbitrary chunk size, you may end up reading the start of a following message. You'll need to put that aside and hold onto it, until it's needed.",
+    "previous": "En komplikation att vara medveten om: om ditt konversationsprotokoll tillåter att flera meddelanden skickas rygg mot rygg (utan någon form av svar), och du skickar ``recv`` en godtycklig bitstorlek, kan det hända att du läser början på ett följande meddelande. Du måste lägga det åt sidan och hålla fast vid det tills det behövs.",
+    "proposal": "En komplikation att vara medveten om: om ditt konversationsprotokoll tillåter att flera meddelanden skickas direkt efter varandra (utan någon form av svar), och du skickar ``recv`` en godtycklig bitstorlek, kan det hända att du läser början på ett följande meddelande. Du måste lägga det åt sidan och spara det tills det behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:638884f31f333852eb0515b39dbb62b8:l:sv",
+    "source": "Prefixing the message with its length (say, as 5 numeric characters) gets more complex, because (believe it or not), you may not get all 5 characters in one ``recv``. In playing around, you'll get away with it; but in high network loads, your code will very quickly break unless you use two ``recv`` loops - the first to determine the length, the second to get the data part of the message. Nasty. This is also when you'll discover that ``send`` does not always manage to get rid of everything in one pass. And despite having read this, you will eventually get bit by it!",
+    "previous": "Att lägga till meddelandets längd (till exempel 5 siffror) i början blir mer komplicerat, eftersom (tro det eller ej) du kanske inte får alla 5 tecken i ett enda ``recv``. Om du leker lite kan du komma undan med det, men vid hög nätverksbelastning kommer din kod mycket snabbt att sluta fungera om du inte använder två ``recv`` -slingor – den första för att bestämma längden, den andra för att hämta datadelen av meddelandet. Otäckt. Det är också då du kommer att upptäcka att ``send`` inte alltid lyckas ta bort allt i ett svep. Och trots att du har läst detta kommer du så småningom att fastna i det!",
+    "proposal": "Att lägga till meddelandets längd (till exempel 5 siffror) i början blir mer komplicerat, eftersom (tro det eller ej) du kanske inte får alla 5 tecken i ett enda ``recv``. Om du leker lite kan du komma undan med det, men vid hög nätverksbelastning kommer din kod mycket snabbt att sluta fungera om du inte använder två ``recv`` -slingor – den första för att bestämma längden, den andra för att hämta datadelen av meddelandet. Otäckt. Det är också då du kommer att upptäcka att ``send`` inte alltid lyckas ta bort allt i ett svep. Och trots att du har läst detta kommer du så småningom att fastna i det!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:0ca3754162bc3859226ae81ab9aff2fb:l:sv",
+    "source": "In the interests of space, building your character, (and preserving my competitive position), these enhancements are left as an exercise for the reader. Lets move on to cleaning up.",
+    "previous": "Av utrymmesskäl, för att bygga upp din karaktär (och för att bevara min konkurrensposition) lämnas dessa förbättringar som en övning för läsaren. Låt oss gå vidare till att städa upp.",
+    "proposal": "Av utrymmesskäl, för att bygga upp din karaktär (och för att bevara min konkurrensposition) lämnas dessa förbättringar som en övning för läsaren. Låt oss gå vidare till att städa upp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:3e847a853c28fea3f2c43303dc9579da:l:sv",
+    "source": "Binary Data",
+    "previous": "Binär data",
+    "proposal": "Binär data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:dddf92cf7f02ae5163cc2f7d48a48b08:l:sv",
+    "source": "It is perfectly possible to send binary data over a socket. The major problem is that not all machines use the same formats for binary data. For example, `network byte order <https://en.wikipedia.org/wiki/Endianness#Networking>`_ is big-endian, with the most significant byte first, so a 16 bit integer with the value ``1`` would be the two hex bytes ``00 01``. However, most common processors (x86/AMD64, ARM, RISC-V), are little-endian, with the least significant byte first - that same ``1`` would be ``01 00``.",
+    "previous": "Det är fullt möjligt att skicka binära data via en socket. Det stora problemet är att inte alla maskiner använder samma format för binära data. Till exempel är `byteordning i nätverk <https://en.wikipedia.org/wiki/Endianness#Networking>`_ big-endian, med den mest signifikanta byten först, så ett 16-bitars heltal med värdet ``1`` skulle vara de två hexbytena ``00 01``. De flesta vanliga processorer (x86/AMD64, ARM, RISC-V) är dock little-endian, med den minst signifikanta byten först - samma ``1`` skulle vara ``01 00``.",
+    "proposal": "Det är fullt möjligt att skicka binära data via en socket. Det stora problemet är att inte alla maskiner använder samma format för binära data. Till exempel är `byteordning i nätverk <https://en.wikipedia.org/wiki/Endianness#Networking>`_ big-endian, med den mest signifikanta byten först, så ett 16-bitars heltal med värdet ``1`` skulle vara de två hexbytena ``00 01``. De flesta vanliga processorer (x86/AMD64, ARM, RISC-V) är dock little-endian, med den minst signifikanta byten först - samma ``1`` skulle vara ``01 00``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:7a2974f6422031ec822df38238e9334d:l:sv",
+    "source": "Socket libraries have calls for converting 16 and 32 bit integers - ``ntohl, htonl, ntohs, htons`` where \"n\" means *network* and \"h\" means *host*, \"s\" means *short* and \"l\" means *long*. Where network order is host order, these do nothing, but where the machine is byte-reversed, these swap the bytes around appropriately.",
+    "previous": "Socket-bibliotek har anrop för att konvertera 16- och 32-bitars heltal - ``ntohl, htonl, ntohs, htons`` där \"n\" betyder *nätverk* och \"h\" betyder *värd*, \"s\" betyder *kort* och \"l\" betyder *lång*. Om nätverksordningen är värdordningen gör dessa ingenting, men om maskinen är byte-reverserad byter dessa byte på lämpligt sätt.",
+    "proposal": "Socket-bibliotek har anrop för att konvertera 16- och 32-bitars heltal - ``ntohl, htonl, ntohs, htons`` där \"n\" betyder *nätverk* och \"h\" betyder *värd*, \"s\" betyder *kort* och \"l\" betyder *lång*. Om nätverksordningen är värdordningen gör dessa ingenting, men om maskinen är byte-reverserad byter dessa byte på lämpligt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:8c5a1c42327013152296febf895cee10:l:sv",
+    "source": "In these days of 64-bit machines, the ASCII representation of binary data is frequently smaller than the binary representation. That's because a surprising amount of the time, most integers have the value 0, or maybe 1. The string ``\"0\"`` would be two bytes, while a full 64-bit integer would be 8. Of course, this doesn't fit well with fixed-length messages. Decisions, decisions.",
+    "previous": "I dessa dagar med 64-bitars maskiner är ASCII-representationen av binära data ofta mindre än den binära representationen. Det beror på att de flesta heltal förvånansvärt ofta har värdet 0, eller kanske 1. Strängen ``\"0\"`` skulle vara två byte, medan ett helt 64-bitars heltal skulle vara 8. Naturligtvis passar detta inte bra med meddelanden med fast längd. Beslut, beslut.",
+    "proposal": "I dessa dagar med 64-bitars maskiner är ASCII-representationen av binära data ofta mindre än den binära representationen. Det beror på att de flesta heltal förvånansvärt ofta har värdet 0, eller kanske 1. Strängen ``\"0\"`` skulle vara två byte, medan ett helt 64-bitars heltal skulle vara 8. Naturligtvis passar detta inte bra med meddelanden med fast längd. Beslut, beslut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:135e7261195484ee625139484dadc3ba:l:sv",
+    "source": "Disconnecting",
+    "previous": "Kopplar bort",
+    "proposal": "Kopplar bort",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:780844e671e7f624a6cc8e6a366f5811:l:sv",
+    "source": "Strictly speaking, you're supposed to use ``shutdown`` on a socket before you ``close`` it.  The ``shutdown`` is an advisory to the socket at the other end. Depending on the argument you pass it, it can mean \"I'm not going to send anymore, but I'll still listen\", or \"I'm not listening, good riddance!\".  Most socket libraries, however, are so used to programmers neglecting to use this piece of etiquette that normally a ``close`` is the same as ``shutdown(); close()``.  So in most situations, an explicit ``shutdown`` is not needed.",
+    "previous": "Strängt taget är det meningen att du ska använda ``shutdown`` på ett socket innan du ``stänger`` det.  ``shutdown`` är ett råd till socketet i andra änden. Beroende på vilket argument du ger det kan det betyda \"Jag tänker inte skicka mer, men jag lyssnar fortfarande\", eller \"Jag lyssnar inte, bra att slippa!\".  De flesta socket-bibliotek är dock så vana vid att programmerare struntar i att använda denna etikett att en ``close`` normalt är detsamma som ``shutdown(); close()``.  Så i de flesta situationer behövs inte en explicit ``shutdown``.",
+    "proposal": "Strängt taget är det meningen att du ska använda ``shutdown`` på en socket innan du ``stänger`` det.  ``shutdown`` är ett meddelande till socketet i andra änden. Beroende på vilket argument du ger det kan det betyda \"Jag tänker inte skicka mer, men jag lyssnar fortfarande\", eller \"Jag lyssnar inte, bra att slippa!\".  De flesta socket-bibliotek är dock så vana vid att programmerare struntar i att använda denna etikett att en ``close`` normalt är detsamma som ``shutdown(); close()``.  Så i de flesta situationer behövs inte en explicit ``shutdown``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:4d623bdb8cfd4a06c77f3fecf183f7da:l:sv",
+    "source": "One way to use ``shutdown`` effectively is in an HTTP-like exchange. The client sends a request and then does a ``shutdown(1)``. This tells the server \"This client is done sending, but can still receive.\"  The server can detect \"EOF\" by a receive of 0 bytes. It can assume it has the complete request.  The server sends a reply. If the ``send`` completes successfully then, indeed, the client was still receiving.",
+    "previous": "Ett sätt att använda ``shutdown`` effektivt är i en HTTP-liknande utväxling. Klienten skickar en begäran och gör sedan en ``shutdown(1)``. Detta säger till servern \"Den här klienten är klar med att skicka, men kan fortfarande ta emot.\"  Servern kan upptäcka \"EOF\" genom en mottagning av 0 byte. Den kan anta att den har hela begäran.  Servern skickar ett svar. Om ``send`` avslutas framgångsrikt så var klienten faktiskt fortfarande mottagande.",
+    "proposal": "Ett sätt att använda ``shutdown`` effektivt är i en HTTP-liknande utväxling. Klienten skickar en begäran och gör sedan en ``shutdown(1)``. Detta säger till servern \"Den här klienten är klar med att skicka, men kan fortfarande ta emot.\"  Servern kan upptäcka \"EOF\" genom en mottagning av 0 byte. Den kan anta att den har hela begäran.  Servern skickar ett svar. Om ``send`` avslutas framgångsrikt så var klienten faktiskt fortfarande kunde ta emot data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:2a63f42e4ab0c66943ec54e766e2aca6:l:sv",
+    "source": "Python takes the automatic shutdown a step further, and says that when a socket is garbage collected, it will automatically do a ``close`` if it's needed. But relying on this is a very bad habit. If your socket just disappears without doing a ``close``, the socket at the other end may hang indefinitely, thinking you're just being slow. *Please* ``close`` your sockets when you're done.",
+    "previous": "Python tar den automatiska avstängningen ett steg längre och säger att när ett socket är garbage collected, kommer det automatiskt att göra en ``close`` om det behövs. Men att förlita sig på detta är en mycket dålig vana. Om ditt socket bara försvinner utan att göra en ``close``, kan socketet i andra änden hänga på obestämd tid och tro att du bara är långsam. *Snälla* ``close`` dina socket när du är klar.",
+    "proposal": "Python tar den automatiska avstängningen ett steg längre och säger att när en socket är skräpsamlas, kommer det automatiskt att göra en ``close`` om det behövs. Men att förlita sig på detta är en mycket dålig vana. Om din socket bara försvinner utan att göra en ``close``, kan socketet i andra änden hänga på obestämd tid och tro att du bara är långsam. *Kom ihåg att* ``close`` dina socket när du är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:6e2294d9efab4bf5124f1586c23ef4ce:l:sv",
+    "source": "When Sockets Die",
+    "previous": "När socklar dör",
+    "proposal": "När socklar dör",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:aeb01a157df6e77e0c16603a736e76a8:l:sv",
+    "source": "Probably the worst thing about using blocking sockets is what happens when the other side comes down hard (without doing a ``close``). Your socket is likely to hang. TCP is a reliable protocol, and it will wait a long, long time before giving up on a connection. If you're using threads, the entire thread is essentially dead. There's not much you can do about it. As long as you aren't doing something dumb, like holding a lock while doing a blocking read, the thread isn't really consuming much in the way of resources. Do *not* try to kill the thread - part of the reason that threads are more efficient than processes is that they avoid the overhead associated with the automatic recycling of resources. In other words, if you do manage to kill the thread, your whole process is likely to be screwed up.",
+    "previous": "Det värsta med att använda blockerande socklar är förmodligen vad som händer när den andra sidan går ner hårt (utan att göra en ``close``). Ditt socket kommer sannolikt att hänga. TCP är ett pålitligt protokoll, och det kommer att vänta länge, länge innan det ger upp en anslutning. Om du använder trådar är hela tråden i princip död. Det finns inte mycket du kan göra åt det. Så länge du inte gör något dumt, som att hålla ett lås medan du gör en blockerande läsning, förbrukar tråden egentligen inte mycket resurser. Försök *inte* att döda tråden - en del av anledningen till att trådar är mer effektiva än processer är att de undviker den overhead som är förknippad med automatisk återvinning av resurser. Med andra ord, om du lyckas döda tråden är det troligt att hela din process kommer att gå åt skogen.",
+    "proposal": "Det värsta med att använda blockerande socklar är förmodligen vad som händer när den andra sidan går ner hårt (utan att göra en ``close``). Ditt socket kommer sannolikt att hänga. TCP är ett pålitligt protokoll, och det kommer att vänta länge, länge innan det ger upp en anslutning. Om du använder trådar är hela tråden i princip död. Det finns inte mycket du kan göra åt det. Så länge du inte gör något dumt, som att hålla ett lås medan du gör en blockerande läsning, förbrukar tråden egentligen inte mycket resurser. Försök *inte* att döda tråden - en del av anledningen till att trådar är mer effektiva än processer är att de undviker den overhead som är förknippad med automatisk återvinning av resurser. Med andra ord, om du lyckas döda tråden är det troligt att hela din process kommer att gå åt skogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:cd25b2d88eaa1c04664fc0549e9470be:l:sv",
+    "source": "Non-blocking Sockets",
+    "previous": "Icke-blockerande socklar",
+    "proposal": "Icke-blockerande socklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:9e263146a8d806f86c0edfb673fb9a6e:l:sv",
+    "source": "If you've understood the preceding, you already know most of what you need to know about the mechanics of using sockets. You'll still use the same calls, in much the same ways. It's just that, if you do it right, your app will be almost inside-out.",
+    "previous": "Om du har förstått det föregående vet du redan det mesta du behöver veta om hur man använder sockets. Du kommer fortfarande att använda samma samtal, på ungefär samma sätt. Det är bara det att om du gör det rätt kommer din app att vara nästan inifrån och ut.",
+    "proposal": "Om du har förstått det föregående vet du redan det mesta du behöver veta om hur man använder socklar. Du kommer fortfarande att använda samma anrop, på ungefär samma sätt. Det är bara det att om du gör det rätt kommer din app att vara nästan behöva vändas ut och in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:45171635c787ade9228532c944dc2c5f:l:sv",
+    "source": "In Python, you use ``socket.setblocking(False)`` to make it non-blocking. In C, it's more complex, (for one thing, you'll need to choose between the BSD flavor ``O_NONBLOCK`` and the almost indistinguishable POSIX flavor ``O_NDELAY``, which is completely different from ``TCP_NODELAY``), but it's the exact same idea. You do this after creating the socket, but before using it. (Actually, if you're nuts, you can switch back and forth.)",
+    "previous": "I Python använder du ``socket.setblocking(False)`` för att göra det icke-blockerande. I C är det mer komplext, (för det första måste du välja mellan BSD-smaken ``O_NONBLOCK`` och den nästan oskiljaktiga POSIX-smaken ``O_NDELAY``, som är helt annorlunda än ``TCP_NODELAY``), men det är exakt samma idé. Du gör detta efter att du har skapat socketet, men innan du använder det. (Om du är galen kan du faktiskt växla fram och tillbaka)",
+    "proposal": "I Python använder du ``socket.setblocking(False)`` för att göra det icke-blockerande. I C är det mer komplext, (för det första måste du välja mellan BSD-varianten ``O_NONBLOCK`` och den nästan oskiljaktiga POSIX-varianten ``O_NDELAY``, som är helt annorlunda än ``TCP_NODELAY``), men det är exakt samma idé. Du gör detta efter att du har skapat socketen, men innan du använder det. (Om du är galen kan du faktiskt växla fram och tillbaka.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:99a44de1dcdb27467f5ceddee04abb1a:l:sv",
+    "source": "The major mechanical difference is that ``send``, ``recv``, ``connect`` and ``accept`` can return without having done anything. You have (of course) a number of choices. You can check return code and error codes and generally drive yourself crazy. If you don't believe me, try it sometime. Your app will grow large, buggy and suck CPU. So let's skip the brain-dead solutions and do it right.",
+    "previous": "Den stora mekaniska skillnaden är att ``send``, ``recv``, ``connect`` och ``accept`` kan återvända utan att ha gjort någonting. Du har (naturligtvis) ett antal valmöjligheter. Du kan kontrollera returkod och felkoder och i allmänhet driva dig själv till vansinne. Om du inte tror mig, prova det någon gång. Din app kommer att växa sig stor, buggig och suga CPU. Så låt oss hoppa över de hjärndöda lösningarna och göra det rätt.",
+    "proposal": "Den stora mekaniska skillnaden är att ``send``, ``recv``, ``connect`` och ``accept`` kan returnera utan att ha gjort någonting. Du har (naturligtvis) ett antal valmöjligheter. Du kan kontrollera returkod och felkoder och i allmänhet driva dig själv till vansinne. Om du inte tror mig, prova det någon gång. Din app kommer att växa sig stor, buggig och förbruka processorkraft. Så låt oss hoppa över de ogenomtänkta lösningarna och göra det rätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:8578522811b3c9009a39e1c8e0a1c104:l:sv",
+    "source": "Use ``select``.",
+    "previous": "Använd ``select``.",
+    "proposal": "Använd ``select``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:8ffaf267972e8410903f4588db34099e:l:sv",
+    "source": "In C, coding ``select`` is fairly complex. In Python, it's a piece of cake, but it's close enough to the C version that if you understand ``select`` in Python, you'll have little trouble with it in C::",
+    "previous": "I C är det ganska komplicerat att koda ``select``. I Python är det en bit kaka, men det är tillräckligt nära C-versionen att om du förstår ``select`` i Python, kommer du att ha lite problem med det i C::",
+    "proposal": "I C är det ganska komplicerat att koda ``select``. I Python är det det enkelt, men det är tillräckligt nära C-versionen att om du förstår ``select`` i Python, kommer du att ha få problem med det i C::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:482ba4c60058038e0ba5458a05a0ee42:l:sv",
+    "source": "ready_to_read, ready_to_write, in_error = \\\n               select.select(\n                  potential_readers,\n                  potential_writers,\n                  potential_errs,\n                  timeout)",
+    "previous": "ready_to_read, ready_to_write, in_error = \\\n               select.select(\n                  potential_readers,\n                  potential_writers,\n                  potential_errs,\n                  timeout)",
+    "proposal": "ready_to_read, ready_to_write, in_error = \\\n               select.select(\n                  potential_readers,\n                  potential_writers,\n                  potential_errs,\n                  timeout)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:b18ce421af8687ccd58df98aaee9b60a:l:sv",
+    "source": "You pass ``select`` three lists: the first contains all sockets that you might want to try reading; the second all the sockets you might want to try writing to, and the last (normally left empty) those that you want to check for errors. You should note that a socket can go into more than one list. The ``select`` call is blocking, but you can give it a timeout. This is generally a sensible thing to do - give it a nice long timeout (say a minute) unless you have good reason to do otherwise.",
+    "previous": "Du skickar ``select`` tre listor: den första innehåller alla socket som du kanske vill försöka läsa; den andra alla socket som du kanske vill försöka skriva till och den sista (lämnas normalt tom) de som du vill kontrollera för fel. Observera att ett socket kan ingå i mer än en lista. Anropet ``select`` är blockerande, men du kan ge det en timeout. Detta är i allmänhet en förnuftig sak att göra - ge det en lång timeout (säg en minut) om du inte har goda skäl att göra något annat.",
+    "proposal": "Du skickar ``select`` tre listor: den första innehåller alla socklar som du kanske vill försöka läsa; den andra alla socklar som du kanske vill försöka skriva till och den sista (lämnas normalt tom) de som du vill kontrollera för fel. Observera att en socket kan ingå i mer än en lista. Anropet ``select`` är blockerande, men du kan ge det en timeout. Detta är i allmänhet en förnuftig sak att göra - ange en lång tidsgräns för det (säg en minut) om du inte har goda skäl att göra något annat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:7e2b56d6a7e48e60dd589c9205bd30fe:l:sv",
+    "source": "In return, you will get three lists. They contain the sockets that are actually readable, writable and in error. Each of these lists is a subset (possibly empty) of the corresponding list you passed in.",
+    "previous": "I gengäld får du tre listor. De innehåller de socket som faktiskt är läsbara, skrivbara och felaktiga. Var och en av dessa listor är en delmängd (eventuellt tom) av motsvarande lista som du skickade in.",
+    "proposal": "I gengäld får du tre listor. De innehåller de socklar som faktiskt är läsbara, skrivbara och har fel. Var och en av dessa listor är en delmängd (eventuellt tom) av motsvarande lista som du skickade in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
