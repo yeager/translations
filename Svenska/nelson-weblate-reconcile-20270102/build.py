@@ -12,6 +12,14 @@ base=read(p.parent/'nelson-weblate-aligned-20270102/sv-candidate.json')
 root=p.parent/'nelson-source-coverage-20270101'
 methods=read(root/'methods.json');translations=read(root/'translations.json')
 ledger=read(web/'ledger.json');prior={x['source']:x for x in ledger}
+reviewed_templates=read(p/'reviewed-templates.json')
+reviewed_expected=read(p/'reviewed-expected.json')
+reviewed_wrong=read(p/'reviewed-wrong.json')
+reviewed_context=read(p/'reviewed-context.json')
+reviewed_technical=read(p/'reviewed-technical.json')
+reviewed_other=read(p/'reviewed-other.json')
+reviewed_prior=read(p/'reviewed-prior.json')
+reviewed_qa=read(p/'reviewed-qa.json')
 bystrip=collections.defaultdict(list)
 for k in methods:bystrip[k.strip()].append(k)
 out={};provenance=[];changes=[];po=polib.POFile()
@@ -37,6 +45,22 @@ for k in source:
   fixed=left+v.strip()+right
   if fixed!=v:
    v=fixed
+ if k in reviewed_templates:
+  v=reviewed_templates[k];method='reviewed-template'
+ if k in reviewed_expected:
+  v=reviewed_expected[k];method='reviewed-expected'
+ if k in reviewed_wrong:
+  v=reviewed_wrong[k];method='reviewed-wrong'
+ if k in reviewed_context:
+  v=reviewed_context[k];method='reviewed-context'
+ if k in reviewed_technical:
+  v=reviewed_technical[k];method='reviewed-technical'
+ if k in reviewed_other:
+  v=reviewed_other[k];method='reviewed-other'
+ if k in reviewed_prior:
+  v=reviewed_prior[k];method='reviewed-prior'
+ if k in reviewed_qa:
+  v=reviewed_qa[k];method='reviewed-qa'
  out[k]=v
  provenance.append({'source':k,'target':v,'method':method,'upstream_match':match})
  if v!=base[k]:

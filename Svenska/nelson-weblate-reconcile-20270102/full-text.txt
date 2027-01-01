@@ -62,10 +62,10 @@ Indata #4 måste vara 'struct' eller 'string'.
 %d:
 %s är redan installerat.
 %s är redan inläst.
-Ett %s-handtag förväntades.
+En referens av typen %s förväntades.
 %s känns inte igen som parameter.
 %s är inte installerat.
-Ett giltigt %s-handtag förväntades.
+En giltig referens av typen %s förväntades.
 &%1 %2
 &Om
 Byt aktuell &katalog
@@ -194,7 +194,7 @@ Förväntat: befintligt filnamn.
 Det finns inget fält med namnet '%s'.
 A måste vara en tvådimensionell numerisk eller logisk matris.
 A måste vara en kvadratisk numerisk matris.
-En ny version är tillgänglig:
+En ny version finns tillgänglig:
 Förväntat: reell heltalsskalär.
 Förväntat: skalär.
 Förväntat: heltalsskalär.
@@ -207,14 +207,14 @@ En giltig målkatalog förväntades.
 Ett giltigt namn på målbiblioteket förväntades.
 Förväntat: giltigt filnamn.
 Förväntat: giltig funktion.
-Förväntat: giltigt funktionshandtag.
+Förväntat: giltig funktionsreferens.
 Förväntat: giltigt funktionsnamn.
 Förväntat: giltig generator.
 Förväntat: giltigt generatornamn.
 En giltig lista med C/C++-filer förväntades.
-En giltig lista med definitioner förväntades.
+En giltig lista med makrodefinitioner förväntades.
 En giltig lista med externa bibliotek förväntades.
-En giltig lista med inkluderingskataloger förväntades.
+En giltig lista med kataloger för inkluderingsfiler förväntades.
 Förväntat: giltigt intervall.
 Förväntat: giltigt variabelnamn.
 Förväntat: vektor.
@@ -223,7 +223,7 @@ AST – syntaxfel!
 Om
 Om Nelson …
 Lägg till i sökvägen
-Alla Python-element måste kunna konverteras som skalärer till den begärda typen.
+Alla Python-element måste kunna konverteras till skalärer av den begärda typen.
 Alla element i cellmatrisen måste ha samma typ.
 Alla filer
 Alla indataargument måste vara tabeller.
@@ -268,7 +268,7 @@ Argument #1: Endast tvådimensionella värden tillåts.
 Argument #1: ett giltigt värde förväntades.
 Argument #2 måste vara ett giltigt alternativ.
 Argument #2 måste innehålla en giltig sträng. Förväntat: 'path', 'filename' eller 'extension'.
-Argument #2 måste innehålla en giltig sträng. Förväntat: var, builtin, dir eller file.
+Argument #2 måste innehålla en giltig sträng. Förväntat: 'var', 'builtin', 'dir' eller 'file'.
 Argument #2: 'ns' eller 's' förväntades.
 Argumentet måste vara en vektor eller en kvadratisk matris.
 Argumentet måste innehålla ett giltigt variabelnamn.
@@ -345,10 +345,10 @@ Beräkning av storlek i byte stöds inte för glesa arrayer.
 Byte
 C MEX-typen hanteras inte.
 Klipp &ut
-För CDataMapping förväntades värdet scaled eller direct.
+För CDataMapping förväntades värdet 'scaled' eller 'direct'.
 CMakeLists.txt saknas.
-Ett COM-handtag förväntades.
-Ett giltigt COM-handtag förväntades.
+En COM-referens förväntades.
+En giltig COM-referens förväntades.
 Kalendern har inte initierats.
 Anropa bode med följande kommando:
 Återanropsvärdet måste vara en teckenvektor, ett funktionshandtag eller en cellmatris som innehåller en teckenvektor eller ett funktionshandtag.
@@ -361,7 +361,7 @@ Kan inte tillämpa A.field_name = B på A eftersom A inte är en strukturarray.
 Kan inte tillämpa exponentialoperationen på n-dimensionella arrayer.
 Kan inte tillämpa matrisoperationen 
 Kan inte tillämpa den numeriska operationen 
-Kan inte tillämpa wisdom.
+Kan inte tillämpa FFTW:s optimeringsdata.
 Kan inte tilldela utdata vid anrop till ett skript.
 Kan inte anropa toc.
 Kan inte byta till katalogen '%s'.
@@ -379,9 +379,9 @@ Kan inte konvertera klassarrayer till index.
 Kan inte konvertera klassen till någon annan typ.
 Kan inte konvertera function_handle-arrayer till index.
 Kan inte konvertera function_handle till någon annan typ.
-Kan inte konvertera arrayer med grafiska handtag till någon annan typ.
-Kan inte konvertera arrayer med handtag till index.
-Kan inte konvertera arrayer med handtag till någon annan typ.
+Kan inte konvertera arrayer med grafiska referenser till någon annan typ.
+Kan inte konvertera arrayer med referenser till index.
+Kan inte konvertera arrayer med referenser till någon annan typ.
 Kan inte konvertera ett saknat element.
 Kan inte konvertera strängarrayer till index.
 Kan inte konvertera strängdatatyper till index.
@@ -397,8 +397,8 @@ Kan inte konvertera:
 Kan inte skapa MemoryView.
 Kan inte skapa QQuickView.
 Kan inte skapa en tolkkontext
-Kan inte skapa ett audioplayer-handtag.
-Kan inte skapa datauppsättningen.
+Kan inte skapa en referens till audioplayer.
+Kan inte skapa en datauppsättning.
 Kan inte skapa målkatalogen %s
 Kan inte skapa målfilen.
 Kan inte skapa katalogen.
@@ -426,7 +426,7 @@ Kan inte skapa en gles representation.
 Kan inte göra strängar eller referenstyper glesa.
 Kan inte öppna målfilen.
 Kan inte öppna .mat-filen.
-Kan inte öppna HDF5-filen.
+Kan inte öppna filen. En HDF5-fil förväntades.
 Kan inte öppna målfilen.
 Kan inte öppna filen.
 Kan inte öppna indatafilen: 
@@ -472,7 +472,7 @@ Kan inte skriva datauppsättningen.
 Kan inte skriva fil:
 Det går inte att skriva filen:
 %1.
-Kan inte skriva referenstypen.
+Kan inte skriva en referenstyp.
 Kan inte skriva den glesa typen.
 Case-argument måste vara en skalär eller en cellmatris
 Fallet hanteras inte.
@@ -504,8 +504,8 @@ Kodrader (kodrader som inte kördes)
 Kodrader (rader som kan köras)
 Kodrader som kördes
 Fäll ihop alla
-Kolonoperatorns operander måste alla ha samma typ eller kombineras med en reell double-skalär.
-Kolonoperatorns operander måste alla ha samma typ eller kombineras med reella double-skalärer.
+Kolonoperatorns operander måste ha samma typ eller kombineras med en reell double-skalär.
+Kolonoperatorns operander måste ha samma typ eller kombineras med reella double-skalärer.
 Färgen måste vara en sträng, en teckenarray eller ett numeriskt värde.
 Färgvektorn måste ha värden mellan 0 och 1.
 Färgkartan ignoreras för RGB-bilder.
@@ -606,7 +606,7 @@ Eigen_DeleteSparseMatrixRows har ännu inte implementerats.
 Eigen_DeleteSparseMatrixVectorSubset har ännu inte implementerats för avancerad användning.
 Eigen_DeleteSparseMatrixVectorSubset har ännu inte implementerats.
 Eigen_SetSparseNDimSubsets har ännu inte implementerats för avancerad användning.
-Förfluten tid är %f sekunder.
+Förfluten tid: %f sekunder.
 Urklipp är tomt
 Innehållsindexering av tomma värden är inte definierad.
 Tomt uttryck!
@@ -619,7 +619,7 @@ Brytpunkt nådd i {}, rad {}
 
 Konvertering av byteordning stöds inte för den här filidentifieraren.
 Kontrollera att argumentets datatyp är korrekt i anropet till funktionen %s.
-Ange radnumret att gå till: 
+Ange numret på raden du vill gå till: 
 Ange ett nytt namn:
 Miljönamnen måste anges som en strängarray, en cellmatris med teckenvektorer eller en teckenarray.
 Felaktig formatspecifikation 
@@ -645,7 +645,7 @@ Fel:
 Fel: 
 Fel. Funktionen NtOpenFile hittades inte i biblioteket ntdll.dll.
 
-ErrorHandler måste vara ett funktionshandtag.
+ErrorHandler måste vara en funktionsreferens.
 Fel:
 Utvärdera markeringen
 Utvärderaren är inte tillgänglig.
@@ -661,20 +661,20 @@ Avsluta programmet
 En m × 3-matris för färgordningen förväntades.
 Förväntan uppfylldes inte (417)
 Förväntat: function_handle.
-Förväntat: skalärt handtag.
-Förväntat: handtag.
+Förväntat: en skalär referens.
+Förväntat: en referens.
 Förväntat: heltal.
 Förväntat: heltal.
 Förväntat: positiv heltalsskalär.
 Förväntat: reell skalär.
 Förväntat: reellt värde.
-Förväntat: reell skalär.
-Förväntat: giltigt handtag.
-Förväntat: skalärt grafikobjekt.
+Förväntat: reell skalär
+Förväntat: en giltig referens.
+Förväntat: ett skalärt grafikobjekt.
 Förväntat: grafikobjekt.
 Förväntat: grafikobjekt.
 Förväntat: grafikobjekt.
-Förväntat: indexeringsuttryck.
+Ett indexeringsuttryck förväntades!
 Förväntat: heltalsindex.
 Tidsgränsen förväntades vara en icke-negativ reell numerisk skalär.
 Förväntat %s
@@ -682,14 +682,14 @@ Förväntat %s
 	på rad %d, kolumn %d i filen %s
 En färgspecifikation förväntades, antingen ett färgnamn, en vektor med tre element eller RGB-värden
 En sträng för egenskapen förväntades.
-Ett handtag för egenskapen förväntades.
+En referens för egenskapen förväntades.
 Exportera bild till …
 Exportera konsoltext till …
 Exportera markerad text till …
 Exportera till …
 Exportera till PDF …
-fre
-Misslyckat beroende (424)
+F
+Beroendet misslyckades (424)
 Det gick inte att typkonvertera GraphicsObject till GOFigure.
 Det gick inte att konvertera indataargumentet till ett Python-objekt.
 Det gick inte att konvertera texten till ett datumtal.
@@ -707,8 +707,8 @@ Misslyckades:
 Det gick inte att ansluta till servern.
 Reservvärdet måste vara en skalär.
 feb
-Ett FevalFuture-handtag förväntades.
-Ett FevalQueue-handtag förväntades.
+En FevalFuture-referens förväntades.
+En FevalQueue-referens förväntades.
 Fält
 Fältnamnen måste vara skalära strängar eller teckenvektorer.
 Fältnamnen måste vara giltiga.
@@ -748,7 +748,7 @@ Det första argumentet måste vara 'like'.
 Det första argumentet måste vara en cellmatris med teckenrader.
 Det första argumentet måste vara en cell med strängar (eller en sträng) och det andra en sträng.
 Det första argumentet måste vara en kolonnvektor.
-Det första argumentet måste vara ett funktionshandtag som inte tar några indataargument.
+Det första argumentet måste vara en funktionsreferens som inte tar några indataargument.
 Det första argumentet måste vara en struktur.
 Det första argumentet måste vara en textskalär.
 Det första argumentet måste vara en vektor.
@@ -766,7 +766,7 @@ Förbjudet (403)
 Formatsträngen saknade användbara formatspecifikationer.
 Det fjärde argumentet måste vara 'local'.
 Frekvens [rad/s]
-fre
+Fre
 Fredag
 Från ingång %d till utgång:
 Funktion
@@ -779,7 +779,7 @@ Funktionslista
 Funktionen finns inte.
 Funktionen hittades inte:
 Funktionen hittades inte: 
-Ett Future-handtag förväntades.
+En Future-referens förväntades.
 GIF-fil
 Tidsgränsen för gatewayen överskreds (504)
 Gå till rad …
@@ -798,7 +798,7 @@ HEAD är frikopplad vid
 HTTP-felkod för klienten: 
 HTTP-felkod för servern: 
 HTTP-versionen stöds inte (505)
-Handtagen som sammanfogas har oförenliga klasser.
+Referenserna som sammanfogas har oförenliga klasser.
 Hjälpdialogruta
 Hjälp om markeringen
 Historik
@@ -818,9 +818,9 @@ Ogiltigt uttryck i funktionsuttryck
 Ogiltigt argument för strukturindexering. Typen '.' förväntades.
 Ogiltigt argument för strukturindexering. Typen '.', '{}' eller '()' förväntades.
 Ogiltigt argument för strukturindexering. Typen () förväntades.
-Ogiltigt argument för strukturindexering. Typen . förväntades.
-Ogiltigt argument för strukturindexering. Typen . eller () förväntades.
-Ogiltigt argument för strukturindexering. Typen ., {} eller () förväntades.
+Ogiltigt argument för strukturindexering. Typen '.' förväntades.
+Ogiltigt argument för strukturindexering. Typen '.' eller '()' förväntades.
+Ogiltigt argument för strukturindexering. Typen '.', '{}' eller '()' förväntades.
 Ogiltig vänstersida i ett multifunktionsuttryck
 Ogiltigt negativt index i uttrycket A{I} = B.
 Ogiltigt val för egenskapen.
@@ -888,11 +888,11 @@ Indataargument #13: en skalär förväntades.
 Indataargument #13 har fel storlek.
 Indataargument #14 har fel storlek.
 Indataargument #16: en skalär förväntades.
-Indataargument #1: förväntat befintlig fil.
+Indataargument #1: en befintlig fil förväntades.
 Indataargument #1: en skalär förväntades.
-Indataargument #1: förväntat heltalsskalär.
+Indataargument #1: ett skalärt heltal förväntades.
 Indataargument #1 har fel storlek.
-Indataargument #2: förväntat befintlig katalog.
+Indataargument #2: en befintlig katalog förväntades.
 Indataargument #2: en skalär förväntades.
 Indataargument #2 har fel storlek.
 Indataargument #3: en skalär förväntades.
@@ -908,7 +908,7 @@ Indataargument #7 har fel storlek.
 Indataargument #8: en skalär förväntades.
 Indataargument #9: en skalär förväntades.
 Indataargument #9 har fel storlek.
-Indataargumentet måste vara en reell numerisk skalär tolerans
+Indataargumentet måste vara en reell numerisk skalär som anger toleransen
 Indataargumentet måste vara en vektor.
 Indataargumentet måste vara tätt och reellt.
 Indataargumentet måste vara reellt.
@@ -973,18 +973,18 @@ Ogiltigt argument #2. En skalär förväntades.
 Ogiltig typ för argument #2. Förväntad typ:
 Ogiltigt argument #2. Förväntat: 'one' eller 'multiple'.
 Ogiltigt argument #3. Ett weboptions-objekt förväntades.
-Ogiltigt fjärde argument.
+Det fjärde argumentet är ogiltigt.
 Ogiltigt BitsPerSample-värde.
 Ogiltig EdgeColor-parameter.
 Ogiltig färgspecifikation för ytan.
 Ogiltig FaceVertexCData-parameter med EgdeColor satt till 'flat'.
 Ogiltig FaceVertexCData-parameter med EgdeColor satt till 'interp'.
-Ogiltigt figurhandtag.
+Ogiltig figurreferens.
 Ogiltigt grafikobjekt.
 Ogiltigt typnamn för grafikobjekt:
 Ogiltig storlek på HeaderFields.
 Ogiltiga indata. En struktur förväntades.
-Ogiltig vänstersida.
+Ogiltigt vänsterled.
 Ogiltig LineSpec-sträng.
 Ogiltigt PROGID.
 Ogiltigt Python-objekt.
@@ -997,7 +997,7 @@ Ogiltig argumenttyp:
 Ogiltig argumenttyp: %s.
 Ogiltig argumenttyp. En teckenvektor, en sträng eller en cell med tecken förväntades.
 Ogiltiga argument för LAPACKE_dgebal
-Ogiltigt backgroundPool-handtag.
+Ogiltig backgroundPool-referens.
 Ogiltig lista över inbyggda funktioner.
 Ogiltigt tecken i JSON-strängen.
 Ogiltig teckenvektor för ikonen i 'msgbox'.
@@ -1034,13 +1034,13 @@ Ogiltig filversion.
 Ogiltigt filnamn.
 Det första argumentet är ogiltigt.
 Ogiltigt format.
-Ogiltigt funktionshandtag.
+Ogiltig funktionsreferens.
 Ogiltig funktionsspecifikation.
-Ogiltigt handtag.
+Ogiltig referens.
 Ogiltigt bildformat. En array med värden i [0. 1.] förväntades.
 Ogiltigt bildformat. En tredimensionell array med tre färgkanaler förväntades.
 Ogiltigt index
-Ogiltigt indexvärde. Det överskrider maxgränsen.
+Ogiltigt indexvärde. Det överskrider den övre gränsen.
 Ogiltig indexering.
 Ogiltigt indataargument på position %d.
 Ogiltigt indataargument på position %d.
@@ -1066,7 +1066,7 @@ Ogiltig referenspunkt för filpositionen.
 Ogiltigt utdataargument.
 Ogiltigt parameternamn. Namnet måste vara en sträng eller teckenarray som inte är tom.
 Ogiltig parameter.
-Ogiltiga parameter–värde-par.
+Ogiltiga argument med parameter–värde-par.
 Felaktiga parametrar
 Ogiltiga parametervärden.
 Ogiltig egenskap.
@@ -1085,7 +1085,7 @@ Ogiltigt textargument. indexed förväntades.
 Det tredje argumentet är ogiltigt.
 Ogiltigt tredje indataargument. 'first' eller 'last' förväntades.
 Ogiltig typ för indataargument #%zu. %s förväntades.
-Ogiltig typ för indataargument #1. char eller string förväntades.
+Ogiltig typ för indataargument #1: typen char eller string förväntades.
 Ogiltig typ för indataargument #2. doublePtr förväntades.
 Ogiltig typ i platforms
 Ogiltig typ.
@@ -1107,7 +1107,7 @@ Julia-skripten saknas.
 Julia-versionen stöds inte. Minst version 1.10.0 krävs.
 Ett JuliaEnvironment-objekt förväntades.
 jun
-Indata för den K:te diagonalen måste vara en heltalsskalär.
+Indata för den k:te diagonalen måste vara en heltalsskalär.
 Nyckeln hittades inte i ordboken.
 Fel i LAPACKE_cgesvd.
 Fel i LAPACKE_dgesvd.
@@ -1141,18 +1141,18 @@ Läs in en .nh5-fil
 Läs in arbetsytan …
 Låst (423)
 Slinga upptäckt (508)
-mån
+M
 M måste vara ett månadsnummer från 1 till 12.
 M måste vara ett positivt heltal.
 Förväntat: MException.
-Förväntat: skalär MException.
+Förväntat: en skalär av typen MException.
 MPI måste vara initierat.
 MPI_COMM_NULL är inte tillåtet.
-Förväntat: MPI_Comm-handtag.
-Förväntat: giltigt MPI_Comm-handtag.
+Förväntat: en MPI_Comm-referens.
+Förväntat: en giltig MPI_Comm-referens.
 MPI_Comm_split misslyckades.
 Makro
-Amplitud [dB]
+Belopp [dB]
 Det gick inte att köra huvudfilen finish.m.
 Huvudmodulen hittades inte.
 Det gick inte att köra huvudfilen startup.m.
@@ -1186,20 +1186,20 @@ Metoder för klass %s:
 Felriktad begäran (421)
 Variabelnamnen stämmer inte överens.
 Modulen är redan inläst: 
-Modulen lästes inte in. Bibliotekets handtag hittades inte.
+Modulen lästes inte in. Bibliotekets referens hittades inte.
 Modulen lästes inte in. Biblioteket lästes inte in.
 Modulen lästes inte in. Biblioteket lästes inte in.
 
 Modulen lästes inte in. Symbolen hittades inte.
-mån
+Mån
 Måndag
 Månadsvärdet är fel. Ett värde i [1, 12] förväntades.
 Flerdimensionell indexering är inte tillåten för glesa arrayer vid tilldelningen A(I1,I2,...,IN) = B
 Flera möjliga symbolnamn hittades: %s
-Flera rader är inte tillåtna på vänster sida av ett multifunktionsuttryck
+Flera rader är inte tillåtna i vänsterledet av ett multifunktionsuttryck
 Måste vara en färgkartsmatris med tre kolumner.
 Måste innehålla generatorinställningar som sparats tidigare.
-Argument som skickas via referens måste vara ett lvalue
+Argumentet som skickas via referens måste vara ett tilldelningsbart värde (lvalue)
 En Mx3-matris med RGB-tripplar, en teckenvektor, en cellmatris med teckenvektorer eller en strängarray förväntades.
 En array med N dimensioner stöds inte.
 N måste vara 2^k*p, där p = 1, 12, 20.
@@ -1254,7 +1254,7 @@ Ingen giltig modul.
 Ingen varning.
 Rader utan kod (kommentarer, tomma rader)
 Icke-skalärt värde i Uniform-utdata.
-Icke-skalära arrayer med funktionshandtag är inte tillåtna. Använd cellarrayer i stället.
+Icke-skalära arrayer med funktionsreferenser är inte tillåtna. Använd cellarrayer i stället.
 Inte acceptabelt (406)
 Utökning krävs (510)
 Hittades inte (404)
@@ -1264,10 +1264,10 @@ Inte ett giltigt indexeringsuttryck
 Inte en befintlig katalog:
 För få indataargument.
 För få utdataargument.
-För få utdata i varargout för att uppfylla anropet.
-För få värden på höger sida för att uppfylla uttrycket på vänster sida
-För få värden på höger sida för att uppfylla uttrycket på vänster sida.
-För få värden på höger sida för att uppfylla uttrycket på vänster sida.
+För få utdataargument i varargout för anropet.
+För få värden i högerledet för uttrycket i vänsterledet
+För få värden i högerledet för uttrycket i vänsterledet.
+För få värden i högerledet för uttrycket i vänsterledet.
 För få token angavs.
 Inte implementerat för 'stdout', 'stderr' eller 'stdin'.
 Inte implementerat för den begärda filidentifieraren.
@@ -1327,8 +1327,8 @@ PRECISION måste vara ett skalärt heltal >= 0.
 Parameternamnet måste vara FallbackValue.
 Parameternamnet måste vara Overwrite.
 Överordnad katalog finns inte: 
-Det överordnade objektet bör ha endast ett grafikobjekt.
-Parentesuttrycket på vänster sida av ett funktionsanrop måste motsvara ett enda element.
+Det överordnade objektet bör bara ha ett grafikobjekt.
+Parentesuttrycket i vänsterledet av ett funktionsanrop måste motsvara ett enda element.
 Godkända:
 Klistra in
 Sökvägen finns inte:
@@ -1352,7 +1352,7 @@ Observera att åtgärden inte kan ångras.
 Använd speye(n), speye(m, n) eller speye([m, n]).
 Diagramgalleri
 Felet i polernas lägen är större än 10 %
-Förväntat: positiv ändlig matris.
+Förväntat: en matris med positiva, ändliga värden.
 Positiva heltalspotenser förväntades.
 Potensoperatorn (^) kan endast användas på skalärer och kvadratiska matriser.
 Förvillkoret uppfylldes inte (412)
@@ -1379,17 +1379,17 @@ Python-skripten saknas.
 Python-versionen stöds inte. Minst version 3.10.0 krävs.
 Förväntat: PythonEnvironment-objekt.
 QML-motorn har inte initierats.
-Förväntat: QObject-handtag.
-QObject-objektets överordnade objekt är identiskt med det underordnade.
-Förväntat: skalärt QObject-handtag.
-Förväntat: giltigt QObject-handtag.
+Förväntat: en QObject-referens.
+Det överordnade och det underordnade QObject-objektet är samma objekt.
+Förväntat: en skalär QObject-referens.
+Förväntat: en giltig QObject-referens.
 Ogiltig QVariant.
 QVariant-typen hanteras inte.
-Citeringssträngar stöds inte.
+Citerade strängar stöds inte.
 QuoteStrings är inte tillåtet för XML-filer.
 RANGE måste vara en vektor med två element [YMIN, YMAX].
 RGB-bilden måste vara en numerisk, reell array.
-Antalet rader i RGB-matrisen måste motsvara antalet punkter eller datamängder.
+Antalet rader i RGB-matrisen måste motsvara antalet punkter eller datauppsättningar.
 Antalet rader i RGB-matrisen måste motsvara antalet punkter.
 Förväntat: RGB-triplett.
 Värdena i RGB-trippeln måste ligga mellan 0 och 1.
@@ -1443,7 +1443,7 @@ Samplingsfrekvensen FS måste vara ett positivt tal.
 Samplingstid: %.4f %s
 Samplingstid: %s
 Samplingstiderna måste stämma överens.
-lör
+Lör
 Lördag
 Spara &som
 Spara &alla
@@ -1500,8 +1500,8 @@ Ett system med en enda ingång förväntades.
 Det enda skalära argumentet måste vara 2 eller 3.
 Storlek
 Storlekskonflikt vid tilldelningen A(I1,I2,...,In) = B.
-Storlekskonflikt mellan argumenten X och explode.
-Storlekskonflikt mellan argumenten X och labels.
+Storlekskonflikt mellan X och argumentet explode.
+Storlekskonflikt mellan X och argumentet labels.
 Storlekskonflikt mellan argumenten till 
 Storlekskonflikt mellan argumenten till den aritmetiska operatorn
 Storlekskonflikt mellan argumenten till potensoperatorn (^).
@@ -1538,11 +1538,11 @@ En färgsträng eller ett numeriskt värde förväntades.
 Förväntat: sträng eller tecken.
 Sammanfattning
 Sammanfattning:
-sön
+Sön
 Söndag
 Förväntat: LTI-modell som stöds.
 Switch-argumentet får inte vara av en referenstyp (struktur eller cellmatris)
-Villkorsargumentet måste vara en skalär eller en sträng
+Switch-argumentet måste vara en skalär eller en sträng
 Switch-satser stöder endast skalära argument och strängargument.
 Syntax
 Syntaxfel.
@@ -1552,7 +1552,7 @@ Systemfel upptäckt. Felkod: %s
 T måste vara en tabell.
 TIFF-fil
 TIFF-formatet är inte tillgängligt.
-TYPE måste vara lower eller upper.
+TYPE måste vara 'lower' eller 'upper'.
 TableNodeName är endast tillåtet för XML-filer.
 Tabellerna måste ha samma radnamn.
 Felaktigt utformad tagg.
@@ -1564,7 +1564,7 @@ Testsviten hoppades över
 Textjustering och rotation (0:45:360 grader)
 Textredigerare
 Textfiler
-tors
+To
 Julia-sökvägen kan inte ändras när Julia-biblioteket är inläst.
 Python-sökvägen kan inte ändras när Python-biblioteket är inläst.
 Lösningens noggrannhet kan försämras av otillräcklig skalning eller egenvärden som ligger nära stabilitetsområdets gräns.
@@ -1607,7 +1607,7 @@ Det här läget har ännu inte implementerats.
 
 Den här satsen finns inte inuti någon funktion.
 Tre indataargument förväntades för att returnera tre utdataargument.
-tors
+Tor
 Torsdag
 Tid
 Tid (%s)
@@ -1636,8 +1636,8 @@ Total tid (s)
 Överföringsfunktion med %d utgångar och %d ingångar.
 Ts måste vara en ändlig positiv skalär.
 Egenskapen Ts bör vara en positiv skalär, 0 eller -1 för att ange att den är ospecificerad.
-tis
-tis
+Ti
+Tis
 Tisdag
 Förväntat: två index.
 Typen 'double' eller 'single' förväntades.
@@ -1742,7 +1742,7 @@ Filändelsen känns inte igen.
 Platsalternativet känns inte igen.
 Alternativet för det andra argumentet känns inte igen.
 Alternativet för det tredje argumentet känns inte igen.
-Alternativet känns inte igen. Förväntat "-echo" eller ett tidsgränsvärde.
+Alternativet känns inte igen. Förväntade "-echo" eller ett tidsgränsvärde.
 Alternativet känns inte igen. Förväntat "-full".
 Alternativet känns inte igen. Förväntat "s".
 Egenskapen '%s' känns inte igen för klassen '%s'.
@@ -1774,8 +1774,8 @@ Typen stöds inte i ReshapeSparseMatrix.
 Typen stöds inte i SetSparseNDimSubsets.
 Typen stöds inte i SparseMatrixConstructor.
 Typen stöds inte i SparseToIJV.
-Typen stöds inte i TypeConvertSparse (complex to double).
-Typen stöds inte i TypeConvertSparse (complex to logical).
+Typen stöds inte i TypeConvertSparse (från komplex till double).
+Typen stöds inte i TypeConvertSparse (från komplex till logiskt värde).
 Typen stöds inte i TypeConvertSparse.
 Typen kan inte konverteras till JSON.
 Typen stöds inte för reduktion.
@@ -1797,7 +1797,7 @@ Ett giltigt deflate-värde förväntades.
 Förväntat: giltigt filnamn.
 En giltig fillista förväntades.
 Förväntat: giltigt grafikobjekt.
-Förväntat: giltigt handtag.
+Förväntat: giltig referens.
 Förväntat: giltig plats.
 Ett giltigt modularkiv förväntades.
 Förväntat: giltigt alternativ.
@@ -1836,7 +1836,7 @@ Värdet måste vara mindre än eller lika med %s.
 Värdet måste vara mindre än eller lika med det jämförda värdet.
 Värdet måste vara en logisk skalär.
 Värdet måste vara logiskt.
-Värdet måste ingå i det jämförda värdet.
+Värdet måste ingå i mängden som det jämförs med.
 Värdet måste vara negativt.
 Värdet får inte saknas.
 Värdet får inte vara positivt.
@@ -1875,14 +1875,14 @@ Lodrät justering
 Virtuellt minne som används av Nelson:
 Virtuellt minne:
 Visual Studio upptäcktes och konfigurerades för användning med Nelson.
-ons
+O
 Varning! Ett eller flera utdataargument tilldelades inte i anropet.
 Varning:
 Varning: Inte en katalog:
 Varning: Finns inte i sökvägen:
 Varning: Den glesa matrisen konverterades till en tät matris för åtgärden.
 Varningar:
-ons
+Ons
 Onsdag
 Välkommen till COM-gränssnittet för Nelson!
 Arbetsytebläddrare
@@ -1892,16 +1892,16 @@ Det gick inte att skriva.
 WriteMode är inte tillåtet för XML-filer.
 WriteRowNames är inte tillåtet.
 WriteVariableNames är inte tillåtet.
-Fel enhets-ID.
-Fel motorläge.
-Fel formatsträng.
+Felaktigt enhets-ID.
+Felaktigt motorläge.
+Felaktig formatsträng.
 Felaktiga indataargument.
 Fel antal indataargument.
 Fel antal indataargument. Indata måste vara namn–värde-par.
 Fel antal indataparametrar.
 Fel antal utdataargument.
 Fel antal indataargument.
-Fel räckvidd.
+Felaktig räckvidd.
 Fel storlek på argument #1.
 Fel storlek på argument #1. [a, b] förväntades.
 Fel storlek på argument #1. Förväntat: skalär eller radvektor.
@@ -1919,7 +1919,7 @@ Fel storlek på argument #1. Förväntat: heltalsmatris.
 Fel storlek på argument #1. Förväntat: n-dimensionell heltalsmatris.
 Fel storlek på argument #1. Förväntat: logisk matris.
 Fel storlek på argument #1. Förväntat: skalär.
-Fel storlek på argument #1. Förväntat: single-matris.
+Fel storlek på argument #1. Förväntat: matris av typen single.
 Fel storlek på argument #1. Förväntat: en tvådimensionell matris.
 Fel storlek på argument #1. Förväntat: kvadratisk matris.
 Fel storlek på argument #1. En tät matris förväntades.
@@ -1929,7 +1929,7 @@ Fel storlek på argument #2. Förväntat: heltalsmatris.
 Fel storlek på argument #2. Förväntat: n-dimensionell heltalsmatris.
 Fel storlek på argument #2. Förväntat: logisk matris.
 Fel storlek på argument #2. Förväntat: radvektor eller skalär.
-Fel storlek på argument #2. Förväntat: single-matris.
+Fel storlek på argument #2. Förväntat: matris av typen single.
 Fel storlek på argument #2. Förväntat: vektor.
 Fel storlek på argument #2. Förväntat: reell kvadratisk matris.
 Fel storlek på argument #2. Förväntat: skalär.
@@ -1958,7 +1958,7 @@ Fel typ för argument #3. Förväntat: täta värden.
 Fel typ för argument #3. Förväntat: numeriska värden.
 Fel typ för argument #%d. Förväntat: cell med strängar.
 Fel typ för argument #%d. Förväntat: double.
-Fel typ för argument #%d. Förväntat: funktionshandtag.
+Fel typ för argument #%d. Förväntat: en funktionsreferens.
 Fel typ för argument #%d. Förväntat: grafikobjekt.
 Fel typ för argument #%d. Förväntat: handtag.
 Fel typ för argument #%d. Förväntat: sträng.
@@ -1970,9 +1970,9 @@ Fel typ för argument #1. Förväntat: int32.
 Fel typ för argument #1. Förväntat: int64.
 Fel typ för argument #1. Förväntat: int8.
 Fel typ för argument #1. Förväntat: heltal.
-Fel typ för argument #1. Förväntat: sträng.
-Fel typ för argument #1. Förväntat: struktur.
-Fel typ för argument #1. Förväntat: tabell.
+Fel typ för argument #1. Förväntat: typen string.
+Fel typ för argument #1. Förväntat: typen struct.
+Fel typ för argument #1. Förväntat: typen table.
 Fel typ för argument #1. Förväntat: uint16.
 Fel typ för argument #1. Förväntat: uint32.
 Fel typ för argument #1. Förväntat: uint64.
@@ -1980,11 +1980,11 @@ Fel typ för argument #1. Förväntat: uint8.
 Fel typ för argument #1. En dokumentationsfil i .xml-format förväntades.
 Fel typ för argument #1. Förväntat: MPI_Comm.
 Fel typ för argument #1. Förväntat: cell med strängar.
-Fel typ för argument #1. Förväntat: skalärt dllib-handtag.
+Fel typ för argument #1. Förväntat: en skalär dllib-referens.
 Fel typ för argument #1. Förväntat: double.
-Fel typ för argument #1. Förväntat: funktionshandtag.
+Fel typ för argument #1. Förväntat: en funktionsreferens.
 Fel typ för argument #1. Förväntat: grafikobjekt.
-Fel typ för argument #1. Förväntat: handtag.
+Fel typ för argument #1. Förväntat: referens.
 Fel typ för argument #1. Förväntat: logiskt värde.
 Fel typ för argument #1. Förväntat: single.
 Fel typ för argument #1. Förväntat: gles double-matris.
@@ -1992,35 +1992,35 @@ Fel typ för argument #1. Förväntat: gles matris.
 Fel typ för argument #1. Förväntat: gles logisk matris.
 Fel typ för argument #1. En tillståndsmodell förväntades.
 Fel typ för argument #1. En strängarray, en teckenvektor eller en cellmatris med teckenvektorer förväntades.
-Fel typ för argument #1. Förväntat: sträng.
+Fel typ för argument #1. Förväntat: typen string.
 Fel typ för argument #1. En sträng eller en cell förväntades.
 Fel typ för argument #1. En sträng eller double förväntades.
-Fel typ för argument #1. En sträng eller ett funktionshandtag förväntades.
+Fel typ för argument #1. En sträng eller en funktionsreferens förväntades.
 Fel typ för argument #2. En skalär sträng eller en radvektor med tecken förväntades.
 Fel typ för argument #2. Förväntat: cell.
 Fel typ för argument #2. Förväntat: heltal.
 Fel typ för argument #2. Förväntat: numeriska värden.
-Fel typ för argument #2. Förväntat: struktur.
+Fel typ för argument #2. Förväntat: typen struct.
 Fel typ för argument #2. Förväntat: cell med strängar.
 Fel typ för argument #2. Förväntat: double.
 Fel typ för argument #2. Förväntat: grafikobjekt.
-Fel typ för argument #2. Förväntat: handtag.
+Fel typ för argument #2. Förväntat: referens.
 Fel typ för argument #2. Förväntat: logiskt värde.
-Fel typ för argument #2. Förväntat: reellt.
+Fel typ för argument #2. Förväntat: ett reellt värde.
 Fel typ för argument #2. Förväntat: single.
 Fel typ för argument #2. Förväntat: gles double-matris.
 Fel typ för argument #2. Förväntat: gles matris.
 Fel typ för argument #2. Förväntat: gles logisk matris.
 Fel typ för argument #2. En strängarray, en teckenvektor eller en cellmatris med teckenvektorer förväntades.
-Fel typ för argument #2. Förväntat: sträng.
+Fel typ för argument #2. Förväntat: typen string.
 Fel typ för argument #2. En sträng eller en cell förväntades.
 Fel typ för argument #3. Förväntat: double.
 Fel typ för argument #3. Förväntat: grafikobjekt.
-Fel typ för argument #3. Förväntat: handtag.
+Fel typ för argument #3. Förväntat: referens.
 Fel typ för argument #3. Förväntat: logiskt värde.
-Fel typ för argument #3. Förväntat: sträng.
+Fel typ för argument #3. Förväntat: typen string.
 Fel typ för argument #3. En sträng, tecken eller en cell med tecken förväntades.
-Fel typ för argument #4. Förväntat: struktur.
+Fel typ för argument #4. Förväntat: typen struct.
 Fel typ för argument #4. Förväntat: double.
 Fel typ för argument #4. Förväntat: logiskt värde.
 Fel typ för argument #5. Ett weboptions-objekt förväntades.
@@ -2050,7 +2050,7 @@ Fel värde för argument #1. Förväntat: giltig varningsstruktur.
 Fel värde för argument #1 eller #2.
 Fel värde för argument #1. Förväntat: 'all'.
 Fel värde för argument #1. Förväntat: 'load'.
-Fel värde för argument #1. Förväntat: 'load' or 'free'.
+Fel värde för argument #1. Förväntat: 'load' eller 'free'.
 Fel värde för #2: ogiltig storlek.
 Fel värde för argument #2.
 Fel värde för argument #2. a måste vara större än b ([a,b]).
@@ -2073,7 +2073,7 @@ Fel värde för argument #2. Metoden 'prewarp' förväntades.
 Fel värde för argument #2. En struktur, en sträng, en cellmatris med teckenvektorer eller en vektor förväntades.
 Fel värde för indataargument #2.
 Fel värde för argument #3.
-Fel värde för argument #3. Förväntat: giltig ikon eller läge.
+Fel värde för argument #3. Förväntat: en giltig ikon eller ett giltigt läge.
 Fel värde för argument #3. Förväntat: positivt värde.
 Fel värde för argument #3. Ett giltigt intervall förväntades.
 Fel värde för argument #3. Metoden 'prewarp' förväntades.
@@ -2095,7 +2095,7 @@ Fel värde för argument #1. Ett ändligt värde förväntades.
 Fel värde för argument #1. Förväntat: reellt värde.
 Fel värde för argument #1. Matrisen sys.E måste vara positivt definit.
 Fel värde för argument #1. sys.E får inte vara singulär.
-Fel värde för argument #2. Förväntat: 'r' or 'c'.
+Fel värde för argument #2. Förväntat: 'r' eller 'c'.
 Fel värde för argument #2. Förväntat: ändligt skalärt heltal.
 Fel värde för argument #2. Förväntat: heltalsskalär.
 Fel värde för argument #2. Förväntat: 'ConvertInfAndNaN'.
@@ -2111,7 +2111,7 @@ Fel värde för maskinformatet.
 Fel värde för kvalitet. Ett värde i [0, 100] förväntades.
 Fel värde i argument #1. sys.E är en singulär matris.
 Fel värde för det fjärde argumentet. 'upper' eller 'lower' förväntades.
-Fel värde eller storlek i argument #%d. Ett giltigt index med längden %d förväntades.
+Fel värde eller storlek i argument #%d. Ett giltigt index förväntades och den förväntade längden är %d.
 X och N måste vara skalärer eller arrayer med samma storlek.
 X och V måste ha samma längd.
 X och Y måste ha samma längd.
@@ -2196,10 +2196,10 @@ assert_istrue misslyckades.
 på rad
 på rad %5d i '%s'
 
-Ett audioplayer-handtag förväntades.
-Ett giltigt audioplayer-handtag förväntades.
+En audioplayer-referens förväntades.
+En giltig audioplayer-referens förväntades.
 Ett grafiskt axelobjekt förväntas.
-Ett backgroundPool-handtag förväntades.
+En backgroundPool-referens förväntades.
 bison-runtime
 bode returnerar inga utdataargument utan indataargument.
 Alternativet border har ännu inte implementerats.
@@ -2221,7 +2221,7 @@ cellfun fungerar endast på celler.
 Filen chapter.xml saknas.
 chapter.xml saknas.
 Förväntat: teckenvektor eller cell med strängar.
-Förväntat: tecken, cell eller sträng.
+Förväntat: typen char, cell eller string.
 Förväntat: klass.
 cmake hittades inte.
 kolonnvektor
@@ -2241,10 +2241,10 @@ Dimensionerna för systemets ingång är oförenliga.
 Dimensionerna för systemets utgång är oförenliga.
 visa versionsnumret
 visa det här hjälpmeddelandet
-Ett dllib-handtag förväntades.
-Ett giltigt dllib-handtag förväntades.
-Ett dlsym-handtag förväntades.
-Ett giltigt dlsym-handtag förväntades.
+En dllib-referens förväntades.
+En giltig dllib-referens förväntades.
+En dlsym-referens förväntades.
+En giltig dlsym-referens förväntades.
 finns inte.
 skriver inte ut välkomsttext och version vid start
 dubblerad.
@@ -2266,7 +2266,7 @@ uttryck för den anonyma funktionens kropp efter )
 uttryck i tilldelning
 Förväntat: figurgrafikobjekt.
 Figurnumret ligger utanför intervallet. Det måste vara mellan 1 och 2147483647.
-Ett handtag till en figur eller ett axelobjekt förväntas.
+En referens till en figur eller ett axelobjekt förväntas.
 Filen finns inte.
 Filformatet stöds inte.
 fil att köra i en befintlig process
@@ -2287,7 +2287,7 @@ Alternativet format måste vara en sträng.
 funktion
 funktion '
 Funktionen finns inte.
-Förväntat: funktionshandtag.
+Förväntat: en funktionsreferens.
 Funktionsmakrots namn hittades inte.
 funktionsnamn för den deklarerade funktionen
 funktionsnamn eller parameterlista efter '@'
@@ -2304,10 +2304,10 @@ getVectorContents stöds inte för glesa arrayer.
 getVectorContentsAsList stöds inte för glesa arrayer.
 global
 Förväntat: graphics_object.
-Förväntat: handtag.
-Handtaget måste ha en pekare.
-Handtaget måste ha en typ.
-Handtaget sparades inte.
+Förväntat: en referens.
+referensen måste ha en pekare.
+referensen måste ha en typ.
+referensen sparades inte.
 referens till raderat objekt: 
 har ett underordnat objekt.
 har inget underordnat objekt.
@@ -2333,7 +2333,7 @@ insertFieldName stöds inte för glesa arrayer.
 Förväntat: heltalsvärde.
 Ogiltigt argument. descend eller ascend förväntades.
 Ogiltigt argument. rows, descend eller ascend förväntades.
-Ogiltigt funktionshandtag.
+ogiltig funktionsreferens.
 Ogiltig linjespecifikation.
 Ogiltigt modulnamn.
 Ogiltigt värde för fältet "%s".
@@ -2356,8 +2356,8 @@ giltigt funktionsnamn eller returdeklaration efter 'function'
 Längden på INPUTS2 får inte överstiga antalet ingångar i SYS2.
 Längden på OUTPUTS1 får inte överstiga antalet utgångar i SYS1.
 libpointer kan inte ökas.
-Ett libpointer-handtag förväntades.
-Ett giltigt libpointer-handtag förväntades.
+En libpointer-referens förväntades.
+En giltig libpointer-referens förväntades.
 Biblioteket fftw har inte lästs in.
 rad
 rad 

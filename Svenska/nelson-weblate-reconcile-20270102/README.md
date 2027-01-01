@@ -1,9 +1,9 @@
-# Nelson – avstämning mot Weblate
+# Nelson – svensk Weblate-katalog
 
-Den aktuella engelska Weblate-exporten jämfördes med den lokala källfilen. Kandidaten behåller alla 2 521 nycklar. Granskade texter från Nelsons källkatalog användes där källsträngen stämde exakt eller endast skilde sig i omgivande blanktecken. Återkommande grammatikfel i skalärdiagnostik och omgivande blanktecken korrigerades. changes.json visar 22 ändringar jämfört med föregående kandidat.
+Den engelska Weblate-exporten jämfördes med källsnapshoten. Kandidaten innehåller samtliga 2 521 nycklar. Granskningen omfattade tekniska meddelanden, mallar, gränssnittsetiketter och tidigare översättningar. Överlagringarna i reviewed-*.json och ledger.json redovisar arbetet. changes.json visar 159 skillnader mot föregående kandidat.
 
-Ledger.json redovisar ursprung per post. Många poster bygger fortfarande på mallar, termlistor eller tidigare utkast. En fullständig manuell betydelsekontroll av Weblates egen katalog är därför ännu inte verifierad.
+Formatkontrollen omfattar printf-, Qt-, klammer- och HTML-markörer, radbrytningar och omgivande blanktecken. Inga avvikelser hittades. msgfmt passerade. l10n-lint rapporterade 0 fel och 131 varningar, huvudsakligen skiljetecken och versalisering. Svlang, Hunspell, svensk FOSS-terminologi, översättningsminne och Gitleaks kördes på hela katalogen. Stavnings- och termträffar omfattar tekniska namn och kodfragment. Gitleaks fann inga läckor.
 
-Gettext och formatkontrollen passerade. L10n-lint rapporterade 0 fel och 152 varningar. Svlang, Hunspell, svensk FOSS-terminologi, översättningsminne och Gitleaks kördes på katalogen. Stavnings- och termträffar omfattar tekniska namn och behöver bedömas i sammanhang. Gitleaks fann inga läckor.
+Weblates API nekade skapande av svenska med HTTP 403 (permission_denied). Komponenten rapporterar locked=true. Ingen översättningsfil skickades. Resultatet finns i language-creation-result.json.
 
-Weblate svarade 404 för svensk översättning. Ingen uppladdning gjordes.
+build.py kontrollerar den levande engelska exporten innan kandidaten byggs. validate.py kontrollerar struktur och skapar katalogen för granskning.
