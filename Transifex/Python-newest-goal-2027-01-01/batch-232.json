@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f461d6589d40df924b7a9f8c4a1f2046:l:sv",
+    "source": "Frees the memory block pointed to by *p*, which must have been returned by a previous call to :c:func:`PyMem_RawMalloc`, :c:func:`PyMem_RawRealloc` or :c:func:`PyMem_RawCalloc`.  Otherwise, or if ``PyMem_RawFree(p)`` has been called before, undefined behavior occurs.",
+    "previous": "Frigör minnesblocket som pekas ut av *p*, vilket måste ha returnerats av ett tidigare anrop till :c:func:`PyMem_RawMalloc`, :c:func:`PyMem_RawRealloc` eller :c:func:`PyMem_RawCalloc`.  Annars, eller om ``PyMem_RawFree(p)`` har anropats tidigare, uppstår ett odefinierat beteende.",
+    "proposal": "Frigör minnesblocket som pekas ut av *p*, det måste ha returnerats av ett tidigare anrop till :c:func:`PyMem_RawMalloc`, :c:func:`PyMem_RawRealloc` eller :c:func:`PyMem_RawCalloc`.  Annars, eller om ``PyMem_RawFree(p)`` har anropats tidigare, uppstår ett odefinierat beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:e116bfd2e420a4af629963ad9f42f1a2:l:sv",
+    "source": "If *p* is ``NULL``, no operation is performed.",
+    "previous": "Om *p* är ``NULL`` utförs ingen åtgärd.",
+    "proposal": "Om *p* är ``NULL`` utförs ingen åtgärd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:2cca17de8d4773aba4db3ee28e00f16f:l:sv",
+    "source": "Memory Interface",
+    "previous": "Minnesgränssnitt",
+    "proposal": "Minnesgränssnitt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:e6ad4bab346d3adacbc0a6e5b50d29ce:l:sv",
+    "source": "There must be an :term:`attached thread state` when using these functions.",
+    "previous": "Det måste finnas en :term:`attached thread state` när dessa funktioner används.",
+    "proposal": "Det måste finnas en :term:`attached thread state` när dessa funktioner används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:5dffc00d15bdcccaeda6ddc4e43887c6:l:sv",
+    "source": "The default allocator is now pymalloc instead of system :c:func:`malloc`.",
+    "previous": "Standardallokeraren är nu pymalloc istället för system :c:func:`malloc`.",
+    "proposal": "Standardallokeraren är nu pymalloc i stället för system :c:func:`malloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:a50753e927ab5aab87628ee26c1a5a7b:l:sv",
+    "source": "Requesting zero bytes returns a distinct non-``NULL`` pointer if possible, as if ``PyMem_Malloc(1)`` had been called instead. The memory will not have been initialized in any way.",
+    "previous": "En begäran om noll bytes returnerar en distinkt pekare som inte är ``NULL`` om möjligt, som om ``PyMem_Malloc(1)`` hade anropats istället. Minnet kommer inte att ha initialiserats på något sätt.",
+    "proposal": "En begäran om noll bytes returnerar en distinkt pekare som inte är ``NULL`` om möjligt, som om ``PyMem_Malloc(1)`` hade anropats i stället. Minnet kommer inte att ha initialiserats på något sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:386722def6c15d1b9a8c8735773c3ccf:l:sv",
+    "source": "Requesting zero elements or elements of size zero bytes returns a distinct non-``NULL`` pointer if possible, as if ``PyMem_Calloc(1, 1)`` had been called instead.",
+    "previous": "Om man begär noll element eller element med storleken noll bytes returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyMem_Calloc(1, 1)`` hade anropats istället.",
+    "proposal": "Om man begär noll element eller element med storleken noll bytes returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyMem_Calloc(1, 1)`` hade anropats i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f0dfb97769d7d732780757af8959dce3:l:sv",
+    "source": "If *p* is ``NULL``, the call is equivalent to ``PyMem_Malloc(n)``; else if *n* is equal to zero, the memory block is resized but is not freed, and the returned pointer is non-``NULL``.",
+    "previous": "Om *p* är ``NULL`` motsvarar anropet ``PyMem_Malloc(n)``; om *n* är lika med noll ändras minnesblockets storlek men det frigörs inte och den returnerade pekaren är inte ``NULL``.",
+    "proposal": "Om *p* är ``NULL`` motsvarar anropet ``PyMem_Malloc(n)``; om *n* är lika med noll ändras minnesblockets storlek men det frigörs inte och den returnerade pekaren är inte ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:96ae2b427387346ab718fc0b8ed24356:l:sv",
+    "source": "Unless *p* is ``NULL``, it must have been returned by a previous call to :c:func:`PyMem_Malloc`, :c:func:`PyMem_Realloc` or :c:func:`PyMem_Calloc`.",
+    "previous": "Om inte *p* är ``NULL`` måste den ha returnerats av ett tidigare anrop till :c:func:`PyMem_Malloc`, :c:func:`PyMem_Realloc` eller :c:func:`PyMem_Calloc`.",
+    "proposal": "Om inte *p* är ``NULL`` måste den ha returnerats av ett tidigare anrop till :c:func:`PyMem_Malloc`, :c:func:`PyMem_Realloc` eller :c:func:`PyMem_Calloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f4190d01e4ec533fd9e9743c7ce8f7e3:l:sv",
+    "source": "If the request fails, :c:func:`PyMem_Realloc` returns ``NULL`` and *p* remains a valid pointer to the previous memory area.",
+    "previous": "Om begäran misslyckas returnerar :c:func:`PyMem_Realloc` ``NULL`` och *p* förblir en giltig pekare till det föregående minnesområdet.",
+    "proposal": "Om begäran misslyckas returnerar :c:func:`PyMem_Realloc` ``NULL`` och *p* förblir en giltig pekare till det föregående minnesområdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:205022e6d1d112984ebb5fd62d8ae857:l:sv",
+    "source": "Frees the memory block pointed to by *p*, which must have been returned by a previous call to :c:func:`PyMem_Malloc`, :c:func:`PyMem_Realloc` or :c:func:`PyMem_Calloc`.  Otherwise, or if ``PyMem_Free(p)`` has been called before, undefined behavior occurs.",
+    "previous": "Frigör minnesblocket som pekas ut av *p*, vilket måste ha returnerats av ett tidigare anrop till :c:func:`PyMem_Malloc`, :c:func:`PyMem_Realloc` eller :c:func:`PyMem_Calloc`.  Annars, eller om ``PyMem_Free(p)`` har anropats tidigare, uppstår ett odefinierat beteende.",
+    "proposal": "Frigör minnesblocket som pekas ut av *p*, vilket måste ha returnerats av ett tidigare anrop till :c:func:`PyMem_Malloc`, :c:func:`PyMem_Realloc` eller :c:func:`PyMem_Calloc`.  Annars, eller om ``PyMem_Free(p)`` har anropats tidigare, uppstår ett odefinierat beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:1efa02c916e9e0a68ee23a0d7c990409:l:sv",
+    "source": "Same as :c:func:`PyMem_Malloc`, but allocates ``(n * sizeof(TYPE))`` bytes of memory.  Returns a pointer cast to ``TYPE*``.  The memory will not have been initialized in any way.",
+    "previous": "Samma som :c:func:`PyMem_Malloc`, men allokerar ``(n * sizeof(TYPE))`` bytes minne.  Returnerar en pekare som kastas till ``TYPE*``.  Minnet kommer inte att ha initialiserats på något sätt.",
+    "proposal": "Samma som :c:func:`PyMem_Malloc`, men allokerar ``(n * sizeof(TYPE))`` byte minne.  Returnerar en pekare som typomvandlas till ``TYPE*``.  Minnet kommer inte att ha initialiserats på något sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:93a5e7ac710d92bd64f4504d34108d16:l:sv",
+    "source": "Same as :c:func:`PyMem_Realloc`, but the memory block is resized to ``(n * sizeof(TYPE))`` bytes.  Returns a pointer cast to ``TYPE*``. On return, *p* will be a pointer to the new memory area, or ``NULL`` in the event of failure.",
+    "previous": "Samma som :c:func:`PyMem_Realloc`, men minnesblocket ändras till ``(n * sizeof(TYPE))`` bytes.  Returnerar en pekare som kastats till ``TYPE*``. Vid retur kommer *p* att vara en pekare till det nya minnesområdet, eller ``NULL`` i händelse av fel.",
+    "proposal": "Samma som :c:func:`PyMem_Realloc`, men minnesblocket ändras till ``(n * sizeof(TYPE))`` bytes.  Returnerar en pekare som typomvandlats till ``TYPE*``. Vid retur kommer *p* att vara en pekare till det nya minnesområdet, eller ``NULL`` i händelse av fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:56dcee4ed8d3680262d18a144a6d55bc:l:sv",
+    "source": "Same as :c:func:`PyMem_Free`.",
+    "previous": "Samma som :c:func:`PyMem_Free`.",
+    "proposal": "Samma som :c:func:`PyMem_Free`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f2e8a3054a0a1cda14f270dd48154fe4:l:sv",
+    "source": "Deprecated aliases",
+    "previous": "Föråldrade alias",
+    "proposal": "Föråldrade alias",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:39533b36901ea3fb02cbd4e6b36a2b8e:l:sv",
+    "source": "Deprecated alias",
+    "previous": "Föråldrat alias",
+    "proposal": "Föråldrat alias",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:c069759061ac074895e608c4fbc5049e:l:sv",
+    "source": "Object allocators",
+    "previous": "Objektallokatorer",
+    "proposal": "Objektallokatorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:dea0dbcdcddfc9abaf364dafb0dd1136:l:sv",
+    "source": "There is no guarantee that the memory returned by these allocators can be successfully cast to a Python object when intercepting the allocating functions in this domain by the methods described in the :ref:`Customize Memory Allocators <customize-memory-allocators>` section.",
+    "previous": "Det finns ingen garanti för att det minne som returneras av dessa allokeringsfunktioner framgångsrikt kan kastas till ett Python-objekt när man avlyssnar allokeringsfunktionerna i den här domänen med de metoder som beskrivs i avsnittet :ref:`Customize Memory Allocators <customize-memory-allocators>`.",
+    "proposal": "Det finns ingen garanti för att det minne som returneras av dessa allokeringsfunktionerna framgångsrikt kan kastas till ett Python-objekt när man avlyssnar allokeringsfunktionernana i den här domänen med de metoder som beskrivs i avsnittet :ref:`Customize Memory Allocators <customize-memory-allocators>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:2f489e11dd7f5dc2889f1cd9befce0c2:l:sv",
+    "source": "Requesting zero bytes returns a distinct non-``NULL`` pointer if possible, as if ``PyObject_Malloc(1)`` had been called instead. The memory will not have been initialized in any way.",
+    "previous": "Om noll bytes begärs returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyObject_Malloc(1)`` hade anropats istället. Minnet kommer inte att ha initialiserats på något sätt.",
+    "proposal": "Om noll bytes begärs returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyObject_Malloc(1)`` hade anropats i stället. Minnet kommer inte att ha initialiserats på något sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:7441784de72397137d8fb58d8ca01d3a:l:sv",
+    "source": "The :envvar:`PYTHONMALLOC` environment variable can be used to configure the memory allocators used by Python.",
+    "previous": "Miljövariabeln :envvar:`PYTHONMALLOC` kan användas för att konfigurera de minnesallokatorer som används av Python.",
+    "proposal": "Miljövariabeln :envvar:`PYTHONMALLOC` kan användas för att konfigurera de minnesallokatorer som används av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:c3d95dfc1275034937805cf15fdbcca4:l:sv",
+    "source": "The :envvar:`PYTHONMALLOCSTATS` environment variable can be used to print statistics of the :ref:`pymalloc memory allocator <pymalloc>` every time a new pymalloc object arena is created, and on shutdown.",
+    "previous": "Miljövariabeln :envvar:`PYTHONMALLOCSTATS` kan användas för att skriva ut statistik för :ref:`pymalloc memory allocator <pymalloc>` varje gång en ny pymalloc-objektarena skapas och vid avstängning.",
+    "proposal": "Miljövariabeln :envvar:`PYTHONMALLOCSTATS` kan användas för att skriva ut statistik för :ref:`pymalloc memory allocator <pymalloc>` varje gång en ny objektarena för pymalloc skapas och vid avstängning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:1e9853d5c0b439b8c86dd846d7d6ebe4:l:sv",
+    "source": "Allocator Domains",
+    "previous": "Domäner för allokering",
+    "proposal": "Domäner för allokering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:7936d82960e5891b51198b3d22b2a8e4:l:sv",
+    "source": "The three allocation domains are:",
+    "previous": "De tre tilldelningsdomänerna är:",
+    "proposal": "De tre allokeringsdomänerna är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:5f4465d425d523b6910a263a418e6fd5:l:sv",
+    "source": "Raw domain: intended for allocating memory for general-purpose memory buffers where the allocation *must* go to the system allocator or where the allocator can operate without an :term:`attached thread state`. The memory is requested directly from the system. See :ref:`Raw Memory Interface <raw-memoryinterface>`.",
+    "previous": "Rå domän: avsedd för allokering av minne för allmänna minnesbuffertar där allokeringen *måste* gå till systemets allokator eller där allokatorn kan fungera utan ett :term:`attached thread state`. Minnet begärs direkt från systemet. Se :ref:`Raw Memory Interface <raw-memoryinterface>`.",
+    "proposal": "Råminnesdomän: avsedd för allokering av minne för allmänna minnesbuffertar där allokeringen *måste* gå till systemets allokator eller där allokatorn kan fungera utan ett :term:`attached thread state`. Minnet begärs direkt från systemet. Se :ref:`Raw Memory Interface <raw-memoryinterface>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:c1214874bb01902aa12a088c9555fb88:l:sv",
+    "source": "\"Mem\" domain: intended for allocating memory for Python buffers and general-purpose memory buffers where the allocation must be performed with an :term:`attached thread state`. The memory is taken from the Python private heap. See :ref:`Memory Interface <memoryinterface>`.",
+    "previous": "\"Mem\"-domän: avsedd för allokering av minne för Python-buffertar och allmänna minnesbuffertar där allokeringen måste utföras med en :term:`attached thread state`. Minnet tas från Pythons privata heap. Se :ref:`Memory Interface <memoryinterface>`.",
+    "proposal": "\"Mem\"-domän: avsedd för allokering av minne för Python-buffertar och allmänna minnesbuffertar där allokeringen måste utföras med en :term:`attached thread state`. Minnet tas från Pythons privata heap. Se :ref:`Memory Interface <memoryinterface>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:55f9283fd322fcdba91525ed73d044ad:l:sv",
+    "source": "Object domain: intended for allocating memory for Python objects. The memory is taken from the Python private heap. See :ref:`Object allocators <objectinterface>`.",
+    "previous": "Objektdomän: avsedd för att allokera minne för Python-objekt. Minnet tas från Pythons privata heap. Se :ref:`Objektallokatorer <objectinterface>`.",
+    "proposal": "Objektdomän: avsedd för att allokera minne för Python-objekt. Minnet tas från Pythons privata heap. Se :ref:`Objektallokatorer <objectinterface>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:6c54b64cfd605ced24897b1626be02b3:l:sv",
+    "source": "The :term:`free-threaded <free threading>` build requires that only Python objects are allocated using the \"object\" domain and that all Python objects are allocated using that domain. This differs from the prior Python versions, where this was only a best practice and not a hard requirement.",
+    "previous": "Byggning med :term:`free-threaded <free threading>` kräver att endast Python-objekt allokeras med hjälp av domänen \"object\" och att alla Python-objekt allokeras med hjälp av den domänen. Detta skiljer sig från de tidigare Python-versionerna, där detta endast var en bästa praxis och inte ett hårt krav.",
+    "proposal": "En version med :term:`free-threaded <free threading>` kräver att endast Python-objekt allokeras med hjälp av domänen \"object\" och att alla Python-objekt allokeras med hjälp av den domänen. Detta skiljer sig från de tidigare Python-versionerna, där detta endast var bästa praxis och inte ett hårt krav.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:b3ad173bdf76016bc6dae2e9e6d27b54:l:sv",
+    "source": "For example, buffers (non-Python objects) should be allocated using :c:func:`PyMem_Malloc`, :c:func:`PyMem_RawMalloc`, or :c:func:`malloc`, but not :c:func:`PyObject_Malloc`.",
+    "previous": "Till exempel bör buffertar (icke-Python-objekt) allokeras med :c:func:`PyMem_Malloc`, :c:func:`PyMem_RawMalloc` eller :c:func:`malloc`, men inte med :c:func:`PyObject_Malloc`.",
+    "proposal": "Till exempel bör buffertar (icke-Python-objekt) allokeras med :c:func:`PyMem_Malloc`, :c:func:`PyMem_RawMalloc` eller :c:func:`malloc`, men inte med :c:func:`PyObject_Malloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f6ae5a2cab0e954c86befd58bb2b837c:l:sv",
+    "source": "See :ref:`Memory Allocation APIs <free-threaded-memory-allocation>`.",
+    "previous": "Se :ref:`Memory Allocation APIs <free-threaded-memory-allocation>`.",
+    "proposal": "Se :ref:`Memory Allocation APIs <free-threaded-memory-allocation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:17e9b9dfd4fcf75b23e1e5b36101a5ac:l:sv",
+    "source": "Raw Memory Interface",
+    "previous": "Gränssnitt för råminne",
+    "proposal": "Gränssnitt för råminne",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:68aca55e292bf4b82e249d959b4a7ced:l:sv",
+    "source": "The following function sets are wrappers to the system allocator. These functions are thread-safe, so a :term:`thread state` does not need to be :term:`attached <attached thread state>`.",
+    "previous": "Följande funktionsuppsättningar är omslag till systemallokatorn. Dessa funktioner är tråd-säkra, så en :term:`thread state` behöver inte vara :term:`attached <attached thread state>`.",
+    "proposal": "Följande funktionsuppsättningar är omslutningar till systemallokatorn. Dessa funktioner är trådsäkra, så en :term:`thread state` behöver inte vara :term:`attached <attached thread state>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:df86c5fe0316d8db98961d0a69b34342:l:sv",
+    "source": "The :ref:`default raw memory allocator <default-memory-allocators>` uses the following functions: :c:func:`malloc`, :c:func:`calloc`, :c:func:`realloc` and :c:func:`!free`; call ``malloc(1)`` (or ``calloc(1, 1)``) when requesting zero bytes.",
+    "previous": ":ref:`standardminnesallokatorn <default-memory-allocators>` använder följande funktioner: :c:func:`malloc`, :c:func:`calloc`, :c:func:`realloc` och :c:func:`!free`; anropa ``malloc(1)`` (eller ``calloc(1, 1)``) när du begär noll byte.",
+    "proposal": ":ref:`förvalda råminnesallokatorn <default-memory-allocators>` använder följande funktioner: :c:func:`malloc`, :c:func:`calloc`, :c:func:`realloc` och :c:func:`!free`; anropa ``malloc(1)`` (eller ``calloc(1, 1)``) när du begär noll byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:241d94b57a6a3849d2fd0a30b3352e96:l:sv",
+    "source": "Allocates *n* bytes and returns a pointer of type :c:expr:`void*` to the allocated memory, or ``NULL`` if the request fails.",
+    "previous": "Allokerar *n* byte och returnerar en pekare av typen :c:expr:`void*` till det allokerade minnet, eller ``NULL`` om begäran misslyckas.",
+    "proposal": "Allokerar *n* byte och returnerar en pekare av typen :c:expr:`void*` till det allokerade minnet, eller ``NULL`` om begäran misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:bb9a1db03e8ad6baa5b1700d106484c2:l:sv",
+    "source": "Requesting zero bytes returns a distinct non-``NULL`` pointer if possible, as if ``PyMem_RawMalloc(1)`` had been called instead. The memory will not have been initialized in any way.",
+    "previous": "En begäran om noll bytes returnerar en distinkt pekare som inte är ``NULL`` om möjligt, som om ``PyMem_RawMalloc(1)`` hade anropats istället. Minnet kommer inte att ha initialiserats på något sätt.",
+    "proposal": "En begäran om noll bytes returnerar en distinkt pekare som inte är ``NULL`` om möjligt, som om ``PyMem_RawMalloc(1)`` hade anropats istället. Minnet kommer inte att ha initialiserats på något sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:b65c04c6aea2ecacca58d315122d678e:l:sv",
+    "source": "Requesting zero elements or elements of size zero bytes returns a distinct non-``NULL`` pointer if possible, as if ``PyMem_RawCalloc(1, 1)`` had been called instead.",
+    "previous": "Om man begär noll element eller element med storleken noll bytes returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyMem_RawCalloc(1, 1)`` hade anropats istället.",
+    "proposal": "Om man begär noll element eller element med storleken noll bytes returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyMem_RawCalloc(1, 1)`` hade anropats istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:5d7955352a78f6e695594adf042a2435:l:sv",
+    "source": "If *p* is ``NULL``, the call is equivalent to ``PyMem_RawMalloc(n)``; else if *n* is equal to zero, the memory block is resized but is not freed, and the returned pointer is non-``NULL``.",
+    "previous": "Om *p* är ``NULL`` motsvarar anropet ``PyMem_RawMalloc(n)``; om *n* är lika med noll ändras minnesblockets storlek men det frigörs inte och den returnerade pekaren är inte ``NULL``.",
+    "proposal": "Om *p* är ``NULL`` motsvarar anropet ``PyMem_RawMalloc(n)``; om *n* är lika med noll ändras minnesblockets storlek men det frigörs inte och den returnerade pekaren är inte ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:0d7748207e1bb2e62f15e1a67d908ab2:l:sv",
+    "source": "Unless *p* is ``NULL``, it must have been returned by a previous call to :c:func:`PyMem_RawMalloc`, :c:func:`PyMem_RawRealloc` or :c:func:`PyMem_RawCalloc`.",
+    "previous": "Om inte *p* är ``NULL`` måste den ha returnerats av ett tidigare anrop till :c:func:`PyMem_RawMalloc`, :c:func:`PyMem_RawRealloc` eller :c:func:`PyMem_RawCalloc`.",
+    "proposal": "Om inte *p* är ``NULL`` måste den ha returnerats av ett tidigare anrop till :c:func:`PyMem_RawMalloc`, :c:func:`PyMem_RawRealloc` eller :c:func:`PyMem_RawCalloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:b5d3fac00b01b14eefce1817886fb0d4:l:sv",
+    "source": "If the request fails, :c:func:`PyMem_RawRealloc` returns ``NULL`` and *p* remains a valid pointer to the previous memory area.",
+    "previous": "Om begäran misslyckas returnerar :c:func:`PyMem_RawRealloc` ``NULL`` och *p* förblir en giltig pekare till det föregående minnesområdet.",
+    "proposal": "Om begäran misslyckas returnerar :c:func:`PyMem_RawRealloc` ``NULL`` och *p* förblir en giltig pekare till det föregående minnesområdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
