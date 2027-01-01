@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tmx version="1.4">
+  <header creationtool="SSSD review" creationtoolversion="1" segtype="sentence" o-tmf="unknown" adminlang="en" srclang="en" datatype="PlainText" />
+  <body>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>2. The following example shows configuration of IPA AD trust where the AD forest consists of two domains in a parent-child structure.  Suppose IPA domain (ipa.com) has trust with AD domain (ad.com).  ad.com has child domain (child.ad.com). To enable shortnames in the child domain the following configuration should be used.  &lt;placeholder type="programlisting" id="0"/&gt;</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>2. Följande exempel visar hur ett förtroende mellan IPA och AD konfigureras när AD-skogen består av två domäner i en överordnad–underordnad struktur. Anta att IPA-domänen (ipa.com) har en förtroenderelation med AD-domänen (ad.com). ad.com har underdomänen (child.ad.com). Använd följande konfiguration för att aktivera kortnamn i underdomänen. &lt;placeholder type="programlisting" id="0"/&gt;</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>Please note that Active Directory does not allow multiple encryption layers on a single connection, i.e. SASL sign or seal as typically requested by SASL/GSSAPI or SASL/GSS-SPNEGO cannot be used if the connection is protected with TLS or SSL. If StartTLS is used (see &lt;emphasis&gt;ldap_id_use_start_tls&lt;/emphasis&gt;), both &lt;emphasis&gt;ldap_sasl_minssf&lt;/emphasis&gt; and &lt;emphasis&gt;ldap_sasl_maxssf&lt;/emphasis&gt; have to be set to 0 to allow authentication against Active Directory. If LDAPS is used with the AD provider (see the &lt;emphasis&gt;ad_use_ldaps&lt;/emphasis&gt; option in &lt;citerefentry&gt; &lt;refentrytitle&gt;sssd-ad&lt;/refentrytitle&gt; &lt;manvolnum&gt;5&lt;/manvolnum&gt; &lt;/citerefentry&gt;), both options are set to 0 automatically.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Observera att Active Directory inte tillåter flera krypteringslager på en och samma anslutning. SASL-signering eller SASL-kryptering, som normalt begärs av SASL/GSSAPI eller SASL/GSS-SPNEGO, kan alltså inte användas om anslutningen skyddas med TLS eller SSL. Om StartTLS används (se &lt;emphasis&gt;ldap_id_use_start_tls&lt;/emphasis&gt;) måste både &lt;emphasis&gt;ldap_sasl_minssf&lt;/emphasis&gt; och &lt;emphasis&gt;ldap_sasl_maxssf&lt;/emphasis&gt; sättas till 0 för att tillåta autentisering mot Active Directory. Om LDAPS används med AD-leverantören (se alternativet &lt;emphasis&gt;ad_use_ldaps&lt;/emphasis&gt; i &lt;citerefentry&gt; &lt;refentrytitle&gt;sssd-ad&lt;/refentrytitle&gt; &lt;manvolnum&gt;5&lt;/manvolnum&gt; &lt;/citerefentry&gt;) sätts båda alternativen automatiskt till 0.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>Please note that Active Directory does not allow multiple encryption layers on a single connection. Since SASL/GSSAPI or SASL/GSS-SPNEGO, which are used for authentication by the AD provider by default or by the LDAP provider if &lt;emphasis&gt;ldap_sasl_mech&lt;/emphasis&gt; is set accordingly, typically request SASL sign or seal, the bind against Active Directory might fail with &lt;quote&gt;Server is unwilling to perform&lt;/quote&gt; and a message like &lt;quote&gt;Cannot bind using sign/seal on a connection on which TLS or SSL is in effect&lt;/quote&gt; if this option is used. In this case &lt;emphasis&gt;ldap_sasl_minssf&lt;/emphasis&gt; and &lt;emphasis&gt;ldap_sasl_maxssf&lt;/emphasis&gt; have to be set to 0 because the connection is already protected by TLS.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Observera att Active Directory inte tillåter flera krypteringslager på en och samma anslutning. SASL/GSSAPI eller SASL/GSS-SPNEGO används som standard för autentisering av AD-leverantören, eller av LDAP-leverantören om &lt;emphasis&gt;ldap_sasl_mech&lt;/emphasis&gt; har ställts in för det. De begär normalt SASL-signering eller SASL-kryptering. Om det här alternativet används kan därför bindningen till Active Directory misslyckas med &lt;quote&gt;Server is unwilling to perform&lt;/quote&gt; och ett meddelande i stil med &lt;quote&gt;Cannot bind using sign/seal on a connection on which TLS or SSL is in effect&lt;/quote&gt;. I det här fallet måste &lt;emphasis&gt;ldap_sasl_minssf&lt;/emphasis&gt; och &lt;emphasis&gt;ldap_sasl_maxssf&lt;/emphasis&gt; sättas till 0 eftersom anslutningen redan skyddas av TLS.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>All configuration that is needed on SSSD side is to extend the list of &lt;emphasis&gt;services&lt;/emphasis&gt; with "sudo" in [sssd] section of &lt;citerefentry&gt; &lt;refentrytitle&gt;sssd.conf&lt;/refentrytitle&gt; &lt;manvolnum&gt;5&lt;/manvolnum&gt; &lt;/citerefentry&gt;. For enhanced security if using the LDAP or AD provider it is strongly recommended to also set the search base for sudo rules using the &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; option. Besides speeding up the LDAP lookups, this restricts the set of LDAP entries that SSSD accepts as sudo rules. See the &lt;quote&gt;SECURITY CONSIDERATIONS&lt;/quote&gt; section below.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Den enda konfiguration som behövs på SSSD-sidan är att lägga till "sudo" i listan &lt;emphasis&gt;services&lt;/emphasis&gt; i avsnittet [sssd] i &lt;citerefentry&gt; &lt;refentrytitle&gt;sssd.conf&lt;/refentrytitle&gt; &lt;manvolnum&gt;5&lt;/manvolnum&gt; &lt;/citerefentry&gt;. För bättre säkerhet med LDAP- eller AD-leverantören rekommenderas starkt att du också anger sökbasen för sudo-regler med alternativet &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt;. Förutom att snabba upp LDAP-uppslagen begränsar detta de LDAP-poster som SSSD godtar som sudo-regler. Se avsnittet &lt;quote&gt;SECURITY CONSIDERATIONS&lt;/quote&gt; nedan.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>SSSD treats every entry with the sudo rule object class (&lt;emphasis&gt;sudoRole&lt;/emphasis&gt; by default) found under &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; as a valid sudo rule and applies it on the client. SSSD does not, and cannot, verify who created or modified the rule. Anyone who is able to create or modify such an entry anywhere under the configured search base can therefore grant themselves or others root privileges on the client machines.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>SSSD behandlar varje post med objektklassen för sudo-regler (&lt;emphasis&gt;sudoRole&lt;/emphasis&gt; som standard) som hittas under &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; som en giltig sudo-regel och tillämpar den på klienten. SSSD verifierar inte, och kan inte verifiera, vem som skapade eller ändrade regeln. Den som kan skapa eller ändra en sådan post någonstans under den konfigurerade sökbasen kan därför ge sig själv eller andra root-behörighet på klientdatorerna.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>The search base must point only to a container where write access (creating, modifying, moving or renaming entries) is limited to the administrators who are trusted to manage sudo rules. In particular, do not set &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; to the base DN of the directory (e.g. dc=example,dc=com) or to any other subtree where regular users, self-service tools, delegated administrators or other services are allowed to create entries or to add object classes to existing entries.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Sökbasen får bara peka på en behållare där skrivåtkomst, det vill säga att skapa, ändra, flytta eller byta namn på poster, är begränsad till administratörer som är betrodda att hantera sudo-regler. Ange i synnerhet inte katalogens bas-DN (till exempel dc=example,dc=com) som &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; och inte heller något annat underträd där vanliga användare, självbetjäningsverktyg, delegerade administratörer eller andra tjänster får skapa poster eller lägga till objektklasser i befintliga poster.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>Note that with the LDAP and AD providers, if &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; is not set, it defaults to the value of &lt;emphasis&gt;ldap_search_base&lt;/emphasis&gt;, which in turn defaults to the base DN discovered from the server's RootDSE.  In that case SSSD searches the whole directory tree for sudo rules. Administrators are therefore encouraged to always set &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; explicitly to a dedicated container, such as ou=sudoers,dc=example,dc=com, and to review the access control on that container.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Observera att &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; för LDAP- och AD-leverantörerna som standard får värdet för &lt;emphasis&gt;ldap_search_base&lt;/emphasis&gt; om det inte anges. Det senare får i sin tur som standard det bas-DN som identifieras via serverns RootDSE. I det fallet söker SSSD igenom hela katalogträdet efter sudo-regler. Administratörer rekommenderas därför att alltid uttryckligen ange &lt;emphasis&gt;ldap_sudo_search_base&lt;/emphasis&gt; för en särskild behållare, till exempel ou=sudoers,dc=example,dc=com, och granska åtkomstkontrollen för den behållaren.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>The IdP provider sets &lt;quote&gt;use_fully_qualified_names&lt;/quote&gt; to true by default.  Identity providers may allow regular users to create groups whose names conflict with local system groups. Fully qualified names keep IdP groups distinct from local groups.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>IdP-leverantören sätter som standard &lt;quote&gt;use_fully_qualified_names&lt;/quote&gt; till true. Identitetsleverantörer kan låta vanliga användare skapa grupper vars namn krockar med lokala systemgrupper. Fullständigt kvalificerade namn håller IdP-grupper åtskilda från lokala grupper.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>For example, Entra ID allows regular users to create security groups by default. A user could create a group named &lt;quote&gt;wheel&lt;/quote&gt; or &lt;quote&gt;libvirt&lt;/quote&gt;, names used by local system groups that may grant root access through &lt;command&gt;sudo&lt;/command&gt; or polkit rules. With fully qualified names enabled, SSSD reports these groups as &lt;quote&gt;wheel@entra_id&lt;/quote&gt; or &lt;quote&gt;libvirt@entra_id&lt;/quote&gt; for an SSSD domain named &lt;quote&gt;entra_id&lt;/quote&gt;, keeping them distinct from the local groups.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Entra ID låter till exempel som standard vanliga användare skapa säkerhetsgrupper. En användare skulle kunna skapa en grupp med namnet &lt;quote&gt;wheel&lt;/quote&gt; eller &lt;quote&gt;libvirt&lt;/quote&gt;. De namnen används av lokala systemgrupper som kan ge root-åtkomst genom regler i &lt;command&gt;sudo&lt;/command&gt; eller polkit. När fullständigt kvalificerade namn är aktiverade rapporterar SSSD dessa grupper som &lt;quote&gt;wheel@entra_id&lt;/quote&gt; eller &lt;quote&gt;libvirt@entra_id&lt;/quote&gt; för en SSSD-domän med namnet &lt;quote&gt;entra_id&lt;/quote&gt;, så att de hålls åtskilda från de lokala grupperna.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>Before setting &lt;quote&gt;use_fully_qualified_names = false&lt;/quote&gt;, administrators must verify that no IdP group names conflict with local system group names and that regular users cannot create groups themselves. Conflicting names may result in undefined behavior. Disabling fully qualified names when conflicting groups exist, or users can create such groups, is a misconfiguration of SSSD.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>Innan du anger &lt;quote&gt;use_fully_qualified_names = false&lt;/quote&gt; måste du kontrollera att inga IdP-gruppnamn krockar med lokala systemgruppers namn och att vanliga användare inte själva kan skapa grupper. Namnkrockar kan leda till odefinierat beteende. Det är en felkonfiguration av SSSD att inaktivera fullständigt kvalificerade namn när det finns grupper med namn som krockar eller när användare kan skapa sådana grupper.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>For Entra ID, this includes verifying that the authorization policy property &lt;quote&gt;defaultUserRolePermissions.allowedToCreateSecurityGroups&lt;/quote&gt; is set to &lt;quote&gt;false&lt;/quote&gt;. This property controls the default user role; administrators must also verify that regular users have no additional roles or permissions allowing them to create groups. SSSD does not check this policy automatically.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>För Entra ID innebär detta bland annat att kontrollera att auktoriseringsprincipens egenskap &lt;quote&gt;defaultUserRolePermissions.allowedToCreateSecurityGroups&lt;/quote&gt; är satt till &lt;quote&gt;false&lt;/quote&gt;. Egenskapen styr standardanvändarrollen. Administratörer måste också kontrollera att vanliga användare inte har ytterligare roller eller behörigheter som låter dem skapa grupper. SSSD kontrollerar inte den här principen automatiskt.</seg>
+      </tuv>
+    </tu>
+    <tu>
+      <prop type="license">GPL-3.0-or-later</prop>
+      <prop type="source">https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/</prop>
+      <tuv xml:lang="en">
+        <seg>When setting &lt;quote&gt;use_fully_qualified_names = false&lt;/quote&gt;, administrators should add local user names to &lt;quote&gt;filter_users&lt;/quote&gt; and local group names to &lt;quote&gt;filter_groups&lt;/quote&gt;. See &lt;citerefentry&gt; &lt;refentrytitle&gt;sssd.conf&lt;/refentrytitle&gt; &lt;manvolnum&gt;5&lt;/manvolnum&gt; &lt;/citerefentry&gt; for details. These options filter name-based lookups only.</seg>
+      </tuv>
+      <tuv xml:lang="sv">
+        <seg>När du anger &lt;quote&gt;use_fully_qualified_names = false&lt;/quote&gt; bör du lägga till lokala användarnamn i &lt;quote&gt;filter_users&lt;/quote&gt; och lokala gruppnamn i &lt;quote&gt;filter_groups&lt;/quote&gt;. Mer information finns i &lt;citerefentry&gt; &lt;refentrytitle&gt;sssd.conf&lt;/refentrytitle&gt; &lt;manvolnum&gt;5&lt;/manvolnum&gt; &lt;/citerefentry&gt;. Alternativen filtrerar endast namnuppslag.</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>
