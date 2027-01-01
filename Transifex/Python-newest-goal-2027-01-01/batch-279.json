@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:234bdd60c4ba23f049bd88f3cd80988f:l:sv",
+    "source": "Set *name* in the :mod:`sys` module to *v* unless *v* is ``NULL``, in which case *name* is deleted from the sys module. Returns ``0`` on success, ``-1`` on error.",
+    "previous": "Sätter *name* i modulen :mod:`sys` till *v* såvida inte *v* är ``NULL``, i vilket fall *namn* tas bort från sys-modulen. Returnerar ``0`` vid framgång, ``\\-1`` vid fel.",
+    "proposal": "Sätter *name* i modulen :mod:`sys` till *v* såvida inte *v* är ``NULL``, i vilket fall *name* tas bort från sys-modulen. Returnerar ``0`` vid framgång, ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:70eddb44cf26b084d738232e1e028f89:l:sv",
+    "source": "Write the output string described by *format* to :data:`sys.stdout`.  No exceptions are raised, even if truncation occurs (see below).",
+    "previous": "Skriv ut utdatasträngen som beskrivs av *format* till :data:`sys.stdout`.  Inga undantag görs, även om trunkering sker (se nedan).",
+    "proposal": "Skriv ut utdatasträngen som beskrivs av *format* till :data:`sys.stdout`.  Inga undantag genereras, även om trunkering sker (se nedan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:cad4c4b9b67a77b29e584615bc70bb54:l:sv",
+    "source": "*format* should limit the total size of the formatted output string to 1000 bytes or less -- after 1000 bytes, the output string is truncated. In particular, this means that no unrestricted \"%s\" formats should occur; these should be limited using \"%.<N>s\" where <N> is a decimal number calculated so that <N> plus the maximum size of other formatted text does not exceed 1000 bytes.  Also watch out for \"%f\", which can print hundreds of digits for very large numbers.",
+    "previous": "*format* bör begränsa den totala storleken på den formaterade utdatasträngen till 1000 byte eller mindre - efter 1000 byte trunkeras utdatasträngen. Detta innebär i synnerhet att inga obegränsade \"%s\" format får förekomma; dessa bör begränsas med hjälp av \"%.<N>s\" där <N> är ett decimaltal som beräknas så att <N> plus den maximala storleken på annan formaterad text inte överstiger 1000 byte.  Se också upp för \"%f\", som kan skriva ut hundratals siffror för mycket stora tal.",
+    "proposal": "*format* bör begränsa den totala storleken på den formaterade utdatasträngen till 1000 byte eller mindre. Efter 1000 byte trunkeras utdatasträngen. Detta innebär i synnerhet att inga obegränsade \"%s\"-format får förekomma; dessa bör begränsas med hjälp av \"%.<N>s\" där <N> är ett decimaltal som beräknas så att <N> plus den maximala storleken på annan formaterad text inte överstiger 1000 byte.  Se också upp för \"%f\", som kan skriva ut hundratals siffror för mycket stora tal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:9666c5d99d5a2c7984ee5d902d0b1ea7:l:sv",
+    "source": "If a problem occurs, or :data:`sys.stdout` is unset, the formatted message is written to the real (C level) *stdout*.",
+    "previous": "Om ett problem uppstår, eller om :data:`sys.stdout` inte är inställd, skrivs det formaterade meddelandet till den riktiga (C-nivå) *stdout*.",
+    "proposal": "Om ett problem uppstår, eller om :data:`sys.stdout` inte är inställd, skrivs det formaterade meddelandet till den faktiska (på C-nivå) *stdout*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:5b462471498e61fe2703359b92c5fe5f:l:sv",
+    "source": "As :c:func:`PySys_WriteStdout`, but write to :data:`sys.stderr` or *stderr* instead.",
+    "previous": "Som :c:func:`PySys_WriteStdout`, men skriv till :data:`sys.stderr` eller *stderr* istället.",
+    "proposal": "Som :c:func:`PySys_WriteStdout`, men skriv till :data:`sys.stderr` eller *stderr* i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:249b80204690c653f72f5d5e0fb50356:l:sv",
+    "source": "Function similar to PySys_WriteStdout() but format the message using :c:func:`PyUnicode_FromFormatV` and don't truncate the message to an arbitrary length.",
+    "previous": "Funktion som liknar PySys_WriteStdout() men formaterar meddelandet med :c:func:`PyUnicode_FromFormatV` och trunkerar inte meddelandet till godtycklig längd.",
+    "proposal": "Funktion som liknar PySys_WriteStdout() men formaterar meddelandet med :c:func:`PyUnicode_FromFormatV` och trunkerar inte meddelandet till godtycklig längd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:adcb31b2afb83cddc37607b776f37e49:l:sv",
+    "source": "As :c:func:`PySys_FormatStdout`, but write to :data:`sys.stderr` or *stderr* instead.",
+    "previous": "Som :c:func:`PySys_FormatStdout`, men skriv till :data:`sys.stderr` eller *stderr* istället.",
+    "proposal": "Som :c:func:`PySys_FormatStdout`, men skriv till :data:`sys.stderr` eller *stderr* i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:a6e77a6e1ba244c89091ad3681bc9427:l:sv",
+    "source": "Return the current dictionary of :option:`-X` options, similarly to :data:`sys._xoptions`.  On error, ``NULL`` is returned and an exception is set.",
+    "previous": "Returnerar den aktuella ordlistan med :option:`\\-X`\\-alternativ, på samma sätt som :data:`sys._xoptions`.  Vid fel returneras ``NULL`` och ett undantag anges.",
+    "proposal": "Returnerar den aktuella ordboken med :option:`-X`-alternativ, på samma sätt som :data:`sys._xoptions`. Vid fel returneras ``NULL`` och ett undantag anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:a5cfc17c5c7cfcff236323f9299c5a68:l:sv",
+    "source": "The *event* string argument must not be *NULL*.",
+    "previous": "Strängargumentet *event* får inte vara *NULL*.",
+    "proposal": "Strängargumentet *event* får inte vara *NULL*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:f7efdcdccdf4de8ba028afb3e0bd0b22:l:sv",
+    "source": "If any hooks have been added, *format* and other arguments will be used to construct a tuple to pass. Apart from ``N``, the same format characters as used in :c:func:`Py_BuildValue` are available. If the built value is not a tuple, it will be added into a single-element tuple.",
+    "previous": "Om några hooks har lagts till kommer *format* och andra argument att användas för att konstruera en tupel att skicka. Förutom ``N`` finns samma formattecken tillgängliga som används i :c:func:`Py_BuildValue`. Om det byggda värdet inte är en tupel, kommer det att läggas till i en tupel med ett element.",
+    "proposal": "Om några krokar har lagts till kommer *format* och andra argument att användas för att konstruera en tupel att skicka. Förutom ``N`` finns samma formattecken tillgängliga som används i :c:func:`Py_BuildValue`. Om det konstruerade värdet inte är en tupel, kommer det att läggas i en tupel med ett element.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:a3069ee78ab02dcb0564069a274a221e:l:sv",
+    "source": "The ``N`` format option must not be used. It consumes a reference, but since there is no way to know whether arguments to this function will be consumed, using it may cause reference leaks.",
+    "previous": "Formatalternativet ``N`` får inte användas. Det förbrukar en referens, men eftersom det inte finns något sätt att veta om argument till den här funktionen kommer att förbrukas, kan det orsaka referensläckage om det används.",
+    "proposal": "Formatalternativet ``N`` får inte användas. Det förbrukar en referens, men eftersom det inte finns något sätt att veta om argument till den här funktionen kommer att förbrukas, kan det orsaka referensläckage om det används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:fdafdbff03f13ca8524e75c0bc323167:l:sv",
+    "source": "Note that ``#`` format characters should always be treated as :c:type:`Py_ssize_t`, regardless of whether ``PY_SSIZE_T_CLEAN`` was defined.",
+    "previous": "Observera att formattecknen ``#`` alltid skall behandlas som :c:type:`Py_ssize_t`, oavsett om ``PY_SSIZE_T_CLEAN`` definierats.",
+    "proposal": "Observera att formattecknen ``#`` alltid ska behandlas som :c:type:`Py_ssize_t`, oavsett om ``PY_SSIZE_T_CLEAN`` definierats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:e37ba033c66ac58cf3e18208b8c19ff4:l:sv",
+    "source": ":func:`sys.audit` performs the same function from Python code.",
+    "previous": ":func:`sys.audit` utför samma funktion från Python-kod.",
+    "proposal": ":func:`sys.audit` utför samma funktion från Python-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:c2e0788d023c32e09234f927bb91a636:l:sv",
+    "source": "See also :c:func:`PySys_AuditTuple`.",
+    "previous": "Se även :c:func:`PySys_AuditTuple`.",
+    "proposal": "Se även :c:func:`PySys_AuditTuple`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:b24fb288aea2c572570b5f9248ce0640:l:sv",
+    "source": "Require :c:type:`Py_ssize_t` for ``#`` format characters. Previously, an unavoidable deprecation warning was raised.",
+    "previous": "Kräver :c:type:`Py_ssize_t` för ``#`` formattecken. Tidigare gavs en oundviklig deprecation-varning.",
+    "proposal": "Kräver :c:type:`Py_ssize_t` för formattecken med ``#``. Tidigare genererades en oundviklig utfasningsvarning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:c74e89ea5fded9bb7cf58ce0ac22d501:l:sv",
+    "source": "Similar to :c:func:`PySys_Audit`, but pass arguments as a Python object. *args* must be a :class:`tuple`. To pass no arguments, *args* can be *NULL*.",
+    "previous": "Liknar :c:func:`PySys_Audit`, men skickar argument som ett Python-objekt. *args* måste vara en :class:`tuple`. För att inte skicka några argument kan *args* vara *NULL*.",
+    "proposal": "Liknar :c:func:`PySys_Audit`, men skickar argument som ett Python-objekt. *args* måste vara en :class:`tuple`. För att inte skicka några argument kan *args* vara *NULL*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:652472eff3412de26dfe654bb2e62304:l:sv",
+    "source": "Append the callable *hook* to the list of active auditing hooks. Return zero on success and non-zero on failure. If the runtime has been initialized, also set an error on failure. Hooks added through this API are called for all interpreters created by the runtime.",
+    "previous": "Lägger till den anropsbara *hook* till listan över aktiva revisionskrokar. Returnerar noll vid framgång och icke-noll vid misslyckande. Om körtiden har initialiserats, ange även ett fel vid misslyckande. Hooks som läggs till via detta API anropas för alla tolkar som skapas av körtiden.",
+    "proposal": "Lägger till det anropsbara objektet *hook* i listan över aktiva granskningskrokar. Returnerar noll vid framgång och ett värde skilt från noll vid misslyckande. Om körmiljön har initialiserats anges även ett fel vid misslyckande. Krokar som läggs till via detta API anropas för alla tolkar som skapas av körmiljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:9cd739244de9dc74c8cd2f5a71269eab:l:sv",
+    "source": "This function is safe to call before :c:func:`Py_Initialize`. When called after runtime initialization, existing audit hooks are notified and may silently abort the operation by raising an error subclassed from :class:`Exception` (other errors will not be silenced).",
+    "previous": "Denna funktion är säker att anropa före :c:func:`Py_Initialize`. När den anropas efter initialisering under körtid, meddelas befintliga revisionskrokar och kan tyst avbryta operationen genom att skapa ett fel som är underklassat från :class:`Exception` (andra fel tystas inte).",
+    "proposal": "Denna funktion kan säkert anropas före :c:func:`Py_Initialize`. När den anropas efter att körmiljön har initialiserats meddelas befintliga granskningskrokar, som tyst kan avbryta operationen genom att generera ett fel som är en underklass till :class:`Exception` (andra fel tystas inte).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:206bd667c0c4a1800049b1040d2d07c0:l:sv",
+    "source": "The hook function is always called with an :term:`attached thread state` by the Python interpreter that raised the event.",
+    "previous": "Hook-funktionen anropas alltid med en :term:`attached thread state` av den Python-tolk som utlöste händelsen.",
+    "proposal": "Krokfunktionen anropas alltid med en :term:`attached thread state` av den Python-tolk som utlöste händelsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:199e90656b6aa4fbfade30110349370a:l:sv",
+    "source": "See :pep:`578` for a detailed description of auditing.  Functions in the runtime and standard library that raise events are listed in the :ref:`audit events table <audit-events>`. Details are in each function's documentation.",
+    "previous": "Se :pep:`578` för en detaljerad beskrivning av auditering.  Funktioner i runtime och standardbiblioteket som skapar händelser listas i :ref:`audit events table <audit-events>`. Detaljer finns i dokumentationen för varje funktion.",
+    "proposal": "Se :pep:`578` för en detaljerad beskrivning av granskning.  Funktioner i körmiljön och standardbiblioteket som genererar händelser listas i :ref:`audit events table <audit-events>`. Detaljer finns i dokumentationen för varje funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

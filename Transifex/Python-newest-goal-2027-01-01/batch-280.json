@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:09724ad0dc06053f08fdbbec31be62b8:l:sv",
+    "source": "If the interpreter is initialized, this function raises an auditing event ``sys.addaudithook`` with no arguments. If any existing hooks raise an exception derived from :class:`Exception`, the new hook will not be added and the exception is cleared. As a result, callers cannot assume that their hook has been added unless they control all existing hooks.",
+    "previous": "Om tolken initieras, skapar den här funktionen en granskningshändelse ``sys.addaudithook`` utan argument. Om någon befintlig hook ger upphov till ett undantag som härrör från :class:`Exception`, kommer den nya hooken inte att läggas till och undantaget rensas. Följaktligen kan anropare inte anta att deras hook har lagts till om de inte kontrollerar alla befintliga hooks.",
+    "proposal": "Sätter *name* i modulen :mod:`sys` till *v* såvida inte *v* är ``NULL``, i vilket fall *name* tas bort från sys-modulen. Returnerar ``0`` vid framgång, ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:ffd42a8d1b055995013316cd5404bb7c:l:sv",
+    "source": "The type of the hook function. *event* is the C string event argument passed to :c:func:`PySys_Audit` or :c:func:`PySys_AuditTuple`. *args* is guaranteed to be a :c:type:`PyTupleObject`. *userData* is the argument passed to PySys_AddAuditHook().",
+    "previous": "Typ av krokfunktion. *event* är C-strängens händelseargument som skickas till :c:func:`PySys_Audit` eller :c:func:`PySys_AuditTuple`. *args* är garanterat ett :c:type:`PyTupleObject`. *userData* är argumentet som skickas till PySys_AddAuditHook().",
+    "proposal": "Typ av krokfunktion. *event* är C-strängens händelseargument som skickas till :c:func:`PySys_Audit` eller :c:func:`PySys_AuditTuple`. *args* är garanterat ett :c:type:`PyTupleObject`. *userData* är argumentet som skickas till PySys_AddAuditHook().",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:1b21e194a5607ff9dfa5ee32b6539f43:l:sv",
+    "source": "Process Control",
+    "previous": "Processtyrning",
+    "proposal": "Processtyrning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:dd73826271a91d98aa5a1b082162b874:l:sv",
+    "source": "Print a fatal error message and kill the process.  No cleanup is performed. This function should only be invoked when a condition is detected that would make it dangerous to continue using the Python interpreter; e.g., when the object administration appears to be corrupted.  On Unix, the standard C library function :c:func:`!abort` is called which will attempt to produce a :file:`core` file.",
+    "previous": "Skriv ut ett fatalt felmeddelande och avsluta processen.  Ingen upprensning utförs. Denna funktion bör endast anropas när ett tillstånd upptäcks som skulle göra det farligt att fortsätta använda Python-tolken, t.ex. när objektadministrationen verkar vara skadad.  På Unix anropas standard C-biblioteksfunktionen :c:func:`!abort` som kommer att försöka producera en :file:`core`\\-fil.",
+    "proposal": "Skriv ut ett fatalt felmeddelande och avsluta processen.  Ingen upprensning utförs. Denna funktion bör endast anropas när ett tillstånd upptäcks som skulle göra det farligt att fortsätta använda Python-tolken, t.ex. när objektadministrationen verkar vara skadad.  På Unix anropas standard C-biblioteksfunktionen :c:func:`!abort` som kommer att försöka producera en :file:`core`\\-fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:1c1f56b2ad08bb01fa9b09895ca76ca8:l:sv",
+    "source": "The ``Py_FatalError()`` function is replaced with a macro which logs automatically the name of the current function, unless the ``Py_LIMITED_API`` macro is defined.",
+    "previous": "Funktionen ``Py_FatalError()`` ersätts med ett makro som automatiskt loggar namnet på den aktuella funktionen, såvida inte makrot ``Py_LIMITED_API`` är definierat.",
+    "proposal": "Funktionen ``Py_FatalError()`` ersätts med ett makro som automatiskt loggar namnet på den aktuella funktionen, såvida inte makrot ``Py_LIMITED_API`` är definierat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:2a1a1b0d5725cba8b3444def86f6f0c1:l:sv",
+    "source": "Log the function name automatically.",
+    "previous": "Loggar funktionsnamnet automatiskt.",
+    "proposal": "Loggar funktionsnamnet automatiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:6586b4b74d17178ef36916c4afd7b1a5:l:sv",
+    "source": "Exit the current process.  This calls :c:func:`Py_FinalizeEx` and then calls the standard C library function ``exit(status)``.  If :c:func:`Py_FinalizeEx` indicates an error, the exit status is set to 120.",
+    "previous": "Avsluta den aktuella processen.  Detta anropar :c:func:`Py_FinalizeEx` och anropar sedan standard C-biblioteksfunktionen ``exit(status)``.  Om :c:func:`Py_FinalizeEx` indikerar ett fel, sätts utgångsstatusen till 120.",
+    "proposal": "Avsluta den aktuella processen.  Detta anropar :c:func:`Py_FinalizeEx` och anropar sedan standard C-biblioteksfunktionen ``exit(status)``.  Om :c:func:`Py_FinalizeEx` indikerar ett fel, sätts avslutningsstatusen till 120.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:e264a03504b1d1414b6e456a2af55262:l:sv",
+    "source": "Errors from finalization no longer ignored.",
+    "previous": "Fel från slutförande ignoreras inte längre.",
+    "proposal": "Fel från slutförande ignoreras inte längre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:1a0833513a698b43c9d2f9951b0ab21e:l:sv",
+    "source": "Register a cleanup function to be called by :c:func:`Py_FinalizeEx`.  The cleanup function will be called with no arguments and should return no value.  At most 32 cleanup functions can be registered.  When the registration is successful, :c:func:`Py_AtExit` returns ``0``; on failure, it returns ``-1``.  The cleanup function registered last is called first. Each cleanup function will be called at most once.  Since Python's internal finalization will have completed before the cleanup function, no Python APIs should be called by *func*.",
+    "previous": "Registrera en rensningsfunktion som ska anropas av :c:func:`Py_FinalizeEx`.  Rensningsfunktionen kommer att anropas utan argument och bör inte returnera något värde.  Högst 32 rensningsfunktioner kan registreras.  När registreringen lyckas returnerar :c:func:`Py_AtExit` ``0``; om den misslyckas returnerar den ``\\-1``.  Den rensningsfunktion som registrerades sist anropas först. Varje rensningsfunktion kommer att anropas högst en gång.  Eftersom Pythons interna avslutning kommer att ha slutförts före rensningsfunktionen, bör inga Python API:er anropas av *func*.",
+    "proposal": "Registrera en rensningsfunktion som ska anropas av :c:func:`Py_FinalizeEx`.  Rensningsfunktionen kommer att anropas utan argument och bör inte returnera något värde.  Högst 32 rensningsfunktioner kan registreras.  När registreringen lyckas returnerar :c:func:`Py_AtExit` ``0``; om den misslyckas returnerar den ``-1``.  Den rensningsfunktion som registrerades sist anropas först. Varje rensningsfunktion kommer att anropas högst en gång.  Eftersom Pythons interna avslutning kommer att ha slutförts innan rensningsfunktionen anropas, bör inga Python-API:er anropas av *func*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:95df0787aa1cb1d1a445842e32bd1019:l:sv",
+    "source": ":c:func:`PyUnstable_AtExit` for passing a ``void *data`` argument.",
+    "previous": ":c:func:`PyUnstable_AtExit` för att skicka ett ``void *data``\\ -argument.",
+    "proposal": ":c:func:`PyUnstable_AtExit` för att skicka ett ``void *data``-argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:6588809cf0dbd8855a19d5e9fe2b3e6f:l:sv",
+    "source": "USE_STACKCHECK (C macro)",
+    "previous": "USE_STACKCHECK (C-makro)",
+    "proposal": "USE_STACKCHECK (C-makro)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:2db47b44085911bfb63d33e4228e4ec8:l:sv",
+    "source": "abort (C function)",
+    "previous": "abort (C-funktion)",
+    "proposal": "abort (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:7201c84e5cbafe9fda6884c54e05df1d:l:sv",
+    "source": "Py_FinalizeEx (C function)",
+    "previous": "Py_FinalizeEx (C-funktion)",
+    "proposal": "Py_FinalizeEx (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:a2d8b88c892bef9994aa98cf5a818dc8:l:sv",
+    "source": "exit (C function)",
+    "previous": "exit (C-funktion)",
+    "proposal": "exit (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:66a6e506ed62b49e2100b72c3dcd6457:l:sv",
+    "source": "cleanup functions",
+    "previous": "uppstädningsfunktioner",
+    "proposal": "rensningsfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:b82d2a8dfa9f36d94317038afc3da503:l:sv",
+    "source": "Detaching the thread state from extension code",
+    "previous": "Avlägsna trådtillståndet från tilläggskoden",
+    "proposal": "Frånkoppling av trådtillståndet från tilläggskod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:32c54cf2f80d362cefb518639bfdd1af:l:sv",
+    "source": "Most extension code manipulating the :term:`thread state` has the following simple structure::",
+    "previous": "Den mesta tilläggskoden som manipulerar :term:`thread state` har följande enkla struktur::",
+    "proposal": "Den mesta tilläggskoden som manipulerar :term:`thread state` har följande enkla struktur::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:8f345947cf4a170fc866a60d5c4a6908:l:sv",
+    "source": "Save the thread state in a local variable.\n... Do some blocking I/O operation ...\nRestore the thread state from the local variable.",
+    "previous": "Spara trådtillståndet i en lokal variabel.\n... Utför någon blockerande I/O-operation ...\nÅterställ trådtillståndet från den lokala variabeln.",
+    "proposal": "Spara trådtillståndet i en lokal variabel.\n... Utför någon blockerande I/O-operation ...\nÅterställ trådtillståndet från den lokala variabeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:ab72ff908f4b3074ad46cfea7b55af62:l:sv",
+    "source": "Py_BEGIN_ALLOW_THREADS\n... Do some blocking I/O operation ...\nPy_END_ALLOW_THREADS",
+    "previous": "Py_BEGIN_ALLOW_THREADS\n... Gör någon blockerande I/O-operation ...\nPy_END_ALLOW_THREADS",
+    "proposal": "Py_BEGIN_ALLOW_THREADS\n... Utför någon blockerande I/O-operation ...\nPy_END_ALLOW_THREADS",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:a991fb717c78e2d720e0668642f9639d:l:sv",
+    "source": "The :c:macro:`Py_BEGIN_ALLOW_THREADS` macro opens a new block and declares a hidden local variable; the :c:macro:`Py_END_ALLOW_THREADS` macro closes the block.",
+    "previous": "Makrot :c:macro:`Py_BEGIN_ALLOW_THREADS` öppnar ett nytt block och deklarerar en dold lokal variabel; makrot :c:macro:`Py_END_ALLOW_THREADS` stänger blocket.",
+    "proposal": "Makrot :c:macro:`Py_BEGIN_ALLOW_THREADS` öppnar ett nytt block och deklarerar en dold lokal variabel; makrot :c:macro:`Py_END_ALLOW_THREADS` avslutar blocket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
