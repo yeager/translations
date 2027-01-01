@@ -45,3 +45,5 @@ The file access review revised 20 messages, including read-only status, browser 
 The cell-array review revised 14 messages, preserving option names and using cellmatris consistently. See cell-array-review.json. Semantic review remains incomplete.
 
 The timetable and variable-name review revised 15 messages, correcting nonempty and preserving technical identifiers. See timetable-review.json. Semantic review remains incomplete.
+
+The graphics review revised 29 messages distinguishing axes objects from coordinate axes and correcting plottable and handle terminology. See graphics-review.json. Semantic review remains incomplete.

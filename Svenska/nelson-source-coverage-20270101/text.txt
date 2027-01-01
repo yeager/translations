@@ -339,7 +339,7 @@ Förälder måste vara ett figur- eller UI-containergrafikobjekt.
 Verktygsfält måste vara ett axelverktygsfälthandtag eller tomt.
 Enheter som inte stöds: %s
 Axes objekt har inte en giltig föräldersfigur.
-Axlar kan inte vara ett barn av TabGroup.
+Ett axelobjekt kan inte vara ett underobjekt till TabGroup.
 Ogiltig förälder: behållare är inte knuten till en figur.
 Okänt kommandoalternativ:%s
 Vektorn måste ha 4, 6 eller 8 element.
@@ -408,14 +408,14 @@ Icke-singleton dimensioner av de två indataarrayerna måste matcha varandra.
 %s måste vara ett funktionshandtag.
 Numerisk X, Y, Z och bubbelstorleksdata förväntas.
 Numerisk X, Y och bubbelstorleksdata förväntas.
-BubbleCloud kan inte vara ett barn av axlar.
+BubbleCloud kan inte vara ett underobjekt till Axes.
 Bubbla storleksdata förväntas.
 Dataegenskaper är inställda från indataargument.
 Ogiltig förälder.
 Förälder måste specificeras före data.
 Egenskapen är skrivskyddad: %s
 %s måste vara ett grafikobjekt.
-Axlar måste vara en axel.
+Axes måste vara ett axelobjekt.
 Egenskapsnamnet måste vara en strängskalär.
 Ogiltig bubbla legend titel.
 Egenskapen är skrivskyddad: %s
@@ -523,7 +523,7 @@ Kolonoperatorns operander måste alla ha samma typ eller kombineras med reella d
 Kolonoperatorns operander måste alla ha samma typ eller kombineras med en reell double-skalär.
 Kolon: Steg måste vara icke-noll.
 En färgspecifikation förväntades, antingen ett färgnamn, en vektor med tre element eller RGB-värden
-Förväntade axlar hanteras efter "peer".
+Ett handtag till ett axelobjekt förväntas efter 'peer'.
 Egenskapen är skrivskyddad: %s
 En m × 3-matris för färgordningen förväntades.
 Färgvektorn måste ha värden mellan 0 och 1.
@@ -633,7 +633,7 @@ Värdetypen stöds inte.
 Specificerad värdetyp matchar inte den typ som förväntas för denna behållare.
 Contour görs inte för konstant ZData.
 Kontur som inte görs för icke-finit ZData.
-Axlar ingång stöds inte för kontur.
+Axelobjekt som indata stöds inte för contourc.
 Interpoleringsmetoden måste vara 'linear', 'nearest' eller 'cubic'.
 Antalet rader i matriser %s och %s måste vara lika.
 Matrices %s och %s bör ha ett identiskt antal kolumner.
@@ -1507,7 +1507,7 @@ Fel värde för argument #%d: maximalt värde på n tillåtet är 2 ^ 32.
 Kan inte stänga filerna.
 Fel värde för #%d: "%s" förväntas.
 %s måste vara ett funktionshandtag.
-Markörer stödde inte.
+Markörer stöds inte.
 Fel värde för argument #%d.
 'clear' förväntades som andra argument.
 Det finns inga olästa Future-objekt att hämta.
@@ -1638,7 +1638,7 @@ Fel antal indataargument.
 Dimensionsargumentet måste vara en positiv heltalsskalär inom indexeringsintervallet.
 Figurobjekt förväntas.
 Logisk skalär förväntas.
-Förväntat: handtag till en figur eller ett axelobjekt.
+Ett handtag till en figur eller ett axelobjekt förväntas.
 Fel värde för #%d argument, "omvänd" förväntas.
 Okänt läge.
 Fel värde för #%d argument: "tillgänglig" förväntas.
@@ -1755,11 +1755,11 @@ Visa etiketter måste innehålla samma antal element som de visade data.
 Figurobjekt ändrades; vyhistorien rensades.
 Ogiltigt val för egenskapen.
 För många indataargument.
-Inmatning måste vara ett axlar handtag.
+Indata måste vara ett handtag till ett axelobjekt.
 Okänd figur åtgärd.
 Fel typ för #%d argument.
-Axlar tillhör en annan figur.
-Förälder måste vara ett axlar handtag.
+Axelobjektet tillhör en annan figur.
+Överordnat objekt måste anges med ett handtag till ett axelobjekt.
 Axis dimension måste vara "x" eller "y".
 Rotationsvinklar måste vara riktiga skalar.
 dx, dy och dz måste vara riktiga skalar.
@@ -1790,16 +1790,16 @@ Värdet måste vara 'on' eller 'off'.
 Ogiltigt utdataargument.
 Pan överstiger det finita axelområdet.
 Ogiltig parameter "%s".
-Förälder måste vara en axel eller hggroup objekt.
+Överordnat objekt måste vara ett axelobjekt eller ett hggroup-objekt.
 Föräldrainmatning måste vara ett polaraxobjekt.
-Förälder måste vara en axel, hggroup eller hgtransform objekt.
+Överordnat objekt måste vara ett axel-, hggroup- eller hgtransform-objekt.
 Kan inte inspektera denna figur.
 Projektionen måste vara ”ortografisk” eller ”perspektiv”.
 Den här egenskapen kan inte redigeras här.
 Ogiltigt egenskapsnamn.
 Range måste ha två eller fyra element.
 Rollvinkel måste vara en reell skalär.
-Välj ett planerat objekt av dessa axlar.
+Välj ett plottat objekt i dessa axlar.
 %s måste vara en cellarray.
 StyleConfigurations måste vara en tabell med stilar.
 Förvänta ett n-by-3-array av RGB-triller eller färgnamn.
@@ -1832,7 +1832,7 @@ Numeriska data förväntas.
 En numerisk tabellvariabel förväntades.
 Grafikobjekt är inte registrerat.
 Föräldrakatalogen finns inte: %s
-Förälder måste vara en axel eller en grupp.
+Överordnat objekt måste vara ett axelobjekt eller en grupp.
 Förälder måste vara en figur.
 Det överordnade objektet bör ha endast ett grafikobjekt.
 Position måste vara en fyrelementsvektor.
@@ -1846,7 +1846,7 @@ Par med egenskap och värde förväntas.
 Rangevärden måste öka och finita.
 Egenskapen är skrivskyddad: %s
 Real numeriska data förväntas.
-Förväntade axlar, diagram eller figur grafik objekt.
+Ett grafiskt axel-, diagram- eller figurobjekt förväntas.
 Replayer bunt som inte finns: %s. Bygg det med: npm spring build:replayer.
 Kan inte exportera figurscen.
 Ett giltigt skalärt grafikobjekt förväntas som första argument.
@@ -1855,7 +1855,7 @@ En logisk skalär förväntas som ett tredje argument.
 Objektet har ingen 4-element Position.
 Storlekskonflikt mellan argumenten till den aritmetiska operatorn
 Tabellvariabla argument förväntas.
-Mål måste vara en axel.
+Målet måste vara ett axelobjekt.
 Mål måste tillhöra en figur.
 Förväntat textvärde.
 För många dataargument.
@@ -2023,7 +2023,7 @@ Färgdata förväntas.
 ColorData måste anges som ett positionsargument.
 ColorVariable måste välja en numerisk vektor.
 Förälder är ett raderat grafikobjekt.
-Att lägga till en värmekarta till en axel stöds inte. Stäng av.
+Det går inte att lägga till en värmekarta i ett axelobjekt. Stäng av hold.
 Axelns etiketter måste vara tecken, strängar, cellarrayer med strängar eller numeriska värden.
 En värmekarta kan inte hålla en %s.
 %s måste vara en numerisk matris.
@@ -2069,7 +2069,7 @@ Fel språk värde i kapitel.xml: %s
 Fel modul_name värde i kapitel.xml: %s
 Inga XML-filer hittades.
 En grupp kan endast vara underordnad axes eller hggroup.
-Förälder kan bara vara en axel eller en transformation.
+Överordnat objekt kan endast vara ett axel- eller transformobjekt.
 Att rita ett histogram kräver %s-modulen. Be om räkningarna istället: n = hist(...).
 Det andra argumentet måste vara en skalär eller en vektor.
 BinCounts kräver XBinEdges och YBinEdges.
@@ -2736,7 +2736,7 @@ Det går inte att hämta värdet. Målprocessens PID är inte längre giltigt.
 Det går inte att hämta värdet. Tidsgränsen överskreds.
 Det går inte att initiera IPC.
 De serialiserade data är för stora.
-Förväntat: axelgrafikobjekt.
+Ett grafiskt axelobjekt förväntas.
 Ogiltigt objekt.
 Komplexa indataargument stöds inte.
 "DataVariables" parameter stöds endast när det första indataargumentet är en tabell eller tidtabell.
@@ -2824,12 +2824,12 @@ kron stöds endast för reella gpuArray-värden av typen single.
 Etiketter måste vara datum, varaktighet, dubbla eller enskilda värden.
 Ingångar måste vara numeriska.
 Indataargument måste innehålla positiva heltal.
-Förväntade axlar eller plot objekthandtag (er).
+Ett eller flera handtag till axel- eller plottobjekt förväntas.
 Förväntat plot objekt handtag(s).
 Förväntat en strängskalare.
 Ogiltigt legendariskt argument.
 Etiketter måste vara teckenvektorer, strängarrayer eller cellarrayer av teckenvektorer.
-Plot objekt måste tillhöra en axel.
+Plottobjektet måste tillhöra ett axelobjekt.
 Plot-objekt måste tillhöra målaxlarna.
 Egenskapen är skrivskyddad: %s
 Okänd egenskap: %s
@@ -4067,7 +4067,7 @@ Fel storlek på indataargumenten. Vektorer med samma storlek förväntades.
 X och Y måste vara matriser.
 %s måste vara en numerisk matris.
 Polaraxlar förväntas.
-Axlar förväntas.
+Ett axelobjekt förväntas.
 Etiketter måste vara strängar.
 Storleksdata måste matcha theta och radiedata.
 Numerisk theta, radie och bubbelstorleksdata förväntas.
@@ -4556,8 +4556,8 @@ Tillåtet stackdjup överskreds …
 Radvektor med tecken förväntas.
 Radvektor med tecken eller cellarray med radvektorer med tecken förväntas.
 Grupperade variabla väljare stöds endast för en tabellingång.
-Ogiltiga axlar hanterar.
-Ogiltiga axlar positioner.
+Ogiltigt handtag till axelobjekt.
+Ogiltiga positioner för axelobjekt.
 Ogiltig cellmatris.
 Ogiltiga data för stackedplot.
 Ogiltiga display etiketter.
@@ -4569,8 +4569,8 @@ Ogiltig variabel väljare.
 X och Y-data måste ha kompatibla längder.
 XVariable måste innehålla ett namn eller ett namn per tabell.
 Logisk skalär förväntas.
-Inga planerade variabler hittades.
-Tabell, tidtabell eller planerad matris förväntas.
+Inga variabler som kan plottas hittades.
+En tabell, en tidtabell eller en array som kan plottas förväntas.
 För många variabler att tomt.
 XVariable stöds endast när indata är en tabell.
 Ogiltig LineSpec-sträng.
@@ -4888,7 +4888,7 @@ P måste vara en numerisk array i intervallet [0,1].
 P måste vara en reell numerisk skalär.
 %s gäller endast med %s.
 p måste anges om inte Start är en numerisk matris.
-Förälder måste vara en axel eller hggroup objekt.
+Överordnat objekt måste vara ett axelobjekt eller ett hggroup-objekt.
 Procentsatser måste vara i intervallet [0,100].
 %s måste anges.
 Procentil trösklar måste vara en två-element rad vektor i ökande ordning.
@@ -5245,7 +5245,7 @@ Egenskapen är skrivskyddad: %s
 Det går inte att ställa in egenskapen: %s
 Det andra argumentet måste vara en struktur med två fält som heter 'type' och 'subs'.
 Ingen sådan egenskap: %s
-Ogiltigt indataargument: axlar eller tiledlayout förväntas.
+Ogiltigt indataargument: ett axelobjekt eller tiledlayout förväntas.
 Ogiltigt indataargument. Text för underrubriken förväntades.
 Fel antal indataargument.
 Sista argumentet måste vara "trianglar" eller "kvadrater".
@@ -6085,7 +6085,7 @@ Filen finns inte.
 Funktionen whos för filer förväntades.
 Filnamnet är inte kopplat till något program.
 Argumentet 'name' kräver tre indataargument.
-Förälder måste vara en figur eller axlar.
+Överordnat objekt måste vara en figur eller ett axelobjekt.
 Egenskapen är skrivskyddad: %s
 WordCloudChart kan inte vara ett barn av axlar.
 Word-data förväntas.
@@ -6136,7 +6136,7 @@ Ogiltigt språk
 Ogiltigt modulnamn.
 XMLEngine stöds inte.
 Ogiltig typ.
-Första argumentet mot yyaxi måste vara ett axlar handtag.
+Det första argumentet till yyaxis måste vara ett handtag till ett axelobjekt.
 Yyaxis sida måste vara "vänster" eller "höger".
 Kan inte skriva fil: %s
 Ogiltig rotsökväg.
