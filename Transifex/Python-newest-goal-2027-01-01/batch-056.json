@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:1459f4dfee1c4da003f26b7bb95a7b65:l:sv",
+    "source": "This method is used by :meth:`subgroup` and :meth:`split`, which are used in various contexts to break up an exception group. A subclass needs to override it in order to make :meth:`subgroup` and :meth:`split` return instances of the subclass rather than :exc:`ExceptionGroup`.",
+    "previous": "Den här metoden används av :meth:`subgroup` och :meth:`split`, som används i olika sammanhang för att bryta upp en undantagsgrupp. En subklass måste åsidosätta den för att få :meth:`subgroup` och :meth:`split` att returnera instanser av subklassen istället för :exc:`ExceptionGroup`.",
+    "proposal": "Den här metoden används av :meth:`subgroup` och :meth:`split`, som används i olika sammanhang för att bryta upp en undantagsgrupp. En subklass måste åsidosätta den för att få :meth:`subgroup` och :meth:`split` att returnera instanser av subklassen istället för :exc:`ExceptionGroup`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:34da1ee69a9293f638cdc1b25838a73a:l:sv",
+    "source": ":meth:`subgroup` and :meth:`split` copy the :attr:`~BaseException.__traceback__`, :attr:`~BaseException.__cause__`, :attr:`~BaseException.__context__` and :attr:`~BaseException.__notes__` fields from the original exception group to the one returned by :meth:`derive`, so these fields do not need to be updated by :meth:`derive`.",
+    "previous": ":meth:`subgroup` och :meth:`split` kopierar fälten :attr:`~BaseException.__traceback__`, :attr:`~BaseException.__cause__`, :attr:`~BaseException.__context__` och :attr:`~BaseException.__notes__` från den ursprungliga undantagsgruppen till den som returneras av :meth:`derive`, så dessa fält behöver inte uppdateras av :meth:`derive`.",
+    "proposal": ":meth:`subgroup` och :meth:`split` kopierar fälten :attr:`~BaseException.__traceback__`, :attr:`~BaseException.__cause__`, :attr:`~BaseException.__context__` och :attr:`~BaseException.__notes__` från den ursprungliga undantagsgruppen till den som returneras av :meth:`derive`, så dessa fält behöver inte uppdateras av :meth:`derive`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:ea9cdcaecce43d2176b5e87fbb3e7f23:l:sv",
+    "source": "Note that :exc:`BaseExceptionGroup` defines :meth:`~object.__new__`, so subclasses that need a different constructor signature need to override that rather than :meth:`~object.__init__`. For example, the following defines an exception group subclass which accepts an exit_code and constructs the group's message from it. ::",
+    "previous": "Observera att :exc:`BaseExceptionGroup` definierar :meth:`~object.__new__`, så underklasser som behöver en annan konstruktörsignatur måste åsidosätta den i stället för :meth:`~object.__init__`. Följande definierar till exempel en exception group-underklass som tar emot en exit_code och konstruerar gruppens meddelande utifrån den. ::",
+    "proposal": "Observera att :exc:`BaseExceptionGroup` definierar :meth:`~object.__new__`, så underklasser som behöver en annan konstruktörsignatur måste åsidosätta den i stället för :meth:`~object.__init__`. Följande definierar till exempel en underklass till en undantagsgrupp som tar emot en exit_code och konstruerar gruppens meddelande utifrån den. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:55ba436aa61d9b2191650881eb241e97:l:sv",
+    "source": "class Errors(ExceptionGroup):\n   def __new__(cls, errors, exit_code):\n      self = super().__new__(Errors, f\"exit code: {exit_code}\", errors)\n      self.exit_code = exit_code\n      return self\n\n   def derive(self, excs):\n      return Errors(excs, self.exit_code)",
+    "previous": "class Errors(ExceptionGroup):\n   def __new__(cls, errors, exit_code):\n      self = super().__new__(Errors, f\"utgångskod: {exit_code}\", errors)\n      self.exit_code = exit_code\n      return self\n\n   def derive(self, excs):\n      return Errors(excs, self.exit_code)",
+    "proposal": "class Errors(ExceptionGroup):\n   def __new__(cls, errors, exit_code):\n      self = super().__new__(Errors, f\"utgångskod: {exit_code}\", errors)\n      self.exit_code = exit_code\n      return self\n\n   def derive(self, excs):\n      return Errors(excs, self.exit_code)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:308468bd7a9973c7c46cb79fded0deb4:l:sv",
+    "source": "Like :exc:`ExceptionGroup`, any subclass of :exc:`BaseExceptionGroup` which is also a subclass of :exc:`Exception` can only wrap instances of :exc:`Exception`.",
+    "previous": "Liksom :exc:`ExceptionGroup` kan en subklass av :exc:`BaseExceptionGroup` som också är en subklass av :exc:`Exception` bara omsluta instanser av :exc:`Exception`.",
+    "proposal": "Liksom :exc:`ExceptionGroup` kan en subklass av :exc:`BaseExceptionGroup` som också är en subklass av :exc:`Exception` bara omsluta instanser av :exc:`Exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:0b4255e1ed82fe1fabe98ef07033cfba:l:sv",
+    "source": "Return the absolute value of a number.  The argument may be an integer, a floating-point number, or an object implementing :meth:`~object.__abs__`. If the argument is a complex number, its magnitude is returned.",
+    "previous": "Returnerar det absoluta värdet av ett tal.  Argumentet kan vara ett heltal, ett flyttal eller ett objekt som implementerar :meth:`~object.__abs__`. Om argumentet är ett komplext tal returneras dess magnitud.",
+    "proposal": "Returnerar det absoluta värdet av ett tal.  Argumentet kan vara ett heltal, ett flyttal eller ett objekt som implementerar :meth:`~object.__abs__`. Om argumentet är ett komplext tal returneras dess magnitud.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:97b974b3fd7da435268a031ef69b59c0:l:sv",
+    "source": "Note: Unlike :func:`iter`, :func:`aiter` has no 2-argument variant.",
+    "previous": "Notera: Till skillnad från :func:`iter` har :func:`aiter` ingen variant med 2 argument.",
+    "proposal": "Notera: Till skillnad från :func:`iter` har :func:`aiter` ingen variant med 2 argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:1d2ff7c668e0af354489189298090c89:l:sv",
+    "source": "Return ``True`` if all elements of the *iterable* are true (or if the iterable is empty).  Equivalent to::",
+    "previous": "Returnerar ``True`` om alla element i *iterabeln* är sanna (eller om iterabeln är tom).  Likvärdig med::",
+    "proposal": "Returnerar ``True`` om alla element i *iterabeln* är sanna (eller om iterabeln är tom).  Likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:e4433c927f996a3c4a6e531f4d2199bf:l:sv",
+    "source": "This is the async variant of the :func:`next` builtin, and behaves similarly.",
+    "previous": "Detta är den asynkrona varianten av :func:`next`\\-byggstenen och fungerar på samma sätt.",
+    "proposal": "Detta är den asynkrona varianten av :func:`next`\\-byggstenen och fungerar på samma sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:98dd20716da86f07cb93bf16f6b9f74e:l:sv",
+    "source": "This calls the :meth:`~object.__anext__` method of *async_iterator*, returning an :term:`awaitable`. Awaiting this returns the next value of the iterator. If *default* is given, it is returned if the iterator is exhausted, otherwise :exc:`StopAsyncIteration` is raised.",
+    "previous": "Detta anropar :meth:`~object.__anext__`\\-metoden för *async_iterator* och returnerar en :term:`awaitable`. Awaiting detta returnerar nästa värde i iteratorn. Om *default* anges returneras det om iteratorn är uttömd, annars uppstår :exc:`StopAsyncIteration`.",
+    "proposal": "Detta anropar :meth:`~object.__anext__`\\-metoden för *async_iterator* och returnerar en :term:`awaitable`. Awaiting detta returnerar nästa värde i iteratorn. Om *default* anges returneras det om iteratorn är uttömd, annars uppstår :exc:`StopAsyncIteration`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:43731c4354ae5f2ebe130b51ccf37f41:l:sv",
+    "source": "Return ``True`` if any element of the *iterable* is true.  If the iterable is empty, return ``False``.  Equivalent to::",
+    "previous": "Returnerar ``True`` om något element i *iterabeln* är sant.  Om iterabeln är tom returneras ``False``.  Likvärdig med::",
+    "proposal": "Returnerar ``True`` om något element i *iterabeln* är sant.  Om iterabeln är tom returneras ``False``.  Likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:0939e43daf37d0dd60b1bc5e6813311e:l:sv",
+    "source": "Convert an integer number to a binary string prefixed with \"0b\". The result is a valid Python expression. If *integer* is not a Python :class:`int` object, it has to define an :meth:`~object.__index__` method that returns an integer. Some examples:",
+    "previous": "Konvertera ett heltal till en binär sträng med prefixet ”0b”. Resultatet är ett giltigt Python-uttryck. Om *integer* inte är ett Python :class:`int`\\-objekt måste det definiera en :meth:`~object.__index__`\\-metod som returnerar ett heltal. Några exempel:",
+    "proposal": "Konvertera ett heltal till en binär sträng med prefixet ”0b”. Resultatet är ett giltigt Python-uttryck. Om *integer* inte är ett Python :class:`int`\\-objekt måste det definiera en :meth:`~object.__index__`\\-metod som returnerar ett heltal. Några exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:08201903a1710455c1e6d2239783291f:l:sv",
+    "source": "See also :func:`format` for more information.",
+    "previous": "Se även :func:`format` för mer information.",
+    "proposal": "Se även :func:`format` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:476ef7e48eeeeba49dba1af5bf0b17fb:l:sv",
+    "source": "Return a Boolean value, i.e. one of ``True`` or ``False``.  The argument is converted using the standard :ref:`truth testing procedure <truth>`. If the argument is false or omitted, this returns ``False``; otherwise, it returns ``True``.  The :class:`bool` class is a subclass of :class:`int` (see :ref:`typesnumeric`). It cannot be subclassed further.  Its only instances are ``False`` and ``True`` (see :ref:`typebool`).",
+    "previous": "Returnerar ett booleskt värde, dvs. antingen ``True`` eller ``False``. Argumentet konverteras med hjälp av standardproceduren :ref:`sanningsprövning <truth>`. Om argumentet är falskt eller utelämnat returneras ``False``, annars returneras ``True``. Klassen :class:`bool` är en underklass till :class:`int` (se :ref:`typesnumeric`). Den kan inte delas upp i ytterligare underklasser. Dess enda instanser är ``False`` och ``True`` (se :ref:`typebool`).",
+    "proposal": "Returnerar ett booleskt värde, dvs. antingen ``True`` eller ``False``. Argumentet konverteras med hjälp av standardproceduren :ref:`sanningsprövning <truth>`. Om argumentet är falskt eller utelämnat returneras ``False``, annars returneras ``True``. Klassen :class:`bool` är en underklass till :class:`int` (se :ref:`typesnumeric`). Den kan inte delas upp i ytterligare underklasser. Dess enda instanser är ``False`` och ``True`` (se :ref:`typebool`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:64f2a15ec467b9fc092e42e8b4f6035a:l:sv",
+    "source": "This function drops you into the debugger at the call site.  Specifically, it calls :func:`sys.breakpointhook`, passing ``args`` and ``kws`` straight through.  By default, ``sys.breakpointhook()`` calls :func:`pdb.set_trace` expecting no arguments.  In this case, it is purely a convenience function so you don't have to explicitly import :mod:`pdb` or type as much code to enter the debugger.  However, :func:`sys.breakpointhook` can be set to some other function and :func:`breakpoint` will automatically call that, allowing you to drop into the debugger of choice. If :func:`sys.breakpointhook` is not accessible, this function will raise :exc:`RuntimeError`.",
+    "previous": "Den här funktionen släpper in dig i felsökaren på anropsplatsen.  Specifikt anropar den :func:`sys.breakpointhook` och skickar ``args`` och ``kws`` rakt igenom.  Som standard anropar ``sys.breakpointhook()`` :func:`pdb.set_trace` och förväntar sig inga argument.  I det här fallet är det en ren bekvämlighetsfunktion så att du inte uttryckligen behöver importera :mod:`pdb` eller skriva så mycket kod för att komma in i felsökaren.  Men :func:`sys.breakpointhook` kan sättas till någon annan funktion och :func:`breakpoint` kommer automatiskt att anropa den, så att du kan hoppa in i den debugger du väljer. Om :func:`sys.breakpointhook` inte är tillgänglig kommer denna funktion att ge upphov till :exc:`RuntimeError`.",
+    "proposal": "Den här funktionen startar felsökaren vid anropet.  Specifikt anropar den :func:`sys.breakpointhook` och skickar ``args`` och ``kws`` rakt igenom.  Som standard anropar ``sys.breakpointhook()`` :func:`pdb.set_trace` och förväntar sig inga argument.  I det här fallet är det en ren bekvämlighetsfunktion så att du inte uttryckligen behöver importera :mod:`pdb` eller skriva så mycket kod för att komma in i felsökaren.  Men :func:`sys.breakpointhook` kan sättas till någon annan funktion och :func:`breakpoint` kommer automatiskt att anropa den, så att du kan hoppa in i den felsökare du väljer. Om :func:`sys.breakpointhook` inte är tillgänglig kommer denna funktion att ge upphov till :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:7aeeaae53ac8852f091b4a6acc55d07b:l:sv",
+    "source": "By default, the behavior of :func:`breakpoint` can be changed with the :envvar:`PYTHONBREAKPOINT` environment variable. See :func:`sys.breakpointhook` for usage details.",
+    "previous": "Som standard kan beteendet hos :func:`breakpoint` ändras med miljövariabeln :envvar:`PYTHONBREAKPOINT`. Se :func:`sys.breakpointhook` för användningsdetaljer.",
+    "proposal": "Som standard kan beteendet hos :func:`breakpoint` ändras med miljövariabeln :envvar:`PYTHONBREAKPOINT`. Se :func:`sys.breakpointhook` för information om användningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:0953a0ad202955346de810b902e4c0ea:l:sv",
+    "source": "Note that this is not guaranteed if :func:`sys.breakpointhook` has been replaced.",
+    "previous": "Observera att detta inte är garanterat om :func:`sys.breakpointhook` har ersatts.",
+    "proposal": "Observera att detta inte är garanterat om :func:`sys.breakpointhook` har ersatts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:97d0d488bcfe313a53d18c1ee49d29c7:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``builtins.breakpoint`` with argument ``breakpointhook``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``builtins.breakpoint`` med argumentet ``breakpointhook``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``builtins.breakpoint`` med argumentet ``breakpointhook``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:7b85a6add8a05ae077df8cd14250c754:l:sv",
+    "source": "Return a new array of bytes.  The :class:`bytearray` class is a mutable sequence of integers in the range 0 <= x < 256.  It has most of the usual methods of mutable sequences, described in :ref:`typesseq-mutable`, as well as most methods that the :class:`bytes` type has, see :ref:`bytes-methods`.",
+    "previous": "Returnerar en ny array av bytes.  Klassen :class:`bytearray` är en föränderlig sekvens av heltal i intervallet 0 <= x < 256.  Den har de flesta av de vanliga metoderna för muterbara sekvenser, beskrivna i :ref:`typesseq-mutable`, samt de flesta metoder som typen :class:`bytes` har, se :ref:`bytes-methods`.",
+    "proposal": "Returnerar en ny fält av byte.  Klassen :class:`bytearray` är en föränderlig sekvens av heltal i intervallet 0 <= x < 256.  Den har de flesta av de vanliga metoderna för föränderliga sekvenser, beskrivna i :ref:`typesseq-mutable`, samt de flesta metoder som typen :class:`bytes` har, se :ref:`bytes-methods`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:9a3693d164cd7b916ec595d6785433d4:l:sv",
+    "source": "If it is a *string*, you must also give the *encoding* (and optionally, *errors*) parameters; :func:`bytearray` then converts the string to bytes using :meth:`str.encode`.",
+    "previous": "Om det är en *sträng* måste du också ange parametrarna *encoding* (och eventuellt *errors*); :func:`bytearray` konverterar sedan strängen till bytes med :meth:`str.encode`.",
+    "proposal": "Om det är en *sträng* måste du också ange parametrarna *encoding* (och eventuellt *errors*); :func:`bytearray` konverterar sedan strängen till bytes med :meth:`str.encode`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
