@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6e8b297b64bb4f147016d8766d62402d:l:sv",
+    "source": "Calling any of the generator methods (:meth:`~generator.__next__`, :meth:`~generator.send`, :meth:`~generator.throw`, :meth:`~generator.close`) while one of these methods is already executing raises a :exc:`ValueError` exception.",
+    "previous": null,
+    "proposal": "Om någon av generatormetoderna (:meth:`~generator.__next__`, :meth:`~generator.send`, :meth:`~generator.throw`, :meth:`~generator.close`) anropas medan en av dem redan körs reses ett :exc:`ValueError`-undantag.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3e7450282feef7799eb13d1f39205546:l:sv",
+    "source": "The proposal to add :meth:`!send`, :meth:`!throw` and :meth:`!close`, making generators usable as simple coroutines.",
+    "previous": null,
+    "proposal": "Förslaget att lägga till :meth:`!send`, :meth:`!throw` och :meth:`!close` så att generatorer kan användas som enkla korutiner.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:e00e97761435f6994d755b609060c698:l:sv",
+    "source": "Asynchronous generator iterators",
+    "previous": null,
+    "proposal": "Asynkrona generatoriteratorer",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:7a68002fb734883f168bb94ab0577b37:l:sv",
+    "source": "This subsection describes the methods of an asynchronous generator iterator, which are used to control the execution of an asynchronous generator function.",
+    "previous": null,
+    "proposal": "Detta underavsnitt beskriver metoderna för en asynkron generatoriterator som används för att styra körningen av en asynkron generatorfunktion.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ace9c838a4732052f3d1a8fc2c0db48e:l:sv",
+    "source": "Returns an :term:`awaitable` which when run starts to execute the asynchronous generator function or resumes it at the :ref:`yield expression <yieldexpr>` where the function is currently suspended. When an asynchronous generator function is resumed with an :meth:`~agen.__anext__` method, the current yield expression always evaluates to :const:`None` in the returned awaitable, which when run will continue to the next yield expression. The value of the expression after the :keyword:`yield` keyword is the value of the :exc:`StopIteration` exception raised by the completing coroutine. If the asynchronous generator exits without yielding another value, the awaitable instead raises a :exc:`StopAsyncIteration` exception, signalling that the asynchronous iteration has completed.",
+    "previous": null,
+    "proposal": "Returnerar ett :term:`inväntningsbart objekt <awaitable>` som när det körs startar den asynkrona generatorfunktionen eller återupptar den vid det :ref:`yield-uttryck <yieldexpr>` där funktionen för närvarande är pausad. När en asynkron generatorfunktion återupptas med metoden :meth:`~agen.__anext__` utvärderas det aktuella yield-uttrycket alltid till :const:`None` i det returnerade objektet. När objektet körs fortsätter körningen till nästa yield-uttryck. Värdet av uttrycket efter nyckelordet :keyword:`yield` är värdet i det :exc:`StopIteration`-undantag som den avslutande korutinen reser. Om den asynkrona generatorn avslutas utan att ge ytterligare ett värde reser objektet i stället :exc:`StopAsyncIteration`, vilket signalerar att den asynkrona iterationen är klar.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:31a342d32bbc8c444c60fddc49ed637e:l:sv",
+    "source": "This method is normally called implicitly by an :keyword:`async for` loop, or by the built-in :func:`anext` function.",
+    "previous": null,
+    "proposal": "Metoden anropas normalt implicit av en :keyword:`async for`-loop eller av den inbyggda funktionen :func:`anext`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ec41aa704dec2fc911ee1345bb75dfca:l:sv",
+    "source": "Asynchronous generator-iterators have a few more methods than generic asynchronous iterators, which can be used to control the execution of the underlying generator function:",
+    "previous": null,
+    "proposal": "Asynkrona generatoriteratorer har några fler metoder än allmänna asynkrona iteratorer. De kan användas för att styra körningen av den underliggande generatorfunktionen.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:dd6f5c874b9c12f2e629eb675e01ed31:l:sv",
+    "source": "Returns an awaitable which, when run, \"sends\" a value into the underlying asynchronous generator function: the *value* argument becomes the result of the current yield expression.",
+    "previous": null,
+    "proposal": "Returnerar ett inväntningsbart objekt som när det körs »skickar» ett värde till den underliggande asynkrona generatorfunktionen. Argumentet *value* blir resultatet av det aktuella yield-uttrycket.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d92c9599e2119e69439860b63b489f5b:l:sv",
+    "source": "Otherwise, this method behaves like :meth:`~agen.__anext__`: when the returned awaitable runs, it resumes the underlying function and either returns the next yielded value as the value of the raised :exc:`StopIteration`, or raises :exc:`StopAsyncIteration`.",
+    "previous": null,
+    "proposal": "I övrigt fungerar metoden som :meth:`~agen.__anext__`. När det returnerade objektet körs återupptar det den underliggande funktionen och returnerar antingen nästa värde som ges som värdet i det resta :exc:`StopIteration`-undantaget eller reser :exc:`StopAsyncIteration`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:fc890947e5ba7674d1721b2abcbc10a2:l:sv",
+    "source": "When :meth:`asend` is called to start the asynchronous generator, it must be called with :const:`None` as the argument, because there is no yield expression that could receive the value.",
+    "previous": null,
+    "proposal": "När :meth:`asend` anropas för att starta den asynkrona generatorn måste argumentet vara :const:`None`, eftersom det inte finns något yield-uttryck som kan ta emot värdet.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:264015ae6fe2e969cf5154d9492bea9f:l:sv",
+    "source": "Returns an awaitable that, when run, raises an exception at the point where the underlying asynchronous generator function is currently suspended.",
+    "previous": null,
+    "proposal": "Returnerar ett inväntningsbart objekt som när det körs reser ett undantag där den underliggande asynkrona generatorfunktionen för närvarande är pausad.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:f4d416e987c6b9eb7a6c3c11643403a8:l:sv",
+    "source": "Otherwise, this method behaves like :meth:`~agen.__anext__`: when the returned awaitable runs, it resumes the underlying function (with an exception raised) and either returns the next yielded value as the value of the raised :exc:`StopIteration`, or raises :exc:`StopAsyncIteration`. If the underlying function does not catch the passed-in exception, or raises a different exception, then when the awaitable is run, that exception propagates to the caller of the awaitable.",
+    "previous": null,
+    "proposal": "I övrigt fungerar metoden som :meth:`~agen.__anext__`. När det returnerade objektet körs återupptar det den underliggande funktionen med ett undantag och returnerar antingen nästa värde som ges som värdet i det resta :exc:`StopIteration`-undantaget eller reser :exc:`StopAsyncIteration`. Om den underliggande funktionen inte fångar det angivna undantaget, eller reser ett annat undantag, fortplantas det när objektet körs till den som anropar objektet.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3ee79c9b3e38f15a2270cb24f507d1df:l:sv",
+    "source": "When :meth:`~agen.athrow` is called to start the generator, the generator exits when the awaitable runs (that is, subsequent results from :meth:`~agen.__anext__` will raise :exc:`StopAsyncIteration` when run) and the thrown exception is propagated to the awaitable's caller.",
+    "previous": null,
+    "proposal": "När :meth:`~agen.athrow` anropas för att starta generatorn avslutas den när det inväntningsbara objektet körs. Efterföljande resultat från :meth:`~agen.__anext__` reser då :exc:`StopAsyncIteration` när de körs, och det kastade undantaget fortplantas till den som anropar objektet.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:50888dcc197110a1e61e96a58750beda:l:sv",
+    "source": "For backwards compatibility, however, the second signature is supported. An exception instance is created from three arguments in the same way as in :meth:`generator.throw`.",
+    "previous": null,
+    "proposal": "För bakåtkompatibilitet stöds dock den andra signaturen. En undantagsinstans skapas från tre argument på samma sätt som i :meth:`generator.throw`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:006bfd983607f3eb5fcd35d02407c55d:l:sv",
+    "source": "Returns an awaitable that when run will throw a :exc:`GeneratorExit` into the underlying asynchronous generator function at the point where it is currently suspended (equivalent to calling ``athrow(GeneratorExit)``).",
+    "previous": null,
+    "proposal": "Returnerar ett inväntningsbart objekt som när det körs kastar :exc:`GeneratorExit` in i den underliggande asynkrona generatorfunktionen där den för närvarande är pausad. Det motsvarar anropet ``athrow(GeneratorExit)``.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]
