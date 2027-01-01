@@ -1,0 +1,7 @@
+{
+  "http": 202,
+  "verified": [
+    "    use Locale::Po4a::Po;\n    my $pofile=Locale::Po4a::Po->new();\n\n    # Read PO file\n    $pofile->read('file.po');\n\n    # Add an entry\n    $pofile->push('msgid' => 'Hello', 'msgstr' => 'bonjour',\n                  'flags' => \"wrap\", 'reference'=>'file.c:46');\n\n    # Extract a translation\n    $pofile->gettext(\"Hello\"); # returns 'bonjour'\n\n    # Write back to a file\n    $pofile->write('otherfile.po');",
+    "    use Locale::Po4a::Pod;\n    my $parser = Locale::Po4a::Pod->new();\n\n    # Read POD from STDIN and write to STDOUT.\n    $parser->parse_from_filehandle;\n\n    # Read POD from file.pod and write to file.txt.\n    $parser->parse_from_file ('file.pod', 'file.txt');"
+  ]
+}

@@ -1,0 +1,23 @@
+    use Locale::Po4a::Po;
+    my $pofile=Locale::Po4a::Po->new();
+
+    # Läs PO-filen
+    $pofile->read('file.po');
+
+    # Lägg till en post
+    $pofile->push('msgid' => 'Hello', 'msgstr' => 'bonjour',
+                  'flags' => "wrap", 'reference'=>'file.c:46');
+
+    # Hämta en översättning
+    $pofile->gettext("Hello"); # returnerar 'bonjour'
+
+    # Skriv tillbaka till en fil
+    $pofile->write('otherfile.po');
+    use Locale::Po4a::Pod;
+    my $parser = Locale::Po4a::Pod->new();
+
+    # Läs POD från STDIN och skriv till STDOUT.
+    $parser->parse_from_filehandle;
+
+    # Läs POD från file.pod och skriv till file.txt.
+    $parser->parse_from_file ('file.pod', 'file.txt');
