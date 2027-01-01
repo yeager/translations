@@ -77,3 +77,7 @@ The matrix-followup.json review records 66 corrections to mathematical diagnosti
 ## Solver terminology follow-up
 
 The solver-followup.json review records 48 further corrections to numerical solver, integration and tolerance messages. All named review tools were rerun. The catalog retains 109 lint warnings and 4,057 unique machine drafts requiring semantic review. No Weblate submission was made.
+
+## File and filesystem follow-up
+
+The file-followup.json review records 81 corrections to file operations, application packaging, UI labels and code examples. Code options such as -file and -string are preserved. Full-catalog lint now reports 112 warnings and no errors. Format sequence and numeric literal checks passed. The catalog still contains 3,976 unique machine drafts requiring semantic review and has not been submitted to Weblate.
