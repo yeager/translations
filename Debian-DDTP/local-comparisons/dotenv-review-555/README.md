@@ -1,0 +1,1 @@
+Advisory python3-dotenv correction based on a local snapshot. Restores development and production context in the title and corrects the paragraph structure. Five QA tools ran with zero lint errors or warnings. Live source and ownership require verification before submission.
