@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:a2a2c752ee4824a873f16520a65dae73:l:sv",
+    "source": "If *len* is greater than zero, the returned list object's items are set to ``NULL``. Thus you cannot use abstract API functions such as :c:func:`PySequence_SetItem` or expose the object to Python code before setting all items to a real object with :c:func:`PyList_SetItem` or :c:func:`PyList_SET_ITEM()`. The following APIs are safe APIs before the list is fully initialized: :c:func:`PyList_SetItem()` and :c:func:`PyList_SET_ITEM()`.",
+    "previous": "Om *len* är större än noll, sätts det returnerade listobjektets objekt till ``NULL``. Du kan alltså inte använda abstrakta API-funktioner som :c:func:`PySequence_SetItem` eller exponera objektet för Python-kod innan du har satt alla objekt till ett verkligt objekt med :c:func:`PyList_SetItem` eller :c:func:`PyList_SET_ITEM()`. Följande API:er är säkra API:er innan listan är helt initialiserad: :c:func:`PyList_SetItem()` och :c:func:`PyList_SET_ITEM()`.",
+    "proposal": "Om *len* är större än noll, sätts det returnerade listobjektets element till ``NULL``. Du kan alltså inte använda abstrakta API-funktioner som :c:func:`PySequence_SetItem` eller exponera objektet för Python-kod innan du har gett alla element verkliga objekt som värden med :c:func:`PyList_SetItem` eller :c:func:`PyList_SET_ITEM()`. Följande API:er är säkra API:er innan listan är helt initialiserad: :c:func:`PyList_SetItem()` och :c:func:`PyList_SET_ITEM()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:56e7fc79fe8d4e4a0e997cd8f6f001c8:l:sv",
+    "source": "Return the length of the list object in *list*; this is equivalent to ``len(list)`` on a list object.",
+    "previous": "Returnerar längden på listobjektet i *list*; detta är likvärdigt med ``len(list)`` på ett listobjekt.",
+    "proposal": "Returnerar längden på listobjektet som *list* pekar på; detta är likvärdigt med ``len(list)`` på ett listobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:e7b3dab5950fc34b820cbd284950f828:l:sv",
+    "source": "Similar to :c:func:`PyList_Size`, but without error checking.",
+    "previous": "Liknar :c:func:`PyList_Size`, men utan felkontroll.",
+    "proposal": "Liknar :c:func:`PyList_Size`, men utan felkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:1f3287bd730e6a481ac81d914672e88b:l:sv",
+    "source": "Return the object at position *index* in the list pointed to by *list*.  The position must be non-negative; indexing from the end of the list is not supported.  If *index* is out of bounds (:code:`<0 or >=len(list)`), return ``NULL`` and set an :exc:`IndexError` exception.",
+    "previous": "Returnerar objektet på position *index* i listan som pekas ut av *list*.  Positionen måste vara icke-negativ; indexering från slutet av listan stöds inte.  Om *index* är utanför gränserna (:code:`<0 or >=len(list)`), returneras ``NULL`` och ett :exc:`IndexError` undantag anges.",
+    "proposal": "Returnerar objektet på position *index* i listan som pekas ut av *list*.  Positionen måste vara icke-negativ; indexering från slutet av listan stöds inte.  Om *index* är utanför gränserna (:code:`<0 or >=len(list)`), returneras ``NULL`` och ett :exc:`IndexError`-undantag anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:009be390a9fff031ecb26451db987453:l:sv",
+    "source": "Like :c:func:`PyList_GetItemRef`, but returns a :term:`borrowed reference` instead of a :term:`strong reference`.",
+    "previous": "Som :c:func:`PyList_GetItemRef`, men returnerar en :term:`lånad referens` istället för en :term:`strong reference`.",
+    "proposal": "Som :c:func:`PyList_GetItemRef`, men returnerar en :term:`lånad referens` i stället för en :term:`strong reference`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:1b1407e0429e1e6aecf8266640dc0ccf:l:sv",
+    "source": "Similar to :c:func:`PyList_GetItem`, but without error checking.",
+    "previous": "Liknar :c:func:`PyList_GetItem`, men utan felkontroll.",
+    "proposal": "Liknar :c:func:`PyList_GetItem`, men utan felkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:2dcb80a839228cc7a81d5677ffb0e1f3:l:sv",
+    "source": "Set the item at index *index* in list to *item*.  Return ``0`` on success. If *index* is out of bounds, return ``-1`` and set an :exc:`IndexError` exception.",
+    "previous": "Ställ in objektet på index *index* i listan till *item*.  Returnera ``0`` vid framgång. Om *index* är utanför gränserna, returneras ``\\-1`` och ett :exc:`IndexError` undantag anges.",
+    "proposal": "Ställ in objektet på index *index* i listan till *item*.  Returnera ``0`` vid framgång. Om *index* är utanför gränserna, returneras ``-1`` och ett :exc:`IndexError`-undantag anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:af23938d1f496c563f5bf062c415ddbb:l:sv",
+    "source": "Macro form of :c:func:`PyList_SetItem` without error checking. This is normally only used to fill in new lists where there is no previous content.",
+    "previous": "Makroform av :c:func:`PyList_SetItem` utan felkontroll. Detta används normalt bara för att fylla i nya listor där det inte finns något tidigare innehåll.",
+    "proposal": "Makroform av :c:func:`PyList_SetItem` utan felkontroll. Detta används normalt bara för att fylla i nya listor där det inte finns något tidigare innehåll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:e58cf0673244408d0ada4191c6f6ad73:l:sv",
+    "source": "Bounds checking is performed as an assertion if Python is built in :ref:`debug mode <debug-build>` or :option:`with assertions <--with-assertions>`.",
+    "previous": "Gränskontroll utförs som ett påstående om Python är byggt i :ref:`debugläge <debug-build>` eller :option:`med påstående <--with-assertions>`.",
+    "proposal": "Gränskontroll utförs med en assert-sats om Python är byggt i :ref:`debugläge <debug-build>` eller :option:`med aktiverade assert-satser <--with-assertions>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:c56493fcce5972a4003c6a2ed66c2312:l:sv",
+    "source": "Insert the item *item* into list *list* in front of index *index*.  Return ``0`` if successful; return ``-1`` and set an exception if unsuccessful. Analogous to ``list.insert(index, item)``.",
+    "previous": "Infoga objektet *item* i listan *list* framför index *index*.  Returnerar ``0`` om det lyckas; returnerar ``\\-1`` och sätter ett undantag om det inte lyckas. Analogt med ``list.insert(index, item)``.",
+    "proposal": "Infoga objektet *item* i listan *list* framför index *index*.  Returnerar ``0`` om det lyckas. Returnera ``-1`` och sätter ett undantag om det inte lyckas. Analogt med ``list.insert(index, item)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:3095182fecb8de607292aeceb3ec8461:l:sv",
+    "source": "Append the object *item* at the end of list *list*. Return ``0`` if successful; return ``-1`` and set an exception if unsuccessful.  Analogous to ``list.append(item)``.",
+    "previous": "Lägg till objektet *item* i slutet av listan *list*. Returnerar ``0`` om det lyckas; returnerar ``\\-1`` och sätter ett undantag om det inte lyckas.  Analogt med ``list.append(item)``.",
+    "proposal": "Lägg till objektet *item* i slutet av listan *list*. Returnera ``0`` om det lyckas. Returnera ``-1`` och sätter ett undantag om det inte lyckas.  Analogt med ``list.append(item)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:3764ac7cb369537fe79150c7185f16fe:l:sv",
+    "source": "Return a list of the objects in *list* containing the objects *between* *low* and *high*.  Return ``NULL`` and set an exception if unsuccessful.  Analogous to ``list[low:high]``.  Indexing from the end of the list is not supported.",
+    "previous": "Returnerar en lista över objekten i *list* som innehåller objekten *mellan* *low* och *high*.  Returnerar ``NULL`` och anger ett undantag om det inte lyckas.  Analogt med ``list[low:high]``.  Indexering från slutet av listan stöds inte.",
+    "proposal": "Returnerar en lista över objekten i *list* som innehåller objekten *mellan* *low* och *high*.  Returnerar ``NULL`` och anger ett undantag om det inte lyckas.  Analogt med ``list[low:high]``.  Indexering från slutet av listan stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:2d2b425e40c7d91584366ea103ff1e18:l:sv",
+    "source": "Set the slice of *list* between *low* and *high* to the contents of *itemlist*.  Analogous to ``list[low:high] = itemlist``. The *itemlist* may be ``NULL``, indicating the assignment of an empty list (slice deletion). Return ``0`` on success, ``-1`` on failure.  Indexing from the end of the list is not supported.",
+    "previous": "Ställ in delen av *list* mellan *low* och *high* till innehållet i *itemlist*.  Analogt med ``list[low:high] = itemlist``. *itemlist* kan vara ``NULL``, vilket indikerar tilldelning av en tom lista (deletion). Returnerar ``0`` vid framgång, ``\\-1`` vid misslyckande.  Indexering från slutet av listan stöds inte.",
+    "proposal": "Ställ in delen av *list* mellan *low* och *high* till innehållet i *itemlist*.  Analogt med ``list[low:high] = itemlist``. *itemlist* kan vara ``NULL``, vilket indikerar tilldelning av en tom lista (borttagning av delsekvensen). Returnerar ``0`` vid framgång, ``-1`` vid misslyckande.  Indexering från slutet av listan stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:6c4cc93216e9f0636b14a18be41c58fc:l:sv",
+    "source": "Extend *list* with the contents of *iterable*.  This is the same as ``PyList_SetSlice(list, PY_SSIZE_T_MAX, PY_SSIZE_T_MAX, iterable)`` and analogous to ``list.extend(iterable)`` or ``list += iterable``.",
+    "previous": "Utökar *list* med innehållet i *iterable*.  Detta är samma sak som ``PyList_SetSlice(list, PY_SSIZE_T_MAX, PY_SSIZE_T_MAX, iterable)`` och analogt med ``list.extend(iterable)`` eller ``list += iterable``.",
+    "proposal": "Utökar *list* med innehållet i *iterable*.  Detta är samma sak som ``PyList_SetSlice(list, PY_SSIZE_T_MAX, PY_SSIZE_T_MAX, iterable)`` och analogt med ``list.extend(iterable)`` eller ``list += iterable``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:88cbe4c3d8487e83d071d54bf6a35a78:l:sv",
+    "source": "Raise an exception and return ``-1`` if *list* is not a :class:`list` object. Return 0 on success.",
+    "previous": "Utlös ett undantag och returnera ``\\-1`` om *list* inte är ett :class:`list`\\-objekt. Returnerar 0 vid framgång.",
+    "proposal": "Utlös ett undantag och returnera ``-1`` om *list* inte är ett :class:`list`-objekt. Returnerar 0 vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:189b3633428baa157bd56b6629ad3f4a:l:sv",
+    "source": "Remove all items from *list*.  This is the same as ``PyList_SetSlice(list, 0, PY_SSIZE_T_MAX, NULL)`` and analogous to ``list.clear()`` or ``del list[:]``.",
+    "previous": "Tar bort alla objekt från *list*.  Detta är samma sak som ``PyList_SetSlice(list, 0, PY_SSIZE_T_MAX, NULL)`` och analogt med ``list.clear()`` eller ``del list[:]``.",
+    "proposal": "Tar bort alla objekt från *list*.  Detta är samma sak som ``PyList_SetSlice(list, 0, PY_SSIZE_T_MAX, NULL)`` och analogt med ``list.clear()`` eller ``del list[:]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:80c752bce1de95691ce00144262157fe:l:sv",
+    "source": "Raise an exception and return ``-1`` if *list* is not a :class:`list` object.  Return 0 on success.",
+    "previous": "Utlös ett undantag och returnera ``\\-1`` om *list* inte är ett :class:`list`\\-objekt.  Returnerar 0 vid framgång.",
+    "proposal": "Utlös ett undantag och returnera ``-1`` om *list* inte är ett :class:`list`-objekt.  Returnerar 0 vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:b56c810c0f94f335f83f2b66799fc766:l:sv",
+    "source": "Sort the items of *list* in place.  Return ``0`` on success, ``-1`` on failure.  This is equivalent to ``list.sort()``.",
+    "previous": "Sortera objekten i *list* på plats.  Returnerar ``0`` vid framgång, ``\\-1`` vid misslyckande.  Detta är likvärdigt med ``list.sort()``.",
+    "proposal": "Sortera objekten i *list* på plats.  Returnerar ``0`` vid framgång, ``-1`` vid misslyckande.  Detta är likvärdigt med ``list.sort()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:b0e45b19db20b48d8079fa78502e3fcb:l:sv",
+    "source": "Reverse the items of *list* in place.  Return ``0`` on success, ``-1`` on failure.  This is the equivalent of ``list.reverse()``.",
+    "previous": "Omvända objekten i *list* på plats.  Returnerar ``0`` vid framgång, ``\\-1`` vid misslyckande.  Detta är motsvarigheten till ``list.reverse()``.",
+    "proposal": "Vänd på objekten i *list* på plats.  Returnerar ``0`` vid framgång, ``-1`` vid misslyckande.  Detta är motsvarigheten till ``list.reverse()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
