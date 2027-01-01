@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:bc1e7adab605a09a16c7849d90a8e3a9:l:sv",
+    "source": "If *length* is ``NULL``, the bytes object may not contain embedded null bytes; if it does, the function returns ``-1`` and a :exc:`ValueError` is raised.",
+    "previous": "Om *length* är ``NULL`` får bytesobjektet inte innehålla inbäddade nullbytes; om det gör det returnerar funktionen ``-1`` och ett :exc:`ValueError`` uppstår.",
+    "proposal": "Om *length* är ``NULL`` får bytesobjektet inte innehålla inbäddade NUL-byte; om det gör det returnerar funktionen ``-1`` och ett :exc:`ValueError`` uppstår.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:c0813b6572794c1e4e171e344b486c6f:l:sv",
+    "source": "The buffer refers to an internal buffer of *obj*, which includes an additional null byte at the end (not counted in *length*).  The data must not be modified in any way, unless the object was just created using ``PyBytes_FromStringAndSize(NULL, size)``.  It must not be deallocated.  If *obj* is not a bytes object at all, :c:func:`PyBytes_AsStringAndSize` returns ``-1`` and raises :exc:`TypeError`.",
+    "previous": "Bufferten hänvisar till en intern buffert i *obj*, som innehåller en extra null-byte i slutet (räknas inte in i *length*).  Data får inte ändras på något sätt, såvida inte objektet precis skapades med ``PyBytes_FromStringAndSize(NULL, size)``.  Det får inte deallokeras.  Om *obj* inte alls är ett bytesobjekt, returnerar :c:func:`PyBytes_AsStringAndSize` ``-1`` och ger upphov till :exc:`TypeError`.",
+    "proposal": "Bufferten hänvisar till en intern buffert i *obj*, som innehåller en extra NUL-byte i slutet (räknas inte in i *length*).  Data får inte ändras på något sätt, såvida inte objektet precis skapades med ``PyBytes_FromStringAndSize(NULL, size)``.  Objektet får inte deallokeras.  Om *obj* inte alls är ett bytesobjekt, returnerar :c:func:`PyBytes_AsStringAndSize` ``-1`` och ger upphov till :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:3adec9cf0ccd91e077c9163de9cbdd3a:l:sv",
+    "source": "Previously, :exc:`TypeError` was raised when embedded null bytes were encountered in the bytes object.",
+    "previous": "Tidigare skapades :exc:`TypeError` när inbäddade null-bytes påträffades i bytes-objektet.",
+    "proposal": "Tidigare utlöstes :exc:`TypeError` när inbäddade NUL-byte påträffades i bytesobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:36133b04563c6b76c494425a497c5ac8:l:sv",
+    "source": "Similar to ``sep.join(iterable)`` in Python.",
+    "previous": "Liknar ``sep.join(iterable)`` i Python.",
+    "proposal": "Liknar ``sep.join(iterable)`` i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:11207fb857b6d91d4e14a4954307d13e:l:sv",
+    "source": "*sep* must be Python :class:`bytes` object. (Note that :c:func:`PyUnicode_Join` accepts ``NULL`` separator and treats it as a space, whereas :c:func:`PyBytes_Join` doesn't accept ``NULL`` separator.)",
+    "previous": "*sep* måste vara ett Python :class:`bytes`-objekt. (Observera att :c:func:`PyUnicode_Join` accepterar ``NULL`` separator och behandlar det som ett mellanslag, medan :c:func:`PyBytes_Join` inte accepterar ``NULL`` separator)",
+    "proposal": "*sep* måste vara ett Python :class:`bytes`-objekt. (Observera att :c:func:`PyUnicode_Join` accepterar en ``NULL``-separator och behandlar den som ett mellanslag, medan :c:func:`PyBytes_Join` inte accepterar en ``NULL``-separator.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:582df3540fa25156e6fee44a4d9581d1:l:sv",
+    "source": "*iterable* must be an iterable object yielding objects that implement the :ref:`buffer protocol <bufferobjects>`.",
+    "previous": "*iterable* måste vara ett iterabelt objekt som ger objekt som implementerar :ref:`buffer protocol <bufferobjects>`.",
+    "proposal": "*iterable* måste vara ett iterabelt objekt som ger objekt som implementerar :ref:`buffertprotokollet <bufferobjects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:0292a7e31beb294ed47238847dae3aaf:l:sv",
+    "source": "On success, return a new :class:`bytes` object. On error, set an exception and return ``NULL``.",
+    "previous": "Vid framgång returneras ett nytt :class:`bytes`-objekt. Vid fel, ange ett undantag och returnera ``NULL``.",
+    "proposal": "Vid framgång returneras ett nytt :class:`bytes`-objekt. Vid fel, ange ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:0489b5e4d0bb37bef4e1b49e429093d9:l:sv",
+    "source": "Resize a bytes object. *newsize* will be the new length of the bytes object. You can think of it as creating a new bytes object and destroying the old one, only more efficiently. Pass the address of an existing bytes object as an lvalue (it may be written into), and the new size desired.  On success, *\\*bytes* holds the resized bytes object and ``0`` is returned; the address in *\\*bytes* may differ from its input value.  If the reallocation fails, the original bytes object at *\\*bytes* is deallocated, *\\*bytes* is set to ``NULL``, :exc:`MemoryError` is set, and ``-1`` is returned.",
+    "previous": "Ändra storlek på ett bytes-objekt. *newsize* blir den nya längden på bytesobjektet. Du kan tänka på det som att skapa ett nytt bytes-objekt och förstöra det gamla, fast mer effektivt. Skicka adressen till ett befintligt bytes-objekt som ett l-värde (det kan skrivas in i det) och den nya önskade storleken.  Vid framgång innehåller *\\*bytes* det storleksförändrade bytesobjektet och ``0`` returneras; adressen i *\\*bytes* kan skilja sig från dess ingångsvärde.  Om omallokeringen misslyckas, avallokeras det ursprungliga bytesobjektet i *\\*bytes*, *\\*bytes* sätts till ``NULL``, :exc:`MemoryError` sätts och ``-1`` returneras.",
+    "proposal": "Ändra storlek på ett bytesobjekt. *newsize* blir den nya längden på bytesobjektet. Du kan tänka på det som att skapa ett nytt bytesobjekt och förstöra det gamla, fast mer effektivt. Skicka adressen till ett befintligt bytesobjekt som ett l-värde (det kan skrivas in i det) och den nya önskade storleken.  Vid framgång innehåller *\\*bytes* det storleksförändrade bytesobjektet och ``0`` returneras; adressen i *\\*bytes* kan skilja sig från dess ingångsvärde.  Om omallokeringen misslyckas, avallokeras det ursprungliga bytesobjektet i *\\*bytes*, *\\*bytes* sätts till ``NULL``, :exc:`MemoryError` sätts och ``-1`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:2f7c992152917cce19d4aea186072225:l:sv",
+    "source": "On error, set an exception and return ``NULL``.",
+    "previous": "Vid fel, sätt ett undantag och returnera ``NULL``.",
+    "proposal": "Vid fel, sätt ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:4e99f09907515a187df97af80b1a88c8:l:sv",
+    "source": "High-level API",
+    "previous": "API på hög nivå",
+    "proposal": "API på hög nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:be933e3a6bb865cbb38bcf1c2b06614f:l:sv",
+    "source": "Low-level API",
+    "previous": "API på låg nivå",
+    "proposal": "API på låg nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:4aaadc9f95667f25180d0ef8f8f8e936:l:sv",
+    "source": "bytes",
+    "previous": "byte",
+    "proposal": "byte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:ece191972169a7980adea6fbfaf12085:l:sv",
+    "source": "Call Protocol",
+    "previous": "Anropsprotokoll",
+    "proposal": "Anropsprotokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:4b03f173a76fc3192987a537fdbf9399:l:sv",
+    "source": "The *tp_call* Protocol",
+    "previous": "Protokollet *tp_call",
+    "proposal": "Protokollet *tp_call*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:9da17d8cfe88bead427c34e58007f930:l:sv",
+    "source": "Instances of classes that set :c:member:`~PyTypeObject.tp_call` are callable. The signature of the slot is::",
+    "previous": "Instanser av klasser som sätter :c:member:`~PyTypeObject.tp_call` är anropsbara. Signaturen för denna slot är::",
+    "proposal": "Instanser av klasser som sätter :c:member:`~PyTypeObject.tp_call` är anropsbara. Signaturen för denna slot är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:94fb8b4ffaa095f46d91b6e690690eec:l:sv",
+    "source": "A call is made using a tuple for the positional arguments and a dict for the keyword arguments, similarly to ``callable(*args, **kwargs)`` in Python code. *args* must be non-NULL (use an empty tuple if there are no arguments) but *kwargs* may be *NULL* if there are no keyword arguments.",
+    "previous": "Ett anrop görs med hjälp av en tuple för de positionella argumenten och en dict för nyckelordsargumenten, på samma sätt som ``callable(*args, **kwargs)`` i Python-kod. *args* måste vara icke-NULL (använd en tom tupel om det inte finns några argument) men *kwargs* kan vara *NULL* om det inte finns några nyckelordsargument.",
+    "proposal": "Ett anrop görs med hjälp av en tupel för de positionella argumenten och en dict för nyckelordsargumenten, på samma sätt som ``callable(*args, **kwargs)`` i Pythonkod. *args* måste vara icke-NULL (använd en tom tupel om det inte finns några argument) men *kwargs* kan vara *NULL* om det inte finns några nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:035b6f9b9c653e80a3160ae06db02147:l:sv",
+    "source": "This convention is not only used by *tp_call*: :c:member:`~PyTypeObject.tp_new` and :c:member:`~PyTypeObject.tp_init` also pass arguments this way.",
+    "previous": "Denna konvention används inte bara av *tp_call*: :c:member:`~PyTypeObject.tp_new` och :c:member:`~PyTypeObject.tp_init` skickar också argument på detta sätt.",
+    "proposal": "Denna konvention används inte bara av *tp_call*: :c:member:`~PyTypeObject.tp_new` och :c:member:`~PyTypeObject.tp_init` skickar också argument på detta sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:d41726bbccddd5bdd3c01566982c4c5b:l:sv",
+    "source": "To call an object, use :c:func:`PyObject_Call` or another :ref:`call API <capi-call>`.",
+    "previous": "För att anropa ett objekt använder du :c:func:`PyObject_Call` eller en annan :ref:`call API <capi-call>`.",
+    "proposal": "För att anropa ett objekt använder du :c:func:`PyObject_Call` eller en annan :ref:`anrops-API <capi-call>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--call:s:eb9b54590e7b94efcd6dff0b1a9a0b06:l:sv",
+    "source": "The Vectorcall Protocol",
+    "previous": "Vectorcall-protokollet",
+    "proposal": "Vectorcall-protokollet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
