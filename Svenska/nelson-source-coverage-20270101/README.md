@@ -33,3 +33,5 @@ The type-name follow-up corrected 47 messages in which the code types double and
 The mathematical-real follow-up reviewed 79 messages. The revisions use reell for mathematical values and correct additional mistranslations of variable names, points and numeric types. See real-review.json and real-translations.txt. The catalog passes protected-token checks; lint reports 0 errors and 116 warnings.
 
 The lint follow-up corrected 17 messages, including numeric ranges, decimal precision, UI labels and technical terminology. See lint-followup.json. The rebuilt catalog passes format checks and has 0 lint errors and 104 warnings. Semantic review remains incomplete.
+
+The scalar follow-up corrected 45 occurrences of the mistranslated mathematical term scalar and three application-related labels. See scalar-review.json and scalar-followup.json. Semantic review remains incomplete.
