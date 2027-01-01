@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b2f50ff9d3e4c3c225854eb3efa7e971:l:sv",
+    "source": "Some rules:",
+    "previous": "Vissa regler:",
+    "proposal": "Vissa regler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b66185c4402314da8c61adda8ed82fa7:l:sv",
+    "source": "When subclassing :class:`Enum`, mix-in types must appear before the :class:`Enum` class itself in the sequence of bases, as in the :class:`IntEnum` example above.",
+    "previous": "Vid subklassning av :class:`Enum` måste mix-in-typer visas före själva :class:`Enum`\\-klassen i bassekvensen, som i exemplet med :class:`IntEnum` ovan.",
+    "proposal": "När du skapar en underklass till :class:`Enum` måste mixintyperna stå före själva klassen :class:`Enum` i listan över basklasser, som i exemplet med :class:`IntEnum` ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:dacd873be53cad1a669993f0a94d6648:l:sv",
+    "source": "Mix-in types must be subclassable. For example, :class:`bool` and :class:`range` are not subclassable and will throw an error during Enum creation if used as the mix-in type.",
+    "previous": "Mix-in-typer måste vara underklassbara. Till exempel är :class:`bool` och :class:`range` inte underklassbara och kommer att ge ett felmeddelande under skapandet av Enum om de används som mix-in-typ.",
+    "proposal": "Det måste gå att skapa underklasser till mixintyperna. Till exempel går det inte att skapa underklasser till :class:`bool` eller :class:`range`. Om du använder någon av dem som mixintyp uppstår ett fel när uppräkningen skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:44e1efb146e179d70a81fe19010f08c7:l:sv",
+    "source": "While :class:`Enum` can have members of any type, once you mix in an additional type, all the members must have values of that type, e.g. :class:`int` above.  This restriction does not apply to mix-ins which only add methods and don't specify another type.",
+    "previous": "Medan :class:`Enum` kan ha medlemmar av vilken typ som helst, måste alla medlemmar ha värden av den typen när du blandar in en ytterligare typ, t.ex. :class:`int` ovan.  Denna begränsning gäller inte för mix-ins som bara lägger till metoder och inte anger någon annan typ.",
+    "proposal": "Medan :class:`Enum` kan ha medlemmar av vilken typ som helst, måste alla medlemmar ha värden av den typen när du blandar in en ytterligare typ, t.ex. :class:`int` ovan.  Denna begränsning gäller inte för mix-ins som bara lägger till metoder och inte anger någon annan typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:bfa8a86e9b80a5e85e25f855fc9ff02b:l:sv",
+    "source": "When another data type is mixed in, the :attr:`~Enum.value` attribute is *not the same* as the enum member itself, although it is equivalent and will compare equal.",
+    "previous": "När en annan datatyp blandas in är attributet :attr:`~Enum.value` *inte detsamma* som enum-medlemmen i sig, även om det är likvärdigt och kommer att jämföras lika.",
+    "proposal": "När du blandar in en annan datatyp är attributet :attr:`~Enum.value` *inte samma objekt* som medlemmen i uppräkningen, även om värdena är likvärdiga och jämförs som lika.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:0e170a8f3c75d40c1acbbe1a14e78fc1:l:sv",
+    "source": "A ``data type`` is a mixin that defines :meth:`~object.__new__`, or a :class:`~dataclasses.dataclass`",
+    "previous": "En \"datatyp\" är en mixin som definierar :meth:`~object.__new__`, eller en :class:`~dataclasses.dataclass`",
+    "proposal": "En \"datatyp\" är en mixin som definierar :meth:`~object.__new__`, eller en :class:`~dataclasses.dataclass`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b3241fe9db76ff684e97dc2f7a37b129:l:sv",
+    "source": ":ref:`Formatted string literals <f-strings>`, :meth:`str.format`, and :func:`format` will use the enum's :meth:`~object.__str__` method.",
+    "previous": ":ref:`Formaterade stränglitteraler <f-strings>`, :meth:`str.format`, och :func:`format` kommer att använda enumets :meth:`~object.__str__` metod.",
+    "proposal": ":ref:`Formaterade stränglitteraler <f-strings>`, :meth:`str.format`, och :func:`format` kommer att använda enumets :meth:`~object.__str__` metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:af5932660793944edc90d40e5b413842:l:sv",
+    "source": "Because :class:`IntEnum`, :class:`IntFlag`, and :class:`StrEnum` are designed to be drop-in replacements for existing constants, their :meth:`~object.__str__` method has been reset to their data types' :meth:`~object.__str__` method.",
+    "previous": "Eftersom :class:`IntEnum`, :class:`IntFlag` och :class:`StrEnum` är utformade för att ersätta befintliga konstanter har deras :meth:`~object.__str__`\\-metod återställts till deras datatypers :meth:`~object.__str__`\\-metod.",
+    "proposal": "Eftersom :class:`IntEnum`, :class:`IntFlag` och :class:`StrEnum` är utformade för att ersätta befintliga konstanter har deras :meth:`~object.__str__`\\-metod återställts till deras datatypers :meth:`~object.__str__`\\-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:8f44cabb3cfd52891b75e657b15bd6cb:l:sv",
+    "source": "When to use :meth:`~object.__new__` vs. :meth:`~object.__init__`",
+    "previous": "När ska man använda :meth:`~object.__new__` vs. :meth:`~object.__init__`",
+    "proposal": "När ska man använda :meth:`~object.__new__` vs. :meth:`~object.__init__`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:994395d5000bb4ea58ac479a42c384b1:l:sv",
+    "source": ":meth:`~object.__new__` must be used whenever you want to customize the actual value of the :class:`Enum` member.  Any other modifications may go in either :meth:`~object.__new__` or :meth:`~object.__init__`, with :meth:`~object.__init__` being preferred.",
+    "previous": ":meth:`~object.__new__` måste användas när du vill anpassa det faktiska värdet för medlemmen :class:`Enum`.  Alla andra ändringar kan göras i antingen :meth:`~object.__new__` eller :meth:`~object.__init__`, där :meth:`~object.__init__` är att föredra.",
+    "proposal": ":meth:`~object.__new__` måste användas när du vill anpassa det faktiska värdet för medlemmen :class:`Enum`.  Alla andra ändringar kan göras i antingen :meth:`~object.__new__` eller :meth:`~object.__init__`, där :meth:`~object.__init__` är att föredra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:d28db4eadd307a5f95bda89b1af97f81:l:sv",
+    "source": "For example, if you want to pass several items to the constructor, but only want one of them to be the value::",
+    "previous": "Om du t.ex. vill skicka flera objekt till konstruktören, men bara vill att ett av dem ska vara värdet::",
+    "proposal": "Om du t.ex. vill skicka flera objekt till konstruktören, men bara vill att ett av dem ska vara värdet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5479cc136a2cbe9430b96c8cadc2183c:l:sv",
+    "source": ">>> class Coordinate(bytes, Enum):\n...     \"\"\"\n...     Coordinate with binary codes that can be indexed by the int code.\n...     \"\"\"\n...     def __new__(cls, value, label, unit):\n...         obj = bytes.__new__(cls, [value])\n...         obj._value_ = value\n...         obj.label = label\n...         obj.unit = unit\n...         return obj\n...     PX = (0, 'P.X', 'km')\n...     PY = (1, 'P.Y', 'km')\n...     VX = (2, 'V.X', 'km/s')\n...     VY = (3, 'V.Y', 'km/s')\n...\n\n>>> print(Coordinate['PY'])\nCoordinate.PY\n\n>>> print(Coordinate(3))\nCoordinate.VY",
+    "previous": ">>> class Coordinate(bytes, Enum):\n...     \"\"\"\n...     Coordinate with binary codes that can be indexed by the int code.\n...     \"\"\"\n...     def __new__(cls, value, label, unit):\n...         obj = bytes.__new__(cls, [value])\n...         obj._value_ = value\n...         obj.label = label\n...         obj.unit = unit\n...         return obj\n...     PX = (0, 'P.X', 'km')\n...     PY = (1, 'P.Y', 'km')\n...     VX = (2, 'V.X', 'km/s')\n...     VY = (3, 'V.Y', 'km/s')\n...\n\n>>> print(Coordinate['PY'])\nCoordinate.PY\n\n>>> print(Coordinate(3))\nCoordinate.VY",
+    "proposal": ">>> class Coordinate(bytes, Enum):\n...     \"\"\"\n...     Coordinate with binary codes that can be indexed by the int code.\n...     \"\"\"\n...     def __new__(cls, value, label, unit):\n...         obj = bytes.__new__(cls, [value])\n...         obj._value_ = value\n...         obj.label = label\n...         obj.unit = unit\n...         return obj\n...     PX = (0, 'P.X', 'km')\n...     PY = (1, 'P.Y', 'km')\n...     VX = (2, 'V.X', 'km/s')\n...     VY = (3, 'V.Y', 'km/s')\n...\n\n>>> print(Coordinate['PY'])\nCoordinate.PY\n\n>>> print(Coordinate(3))\nCoordinate.VY",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e146d17d7459d17f35fcc38657310c97:l:sv",
+    "source": "*Do not* call ``super().__new__()``, as the lookup-only ``__new__`` is the one that is found; instead, use the data type directly.",
+    "previous": "Anropa *inte* ``super().__new__()``, eftersom det är ``__new__`` som bara hittas vid uppslagning; använd i stället datatypen direkt.",
+    "proposal": "Anropa *inte* ``super().__new__()``, eftersom det är ``__new__`` som bara hittas vid uppslagning; använd i stället datatypen direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ffddb20c421b90f56ed5689eb4e082ec:l:sv",
+    "source": "Finer Points",
+    "previous": "Finare punkter",
+    "proposal": "Ytterligare detaljer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4e650540dd71fb7f9c4d247e2e4f13c5:l:sv",
+    "source": "_Private__names",
+    "previous": "_Private__names",
+    "proposal": "_Private__names",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:2ea081230c4bc1398c1b8b58558f2f8c:l:sv",
+    "source": ":ref:`Private names <private-name-mangling>` are not converted to enum members, but remain normal attributes.",
+    "previous": ":ref:`Privata namn <private-name-mangling>` konverteras inte till enum-medlemmar, utan förblir normala attribut.",
+    "proposal": ":ref:`Privata namn <private-name-mangling>` konverteras inte till enum-medlemmar, utan förblir normala attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:3ae57d121a66a03d4ddb2c9d493bcbae:l:sv",
+    "source": "``Enum`` member type",
+    "previous": "``Enum`` medlemstyp",
+    "proposal": "``Enum`` medlemstyp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:55b9b31a3d728547810d3d636fdbfaed:l:sv",
+    "source": "Enum members are instances of their enum class, and are normally accessed as ``EnumClass.member``.  In certain situations, such as writing custom enum behavior, being able to access one member directly from another is useful, and is supported; however, in order to avoid name clashes between member names and attributes/methods from mixed-in classes, upper-case names are strongly recommended.",
+    "previous": "Enum-medlemmar är instanser av sin enum-klass och nås normalt som ``EnumClass.member``.  I vissa situationer, t.ex. när man skriver ett anpassat enum-beteende, är det användbart att kunna komma åt en medlem direkt från en annan, och detta stöds; för att undvika namnkrockar mellan medlemsnamn och attribut/metoder från blandade klasser rekommenderas dock starkt versaler.",
+    "proposal": "Medlemmar i en uppräkning är instanser av dess klass och nås normalt som ``EnumClass.member``. I vissa situationer, till exempel när du skriver ett eget beteende för en uppräkning, är det användbart att kunna nå en medlem direkt från en annan. Det stöds, men för att undvika namnkrockar mellan medlemsnamn och attribut eller metoder från inblandade klasser rekommenderas starkt namn med versaler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:d400da39a75b81558ed5d0167bd8cdfc:l:sv",
+    "source": "Creating members that are mixed with other data types",
+    "previous": "Skapa medlemmar som blandas med andra datatyper",
+    "proposal": "Skapa medlemmar som blandas med andra datatyper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:35c8320cd82ea752c7ed67cb9302ad28:l:sv",
+    "source": "When subclassing other data types, such as :class:`int` or :class:`str`, with an :class:`Enum`, all values after the ``=`` are passed to that data type's constructor.  For example::",
+    "previous": "När man subklassar andra datatyper, t.ex. :class:`int` eller :class:`str`, med :class:`Enum`, skickas alla värden efter ``=`` till datatypens konstruktör.  Till exempel::",
+    "proposal": "När man subklassar andra datatyper, t.ex. :class:`int` eller :class:`str`, med :class:`Enum`, skickas alla värden efter ``=`` till datatypens konstruktör.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
