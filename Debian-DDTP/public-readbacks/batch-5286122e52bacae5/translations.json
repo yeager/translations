@@ -1,0 +1,21 @@
+[
+  {
+    "identity_sha256": "dc16de7fe69eb11c5c263843a5679b082fc4ec1af54f5f8cef24e59532fed204",
+    "translation": {
+      "package": "conmon",
+      "original_short": "OCI container runtime monitor",
+      "original_long": "Conmon is a monitoring program and communication tool between a container\n manager (like podman or CRI-O) and an OCI runtime (like runc or crun) for a\n single container.\n .\n Upon being launched, it double-forks to daemonize and detach from the parent\n that launched it. It then launches the runtime as its child. This allows\n managing processes to die in the foreground, but still be able to watch over\n and connect to the child process (the container).\n .\n While the container runs, conmon does two things:\n .\n - Provides a socket for attaching to the container, holding open the\n   container's standard streams and forwarding them over the socket.\n - Writes the contents of the container's streams to a log file (or to the\n   systemd journal) so they can be read after the container's death.\n .\n Finally, upon the containers death, conmon will record its exit time and code\n to be read by the managing programs.\n .\n Written in C and designed to have a low memory footprint, conmon is intended to\n be run by a container managing library. Essentially, conmon is the smallest\n daemon a container can have.",
+      "candidate_short": "övervakare för OCI-containrar",
+      "candidate_long": " Conmon är ett övervaknings- och kommunikationsprogram mellan en\n containerhanterare (som podman eller CRI-O) och en OCI-körmiljö (som runc\n eller crun) för en enskild container.\n .\n När det startas gör det en dubbel fork för att bli en bakgrundsprocess och\n koppla loss sig från den överordnade processen. Det startar sedan körmiljön\n som en underordnad process. Det gör att hanteringsprocesserna kan avslutas i\n förgrunden medan de fortfarande kan övervaka och ansluta till den underordnade\n processen (containern).\n .\n Medan containern körs gör conmon två saker.\n .\n * Det tillhandahåller ett uttag för anslutning till containern, håller dess\n   standardströmmar öppna och vidarebefordrar dem över uttaget.\n * Det skriver innehållet i containerns strömmar till en loggfil eller till\n   systemds journal, så att de kan läsas efter att containern avslutats.\n .\n När containern avslutas registrerar conmon dess sluttid och returkod så att\n hanteringsprogrammen kan läsa dem.\n .\n Conmon är skrivet i C och utformat för att använda lite minne. Det är avsett\n att köras av ett bibliotek för containerhantering. Det är i huvudsak den\n minsta bakgrundsprocess en container kan ha.",
+      "source_sha256": "8a0cbdef9798fe3f2b8564a821ff75d7b3d46db992cf6bdd8d31a2131332ee0c"
+    },
+    "candidate_sha256": "522c7351463dea9b2d1a2736892515849298fe96f95e4231f289d898c4de635f",
+    "public_readback": {
+      "description_id": 270312,
+      "timestamp_utc": "2027-01-01T23:55:00.929559+00:00",
+      "status": "verified",
+      "difference_kind": "match",
+      "url": "https://ddtp.debian.org/ddt.cgi?desc_id=270312&language=sv"
+    }
+  }
+]
