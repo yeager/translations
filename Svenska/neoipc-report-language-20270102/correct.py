@@ -11,6 +11,9 @@ def call(method,**kw):
  if r.status_code==429:
   cool.write_text(json.dumps({'until':time.time()+int(r.headers.get('Retry-After','3600'))})+'\n')
   raise SystemExit('Rate limited')
+ 
+ if not r.ok:
+  (p/'upload-error.txt').write_text(r.text[:4000])
  r.raise_for_status();return r
 def fetch():return polib.pofile(call('GET',params={'format':'po'}).text)
 baseline=polib.pofile(str(p/'live.po'))
