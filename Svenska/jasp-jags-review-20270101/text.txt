@@ -1,0 +1,218 @@
+Följande namn förekom både i datamängden och i de användarangivna uppgifterna:
+%s
+Ange vilka parametrar som ska övervakas!
+Ange vilka parametrar som ska visas i resultatet!
+MCMC-sammanfattning
+Sammanfattar posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar” med posteriorns medelvärde, median och standardavvikelse, det 95%% trovärdiga intervallet, R-hat-statistikan (punktskattning och övre gräns för dess konfidensintervall) för att diagnostisera konvergensen hos MCMC-kedjorna samt den effektiva stickprovsstorleken.
+Posteriorfördelning
+95%% trovärdigt intervall
+R-hat
+Parameter
+Medelvärde
+Median
+SD
+Nedre
+Övre
+Punktskattn.
+Övre konfidensgräns
+Effektiv stickprovsstorlek
+Resultatet bygger på %s MCMC-dragningar.
+Inga data angavs, allt samplades från priorfördelningarna!
+Deviansen kan inte beräknas utan data.
+R-hat-statistikan kunde inte beräknas. Detta är väntat om modellen innehåller diskreta parametrar.
+Den multivariata potentiella skalreduktionsfaktorn skattas till %.3f.
+Den multivariata potentiella skalreduktionsfaktorn kunde inte beräknas. Detta kan tyda på konvergensproblem. Granska spårdiagrammen och R-hat-skattningarna noggrant.
+R-hat-statistikan kan inte beräknas för bara en kedja. Kör helst flera kedjor för att bedöma MCMC-konvergensen!
+Marginell täthet
+Visar den marginella tätheten för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”. Om ”Slå samman kedjor för tätheter och histogram” är markerat visas en enda täthetskurva per parameter. Annars visas kedjorna med olika färger.
+Marginellt histogram
+Visar det marginella histogrammet för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”. Om ”Slå samman kedjor för tätheter och histogram” är markerat visas ett enda histogram per parameter. Annars visas kedjorna med olika färger.
+Spårdiagram
+Visar ett spårdiagram för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”.
+Autokorrelationsdiagram
+Visar autokorrelationen för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”.
+Bivariat punktdiagram
+Visar en diagrammatris för alla parameterpar. Diagonalen visar täthetsdiagram eller histogram. Utanför diagonalen visas bivariata diagram, antingen hexagonala histogram eller konturdiagram.
+Täthet
+Kedja
+Antal
+Iteration
+Autokorrelation
+Fördröjning
+Minst två parametrar måste övervakas och visas för att ett bivariat punktdiagram ska kunna skapas!
+Anpassade resultat för %s
+De anpassade resultaten för en flik i ”Anpassningsbar inferens” för dess parameter.
+Varning. Det finns färre nivåer i ”Dela upp efter” (%1$s har %2$d nivåer) än i parametern eller parameterdelmängden (%3$d nivåer)
+Staplad täthet
+Visar posteriortätheterna för varje element i parametern eller dess delmängd, staplade ovanpå varandra och ordnade efter det mått som valts i ”Ordna parametrar efter”. Ett intervall kan skuggas och data kan läggas ovanpå.
+Inferens för %s
+Visar den statistik och de intervall som valts under ”Skattning” för varje element i parametern (delmängden).
+Statistik
+Typvärde
+%s%% trovärdigt intervall
+%s%% HDI
+%1$s%2$sDessutom:%3$s%4$s
+Modellen innehåller fler ”%1$s” än ”%2$s” (%3$d mot %4$d)
+Ett problem uppstod när JAGS laddades, JAGS_HOME är: ”%1$s”.
+Kontakta JASP-teamet för support.
+Felet var: %2$s.
+Förväntade JAGS-version 4.3.0 men hittade %s
+Det gick inte att exportera urvalen eftersom katalogen att spara dem i saknas.
+Det gick inte att exportera urvalen på grund av följande fel: %s
+R-koden för %1$s kraschade med felet:
+%2$s
+Resultatet av R-koden för %1$s ska vara numeriskt men hade läget %2$s och klassen %3$s
+Följande fel uppstod när JAGS-modulerna ”glm” och ”dic” laddades: %s.
+Alternativet options[["customInference"]][[%d]] är ogiltigt!
+Reproducerbarhetsprojektet
+En nyanalys av data från reproducerbarhetsprojektet med JAGS. <br><br> Exempelfilen för JASP visar en analys med JAGS.<br><br> <i>Data från Open Science Collaboration (2015).</i>
+JAGS
+Implementera bayesianska grafiska modeller med Martyn Plummers JAGS-program för Monte Carlo med Markovkedjor
+JAGS, Just Another Gibbs Sampler, är programvara för allmän bayesiansk inferens. Du kan ange en modell med JAGS-syntax och låta JAGS dra stickprov från posteriorfördelningen.
+Referenser
+R-paket
+Ange JAGS-modellen nedan
+Ange önskad modell. Du kan hänvisa direkt till kolumner i datamängden. Om kolumnnamnen innehåller blanksteg måste hänvisningen också innehålla dem.
+Parametrar i modellen
+En ruta som automatiskt identifierar modellens parametrar.
+Övervaka dessa parametrar
+De parametrar vars MCMC-dragningar sparas. Endast tillgängligt när ”Visa resultat för” är inställt på ”valda parametrar”.
+Övervakade parametrar
+Visa resultat för dessa parametrar
+Avgör vilka parametrar som visas i tabeller och diagram.
+Observerade värden
+Ibland är det praktiskt att ange observerade data direkt utan att läsa in en datamängd. Här kan observationerna anges.
+Varje rad har en ”Parameter”, namnet som används i JAGS-modellens kod, och en ”R-kod”, värdet för data. Värdet kan också vara R-kod.
+Diagram
+Färgschema för diagram:
+Avgör vilket färgschema diagrammen använder.
+Färgblind
+Färgblind, alt.
+Viridis
+Blå
+Grå
+Slå samman kedjor för tätheter och histogram
+Om alternativet är markerat slås stickproven från olika kedjor samman i täthetsdiagram och histogram. Annars får varje kedja en egen färg.
+Visa teckenförklaringar
+Visa en teckenförklaring i diagrammen.
+Täthet
+Visa den marginella tätheten för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”.
+Histogram
+Visa det marginella histogrammet för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”.
+Spår
+Visa ett spårdiagram för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”.
+Autokorrelation
+Visa autokorrelationen för posteriorurvalen för varje parameter som valts under ”Visa resultat för dessa parametrar”.
+Antal fördröjningar
+Det största antalet fördröjningar som visas i autokorrelationsdiagrammet.
+Typ
+Om autokorrelationen ska visas som en stapel vid varje fördröjning eller som en linje som förbinder på varandra följande fördröjningar.
+linje
+stapel
+Bivariat punktdiagram
+Visa en diagrammatris för alla parameterpar. Resultat visas bara när fler än en parameter samplas.
+Diagramtyp på diagonalen
+Visa ett täthetsdiagram eller ett histogram på punktdiagrammets diagonal.
+Diagramtyp utanför diagonalen
+Visa ett hexagonalt bivariat täthetsdiagram eller ett konturdiagram utanför punktdiagrammets diagonal.
+Hexagonal
+Kontur
+Anpassningsbar inferens
+Varje flik anger anpassade resultat (ett diagram och en tabell) för en parameter. Upp till tio flikar kan läggas till.
+Diagram 1
+Parameterval
+Vilken parameter de anpassade resultaten ska visas för.
+Parameter
+Välj en parameter från modellen.
+Välj en parameter
+Parameterdelmängd
+Ange vid behov en delmängd av parametern, till exempel 1:4 eller 1, 3, 5:8.
+Valfri delmängd, till exempel 1:4 eller 1, 3, 5:8 
+Lägg data ovanpå
+Lägg vid behov data ovanpå diagrammen. Endast tillgängligt när en datamängd har lästs in.
+Data
+En skalvariabel i datamängden som ska läggas ovanpå diagrammen.
+Ingen
+Dela upp efter
+En nominalvariabel i datamängden som används för att dela upp de överlagrade data.
+Diagramtyp
+Vilken diagramtyp som ska visas. För närvarande stöds bara ”Ingen” och ”Staplad täthet”.
+Staplad täthet
+Ordna parametrar efter
+Det mått som används för att ordna parametrarna i täthetsdiagrammet med staplade kurvor.
+Medelvärde
+Median
+Delmängd
+Skugga intervall
+Om ett intervall ska skuggas i diagrammet.
+Intervall
+Intervallet som ska skuggas, ett trovärdigt intervall, ett intervall med högsta täthet (HDI) eller ett eget intervall.
+Trovärdigt intervall
+HDI
+Område där
+Skugga området mellan den nedre och övre gränsen.
+< θ < 
+Diagramtyp för överlagrade data
+Vilken diagramtyp som ska visas för de överlagrade data. Endast tillgängligt när data läggs ovanpå.
+Typ av intervallbredd
+Metoden för att bestämma bredden på histogrammets intervall.
+Sturges
+Scott
+Doane
+Freedman-Diaconis
+Manuell
+Antalet intervall när typen för intervallbredd är ”Manuell”.
+Antal intervall
+Skattning
+Ange vilken statistik som beräknas för varje parameter och visas i en tabell.
+Sammanfattande statistik
+Medelvärdet för posteriorurvalen.
+Medianen för posteriorurvalen.
+Typvärde
+Det värde där posteriorfördelningens täthet är högst.
+SD
+Standardavvikelsen för posteriorurvalen.
+R-hat
+Den potentiella skalreduktionsfaktorn som används för att diagnostisera MCMC-kedjornas konvergens.
+Effektiv stickprovsstorlek
+En skattning av antalet oberoende dragningar från posteriorfördelningen.
+Ett intervall inom vilket en viss andel av posteriorurvalen faller.
+Intervall med högsta täthet. Det smalaste intervallet som innehåller en angiven andel av posteriorurvalen.
+Andelen posteriorurval som faller inom ett intervall som användaren anger.
+Sannolikhet för
+Testning
+Savage-Dickey
+Bestäm priorfördelningens täthet med
+Sampling
+Gaussisk kärna
+Splines
+Manuellt värde
+Bestäm posteriorfördelningens täthet med
+Normalapproximation
+Startvärden
+För varje parameter i modellen kan du ange ett startvärde. Startvärden kan vara tal eller R-kod. R-koden utvärderas separat för varje kedja, så att `rnorm(1)` ger olika startvärden för varje kedja.
+Varje rad har en ”Parameter” i modellen och en ”R-kod”, dess startvärde.
+Avancerat
+MCMC-parametrar
+Till skillnad från vissa andra program drar JASP först ”Antal uppvärmningsdragningar” från posteriorfördelningen och därefter ”Antal dragningar”. Var n:te dragning sparas enligt ”Gallring”.
+Antalet dragningar från posteriorfördelningen som används i resultaten (tabeller och diagram).
+Antal dragningar
+Antalet dragningar från posteriorfördelningen som omedelbart kastas.
+Antal uppvärmningsdragningar
+Var n:te värde av ”Antal dragningar” sparas i resultaten, där n anges av ”Gallring”.
+Gallring
+Antalet MCMC-kedjor som ska köras.
+Antal kedjor
+Som standard är ”alla övervakade parametrar” valt, vilket innebär att JASP sparar MCMC-dragningarna för alla parametrar i modellen. För stora JAGS-modeller kan det kräva för mycket minne. Med ”valda parametrar” kan du först välja vilka parametrars dragningar som ska sparas och sedan i en annan ruta välja vilka som ska visas i resultaten.
+Visa resultat för
+alla övervakade parametrar
+valda parametrar
+Ange ett slumptalsfrö för JAGS. Samma frö och modellspecifikation ger samma resultat.
+Visa devians
+Visa deviansstatistikan.
+CSV-filen där MCMC-dragningarna ska sparas. Dragningarna skrivs bara när ”Synkronisera dragningar” är på.
+Exportera dragningar:
+Synkronisera dragningar: på
+Synkronisera dragningar: av
+Synkronisera dragningar
+När funktionen är på skrivs MCMC-dragningarna till exportfilen och skrivs på nytt varje gång analysen körs om. Växla med knappen ”Synkronisera dragningar”.

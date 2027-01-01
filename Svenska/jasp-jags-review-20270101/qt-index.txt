@@ -1,0 +1,152 @@
+0|Reproducibility Project
+1|A reanalysis of the data from the Reproducibility project using JAGS. <br><br> The example JASP file demonstrates an analysis with JAGS.<br><br> <i>Data from the Open Science Collaboration (2015).</i>
+2|JAGS
+3|Implement Bayesian graphical models with Martyn Plummer’s JAGS program for Markov chain Monte Carlo
+4|JAGS -- Just Another Gibbs Sampler -- is software for general purpose Bayesian inference. One can specify a model using JAGS syntax and let JAGS draw samples from the posterior distribution.
+5|References
+6|R Packages
+7|Enter JAGS model below
+8|Enter the desired model. Columns in the data can be directly referred to. If these contain spaces, then the reference must also contain spaces.
+9|Parameters in model
+10|A box that automatically detects which parameters the model contains.
+11|Monitor these parameters
+12|The parameters for which the MCMC samples are stored. Only available when 'Show results for' is set to 'selected parameters'.
+13|Monitored parameters
+14|Show results for these parameters
+15|Determines which parameters are shown in tables and plots.
+16|Observed Values
+17|Sometimes it is practical to directly specify the observed data without loading a data set. Here such observations can be listed.
+18|Each row has a 'Parameter', the name to be used in the JAGS model code, and an 'R Code', the value for the data. This value can also be R code.
+19|Plots
+20|Color scheme for plots:
+21|Determines the color scheme of the plots.
+22|Colorblind
+23|Colorblind Alt.
+24|Viridis
+25|Blue
+26|Gray
+27|Aggregate chains for densities and histograms
+28|If checked, the samples of different chains are aggregated in density plots and histograms. If unchecked, there are separate colors per chain.
+29|Show legends
+30|Show a legend in the plots.
+31|Density
+32|Show the marginal density of the posterior samples for each parameter selected under 'Show results for these parameters'.
+33|Histogram
+34|Show the marginal histogram of the posterior samples for each parameter selected under 'Show results for these parameters'.
+35|Trace
+36|Show a trace plot of the posterior samples for each parameter selected under 'Show results for these parameters'.
+37|Autocorrelation
+38|Plot the autocorrelation of the posterior samples for each parameter selected under 'Show results for these parameters'.
+39|No. lags
+40|The maximum number of lags to show in the autocorrelation plot.
+41|Type
+42|Whether to display the autocorrelation as a bar at each lag, or as a line that connects subsequent lags.
+43|line
+44|bar
+45|Bivariate scatter
+46|Show a matrix plot of all pairs of parameters. Only shows output when more than 1 parameter is sampled.
+47|Diagonal plot type
+48|Show a density plot or a histogram on the diagonal entries of the scatter plot.
+49|Off-diagonal plot type
+50|Show a hexagonal bivariate density plot, or a contour plot on the off-diagonal entries of the scatter plot.
+51|Hexagonal
+52|Contour
+53|Customizable Inference
+54|Each tab specifies a set of custom results (a plot and a table) for one parameter. Up to 10 tabs can be added.
+55|Plot 1
+56|Parameter selection
+57|For which parameter to show custom results.
+58|Parameter
+59|Select a parameter from the model.
+60|Select a parameter
+61|Parameter subset
+62|Optionally specify a subset of the parameter, e.g., 1:4 or 1, 3, 5:8.
+63|Optional subset, e.g., 1:4 or 1, 3, 5:8 
+64|Superimpose data
+65|Optionally, superimpose data on the plots. Only available when a data set is loaded.
+66|Data
+67|A scale variable in the data set to superimpose on the plots.
+68|None
+69|Split by
+70|A nominal variable in the data set used to split the superimposed data.
+71|Plot type
+72|The type of plot to show. Currently, only 'None' or 'Stacked density' are supported.
+73|Stacked density
+74|Order parameters by
+75|The metric used to order the parameters in the stacked density plot.
+76|Mean
+77|Median
+78|Subset
+79|Shade interval
+80|Whether to shade an interval in the plot.
+81|Intervals
+82|The interval to shade: a credible interval, a highest density interval (HDI), or a custom interval.
+83|Credible Interval
+84|HDI
+85|Area where
+86|Shade the area between the lower and the upper bound.
+87|< θ < 
+88|Plot type for superimposed data
+89|The type of plot to show for the superimposed data. Only available when data are superimposed.
+90|Bin width type
+91|The method used to determine the bin width of the histogram.
+92|Sturges
+93|Scott
+94|Doane
+95|Freedman-Diaconis
+96|Manual
+97|The number of bins, when the bin width type is 'Manual'.
+98|Number of bins
+99|Estimation
+100|Specify which statistics are computed for each parameter and shown in a table.
+101|Summary statistics
+102|The average value of the posterior samples.
+103|The middle value of the posterior samples.
+104|Mode
+105|The value of the posterior distribution with the highest density.
+106|SD
+107|The standard deviation of the posterior samples.
+108|R-hat
+109|The potential scale reduction factor, used to diagnose convergence of the MCMC chains.
+110|Effective sample size
+111|An estimate of the number of independent samples from the posterior distribution.
+112|An interval within which a certain percentage of the posterior samples fall.
+113|Highest Density Interval: the narrowest interval containing a specified percentage of the posterior samples.
+114|The proportion of the posterior samples that fall within a user-defined interval.
+115|Probability of
+116|Testing
+117|Savage-Dickey
+118|Determine prior height with
+119|Sampling
+120|Normal kernel
+121|Splines
+122|Manual value
+123|Determine posterior height with
+124|Normal approximation
+125|Initial Values
+126|For each parameter in the model, it is possible to specify an initial value. Initial values can be numbers, but also R code. The R code is evaluated separately for each chain, so `rnorm(1)` yields different initial values for each chain.
+127|Each row has a 'Parameter' of the model and an 'R Code', its initial value.
+128|Advanced
+129|MCMC parameters
+130|Unlike some other software programs, JASP first draws 'No. burnin samples' from the posterior distribution and afterward 'No. samples', keeping every nth sample as specified by 'Thinning'.
+131|The number of samples to draw from the posterior distribution that are used for results (tables, plots).
+132|No. samples
+133|The number of samples to draw from the posterior distribution and immediately discard.
+134|No. burnin samples
+135|Every nth value of 'No. samples' is kept for the results, where n is given by 'Thinning'.
+136|Thinning
+137|The number of MCMC chains to run.
+138|No. chains
+139|By default, 'all monitored parameters' is selected which implies that JASP stores the MCMC samples for all parameters in the model. However, for large JAGS models storing all MCMC samples may take too much memory. By selecting 'selected parameters', one can first decide for which parameters the MCMC samples should be stored, and in a next box, decide which of these parameters should be shown in the results.
+140|Show results for
+141|all monitored parameters
+142|selected parameters
+143|Set a seed for JAGS. The same seed and model specification yields the same results.
+144|Show Deviance
+145|Show the Deviance statistic.
+146|The CSV file to save the MCMC samples to. The samples are only written when 'Sync Samples' is on.
+147|Export samples:
+148|Sync Samples: On
+149|Sync Samples: Off
+150|Sync Samples
+151|When on, the MCMC samples are written to the export file, and written again each time the analysis is rerun. Toggled with the 'Sync Samples' button.
