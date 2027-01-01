@@ -1,0 +1,13 @@
+[Unit]
+Description=Upload reviewed F-Droid Swedish website files
+StartLimitIntervalSec=86400
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/yeager/Dokument/ChatGPT/Ubuntu/fdroid-weblate-upload-20270101/upload.py
+Restart=on-failure
+RestartSec=1h
+RestartPreventExitStatus=1 2
+TimeoutStartSec=30min
+ExecStartPost=/usr/bin/bash /home/yeager/.cache/archive-l10n-review.sh /home/yeager/Dokument/ChatGPT/Ubuntu/fdroid-weblate-upload-20270101 Svenska/fdroid-weblate-upload-20270101 "Record F-Droid Weblate upload verification"
