@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:5ce36cd090c537335d21f488addf1a94:l:sv",
+    "source": "Currently, ``-1`` corresponds to ``Py_ASNATIVEBYTES_NATIVE_ENDIAN | Py_ASNATIVEBYTES_UNSIGNED_BUFFER``.",
+    "previous": "För närvarande motsvarar ``\\-1`` ``Py_ASNATIVEBYTES_NATIVE_ENDIAN | Py_ASNATIVEBYTES_UNSIGNED_BUFFER``.",
+    "proposal": "För närvarande motsvarar ``-1`` ``Py_ASNATIVEBYTES_NATIVE_ENDIAN | Py_ASNATIVEBYTES_UNSIGNED_BUFFER``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:c907a021c935ae6144fa2ccadfe9360d:l:sv",
+    "source": "Flag",
+    "previous": "Flagga",
+    "proposal": "Flagga",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:acdb802bfc2b99b15d1782570285c427:l:sv",
+    "source": "Value",
+    "previous": "Värde",
+    "proposal": "Värde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:0729026fc1a20cad8bbdf86e1e608bbf:l:sv",
+    "source": "``-1``",
+    "previous": "``\\-1``",
+    "proposal": "``-1``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:87af71d44c913c6c1a8ea627b1e7e983:l:sv",
+    "source": "Specifying ``Py_ASNATIVEBYTES_NATIVE_ENDIAN`` will override any other endian flags. Passing ``2`` is reserved.",
+    "previous": "Om du anger ``Py_ASNATIVEBYTES_NATIVE_ENDIAN`` åsidosätts alla andra endian-flaggor. Att skicka ``2`` är reserverat.",
+    "proposal": "Om du anger ``Py_ASNATIVEBYTES_NATIVE_ENDIAN`` åsidosätts alla andra byteordningsflaggor. Att skicka ``2`` är reserverat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:811cc2facd0f667bd6b74a7cce79e295:l:sv",
+    "source": "If ``Py_ASNATIVEBYTES_UNSIGNED_BUFFER`` is specified, a zero sign bit will be omitted from size calculations. This allows, for example, 128 to fit in a single-byte buffer. If the destination buffer is later treated as signed, a positive input value may become negative. Note that the flag does not affect handling of negative values: for those, space for a sign bit is always requested.",
+    "previous": "Om ``Py_ASNATIVEBYTES_UNSIGNED_BUFFER`` anges kommer en bit med nolltecken att utelämnas vid storleksberäkningar. Detta gör att t.ex. 128 kan rymmas i en buffert på en byte. Om målbufferten senare behandlas som signerad kan ett positivt ingångsvärde bli negativt. Observera att flaggan inte påverkar hanteringen av negativa värden: för dessa begärs alltid utrymme för en teckenbit.",
+    "proposal": "Om ``Py_ASNATIVEBYTES_UNSIGNED_BUFFER`` anges kommer en nollställd teckenbit att utelämnas vid storleksberäkningar. Detta gör att t.ex. 128 kan rymmas i en buffert på en byte. Om målbufferten senare behandlas som ett tal med tecken kan ett positivt ingångsvärde bli negativt. Observera att flaggan inte påverkar hanteringen av negativa värden: för dessa begärs alltid utrymme för en teckenbit.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:f07a956e1086fa62141c741fb44f60e3:l:sv",
+    "source": "Specifying ``Py_ASNATIVEBYTES_REJECT_NEGATIVE`` causes an exception to be set if *pylong* is negative. Without this flag, negative values will be copied provided there is enough space for at least one sign bit, regardless of whether ``Py_ASNATIVEBYTES_UNSIGNED_BUFFER`` was specified.",
+    "previous": "Om du anger ``Py_ASNATIVEBYTES_REJECT_NEGATIVE`` kommer ett undantag att ställas in om *pylong* är negativt. Utan denna flagga kommer negativa värden att kopieras förutsatt att det finns tillräckligt med utrymme för minst en teckenbit, oavsett om ``Py_ASNATIVEBYTES_UNSIGNED_BUFFER`` har angetts.",
+    "proposal": "Om du anger ``Py_ASNATIVEBYTES_REJECT_NEGATIVE`` kommer ett undantag att utlösas om *pylong* är negativt. Utan denna flagga kommer negativa värden att kopieras förutsatt att det finns tillräckligt med utrymme för minst en teckenbit, oavsett om ``Py_ASNATIVEBYTES_UNSIGNED_BUFFER`` har angetts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:abb69dd2d91151585477006a40a85f97:l:sv",
+    "source": "If ``Py_ASNATIVEBYTES_ALLOW_INDEX`` is specified and a non-integer value is passed, its :meth:`~object.__index__` method will be called first. This may result in Python code executing and other threads being allowed to run, which could cause changes to other objects or values in use. When *flags* is ``-1``, this option is not set, and non-integer values will raise :exc:`TypeError`.",
+    "previous": "Om ``Py_ASNATIVEBYTES_ALLOW_INDEX`` specificeras och ett icke-integer värde skickas, kommer dess :meth:`~object.__index__` metod att anropas först. Detta kan resultera i att Python-kod exekveras och att andra trådar tillåts köras, vilket kan orsaka ändringar i andra objekt eller värden som används. När *flags* är ``\\-1`` anges inte detta alternativ, och värden som inte är heltal kommer att ge upphov till :exc:`TypeError`.",
+    "proposal": "Om ``Py_ASNATIVEBYTES_ALLOW_INDEX`` specificeras och ett värde som inte är ett heltal skickas, kommer dess :meth:`~object.__index__` metod att anropas först. Detta kan resultera i att Python-kod exekveras och att andra trådar tillåts köras, vilket kan orsaka ändringar i andra objekt eller värden som används. När *flags* är ``-1`` anges inte detta alternativ, och värden som inte är heltal kommer att ge upphov till :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:b95af88c13573f6a6f2aa46be4f7af3e:l:sv",
+    "source": "With the default *flags* (``-1``, or *UNSIGNED_BUFFER*  without *REJECT_NEGATIVE*), multiple Python integers can map to a single value without overflow. For example, both ``255`` and ``-1`` fit a single-byte buffer and set all its bits. This matches typical C cast behavior.",
+    "previous": "Med standard *flags* (``\\-1``, eller *UNSIGNED_BUFFER* utan *REJECT_NEGATIVE*), kan flera Python heltal mappas till ett enda värde utan överflöd. Till exempel, både ``255`` och ``\\-1`` passar en buffert på en byte och ställer in alla dess bitar. Detta matchar typiskt C cast-beteende.",
+    "proposal": "Med standard *flags* (``-1``, eller *UNSIGNED_BUFFER* utan *REJECT_NEGATIVE*), kan flera Python-heltal mappas till ett enda värde utan överflöd. Till exempel, både ``255`` och ``-1`` passar en buffert på en byte och ställer in alla dess bitar. Detta matchar typiskt beteende vid typomvandling i C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:901ab6ebec386ce3d6ff2ad2def25ec0:l:sv",
+    "source": "Get the sign of the integer object *obj*.",
+    "previous": "Hämta tecknet för heltalsobjektet *obj*.",
+    "proposal": "Hämta tecknet för heltalsobjektet *obj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:2c7c7ca88d0e5dcf324b1ef9e4506617:l:sv",
+    "source": "On failure, return -1 with an exception set.  This function always succeeds if *obj* is a :c:type:`PyLongObject` or its subtype.",
+    "previous": "Om funktionen misslyckas returneras -1 med en undantagsuppsättning.  Denna funktion lyckas alltid om *obj* är en :c:type:`PyLongObject` eller dess subtyp.",
+    "proposal": "Om funktionen misslyckas returneras -1 och ett undantag utlöses.  Denna funktion lyckas alltid om *obj* är en :c:type:`PyLongObject` eller dess subtyp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:71f24db9ca67c1c8fc31be8aef44a248:l:sv",
+    "source": "Check if the integer object *obj* is positive (``obj > 0``).",
+    "previous": "Kontrollera om heltalsobjektet *obj* är positivt (``obj > 0``).",
+    "proposal": "Kontrollera om heltalsobjektet *obj* är positivt (``obj > 0``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:416bd88fc5c34d778a539aa4cabbff19:l:sv",
+    "source": "If *obj* is an instance of :c:type:`PyLongObject` or its subtype, return ``1`` when it's positive and ``0`` otherwise.  Else set an exception and return ``-1``.",
+    "previous": "Om *obj* är en instans av :c:type:`PyLongObject` eller dess subtyp, returnera ``1`` när den är positiv och ``0`` annars.  Annars anges ett undantag och ``\\-1`` returneras.",
+    "proposal": "Om *obj* är en instans av :c:type:`PyLongObject` eller dess subtyp, returnera ``1`` när den är positiv och ``0`` annars.  Annars anges ett undantag och ``-1`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:90fdcb1b09730226e79ba738f7f44f17:l:sv",
+    "source": "Check if the integer object *obj* is negative (``obj < 0``).",
+    "previous": "Kontrollera om heltalsobjektet *obj* är negativt (``obj < 0``).",
+    "proposal": "Kontrollera om heltalsobjektet *obj* är negativt (``obj < 0``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:43a4758c888dfa45349bdc03ec9f5ea2:l:sv",
+    "source": "If *obj* is an instance of :c:type:`PyLongObject` or its subtype, return ``1`` when it's negative and ``0`` otherwise.  Else set an exception and return ``-1``.",
+    "previous": "Om *obj* är en instans av :c:type:`PyLongObject` eller dess subtyp, returnera ``1`` när den är negativ och ``0`` annars.  Annars anges ett undantag och ``\\-1`` returneras.",
+    "proposal": "Om *obj* är en instans av :c:type:`PyLongObject` eller dess subtyp, returnera ``1`` när den är negativ och ``0`` annars.  Annars anges ett undantag och ``-1`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:c681c967afc90992d0eb2148d2515b1e:l:sv",
+    "source": "Check if the integer object *obj* is zero.",
+    "previous": "Kontrollera om heltalsobjektet *obj* är noll.",
+    "proposal": "Kontrollera om heltalsobjektet *obj* är noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:79616ba719293d7ecf5182dfcafeebe3:l:sv",
+    "source": "If *obj* is an instance of :c:type:`PyLongObject` or its subtype, return ``1`` when it's zero and ``0`` otherwise.  Else set an exception and return ``-1``.",
+    "previous": "Om *obj* är en instans av :c:type:`PyLongObject` eller dess subtyp, returnera ``1`` när den är noll och ``0`` annars.  Annars anges ett undantag och ``\\-1`` returneras.",
+    "proposal": "Om *obj* är en instans av :c:type:`PyLongObject` eller dess subtyp, returnera ``1`` när den är noll och ``0`` annars.  Annars anges ett undantag och ``-1`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:af6bfea8057c00ca68e937c2f2ea7438:l:sv",
+    "source": "On success, return a read only :term:`named tuple`, that holds information about Python's internal representation of integers. See :data:`sys.int_info` for description of individual fields.",
+    "previous": "Vid framgång returneras en skrivskyddad :term:`named tuple`, som innehåller information om Pythons interna representation av heltal. Se :data:`sys.int_info` för beskrivning av enskilda fält.",
+    "proposal": "Vid framgång returneras en skrivskyddad :term:`named tuple`, som innehåller information om Pythons interna representation av heltal. Se :data:`sys.int_info` för beskrivning av enskilda fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--long:s:7f1b8245ba2b7a28fce45ff96b2a1e1c:l:sv",
+    "source": "On failure, return ``NULL`` with an exception set.",
+    "previous": "Vid misslyckande returneras ``NULL`` med en undantagsuppsättning.",
+    "proposal": "Vid misslyckande returneras ``NULL`` och ett undantag utlöses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
