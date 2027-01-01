@@ -7,5 +7,5 @@ proposed.patch innehåller källändringen och catalog.po innehåller det svensk
 ## Kontroller
 - verify.py tillämpade patchen på källfilen och jämförde resultatet med den föreslagna filen.
 - Msgfmt och två körningar av det genererade R-uttrycket med svensk katalog passerade.
-- L10n-lint gav 0 fel och varningar. Svlang, Hunspell, svensk FOSS-termdeb och 15 svenska översättningsminnen användes. Inga exakta minnesträffar hittades.
+- L10n-lint gav 0 fel och varningar. Svlang, Hunspell, svensk FOSS-termbank och 15 svenska översättningsminnen användes. Inga exakta minnesträffar hittades.
 - Fullständig C++-byggnad och integration i Desktop har inte testats. Förslaget kräver ordinarie katalogextraktion och granskning före integration.
