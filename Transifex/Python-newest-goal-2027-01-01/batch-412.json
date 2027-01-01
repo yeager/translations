@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:10d185ad096f5f31ebd7694a23e291ee:l:sv",
+    "source": "To get Lisp-style linked lists, you can emulate *cons cells* using tuples::",
+    "previous": "För att få länkade listor i Lisp-stil kan du emulera *cons cells* med hjälp av tuples::",
+    "proposal": "För att få länkade listor i Lisp-stil kan du efterlikna *cons-celler* med hjälp av tupler::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:fb2ca570fe29832920dca5cc3d5197d0:l:sv",
+    "source": "lisp_list = (\"like\",  (\"this\",  (\"example\", None) ) )",
+    "previous": "lisp_list = (\"som\", (\"detta\", (\"exempel\", None) ) )",
+    "proposal": "lisp_list = (\"like\",  (\"this\",  (\"example\", None) ) )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b398acf2717f2376228696465e2731fe:l:sv",
+    "source": "If mutability is desired, you could use lists instead of tuples.  Here the analogue of a Lisp *car* is ``lisp_list[0]`` and the analogue of *cdr* is ``lisp_list[1]``.  Only do this if you're sure you really need to, because it's usually a lot slower than using Python lists.",
+    "previous": "Om man vill ha mutabilitet kan man använda listor i stället för tupler.  Här är motsvarigheten till en Lisp *car* ``lisp_list[0]`` och motsvarigheten till *cdr* är ``lisp_list[1]``.  Gör bara detta om du är säker på att du verkligen behöver det, eftersom det vanligtvis är mycket långsammare än att använda Python-listor.",
+    "proposal": "Om du vill kunna ändra dem kan du använda listor i stället för tupler. Motsvarigheten till en Lisp-*car* är här ``lisp_list[0]`` och motsvarigheten till *cdr* är ``lisp_list[1]``. Gör detta bara om du är säker på att du verkligen behöver det, eftersom det vanligtvis är mycket långsammare än att använda Python-listor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:003b80783a2633fcbc838fd40b26f63d:l:sv",
+    "source": "How do I create a multidimensional list?",
+    "previous": "Hur skapar jag en flerdimensionell lista?",
+    "proposal": "Hur skapar jag en flerdimensionell lista?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:2c258fb267e5f181822ea3e123640cf9:l:sv",
+    "source": "You probably tried to make a multidimensional array like this::",
+    "previous": "Du har säkert försökt skapa en flerdimensionell matris så här::",
+    "proposal": "Du har förmodligen försökt skapa en flerdimensionell array så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:4d91ee70249cac1e8906d50439c18078:l:sv",
+    "source": "This looks correct if you print it:",
+    "previous": "Detta ser korrekt ut om du skriver ut det:",
+    "proposal": "Detta ser korrekt ut om du skriver ut det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:76f724427aa278bb2042c1afc173b133:l:sv",
+    "source": "But when you assign a value, it shows up in multiple places:",
+    "previous": "Men när du tilldelar ett värde dyker det upp på flera ställen:",
+    "proposal": "Men när du tilldelar ett värde dyker det upp på flera ställen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:92137c64ee6e3421de12b53e9b219009:l:sv",
+    "source": "The reason is that replicating a list with ``*`` doesn't create copies, it only creates references to the existing objects.  The ``*3`` creates a list containing 3 references to the same list of length two.  Changes to one row will show in all rows, which is almost certainly not what you want.",
+    "previous": "Anledningen är att replikering av en lista med ``*`` inte skapar kopior, det skapar bara referenser till de befintliga objekten.  Med ``*3`` skapas en lista som innehåller 3 referenser till samma lista med längden två.  Ändringar i en rad kommer att visas i alla rader, vilket nästan säkert inte är vad du vill.",
+    "proposal": "Anledningen är att replikering av en lista med ``*`` inte skapar kopior, det skapar bara referenser till de befintliga objekten.  Med ``*3`` skapas en lista som innehåller 3 referenser till samma lista med längden två.  Ändringar i en rad kommer att visas i alla rader, vilket nästan säkert inte är vad du vill.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b74e20500e8e8506ab1e9713ee52b343:l:sv",
+    "source": "The suggested approach is to create a list of the desired length first and then fill in each element with a newly created list::",
+    "previous": "Det föreslagna tillvägagångssättet är att först skapa en lista med önskad längd och sedan fylla i varje element med en nyskapad lista::",
+    "proposal": "Det föreslagna tillvägagångssättet är att först skapa en lista med önskad längd och sedan fylla i varje element med en nyskapad lista::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1f7c14866a3c9218e1af5f3d273d4249:l:sv",
+    "source": "This generates a list containing 3 different lists of length two.  You can also use a list comprehension::",
+    "previous": "Detta genererar en lista som innehåller 3 olika listor med längden två.  Du kan också använda en listkomprehension::",
+    "proposal": "Detta genererar en lista som innehåller 3 olika listor med längden två.  Du kan också använda en listkomprehension::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7daff726aec1ccec75250674c70bac58:l:sv",
+    "source": "w, h = 2, 3\nA = [[None] * w for i in range(h)]",
+    "previous": "w, h = 2, 3\nA = [[None] * w for i in range(h)]",
+    "proposal": "w, h = 2, 3\nA = [[None] * w for i in range(h)]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:a308b81b6b9613bb19e1a5b189e1f97e:l:sv",
+    "source": "Or, you can use an extension that provides a matrix datatype; `NumPy <https://numpy.org/>`_ is the best known.",
+    "previous": "Eller så kan du använda ett tillägg som tillhandahåller en matrisdatatyp; `NumPy <https://numpy.org/>`_ är den mest kända.",
+    "proposal": "Eller så kan du använda ett tillägg som tillhandahåller en matrisdatatyp; `NumPy <https://numpy.org/>`_ är den mest kända.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:2124a0027fdb737fb4698e41b9e434fc:l:sv",
+    "source": "How do I apply a method or function to a sequence of objects?",
+    "previous": "Hur tillämpar jag en metod eller funktion på en sekvens av objekt?",
+    "proposal": "Hur tillämpar jag en metod eller funktion på en sekvens av objekt?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:0b7bdcc32e3f302819895f37d80966c8:l:sv",
+    "source": "To just run the method or function without saving the return values, a plain :keyword:`for` loop will suffice::",
+    "previous": "Om du bara vill köra metoden eller funktionen utan att spara returvärdena räcker det med en vanlig :keyword:`for`\\-loop::",
+    "proposal": "Om du bara vill köra metoden eller funktionen utan att spara returvärdena räcker det med en vanlig :keyword:`for`\\-loop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:19b061143b28a8037d743769cd971a4c:l:sv",
+    "source": "for obj in mylist:\n    obj.method()\n\nfor obj in mylist:\n    function(obj)",
+    "previous": "för obj i mylist:\n    obj.metod()\n\nför obj i mylist:\n    funktion(obj)",
+    "proposal": "for obj in mylist:\n    obj.method()\n\nfor obj in mylist:\n    function(obj)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e780897c7936c3f0af18eae3cae03578:l:sv",
+    "source": "Why does a_tuple[i] += ['item'] raise an exception when the addition works?",
+    "previous": "Varför ger a_tuple[i] += ['item'] upphov till ett undantag när tillägget fungerar?",
+    "proposal": "Varför ger a_tuple[i] += ['item'] upphov till ett undantag när tillägget fungerar?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:896e86790256ee9984a52ec204d675b2:l:sv",
+    "source": "This is because of a combination of the fact that augmented assignment operators are *assignment* operators, and the difference between mutable and immutable objects in Python.",
+    "previous": "Detta beror på en kombination av det faktum att utökade tilldelningsoperatorer är *tilldelningsoperatorer* och skillnaden mellan muterbara och oföränderliga objekt i Python.",
+    "proposal": "Det beror på kombinationen av att de kombinerade tilldelningsoperatorerna är *tilldelningsoperatorer* och att det finns en skillnad mellan föränderliga och oföränderliga objekt i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1bdd5f4d8ddf27fb2418a14eb063d878:l:sv",
+    "source": "This discussion applies in general when augmented assignment operators are applied to elements of a tuple that point to mutable objects, but we'll use a ``list`` and ``+=`` as our exemplar.",
+    "previous": "Den här diskussionen gäller i allmänhet när utökade tilldelningsoperatorer tillämpas på element i en tupel som pekar på föränderliga objekt, men vi använder en ``list`` och ``+=`` som vårt exempel.",
+    "proposal": "Diskussionen gäller generellt när kombinerade tilldelningsoperatorer tillämpas på element i en tupel som pekar på föränderliga objekt. Vi använder dock en ``list`` och ``+=`` som exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:90ffa2a164bffe06c480618da275811e:l:sv",
+    "source": "If you wrote::",
+    "previous": "Om du skrev::",
+    "proposal": "Om du skrev::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b912f0d47b4d7fea22b4d57bd7eb3b91:l:sv",
+    "source": "The reason for the exception should be immediately clear: ``1`` is added to the object ``a_tuple[0]`` points to (``1``), producing the result object, ``2``, but when we attempt to assign the result of the computation, ``2``, to element ``0`` of the tuple, we get an error because we can't change what an element of a tuple points to.",
+    "previous": "Anledningen till undantaget bör vara omedelbart klar: ``1`` läggs till objektet ``a_tuple[0]`` pekar på (``1``), vilket ger resultatobjektet ``2``, men när vi försöker tilldela resultatet av beräkningen, ``2``, till elementet ``0`` i tupeln, får vi ett fel eftersom vi inte kan ändra vad ett element i en tuple pekar på.",
+    "proposal": "Anledningen till undantaget bör vara omedelbart klar: ``1`` läggs till objektet ``a_tuple[0]`` pekar på (``1``), vilket ger resultatobjektet ``2``, men när vi försöker tilldela resultatet av beräkningen, ``2``, till elementet ``0`` i tupeln, får vi ett fel eftersom vi inte kan ändra vad ett element i en tuple pekar på.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
