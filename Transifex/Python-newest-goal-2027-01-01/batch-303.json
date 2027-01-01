@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:62b8de6b9820402428240e4a1dfef340:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_richcompare`: a subtype inherits both of :c:member:`~PyTypeObject.tp_richcompare` and :c:member:`~PyTypeObject.tp_hash`, when the subtype's :c:member:`~PyTypeObject.tp_richcompare` and :c:member:`~PyTypeObject.tp_hash` are both ``NULL``.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_richcompare`: en subtyp ärver både :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash`, när subtypens :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash` båda är ``NULL``.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_richcompare`: en subtyp ärver både :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash`, när subtypens :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash` båda är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:bbacda70b6de93f90ea5a4a00d5d421f:l:sv",
+    "source": ":c:data:`PyBaseObject_Type` uses :c:func:`PyObject_GenericHash`.",
+    "previous": ":c:data:`PyBaseObject_Type` använder :c:func:`PyObject_GenericHash`.",
+    "proposal": ":c:data:`PyBaseObject_Type` använder :c:func:`PyObject_GenericHash`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1404263b0e3f6fc6705f8460c85211d5:l:sv",
+    "source": "An optional pointer to a function that implements calling the object.  This should be ``NULL`` if the object is not callable.  The signature is the same as for :c:func:`PyObject_Call`::",
+    "previous": "En valfri pekare till en funktion som implementerar anrop av objektet.  Denna bör vara ``NULL`` om objektet inte är anropsbart.  Signaturen är densamma som för :c:func:`PyObject_Call`::",
+    "proposal": "En valfri pekare till en funktion som implementerar anrop av objektet.  Denna bör vara ``NULL`` om objektet inte är anropsbart.  Signaturen är densamma som för :c:func:`PyObject_Call`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d442115003d69bed47b5a3e80a405994:l:sv",
+    "source": "An optional pointer to a function that implements the built-in operation :func:`str`.  (Note that :class:`str` is a type now, and :func:`str` calls the constructor for that type.  This constructor calls :c:func:`PyObject_Str` to do the actual work, and :c:func:`PyObject_Str` will call this handler.)",
+    "previous": "En valfri pekare till en funktion som implementerar den inbyggda operationen :func:`str`.  (Observera att :class:`str` nu är en typ och att :func:`str` anropar konstruktören för den typen.  Denna konstruktör anropar :c:func:`PyObject_Str` för att göra det faktiska arbetet, och :c:func:`PyObject_Str` kommer att anropa denna hanterare)",
+    "proposal": "En valfri pekare till en funktion som implementerar den inbyggda operationen :func:`str`.  (Observera att :class:`str` nu är en typ och att :func:`str` anropar konstruktören för den typen.  Denna konstruktör anropar :c:func:`PyObject_Str` för att utföra själva arbetet, och :c:func:`PyObject_Str` kommer att anropa denna hanterare.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:793d1d92989fff116a4dfc1f2f628efe:l:sv",
+    "source": "The signature is the same as for :c:func:`PyObject_Str`::",
+    "previous": "Signaturen är densamma som för :c:func:`PyObject_Str`::",
+    "proposal": "Signaturen är densamma som för :c:func:`PyObject_Str`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:418391f1f0b30d95944d90e547a30885:l:sv",
+    "source": "PyObject *tp_str(PyObject *self);",
+    "previous": "PyObject *tp_str(PyObject *self);",
+    "proposal": "PyObject *tp_str(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:85e67fb7606a953f709753d0e50767d7:l:sv",
+    "source": "The function must return a string or a Unicode object.  It should be a \"friendly\" string representation of the object, as this is the representation that will be used, among other things, by the :func:`print` function.",
+    "previous": "Funktionen måste returnera en sträng eller ett Unicode-objekt.  Det bör vara en \"vänlig\" strängrepresentation av objektet, eftersom det är den representation som kommer att användas, bland annat, av funktionen :func:`print`.",
+    "proposal": "Funktionen måste returnera en sträng eller ett Unicode-objekt.  Det bör vara en \"vänlig\" strängrepresentation av objektet, eftersom det är den representation som kommer att bland annat användas av funktionen :func:`print`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f3e41060e3eb147558c9c3ae9c246802:l:sv",
+    "source": "When this field is not set, :c:func:`PyObject_Repr` is called to return a string representation.",
+    "previous": "När detta fält inte är inställt anropas :c:func:`PyObject_Repr` för att returnera en strängrepresentation.",
+    "proposal": "När detta fält inte är inställt anropas :c:func:`PyObject_Repr` för att returnera en strängrepresentation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:fca962d508b6569cae809db93989e1e3:l:sv",
+    "source": "An optional pointer to the get-attribute function.",
+    "previous": "En valfri pekare till funktionen get-attribute.",
+    "proposal": "En valfri pekare till funktionen get-attribute.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8592be7e2e9114b0a1323672ab2b5076:l:sv",
+    "source": "The signature is the same as for :c:func:`PyObject_GetAttr`::",
+    "previous": "Signaturen är densamma som för :c:func:`PyObject_GetAttr`::",
+    "proposal": "Signaturen är densamma som för :c:func:`PyObject_GetAttr`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:36cc4a748b835a89db59ae99bde46c47:l:sv",
+    "source": "PyObject *tp_getattro(PyObject *self, PyObject *attr);",
+    "previous": "PyObject *tp_getattro(PyObject *self, PyObject *attr);",
+    "proposal": "PyObject *tp_getattro(PyObject *self, PyObject *attr);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:414e8c43683c19256380a202fd537e35:l:sv",
+    "source": "It is usually convenient to set this field to :c:func:`PyObject_GenericGetAttr`, which implements the normal way of looking for object attributes.",
+    "previous": "Det är oftast lämpligt att ställa in detta fält till :c:func:`PyObject_GenericGetAttr`, som implementerar det normala sättet att leta efter objektattribut.",
+    "proposal": "Det är oftast lämpligt att ställa in detta fält till :c:func:`PyObject_GenericGetAttr`, som implementerar det normala sättet att leta efter objektattribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:9b5bd9120bf9c76be8ab14c9acc10249:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_getattr`: a subtype inherits both :c:member:`~PyTypeObject.tp_getattr` and :c:member:`~PyTypeObject.tp_getattro` from its base type when the subtype's :c:member:`~PyTypeObject.tp_getattr` and :c:member:`~PyTypeObject.tp_getattro` are both ``NULL``.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_getattr`: en subtyp ärver både :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` båda är ``NULL``.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_getattr`: en subtyp ärver både :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` båda är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:747009906005f78ab309244c83dd1482:l:sv",
+    "source": ":c:data:`PyBaseObject_Type` uses :c:func:`PyObject_GenericGetAttr`.",
+    "previous": ":c:data:`PyBaseObject_Type` använder :c:func:`PyObject_GenericGetAttr`.",
+    "proposal": ":c:data:`PyBaseObject_Type` använder :c:func:`PyObject_GenericGetAttr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d9af18a291d44c82d431e90b39be80d3:l:sv",
+    "source": "The signature is the same as for :c:func:`PyObject_SetAttr`::",
+    "previous": "Signaturen är densamma som för :c:func:`PyObject_SetAttr`::",
+    "proposal": "Signaturen är densamma som för :c:func:`PyObject_SetAttr`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:612f90e040426a4209e07dc07b61b081:l:sv",
+    "source": "In addition, setting *value* to ``NULL`` to delete an attribute must be supported.  It is usually convenient to set this field to :c:func:`PyObject_GenericSetAttr`, which implements the normal way of setting object attributes.",
+    "previous": "Dessutom måste det finnas stöd för att sätta *value* till ``NULL`` för att ta bort ett attribut.  Det är vanligtvis bekvämt att ställa in detta fält till :c:func:`PyObject_GenericSetAttr`, som implementerar det normala sättet att ställa in objektattribut.",
+    "proposal": "Dessutom måste det finnas stöd för att sätta *value* till ``NULL`` för att ta bort ett attribut.  Det är vanligtvis lämpligt att sätta detta fält till :c:func:`PyObject_GenericSetAttr`, som implementerar det normala sättet att ställa in objektattribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:00d8aecda7209138a79411ccecff6d0f:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_setattr`: a subtype inherits both :c:member:`~PyTypeObject.tp_setattr` and :c:member:`~PyTypeObject.tp_setattro` from its base type when the subtype's :c:member:`~PyTypeObject.tp_setattr` and :c:member:`~PyTypeObject.tp_setattro` are both ``NULL``.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_setattr`: en subtyp ärver både :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` båda är ``NULL``.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_setattr`: en subtyp ärver både :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` båda är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:677d11f821e1525070d510172675723e:l:sv",
+    "source": ":c:data:`PyBaseObject_Type` uses :c:func:`PyObject_GenericSetAttr`.",
+    "previous": ":c:data:`PyBaseObject_Type` använder :c:func:`PyObject_GenericSetAttr`.",
+    "proposal": ":c:data:`PyBaseObject_Type` använder :c:func:`PyObject_GenericSetAttr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5be068a84ce3376c7ae7636327fe1b95:l:sv",
+    "source": "Pointer to an additional structure that contains fields relevant only to objects which implement the buffer interface.  These fields are documented in :ref:`buffer-structs`.",
+    "previous": "Pekare till en ytterligare struktur som innehåller fält som endast är relevanta för objekt som implementerar buffertgränssnittet.  Dessa fält är dokumenterade i :ref:`buffer-structs`.",
+    "proposal": "Pekare till en ytterligare struktur som innehåller fält som endast är relevanta för objekt som implementerar buffertgränssnittet.  Dessa fält är dokumenterade i :ref:`buffer-structs`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:63cb8fc3c598dd8169ae9ba909f0fab9:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_as_buffer` field is not inherited, but the contained fields are inherited individually.",
+    "previous": "Fältet :c:member:`~PyTypeObject.tp_as_buffer` ärvs inte, men de ingående fälten ärvs individuellt.",
+    "proposal": "Fältet :c:member:`~PyTypeObject.tp_as_buffer` ärvs inte, men de ingående fälten ärvs individuellt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

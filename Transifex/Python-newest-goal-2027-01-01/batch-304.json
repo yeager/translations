@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8c55173c6217f8d17e960f6c50f0a816:l:sv",
+    "source": "This field is a bit mask of various flags.  Some flags indicate variant semantics for certain situations; others are used to indicate that certain fields in the type object (or in the extension structures referenced via :c:member:`~PyTypeObject.tp_as_number`, :c:member:`~PyTypeObject.tp_as_sequence`, :c:member:`~PyTypeObject.tp_as_mapping`, and :c:member:`~PyTypeObject.tp_as_buffer`) that were historically not always present are valid; if such a flag bit is clear, the type fields it guards must not be accessed and must be considered to have a zero or ``NULL`` value instead.",
+    "previous": "Detta fält är en bitmask med olika flaggor.  Vissa flaggor anger varierande semantik för vissa situationer; andra används för att ange att vissa fält i typobjektet (eller i de tilläggsstrukturer som refereras via :c:member:`~PyTypeObject.tp_as_number`, :c:member:`~PyTypeObject.tp_as_sequence`, :c:member:`~PyTypeObject.tp_as_mapping`, och :c:member:`~PyTypeObject.tp_as_buffer`) som historiskt sett inte alltid funnits är giltiga; om en sådan flaggbit är klar får de typfält som den skyddar inte nås och måste anses ha värdet noll eller ``NULL`` istället.",
+    "proposal": "Detta fält är en bitmask med olika flaggor.  Vissa flaggor anger varierande semantik för vissa situationer; andra används för att ange att vissa fält i typobjektet (eller i de tilläggsstrukturer som refereras via :c:member:`~PyTypeObject.tp_as_number`, :c:member:`~PyTypeObject.tp_as_sequence`, :c:member:`~PyTypeObject.tp_as_mapping`, och :c:member:`~PyTypeObject.tp_as_buffer`) som historiskt sett inte alltid funnits är giltiga; om en sådan flaggbit är klar får de typfält som den skyddar inte nås och måste anses ha värdet noll eller ``NULL`` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:20533f2f4d0767634307d3c62c859dd8:l:sv",
+    "source": "Inheritance of this field is complicated.  Most flag bits are inherited individually, i.e. if the base type has a flag bit set, the subtype inherits this flag bit.  The flag bits that pertain to extension structures are strictly inherited if the extension structure is inherited, i.e. the base type's value of the flag bit is copied into the subtype together with a pointer to the extension structure.  The :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit is inherited together with the :c:member:`~PyTypeObject.tp_traverse` and :c:member:`~PyTypeObject.tp_clear` fields, i.e. if the :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit is clear in the subtype and the :c:member:`~PyTypeObject.tp_traverse` and :c:member:`~PyTypeObject.tp_clear` fields in the subtype exist and have ``NULL`` values.",
+    "previous": "Nedärvningen av detta fält är komplicerad.  De flesta flaggbitar ärvs individuellt, dvs. om bastypen har en flaggbit inställd ärver subtypen denna flaggbit.  De flaggbitar som hör till tilläggsstrukturer ärvs strikt om tilläggsstrukturen ärvs, d.v.s. bastypens värde på flaggbiten kopieras till subtypen tillsammans med en pekare till tilläggsstrukturen.  Flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` ärvs tillsammans med fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear`, dvs. om flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` är klar i subtypen och fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` i subtypen finns och har värdena ``NULL``.",
+    "proposal": "Nedärvningen av detta fält är komplicerad.  De flesta flaggbitar ärvs individuellt, dvs. om bastypen har en flaggbit inställd ärver subtypen denna flaggbit.  De flaggbitar som hör till tilläggsstrukturer ärvs strikt om tilläggsstrukturen ärvs, d.v.s. bastypens värde på flaggbiten kopieras till subtypen tillsammans med en pekare till tilläggsstrukturen.  Flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` ärvs tillsammans med fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear`, dvs. om flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` är klar i subtypen och fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` i subtypen finns och har värdena ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:ae327991c872767a4104c21784bf07ac:l:sv",
+    "source": ":c:data:`PyBaseObject_Type` uses ``Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE``.",
+    "previous": ":c:data:`PyBaseObject_Type` använder ``Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE``.",
+    "proposal": ":c:data:`PyBaseObject_Type` använder ``Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0d3e74b3c5325315c9a056cfa7642107:l:sv",
+    "source": "**Bit Masks:**",
+    "previous": "**Bitmasker:**",
+    "proposal": "**Bitmasker:**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3afff60e2379cd5ed9babfe742bcbd77:l:sv",
+    "source": "The following bit masks are currently defined; these can be ORed together using the ``|`` operator to form the value of the :c:member:`~PyTypeObject.tp_flags` field.  The macro :c:func:`PyType_HasFeature` takes a type and a flags value, *tp* and *f*, and checks whether ``tp->tp_flags & f`` is non-zero.",
+    "previous": "Följande bitmasker är för närvarande definierade; dessa kan kombineras med operatorn ``|`` för att bilda värdet i fältet :c:member:`~PyTypeObject.tp_flags`.  Makrot :c:func:`PyType_HasFeature` tar en typ och ett flaggvärde, *tp* och *f*, och kontrollerar om ``tp->tp_flags & f`` är icke-noll.",
+    "proposal": "Följande bitmasker är för närvarande definierade; dessa kan kombineras med operatorn ``|`` för att bilda värdet i fältet :c:member:`~PyTypeObject.tp_flags`.  Makrot :c:func:`PyType_HasFeature` tar en typ och ett flaggvärde, *tp* och *f*, och kontrollerar om ``tp->tp_flags & f`` är icke-noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:fa6a01e6be75c335860a6b96165f656e:l:sv",
+    "source": "This bit is set when the type object itself is allocated on the heap, for example, types created dynamically using :c:func:`PyType_FromSpec`.  In this case, the :c:member:`~PyObject.ob_type` field of its instances is considered a reference to the type, and the type object is INCREF'ed when a new instance is created, and DECREF'ed when an instance is destroyed (this does not apply to instances of subtypes; only the type referenced by the instance's ob_type gets INCREF'ed or DECREF'ed). Heap types should also :ref:`support garbage collection <supporting-cycle-detection>` as they can form a reference cycle with their own module object.",
+    "previous": "Denna bit är inställd när själva typobjektet allokeras på heapen, t.ex. typer som skapas dynamiskt med :c:func:`PyType_FromSpec`.  I detta fall betraktas fältet :c:member:`~PyObject.ob_type` i dess instanser som en referens till typen, och typobjektet INCREF'ed när en ny instans skapas, och DECREF'ed när en instans förstörs (detta gäller inte instanser av subtyper; endast den typ som instansens ob_type refererar till INCREF'ed eller DECREF'ed). Heap-typer bör också :ref:`stödja garbage collection <supporting-cycle-detection>` eftersom de kan bilda en referenscykel med sitt eget modulobjekt.",
+    "proposal": "Denna bit är inställd när själva typobjektet allokeras på heapen, t.ex. typer som skapas dynamiskt med :c:func:`PyType_FromSpec`.  I detta fall betraktas fältet :c:member:`~PyObject.ob_type` i dess instanser som en referens till typen, och typobjektet INCREF'ed när en ny instans skapas, och DECREF'ed när en instans förstörs (detta gäller inte instanser av subtyper; endast den typ som instansens ob_type refererar till INCREF'ed eller DECREF'ed). Heap-typer bör också :ref:`stödja garbage collection <supporting-cycle-detection>` eftersom de kan bilda en referenscykel med sitt eget modulobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a4998851e6b33cdb98b33341af28233e:l:sv",
+    "source": "This bit is set when the type object has been fully initialized by :c:func:`PyType_Ready`.",
+    "previous": "Denna bit är inställd när typobjektet har initialiserats fullständigt av :c:func:`PyType_Ready`.",
+    "proposal": "Denna bit är inställd när typobjektet har initialiserats fullständigt av :c:func:`PyType_Ready`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f3c4ba4b985e505414f59f9eafb78937:l:sv",
+    "source": "This bit is set while :c:func:`PyType_Ready` is in the process of initializing the type object.",
+    "previous": "Denna bit är inställd när :c:func:`PyType_Ready` håller på att initiera typobjektet.",
+    "proposal": "Denna bit är inställd när :c:func:`PyType_Ready` håller på att initiera typobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:34ad77e7eaef4df5856a943cc4f4f128:l:sv",
+    "source": "This bit is set when the object supports garbage collection.  If this bit is set, memory for new instances (see :c:member:`~PyTypeObject.tp_alloc`) must be allocated using :c:macro:`PyObject_GC_New` or :c:func:`PyType_GenericAlloc` and deallocated (see :c:member:`~PyTypeObject.tp_free`) using :c:func:`PyObject_GC_Del`.  More information in section :ref:`supporting-cycle-detection`.",
+    "previous": "Denna bit är inställd när objektet stöder garbage collection.  Om denna bit är inställd måste minne för nya instanser (se :c:member:`~PyTypeObject.tp_alloc`) allokeras med :c:macro:`PyObject_GC_New` eller :c:func:`PyType_GenericAlloc` och avallokeras (se :c:member:`~PyTypeObject.tp_free`) med :c:func:`PyObject_GC_Del`.  Mer information finns i avsnitt :ref:`supporting-cycle-detection`.",
+    "proposal": "Denna bit är inställd när objektet stöder garbage collection.  Om denna bit är inställd måste minne för nya instanser (se :c:member:`~PyTypeObject.tp_alloc`) allokeras med :c:macro:`PyObject_GC_New` eller :c:func:`PyType_GenericAlloc` och avallokeras (se :c:member:`~PyTypeObject.tp_free`) med :c:func:`PyObject_GC_Del`.  Mer information finns i avsnitt :ref:`supporting-cycle-detection`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:793eea31854a3bfef4842b1e5c68c9da:l:sv",
+    "source": "Group: :c:macro:`Py_TPFLAGS_HAVE_GC`, :c:member:`~PyTypeObject.tp_traverse`, :c:member:`~PyTypeObject.tp_clear`",
+    "previous": "Grupp: :c:makro:`Py_TPFLAGS_HAVE_GC`, :c:member:`~PyTypeObject.tp_traverse`, :c:member:`~PyTypeObject.tp_clear`",
+    "proposal": "Grupp: :c:makro:`Py_TPFLAGS_HAVE_GC`, :c:member:`~PyTypeObject.tp_traverse`, :c:member:`~PyTypeObject.tp_clear`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:eb1df1fd4c3adf5626341e65aa448e2d:l:sv",
+    "source": "The :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit is inherited together with the :c:member:`~PyTypeObject.tp_traverse` and :c:member:`~PyTypeObject.tp_clear` fields, i.e.  if the :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit is clear in the subtype and the :c:member:`~PyTypeObject.tp_traverse` and :c:member:`~PyTypeObject.tp_clear` fields in the subtype exist and have ``NULL`` values.",
+    "previous": "Flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` ärvs tillsammans med fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear`, dvs.  om flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` är klar i subtypen och fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` i subtypen finns och har värdena ``NULL``.",
+    "proposal": "Flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` ärvs tillsammans med fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear`, dvs.  om flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC` är klar i subtypen och fälten :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` i subtypen finns och har värdena ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:174ab5c727c8a2dcc2404de151eab1a5:l:sv",
+    "source": "This is a bitmask of all the bits that pertain to the existence of certain fields in the type object and its extension structures. Currently, it includes the following bits: :c:macro:`Py_TPFLAGS_HAVE_STACKLESS_EXTENSION`.",
+    "previous": "Detta är en bitmask med alla de bitar som rör förekomsten av vissa fält i typobjektet och dess tilläggsstrukturer. För närvarande innehåller den följande bitar: :c:macro:`Py_TPFLAGS_HAVE_STACKLESS_EXTENSION`.",
+    "proposal": "Detta är en bitmask med alla de bitar som rör förekomsten av vissa fält i typobjektet och dess tilläggsstrukturer. För närvarande innehåller den följande bitar: :c:macro:`Py_TPFLAGS_HAVE_STACKLESS_EXTENSION`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f351715921411f67d1ef4bfc3edf216a:l:sv",
+    "source": "If this flag is set for ``type(meth)``, then:",
+    "previous": "Om denna flagga är inställd för ``typ(meth)``, då:",
+    "proposal": "Om denna flagga är inställd för ``typ(meth)``, då:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:51e3fd3d17f11d099093256bf0ae8bb2:l:sv",
+    "source": "``meth.__get__(obj, cls)(*args, **kwds)`` (with ``obj`` not None) must be equivalent to ``meth(obj, *args, **kwds)``.",
+    "previous": "``meth.__get__(obj, cls)(*args, **kwds)`` (med ``obj`` inte None) måste vara likvärdig med ``meth(obj, *args, **kwds)``.",
+    "proposal": "``meth.__get__(obj, cls)(*args, **kwds)`` (med ``obj`` inte None) måste vara likvärdig med ``meth(obj, *args, **kwds)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e2b2abe0d188bce6b8c8973c9fd544a3:l:sv",
+    "source": "``meth.__get__(None, cls)(*args, **kwds)`` must be equivalent to ``meth(*args, **kwds)``.",
+    "previous": "``meth.__get__(None, cls)(*args, **kwds)`` måste vara likvärdig med ``meth(*args, **kwds)``.",
+    "proposal": "``meth.__get__(None, cls)(*args, **kwds)`` måste vara likvärdig med ``meth(*args, **kwds)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:202c6c93d2c190df0b3f7de9e099abed:l:sv",
+    "source": "This flag enables an optimization for typical method calls like ``obj.meth()``: it avoids creating a temporary \"bound method\" object for ``obj.meth``.",
+    "previous": "Denna flagga möjliggör en optimering för typiska metodanrop som ``obj.meth()``: den undviker att skapa ett tillfälligt \"bound method\"-objekt för ``obj.meth``.",
+    "proposal": "Denna flagga möjliggör en optimering för typiska metodanrop som ``obj.meth()``: den undviker att skapa ett tillfälligt objekt för en bunden metod för ``obj.meth``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c214592e4c6b52c44e1b82108a08b746:l:sv",
+    "source": "This flag is never inherited by types without the :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` flag set.  For extension types, it is inherited whenever :c:member:`~PyTypeObject.tp_descr_get` is inherited.",
+    "previous": "Denna flagga ärvs aldrig av typer som inte har flaggan :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` inställd.  För tilläggstyper ärvs den närhelst :c:member:`~PyTypeObject.tp_descr_get` ärvs.",
+    "proposal": "Denna flagga ärvs aldrig av typer som inte har flaggan :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` inställd.  För tilläggstyper ärvs den närhelst :c:member:`~PyTypeObject.tp_descr_get` ärvs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d0f41ed8c8f559af1ac2ff584d56012a:l:sv",
+    "source": "This bit indicates that instances of the class have a :attr:`~object.__dict__` attribute, and that the space for the dictionary is managed by the VM.",
+    "previous": "Denna bit anger att instanser av klassen har attributet :attr:`~object.__dict__` och att utrymmet för ordlistan hanteras av den virtuella datorn.",
+    "proposal": "Denna bit anger att instanser av klassen har attributet :attr:`~object.__dict__` och att utrymmet för ordboken hanteras av den virtuella maskinen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d5f890f5909726fd70aa7e1b4a15b027:l:sv",
+    "source": "The type traverse function must call :c:func:`PyObject_VisitManagedDict` and its clear function must call :c:func:`PyObject_ClearManagedDict`.",
+    "previous": "Typövergångsfunktionen måste anropa :c:func:`PyObject_VisitManagedDict` och dess rensningsfunktion måste anropa :c:func:`PyObject_ClearManagedDict`.",
+    "proposal": "Typens traverseringsfunktion måste anropa :c:func:`PyObject_VisitManagedDict` och dess rensningsfunktion måste anropa :c:func:`PyObject_ClearManagedDict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:fa9e6c380da0e9a6e94b61b75a451ff7:l:sv",
+    "source": "This flag is inherited unless the :c:member:`~PyTypeObject.tp_dictoffset` field is set in a superclass.",
+    "previous": "Denna flagga ärvs om inte fältet :c:member:`~PyTypeObject.tp_dictoffset` är inställt i en superklass.",
+    "proposal": "Denna flagga ärvs om inte fältet :c:member:`~PyTypeObject.tp_dictoffset` är inställt i en superklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

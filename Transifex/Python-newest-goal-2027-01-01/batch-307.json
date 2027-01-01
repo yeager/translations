@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3ccd31dd0f42ab5440d8662260c2388c:l:sv",
+    "source": "If an object is a member of a :term:`cyclic isolate`, Python will not automatically clear it if any member of the cyclic isolate has not yet been automatically finalized (:c:member:`~PyTypeObject.tp_finalize`).",
+    "previous": "Om ett objekt är medlem i ett :term:`cykliskt isolat`, kommer Python inte automatiskt att rensa det om någon medlem i det cykliska isolatet ännu inte har slutförts automatiskt (:c:member:`~PyTypeObject.tp_finalize`).",
+    "proposal": "Om ett objekt är medlem i ett :term:`cykliskt isolat`, kommer Python inte automatiskt att rensa det om någon medlem i det cykliska isolatet ännu inte har finaliserats automatiskt (:c:member:`~PyTypeObject.tp_finalize`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4c09c97ec4943e60cc6121a56461e9e5:l:sv",
+    "source": "Python will not destroy an object until after any automatic calls to its :c:member:`!tp_clear` function have returned.  This ensures that the act of breaking a reference cycle does not invalidate the ``self`` pointer while :c:member:`!tp_clear` is still executing.",
+    "previous": "Python kommer inte att förstöra ett objekt förrän efter att alla automatiska anrop till dess :c:member:`!tp_clear`-funktion har returnerats.  Detta säkerställer att handlingen att bryta en referenscykel inte ogiltigförklarar ``self``-pekaren medan :c:member:`!tp_clear` fortfarande körs.",
+    "proposal": "Python kommer inte att förstöra ett objekt förrän efter att alla automatiska anrop till dess :c:member:`!tp_clear`-funktion har returnerats.  Detta säkerställer att handlingen att bryta en referenscykel inte ogiltigförklarar ``self``-pekaren medan :c:member:`!tp_clear` fortfarande körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b76044c49a8f4aff8ee07c3df7afd09a:l:sv",
+    "source": "Python will not automatically call :c:member:`!tp_clear` multiple times concurrently.",
+    "previous": "Python kommer inte automatiskt att anropa :c:member:`!tp_clear` flera gånger samtidigt.",
+    "proposal": "Python kommer inte automatiskt att anropa :c:member:`!tp_clear` flera gånger samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:30c32b7c1477a5ebbf9190330bdd244f:l:sv",
+    "source": "Taken together, all :c:member:`~PyTypeObject.tp_clear` functions in the system must combine to break all reference cycles.  This is subtle, and if in any doubt supply a :c:member:`~PyTypeObject.tp_clear` function.  For example, the tuple type does not implement a :c:member:`~PyTypeObject.tp_clear` function, because it's possible to prove that no reference cycle can be composed entirely of tuples.  Therefore the :c:member:`~PyTypeObject.tp_clear` functions of other types are responsible for breaking any cycle containing a tuple.  This isn't immediately obvious, and there's rarely a good reason to avoid implementing :c:member:`~PyTypeObject.tp_clear`.",
+    "previous": "Sammantaget måste alla :c:member:`~PyTypeObject.tp_clear`-funktioner i systemet kombineras för att bryta alla referenscykler.  Detta är subtilt, och om du är osäker kan du använda en :c:member:`~PyTypeObject.tp_clear`-funktion.  Till exempel implementerar inte tupeltypen en :c:member:`~PyTypeObject.tp_clear`-funktion, eftersom det är möjligt att bevisa att ingen referenscykel kan bestå helt av tuplar.  Därför är :c:member:`~PyTypeObject.tp_clear`-funktioner av andra typer ansvariga för att bryta alla cykler som innehåller en tupel.  Detta är inte omedelbart uppenbart, och det finns sällan en bra anledning att undvika att implementera :c:member:`~PyTypeObject.tp_clear`.",
+    "proposal": "Sammantaget måste alla :c:member:`~PyTypeObject.tp_clear`-funktioner i systemet bryta alla referenscykler. Detta är en subtil fråga, så tillhandahåll en :c:member:`~PyTypeObject.tp_clear`-funktion om du är det minsta osäker. Tupeltypen implementerar till exempel inte någon :c:member:`~PyTypeObject.tp_clear`-funktion, eftersom det går att bevisa att ingen referenscykel kan bestå enbart av tuplar. Därför ansvarar :c:member:`~PyTypeObject.tp_clear`-funktionerna för andra typer för att bryta alla cykler som innehåller en tupel. Detta är inte omedelbart uppenbart och det finns sällan någon god anledning att undvika att implementera :c:member:`~PyTypeObject.tp_clear`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2949f62f04b1d99fa66a0886d42141ef:l:sv",
+    "source": "Implementations of :c:member:`~PyTypeObject.tp_clear` should drop the instance's references to those of its members that may be Python objects, and set its pointers to those members to ``NULL``, as in the following example::",
+    "previous": "Implementeringar av :c:member:`~PyTypeObject.tp_clear` bör ta bort instansens referenser till de av dess medlemmar som kan vara Python-objekt, och sätta dess pekare till dessa medlemmar till ``NULL``, som i följande exempel::",
+    "proposal": "Implementeringar av :c:member:`~PyTypeObject.tp_clear` bör ta bort instansens referenser till de av dess medlemmar som kan vara Python-objekt, och sätta dess pekare till dessa medlemmar till ``NULL``, som i följande exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:95638660f6d7c975064069f7798b43ff:l:sv",
+    "source": "static int\nlocal_clear(PyObject *op)\n{\n    localobject *self = (localobject *) op;\n    Py_CLEAR(self->key);\n    Py_CLEAR(self->args);\n    Py_CLEAR(self->kw);\n    Py_CLEAR(self->dict);\n    return 0;\n}",
+    "previous": "statisk int\nlocal_clear(PyObject *op)\n{\n    localobject *self = (localobject *) op;\n    Py_CLEAR(själv>nyckel);\n    Py_CLEAR(själv>args);\n    Py_CLEAR(själv>kw);\n    Py_CLEAR(self->dict);\n    return 0;\n}",
+    "proposal": "static int\nlocal_clear(PyObject *op)\n{\n    localobject *self = (localobject *) op;\n    Py_CLEAR(self->key);\n    Py_CLEAR(self->args);\n    Py_CLEAR(self->kw);\n    Py_CLEAR(self->dict);\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:253ab51c7ad0c06d6a790b29a9cc6fe8:l:sv",
+    "source": "The :c:func:`Py_CLEAR` macro should be used, because clearing references is delicate:  the reference to the contained object must not be released (via :c:func:`Py_DECREF`) until after the pointer to the contained object is set to ``NULL``.  This is because releasing the reference may cause the contained object to become trash, triggering a chain of reclamation activity that may include invoking arbitrary Python code (due to finalizers, or weakref callbacks, associated with the contained object). If it's possible for such code to reference *self* again, it's important that the pointer to the contained object be ``NULL`` at that time, so that *self* knows the contained object can no longer be used.  The :c:func:`Py_CLEAR` macro performs the operations in a safe order.",
+    "previous": "Makrot :c:func:`Py_CLEAR` bör användas eftersom det är känsligt att rensa referenser: referensen till det ingående objektet får inte släppas (via :c:func:`Py_DECREF`) förrän efter att pekaren till det ingående objektet har satts till ``NULL``.  Detta beror på att frigörandet av referensen kan leda till att det inneslutna objektet blir skräp, vilket utlöser en kedja av återvinningsaktiviteter som kan inkludera anrop av godtycklig Python-kod (på grund av finalizers eller weakref callbacks som är associerade med det inneslutna objektet). Om det är möjligt för sådan kod att referera till *self* igen, är det viktigt att pekaren till det inneslutna objektet är ``NULL`` vid den tidpunkten, så att *self* vet att det inneslutna objektet inte längre kan användas.  Makrot :c:func:`Py_CLEAR` utför dessa operationer i en säker ordning.",
+    "proposal": "Makrot :c:func:`Py_CLEAR` bör användas eftersom det är känsligt att rensa referenser: referensen till det ingående objektet får inte släppas (via :c:func:`Py_DECREF`) förrän efter att pekaren till det ingående objektet har satts till ``NULL``.  Detta beror på att frigörandet av referensen kan leda till att det inneslutna objektet blir skräp, vilket utlöser en kedja av återvinningsaktiviteter som kan inkludera anrop av godtycklig Python-kod (på grund av finaliserare eller återanropsfunktioner för svaga referenser som är associerade med det inneslutna objektet). Om det är möjligt för sådan kod att referera till *self* igen, är det viktigt att pekaren till det inneslutna objektet är ``NULL`` vid den tidpunkten, så att *self* vet att det inneslutna objektet inte längre kan användas.  Makrot :c:func:`Py_CLEAR` utför dessa operationer i en säker ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4e3df659ff675c295159523e66feea32:l:sv",
+    "source": "PyObject_ClearManagedDict((PyObject*)self);",
+    "previous": "PyObject_ClearManagedDict((PyObject*)self);",
+    "proposal": "PyObject_ClearManagedDict((PyObject*)self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:49a5ef474bd32f5748681b687530e424:l:sv",
+    "source": "More information about Python's garbage collection scheme can be found in section :ref:`supporting-cycle-detection`.",
+    "previous": "Mer information om Pythons skräpplockningssystem finns i avsnitt :ref:`supporting-cycle-detection`.",
+    "proposal": "Mer information om Pythons skräpinsamlingssystem finns i avsnitt :ref:`supporting-cycle-detection`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2e2b1cf999418582cfbe90e380038a3f:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_traverse` and the :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit: the flag bit, :c:member:`~PyTypeObject.tp_traverse`, and :c:member:`~PyTypeObject.tp_clear` are all inherited from the base type if they are all zero in the subtype.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_traverse` och flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC`: flaggbiten, :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` ärvs alla från bastypen om de alla är noll i subtypen.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_traverse` och flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC`: flaggbiten, :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` ärvs alla från bastypen om de alla är noll i subtypen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4b883c098de1fa968a900bb522194a64:l:sv",
+    "source": "The first parameter is guaranteed to be an instance of the type that is defined by :c:type:`PyTypeObject`.",
+    "previous": "Den första parametern är garanterat en instans av den typ som definieras av :c:type:`PyTypeObject`.",
+    "proposal": "Den första parametern är garanterat en instans av den typ som definieras av :c:type:`PyTypeObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:26b680e4be01f5d7cf45eca08fdfb0f8:l:sv",
+    "source": "The function should return the result of the comparison (usually ``Py_True`` or ``Py_False``).  If the comparison is undefined, it must return ``Py_NotImplemented``, if another error occurred it must return ``NULL`` and set an exception condition.",
+    "previous": "Funktionen ska returnera resultatet av jämförelsen (vanligtvis ``Py_True`` eller ``Py_False``).  Om jämförelsen är odefinierad måste den returnera ``Py_NotImplemented``, om ett annat fel inträffade måste den returnera ``NULL`` och sätta ett undantagsvillkor.",
+    "proposal": "Funktionen ska returnera resultatet av jämförelsen (vanligtvis ``Py_True`` eller ``Py_False``).  Om jämförelsen är odefinierad måste den returnera ``Py_NotImplemented``, om ett annat fel inträffade måste den returnera ``NULL`` och ange ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3aab93c1b5453ad7d5162740fab84e63:l:sv",
+    "source": "The following constants are defined to be used as the third argument for :c:member:`~PyTypeObject.tp_richcompare` and for :c:func:`PyObject_RichCompare`:",
+    "previous": "Följande konstanter är definierade för att användas som det tredje argumentet för :c:member:`~PyTypeObject.tp_richcompare` och för :c:func:`PyObject_RichCompare`:",
+    "proposal": "Följande konstanter är definierade för att användas som det tredje argumentet för :c:member:`~PyTypeObject.tp_richcompare` och för :c:func:`PyObject_RichCompare`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:79deecfc12a2e34785e1f7a436eeb888:l:sv",
+    "source": "Constant",
+    "previous": "Konstant",
+    "proposal": "Konstant",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0a8cb62da107b057db5ac48f2b1f15f3:l:sv",
+    "source": "Comparison",
+    "previous": "Jämförelse",
+    "proposal": "Jämförelse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2d8c640a340716b58754d3b5ebc711e6:l:sv",
+    "source": "Return ``Py_True`` or ``Py_False`` from the function, depending on the result of a comparison. VAL_A and VAL_B must be orderable by C comparison operators (for example, they may be C ints or floats). The third argument specifies the requested operation, as for :c:func:`PyObject_RichCompare`.",
+    "previous": "Returnerar ``Py_True`` eller ``Py_False`` från funktionen, beroende på resultatet av en jämförelse. VAL_A och VAL_B måste kunna ordnas av C:s jämförelseoperatorer (de kan t.ex. vara C:s ints eller floats). Det tredje argumentet specificerar den begärda operationen, som för :c:func:`PyObject_RichCompare`.",
+    "proposal": "Returnerar ``Py_True`` eller ``Py_False`` från funktionen beroende på resultatet av en jämförelse. VAL_A och VAL_B måste kunna ordnas med C:s jämförelseoperatorer (de kan till exempel vara heltal eller flyttal i C). Det tredje argumentet anger den begärda operationen, som för :c:func:`PyObject_RichCompare`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:63d5ed68ce4a556e2f1068da0091b17c:l:sv",
+    "source": "The returned value is a new :term:`strong reference`.",
+    "previous": "Det returnerade värdet är en ny :term:`strong reference`.",
+    "proposal": "Det returnerade värdet är en ny :term:`strong reference`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6f2ba198f4c3c3e85fe1a82029a1e625:l:sv",
+    "source": "On error, sets an exception and returns ``NULL`` from the function.",
+    "previous": "Vid fel, anger ett undantag och returnerar ``NULL`` från funktionen.",
+    "proposal": "Vid fel, anger ett undantag och returnerar ``NULL`` från funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:588f6afdf51308f76fcaa000d1d933ea:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_hash`: a subtype inherits :c:member:`~PyTypeObject.tp_richcompare` and :c:member:`~PyTypeObject.tp_hash` when the subtype's :c:member:`~PyTypeObject.tp_richcompare` and :c:member:`~PyTypeObject.tp_hash` are both ``NULL``.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_hash`: en subtyp ärver :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash` när subtypens :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash` båda är ``NULL``.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_hash`: en subtyp ärver :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash` när subtypens :c:member:`~PyTypeObject.tp_richcompare` och :c:member:`~PyTypeObject.tp_hash` båda är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b1046fcb6641cdf3822e84b24814ce55:l:sv",
+    "source": ":c:data:`PyBaseObject_Type` provides a :c:member:`~PyTypeObject.tp_richcompare` implementation, which may be inherited.  However, if only :c:member:`~PyTypeObject.tp_hash` is defined, not even the inherited function is used and instances of the type will not be able to participate in any comparisons.",
+    "previous": ":c:data:`PyBaseObject_Type` tillhandahåller en :c:member:`~PyTypeObject.tp_richcompare`-implementation, som kan ärvas.  Men om endast :c:member:`~PyTypeObject.tp_hash` definieras, används inte ens den ärvda funktionen och instanser av typen kommer inte att kunna delta i några jämförelser.",
+    "proposal": ":c:data:`PyBaseObject_Type` tillhandahåller en :c:member:`~PyTypeObject.tp_richcompare`-implementation, som kan ärvas.  Men om endast :c:member:`~PyTypeObject.tp_hash` definieras, används inte ens den ärvda funktionen och instanser av typen kommer inte att kunna delta i några jämförelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
