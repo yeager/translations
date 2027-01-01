@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:a3aa7e7f936a59dc4313d17191c96e93:l:sv",
+    "source": "Flag to request a writable buffer.",
+    "previous": "Flagga för att begära en skrivbar buffert.",
+    "proposal": "Flagga för att begära en skrivbar buffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:87cf0fb21bb2b1079a9a5fa8bfb35e0f:l:sv",
+    "source": "Create a memoryview object using *mem* as the underlying buffer. *flags* can be one of :c:macro:`PyBUF_READ` or :c:macro:`PyBUF_WRITE`.",
+    "previous": "Skapa ett memoryview-objekt med *mem* som underliggande buffert. *flags* kan vara en av :c:macro:`PyBUF_READ` eller :c:macro:`PyBUF_WRITE`.",
+    "proposal": "Skapa ett memoryview-objekt med *mem* som underliggande buffert. *flags* kan vara antingen :c:macro:`PyBUF_READ` eller :c:macro:`PyBUF_WRITE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:bb8adf96789bc85208d58fdaae6c6475:l:sv",
+    "source": "Create a memoryview object wrapping the given buffer structure *view*. For simple byte buffers, :c:func:`PyMemoryView_FromMemory` is the preferred function.",
+    "previous": "Skapar ett memoryview-objekt som omsluter den givna buffertstrukturen *view*. För enkla byte-buffertar är :c:func:`PyMemoryView_FromMemory` den föredragna funktionen.",
+    "proposal": "Skapa ett memoryview-objekt som omsluter den givna buffertstrukturen *view*. För enkla byte-buffertar är :c:func:`PyMemoryView_FromMemory` den föredragna funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:35d51cd9c1c17de83a6184ec61fc8bba:l:sv",
+    "source": "Create a memoryview object to a :term:`contiguous` chunk of memory (in either 'C' or 'F'ortran *order*) from an object that defines the buffer interface. If memory is contiguous, the memoryview object points to the original memory. Otherwise, a copy is made and the memoryview points to a new bytes object.",
+    "previous": "Skapa ett memoryview-objekt till en :term:`contiguous` bit av minnet (i antingen 'C'- eller 'F'-ortran *order*) från ett objekt som definierar buffertgränssnittet. Om minnet är sammanhängande pekar memoryview-objektet på originalminnet. Annars görs en kopia och memoryview pekar på ett nytt bytes-objekt.",
+    "proposal": "Skapa ett memoryview-objekt till en :term:`contiguous` bit av minnet (i antingen ordningen 'C' eller 'Fortran') från ett objekt som definierar buffertgränssnittet. Om minnet är sammanhängande pekar memoryview-objektet på originalminnet. Annars görs en kopia och memoryview pekar på ett nytt bytes-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:9f587e91636692bddb8e96d5b89557e6:l:sv",
+    "source": "*buffertype* can be one of :c:macro:`PyBUF_READ` or :c:macro:`PyBUF_WRITE`.",
+    "previous": "*buffertype* kan vara en av :c:macro:`PyBUF_READ` eller :c:macro:`PyBUF_WRITE`.",
+    "proposal": "*buffertype* kan vara en av :c:macro:`PyBUF_READ` eller :c:macro:`PyBUF_WRITE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:d5fd80248fe7286d534fe4866d3e30ea:l:sv",
+    "source": "Return true if the object *obj* is a memoryview object.  It is not currently allowed to create subclasses of :class:`memoryview`.  This function always succeeds.",
+    "previous": "Returnerar true om objektet *obj* är ett memoryview-objekt.  Det är för närvarande inte tillåtet att skapa underklasser av :class:`memoryview`.  Denna funktion lyckas alltid.",
+    "proposal": "Returnerar true om objektet *obj* är ett memoryview-objekt.  Det är för närvarande inte tillåtet att skapa underklasser av :class:`memoryview`.  Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:ba35649b8c818697a0dc291ac9ae3f0a:l:sv",
+    "source": "Return either a pointer to the exporting object that the memoryview is based on or ``NULL`` if the memoryview has been created by one of the functions :c:func:`PyMemoryView_FromMemory` or :c:func:`PyMemoryView_FromBuffer`. *mview* **must** be a memoryview instance.",
+    "previous": "Returnerar antingen en pekare till det exporterande objektet som minnesvyn är baserad på eller ``NULL`` om minnesvyn har skapats av någon av funktionerna :c:func:`PyMemoryView_FromMemory` eller :c:func:`PyMemoryView_FromBuffer`. *mview* **måste** vara en memoryview-instans.",
+    "proposal": "Returnerar antingen en pekare till det exporterande objektet som memoryview-objektet är baserad på eller ``NULL`` om memoryview-objektet har skapats av någon av funktionerna :c:func:`PyMemoryView_FromMemory` eller :c:func:`PyMemoryView_FromBuffer`. *mview* **måste** vara en memoryview-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:89768da9df281503701de51eaf520df8:l:sv",
+    "source": "memoryview",
+    "previous": "minnesvy",
+    "proposal": "minnesvy",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:6f31631d3cbeaf92f23e184c33d34944:l:sv",
+    "source": "Instance Method Objects",
+    "previous": "Instansmetodobjekt",
+    "proposal": "Instansmetodobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:5c064bd8eabb635cacb3a564d1cf727e:l:sv",
+    "source": "An instance method is a wrapper for a :c:type:`PyCFunction` and the new way to bind a :c:type:`PyCFunction` to a class object. It replaces the former call ``PyMethod_New(func, NULL, class)``.",
+    "previous": "En instansmetod är ett omslag för en :c:type:`PyCFunction` och det nya sättet att binda en :c:type:`PyCFunction` till ett klassobjekt. Den ersätter det tidigare anropet ``PyMethod_New(func, NULL, class)``.",
+    "proposal": "En instansmetod är ett omslag för en :c:type:`PyCFunction` och det nya sättet att binda en :c:type:`PyCFunction` till ett klassobjekt. Den ersätter det tidigare anropet ``PyMethod_New(func, NULL, class)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:1d59b6d7896255d00e1824c386f0c372:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python instance method type. It is not exposed to Python programs.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Python-instansmetodtypen. Den är inte exponerad för Python-program.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Python-instansmetodtypen. Den är inte exponerad för Python-program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:38279bbf2e47f684b382128f22a80e97:l:sv",
+    "source": "Return true if *o* is an instance method object (has type :c:data:`PyInstanceMethod_Type`).  The parameter must not be ``NULL``. This function always succeeds.",
+    "previous": "Returnerar true om *o* är ett instansmetodobjekt (har typen :c:data:`PyInstanceMethod_Type`).  Parametern får inte vara ``NULL``. Denna funktion lyckas alltid.",
+    "proposal": "Returnerar sant om *o* är ett instansmetodobjekt (har typen :c:data:`PyInstanceMethod_Type`).  Parametern får inte vara ``NULL``. Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:5b47fa50cbafe121ea46a53db8766e5a:l:sv",
+    "source": "Macro version of :c:func:`PyInstanceMethod_Function` which avoids error checking.",
+    "previous": "Makroversion av :c:func:`PyInstanceMethod_Function` som undviker felkontroll.",
+    "proposal": "Makroversion av :c:func:`PyInstanceMethod_Function` som undviker felkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:40036a78d393c78d861cf251ec779f9f:l:sv",
+    "source": "Method Objects",
+    "previous": "Metod Objekt",
+    "proposal": "Metodobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:ad19f715222d5a4a9e6aef517fc4f184:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python method type.  This is exposed to Python programs as ``types.MethodType``.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons metodtyp.  Detta exponeras för Python-program som ``types.MethodType``.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons metodtyp.  Detta exponeras för Python-program som ``types.MethodType``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:77dfb21eb022dcd8ae3dda1f857585fe:l:sv",
+    "source": "Return true if *o* is a method object (has type :c:data:`PyMethod_Type`).  The parameter must not be ``NULL``.  This function always succeeds.",
+    "previous": "Returnerar true om *o* är ett metodobjekt (har typen :c:data:`PyMethod_Type`).  Parametern får inte vara ``NULL``.  Denna funktion lyckas alltid.",
+    "proposal": "Returnerar sant om *o* är ett metodobjekt (har typen :c:data:`PyMethod_Type`).  Parametern får inte vara ``NULL``.  Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:483052469d7dbcdfaff5f13e6e92389b:l:sv",
+    "source": "Return a new method object, with *func* being any callable object and *self* the instance the method should be bound. *func* is the function that will be called when the method is called. *self* must not be ``NULL``.",
+    "previous": "Returnerar ett nytt metodobjekt, där *func* är valfritt anropsbart objekt och *self* den instans som metoden ska bindas till. *func* är den funktion som kommer att anropas när metoden anropas. *self* får inte vara ``NULL``.",
+    "proposal": "Returnerar ett nytt metodobjekt, där *func* är valfritt anropsbart objekt och *self* den instans som metoden ska bindas till. *func* är den funktion som kommer att anropas när metoden anropas. *self* får inte vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--method:s:850881e0a61663ae7daa5803362cb4f0:l:sv",
+    "source": "Macro version of :c:func:`PyMethod_Function` which avoids error checking.",
+    "previous": "Makroversion av :c:func:`PyMethod_Function` som undviker felkontroll.",
+    "proposal": "Makroversion av :c:func:`PyMethod_Function` som undviker felkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

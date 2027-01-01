@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:cd865b9132b7b52cdf60dcf1f84ca1a8:l:sv",
+    "source": "Untrack an allocated memory block in the :mod:`tracemalloc` module. Do nothing if the block was not tracked.",
+    "previous": "Ta bort spårningen av ett allokerat minnesblock i modulen :mod:`tracemalloc`. Gör ingenting om blocket inte spårades.",
+    "proposal": "Ta bort spårningen av ett allokerat minnesblock i modulen :mod:`tracemalloc`. Gör ingenting om blocket inte spårades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:70188d50715ef159610c6d9d84eecd53:l:sv",
+    "source": "Return ``-2`` if tracemalloc is disabled, otherwise return ``0``.",
+    "previous": "Returnerar ``\\-2`` om tracemalloc är inaktiverat, annars returneras ``0``.",
+    "proposal": "Returnerar ``\\-2`` om tracemalloc är inaktiverat, annars returneras ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:cd607e2e39020e72772f4bcf54b2f2b8:l:sv",
+    "source": "Here is the example from section :ref:`memoryoverview`, rewritten so that the I/O buffer is allocated from the Python heap by using the first function set::",
+    "previous": "Här är exemplet från avsnitt :ref:`memoryoverview`, omskrivet så att I/O-bufferten allokeras från Pythons heap med hjälp av den första funktionen set::",
+    "proposal": "Här är exemplet från avsnitt :ref:`memoryoverview`, omskrivet så att I/O-bufferten allokeras från Pythons heap med hjälp av den första uppsättningen funktioner::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:ca8e1734cd4df0ccbaf30d95aa7c1a22:l:sv",
+    "source": "PyObject *res;\nchar *buf = (char *) PyMem_Malloc(BUFSIZ); /* for I/O */\n\nif (buf == NULL)\n    return PyErr_NoMemory();\n/* ...Do some I/O operation involving buf... */\nres = PyBytes_FromString(buf);\nPyMem_Free(buf); /* allocated with PyMem_Malloc */\nreturn res;",
+    "previous": "PyObject *res;\nchar *buf = (char *) PyMem_Malloc(BUFSIZ); /* för I/O */\n\nom (buf == NULL)\n    return PyErr_NoMemory();\n/* ...Gör någon I/O-operation som involverar buf... */\nres = PyBytes_FromString(buf);\nPyMem_Free(buf); /* allokerad med PyMem_Malloc */\nreturnera res;",
+    "proposal": "PyObject *res;\nchar *buf = (char *) PyMem_Malloc(BUFSIZ); /* for I/O */\n\nif (buf == NULL)\n    return PyErr_NoMemory();\n/* ...Do some I/O operation involving buf... */\nres = PyBytes_FromString(buf);\nPyMem_Free(buf); /* allocated with PyMem_Malloc */\nreturn res;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:2b367013e565804d2088cd6cc5c8ec79:l:sv",
+    "source": "The same code using the type-oriented function set::",
+    "previous": "Samma kod med hjälp av den typorienterade funktionen set::",
+    "proposal": "Samma kod med hjälp av den typspecifika uppsättningen funktioner::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:2a382c7e81ebd9e775bc2281dc072b1d:l:sv",
+    "source": "PyObject *res;\nchar *buf = PyMem_New(char, BUFSIZ); /* for I/O */\n\nif (buf == NULL)\n    return PyErr_NoMemory();\n/* ...Do some I/O operation involving buf... */\nres = PyBytes_FromString(buf);\nPyMem_Free(buf); /* allocated with PyMem_New */\nreturn res;",
+    "previous": "PyObject *res;\nchar *buf = PyMem_New(char, BUFSIZ); /* för I/O */\n\nif (buf == NULL)\n    return PyErr_NoMemory();\n/* ...Gör någon I/O-operation som involverar buf... */\nres = PyBytes_FromString(buf);\nPyMem_Free(buf); /* allokeras med PyMem_New */\nreturnera res;",
+    "proposal": "PyObject *res;\nchar *buf = PyMem_New(char, BUFSIZ); /* for I/O */\n\nif (buf == NULL)\n    return PyErr_NoMemory();\n/* ...Do some I/O operation involving buf... */\nres = PyBytes_FromString(buf);\nPyMem_Free(buf); /* allocated with PyMem_New */\nreturn res;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:7e0d4e2a31e7b6650d916e7b78da1dc4:l:sv",
+    "source": "Note that in the two examples above, the buffer is always manipulated via functions belonging to the same set. Indeed, it is required to use the same memory API family for a given memory block, so that the risk of mixing different allocators is reduced to a minimum. The following code sequence contains two errors, one of which is labeled as *fatal* because it mixes two different allocators operating on different heaps. ::",
+    "previous": "Observera att i de två exemplen ovan manipuleras bufferten alltid via funktioner som tillhör samma uppsättning. Det är faktiskt nödvändigt att använda samma minnes-API-familj för ett visst minnesblock, så att risken för att blanda olika allokatorer reduceras till ett minimum. Följande kodsekvens innehåller två fel, varav det ena är märkt som *dödligt* eftersom det blandar två olika allokatorer som arbetar på olika heaps. ::",
+    "proposal": "Observera att i de två exemplen ovan manipuleras bufferten alltid via funktioner som tillhör samma uppsättning. Det är faktiskt nödvändigt att använda samma minnes-API-familj för ett visst minnesblock, så att risken för att blanda olika allokatorer reduceras till ett minimum. Följande kodsekvens innehåller två fel, varav det ena är märkt som *fatalt* eftersom det blandar två olika allokatorer som arbetar på olika heapar. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:0b3f2e35057c905349d4a0f9638cb431:l:sv",
+    "source": "char *buf1 = PyMem_New(char, BUFSIZ);\nchar *buf2 = (char *) malloc(BUFSIZ);\nchar *buf3 = (char *) PyMem_Malloc(BUFSIZ);\n...\nPyMem_Del(buf3);  /* Wrong -- should be PyMem_Free() */\nfree(buf2);       /* Right -- allocated via malloc() */\nfree(buf1);       /* Fatal -- should be PyMem_Free()  */",
+    "previous": "char *buf1 = PyMem_New(char, BUFSIZ);\nchar *buf2 = (char *) malloc(BUFSIZ);\nchar *buf3 = (char *) PyMem_Malloc(BUFSIZ);\n...\nPyMem_Del(buf3); /* Fel -- borde vara PyMem_Free() */\nfree(buf2); /* Rätt -- allokerad via malloc() */\nfree(buf1); /* Fatalt -- bör vara PyMem_Free() */",
+    "proposal": "char *buf1 = PyMem_New(char, BUFSIZ);\nchar *buf2 = (char *) malloc(BUFSIZ);\nchar *buf3 = (char *) PyMem_Malloc(BUFSIZ);\n...\nPyMem_Del(buf3); /* Fel -- borde vara PyMem_Free() */\nfree(buf2); /* Rätt -- allokerad via malloc() */\nfree(buf1); /* Fatalt -- bör vara PyMem_Free() */",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:a0f10d54a8357e04f5c56650d6b0e827:l:sv",
+    "source": "In addition to the functions aimed at handling raw memory blocks from the Python heap, objects in Python are allocated and released with :c:macro:`PyObject_New`, :c:macro:`PyObject_NewVar` and :c:func:`PyObject_Free`.",
+    "previous": "Förutom de funktioner som syftar till att hantera råa minnesblock från Pythons heap allokeras och frigörs objekt i Python med :c:macro:`PyObject_New`, :c:macro:`PyObject_NewVar` och :c:func:`PyObject_Free`.",
+    "proposal": "Förutom de funktioner som syftar till att hantera råa minnesblock från Pythons heap allokeras och frigörs objekt i Python med :c:macro:`PyObject_New`, :c:macro:`PyObject_NewVar` och :c:func:`PyObject_Free`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:02c99c21474b969272f635a59af80e84:l:sv",
+    "source": "malloc (C function)",
+    "previous": "malloc (C-funktion)",
+    "proposal": "malloc (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:c2977a9cecc8046f2b89276d6dccd0d5:l:sv",
+    "source": "calloc (C function)",
+    "previous": "calloc (C-funktion)",
+    "proposal": "calloc (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:5d29158a544b58bb8a21ef9783a526f3:l:sv",
+    "source": "realloc (C function)",
+    "previous": "realloc (C-funktion)",
+    "proposal": "realloc (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:a093e1bed4bca91e0cb8f23ac375e4a8:l:sv",
+    "source": "free (C function)",
+    "previous": "fri (C-funktion)",
+    "proposal": "free (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:e0d9c9f8feed1bc0a38ab6497e8de629:l:sv",
+    "source": "MemoryView objects",
+    "previous": "MemoryView-objekt",
+    "proposal": "MemoryView-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:dd72b852ee559e317fc8bc7f85f9dd27:l:sv",
+    "source": "A :class:`memoryview` object exposes the C level :ref:`buffer interface <bufferobjects>` as a Python object which can then be passed around like any other object.",
+    "previous": "Ett :class:`memoryview`\\-objekt exponerar C-nivå :ref:`buffer interface <bufferobjects>` som ett Python-objekt som sedan kan skickas runt som vilket annat objekt som helst.",
+    "proposal": "Ett :class:`memoryview`\\-objekt exponerar C-nivåns :ref:`buffer interface <bufferobjects>` som ett Python-objekt som sedan kan skickas runt som vilket annat objekt som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:cf73e0cef69de71b23c37d88617c0434:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python memoryview type. This is the same object as :class:`memoryview` in the Python layer.",
+    "previous": "Den här instansen av :c:type:`PyTypeObject` representerar Pythons memoryview-typ. Det är samma objekt som :class:`memoryview` i Pythonlagret.",
+    "proposal": "Den här instansen av :c:type:`PyTypeObject` representerar Pythons memoryview-typ. Det är samma objekt som :class:`memoryview` i Pythonlagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:80da78b9bc93734dca980fe50ba52c52:l:sv",
+    "source": "Create a memoryview object from an object that provides the buffer interface. If *obj* supports writable buffer exports, the memoryview object will be read/write, otherwise it may be either read-only or read/write at the discretion of the exporter.",
+    "previous": "Skapa ett memoryview-objekt från ett objekt som tillhandahåller buffertgränssnittet. Om *obj* stöder skrivbar buffertexport kommer memoryview-objektet att vara skrivskyddat, annars kan det vara antingen skrivskyddat eller skrivskyddat enligt exportörens bedömning.",
+    "proposal": "Skapa ett memoryview-objekt från ett objekt som tillhandahåller buffertgränssnittet. Om *obj* stöder skrivbar buffertexport kommer memoryview-objektet att vara läs- och skrivbart, annars kan det vara antingen skrivskyddat eller läs- och skrivbart enligt exportörens bedömning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memoryview:s:e5acbae1090cde5baa458541d2cfae04:l:sv",
+    "source": "Flag to request a readonly buffer.",
+    "previous": "Flagga för att begära en skrivskyddad buffert.",
+    "proposal": "Flagga för att begära en skrivskyddad buffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
