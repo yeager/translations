@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:4a433b26b09e0ba4011923f9ed11d132:l:sv",
+    "source": "If you want a dictionary indexed with a list, simply convert the list to a tuple first; the function ``tuple(L)`` creates a tuple with the same entries as the list ``L``.  Tuples are immutable and can therefore be used as dictionary keys.",
+    "previous": "Om du vill ha en ordbok indexerad med en lista konverterar du helt enkelt listan till en tupel först; funktionen ``tuple(L)`` skapar en tupel med samma poster som listan ``L``.  Tuples är oföränderliga och kan därför användas som nycklar i en ordbok.",
+    "proposal": "Om du vill indexera en ordbok med en lista kan du först konvertera listan till en tupel. Funktionen ``tuple(L)`` skapar en tupel med samma element som listan ``L``. Tupler är oföränderliga och kan därför användas som ordboksnycklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:f3d09d5e5abd8862ffef55dd82a51157:l:sv",
+    "source": "Some unacceptable solutions that have been proposed:",
+    "previous": "Några oacceptabla lösningar som har föreslagits:",
+    "proposal": "Några oacceptabla lösningar som har föreslagits:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:fc338fde934e4e1429a26b38587df050:l:sv",
+    "source": "Hash lists by their address (object ID).  This doesn't work because if you construct a new list with the same value it won't be found; e.g.::",
+    "previous": "Hashar listor efter deras adress (objekt-ID).  Detta fungerar inte eftersom om du konstruerar en ny lista med samma värde kommer den inte att hittas; t.ex.::",
+    "proposal": "Beräkna hashvärden för listor utifrån deras adress (objekt-ID). Det fungerar inte, eftersom en ny lista med samma värde då inte hittas. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:eaa56600991ef6b114a775a708107198:l:sv",
+    "source": "mydict = {[1, 2]: '12'}\nprint(mydict[[1, 2]])",
+    "previous": "mydict = {[1, 2]: '12'}\nprint(mydict[[1, 2]])",
+    "proposal": "mydict = {[1, 2]: '12'}\nprint(mydict[[1, 2]])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:56c9bf857b4391637f2e937f6a843fcc:l:sv",
+    "source": "would raise a :exc:`KeyError` exception because the id of the ``[1, 2]`` used in the second line differs from that in the first line.  In other words, dictionary keys should be compared using ``==``, not using :keyword:`is`.",
+    "previous": "skulle ge upphov till ett :exc:`KeyError`\\-undantag eftersom id:t för ``[1, 2]`` som används i den andra raden skiljer sig från det i den första raden.  Med andra ord bör nycklar i ordböcker jämföras med hjälp av ``==``, inte med hjälp av :keyword:`is`.",
+    "proposal": "skulle ge upphov till ett :exc:`KeyError`\\-undantag eftersom id:t för ``[1, 2]`` som används i den andra raden skiljer sig från det i den första raden.  Med andra ord bör nycklar i ordböcker jämföras med hjälp av ``==``, inte med hjälp av :keyword:`is`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:81d7d4e5968cf536eebe0cad598178df:l:sv",
+    "source": "Make a copy when using a list as a key.  This doesn't work because the list, being a mutable object, could contain a reference to itself, and then the copying code would run into an infinite loop.",
+    "previous": "Gör en kopia när du använder en lista som nyckel.  Det här fungerar inte eftersom listan, som är ett föränderligt objekt, kan innehålla en referens till sig själv, och då skulle kopieringskoden hamna i en oändlig loop.",
+    "proposal": "Gör en kopia när du använder en lista som nyckel.  Det här fungerar inte eftersom listan, som är ett föränderligt objekt, kan innehålla en referens till sig själv, och då skulle kopieringskoden hamna i en oändlig loop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:e07c4d508a5fc177f6879b21090e2523:l:sv",
+    "source": "Allow lists as keys but tell the user not to modify them.  This would allow a class of hard-to-track bugs in programs when you forgot or modified a list by accident. It also invalidates an important invariant of dictionaries: every value in ``d.keys()`` is usable as a key of the dictionary.",
+    "previous": "Tillåt listor som nycklar men säg till användaren att inte ändra dem.  Detta skulle möjliggöra en klass av svårspårade buggar i program när du glömmer eller modifierar en lista av misstag. Det ogiltigförklarar också en viktig invariant för ordböcker: varje värde i ``d.keys()`` kan användas som en nyckel i ordboken.",
+    "proposal": "Tillåt listor som nycklar men säg till användaren att inte ändra dem. Det skulle kunna leda till en typ av svårspårade buggar om du av misstag glömde att listan användes som nyckel eller ändrade den. Det skulle också bryta mot en viktig invariant för ordböcker. Varje värde i ``d.keys()`` kan användas som nyckel i ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:bfde568604987ab3e5c359c1fdc86f52:l:sv",
+    "source": "Mark lists as read-only once they are used as a dictionary key.  The problem is that it's not just the top-level object that could change its value; you could use a tuple containing a list as a key.  Entering anything as a key into a dictionary would require marking all objects reachable from there as read-only -- and again, self-referential objects could cause an infinite loop.",
+    "previous": "Markera listor som skrivskyddade när de används som en nyckel i en ordbok.  Problemet är att det inte bara är objektet på den översta nivån som kan ändra sitt värde; du kan använda en tupel som innehåller en lista som nyckel.  Om du anger något som nyckel i en ordbok måste du markera alla objekt som kan nås därifrån som skrivskyddade - och återigen kan självrefererande objekt orsaka en oändlig slinga.",
+    "proposal": "Markera listor som skrivskyddade när de används som ordboksnycklar. Problemet är att även objekt under den översta nivån kan ändra sitt värde. Du skulle kunna använda en tupel som innehåller en lista som nyckel. Om något används som ordboksnyckel skulle alla objekt som kan nås därifrån behöva markeras som skrivskyddade. Återigen kan självrefererande objekt orsaka en oändlig slinga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:a81abcc309faedda114efa648b11e57b:l:sv",
+    "source": "There is a trick to get around this if you need to, but use it at your own risk: You can wrap a mutable structure inside a class instance which has both a :meth:`~object.__eq__` and a :meth:`~object.__hash__` method. You must then make sure that the hash value for all such wrapper objects that reside in a dictionary (or other hash based structure), remain fixed while the object is in the dictionary (or other structure). ::",
+    "previous": "Det finns ett trick för att komma runt detta om du behöver, men använd det på egen risk: Du kan linda in en föränderlig struktur i en klassinstans som har både en :meth:`~object.__eq__`\\- och en :meth:`~object.__hash__`\\-metod. Du måste då se till att hashvärdet för alla sådana omslutningsobjekt som finns i en ordbok (eller annan hashbaserad struktur) förblir fixerat medan objektet finns i ordboken (eller annan struktur):",
+    "proposal": "Det finns ett trick för att komma runt detta om du behöver, men använd det på egen risk: Du kan linda in en föränderlig struktur i en klassinstans som har både en :meth:`~object.__eq__`\\- och en :meth:`~object.__hash__`\\-metod. Du måste då se till att hashvärdet för alla sådana omslutningsobjekt som finns i en ordbok (eller annan hashbaserad struktur) förblir fixerat medan objektet finns i ordboken (eller annan struktur):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:9d605681cbdb19702d28e0ecb8cb7177:l:sv",
+    "source": "class ListWrapper:\n    def __init__(self, the_list):\n        self.the_list = the_list\n\n    def __eq__(self, other):\n        return self.the_list == other.the_list\n\n    def __hash__(self):\n        l = self.the_list\n        result = 98767 - len(l)*555\n        for i, el in enumerate(l):\n            try:\n                result = result + (hash(el) % 9999999) * 1001 + i\n            except Exception:\n                result = (result % 7777777) + i * 333\n        return result",
+    "previous": "class ListWrapper:\n    def __init__(self, the_list):\n        self.the_list = the_list\n\n    def __eq__(self, other):\n        return self.the_list == other.the_list\n\n    def __hash__(self):\n        l = self.the_list\n        result = 98767 - len(l)*555\n        for i, el in enumerate(l):\n            try:\n                result = result + (hash(el) % 9999999) * 1001 + i\n            except Exception:\n                result = (result % 7777777) + i * 333\n        return result",
+    "proposal": "class ListWrapper:\n    def __init__(self, the_list):\n        self.the_list = the_list\n\n    def __eq__(self, other):\n        return self.the_list == other.the_list\n\n    def __hash__(self):\n        l = self.the_list\n        result = 98767 - len(l)*555\n        for i, el in enumerate(l):\n            try:\n                result = result + (hash(el) % 9999999) * 1001 + i\n            except Exception:\n                result = (result % 7777777) + i * 333\n        return result",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:46105a4d4ea4e3f9af706607964b1172:l:sv",
+    "source": "Note that the hash computation is complicated by the possibility that some members of the list may be unhashable and also by the possibility of arithmetic overflow.",
+    "previous": "Observera att hashberäkningen kompliceras av möjligheten att vissa medlemmar i listan inte kan hashas och även av möjligheten till aritmetiskt överflöd.",
+    "proposal": "Observera att hashberäkningen kompliceras av möjligheten att vissa medlemmar i listan inte kan hashas och även av möjligheten till aritmetiskt överflöd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:88e1b3ecd5e6a30177f50f46067a5d65:l:sv",
+    "source": "Furthermore it must always be the case that if ``o1 == o2`` (ie ``o1.__eq__(o2) is True``) then ``hash(o1) == hash(o2)`` (ie, ``o1.__hash__() == o2.__hash__()``), regardless of whether the object is in a dictionary or not.  If you fail to meet these restrictions dictionaries and other hash based structures will misbehave.",
+    "previous": "Dessutom måste det alltid vara så att om ``o1 == o2`` (dvs. ``o1.__eq__(o2) is True``) så är ``hash(o1) == hash(o2)`` (dvs. ``o1.__hash__() == o2.__hash__()``), oavsett om objektet finns i en ordbok eller inte.  Om du inte uppfyller dessa restriktioner kommer ordböcker och andra hashbaserade strukturer att bete sig illa.",
+    "proposal": "Dessutom måste det alltid vara så att om ``o1 == o2`` (dvs. ``o1.__eq__(o2) is True``) så är ``hash(o1) == hash(o2)`` (dvs. ``o1.__hash__() == o2.__hash__()``), oavsett om objektet finns i en ordbok eller inte.  Om du inte uppfyller dessa restriktioner kommer ordböcker och andra hashbaserade strukturer att bete sig illa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:c337e21d774540576ae948ae2ac920c5:l:sv",
+    "source": "In the case of :class:`!ListWrapper`, whenever the wrapper object is in a dictionary the wrapped list must not change to avoid anomalies.  Don't do this unless you are prepared to think hard about the requirements and the consequences of not meeting them correctly.  Consider yourself warned.",
+    "previous": "När det gäller :class:`!ListWrapper` får den omslutna listan inte ändras när omslutningsobjektet finns i en ordbok för att undvika anomalier.  Gör inte detta om du inte är beredd att fundera ordentligt över kraven och konsekvenserna av att inte uppfylla dem på rätt sätt.  Betrakta dig själv som varnad.",
+    "proposal": "För :class:`!ListWrapper` får den omslutna listan inte ändras medan omslutningsobjektet finns i en ordbok, eftersom det kan leda till avvikelser. Gör inte detta om du inte är beredd att noga överväga kraven och följderna av att inte uppfylla dem. Du är härmed varnad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:402bc2a081bb43614bb6c7e42a4474ff:l:sv",
+    "source": "Why doesn't list.sort() return the sorted list?",
+    "previous": "Varför returnerar inte list.sort() den sorterade listan?",
+    "proposal": "Varför returnerar inte list.sort() den sorterade listan?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:f05425162e334aaf1370f87eed424865:l:sv",
+    "source": "In situations where performance matters, making a copy of the list just to sort it would be wasteful. Therefore, :meth:`list.sort` sorts the list in place. In order to remind you of that fact, it does not return the sorted list.  This way, you won't be fooled into accidentally overwriting a list when you need a sorted copy but also need to keep the unsorted version around.",
+    "previous": "I situationer där prestanda är viktigt skulle det vara slöseri att göra en kopia av listan bara för att sortera den. Därför sorterar :meth:`list.sort` listan på plats. För att påminna dig om det faktumet returnerar den inte den sorterade listan.  På så sätt blir du inte lurad att av misstag skriva över en lista när du behöver en sorterad kopia men också behöver behålla den osorterade versionen.",
+    "proposal": "I situationer där prestanda är viktigt skulle det vara slöseri att göra en kopia av listan bara för att sortera den. Därför sorterar :meth:`list.sort` listan på plats. För att påminna dig om det faktumet returnerar den inte den sorterade listan.  På så sätt blir du inte lurad att av misstag skriva över en lista när du behöver en sorterad kopia men också behöver behålla den osorterade versionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:149467c71fe2ccdf568b37b60188b9dc:l:sv",
+    "source": "If you want to return a new list, use the built-in :func:`sorted` function instead.  This function creates a new list from a provided iterable, sorts it and returns it.  For example, here's how to iterate over the keys of a dictionary in sorted order::",
+    "previous": "Om du vill returnera en ny lista använder du istället den inbyggda funktionen :func:`sorted`.  Denna funktion skapar en ny lista från en tillhandahållen iterabel, sorterar den och returnerar den.  Så här gör du till exempel för att iterera över nycklarna i en ordbok i sorterad ordning::",
+    "proposal": "Om du vill returnera en ny lista använder du istället den inbyggda funktionen :func:`sorted`.  Denna funktion skapar en ny lista från en tillhandahållen iterabel, sorterar den och returnerar den.  Så här gör du till exempel för att iterera över nycklarna i en ordbok i sorterad ordning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:0e91c5c1a5c8980c1df3e2cd51da2ef4:l:sv",
+    "source": "for key in sorted(mydict):\n    ...  # do whatever with mydict[key]...",
+    "previous": "för nyckel i sorterad(mydict):\n    ...  # gör vad som helst med mydict[key] ...",
+    "proposal": "for key in sorted(mydict):\n    ...  # do whatever with mydict[key]...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:583a76a35bc498afb814582640237649:l:sv",
+    "source": "How do you specify and enforce an interface spec in Python?",
+    "previous": "Hur specificerar och verkställer du en gränssnittsspecifikation i Python?",
+    "proposal": "Hur anger och upprätthåller man en gränssnittsspecifikation i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:d43576a3c93a26d9bc9ead0f4e07d747:l:sv",
+    "source": "An interface specification for a module as provided by languages such as C++ and Java describes the prototypes for the methods and functions of the module.  Many feel that compile-time enforcement of interface specifications helps in the construction of large programs.",
+    "previous": "En gränssnittsspecifikation för en modul, som tillhandahålls av språk som C++ och Java, beskriver prototyperna för modulens metoder och funktioner.  Många anser att tillämpning av gränssnittsspecifikationer under kompileringstiden underlättar konstruktionen av stora program.",
+    "proposal": "En gränssnittsspecifikation för en modul, som tillhandahålls av språk som C++ och Java, beskriver prototyperna för modulens metoder och funktioner.  Många anser att tillämpning av gränssnittsspecifikationer under kompileringstiden underlättar konstruktionen av stora program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:744125d3d08e16cc63b509758eec116d:l:sv",
+    "source": "Python 2.6 adds an :mod:`abc` module that lets you define Abstract Base Classes (ABCs).  You can then use :func:`isinstance` and :func:`issubclass` to check whether an instance or a class implements a particular ABC.  The :mod:`collections.abc` module defines a set of useful ABCs such as :class:`~collections.abc.Iterable`, :class:`~collections.abc.Container`, and :class:`~collections.abc.MutableMapping`.",
+    "previous": "Python 2.6 lägger till en :mod:`abc`\\-modul som låter dig definiera abstrakta basklasser (ABC).  Du kan sedan använda :func:`isinstance` och :func:`issubclass` för att kontrollera om en instans eller en klass implementerar en viss ABC.  Modulen :mod:`collections.abc` definierar en uppsättning användbara ABC:er som :class:`~collections.abc.Iterable`, :class:`~collections.abc.Container` och :class:`~collections.abc.MutableMapping`.",
+    "proposal": "Python 2.6 lägger till en :mod:`abc`\\-modul som låter dig definiera abstrakta basklasser (ABC).  Du kan sedan använda :func:`isinstance` och :func:`issubclass` för att kontrollera om en instans eller en klass implementerar en viss ABC.  Modulen :mod:`collections.abc` definierar en uppsättning användbara ABC:er som :class:`~collections.abc.Iterable`, :class:`~collections.abc.Container` och :class:`~collections.abc.MutableMapping`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

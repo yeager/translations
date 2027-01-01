@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:7839e551130759aac7485126fd6040cd:l:sv",
+    "source": "In some Python implementations, the following code (which is fine in CPython) will probably run out of file descriptors::",
+    "previous": "I vissa Python-implementationer kommer följande kod (som fungerar bra i CPython) förmodligen att få slut på filbeskrivare::",
+    "proposal": "I vissa Python-implementationer kommer följande kod (som fungerar bra i CPython) förmodligen att få slut på filbeskrivare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:0cde68e2a37d86ef6b731a774c3c729a:l:sv",
+    "source": "Indeed, using CPython's reference counting and destructor scheme, each new assignment to ``f`` closes the previous file.  With a traditional GC, however, those file objects will only get collected (and closed) at varying and possibly long intervals.",
+    "previous": "Genom att använda CPythons referensräkning och destruktorschema stänger varje ny tilldelning till ``f`` den föregående filen.  Med en traditionell GC kommer dock dessa filobjekt endast att samlas in (och stängas) med varierande och eventuellt långa intervall.",
+    "proposal": "Med CPythons referensräkning och destruktormekanism stänger varje ny tilldelning till ``f`` den föregående filen. Med en traditionell GC samlas dessa filobjekt däremot in och stängs med varierande och ibland långa intervall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:39a56c9f18af4555a890211ccf857222:l:sv",
+    "source": "If you want to write code that will work with any Python implementation, you should explicitly close the file or use the :keyword:`with` statement; this will work regardless of memory management scheme::",
+    "previous": "Om du vill skriva kod som fungerar med alla Python-implementationer bör du uttryckligen stänga filen eller använda :keyword:`with`\\-satsen; detta fungerar oavsett minneshanteringsschema::",
+    "proposal": "Om du vill skriva kod som fungerar med alla Python-implementationer bör du uttryckligen stänga filen eller använda :keyword:`with`\\-satsen; detta fungerar oavsett minneshanteringsschema::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:4380c092a5552a36e1a7c0fe528ca17e:l:sv",
+    "source": "Why doesn't CPython use a more traditional garbage collection scheme?",
+    "previous": "Varför använder inte CPython ett mer traditionellt skräpuppsamlingsschema?",
+    "proposal": "Varför använder inte CPython ett mer traditionellt skräpuppsamlingsschema?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:67d900b6c6423dbc05202ef358a920ed:l:sv",
+    "source": "For one thing, this is not a C standard feature and hence it's not portable. (Yes, we know about the Boehm GC library.  It has bits of assembler code for *most* common platforms, not for all of them, and although it is mostly transparent, it isn't completely transparent; patches are required to get Python to work with it.)",
+    "previous": "För en sak är detta inte en C-standardfunktion och därför är den inte bärbar. (Ja, vi känner till Boehm GC-biblioteket.  Det har bitar av assemblerkod för * de flesta * vanliga plattformar, inte för dem alla, och även om det mestadels är transparent är det inte helt transparent; patchar krävs för att få Python att fungera med det)",
+    "proposal": "För det första är detta ingen funktion i C-standarden och därför är det inte portabelt. Vi känner till GC-biblioteket Boehm. Det innehåller assemblerkod för *de flesta* vanliga plattformar, men inte för alla. Det är till stor del transparent, men inte helt. Det krävs korrigeringar för att få Python att fungera med det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:5807f3aa9d0ebc21b22a38138882064f:l:sv",
+    "source": "Traditional GC also becomes a problem when Python is embedded into other applications.  While in a standalone Python it's fine to replace the standard ``malloc()`` and ``free()`` with versions provided by the GC library, an application embedding Python may want to have its *own* substitute for ``malloc()`` and ``free()``, and may not want Python's.  Right now, CPython works with anything that implements ``malloc()`` and ``free()`` properly.",
+    "previous": "Traditionell GC blir också ett problem när Python är inbäddat i andra applikationer.  Medan det i ett fristående Python går bra att ersätta standard ``malloc()`` och ``free()`` med versioner som tillhandahålls av GC-biblioteket, kanske en applikation som bäddar in Python vill ha sitt *egna* substitut för ``malloc()`` och ``free()``, och kanske inte vill ha Pythons.  Just nu fungerar CPython med allt som implementerar ``malloc()`` och ``free()`` på rätt sätt.",
+    "proposal": "Traditionell GC blir också ett problem när Python bäddas in i andra applikationer. I ett fristående Python går det bra att ersätta standardfunktionerna ``malloc()`` och ``free()`` med versioner från GC-biblioteket. En applikation som bäddar in Python kanske däremot vill ha en *egen* ersättning för ``malloc()`` och ``free()`` och inte vill använda Pythons. För närvarande fungerar CPython med allt som implementerar ``malloc()`` och ``free()`` korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:2e472565daccb0c577f75c769863e7e4:l:sv",
+    "source": "Why isn't all memory freed when CPython exits?",
+    "previous": "Varför frigörs inte allt minne när CPython avslutas?",
+    "proposal": "Varför frigörs inte allt minne när CPython avslutas?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:ec537ff163bf6efa72133824aa144ea6:l:sv",
+    "source": "Objects referenced from the global namespaces of Python modules are not always deallocated when Python exits.  This may happen if there are circular references.  There are also certain bits of memory that are allocated by the C library that are impossible to free (e.g. a tool like Purify will complain about these).  Python is, however, aggressive about cleaning up memory on exit and does try to destroy every single object.",
+    "previous": "Objekt som refereras från Python-modulernas globala namnrymder avallokeras inte alltid när Python avslutas.  Detta kan hända om det finns cirkulära referenser.  Det finns också vissa minnesbitar som allokeras av C-biblioteket som är omöjliga att frigöra (t.ex. kommer ett verktyg som Purify att klaga på dessa).  Python är dock aggressiv när det gäller att städa upp minnet vid avslut och försöker förstöra varje enskilt objekt.",
+    "proposal": "Objekt som refereras från Python-modulernas globala namnrymder avallokeras inte alltid när Python avslutas.  Detta kan hända om det finns cirkulära referenser.  Det finns också vissa minnesbitar som allokeras av C-biblioteket som är omöjliga att frigöra (t.ex. kommer ett verktyg som Purify att klaga på dessa).  Python är dock aggressiv när det gäller att städa upp minnet vid avslut och försöker förstöra varje enskilt objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:803fc565fc26214626fbf94daa650639:l:sv",
+    "source": "Why are there separate tuple and list data types?",
+    "previous": "Varför finns det separata datatyper för tuplar och listor?",
+    "proposal": "Varför finns det separata datatyper för tuplar och listor?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:c53e5f0755ed2719d36bf1087508426b:l:sv",
+    "source": "Lists and tuples, while similar in many respects, are generally used in fundamentally different ways.  Tuples can be thought of as being similar to Pascal ``records`` or C ``structs``; they're small collections of related data which may be of different types which are operated on as a group.  For example, a Cartesian coordinate is appropriately represented as a tuple of two or three numbers.",
+    "previous": "Listor och tuplar är visserligen lika i många avseenden, men används i allmänhet på fundamentalt olika sätt.  Tuples kan liknas vid Pascals \"records\" eller C:s \"structures\"; de är små samlingar av relaterade data som kan vara av olika typer och som hanteras som en grupp.  Till exempel kan en kartesisk koordinat representeras som en tupel av två eller tre tal.",
+    "proposal": "Listor och tupler är visserligen lika i många avseenden, men används i allmänhet på fundamentalt olika sätt. Tupler kan liknas vid Pascals ``records`` eller C:s ``structs``: små samlingar av relaterade data som kan vara av olika typer och som bearbetas som en grupp. En kartesisk koordinat kan till exempel lämpligen representeras som en tupel med två eller tre tal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:621ff41514247279d7af2817e9d0be57:l:sv",
+    "source": "Lists, on the other hand, are more like arrays in other languages.  They tend to hold a varying number of objects all of which have the same type and which are operated on one-by-one.  For example, :func:`os.listdir('.') <os.listdir>` returns a list of strings representing the files in the current directory.  Functions which operate on this output would generally not break if you added another file or two to the directory.",
+    "previous": "Listor, å andra sidan, är mer som matriser i andra språk.  De tenderar att innehålla ett varierande antal objekt som alla har samma typ och som bearbetas ett och ett.  Exempelvis returnerar :func:`os.listdir('.') <os.listdir>` en lista med strängar som representerar filerna i den aktuella katalogen.  Funktioner som arbetar med denna utdata skulle i allmänhet inte brytas om du lägger till ytterligare en fil eller två i katalogen.",
+    "proposal": "Listor, å andra sidan, är mer som matriser i andra språk.  De tenderar att innehålla ett varierande antal objekt som alla har samma typ och som bearbetas ett och ett.  Exempelvis returnerar :func:`os.listdir('.') <os.listdir>` en lista med strängar som representerar filerna i den aktuella katalogen.  Funktioner som arbetar med denna utdata skulle i allmänhet inte brytas om du lägger till ytterligare en fil eller två i katalogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:bcc6619d37ccaf0de326d5cde93aa547:l:sv",
+    "source": "How are lists implemented in CPython?",
+    "previous": "Hur implementeras listor i CPython?",
+    "proposal": "Hur implementeras listor i CPython?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:aec3383ad0a3b772f0990e837ca71a20:l:sv",
+    "source": "CPython's lists are really variable-length arrays, not Lisp-style linked lists. The implementation uses a contiguous array of references to other objects, and keeps a pointer to this array and the array's length in a list head structure.",
+    "previous": "CPythons listor är egentligen arrayer med variabel längd, inte länkade listor i Lisp-stil. Implementeringen använder en sammanhängande matris med referenser till andra objekt och håller en pekare till denna matris och matrisens längd i en listhuvudstruktur.",
+    "proposal": "CPythons listor är egentligen arrayer med variabel längd, inte länkade listor i Lisp-stil. Implementeringen använder en sammanhängande matris med referenser till andra objekt och håller en pekare till denna matris och matrisens längd i en listhuvudstruktur.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:749fa71760f79af7d891ff26f0a3a4ce:l:sv",
+    "source": "This makes indexing a list ``a[i]`` an operation whose cost is independent of the size of the list or the value of the index.",
+    "previous": "Detta gör indexeringen av en lista ``a[i]`` till en operation vars kostnad är oberoende av listans storlek eller indexets värde.",
+    "proposal": "Detta gör indexeringen av en lista ``a[i]`` till en operation vars kostnad är oberoende av listans storlek eller indexets värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:e39bfde421e1d8c0aea16ce4a2426fb2:l:sv",
+    "source": "When items are appended or inserted, the array of references is resized.  Some cleverness is applied to improve the performance of appending items repeatedly; when the array must be grown, some extra space is allocated so the next few times don't require an actual resize.",
+    "previous": "När objekt läggs till eller infogas ändras storleken på referensmatrisen.  En del smarthet används för att förbättra prestandan för att lägga till objekt upprepade gånger; när matrisen måste växa tilldelas lite extra utrymme så att de närmaste gångerna inte kräver en faktisk storleksändring.",
+    "proposal": "När element läggs till eller infogas ändras storleken på arrayen av referenser. För att förbättra prestandan vid upprepade tillägg används ett knep. När arrayen måste växa allokeras extra utrymme så att de närmast följande tilläggen inte kräver någon faktisk storleksändring.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:e481f7f72ee116d5bf9bb5b6464b8f60:l:sv",
+    "source": "How are dictionaries implemented in CPython?",
+    "previous": "Hur implementeras ordböcker i CPython?",
+    "proposal": "Hur implementeras ordböcker i CPython?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:8be324f064099b996db4f4d434b0df41:l:sv",
+    "source": "CPython's dictionaries are implemented as resizable hash tables.  Compared to B-trees, this gives better performance for lookup (the most common operation by far) under most circumstances, and the implementation is simpler.",
+    "previous": "CPythons ordböcker är implementerade som hashtabeller som kan ändras i storlek.  Jämfört med B-träd ger detta bättre prestanda för uppslagning (den överlägset vanligaste operationen) under de flesta omständigheter, och implementeringen är enklare.",
+    "proposal": "CPythons ordböcker är implementerade som hashtabeller som kan ändras i storlek.  Jämfört med B-träd ger detta bättre prestanda för uppslagning (den överlägset vanligaste operationen) under de flesta omständigheter, och implementeringen är enklare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:1f355d9b2456945fd3c0ff1e30875bcd:l:sv",
+    "source": "Dictionaries work by computing a hash code for each key stored in the dictionary using the :func:`hash` built-in function.  The hash code varies widely depending on the key and a per-process seed; for example, ``'Python'`` could hash to ``-539294296`` while ``'python'``, a string that differs by a single bit, could hash to ``1142331976``.  The hash code is then used to calculate a location in an internal array where the value will be stored.  Assuming that you're storing keys that all have different hash values, this means that dictionaries take constant time -- *O*\\ (1), in Big-O notation -- to retrieve a key.",
+    "previous": "Dictionaries fungerar genom att beräkna en hashkod för varje nyckel som lagras i dictionariet med hjälp av den inbyggda funktionen :func:`hash`.  Hashkoden varierar mycket beroende på nyckeln och ett processspecifikt frö; till exempel kan ``'Python'`` hasha till ``\\-539294296`` medan ``'python'``, en sträng som skiljer sig åt med en enda bit, kan hasha till ``1142331976``.  Hashkoden används sedan för att beräkna en plats i en intern array där värdet kommer att lagras.  Om vi antar att du lagrar nycklar som alla har olika hashvärden innebär det att det tar konstant tid - *O*\\(1), i Big-O-notation - att hämta en nyckel.",
+    "proposal": "Ordböcker fungerar genom att beräkna en hashkod för varje lagrad nyckel med den inbyggda funktionen :func:`hash`. Hashkoden varierar mycket beroende på nyckeln och ett processpecifikt startvärde. Till exempel kan ``'Python'`` ge hashvärdet ``-539294296`` medan ``'python'``, en sträng som skiljer sig med en enda bit, kan ge ``1142331976``. Hashkoden används sedan för att beräkna en plats i en intern array där värdet lagras. Om vi antar att alla lagrade nycklar har olika hashvärden tar det konstant tid att hämta en nyckel, ``O(1)`` med stor-O-notation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:e7f553f9d549964a52b412da661db47c:l:sv",
+    "source": "Why must dictionary keys be immutable?",
+    "previous": "Varför måste nycklar i ordböcker vara oföränderliga?",
+    "proposal": "Varför måste nycklar i ordböcker vara oföränderliga?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:ede8f90d3e6e3f4e22d1b51c3ac7cea4:l:sv",
+    "source": "The hash table implementation of dictionaries uses a hash value calculated from the key value to find the key.  If the key were a mutable object, its value could change, and thus its hash could also change.  But since whoever changes the key object can't tell that it was being used as a dictionary key, it can't move the entry around in the dictionary.  Then, when you try to look up the same object in the dictionary it won't be found because its hash value is different. If you tried to look up the old value it wouldn't be found either, because the value of the object found in that hash bin would be different.",
+    "previous": "Implementeringen av hashtabeller för ordböcker använder ett hashvärde som beräknas utifrån nyckelvärdet för att hitta nyckeln.  Om nyckeln var ett föränderligt objekt skulle dess värde kunna ändras, och därmed skulle dess hashvärde också kunna ändras.  Men eftersom den som ändrar nyckelobjektet inte kan se att det användes som en ordboksnyckel, kan den inte flytta runt posten i ordboken.  När du sedan försöker slå upp samma objekt i ordboken kommer det inte att hittas eftersom dess hashvärde är annorlunda. Om du försöker slå upp det gamla värdet kommer det inte heller att hittas, eftersom värdet på det objekt som finns i den hashbins skulle vara annorlunda.",
+    "proposal": "Ordböckernas hashtabeller använder ett hashvärde som beräknas från nyckelvärdet för att hitta nyckeln. Om nyckeln vore ett föränderligt objekt skulle dess värde och därmed dess hashvärde kunna ändras. Den som ändrar nyckelobjektet kan dock inte veta att det används som ordboksnyckel och kan därför inte flytta posten i ordboken. När du försöker slå upp samma objekt hittas det då inte, eftersom dess hashvärde är annorlunda. Om du försökte slå upp det gamla värdet skulle inte heller det hittas, eftersom värdet på objektet i den aktuella hashplatsen skulle vara annorlunda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
