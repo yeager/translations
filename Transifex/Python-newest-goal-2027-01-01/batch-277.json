@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:8f5f5558ca7a9bef32a5480139e0dd03:l:sv",
+    "source": "Return the file system representation for *path*. If the object is a :class:`str` or :class:`bytes` object, then a new :term:`strong reference` is returned. If the object implements the :class:`os.PathLike` interface, then :meth:`~os.PathLike.__fspath__` is returned as long as it is a :class:`str` or :class:`bytes` object. Otherwise :exc:`TypeError` is raised and ``NULL`` is returned.",
+    "previous": "Returnerar filsystemets representation för *path*. Om objektet är ett :class:`str`\\- eller :class:`bytes`\\-objekt returneras en ny :term:`strong reference`. Om objektet implementerar gränssnittet :class:`os.PathLike`, returneras :meth:`~os.PathLike.__fspath__` så länge det är ett :class:`str` eller :class:`bytes` objekt. Annars genereras :exc:`TypeError` och ``NULL`` returneras.",
+    "proposal": "Returnerar filsystemets representation av *path*. Om objektet är ett :class:`str`- eller :class:`bytes`-objekt returneras en ny :term:`strong reference`. Om objektet implementerar gränssnittet :class:`os.PathLike` returneras :meth:`~os.PathLike.__fspath__` så länge resultatet är ett :class:`str`- eller :class:`bytes`-objekt. Annars genereras :exc:`TypeError` och ``NULL`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:6c0c2e9c0666f2e4c94e6e569d02e995:l:sv",
+    "source": "Return true (nonzero) if the standard I/O file *fp* with name *filename* is deemed interactive.  This is the case for files for which ``isatty(fileno(fp))`` is true.  If the :c:member:`PyConfig.interactive` is non-zero, this function also returns true if the *filename* pointer is ``NULL`` or if the name is equal to one of the strings ``'<stdin>'`` or ``'???'``.",
+    "previous": "Returnerar true (icke-noll) om standard I/O-filen *fp* med namnet *filnamn* anses vara interaktiv.  Detta är fallet för filer för vilka ``isatty(fileno(fp))`` är true.  Om :c:member:`PyConfig.interactive` är icke-noll, returnerar denna funktion också true om pekaren *filnamn* är ``NULL`` eller om namnet är lika med en av strängarna ``'<stdin>'`` eller ``'???'``.",
+    "proposal": "Returnerar sant (skilt från noll) om standard I/O-filen *fp* med namnet *filename* anses vara interaktiv.  Detta är fallet för filer för vilka ``isatty(fileno(fp))`` är sant.  Om :c:member:`PyConfig.interactive` är icke-noll, returnerar denna funktion också sant om pekaren *filename* är ``NULL`` eller om namnet är lika med en av strängarna ``'<stdin>'`` eller ``'???'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:d0e84fb0f7d20484393b3b665d152ba6:l:sv",
+    "source": "Function to prepare some internal state before a process fork.  This should be called before calling :c:func:`fork` or any similar function that clones the current process. Only available on systems where :c:func:`fork` is defined.",
+    "previous": "Funktion för att förbereda ett internt tillstånd före en processgaffel.  Denna funktion bör anropas innan :c:func:`fork` eller någon liknande funktion som klonar den aktuella processen anropas. Endast tillgänglig på system där :c:func:`fork` är definierad.",
+    "proposal": "Funktion för att förbereda ett internt tillstånd före en processförgrening.  Denna funktion bör anropas innan :c:func:`fork` eller någon liknande funktion som klonar den aktuella processen anropas. Endast tillgänglig på system där :c:func:`fork` är definierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:67a686600fb7b19d32c65cc00098621f:l:sv",
+    "source": "The C :c:func:`fork` call should only be made from the :ref:`\"main\" thread <fork-and-threads>` (of the :ref:`\"main\" interpreter <sub-interpreter-support>`).  The same is true for ``PyOS_BeforeFork()``.",
+    "previous": "C :c:func:`fork`\\-anropet bör endast göras från :ref:`\"main\"-tråden <fork-and-threads>` (av :ref:`\"main\"-tolken <sub-interpreter-support>`).  Detsamma gäller för ``PyOS_BeforeFork()``.",
+    "proposal": "C :c:func:`fork`-anropet bör endast göras från :ref:`\"main\" thread <fork-and-threads>` (i :ref:`\"main\" interpreter <sub-interpreter-support>`).  Detsamma gäller för ``PyOS_BeforeFork()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:69f4d2636c476387e8e84d1603f79361:l:sv",
+    "source": "Function to update some internal state after a process fork.  This should be called from the parent process after calling :c:func:`fork` or any similar function that clones the current process, regardless of whether process cloning was successful. Only available on systems where :c:func:`fork` is defined.",
+    "previous": "Funktion för att uppdatera något internt tillstånd efter en processgaffel.  Denna funktion bör anropas från den överordnade processen efter anrop av :c:func:`fork` eller någon liknande funktion som klonar den aktuella processen, oavsett om processkloningen lyckades eller inte. Endast tillgängligt på system där :c:func:`fork` är definierad.",
+    "proposal": "Funktion för att uppdatera något internt tillstånd efter en processförgrening.  Denna funktion bör anropas från den överordnade processen efter anrop av :c:func:`fork` eller någon liknande funktion som klonar den aktuella processen, oavsett om processkloningen lyckades eller inte. Endast tillgängligt på system där :c:func:`fork` är definierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:63174cd126cf1c285abc683cd24b9c7c:l:sv",
+    "source": "The C :c:func:`fork` call should only be made from the :ref:`\"main\" thread <fork-and-threads>` (of the :ref:`\"main\" interpreter <sub-interpreter-support>`).  The same is true for ``PyOS_AfterFork_Parent()``.",
+    "previous": "C :c:func:`fork`\\-anropet bör endast göras från :ref:`\"main\"-tråden <fork-and-threads>` (av :ref:`\"main\"-tolken <sub-interpreter-support>`).  Detsamma gäller för ``PyOS_AfterFork_Parent()``.",
+    "proposal": "C :c:func:`fork`-anropet bör endast göras från :ref:`\"main\" thread <fork-and-threads>` (i :ref:`\"main\" interpreter <sub-interpreter-support>`).  Detsamma gäller för ``PyOS_AfterFork_Parent()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:e9dd6f45db8ebd1e9ae465e871e91bfe:l:sv",
+    "source": "Function to update internal interpreter state after a process fork. This must be called from the child process after calling :c:func:`fork`, or any similar function that clones the current process, if there is any chance the process will call back into the Python interpreter. Only available on systems where :c:func:`fork` is defined.",
+    "previous": "Funktion för att uppdatera tolkens interna tillstånd efter en processförgrening. Denna funktion måste anropas från barnprocessen efter anrop av :c:func:`fork`, eller någon liknande funktion som klonar den aktuella processen, om det finns någon risk att processen kommer att anropa Python-tolken igen. Endast tillgängligt på system där :c:func:`fork` är definierad.",
+    "proposal": "Funktion för att uppdatera tolkens interna tillstånd efter en processförgrening. Denna funktion måste anropas från barnprocessen efter anrop av :c:func:`fork`, eller någon liknande funktion som klonar den aktuella processen, om det finns någon risk att processen kommer att anropa Python-tolken igen. Endast tillgängligt på system där :c:func:`fork` är definierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:3dc8f65ee80ccb664f61ad0266158db6:l:sv",
+    "source": "The C :c:func:`fork` call should only be made from the :ref:`\"main\" thread <fork-and-threads>` (of the :ref:`\"main\" interpreter <sub-interpreter-support>`).  The same is true for ``PyOS_AfterFork_Child()``.",
+    "previous": "C :c:func:`fork`\\-anropet bör endast göras från :ref:`\"main\"-tråden <fork-and-threads>` (av :ref:`\"main\"-tolken <sub-interpreter-support>`).  Detsamma gäller för ``PyOS_AfterFork_Child()``.",
+    "proposal": "C :c:func:`fork`-anropet bör endast göras från :ref:`\"main\" thread <fork-and-threads>` (i :ref:`\"main\" interpreter <sub-interpreter-support>`).  Detsamma gäller för ``PyOS_AfterFork_Child()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:dc8a83d591053faf8803f51d29420c70:l:sv",
+    "source": ":func:`os.register_at_fork` allows registering custom Python functions to be called by :c:func:`PyOS_BeforeFork()`, :c:func:`PyOS_AfterFork_Parent` and  :c:func:`PyOS_AfterFork_Child`.",
+    "previous": ":func:`os.register_at_fork` tillåter registrering av anpassade Python-funktioner som ska anropas av :c:func:`PyOS_BeforeFork()`, :c:func:`PyOS_AfterFork_Parent` och :c:func:`PyOS_AfterFork_Child`.",
+    "proposal": ":func:`os.register_at_fork` tillåter registrering av anpassade Python-funktioner som ska anropas av :c:func:`PyOS_BeforeFork()`, :c:func:`PyOS_AfterFork_Parent` och :c:func:`PyOS_AfterFork_Child`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:929e6d72811e5852cb544da963845e3d:l:sv",
+    "source": "Function to update some internal state after a process fork; this should be called in the new process if the Python interpreter will continue to be used. If a new executable is loaded into the new process, this function does not need to be called.",
+    "previous": "Funktion för att uppdatera vissa interna tillstånd efter en processgaffel; denna bör anropas i den nya processen om Python-tolken kommer att fortsätta att användas. Om en ny körbar fil laddas in i den nya processen behöver denna funktion inte anropas.",
+    "proposal": "Funktion för att uppdatera vissa interna tillstånd efter en processförgrening; denna ska anropas i den nya processen om Python-tolken kommer att fortsätta att användas. Om en ny körbar fil laddas in i den nya processen behöver denna funktion inte anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:b5d023059f950f29a03b593a990df582:l:sv",
+    "source": "This function is superseded by :c:func:`PyOS_AfterFork_Child()`.",
+    "previous": "Denna funktion ersätts av :c:func:`PyOS_AfterFork_Child()`.",
+    "proposal": "Denna funktion ersätts av :c:func:`PyOS_AfterFork_Child()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:2f23a54223b212dd2f23e6f75bda668b:l:sv",
+    "source": "Return true when the interpreter runs out of stack space.  This is a reliable check, but is only available when :c:macro:`!USE_STACKCHECK` is defined (currently on certain versions of Windows using the Microsoft Visual C++ compiler). :c:macro:`!USE_STACKCHECK` will be defined automatically; you should never change the definition in your own code.",
+    "previous": "Returnerar true när tolken har slut på stackutrymme.  Detta är en tillförlitlig kontroll, men är endast tillgänglig när :c:macro:`!USE_STACKCHECK` är definierad (för närvarande på vissa versioner av Windows som använder Microsoft Visual C++-kompilatorn). :c:macro:`!USE_STACKCHECK` definieras automatiskt; du bör aldrig ändra definitionen i din egen kod.",
+    "proposal": "Returnerar true när tolken har slut på stackutrymme.  Detta är en tillförlitlig kontroll, men är endast tillgänglig när :c:macro:`!USE_STACKCHECK` är definierad (för närvarande på vissa versioner av Windows som använder Microsoft Visual C++-kompilatorn). :c:macro:`!USE_STACKCHECK` definieras automatiskt; du bör aldrig ändra definitionen i din egen kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:3f0abfcc44f89340fde77d84433350b2:l:sv",
+    "source": "Return the current signal handler for signal *i*.  This is a thin wrapper around either :c:func:`!sigaction` or :c:func:`!signal`.  Do not call those functions directly!",
+    "previous": "Returnerar den aktuella signalhanteraren för signal *i*.  Detta är ett tunt omslag runt antingen :c:func:`!sigaction` eller :c:func:`!signal`.  Anropa inte dessa funktioner direkt!",
+    "proposal": "Returnerar den aktuella signalhanteraren för signal *i*.  Detta är ett tunt omslag runt antingen :c:func:`!sigaction` eller :c:func:`!signal`.  Anropa inte dessa funktioner direkt!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:08b299088a3a3e22c11d939638d469ec:l:sv",
+    "source": "Set the signal handler for signal *i* to be *h*; return the old signal handler. This is a thin wrapper around either :c:func:`!sigaction` or :c:func:`!signal`.  Do not call those functions directly!",
+    "previous": "Ställ in signalhanteraren för signal *i* till att vara *h*; returnera den gamla signalhanteraren. Detta är ett tunt omslag runt antingen :c:func:`!sigaction` eller :c:func:`!signal`.  Anropa inte dessa funktioner direkt!",
+    "proposal": "Ställ in signalhanteraren för signal *i* till att vara *h*; returnera den gamla signalhanteraren. Detta är ett tunt omslag runt antingen :c:func:`!sigaction` eller :c:func:`!signal`.  Anropa inte dessa funktioner direkt!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:a4570f96b061613e9018c6e157821a85:l:sv",
+    "source": "This function should not be called directly: use the :c:type:`PyConfig` API with the :c:func:`PyConfig_SetBytesString` function which ensures that :ref:`Python is preinitialized <c-preinit>`.",
+    "previous": "Denna funktion bör inte anropas direkt: använd :c:type:`PyConfig` API med :c:func:`PyConfig_SetBytesString` funktionen som säkerställer att :ref:`Python är förinitialiserat <c-preinit>`.",
+    "proposal": "Denna funktion bör inte anropas direkt. Använd API:et för :c:type:`PyConfig` med funktionen :c:func:`PyConfig_SetBytesString`, som säkerställer att :ref:`Python is preinitialized <c-preinit>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:e095a32e5783ff894f174f0164aa5216:l:sv",
+    "source": "This function must not be called before :ref:`Python is preinitialized <c-preinit>` and so that the LC_CTYPE locale is properly configured: see the :c:func:`Py_PreInitialize` function.",
+    "previous": "Denna funktion får inte anropas innan :ref:`Python är förinitialiserat <c-preinit>` och så att LC_CTYPE locale är korrekt konfigurerad: se :c:func:`Py_PreInitialize` funktionen.",
+    "proposal": "Denna funktion får inte anropas innan :ref:`Python is preinitialized <c-preinit>` och lokalen LC_CTYPE har konfigurerats korrekt. Se funktionen :c:func:`Py_PreInitialize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:c1feb5c1ce6a856c0f33c3fcb8bfb14f:l:sv",
+    "source": "Decode a byte string from the :term:`filesystem encoding and error handler`. If the error handler is :ref:`surrogateescape error handler <surrogateescape>`, undecodable bytes are decoded as characters in range U+DC80..U+DCFF; and if a byte sequence can be decoded as a surrogate character, the bytes are escaped using the surrogateescape error handler instead of decoding them.",
+    "previous": "Avkodar en byte-sträng från :term:`filesystem encoding and error handler`. Om felhanteraren är :ref:`surrogateescape error handler <surrogateescape>`, avkodas oavkodbara byte som tecken i intervallet U+DC80..U+DCFF; och om en byte-sekvens kan avkodas som ett surrogattecken, escapas byte-sekvensen med hjälp av felhanteraren surrogateescape istället för att avkodas.",
+    "proposal": "Avkodar en byte-sträng från :term:`filesystem encoding and error handler`. Om felhanteraren är :ref:`surrogateescape error handler <surrogateescape>`, avkodas oavkodbara byte som tecken i intervallet U+DC80..U+DCFF; och om en byte-sekvens kan avkodas som ett surrogattecken, escapas byte-sekvensen med hjälp av felhanteraren surrogateescape istället för att avkodas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:904afc9ba132d08479fc4e829b3d458f:l:sv",
+    "source": "Return a pointer to a newly allocated wide character string, use :c:func:`PyMem_RawFree` to free the memory. If size is not ``NULL``, write the number of wide characters excluding the null character into ``*size``",
+    "previous": "Returnerar en pekare till en nyligen allokerad bred teckensträng, använd :c:func:`PyMem_RawFree` för att frigöra minnet. Om size inte är ``NULL``, skriv antalet breda tecken exklusive nulltecknet till ``*size``",
+    "proposal": "Returnerar en pekare till en nyallokerad sträng med breda tecken. Använd :c:func:`PyMem_RawFree` för att frigöra minnet. Om size inte är ``NULL`` skrivs antalet breda tecken, exklusive nulltecknet, till ``*size``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:99b324cfc0ae8600616cadbbf22d4987:l:sv",
+    "source": "Return ``NULL`` on decoding error or memory allocation error. If *size* is not ``NULL``, ``*size`` is set to ``(size_t)-1`` on memory error or set to ``(size_t)-2`` on decoding error.",
+    "previous": "Returnerar ``NULL`` vid avkodningsfel eller minnesallokeringsfel. Om *size* inte är ``NULL``, sätts ``*size`` till ``(size_t)-1`` vid minnesfel eller sätts till ``(size_t)-2`` vid avkodningsfel.",
+    "proposal": "Returnerar ``NULL`` vid avkodningsfel eller minnesallokeringsfel. Om *size* inte är ``NULL``, sätts ``*size`` till ``(size_t)-1`` vid minnesfel eller sätts till ``(size_t)-2`` vid avkodningsfel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:a82233ea042395c55a7027255e0058fb:l:sv",
+    "source": "The :term:`filesystem encoding and error handler` are selected by :c:func:`PyConfig_Read`: see :c:member:`~PyConfig.filesystem_encoding` and :c:member:`~PyConfig.filesystem_errors` members of :c:type:`PyConfig`.",
+    "previous": "Termen :term:`filesystem encoding and error handler` väljs av :c:func:`PyConfig_Read`: se :c:member:`~PyConfig.filesystem_encoding` och :c:member:`~PyConfig.filesystem_errors`\\-medlemmar av :c:type:`PyConfig`.",
+    "proposal": "Filsystemets kodning och felhanterare (:term:`filesystem encoding and error handler`) väljs av :c:func:`PyConfig_Read`. Se medlemmarna :c:member:`~PyConfig.filesystem_encoding` och :c:member:`~PyConfig.filesystem_errors` i :c:type:`PyConfig`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
