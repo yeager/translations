@@ -9,3 +9,5 @@ Svlang, l10n-lint, hunspell-sv, swedish-tm, swedish-foss-terminology och msgfmt 
 DCO och issuebot rapporterar fel. Två commits saknar Signed-off-by. [Ärende 22027](https://github.com/tailscale/tailscale/issues/22027) spårar uttryckligen svensk Android-lokalisering i huvudrepositoriet. Android-repositoriet har egna issues avstängda. Det är inte verifierat om issuebot accepterar en korsreferens till huvudrepositoriet.
 
 Ingen historik skrevs om och inga signeringar lades till. En omskrivning av commit-historiken och DCO-attestering kräver separat hantering. CI och godkännande är ännu inte verifierade för denna revision.
+
+Security note: Tailscale key-shaped values were redacted from archived review files after GitHub secret-scanning alert 3. Historical commits may still contain the value. The redacted files are no longer byte-identical to their source.
