@@ -1,7 +1,7 @@
 # po4a runtime Swedish review
 
 Reviewed the 315-entry runtime catalog. Three corrections were submitted
-in a full PO upload and verified by a fresh export. They cover the XML
+in a full PO upload and verified by a fresh export. They cover the AsciiDoc
 tablecells fallback, a man-page font modifier warning and a missing
 end boundary in the po4a header.
 
