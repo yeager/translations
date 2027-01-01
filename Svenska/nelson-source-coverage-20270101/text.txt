@@ -161,7 +161,7 @@ ACP-klienten är inte ansluten.
 Kan inte starta ACP-agenten.
 Inget ACP-svar för metod %s.
 %s förväntas.
-Alternativ måste vara en skalär struct returneras av nelson.ai.options.
+options måste vara en skalär struktur som returneras av nelson.ai.options.
 prompt måste vara en teckenvektor eller strängskalär.
 Inget färdighetspaket med namnet "%s" i katalogen.
 Ingen installerad färdighet som heter "%s".
@@ -667,7 +667,7 @@ Frekvenserna i denna modell kan inte ändras här. Använd interp för att uppsk
 Modellerna måste ha samma frekvenser.
 Okänd frekvensenhet: %s förväntas.
 De interna förseningarna ignoreras för att beräkna polerna eller nollorna.
-Se till att datatypen av argumentet är korrekt i funktionssamtalet till "%s".
+Kontrollera att argumentets datatyp är korrekt i funktionsanropet till '%s'.
 Vissa index i %s är utom räckhåll.
 Inledande stater stöds inte för modeller med interna förseningar.
 De interna förseningarna i denna modell kan inte uttryckas som förseningar mellan ingångar och utgångar.
@@ -841,7 +841,7 @@ Indexen måste vara en icke-tom kolumnvektor eller en tvådimensionell matris.
 Indexen måste vara en reell numerisk matris eller en cellarray med vektorer.
 Värden måste vara numeriska, logiska eller char.
 %s måste vara ett funktionshandtag.
-Ackumulationsfunktionen returnerade ett icke-kalärt värde.
+Ackumulationsfunktionen returnerade ett värde som inte är en skalär.
 Alla gruppvariabler måste ha samma antal rader.
 tvetydig utjämning metod.
 Arrays har oförenliga storlekar.
@@ -1056,7 +1056,7 @@ Kan inte hitta subfunktionen "%s" i "%s".
 Okänt kommandoalternativ.
 dbstop-villkoret '%s' stöds inte. Villkoren 'error' och 'caught error' stöds.
 Breakpoint uttryck "%s" resulterade i ett fel. felet var %s
-Breakpoint-uttrycket "%s" resulterade i ett icke-kalärt värde.
+Brytpunktsuttrycket '%s' gav ett värde som inte är en skalär.
 Ogiltig argument typ: teckenvektor eller strängskalär förväntas.
 Evaluator är null.
 N måste vara ett positivt heltal.
@@ -1424,9 +1424,9 @@ Fel. Funktionen NtOpenFile hittades inte i biblioteket ntdll.dll.
 'open' i redigeraren kräver grafiskt läge.
 öppna associerade filer kräver GUI-läge.
 Alternativet tar inte ett värde %s
-Återkommande stack inte tillräckligt.
-Please set C återkommande stack till %dZ
-Current C stack är: %d
+Rekursionsstacken är för liten.
+Ställ in C-rekursionsstacken på %d
+Nuvarande C-stack är: %d
 För många argument. -f och -e utesluter varandra.
 För många argument. -f och -F utesluter varandra.
 oväntat kommandoradsargument.
@@ -2499,7 +2499,7 @@ uttryck för den anonyma funktionens kropp efter ')'
 uttryck i tilldelning
 uttryck på höger sida av uppdraget
 Formatering skulle ändra meningen med koden; källan lämnas oförändrad: 
-ett funktionssamtal på höger sida av ett multipelt uppdrag
+ett funktionsanrop i högerledet av en multipel tilldelning
 Funktionsdefinitioner är inte tillåtna i detta uttalande sammanhang.
 Funktionen finns inte.
 Funktionen '%s' har redan deklarerats inom den här räckvidden.
@@ -3456,7 +3456,7 @@ FMU-källorna kan inte sammanställas:
 %s
 Det sammanställda biblioteket %s%s finns inte.
 Dessa exempel kräver stationär Nelson och en extern OpenModelica-installation.
-NFlow.fmi.coSimulate: FMU återvände tidigt vid t=%s; rörliga kommunikationssteg stöds ännu inte.
+NFlow.fmi.coSimulate: FMU returnerade tidigt vid t=%s. Variabla kommunikationssteg stöds ännu inte.
 Misslyckades med att extrahera FMU-arkivet "%s": %s
 FMU hittade inte: %s
 Alternativ måste ges som namn/värdepar.
@@ -3701,7 +3701,7 @@ Angränsande känslighet med händelser stöds ännu inte.
 Endast slutliga angränsande mål stöds ännu.
 Den adjungerade skalärfunktionen måste returnera ett reellt värde av typen double.
 Den adjungerade skalärfunktionen måste returnera en reell skalär.
-Angränsad skalärfunktion returnerade inget värde.
+Den adjungerade skalärfunktionen returnerade inget värde.
 Angränsad skalärfunktion måste returnera en skalär.
 Angränsande känsligheter använder inte känslighet initiala förhållanden.
 Angränsande känslighet kräver ObjectiveFcn eller QuadratureFcn.
@@ -3781,7 +3781,7 @@ Fastigheten SolverOptions kan inte ändras när fastigheten Solver är "%s". St�
 %s stop flagga måste vara en skalär numerisk eller logiskt värde.
 JPattern matrix har oförenlig storlek.
 Flaggan för konstant Jacobimatris måste vara 'on' eller 'off'.
-Jakobs funktion returnerade inget värde.
+Jacobifunktionen returnerade inget värde.
 Jacobimatrisen måste innehålla reella värden av typen double.
 Jacobimatrisen måste vara gles och innehålla reella värden av typen double.
 Jacobian matrix har oförenlig storlek.
@@ -3954,7 +3954,7 @@ Funktionen för de icke-linjära bivillkoren måste returnera reella numeriska v
 %s måste vara en reell numerisk array.
 Objektivet måste vara ett funktionshandtag eller ett funktionsnamn.
 %s måste returnera en numerisk skalär.
-Objektiv funktion returnerade ett ogiltigt värde.
+Målfunktionen returnerade ett ogiltigt värde.
 Alternativ måste vara en skalär struktur eller optimeringsalternativ objekt.
 Problemlösare måste vara %s.
 Problemstruktur måste innehålla %s-fält.
@@ -4199,7 +4199,7 @@ Första ingången måste vara ett positivt skalärt heltalsvärde IMAX, eller tv
 IMIN och IMAX måste vara mindre än 2 ^53.
 Okänd typnamn: %s.
 Statens dimensioner måste vara %dx1.
-Ett skalärt frö eller ett tillstånd som returneras av samma syntax som förväntas.
+Ett skalärt startvärde eller ett tillstånd som returneras med samma syntax förväntas.
 'like' förväntades som argument n - 2.
 För många dimensioner! Nuvarande gräns är %d.
 Typen stöds inte.

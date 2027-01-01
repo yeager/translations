@@ -51,3 +51,5 @@ The graphics review revised 29 messages distinguishing axes objects from coordin
 The operator review revised 21 messages concerning mathematical rank, operators and bytecode diagnostics. See operator-review.json. Semantic review remains incomplete.
 
 The indexing review revised 21 messages, replacing mistranslations of subscript with index and preserving code examples. See index-review.json. Semantic review remains incomplete.
+
+The return-value review revised 11 messages, correcting function calls, recursion and returned values. See return-review.json. Semantic review remains incomplete.
