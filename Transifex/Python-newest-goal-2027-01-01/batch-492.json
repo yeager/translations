@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:8322ac831402d6a94dbbf7c81e8720db:l:sv",
+    "source": "In this example I am setting the ownership using the ``pulse`` user and group, just for the purposes of illustration. Putting it together into a working script, ``chowntest.py``::",
+    "previous": "I det här exemplet ställer jag in ägandeskapet med hjälp av användaren och gruppen ``pulse``, bara för illustrationens skull. Sätter ihop det till ett fungerande skript, ``chowntest.py``::",
+    "proposal": "I det här exemplet anger jag användaren och gruppen ``pulse`` som ägare, enbart för att illustrera metoden. Så här ser det ut när vi sätter ihop det till ett fungerande skript, ``chowntest.py``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e6d55619b010e8ee94f8d060cfe9921f:l:sv",
+    "source": "import logging, logging.config, os, shutil\n\ndef owned_file_handler(filename, mode='a', encoding=None, owner=None):\n    if owner:\n        if not os.path.exists(filename):\n            open(filename, 'a').close()\n        shutil.chown(filename, *owner)\n    return logging.FileHandler(filename, mode, encoding)\n\nLOGGING = {\n    'version': 1,\n    'disable_existing_loggers': False,\n    'formatters': {\n        'default': {\n            'format': '%(asctime)s %(levelname)s %(name)s %(message)s'\n        },\n    },\n    'handlers': {\n        'file':{\n            # The values below are popped from this dictionary and\n            # used to create the handler, set the handler's level and\n            # its formatter.\n            '()': owned_file_handler,\n            'level':'DEBUG',\n            'formatter': 'default',\n            # The values below are passed to the handler creator callable\n            # as keyword arguments.\n            'owner': ['pulse', 'pulse'],\n            'filename': 'chowntest.log',\n            'mode': 'w',\n            'encoding': 'utf-8',\n        },\n    },\n    'root': {\n        'handlers': ['file'],\n        'level': 'DEBUG',\n    },\n}\n\nlogging.config.dictConfig(LOGGING)\nlogger = logging.getLogger('mylogger')\nlogger.debug('A debug message')",
+    "previous": "importera loggning, loggning.config, os, shutil\n\ndef owned_file_handler(filnamn, mode='a', encoding=None, owner=None):\n    if owner:\n        if not os.path.exists(filnamn):\n            open(filnamn, 'a').close()\n        shutil.chown(filnamn, *ägare)\n    return logging.FileHandler(filnamn, mode, kodning)\n\nLOGGING = {\n    'version': 1,\n    'disable_existing_loggers': False,\n    'formaterare': {\n        'default': {\n            'format': '%(asctime)s %(levelname)s %(name)s %(message)s'\n        },\n    },\n    'hanterare': {\n        'fil':{\n            # Värdena nedan hämtas från den här ordlistan och används\n            # används för att skapa hanteraren, ställa in hanterarens nivå och\n            # dess formaterare.\n            '()': owned_file_handler,\n            'level':'DEBUG',\n            'formatter': 'default',\n            # Värdena nedan skickas till hanterarens skapare som är anropsbar\n            # som nyckelordsargument.\n            'owner': ['pulse', 'pulse'],\n            'filnamn': 'chowntest.log',\n            'mode': 'w',\n            'encoding': 'utf-8',\n        },\n    },\n    'root': {\n        'handlers': ['file'],\n        'level': 'DEBUG',\n    },\n}\n\nlogging.config.dictConfig(LOGGING)\nlogger = logging.getLogger('mylogger')\nlogger.debug(\"Ett felsökningsmeddelande\")",
+    "proposal": "import logging, logging.config, os, shutil\n\ndef owned_file_handler(filename, mode='a', encoding=None, owner=None):\n    if owner:\n        if not os.path.exists(filename):\n            open(filename, 'a').close()\n        shutil.chown(filename, *owner)\n    return logging.FileHandler(filename, mode, encoding)\n\nLOGGING = {\n    'version': 1,\n    'disable_existing_loggers': False,\n    'formatters': {\n        'default': {\n            'format': '%(asctime)s %(levelname)s %(name)s %(message)s'\n        },\n    },\n    'handlers': {\n        'file':{\n            # The values below are popped from this dictionary and\n            # used to create the handler, set the handler's level and\n            # its formatter.\n            '()': owned_file_handler,\n            'level':'DEBUG',\n            'formatter': 'default',\n            # The values below are passed to the handler creator callable\n            # as keyword arguments.\n            'owner': ['pulse', 'pulse'],\n            'filename': 'chowntest.log',\n            'mode': 'w',\n            'encoding': 'utf-8',\n        },\n    },\n    'root': {\n        'handlers': ['file'],\n        'level': 'DEBUG',\n    },\n}\n\nlogging.config.dictConfig(LOGGING)\nlogger = logging.getLogger('mylogger')\nlogger.debug('A debug message')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:33b06e766b8e0b2767407e693fa731aa:l:sv",
+    "source": "To run this, you will probably need to run as ``root``:",
+    "previous": "För att köra detta måste du förmodligen köra som ``root``:",
+    "proposal": "För att köra detta behöver du förmodligen köra som ``root``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:5e4121138c1c016fdcba9cd1e1c781e3:l:sv",
+    "source": "$ sudo python3.3 chowntest.py\n$ cat chowntest.log\n2013-11-05 09:34:51,128 DEBUG mylogger A debug message\n$ ls -l chowntest.log\n-rw-r--r-- 1 pulse pulse 55 2013-11-05 09:34 chowntest.log",
+    "previous": "$ sudo python3.3 chowntest.py\n$ cat chowntest.log\n2013-11-05 09:34:51,128 DEBUG mylogger Ett felsökningsmeddelande\n$ ls -l chowntest.log\n-rw-r--r-- 1 pulse pulse 55 2013-11-05 09:34 chowntest.log",
+    "proposal": "$ sudo python3.3 chowntest.py\n$ cat chowntest.log\n2013-11-05 09:34:51,128 DEBUG mylogger A debug message\n$ ls -l chowntest.log\n-rw-r--r-- 1 pulse pulse 55 2013-11-05 09:34 chowntest.log",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:57396fbbf0d799fc3b874b10ffdee60f:l:sv",
+    "source": "Note that this example uses Python 3.3 because that's where :func:`shutil.chown` makes an appearance. This approach should work with any Python version that supports :func:`dictConfig` - namely, Python 2.7, 3.2 or later. With pre-3.3 versions, you would need to implement the actual ownership change using e.g. :func:`os.chown`.",
+    "previous": "Observera att det här exemplet använder Python 3.3 eftersom det är där :func:`shutil.chown` dyker upp. Detta tillvägagångssätt bör fungera med alla Python-versioner som stöder :func:`dictConfig` - nämligen Python 2.7, 3.2 eller senare. Med versioner före 3.3 skulle du behöva implementera den faktiska ägarförändringen med hjälp av t.ex. :func:`os.chown`.",
+    "proposal": "Observera att det här exemplet använder Python 3.3 eftersom det är där :func:`shutil.chown` dyker upp. Detta tillvägagångssätt bör fungera med alla Python-versioner som stöder :func:`dictConfig` - nämligen Python 2.7, 3.2 eller senare. Med versioner före 3.3 skulle du behöva implementera den faktiska ägarförändringen med hjälp av t.ex. :func:`os.chown`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:76cdeea9a0bedcca7b493a4804994b19:l:sv",
+    "source": "In practice, the handler-creating function may be in a utility module somewhere in your project. Instead of the line in the configuration::",
+    "previous": "I praktiken kan den funktion som skapar hanteraren finnas i en verktygsmodul någonstans i projektet. Istället för raden i konfigurationen::",
+    "proposal": "I praktiken kan den funktion som skapar hanteraren finnas i en verktygsmodul någonstans i projektet. Istället för raden i konfigurationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:78813700aada91095c7bced0f43b2e12:l:sv",
+    "source": "'()': owned_file_handler,",
+    "previous": "'()': owned_file_handler,",
+    "proposal": "'()': owned_file_handler,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:34ff141e07da0a539bb9e72229ac792d:l:sv",
+    "source": "you could use e.g.::",
+    "previous": "kan du använda t.ex.::",
+    "proposal": "kan du använda t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:308686e6fe107c54e79aa12101c52ebc:l:sv",
+    "source": "'()': 'ext://project.util.owned_file_handler',",
+    "previous": "'()': 'ext://project.util.owned_file_handler',",
+    "proposal": "'()': 'ext://project.util.owned_file_handler',",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:cd1359ba5b084d9219103ef891e64fd1:l:sv",
+    "source": "where ``project.util`` can be replaced with the actual name of the package where the function resides. In the above working script, using ``'ext://__main__.owned_file_handler'`` should work. Here, the actual callable is resolved by :func:`dictConfig` from the ``ext://`` specification.",
+    "previous": "där ``project.util`` kan ersättas med det faktiska namnet på det paket där funktionen finns. I ovanstående fungerande skript bör det fungera att använda ``'ext://__main__.owned_file_handler'``. Här löses den faktiska anropbara funktionen av :func:`dictConfig` från ``ext://``-specifikationen.",
+    "proposal": "där ``project.util`` kan ersättas med det faktiska namnet på det paket där funktionen finns. I ovanstående fungerande skript bör det fungera att använda ``'ext://__main__.owned_file_handler'``. Här löses den faktiska anropbara funktionen av :func:`dictConfig` från ``ext://``-specifikationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d8cfbf9f3d968df7f47a747d6b77901c:l:sv",
+    "source": "This example hopefully also points the way to how you could implement other types of file change - e.g. setting specific POSIX permission bits - in the same way, using :func:`os.chmod`.",
+    "previous": "Detta exempel visar förhoppningsvis också vägen till hur du kan implementera andra typer av filändringar - t.ex. inställning av specifika POSIX-behörighetsbitar - på samma sätt, med hjälp av :func:`os.chmod`.",
+    "proposal": "Detta exempel visar förhoppningsvis också vägen till hur du kan implementera andra typer av filändringar - t.ex. inställning av specifika POSIX-behörighetsbitar - på samma sätt, med hjälp av :func:`os.chmod`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:1773ad3d6b525baca8773592939a7ec0:l:sv",
+    "source": "Of course, the approach could also be extended to types of handler other than a :class:`~logging.FileHandler` - for example, one of the rotating file handlers, or a different type of handler altogether.",
+    "previous": "Naturligtvis kan metoden också utvidgas till andra typer av hanterare än en :class:`~logging.FileHandler` - till exempel en av de roterande filhanterarna eller en helt annan typ av hanterare.",
+    "proposal": "Naturligtvis kan metoden också utvidgas till andra typer av hanterare än en :class:`~logging.FileHandler` - till exempel en av de roterande filhanterarna eller en helt annan typ av hanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:72f7d693ede6c6820dd026872a0954e0:l:sv",
+    "source": "Using particular formatting styles throughout your application",
+    "previous": "Använda särskilda formateringsstilar i hela din ansökan",
+    "proposal": "Använda särskilda formateringsstilar i hela din ansökan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c6c6de796eacfec680b3780456c643c2:l:sv",
+    "source": "In Python 3.2, the :class:`~logging.Formatter` gained a ``style`` keyword parameter which, while defaulting to ``%`` for backward compatibility, allowed the specification of ``{`` or ``$`` to support the formatting approaches supported by :meth:`str.format` and :class:`string.Template`. Note that this governs the formatting of logging messages for final output to logs, and is completely orthogonal to how an individual logging message is constructed.",
+    "previous": "I Python 3.2 fick :class:`~logging.Formatter` en ``style`` nyckelordsparameter som, även om standardvärdet är ``%`` för bakåtkompatibilitet, tillät specifikationen av ``{`` eller ``$`` för att stödja formateringsmetoderna som stöds av :meth:`str.format` och :class:`string.Template`. Observera att detta styr formateringen av loggmeddelanden för slutlig utmatning till loggar, och är helt ortogonalt till hur ett enskilt loggmeddelande konstrueras.",
+    "proposal": "I Python 3.2 fick :class:`~logging.Formatter` nyckelordsparametern ``style``. Den har värdet ``%`` som standard för bakåtkompatibilitet, men värdena ``{`` och ``$`` kan anges för formatering med :meth:`str.format` respektive :class:`string.Template`. Detta styr formateringen av loggmeddelanden för den slutliga utmatningen till loggarna och är helt oberoende av hur ett enskilt loggmeddelande konstrueras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:57bf262f507e631b06b0e02a42c5ea55:l:sv",
+    "source": "Logging calls (:meth:`~Logger.debug`, :meth:`~Logger.info` etc.) only take positional parameters for the actual logging message itself, with keyword parameters used only for determining options for how to handle the logging call (e.g. the ``exc_info`` keyword parameter to indicate that traceback information should be logged, or the ``extra`` keyword parameter to indicate additional contextual information to be added to the log). So you cannot directly make logging calls using :meth:`str.format` or :class:`string.Template` syntax, because internally the logging package uses %-formatting to merge the format string and the variable arguments. There would be no changing this while preserving backward compatibility, since all logging calls which are out there in existing code will be using %-format strings.",
+    "previous": "Loggningsanrop (:meth:`~Logger.debug`, :meth:`~Logger.info` etc.) tar endast positionella parametrar för själva loggningsmeddelandet, med nyckelordsparametrar som endast används för att bestämma alternativ för hur loggningsanropet ska hanteras (t.ex. nyckelordsparametern ``exc_info`` för att ange att spårningsinformation ska loggas, eller nyckelordsparametern ``extra`` för att ange ytterligare kontextuell information som ska läggas till i loggen). Så du kan inte direkt göra loggningsanrop med :meth:`str.format` eller :class:`string.Template` syntax, eftersom loggningspaketet internt använder %-formatting för att slå samman formatsträngen och variabelargumenten. Det skulle inte gå att ändra detta och samtidigt bevara bakåtkompatibilitet, eftersom alla loggningsanrop som finns i befintlig kod kommer att använda %-format-strängar.",
+    "proposal": "Loggningsanrop (:meth:`~Logger.debug`, :meth:`~Logger.info` etc.) tar endast positionella parametrar för själva loggningsmeddelandet, med nyckelordsparametrar som endast används för att bestämma alternativ för hur loggningsanropet ska hanteras (t.ex. nyckelordsparametern ``exc_info`` för att ange att spårningsinformation ska loggas, eller nyckelordsparametern ``extra`` för att ange ytterligare kontextuell information som ska läggas till i loggen). Så du kan inte direkt göra loggningsanrop med :meth:`str.format` eller :class:`string.Template` syntax, eftersom loggningspaketet internt använder %-formatting för att slå samman formatsträngen och variabelargumenten. Det skulle inte gå att ändra detta och samtidigt bevara bakåtkompatibilitet, eftersom alla loggningsanrop som finns i befintlig kod kommer att använda %-format-strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f1bcf7d202ad3e1631264211b712d514:l:sv",
+    "source": "There have been suggestions to associate format styles with specific loggers, but that approach also runs into backward compatibility problems because any existing code could be using a given logger name and using %-formatting.",
+    "previous": "Det har funnits förslag på att associera formatstilar med specifika loggrar, men det tillvägagångssättet leder också till problem med bakåtkompatibilitet eftersom all befintlig kod kan använda ett visst loggernamn och använda %-formatting.",
+    "proposal": "Det har funnits förslag på att associera formatstilar med specifika loggrar, men det tillvägagångssättet leder också till problem med bakåtkompatibilitet eftersom all befintlig kod kan använda ett visst loggernamn och använda %-formatting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:33276190bbaafabda8b51d9d972f41c5:l:sv",
+    "source": "For logging to work interoperably between any third-party libraries and your code, decisions about formatting need to be made at the level of the individual logging call. This opens up a couple of ways in which alternative formatting styles can be accommodated.",
+    "previous": "För att loggning ska fungera interoperabelt mellan tredjepartsbibliotek och din kod måste beslut om formatering fattas på nivån för det enskilda loggningsanropet. Detta öppnar upp för ett par sätt på vilka alternativa formateringsstilar kan tillgodoses.",
+    "proposal": "För att loggning ska fungera interoperabelt mellan tredjepartsbibliotek och din kod måste beslut om formatering fattas på nivån för det enskilda loggningsanropet. Detta öppnar upp för ett par sätt på vilka alternativa formateringsstilar kan tillgodoses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:387dbc11400f606d61de66c65089a2e7:l:sv",
+    "source": "Using LogRecord factories",
+    "previous": "Använda LogRecord-fabriker",
+    "proposal": "Använda LogRecord-fabriker",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:fbb12a3fd2893855e9698089ec5c90b3:l:sv",
+    "source": "In Python 3.2, along with the :class:`~logging.Formatter` changes mentioned above, the logging package gained the ability to allow users to set their own :class:`LogRecord` subclasses, using the :func:`setLogRecordFactory` function. You can use this to set your own subclass of :class:`LogRecord`, which does the Right Thing by overriding the :meth:`~LogRecord.getMessage` method. The base class implementation of this method is where the ``msg % args`` formatting happens, and where you can substitute your alternate formatting; however, you should be careful to support all formatting styles and allow %-formatting as the default, to ensure interoperability with other code. Care should also be taken to call ``str(self.msg)``, just as the base implementation does.",
+    "previous": "I Python 3.2, tillsammans med :class:`~logging.Formatter` ändringarna som nämns ovan, fick loggningspaketet möjligheten att låta användare ställa in sina egna :class:`LogRecord` underklasser, med hjälp av :func:`setLogRecordFactory` funktionen. Du kan använda detta för att skapa din egen underklass av :class:`LogRecord`, som gör det rätta genom att åsidosätta :meth:`~LogRecord.getMessage`-metoden. Basklassens implementering av denna metod är där formateringen av ``msg % args`` sker, och där du kan ersätta din alternativa formatering; du bör dock vara noga med att stödja alla formateringsstilar och tillåta %-formatting som standard, för att säkerställa interoperabilitet med annan kod. Man bör också vara noga med att anropa ``str(self.msg)``, precis som basimplementationen gör.",
+    "proposal": "I Python 3.2 fick loggningspaketet, tillsammans med de ändringar i :class:`~logging.Formatter` som nämndes ovan, stöd för att ange egna underklasser till :class:`LogRecord` med funktionen :func:`setLogRecordFactory`. Du kan använda detta för att skapa en underklass till :class:`LogRecord` som åsidosätter :meth:`~LogRecord.getMessage` på lämpligt sätt. Basklassens metod utför formateringen av ``msg % args``. Där kan du använda din alternativa formatering. Stöd dock alla formateringsstilar och behåll %-formatering som standard för att fungera tillsammans med annan kod. Se också till att anropa ``str(self.msg)``, precis som basklassen gör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3b13622f8e84d8a35b42c73227540656:l:sv",
+    "source": "Refer to the reference documentation on :func:`setLogRecordFactory` and :class:`LogRecord` for more information.",
+    "previous": "Se referensdokumentationen för :func:`setLogRecordFactory` och :class:`LogRecord` för mer information.",
+    "proposal": "Se referensdokumentationen för :func:`setLogRecordFactory` och :class:`LogRecord` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2b5cf73798c052d91697bf3ec0d0d631:l:sv",
+    "source": "Using custom message objects",
+    "previous": "Använda anpassade meddelandeobjekt",
+    "proposal": "Using custom message objects",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:766fe9322c2d7c9ce844499a0e6df0df:l:sv",
+    "source": "There is another, perhaps simpler way that you can use {}- and $- formatting to construct your individual log messages. You may recall (from :ref:`arbitrary-object-messages`) that when logging you can use an arbitrary object as a message format string, and that the logging package will call :func:`str` on that object to get the actual format string. Consider the following two classes::",
+    "previous": "Det finns ett annat, kanske enklare sätt att använda {}- och $-formatering för att konstruera dina individuella loggmeddelanden. Du kanske minns (från :ref:`arbitrary-object-messages`) att när du loggar kan du använda ett godtyckligt objekt som formatsträng för meddelandet, och att loggningspaketet anropar :func:`str` på det objektet för att få den faktiska formatsträngen. Betrakta följande två klasser::",
+    "proposal": "Det finns ett annat, kanske enklare sätt att använda {}- och $-formatering för att konstruera dina individuella loggmeddelanden. Du kanske minns (från :ref:`arbitrary-object-messages`) att när du loggar kan du använda ett godtyckligt objekt som formatsträng för meddelandet, och att loggningspaketet anropar :func:`str` på det objektet för att få den faktiska formatsträngen. Betrakta följande två klasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7b77d468e4753fe7f9329b7696d63c5c:l:sv",
+    "source": "Either of these can be used in place of a format string, to allow {}- or $-formatting to be used to build the actual \"message\" part which appears in the formatted log output in place of “%(message)s” or “{message}” or “$message”. If you find it a little unwieldy to use the class names whenever you want to log something, you can make it more palatable if you use an alias such as ``M`` or ``_`` for the message (or perhaps ``__``, if you are using ``_`` for localization).",
+    "previous": "Båda dessa kan användas i stället för en formatsträng, så att {}- eller $-formatering kan användas för att skapa den faktiska \"message\"-delen som visas i den formaterade loggutmatningen i stället för \"%(message)s\" eller \"{message}\" eller \"$message\". Om du tycker att det är lite krångligt att använda klassnamnen varje gång du vill logga något kan du göra det mer lätthanterligt genom att använda ett alias som ``M`` eller ``_`` för meddelandet (eller kanske ``__``, om du använder ``_`` för lokalisering).",
+    "proposal": "Båda dessa kan användas i stället för en formatsträng, så att {}- eller $-formatering kan användas för att skapa den faktiska \"message\"-delen som visas i den formaterade loggutmatningen i stället för \"%(message)s\" eller \"{message}\" eller \"$message\". Om du tycker att det är lite krångligt att använda klassnamnen varje gång du vill logga något kan du göra det mer lätthanterligt genom att använda ett alias som ``M`` eller ``_`` för meddelandet (eller kanske ``__``, om du använder ``_`` för lokalisering).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9676f4d9c18d84f0856b07303f6424e5:l:sv",
+    "source": "Examples of this approach are given below. Firstly, formatting with :meth:`str.format`::",
+    "previous": "Exempel på detta tillvägagångssätt ges nedan. För det första, formatering med :meth:`str.format`::",
+    "proposal": "Exempel på detta tillvägagångssätt ges nedan. För det första, formatering med :meth:`str.format`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:cf3641848603354d30b8c23eeaf528c5:l:sv",
+    "source": ">>> __ = BraceMessage\n>>> print(__('Message with {0} {1}', 2, 'placeholders'))\nMessage with 2 placeholders\n>>> class Point: pass\n...\n>>> p = Point()\n>>> p.x = 0.5\n>>> p.y = 0.5\n>>> print(__('Message with coordinates: ({point.x:.2f}, {point.y:.2f})', point=p))\nMessage with coordinates: (0.50, 0.50)",
+    "previous": ">>> __ = BraceMessage\n>>> print(__('Meddelande med {0} {1}', 2, 'platshållare'))\nMeddelande med 2 platshållare\n>>> klass Punkt: pass\n...\n>>> p = Punkt()\n>>> p.x = 0,5\n>>> p.y = 0,5\n>>> print(__('Meddelande med koordinater: ({point.x:.2f}, {point.y:.2f})', point=p))\nMeddelande med koordinater: (0,50, 0,50)",
+    "proposal": ">>> __ = BraceMessage\n>>> print(__('Message with {0} {1}', 2, 'placeholders'))\nMessage with 2 placeholders\n>>> class Point: pass\n...\n>>> p = Point()\n>>> p.x = 0.5\n>>> p.y = 0.5\n>>> print(__('Message with coordinates: ({point.x:.2f}, {point.y:.2f})', point=p))\nMessage with coordinates: (0.50, 0.50)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f67c44f9d201fb573f56cd013a43e925:l:sv",
+    "source": "Secondly, formatting with :class:`string.Template`::",
+    "previous": "För det andra, formatering med :class:`string.Template`::",
+    "proposal": "För det andra, formatering med :class:`string.Template`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:56feb7532da8739f5c2b7aa100d0d1ce:l:sv",
+    "source": ">>> __ = DollarMessage\n>>> print(__('Message with $num $what', num=2, what='placeholders'))\nMessage with 2 placeholders\n>>>",
+    "previous": ">>> __ = DollarMessage\n>>> print(__('Meddelande med $num $what', num=2, what='platshållare'))\nMeddelande med 2 platshållare\n>>>",
+    "proposal": ">>> __ = DollarMessage\n>>> print(__('Message with $num $what', num=2, what='placeholders'))\nMessage with 2 placeholders\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:a3e5825feee7df29d869cf75884de24e:l:sv",
+    "source": "One thing to note is that you pay no significant performance penalty with this approach: the actual formatting happens not when you make the logging call, but when (and if) the logged message is actually about to be output to a log by a handler. So the only slightly unusual thing which might trip you up is that the parentheses go around the format string and the arguments, not just the format string. That’s because the __ notation is just syntax sugar for a constructor call to one of the :samp:`{XXX}Message` classes shown above.",
+    "previous": "En sak att notera är att du inte betalar någon betydande prestandaförlust med det här tillvägagångssättet: den faktiska formateringen sker inte när du gör loggningsanropet, utan när (och om) det loggade meddelandet faktiskt är på väg att matas ut till en logg av en hanterare. Så det enda lite ovanliga som kan göra dig förvirrad är att parenteserna går runt formatsträngen och argumenten, inte bara formatsträngen. Det beror på att __-notationen bara är syntaxsocker för ett anrop av en konstruktor till en av :samp:`{XXX}Message`-klasserna som visas ovan.",
+    "proposal": "En sak att notera är att du inte betalar någon betydande prestandaförlust med det här tillvägagångssättet: den faktiska formateringen sker inte när du gör loggningsanropet, utan när (och om) det loggade meddelandet faktiskt är på väg att matas ut till en logg av en hanterare. Så det enda lite ovanliga som kan göra dig förvirrad är att parenteserna går runt formatsträngen och argumenten, inte bara formatsträngen. Det beror på att __-notationen bara är syntaxsocker för ett anrop av en konstruktor till en av :samp:`{XXX}Message`-klasserna som visas ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9e1fa9fb29ef35b45f9ca41a4302a61c:l:sv",
+    "source": "Configuring filters with :func:`dictConfig`",
+    "previous": "Konfigurera filter med :func:`dictConfig`",
+    "proposal": "Konfigurera filter med :func:`dictConfig`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e722e1ab9c7f153ef4551cac0abe896b:l:sv",
+    "source": "You *can* configure filters using :func:`~logging.config.dictConfig`, though it might not be obvious at first glance how to do it (hence this recipe). Since :class:`~logging.Filter` is the only filter class included in the standard library, and it is unlikely to cater to many requirements (it's only there as a base class), you will typically need to define your own :class:`~logging.Filter` subclass with an overridden :meth:`~logging.Filter.filter` method. To do this, specify the ``()`` key in the configuration dictionary for the filter, specifying a callable which will be used to create the filter (a class is the most obvious, but you can provide any callable which returns a :class:`~logging.Filter` instance). Here is a complete example::",
+    "previous": "Du *kan* konfigurera filter med hjälp av :func:`~logging.config.dictConfig`, även om det kanske inte är uppenbart vid första anblicken hur du gör det (därav detta recept). Eftersom :class:`~logging.Filter` är den enda filterklassen som ingår i standardbiblioteket, och det är osannolikt att den kommer att tillgodose många krav (den finns bara där som en basklass), kommer du vanligtvis att behöva definiera din egen :class:`~logging.Filter`-underklass med en åsidosatt :meth:`~logging.Filter.filter`-metod. För att göra detta anger du nyckeln ``()`` i konfigurationsordlistan för filtret och anger en anropsbar som ska användas för att skapa filtret (en klass är det mest uppenbara, men du kan ange vilken anropsbar som helst som returnerar en :class:`~logging.Filter`-instans). Här är ett fullständigt exempel::",
+    "proposal": "Du *kan* konfigurera filter med hjälp av :func:`~logging.config.dictConfig`, även om det kanske inte är uppenbart vid första anblicken hur du gör det (därav detta recept). Eftersom :class:`~logging.Filter` är den enda filterklassen som ingår i standardbiblioteket, och det är osannolikt att den kommer att tillgodose många krav (den finns bara där som en basklass), kommer du vanligtvis att behöva definiera din egen :class:`~logging.Filter`-underklass med en åsidosatt :meth:`~logging.Filter.filter`-metod. För att göra detta anger du nyckeln ``()`` i konfigurationsordlistan för filtret och anger en anropsbar som ska användas för att skapa filtret (en klass är det mest uppenbara, men du kan ange vilken anropsbar som helst som returnerar en :class:`~logging.Filter`-instans). Här är ett fullständigt exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:70506431ef0d5ba78ccdbc7df5bdbaf7:l:sv",
+    "source": "This example shows how you can pass configuration data to the callable which constructs the instance, in the form of keyword parameters. When run, the above script will print:",
+    "previous": "Det här exemplet visar hur du kan skicka konfigurationsdata till den callable som konstruerar instansen, i form av nyckelordsparametrar. När skriptet ovan körs kommer det att skrivas ut:",
+    "proposal": "Det här exemplet visar hur du kan skicka konfigurationsdata till den callable som konstruerar instansen, i form av nyckelordsparametrar. När skriptet ovan körs kommer det att skrivas ut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c87eb8add6e616f3c38b415f69244a2f:l:sv",
+    "source": "changed: hello",
+    "previous": "ändrat: hej",
+    "proposal": "ändrat: hej",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:6defa68cca56efcdae7eda1b70675f66:l:sv",
+    "source": "which shows that the filter is working as configured.",
+    "previous": "vilket visar att filtret fungerar som det ska.",
+    "proposal": "vilket visar att filtret fungerar som det ska.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:892ef150badb039b0250f5213b438611:l:sv",
+    "source": "A couple of extra points to note:",
+    "previous": "Ett par extra punkter att notera:",
+    "proposal": "Ett par extra punkter att notera:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:0aa99b2164cef2a2252fae071e49039c:l:sv",
+    "source": "If you can't refer to the callable directly in the configuration (e.g. if it lives in a different module, and you can't import it directly where the configuration dictionary is), you can use the form ``ext://...`` as described in :ref:`logging-config-dict-externalobj`. For example, you could have used the text ``'ext://__main__.MyFilter'`` instead of ``MyFilter`` in the above example.",
+    "previous": "Om du inte kan hänvisa till den anropbara direkt i konfigurationen (t.ex. om den finns i en annan modul och du inte kan importera den direkt där konfigurationsordlistan finns) kan du använda formen ``ext://...`` som beskrivs i :ref:`logging-config-dict-externalobj`. Du kunde till exempel ha använt texten ```'ext://__main__.MyFilter'`` i stället för ``MyFilter`` i exemplet ovan.",
+    "proposal": "Om du inte kan hänvisa direkt till den anropbara funktionen i konfigurationen, till exempel för att den finns i en annan modul som du inte kan importera där konfigurationsordboken finns, kan du använda formen ``ext://...`` som beskrivs i :ref:`logging-config-dict-externalobj`. I exemplet ovan kunde du till exempel ha använt ``'ext://__main__.MyFilter'`` i stället för ``MyFilter``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ae491558df079f3687d9935a37c46f28:l:sv",
+    "source": "As well as for filters, this technique can also be used to configure custom handlers and formatters. See :ref:`logging-config-dict-userdef` for more information on how logging supports using user-defined objects in its configuration, and see the other cookbook recipe :ref:`custom-handlers` above.",
+    "previous": "Förutom för filter kan den här tekniken också användas för att konfigurera anpassade hanterare och formaterare. Se :ref:`logging-config-dict-userdef` för mer information om hur loggning stöder användning av användardefinierade objekt i sin konfiguration, och se det andra kokboksreceptet :ref:`custom-handlers` ovan.",
+    "proposal": "Förutom för filter kan den här tekniken också användas för att konfigurera anpassade hanterare och formaterare. Se :ref:`logging-config-dict-userdef` för mer information om hur loggning stöder användning av användardefinierade objekt i sin konfiguration, och se det andra kokboksreceptet :ref:`custom-handlers` ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:379797353bc7aa9746c4df0e34a52b55:l:sv",
+    "source": "Customized exception formatting",
+    "previous": "Anpassad formatering av undantag",
+    "proposal": "Anpassad formatering av undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:73f6ce6ad955848f6cb59c23814bf031:l:sv",
+    "source": "There might be times when you want to do customized exception formatting - for argument's sake, let's say you want exactly one line per logged event, even when exception information is present. You can do this with a custom formatter class, as shown in the following example::",
+    "previous": "Det kan finnas tillfällen då du vill göra en anpassad formatering av undantag - låt oss säga att du vill ha exakt en rad per loggad händelse, även när det finns information om undantag. Du kan göra detta med en anpassad formatteringsklass, som visas i följande exempel::",
+    "proposal": "Det kan finnas tillfällen då du vill göra en anpassad formatering av undantag - låt oss säga att du vill ha exakt en rad per loggad händelse, även när det finns information om undantag. Du kan göra detta med en anpassad formatteringsklass, som visas i följande exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f92d6dff985992d52e2558d479bba179:l:sv",
+    "source": "import logging\n\nclass OneLineExceptionFormatter(logging.Formatter):\n    def formatException(self, exc_info):\n        \"\"\"\n        Format an exception so that it prints on a single line.\n        \"\"\"\n        result = super().formatException(exc_info)\n        return repr(result)  # or format into one line however you want to\n\n    def format(self, record):\n        s = super().format(record)\n        if record.exc_text:\n            s = s.replace('\\n', '') + '|'\n        return s\n\ndef configure_logging():\n    fh = logging.FileHandler('output.txt', 'w')\n    f = OneLineExceptionFormatter('%(asctime)s|%(levelname)s|%(message)s|',\n                                  '%d/%m/%Y %H:%M:%S')\n    fh.setFormatter(f)\n    root = logging.getLogger()\n    root.setLevel(logging.DEBUG)\n    root.addHandler(fh)\n\ndef main():\n    configure_logging()\n    logging.info('Sample message')\n    try:\n        x = 1 / 0\n    except ZeroDivisionError as e:\n        logging.exception('ZeroDivisionError: %s', e)\n\nif __name__ == '__main__':\n    main()",
+    "previous": "importera loggning\n\nclass OneLineExceptionFormatter(logging.Formatter):\n    def formatException(self, exc_info):\n        \"\"\"\n        Formatera ett undantag så att det skrivs ut på en enda rad.\n        \"\"\"\n        result = super().formatException(exc_info)\n        return repr(result) # eller formatera till en rad hur du vill\n\n    def format(self, record):\n        s = super().format(post)\n        if record.exc_text:\n            s = s.replace('\\n', '') + '|'\n        returnera s\n\ndef configure_logging():\n    fh = loggning.FileHandler('output.txt', 'w')\n    f = OneLineExceptionFormatter('%(asctime)s|%(levelname)s|%(message)s|',\n                                  '%d/%m/%Y %H:%M:%S')\n    fh.setFormatter(f)\n    root = loggning.getLogger()\n    root.setLevel(loggning.DEBUG)\n    root.addHandler(fh)\n\ndef main():\n    configure_logging()\n    logging.info('Exempel på meddelande')\n    försök:\n        x = 1 / 0\n    except ZeroDivisionError as e:\n        logging.exception('NollDivisionsFel: %s', e)\n\nif __name__ == '__main__':\n    main()",
+    "proposal": "import logging\n\nclass OneLineExceptionFormatter(logging.Formatter):\n    def formatException(self, exc_info):\n        \"\"\"\n        Format an exception so that it prints on a single line.\n        \"\"\"\n        result = super().formatException(exc_info)\n        return repr(result)  # or format into one line however you want to\n\n    def format(self, record):\n        s = super().format(record)\n        if record.exc_text:\n            s = s.replace('\\n', '') + '|'\n        return s\n\ndef configure_logging():\n    fh = logging.FileHandler('output.txt', 'w')\n    f = OneLineExceptionFormatter('%(asctime)s|%(levelname)s|%(message)s|',\n                                  '%d/%m/%Y %H:%M:%S')\n    fh.setFormatter(f)\n    root = logging.getLogger()\n    root.setLevel(logging.DEBUG)\n    root.addHandler(fh)\n\ndef main():\n    configure_logging()\n    logging.info('Sample message')\n    try:\n        x = 1 / 0\n    except ZeroDivisionError as e:\n        logging.exception('ZeroDivisionError: %s', e)\n\nif __name__ == '__main__':\n    main()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:49767af926ecb16b95cc7f014d478d5c:l:sv",
+    "source": "When run, this produces a file with exactly two lines:",
+    "previous": "När detta körs produceras en fil med exakt två rader:",
+    "proposal": "När detta körs produceras en fil med exakt två rader:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

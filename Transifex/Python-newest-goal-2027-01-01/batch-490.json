@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:968c0ad7a6ea9d253ab5637eece885c6:l:sv",
+    "source": "When logging was added to the Python standard library, the only way of formatting messages with variable content was to use the %-formatting method. Since then, Python has gained two new formatting approaches: :class:`string.Template` (added in Python 2.4) and :meth:`str.format` (added in Python 2.6).",
+    "previous": "När loggning lades till i Pythons standardbibliotek var det enda sättet att formatera meddelanden med variabelt innehåll att använda metoden %-formatting. Sedan dess har Python fått två nya formateringsmetoder: :class:`string.Template` (tillagd i Python 2.4) och :meth:`str.format` (tillagd i Python 2.6).",
+    "proposal": "När loggning lades till i Pythons standardbibliotek var %-formatering det enda sättet att formatera meddelanden med variabelt innehåll. Sedan dess har Python fått två nya formateringsmetoder, :class:`string.Template` (som tillkom i Python 2.4) och :meth:`str.format` (som tillkom i Python 2.6).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:68992b90c9ba62a4616ddcc21af8da83:l:sv",
+    "source": "Logging (as of 3.2) provides improved support for these two additional formatting styles. The :class:`Formatter` class been enhanced to take an additional, optional keyword parameter named ``style``. This defaults to ``'%'``, but other possible values are ``'{'`` and ``'$'``, which correspond to the other two formatting styles. Backwards compatibility is maintained by default (as you would expect), but by explicitly specifying a style parameter, you get the ability to specify format strings which work with :meth:`str.format` or :class:`string.Template`. Here's an example console session to show the possibilities:",
+    "previous": "Loggning (från och med 3.2) ger förbättrat stöd för dessa två ytterligare formateringsstilar. Klassen :class:`Formatter` har förbättrats så att den kan ta emot en ytterligare, valfri nyckelordsparameter med namnet ``style``. Standardvärdet är ``'%'``, men andra möjliga värden är ``'{'`` och ``'$'``, vilket motsvarar de två andra formateringsstilarna. Bakåtkompatibilitet upprätthålls som standard (som du kan förvänta dig), men genom att uttryckligen ange en stilparameter får du möjlighet att ange formatsträngar som fungerar med :meth:`str.format` eller :class:`string.Template`. Här är ett exempel på en konsolsession för att visa möjligheterna:",
+    "proposal": "Loggning (från och med 3.2) ger förbättrat stöd för dessa två ytterligare formateringsstilar. Klassen :class:`Formatter` har förbättrats så att den kan ta emot en ytterligare, valfri nyckelordsparameter med namnet ``style``. Standardvärdet är ``'%'``, men andra möjliga värden är ``'{'`` och ``'$'``, vilket motsvarar de två andra formateringsstilarna. Bakåtkompatibilitet upprätthålls som standard (som du kan förvänta dig), men genom att uttryckligen ange en stilparameter får du möjlighet att ange formatsträngar som fungerar med :meth:`str.format` eller :class:`string.Template`. Här är ett exempel på en konsolsession för att visa möjligheterna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7538954742fdd118d8c642bc05e52607:l:sv",
+    "source": ">>> import logging\n>>> root = logging.getLogger()\n>>> root.setLevel(logging.DEBUG)\n>>> handler = logging.StreamHandler()\n>>> bf = logging.Formatter('{asctime} {name} {levelname:8s} {message}',\n...                        style='{')\n>>> handler.setFormatter(bf)\n>>> root.addHandler(handler)\n>>> logger = logging.getLogger('foo.bar')\n>>> logger.debug('This is a DEBUG message')\n2010-10-28 15:11:55,341 foo.bar DEBUG    This is a DEBUG message\n>>> logger.critical('This is a CRITICAL message')\n2010-10-28 15:12:11,526 foo.bar CRITICAL This is a CRITICAL message\n>>> df = logging.Formatter('$asctime $name ${levelname} $message',\n...                        style='$')\n>>> handler.setFormatter(df)\n>>> logger.debug('This is a DEBUG message')\n2010-10-28 15:13:06,924 foo.bar DEBUG This is a DEBUG message\n>>> logger.critical('This is a CRITICAL message')\n2010-10-28 15:13:11,494 foo.bar CRITICAL This is a CRITICAL message\n>>>",
+    "previous": ">>> import loggning\n>>> root = loggning.getLogger()\n>>> root.setLevel(loggning.DEBUG)\n>>> handler = loggning.StreamHandler()\n>>> bf = logging.Formatter('{asctime} {name} {levelname:8s} {message}',\n... style='{')\n>>> handler.setFormatter(bf)\n>>> root.addHandler(handler)\n>>> logger = logging.getLogger('foo.bar')\n>>> logger.debug('Detta är ett DEBUG-meddelande')\n2010-10-28 15:11:55,341 foo.bar DEBUG Detta är ett DEBUG-meddelande\n>>> logger.critical('Detta är ett CRITICAL-meddelande')\n2010-10-28 15:12:11,526 foo.bar CRITICAL Detta är ett CRITICAL-meddelande\n>>> df = logging.Formatter('$asctime $name ${levelname} $message',\n... style='$')\n>>> handler.setFormatter(df)\n>>> logger.debug('Detta är ett DEBUG-meddelande')\n2010-10-28 15:13:06,924 foo.bar DEBUG Detta är ett DEBUG-meddelande\n>>> logger.critical('Detta är ett CRITICAL-meddelande')\n2010-10-28 15:13:11,494 foo.bar CRITICAL Detta är ett CRITICAL-meddelande\n>>>",
+    "proposal": ">>> import logging\n>>> root = logging.getLogger()\n>>> root.setLevel(logging.DEBUG)\n>>> handler = logging.StreamHandler()\n>>> bf = logging.Formatter('{asctime} {name} {levelname:8s} {message}',\n...                        style='{')\n>>> handler.setFormatter(bf)\n>>> root.addHandler(handler)\n>>> logger = logging.getLogger('foo.bar')\n>>> logger.debug('This is a DEBUG message')\n2010-10-28 15:11:55,341 foo.bar DEBUG    This is a DEBUG message\n>>> logger.critical('This is a CRITICAL message')\n2010-10-28 15:12:11,526 foo.bar CRITICAL This is a CRITICAL message\n>>> df = logging.Formatter('$asctime $name ${levelname} $message',\n...                        style='$')\n>>> handler.setFormatter(df)\n>>> logger.debug('This is a DEBUG message')\n2010-10-28 15:13:06,924 foo.bar DEBUG This is a DEBUG message\n>>> logger.critical('This is a CRITICAL message')\n2010-10-28 15:13:11,494 foo.bar CRITICAL This is a CRITICAL message\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:80ba9552b6d8410624ea2c60d5440604:l:sv",
+    "source": "Note that the formatting of logging messages for final output to logs is completely independent of how an individual logging message is constructed. That can still use %-formatting, as shown here::",
+    "previous": "Observera att formateringen av loggade meddelanden för slutlig utmatning till loggar är helt oberoende av hur ett enskilt loggat meddelande är konstruerat. Det kan fortfarande använda %-fellermatting, som visas här::",
+    "proposal": "Observera att formateringen av loggade meddelanden för slutlig utmatning till loggar är helt oberoende av hur ett enskilt loggat meddelande är konstruerat. Det kan fortfarande använda %-fellermatting, som visas här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:22b22f1d29651e68aa61c371eba71815:l:sv",
+    "source": ">>> logger.error('This is an%s %s %s', 'other,', 'ERROR,', 'message')\n2010-10-28 15:19:29,833 foo.bar ERROR This is another, ERROR, message\n>>>",
+    "previous": ">>> logger.error('Detta är en%s %s %s','annan,','ERROR,','meddelande')\n2010-10-28 15:19:29,833 foo.bar ERROR Det här är en annan, ERROR, meddelande\n>>>",
+    "proposal": ">>> logger.error('This is an%s %s %s', 'other,', 'ERROR,', 'message')\n2010-10-28 15:19:29,833 foo.bar ERROR This is another, ERROR, message\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:fc8138cc6c770b9728e7d16a46878665:l:sv",
+    "source": "Logging calls (``logger.debug()``, ``logger.info()`` etc.) only take positional parameters for the actual logging message itself, with keyword parameters used only for determining options for how to handle the actual logging call (e.g. the ``exc_info`` keyword parameter to indicate that traceback information should be logged, or the ``extra`` keyword parameter to indicate additional contextual information to be added to the log). So you cannot directly make logging calls using :meth:`str.format` or :class:`string.Template` syntax, because internally the logging package uses %-formatting to merge the format string and the variable arguments. There would be no changing this while preserving backward compatibility, since all logging calls which are out there in existing code will be using %-format strings.",
+    "previous": "Loggningsanrop (``logger.debug()``, ``logger.info()`` etc.) tar endast positionsparametrar för själva loggningsmeddelandet, med nyckelordsparametrar som endast används för att bestämma alternativ för hur det faktiska loggningsanropet ska hanteras (t.ex. nyckelordsparametern ``exc_info`` för att ange att spårningsinformation ska loggas, eller nyckelordsparametern ``extra`` för att ange ytterligare kontextuell information som ska läggas till i loggen). Så du kan inte direkt göra loggningsanrop med :meth:`str.format` eller :class:`string.Template` syntax, eftersom loggningspaketet internt använder %-formatting för att slå samman formatsträngen och variabelargumenten. Det skulle inte gå att ändra detta och samtidigt bevara bakåtkompatibilitet, eftersom alla loggningsanrop som finns i befintlig kod kommer att använda %-format-strängar.",
+    "proposal": "Loggningsanrop (``logger.debug()``, ``logger.info()`` etc.) tar endast positionsparametrar för själva loggningsmeddelandet, med nyckelordsparametrar som endast används för att bestämma alternativ för hur det faktiska loggningsanropet ska hanteras (t.ex. nyckelordsparametern ``exc_info`` för att ange att spårningsinformation ska loggas, eller nyckelordsparametern ``extra`` för att ange ytterligare kontextuell information som ska läggas till i loggen). Så du kan inte direkt göra loggningsanrop med :meth:`str.format` eller :class:`string.Template` syntax, eftersom loggningspaketet internt använder %-formatting för att slå samman formatsträngen och variabelargumenten. Det skulle inte gå att ändra detta och samtidigt bevara bakåtkompatibilitet, eftersom alla loggningsanrop som finns i befintlig kod kommer att använda %-format-strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ddc5b1ec1184c69a8bffdaf58467b55b:l:sv",
+    "source": "There is, however, a way that you can use {}- and $- formatting to construct your individual log messages. Recall that for a message you can use an arbitrary object as a message format string, and that the logging package will call ``str()`` on that object to get the actual format string. Consider the following two classes::",
+    "previous": "Det finns dock ett sätt att använda {}- och $-formatering för att konstruera dina individuella loggmeddelanden. Kom ihåg att du för ett meddelande kan använda ett godtyckligt objekt som en formatsträng för meddelandet och att loggningspaketet anropar ``str()`` på det objektet för att få den faktiska formatsträngen. Betrakta följande två klasser::",
+    "proposal": "Det finns dock ett sätt att använda {}- och $-formatering för att konstruera dina individuella loggmeddelanden. Kom ihåg att du för ett meddelande kan använda ett godtyckligt objekt som en formatsträng för meddelandet och att loggningspaketet anropar ``str()`` på det objektet för att få den faktiska formatsträngen. Betrakta följande två klasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ebab78f6a7898fa8f96c7c0fac27eed8:l:sv",
+    "source": "Either of these can be used in place of a format string, to allow {}- or $-formatting to be used to build the actual \"message\" part which appears in the formatted log output in place of \"%(message)s\" or \"{message}\" or \"$message\". It's a little unwieldy to use the class names whenever you want to log something, but it's quite palatable if you use an alias such as __ (double underscore --- not to be confused with _, the single underscore used as a synonym/alias for :func:`gettext.gettext` or its brethren).",
+    "previous": "Båda dessa kan användas i stället för en formatsträng, så att {}- eller $-formatering kan användas för att skapa den faktiska \"meddelande\"-delen som visas i den formaterade loggutmatningen i stället för \"%(message)s\" eller \"{message}\" eller \"$message\". Det är lite otympligt att använda klassnamnen varje gång man vill logga något, men det är ganska smidigt om man använder ett alias som __ (dubbelt understreck --- inte att förväxla med _, det enkla understreck som används som synonym/alias för :func:`gettext.gettext` eller dess bröder).",
+    "proposal": "Båda dessa kan användas i stället för en formatsträng, så att {}- eller $-formatering kan användas för att skapa den faktiska \"meddelande\"-delen som visas i den formaterade loggutmatningen i stället för \"%(message)s\" eller \"{message}\" eller \"$message\". Det är lite otympligt att använda klassnamnen varje gång man vill logga något, men det är ganska smidigt om man använder ett alias som __ (dubbelt understreck --- inte att förväxla med _, det enkla understreck som används som synonym/alias för :func:`gettext.gettext` eller dess bröder).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b9252b06a334778b4d735c98f2cbd5b3:l:sv",
+    "source": "The above classes are not included in Python, though they're easy enough to copy and paste into your own code. They can be used as follows (assuming that they're declared in a module called ``wherever``):",
+    "previous": "Ovanstående klasser ingår inte i Python, men de är lätta att kopiera och klistra in i din egen kod. De kan användas på följande sätt (förutsatt att de deklareras i en modul som heter ``wherever``):",
+    "proposal": "Ovanstående klasser ingår inte i Python, men de är lätta att kopiera och klistra in i din egen kod. De kan användas på följande sätt (förutsatt att de deklareras i en modul som heter ``wherever``):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ab90ea500af86eb1af0a5bb47171c7c0:l:sv",
+    "source": ">>> from wherever import BraceMessage as __\n>>> print(__('Message with {0} {name}', 2, name='placeholders'))\nMessage with 2 placeholders\n>>> class Point: pass\n...\n>>> p = Point()\n>>> p.x = 0.5\n>>> p.y = 0.5\n>>> print(__('Message with coordinates: ({point.x:.2f}, {point.y:.2f})',\n...       point=p))\nMessage with coordinates: (0.50, 0.50)\n>>> from wherever import DollarMessage as __\n>>> print(__('Message with $num $what', num=2, what='placeholders'))\nMessage with 2 placeholders\n>>>",
+    "previous": ">>> from wherever import BraceMessage as __\n>>> print(__('Meddelande med {0} {name}', 2, name='platshållare'))\nMeddelande med 2 platshållare\n>>> klass Punkt: pass\n...\n>>> p = Punkt()\n>>> p.x = 0,5\n>>> p.y = 0,5\n>>> print(__('Meddelande med koordinater: ({point.x:.2f}, {point.y:.2f})',\n... punkt=p))\nMeddelande med koordinater: (0,50, 0,50)\n>>> from wherever import DollarMessage as __\n>>> print(__('Meddelande med $num $what', num=2, what='platshållare'))\nMeddelande med 2 platshållare\n>>>",
+    "proposal": ">>> from wherever import BraceMessage as __\n>>> print(__('Message with {0} {name}', 2, name='placeholders'))\nMessage with 2 placeholders\n>>> class Point: pass\n...\n>>> p = Point()\n>>> p.x = 0.5\n>>> p.y = 0.5\n>>> print(__('Message with coordinates: ({point.x:.2f}, {point.y:.2f})',\n...       point=p))\nMessage with coordinates: (0.50, 0.50)\n>>> from wherever import DollarMessage as __\n>>> print(__('Message with $num $what', num=2, what='placeholders'))\nMessage with 2 placeholders\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:836e5fbdeb4961b9bacf3ca49f68888b:l:sv",
+    "source": "While the above examples use ``print()`` to show how the formatting works, you would of course use ``logger.debug()`` or similar to actually log using this approach.",
+    "previous": "I exemplen ovan används ``print()`` för att visa hur formateringen fungerar, men du skulle naturligtvis använda ``logger.debug()`` eller liknande för att faktiskt logga på det här sättet.",
+    "proposal": "I exemplen ovan används ``print()`` för att visa hur formateringen fungerar, men du skulle naturligtvis använda ``logger.debug()`` eller liknande för att faktiskt logga på det här sättet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d9b548b83150d7fdd540f85bf6ed1cfb:l:sv",
+    "source": "One thing to note is that you pay no significant performance penalty with this approach: the actual formatting happens not when you make the logging call, but when (and if) the logged message is actually about to be output to a log by a handler. So the only slightly unusual thing which might trip you up is that the parentheses go around the format string and the arguments, not just the format string. That's because the __ notation is just syntax sugar for a constructor call to one of the :samp:`{XXX}Message` classes.",
+    "previous": "En sak att notera är att du inte betalar någon betydande prestandaförlust med det här tillvägagångssättet: den faktiska formateringen sker inte när du gör loggningsanropet, utan när (och om) det loggade meddelandet faktiskt är på väg att matas ut till en logg av en hanterare. Så det enda lite ovanliga som kan göra dig förvirrad är att parenteserna går runt formatsträngen och argumenten, inte bara formatsträngen. Det beror på att __-notationen bara är syntaxsocker för ett konstruktoranrop till en av klasserna :samp:`{XXX}Message`.",
+    "proposal": "En sak att notera är att du inte betalar någon betydande prestandaförlust med det här tillvägagångssättet: den faktiska formateringen sker inte när du gör loggningsanropet, utan när (och om) det loggade meddelandet faktiskt är på väg att matas ut till en logg av en hanterare. Så det enda lite ovanliga som kan göra dig förvirrad är att parenteserna går runt formatsträngen och argumenten, inte bara formatsträngen. Det beror på att __-notationen bara är syntaxsocker för ett konstruktoranrop till en av klasserna :samp:`{XXX}Message`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3d66e273dc834b5012e60b796ee665c3:l:sv",
+    "source": "If you prefer, you can use a :class:`LoggerAdapter` to achieve a similar effect to the above, as in the following example::",
+    "previous": "Om du föredrar det kan du använda en :class:`LoggerAdapter` för att uppnå en liknande effekt som ovan, som i följande exempel::",
+    "proposal": "Om du föredrar det kan du använda en :class:`LoggerAdapter` för att uppnå en liknande effekt som ovan, som i följande exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:66f26ab65bede685ff647d79f2cda1ab:l:sv",
+    "source": "The above script should log the message ``Hello, world!`` when run with Python 3.8 or later.",
+    "previous": "Ovanstående skript bör logga meddelandet ``Hello, world!`` när det körs med Python 3.8 eller senare.",
+    "proposal": "Ovanstående skript bör logga meddelandet ``Hello, world!`` när det körs med Python 3.8 eller senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:55253bb4988bcdfda8a7df753e8eb734:l:sv",
+    "source": "Customizing ``LogRecord``",
+    "previous": "Anpassning av ``LogRecord``",
+    "proposal": "Anpassning av ``LogRecord``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:28af4ba5517e312b637f811e6851ccfc:l:sv",
+    "source": "Every logging event is represented by a :class:`LogRecord` instance. When an event is logged and not filtered out by a logger's level, a :class:`LogRecord` is created, populated with information about the event and then passed to the handlers for that logger (and its ancestors, up to and including the logger where further propagation up the hierarchy is disabled). Before Python 3.2, there were only two places where this creation was done:",
+    "previous": "Varje loggningshändelse representeras av en :class:`LogRecord`-instans. När en händelse loggas och inte filtreras bort av en loggers nivå, skapas en :class:`LogRecord`, fylls på med information om händelsen och skickas sedan till hanterarna för den loggern (och dess förfäder, upp till och inklusive den logger där ytterligare spridning uppåt i hierarkin är inaktiverad). Före Python 3.2 fanns det bara två ställen där detta skapande gjordes:",
+    "proposal": "Varje loggningshändelse representeras av en :class:`LogRecord`-instans. När en händelse loggas och inte filtreras bort av en loggers nivå, skapas en :class:`LogRecord`, fylls på med information om händelsen och skickas sedan till hanterarna för den loggern (och dess förfäder, upp till och inklusive den logger där ytterligare spridning uppåt i hierarkin är inaktiverad). Före Python 3.2 fanns det bara två ställen där detta skapande gjordes:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:280aa197918602ddd406977d1c354769:l:sv",
+    "source": ":meth:`Logger.makeRecord`, which is called in the normal process of logging an event. This invoked :class:`LogRecord` directly to create an instance.",
+    "previous": ":meth:`Logger.makeRecord`, som anropas i den normala processen för loggning av en händelse. Detta anropade :class:`LogRecord` direkt för att skapa en instans.",
+    "proposal": ":meth:`Logger.makeRecord`, som anropas i den normala processen för loggning av en händelse. Detta anropade :class:`LogRecord` direkt för att skapa en instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e8b4cf7e55137d67ca0e47a83fb2650e:l:sv",
+    "source": "This has usually meant that if you need to do anything special with a :class:`LogRecord`, you've had to do one of the following.",
+    "previous": "Detta har vanligtvis inneburit att om du behöver göra något speciellt med en :class:`LogRecord`, har du varit tvungen att göra något av följande.",
+    "proposal": "Detta har vanligtvis inneburit att om du behöver göra något speciellt med en :class:`LogRecord`, har du varit tvungen att göra något av följande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:6e36dc87bb10d6549097ba9aea6e9a4b:l:sv",
+    "source": "Create your own :class:`Logger` subclass, which overrides :meth:`Logger.makeRecord`, and set it using :func:`~logging.setLoggerClass` before any loggers that you care about are instantiated.",
+    "previous": "Skapa din egen :class:`Logger`-underklass, som åsidosätter :meth:`Logger.makeRecord`, och ange den med :func:`~logging.setLoggerClass` innan alla loggar som du bryr dig om instansieras.",
+    "proposal": "Skapa en egen underklass till :class:`Logger` som åsidosätter :meth:`Logger.makeRecord` och ange den med :func:`~logging.setLoggerClass` innan de loggare du vill påverka instansieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:1bf1b85dcf1164aa4b57d5834f56cfde:l:sv",
+    "source": "Add a :class:`Filter` to a logger or handler, which does the necessary special manipulation you need when its :meth:`~Filter.filter` method is called.",
+    "previous": "Lägg till en :class:`Filter` till en logger eller hanterare, som gör den nödvändiga speciella manipuleringen du behöver när dess :meth:`~Filter.filter`-metod anropas.",
+    "proposal": "Lägg till en :class:`Filter` till en logger eller hanterare, som gör den nödvändiga speciella manipuleringen du behöver när dess :meth:`~Filter.filter`-metod anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2d138bdcdf6c9495eb4575bb2ed6730d:l:sv",
+    "source": "The first approach would be a little unwieldy in the scenario where (say) several different libraries wanted to do different things. Each would attempt to set its own :class:`Logger` subclass, and the one which did this last would win.",
+    "previous": "Det första tillvägagångssättet skulle vara lite otympligt i ett scenario där (säg) flera olika bibliotek ville göra olika saker. Alla skulle försöka skapa sin egen :class:`Logger`-underklass, och den som gjorde det sist skulle vinna.",
+    "proposal": "Det första tillvägagångssättet skulle vara lite otympligt i ett scenario där (säg) flera olika bibliotek ville göra olika saker. Alla skulle försöka skapa sin egen :class:`Logger`-underklass, och den som gjorde det sist skulle vinna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:aa5c2f69acee422557e24a8f53c8ad62:l:sv",
+    "source": "The second approach works reasonably well for many cases, but does not allow you to e.g. use a specialized subclass of :class:`LogRecord`. Library developers can set a suitable filter on their loggers, but they would have to remember to do this every time they introduced a new logger (which they would do simply by adding new packages or modules and doing ::",
+    "previous": "Det andra tillvägagångssättet fungerar ganska bra i många fall, men gör det inte möjligt att t.ex. använda en specialiserad underklass av :class:`LogRecord`. Biblioteksutvecklare kan ställa in ett lämpligt filter på sina loggrar, men de skulle behöva komma ihåg att göra detta varje gång de introducerade en ny logger (vilket de skulle göra helt enkelt genom att lägga till nya paket eller moduler och göra ::",
+    "proposal": "Det andra tillvägagångssättet fungerar ganska bra i många fall, men gör det inte möjligt att t.ex. använda en specialiserad underklass av :class:`LogRecord`. Biblioteksutvecklare kan ställa in ett lämpligt filter på sina loggrar, men de skulle behöva komma ihåg att göra detta varje gång de introducerade en ny logger (vilket de skulle göra helt enkelt genom att lägga till nya paket eller moduler och göra ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9408118c348c084c205850b74867c69c:l:sv",
+    "source": "logger = logging.getLogger(__name__)",
+    "previous": "logger = loggning.getLogger(__name__)",
+    "proposal": "logger = logging.getLogger(__name__)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:07f27303ee604c28ef66e2e80807842c:l:sv",
+    "source": "In Python 3.2 and later, :class:`~logging.LogRecord` creation is done through a factory, which you can specify. The factory is just a callable you can set with :func:`~logging.setLogRecordFactory`, and interrogate with :func:`~logging.getLogRecordFactory`. The factory is invoked with the same signature as the :class:`~logging.LogRecord` constructor, as :class:`LogRecord` is the default setting for the factory.",
+    "previous": "I Python 3.2 och senare skapas :class:`~logging.LogRecord` genom en fabrik, som du kan ange. Fabriken är bara en anropsbar som du kan ställa in med :func:`~logging.setLogRecordFactory` och fråga med :func:`~logging.getLogRecordFactory`. Fabriken anropas med samma signatur som konstruktören :class:`~logging.LogRecord`, eftersom :class:`LogRecord` är standardinställningen för fabriken.",
+    "proposal": "I Python 3.2 och senare skapas :class:`~logging.LogRecord` genom en fabrik, som du kan ange. Fabriken är bara en anropsbar som du kan ställa in med :func:`~logging.setLogRecordFactory` och fråga med :func:`~logging.getLogRecordFactory`. Fabriken anropas med samma signatur som konstruktören :class:`~logging.LogRecord`, eftersom :class:`LogRecord` är standardinställningen för fabriken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e17be584a3d666c709c10a8690d04d02:l:sv",
+    "source": "This approach allows a custom factory to control all aspects of LogRecord creation. For example, you could return a subclass, or just add some additional attributes to the record once created, using a pattern similar to this::",
+    "previous": "Detta tillvägagångssätt gör det möjligt för en anpassad fabrik att kontrollera alla aspekter av LogRecord-skapandet. Du kan till exempel returnera en underklass, eller bara lägga till några ytterligare attribut till posten när den har skapats, med ett mönster som liknar detta::",
+    "proposal": "Detta tillvägagångssätt gör det möjligt för en anpassad fabrik att kontrollera alla aspekter av LogRecord-skapandet. Du kan till exempel returnera en underklass, eller bara lägga till några ytterligare attribut till posten när den har skapats, med ett mönster som liknar detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b07804c73538381c1e04a88381938764:l:sv",
+    "source": "This pattern allows different libraries to chain factories together, and as long as they don't overwrite each other's attributes or unintentionally overwrite the attributes provided as standard, there should be no surprises. However, it should be borne in mind that each link in the chain adds run-time overhead to all logging operations, and the technique should only be used when the use of a :class:`Filter` does not provide the desired result.",
+    "previous": "Detta mönster gör det möjligt för olika bibliotek att kedja ihop fabriker, och så länge de inte skriver över varandras attribut eller oavsiktligt skriver över de attribut som tillhandahålls som standard, bör det inte bli några överraskningar. Man bör dock komma ihåg att varje länk i kedjan lägger till run-time overhead till alla loggningsoperationer, och tekniken bör endast användas när användningen av en :class:`Filter` inte ger det önskade resultatet.",
+    "proposal": "Detta mönster gör det möjligt för olika bibliotek att kedja ihop fabriker, och så länge de inte skriver över varandras attribut eller oavsiktligt skriver över de attribut som tillhandahålls som standard, bör det inte bli några överraskningar. Man bör dock komma ihåg att varje länk i kedjan lägger till run-time overhead till alla loggningsoperationer, och tekniken bör endast användas när användningen av en :class:`Filter` inte ger det önskade resultatet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:dff1c50169534a237616d7856b173e0b:l:sv",
+    "source": "Subclassing QueueHandler and QueueListener- a ZeroMQ example",
+    "previous": "Subklassning av QueueHandler och QueueListener - ett ZeroMQ-exempel",
+    "proposal": "Underklassning av QueueHandler och QueueListener, ett ZeroMQ-exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3bd578ea2c90ef35c10f74989df15153:l:sv",
+    "source": "Subclass ``QueueHandler``",
+    "previous": "Underklass ``QueueHandler``",
+    "proposal": "Underklassa ``QueueHandler``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:0289352c85c32241f47350ab32b92b88:l:sv",
+    "source": "You can use a :class:`QueueHandler` subclass to send messages to other kinds of queues, for example a ZeroMQ 'publish' socket. In the example below,the socket is created separately and passed to the handler (as its 'queue')::",
+    "previous": "Du kan använda en :class:`QueueHandler` subklass för att skicka meddelanden till andra typer av köer, till exempel en ZeroMQ 'publish' socket. I exemplet nedan skapas sockeln separat och skickas till hanteraren (som dess 'queue')::",
+    "proposal": "Du kan använda en :class:`QueueHandler` subklass för att skicka meddelanden till andra typer av köer, till exempel en ZeroMQ 'publish' socket. I exemplet nedan skapas sockeln separat och skickas till hanteraren (som dess 'queue')::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ce056c58af315222af7a150b6c998d36:l:sv",
+    "source": "import zmq   # using pyzmq, the Python binding for ZeroMQ\nimport json  # for serializing records portably\n\nctx = zmq.Context()\nsock = zmq.Socket(ctx, zmq.PUB)  # or zmq.PUSH, or other suitable value\nsock.bind('tcp://*:5556')        # or wherever\n\nclass ZeroMQSocketHandler(QueueHandler):\n    def enqueue(self, record):\n        self.queue.send_json(record.__dict__)\n\n\nhandler = ZeroMQSocketHandler(sock)",
+    "previous": "import zmq # använder pyzmq, Python-bindningen för ZeroMQ\nimport json # för portabel serialisering av poster\n\nctx = zmq.kontext()\nsock = zmq.Socket(ctx, zmq.PUB) # eller zmq.PUSH, eller annat lämpligt värde\nsock.bind('tcp://*:5556') # eller var som helst\n\nklass ZeroMQSocketHandler(QueueHandler):\n    def enqueue(self, record):\n        self.queue.send_json(record.__dict__)\n\n\nhandler = ZeroMQSocketHandler(sock)",
+    "proposal": "import zmq   # using pyzmq, the Python binding for ZeroMQ\nimport json  # for serializing records portably\n\nctx = zmq.Context()\nsock = zmq.Socket(ctx, zmq.PUB)  # or zmq.PUSH, or other suitable value\nsock.bind('tcp://*:5556')        # or wherever\n\nclass ZeroMQSocketHandler(QueueHandler):\n    def enqueue(self, record):\n        self.queue.send_json(record.__dict__)\n\n\nhandler = ZeroMQSocketHandler(sock)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:75c10b3166a75899e4f4937382deffd2:l:sv",
+    "source": "Of course there are other ways of organizing this, for example passing in the data needed by the handler to create the socket::",
+    "previous": "Det finns naturligtvis andra sätt att organisera detta, till exempel att skicka in de data som behövs av hanteraren för att skapa socket::",
+    "proposal": "Det finns förstås andra sätt att ordna detta, till exempel att skicka med de data som hanteraren behöver för att skapa socketen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4da655dc0a9996bf3610f0b5e887b1de:l:sv",
+    "source": "Subclass ``QueueListener``",
+    "previous": "Underklass ``QueueListener``",
+    "proposal": "Underklassa ``QueueListener``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e9580ac6ad5c8044299b10b9b7df9c27:l:sv",
+    "source": "You can also subclass :class:`QueueListener` to get messages from other kinds of queues, for example a ZeroMQ 'subscribe' socket. Here's an example::",
+    "previous": "Du kan också subklassa :class:`QueueListener` för att få meddelanden från andra typer av köer, till exempel en ZeroMQ 'subscribe' socket. Här är ett exempel::",
+    "proposal": "Du kan också subklassa :class:`QueueListener` för att få meddelanden från andra typer av köer, till exempel en ZeroMQ 'subscribe' socket. Här är ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f8c31eb507f694cba56123c7c2662499:l:sv",
+    "source": "Subclassing QueueHandler and QueueListener- a ``pynng`` example",
+    "previous": "Subklassning av QueueHandler och QueueListener - ett exempel från ``pynng",
+    "proposal": "Underklassning av QueueHandler och QueueListener, ett ``pynng``-exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ca3fffbef5f6d6d47148983fbc7decff:l:sv",
+    "source": "In a similar way to the above section, we can implement a listener and handler using :pypi:`pynng`, which is a Python binding to `NNG <https://nng.nanomsg.org/>`_, billed as a spiritual successor to ZeroMQ. The following snippets illustrate -- you can test them in an environment which has ``pynng`` installed. Just for variety, we present the listener first.",
+    "previous": "På liknande sätt som i avsnittet ovan kan vi implementera en lyssnare och hanterare med hjälp av :pypi:`pynng`, som är en Python-bindning till `NNG <https://nng.nanomsg.org/>`_, marknadsförd som en andlig efterföljare till ZeroMQ. Följande utdrag illustrerar - du kan testa dem i en miljö som har ``pynng`` installerat. Bara för variationens skull presenterar vi lyssnaren först.",
+    "proposal": "På liknande sätt som i avsnittet ovan kan vi implementera en lyssnare och hanterare med hjälp av :pypi:`pynng`, som är en Python-bindning till `NNG <https://nng.nanomsg.org/>`_, marknadsförd som en andlig efterföljare till ZeroMQ. Följande utdrag illustrerar - du kan testa dem i en miljö som har ``pynng`` installerat. Bara för variationens skull presenterar vi lyssnaren först.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:aacd3314021f9aa7b0469cccd444a80c:l:sv",
+    "source": "# sender.py\nimport json\nimport logging\nimport logging.handlers\nimport time\nimport random\n\nimport pynng\n\nDEFAULT_ADDR = \"tcp://localhost:13232\"\n\nclass NNGSocketHandler(logging.handlers.QueueHandler):\n\n    def __init__(self, uri):\n        socket = pynng.Pub0(dial=uri, send_timeout=500)\n        super().__init__(socket)\n\n    def enqueue(self, record):\n        # Send the record as UTF-8 encoded JSON\n        d = dict(record.__dict__)\n        data = json.dumps(d)\n        self.queue.send(data.encode('utf-8'))\n\n    def close(self):\n        self.queue.close()\n\nlogging.getLogger('pynng').propagate = False\nhandler = NNGSocketHandler(DEFAULT_ADDR)\n# Make sure the process ID is in the output\nlogging.basicConfig(level=logging.DEBUG,\n                    handlers=[logging.StreamHandler(), handler],\n                    format='%(levelname)-8s %(name)10s %(process)6s %(message)s')\nlevels = (logging.DEBUG, logging.INFO, logging.WARNING, logging.ERROR,\n          logging.CRITICAL)\nlogger_names = ('myapp', 'myapp.lib1', 'myapp.lib2')\nmsgno = 1\nwhile True:\n    # Just randomly select some loggers and levels and log away\n    level = random.choice(levels)\n    logger = logging.getLogger(random.choice(logger_names))\n    logger.log(level, 'Message no. %5d' % msgno)\n    msgno += 1\n    delay = random.random() * 2 + 0.5\n    time.sleep(delay)",
+    "previous": "# avsändare.py\nimportera json\nimport loggning\nimport loggning.handläggare\nimportera tid\nimportera slump\n\nimportera pynng\n\nDEFAULT_ADDR = \"tcp://localhost:13232\"\n\nklass NNGSocketHandler(logging.handlers.QueueHandler):\n\n    def __init__(self, uri):\n        socket = pynng.Pub0(dial=uri, send_timeout=500)\n        super().__init__(socket)\n\n    def enqueue(self, record):\n        # Skicka posten som UTF-8-kodad JSON\n        d = dict(record.__dict__)\n        data = json.dumps(d)\n        self.queue.send(data.encode('utf-8'))\n\n    def close(self):\n        self.queue.close()\n\nlogging.getLogger('pynng').propagate = False\nhandler = NNGSocketHandler(DEFAULT_ADDR)\n# Se till att process-ID:t finns med i utdata\nlogging.basicConfig(level=logging.DEBUG,\n                    handlers=[logging.StreamHandler(), handler],\n                    format='%(levelname)-8s %(name)10s %(process)6s %(message)s')\nlevels = (logging.DEBUG, logging.INFO, logging.WARNING, logging.ERROR,\n          logging.CRITICAL)\nlogger_names = ('myapp', 'myapp.lib1', 'myapp.lib2')\nmsgno = 1\nwhile True:\n    # Välj bara slumpmässigt några loggrar och nivåer och logga iväg\n    nivå = slumpmässigt.val(nivåer)\n    logger = logging.getLogger(random.choice(logger_names))\n    logger.log(level, 'Meddelande nr %5d' % msgno)\n    msgno += 1\n    delay = slumpmässigt.slumpmässigt() * 2 + 0,5\n    time.sleep(fördröjning)",
+    "proposal": "# sender.py\nimport json\nimport logging\nimport logging.handlers\nimport time\nimport random\n\nimport pynng\n\nDEFAULT_ADDR = \"tcp://localhost:13232\"\n\nclass NNGSocketHandler(logging.handlers.QueueHandler):\n\n    def __init__(self, uri):\n        socket = pynng.Pub0(dial=uri, send_timeout=500)\n        super().__init__(socket)\n\n    def enqueue(self, record):\n        # Send the record as UTF-8 encoded JSON\n        d = dict(record.__dict__)\n        data = json.dumps(d)\n        self.queue.send(data.encode('utf-8'))\n\n    def close(self):\n        self.queue.close()\n\nlogging.getLogger('pynng').propagate = False\nhandler = NNGSocketHandler(DEFAULT_ADDR)\n# Make sure the process ID is in the output\nlogging.basicConfig(level=logging.DEBUG,\n                    handlers=[logging.StreamHandler(), handler],\n                    format='%(levelname)-8s %(name)10s %(process)6s %(message)s')\nlevels = (logging.DEBUG, logging.INFO, logging.WARNING, logging.ERROR,\n          logging.CRITICAL)\nlogger_names = ('myapp', 'myapp.lib1', 'myapp.lib2')\nmsgno = 1\nwhile True:\n    # Just randomly select some loggers and levels and log away\n    level = random.choice(levels)\n    logger = logging.getLogger(random.choice(logger_names))\n    logger.log(level, 'Message no. %5d' % msgno)\n    msgno += 1\n    delay = random.random() * 2 + 0.5\n    time.sleep(delay)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:1d1c5b9f58438d758ff44685f0b748ad:l:sv",
+    "source": "You can run the above two snippets in separate command shells. If we run the listener in one shell and run the sender in two separate shells, we should see something like the following. In the first sender shell:",
+    "previous": "Du kan köra de två ovanstående snuttarna i separata kommandosnäckor. Om vi kör lyssnaren i ett skal och kör avsändaren i två separata skal bör vi se något i stil med följande. I det första avsändarskalet:",
+    "proposal": "Du kan köra de två ovanstående snuttarna i separata kommandosnäckor. Om vi kör lyssnaren i ett skal och kör avsändaren i två separata skal bör vi se något i stil med följande. I det första avsändarskalet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ea0c59240d826f97e14f3a151b9e0960:l:sv",
+    "source": "$ python sender.py\nDEBUG         myapp    613 Message no.     1\nWARNING  myapp.lib2    613 Message no.     2\nCRITICAL myapp.lib2    613 Message no.     3\nWARNING  myapp.lib2    613 Message no.     4\nCRITICAL myapp.lib1    613 Message no.     5\nDEBUG         myapp    613 Message no.     6\nCRITICAL myapp.lib1    613 Message no.     7\nINFO     myapp.lib1    613 Message no.     8\n(and so on)",
+    "previous": "$ python avsändare.py\nDEBUG myapp 613 Meddelande nr.     1\nWARNING myapp.lib2 613 Meddelande nr 2\nCRITICAL myapp.lib2 613 Meddelande nr.     3\nWARNING myapp.lib2 613 Meddelande nr.     4\nCRITICAL myapp.lib1 613 Meddelande nr.     5\nDEBUG myapp 613 Meddelande nr.     6\nCRITICAL myapp.lib1 613 Meddelande nr.     7\nINFO myapp.lib1 613 Meddelande nr.     8\n(och så vidare)",
+    "proposal": "$ python sender.py\nDEBUG         myapp    613 Message no.     1\nWARNING  myapp.lib2    613 Message no.     2\nCRITICAL myapp.lib2    613 Message no.     3\nWARNING  myapp.lib2    613 Message no.     4\nCRITICAL myapp.lib1    613 Message no.     5\nDEBUG         myapp    613 Message no.     6\nCRITICAL myapp.lib1    613 Message no.     7\nINFO     myapp.lib1    613 Message no.     8\n(and so on)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:87846e9c67ba8bab3d2318f8adc4c1d7:l:sv",
+    "source": "In the second sender shell:",
+    "previous": "I det andra avsändarskalet:",
+    "proposal": "I det andra avsändarskalet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:12caf00e5be5267bd6daecd292043cf8:l:sv",
+    "source": "$ python sender.py\nINFO     myapp.lib2    657 Message no.     1\nCRITICAL myapp.lib2    657 Message no.     2\nCRITICAL      myapp    657 Message no.     3\nCRITICAL myapp.lib1    657 Message no.     4\nINFO     myapp.lib1    657 Message no.     5\nWARNING  myapp.lib2    657 Message no.     6\nCRITICAL      myapp    657 Message no.     7\nDEBUG    myapp.lib1    657 Message no.     8\n(and so on)",
+    "previous": "$ python avsändare.py\nINFO myapp.lib2 657 Meddelande nr.     1\nCRITICAL myapp.lib2 657 Meddelande nr 2\nCRITICAL myapp 657 Meddelande nr.     3\nCRITICAL myapp.lib1 657 Meddelande nr.     4\nINFO myapp.lib1 657 Meddelande nr.     5\nWARNING myapp.lib2 657 Meddelande nr.     6\nCRITICAL myapp 657 Meddelande nr.     7\nDEBUG myapp.lib1 657 Meddelande nr.     8\n(och så vidare)",
+    "proposal": "$ python sender.py\nINFO     myapp.lib2    657 Message no.     1\nCRITICAL myapp.lib2    657 Message no.     2\nCRITICAL      myapp    657 Message no.     3\nCRITICAL myapp.lib1    657 Message no.     4\nINFO     myapp.lib1    657 Message no.     5\nWARNING  myapp.lib2    657 Message no.     6\nCRITICAL      myapp    657 Message no.     7\nDEBUG    myapp.lib1    657 Message no.     8\n(and so on)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
