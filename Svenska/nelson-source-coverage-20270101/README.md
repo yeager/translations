@@ -85,3 +85,7 @@ The file-followup.json review records 81 corrections to file operations, applica
 ## Graphics terminology follow-up
 
 The graphics-followup.json review records 79 corrections to figure, plotting, graphics object and UI messages. Format and numeric checks passed. Full-catalog lint reports 112 warnings and no errors. There are 3,897 unique machine drafts still requiring semantic review. No Weblate submission was made.
+
+## Editor and command-line follow-up
+
+The editor-followup.json review records 67 corrections to debugging, editor and workspace messages. A further six corrections in cli-flag-followup.json preserve command-line options. A catalog-wide comparison of double-dash flags now finds no mismatches. All named review tools ran, and format and numeric checks passed. Full-catalog lint reports 109 warnings and no errors. There remain 3,824 unique machine drafts requiring semantic review. No Weblate submission was made.
