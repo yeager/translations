@@ -645,7 +645,7 @@ Egenskaper kan inte ställas in när du konverterar en modell. Använd istället
 Metoden "damped" är reserverad för glesa modeller. Använd "tustin" för denna modell.
 Antalet förseningar måste vara lägre än antalet ingångar och utgångar.
 En tidsfördröjning förväntas för varje kanal.
-Använd två eller flera prenumerationer för att välja eller ta bort alla element, som i kommandot "sys(:,:)".
+Använd två eller flera index för att välja eller ta bort alla element, som i kommandot "sys(:,:)".
 Index är ur räckvidd för radering.
 Matrices %s och %s bör ha en identisk storlek.
 A och G-matriser bör ha ett identiskt antal rader.
@@ -712,7 +712,7 @@ Variabeln "%s" matchar inte denna provtid.
 Den matchade metoden kan inte konvertera negativa riktiga poler eller nollor.
 Den matchade metoden returnerar inte en andra utgång.
 Den matchade metoden kan inte konvertera poler eller nollor vid ursprunget av z-planet.
-Använd två eller flera prenumerationer för att indexera i MIMO-modeller, som i kommandot "sys(2,1)".
+Använd två eller flera index för att indexera MIMO-modeller, som i kommandot "sys(2,1)".
 Dimensionerna av modellen arrays måste komma överens.
 Alla modeller av en array måste ha samma antal ingångar och utgångar.
 Alla modeller av en array måste ha samma provtid.
@@ -830,14 +830,14 @@ Fyllningsvärdet måste ha samma klass som det ackumulerade resultatet.
 Fyllningsvärdet måste vara en full skalär.
 Ackumuleringsfunktionen måste returnera ett numeriskt, logiskt, char eller cellvärde.
 Ackumuleringsfunktionen måste returnera värden för en enda klass.
-Storleken måste vara en vektor av icke-negativa heltal med en post per abonnemangskolumn ([n 1] för kolumnprenumerationer).
+Storleken måste vara en vektor med icke-negativa heltal och en post per indexkolumn ([n 1] för kolumnindex).
 Fyllningsvärdet måste vara noll för glesutgång.
 Glesa utdata kräver resultat av typen double eller single.
 Glesa utdata kräver värden av typen double eller single.
 Sparse värden kräver en gles output.
-Alla abonnemangsvektorer i cellarrayen måste ha samma längd.
-Prenumerationer överstiger den begärda utdatastorleken.
-Prenumerationer måste vara en icke-tomma kolumnvektor eller en tvådimensionell matris.
+Alla indexvektorer i cellmatrisen måste ha samma längd.
+Indexen överskrider den begärda utdatastorleken.
+Indexen måste vara en icke-tom kolumnvektor eller en tvådimensionell matris.
 Indexen måste vara en reell numerisk matris eller en cellarray med vektorer.
 Värden måste vara numeriska, logiska eller char.
 %s måste vara ett funktionshandtag.
@@ -916,7 +916,7 @@ Namnvärdesargument måste komma i par.
 Inbyggd ackumulering för teckenarrayer stöds inte.
 %s måste vara en positiv integerskalare.
 Antal värden måste matcha antalet biner.
-Antalet värden måste matcha antalet prenumerationsrader.
+Antalet värden måste motsvara antalet rader i indexmatrisen.
 Numeriska indata och en numerisk edge vektor förväntas.
 Endast en indataparameter stöds för cellmatriser.
 OutputFormat måste vara "logiskt" eller "tabular".
@@ -937,7 +937,7 @@ Sparse matrix stöder %s längs dimensionerna 1 eller 2.
 Sparse matrix stöder %s längs dimensionerna 1 eller 2.
 Sparse output kräver ett tvådimensionellt resultat.
 Anger den operativa dimensionen stöds inte för två indataarrayer.
-Prenumerationer måste vara positiva heltal.
+Indexen måste vara positiva heltal.
 Trendtyp måste vara 'constant' eller 'linear'.
 Ett tvåelementsfönster stöds inte för denna metod.
 Två utdataargument stöds inte för två indataarrayer.
@@ -1339,7 +1339,7 @@ Antalet utgångar bör motsvara antalet ingångar.
 Förväntat: tvådimensionell numerisk matris.
 Förväntat: numeriska typer.
 Endast en okänd dimension är tillåten.
-Av sortimentets prenumeration.
+Indexet ligger utanför intervallet.
 Förväntat: reellt heltal.
 Förväntat: positivt reellt heltal.
 Replikationsräkningar måste matcha antalet element längs dimensionen.
@@ -1646,7 +1646,7 @@ Jag måste vara en numerisk eller logisk array.
 %s måste vara en positiv integerskalare.
 Dimensioner måste vara icke-negativa heltal.
 GpuCatND förväntar sig en dimension >=3.
-Two-subscript-uppdrag på gpuArray stöder endast 2-D-arrayer.
+Tilldelning med två index på gpuArray stöder endast tvådimensionella arrayer.
 Uppdrag: antalet högerhänta element stämmer inte överens med den indexerade regionen.
 Indexet ligger utanför matrisens dimensioner.
 Kolumnindex överstiger gpuArray-dimensioner.
@@ -1658,7 +1658,7 @@ gpuArray concatenation kräver minst en icke-tom ingång.
 Begärd gpuArray överstiger GPU maximal buffertstorlek.
 Implicit expansion över mer än 8 dimensioner stöds inte för gpuArray.
 Ett funktionsnamn som förväntas.
-Två-subscript indexering på gpuArray stöder endast 2-D-arrayer.
+Indexering med två index på gpuArray stöder endast tvådimensionella arrayer.
 Index överstiger gpuArray-dimensioner.
 Denna operation stöds inte för int32 gpuArray ännu.
 Integer typer måste matcha.
@@ -2222,7 +2222,7 @@ Markörens bildvärden måste vara mindre än eller lika med maskens bildvärden
 %s måste ha samma storlek.
 %s måste ha samma storlek.
 %s måste vara ändlig.
-%s-prenumeration måste vara en ändlig numerisk skalär.
+Indexet %s måste vara en ändlig numerisk skalär.
 %s måste vara en ändlig skalär i intervallet [%s].
 %s måste innehålla ökande ändliga värden.
 %s måste vara en N-by-2-array.
@@ -2241,7 +2241,7 @@ Namnvärdesargument måste paras ihop.
 Antal iterationer måste vara en icke-negativ integer skalär eller Inf.
 Octagon radie måste vara en icke-negativ multipel av 3.
 %s struktureringselement kräver %s.
-%s-prenumerationen är utanför bildgränser.
+Indexet %s ligger utanför bildens gränser.
 %s måste innehålla positiva ändliga värden.
 %s måste innehålla heltalsvärden.
 %s måste vara en sträng.
@@ -5302,9 +5302,9 @@ Indataargumentet måste vara en tabell.
 Högerstabila nyckelvärden måste vara unika.
 Ogiltigt antal indataargument.
 Högerledet vid en tilldelning till en tabell måste vara en annan tabell eller en cellmatris.
-Ogiltig %s-prenumerationstyp.
+Ogiltig indextyp för %s.
 Minst ett index måste vara ':' när du tar bort rader eller variabler genom att tilldela [].
-%s indexering kräver rad och rörliga prenumerationer.
+Indexering av %s kräver rad- och variabelindex.
 RowTimes måste specificeras.
 En tidsvariabel eller RowTimes måste anges.
 En datavariabel och en indikatorvariabel förväntas.
@@ -5343,7 +5343,7 @@ De nya variablerna som läggs till i tabellen har färre rader än tabellen. De 
 Sorteringsriktningen måste vara 'ascend' eller 'descend', eller en cellmatris med en riktning per sorteringsvariabel.
 Förteckning över variabler som ska delas får inte ange någon variabel mer än en gång.
 När flera variabler delas måste NewVariableNames vara en cellmatris med en cell med namn per variabel.
-En vartyp abonnemang kan inte ange variablerna att dela.
+Ett vartype-index kan inte ange vilka variabler som ska delas.
 Odefinierad funktion "%s" för inmatningsargument av typen "%s".
 "R2012a" och "legacy" alternativ stöds inte.
 Okänt alternativ.
@@ -5626,8 +5626,8 @@ Alla ingångar måste vara %s.
 Tabellinmatning kan inte ha radnamn i kombination med en tidtabell.
 Tidtabellens radtider måste vara datumtid eller varaktighetsvärden.
 Tidtabell radtider måste vara datumtid, varaktighet, dubbla eller enstaka värden.
-%s indexering kräver rad och rörliga prenumerationer.
-Ogiltig %s-prenumerationstyp.
+Indexering av %s kräver rad- och variabelindex.
+Ogiltig indextyp för %s.
 Tidtabell radtider måste specificeras.
 Förallokerade tidtabeller kräver radtider, SampleRate eller TimeStep.
 Regelbunden retiming kräver TimeStep eller SampleRate.
@@ -6285,7 +6285,7 @@ Om
 Om Nelson
 Om Nelson.
 Tillgång nekad.
-Få tillgång till "%s" -egenskapen hos en tabell med dotprenumeration via .Properties.%s.
+Kom åt egenskapen '%s' i en tabell med punktindexering via .Properties.%s.
 Lägg till & spring
 Lägg till mapp...
 Lägg till cell
@@ -6325,7 +6325,7 @@ Fråga assistenten att skriva eller infoga Nelson-koden
 Be assistenten att skriva eller köra Nelson-kod i denna anteckningsbok
 Fråga assistenten att skriva eller köra Nelson-kod.
 Fråga assistenten...
-Tilldela till "%s" -egenskapen hos en tabell med prickabonnemang via .Properties.%s.
+Tilldela egenskapen '%s' i en tabell ett värde med punktindexering via .Properties.%s.
 Assistent
 Biträdande tillstånd
 Assistent tillståndsläge
@@ -7428,7 +7428,7 @@ Ange färger som en tre-kolumn matris av RGB triplets, en teckenvektor, en cell-
 Ange dubbla eller enstaka värden i intervallet [0, 1].
 Ange antingen "före" eller "efter", men inte båda.
 Ange ett nytt variabelnamn för varje variabel som läggs till i tabellen.
-Ange tider för prenumeration som datum eller varaktighet.
+Ange tider för indexering som datetime eller duration.
 Spion
 Trappor
 Börja
@@ -7555,13 +7555,13 @@ Tid
 Tid (%s)
 Tid (s)
 Tidtabellen måste ha en händelsetabell tilldelad egenskapen Events.
-Tidtabell rad abonnemang måste vara en numerisk, logisk eller %s array, eller en tidsperiod abonnent.
+Radindex för en tidtabell måste vara en numerisk, logisk eller %s-array eller ett timerange-index.
 För att tilldela flera variabla namn, ange icke-tomma namn i en sträng array eller en cell samling av tecken vektorer.
 Till: Out (%d)
 Toggle
 Växla på/off
 Växla ordet wrap
-Tolerans överstiger hälften av det minsta intervallet mellan prenumerationstider och kan leda till att du väljer dubblettrader. Tolerans måste vara mindre än %s.
+Toleransen överstiger hälften av det minsta intervallet mellan indextiderna och kan göra att dubblettrader väljs. Toleransen måste vara mindre än %s.
 Toleransvärdet måste vara en icke-negativ skalärperiod.
 För många värde-bara ingångar: på de flesta %d förväntas %d levereras. En vanlig orsak är ett felstavat egendomsnamn.
 Topp · XY
@@ -7612,8 +7612,8 @@ Uppladdad %1 till %2
 Använd GET för att visa alla egenskaper
 Använd aktuell vy som referens
 Använd "Hide code" för att göra detta till en delbar vy. Typ "/" för att infoga en cell eller kontroll. Exportera till en Jupyter anteckningsbok från verktygsfältet.
-Använda en vartyp abonnemang som en plats stöds inte. Ange en plats som ett variabelt namn, ett positivt heltal eller en logisk vektor som innehåller ett enda sant värde.
-Att använda en vartyp abonnemang för att specificera variabler för att flytta stöds inte. Använd en teckenvektor, strängarray, cellarray med teckenvektorer eller numeriska eller logiska index.
+Ett vartype-index stöds inte som position. Ange positionen som ett variabelnamn, ett positivt heltal eller en logisk vektor med ett enda sant värde.
+Ett vartype-index stöds inte för att ange vilka variabler som ska flyttas. Använd en teckenvektor, en strängarray, en cellmatris med teckenvektorer eller numeriska eller logiska index.
 Användning av extraktevent och specificera PreserveEventVariables utan att tilldela den andra utgången till en arbetsyta variabel ändrar inte ingångstidtabellen.
 VOICES
 VOLUME
