@@ -67,3 +67,5 @@ The precision-type review corrected 9 messages where single and double denote co
 The logical-type review revised 11 messages, including Dither and logical array types. See logical-review.json. Semantic review remains incomplete.
 
 The format-artifact review corrected seven messages containing stray model markers or broken English. check-format-order.py checks 1,288 unnumbered format sequences and screens for stray markers. This cannot verify the meaning of repeated same-type arguments. See format-artifact-review.json.
+
+The identifier review corrected 32 messages containing code names, including registry environment variables, object methods and type names. See identifier-review.json. Semantic review remains incomplete.

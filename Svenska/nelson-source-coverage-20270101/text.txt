@@ -109,7 +109,7 @@ Radfilteruttrycket stöds inte.
 waitforbuttonpress avslutas eftersom figuren har tagits bort.
 Krävd funktion som inte finns.
 Försök att konvertera till en gles typ som inte har implementerats
-Konvertering till funktion_handle från %s är inte möjligt.
+Det går inte att konvertera från %s till function_handle.
 Odefinierad funktion "%s"
 Kontrollera om ett argument har fel datatyp eller saknas i anropet till funktionen '%s'.
 Odefinierad funktion "%s" för inmatningsargument av typen "%s".
@@ -215,7 +215,7 @@ Påstående misslyckades: asserts.rows förväntade %d, dator %d.
 Påstående misslyckades: asserts.rowVector förväntade radvektor, beräknad %s.
 Påstående misslyckades: asserts.satisfies predicate returned false.
 Påstående misslyckades: asserts.squareMatrix förväntade fyrkantig matris, beräknad %s.
-Påstående misslyckades: asserts.startsMed förväntad prefix "%s".
+Påstående misslyckades: asserts.startsWith förväntade prefixet '%s'.
 Påstående misslyckades: förväntad klass "%s", beräknad klass "%s".
 Påstående misslyckades: förväntad klass en av "%s", beräknad klass "%s".
 Villkoret uppfylldes inte. Det förväntade värdet "%s" skiljer sig från det beräknade värdet "%s".
@@ -888,7 +888,7 @@ Gruppbiner stöds inte.
 Gruppindelning i intervall stöds inte för groupcounts med tabeller.
 Grupperingsvariabler förväntas.
 IncludedEdge måste lämnas eller höger.
-Inkluderat värde förväntas.
+Ett värde för IncludedEdge förväntas.
 Inmatning måste vara en tabell eller kategorisk matris.
 Ingångar måste ha samma antal kolumner.
 Ogiltigt fjärde argument.
@@ -1460,8 +1460,8 @@ Event slutar variabel måste vara samma datatyp som händelsetabellens radtider.
 Ogiltigt argumentnamn "%s". Namnet måste vara "EventLabels", "EventLabelsVariable", "EventLengths", "EventLengthsVariable", "EventEnds" eller "EventEndsVariable".
 Event slutar variabel måste vara en datumtid eller varaktighet kolumn vektor.
 Första ingången måste antingen vara en tidtabell eller det måste vara en datumtid eller varaktighet vektor.
-Event etiketter variabel får inte vara en datumtid, varaktighet eller kalenderVariabel.
-Event längder variabel måste vara en varaktighet eller kalender Varaktighet kolumn vektor.
+Variabeln med händelseetiketter får inte vara av typen datetime, duration eller calendarDuration.
+Variabeln med händelselängder måste vara en kolumnvektor av typen duration eller calendarDuration.
 Ett index för tabellvariabelnamn måste vara en teckenvektor, en strängarray eller en cellarray med teckenvektorer. Varje namn i indexet måste innehålla minst ett tecken.
 Ogiltig argumentlista. Kontrollera att namn–värde-argument innehåller både namnet och värdet.
 Ogiltigt argument vid position 2. Funktionen kräver 0 till 1 positionsingång (er).
@@ -1677,7 +1677,7 @@ NaN-värden kan inte omvandlas till logiska.
 Median kräver en verklig flytande punkt gpuArray.
 norm kräver en flytande punkt gpuArray.
 Endast 2-D gpuArray stöds.
-GpuArray förväntade sig.
+En gpuArray förväntas.
 gpuArray: en gles gpuArray förväntas.
 gpuArray: blockextrahering kräver en gles gpuArray.
 På de flesta 32 kolumner i systemets sidor stöds på enheten.
@@ -2061,12 +2061,12 @@ Första argumentet måste vara en befintlig XML-fil eller katalog.
 Det grafiska gränssnittets funktion lästes inte in.
 Inga sökord och short_description tags: %s
 Inget språkvärde i kapitel.xml: %s
-Inget modulnamn värde i root kapitel.xml: %s
+Värdet module_name saknas i chapter.xml på rotnivån: %s
 Behörighet saknas.
 Andra argumentet måste vara en befintlig katalog.
 Inga avsnitt som finns i inmatningsfiler
 Fel språk värde i kapitel.xml: %s
-Fel modul_name värde i kapitel.xml: %s
+Fel värde för module_name i chapter.xml: %s
 Inga XML-filer hittades.
 En grupp kan endast vara underordnad axes eller hggroup.
 Överordnat objekt kan endast vara ett axel- eller transformobjekt.
@@ -2412,8 +2412,8 @@ Argumentnumret är ogiltigt.
 Kan inte returnera indatanamnet utanför en aktiv funktion.
 HTML-displayen stöds inte av denna terminal.
 Konvertering till "%s" från cellen är inte möjligt.
-Konvertering till "%s" från funktion_handle är inte möjligt.
-Konvertering till "%s" från grafik_object är inte möjligt.
+Det går inte att konvertera från function_handle till '%s'.
+Det går inte att konvertera från graphics_object till '%s'.
 Konvertering till %s från handtag är inte möjligt.
 Konvertering till %s från sträng är inte möjligt.
 Omvandling till %s från struct är inte möjligt.
@@ -2540,7 +2540,7 @@ Ett giltigt importnamn som förväntas.
 Ogiltig indexering.
 Ogiltig indexering.
 Indata efter 'like' är inte en logisk array.
-ObjectImpl måste returnera ett värde.
+loadObjectImpl måste returnera ett värde.
 Ogiltiga parametrar för breakpointjustering
 Åtkomsten i beskrivningen av den dynamiska egenskapen måste vara public, private eller protected.
 Metoden i beskrivningen av den dynamiska egenskapen måste vara ett funktionshandtag eller vara tom.
@@ -2586,8 +2586,8 @@ argumentlista (eventuellt tom) efter '('
 Det går inte att ändra en skrivskyddad egenskap för %s.
 Permanent variabel omdefinieras.
 en avslutande parentes efter uttrycket som motsvarar denna
-sparaObjectImpl måste returnera ett värde.
-SparaObjectImpl måste returnera en struktur.
+saveObjectImpl måste returnera ett värde.
+saveObjectImpl måste returnera en struktur.
 Scalar classdef-objektet förväntas.
 Scalar classdef hanterar förväntat.
 slash keyword argument stöds inte
@@ -2874,7 +2874,7 @@ Indatamatriserna måste ha samma storlek.
 Indata måste vara ändliga.
 Inmatningstyp måste matcha efterfrågad numerisk klass.
 Dimensionsargumentet måste vara en positiv heltalsskalär.
-Argumentet måste vara en giltig funktion_handle.
+Argumentet måste vara ett giltigt function_handle.
 Alternativ måste vara en skalär struktur.
 Tolerans måste vara en icke-negativ skalär.
 %s förväntas.
@@ -3185,7 +3185,7 @@ Applikationsförpackning kräver en 64-bitars Windows runtime.
 Token $%s i den inbyggda laddaren kräver att målplattformen fastställs.
 Meddelandet om vidare distribution av körmiljön saknas: %s.
 Byggalternativ måste vara skalär.
-ExtraFiles måste vara ett filnamn eller en vektor av filnamn.
+AdditionalFiles måste vara ett filnamn eller en vektor med filnamn.
 AppFile måste namnge en befintlig .m källfil.
 ApplicationName krävs.
 autodetektering och ingen kan inte kombineras med paketnamn.
@@ -3404,7 +3404,7 @@ En sökväg av typen 'model/block' förväntades: %s
 Portreferens måste vara av formuläret "Block/port": %s
 Positionen måste vara en 1x4 [x y x2 y2] vektor.
 Kommenterad måste vara 'off', 'on' eller 'through'.
-Find_system: SearchDepth måste vara ett icke-negativt heltal.
+find_system: SearchDepth måste vara ett icke-negativt heltal.
 optioner.buildConfig måste vara "Release" eller "Debug".
 %s är inte en bibliotek.json-fil eller en mapp som håller en.
 Linmod misslyckades: %s
@@ -3448,7 +3448,7 @@ Format "%s" läses inte av denna version av NFlow, som läser nflow-3-filer; fil
 Språket stöds inte: %s
 Modellen måste vara en .nflow-fil, ett laddat system eller en struktur.
 biblioteket måste vara en bibliotek.json-fil, mappen som håller den eller en struktur.
-InputNames och inputValues måste ha samma längd.
+inputNames och inputValues måste ha samma längd.
 inputNames måste vara en cellmatris med namn på FMU-indatavariabler.
 Ingångar måste vara en skalärstruct (fält = FMU inmatningsnamn, värde = konstant).
 tStop måste vara en positiv skalär.
@@ -3462,7 +3462,7 @@ FMU hittade inte: %s
 Alternativ måste ges som namn/värdepar.
 Kan inte skriva biblioteket till "%s".
 FMU initialisering misslyckades: %s
-FMU har ingen modellDescription.xml.
+FMU:n saknar modelDescription.xml.
 Okänd alternativ "%s".
 Kan inte ladda FMU: %s
 OpenModelica kunde inte bygga en FMU för modellen '%s'.
@@ -3638,7 +3638,7 @@ Registreringssigneringsnyckeln måste vara 64 hexadecimal tecken (Ed25519 frö).
 En käll URL förväntas efter "källa".
 "-source" förväntar sig en http(s) URL.
 -source URL nämner inte paketversionen %s.
-Registrering är inte signerad (NELSON_NM_REGISTRY_ALLOW_UNSIGNED=1): %s
+Registret är inte signerat (NELSON_NMM_REGISTRY_ALLOW_UNSIGNED=1): %s
 nmm kräver modulen webtools.
 nmm kräver modulen file_archiver.
 nmm kräver modulen json.
@@ -3800,7 +3800,7 @@ MaxOrder måste vara en heltalskalare mellan %d och %d.
 %s måste vara en heltalskalare.
 %s måste vara en positiv finit skalär.
 Namnvärdesargument förväntas.
-Icke-negativa index är ogiltiga.
+Index av typen NonNegative är ogiltiga.
 Inte tillräckligt med lösningskomponenter.
 ODE funktion måste definieras.
 ODE-funktionen returnerade inget värde.
@@ -3813,8 +3813,8 @@ Alternativa argument måste vara en struktur skapad med odeset.
 Optionsstruktur förväntas.
 %s funktionshanterare förväntas.
 %s index är ogiltiga.
-Parameterindex måste innehålla positiva heltalsvärden.
-Parameterindex överstiger antalet parametrar.
+ParameterIndices måste innehålla positiva heltal.
+ParameterIndices överskrider antalet parametrar.
 Parametrar måste vara en numerisk vektor för att utföra en känslighetsanalys.
 Positiv absolut tolerans förväntas.
 Preconditioner mönster har oförenlig storlek.
@@ -3884,7 +3884,7 @@ Okänd egenskap för %s.
 %s måste vara numeriskt eller funktionshandtag.
 ValueDelay eller SlopeDelay måste specificeras för fördröjningsekvationer.
 Lösning som redan finns tillgänglig. Använd deval.
-OnCleanup hantera förväntat.
+Ett handtag av typen onCleanup förväntas.
 Ogiltig Nelson-figurfil.
 Ogiltigt alternativ.
 Indata av typen double måste vara icke-negativa heltal som är mindre än 2^64.
@@ -4022,7 +4022,7 @@ GroupVariable stöds endast för tabelldata som indata.
 %s måste vara en numerisk vektor.
 Koordinera etiketter måste vara text.
 Data måste vara en nonempty matrix.
-DataNormalisering måste vara 'range' eller 'none'.
+DataNormalization måste vara 'range' eller 'none'.
 GroupData måste ha ett element per rad.
 Antal koordinatetiketter måste matcha antalet variabler.
 Tabellen måste innehålla numeriska variabler.
@@ -4666,7 +4666,7 @@ ClassNames måste vara en vektor av klassetiketter.
 %s objekt skapas av %s.
 %s objekt skapas av %s.
 %s objekt skapas av %s.
-Clusterindex måste innehålla ett heltal per observation.
+ClusterIndices måste innehålla ett heltal per observation.
 ClusterIndices måste innehålla positiva heltalsvärden.
 ClusterPriors måste vara empiriska eller lika.
 Klustrande produktion måste innehålla K-kluster.
@@ -5396,7 +5396,7 @@ Exekveringsalternativ accepteras inte med en TestRunResult.
 #%d argument: cell av moduler eller filnamn förväntas.
 #%d argument: alternativ förväntat.
 #%d argument: "-stoponfail" eller [] förväntat
-jobbregister måste innehålla körbara och process_argument.
+Jobbposterna måste innehålla executable och process_arguments.
 jobb måste vara en struktur.
 MaxWeight måste vara ett positivt heltal.
 MinGain måste vara mellan -1 och 1.
@@ -5408,7 +5408,7 @@ Försök måste vara ett positivt heltal.
 Arbetarräkningen måste vara positiv.
 Worker payload måste vara en teckenvektor eller skalär sträng.
 jobbregister måste innehålla timeout, timeouts eller launcher_timeout.
-jobb måste innehålla körbara, process_argument och timeouts.
+Jobben måste innehålla körbara filer, process_arguments och timeouts.
 Ingen giltig modul.
 Optionsvärdet förväntas.
 Alternativt värde som förväntas efter "Launcher".
@@ -5573,8 +5573,8 @@ Det andra argumentet måste vara en teckenvektor, en sträng eller en numerisk s
 Det andra argumentet måste vara en skalär sträng eller en radvektor med tecken.
 StartDelay måste vara större än eller lika med noll.
 %s definieras inte för dessa operands.
-UppgifterToExecute måste vara större än noll.
-UppgifterToExecute måste vara mindre än det maximala heltalsvärdet.
+TasksToExecute måste vara större än noll.
+TasksToExecute måste vara mindre än det maximala heltalsvärdet.
 Det tredje argumentet måste vara 'local'.
 %s måste vara en numerisk skalär.
 Tidsvärden måste vara numeriska, datum, varaktighet eller textdatum.
@@ -5898,7 +5898,7 @@ Argumentnamnet måste vara en giltig identifierare.
 Värdet av %s är ogiltig. %s
 Det andra argumentet måste vara 'allows-all-empties'.
 Attribut kräver ett värde: %s
-Jämförelsemetod måste vara 'auto', 'real' eller 'abs'.
+ComparisonMethod måste vara 'auto', 'real' eller 'abs'.
 Dimensionsargumentet måste vara en positiv heltalsskalär.
 Ogiltig position för indataargumentet.
 Ogiltigt indataargument på position %d.
@@ -7238,7 +7238,7 @@ Uppdatera profileringsdata
 Uppdatera rapport
 Registry checksum fil saknas.
 Registreringssignaturfil saknas.
-Registret uppdaterades utan en signeringsnyckel (NELSON_NM_REGISTRY_SIGNING_KEY): den tidigare signaturen var förföljd och har tagits bort.
+Registret uppdaterades utan en signeringsnyckel (NELSON_NMM_REGISTRY_SIGNING_KEY): den tidigare signaturen var förföljd och har tagits bort.
 Regelbundet uttryck
 Avvisa
 Reload
@@ -7583,7 +7583,7 @@ Skriv 'help' för mer information.
 Typ som inte stöds för JSON export: 
 Kan inte ladda fodret: 
 Kan inte ladda fodret: %1
-Otilldelad grafik_object
+Otilldelat graphics_object
 Avkommentera
 Understryka misstänkt kod och visa diagnostik medan du redigerar.
 Undo
