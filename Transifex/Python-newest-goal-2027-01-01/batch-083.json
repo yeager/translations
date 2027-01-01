@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d772752f6aa9cf5573538f10aed713c7:l:sv",
+    "source": "Further explanation is available in the FAQ entry :ref:`faq-multidimensional-list`.",
+    "previous": "Ytterligare förklaringar finns i FAQ-artikeln :ref:`faq-multidimensional-list`.",
+    "proposal": "Ytterligare förklaring finns i FAQ-artikeln :ref:`faq-multidimensional-list`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4a3cbd21aab159c090e7f3a364ec4b64:l:sv",
+    "source": "The slice of *s* from *i* to *j* with step *k* is defined as the sequence of items with index  ``x = i + n*k`` such that ``0 <= n < (j-i)/k``.  In other words, the indices are ``i``, ``i+k``, ``i+2*k``, ``i+3*k`` and so on, stopping when *j* is reached (but never including *j*).  When *k* is positive, *i* and *j* are reduced to ``len(s)`` if they are greater. When *k* is negative, *i* and *j* are reduced to ``len(s) - 1`` if they are greater.  If *i* or *j* are omitted or ``None``, they become \"end\" values (which end depends on the sign of *k*).  Note, *k* cannot be zero. If *k* is ``None``, it is treated like ``1``.",
+    "previous": "Slice av *s* från *i* till *j* med steg *k* definieras som sekvensen av objekt med index ``x = i + n*k`` så att ``0 <= n < (j-i)/k``.  Med andra ord är indexen ``i``, ``i+k``, ``i+2*k``, ``i+3*k`` och så vidare, med stopp när *j* nås (men aldrig inklusive *j*).  När *k* är positiv reduceras *i* och *j* till ``len(s)`` om de är större. När *k* är negativ reduceras *i* och *j* till ``len(s) - 1`` om de är större.  Om *i* eller *j* utelämnas eller är ``None``, blir de \"slut\"-värden (vilket slut beror på tecknet för *k*).  Observera att *k* inte kan vara noll. Om *k* är ``None`` behandlas det som ``1``.",
+    "proposal": "Utsnittet av *s* från *i* till *j* med steg *k* definieras som sekvensen av objekt med index ``x = i + n*k`` så att ``0 <= n < (j-i)/k``.  Med andra ord är indexen ``i``, ``i+k``, ``i+2*k``, ``i+3*k`` och så vidare, med stopp när *j* nås (men aldrig inklusive *j*).  När *k* är positiv reduceras *i* och *j* till ``len(s)`` om de är större. När *k* är negativ reduceras *i* och *j* till ``len(s) - 1`` om de är större.  Om *i* eller *j* utelämnas eller är ``None``, blir de ”slut”-värden (vilket slut beror på tecknet för *k*).  Observera att *k* inte kan vara noll. Om *k* är ``None`` behandlas det som ``1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:67aeea5ae9acd379b7bdc51185eb5280:l:sv",
+    "source": "Concatenating immutable sequences always results in a new object.  This means that building up a sequence by repeated concatenation will have a quadratic runtime cost in the total sequence length.  To get a linear runtime cost, you must switch to one of the alternatives below:",
+    "previous": "Sammankoppling av oföränderliga sekvenser resulterar alltid i ett nytt objekt.  Detta innebär att uppbyggnaden av en sekvens genom upprepad konkatenering får en kvadratisk körtidskostnad i den totala sekvenslängden.  För att få en linjär körtidskostnad måste du byta till något av alternativen nedan:",
+    "proposal": "Sammanfogning av oföränderliga sekvenser resulterar alltid i ett nytt objekt.  Detta innebär att uppbyggnaden av en sekvens genom upprepad sammanfogning får en kvadratisk körtidskostnad i den totala sekvenslängden.  För att få en linjär körtidskostnad måste du byta till något av alternativen nedan:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:65145244b181a6a522fae043a3014726:l:sv",
+    "source": "if concatenating :class:`str` objects, you can build a list and use :meth:`str.join` at the end or else write to an :class:`io.StringIO` instance and retrieve its value when complete",
+    "previous": "om du sammanfogar :class:`str`\\-objekt kan du bygga en lista och använda :meth:`str.join` i slutet eller skriva till en :class:`io.StringIO`\\-instans och hämta dess värde när du är klar",
+    "proposal": "om du sammanfogar :class:`str`\\-objekt kan du bygga en lista och använda :meth:`str.join` i slutet eller skriva till en :class:`io.StringIO`\\-instans och hämta dess värde när du är klar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5c9ea954dccfb6c10b49081f43c62aa8:l:sv",
+    "source": "if concatenating :class:`bytes` objects, you can similarly use :meth:`bytes.join` or :class:`io.BytesIO`, or you can do in-place concatenation with a :class:`bytearray` object.  :class:`bytearray` objects are mutable and have an efficient overallocation mechanism",
+    "previous": "om du konkatenerar :class:`bytes`\\-objekt kan du på samma sätt använda :meth:`bytes.join` eller :class:`io.BytesIO`, eller så kan du göra konkatenering på plats med ett :class:`bytearray` -objekt. :class:`bytearray` -objekt är muterbara och har en effektiv mekanism för overallokering",
+    "proposal": "om du sammanfogar :class:`bytes`\\-objekt kan du på samma sätt använda :meth:`bytes.join` eller :class:`io.BytesIO`, eller så kan du göra sammanfogning på plats med ett :class:`bytearray`-objekt. :class:`bytearray`-objekt är föränderliga och har en effektiv mekanism för overallokering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d14b980a493852847ab8c7d07be2e886:l:sv",
+    "source": "if concatenating :class:`tuple` objects, extend a :class:`list` instead",
+    "previous": "om du konkatenerar :class:`tuple`\\-objekt, förläng en :class:`list` istället",
+    "proposal": "om du sammanfogar :class:`tuple`\\-objekt, utöka en :class:`list` i stället",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:eb5113b532687c13069e3fd0cfa0eaff:l:sv",
+    "source": "Some sequence types (such as :class:`range`) only support item sequences that follow specific patterns, and hence don't support sequence concatenation or repetition.",
+    "previous": "Vissa sekvenstyper (t.ex. :class:`range`) stöder endast sekvenser av objekt som följer specifika mönster och stöder därför inte sammankoppling eller upprepning av sekvenser.",
+    "proposal": "Vissa sekvenstyper (t.ex. :class:`range`) stöder endast sekvenser av objekt som följer specifika mönster och stöder därför inte sammankoppling eller upprepning av sekvenser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b2eef05f00f35948f09f1600b64d61a2:l:sv",
+    "source": "An :exc:`IndexError` is raised if *i* is outside the sequence range.",
+    "previous": "Ett :exc:`IndexError` uppstår om *i* ligger utanför sekvensintervallet.",
+    "proposal": "Ett :exc:`IndexError` uppstår om *i* ligger utanför sekvensintervallet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ccd7aa319240c3ffd65b33b1275e8cb7:l:sv",
+    "source": "The only operation that immutable sequence types generally implement that is not also implemented by mutable sequence types is support for the :func:`hash` built-in.",
+    "previous": "Den enda operation som oföränderliga sekvenstyper i allmänhet implementerar och som inte också implementeras av föränderliga sekvenstyper är stöd för den inbyggda :func:`hash`.",
+    "proposal": "Den enda operation som oföränderliga sekvenstyper i allmänhet implementerar och som inte också implementeras av föränderliga sekvenstyper är stöd för den inbyggda :func:`hash`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5d5a3421a4a32247bae03470f78926c2:l:sv",
+    "source": "This support allows immutable sequences, such as :class:`tuple` instances, to be used as :class:`dict` keys and stored in :class:`set` and :class:`frozenset` instances.",
+    "previous": "Detta stöd gör att oföränderliga sekvenser, t.ex. :class:`tuple`\\-instanser, kan användas som :class:`dict`\\-nycklar och lagras i :class:`set`\\- och :class:`frozenset`\\-instanser.",
+    "proposal": "Det här stödet gör att oföränderliga sekvenser, t.ex. :class:`tuple`\\-instanser, kan användas som :class:`dict`\\-nycklar och lagras i :class:`set`\\- och :class:`frozenset`\\-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:aa5c75191812ca59cabfe77608ab2241:l:sv",
+    "source": "Attempting to hash an immutable sequence that contains unhashable values will result in :exc:`TypeError`.",
+    "previous": "Försök att hasha en oföränderlig sekvens som innehåller värden som inte kan hashas kommer att resultera i :exc:`TypeError`.",
+    "proposal": "Försök att hasha en oföränderlig sekvens som innehåller värden som inte kan hashas kommer att resultera i :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:cd0bf3bbefc83f24bf15ce8c2e150c28:l:sv",
+    "source": "The operations in the following table are defined on mutable sequence types. The :class:`collections.abc.MutableSequence` ABC is provided to make it easier to correctly implement these operations on custom sequence types.",
+    "previous": "Operationerna i följande tabell är definierade för mutabla sekvenstyper. Klassen :class:`collections.abc.MutableSequence` ABC tillhandahålls för att göra det enklare att korrekt implementera dessa operationer på anpassade sekvenstyper.",
+    "proposal": "Operationerna i följande tabell är definierade för föränderliga sekvenstyper. Den abstrakta basklassen :class:`collections.abc.MutableSequence` tillhandahålls för att göra det enklare att korrekt implementera dessa operationer på anpassade sekvenstyper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5f4b2778a3a77b833c2ea537c263e58b:l:sv",
+    "source": "In the table *s* is an instance of a mutable sequence type, *t* is any iterable object and *x* is an arbitrary object that meets any type and value restrictions imposed by *s* (for example, :class:`bytearray` only accepts integers that meet the value restriction ``0 <= x <= 255``).",
+    "previous": "I tabellen är *s* en instans av en föränderlig sekvenstyp, *t* är ett itererbart objekt och *x* är ett godtyckligt objekt som uppfyller alla typ- och värdebegränsningar som *s* ställer (till exempel accepterar :class:`bytearray` endast heltal som uppfyller värdebegränsningen ``0 <= x <= 255``).",
+    "proposal": "I tabellen är *s* en instans av en föränderlig sekvenstyp, *t* är ett itererbart objekt och *x* är ett godtyckligt objekt som uppfyller alla typ- och värdebegränsningar som *s* ställer (till exempel accepterar :class:`bytearray` endast heltal som uppfyller värdebegränsningen ``0 <= x <= 255``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ada4e225ff4325b6f71572671eafb214:l:sv",
+    "source": "``s[i] = x``",
+    "previous": "``s[i] = x``",
+    "proposal": "``s[i] = x``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:268ea52d39b9cf9e4fed50abe2bd70ec:l:sv",
+    "source": "``del s[i]``",
+    "previous": "``del s[i]``",
+    "proposal": "``del s[i]``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:cd6d225f7c0e6ed50db5d6623cb01b77:l:sv",
+    "source": "``s[i:j] = t``",
+    "previous": "``s[i:j] = t``",
+    "proposal": "``s[i:j] = t``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:7f24b94b35de0b82ffebc16b71c0a34d:l:sv",
+    "source": "``del s[i:j]``",
+    "previous": "``del s[i:j]``",
+    "proposal": "``del s[i:j]``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5b541b480d6f22b2eadb4a8816799da0:l:sv",
+    "source": "removes the elements of ``s[i:j]`` from the list (same as ``s[i:j] = []``)",
+    "previous": "tar bort elementen i ``s[i:j]`` från listan (samma som ``s[i:j] = []``)",
+    "proposal": "tar bort elementen i ``s[i:j]`` från listan (samma som ``s[i:j] = []``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:8a4538d7325807fb1a39729e9a74c329:l:sv",
+    "source": "``s[i:j:k] = t``",
+    "previous": "``s[i:j:k] = t``",
+    "proposal": "``s[i:j:k] = t``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:93cc54f12edad8144debed002cd5845e:l:sv",
+    "source": "the elements of ``s[i:j:k]`` are replaced by those of *t*",
+    "previous": "elementen i ``s[i:j:k]`` ersätts med elementen i *t*",
+    "proposal": "elementen i ``s[i:j:k]`` ersätts med elementen i *t*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
