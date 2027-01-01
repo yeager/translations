@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:834573acd9d68614f8c272b1f401c82d:l:sv",
+    "source": "function",
+    "previous": "funktion",
+    "proposal": "Som :c:func:`PyFunction_New`, men tillåter även att funktionsobjektets attribut :attr:`~function.__qualname__` ställs in. *qualname* bör vara ett Unicode-objekt eller ``NULL`` om attributet :attr:`!__qualname__` ska sättas till samma värde som kodobjektets fält :attr:`~codeobject.co_qualname`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:0284c96d48367f5eeae5b8a421a7536b:l:sv",
+    "source": "MethodType (in module types)",
+    "previous": "MethodType (i modultyper)",
+    "proposal": "MethodType (i modultyper)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:122fcf4816edd6f2e76e8d30fe171b2e:l:sv",
+    "source": "Supporting Cyclic Garbage Collection",
+    "previous": "Stöd för cyklisk skräpinsamling",
+    "proposal": "I bygget med fri trådning ska du, om attributet kan ändras samtidigt, omedelbart omvandla den lånade referensen till en stark referens med :c:func:`Py_XNewRef` innan du anropar något annat Python-API. Detsamma gäller :c:func:`PyFunction_GET_MODULE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:a07b90e53174ef0360f3b976e83ba679:l:sv",
+    "source": "Python's support for detecting and collecting garbage which involves circular references requires support from object types which are \"containers\" for other objects which may also be containers.  Types which do not store references to other objects, or which only store references to atomic types (such as numbers or strings), do not need to provide any explicit support for garbage collection.",
+    "previous": "Pythons stöd för att upptäcka och samla in skräp som involverar cirkulära referenser kräver stöd från objekttyper som är \"behållare\" för andra objekt som också kan vara behållare.  Typer som inte lagrar referenser till andra objekt, eller som bara lagrar referenser till atomära typer (t.ex. tal eller strängar), behöver inte tillhandahålla något explicit stöd för skräpinsamling.",
+    "proposal": "Pythons stöd för att upptäcka och samla in skräp som involverar cirkulära referenser kräver stöd från objekttyper som är \"behållare\" för andra objekt som också kan vara behållare.  Typer som inte lagrar referenser till andra objekt, eller som bara lagrar referenser till atomära typer (t.ex. tal eller strängar), behöver inte tillhandahålla något explicit stöd för skräpinsamling.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:f75c1a22f2c2f702fdddc226489c0d02:l:sv",
+    "source": "To create a container type, the :c:member:`~PyTypeObject.tp_flags` field of the type object must include the :c:macro:`Py_TPFLAGS_HAVE_GC` and provide an implementation of the :c:member:`~PyTypeObject.tp_traverse` handler.  If instances of the type are mutable, a :c:member:`~PyTypeObject.tp_clear` implementation must also be provided.",
+    "previous": "För att skapa en containertyp måste fältet :c:member:`~PyTypeObject.tp_flags` i typobjektet innehålla :c:macro:`Py_TPFLAGS_HAVE_GC` och tillhandahålla en implementation av hanteraren :c:member:`~PyTypeObject.tp_traverse`.  Om instanser av typen är mutabla måste också en implementation av :c:member:`~PyTypeObject.tp_clear` tillhandahållas.",
+    "proposal": "För att skapa en containertyp måste fältet :c:member:`~PyTypeObject.tp_flags` i typobjektet innehålla :c:macro:`Py_TPFLAGS_HAVE_GC` och tillhandahålla en implementation av hanteraren :c:member:`~PyTypeObject.tp_traverse`.  Om instanser av typen är mutabla måste också en implementation av :c:member:`~PyTypeObject.tp_clear` tillhandahållas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:f0a7505e10244b9a8d3e41d3699a8339:l:sv",
+    "source": "Constructors for container types must conform to two rules:",
+    "previous": "Konstruktörer för containertyper måste följa två regler:",
+    "proposal": "Konstruktörer för containertyper måste följa två regler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:9218a74df832159e87a0bcecc7644b31:l:sv",
+    "source": "The memory for the object must be allocated using :c:macro:`PyObject_GC_New` or :c:macro:`PyObject_GC_NewVar`.",
+    "previous": "Minnet för objektet måste allokeras med hjälp av :c:macro:`PyObject_GC_New` eller :c:macro:`PyObject_GC_NewVar`.",
+    "proposal": "Minnet för objektet måste allokeras med hjälp av :c:macro:`PyObject_GC_New` eller :c:macro:`PyObject_GC_NewVar`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:4fb7e956ae6ea65b87b005024f658aeb:l:sv",
+    "source": "Once all the fields which may contain references to other containers are initialized, it must call :c:func:`PyObject_GC_Track`.",
+    "previous": "När alla fält, som kan innehålla referenser till andra containrar, har initialiserats måste den anropa :c:func:`PyObject_GC_Track`.",
+    "proposal": "När alla fält, som kan innehålla referenser till andra containrar, har initialiserats måste den anropa :c:func:`PyObject_GC_Track`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:a3e9885724aa2f17df0915ba42be00b4:l:sv",
+    "source": "Before fields which refer to other containers are invalidated, :c:func:`PyObject_GC_UnTrack` must be called.",
+    "previous": "Innan fält som hänvisar till andra behållare ogiltigförklaras måste :c:func:`PyObject_GC_UnTrack` anropas.",
+    "proposal": "Innan fält som hänvisar till andra behållare ogiltigförklaras måste :c:func:`PyObject_GC_UnTrack` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:c0e9bbcc28aac651ab9f82e386489d80:l:sv",
+    "source": "The object's memory must be deallocated using :c:func:`PyObject_GC_Del`.",
+    "previous": "Objektets minne måste avallokeras med hjälp av :c:func:`PyObject_GC_Del`.",
+    "proposal": "Objektets minne måste avallokeras med hjälp av :c:func:`PyObject_GC_Del`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:9ecab95d7fd627f1d2bbd7ea25700356:l:sv",
+    "source": "When calling :c:func:`PyType_Ready` or some of the APIs that indirectly call it like :c:func:`PyType_FromSpecWithBases` or :c:func:`PyType_FromSpec` the interpreter will automatically populate the :c:member:`~PyTypeObject.tp_flags`, :c:member:`~PyTypeObject.tp_traverse` and :c:member:`~PyTypeObject.tp_clear` fields if the type inherits from a class that implements the garbage collector protocol and the child class does *not* include the :c:macro:`Py_TPFLAGS_HAVE_GC` flag.",
+    "previous": "När man anropar :c:func:`PyType_Ready` eller några av de API:er som indirekt anropar det som :c:func:`PyType_FromSpecWithBases` eller :c:func:`PyType_FromSpec` kommer tolken automatiskt att fylla i fälten :c:member:`~PyTypeObject.tp_flags`, :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` om typen ärver från en klass som implementerar garbage collector-protokollet och den underordnade klassen *inte* innehåller flaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "proposal": "När man anropar :c:func:`PyType_Ready` eller några av de API:er som indirekt anropar det som :c:func:`PyType_FromSpecWithBases` eller :c:func:`PyType_FromSpec` kommer tolken automatiskt att fylla i fälten :c:member:`~PyTypeObject.tp_flags`, :c:member:`~PyTypeObject.tp_traverse` och :c:member:`~PyTypeObject.tp_clear` om typen ärver från en klass som implementerar garbage collector-protokollet och den underordnade klassen *inte* innehåller flaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:169fc632238c67db96bd1016589c4ecd:l:sv",
+    "source": "Analogous to :c:macro:`PyObject_New` but for container objects with the :c:macro:`Py_TPFLAGS_HAVE_GC` flag set.",
+    "previous": "Analogt med :c:macro:`PyObject_New` men för containerobjekt med flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` inställd.",
+    "proposal": "Analogt med :c:macro:`PyObject_New` men för containerobjekt med flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:7098d0c30a33b395cf7f7e44f0dac5b1:l:sv",
+    "source": "Do not call this directly to allocate memory for an object; call the type's :c:member:`~PyTypeObject.tp_alloc` slot instead.",
+    "previous": "Anropa inte detta direkt för att allokera minne för ett objekt; anropa istället typens :c:member:`~PyTypeObject.tp_alloc` slot.",
+    "proposal": "Anropa inte detta direkt för att allokera minne för ett objekt; anropa istället typens :c:member:`~PyTypeObject.tp_alloc` slot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:1fdaa8c4532c9bca65cd07f7014e20eb:l:sv",
+    "source": "When populating a type's :c:member:`~PyTypeObject.tp_alloc` slot, :c:func:`PyType_GenericAlloc` is preferred over a custom function that simply calls this macro.",
+    "previous": "När en typs :c:member:`~PyTypeObject.tp_alloc`\\-plats fylls i är :c:func:`PyType_GenericAlloc` att föredra framför en anpassad funktion som helt enkelt anropar detta makro.",
+    "proposal": "När en typs :c:member:`~PyTypeObject.tp_alloc`\\-plats fylls i är :c:func:`PyType_GenericAlloc` att föredra framför en anpassad funktion som helt enkelt anropar detta makro.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:e6320338ada8dc55d2ef12cd3b718438:l:sv",
+    "source": "Memory allocated by this macro must be freed with :c:func:`PyObject_GC_Del` (usually called via the object's :c:member:`~PyTypeObject.tp_free` slot).",
+    "previous": "Minne som allokerats av detta makro måste frigöras med :c:func:`PyObject_GC_Del` (anropas vanligtvis via objektets :c:member:`~PyTypeObject.tp_free` slot).",
+    "proposal": "Minne som allokerats av detta makro måste frigöras med :c:func:`PyObject_GC_Del` (anropas vanligtvis via objektets :c:member:`~PyTypeObject.tp_free` slot).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:9d5a70c7384617f316c5edc7cb1a87c4:l:sv",
+    "source": "Analogous to :c:macro:`PyObject_NewVar` but for container objects with the :c:macro:`Py_TPFLAGS_HAVE_GC` flag set.",
+    "previous": "Analogt med :c:macro:`PyObject_NewVar` men för containerobjekt med flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` inställd.",
+    "proposal": "Analogt med :c:macro:`PyObject_NewVar` men för containerobjekt med flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:78568b029f15e98613b7f09ef9c402f7:l:sv",
+    "source": "Analogous to :c:macro:`PyObject_GC_New` but allocates *extra_size* bytes at the end of the object (at offset :c:member:`~PyTypeObject.tp_basicsize`). The allocated memory is initialized to zeros, except for the :c:type:`Python object header <PyObject>`.",
+    "previous": "Analogt med :c:macro:`PyObject_GC_New` men allokerar *extra_size* bytes i slutet av objektet (vid offset :c:member:`~PyTypeObject.tp_basicsize`). Det allokerade minnet initialiseras till noll, förutom :c:type:`Python object header <PyObject>`.",
+    "proposal": "Analogt med :c:macro:`PyObject_GC_New` men allokerar *extra_size* bytes i slutet av objektet (vid offset :c:member:`~PyTypeObject.tp_basicsize`). Det allokerade minnet initialiseras till noll, förutom :c:type:`Python object header <PyObject>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:23c88428d91e7911f273824b38d74439:l:sv",
+    "source": "Memory allocated by this function must be freed with :c:func:`PyObject_GC_Del` (usually called via the object's :c:member:`~PyTypeObject.tp_free` slot).",
+    "previous": "Minne som allokerats av denna funktion måste frigöras med :c:func:`PyObject_GC_Del` (anropas vanligtvis via objektets :c:member:`~PyTypeObject.tp_free` slot).",
+    "proposal": "Minne som allokerats av denna funktion måste frigöras med :c:func:`PyObject_GC_Del` (anropas vanligtvis via objektets :c:member:`~PyTypeObject.tp_free` slot).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:9708eb48534b8738f779a198712fcc74:l:sv",
+    "source": "The function is marked as unstable because the final mechanism for reserving extra data after an instance is not yet decided. For allocating a variable number of fields, prefer using :c:type:`PyVarObject` and :c:member:`~PyTypeObject.tp_itemsize` instead.",
+    "previous": "Funktionen är markerad som instabil eftersom den slutliga mekanismen för att reservera extra data efter en instans ännu inte är bestämd. För att allokera ett varierande antal fält, använd hellre :c:type:`PyVarObject` och :c:member:`~PyTypeObject.tp_itemsize` istället.",
+    "proposal": "Funktionen är markerad som instabil eftersom den slutliga mekanismen för att reservera extra data efter en instans ännu inte är bestämd. För att allokera ett varierande antal fält, använd hellre :c:type:`PyVarObject` och :c:member:`~PyTypeObject.tp_itemsize` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--gcsupport:s:305641d63c2e347677a0c3b97c1f5494:l:sv",
+    "source": "*op* must be of type :c:expr:`PyVarObject *` and must not be tracked by the collector yet. *newsize* must be of type :c:type:`Py_ssize_t`.",
+    "previous": "*op* måste vara av typen :c:expr:`PyVarObject *` och får inte spåras av samlaren ännu. *newsize* måste vara av typen :c:type:`Py_ssize_t`.",
+    "proposal": "*op* måste vara av typen :c:expr:`PyVarObject *` och får inte spåras av samlaren ännu. *newsize* måste vara av typen :c:type:`Py_ssize_t`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
