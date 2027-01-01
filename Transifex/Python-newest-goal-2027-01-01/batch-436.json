@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:9d953f5e1154e6ca2112d4b33f55be2f:l:sv",
+    "source": "$ python prog.py 4\n16\n$ python prog.py 4 -v\nusage: prog.py [-h] [-v VERBOSITY] square\nprog.py: error: argument -v/--verbosity: expected one argument\n$ python prog.py 4 -v 1\n4^2 == 16\n$ python prog.py 4 -v 2\nthe square of 4 equals 16\n$ python prog.py 4 -v 3\n16",
+    "previous": "$ python prog.py 4\n16\n$ python prog.py 4 -v\nanvändning: prog.py [-h] [-v VERBOSITY] kvadrat\nprog.py: fel: argument -v/--verbosity: förväntade ett argument\n$ python prog.py 4 -v 1\n4^2 == 16\n$ python prog.py 4 -v 2\nkvadraten på 4 är lika med 16\n$ python prog.py 4 -v 3\n16",
+    "proposal": "$ python prog.py 4\n16\n$ python prog.py 4 -v\nusage: prog.py [-h] [-v VERBOSITY] square\nprog.py: error: argument -v/--verbosity: expected one argument\n$ python prog.py 4 -v 1\n4^2 == 16\n$ python prog.py 4 -v 2\nthe square of 4 equals 16\n$ python prog.py 4 -v 3\n16",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:a2698461fdff60ec21c77eaede5c02ee:l:sv",
+    "source": "These all look good except the last one, which exposes a bug in our program. Let's fix it by restricting the values the ``--verbosity`` option can accept::",
+    "previous": "Alla dessa ser bra ut utom den sista, som avslöjar en bugg i vårt program. Låt oss åtgärda det genom att begränsa de värden som alternativet ``\\--verbosity`` kan acceptera::",
+    "proposal": "De här resultaten ser bra ut utom det sista, som avslöjar en bugg i programmet. Vi rättar den genom att begränsa vilka värden alternativet ``--verbosity`` kan ta emot::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:9122cbfc2e112ce23bc8f59e98f7b2ef:l:sv",
+    "source": "$ python prog.py 4 -v 3\nusage: prog.py [-h] [-v {0,1,2}] square\nprog.py: error: argument -v/--verbosity: invalid choice: 3 (choose from 0, 1, 2)\n$ python prog.py 4 -h\nusage: prog.py [-h] [-v {0,1,2}] square\n\npositional arguments:\n  square                display a square of a given number\n\noptions:\n  -h, --help            show this help message and exit\n  -v, --verbosity {0,1,2}\n                        increase output verbosity",
+    "previous": "$ python prog.py 4 -v 3\nanvändning: prog.py [-h] [-v {0,1,2}] kvadrat\nprog.py: fel: argument -v/--verbosity: ogiltigt val: 3 (välj mellan 0, 1, 2)\n$ python prog.py 4 -h\nanvändning: prog.py [-h] [-v {0,1,2}] kvadrat\n\npositionella argument:\n  square visa en kvadrat av ett givet tal\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  -v, --förtydligande {0,1,2}\n                        öka utmatningens ordrikedom",
+    "proposal": "$ python prog.py 4 -v 3\nusage: prog.py [-h] [-v {0,1,2}] square\nprog.py: error: argument -v/--verbosity: invalid choice: 3 (choose from 0, 1, 2)\n$ python prog.py 4 -h\nusage: prog.py [-h] [-v {0,1,2}] square\n\npositional arguments:\n  square                display a square of a given number\n\noptions:\n  -h, --help            show this help message and exit\n  -v, --verbosity {0,1,2}\n                        increase output verbosity",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:27e58848d1d3a354b2187bf1797dbbd3:l:sv",
+    "source": "Note that the change also reflects both in the error message as well as the help string.",
+    "previous": "Observera att ändringen också återspeglas både i felmeddelandet och i hjälpsträngen.",
+    "proposal": "Observera att ändringen också återspeglas både i felmeddelandet och i hjälpsträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:55f0c01809b4c1de1268d21c19409bc2:l:sv",
+    "source": "Now, let's use a different approach of playing with verbosity, which is pretty common. It also matches the way the CPython executable handles its own verbosity argument (check the output of ``python --help``)::",
+    "previous": "Låt oss nu använda ett annat tillvägagångssätt för att leka med verbosity, vilket är ganska vanligt. Det stämmer också överens med hur den körbara CPython-filen hanterar sitt eget verbosity-argument (kontrollera utdata från ``python --help``)::",
+    "proposal": "Nu provar vi ett annat sätt att styra detaljnivån i utdata, vilket är ganska vanligt. Det motsvarar också hur den körbara CPython-filen hanterar sitt eget argument för detaljnivån (se utdata från ``python --help``):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:d317b1a1165a499de01428fdbf902d8d:l:sv",
+    "source": "We have introduced another action, \"count\", to count the number of occurrences of specific options.",
+    "previous": "Vi har infört en annan åtgärd, \"count\", för att räkna antalet förekomster av specifika alternativ.",
+    "proposal": "Vi har infört en annan åtgärd, \"count\", för att räkna antalet förekomster av specifika alternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:e98cee4426732a8e26f71946a2ed4282:l:sv",
+    "source": "$ python prog.py 4\n16\n$ python prog.py 4 -v\n4^2 == 16\n$ python prog.py 4 -vv\nthe square of 4 equals 16\n$ python prog.py 4 --verbosity --verbosity\nthe square of 4 equals 16\n$ python prog.py 4 -v 1\nusage: prog.py [-h] [-v] square\nprog.py: error: unrecognized arguments: 1\n$ python prog.py 4 -h\nusage: prog.py [-h] [-v] square\n\npositional arguments:\n  square           display a square of a given number\n\noptions:\n  -h, --help       show this help message and exit\n  -v, --verbosity  increase output verbosity\n$ python prog.py 4 -vvv\n16",
+    "previous": "$ python prog.py 4\n16\n$ python prog.py 4 -v\n4^2 == 16\n$ python prog.py 4 -vv\nkvadraten på 4 är lika med 16\n$ python prog.py 4 --verbosity --verbosity\nkvadraten på 4 är lika med 16\n$ python prog.py 4 -v 1\nanvändning: prog.py [-h] [-v] kvadrat\nprog.py: fel: oigenkända argument: 1\n$ python prog.py 4 -h\nanvändning: prog.py [-h] [-v] kvadrat\n\npositionella argument:\n  square visar en kvadrat av ett givet tal\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  -v, --verbosity öka utmatningens verbosity\n$ python prog.py 4 -vvv\n16",
+    "proposal": "$ python prog.py 4\n16\n$ python prog.py 4 -v\n4^2 == 16\n$ python prog.py 4 -vv\nthe square of 4 equals 16\n$ python prog.py 4 --verbosity --verbosity\nthe square of 4 equals 16\n$ python prog.py 4 -v 1\nusage: prog.py [-h] [-v] square\nprog.py: error: unrecognized arguments: 1\n$ python prog.py 4 -h\nusage: prog.py [-h] [-v] square\n\npositional arguments:\n  square           display a square of a given number\n\noptions:\n  -h, --help       show this help message and exit\n  -v, --verbosity  increase output verbosity\n$ python prog.py 4 -vvv\n16",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:e17caaaa84ec8dae0f3d19b4b9a93a3e:l:sv",
+    "source": "Yes, it's now more of a flag (similar to ``action=\"store_true\"``) in the previous version of our script. That should explain the complaint.",
+    "previous": "Ja, det är nu mer av en flagga (liknande ``action=\"store_true\"``) i den tidigare versionen av vårt skript. Det borde förklara klagomålet.",
+    "proposal": "Ja, det är nu mer av en flagga (liknande ``action=\"store_true\"``) i den tidigare versionen av vårt skript. Det borde förklara klagomålet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:317b029214fdd03d3cfbda02cfccc5ff:l:sv",
+    "source": "It also behaves similar to \"store_true\" action.",
+    "previous": "Den beter sig också på liknande sätt som åtgärden \"store_true\".",
+    "proposal": "Den beter sig också på liknande sätt som åtgärden \"store_true\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:f935335e734246a9c92a6fffb3fe2acb:l:sv",
+    "source": "Now here's a demonstration of what the \"count\" action gives. You've probably seen this sort of usage before.",
+    "previous": "Här är nu en demonstration av vad \"count\"-åtgärden ger. Du har förmodligen sett den här typen av användning tidigare.",
+    "proposal": "Här är nu en demonstration av vad \"count\"-åtgärden ger. Du har förmodligen sett den här typen av användning tidigare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:93f014482e2d672e7f325cab5affa456:l:sv",
+    "source": "And if you don't specify the ``-v`` flag, that flag is considered to have ``None`` value.",
+    "previous": "Och om du inte anger flaggan ``\\-v``, anses den flaggan ha värdet ``None``.",
+    "proposal": "Om du inte anger flaggan ``-v`` får den värdet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:537867ab4d0ff2734c77db2e4521d62b:l:sv",
+    "source": "As should be expected, specifying the long form of the flag, we should get the same output.",
+    "previous": "Som väntat skulle vi få samma resultat om vi angav den långa formen av flaggan.",
+    "proposal": "Som väntat skulle vi få samma resultat om vi angav den långa formen av flaggan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:dd71f7f9bcd1005446c970ae22206fab:l:sv",
+    "source": "That last output exposes a bug in our program.",
+    "previous": "Den sista utmatningen avslöjar en bugg i vårt program.",
+    "proposal": "Den sista utmatningen avslöjar en bugg i vårt program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:5ffe47f9baab9a5a9306400e8892c3ac:l:sv",
+    "source": "Let's fix::",
+    "previous": "Låt oss fixa::",
+    "proposal": "Låt oss fixa::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:532bb451905cfade4daf77c750c4ca4c:l:sv",
+    "source": "And this is what it gives:",
+    "previous": "Och det här är vad det ger:",
+    "proposal": "Och det här är vad det ger:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:b8aa5abbe95cf87759a58445552906d8:l:sv",
+    "source": "First output went well, and fixes the bug we had before. That is, we want any value >= 2 to be as verbose as possible.",
+    "previous": "Första utmatningen gick bra, och fixar buggen vi hade tidigare. Det vill säga att vi vill att alla värden >= 2 ska vara så utförliga som möjligt.",
+    "proposal": "Den första utskriften ser bra ut och rättar buggen vi hade tidigare. Vi vill att alla värden >= 2 ska ge så utförliga utdata som möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:b34a787b559aca1a95a5e24cdeadd499:l:sv",
+    "source": "Third output not so good.",
+    "previous": "Tredje utgången inte så bra.",
+    "proposal": "Den tredje utskriften ser mindre bra ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:263b01e79ec1750134eefcb15cc28163:l:sv",
+    "source": "Let's fix that bug::",
+    "previous": "Låt oss fixa det felet::",
+    "proposal": "Låt oss fixa det felet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:64c8c1e1881bdddbb2175639198a314a:l:sv",
+    "source": "We've just introduced yet another keyword, ``default``. We've set it to ``0`` in order to make it comparable to the other int values. Remember that by default, if an optional argument isn't specified, it gets the ``None`` value, and that cannot be compared to an int value (hence the :exc:`TypeError` exception).",
+    "previous": "Vi har just introducerat ännu ett nyckelord, ``default``. Vi har satt det till ``0`` för att göra det jämförbart med de andra int-värdena. Kom ihåg att som standard, om ett valfritt argument inte anges, får det värdet ``None``, och det kan inte jämföras med ett int-värde (därav :exc:`TypeError`\\-undantaget).",
+    "proposal": "Vi har just infört ännu ett nyckelord, ``default``. Vi har satt det till ``0`` så att värdet kan jämföras med de andra heltalsvärdena. Kom ihåg att ett valfritt argument som inte anges som standard får värdet ``None``, som inte kan jämföras med ett heltal (därav undantaget :exc:`TypeError`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:a4f5c7e3a40d78d5a424d5e9db64328a:l:sv",
+    "source": "And:",
+    "previous": "Och..:",
+    "proposal": "Och:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

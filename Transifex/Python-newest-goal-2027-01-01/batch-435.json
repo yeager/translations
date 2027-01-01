@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:5e9db0aca72617560e4043dd97da8d7b:l:sv",
+    "source": "And the output:",
+    "previous": "Och utmatningen:",
+    "proposal": "Och utmatningen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:3d64e32006fd0c7250463106ae4886b8:l:sv",
+    "source": "$ python prog.py --verbosity 1\nverbosity turned on\n$ python prog.py\n$ python prog.py --help\nusage: prog.py [-h] [--verbosity VERBOSITY]\n\noptions:\n  -h, --help            show this help message and exit\n  --verbosity VERBOSITY\n                        increase output verbosity\n$ python prog.py --verbosity\nusage: prog.py [-h] [--verbosity VERBOSITY]\nprog.py: error: argument --verbosity: expected one argument",
+    "previous": "$ python prog.py --verbosity 1\nordrikhet aktiverad\n$ python prog.py\n$ python prog.py --hjälp\nanvändning: prog.py [-h] [--verbosity VERBOSITY]\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  --verbositet VERBOSITET\n                        öka utmatningens ordrikedom\n$ python prog.py --verbosity\nanvändning: prog.py [-h] [--verbosity VERBOSITY]\nprog.py: fel: argument --verbosity: förväntade ett argument",
+    "proposal": "$ python prog.py --verbosity 1\nverbosity turned on\n$ python prog.py\n$ python prog.py --help\nusage: prog.py [-h] [--verbosity VERBOSITY]\n\noptions:\n  -h, --help            show this help message and exit\n  --verbosity VERBOSITY\n                        increase output verbosity\n$ python prog.py --verbosity\nusage: prog.py [-h] [--verbosity VERBOSITY]\nprog.py: error: argument --verbosity: expected one argument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:d7df2ee88a0b380e163da9adf47db311:l:sv",
+    "source": "The program is written so as to display something when ``--verbosity`` is specified and display nothing when not.",
+    "previous": "Programmet är skrivet så att det visar något när ``\\--verbosity`` anges och ingenting när så inte är fallet.",
+    "proposal": "Programmet är skrivet så att det visar något när ``--verbosity`` anges och ingenting annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:9e26bdd7b693974a35f0c1a255afd339:l:sv",
+    "source": "To show that the option is actually optional, there is no error when running the program without it. Note that by default, if an optional argument isn't used, the relevant variable, in this case ``args.verbosity``, is given ``None`` as a value, which is the reason it fails the truth test of the :keyword:`if` statement.",
+    "previous": "För att visa att alternativet faktiskt är valfritt, blir det inget fel när programmet körs utan det. Observera att som standard, om ett valfritt argument inte används, får den relevanta variabeln, i det här fallet ``args.verbosity``, ``None`` som värde, vilket är anledningen till att den inte klarar sanningstestet i :keyword:`if`\\-satsen.",
+    "proposal": "För att visa att alternativet faktiskt är valfritt uppstår inget fel när programmet körs utan det. Om ett valfritt argument inte används får den tillhörande variabeln, i det här fallet ``args.verbosity``, som standard värdet ``None``. Därför blir värdet falskt i sanningsvärdestestet i :keyword:`if`-satsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:f5c64b5a934db386e085be33cac642a9:l:sv",
+    "source": "The help message is a bit different.",
+    "previous": "Hjälpmeddelandet är lite annorlunda.",
+    "proposal": "Hjälpmeddelandet är lite annorlunda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:5d77c7d54b72bfa430397ad73b6dbca1:l:sv",
+    "source": "When using the ``--verbosity`` option, one must also specify some value, any value.",
+    "previous": "När man använder alternativet ``\\--verbosity`` måste man också ange ett värde, vilket som helst.",
+    "proposal": "När du använder alternativet ``--verbosity`` måste du också ange ett värde, vilket som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:c0ffdbc8281156c3f9de83657e7cf4db:l:sv",
+    "source": "The above example accepts arbitrary integer values for ``--verbosity``, but for our simple program, only two values are actually useful, ``True`` or ``False``. Let's modify the code accordingly::",
+    "previous": "Exemplet ovan accepterar godtyckliga heltalsvärden för ``\\--verbosity``, men för vårt enkla program är det bara två värden som är användbara, ``True`` eller ``False``. Låt oss modifiera koden i enlighet med detta::",
+    "proposal": "Exemplet ovan accepterar godtyckliga heltalsvärden för ``--verbosity``, men i vårt enkla program är bara två värden användbara, ``True`` och ``False``. Vi ändrar koden så att den fungerar så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:47af7a5bfd478163a6536cf32f289a36:l:sv",
+    "source": "$ python prog.py --verbose\nverbosity turned on\n$ python prog.py --verbose 1\nusage: prog.py [-h] [--verbose]\nprog.py: error: unrecognized arguments: 1\n$ python prog.py --help\nusage: prog.py [-h] [--verbose]\n\noptions:\n  -h, --help  show this help message and exit\n  --verbose   increase output verbosity",
+    "previous": "$ python prog.py --verbose\nordrikhet aktiverad\n$ python prog.py --verbose 1\nanvändning: prog.py [-h] [--verbose]\nprog.py: fel: oigenkända argument: 1\n$ python prog.py --hjälp\nanvändning: prog.py [-h] [--verbose]\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  --verbose ökar utmatningens ordrikedom",
+    "proposal": "$ python prog.py --verbose\nverbosity turned on\n$ python prog.py --verbose 1\nusage: prog.py [-h] [--verbose]\nprog.py: error: unrecognized arguments: 1\n$ python prog.py --help\nusage: prog.py [-h] [--verbose]\n\noptions:\n  -h, --help  show this help message and exit\n  --verbose   increase output verbosity",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:98f1616a5f58da50614d664ac3521d95:l:sv",
+    "source": "The option is now more of a flag than something that requires a value. We even changed the name of the option to match that idea. Note that we now specify a new keyword, ``action``, and give it the value ``\"store_true\"``. This means that, if the option is specified, assign the value ``True`` to ``args.verbose``. Not specifying it implies ``False``.",
+    "previous": "Alternativet är nu mer av en flagga än något som kräver ett värde. Vi har även ändrat namnet på alternativet för att matcha den idén. Observera att vi nu anger ett nytt nyckelord, ``action``, och ger det värdet ``\"store_true\"``. Detta innebär att, om alternativet är specificerat, tilldela värdet ``True`` till ``args.verbose``. Om det inte specificeras innebär det ``False``.",
+    "proposal": "Alternativet fungerar nu mer som en flagga och kräver inget värde. Vi har också ändrat namnet på alternativet så att det passar detta. Observera att vi nu anger ett nytt nyckelord, ``action``, och ger det värdet ``\"store_true\"``. Det innebär att ``args.verbose`` tilldelas värdet ``True`` om alternativet anges och annars får värdet ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:4b45b63406176efb7102951a5dd429b2:l:sv",
+    "source": "It complains when you specify a value, in true spirit of what flags actually are.",
+    "previous": "Den klagar när du anger ett värde, i sann anda av vad flaggor faktiskt är.",
+    "proposal": "Den klagar när du anger ett värde, i sann anda av vad flaggor faktiskt är.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:9b0b23386b4ac01a5631aa89affa21fd:l:sv",
+    "source": "Notice the different help text.",
+    "previous": "Lägg märke till de olika hjälptexterna.",
+    "proposal": "Lägg märke till de olika hjälptexterna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:107d99fb97a0a6883dad07170263be30:l:sv",
+    "source": "Short options",
+    "previous": "Korta alternativ",
+    "proposal": "Korta alternativ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:f79cc84a4dd708da253ccb812836c487:l:sv",
+    "source": "And here goes:",
+    "previous": "Och här kommer det:",
+    "proposal": "Och här kommer det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:771ea60ba4f8afac4577af252c775ee6:l:sv",
+    "source": "$ python prog.py -v\nverbosity turned on\n$ python prog.py --help\nusage: prog.py [-h] [-v]\n\noptions:\n  -h, --help     show this help message and exit\n  -v, --verbose  increase output verbosity",
+    "previous": "$ python prog.py -v\nordrikedom aktiverad\n$ python prog.py --hjälp\nanvändning: prog.py [-h] [-v]\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  -v, --verbose öka utmatningens ordrikedom",
+    "proposal": "$ python prog.py -v\nverbosity turned on\n$ python prog.py --help\nusage: prog.py [-h] [-v]\n\noptions:\n  -h, --help     show this help message and exit\n  -v, --verbose  increase output verbosity",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:a7337d11d31dddc34d26cf95f7192926:l:sv",
+    "source": "Note that the new ability is also reflected in the help text.",
+    "previous": "Observera att den nya förmågan också återspeglas i hjälptexten.",
+    "proposal": "Observera att den nya förmågan också återspeglas i hjälptexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:343e8522441730e972569bbceca64b83:l:sv",
+    "source": "Our program keeps growing in complexity::",
+    "previous": "Vårt program blir alltmer komplext::",
+    "proposal": "Vårt program blir alltmer komplext::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:5236b12788a57631d4c0a51213278e52:l:sv",
+    "source": "And now the output:",
+    "previous": "Och nu till resultatet:",
+    "proposal": "Och nu till resultatet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:f217798af5ce2041fd42bd79da2eff23:l:sv",
+    "source": "$ python prog.py\nusage: prog.py [-h] [-v] square\nprog.py: error: the following arguments are required: square\n$ python prog.py 4\n16\n$ python prog.py 4 --verbose\nthe square of 4 equals 16\n$ python prog.py --verbose 4\nthe square of 4 equals 16",
+    "previous": "$ python prog.py\nanvändning: prog.py [-h] [-v] kvadrat\nprog.py: fel: följande argument krävs: square\n$ python prog.py 4\n16\n$ python prog.py 4 --verbose\nkvadraten av 4 är lika med 16\n$ python prog.py --verbose 4\nkvadraten på 4 är lika med 16",
+    "proposal": "$ python prog.py\nusage: prog.py [-h] [-v] square\nprog.py: error: the following arguments are required: square\n$ python prog.py 4\n16\n$ python prog.py 4 --verbose\nthe square of 4 equals 16\n$ python prog.py --verbose 4\nthe square of 4 equals 16",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:09534cab92bbdf31b6cf9a6703f87aa3:l:sv",
+    "source": "We've brought back a positional argument, hence the complaint.",
+    "previous": "Vi har återinfört ett positionsargument, därav klagomålet.",
+    "proposal": "Vi har återinfört ett positionsargument, därav klagomålet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:1ebc6ad534bb843bb1cfceba59b229a4:l:sv",
+    "source": "Note that the order does not matter.",
+    "previous": "Observera att ordningen inte spelar någon roll.",
+    "proposal": "Observera att ordningen inte spelar någon roll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
