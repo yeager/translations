@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:8df77fc599e08975082ccdbbbc627d2a:l:sv",
+    "source": "If you can't enter a particular character in your editor or want to keep the source code ASCII-only for some reason, you can also use escape sequences in string literals. (Depending on your system, you may see the actual capital-delta glyph instead of a \\u escape.) ::",
+    "previous": "Om du inte kan ange ett visst tecken i din editor eller om du av någon anledning vill behålla källkoden som ASCII-only, kan du också använda escape-sekvenser i stränglitteraler. (Beroende på ditt system kan det hända att du ser den faktiska glyfen capital-delta i stället för en \\u-escape) ::",
+    "proposal": "Om du inte kan ange ett visst tecken i editorn eller vill behålla källkoden i enbart ASCII av någon anledning kan du använda maskeringssekvenser i stränglitteraler. Beroende på systemet kan du se själva glyfen för versalt delta i stället för en \\u-sekvens. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:8b89782112834b68f98c22ed7134bb7c:l:sv",
+    "source": "In addition, one can create a string using the :func:`~bytes.decode` method of :class:`bytes`.  This method takes an *encoding* argument, such as ``UTF-8``, and optionally an *errors* argument.",
+    "previous": "Dessutom kan man skapa en sträng med hjälp av :func:`~bytes.decode`\\-metoden i :class:`bytes`.  Denna metod tar ett *kodnings*\\-argument, till exempel ``UTF-8``, och eventuellt ett *fel*\\-argument.",
+    "proposal": "Dessutom kan du skapa en sträng med metoden :func:`~bytes.decode` hos :class:`bytes`. Metoden tar ett argument, *encoding*, som anger kodningen, till exempel §§UTF-8§§, och ett valfritt argument, *errors*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:524ea7b2471ee0873db8bc5a16eece97:l:sv",
+    "source": "The *errors* argument specifies the response when the input string can't be converted according to the encoding's rules.  Legal values for this argument are ``'strict'`` (raise a :exc:`UnicodeDecodeError` exception), ``'replace'`` (use ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (just leave the character out of the Unicode result), or ``'backslashreplace'`` (inserts a ``\\xNN`` escape sequence). The following examples show the differences::",
+    "previous": "Argumentet *errors* anger svaret när indatasträngen inte kan konverteras enligt kodningens regler.  Legala värden för detta argument är ``'strict'`` (ger ett :exc:`UnicodeDecodeError` undantag), ``'replace'`` (använder ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (lämnar bara tecknet utanför Unicode-resultatet), eller ``'backslashreplace'`` (infogar en ``xNN`` escape-sekvens). Följande exempel visar skillnaderna::",
+    "proposal": "Argumentet *errors* anger svaret när indatasträngen inte kan konverteras enligt kodningens regler.  Tillåtna värden för detta argument är ``'strict'`` (ger ett :exc:`UnicodeDecodeError` undantag), ``'replace'`` (använder ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (lämnar bara tecknet utanför Unicode-resultatet), eller ``'backslashreplace'`` (infogar en ``xNN`` escape-sekvens). Följande exempel visar skillnaderna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:7ca67b510b55cb1e83ef992f9211183a:l:sv",
+    "source": ">>> b'\\x80abc'.decode(\"utf-8\", \"strict\")\nTraceback (most recent call last):\n    ...\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0:\n  invalid start byte\n>>> b'\\x80abc'.decode(\"utf-8\", \"replace\")\n'\\ufffdabc'\n>>> b'\\x80abc'.decode(\"utf-8\", \"backslashreplace\")\n'\\\\x80abc'\n>>> b'\\x80abc'.decode(\"utf-8\", \"ignore\")\n'abc'",
+    "previous": ">>> b'\\x80abc'.decode(\"utf-8\", \"strict\")\nTraceback (most recent call last):\n    ...\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0:\n  invalid start byte\n>>> b'\\x80abc'.decode(\"utf-8\", \"replace\")\n'\\ufffdabc'\n>>> b'\\x80abc'.decode(\"utf-8\", \"backslashreplace\")\n'\\\\x80abc'\n>>> b'\\x80abc'.decode(\"utf-8\", \"ignore\")\n'abc'",
+    "proposal": ">>> b'\\x80abc'.decode(\"utf-8\", \"strict\")\nTraceback (most recent call last):\n    ...\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0:\n  invalid start byte\n>>> b'\\x80abc'.decode(\"utf-8\", \"replace\")\n'\\ufffdabc'\n>>> b'\\x80abc'.decode(\"utf-8\", \"backslashreplace\")\n'\\\\x80abc'\n>>> b'\\x80abc'.decode(\"utf-8\", \"ignore\")\n'abc'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:a37afdadac4065718a1c691ff885300b:l:sv",
+    "source": "Encodings are specified as strings containing the encoding's name.  Python comes with roughly 100 different encodings; see the Python Library Reference at :ref:`standard-encodings` for a list.  Some encodings have multiple names; for example, ``'latin-1'``, ``'iso_8859_1'`` and ``'8859``' are all synonyms for the same encoding.",
+    "previous": "Kodningar anges som strängar som innehåller kodningens namn.  Python kommer med ungefär 100 olika kodningar; se Python Library Reference på :ref:`standard-encodings` för en lista.  Vissa kodningar har flera namn; till exempel är ``'latin-1'``, ``'iso_8859_1'`` och ``'8859`` alla synonymer för samma kodning.",
+    "proposal": "Kodningar anges som strängar som innehåller kodningens namn.  Python kommer med ungefär 100 olika kodningar; se Python Library Reference på :ref:`standard-encodings` för en lista.  Vissa kodningar har flera namn; till exempel är ``'latin-1'``, ``'iso_8859_1'`` och ``'8859`` alla synonymer för samma kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:40367dc6e65ed4c91fbebc6e3202acf9:l:sv",
+    "source": "One-character Unicode strings can also be created with the :func:`chr` built-in function, which takes integers and returns a Unicode string of length 1 that contains the corresponding code point.  The reverse operation is the built-in :func:`ord` function that takes a one-character Unicode string and returns the code point value::",
+    "previous": "Unicode-strängar med ett tecken kan också skapas med den inbyggda funktionen :func:`chr`, som tar heltal och returnerar en Unicode-sträng med längden 1 som innehåller motsvarande kodpunkt.  Den omvända operationen är den inbyggda funktionen :func:`ord` som tar en Unicode-sträng med ett tecken och returnerar kodpunktsvärdet::",
+    "proposal": "Unicode-strängar med ett tecken kan också skapas med den inbyggda funktionen :func:`chr`, som tar heltal och returnerar en Unicode-sträng med längden 1 som innehåller motsvarande kodpunkt.  Den omvända operationen är den inbyggda funktionen :func:`ord` som tar en Unicode-sträng med ett tecken och returnerar kodpunktsvärdet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:a9b655b3869b89cffd4e94e8e75b9efd:l:sv",
+    "source": "Converting to Bytes",
+    "previous": "Konvertering till byte",
+    "proposal": "Konvertering till byte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:773a730d12cf9894710bb1f873cc4780:l:sv",
+    "source": "The opposite method of :meth:`bytes.decode` is :meth:`str.encode`, which returns a :class:`bytes` representation of the Unicode string, encoded in the requested *encoding*.",
+    "previous": "Den motsatta metoden till :meth:`bytes.decode` är :meth:`str.encode`, som returnerar en :class:`bytes`\\-representation av Unicode-strängen, kodad med den begärda *kodningen*.",
+    "proposal": "Den motsatta metoden till :meth:`bytes.decode` är :meth:`str.encode`, som returnerar en representation av typen :class:`bytes` av Unicode-strängen, kodad med den angivna kodningen *encoding*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:cc5625fa649a5eb81f222424ea677e95:l:sv",
+    "source": "The *errors* parameter is the same as the parameter of the :meth:`~bytes.decode` method but supports a few more possible handlers. As well as ``'strict'``, ``'ignore'``, and ``'replace'`` (which in this case inserts a question mark instead of the unencodable character), there is also ``'xmlcharrefreplace'`` (inserts an XML character reference), ``backslashreplace`` (inserts a ``\\uNNNN`` escape sequence) and ``namereplace`` (inserts a ``\\N{...}`` escape sequence).",
+    "previous": "Parametern *errors* är densamma som parametern i metoden :meth:`~bytes.decode` men stöder några fler möjliga hanteringar. Förutom ``'strict'``, ``'ignore'`` och ``'replace'`` (som i det här fallet infogar ett frågetecken i stället för det okodbara tecknet), finns det också ``'xmlcharrefreplace'`` (infogar en XML-teckenreferens), ``backslashreplace`` (infogar en ``uNNNN`` escapesequence) och ``namereplace`` (infogar en ``N{...}`` escapesequence).",
+    "proposal": "Parametern *errors* är densamma som parametern i metoden :meth:`~bytes.decode` men stöder några fler möjliga hanteringar. Förutom ``'strict'``, ``'ignore'`` och ``'replace'`` (som i det här fallet infogar ett frågetecken i stället för det okodbara tecknet), finns det också ``'xmlcharrefreplace'`` (infogar en XML-teckenreferens), ``backslashreplace`` (infogar en ``uNNNN`` maskeringssekvens) och ``namereplace`` (infogar en ``N{...}`` maskeringssekvens).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:7250dfd35965220447e941fc85d7dbb6:l:sv",
+    "source": "The following example shows the different results::",
+    "previous": "Följande exempel visar de olika resultaten::",
+    "proposal": "Följande exempel visar de olika resultaten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:cddf73fdad74042ef496f49441eaddac:l:sv",
+    "source": ">>> u = chr(40960) + 'abcd' + chr(1972)\n>>> u.encode('utf-8')\nb'\\xea\\x80\\x80abcd\\xde\\xb4'\n>>> u.encode('ascii')\nTraceback (most recent call last):\n    ...\nUnicodeEncodeError: 'ascii' codec can't encode character '\\ua000' in\n  position 0: ordinal not in range(128)\n>>> u.encode('ascii', 'ignore')\nb'abcd'\n>>> u.encode('ascii', 'replace')\nb'?abcd?'\n>>> u.encode('ascii', 'xmlcharrefreplace')\nb'&#40960;abcd&#1972;'\n>>> u.encode('ascii', 'backslashreplace')\nb'\\\\ua000abcd\\\\u07b4'\n>>> u.encode('ascii', 'namereplace')\nb'\\\\N{YI SYLLABLE IT}abcd\\\\u07b4'",
+    "previous": ">>> u = chr(40960) + 'abcd' + chr(1972)\n>>> u.encode('utf-8')\nb'\\xea\\x80\\x80abcd\\xde\\xb4'\n>>> u.encode('ascii')\nTraceback (most recent call last):\n    ...\nUnicodeEncodeError: 'ascii' codec can't encode character '\\ua000' in\n  position 0: ordinal not in range(128)\n>>> u.encode('ascii', 'ignore')\nb'abcd'\n>>> u.encode('ascii', 'replace')\nb'?abcd?'\n>>> u.encode('ascii', 'xmlcharrefreplace')\nb'&#40960;abcd&#1972;'\n>>> u.encode('ascii', 'backslashreplace')\nb'\\\\ua000abcd\\\\u07b4'\n>>> u.encode('ascii', 'namereplace')\nb'\\\\N{YI SYLLABLE IT}abcd\\\\u07b4'",
+    "proposal": ">>> u = chr(40960) + 'abcd' + chr(1972)\n>>> u.encode('utf-8')\nb'\\xea\\x80\\x80abcd\\xde\\xb4'\n>>> u.encode('ascii')\nTraceback (most recent call last):\n    ...\nUnicodeEncodeError: 'ascii' codec can't encode character '\\ua000' in\n  position 0: ordinal not in range(128)\n>>> u.encode('ascii', 'ignore')\nb'abcd'\n>>> u.encode('ascii', 'replace')\nb'?abcd?'\n>>> u.encode('ascii', 'xmlcharrefreplace')\nb'&#40960;abcd&#1972;'\n>>> u.encode('ascii', 'backslashreplace')\nb'\\\\ua000abcd\\\\u07b4'\n>>> u.encode('ascii', 'namereplace')\nb'\\\\N{YI SYLLABLE IT}abcd\\\\u07b4'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:7b0cd46e9a9c1af5181110a1776b4748:l:sv",
+    "source": "Unicode Literals in Python Source Code",
+    "previous": "Unicode-bokstäver i Python-källkod",
+    "proposal": "Unicode-litteraler i Python-källkod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:a483b0a43724b9e9c8f405fadda2c7c5:l:sv",
+    "source": "In Python source code, specific Unicode code points can be written using the ``\\u`` escape sequence, which is followed by four hex digits giving the code point.  The ``\\U`` escape sequence is similar, but expects eight hex digits, not four::",
+    "previous": "I Python-källkod kan specifika Unicode-kodpunkter skrivas med hjälp av escape-sekvensen ``u``, som följs av fyra hexadecimaler som anger kodpunkten.  Escapesequencen ``U`` är liknande, men förväntar sig åtta hexadecimaler, inte fyra::",
+    "proposal": "I Python-källkod kan specifika Unicode-kodpunkter skrivas med hjälp av escape-sekvensen ``u``, som följs av fyra hexadecimaler som anger kodpunkten.  Escapesequencen ``U`` är liknande, men förväntar sig åtta hexadecimaler, inte fyra::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:eabe747d17a1706eb5b647fc9f335cf6:l:sv",
+    "source": "Using escape sequences for code points greater than 127 is fine in small doses, but becomes an annoyance if you're using many accented characters, as you would in a program with messages in French or some other accent-using language.  You can also assemble strings using the :func:`chr` built-in function, but this is even more tedious.",
+    "previous": "Att använda escape-sekvenser för kodpunkter större än 127 är bra i små doser, men blir ett irritationsmoment om du använder många tecken med accent, som i ett program med meddelanden på franska eller något annat språk med accent.  Du kan också sätta ihop strängar med hjälp av den inbyggda funktionen :func:`chr`, men det är ännu mer omständligt.",
+    "proposal": "Att använda escape-sekvenser för kodpunkter större än 127 är bra i små doser, men blir ett irritationsmoment om du använder många tecken med accent, som i ett program med meddelanden på franska eller något annat språk med accent.  Du kan också sätta ihop strängar med hjälp av den inbyggda funktionen :func:`chr`, men det är ännu mer omständligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:f3951d26b0cb982aabcf548a82d68898:l:sv",
+    "source": "Ideally, you'd want to be able to write literals in your language's natural encoding.  You could then edit Python source code with your favorite editor which would display the accented characters naturally, and have the right characters used at runtime.",
+    "previous": "Helst skulle du vilja kunna skriva litteraler i ditt språks naturliga kodning.  Du kan sedan redigera Python-källkod med din favoritredigerare som visar de accentuerade tecknen naturligt och har rätt tecken som används vid körning.",
+    "proposal": "Helst vill du kunna skriva litteraler i ditt språks naturliga kodning. Då kan du redigera Python-källkod i din vanliga editor, som visar accenttecknen naturligt, och rätt tecken används vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:af72bc44a55ec8a5667076652baace44:l:sv",
+    "source": "Python supports writing source code in UTF-8 by default, but you can use almost any encoding if you declare the encoding being used.  This is done by including a special comment as either the first or second line of the source file::",
+    "previous": "Python stöder som standard skrivning av källkod i UTF-8, men du kan använda nästan vilken kodning som helst om du deklarerar den kodning som används.  Detta görs genom att inkludera en speciell kommentar som antingen den första eller andra raden i källfilen::",
+    "proposal": "Python stöder som standard skrivning av källkod i UTF-8, men du kan använda nästan vilken kodning som helst om du deklarerar den kodning som används.  Detta görs genom att inkludera en speciell kommentar som antingen den första eller andra raden i källfilen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:841849ff24f761dad791bb402e5b3308:l:sv",
+    "source": "#!/usr/bin/env python\n# -*- coding: latin-1 -*-\n\nu = 'abcdé'\nprint(ord(u[-1]))",
+    "previous": "#!/usr/bin/env python\n# -*- kodning: latin-1 -*-\n\nu = 'abcdé'\nprint(ord(u[-1]))",
+    "proposal": "#!/usr/bin/env python\n# -*- coding: latin-1 -*-\n\nu = 'abcdé'\nprint(ord(u[-1]))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:b5f059b75c22ef82cb307bcdadff38fb:l:sv",
+    "source": "The syntax is inspired by Emacs's notation for specifying variables local to a file.  Emacs supports many different variables, but Python only supports 'coding'.  The ``-*-`` symbols indicate to Emacs that the comment is special; they have no significance to Python but are a convention.  Python looks for ``coding: name`` or ``coding=name`` in the comment.",
+    "previous": "Syntaxen är inspirerad av Emacs notation för att ange variabler som är lokala i en fil.  Emacs stöder många olika variabler, men Python stöder bara 'coding'.  Symbolerna ``\\-*-`` anger för Emacs att kommentaren är speciell; de har ingen betydelse för Python utan är en konvention.  Python letar efter ``coding: name`` eller ``coding=name`` i kommentaren.",
+    "proposal": "Syntaxen är inspirerad av Emacs notation för att ange variabler som är lokala i en fil.  Emacs stöder många olika variabler, men Python stöder bara 'coding'.  Symbolerna ``-*-`` anger för Emacs att kommentaren är speciell; de har ingen betydelse för Python utan är en konvention.  Python letar efter ``coding: name`` eller ``coding=name`` i kommentaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:c7fb5c5f7e1f3c0d1196f63b2824e145:l:sv",
+    "source": "If you don't include such a comment, the default encoding used will be UTF-8 as already mentioned.  See also :pep:`263` for more information.",
+    "previous": "Om du inte inkluderar en sådan kommentar kommer standardkodningen som används att vara UTF-8 som redan nämnts.  Se även :pep:`263` för mer information.",
+    "proposal": "Om du inte inkluderar en sådan kommentar kommer standardkodningen som används att vara UTF-8 som redan nämnts.  Se även :pep:`263` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:e4886f37eda5c05c4e1ea5be0e844f27:l:sv",
+    "source": "Unicode Properties",
+    "previous": "Unicode-egenskaper",
+    "proposal": "Unicode-egenskaper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:806bcec08c40cbc18fdbb6c4f1321587:l:sv",
+    "source": "The Unicode specification includes a database of information about code points.  For each defined code point, the information includes the character's name, its category, the numeric value if applicable (for characters representing numeric concepts such as the Roman numerals, fractions such as one-third and four-fifths, etc.).  There are also display-related properties, such as how to use the code point in bidirectional text.",
+    "previous": "Unicode-specifikationen innehåller en databas med information om kodpunkter.  För varje definierad kodpunkt innehåller informationen tecknets namn, dess kategori, det numeriska värdet om tillämpligt (för tecken som representerar numeriska begrepp som romerska siffror, bråk som en tredjedel och fyra femtedelar etc.)  Det finns också visningsrelaterade egenskaper, t.ex. hur kodpunkten ska användas i dubbelriktad text.",
+    "proposal": "Unicode-specifikationen innehåller en databas med information om kodpunkter.  För varje definierad kodpunkt innehåller informationen tecknets namn, dess kategori, det numeriska värdet om tillämpligt (för tecken som representerar numeriska begrepp som romerska siffror, bråk som en tredjedel och fyra femtedelar etc.)  Det finns också visningsrelaterade egenskaper, t.ex. hur kodpunkten ska användas i dubbelriktad text.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:e4eab4195847a795d4d3a71c4e5091af:l:sv",
+    "source": "The following program displays some information about several characters, and prints the numeric value of one particular character::",
+    "previous": "Följande program visar lite information om flera tecken och skriver ut det numeriska värdet för ett visst tecken::",
+    "proposal": "Följande program visar lite information om flera tecken och skriver ut det numeriska värdet för ett visst tecken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:9f5672a27722c1ddb8c29e63d27cc63a:l:sv",
+    "source": "import unicodedata\n\nu = chr(233) + chr(0x0bf2) + chr(3972) + chr(6000) + chr(13231)\n\nfor i, c in enumerate(u):\n    print(i, '%04x' % ord(c), unicodedata.category(c), end=\" \")\n    print(unicodedata.name(c))\n\n# Get numeric value of second character\nprint(unicodedata.numeric(u[1]))",
+    "previous": "import unicodedata\n\nu = chr(233) + chr(0x0bf2) + chr(3972) + chr(6000) + chr(13231)\n\nfor i, c in enumerate(u):\n    print(i, '%04x' % ord(c), unicodedata.category(c), end=\" \")\n    print(unicodedata.name(c))\n\n# Get numeric value of second character\nprint(unicodedata.numeric(u[1]))",
+    "proposal": "import unicodedata\n\nu = chr(233) + chr(0x0bf2) + chr(3972) + chr(6000) + chr(13231)\n\nfor i, c in enumerate(u):\n    print(i, '%04x' % ord(c), unicodedata.category(c), end=\" \")\n    print(unicodedata.name(c))\n\n# Get numeric value of second character\nprint(unicodedata.numeric(u[1]))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:a03b8f5d35dbe8997a1686787e800fe5:l:sv",
+    "source": "When run, this prints:",
+    "previous": "När det körs skrivs det ut:",
+    "proposal": "När det körs skrivs det ut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:702820a17bdae6f1f0edf424d06d619f:l:sv",
+    "source": "0 00e9 Ll LATIN SMALL LETTER E WITH ACUTE\n1 0bf2 No TAMIL NUMBER ONE THOUSAND\n2 0f84 Mn TIBETAN MARK HALANTA\n3 1770 Lo TAGBANWA LETTER SA\n4 33af So SQUARE RAD OVER S SQUARED\n1000.0",
+    "previous": "0 00e9 Ll LATINSKA SMÅ BOKSTÄVER E MED ACUTE\n1 0bf2 No TAMIL NUMBER ETT TUSEN\n2 0f84 Mn TIBETAN MARK HALANTA\n3 1770 Lo TAGBANWA LETTER SA\n4 33af So SQUARE RAD OVER S SQUARED\n1000.0",
+    "proposal": "0 00e9 Ll LATIN SMALL LETTER E WITH ACUTE\n1 0bf2 No TAMIL NUMBER ONE THOUSAND\n2 0f84 Mn TIBETAN MARK HALANTA\n3 1770 Lo TAGBANWA LETTER SA\n4 33af So SQUARE RAD OVER S SQUARED\n1000.0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:fd04120c7ca0c1018909a147c5a03ac0:l:sv",
+    "source": "The category codes are abbreviations describing the nature of the character. These are grouped into categories such as \"Letter\", \"Number\", \"Punctuation\", or \"Symbol\", which in turn are broken up into subcategories.  To take the codes from the above output, ``'Ll'`` means 'Letter, lowercase', ``'No'`` means \"Number, other\", ``'Mn'`` is \"Mark, nonspacing\", and ``'So'`` is \"Symbol, other\".  See `the General Category Values section of the Unicode Character Database documentation <https://www.unicode.org/reports/tr44/#General_Category_Values>`_ for a list of category codes.",
+    "previous": "Kategorikoderna är förkortningar som beskriver karaktären på tecknet. De grupperas i kategorier som \"Letter\", \"Number\", \"Punctuation\" eller \"Symbol\", som i sin tur delas upp i underkategorier.  För att ta koderna från ovanstående utdata betyder ``'Ll'`` \"Letter, lowercase\", ``'No'`` betyder \"Number, other\", ``'Mn'`` är \"Mark, nonspacing\" och ``'So'`` är \"Symbol, other\".  Se avsnittet `General Category Values i dokumentationen för Unicode Character Database <https://www.unicode.org/reports/tr44/#General_Category_Values>`_ för en lista över kategorikoder.",
+    "proposal": "Kategorikoderna är förkortningar som beskriver karaktären på tecknet. De grupperas i kategorier som \"Letter\", \"Number\", \"Punctuation\" eller \"Symbol\", som i sin tur delas upp i underkategorier.  För att ta koderna från ovanstående utdata betyder ``'Ll'`` \"Letter, lowercase\", ``'No'`` betyder \"Number, other\", ``'Mn'`` är \"Mark, nonspacing\" och ``'So'`` är \"Symbol, other\".  Se avsnittet `General Category Values i dokumentationen för Unicode Character Database <https://www.unicode.org/reports/tr44/#General_Category_Values>`_ för en lista över kategorikoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:b8abd4a5b2a40cb2c7c8c078efc064f4:l:sv",
+    "source": "Comparing Strings",
+    "previous": "Jämförelse av strängar",
+    "proposal": "Jämförelse av strängar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:db3b85f79a4f30f3c6843b1f9d5a4ecf:l:sv",
+    "source": "Unicode adds some complication to comparing strings, because the same set of characters can be represented by different sequences of code points.  For example, a letter like 'ê' can be represented as a single code point U+00EA, or as U+0065 U+0302, which is the code point for 'e' followed by a code point for 'COMBINING CIRCUMFLEX ACCENT'.  These will produce the same output when printed, but one is a string of length 1 and the other is of length 2.",
+    "previous": "Unicode gör det lite svårare att jämföra strängar eftersom samma uppsättning tecken kan representeras av olika sekvenser av kodpunkter.  Till exempel kan en bokstav som \"ê\" representeras som en enda kodpunkt U+00EA, eller som U+0065 U+0302, vilket är kodpunkten för \"e\" följt av en kodpunkt för \"COMBINING CIRCUMFLEX ACCENT\".  Dessa ger samma resultat när de skrivs ut, men den ena är en sträng med längd 1 och den andra har längd 2.",
+    "proposal": "Unicode gör det lite svårare att jämföra strängar eftersom samma uppsättning tecken kan representeras av olika sekvenser av kodpunkter.  Till exempel kan en bokstav som \"ê\" representeras som en enda kodpunkt U+00EA, eller som U+0065 U+0302, vilket är kodpunkten för \"e\" följt av en kodpunkt för \"COMBINING CIRCUMFLEX ACCENT\".  Dessa ger samma resultat när de skrivs ut, men den ena är en sträng med längd 1 och den andra har längd 2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:553aec62fe9c1b83f303ffbd1e406c3c:l:sv",
+    "source": "One tool for a case-insensitive comparison is the :meth:`~str.casefold` string method that converts a string to a case-insensitive form following an algorithm described by the Unicode Standard.  This algorithm has special handling for characters such as the German letter 'ß' (code point U+00DF), which becomes the pair of lowercase letters 'ss'.",
+    "previous": "Ett verktyg för en jämförelse som inte tar hänsyn till versaler är strängmetoden :meth:`~str.casefold` som omvandlar en sträng till en form som inte tar hänsyn till versaler enligt en algoritm som beskrivs i Unicode-standarden.  Denna algoritm har särskild hantering för tecken som den tyska bokstaven \"ß\" (kodpunkt U+00DF), som blir ett par gemena bokstäver \"ss\".",
+    "proposal": "Ett verktyg för en jämförelse som inte tar hänsyn till versaler är strängmetoden :meth:`~str.casefold` som omvandlar en sträng till en form som inte tar hänsyn till versaler enligt en algoritm som beskrivs i Unicode-standarden.  Denna algoritm har särskild hantering för tecken som den tyska bokstaven \"ß\" (kodpunkt U+00DF), som blir ett par gemena bokstäver \"ss\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:30373e7c549610bab71542138dd29aec:l:sv",
+    "source": "A second tool is the :mod:`unicodedata` module's :func:`~unicodedata.normalize` function that converts strings to one of several normal forms, where letters followed by a combining character are replaced with single characters.  :func:`~unicodedata.normalize` can be used to perform string comparisons that won't falsely report inequality if two strings use combining characters differently:",
+    "previous": "Ett annat verktyg är :mod:`unicodedata`\\-modulens funktion :func:`~unicodedata.normalize` som omvandlar strängar till en av flera normalformer, där bokstäver som följs av ett kombinationstecken ersätts med enstaka tecken. :func:`~unicodedata.normalize` kan användas för att utföra strängjämförelser som inte felaktigt rapporterar ojämlikhet om två strängar använder kombinationstecken på olika sätt:",
+    "proposal": "Ett annat verktyg är :mod:`unicodedata`\\-modulens funktion :func:`~unicodedata.normalize` som omvandlar strängar till en av flera normalformer, där bokstäver som följs av ett kombinationstecken ersätts med enstaka tecken. :func:`~unicodedata.normalize` kan användas för att utföra strängjämförelser som inte felaktigt rapporterar ojämlikhet om två strängar använder kombinationstecken på olika sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:6a86e29ffaf8a1e466225ea64be578ab:l:sv",
+    "source": "import unicodedata\n\ndef compare_strs(s1, s2):\n    def NFD(s):\n        return unicodedata.normalize('NFD', s)\n\n    return NFD(s1) == NFD(s2)\n\nsingle_char = 'ê'\nmultiple_chars = '\\N{LATIN SMALL LETTER E}\\N{COMBINING CIRCUMFLEX ACCENT}'\nprint('length of first string=', len(single_char))\nprint('length of second string=', len(multiple_chars))\nprint(compare_strs(single_char, multiple_chars))",
+    "previous": "import unicodedata\n\ndef compare_strs(s1, s2):\n    def NFD(s):\n        return unicodedata.normalize('NFD', s)\n\n    return NFD(s1) == NFD(s2)\n\nsingle_char = 'ê'\nmultiple_chars = '\\N{LATIN SMALL LETTER E}\\N{COMBINING CIRCUMFLEX ACCENT}'\nprint('length of first string=', len(single_char))\nprint('length of second string=', len(multiple_chars))\nprint(compare_strs(single_char, multiple_chars))",
+    "proposal": "import unicodedata\n\ndef compare_strs(s1, s2):\n    def NFD(s):\n        return unicodedata.normalize('NFD', s)\n\n    return NFD(s1) == NFD(s2)\n\nsingle_char = 'ê'\nmultiple_chars = '\\N{LATIN SMALL LETTER E}\\N{COMBINING CIRCUMFLEX ACCENT}'\nprint('length of first string=', len(single_char))\nprint('length of second string=', len(multiple_chars))\nprint(compare_strs(single_char, multiple_chars))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:6947e67d30efe504bc11845d9afb101a:l:sv",
+    "source": "When run, this outputs:",
+    "previous": "När den körs matas den ut:",
+    "proposal": "När programmet körs skrivs följande ut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:27fd614ca12fb3ea057033b6ad5580ed:l:sv",
+    "source": "$ python compare-strs.py\nlength of first string= 1\nlength of second string= 2\nTrue",
+    "previous": "$ python jämför-strängar.py\nlängd på första strängen= 1\nlängd på andra strängen= 2\nSant",
+    "proposal": "$ python compare-strs.py\nlength of first string= 1\nlength of second string= 2\nTrue",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:d3d3c31550028e9fc7133b6450530614:l:sv",
+    "source": "The first argument to the :func:`~unicodedata.normalize` function is a string giving the desired normalization form, which can be one of 'NFC', 'NFKC', 'NFD', and 'NFKD'.",
+    "previous": "Det första argumentet till funktionen :func:`~unicodedata.normalize` är en sträng som anger den önskade normaliseringsformen, som kan vara en av 'NFC', 'NFKC', 'NFD' och 'NFKD'.",
+    "proposal": "Det första argumentet till funktionen :func:`~unicodedata.normalize` är en sträng som anger den önskade normaliseringsformen, som kan vara en av 'NFC', 'NFKC', 'NFD' och 'NFKD'.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:059c3662651883447ed3ab7881fd73c1:l:sv",
+    "source": "The Unicode Standard also specifies how to do caseless comparisons::",
+    "previous": "Unicode-standarden anger också hur man gör jämförelser utan versaler::",
+    "proposal": "Unicode-standarden anger också hur man jämför strängar utan hänsyn till skiftläge::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:9290cd10e470d6268892ed1aeb6a84d5:l:sv",
+    "source": "import unicodedata\n\ndef compare_caseless(s1, s2):\n    def NFD(s):\n        return unicodedata.normalize('NFD', s)\n\n    return NFD(NFD(s1).casefold()) == NFD(NFD(s2).casefold())\n\n# Example usage\nsingle_char = 'ê'\nmultiple_chars = '\\N{LATIN CAPITAL LETTER E}\\N{COMBINING CIRCUMFLEX ACCENT}'\n\nprint(compare_caseless(single_char, multiple_chars))",
+    "previous": "import unicodedata\n\ndef compare_caseless(s1, s2):\n    def NFD(s):\n        return unicodedata.normalize('NFD', s)\n\n    return NFD(NFD(s1).casefold()) == NFD(NFD(s2).casefold())\n\n# Example usage\nsingle_char = 'ê'\nmultiple_chars = '\\N{LATIN CAPITAL LETTER E}\\N{COMBINING CIRCUMFLEX ACCENT}'\n\nprint(compare_caseless(single_char, multiple_chars))",
+    "proposal": "import unicodedata\n\ndef compare_caseless(s1, s2):\n    def NFD(s):\n        return unicodedata.normalize('NFD', s)\n\n    return NFD(NFD(s1).casefold()) == NFD(NFD(s2).casefold())\n\n# Example usage\nsingle_char = 'ê'\nmultiple_chars = '\\N{LATIN CAPITAL LETTER E}\\N{COMBINING CIRCUMFLEX ACCENT}'\n\nprint(compare_caseless(single_char, multiple_chars))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:94f8387b46770979b16f02c5ac4066d9:l:sv",
+    "source": "This will print ``True``.  (Why is :func:`!NFD` invoked twice?  Because there are a few characters that make :meth:`~str.casefold` return a non-normalized string, so the result needs to be normalized again. See section 3.13 of the Unicode Standard for a discussion and an example.)",
+    "previous": "Detta kommer att skriva ut ``True``.  (Varför anropas :func:`!NFD` två gånger?  För att det finns några tecken som gör att :meth:`~str.casefold` returnerar en icke-normaliserad sträng, så resultatet måste normaliseras igen. Se avsnitt 3.13 i Unicode-standarden för en diskussion och ett exempel)",
+    "proposal": "Detta kommer att skriva ut ``True``.  (Varför anropas :func:`!NFD` två gånger?  För att det finns några tecken som gör att :meth:`~str.casefold` returnerar en icke-normaliserad sträng, så resultatet måste normaliseras igen. Se avsnitt 3.13 i Unicode-standarden för en diskussion och ett exempel.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:38073f017ff217d6f26ea58bee81592e:l:sv",
+    "source": "Unicode Regular Expressions",
+    "previous": "Reguljära uttryck i Unicode",
+    "proposal": "Reguljära uttryck i Unicode",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:cdeec04d1f33e154fcae8fcad95b4981:l:sv",
+    "source": "The regular expressions supported by the :mod:`re` module can be provided either as bytes or strings.  Some of the special character sequences such as ``\\d`` and ``\\w`` have different meanings depending on whether the pattern is supplied as bytes or a string.  For example, ``\\d`` will match the characters ``[0-9]`` in bytes but in strings will match any character that's in the ``'Nd'`` category.",
+    "previous": "De reguljära uttryck som stöds av modulen :mod:`re` kan anges antingen som bytes eller strängar.  Vissa av specialteckensekvenserna, t.ex. ``d`` och ``w``, har olika betydelse beroende på om mönstret anges som bytes eller strängar.  Till exempel kommer ``d`` att matcha tecknen ``[0-9]`` i byte men i strängar kommer det att matcha alla tecken som är i kategorin ``'Nd'``.",
+    "proposal": "De reguljära uttryck som stöds av modulen :mod:`re` kan anges antingen som bytes eller strängar.  Vissa av specialteckensekvenserna, t.ex. ``d`` och ``w``, har olika betydelse beroende på om mönstret anges som bytes eller strängar.  Till exempel kommer ``d`` att matcha tecknen ``[0-9]`` i byte men i strängar kommer det att matcha alla tecken som är i kategorin ``'Nd'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:eb55ea0a7d41bf5324348ae15cbba995:l:sv",
+    "source": "The string in this example has the number 57 written in both Thai and Arabic numerals::",
+    "previous": "Strängen i det här exemplet har numret 57 skrivet med både thailändska och arabiska siffror::",
+    "proposal": "Strängen i det här exemplet har numret 57 skrivet med både thailändska och arabiska siffror::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
