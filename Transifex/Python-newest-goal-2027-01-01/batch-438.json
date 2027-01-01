@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:25a38fb940aee8fb3b9dc07f32137e69:l:sv",
+    "source": "import argparse\nprint(argparse.__file__)",
+    "previous": "import argparse\nprint(argparse.__file__)",
+    "proposal": "import argparse\nprint(argparse.__file__)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:32827f9e2d1f5b9ca361ff48d0aca6f9:l:sv",
+    "source": "Custom type converters",
+    "previous": "Anpassade typomvandlare",
+    "proposal": "Anpassade typomvandlare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:209cab91096c9749fc20b0d80a5d1042:l:sv",
+    "source": "The :mod:`argparse` module allows you to specify custom type converters for your command-line arguments. This allows you to modify user input before it's stored in the :class:`argparse.Namespace`. This can be useful when you need to pre-process the input before it is used in your program.",
+    "previous": "Med modulen :mod:`argparse` kan du ange anpassade typkonverterare för dina kommandoradsargument. Detta gör att du kan modifiera användarinmatning innan den lagras i :class:`argparse.Namespace`. Detta kan vara användbart när du behöver förbehandla inmatningen innan den används i ditt program.",
+    "proposal": "Med modulen :mod:`argparse` kan du ange anpassade typkonverterare för dina kommandoradsargument. Detta gör att du kan modifiera användarinmatning innan den lagras i :class:`argparse.Namespace`. Detta kan vara användbart när du behöver förbehandla inmatningen innan den används i ditt program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:3d1f29dd353dd42acdaa36f796fe5e9c:l:sv",
+    "source": "For example, let's say you want to handle arguments with different prefixes and process them accordingly::",
+    "previous": "Låt oss till exempel säga att du vill hantera argument med olika prefix och bearbeta dem i enlighet med detta::",
+    "proposal": "Låt oss till exempel säga att du vill hantera argument med olika prefix och bearbeta dem i enlighet med detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:d4f8de2df8fbb0948fc7fd20619036b7:l:sv",
+    "source": "$ python prog.py -a value1 +a value2\nNamespace(a=[('-', 'value1'), ('+', 'value2')])",
+    "previous": "$ python prog.py -a värde1 +a värde2\nNamespace(a=[('-', 'värde1'), ('+', 'värde2')])",
+    "proposal": "$ python prog.py -a value1 +a value2\nNamespace(a=[('-', 'value1'), ('+', 'value2')])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:b0fd5f20ccdef5ecfa16a560093a0638:l:sv",
+    "source": "In this example, we:",
+    "previous": "I detta exempel har vi:",
+    "proposal": "I detta exempel har vi:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:b615ae25d29cba53df1706dd9e70c789:l:sv",
+    "source": "Created a parser with custom prefix characters using the ``prefix_chars`` parameter.",
+    "previous": "Skapade en parser med anpassade prefixtecken med hjälp av parametern ``prefix_chars``.",
+    "proposal": "Skapade en parser med anpassade prefixtecken med hjälp av parametern ``prefix_chars``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:c86a1c334429f712dff7dac371c877d9:l:sv",
+    "source": "Defined two arguments, ``-a`` and ``+a``, which used the ``type`` parameter to create custom type converters to store the value in a tuple with the prefix.",
+    "previous": "Definierade två argument, ``\\-a`` och ``+a``, som använde parametern ``type`` för att skapa anpassade typomvandlare för att lagra värdet i en tupel med prefixet.",
+    "proposal": "Definierade två argument, ``\\-a`` och ``+a``, som använde parametern ``type`` för att skapa anpassade typomvandlare för att lagra värdet i en tupel med prefixet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:e5ad766d310f9789834e61383e256292:l:sv",
+    "source": "Without the custom type converters, the arguments would have treated the ``-a`` and ``+a`` as the same argument, which would have been undesirable. By using custom type converters, we were able to differentiate between the two arguments.",
+    "previous": "Utan de anpassade typkonverterarna skulle argumenten ha behandlat ``\\-a`` och ``+a`` som samma argument, vilket inte skulle ha varit önskvärt. Genom att använda anpassade typkonverterare kunde vi skilja mellan de två argumenten.",
+    "proposal": "Utan de anpassade typomvandlarna skulle ``-a`` och ``+a`` ha behandlats som samma argument, vilket vi vill undvika. Med typomvandlarna kunde vi skilja mellan dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:a558d9fa821435686c976e590ab8b497:l:sv",
+    "source": "Conclusion",
+    "previous": "Slutsats",
+    "proposal": "Slutsats",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse:s:43426166cf6f27aa2ae1f50ca373e34b:l:sv",
+    "source": "The :mod:`argparse` module offers a lot more than shown here. Its docs are quite detailed and thorough, and full of examples. Having gone through this tutorial, you should easily digest them without feeling overwhelmed.",
+    "previous": "Modulen :mod:`argparse` erbjuder mycket mer än vad som visas här. Dess dokument är ganska detaljerade och grundliga och fulla av exempel. Efter att ha gått igenom den här handledningen bör du lätt kunna tillgodogöra dig dem utan att känna dig överväldigad.",
+    "proposal": "Modulen :mod:`argparse` erbjuder mycket mer än det som visas här. Dokumentationen är utförlig och full av exempel. Efter den här handledningen bör du kunna tillgodogöra dig den utan större svårigheter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--asyncio:s:89d7b2a63d4acca00146c1caba5d2fe4:l:sv",
+    "source": "Coroutines",
+    "previous": "Coroutines",
+    "proposal": "Korutiner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--asyncio:s:318df06d47f5a832f1676156344dcb38:l:sv",
+    "source": "Futures",
+    "previous": "Terminskontrakt",
+    "proposal": "Futures",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--asyncio:s:48be7288e44642e121e435901bcf351c:l:sv",
+    "source": "Tasks",
+    "previous": "Uppgifter",
+    "proposal": "Uppgifter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--asyncio:s:1300f86974cafc2d65eb1f082a26bdf1:l:sv",
+    "source": "Summary",
+    "previous": "Sammanfattning",
+    "proposal": "Sammanfattning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--clinic:s:956e741007bfeb7ccd9d4caad88251ca:l:sv",
+    "source": "Argument Clinic How-To",
+    "previous": "Argumentsklinik - Hur man gör",
+    "proposal": "Handledning för Argument Clinic",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--clinic:s:89288c0b2c601f947ecfd1e0a7817d2c:l:sv",
+    "source": "The Argument Clinic How-TO has been moved to the `Python Developer's Guide <https://devguide.python.org/development-tools/clinic/>`__.",
+    "previous": "Argument Clinic How-TO har flyttats till `Python Developer's Guide <https://devguide.python.org/development-tools/clinic/>`__.",
+    "proposal": "Handledningen för Argument Clinic har flyttats till `Python Developer's Guide <https://devguide.python.org/development-tools/clinic/>`__.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--cporting:s:8ffb3e5e81741893c06682c4a10dccda:l:sv",
+    "source": "We recommend the following resources for porting extension modules to Python 3:",
+    "previous": "Vi rekommenderar följande resurser för portning av tilläggsmoduler till Python 3:",
+    "proposal": "Vi rekommenderar följande resurser för portning av tilläggsmoduler till Python 3:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--cporting:s:81c4b19496f440ee784167686c9a1761:l:sv",
+    "source": "The `Migrating C extensions`_ chapter from *Supporting Python 3: An in-depth guide*, a book on moving from Python 2 to Python 3 in general, guides the reader through porting an extension module.",
+    "previous": "Kapitlet `Migrating C extensions`_ från *Supporting Python 3: An in-depth guide*, en bok om att gå från Python 2 till Python 3 i allmänhet, guidar läsaren genom att portera en tilläggsmodul.",
+    "proposal": "Kapitlet `Migrating C extensions`_ från *Supporting Python 3: An in-depth guide*, en bok om att gå från Python 2 till Python 3 i allmänhet, guidar läsaren genom att portera en tilläggsmodul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--cporting:s:d79d31cdf3d0af32c7e9b2e0b9198db4:l:sv",
+    "source": "The `Porting guide`_ from the *py3c* project provides opinionated suggestions with supporting code.",
+    "previous": "I `Porting guide`_ från *py3c*-projektet finns välgrundade förslag med stödjande kod.",
+    "proposal": "I `Porting guide`_ från *py3c*-projektet finns välgrundade förslag med stödjande kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

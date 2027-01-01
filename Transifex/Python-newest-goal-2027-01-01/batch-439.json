@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--cporting:s:f7a201e30968fd1efb331d405574060c:l:sv",
+    "source": ":ref:`Recommended third party tools <c-api-tools>` offer abstractions over the Python's C API. Extensions generally need to be re-written to use one of them, but the library then handles differences between various Python versions and implementations.",
+    "previous": ":ref:`Recommended third party tools <c-api-tools>` erbjuder abstraktioner över Pythons C API. Tillägg behöver i allmänhet skrivas om för att använda något av dem, men biblioteket hanterar sedan skillnader mellan olika Python-versioner och implementeringar.",
+    "proposal": ":ref:`Rekommenderade tredjepartsverktyg <c-api-tools>` erbjuder abstraktioner ovanpå Pythons C API. Tillägg behöver i allmänhet skrivas om för att använda något av verktygen, men biblioteket hanterar sedan skillnader mellan olika Python-versioner och implementationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:ffc34bbb4b86366fe0a8119928f4d917:l:sv",
+    "source": "Abstract",
+    "previous": "Abstrakt",
+    "proposal": "Sammanfattning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:fb7c1129e0c87a1fb5c770db44aaad2d:l:sv",
+    "source": "This document describes how to use the :mod:`curses` extension module to control text-mode displays.",
+    "previous": "I det här dokumentet beskrivs hur du använder tilläggsmodulen :mod:`curses` för att styra textlägesdisplayer.",
+    "proposal": "I det här dokumentet beskrivs hur du använder tilläggsmodulen :mod:`curses` för att styra textbaserade skärmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:b27d5151a06578ae7d0762488bff5457:l:sv",
+    "source": "What is curses?",
+    "previous": "Vad är curses?",
+    "proposal": "Vad är curses?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:93d7328f6c0d45d00677de0b00576b5c:l:sv",
+    "source": "The curses library supplies a terminal-independent screen-painting and keyboard-handling facility for text-based terminals; such terminals include VT100s, the Linux console, and the simulated terminal provided by various programs.  Display terminals support various control codes to perform common operations such as moving the cursor, scrolling the screen, and erasing areas.  Different terminals use widely differing codes, and often have their own minor quirks.",
+    "previous": "Curses-biblioteket tillhandahåller en terminaloberoende skärmmålnings- och tangentbordshanteringsfunktion för textbaserade terminaler; sådana terminaler inkluderar VT100, Linux-konsolen och den simulerade terminalen som tillhandahålls av olika program.  Displayterminaler stöder olika kontrollkoder för att utföra vanliga åtgärder som att flytta markören, rulla skärmen och radera områden.  Olika terminaler använder vitt skilda koder och har ofta sina egna små egenheter.",
+    "proposal": "Biblioteket curses erbjuder terminaloberoende skärmritning och tangentbordshantering för textbaserade terminaler, till exempel VT100, Linux-konsolen och terminaler som simuleras av olika program. Skärmterminaler stöder olika kontrollkoder för vanliga åtgärder som att flytta markören, rulla skärmen och radera områden. Terminaler använder mycket olika koder och har ofta egna små egenheter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:55155e4be7c9cd1a984be0019be908c7:l:sv",
+    "source": "In a world of graphical displays, one might ask \"why bother\"?  It's true that character-cell display terminals are an obsolete technology, but there are niches in which being able to do fancy things with them are still valuable.  One niche is on small-footprint or embedded Unixes that don't run an X server.  Another is tools such as OS installers and kernel configurators that may have to run before any graphical support is available.",
+    "previous": "I en värld av grafiska skärmar kan man fråga sig \"varför bry sig\"?  Det är sant att terminaler med teckencellsskärm är en föråldrad teknik, men det finns nischer där det fortfarande är värdefullt att kunna göra snygga saker med dem.  En nisch är små eller inbäddade Unix-datorer som inte kör en X-server.  En annan är verktyg som OS-installatörer och kärnkonfiguratorer som kan behöva köras innan något grafiskt stöd finns tillgängligt.",
+    "proposal": "I en värld av grafiska skärmar kan man fråga sig varför man ska bry sig. Terminaler som visar teckenceller är visserligen en föråldrad teknik, men i vissa sammanhang är det fortfarande värdefullt att kunna göra mer avancerade saker med dem. Ett sådant sammanhang är små eller inbäddade Unix-system som inte kör en X-server. Ett annat är verktyg som operativsystemens installationsprogram och kärnkonfigurationsverktyg, som kan behöva köras innan grafiskt stöd finns tillgängligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:a9127cd5250de225014c39615ff2dde0:l:sv",
+    "source": "The curses library provides fairly basic functionality, providing the programmer with an abstraction of a display containing multiple non-overlapping windows of text.  The contents of a window can be changed in various ways---adding text, erasing it, changing its appearance---and the curses library will figure out what control codes need to be sent to the terminal to produce the right output.  curses doesn't provide many user-interface concepts such as buttons, checkboxes, or dialogs; if you need such features, consider a user interface library such as :pypi:`Urwid`.",
+    "previous": "Curses-biblioteket har ganska grundläggande funktioner och ger programmeraren en abstraktion av en bildskärm som innehåller flera icke överlappande textfönster.  Innehållet i ett fönster kan ändras på olika sätt - lägga till text, radera den, ändra dess utseende - och curses-biblioteket räknar ut vilka kontrollkoder som behöver skickas till terminalen för att producera rätt utdata. curses tillhandahåller inte många användargränssnittskoncept som knappar, kryssrutor eller dialogrutor; om du behöver sådana funktioner, överväg ett användargränssnittsbibliotek som :pypi:`Urwid`.",
+    "proposal": "Curses-biblioteket har ganska grundläggande funktioner och ger programmeraren en abstraktion av en bildskärm som innehåller flera icke överlappande textfönster.  Innehållet i ett fönster kan ändras på olika sätt - lägga till text, radera den, ändra dess utseende - och curses-biblioteket räknar ut vilka kontrollkoder som behöver skickas till terminalen för att producera rätt utdata. curses tillhandahåller inte många användargränssnittskoncept som knappar, kryssrutor eller dialogrutor; om du behöver sådana funktioner, överväg ett användargränssnittsbibliotek som :pypi:`Urwid`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:f4392e3e334ef4050e9d5cd57df8a164:l:sv",
+    "source": "The curses library was originally written for BSD Unix; the later System V versions of Unix from AT&T added many enhancements and new functions. BSD curses is no longer maintained, having been replaced by ncurses, which is an open-source implementation of the AT&T interface.  If you're using an open-source Unix such as Linux or FreeBSD, your system almost certainly uses ncurses.  Since most current commercial Unix versions are based on System V code, all the functions described here will probably be available.  The older versions of curses carried by some proprietary Unixes may not support everything, though.",
+    "previous": "Curses-biblioteket skrevs ursprungligen för BSD Unix; de senare System V-versionerna av Unix från AT&T lade till många förbättringar och nya funktioner. BSD curses underhålls inte längre, utan har ersatts av ncurses, som är en implementering av AT&T-gränssnittet med öppen källkod.  Om du använder ett Unix med öppen källkod, som Linux eller FreeBSD, använder ditt system nästan säkert ncurses.  Eftersom de flesta aktuella kommersiella Unix-versioner är baserade på System V-kod, kommer alla funktioner som beskrivs här förmodligen att finnas tillgängliga.  De äldre versionerna av curses som finns i vissa proprietära Unix-system kanske dock inte stöder allt.",
+    "proposal": "Curses-biblioteket skrevs ursprungligen för BSD Unix; de senare System V-versionerna av Unix från AT&T lade till många förbättringar och nya funktioner. BSD curses underhålls inte längre, utan har ersatts av ncurses, som är en implementering av AT&T-gränssnittet med öppen källkod.  Om du använder ett Unix med öppen källkod, som Linux eller FreeBSD, använder ditt system nästan säkert ncurses.  Eftersom de flesta aktuella kommersiella Unix-versioner är baserade på System V-kod, kommer alla funktioner som beskrivs här förmodligen att finnas tillgängliga.  De äldre versionerna av curses som finns i vissa proprietära Unix-system kanske dock inte stöder allt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:b89ec16205b2d15ba56de8b6e89a563c:l:sv",
+    "source": "The Python curses module",
+    "previous": "Python-modulen curses",
+    "proposal": "Python-modulen curses",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:301db098c5ae4c1e762036b7e8f9c88b:l:sv",
+    "source": "The Python module is a fairly simple wrapper over the C functions provided by curses; if you're already familiar with curses programming in C, it's really easy to transfer that knowledge to Python.  The biggest difference is that the Python interface makes things simpler by merging different C functions such as :c:func:`!addstr`, :c:func:`!mvaddstr`, and :c:func:`!mvwaddstr` into a single :meth:`~curses.window.addstr` method.  You'll see this covered in more detail later.",
+    "previous": "Python-modulen är ett ganska enkelt omslag över de C-funktioner som tillhandahålls av curses; om du redan är bekant med curses-programmering i C är det väldigt enkelt att överföra den kunskapen till Python.  Den största skillnaden är att Python-gränssnittet gör saker enklare genom att slå samman olika C-funktioner som :c:func:`!addstr`, :c:func:`!mvaddstr` och :c:func:`!mvwaddstr` till en enda :meth:`~curses.window.addstr`\\-metod.  Du kommer att se detta mer i detalj senare.",
+    "proposal": "Python-modulen är ett ganska enkelt omslag över de C-funktioner som tillhandahålls av curses; om du redan är bekant med curses-programmering i C är det väldigt enkelt att överföra den kunskapen till Python.  Den största skillnaden är att Python-gränssnittet gör saker enklare genom att slå samman olika C-funktioner som :c:func:`!addstr`, :c:func:`!mvaddstr` och :c:func:`!mvwaddstr` till en enda :meth:`~curses.window.addstr`\\-metod.  Du kommer att se detta mer i detalj senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:4057a8e30bec2131afc2c1199a9f6cdb:l:sv",
+    "source": "Starting and ending a curses application",
+    "previous": "Starta och avsluta en curses-applikation",
+    "proposal": "Starta och avsluta en curses-applikation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:6a47c7d5bf95c1d779bd554252625e45:l:sv",
+    "source": "Before doing anything, curses must be initialized.  This is done by calling the :func:`~curses.initscr` function, which will determine the terminal type, send any required setup codes to the terminal, and create various internal data structures.  If successful, :func:`!initscr` returns a window object representing the entire screen; this is usually called ``stdscr`` after the name of the corresponding C variable. ::",
+    "previous": "Innan något kan göras måste curses initialiseras.  Detta görs genom att anropa funktionen :func:`~curses.initscr`, som bestämmer terminaltypen, skickar alla nödvändiga inställningskoder till terminalen och skapar olika interna datastrukturer.  Om funktionen lyckas returnerar :func:`!initscr` ett fönsterobjekt som representerar hela skärmen; detta kallas vanligtvis ``stdscr`` efter namnet på motsvarande C-variabel. ::",
+    "proposal": "Innan något kan göras måste curses initialiseras.  Detta görs genom att anropa funktionen :func:`~curses.initscr`, som bestämmer terminaltypen, skickar alla nödvändiga inställningskoder till terminalen och skapar olika interna datastrukturer.  Om funktionen lyckas returnerar :func:`!initscr` ett fönsterobjekt som representerar hela skärmen; detta kallas vanligtvis ``stdscr`` efter namnet på motsvarande C-variabel. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:500d50ebdd0c87743dd5a5be9dbf35d0:l:sv",
+    "source": "import curses\nstdscr = curses.initscr()",
+    "previous": "import curses\nstdscr = curses.initscr()",
+    "proposal": "import curses\nstdscr = curses.initscr()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:a8d48150620d315ec54a135af2f26a7b:l:sv",
+    "source": "Usually curses applications turn off automatic echoing of keys to the screen, in order to be able to read keys and only display them under certain circumstances.  This requires calling the :func:`~curses.noecho` function. ::",
+    "previous": "Vanligtvis stänger curses-applikationer av automatisk ekoåtergivning av tangenter till skärmen, för att kunna läsa tangenter och bara visa dem under vissa omständigheter.  Detta kräver att man anropar funktionen :func:`~curses.noecho`. ::",
+    "proposal": "Vanligtvis stänger curses-applikationer av automatisk ekoåtergivning av tangenter till skärmen, för att kunna läsa tangenter och bara visa dem under vissa omständigheter.  Detta kräver att man anropar funktionen :func:`~curses.noecho`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:704d5e5dd069c39e52cecf3507bb50aa:l:sv",
+    "source": "curses.noecho()",
+    "previous": "curses.noecho()",
+    "proposal": "curses.noecho()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:06ca6c0ec035a02eb05ae0f409116fd5:l:sv",
+    "source": "Applications will also commonly need to react to keys instantly, without requiring the Enter key to be pressed; this is called cbreak mode, as opposed to the usual buffered input mode. ::",
+    "previous": "Program behöver också ofta reagera på tangenter direkt, utan att Enter-tangenten behöver tryckas; detta kallas cbreak-läge, i motsats till det vanliga buffrade inmatningsläget. ::",
+    "proposal": "Program behöver också ofta reagera på tangenter direkt, utan att Enter-tangenten behöver tryckas; detta kallas cbreak-läge, i motsats till det vanliga buffrade inmatningsläget. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:e5e241353301b4419f30e99dba5b7340:l:sv",
+    "source": "curses.cbreak()",
+    "previous": "curses.cbreak()",
+    "proposal": "curses.cbreak()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:48fd3dc086a395a4ec08cda9933ebd39:l:sv",
+    "source": "Terminals usually return special keys, such as the cursor keys or navigation keys such as Page Up and Home, as a multibyte escape sequence.  While you could write your application to expect such sequences and process them accordingly, curses can do it for you, returning a special value such as :const:`curses.KEY_LEFT`.  To get curses to do the job, you'll have to enable keypad mode. ::",
+    "previous": "Terminaler returnerar vanligtvis specialtangenter, t.ex. markörknapparna eller navigeringstangenter som Page Up och Home, som en escape-sekvens med flera byte.  Du kan skriva ditt program så att det förväntar sig sådana sekvenser och behandlar dem därefter, men curses kan göra det åt dig genom att returnera ett specialvärde som :const:`curses.KEY_LEFT`.  För att få curses att göra jobbet måste du aktivera tangentbordsläget. ::",
+    "proposal": "Terminaler returnerar vanligtvis specialtangenter, till exempel markörtangenter eller navigeringstangenter som Page Up och Home, som en escape-sekvens med flera byte. Du kan skriva programmet så att det känner igen och behandlar sådana sekvenser, men curses kan göra det åt dig och returnera ett specialvärde som :const:`curses.KEY_LEFT`. För att curses ska göra det måste du aktivera keypad-läget. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:adc1a3fdb91b114563e19a11b13038a0:l:sv",
+    "source": "stdscr.keypad(True)",
+    "previous": "stdscr.keypad(True)",
+    "proposal": "stdscr.keypad(True)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:4b8306a44bdb8f3a388553322731e51e:l:sv",
+    "source": "Terminating a curses application is much easier than starting one. You'll need to call::",
+    "previous": "Att avsluta en curses-applikation är mycket enklare än att starta en. Du behöver bara anropa::",
+    "proposal": "Att avsluta en curses-applikation är mycket enklare än att starta en. Du behöver bara anropa::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
