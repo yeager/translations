@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6ac4dc81e36767f79bb96248d06213bd:l:sv",
+    "source": "This field is inherited by subtypes.",
+    "previous": "Detta fält ärvs av subtyperna.",
+    "proposal": "Detta fält ärvs av subtyperna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:95887ab63ea26a1041e0d51ad064c518:l:sv",
+    "source": "PyVarObject Slots",
+    "previous": "PyVarObject platser",
+    "proposal": "PyVarObject-platser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:449905bdefe6e9a55cdfcd1604d623f3:l:sv",
+    "source": "For :ref:`statically allocated type objects <static-types>`, this should be initialized to zero. For :ref:`dynamically allocated type objects <heap-types>`, this field has a special internal meaning.",
+    "previous": "För :ref:``statiskt allokerade typobjekt <static-types>`, bör detta initialiseras till noll. För :ref:``dynamiskt allokerade typobjekt <heap-types>`, har detta fält en speciell intern betydelse.",
+    "proposal": "För :ref:`statiskt allokerade typobjekt <static-types>` bör detta initialiseras till noll. För :ref:`dynamiskt allokerade typobjekt <heap-types>` har detta fält en särskild intern betydelse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:daa7c74a6887cc3ef1e342c31c0962a8:l:sv",
+    "source": "This field should be accessed using the :c:func:`Py_SIZE()` macro.",
+    "previous": "Detta fält bör nås med hjälp av makrot :c:func:`Py_SIZE()`.",
+    "proposal": "Detta fält bör nås med hjälp av makrot :c:func:`Py_SIZE()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0520e11bec7d60ff9c9ba6b4ec0641ad:l:sv",
+    "source": "PyTypeObject Slots",
+    "previous": "PyTypeObject platser",
+    "proposal": "PyTypeObject-platser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c12f63b3d5d16a1a3a21a55e5bfe28d3:l:sv",
+    "source": "Each slot has a section describing inheritance.  If :c:func:`PyType_Ready` may set a value when the field is set to ``NULL`` then there will also be a \"Default\" section.  (Note that many fields set on :c:data:`PyBaseObject_Type` and :c:data:`PyType_Type` effectively act as defaults.)",
+    "previous": "Varje slot har ett avsnitt som beskriver nedärvning.  Om :c:func:`PyType_Ready` kan sätta ett värde när fältet är satt till ``NULL`` så kommer det också att finnas en \"Default\" sektion.  (Observera att många fält som anges i :c:data:`PyBaseObject_Type` och :c:data:`PyType_Type` fungerar som standardvärden)",
+    "proposal": "Varje plats har ett avsnitt som beskriver nedärvning.  Om :c:func:`PyType_Ready` kan sätta ett värde när fältet är satt till ``NULL`` så kommer det också att finnas en avsnittet ”Default”.  (Observera att många fält som anges i :c:data:`PyBaseObject_Type` och :c:data:`PyType_Type` fungerar som standardvärden.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7f8aead5662d9d46f51a88814c76f074:l:sv",
+    "source": "Pointer to a NUL-terminated string containing the name of the type. For types that are accessible as module globals, the string should be the full module name, followed by a dot, followed by the type name; for built-in types, it should be just the type name.  If the module is a submodule of a package, the full package name is part of the full module name.  For example, a type named :class:`!T` defined in module :mod:`!M` in subpackage :mod:`!Q` in package :mod:`!P` should have the :c:member:`~PyTypeObject.tp_name` initializer ``\"P.Q.M.T\"``.",
+    "previous": "Pekare till en NUL-avslutad sträng som innehåller typens namn. För typer som är tillgängliga som modulglobaler ska strängen vara det fullständiga modulnamnet, följt av en punkt, följt av typnamnet; för inbyggda typer ska det bara vara typnamnet.  Om modulen är en undermodul till ett paket ingår det fullständiga paketnamnet i det fullständiga modulnamnet.  Till exempel, en typ med namnet :class:`!T` definierad i modul :mod:`!M` i underpaket :mod:`!Q` i paket :mod:`!P` bör ha :c:member:`~PyTypeObject.tp_name` initialiseraren ``\"P.Q.M.T\"``.",
+    "proposal": "Pekare till en NUL-avslutad sträng som innehåller typens namn. För typer som är tillgängliga som modulglobaler ska strängen vara det fullständiga modulnamnet, följt av en punkt, följt av typnamnet; för inbyggda typer ska det bara vara typnamnet.  Om modulen är en undermodul till ett paket ingår det fullständiga paketnamnet i det fullständiga modulnamnet.  Till exempel, en typ med namnet :class:`!T` definierad i modul :mod:`!M` i underpaket :mod:`!Q` i paket :mod:`!P` bör ha :c:member:`~PyTypeObject.tp_name` initialiseraren ``\"P.Q.M.T\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:304e787bb8707328edc1f88b5faa1db7:l:sv",
+    "source": "For :ref:`dynamically allocated type objects <heap-types>`, this should just be the type name, and the module name explicitly stored in the type dict as the value for key ``'__module__'``.",
+    "previous": "För :ref:``dynamiskt allokerade typobjekt <heap-types>`` bör detta bara vara typnamnet och modulnamnet som uttryckligen lagras i typdikten som värde för nyckeln ``'__module__'``.",
+    "proposal": "För :ref:`dynamiskt allokerade typobjekt <heap-types>` bör detta bara vara typnamnet. Modulnamnet lagras uttryckligen i typens ordbok som värde för nyckeln ``'__module__'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2f0027a45061df5a7eb350de38905bd2:l:sv",
+    "source": "For :ref:`statically allocated type objects <static-types>`, the *tp_name* field should contain a dot. Everything before the last dot is made accessible as the :attr:`~type.__module__` attribute, and everything after the last dot is made accessible as the :attr:`~type.__name__` attribute.",
+    "previous": "För :ref:``statiskt allokerade typobjekt <static-types>`` ska fältet *tp_name* innehålla en punkt. Allt före den sista punkten görs tillgängligt som attributet :attr:`~type.__module__`, och allt efter den sista punkten görs tillgängligt som attributet :attr:`~type.__name__`.",
+    "proposal": "För :ref:`statiskt allokerade typobjekt <static-types>`` ska fältet *tp_name* innehålla en punkt. Allt före den sista punkten görs tillgängligt som attributet :attr:`~type.__module__`, och allt efter den sista punkten görs tillgängligt som attributet :attr:`~type.__name__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2a144c6ab2884607f447178a3a5e7e4b:l:sv",
+    "source": "If no dot is present, the entire :c:member:`~PyTypeObject.tp_name` field is made accessible as the :attr:`~type.__name__` attribute, and the :attr:`~type.__module__` attribute is undefined (unless explicitly set in the dictionary, as explained above).  This means your type will be impossible to pickle.  Additionally, it will not be listed in module documentations created with pydoc.",
+    "previous": "Om ingen punkt finns, görs hela fältet :c:member:`~PyTypeObject.tp_name` tillgängligt som attributet :attr:`~type.__name__`, och attributet :attr:`~type.__module__` är odefinierat (om det inte uttryckligen har angetts i ordlistan, enligt vad som förklaras ovan).  Detta innebär att din typ inte kommer att kunna plockas.  Dessutom kommer den inte att listas i moduldokumentationer som skapats med pydoc.",
+    "proposal": "Om ingen punkt finns, görs hela fältet :c:member:`~PyTypeObject.tp_name` tillgängligt som attributet :attr:`~type.__name__`, och attributet :attr:`~type.__module__` är odefinierat (om det inte uttryckligen har angetts i ordboken, enligt vad som förklaras ovan).  Detta innebär att din typ inte kommer att kunna serialiseras med pickle.  Dessutom kommer den inte att listas i moduldokumentationer som skapats med pydoc.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b7514fe8eba735d4490c2c2a8131ef14:l:sv",
+    "source": "This field must not be ``NULL``.  It is the only required field in :c:func:`PyTypeObject` (other than potentially :c:member:`~PyTypeObject.tp_itemsize`).",
+    "previous": "Detta fält får inte vara ``NULL``.  Det är det enda obligatoriska fältet i :c:func:`PyTypeObject` (förutom eventuellt :c:member:`~PyTypeObject.tp_itemsize`).",
+    "proposal": "Detta fält får inte vara ``NULL``.  Det är det enda obligatoriska fältet i :c:func:`PyTypeObject` (förutom eventuellt :c:member:`~PyTypeObject.tp_itemsize`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a90801d013eb9d839e8d0346f1fc7328:l:sv",
+    "source": "There are two kinds of types: types with fixed-length instances have a zero :c:member:`!tp_itemsize` field, types with variable-length instances have a non-zero :c:member:`!tp_itemsize` field.  For a type with fixed-length instances, all instances have the same size, given in :c:member:`!tp_basicsize`. (Exceptions to this rule can be made using :c:func:`PyUnstable_Object_GC_NewWithExtraData`.)",
+    "previous": "Det finns två typer av typer: typer med instanser med fast längd har fältet :c:member:`!tp_itemsize` som är noll, medan typer med instanser med variabel längd har fältet :c:member:`!tp_itemsize` som inte är noll.  För en typ med instanser med fast längd har alla instanser samma storlek, angiven i :c:member:`!tp_basicsize`. (Undantag från denna regel kan göras med hjälp av :c:func:`PyUnstable_Object_GC_NewWithExtraData`)",
+    "proposal": "Det finns två slags typer: typer med instanser med fast längd har fältet :c:member:`!tp_itemsize` som är noll, medan typer med instanser med variabel längd har fältet :c:member:`!tp_itemsize` som inte är noll.  För en typ med instanser med fast längd har alla instanser samma storlek, angiven i :c:member:`!tp_basicsize`. (Undantag från denna regel kan göras med hjälp av :c:func:`PyUnstable_Object_GC_NewWithExtraData`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:10eb445659594d74204e5f1ddd4298c5:l:sv",
+    "source": "For a type with variable-length instances, the instances must have an :c:member:`~PyVarObject.ob_size` field, and the instance size is :c:member:`!tp_basicsize` plus N times :c:member:`!tp_itemsize`, where N is the \"length\" of the object.",
+    "previous": "För en typ med instanser med variabel längd måste instanserna ha ett fält :c:member:`~PyVarObject.ob_size`, och instansstorleken är :c:member:`!tp_basicsize` plus N gånger :c:member:`!tp_itemsize`, där N är objektets \"längd\".",
+    "proposal": "För en typ med instanser med variabel längd måste instanserna ha ett fält :c:member:`~PyVarObject.ob_size`, och instansstorleken är :c:member:`!tp_basicsize` plus N gånger :c:member:`!tp_itemsize`, där N är objektets \"längd\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1dc2dcf5be0605217f3a7d0d8b4b0e71:l:sv",
+    "source": "Functions like :c:func:`PyObject_NewVar` will take the value of N as an argument, and store in the instance's :c:member:`~PyVarObject.ob_size` field. Note that the :c:member:`~PyVarObject.ob_size` field may later be used for other purposes. For example, :py:type:`int` instances use the bits of :c:member:`~PyVarObject.ob_size` in an implementation-defined way; the underlying storage and its size should be accessed using :c:func:`PyLong_Export`.",
+    "previous": "Funktioner som :c:func:`PyObject_NewVar` tar värdet av N som ett argument och lagrar det i instansens :c:member:`~PyVarObject.ob_size`-fält. Observera att fältet :c:member:`~PyVarObject.ob_size` senare kan användas för andra ändamål. Exempelvis använder instanser av :py:type:`int` bitarna i :c:member:`~PyVarObject.ob_size` på ett implementationsdefinierat sätt; den underliggande lagringen och dess storlek bör nås med hjälp av :c:func:`PyLong_Export`.",
+    "proposal": "Funktioner som :c:func:`PyObject_NewVar` tar värdet av N som ett argument och lagrar det i instansens :c:member:`~PyVarObject.ob_size`-fält. Observera att fältet :c:member:`~PyVarObject.ob_size` senare kan användas för andra ändamål. Exempelvis använder instanser av :py:type:`int` bitarna i :c:member:`~PyVarObject.ob_size` på ett implementationsdefinierat sätt; den underliggande lagringen och dess storlek bör nås med hjälp av :c:func:`PyLong_Export`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e34163a2ed30e79f2b1de53852e97c37:l:sv",
+    "source": "The :c:member:`~PyVarObject.ob_size` field should be accessed using the :c:func:`Py_SIZE()` and :c:func:`Py_SET_SIZE()` macros.",
+    "previous": "Fältet :c:member:`~PyVarObject.ob_size` bör nås med hjälp av makrona :c:func:`Py_SIZE()` och :c:func:`Py_SET_SIZE()`.",
+    "proposal": "Fältet :c:member:`~PyVarObject.ob_size` bör nås med hjälp av makrona :c:func:`Py_SIZE()` och :c:func:`Py_SET_SIZE()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6600250f79ec0e648ce45052b64d62ab:l:sv",
+    "source": "Also, the presence of an :c:member:`~PyVarObject.ob_size` field in the instance layout doesn't mean that the instance structure is variable-length. For example, the :py:type:`list` type has fixed-length instances, yet those instances have a :c:member:`~PyVarObject.ob_size` field. (As with :py:type:`int`, avoid reading lists' :c:member:`!ob_size` directly. Call :c:func:`PyList_Size` instead.)",
+    "previous": "Att det finns ett fält :c:member:`~PyVarObject.ob_size` i instanslayouten betyder inte heller att instansstrukturen har variabel längd. Till exempel har typen :py:type:`list` instanser med fast längd, men dessa instanser har ändå ett fält :c:member:`~PyVarObject.ob_size`. (Precis som med :py:type:`int` bör du undvika att läsa listors :c:member:`!ob_size` direkt. Anropa :c:func:`PyList_Size` istället)",
+    "proposal": "Att det finns ett fältet :c:member:`~PyVarObject.ob_size` i instanslayouten betyder inte heller att instansstrukturen har variabel längd. Till exempel har typen :py:type:`list` instanser med fast längd, men dessa instanser har ändå ett fältet :c:member:`~PyVarObject.ob_size`. (Precis som med :py:type:`int` bör du undvika att läsa listors :c:member:`!ob_size` direkt. Anropa :c:func:`PyList_Size` i stället)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:698682b7e78c35675f9890b39c0f3f47:l:sv",
+    "source": "The :c:member:`!tp_basicsize` includes size needed for data of the type's :c:member:`~PyTypeObject.tp_base`, plus any extra data needed by each instance.",
+    "previous": "I :c:member:`!tp_basicsize` ingår den storlek som behövs för data i typens :c:member:`~PyTypeObject.tp_base`, plus eventuella extra data som behövs för varje instans.",
+    "proposal": "I :c:member:`!tp_basicsize` ingår den storlek som behövs för data i typens :c:member:`~PyTypeObject.tp_base`, plus eventuella extra data som behövs för varje instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d7dd9cc32546958d0ada0657ab99b0c7:l:sv",
+    "source": "The  correct way to set :c:member:`!tp_basicsize` is to use the ``sizeof`` operator on the struct used to declare the instance layout. This struct must include the struct used to declare the base type. In other words, :c:member:`!tp_basicsize` must be greater than or equal to the base's :c:member:`!tp_basicsize`.",
+    "previous": "Det korrekta sättet att ange :c:member:`!tp_basicsize` är att använda operatorn ``sizeof`` på den struct som används för att deklarera instanslayouten. Denna struct måste inkludera den struct som används för att deklarera bastypen. Med andra ord måste :c:member:`!tp_basicsize` vara större än eller lika med basens :c:member:`!tp_basicsize`.",
+    "proposal": "Det korrekta sättet att ange :c:member:`!tp_basicsize` är att använda operatorn ``sizeof`` på den struct som används för att deklarera instanslayouten. Denna struct måste inkludera den struct som används för att deklarera bastypen. Med andra ord måste :c:member:`!tp_basicsize` vara större än eller lika med basens :c:member:`!tp_basicsize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5d71c5dc2ea22802f38c4d097984f302:l:sv",
+    "source": "Since every type is a subtype of :py:type:`object`, this struct must include :c:type:`PyObject` or :c:type:`PyVarObject` (depending on whether :c:member:`~PyVarObject.ob_size` should be included). These are usually defined by the macro :c:macro:`PyObject_HEAD` or :c:macro:`PyObject_VAR_HEAD`, respectively.",
+    "previous": "Eftersom varje typ är en subtyp av :py:type:`object` måste denna struktur innehålla :c:type:`PyObject` eller :c:type:`PyVarObject` (beroende på om :c:member:`~PyVarObject.ob_size` ska ingå). Dessa definieras vanligtvis av makrot :c:macro:`PyObject_HEAD` respektive :c:macro:`PyObject_VAR_HEAD`.",
+    "proposal": "Eftersom varje typ är en subtyp av :py:type:`object` måste denna struktur innehålla :c:type:`PyObject` eller :c:type:`PyVarObject` (beroende på om :c:member:`~PyVarObject.ob_size` ska ingå). Dessa definieras vanligtvis av makrot :c:macro:`PyObject_HEAD` respektive :c:macro:`PyObject_VAR_HEAD`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:bc2c7facdfb604c146e3c9536cef9346:l:sv",
+    "source": "The basic size does not include the GC header size, as that header is not part of :c:macro:`PyObject_HEAD`.",
+    "previous": "Grundstorleken inkluderar inte storleken på GC-huvudet, eftersom det huvudet inte ingår i :c:macro:`PyObject_HEAD`.",
+    "proposal": "Grundstorleken inkluderar inte storleken på GC-huvudet, eftersom det huvudet inte ingår i :c:macro:`PyObject_HEAD`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

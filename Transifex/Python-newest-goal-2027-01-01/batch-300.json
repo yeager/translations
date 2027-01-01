@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1114e131d29f8fba69a93211b7f25909:l:sv",
+    "source": "For cases where struct used to declare the base type is unknown, see :c:member:`PyType_Spec.basicsize` and :c:func:`PyType_FromMetaclass`.",
+    "previous": "För fall där struct som används för att deklarera bastypen är okänd, se :c:member:`PyType_Spec.basicsize` och :c:func:`PyType_FromMetaclass`.",
+    "proposal": "För fall där struct som används för att deklarera bastypen är okänd, se :c:member:`PyType_Spec.basicsize` och :c:func:`PyType_FromMetaclass`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4bad42d1732bf44ad50cedebb50c3782:l:sv",
+    "source": "Notes about alignment:",
+    "previous": "Anmärkningar om anpassning:",
+    "proposal": "Anmärkningar om minnesjustering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:81c7f5f942c8183069987ec7ea8122f7:l:sv",
+    "source": ":c:member:`!tp_basicsize` must be a multiple of ``_Alignof(PyObject)``. When using ``sizeof`` on a ``struct`` that includes :c:macro:`PyObject_HEAD`, as recommended, the compiler ensures this. When not using a C ``struct``, or when using compiler extensions like ``__attribute__((packed))``, it is up to you.",
+    "previous": ":c:member:`!tp_basicsize` måste vara en multipel av ``_Alignof(PyObject)``. När du använder ``sizeof`` på en ``struct`` som innehåller :c:macro:`PyObject_HEAD`, som rekommenderat, säkerställer kompilatorn detta. Om du inte använder en C-struktur, eller om du använder kompilatortillägg som ``__attribute__((packed))``, är det upp till dig.",
+    "proposal": ":c:member:`!tp_basicsize` måste vara en multipel av ``_Alignof(PyObject)``. När du använder ``sizeof`` på en ``struct`` som innehåller :c:macro:`PyObject_HEAD`, som rekommenderat, säkerställer kompilatorn detta. Om du inte använder en C-struktur, eller om du använder kompilatortillägg som ``__attribute__((packed))``, är det upp till dig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:567ad8fcbbb55036c9a3e142d414a3a4:l:sv",
+    "source": "If the variable items require a particular alignment, :c:member:`!tp_basicsize` and :c:member:`!tp_itemsize` must each be a multiple of that alignment. For example, if a type's variable part stores a ``double``, it is your responsibility that both fields are a multiple of ``_Alignof(double)``.",
+    "previous": "Om de variabla objekten kräver en viss inriktning måste :c:member:`!tp_basicsize` och :c:member:`!tp_itemsize` var och en vara en multipel av den inriktningen. Om t.ex. en variabeldel av en typ lagrar en ``double``, är det ditt ansvar att båda fälten är en multipel av ``_Alignof(double)``.",
+    "proposal": "Detta fält bör nås med hjälp av makrot :c:func:`Py_SIZE()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:aee6975d5b6131a81451568f6f26abe3:l:sv",
+    "source": "These fields are inherited separately by subtypes. (That is, if the field is set to zero, :c:func:`PyType_Ready` will copy the value from the base type, indicating that the instances do not need additional storage.)",
+    "previous": "Dessa fält ärvs separat av subtyperna. (Det vill säga, om fältet är satt till noll kommer :c:func:`PyType_Ready` att kopiera värdet från bastypen, vilket indikerar att instanserna inte behöver ytterligare lagring)",
+    "proposal": "Dessa fält ärvs var för sig av subtyperna. (Det vill säga, om fältet är satt till noll kommer :c:func:`PyType_Ready` att kopiera värdet från bastypen, vilket anger att instanserna inte behöver ytterligare lagring.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5b5442e750b8f4eea36535e9a624b7ab:l:sv",
+    "source": "If the base type has a non-zero :c:member:`~PyTypeObject.tp_itemsize`, it is generally not safe to set :c:member:`~PyTypeObject.tp_itemsize` to a different non-zero value in a subtype (though this depends on the implementation of the base type).",
+    "previous": "Om bastypen har ett icke-nollvärde för :c:member:`~PyTypeObject.tp_itemsize` är det i allmänhet inte säkert att ange :c:member:`~PyTypeObject.tp_itemsize` till ett annat icke-nollvärde i en subtyp (detta beror dock på implementeringen av bastypen).",
+    "proposal": "Om bastypen har ett icke-nollvärde för :c:member:`~PyTypeObject.tp_itemsize` är det i allmänhet inte säkert att ange :c:member:`~PyTypeObject.tp_itemsize` till ett annat icke-nollvärde i en subtyp (detta beror dock på implementeringen av bastypen).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:97dc3c219f7d426e9a35cc0bc8895bef:l:sv",
+    "source": "void tp_dealloc(PyObject *self);",
+    "previous": "void tp_dealloc(PyObject *self);",
+    "proposal": "void tp_dealloc(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6f2f57f1e96c1d39a9c56662e4ee09b0:l:sv",
+    "source": "The destructor function should remove all references which the instance owns (e.g., call :c:func:`Py_CLEAR`), free all memory buffers owned by the instance, and call the type's :c:member:`~PyTypeObject.tp_free` function to free the object itself.",
+    "previous": "Destruktorfunktionen ska ta bort alla referenser som instansen äger (t.ex. anropa :c:func:`Py_CLEAR`), frigöra alla minnesbuffertar som instansen äger och anropa typens :c:member:`~PyTypeObject.tp_free`-funktion för att frigöra själva objektet.",
+    "proposal": "Destruktorfunktionen ska ta bort alla referenser som instansen äger (t.ex. anropa :c:func:`Py_CLEAR`), frigöra alla minnesbuffertar som instansen äger och anropa typens :c:member:`~PyTypeObject.tp_free`-funktion för att frigöra själva objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8d275f609ea44cffd7344a89197be7c5:l:sv",
+    "source": "If you may call functions that may set the error indicator, you must use :c:func:`PyErr_GetRaisedException` and :c:func:`PyErr_SetRaisedException` to ensure you don't clobber a preexisting error indicator (the deallocation could have occurred while processing a different error):",
+    "previous": "Om du kan anropa funktioner som kan ställa in felindikatorn måste du använda :c:func:`PyErr_GetRaisedException` och :c:func:`PyErr_SetRaisedException` för att säkerställa att du inte slår ut en redan existerande felindikator (deallokeringen kan ha inträffat under behandlingen av ett annat fel):",
+    "proposal": "Om du kan anropa funktioner som kan ställa in felindikatorn måste du använda :c:func:`PyErr_GetRaisedException` och :c:func:`PyErr_SetRaisedException` för att säkerställa att du inte slår ut en redan existerande felindikator (deallokeringen kan ha inträffat under behandlingen av ett annat fel):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d56fc3c7bd198433095664eb8ae8dba2:l:sv",
+    "source": "static void\nfoo_dealloc(foo_object *self)\n{\n    PyObject *et, *ev, *etb;\n    PyObject *exc = PyErr_GetRaisedException();\n    ...\n    PyErr_SetRaisedException(exc);\n}",
+    "previous": "statiskt void\nfoo_dealloc(foo_objekt *self)\n{\n    PyObject *et, *ev, *etb;\n    PyObject *exc = PyErr_GetRaisedException();\n    ...\n    PyErr_SetRaisedException(exc);\n}",
+    "proposal": "statiskt void\nfoo_dealloc(foo_objekt *self)\n{\n    PyObject *et, *ev, *etb;\n    PyObject *exc = PyErr_GetRaisedException();\n    ...\n    PyErr_SetRaisedException(exc);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:94b450efc414eb13465e4d02b3846ff0:l:sv",
+    "source": "The dealloc handler itself must not raise an exception; if it hits an error case it should call :c:func:`PyErr_FormatUnraisable` to log (and clear) an unraisable exception.",
+    "previous": "Själva dealloc-hanteraren får inte ge upphov till ett undantag; om den stöter på ett felfall bör den anropa :c:func:`PyErr_FormatUnraisable` för att logga (och rensa) ett undantag som inte går att radera.",
+    "proposal": "Själva dealloc-hanteraren får inte ge upphov till ett undantag; om den stöter på ett felfall bör den anropa :c:func:`PyErr_FormatUnraisable` för att logga (och rensa) ett undantag som inte går att radera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:084575603e01da0bac941f6e6c407aaf:l:sv",
+    "source": "Python will destroy an object immediately or some time after the final reference to the object is deleted, unless its finalizer (:c:member:`~PyTypeObject.tp_finalize`) subsequently resurrects the object.",
+    "previous": "Python kommer att förstöra ett objekt omedelbart eller en tid efter att den sista referensen till objektet har tagits bort, såvida inte dess finalizer (:c:member:`~PyTypeObject.tp_finalize`) därefter återupplivar objektet.",
+    "proposal": "Python will destroy an object immediately or some time after the final reference to the object is deleted, unless its finalizer (:c:member:`~PyTypeObject.tp_finalize`) subsequently resurrects the object.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:030b6aed884380c9483d18074dce9752:l:sv",
+    "source": "An object will not be destroyed while it is being automatically finalized (:c:member:`~PyTypeObject.tp_finalize`) or automatically cleared (:c:member:`~PyTypeObject.tp_clear`).",
+    "previous": "Ett objekt kommer inte att förstöras medan det automatiskt slutförs (:c:member:`~PyTypeObject.tp_finalize`) eller automatiskt rensas (:c:member:`~PyTypeObject.tp_clear`).",
+    "proposal": "Ett objekt kommer inte att förstöras medan det automatiskt slutförs (:c:member:`~PyTypeObject.tp_finalize`) eller automatiskt rensas (:c:member:`~PyTypeObject.tp_clear`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3b5b64004fc99c842e003dee41aae94b:l:sv",
+    "source": "CPython currently destroys an object immediately from :c:func:`Py_DECREF` when the new reference count is zero, but this may change in a future version.",
+    "previous": "CPython förstör för närvarande ett objekt omedelbart från :c:func:`Py_DECREF` när det nya referensantalet är noll, men detta kan ändras i en framtida version.",
+    "proposal": "CPython förstör för närvarande ett objekt omedelbart från :c:func:`Py_DECREF` när det nya referensantalet är noll, men detta kan ändras i en framtida version.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:07da2a3e714b6bf47ac1645986387370:l:sv",
+    "source": "It is recommended to call :c:func:`PyObject_CallFinalizerFromDealloc` at the beginning of :c:member:`!tp_dealloc` to guarantee that the object is always finalized before destruction.",
+    "previous": "Det rekommenderas att anropa :c:func:`PyObject_CallFinalizerFromDealloc` i början av :c:member:`!tp_dealloc` för att garantera att objektet alltid är finalized innan det förstörs.",
+    "proposal": "Det rekommenderas att anropa :c:func:`PyObject_CallFinalizerFromDealloc` i början av :c:member:`!tp_dealloc` för att garantera att objektet alltid är finalized innan det förstörs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5a73db05819898785acb2df9bc64ead7:l:sv",
+    "source": "If the type supports garbage collection (the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set), the destructor should call :c:func:`PyObject_GC_UnTrack` before clearing any member fields.",
+    "previous": "Om typen stödjer garbage collection (flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är satt) ska destruktorn anropa :c:func:`PyObject_GC_UnTrack` innan den rensar några medlemsfält.",
+    "proposal": "Om typen stödjer garbage collection (flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är satt) ska destruktorn anropa :c:func:`PyObject_GC_UnTrack` innan den rensar några medlemsfält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1cdc0a2c0df6bc83dae303ca76e4e021:l:sv",
+    "source": "It is permissible to call :c:member:`~PyTypeObject.tp_clear` from :c:member:`!tp_dealloc` to reduce code duplication and to guarantee that the object is always cleared before destruction.  Beware that :c:member:`!tp_clear` might have already been called.",
+    "previous": "Det är tillåtet att anropa :c:member:`~PyTypeObject.tp_clear` från :c:member:`!tp_dealloc` för att minska koddubblering och för att garantera att objektet alltid rensas innan det förstörs.  Tänk på att :c:member:`!tp_clear` redan kan ha anropats.",
+    "proposal": "Det är tillåtet att anropa :c:member:`~PyTypeObject.tp_clear` från :c:member:`!tp_dealloc` för att minska koddubblering och för att garantera att objektet alltid rensas innan det förstörs.  Tänk på att :c:member:`!tp_clear` redan kan ha anropats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0a008414350db00ff72d0653bc9bb852:l:sv",
+    "source": "If the type is heap allocated (:c:macro:`Py_TPFLAGS_HEAPTYPE`), the deallocator should release the owned reference to its type object (via :c:func:`Py_DECREF`) after calling the type deallocator.  See the example code below.::",
+    "previous": "Om typen är heap-allokerad (:c:macro:`Py_TPFLAGS_HEAPTYPE`), bör deallokatorn släppa den ägda referensen till sitt typobjekt (via :c:func:`Py_DECREF`) efter anropet till typdeallokatorn.  Se exempelkoden nedan.::",
+    "proposal": "Om typen är heapallokerad (:c:macro:`Py_TPFLAGS_HEAPTYPE`), bör deallokatorn släppa den ägda referensen till sitt typobjekt (via :c:func:`Py_DECREF`) efter anropet till typdeallokatorn.  Se exempelkoden nedan.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:94dfaa61e4e09ab8ca9419b9af6e2b53:l:sv",
+    "source": "static void\nfoo_dealloc(PyObject *op)\n{\n   foo_object *self = (foo_object *) op;\n   PyObject_GC_UnTrack(self);\n   Py_CLEAR(self->ref);\n   Py_TYPE(self)->tp_free(self);\n}",
+    "previous": "statiskt void\nfoo_dealloc(PyObject *op)\n{\n   foo_object *self = (foo_object *) op;\n   PyObject_GC_UnTrack(self);\n   Py_CLEAR(själv>ref);\n   Py_TYPE(self)->tp_free(self);\n}",
+    "proposal": "static void\nfoo_dealloc(PyObject *op)\n{\n   foo_object *self = (foo_object *) op;\n   PyObject_GC_UnTrack(self);\n   Py_CLEAR(self->ref);\n   Py_TYPE(self)->tp_free(self);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3fbf7bcb520411d668907e6e29e67036:l:sv",
+    "source": ":c:member:`!tp_dealloc` must leave the exception status unchanged.  If it needs to call something that might raise an exception, the exception state must be backed up first and restored later (after logging any exceptions with :c:func:`PyErr_WriteUnraisable`).",
+    "previous": ":c:member:`!tp_dealloc` måste lämna undantagsstatusen oförändrad.  Om den behöver anropa något som kan ge upphov till ett undantag, måste undantagstillståndet först säkerhetskopieras och återställas senare (efter loggning av eventuella undantag med :c:func:`PyErr_WriteUnraisable`).",
+    "proposal": ":c:member:`!tp_dealloc` måste lämna undantagsstatusen oförändrad.  Om den behöver anropa något som kan ge upphov till ett undantag, måste undantagstillståndet först säkerhetskopieras och återställas senare (efter loggning av eventuella undantag med :c:func:`PyErr_WriteUnraisable`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

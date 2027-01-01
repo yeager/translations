@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:330c6081e83c5ec37004b4b0d34efcef:l:sv",
+    "source": "static void\nfoo_dealloc(PyObject *self)\n{\n    PyObject *exc = PyErr_GetRaisedException();\n\n    if (PyObject_CallFinalizerFromDealloc(self) < 0) {\n        // self was resurrected.\n        goto done;\n    }\n\n    PyTypeObject *tp = Py_TYPE(self);\n\n    if (tp->tp_flags & Py_TPFLAGS_HAVE_GC) {\n        PyObject_GC_UnTrack(self);\n    }\n\n    // Optional, but convenient to avoid code duplication.\n    if (tp->tp_clear && tp->tp_clear(self) < 0) {\n        PyErr_WriteUnraisable(self);\n    }\n\n    // Any additional destruction goes here.\n\n    tp->tp_free(self);\n    self = NULL;  // In case PyErr_WriteUnraisable() is called below.\n\n    if (tp->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n        Py_CLEAR(tp);\n    }\n\ndone:\n    // Optional, if something was called that might have raised an\n    // exception.\n    if (PyErr_Occurred()) {\n        PyErr_WriteUnraisable(self);\n    }\n    PyErr_SetRaisedException(exc);\n}",
+    "previous": "statiskt void\nfoo_dealloc(PyObject *self)\n{\n    PyObject *exc = PyErr_GetRaisedException();\n\n    if (PyObject_CallFinalizerFromDealloc(self) < 0) {\n        // self återupplivades.\n        goto done;\n    }\n\n    PyTypeObject *tp = Py_TYPE(self);\n\n    if (tp->tp_flags & Py_TPFLAGS_HAVE_GC) {\n        PyObject_GC_UnTrack(self);\n    }\n\n    // Valfritt, men praktiskt för att undvika koddubblering.\n    if (tp->tp_clear && tp->tp_clear(self) < 0) {\n        PyErr_WriteUnraisable(self);\n    }\n\n    // Eventuell ytterligare förstörelse hamnar här.\n\n    tp->tp_free(self);\n    self = NULL; // Ifall PyErr_WriteUnraisable() anropas nedan.\n\n    if (tp->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n        Py_CLEAR(tp);\n    }\n\ndone:\n    // Valfritt, om något anropades som kan ha gett upphov till ett\n    // undantag.\n    if (PyErr_Occurred()) {\n        PyErr_WriteUnraisable(self);\n    }\n    PyErr_SetRaisedException(exc);\n}",
+    "proposal": "static void\nfoo_dealloc(PyObject *self)\n{\n    PyObject *exc = PyErr_GetRaisedException();\n\n    if (PyObject_CallFinalizerFromDealloc(self) < 0) {\n        // self was resurrected.\n        goto done;\n    }\n\n    PyTypeObject *tp = Py_TYPE(self);\n\n    if (tp->tp_flags & Py_TPFLAGS_HAVE_GC) {\n        PyObject_GC_UnTrack(self);\n    }\n\n    // Optional, but convenient to avoid code duplication.\n    if (tp->tp_clear && tp->tp_clear(self) < 0) {\n        PyErr_WriteUnraisable(self);\n    }\n\n    // Any additional destruction goes here.\n\n    tp->tp_free(self);\n    self = NULL;  // In case PyErr_WriteUnraisable() is called below.\n\n    if (tp->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n        Py_CLEAR(tp);\n    }\n\ndone:\n    // Optional, if something was called that might have raised an\n    // exception.\n    if (PyErr_Occurred()) {\n        PyErr_WriteUnraisable(self);\n    }\n    PyErr_SetRaisedException(exc);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f5b1b3574d30c4af41cadabaa922aefa:l:sv",
+    "source": ":c:member:`!tp_dealloc` may be called from any Python thread, not just the thread which created the object (if the object becomes part of a refcount cycle, that cycle might be collected by a garbage collection on any thread).  This is not a problem for Python API calls, since the thread on which :c:member:`!tp_dealloc` is called with an :term:`attached thread state`.  However, if the object being destroyed in turn destroys objects from some other C library, care should be taken to ensure that destroying those objects on the thread which called :c:member:`!tp_dealloc` will not violate any assumptions of the library.",
+    "previous": ":c:member:`!tp_dealloc` kan anropas från vilken Python-tråd som helst, inte bara den tråd som skapade objektet (om objektet blir en del av en refcount-cykel kan den cykeln samlas in av en garbage collection på vilken tråd som helst).  Detta är inte ett problem för Python API-anrop, eftersom den tråd som :c:member:`!tp_dealloc` anropas från har en :term:`attached thread state`.  Men om objektet som förstörs i sin tur förstör objekt från något annat C-bibliotek, bör man se till att förstörelsen av dessa objekt i den tråd som anropade :c:member:`!tp_dealloc` inte bryter mot några antaganden i biblioteket.",
+    "proposal": ":c:member:`!tp_dealloc` kan anropas från vilken Python-tråd som helst, inte bara den tråd som skapade objektet (om objektet blir en del av en referensräkningscykel kan den cykeln samlas in av en skräpinsamling på vilken tråd som helst).  Detta är inte ett problem för Python API-anrop, eftersom den tråd som :c:member:`!tp_dealloc` anropas från har en :term:`attached thread state`.  Men om objektet som förstörs i sin tur förstör objekt från något annat C-bibliotek, bör man se till att förstörelsen av dessa objekt i den tråd som anropade :c:member:`!tp_dealloc` inte bryter mot några antaganden i biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2534dad3919d4ee9e4ffa9d92bfd424e:l:sv",
+    "source": ":ref:`life-cycle` for details about how this slot relates to other slots.",
+    "previous": ":ref:`life-cycle` för detaljer om hur denna slot förhåller sig till andra slots.",
+    "proposal": ":ref:`life-cycle` för detaljer om hur denna plats förhåller sig till andra platser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4b0447cace272664fa3d8afda231ae66:l:sv",
+    "source": "An optional offset to a per-instance function that implements calling the object using the :ref:`vectorcall protocol <vectorcall>`, a more efficient alternative of the simpler :c:member:`~PyTypeObject.tp_call`.",
+    "previous": "En valfri offset till en funktion per instans som implementerar anrop av objektet med hjälp av :ref:`vectorcall-protokollet <vectorcall>`, ett effektivare alternativ till den enklare :c:member:`~PyTypeObject.tp_call`.",
+    "proposal": "En valfri offset till en funktion per instans som implementerar anrop av objektet med hjälp av :ref:`vectorcall-protokollet <vectorcall>`, ett effektivare alternativ till den enklare :c:member:`~PyTypeObject.tp_call`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a47513ff20e31ee2202c50cf785c2f3f:l:sv",
+    "source": "This field is only used if the flag :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` is set. If so, this must be a positive integer containing the offset in the instance of a :c:type:`vectorcallfunc` pointer.",
+    "previous": "Detta fält används endast om flaggan :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` är satt. Om så är fallet måste detta vara ett positivt heltal som innehåller offset i instansen för en pekare av typen :c:type:`vectorcallfunc`.",
+    "proposal": "Detta fält används endast om flaggan :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` är satt. Om så är fallet måste detta vara ett positivt heltal som innehåller offset i instansen för en pekare av typen :c:type:`vectorcallfunc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5f3dc583e3b16a64e8ef8c4c25e11d86:l:sv",
+    "source": "The *vectorcallfunc* pointer may be ``NULL``, in which case the instance behaves as if :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` was not set: calling the instance falls back to :c:member:`~PyTypeObject.tp_call`.",
+    "previous": "Poängaren *vectorcallfunc* kan vara ``NULL``, i vilket fall instansen beter sig som om :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` inte var inställd: anrop av instansen faller tillbaka till :c:member:`~PyTypeObject.tp_call`.",
+    "proposal": "Poängaren *vectorcallfunc* kan vara ``NULL``, i vilket fall instansen beter sig som om :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` inte var inställd: anrop av instansen faller tillbaka till :c:member:`~PyTypeObject.tp_call`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d4fcd64b26b98ff34066e56cf0ab18be:l:sv",
+    "source": "Any class that sets ``Py_TPFLAGS_HAVE_VECTORCALL`` must also set :c:member:`~PyTypeObject.tp_call` and make sure its behaviour is consistent with the *vectorcallfunc* function. This can be done by setting *tp_call* to :c:func:`PyVectorcall_Call`.",
+    "previous": "Alla klasser som ställer in ``Py_TPFLAGS_HAVE_VECTORCALL`` måste också ställa in :c:member:`~PyTypeObject.tp_call` och se till att dess beteende är förenligt med funktionen *vectorcallfunc*. Detta kan göras genom att ställa in *tp_call* till :c:func:`PyVectorcall_Call`.",
+    "proposal": "Alla klasser som ställer in ``Py_TPFLAGS_HAVE_VECTORCALL`` måste också ställa in :c:member:`~PyTypeObject.tp_call` och se till att dess beteende är förenligt med funktionen *vectorcallfunc*. Detta kan göras genom att ställa in *tp_call* till :c:func:`PyVectorcall_Call`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a80683cc13193c5c6a656017a1d9e77e:l:sv",
+    "source": "Before version 3.8, this slot was named ``tp_print``. In Python 2.x, it was used for printing to a file. In Python 3.0 to 3.7, it was unused.",
+    "previous": "Före version 3.8 hette denna slot ``tp_print``. I Python 2.x användes den för utskrift till en fil. I Python 3.0 till 3.7 var den oanvänd.",
+    "proposal": "Före version 3.8 hette denna plats ``tp_print``. I Python 2.x användes den för utskrift till en fil. I Python 3.0 till 3.7 var den oanvänd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:64a72c6645542d5fc3ad8bd76b9c6718:l:sv",
+    "source": "Before version 3.12, it was not recommended for :ref:`mutable heap types <heap-types>` to implement the vectorcall protocol. When a user sets :attr:`~object.__call__` in Python code, only *tp_call* is updated, likely making it inconsistent with the vectorcall function. Since 3.12, setting ``__call__`` will disable vectorcall optimization by clearing the :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` flag.",
+    "previous": "Före version 3.12 var det inte rekommenderat för :ref:`mutable heap types <heap-types>` att implementera vectorcall-protokollet. När en användare ställer in :attr:`~object.__call__` i Python-kod, uppdateras endast *tp_call*, vilket sannolikt gör den inkonsekvent med vectorcall-funktionen. Sedan 3.12 kommer inställningen ``__call__`` att inaktivera vectorcall-optimering genom att rensa flaggan :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL`.",
+    "proposal": "Före version 3.12 var det inte rekommenderat för :ref:`ändringsbara heaptyper <heap-types>` att implementera vectorcall-protokollet. När en användare ställer in :attr:`~object.__call__` i Python-kod uppdateras endast *tp_call*, vilket sannolikt gör den inkonsekvent med vectorcall-funktionen. Sedan 3.12 kommer inställningen ``__call__`` att inaktivera vectorcall-optimering genom att avaktivera flaggan :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:692b49304b0d44194d8665fb31bfe614:l:sv",
+    "source": "This field is always inherited. However, the :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` flag is not always inherited. If it's not set, then the subclass won't use :ref:`vectorcall <vectorcall>`, except when :c:func:`PyVectorcall_Call` is explicitly called.",
+    "previous": "Detta fält är alltid ärftligt. Dock är :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` flaggan inte alltid ärvd. Om den inte är satt, kommer subklassen inte att använda :ref:`vectorcall <vectorcall>`, förutom när :c:func:`PyVectorcall_Call` explicit anropas.",
+    "proposal": "Detta fält är ärvs alltid. Dock är :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL`-flaggan inte alltid ärvd. Om den inte är satt, kommer subklassen inte att använda :ref:`vectorcall <vectorcall>`, förutom när :c:func:`PyVectorcall_Call` explicit anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8978afd01f23b0df870b2c8a123e1735:l:sv",
+    "source": "An optional pointer to the get-attribute-string function.",
+    "previous": "En valfri pekare till funktionen get-attribute-string.",
+    "proposal": "En valfri pekare till funktionen get-attribute-string.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a63a7c373c27ab5d9bc2fbab10639933:l:sv",
+    "source": "This field is deprecated.  When it is defined, it should point to a function that acts the same as the :c:member:`~PyTypeObject.tp_getattro` function, but taking a C string instead of a Python string object to give the attribute name.",
+    "previous": "Detta fält är föråldrat.  När det definieras bör det peka på en funktion som fungerar på samma sätt som :c:member:`~PyTypeObject.tp_getattro`-funktionen, men som tar en C-sträng istället för ett Python-strängobjekt för att ge attributnamnet.",
+    "proposal": "Detta fält är föråldrat.  När det definieras bör det peka på en funktion som fungerar på samma sätt som :c:member:`~PyTypeObject.tp_getattro`-funktionen, men som tar en C-sträng i stället för ett Python-strängobjekt för att ge attributnamnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6f01e06b804a7dcf3ebb5bb5021c3df8:l:sv",
+    "source": "Group: :c:member:`~PyTypeObject.tp_getattr`, :c:member:`~PyTypeObject.tp_getattro`",
+    "previous": "Grupp: :c:member:`~PyTypeObject.tp_getattr`, :c:member:`~PyTypeObject.tp_getattro`",
+    "proposal": "Grupp: :c:member:`~PyTypeObject.tp_getattr`, :c:member:`~PyTypeObject.tp_getattro`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:ffe2de9860206ee8b8c1ba0d44e39e20:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_getattro`: a subtype inherits both :c:member:`~PyTypeObject.tp_getattr` and :c:member:`~PyTypeObject.tp_getattro` from its base type when the subtype's :c:member:`~PyTypeObject.tp_getattr` and :c:member:`~PyTypeObject.tp_getattro` are both ``NULL``.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_getattro`: en subtyp ärver både :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` båda är ``NULL``.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_getattro`: en subtyp ärver både :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_getattr` och :c:member:`~PyTypeObject.tp_getattro` båda är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e24ea105e5d622a4bc287e671cabbc19:l:sv",
+    "source": "This field is deprecated.  When it is defined, it should point to a function that acts the same as the :c:member:`~PyTypeObject.tp_setattro` function, but taking a C string instead of a Python string object to give the attribute name.",
+    "previous": "Detta fält är föråldrat.  När det definieras bör det peka på en funktion som fungerar på samma sätt som :c:member:`~PyTypeObject.tp_setattro`-funktionen, men som tar en C-sträng istället för ett Python-strängobjekt för att ge attributnamnet.",
+    "proposal": "Detta fält är föråldrat.  När det definieras bör det peka på en funktion som fungerar på samma sätt som :c:member:`~PyTypeObject.tp_setattro`-funktionen, men som tar en C-sträng i stället för ett Python-strängobjekt för att ge attributnamnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:083dfe14857bcd61ec7e776b03b3fb72:l:sv",
+    "source": "Group: :c:member:`~PyTypeObject.tp_setattr`, :c:member:`~PyTypeObject.tp_setattro`",
+    "previous": "Grupp: :c:member:`~PyTypeObject.tp_setattr`, :c:member:`~PyTypeObject.tp_setattro`",
+    "proposal": "Grupp: :c:member:`~PyTypeObject.tp_setattr`, :c:member:`~PyTypeObject.tp_setattro`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:67e0be3768777c44e605e1f701c13b8f:l:sv",
+    "source": "This field is inherited by subtypes together with :c:member:`~PyTypeObject.tp_setattro`: a subtype inherits both :c:member:`~PyTypeObject.tp_setattr` and :c:member:`~PyTypeObject.tp_setattro` from its base type when the subtype's :c:member:`~PyTypeObject.tp_setattr` and :c:member:`~PyTypeObject.tp_setattro` are both ``NULL``.",
+    "previous": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_setattro`: en subtyp ärver både :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` båda är ``NULL``.",
+    "proposal": "Detta fält ärvs av subtyper tillsammans med :c:member:`~PyTypeObject.tp_setattro`: en subtyp ärver både :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` från sin bastyp när subtypens :c:member:`~PyTypeObject.tp_setattr` och :c:member:`~PyTypeObject.tp_setattro` båda är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:83594e01f2d3cdb622af4219f5f56c39:l:sv",
+    "source": "Pointer to an additional structure that contains fields relevant only to objects which implement :term:`awaitable` and :term:`asynchronous iterator` protocols at the C-level.  See :ref:`async-structs` for details.",
+    "previous": "Pekare till en ytterligare struktur som innehåller fält som endast är relevanta för objekt som implementerar protokollen :term:`awaitable` och :term:`asynchronous iterator` på C-nivå.  Se :ref:`async-structs` för detaljer.",
+    "proposal": "Pekare till en ytterligare struktur som innehåller fält som endast är relevanta för objekt som implementerar protokollen :term:`awaitable` och :term:`asynchronous iterator` på C-nivå. Se :ref:`async-structs` för detaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:07c4c1486412f3b3072d777e16a53d5d:l:sv",
+    "source": "Formerly known as ``tp_compare`` and ``tp_reserved``.",
+    "previous": "Tidigare känd som ``tp_compare`` och ``tp_reserved``.",
+    "proposal": "Tidigare känd som ``tp_compare`` och ``tp_reserved``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
