@@ -1,14 +1,15 @@
-# Fedora Docs – svensk översättningsminnesfil
+# Fedora Docs – svensk granskningsstatus
 
-Källa är [Fedora Weblate](https://translate.fedoraproject.org/) via det autentiserade sök-API:t. Inventeringen omfattar samtliga 98 projekt med prefixet fedora-docs-l10n-. Uppgifterna hämtades 2027-01-01. Källornas respektive licenser anges per TMX-post. Fedora-översättare och projekt anges genom länkarna i source-location.
+Källa är [Fedora Weblate](https://translate.fedoraproject.org/) via autentiserat API. Inventeringen gäller 98 projekt med prefixet fedora-docs-l10n-. Licens och källänk anges per TMX-post. Datum 2027-01-01.
 
-## Leverans och begränsningar
+## Resultat och kvarstående arbete
 
-- TMX innehåller 2134 unika projekt–källtext–måltext-par. Skrivskyddade enheter och preliminära översättningar ingår inte i minnet.
-- 22 Weblate-enheter har kontrollerats efter rättning, inklusive automatiskt spridda rättningar. Tokenen hade skrivbehörighet för dessa enheter.
-- l10n-lint rapporterade 0 fel och 123 varningar. svlang markerade 344 par. Hunspell-resultat finns i hunspell-unknown.txt. En markering är inte automatiskt ett fel.
-- Fullständig manuell radgranskning är inte slutförd. Varningar och möjliga betydelsefel behöver fortsatt kontextuell bedömning. Tomma översättningar har inte nyskapats. TMX innehåller importerade översättningar med automatiska kontroller, inte enbart godkända poster.
-- qa.po innehåller unika textpar för kontroll. qa-findings.jsonl och lint.json innehåller resultat. Fixloggarna visar före- och eftertext för verifierade ändringar där direkt skrivning utfördes.
+- 2134 unika projekt–källtext–måltext-par i TMX. 4 486 översatta enheter från 11 projekt. 225 skrivskyddade enheter uteslöts.
+- 109 enheter rättade och verifierade via Weblate, inklusive automatiskt spridda rättningar. Se rättningsloggarna.
+- l10n-lint rapporterar 0 fel och 117 varningar. lint-triage.json beskriver varningarna. 70 gäller samma URL-mål med olika AsciiDoc-tolkning och 22 gäller svenska månadsnamn eller inledande länkar.
+- svlang markerar 66 textpar. Hunspell-listan innehåller även namn, kod och engelska källfragment. swedish-tm gav 42 alternativa träffar och terminologibanken 252 exakta källtermsträffar.
+- Fullständig manuell radgranskning och komplettering av saknade komponentöversättningar återstår. Sökningen omfattar befintliga svenska enheter och räknar inte alla källtexter utan svensk komponent. TMX är ett importerat minne med automatiska kontroller.
+- qa.po innehåller textparen. qa-findings.jsonl och lint.json innehåller råa kontrollresultat. Rättningsloggarna dokumenterar genomförda ändringar. weblate-source.zip innehåller API-underlaget.
 
 ## Projektstatus
 
