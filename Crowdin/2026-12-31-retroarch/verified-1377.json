@@ -1,0 +1,50 @@
+[
+  {
+    "project": "retroarch",
+    "stringId": 6135091,
+    "source": "'Weave' shows both fields on the same frame for full high resolution still image, 'Bob' sacrificies resolution clarity for motion clarity. 'Bob (Offset)' is Bob with the current field doubled into the full surface height with a one-line offset between fields, preserving the libretro output resolution while keeping Bob-style smooth motion. 'FastMAD (Motion Adaptive)' weaves still pixels and vertically-interpolates moving pixels per-pixel, full output height with neither weave's comb on motion nor bob's halved resolution. 'Off' makes the software renderer match the hardware (Vulkan/OpenGL) renderer behaviour by rasterising to all VRAM lines every frame and deferring scanout to the end of the frame, eliminating comb-on-motion in interlaced games. Note: programs that DMA to VRAM during scanout (some demos using >512-line PAL framebuffer-wrap tricks), or that update moving sprites via CPU-to-VRAM image transfers tied to the displayed field (e.g. Pro Pinball), may show stale rows or sprite ghosting under 'Off'; use 'Weave', 'Bob', 'Bob (Offset)', or 'FastMAD' for those.",
+    "old": "Vävning visar båda fälten i samma bildruta för en stillbild med full hög upplösning, medan Bob offrar upplösningsskärpa för rörelseskärpa. Bob (förskjuten) är Bob där det aktuella fältet dubbleras till hela ythöjden med en rads förskjutning mellan fälten. Det bevarar libretros utdataupplösning och behåller Bobs mjuka rörelser. FastMAD (rörelseanpassad) väver stilla bildpunkter och interpolerar rörliga bildpunkter lodrätt per pixel, med full utdatahöjd utan vävningens kamartefakter i rörelse eller Bobs halverade upplösning. Av får programvarurenderaren att motsvara maskinrenderarnas beteende genom att rasterisera alla VRAM-rader varje bildruta och skjuta upp skanningen till slutet av bildrutan, vilket eliminerar kamartefakter i rörelse i sammanflätade spel. Obs: Program som använder DMA till VRAM under skanningen, till exempel vissa demoscener med PAL-trick för återanvändning av bildbuffertar över 512 rader, eller uppdaterar rörliga sprites via CPU-till-VRAM-bildöverföringar kopplade till visat fält, till exempel Pro Pinball, kan visa inaktuella rader eller spökbilder med Av. Använd Vävning, Bob, Bob (förskjuten) eller FastMAD för dessa.",
+    "text": "”Vävning” visar båda fälten i samma bildruta för en stillbild med full upplösning. ”Bob” prioriterar rörelseskärpa framför upplösning. ”Bob (förskjuten)” fördubblar det aktuella fältet till hela bildytans höjd med en rads förskjutning mellan fälten.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6135529,
+    "source": "Replace native PSX affine texture mapping with perspective correct texture mapping. Eliminates position-dependent distortion and warping of textures, resulting in properly aligned textures. This option is applied only when PGXP Operation Mode is enabled. Supported by the hardware renderers and the software renderer.",
+    "old": "Ersätt PSX inbyggda affina texturmappning med perspektivkorrekt texturmappning. Det eliminerar positionsberoende förvrängning och skevning av texturer, vilket ger korrekt justerade texturer. Alternativet tillämpas endast när PGXP-driftläge är aktiverat. Stöds av maskinvaru- och programrenderarna.",
+    "text": "Ersätt PSX:s affina texturmappning med perspektivkorrekt texturmappning. Det eliminerar positionsberoende förvrängning och skevning av texturer och ger korrekt inriktade texturer. Alternativet gäller bara när PGXP-driftläget är aktiverat.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6139489,
+    "source": "Enabled will generate faster code, but potentially crash, by assuming sp and gp registers always point to ram, disabled is more widely compatible",
+    "old": "Aktiverat genererar snabbare kod men kan orsaka krascher genom att anta att SP- och GP-registren alltid pekar på RAM; inaktiverat är mer kompatibelt",
+    "text": "När alternativet är aktiverat genereras snabbare kod genom antagandet att SP- och GP-registren alltid pekar på RAM, men det kan orsaka krascher. Inaktiverat ger bättre kompatibilitet.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6156659,
+    "source": "Skip the per-sample processing of voices whose envelope has fully released. Audio output is identical; the optimization automatically disables itself while the SPU IRQ is in use. Saves roughly 5-10% of frame time. Disable for fully accurate SPU register state.",
+    "old": "Hoppa över bearbetning per sampling för röster vars amplitudkurva helt har släppt. Ljudutmatningen blir identisk. Optimeringen inaktiveras automatiskt medan SPU IRQ används. Sparar ungefär 5 till 10 % av bildrutetiden. Inaktivera för helt korrekt registertillstånd för SPU.",
+    "text": "Hoppa över bearbetning per sampling för röster vars amplitudkurva har klingat ut helt. Ljudet förblir identiskt. Optimeringen inaktiveras automatiskt när SPU:s avbrott används. Det sparar ungefär 5–10 % av bildrutetiden. Inaktivera för helt korrekt registertillstånd i SPU.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6168371,
+    "source": "Maximum VRAM used to keep uploaded HD replacement textures resident. Higher keeps more textures ready (smoother) but can exhaust VRAM on smaller GPUs and cause slowdown; lower it if you see stutter. Only used with Replace Textures.",
+    "old": "Högsta VRAM-mängd som används för att behålla uppladdade HD-ersättningstexturer i minnet. Högre värde håller fler texturer redo och ger jämnare visning, men kan tömma VRAM på mindre grafikprocessorer och orsaka sämre prestanda. Sänk värdet om du ser hack. Används endast med Ersätt texturer.",
+    "text": "Mängden grafikminne som högst får användas för uppladdade HD-ersättningstexturer. Ett högre värde håller fler texturer tillgängliga och ger jämnare visning, men kan fylla grafikminnet på mindre grafikkort och försämra prestandan. Sänk värdet om bilden hackar. Används bara med Ersätt texturer.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6168393,
+    "source": "Maximum system RAM used to keep decoded HD replacement textures, so they don't have to be re-read from disk. Only used with Replace Textures.",
+    "old": "Högsta system-RAM som används för att behålla avkodade HD-ersättningstexturer så att de inte behöver läsas från disken igen. Används endast med Ersätt texturer.",
+    "text": "Maximal mängd systemminne för avkodade HD-ersättningstexturer, så att de inte behöver läsas in från disken igen. Används bara med Ersätt texturer.",
+    "status": "verified"
+  }
+]
