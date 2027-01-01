@@ -1,0 +1,1 @@
+stop(gettextf("`datasets` must be a named list keyed by dataset title (e.g. list(Iris = iris)): the dataset selection option(s) %1$s select a title matching none of: %2$s", paste(selectionOptions, collapse = ", "), paste(names(datasets), collapse = ", ")), domain = NA)
