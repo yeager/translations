@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:24e558c943ad6205f7b1eeb1fccab611:l:sv",
+    "source": "UTF-32 Codecs",
+    "previous": "UTF-32 Codecs",
+    "proposal": "UTF-32-kodare och avkodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:9261b559975e7575098cc88df064c51b:l:sv",
+    "source": "These are the UTF-32 codec APIs:",
+    "previous": "Dessa är UTF-32 codec API:er:",
+    "proposal": "Dessa är API:erna för UTF-32-kodaren och -avkodaren:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:75a586de27aa6696dd38c604dc55a5b4:l:sv",
+    "source": "Decode *size* bytes from a UTF-32 encoded buffer string and return the corresponding Unicode object.  *errors* (if non-``NULL``) defines the error handling. It defaults to \"strict\".",
+    "previous": "Avkodar *size* byte från en UTF-32-kodad buffertsträng och returnerar motsvarande Unicode-objekt.  *errors* (om inte ``NULL``) definierar felhanteringen. Standardvärdet är \"strict\".",
+    "proposal": "Avkodar *size* byte från en UTF-32-kodad buffertsträng och returnerar motsvarande Unicode-objekt.  *errors* (om inte ``NULL``) definierar felhanteringen. Standardvärdet är \"strict\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:f3cabb56be840c2bc7b6e8056443fbde:l:sv",
+    "source": "If *byteorder* is non-``NULL``, the decoder starts decoding using the given byte order::",
+    "previous": "Om *byteorder* inte är ``NULL``, börjar avkodaren avkodningen med den angivna byteordningen::",
+    "proposal": "Om *byteorder* inte är ``NULL``, börjar avkodaren avkodningen med den angivna byteordningen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:39d6339e3c19aaa8a358a78e6ff0e565:l:sv",
+    "source": "*byteorder == -1: little endian\n*byteorder == 0:  native order\n*byteorder == 1:  big endian",
+    "previous": "*byteorder == -1: liten endian\n*byteorder == 0: inbyggd ordning\n*byteorder == 1: stor endian",
+    "proposal": "*byteorder == -1: little endian\n*byteorder == 0: inbyggd byteordning\n*byteorder == 1: big endian",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7b3d38700435461822dc842a625bbe2a:l:sv",
+    "source": "If ``*byteorder`` is zero, and the first four bytes of the input data are a byte order mark (BOM), the decoder switches to this byte order and the BOM is not copied into the resulting Unicode string.  If ``*byteorder`` is ``-1`` or ``1``, any byte order mark is copied to the output.",
+    "previous": "Om ``*byteorder`` är noll och de fyra första bytena i indata är en byteordermarkering (BOM), växlar avkodaren till denna byteordning och BOM kopieras inte till den resulterande Unicode-strängen.  Om ``*byteorder`` är ``-1`` eller ``1`` kopieras alla byteordermarkeringar till utdata.",
+    "proposal": "Om ``*byteorder`` är noll och de fyra första bytena i indata är en byteordermarkering (BOM), växlar avkodaren till denna byteordning och BOM kopieras inte till den resulterande Unicode-strängen.  Om ``*byteorder`` är ``-1`` eller ``1`` kopieras alla byteordermarkeringar till utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5cacb14cbc1076b72948dc877b8c9837:l:sv",
+    "source": "If *byteorder* is ``NULL``, the codec starts in native order mode.",
+    "previous": "Om *byteorder* är ``NULL`` startar codec i native order-läge.",
+    "proposal": "Om *byteorder* är ``NULL`` börjar kodaren eller avkodaren med inbyggd byteordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:60851fd53e39e0a3f48a68e9d0fbd43b:l:sv",
+    "source": "Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Returnerar ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Returnerar ``NULL`` om avkodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:41b6ae12beb164e2eaae97209dbc0ed7:l:sv",
+    "source": "If *consumed* is ``NULL``, behave like :c:func:`PyUnicode_DecodeUTF32`. If *consumed* is not ``NULL``, :c:func:`PyUnicode_DecodeUTF32Stateful` will not treat trailing incomplete UTF-32 byte sequences (such as a number of bytes not divisible by four) as an error. Those bytes will not be decoded and the number of bytes that have been decoded will be stored in *consumed*.",
+    "previous": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeUTF32`. Om *consumed* inte är ``NULL`` kommer :c:func:`PyUnicode_DecodeUTF32Stateful`` inte att behandla efterföljande ofullständiga UTF-32 byte-sekvenser (t.ex. ett antal byte som inte är delbart med fyra) som ett fel. Dessa byte kommer inte att avkodas och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "proposal": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeUTF32`. Om *consumed* inte är ``NULL`` kommer :c:func:`PyUnicode_DecodeUTF32Stateful` inte att behandla efterföljande ofullständiga UTF-32 bytesekvenser (t.ex. ett antal byte som inte är delbart med fyra) som ett fel. Dessa byte kommer inte att avkodas och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5d437d51ea2f3489d36d410e35eeeadf:l:sv",
+    "source": "Return a Python byte string using the UTF-32 encoding in native byte order. The string always starts with a BOM mark.  Error handling is \"strict\". Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Returnerar en Python-bytesträng med UTF-32-kodning i inbyggd byteordning. Strängen börjar alltid med en BOM-markering.  Felhanteringen är \"strikt\". Returnera ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Returnerar en Python-bytesträng med UTF-32-kodning i inbyggd byteordning. Strängen börjar alltid med en BOM-markering.  Felhanteringen är \"strict\". Returnera ``NULL`` om kodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:af2f9edc1127099b3babd5a04ba9b3ba:l:sv",
+    "source": "UTF-16 Codecs",
+    "previous": "UTF-16 Codecs",
+    "proposal": "UTF-16-kodare och avkodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:affe8a13ed9084a6757ee09449b94529:l:sv",
+    "source": "These are the UTF-16 codec APIs:",
+    "previous": "Dessa är UTF-16 codec API:er:",
+    "proposal": "Dessa är API:erna för UTF-16-kodaren och -avkodaren:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:f5f39d3eb6afd6ec88b0df60f6d1f497:l:sv",
+    "source": "Decode *size* bytes from a UTF-16 encoded buffer string and return the corresponding Unicode object.  *errors* (if non-``NULL``) defines the error handling. It defaults to \"strict\".",
+    "previous": "Avkodar *size* byte från en UTF-16-kodad buffertsträng och returnerar motsvarande Unicode-objekt.  *errors* (om inte ``NULL``) definierar felhanteringen. Standardvärdet är \"strict\".",
+    "proposal": "Avkodar *size* byte från en UTF-16-kodad buffertsträng och returnerar motsvarande Unicode-objekt.  *errors* (om inte ``NULL``) definierar felhanteringen. Standardvärdet är \"strict\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:0d85820e0945af7adcc92f743e032089:l:sv",
+    "source": "If ``*byteorder`` is zero, and the first two bytes of the input data are a byte order mark (BOM), the decoder switches to this byte order and the BOM is not copied into the resulting Unicode string.  If ``*byteorder`` is ``-1`` or ``1``, any byte order mark is copied to the output (where it will result in either a ``\\ufeff`` or a ``\\ufffe`` character).",
+    "previous": "Om ``*byteorder`` är noll och de två första bytena i indata är en byteordermarkering (BOM), växlar avkodaren till denna byteordning och BOM kopieras inte till den resulterande Unicode-strängen.  Om ``*byteorder`` är ``-1`` eller ``1`` kopieras alla byteordermarkeringar till utdata (där de resulterar i antingen en ``ufeff``- eller en ``ufffeff``-tecken).",
+    "proposal": "Om ``*byteorder`` är noll och de två första bytena i indata är en byteordermarkering (BOM), växlar avkodaren till denna byteordning och BOM kopieras inte till den resulterande Unicode-strängen.  Om ``*byteorder`` är ``-1`` eller ``1`` kopieras alla byteordermarkeringar till utdata (där de resulterar i antingen en ``\\ufeff``- eller en ``\\ufffe``-tecken).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:81f14d997ab86dfd0e293e7305a40d01:l:sv",
+    "source": "After completion, ``*byteorder`` is set to the current byte order at the end of input data.",
+    "previous": "Efter slutförandet ställs ``*byteorder`` in på den aktuella byteordningen i slutet av indata.",
+    "proposal": "Efter slutförandet ställs ``*byteorder`` in på den aktuella byteordningen i slutet av indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:50babce030edc17f316f6d3d6758a215:l:sv",
+    "source": "If *consumed* is ``NULL``, behave like :c:func:`PyUnicode_DecodeUTF16`. If *consumed* is not ``NULL``, :c:func:`PyUnicode_DecodeUTF16Stateful` will not treat trailing incomplete UTF-16 byte sequences (such as an odd number of bytes or a split surrogate pair) as an error. Those bytes will not be decoded and the number of bytes that have been decoded will be stored in *consumed*.",
+    "previous": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeUTF16`. Om *consumed* inte är ``NULL`` kommer :c:func:`PyUnicode_DecodeUTF16Stateful`` inte att behandla efterföljande ofullständiga UTF-16 byte-sekvenser (t.ex. ett udda antal byte eller ett delat surrogatpar) som ett fel. Dessa byte kommer inte att avkodas och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "proposal": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeUTF16`. Om *consumed* inte är ``NULL`` kommer :c:func:`PyUnicode_DecodeUTF16Stateful` inte att behandla efterföljande ofullständiga UTF-16 bytesekvenser (t.ex. ett udda antal byte eller ett delat surrogatpar) som ett fel. Dessa byte kommer inte att avkodas och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:adb5f07e617ac745abcd667a807b0ed1:l:sv",
+    "source": "Return a Python byte string using the UTF-16 encoding in native byte order. The string always starts with a BOM mark.  Error handling is \"strict\". Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Returnerar en Python-bytesträng med UTF-16-kodning i inbyggd byteordning. Strängen börjar alltid med en BOM-markering.  Felhanteringen är \"strikt\". Returnera ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Returnerar en Python-bytesträng med UTF-16-kodning i inbyggd byteordning. Strängen börjar alltid med en BOM-markering.  Felhanteringen är \"strict\". Returnera ``NULL`` om kodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:c0a23d9a796665fa298ffccec3bf59e5:l:sv",
+    "source": "UTF-7 Codecs",
+    "previous": "UTF-7-codecs",
+    "proposal": "UTF-7-kodare och avkodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:bbf04c14287a4a99b1e2d60c8dbfec07:l:sv",
+    "source": "These are the UTF-7 codec APIs:",
+    "previous": "Detta är UTF-7-codec API:er:",
+    "proposal": "Dessa är API:erna för UTF-7-kodaren och -avkodaren:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:934c0ed6c21f17eeea18ddf2652c2e69:l:sv",
+    "source": "Create a Unicode object by decoding *size* bytes of the UTF-7 encoded string *str*.  Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den UTF-7-kodade strängen *str*.  Returnera ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Skapa ett Unicode-objekt genom att avkoda *size* byte av den UTF-7-kodade strängen *str*. Returnera ``NULL`` om avkodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

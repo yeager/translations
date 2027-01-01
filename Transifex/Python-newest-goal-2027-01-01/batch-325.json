@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:1417e4c39f4affd791a926aa4c09b4ce:l:sv",
+    "source": "Setting encoding to ``NULL`` causes the default encoding to be used which is UTF-8.  The file system calls should use :c:func:`PyUnicode_FSConverter` for encoding file names. This uses the :term:`filesystem encoding and error handler` internally.",
+    "previous": "Om encoding sätts till ``NULL`` används standardkodningen UTF-8.  Filsystemets anrop bör använda :c:func:`PyUnicode_FSConverter` för kodning av filnamn. Detta använder :term:`filsystemets kodning och felhantering` internt.",
+    "proposal": "Om encoding sätts till ``NULL`` används standardkodningen UTF-8.  Filsystemets anrop bör använda :c:func:`PyUnicode_FSConverter` för kodning av filnamn. Detta använder :term:`filsystemets kodning och felhantering` internt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a5a57b8a008d340338d3435d9e367d2c:l:sv",
+    "source": "Error handling is set by errors which may also be set to ``NULL`` meaning to use the default handling defined for the codec.  Default error handling for all built-in codecs is \"strict\" (:exc:`ValueError` is raised).",
+    "previous": "Felhantering anges av errors som också kan anges till ``NULL`` vilket innebär att standardhanteringen som definierats för codec används.  Standardfelhanteringen för alla inbyggda codecs är \"strict\" (:exc:`ValueError` aktiveras).",
+    "proposal": "Felhantering anges av errors som också kan anges till ``NULL`` vilket innebär att standardhanteringen som definierats för codec används.  Standardfelhanteringen för alla inbyggda codecs är \"strict\" (:exc:`ValueError` aktiveras).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:e81fc9c41a0a34c61da25717e30234a5:l:sv",
+    "source": "Generic Codecs",
+    "previous": "Generiska codecs",
+    "proposal": "Lokalkodning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5361265e1b208b6556e4d1f4c07db9cf:l:sv",
+    "source": "The following macro is provided:",
+    "previous": "Följande makro tillhandahålls:",
+    "proposal": "Felhanteringen anges av *errors*, som också kan sättas till ``NULL``. Då används den standardhantering som definierats för kodaren eller avkodaren. Standardfelhanteringen för alla inbyggda kodare och avkodare är ”strict” (ett :exc:`ValueError` genereras).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:1355f3197d56b8e50079d696467a4f3a:l:sv",
+    "source": "The Unicode code point ``U+FFFD`` (replacement character).",
+    "previous": "Unicode-kodpunkten ``U+FFFD`` (ersättningstecken).",
+    "proposal": "Unicode-kodpunkten ``U+FFFD`` (ersättningstecken).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:4ce3e998bd3f6331b698508f849352e3:l:sv",
+    "source": "These are the generic codec APIs:",
+    "previous": "Dessa är de generiska codec-API:erna:",
+    "proposal": "Dessa är API:erna för generiska kodare och avkodare:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:9799a6454856e2ee444a0b7658f5a875:l:sv",
+    "source": "Create a Unicode object by decoding *size* bytes of the encoded string *str*. *encoding* and *errors* have the same meaning as the parameters of the same name in the :func:`str` built-in function.  The codec to be used is looked up using the Python codec registry.  Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den kodade strängen *str*. *encoding* och *errors* har samma betydelse som parametrarna med samma namn i den inbyggda funktionen :func:`str`.  Den codec som ska användas söks upp med hjälp av Pythons codec-register.  Returnera ``NULL`` om ett undantag uppstod av codec.",
+    "proposal": "Skapa ett Unicode-objekt genom att avkoda *size* byte av den kodade strängen *str*. *encoding* och *errors* har samma betydelse som parametrarna med samma namn i den inbyggda funktionen :func:`str`. Den kodare eller avkodare som ska användas söks upp i Pythons register över kodare och avkodare. Returnera ``NULL`` om ett undantag genererades av avkodaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5a2766224411ef4e5778dc98d10f4569:l:sv",
+    "source": "Encode a Unicode object and return the result as Python bytes object. *encoding* and *errors* have the same meaning as the parameters of the same name in the Unicode :meth:`~str.encode` method. The codec to be used is looked up using the Python codec registry. Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Kodar ett Unicode-objekt och returnerar resultatet som ett Python bytes-objekt. *encoding* och *errors* har samma betydelse som parametrarna med samma namn i Unicode :meth:`~str.encode`-metoden. Den codec som ska användas söks upp med hjälp av Pythons codec-register. Returnera ``NULL`` om ett undantag uppstod av codec.",
+    "proposal": "Kodar ett Unicode-objekt och returnerar resultatet som ett Python-objekt av typen bytes. *encoding* och *errors* har samma betydelse som parametrarna med samma namn i Unicode-metoden :meth:`~str.encode`. Kodaren söks upp i Pythons register över kodare och avkodare. Returnera ``NULL`` om ett undantag genererades av kodaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:77485a325dfff3b7e336bbf1afe481e8:l:sv",
+    "source": "UTF-8 Codecs",
+    "previous": "UTF-8-codecs",
+    "proposal": "UTF-8-kodare och avkodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:c8ac8c603b41f8a94b051389bb37a8a5:l:sv",
+    "source": "These are the UTF-8 codec APIs:",
+    "previous": "Dessa är UTF-8 codec API:er:",
+    "proposal": "Dessa är API:erna för UTF-8-kodaren och -avkodaren:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:f23cb73205c5d1608e40fa67d284ddcf:l:sv",
+    "source": "Create a Unicode object by decoding *size* bytes of the UTF-8 encoded string *str*. Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den UTF-8-kodade strängen *str*. Returnerar ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den UTF-8-kodade strängen *str*. Returnera ``NULL`` om avkodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:87a48e677305279da0a079f5045191a9:l:sv",
+    "source": "If *consumed* is ``NULL``, behave like :c:func:`PyUnicode_DecodeUTF8`. If *consumed* is not ``NULL``, trailing incomplete UTF-8 byte sequences will not be treated as an error. Those bytes will not be decoded and the number of bytes that have been decoded will be stored in *consumed*.",
+    "previous": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeUTF8`. Om *consumed* inte är ``NULL``, kommer efterföljande ofullständiga UTF-8 byte-sekvenser inte att behandlas som ett fel. Dessa byte kommer inte att avkodas och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "proposal": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeUTF8`. Om *consumed* inte är ``NULL``, kommer efterföljande ofullständiga UTF-8 byte-sekvenser inte att behandlas som ett fel. Dessa byte kommer inte att avkodas och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:dbf3fae552a07004b53610ec01a8dc1c:l:sv",
+    "source": "Encode a Unicode object using UTF-8 and return the result as Python bytes object.  Error handling is \"strict\".  Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Kodar ett Unicode-objekt med UTF-8 och returnerar resultatet som Python bytes-objekt.  Felhanteringen är \"strikt\".  Returnera ``NULL`` om ett undantag uppstod av codec.",
+    "proposal": "Kodar ett Unicode-objekt med UTF-8 och returnerar resultatet som ett Python-objekt av typen bytes. Felhanteringen är ”strict”. Returnera ``NULL`` om kodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:33f1c66c66ddc8d32d781fa40aa39f3f:l:sv",
+    "source": "The function fails if the string contains surrogate code points (``U+D800`` - ``U+DFFF``).",
+    "previous": "Funktionen misslyckas om strängen innehåller surrogatkodpunkter (``U+D800`` - ``U+DFFF``).",
+    "proposal": "Funktionen misslyckas om strängen innehåller surrogatkodpunkter (``U+D800`` - ``U+DFFF``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a2d0489d39892357596bf807405cf45f:l:sv",
+    "source": "Return a pointer to the UTF-8 encoding of the Unicode object, and store the size of the encoded representation (in bytes) in *size*.  The *size* argument can be ``NULL``; in this case no size will be stored.  The returned buffer always has an extra null byte appended (not included in *size*), regardless of whether there are any other null code points.",
+    "previous": "Returnerar en pekare till UTF-8-kodningen av Unicode-objektet och lagrar storleken på den kodade representationen (i byte) i *size*.  Argumentet *size* kan vara ``NULL``; i så fall lagras ingen storlek.  Den returnerade bufferten har alltid en extra null-byte tillagd (ingår inte i *size*), oavsett om det finns några andra null-kodpunkter.",
+    "proposal": "Returnerar en pekare till UTF-8-kodningen av Unicode-objektet och lagrar storleken på den kodade representationen (i byte) i *size*.  Argumentet *size* kan vara ``NULL``; i så fall lagras ingen storlek.  Den returnerade bufferten har alltid en extra null-byte tillagd (ingår inte i *size*), oavsett om det finns några andra null-kodpunkter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:2804affe5ee267296c5f608e6943f87f:l:sv",
+    "source": "On error, set an exception, set *size* to ``-1`` (if it's not NULL) and return ``NULL``.",
+    "previous": "Vid fel, sätt ett undantag, sätt *size* till ``-1`` (om det inte är NULL) och returnera ``NULL``.",
+    "proposal": "Vid fel anges ett undantag, *size* sätts till ``-1`` (om det inte är NULL) och ``NULL`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7d3f355d3b804931f55fb3edabd179d8:l:sv",
+    "source": "This caches the UTF-8 representation of the string in the Unicode object, and subsequent calls will return a pointer to the same buffer.  The caller is not responsible for deallocating the buffer. The buffer is deallocated and pointers to it become invalid when the Unicode object is garbage collected.",
+    "previous": "Detta cachelagrar UTF-8-representationen av strängen i Unicode-objektet, och efterföljande anrop returnerar en pekare till samma buffert.  Den som anropar är inte ansvarig för att deallokera bufferten. Bufferten deallokeras och pekare till den blir ogiltiga när Unicode-objektet garbage collectas.",
+    "proposal": "Detta cachelagrar UTF-8-representationen av strängen i Unicode-objektet, och efterföljande anrop returnerar en pekare till samma buffert. Den som anropar ansvarar inte för att deallokera bufferten. Bufferten deallokeras och pekare till den blir ogiltiga när Unicode-objektet skräpsamlas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:d7ae9f0492b47e3893ea202f6f113fab:l:sv",
+    "source": "This function is a part of the :ref:`limited API <limited-c-api>`.",
+    "previous": "Denna funktion är en del av :ref:``limited API <limited-c-api>`.",
+    "proposal": "Denna funktion är en del av :ref:`limited API <limited-c-api>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:82fce31a460e87df96fcb8fe64695b4f:l:sv",
+    "source": "As :c:func:`PyUnicode_AsUTF8AndSize`, but does not store the size.",
+    "previous": "Som :c:func:`PyUnicode_AsUTF8AndSize`, men lagrar inte storleken.",
+    "proposal": "Som :c:func:`PyUnicode_AsUTF8AndSize`, men lagrar inte storleken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:26be2d602b7f3d42515cf2e9c622bd79:l:sv",
+    "source": "This function does not have any special behavior for `null characters <https://en.wikipedia.org/wiki/Null_character>`_ embedded within *unicode*. As a result, strings containing null characters will remain in the returned string, which some C functions might interpret as the end of the string, leading to truncation. If truncation is an issue, it is recommended to use :c:func:`PyUnicode_AsUTF8AndSize` instead.",
+    "previous": "Denna funktion har inget speciellt beteende för `nulltecken <https://en.wikipedia.org/wiki/Null_character>`_ som är inbäddade i *unicode*. Därför kommer strängar som innehåller nolltecken att finnas kvar i den returnerade strängen, vilket vissa C-funktioner kan tolka som slutet på strängen, vilket leder till trunkering. Om trunkering är ett problem rekommenderas det att använda :c:func:`PyUnicode_AsUTF8AndSize` istället.",
+    "proposal": "Denna funktion har inget speciellt beteende för `nulltecken <https://en.wikipedia.org/wiki/Null_character>`_ som är inbäddade i *unicode*. Därför kommer strängar som innehåller nolltecken att finnas kvar i den returnerade strängen, vilket vissa C-funktioner kan tolka som slutet på strängen, vilket leder till trunkering. Om trunkering är ett problem rekommenderas det att använda :c:func:`PyUnicode_AsUTF8AndSize` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

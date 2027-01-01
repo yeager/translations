@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a2b2156452cbbf654bc1abbb258a2700:l:sv",
+    "source": ":ref:`PyArg_Parse\\* converter <arg-parsing>`: decode :class:`bytes` objects -- obtained either directly or indirectly through the :class:`os.PathLike` interface -- to :class:`str` using :c:func:`PyUnicode_DecodeFSDefaultAndSize`; :class:`str` objects are output as-is. *result* must be an address of a C variable of type :c:expr:`PyObject*` (or :c:expr:`PyUnicodeObject*`). On success, set the variable to a new :term:`strong reference` to a :ref:`Unicode object <unicodeobjects>` which must be released when it is no longer used and return a non-zero value (:c:macro:`Py_CLEANUP_SUPPORTED`). Embedded null characters are not allowed in the result. On failure, return ``0`` with an exception set.",
+    "previous": ":ref:`PyArg_Parse\\* converter <arg-parsing>`: avkodar :class:`bytes`-objekt -- erhållna antingen direkt eller indirekt genom :class:`os.PathLike`-gränssnittet -- till :class:`str` med :c:func:`PyUnicode_DecodeFSDefaultAndSize`; :class:`str`-objekt matas ut som de är. *result* måste vara en adress till en C-variabel av typen :c:expr:`PyObject*` (eller :c:expr:`PyUnicodeObject*`). Vid framgång, sätt variabeln till en ny :term:`strong reference` till en :ref:`Unicode object <unicodeobjects>` som måste släppas när den inte längre används och returnera ett icke-noll värde (:c:macro:`Py_CLEANUP_SUPPORTED`). Inbäddade nolltecken är inte tillåtna i resultatet. Vid misslyckande returneras ``0`` med en undantagsuppsättning.",
+    "proposal": ":ref:`PyArg_Parse\\* converter <arg-parsing>`: avkodar :class:`bytes`-objekt -- erhållna antingen direkt eller indirekt genom :class:`os.PathLike`-gränssnittet -- till :class:`str` med :c:func:`PyUnicode_DecodeFSDefaultAndSize`; :class:`str`-objekt matas ut som de är. *result* måste vara en adress till en C-variabel av typen :c:expr:`PyObject*` (eller :c:expr:`PyUnicodeObject*`). Vid framgång, sätt variabeln till en ny :term:`strong reference` till en :ref:`Unicode object <unicodeobjects>` som måste släppas när den inte längre används och returnera ett icke-noll värde (:c:macro:`Py_CLEANUP_SUPPORTED`). Inbäddade nolltecken är inte tillåtna i resultatet. Vid misslyckande returneras ``0`` med en undantagsuppsättning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a1e2e176f84a5ba271bd6e890c22387b:l:sv",
+    "source": "If *obj* is ``NULL``, release the strong reference to the object referred to by *result* and return ``1``.",
+    "previous": "Om *obj* är ``NULL``, släpp den starka referensen till det objekt som *result* hänvisar till och returnera ``1``.",
+    "proposal": "Om *obj* är ``NULL``, släpp den starka referensen till det objekt som *result* hänvisar till och returnera ``1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7ccc574baab6d4afb210f8fa7be3293a:l:sv",
+    "source": "Decode a string from the :term:`filesystem encoding and error handler`.",
+    "previous": "Avkodar en sträng från :term:`filsystemets kodning och felhantering`.",
+    "proposal": "Lokalkodning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:07e02ca2e180da98b287a4c6347e9ee3:l:sv",
+    "source": "If you need to decode a string from the current locale encoding, use :c:func:`PyUnicode_DecodeLocaleAndSize`.",
+    "previous": "Om du behöver avkoda en sträng från den aktuella lokala kodningen, använd :c:func:`PyUnicode_DecodeLocaleAndSize`.",
+    "proposal": "Om du behöver avkoda en sträng från den aktuella lokala kodningen, använd :c:func:`PyUnicode_DecodeLocaleAndSize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:33f387c6ef4c86317ceafca2aa2b48a1:l:sv",
+    "source": "The :term:`filesystem error handler <filesystem encoding and error handler>` is now used.",
+    "previous": "Nu används :term:`filsystem error handler <filesystem encoding and error handler>`.",
+    "proposal": "Använd :c:func:`PyUnicode_DecodeFSDefaultAndSize` för att avkoda en sträng från :term:`filesystem encoding and error handler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:ed1f9ef540d95a3c1f11a11f4684aa1c:l:sv",
+    "source": "Decode a null-terminated string from the :term:`filesystem encoding and error handler`.",
+    "previous": "Avkoda en nollavslutad sträng från :term:`filsystemets kodning och felhantering`.",
+    "proposal": "Avkoda en nollavslutad sträng från :term:`filsystemets kodning och felhantering`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:0c8a1821e5579d8ed2a3d79c17cfd399:l:sv",
+    "source": "If the string length is known, use :c:func:`PyUnicode_DecodeFSDefaultAndSize`.",
+    "previous": "Om stränglängden är känd, använd :c:func:`PyUnicode_DecodeFSDefaultAndSize`.",
+    "proposal": "Om stränglängden är känd, använd :c:func:`PyUnicode_DecodeFSDefaultAndSize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:65d36810f6bac092e1b9fe17818fc4fd:l:sv",
+    "source": "Encode a Unicode object to the :term:`filesystem encoding and error handler`, and return :class:`bytes`. Note that the resulting :class:`bytes` object can contain null bytes.",
+    "previous": "Kodar ett Unicode-objekt till :term:`filsystemets kodning och felhantering`, och returnerar :class:`bytes`. Observera att det resulterande :class:`bytes`-objektet kan innehålla nollbytes.",
+    "proposal": "Kodar ett Unicode-objekt med :term:`filesystem encoding and error handler` och returnerar :class:`bytes`. Observera att det resulterande :class:`bytes`-objektet kan innehålla nollbytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:9559e7e8b691b9248fad053e9a52c0fe:l:sv",
+    "source": "If you need to encode a string to the current locale encoding, use :c:func:`PyUnicode_EncodeLocale`.",
+    "previous": "Om du behöver koda en sträng till den aktuella locale-kodningen, använd :c:func:`PyUnicode_EncodeLocale`.",
+    "proposal": "Om du behöver koda en sträng till den aktuella lokalkodningen, använd :c:func:`PyUnicode_EncodeLocale`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:d823e4b1c26a128a35fb9cccc4a8f87a:l:sv",
+    "source": "wchar_t Support",
+    "previous": "wchar_t Stöd",
+    "proposal": "Stöd för wchar_t",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:b710e5f8af0225e281e8579e6ebd243b:l:sv",
+    "source": ":c:type:`wchar_t` support for platforms which support it:",
+    "previous": ":c:type:`wchar_t` stöd för plattformar som stödjer det:",
+    "proposal": ":c:type:`wchar_t` stöds på plattformar som har denna typ:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a1d45be71a292e607be97a88262113bf:l:sv",
+    "source": "Create a Unicode object from the :c:type:`wchar_t` buffer *wstr* of the given *size*. Passing ``-1`` as the *size* indicates that the function must itself compute the length, using :c:func:`!wcslen`. Return ``NULL`` on failure.",
+    "previous": "Skapar ett Unicode-objekt från :c:type:`wchar_t`-bufferten *wstr* med den angivna *storleken*. Om du anger ``-1`` som *storlek* indikerar det att funktionen själv måste beräkna längden med hjälp av :c:func:`!wcslen`. Returnerar ``NULL`` om den misslyckas.",
+    "proposal": "Skapar ett Unicode-objekt från :c:type:`wchar_t`-bufferten *wstr* med den angivna *size*. Om du anger ``-1`` som *size* indikerar det att funktionen själv måste beräkna längden med hjälp av :c:func:`!wcslen`. Returnerar ``NULL`` om den misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:525c99805df5aefed7df3cd0d6b1cdc5:l:sv",
+    "source": "Copy the Unicode object contents into the :c:type:`wchar_t` buffer *wstr*.  At most *size* :c:type:`wchar_t` characters are copied (excluding a possibly trailing null termination character).  Return the number of :c:type:`wchar_t` characters copied or ``-1`` in case of an error.",
+    "previous": "Kopiera Unicode-objektets innehåll till :c:type:`wchar_t`-bufferten *wstr*.  Högst *storlek* :c:type:`wchar_t`-tecken kopieras (exklusive ett eventuellt avslutande null-tecken).  Returnerar antalet :c:type:`wchar_t`-tecken som kopierats eller ``-1`` i händelse av ett fel.",
+    "proposal": "Kopierar Unicode-objektets innehåll till :c:type:`wchar_t`-bufferten *wstr*.  Högst *size* :c:type:`wchar_t`-tecken kopieras (exklusive ett eventuellt avslutande null-tecken).  Returnerar antalet :c:type:`wchar_t`-tecken som kopierats eller ``-1`` i händelse av ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5b225acd5e10bf5d2d6185120b61b646:l:sv",
+    "source": "When *wstr* is ``NULL``, instead return the *size* that would be required to store all of *unicode* including a terminating null.",
+    "previous": "När *wstr* är ``NULL``, returneras istället den *storlek* som skulle krävas för att lagra hela *unicode* inklusive en avslutande null.",
+    "proposal": "När *wstr* är ``NULL``, returneras i stället den *size* som skulle krävas för att lagra hela *unicode* inklusive en avslutande nolltecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:8e94d3063a77e3afee46d0e5eef4ffca:l:sv",
+    "source": "Note that the resulting :c:expr:`wchar_t*` string may or may not be null-terminated.  It is the responsibility of the caller to make sure that the :c:expr:`wchar_t*` string is null-terminated in case this is required by the application. Also, note that the :c:expr:`wchar_t*` string might contain null characters, which would cause the string to be truncated when used with most C functions.",
+    "previous": "Observera att den resulterande :c:expr:`wchar_t*`-strängen kan vara eller inte vara nollterminerad.  Det är anroparens ansvar att se till att :c:expr:`wchar_t*`-strängen är nollterminerad om detta krävs av programmet. Observera också att strängen :c:expr:`wchar_t*` kan innehålla nolltecken, vilket gör att strängen blir avkortad när den används med de flesta C-funktioner.",
+    "proposal": "Observera att den resulterande :c:expr:`wchar_t*`-strängen kan vara eller inte vara nollterminerad.  Det är anroparens ansvar att se till att :c:expr:`wchar_t*`-strängen är nollterminerad om detta krävs av programmet. Observera också att strängen :c:expr:`wchar_t*` kan innehålla nolltecken, vilket gör att strängen blir avkortad när den används med de flesta C-funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:d8aba3d0dfa4fd319ee45e84165b50a9:l:sv",
+    "source": "Convert the Unicode object to a wide character string. The output string always ends with a null character. If *size* is not ``NULL``, write the number of wide characters (excluding the trailing null termination character) into *\\*size*. Note that the resulting :c:type:`wchar_t` string might contain null characters, which would cause the string to be truncated when used with most C functions. If *size* is ``NULL`` and the :c:expr:`wchar_t*` string contains null characters a :exc:`ValueError` is raised.",
+    "previous": "Konverterar Unicode-objektet till en bred teckensträng. Utdatasträngen slutar alltid med ett null-tecken. Om *size* inte är ``NULL``, skriv antalet breda tecken (exklusive det avslutande nulltecknet) till *\\*size*. Observera att den resulterande :c:type:`wchar_t`-strängen kan innehålla nolltecken, vilket gör att strängen blir avkortad när den används med de flesta C-funktioner. Om *size* är ``NULL`` och strängen :c:expr:`wchar_t*` innehåller nolltecken, uppstår ett :exc:`ValueError`.",
+    "proposal": "Konverterar Unicode-objektet till en bred teckensträng. Utdatasträngen slutar alltid med ett nolltecken. Om *size* inte är ``NULL``, skrivs antalet breda tecken (exklusive det avslutande nulltecknet) till *\\*size*. Observera att den resulterande :c:type:`wchar_t`-strängen kan innehålla nolltecken, vilket gör att strängen blir avkortad när den används med de flesta C-funktioner. Om *size* är ``NULL`` och strängen :c:expr:`wchar_t*` innehåller nolltecken, uppstår ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:e39b9561bdd247ea51ce66d0160268a2:l:sv",
+    "source": "Returns a buffer allocated by :c:macro:`PyMem_New` (use :c:func:`PyMem_Free` to free it) on success. On error, returns ``NULL`` and *\\*size* is undefined. Raises a :exc:`MemoryError` if memory allocation is failed.",
+    "previous": "Returnerar en buffert som allokerats av :c:macro:`PyMem_New` (använd :c:func:`PyMem_Free` för att frigöra den) vid framgång. Vid fel returneras ``NULL`` och *\\*size* är odefinierad. Skapar ett :exc:`MemoryError` om minnesallokeringen misslyckades.",
+    "proposal": "Returnerar en buffert som allokerats av :c:macro:`PyMem_New` (använd :c:func:`PyMem_Free` för att frigöra den) vid framgång. Vid fel returneras ``NULL`` och *\\*size* är odefinierad. Ett :exc:`MemoryError` genereras om minnesallokeringen misslyckades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:8cd5fa8b3ac29c80e200cc6cfecc0dbb:l:sv",
+    "source": "Raises a :exc:`ValueError` if *size* is ``NULL`` and the :c:expr:`wchar_t*` string contains null characters.",
+    "previous": "Utlöser ett :exc:`ValueError` om *size* är ``NULL`` och strängen :c:expr:`wchar_t*` innehåller null-tecken.",
+    "proposal": "Utlöser ett :exc:`ValueError` om *size* är ``NULL`` och strängen :c:expr:`wchar_t*` innehåller null-tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:17e9cb6e1e5cec82da081e84ee4fa4eb:l:sv",
+    "source": "Built-in Codecs",
+    "previous": "Inbyggda codecs",
+    "proposal": "Inbyggda kodare och avkodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:52d2e6b3a55e54c3eefb36367e9edb9f:l:sv",
+    "source": "Many of the following APIs take two arguments encoding and errors, and they have the same semantics as the ones of the built-in :func:`str` string object constructor.",
+    "previous": "Många av följande API:er tar två argument, encoding och errors, och de har samma semantik som den inbyggda :func:`str`-konstruktören för strängobjekt.",
+    "proposal": "Många av följande API:er tar två argument, encoding och errors, och de har samma semantik som den inbyggda :func:`str`-konstruktören för strängobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
