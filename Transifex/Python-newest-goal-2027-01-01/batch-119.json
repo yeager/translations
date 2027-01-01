@@ -1,0 +1,352 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:b32cde83aa8cb100a4409dc3263d51b1:l:sv",
+    "source": "Thread safety for dict objects",
+    "previous": "Trådsäkerhet för dict-objekt",
+    "proposal": "Trådsäkerhet för dict-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:6e9c5e6db2fcfc28c9ee3495fff797c6:l:sv",
+    "source": "Creating a dictionary with the :class:`dict` constructor is atomic when the argument to it is a :class:`dict` or a :class:`tuple`. When using the :meth:`dict.fromkeys` method, dictionary creation is atomic when the argument is a :class:`dict`, :class:`tuple`, :class:`set` or :class:`frozenset`.",
+    "previous": "Att skapa en dictionary med :class:`dict`-konstruktören är atomiskt när argumentet till den är en :class:`dict` eller en :class:`tuple`. När metoden :meth:`dict.fromkeys` används är skapandet av en ordbok atomiskt när argumentet är en :class:`dict`, :class:`tuple`, :class:`set` eller :class:`frozenset`.",
+    "proposal": "Att skapa en ordbok med :class:`dict`-konstruktören är atomiskt när argumentet till den är en :class:`dict` eller en :class:`tuple`. När metoden :meth:`dict.fromkeys` används är skapandet av en ordbok atomiskt när argumentet är en :class:`dict`, :class:`tuple`, :class:`set` eller :class:`frozenset`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:ca935283ff589b8764a9cc33c1368c06:l:sv",
+    "source": "The following operations and functions are :term:`lock-free` and :term:`atomic <atomic operation>`.",
+    "previous": "Följande operationer och funktioner är :term:`lock-free` och :term:`atomic <atomic operation>`.",
+    "proposal": "Följande operationer och funktioner är :term:`låsfria <lock-free>` och :term:`atomiska <atomic operation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:31467e61738209013159a30fee6b7388:l:sv",
+    "source": "d[key]       # dict.__getitem__\nd.get(key)   # dict.get\nkey in d     # dict.__contains__\nlen(d)       # dict.__len__",
+    "previous": "d[nyckel] # dict.__getitem__\nd.get(nyckel) # dict.get\nnyckel i d # dict.__contains__\nlen(d) # dict.__len__",
+    "proposal": "d[key]       # dict.__getitem__\nd.get(key)   # dict.get\nkey in d     # dict.__contains__\nlen(d)       # dict.__len__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:47e534946046382ea33a57627b3eed24:l:sv",
+    "source": "d[key] = value        # write\ndel d[key]            # delete\nd.pop(key)            # remove and return\nd.popitem()           # remove and return last item\nd.setdefault(key, v)  # insert if missing",
+    "previous": "d[nyckel] = värde # skriv\ndel d[nyckel] # radera\nd.pop(key) # ta bort och returnera\nd.popitem() # ta bort och returnera sista objektet\nd.setdefault(key, v) # infoga om det saknas",
+    "proposal": "d[key] = value        # write\ndel d[key]            # delete\nd.pop(key)            # remove and return\nd.popitem()           # remove and return last item\nd.setdefault(key, v)  # insert if missing",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:fcbe5bfc40ca1eb74bc1a8fc40f2332a:l:sv",
+    "source": "These operations may compare keys using :meth:`~object.__eq__`, which can execute arbitrary Python code. During such comparisons, the dictionary may be modified by another thread. For built-in types like :class:`str`, :class:`int`, and :class:`float`, that implement :meth:`~object.__eq__` in C, the underlying lock is not released during comparisons and this is not a concern.",
+    "previous": "Dessa operationer kan jämföra nycklar med hjälp av :meth:`~object.__eq__`, vilket kan exekvera godtycklig Python-kod. Under sådana jämförelser kan ordlistan modifieras av en annan tråd. För inbyggda typer som :class:`str`, :class:`int` och :class:`float`, som implementerar :meth:`~object.__eq__` i C, frigörs inte det underliggande låset under jämförelser och detta är inte ett problem.",
+    "proposal": "Dessa operationer kan jämföra nycklar med hjälp av :meth:`~object.__eq__`, vilket kan exekvera godtycklig Python-kod. Under sådana jämförelser kan ordboken modifieras av en annan tråd. För inbyggda typer som :class:`str`, :class:`int` och :class:`float`, som implementerar :meth:`~object.__eq__` i C, frigörs inte det underliggande låset under jämförelser och detta är inte ett problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:838ac73f7f0dcff092724c3fe4701203:l:sv",
+    "source": "The following operations return new objects and hold the :term:`per-object lock` for the duration of the operation:",
+    "previous": "Följande operationer returnerar nya objekt och håller :term:`per-object lock` under hela operationens varaktighet:",
+    "proposal": "Följande operationer returnerar nya objekt och håller :term:`per-object lock` under hela operationens varaktighet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:4e3c03a48a4e0aec94c9386b6d6b6047:l:sv",
+    "source": "d.copy()      # returns a shallow copy of the dictionary\nd | other     # merges two dicts into a new dict\nd.keys()      # returns a new dict_keys view object\nd.values()    # returns a new dict_values view object\nd.items()     # returns a new dict_items view object",
+    "previous": "d.copy() # returnerar en ytlig kopia av ordlistan\nd | other # slår samman två dikteringar till en ny diktering\nd.keys() # returnerar ett nytt dict_keys-vyobjekt\nd.values() # returnerar ett nytt dict_values-vyobjekt\nd.items() # returnerar ett nytt dict_items-vyobjekt",
+    "proposal": "d.copy()      # returns a shallow copy of the dictionary\nd | other     # merges two dicts into a new dict\nd.keys()      # returns a new dict_keys view object\nd.values()    # returns a new dict_values view object\nd.items()     # returns a new dict_items view object",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:d0b5089ef0f33a60665945ce369619eb:l:sv",
+    "source": "The :meth:`~dict.clear` method holds the lock for its duration. Other threads cannot observe elements being removed.",
+    "previous": "Metoden :meth:`~dict.clear` håller låset under hela dess giltighetstid. Andra trådar kan inte observera när element tas bort.",
+    "proposal": "Metoden :meth:`~dict.clear` håller låset under hela dess giltighetstid. Andra trådar kan inte observera när element tas bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:6359e8e79e7e9cc9bc508e4fb3e23118:l:sv",
+    "source": "The following operations lock both dictionaries. For :meth:`~dict.update` and ``|=``, this applies only when the other operand is a :class:`dict` that uses the standard dict iterator (but not subclasses that override iteration). For equality comparison, this applies to :class:`dict` and its subclasses:",
+    "previous": "Följande operationer låser båda ordböckerna. För :meth:`~dict.update` och ``|=`` gäller detta endast när den andra operanden är en :class:`dict` som använder standard dict iterator (men inte underklasser som åsidosätter iteration). För jämlikhetsjämförelse gäller detta för :class:`dict` och dess underklasser:",
+    "proposal": "Följande operationer låser båda ordböckerna. För :meth:`~dict.update` och ``|=`` gäller detta endast när den andra operanden är en :class:`dict` som använder den vanliga iteratorn för dict (men inte underklasser som åsidosätter iterationen). För jämlikhetsjämförelse gäller detta för :class:`dict` och dess underklasser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:9ac4b2096bd7ea61d677135e12ad8d87:l:sv",
+    "source": "d.update(other_dict)  # both locked when other_dict is a dict\nd |= other_dict       # both locked when other_dict is a dict\nd == other_dict       # both locked for dict and subclasses",
+    "previous": "d.update(other_dict) # båda låsta när other_dict är en dikt\nd |= other_dict # båda låsta när other_dict är en dict\nd == other_dict # båda låsta för dict och underklasser",
+    "proposal": "d.update(other_dict)  # both locked when other_dict is a dict\nd |= other_dict       # both locked when other_dict is a dict\nd == other_dict       # both locked for dict and subclasses",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:b0da98e7a2ca1e84115123203a031592:l:sv",
+    "source": "All comparison operations also compare values using :meth:`~object.__eq__`, so for non-built-in types the lock may be released during comparison.",
+    "previous": "Alla jämförelseoperationer jämför också värden med hjälp av :meth:`~object.__eq__`, så för icke inbyggda typer kan låset släppas under jämförelsen.",
+    "proposal": "Alla jämförelseoperationer jämför också värden med hjälp av :meth:`~object.__eq__`, så för icke inbyggda typer kan låset släppas under jämförelsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:9ce04e7da159dbb5848a7c16b5aff494:l:sv",
+    "source": ":meth:`~dict.fromkeys` locks both the new dictionary and the iterable when the iterable is exactly a :class:`dict`, :class:`set`, or :class:`frozenset` (not subclasses):",
+    "previous": ":meth:`~dict.fromkeys` låser både den nya ordboken och iterabeln när iterabeln är exakt en :class:`dict`, :class:`set` eller :class:`frozenset` (inte underklasser):",
+    "proposal": ":meth:`~dict.fromkeys` låser både den nya ordboken och iterabeln när iterabeln är exakt en :class:`dict`, :class:`set` eller :class:`frozenset` (inte underklasser):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:eaa1335b0f146b21a4bc02222c334215:l:sv",
+    "source": "dict.fromkeys(a_dict)      # locks both\ndict.fromkeys(a_set)       # locks both\ndict.fromkeys(a_frozenset) # locks both",
+    "previous": "dict.fromkeys(a_dict) # låser båda\ndict.fromkeys(a_set) # låser båda\ndict.fromkeys(a_frozenset) # låser båda",
+    "proposal": "dict.fromkeys(a_dict)      # locks both\ndict.fromkeys(a_set)       # locks both\ndict.fromkeys(a_frozenset) # locks both",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:14ffd68e74eefb2c58bec32a69923389:l:sv",
+    "source": "d.update(iterable)        # iterable is not a dict: only d locked\nd |= iterable             # iterable is not a dict: only d locked\ndict.fromkeys(iterable)   # iterable is not a dict/set/frozenset: only result locked",
+    "previous": "d.update(iterable) # iterable är inte en dikt: endast d låst\nd |= iterable # iterable är inte en dict: endast d låst\ndict.fromkeys(iterable) # iterable är inte en dict/set/frozenset: endast resultat låst",
+    "proposal": "d.update(iterable) # iterable är inte en dikt: endast d låst\nd |= iterable # iterable är inte en dict: endast d låst\ndict.fromkeys(iterable) # iterable är inte en dict/set/frozenset: endast resultat låst",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:4b24149290c042fd3506057ebbf7e2fd:l:sv",
+    "source": "# NOT atomic: read-modify-write\nd[key] = d[key] + 1\n\n# NOT atomic: check-then-act (TOCTOU)\nif key in d:\n    del d[key]\n\n# NOT thread-safe: iteration while modifying\nfor key, value in d.items():\n    process(key)  # another thread may modify d",
+    "previous": "# INTE atomisk: läsa-ändra-skriva\nd[nyckel] = d[nyckel] + 1\n\n# INTE atomär: kontrollera-så-agera (TOCTOU)\nom nyckel i d:\n    del d[nyckel]\n\n# INTE trådsäker: iteration under modifiering\nfor key, value in d.items():\n    process(key) # en annan tråd kan modifiera d",
+    "proposal": "# NOT atomic: read-modify-write\nd[key] = d[key] + 1\n\n# NOT atomic: check-then-act (TOCTOU)\nif key in d:\n    del d[key]\n\n# NOT thread-safe: iteration while modifying\nfor key, value in d.items():\n    process(key)  # another thread may modify d",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:2921f7e2ee61a042cfa6d5d20a18d9e3:l:sv",
+    "source": "# Use pop() with default instead of check-then-delete\nd.pop(key, None)\n\n# Or handle the exception\ntry:\n    del d[key]\nexcept KeyError:\n    pass",
+    "previous": "# Använd pop() med standard istället för check-then-delete\nd.pop(nyckel, ingen)\n\n# Eller hantera undantaget\nförsök:\n    del d[nyckel]\nexcept KeyError:\n    passera",
+    "proposal": "# Use pop() with default instead of check-then-delete\nd.pop(key, None)\n\n# Or handle the exception\ntry:\n    del d[key]\nexcept KeyError:\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:a20b584d9a691a35586ae921de6c32a6:l:sv",
+    "source": "# Make a copy to iterate safely\nfor key, value in d.copy().items():\n    process(key)",
+    "previous": "# Gör en kopia för att iterera säkert\nför nyckel, värde i d.copy().items():\n    process(nyckel)",
+    "proposal": "# Make a copy to iterate safely\nfor key, value in d.copy().items():\n    process(key)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:66c3fdc03c799a3c3664ab91d9b76e0e:l:sv",
+    "source": "Consider external synchronization when sharing :class:`dict` instances across threads.",
+    "previous": "Tänk på extern synkronisering när du delar :class:`dict`-instanser mellan trådar.",
+    "proposal": "Tänk på extern synkronisering när du delar :class:`dict`-instanser mellan trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:6ac3afb3dedbaebe297393768b05c4a4:l:sv",
+    "source": "Thread safety for set objects",
+    "previous": "Trådsäkerhet för fasta objekt",
+    "proposal": "Trådsäkerhet för mängdobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:d526fb5957939f29eafbf9ab7f5716d4:l:sv",
+    "source": "The :func:`len` function is lock-free and :term:`atomic <atomic operation>`.",
+    "previous": "Funktionen :func:`len` är låsfri och :term:`atomic <atomic operation>`.",
+    "proposal": "Funktionen :func:`len` är låsfri och :term:`atomic <atomic operation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:4409037c8b84f43afdf306df5d7f6f93:l:sv",
+    "source": "elem in s    # set.__contains__",
+    "previous": "elem in s # set.__contains__",
+    "proposal": "elem in s    # set.__contains__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:9fcc171f00bbe1723262fd61a8806402:l:sv",
+    "source": "This operation may compare elements using :meth:`~object.__eq__`, which can execute arbitrary Python code. During such comparisons, the set may be modified by another thread. For built-in types like :class:`str`, :class:`int`, and :class:`float`, :meth:`!__eq__` does not release the underlying lock during comparisons and this is not a concern.",
+    "previous": "Denna operation kan jämföra element med hjälp av :meth:`~object.__eq__`, vilket kan exekvera godtycklig Python-kod. Under sådana jämförelser kan uppsättningen modifieras av en annan tråd. För inbyggda typer som :class:`str`, :class:`int` och :class:`float` frigör :meth:`!__eq__` inte det underliggande låset under jämförelser och detta är inte ett problem.",
+    "proposal": "Denna operation kan jämföra element med hjälp av :meth:`~object.__eq__`, vilket kan exekvera godtycklig Python-kod. Under sådana jämförelser kan uppsättningen modifieras av en annan tråd. För inbyggda typer som :class:`str`, :class:`int` och :class:`float` frigör :meth:`!__eq__` inte det underliggande låset under jämförelser och detta är inte ett problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:ea810c765023b780aa2993dde83d939e:l:sv",
+    "source": "All other operations from here on hold the per-object lock.",
+    "previous": "Alla andra operationer från och med nu håller låset per objekt.",
+    "proposal": "Alla andra operationer från och med nu håller låset per objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:fa65734b28f9779cb763aa6335ba0f36:l:sv",
+    "source": "s.add(elem)      # add element\ns.remove(elem)   # remove element, raise if missing\ns.discard(elem)  # remove element if present\ns.pop()          # remove and return arbitrary element",
+    "previous": "s.add(elem) # lägg till element\ns.remove(elem) # ta bort elementet, höja om det saknas\ns.discard(elem) # ta bort element om det finns\ns.pop() # ta bort och returnera godtyckligt element",
+    "proposal": "s.add(elem)      # add element\ns.remove(elem)   # remove element, raise if missing\ns.discard(elem)  # remove element if present\ns.pop()          # remove and return arbitrary element",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:c83c2e6040ff54cb2edeb1cf06c477b0:l:sv",
+    "source": "These operations also compare elements, so the same :meth:`~object.__eq__` considerations as above apply.",
+    "previous": "Dessa operationer jämför också element, så samma :meth:`~object.__eq__`-överväganden som ovan gäller.",
+    "proposal": "Dessa operationer jämför också element, så samma :meth:`~object.__eq__`-överväganden som ovan gäller.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:7c5289f89d6a1cb3a6ff6467e79d54da:l:sv",
+    "source": "The :meth:`~set.copy` method returns a new object and holds the per-object lock for the duration so that it is always atomic.",
+    "previous": "Metoden :meth:`~set.copy` returnerar ett nytt objekt och håller låset per objekt under hela tiden så att det alltid är atomiskt.",
+    "proposal": "Metoden :meth:`~set.copy` returnerar ett nytt objekt och håller låset per objekt under hela tiden så att det alltid är atomiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:e21e5dbd9571a9e6f2b51e82e61dc3e4:l:sv",
+    "source": "The :meth:`~set.clear` method holds the lock for its duration. Other threads cannot observe elements being removed.",
+    "previous": "Metoden :meth:`~set.clear` håller låset under hela dess giltighetstid. Andra trådar kan inte observera när element tas bort.",
+    "proposal": "Metoden :meth:`~set.clear` håller låset under hela dess giltighetstid. Andra trådar kan inte observera när element tas bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:7d4378db5deca8be82a37d2baf7cab7c:l:sv",
+    "source": "The following operations only accept :class:`set` or :class:`frozenset` as operands and always lock both objects:",
+    "previous": "Följande operationer accepterar endast :class:`set` eller :class:`frozenset` som operander och låser alltid båda objekten:",
+    "proposal": "Följande operationer accepterar endast :class:`set` eller :class:`frozenset` som operander och låser alltid båda objekten:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:8da0ac083cb2abb6340460570450cab9:l:sv",
+    "source": "s |= other                   # other must be set/frozenset\ns &= other                   # other must be set/frozenset\ns -= other                   # other must be set/frozenset\ns ^= other                   # other must be set/frozenset\ns & other                    # other must be set/frozenset\ns | other                    # other must be set/frozenset\ns - other                    # other must be set/frozenset\ns ^ other                    # other must be set/frozenset",
+    "previous": "s |= andra # andra måste vara inställda/frozenset\ns &amp;= annan # annan måste vara inställd/frozenset\ns -= annan # annan måste vara inställd/frozenset\ns ^= annan # annan måste vara inställd/frozenset\ns &amp; andra # andra måste vara inställd/frozenset\ns | annan # annan måste vara inställd/frozenset\ns - annan # annan måste vara inställd/frozenset\ns ^ andra # andra måste vara inställd/frozenset",
+    "proposal": "s |= other                   # other must be set/frozenset\ns &= other                   # other must be set/frozenset\ns -= other                   # other must be set/frozenset\ns ^= other                   # other must be set/frozenset\ns & other                    # other must be set/frozenset\ns | other                    # other must be set/frozenset\ns - other                    # other must be set/frozenset\ns ^ other                    # other must be set/frozenset",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:31f41e560c28cd54c3b4a05a6d31f209:l:sv",
+    "source": ":meth:`set.update`, :meth:`set.union`, :meth:`set.intersection` and :meth:`set.difference` can take multiple iterables as arguments. They all iterate through all the passed iterables and do the following:",
+    "previous": ":meth:`set.update`, :meth:`set.union`, :meth:`set.intersection` och :meth:`set.difference` kan ta flera iterabler som argument. De itererar alla genom alla de passerade iterablerna och gör följande:",
+    "proposal": ":meth:`set.update`, :meth:`set.union`, :meth:`set.intersection` och :meth:`set.difference` kan ta flera iterabler som argument. De itererar alla genom alla de passerade iterablerna och gör följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:a8977f52b2ba6c37cc7f51bda056ae95:l:sv",
+    "source": ":meth:`set.symmetric_difference` tries to lock both objects.",
+    "previous": ":meth:`set.symmetric_difference` försöker låsa båda objekten.",
+    "proposal": ":meth:`set.symmetric_difference` försöker låsa båda objekten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:07dcf71470f667e684d94bb4c7af1dc0:l:sv",
+    "source": "The following methods always try to lock both objects:",
+    "previous": "Följande metoder försöker alltid låsa båda objekten:",
+    "proposal": "Följande metoder försöker alltid låsa båda objekten:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:53f40a5468ea8404adf95dbcd97dcaec:l:sv",
+    "source": "s.isdisjoint(other)          # both locked\ns.issubset(other)            # both locked\ns.issuperset(other)          # both locked",
+    "previous": "s.isdisjoint(other) # båda låsta\ns.issubset(other) # båda låsta\ns.issuperset(other) # båda låsta",
+    "proposal": "s.isdisjoint(other)          # both locked\ns.issubset(other)            # both locked\ns.issuperset(other)          # both locked",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:c5f5c2b8955ae622704ac89b1521ac6b:l:sv",
+    "source": "# NOT atomic: check-then-act\nif elem in s:\n      s.remove(elem)\n\n# NOT thread-safe: iteration while modifying\nfor elem in s:\n      process(elem)  # another thread may modify s",
+    "previous": "# INTE atomär: kontrollera-så-agera\nom elem i s:\n      s.remove(elem)\n\n# INTE trådsäker: iteration under modifiering\nför elem i s:\n      process(elem) # en annan tråd kan modifiera s",
+    "proposal": "# NOT atomic: check-then-act\nif elem in s:\n      s.remove(elem)\n\n# NOT thread-safe: iteration while modifying\nfor elem in s:\n      process(elem)  # another thread may modify s",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:a2b548a62b6d6443c0afd09377034f48:l:sv",
+    "source": "Consider external synchronization when sharing :class:`set` instances across threads.  See :ref:`freethreading-python-howto` for more information.",
+    "previous": "Tänk på extern synkronisering när du delar :class:`set`-instanser mellan trådar.  Se :ref:`freethreading-python-howto` för mer information.",
+    "proposal": "Tänk på extern synkronisering när du delar :class:`set`-instanser mellan trådar.  Se :ref:`freethreading-python-howto` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:fd097d89569ba999502ed8ad8101a290:l:sv",
+    "source": "Thread safety for bytearray objects",
+    "previous": "Trådsäkerhet för bytearray-objekt",
+    "proposal": "Trådsäkerhet för bytearray-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:05521d0864d344d88323b8fe26278ca5:l:sv",
+    "source": "ba + other    # may observe concurrent writes\nba == other   # may observe concurrent writes\nba < other    # may observe concurrent writes",
+    "previous": "ba + other # kan observera samtidiga skrivningar\nba == other # kan observera samtidiga skrivningar\nba &lt; andra # kan observera samtidiga skrivningar",
+    "proposal": "ba + other    # may observe concurrent writes\nba == other   # may observe concurrent writes\nba < other    # may observe concurrent writes",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:4eda9c725068efd27e1043faf3127d62:l:sv",
+    "source": "ba[i]        # bytearray.__getitem__\nba[i:j]      # slice",
+    "previous": "ba[i] # bytearray.__getitem__\nba[i:j] # skiva",
+    "proposal": "ba[i]        # bytearray.__getitem__\nba[i:j]      # slice",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:557cb0db840277186706441dcf1102d1:l:sv",
+    "source": "ba[i] = x         # write single byte\nba[i:j] = values  # write slice\nba.append(x)      # append single byte\nba.extend(other)  # extend with iterable\nba.insert(i, x)   # insert single byte\nba.pop()          # remove and return last byte\nba.pop(i)         # remove and return byte at index\nba.remove(x)      # remove first occurrence\nba.reverse()      # reverse in place\nba.clear()        # remove all bytes",
+    "previous": "ba[i] = x # skriva enstaka byte\nba[i:j] = värden # skriv en bit\nba.append(x) # lägg till enstaka byte\nba.extend(other) # förläng med iterabel\nba.insert(i, x) # infoga enstaka byte\nba.pop() # ta bort och returnera sista byte\nba.pop(i) # ta bort och returnera byte vid index\nba.remove(x) # ta bort första förekomsten\nba.reverse() # backa tillbaka på plats\nba.clear() # ta bort alla byte",
+    "proposal": "ba[i] = x         # write single byte\nba[i:j] = values  # write slice\nba.append(x)      # append single byte\nba.extend(other)  # extend with iterable\nba.insert(i, x)   # insert single byte\nba.pop()          # remove and return last byte\nba.pop(i)         # remove and return byte at index\nba.remove(x)      # remove first occurrence\nba.reverse()      # reverse in place\nba.clear()        # remove all bytes",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:d5dc28af84bb68e37c031b3eb101489c:l:sv",
+    "source": "Slice assignment locks both objects when *values* is a :class:`bytearray`:",
+    "previous": "Slice assignment låser båda objekten när *values* är en :class:`bytearray`:",
+    "proposal": "Tilldelning till ett utsnitt låser båda objekten när *values* är en :class:`bytearray`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:d6a7be4f0f685e42e49531bb2058d824:l:sv",
+    "source": "ba[i:j] = other_bytearray  # both locked",
+    "previous": "ba[i:j] = other_bytearray # båda låsta",
+    "proposal": "ba[i:j] = other_bytearray  # both locked",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:29433149fd2993260908bb3035a2c5f0:l:sv",
+    "source": "ba.copy()     # returns a shallow copy\nba * n        # repeat into new bytearray",
+    "previous": "ba.copy() # returnerar en ytlig kopia\nba * n # upprepa till ny bytearray",
+    "proposal": "ba.copy()     # returns a shallow copy\nba * n        # repeat into new bytearray",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:0f522959d53b000948c12b63d9eb001c:l:sv",
+    "source": "The membership test holds the lock for its duration:",
+    "previous": "Medlemstestet håller låset under hela dess giltighetstid:",
+    "proposal": "Medlemstestet håller låset under hela dess giltighetstid:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:3f7971cac3ff269d8e3e84a81e6b97dc:l:sv",
+    "source": "x in ba       # bytearray.__contains__",
+    "previous": "x i ba # bytearray.__contains__",
+    "proposal": "x in ba       # bytearray.__contains__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:ac82121758183b30b5d4ba2eabd06163:l:sv",
+    "source": "All other bytearray methods (such as :meth:`~bytearray.find`, :meth:`~bytearray.replace`, :meth:`~bytearray.split`, :meth:`~bytearray.decode`, etc.) hold the per-object lock for their duration.",
+    "previous": "Alla andra bytearray-metoder (t.ex. :meth:`~bytearray.find`, :meth:`~bytearray.replace`, :meth:`~bytearray.split`, :meth:`~bytearray.decode` etc.) håller låset per objekt så länge de varar.",
+    "proposal": "Alla andra bytearray-metoder (t.ex. :meth:`~bytearray.find`, :meth:`~bytearray.replace`, :meth:`~bytearray.split`, :meth:`~bytearray.decode` etc.) håller låset per objekt så länge de varar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:6a0ecf83ff466b30ce3b6234151fe40c:l:sv",
+    "source": "# NOT atomic: check-then-act\nif x in ba:\n    ba.remove(x)\n\n# NOT thread-safe: iteration while modifying\nfor byte in ba:\n    process(byte)  # another thread may modify ba",
+    "previous": "# INTE atomär: kontrollera-så-agera\nom x i ba:\n    ba.remove(x)\n\n# INTE trådsäker: iteration medan modifiering\nfor byte in ba:\n    process(byte) # en annan tråd kan modifiera ba",
+    "proposal": "# NOT atomic: check-then-act\nif x in ba:\n    ba.remove(x)\n\n# NOT thread-safe: iteration while modifying\nfor byte in ba:\n    process(byte)  # another thread may modify ba",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:d0ad51c26aa10dd6a16d30c07112af2e:l:sv",
+    "source": "# Make a copy to iterate safely\nfor byte in ba.copy():\n    process(byte)",
+    "previous": "# Gör en kopia för att iterera säkert\nför byte i ba.copy():\n    process(byte)",
+    "proposal": "# Make a copy to iterate safely\nfor byte in ba.copy():\n    process(byte)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:06eaf61b4d3239a97bbb42f3ca40e650:l:sv",
+    "source": "Consider external synchronization when sharing :class:`bytearray` instances across threads.  See :ref:`freethreading-python-howto` for more information.",
+    "previous": "Tänk på extern synkronisering när du delar :class:`bytearray`-instanser mellan trådar.  Se :ref:`freethreading-python-howto` för mer information.",
+    "proposal": "Tänk på extern synkronisering när du delar :class:`bytearray`-instanser mellan trådar.  Se :ref:`freethreading-python-howto` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:cea77845b7dbe73da2067bbd700f17f6:l:sv",
+    "source": "Thread safety for memoryview objects",
+    "previous": "Trådsäkerhet för memoryview-objekt",
+    "proposal": "Trådsäkerhet för memoryview-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
