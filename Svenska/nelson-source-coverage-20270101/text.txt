@@ -186,16 +186,16 @@ Positivt skalärt värde förväntas.
 Annotering typ måste vara en sträng.
 Linjeannoteringskoordinater måste vara numeriska tvåelementsvektorer.
 Shape annotation position måste vara en numerisk fyrelement vektor.
-%s måste vara en fyrelement numerisk vektor.
-%s måste vara en två-element numerisk vektor.
+%s måste vara en numerisk vektor med fyra element.
+%s måste vara en numerisk vektor med två element.
 Egenskapen är skrivskyddad: %s
 Anteckningstypen stöds inte.
 Inmatning måste vara numerisk, char eller logisk.
 Fel typ för argument #%d: %s förväntas.
 Fel värde för argument #%d: %s förväntas.
 arrayfun: kan inte sammanställa den genererade GPU-kärnan.
-arrayfun: minst en array ingång krävs.
-arrayfun: alla icke-kalära ingångar måste ha samma storlek.
+arrayfun: minst en array krävs som indata.
+arrayfun: alla indata som inte är skalärer måste ha samma storlek.
 arrayfun: för många ingångar och utgångar för en GPU-kärna på den här enheten.
 Påstående misslyckades.
 Påstående misslyckades: förväntade sig att alla poster skulle vara falska.
@@ -269,7 +269,7 @@ Förväntad storlek måste vara en numerisk vektor.
 String, teckenvektor, strängarray, eller cell av tecken vektorer förväntas.
 Ogiltigt resultat från find för glesa data.
 isapproxnorm returnerar mer än ett utdataargument.
-isapproxnorm måste returnera en logisk.
+isapproxnorm måste returnera ett logiskt värde.
 isequalto returnerar fler än ett utdataargument.
 isequalto måste returnera ett logiskt värde.
 Förväntad typ måste vara en sträng, teckenvektor, strängarray eller cellarray med teckenvektorer.
@@ -356,7 +356,7 @@ A måste vara en tvådimensionell numerisk eller logisk matris.
 %s måste vara 'lower' eller 'upper'.
 Position vektor måste innehålla ändliga värden.
 Position vektor längd måste matcha data rader.
-X måste vara numerisk, kategorisk eller en string array.
+X måste vara en numerisk, kategorisk eller strängarray.
 X längd måste matcha antalet rader i Y.
 %s måste vara en ändlig skalär.
 Okänt alternativ.
@@ -401,8 +401,8 @@ Etiketterna måste vara tecken, strängar, cellarrayer med strängar eller numer
 Antal etiketter måste matcha antalet grupper.
 Orientering måste vara 'vertical' eller 'horizontal'.
 Positioner måste vara en ändlig numerisk vektor.
-%s måste vara en icke-negativ finit skalär.
-%s måste vara en positiv finit numerisk vektor.
+%s måste vara en icke-negativ ändlig skalär.
+%s måste vara en positiv, ändlig numerisk vektor.
 BETA måste vara en skalär i intervallet (-1, 1).
 Icke-singleton dimensioner av de två indataarrayerna måste matcha varandra.
 %s måste vara ett funktionshandtag.
@@ -483,7 +483,7 @@ Ogiltigt alternativ för %s.
 Kategoriska vanliga flaggor måste matcha.
 Vanliga kategoriska arrayer måste skyddas.
 Relationella jämförelser kräver vanliga kategoriska arrays.
-%s kräver vanliga kategoriska arrayer.
+%s kräver ordinala kategoriska arrayer.
 Jämförelseoperatorn för kategoriska värden stöds inte.
 Ostödd kategorisk ingångstyp.
 Ogiltigt alternativ för %s.
@@ -1118,9 +1118,9 @@ Alternativet stöds inte.
 Glesa arrayer tillåter endast differensberäkning längs dimension 1 eller 2.
 A och B måste ha samma storlek.
 Tilldelningen A(:) = B kräver att A och B har samma storlek
-bitshift: arrays måste vara samma storlek eller man måste vara skalär.
+bitshift: arrayerna måste ha samma storlek eller så måste en av dem vara en skalär.
 Bunden måste ha samma antal element som x0.
-Katt: Ingångarnas dimensioner är inte konsekventa.
+cat: indatas dimensioner stämmer inte överens.
 Celldefinitionen måste ha samma antal element på varje rad
 Färgdata måste ha samma storlek som Z.
 Kolumndatastorlek måste matcha tabellhöjden.
@@ -1166,7 +1166,7 @@ Vektorkomponentstorlekar måste matcha.
 vertcat: alla ingångar måste ha samma antal kolumner.
 Ord och storlekar måste ha samma antal element.
 Fel storlek för #%d argument.
-X och A måste vara samma storlek, eller kan vara en skalär.
+X och A måste ha samma storlek, eller så måste en av dem vara en skalär.
 X och V måste ha samma längd.
 X och Y måste ha samma längd.
 X och Y måste ha samma längd.
@@ -1204,13 +1204,13 @@ Ogiltig katalog.
 Kan inte få bibliotekssymboler: %s
 CMakeLists.txt saknas.
 %s
-Fel värde för argument #%d: integervärde förväntat.
+Fel värde för argument nr %d: ett heltalsvärde förväntas.
 Fel värde för argument #%d. Ett enda tecken förväntades.
-Fel storlek för #%d argument. rad vektor förväntas.
+Fel storlek för argument nr %d. En radvektor förväntas.
 Fel typ för argument #%d. Täta värden förväntas.
-Fel typ för #%d argument. numeriska värden förväntas.
+Fel typ för argument nr %d. Numeriska värden förväntas.
 Fel värde för #%d argument. giltigt intervall förväntas.
-Fel värde för argument #%d: integervärde förväntat.
+Fel värde för argument nr %d: ett heltalsvärde förväntas.
 Det går inte att öppna filen.
 cell2mat returnerar fler än ett utdataargument.
 cell2mat-funktionen hittades inte.
@@ -1363,7 +1363,7 @@ toleransen måste vara en icke-negativ, ändlig skalär.
 %s måste vara en numerisk skalär.
 För många dimensioner!
 För många numeriska argument.
-Typcast: destinationsklassen måste vara en numerisk typ.
+typecast: målklassen måste vara en numerisk typ.
 Typcast: Indataargumentet måste vara fullt.
 Typcast: Indataargumentet måste vara icke-komplext.
 typcast: indataargumentet måste vara en numerisk skalär eller vektor.
@@ -1444,11 +1444,11 @@ Meddelandet måste anges som antingen en teckenvektor, strängskalare eller en m
 Ingångsstrukturen måste vara skalär.
 Okänt alternativ.
 Indata måste vara arrayer av typen single eller double.
-Vikter måste matcha data längs den operativa dimensionen.
+Vikterna måste stämma med data längs dimensionen som åtgärden utförs längs.
 vid linje %s av "%s"
 "%s" förväntas.
 Fel värde för argument #%d.
-%s måste vara en skalär eller matcha XData och YData längd.
+%s måste vara en skalär eller ha samma längd som XData och YData.
 Ogiltig användning av orientering med sex datainmatningar.
 %s måste vara reella numeriska data.
 Funktionen input får inte anropas från evalc.
@@ -1667,8 +1667,8 @@ gpurng: "CounterHash" förväntas som generator.
 Ogiltigt gpuArray-handtag.
 gpuArray: endast () indexerat uppdrag stöds.
 gpuArray: endast () indexering stöds.
-gpuArray: numerisk eller logisk input förväntas.
-Radi: Integergränser med första = sista förväntat.
+gpuArray: numeriska eller logiska värden förväntas som indata.
+randi: heltalsgränser där den första är <= den sista förväntas.
 randperm: K måste vara mindre än eller lika med N.
 gpurng: ett frö, 'default', 'shuffle' eller inställningar som förväntas.
 Storlek vektor eller skalära dimensioner förväntas.
@@ -1762,7 +1762,7 @@ Axelobjektet tillhör en annan figur.
 Överordnat objekt måste anges med ett handtag till ett axelobjekt.
 Axis dimension måste vara "x" eller "y".
 Rotationsvinklar måste vara riktiga skalar.
-dx, dy och dz måste vara riktiga skalar.
+dx, dy och dz måste vara reella skalärer.
 Värdet måste vara 'auto', 'manual' eller 'mode'.
 Kameravinkel måste vara en reell skalär i intervallet (0, 180).
 Färgvärden måste vara mellan 0 och 1.
@@ -1820,7 +1820,7 @@ Flera värden kräver att 'Multiselect' är inställt på 'on'.
 %s måste vara ett positivt heltal.
 %s måste vara en positiv skalär.
 %s måste vara en reell numerisk matris.
-%s måste vara en två-element ökande ändlig vektor.
+%s måste vara en ändlig vektor med två element i stigande ordning.
 Namnvärdesargument förväntas.
 Namnvärdesargument måste paras ihop.
 Namnvärdesargument måste förekomma i par.
@@ -2032,7 +2032,7 @@ ColorVariable måste ha samma antal rader som XVariable och YVariable.
 Antal axeletiketter måste matcha färgdatastorleken.
 Det överordnade objektet måste vara en figur, en UI-behållare eller en layout med rutor.
 Tabellvariablerna X och Y måste ha samma antal rader.
-%s måste vara en tre-element numerisk vektor.
+%s måste vara en numerisk vektor med tre element.
 Tabell, x variabel och y variabel förväntas.
 Att använda %s med värmekarta stöds inte.
 Hjälp filen inte hittas: "%s".
@@ -2074,7 +2074,7 @@ Att rita ett histogram kräver %s-modulen. Be om räkningarna istället: n = his
 Det andra argumentet måste vara en skalär eller en vektor.
 BinCounts kräver XBinEdges och YBinEdges.
 BinCounts storlek måste matcha XBinEdges och YBinEdges.
-%s måste vara en nondecreasing finit vektor.
+%s måste vara en ändlig vektor vars värden inte avtar.
 %s måste ha minst två element.
 BinWidth måste innehålla positiva ändliga värden.
 Data måste ha två kolumner.
@@ -2106,7 +2106,7 @@ Matrix måste vara symmetrisk.
 Indatamatrisen måste ha en strukturellt nollskild diagonal.
 Symmetriflaggan måste vara 'symmetric' eller 'nonsymmetric'.
 %s måste vara en positiv integerskalare.
-Trösk måste vara en skalär mellan 0 och 1.
+thresh måste vara en skalär mellan 0 och 1.
 udiag måste vara en logisk skalär.
 Färgkartan ignoreras för RGB-bilder.
 En giltig färgkarta förväntades (numerisk Mx3-array).
@@ -2119,7 +2119,7 @@ RGB-bilden måste vara en numerisk, reell array.
 Den affina transformationsmatrisens sista kolumn måste vara [0 0 1].
 Den affina transformationsmatrisens sista kolumn måste vara [0 0 0 1].
 %s måste vara en ändlig skalär i intervallet [%s].
-%s måste vara en icke-negativ finit skalär.
+%s måste vara en icke-negativ ändlig skalär.
 Antialiasering måste vara logisk eller på/av.
 %s struktureringselement kräver %s.
 Colormap måste vara en matris av typen double med värden i intervallet [0, 1].
@@ -2136,18 +2136,18 @@ Konnektiviteten måste vara en numerisk eller logisk skalär eller en 3 × 3-mat
 %s måste innehålla positiva udda heltal.
 Kontrollpunkter definierar inte en unik omvandling.
 %s måste innehålla ändliga värden.
-%s måste vara en numerisk 4-element vektor.
+%s måste vara en numerisk vektor med fyra element.
 %s bredd och höjd måste vara icke-negativ.
 %s måste vara en positiv integerskalare.
 %s struktureringselement kräver %s.
-%s storlek måste innehålla positiva heltal.
+Storleken för %s måste anges med positiva heltal.
 %s struktureringselement kräver %s.
 2-D rumsliga referenser kräver X och Y-koordinater.
 3-D-rumsreferenser kräver X, Y och Z-koordinater.
 %s måste vara en icke-negativ heltalskalare.
 %s struktureringselement kräver %s.
 Disk nedbrytning räkna måste vara 0, 4, 6 eller 8.
-%s måste vara en icke-negativ finit skalär.
+%s måste vara en icke-negativ ändlig skalär.
 %s måste vara en icke-negativ heltalskalare.
 %s struktureringselement kräver %s.
 %s måste vara en sträng.
@@ -2158,12 +2158,12 @@ Edge-metoden stöds inte för RGB- eller RGBA-bilder.
 Fyll värden måste vara numeriska eller logiska och verkliga.
 Fyllvärden måste vara skalär för 3-D-volymer.
 Fyllvärden måste vara skalärda eller matcha antalet kanaler.
-%s storlek måste innehålla positiva heltal.
-%s storlek måste innehålla positiva udda heltal.
+Storleken för %s måste anges med positiva heltal.
+Storleken för %s måste anges med positiva udda heltal.
 FilterSize måste vara en udda heltalskalare större än eller lika med 3.
 Första argumentet måste vara en geometrisk omvandlingsstruktur.
 Första argumentet måste vara en numerisk eller logisk matris som representerar en bild.
-%s måste vara en icke-negativ finit skalär.
+%s måste vara en icke-negativ ändlig skalär.
 %s måste vara av typen double, single eller logical.
 HSV-färgkartans värden måste ligga i intervallet [0, 1].
 %s måste vara av typen double, single eller logical.
@@ -2233,8 +2233,8 @@ Indexet %s måste vara en ändlig numerisk skalär.
 %s måste innehålla ändliga värden.
 %s måste innehålla minst två poäng.
 Namnvärdesargument måste paras ihop.
-%s storlek måste innehålla positiva heltal.
-%s storlek måste innehålla positiva udda heltal.
+Storleken för %s måste anges med positiva heltal.
+Storleken för %s måste anges med positiva udda heltal.
 %s måste vara en ändlig numerisk skalär.
 %s måste vara en positiv integerskalare.
 %s måste vara en icke-negativ heltalskalare.
@@ -2251,7 +2251,7 @@ Punktkoordinater måste alla vara samma storlek.
 Punktkoordinater måste vara reella numeriska arrayer.
 Punkterna måste vara en reell numerisk array.
 Den projektiva transformationsmatrisen måste vara 3 × 3.
-%s storlek måste innehålla positiva heltal.
+Storleken för %s måste anges med positiva heltal.
 %s struktureringselement kräver %s.
 Registreringsmetriska måste innehålla ett typfält.
 %s måste vara en sträng.
@@ -2263,7 +2263,7 @@ RGB-bilden måste vara av typen double, single, uint8 eller uint16.
 %s måste vara en M-by-N-by-3-array.
 %s måste vara numerisk och icke-logisk.
 %s måste innehålla ändliga värden.
-%s måste vara en numerisk 4-element vektor.
+%s måste vara en numerisk vektor med fyra element.
 %s bredd och höjd måste vara icke-negativ.
 Skala faktor eller utdatastorlek måste vara numerisk och verklig.
 Skala faktor måste vara positiv och finit.
@@ -2294,7 +2294,7 @@ Strukturering element grannskapet måste vara en nonempty 2-D eller 3-D numerisk
 Tröskelvärdet måste innehålla icke-negativa ändliga värden.
 %s måste vara en ändlig numerisk skalär.
 Tröskelvärdet måste vara en skalär eller en 2-elementsvektor.
-%s måste vara en icke-negativ finit skalär.
+%s måste vara en icke-negativ ändlig skalär.
 Toleransen måste vara en skalär eller en vektor med två element i intervallet [0, 1].
 %s måste vara %d-by-%d eller %d-by-%d.
 Transformationsmatris måste vara ändlig och nonsingulär.
@@ -2379,7 +2379,7 @@ Ogiltigt argument upptäcktes.
 Ogiltig färgkarta.
 Ogiltigt argument #%d. Bilden måste vara av typen uint8, uint16, double eller single.
 Ogiltigt #%d argument: bild eller filnamn förväntas.
-Fel storlek för #%d argument: bild måste vara MxN eller MxNx3 array.
+Fel storlek för argument nr %d: bilden måste vara en M × N-array eller M × N × 3-array.
 Pixlar med NaN-värden sätts till det lägsta pixelvärdet.
 Alternativet reduce har ännu inte implementerats.
 Egenskapen känns inte igen.
@@ -2525,7 +2525,7 @@ Förväntat: giltig funktionsdefinition.
 Argument #1: 'max' förväntades.
 Ogiltigt classdef-handtag.
 Kan inte konvertera variabeltypen för villkoret i if/while-satsen
-copyElement måste returnera ett skalärt handtag objekt.
+copyElement måste returnera ett skalärt referensobjekt.
 Ogiltig siffra i binär bokstav. Stödda binära siffror är 0 och 1. Stödda typ suffix är u8, u16, u32, u64 och s8, s16, s32, s64.
 Ogiltig siffra i hexadecimal bokstavlig. Stödda hexadecimal siffror är 0-9 och A-F. Stödda typ suffix är u8, u16, u32, u64 och s8, s16, s32, s64.
 Dimensionsargumentet måste vara en numerisk skalär.
@@ -2785,7 +2785,7 @@ Förväntat värde: 'isprotected'.
 Patch handtag förväntas när inget utdataargument begärs.
 Färgdata måste ha samma storlek som volymdata.
 Gridvektorer måste matcha volymdimensioner.
-Volymdata måste ha minst två poäng i varje dimension.
+Volymdata måste ha minst två punkter i varje dimension.
 Volymdata måste vara en reell numerisk 3-D-array.
 Inmatning måste innehålla icke-negativa heltal.
 Input måste vara numeriskt.
@@ -2891,7 +2891,7 @@ Preconditioner typ måste matcha inmatningstyp.
 Förutsättning diagonal får inte innehålla nollor.
 Den principiella matrislogaritmen är inte definierad för A med icke-positiva reella egenvärden. En icke-principiell matrislogaritm returneras.
 %s förväntas.
-X måste ha samma längd som Y:s rörelsedimension.
+X måste ha samma längd som dimensionen av Y som åtgärden utförs längs.
 Odefinierad funktion "%s" för inmatningsargument av typen "%s".
 Ostödd %s.
 Tredje argumentet måste vara en struktur av alternativ.
@@ -3288,7 +3288,7 @@ Ostödd netCDF-operation.
 Ogiltig lutad layout handtag.
 Span är inte giltig för kantplattor.
 Ogiltig kakel plats.
-%s måste vara en två-element positiv integervektor.
+%s måste vara en vektor med två positiva heltal.
 Ingen tom kakel är tillgänglig i den fasta kaklade layouten.
 Ingen lutad layout hittades.
 Kan inte placera kakel i layout.
@@ -3450,7 +3450,7 @@ Modellen måste vara en .nflow-fil, ett laddat system eller en struktur.
 library måste vara en library.json-fil, mappen som innehåller den eller en struktur.
 inputNames och inputValues måste ha samma längd.
 inputNames måste vara en cellmatris med namn på FMU-indatavariabler.
-Ingångar måste vara en skalärstruct (fält = FMU inmatningsnamn, värde = konstant).
+inputs måste vara en skalär struktur (fält = FMU-indatanamn, värde = konstant).
 tStop måste vara en positiv skalär.
 FMU-källorna kan inte sammanställas: 
 %s
@@ -3577,11 +3577,11 @@ alternativet "%s": logisk skalär förväntas.
 #%d argument: Logisk skalär förväntas.
 Ett giltigt modularkiv förväntades.
 module.json finns redan (använd 'Force', true för att skriva över): %s
-module.json fältet måste vara en logisk skalär: inbyggd
+Fältet i module.json måste vara en logisk skalär: builtin
 module.json fältet måste vara en struktur: beroenden
 module.json fält saknas: %s
 module.json fält saknas: nyckelord
-module.json-fältet måste vara ett icke-tomt utbud av strängar: filer
+Fältet i module.json måste vara en strängarray som inte är tom: files
 module.json-fältet måste vara en icke-tom cell av strängar: sökord
 modul.json licens måste vara ett SPDX-uttryck.
 module.json saknas.
@@ -3763,7 +3763,7 @@ Den angivna lösaren (%s) är oförenlig med de angivna alternativen (%s). Ange 
 Inkompatibla tid- och lösningsstorlekar.
 Initial gissning måste innehålla ändliga numeriska värden.
 Matrisen med begynnelsegissningar måste ha en kolumn per nätpunkt.
-%s måste vara numeriskt eller funktionshandtag.
+%s måste vara numeriskt eller en funktionsreferens.
 Initialt nät måste innehålla minst två ändliga numeriska värden.
 Initialt kött måste öka strikt.
 Kan inte utvärdera den initiala sluttningen.
@@ -3773,7 +3773,7 @@ Ogiltigt argumentnamn "%s".
 %s index är ogiltiga.
 Egenskapen SolverOptions kan inte ändras när egenskapen Solver är ”%s”. Ange ”ode45” för Solver och försök igen.
 %s måste vara en numerisk eller logisk matris.
-%s måste vara numeriskt eller funktionshandtag.
+%s måste vara numeriskt eller en funktionsreferens.
 %s har ett ogiltigt värde.
 %s: ändligt icke-negativt numeriskt värde som förväntas.
 %s: En tolerans som inte är tom förväntas.
@@ -3847,7 +3847,7 @@ Storleken på matrisen %s är oförenlig med kraven.
 %s storlek matchar inte händelsevärde storlek.
 %s-poster måste vara positiva konstanter.
 %s funktion har en ogiltig signatur.
-%s måste vara numeriskt eller funktionshandtag.
+%s måste vara numeriskt eller en funktionsreferens.
 Ett lösarnamn förväntas.
 Ett objekt med lösaralternativ förväntas.
 En gles förkonditionerare kräver JPattern.
@@ -3881,7 +3881,7 @@ Okänd egenskap för %s.
 Okänd egenskap för %s.
 %s-poster måste vara positiva konstanter.
 %s funktion har en ogiltig signatur.
-%s måste vara numeriskt eller funktionshandtag.
+%s måste vara numeriskt eller en funktionsreferens.
 ValueDelay eller SlopeDelay måste specificeras för fördröjningsekvationer.
 Lösning som redan finns tillgänglig. Använd deval.
 Ett handtag av typen onCleanup förväntas.
@@ -3899,7 +3899,7 @@ Integeringångar kan inte antas som andra typer än sina egna typer.
 Heltal kan endast kombineras med heltal av samma klass eller skalärer av typen double.
 ASSUMEDTYPE måste vara namnet på en heltalstyp.
 Första ingången måste vara verklig.
-bitshift: integer eller verklig input förväntas.
+bitshift: heltal eller reella värden förväntas som indata.
 bitshift: skiftbeloppet måste vara ett reellt heltal.
 Indata av typen double måste ha heltalsvärden inom intervallet för ASSUMEDTYPE.
 De första indata måste vara en array med heltal eller värden av typen double.
@@ -3965,7 +3965,7 @@ Problemstruktur måste innehålla %s-fält.
 Namnvärdesargument förväntas.
 Ett optimeringsproblem förväntas.
 Problemstruktur måste innehålla %s-fält.
-%s och höger sida dimensioner måste komma överens.
+Dimensionerna för %s och högerledet måste stämma överens.
 Okänt optimeringsalternativ "%s".
 Alternativet "%s" stöds inte.
 Värde för optimeringsvariabeln saknas.
@@ -4076,7 +4076,7 @@ FaceAlpha måste vara mellan 0 och 1.
 Normalisering måste vara 'count' eller 'probability'.
 Numerisk theta och radiedata förväntas.
 Argumentet måste vara en vektor eller en kvadratisk matris.
-X och Y måste vara numerisk.
+X och Y måste vara numeriska.
 DIM måste vara ett positivt heltal.
 X och Y måste ha samma storlek.
 De två första indataargumenten måste ha samma antal element.
@@ -4174,7 +4174,7 @@ Ogiltigt argument i LAPACK QR rutin.
 Matrisen i högerledet stöds endast om den första indatamatrisen är gles.
 Namnet hittades inte.
 MaxIntervalCount måste vara en positiv reell skalär.
-Waypoints måste vara en numerisk vektor.
+Vägpunkterna måste vara en numerisk vektor.
 Komplexa konturer kräver begränsade gränser och waypoints.
 Förväntat: tecken, cell eller sträng.
 Okänt alternativ.
@@ -4256,9 +4256,9 @@ Typen stöds inte.
 Fel värde för argument #%d.
 Fel repository credential option.
 %s är inte installerat.
-omformning: kan inte dra slutsatsen om den saknade dimensionen.
+reshape: den saknade dimensionen kan inte härledas.
 omformning: antalet element får inte ändras.
-omformning: endast en dimension kan härledas med [].
+reshape: endast en dimension kan härledas med [] .
 Antal element får inte ändras.
 Denominatorpolynom måste vara noll.
 Storleken måste vara en vektor av icke-negativa heltal.
@@ -4406,13 +4406,13 @@ Ogiltigt värde för %s. Förväntat en av: %s.
 Namnvärdealternativ måste paras ihop.
 Ramlängd måste vara en positiv udda heltal.
 Polynomisk ordning måste vara ett icke-negativt heltal.
-Vikter måste vara en positiv finit vektor med ram längd element.
+Vikterna måste vara en positiv, ändlig vektor med lika många element som bildrutans längd.
 Polynomisk ordning måste vara mindre än ramlängd.
 Signallängd måste vara minst fönsterlängden.
 %s måste ha numel == %d.
 %s måste vara en positiv skalär.
 %s måste vara en positiv skalär.
-Fackföreningsgenomförandet stöder endast numeriska ingångar.
+Implementeringen av union stöder endast numeriska indata.
 Okänt alternativ.
 Okänd parameternamn "%s".
 Frekvensintervallet stöds inte.
@@ -4793,7 +4793,7 @@ Ogiltigt värde för %s.
 Ogiltigt statistiskt namn.
 Ogiltig trimflagga.
 Ogiltigt värde för %s.
-%s stöds inte för numerisk array ingång.
+%s stöds inte för numeriska arrayer som indata.
 Ogiltigt värde för %s.
 Ogiltigt %s-argument.
 %s har ett ogiltigt värde.
@@ -4833,7 +4833,7 @@ Modellmatrisen måste ha en kolumn per %s.
 %s måste vara en skalär i intervallet [0,1].
 %s måste vara en icke tom numerisk vektor.
 %s måste vara en icke-negativ skalär.
-%s måste vara en icke-negativ finit skalär.
+%s måste vara en icke-negativ ändlig skalär.
 %s måste vara en icke-negativ heltalskalare.
 %s måste vara en positiv skalär.
 %s måste vara en positiv finit skalär.
@@ -4846,7 +4846,7 @@ Modellmatrisen måste ha en kolumn per %s.
 %s måste matcha antalet funktioner.
 %s måste matcha Y.
 NFeatures måste vara en heltalskalare mellan 0 och antalet funktioner.
-%s måste innehålla icke-negativa heltalsfinita värden.
+%s måste innehålla ändliga, icke-negativa heltalsvärden.
 N måste vara en icke-negativ integer numerisk array.
 %s måste vara en icke-negativ heltalskalare.
 N måste vara en positiv integer numerisk array.
@@ -5002,16 +5002,16 @@ Vektor vikter kräver en skalär rörelse dimension.
 Längden på W måste vara kompatibel med X.
 En viktvektor stöds inte med en vektor av dimensioner.
 Vikt provtagning kräver ersättning.
-Vikt måste vara 0, 1, eller en icke-negativ vektor.
+Vikterna måste vara 0, 1 eller en icke-negativ vektor.
 %s måste innehålla icke-negativa ändliga värden.
 %s måste innehålla icke-negativa ändliga värden med positiv summa.
-Viktlängd måste matcha rörelsedimensionen.
+Vikternas längd måste stämma med dimensionen som åtgärden utförs längs.
 %s måste matcha X.
-Vikter måste vara en icke-negativ finit numerisk vektor med positiv summa.
+Vikterna måste anges som en ändlig, icke-negativ numerisk vektor med positiv summa.
 Vikter måste vara en icke-negativ vektor med ett värde per observation.
 %s måste vara en numerisk vektor med ett värde per observation.
 %s måste ha ett värde per observation.
-Vikter måste vara en icke-negativ vektor med ett värde per befolkningselement.
+Vikterna måste vara en icke-negativ vektor med ett värde per populationselement.
 %s måste vara en reell numerisk vektor.
 %s måste vara en reell numerisk vektor eller matris.
 Vikter måste vara en reell numerisk vektor med ett värde per observation.
@@ -5040,7 +5040,7 @@ X måste innehålla minst två giltiga observationer.
 X måste innehålla minst två variabler.
 X får inte innehålla NaN-värden.
 X måste innehålla icke-NaN observationer.
-X måste innehålla icke-negativa integer räknas.
+X måste innehålla icke-negativa heltalsantal.
 X får inte överstiga N.
 %s måste ha samma antal rader.
 X måste ha minst en kolumn.
@@ -5051,9 +5051,9 @@ X måste ha fler rader än kolumner.
 X måste innehålla ändliga värden i det öppna intervallet (0,1).
 X måste vara en icke tom vektor eller matris.
 %s måste innehålla icke-negativa ändliga värden.
-%s måste innehålla icke-negativa heltalsfinita värden.
+%s måste innehålla ändliga, icke-negativa heltalsvärden.
 X måste innehålla positiva ändliga värden.
-X måste innehålla positiva integerfinita värden.
+X måste innehålla ändliga positiva heltal.
 %s måste vara en reell numerisk array.
 X måste vara en tät numerisk matris med reella värden.
 %s får inte innehålla inf-värden.
@@ -5061,7 +5061,7 @@ X måste ha minst en rad.
 X måste ha minst två rader.
 %s måste vara en numerisk matris som inte är tom.
 X måste vara icke-negativ för den exponentiella fördelningen.
-X måste vara numerisk eller logisk för array input.
+X måste vara numeriskt eller logiskt när indata är en array.
 %s måste vara en numerisk matris.
 X måste vara en numerisk matris med minst två rader.
 X måste innehålla minst en observation och en prediktor.
@@ -5115,11 +5115,11 @@ Y måste vara en vektor med en %s per rad av X.
 Y måste vara en vektor med en %s per rad av X.
 %s måste vara en reell numerisk matris.
 Kan inte öppna filen: %s
-%s måste vara en uint16 vektor med ett värde för varje triangel.
-%s måste vara en n-by-3 numerisk matris.
+%s måste vara en uint16-vektor med ett värde för varje triangel.
+%s måste vara en numerisk n × 3-matris.
 Ogiltig STL-fil.
 Filnamnet måste sluta med .stl eller .STL.
-%s måste vara en n-by-2 eller n-by-3 numerisk matris.
+%s måste vara en numerisk n × 2-matris eller n × 3-matris.
 %s måste vara en numerisk vektor med ett värde för varje triangel.
 Anslutningslistan innehåller ett ogiltigt vertexindex.
 Typen stöds inte.
@@ -5266,9 +5266,9 @@ SubspaceDimension måste vara ett heltal mellan %d och %d.
 Tolerans måste vara en icke-negativ reell skalär.
 Endast %d av de %d begärda singularvärdena konvergerade. Singularvärden som inte konvergerade är NaN.
 Okänt alternativ: giltiga alternativ är 'LeftStartVector', 'MaxIterations', 'RightStartVector', 'SubspaceDimension' och 'Tolerance'.
-X, Y och Z måste vara numeriska samlingar med samma antal element.
+X, Y och Z måste vara numeriska arrayer med samma antal element.
 X, Y och Z-data förväntas.
-X och Y måste vara numeriska samlingar med samma antal element.
+X och Y måste vara numeriska arrayer med samma antal element.
 X och Y-data förväntas.
 Inga användbara ljudutgångar (%s): kontrollera ljudutgångsinställningarna i systemet.
 Denna demo kräver en ljudutgångsenhet.
@@ -5455,10 +5455,10 @@ Ostödd konverteringsspecifikator: %%%s
 En figur krävs för att tillämpa ett tema.
 Första argumentet måste vara en referens till ett grafikobjekt.
 GridSize kan endast ställas in när alla plattor i layouten är tomma.
-%s måste vara en två-element positiv integervektor.
+%s måste vara en vektor med två positiva heltal.
 Det överordnade objektet måste vara en figur, en panel, en flik eller en TiledChartLayout.
 Ogiltigt föräldrahandtag.
-tiledlayout (m,n) kräver både m och n rutnät dimensioner.
+tiledlayout(m,n) kräver båda rutnätsdimensionerna m och n.
 Egenskapen är skrivskyddad: %s
 Okänd egenskap: %s
 Argumentet måste vara en referens till ett grafikobjekt eller en TiledChartLayout med rad och kolumn.
@@ -5725,7 +5725,7 @@ Ogiltigt argument till Dimensions-konstruktorn
 Indata måste vara tvådimensionella.
 Ogiltig dimensionsposition.
 Ogiltiga dimensioner.
-%s-operationen kan inte ändra antalet element i array.
+Åtgärden %s kan inte ändra antalet element i arrayen.
 %s-operationen är inte tillåten för 'function_handle'-typ.
 Fältnamnen måste vara giltiga.
 %s måste vara ett heltal.
@@ -5870,9 +5870,9 @@ Glesa indata stöds inte.
 Det går inte att hämta katalogen för externa moduler.
 Inte en befintlig katalog: %s
 Z måste vara en numerisk matris med minst två rader och två kolumner.
-%s vektorvärden måste vara strikt monotona.
+Värdena i vektorn %s måste vara strikt monotona.
 Storleken på matrisen %s måste stämma med Z.
-%s vektorlängd matchar inte Z.
+Vektorlängden för %s stämmer inte med Z.
 Vertices måste vara en reell numerisk N-by-3 matris.
 Griddata måste vara reella numeriska.
 Gridvektorer måste vara strikt monotoniska.
@@ -5883,7 +5883,7 @@ Ansikten innehåller ogiltiga vertexindex.
 Vertices måste vara en reell numerisk matris med minst två kolumner.
 Smidig metod måste vara "box" eller "gaussian".
 Standardavvikelse måste vara en positiv finit reell numerisk skalär.
-Fönsterstorlek måste vara en positiv udda integerskalare eller tre-element vektor.
+Fönsterstorleken måste vara en positiv udda heltalsskalär eller en vektor med tre element.
 En kombination av %s och %s alternativ stöds inte.
 Det andra indataargumentet till funktionen 'mustBeInRange' måste vara ett reellt eller skalärt värde.
 Det tredje indataargumentet till funktionen 'mustBeInRange' måste vara ett reellt eller skalärt värde.
@@ -6163,19 +6163,19 @@ Körningen av Future-objektet avbröts.
 %d tillstånd togs bort.
 %d tillstånd togs bort.
 %s - färdig
-%s utbud av kontinuerlig-tid frekvens svar.
-%s utbud av kontinuerlig-time state-space modeller.
-%s utbud av kontinuerliga överföringsfunktioner.
-%s utbud av kontinuerlig-time noll/pole/gain modeller.
-%s utbud av diskreta tidsfrekvensresponser.
-%s utbud av diskreta tid state-space modeller.
-%s utbud av diskreta överföringsfunktioner.
-%s utbud av diskreta tid noll/pole/gain modeller.
-%s utbud av frekvensresponser.
-%s utbud av state-space modeller.
-%s utbud av statiska vinster.
-%s utbud av överföringsfunktioner.
-%s utbud av noll-pole-gain modeller.
+%s-array med frekvenssvar i kontinuerlig tid.
+%s-array med tillståndsmodeller i kontinuerlig tid.
+%s-array med överföringsfunktioner i kontinuerlig tid.
+%s-array med nollställe/pol/förstärkningsmodeller i kontinuerlig tid.
+%s-array med frekvenssvar i diskret tid.
+%s-array med tillståndsmodeller i diskret tid.
+%s-array med överföringsfunktioner i diskret tid.
+%s-array med nollställe/pol/förstärkningsmodeller i diskret tid.
+%s-array med frekvenssvar.
+%s-array med tillståndsmodeller.
+%s-array med statiska förstärkningar.
+%s-array med överföringsfunktioner.
+%s-array med nollställe/pol/förstärkningsmodeller.
 %s-filen genererades inte.
 %s har inte full rang.
 %s måste ha ett element per variabel.
@@ -7665,7 +7665,7 @@ Fel typ för argument #%d: skalärt heltalsvärde krävs.
 Fel typ för argument #%d. Förväntat: sträng.
 Fel typ för argument #1: ett modulnamn (en sträng) förväntas.
 Fel värde för argument #2.
-Fel värde för argument #%d: icke-negativ integerskalare förväntas.
+Fel värde för argument nr %d: en icke-negativ heltalsskalär förväntas.
 Fel värde för argument #%d: värdet får inte överstiga antalet angivna egenskapsargument.
 XML-dokumentationsfilen "%s" är giltig.
 XML-hjälpfilen saknas.
@@ -7766,7 +7766,7 @@ provtagningsperioder
 sektion
 Börja i webbserverläge
 Denna anteckningsbok
-Tidsserien array input måste vara icke-tom.
+Indata till timeseries måste vara en array som inte är tom.
 uihtml kräver WebView eller WebAssembly skrivbordet. Se hjälp uihtml.
 ospecificerad
 Variabel

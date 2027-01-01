@@ -89,3 +89,7 @@ The graphics-followup.json review records 79 corrections to figure, plotting, gr
 ## Editor and command-line follow-up
 
 The editor-followup.json review records 67 corrections to debugging, editor and workspace messages. A further six corrections in cli-flag-followup.json preserve command-line options. A catalog-wide comparison of double-dash flags now finds no mismatches. All named review tools ran, and format and numeric checks passed. Full-catalog lint reports 109 warnings and no errors. There remain 3,824 unique machine drafts requiring semantic review. No Weblate submission was made.
+
+## Array and data-type follow-up
+
+The array-followup.json review records 79 corrections to array validation, numeric types and control-system terminology. Some revise earlier overrides. All named review tools ran. Format and numeric checks passed. Full-catalog lint reports 109 warnings and no errors. There remain 3,745 unique machine drafts requiring semantic review. No Weblate submission was made.
