@@ -1,7 +1,7 @@
-# Nelson – svensk signalbehandling
+# Nelson – signaler och filter
 
-19 meddelanden har granskats och rättats lokalt. Granskningen omfattar bland annat gränsfrekvenser, filterordning, frekvenssvar och FFT-längd.
+15 svenska meddelanden har rättats lokalt, bland annat FMI-portar, filtertyper och signaldimensioner. En tidigare formulering om randvillkor rättades också. Fullständiga svenska JSON-filer och ändringslista ingår.
 
-De två svenska JSON-filerna innehåller 7 664 nycklar. Nycklar och skyddade formatmarkörer stämmer med källorna. msgfmt, l10n-lint, svlang, Hunspell, svensk FOSS-terminologi, översättningsminne och Gitleaks kördes. Lint rapporterade en interpunktionsvarning och en gränsteckenanmärkning för en omformulerad mening.
+Formatkontrollen omfattar 7 664 nycklar och formatmarkörer. msgfmt, l10n-lint, svlang, Hunspell, terminologi, översättningsminne och Gitleaks har körts. Lint varnar för skiljetecken i en sträng som innehåller ett semikolon. Stavnings- och termträffar omfattar tekniska namn som behöver bedömas i sitt sammanhang.
 
-Inga filer skickades till Weblate. Enligt den lokala loggen återstår 3 639 maskinutkast för semantisk granskning.
+Arbetet är lokalt och arkiveras som utkast. Weblate har inte ändrats. En fullständig manuell granskning återstår.
