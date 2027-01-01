@@ -18,3 +18,7 @@ De tre fullständiga svenska PO-filerna har anpassats till mallarna i [master d1
 Weblate nekade tidigare skapande av de tre översättningsfilerna med HTTP 403. De är därför lokala kandidater. Projektets publiceringskriterier måste också uppfyllas före aktivering. Ingen ny uppladdning eller ändring av MR gjordes.
 
 Align.py använder den lokala tidigare granskningen och en lokal Git-kopia. Verify.py förutsätter samma Git-kopia.
+
+## Riktad extragranskning
+Tre nyhetstexter rättades efter kontroll mot engelskan. Ändringarna gäller ett användarnamn och två förlorade kontraster. Se semantic-fixes.json för före och efter. Den indirekta svenska frågan i en av posterna slutar med punkt, vilket ger interpunktionsvarningar i l10n-lint. Full körning gav fortfarande 0 fel och 1 032 varningar. Detta är en riktad kontroll, inte en fullständig manuell radgranskning.
+För att återskapa filerna körs först align.py och sedan semantic-fixes.py en gång.
