@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:98c57ea87bdf451ee3d01d2752458223:l:sv",
+    "source": "Like :c:func:`Py_CompileStringObject`, but *filename* is a byte string decoded from the :term:`filesystem encoding and error handler`.",
+    "previous": "Som :c:func:`Py_CompileStringObject`, men *filnamn* är en byte-sträng avkodad från :term:`filesystem encoding and error handler`.",
+    "proposal": "Som :c:func:`Py_CompileStringObject`, men *filename* är en bytesträng som avkodas med :term:`filesystem encoding and error handler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:01707bab851ef6ba5cbc3c234113dd7c:l:sv",
+    "source": "This is a simplified interface to :c:func:`PyEval_EvalCodeEx`, with just the code object, and global and local variables.  The other arguments are set to ``NULL``.",
+    "previous": "Detta är ett förenklat gränssnitt till :c:func:`PyEval_EvalCodeEx`, med bara kodobjektet samt globala och lokala variabler.  De andra argumenten sätts till ``NULL``.",
+    "proposal": "Detta är ett förenklat gränssnitt till :c:func:`PyEval_EvalCodeEx`, med bara kodobjektet samt globala och lokala variabler.  De andra argumenten sätts till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:78566e357f153966489ffb9765321b9d:l:sv",
+    "source": "Evaluate a precompiled code object, given a particular environment for its evaluation.  This environment consists of a dictionary of global variables, a mapping object of local variables, arrays of arguments, keywords and defaults, a dictionary of default values for :ref:`keyword-only <keyword-only_parameter>` arguments and a closure tuple of cells.",
+    "previous": "Utvärdera ett förkompilerat kodobjekt, givet en viss miljö för dess utvärdering.  Denna miljö består av en ordbok med globala variabler, ett mappningsobjekt med lokala variabler, matriser med argument, nyckelord och standardvärden, en ordbok med standardvärden för :ref:`keyword-only <keyword-only_parameter>`\\-argument och en closure-tupel av celler.",
+    "proposal": "Utvärdera ett förkompilerat kodobjekt, givet en viss miljö för dess utvärdering.  Denna miljö består av en ordbok med globala variabler, ett mappningsobjekt med lokala variabler, arrayer med argument, nyckelord och standardvärden, en ordbok med standardvärden för :ref:`keyword-only <keyword-only_parameter>`\\-argument och en slutningstupel med celler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:1414fc7fc1fa426e6e8edb1d04bc49a9:l:sv",
+    "source": "Evaluate an execution frame.  This is a simplified interface to :c:func:`PyEval_EvalFrameEx`, for backward compatibility.",
+    "previous": "Utvärderar en exekveringsram.  Detta är ett förenklat gränssnitt till :c:func:`PyEval_EvalFrameEx`, för bakåtkompatibilitet.",
+    "proposal": "Utvärderar en exekveringsram.  Detta är ett förenklat gränssnitt till :c:func:`PyEval_EvalFrameEx`, för bakåtkompatibilitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:52ceddae3b6deaac27232df590ce189e:l:sv",
+    "source": "This is the main, unvarnished function of Python interpretation.  The code object associated with the execution frame *f* is executed, interpreting bytecode and executing calls as needed.  The additional *throwflag* parameter can mostly be ignored - if true, then it causes an exception to immediately be thrown; this is used for the :meth:`~generator.throw` methods of generator objects.",
+    "previous": "Detta är den huvudsakliga, oförfalskade funktionen för Python-tolkning.  Kodobjektet som är associerat med exekveringsramen *f* exekveras, tolkar bytekod och utför anrop efter behov.  Den extra parametern *throwflag* kan för det mesta ignoreras - om den är sann leder den till att ett undantag omedelbart kastas; detta används för :meth:`~generator.throw`\\-metoderna för generatorobjekt.",
+    "proposal": "Detta är Pythons huvudsakliga funktion för tolkning. Kodobjektet som hör till exekveringsramen *f* körs genom att tolka bytekod och utföra anrop efter behov. Den extra parametern *throwflag* kan för det mesta ignoreras. Om den är sann genereras dock omedelbart ett undantag. Detta används för :meth:`~generator.throw`-metoderna för generatorobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:a591a8a6870f095585cad828d2147c29:l:sv",
+    "source": "This function now includes a debug assertion to help ensure that it does not silently discard an active exception.",
+    "previous": "Denna funktion innehåller nu ett debug-assertion för att säkerställa att den inte i tysthet kasserar ett aktivt undantag.",
+    "proposal": "Denna funktion innehåller nu en assert-sats för felsökning för att säkerställa att den inte i tysthet kasserar ett aktivt undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:3943a31a99f9092eaf0d330037490481:l:sv",
+    "source": "This function changes the flags of the current evaluation frame, and returns true on success, false on failure.",
+    "previous": "Denna funktion ändrar flaggorna för den aktuella utvärderingsramen och returnerar true om den lyckas, false om den misslyckas.",
+    "proposal": "Denna funktion ändrar flaggorna för den aktuella utvärderingsramen och returnerar sant om den lyckas, falskt om den misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:97744ba16e7fa5a55c737b195153e015:l:sv",
+    "source": "This is the structure used to hold compiler flags.  In cases where code is only being compiled, it is passed as ``int flags``, and in cases where code is being executed, it is passed as ``PyCompilerFlags *flags``.  In this case, ``from __future__ import`` can modify *flags*.",
+    "previous": "Detta är den struktur som används för att hålla kompilatorflaggor.  I fall där kod endast kompileras, skickas den som ``int flags``, och i fall där kod exekveras, skickas den som ``PyCompilerFlags *flags``.  I det här fallet kan ``from __future__ import`` modifiera *flags*.",
+    "proposal": "Detta är den struktur som används för att hålla kompilatorflaggor.  I fall där kod endast kompileras, skickas den som ``int flags``, och i fall där kod exekveras, skickas den som ``PyCompilerFlags *flags``.  I det här fallet kan ``from __future__ import`` modifiera *flags*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:8efa3b03f1dd5cd273d01d8705e30313:l:sv",
+    "source": "Whenever ``PyCompilerFlags *flags`` is ``NULL``, :c:member:`~PyCompilerFlags.cf_flags` is treated as equal to ``0``, and any modification due to ``from __future__ import`` is discarded.",
+    "previous": "När ``PyCompilerFlags *flags`` är ``NULL``, :c:member:`~PyCompilerFlags.cf_flags` behandlas som lika med ``0``, och alla ändringar på grund av ``from __future__ import`` kasseras.",
+    "proposal": "När ``PyCompilerFlags *flags`` är ``NULL``, :c:member:`~PyCompilerFlags.cf_flags` behandlas som lika med ``0``, och alla ändringar på grund av ``from __future__ import`` kasseras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:ce8f2b065f672f6ed14da1e548d42f16:l:sv",
+    "source": "Compiler flags.",
+    "previous": "Flaggor för kompilator.",
+    "proposal": "Flaggor för kompilator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:fd9c9e2ec8962c023191a8da584b2670:l:sv",
+    "source": "*cf_feature_version* is the minor Python version. It should be initialized to ``PY_MINOR_VERSION``.",
+    "previous": "*cf_feature_version* är den mindre Python-versionen. Den bör initialiseras till ``PY_MINOR_VERSION``.",
+    "proposal": "*cf_feature_version* är Pythons delversionsnummer. Det bör initialiseras till ``PY_MINOR_VERSION``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:12598a6bc027ddc6f3e89eccfe1e50de:l:sv",
+    "source": "The field is ignored by default, it is used if and only if ``PyCF_ONLY_AST`` flag is set in :c:member:`~PyCompilerFlags.cf_flags`.",
+    "previous": "Fältet ignoreras som standard, det används endast om flaggan ``PyCF_ONLY_AST`` är inställd i :c:member:`~PyCompilerFlags.cf_flags`.",
+    "proposal": "Fältet ignoreras som standard. Det används endast om flaggan ``PyCF_ONLY_AST`` är inställd i :c:member:`~PyCompilerFlags.cf_flags`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:d8510ec5c379cead2c329fd9b7e65d29:l:sv",
+    "source": "Added *cf_feature_version* field.",
+    "previous": "Fältet *cf_feature_version* har lagts till.",
+    "proposal": "Fältet *cf_feature_version* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:fe0bf5d2e022ecd20fe2e87e5ec73be8:l:sv",
+    "source": "The available compiler flags are accessible as macros:",
+    "previous": "De tillgängliga kompilatorflaggorna är tillgängliga som makron:",
+    "proposal": "De tillgängliga kompilatorflaggorna är tillgängliga som makron:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:6259904e68906bd8170337a28bf50ba9:l:sv",
+    "source": "See :ref:`compiler flags <ast-compiler-flags>` in documentation of the :py:mod:`!ast` Python module, which exports these constants under the same names.",
+    "previous": "Se :ref:`compiler flags <ast-compiler-flags>` i dokumentationen av Python-modulen :py:mod:`!ast`, som exporterar dessa konstanter under samma namn.",
+    "proposal": "Se :ref:`compiler flags <ast-compiler-flags>` i dokumentationen av Python-modulen :py:mod:`!ast`, som exporterar dessa konstanter under samma namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:9902d608823db4a1953aa4e94742110c:l:sv",
+    "source": "The \"``PyCF``\" flags above can be combined with \"``CO_FUTURE``\" flags such as :c:macro:`CO_FUTURE_ANNOTATIONS` to enable features normally selectable using :ref:`future statements <future>`. See :ref:`c_codeobject_flags` for a complete list.",
+    "previous": "\"``PyCF``\"-flaggorna ovan kan kombineras med \"``CO_FUTURE``\"-flaggor som :c:macro:`CO_FUTURE_ANNOTATIONS` för att aktivera funktioner som normalt kan väljas med :ref:`future statements <future>`. Se :ref:`c_codeobject_flags` för en fullständig lista.",
+    "proposal": "\"``PyCF``\"-flaggorna ovan kan kombineras med \"``CO_FUTURE``\"-flaggor som :c:macro:`CO_FUTURE_ANNOTATIONS` för att aktivera funktioner som normalt kan väljas med :ref:`future statements <future>`. Se :ref:`c_codeobject_flags` för en fullständig lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:b039d5213e2d1709356502d63aec20a4:l:sv",
+    "source": "The start symbol from the Python grammar for isolated expressions; for use with :c:func:`Py_CompileString`.",
+    "previous": "Startsymbolen från Pythons grammatik för isolerade uttryck; för användning med :c:func:`Py_CompileString`.",
+    "proposal": "Startsymbolen från Pythons grammatik för isolerade uttryck; för användning med :c:func:`Py_CompileString`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:9f2a6c1f132702a1d49b71cc04efd9f3:l:sv",
+    "source": "The start symbol from the Python grammar for sequences of statements as read from a file or other source; for use with :c:func:`Py_CompileString`.  This is the symbol to use when compiling arbitrarily long Python source code.",
+    "previous": "Startsymbolen från Python-grammatiken för sekvenser av satser som läses från en fil eller annan källa; för användning med :c:func:`Py_CompileString`.  Detta är den symbol som ska användas när man kompilerar godtyckligt lång Python-källkod.",
+    "proposal": "Startsymbolen från Python-grammatiken för sekvenser av satser som läses från en fil eller annan källa; för användning med :c:func:`Py_CompileString`.  Detta är den symbol som ska användas när man kompilerar godtyckligt lång Python-källkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:bda861a94d074febb627b438501534b5:l:sv",
+    "source": "The start symbol from the Python grammar for a single statement; for use with :c:func:`Py_CompileString`. This is the symbol used for the interactive interpreter loop.",
+    "previous": "Startsymbolen från Python-grammatiken för ett enda uttalande; för användning med :c:func:`Py_CompileString`. Detta är den symbol som används för den interaktiva tolkens loop.",
+    "proposal": "Startsymbolen från Python-grammatiken för en enda sats; för användning med :c:func:`Py_CompileString`. Detta är den symbol som används för den interaktiva tolkens loop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:b7e55bc57e178bbd611c5ed8967ac163:l:sv",
+    "source": "Compute the stack effect of *opcode* with argument *oparg*.",
+    "previous": "Beräkna stapeleffekten av *opcode* med argumentet *oparg*.",
+    "proposal": "Beräkna stapeleffekten av *opcode* med argumentet *oparg*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
