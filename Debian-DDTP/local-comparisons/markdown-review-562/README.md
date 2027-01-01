@@ -1,0 +1,1 @@
+Separate assistant source comparison using the authorized Malin account. The model flagged the Swedish phrase for passing a test suite. Manual source comparison confirmed equivalence. Account review recorded. Public release remains unverified.
