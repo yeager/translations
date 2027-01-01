@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:806d3f59f9dde249fdb17eaa2d05d92d:l:sv",
+    "source": "typedef struct {\n    PyUnicodeObject raw;\n    char *extra;\n} MyStr;\n\nstatic PyTypeObject MyStr_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyStr\",\n    .tp_basicsize = sizeof(MyStr),\n    .tp_base = NULL,  // set to &PyUnicode_Type in module init\n    .tp_doc = PyDoc_STR(\"my custom str\"),\n    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_DISALLOW_INSTANTIATION,\n    .tp_repr = (reprfunc)myobj_repr,\n};",
+    "previous": "typedef struct {\n    PyUnicodeObject rå;\n    char *extra;\n} MyStr;\n\nstatiskt PyTypeObject MyStr_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyStr\",\n    .tp_basicsize = sizeof(MyStr),\n    .tp_base = NULL, // satt till &PyUnicode_Type i modulinit\n    .tp_doc = PyDoc_STR(\"min anpassade str\"),\n    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_DISALLOW_INSTANTIATION,\n    .tp_repr = (reprfunc)myobj_repr,\n};",
+    "proposal": "typedef struct {\n    PyUnicodeObject raw;\n    char *extra;\n} MyStr;\n\nstatic PyTypeObject MyStr_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyStr\",\n    .tp_basicsize = sizeof(MyStr),\n    .tp_base = NULL,  // set to &PyUnicode_Type in module init\n    .tp_doc = PyDoc_STR(\"my custom str\"),\n    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_DISALLOW_INSTANTIATION,\n    .tp_repr = (reprfunc)myobj_repr,\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d826216764abf3b57db51d70fd4785d3:l:sv",
+    "source": "The simplest :ref:`static type <static-types>` with fixed-length instances::",
+    "previous": "Den enklaste :ref:` `statiska typen <static-types>` med instanser av fast längd::",
+    "proposal": "Den enklaste :ref:`statiska typen <static-types>` med instanser av fast längd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c17115754f9f49979f5af0f6e5159e11:l:sv",
+    "source": "typedef struct {\n    PyObject_HEAD\n} MyObject;\n\nstatic PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n};",
+    "previous": "typedef struct {\n    PyObject_HEAD\n} MyObject;\n\nstatisk PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n};",
+    "proposal": "typedef struct {\n    PyObject_HEAD\n} MyObject;\n\nstatic PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b9ecccd8727c53c3d4c5cc4a87fba6b9:l:sv",
+    "source": "The simplest :ref:`static type <static-types>` with variable-length instances::",
+    "previous": "Den enklaste :ref:`statiska typen <static-types>` med instanser av variabel längd::",
+    "proposal": "Den enklaste :ref:`statiska typen <static-types>` med instanser av variabel längd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:97cf2fa16e0f7aedc581f2a87d85d373:l:sv",
+    "source": "typedef struct {\n    PyObject_VAR_HEAD\n    const char *data[1];\n} MyObject;\n\nstatic PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n    .tp_basicsize = sizeof(MyObject) - sizeof(char *),\n    .tp_itemsize = sizeof(char *),\n};",
+    "previous": "typedef struct {\n    PyObject_VAR_HEAD\n    const char *data[1];\n} MyObject;\n\nstatisk PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n    .tp_basicsize = sizeof(MyObject) - sizeof(char *),\n    .tp_itemsize = sizeof(char *),\n};",
+    "proposal": "typedef struct {\n    PyObject_VAR_HEAD\n    const char *data[1];\n} MyObject;\n\nstatic PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n    .tp_basicsize = sizeof(MyObject) - sizeof(char *),\n    .tp_itemsize = sizeof(char *),\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4176dc12ae52e9521f031bd85914c039:l:sv",
+    "source": "repr",
+    "previous": "repr",
+    "proposal": "repr",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:90f52bba2be8ef353d283b35bfef1255:l:sv",
+    "source": "hash",
+    "previous": "hash",
+    "proposal": "hash",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:d896dd02edec9bff409b3486b01bc446:l:sv",
+    "source": "Unicode Objects and Codecs",
+    "previous": "Unicode-objekt och codecs",
+    "proposal": "Unicode-objekt och kodare och avkodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:d68f7dc317221f75ce128adf5f0a884a:l:sv",
+    "source": "Unicode Objects",
+    "previous": "Unicode-objekt",
+    "proposal": "Unicode-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7fac45914d427a14d5b69bedec970da6:l:sv",
+    "source": "Since the implementation of :pep:`393` in Python 3.3, Unicode objects internally use a variety of representations, in order to allow handling the complete range of Unicode characters while staying memory efficient.  There are special cases for strings where all code points are below 128, 256, or 65536; otherwise, code points must be below 1114112 (which is the full Unicode range).",
+    "previous": "Sedan implementeringen av :pep:`393` i Python 3.3 använder Unicode-objekt internt en mängd olika representationer, för att möjliggöra hantering av hela utbudet av Unicode-tecken samtidigt som de är minneseffektiva.  Det finns specialfall för strängar där alla kodpunkter är under 128, 256 eller 65536; annars måste kodpunkterna vara under 1114112 (vilket är hela Unicode-intervallet).",
+    "proposal": "Sedan implementeringen av :pep:`393` i Python 3.3 använder Unicode-objekt internt en mängd olika representationer för att möjliggöra hantering av hela utbudet av Unicode-tecken samtidigt som de är minneseffektiva.  Det finns specialfall för strängar där alla kodpunkter är under 128, 256 eller 65536; annars måste kodpunkterna vara under 1114112 (vilket är hela Unicode-intervallet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:eba0e1ad7570be22bf492ebeb1c75578:l:sv",
+    "source": "The :c:type:`Py_UNICODE` representation has been removed since Python 3.12 with deprecated APIs. See :pep:`623` for more information.",
+    "previous": "Representationen :c:type:`Py_UNICODE` har tagits bort sedan Python 3.12 med föråldrade API:er. Se :pep:`623` för mer information.",
+    "proposal": "Representationen :c:type:`Py_UNICODE` har tagits bort i Python 3.12 tillsammans med föråldrade API:er. Se :pep:`623` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:6cc22fefbc44e04e854ed6390b79698d:l:sv",
+    "source": "Unicode Type",
+    "previous": "Unicode-typ",
+    "proposal": "Unicode-typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a0087d06b63abc7b814c2c529304d47c:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python Unicode type. It is exposed to Python code as :py:class:`str`.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons Unicode-typ. Den är exponerad för Python-kod som :py:class:`str`.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons Unicode-typ. Den är exponerad för Python-kod som :py:class:`str`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:1174be29808c7136c8910aa9da9154f7:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python Unicode iterator type. It is used to iterate over Unicode string objects.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons Unicode iterator-typ. Den används för att iterera över Unicode-strängobjekt.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons Unicode-iteratortyp. Den används för att iterera över Unicode-strängobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:30ebb6b0dcc6a7f5659194e6a356d5a9:l:sv",
+    "source": "These types are typedefs for unsigned integer types wide enough to contain characters of 32 bits, 16 bits and 8 bits, respectively.  When dealing with single Unicode characters, use :c:type:`Py_UCS4`.",
+    "previous": "Dessa typer är typdefinitioner för osignerade heltalstyper som är tillräckligt breda för att innehålla tecken på 32 bitar, 16 bitar respektive 8 bitar.  När du hanterar enstaka Unicode-tecken, använd :c:type:`Py_UCS4`.",
+    "proposal": "Dessa typer är typdefinitioner för osignerade heltalstyper som är tillräckligt breda för att innehålla tecken på 32 bitar, 16 bitar respektive 8 bitar.  Använd för enstaka Unicode-tecken :c:type:`Py_UCS4`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:289230d326a14d07299e022ee180ea83:l:sv",
+    "source": "These subtypes of :c:type:`PyObject` represent a Python Unicode object.  In almost all cases, they shouldn't be used directly, since all API functions that deal with Unicode objects take and return :c:type:`PyObject` pointers.",
+    "previous": "Dessa subtyper av :c:type:`PyObject` representerar ett Python Unicode-objekt.  I nästan alla fall bör de inte användas direkt, eftersom alla API-funktioner som hanterar Unicode-objekt tar och returnerar :c:type:`PyObject`-pekare.",
+    "proposal": "Dessa subtyper av :c:type:`PyObject` representerar ett Python-Unicode-objekt.  I nästan alla fall bör de inte användas direkt, eftersom alla API-funktioner som hanterar Unicode-objekt tar och returnerar :c:type:`PyObject`-pekare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:24422bfafceafb268dafd09e669e7306:l:sv",
+    "source": "Return a pointer to the canonical representation cast to UCS1, UCS2 or UCS4 integer types for direct character access.  No checks are performed if the canonical representation has the correct character size; use :c:func:`PyUnicode_KIND` to select the right function.",
+    "previous": "Returnerar en pekare till den kanoniska representationen omgjord till heltalstyperna UCS1, UCS2 eller UCS4 för direkt teckenåtkomst.  Inga kontroller utförs om den kanoniska representationen har rätt teckenstorlek; använd :c:func:`PyUnicode_KIND` för att välja rätt funktion.",
+    "proposal": "Returnerar en pekare till den kanoniska representationen typomvandlad till heltalstyperna UCS1, UCS2 eller UCS4 för direkt åtkomst till tecken. Inga kontroller görs av om den kanoniska representationen har rätt teckenstorlek. Använd :c:func:`PyUnicode_KIND` för att välja rätt funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:3c660681c49edff79b3ca276b66df9f1:l:sv",
+    "source": "Return values of the :c:func:`PyUnicode_KIND` macro.",
+    "previous": "Returvärden för makrot :c:func:`PyUnicode_KIND`.",
+    "proposal": "Returvärden för makrot :c:func:`PyUnicode_KIND`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:8a341a3bbadda75ee6f723ba8f30b6c6:l:sv",
+    "source": "``PyUnicode_WCHAR_KIND`` has been removed.",
+    "previous": "``PyUnicode_WCHAR_KIND`` har tagits bort.",
+    "proposal": "``PyUnicode_WCHAR_KIND`` har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

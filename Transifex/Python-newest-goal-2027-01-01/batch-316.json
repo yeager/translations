@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:693f07df4d65f3ada0c70230ef092521:l:sv",
+    "source": "The returned object must be an :term:`iterator`, i.e. :c:func:`PyIter_Check` must return ``1`` for it.",
+    "previous": "Det returnerade objektet måste vara en :term:`iterator`, d.v.s. :c:func:`PyIter_Check` måste returnera ``1`` för det.",
+    "proposal": "Det returnerade objektet måste vara en :term:`iterator`, d.v.s. :c:func:`PyIter_Check` måste returnera ``1`` för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:dfde580be8d61df673c8273b7f34b357:l:sv",
+    "source": "This slot may be set to ``NULL`` if an object is not an :term:`awaitable`.",
+    "previous": "Denna slot kan sättas till ``NULL`` om ett objekt inte är en :term:`awaitable`.",
+    "proposal": "Denna plats kan sättas till ``NULL`` om ett objekt inte är en :term:`awaitable`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4d5b895f1f1ba3fed146c0fecd6e8a67:l:sv",
+    "source": "PyObject *am_aiter(PyObject *self);",
+    "previous": "PyObject *am_aiter(PyObject *self);",
+    "proposal": "PyObject *am_aiter(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a49e1e8e592d1e097294473d71606d8c:l:sv",
+    "source": "Must return an :term:`asynchronous iterator` object. See :meth:`~object.__anext__` for details.",
+    "previous": "Måste returnera ett :term:`asynkron iterator`-objekt. Se :meth:`~object.__anext__` för detaljer.",
+    "proposal": "Måste returnera ett :term:`asynchronous iterator`-objekt. Se :meth:`~object.__anext__` för detaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6907b2eb352c9bf40f11d34b59e0b11e:l:sv",
+    "source": "This slot may be set to ``NULL`` if an object does not implement asynchronous iteration protocol.",
+    "previous": "Denna slot kan sättas till ``NULL`` om ett objekt inte implementerar asynkront iterationsprotokoll.",
+    "proposal": "Denna plats kan sättas till ``NULL`` om ett objekt inte implementerar asynkront iterationsprotokoll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:84fc4a0a29f594e5c8773d32334be50e:l:sv",
+    "source": "PyObject *am_anext(PyObject *self);",
+    "previous": "PyObject *am_anext(PyObject *self);",
+    "proposal": "PyObject *am_anext(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cf453b33e60c70d4abea0004cc010c4c:l:sv",
+    "source": "Must return an :term:`awaitable` object. See :meth:`~object.__anext__` for details. This slot may be set to ``NULL``.",
+    "previous": "Måste returnera ett :term:`awaitable`-objekt. Se :meth:`~object.__anext__` för detaljer. Denna slot kan sättas till ``NULL``.",
+    "proposal": "Måste returnera ett :term:`awaitable`-objekt. Se :meth:`~object.__anext__` för detaljer. Denna plats kan sättas till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3f8cf0330cb2ee9c729d9239d97ea749:l:sv",
+    "source": "See :c:func:`PyIter_Send` for details. This slot may be set to ``NULL``.",
+    "previous": "Se :c:func:`PyIter_Send` för detaljer. Denna slot kan sättas till ``NULL``.",
+    "proposal": "Se :c:func:`PyIter_Send` för detaljer. Denna plats kan sättas till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6f6f6dc9895bf4938f4ceaab3df73a9c:l:sv",
+    "source": "Slot Type typedefs",
+    "previous": "Slotstyp typedef",
+    "proposal": "Typdefinitioner för platser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b9bf9bf450cf36680b4e2d4ab5101287:l:sv",
+    "source": "The purpose of this function is to separate memory allocation from memory initialization.  It should return a pointer to a block of memory of adequate length for the instance, suitably aligned, and initialized to zeros, but with :c:member:`~PyObject.ob_refcnt` set to ``1`` and :c:member:`~PyObject.ob_type` set to the type argument.  If the type's :c:member:`~PyTypeObject.tp_itemsize` is non-zero, the object's :c:member:`~PyVarObject.ob_size` field should be initialized to *nitems* and the length of the allocated memory block should be ``tp_basicsize + nitems*tp_itemsize``, rounded up to a multiple of ``sizeof(void*)``; otherwise, *nitems* is not used and the length of the block should be :c:member:`~PyTypeObject.tp_basicsize`.",
+    "previous": "Syftet med denna funktion är att separera minnesallokering från minnesinitialisering.  Den ska returnera en pekare till ett minnesblock som är tillräckligt långt för instansen, lämpligt inriktat och initialiserat till nollor, men med :c:member:`~PyObject.ob_refcnt` satt till ``1`` och :c:member:`~PyObject.ob_type` satt till typargumentet.  Om typens :c:member:`~PyTypeObject.tp_itemsize` inte är noll, ska objektets :c:member:`~PyVarObject.ob_size` initialiseras till *nitems* och längden på det allokerade minnesblocket blir ``tp_basicsize + nitems*tp_itemsize``, avrundat uppåt till en multipel av ``sizeof(void*)``; annars används inte *nitems* och längden på blocket blir :c:member:`~PyTypeObject.tp_basicsize``.",
+    "proposal": "Syftet med denna funktion är att separera minnesallokering från minnesinitialisering.  Den ska returnera en pekare till ett minnesblock som är tillräckligt långt för instansen, lämpligt inriktat och initialiserat till nollor, men med :c:member:`~PyObject.ob_refcnt` satt till ``1`` och :c:member:`~PyObject.ob_type` satt till typargumentet.  Om typens :c:member:`~PyTypeObject.tp_itemsize` inte är noll, ska objektets :c:member:`~PyVarObject.ob_size` initialiseras till *nitems* och längden på det allokerade minnesblocket blir ``tp_basicsize + nitems*tp_itemsize``, avrundat uppåt till en multipel av ``sizeof(void*)``; annars används inte *nitems* och längden på blocket ska vara :c:member:`~PyTypeObject.tp_basicsize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:9e9e4b172fa533ac32bb946da0965dd5:l:sv",
+    "source": "This function should not do any other instance initialization, not even to allocate additional memory; that should be done by :c:member:`~PyTypeObject.tp_new`.",
+    "previous": "Denna funktion bör inte göra någon annan instansinitialisering, inte ens för att allokera ytterligare minne; det bör göras av :c:member:`~PyTypeObject.tp_new`.",
+    "proposal": "Denna funktion bör inte göra någon annan instansinitialisering, inte ens för att allokera ytterligare minne; det bör göras av :c:member:`~PyTypeObject.tp_new`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e41dda1d25c54f04f73ea5490049176c:l:sv",
+    "source": "Return the value of the named attribute for the object.",
+    "previous": "Returnerar värdet på det namngivna attributet för objektet.",
+    "proposal": "Returnerar värdet på det namngivna attributet för objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:641944584ce0c2bc2533a74bfdc4dce2:l:sv",
+    "source": "Set the value of the named attribute for the object. The value argument is set to ``NULL`` to delete the attribute.",
+    "previous": "Ställ in värdet på det namngivna attributet för objektet. Argumentet value sätts till ``NULL`` för att ta bort attributet.",
+    "proposal": "Sätter värdet på det namngivna attributet för objektet. Argumentet *value* sätts till ``NULL`` för att ta bort attributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:035abbfd97104dd734c95945822be4a7:l:sv",
+    "source": "See :c:member:`~PyAsyncMethods.am_send`.",
+    "previous": "Se :c:member:`~PyAsyncMethods.am_send`.",
+    "proposal": "Se :c:member:`~PyAsyncMethods.am_send`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:506150bd499c454184e0c9c3cebcd5c8:l:sv",
+    "source": "The following are simple examples of Python type definitions.  They include common usage you may encounter.  Some demonstrate tricky corner cases.  For more examples, practical info, and a tutorial, see :ref:`defining-new-types` and :ref:`new-types-topics`.",
+    "previous": "Följande är enkla exempel på Python-typdefinitioner.  De inkluderar vanlig användning som du kan stöta på.  Några demonstrerar knepiga hörnfall.  För fler exempel, praktisk information och en handledning, se :ref:`defining-new-types` och :ref:`new-types-topics`.",
+    "proposal": "Följande är enkla exempel på Python-typdefinitioner. De omfattar vanlig användning som du kan stöta på. Några visar svårhanterliga specialfall. För fler exempel, praktisk information och en handledning, se :ref:`defining-new-types` och :ref:`new-types-topics`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6b7a4eec7025c3a81d9a73894dee935e:l:sv",
+    "source": "A basic :ref:`static type <static-types>`::",
+    "previous": "En grundläggande :ref:`statisk typ <static-types>`::",
+    "proposal": "En grundläggande :ref:`statisk typ <static-types>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7d89db08de347b277623a5a61b988c8e:l:sv",
+    "source": "typedef struct {\n    PyObject_HEAD\n    const char *data;\n} MyObject;\n\nstatic PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n    .tp_basicsize = sizeof(MyObject),\n    .tp_doc = PyDoc_STR(\"My objects\"),\n    .tp_new = myobj_new,\n    .tp_dealloc = (destructor)myobj_dealloc,\n    .tp_repr = (reprfunc)myobj_repr,\n};",
+    "previous": "typedef struct {\n    PyObject_Huvud\n    const char *data;\n} MyObject;\n\nstatisk PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n    .tp_basicsize = sizeof(MyObject),\n    .tp_doc = PyDoc_STR(\"Mina objekt\"),\n    .tp_new = myobj_new,\n    .tp_dealloc = (destructor)myobj_dealloc,\n    .tp_repr = (reprfunc)myobj_repr,\n};",
+    "proposal": "typedef struct {\n    PyObject_HEAD\n    const char *data;\n} MyObject;\n\nstatic PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"mymod.MyObject\",\n    .tp_basicsize = sizeof(MyObject),\n    .tp_doc = PyDoc_STR(\"My objects\"),\n    .tp_new = myobj_new,\n    .tp_dealloc = (destructor)myobj_dealloc,\n    .tp_repr = (reprfunc)myobj_repr,\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:395e7fdb18dac2506137c89569a611a8:l:sv",
+    "source": "static PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    \"mymod.MyObject\",               /* tp_name */\n    sizeof(MyObject),               /* tp_basicsize */\n    0,                              /* tp_itemsize */\n    (destructor)myobj_dealloc,      /* tp_dealloc */\n    0,                              /* tp_vectorcall_offset */\n    0,                              /* tp_getattr */\n    0,                              /* tp_setattr */\n    0,                              /* tp_as_async */\n    (reprfunc)myobj_repr,           /* tp_repr */\n    0,                              /* tp_as_number */\n    0,                              /* tp_as_sequence */\n    0,                              /* tp_as_mapping */\n    0,                              /* tp_hash */\n    0,                              /* tp_call */\n    0,                              /* tp_str */\n    0,                              /* tp_getattro */\n    0,                              /* tp_setattro */\n    0,                              /* tp_as_buffer */\n    0,                              /* tp_flags */\n    PyDoc_STR(\"My objects\"),        /* tp_doc */\n    0,                              /* tp_traverse */\n    0,                              /* tp_clear */\n    0,                              /* tp_richcompare */\n    0,                              /* tp_weaklistoffset */\n    0,                              /* tp_iter */\n    0,                              /* tp_iternext */\n    0,                              /* tp_methods */\n    0,                              /* tp_members */\n    0,                              /* tp_getset */\n    0,                              /* tp_base */\n    0,                              /* tp_dict */\n    0,                              /* tp_descr_get */\n    0,                              /* tp_descr_set */\n    0,                              /* tp_dictoffset */\n    0,                              /* tp_init */\n    0,                              /* tp_alloc */\n    myobj_new,                      /* tp_new */\n};",
+    "previous": "static PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    \"mymod.MyObject\", /* tp_name */\n    sizeof(MyObject), /* tp_basicsize */\n    0, /* tp_itemsize */\n    (destructor)myobj_dealloc, /* tp_dealloc */\n    0, /* tp_vectorcall_offset */\n    0, /* tp_getattr */\n    0, /* tp_setattr */\n    0, /* tp_as_async */\n    (reprfunc)myobj_repr, /* tp_repr */\n    0, /* tp_as_number */\n    0, /* tp_as_sequence */\n    0, /* tp_as_mapping */\n    0, /* tp_hash */\n    0, /* tp_call */\n    0, /* tp_str */\n    0, /* tp_getattro */\n    0, /* tp_setattro */\n    0, /* tp_as_buffer */\n    0, /* tp_flags */\n    PyDoc_STR(\"Mina objekt\"), /* tp_doc */\n    0, /* tp_traverse */\n    0, /* tp_clear */\n    0, /* tp_richcompare */\n    0, /* tp_weaklistoffset */\n    0, /* tp_iter */\n    0, /* tp_iternext */\n    0, /* tp_methods */\n    0, /* tp_members */\n    0, /* tp_getset */\n    0, /* tp_base */\n    0, /* tp_dict */\n    0, /* tp_descr_get */\n    0, /* tp_descr_set */\n    0, /* tp_dictoffset */\n    0, /* tp_init */\n    0, /* tp_alloc */\n    myobj_new, /* tp_new */\n};",
+    "proposal": "static PyTypeObject MyObject_Type = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    \"mymod.MyObject\",               /* tp_name */\n    sizeof(MyObject),               /* tp_basicsize */\n    0,                              /* tp_itemsize */\n    (destructor)myobj_dealloc,      /* tp_dealloc */\n    0,                              /* tp_vectorcall_offset */\n    0,                              /* tp_getattr */\n    0,                              /* tp_setattr */\n    0,                              /* tp_as_async */\n    (reprfunc)myobj_repr,           /* tp_repr */\n    0,                              /* tp_as_number */\n    0,                              /* tp_as_sequence */\n    0,                              /* tp_as_mapping */\n    0,                              /* tp_hash */\n    0,                              /* tp_call */\n    0,                              /* tp_str */\n    0,                              /* tp_getattro */\n    0,                              /* tp_setattro */\n    0,                              /* tp_as_buffer */\n    0,                              /* tp_flags */\n    PyDoc_STR(\"My objects\"),        /* tp_doc */\n    0,                              /* tp_traverse */\n    0,                              /* tp_clear */\n    0,                              /* tp_richcompare */\n    0,                              /* tp_weaklistoffset */\n    0,                              /* tp_iter */\n    0,                              /* tp_iternext */\n    0,                              /* tp_methods */\n    0,                              /* tp_members */\n    0,                              /* tp_getset */\n    0,                              /* tp_base */\n    0,                              /* tp_dict */\n    0,                              /* tp_descr_get */\n    0,                              /* tp_descr_set */\n    0,                              /* tp_dictoffset */\n    0,                              /* tp_init */\n    0,                              /* tp_alloc */\n    myobj_new,                      /* tp_new */\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:160865cc8fd60ff0845ab71365521570:l:sv",
+    "source": "A str subclass that cannot be subclassed and cannot be called to create instances (e.g. uses a separate factory func) using :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` flag::",
+    "previous": "En str-underklass som inte kan underklassas och inte kan anropas för att skapa instanser (t.ex. använder en separat fabriksfunktion) med :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` flagga::",
+    "proposal": "En str-underklass som inte kan underklassas och inte kan anropas för att skapa instanser (t.ex. använder en separat fabriksfunktion) med flaggan :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
