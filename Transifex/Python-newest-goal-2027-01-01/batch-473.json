@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:a4c67fa6a25f1b42561d839f2fcd4dca:l:sv",
+    "source": "Again, for a list comprehension only the outside brackets are different (square brackets instead of parentheses).",
+    "previous": "Även här är det bara de yttre hakparenteserna som är annorlunda (hakparenteser i stället för parenteser).",
+    "proposal": "Även här skiljer sig bara de yttre parenteserna för en listkomprehension (hakparenteser i stället för vanliga parenteser).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5d34f1ac779cb19477f03f4b1bda26a0:l:sv",
+    "source": "The elements of the generated output will be the successive values of ``expression``.  The ``if`` clauses are all optional; if present, ``expression`` is only evaluated and added to the result when ``condition`` is true.",
+    "previous": "Elementen i den genererade utdata kommer att vara de successiva värdena av ``uttryck``.  Alla ``if``-klausuler är valfria; om de finns med utvärderas ``expression`` och läggs till i resultatet endast när ``condition`` är sant.",
+    "proposal": "Elementen i den genererade utdatan blir de successiva värdena av ``expression``. Alla ``if``-klausuler är valfria. Om de finns utvärderas ``expression`` och läggs till i resultatet endast när ``condition`` är sant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:8d4cd18c86eac658ed0423516e935327:l:sv",
+    "source": "Generator expressions always have to be written inside parentheses, but the parentheses signalling a function call also count.  If you want to create an iterator that will be immediately passed to a function you can write::",
+    "previous": "Generatoruttryck måste alltid skrivas inom parentes, men även de parenteser som signalerar ett funktionsanrop räknas.  Om du vill skapa en iterator som omedelbart skickas till en funktion kan du skriva::",
+    "proposal": "Generatoruttryck måste alltid skrivas inom parentes, men även de parenteser som signalerar ett funktionsanrop räknas.  Om du vill skapa en iterator som omedelbart skickas till en funktion kan du skriva::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:0b5d53ec04d937113492a4055115ab96:l:sv",
+    "source": "The ``for...in`` clauses contain the sequences to be iterated over.  The sequences do not have to be the same length, because they are iterated over from left to right, **not** in parallel.  For each element in ``sequence1``, ``sequence2`` is looped over from the beginning.  ``sequence3`` is then looped over for each resulting pair of elements from ``sequence1`` and ``sequence2``.",
+    "previous": "Klausulerna ``for...in`` innehåller de sekvenser som ska itereras över.  Sekvenserna behöver inte vara lika långa, eftersom de itereras från vänster till höger, **inte** parallellt.  För varje element i ``sekvens1``, loopas ``sekvens2`` från början.  ``sekvens3`` loopas sedan över för varje resulterande par av element från ``sekvens1`` och ``sekvens2``.",
+    "proposal": "Klausulerna ``for...in`` innehåller sekvenserna som ska itereras över. Sekvenserna behöver inte vara lika långa eftersom de itereras från vänster till höger, **inte** parallellt. För varje element i ``sequence1`` itereras ``sequence2`` från början. Därefter itereras ``sequence3`` för varje resulterande par av element från ``sequence1`` och ``sequence2``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:af6e5c9e72572d784b2b3226dfef4f10:l:sv",
+    "source": "To put it another way, a list comprehension or generator expression is equivalent to the following Python code::",
+    "previous": "För att uttrycka det på ett annat sätt är en listförståelse eller ett generatoruttryck likvärdigt med följande Python-kod::",
+    "proposal": "Med andra ord är en listkomprehension eller ett generatoruttryck likvärdigt med följande Python-kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:20845265c861fb201316ffbcba65612c:l:sv",
+    "source": "for expr1 in sequence1:\n    if not (condition1):\n        continue   # Skip this element\n    for expr2 in sequence2:\n        if not (condition2):\n            continue   # Skip this element\n        ...\n        for exprN in sequenceN:\n            if not (conditionN):\n                continue   # Skip this element\n\n            # Output the value of\n            # the expression.",
+    "previous": "för expr1 i sekvens1:\n    if not (villkor1):\n        continue # Hoppa över detta element\n    för expr2 i sekvens2:\n        if not (condition2):\n            fortsätt # Hoppa över detta element\n        ...\n        för exprN i sekvensN:\n            if not (conditionN):\n                fortsätt # Hoppa över detta element\n\n            # Skriv ut värdet av\n            # uttrycket.",
+    "proposal": "for expr1 in sequence1:\n    if not (condition1):\n        continue   # Skip this element\n    for expr2 in sequence2:\n        if not (condition2):\n            continue   # Skip this element\n        ...\n        for exprN in sequenceN:\n            if not (conditionN):\n                continue   # Skip this element\n\n            # Output the value of\n            # the expression.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:f104645253b3a728f74fd26f93091468:l:sv",
+    "source": "This means that when there are multiple ``for...in`` clauses but no ``if`` clauses, the length of the resulting output will be equal to the product of the lengths of all the sequences.  If you have two lists of length 3, the output list is 9 elements long:",
+    "previous": "Detta innebär att när det finns flera ``for...in``-klausuler men inga ``if``-klausuler, kommer längden på den resulterande utdatan att vara lika med produkten av längden på alla sekvenser.  Om du har två listor med längden 3, blir utdatalistan 9 element lång:",
+    "proposal": "Detta innebär att när det finns flera ``for...in``-klausuler men inga ``if``-klausuler, kommer längden på den resulterande utdatan att vara lika med produkten av längden på alla sekvenser.  Om du har två listor med längden 3, blir utdatalistan 9 element lång:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:154e07e7a4bb061f8f23891a3364eceb:l:sv",
+    "source": "To avoid introducing an ambiguity into Python's grammar, if ``expression`` is creating a tuple, it must be surrounded with parentheses.  The first list comprehension below is a syntax error, while the second one is correct::",
+    "previous": "För att undvika att införa en tvetydighet i Pythons grammatik, om ``expression`` skapar en tupel, måste den omges av parenteser.  Den första listförståelsen nedan är ett syntaxfel, medan den andra är korrekt::",
+    "proposal": "För att undvika att införa en tvetydighet i Pythons grammatik, om ``expression`` skapar en tupel, måste den omges av parenteser.  Den första listförståelsen nedan är ett syntaxfel, medan den andra är korrekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:b2c669e3ee49cc5807f3ae060834cd1b:l:sv",
+    "source": "# Syntax error\n[x, y for x in seq1 for y in seq2]\n# Correct\n[(x, y) for x in seq1 for y in seq2]",
+    "previous": "# Syntaxfel\n[x, y för x i seq1 för y i seq2]\n# Korrekt\n[(x, y) för x i seq1 för y i seq2]",
+    "proposal": "# Syntax error\n[x, y for x in seq1 for y in seq2]\n# Correct\n[(x, y) for x in seq1 for y in seq2]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:960b725297ee23a42a8509511ad2eb63:l:sv",
+    "source": "Generators",
+    "previous": "Generatorer",
+    "proposal": "Generatorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5f1d6e1949516c286d8a7171ba997666:l:sv",
+    "source": "Generators are a special class of functions that simplify the task of writing iterators.  Regular functions compute a value and return it, but generators return an iterator that returns a stream of values.",
+    "previous": "Generatorer är en speciell klass av funktioner som förenklar arbetet med att skriva iteratorer.  Vanliga funktioner beräknar ett värde och returnerar det, men generatorer returnerar en iterator som returnerar en ström av värden.",
+    "proposal": "Generatorer är en speciell klass av funktioner som förenklar arbetet med att skriva iteratorer.  Vanliga funktioner beräknar ett värde och returnerar det, men generatorer returnerar en iterator som returnerar en ström av värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:6af8337472d3fc8c62215aee935b8a0d:l:sv",
+    "source": "You're doubtless familiar with how regular function calls work in Python or C. When you call a function, it gets a private namespace where its local variables are created.  When the function reaches a ``return`` statement, the local variables are destroyed and the value is returned to the caller.  A later call to the same function creates a new private namespace and a fresh set of local variables. But, what if the local variables weren't thrown away on exiting a function?  What if you could later resume the function where it left off?  This is what generators provide; they can be thought of as resumable functions.",
+    "previous": "Du är säkert bekant med hur vanliga funktionsanrop fungerar i Python eller C. När du anropar en funktion får den ett privat namnområde där dess lokala variabler skapas.  När funktionen når ett ``return``-slutsats förstörs de lokala variablerna och värdet returneras till anroparen.  Ett senare anrop till samma funktion skapar ett nytt privat namnområde och en ny uppsättning lokala variabler. Men tänk om de lokala variablerna inte kastades bort när en funktion avslutades?  Tänk om du senare kunde återuppta funktionen där den slutade?  Detta är vad generatorer tillhandahåller; de kan betraktas som återupptagbara funktioner.",
+    "proposal": "Du är säkert bekant med hur vanliga funktionsanrop fungerar i Python eller C. När du anropar en funktion får den ett privat namnområde där dess lokala variabler skapas. När funktionen når en ``return``-sats förstörs de lokala variablerna och värdet returneras till anroparen. Ett senare anrop till samma funktion skapar ett nytt privat namnområde och nya lokala variabler. Men tänk om de lokala variablerna inte kastades bort när funktionen avslutades? Tänk om du senare kunde återuppta funktionen där den slutade? Det är vad generatorer möjliggör. De kan betraktas som funktioner som kan återupptas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:eed5a7d4f0ac8bd0bb6fbfa64f67b8a9:l:sv",
+    "source": "Here's the simplest example of a generator function:",
+    "previous": "Här är det enklaste exemplet på en generatorfunktion:",
+    "proposal": "Här är det enklaste exemplet på en generatorfunktion:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:cee800511a88fa1b0c537cf14845fe9c:l:sv",
+    "source": "Any function containing a :keyword:`yield` keyword is a generator function; this is detected by Python's :term:`bytecode` compiler which compiles the function specially as a result.",
+    "previous": "Varje funktion som innehåller ett :keyword:`yield`-nyckelord är en generatorfunktion; detta upptäcks av Pythons :term:`bytecode`-kompilator som kompilerar funktionen speciellt som ett resultat.",
+    "proposal": "Varje funktion som innehåller ett :keyword:`yield`-nyckelord är en generatorfunktion; detta upptäcks av Pythons :term:`bytecode`-kompilator som kompilerar funktionen speciellt som ett resultat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:04f34df7ea508da73e4358644f63f60c:l:sv",
+    "source": "When you call a generator function, it doesn't return a single value; instead it returns a generator object that supports the iterator protocol.  On executing the ``yield`` expression, the generator outputs the value of ``i``, similar to a ``return`` statement.  The big difference between ``yield`` and a ``return`` statement is that on reaching a ``yield`` the generator's state of execution is suspended and local variables are preserved.  On the next call to the generator's :meth:`~generator.__next__` method, the function will resume executing.",
+    "previous": "När du anropar en generatorfunktion returnerar den inte ett enda värde, utan istället ett generatorobjekt som stöder iteratorprotokollet.  Vid exekvering av ``yield``-uttrycket matar generatorn ut värdet för ``i``, på samma sätt som en ``return``-sats.  Den stora skillnaden mellan ``yield`` och en ``return``-sats är att när man når en ``yield`` avbryts generatorns exekveringstillstånd och lokala variabler bevaras.  Vid nästa anrop till generatorns :meth:`~generator.__next__`-metod kommer funktionen att återuppta exekveringen.",
+    "proposal": "När du anropar en generatorfunktion får du ett generatorobjekt som stöder iteratorprotokollet. När ``yield``-uttrycket körs avger generatorn värdet på ``i``, ungefär som en ``return``-sats. Den stora skillnaden är att generatorns exekvering pausas och de lokala variablerna bevaras när den når ett ``yield``. Vid nästa anrop till generatorns :meth:`~generator.__next__`-metod fortsätter funktionen att köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7f050094d27be0d59e01df5fce52b5c9:l:sv",
+    "source": "Here's a sample usage of the ``generate_ints()`` generator:",
+    "previous": "Här är ett exempel på användning av generatorn ``generate_ints()``:",
+    "proposal": "Här är ett exempel på användning av generatorn ``generate_ints()``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:9c2b363e3ca991f75ae557e3d2b41c7b:l:sv",
+    "source": "You could equally write ``for i in generate_ints(5)``, or ``a, b, c = generate_ints(3)``.",
+    "previous": "Du skulle lika gärna kunna skriva ``for i in generate_ints(5)``, eller ``a, b, c = generate_ints(3)``.",
+    "proposal": "Du skulle lika gärna kunna skriva ``for i in generate_ints(5)``, eller ``a, b, c = generate_ints(3)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7629e7dbec405161ced2b325fbf28c74:l:sv",
+    "source": "Inside a generator function, ``return value`` causes ``StopIteration(value)`` to be raised from the :meth:`~generator.__next__` method.  Once this happens, or the bottom of the function is reached, the procession of values ends and the generator cannot yield any further values.",
+    "previous": "I en generatorfunktion orsakar ``return value`` att ``StopIteration(value)`` utlöses från metoden :meth:`~generator.__next__`.  När detta händer, eller när botten av funktionen har nåtts, avslutas värdeprocesssionen och generatorn kan inte ge några ytterligare värden.",
+    "proposal": "I en generatorfunktion gör ``return value`` att metoden :meth:`~generator.__next__` ger upphov till ``StopIteration(value)``. När detta händer, eller när funktionen når sitt slut, upphör följden av värden och generatorn kan inte avge fler värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:8eedd24d2be5255f22f989914348e033:l:sv",
+    "source": "You could achieve the effect of generators manually by writing your own class and storing all the local variables of the generator as instance variables.  For example, returning a list of integers could be done by setting ``self.count`` to 0, and having the :meth:`~iterator.__next__` method increment ``self.count`` and return it. However, for a moderately complicated generator, writing a corresponding class can be much messier.",
+    "previous": "Du kan uppnå effekten av generatorer manuellt genom att skriva din egen klass och lagra alla lokala variabler i generatorn som instansvariabler.  Att returnera en lista med heltal kan till exempel göras genom att sätta ``self.count`` till 0 och låta :meth:`~iterator.__next__`-metoden öka ``self.count`` och returnera den. Men för en måttligt komplicerad generator kan det vara mycket krångligare att skriva en motsvarande klass.",
+    "proposal": "Du kan uppnå effekten av generatorer manuellt genom att skriva din egen klass och lagra alla lokala variabler i generatorn som instansvariabler.  Att returnera en lista med heltal kan till exempel göras genom att sätta ``self.count`` till 0 och låta :meth:`~iterator.__next__`-metoden öka ``self.count`` och returnera den. Men för en måttligt komplicerad generator kan det vara mycket krångligare att skriva en motsvarande klass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:6f3793be67aa57431129445096618864:l:sv",
+    "source": "The test suite included with Python's library, :source:`Lib/test/test_generators.py`, contains a number of more interesting examples.  Here's one generator that implements an in-order traversal of a tree using generators recursively. ::",
+    "previous": "Testsviten som ingår i Pythons bibliotek, :source:`Lib/test/test_generators.py`, innehåller ett antal mer intressanta exempel.  Här är en generator som implementerar en ordnad traversal av ett träd med hjälp av generatorer rekursivt. ::",
+    "proposal": "Testsviten som ingår i Pythons bibliotek, :source:`Lib/test/test_generators.py`, innehåller ett antal mer intressanta exempel. Här är en generator som använder generatorer rekursivt för att traversera ett träd i inorder-ordning. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:f7354127ddfaa0407111e5ec487e70a2:l:sv",
+    "source": "# A recursive generator that generates Tree leaves in in-order.\ndef inorder(t):\n    if t:\n        for x in inorder(t.left):\n            yield x\n\n        yield t.label\n\n        for x in inorder(t.right):\n            yield x",
+    "previous": "# En rekursiv generator som genererar trädblad i ordning.\ndef inorder(t):\n    if t:\n        för x i inorder(t.left):\n            avkastning x\n\n        yield t.etikett\n\n        för x i inorder(t.right):\n            avkastning x",
+    "proposal": "# A recursive generator that generates Tree leaves in in-order.\ndef inorder(t):\n    if t:\n        for x in inorder(t.left):\n            yield x\n\n        yield t.label\n\n        for x in inorder(t.right):\n            yield x",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:439565f2e380c7b8a11f8eb839301e0f:l:sv",
+    "source": "Two other examples in ``test_generators.py`` produce solutions for the N-Queens problem (placing N queens on an NxN chess board so that no queen threatens another) and the Knight's Tour (finding a route that takes a knight to every square of an NxN chessboard without visiting any square twice).",
+    "previous": "Två andra exempel i ``test_generators.py`` producerar lösningar för N-Queens-problemet (placera N drottningar på ett NxN schackbräde så att ingen drottning hotar en annan) och Knight's Tour (hitta en rutt som tar en riddare till varje ruta på ett NxN schackbräde utan att besöka någon ruta två gånger).",
+    "proposal": "Två andra exempel i ``test_generators.py`` producerar lösningar för N-Queens-problemet (placera N drottningar på ett NxN schackbräde så att ingen drottning hotar en annan) och Knight's Tour (hitta en rutt som tar en riddare till varje ruta på ett NxN schackbräde utan att besöka någon ruta två gånger).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:60cea54b1402944636262882e01811af:l:sv",
+    "source": "Passing values into a generator",
+    "previous": "Överföra värden till en generator",
+    "proposal": "Överföra värden till en generator",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:ee122452f2c4b71233790ed45ec3b9f4:l:sv",
+    "source": "In Python 2.4 and earlier, generators only produced output.  Once a generator's code was invoked to create an iterator, there was no way to pass any new information into the function when its execution is resumed.  You could hack together this ability by making the generator look at a global variable or by passing in some mutable object that callers then modify, but these approaches are messy.",
+    "previous": "I Python 2.4 och tidigare producerade generatorer bara utdata.  När en generators kod anropades för att skapa en iterator fanns det inget sätt att skicka någon ny information till funktionen när dess exekvering återupptas.  Du kan hacka ihop denna förmåga genom att få generatorn att titta på en global variabel eller genom att skicka in något mutabelt objekt som anroparna sedan ändrar, men dessa tillvägagångssätt är röriga.",
+    "proposal": "I Python 2.4 och tidigare producerade generatorer bara utdata. När generatorns kod hade anropats för att skapa en iterator gick det inte att skicka ny information till funktionen när körningen återupptogs. Man kunde åstadkomma detta genom att låta generatorn läsa en global variabel eller skicka in ett muterbart objekt som anroparna sedan ändrade, men båda lösningarna var omständliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:b892fced6d9961d23c3ab5baf2c03e9e:l:sv",
+    "source": "In Python 2.5 there's a simple way to pass values into a generator. :keyword:`yield` became an expression, returning a value that can be assigned to a variable or otherwise operated on::",
+    "previous": "I Python 2.5 finns det ett enkelt sätt att skicka värden till en generator. :keyword:`yield` blev ett uttryck som returnerar ett värde som kan tilldelas en variabel eller på annat sätt bearbetas::",
+    "proposal": "I Python 2.5 finns det ett enkelt sätt att skicka värden till en generator. :keyword:`yield` blev ett uttryck som returnerar ett värde som kan tilldelas en variabel eller på annat sätt bearbetas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:ace5863c48225942be89fd3e97d1999d:l:sv",
+    "source": "I recommend that you **always** put parentheses around a ``yield`` expression when you're doing something with the returned value, as in the above example. The parentheses aren't always necessary, but it's easier to always add them instead of having to remember when they're needed.",
+    "previous": "Jag rekommenderar att du **alltid** sätter parenteser runt ett ``yield``-uttryck när du gör något med det returnerade värdet, som i exemplet ovan. Parenteserna är inte alltid nödvändiga, men det är lättare att alltid lägga till dem istället för att behöva komma ihåg när de behövs.",
+    "proposal": "Jag rekommenderar att du **alltid** sätter parenteser runt ett ``yield``-uttryck när du gör något med det returnerade värdet, som i exemplet ovan. Parenteserna är inte alltid nödvändiga, men det är lättare att alltid lägga till dem istället för att behöva komma ihåg när de behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:07474d1554cbbe8a84727e950913f947:l:sv",
+    "source": "(:pep:`342` explains the exact rules, which are that a ``yield``-expression must always be parenthesized except when it occurs at the top-level expression on the right-hand side of an assignment.  This means you can write ``val = yield i`` but have to use parentheses when there's an operation, as in ``val = (yield i) + 12``.)",
+    "previous": "(:pep:`342` förklarar de exakta reglerna, som är att ett ``yield``-uttryck alltid måste vara inom parentes utom när det förekommer i toppnivåuttrycket på höger sida av en tilldelning.  Detta innebär att du kan skriva ``val = yield i`` men måste använda parenteser när det finns en operation, som i ``val = (yield i) + 12``.)",
+    "proposal": "(:pep:`342` förklarar de exakta reglerna, som är att ett ``yield``-uttryck alltid måste vara inom parentes utom när det förekommer i toppnivåuttrycket på höger sida av en tilldelning.  Detta innebär att du kan skriva ``val = yield i`` men måste använda parenteser när det finns en operation, som i ``val = (yield i) + 12``.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:aaa4c6371b93fcb313af32fe1492c080:l:sv",
+    "source": "Values are sent into a generator by calling its :meth:`send(value) <generator.send>` method.  This method resumes the generator's code and the ``yield`` expression returns the specified value.  If the regular :meth:`~generator.__next__` method is called, the ``yield`` returns ``None``.",
+    "previous": "Värden skickas till en generator genom att anropa dess metod :meth:`send(value) <generator.send>`.  Denna metod återupptar generatorns kod och uttrycket ``yield`` returnerar det angivna värdet.  Om den vanliga metoden :meth:`~generator.__next__` anropas returnerar ``yield`` ``None``.",
+    "proposal": "Värden skickas till en generator genom att anropa dess metod :meth:`send(value) <generator.send>`.  Denna metod återupptar generatorns kod och uttrycket ``yield`` returnerar det angivna värdet.  Om den vanliga metoden :meth:`~generator.__next__` anropas returnerar ``yield`` ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5673f8f70705fbb14d86f677c9302526:l:sv",
+    "source": "Here's a simple counter that increments by 1 and allows changing the value of the internal counter.",
+    "previous": "Här är en enkel räknare som ökar med 1 och gör det möjligt att ändra värdet på den interna räknaren.",
+    "proposal": "Här är en enkel räknare som ökar med 1 och gör det möjligt att ändra värdet på den interna räknaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:58129368ec32df124e79689812c03354:l:sv",
+    "source": "def counter(maximum):\n    i = 0\n    while i < maximum:\n        val = (yield i)\n        # If value provided, change counter\n        if val is not None:\n            i = val\n        else:\n            i += 1",
+    "previous": "def counter(maximum):\n    i = 0\n    while i < maximum:\n        val = (avkastning i)\n        # Om värde tillhandahålls, ändra räknaren\n        om val inte är None:\n            i = val\n        i annat fall\n            i += 1",
+    "proposal": "def counter(maximum):\n    i = 0\n    while i < maximum:\n        val = (yield i)\n        # If value provided, change counter\n        if val is not None:\n            i = val\n        else:\n            i += 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d2e0b243e457118f44b1249a64efe898:l:sv",
+    "source": "And here's an example of changing the counter:",
+    "previous": "Och här är ett exempel på hur man ändrar räknaren:",
+    "proposal": "Och här är ett exempel på hur man ändrar räknaren:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:4586c9061edc2350fd8f54fd6274a06d:l:sv",
+    "source": "Because ``yield`` will often be returning ``None``, you should always check for this case.  Don't just use its value in expressions unless you're sure that the :meth:`~generator.send` method will be the only method used to resume your generator function.",
+    "previous": "Eftersom ``yield`` ofta kommer att returnera ``None``, bör du alltid kontrollera för detta fall.  Använd inte bara dess värde i uttryck om du inte är säker på att metoden :meth:`~generator.send` kommer att vara den enda metod som används för att återuppta din generatorfunktion.",
+    "proposal": "Eftersom ``yield`` ofta kommer att returnera ``None``, bör du alltid kontrollera för detta fall.  Använd inte bara dess värde i uttryck om du inte är säker på att metoden :meth:`~generator.send` kommer att vara den enda metod som används för att återuppta din generatorfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:42f797356cf2ca8237b60d769d4bd89f:l:sv",
+    "source": "In addition to :meth:`~generator.send`, there are two other methods on generators:",
+    "previous": "Förutom :meth:`~generator.send` finns det två andra metoder för generatorer:",
+    "proposal": "Förutom :meth:`~generator.send` finns det två andra metoder för generatorer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:6bd77869cced3dae9e8b9c9f004a9d15:l:sv",
+    "source": ":meth:`throw(value) <generator.throw>` is used to raise an exception inside the generator; the exception is raised by the ``yield`` expression where the generator's execution is paused.",
+    "previous": ":meth:`throw(value) <generator.throw>` används för att skapa ett undantag inuti generatorn; undantaget skapas av ``yield``-uttrycket där generatorns exekvering pausas.",
+    "proposal": ":meth:`throw(value) <generator.throw>` används för att skapa ett undantag inuti generatorn; undantaget skapas av ``yield``-uttrycket där generatorns exekvering pausas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:b7729a0e27c9193eaf6589dd81c87ef3:l:sv",
+    "source": ":meth:`~generator.close` sends a :exc:`GeneratorExit` exception to the generator to terminate the iteration.  On receiving this exception, the generator's code must either raise :exc:`GeneratorExit` or :exc:`StopIteration`; catching the exception and doing anything else is illegal and will trigger a :exc:`RuntimeError`.  :meth:`~generator.close` will also be called by Python's garbage collector when the generator is garbage-collected.",
+    "previous": ":meth:`~generator.close` skickar ett :exc:`GeneratorExit` undantag till generatorn för att avsluta iterationen.  Vid mottagandet av detta undantag måste generatorns kod antingen höja :exc:`GeneratorExit` eller :exc:`StopIteration`; att fånga undantaget och göra något annat är olagligt och kommer att utlösa ett :exc:`RuntimeError`. :meth:`~generator.close` kommer också att anropas av Pythons skräpsamlare när generatorn är skräpsamlad.",
+    "proposal": ":meth:`~generator.close` skickar ett :exc:`GeneratorExit`-undantag till generatorn för att avsluta iterationen. När generatorns kod tar emot undantaget måste den antingen ge upphov till :exc:`GeneratorExit` eller :exc:`StopIteration`. Att fånga undantaget och göra något annat är otillåtet och utlöser :exc:`RuntimeError`. :meth:`~generator.close` anropas också av Pythons skräpsamlare när generatorn samlas in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:e85932d498034dc915a0df29e2746cc6:l:sv",
+    "source": "If you need to run cleanup code when a :exc:`GeneratorExit` occurs, I suggest using a ``try: ... finally:`` suite instead of catching :exc:`GeneratorExit`.",
+    "previous": "Om du behöver köra upprensningskod när en :exc:`GeneratorExit` inträffar föreslår jag att du använder en ``try: ... finally:`` svit istället för att fånga :exc:`GeneratorExit`.",
+    "proposal": "Om du behöver köra upprensningskod när en :exc:`GeneratorExit` inträffar föreslår jag att du använder en ``try: ... finally:`` svit istället för att fånga :exc:`GeneratorExit`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:a183c21c604175357eaac3982f77452b:l:sv",
+    "source": "The cumulative effect of these changes is to turn generators from one-way producers of information into both producers and consumers.",
+    "previous": "Den sammantagna effekten av dessa förändringar är att generatorer förvandlas från enkelriktade producenter av information till både producenter och konsumenter.",
+    "proposal": "Den sammantagna effekten av dessa förändringar är att generatorer förvandlas från enkelriktade producenter av information till både producenter och konsumenter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d43fb629782abe4a27547a28182a4ebd:l:sv",
+    "source": "Generators also become **coroutines**, a more generalized form of subroutines. Subroutines are entered at one point and exited at another point (the top of the function, and a ``return`` statement), but coroutines can be entered, exited, and resumed at many different points (the ``yield`` statements).",
+    "previous": "Generatorer blir också **koroutiner**, en mer generaliserad form av subrutiner. Subrutiner startas vid en punkt och avslutas vid en annan punkt (toppen av funktionen och ett `return`-svar), medan coroutines kan startas, avslutas och återupptas vid många olika punkter (`yield`-svar).",
+    "proposal": "Generatorer blir också **koroutiner**, en mer generell form av subrutiner. Subrutiner påbörjas vid en punkt och avslutas vid en annan (funktionens början respektive en ``return``-sats), medan koroutiner kan påbörjas, pausas och återupptas vid många olika punkter (``yield``-satserna).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5eee3502273848db88db2397ced1a397:l:sv",
+    "source": "Built-in functions",
+    "previous": "Inbyggda funktioner",
+    "proposal": "Inbyggda funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:e8b240e176d4e365a3307d8b61eb5d81:l:sv",
+    "source": "Let's look in more detail at built-in functions often used with iterators.",
+    "previous": "Låt oss titta närmare på inbyggda funktioner som ofta används med iteratorer.",
+    "proposal": "Låt oss titta närmare på inbyggda funktioner som ofta används med iteratorer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

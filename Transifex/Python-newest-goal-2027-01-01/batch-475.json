@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d7aef75ce29a4b2a33fe187bccafd951:l:sv",
+    "source": "Another group of functions chooses a subset of an iterator's elements based on a predicate.",
+    "previous": "En annan grupp av funktioner väljer en delmängd av en iterators element baserat på ett predikat.",
+    "proposal": "En annan grupp av funktioner väljer en delmängd av en iterators element baserat på ett predikat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:16972c7eaf9573e971e5088415fe5304:l:sv",
+    "source": ":func:`itertools.filterfalse(predicate, iter) <itertools.filterfalse>` is the opposite of :func:`filter`, returning all elements for which the predicate returns false::",
+    "previous": ":func:`itertools.filterfalse(predicate, iter) <itertools.filterfalse>` är motsatsen till :func:`filter` och returnerar alla element för vilka predikatet returnerar false::",
+    "proposal": ":func:`itertools.filterfalse(predicate, iter) <itertools.filterfalse>` är motsatsen till :func:`filter` och returnerar alla element för vilka predikatet returnerar false::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:b1958a37f5e0babf5ac334e79ea63fe3:l:sv",
+    "source": "itertools.filterfalse(is_even, itertools.count()) =>\n  1, 3, 5, 7, 9, 11, 13, 15, ...",
+    "previous": "itertools.filterfalse(is_even, itertools.count()) =>\n  1, 3, 5, 7, 9, 11, 13, 15, ...",
+    "proposal": "itertools.filterfalse(is_even, itertools.count()) =>\n  1, 3, 5, 7, 9, 11, 13, 15, ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:08b39b22c15b5016d4784b8eedd205d8:l:sv",
+    "source": ":func:`itertools.takewhile(predicate, iter) <itertools.takewhile>` returns elements for as long as the predicate returns true.  Once the predicate returns false, the iterator will signal the end of its results. ::",
+    "previous": ":func:`itertools.takewhile(predicate, iter) <itertools.takewhile>` returnerar element så länge som predikatet returnerar sant.  När predikatet returnerar falskt kommer iteratorn att signalera slutet på sina resultat. ::",
+    "proposal": ":func:`itertools.takewhile(predicate, iter) <itertools.takewhile>` returnerar element så länge som predikatet returnerar sant.  När predikatet returnerar falskt kommer iteratorn att signalera slutet på sina resultat. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7f9244d89ae9504b7a6b97c885a26b9a:l:sv",
+    "source": "def less_than_10(x):\n    return x < 10\n\nitertools.takewhile(less_than_10, itertools.count()) =>\n  0, 1, 2, 3, 4, 5, 6, 7, 8, 9\n\nitertools.takewhile(is_even, itertools.count()) =>\n  0",
+    "previous": "def less_than_10(x):\n    returnera x < 10\n\nitertools.takewhile(less_than_10, itertools.count()) =>\n  0, 1, 2, 3, 4, 5, 6, 7, 8, 9\n\nitertools.takewhile(är_jämn, itertools.count()) =>\n  0",
+    "proposal": "def less_than_10(x):\n    return x < 10\n\nitertools.takewhile(less_than_10, itertools.count()) =>\n  0, 1, 2, 3, 4, 5, 6, 7, 8, 9\n\nitertools.takewhile(is_even, itertools.count()) =>\n  0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:f9ed1f01f14b9cfa288c74d96e642923:l:sv",
+    "source": ":func:`itertools.dropwhile(predicate, iter) <itertools.dropwhile>` discards elements while the predicate returns true, and then returns the rest of the iterable's results. ::",
+    "previous": ":func:`itertools.dropwhile(predicate, iter) <itertools.dropwhile>` kasserar element medan predikatet returnerar sant, och returnerar sedan resten av iterabelns resultat. ::",
+    "proposal": ":func:`itertools.dropwhile(predicate, iter) <itertools.dropwhile>` kasserar element medan predikatet returnerar sant, och returnerar sedan resten av iterabelns resultat. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:09b0e93d5a4912e6281ef9b9ddb43fbf:l:sv",
+    "source": "itertools.dropwhile(less_than_10, itertools.count()) =>\n  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...\n\nitertools.dropwhile(is_even, itertools.count()) =>\n  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ...",
+    "previous": "itertools.dropwhile(less_than_10, itertools.count()) =>\n  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...\n\nitertools.dropwhile(är_jämn, itertools.count()) =>\n  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ...",
+    "proposal": "itertools.dropwhile(less_than_10, itertools.count()) =>\n  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...\n\nitertools.dropwhile(is_even, itertools.count()) =>\n  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7da2784c913ecfcd57f550c1b8928628:l:sv",
+    "source": "itertools.compress([1, 2, 3, 4, 5], [True, True, False, False, True]) =>\n   1, 2, 5",
+    "previous": "itertools.compress([1, 2, 3, 4, 5], [True, True, False, False, True]) =>\n   1, 2, 5",
+    "proposal": "itertools.compress([1, 2, 3, 4, 5], [True, True, False, False, True]) =>\n   1, 2, 5",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:c0cff76a12349b1debb771020705511d:l:sv",
+    "source": "Combinatoric functions",
+    "previous": "Kombinatoriska funktioner",
+    "proposal": "Kombinatoriska funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:db73482deaf1a708924d850f81de9288:l:sv",
+    "source": "The :func:`itertools.combinations(iterable, r) <itertools.combinations>` returns an iterator giving all possible *r*-tuple combinations of the elements contained in *iterable*.  ::",
+    "previous": ":func:`itertools.combinations(iterable, r) <itertools.combinations>` returnerar en iterator som ger alla möjliga *r*-tupelkombinationer av de element som ingår i *iterable*. ::",
+    "proposal": ":func:`itertools.combinations(iterable, r) <itertools.combinations>` returnerar en iterator som ger alla möjliga *r*-tupelkombinationer av de element som ingår i *iterable*. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:6111f8098d4c6c50d08ae4daca54283a:l:sv",
+    "source": "itertools.combinations([1, 2, 3, 4, 5], 2) =>\n  (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 3), (2, 4), (2, 5),\n  (3, 4), (3, 5),\n  (4, 5)\n\nitertools.combinations([1, 2, 3, 4, 5], 3) =>\n  (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5),\n  (2, 3, 4), (2, 3, 5), (2, 4, 5),\n  (3, 4, 5)",
+    "previous": "itertools.combinations([1, 2, 3, 4, 5], 2) => (1, 2, 3, (1, 4, 5)\n  (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 3), (2, 4), (2, 5),\n  (3, 4), (3, 5),\n  (4, 5)\n\nitertools.combinations([1, 2, 3, 4, 5], 3) => (1, 2, 3)\n  (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5),\n  (2, 3, 4), (2, 3, 5), (2, 4, 5),\n  (3, 4, 5)",
+    "proposal": "itertools.combinations([1, 2, 3, 4, 5], 2) =>\n  (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 3), (2, 4), (2, 5),\n  (3, 4), (3, 5),\n  (4, 5)\n\nitertools.combinations([1, 2, 3, 4, 5], 3) =>\n  (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5),\n  (2, 3, 4), (2, 3, 5), (2, 4, 5),\n  (3, 4, 5)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7941f509763a45a8d1aa21a6ce9f8ba7:l:sv",
+    "source": "The elements within each tuple remain in the same order as *iterable* returned them.  For example, the number 1 is always before 2, 3, 4, or 5 in the examples above.  A similar function, :func:`itertools.permutations(iterable, r=None) <itertools.permutations>`, removes this constraint on the order, returning all possible arrangements of length *r*::",
+    "previous": "Elementen i varje tupel kvarstår i samma ordning som *iterable* returnerade dem.  Till exempel är siffran 1 alltid före 2, 3, 4 eller 5 i exemplen ovan.  En liknande funktion, :func:`itertools.permutations(iterable, r=None) <itertools.permutations>`, tar bort denna begränsning av ordningen och returnerar alla möjliga arrangemang av längden *r*::",
+    "proposal": "Elementen i varje tupel kvarstår i samma ordning som *iterable* returnerade dem.  Till exempel är siffran 1 alltid före 2, 3, 4 eller 5 i exemplen ovan.  En liknande funktion, :func:`itertools.permutations(iterable, r=None) <itertools.permutations>`, tar bort denna begränsning av ordningen och returnerar alla möjliga arrangemang av längden *r*::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:eede6f88269dc260dec1ea739c5ed394:l:sv",
+    "source": "itertools.permutations([1, 2, 3, 4, 5], 2) =>\n  (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 1), (2, 3), (2, 4), (2, 5),\n  (3, 1), (3, 2), (3, 4), (3, 5),\n  (4, 1), (4, 2), (4, 3), (4, 5),\n  (5, 1), (5, 2), (5, 3), (5, 4)\n\nitertools.permutations([1, 2, 3, 4, 5]) =>\n  (1, 2, 3, 4, 5), (1, 2, 3, 5, 4), (1, 2, 4, 3, 5),\n  ...\n  (5, 4, 3, 2, 1)",
+    "previous": "itertools.permutationer([1, 2, 3, 4, 5], 2) =>\n  (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 1), (2, 3), (2, 4), (2, 5),\n  (3, 1), (3, 2), (3, 4), (3, 5),\n  (4, 1), (4, 2), (4, 3), (4, 5),\n  (5, 1), (5, 2), (5, 3), (5, 4)\n\nitertools.permutationer([1, 2, 3, 4, 5]) =>\n  (1, 2, 3, 4, 5), (1, 2, 3, 5, 4), (1, 2, 4, 3, 5),\n  ...\n  (5, 4, 3, 2, 1)",
+    "proposal": "itertools.permutations([1, 2, 3, 4, 5], 2) =>\n  (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 1), (2, 3), (2, 4), (2, 5),\n  (3, 1), (3, 2), (3, 4), (3, 5),\n  (4, 1), (4, 2), (4, 3), (4, 5),\n  (5, 1), (5, 2), (5, 3), (5, 4)\n\nitertools.permutations([1, 2, 3, 4, 5]) =>\n  (1, 2, 3, 4, 5), (1, 2, 3, 5, 4), (1, 2, 4, 3, 5),\n  ...\n  (5, 4, 3, 2, 1)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:f4f27406bec28a0dec57369044df6fda:l:sv",
+    "source": "If you don't supply a value for *r* the length of the iterable is used, meaning that all the elements are permuted.",
+    "previous": "Om du inte anger något värde för *r* används iterationens längd, vilket innebär att alla element permuteras.",
+    "proposal": "Om du inte anger något värde för *r* används det itererbara objektets längd, vilket innebär att alla element permuteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:83bcac97121a3916d3ab8218f3326676:l:sv",
+    "source": "Note that these functions produce all of the possible combinations by position and don't require that the contents of *iterable* are unique::",
+    "previous": "Observera att dessa funktioner producerar alla möjliga kombinationer efter position och inte kräver att innehållet i *iterable* är unikt::",
+    "proposal": "Observera att dessa funktioner producerar alla möjliga kombinationer efter position och inte kräver att innehållet i *iterable* är unikt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:30aa59c3a0a9fd0ca5925d842dcfe10d:l:sv",
+    "source": "itertools.permutations('aba', 3) =>\n  ('a', 'b', 'a'), ('a', 'a', 'b'), ('b', 'a', 'a'),\n  ('b', 'a', 'a'), ('a', 'a', 'b'), ('a', 'b', 'a')",
+    "previous": "itertools.permutationer('aba', 3) =>\n  ('a', 'b', 'a'), ('a', 'a', 'b'), ('b', 'a', 'a'),\n  ('b', 'a', 'a'), ('a', 'a', 'b'), ('a', 'b', 'a')",
+    "proposal": "itertools.permutations('aba', 3) =>\n  ('a', 'b', 'a'), ('a', 'a', 'b'), ('b', 'a', 'a'),\n  ('b', 'a', 'a'), ('a', 'a', 'b'), ('a', 'b', 'a')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:cbca0690f94a861a2f04482b2264068f:l:sv",
+    "source": "The identical tuple ``('a', 'a', 'b')`` occurs twice, but the two 'a' strings came from different positions.",
+    "previous": "Den identiska tupeln ``('a', 'a', 'b')`` förekommer två gånger, men de två 'a'-strängarna kom från olika positioner.",
+    "proposal": "Den identiska tupeln ``('a', 'a', 'b')`` förekommer två gånger, men de två 'a'-strängarna kom från olika positioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:2dfdc53689d8c4a9db043de4dca2193f:l:sv",
+    "source": "The :func:`itertools.combinations_with_replacement(iterable, r) <itertools.combinations_with_replacement>` function relaxes a different constraint: elements can be repeated within a single tuple.  Conceptually an element is selected for the first position of each tuple and then is replaced before the second element is selected.  ::",
+    "previous": "Funktionen :func:`itertools.combinations_with_replacement(iterable, r) <itertools.combinations_with_replacement>` släpper på en annan begränsning: element kan upprepas inom en enda tupel.  Konceptuellt väljs ett element för den första positionen i varje tupel och ersätts sedan innan det andra elementet väljs. ::",
+    "proposal": "Funktionen :func:`itertools.combinations_with_replacement(iterable, r) <itertools.combinations_with_replacement>` lättar på en annan begränsning. Element får upprepas inom en och samma tupel. Ett element väljs för den första positionen i varje tupel och läggs sedan tillbaka innan nästa element väljs. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5ddde0410d17d6f703fc59addc8dd913:l:sv",
+    "source": "itertools.combinations_with_replacement([1, 2, 3, 4, 5], 2) =>\n  (1, 1), (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 2), (2, 3), (2, 4), (2, 5),\n  (3, 3), (3, 4), (3, 5),\n  (4, 4), (4, 5),\n  (5, 5)",
+    "previous": "itertools.combinations_with_replacement([1, 2, 3, 4, 5], 2) => (1, 1, 2, 1, 3, 4, 5)\n  (1, 1), (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 2), (2, 3), (2, 4), (2, 5),\n  (3, 3), (3, 4), (3, 5),\n  (4, 4), (4, 5),\n  (5, 5)",
+    "proposal": "itertools.combinations_with_replacement([1, 2, 3, 4, 5], 2) =>\n  (1, 1), (1, 2), (1, 3), (1, 4), (1, 5),\n  (2, 2), (2, 3), (2, 4), (2, 5),\n  (3, 3), (3, 4), (3, 5),\n  (4, 4), (4, 5),\n  (5, 5)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:daa4950bf4089c756125ce28536131a7:l:sv",
+    "source": "Grouping elements",
+    "previous": "Gruppering av element",
+    "proposal": "Gruppering av element",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:1a83937491c3e7e14095d290a63d6b10:l:sv",
+    "source": "The last function I'll discuss, :func:`itertools.groupby(iter, key_func=None) <itertools.groupby>`, is the most complicated.  ``key_func(elem)`` is a function that can compute a key value for each element returned by the iterable.  If you don't supply a key function, the key is simply each element itself.",
+    "previous": "Den sista funktionen som jag ska diskutera, :func:`itertools.groupby(iter, key_func=None) <itertools.groupby>`, är den mest komplicerade.  ``key_func(elem)`` är en funktion som kan beräkna ett nyckelvärde för varje element som returneras av iterable.  Om du inte anger någon nyckelfunktion är nyckeln helt enkelt varje element i sig.",
+    "proposal": "Den sista funktionen som jag ska diskutera, :func:`itertools.groupby(iter, key_func=None) <itertools.groupby>`, är den mest komplicerade.  ``key_func(elem)`` är en funktion som kan beräkna ett nyckelvärde för varje element som returneras av iterable.  Om du inte anger någon nyckelfunktion är nyckeln helt enkelt varje element i sig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5404cc85437e28d74e55d15d3bb9b558:l:sv",
+    "source": ":func:`~itertools.groupby` collects all the consecutive elements from the underlying iterable that have the same key value, and returns a stream of 2-tuples containing a key value and an iterator for the elements with that key.",
+    "previous": ":func:`~itertools.groupby` samlar in alla på varandra följande element från den underliggande iterabeln som har samma nyckelvärde och returnerar en ström av 2-tuples som innehåller ett nyckelvärde och en iterator för elementen med den nyckeln.",
+    "proposal": ":func:`~itertools.groupby` samlar alla på varandra följande element med samma nyckelvärde från det underliggande itererbara objektet och returnerar en ström av 2-tupler med ett nyckelvärde och en iterator över elementen med den nyckeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:484029e78576dfe387dabe6693a4fc0a:l:sv",
+    "source": "city_list = [('Decatur', 'AL'), ('Huntsville', 'AL'), ('Selma', 'AL'),\n             ('Anchorage', 'AK'), ('Nome', 'AK'),\n             ('Flagstaff', 'AZ'), ('Phoenix', 'AZ'), ('Tucson', 'AZ'),\n             ...\n            ]\n\ndef get_state(city_state):\n    return city_state[1]\n\nitertools.groupby(city_list, get_state) =>\n  ('AL', iterator-1),\n  ('AK', iterator-2),\n  ('AZ', iterator-3), ...\n\nwhere\niterator-1 =>\n  ('Decatur', 'AL'), ('Huntsville', 'AL'), ('Selma', 'AL')\niterator-2 =>\n  ('Anchorage', 'AK'), ('Nome', 'AK')\niterator-3 =>\n  ('Flagstaff', 'AZ'), ('Phoenix', 'AZ'), ('Tucson', 'AZ')",
+    "previous": "city_list = [('Decatur', 'AL'), ('Huntsville', 'AL'), ('Selma', 'AL'),\n             ('Anchorage', 'AK'), ('Nome', 'AK'),\n             ('Flagstaff', 'AZ'), ('Phoenix', 'AZ'), ('Tucson', 'AZ'),\n             ...\n            ]\n\ndef get_state(city_state):\n    returnera city_state[1]\n\nitertools.groupby(city_list, get_state) =>\n  ('AL', iterator-1),\n  ('AK', iterator-2),\n  ('AZ', iterator-3), ...\n\ndär\niterator-1 =>\n  ('Decatur', 'AL'), ('Huntsville', 'AL'), ('Selma', 'AL')\niterator-2 => ('Anchor', 'AL')\n  ('Anchorage', 'AK'), ('Nome', 'AK')\niterator-3 => ('Flagstaff', 'AK')\n  ('Flagstaff', 'AZ'), ('Phoenix', 'AZ'), ('Tucson', 'AZ')",
+    "proposal": "city_list = [('Decatur', 'AL'), ('Huntsville', 'AL'), ('Selma', 'AL'),\n             ('Anchorage', 'AK'), ('Nome', 'AK'),\n             ('Flagstaff', 'AZ'), ('Phoenix', 'AZ'), ('Tucson', 'AZ'),\n             ...\n            ]\n\ndef get_state(city_state):\n    return city_state[1]\n\nitertools.groupby(city_list, get_state) =>\n  ('AL', iterator-1),\n  ('AK', iterator-2),\n  ('AZ', iterator-3), ...\n\nwhere\niterator-1 =>\n  ('Decatur', 'AL'), ('Huntsville', 'AL'), ('Selma', 'AL')\niterator-2 =>\n  ('Anchorage', 'AK'), ('Nome', 'AK')\niterator-3 =>\n  ('Flagstaff', 'AZ'), ('Phoenix', 'AZ'), ('Tucson', 'AZ')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:3010b0b78137dae323b9a7494fe3cfce:l:sv",
+    "source": ":func:`~itertools.groupby` assumes that the underlying iterable's contents will already be sorted based on the key.  Note that the returned iterators also use the underlying iterable, so you have to consume the results of iterator-1 before requesting iterator-2 and its corresponding key.",
+    "previous": ":func:`~itertools.groupby` förutsätter att innehållet i den underliggande iterabeln redan är sorterat baserat på nyckeln.  Observera att de returnerade iteratorerna också använder den underliggande iterabeln, så du måste konsumera resultaten av iterator-1 innan du begär iterator-2 och dess motsvarande nyckel.",
+    "proposal": ":func:`~itertools.groupby` förutsätter att innehållet i den underliggande iterabeln redan är sorterat baserat på nyckeln.  Observera att de returnerade iteratorerna också använder den underliggande iterabeln, så du måste konsumera resultaten av iterator-1 innan du begär iterator-2 och dess motsvarande nyckel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:b79954fed6767891a2cc904e573237b7:l:sv",
+    "source": "The functools module",
+    "previous": "Modulen functools",
+    "proposal": "Modulen functools",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:fb9e1e13182ef74b0360f2854bf2b4d3:l:sv",
+    "source": "The :mod:`functools` module contains some higher-order functions. A **higher-order function** takes one or more functions as input and returns a new function.  The most useful tool in this module is the :func:`functools.partial` function.",
+    "previous": "Modulen :mod:`functools` innehåller några funktioner av högre ordning. En **högre ordningens funktion** tar en eller flera funktioner som indata och returnerar en ny funktion.  Det mest användbara verktyget i denna modul är funktionen :func:`functools.partial`.",
+    "proposal": "Modulen :mod:`functools` innehåller några funktioner av högre ordning. En **funktion av högre ordning** tar en eller flera funktioner som indata och returnerar en ny funktion. Det mest användbara verktyget i denna modul är funktionen :func:`functools.partial`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:c19e2eaca911b696468e99277e74deaf:l:sv",
+    "source": "For programs written in a functional style, you'll sometimes want to construct variants of existing functions that have some of the parameters filled in. Consider a Python function ``f(a, b, c)``; you may wish to create a new function ``g(b, c)`` that's equivalent to ``f(1, b, c)``; you're filling in a value for one of ``f()``'s parameters.  This is called \"partial function application\".",
+    "previous": "För program som är skrivna i en funktionell stil vill du ibland konstruera varianter av befintliga funktioner som har några av parametrarna ifyllda. Tänk på en Python-funktion ``f(a, b, c)``; du kanske vill skapa en ny funktion ``g(b, c)`` som är likvärdig med ``f(1, b, c)``; du fyller i ett värde för en av ``f()``:s parametrar.  Detta kallas \"partiell funktionstillämpning\".",
+    "proposal": "För program som är skrivna i en funktionell stil vill du ibland konstruera varianter av befintliga funktioner som har några av parametrarna ifyllda. Tänk på en Python-funktion ``f(a, b, c)``; du kanske vill skapa en ny funktion ``g(b, c)`` som är likvärdig med ``f(1, b, c)``; du fyller i ett värde för en av ``f()``:s parametrar.  Detta kallas \"partiell funktionstillämpning\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:cdba1266d47e7e1aca85d3afacb21d4a:l:sv",
+    "source": "The constructor for :func:`~functools.partial` takes the arguments ``(function, arg1, arg2, ..., kwarg1=value1, kwarg2=value2)``.  The resulting object is callable, so you can just call it to invoke ``function`` with the filled-in arguments.",
+    "previous": "Konstruktorn för :func:`~functools.partial` tar argumenten ``(function, arg1, arg2, ..., kwarg1=värde1, kwarg2=värde2)``.  Det resulterande objektet är anropsbart, så du kan bara anropa det för att anropa ``function`` med de ifyllda argumenten.",
+    "proposal": "Konstruktorn för :func:`~functools.partial` tar argumenten ``(function, arg1, arg2, ..., kwarg1=value1, kwarg2=value2)``. Det resulterande objektet är anropsbart, så du kan anropa det för att köra ``function`` med de ifyllda argumenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:5a1d05334d455b1c462032c617d3069b:l:sv",
+    "source": "Here's a small but realistic example::",
+    "previous": "Här är ett litet men realistiskt exempel::",
+    "proposal": "Här är ett litet men realistiskt exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:2d18e0fa720ba840b8582baa13bf1dfd:l:sv",
+    "source": "import functools\n\ndef log(message, subsystem):\n    \"\"\"Write the contents of 'message' to the specified subsystem.\"\"\"\n    print('%s: %s' % (subsystem, message))\n    ...\n\nserver_log = functools.partial(log, subsystem='server')\nserver_log('Unable to open socket')",
+    "previous": "importera functools\n\ndef log(meddelande, delsystem):\n    \"\"\"Skriv innehållet i 'meddelande' till det angivna delsystemet.\"\"\"\n    print('%s: %s' % (delsystem, meddelande))\n    ...\n\nserver_log = functools.partial(log, undersystem='server')\nserver_log('Det gick inte att öppna uttaget')",
+    "proposal": "import functools\n\ndef log(message, subsystem):\n    \"\"\"Write the contents of 'message' to the specified subsystem.\"\"\"\n    print('%s: %s' % (subsystem, message))\n    ...\n\nserver_log = functools.partial(log, subsystem='server')\nserver_log('Unable to open socket')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:e1e73cfc46c2be6f917cb99017ed6098:l:sv",
+    "source": "If you use :func:`operator.add` with :func:`functools.reduce`, you'll add up all the elements of the iterable.  This case is so common that there's a special built-in called :func:`sum` to compute it:",
+    "previous": "Om du använder :func:`operator.add` med :func:`functools.reduce` kommer du att lägga ihop alla element i iterabeln.  Det här fallet är så vanligt att det finns en speciell inbyggd funktion som heter :func:`sum` för att beräkna det:",
+    "proposal": "Om du använder :func:`operator.add` med :func:`functools.reduce` kommer du att lägga ihop alla element i iterabeln.  Det här fallet är så vanligt att det finns en speciell inbyggd funktion som heter :func:`sum` för att beräkna det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:3521a62b7081d299f1687757335e1927:l:sv",
+    "source": "For many uses of :func:`functools.reduce`, though, it can be clearer to just write the obvious :keyword:`for` loop::",
+    "previous": "För många användningar av :func:`functools.reduce` kan det dock vara tydligare att bara skriva den uppenbara :keyword:`for` -loopen::",
+    "proposal": "För många användningar av :func:`functools.reduce` kan det dock vara tydligare att skriva en vanlig :keyword:`for`-loop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:0f55b048f39d8bdb6ca85edc1938c37c:l:sv",
+    "source": "import functools\n# Instead of:\nproduct = functools.reduce(operator.mul, [1, 2, 3], 1)\n\n# You can write:\nproduct = 1\nfor i in [1, 2, 3]:\n    product *= i",
+    "previous": "importera functools\n# Istället för:\nprodukt = functools.reduce(operator.mul, [1, 2, 3], 1)\n\n# Du kan skriva:\nprodukt = 1\nför i i [1, 2, 3]:\n    produkt *= i",
+    "proposal": "import functools\n# Instead of:\nproduct = functools.reduce(operator.mul, [1, 2, 3], 1)\n\n# You can write:\nproduct = 1\nfor i in [1, 2, 3]:\n    product *= i",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:979f5e4af75041691f996b3963ca57fc:l:sv",
+    "source": "A related function is :func:`itertools.accumulate(iterable, func=operator.add) <itertools.accumulate>`.  It performs the same calculation, but instead of returning only the final result, :func:`~itertools.accumulate` returns an iterator that also yields each partial result::",
+    "previous": "En relaterad funktion är :func:`itertools.accumulate(iterable, func=operator.add) <itertools.accumulate>`.  Den utför samma beräkning, men istället för att bara returnera det slutliga resultatet returnerar :func:`~itertools.accumulate` en iterator som också ger varje delresultat::",
+    "proposal": "En relaterad funktion är :func:`itertools.accumulate(iterable, func=operator.add) <itertools.accumulate>`.  Den utför samma beräkning, men istället för att bara returnera det slutliga resultatet returnerar :func:`~itertools.accumulate` en iterator som också ger varje delresultat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:c9275d5a8cf5b72aa7a08903a0a84cba:l:sv",
+    "source": "itertools.accumulate([1, 2, 3, 4, 5]) =>\n  1, 3, 6, 10, 15\n\nitertools.accumulate([1, 2, 3, 4, 5], operator.mul) =>\n  1, 2, 6, 24, 120",
+    "previous": "itertools.accumulate([1, 2, 3, 4, 5]) =>\n  1, 3, 6, 10, 15\n\nitertools.ackumulera([1, 2, 3, 4, 5], operator.mul) =>\n  1, 2, 6, 24, 120",
+    "proposal": "itertools.accumulate([1, 2, 3, 4, 5]) =>\n  1, 3, 6, 10, 15\n\nitertools.accumulate([1, 2, 3, 4, 5], operator.mul) =>\n  1, 2, 6, 24, 120",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:4e42323395336a7fa9fa983c58b82b5f:l:sv",
+    "source": "The operator module",
+    "previous": "Operatörsmodulen",
+    "proposal": "Operatörsmodulen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:b143abe1ede17a73222f2dd30a9168dc:l:sv",
+    "source": "The :mod:`operator` module was mentioned earlier.  It contains a set of functions corresponding to Python's operators.  These functions are often useful in functional-style code because they save you from writing trivial functions that perform a single operation.",
+    "previous": "Modulen :mod:`operator` nämndes tidigare.  Den innehåller en uppsättning funktioner som motsvarar Pythons operatorer.  Dessa funktioner är ofta användbara i funktionell kod eftersom de gör att man slipper skriva triviala funktioner som utför en enda operation.",
+    "proposal": "Modulen :mod:`operator` nämndes tidigare.  Den innehåller en uppsättning funktioner som motsvarar Pythons operatorer.  Dessa funktioner är ofta användbara i funktionell kod eftersom de gör att man slipper skriva triviala funktioner som utför en enda operation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:35588f9c72ef17e8a9b492ec9f4aed91:l:sv",
+    "source": "Some of the functions in this module are:",
+    "previous": "Några av funktionerna i denna modul är:",
+    "proposal": "Några av funktionerna i denna modul är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:056898f93ad954b7cd6677600888bb4c:l:sv",
+    "source": "Math operations: ``add()``, ``sub()``, ``mul()``, ``floordiv()``, ``abs()``, ...",
+    "previous": "Matematiska operationer: ``add()``, ``sub()``, ``mul()``, ``floordiv()``, ``abs()``, ...",
+    "proposal": "Matematiska operationer: ``add()``, ``sub()``, ``mul()``, ``floordiv()``, ``abs()``, ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:6e14c42b3611952a071669c627371fa0:l:sv",
+    "source": "Logical operations: ``not_()``, ``truth()``.",
+    "previous": "Logiska operationer: ``not_()``, ``truth()``.",
+    "proposal": "Logiska operationer: ``not_()``, ``truth()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

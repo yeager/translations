@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:09abc8ae70b9c3ef7ee1d0b047b20972:l:sv",
+    "source": "Two of Python's built-in functions, :func:`map` and :func:`filter` duplicate the features of generator expressions:",
+    "previous": "Två av Pythons inbyggda funktioner, :func:`map` och :func:`filter`, duplicerar funktionerna i generatoruttryck:",
+    "proposal": "Två av Pythons inbyggda funktioner, :func:`map` och :func:`filter`, motsvarar funktionerna hos generatoruttryck:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:42759bc3fcf553d918b031d453b3f48d:l:sv",
+    "source": "You can of course achieve the same effect with a list comprehension.",
+    "previous": "Du kan naturligtvis uppnå samma effekt med en listförståelse.",
+    "proposal": "Du kan förstås uppnå samma effekt med en listkomprehension.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7b4505be50506d1ecda09defceb6efb6:l:sv",
+    "source": ":func:`filter(predicate, iter) <filter>` returns an iterator over all the sequence elements that meet a certain condition, and is similarly duplicated by list comprehensions.  A **predicate** is a function that returns the truth value of some condition; for use with :func:`filter`, the predicate must take a single value.",
+    "previous": ":func:`filter(predicate, iter) <filter>` returnerar en iterator över alla sekvenselement som uppfyller ett visst villkor, och dupliceras på liknande sätt av listförståelser.  Ett **predikat** är en funktion som returnerar sanningsvärdet för ett visst villkor; för användning med :func:`filter` måste predikatet ta ett enda värde.",
+    "proposal": ":func:`filter(predicate, iter) <filter>` returnerar en iterator över alla sekvenselement som uppfyller ett visst villkor. Även listkomprehensioner kan användas för detta. Ett **predikat** är en funktion som returnerar sanningsvärdet för ett villkor. När det används med :func:`filter` måste predikatet ta ett enda värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:a6dfa744c27010c834d972ab2bc18051:l:sv",
+    "source": "This can also be written as a list comprehension:",
+    "previous": "Detta kan också skrivas som en listförståelse:",
+    "proposal": "Detta kan också skrivas som en listkomprehension:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:bf4a7f132731d0126052d9b0d708739f:l:sv",
+    "source": ":func:`enumerate(iter, start=0) <enumerate>` counts off the elements in the iterable returning 2-tuples containing the count (from *start*) and each element. ::",
+    "previous": ":func:`enumerate(iter, start=0) <enumerate>` räknar bort elementen i iterabeln och returnerar 2-tuples som innehåller antalet (från *start*) och varje element. ::",
+    "proposal": ":func:`enumerate(iter, start=0) <enumerate>` numrerar elementen i den itererbara samlingen och returnerar 2-tupler med räknaren (från *start*) och respektive element. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:814337b6071e2fb243205f6185b93969:l:sv",
+    "source": ">>> for item in enumerate(['subject', 'verb', 'object']):\n...     print(item)\n(0, 'subject')\n(1, 'verb')\n(2, 'object')",
+    "previous": ">>> for item in enumerate(['subject', 'verb', 'objekt']):\n... print(item)\n(0, 'ämne')\n(1, 'verb')\n(2, 'objekt')",
+    "proposal": ">>> for item in enumerate(['subject', 'verb', 'object']):\n...     print(item)\n(0, 'subject')\n(1, 'verb')\n(2, 'object')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:97a5c57246ca8e0dce53c661c7c0edd4:l:sv",
+    "source": ":func:`enumerate` is often used when looping through a list and recording the indexes at which certain conditions are met::",
+    "previous": ":func:`enumerate` används ofta när man loopar genom en lista och registrerar de index vid vilka vissa villkor är uppfyllda::",
+    "proposal": ":func:`enumerate` används ofta när man loopar genom en lista och registrerar de index vid vilka vissa villkor är uppfyllda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:3b6de9b689201461b1fd51da6d3f3f5c:l:sv",
+    "source": ":func:`sorted(iterable, key=None, reverse=False) <sorted>` collects all the elements of the iterable into a list, sorts the list, and returns the sorted result.  The *key* and *reverse* arguments are passed through to the constructed list's :meth:`~list.sort` method. ::",
+    "previous": ":func:`sorted(iterable, key=None, reverse=False) <sorted>` samlar alla element i iterable i en lista, sorterar listan och returnerar det sorterade resultatet.  Argumenten *key* och *reverse* skickas vidare till den konstruerade listans :meth:`~list.sort`-metod. ::",
+    "proposal": ":func:`sorted(iterable, key=None, reverse=False) <sorted>` samlar alla element i den itererbara samlingen i en lista, sorterar listan och returnerar resultatet. Argumenten *key* och *reverse* skickas vidare till den skapade listans :meth:`~list.sort`-metod. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:f5126e645a64f25f684c43c1d908db20:l:sv",
+    "source": ">>> import random\n>>> # Generate 8 random numbers between [0, 10000)\n>>> rand_list = random.sample(range(10000), 8)\n>>> rand_list\n[769, 7953, 9828, 6431, 8442, 9878, 6213, 2207]\n>>> sorted(rand_list)\n[769, 2207, 6213, 6431, 7953, 8442, 9828, 9878]\n>>> sorted(rand_list, reverse=True)\n[9878, 9828, 8442, 7953, 6431, 6213, 2207, 769]",
+    "previous": ">>> import slumptal\n>>> # Generera 8 slumpmässiga nummer mellan [0, 10000)\n>>> rand_list = slumpmässigt.urval(intervall(10000), 8)\n>>> rand_list\n[769, 7953, 9828, 6431, 8442, 9878, 6213, 2207]\n>>> sorterad(rand_lista)\n[769, 2207, 6213, 6431, 7953, 8442, 9828, 9878]\n>>> sorterad(rand_list, reverse=True)\n[9878, 9828, 8442, 7953, 6431, 6213, 2207, 769]",
+    "proposal": ">>> import random\n>>> # Generate 8 random numbers between [0, 10000)\n>>> rand_list = random.sample(range(10000), 8)\n>>> rand_list\n[769, 7953, 9828, 6431, 8442, 9878, 6213, 2207]\n>>> sorted(rand_list)\n[769, 2207, 6213, 6431, 7953, 8442, 9828, 9878]\n>>> sorted(rand_list, reverse=True)\n[9878, 9828, 8442, 7953, 6431, 6213, 2207, 769]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:8661fe30f1f2af442f27852effbe0407:l:sv",
+    "source": "(For a more detailed discussion of sorting, see the :ref:`sortinghowto`.)",
+    "previous": "(För en mer detaljerad diskussion om sortering, se :ref:`sortinghowto`)",
+    "proposal": "(För en mer detaljerad diskussion om sortering, se :ref:`sortinghowto`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d356079b284005635353a7de7b5429d1:l:sv",
+    "source": "The :func:`any(iter) <any>` and :func:`all(iter) <all>` built-ins look at the truth values of an iterable's contents.  :func:`any` returns ``True`` if any element in the iterable is a true value, and :func:`all` returns ``True`` if all of the elements are true values:",
+    "previous": "Inbyggnaderna :func:`any(iter) <any>` och :func:`all(iter) <all>` tittar på sanningsvärdena i en iterabels innehåll. :func:`any` returnerar ``True`` om något element i iterabeln är ett sant värde, och :func:`all` returnerar ``True`` om alla element är sanna värden:",
+    "proposal": "De inbyggda funktionerna :func:`any(iter) <any>` och :func:`all(iter) <all>` undersöker sanningsvärdena för innehållet i ett itererbart objekt. :func:`any` returnerar ``True`` om något element är sant, och :func:`all` returnerar ``True`` om alla element är sanna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7c06add04db1cda8d2effb81075d130d:l:sv",
+    "source": ":func:`zip(iterA, iterB, ...) <zip>` takes one element from each iterable and returns them in a tuple::",
+    "previous": ":func:`zip(iterA, iterB, ...) <zip>` tar ett element från varje iterabel och returnerar dem i en tupel::",
+    "proposal": ":func:`zip(iterA, iterB, ...) <zip>` tar ett element från varje iterabel och returnerar dem i en tupel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:1a028c3c3a850986fa63f8025358775c:l:sv",
+    "source": "zip(['a', 'b', 'c'], (1, 2, 3)) =>\n  ('a', 1), ('b', 2), ('c', 3)",
+    "previous": "zip(['a', 'b', 'c'], (1, 2, 3)) =>\n  ('a', 1), ('b', 2), ('c', 3)",
+    "proposal": "zip(['a', 'b', 'c'], (1, 2, 3)) =>\n  ('a', 1), ('b', 2), ('c', 3)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:703f19e2a3f6ad3e8075f8aed8789962:l:sv",
+    "source": "This iterator is intended to be used with iterables that are all of the same length.  If the iterables are of different lengths, the resulting stream will be the same length as the shortest iterable. ::",
+    "previous": "Denna iterator är avsedd att användas med iterabler som alla har samma längd.  Om iteratorerna är olika långa kommer den resulterande strömmen att vara lika lång som den kortaste iteratorn. ::",
+    "proposal": "Denna iterator är avsedd för itererbara objekt som alla har samma längd. Om de har olika längd blir den resulterande strömmen lika lång som det kortaste objektet. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:dfe14a877630fe19b62312c5dd5ab59e:l:sv",
+    "source": "zip(['a', 'b'], (1, 2, 3)) =>\n  ('a', 1), ('b', 2)",
+    "previous": "zip(['a', 'b'], (1, 2, 3)) =>\n  ('a', 1), ('b', 2)",
+    "proposal": "zip(['a', 'b'], (1, 2, 3)) =>\n  ('a', 1), ('b', 2)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:4baea3d785c5e9d3bfdd32851ebf92fe:l:sv",
+    "source": "You should avoid doing this, though, because an element may be taken from the longer iterators and discarded.  This means you can't go on to use the iterators further because you risk skipping a discarded element.",
+    "previous": "Du bör dock undvika att göra detta, eftersom ett element kan tas från de längre iteratorerna och kasseras.  Detta innebär att du inte kan fortsätta att använda iteratorerna ytterligare eftersom du riskerar att hoppa över ett kasserat element.",
+    "proposal": "Du bör dock undvika att göra detta, eftersom ett element kan tas från de längre iteratorerna och kasseras.  Detta innebär att du inte kan fortsätta att använda iteratorerna ytterligare eftersom du riskerar att hoppa över ett kasserat element.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:0af10cbb80a2118a481f7f5380bb7d7a:l:sv",
+    "source": "The itertools module",
+    "previous": "Modulen itertools",
+    "proposal": "Modulen itertools",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:53f3628f40354823427fc7b3598cc26c:l:sv",
+    "source": "The :mod:`itertools` module contains a number of commonly used iterators as well as functions for combining several iterators.  This section will introduce the module's contents by showing small examples.",
+    "previous": "Modulen :mod:`itertools` innehåller ett antal vanligt förekommande iteratorer samt funktioner för att kombinera flera iteratorer.  Detta avsnitt introducerar modulens innehåll genom att visa små exempel.",
+    "proposal": "Modulen :mod:`itertools` innehåller ett antal vanligt förekommande iteratorer samt funktioner för att kombinera flera iteratorer.  Detta avsnitt introducerar modulens innehåll genom att visa små exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:fea446a6213f38ffa75423738978ff12:l:sv",
+    "source": "The module's functions fall into a few broad classes:",
+    "previous": "Modulens funktioner kan delas in i ett par breda klasser:",
+    "proposal": "Modulens funktioner kan delas in i ett par breda klasser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:2bfc0daccbd76474332e1e7ebf365c7d:l:sv",
+    "source": "Functions that create a new iterator based on an existing iterator.",
+    "previous": "Funktioner som skapar en ny iterator baserat på en befintlig iterator.",
+    "proposal": "Funktioner som skapar en ny iterator utifrån en befintlig iterator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:c5413f88f8c80c7d98791ffd430ea79c:l:sv",
+    "source": "Functions for treating an iterator's elements as function arguments.",
+    "previous": "Funktioner för att behandla en iterators element som funktionsargument.",
+    "proposal": "Funktioner för att behandla en iterators element som funktionsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:ba509977525c1395ebfa12c36495616d:l:sv",
+    "source": "Functions for selecting portions of an iterator's output.",
+    "previous": "Funktioner för att välja ut delar av en iterators utdata.",
+    "proposal": "Funktioner för att välja ut delar av en iterators utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:13125fa90ffcee7e9c64d988b31dacdb:l:sv",
+    "source": "A function for grouping an iterator's output.",
+    "previous": "En funktion för att gruppera en iterators utdata.",
+    "proposal": "En funktion för att gruppera en iterators utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:00cae4f11ef72a1d6f013032ab0b5171:l:sv",
+    "source": "Creating new iterators",
+    "previous": "Skapa nya iteratorer",
+    "proposal": "Skapa nya iteratorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:22030419f95793179239a0fd8ac92a58:l:sv",
+    "source": ":func:`itertools.count(start, step) <itertools.count>` returns an infinite stream of evenly spaced values.  You can optionally supply the starting number, which defaults to 0, and the interval between numbers, which defaults to 1::",
+    "previous": ":func:`itertools.count(start, step) <itertools.count>` returnerar en oändlig ström av jämnt fördelade värden.  Du kan välja att ange starttalet, som är 0 som standard, och intervallet mellan talen, som är 1: som standard:",
+    "proposal": ":func:`itertools.count(start, step) <itertools.count>` returnerar en oändlig ström av jämnt fördelade värden. Du kan ange starttalet, som är 0 som standard, och steget mellan talen, som är 1 som standard::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:3951819d1905baae971e88f431fd03e8:l:sv",
+    "source": "itertools.count() =>\n  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...\nitertools.count(10) =>\n  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...\nitertools.count(10, 5) =>\n  10, 15, 20, 25, 30, 35, 40, 45, 50, 55, ...",
+    "previous": "itertools.count() =>\n  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...\nitertools.count(10) =>\n  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...\nitertools.count(10, 5) => 10, 15, 20, 25, ..\n  10, 15, 20, 25, 30, 35, 40, 45, 50, 55, ...",
+    "proposal": "itertools.count() =>\n  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...\nitertools.count(10) =>\n  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, ...\nitertools.count(10, 5) =>\n  10, 15, 20, 25, 30, 35, 40, 45, 50, 55, ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:843bc5a6f97c5b12ece0a2e829fd92b5:l:sv",
+    "source": ":func:`itertools.cycle(iter) <itertools.cycle>` saves a copy of the contents of a provided iterable and returns a new iterator that returns its elements from first to last.  The new iterator will repeat these elements infinitely. ::",
+    "previous": ":func:`itertools.cycle(iter) <itertools.cycle>` sparar en kopia av innehållet i en angiven iterabel och returnerar en ny iterator som returnerar dess element från första till sista.  Den nya iteratorn kommer att upprepa dessa element i oändlighet. ::",
+    "proposal": ":func:`itertools.cycle(iter) <itertools.cycle>` sparar en kopia av innehållet i en angiven iterabel och returnerar en ny iterator som returnerar dess element från första till sista.  Den nya iteratorn kommer att upprepa dessa element i oändlighet. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d6d17172893ce431119258157c4457e2:l:sv",
+    "source": "itertools.cycle([1, 2, 3, 4, 5]) =>\n  1, 2, 3, 4, 5, 1, 2, 3, 4, 5, ...",
+    "previous": "itertools.cycle([1, 2, 3, 4, 5]) =>\n  1, 2, 3, 4, 5, 1, 2, 3, 4, 5, ...",
+    "proposal": "itertools.cycle([1, 2, 3, 4, 5]) =>\n  1, 2, 3, 4, 5, 1, 2, 3, 4, 5, ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d5a848569362e4f66d2638f6ed4d126d:l:sv",
+    "source": ":func:`itertools.repeat(elem, [n]) <itertools.repeat>` returns the provided element *n* times, or returns the element endlessly if *n* is not provided. ::",
+    "previous": ":func:`itertools.repeat(elem, [n]) <itertools.repeat>` returnerar det angivna elementet *n* gånger, eller returnerar elementet oändligt om *n* inte anges. ::",
+    "proposal": ":func:`itertools.repeat(elem, [n]) <itertools.repeat>` returnerar det angivna elementet *n* gånger, eller returnerar elementet oändligt om *n* inte anges. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:860e59075d022a7180a55eea6628e93d:l:sv",
+    "source": "itertools.repeat('abc') =>\n  abc, abc, abc, abc, abc, abc, abc, abc, abc, abc, ...\nitertools.repeat('abc', 5) =>\n  abc, abc, abc, abc, abc",
+    "previous": "itertools.repeat('abc') =>\n  abc, abc, abc, abc, abc, abc, abc, abc, abc, abc, abc, ...\nitertools.repeat('abc', 5) =>\n  abc, abc, abc, abc, abc",
+    "proposal": "itertools.repeat('abc') =>\n  abc, abc, abc, abc, abc, abc, abc, abc, abc, abc, abc, ...\nitertools.repeat('abc', 5) =>\n  abc, abc, abc, abc, abc",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:300e426d63a9d47fa27d860b41c30f52:l:sv",
+    "source": "itertools.chain(['a', 'b', 'c'], (1, 2, 3)) =>\n  a, b, c, 1, 2, 3",
+    "previous": "itertools.chain(['a', 'b', 'c'], (1, 2, 3)) =>\n  a, b, c, 1, 2, 3",
+    "proposal": "itertools.chain(['a', 'b', 'c'], (1, 2, 3)) =>\n  a, b, c, 1, 2, 3",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:8e1cbd8d471b514998829317820ac94d:l:sv",
+    "source": ":func:`itertools.islice(iter, [start], stop, [step]) <itertools.islice>` returns a stream that's a slice of the iterator.  With a single *stop* argument, it will return the first *stop* elements.  If you supply a starting index, you'll get *stop-start* elements, and if you supply a value for *step*, elements will be skipped accordingly.  Unlike Python's string and list slicing, you can't use negative values for *start*, *stop*, or *step*. ::",
+    "previous": ":func:`itertools.islice(iter, [start], stop, [step]) <itertools.islice>` returnerar en ström som är en del av iteratorn.  Med ett enda *stop*-argument returneras de första *stop*-elementen.  Om du anger ett startindex får du *stop-start*-element, och om du anger ett värde för *step* hoppas elementen över i enlighet med detta.  Till skillnad från Pythons sträng- och listskärning kan du inte använda negativa värden för *start*, *stop* eller *step*:",
+    "proposal": ":func:`itertools.islice(iter, [start], stop, [step]) <itertools.islice>` returnerar en ström som är ett utsnitt av iteratorn. Med ett enda *stop*-argument returneras de första *stop* elementen. Om du anger ett startindex får du *stop-start* element, och om du anger *step* hoppas element över enligt detta steg. Till skillnad från vid utsnitt av Pythons strängar och listor kan du inte använda negativa värden för *start*, *stop* eller *step*. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:c60e1b88f5b511de842059c64a1777d4:l:sv",
+    "source": "itertools.islice(range(10), 8) =>\n  0, 1, 2, 3, 4, 5, 6, 7\nitertools.islice(range(10), 2, 8) =>\n  2, 3, 4, 5, 6, 7\nitertools.islice(range(10), 2, 8, 2) =>\n  2, 4, 6",
+    "previous": "itertools.islice(range(10), 8) =>\n  0, 1, 2, 3, 4, 5, 6, 7\nitertools.islice(intervall(10), 2, 8) => 2, 3, 4, 5, 6, 7\n  2, 3, 4, 5, 6, 7\nitertools.islice(intervall(10), 2, 8, 2) => 2\n  2, 4, 6",
+    "proposal": "itertools.islice(range(10), 8) =>\n  0, 1, 2, 3, 4, 5, 6, 7\nitertools.islice(range(10), 2, 8) =>\n  2, 3, 4, 5, 6, 7\nitertools.islice(range(10), 2, 8, 2) =>\n  2, 4, 6",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:4a8cea6afa4997ac9656b50f791b6cca:l:sv",
+    "source": ":func:`itertools.tee(iter, [n]) <itertools.tee>` replicates an iterator; it returns *n* independent iterators that will all return the contents of the source iterator. If you don't supply a value for *n*, the default is 2.  Replicating iterators requires saving some of the contents of the source iterator, so this can consume significant memory if the iterator is large and one of the new iterators is consumed more than the others. ::",
+    "previous": ":func:`itertools.tee(iter, [n]) <itertools.tee>` replikerar en iterator; den returnerar *n* oberoende iteratorer som alla kommer att returnera innehållet i källiteratorn. Om du inte anger något värde för *n* är standardvärdet 2. Replikering av iteratorer kräver att en del av innehållet i källiteratorn sparas, så detta kan förbruka betydande minne om iteratorn är stor och en av de nya iteratorerna förbrukas mer än de andra. ::",
+    "proposal": ":func:`itertools.tee(iter, [n]) <itertools.tee>` replikerar en iterator; den returnerar *n* oberoende iteratorer som alla kommer att returnera innehållet i källiteratorn. Om du inte anger något värde för *n* är standardvärdet 2. Replikering av iteratorer kräver att en del av innehållet i källiteratorn sparas, så detta kan förbruka betydande minne om iteratorn är stor och en av de nya iteratorerna förbrukas mer än de andra. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:a7af0a4804684ee70c2faff826e8df04:l:sv",
+    "source": "itertools.tee( itertools.count() ) =>\n   iterA, iterB\n\nwhere iterA ->\n   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...\n\nand   iterB ->\n   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...",
+    "previous": "itertools.tee( itertools.count() ) =>\n   iterA, iterB\n\ndär iterA ->\n   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...\n\noch iterB ->\n   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...",
+    "proposal": "itertools.tee( itertools.count() ) =>\n   iterA, iterB\n\ndär iterA ->\n   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...\n\noch iterB ->\n   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:71560a6b3826d727f2ccc3823042bec6:l:sv",
+    "source": "Calling functions on elements",
+    "previous": "Anropa funktioner på element",
+    "proposal": "Anropa funktioner på element",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:7730e7db29422432e75f85b655882176:l:sv",
+    "source": "The :mod:`operator` module contains a set of functions corresponding to Python's operators.  Some examples are :func:`operator.add(a, b) <operator.add>` (adds two values), :func:`operator.ne(a, b)  <operator.ne>` (same as ``a != b``), and :func:`operator.attrgetter('id') <operator.attrgetter>` (returns a callable that fetches the ``.id`` attribute).",
+    "previous": "Modulen :mod:`operator` innehåller en uppsättning funktioner som motsvarar Pythons operatorer.  Några exempel är :func:`operator.add(a, b) <operator.add>` (lägger till två värden), :func:`operator.ne(a, b) <operator.ne>` (samma som ``a != b``), och :func:`operator.attrgetter('id') <operator.attrgetter>` (returnerar en anropbar funktion som hämtar attributet ``.id``).",
+    "proposal": "Modulen :mod:`operator` innehåller en uppsättning funktioner som motsvarar Pythons operatorer.  Några exempel är :func:`operator.add(a, b) <operator.add>` (lägger till två värden), :func:`operator.ne(a, b) <operator.ne>` (samma som ``a != b``), och :func:`operator.attrgetter('id') <operator.attrgetter>` (returnerar en anropbar funktion som hämtar attributet ``.id``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:6cde9d811d8912ba971f8127e4b86723:l:sv",
+    "source": ":func:`itertools.starmap(func, iter) <itertools.starmap>` assumes that the iterable will return a stream of tuples, and calls *func* using these tuples as the arguments::",
+    "previous": ":func:`itertools.starmap(func, iter) <itertools.starmap>` antar att iterable kommer att returnera en ström av tuples, och anropar *func* med dessa tuples som argument::",
+    "proposal": ":func:`itertools.starmap(func, iter) <itertools.starmap>` förutsätter att det itererbara objektet ger en ström av tupler och anropar *func* med dessa tupler som argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:d0ad9fc1d60bc1c9d1795237deec0d5a:l:sv",
+    "source": "itertools.starmap(os.path.join,\n                  [('/bin', 'python'), ('/usr', 'bin', 'java'),\n                   ('/usr', 'bin', 'perl'), ('/usr', 'bin', 'ruby')])\n=>\n  /bin/python, /usr/bin/java, /usr/bin/perl, /usr/bin/ruby",
+    "previous": "itertools.starmap(os.path.join,\n                  [('/bin', 'python'), ('/usr', 'bin', 'java'),\n                   ('/usr', 'bin', 'perl'), ('/usr', 'bin', 'ruby')])\n=>\n  /bin/python, /usr/bin/java, /usr/bin/perl, /usr/bin/ruby",
+    "proposal": "itertools.starmap(os.path.join,\n                  [('/bin', 'python'), ('/usr', 'bin', 'java'),\n                   ('/usr', 'bin', 'perl'), ('/usr', 'bin', 'ruby')])\n=>\n  /bin/python, /usr/bin/java, /usr/bin/perl, /usr/bin/ruby",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--functional:s:28b7021931f1c82d37be6715f52c678f:l:sv",
+    "source": "Selecting elements",
+    "previous": "Välja element",
+    "proposal": "Välja element",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
