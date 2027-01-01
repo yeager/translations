@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:f550c68633d44706fd4146995d56c6bc:l:sv",
+    "source": "cl /LD /I/python/include spam.c\ncl /LD /I/python/include ni.c spam.lib",
+    "previous": "cl /LD /I/python/include spam.c\ncl /LD /I/python/include ni.c spam.lib",
+    "proposal": "cl /LD /I/python/include spam.c\ncl /LD /I/python/include ni.c spam.lib",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:8f5a26d7c04e755eec4dd9da4987afe9:l:sv",
+    "source": "The first command created three files: :file:`spam.obj`, :file:`spam.dll` and :file:`spam.lib`.  :file:`Spam.dll` does not contain any Python functions (such as :c:func:`PyArg_ParseTuple`), but it does know how to find the Python code thanks to the implicitly linked :file:`pythonXY.lib`.",
+    "previous": "Det första kommandot skapade tre filer: :file:`spam.obj`, :file:`spam.dll` och :file:`spam.lib`. :file:`Spam.dll` innehåller inga Python-funktioner (t.ex. :c:func:`PyArg_ParseTuple`), men den vet hur man hittar Python-koden tack vare den implicit länkade :file:`pythonXY.lib`.",
+    "proposal": "Det första kommandot skapade tre filer: :file:`spam.obj`, :file:`spam.dll` och :file:`spam.lib`. :file:`Spam.dll` innehåller inga Python-funktioner (t.ex. :c:func:`PyArg_ParseTuple`), men den vet hur man hittar Python-koden tack vare den implicit länkade :file:`pythonXY.lib`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:89f8ac6af782b1c46c7e023101569cdf:l:sv",
+    "source": "The second command created :file:`ni.dll` (and :file:`.obj` and :file:`.lib`), which knows how to find the necessary functions from spam, and also from the Python executable.",
+    "previous": "Det andra kommandot skapade :file:`ni.dll` (och :file:`.obj` och :file:`.lib`), som vet hur man hittar de nödvändiga funktionerna från spam och även från den körbara Python-filen.",
+    "proposal": "Det andra kommandot skapade :file:`ni.dll` (och :file:`.obj` och :file:`.lib`), som vet hur man hittar de nödvändiga funktionerna från spam och även från den körbara Python-filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:aedfe0e0c56a43f4a4d6d27b29ba3b5d:l:sv",
+    "source": "Manually by defining :c:macro:`Py_NO_LINK_LIB` macro before including :file:`Python.h`. You must pass :file:`pythonXY.lib` to the linker.",
+    "previous": "Manuellt genom att definiera makrot :c:macro:`Py_NO_LINK_LIB` innan du inkluderar :file:`Python.h`. Du måste skicka :file:`pythonXY.lib` till länkaren.",
+    "proposal": "Manuellt genom att definiera makrot :c:macro:`Py_NO_LINK_LIB` innan du inkluderar :file:`Python.h`. Du måste skicka :file:`pythonXY.lib` till länkaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:0251cda275d5a1110fb19f1783250bd5:l:sv",
+    "source": "cl /LD /DPy_NO_LINK_LIB /I/python/include spam.c ../libs/pythonXY.lib\ncl /LD /DPy_NO_LINK_LIB /I/python/include ni.c spam.lib ../libs/pythonXY.lib",
+    "previous": "cl /LD /DPy_NO_LINK_LIB /I/python/include spam.c ../libs/pythonXY.lib\ncl /LD /DPy_NO_LINK_LIB /I/python/include ni.c spam.lib ../libs/pythonXY.lib",
+    "proposal": "cl /LD /DPy_NO_LINK_LIB /I/python/include spam.c ../libs/pythonXY.lib\ncl /LD /DPy_NO_LINK_LIB /I/python/include ni.c spam.lib ../libs/pythonXY.lib",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:cfe8f73ea7b3e9e0682b9dcd38fdf75e:l:sv",
+    "source": "The first command created three files: :file:`spam.obj`, :file:`spam.dll` and :file:`spam.lib`.  :file:`Spam.dll` does not contain any Python functions (such as :c:func:`PyArg_ParseTuple`), but it does know how to find the Python code thanks to :file:`pythonXY.lib`.",
+    "previous": "Det första kommandot skapade tre filer: :file:`spam.obj`, :file:`spam.dll` och :file:`spam.lib`. :file:`Spam.dll` innehåller inga Python-funktioner (t.ex. :c:func:`PyArg_ParseTuple`), men den vet hur man hittar Python-koden tack vare :file:`pythonXY.lib`.",
+    "proposal": "Det första kommandot skapade tre filer: :file:`spam.obj`, :file:`spam.dll` och :file:`spam.lib`. :file:`Spam.dll` innehåller inga Python-funktioner (t.ex. :c:func:`PyArg_ParseTuple`), men den vet hur man hittar Python-koden tack vare :file:`pythonXY.lib`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:7e710d804f29914118a1f7a19118f133:l:sv",
+    "source": "Not every identifier is exported to the lookup table.  If you want any other modules (including Python) to be able to see your identifiers, you have to say ``_declspec(dllexport)``, as in ``void _declspec(dllexport) initspam(void)`` or ``PyObject _declspec(dllexport) *NiGetSpamData(void)``.",
+    "previous": "Inte alla identifierare exporteras till uppslagstabellen.  Om du vill att andra moduler (inklusive Python) ska kunna se dina identifierare måste du säga ``_declspec(dllexport)``, som i ``void _declspec(dllexport) initspam(void)`` eller ``PyObject _declspec(dllexport) *NiGetSpamData(void)``.",
+    "proposal": "Alla identifierare exporteras inte till uppslagstabellen. Om du vill att andra moduler, inklusive Python, ska kunna se dina identifierare måste du ange ``_declspec(dllexport)``, som i ``void _declspec(dllexport) initspam(void)`` eller ``PyObject _declspec(dllexport) *NiGetSpamData(void)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--windows:s:e4a7dd88509aa7c0b18ba2bcdf632b7a:l:sv",
+    "source": "Developer Studio will throw in a lot of import libraries that you do not really need, adding about 100K to your executable.  To get rid of them, use the Project Settings dialog, Link tab, to specify *ignore default libraries*.  Add the correct :file:`msvcrt{xx}.lib` to the list of libraries.",
+    "previous": "Developer Studio slänger in en massa importbibliotek som du egentligen inte behöver och som lägger till ca 100K till din körbara fil.  För att bli av med dem, använd dialogrutan Projektinställningar, fliken Länk, för att ange *ignorera standardbibliotek*.  Lägg till rätt :file:`msvcrt{xx}.lib` i listan över bibliotek.",
+    "proposal": "Developer Studio lägger till många importbibliotek som du inte behöver, vilket ökar storleken på den körbara filen med omkring 100 kB. För att ta bort dem anger du *ignorera standardbibliotek* på fliken Länk i dialogrutan Projektinställningar. Lägg till rätt :file:`msvcrt{xx}.lib` i listan över bibliotek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:b5ebddb13e302b4923cdeeeb7015a2aa:l:sv",
+    "source": "Design and History FAQ",
+    "previous": "Frågor och svar om design och historia",
+    "proposal": "Frågor och svar om design och historia",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:915d8b056a5c8e92ec26424ce2a7f932:l:sv",
+    "source": "Why does Python use indentation for grouping of statements?",
+    "previous": "Varför använder Python indragning för gruppering av uttalanden?",
+    "proposal": "Varför använder Python indrag för att gruppera satser?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:08464011ef7da08ba3e021aec5a18686:l:sv",
+    "source": "Guido van Rossum believes that using indentation for grouping is extremely elegant and contributes a lot to the clarity of the average Python program. Most people learn to love this feature after a while.",
+    "previous": "Guido van Rossum anser att det är extremt elegant att använda indragning för gruppering och att det bidrar mycket till tydligheten i det genomsnittliga Python-programmet. De flesta lär sig att älska den här funktionen efter ett tag.",
+    "proposal": "Guido van Rossum anser att det är mycket elegant att använda indrag för gruppering och att det bidrar starkt till tydligheten i vanliga Python-program. De flesta lär sig att uppskatta detta efter ett tag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:4fadba9772f3355cedd2963b9b06664b:l:sv",
+    "source": "Since there are no begin/end brackets there cannot be a disagreement between grouping perceived by the parser and the human reader.  Occasionally C programmers will encounter a fragment of code like this::",
+    "previous": "Eftersom det inte finns några start-/slutparenteser kan det inte finnas någon oenighet mellan den gruppering som uppfattas av parsern och den mänskliga läsaren.  Ibland kommer C-programmerare att stöta på ett fragment av kod som detta::",
+    "proposal": "Eftersom det inte finns några inledande och avslutande klamrar kan parsern och den mänskliga läsaren inte uppfatta grupperingen olika. Ibland stöter C-programmerare på ett kodfragment som detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:bdd1e3544e85c04533e1e7420d74317a:l:sv",
+    "source": "if (x <= y)\n        x++;\n        y--;\nz++;",
+    "previous": "if (x <= y)\n        x++;\n        y--;\nz++;",
+    "proposal": "if (x <= y)\n        x++;\n        y--;\nz++;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:e00267ab2c398cf4472380fb62b9365f:l:sv",
+    "source": "Only the ``x++`` statement is executed if the condition is true, but the indentation leads many to believe otherwise.  Even experienced C programmers will sometimes stare at it a long time wondering as to why ``y`` is being decremented even for ``x > y``.",
+    "previous": "Endast satsen ``x++`` exekveras om villkoret är sant, men indragningen får många att tro något annat. Även erfarna C-programmerare kan ibland stirra länge på koden och undra varför ``y`` minskas även om ``x > y``.",
+    "proposal": "Endast satsen ``x++`` exekveras om villkoret är sant, men indragningen får många att tro något annat. Även erfarna C-programmerare kan ibland stirra länge på koden och undra varför ``y`` minskas även om ``x > y``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:62b3928eba3e73ac4f31c3f933991255:l:sv",
+    "source": "Because there are no begin/end brackets, Python is much less prone to coding-style conflicts.  In C there are many different ways to place the braces. After becoming used to reading and writing code using a particular style, it is normal to feel somewhat uneasy when reading (or being required to write) in a different one.",
+    "previous": "Eftersom det inte finns några början/slut-parenteser är Python mycket mindre benäget för konflikter i kodningsstilen.  I C finns det många olika sätt att placera parenteserna. När man har vant sig vid att läsa och skriva kod i en viss stil är det normalt att känna sig lite illa till mods när man läser (eller måste skriva) i en annan stil.",
+    "proposal": "Eftersom det inte finns några inledande och avslutande klamrar är Python mycket mindre utsatt för konflikter om kodstil. I C finns det många sätt att placera klamrarna. När man har vant sig vid att läsa och skriva kod i en viss stil är det normalt att känna sig lite obekväm med att läsa eller behöva skriva kod i en annan stil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:a7d097268f0f807bab439044b24aeaee:l:sv",
+    "source": "Many coding styles place begin/end brackets on a line by themselves.  This makes programs considerably longer and wastes valuable screen space, making it harder to get a good overview of a program.  Ideally, a function should fit on one screen (say, 20--30 lines).  20 lines of Python can do a lot more work than 20 lines of C.  This is not solely due to the lack of begin/end brackets -- the lack of declarations and the high-level data types are also responsible -- but the indentation-based syntax certainly helps.",
+    "previous": "Många kodningsstilar placerar start- och slutparenteser på en rad för sig själva.  Detta gör programmen betydligt längre och slösar bort värdefullt skärmutrymme, vilket gör det svårare att få en bra överblick över ett program.  Helst bör en funktion rymmas på en skärm (säg 20--30 rader).  20 rader Python kan göra mycket mer arbete än 20 rader C. Detta beror inte enbart på avsaknaden av begin/end-parenteser - avsaknaden av deklarationer och datatyperna på hög nivå är också ansvariga - men den indragningsbaserade syntaxen hjälper verkligen till.",
+    "proposal": "Många kodningsstilar placerar start- och slutparenteser på en rad för sig själva.  Detta gör programmen betydligt längre och slösar bort värdefullt skärmutrymme, vilket gör det svårare att få en bra överblick över ett program.  Helst bör en funktion rymmas på en skärm (säg 20--30 rader).  20 rader Python kan göra mycket mer arbete än 20 rader C. Detta beror inte enbart på avsaknaden av begin/end-parenteser - avsaknaden av deklarationer och datatyperna på hög nivå är också ansvariga - men den indragningsbaserade syntaxen hjälper verkligen till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:fe5d20975ef887e2e7fdd6955521a042:l:sv",
+    "source": "Why am I getting strange results with simple arithmetic operations?",
+    "previous": "Varför får jag konstiga resultat med enkla aritmetiska operationer?",
+    "proposal": "Varför får jag konstiga resultat med enkla aritmetiska operationer?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:77c085d44499fc31285e83aaea84d13a:l:sv",
+    "source": "See the next question.",
+    "previous": "Se nästa fråga.",
+    "proposal": "Se nästa fråga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:ff0f3867bff5d30d1b8a2c51021208d8:l:sv",
+    "source": "Why are floating-point calculations so inaccurate?",
+    "previous": "Varför är flyttalsberäkningar så felaktiga?",
+    "proposal": "Varför är flyttalsberäkningar så felaktiga?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:f9c5ddb4a0328127283bf07f702c90b3:l:sv",
+    "source": "Users are often surprised by results like this::",
+    "previous": "Användarna blir ofta överraskade av resultat som detta::",
+    "proposal": "Användarna blir ofta överraskade av resultat som detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

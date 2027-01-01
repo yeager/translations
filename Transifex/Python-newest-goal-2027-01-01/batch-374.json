@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:57246d5ab6947582d4668d968461581f:l:sv",
+    "source": "To provide greater control, over the :attr:`!first` and :attr:`!last` attributes, we'll use custom getter and setter functions.  Here are the functions for getting and setting the :attr:`!first` attribute::",
+    "previous": "För att ge större kontroll över attributen :attr:`!first` och :attr:`!last` använder vi anpassade getter- och setter-funktioner.  Här är funktionerna för att hämta och ställa in attributet :attr:`!first`::",
+    "proposal": "För att ge större kontroll över attributen :attr:`!first` och :attr:`!last` använder vi anpassade getter- och setter-funktioner.  Här är funktionerna för att hämta och ställa in attributet :attr:`!first`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:e10571b7469f34fcab4b4499cf1496d2:l:sv",
+    "source": "static PyObject *\nCustom_getfirst(PyObject *op, void *closure)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_INCREF(self->first);\n    return self->first;\n}\n\nstatic int\nCustom_setfirst(PyObject *op, PyObject *value, void *closure)\n{\n    CustomObject *self = (CustomObject *) op;\n    PyObject *tmp;\n    if (value == NULL) {\n        PyErr_SetString(PyExc_TypeError, \"Cannot delete the first attribute\");\n        return -1;\n    }\n    if (!PyUnicode_Check(value)) {\n        PyErr_SetString(PyExc_TypeError,\n                        \"The first attribute value must be a string\");\n        return -1;\n    }\n    tmp = self->first;\n    Py_INCREF(value);\n    self->first = value;\n    Py_DECREF(tmp);\n    return 0;\n}",
+    "previous": "statiskt PyObject *\nCustom_getfirst(PyObject *op, void *closure)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_INCREF(self->first);\n    return self->first;\n}\n\nstatisk int\nCustom_setfirst(PyObject *op, PyObject *value, void *closure)\n{\n    CustomObject *self = (CustomObject *) op;\n    PyObject *tmp;\n    if (värde == NULL) {\n        PyErr_SetString(PyExc_TypeError, \"Det går inte att ta bort det första attributet\");\n        return -1;\n    }\n    if (!PyUnicode_Check(value)) {\n        PyErr_SetString(PyExc_TypeError,\n                        \"Det första attributvärdet måste vara en sträng\");\n        return -1;\n    }\n    tmp = själv>första;\n    Py_INCREF(värde);\n    self->first = värde;\n    Py_DECREF(tmp);\n    return 0;\n}",
+    "proposal": "static PyObject *\nCustom_getfirst(PyObject *op, void *closure)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_INCREF(self->first);\n    return self->first;\n}\n\nstatic int\nCustom_setfirst(PyObject *op, PyObject *value, void *closure)\n{\n    CustomObject *self = (CustomObject *) op;\n    PyObject *tmp;\n    if (value == NULL) {\n        PyErr_SetString(PyExc_TypeError, \"Cannot delete the first attribute\");\n        return -1;\n    }\n    if (!PyUnicode_Check(value)) {\n        PyErr_SetString(PyExc_TypeError,\n                        \"The first attribute value must be a string\");\n        return -1;\n    }\n    tmp = self->first;\n    Py_INCREF(value);\n    self->first = value;\n    Py_DECREF(tmp);\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:6a0025672561bc29a0d4988dd84cd32f:l:sv",
+    "source": "The getter function is passed a :class:`!Custom` object and a \"closure\", which is a void pointer.  In this case, the closure is ignored.  (The closure supports an advanced usage in which definition data is passed to the getter and setter. This could, for example, be used to allow a single set of getter and setter functions that decide the attribute to get or set based on data in the closure.)",
+    "previous": "Getter-funktionen får ett :class:`!Custom`-objekt och en \"closure\", som är en void-pekare.  I det här fallet ignoreras closure.  (Closure stöder en avancerad användning där definitionsdata skickas till getter- och setterfunktionerna. Detta kan t.ex. användas för att tillåta en enda uppsättning getter- och setterfunktioner som bestämmer vilket attribut som ska hämtas eller sättas baserat på data i closure)",
+    "proposal": "Getter-funktionen får ett :class:`!Custom`-objekt och en ”closure”, som är en void-pekare. I det här fallet ignoreras denna pekare. Den kan användas för att skicka definitionsdata till getter- och setter-funktionerna. Det gör det till exempel möjligt att använda samma funktioner för flera attribut och avgöra vilket attribut som ska hämtas eller sättas utifrån dessa data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c7f742c7ce7da92954dc390fca57f310:l:sv",
+    "source": "The setter function is passed the :class:`!Custom` object, the new value, and the closure.  The new value may be ``NULL``, in which case the attribute is being deleted.  In our setter, we raise an error if the attribute is deleted or if its new value is not a string.",
+    "previous": "Setter-funktionen får :class:`!Custom`-objektet, det nya värdet och avslutningen.  Det nya värdet kan vara ``NULL``, i vilket fall attributet tas bort.  I vår setter ger vi ett felmeddelande om attributet raderas eller om det nya värdet inte är en sträng.",
+    "proposal": "Setter-funktionen får :class:`!Custom`-objektet, det nya värdet och closure-pekaren. Det nya värdet kan vara ``NULL``, vilket betyder att attributet tas bort. I vår setter utlöser vi ett fel om attributet tas bort eller om det nya värdet inte är en sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:8c9f145411a3bbc386a2471ca5c79263:l:sv",
+    "source": "We create an array of :c:type:`PyGetSetDef` structures::",
+    "previous": "Vi skapar en array av :c:type:`PyGetSetDef`-strukturer::",
+    "proposal": "Vi skapar en array av :c:type:`PyGetSetDef`-strukturer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:b304a04e4bb800f5c6f928cca5a6cbb3:l:sv",
+    "source": "static PyGetSetDef Custom_getsetters[] = {\n    {\"first\", Custom_getfirst, Custom_setfirst,\n     \"first name\", NULL},\n    {\"last\", Custom_getlast, Custom_setlast,\n     \"last name\", NULL},\n    {NULL}  /* Sentinel */\n};",
+    "previous": "statisk PyGetSetDef Custom_getsetters[] = {\n    {\"first\", Custom_getfirst, Custom_setfirst,\n     \"förnamn\", NULL},\n    {\"last\", Custom_getlast, Custom_setlast,\n     \"efternamn\", NULL},\n    {NULL} /* Sentinel */\n};",
+    "proposal": "static PyGetSetDef Custom_getsetters[] = {\n    {\"first\", Custom_getfirst, Custom_setfirst,\n     \"first name\", NULL},\n    {\"last\", Custom_getlast, Custom_setlast,\n     \"last name\", NULL},\n    {NULL}  /* Sentinel */\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:ec327d82a15de2cb4c5d69780eadb0c5:l:sv",
+    "source": "and register it in the :c:member:`~PyTypeObject.tp_getset` slot::",
+    "previous": "och registrera den i :c:member:`~PyTypeObject.tp_getset` slot::",
+    "proposal": "och registrera den i :c:member:`~PyTypeObject.tp_getset`-platsen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:e776dfe6bdd2feef81a475a4b22e1c1a:l:sv",
+    "source": ".tp_getset = Custom_getsetters,",
+    "previous": ".tp_getset = Anpassade_getsetters,",
+    "proposal": ".tp_getset = Custom_getsetters,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:4957e2aeda32aa3eb05f43198fa11a5f:l:sv",
+    "source": "The last item in a :c:type:`PyGetSetDef` structure is the \"closure\" mentioned above.  In this case, we aren't using a closure, so we just pass ``NULL``.",
+    "previous": "Det sista objektet i en :c:type:`PyGetSetDef`-struktur är den \"closure\" som nämns ovan.  I det här fallet använder vi inte en closure, så vi skickar bara ``NULL``.",
+    "proposal": "Det sista objektet i en :c:type:`PyGetSetDef`-struktur är den ”closure” som nämns ovan. Här använder vi ingen sådan, så vi skickar bara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:bcdba3c29cc96890e63965f918c9925b:l:sv",
+    "source": "We also remove the member definitions for these attributes::",
+    "previous": "Vi tar också bort medlemsdefinitionerna för dessa attribut::",
+    "proposal": "Vi tar också bort medlemsdefinitionerna för dessa attribut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:681bce534656346952a29b8bfa12d4a1:l:sv",
+    "source": "static PyMemberDef Custom_members[] = {\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"custom number\"},\n    {NULL}  /* Sentinel */\n};",
+    "previous": "static PyMemberDef Custom_members[] = {\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"anpassat nummer\"},\n    {NULL} /* Sentinel */\n};",
+    "proposal": "static PyMemberDef Custom_members[] = {\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"custom number\"},\n    {NULL}  /* Sentinel */\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:440641e52dbd6ec06088411731617472:l:sv",
+    "source": "We also need to update the :c:member:`~PyTypeObject.tp_init` handler to only allow strings [#]_ to be passed::",
+    "previous": "Vi måste också uppdatera :c:member:`~PyTypeObject.tp_init`-handlaren så att den bara tillåter strängar [#]_ att skickas::",
+    "proposal": "Vi måste också uppdatera hanteraren :c:member:`~PyTypeObject.tp_init` så att den bara tillåter strängar [#]_ som argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:e5356a04b7cb267e32f16d5daad44278:l:sv",
+    "source": "static int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL, *tmp;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|UUi\", kwlist,\n                                     &first, &last,\n                                     &self->number))\n        return -1;\n\n    if (first) {\n        tmp = self->first;\n        Py_INCREF(first);\n        self->first = first;\n        Py_DECREF(tmp);\n    }\n    if (last) {\n        tmp = self->last;\n        Py_INCREF(last);\n        self->last = last;\n        Py_DECREF(tmp);\n    }\n    return 0;\n}",
+    "previous": "statisk int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL, *tmp;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|UUUi\", kwlist,\n                                     &first, &last,\n                                     &själv->nummer))\n        return -1;\n\n    if (första) {\n        tmp = själv>första;\n        Py_INCREF(första);\n        själv>första = första;\n        Py_DECREF(tmp);\n    }\n    if (sista) {\n        tmp = self->last;\n        Py_INCREF(sista);\n        self->last = last;\n        Py_DECREF(tmp);\n    }\n    return 0;\n}",
+    "proposal": "static int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL, *tmp;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|UUi\", kwlist,\n                                     &first, &last,\n                                     &self->number))\n        return -1;\n\n    if (first) {\n        tmp = self->first;\n        Py_INCREF(first);\n        self->first = first;\n        Py_DECREF(tmp);\n    }\n    if (last) {\n        tmp = self->last;\n        Py_INCREF(last);\n        self->last = last;\n        Py_DECREF(tmp);\n    }\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:bded00f20524736e5b001deb3404cce3:l:sv",
+    "source": "With these changes, we can assure that the ``first`` and ``last`` members are never ``NULL`` so we can remove checks for ``NULL`` values in almost all cases. This means that most of the :c:func:`Py_XDECREF` calls can be converted to :c:func:`Py_DECREF` calls.  The only place we can't change these calls is in the ``tp_dealloc`` implementation, where there is the possibility that the initialization of these members failed in ``tp_new``.",
+    "previous": "Med dessa ändringar kan vi försäkra oss om att medlemmarna ``first`` och ``last`` aldrig är ``NULL`` så vi kan ta bort kontroller för ``NULL``-värden i nästan alla fall. Detta innebär att de flesta :c:func:`Py_XDECREF`-anrop kan konverteras till :c:func:`Py_DECREF`-anrop.  Det enda stället där vi inte kan ändra dessa anrop är i implementationen av ``tp_dealloc``, där det finns en möjlighet att initialiseringen av dessa medlemmar misslyckades i ``tp_new``.",
+    "proposal": "Med dessa ändringar kan vi försäkra oss om att medlemmarna ``first`` och ``last`` aldrig är ``NULL`` så vi kan ta bort kontroller för ``NULL``-värden i nästan alla fall. Detta innebär att de flesta :c:func:`Py_XDECREF`-anrop kan konverteras till :c:func:`Py_DECREF`-anrop.  Det enda stället där vi inte kan ändra dessa anrop är i implementationen av ``tp_dealloc``, där det finns en möjlighet att initialiseringen av dessa medlemmar misslyckades i ``tp_new``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:4db84bd4293bb784e9f5db621291ac9d:l:sv",
+    "source": "We also rename the module initialization function and module name in the initialization function, as we did before, and we add an extra definition to the :file:`setup.py` file.",
+    "previous": "Vi byter också namn på modulinitialiseringsfunktionen och modulnamnet i initialiseringsfunktionen, som vi gjorde tidigare, och vi lägger till en extra definition i filen :file:`setup.py`.",
+    "proposal": "Vi byter också namn på modulinitialiseringsfunktionen och modulnamnet i initialiseringsfunktionen, som vi gjorde tidigare, och vi lägger till en extra definition i filen :file:`setup.py`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:97529f762213802dddf1a9fd004b1d30:l:sv",
+    "source": "Supporting cyclic garbage collection",
+    "previous": "Stöd för cyklisk skräpinsamling",
+    "proposal": "Stöd för cyklisk skräpinsamling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:19790add76a4708f3a76fc4f1e326f3b:l:sv",
+    "source": "Python has a :term:`cyclic garbage collector (GC) <garbage collection>` that can identify unneeded objects even when their reference counts are not zero. This can happen when objects are involved in cycles.  For example, consider:",
+    "previous": "Python har en :term:``cyklisk garbage collector (GC) <garbage collection>`` som kan identifiera onödiga objekt även när deras referensantal inte är noll. Detta kan hända när objekt är involverade i cykler.  Tänk till exempel på:",
+    "proposal": "Python har en :term:`cyklisk skräpsamlare (GC) <garbage collection>` som kan identifiera objekt som inte behövs även när deras referensantal inte är noll. Det kan inträffa när objekten ingår i cykler. Betrakta till exempel följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:62561467af40f2d203be2624fb7c23a3:l:sv",
+    "source": ">>> l = []\n>>> l.append(l)\n>>> del l",
+    "previous": ">>> l = []\n>>> l.lägg till(l)\n>>> del l",
+    "proposal": ">>> l = []\n>>> l.append(l)\n>>> del l",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c4222f2d8bb5534efb669a96951a563d:l:sv",
+    "source": "In this example, we create a list that contains itself. When we delete it, it still has a reference from itself. Its reference count doesn't drop to zero. Fortunately, Python's cyclic garbage collector will eventually figure out that the list is garbage and free it.",
+    "previous": "I det här exemplet skapar vi en lista som innehåller sig själv. När vi tar bort den har den fortfarande en referens från sig själv. Dess referensantal sjunker inte till noll. Lyckligtvis kommer Pythons cykliska skräpsamlare så småningom att räkna ut att listan är skräp och frigöra den.",
+    "proposal": "I det här exemplet skapar vi en lista som innehåller sig själv. När vi tar bort den har den fortfarande en referens från sig själv. Dess referensantal sjunker inte till noll. Lyckligtvis kommer Pythons cykliska skräpsamlare så småningom att räkna ut att listan är skräp och frigöra den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a862b148662ad51022f3ec8e1694849b:l:sv",
+    "source": "In the second version of the :class:`!Custom` example, we allowed any kind of object to be stored in the :attr:`!first` or :attr:`!last` attributes [#]_. Besides, in the second and third versions, we allowed subclassing :class:`!Custom`, and subclasses may add arbitrary attributes.  For any of those two reasons, :class:`!Custom` objects can participate in cycles:",
+    "previous": "I den andra versionen av exemplet :class:`!Custom` tillät vi att alla typer av objekt lagrades i attributen :attr:`!first` eller :attr:`!last` [#]_. Dessutom, i den andra och tredje versionen, tillät vi underklassning av :class:`!Custom`, och underklasser kan lägga till godtyckliga attribut.  Av någon av dessa två anledningar kan :class:`!Custom`-objekt delta i cykler:",
+    "proposal": "I den andra versionen av exemplet :class:`!Custom` tillät vi att alla slags objekt lagrades i attributen :attr:`!first` eller :attr:`!last` [#]_. I den andra och tredje versionen tillät vi dessutom underklassning av :class:`!Custom`, och underklasser kan lägga till godtyckliga attribut. Av båda dessa skäl kan :class:`!Custom`-objekt ingå i cykler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
