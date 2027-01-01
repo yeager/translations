@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:0362fe8884f54e7b45e112a5aac6aa1e:l:sv",
+    "source": ":c:expr:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS`",
+    "previous": ":c:expr:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS`",
+    "proposal": ":c:expr:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:add3b5e94ba0125d79a579d64ff9f23b:l:sv",
+    "source": "Extension of :ref:`METH_FASTCALL | METH_KEYWORDS <METH_FASTCALL-METH_KEYWORDS>` supporting the *defining class*, that is, the class that contains the method in question. The defining class might be a superclass of ``Py_TYPE(self)``.",
+    "previous": "Utökning av :ref:`METH_FASTCALL | METH_KEYWORDS <METH_FASTCALL-METH_KEYWORDS>` som stöder den *definierande klassen*, det vill säga den klass som innehåller metoden i fråga. Den definierande klassen kan vara en superklass av ``Py_TYPE(self)``.",
+    "proposal": "Extension of :ref:`METH_FASTCALL | METH_KEYWORDS <METH_FASTCALL-METH_KEYWORDS>` supporting the *defining class*, that is, the class that contains the method in question. The defining class might be a superclass of ``Py_TYPE(self)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:3f15b0ebc184b5b3a1ec19af8fc78e69:l:sv",
+    "source": "The method needs to be of type :c:type:`PyCMethod`, the same as for ``METH_FASTCALL | METH_KEYWORDS`` with ``defining_class`` argument added after ``self``.",
+    "previous": "Metoden måste vara av typen :c:type:`PyCMethod`, på samma sätt som för ``METH_FASTCALL | METH_KEYWORDS`` med ``defining_class`` argumentet tillagt efter ``self``.",
+    "proposal": "Metoden måste vara av typen :c:type:`PyCMethod`, på samma sätt som för ``METH_FASTCALL | METH_KEYWORDS`` med ``defining_class`` argumentet tillagt efter ``self``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:2f0d3b9609b49eabfbb9fdde8ef5de6c:l:sv",
+    "source": "Methods without parameters don't need to check whether arguments are given if they are listed with the :c:macro:`METH_NOARGS` flag.  They need to be of type :c:type:`PyCFunction`.  The first parameter is typically named *self* and will hold a reference to the module or object instance.  In all cases the second parameter will be ``NULL``.",
+    "previous": "Metoder utan parametrar behöver inte kontrollera om argument ges om de listas med flaggan :c:macro:`METH_NOARGS`.  De måste vara av typen :c:type:`PyCFunction`.  Den första parametern har vanligtvis namnet *self* och innehåller en referens till modulen eller objektinstansen.  I samtliga fall kommer den andra parametern att vara ``NULL``.",
+    "proposal": "Metoder utan parametrar behöver inte kontrollera om argument ges om de listas med flaggan :c:macro:`METH_NOARGS`.  De måste vara av typen :c:type:`PyCFunction`.  Den första parametern har vanligtvis namnet *self* och innehåller en referens till modulen eller objektinstansen.  I samtliga fall kommer den andra parametern att vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:b1b6501aa54e1f28b4055b26b9e6a5a5:l:sv",
+    "source": "The function must have 2 parameters. Since the second parameter is unused, :c:macro:`Py_UNUSED` can be used to prevent a compiler warning.",
+    "previous": "Funktionen måste ha 2 parametrar. Eftersom den andra parametern är oanvänd kan :c:macro:`Py_UNUSED` användas för att förhindra en kompilatorvarning.",
+    "proposal": "Funktionen måste ha 2 parametrar. Eftersom den andra parametern är oanvänd kan :c:macro:`Py_UNUSED` användas för att förhindra en kompilatorvarning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:9b69d786f65da6cf35a222f8fd22ebd0:l:sv",
+    "source": "Methods with a single object argument can be listed with the :c:macro:`METH_O` flag, instead of invoking :c:func:`PyArg_ParseTuple` with a ``\"O\"`` argument. They have the type :c:type:`PyCFunction`, with the *self* parameter, and a :c:expr:`PyObject*` parameter representing the single argument.",
+    "previous": "Metoder med ett enda objektargument kan listas med flaggan :c:macro:`METH_O`, istället för att anropa :c:func:`PyArg_ParseTuple` med ett ``\"O\"``\\-argument. De är av typen :c:type:`PyCFunction`, med parametern *self* och en parameter av typen :c:expr:`PyObject*` som representerar det enda argumentet.",
+    "proposal": "Metoder med ett enda objektargument kan listas med flaggan :c:macro:`METH_O`, i stället för att anropa :c:func:`PyArg_ParseTuple` med ett ``\"O\"``-argument. De är av typen :c:type:`PyCFunction`, med parametern *self* och en parameter av typen :c:expr:`PyObject*` som representerar det enda argumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:8db4a0b427142a0197f2bf3bb5527537:l:sv",
+    "source": "The method will be loaded in place of existing definitions.  Without *METH_COEXIST*, the default is to skip repeated definitions.  Since slot wrappers are loaded before the method table, the existence of a *sq_contains* slot, for example, would generate a wrapped method named :meth:`~object.__contains__` and preclude the loading of a corresponding PyCFunction with the same name.  With the flag defined, the PyCFunction will be loaded in place of the wrapper object and will co-exist with the slot.  This is helpful because calls to PyCFunctions are optimized more than wrapper object calls.",
+    "previous": "Metoden kommer att laddas i stället för befintliga definitioner.  Utan *METH_COEXIST* är standardinställningen att hoppa över upprepade definitioner.  Eftersom slot-omslag laddas före metodtabellen, skulle till exempel förekomsten av en *sq_contains* slot generera en omslagsmetod med namnet :meth:`~object.__contains__` och förhindra laddning av en motsvarande PyCFunction med samma namn.  Med flaggan definierad kommer PyCFunktionen att laddas i stället för omslutningsobjektet och kommer att samexistera med slotten.  Detta är användbart eftersom anrop till PyCFunktioner optimeras mer än anrop till omslagsobjekt.",
+    "proposal": "Metoden kommer att laddas i stället för befintliga definitioner.  Utan *METH_COEXIST* är standardinställningen att hoppa över upprepade definitioner.  Eftersom slot-omslag laddas före metodtabellen, skulle till exempel förekomsten av en *sq_contains* slot generera en omslagsmetod med namnet :meth:`~object.__contains__` och förhindra laddning av en motsvarande PyCFunction med samma namn.  Med flaggan definierad kommer PyCFunktionen att laddas i stället för omslutningsobjektet och kommer att samexistera med slotten.  Detta är användbart eftersom anrop till PyCFunktioner optimeras mer än anrop till omslagsobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:03357ae03dde74f1944dce7d31206c96:l:sv",
+    "source": "Turn *ml* into a Python :term:`callable` object. The caller must ensure that *ml* outlives the :term:`callable`. Typically, *ml* is defined as a static variable.",
+    "previous": "Gör *ml* till ett Python :term:`callable`\\-objekt. Den som anropar måste se till att *ml* överlever :term:`callable`. Vanligtvis är *ml* definierad som en statisk variabel.",
+    "proposal": "Gör *ml* till ett Python :term:`callable`-objekt. Den som anropar måste se till att *ml* överlever :term:`callable`. Vanligtvis är *ml* definierad som en statisk variabel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:d07694ff410db6f561b3045504df5aaf:l:sv",
+    "source": "The *self* parameter will be passed as the *self* argument to the C function in ``ml->ml_meth`` when invoked. *self* can be ``NULL``.",
+    "previous": "Parametern *self* kommer att skickas som argumentet *self* till C-funktionen i ``ml->ml_meth`` när den anropas. *self* kan vara ``NULL``.",
+    "proposal": "Parametern *self* kommer att skickas som argumentet *self* till C-funktionen i ``ml->ml_meth`` när den anropas. *self* kan vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:475b59214771e436c57869c175c6343c:l:sv",
+    "source": "The :term:`callable` object's ``__module__`` attribute can be set from the given *module* argument. *module* should be a Python string, which will be used as name of the module the function is defined in. If unavailable, it can be set to :const:`None` or ``NULL``.",
+    "previous": "Attributet ``__module__`` för objektet :term:`callable` kan ställas in från det givna argumentet *module*. *module* bör vara en Python-sträng, som kommer att användas som namn på den modul som funktionen definieras i. Om den inte är tillgänglig kan den sättas till :const:`None` eller ``NULL``.",
+    "proposal": "Attributet ``__module__`` för objektet :term:`callable` kan ställas in från det givna argumentet *module*. *module* bör vara en Python-sträng, som kommer att användas som namn på den modul som funktionen definieras i. Om den inte är tillgänglig kan den sättas till :const:`None` eller ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:44709a91463123880fc9c23cffc4f98e:l:sv",
+    "source": "The *cls* parameter will be passed as the *defining_class* argument to the C function. Must be set if :c:macro:`METH_METHOD` is set on ``ml->ml_flags``.",
+    "previous": "Parametern *cls* kommer att skickas som argumentet *defining_class* till C-funktionen. Måste sättas om :c:macro:`METH_METHOD` är satt på ``ml->ml_flags``.",
+    "proposal": "Parametern *cls* kommer att skickas som argumentet *defining_class* till C-funktionen. Måste sättas om :c:macro:`METH_METHOD` är satt på ``ml->ml_flags``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:dc02634f75d3de4c7c62a7e08119816f:l:sv",
+    "source": "Equivalent to ``PyCMethod_New(ml, self, module, NULL)``.",
+    "previous": "Motsvarar ``PyCMethod_New(ml, self, module, NULL)``.",
+    "proposal": "Motsvarar ``PyCMethod_New(ml, self, module, NULL)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:2ceadcd9579c79d66d246ad7eef3ebd5:l:sv",
+    "source": "Equivalent to ``PyCMethod_New(ml, self, NULL, NULL)``.",
+    "previous": "Motsvarar ``PyCMethod_New(ml, self, NULL, NULL)``.",
+    "proposal": "Motsvarar ``PyCMethod_New(ml, self, NULL, NULL)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:71e7545a4978626b2845691c403a58d7:l:sv",
+    "source": "Accessing attributes of extension types",
+    "previous": "Tillgång till attribut för tilläggstyper",
+    "proposal": "Tillgång till attribut för tilläggstyper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:8caecfb08f17e6307e632bdcdca697c6:l:sv",
+    "source": "Structure which describes an attribute of a type which corresponds to a C struct member. When defining a class, put a NULL-terminated array of these structures in the :c:member:`~PyTypeObject.tp_members` slot.",
+    "previous": "Struktur som beskriver ett attribut av en typ som motsvarar en C struct-medlem. När du definierar en klass lägger du in en NULL-terminerad array av dessa strukturer i :c:member:`~PyTypeObject.tp_members` slot.",
+    "proposal": "Struktur som beskriver ett attribut av en typ som motsvarar en C struct-medlem. När du definierar en klass lägger du in en NULL-terminerad array av dessa strukturer i :c:member:`~PyTypeObject.tp_members` slot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:f7e1ba7e24aa23e05901f738f16b785b:l:sv",
+    "source": "Its fields are, in order:",
+    "previous": "Dess fält är i tur och ordning:",
+    "proposal": "Dess fält är i tur och ordning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:678264b1ef754b17e86c9de2c9de597e:l:sv",
+    "source": "Name of the member. A NULL value marks the end of a ``PyMemberDef[]`` array.",
+    "previous": "Namnet på medlemmen. Ett NULL-värde markerar slutet på en ``PyMemberDef[]``\\-array.",
+    "proposal": "Namnet på medlemmen. Ett NULL-värde markerar slutet på en ``PyMemberDef[]``-array.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:830fc929d6d20fbdd3f362251535cec9:l:sv",
+    "source": "The string should be static, no copy is made of it.",
+    "previous": "Strängen ska vara statisk, ingen kopia görs av den.",
+    "proposal": "Strängen ska vara statisk, ingen kopia görs av den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:440db79663ff9d9156269abd9ac4fda9:l:sv",
+    "source": "The type of the member in the C struct. See :ref:`PyMemberDef-types` for the possible values.",
+    "previous": "Typen av medlemmen i C-strukturen. Se :ref:`PyMemberDef-types` för de möjliga värdena.",
+    "proposal": "Typen av medlemmen i C-strukturen. Se :ref:`PyMemberDef-types` för de möjliga värdena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:32c217d206f56641c6648cc2aba8c71d:l:sv",
+    "source": "Zero or more of the :ref:`PyMemberDef-flags`, combined using bitwise OR.",
+    "previous": "Noll eller flera av :ref:`PyMemberDef-flags`, kombinerade med bitvis OR.",
+    "proposal": "Noll eller flera av :ref:`PyMemberDef-flags`, kombinerade med bitvis OR.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

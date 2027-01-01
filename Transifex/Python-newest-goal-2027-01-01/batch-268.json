@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:fba1e2d96dcb68236f5fff88b2a08356:l:sv",
+    "source": "The docstring, or NULL. The string should be static, no copy is made of it. Typically, it is defined using :c:macro:`PyDoc_STR`.",
+    "previous": "Dokumentsträngen, eller NULL. Strängen ska vara statisk, ingen kopia görs av den. Vanligtvis definieras den med hjälp av :c:macro:`PyDoc_STR`.",
+    "proposal": "Dokumentsträngen, eller NULL. Strängen ska vara statisk. Ingen kopia görs av den. Vanligtvis definieras den med hjälp av :c:macro:`PyDoc_STR`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:6d432a52304970241caf263a043ca5dd:l:sv",
+    "source": "By default (when :c:member:`~PyMemberDef.flags` is ``0``), members allow both read and write access. Use the :c:macro:`Py_READONLY` flag for read-only access. Certain types, like :c:macro:`Py_T_STRING`, imply :c:macro:`Py_READONLY`. Only :c:macro:`Py_T_OBJECT_EX` (and legacy :c:macro:`T_OBJECT`) members can be deleted.",
+    "previous": "Som standard (när :c:member:`~PyMemberDef.flags` är ``0``) tillåter medlemmar både läs- och skrivåtkomst. Använd flaggan :c:macro:`Py_READONLY` för skrivskyddad åtkomst. Vissa typer, som :c:macro:`Py_T_STRING`, innebär :c:macro:`Py_READONLY`. Endast :c:macro:`Py_T_OBJECT_EX` (och äldre :c:macro:`T_OBJECT`) medlemmar kan tas bort.",
+    "proposal": "Som standard (när :c:member:`~PyMemberDef.flags` är ``0``) tillåter medlemmar både läs- och skrivåtkomst. Använd flaggan :c:macro:`Py_READONLY` för skrivskyddad åtkomst. Vissa typer, som :c:macro:`Py_T_STRING`, innebär :c:macro:`Py_READONLY`. Endast :c:macro:`Py_T_OBJECT_EX` (och äldre :c:macro:`T_OBJECT`) medlemmar kan tas bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:2585434482650d3b8c787b682ab2860d:l:sv",
+    "source": "For heap-allocated types (created using :c:func:`PyType_FromSpec` or similar), ``PyMemberDef`` may contain a definition for the special member ``\"__vectorcalloffset__\"``, corresponding to :c:member:`~PyTypeObject.tp_vectorcall_offset` in type objects. This member must be defined with ``Py_T_PYSSIZET``, and either ``Py_READONLY`` or ``Py_READONLY | Py_RELATIVE_OFFSET``. For example::",
+    "previous": "För heap-allokerade typer (skapade med :c:func:`PyType_FromSpec` eller liknande) kan ``PyMemberDef`` innehålla en definition för den speciella medlemmen ``\"__vectorcalloffset__\"``, motsvarande :c:member:`~PyTypeObject.tp_vectorcall_offset` i typobjekt. Denna medlem måste definieras med ``Py_T_PYSSIZET``, och antingen ``Py_READONLY`` eller ``Py_READONLY | Py_RELATIVE_OFFSET``. Till exempel::",
+    "proposal": "För heap-allokerade typer (skapade med :c:func:`PyType_FromSpec` eller liknande) kan ``PyMemberDef`` innehålla en definition för den speciella medlemmen ``\"__vectorcalloffset__\"``, motsvarande :c:member:`~PyTypeObject.tp_vectorcall_offset` i typobjekt. Denna medlem måste definieras med ``Py_T_PYSSIZET``, och antingen ``Py_READONLY`` eller ``Py_READONLY | Py_RELATIVE_OFFSET``. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:0ffc372eda78ace4e837ef1f4b444c85:l:sv",
+    "source": "static PyMemberDef spam_type_members[] = {\n    {\"__vectorcalloffset__\", Py_T_PYSSIZET,\n     offsetof(Spam_object, vectorcall), Py_READONLY},\n    {NULL}  /* Sentinel */\n};",
+    "previous": "static PyMemberDef spam_type_members[] = {\n    {\"__vectorcalloffset__\", Py_T_PYSSIZET,\n     offsetof(Spam_object, vectorcall), Py_READONLY},\n    {NULL}  /* Sentinel */\n};",
+    "proposal": "static PyMemberDef spam_type_members[] = {\n    {\"__vectorcalloffset__\", Py_T_PYSSIZET,\n     offsetof(Spam_object, vectorcall), Py_READONLY},\n    {NULL}  /* Sentinel */\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:79113f10a41b3fb944a82e17243fcfeb:l:sv",
+    "source": "(You may need to ``#include <stddef.h>`` for :c:func:`!offsetof`.)",
+    "previous": "(Du kan behöva ``#include <stddef.h>`` för :c:func:`!offsetof`.)",
+    "proposal": "(Du kan behöva ``#include <stddef.h>`` för :c:func:`!offsetof`.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:26b17e747070fd1e1e86cca081a9b62c:l:sv",
+    "source": "The legacy offsets :c:member:`~PyTypeObject.tp_dictoffset` and :c:member:`~PyTypeObject.tp_weaklistoffset` can be defined similarly using ``\"__dictoffset__\"`` and ``\"__weaklistoffset__\"`` members, but extensions are strongly encouraged to use :c:macro:`Py_TPFLAGS_MANAGED_DICT` and :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` instead.",
+    "previous": "De äldre offseten :c:member:`~PyTypeObject.tp_dictoffset` och :c:member:`~PyTypeObject.tp_weaklistoffset` kan definieras på liknande sätt med hjälp av medlemmarna ``\"__dictoffset__\"`` och ``\"__weaklistoffset__\"``, men tillägg uppmuntras starkt att använda :c:macro:`Py_TPFLAGS_MANAGED_DICT` och :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` istället.",
+    "proposal": "De äldre offseten :c:member:`~PyTypeObject.tp_dictoffset` och :c:member:`~PyTypeObject.tp_weaklistoffset` kan definieras på liknande sätt med hjälp av medlemmarna ``\"__dictoffset__\"`` och ``\"__weaklistoffset__\"``, men de som skriver tillägg uppmuntras starkt att använda :c:macro:`Py_TPFLAGS_MANAGED_DICT` och :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:777ce34e47f42ab98606b631cdaa6f4f:l:sv",
+    "source": "``PyMemberDef`` is always available. Previously, it required including ``\"structmember.h\"``.",
+    "previous": "``PyMemberDef`` är alltid tillgänglig. Tidigare krävdes det att man inkluderade ``\"structmember.h\"``.",
+    "proposal": "``PyMemberDef`` är alltid tillgängligt. Tidigare krävdes det att man inkluderade ``\"structmember.h\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:31d8bda995f75bb89c16b247eb2c7f7e:l:sv",
+    "source": ":c:macro:`Py_RELATIVE_OFFSET` is now allowed for ``\"__vectorcalloffset__\"``, ``\"__dictoffset__\"`` and ``\"__weaklistoffset__\"``.",
+    "previous": ":c:macro:`Py_RELATIVE_OFFSET` är nu tillåtet för ``\"__vectorcalloffset__\"``, ``\"__dictoffset__\"`` och ``\"__weaklistoffset__\"``.",
+    "proposal": ":c:macro:`Py_RELATIVE_OFFSET` är nu tillåtet för ``\"__vectorcalloffset__\"``, ``\"__dictoffset__\"`` och ``\"__weaklistoffset__\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:2eeb0b94e11aa992d8ce7977db9e75be:l:sv",
+    "source": "Get an attribute belonging to the object at address *obj_addr*.  The attribute is described by ``PyMemberDef`` *m*.  Returns ``NULL`` on error.",
+    "previous": "Hämtar ett attribut som tillhör objektet på adressen *obj_addr*.  Attributet beskrivs av ``PyMemberDef`` *m*.  Returnerar ``NULL`` vid fel.",
+    "proposal": "Hämtar ett attribut som tillhör objektet på adressen *obj_addr*.  Attributet beskrivs av ``PyMemberDef`` *m*.  Returnerar ``NULL`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:8e53e951484a9081435f73ed97bfb2fd:l:sv",
+    "source": "``PyMember_GetOne`` is always available. Previously, it required including ``\"structmember.h\"``.",
+    "previous": "``PyMember_GetOne`` är alltid tillgänglig. Tidigare krävdes det att man inkluderade ``\"structmember.h\"``.",
+    "proposal": "``PyMember_GetOne`` är alltid tillgängligt. Tidigare krävdes det att man inkluderade ``\"structmember.h\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:5a6cfdc4da29c843fc950b5d630121c1:l:sv",
+    "source": "Set an attribute belonging to the object at address *obj_addr* to object *o*. The attribute to set is described by ``PyMemberDef`` *m*.  Returns ``0`` if successful and a negative value on failure.",
+    "previous": "Ställ in ett attribut som tillhör objektet på adressen *obj_addr* till objektet *o*. Attributet som ska ställas in beskrivs av ``PyMemberDef`` *m*.  Returnerar ``0`` om det lyckas och ett negativt värde om det misslyckas.",
+    "proposal": "Ställ in ett attribut som tillhör objektet på adressen *obj_addr* till objektet *o*. Attributet som ska ställas in beskrivs av ``PyMemberDef`` *m*.  Returnerar ``0`` om det lyckas och ett negativt värde om det misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:b1459fa4fcbe71a75c68d6cf8adb3c62:l:sv",
+    "source": "``PyMember_SetOne`` is always available. Previously, it required including ``\"structmember.h\"``.",
+    "previous": "``PyMember_SetOne`` är alltid tillgänglig. Tidigare krävdes det att man inkluderade ``\"structmember.h\"``.",
+    "proposal": "``PyMember_SetOne`` är alltid tillgängligt. Tidigare krävdes det att man inkluderade ``\"structmember.h\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:530438f939f42783603dba46fe23bbab:l:sv",
+    "source": "Member flags",
+    "previous": "Flaggor för medlemmar",
+    "proposal": "Flaggor för medlemmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:9c124437839b20547c05f61bff3da099:l:sv",
+    "source": "The following flags can be used with :c:member:`PyMemberDef.flags`:",
+    "previous": "Följande flaggor kan användas med :c:member:`PyMemberDef.flags`:",
+    "proposal": "Följande flaggor kan användas med :c:member:`PyMemberDef.flags`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:ed84a18316344ca00be326119ef71d7e:l:sv",
+    "source": "Not writable.",
+    "previous": "Ej skrivbar.",
+    "proposal": "Inte skrivbar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:e7bcf906e676928bf76aca5f33604722:l:sv",
+    "source": "Emit an ``object.__getattr__`` :ref:`audit event <audit-events>` before reading.",
+    "previous": "Skicka en ``object.__getattr__`` :ref:`audit event <audit-events>` före läsning.",
+    "proposal": "Utlös en ``object.__getattr__`` :ref:`granskningshändelse <audit-events> <audit-events>` före läsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:b6e895857b059a09460333126bfb749a:l:sv",
+    "source": "Indicates that the :c:member:`~PyMemberDef.offset` of this ``PyMemberDef`` entry indicates an offset from the subclass-specific data, rather than from ``PyObject``.",
+    "previous": "Indikerar att :c:member:`~PyMemberDef.offset` i denna ``PyMemberDef`` -post anger en förskjutning från den underklassspecifika datan, snarare än från ``PyObject``.",
+    "proposal": "Indikerar att :c:member:`~PyMemberDef.offset` i denna ``PyMemberDef``-post anger en förskjutning från den underklassspecifika datan, snarare än från ``PyObject``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:e796247013500c3abd4f1acbcd297e8f:l:sv",
+    "source": "The :c:macro:`!RESTRICTED`, :c:macro:`!READ_RESTRICTED` and :c:macro:`!WRITE_RESTRICTED` macros available with ``#include \"structmember.h\"`` are deprecated. :c:macro:`!READ_RESTRICTED` and :c:macro:`!RESTRICTED` are equivalent to :c:macro:`Py_AUDIT_READ`; :c:macro:`!WRITE_RESTRICTED` does nothing.",
+    "previous": "Makron :c:macro:`!RESTRICTED`, :c:macro:`!READ_RESTRICTED` och :c:macro:`!WRITE_RESTRICTED` som är tillgängliga med ``#include \"structmember.h\"`` är föråldrade. :c:macro:`!READ_RESTRICTED` och :c:macro:`!RESTRICTED` är likvärdiga med :c:macro:`Py_AUDIT_READ`; :c:macro:`!WRITE_RESTRICTED` gör ingenting.",
+    "proposal": "Makron :c:macro:`!RESTRICTED`, :c:macro:`!READ_RESTRICTED` och :c:macro:`!WRITE_RESTRICTED` som är tillgängliga med ``#include \"structmember.h\"`` är föråldrade. :c:macro:`!READ_RESTRICTED` och :c:macro:`!RESTRICTED` är likvärdiga med :c:macro:`Py_AUDIT_READ`. :c:macro:`!WRITE_RESTRICTED` gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:24e4e3c0b82585159ee14d845d7c5530:l:sv",
+    "source": "Member types",
+    "previous": "Typer av medlemmar",
+    "proposal": "Typer av medlemmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:2e4487ab08f3368cfc0d2d73578f788a:l:sv",
+    "source": ":c:member:`PyMemberDef.type` can be one of the following macros corresponding to various C types. When the member is accessed in Python, it will be converted to the equivalent Python type. When it is set from Python, it will be converted back to the C type. If that is not possible, an exception such as :exc:`TypeError` or :exc:`ValueError` is raised.",
+    "previous": ":c:member:`PyMemberDef.type` kan vara ett av följande makron som motsvarar olika C-typer. När medlemmen används i Python konverteras den till motsvarande Python-typ. När den sätts från Python konverteras den tillbaka till C-typen. Om det inte är möjligt, kommer ett undantag som :exc:`TypeError` eller :exc:`ValueError` att uppstå.",
+    "proposal": ":c:member:`PyMemberDef.type` kan vara ett av följande makron som motsvarar olika C-typer. När medlemmen används i Python konverteras den till motsvarande Python-typ. När den sätts från Python konverteras den tillbaka till C-typen. Om det inte är möjligt, kommer ett undantag som :exc:`TypeError` eller :exc:`ValueError` att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:92f89c37c8e2b46e77c61e73cbb0cc16:l:sv",
+    "source": "The \"main\" interpreter is the first one created when the runtime initializes. It is usually the only Python interpreter in a process.  Unlike sub-interpreters, the main interpreter has unique process-global responsibilities like signal handling.  It is also responsible for execution during runtime initialization and is usually the active interpreter during runtime finalization.  The :c:func:`PyInterpreterState_Main` function returns a pointer to its state.",
+    "previous": "Tolken \"main\" är den första som skapas när runtime initialiseras. Det är vanligtvis den enda Python-tolken i en process.  Till skillnad från undertolkare har huvudtolkaren unika processglobala ansvarsområden som signalhantering.  Den är också ansvarig för exekvering under initiering av körtiden och är vanligtvis den aktiva tolken under slutförande av körtiden.  Funktionen :c:func:`PyInterpreterState_Main` returnerar en pekare till dess tillstånd.",
+    "proposal": "Tolken \"main\" är den första som skapas när körtiden initialiseras. Det är vanligtvis den enda Python-tolken i en process.  Till skillnad från undertolkare har huvudtolken unika processglobala ansvarsområden som signalhantering.  Den är också ansvarig för exekvering under initiering av körtiden och är vanligtvis den aktiva tolken under slutförande av körtiden.  Funktionen :c:func:`PyInterpreterState_Main` returnerar en pekare till dess tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:6ae8285d66ea1ddbd048fd4aec4331b6:l:sv",
+    "source": "You can switch between sub-interpreters using the :c:func:`PyThreadState_Swap` function. You can create and destroy them using the following functions:",
+    "previous": "Du kan växla mellan undertolkare med hjälp av funktionen :c:func:`PyThreadState_Swap`. Du kan skapa och förstöra dem med hjälp av följande funktioner:",
+    "proposal": "Du kan växla mellan undertolkare med hjälp av funktionen :c:func:`PyThreadState_Swap`. Du kan skapa och förstöra dem med hjälp av följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:327b6abaf771bd20f0f11bd66edb47ec:l:sv",
+    "source": "Structure containing most parameters to configure a sub-interpreter. Its values are used only in :c:func:`Py_NewInterpreterFromConfig` and never modified by the runtime.",
+    "previous": "Struktur som innehåller de flesta parametrar för att konfigurera en sub-tolk. Dess värden används endast i :c:func:`Py_NewInterpreterFromConfig` och ändras aldrig av körtiden.",
+    "proposal": "Struktur som innehåller de flesta parametrar för att konfigurera en undertolk. Dess värden används endast i :c:func:`Py_NewInterpreterFromConfig` och ändras aldrig av körtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:ed91762546e0fe677b6767c4cb2a7588:l:sv",
+    "source": "Structure fields:",
+    "previous": "Strukturfält:",
+    "proposal": "Strukturfält:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:7650a86aa5e32385cfb97449fcfb867e:l:sv",
+    "source": "If this is ``0`` then the sub-interpreter will use its own \"object\" allocator state. Otherwise it will use (share) the main interpreter's.",
+    "previous": "Om detta är ``0`` kommer undertolken att använda sitt eget \"objekt\"-allokeringstillstånd. Annars kommer den att använda (dela) huvudtolkens.",
+    "proposal": "Om detta är ``0`` kommer undertolken att använda sitt eget \"objekt\"-allokeringstillstånd. Annars kommer den att använda (dela) huvudtolkens.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:0bd9cbeefa319f57db012e408796c2ff:l:sv",
+    "source": "If this is ``0`` then :c:member:`~PyInterpreterConfig.check_multi_interp_extensions` must be ``1`` (non-zero). If this is ``1`` then :c:member:`~PyInterpreterConfig.gil` must not be :c:macro:`PyInterpreterConfig_OWN_GIL`.",
+    "previous": "Om detta är ``0`` så måste :c:member:`~PyInterpreterConfig.check_multi_interp_extensions` vara ``1`` (icke-noll). Om detta är ``1`` så får inte :c:member:`~PyInterpreterConfig.gil` vara :c:macro:`PyInterpreterConfig_OWN_GIL`.",
+    "proposal": "Om detta är ``0`` så måste :c:member:`~PyInterpreterConfig.check_multi_interp_extensions` vara ``1`` (icke-noll). Om detta är ``1`` så får inte :c:member:`~PyInterpreterConfig.gil` vara :c:macro:`PyInterpreterConfig_OWN_GIL`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:6eb65ef7f94cf4c47e295561a5392589:l:sv",
+    "source": "If this is ``0`` then the runtime will not support forking the process in any thread where the sub-interpreter is currently active. Otherwise fork is unrestricted.",
+    "previous": "Om detta är ``0`` kommer körtiden inte att stödja forking av processen i någon tråd där undertolken för närvarande är aktiv. Annars är fork obegränsad.",
+    "proposal": "Om detta är ``0`` kommer körtiden inte att stödja att processen förgrenas i någon tråd där undertolken för närvarande är aktiv. Annars är fork obegränsad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:48e4445550df7a7a5145e42ef3efda73:l:sv",
+    "source": "Note that the :mod:`subprocess` module still works when fork is disallowed.",
+    "previous": "Observera att modulen :mod:`subprocess` fortfarande fungerar när fork inte är tillåtet.",
+    "proposal": "Observera att modulen :mod:`subprocess` fortfarande fungerar när fork inte är tillåtet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:08b98696b6a7b1c62bf9b098f05bc493:l:sv",
+    "source": "If this is ``0`` then the runtime will not support replacing the current process via exec (e.g. :func:`os.execv`) in any thread where the sub-interpreter is currently active. Otherwise exec is unrestricted.",
+    "previous": "Om detta är ``0`` kommer körtiden inte att stödja ersättning av den aktuella processen via exec (t.ex. :func:`os.execv`) i någon tråd där undertolken för närvarande är aktiv. Annars är exec obegränsat.",
+    "proposal": "Om detta är ``0`` kommer körtiden inte att stödja ersättning av den aktuella processen via exec (t.ex. :func:`os.execv`) i någon tråd där undertolken för närvarande är aktiv. Annars är exec obegränsat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:48b0040566939eb3c47c034c74aa2b38:l:sv",
+    "source": "Note that the :mod:`subprocess` module still works when exec is disallowed.",
+    "previous": "Observera att modulen :mod:`subprocess` fortfarande fungerar när exec inte är tillåtet.",
+    "proposal": "Observera att modulen :mod:`subprocess` fortfarande fungerar när exec inte är tillåtet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:a50b51aa3e09cd5e6d5e75be74523a83:l:sv",
+    "source": "If this is ``0`` then the sub-interpreter's :mod:`threading` module won't create threads. Otherwise threads are allowed.",
+    "previous": "Om detta är ``0`` så kommer undertolkarens modul :mod:`threading` inte att skapa trådar. Annars är trådar tillåtna.",
+    "proposal": "Om detta är ``0`` så kommer undertolkens modul :mod:`threading` inte att skapa trådar. Annars är trådar tillåtna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:381d56cf37949f8d14e8d47642f9129f:l:sv",
+    "source": "If this is ``0`` then the sub-interpreter's :mod:`threading` module won't create daemon threads. Otherwise daemon threads are allowed (as long as :c:member:`~PyInterpreterConfig.allow_threads` is non-zero).",
+    "previous": "Om detta är ``0`` så kommer inte undertolkarens modul :mod:`threading` att skapa daemon-trådar. Annars är daemon-trådar tillåtna (så länge som :c:member:`~PyInterpreterConfig.allow_threads` är icke-noll).",
+    "proposal": "Om detta är ``0`` så kommer inte undertolkens modul :mod:`threading` att skapa demontrådar. Annars är demontrådar tillåtna (så länge som :c:member:`~PyInterpreterConfig.allow_threads` är icke-noll).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:864ecca1e653bcd8ce40ef131fd70d40:l:sv",
+    "source": "If this is ``0`` then all extension modules may be imported, including legacy (single-phase init) modules, in any thread where the sub-interpreter is currently active. Otherwise only multi-phase init extension modules (see :pep:`489`) may be imported. (Also see :c:macro:`Py_mod_multiple_interpreters`.)",
+    "previous": "Om detta är ``0`` så kan alla tilläggsmoduler importeras, inklusive äldre moduler (enfasig init), i alla trådar där undertolkaren för närvarande är aktiv. Annars får endast tilläggsmoduler för flerfasig init (se :pep:`489`) importeras. (Se även :c:macro:`Py_mod_multiple_interpreters`.)",
+    "proposal": "Om detta är ``0`` så kan alla tilläggsmoduler importeras, inklusive äldre moduler (enfasig initialisering), i alla trådar där undertolken för närvarande är aktiv. Annars får endast tilläggsmoduler för flerfasig initialisering (se :pep:`489`) importeras. (Se även :c:macro:`Py_mod_multiple_interpreters`.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:43b8b1d3e7a799fbac63bcfce4f945cc:l:sv",
+    "source": "This must be ``1`` (non-zero) if :c:member:`~PyInterpreterConfig.use_main_obmalloc` is ``0``.",
+    "previous": "Detta måste vara ``1`` (icke-noll) om :c:member:`~PyInterpreterConfig.use_main_obmalloc` är ``0``.",
+    "proposal": "Detta måste vara ``1`` (icke-noll) om :c:member:`~PyInterpreterConfig.use_main_obmalloc` är ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:75a9c0e541e6ad518deadabda7d26445:l:sv",
+    "source": "Use the default selection (:c:macro:`PyInterpreterConfig_SHARED_GIL`).",
+    "previous": "Använd standardvalet (:c:macro:`PyInterpreterConfig_SHARED_GIL`).",
+    "proposal": "Använd standardvalet (:c:macro:`PyInterpreterConfig_SHARED_GIL`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:35896ebfd5e3f66bb9984695c408290e:l:sv",
+    "source": "Use (share) the main interpreter's GIL.",
+    "previous": "Använd (dela) huvudtolkens GIL.",
+    "proposal": "Använd (dela) huvudtolkens GIL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:4629ee5d6a397ce42841ae2d93e5e7cc:l:sv",
+    "source": "Use the sub-interpreter's own GIL.",
+    "previous": "Använd undertolkarens egen GIL.",
+    "proposal": "Använd undertolkens egen GIL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:2459030a9495714f00be0abf3600b895:l:sv",
+    "source": "If this is :c:macro:`PyInterpreterConfig_OWN_GIL` then :c:member:`PyInterpreterConfig.use_main_obmalloc` must be ``0``.",
+    "previous": "Om detta är :c:macro:`PyInterpreterConfig_OWN_GIL` så måste :c:member:`PyInterpreterConfig.use_main_obmalloc` vara ``0``.",
+    "proposal": "Om detta är :c:macro:`PyInterpreterConfig_OWN_GIL` så måste :c:member:`PyInterpreterConfig.use_main_obmalloc` vara ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:7a2343dffd714c6b869587ff21fbb3ab:l:sv",
+    "source": "Create a new sub-interpreter.  This is an (almost) totally separate environment for the execution of Python code.  In particular, the new interpreter has separate, independent versions of all imported modules, including the fundamental modules :mod:`builtins`, :mod:`__main__` and :mod:`sys`.  The table of loaded modules (``sys.modules``) and the module search path (``sys.path``) are also separate.  The new environment has no ``sys.argv`` variable.  It has new standard I/O stream file objects ``sys.stdin``, ``sys.stdout`` and ``sys.stderr`` (however these refer to the same underlying file descriptors).",
+    "previous": "Skapa en ny subinterpreter.  Detta är en (nästan) helt separat miljö för exekvering av Python-kod.  I synnerhet har den nya tolken separata, oberoende versioner av alla importerade moduler, inklusive de grundläggande modulerna :mod:`builtins`, :mod:`__main__` och :mod:`sys`.  Tabellen över inlästa moduler (``sys.modules``) och sökvägen för moduler (``sys.path``) är också separata.  Den nya miljön har ingen variabel ``sys.argv``.  Den har nya standard I/O-strömfilobjekt ``sys.stdin``, ``sys.stdout`` och ``sys.stderr`` (dessa hänvisar dock till samma underliggande filbeskrivare).",
+    "proposal": "Skapa en ny undertolk.  Detta är en (nästan) helt separat miljö för exekvering av Python-kod.  I synnerhet har den nya tolken separata, oberoende versioner av alla importerade moduler, inklusive de grundläggande modulerna :mod:`builtins`, :mod:`__main__` och :mod:`sys`.  Tabellen över inlästa moduler (``sys.modules``) och sökvägen för moduler (``sys.path``) är också separata.  Den nya miljön har ingen variabel ``sys.argv``.  Den har nya filobjekt för standardströmmarna ``sys.stdin``, ``sys.stdout`` och ``sys.stderr`` (dessa hänvisar dock till samma underliggande filbeskrivare).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:164258fa722bfbfa58c51ee4af7855ce:l:sv",
+    "source": "Upon success, *tstate_p* will be set to the first :term:`thread state` created in the new sub-interpreter.  This thread state is :term:`attached <attached thread state>`. Note that no actual thread is created; see the discussion of thread states below.  If creation of the new interpreter is unsuccessful, *tstate_p* is set to ``NULL``; no exception is set since the exception state is stored in the :term:`attached thread state`, which might not exist.",
+    "previous": "Vid framgång kommer *tstate_p* att sättas till det första :term:`thread state` som skapats i den nya sub-interpretern.  Detta trådtillstånd är :term:`attached <attached thread state>`. Observera att ingen egentlig tråd skapas; se diskussionen om trådtillstånd nedan.  Om skapandet av den nya tolken misslyckas, sätts *tstate_p* till ``NULL``; inget undantag sätts eftersom undantagstillståndet lagras i :term:`attached thread state`, som kanske inte existerar.",
+    "proposal": "Vid framgång kommer *tstate_p* att sättas till det första :term:`trådtillstånd <thread state>` som skapats i den nya sub-interpretern.  Detta trådtillstånd är :term:`attached <attached thread state>`. Observera att ingen egentlig tråd skapas; se diskussionen om trådtillstånd nedan.  Om skapandet av den nya tolken misslyckas, sätts *tstate_p* till ``NULL``. Inget undantag sätts eftersom undantagstillståndet lagras i :term:`attached thread state`, som kanske inte existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
