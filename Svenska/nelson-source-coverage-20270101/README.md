@@ -43,3 +43,5 @@ The property review revised 59 messages using egenskap for software properties a
 The file access review revised 20 messages, including read-only status, browser rendering and literal option names. See file-access-review.json. Semantic review remains incomplete.
 
 The cell-array review revised 14 messages, preserving option names and using cellmatris consistently. See cell-array-review.json. Semantic review remains incomplete.
+
+The timetable and variable-name review revised 15 messages, correcting nonempty and preserving technical identifiers. See timetable-review.json. Semantic review remains incomplete.

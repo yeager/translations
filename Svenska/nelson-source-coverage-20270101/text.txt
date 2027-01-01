@@ -1455,7 +1455,7 @@ Funktionen input får inte anropas från evalc.
 Ange antingen händelselängder eller händelseändringar men inte båda.
 Ange antingen %s eller en händelse %s-variabel.
 %s måste antingen vara en skalär eller en vektor med samma antal element som höjden av den första ingången.
-"%s" namnvärdepar stöds endast när den första ingången är en tidsplan.
+Namn–värdeparet '%s' stöds endast när det första indataargumentet är en tidtabell.
 Event slutar variabel måste vara samma datatyp som händelsetabellens radtider.
 Ogiltigt argumentnamn "%s". Namnet måste vara "EventLabels", "EventLabelsVariable", "EventLengths", "EventLengthsVariable", "EventEnds" eller "EventEndsVariable".
 Event slutar variabel måste vara en datumtid eller varaktighet kolumn vektor.
@@ -1482,7 +1482,7 @@ Kan inte öppna exempel galleri.
 %s får inte vara NaN.
 %s måste vara noll.
 %s måste tillfredsställa den begärda monotoniciteten.
-%s måste vara oundvikligt.
+%s får inte vara tomt.
 %s måste tillfredsställa den begärda monotoniciteten.
 %s måste vara icke-negativ.
 %s måste vara icke-positiv.
@@ -1809,7 +1809,7 @@ Objektet tillhör en annan figur.
 Knappar måste vara en teckenvektor, en strängarray eller en cellarray med teckenvektorer.
 Triangelanslutning måste ha tre kolumner.
 Ogiltigt typnamn för grafikobjekt: %s
-Variabla namn måste vara teckenvektorer eller strängar.
+Variabelnamn måste vara teckenvektorer eller strängar.
 Volymdata måste vara en numerisk 3-D-array.
 Ogiltig konvertering av handtag för webbgrafik.
 En enda zoomfaktor förväntas.
@@ -2757,7 +2757,7 @@ Tabellvariabler måste vara kolumnvektorer.
 "ProminenceWindow" -värdet måste vara numeriskt om "SamplePoints" -värdena är numeriska.
 Värdet för "ProminenceWindow" måste vara en positiv skalär eller en tvåelementvektor av icke-negativa skalärer.
 "ProminenceWindow" -värdet måste vara en varaktighet om "SamplePoints" -värdena är datum eller varaktigheter.
-"ProminenceWindow" -värdet måste vara en varaktighet när det första indataargumentet är en tidsplan.
+Värdet för 'ProminenceWindow' måste vara av typen duration när det första indataargumentet är en tidtabell.
 "SamplePoints" värde måste vara verkligt.
 "SamplePoints" -värde innehåller dubbletter.
 Värdet för 'SamplePoints' måste vara en vektor av typen double, single, duration eller datetime.
@@ -2767,7 +2767,7 @@ Provpunkternas vektorlängd måste vara %d, samma som storleken på indata i den
 "SamplePoints" parameter som inte stöds när första argumentet är en tidtabell.
 Värdet för "MinSeparation" måste vara en numerisk skalär om "SamplePoints" -värden är numeriska.
 "MinSeparation" -värdet måste vara en varaktighetsskalare om "SamplePoints" -värdena är datum eller varaktigheter.
-"MinSeparation" -värdet måste vara en varaktighetsskala när det första indataargumentet är en tidsplan.
+Värdet för 'MinSeparation' måste vara en skalär av typen duration när det första indataargumentet är en tidtabell.
 Sparse input argument stöds inte.
 int64 och uint64 värden ovanför flintmax kan inte jämföras exakt.
 AbsoluteTolerance måste vara ett ändligt, reellt och icke-negativt värde av typen double eller single.
@@ -3776,7 +3776,7 @@ Fastigheten SolverOptions kan inte ändras när fastigheten Solver är "%s". St�
 %s måste vara numeriskt eller funktionshandtag.
 %s har ett ogiltigt värde.
 %s: ändligt icke-negativt numeriskt värde som förväntas.
-%s: oundviklig tolerans förväntas.
+%s: En tolerans som inte är tom förväntas.
 %s måste vara 'on' eller 'off'.
 %s stop flagga måste vara en skalär numerisk eller logiskt värde.
 JPattern matrix har oförenlig storlek.
@@ -4037,7 +4037,7 @@ Tröskelvärdet måste vara ett skalärt numeriskt värde mellan 0 och 1.
 Ogiltigt backgroundPool-handtag.
 Namnvärdesargument måste paras ihop.
 OutputType måste vara "tabell" eller "timetable".
-Row gånger krävs för att skapa en tidtabell.
+Radtider krävs för att skapa en tidtabell.
 Alternativet för parquetread stöds inte.
 Alternativet för parquetwrite stöds inte.
 Ogiltigt alternativ för isonormals.
@@ -4227,13 +4227,13 @@ Okänd parameter "%s".
 Ett OutputType-namn förväntades.
 Typen stöds inte.
 RegisteredNamespaces måste innehålla prefix och URL-par.
-tidtabellen returnerade ett ogiltigt resultat.
+Funktionen timetable returnerade ett ogiltigt resultat.
 %s måste vara datum eller varaktighet.
 %s måste vara en skalär av typen duration.
 %s måste matcha antalet rader.
 Kan inte upptäcka tidtabellens radtider.
 TimeVariable hittades inte.
-tidtabellfunktion som inte hittats.
+Funktionen timetable hittades inte.
 Curvature måste vara en skalär eller en 1 × 2-vektor av typen double med värden i intervallet [0, 1].
 A och B måste vara numeriska matriser med fyra kolumner.
 NFlow.internal.reduceDescriptor: A måste vara fyrkantig.
@@ -4526,7 +4526,7 @@ Parametern 'Sheet' stöds inte för FileType 'text'.
 Egenskapsnamnet stöds inte.
 QuoteStrings stöds inte.
 Variabelt index ur räckvidd.
-Variabelt urval måste vara variabla namn eller index.
+Variabelurvalet måste anges med variabelnamn eller index.
 För få indataargument.
 Okänt variabelalternativ '%s'.
 Okänt variabelnamn '%s'.
@@ -4539,7 +4539,7 @@ Tidsvärdet måste vara skalärt.
 Typen stöds inte.
 Kan inte tolka numeriskt värde på rad %d, kolumn %d.
 Ogiltigt namnvärde argumentnamn.
-Valda variabla namn måste vara variabla namn.
+De valda namnen måste vara variabelnamn.
 Filändelsen känns inte igen.
 Värdeklass som inte finns: %s
 Det går inte att konvertera en kolumn till den deklarerade typen.
@@ -5318,17 +5318,17 @@ Input måste vara ett tidsserieobjekt.
 Förväntat: numeriskt eller logiskt värde.
 Annan operand måste vara numerisk eller logisk.
 Parameter namn måste vara en teckenvektor eller strängskalär.
-%s måste vara en tidsplan.
+%s måste vara en tidtabell.
 Värdet måste ha en av dessa typer: "tabell", "timetable".
 VariableNamesSource måste innehålla text.
 X måste vara en tvådimensionell matris.
 Egenskapstypen måste vara 'table' eller 'variable'.
 Storlek måste vara en två-element numerisk vektor.
 Typ måste vara "full", "vänster" eller "rätt".
-Nya variabla namn måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer.
+Nya variabelnamn måste anges som en teckenvektor, en strängarray eller en cellmatris med teckenvektorer.
 Högerstabila nyckelvärden måste täcka alla vänsterstabila nyckelvärden.
 Operationen kombinerar definierade och odefinierade enheter för tabellvariabler.
-Ange det nya variabla namnet som en sträng eller en teckenvektor.
+Ange det nya variabelnamnet som en sträng eller en teckenvektor.
 Namnet "%s" hittades inte i tabellen.
 Namnvärdet argument förväntas.
 Namnvärdesargument måste följas av ett värde.
@@ -5648,7 +5648,7 @@ Alla tidtabeller måste ha samma radtider.
 Text kan inte välja rader av en tidtabell med numeriska radtider: använd etiketter.
 TimeStep måste vara en skalär av typen duration, double eller single.
 Okänd alternativ "%s".
-Okänd regelbunden tidtabell tidssteg.
+Okänt tidssteg för en regelbunden tidtabell.
 Ostödd %s-uppdrag.
 Ostödd retime-metod.
 Typen %s stöds inte.
@@ -5932,7 +5932,7 @@ Värdet måste vara lika med eller mindre än det jämförda värdet.
 %s får inte vara NaN.
 %s måste vara nonsparse.
 %s måste vara noll.
-%s måste vara oundvikligt.
+%s får inte vara tomt.
 %s måste inte försummas.
 %s måste vara icke-negativ.
 %s måste vara en icke-negativ heltal.
@@ -6180,7 +6180,7 @@ Körningen av Future-objektet avbröts.
 %s är inte full rang.
 %s måste ha ett element per variabel.
 %s får inte finnas i listan över EventDataVariables.
-%s-namn måste vara oundvikliga och distinkta.
+Namnen för %s måste vara icke-tomma och unika.
 %s med egenskaper:
 &%1 %2
 &Om
@@ -6275,7 +6275,7 @@ En tabell måste vara tvådimensionell.
 Ett tabellvariabelnamn måste vara en strängskalär eller en teckenvektor.
 Ett tabellvariabelindex måste vara en numerisk array med positiva reella heltal, en logisk array, en teckenvektor, en strängarray eller en cellarray med teckenvektorer.
 En tidtabell måste vara tvådimensionell.
-En tidtabell med %s radtider kan inte prenumereras med %s värden.
+En tidtabell med %s radtider kan inte indexeras med %s värden.
 En giltig befintlig katalog förväntas.
 Ett värde krävs.
 Ett variabelindex måste vara ett reellt positivt heltal.
@@ -6997,7 +6997,7 @@ Nytt namn:
 Nytt manus
 Nytt skriptnamn:
 Nytt variabelnamn:
-Nya variabla namn måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer.
+Nya variabelnamn måste anges som en teckenvektor, en strängarray eller en cellmatris med teckenvektorer.
 Nyhetsflöde
 Nyheter foder Toolbar
 Nästa
@@ -7487,7 +7487,7 @@ Ta&b dockade fönster
 Tabulatorbredd
 Tabell (readtable)
 Tabellvariabel namnkonflikter med reserverat namn "%s".
-Tabellvariabla namn måste vara oundviklig text.
+Tabellens variabelnamn måste vara text som inte är tom.
 Ta inspelad: %d anteckningar
 Terminal
 Terminal %1
@@ -7537,7 +7537,7 @@ Vägen är en mapp.
 Sökvägen är tom. Återställ den.
 Frågan koordinat arrays måste alla ha samma storlek.
 Frisläppandet måste vara av formen "RYYYYA" eller "RYYYYB", som "R2023b".
-Den andra ingången måste vara en giltig tidtabell rad prenumeration eller en kategorisk vektor.
+Det andra indataargumentet måste vara ett giltigt radindex för tidtabellen eller en kategorisk vektor.
 Verktygslådan "%s" rapporterar inte en version.
 Verktygslådan "%s" är inte installerad.
 Uppdateringsvärdet måste vara ett icke-negativt heltal.
@@ -7621,7 +7621,7 @@ Värde
 Egenskapsnamn #%d för värdeindata måste vara en sträng.
 Variabel
 Variabel "%1" har %2-element, vilket visar att det kan ta ett tag.
-Variabla namn måste vara oundvikliga och distinkta.
+Variabelnamn måste vara icke-tomma och unika.
 Variabel väljare
 VariableNames måste ha ett namn per variabel.
 Variables Editor
