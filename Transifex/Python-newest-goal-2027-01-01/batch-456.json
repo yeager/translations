@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:88ee393c231d8e11939ae073ff893ab1:l:sv",
+    "source": "Note:  if your enumeration defines :meth:`~object.__new__` and/or :meth:`~object.__init__`, any value(s) given to the enum member will be passed into those methods. See `Planet`_ for an example.",
+    "previous": "Obs: om din uppräkning definierar :meth:`~object.__new__` och/eller :meth:`~object.__init__`, kommer alla värden som ges till enum-medlemmen att skickas till dessa metoder. Se `Planet`_ för ett exempel.",
+    "proposal": "Obs: om din uppräkning definierar :meth:`~object.__new__` och/eller :meth:`~object.__init__`, kommer alla värden som ges till enum-medlemmen att skickas till dessa metoder. Se `Planet`_ för ett exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:fef11ee5ead1ad30f3261eadbab2c449:l:sv",
+    "source": "The :meth:`~object.__new__` method, if defined, is used during creation of the Enum members; it is then replaced by Enum's :meth:`~object.__new__` which is used after class creation for lookup of existing members.  See :ref:`new-vs-init` for more details.",
+    "previous": "Metoden :meth:`~object.__new__`, om den är definierad, används vid skapandet av Enum-medlemmarna; den ersätts sedan av Enums :meth:`~object.__new__` som används efter att klassen skapats för uppslagning av befintliga medlemmar.  Se :ref:`new-vs-init` för mer information.",
+    "proposal": "Metoden :meth:`~object.__new__`, om den är definierad, används vid skapandet av Enum-medlemmarna; den ersätts sedan av Enums :meth:`~object.__new__` som används efter att klassen skapats för uppslagning av befintliga medlemmar.  Se :ref:`new-vs-init` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:bc3aa14caf3e47598affdee22cf84ab1:l:sv",
+    "source": "Restricted Enum subclassing",
+    "previous": "Begränsad subklassning av Enum",
+    "proposal": "Begränsad subklassning av Enum",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:d5cca977fd61bba36bab9cd5d68d7151:l:sv",
+    "source": "A new :class:`Enum` class must have one base enum class, up to one concrete data type, and as many :class:`object`-based mixin classes as needed.  The order of these base classes is::",
+    "previous": "En ny :class:`Enum`\\-klass måste ha en bas-enumklass, upp till en konkret datatyp och så många :class:`object`\\-baserade mixin-klasser som behövs.  Ordningen på dessa basklasser är::",
+    "proposal": "En ny :class:`Enum`-klass måste ha en uppräkningsklass som basklass, högst en konkret datatyp och så många :class:`object`-baserade mixinklasser som behövs. Basklasserna ska stå i följande ordning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:803dfe6329f4a0b24e6ae6f0b9eac3da:l:sv",
+    "source": "class EnumName([mix-in, ...,] [data-type,] base-enum):\n    pass",
+    "previous": "class EnumName([mix-in, ...,] [data-type,] base-enum):\n    pass",
+    "proposal": "class EnumName([mix-in, ...,] [data-type,] base-enum):\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:deaaa46d43d51e6b2b083fc433132109:l:sv",
+    "source": "Also, subclassing an enumeration is allowed only if the enumeration does not define any members.  So this is forbidden::",
+    "previous": "Dessutom är subklassning av en uppräkning endast tillåten om uppräkningen inte definierar några medlemmar.  Så detta är förbjudet::",
+    "proposal": "Dessutom är subklassning av en uppräkning endast tillåten om uppräkningen inte definierar några medlemmar.  Så detta är förbjudet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:d36589a227c438cc0cb546a9ce7cc6e8:l:sv",
+    "source": "But this is allowed::",
+    "previous": "Men detta är tillåtet::",
+    "proposal": "Men detta är tillåtet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e5ed6d30fe2a6f839e9607e75d4926b5:l:sv",
+    "source": "Allowing subclassing of enums that define members would lead to a violation of some important invariants of types and instances.  On the other hand, it makes sense to allow sharing some common behavior between a group of enumerations. (See `OrderedEnum`_ for an example.)",
+    "previous": "Att tillåta subklassning av enumerationer som definierar medlemmar skulle leda till ett brott mot några viktiga invarianter av typer och instanser.  Å andra sidan är det vettigt att tillåta att en grupp av uppräkningar delar vissa gemensamma beteenden. (Se `OrderedEnum`_ för ett exempel.)",
+    "proposal": "Om man tillät subklassning av uppräkningar som definierar medlemmar skulle vissa viktiga invarianter för typer och instanser brytas. Samtidigt är det rimligt att låta en grupp uppräkningar dela gemensamt beteende. Se `OrderedEnum`_ för ett exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5f76152be6e28e0aed95e2c2146cdda6:l:sv",
+    "source": "Dataclass support",
+    "previous": "Stöd för dataklasser",
+    "proposal": "Stöd för dataklasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:8428071dfbef6cd0330188b470d992fd:l:sv",
+    "source": "When inheriting from a :class:`~dataclasses.dataclass`, the :meth:`~Enum.__repr__` omits the inherited class' name.  For example::",
+    "previous": "Vid arv från en :class:`~dataclasses.dataclass` utelämnar :meth:`~Enum.__repr__` den ärvda klassens namn.  Till exempel::",
+    "proposal": "Vid arv från en :class:`~dataclasses.dataclass` utelämnar :meth:`~Enum.__repr__` den ärvda klassens namn.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:08733e429b1cb9da9ae2358ede3bb45c:l:sv",
+    "source": ">>> from dataclasses import dataclass, field\n>>> @dataclass\n... class CreatureDataMixin:\n...     size: str\n...     legs: int\n...     tail: bool = field(repr=False, default=True)\n...\n>>> class Creature(CreatureDataMixin, Enum):\n...     BEETLE = 'small', 6\n...     DOG = 'medium', 4\n...\n>>> Creature.DOG\n<Creature.DOG: size='medium', legs=4>",
+    "previous": ">>> from dataclasses import dataclass, field\n>>> @dataclass\n... class CreatureDataMixin:\n...     size: str\n...     legs: int\n...     tail: bool = field(repr=False, default=True)\n...\n>>> class Creature(CreatureDataMixin, Enum):\n...     BEETLE = 'small', 6\n...     DOG = 'medium', 4\n...\n>>> Creature.DOG\n<Creature.DOG: size='medium', legs=4>",
+    "proposal": ">>> from dataclasses import dataclass, field\n>>> @dataclass\n... class CreatureDataMixin:\n...     size: str\n...     legs: int\n...     tail: bool = field(repr=False, default=True)\n...\n>>> class Creature(CreatureDataMixin, Enum):\n...     BEETLE = 'small', 6\n...     DOG = 'medium', 4\n...\n>>> Creature.DOG\n<Creature.DOG: size='medium', legs=4>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b63d5a488ab5a00dad94bfea51ae1934:l:sv",
+    "source": "Use the :func:`~dataclasses.dataclass` argument ``repr=False`` to use the standard :func:`repr`.",
+    "previous": "Använd :func:`~dataclasses.dataclass`\\-argumentet ``repr=False`` för att använda standard :func:`repr`.",
+    "proposal": "Använd :func:`~dataclasses.dataclass`\\-argumentet ``repr=False`` för att använda standard :func:`repr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a0b064b2e1fdfd08a7e204164e576445:l:sv",
+    "source": "Only the dataclass fields are shown in the value area, not the dataclass' name.",
+    "previous": "Endast dataklassens fält visas i värdeområdet, inte dataklassens namn.",
+    "proposal": "Endast dataklassens fält visas i värdeområdet, inte dataklassens namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:27e451224633c7d225a9eafc7e45b906:l:sv",
+    "source": "Pickling",
+    "previous": "Inläggning",
+    "proposal": "Inläggning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:26be589bd340633b928360b0c90594ea:l:sv",
+    "source": "Enumerations can be pickled and unpickled::",
+    "previous": "Uppräkningar kan vara inlagda och oinlagda::",
+    "proposal": "Uppräkningar kan serialiseras och deserialiseras med pickle::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:2b60af42a82a54fc49b0fd4533a26f4f:l:sv",
+    "source": "The usual restrictions for pickling apply: picklable enums must be defined in the top level of a module, since unpickling requires them to be importable from that module.",
+    "previous": "De vanliga restriktionerna för pickling gäller: picklbara enumer måste definieras på den översta nivån i en modul, eftersom unpickling kräver att de kan importeras från den modulen.",
+    "proposal": "De vanliga begränsningarna för pickle gäller. Uppräkningar som ska kunna serialiseras måste definieras på modulens toppnivå, eftersom de måste gå att importera från modulen vid deserialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c6a07328dafad1509fabcf8a90f566d5:l:sv",
+    "source": "With pickle protocol version 4 it is possible to easily pickle enums nested in other classes.",
+    "previous": "Med pickle protocol version 4 är det möjligt att enkelt plocka enumer som är inbäddade i andra klasser.",
+    "proposal": "Med version 4 av pickle-protokollet går det enkelt att serialisera uppräkningar som är nästlade i andra klasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:7e169282317a63f759570fa5f5f83e8d:l:sv",
+    "source": "It is possible to modify how enum members are pickled/unpickled by defining :meth:`~object.__reduce_ex__` in the enumeration class.  The default method is by-value, but enums with complicated values may want to use by-name::",
+    "previous": "Det är möjligt att modifiera hur enum-medlemmar syltas/osyltas genom att definiera :meth:`~object.__reduce_ex__` i enumerationsklassen.  Standardmetoden är by-value, men enumerationer med komplicerade värden kanske vill använda by-name::",
+    "proposal": "Du kan ändra hur medlemmar serialiseras och deserialiseras med pickle genom att definiera :meth:`~object.__reduce_ex__` i uppräkningsklassen. Standardmetoden använder värdet, men för uppräkningar med komplicerade värden kan det vara bättre att använda namnet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:85ed544c319ea1c5c27dde3096c05779:l:sv",
+    "source": "Using by-name for flags is not recommended, as unnamed aliases will not unpickle.",
+    "previous": "Att använda by-name för flaggor rekommenderas inte, eftersom icke namngivna alias inte kommer att unpickle.",
+    "proposal": "För flaggor avråds du från att använda namnet, eftersom alias utan namn då inte kan deserialiseras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5de4c732992e4caee868098366995848:l:sv",
+    "source": "Functional API",
+    "previous": "Funktionellt API",
+    "proposal": "Funktionellt API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
