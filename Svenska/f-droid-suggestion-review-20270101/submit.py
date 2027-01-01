@@ -31,7 +31,7 @@ for c in sorted({v['component'] for v in changes}):
    assert u['source']==[v['source']] and u['target']==[v['old']],v['id']
  time.sleep(2)
  ext={'f-droid':'xml','website':'json','fdroiddata':'xliff'}[c]
- r=req('POST',url,data={'method':'translate','conflicts':'replace-approved'},files={'file':('sv.'+ext,(p/(c+'.submitted')).read_bytes())})
+ r=req('POST',url,data={'method':'suggest','conflicts':'replace-translated'},files={'file':('sv.'+ext,(p/(c+'.submitted')).read_bytes())})
  print(c,r.status_code,flush=True)
  if r.status_code==202:
   task=r.json()['task_url']
@@ -46,7 +46,8 @@ for c in sorted({v['component'] for v in changes}):
   if v['component']==c:
    u=req('GET',BASE+f"/api/units/{v['id']}/").json()
    results[str(v['id'])]={'target':u['target'],'translated':u['translated']}
-   assert u['target']==[v['new']] and u['translated'],v['id']
+   s=req('GET',BASE+f"/api/units/{v['id']}/suggestions/").json()
+   assert any(x['target']==[v['new']] for x in s['results']),v['id']
  (p/'result.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
  time.sleep(2)
 print('Verified',len(results))
