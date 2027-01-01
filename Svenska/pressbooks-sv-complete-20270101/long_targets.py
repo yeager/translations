@@ -286,3 +286,6 @@ targets[183]=targets[183].replace('Kontrollera inkorgen för %4$s för ditt lös
 targets[210]='För skärmläsaranvändare: I formulärläge kan du behöva trycka på Esc två gånger.'
 targets[234]=targets[234].replace('innehåll som','innehåll: ')
 targets[234]=targets[234].replace('innehåll:  ','innehåll: ')
+# Source arguments in inc/class-globaltypography.php and inc/metadata/namespace.php.
+targets[79]='Typsnittet för %1$s kunde inte hämtas från %2$s.'
+targets[117]='Thema-ämnesorden för språket %1$s kunde inte hämtas från %2$s. Rapportera felet till nätverkshanteraren.'

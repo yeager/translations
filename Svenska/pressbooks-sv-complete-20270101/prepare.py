@@ -21,6 +21,11 @@ for i,target in targets.items():
  e.msgstr=target
  changes.append({'source':e.msgid,'context':e.msgctxt,'target':target})
  focus.append(e)
+# These labels are interpolated as past participles in the export status message.
+for e in p:
+ if e.msgid=='The file %1$s has been %2$s successfully.':
+  before=e.msgstr;e.msgstr='Filen %1$s har nu %2$s.'
+  next(c for c in changes if c['source']==e.msgid)['target']=e.msgstr
 from existing_fixes import fixes,prefixes
 for key,target in list(fixes.items())+list(prefixes.items()):
  matches=[e for e in p if (e.msgid==key if key in fixes else e.msgid.startswith(key))]

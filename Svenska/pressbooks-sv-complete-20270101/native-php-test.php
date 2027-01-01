@@ -32,4 +32,16 @@ foreach ([1 => '1 exportjobb har lagts i kön.', 2 => '2 exportjobb har bearbeta
     if (sprintf($message, $n) !== $expected) { throw new Exception('Export plural mismatch'); }
     $checks++;
 }
+$status = dgettext('pressbooks', 'The file %1$s has been %2$s successfully.');
+foreach (['pinned' => 'fästs', 'unpinned' => 'lossats'] as $key => $expected) {
+    $part = dgettext('pressbooks', $key);
+    if ($part !== $expected || sprintf($status, 'bok.pdf', $part) !== "Filen bok.pdf har nu $expected.") throw new Exception('Pin context');
+    $checks++;
+}
+$thema = dgettext('pressbooks', 'The %1$s Thema subject terms requested for this book could not be downloaded from %2$s. Please report this error to your network manager.');
+if (sprintf($thema, 'sv', '<code>https://example.org/sv.json</code>') !== 'Thema-ämnesorden för språket sv kunde inte hämtas från <code>https://example.org/sv.json</code>. Rapportera felet till nätverkshanteraren.') throw new Exception('Thema context');
+$checks++;
+$font = dgettext('pressbooks', 'Your %1$s font could not be downloaded from %2$s.');
+if (sprintf($font, 'svenska', '<code>font.woff</code>') !== 'Typsnittet för svenska kunde inte hämtas från <code>font.woff</code>.') throw new Exception('Font context');
+$checks++;
 echo "PHP " . PHP_VERSION . ": $checks native gettext and sprintf checks passed\n";
