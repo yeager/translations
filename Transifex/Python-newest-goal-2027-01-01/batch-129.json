@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:e2818142902919840a44d6ab0faba678:l:sv",
+    "source": "As a special case, for *temporary* buffers that are wrapped by :c:func:`PyMemoryView_FromBuffer` or :c:func:`PyBuffer_FillInfo` this field is ``NULL``. In general, exporting objects MUST NOT use this scheme.",
+    "previous": "Som ett specialfall, för *temporära* buffertar som är omslutna av :c:func:`PyMemoryView_FromBuffer` eller :c:func:`PyBuffer_FillInfo` är detta fält ``NULL``. Generellt gäller att exporterande objekt INTE får använda detta schema.",
+    "proposal": "Som ett specialfall, för *temporära* buffertar som är omslutna av :c:func:`PyMemoryView_FromBuffer` eller :c:func:`PyBuffer_FillInfo` är detta fält ``NULL``. Generellt gäller att exporterande objekt INTE får använda detta schema.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:492ab751e4e71aa4cdb01ef59134d958:l:sv",
+    "source": "An indicator of whether the buffer is read-only. This field is controlled by the :c:macro:`PyBUF_WRITABLE` flag.",
+    "previous": "En indikator på om bufferten är skrivskyddad. Detta fält styrs av :c:macro:`PyBUF_WRITABLE` flaggan.",
+    "proposal": "En indikator på om bufferten är skrivskyddad. Detta fält styrs av :c:macro:`PyBUF_WRITABLE`-flaggan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:120262cb5b8c779a2cec59212fa49ed6:l:sv",
+    "source": "Item size in bytes of a single element. Same as the value of :func:`struct.calcsize` called on non-``NULL`` :c:member:`~Py_buffer.format` values.",
+    "previous": "Elementstorlek i bytes för ett enda element. Samma som värdet av :func:`struct.calcsize` som anropas på icke-``NULL`` :c:member:`~Py_buffer.format`-värden.",
+    "proposal": "Elementstorlek i bytes för ett enda element. Samma som värdet av :func:`struct.calcsize` som anropas på icke-``NULL`` :c:member:`~Py_buffer.format`-värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:ce624d1dd383c5dfbc6c38412cf490fe:l:sv",
+    "source": "Important exception: If a consumer requests a buffer without the :c:macro:`PyBUF_FORMAT` flag, :c:member:`~Py_buffer.format` will be set to  ``NULL``,  but :c:member:`~Py_buffer.itemsize` still has the value for the original format.",
+    "previous": "Viktigt undantag: Om en konsument begär en buffert utan :c:macro:`PyBUF_FORMAT` flaggan, kommer :c:member:`~Py_buffer.format` att sättas till ``NULL``, men :c:member:`~Py_buffer.itemsize` har fortfarande värdet för det ursprungliga formatet.",
+    "proposal": "Viktigt undantag: Om en konsument begär en buffert utan :c:macro:`PyBUF_FORMAT`-flaggan, kommer :c:member:`~Py_buffer.format` att sättas till ``NULL``, men :c:member:`~Py_buffer.itemsize` har fortfarande värdet för det ursprungliga formatet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:3a309507614e3d2be065dcc0a6385a05:l:sv",
+    "source": "If :c:member:`~Py_buffer.shape` is present, the equality ``product(shape) * itemsize == len`` still holds and the consumer can use :c:member:`~Py_buffer.itemsize` to navigate the buffer.",
+    "previous": "Om :c:member:`~Py_buffer.shape` är närvarande gäller fortfarande likheten ``product(shape) * itemsize == len`` och konsumenten kan använda :c:member:`~Py_buffer.itemsize` för att navigera i bufferten.",
+    "proposal": "Om :c:member:`~Py_buffer.shape` finns angiven gäller fortfarande likheten ``product(shape) * itemsize == len`` och konsumenten kan använda :c:member:`~Py_buffer.itemsize` för att navigera i bufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:c966a6734ca858bfdef22b5bf897b2fb:l:sv",
+    "source": "If :c:member:`~Py_buffer.shape` is ``NULL`` as a result of a :c:macro:`PyBUF_SIMPLE` or a :c:macro:`PyBUF_WRITABLE` request, the consumer must disregard :c:member:`~Py_buffer.itemsize` and assume ``itemsize == 1``.",
+    "previous": "Om :c:member:`~Py_buffer.shape` är ``NULL`` som ett resultat av en :c:macro:`PyBUF_SIMPLE` eller en :c:macro:`PyBUF_WRITABLE` begäran, måste konsumenten bortse från :c:member:`~Py_buffer.itemsize` och anta ``itemsize == 1``.",
+    "proposal": "Om :c:member:`~Py_buffer.shape` är ``NULL`` som ett resultat av en :c:macro:`PyBUF_SIMPLE` eller en :c:macro:`PyBUF_WRITABLE`-begäran, måste konsumenten bortse från :c:member:`~Py_buffer.itemsize` och anta ``itemsize == 1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:1299bf2916bd8c2f5bab7080d24ee4a2:l:sv",
+    "source": "A *NULL* terminated string in :mod:`struct` module style syntax describing the contents of a single item. If this is ``NULL``, ``\"B\"`` (unsigned bytes) is assumed.",
+    "previous": "En *NULL*-terminerad sträng i :mod:`struct`-modulstilssyntax som beskriver innehållet i ett enda objekt. Om detta är ``NULL``, antas ``\"B\"`` (osignerade bytes).",
+    "proposal": "En NULL-avslutad sträng med syntax enligt modulen :mod:`struct` som beskriver innehållet i ett enda element. Om detta är ``NULL`` antas ``\"B\"`` (osignerade byte).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:732ebef785a5d837f784e3557b541002:l:sv",
+    "source": "This field is controlled by the :c:macro:`PyBUF_FORMAT` flag.",
+    "previous": "Detta fält styrs av flaggan :c:macro:`PyBUF_FORMAT`.",
+    "proposal": "Detta fält styrs av flaggan :c:macro:`PyBUF_FORMAT`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:8a3664552b308e26a384e0a3b05c3ebe:l:sv",
+    "source": "The number of dimensions the memory represents as an n-dimensional array. If it is ``0``, :c:member:`~Py_buffer.buf` points to a single item representing a scalar. In this case, :c:member:`~Py_buffer.shape`, :c:member:`~Py_buffer.strides` and :c:member:`~Py_buffer.suboffsets` MUST be ``NULL``. The maximum number of dimensions is given by :c:macro:`PyBUF_MAX_NDIM`.",
+    "previous": "Antalet dimensioner som minnet representerar som en n-dimensionell array. Om det är ``0`` pekar :c:member:`~Py_buffer.buf` på ett enda objekt som representerar en skalär. I detta fall MÅSTE :c:member:`~Py_buffer.shape`, :c:member:`~Py_buffer.strides` och :c:member:`~Py_buffer.suboffsets` vara ``NULL``. Det maximala antalet dimensioner anges av :c:macro:`PyBUF_MAX_NDIM`.",
+    "proposal": "Antalet dimensioner som minnet representerar som en n-dimensionell array. Om det är ``0`` pekar :c:member:`~Py_buffer.buf` på ett enda objekt som representerar en skalär. I detta fall MÅSTE :c:member:`~Py_buffer.shape`, :c:member:`~Py_buffer.strides` och :c:member:`~Py_buffer.suboffsets` vara ``NULL``. Det maximala antalet dimensioner anges av :c:macro:`PyBUF_MAX_NDIM`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:f14c056d56146a4710166a19c94f4457:l:sv",
+    "source": "An array of :c:type:`Py_ssize_t` of length :c:member:`~Py_buffer.ndim` indicating the shape of the memory as an n-dimensional array. Note that ``shape[0] * ... * shape[ndim-1] * itemsize`` MUST be equal to :c:member:`~Py_buffer.len`.",
+    "previous": "En array av :c:type:`Py_ssize_t` med längden :c:member:`~Py_buffer.ndim` som anger formen på minnet som en n-dimensionell array. Observera att ``shape[0] * ... * shape[ndim-1] * itemsize`` MÅSTE vara lika med :c:member:`~Py_buffer.len`.",
+    "proposal": "En array av :c:type:`Py_ssize_t` med längden :c:member:`~Py_buffer.ndim` som anger formen på minnet som en n-dimensionell array. Observera att ``shape[0] * ... * shape[ndim-1] * itemsize`` MÅSTE vara lika med :c:member:`~Py_buffer.len`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:25008f04b6523c2b75e8a7f40ff3d936:l:sv",
+    "source": "Shape values are restricted to ``shape[n] >= 0``. The case ``shape[n] == 0`` requires special attention. See `complex arrays`_ for further information.",
+    "previous": "Shape-värden är begränsade till ``shape[n] >= 0``. Fallet ``shape[n] == 0`` kräver särskild uppmärksamhet. Se `komplexa matriser`_ för ytterligare information.",
+    "proposal": "Shape-värden är begränsade till ``shape[n] >= 0``. Fallet ``shape[n] == 0`` kräver särskild uppmärksamhet. Se `komplexa matriser <complex arrays>`_ för ytterligare information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:d5975f79aebde442d01a5d0ddb10ad80:l:sv",
+    "source": "The shape array is read-only for the consumer.",
+    "previous": "Shape-arrayen är skrivskyddad för konsumenten.",
+    "proposal": "Shape-arrayen är skrivskyddad för konsumenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:d5dfb38ec12b1078b2fbc102e48b2e90:l:sv",
+    "source": "An array of :c:type:`Py_ssize_t` of length :c:member:`~Py_buffer.ndim` giving the number of bytes to skip to get to a new element in each dimension.",
+    "previous": "En array av :c:type:`Py_ssize_t` med längden :c:member:`~Py_buffer.ndim` som anger antalet bytes som ska hoppas över för att komma till ett nytt element i varje dimension.",
+    "proposal": "En array av :c:type:`Py_ssize_t` med längden :c:member:`~Py_buffer.ndim` som anger antalet bytes som ska hoppas över för att komma till ett nytt element i varje dimension.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:8a281cb570f4f388654e585fedfbe9c8:l:sv",
+    "source": "Stride values can be any integer. For regular arrays, strides are usually positive, but a consumer MUST be able to handle the case ``strides[n] <= 0``. See `complex arrays`_ for further information.",
+    "previous": "Stride-värden kan vara valfritt heltal. För vanliga arrayer är strides vanligtvis positiva, men en konsument MÅSTE kunna hantera fallet ``strides[n] <= 0``. Se `komplexa arrayer`_ för mer information.",
+    "proposal": "Stride-värden kan vara valfritt heltal. För vanliga arrayer är strides vanligtvis positiva, men en konsument MÅSTE kunna hantera fallet ``strides[n] <= 0``. Se `komplexa arrayer <complex arrays>`_ för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:3a077b63584e9d3221bde9fca0ad1987:l:sv",
+    "source": "The strides array is read-only for the consumer.",
+    "previous": "Strides-arrayen är skrivskyddad för konsumenten.",
+    "proposal": "Strides-arrayen är skrivskyddad för konsumenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:5b51135115f6660d0e898b5d58fe41c6:l:sv",
+    "source": "An array of :c:type:`Py_ssize_t` of length :c:member:`~Py_buffer.ndim`. If ``suboffsets[n] >= 0``, the values stored along the nth dimension are pointers and the suboffset value dictates how many bytes to add to each pointer after de-referencing. A suboffset value that is negative indicates that no de-referencing should occur (striding in a contiguous memory block).",
+    "previous": "En array av :c:type:`Py_ssize_t` med längden :c:member:`~Py_buffer.ndim`. Om ``suboffsets[n] >= 0`` är värdena som lagras längs den n:te dimensionen pekare och suboffset-värdet anger hur många byte som ska läggas till varje pekare efter de-referering. Ett negativt suboffset-värde anger att ingen de-referensering ska ske (striding i ett sammanhängande minnesblock).",
+    "proposal": "En array av :c:type:`Py_ssize_t` med längden :c:member:`~Py_buffer.ndim`. Om ``suboffsets[n] >= 0`` är värdena som lagras längs den n:te dimensionen pekare och värdet i suboffsets anger hur många byte som ska läggas till varje pekare efter avreferering. Ett negativt värde i suboffsets anger att ingen de-referensering ska ske (stegning i ett sammanhängande minnesblock).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:ea229c9364619800c9d5d8712510e0a8:l:sv",
+    "source": "If all suboffsets are negative (i.e. no de-referencing is needed), then this field must be ``NULL`` (the default value).",
+    "previous": "Om alla suboffsets är negativa (dvs. ingen de-referensering behövs), måste detta fält vara ``NULL`` (standardvärdet).",
+    "proposal": "Om alla suboffsets är negativa (dvs. ingen avreferering behövs), måste detta fält vara ``NULL`` (standardvärdet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:f9349ed1a8fbf010b1ba40c77fa9d184:l:sv",
+    "source": "This type of array representation is used by the Python Imaging Library (PIL). See `complex arrays`_ for further information how to access elements of such an array.",
+    "previous": "Denna typ av matrisrepresentation används av Python Imaging Library (PIL). Se `komplexa arrayer`_ för mer information om hur du får tillgång till element i en sådan array.",
+    "proposal": "Denna typ av matrisrepresentation används av Python Imaging Library (PIL). Se `komplexa arrayer <complex arrays>`_ för mer information om hur du får tillgång till element i en sådan array.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:e687a8c516bcfbd200f826c0c446807f:l:sv",
+    "source": "The suboffsets array is read-only for the consumer.",
+    "previous": "Suboffsets-arrayen är skrivskyddad för konsumenten.",
+    "proposal": "Suboffsets-arrayen är skrivskyddad för konsumenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:0d8d637c4f5a7720e4a6c1bef68e5cc4:l:sv",
+    "source": "This is for use internally by the exporting object. For example, this might be re-cast as an integer by the exporter and used to store flags about whether or not the shape, strides, and suboffsets arrays must be freed when the buffer is released. The consumer MUST NOT alter this value.",
+    "previous": "Detta är för intern användning av det exporterande objektet. Det kan t.ex. omformas till ett heltal av exportören och användas för att lagra flaggor om huruvida arrayer med shape, strides och suboffsets måste frigöras när bufferten släpps. Konsumenten MÅSTE INTE ändra detta värde.",
+    "proposal": "Detta är för intern användning av det exporterande objektet. Det kan t.ex. tolkas om till ett heltal av exportören och användas för att lagra flaggor om huruvida arrayer med shape, strides och suboffsets måste frigöras när bufferten släpps. Konsumenten MÅSTE INTE ändra detta värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
