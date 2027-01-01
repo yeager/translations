@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:6c083edfca2fb137583a9638c629aecd:l:sv",
+    "source": "Attribute Management",
+    "previous": "Hantering av attribut",
+    "proposal": "Hantering av attribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:8b83a3a9b8287b802c0a4320582f20fb:l:sv",
+    "source": "For every object which can support attributes, the corresponding type must provide the functions that control how the attributes are resolved.  There needs to be a function which can retrieve attributes (if any are defined), and another to set attributes (if setting attributes is allowed).  Removing an attribute is a special case, for which the new value passed to the handler is ``NULL``.",
+    "previous": "För varje objekt som kan stödja attribut måste motsvarande typ tillhandahålla de funktioner som styr hur attributen löses.  Det måste finnas en funktion som kan hämta attribut (om några är definierade) och en annan för att ställa in attribut (om det är tillåtet att ställa in attribut).  Att ta bort ett attribut är ett specialfall, för vilket det nya värdet som skickas till hanteraren är ``NULL``.",
+    "proposal": "För varje objekt som kan stödja attribut måste motsvarande typ tillhandahålla de funktioner som styr hur attributen löses.  Det måste finnas en funktion som kan hämta attribut (om några är definierade) och en annan för att ställa in attribut (om det är tillåtet att ställa in attribut).  Att ta bort ett attribut är ett specialfall, för vilket det nya värdet som skickas till hanteraren är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:b9896834b5738a9cd6317caebb1d526e:l:sv",
+    "source": "Python supports two pairs of attribute handlers; a type that supports attributes only needs to implement the functions for one pair.  The difference is that one pair takes the name of the attribute as a :c:expr:`char\\*`, while the other accepts a :c:expr:`PyObject*`.  Each type can use whichever pair makes more sense for the implementation's convenience. ::",
+    "previous": "Python stöder två par attributhanterare; en typ som stöder attribut behöver bara implementera funktionerna för ett par.  Skillnaden är att det ena paret tar namnet på attributet som ett :c:expr:`char\\*`, medan det andra accepterar ett :c:expr:`PyObject*`.  Varje typ kan använda det par som är mest meningsfullt för implementeringens bekvämlighet. ::",
+    "proposal": "Python stöder två par attributhanterare. En typ som stöder attribut behöver bara implementera funktionerna i ett av paren. Skillnaden är att det ena paret tar attributets namn som en :c:expr:`char\\*`, medan det andra tar en :c:expr:`PyObject*`. Varje typ kan använda det par som är lämpligast för implementationen. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:d382710941c2c56a28981e63b3b1769f:l:sv",
+    "source": "getattrfunc  tp_getattr;        /* char * version */\nsetattrfunc  tp_setattr;\n/* ... */\ngetattrofunc tp_getattro;       /* PyObject * version */\nsetattrofunc tp_setattro;",
+    "previous": "getattrfunc tp_getattr; /* char * version */\nsetattrfunc tp_setattr;\n/* ... */\ngetattrofunc tp_getattro; /* PyObject * version */\nsetattrofunc tp_setattro;",
+    "proposal": "getattrfunc tp_getattr; /* char * version */\nsetattrfunc tp_setattr;\n/* ... */\ngetattrofunc tp_getattro; /* PyObject * version */\nsetattrofunc tp_setattro;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:724909c80855af723dff76a13f830648:l:sv",
+    "source": "If accessing attributes of an object is always a simple operation (this will be explained shortly), there are generic implementations which can be used to provide the :c:expr:`PyObject*` version of the attribute management functions. The actual need for type-specific attribute handlers almost completely disappeared starting with Python 2.2, though there are many examples which have not been updated to use some of the new generic mechanism that is available.",
+    "previous": "Om åtkomst till attribut för ett objekt alltid är en enkel operation (detta kommer att förklaras inom kort), finns det generiska implementationer som kan användas för att tillhandahålla :c:expr:`PyObject*`-versionen av attributhanteringsfunktionerna. Det faktiska behovet av typspecifika attributhanterare försvann nästan helt från och med Python 2.2, även om det finns många exempel som inte har uppdaterats för att använda några av de nya generiska mekanismer som finns tillgängliga.",
+    "proposal": "Om åtkomst till attribut för ett objekt alltid är en enkel operation (detta kommer att förklaras inom kort), finns det generiska implementationer som kan användas för att tillhandahålla :c:expr:`PyObject*`-versionen av funktionerna för attributhantering. Det faktiska behovet av typspecifika attributhanterare försvann nästan helt från och med Python 2.2, även om det finns många exempel som inte har uppdaterats för att använda några av de nya generiska mekanismer som finns tillgängliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:249430b7cad409728dae99dc653c8555:l:sv",
+    "source": "Generic Attribute Management",
+    "previous": "Generisk attributhantering",
+    "proposal": "Generisk attributhantering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5162507cfa78804b96b8ccb107aba172:l:sv",
+    "source": "Most extension types only use *simple* attributes.  So, what makes the attributes simple?  There are only a couple of conditions that must be met:",
+    "previous": "De flesta tilläggstyper använder bara *enkla* attribut.  Vad är det då som gör attributen enkla?  Det finns bara ett par villkor som måste uppfyllas:",
+    "proposal": "De flesta tilläggstyper använder bara *enkla* attribut.  Vad är det då som gör attributen enkla?  Det finns bara ett par villkor som måste uppfyllas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5414bbe3e2d3f9ca72433612a40b4a95:l:sv",
+    "source": "The name of the attributes must be known when :c:func:`PyType_Ready` is called.",
+    "previous": "Namnet på attributen måste vara känt när :c:func:`PyType_Ready` anropas.",
+    "proposal": "Namnet på attributen måste vara känt när :c:func:`PyType_Ready` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:d58ebaa993f7e4b7dd5a9ae11b027ae4:l:sv",
+    "source": "No special processing is needed to record that an attribute was looked up or set, nor do actions need to be taken based on the value.",
+    "previous": "Ingen särskild behandling behövs för att registrera att ett attribut har sökts upp eller ställts in, och inga åtgärder behöver vidtas baserat på värdet.",
+    "proposal": "Ingen särskild behandling behövs för att registrera att ett attribut har sökts upp eller ställts in, och inga åtgärder behöver vidtas baserat på värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:82638ea04d3a5d3e69e0dfc07eba18bc:l:sv",
+    "source": "Note that this list does not place any restrictions on the values of the attributes, when the values are computed, or how relevant data is stored.",
+    "previous": "Observera att denna lista inte innehåller några restriktioner för attributens värden, när värdena beräknas eller hur relevanta data lagras.",
+    "proposal": "Observera att denna lista inte innehåller några restriktioner för attributens värden, när värdena beräknas eller hur relevanta data lagras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:0c6b4aa803de9a6f86e08599dce6ff9c:l:sv",
+    "source": "When :c:func:`PyType_Ready` is called, it uses three tables referenced by the type object to create :term:`descriptor`\\s which are placed in the dictionary of the type object.  Each descriptor controls access to one attribute of the instance object.  Each of the tables is optional; if all three are ``NULL``, instances of the type will only have attributes that are inherited from their base type, and should leave the :c:member:`~PyTypeObject.tp_getattro` and :c:member:`~PyTypeObject.tp_setattro` fields ``NULL`` as well, allowing the base type to handle attributes.",
+    "previous": "När :c:func:`PyType_Ready` anropas används tre tabeller som refereras av typobjektet för att skapa :term:`descriptor` som placeras i typobjektets dictionary.  Varje deskriptor kontrollerar åtkomst till ett attribut hos instansobjektet.  Var och en av tabellerna är valfri; om alla tre är ``NULL`` kommer instanser av typen endast att ha attribut som ärvs från deras bastyp, och bör lämna fälten :c:member:`~PyTypeObject.tp_getattro` och :c:member:`~PyTypeObject.tp_setattro` ``NULL`` också, så att bastypen kan hantera attribut.",
+    "proposal": "När :c:func:`PyType_Ready` anropas används tre tabeller som typobjektet refererar till för att skapa :term:`deskriptorer <descriptor>` som placeras i typobjektets ordbok. Varje deskriptor styr åtkomsten till ett attribut hos instansobjektet. Var och en av tabellerna är valfri. Om alla tre är ``NULL`` har instanserna av typen bara attribut som ärvs från bastypen, och fälten :c:member:`~PyTypeObject.tp_getattro` och :c:member:`~PyTypeObject.tp_setattro` bör också lämnas som ``NULL`` så att bastypen kan hantera attributen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:854d00712bc94489f12b676ffdf5869e:l:sv",
+    "source": "The tables are declared as three fields of the type object::",
+    "previous": "Tabellerna deklareras som tre fält av typen object::",
+    "proposal": "Tabellerna deklareras som tre fält i typobjektet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:b65e23a1e521b421b39277fbd735da9c:l:sv",
+    "source": "struct PyMethodDef *tp_methods;\nstruct PyMemberDef *tp_members;\nstruct PyGetSetDef *tp_getset;",
+    "previous": "struct PyMethodDef *tp_methods;\nstruct PyMemberDef *tp_members;\nstruct PyGetSetDef *tp_getset;",
+    "proposal": "struct PyMethodDef *tp_methods;\nstruct PyMemberDef *tp_members;\nstruct PyGetSetDef *tp_getset;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:171f40e945b47cdf030ecf5b0b3ccb58:l:sv",
+    "source": "If :c:member:`~PyTypeObject.tp_methods` is not ``NULL``, it must refer to an array of :c:type:`PyMethodDef` structures.  Each entry in the table is an instance of this structure::",
+    "previous": "Om :c:member:`~PyTypeObject.tp_methods` inte är ``NULL``, måste den referera till en array av :c:type:`PyMethodDef`-strukturer.  Varje post i tabellen är en instans av denna struktur::",
+    "proposal": "Om :c:member:`~PyTypeObject.tp_methods` inte är ``NULL``, måste den referera till en array av :c:type:`PyMethodDef`-strukturer.  Varje post i tabellen är en instans av denna struktur::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:e8e46c64bbcb0ab17a9e99093b5f7416:l:sv",
+    "source": "typedef struct PyMethodDef {\n    const char  *ml_name;       /* method name */\n    PyCFunction  ml_meth;       /* implementation function */\n    int          ml_flags;      /* flags */\n    const char  *ml_doc;        /* docstring */\n} PyMethodDef;",
+    "previous": "typedef struct PyMethodDef {\n    const char *ml_name; /* metodens namn */\n    PyCFunction ml_meth; /* implementeringsfunktion */\n    int ml_flags; /* flaggor */\n    const char *ml_doc; /* dokumentsträng */\n} PyMethodDef;",
+    "proposal": "typedef struct PyMethodDef {\n    const char *ml_name; /* metodens namn */\n    PyCFunction ml_meth; /* implementeringsfunktion */\n    int ml_flags; /* flaggor */\n    const char *ml_doc; /* dokumentsträng */\n} PyMethodDef;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:da9016848f5b607ed79c5e2cb61e9ce0:l:sv",
+    "source": "One entry should be defined for each method provided by the type; no entries are needed for methods inherited from a base type.  One additional entry is needed at the end; it is a sentinel that marks the end of the array.  The :c:member:`~PyMethodDef.ml_name` field of the sentinel must be ``NULL``.",
+    "previous": "En post ska definieras för varje metod som tillhandahålls av typen; inga poster behövs för metoder som ärvs från en bastyp.  Ytterligare en post behövs i slutet; det är en sentinel som markerar slutet på arrayen.  Fältet :c:member:`~PyMethodDef.ml_name` i sentineln måste vara ``NULL``.",
+    "proposal": "En post ska definieras för varje metod som tillhandahålls av typen; inga poster behövs för metoder som ärvs från en bastyp.  Ytterligare en post behövs i slutet; det är en sentinel som markerar slutet på arrayen.  Fältet :c:member:`~PyMethodDef.ml_name` i sentineln måste vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:2dc8711ff0634350724e52faed081855:l:sv",
+    "source": "The second table is used to define attributes which map directly to data stored in the instance.  A variety of primitive C types are supported, and access may be read-only or read-write.  The structures in the table are defined as::",
+    "previous": "Den andra tabellen används för att definiera attribut som är direkt kopplade till data som lagras i instansen.  En mängd olika primitiva C-typer stöds och åtkomsten kan vara skrivskyddad eller skrivskyddad.  Strukturerna i tabellen definieras enligt följande::",
+    "proposal": "Den andra tabellen används för att definiera attribut som motsvarar data lagrade i instansen. En mängd olika primitiva C-typer stöds och åtkomsten kan vara skrivskyddad eller tillåta både läsning och skrivning. Strukturerna i tabellen definieras så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:282336d15907d5712f35df3d67cee1e1:l:sv",
+    "source": "For each entry in the table, a :term:`descriptor` will be constructed and added to the type which will be able to extract a value from the instance structure.  The :c:member:`~PyMemberDef.type` field should contain a type code like :c:macro:`Py_T_INT` or :c:macro:`Py_T_DOUBLE`; the value will be used to determine how to convert Python values to and from C values.  The :c:member:`~PyMemberDef.flags` field is used to store flags which control how the attribute can be accessed: you can set it to :c:macro:`Py_READONLY` to prevent Python code from setting it.",
+    "previous": "För varje post i tabellen kommer en :term:`descriptor` att konstrueras och läggas till typen som kommer att kunna extrahera ett värde från instansstrukturen.  Fältet :c:member:`~PyMemberDef.type` bör innehålla en typkod som :c:macro:`Py_T_INT` eller :c:macro:`Py_T_DOUBLE`; värdet kommer att användas för att bestämma hur Python-värden skall konverteras till och från C-värden.  Fältet :c:member:`~PyMemberDef.flags` används för att lagra flaggor som styr hur attributet kan nås: du kan sätta det till :c:macro:`Py_READONLY` för att förhindra Python-kod från att sätta det.",
+    "proposal": "För varje post i tabellen kommer en :term:`descriptor` att konstrueras och läggas till typen som kommer att kunna extrahera ett värde från instansstrukturen.  Fältet :c:member:`~PyMemberDef.type` bör innehålla en typkod som :c:macro:`Py_T_INT` eller :c:macro:`Py_T_DOUBLE`; värdet kommer att användas för att bestämma hur Python-värden skall konverteras till och från C-värden.  Fältet :c:member:`~PyMemberDef.flags` används för att lagra flaggor som styr hur attributet kan nås: du kan sätta det till :c:macro:`Py_READONLY` för att förhindra Python-kod från att sätta det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:41e377f12d647801834834e46f88d41e:l:sv",
+    "source": "An interesting advantage of using the :c:member:`~PyTypeObject.tp_members` table to build descriptors that are used at runtime is that any attribute defined this way can have an associated doc string simply by providing the text in the table.  An application can use the introspection API to retrieve the descriptor from the class object, and get the doc string using its :attr:`~type.__doc__` attribute.",
+    "previous": "En intressant fördel med att använda tabellen :c:member:`~PyTypeObject.tp_members` för att skapa beskrivningar som används vid körning är att alla attribut som definieras på det här sättet kan ha en associerad doc-sträng genom att helt enkelt tillhandahålla texten i tabellen.  Ett program kan använda introspektions-API:et för att hämta deskriptorn från klassobjektet och hämta dokumentsträngen med hjälp av attributet :attr:`~type.__doc__`.",
+    "proposal": "En intressant fördel med att använda tabellen :c:member:`~PyTypeObject.tp_members` för att skapa deskriptorer som används vid körning är att alla attribut som definieras på det här sättet kan ha en associerad doc-sträng genom att helt enkelt tillhandahålla texten i tabellen.  Ett program kan använda introspektions-API:et för att hämta deskriptorn från klassobjektet och hämta dokumentsträngen med hjälp av attributet :attr:`~type.__doc__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:68d61ae2b2bb3afb88ecde8ede344684:l:sv",
+    "source": "Type-specific Attribute Management",
+    "previous": "Typspecifik attributhantering",
+    "proposal": "Typspecifik attributhantering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

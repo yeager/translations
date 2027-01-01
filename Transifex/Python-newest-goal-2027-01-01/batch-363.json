@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:87da7617030ad2bc05ee6dab36e2b316:l:sv",
+    "source": "Finalization and De-allocation",
+    "previous": "Slutförande och avyttring",
+    "proposal": "Slutförande och avallokering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:d006ebca590dc4c539749c35850ddb7a:l:sv",
+    "source": "destructor tp_dealloc;",
+    "previous": "destruktor tp_dealloc;",
+    "proposal": "destructor tp_dealloc;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:f4792e8bd4cf3018a2a68329442e61ef:l:sv",
+    "source": "This function is called when the reference count of the instance of your type is reduced to zero and the Python interpreter wants to reclaim it.  If your type has memory to free or other clean-up to perform, you can put it here.  The object itself needs to be freed here as well.  Here is an example of this function::",
+    "previous": "Denna funktion anropas när referensantalet för instansen av din typ har reducerats till noll och Python-tolken vill återta den.  Om din typ har minne att frigöra eller annan upprensning att utföra, kan du lägga det här.  Själva objektet måste också frigöras här.  Här är ett exempel på denna funktion::",
+    "proposal": "Denna funktion anropas när referensantalet för instansen av din typ har reducerats till noll och Python-tolken vill återta den.  Om din typ har minne att frigöra eller annan upprensning att utföra, kan du lägga det här.  Själva objektet måste också frigöras här.  Här är ett exempel på denna funktion::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:9c6e83890ffdcf732ba18f189e0f9b8a:l:sv",
+    "source": "static void\nnewdatatype_dealloc(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    free(self->obj_UnderlyingDatatypePtr);\n    Py_TYPE(self)->tp_free(self);\n}",
+    "previous": "statiskt void\nnewdatatype_dealloc(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    free(self->obj_UnderlyingDatatypePtr);\n    Py_TYPE(self)->tp_free(self);\n}",
+    "proposal": "static void\nnewdatatype_dealloc(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    free(self->obj_UnderlyingDatatypePtr);\n    Py_TYPE(self)->tp_free(self);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:21097704bbaaac3d87a989393e215478:l:sv",
+    "source": "If your type supports garbage collection, the destructor should call :c:func:`PyObject_GC_UnTrack` before clearing any member fields::",
+    "previous": "Om din typ stöder sopsortering bör destruktorn anropa :c:func:`PyObject_GC_UnTrack` innan den rensar alla medlemsfält::",
+    "proposal": "Om din typ stöder skräpsamling bör destruktorn anropa :c:func:`PyObject_GC_UnTrack` innan den rensar några medlemsfält::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:4f3406716cc343f29b58510e982f820a:l:sv",
+    "source": "static void\nnewdatatype_dealloc(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    PyObject_GC_UnTrack(op);\n    Py_CLEAR(self->other_obj);\n    ...\n    Py_TYPE(self)->tp_free(self);\n}",
+    "previous": "statiskt void\nnewdatatype_dealloc(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    PyObject_GC_UnTrack(op);\n    Py_CLEAR(self->other_obj);\n    ...\n    Py_TYPE(self)->tp_free(self);\n}",
+    "proposal": "static void\nnewdatatype_dealloc(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    PyObject_GC_UnTrack(op);\n    Py_CLEAR(self->other_obj);\n    ...\n    Py_TYPE(self)->tp_free(self);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:be082382e25704432caa9b2a38714b59:l:sv",
+    "source": "One important requirement of the deallocator function is that it leaves any pending exceptions alone.  This is important since deallocators are frequently called as the interpreter unwinds the Python stack; when the stack is unwound due to an exception (rather than normal returns), nothing is done to protect the deallocators from seeing that an exception has already been set.  Any actions which a deallocator performs which may cause additional Python code to be executed may detect that an exception has been set.  This can lead to misleading errors from the interpreter.  The proper way to protect against this is to save a pending exception before performing the unsafe action, and restoring it when done.  This can be done using the :c:func:`PyErr_Fetch` and :c:func:`PyErr_Restore` functions::",
+    "previous": "Ett viktigt krav på deallocator-funktionen är att den lämnar alla väntande undantag i fred.  Detta är viktigt eftersom deallokatorer ofta anropas när tolken rullar upp Python-stacken; när stacken rullas upp på grund av ett undantag (snarare än normala returer) görs ingenting för att skydda deallokatorerna från att se att ett undantag redan har ställts in.  Alla åtgärder som en deallokator utför som kan orsaka att ytterligare Python-kod exekveras kan upptäcka att ett undantag har satts.  Detta kan leda till missvisande fel från tolken.  Det korrekta sättet att skydda sig mot detta är att spara ett väntande undantag innan man utför den osäkra åtgärden och återställa det när man är klar.  Detta kan göras med hjälp av funktionerna :c:func:`PyErr_Fetch` och :c:func:`PyErr_Restore`::",
+    "proposal": "Ett viktigt krav på deallocator-funktionen är att den lämnar alla väntande undantag i fred.  Detta är viktigt eftersom deallokatorer ofta anropas när tolken rullar upp Python-stacken; när stacken rullas upp på grund av ett undantag (snarare än normala returer) görs ingenting för att skydda deallokatorerna från att se att ett undantag redan har ställts in.  Alla åtgärder som en deallokator utför som kan orsaka att ytterligare Python-kod exekveras kan upptäcka att ett undantag har satts.  Detta kan leda till missvisande fel från tolken.  Det korrekta sättet att skydda sig mot detta är att spara ett väntande undantag innan man utför den osäkra åtgärden och återställa det när man är klar.  Detta kan göras med hjälp av funktionerna :c:func:`PyErr_Fetch` och :c:func:`PyErr_Restore`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:8fc8730b7706f0d61cb2985e402dd68e:l:sv",
+    "source": "static void\nmy_dealloc(PyObject *obj)\n{\n    MyObject *self = (MyObject *) obj;\n    PyObject *cbresult;\n\n    if (self->my_callback != NULL) {\n        PyObject *err_type, *err_value, *err_traceback;\n\n        /* This saves the current exception state */\n        PyErr_Fetch(&err_type, &err_value, &err_traceback);\n\n        cbresult = PyObject_CallNoArgs(self->my_callback);\n        if (cbresult == NULL) {\n           PyErr_WriteUnraisable(self->my_callback);\n        }\n        else {\n            Py_DECREF(cbresult);\n        }\n\n        /* This restores the saved exception state */\n        PyErr_Restore(err_type, err_value, err_traceback);\n\n        Py_DECREF(self->my_callback);\n    }\n    Py_TYPE(self)->tp_free(self);\n}",
+    "previous": "statiskt void\nmy_dealloc(PyObject *obj)\n{\n    MyObject *self = (MyObject *) obj;\n    PyObject *cbresultat;\n\n    if (self->my_callback != NULL) {\n        PyObject *err_type, *err_value, *err_traceback;\n\n        /* Detta sparar det aktuella undantagstillståndet */\n        PyErr_Fetch(&err_type, &err_value, &err_traceback);\n\n        cbresult = PyObject_CallNoArgs(self->my_callback);\n        if (cbresult == NULL) {\n           PyErr_WriteUnraisable(self->my_callback);\n        }\n        else {\n            Py_DECREF(cbresult);\n        }\n\n        /* Detta återställer det sparade undantagstillståndet */\n        PyErr_Restore(err_type, err_value, err_traceback);\n\n        Py_DECREF(self->my_callback);\n    }\n    Py_TYPE(self)->tp_free(self);\n}",
+    "proposal": "static void\nmy_dealloc(PyObject *obj)\n{\n    MyObject *self = (MyObject *) obj;\n    PyObject *cbresult;\n\n    if (self->my_callback != NULL) {\n        PyObject *err_type, *err_value, *err_traceback;\n\n        /* Detta sparar det aktuella undantagstillståndet */\n        PyErr_Fetch(&err_type, &err_value, &err_traceback);\n\n        cbresult = PyObject_CallNoArgs(self->my_callback);\n        if (cbresult == NULL) {\n           PyErr_WriteUnraisable(self->my_callback);\n        }\n        else {\n            Py_DECREF(cbresult);\n        }\n\n        /* Detta återställer det sparade undantagstillståndet */\n        PyErr_Restore(err_type, err_value, err_traceback);\n\n        Py_DECREF(self->my_callback);\n    }\n    Py_TYPE(self)->tp_free(self);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:99fd538797e9283c671fddc0380e061b:l:sv",
+    "source": "There are limitations to what you can safely do in a deallocator function. First, if your type supports garbage collection (using :c:member:`~PyTypeObject.tp_traverse` and/or :c:member:`~PyTypeObject.tp_clear`), some of the object's members can have been cleared or finalized by the time :c:member:`~PyTypeObject.tp_dealloc` is called.  Second, in :c:member:`~PyTypeObject.tp_dealloc`, your object is in an unstable state: its reference count is equal to zero.  Any call to a non-trivial object or API (as in the example above) might end up calling :c:member:`~PyTypeObject.tp_dealloc` again, causing a double free and a crash.",
+    "previous": "Det finns begränsningar för vad du säkert kan göra i en deallokeringsfunktion. För det första, om din typ stöder garbage collection (med :c:member:`~PyTypeObject.tp_traverse` och/eller :c:member:`~PyTypeObject.tp_clear`), kan några av objektets medlemmar ha rensats eller slutförts när :c:member:`~PyTypeObject.tp_dealloc` anropas.  För det andra, i :c:member:`~PyTypeObject.tp_dealloc` är ditt objekt i ett instabilt tillstånd: dess referensantal är lika med noll.  Varje anrop till ett icke-trivialt objekt eller API (som i exemplet ovan) kan sluta med att :c:member:`~PyTypeObject.tp_dealloc` anropas igen, vilket orsakar en dubbel free och en krasch.",
+    "proposal": "Det finns begränsningar för vad du säkert kan göra i en deallokeringsfunktion. För det första, om din typ stöder skräpsamling (med :c:member:`~PyTypeObject.tp_traverse` och/eller :c:member:`~PyTypeObject.tp_clear`), kan några av objektets medlemmar ha rensats eller slutförts när :c:member:`~PyTypeObject.tp_dealloc` anropas.  För det andra, i :c:member:`~PyTypeObject.tp_dealloc` är ditt objekt i ett instabilt tillstånd: dess referensantal är lika med noll.  Varje anrop till ett icke-trivialt objekt eller API (som i exemplet ovan) kan sluta med att :c:member:`~PyTypeObject.tp_dealloc` anropas igen, vilket orsakar en dubbel frigöring och en krasch.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:6caeac455b5932f05c2e78894010698d:l:sv",
+    "source": "Starting with Python 3.4, it is recommended not to put any complex finalization code in :c:member:`~PyTypeObject.tp_dealloc`, and instead use the new :c:member:`~PyTypeObject.tp_finalize` type method.",
+    "previous": "Från och med Python 3.4 rekommenderas det att inte lägga in någon komplex avslutningskod i :c:member:`~PyTypeObject.tp_dealloc`, utan istället använda den nya typmetoden :c:member:`~PyTypeObject.tp_finalize`.",
+    "proposal": "Från och med Python 3.4 rekommenderas det att inte lägga in någon komplex avslutningskod i :c:member:`~PyTypeObject.tp_dealloc`, utan istället använda den nya typmetoden :c:member:`~PyTypeObject.tp_finalize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:93137360e60103e7b80ce1f949c1eb80:l:sv",
+    "source": ":pep:`442` explains the new finalization scheme.",
+    "previous": ":pep:`442` förklarar det nya finaliseringsschemat.",
+    "proposal": ":pep:`442` förklarar det nya finaliseringsschemat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:adc45283bf443a8231b3ea800e262644:l:sv",
+    "source": "Object Presentation",
+    "previous": "Presentation av objekt",
+    "proposal": "Objektrepresentation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:ac93c9e058414d280b0a14ce4414ebf9:l:sv",
+    "source": "In Python, there are two ways to generate a textual representation of an object: the :func:`repr` function, and the :func:`str` function.  (The :func:`print` function just calls :func:`str`.)  These handlers are both optional.",
+    "previous": "I Python finns det två sätt att generera en textuell representation av ett objekt: funktionen :func:`repr` och funktionen :func:`str`.  (Funktionen :func:`print` anropar bara :func:`str`.) Dessa hanterare är båda valfria.",
+    "proposal": "I Python finns det två sätt att generera en textuell representation av ett objekt: funktionen :func:`repr` och funktionen :func:`str`.  (Funktionen :func:`print` anropar bara :func:`str`.) Dessa hanterare är båda valfria.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:69ba2d6cd83bc7b8f34baad8e16ee544:l:sv",
+    "source": "reprfunc tp_repr;\nreprfunc tp_str;",
+    "previous": "reprfunc tp_repr;\nreprfunc tp_str;",
+    "proposal": "reprfunc tp_repr;\nreprfunc tp_str;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:24342b971df55de015791def9b01cc8c:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_repr` handler should return a string object containing a representation of the instance for which it is called.  Here is a simple example::",
+    "previous": "Hanteraren :c:member:`~PyTypeObject.tp_repr` bör returnera ett strängobjekt som innehåller en representation av den instans för vilken den anropas.  Här är ett enkelt exempel::",
+    "proposal": "Hanteraren :c:member:`~PyTypeObject.tp_repr` bör returnera ett strängobjekt som innehåller en representation av den instans för vilken den anropas.  Här är ett enkelt exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:190d5764a10e68405e5db105511f87d1:l:sv",
+    "source": "static PyObject *\nnewdatatype_repr(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    return PyUnicode_FromFormat(\"Repr-ified_newdatatype{{size:%d}}\",\n                                self->obj_UnderlyingDatatypePtr->size);\n}",
+    "previous": "statiskt PyObject *\nnewdatatype_repr(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    return PyUnicode_FromFormat(\"Repr-ified_newdatatype{{size:%d}}\",\n                                self->obj_UnderlyingDatatypePtr->size);\n}",
+    "proposal": "static PyObject *\nnewdatatype_repr(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    return PyUnicode_FromFormat(\"Repr-ified_newdatatype{{size:%d}}\",\n                                self->obj_UnderlyingDatatypePtr->size);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:82fd3e0154bd0549e6a74b92372d2956:l:sv",
+    "source": "If no :c:member:`~PyTypeObject.tp_repr` handler is specified, the interpreter will supply a representation that uses the type's :c:member:`~PyTypeObject.tp_name` and a uniquely identifying value for the object.",
+    "previous": "Om ingen :c:member:`~PyTypeObject.tp_repr`-hanterare har angetts kommer tolken att tillhandahålla en representation som använder typens :c:member:`~PyTypeObject.tp_name` och ett unikt identifierande värde för objektet.",
+    "proposal": "Om ingen :c:member:`~PyTypeObject.tp_repr`-hanterare har angetts kommer tolken att tillhandahålla en representation som använder typens :c:member:`~PyTypeObject.tp_name` och ett unikt identifierande värde för objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:22a17c55ec2311f74c64be40b7bc872e:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_str` handler is to :func:`str` what the :c:member:`~PyTypeObject.tp_repr` handler described above is to :func:`repr`; that is, it is called when Python code calls :func:`str` on an instance of your object.  Its implementation is very similar to the :c:member:`~PyTypeObject.tp_repr` function, but the resulting string is intended for human consumption.  If :c:member:`~PyTypeObject.tp_str` is not specified, the :c:member:`~PyTypeObject.tp_repr` handler is used instead.",
+    "previous": "Hanteraren :c:member:`~PyTypeObject.tp_str` är för :func:`str` vad hanteraren :c:member:`~PyTypeObject.tp_repr` som beskrivs ovan är för :func:`repr`; det vill säga den anropas när Python-kod anropar :func:`str` på en instans av ditt objekt.  Dess implementering är mycket lik :c:member:`~PyTypeObject.tp_repr`-funktionen, men den resulterande strängen är avsedd för mänsklig konsumtion.  Om :c:member:`~PyTypeObject.tp_str` inte specificeras används istället :c:member:`~PyTypeObject.tp_repr`.",
+    "proposal": "Hanteraren :c:member:`~PyTypeObject.tp_str` är för :func:`str` vad hanteraren :c:member:`~PyTypeObject.tp_repr` som beskrivs ovan är för :func:`repr`; det vill säga den anropas när Python-kod anropar :func:`str` på en instans av ditt objekt.  Dess implementering är mycket lik :c:member:`~PyTypeObject.tp_repr`-funktionen, men den resulterande strängen är avsedd för att läsas av människor.  Om :c:member:`~PyTypeObject.tp_str` inte specificeras används istället :c:member:`~PyTypeObject.tp_repr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:adcf72c730672ad0d40a0f9ecc9fc432:l:sv",
+    "source": "Here is a simple example::",
+    "previous": "Här är ett enkelt exempel::",
+    "proposal": "Här är ett enkelt exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:0bd1c0bee7be53beb80b99774d5aaa6c:l:sv",
+    "source": "static PyObject *\nnewdatatype_str(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    return PyUnicode_FromFormat(\"Stringified_newdatatype{{size:%d}}\",\n                                self->obj_UnderlyingDatatypePtr->size);\n}",
+    "previous": "statiskt PyObject *\nnewdatatype_str(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    return PyUnicode_FromFormat(\"Stringified_newdatatype{{size:%d}}\",\n                                self->obj_UnderlyingDatatypePtr->size);\n}",
+    "proposal": "static PyObject *\nnewdatatype_str(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    return PyUnicode_FromFormat(\"Stringified_newdatatype{{size:%d}}\",\n                                self->obj_UnderlyingDatatypePtr->size);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

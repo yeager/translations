@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:21ae23e366f02d7e77d60705105680e7:l:sv",
+    "source": "For simplicity, only the :c:expr:`char\\*` version will be demonstrated here; the type of the name parameter is the only difference between the :c:expr:`char\\*` and :c:expr:`PyObject*` flavors of the interface. This example effectively does the same thing as the generic example above, but does not use the generic support added in Python 2.2.  It explains how the handler functions are called, so that if you do need to extend their functionality, you'll understand what needs to be done.",
+    "previous": "För enkelhetens skull kommer endast :c:expr:`char\\*`-versionen att demonstreras här; typen av namnparametern är den enda skillnaden mellan :c:expr:`char\\*`- och :c:expr:`PyObject*`-versionerna av gränssnittet. Det här exemplet gör i princip samma sak som det generiska exemplet ovan, men använder inte det generiska stöd som tillkom i Python 2.2.  Det förklarar hur hanterarfunktionerna anropas, så att du förstår vad som behöver göras om du behöver utöka deras funktionalitet.",
+    "proposal": "För enkelhetens skull kommer endast :c:expr:`char\\*`-versionen att demonstreras här; typen av namnparametern är den enda skillnaden mellan :c:expr:`char\\*`- och :c:expr:`PyObject*`-versionerna av gränssnittet. Det här exemplet gör i princip samma sak som det generiska exemplet ovan, men använder inte det generiska stöd som tillkom i Python 2.2.  Det förklarar hur hanterarfunktionerna anropas, så att du förstår vad som behöver göras om du behöver utöka deras funktionalitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:2d1dd158b1d49d5c0dc9a38545406a48:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_getattr` handler is called when the object requires an attribute look-up.  It is called in the same situations where the :meth:`~object.__getattr__` method of a class would be called.",
+    "previous": "Hanteraren :c:member:`~PyTypeObject.tp_getattr` anropas när objektet kräver en attributuppslagning.  Den anropas i samma situationer som :meth:`~object.__getattr__`-metoden för en klass skulle anropas.",
+    "proposal": "Hanteraren :c:member:`~PyTypeObject.tp_getattr` anropas när objektet kräver en attributuppslagning.  Den anropas i samma situationer som :meth:`~object.__getattr__`-metoden för en klass skulle anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5472e0210706555317499af045ec0fc2:l:sv",
+    "source": "Here is an example::",
+    "previous": "Här är ett exempel::",
+    "proposal": "Här är ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:099bfc69012273174e6c3a0d70a80aa4:l:sv",
+    "source": "static PyObject *\nnewdatatype_getattr(PyObject *op, char *name)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    if (strcmp(name, \"data\") == 0) {\n        return PyLong_FromLong(self->data);\n    }\n\n    PyErr_Format(PyExc_AttributeError,\n                 \"'%.100s' object has no attribute '%.400s'\",\n                 Py_TYPE(self)->tp_name, name);\n    return NULL;\n}",
+    "previous": "statiskt PyObject *\nnewdatatype_getattr(PyObject *op, char *namn)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    if (strcmp(namn, \"data\") == 0) {\n        return PyLong_FromLong(self->data);\n    }\n\n    PyErr_Format(PyExc_AttributeError,\n                 \"'%.100s' objekt har inget attribut '%.400s'\",\n                 Py_TYPE(self)->tp_name, namn);\n    returnera NULL;\n}",
+    "proposal": "static PyObject *\nnewdatatype_getattr(PyObject *op, char *name)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    if (strcmp(name, \"data\") == 0) {\n        return PyLong_FromLong(self->data);\n    }\n\n    PyErr_Format(PyExc_AttributeError,\n                 \"'%.100s' object has no attribute '%.400s'\",\n                 Py_TYPE(self)->tp_name, name);\n    return NULL;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:8c042e4f30eaad437f843911f0d36072:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_setattr` handler is called when the :meth:`~object.__setattr__` or :meth:`~object.__delattr__` method of a class instance would be called.  When an attribute should be deleted, the third parameter will be ``NULL``.  Here is an example that simply raises an exception; if this were really all you wanted, the :c:member:`~PyTypeObject.tp_setattr` handler should be set to ``NULL``. ::",
+    "previous": "Hanteraren :c:member:`~PyTypeObject.tp_setattr` anropas när metoden :meth:`~object.__setattr__` eller :meth:`~object.__delattr__` för en klassinstans skulle anropas.  När ett attribut skall tas bort kommer den tredje parametern att vara ``NULL``.  Här är ett exempel som helt enkelt ger upphov till ett undantag; om detta verkligen var allt du ville ha, skulle handläggaren :c:member:`~PyTypeObject.tp_setattr` sättas till ``NULL``. ::",
+    "proposal": "Hanteraren :c:member:`~PyTypeObject.tp_setattr` anropas när metoden :meth:`~object.__setattr__` eller :meth:`~object.__delattr__` för en klassinstans skulle anropas.  När ett attribut skall tas bort kommer den tredje parametern att vara ``NULL``.  Här är ett exempel som helt enkelt ger upphov till ett undantag; om detta verkligen var allt du ville ha, skulle handläggaren :c:member:`~PyTypeObject.tp_setattr` sättas till ``NULL``. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:ddbbb323f82825f1dc7e892a8880ee6a:l:sv",
+    "source": "static int\nnewdatatype_setattr(PyObject *op, char *name, PyObject *v)\n{\n    PyErr_Format(PyExc_RuntimeError, \"Read-only attribute: %s\", name);\n    return -1;\n}",
+    "previous": "statisk int\nnewdatatype_setattr(PyObject *op, char *name, PyObject *v)\n{\n    PyErr_Format(PyExc_RuntimeError, \"Skrivskyddat attribut: %s\", namn);\n    return -1;\n}",
+    "proposal": "static int\nnewdatatype_setattr(PyObject *op, char *name, PyObject *v)\n{\n    PyErr_Format(PyExc_RuntimeError, \"Read-only attribute: %s\", name);\n    return -1;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:169600cf2aa8b18c83f41e0a5318ba95:l:sv",
+    "source": "Object Comparison",
+    "previous": "Jämförelse av objekt",
+    "proposal": "Jämförelse av objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:07b7cd44c043d79b452339fd5285c95e:l:sv",
+    "source": "richcmpfunc tp_richcompare;",
+    "previous": "richcmpfunc tp_richcompare;",
+    "proposal": "richcmpfunc tp_richcompare;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:4956c8cf893a6ab2c9581adca66199e6:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_richcompare` handler is called when comparisons are needed.  It is analogous to the :ref:`rich comparison methods <richcmpfuncs>`, like :meth:`!__lt__`, and also called by :c:func:`PyObject_RichCompare` and :c:func:`PyObject_RichCompareBool`.",
+    "previous": "Hanteraren :c:member:`~PyTypeObject.tp_richcompare` anropas när jämförelser behövs.  Den är analog med :ref:`rich comparison methods <richcmpfuncs>`, som :meth:`!__lt__`, och anropas även av :c:func:`PyObject_RichCompare` och :c:func:`PyObject_RichCompareBool`.",
+    "proposal": "Hanteraren :c:member:`~PyTypeObject.tp_richcompare` anropas när jämförelser behövs. Den motsvarar :ref:`rika jämförelsemetoder <richcmpfuncs>`, till exempel :meth:`!__lt__`, och anropas även av :c:func:`PyObject_RichCompare` och :c:func:`PyObject_RichCompareBool`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:7b1ace8f5aed5ece4e31840e99ddd777:l:sv",
+    "source": "This function is called with two Python objects and the operator as arguments, where the operator is one of ``Py_EQ``, ``Py_NE``, ``Py_LE``, ``Py_GE``, ``Py_LT`` or ``Py_GT``.  It should compare the two objects with respect to the specified operator and return ``Py_True`` or ``Py_False`` if the comparison is successful, ``Py_NotImplemented`` to indicate that comparison is not implemented and the other object's comparison method should be tried, or ``NULL`` if an exception was set.",
+    "previous": "Denna funktion anropas med två Python-objekt och operatorn som argument, där operatorn är en av ``Py_EQ``, ``Py_NE``, ``Py_LE``, ``Py_GE``, ``Py_LT`` eller ``Py_GT``.  Den bör jämföra de två objekten med avseende på den angivna operatorn och returnera ``Py_True`` eller ``Py_False`` om jämförelsen lyckas, ``Py_NotImplemented`` för att indikera att jämförelsen inte är implementerad och att det andra objektets jämförelsemetod bör prövas, eller ``NULL`` om ett undantag har angetts.",
+    "proposal": "Denna funktion anropas med två Python-objekt och operatorn som argument, där operatorn är en av ``Py_EQ``, ``Py_NE``, ``Py_LE``, ``Py_GE``, ``Py_LT`` eller ``Py_GT``.  Den bör jämföra de två objekten med avseende på den angivna operatorn och returnera ``Py_True`` eller ``Py_False`` om jämförelsen lyckas, ``Py_NotImplemented`` för att indikera att jämförelsen inte är implementerad och att det andra objektets jämförelsemetod bör prövas, eller ``NULL`` om ett undantag har angetts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:297c8a66241f0a57e736c89d35ba82df:l:sv",
+    "source": "Here is a sample implementation, for a datatype that is considered equal if the size of an internal pointer is equal::",
+    "previous": "Här är ett exempel på implementering, för en datatyp som anses vara lika om storleken på en intern pekare är lika::",
+    "proposal": "Här är ett exempel på en implementation för en datatyp vars instanser anses lika om storleken hos en intern pekare är densamma::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:0cda6d153dce6b12e8c82c8f770768f9:l:sv",
+    "source": "static PyObject *\nnewdatatype_richcmp(PyObject *lhs, PyObject *rhs, int op)\n{\n    newdatatypeobject *obj1 = (newdatatypeobject *) lhs;\n    newdatatypeobject *obj2 = (newdatatypeobject *) rhs;\n    PyObject *result;\n    int c, size1, size2;\n\n    /* code to make sure that both arguments are of type\n       newdatatype omitted */\n\n    size1 = obj1->obj_UnderlyingDatatypePtr->size;\n    size2 = obj2->obj_UnderlyingDatatypePtr->size;\n\n    switch (op) {\n    case Py_LT: c = size1 <  size2; break;\n    case Py_LE: c = size1 <= size2; break;\n    case Py_EQ: c = size1 == size2; break;\n    case Py_NE: c = size1 != size2; break;\n    case Py_GT: c = size1 >  size2; break;\n    case Py_GE: c = size1 >= size2; break;\n    }\n    result = c ? Py_True : Py_False;\n    return Py_NewRef(result);\n }",
+    "previous": "statiskt PyObject *\nnewdatatype_richcmp(PyObject *lhs, PyObject *rhs, int op)\n{\n    newdatatypeobject *obj1 = (newdatatypeobject *) lhs;\n    newdatatypeobject *obj2 = (newdatatypeobject *) rhs;\n    PyObject *resultat;\n    int c, storlek1, storlek2;\n\n    /* kod för att se till att båda argumenten är av typen\n       nydatatyp utelämnad */\n\n    size1 = obj1->obj_UnderliggandeDatatypPtr->size;\n    size2 = obj2->obj_UnderlyingDatatypePtr->size;\n\n    switch (op) {\n    fall Py_LT: c = storlek1 < storlek2; bryt;\n    fall Py_LE: c = storlek1 <= storlek2; bryt;\n    fall Py_EQ: c = storlek1 == storlek2; bryt;\n    fall Py_NE: c = storlek1 != storlek2; bryt;\n    fall Py_GT: c = storlek1 > storlek2; bryt;\n    fall Py_GE: c = storlek1 >= storlek2; bryt;\n    }\n    resultat = c ? Py_True : Py_False;\n    return Py_NewRef(resultat);\n }",
+    "proposal": "static PyObject *\nnewdatatype_richcmp(PyObject *lhs, PyObject *rhs, int op)\n{\n    newdatatypeobject *obj1 = (newdatatypeobject *) lhs;\n    newdatatypeobject *obj2 = (newdatatypeobject *) rhs;\n    PyObject *result;\n    int c, size1, size2;\n\n    /* code to make sure that both arguments are of type\n       newdatatype omitted */\n\n    size1 = obj1->obj_UnderlyingDatatypePtr->size;\n    size2 = obj2->obj_UnderlyingDatatypePtr->size;\n\n    switch (op) {\n    case Py_LT: c = size1 <  size2; break;\n    case Py_LE: c = size1 <= size2; break;\n    case Py_EQ: c = size1 == size2; break;\n    case Py_NE: c = size1 != size2; break;\n    case Py_GT: c = size1 >  size2; break;\n    case Py_GE: c = size1 >= size2; break;\n    }\n    result = c ? Py_True : Py_False;\n    return Py_NewRef(result);\n }",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:765899a0f25bfc7798e2b9057f03172f:l:sv",
+    "source": "Abstract Protocol Support",
+    "previous": "Stöd för abstrakta protokoll",
+    "proposal": "Stöd för abstrakta protokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:11e482c3bce3c7d256e6f2a8f92ef5ae:l:sv",
+    "source": "Python supports a variety of *abstract* 'protocols;' the specific interfaces provided to use these interfaces are documented in :ref:`abstract`.",
+    "previous": "Python stöder en mängd olika *abstrakta* \"protokoll\"; de specifika gränssnitt som tillhandahålls för att använda dessa gränssnitt dokumenteras i :ref:`abstract`.",
+    "proposal": "Python stöder en mängd olika *abstrakta* \"protokoll\"; de specifika gränssnitt som tillhandahålls för att använda dessa gränssnitt dokumenteras i :ref:`abstract`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:625f4ead2690df1857be9e366bf0e779:l:sv",
+    "source": "A number of these abstract interfaces were defined early in the development of the Python implementation.  In particular, the number, mapping, and sequence protocols have been part of Python since the beginning.  Other protocols have been added over time.  For protocols which depend on several handler routines from the type implementation, the older protocols have been defined as optional blocks of handlers referenced by the type object.  For newer protocols there are additional slots in the main type object, with a flag bit being set to indicate that the slots are present and should be checked by the interpreter.  (The flag bit does not indicate that the slot values are non-``NULL``. The flag may be set to indicate the presence of a slot, but a slot may still be unfilled.) ::",
+    "previous": "Ett antal av dessa abstrakta gränssnitt definierades tidigt i utvecklingen av Python-implementeringen.  I synnerhet har nummer-, mappnings- och sekvensprotokollen varit en del av Python sedan början.  Andra protokoll har lagts till över tiden.  För protokoll som är beroende av flera hanterarrutiner från typimplementationen har de äldre protokollen definierats som valfria block av hanterare som refereras av typobjektet.  För nyare protokoll finns det ytterligare slots i huvudtypobjektet, med en flaggbit som sätts för att indikera att slots finns och bör kontrolleras av tolken.  (Flaggbiten anger inte att slotvärdena är icke-``NULL``. Flaggan kan vara satt för att ange att en slot finns, men en slot kan fortfarande vara ofylld) ::",
+    "proposal": "Ett antal av dessa abstrakta gränssnitt definierades tidigt i utvecklingen av Python-implementeringen.  I synnerhet har nummer-, mappnings- och sekvensprotokollen varit en del av Python sedan början.  Andra protokoll har lagts till över tiden.  För protokoll som är beroende av flera hanterarrutiner från typimplementationen har de äldre protokollen definierats som valfria block av hanterare som refereras av typobjektet.  För nyare protokoll finns det ytterligare platser i huvudtypobjektet, med en flaggbit som sätts för att indikera att platser finns och bör kontrolleras av tolken.  (Flaggbiten anger inte att slotvärdena är icke-``NULL``. Flaggan kan vara satt för att ange att en plats finns, men en plats kan fortfarande vara ofylld) ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:1ad976bad24b6f7dff978853f7b804fc:l:sv",
+    "source": "PyNumberMethods   *tp_as_number;\nPySequenceMethods *tp_as_sequence;\nPyMappingMethods  *tp_as_mapping;",
+    "previous": "PyNumberMethods *tp_as_number;\nPySequenceMethods *tp_as_sequence;\nPyMappingMethods *tp_as_mapping;",
+    "proposal": "PyNumberMethods *tp_as_number;\nPySequenceMethods *tp_as_sequence;\nPyMappingMethods *tp_as_mapping;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5794447cdb67a846081b97b1fbca662d:l:sv",
+    "source": "If you wish your object to be able to act like a number, a sequence, or a mapping object, then you place the address of a structure that implements the C type :c:type:`PyNumberMethods`, :c:type:`PySequenceMethods`, or :c:type:`PyMappingMethods`, respectively. It is up to you to fill in this structure with appropriate values. You can find examples of the use of each of these in the :file:`Objects` directory of the Python source distribution. ::",
+    "previous": "Om du vill att ditt objekt ska kunna fungera som ett nummer, en sekvens eller ett mappningsobjekt, så placerar du adressen till en struktur som implementerar C-typen :c:type:`PyNumberMethods`, :c:type:`PySequenceMethods`, eller :c:type:`PyMappingMethods`, respektive. Det är upp till dig att fylla i denna struktur med lämpliga värden. Du kan hitta exempel på användningen av var och en av dessa i :file:`Objects`-katalogen i Python-källdistributionen. ::",
+    "proposal": "Om du vill att ditt objekt ska kunna fungera som ett tal, en sekvens eller ett mappningsobjekt, så placerar du adressen till en struktur som implementerar C-typen :c:type:`PyNumberMethods`, :c:type:`PySequenceMethods`, eller :c:type:`PyMappingMethods`, respektive. Det är upp till dig att fylla i denna struktur med lämpliga värden. Du kan hitta exempel på användningen av var och en av dessa i :file:`Objects`-katalogen i Pythons kälkodsdistribution. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:a234e0457b1de2499b6472c145842987:l:sv",
+    "source": "hashfunc tp_hash;",
+    "previous": "hashfunc tp_hash;",
+    "proposal": "hashfunc tp_hash;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:32fed6f1b5fa7590430f0e1b74f2ac68:l:sv",
+    "source": "This function, if you choose to provide it, should return a hash number for an instance of your data type. Here is a simple example::",
+    "previous": "Denna funktion, om du väljer att tillhandahålla den, ska returnera ett hashnummer för en instans av din datatyp. Här är ett enkelt exempel::",
+    "proposal": "Denna funktion, om du väljer att tillhandahålla den, ska returnera ett hashnummer för en instans av din datatyp. Här är ett enkelt exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:27b5706b441e836a4d11561667d16ad3:l:sv",
+    "source": "static Py_hash_t\nnewdatatype_hash(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    Py_hash_t result;\n    result = self->some_size + 32767 * self->some_number;\n    if (result == -1) {\n        result = -2;\n    }\n    return result;\n}",
+    "previous": "statisk Py_hash_t\nnewdatatype_hash(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    Py_hash_t resultat;\n    resultat = self->some_size + 32767 * self->some_number;\n    if (resultat == -1) {\n        resultat = -2;\n    }\n    return result;\n}",
+    "proposal": "static Py_hash_t\nnewdatatype_hash(PyObject *op)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    Py_hash_t result;\n    result = self->some_size + 32767 * self->some_number;\n    if (result == -1) {\n        result = -2;\n    }\n    return result;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
