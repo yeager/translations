@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:89aad87424f0b875148f2e4f36a0e5e9:l:sv",
+    "source": "Assignments create new names but do not change object identity.  After the assignment ``new = old``, it is guaranteed that ``new is old``.",
+    "previous": "Tilldelningar skapar nya namn men ändrar inte objektets identitet.  Efter tilldelningen ``new = old`` är det garanterat att ``new is old``.",
+    "proposal": "Tilldelningar skapar nya namn men ändrar inte objektets identitet.  Efter tilldelningen ``new = old`` är det garanterat att ``new is old``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:a2a9be09e5ccf99b349bb20297ab8586:l:sv",
+    "source": "Putting an object in a container that stores object references does not change object identity.  After the list assignment ``s[0] = x``, it is guaranteed that ``s[0] is x``.",
+    "previous": "Att placera ett objekt i en behållare som lagrar objektreferenser ändrar inte objektets identitet.  Efter listtilldelningen ``s[0] = x`` är det garanterat att ``s[0] is x``.",
+    "proposal": "Att placera ett objekt i en behållare som lagrar objektreferenser ändrar inte objektets identitet.  Efter listtilldelningen ``s[0] = x`` är det garanterat att ``s[0] is x``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:cb8c235d8b70ceef944199e6f0d965a5:l:sv",
+    "source": "If an object is a singleton, it means that only one instance of that object can exist.  After the assignments ``a = None`` and ``b = None``, it is guaranteed that ``a is b`` because ``None`` is a singleton.",
+    "previous": "Om ett objekt är en singleton betyder det att det bara kan finnas en instans av objektet.  Efter tilldelningarna ``a = None`` och ``b = None`` är det garanterat att ``a is b`` eftersom ``None`` är en singleton.",
+    "proposal": "Om ett objekt är en singleton betyder det att det bara kan finnas en instans av objektet.  Efter tilldelningarna ``a = None`` och ``b = None`` är det garanterat att ``a is b`` eftersom ``None`` är en singleton.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:8c9d7bf960670edfc4fb3d074a72c36d:l:sv",
+    "source": "In most other circumstances, identity tests are inadvisable and equality tests are preferred.  In particular, identity tests should not be used to check constants such as :class:`int` and :class:`str` which aren't guaranteed to be singletons::",
+    "previous": "Under de flesta andra omständigheter är identitetstester inte tillrådliga och likhetstester är att föredra.  I synnerhet bör identitetstester inte användas för att kontrollera konstanter som :class:`int` och :class:`str` som inte garanterat är singletoner::",
+    "proposal": "Under de flesta andra omständigheter är identitetstester inte tillrådliga och likhetstester är att föredra.  I synnerhet bör identitetstester inte användas för att kontrollera konstanter som :class:`int` och :class:`str` som inte garanterat är singletoner::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:d98556bf158cd53a8097246d3e82ec92:l:sv",
+    "source": "Likewise, new instances of mutable containers are never identical::",
+    "previous": "På samma sätt är nya instanser av mutabla behållare aldrig identiska:",
+    "proposal": "På samma sätt är nya instanser av föränderliga behållare aldrig identiska::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1d648cb2a2c63c9cb5e7166e89aa9357:l:sv",
+    "source": "In the standard library code, you will see several common patterns for correctly using identity tests:",
+    "previous": "I standardbibliotekskoden ser du flera vanliga mönster för korrekt användning av identitetstester:",
+    "proposal": "I standardbibliotekskoden ser du flera vanliga mönster för korrekt användning av identitetstester:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:5b3e50056069709d6f1804b4836de718:l:sv",
+    "source": "As recommended by :pep:`8`, an identity test is the preferred way to check for ``None``.  This reads like plain English in code and avoids confusion with other objects that may have boolean values that evaluate to false.",
+    "previous": "Som rekommenderas av :pep:`8`, är ett identitetstest det föredragna sättet att kontrollera för ``None``.  Detta låter som vanlig engelska i koden och undviker förvirring med andra objekt som kan ha booleska värden som utvärderas till false.",
+    "proposal": "Enligt rekommendationen i :pep:`8` är ett identitetstest det föredragna sättet att kontrollera om ett värde är ``None``. Det är lättläst i koden och undviker förväxling med andra objekt vars booleska värde kan bli falskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:52cfe016149bf8e579c7b9f266102307:l:sv",
+    "source": "Detecting optional arguments can be tricky when ``None`` is a valid input value.  In those situations, you can create a singleton sentinel object guaranteed to be distinct from other objects.  For example, here is how to implement a method that behaves like :meth:`dict.pop`:",
+    "previous": "Det kan vara svårt att upptäcka valfria argument när ``None`` är ett giltigt inmatningsvärde.  I sådana situationer kan du skapa ett singleton sentinel-objekt som garanterat skiljer sig från andra objekt.  Så här kan du till exempel implementera en metod som beter sig som :meth:`dict.pop`:",
+    "proposal": "Det kan vara svårt att avgöra om ett valfritt argument har angetts när ``None`` är ett giltigt värde. Då kan du skapa ett unikt sentinel-objekt som garanterat skiljer sig från andra objekt. Så här kan du till exempel implementera en metod som beter sig som :meth:`dict.pop`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:798ddfe530698bc06191ba8b12f77614:l:sv",
+    "source": "Container implementations sometimes need to augment equality tests with identity tests.  This prevents the code from being confused by objects such as ``float('NaN')`` that are not equal to themselves.",
+    "previous": "Containerimplementationer behöver ibland komplettera likhetstester med identitetstester.  Detta förhindrar att koden blir förvirrad av objekt som ``float('NaN')`` som inte är lika med sig själva.",
+    "proposal": "Containerimplementationer behöver ibland komplettera likhetstester med identitetstester.  Detta förhindrar att koden blir förvirrad av objekt som ``float('NaN')`` som inte är lika med sig själva.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:18656c7dff8e038616c0ebc65e1a4b75:l:sv",
+    "source": "For example, here is the implementation of :meth:`!collections.abc.Sequence.__contains__`::",
+    "previous": "Här är till exempel implementeringen av :meth:`!collections.abc.Sequence.__contains__`::",
+    "proposal": "Här är till exempel implementeringen av :meth:`!collections.abc.Sequence.__contains__`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:bb536f92546482fb54f176c8e6e25736:l:sv",
+    "source": "How can a subclass control what data is stored in an immutable instance?",
+    "previous": "Hur kan en underklass styra vilka data som lagras i en oföränderlig instans?",
+    "proposal": "Hur kan en underklass styra vilka data som lagras i en oföränderlig instans?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:6c3f0ebc3396efa0516eed419767597f:l:sv",
+    "source": "When subclassing an immutable type, override the :meth:`~object.__new__` method instead of the :meth:`~object.__init__` method.  The latter only runs *after* an instance is created, which is too late to alter data in an immutable instance.",
+    "previous": "När du subklassar en oföränderlig typ ska du åsidosätta metoden :meth:`~object.__new__` i stället för metoden :meth:`~object.__init__`.  Den senare körs bara *efter* att en instans har skapats, vilket är för sent för att ändra data i en oföränderlig instans.",
+    "proposal": "När du subklassar en oföränderlig typ ska du åsidosätta metoden :meth:`~object.__new__` i stället för metoden :meth:`~object.__init__`.  Den senare körs bara *efter* att en instans har skapats, vilket är för sent för att ändra data i en oföränderlig instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:203a6eca2db5d41e9e1d07cfaf9ae2da:l:sv",
+    "source": "All of these immutable classes have a different signature than their parent class:",
+    "previous": "Alla dessa oföränderliga klasser har en annan signatur än sin överordnade klass:",
+    "proposal": "Alla dessa oföränderliga klasser har en annan signatur än sin överordnade klass:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ecd18b9c987a6b33008bbd606d01339a:l:sv",
+    "source": "The classes can be used like this:",
+    "previous": "Klasserna kan användas på följande sätt:",
+    "proposal": "Klasserna kan användas på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:8befe433c94318d9ac361b6562359f1f:l:sv",
+    "source": ">>> FirstOfMonthDate(2012, 2, 14)\nFirstOfMonthDate(2012, 2, 1)\n>>> NamedInt('ten')\n10\n>>> NamedInt(20)\n20\n>>> TitleStr('Blog: Why Python Rocks')\n'blog-why-python-rocks'",
+    "previous": ">>> FirstOfMonthDate(2012, 2, 14)\nFirstOfMonthDate(2012, 2, 1)\n>>> NamedInt('ten')\n10\n>>> NamedInt(20)\n20\n>>> TitleStr('Blog: Why Python Rocks')\n'blog-why-python-rocks'",
+    "proposal": ">>> FirstOfMonthDate(2012, 2, 14)\nFirstOfMonthDate(2012, 2, 1)\n>>> NamedInt('ten')\n10\n>>> NamedInt(20)\n20\n>>> TitleStr('Blog: Why Python Rocks')\n'blog-why-python-rocks'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1d4eff618008a1f27ef3fd45d9134a05:l:sv",
+    "source": "How do I cache method calls?",
+    "previous": "Hur cachar jag metodanrop?",
+    "proposal": "Hur cachar jag metodanrop?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:0446554362f1aa14d89c0b3693196265:l:sv",
+    "source": "The advantage is that when an instance is no longer used, the cached method result will be released right away.  The disadvantage is that if instances accumulate, so too will the accumulated method results.  They can grow without bound.",
+    "previous": "Fördelen är att när en instans inte längre används kommer det cachade metodresultatet att släppas direkt.  Nackdelen är att om instanser ackumuleras, så kommer även de ackumulerade metodresultaten att göra det.  De kan växa utan gräns.",
+    "proposal": "Fördelen är att när en instans inte längre används kommer det cachade metodresultatet att släppas direkt.  Nackdelen är att om instanser ackumuleras, så kommer även de ackumulerade metodresultaten att göra det.  De kan växa utan gräns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:6680fe92edf741ee13e2698b1c324677:l:sv",
+    "source": "The advantage of the least recently used algorithm is that the cache is bounded by the specified *maxsize*.  The disadvantage is that instances are kept alive until they age out of the cache or until the cache is cleared.",
+    "previous": "Fördelen med den senast använda algoritmen är att cacheminnet begränsas av den angivna *maxstorleken*.  Nackdelen är att instanser hålls vid liv tills de åldras ur cacheminnet eller tills cacheminnet rensas.",
+    "proposal": "Fördelen med algoritmen som tränger ut det minst nyligen använda objektet är att cacheminnet begränsas av det angivna värdet på *maxsize*. Nackdelen är att instanser hålls vid liv tills de trängs ut ur cacheminnet eller tills det rensas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:bcee7c5fdd76aebab950de8e68427354:l:sv",
+    "source": "This example shows the various techniques::",
+    "previous": "Detta exempel visar de olika teknikerna::",
+    "proposal": "Detta exempel visar de olika teknikerna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:66a577b51c0275684c29c070083bb6d4:l:sv",
+    "source": "class Weather:\n    \"Lookup weather information on a government website\"\n\n    def __init__(self, station_id):\n        self._station_id = station_id\n        # The _station_id is private and immutable\n\n    def current_temperature(self):\n        \"Latest hourly observation\"\n        # Do not cache this because old results\n        # can be out of date.\n\n    @cached_property\n    def location(self):\n        \"Return the longitude/latitude coordinates of the station\"\n        # Result only depends on the station_id\n\n    @lru_cache(maxsize=20)\n    def historic_rainfall(self, date, units='mm'):\n        \"Rainfall on a given date\"\n        # Depends on the station_id, date, and units.",
+    "previous": "class Weather:\n    \"Lookup weather information on a government website\"\n\n    def __init__(self, station_id):\n        self._station_id = station_id\n        # The _station_id is private and immutable\n\n    def current_temperature(self):\n        \"Latest hourly observation\"\n        # Do not cache this because old results\n        # can be out of date.\n\n    @cached_property\n    def location(self):\n        \"Return the longitude/latitude coordinates of the station\"\n        # Result only depends on the station_id\n\n    @lru_cache(maxsize=20)\n    def historic_rainfall(self, date, units='mm'):\n        \"Rainfall on a given date\"\n        # Depends on the station_id, date, and units.",
+    "proposal": "class Weather:\n    \"Lookup weather information on a government website\"\n\n    def __init__(self, station_id):\n        self._station_id = station_id\n        # The _station_id is private and immutable\n\n    def current_temperature(self):\n        \"Latest hourly observation\"\n        # Do not cache this because old results\n        # can be out of date.\n\n    @cached_property\n    def location(self):\n        \"Return the longitude/latitude coordinates of the station\"\n        # Result only depends on the station_id\n\n    @lru_cache(maxsize=20)\n    def historic_rainfall(self, date, units='mm'):\n        \"Rainfall on a given date\"\n        # Depends on the station_id, date, and units.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

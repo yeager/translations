@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:5eead6c2271522bdad8567a25897754b:l:sv",
+    "source": "Self is merely a conventional name for the first argument of a method.  A method defined as ``meth(self, a, b, c)`` should be called as ``x.meth(a, b, c)`` for some instance ``x`` of the class in which the definition occurs; the called method will think it is called as ``meth(x, a, b, c)``.",
+    "previous": "Self är bara ett konventionellt namn för det första argumentet i en metod.  En metod som definieras som ``meth(self, a, b, c)`` bör anropas som ``x.meth(a, b, c)`` för någon instans ``x`` av den klass där definitionen förekommer; den anropade metoden kommer att tro att den anropas som ``meth(x, a, b, c)``.",
+    "proposal": "self är bara ett konventionellt namn på metodens första argument. En metod som definieras som ``meth(self, a, b, c)`` bör anropas som ``x.meth(a, b, c)`` för en instans ``x`` av klassen där metoden definieras. Den anropade metoden uppfattar anropet som ``meth(x, a, b, c)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e7a4c22787d1359127efcc7c25191f32:l:sv",
+    "source": "See also :ref:`why-self`.",
+    "previous": "Se även :ref:`why-self`.",
+    "proposal": "Se även :ref:`why-self`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ae33f8cb64d369763f4cea0e9eb6b7f9:l:sv",
+    "source": "How do I check if an object is an instance of a given class or of a subclass of it?",
+    "previous": "Hur kontrollerar jag om ett objekt är en instans av en viss klass eller av en underklass av den?",
+    "proposal": "Hur kontrollerar jag om ett objekt är en instans av en viss klass eller av en underklass av den?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3cc2d84ef607c3194201030ae08dc4a4:l:sv",
+    "source": "from collections.abc import Mapping\n\nclass P:\n     pass\n\nclass C(P):\n    pass\n\nMapping.register(P)",
+    "previous": "from collections.abc import Mapping\n\nclass P:\n     pass\n\nclass C(P):\n    pass\n\nMapping.register(P)",
+    "proposal": "from collections.abc import Mapping\n\nclass P:\n     pass\n\nclass C(P):\n    pass\n\nMapping.register(P)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:d71b59575bfb140e97e7813f98abe925:l:sv",
+    "source": ">>> c = C()\n>>> isinstance(c, C)        # direct\nTrue\n>>> isinstance(c, P)        # indirect\nTrue\n>>> isinstance(c, Mapping)  # virtual\nTrue\n\n# Actual inheritance chain\n>>> type(c).__mro__\n(<class 'C'>, <class 'P'>, <class 'object'>)\n\n# Test for \"true inheritance\"\n>>> Mapping in type(c).__mro__\nFalse",
+    "previous": ">>> c = C()\n>>> isinstance(c, C)        # direct\nTrue\n>>> isinstance(c, P)        # indirect\nTrue\n>>> isinstance(c, Mapping)  # virtual\nTrue\n\n# Actual inheritance chain\n>>> type(c).__mro__\n(<class 'C'>, <class 'P'>, <class 'object'>)\n\n# Test for \"true inheritance\"\n>>> Mapping in type(c).__mro__\nFalse",
+    "proposal": ">>> c = C()\n>>> isinstance(c, C)        # direct\nTrue\n>>> isinstance(c, P)        # indirect\nTrue\n>>> isinstance(c, Mapping)  # virtual\nTrue\n\n# Actual inheritance chain\n>>> type(c).__mro__\n(<class 'C'>, <class 'P'>, <class 'object'>)\n\n# Test for \"true inheritance\"\n>>> Mapping in type(c).__mro__\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1adfe8281d1b4aa9e107688d3d0daa31:l:sv",
+    "source": "Note that most programs do not use :func:`isinstance` on user-defined classes very often.  If you are developing the classes yourself, a more proper object-oriented style is to define methods on the classes that encapsulate a particular behaviour, instead of checking the object's class and doing a different thing based on what class it is.  For example, if you have a function that does something::",
+    "previous": "Observera att de flesta program inte använder :func:`isinstance` på användardefinierade klasser särskilt ofta.  Om du utvecklar klasserna själv är en mer korrekt objektorienterad stil att definiera metoder på klasserna som kapslar in ett visst beteende, istället för att kontrollera objektets klass och göra en annan sak baserat på vilken klass det är.  Om man t.ex. har en funktion som gör något::",
+    "proposal": "Observera att de flesta program sällan använder :func:`isinstance` på användardefinierade klasser. Om du utvecklar klasserna själv är det mer i linje med objektorienterad stil att definiera metoder på klasserna som kapslar in ett visst beteende. Då slipper du kontrollera objektets klass och välja åtgärd efter vilken klass det tillhör. Anta till exempel att du har en funktion som gör följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3d5eadfb00988e0ef387c9fca4057535:l:sv",
+    "source": "def search(obj):\n    if isinstance(obj, Mailbox):\n        ...  # code to search a mailbox\n    elif isinstance(obj, Document):\n        ...  # code to search a document\n    elif ...",
+    "previous": "def search(obj):\n    if isinstance(obj, Brevlåda):\n        ...  # kod för att söka i en brevlåda\n    elif isinstance(obj, Dokument):\n        ...  # kod för att söka i ett dokument\n    elif ...",
+    "proposal": "def search(obj):\n    if isinstance(obj, Mailbox):\n        ...  # code to search a mailbox\n    elif isinstance(obj, Document):\n        ...  # code to search a document\n    elif ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:55981b889883e643dcac2cfe1d752120:l:sv",
+    "source": "A better approach is to define a ``search()`` method on all the classes and just call it::",
+    "previous": "Ett bättre tillvägagångssätt är att definiera en ``search()``\\-metod för alla klasser och bara anropa den::",
+    "proposal": "Ett bättre tillvägagångssätt är att definiera en ``search()``\\-metod för alla klasser och bara anropa den::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:eda70be91dafaac3514cddd9279dda66:l:sv",
+    "source": "class Mailbox:\n    def search(self):\n        ...  # code to search a mailbox\n\nclass Document:\n    def search(self):\n        ...  # code to search a document\n\nobj.search()",
+    "previous": "class Mailbox:\n    def search(self):\n        ...  # code to search a mailbox\n\nclass Document:\n    def search(self):\n        ...  # code to search a document\n\nobj.search()",
+    "proposal": "class Mailbox:\n    def search(self):\n        ...  # code to search a mailbox\n\nclass Document:\n    def search(self):\n        ...  # code to search a document\n\nobj.search()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:c7df467bc2619b32b73af5ae8e5f9715:l:sv",
+    "source": "What is delegation?",
+    "previous": "Vad är delegering?",
+    "proposal": "Vad är delegering?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:80e85939b4d01c2b138d644ffe78643a:l:sv",
+    "source": "Python programmers can easily implement delegation.  For example, the following class implements a class that behaves like a file but converts all written data to uppercase::",
+    "previous": "Python-programmerare kan enkelt implementera delegering.  Till exempel, följande klass implementerar en klass som beter sig som en fil men konverterar all skriven data till versaler::",
+    "proposal": "Python-programmerare kan enkelt implementera delegering. Följande klass beter sig till exempel som en fil men konverterar alla data som skrivs till versaler::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:27b86488dda36ab2ba249f1b56d236f5:l:sv",
+    "source": "class UpperOut:\n\n    def __init__(self, outfile):\n        self._outfile = outfile\n\n    def write(self, s):\n        self._outfile.write(s.upper())\n\n    def __getattr__(self, name):\n        return getattr(self._outfile, name)",
+    "previous": "class UpperOut:\n\n    def __init__(self, outfile):\n        self._outfile = outfile\n\n    def write(self, s):\n        self._outfile.write(s.upper())\n\n    def __getattr__(self, name):\n        return getattr(self._outfile, name)",
+    "proposal": "class UpperOut:\n\n    def __init__(self, outfile):\n        self._outfile = outfile\n\n    def write(self, s):\n        self._outfile.write(s.upper())\n\n    def __getattr__(self, name):\n        return getattr(self._outfile, name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:5e0a747bcb127146dd11e0e6841342d4:l:sv",
+    "source": "Here the ``UpperOut`` class redefines the ``write()`` method to convert the argument string to uppercase before calling the underlying ``self._outfile.write()`` method.  All other methods are delegated to the underlying ``self._outfile`` object.  The delegation is accomplished via the :meth:`~object.__getattr__` method; consult :ref:`the language reference <attribute-access>` for more information about controlling attribute access.",
+    "previous": "Här omdefinierar klassen ``UpperOut`` metoden ``write()`` så att argumentsträngen konverteras till versaler innan den underliggande metoden ``self._outfile.write()`` anropas.  Alla andra metoder delegeras till det underliggande objektet ``self._outfile``.  Delegeringen sker via metoden :meth:`~object.__getattr__`; se :ref:`språkreferensen <attribute-access>` för mer information om hur man kontrollerar attributåtkomst.",
+    "proposal": "Här omdefinierar klassen ``UpperOut`` metoden ``write()`` så att argumentsträngen konverteras till versaler innan den underliggande metoden ``self._outfile.write()`` anropas.  Alla andra metoder delegeras till det underliggande objektet ``self._outfile``.  Delegeringen sker via metoden :meth:`~object.__getattr__`; se :ref:`språkreferensen <attribute-access>` för mer information om hur man kontrollerar attributåtkomst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:0593f38689a5158201e7cf74282e2799:l:sv",
+    "source": "Note that for more general cases delegation can get trickier. When attributes must be set as well as retrieved, the class must define a :meth:`~object.__setattr__` method too, and it must do so carefully.  The basic implementation of :meth:`!__setattr__` is roughly equivalent to the following::",
+    "previous": "Observera att för mer allmänna fall kan delegering bli knepigare. När attribut måste ställas in såväl som hämtas måste klassen definiera en :meth:`~object.__setattr__`\\-metod också, och den måste göra det noggrant.  Den grundläggande implementationen av :meth:`!__setattr__` är ungefär likvärdig med följande::",
+    "proposal": "Observera att delegering kan bli knepigare i mer allmänna fall. När attribut både ska kunna tilldelas och hämtas måste klassen också definiera en metod :meth:`~object.__setattr__`, och det måste ske med omsorg. En grundläggande implementation av :meth:`!__setattr__` motsvarar ungefär följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:891ec403e0e25d32ba40f451ba26024a:l:sv",
+    "source": "class X:\n    ...\n    def __setattr__(self, name, value):\n        self.__dict__[name] = value\n    ...",
+    "previous": "class X:\n    ...\n    def __setattr__(self, name, value):\n        self.__dict__[name] = value\n    ...",
+    "proposal": "class X:\n    ...\n    def __setattr__(self, name, value):\n        self.__dict__[name] = value\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:27325d6a3e79f89d551474387de27ac2:l:sv",
+    "source": "Many :meth:`~object.__setattr__` implementations call :meth:`!object.__setattr__` to set an attribute on self without causing infinite recursion::",
+    "previous": "Många :meth:`~object.__setattr__`\\-implementationer anropar :meth:`!object.__setattr__` för att sätta ett attribut på self utan att orsaka oändlig rekursion::",
+    "proposal": "Många :meth:`~object.__setattr__`\\-implementationer anropar :meth:`!object.__setattr__` för att sätta ett attribut på self utan att orsaka oändlig rekursion::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1204efc91bdea2a81b0a6426f1ab17a1:l:sv",
+    "source": "class X:\n    def __setattr__(self, name, value):\n        # Custom logic here...\n        object.__setattr__(self, name, value)",
+    "previous": "class X:\n    def __setattr__(self, name, value):\n        # Custom logic here...\n        object.__setattr__(self, name, value)",
+    "proposal": "class X:\n    def __setattr__(self, name, value):\n        # Custom logic here...\n        object.__setattr__(self, name, value)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:8d2e2bc4c3fb669f809197dc5787cbcd:l:sv",
+    "source": "Alternatively, it is possible to set attributes by inserting entries into :attr:`self.__dict__ <object.__dict__>` directly.",
+    "previous": "Alternativt är det möjligt att ställa in attribut genom att infoga poster i :attr:`self.__dict__ <object.__dict__>` direkt.",
+    "proposal": "Alternativt är det möjligt att ställa in attribut genom att infoga poster i :attr:`self.__dict__ <object.__dict__>` direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3b79c9f671e73cd12ac6f657290b595e:l:sv",
+    "source": "How do I call a method defined in a base class from a derived class that extends it?",
+    "previous": "Hur anropar jag en metod som är definierad i en basklass från en härledd klass som utökar den?",
+    "proposal": "Hur anropar jag en metod som är definierad i en basklass från en härledd klass som utökar den?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7e2a0956b5b987f97d941bebf29f0fe7:l:sv",
+    "source": "Use the built-in :func:`super` function::",
+    "previous": "Använd den inbyggda funktionen :func:`super`::",
+    "proposal": "Använd den inbyggda funktionen :func:`super`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

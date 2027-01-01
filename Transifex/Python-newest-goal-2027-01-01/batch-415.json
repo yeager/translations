@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:9a03645f50df838030285fdafdb7213d:l:sv",
+    "source": "class Derived(Base):\n    def meth(self):\n        super().meth()  # calls Base.meth",
+    "previous": "class Derived(Base):\n    def meth(self):\n        super().meth()  # calls Base.meth",
+    "proposal": "class Derived(Base):\n    def meth(self):\n        super().meth()  # calls Base.meth",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7f0d918fc672923b3f669161f30d9421:l:sv",
+    "source": "How can I organize my code to make it easier to change the base class?",
+    "previous": "Hur kan jag organisera min kod för att göra det lättare att ändra basklassen?",
+    "proposal": "Hur kan jag organisera min kod för att göra det lättare att ändra basklassen?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b66fdb5021508fa02ee7211cf7fb67d1:l:sv",
+    "source": "class Base:\n    ...\n\nBaseAlias = Base\n\nclass Derived(BaseAlias):\n    ...",
+    "previous": "class Base:\n    ...\n\nBaseAlias = Base\n\nclass Derived(BaseAlias):\n    ...",
+    "proposal": "class Base:\n    ...\n\nBaseAlias = Base\n\nclass Derived(BaseAlias):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:2f67d145890fec44c9549d5d0579d33b:l:sv",
+    "source": "How do I create static class data and static class methods?",
+    "previous": "Hur skapar jag statiska klassdata och statiska klassmetoder?",
+    "proposal": "Hur skapar jag statiska klassdata och statiska klassmetoder?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b44b10b2dab5c1bb1ced64b6bd53f4d9:l:sv",
+    "source": "Both static data and static methods (in the sense of C++ or Java) are supported in Python.",
+    "previous": "Både statiska data och statiska metoder (i den mening som avses i C++ eller Java) stöds i Python.",
+    "proposal": "Både statiska data och statiska metoder (i den mening som avses i C++ eller Java) stöds i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:eee92ee76c7492ee684e95607d21da6f:l:sv",
+    "source": "For static data, simply define a class attribute.  To assign a new value to the attribute, you have to explicitly use the class name in the assignment::",
+    "previous": "För statiska data definierar du helt enkelt ett klassattribut.  För att tilldela ett nytt värde till attributet måste du uttryckligen använda klassnamnet i tilldelningen::",
+    "proposal": "För statiska data definierar du helt enkelt ett klassattribut.  För att tilldela ett nytt värde till attributet måste du uttryckligen använda klassnamnet i tilldelningen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1fe08ca5e466e8ec15f34c17fff5e3b3:l:sv",
+    "source": "class C:\n    count = 0   # number of times C.__init__ called\n\n    def __init__(self):\n        C.count = C.count + 1\n\n    def getcount(self):\n        return C.count  # or return self.count",
+    "previous": "class C:\n    count = 0   # number of times C.__init__ called\n\n    def __init__(self):\n        C.count = C.count + 1\n\n    def getcount(self):\n        return C.count  # or return self.count",
+    "proposal": "class C:\n    count = 0   # number of times C.__init__ called\n\n    def __init__(self):\n        C.count = C.count + 1\n\n    def getcount(self):\n        return C.count  # or return self.count",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e17b4c6bef88e43a8e2e34449811171e:l:sv",
+    "source": "``c.count`` also refers to ``C.count`` for any ``c`` such that ``isinstance(c, C)`` holds, unless overridden by ``c`` itself or by some class on the base-class search path from ``c.__class__`` back to ``C``.",
+    "previous": "``c.count`` refererar också till ``C.count`` för varje ``c`` så att ``isinstance(c, C)`` gäller, såvida det inte åsidosätts av ``c`` själv eller av någon klass på basklasssökvägen från ``c.__class__`` tillbaka till ``C``.",
+    "proposal": "``c.count`` refererar också till ``C.count`` för varje ``c`` där ``isinstance(c, C)`` gäller, såvida värdet inte åsidosätts av ``c`` själv eller av någon klass i sökordningen för basklasser från ``c.__class__`` tillbaka till ``C``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:bdbc5301debc59447b60777d9e9fffab:l:sv",
+    "source": "C.count = 314",
+    "previous": "C.count = 314",
+    "proposal": "C.count = 314",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:4f76ec1f9cc7f367bf2e01609909e08f:l:sv",
+    "source": "Static methods are possible::",
+    "previous": "Statiska metoder är möjliga::",
+    "proposal": "Statiska metoder är möjliga::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:fb7c35cf4a9b6aa9b85e77cafbfc1c13:l:sv",
+    "source": "class C:\n    @staticmethod\n    def static(arg1, arg2, arg3):\n        # No 'self' parameter!\n        ...",
+    "previous": "class C:\n    @staticmethod\n    def static(arg1, arg2, arg3):\n        # No 'self' parameter!\n        ...",
+    "proposal": "class C:\n    @staticmethod\n    def static(arg1, arg2, arg3):\n        # No 'self' parameter!\n        ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:403acc4b1a794f2767a783738ef0aa33:l:sv",
+    "source": "However, a far more straightforward way to get the effect of a static method is via a simple module-level function::",
+    "previous": "Ett mycket enklare sätt att få effekten av en statisk metod är dock via en enkel funktion på modulnivå::",
+    "proposal": "Ett mycket enklare sätt att få effekten av en statisk metod är dock via en enkel funktion på modulnivå::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:dddef7967df85258eeb5599b78ce3a7c:l:sv",
+    "source": "If your code is structured so as to define one class (or tightly related class hierarchy) per module, this supplies the desired encapsulation.",
+    "previous": "Om din kod är strukturerad så att du definierar en klass (eller en nära relaterad klasshierarki) per modul, ger detta den önskade inkapslingen.",
+    "proposal": "Om din kod är strukturerad så att du definierar en klass (eller en nära relaterad klasshierarki) per modul, ger detta den önskade inkapslingen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f62643cfac6fbb6982284a4cdd08bb01:l:sv",
+    "source": "How can I overload constructors (or methods) in Python?",
+    "previous": "Hur kan jag överbelasta konstruktörer (eller metoder) i Python?",
+    "proposal": "Hur kan jag överbelasta konstruktörer (eller metoder) i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:a1fbfcf79f8be637acd38026b40ed4dc:l:sv",
+    "source": "This answer actually applies to all methods, but the question usually comes up first in the context of constructors.",
+    "previous": "Det här svaret gäller egentligen alla metoder, men frågan dyker oftast upp först i samband med konstruktörer.",
+    "proposal": "Det här svaret gäller egentligen alla metoder, men frågan dyker oftast upp först i samband med konstruktörer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f194c8133197f296990d79c0b4e63079:l:sv",
+    "source": "class C {\n    C() { cout << \"No arguments\\n\"; }\n    C(int i) { cout << \"Argument is \" << i << \"\\n\"; }\n}",
+    "previous": "class C {\n    C() { cout << \"No arguments\\n\"; }\n    C(int i) { cout << \"Argument is \" << i << \"\\n\"; }\n}",
+    "proposal": "class C {\n    C() { cout << \"No arguments\\n\"; }\n    C(int i) { cout << \"Argument is \" << i << \"\\n\"; }\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:db75b4263a303aafdf2db0831ca135ea:l:sv",
+    "source": "In Python you have to write a single constructor that catches all cases using default arguments.  For example::",
+    "previous": "I Python måste man skriva en enda konstruktor som fångar upp alla fall med hjälp av standardargument.  Till exempel::",
+    "proposal": "I Python måste du skriva en enda konstruktor som hanterar alla fall med hjälp av standardvärden för argumenten. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b2c372320d986e4e0bd0b4c3b176fcfc:l:sv",
+    "source": "class C:\n    def __init__(self, i=None):\n        if i is None:\n            print(\"No arguments\")\n        else:\n            print(\"Argument is\", i)",
+    "previous": "class C:\n    def __init__(self, i=None):\n        if i is None:\n            print(\"No arguments\")\n        else:\n            print(\"Argument is\", i)",
+    "proposal": "class C:\n    def __init__(self, i=None):\n        if i is None:\n            print(\"No arguments\")\n        else:\n            print(\"Argument is\", i)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:c695d5540ce0157fa5c823933384dcc2:l:sv",
+    "source": "This is not entirely equivalent, but close enough in practice.",
+    "previous": "Detta är inte helt likvärdigt, men tillräckligt nära i praktiken.",
+    "proposal": "Detta är inte helt likvärdigt, men tillräckligt nära i praktiken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3977254a00ad044a87c8ce37bd444898:l:sv",
+    "source": "def __init__(self, *args):\n    ...",
+    "previous": "def __init__(self, *args):\n    ...",
+    "proposal": "def __init__(self, *args):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
