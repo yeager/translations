@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:aeb27d3dc18c14acd9e757625982c818:l:sv",
+    "source": "How do I program using threads?",
+    "previous": "Hur programmerar jag med trådar?",
+    "proposal": "Hur programmerar jag med trådar?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a6e719901544b3940a5602cb4268b979:l:sv",
+    "source": "Be sure to use the :mod:`threading` module and not the :mod:`_thread` module. The :mod:`threading` module builds convenient abstractions on top of the low-level primitives provided by the :mod:`_thread` module.",
+    "previous": "Var noga med att använda modulen :mod:`threading` och inte modulen :mod:`_thread`. Modulen :mod:`threading` bygger praktiska abstraktioner ovanpå de primitiver på låg nivå som tillhandahålls av modulen :mod:`_thread`.",
+    "proposal": "Var noga med att använda modulen :mod:`threading` och inte modulen :mod:`_thread`. Modulen :mod:`threading` bygger praktiska abstraktioner ovanpå de primitiver på låg nivå som tillhandahålls av modulen :mod:`_thread`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:4fa0ef7cb3563f6b255cc521429b8568:l:sv",
+    "source": "How do I parcel out work among a bunch of worker threads?",
+    "previous": "Hur delar jag upp arbetet mellan ett antal arbetstrådar?",
+    "proposal": "Hur delar jag upp arbetet mellan ett antal arbetstrådar?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:ec35d459ca44ed03ba28bbcc15b37429:l:sv",
+    "source": "The easiest way is to use the :mod:`concurrent.futures` module, especially the :mod:`~concurrent.futures.ThreadPoolExecutor` class.",
+    "previous": "Det enklaste sättet är att använda modulen :mod:`concurrent.futures`, särskilt klassen :mod:`~concurrent.futures.ThreadPoolExecutor`.",
+    "proposal": "Det enklaste sättet är att använda modulen :mod:`concurrent.futures`, särskilt klassen :class:`~concurrent.futures.ThreadPoolExecutor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:aec60725c3c966b36dcb32e2c83ce7c5:l:sv",
+    "source": "Or, if you want fine control over the dispatching algorithm, you can write your own logic manually.  Use the :mod:`queue` module to create a queue containing a list of jobs.  The :class:`~queue.Queue` class maintains a list of objects and has a ``.put(obj)`` method that adds items to the queue and a ``.get()`` method to return them.  The class will take care of the locking necessary to ensure that each job is handed out exactly once.",
+    "previous": "Eller, om du vill ha fin kontroll över dispatching-algoritmen, kan du skriva din egen logik manuellt.  Använd modulen :mod:`queue` för att skapa en kö som innehåller en lista med jobb.  Klassen :class:`~queue.Queue` underhåller en lista med objekt och har en metod ``.put(obj)`` som lägger till objekt i kön och en metod ``.get()`` som returnerar dem.  Klassen tar hand om den låsning som krävs för att säkerställa att varje jobb delas ut exakt en gång.",
+    "proposal": "Om du vill styra fördelningsalgoritmen i detalj kan du skriva din egen logik. Använd modulen :mod:`queue` för att skapa en kö med en lista över jobb. Klassen :class:`~queue.Queue` håller en lista med objekt och har metoden ``.put(obj)`` som lägger till objekt i kön och metoden ``.get()`` som hämtar dem. Klassen sköter den låsning som krävs för att varje jobb ska delas ut exakt en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:607f46e1ba52f7a8d1597ff02210e951:l:sv",
+    "source": "Here's a trivial example::",
+    "previous": "Här är ett trivialt exempel::",
+    "proposal": "Här är ett trivialt exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:fa948366d78aee47fc872fad1fa16fdb:l:sv",
+    "source": "import threading, queue, time\n\n# The worker thread gets jobs off the queue.  When the queue is empty, it\n# assumes there will be no more work and exits.\n# (Realistically workers will run until terminated.)\ndef worker():\n    print('Running worker')\n    time.sleep(0.1)\n    while True:\n        try:\n            arg = q.get(block=False)\n        except queue.Empty:\n            print('Worker', threading.current_thread(), end=' ')\n            print('queue empty')\n            break\n        else:\n            print('Worker', threading.current_thread(), end=' ')\n            print('running with argument', arg)\n            time.sleep(0.5)\n\n# Create queue\nq = queue.Queue()\n\n# Start a pool of 5 workers\nfor i in range(5):\n    t = threading.Thread(target=worker, name='worker %i' % (i+1))\n    t.start()\n\n# Begin adding work to the queue\nfor i in range(50):\n    q.put(i)\n\n# Give threads time to run\nprint('Main thread sleeping')\ntime.sleep(5)",
+    "previous": "import trådning, kö, tid\n\n# Arbetartråden tar bort jobb från kön.  När kön är tom antar den\n# antar den att det inte kommer att finnas mer arbete och avslutas.\n# (Realistiskt sett körs arbetare tills de avslutas.)\ndef arbetare():\n    print('Kör arbetare')\n    time.sleep(0.1)\n    medan True:\n        try:\n            arg = q.get(block=False)\n        except queue.Empty:\n            print('Worker', threading.current_thread(), end=' ')\n            print('kö tom')\n            break\n        annars:\n            print('Worker', threading.current_thread(), end=' ')\n            print('kör med argument', arg)\n            tid.sömn(0.5)\n\n# Skapa kö\nq = queue.Queue()\n\n# Starta en pool med 5 arbetare\nför i i intervallet(5):\n    t = threading.Thread(target=arbetare, name='arbetare %i' % (i+1))\n    t.start()\n\n# Börja lägga till arbete i kön\nför i i intervallet(50):\n    q.put(i)\n\n# Ge trådarna tid att köra\nprint('Huvudtråden sover')\ntime.sleep(5)",
+    "proposal": "import threading, queue, time\n\n# The worker thread gets jobs off the queue.  When the queue is empty, it\n# assumes there will be no more work and exits.\n# (Realistically workers will run until terminated.)\ndef worker():\n    print('Running worker')\n    time.sleep(0.1)\n    while True:\n        try:\n            arg = q.get(block=False)\n        except queue.Empty:\n            print('Worker', threading.current_thread(), end=' ')\n            print('queue empty')\n            break\n        else:\n            print('Worker', threading.current_thread(), end=' ')\n            print('running with argument', arg)\n            time.sleep(0.5)\n\n# Create queue\nq = queue.Queue()\n\n# Start a pool of 5 workers\nfor i in range(5):\n    t = threading.Thread(target=worker, name='worker %i' % (i+1))\n    t.start()\n\n# Begin adding work to the queue\nfor i in range(50):\n    q.put(i)\n\n# Give threads time to run\nprint('Main thread sleeping')\ntime.sleep(5)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:4f09ce20b322c730a57305a87cff6dcd:l:sv",
+    "source": "When run, this will produce the following output:",
+    "previous": "När detta körs kommer det att ge följande resultat:",
+    "proposal": "När detta körs kommer det att ge följande resultat:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:b93034fd8b63fed3a9d0baa854ec7e84:l:sv",
+    "source": "Running worker\nRunning worker\nRunning worker\nRunning worker\nRunning worker\nMain thread sleeping\nWorker <Thread(worker 1, started 130283832797456)> running with argument 0\nWorker <Thread(worker 2, started 130283824404752)> running with argument 1\nWorker <Thread(worker 3, started 130283816012048)> running with argument 2\nWorker <Thread(worker 4, started 130283807619344)> running with argument 3\nWorker <Thread(worker 5, started 130283799226640)> running with argument 4\nWorker <Thread(worker 1, started 130283832797456)> running with argument 5\n...",
+    "previous": "Löpande arbetare\nLöpande arbetare\nLöpande arbetare\nLöpande arbetare\nLöpande arbetare\nHuvudtråden sover\nArbetare <Tråd(arbetare 1, startade 130283832797456)> körs med argument 0\nArbetare <Tråd (arbetare 2, startade 130283824404752)> körs med argument 1\nArbetare <Tråd (arbetare 3, startad 130283816012048)> körs med argument 2\nArbetare <Tråd (arbetare 4, startad 130283807619344)> körs med argument 3\nArbetare <Tråd (arbetare 5, startad 130283799226640)> körs med argument 4\nWorker <Thread(worker 1, startad 130283832797456)> körs med argument 5\n...",
+    "proposal": "Running worker\nRunning worker\nRunning worker\nRunning worker\nRunning worker\nMain thread sleeping\nWorker <Thread(worker 1, started 130283832797456)> running with argument 0\nWorker <Thread(worker 2, started 130283824404752)> running with argument 1\nWorker <Thread(worker 3, started 130283816012048)> running with argument 2\nWorker <Thread(worker 4, started 130283807619344)> running with argument 3\nWorker <Thread(worker 5, started 130283799226640)> running with argument 4\nWorker <Thread(worker 1, started 130283832797456)> running with argument 5\n...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:54b1903fd1387207cfd6ff7a5e6a2d55:l:sv",
+    "source": "Consult the module's documentation for more details; the :class:`~queue.Queue` class provides a featureful interface.",
+    "previous": "Läs modulens dokumentation för mer information; klassen :class:`~queue.Queue` ger ett användbart gränssnitt.",
+    "proposal": "Läs modulens dokumentation för mer information; klassen :class:`~queue.Queue` ger ett användbart gränssnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:f95c0d38af21217b0e637081aebc9f54:l:sv",
+    "source": "What kinds of global value mutation are thread-safe?",
+    "previous": "Vilka typer av mutation av globala värden är tråd-säkra?",
+    "proposal": "Vilka typer av mutation av globala värden är tråd-säkra?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:75e897282ac29ca977fff784119ce1a9:l:sv",
+    "source": "A :term:`global interpreter lock` (GIL) is used internally to ensure that only one thread runs in the Python VM at a time.  In general, Python offers to switch among threads only between bytecode instructions; how frequently it switches can be set via :func:`sys.setswitchinterval`.  Each bytecode instruction and therefore all the C implementation code reached from each instruction is therefore atomic from the point of view of a Python program.",
+    "previous": "En :term:``global interpreter lock`` (GIL) används internt för att säkerställa att endast en tråd körs i Python VM åt gången.  I allmänhet erbjuder Python att växla mellan trådar endast mellan bytecode-instruktioner; hur ofta den växlar kan ställas in via :func:`sys.setswitchinterval`.  Varje bytecode-instruktion och därmed all C-implementeringskod som nås från varje instruktion är därför atomisk ur ett Python-programs synvinkel.",
+    "proposal": "Ett :term:`global interpreter lock` (GIL) används internt för att säkerställa att bara en tråd i taget körs i Pythons virtuella maskin. I allmänhet kan Python bara växla mellan trådar mellan bytekodsinstruktioner. Hur ofta växlingen sker kan ställas in via :func:`sys.setswitchinterval`. Varje bytekodsinstruktion och all C-kod som anropas från den är därför atomär ur ett Python-programs perspektiv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:1a5b21138b74b92e36ff327dad8fab57:l:sv",
+    "source": "In theory, this means an exact accounting requires an exact understanding of the PVM bytecode implementation.  In practice, it means that operations on shared variables of built-in data types (ints, lists, dicts, etc) that \"look atomic\" really are.",
+    "previous": "I teorin innebär detta att en exakt redovisning kräver en exakt förståelse av PVM:s bytecode-implementering.  I praktiken innebär det att operationer på delade variabler av inbyggda datatyper (ints, lists, dicts, etc) som \"ser atomiska ut\" verkligen är det.",
+    "proposal": "I teorin innebär detta att en exakt bedömning kräver en exakt förståelse av PVM:s bytekodsimplementation. I praktiken innebär det att operationer på delade variabler av inbyggda datatyper (heltal, listor, lexikon osv.) som ”ser atomära ut” faktiskt är det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:11c76bf3e3e8d44e9e773706dcc2ffd4:l:sv",
+    "source": "For example, the following operations are all atomic (L, L1, L2 are lists, D, D1, D2 are dicts, x, y are objects, i, j are ints)::",
+    "previous": "Till exempel är följande operationer alla atomära (L, L1, L2 är listor, D, D1, D2 är dikter, x, y är objekt, i, j är ints)::",
+    "proposal": "Till exempel är följande operationer alla atomära (L, L1 och L2 är listor, D, D1 och D2 är lexikon, x och y är objekt och i och j är heltal)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:4419bfcc6f5230be41ee41f89e9ea906:l:sv",
+    "source": "L.append(x)\nL1.extend(L2)\nx = L[i]\nx = L.pop()\nL1[i:j] = L2\nL.sort()\nx = y\nx.field = y\nD[x] = y\nD1.update(D2)\nD.keys()",
+    "previous": "L.append(x)\nL1.extend(L2)\nx = L[i]\nx = L.pop()\nL1[i:j] = L2\nL.sort()\nx = y\nx.fält = y\nD[x] = y\nD1.update(D2)\nD.nycklar()",
+    "proposal": "L.append(x)\nL1.extend(L2)\nx = L[i]\nx = L.pop()\nL1[i:j] = L2\nL.sort()\nx = y\nx.field = y\nD[x] = y\nD1.update(D2)\nD.keys()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:1fe6f91cc85c20feafdc403f4afc9b01:l:sv",
+    "source": "These aren't::",
+    "previous": "De här är inte::",
+    "proposal": "De här är inte::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:3fc08c1af78ecf17d2c7ec9a72212db8:l:sv",
+    "source": "i = i+1\nL.append(L[-1])\nL[i] = L[j]\nD[x] = D[x] + 1",
+    "previous": "i = i+1\nL.append(L[-1])\nL[i] = L[j]\nD[x] = D[x] + 1",
+    "proposal": "i = i+1\nL.append(L[-1])\nL[i] = L[j]\nD[x] = D[x] + 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6bdeaf40f6da65d5e7792ec175aa4052:l:sv",
+    "source": "Operations that replace other objects may invoke those other objects' :meth:`~object.__del__` method when their reference count reaches zero, and that can affect things.  This is especially true for the mass updates to dictionaries and lists.  When in doubt, use a mutex!",
+    "previous": "Operationer som ersätter andra objekt kan åberopa dessa andra objekts :meth:`~object.__del__`-metod när deras referensantal når noll, och det kan påverka saker och ting.  Detta gäller särskilt för massuppdateringar av lexikon och listor.  När du är osäker, använd en mutex!",
+    "proposal": "Operationer som ersätter andra objekt kan anropa dessa objekts :meth:`~object.__del__`-metod när deras referensantal når noll, vilket kan påverka resultatet. Detta gäller särskilt massuppdateringar av lexikon och listor. Använd en mutex om du är osäker!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a98f6c04517bf4adfde4d993711646fa:l:sv",
+    "source": "Can't we get rid of the Global Interpreter Lock?",
+    "previous": "Kan vi inte bli av med det globala tolklåset?",
+    "proposal": "Kan vi inte bli av med det globala tolklåset?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:cba1538276ea44ff692471dc6fb3260e:l:sv",
+    "source": "The :term:`global interpreter lock` (GIL) is often seen as a hindrance to Python's deployment on high-end multiprocessor server machines, because a multi-threaded Python program effectively only uses one CPU, due to the insistence that (almost) all Python code can only run while the GIL is held.",
+    "previous": "Den :term:`global interpreter lock` (GIL) ses ofta som ett hinder för Pythons användning på avancerade servermaskiner med flera processorer, eftersom ett flertrådat Python-program i praktiken bara använder en CPU, på grund av att (nästan) all Python-kod bara kan köras medan GIL hålls.",
+    "proposal": "Den :term:`global interpreter lock` (GIL) ses ofta som ett hinder för Pythons användning på avancerade servermaskiner med flera processorer, eftersom ett flertrådat Python-program i praktiken bara använder en CPU, på grund av att (nästan) all Python-kod bara kan köras medan GIL hålls.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

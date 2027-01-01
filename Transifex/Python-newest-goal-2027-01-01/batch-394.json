@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a02b2bcf0c2ab9acbe8141bcdc613bea:l:sv",
+    "source": "How do I make a Python script executable on Unix?",
+    "previous": "Hur gör jag ett Python-skript körbart på Unix?",
+    "proposal": "Hur gör jag ett Python-skript körbart på Unix?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6f4f1065b55783caf0e347098ed7341f:l:sv",
+    "source": "You need to do two things: the script file's mode must be executable and the first line must begin with ``#!`` followed by the path of the Python interpreter.",
+    "previous": "Du måste göra två saker: skriptfilens läge måste vara exekverbart och den första raden måste börja med ``#!`` följt av sökvägen till Python-tolken.",
+    "proposal": "Du måste göra två saker. Skriptfilens behörigheter måste tillåta körning och den första raden måste börja med ``#!`` följt av sökvägen till Python-tolken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:e6a8bc815a2b69aeb1318b57688ae263:l:sv",
+    "source": "The first is done by executing ``chmod +x scriptfile`` or perhaps ``chmod 755 scriptfile``.",
+    "previous": "Det första görs genom att köra ``chmod +x scriptfile`` eller kanske ``chmod 755 scriptfile``.",
+    "proposal": "Det första görs genom att köra ``chmod +x scriptfile`` eller kanske ``chmod 755 scriptfile``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:893495a7970375655ddd8e3cbf7428a8:l:sv",
+    "source": "The second can be done in a number of ways.  The most straightforward way is to write ::",
+    "previous": "Det andra kan göras på ett antal olika sätt.  Det mest okomplicerade sättet är att skriva ::",
+    "proposal": "Det andra kan göras på ett antal olika sätt.  Det mest okomplicerade sättet är att skriva ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:67752fbfbf5d9f178694017992fa79ba:l:sv",
+    "source": "#!/usr/local/bin/python",
+    "previous": "#!/usr/local/bin/python",
+    "proposal": "#!/usr/local/bin/python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6183246f463a8f316a836697191b005f:l:sv",
+    "source": "as the very first line of your file, using the pathname for where the Python interpreter is installed on your platform.",
+    "previous": "som den allra första raden i din fil, med sökvägen till den plats där Python-tolken är installerad på din plattform.",
+    "proposal": "som den allra första raden i din fil, med sökvägen till den plats där Python-tolken är installerad på din plattform.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:4a0cf10ed7eaa065920716e8a070849f:l:sv",
+    "source": "If you would like the script to be independent of where the Python interpreter lives, you can use the :program:`env` program.  Almost all Unix variants support the following, assuming the Python interpreter is in a directory on the user's :envvar:`PATH`::",
+    "previous": "Om du vill att skriptet ska vara oberoende av var Python-tolken finns, kan du använda programmet :program:`env`.  Nästan alla Unix-varianter stöder följande, förutsatt att Python-tolken finns i en katalog på användarens :envvar:`PATH`::",
+    "proposal": "Om du vill att skriptet ska vara oberoende av var Python-tolken finns, kan du använda programmet :program:`env`.  Nästan alla Unix-varianter stöder följande, förutsatt att Python-tolken finns i en katalog på användarens :envvar:`PATH`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:7783ee20325050c45444bcb88bba8209:l:sv",
+    "source": "#!/usr/bin/env python",
+    "previous": "#!/usr/bin/env python",
+    "proposal": "#!/usr/bin/env python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:17b3860960fbf1834eaca1a16ea905fb:l:sv",
+    "source": "*Don't* do this for CGI scripts.  The :envvar:`PATH` variable for CGI scripts is often very minimal, so you need to use the actual absolute pathname of the interpreter.",
+    "previous": "*Gör inte* detta för CGI-skript.  Variabeln :envvar:`PATH` för CGI-skript är ofta mycket minimal, så du måste använda det faktiska absoluta sökvägsnamnet för tolken.",
+    "proposal": "*Gör inte* detta för CGI-skript. Miljövariabeln :envvar:`PATH` för CGI-skript har ofta ett mycket begränsat värde, så du behöver använda tolkens absoluta sökväg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6e0fbd5b452665afa4a07da86d381b6b:l:sv",
+    "source": "Occasionally, a user's environment is so full that the :program:`/usr/bin/env` program fails; or there's no env program at all.  In that case, you can try the following hack (due to Alex Rezinsky):",
+    "previous": "Ibland är en användares miljö så full att programmet :program:`/usr/bin/env` misslyckas; eller så finns det inget env-program alls.  I så fall kan du prova följande hack (tack vare Alex Rezinsky):",
+    "proposal": "Ibland är en användares miljö så full att programmet :program:`/usr/bin/env` misslyckas; eller så finns det inget env-program alls.  I så fall kan du prova följande hack (tack vare Alex Rezinsky):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:34670061e084af8a5751b4f02d563858:l:sv",
+    "source": "#! /bin/sh\n\"\"\":\"\nexec python $0 ${1+\"$@\"}\n\"\"\"",
+    "previous": "#! /bin/sh\n\"\"\":\"\nexekvera python $0 ${1+\"$@\"}\n\"\"\"",
+    "proposal": "#! /bin/sh\n\"\"\":\"\nexec python $0 ${1+\"$@\"}\n\"\"\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:2ddc943ec16e48767def693ecf952c71:l:sv",
+    "source": "The minor disadvantage is that this defines the script's __doc__ string. However, you can fix that by adding ::",
+    "previous": "Den lilla nackdelen är att detta definierar skriptets __doc__-sträng. Du kan dock åtgärda det genom att lägga till ::",
+    "proposal": "Den lilla nackdelen är att detta definierar skriptets __doc__-sträng. Du kan dock åtgärda det genom att lägga till ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:dca7e5963519afc1a87aa530bd136dd3:l:sv",
+    "source": "__doc__ = \"\"\"...Whatever...\"\"\"",
+    "previous": "__doc__ = \"\"\"...Vad som helst...\"\"\"",
+    "proposal": "__doc__ = \"\"\"...Vad som helst...\"\"\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:b26343abb546b183986391d695b8e27c:l:sv",
+    "source": "Is there a curses/termcap package for Python?",
+    "previous": "Finns det ett curses/termcap-paket för Python?",
+    "proposal": "Finns det ett curses/termcap-paket för Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:bf53544a4ed034f53b6acf4fcb44cf97:l:sv",
+    "source": "For Unix variants: The standard Python source distribution comes with a curses module in the :source:`Modules` subdirectory, though it's not compiled by default. (Note that this is not available in the Windows distribution -- there is no curses module for Windows.)",
+    "previous": "För Unix-varianter: Standarddistributionen av Python-källkod innehåller en curses-modul i underkatalogen :source:`Modules`, men den är inte kompilerad som standard. (Observera att detta inte är tillgängligt i Windows-distributionen - det finns ingen curses-modul för Windows)",
+    "proposal": "För Unix-varianter: Standarddistributionen av Python-källkod innehåller en curses-modul i underkatalogen :source:`Modules`, men den är inte kompilerad som standard. (Observera att detta inte är tillgängligt i Windows-distributionen - det finns ingen curses-modul för Windows)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:d136962ae6a805054943fcaf16b4b824:l:sv",
+    "source": "The :mod:`curses` module supports basic curses features as well as many additional functions from ncurses and SYSV curses such as colour, alternative character set support, pads, and mouse support. This means the module isn't compatible with operating systems that only have BSD curses, but there don't seem to be any currently maintained OSes that fall into this category.",
+    "previous": "Modulen :mod:`curses` stöder de grundläggande funktionerna i curses samt många ytterligare funktioner från ncurses och SYSV curses, t.ex. färg, stöd för alternativa teckenuppsättningar, block och musstöd. Detta innebär att modulen inte är kompatibel med operativsystem som endast har BSD curses, men det verkar inte finnas några operativsystem som för närvarande underhålls som faller inom denna kategori.",
+    "proposal": "Modulen :mod:`curses` stöder de grundläggande funktionerna i curses samt många ytterligare funktioner från ncurses och SYSV curses, såsom färg, stöd för alternativa teckenuppsättningar, paddar och musstöd. Det innebär att modulen inte är kompatibel med operativsystem som bara har BSD curses, men det verkar inte finnas några operativsystem som fortfarande underhålls och hör till denna kategori.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:1f91479b820d4e69068a42e58dce2591:l:sv",
+    "source": "Is there an equivalent to C's onexit() in Python?",
+    "previous": "Finns det en motsvarighet till C:s onexit() i Python?",
+    "proposal": "Finns det en motsvarighet till C:s onexit() i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:32b0004f119633d82717e26025819ea6:l:sv",
+    "source": "The :mod:`atexit` module provides a register function that is similar to C's :c:func:`!onexit`.",
+    "previous": "Modulen :mod:`atexit` tillhandahåller en registerfunktion som liknar C:s :c:func:`!onexit`.",
+    "proposal": "Modulen :mod:`atexit` tillhandahåller en registerfunktion som liknar C:s :c:func:`!onexit`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:90a86ad1e784abe6ec48e834e17e2a34:l:sv",
+    "source": "Why don't my signal handlers work?",
+    "previous": "Varför fungerar inte mina signalhanterare?",
+    "proposal": "Varför fungerar inte mina signalhanterare?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:c255f621138ed28b8a98b508007018e3:l:sv",
+    "source": "The most common problem is that the signal handler is declared with the wrong argument list.  It is called as ::",
+    "previous": "Det vanligaste problemet är att signalhanteraren deklareras med fel argumentlista.  Det kallas som ::",
+    "proposal": "Det vanligaste problemet är att signalhanteraren deklareras med fel argumentlista. Den anropas så här ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

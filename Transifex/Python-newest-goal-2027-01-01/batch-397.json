@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:13167169aca68d59a7e3e9fdfe7db4d5:l:sv",
+    "source": "Judicious use of C extensions will also help; if you use a C extension to perform a time-consuming task, the extension can release the GIL while the thread of execution is in the C code and allow other threads to get some work done.  Some standard library modules such as :mod:`zlib` and :mod:`hashlib` already do this.",
+    "previous": "Om du använder ett C-tillägg för att utföra en tidskrävande uppgift kan tillägget släppa GIL medan exekveringstråden befinner sig i C-koden och låta andra trådar få lite arbete gjort.  Vissa standardbiblioteksmoduler som :mod:`zlib` och :mod:`hashlib` gör redan detta.",
+    "proposal": "Ett väl avvägt bruk av C-tillägg kan också hjälpa. Om du använder ett C-tillägg för en tidskrävande uppgift kan tillägget släppa GIL medan tråden kör C-koden och låta andra trådar arbeta. Vissa moduler i standardbiblioteket, som :mod:`zlib` och :mod:`hashlib`, gör redan detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a4b5e97ecc79a9330cac6a702dbb1f81:l:sv",
+    "source": "Input and Output",
+    "previous": "Inmatning och utmatning",
+    "proposal": "Inmatning och utmatning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:76b150f65163562d04b33ddbff4de41f:l:sv",
+    "source": "How do I delete a file? (And other file questions...)",
+    "previous": "Hur tar jag bort en fil? (Och andra frågor om filer...)",
+    "proposal": "Hur tar jag bort en fil? (Och andra frågor om filer...)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:24d8c5503e8de8392bff7a0c74d05a61:l:sv",
+    "source": "Use ``os.remove(filename)`` or ``os.unlink(filename)``; for documentation, see the :mod:`os` module.  The two functions are identical; :func:`~os.unlink` is simply the name of the Unix system call for this function.",
+    "previous": "Använd ``os.remove(filnamn)`` eller ``os.unlink(filnamn)``; för dokumentation, se modulen :mod:`os`.  De två funktionerna är identiska; :func:`~os.unlink` är helt enkelt namnet på Unix systemanrop för den här funktionen.",
+    "proposal": "Använd ``os.remove(filename)`` eller ``os.unlink(filename)``. Se modulen :mod:`os` för dokumentation. De två funktionerna är identiska. :func:`~os.unlink` är helt enkelt namnet på Unix-systemanropet för den här funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:d3dd29169e1ae2b86cad46570f817091:l:sv",
+    "source": "To remove a directory, use :func:`os.rmdir`; use :func:`os.mkdir` to create one. ``os.makedirs(path)`` will create any intermediate directories in ``path`` that don't exist. ``os.removedirs(path)`` will remove intermediate directories as long as they're empty; if you want to delete an entire directory tree and its contents, use :func:`shutil.rmtree`.",
+    "previous": "För att ta bort en katalog, använd :func:`os.rmdir`; använd :func:`os.mkdir` för att skapa en. ``os.makedirs(path)`` skapar alla mellanliggande kataloger i ``path`` som inte finns. ``os.removedirs(path)`` tar bort mellanliggande kataloger så länge de är tomma; om du vill ta bort ett helt katalogträd och dess innehåll, använd :func:`shutil.rmtree`.",
+    "proposal": "För att ta bort en katalog, använd :func:`os.rmdir`; använd :func:`os.mkdir` för att skapa en. ``os.makedirs(path)`` skapar alla mellanliggande kataloger i ``path`` som inte finns. ``os.removedirs(path)`` tar bort mellanliggande kataloger så länge de är tomma; om du vill ta bort ett helt katalogträd och dess innehåll, använd :func:`shutil.rmtree`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:c0c4dfdcadacc47a028ccd5111c25982:l:sv",
+    "source": "To rename a file, use ``os.rename(old_path, new_path)``.",
+    "previous": "Om du vill byta namn på en fil använder du ``os.rename(old_path, new_path)``.",
+    "proposal": "Om du vill byta namn på en fil använder du ``os.rename(old_path, new_path)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:c9dafe0ab16ce283544c25e21dec8e12:l:sv",
+    "source": "To truncate a file, open it using ``f = open(filename, \"rb+\")``, and use ``f.truncate(offset)``; offset defaults to the current seek position.  There's also ``os.ftruncate(fd, offset)`` for files opened with :func:`os.open`, where *fd* is the file descriptor (a small integer).",
+    "previous": "För att trunkera en fil öppnar du den med ``f = open(filnamn, \"rb+\")`` och använder ``f.truncate(offset)``; offset är standardvärdet för den aktuella sökpositionen.  Det finns också ``os.ftruncate(fd, offset)`` för filer som öppnas med :func:`os.open`, där *fd* är filbeskrivaren (ett litet heltal).",
+    "proposal": "För att trunkera en fil öppnar du den med ``f = open(filename, \"rb+\")`` och använder ``f.truncate(offset)``. Som standard används den aktuella sökpositionen som offset. För filer som öppnats med :func:`os.open` finns också ``os.ftruncate(fd, offset)``, där *fd* är filbeskrivaren (ett litet heltal).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:eddad3c913a686840dc3ee27f753db12:l:sv",
+    "source": "The :mod:`shutil` module also contains a number of functions to work on files including :func:`~shutil.copyfile`, :func:`~shutil.copytree`, and :func:`~shutil.rmtree`.",
+    "previous": "Modulen :mod:`shutil` innehåller också ett antal funktioner för att arbeta med filer, bland annat :func:`~shutil.copyfile`, :func:`~shutil.copytree` och :func:`~shutil.rmtree`.",
+    "proposal": "Modulen :mod:`shutil` innehåller också ett antal funktioner för att arbeta med filer, bland annat :func:`~shutil.copyfile`, :func:`~shutil.copytree` och :func:`~shutil.rmtree`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:e2f70dbcdf5758ef41509d002e41f29a:l:sv",
+    "source": "How do I copy a file?",
+    "previous": "Hur kopierar jag en fil?",
+    "proposal": "Hur kopierar jag en fil?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:85347f6c6688260e8ed9375cdfbfd545:l:sv",
+    "source": "The :mod:`shutil` module contains a :func:`~shutil.copyfile` function. Note that on Windows NTFS volumes, it does not copy `alternate data streams <https://en.wikipedia.org/wiki/NTFS#Alternate_data_stream_(ADS)>`_ nor `resource forks <https://en.wikipedia.org/wiki/Resource_fork>`__ on macOS HFS+ volumes, though both are now rarely used. It also doesn't copy file permissions and metadata, though using :func:`shutil.copy2` instead will preserve most (though not all) of it.",
+    "previous": "Modulen :mod:`shutil` innehåller en :func:`~shutil.copyfile`-funktion. Observera att på Windows NTFS-volymer kopieras inte `alternativa dataströmmar <https://en.wikipedia.org/wiki/NTFS#Alternate_data_stream_(ADS)>`_ eller `resursförgreningar <https://en.wikipedia.org/wiki/Resource_fork>`__ på macOS HFS+-volymer, även om båda nu sällan används. Den kopierar inte heller filbehörigheter och metadata, men om du använder :func:`shutil.copy2` istället bevaras det mesta (men inte allt).",
+    "proposal": "Modulen :mod:`shutil` innehåller en :func:`~shutil.copyfile`-funktion. Observera att på Windows NTFS-volymer kopieras inte `alternativa dataströmmar <https://en.wikipedia.org/wiki/NTFS#Alternate_data_stream_(ADS)>`_ eller `resursförgreningar <https://en.wikipedia.org/wiki/Resource_fork>`__ på macOS HFS+-volymer, även om båda nu sällan används. Den kopierar inte heller filbehörigheter och metadata, men om du använder :func:`shutil.copy2` istället bevaras det mesta (men inte allt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:32f7ba9491f21657b4930d1faf11f0c2:l:sv",
+    "source": "How do I read (or write) binary data?",
+    "previous": "Hur läser (eller skriver) jag binära data?",
+    "proposal": "Hur läser (eller skriver) jag binära data?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:79e537f60ce3e17629ede655a8c8d55a:l:sv",
+    "source": "To read or write complex binary data formats, it's best to use the :mod:`struct` module.  It allows you to take a string containing binary data (usually numbers) and convert it to Python objects; and vice versa.",
+    "previous": "För att läsa eller skriva komplexa binära dataformat är det bäst att använda modulen :mod:`struct`.  Den låter dig ta en sträng som innehåller binära data (vanligtvis siffror) och konvertera den till Python-objekt; och vice versa.",
+    "proposal": "För att läsa eller skriva komplexa binära dataformat är det bäst att använda modulen :mod:`struct`. Den låter dig omvandla en sträng som innehåller binära data (vanligtvis tal) till Python-objekt och tvärtom.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:cd8874656c7925c8596f3fc11363148f:l:sv",
+    "source": "For example, the following code reads two 2-byte integers and one 4-byte integer in big-endian format from a file::",
+    "previous": "Följande kod läser till exempel två 2-bytes heltal och ett 4-bytes heltal i big-endian-format från en fil::",
+    "proposal": "Följande kod läser till exempel två 2 byte stora heltal och ett 4 byte stort heltal i big endian-format från en fil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:00b72a4e80298200fedc531eda3d5f85:l:sv",
+    "source": "The '>' in the format string forces big-endian data; the letter 'h' reads one \"short integer\" (2 bytes), and 'l' reads one \"long integer\" (4 bytes) from the string.",
+    "previous": "Bokstaven \">\" i formatsträngen tvingar fram big-endian-data; bokstaven \"h\" läser ett \"kort heltal\" (2 byte) och \"l\" läser ett \"långt heltal\" (4 byte) från strängen.",
+    "proposal": "Bokstaven \">\" i formatsträngen tvingar fram big-endian-data; bokstaven \"h\" läser ett \"kort heltal\" (2 byte) och \"l\" läser ett \"långt heltal\" (4 byte) från strängen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:f1d7d976b31fa242418f3ec19848ec80:l:sv",
+    "source": "For data that is more regular (e.g. a homogeneous list of ints or floats), you can also use the :mod:`array` module.",
+    "previous": "För data som är mer regelbundna (t.ex. en homogen lista med ints eller floats) kan du också använda modulen :mod:`array`.",
+    "proposal": "För data som är mer regelbundna (t.ex. en homogen lista med heltal eller flyttal) kan du också använda modulen :mod:`array`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:bd9a78268a778a47afa13978d3b1349f:l:sv",
+    "source": "To read and write binary data, it is mandatory to open the file in binary mode (here, passing ``\"rb\"`` to :func:`open`).  If you use ``\"r\"`` instead (the default), the file will be open in text mode and ``f.read()`` will return :class:`str` objects rather than :class:`bytes` objects.",
+    "previous": "För att läsa och skriva binära data är det obligatoriskt att öppna filen i binärt läge (här genom att skicka ``\"rb\"`` till :func:`open`).  Om du istället använder ``\"r\"`` (standard) kommer filen att öppnas i textläge och ``f.read()`` kommer att returnera :class:`str`-objekt istället för :class:`bytes`-objekt.",
+    "proposal": "För att läsa och skriva binära data måste filen öppnas i binärt läge (här genom att skicka ``\"rb\"`` till :func:`open`). Om du i stället använder ``\"r\"`` (standard) öppnas filen i textläge och ``f.read()`` returnerar :class:`str`-objekt i stället för :class:`bytes`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a89d5da3fd6982e9640078070d059608:l:sv",
+    "source": "I can't seem to use os.read() on a pipe created with os.popen(); why?",
+    "previous": "Jag verkar inte kunna använda os.read() på en pipe som skapats med os.popen(); varför?",
+    "proposal": "Jag verkar inte kunna använda os.read() på en pipe som skapats med os.popen(); varför?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:973d9b4ce44b37c791e090944f60d8b6:l:sv",
+    "source": ":func:`os.read` is a low-level function which takes a file descriptor, a small integer representing the opened file.  :func:`os.popen` creates a high-level file object, the same type returned by the built-in :func:`open` function. Thus, to read *n* bytes from a pipe *p* created with :func:`os.popen`, you need to use ``p.read(n)``.",
+    "previous": ":func:`os.read` är en lågnivåfunktion som tar en filbeskrivare, ett litet heltal som representerar den öppnade filen. :func:`os.popen` skapar ett filobjekt på hög nivå, samma typ som returneras av den inbyggda funktionen :func:`open`. För att läsa *n* byte från en pipe *p* som skapats med :func:`os.popen` måste du alltså använda ``p.read(n)``.",
+    "proposal": ":func:`os.read` är en lågnivåfunktion som tar en filbeskrivare, ett litet heltal som representerar den öppnade filen. :func:`os.popen` skapar ett filobjekt på hög nivå, samma typ som returneras av den inbyggda funktionen :func:`open`. För att läsa *n* byte från en pipe *p* som skapats med :func:`os.popen` måste du alltså använda ``p.read(n)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:f25d1381c251abca163f3c1f2ee671a4:l:sv",
+    "source": "How do I access the serial (RS232) port?",
+    "previous": "Hur kommer jag åt den seriella (RS232) porten?",
+    "proposal": "Hur kommer jag åt den seriella (RS232) porten?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:408cacf288d58a182954cbd3a0b5a622:l:sv",
+    "source": "For Win32, OSX, Linux, BSD, Jython, IronPython:",
+    "previous": "För Win32, OSX, Linux, BSD, Jython, IronPython:",
+    "proposal": "För Win32, OSX, Linux, BSD, Jython, IronPython:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
