@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:1703ecf74739103458a35af32b1a3578:l:sv",
+    "source": "To enable object creation, we have to provide a :c:member:`~PyTypeObject.tp_new` handler.  This is the equivalent of the Python method :meth:`~object.__new__`, but has to be specified explicitly.  In this case, we can just use the default implementation provided by the API function :c:func:`PyType_GenericNew`. ::",
+    "previous": "För att möjliggöra skapandet av objekt måste vi tillhandahålla en :c:member:`~PyTypeObject.tp_new`-hanterare.  Detta är motsvarigheten till Python-metoden :meth:`~object.__new__`, men måste specificeras explicit.  I det här fallet kan vi bara använda standardimplementeringen som tillhandahålls av API-funktionen :c:func:`PyType_GenericNew`. ::",
+    "proposal": "För att möjliggöra skapandet av objekt måste vi tillhandahålla en :c:member:`~PyTypeObject.tp_new`-hanterare.  Detta är motsvarigheten till Python-metoden :meth:`~object.__new__`, men måste specificeras explicit.  I det här fallet kan vi bara använda standardimplementeringen som tillhandahålls av API-funktionen :c:func:`PyType_GenericNew`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c3d77c425ed1b3b0bd6a513bda142d38:l:sv",
+    "source": ".tp_new = PyType_GenericNew,",
+    "previous": ".tp_new = PyType_GenericNew,",
+    "proposal": ".tp_new = PyType_GenericNew,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:2d718437f19f29ea0c308cbf45c8bc06:l:sv",
+    "source": "Everything else in the file should be familiar, except for some code in :c:func:`!custom_module_exec`::",
+    "previous": "Allt annat i filen bör vara bekant, förutom en del kod i :c:func:`!custom_module_exec`::",
+    "proposal": "Allt annat i filen bör vara bekant, förutom en del kod i :c:func:`!custom_module_exec`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:2ed4e85f93dc381e7ed750ab92bf5103:l:sv",
+    "source": "if (PyType_Ready(&CustomType) < 0) {\n    return -1;\n}",
+    "previous": "if (PyType_Ready(&CustomType) < 0) {\n    returnera -1;\n}",
+    "proposal": "if (PyType_Ready(&CustomType) < 0) {\n    return -1;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:63288e793e5519d493d1a6618d29c3e9:l:sv",
+    "source": "This initializes the :class:`!Custom` type, filling in a number of members to the appropriate default values, including :c:member:`~PyObject.ob_type` that we initially set to ``NULL``. ::",
+    "previous": "Detta initierar typen :class:`!Custom` och fyller i ett antal medlemmar med lämpliga standardvärden, inklusive :c:member:`~PyObject.ob_type` som vi ursprungligen satte till ``NULL``. ::",
+    "proposal": "Detta initierar typen :class:`!Custom` och fyller i ett antal medlemmar med lämpliga standardvärden, inklusive :c:member:`~PyObject.ob_type` som vi ursprungligen satte till ``NULL``. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:8a818a8f976b98d02779300bb4e893fc:l:sv",
+    "source": "if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n    return -1;\n}",
+    "previous": "if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n    return -1;\n}",
+    "proposal": "if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n    return -1;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:75512dc43709d5d35b9f872bff67dd6c:l:sv",
+    "source": "This adds the type to the module dictionary.  This allows us to create :class:`!Custom` instances by calling the :class:`!Custom` class:",
+    "previous": "Detta lägger till typen i modulens ordlista.  Detta gör att vi kan skapa :class:`!Custom`-instanser genom att anropa :class:`!Custom`-klassen:",
+    "proposal": "Detta lägger till typen i modulens ordlista.  Detta gör att vi kan skapa :class:`!Custom`-instanser genom att anropa :class:`!Custom`-klassen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:ec58783424f01d1bbad4fe1578f68bd3:l:sv",
+    "source": "That's it!  All that remains is to build it; put the above code in a file called :file:`custom.c`,",
+    "previous": "Nu är det klart!  Allt som återstår är att bygga den; lägg ovanstående kod i en fil som heter :file:`custom.c`,",
+    "proposal": "Nu återstår bara att bygga den. Lägg ovanstående kod i en fil som heter :file:`custom.c`,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:87aec3c76b60ff694071bed0f84e59fa:l:sv",
+    "source": "[build-system]\nrequires = [\"setuptools\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"custom\"\nversion = \"1\"\n",
+    "previous": "[byggsystem]\nkräver = [\"setuptools\"]\nbygg-backend = \"setuptools.build_meta\"\n\n[projekt]\nnamn = \"anpassad\"\nversion = \"1\"\n",
+    "proposal": "[build-system]\nrequires = [\"setuptools\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"custom\"\nversion = \"1\"\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a3bfa3578a09fe7763b1c57929422020:l:sv",
+    "source": "in a file called :file:`pyproject.toml`, and",
+    "previous": "i en fil som heter :file:`pyproject.toml`, och",
+    "proposal": "i en fil som heter :file:`pyproject.toml`, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a52a8a7ae1710da169cbda15d4145cbb:l:sv",
+    "source": "in a file called :file:`setup.py`; then typing",
+    "previous": "i en fil som heter :file:`setup.py`; sedan skriver du",
+    "proposal": "i en fil som heter :file:`setup.py`; sedan skriver du",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:db497bf9d0bd4431e0ef8bc40986190d:l:sv",
+    "source": "$ python -m pip install .",
+    "previous": "$ python -m pip installera .",
+    "proposal": "$ python -m pip install .",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:210df6dc0c6ed05ef5e0a80d562c0c62:l:sv",
+    "source": "in a shell should produce a file :file:`custom.so` in a subdirectory and install it; now fire up Python --- you should be able to ``import custom`` and play around with ``Custom`` objects.",
+    "previous": "i ett skal bör producera en fil :file:`custom.so` i en underkatalog och installera den; starta nu Python --- du bör kunna ``importera custom`` och leka med ``Custom``-objekt.",
+    "proposal": "i ett skal bör skapa filen :file:`custom.so` i en underkatalog och installera den. Starta nu Python så bör du kunna köra ``import custom`` och prova att använda ``Custom``-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:f106a2a27c2adad2fc76b5b9c08f7612:l:sv",
+    "source": "That wasn't so hard, was it?",
+    "previous": "Det var väl inte så svårt, eller hur?",
+    "proposal": "Det var väl inte så svårt, eller hur?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:d6853644a8422b75e17d96ded60559dc:l:sv",
+    "source": "Of course, the current Custom type is pretty uninteresting. It has no data and doesn't do anything. It can't even be subclassed.",
+    "previous": "Naturligtvis är den nuvarande Custom-typen ganska ointressant. Den har inga data och gör ingenting. Den kan inte ens underklassificeras.",
+    "proposal": "Den nuvarande Custom-typen är förstås ganska ointressant. Den innehåller inga data och gör ingenting. Det går inte ens att skapa en underklass till den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:4d4e4b14ecc67b6f321dc277c722eb2f:l:sv",
+    "source": "Adding data and methods to the Basic example",
+    "previous": "Lägga till data och metoder i Basic-exemplet",
+    "proposal": "Lägga till data och metoder i Basic-exemplet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:6328aab43168708f76c4d49b08048532:l:sv",
+    "source": "Let's extend the basic example to add some data and methods.  Let's also make the type usable as a base class. We'll create a new module, :mod:`!custom2` that adds these capabilities:",
+    "previous": "Låt oss utöka grundexemplet för att lägga till data och metoder.  Låt oss också göra typen användbar som basklass. Vi skapar en ny modul, :mod:`!custom2`, som lägger till dessa funktioner:",
+    "proposal": "Låt oss utöka grundexemplet för att lägga till data och metoder.  Låt oss också göra typen användbar som basklass. Vi skapar en ny modul, :mod:`!custom2`, som lägger till dessa funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:2e0f0f3c177f4d9c90b5ea78831e4bcd:l:sv",
+    "source": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n#include <stddef.h> /* for offsetof() */\n\ntypedef struct {\n    PyObject_HEAD\n    PyObject *first; /* first name */\n    PyObject *last;  /* last name */\n    int number;\n} CustomObject;\n\nstatic void\nCustom_dealloc(PyObject *op)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_XDECREF(self->first);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free(self);\n}\n\nstatic PyObject *\nCustom_new(PyTypeObject *type, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self;\n    self = (CustomObject *) type->tp_alloc(type, 0);\n    if (self != NULL) {\n        self->first = Py_GetConstant(Py_CONSTANT_EMPTY_STR);\n        if (self->first == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->last = Py_GetConstant(Py_CONSTANT_EMPTY_STR);\n        if (self->last == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->number = 0;\n    }\n    return (PyObject *) self;\n}\n\nstatic int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|OOi\", kwlist,\n                                     &first, &last,\n                                     &self->number))\n        return -1;\n\n    if (first) {\n        Py_XSETREF(self->first, Py_NewRef(first));\n    }\n    if (last) {\n        Py_XSETREF(self->last, Py_NewRef(last));\n    }\n    return 0;\n}\n\nstatic PyMemberDef Custom_members[] = {\n    {\"first\", Py_T_OBJECT_EX, offsetof(CustomObject, first), 0,\n     \"first name\"},\n    {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\n     \"last name\"},\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"custom number\"},\n    {NULL}  /* Sentinel */\n};\n\nstatic PyObject *\nCustom_name(PyObject *op, PyObject *Py_UNUSED(dummy))\n{\n    CustomObject *self = (CustomObject *) op;\n    if (self->first == NULL) {\n        PyErr_SetString(PyExc_AttributeError, \"first\");\n        return NULL;\n    }\n    if (self->last == NULL) {\n        PyErr_SetString(PyExc_AttributeError, \"last\");\n        return NULL;\n    }\n    return PyUnicode_FromFormat(\"%S %S\", self->first, self->last);\n}\n\nstatic PyMethodDef Custom_methods[] = {\n    {\"name\", Custom_name, METH_NOARGS,\n     \"Return the name, combining the first and last name\"\n    },\n    {NULL}  /* Sentinel */\n};\n\nstatic PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom2.Custom\",\n    .tp_doc = PyDoc_STR(\"Custom objects\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,\n    .tp_new = Custom_new,\n    .tp_init = Custom_init,\n    .tp_dealloc = Custom_dealloc,\n    .tp_members = Custom_members,\n    .tp_methods = Custom_methods,\n};\n\nstatic int\ncustom_module_exec(PyObject *m)\n{\n    if (PyType_Ready(&CustomType) < 0) {\n        return -1;\n    }\n\n    if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot custom_module_slots[] = {\n    {Py_mod_exec, custom_module_exec},\n    {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},\n    {0, NULL}\n};\n\nstatic PyModuleDef custom_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"custom2\",\n    .m_doc = \"Example module that creates an extension type.\",\n    .m_size = 0,\n    .m_slots = custom_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_custom2(void)\n{\n    return PyModuleDef_Init(&custom_module);\n}\n",
+    "previous": "#definiera PY_SSIZE_T_CLEAN\n#include <Python.h> #include <stddef.h> /* för offsetof()\n#include <stddef.h> /* för offsetof() */\n\ntypedef struct {\n    PyObject_Huvud\n    PyObject *first; /* förnamn */\n    PyObject *last; /* efternamn */\n    int nummer;\n} CustomObject;\n\nstatiskt void\nCustom_dealloc(PyObject *op)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_XDECREF(själv>första);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free(self);\n}\n\nstatiskt PyObject *\nCustom_new(PyTypeObject *type, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self;\n    self = (CustomObject *) type->tp_alloc(type, 0);\n    if (self != NULL) {\n        self->first = Py_GetConstant(Py_CONSTANT_EMPTY_STR);\n        if (self->first == NULL) {\n            Py_DECREF(self);\n            returnera NULL;\n        }\n        self->last = Py_GetConstant(Py_CONSTANT_EMPTY_STR);\n        if (self->last == NULL) {\n            Py_DECREF(self);\n            returnera NULL;\n        }\n        self->number = 0;\n    }\n    return (PyObject *) self;\n}\n\nstatisk int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|OOi\", kwlist,\n                                     &first, &last,\n                                     &själv->nummer))\n        return -1;\n\n    if (första) {\n        Py_XSETREF(self->first, Py_NewRef(first));\n    }\n    if (sista) {\n        Py_XSETREF(self->last, Py_NewRef(last));\n    }\n    return 0;\n}\n\nstatic PyMemberDef Custom_members[] = {\n    {\"first\", Py_T_OBJECT_EX, offsetof(CustomObject, first), 0,\n     \"förnamn\"},\n    {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\"efternamn\"}, {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\n     \"efternamn\"},\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"anpassat nummer\"},\n    {NULL} /* Sentinel */\n};\n\nstatiskt PyObject *\nCustom_name(PyObject *op, PyObject *Py_UNUSED(dummy))\n{\n    CustomObject *self = (CustomObject *) op;\n    if (self->first == NULL) {\n        PyErr_SetString(PyExc_AttributeError, \"first\");\n        returnera NULL;\n    }\n    if (self->last == NULL) {\n        PyErr_SetString(PyExc_AttributeError, \"last\");\n        returnera NULL;\n    }\n    return PyUnicode_FromFormat(\"%S %S\", self->first, self->last);\n}\n\nstatic PyMethodDef Custom_methods[] = {\n    {\"name\", Eget_namn, METH_NOARGS,\n     \"Returnera namnet genom att kombinera för- och efternamn\"\n    },\n    {NULL} /* Sentinel */\n};\n\nstatisk PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom2.Custom\",\n    .tp_doc = PyDoc_STR(\"Anpassade objekt\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,\n    .tp_new = Egen_ny,\n    .tp_init = Anpassad_init,\n    .tp_dealloc = Custom_dealloc,\n    .tp_members = Anpassad_members,\n    .tp_methods = Custom_methods,\n};\n\nstatisk int\ncustom_module_exec(PyObject *m)\n{\n    if (PyType_Ready(&CustomType) < 0) {\n        returnera -1;\n    }\n\n    if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot custom_module_slots[] = {\n    {Py_mod_exec, custom_module_exec},\n    {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},\n    {0, NULL}\n};\n\nstatisk PyModuleDef custom_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"anpassad2\",\n    .m_doc = \"Exempelmodul som skapar en tilläggstyp.\",\n    .m_size = 0,\n    .m_slots = anpassade_modul_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_custom2(void)\n{\n    return PyModuleDef_Init(&custom_module);\n}\n",
+    "proposal": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n#include <stddef.h> /* for offsetof() */\n\ntypedef struct {\n    PyObject_HEAD\n    PyObject *first; /* first name */\n    PyObject *last;  /* last name */\n    int number;\n} CustomObject;\n\nstatic void\nCustom_dealloc(PyObject *op)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_XDECREF(self->first);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free(self);\n}\n\nstatic PyObject *\nCustom_new(PyTypeObject *type, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self;\n    self = (CustomObject *) type->tp_alloc(type, 0);\n    if (self != NULL) {\n        self->first = Py_GetConstant(Py_CONSTANT_EMPTY_STR);\n        if (self->first == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->last = Py_GetConstant(Py_CONSTANT_EMPTY_STR);\n        if (self->last == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->number = 0;\n    }\n    return (PyObject *) self;\n}\n\nstatic int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|OOi\", kwlist,\n                                     &first, &last,\n                                     &self->number))\n        return -1;\n\n    if (first) {\n        Py_XSETREF(self->first, Py_NewRef(first));\n    }\n    if (last) {\n        Py_XSETREF(self->last, Py_NewRef(last));\n    }\n    return 0;\n}\n\nstatic PyMemberDef Custom_members[] = {\n    {\"first\", Py_T_OBJECT_EX, offsetof(CustomObject, first), 0,\n     \"first name\"},\n    {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\n     \"last name\"},\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"custom number\"},\n    {NULL}  /* Sentinel */\n};\n\nstatic PyObject *\nCustom_name(PyObject *op, PyObject *Py_UNUSED(dummy))\n{\n    CustomObject *self = (CustomObject *) op;\n    if (self->first == NULL) {\n        PyErr_SetString(PyExc_AttributeError, \"first\");\n        return NULL;\n    }\n    if (self->last == NULL) {\n        PyErr_SetString(PyExc_AttributeError, \"last\");\n        return NULL;\n    }\n    return PyUnicode_FromFormat(\"%S %S\", self->first, self->last);\n}\n\nstatic PyMethodDef Custom_methods[] = {\n    {\"name\", Custom_name, METH_NOARGS,\n     \"Return the name, combining the first and last name\"\n    },\n    {NULL}  /* Sentinel */\n};\n\nstatic PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom2.Custom\",\n    .tp_doc = PyDoc_STR(\"Custom objects\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,\n    .tp_new = Custom_new,\n    .tp_init = Custom_init,\n    .tp_dealloc = Custom_dealloc,\n    .tp_members = Custom_members,\n    .tp_methods = Custom_methods,\n};\n\nstatic int\ncustom_module_exec(PyObject *m)\n{\n    if (PyType_Ready(&CustomType) < 0) {\n        return -1;\n    }\n\n    if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot custom_module_slots[] = {\n    {Py_mod_exec, custom_module_exec},\n    {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},\n    {0, NULL}\n};\n\nstatic PyModuleDef custom_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"custom2\",\n    .m_doc = \"Example module that creates an extension type.\",\n    .m_size = 0,\n    .m_slots = custom_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_custom2(void)\n{\n    return PyModuleDef_Init(&custom_module);\n}\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:d5b4b8ea7615961a7a9d6c98fff14886:l:sv",
+    "source": "This version of the module has a number of changes.",
+    "previous": "Denna version av modulen har ett antal ändringar.",
+    "proposal": "Denna version av modulen har ett antal ändringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:96d491a0c1695e6afd2275127d68584d:l:sv",
+    "source": "The  :class:`!Custom` type now has three data attributes in its C struct, *first*, *last*, and *number*.  The *first* and *last* variables are Python strings containing first and last names.  The *number* attribute is a C integer.",
+    "previous": "Typen :class:`!Custom` har nu tre dataattribut i sin C-struktur, *first*, *last* och *number*.  Variablerna *first* och *last* är Python-strängar som innehåller för- och efternamn.  Attributet *number* är ett heltal i C.",
+    "proposal": "Typen :class:`!Custom` har nu tre dataattribut i sin C-struktur, *first*, *last* och *number*.  Variablerna *first* och *last* är Python-strängar som innehåller för- och efternamn.  Attributet *number* är ett heltal i C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

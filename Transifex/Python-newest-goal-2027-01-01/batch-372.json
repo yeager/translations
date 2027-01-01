@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:5ca15887b33ee759ba41507256c554aa:l:sv",
+    "source": "Since memory allocation may fail, we must check the :c:member:`~PyTypeObject.tp_alloc` result against ``NULL`` before proceeding.",
+    "previous": "Eftersom minnesallokering kan misslyckas måste vi kontrollera :c:member:`~PyTypeObject.tp_alloc`-resultatet mot ``NULL`` innan vi fortsätter.",
+    "proposal": "Eftersom minnesallokering kan misslyckas måste vi kontrollera :c:member:`~PyTypeObject.tp_alloc`-resultatet mot ``NULL`` innan vi fortsätter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:efabadc10f10657da46173512184c512:l:sv",
+    "source": "We didn't fill the :c:member:`~PyTypeObject.tp_alloc` slot ourselves. Rather :c:func:`PyType_Ready` fills it for us by inheriting it from our base class, which is :class:`object` by default.  Most types use the default allocation strategy.",
+    "previous": "Vi har inte fyllt :c:member:`~PyTypeObject.tp_alloc`-platsen själva. Istället fyller :c:func:`PyType_Ready` den åt oss genom att ärva den från vår basklass, som är :class:`object` som standard.  De flesta typer använder standardallokeringsstrategin.",
+    "proposal": "We didn't fill the :c:member:`~PyTypeObject.tp_alloc` slot ourselves. Rather :c:func:`PyType_Ready` fills it for us by inheriting it from our base class, which is :class:`object` by default.  Most types use the default allocation strategy.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:72881c9cf98758525e90cb3e894a0f78:l:sv",
+    "source": "If you are creating a co-operative :c:member:`~PyTypeObject.tp_new` (one that calls a base type's :c:member:`~PyTypeObject.tp_new` or :meth:`~object.__new__`), you must *not* try to determine what method to call using method resolution order at runtime.  Always statically determine what type you are going to call, and call its :c:member:`~PyTypeObject.tp_new` directly, or via ``type->tp_base->tp_new``.  If you do not do this, Python subclasses of your type that also inherit from other Python-defined classes may not work correctly. (Specifically, you may not be able to create instances of such subclasses without getting a :exc:`TypeError`.)",
+    "previous": "Om du skapar en kooperativ :c:member:`~PyTypeObject.tp_new` (en som anropar en bastyps :c:member:`~PyTypeObject.tp_new` eller :meth:`~object.__new__`), får du *inte* försöka avgöra vilken metod som ska anropas med hjälp av metodresolutionsordning vid körning.  Bestäm alltid statiskt vilken typ du ska anropa, och anropa dess :c:member:`~PyTypeObject.tp_new` direkt, eller via ``type->tp_base->tp_new``.  Om du inte gör detta kan det hända att Python-subklasser av din typ som också ärver från andra Python-definierade klasser inte fungerar korrekt. (Specifikt kanske du inte kan skapa instanser av sådana subklasser utan att få ett :exc:`TypeError`)",
+    "proposal": "Om du skapar en kooperativ :c:member:`~PyTypeObject.tp_new` (en som anropar en bastyps :c:member:`~PyTypeObject.tp_new` eller :meth:`~object.__new__`), får du *inte* försöka avgöra vilken metod som ska anropas med hjälp av metodresolutionsordning vid körning.  Bestäm alltid statiskt vilken typ du ska anropa, och anropa dess :c:member:`~PyTypeObject.tp_new` direkt, eller via ``type->tp_base->tp_new``.  Om du inte gör detta kan det hända att Python-subklasser av din typ som också ärver från andra Python-definierade klasser inte fungerar korrekt. (Specifikt kanske du inte kan skapa instanser av sådana subklasser utan att få ett :exc:`TypeError`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:db772fe4b63f67b00f8f7266ad22bfed:l:sv",
+    "source": "We also define an initialization function which accepts arguments to provide initial values for our instance::",
+    "previous": "Vi definierar också en initialiseringsfunktion som accepterar argument för att tillhandahålla initiala värden för vår instans::",
+    "proposal": "Vi definierar också en initialiseringsfunktion som accepterar argument för att tillhandahålla initiala värden för vår instans::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:6b8b8782e5019764fc47da22361fe9a3:l:sv",
+    "source": "static int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL, *tmp;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|OOi\", kwlist,\n                                     &first, &last,\n                                     &self->number))\n        return -1;\n\n    if (first) {\n        tmp = self->first;\n        Py_INCREF(first);\n        self->first = first;\n        Py_XDECREF(tmp);\n    }\n    if (last) {\n        tmp = self->last;\n        Py_INCREF(last);\n        self->last = last;\n        Py_XDECREF(tmp);\n    }\n    return 0;\n}",
+    "previous": "statisk int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL, *tmp;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|OOi\", kwlist,\n                                     &first, &last,\n                                     &själv->nummer))\n        return -1;\n\n    if (första) {\n        tmp = själv>första;\n        Py_INCREF(första);\n        själv>första = första;\n        Py_XDECREF(tmp);\n    }\n    if (sista) {\n        tmp = self->last;\n        Py_INCREF(sista);\n        self->last = sista;\n        Py_XDECREF(tmp);\n    }\n    return 0;\n}",
+    "proposal": "static int\nCustom_init(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self = (CustomObject *) op;\n    static char *kwlist[] = {\"first\", \"last\", \"number\", NULL};\n    PyObject *first = NULL, *last = NULL, *tmp;\n\n    if (!PyArg_ParseTupleAndKeywords(args, kwds, \"|OOi\", kwlist,\n                                     &first, &last,\n                                     &self->number))\n        return -1;\n\n    if (first) {\n        tmp = self->first;\n        Py_INCREF(first);\n        self->first = first;\n        Py_XDECREF(tmp);\n    }\n    if (last) {\n        tmp = self->last;\n        Py_INCREF(last);\n        self->last = last;\n        Py_XDECREF(tmp);\n    }\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:7b4b4282897584687d2e4797bb4d4f07:l:sv",
+    "source": "by filling the :c:member:`~PyTypeObject.tp_init` slot. ::",
+    "previous": "genom att fylla :c:member:`~PyTypeObject.tp_init` slot. ::",
+    "proposal": "genom att fylla :c:member:`~PyTypeObject.tp_init` slot. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:84b7fa47a8304709ee5aa96d05b13a33:l:sv",
+    "source": ".tp_init = Custom_init,",
+    "previous": ".tp_init = Custom_init,",
+    "proposal": ".tp_init = Custom_init,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c9b58398b199e2e72743eba1d91e0d0f:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_init` slot is exposed in Python as the :meth:`~object.__init__` method.  It is used to initialize an object after it's created.  Initializers always accept positional and keyword arguments, and they should return either ``0`` on success or ``-1`` on error.",
+    "previous": "Slotten :c:member:`~PyTypeObject.tp_init` exponeras i Python som metoden :meth:`~object.__init__`.  Den används för att initiera ett objekt efter att det har skapats.  Initialiserare accepterar alltid positionella argument och nyckelordsargument, och de bör returnera antingen ``0`` vid framgång eller ``-1`` vid fel.",
+    "proposal": "Slotten :c:member:`~PyTypeObject.tp_init` exponeras i Python som metoden :meth:`~object.__init__`. Den används för att initiera ett objekt efter att det har skapats. Initialiserare accepterar alltid positionella argument och nyckelordsargument och bör returnera antingen ``0`` vid framgång eller ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:25b6b3172548d5b63a8589a5c57b4b73:l:sv",
+    "source": "Unlike the ``tp_new`` handler, there is no guarantee that ``tp_init`` is called at all (for example, the :mod:`pickle` module by default doesn't call :meth:`~object.__init__` on unpickled instances).  It can also be called multiple times.  Anyone can call the :meth:`!__init__` method on our objects.  For this reason, we have to be extra careful when assigning the new attribute values.  We might be tempted, for example to assign the ``first`` member like this::",
+    "previous": "Till skillnad från ``tp_new``-hanteraren finns det ingen garanti för att ``tp_init`` anropas överhuvudtaget (till exempel anropar modulen :mod:`pickle` som standard inte :meth:`~object.__init__` på instanser som inte har plockats upp).  Den kan också anropas flera gånger.  Vem som helst kan anropa metoden :meth:`!__init__` på våra objekt.  Av denna anledning måste vi vara extra försiktiga när vi tilldelar de nya attributvärdena.  Vi kan t.ex. frestas att tilldela ``first``-medlemmen så här::",
+    "proposal": "Till skillnad från för hanteraren ``tp_new`` finns det ingen garanti för att ``tp_init`` alls anropas. Modulen :mod:`pickle` anropar exempelvis som standard inte :meth:`~object.__init__` på instanser som avserialiserats. Den kan också anropas flera gånger. Vem som helst kan anropa metoden :meth:`!__init__` på våra objekt. Därför måste vi vara extra försiktiga när vi tilldelar nya attributvärden. Vi skulle till exempel kunna frestas att tilldela medlemmen ``first`` på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:85b7f91fb51710a9c013c0391c55e5bc:l:sv",
+    "source": "if (first) {\n    Py_XDECREF(self->first);\n    Py_INCREF(first);\n    self->first = first;\n}",
+    "previous": "if (första) {\n    Py_XDECREF(själv>först);\n    Py_INCREF(första);\n    self->first = första;\n}",
+    "proposal": "if (first) {\n    Py_XDECREF(self->first);\n    Py_INCREF(first);\n    self->first = first;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:5eb6be7b5ea1d593894b82834d5102c0:l:sv",
+    "source": "But this would be risky.  Our type doesn't restrict the type of the ``first`` member, so it could be any kind of object.  It could have a destructor that causes code to be executed that tries to access the ``first`` member; or that destructor could detach the :term:`thread state <attached thread state>` and let arbitrary code run in other threads that accesses and modifies our object.",
+    "previous": "Men detta skulle vara riskabelt.  Vår typ begränsar inte typen av den ``första`` medlemmen, så det kan vara vilken typ av objekt som helst.  Det skulle kunna ha en destruktor som gör att kod exekveras som försöker komma åt ``first``-medlemmen; eller så skulle den destruktorn kunna koppla bort :term:``thread state <attached thread state>`` och låta godtycklig kod köras i andra trådar som kommer åt och modifierar vårt objekt.",
+    "proposal": "Men detta vore riskabelt. Vår typ begränsar inte typen för medlemmen ``first``, så den kan vara av vilken objekttyp som helst. Objektet kan ha en destruktor som gör att kod som försöker komma åt medlemmen ``first`` körs. Destruktorn kan också koppla loss :term:`trådtillståndet <attached thread state>` och låta godtycklig kod köras i andra trådar som kommer åt och ändrar vårt objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:01feda913cb52209eaa11b732fbd9686:l:sv",
+    "source": "To be paranoid and protect ourselves against this possibility, we almost always reassign members before decrementing their reference counts.  When don't we have to do this?",
+    "previous": "För att vara paranoid och skydda oss mot denna möjlighet omplacerar vi nästan alltid medlemmar innan vi minskar deras referensantal.  När behöver vi inte göra detta?",
+    "proposal": "För att vara extra försiktiga skyddar vi oss mot denna möjlighet genom att nästan alltid tilldela medlemmarna på nytt innan vi minskar deras referensantal. När behöver vi inte göra det?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:cff60ecf90ba3dbdd0f12f6fc7857cd0:l:sv",
+    "source": "when we absolutely know that the reference count is greater than 1;",
+    "previous": "när vi absolut vet att referensantalet är större än 1;",
+    "proposal": "when we absolutely know that the reference count is greater than 1;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:3cd817f10680f42386ccfea308a8b2fb:l:sv",
+    "source": "when we know that deallocation of the object [#]_ will neither detach the :term:`thread state <attached thread state>` nor cause any calls back into our type's code;",
+    "previous": "när vi vet att deallokering av objektet [#]_ varken kommer att ta bort :term:`thread state <attached thread state>` eller orsaka några anrop tillbaka till vår typs kod;",
+    "proposal": "när vi vet att deallokering av objektet [#]_ varken kommer att ta bort :term:`thread state <attached thread state>` eller orsaka några anrop tillbaka till vår typs kod;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:51819c22ea48cbfeaa6f4c22320a52eb:l:sv",
+    "source": "when decrementing a reference count in a :c:member:`~PyTypeObject.tp_dealloc` handler on a type which doesn't support cyclic garbage collection [#]_.",
+    "previous": "vid dekrementering av ett referensantal i en :c:member:`~PyTypeObject.tp_dealloc`-hanterare på en typ som inte stöder cyklisk skräpinsamling [#]_.",
+    "proposal": "vid dekrementering av ett referensantal i en :c:member:`~PyTypeObject.tp_dealloc`-hanterare på en typ som inte stöder cyklisk skräpinsamling [#]_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:ae86cbabd76b7551c570ee7e8e0d4fdc:l:sv",
+    "source": "We want to expose our instance variables as attributes. There are a number of ways to do that. The simplest way is to define member definitions::",
+    "previous": "Vi vill exponera våra instansvariabler som attribut. Det finns ett antal olika sätt att göra det på. Det enklaste sättet är att definiera medlemsdefinitioner::",
+    "proposal": "Vi vill exponera våra instansvariabler som attribut. Det finns flera sätt att göra det. Det enklaste är att definiera medlemmarna så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:6dab363236de332eb66b9a99eb93544b:l:sv",
+    "source": "static PyMemberDef Custom_members[] = {\n    {\"first\", Py_T_OBJECT_EX, offsetof(CustomObject, first), 0,\n     \"first name\"},\n    {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\n     \"last name\"},\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"custom number\"},\n    {NULL}  /* Sentinel */\n};",
+    "previous": "static PyMemberDef Custom_members[] = {\n    {\"first\", Py_T_OBJECT_EX, offsetof(CustomObject, first), 0,\n     \"förnamn\"},\n    {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\"efternamn\"}, {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\n     \"efternamn\"},\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"anpassat nummer\"},\n    {NULL} /* Sentinel */\n};",
+    "proposal": "static PyMemberDef Custom_members[] = {\n    {\"first\", Py_T_OBJECT_EX, offsetof(CustomObject, first), 0,\n     \"first name\"},\n    {\"last\", Py_T_OBJECT_EX, offsetof(CustomObject, last), 0,\n     \"last name\"},\n    {\"number\", Py_T_INT, offsetof(CustomObject, number), 0,\n     \"custom number\"},\n    {NULL}  /* Sentinel */\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:7766b88eeaeaee74e2ff773c0bc3adc0:l:sv",
+    "source": "and put the definitions in the :c:member:`~PyTypeObject.tp_members` slot::",
+    "previous": "och placera definitionerna i :c:member:`~PyTypeObject.tp_members` slot::",
+    "proposal": "och placera definitionerna i :c:member:`~PyTypeObject.tp_members` slot::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:63a74aea0a563d75ca3deec4b2f70e32:l:sv",
+    "source": ".tp_members = Custom_members,",
+    "previous": ".tp_members = Anpassade_medlemmar,",
+    "proposal": ".tp_members = Custom_members,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a4dcb382a72b1ea0dd63bc00a2933ee3:l:sv",
+    "source": "Each member definition has a member name, type, offset, access flags and documentation string.  See the :ref:`Generic-Attribute-Management` section below for details.",
+    "previous": "Varje medlemsdefinition har ett medlemsnamn, typ, offset, åtkomstflaggor och dokumentationssträng.  Se avsnittet :ref:`Generic-Attribute-Management` nedan för mer information.",
+    "proposal": "Varje medlemsdefinition har ett medlemsnamn, typ, offset, åtkomstflaggor och dokumentationssträng.  Se avsnittet :ref:`Generic-Attribute-Management` nedan för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:b158afe4fdc3f05d3c38001d1d7c77ce:l:sv",
+    "source": "typedef struct {\n    PyObject_HEAD\n    double ob_fval;\n} PyFloatObject;",
+    "previous": "typedef struct {\n    PyObjekt_Huvud\n    dubbel ob_fval;\n} PyFloatObject;",
+    "proposal": "typedef struct {\n    PyObject_HEAD\n    double ob_fval;\n} PyFloatObject;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:85f0291758808b13a301bc3bcc91884e:l:sv",
+    "source": "The second bit is the definition of the type object. ::",
+    "previous": "Den andra biten är definitionen av typen objekt. ::",
+    "proposal": "Den andra delen är definitionen av typobjektet. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:132bf3fdea8d1b6761780c57f2de7dc5:l:sv",
+    "source": "static PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom.Custom\",\n    .tp_doc = PyDoc_STR(\"Custom objects\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT,\n    .tp_new = PyType_GenericNew,\n};",
+    "previous": "static PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom.Custom\",\n    .tp_doc = PyDoc_STR(\"Anpassade objekt\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT,\n    .tp_new = PyType_GenericNew,\n};",
+    "proposal": "static PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom.Custom\",\n    .tp_doc = PyDoc_STR(\"Anpassade objekt\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT,\n    .tp_new = PyType_GenericNew,\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:22936ea43252199c66742c2a15c50305:l:sv",
+    "source": "We recommend using C99-style designated initializers as above, to avoid listing all the :c:type:`PyTypeObject` fields that you don't care about and also to avoid caring about the fields' declaration order.",
+    "previous": "Vi rekommenderar att man använder C99-stil för angivna initialiserare enligt ovan, för att undvika att lista alla :c:type:`PyTypeObject`-fält som man inte bryr sig om och även för att undvika att bry sig om fältens deklarationsordning.",
+    "proposal": "Vi rekommenderar att använda namngivna initialiserare enligt C99 som ovan. Då behöver du varken lista alla :c:type:`PyTypeObject`-fält som saknar betydelse för dig eller ta hänsyn till fältens deklarationsordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:98666a716bd7c263dc1c1ded58b5ca19:l:sv",
+    "source": "The actual definition of :c:type:`PyTypeObject` in :file:`object.h` has many more :ref:`fields <type-structs>` than the definition above.  The remaining fields will be filled with zeros by the C compiler, and it's common practice to not specify them explicitly unless you need them.",
+    "previous": "Den faktiska definitionen av :c:type:`PyTypeObject` i :file:`object.h` har många fler :ref:`fields <type-structs>` än definitionen ovan.  De återstående fälten kommer att fyllas med nollor av C-kompilatorn, och det är vanligt att inte ange dem explicit om du inte behöver dem.",
+    "proposal": "Den faktiska definitionen av :c:type:`PyTypeObject` i :file:`object.h` har många fler :ref:`fält <type-structs>` än definitionen ovan. C-kompilatorn fyller de återstående fälten med nollor, och det är vanligt att inte ange dem uttryckligen om de inte behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:7855d1020a1b45eb800e93bbe677b222:l:sv",
+    "source": "We're going to pick it apart, one field at a time::",
+    "previous": "Vi kommer att plocka isär det, ett fält i taget::",
+    "proposal": "Vi går igenom det ett fält i taget. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:2b7574b3623a31597d6e77c254594ac4:l:sv",
+    "source": ".ob_base = PyVarObject_HEAD_INIT(NULL, 0)",
+    "previous": ".ob_base = PyVarObject_HEAD_INIT(NULL, 0)",
+    "proposal": ".ob_base = PyVarObject_HEAD_INIT(NULL, 0)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a73b11a66b568dfd5b53fcd4b890075b:l:sv",
+    "source": "This line is mandatory boilerplate to initialize the ``ob_base`` field mentioned above. ::",
+    "previous": "Denna rad är en obligatorisk boilerplate för att initiera fältet ``ob_base`` som nämns ovan. ::",
+    "proposal": "Denna rad är obligatorisk standardkod för att initiera fältet ``ob_base`` som nämns ovan. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:d68c3a27b34635be746c80aac6abf8f2:l:sv",
+    "source": ".tp_name = \"custom.Custom\",",
+    "previous": ".tp_name = \"custom.Custom\",",
+    "proposal": ".tp_name = \"custom.Custom\",",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:1e67ff77288d49cae24703939f0b3592:l:sv",
+    "source": "The name of our type.  This will appear in the default textual representation of our objects and in some error messages, for example:",
+    "previous": "Namnet på vår typ.  Detta kommer att visas i standardtextrepresentationen av våra objekt och i vissa felmeddelanden, till exempel:",
+    "proposal": "Namnet på vår typ.  Detta kommer att visas i standardtextrepresentationen av våra objekt och i vissa felmeddelanden, till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:26838919928d489cc0e3ab199d52ab37:l:sv",
+    "source": ">>> \"\" + custom.Custom()\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: can only concatenate str (not \"custom.Custom\") to str",
+    "previous": "&gt;&gt;&gt; \"\" + anpassad.anpassad()\nTraceback (senaste anropet senast):\n  Fil \"<stdin>\", rad 1, i <module>\nTypeError: kan bara konkatenera str (inte \"custom.Custom\") till str",
+    "proposal": ">>> \"\" + custom.Custom()\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: can only concatenate str (not \"custom.Custom\") to str",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:355004b0682f9cf87c0f804531553af6:l:sv",
+    "source": "Note that the name is a dotted name that includes both the module name and the name of the type within the module. The module in this case is :mod:`!custom` and the type is :class:`!Custom`, so we set the type name to :class:`!custom.Custom`. Using the real dotted import path is important to make your type compatible with the :mod:`pydoc` and :mod:`pickle` modules. ::",
+    "previous": "Observera att namnet är ett punktformat namn som innehåller både modulnamnet och namnet på typen i modulen. Modulen i det här fallet är :mod:`!custom` och typen är :class:`!Custom`, så vi sätter typnamnet till :class:`!custom.Custom`. Att använda den riktiga prickade importvägen är viktigt för att göra din typ kompatibel med modulerna :mod:`pydoc` och :mod:`pickle`. ::",
+    "proposal": "Observera att namnet är ett punktseparerat namn som innehåller både modulens namn och namnet på typen i modulen. Modulen är här :mod:`!custom` och typen är :class:`!Custom`, så vi sätter typnamnet till :class:`!custom.Custom`. Det är viktigt att använda den riktiga punktseparerade importsökvägen för att göra typen kompatibel med modulerna :mod:`pydoc` och :mod:`pickle`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:0e975e57b18167ba037a7b86994f57cc:l:sv",
+    "source": ".tp_basicsize = sizeof(CustomObject),\n.tp_itemsize = 0,",
+    "previous": ".tp_basicsize = sizeof(CustomObject),\n.tp_itemsize = 0,",
+    "proposal": ".tp_basicsize = sizeof(CustomObject),\n.tp_itemsize = 0,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:b494b0fa7e2a9424847a16ab57d552d6:l:sv",
+    "source": "This is so that Python knows how much memory to allocate when creating new :class:`!Custom` instances.  :c:member:`~PyTypeObject.tp_itemsize` is only used for variable-sized objects and should otherwise be zero.",
+    "previous": "Detta för att Python ska veta hur mycket minne som ska allokeras när nya :class:`!Custom`-instanser skapas. :c:member:`~PyTypeObject.tp_itemsize` används endast för objekt med variabel storlek och ska annars vara noll.",
+    "proposal": "Detta för att Python ska veta hur mycket minne som ska allokeras när nya :class:`!Custom`-instanser skapas. :c:member:`~PyTypeObject.tp_itemsize` används endast för objekt med variabel storlek och ska annars vara noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:fbfc4fd8561205728cc0b6ab98c5a34c:l:sv",
+    "source": "If you want your type to be subclassable from Python, and your type has the same :c:member:`~PyTypeObject.tp_basicsize` as its base type, you may have problems with multiple inheritance.  A Python subclass of your type will have to list your type first in its :attr:`~type.__bases__`, or else it will not be able to call your type's :meth:`~object.__new__` method without getting an error.  You can avoid this problem by ensuring that your type has a larger value for :c:member:`~PyTypeObject.tp_basicsize` than its base type does.  Most of the time, this will be true anyway, because either your base type will be :class:`object`, or else you will be adding data members to your base type, and therefore increasing its size.",
+    "previous": "Om du vill att din typ ska vara subklassbar från Python, och din typ har samma :c:member:`~PyTypeObject.tp_basicsize` som sin bastyp, kan du få problem med multipelt arv.  En Python-subklass av din typ måste lista din typ först i sin :attr:`~type.__bases__`, annars kommer den inte att kunna anropa din typs :meth:`~object.__new__`-metod utan att få ett fel.  Du kan undvika det här problemet genom att se till att din typ har ett större värde för :c:member:`~PyTypeObject.tp_basicsize` än vad dess bastyp har.  För det mesta kommer detta att vara sant ändå, eftersom antingen din bastyp kommer att vara :class:`object`, eller så kommer du att lägga till datamedlemmar till din bastyp och därför öka dess storlek.",
+    "proposal": "Om du vill att din typ ska vara subklassbar från Python, och din typ har samma :c:member:`~PyTypeObject.tp_basicsize` som sin bastyp, kan du få problem med multipelt arv.  En Python-subklass av din typ måste lista din typ först i sin :attr:`~type.__bases__`, annars kommer den inte att kunna anropa din typs :meth:`~object.__new__`-metod utan att få ett fel.  Du kan undvika det här problemet genom att se till att din typ har ett större värde för :c:member:`~PyTypeObject.tp_basicsize` än vad dess bastyp har.  För det mesta kommer detta att vara sant ändå, eftersom antingen din bastyp kommer att vara :class:`object`, eller så kommer du att lägga till datamedlemmar till din bastyp och därför öka dess storlek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:0044c6b9bb97dcfde58cf42f5131f6b6:l:sv",
+    "source": "We set the class flags to :c:macro:`Py_TPFLAGS_DEFAULT`. ::",
+    "previous": "Vi sätter klassflaggorna till :c:macro:`Py_TPFLAGS_DEFAULT`. ::",
+    "proposal": "Vi sätter klassflaggorna till :c:macro:`Py_TPFLAGS_DEFAULT`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:9bed69cf7ac58cd88341063fccc22bf4:l:sv",
+    "source": ".tp_flags = Py_TPFLAGS_DEFAULT,",
+    "previous": ".tp_flags = Py_TPFLAGS_DEFAULT,",
+    "proposal": ".tp_flags = Py_TPFLAGS_DEFAULT,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a3944cf5204f864c01a5c56accd6f06f:l:sv",
+    "source": "All types should include this constant in their flags.  It enables all of the members defined until at least Python 3.3.  If you need further members, you will need to OR the corresponding flags.",
+    "previous": "Alla typer bör inkludera denna konstant i sina flaggor.  Den aktiverar alla medlemmar som definierats fram till åtminstone Python 3.3.  Om du behöver ytterligare medlemmar måste du OR motsvarande flaggor.",
+    "proposal": "Alla typer bör inkludera denna konstant i sina flaggor. Den aktiverar alla medlemmar som definierats fram till åtminstone Python 3.3. Om du behöver ytterligare medlemmar måste du kombinera motsvarande flaggor med bitvis eller.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:1c5d79dbb717b2d8590933f9582bc557:l:sv",
+    "source": "We provide a doc string for the type in :c:member:`~PyTypeObject.tp_doc`. ::",
+    "previous": "Vi tillhandahåller en dokumentsträng för typen i :c:member:`~PyTypeObject.tp_doc`. ::",
+    "proposal": "Vi tillhandahåller en dokumentsträng för typen i :c:member:`~PyTypeObject.tp_doc`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:74cffe3e970e20c20229f40a8b172f88:l:sv",
+    "source": ".tp_doc = PyDoc_STR(\"Custom objects\"),",
+    "previous": ".tp_doc = PyDoc_STR(\"Anpassade objekt\"),",
+    "proposal": ".tp_doc = PyDoc_STR(\"Custom objects\"),",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

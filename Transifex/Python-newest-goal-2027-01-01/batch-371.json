@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:03106c14f2427b5bad712a9530bd2957:l:sv",
+    "source": "The object structure is updated accordingly::",
+    "previous": "Objektstrukturen uppdateras i enlighet med detta::",
+    "proposal": "Objektstrukturen uppdateras i enlighet med detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:081d2eaec68a25d751d836b66fd1eeba:l:sv",
+    "source": "typedef struct {\n    PyObject_HEAD\n    PyObject *first; /* first name */\n    PyObject *last;  /* last name */\n    int number;\n} CustomObject;",
+    "previous": "typedef struct {\n    PyObject_Huvud\n    PyObject *first; /* förnamn */\n    PyObject *last; /* efternamn */\n    int nummer;\n} CustomObject;",
+    "proposal": "typedef struct {\n    PyObject_HEAD\n    PyObject *first; /* first name */\n    PyObject *last;  /* last name */\n    int number;\n} CustomObject;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:b6e18122b97ac90a96b147dd2ba69acc:l:sv",
+    "source": "Because we now have data to manage, we have to be more careful about object allocation and deallocation.  At a minimum, we need a deallocation method::",
+    "previous": "Eftersom vi nu har data att hantera måste vi vara mer försiktiga med objektallokering och -deallokering.  Vi behöver åtminstone en metod för avallokering::",
+    "proposal": "Eftersom vi nu har data att hantera måste vi vara mer försiktiga med objektallokering och -deallokering.  Vi behöver åtminstone en metod för avallokering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:71005658af68c12c048384beaa849b11:l:sv",
+    "source": "static void\nCustom_dealloc(PyObject *op)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_XDECREF(self->first);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free(self);\n}",
+    "previous": "statiskt void\nCustom_dealloc(PyObject *op)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_XDECREF(själv>första);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free(self);\n}",
+    "proposal": "static void\nCustom_dealloc(PyObject *op)\n{\n    CustomObject *self = (CustomObject *) op;\n    Py_XDECREF(self->first);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free(self);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:2c5f43d88e94d100f470967d59ef99b1:l:sv",
+    "source": "which is assigned to the :c:member:`~PyTypeObject.tp_dealloc` member::",
+    "previous": "som är tilldelad :c:member:`~PyTypeObject.tp_dealloc` member::",
+    "proposal": "som tilldelas medlemmen :c:member:`~PyTypeObject.tp_dealloc`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:f7e96f5a1eea2aeda9ff816b5fc8d188:l:sv",
+    "source": ".tp_dealloc = Custom_dealloc,",
+    "previous": ".tp_dealloc = Anpassad_dealloc,",
+    "proposal": ".tp_dealloc = Custom_dealloc,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:d5033d5c5350564ab867b4de29a7409a:l:sv",
+    "source": "This method first clears the reference counts of the two Python attributes. :c:func:`Py_XDECREF` correctly handles the case where its argument is ``NULL`` (which might happen here if ``tp_new`` failed midway).  It then calls the :c:member:`~PyTypeObject.tp_free` member of the object's type (computed by ``Py_TYPE(self)``) to free the object's memory.  Note that the object's type might not be :class:`!CustomType`, because the object may be an instance of a subclass.",
+    "previous": "Denna metod rensar först referensräkningarna för de två Python-attributen. :c:func:`Py_XDECREF` hanterar korrekt fallet där dess argument är ``NULL`` (vilket kan hända här om ``tp_new`` misslyckades halvvägs).  Den anropar sedan :c:member:`~PyTypeObject.tp_free`-medlemmen av objektets typ (beräknad av ``Py_TYPE(self)``) för att frigöra objektets minne.  Observera att objektets typ kanske inte är :class:`!CustomType`, eftersom objektet kan vara en instans av en underklass.",
+    "proposal": "Denna metod rensar först referensräkningarna för de två Python-attributen. :c:func:`Py_XDECREF` hanterar korrekt fallet där dess argument är ``NULL`` (vilket kan hända här om ``tp_new`` misslyckades halvvägs).  Den anropar sedan :c:member:`~PyTypeObject.tp_free`-medlemmen av objektets typ (beräknad av ``Py_TYPE(self)``) för att frigöra objektets minne.  Observera att objektets typ kanske inte är :class:`!CustomType`, eftersom objektet kan vara en instans av en underklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:ee6305e75d37021eb2b21b73e1e65a9d:l:sv",
+    "source": "The explicit cast to ``CustomObject *`` above is needed because we defined ``Custom_dealloc`` to take a ``PyObject *`` argument, as the ``tp_dealloc`` function pointer expects to receive a ``PyObject *`` argument. By assigning to the ``tp_dealloc`` slot of a type, we declare that it can only be called with instances of our ``CustomObject`` class, so the cast to ``(CustomObject *)`` is safe. This is object-oriented polymorphism, in C!",
+    "previous": "Den uttryckliga castningen till ``CustomObject *`` ovan behövs eftersom vi definierade ``Custom_dealloc`` att ta ett ``PyObject *`` argument, eftersom ``tp_dealloc`` funktionspekaren förväntar sig att ta emot ett ``PyObject *`` argument. Genom att tilldela ``tp_dealloc`` slot till en typ, deklarerar vi att den endast kan anropas med instanser av vår ``CustomObject`` klass, så castet till ``(CustomObject *)`` är säkert. Detta är objektorienterad polymorfism, i C!",
+    "proposal": "Den uttryckliga castningen till ``CustomObject *`` ovan behövs eftersom vi definierade ``Custom_dealloc`` att ta ett ``PyObject *`` argument, eftersom ``tp_dealloc`` funktionspekaren förväntar sig att ta emot ett ``PyObject *`` argument. Genom att tilldela ``tp_dealloc`` slot till en typ, deklarerar vi att den endast kan anropas med instanser av vår ``CustomObject`` klass, så castet till ``(CustomObject *)`` är säkert. Detta är objektorienterad polymorfism, i C!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:0ab08fd42583a0c134de09185b4bd4e5:l:sv",
+    "source": "In existing code, or in previous versions of this tutorial, you might see similar functions take a pointer to the subtype object structure (``CustomObject*``) directly, like this::",
+    "previous": "I befintlig kod, eller i tidigare versioner av denna handledning, kan du se liknande funktioner som tar en pekare till subtypens objektstruktur (``CustomObject*``) direkt, så här::",
+    "proposal": "I befintlig kod, eller i tidigare versioner av denna handledning, kan du se liknande funktioner som tar en pekare till subtypens objektstruktur (``CustomObject*``) direkt, så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:cca790e77113d77b4bfa105dd6f68b62:l:sv",
+    "source": "Custom_dealloc(CustomObject *self)\n{\n    Py_XDECREF(self->first);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free((PyObject *) self);\n}\n...\n.tp_dealloc = (destructor) Custom_dealloc,",
+    "previous": "Custom_dealloc(CustomObject *self)\n{\n    Py_XDECREF(själv>första);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free((PyObject *) self);\n}\n...\n.tp_dealloc = (destructor) Custom_dealloc,",
+    "proposal": "Custom_dealloc(CustomObject *self)\n{\n    Py_XDECREF(self->first);\n    Py_XDECREF(self->last);\n    Py_TYPE(self)->tp_free((PyObject *) self);\n}\n...\n.tp_dealloc = (destructor) Custom_dealloc,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:6cc61d76159b65a4662b905a162cdddb:l:sv",
+    "source": "This does the same thing on all architectures that CPython supports, but according to the C standard, it invokes undefined behavior.",
+    "previous": "Detta gör samma sak på alla arkitekturer som CPython stöder, men enligt C-standarden ger det upphov till ett odefinierat beteende.",
+    "proposal": "Detta gör samma sak på alla arkitekturer som CPython stöder, men enligt C-standarden ger det upphov till ett odefinierat beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:faf553a034053d1ffb713a3aacb02dd4:l:sv",
+    "source": "We want to make sure that the first and last names are initialized to empty strings, so we provide a ``tp_new`` implementation::",
+    "previous": "Vi vill se till att för- och efternamn initialiseras till tomma strängar, så vi tillhandahåller en ``tp_new``-implementering::",
+    "proposal": "Vi vill se till att för- och efternamn initialiseras till tomma strängar, så vi tillhandahåller en ``tp_new``-implementering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:076803e316025f56f7db2e24777963d6:l:sv",
+    "source": "static PyObject *\nCustom_new(PyTypeObject *type, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self;\n    self = (CustomObject *) type->tp_alloc(type, 0);\n    if (self != NULL) {\n        self->first = PyUnicode_FromString(\"\");\n        if (self->first == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->last = PyUnicode_FromString(\"\");\n        if (self->last == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->number = 0;\n    }\n    return (PyObject *) self;\n}",
+    "previous": "statiskt PyObject *\nCustom_new(PyTypeObject *typ, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self;\n    self = (CustomObject *) type->tp_alloc(type, 0);\n    if (self != NULL) {\n        self->first = PyUnicode_FromString(\"\");\n        if (self->first == NULL) {\n            Py_DECREF(self);\n            returnera NULL;\n        }\n        self->last = PyUnicode_FromString(\"\");\n        if (self->last == NULL) {\n            Py_DECREF(self);\n            returnera NULL;\n        }\n        self->number = 0;\n    }\n    return (PyObject *) self;\n}",
+    "proposal": "static PyObject *\nCustom_new(PyTypeObject *type, PyObject *args, PyObject *kwds)\n{\n    CustomObject *self;\n    self = (CustomObject *) type->tp_alloc(type, 0);\n    if (self != NULL) {\n        self->first = PyUnicode_FromString(\"\");\n        if (self->first == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->last = PyUnicode_FromString(\"\");\n        if (self->last == NULL) {\n            Py_DECREF(self);\n            return NULL;\n        }\n        self->number = 0;\n    }\n    return (PyObject *) self;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:643b4f59ed424ecc74fd52eea86fc91c:l:sv",
+    "source": "and install it in the :c:member:`~PyTypeObject.tp_new` member::",
+    "previous": "och installera den i :c:member:`~PyTypeObject.tp_new` member::",
+    "proposal": "och installera den i medlemmen :c:member:`~PyTypeObject.tp_new`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:0e010d8b5045c3fc3f53412cd70f018f:l:sv",
+    "source": ".tp_new = Custom_new,",
+    "previous": ".tp_new = Anpassad_ny,",
+    "proposal": ".tp_new = Custom_new,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:f5a2335b1496fe2ef87300cb9210c3c1:l:sv",
+    "source": "The ``tp_new`` handler is responsible for creating (as opposed to initializing) objects of the type.  It is exposed in Python as the :meth:`~object.__new__` method. It is not required to define a ``tp_new`` member, and indeed many extension types will simply reuse :c:func:`PyType_GenericNew` as done in the first version of the :class:`!Custom` type above.  In this case, we use the ``tp_new`` handler to initialize the ``first`` and ``last`` attributes to non-``NULL`` default values.",
+    "previous": "Hanteraren ``tp_new`` är ansvarig för att skapa (i motsats till att initialisera) objekt av typen.  Den exponeras i Python som metoden :meth:`~object.__new__`. Det är inte nödvändigt att definiera en ``tp_new``-medlem, och många tilläggstyper kommer helt enkelt att återanvända :c:func:`PyType_GenericNew`` som i den första versionen av :class:`!Custom`-typen ovan.  I det här fallet använder vi hanteraren ``tp_new`` för att initiera attributen ``first`` och ``last`` till standardvärden som inte är ``NULL``.",
+    "proposal": "Hanteraren ``tp_new`` är ansvarig för att skapa (i motsats till att initialisera) objekt av typen.  Den exponeras i Python som metoden :meth:`~object.__new__`. Det är inte nödvändigt att definiera en ``tp_new``-medlem, och många tilläggstyper kommer helt enkelt att återanvända :c:func:`PyType_GenericNew` som i den första versionen av :class:`!Custom`-typen ovan.  I det här fallet använder vi hanteraren ``tp_new`` för att initiera attributen ``first`` och ``last`` till standardvärden som inte är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:fca5a44103acb75ce5ddfcb3074b51f4:l:sv",
+    "source": "``tp_new`` is passed the type being instantiated (not necessarily ``CustomType``, if a subclass is instantiated) and any arguments passed when the type was called, and is expected to return the instance created.  ``tp_new`` handlers always accept positional and keyword arguments, but they often ignore the arguments, leaving the argument handling to initializer (a.k.a. ``tp_init`` in C or ``__init__`` in Python) methods.",
+    "previous": "``tp_new`` får den typ som instansieras (inte nödvändigtvis ``CustomType``, om en underklass instansieras) och eventuella argument som skickades när typen anropades, och förväntas returnera den instans som skapats.  ``tp_new``-hanterare accepterar alltid positions- och nyckelordsargument, men de ignorerar ofta argumenten och lämnar argumenthanteringen till initialiseringsmetoder (a.k.a. ``tp_init`` i C eller ``__init__`` i Python).",
+    "proposal": "``tp_new`` får den typ som instansieras (inte nödvändigtvis ``CustomType``, om en underklass instansieras) och eventuella argument som skickades när typen anropades, och förväntas returnera den instans som skapats.  ``tp_new``-hanterare accepterar alltid positions- och nyckelordsargument, men de ignorerar ofta argumenten och lämnar argumenthanteringen till initialiseringsmetoder (a.k.a. ``tp_init`` i C eller ``__init__`` i Python).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c998e4ffbf1b763910042c7e70a9660e:l:sv",
+    "source": "``tp_new`` shouldn't call ``tp_init`` explicitly, as the interpreter will do it itself.",
+    "previous": "``tp_new`` bör inte anropa ``tp_init`` explicit, eftersom tolken kommer att göra det själv.",
+    "proposal": "``tp_new`` bör inte anropa ``tp_init`` explicit, eftersom tolken kommer att göra det själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:89e95ab62517e5846ac15b419f92b0da:l:sv",
+    "source": "The ``tp_new`` implementation calls the :c:member:`~PyTypeObject.tp_alloc` slot to allocate memory::",
+    "previous": "Implementationen ``tp_new`` anropar :c:member:`~PyTypeObject.tp_alloc` för att allokera minne::",
+    "proposal": "Implementationen ``tp_new`` anropar :c:member:`~PyTypeObject.tp_alloc` för att allokera minne::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:587a186d519e4f6609aeda5b8c18450e:l:sv",
+    "source": "self = (CustomObject *) type->tp_alloc(type, 0);",
+    "previous": "self = (CustomObject *) type->tp_alloc(type, 0);",
+    "proposal": "self = (CustomObject *) type->tp_alloc(type, 0);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
