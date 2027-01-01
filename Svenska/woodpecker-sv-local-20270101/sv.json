@@ -1,0 +1,692 @@
+{
+  "cancel": "Avbryt",
+  "login_to_woodpecker_with": "Logga in på Woodpecker med",
+  "login": "Logga in",
+  "repos": "Förråd",
+  "repositories": {
+    "title": "Kodförråd",
+    "all": {
+      "title": "Alla kodförråd",
+      "desc": "Kodförråd sorterade efter när en pipeline senast skapades"
+    },
+    "last": {
+      "title": "Senast besökta",
+      "desc": "Senast besökta kodförråd, sorterade efter åtkomsttid"
+    }
+  },
+  "docs": "Dokumentation",
+  "api": "API",
+  "logout": "Logga ut",
+  "search": "Sök…",
+  "username": "Användarnamn",
+  "password": "Lösenord",
+  "back": "Tillbaka",
+  "unknown_error": "Ett okänt fel inträffade",
+  "documentation_for": "Dokumentation för ”{topic}”",
+  "pipeline_feed": "Pipelineflöde",
+  "empty_list": "Inga {entity} hittades!",
+  "not_found": {
+    "not_found": "Hoppsan! 404 – antingen gick något sönder eller så skrev du fel.",
+    "back_home": "Tillbaka till startsidan"
+  },
+  "errors": {
+    "not_found": "Servern kunde inte hitta det begärda objektet"
+  },
+  "time": {
+    "not_started": "har inte startat än",
+    "just_now": "just nu"
+  },
+  "repo": {
+    "manual_pipeline": {
+      "title": "Starta en manuell pipelinekörning",
+      "trigger": "Kör pipeline",
+      "select_branch": "Välj gren",
+      "variables": {
+        "delete": "Ta bort variabel",
+        "title": "Ytterligare pipelinevariabler",
+        "desc": "Ange ytterligare variabler som ska användas i din pipeline. Variabler med samma namn skrivs över.",
+        "name": "Variabelnamn",
+        "value": "Variabelvärde"
+      },
+      "message": {
+        "title": "Meddelande",
+        "desc": "Det här meddelandet läggs till som ytterligare information i pipelinens meddelande."
+      },
+      "workflow": {
+        "title": "Arbetsflöde",
+        "desc": "Kör endast det valda arbetsflödet och dess obligatoriska beroenden.",
+        "all": "Alla arbetsflöden",
+        "load_error": "Det gick inte att läsa in arbetsflödena för den här grenen. Kontrollera att grenen finns och att dess pipelinekonfiguration är giltig."
+      },
+      "show_pipelines": "Visa pipeliner",
+      "no_manual_workflows": "Inga matchande arbetsflöden hittades. Se till att minst ett arbetsflöde körs vid den manuella händelsen."
+    },
+    "deploy_pipeline": {
+      "title": "Starta en distribution för aktuell pipeline #{pipelineId}",
+      "enter_target": "Målmiljö för distributionen",
+      "enter_task": "Distributionsuppgift",
+      "trigger": "Distribuera",
+      "variables": {
+        "delete": "Ta bort variabel",
+        "title": "Ytterligare pipelinevariabler",
+        "desc": "Ange ytterligare variabler som ska användas i din pipeline. Variabler med samma namn skrivs över.",
+        "name": "Variabelnamn",
+        "value": "Variabelvärde"
+      }
+    },
+    "activity": "Aktivitet",
+    "branches": "Grenar",
+    "pull_requests": "Pullbegäranden",
+    "add": "Lägg till kodförråd",
+    "refresh": "Uppdatera listan över kodförråd",
+    "user_none": "Den här organisationen eller användaren har inga projekt än",
+    "not_allowed": "Du har inte behörighet att komma åt det här kodförrådet",
+    "perm_sync_failed": "Dina behörigheter för kodförrådet kunde inte synkroniseras med kodvärden. Du har tillfälligt endast läsbehörighet.",
+    "enable": {
+      "enable": "Aktivera",
+      "enabled": "Redan aktiverat",
+      "disabled": "Inaktiverat",
+      "success": "Kodförrådet har aktiverats",
+      "new_forge_repo": "nytt kodförråd på kodvärden",
+      "stale_wp_repo": "inaktuellt kodförråd i Woodpecker",
+      "conflict": "Konflikt",
+      "conflict_desc": "Kodförrådet skapades på nytt på kodvärden med ett nytt ID, men en inaktuell post med samma namn finns kvar i Woodpecker. Ta bort den inaktuella posten för att aktivera den nya, eller reparera den gamla.",
+      "forge_repo_missing": "Kodförrådet saknas på kodvärden!"
+    },
+    "open_in_forge": "Öppna kodförrådet hos kodvärden",
+    "visibility": {
+      "visibility": "Projektets synlighet",
+      "public": {
+        "public": "Offentligt",
+        "desc": "Alla kan se projektet utan att vara inloggade."
+      },
+      "private": {
+        "private": "Privat",
+        "desc": "Endast du och kodförrådets övriga ägare kan se projektet."
+      },
+      "internal": {
+        "internal": "Internt",
+        "desc": "Endast inloggade användare av Woodpecker-instansen kan se projektet."
+      },
+      "sync": {
+        "sync": "Synkronisera synligheten med kodvärden",
+        "desc": "Synligheten följer kodförrådets synlighet hos kodvärden."
+      }
+    },
+    "settings": {
+      "not_allowed": "Du har inte behörighet att komma åt kodförrådets inställningar",
+      "general": {
+        "general": "Projekt",
+        "project": "Projektinställningar",
+        "save": "Spara inställningar",
+        "success": "Projektinställningarna har uppdaterats",
+        "pipeline_path": {
+          "path": "Sökväg till pipeline",
+          "by_default": "Standard: {paths}",
+          "desc": "Sökväg till pipelinekonfigurationen (till exempel {0}). Mappar ska sluta med {1}.",
+          "desc_path_example": "my/path/"
+        },
+        "allow_pr": {
+          "allow": "Tillåt pullbegäranden",
+          "desc": "Tillåt att pipeliner körs för pullbegäranden."
+        },
+        "allow_deploy": {
+          "allow": "Tillåt distributioner",
+          "desc": "Distributioner kan utlösas av webhooks eller av alla användare med skrivrättighet. Var försiktig."
+        },
+        "netrc_only_trusted": {
+          "netrc_only_trusted": "Egna betrodda kloningsinsticksprogram",
+          "desc": "Insticksprogram som får tillgång till netrc-inloggningsuppgifter för att klona kodförråd från kodvärden eller skicka ändringar till den.",
+          "placeholder": "Insticksprogrammets avbildning"
+        },
+        "trusted": {
+          "trusted": "Betrodd",
+          "network": {
+            "network": "Nätverk",
+            "desc": "Pipelinecontainrar får nätverksbehörigheter, till exempel för att ändra DNS."
+          },
+          "volumes": {
+            "volumes": "Volymer",
+            "desc": "Pipelinecontainrar får montera volymer."
+          },
+          "security": {
+            "security": "Säkerhet",
+            "desc": "Pipelinecontainrar får säkerhetsbehörigheter."
+          }
+        },
+        "timeout": {
+          "timeout": "Tidsgräns",
+          "minutes": "minuter"
+        },
+        "cancel_prev": {
+          "cancel": "Avbryt tidigare pipeliner",
+          "desc": "Valda händelser avbryter väntande och pågående pipeliner för samma händelse innan nästa startas."
+        }
+      },
+      "crons": {
+        "crons": "Cronjobb",
+        "desc": "Cronjobb kan användas för att starta pipeliner regelbundet.",
+        "show": "Visa cronjobb",
+        "add": "Lägg till cronjobb",
+        "none": "Det finns inga cronjobb än.",
+        "save": "Spara cronjobb",
+        "created": "Cronjobbet har skapats",
+        "saved": "Cronjobbet har sparats",
+        "deleted": "Cronjobbet har tagits bort",
+        "next_exec_local": "Nästa körning: {local}",
+        "next_exec_both": "Nästa körning: {local} ({zoned} {timezone})",
+        "not_executed_yet": "Har inte körts än",
+        "run": "Kör nu",
+        "branch": {
+          "title": "Gren",
+          "placeholder": "Gren (standardgrenen används om fältet lämnas tomt)"
+        },
+        "name": {
+          "name": "Namn",
+          "placeholder": "Cronjobbets namn"
+        },
+        "schedule": {
+          "title": "Schema",
+          "placeholder": "Schema"
+        },
+        "timezone": "Tidszon",
+        "your_timezone": "I webbläsarens tidszon.",
+        "edit": "Redigera cronjobb",
+        "delete": "Ta bort cronjobb",
+        "enabled": "Aktiverat"
+      },
+      "badge": {
+        "badge": "Märke",
+        "type": "Syntax",
+        "type_url": "URL",
+        "type_markdown": "Markdown",
+        "type_html": "HTML",
+        "branch": "Gren",
+        "events": "Händelser",
+        "workflow": "Arbetsflöde",
+        "step": "Steg"
+      },
+      "actions": {
+        "actions": "Åtgärder",
+        "repair": {
+          "repair": "Reparera kodförråd",
+          "success": "Kodförrådet har reparerats"
+        },
+        "disable": {
+          "disable": "Inaktivera kodförråd",
+          "success": "Kodförrådet har inaktiverats"
+        },
+        "enable": {
+          "enable": "Aktivera kodförråd",
+          "success": "Kodförrådet har aktiverats"
+        },
+        "delete": {
+          "delete": "Ta bort kodförråd",
+          "confirm": "Alla data går förlorade om du gör detta!\n\nVill du verkligen fortsätta?",
+          "success": "Kodförrådet har tagits bort"
+        }
+      }
+    },
+    "pipeline": {
+      "tasks": "Uppgifter",
+      "config": "Konfiguration",
+      "files": "Ändrade filer",
+      "no_pipelines": "Inga pipeliner har startats än.",
+      "load_more": "Läs in fler",
+      "no_pipeline_steps": "Inga pipelinerteg är tillgängliga!",
+      "step_not_started": "Det här steget har inte startat än.",
+      "pipelines_for": "Pipeliner för grenen ”{branch}”",
+      "pipelines_for_pr": "Pipeliner för pullbegäran #{index}",
+      "exit_code": "Avslutskod {exitCode}",
+      "loading": "Läser in…",
+      "no_logs": "Inga loggar",
+      "pipeline": "Pipeline #{pipelineId}",
+      "log_title": "Stegloggar",
+      "agent": {
+        "title": "Arbetsflödets agent",
+        "workflow": "Arbetsflöde",
+        "agent": "Agent",
+        "platform": "Plattform",
+        "backend": "Backend",
+        "labels": "Etiketter",
+        "no_labels": "Agenten har inga egna etiketter",
+        "not_assigned": "Ingen agent har tilldelats arbetsflödet än",
+        "loading": "Läser in agentinformation…",
+        "unavailable": "Ingen agentinformation är tillgänglig för det här arbetsflödet",
+        "no_permission": "Du har inte behörighet att visa arbetsflödets agent"
+      },
+      "log_delete_confirm": "Vill du verkligen ta bort stegets loggar?",
+      "log_delete_error": "Ett fel inträffade när stegets loggar skulle tas bort",
+      "actions": {
+        "cancel": "Avbryt",
+        "restart": "Starta om",
+        "canceled": "Det här steget har avbrutits.",
+        "skipped": "Det här steget har hoppats över.",
+        "cancel_success": "Pipelinen har avbrutits",
+        "deploy": "Distribuera",
+        "restart_success": "Pipelinen har startats om",
+        "log_download": "Hämta",
+        "log_delete": "Ta bort",
+        "log_auto_scroll": "Aktivera automatisk rullning",
+        "log_auto_scroll_off": "Inaktivera automatisk rullning",
+        "expand_all": "Expandera alla",
+        "collapse_all": "Fäll ihop alla"
+      },
+      "protected": {
+        "awaits": "Den här pipelinen väntar på godkännande från en underhållare!",
+        "approve": "Godkänn",
+        "decline": "Avböj",
+        "declined": "Den här pipelinen har avböjts!",
+        "approve_success": "Pipelinen har godkänts",
+        "decline_success": "Pipelinen har avböjts"
+      },
+      "event": {
+        "push": "Push",
+        "tag": "Tagg",
+        "pr": "Pullbegäran",
+        "pr_closed": "Pullbegäran sammanslagen/stängd",
+        "pr_metadata": "Metadata för pullbegäran ändrade",
+        "deploy": "Distribution",
+        "cron": "Cron",
+        "manual": "Manuell",
+        "release": "Utgåva"
+      },
+      "status": {
+        "status": "Status: {status}",
+        "blocked": "blockerad",
+        "pending": "väntar",
+        "running": "körs",
+        "started": "startad",
+        "skipped": "överhoppad",
+        "canceled": "avbruten",
+        "success": "lyckades",
+        "declined": "avböjd",
+        "error": "fel",
+        "failure": "misslyckad",
+        "killed": "tvångsstoppad"
+      },
+      "errors": "Fel",
+      "warnings": "Varningar",
+      "show_errors": "Visa fel",
+      "we_got_some_errors": "Oj, ett fel inträffade!",
+      "parse_errors": "Tolkningsfel",
+      "runtime_errors": "Körningsfel",
+      "duration": "Pipelinens varaktighet: {duration}",
+      "created": "Skapad: {created}",
+      "version": "Versionen av Woodpecker som den här pipelinen kördes med.",
+      "version_header": "Woodpecker-version",
+      "cancel_info": {
+        "superseded_by": "Ersatt av #{pipelineId}",
+        "canceled_by_user": "Avbruten av {user}",
+        "canceled_by_step": "Avbruten på grund av {step}"
+      },
+      "debug": {
+        "title": "Felsökning",
+        "download_metadata": "Hämta metadata",
+        "metadata_download_error": "Det gick inte att hämta metadata",
+        "metadata_download_successful": "Metadata har hämtats",
+        "no_permission": "Du har inte behörighet att komma åt felsökningsinformationen",
+        "metadata_exec_title": "Kör om pipelinen lokalt",
+        "metadata_exec_desc": "Hämta pipelinens metadata för att köra den lokalt. Då kan du rätta problem och testa ändringar innan du checkar in dem. Woodpeckers kommandoradsverktyg måste vara installerat lokalt i samma version som servern."
+      },
+      "view": "Visa pipeline"
+    }
+  },
+  "org": {
+    "settings": {
+      "not_allowed": "Du har inte behörighet att komma åt organisationens inställningar",
+      "secrets": {
+        "desc": "Organisationens hemligheter kan användas i pipeliner för alla kodförråd som organisationen äger."
+      },
+      "registries": {
+        "desc": "Inloggningsuppgifter för containerregister kan läggas till för att använda privata containeravbildningar i alla organisationens pipeliner."
+      },
+      "agents": {
+        "desc": "Agenter registrerade för den här organisationen.",
+        "require_org_agents": {
+          "require": "Kör pipeliner endast på organisationens agenter",
+          "desc": "Arbetsflöden för organisationens kodförråd hämtas bara av agenter som registrerats för organisationen, inte av serverövergripande agenter.",
+          "saved": "Organisationsinställningarna har sparats"
+        }
+      }
+    }
+  },
+  "admin": {
+    "settings": {
+      "settings": "Administratörsinställningar",
+      "not_allowed": "Du har inte behörighet att komma åt serverinställningarna",
+      "secrets": {
+        "desc": "Globala hemligheter kan användas i alla kodförråds pipeliner.",
+        "warning": "Dessa hemligheter är tillgängliga för alla användare."
+      },
+      "registries": {
+        "desc": "Globala inloggningsuppgifter för containerregister kan läggas till för att använda privata containeravbildningar i alla pipeliner.",
+        "warning": "Dessa inloggningsuppgifter för containerregister är tillgängliga för alla användare."
+      },
+      "agents": {
+        "agents": "Agenter",
+        "desc": "Agenter registrerade på den här servern.",
+        "none": "Det finns inga agenter än.",
+        "id": "ID",
+        "add": "Lägg till agent",
+        "save": "Spara agent",
+        "show": "Visa agenter",
+        "created": "Agenten har skapats",
+        "saved": "Agenten har sparats",
+        "deleted": "Agenten har tagits bort",
+        "name": {
+          "name": "Namn",
+          "placeholder": "Agentens namn"
+        },
+        "no_schedule": {
+          "name": "Inaktivera agent",
+          "placeholder": "Låt inte agenten ta emot nya uppgifter"
+        },
+        "token": "Token",
+        "platform": {
+          "platform": "Plattform",
+          "badge": "plattform"
+        },
+        "backend": {
+          "backend": "Bakände",
+          "badge": "backend"
+        },
+        "capacity": {
+          "capacity": "Kapacitet",
+          "desc": "Det högsta antalet pipeliner som agenten kan köra samtidigt.",
+          "badge": "kapacitet"
+        },
+        "custom_labels": {
+          "custom_labels": "Egna etiketter",
+          "desc": "De egna etiketter som agentens administratör anger när agenten startas."
+        },
+        "org": {
+          "badge": "org"
+        },
+        "version": "Version",
+        "last_contact": {
+          "last_contact": "Senaste kontakt",
+          "badge": "senaste kontakt"
+        },
+        "never": "Aldrig",
+        "delete_confirm": "Vill du verkligen ta bort den här agenten? Den kommer inte längre att kunna ansluta till servern.",
+        "edit_agent": "Redigera agent",
+        "delete_agent": "Ta bort agent",
+        "filters": {
+          "name": "Filter",
+          "desc": "Etiketter som servern kräver av agenter för att filtrera arbetsflöden",
+          "key": "Etikettnamn",
+          "value": "Filtervärde",
+          "delete": "Ta bort filter"
+        }
+      },
+      "queue": {
+        "queue": "Kö",
+        "desc": "Uppgifter som väntar på att köras av agenter.",
+        "pause": "Pausa",
+        "resume": "Återuppta",
+        "paused": "Kön är pausad",
+        "resumed": "Kön har återupptagits",
+        "tasks": "Uppgifter",
+        "task_running": "Uppgiften körs",
+        "task_pending": "Uppgiften väntar",
+        "task_waiting_on_deps": "Uppgiften väntar på beroenden",
+        "agent": "agent",
+        "waiting_for": "väntar på",
+        "stats": {
+          "completed_count": "Slutförda uppgifter",
+          "worker_count": "Ledig",
+          "running_count": "Körs",
+          "pending_count": "Väntar",
+          "waiting_on_deps_count": "Väntar på beroenden"
+        }
+      },
+      "users": {
+        "users": "Användare",
+        "desc": "Användare registrerade på den här servern.",
+        "login": "Användarnamn",
+        "email": "E-post",
+        "avatar_url": "Avatarens URL",
+        "save": "Spara användare",
+        "cancel": "Avbryt",
+        "show": "Visa användare",
+        "add": "Lägg till användare",
+        "none": "Det finns inga användare än.",
+        "delete_confirm": "Vill du verkligen ta bort den här användaren? Alla kodförråd som användaren äger tas också bort.",
+        "deleted": "Användaren har tagits bort",
+        "created": "Användaren har skapats",
+        "saved": "Användaren har sparats",
+        "admin": {
+          "admin": "Administratör",
+          "placeholder": "Användaren är administratör",
+          "admin_warning": "Användaren finns i miljöinställningen WOODPECKER_ADMIN. Om du tar bort administratörsbehörigheten här gäller det bara till nästa serveromstart. Ta även bort användaren från miljövariablerna för att återkalla behörigheten permanent.",
+          "admin_env": "Administratör (miljövariabel)",
+          "admin_env_desc": "Användaren är administratör eftersom den anges i WOODPECKER_ADMIN.",
+          "admin_revoked": "Administratörsbehörigheten har tillfälligt återkallats",
+          "admin_revoked_desc": "Användaren finns i miljöinställningen WOODPECKER_ADMIN, men administratörsbehörigheten har återkallats här. Efter nästa serveromstart blir användaren åter administratör vid sin första inloggning, om den inte tas bort från WOODPECKER_ADMIN."
+        },
+        "delete_user": "Ta bort användare",
+        "edit_user": "Redigera användare",
+        "forge": "Kodvärd"
+      },
+      "orgs": {
+        "orgs": "Organisationer",
+        "desc": "Organisationer som äger kodförråd på den här servern.",
+        "none": "Det finns inga organisationer än.",
+        "org_settings": "Organisationsinställningar",
+        "delete_org": "Ta bort organisation",
+        "deleted": "Organisationen har tagits bort",
+        "delete_confirm": "Vill du verkligen ta bort den här organisationen? Alla kodförråd som organisationen äger tas också bort.",
+        "view": "Visa organisation"
+      },
+      "repos": {
+        "repos": "Kodförråd",
+        "desc": "Kodförråd som är eller har varit aktiverade på den här servern.",
+        "none": "Det finns inga kodförråd än.",
+        "view": "Visa kodförråd",
+        "settings": "Inställningar för kodförråd",
+        "disabled": "Inaktiverat",
+        "repair": {
+          "repair": "Reparera alla",
+          "success": "Kodförråden har reparerats"
+        }
+      }
+    }
+  },
+  "user": {
+    "settings": {
+      "settings": "Användarinställningar",
+      "general": {
+        "general": "Konto",
+        "language": "Språk",
+        "theme": {
+          "theme": "Tema",
+          "light": "Ljust",
+          "dark": "Mörkt",
+          "auto": "Automatiskt"
+        },
+        "pipeline_logs": {
+          "pipeline_logs": "Pipelineloggar",
+          "collapse_groups": {
+            "collapse": "Fäll ihop grupper med loggposter som standard",
+            "desc": "När ett slutfört steg öppnas fälls alla kommandogrupper ihop så att bara översikten visas."
+          }
+        }
+      },
+      "secrets": {
+        "desc": "Användarens hemligheter kan användas i pipeliner för alla kodförråd som användaren äger."
+      },
+      "registries": {
+        "desc": "Inloggningsuppgifter för containerregister kan läggas till för att använda privata containeravbildningar i alla personliga pipeliner."
+      },
+      "cli_and_api": {
+        "cli_and_api": "CLI och API",
+        "desc": "Personlig åtkomsttoken, CLI- och API-användning",
+        "token": "Personlig åtkomsttoken",
+        "api_usage": "Exempel på API-användning",
+        "cli_usage": "Exempel på CLI-användning",
+        "download_cli": "Hämta CLI",
+        "reset_token": "Återställ token",
+        "swagger_ui": "Swagger-gränssnitt"
+      },
+      "agents": {
+        "desc": "Agenter registrerade för kontots kodförråd.",
+        "require_user_agents": {
+          "require": "Kör pipeliner endast på dina agenter",
+          "desc": "Arbetsflöden för dina personliga kodförråd hämtas bara av agenter som registrerats för ditt konto, inte av serverövergripande agenter.",
+          "saved": "Användarinställningarna har sparats"
+        }
+      }
+    }
+  },
+  "secrets": {
+    "secrets": "Hemligheter",
+    "desc": "Hemligheter kan användas i alla pipeliner för det här kodförrådet.",
+    "none": "Det finns inga hemligheter än.",
+    "add": "Lägg till hemlighet",
+    "save": "Spara hemlighet",
+    "show": "Visa hemligheter",
+    "name": "Namn",
+    "value": "Värde",
+    "note": "Anteckning",
+    "delete_confirm": "Vill du verkligen ta bort den här hemligheten?",
+    "deleted": "Hemligheten har tagits bort",
+    "created": "Hemligheten har skapats",
+    "saved": "Hemligheten har sparats",
+    "plugins": {
+      "images": "Endast tillgänglig för följande insticksprogram",
+      "desc": "Lista över insticksprogrammens avbildningar som får använda hemligheten. Lämna tomt för att tillåta alla insticksprogram och vanliga steg."
+    },
+    "events": {
+      "events": "Tillgänglig vid följande händelser",
+      "warning": "Om hemligheter görs tillgängliga för pullbegäranden kan illasinnade aktörer stjäla dem genom en skadlig pullbegäran."
+    },
+    "edit": "Redigera hemlighet",
+    "delete": "Ta bort hemlighet"
+  },
+  "registries": {
+    "registries": "Containerregister",
+    "credentials": "Inloggningsuppgifter för containerregister",
+    "desc": "Inloggningsuppgifter för containerregister kan läggas till för att använda privata containeravbildningar i pipeliner.",
+    "none": "Det finns inga inloggningsuppgifter för containerregister än.",
+    "address": {
+      "address": "Adress",
+      "desc": "Adress till containerregistret (t.ex. docker.io)"
+    },
+    "show": "Visa containerregister",
+    "save": "Spara containerregister",
+    "add": "Lägg till containerregister",
+    "view": "Visa containerregister",
+    "edit": "Redigera containerregister",
+    "delete": "Ta bort containerregister",
+    "delete_confirm": "Vill du verkligen ta bort det här containerregistret?",
+    "created": "Inloggningsuppgifterna för containerregistret har skapats",
+    "saved": "Inloggningsuppgifterna för containerregistret har sparats",
+    "deleted": "Inloggningsuppgifterna för containerregistret har tagits bort"
+  },
+  "default": "standard",
+  "info": "Information",
+  "running_version": "Du kör Woodpecker {0}",
+  "update_woodpecker": "Uppdatera din Woodpecker-instans till {0}",
+  "global_level_secret": "global hemlighet",
+  "org_level_secret": "organisationshemlighet",
+  "global_level_registry": "globalt containerregister",
+  "org_level_registry": "organisationens containerregister",
+  "login_to_cli": "Logga in i CLI",
+  "login_to_cli_description": "Om du fortsätter loggas du in i CLI.",
+  "abort": "Avbryt",
+  "cli_login_success": "Inloggningen i CLI lyckades",
+  "cli_login_failed": "Inloggningen i CLI misslyckades",
+  "cli_login_denied": "Inloggningen i CLI nekades",
+  "return_to_cli": "Du kan nu stänga fliken och återgå till CLI.",
+  "settings": "Inställningar",
+  "oauth_error": "Fel vid autentisering hos OAuth-leverantören",
+  "internal_error": "Ett internt fel inträffade",
+  "registration_closed": "Registreringen är stängd",
+  "access_denied": "Du har inte behörighet att komma åt den här instansen",
+  "org_access_denied": "Du har inte behörighet att komma åt den här organisationen",
+  "invalid_state": "OAuth-parametern state är ogiltig",
+  "extensions": "Tillägg",
+  "extensions_description": "Tillägg är HTTP-tjänster som Woodpecker kan anropa i stället för att använda de inbyggda tjänsterna.",
+  "extension_endpoint_placeholder": "t.ex. https://example.com/api",
+  "config_extension_endpoint": "Slutpunkt för konfigurationstillägg",
+  "registry_extension_endpoint": "Slutpunkt för registertillägget",
+  "config_extension_exclusive": "Exklusiv",
+  "config_extension_exclusive_desc": "Om aktiverat hoppas alla andra sätt att hämta konfiguration över, inklusive kodvärden.",
+  "secret_extension_endpoint": "Slutpunkt för hemlighetstillägg",
+  "extension_netrc": "Inkludera netrc-inloggningsuppgifter",
+  "extension_netrc_desc": "Skicka kodvärdens netrc-inloggningsuppgifter till tillägget.",
+  "extensions_signatures_public_key": "Offentlig nyckel för signaturer",
+  "extensions_signatures_public_key_description": "Ditt tillägg bör använda den här offentliga nyckeln för att verifiera webhook-anrop från Woodpecker.",
+  "extensions_configuration_saved": "Tilläggsinställningarna har sparats",
+  "require_approval": {
+    "desc": "Förhindra att skadliga pipeliner röjer hemligheter eller kör skadliga uppgifter genom att kräva godkännande före körning.",
+    "require_approval_for": "Krav på godkännande",
+    "none": "Inga",
+    "none_desc": "Varje händelse startar pipeliner, även pullbegäranden. Inställningen kan vara farlig och rekommenderas endast för privata instanser.",
+    "forks": "Pullbegäran från ett förgrenat kodförråd",
+    "pull_requests": "Alla pullbegäranden",
+    "all_events": "Alla händelser från kodvärden",
+    "allowed_users": {
+      "allowed_users": "Tillåtna användare",
+      "desc": "Pipeliner som skapats av de angivna användarna kräver aldrig godkännande."
+    }
+  },
+  "no_search_results": "Inga resultat hittades",
+  "forges": "Kodvärdar",
+  "forges_desc": "Konfigurera de kodvärdar vars kodförråd Woodpecker ska köra pipeliner för.",
+  "add_forge": "Lägg till kodvärd",
+  "show_forges": "Visa kodvärdar",
+  "github": "GitHub",
+  "gitlab": "GitLab",
+  "bitbucket": "Bitbucket",
+  "bitbucket_dc": "Bitbucket Data Center",
+  "gitea": "Gitea",
+  "forgejo": "Forgejo",
+  "addon": "Tillägg",
+  "forge_type": "Typ av kodvärd",
+  "forge_name": "Visningsnamn",
+  "forge_name_placeholder": "Valfri etikett som visas på inloggningssidan",
+  "oauth_client_id": "OAuth-klient-ID",
+  "oauth_client_secret": "OAuth-klienthemlighet",
+  "oauth_host": "OAuth-värd",
+  "merge_ref": "Sammanslagningsreferens",
+  "merge_ref_desc": "Referens som används som bas vid sammanslagning. Den används för att avgöra skillnaden i pullbegäranden.",
+  "public_only": "Endast offentliga",
+  "public_only_desc": "Visa endast offentliga kodförråd.",
+  "git_username": "Git-användarnamn",
+  "git_username_desc": "Användarnamn för Git-användaren.",
+  "git_password": "Git-lösenord",
+  "git_password_desc": "Lösenord eller personlig åtkomsttoken för Git-användaren.",
+  "executable": "Körbar fil",
+  "executable_desc": "Sökväg till tilläggets körbara fil.",
+  "save": "Spara",
+  "add": "Lägg till",
+  "delete": "Ta bort",
+  "allowed_orgs": "Tillåtna organisationer",
+  "allowed_orgs_desc": "Organisationer vars medlemmar får logga in via den här kodvärden, utöver den globala inställningen WOODPECKER_ORGS.",
+  "allowed_orgs_placeholder": "Organisationsnamn",
+  "skip_verify": "Hoppa över SSL-verifiering",
+  "skip_verify_desc": "Hoppa över SSL-verifieringen för API-anslutningen. Detta rekommenderas inte i produktionsmiljö.",
+  "url": "URL",
+  "forge_managed_by_env": "Den primära kodvärden hanteras via miljövariabler. Alla ändringar av den återställs vid en omstart.",
+  "oauth_redirect_url": "Omdirigerings-URL för OAuth",
+  "forge_created": "Kodvärden har skapats",
+  "advanced_options": "Avancerade alternativ",
+  "leave_empty_to_keep_current_value": "Lämna tomt för att behålla det aktuella värdet",
+  "forge_deleted": "Kodvärden har tagits bort",
+  "forge_delete_confirm": "Vill du verkligen ta bort den här kodvärden? Alla kodförråd, användare och pipeliner som hör till den tas också bort.",
+  "edit_forge": "Redigera kodvärd",
+  "delete_forge": "Ta bort kodvärd",
+  "no_forges": "Det finns inga kodvärdar än.",
+  "use_this_redirect_url_to_create": "Använd den här omdirigerings-URL:en för att skapa eller uppdatera OAuth-programmet.",
+  "developer_settings_to_create": "Gå till {0} och konfigurera OAuth-programmet.",
+  "developer_settings": "utvecklarinställningarna",
+  "public_url_for_oauth_if": "Offentlig URL för OAuth om den skiljer sig från URL:en ({0})",
+  "forge_saved": "Kodvärden har sparats",
+  "fullscreen": "Helskärm",
+  "exit_fullscreen": "Avsluta helskärmsläge",
+  "help_translating": "Du kan hjälpa till att översätta Woodpecker till ditt språk på {0}.",
+  "weblate": "vår Weblate-instans",
+  "disabled": "Inaktiverat"
+}
