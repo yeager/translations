@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4b5d00b2066dc248057584ec3b66d41d:l:sv",
+    "source": "28/01/2015 07:21:23|INFO|Sample message|\n28/01/2015 07:21:23|ERROR|ZeroDivisionError: division by zero|'Traceback (most recent call last):\\n  File \"logtest7.py\", line 30, in main\\n    x = 1 / 0\\nZeroDivisionError: division by zero'|",
+    "previous": "28/01/2015 07:21:23|INFO|Exempelmeddelande|\n28/01/2015 07:21:23|ERROR|ZeroDivisionError: division med noll|'Traceback (senaste anropet senast):\\n Fil \"logtest7.py\", rad 30, i main\\n x = 1 / 0\\nZeroDivisionError: division med noll'|",
+    "proposal": "28/01/2015 07:21:23|INFO|Sample message|\n28/01/2015 07:21:23|ERROR|ZeroDivisionError: division by zero|'Traceback (most recent call last):\\n  File \"logtest7.py\", line 30, in main\\n    x = 1 / 0\\nZeroDivisionError: division by zero'|",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7d9c99451232086961b4f44875279b74:l:sv",
+    "source": "While the above treatment is simplistic, it points the way to how exception information can be formatted to your liking. The :mod:`traceback` module may be helpful for more specialized needs.",
+    "previous": "Även om ovanstående behandling är förenklad, visar den vägen för hur information om undantag kan formateras efter eget tycke och smak. Modulen :mod:`traceback` kan vara till hjälp för mer specialiserade behov.",
+    "proposal": "Även om exemplet ovan är enkelt visar det hur information om undantag kan formateras efter behov. Modulen :mod:`traceback` kan vara till hjälp vid mer specialiserade behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:57c4da0a36b2d172360c194dfa41959a:l:sv",
+    "source": "Speaking logging messages",
+    "previous": "Tala om loggade meddelanden",
+    "proposal": "Läsa upp loggmeddelanden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2b235eda208ef02e3442672155a803c9:l:sv",
+    "source": "There might be situations when it is desirable to have logging messages rendered in an audible rather than a visible format. This is easy to do if you have text-to-speech (TTS) functionality available in your system, even if it doesn't have a Python binding. Most TTS systems have a command line program you can run, and this can be invoked from a handler using :mod:`subprocess`. It's assumed here that TTS command line programs won't expect to interact with users or take a long time to complete, and that the frequency of logged messages will be not so high as to swamp the user with messages, and that it's acceptable to have the messages spoken one at a time rather than concurrently, The example implementation below waits for one message to be spoken before the next is processed, and this might cause other handlers to be kept waiting. Here is a short example showing the approach, which assumes that the ``espeak`` TTS package is available::",
+    "previous": "Det kan finnas situationer när det är önskvärt att loggmeddelanden återges i ett hörbart snarare än ett synligt format. Detta är lätt att göra om du har text-till-tal-funktionalitet (TTS) tillgänglig i ditt system, även om den inte har en Python-bindning. De flesta TTS-system har ett kommandoradsprogram som du kan köra, och detta kan anropas från en hanterare med :mod:`subprocess`. Det antas här att TTS-kommandoradsprogram inte förväntar sig att interagera med användare eller tar lång tid att slutföra, och att frekvensen av loggade meddelanden inte kommer att vara så hög att användaren översköljs av meddelanden, och att det är acceptabelt att meddelandena läses upp ett i taget snarare än samtidigt, Exempelimplementeringen nedan väntar på att ett meddelande ska läsas upp innan nästa behandlas, och detta kan leda till att andra hanterare får vänta. Här är ett kort exempel som visar tillvägagångssättet, som förutsätter att TTS-paketet ``espeak`` är tillgängligt::",
+    "proposal": "Det kan finnas situationer när det är önskvärt att loggmeddelanden återges i ett hörbart snarare än ett synligt format. Detta är lätt att göra om du har text-till-tal-funktionalitet (TTS) tillgänglig i ditt system, även om den inte har en Python-bindning. De flesta TTS-system har ett kommandoradsprogram som du kan köra, och detta kan anropas från en hanterare med :mod:`subprocess`. Det antas här att TTS-kommandoradsprogram inte förväntar sig att interagera med användare eller tar lång tid att slutföra, och att frekvensen av loggade meddelanden inte kommer att vara så hög att användaren översköljs av meddelanden, och att det är acceptabelt att meddelandena läses upp ett i taget snarare än samtidigt, Exempelimplementeringen nedan väntar på att ett meddelande ska läsas upp innan nästa behandlas, och detta kan leda till att andra hanterare får vänta. Här är ett kort exempel som visar tillvägagångssättet, som förutsätter att TTS-paketet ``espeak`` är tillgängligt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ba5de2b4ae98ba76a712c331da1c2275:l:sv",
+    "source": "import logging\nimport subprocess\nimport sys\n\nclass TTSHandler(logging.Handler):\n    def emit(self, record):\n        msg = self.format(record)\n        # Speak slowly in a female English voice\n        cmd = ['espeak', '-s150', '-ven+f3', msg]\n        p = subprocess.Popen(cmd, stdout=subprocess.PIPE,\n                             stderr=subprocess.STDOUT)\n        # wait for the program to finish\n        p.communicate()\n\ndef configure_logging():\n    h = TTSHandler()\n    root = logging.getLogger()\n    root.addHandler(h)\n    # the default formatter just returns the message\n    root.setLevel(logging.DEBUG)\n\ndef main():\n    logging.info('Hello')\n    logging.debug('Goodbye')\n\nif __name__ == '__main__':\n    configure_logging()\n    sys.exit(main())",
+    "previous": "importera loggning\nimport subprocess\nimport sys\n\nklass TTSHandler(logging.Handler):\n    def emit(self, record):\n        msg = self.format(record)\n        # Tala långsamt med en kvinnlig engelsk röst\n        cmd = ['espeak', '-s150', '-ven+f3', msg]\n        p = subprocess.Popen(cmd, stdout=subprocess.PIPE,\n                             stderr=subprocess.STDOUT)\n        # vänta på att programmet ska bli klart\n        p.communicate()\n\ndef configure_logging():\n    h = TTSHandler()\n    root = loggning.getLogger()\n    root.addHandler(h)\n    # standardformateraren returnerar bara meddelandet\n    root.setLevel(loggning.DEBUG)\n\ndef main():\n    logging.info('Hej')\n    logging.debug('Adjö')\n\nif __name__ == '__main__':\n    configure_logging()\n    sys.exit(main())",
+    "proposal": "import logging\nimport subprocess\nimport sys\n\nclass TTSHandler(logging.Handler):\n    def emit(self, record):\n        msg = self.format(record)\n        # Speak slowly in a female English voice\n        cmd = ['espeak', '-s150', '-ven+f3', msg]\n        p = subprocess.Popen(cmd, stdout=subprocess.PIPE,\n                             stderr=subprocess.STDOUT)\n        # wait for the program to finish\n        p.communicate()\n\ndef configure_logging():\n    h = TTSHandler()\n    root = logging.getLogger()\n    root.addHandler(h)\n    # the default formatter just returns the message\n    root.setLevel(logging.DEBUG)\n\ndef main():\n    logging.info('Hello')\n    logging.debug('Goodbye')\n\nif __name__ == '__main__':\n    configure_logging()\n    sys.exit(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e35d85926c1d447d10018a765114f087:l:sv",
+    "source": "When run, this script should say \"Hello\" and then \"Goodbye\" in a female voice.",
+    "previous": "När skriptet körs ska det säga \"Hej\" och sedan \"Hej då\" med en kvinnlig röst.",
+    "proposal": "När skriptet körs ska det säga \"Hej\" och sedan \"Hej då\" med en kvinnlig röst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:028e90b8fa6af4d3478baa185472a21f:l:sv",
+    "source": "The above approach can, of course, be adapted to other TTS systems and even other systems altogether which can process messages via external programs run from a command line.",
+    "previous": "Ovanstående metod kan naturligtvis anpassas till andra TTS-system och till och med till andra system som kan behandla meddelanden via externa program som körs från en kommandorad.",
+    "proposal": "Ovanstående metod kan naturligtvis anpassas till andra TTS-system och till och med till andra system som kan behandla meddelanden via externa program som körs från en kommandorad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:528a52de9e75beb3f6115bce0a70d5ec:l:sv",
+    "source": "Buffering logging messages and outputting them conditionally",
+    "previous": "Buffra loggade meddelanden och skicka ut dem villkorligt",
+    "proposal": "Buffra loggade meddelanden och skicka ut dem villkorligt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7f17b5fe04ed3e258aa1045b43521896:l:sv",
+    "source": "There might be situations where you want to log messages in a temporary area and only output them if a certain condition occurs. For example, you may want to start logging debug events in a function, and if the function completes without errors, you don't want to clutter the log with the collected debug information, but if there is an error, you want all the debug information to be output as well as the error.",
+    "previous": "Det kan finnas situationer där du vill logga meddelanden i ett tillfälligt område och bara mata ut dem om ett visst villkor inträffar. Du kanske t.ex. vill börja logga felsökningshändelser i en funktion, och om funktionen slutförs utan fel vill du inte fylla loggen med den samlade felsökningsinformationen, men om det uppstår ett fel vill du att all felsökningsinformation ska matas ut tillsammans med felet.",
+    "proposal": "Det kan finnas situationer där du vill logga meddelanden i ett tillfälligt område och bara mata ut dem om ett visst villkor inträffar. Du kanske t.ex. vill börja logga felsökningshändelser i en funktion, och om funktionen slutförs utan fel vill du inte fylla loggen med den samlade felsökningsinformationen, men om det uppstår ett fel vill du att all felsökningsinformation ska matas ut tillsammans med felet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d4dbca5c79204fd5f85ce60a32018129:l:sv",
+    "source": "Here is an example which shows how you could do this using a decorator for your functions where you want logging to behave this way. It makes use of the :class:`logging.handlers.MemoryHandler`, which allows buffering of logged events until some condition occurs, at which point the buffered events are ``flushed`` - passed to another handler (the ``target`` handler) for processing. By default, the ``MemoryHandler`` flushed when its buffer gets filled up or an event whose level is greater than or equal to a specified threshold is seen. You can use this recipe with a more specialised subclass of ``MemoryHandler`` if you want custom flushing behavior.",
+    "previous": "Här är ett exempel som visar hur du kan göra detta med hjälp av en dekorator för dina funktioner där du vill att loggning ska bete sig på detta sätt. Det använder sig av :class:`logging.handlers.MemoryHandler`, som tillåter buffring av loggade händelser tills något villkor inträffar, vid vilken tidpunkt de buffrade händelserna ``flushed`` - skickas till en annan hanterare (``target`` hanteraren) för bearbetning. Som standard spolas ``MemoryHandler`` när dess buffert fylls upp eller en händelse vars nivå är större än eller lika med ett angivet tröskelvärde ses. Du kan använda detta recept med en mer specialiserad subklass av ``MemoryHandler`` om du vill ha ett anpassat spolningsbeteende.",
+    "proposal": "Här är ett exempel som visar hur du kan göra detta med hjälp av en dekorator för dina funktioner där du vill att loggning ska bete sig på detta sätt. Det använder sig av :class:`logging.handlers.MemoryHandler`, som tillåter buffring av loggade händelser tills något villkor inträffar, vid vilken tidpunkt de buffrade händelserna ``flushed`` - skickas till en annan hanterare (``target`` hanteraren) för bearbetning. Som standard spolas ``MemoryHandler`` när dess buffert fylls upp eller en händelse vars nivå är större än eller lika med ett angivet tröskelvärde ses. Du kan använda detta recept med en mer specialiserad subklass av ``MemoryHandler`` om du vill ha ett anpassat spolningsbeteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:da5a4ed5d2580d65bf89cb22a84230b1:l:sv",
+    "source": "The example script has a simple function, ``foo``, which just cycles through all the logging levels, writing to ``sys.stderr`` to say what level it's about to log at, and then actually logging a message at that level. You can pass a parameter to ``foo`` which, if true, will log at ERROR and CRITICAL levels - otherwise, it only logs at DEBUG, INFO and WARNING levels.",
+    "previous": "Exempelskriptet har en enkel funktion, ``foo``, som bara cyklar genom alla loggningsnivåer, skriver till ``sys.stderr`` för att tala om vilken nivå den ska logga på och sedan faktiskt loggar ett meddelande på den nivån. Du kan skicka en parameter till ``foo`` som, om den är sann, loggar på nivåerna ERROR och CRITICAL - annars loggar den bara på nivåerna DEBUG, INFO och WARNING.",
+    "proposal": "Exempelskriptet har en enkel funktion, ``foo``, som bara cyklar genom alla loggningsnivåer, skriver till ``sys.stderr`` för att tala om vilken nivå den ska logga på och sedan faktiskt loggar ett meddelande på den nivån. Du kan skicka en parameter till ``foo`` som, om den är sann, loggar på nivåerna ERROR och CRITICAL - annars loggar den bara på nivåerna DEBUG, INFO och WARNING.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:48509f81e84056dacdbfcdf8dcfcaf99:l:sv",
+    "source": "The script just arranges to decorate ``foo`` with a decorator which will do the conditional logging that's required. The decorator takes a logger as a parameter and attaches a memory handler for the duration of the call to the decorated function. The decorator can be additionally parameterised using a target handler, a level at which flushing should occur, and a capacity for the buffer (number of records buffered). These default to a :class:`~logging.StreamHandler` which writes to ``sys.stderr``, ``logging.ERROR`` and ``100`` respectively.",
+    "previous": "Skriptet ordnar bara så att ``foo`` dekoreras med en dekorator som gör den villkorliga loggning som krävs. Dekoratorn tar en logger som en parameter och kopplar en minneshanterare under hela anropet till den dekorerade funktionen. Dekoratorn kan dessutom parametriseras med hjälp av en målhanterare, en nivå vid vilken rensning ska ske och en kapacitet för bufferten (antal poster som buffras). Dessa är som standard en :class:`~logging.StreamHandler` som skriver till ``sys.stderr``, ``logging.ERROR`` respektive ``100``.",
+    "proposal": "Skriptet ordnar bara så att ``foo`` dekoreras med en dekorator som gör den villkorliga loggning som krävs. Dekoratorn tar en logger som en parameter och kopplar en minneshanterare under hela anropet till den dekorerade funktionen. Dekoratorn kan dessutom parametriseras med hjälp av en målhanterare, en nivå vid vilken rensning ska ske och en kapacitet för bufferten (antal poster som buffras). Dessa är som standard en :class:`~logging.StreamHandler` som skriver till ``sys.stderr``, ``logging.ERROR`` respektive ``100``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:45819cc318ac7b32478005ba06453ed1:l:sv",
+    "source": "Here's the script::",
+    "previous": "Här är skriptet::",
+    "proposal": "Här är skriptet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e57d21a0d14ce51b34089c24a529fe75:l:sv",
+    "source": "When this script is run, the following output should be observed:",
+    "previous": "När detta skript körs bör följande utdata observeras:",
+    "proposal": "När detta skript körs bör följande utdata observeras:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ff5f6f38e29b0bd3452214474777e8b3:l:sv",
+    "source": "Calling undecorated foo with False\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nCalling undecorated foo with True\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nabout to log at ERROR ...\nabout to log at CRITICAL ...\nCalling decorated foo with False\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nCalling decorated foo with True\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nabout to log at ERROR ...\nActually logged at DEBUG\nActually logged at INFO\nActually logged at WARNING\nActually logged at ERROR\nabout to log at CRITICAL ...\nActually logged at CRITICAL",
+    "previous": "Anropar odekorerad foo med False\npå väg att logga vid DEBUG ...\npå väg att logga vid INFO ...\npå väg att logga in på WARNING ...\nAnropar odekorerad foo med True\npå väg att logga vid DEBUG ...\npå väg att logga vid INFO ...\npå väg att logga vid WARNING ...\npå väg att logga vid ERROR ...\npå väg att logga vid CRITICAL ...\nAnropar dekorerad foo med False\npå väg att logga vid DEBUG ...\npå väg att logga vid INFO ...\npå väg att logga vid WARNING ...\nAnropar dekorerad foo med True\npå väg att logga vid DEBUG ...\npå väg att logga vid INFO ...\npå väg att logga vid WARNING ...\npå väg att logga vid ERROR ...\nFaktiskt loggat vid DEBUG\nFaktiskt loggat vid INFO\nFaktiskt loggat vid WARNING\nFaktiskt loggat vid ERROR\npå väg att logga vid CRITICAL ...\nFaktiskt loggat på CRITICAL",
+    "proposal": "Calling undecorated foo with False\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nCalling undecorated foo with True\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nabout to log at ERROR ...\nabout to log at CRITICAL ...\nCalling decorated foo with False\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nCalling decorated foo with True\nabout to log at DEBUG ...\nabout to log at INFO ...\nabout to log at WARNING ...\nabout to log at ERROR ...\nActually logged at DEBUG\nActually logged at INFO\nActually logged at WARNING\nActually logged at ERROR\nabout to log at CRITICAL ...\nActually logged at CRITICAL",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:862eede3fd906722275c71de69112183:l:sv",
+    "source": "As you can see, actual logging output only occurs when an event is logged whose severity is ERROR or greater, but in that case, any previous events at lower severities are also logged.",
+    "previous": "Som du kan se sker den faktiska loggningen endast när en händelse loggas vars allvarlighetsgrad är ERROR eller högre, men i så fall loggas även alla tidigare händelser med lägre allvarlighetsgrad.",
+    "proposal": "Som du kan se sker den faktiska loggningen endast när en händelse loggas vars allvarlighetsgrad är ERROR eller högre, men i så fall loggas även alla tidigare händelser med lägre allvarlighetsgrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:a604cdaee4be7f1d281bd6f61c5287ce:l:sv",
+    "source": "You can of course use the conventional means of decoration::",
+    "previous": "Du kan naturligtvis använda de konventionella dekorationsmedlen::",
+    "proposal": "Du kan förstås använda vanlig dekoratorsyntax::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:827b6da13914db65085d8a2d6c9bc5ec:l:sv",
+    "source": "@log_if_errors(logger)\ndef foo(fail=False):\n    ...",
+    "previous": "@log_if_errors(logger)\ndef foo(fail=False):\n    ...",
+    "proposal": "@log_if_errors(logger)\ndef foo(fail=False):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7c5b76137ffe7c5773c973608b33808b:l:sv",
+    "source": "Sending logging messages to email, with buffering",
+    "previous": "Skicka loggade meddelanden till e-post, med buffring",
+    "proposal": "Skicka loggmeddelanden via e-post med buffring",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:5968ce4f25ffe9af68afc41059c68806:l:sv",
+    "source": "To illustrate how you can send log messages via email, so that a set number of messages are sent per email, you can subclass :class:`~logging.handlers.BufferingHandler`. In the following  example, which you can adapt to suit your specific needs, a simple test harness is provided which allows you to run the script with command line arguments specifying what you typically need to send things via SMTP. (Run the downloaded script with the ``-h`` argument to see the required and optional arguments.)",
+    "previous": "För att illustrera hur du kan skicka loggmeddelanden via e-post, så att ett visst antal meddelanden skickas per e-post, kan du underordna dig :class:`~logging.handlers.BufferingHandler`. I följande exempel, som du kan anpassa efter dina specifika behov, tillhandahålls ett enkelt testprogram som gör att du kan köra skriptet med kommandoradsargument som anger vad du vanligtvis behöver för att skicka saker via SMTP. (Kör det nedladdade skriptet med argumentet ``-h`` för att se vilka argument som krävs och vilka som är valfria)",
+    "proposal": "För att visa hur du kan skicka loggmeddelanden via e-post med ett visst antal meddelanden per e-postmeddelande kan du skapa en underklass till :class:`~logging.handlers.BufferingHandler`. I följande exempel gör vi detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:22d387944b2df98b79b95f930ef79bc5:l:sv",
+    "source": "If you run this script and your SMTP server is correctly set up, you should find that it sends eleven emails to the addressee you specify. The first ten emails will each have ten log messages, and the eleventh will have two messages. That makes up 102 messages as specified in the script.",
+    "previous": "Om du kör det här skriptet och din SMTP-server är korrekt konfigurerad, bör du upptäcka att det skickar elva e-postmeddelanden till den adressat du anger. De första tio e-postmeddelandena kommer att innehålla tio loggmeddelanden vardera och det elfte meddelandet kommer att innehålla två meddelanden. Det blir 102 meddelanden enligt vad som anges i skriptet.",
+    "proposal": "Om du kör det här skriptet och din SMTP-server är korrekt konfigurerad, bör du upptäcka att det skickar elva e-postmeddelanden till den adressat du anger. De första tio e-postmeddelandena kommer att innehålla tio loggmeddelanden vardera och det elfte meddelandet kommer att innehålla två meddelanden. Det blir 102 meddelanden enligt vad som anges i skriptet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:435041c0726341db1839ec5c8e750382:l:sv",
+    "source": "Formatting times using UTC (GMT) via configuration",
+    "previous": "Formatering av tider med UTC (GMT) via konfiguration",
+    "proposal": "Formatering av tider med UTC (GMT) via konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:84f4b510408624acabf2e1f9af9c3839:l:sv",
+    "source": "Sometimes you want to format times using UTC, which can be done using a class such as ``UTCFormatter``, shown below::",
+    "previous": "Ibland vill du formatera tider med UTC, vilket kan göras med hjälp av en klass som ``UTCFormatter``, som visas nedan::",
+    "proposal": "Ibland vill du formatera tider med UTC, vilket kan göras med hjälp av en klass som ``UTCFormatter``, som visas nedan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:576d825d807018863d3f7f02e4a37fea:l:sv",
+    "source": "and you can then use the ``UTCFormatter`` in your code instead of :class:`~logging.Formatter`. If you want to do that via configuration, you can use the :func:`~logging.config.dictConfig` API with an approach illustrated by the following complete example::",
+    "previous": "och du kan sedan använda ``UTCFormatter`` i din kod istället för :class:`~logging.Formatter`. Om du vill göra det via konfiguration kan du använda API:et :func:`~logging.config.dictConfig` med ett tillvägagångssätt som illustreras av följande fullständiga exempel::",
+    "proposal": "och sedan använda ``UTCFormatter`` i din kod i stället för :class:`~logging.Formatter`. Om du vill göra det via konfigurationen kan du använda API:et :func:`~logging.config.dictConfig` med följande metod:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e2249edac3bcc7f4977af59c47557734:l:sv",
+    "source": "When this script is run, it should print something like:",
+    "previous": "När detta skript körs bör det skriva ut något liknande:",
+    "proposal": "När detta skript körs bör det skriva ut något liknande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:499a79df6b88fd56fb5650f10d9ee134:l:sv",
+    "source": "2015-10-17 12:53:29,501 The local time is Sat Oct 17 13:53:29 2015\n2015-10-17 13:53:29,501 The local time is Sat Oct 17 13:53:29 2015",
+    "previous": "2015-10-17 12:53:29,501 Den lokala tiden är Sat Oct 17 13:53:29 2015\n2015-10-17 13:53:29,501 Den lokala tiden är Sat Oct 17 13:53:29 2015",
+    "proposal": "2015-10-17 12:53:29,501 The local time is Sat Oct 17 13:53:29 2015\n2015-10-17 13:53:29,501 The local time is Sat Oct 17 13:53:29 2015",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:23e66037d51ed0855a7b511c1a559dd8:l:sv",
+    "source": "showing how the time is formatted both as local time and UTC, one for each handler.",
+    "previous": "som visar hur tiden formateras både som lokal tid och UTC, en för varje hanterare.",
+    "proposal": "som visar hur tiden formateras både som lokal tid och UTC, en för varje hanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:fb49368608592d7e64d7d3722819d7cf:l:sv",
+    "source": "Using a context manager for selective logging",
+    "previous": "Använda en kontexthanterare för selektiv loggning",
+    "proposal": "Använda en kontexthanterare för selektiv loggning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4199264624970723bdf23aa103d65b78:l:sv",
+    "source": "There are times when it would be useful to temporarily change the logging configuration and revert it back after doing something. For this, a context manager is the most obvious way of saving and restoring the logging context. Here is a simple example of such a context manager, which allows you to optionally change the logging level and add a logging handler purely in the scope of the context manager::",
+    "previous": "Det finns tillfällen då det skulle vara användbart att tillfälligt ändra loggningskonfigurationen och återgå till den efter att ha gjort något. För detta ändamål är en kontexthanterare det mest uppenbara sättet att spara och återställa loggningskontexten. Här är ett enkelt exempel på en sådan kontexthanterare, som gör att du kan ändra loggningsnivån och lägga till en loggningshanterare enbart i kontexthanterarens omfattning::",
+    "proposal": "Det finns tillfällen då det skulle vara användbart att tillfälligt ändra loggningskonfigurationen och återgå till den efter att ha gjort något. För detta ändamål är en kontexthanterare det mest uppenbara sättet att spara och återställa loggningskontexten. Här är ett enkelt exempel på en sådan kontexthanterare, som gör att du kan ändra loggningsnivån och lägga till en loggningshanterare enbart i kontexthanterarens omfattning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7baacd3884d88d09f5d8c8a934fbc98d:l:sv",
+    "source": "import logging\nimport sys\n\nclass LoggingContext:\n    def __init__(self, logger, level=None, handler=None, close=True):\n        self.logger = logger\n        self.level = level\n        self.handler = handler\n        self.close = close\n\n    def __enter__(self):\n        if self.level is not None:\n            self.old_level = self.logger.level\n            self.logger.setLevel(self.level)\n        if self.handler:\n            self.logger.addHandler(self.handler)\n\n    def __exit__(self, et, ev, tb):\n        if self.level is not None:\n            self.logger.setLevel(self.old_level)\n        if self.handler:\n            self.logger.removeHandler(self.handler)\n        if self.handler and self.close:\n            self.handler.close()\n        # implicit return of None => don't swallow exceptions",
+    "previous": "importera loggning\nimportera sys\n\nklass LoggingContext:\n    def __init__(self, logger, level=None, handler=None, close=True):\n        self.logger = logger\n        self.level = nivå\n        self.handler = handler\n        self.close = stäng\n\n    def __enter__(self):\n        om self.level inte är None:\n            self.old_level = self.logger.level\n            self.logger.setLevel(self.level)\n        om self.handler:\n            self.logger.addHandler(self.handler)\n\n    def __exit__(self, et, ev, tb):\n        om self.level inte är None:\n            self.logger.setLevel(self.old_level)\n        om self.handler:\n            self.logger.removeHandler(self.handler)\n        om self.handler och self.close:\n            self.handler.close()\n        # implicit retur av None => sväljer inte undantag",
+    "proposal": "import logging\nimport sys\n\nclass LoggingContext:\n    def __init__(self, logger, level=None, handler=None, close=True):\n        self.logger = logger\n        self.level = level\n        self.handler = handler\n        self.close = close\n\n    def __enter__(self):\n        if self.level is not None:\n            self.old_level = self.logger.level\n            self.logger.setLevel(self.level)\n        if self.handler:\n            self.logger.addHandler(self.handler)\n\n    def __exit__(self, et, ev, tb):\n        if self.level is not None:\n            self.logger.setLevel(self.old_level)\n        if self.handler:\n            self.logger.removeHandler(self.handler)\n        if self.handler and self.close:\n            self.handler.close()\n        # implicit return of None => don't swallow exceptions",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e683ab64dfbe427f29bce9392b8844a2:l:sv",
+    "source": "If you specify a level value, the logger's level is set to that value in the scope of the with block covered by the context manager. If you specify a handler, it is added to the logger on entry to the block and removed on exit from the block. You can also ask the manager to close the handler for you on block exit - you could do this if you don't need the handler any more.",
+    "previous": "Om du anger ett nivåvärde sätts loggarens nivå till det värdet inom ramen för det with-block som omfattas av kontexthanteraren. Om du anger en hanterare läggs den till i loggern när den kommer in i blocket och tas bort när den lämnar blocket. Du kan också be hanteraren att stänga hanteraren åt dig när du lämnar blocket - det kan du göra om du inte behöver hanteraren längre.",
+    "proposal": "Om du anger ett nivåvärde sätts loggarens nivå till det värdet inom ramen för det with-block som omfattas av kontexthanteraren. Om du anger en hanterare läggs den till i loggern när den kommer in i blocket och tas bort när den lämnar blocket. Du kan också be hanteraren att stänga hanteraren åt dig när du lämnar blocket - det kan du göra om du inte behöver hanteraren längre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3a21e06b16f14118be0f7a8b4d9af976:l:sv",
+    "source": "To illustrate how it works, we can add the following block of code to the above::",
+    "previous": "För att illustrera hur det fungerar kan vi lägga till följande kodblock till ovanstående::",
+    "proposal": "För att illustrera hur det fungerar kan vi lägga till följande kodblock till ovanstående::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b3f6aae07cc305cca86b3c0dca4b6004:l:sv",
+    "source": "We initially set the logger's level to ``INFO``, so message #1 appears and message #2 doesn't. We then change the level to ``DEBUG`` temporarily in the following ``with`` block, and so message #3 appears. After the block exits, the logger's level is restored to ``INFO`` and so message #4 doesn't appear. In the next ``with`` block, we set the level to ``DEBUG`` again but also add a handler writing to ``sys.stdout``. Thus, message #5 appears twice on the console (once via ``stderr`` and once via ``stdout``). After the ``with`` statement's completion, the status is as it was before so message #6 appears (like message #1) whereas message #7 doesn't (just like message #2).",
+    "previous": "Vi sätter initialt loggarens nivå till ``INFO``, så meddelande #1 visas och meddelande #2 inte. Vi ändrar sedan nivån till ``DEBUG`` tillfälligt i följande ``with``-block, och så visas meddelande #3. Efter att blocket avslutats återställs loggarens nivå till ``INFO`` och så visas inte meddelande #4. I nästa ``with``-block sätter vi nivån till ``DEBUG`` igen men lägger också till en hanterare som skriver till ``sys.stdout``. Således visas meddelande #5 två gånger på konsolen (en gång via ``stderr`` och en gång via ``stdout``). Efter att ``with``-satsen har slutförts är statusen som den var tidigare, så meddelande #6 visas (som meddelande #1) medan meddelande #7 inte gör det (precis som meddelande #2).",
+    "proposal": "Vi sätter initialt loggarens nivå till ``INFO``, så meddelande #1 visas och meddelande #2 inte. Vi ändrar sedan nivån till ``DEBUG`` tillfälligt i följande ``with``-block, och så visas meddelande #3. Efter att blocket avslutats återställs loggarens nivå till ``INFO`` och så visas inte meddelande #4. I nästa ``with``-block sätter vi nivån till ``DEBUG`` igen men lägger också till en hanterare som skriver till ``sys.stdout``. Således visas meddelande #5 två gånger på konsolen (en gång via ``stderr`` och en gång via ``stdout``). Efter att ``with``-satsen har slutförts är statusen som den var tidigare, så meddelande #6 visas (som meddelande #1) medan meddelande #7 inte gör det (precis som meddelande #2).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3a8e8e5472b8c90e4e18781e7b7d2aad:l:sv",
+    "source": "If we run the resulting script, the result is as follows:",
+    "previous": "Om vi kör det resulterande skriptet blir resultatet som följer:",
+    "proposal": "Om vi kör det resulterande skriptet blir resultatet som följer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d498239ef4fef432af035d025885bd4e:l:sv",
+    "source": "$ python logctx.py\n1. This should appear just once on stderr.\n3. This should appear once on stderr.\n5. This should appear twice - once on stderr and once on stdout.\n5. This should appear twice - once on stderr and once on stdout.\n6. This should appear just once on stderr.",
+    "previous": "$ python logctx.py\n1. Detta ska bara visas en gång på stderr.\n3. Detta ska visas en gång på stderr.\n5. Det här ska visas två gånger - en gång på stderr och en gång på stdout.\n5. Detta ska visas två gånger - en gång på stderr och en gång på stdout.\n6. Detta borde visas bara en gång på stderr.",
+    "proposal": "$ python logctx.py\n1. This should appear just once on stderr.\n3. This should appear once on stderr.\n5. This should appear twice - once on stderr and once on stdout.\n5. This should appear twice - once on stderr and once on stdout.\n6. This should appear just once on stderr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3a3bf52fbd2cd2ab69b5cdeebb895301:l:sv",
+    "source": "If we run it again, but pipe ``stderr`` to ``/dev/null``, we see the following, which is the only message written to ``stdout``:",
+    "previous": "Om vi kör det igen, men pipar ``stderr`` till ``/dev/null``, ser vi följande, vilket är det enda meddelandet som skrivs till ``stdout``:",
+    "proposal": "Om vi kör det igen, men pipar ``stderr`` till ``/dev/null``, ser vi följande, vilket är det enda meddelandet som skrivs till ``stdout``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ef16fe3cde9efcce6f61af93783156a6:l:sv",
+    "source": "$ python logctx.py 2>/dev/null\n5. This should appear twice - once on stderr and once on stdout.",
+    "previous": "$ python logctx.py 2>/dev/null\n5. Detta ska visas två gånger - en gång på stderr och en gång på stdout.",
+    "proposal": "$ python logctx.py 2>/dev/null\n5. This should appear twice - once on stderr and once on stdout.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d5f350f91f5f565637fb2b162d6c48df:l:sv",
+    "source": "Once again, but piping ``stdout`` to ``/dev/null``, we get:",
+    "previous": "Återigen, men genom att pipa ``stdout`` till ``/dev/null`` får vi:",
+    "proposal": "Återigen, men genom att pipa ``stdout`` till ``/dev/null`` får vi:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:dee75b59e6cc00def5c5f1794a094eb1:l:sv",
+    "source": "$ python logctx.py >/dev/null\n1. This should appear just once on stderr.\n3. This should appear once on stderr.\n5. This should appear twice - once on stderr and once on stdout.\n6. This should appear just once on stderr.",
+    "previous": "$ python logctx.py >/dev/null\n1. Detta ska bara visas en gång på stderr.\n3. Detta ska visas en gång på stderr.\n5. Det här ska visas två gånger - en gång på stderr och en gång på stdout.\n6. Det här ska bara visas en gång på stderr.",
+    "proposal": "$ python logctx.py >/dev/null\n1. This should appear just once on stderr.\n3. This should appear once on stderr.\n5. This should appear twice - once on stderr and once on stdout.\n6. This should appear just once on stderr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:07d0bdbfdb99a462ad7c19d0de443c11:l:sv",
+    "source": "In this case, the message #5 printed to ``stdout`` doesn't appear, as expected.",
+    "previous": "I det här fallet visas inte meddelandet #5 som skrivs ut till ``stdout``, som förväntat.",
+    "proposal": "I det här fallet visas inte meddelandet #5 som skrivs ut till ``stdout``, som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

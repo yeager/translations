@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:93ade73d03d0bd5473a7d8eda64a018e:l:sv",
+    "source": "Of course, the approach described here can be generalised, for example to attach logging filters temporarily. Note that the above code works in Python 2 as well as Python 3.",
+    "previous": "Naturligtvis kan den metod som beskrivs här generaliseras, till exempel för att koppla loggningsfilter temporärt. Observera att ovanstående kod fungerar i Python 2 såväl som Python 3.",
+    "proposal": "Naturligtvis kan den metod som beskrivs här generaliseras, till exempel för att koppla loggningsfilter temporärt. Observera att ovanstående kod fungerar i Python 2 såväl som Python 3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:fe2cc400d4b0313b53a5fafd8df1a58f:l:sv",
+    "source": "A CLI application starter template",
+    "previous": "En startmall för CLI-applikationer",
+    "proposal": "En startmall för CLI-applikationer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e421f7b3d177718becde559744d43b5e:l:sv",
+    "source": "Here's an example which shows how you can:",
+    "previous": "Här är ett exempel som visar hur du kan göra det:",
+    "proposal": "Här är ett exempel som visar hur du kan göra det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4734ccac1a140b7bfed0e04ae7f31b1d:l:sv",
+    "source": "Use a logging level based on command-line arguments",
+    "previous": "Använd en loggningsnivå som baseras på kommandoradsargument",
+    "proposal": "Använd en loggningsnivå som baseras på kommandoradsargument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:bdc98d978831d2aec54e0b5a6994762f:l:sv",
+    "source": "Dispatch to multiple subcommands in separate files, all logging at the same level in a consistent way",
+    "previous": "Utskick till flera underkommandon i separata filer, alla loggar på samma nivå på ett konsekvent sätt",
+    "proposal": "Anropa flera underkommandon i separata filer som alla loggar konsekvent på samma nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2042781d557568b169b3087ef5abc0d4:l:sv",
+    "source": "Make use of simple, minimal configuration",
+    "previous": "Använd enkel och minimal konfiguration",
+    "proposal": "Använd enkel och minimal konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:54a307f2c96349a58db30aeac0d0e30b:l:sv",
+    "source": "Suppose we have a command-line application whose job is to stop, start or restart some services. This could be organised for the purposes of illustration as a file ``app.py`` that is the main script for the application, with individual commands implemented in ``start.py``, ``stop.py`` and ``restart.py``. Suppose further that we want to control the verbosity of the application via a command-line argument, defaulting to ``logging.INFO``. Here's one way that ``app.py`` could be written::",
+    "previous": "Anta att vi har en kommandoradsapplikation vars uppgift är att stoppa, starta eller starta om vissa tjänster. Detta skulle kunna organiseras som en fil ``app.py`` som är huvudskriptet för applikationen, med individuella kommandon implementerade i ``start.py``, ``stop.py`` och ``restart.py``. Anta vidare att vi vill kontrollera programmets ordrikedom via ett kommandoradsargument, som standard till ``logging.INFO``. Här är ett sätt som ``app.py`` skulle kunna skrivas på::",
+    "proposal": "Anta att vi har en kommandoradsapplikation vars uppgift är att stoppa, starta eller starta om vissa tjänster. Detta skulle kunna organiseras som en fil ``app.py`` som är huvudskriptet för applikationen, med individuella kommandon implementerade i ``start.py``, ``stop.py`` och ``restart.py``. Anta vidare att vi vill kontrollera programmets ordrikedom via ett kommandoradsargument, som standard till ``logging.INFO``. Här är ett sätt som ``app.py`` skulle kunna skrivas på::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:159be4d33443b83f6e31ed5d185c161f:l:sv",
+    "source": "import argparse\nimport importlib\nimport logging\nimport os\nimport sys\n\ndef main(args=None):\n    scriptname = os.path.basename(__file__)\n    parser = argparse.ArgumentParser(scriptname)\n    levels = ('DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL')\n    parser.add_argument('--log-level', default='INFO', choices=levels)\n    subparsers = parser.add_subparsers(dest='command',\n                                       help='Available commands:')\n    start_cmd = subparsers.add_parser('start', help='Start a service')\n    start_cmd.add_argument('name', metavar='NAME',\n                           help='Name of service to start')\n    stop_cmd = subparsers.add_parser('stop',\n                                     help='Stop one or more services')\n    stop_cmd.add_argument('names', metavar='NAME', nargs='+',\n                          help='Name of service to stop')\n    restart_cmd = subparsers.add_parser('restart',\n                                        help='Restart one or more services')\n    restart_cmd.add_argument('names', metavar='NAME', nargs='+',\n                             help='Name of service to restart')\n    options = parser.parse_args()\n    # the code to dispatch commands could all be in this file. For the purposes\n    # of illustration only, we implement each command in a separate module.\n    try:\n        mod = importlib.import_module(options.command)\n        cmd = getattr(mod, 'command')\n    except (ImportError, AttributeError):\n        print('Unable to find the code for command \\'%s\\'' % options.command)\n        return 1\n    # Could get fancy here and load configuration from file or dictionary\n    logging.basicConfig(level=options.log_level,\n                        format='%(levelname)s %(name)s %(message)s')\n    cmd(options)\n\nif __name__ == '__main__':\n    sys.exit(main())",
+    "previous": "importera argparse\nimport importlib\nimportera loggning\nimport os\nimportera sys\n\ndef main(args=None):\n    scriptname = os.path.basename(__file__)\n    parser = argparse.ArgumentParser(scriptname)\n    levels = ('DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL')\n    parser.add_argument('--log-level', default='INFO', choices=levels)\n    subparsers = parser.add_subparsers(dest='command',\n                                       help='Tillgängliga kommandon:')\n    start_cmd = subparsers.add_parser('start', help='Starta en tjänst')\n    start_cmd.add_argument('name', metavar='NAME',\n                           help='Namnet på tjänsten som ska startas')\n    stop_cmd = subparsers.add_parser('stop',\n                                     help='Stoppa en eller flera tjänster')\n    stop_cmd.add_argument('names', metavar='NAME', nargs='+',\n                          help='Namnet på den tjänst som ska stoppas')\n    restart_cmd = subparsers.add_parser('restart',\n                                        help='Starta om en eller flera tjänster')\n    restart_cmd.add_argument('names', metavar='NAME', nargs='+',\n                             help='Namnet på den tjänst som ska startas om')\n    options = parser.parse_args()\n    # koden för att skicka kommandon kan alla finnas i den här filen. För att endast\n    # illustrationens skull implementerar vi varje kommando i en separat modul.\n    försök:\n        mod = importlib.import_module(options.command)\n        cmd = getattr(mod, 'command')\n    except (ImportError, AttributeError):\n        print('Det gick inte att hitta koden för kommandot \\'%s\\'' % options.command)\n        return 1\n    # Kan bli snygg här och ladda konfigurationen från en fil eller ett lexikon\n    logging.basicConfig(level=options.log_level,\n                        format='%(levelname)s %(name)s %(message)s')\n    cmd(alternativ)\n\nif __name__ == '__main__':\n    sys.exit(main())",
+    "proposal": "import argparse\nimport importlib\nimport logging\nimport os\nimport sys\n\ndef main(args=None):\n    scriptname = os.path.basename(__file__)\n    parser = argparse.ArgumentParser(scriptname)\n    levels = ('DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL')\n    parser.add_argument('--log-level', default='INFO', choices=levels)\n    subparsers = parser.add_subparsers(dest='command',\n                                       help='Available commands:')\n    start_cmd = subparsers.add_parser('start', help='Start a service')\n    start_cmd.add_argument('name', metavar='NAME',\n                           help='Name of service to start')\n    stop_cmd = subparsers.add_parser('stop',\n                                     help='Stop one or more services')\n    stop_cmd.add_argument('names', metavar='NAME', nargs='+',\n                          help='Name of service to stop')\n    restart_cmd = subparsers.add_parser('restart',\n                                        help='Restart one or more services')\n    restart_cmd.add_argument('names', metavar='NAME', nargs='+',\n                             help='Name of service to restart')\n    options = parser.parse_args()\n    # the code to dispatch commands could all be in this file. For the purposes\n    # of illustration only, we implement each command in a separate module.\n    try:\n        mod = importlib.import_module(options.command)\n        cmd = getattr(mod, 'command')\n    except (ImportError, AttributeError):\n        print('Unable to find the code for command \\'%s\\'' % options.command)\n        return 1\n    # Could get fancy here and load configuration from file or dictionary\n    logging.basicConfig(level=options.log_level,\n                        format='%(levelname)s %(name)s %(message)s')\n    cmd(options)\n\nif __name__ == '__main__':\n    sys.exit(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:5990f663abe864e2643f4ff7bcd26610:l:sv",
+    "source": "And the ``start``, ``stop`` and ``restart`` commands can be implemented in separate modules, like so for starting::",
+    "previous": "Och kommandona ``start``, ``stop`` och ``restart`` kan implementeras i separata moduler, så här för att starta::",
+    "proposal": "Och kommandona ``start``, ``stop`` och ``restart`` kan implementeras i separata moduler, så här för att starta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b9270d67c502b90e97f2bf9dcac4045e:l:sv",
+    "source": "# start.py\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef command(options):\n    logger.debug('About to start %s', options.name)\n    # actually do the command processing here ...\n    logger.info('Started the \\'%s\\' service.', options.name)",
+    "previous": "# start.py\nimportera loggning\n\nlogger = loggning.getLogger(__name__)\n\ndef kommando(alternativ):\n    logger.debug('På väg att starta %s', alternativ.namn)\n    # gör faktiskt kommandobearbetningen här ...\n    logger.info('Startade \\'%s\\'-tjänsten.', options.name)",
+    "proposal": "# start.py\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef command(options):\n    logger.debug('About to start %s', options.name)\n    # actually do the command processing here ...\n    logger.info('Started the \\'%s\\' service.', options.name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:13b557cee1c82c308eade46ebb5f33b1:l:sv",
+    "source": "and thus for stopping::",
+    "previous": "och därmed för att stoppa::",
+    "proposal": "och därmed för att stoppa::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f65dfc9404f9ec0070f8d90f4c9e8f49:l:sv",
+    "source": "# stop.py\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef command(options):\n    n = len(options.names)\n    if n == 1:\n        plural = ''\n        services = '\\'%s\\'' % options.names[0]\n    else:\n        plural = 's'\n        services = ', '.join('\\'%s\\'' % name for name in options.names)\n        i = services.rfind(', ')\n        services = services[:i] + ' and ' + services[i + 2:]\n    logger.debug('About to stop %s', services)\n    # actually do the command processing here ...\n    logger.info('Stopped the %s service%s.', services, plural)",
+    "previous": "# stop.py\nimportera loggning\n\nlogger = loggning.getLogger(__name__)\n\ndef command(options):\n    n = len(alternativ.namn)\n    om n == 1:\n        plural = ''\n        tjänster = '\\'%s\\'' % options.namn[0]\n    annat\n        plural = 's'\n        tjänster = ', '.join('\\'%s\\'' % name for name in options.names)\n        i = tjänster.rfind(', ')\n        tjänster = tjänster[:i] + ' och ' + tjänster[i + 2:]\n    logger.debug('På väg att stoppa %s', tjänster)\n    # gör faktiskt kommandobearbetningen här ...\n    logger.info('Stoppade %s tjänsten%s.', tjänster, plural)",
+    "proposal": "# stop.py\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef command(options):\n    n = len(options.names)\n    if n == 1:\n        plural = ''\n        services = '\\'%s\\'' % options.names[0]\n    else:\n        plural = 's'\n        services = ', '.join('\\'%s\\'' % name for name in options.names)\n        i = services.rfind(', ')\n        services = services[:i] + ' and ' + services[i + 2:]\n    logger.debug('About to stop %s', services)\n    # actually do the command processing here ...\n    logger.info('Stopped the %s service%s.', services, plural)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e14132bd83f0ce609fa04d06ff660fad:l:sv",
+    "source": "and similarly for restarting::",
+    "previous": "och på samma sätt för omstart::",
+    "proposal": "och på samma sätt för omstart::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:79a010eddf9029d12ff862ab5d7abcb2:l:sv",
+    "source": "# restart.py\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef command(options):\n    n = len(options.names)\n    if n == 1:\n        plural = ''\n        services = '\\'%s\\'' % options.names[0]\n    else:\n        plural = 's'\n        services = ', '.join('\\'%s\\'' % name for name in options.names)\n        i = services.rfind(', ')\n        services = services[:i] + ' and ' + services[i + 2:]\n    logger.debug('About to restart %s', services)\n    # actually do the command processing here ...\n    logger.info('Restarted the %s service%s.', services, plural)",
+    "previous": "# omstart.py\nimportera loggning\n\nlogger = loggning.getLogger(__name__)\n\ndef command(options):\n    n = len(alternativ.namn)\n    om n == 1:\n        plural = ''\n        tjänster = '\\'%s\\'' % options.namn[0]\n    annat\n        plural = 's'\n        tjänster = ', '.join('\\'%s\\'' % name for name in options.names)\n        i = tjänster.rfind(', ')\n        tjänster = tjänster[:i] + ' och ' + tjänster[i + 2:]\n    logger.debug('På väg att starta om %s', tjänster)\n    # gör faktiskt kommandobearbetningen här ...\n    logger.info('Startade om %s-tjänsten%s.', tjänster, plural)",
+    "proposal": "# restart.py\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef command(options):\n    n = len(options.names)\n    if n == 1:\n        plural = ''\n        services = '\\'%s\\'' % options.names[0]\n    else:\n        plural = 's'\n        services = ', '.join('\\'%s\\'' % name for name in options.names)\n        i = services.rfind(', ')\n        services = services[:i] + ' and ' + services[i + 2:]\n    logger.debug('About to restart %s', services)\n    # actually do the command processing here ...\n    logger.info('Restarted the %s service%s.', services, plural)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c83d1c213112f9a48c37a53c06e73b4f:l:sv",
+    "source": "If we run this application with the default log level, we get output like this:",
+    "previous": "Om vi kör den här applikationen med standardloggnivån får vi utdata som denna:",
+    "proposal": "Om vi kör den här applikationen med standardloggnivån får vi utdata som denna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9055596eff34f34f6b9d4ff04fe9c597:l:sv",
+    "source": "$ python app.py start foo\nINFO start Started the 'foo' service.\n\n$ python app.py stop foo bar\nINFO stop Stopped the 'foo' and 'bar' services.\n\n$ python app.py restart foo bar baz\nINFO restart Restarted the 'foo', 'bar' and 'baz' services.",
+    "previous": "$ python app.py start foo\nINFO start Startade tjänsten \"foo\".\n\n$ python app.py stop foo bar\nINFO stop Stoppade tjänsterna 'foo' och 'bar'.\n\n$ python app.py restart foo bar baz\nINFO restart Startade om tjänsterna 'foo', 'bar' och 'baz'.",
+    "proposal": "$ python app.py start foo\nINFO start Started the 'foo' service.\n\n$ python app.py stop foo bar\nINFO stop Stopped the 'foo' and 'bar' services.\n\n$ python app.py restart foo bar baz\nINFO restart Restarted the 'foo', 'bar' and 'baz' services.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e590764001c4c83d53bc543cb9350f32:l:sv",
+    "source": "The first word is the logging level, and the second word is the module or package name of the place where the event was logged.",
+    "previous": "Det första ordet är loggningsnivån och det andra ordet är modul- eller paketnamnet på den plats där händelsen loggades.",
+    "proposal": "Det första ordet är loggningsnivån och det andra ordet är modul- eller paketnamnet på den plats där händelsen loggades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:206f251108e55aabe2d1f1eab714afaa:l:sv",
+    "source": "If we change the logging level, then we can change the information sent to the log. For example, if we want more information:",
+    "previous": "Om vi ändrar loggningsnivån kan vi ändra den information som skickas till loggen. Till exempel om vi vill ha mer information:",
+    "proposal": "Om vi ändrar loggningsnivån kan vi ändra den information som skickas till loggen. Till exempel om vi vill ha mer information:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:a93a7a045645623b5fcd55560c4b6e27:l:sv",
+    "source": "$ python app.py --log-level DEBUG start foo\nDEBUG start About to start foo\nINFO start Started the 'foo' service.\n\n$ python app.py --log-level DEBUG stop foo bar\nDEBUG stop About to stop 'foo' and 'bar'\nINFO stop Stopped the 'foo' and 'bar' services.\n\n$ python app.py --log-level DEBUG restart foo bar baz\nDEBUG restart About to restart 'foo', 'bar' and 'baz'\nINFO restart Restarted the 'foo', 'bar' and 'baz' services.",
+    "previous": "$ python app.py --log-nivå DEBUG start foo\nDEBUG start På väg att starta foo\nINFO start Startade tjänsten \"foo\".\n\n$ python app.py --log-nivå DEBUG stoppa foo bar\nDEBUG stop På väg att stoppa 'foo' och 'bar'\nINFO stop Stoppade tjänsterna 'foo' och 'bar'.\n\n$ python app.py --log-nivå DEBUG omstart foo bar baz\nDEBUG restart På väg att starta om 'foo', 'bar' och 'baz'\nINFO restart Startade om tjänsterna 'foo', 'bar' och 'baz'.",
+    "proposal": "$ python app.py --log-level DEBUG start foo\nDEBUG start About to start foo\nINFO start Started the 'foo' service.\n\n$ python app.py --log-level DEBUG stop foo bar\nDEBUG stop About to stop 'foo' and 'bar'\nINFO stop Stopped the 'foo' and 'bar' services.\n\n$ python app.py --log-level DEBUG restart foo bar baz\nDEBUG restart About to restart 'foo', 'bar' and 'baz'\nINFO restart Restarted the 'foo', 'bar' and 'baz' services.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b2ed0aeafd3dc6f1381642774ca700d8:l:sv",
+    "source": "And if we want less:",
+    "previous": "Och om vi vill ha mindre:",
+    "proposal": "Och om vi vill ha mindre:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:0ac40327dfbf2c29ba8eee880ab2b139:l:sv",
+    "source": "$ python app.py --log-level WARNING start foo\n$ python app.py --log-level WARNING stop foo bar\n$ python app.py --log-level WARNING restart foo bar baz",
+    "previous": "$ python app.py --log-nivå VARNING start foo\n$ python app.py --log-nivå WARNING stopp foo bar\n$ python app.py --log-nivå WARNING starta om foo bar baz",
+    "proposal": "$ python app.py --log-level WARNING start foo\n$ python app.py --log-level WARNING stop foo bar\n$ python app.py --log-level WARNING restart foo bar baz",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:de41d3b24f9c3f0b43987417554027a3:l:sv",
+    "source": "In this case, the commands don't print anything to the console, since nothing at ``WARNING`` level or above is logged by them.",
+    "previous": "I det här fallet skriver kommandona inte ut något till konsolen, eftersom inget på nivån ``WARNING`` eller högre loggas av dem.",
+    "proposal": "I det här fallet skriver kommandona inte ut något till konsolen, eftersom inget på nivån ``WARNING`` eller högre loggas av dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ed8e418fbd942fd2866eed8ad410978e:l:sv",
+    "source": "A Qt GUI for logging",
+    "previous": "Ett Qt GUI för loggning",
+    "proposal": "Ett Qt-gränssnitt för loggning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9c91aab533887eee3ea486d9977787c4:l:sv",
+    "source": "A question that comes up from time to time is about how to log to a GUI application. The `Qt <https://www.qt.io/>`_ framework is a popular cross-platform UI framework with Python bindings using :pypi:`PySide2` or :pypi:`PyQt5` libraries.",
+    "previous": "En fråga som dyker upp då och då handlar om hur man loggar in i en GUI-applikation. Ramverket `Qt <https://www.qt.io/>`_ är ett populärt gränssnittsramverk för flera plattformar med Python-bindningar som använder biblioteken :pypi:`PySide2` eller :pypi:`PyQt5`.",
+    "proposal": "En fråga som dyker upp då och då är hur man loggar till en GUI-applikation. Ramverket `Qt <https://www.qt.io/>`_ är ett populärt plattformsoberoende gränssnittsramverk med Python-bindningar via biblioteken :pypi:`PySide2` eller :pypi:`PyQt5`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:1c59fe90ce9e4743efeb500c300e16cb:l:sv",
+    "source": "The following example shows how to log to a Qt GUI. This introduces a simple ``QtHandler`` class which takes a callable, which should be a slot in the main thread that does GUI updates. A worker thread is also created to show how you can log to the GUI from both the UI itself (via a button for manual logging) as well as a worker thread doing work in the background (here, just logging messages at random levels with random short delays in between).",
+    "previous": "Följande exempel visar hur man loggar till ett Qt GUI. Detta introducerar en enkel ``QtHandler`` klass som tar en callable, som bör vara en slot i huvudtråden som gör GUI uppdateringar. En arbetstråd skapas också för att visa hur du kan logga till GUI:t från både själva GUI:t (via en knapp för manuell loggning) och en arbetstråd som gör arbete i bakgrunden (här loggas bara meddelanden på slumpmässiga nivåer med slumpmässiga korta fördröjningar däremellan).",
+    "proposal": "Följande exempel visar hur du loggar till ett Qt-gränssnitt. Klassen ``QtHandler`` tar en anropsbar funktion som bör vara en slot i huvudtråden som uppdaterar gränssnittet. En arbetstråd skapas också för att visa hur du kan logga till gränssnittet både från själva gränssnittet, via en knapp för manuell loggning, och från en arbetstråd i bakgrunden. Här loggar den bara meddelanden på slumpmässiga nivåer med korta, slumpmässiga fördröjningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:3ab3ae3c009dc1ce665f9bd69e3e286f:l:sv",
+    "source": "The worker thread is implemented using Qt's ``QThread`` class rather than the :mod:`threading` module, as there are circumstances where one has to use ``QThread``, which offers better integration with other ``Qt`` components.",
+    "previous": "Arbetstråden implementeras med hjälp av Qts klass ``QThread`` snarare än modulen :mod:`threading``, eftersom det finns omständigheter där man måste använda ``QThread``, som erbjuder bättre integration med andra ``Qt``-komponenter.",
+    "proposal": "Arbetstråden använder Qts klass ``QThread`` i stället för modulen :mod:`threading`. I vissa sammanhang behövs ``QThread``, som är bättre integrerad med andra ``Qt``-komponenter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:a28b7bbc5c36047500447b0b5877a0d8:l:sv",
+    "source": "The code should work with recent releases of any of ``PySide6``, ``PyQt6``, ``PySide2`` or ``PyQt5``. You should be able to adapt the approach to earlier versions of Qt. Please refer to the comments in the code snippet for more detailed information.",
+    "previous": "Koden ska fungera med de senaste versionerna av någon av ``PySide6``, ``PyQt6``, ``PySide2`` eller ``PyQt5``. Du bör kunna anpassa tillvägagångssättet till tidigare versioner av Qt. För mer detaljerad information hänvisas till kommentarerna i kodavsnittet.",
+    "proposal": "Koden ska fungera med de senaste versionerna av någon av ``PySide6``, ``PyQt6``, ``PySide2`` eller ``PyQt5``. Du bör kunna anpassa tillvägagångssättet till tidigare versioner av Qt. För mer detaljerad information hänvisas till kommentarerna i kodavsnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f5bd0a3aa4354cda01a7fd49b44ad7ab:l:sv",
+    "source": "Logging to syslog with RFC5424 support",
+    "previous": "Loggning till syslog med stöd för RFC5424",
+    "proposal": "Loggning till syslog med stöd för RFC5424",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c4d11f8adc6c8f2c3e4c15f86b4cabd8:l:sv",
+    "source": "RFC 5424 contains some useful features such as support for structured data, and if you need to be able to log to a syslog server with support for it, you can do so with a subclassed handler which looks something like this::",
+    "previous": "RFC 5424 innehåller en del användbara funktioner som t.ex. stöd för strukturerad data, och om man behöver kunna logga till en syslog-server med stöd för detta kan man göra det med en underklassad hanterare som ser ut ungefär så här::",
+    "proposal": "RFC 5424 innehåller en del användbara funktioner som t.ex. stöd för strukturerad data, och om man behöver kunna logga till en syslog-server med stöd för detta kan man göra det med en underklassad hanterare som ser ut ungefär så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:188c8d0752b6e5c4b2336ac61f601dd0:l:sv",
+    "source": "sd = {\n    'foo@12345': {'bar': 'baz', 'baz': 'bozz', 'fizz': r'buzz'},\n    'foo@54321': {'rab': 'baz', 'zab': 'bozz', 'zzif': r'buzz'}\n}\nextra = {'structured_data': sd}\ni = 1\nlogger.debug('Message %d', i, extra=extra)",
+    "previous": "sd = {\n    \"foo@12345\": {'bar': 'baz', 'baz': 'bozz', 'fizz': r'buzz'},\n    'foo@54321': {'rab': 'baz', 'zab': 'bozz', 'zzif': r'buzz'}\n}\nextra = {'structured_data': sd}\ni = 1\nlogger.debug('Meddelande %d', i, extra=extra)",
+    "proposal": "sd = {\n    'foo@12345': {'bar': 'baz', 'baz': 'bozz', 'fizz': r'buzz'},\n    'foo@54321': {'rab': 'baz', 'zab': 'bozz', 'zzif': r'buzz'}\n}\nextra = {'structured_data': sd}\ni = 1\nlogger.debug('Message %d', i, extra=extra)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:5c836c02db91e07a1dd64d509acfa9b1:l:sv",
+    "source": "How to treat a logger like an output stream",
+    "previous": "Så här behandlar du en logger som en utdataström",
+    "proposal": "Så här behandlar du en logger som en utdataström",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c571a1db298a2a30fc22cbdb4955f162:l:sv",
+    "source": "Sometimes, you need to interface to a third-party API which expects a file-like object to write to, but you want to direct the API's output to a logger. You can do this using a class which wraps a logger with a file-like API. Here's a short script illustrating such a class:",
+    "previous": "Ibland behöver du ett gränssnitt mot ett API från tredje part som förväntar sig ett filliknande objekt att skriva till, men du vill rikta API:ets utdata till en logger. Du kan göra detta med hjälp av en klass som omsluter en logger med ett filliknande API. Här är ett kort skript som illustrerar en sådan klass:",
+    "proposal": "Ibland behöver du ett gränssnitt mot ett API från tredje part som förväntar sig ett filliknande objekt att skriva till, men du vill rikta API:ets utdata till en logger. Du kan göra detta med hjälp av en klass som omsluter en logger med ett filliknande API. Här är ett kort skript som illustrerar en sådan klass:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:6496aaf07a99d08a0924753c749a601a:l:sv",
+    "source": "import logging\n\nclass LoggerWriter:\n    def __init__(self, logger, level):\n        self.logger = logger\n        self.level = level\n\n    def write(self, message):\n        if message != '\\n':  # avoid printing bare newlines, if you like\n            self.logger.log(self.level, message)\n\n    def flush(self):\n        # doesn't actually do anything, but might be expected of a file-like\n        # object - so optional depending on your situation\n        pass\n\n    def close(self):\n        # doesn't actually do anything, but might be expected of a file-like\n        # object - so optional depending on your situation. You might want\n        # to set a flag so that later calls to write raise an exception\n        pass\n\ndef main():\n    logging.basicConfig(level=logging.DEBUG)\n    logger = logging.getLogger('demo')\n    info_fp = LoggerWriter(logger, logging.INFO)\n    debug_fp = LoggerWriter(logger, logging.DEBUG)\n    print('An INFO message', file=info_fp)\n    print('A DEBUG message', file=debug_fp)\n\nif __name__ == \"__main__\":\n    main()",
+    "previous": "importera loggning\n\nklass LoggerWriter:\n    def __init__(self, logger, level):\n        self.logger = logger\n        self.level = nivå\n\n    def write(self, meddelande):\n        if message != '\\n':  # undvik att skriva ut bara nya linjer, om du vill\n            self.logger.log(self.level, meddelande)\n\n    def flush(self):\n        # gör egentligen ingenting, men kan förväntas av ett filliknande\n        # objekt - så valfritt beroende på din situation\n        passera\n\n    def close(self):\n        # gör egentligen ingenting, men kan förväntas av ett filliknande\n        # objekt - så valfritt beroende på din situation. Du kanske vill\n        # att ställa in en flagga så att senare anrop till skrivning ger ett undantag\n        passera\n\ndef main():\n    logging.basicConfig(level=logging.DEBUG)\n    logger = logging.getLogger('demo')\n    info_fp = LoggerWriter(logger, logging.INFO)\n    debug_fp = LoggerWriter(logger, logging.DEBUG)\n    print('Ett INFO-meddelande', file=info_fp)\n    print('Ett DEBUG-meddelande', file=debug_fp)\n\nif __name__ == \"__main__\":\n    main()",
+    "proposal": "import logging\n\nclass LoggerWriter:\n    def __init__(self, logger, level):\n        self.logger = logger\n        self.level = level\n\n    def write(self, message):\n        if message != '\\n':  # avoid printing bare newlines, if you like\n            self.logger.log(self.level, message)\n\n    def flush(self):\n        # doesn't actually do anything, but might be expected of a file-like\n        # object - so optional depending on your situation\n        pass\n\n    def close(self):\n        # doesn't actually do anything, but might be expected of a file-like\n        # object - so optional depending on your situation. You might want\n        # to set a flag so that later calls to write raise an exception\n        pass\n\ndef main():\n    logging.basicConfig(level=logging.DEBUG)\n    logger = logging.getLogger('demo')\n    info_fp = LoggerWriter(logger, logging.INFO)\n    debug_fp = LoggerWriter(logger, logging.DEBUG)\n    print('An INFO message', file=info_fp)\n    print('A DEBUG message', file=debug_fp)\n\nif __name__ == \"__main__\":\n    main()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:65d6f625bb38d9c454081a412703538b:l:sv",
+    "source": "When this script is run, it prints",
+    "previous": "När detta skript körs skriver det ut",
+    "proposal": "När detta skript körs skriver det ut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:367bd19cf2be7ba4e486f0fc3b558482:l:sv",
+    "source": "INFO:demo:An INFO message\nDEBUG:demo:A DEBUG message",
+    "previous": "INFO:demo:Ett INFO-meddelande\nDEBUG:demo:Ett DEBUG-meddelande",
+    "proposal": "INFO:demo:An INFO message\nDEBUG:demo:A DEBUG message",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b78780dcc9c08f918efb4cfe6d884228:l:sv",
+    "source": "You could also use ``LoggerWriter`` to redirect ``sys.stdout`` and ``sys.stderr`` by doing something like this:",
+    "previous": "Du kan också använda ``LoggerWriter`` för att omdirigera ```sys.stdout`` och ``ys.stderr`` genom att göra något liknande:",
+    "proposal": "Du kan också använda ``LoggerWriter`` för att omdirigera ``sys.stdout`` och ``sys.stderr``, till exempel så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e9e8696cc118b39ffaa6e818ec322a49:l:sv",
+    "source": "You should do this *after* configuring logging for your needs. In the above example, the :func:`~logging.basicConfig` call does this (using the ``sys.stderr`` value *before* it is overwritten by a ``LoggerWriter`` instance). Then, you'd get this kind of result:",
+    "previous": "Du bör göra detta *efter* att du har konfigurerat loggning för dina behov. I exemplet ovan gör anropet :func:`~logging.basicConfig` detta (genom att använda värdet ``sys.stderr`` *innan* det skrivs över av en ``LoggerWriter``-instans). Då skulle du få den här typen av resultat:",
+    "proposal": "Du bör göra detta *efter* att du har konfigurerat loggning för dina behov. I exemplet ovan gör anropet :func:`~logging.basicConfig` detta (genom att använda värdet ``sys.stderr`` *innan* det skrivs över av en ``LoggerWriter``-instans). Då skulle du få den här typen av resultat:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2f6d84583baa3fd527bbef2e6214e354:l:sv",
+    "source": ">>> print('Foo')\nINFO:demo:Foo\n>>> print('Bar', file=sys.stderr)\nWARNING:demo:Bar\n>>>",
+    "previous": ">>> print('Foo')\nINFO:demo:Foo\n>>> print('Bar', file=sys.stderr)\nVARNING:demo:Bar\n>>>",
+    "proposal": ">>> print('Foo')\nINFO:demo:Foo\n>>> print('Bar', file=sys.stderr)\nWARNING:demo:Bar\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:671235f7f67241cc126c8c045011a3ed:l:sv",
+    "source": "Of course, the examples above show output according to the format used by :func:`~logging.basicConfig`, but you can use a different formatter when you configure logging.",
+    "previous": "Exemplen ovan visar naturligtvis utdata enligt det format som används av :func:`~logging.basicConfig`, men du kan använda ett annat format när du konfigurerar loggning.",
+    "proposal": "Exemplen ovan visar naturligtvis utdata enligt det format som används av :func:`~logging.basicConfig`, men du kan använda ett annat format när du konfigurerar loggning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:6296c4043c3a4ad21655d0324bd23130:l:sv",
+    "source": "Note that with the above scheme, you are somewhat at the mercy of buffering and the sequence of write calls which you are intercepting. For example, with the definition of ``LoggerWriter`` above, if you have the snippet",
+    "previous": "Observera att med ovanstående schema är du något utlämnad till buffring och sekvensen av skrivanrop som du fångar upp. Till exempel, med definitionen av ``LoggerWriter`` ovan, om du har utdraget",
+    "proposal": "Observera att med ovanstående schema är du något utlämnad till buffring och sekvensen av skrivanrop som du fångar upp. Till exempel, med definitionen av ``LoggerWriter`` ovan, om du har utdraget",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

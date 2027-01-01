@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c6a45443f6725db7fff41076e37df4db:l:sv",
+    "source": "sys.stderr = LoggerWriter(logger, logging.WARNING)\n1 / 0",
+    "previous": "sys.stderr = LoggerWriter(logger, logging.WARNING)\n1 / 0",
+    "proposal": "sys.stderr = LoggerWriter(logger, logging.WARNING)\n1 / 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:10b35bd9c407b05cc5123733216f1496:l:sv",
+    "source": "then running the script results in",
+    "previous": "och sedan kör skriptet resulterar i",
+    "proposal": "och sedan kör skriptet resulterar i",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:10ec4943b39842c94a3e82e7ccb6a4b7:l:sv",
+    "source": "WARNING:demo:Traceback (most recent call last):\n\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/test.py\", line 53, in <module>\n\nWARNING:demo:\nWARNING:demo:main()\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/test.py\", line 49, in main\n\nWARNING:demo:\nWARNING:demo:1 / 0\nWARNING:demo:ZeroDivisionError\nWARNING:demo::\nWARNING:demo:division by zero",
+    "previous": "WARNING:demo:Traceback (senaste anropet senast):\n\nWARNING:demo:  Fil \"/home/runner/cookbook-loggerwriter/test.py\", rad 53, i <module>\n\nWARNING:demo:\nWARNING:demo:main()\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/test.py\", line 49, in main\n\nWARNING:demo:\nVARNING:demo:1 / 0\nVARNING:demo:NollDivisionsFel\nWARNING:demo::\nWARNING:demo:division med noll",
+    "proposal": "WARNING:demo:Traceback (most recent call last):\n\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/test.py\", line 53, in <module>\n\nWARNING:demo:\nWARNING:demo:main()\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/test.py\", line 49, in main\n\nWARNING:demo:\nWARNING:demo:1 / 0\nWARNING:demo:ZeroDivisionError\nWARNING:demo::\nWARNING:demo:division by zero",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d857d29d704afe3cf60833a3321ac573:l:sv",
+    "source": "As you can see, this output isn't ideal. That's because the underlying code which writes to ``sys.stderr`` makes multiple writes, each of which results in a separate logged line (for example, the last three lines above). To get around this problem, you need to buffer things and only output log lines when newlines are seen. Let's use a slightly better implementation of ``LoggerWriter``:",
+    "previous": "Som du kan se är den här utskriften inte idealisk. Det beror på att den underliggande koden som skriver till ``sys.stderr`` gör flera skrivningar, som var och en resulterar i en separat loggad rad (till exempel de tre sista raderna ovan). För att komma runt det här problemet måste du buffra saker och ting och bara mata ut loggrader när nya rader ses. Låt oss använda en något bättre implementering av ``LoggerWriter``:",
+    "proposal": "Som du kan se är den här utskriften inte idealisk. Det beror på att den underliggande koden som skriver till ``sys.stderr`` gör flera skrivningar, som var och en resulterar i en separat loggad rad (till exempel de tre sista raderna ovan). För att komma runt det här problemet måste du buffra saker och ting och bara mata ut loggrader när nya rader ses. Låt oss använda en något bättre implementering av ``LoggerWriter``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ee68cf825bc577094ddc66fed531b68b:l:sv",
+    "source": "This just buffers up stuff until a newline is seen, and then logs complete lines. With this approach, you get better output:",
+    "previous": "Detta buffrar bara upp saker tills en ny rad ses och loggar sedan hela rader. Med det här tillvägagångssättet får du bättre utdata:",
+    "proposal": "Den här versionen buffrar texten tills ett radslut påträffas och loggar sedan hela rader. Då blir utdata tydligare:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4a5ea1aca89f13a608c06d504a3e5133:l:sv",
+    "source": "WARNING:demo:Traceback (most recent call last):\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/main.py\", line 55, in <module>\nWARNING:demo:    main()\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/main.py\", line 52, in main\nWARNING:demo:    1/0\nWARNING:demo:ZeroDivisionError: division by zero",
+    "previous": "WARNING:demo:Traceback (senaste anropet senast):\nWARNING:demo:  Fil \"/home/runner/cookbook-loggerwriter/main.py\", rad 55, i <module>\nWARNING:demo: huvud()\nWARNING:demo:  Fil \"/home/runner/cookbook-loggerwriter/main.py\", rad 52, i main\nVARNING:demo:    1/0\nWARNING:demo:ZeroDivisionError: division med noll",
+    "proposal": "WARNING:demo:Traceback (most recent call last):\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/main.py\", line 55, in <module>\nWARNING:demo:    main()\nWARNING:demo:  File \"/home/runner/cookbook-loggerwriter/main.py\", line 52, in main\nWARNING:demo:    1/0\nWARNING:demo:ZeroDivisionError: division by zero",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:64c6b3a5392825f1d59ff8d525055442:l:sv",
+    "source": "How to uniformly handle newlines in logging output",
+    "previous": "Hur man hanterar nya linjer i loggningsutdata på ett enhetligt sätt",
+    "proposal": "Hantera radslut enhetligt i loggutdata",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:35ba2b2b397a0bfac032c23c6ba06c57:l:sv",
+    "source": "# Assume this is in a module mymixins.py\nimport copy\n\nclass MultilineMixin:\n    def emit(self, record):\n        s = record.getMessage()\n        if '\\n' not in s:\n            super().emit(record)\n        else:\n            lines = s.splitlines()\n            rec = copy.copy(record)\n            rec.args = None\n            for line in lines:\n                rec.msg = line\n                super().emit(rec)",
+    "previous": "# Anta att detta finns i en modul mymixins.py\nimportera kopia\n\nklass MultilineMixin:\n    def emit(self, record):\n        s = record.getMessage()\n        if '\\n' inte i s:\n            super().emit(post)\n        i annat fall\n            linjer = s.splitlines()\n            rec = kopia.copy(post)\n            rec.args = Ingen\n            för rad i rader:\n                rec.msg = rad\n                super().emit(rec)",
+    "proposal": "# Assume this is in a module mymixins.py\nimport copy\n\nclass MultilineMixin:\n    def emit(self, record):\n        s = record.getMessage()\n        if '\\n' not in s:\n            super().emit(record)\n        else:\n            lines = s.splitlines()\n            rec = copy.copy(record)\n            rec.args = None\n            for line in lines:\n                rec.msg = line\n                super().emit(rec)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:083b325756453fc97d51e1f232ee83cf:l:sv",
+    "source": "You can use the mixin as in the following script:",
+    "previous": "Du kan använda mixin på samma sätt som i följande skript:",
+    "proposal": "Du kan använda mixin på samma sätt som i följande skript:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e98d30934ba5f708a4e92cfc6e049c2d:l:sv",
+    "source": "The script, when run, prints something like:",
+    "previous": "Skriptet, när det körs, skriver ut något liknande:",
+    "proposal": "Skriptet, när det körs, skriver ut något liknande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d0969275a11b270119c3f62452507737:l:sv",
+    "source": "2025-07-02 13:54:47,234 DEBUG     Single line\n2025-07-02 13:54:47,234 DEBUG     Multiple lines:\n2025-07-02 13:54:47,234 DEBUG     fool me once ...\n2025-07-02 13:54:47,234 DEBUG     Another single line\n2025-07-02 13:54:47,234 DEBUG     Multiple lines:\n2025-07-02 13:54:47,234 DEBUG     fool me ...\n2025-07-02 13:54:47,234 DEBUG     can't get fooled again",
+    "previous": "2025-07-02 13:54:47,234 DEBUG Enkel rad\n2025-07-02 13:54:47,234 DEBUG Flera rader:\n2025-07-02 13:54:47,234 DEBUG lura mig en gång ...\n2025-07-02 13:54:47,234 DEBUG Ytterligare en enkel rad\n2025-07-02 13:54:47,234 DEBUG Flera rader:\n2025-07-02 13:54:47,234 DEBUG lura mig ...\n2025-07-02 13:54:47,234 DEBUG kan inte bli lurad igen",
+    "proposal": "2025-07-02 13:54:47,234 DEBUG     Single line\n2025-07-02 13:54:47,234 DEBUG     Multiple lines:\n2025-07-02 13:54:47,234 DEBUG     fool me once ...\n2025-07-02 13:54:47,234 DEBUG     Another single line\n2025-07-02 13:54:47,234 DEBUG     Multiple lines:\n2025-07-02 13:54:47,234 DEBUG     fool me ...\n2025-07-02 13:54:47,234 DEBUG     can't get fooled again",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:357c62501e31b55a381fed7b0deedb58:l:sv",
+    "source": "If, on the other hand, you are concerned about `log injection <https://owasp.org/www-community/attacks/Log_Injection>`_, you can use a formatter which escapes newlines, as per the following example:",
+    "previous": "Om du å andra sidan är orolig för `log injection <https://owasp.org/www-community/attacks/Log_Injection>`_ kan du använda en formaterare som undviker nya linjer, enligt följande exempel:",
+    "proposal": "Om du å andra sidan är orolig för `log injection <https://owasp.org/www-community/attacks/Log_Injection>`_ kan du använda en formaterare som undviker nya linjer, enligt följande exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ceb9fac20d123485c6ba858b66b93ca2:l:sv",
+    "source": "You can, of course, use whatever escaping scheme makes the most sense for you. The script, when run, should produce output like this:",
+    "previous": "Du kan naturligtvis använda det escapeschema som är mest meningsfullt för dig. När skriptet körs bör det ge utdata som denna:",
+    "proposal": "Du kan naturligtvis använda det escapeschema som är mest meningsfullt för dig. När skriptet körs bör det ge utdata som denna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:f5ed7f8b63bb5edf0c1bff6c37872598:l:sv",
+    "source": "2025-07-09 06:47:33,783 DEBUG     Single line\n2025-07-09 06:47:33,783 DEBUG     Multiple lines:\\nfool me once ...\n2025-07-09 06:47:33,783 DEBUG     Another single line\n2025-07-09 06:47:33,783 DEBUG     Multiple lines:\\nfool me ...\\ncan't get fooled again",
+    "previous": "2025-07-09 06:47:33,783 DEBUG Enkel rad\n2025-07-09 06:47:33,783 DEBUG Flera rader:\\nfool me once ...\n2025-07-09 06:47:33,783 DEBUG Ytterligare en enkel rad\n2025-07-09 06:47:33,783 DEBUG Flera rader:\\nlura mig ...\\kan inte bli lurad igen",
+    "proposal": "2025-07-09 06:47:33,783 DEBUG     Single line\n2025-07-09 06:47:33,783 DEBUG     Multiple lines:\\nfool me once ...\n2025-07-09 06:47:33,783 DEBUG     Another single line\n2025-07-09 06:47:33,783 DEBUG     Multiple lines:\\nfool me ...\\ncan't get fooled again",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2d001241b1ed3644d4a3c48ada41c5f5:l:sv",
+    "source": "Escaping behaviour can't be the stdlib default , as it would break backwards compatibility.",
+    "previous": "Escaping-beteendet kan inte vara standard i stdlib, eftersom det skulle bryta bakåtkompatibiliteten.",
+    "proposal": "Escapning kan inte vara standardbeteendet i standardbiblioteket, eftersom det skulle bryta bakåtkompatibiliteten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:08f45fdbc6af3390f0098e8ed28bd586:l:sv",
+    "source": "Patterns to avoid",
+    "previous": "Mönster att undvika",
+    "proposal": "Mönster att undvika",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2480a2717477475052e92a9ad88f82f1:l:sv",
+    "source": "Although the preceding sections have described ways of doing things you might need to do or deal with, it is worth mentioning some usage patterns which are *unhelpful*, and which should therefore be avoided in most cases. The following sections are in no particular order.",
+    "previous": "Även om de föregående avsnitten har beskrivit olika sätt att göra saker som du kan behöva göra eller hantera, är det värt att nämna några användningsmönster som är *onyttiga* och som därför bör undvikas i de flesta fall. Följande avsnitt är inte i någon särskild ordning.",
+    "proposal": "Även om de föregående avsnitten har beskrivit olika sätt att göra saker som du kan behöva göra eller hantera, är det värt att nämna några användningsmönster som är *onyttiga* och som därför bör undvikas i de flesta fall. Följande avsnitt är inte i någon särskild ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ffc983c4d5f0e2b9505b6e2a4c0f6df6:l:sv",
+    "source": "Opening the same log file multiple times",
+    "previous": "Öppna samma loggfil flera gånger",
+    "proposal": "Öppna samma loggfil flera gånger",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:cb92383ae4b90297633b062f8ae5c8fb:l:sv",
+    "source": "On Windows, you will generally not be able to open the same file multiple times as this will lead to a \"file is in use by another process\" error. However, on POSIX platforms you'll not get any errors if you open the same file multiple times. This could be done accidentally, for example by:",
+    "previous": "På Windows kan du i allmänhet inte öppna samma fil flera gånger eftersom det leder till felet \"filen används av en annan process\". På POSIX-plattformar får du dock inga felmeddelanden om du öppnar samma fil flera gånger. Detta kan göras av misstag, till exempel genom att:",
+    "proposal": "På Windows kan du i allmänhet inte öppna samma fil flera gånger eftersom det leder till felet \"filen används av en annan process\". På POSIX-plattformar får du dock inga felmeddelanden om du öppnar samma fil flera gånger. Detta kan göras av misstag, till exempel genom att:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:0a17cefbaea757858669f9e89601c823:l:sv",
+    "source": "Adding a file handler more than once which references the same file (e.g. by a copy/paste/forget-to-change error).",
+    "previous": "Lägga till en filhanterare mer än en gång som refererar till samma fil (t.ex. genom ett kopiera/klistra in/glöm-att-ändra-fel).",
+    "proposal": "Lägga till en filhanterare mer än en gång som refererar till samma fil (t.ex. genom ett kopiera/klistra in/glöm-att-ändra-fel).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:42c2e2618d9cfc51496217ff734035b0:l:sv",
+    "source": "Opening two files that look different, as they have different names, but are the same because one is a symbolic link to the other.",
+    "previous": "Öppnar två filer som ser olika ut eftersom de har olika namn, men som är likadana eftersom den ena är en symbolisk länk till den andra.",
+    "proposal": "Öppna två filer som ser olika ut eftersom de har olika namn men som är samma fil, eftersom den ena är en symbolisk länk till den andra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c770751de340fb7e88dbc16cd6ed805c:l:sv",
+    "source": "Forking a process, following which both parent and child have a reference to the same file. This might be through use of the :mod:`multiprocessing` module, for example.",
+    "previous": "Förgrening av en process, varefter både förälder och barn har en referens till samma fil. Detta kan till exempel ske genom användning av modulen :mod:`multiprocessing`.",
+    "proposal": "Förgrening av en process, varefter både förälder och barn har en referens till samma fil. Detta kan till exempel ske genom användning av modulen :mod:`multiprocessing`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9f275daee96ba6ca66b4df2bf37c9b8f:l:sv",
+    "source": "Opening a file multiple times might *appear* to work most of the time, but can lead to a number of problems in practice:",
+    "previous": "Att öppna en fil flera gånger kan *se ut* att fungera för det mesta, men kan leda till ett antal problem i praktiken:",
+    "proposal": "Att öppna en fil flera gånger kan *se ut* att fungera för det mesta, men kan leda till ett antal problem i praktiken:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:afe4ff7db2b0ebfde1721d04c922bcc0:l:sv",
+    "source": "Logging output can be garbled because multiple threads or processes try to write to the same file. Although logging guards against concurrent use of the same handler instance by multiple threads, there is no such protection if concurrent writes are attempted by two different threads using two different handler instances which happen to point to the same file.",
+    "previous": "Loggningsutdata kan bli förvrängda om flera trådar eller processer försöker skriva till samma fil. Även om loggning skyddar mot samtidig användning av samma hanterarinstans av flera trådar, finns det inget sådant skydd om samtidiga skrivförsök görs av två olika trådar som använder två olika hanterarinstanser som råkar peka på samma fil.",
+    "proposal": "Loggningsutdata kan bli förvrängda om flera trådar eller processer försöker skriva till samma fil. Även om loggning skyddar mot samtidig användning av samma hanterarinstans av flera trådar, finns det inget sådant skydd om samtidiga skrivförsök görs av två olika trådar som använder två olika hanterarinstanser som råkar peka på samma fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:fa6022c37b50ecfd552655ed9676eca7:l:sv",
+    "source": "An attempt to delete a file (e.g. during file rotation) silently fails, because there is another reference pointing to it. This can lead to confusion and wasted debugging time - log entries end up in unexpected places, or are lost altogether. Or a file that was supposed to be moved remains in place, and grows in size unexpectedly despite size-based rotation being supposedly in place.",
+    "previous": "Ett försök att radera en fil (t.ex. under filrotation) misslyckas i tysthet, eftersom det finns en annan referens som pekar på den. Detta kan leda till förvirring och bortkastad felsökningstid - loggposter hamnar på oväntade ställen eller försvinner helt och hållet. Eller så blir en fil som skulle ha flyttats kvar på sin plats och växer oväntat i storlek trots att storleksbaserad rotation skulle ha varit på plats.",
+    "proposal": "Ett försök att radera en fil (t.ex. under filrotation) misslyckas i tysthet, eftersom det finns en annan referens som pekar på den. Detta kan leda till förvirring och bortkastad felsökningstid - loggposter hamnar på oväntade ställen eller försvinner helt och hållet. Eller så blir en fil som skulle ha flyttats kvar på sin plats och växer oväntat i storlek trots att storleksbaserad rotation skulle ha varit på plats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:92d370d2d2c0a98c917412a8eeb749f8:l:sv",
+    "source": "Use the techniques outlined in :ref:`multiple-processes` to circumvent such issues.",
+    "previous": "Använd de tekniker som beskrivs i :ref:`multiple-processes` för att kringgå sådana problem.",
+    "proposal": "Använd de tekniker som beskrivs i :ref:`multiple-processes` för att kringgå sådana problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ec091540ef4ad34e02733209b120f0cc:l:sv",
+    "source": "Using loggers as attributes in a class or passing them as parameters",
+    "previous": "Använda loggrar som attribut i en klass eller skicka dem som parametrar",
+    "proposal": "Använda loggrar som attribut i en klass eller skicka dem som parametrar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:dc67e969473631642887dead981f6b84:l:sv",
+    "source": "While there might be unusual cases where you'll need to do this, in general there is no point because loggers are singletons. Code can always access a given logger instance by name using ``logging.getLogger(name)``, so passing instances around and holding them as instance attributes is pointless. Note that in other languages such as Java and C#, loggers are often static class attributes. However, this pattern doesn't make sense in Python, where the module (and not the class) is the unit of software decomposition.",
+    "previous": "Även om det kan finnas ovanliga fall där du behöver göra detta, är det i allmänhet ingen mening eftersom loggar är singletons. Koden kan alltid komma åt en viss loggarinstans med namn med hjälp av ``logging.getLogger(name)``, så det är meningslöst att skicka runt instanser och hålla dem som instansattribut. Observera att i andra språk som Java och C# är loggar ofta statiska klassattribut. Det här mönstret är dock inte meningsfullt i Python, där modulen (och inte klassen) är enheten för nedbrytning av programvara.",
+    "proposal": "Även om det kan finnas ovanliga fall där du behöver göra detta, är det i allmänhet ingen mening eftersom loggar är singletons. Koden kan alltid komma åt en viss loggarinstans med namn med hjälp av ``logging.getLogger(name)``, så det är meningslöst att skicka runt instanser och hålla dem som instansattribut. Observera att i andra språk som Java och C# är loggar ofta statiska klassattribut. Det här mönstret är dock inte meningsfullt i Python, där modulen (och inte klassen) är enheten för nedbrytning av programvara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:de86ed987a382d9182e3c56ab1d58b34:l:sv",
+    "source": "Adding handlers other than :class:`~logging.NullHandler` to a logger in a library",
+    "previous": "Lägga till andra hanterare än :class:`~logging.NullHandler` till en logger i ett bibliotek",
+    "proposal": "Lägga till andra hanterare än :class:`~logging.NullHandler` till en loggare i ett bibliotek",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e74375096bf6072c808e7826694f70e8:l:sv",
+    "source": "Configuring logging by adding handlers, formatters and filters is the responsibility of the application developer, not the library developer. If you are maintaining a library, ensure that you don't add handlers to any of your loggers other than a :class:`~logging.NullHandler` instance.",
+    "previous": "Ansvaret för att konfigurera loggning genom att lägga till hanterare, formaterare och filter ligger hos programutvecklaren, inte hos biblioteksutvecklaren. Om du underhåller ett bibliotek ska du se till att du inte lägger till hanterare till någon av dina loggrar annat än en :class:`~logging.NullHandler`-instans.",
+    "proposal": "Ansvaret för att konfigurera loggning genom att lägga till hanterare, formaterare och filter ligger hos programutvecklaren, inte hos biblioteksutvecklaren. Om du underhåller ett bibliotek ska du se till att du inte lägger till hanterare till någon av dina loggrar annat än en :class:`~logging.NullHandler`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c04f53d5a09978777400ac8f3de52246:l:sv",
+    "source": "Creating a lot of loggers",
+    "previous": "Skapar en hel del loggers",
+    "proposal": "Skapa många loggare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:973947de9768e5839f5c8b311b2e474d:l:sv",
+    "source": "Loggers are singletons that are never freed during a script execution, and so creating lots of loggers will use up memory which can't then be freed. Rather than create a logger per e.g. file processed or network connection made, use the :ref:`existing mechanisms <context-info>` for passing contextual information into your logs and restrict the loggers created to those describing areas within your application (generally modules, but occasionally slightly more fine-grained than that).",
+    "previous": "Loggrar är singletons som aldrig frigörs under en skriptexekvering, och om du skapar många loggrar kommer det att ta upp minne som sedan inte kan frigöras. I stället för att skapa en logger per t.ex. fil som bearbetas eller nätverksanslutning som görs, använd :ref:``existerande mekanismer <context-info>`` för att skicka kontextuell information till dina loggar och begränsa de loggar som skapas till de som beskriver områden inom din applikation (i allmänhet moduler, men ibland något mer finkornigt än så).",
+    "proposal": "Loggrar är singletons som aldrig frigörs under en skriptexekvering, och om du skapar många loggrar kommer det att ta upp minne som sedan inte kan frigöras. I stället för att skapa en logger per t.ex. fil som bearbetas eller nätverksanslutning som görs, använd :ref:``existerande mekanismer <context-info>`` för att skicka kontextuell information till dina loggar och begränsa de loggar som skapas till de som beskriver områden inom din applikation (i allmänhet moduler, men ibland något mer finkornigt än så).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:032e3f67b75f080dffdf8641e6ce9d3f:l:sv",
+    "source": "Other resources",
+    "previous": "Övriga resurser",
+    "proposal": "Övriga resurser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:df5a17834798b4027c89ac882ad9efe2:l:sv",
+    "source": "Module :mod:`logging`",
+    "previous": "Modul :mod:`logging`",
+    "proposal": "Modul :mod:`logging`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:620c53123df4c56fd688d8f777a60be9:l:sv",
+    "source": "API reference for the logging module.",
+    "previous": "API-referens för loggningsmodulen.",
+    "proposal": "API-referens för loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b6b9303a5c8efc4322c1fc473d8ac069:l:sv",
+    "source": "Module :mod:`logging.config`",
+    "previous": "Modul :mod:`logging.config`",
+    "proposal": "Modul :mod:`logging.config`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4eeafc571298cd0e6d1105828a9df7c4:l:sv",
+    "source": "Configuration API for the logging module.",
+    "previous": "Konfigurations-API för loggningsmodulen.",
+    "proposal": "Konfigurations-API för loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:d6ec6aa97f0af555a22296bc737ec8be:l:sv",
+    "source": "Module :mod:`logging.handlers`",
+    "previous": "Modul :mod:`logging.handlers`",
+    "proposal": "Modul :mod:`logging.handlers`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:6f9bf9ef409bdcb40716c2d5302f8ce3:l:sv",
+    "source": "Useful handlers included with the logging module.",
+    "previous": "Användbara hanterare som ingår i loggningsmodulen.",
+    "proposal": "Användbara hanterare som ingår i loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:acabd72532cb5f524525254fd471a0eb:l:sv",
+    "source": ":ref:`Basic Tutorial <logging-basic-tutorial>`",
+    "previous": ":ref:``Basic Tutorial <logging-basic-tutorial>``",
+    "proposal": ":ref:``Basic Tutorial <logging-basic-tutorial>``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
