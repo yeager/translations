@@ -1,0 +1,11 @@
+[Unit]
+Description=Advisory semantic comparison of signed Swedish DDTP descriptions
+After=qwen-local.service
+
+[Service]
+Environment=DDTP_MODEL_PRIORITY=background
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_signed_semantic_worker.py --limit 6
+Nice=15
+TimeoutStartSec=20min
