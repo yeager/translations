@@ -1,0 +1,170 @@
+[
+  {
+    "stringId": 2617199,
+    "source": "Networks directly connected to the local interfaces will not be routed over the VPN. Deselecting this option will redirect all traffic intented for local networks to the VPN.",
+    "text": "Nätverk som är direkt anslutna till de lokala gränssnitten dirigeras inte via VPN. Om du avmarkerar detta alternativ dirigeras all trafik avsedd för lokala nätverk via VPN.",
+    "status": "verified",
+    "old": "Nätverk som är direkt anslutna till de lokala gränssnitten dirigeras inte över VPN."
+  },
+  {
+    "stringId": 2617201,
+    "source": "Routes that should NOT be routed over the VPN. Use the same syntax as for included routes.",
+    "text": "Rutter som INTE ska gå via VPN. Använd samma syntax som för inkluderade rutter.",
+    "status": "verified",
+    "old": "Rutter som INTE bör dirigeras över VPN. Använd samma syntax som för ingående rutter."
+  },
+  {
+    "stringId": 2617204,
+    "source": "The Routing and interface configuration is not done via traditional ifconfig/route commands but by using the VPNService API. This results in a different routing configuration than on other OSes. \\nThe configuration of the VPN tunnel consists of the IP address and the networks that should be routed over this interface. Especially, no peer partner address or gateway address is needed or required. Special routes to reach the VPN Server (for example added when using redirect-gateway) are not needed either. The application will consequently ignore these settings when importing a configuration. The app ensures with the VPNService API that the connection to the server is not routed through the VPN tunnel.\\nThe VPNService API does not allow specifying networks that should not be routed via the VPN. As a workaround, the app tries to detect networks that should not be routed over tunnel (e.g. route x.x.x.x y.y.y.y net_gateway) and calculates a set of routes that excludes this routes to emulate the behaviour of other platforms. The log windows shows the configuration of the VPNService upon establishing a connection.\\nBehind the scenes: Android 4.4+ does use policy routing. Using route/ifconfig will not show the installed routes. Instead use ip rule, iptables -t mangle -L",
+    "text": "Routningen och gränssnittet konfigureras med VPNService-API:et i stället för med traditionella ifconfig- och route-kommandon. Det ger en annan routningskonfiguration än på andra operativsystem. \\nVPN-tunneln konfigureras med IP-adressen och de nätverk som ska nås via gränssnittet. Ingen adress till en motpart eller gateway behövs. Inte heller behövs särskilda rutter till VPN-servern, exempelvis sådana som läggs till med redirect-gateway. Appen ignorerar därför dessa inställningar när en konfiguration importeras. Med VPNService-API:et ser appen till att anslutningen till servern inte går genom VPN-tunneln.\\nVPNService-API:et tillåter inte att man anger nätverk som ska undantas från VPN. Appen försöker därför identifiera sådana nätverk (t.ex. route x.x.x.x y.y.y.y net_gateway) och beräknar en uppsättning rutter som undantar dem för att efterlikna beteendet på andra plattformar. Loggfönstret visar VPNService-konfigurationen när anslutningen upprättas.\\nAndroid 4.4 och senare använder policybaserad routning. Kommandona route och ifconfig visar inte de installerade rutterna. Använd i stället ip rule och iptables -t mangle -L",
+    "status": "verified",
+    "old": "Omdirigering och gränssnittskonfiguration görs inte via traditionella ifconfig/rutt kommandon men med hjälp av VPNService API. Detta resulterar i en annan omdirigering konfigurering än på andra operativsystem. \\nKonfiguration av VPN-tunneln består av IP-adressen och de nätverk som ska dirigeras över detta gränssnitt. Speciellt behövs eller krävs ingen inbördes partner adress eller gatewayadress. Särskilda rutter för att nå VPN-server (t.ex. när du använder omdirigera-gateway) behövs inte heller. Applikationen kommer följaktligen ignorera dessa inställningar när du importerar en konfiguration. Applikationen försäkrar med VPNService API att anslutningen till servern inte dirigeras genom VPN-tunnel.\\nVPNService API tillåter inte att specificera nätverk som inte ska dirigeras via VPN. Som en lösning försöker applikationen att identifiera nätverk som inte ska dirigeras över tunneln (t.ex. rutt x.x.x.x y.y.y.y net_gateway) och beräknar en uppsättning av rutter som utesluter dessa rutter att efterlikna beteendet hos andra plattformar. Loggnings fönstret visar konfigurationen av VPNService då en upprättning av anslutning.\\nBakom kulisserna. Android 4.4+ använder policy omdirigering. Användning av rutt/ifconfig kommer inte att visa installerade rutter. Använd istället ip regel, iptables -t mangle -L"
+  },
+  {
+    "stringId": 2617206,
+    "source": "Some files could not be found. Please select the files to import the profile:",
+    "text": "Vissa filer hittades inte. Välj filerna som behövs för att importera profilen:",
+    "status": "verified",
+    "old": "Vissa filer kunde inte hittas. Välj filer för att importera profil:"
+  },
+  {
+    "stringId": 2617207,
+    "source": "To use this app you need a VPN provider/VPN gateway supporting OpenVPN (often provided by your employer). Check out https://community.openvpn.net/ for more information on OpenVPN and how to setup your own OpenVPN server.",
+    "text": "För att använda appen behöver du en VPN-leverantör eller VPN-gateway som stöder OpenVPN (ofta tillhandahållen av arbetsgivaren). Besök https://community.openvpn.net/ för mer information om OpenVPN och hur du konfigurerar en egen OpenVPN-server.",
+    "status": "verified",
+    "old": "För att använda denna applikation behöver du en VPN-leverantör/VPN-gateway som stöder OpenVPN (ofta tillhandahållen av din arbetsgivare). Kolla http://community.openvpn.net/ för mer information om OpenVPN och hur man ställer in en egen OpenVPN-server."
+  },
+  {
+    "stringId": 2617211,
+    "source": "Announce to TCP sessions running over the tunnel that they should limit their send packet sizes such that after OpenVPN has encapsulated them, the resulting UDP packet size that OpenVPN sends to its peer will not exceed this number of bytes. (default is 1450)",
+    "text": "Meddela TCP-sessioner som körs genom tunneln att de ska begränsa storleken på paketen de skickar, så att de UDP-paket som OpenVPN skickar till motparten efter inkapsling inte överskrider detta antal byte. (Standardvärdet är 1450)",
+    "status": "verified",
+    "old": "Meddela TCP-sessioner som körs över tunneln att de ska begränsa sina sändningspaketstorlekar så att efter OpenVPN har inkapslat dem, kommer den resulterande UDP-paketstorleken som OpenVPN skickar till dess peerer inte överstiga detta antal byte. (Standard är 1450)"
+  },
+  {
+    "stringId": 2617213,
+    "source": "Set MSS of TCP payload",
+    "text": "Ställ in MSS för TCP-nyttolasten",
+    "status": "verified",
+    "old": "Ställ in MSS för innehållet i TCP-paket"
+  },
+  {
+    "stringId": 2617219,
+    "source": "Package %s is no longer installed, removing it from app allow/disallow list",
+    "text": "Paketet %s är inte längre installerat och tas bort från listan över tillåtna eller otillåtna appar",
+    "status": "verified",
+    "old": "Paket %s är inte längre installerat, ta bort den från tillåtna/otillåtna applikationslistan"
+  },
+  {
+    "stringId": 2617220,
+    "source": "VPN is used for all apps but exclude selected",
+    "text": "VPN används för alla appar utom de valda",
+    "status": "verified",
+    "old": "VPN används för alla applikationer men exkluderar valda"
+  },
+  {
+    "stringId": 2617221,
+    "source": "VPN is used for only for selected apps",
+    "text": "VPN används endast för valda appar",
+    "status": "verified",
+    "old": "VPN används endast för utvalda applikationer"
+  },
+  {
+    "stringId": 2617226,
+    "source": "Use connection entries in random order on connect",
+    "text": "Använd anslutningsposterna i slumpmässig ordning vid anslutning",
+    "status": "verified",
+    "old": "Använd anslutningsposterna i slumpmässig ordning vid anslutning"
+  },
+  {
+    "stringId": 2617239,
+    "source": "Ignoring multicast route: %s",
+    "text": "Ignorerar multicast-rutt: %s",
+    "status": "verified",
+    "old": "Ignorera multicast rutt: %s"
+  },
+  {
+    "stringId": 2617240,
+    "source": "Android supports only CIDR routes to the VPN. Since non-CIDR routes are almost never used, OpenVPN for Android will use a /32 for routes that are not CIDR and issue a warning.",
+    "text": "Android stöder endast rutter i CIDR-format för VPN. Eftersom andra rutter nästan aldrig används väljer OpenVPN för Android /32 för dessa rutter och utfärdar en varning.",
+    "status": "verified",
+    "old": "Android stödjer bara rutter specifierade i CIDR-format för VPNet. Eftersom rutter specifierade utan CIDR nästan aldrig används, så kommer OpenVPN för Android använda /32 för dessa rutter, och ge en varning."
+  },
+  {
+    "stringId": 2617243,
+    "source": "Android will keep using your proxy settings specified for the mobile/Wi-Fi connection when no DNS servers are set. OpenVPN for Android will warn you about this in the log.<p>When a VPN sets a DNS server Android will not use a proxy. There is no API to set a proxy for a VPN connection.</p>",
+    "text": "Android fortsätter att använda proxyinställningarna för mobil- eller Wi-Fi-anslutningen när inga DNS-servrar anges. OpenVPN för Android varnar för detta i loggen.<p>När en VPN-anslutning anger en DNS-server använder Android ingen proxy. Det finns inget API för att ange en proxy för en VPN-anslutning.</p>",
+    "status": "verified",
+    "old": "Android kommer att använda de proxyinställningar som har ställts in för anslutningen över mobilnät/trådlöst när inga DNS-servrar är inställda. OpenVPN kommer att varna för detta i loggen.<p>När en VPN-anslutning anger en DNS-server, kommer Android att hoppa över proxyn. Det finns inget API för att ange en proxy för en VPN-anslutning.</p>"
+  },
+  {
+    "stringId": 2617245,
+    "source": "The configured client IP and the IPs in its network mask are not routed to the VPN. OpenVPN works around this bug by explicitly adding a route that corresponds to the client IP and its netmask",
+    "text": "Den konfigurerade klientens IP-adress och de IP-adresser som omfattas av dess nätmask dirigeras inte till VPN. OpenVPN kringgår felet genom att uttryckligen lägga till en rutt som motsvarar klientens IP-adress och nätmask.",
+    "status": "verified",
+    "old": "Det konfigurerade klient-IPt och de IP-nummer som omfattas av dess nätmask är inte ruttade via VPNet. OpenVPN kommer att motarbeta denna bugg genom att explicit lägga till en rutt som omfattar klient-IPt och dess nätmask"
+  },
+  {
+    "stringId": 2617250,
+    "source": "Non CIDR Routes",
+    "text": "Rutter utan CIDR",
+    "status": "verified",
+    "old": "Icke CIDR rutter"
+  },
+  {
+    "stringId": 2617251,
+    "source": "Proxy behaviour for VPNs",
+    "text": "Proxybeteende för VPN",
+    "status": "verified",
+    "old": "Proxy beteende för VPN"
+  },
+  {
+    "stringId": 2617267,
+    "source": "This profile has been added from an external app (%s) and has been marked as not user editable.",
+    "text": "Den här profilen har lagts till från en extern app (%s) och markerats som inte redigerbar av användaren.",
+    "status": "verified",
+    "old": "Den här profilen har lagts från en extern app (%s) och har markerats som oredigerbar av användare."
+  },
+  {
+    "stringId": 2617269,
+    "source": "Restarting OpenVPN Service (App crashed probably crashed or killed for memory pressure)",
+    "text": "Startar om OpenVPN-tjänsten (appen har troligen kraschat eller avslutats på grund av minnesbrist)",
+    "status": "verified",
+    "old": "Startar om OpenVPN Service (Applikationen har antagligen kraschat eller avlivats för minnespress)"
+  },
+  {
+    "stringId": 2617270,
+    "source": "Importing the config yielded an error, cannot save it",
+    "text": "Ett fel uppstod vid import av konfigurationen. Den kan inte sparas.",
+    "status": "verified",
+    "old": "Importera config gav ett fel, kan inte spara det"
+  },
+  {
+    "stringId": 2617272,
+    "source": "(Last dump is %1$d:%2$dh old (%3$s))",
+    "text": "(Senaste dumpen är %1$d:%2$dh gammal (%3$s))",
+    "status": "verified",
+    "old": "(Senaste dumpningen är %1$d:%2$dh gamla (%3$s))"
+  },
+  {
+    "stringId": 2617274,
+    "source": "Connect Timeout",
+    "text": "Tidsgräns för anslutning",
+    "status": "verified",
+    "old": "Anslutningsavbrott"
+  },
+  {
+    "stringId": 2617275,
+    "source": "No allowed app added. Adding ourselves (%s) to have at least one app in the allowed app list to not allow all apps",
+    "text": "Ingen tillåten app har lagts till. Den här appen (%s) läggs till i listan över tillåtna appar för att undvika att alla appar tillåts.",
+    "status": "verified",
+    "old": "Ingen godkänd app har lagts till. Denna app (%s) läggs till i listan över godkända appar för att inte alla appar skall godkännas"
+  },
+  {
+    "stringId": 2617276,
+    "source": "OpenVPN for Android can try to discover the missing file(s) on the sdcard automatically. Tap this message start the permission request.",
+    "text": "OpenVPN för Android kan försöka hitta de saknade filerna på SD-kortet automatiskt. Tryck på meddelandet för att begära behörighet.",
+    "status": "verified",
+    "old": "OpenVPN för Android kan försöka upptäcka de saknade fil(erna) på SD-kortet automatiskt. Tryck på det här meddelandet för att ge tillstånd för att starta."
+  }
+]
