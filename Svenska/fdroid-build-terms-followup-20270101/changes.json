@@ -1,0 +1,50 @@
+[
+  {
+    "index": 513,
+    "source": "    Multiple files/directories can be specified by separating them with\n    ','. Directories will be recursively deleted.\n",
+    "before": "    Flera filer eller kataloger kan anges genom att\n    skilja dem åt med ”,”. Kataloger tas bort rekursivt.\n",
+    "after": "    Flera filer eller kataloger kan anges genom att\n    skilja dem åt med kommatecken. Kataloger tas bort rekursivt.\n"
+  },
+  {
+    "index": 515,
+    "source": ":   Comma-separated list of external libraries (jar files) from the\n    `build/extlib` library, which will be placed in the `libs` directory\n    of the project.\n",
+    "before": ":   Kommaseparerad lista över externa bibliotek\n(jar-filer) från biblioteket `build/extlib` som placeras\ni projektets katalog `libs`.\n",
+    "after": ":   Kommaseparerad lista över externa bibliotek\n(jar-filer) från katalogen `build/extlib` som placeras\ni projektets katalog `libs`.\n"
+  },
+  {
+    "index": 518,
+    "source": "    For Ant projects, you can optionally append a number with a colon at\n    the beginning of a srclib item to automatically place it in\n    _project.properties_ as a library under the specified number. For\n    example, if you specify `1:somelib@1.0`, F-Droid will automatically\n    do the equivalent of the legacy practice\n    `prebuild: echo \"android.library.reference.1=$$somelib$$\" >> project.properties`.\n",
+    "before": "    För Ant-projekt kan du valfritt lägga till ett tal följt av kolon i början\n    av en srclib-post för att automatiskt placera\n    biblioteket i _project.properties_ under det angivna numret.\n    Om du till exempel anger `1:somelib@1.0` gör F-Droid\n    automatiskt motsvarande den äldre metoden\n    `prebuild: echo \"android.library.reference.1=$$somelib$$\" >> project.properties`.\n",
+    "after": "    För Ant-projekt kan du valfritt lägga till ett tal följt av kolon i början\n    av en srclib-post för att automatiskt lägga till en\n    biblioteksreferens i _project.properties_ med det angivna numret.\n    Om du till exempel anger `1:somelib@1.0` gör F-Droid\n    automatiskt motsvarande den äldre metoden\n    `prebuild: echo \"android.library.reference.1=$$somelib$$\" >> project.properties`.\n"
+  },
+  {
+    "index": 522,
+    "source": ":   Apply patch(es). 'x' names one (or more - comma-separated) files\n    within a directory below the metadata, with the same name as the\n    metadata file but without the extension. Each of these patches is\n    applied to the code in turn.\n",
+    "before": ":   Tillämpar korrigeringsfiler. ”x” anger en eller flera kommaseparerade\nfiler i en katalog under metadata med samma namn\nsom metadatafilen men utan filändelsen. Var och en\nav korrigeringarna tillämpas i tur och ordning på koden.\n",
+    "after": ":   Tillämpar korrigeringsfiler. ”x” anger en eller flera kommaseparerade\nfiler i en underkatalog till metadatakatalogen. Underkatalogen ska ha samma namn\nsom metadatafilen, utan filändelsen. Var och en\nav korrigeringarna tillämpas i tur och ordning på koden.\n"
+  },
+  {
+    "index": 1464,
+    "source": "Sometimes the `baselin.prof` file is not reproducible. There are some possible workarounds:",
+    "before": "Ibland går filen `baselin.prof` inte att reproducera. Det finns några möjliga tillfälliga lösningar:",
+    "after": "Ibland går filen `baseline.prof` inte att reproducera. Det finns några möjliga tillfälliga lösningar:"
+  },
+  {
+    "index": 1481,
+    "source": "This can affect `.dex` files (though that seems to be rare) or native code (e.g.  Rust).",
+    "before": "Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller inbyggd maskinkod, exempelvis Rust.",
+    "after": "Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller nativ kod, exempelvis Rust."
+  },
+  {
+    "index": 1492,
+    "source": "If the lib is not stripped properly, then debug info may be kept which usually has many paths. Enable strip can remove them. This can be done by setting NDK version correctly or pass `-s` to the linker. This can also be done manually, e.g., using `llvm-strip`.",
+    "before": "Om biblioteket inte har rensats ordentligt kan felsökningsinformation finnas kvar, och den innehåller ofta många sökvägar. Aktivera rensning med strip för att ta bort dem. Det går att göra genom att ange rätt NDK-version eller skicka `-s` till länkaren. Du kan också göra det manuellt, exempelvis med `llvm-strip`.",
+    "after": "Om symboler inte tas bort ordentligt från biblioteket kan felsökningsinformation finnas kvar, och den innehåller ofta många sökvägar. Aktivera borttagning av symboler för att avlägsna felsökningsinformationen. Det går att göra genom att ange rätt NDK-version eller skicka `-s` till länkaren. Du kan också göra det manuellt, exempelvis med `llvm-strip`."
+  },
+  {
+    "index": 1496,
+    "source": "It seems that the stripping of native libraries, e.g. `libfoo.so`, can cause intermittent reproducibility issues.  It is important to use the exact NDK version when rebuilding, e.g. `r21e`.  Disabling stripping can sometimes help.  Gradle seems to strip shared libraries by default, even the app is receiving the shared libraries via an AAR library.  Here is how to disable it in Gradle:",
+    "before": "Rensning av bibliotek med maskinkod, exempelvis `libfoo.so`, verkar ibland orsaka reproducerbarhetsproblem. Det är viktigt att använda exakt rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det att stänga av rensningen. Gradle verkar som standard rensa delade bibliotek även när appen får dem via ett AAR-bibliotek. Så här stänger du av det i Gradle:",
+    "after": "När symboler tas bort från nativa bibliotek, exempelvis `libfoo.so`, verkar det ibland uppstå reproducerbarhetsproblem. Det är viktigt att använda exakt rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det att stänga av symbolborttagningen. Gradle verkar som standard ta bort symboler ur delade bibliotek även när appen får dem via ett AAR-bibliotek. Så här stänger du av det i Gradle:"
+  }
+]

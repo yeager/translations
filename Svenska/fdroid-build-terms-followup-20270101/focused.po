@@ -1,0 +1,120 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: F-Droid Swedish review\n"
+"POT-Creation-Date: 2026-12-22 21:52+0100\n"
+"PO-Revision-Date: 2027-01-01 00:00+0000\n"
+"Last-Translator: Swedish review\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: Plain text
+#: _docs/Build_Metadata_Reference.md
+#, markdown-text, no-wrap
+msgid ""
+"    Multiple files/directories can be specified by separating them with\n"
+"    ','. Directories will be recursively deleted.\n"
+msgstr ""
+"    Flera filer eller kataloger kan anges genom att\n"
+"    skilja dem åt med kommatecken. Kataloger tas bort rekursivt.\n"
+
+#. type: Plain text
+#: _docs/Build_Metadata_Reference.md
+#, markdown-text, no-wrap
+msgid ""
+":   Comma-separated list of external libraries (jar files) from the\n"
+"    `build/extlib` library, which will be placed in the `libs` directory\n"
+"    of the project.\n"
+msgstr ""
+":   Kommaseparerad lista över externa bibliotek\n"
+"(jar-filer) från katalogen `build/extlib` som placeras\n"
+"i projektets katalog `libs`.\n"
+
+#. type: Plain text
+#: _docs/Build_Metadata_Reference.md
+#, markdown-text, no-wrap
+msgid ""
+"    For Ant projects, you can optionally append a number with a colon at\n"
+"    the beginning of a srclib item to automatically place it in\n"
+"    _project.properties_ as a library under the specified number. For\n"
+"    example, if you specify `1:somelib@1.0`, F-Droid will automatically\n"
+"    do the equivalent of the legacy practice\n"
+"    `prebuild: echo \"android.library.reference.1=$$somelib$$\" >> project.properties`.\n"
+msgstr ""
+"    För Ant-projekt kan du valfritt lägga till ett tal följt av kolon i början\n"
+"    av en srclib-post för att automatiskt lägga till en\n"
+"    biblioteksreferens i _project.properties_ med det angivna numret.\n"
+"    Om du till exempel anger `1:somelib@1.0` gör F-Droid\n"
+"    automatiskt motsvarande den äldre metoden\n"
+"    `prebuild: echo \"android.library.reference.1=$$somelib$$\" >> project.properties`.\n"
+
+#. type: Plain text
+#: _docs/Build_Metadata_Reference.md
+#, markdown-text, no-wrap
+msgid ""
+":   Apply patch(es). 'x' names one (or more - comma-separated) files\n"
+"    within a directory below the metadata, with the same name as the\n"
+"    metadata file but without the extension. Each of these patches is\n"
+"    applied to the code in turn.\n"
+msgstr ""
+":   Tillämpar korrigeringsfiler. ”x” anger en eller flera kommaseparerade\n"
+"filer i en underkatalog till metadatakatalogen. Underkatalogen ska ha samma namn\n"
+"som metadatafilen, utan filändelsen. Var och en\n"
+"av korrigeringarna tillämpas i tur och ordning på koden.\n"
+
+#. type: Plain text
+#: _docs/Reproducible_Builds.md
+#, markdown-text
+msgid ""
+"Sometimes the `baselin.prof` file is not reproducible. There are some "
+"possible workarounds:"
+msgstr ""
+"Ibland går filen `baseline.prof` inte att reproducera. Det finns några "
+"möjliga tillfälliga lösningar:"
+
+#. type: Plain text
+#: _docs/Reproducible_Builds.md
+#, markdown-text
+msgid ""
+"This can affect `.dex` files (though that seems to be rare) or native code "
+"(e.g.  Rust)."
+msgstr ""
+"Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller nativ kod, "
+"exempelvis Rust."
+
+#. type: Plain text
+#: _docs/Reproducible_Builds.md
+#, markdown-text
+msgid ""
+"If the lib is not stripped properly, then debug info may be kept which "
+"usually has many paths. Enable strip can remove them. This can be done by "
+"setting NDK version correctly or pass `-s` to the linker. This can also be "
+"done manually, e.g., using `llvm-strip`."
+msgstr ""
+"Om symboler inte tas bort ordentligt från biblioteket kan "
+"felsökningsinformation finnas kvar, och den innehåller ofta många sökvägar. "
+"Aktivera borttagning av symboler för att avlägsna felsökningsinformationen. "
+"Det går att göra genom att ange rätt NDK-version eller skicka `-s` till "
+"länkaren. Du kan också göra det manuellt, exempelvis med `llvm-strip`."
+
+#. type: Plain text
+#: _docs/Reproducible_Builds.md
+#, markdown-text
+msgid ""
+"It seems that the stripping of native libraries, e.g. `libfoo.so`, can cause"
+" intermittent reproducibility issues.  It is important to use the exact NDK "
+"version when rebuilding, e.g. `r21e`.  Disabling stripping can sometimes "
+"help.  Gradle seems to strip shared libraries by default, even the app is "
+"receiving the shared libraries via an AAR library.  Here is how to disable "
+"it in Gradle:"
+msgstr ""
+"När symboler tas bort från nativa bibliotek, exempelvis `libfoo.so`, verkar "
+"det ibland uppstå reproducerbarhetsproblem. Det är viktigt att använda exakt"
+" rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det "
+"att stänga av symbolborttagningen. Gradle verkar som standard ta bort "
+"symboler ur delade bibliotek även när appen får dem via ett AAR-bibliotek. "
+"Så här stänger du av det i Gradle:"

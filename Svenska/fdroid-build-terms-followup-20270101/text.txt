@@ -1,0 +1,23 @@
+    Flera filer eller kataloger kan anges genom att
+    skilja dem åt med kommatecken. Kataloger tas bort rekursivt.
+
+:   Kommaseparerad lista över externa bibliotek
+(jar-filer) från katalogen `build/extlib` som placeras
+i projektets katalog `libs`.
+
+    För Ant-projekt kan du valfritt lägga till ett tal följt av kolon i början
+    av en srclib-post för att automatiskt lägga till en
+    biblioteksreferens i _project.properties_ med det angivna numret.
+    Om du till exempel anger `1:somelib@1.0` gör F-Droid
+    automatiskt motsvarande den äldre metoden
+    `prebuild: echo "android.library.reference.1=$$somelib$$" >> project.properties`.
+
+:   Tillämpar korrigeringsfiler. ”x” anger en eller flera kommaseparerade
+filer i en underkatalog till metadatakatalogen. Underkatalogen ska ha samma namn
+som metadatafilen, utan filändelsen. Var och en
+av korrigeringarna tillämpas i tur och ordning på koden.
+
+Ibland går filen `baseline.prof` inte att reproducera. Det finns några möjliga tillfälliga lösningar:
+Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller nativ kod, exempelvis Rust.
+Om symboler inte tas bort ordentligt från biblioteket kan felsökningsinformation finnas kvar, och den innehåller ofta många sökvägar. Aktivera borttagning av symboler för att avlägsna felsökningsinformationen. Det går att göra genom att ange rätt NDK-version eller skicka `-s` till länkaren. Du kan också göra det manuellt, exempelvis med `llvm-strip`.
+När symboler tas bort från nativa bibliotek, exempelvis `libfoo.so`, verkar det ibland uppstå reproducerbarhetsproblem. Det är viktigt att använda exakt rätt NDK-version när du bygger om, exempelvis `r21e`. Ibland hjälper det att stänga av symbolborttagningen. Gradle verkar som standard ta bort symboler ur delade bibliotek även när appen får dem via ett AAR-bibliotek. Så här stänger du av det i Gradle:
