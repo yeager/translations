@@ -5,3 +5,9 @@ Tre fullständiga granskade PO-filer för website-docs, website-pages och websit
 Den aktiva användartimern fdroid-sv-po-upload kör dagligen från 1 januari 2027 kl. 11.15 CET. Skriptet hämtar befintliga mål, jämför källnycklar och fyller endast tomma översättningar. Befintliga avvikande eller fuzzy översättningar skrivs inte över. Det hanterar rate limit med väntetid och verifierar via återläsning innan timern stängs av och arbetet arkiveras.
 
 Nio simulerade tester passerade. msgfmt kontrollerades för alla tre kataloger. l10n-lint rapporterade 0 fel och sammanlagt 996 varningar (147 för docs och 849 för posts). Varningarna är automatiska träffar och är inte i sig bekräftade språkfel. Tidigare språkgranskning och underlag finns i fdroid-editorial-followup-20270101.
+
+## Upload recovery
+
+The uploader now persists the Weblate task URL before polling, resumes that task before considering another upload, and respects the shared Weblate cooldown. A regression test verifies that a pending task resumes without a second POST. All 10 tests passed.
+
+A manual service run again found all three Swedish targets unavailable. The timer remains enabled.

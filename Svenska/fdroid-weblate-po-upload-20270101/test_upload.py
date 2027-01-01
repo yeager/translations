@@ -83,7 +83,7 @@ class Tests(unittest.TestCase):
                 MagicMock(status_code=404, headers={}),
                 MagicMock(status_code=429, headers={"Retry-After":"120"}),
             ]
-            with patch.object(u, "STATE", root/"state.json"), patch.object(u, "FIRST_RUN", 0), \
+            with patch.object(u, "STATE", root/"state.json"), patch.object(u, "SHARED_COOLDOWN", root/"cooldown.json"), patch.object(u, "FIRST_RUN", 0), \
                  patch.object(Path, "home", return_value=root), patch.object(u.requests, "Session", return_value=session):
                 with self.assertRaises(SystemExit) as exc:
                     u.main()
@@ -120,6 +120,46 @@ class Tests(unittest.TestCase):
                 self.assertEqual(json.loads((root/"state.json").read_text())["status"], "verified")
                 self.assertEqual(u.main(), 0)
                 self.assertEqual(session.request.call_count, 3)
+
+    def test_pending_task_resumes_without_second_upload(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            token = root/".config/weblate/hosted.token"
+            token.parent.mkdir(parents=True)
+            token.write_text("test")
+            token.chmod(0o600)
+            target = po(dict(msgid="Hello", msgstr="Hej"))
+            target.save(str(root/"website-docs.sv.po"))
+            live = po(dict(msgid="Hello", msgstr=""))
+            session = MagicMock()
+            task = u.BASE + "/api/tasks/test/"
+            polls = 0
+            posts = 0
+            def request(method, url, **kwargs):
+                nonlocal live, polls, posts
+                r = MagicMock(status_code=200)
+                if method == "POST":
+                    posts += 1
+                    live = polib.pofile(kwargs["files"]["file"][1].decode())
+                    r.status_code = 202
+                    r.json.return_value = {"task_url": task}
+                elif url == task:
+                    polls += 1
+                    r.json.return_value = {"completed": polls > 1}
+                else:
+                    r.content = str(live).encode()
+                return r
+            session.request.side_effect = request
+            with patch.object(u, "ROOT", root), patch.object(u, "STATE", root/"state.json"), \
+                 patch.object(u, "SHARED_COOLDOWN", root/"cooldown.json"), \
+                 patch.object(u, "SLUGS", ("website-docs",)), patch.object(u, "FIRST_RUN", 0), \
+                 patch.object(u, "TASK_POLLS", 1), patch.object(u.time, "sleep"), \
+                 patch.object(Path, "home", return_value=root), patch.object(u.requests, "Session", return_value=session):
+                self.assertEqual(u.main(), 75)
+                state = json.loads((root/"state.json").read_text())
+                self.assertEqual(state["components"]["website-docs"]["task_url"], task)
+                self.assertEqual(u.main(), 0)
+                self.assertEqual(posts, 1)
 
 if __name__ == "__main__":
     unittest.main()

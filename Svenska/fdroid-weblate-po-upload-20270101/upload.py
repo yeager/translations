@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state.json"
 BASE = "https://hosted.weblate.org"
 SLUGS = ("website-docs", "website-pages", "website-posts")
+SHARED_COOLDOWN = ROOT.parent / "peach-submission-staging-20261230/cooldown.json"
+TASK_POLLS = 20
 FIRST_RUN = 1798798500  # 2027-01-01 11:15 CET
 
 def key(e):
@@ -74,6 +76,8 @@ def main():
         return 0
     if time.time() < max(FIRST_RUN, state.get("not_before", 0)):
         return 75
+    if SHARED_COOLDOWN.exists() and time.time() < json.loads(SHARED_COOLDOWN.read_text()).get("until", 0):
+        return 75
     token = Path.home() / ".config/weblate/hosted.token"
     if token.stat().st_mode & 0o077:
         raise SystemExit("Credential permissions are too broad")
@@ -87,6 +91,12 @@ def main():
         r = session.request(method, url, timeout=90, **kwargs)
         if r.status_code == 429 or r.status_code >= 500:
             state["not_before"] = time.time() + retry_delay(r.headers.get("Retry-After"))
+            if r.status_code == 429:
+                previous = json.loads(SHARED_COOLDOWN.read_text()).get("until", 0) if SHARED_COOLDOWN.exists() else 0
+                SHARED_COOLDOWN.parent.mkdir(parents=True, exist_ok=True)
+                tmp = SHARED_COOLDOWN.with_suffix(".tmp")
+                tmp.write_text(json.dumps({"until": max(previous, state["not_before"]), "basis": "Weblate HTTP 429"}) + "\n")
+                tmp.replace(SHARED_COOLDOWN)
             state["status"] = "backoff"
             save(state)
             raise SystemExit(75)
@@ -102,6 +112,21 @@ def main():
             rec = records.setdefault(slug, {})
             if rec.get("status") == "verified":
                 continue
+            task = rec.get("task_url")
+            if task:
+                for _ in range(TASK_POLLS):
+                    response = request("GET", task)
+                    response.raise_for_status()
+                    if response.json().get("completed"):
+                        rec.pop("task_url", None)
+                        rec["status"] = "awaiting-readback"
+                        save(state)
+                        break
+                    time.sleep(5)
+                else:
+                    rec["status"] = "pending-readback"
+                    save(state)
+                    continue
             url = f"{BASE}/api/translations/f-droid/{slug}/sv/file/"
             response = request("GET", url)
             if response.status_code == 404:
@@ -131,10 +156,17 @@ def main():
                 result.raise_for_status()
                 if result.status_code == 202:
                     task = result.json().get("task_url", "")
-                    for _ in range(20):
+                    parsed = urlparse(task)
+                    if parsed.scheme != "https" or parsed.netloc != "hosted.weblate.org" or not parsed.path.startswith("/api/tasks/"):
+                        raise ValueError("Unexpected task URL")
+                    rec["task_url"] = task
+                    save(state)
+                    for _ in range(TASK_POLLS):
                         response = request("GET", task)
                         response.raise_for_status()
                         if response.json().get("completed"):
+                            rec.pop("task_url", None)
+                            save(state)
                             break
                         time.sleep(5)
                     else:
