@@ -45,7 +45,7 @@
     "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7087b0eeca2fef24f85c66d496a049b0:l:sv",
     "source": "This API does nothing since Python 3.12. Previously, this needed to be called for each string created using the old API (:c:func:`!PyUnicode_FromUnicode` or similar).",
     "previous": "Detta API gör ingenting sedan Python 3.12. Tidigare behövde detta anropas för varje sträng som skapades med det gamla API:et (:c:func:`!PyUnicode_FromUnicode` eller liknande).",
-    "proposal": "Funktionen fungerar för underklasser till :class:`str`, men tar inte hänsyn till en anpassad metod för ``__eq__()``.",
+    "proposal": "Detta API gör ingenting sedan Python 3.12. Tidigare behövde det anropas för varje sträng som skapats med det gamla API:et (:c:func:`!PyUnicode_FromUnicode` eller liknande).",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -94,7 +94,7 @@
     "id": "o:python-doc:p:python-newest:r:c-api--veryhigh:s:e0723a3435b1eeb0dd98c3238a7ccdfe:l:sv",
     "source": "Note also that several of these functions take :c:expr:`FILE*` parameters.  One particular issue which needs to be handled carefully is that the :c:type:`FILE` structure for different C libraries can be different and incompatible.  Under Windows (at least), it is possible for dynamically linked extensions to actually use different libraries, so care should be taken that :c:expr:`FILE*` parameters are only passed to these functions if it is certain that they were created by the same library that the Python runtime is using.",
     "previous": "Notera också att flera av dessa funktioner tar :c:expr:`FILE*` parametrar.  En särskild fråga som måste hanteras noggrant är att :c:type:`FILE`\\-strukturen för olika C-bibliotek kan vara olika och inkompatibla.  Under Windows (åtminstone) är det möjligt för dynamiskt länkade tillägg att faktiskt använda olika bibliotek, så man bör vara noga med att :c:expr:`FILE*`\\-parametrar bara skickas till dessa funktioner om det är säkert att de skapades av samma bibliotek som Python-körtiden använder.",
-    "proposal": "``NULL`` om ett undantag genererades",
+    "proposal": "Observera också att flera av dessa funktioner tar parametrar av typen :c:expr:`FILE*`. En särskild fråga som kräver försiktighet är att strukturen :c:type:`FILE` kan skilja sig mellan C-bibliotek och vara inkompatibel. Under Windows (åtminstone) kan dynamiskt länkade tillägg använda olika bibliotek. Skicka därför bara :c:expr:`FILE*`-parametrar till dessa funktioner om du är säker på att de skapades av samma bibliotek som Python-körmiljön använder.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {

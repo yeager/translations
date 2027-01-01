@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:c75f1c88dabd6927eca3d165643fd3ca:l:sv",
+    "source": "In the beginning of the module, right after the line ::",
+    "previous": "I början av modulen, direkt efter raden ::",
+    "proposal": "I början av modulen, direkt efter raden ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:7dd8c28a22712cd709ac579a9bd9261d:l:sv",
+    "source": "two more lines must be added::",
+    "previous": "ytterligare två rader måste läggas till::",
+    "proposal": "ytterligare två rader måste läggas till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b6d416ad062af2369c97edfa5c55a2ad:l:sv",
+    "source": "#define SPAM_MODULE\n#include \"spammodule.h\"",
+    "previous": "#definiera SPAM_MODULE\n#inkludera \"spammodule.h\"",
+    "proposal": "#define SPAM_MODULE\n#include \"spammodule.h\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:14c5b0687f8ef937339e151d48a8ef4b:l:sv",
+    "source": "The ``#define`` is used to tell the header file that it is being included in the exporting module, not a client module. Finally, the module's :c:data:`mod_exec <Py_mod_exec>` function must take care of initializing the C API pointer array::",
+    "previous": "``#define`` används för att tala om för headerfilen att den ingår i den exporterande modulen, inte i en klientmodul. Slutligen måste modulens funktion :c:data:`mod_exec <Py_mod_exec>` ta hand om initialiseringen av C API-pekaren array::",
+    "proposal": "Direktivet ``#define`` talar om för headerfilen att den inkluderas i den exporterande modulen, inte i en klientmodul. Slutligen måste modulens funktion :c:data:`mod_exec <Py_mod_exec>` initiera arrayen med C-API:ets pekare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a4aa269188f89a890c9838afa0c92b14:l:sv",
+    "source": "static int\nspam_module_exec(PyObject *m)\n{\n    static void *PySpam_API[PySpam_API_pointers];\n    PyObject *c_api_object;\n\n    /* Initialize the C API pointer array */\n    PySpam_API[PySpam_System_NUM] = (void *)PySpam_System;\n\n    /* Create a Capsule containing the API pointer array's address */\n    c_api_object = PyCapsule_New((void *)PySpam_API, \"spam._C_API\", NULL);\n\n    if (PyModule_Add(m, \"_C_API\", c_api_object) < 0) {\n        return -1;\n    }\n\n    return 0;\n}",
+    "previous": "static int\nspam_module_exec(PyObject *m)\n{\n    static void *PySpam_API[PySpam_API_pointers];\n    PyObject *c_api_object;\n\n    /* Initialize the C API pointer array */\n    PySpam_API[PySpam_System_NUM] = (void *)PySpam_System;\n\n    /* Create a Capsule containing the API pointer array's address */\n    c_api_object = PyCapsule_New((void *)PySpam_API, \"spam._C_API\", NULL);\n\n    if (PyModule_Add(m, \"_C_API\", c_api_object) < 0) {\n        return -1;\n    }\n\n    return 0;\n}",
+    "proposal": "static int\nspam_module_exec(PyObject *m)\n{\n    static void *PySpam_API[PySpam_API_pointers];\n    PyObject *c_api_object;\n\n    /* Initialize the C API pointer array */\n    PySpam_API[PySpam_System_NUM] = (void *)PySpam_System;\n\n    /* Create a Capsule containing the API pointer array's address */\n    c_api_object = PyCapsule_New((void *)PySpam_API, \"spam._C_API\", NULL);\n\n    if (PyModule_Add(m, \"_C_API\", c_api_object) < 0) {\n        return -1;\n    }\n\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:e05d2d788fd67db9dddbbae1a5553b51:l:sv",
+    "source": "The bulk of the work is in the header file :file:`spammodule.h`, which looks like this::",
+    "previous": "Huvuddelen av arbetet ligger i header-filen :file:`spammodule.h`, som ser ut så här::",
+    "proposal": "Huvuddelen av arbetet ligger i headerfilen :file:`spammodule.h`, som ser ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:cb94e9e90395c0a16e1d2612be8ae898:l:sv",
+    "source": "#ifndef Py_SPAMMODULE_H\n#define Py_SPAMMODULE_H\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n/* Header file for spammodule */\n\n/* C API functions */\n#define PySpam_System_NUM 0\n#define PySpam_System_RETURN int\n#define PySpam_System_PROTO (const char *command)\n\n/* Total number of C API pointers */\n#define PySpam_API_pointers 1\n\n\n#ifdef SPAM_MODULE\n/* This section is used when compiling spammodule.c */\n\nstatic PySpam_System_RETURN PySpam_System PySpam_System_PROTO;\n\n#else\n/* This section is used in modules that use spammodule's API */\n\nstatic void **PySpam_API;\n\n#define PySpam_System \\\n (*(PySpam_System_RETURN (*)PySpam_System_PROTO) PySpam_API[PySpam_System_NUM])\n\n/* Return -1 on error, 0 on success.\n * PyCapsule_Import will set an exception if there's an error.\n */\nstatic int\nimport_spam(void)\n{\n    PySpam_API = (void **)PyCapsule_Import(\"spam._C_API\", 0);\n    return (PySpam_API != NULL) ? 0 : -1;\n}\n\n#endif\n\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* !defined(Py_SPAMMODULE_H) */",
+    "previous": "#ifndef Py_SPAMMODULE_H\n#define Py_SPAMMODULE_H\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n/* Header file for spammodule */\n\n/* C API functions */\n#define PySpam_System_NUM 0\n#define PySpam_System_RETURN int\n#define PySpam_System_PROTO (const char *command)\n\n/* Total number of C API pointers */\n#define PySpam_API_pointers 1\n\n\n#ifdef SPAM_MODULE\n/* This section is used when compiling spammodule.c */\n\nstatic PySpam_System_RETURN PySpam_System PySpam_System_PROTO;\n\n#else\n/* This section is used in modules that use spammodule's API */\n\nstatic void **PySpam_API;\n\n#define PySpam_System \\\n (*(PySpam_System_RETURN (*)PySpam_System_PROTO) PySpam_API[PySpam_System_NUM])\n\n/* Return -1 on error, 0 on success.\n * PyCapsule_Import will set an exception if there's an error.\n */\nstatic int\nimport_spam(void)\n{\n    PySpam_API = (void **)PyCapsule_Import(\"spam._C_API\", 0);\n    return (PySpam_API != NULL) ? 0 : -1;\n}\n\n#endif\n\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* !defined(Py_SPAMMODULE_H) */",
+    "proposal": "#ifndef Py_SPAMMODULE_H\n#define Py_SPAMMODULE_H\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n/* Header file for spammodule */\n\n/* C API functions */\n#define PySpam_System_NUM 0\n#define PySpam_System_RETURN int\n#define PySpam_System_PROTO (const char *command)\n\n/* Total number of C API pointers */\n#define PySpam_API_pointers 1\n\n\n#ifdef SPAM_MODULE\n/* This section is used when compiling spammodule.c */\n\nstatic PySpam_System_RETURN PySpam_System PySpam_System_PROTO;\n\n#else\n/* This section is used in modules that use spammodule's API */\n\nstatic void **PySpam_API;\n\n#define PySpam_System \\\n (*(PySpam_System_RETURN (*)PySpam_System_PROTO) PySpam_API[PySpam_System_NUM])\n\n/* Return -1 on error, 0 on success.\n * PyCapsule_Import will set an exception if there's an error.\n */\nstatic int\nimport_spam(void)\n{\n    PySpam_API = (void **)PyCapsule_Import(\"spam._C_API\", 0);\n    return (PySpam_API != NULL) ? 0 : -1;\n}\n\n#endif\n\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* !defined(Py_SPAMMODULE_H) */",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f5a5d781d51126f63026c055689fb04e:l:sv",
+    "source": "All that a client module must do in order to have access to the function :c:func:`!PySpam_System` is to call the function (or rather macro) :c:func:`!import_spam` in its :c:data:`mod_exec <Py_mod_exec>` function::",
+    "previous": "Allt som en klientmodul behöver göra för att få tillgång till funktionen :c:func:`!PySpam_System` är att anropa funktionen (eller snarare makrot) :c:func:`!import_spam` i sin :c:data:`mod_exec <Py_mod_exec>`\\-funktion::",
+    "proposal": "För att få tillgång till funktionen :c:func:`!PySpam_System` behöver en klientmodul bara anropa funktionen (eller snarare makrot) :c:func:`!import_spam` i sin :c:data:`mod_exec <Py_mod_exec>`-funktion::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:02a626ed8ea483f637e93cc9373b9cea:l:sv",
+    "source": "static int\nclient_module_exec(PyObject *m)\n{\n    if (import_spam() < 0) {\n        return -1;\n    }\n    /* additional initialization can happen here */\n    return 0;\n}",
+    "previous": "static int\nclient_module_exec(PyObject *m)\n{\n    if (import_spam() < 0) {\n        return -1;\n    }\n    /* additional initialization can happen here */\n    return 0;\n}",
+    "proposal": "static int\nclient_module_exec(PyObject *m)\n{\n    if (import_spam() < 0) {\n        return -1;\n    }\n    /* additional initialization can happen here */\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:970d94db5e0f59cb1fef0761ac78cbc8:l:sv",
+    "source": "The main disadvantage of this approach is that the file :file:`spammodule.h` is rather complicated. However, the basic structure is the same for each function that is exported, so it has to be learned only once.",
+    "previous": "Den största nackdelen med detta tillvägagångssätt är att filen :file:`spammodule.h` är ganska komplicerad. Grundstrukturen är dock densamma för varje funktion som exporteras, så den behöver bara läras in en gång.",
+    "proposal": "Den största nackdelen med detta tillvägagångssätt är att filen :file:`spammodule.h` är ganska komplicerad. Grundstrukturen är dock densamma för varje funktion som exporteras, så den behöver bara läras in en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:0119bd89e57c836792c9a6941883d50f:l:sv",
+    "source": "The metaphor of \"borrowing\" a reference is not completely correct: the owner still has a copy of the reference.",
+    "previous": "Metaforen med att \"låna\" en referens är inte helt korrekt: ägaren har fortfarande en kopia av referensen.",
+    "proposal": "Metaforen med att \"låna\" en referens är inte helt korrekt: ägaren har fortfarande en kopia av referensen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:08d4ec9cf1e44c4524d85f503fe08c66:l:sv",
+    "source": "Checking that the reference count is at least 1 **does not work** --- the reference count itself could be in freed memory and may thus be reused for another object!",
+    "previous": "Att kontrollera att referensantalet är minst 1 **fungerar inte** --- själva referensantalet kan finnas i det frigjorda minnet och kan därmed återanvändas för ett annat objekt!",
+    "proposal": "I synnerhet bör kapslar som används för att exponera C-API:er ges ett namn enligt följande konvention::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:783ef6138e096bd08262c6b0f1b824e6:l:sv",
+    "source": "These guarantees don't hold when you use the \"old\" style calling convention --- this is still found in much existing code.",
+    "previous": "Dessa garantier gäller inte när du använder den \"gamla\" anropskonventionen --- detta finns fortfarande i mycket befintlig kod.",
+    "proposal": "These guarantees don't hold when you use the \"old\" style calling convention --- this is still found in much existing code.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:5bb3d2a91f528ed4fc4e07f170672dd6:l:sv",
+    "source": "PyObject_CallObject (C function)",
+    "previous": "PyObject_CallObject (C-funktion)",
+    "proposal": "PyObject_CallObject (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:e414627fd7ba767f4d75a3ba1f2bf353:l:sv",
+    "source": "PyArg_ParseTuple (C function)",
+    "previous": "PyArg_ParseTuple (C-funktion)",
+    "proposal": "PyArg_ParseTuple (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a2344c5e402ef2120f734949e0e7290a:l:sv",
+    "source": "PyArg_ParseTupleAndKeywords (C function)",
+    "previous": "PyArg_ParseTupleAndKeywords (C-funktion)",
+    "proposal": "PyArg_ParseTupleAndKeywords (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:aba1bc7939a837ea252b16f0846815c4:l:sv",
+    "source": "Philbrick, Geoff",
+    "previous": "Philbrick, Geoff",
+    "proposal": "Philbrick, Geoff",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--first-extension-module:s:82c6ab7bfe1f9fbf789b4f7f57b56c24:l:sv",
+    "source": "Linux",
+    "previous": "Linux",
+    "proposal": "Linux",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--first-extension-module:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

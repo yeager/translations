@@ -3,7 +3,7 @@
     "id": "o:python-doc:p:python-newest:r:c-api--sys:s:09724ad0dc06053f08fdbbec31be62b8:l:sv",
     "source": "If the interpreter is initialized, this function raises an auditing event ``sys.addaudithook`` with no arguments. If any existing hooks raise an exception derived from :class:`Exception`, the new hook will not be added and the exception is cleared. As a result, callers cannot assume that their hook has been added unless they control all existing hooks.",
     "previous": "Om tolken initieras, skapar den här funktionen en granskningshändelse ``sys.addaudithook`` utan argument. Om någon befintlig hook ger upphov till ett undantag som härrör från :class:`Exception`, kommer den nya hooken inte att läggas till och undantaget rensas. Följaktligen kan anropare inte anta att deras hook har lagts till om de inte kontrollerar alla befintliga hooks.",
-    "proposal": "Sätter *name* i modulen :mod:`sys` till *v* såvida inte *v* är ``NULL``, i vilket fall *name* tas bort från sys-modulen. Returnerar ``0`` vid framgång, ``-1`` vid fel.",
+    "proposal": "Om tolken är initierad utlöser funktionen granskningshändelsen ``sys.addaudithook`` utan argument. Om någon befintlig krok utlöser ett undantag som härleds från :class:`Exception` läggs den nya kroken inte till och undantaget rensas. Anroparen kan därför bara vara säker på att kroken har lagts till om den kontrollerar alla befintliga krokar.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {

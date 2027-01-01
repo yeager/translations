@@ -31,7 +31,7 @@
     "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:8e1cb1013875051dff88134c51a3f5e9:l:sv",
     "source": "PyStatus status;\nPyPreConfig preconfig;\nPyPreConfig_InitPythonConfig(&preconfig);\n\npreconfig.utf8_mode = 1;\n\nstatus = Py_PreInitialize(&preconfig);\nif (PyStatus_Exception(status)) {\n    Py_ExitStatusException(status);\n}\n\n/* at this point, Python speaks UTF-8 */\n\nPy_Initialize();\n/* ... use Python API here ... */\nPy_Finalize();",
     "previous": "PyStatus status;\nPyPreConfig preconfig;\nPyPreConfig_InitPythonConfig(&preconfig);\n\npreconfig.utf8_mode = 1;\n\nstatus = Py_PreInitialize(&preconfig);\nif (PyStatus_Exception(status)) {\n    Py_ExitStatusException(status);\n}\n\n/* vid denna punkt talar Python UTF-8 */\n\nPy_Initialize();\n/* ... använd Python API här ... */\nPy_Finalize();",
-    "proposal": "Om värdet inte är noll aktiveras :ref:`Pythons UTF-8-läge <utf8-mode>`.",
+    "proposal": "PyStatus status;\nPyPreConfig preconfig;\nPyPreConfig_InitPythonConfig(&preconfig);\n\npreconfig.utf8_mode = 1;\n\nstatus = Py_PreInitialize(&preconfig);\nif (PyStatus_Exception(status)) {\n    Py_ExitStatusException(status);\n}\n\n/* at this point, Python speaks UTF-8 */\n\nPy_Initialize();\n/* ... use Python API here ... */\nPy_Finalize();",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
