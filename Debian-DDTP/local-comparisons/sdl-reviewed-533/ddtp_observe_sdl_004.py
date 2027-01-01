@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Capture the already corrected live Formcard revision without editing it."""
+import json,time,hashlib
+from pathlib import Path
+from ddtp_queue_correct_worker import dc,sha,candidate_sha,append
+from ddtp_current_submitted_revisions import current_submitted_index
+from ddtp_queue_review_corrected import canon
+ROOT=Path(__file__).resolve().parent
+STEM='DDTP-codex-sdl-observed-004'
+def main():
+ dc._XDG=Path.home()/'.config/ddtp-translate/accounts/yeager'
+ client=dc.DDTSSClient('sv')
+ if not client.is_logged_in('yeager'):raise RuntimeError('Session unavailable')
+ page=client.get_review_page('libsdl2-2.0-0')
+ records,rows=current_submitted_index(ROOT);old=rows['libsdl2-2.0-0']
+ assert page['owner']=='yeager'
+ assert canon(page['short_orig'])==canon(old['original_short'])
+ assert canon(page['long_orig'])==canon(old['original_long'])
+ assert all(t in page['long_trans'] for t in ('sdl2-compat','SDL 3','SDL 2'))
+ r=dict(old,candidate_short=page['short_trans'],candidate_long=page['long_trans'],
+        language_checked=True,advisory_only=True)
+ source=sha(r['original_short'],r['original_long'])
+ assert source==r['source_sha256']
+ proof=dict(package=r['package'],source_sha256=source,candidate_sha256=candidate_sha(r),
+  previous_candidate_sha256=candidate_sha(old),method='local_assistant_source_comparison',
+  note='Observed Swedish preserves the SDL 2 binary compatibility API over SDL 3, input and output access, replacement library and advice for new code.')
+ for suffix,obj in [('.json',[r]),('-tool-input.json',[r]),('-evidence.json',[proof])]:
+  path=ROOT/(STEM+suffix)
+  if path.exists():
+   if json.loads(path.read_text())!=obj:raise ValueError('Existing snapshot differs')
+  else:
+   with path.open('x') as f:json.dump(obj,f,ensure_ascii=False,indent=2);f.write('\n')
+ receipt=dict(package=r['package'],account='yeager',owner_after='yeager',status='observed_live_verified',
+  source_sha256=source,candidate_sha256=candidate_sha(r),
+  description_id=records[r['package']]['description_id'],timestamp=time.time(),readback_at=time.time())
+ append(ROOT/(STEM+'-submissions.jsonl'),receipt)
+ print('Observed existing live revision; no write performed')
+if __name__=='__main__':main()
