@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:bd8b0bb93b1099274b8bf1d28039b9df:l:sv",
+    "source": "The :class:`Enum` class is callable, providing the following functional API::",
+    "previous": "Klassen :class:`Enum` är anropsbar och tillhandahåller följande funktionella API::",
+    "proposal": "Klassen :class:`Enum` är anropsbar och tillhandahåller följande funktionella API::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:56b54debd667414333861234c9e9b27f:l:sv",
+    "source": ">>> Animal = Enum('Animal', 'ANT BEE CAT DOG')\n>>> Animal\n<enum 'Animal'>\n>>> Animal.ANT\n<Animal.ANT: 1>\n>>> list(Animal)\n[<Animal.ANT: 1>, <Animal.BEE: 2>, <Animal.CAT: 3>, <Animal.DOG: 4>]",
+    "previous": ">>> Animal = Enum('Animal', 'ANT BEE CAT DOG')\n>>> Animal\n<enum 'Animal'>\n>>> Animal.ANT\n<Animal.ANT: 1>\n>>> list(Animal)\n[<Animal.ANT: 1>, <Animal.BEE: 2>, <Animal.CAT: 3>, <Animal.DOG: 4>]",
+    "proposal": ">>> Animal = Enum('Animal', 'ANT BEE CAT DOG')\n>>> Animal\n<enum 'Animal'>\n>>> Animal.ANT\n<Animal.ANT: 1>\n>>> list(Animal)\n[<Animal.ANT: 1>, <Animal.BEE: 2>, <Animal.CAT: 3>, <Animal.DOG: 4>]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:2797f2248b2adcb87feef72d6ad56cc0:l:sv",
+    "source": "The semantics of this API resemble :class:`~collections.namedtuple`. The first argument of the call to :class:`Enum` is the name of the enumeration.",
+    "previous": "Semantiken för detta API liknar :class:`~collections.namedtuple`. Det första argumentet i anropet till :class:`Enum` är namnet på uppräkningen.",
+    "proposal": "Semantiken för detta API liknar :class:`~collections.namedtuple`. Det första argumentet i anropet till :class:`Enum` är namnet på uppräkningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a39638d3918120395ce7376b63a2ac29:l:sv",
+    "source": "The second argument is the *source* of enumeration member names.  It can be a whitespace-separated string of names, a sequence of names, a sequence of 2-tuples with key/value pairs, or a mapping (e.g. dictionary) of names to values.  The last two options enable assigning arbitrary values to enumerations; the others auto-assign increasing integers starting with 1 (use the ``start`` parameter to specify a different starting value).  A new class derived from :class:`Enum` is returned.  In other words, the above assignment to :class:`!Animal` is equivalent to::",
+    "previous": "Det andra argumentet är *källan* till uppräkningens medlemsnamn.  Det kan vara en namnsträng separerad med vitt mellanrum, en namnsekvens, en sekvens av 2-tupler med nyckel/värde-par eller en mappning (t.ex. en ordbok) av namn till värden.  De två sista alternativen gör det möjligt att tilldela godtyckliga värden till uppräkningar; de övriga tilldelar automatiskt ökande heltal som börjar med 1 (använd parametern ``start`` för att ange ett annat startvärde).  En ny klass som härrör från :class:`Enum` returneras.  Med andra ord, ovanstående tilldelning till :class:`!Animal` är likvärdig med::",
+    "proposal": "Det andra argumentet är *källan* till uppräkningens medlemsnamn. Det kan vara en sträng med blankstegsseparerade namn, en sekvens av namn, en sekvens av 2-tupler med nyckel/värde-par eller en mappning av namn till värden, till exempel en ordbok. De två sista alternativen gör det möjligt att ange godtyckliga värden. De andra tilldelar automatiskt stigande heltal från 1. Använd parametern ``start`` för att ange ett annat startvärde. En ny klass som härleds från :class:`Enum` returneras. Med andra ord motsvarar tilldelningen till :class:`!Animal` ovan följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:7cd9cd5d80c39145bc8e17d141b3a9e6:l:sv",
+    "source": "The reason for defaulting to ``1`` as the starting number and not ``0`` is that ``0`` is ``False`` in a boolean sense, but by default enum members all evaluate to ``True``.",
+    "previous": "Anledningen till att startnumret som standard är ``1`` och inte ``0`` är att ``0`` är ``False`` i boolesk mening, men som standard utvärderas alla enum-medlemmar till ``True``.",
+    "proposal": "Anledningen till att startnumret som standard är ``1`` och inte ``0`` är att ``0`` är ``False`` i boolesk mening, men som standard utvärderas alla enum-medlemmar till ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ed9334404331d2ed9947ce2a8e69c4bc:l:sv",
+    "source": "Pickling enums created with the functional API can be tricky as frame stack implementation details are used to try and figure out which module the enumeration is being created in (e.g. it will fail if you use a utility function in a separate module, and also may not work on IronPython or Jython). The solution is to specify the module name explicitly as follows::",
+    "previous": "Pickling av uppräkningar som skapats med det funktionella API:et kan vara knepigt eftersom implementeringsdetaljer för ramstacken används för att försöka lista ut vilken modul uppräkningen skapas i (t.ex. kommer det att misslyckas om du använder en verktygsfunktion i en separat modul, och kanske inte heller fungerar på IronPython eller Jython). Lösningen är att ange modulnamnet explicit enligt följande::",
+    "proposal": "Det kan vara knepigt att serialisera uppräkningar som skapats med det funktionella API:et. För att avgöra i vilken modul uppräkningen skapas använder Python detaljer i anropsstackens implementation. Det kan till exempel misslyckas om du använder en hjälpfunktion i en separat modul och kanske inte fungera på IronPython eller Jython. Ange modulnamnet uttryckligen så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:94d638e4888001e33be9f4f03a3e9fa3:l:sv",
+    "source": "If ``module`` is not supplied, and Enum cannot determine what it is, the new Enum members will not be unpicklable; to keep errors closer to the source, pickling will be disabled.",
+    "previous": "Om ``module`` inte anges, och Enum inte kan avgöra vad det är, kommer de nya Enum-medlemmarna inte att vara obearbetbara; för att hålla felen närmare källan kommer bearbetningen att avaktiveras.",
+    "proposal": "Om du inte anger ``module`` och Enum inte kan avgöra vilken modul det är, går det inte att deserialisera de nya Enum-medlemmarna. För att upptäcka fel närmare deras källa stängs serialisering med pickle av.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:acf2230517f7658797b32986ad7a173f:l:sv",
+    "source": "The new pickle protocol 4 also, in some circumstances, relies on :attr:`~type.__qualname__` being set to the location where pickle will be able to find the class.  For example, if the class was made available in class SomeData in the global scope::",
+    "previous": "Det nya pickle-protokollet 4 förlitar sig också, under vissa omständigheter, på att :attr:`~type.__qualname__` anges till den plats där pickle kan hitta klassen.  Till exempel, om klassen gjordes tillgänglig i klassen SomeData i det globala omfånget::",
+    "proposal": "Det nya pickle-protokollet 4 förlitar sig också, under vissa omständigheter, på att :attr:`~type.__qualname__` anges till den plats där pickle kan hitta klassen.  Till exempel, om klassen gjordes tillgänglig i klassen SomeData i det globala omfånget::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:7db1bed12198993ae754a9b3ad953277:l:sv",
+    "source": "The complete signature is::",
+    "previous": "Den fullständiga signaturen är::",
+    "proposal": "Den fullständiga signaturen är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:eee5017afe7c772bbdb5ceb8130baa6a:l:sv",
+    "source": "Enum(\n    value='NewEnumName',\n    names=<...>,\n    *,\n    module='...',\n    qualname='...',\n    type=<mixed-in class>,\n    start=1,\n    )",
+    "previous": "Enum(\n    value='NewEnumName',\n    names=<...>,\n    *,\n    module='...',\n    qualname='...',\n    type=<mixed-in class>,\n    start=1,\n    )",
+    "proposal": "Enum(\n    value='NewEnumName',\n    names=<...>,\n    *,\n    module='...',\n    qualname='...',\n    type=<mixed-in class>,\n    start=1,\n    )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ec0d629e8bcadc8aaca578dcebbb0a6c:l:sv",
+    "source": "*value*: What the new enum class will record as its name.",
+    "previous": "*value*: Det som den nya enumklassen kommer att registrera som sitt namn.",
+    "proposal": "*value*: Det som den nya enumklassen kommer att registrera som sitt namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:01d4492095851e1e1c33955339e2ab90:l:sv",
+    "source": "*names*: The enum members.  This can be a whitespace- or comma-separated string (values will start at 1 unless otherwise specified)::",
+    "previous": "*namn*: Enumets medlemmar.  Detta kan vara en sträng separerad med blanksteg eller kommatecken (värdena börjar på 1 om inget annat anges)::",
+    "proposal": "*names*: Medlemmarna i uppräkningen. De kan anges som en sträng med namn åtskilda av blanksteg eller kommatecken (värdena börjar på 1 om inget annat anges)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:1a1d8de6333202230e7852570446902e:l:sv",
+    "source": "'RED GREEN BLUE' | 'RED,GREEN,BLUE' | 'RED, GREEN, BLUE'",
+    "previous": "'RED GREEN BLUE' | 'RED,GREEN,BLUE' | 'RED, GREEN, BLUE'",
+    "proposal": "'RED GREEN BLUE' | 'RED,GREEN,BLUE' | 'RED, GREEN, BLUE'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a27e2ab86a3a3e2e6fe085f4ae31ba0e:l:sv",
+    "source": "or an iterator of names::",
+    "previous": "eller en iterator av namn::",
+    "proposal": "eller en iterator av namn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:59f341508f76f687ad8647c4a0e9f813:l:sv",
+    "source": "['RED', 'GREEN', 'BLUE']",
+    "previous": "['RED', 'GREEN', 'BLUE']",
+    "proposal": "['RED', 'GREEN', 'BLUE']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:54376163047dc96ceb8a17f68991def7:l:sv",
+    "source": "or an iterator of (name, value) pairs::",
+    "previous": "eller en iterator av (namn, värde)-par::",
+    "proposal": "eller en iterator av (namn, värde)-par::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:9cfd3daa6c80bb126e188a6f6f1ef930:l:sv",
+    "source": "[('CYAN', 4), ('MAGENTA', 5), ('YELLOW', 6)]",
+    "previous": "[('CYAN', 4), ('MAGENTA', 5), ('YELLOW', 6)]",
+    "proposal": "[('CYAN', 4), ('MAGENTA', 5), ('YELLOW', 6)]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e28ba9d2f182dfce4b766732a47372d0:l:sv",
+    "source": "or a mapping::",
+    "previous": "eller en mappning::",
+    "proposal": "eller en mappning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:68fb0fda80911108ef20ab441333404f:l:sv",
+    "source": "{'CHARTREUSE': 7, 'SEA_GREEN': 11, 'ROSEMARY': 42}",
+    "previous": "{'CHARTREUSE': 7, 'SEA_GREEN': 11, 'ROSEMARY': 42}",
+    "proposal": "{'CHARTREUSE': 7, 'SEA_GREEN': 11, 'ROSEMARY': 42}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:963a6bf9a1f34e272853a79e95b16d34:l:sv",
+    "source": "*module*: name of module where new enum class can be found.",
+    "previous": "*module*: namn på modul där ny enumklass kan hittas.",
+    "proposal": "*module*: namn på modul där ny enumklass kan hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
