@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:a61de96c4c457362461506969dc393c4:l:sv",
+    "source": "The reference count behavior of functions in the Python/C API is best  explained in terms of *ownership of references*.  Ownership pertains to references, never to objects (objects are not owned: they are always shared).  \"Owning a reference\" means being responsible for calling Py_DECREF on it when the reference is no longer needed.  Ownership can also be transferred, meaning that the code that receives ownership of the reference then becomes responsible for eventually releasing it by calling :c:func:`Py_DECREF` or :c:func:`Py_XDECREF` when it's no longer needed---or passing on this responsibility (usually to its caller). When a function passes ownership of a reference on to its caller, the caller is said to receive a *new* reference.  When no ownership is transferred, the caller is said to *borrow* the reference. Nothing needs to be done for a :term:`borrowed reference`.",
+    "previous": "Referensräkningsbeteendet för funktioner i Python/C API förklaras bäst i termer av *ägarskap av referenser*.  Äganderätten gäller referenser, aldrig objekt (objekt ägs inte, de delas alltid).  att \"äga en referens\" innebär att man är ansvarig för att anropa Py_DECREF på den när referensen inte längre behövs.  Ägandet kan också överföras, vilket innebär att den kod som får ägandet av referensen sedan blir ansvarig för att så småningom släppa den genom att anropa :c:func:`Py_DECREF` eller :c:func:`Py_XDECREF` när den inte längre behövs---eller överföra detta ansvar (vanligtvis till dess anropare). När en funktion överför ägandet av en referens till sin anropare, sägs anroparen få en *ny* referens.  När inget ägande överförs sägs den som anropar *låna* referensen. Ingenting behöver göras för en :term:`lånad referens`.",
+    "proposal": "Referensräkningsbeteendet för funktioner i Python/C API förklaras bäst i termer av *ägarskap av referenser*.  Äganderätten gäller referenser, aldrig objekt (objekt ägs inte, de delas alltid).  Att \"äga en referens\" innebär att man är ansvarig för att anropa Py_DECREF på den när referensen inte längre behövs.  Ägandet kan också överföras, vilket innebär att den kod som får ägandet av referensen sedan blir ansvarig för att så småningom släppa den genom att anropa :c:func:`Py_DECREF` eller :c:func:`Py_XDECREF` när den inte längre behövs---eller överföra detta ansvar (vanligtvis till dess anropare). När en funktion överför ägandet av en referens till sin anropare, sägs anroparen få en *ny* referens.  När inget ägande överförs sägs den som anropar *låna* referensen. Ingenting behöver göras för en :term:`lånad referens`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:9aa3be0cfe8a328fa8ac91a7de7278aa:l:sv",
+    "source": "Few functions steal references; the two notable exceptions are :c:func:`PyList_SetItem` and :c:func:`PyTuple_SetItem`, which  steal a reference to the item (but not to the tuple or list into which the item is put!).  These functions were designed to steal a reference because of a common idiom for populating a tuple or list with newly created objects; for example, the code to create the tuple ``(1, 2, \"three\")`` could look like this (forgetting about error handling for the moment; a better way to code this is shown below)::",
+    "previous": "Få funktioner stjäl referenser; de två anmärkningsvärda undantagen är :c:func:`PyList_SetItem` och :c:func:`PyTuple_SetItem`, som stjäl en referens till objektet (men inte till den tupel eller lista som objektet läggs i!).  Dessa funktioner utformades för att stjäla en referens på grund av ett vanligt idiom för att fylla en tupel eller lista med nyskapade objekt; till exempel skulle koden för att skapa tupeln ``(1, 2, \"three\")`` kunna se ut så här (vi glömmer bort felhantering för tillfället; ett bättre sätt att koda detta visas nedan)::",
+    "proposal": "Få funktioner stjäl referenser. De två anmärkningsvärda undantagen är :c:func:`PyList_SetItem` och :c:func:`PyTuple_SetItem`, som stjäl en referens till objektet (men inte till den tupel eller lista som objektet läggs i!).  Dessa funktioner utformades för att stjäla en referens på grund av ett vanligt idiom för att fylla en tupel eller lista med nyskapade objekt. Till exempel skulle koden för att skapa tupeln ``(1, 2, \"three\")`` kunna se ut så här (vi glömmer bort felhantering för tillfället. Ett bättre sätt att koda detta visas nedan)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:34da4f84e6981ff510414afd48703bdb:l:sv",
+    "source": "PyObject *t;\n\nt = PyTuple_New(3);\nPyTuple_SetItem(t, 0, PyLong_FromLong(1L));\nPyTuple_SetItem(t, 1, PyLong_FromLong(2L));\nPyTuple_SetItem(t, 2, PyUnicode_FromString(\"three\"));",
+    "previous": "PyObject *t;\n\nt = PyTuple_New(3);\nPyTuple_SetItem(t, 0, PyLong_FromLong(1L));\nPyTuple_SetItem(t, 1, PyLong_FromLong(2L));\nPyTuple_SetItem(t, 2, PyUnicode_FromString(\"tre\"));",
+    "proposal": "PyObject *t;\n\nt = PyTuple_New(3);\nPyTuple_SetItem(t, 0, PyLong_FromLong(1L));\nPyTuple_SetItem(t, 1, PyLong_FromLong(2L));\nPyTuple_SetItem(t, 2, PyUnicode_FromString(\"three\"));",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:252a22e074e3f275451dec0282f8e530:l:sv",
+    "source": "Here, :c:func:`PyLong_FromLong` returns a new reference which is immediately stolen by :c:func:`PyTuple_SetItem`.  When you want to keep using an object although the reference to it will be stolen, use :c:func:`Py_INCREF` to grab another reference before calling the reference-stealing function.",
+    "previous": "Här returnerar :c:func:`PyLong_FromLong` en ny referens som omedelbart stjäls av :c:func:`PyTuple_SetItem`.  När du vill fortsätta använda ett objekt trots att referensen till det kommer att stjälas, använd :c:func:`Py_INCREF` för att ta en annan referens innan du anropar den referensstjälande funktionen.",
+    "proposal": "Här returnerar :c:func:`PyLong_FromLong` en ny referens som omedelbart stjäls av :c:func:`PyTuple_SetItem`.  När du vill fortsätta använda ett objekt trots att referensen till det kommer att stjälas, använd :c:func:`Py_INCREF` för att ta en annan referens innan du anropar den referensstjälande funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:9e8c481290424d1647b5f94efeb2578d:l:sv",
+    "source": "Incidentally, :c:func:`PyTuple_SetItem` is the *only* way to set tuple items; :c:func:`PySequence_SetItem` and :c:func:`PyObject_SetItem` refuse to do this since tuples are an immutable data type.  You should only use :c:func:`PyTuple_SetItem` for tuples that you are creating yourself.",
+    "previous": "För övrigt är :c:func:`PyTuple_SetItem` det *endaste* sättet att ställa in tupelobjekt; :c:func:`PySequence_SetItem` och :c:func:`PyObject_SetItem` vägrar att göra detta eftersom tuplar är en oföränderlig datatyp.  Du bör endast använda :c:func:`PyTuple_SetItem` för tuples som du skapar själv.",
+    "proposal": "För övrigt är :c:func:`PyTuple_SetItem` det *enda* sättet att ställa in tupelns element; :c:func:`PySequence_SetItem` och :c:func:`PyObject_SetItem` vägrar att göra detta eftersom tupeler är en oföränderlig datatyp.  Du bör endast använda :c:func:`PyTuple_SetItem` för tuples som du skapar själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:ef866163817c5145e30d2374b0f00396:l:sv",
+    "source": "Equivalent code for populating a list can be written using :c:func:`PyList_New` and :c:func:`PyList_SetItem`.",
+    "previous": "Motsvarande kod för att fylla på en lista kan skrivas med :c:func:`PyList_New` och :c:func:`PyList_SetItem`.",
+    "proposal": "Motsvarande kod för att fylla på en lista kan skrivas med :c:func:`PyList_New` och :c:func:`PyList_SetItem`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:b854f9356c01475322d02df3c719bb76:l:sv",
+    "source": "However, in practice, you will rarely use these ways of creating and populating a tuple or list.  There's a generic function, :c:func:`Py_BuildValue`, that can create most common objects from C values, directed by a :dfn:`format string`. For example, the above two blocks of code could be replaced by the following (which also takes care of the error checking)::",
+    "previous": "I praktiken kommer du dock sällan att använda dessa sätt att skapa och fylla i en tupel eller lista.  Det finns en generisk funktion, :c:func:`Py_BuildValue`, som kan skapa de flesta vanliga objekt från C-värden, styrda av en :dfn:`formatsträng`. Till exempel kan de två ovanstående kodblocken ersättas av följande (som också tar hand om felkontrollen)::",
+    "proposal": "I praktiken kommer du dock sällan att använda dessa sätt att skapa och fylla i en tupel eller lista.  Det finns en generisk funktion, :c:func:`Py_BuildValue`, som kan skapa de flesta vanliga objekt från C-värden, styrda av en :dfn:`formatsträng`. Till exempel kan de två ovanstående kodblocken ersättas av följande (som också tar hand om felkontrollen)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:f6d90beec168803412271e2a50860024:l:sv",
+    "source": "PyObject *tuple, *list;\n\ntuple = Py_BuildValue(\"(iis)\", 1, 2, \"three\");\nlist = Py_BuildValue(\"[iis]\", 1, 2, \"three\");",
+    "previous": "PyObject *tuple, *list;\n\ntuple = Py_BuildValue(\"(iis)\", 1, 2, \"three\");\nlist = Py_BuildValue(\"[iis]\", 1, 2, \"three\");",
+    "proposal": "PyObject *tuple, *list;\n\ntuple = Py_BuildValue(\"(iis)\", 1, 2, \"three\");\nlist = Py_BuildValue(\"[iis]\", 1, 2, \"three\");",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:bc9a5b9d4bd7e631d95dc0868f95dd8b:l:sv",
+    "source": "It is much more common to use :c:func:`PyObject_SetItem` and friends with items whose references you are only borrowing, like arguments that were passed in to the function you are writing.  In that case, their behaviour regarding references is much saner, since you don't have to take a new reference just so you can give that reference away (\"have it be stolen\").  For example, this function sets all items of a list (actually, any mutable sequence) to a given item::",
+    "previous": "Det är mycket vanligare att använda :c:func:`PyObject_SetItem` och vänner med objekt vars referenser du bara lånar, som argument som skickades in till den funktion du skriver.  I så fall är deras beteende när det gäller referenser mycket sundare, eftersom du inte behöver ta en ny referens bara för att kunna ge bort den referensen (\"låta den bli stulen\").  Den här funktionen ställer till exempel in alla objekt i en lista (egentligen vilken mutabel sekvens som helst) till ett givet objekt::",
+    "proposal": "Det är mycket vanligare att använda :c:func:`PyObject_SetItem` och liknande funktioner med objekt vars referenser du bara lånar, som argument som skickades in till den funktion du skriver.  I så fall är deras beteende när det gäller referenser mycket sundare, eftersom du inte behöver ta en ny referens bara för att kunna ge bort den referensen (\"låta den bli stulen\").  Den här funktionen ställer till exempel in alla objekt i en lista (egentligen vilken mutabel sekvens som helst) till ett givet objekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:52482431c60ad1cc17b7b3ba7be43d71:l:sv",
+    "source": "int\nset_all(PyObject *target, PyObject *item)\n{\n    Py_ssize_t i, n;\n\n    n = PyObject_Length(target);\n    if (n < 0)\n        return -1;\n    for (i = 0; i < n; i++) {\n        PyObject *index = PyLong_FromSsize_t(i);\n        if (!index)\n            return -1;\n        if (PyObject_SetItem(target, index, item) < 0) {\n            Py_DECREF(index);\n            return -1;\n        }\n        Py_DECREF(index);\n    }\n    return 0;\n}",
+    "previous": "int\nset_all(PyObject *target, PyObject *item)\n{\n    Py_ssize_t i, n;\n\n    n = PyObject_Length(mål);\n    if (n < 0)\n        returnera -1;\n    for (i = 0; i < n; i++) {\n        PyObject *index = PyLong_FromSsize_t(i);\n        if (!index)\n            returnera -1;\n        if (PyObject_SetItem(target, index, item) < 0) {\n            Py_DECREF(index);\n            return -1;\n        }\n        Py_DECREF(index);\n    }\n    return 0;\n}",
+    "proposal": "int\nset_all(PyObject *target, PyObject *item)\n{\n    Py_ssize_t i, n;\n\n    n = PyObject_Length(target);\n    if (n < 0)\n        return -1;\n    for (i = 0; i < n; i++) {\n        PyObject *index = PyLong_FromSsize_t(i);\n        if (!index)\n            return -1;\n        if (PyObject_SetItem(target, index, item) < 0) {\n            Py_DECREF(index);\n            return -1;\n        }\n        Py_DECREF(index);\n    }\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:83e5ac28aa50ef2b09abaa7bacc79a4a:l:sv",
+    "source": "The situation is slightly different for function return values.   While passing a reference to most functions does not change your  ownership responsibilities for that reference, many functions that  return a reference to an object give you ownership of the reference. The reason is simple: in many cases, the returned object is created  on the fly, and the reference you get is the only reference to the  object.  Therefore, the generic functions that return object references, like :c:func:`PyObject_GetItem` and  :c:func:`PySequence_GetItem`, always return a new reference (the caller becomes the owner of the reference).",
+    "previous": "Situationen är något annorlunda för funktioners returvärden.   Att skicka en referens till de flesta funktioner ändrar inte ditt ägaransvar för den referensen, men många funktioner som returnerar en referens till ett objekt ger dig äganderätten till referensen. Anledningen är enkel: i många fall skapas det returnerade objektet i farten, och den referens du får är den enda referensen till objektet.  Därför returnerar de generiska funktioner som returnerar objektreferenser, som :c:func:`PyObject_GetItem` och :c:func:`PySequence_GetItem`, alltid en ny referens (den som anropar blir ägare till referensen).",
+    "proposal": "Situationen är något annorlunda för funktioners returvärden.   Att skicka en referens till de flesta funktioner ändrar inte ditt ägaransvar för den referensen, men många funktioner som returnerar en referens till ett objekt ger dig äganderätten till referensen. Anledningen är enkel: i många fall skapas det returnerade objektet i farten, och den referens du får är den enda referensen till objektet.  Därför returnerar de generiska funktioner som returnerar objektreferenser, som :c:func:`PyObject_GetItem` och :c:func:`PySequence_GetItem`, alltid en ny referens (den som anropar blir ägare till referensen).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:6cb9c5d40117d7de6da3b205f2a2c7b3:l:sv",
+    "source": "It is important to realize that whether you own a reference returned  by a function depends on which function you call only --- *the plumage* (the type of the object passed as an argument to the function) *doesn't enter into it!* Thus, if you  extract an item from a list using :c:func:`PyList_GetItem`, you don't own the reference --- but if you obtain the same item from the same list using :c:func:`PySequence_GetItem` (which happens to take exactly the same arguments), you do own a reference to the returned object.",
+    "previous": "Det är viktigt att inse att om du äger en referens som returneras av en funktion beror på vilken funktion du anropar --- *fjäderdräkten* (typen av objekt som skickas som argument till funktionen) *inte spelar någon roll!* Om du extraherar ett objekt från en lista med hjälp av :c:func:`PyList_GetItem`, äger du inte referensen --- men om du hämtar samma objekt från samma lista med hjälp av :c:func:`PySequence_GetItem` (som råkar ta exakt samma argument), äger du en referens till det returnerade objektet.",
+    "proposal": "Det är viktigt att inse att om du äger en referens som returneras av en funktion beror på vilken funktion du anropar --- *fjäderdräkten* (typen av objekt som skickas som argument till funktionen) *inte spelar någon roll!* Om du extraherar ett objekt från en lista med hjälp av :c:func:`PyList_GetItem`, äger du inte referensen --- men om du hämtar samma objekt från samma lista med hjälp av :c:func:`PySequence_GetItem` (som råkar ta exakt samma argument), äger du en referens till det returnerade objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:34bd346816e62efb5aa1a2c835aede3e:l:sv",
+    "source": "Here is an example of how you could write a function that computes the sum of the items in a list of integers; once using  :c:func:`PyList_GetItem`, and once using :c:func:`PySequence_GetItem`. ::",
+    "previous": "Här är ett exempel på hur du kan skriva en funktion som beräknar summan av posterna i en lista med heltal; en gång med :c:func:`PyList_GetItem` och en gång med :c:func:`PySequence_GetItem`. ::",
+    "proposal": "Här är ett exempel på hur du kan skriva en funktion som beräknar summan av posterna i en lista med heltal. En gång med :c:func:`PyList_GetItem` och en gång med :c:func:`PySequence_GetItem`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:1d6fc9f0e5d076181874a89a7d0447d9:l:sv",
+    "source": "long\nsum_list(PyObject *list)\n{\n    Py_ssize_t i, n;\n    long total = 0, value;\n    PyObject *item;\n\n    n = PyList_Size(list);\n    if (n < 0)\n        return -1; /* Not a list */\n    for (i = 0; i < n; i++) {\n        item = PyList_GetItem(list, i); /* Can't fail */\n        if (!PyLong_Check(item)) continue; /* Skip non-integers */\n        value = PyLong_AsLong(item);\n        if (value == -1 && PyErr_Occurred())\n            /* Integer too big to fit in a C long, bail out */\n            return -1;\n        total += value;\n    }\n    return total;\n}",
+    "previous": "long\nsum_list(PyObject *list)\n{\n    Py_ssize_t i, n;\n    long total = 0, value;\n    PyObject *item;\n\n    n = PyList_Size(list);\n    if (n < 0)\n        return -1; /* Not a list */\n    for (i = 0; i < n; i++) {\n        item = PyList_GetItem(list, i); /* Can't fail */\n        if (!PyLong_Check(item)) continue; /* Skip non-integers */\n        value = PyLong_AsLong(item);\n        if (value == -1 && PyErr_Occurred())\n            /* Integer too big to fit in a C long, bail out */\n            return -1;\n        total += value;\n    }\n    return total;\n}",
+    "proposal": "long\nsum_list(PyObject *list)\n{\n    Py_ssize_t i, n;\n    long total = 0, value;\n    PyObject *item;\n\n    n = PyList_Size(list);\n    if (n < 0)\n        return -1; /* Not a list */\n    for (i = 0; i < n; i++) {\n        item = PyList_GetItem(list, i); /* Can't fail */\n        if (!PyLong_Check(item)) continue; /* Skip non-integers */\n        value = PyLong_AsLong(item);\n        if (value == -1 && PyErr_Occurred())\n            /* Integer too big to fit in a C long, bail out */\n            return -1;\n        total += value;\n    }\n    return total;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:afce7b4cfbfba274c6a314f823df0b20:l:sv",
+    "source": "long\nsum_sequence(PyObject *sequence)\n{\n    Py_ssize_t i, n;\n    long total = 0, value;\n    PyObject *item;\n    n = PySequence_Length(sequence);\n    if (n < 0)\n        return -1; /* Has no length */\n    for (i = 0; i < n; i++) {\n        item = PySequence_GetItem(sequence, i);\n        if (item == NULL)\n            return -1; /* Not a sequence, or other failure */\n        if (PyLong_Check(item)) {\n            value = PyLong_AsLong(item);\n            Py_DECREF(item);\n            if (value == -1 && PyErr_Occurred())\n                /* Integer too big to fit in a C long, bail out */\n                return -1;\n            total += value;\n        }\n        else {\n            Py_DECREF(item); /* Discard reference ownership */\n        }\n    }\n    return total;\n}",
+    "previous": "long\nsum_sequence(PyObject *sequence)\n{\n    Py_ssize_t i, n;\n    long total = 0, value;\n    PyObject *item;\n    n = PySequence_Length(sequence);\n    if (n < 0)\n        return -1; /* Has no length */\n    for (i = 0; i < n; i++) {\n        item = PySequence_GetItem(sequence, i);\n        if (item == NULL)\n            return -1; /* Not a sequence, or other failure */\n        if (PyLong_Check(item)) {\n            value = PyLong_AsLong(item);\n            Py_DECREF(item);\n            if (value == -1 && PyErr_Occurred())\n                /* Integer too big to fit in a C long, bail out */\n                return -1;\n            total += value;\n        }\n        else {\n            Py_DECREF(item); /* Discard reference ownership */\n        }\n    }\n    return total;\n}",
+    "proposal": "long\nsum_sequence(PyObject *sequence)\n{\n    Py_ssize_t i, n;\n    long total = 0, value;\n    PyObject *item;\n    n = PySequence_Length(sequence);\n    if (n < 0)\n        return -1; /* Has no length */\n    for (i = 0; i < n; i++) {\n        item = PySequence_GetItem(sequence, i);\n        if (item == NULL)\n            return -1; /* Not a sequence, or other failure */\n        if (PyLong_Check(item)) {\n            value = PyLong_AsLong(item);\n            Py_DECREF(item);\n            if (value == -1 && PyErr_Occurred())\n                /* Integer too big to fit in a C long, bail out */\n                return -1;\n            total += value;\n        }\n        else {\n            Py_DECREF(item); /* Discard reference ownership */\n        }\n    }\n    return total;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:f784e1ada8cc64525b01d2f30396ef58:l:sv",
+    "source": "Types",
+    "previous": "Typer",
+    "proposal": "Typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:c2e4a702a168bda5086d2554cbdb0c57:l:sv",
+    "source": "There are few other data types that play a significant role in  the Python/C API; most are simple C types such as :c:expr:`int`,  :c:expr:`long`, :c:expr:`double` and :c:expr:`char*`.  A few structure types  are used to describe static tables used to list the functions exported  by a module or the data attributes of a new object type, and another is used to describe the value of a complex number.  These will  be discussed together with the functions that use them.",
+    "previous": "Det finns få andra datatyper som spelar en viktig roll i Python/C API; de flesta är enkla C-typer som :c:expr:`int`, :c:expr:`long`, :c:expr:`double` och :c:expr:`char*`.  Några strukturtyper används för att beskriva statiska tabeller som används för att lista de funktioner som exporteras av en modul eller dataattributen för en ny objekttyp, och en annan används för att beskriva värdet av ett komplext tal.  Dessa kommer att diskuteras tillsammans med de funktioner som använder dem.",
+    "proposal": "Det finns få andra datatyper som spelar en viktig roll i Python/C-API:et; de flesta är enkla C-typer som :c:expr:`int`, :c:expr:`long`, :c:expr:`double` och :c:expr:`char*`.  Några strukturtyper används för att beskriva statiska tabeller som används för att lista de funktioner som exporteras av en modul eller dataattributen för en ny objekttyp, och en annan används för att beskriva värdet av ett komplext tal.  Dessa kommer att diskuteras tillsammans med de funktioner som använder dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:a4b651387961db29ffa962081ac22d91:l:sv",
+    "source": "The Python programmer only needs to deal with exceptions if specific  error handling is required; unhandled exceptions are automatically  propagated to the caller, then to the caller's caller, and so on, until they reach the top-level interpreter, where they are reported to the  user accompanied by a stack traceback.",
+    "previous": "Python-programmeraren behöver bara hantera undantag om specifik felhantering krävs; ohanterade undantag sprids automatiskt till anroparen, sedan till anroparens anropar och så vidare, tills de når tolken på högsta nivån, där de rapporteras till användaren tillsammans med en stack-traceback.",
+    "proposal": "Python-programmeraren behöver bara hantera undantag om specifik felhantering krävs. Ohanterade undantag sprids automatiskt till anroparen, sedan till anroparens anropar och så vidare, tills de når tolken på högsta nivån, där de rapporteras till användaren tillsammans med en stack-traceback.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
