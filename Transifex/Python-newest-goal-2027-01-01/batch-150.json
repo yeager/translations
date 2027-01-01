@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:d03d5eef963c74623beae533956b8198:l:sv",
+    "source": "Same as :c:func:`PyOS_strtoul`, but return a :c:expr:`long` value instead and :c:macro:`LONG_MAX` on overflows.",
+    "previous": "Samma som :c:func:`PyOS_strtoul`, men returnerar ett :c:expr:`long`\\-värde istället och :c:macro:`LONG_MAX` vid överskridanden.",
+    "proposal": "Samma som :c:func:`PyOS_strtoul`, men returnerar ett :c:expr:`long`\\-värde istället och :c:macro:`LONG_MAX` vid överflöden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:c5a8e4fc80790078e799f54166f6eefe:l:sv",
+    "source": "See also the Unix man page :manpage:`strtol(3)`.",
+    "previous": "Se även Unix man page :manpage:`strtol(3)`.",
+    "proposal": "Se även Unix manualsida :manpage:`strtol(3)`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:45ce22e0302ea1840604553952ed5c66:l:sv",
+    "source": "Convert a string ``s`` to a :c:expr:`double`, raising a Python exception on failure.  The set of accepted strings corresponds to the set of strings accepted by Python's :func:`float` constructor, except that ``s`` must not have leading or trailing whitespace. The conversion is independent of the current locale.",
+    "previous": "Konverterar en sträng ``s`` till en :c:expr:`double`, med ett Python-undantag om det misslyckas.  Uppsättningen av accepterade strängar motsvarar uppsättningen av strängar som accepteras av Pythons :func:`float`\\-konstruktör, förutom att ``s`` inte får ha ledande eller efterföljande blanksteg. Konverteringen är oberoende av aktuell locale.",
+    "proposal": "Konverterar en sträng ``s`` till en :c:expr:`double`, med ett Python-undantag om det misslyckas.  Uppsättningen av accepterade strängar motsvarar uppsättningen av strängar som accepteras av Pythons :func:`float`\\-konstruktör, förutom att ``s`` inte får ha ledande eller efterföljande blanksteg. Konverteringen är oberoende av aktuell lokalinställning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:e0f694d63b4e4015254378ff55d82f82:l:sv",
+    "source": "If endptr is not ``NULL``, convert as much of the string as possible and set ``*endptr`` to point to the first unconverted character.  If no initial segment of the string is the valid representation of a floating-point number, set ``*endptr`` to point to the beginning of the string, raise ValueError, and return ``-1.0``.",
+    "previous": "Om endptr inte är ``NULL``, konvertera så mycket som möjligt av strängen och sätt ``*endptr`` till att peka på det första okonverterade tecknet.  Om inget inledande segment av strängen är en giltig representation av ett flyttal, sätt ``*endptr`` till att peka på början av strängen, skapa ValueError och returnera ``\\-1.0``.",
+    "proposal": "Om endptr inte är ``NULL``, konverteras så mycket som möjligt av strängen och ``*endptr`` sätts att peka på det första tecknet som inte konverterats. Om inget inledande segment av strängen är en giltig representation av ett flyttal, sätt ``*endptr`` att peka på början av strängen, utlös ValueError och returnera ``-1.0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:49c11ce442d7c80e90993ee54b7e0061:l:sv",
+    "source": "Convert a :c:expr:`double` *val* to a string using supplied *format_code*, *precision*, and *flags*.",
+    "previous": "Konverterar en :c:expr:`double` *val* till en sträng med hjälp av angiven *format_code*, *precision* och *flags*.",
+    "proposal": "Konverterar en :c:expr:`double` *val* till en sträng med hjälp av angiven *format_code*, *precision* och *flags*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:3d0ed55c284f1b0ab940822cde4eead3:l:sv",
+    "source": "*format_code* must be one of ``'e'``, ``'E'``, ``'f'``, ``'F'``, ``'g'``, ``'G'`` or ``'r'``.  For ``'r'``, the supplied *precision* must be 0 and is ignored.  The ``'r'`` format code specifies the standard :func:`repr` format.",
+    "previous": "*format_code* måste vara en av ``'e'``, ``'E'``, ``'f'``, ``'F'``, ``'g'``, ``'G'`` eller ``'r'``.  För ``'r'`` måste den medföljande *precisionen* vara 0 och ignoreras.  Formatkoden ``'r'`` specificerar standardformatet :func:`repr`.",
+    "proposal": "*format_code* måste vara en av ``'e'``, ``'E'``, ``'f'``, ``'F'``, ``'g'``, ``'G'`` eller ``'r'``.  För ``'r'`` måste den medföljande *precision* vara 0 och ignoreras.  Formatkoden ``'r'`` specificerar standardformatet :func:`repr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:4973ff4cc751d9369f0ea3abc01c47a8:l:sv",
+    "source": "The return value is a pointer to *buffer* with the converted string or ``NULL`` if the conversion failed. The caller is responsible for freeing the returned string by calling :c:func:`PyMem_Free`.",
+    "previous": "Returvärdet är en pekare till *buffer* med den konverterade strängen eller ``NULL`` om konverteringen misslyckades. Anroparen är ansvarig för att frigöra den returnerade strängen genom att anropa :c:func:`PyMem_Free`.",
+    "proposal": "Returvärdet är en pekare till *buffer* med den konverterade strängen eller ``NULL`` om konverteringen misslyckades. Anroparen är ansvarig för att frigöra den returnerade strängen genom att anropa :c:func:`PyMem_Free`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--coro:s:44cd3158457abc604ca4aeb6b9b6658b:l:sv",
+    "source": "Coroutine Objects",
+    "previous": "Coroutine-objekt",
+    "proposal": "Korutinobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--coro:s:34ada54b4660da23f514a06bec8ee6c3:l:sv",
+    "source": "Coroutine objects are what functions declared with an ``async`` keyword return.",
+    "previous": "Coroutine-objekt är vad funktioner som deklarerats med nyckelordet ``async`` returnerar.",
+    "proposal": "Korutinobjekt är vad funktioner som deklarerats med nyckelordet ``async`` returnerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--coro:s:58667e94635d86c92233cf2deaf8adc8:l:sv",
+    "source": "The C structure used for coroutine objects.",
+    "previous": "Den C-struktur som används för coroutine-objekt.",
+    "proposal": "Den C-struktur som används för korutinobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--coro:s:b1aaae24020dcaa5ad3b659bab9d8db6:l:sv",
+    "source": "The type object corresponding to coroutine objects.",
+    "previous": "Typobjektet som motsvarar coroutine-objekt.",
+    "proposal": "Typobjektet som motsvarar korutinobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--coro:s:d4fe5afa423d2e3f1e4c79dd64a7d6ea:l:sv",
+    "source": "Return true if *ob*'s type is :c:type:`PyCoro_Type`; *ob* must not be ``NULL``. This function always succeeds.",
+    "previous": "Returnerar true om *ob*:s typ är :c:type:`PyCoro_Type`; *ob* får inte vara ``NULL``. Denna funktion lyckas alltid.",
+    "proposal": "Returnerar true om *ob*:s typ är :c:type:`PyCoro_Type`; *ob* får inte vara ``NULL``. Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--coro:s:330eb7f32b00411c754f0e52e86316bc:l:sv",
+    "source": "Create and return a new coroutine object based on the *frame* object, with ``__name__`` and ``__qualname__`` set to *name* and *qualname*. A reference to *frame* is stolen by this function.  The *frame* argument must not be ``NULL``.",
+    "previous": "Skapar och returnerar ett nytt coroutine-objekt baserat på *frame*-objektet, med ``__name__`` och ``__qualname__`` satta till *name* och *qualname*. En referens till *frame* stjäls av denna funktion.  Argumentet *frame* får inte vara ``NULL``.",
+    "proposal": "Skapar och returnerar ett nytt korutinobjekt baserat på *frame*-objektet, med ``__name__`` och ``__qualname__`` satta till *name* och *qualname*. Funktionen övertar en referens till *frame*.  Argumentet *frame* får inte vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:74fb314e6d86428656274a37f6780c25:l:sv",
+    "source": "DateTime Objects",
+    "previous": "DateTime-objekt",
+    "proposal": "DateTime-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:06ec7f5f6cfdc935af01aadf6ff3fed1:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents a Python date object.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar ett Python-datumobjekt.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar ett Python-datumobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:33a986857d9672033e59c8460cb0b79f:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents a Python datetime object.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar ett Python datetime-objekt.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar ett Python datetime-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:cd5382d795a3fe3f39c69d22a083d5d9:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents a Python time object.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar ett Python-tidsobjekt.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar ett Python-tidsobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:f432a7bb75715d79b3b7f42b18c0c4e7:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents the difference between two datetime values.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar skillnaden mellan två datetime-värden.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar skillnaden mellan två datetime-värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:bd693a6fef841f2746c6a772901198e3:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python date type; it is the same object as :class:`datetime.date` in the Python layer.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons datumtyp; det är samma objekt som :class:`datetime.date` i Python-lagret.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons datumtyp; det är samma objekt som :class:`datetime.date` i Python-lagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--datetime:s:14f2f9f5c452e523dd580e24d371a4c3:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python datetime type; it is the same object as :class:`datetime.datetime` in the Python layer.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Python-typen datetime; det är samma objekt som :class:`datetime.datetime` i Python-lagret.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Python-typen datetime; det är samma objekt som :class:`datetime.datetime` i Python-lagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
