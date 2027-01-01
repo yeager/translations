@@ -1,0 +1,1 @@
+Seven flagged signed translations checked against English. Two advisory proposals, no submissions. The signed snapshot from 2027-01-01 02:11:20 UTC predates all 47 publication events in sample 550. Recheck after the next release.
