@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:11f43237ee3b99a5d2d958e027a5fba3:l:sv",
+    "source": "The current configuration (``PyConfig`` type) is stored in ``PyInterpreterState.config``.",
+    "previous": "Den aktuella konfigurationen (av typen ``PyConfig``) lagras i ``PyInterpreterState.config``.",
+    "proposal": "Den aktuella konfigurationen (av typen ``PyConfig``) lagras i ``PyInterpreterState.config``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:4cfb9780be31065233c5f2b5c5a23b85:l:sv",
+    "source": "Example setting the program name::",
+    "previous": "Exempel på inställning av programnamn::",
+    "proposal": "Exempel på inställning av programnamn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:00163168f023845275bf98430ec069e1:l:sv",
+    "source": "void init_python(void)\n{\n    PyStatus status;\n\n    PyConfig config;\n    PyConfig_InitPythonConfig(&config);\n\n    /* Set the program name. Implicitly preinitialize Python. */\n    status = PyConfig_SetString(&config, &config.program_name,\n                                L\"/path/to/my_program\");\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n    PyConfig_Clear(&config);\n    return;\n\nexception:\n    PyConfig_Clear(&config);\n    Py_ExitStatusException(status);\n}",
+    "previous": "void init_python(void)\n{\n    PyStatus status;\n\n    PyConfig config;\n    PyConfig_InitPythonConfig(&config);\n\n    /* Ställ in programnamnet. Förinitialisera Python implicit. */\n    status = PyConfig_SetString(&config, &config.program_name,\n                                L\"/stig/till/mitt_program\");\n    if (PyStatus_Exception(status)) {\n        goto undantag;\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n        gå till undantaget;\n    }\n    PyConfig_Clear(&config);\n    returnera;\n\nundantag:\n    PyConfig_Clear(&config);\n    Py_ExitStatusException(status);\n}",
+    "proposal": "void init_python(void)\n{\n    PyStatus status;\n\n    PyConfig config;\n    PyConfig_InitPythonConfig(&config);\n\n    /* Set the program name. Implicitly preinitialize Python. */\n    status = PyConfig_SetString(&config, &config.program_name,\n                                L\"/path/to/my_program\");\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n    PyConfig_Clear(&config);\n    return;\n\nexception:\n    PyConfig_Clear(&config);\n    Py_ExitStatusException(status);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:9d172ad882aa95354917511f557810df:l:sv",
+    "source": "More complete example modifying the default configuration, read the configuration, and then override some parameters. Note that since 3.11, many parameters are not calculated until initialization, and so values cannot be read from the configuration structure. Any values set before initialize is called will be left unchanged by initialization::",
+    "previous": "Ett mer komplett exempel på hur man ändrar standardkonfigurationen, läser konfigurationen och sedan åsidosätter vissa parametrar. Observera att sedan 3.11 beräknas många parametrar inte förrän vid initialiseringen, och därför kan värdena inte läsas från konfigurationsstrukturen. Alla värden som ställts in innan initialize anropas kommer att lämnas oförändrade av initialization::",
+    "proposal": "Ett mer komplett exempel på hur man ändrar standardkonfigurationen, läser konfigurationen och sedan åsidosätter vissa parametrar. Observera att sedan 3.11 beräknas många parametrar inte förrän vid initialiseringen, och därför kan värdena inte läsas från konfigurationsstrukturen. Alla värden som ställts in innan Py_InitializeFromConfig anropas kommer att lämnas oförändrade av initialiseringen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:9d2f749218d3290d3e595a228bd918e2:l:sv",
+    "source": "Isolated Configuration",
+    "previous": "Isolerad konfiguration",
+    "proposal": "Isolerad konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:c1bb052dd559575b7c43dcb3f9343189:l:sv",
+    "source": ":c:func:`PyPreConfig_InitIsolatedConfig` and :c:func:`PyConfig_InitIsolatedConfig` functions create a configuration to isolate Python from the system. For example, to embed Python into an application.",
+    "previous": "funktionerna :c:func:`PyPreConfig_InitIsolatedConfig` och :c:func:`PyConfig_InitIsolatedConfig` skapar en konfiguration för att isolera Python från systemet. Till exempel för att bädda in Python i en applikation.",
+    "proposal": "Funktionerna :c:func:`PyPreConfig_InitIsolatedConfig` och :c:func:`PyConfig_InitIsolatedConfig` skapar en konfiguration för att isolera Python från systemet. Till exempel för att bädda in Python i en applikation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:fc813506511b9c81c3ae7a185b7dfb4a:l:sv",
+    "source": "This configuration ignores global configuration variables, environment variables, command line arguments (:c:member:`PyConfig.argv` is not parsed) and user site directory. The C standard streams (ex: ``stdout``) and the LC_CTYPE locale are left unchanged. Signal handlers are not installed.",
+    "previous": "Denna konfiguration ignorerar globala konfigurationsvariabler, miljövariabler, kommandoradsargument (:c:member:`PyConfig.argv` tolkas inte) och användarens webbplatskatalog. C-standardströmmarna (t.ex. ``stdout``) och LC_CTYPE-lokalen lämnas oförändrade. Signalhanterare är inte installerade.",
+    "proposal": "Denna konfiguration ignorerar globala konfigurationsvariabler, miljövariabler, kommandoradsargument (:c:member:`PyConfig.argv` tolkas inte) och användarens webbplatskatalog. C-standardströmmarna (t.ex. ``stdout``) och LC_CTYPE-lokalen lämnas oförändrade. Signalhanterare är inte installerade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:2d4261313c4dd30cead8cb3c12963d6d:l:sv",
+    "source": "Configuration files are still used with this configuration to determine paths that are unspecified. Ensure :c:member:`PyConfig.home` is specified to avoid computing the default path configuration.",
+    "previous": "Konfigurationsfiler används fortfarande med den här konfigurationen för att bestämma sökvägar som inte är specificerade. Se till att :c:member:`PyConfig.home` anges för att undvika att beräkna standardsökvägskonfigurationen.",
+    "proposal": "Konfigurationsfiler används fortfarande med den här konfigurationen för att bestämma sökvägar som inte är specificerade. Se till att :c:member:`PyConfig.home` anges för att undvika att beräkna standardsökvägskonfigurationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e3d7bd3bb87122e8f768b4d2dd1ad211:l:sv",
+    "source": "Python Configuration",
+    "previous": "Python-konfiguration",
+    "proposal": "Python-konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:ae01ea3908fe9c404139fd17eead5200:l:sv",
+    "source": ":c:func:`PyPreConfig_InitPythonConfig` and :c:func:`PyConfig_InitPythonConfig` functions create a configuration to build a customized Python which behaves as the regular Python.",
+    "previous": "funktionerna :c:func:`PyPreConfig_InitPythonConfig` och :c:func:`PyConfig_InitPythonConfig` skapar en konfiguration för att bygga ett anpassat Python som beter sig som det vanliga Python.",
+    "proposal": "Funktionerna :c:func:`PyPreConfig_InitPythonConfig` och :c:func:`PyConfig_InitPythonConfig` skapar en konfiguration för att bygga ett anpassat Python som beter sig som det vanliga Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:a9f782620e15346179799e67a7001a52:l:sv",
+    "source": "This function enables C locale coercion (:pep:`538`) and :ref:`Python UTF-8 Mode <utf8-mode>` (:pep:`540`) depending on the LC_CTYPE locale, :envvar:`PYTHONUTF8` and :envvar:`PYTHONCOERCECLOCALE` environment variables.",
+    "previous": "Denna funktion aktiverar C locale coercion (:pep:`538`) och :ref:`Python UTF-8 Mode <utf8-mode>` (:pep:`540`) beroende på LC_CTYPE locale, :envvar:`PYTHONUTF8` och :envvar:`PYTHONCOERCECLOCALE` miljövariabler.",
+    "proposal": "Denna funktion aktiverar C locale coercion (:pep:`538`) och :ref:`Python UTF-8 Mode <utf8-mode>` (:pep:`540`) beroende på LC_CTYPE locale, :envvar:`PYTHONUTF8` och :envvar:`PYTHONCOERCECLOCALE` miljövariabler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:327b5403ea20179f699a4a68ce72b18a:l:sv",
+    "source": "Python Path Configuration",
+    "previous": "Konfiguration av Python-sökväg",
+    "proposal": "Konfiguration av Python-sökväg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:6e73e2b69bed0fa9f466703b143b7ad2:l:sv",
+    "source": ":c:type:`PyConfig` contains multiple fields for the path configuration:",
+    "previous": ":c:type:`PyConfig` innehåller flera fält för sökvägskonfigurationen:",
+    "proposal": ":c:type:`PyConfig` innehåller flera fält för sökvägskonfigurationen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:d1c0310d0ca1243c5eb211ebdb805de2:l:sv",
+    "source": "Path configuration inputs:",
+    "previous": "Ingångar för konfiguration av sökväg:",
+    "proposal": "Ingångar för konfiguration av sökväg:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:9ecdc289fbfe6ae66129ee8f769ad5dc:l:sv",
+    "source": ":c:member:`PyConfig.program_name`",
+    "previous": ":c:member:`PyConfig.program_namn`",
+    "proposal": ":c:member:`PyConfig.program_name`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:330c326f521bb70f71b7fdef689c655b:l:sv",
+    "source": "current working directory: to get absolute paths",
+    "previous": "aktuell arbetskatalog: för att få absoluta sökvägar",
+    "proposal": "aktuell arbetskatalog: för att få absoluta sökvägar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:afc02ee319f8803528443580492d90df:l:sv",
+    "source": "``PATH`` environment variable to get the program full path (from :c:member:`PyConfig.program_name`)",
+    "previous": "``PATH`` miljövariabel för att få den fullständiga sökvägen till programmet (från :c:member:`PyConfig.program_name`)",
+    "proposal": "``PATH`` miljövariabel för att få den fullständiga sökvägen till programmet (från :c:member:`PyConfig.program_name`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:6416a2cbbdfbaa5f5adef2b495ec5272:l:sv",
+    "source": "``__PYVENV_LAUNCHER__`` environment variable",
+    "previous": "miljövariabeln ``PYVENV_LAUNCHER__``",
+    "proposal": "miljövariabeln ``__PYVENV_LAUNCHER__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:09a1308950a15c1994a06f50dec777a6:l:sv",
+    "source": "Path configuration output fields:",
+    "previous": "Utmatningsfält för konfiguration av sökväg:",
+    "proposal": "Utmatningsfält för konfiguration av sökväg:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
