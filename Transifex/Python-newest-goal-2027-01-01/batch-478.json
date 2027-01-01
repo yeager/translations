@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:f941a1aaafd71927b07eca2bb9d3bba5:l:sv",
+    "source": "The extension works by supplying a custom printing routine for values of type ``PyObject *``.  If you need to access lower-level details of an object, then cast the value to a pointer of the appropriate type.  For example::",
+    "previous": "Tillägget fungerar genom att tillhandahålla en anpassad utskriftsrutin för värden av typen ``PyObject *``.  Om du behöver komma åt detaljer på lägre nivå i ett objekt, castar du värdet till en pekare av lämplig typ.  Till exempel::",
+    "proposal": "Tillägget fungerar genom att tillhandahålla en anpassad utskriftsrutin för värden av typen ``PyObject *``.  Om du behöver komma åt detaljer på lägre nivå i ett objekt, castar du värdet till en pekare av lämplig typ.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:a1e60b348aa100d2b1bbc19559e8e646:l:sv",
+    "source": "(gdb) p globals\n$1 = {'__builtins__': <module at remote 0x7ffff7fb1868>, '__name__':\n'__main__', 'ctypes': <module at remote 0x7ffff7f14360>, '__doc__': None,\n'__package__': None}\n\n(gdb) p *(PyDictObject*)globals\n$2 = {ob_refcnt = 3, ob_type = 0x3dbdf85820, ma_fill = 5, ma_used = 5,\nma_mask = 7, ma_table = 0x63d0f8, ma_lookup = 0x3dbdc7ea70\n<lookdict_string>, ma_smalltable = {{me_hash = 7065186196740147912,\nme_key = '__builtins__', me_value = <module at remote 0x7ffff7fb1868>},\n{me_hash = -368181376027291943, me_key = '__name__',\nme_value ='__main__'}, {me_hash = 0, me_key = 0x0, me_value = 0x0},\n{me_hash = 0, me_key = 0x0, me_value = 0x0},\n{me_hash = -9177857982131165996, me_key = 'ctypes',\nme_value = <module at remote 0x7ffff7f14360>},\n{me_hash = -8518757509529533123, me_key = '__doc__', me_value = None},\n{me_hash = 0, me_key = 0x0, me_value = 0x0}, {\n  me_hash = 6614918939584953775, me_key = '__package__', me_value = None}}}",
+    "previous": "(gdb) p globals\n$1 = {'__builtins__': <module at remote 0x7ffff7fb1868>, '__name__':\n'__main__', 'ctypes': <module at remote 0x7ffff7f14360>, '__doc__': None,\n'__package__': None}\n\n(gdb) p *(PyDictObject*)globals\n$2 = {ob_refcnt = 3, ob_type = 0x3dbdf85820, ma_fill = 5, ma_used = 5,\nma_mask = 7, ma_table = 0x63d0f8, ma_lookup = 0x3dbdc7ea70\n<lookdict_string>, ma_smalltable = {{me_hash = 7065186196740147912,\nme_key = '__builtins__', me_value = <module at remote 0x7ffff7fb1868>},\n{me_hash = -368181376027291943, me_key = '__name__',\nme_value ='__main__'}, {me_hash = 0, me_key = 0x0, me_value = 0x0},\n{me_hash = 0, me_key = 0x0, me_value = 0x0},\n{me_hash = -9177857982131165996, me_key = 'ctypes',\nme_value = <module at remote 0x7ffff7f14360>},\n{me_hash = -8518757509529533123, me_key = '__doc__', me_value = None},\n{me_hash = 0, me_key = 0x0, me_value = 0x0}, {\n  me_hash = 6614918939584953775, me_key = '__package__', me_value = None}}}",
+    "proposal": "(gdb) p globals\n$1 = {'__builtins__': <module at remote 0x7ffff7fb1868>, '__name__':\n'__main__', 'ctypes': <module at remote 0x7ffff7f14360>, '__doc__': None,\n'__package__': None}\n\n(gdb) p *(PyDictObject*)globals\n$2 = {ob_refcnt = 3, ob_type = 0x3dbdf85820, ma_fill = 5, ma_used = 5,\nma_mask = 7, ma_table = 0x63d0f8, ma_lookup = 0x3dbdc7ea70\n<lookdict_string>, ma_smalltable = {{me_hash = 7065186196740147912,\nme_key = '__builtins__', me_value = <module at remote 0x7ffff7fb1868>},\n{me_hash = -368181376027291943, me_key = '__name__',\nme_value ='__main__'}, {me_hash = 0, me_key = 0x0, me_value = 0x0},\n{me_hash = 0, me_key = 0x0, me_value = 0x0},\n{me_hash = -9177857982131165996, me_key = 'ctypes',\nme_value = <module at remote 0x7ffff7f14360>},\n{me_hash = -8518757509529533123, me_key = '__doc__', me_value = None},\n{me_hash = 0, me_key = 0x0, me_value = 0x0}, {\n  me_hash = 6614918939584953775, me_key = '__package__', me_value = None}}}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:483248425cfbab563cd3a9c760a49b00:l:sv",
+    "source": "Note that the pretty-printers do not actually call ``repr()``. For basic types, they try to match its result closely.",
+    "previous": "Observera att pretty-printers faktiskt inte anropar ``repr()``. För grundläggande typer försöker de matcha dess resultat nära.",
+    "proposal": "Observera att de läsbara utskriftsrutinerna inte faktiskt anropar §§repr()§§. För grundläggande typer försöker de efterlikna dess resultat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:b6dbd09652603a498fc699040dcab966:l:sv",
+    "source": "An area that can be confusing is that the custom printer for some types look a lot like GDB's built-in printer for standard types.  For example, the pretty-printer for a Python ``int`` (:c:expr:`PyLongObject *`) gives a representation that is not distinguishable from one of a regular machine-level integer::",
+    "previous": "Ett område som kan vara förvirrande är att den anpassade skrivaren för vissa typer ser ut ungefär som GDB:s inbyggda skrivare för standardtyper.  Till exempel ger pretty-printern för en Python ``int`` (:c:expr:`PyLongObject *`) en representation som inte kan skiljas från en representation av ett vanligt heltal på maskinnivå::",
+    "proposal": "Ett område som kan vara förvirrande är att den anpassade skrivaren för vissa typer ser ut ungefär som GDB:s inbyggda skrivare för standardtyper.  Till exempel ger pretty-printern för en Python ``int`` (:c:expr:`PyLongObject *`) en representation som inte kan skiljas från en representation av ett vanligt heltal på maskinnivå::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:d56239c695aadc553d5b26343acd738f:l:sv",
+    "source": "(gdb) p some_machine_integer\n$3 = 42\n\n(gdb) p some_python_integer\n$4 = 42",
+    "previous": "(gdb) p some_machine_integer\n$3 = 42\n\n(gdb) p some_python_integer\n$4 = 42",
+    "proposal": "(gdb) p some_machine_integer\n$3 = 42\n\n(gdb) p some_python_integer\n$4 = 42",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:4ade1fabd90676f699ae452578a2049d:l:sv",
+    "source": "The internal structure can be revealed with a cast to :c:expr:`PyLongObject *`::",
+    "previous": "Den interna strukturen kan avslöjas med en cast till :c:expr:`PyLongObject *`::",
+    "proposal": "Den interna strukturen kan visas genom typomvandling till :c:expr:§PyLongObject *§::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:96af8a78a7233f4a6b0fbdefa11c80bd:l:sv",
+    "source": "(gdb) p *(PyLongObject*)some_python_integer\n$5 = {ob_base = {ob_base = {ob_refcnt = 8, ob_type = 0x3dad39f5e0}, ob_size = 1},\nob_digit = {42}}",
+    "previous": "(gdb) p *(PyLongObject*)some_python_integer\n$5 = {ob_base = {ob_base = {ob_refcnt = 8, ob_type = 0x3dad39f5e0}, ob_size = 1},\nob_digit = {42}}",
+    "proposal": "(gdb) p *(PyLongObject*)some_python_integer\n$5 = {ob_base = {ob_base = {ob_refcnt = 8, ob_type = 0x3dad39f5e0}, ob_size = 1},\nob_digit = {42}}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:da0678d4cf4b6456d351bf8adc63fe79:l:sv",
+    "source": "A similar confusion can arise with the ``str`` type, where the output looks a lot like gdb's built-in printer for ``char *``::",
+    "previous": "En liknande förvirring kan uppstå med typen ``str``, där utdata ser ut ungefär som gdb:s inbyggda skrivare för ``char *``::",
+    "proposal": "En liknande förväxling kan uppstå med typen §§str§§, vars utdata liknar GDB:s inbyggda utskrift för §§char *§§::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:3f762d86417b9dafd9a08bb13867fbca:l:sv",
+    "source": "(gdb) p ptr_to_python_str\n$6 = '__builtins__'",
+    "previous": "(gdb) p ptr_to_python_str\n$6 = '__builtins__'",
+    "proposal": "(gdb) p ptr_to_python_str\n$6 = '__builtins__'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:ea480aba1dcdd36976a686cda2b6e7d4:l:sv",
+    "source": "The pretty-printer for ``str`` instances defaults to using single-quotes (as does Python's ``repr`` for strings) whereas the standard printer for ``char *`` values uses double-quotes and contains a hexadecimal address::",
+    "previous": "Pretty-printer för ``str`` -instanser använder som standard enkla citattecken (precis som Pythons ``repr`` för strängar), medan standardprinter för ``char *`` -värden använder dubbla citattecken och innehåller en hexadecimal adress::",
+    "proposal": "Utskriftsrutinen för §§str§§-instanser använder som standard enkla citattecken, precis som Pythons §§repr§§ för strängar. Standardrutinen för §§char *§§-värden använder däremot dubbla citattecken och visar en hexadecimalt skriven adress::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:de7c03f8751b9c17434e73a9fd5e07b7:l:sv",
+    "source": "(gdb) p ptr_to_char_star\n$7 = 0x6d72c0 \"hello world\"",
+    "previous": "(gdb) p ptr_to_char_star\n$7 = 0x6d72c0 \"hello world\"",
+    "proposal": "(gdb) p ptr_to_char_star\n$7 = 0x6d72c0 \"hello world\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:a154c872095c9568afaa7e4eb6499db6:l:sv",
+    "source": "Again, the implementation details can be revealed with a cast to :c:expr:`PyUnicodeObject *`::",
+    "previous": "Återigen kan implementeringsdetaljerna avslöjas med en cast till :c:expr:`PyUnicodeObject *`::",
+    "proposal": "Återigen kan implementeringsdetaljerna avslöjas med en cast till :c:expr:`PyUnicodeObject *`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:abeee4a0acf2ad3fd35f828447e5a714:l:sv",
+    "source": "(gdb) p *(PyUnicodeObject*)$6\n$8 = {ob_base = {ob_refcnt = 33, ob_type = 0x3dad3a95a0}, length = 12,\nstr = 0x7ffff2128500, hash = 7065186196740147912, state = 1, defenc = 0x0}",
+    "previous": "(gdb) p *(PyUnicodeObject*)$6\n$8 = {ob_base = {ob_refcnt = 33, ob_type = 0x3dad3a95a0}, length = 12,\nstr = 0x7ffff2128500, hash = 7065186196740147912, state = 1, defenc = 0x0}",
+    "proposal": "(gdb) p *(PyUnicodeObject*)$6\n$8 = {ob_base = {ob_refcnt = 33, ob_type = 0x3dad3a95a0}, length = 12,\nstr = 0x7ffff2128500, hash = 7065186196740147912, state = 1, defenc = 0x0}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:9cd746543b4c4e5614d8db8f2c6bc44f:l:sv",
+    "source": "The extension adds a ``py-list`` command, which lists the Python source code (if any) for the current frame in the selected thread.  The current line is marked with a \">\"::",
+    "previous": "Tillägget lägger till kommandot ``py-list``, som listar Python-källkoden (om någon) för den aktuella bildrutan i den valda tråden.  Den aktuella raden markeras med ett \">\"::",
+    "proposal": "Tillägget lägger till kommandot §§py-list§§, som visar Python-källkoden, om sådan finns, för den aktuella stackramen i den valda tråden. Den aktuella raden markeras med ett ”>”::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:71241ac236f842fd9bd3b9ca76c23156:l:sv",
+    "source": "(gdb) py-list\n 901        if options.profile:\n 902            options.profile = False\n 903            profile_me()\n 904            return\n 905\n>906        u = UI()\n 907        if not u.quit:\n 908            try:\n 909                gtk.main()\n 910            except KeyboardInterrupt:\n 911                # properly quit on a keyboard interrupt...",
+    "previous": "(gdb) py-list\n 901        if options.profile:\n 902            options.profile = False\n 903            profile_me()\n 904            return\n 905\n>906        u = UI()\n 907        if not u.quit:\n 908            try:\n 909                gtk.main()\n 910            except KeyboardInterrupt:\n 911                # properly quit on a keyboard interrupt...",
+    "proposal": "(gdb) py-list\n 901        if options.profile:\n 902            options.profile = False\n 903            profile_me()\n 904            return\n 905\n>906        u = UI()\n 907        if not u.quit:\n 908            try:\n 909                gtk.main()\n 910            except KeyboardInterrupt:\n 911                # properly quit on a keyboard interrupt...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:a972e0ba560063259eec0e1afaed9b3a:l:sv",
+    "source": "Use ``py-list START`` to list at a different line number within the Python source, and ``py-list START,END`` to list a specific range of lines within the Python source.",
+    "previous": "Använd ``py-list START`` för att lista på ett annat radnummer i Python-källan och ``py-list START,END`` för att lista ett specifikt intervall av rader i Python-källan.",
+    "proposal": "Använd ``py-list START`` för att lista på ett annat radnummer i Python-källan och ``py-list START,END`` för att lista ett specifikt intervall av rader i Python-källan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:1a767c8a991f3944355408474047ecf3:l:sv",
+    "source": "``py-up`` and ``py-down``",
+    "previous": "``py-up`` and ``py-down``",
+    "proposal": "§§py-up§§ och §§py-down§§",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:6402da8016f2337095c5d41915c1e50d:l:sv",
+    "source": "The ``py-up`` and ``py-down`` commands are analogous to GDB's regular ``up`` and ``down`` commands, but try to move at the level of CPython frames, rather than C frames.",
+    "previous": "Kommandona ``py-up`` och ``py-down`` är analoga med GDB:s vanliga kommandon ``up`` och ``down``, men försöker röra sig på nivån för CPython-ramar, snarare än C-ramar.",
+    "proposal": "Kommandona ``py-up`` och ``py-down`` är analoga med GDB:s vanliga kommandon ``up`` och ``down``, men försöker röra sig på nivån för CPython-ramar, snarare än C-ramar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:9134a161771548db24f13a17c8ae68c9:l:sv",
+    "source": "GDB is not always able to read the relevant frame information, depending on the optimization level with which CPython was compiled. Internally, the commands look for C frames that are executing the default frame evaluation function (that is, the core bytecode interpreter loop within CPython) and look up the value of the related ``PyFrameObject *``.",
+    "previous": "GDB kan inte alltid läsa den relevanta raminformationen, beroende på optimeringsnivån som CPython kompilerades med. Internt letar kommandona efter C-ramar som kör standardfunktionen för ramutvärdering (det vill säga den centrala bytecode-tolkningsloopen i CPython) och letar upp värdet på det relaterade ``PyFrameObject *``.",
+    "proposal": "GDB kan inte alltid läsa den relevanta raminformationen, beroende på optimeringsnivån som CPython kompilerades med. Internt letar kommandona efter C-ramar som kör standardfunktionen för ramutvärdering (det vill säga den centrala bytecode-tolkningsloopen i CPython) och letar upp värdet på det relaterade ``PyFrameObject *``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:60ef546473d0a81e9abca33acad14843:l:sv",
+    "source": "They emit the frame number (at the C level) within the thread.",
+    "previous": "De sänder ut ramnumret (på C-nivå) inom tråden.",
+    "proposal": "De visar stackramens nummer på C-nivå inom tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:190dd653b8cc54d6976b0396c629563c:l:sv",
+    "source": "(gdb) py-up\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/\ngnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n(gdb) py-up\n#40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/\ngnome_sudoku/gnome_sudoku.py, line 22, in start_game(main=<module at remote 0xb771b7f4>)\n    main.start_game()\n(gdb) py-up\nUnable to find an older python frame",
+    "previous": "(gdb) py-up\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/\ngnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n(gdb) py-up\n#40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/\ngnome_sudoku/gnome_sudoku.py, line 22, in start_game(main=<module at remote 0xb771b7f4>)\n    main.start_game()\n(gdb) py-up\nUnable to find an older python frame",
+    "proposal": "(gdb) py-up\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/\ngnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n(gdb) py-up\n#40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/\ngnome_sudoku/gnome_sudoku.py, line 22, in start_game(main=<module at remote 0xb771b7f4>)\n    main.start_game()\n(gdb) py-up\nUnable to find an older python frame",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:3024fa3db67f3a4ad0281dbf9a0f3646:l:sv",
+    "source": "so we're at the top of the Python stack.",
+    "previous": "så vi är högst upp i Python-stacken.",
+    "proposal": "så vi är högst upp i Python-stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:2a8faa63e20165ef0bbe9d89316bf653:l:sv",
+    "source": "The frame numbers correspond to those displayed by GDB's standard ``backtrace`` command. The command skips C frames which are not executing Python code.",
+    "previous": "Ramnumren motsvarar de som visas av GDB:s standardkommando ``backtrace``. Kommandot hoppar över C-rutor som inte exekverar Python-kod.",
+    "proposal": "Ramnumren motsvarar de som visas av GDB:s standardkommando ``backtrace``. Kommandot hoppar över C-rutor som inte exekverar Python-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:c471213073bd523cd6ed25ec0759cda1:l:sv",
+    "source": "Going back down::",
+    "previous": "Går ner igen::",
+    "proposal": "Går ner igen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:1acc424e8e38bb4f8d4436edd249d990:l:sv",
+    "source": "(gdb) py-down\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/gnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n(gdb) py-down\n#34 (unable to read python frame information)\n(gdb) py-down\n#23 (unable to read python frame information)\n(gdb) py-down\n#19 (unable to read python frame information)\n(gdb) py-down\n#14 Frame 0x99262ac, for file /usr/lib/python2.6/site-packages/gnome_sudoku/game_selector.py, line 201, in run_swallowed_dialog (self=<NewOrSavedGameSelector(new_game_model=<gtk.ListStore at remote 0x98fab44>, puzzle=None, saved_games=[{'gsd.auto_fills': 0, 'tracking': {}, 'trackers': {}, 'notes': [], 'saved_at': 1270084485, 'game': '7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 0 0 0 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5\\n7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 1 8 3 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5', 'gsd.impossible_hints': 0, 'timer.__absolute_start_time__': <float at remote 0x984b474>, 'gsd.hints': 0, 'timer.active_time': <float at remote 0x984b494>, 'timer.total_time': <float at remote 0x984b464>}], dialog=<gtk.Dialog at remote 0x98faaa4>, saved_game_model=<gtk.ListStore at remote 0x98fad24>, sudoku_maker=<SudokuMaker(terminated=False, played=[], batch_siz...(truncated)\n            swallower.run_dialog(self.dialog)\n(gdb) py-down\n#11 Frame 0x9aead74, for file /usr/lib/python2.6/site-packages/gnome_sudoku/dialog_swallower.py, line 48, in run_dialog (self=<SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>, main_page=0) at remote 0x98fa6e4>, d=<gtk.Dialog at remote 0x98faaa4>)\n            gtk.main()\n(gdb) py-down\n#8 (unable to read python frame information)\n(gdb) py-down\nUnable to find a newer python frame",
+    "previous": "(gdb) py-down\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/gnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n(gdb) py-down\n#34 (unable to read python frame information)\n(gdb) py-down\n#23 (unable to read python frame information)\n(gdb) py-down\n#19 (unable to read python frame information)\n(gdb) py-down\n#14 Frame 0x99262ac, for file /usr/lib/python2.6/site-packages/gnome_sudoku/game_selector.py, line 201, in run_swallowed_dialog (self=<NewOrSavedGameSelector(new_game_model=<gtk.ListStore at remote 0x98fab44>, puzzle=None, saved_games=[{'gsd.auto_fills': 0, 'tracking': {}, 'trackers': {}, 'notes': [], 'saved_at': 1270084485, 'game': '7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 0 0 0 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5\\n7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 1 8 3 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5', 'gsd.impossible_hints': 0, 'timer.__absolute_start_time__': <float at remote 0x984b474>, 'gsd.hints': 0, 'timer.active_time': <float at remote 0x984b494>, 'timer.total_time': <float at remote 0x984b464>}], dialog=<gtk.Dialog at remote 0x98faaa4>, saved_game_model=<gtk.ListStore at remote 0x98fad24>, sudoku_maker=<SudokuMaker(terminated=False, played=[], batch_siz...(truncated)\n            swallower.run_dialog(self.dialog)\n(gdb) py-down\n#11 Frame 0x9aead74, for file /usr/lib/python2.6/site-packages/gnome_sudoku/dialog_swallower.py, line 48, in run_dialog (self=<SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>, main_page=0) at remote 0x98fa6e4>, d=<gtk.Dialog at remote 0x98faaa4>)\n            gtk.main()\n(gdb) py-down\n#8 (unable to read python frame information)\n(gdb) py-down\nUnable to find a newer python frame",
+    "proposal": "(gdb) py-down\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/gnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n(gdb) py-down\n#34 (unable to read python frame information)\n(gdb) py-down\n#23 (unable to read python frame information)\n(gdb) py-down\n#19 (unable to read python frame information)\n(gdb) py-down\n#14 Frame 0x99262ac, for file /usr/lib/python2.6/site-packages/gnome_sudoku/game_selector.py, line 201, in run_swallowed_dialog (self=<NewOrSavedGameSelector(new_game_model=<gtk.ListStore at remote 0x98fab44>, puzzle=None, saved_games=[{'gsd.auto_fills': 0, 'tracking': {}, 'trackers': {}, 'notes': [], 'saved_at': 1270084485, 'game': '7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 0 0 0 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5\\n7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 1 8 3 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5', 'gsd.impossible_hints': 0, 'timer.__absolute_start_time__': <float at remote 0x984b474>, 'gsd.hints': 0, 'timer.active_time': <float at remote 0x984b494>, 'timer.total_time': <float at remote 0x984b464>}], dialog=<gtk.Dialog at remote 0x98faaa4>, saved_game_model=<gtk.ListStore at remote 0x98fad24>, sudoku_maker=<SudokuMaker(terminated=False, played=[], batch_siz...(truncated)\n            swallower.run_dialog(self.dialog)\n(gdb) py-down\n#11 Frame 0x9aead74, for file /usr/lib/python2.6/site-packages/gnome_sudoku/dialog_swallower.py, line 48, in run_dialog (self=<SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>, main_page=0) at remote 0x98fa6e4>, d=<gtk.Dialog at remote 0x98faaa4>)\n            gtk.main()\n(gdb) py-down\n#8 (unable to read python frame information)\n(gdb) py-down\nUnable to find a newer python frame",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:dbdf76d89037f43e032ca1b685828c81:l:sv",
+    "source": "and we're at the bottom of the Python stack.",
+    "previous": "och vi är längst ner i Python-stacken.",
+    "proposal": "och vi är längst ner i Python-stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:ed8e406a4d9cf0bde78e86b871dd3630:l:sv",
+    "source": "Note that in Python 3.12 and newer, the same C stack frame can be used for multiple Python stack frames. This means that ``py-up`` and ``py-down`` may move multiple Python frames at once. For example::",
+    "previous": "Observera att i Python 3.12 och nyare kan samma C-stackram användas för flera Python-stackramar. Detta innebär att ``py-up`` och ``py-down`` kan flytta flera Python-ramar samtidigt. Till exempel::",
+    "proposal": "Observera att i Python 3.12 och nyare kan samma C-stackram användas för flera Python-stackramar. Detta innebär att ``py-up`` och ``py-down`` kan flytta flera Python-ramar samtidigt. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:5aa23441557d679b331e9639b8bc972e:l:sv",
+    "source": "(gdb) py-up\n#6 Frame 0x7ffff7fb62b0, for file /tmp/rec.py, line 5, in recursive_function (n=0)\n   time.sleep(5)\n#6 Frame 0x7ffff7fb6240, for file /tmp/rec.py, line 7, in recursive_function (n=1)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb61d0, for file /tmp/rec.py, line 7, in recursive_function (n=2)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6160, for file /tmp/rec.py, line 7, in recursive_function (n=3)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb60f0, for file /tmp/rec.py, line 7, in recursive_function (n=4)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6080, for file /tmp/rec.py, line 7, in recursive_function (n=5)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6020, for file /tmp/rec.py, line 9, in <module> ()\n   recursive_function(5)\n(gdb) py-up\nUnable to find an older python frame",
+    "previous": "(gdb) py-up\n#6 Frame 0x7ffff7fb62b0, for file /tmp/rec.py, line 5, in recursive_function (n=0)\n   time.sleep(5)\n#6 Frame 0x7ffff7fb6240, for file /tmp/rec.py, line 7, in recursive_function (n=1)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb61d0, for file /tmp/rec.py, line 7, in recursive_function (n=2)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6160, for file /tmp/rec.py, line 7, in recursive_function (n=3)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb60f0, for file /tmp/rec.py, line 7, in recursive_function (n=4)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6080, for file /tmp/rec.py, line 7, in recursive_function (n=5)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6020, for file /tmp/rec.py, line 9, in <module> ()\n   recursive_function(5)\n(gdb) py-up\nUnable to find an older python frame",
+    "proposal": "(gdb) py-up\n#6 Frame 0x7ffff7fb62b0, for file /tmp/rec.py, line 5, in recursive_function (n=0)\n   time.sleep(5)\n#6 Frame 0x7ffff7fb6240, for file /tmp/rec.py, line 7, in recursive_function (n=1)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb61d0, for file /tmp/rec.py, line 7, in recursive_function (n=2)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6160, for file /tmp/rec.py, line 7, in recursive_function (n=3)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb60f0, for file /tmp/rec.py, line 7, in recursive_function (n=4)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6080, for file /tmp/rec.py, line 7, in recursive_function (n=5)\n   recursive_function(n-1)\n#6 Frame 0x7ffff7fb6020, for file /tmp/rec.py, line 9, in <module> ()\n   recursive_function(5)\n(gdb) py-up\nUnable to find an older python frame",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:a5ad163de0c6e8f3c6ae0d174fd0312d:l:sv",
+    "source": "The ``py-bt`` command attempts to display a Python-level backtrace of the current thread.",
+    "previous": "Kommandot ``py-bt`` försöker visa en bakåtspårning på Python-nivå av den aktuella tråden.",
+    "proposal": "Kommandot ``py-bt`` försöker visa en bakåtspårning på Python-nivå av den aktuella tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:fa50f9b5d6ddf1f14c23a3310e597991:l:sv",
+    "source": "(gdb) py-bt\n#8 (unable to read python frame information)\n#11 Frame 0x9aead74, for file /usr/lib/python2.6/site-packages/gnome_sudoku/dialog_swallower.py, line 48, in run_dialog (self=<SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>, main_page=0) at remote 0x98fa6e4>, d=<gtk.Dialog at remote 0x98faaa4>)\n            gtk.main()\n#14 Frame 0x99262ac, for file /usr/lib/python2.6/site-packages/gnome_sudoku/game_selector.py, line 201, in run_swallowed_dialog (self=<NewOrSavedGameSelector(new_game_model=<gtk.ListStore at remote 0x98fab44>, puzzle=None, saved_games=[{'gsd.auto_fills': 0, 'tracking': {}, 'trackers': {}, 'notes': [], 'saved_at': 1270084485, 'game': '7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 0 0 0 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5\\n7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 1 8 3 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5', 'gsd.impossible_hints': 0, 'timer.__absolute_start_time__': <float at remote 0x984b474>, 'gsd.hints': 0, 'timer.active_time': <float at remote 0x984b494>, 'timer.total_time': <float at remote 0x984b464>}], dialog=<gtk.Dialog at remote 0x98faaa4>, saved_game_model=<gtk.ListStore at remote 0x98fad24>, sudoku_maker=<SudokuMaker(terminated=False, played=[], batch_siz...(truncated)\n            swallower.run_dialog(self.dialog)\n#19 (unable to read python frame information)\n#23 (unable to read python frame information)\n#34 (unable to read python frame information)\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/gnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n#40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/gnome_sudoku/gnome_sudoku.py, line 22, in start_game (main=<module at remote 0xb771b7f4>)\n    main.start_game()",
+    "previous": "(gdb) py-bt\n#8 (unable to read python frame information)\n#11 Frame 0x9aead74, for file /usr/lib/python2.6/site-packages/gnome_sudoku/dialog_swallower.py, line 48, in run_dialog (self=<SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>, main_page=0) at remote 0x98fa6e4>, d=<gtk.Dialog at remote 0x98faaa4>)\n            gtk.main()\n#14 Frame 0x99262ac, for file /usr/lib/python2.6/site-packages/gnome_sudoku/game_selector.py, line 201, in run_swallowed_dialog (self=<NewOrSavedGameSelector(new_game_model=<gtk.ListStore at remote 0x98fab44>, puzzle=None, saved_games=[{'gsd.auto_fills': 0, 'tracking': {}, 'trackers': {}, 'notes': [], 'saved_at': 1270084485, 'game': '7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 0 0 0 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5\\n7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 1 8 3 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5', 'gsd.impossible_hints': 0, 'timer.__absolute_start_time__': <float at remote 0x984b474>, 'gsd.hints': 0, 'timer.active_time': <float at remote 0x984b494>, 'timer.total_time': <float at remote 0x984b464>}], dialog=<gtk.Dialog at remote 0x98faaa4>, saved_game_model=<gtk.ListStore at remote 0x98fad24>, sudoku_maker=<SudokuMaker(terminated=False, played=[], batch_siz...(truncated)\n            swallower.run_dialog(self.dialog)\n#19 (unable to read python frame information)\n#23 (unable to read python frame information)\n#34 (unable to read python frame information)\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/gnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n#40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/gnome_sudoku/gnome_sudoku.py, line 22, in start_game (main=<module at remote 0xb771b7f4>)\n    main.start_game()",
+    "proposal": "(gdb) py-bt\n#8 (unable to read python frame information)\n#11 Frame 0x9aead74, for file /usr/lib/python2.6/site-packages/gnome_sudoku/dialog_swallower.py, line 48, in run_dialog (self=<SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>, main_page=0) at remote 0x98fa6e4>, d=<gtk.Dialog at remote 0x98faaa4>)\n            gtk.main()\n#14 Frame 0x99262ac, for file /usr/lib/python2.6/site-packages/gnome_sudoku/game_selector.py, line 201, in run_swallowed_dialog (self=<NewOrSavedGameSelector(new_game_model=<gtk.ListStore at remote 0x98fab44>, puzzle=None, saved_games=[{'gsd.auto_fills': 0, 'tracking': {}, 'trackers': {}, 'notes': [], 'saved_at': 1270084485, 'game': '7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 0 0 0 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5\\n7 8 0 0 0 0 0 5 6 0 0 9 0 8 0 1 0 0 0 4 6 0 0 0 0 7 0 6 5 1 8 3 4 7 9 2 0 0 0 9 0 1 0 0 0 3 9 7 6 0 0 0 1 8 0 6 0 0 0 0 2 8 0 0 0 5 0 4 0 6 0 0 2 1 0 0 0 0 0 4 5', 'gsd.impossible_hints': 0, 'timer.__absolute_start_time__': <float at remote 0x984b474>, 'gsd.hints': 0, 'timer.active_time': <float at remote 0x984b494>, 'timer.total_time': <float at remote 0x984b464>}], dialog=<gtk.Dialog at remote 0x98faaa4>, saved_game_model=<gtk.ListStore at remote 0x98fad24>, sudoku_maker=<SudokuMaker(terminated=False, played=[], batch_siz...(truncated)\n            swallower.run_dialog(self.dialog)\n#19 (unable to read python frame information)\n#23 (unable to read python frame information)\n#34 (unable to read python frame information)\n#37 Frame 0x9420b04, for file /usr/lib/python2.6/site-packages/gnome_sudoku/main.py, line 906, in start_game ()\n    u = UI()\n#40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/gnome_sudoku/gnome_sudoku.py, line 22, in start_game (main=<module at remote 0xb771b7f4>)\n    main.start_game()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:5a0037382cb064d1008141ce1b3e6313:l:sv",
+    "source": "The frame numbers correspond to those displayed by GDB's standard ``backtrace`` command.",
+    "previous": "Ramnumren motsvarar de som visas med GDB:s standardkommando ``backtrace``.",
+    "proposal": "Ramnumren motsvarar de som visas med GDB:s standardkommando ``backtrace``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:f19fd1aeaaf6dbc1fb5160e2a20ec2fe:l:sv",
+    "source": "The ``py-print`` command looks up a Python name and tries to print it. It looks in locals within the current thread, then globals, then finally builtins::",
+    "previous": "Kommandot ``py-print`` letar upp ett Python-namn och försöker skriva ut det. Det letar i lokala filer i den aktuella tråden, sedan i globala filer och slutligen i builtins::",
+    "proposal": "Kommandot §§py-print§§ slår upp ett Python-namn och försöker skriva ut det. Det söker först bland lokala namn i den aktuella tråden, sedan bland globala namn och slutligen bland inbyggda namn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:f9bcee826a1c9bbff727874e21b30970:l:sv",
+    "source": "(gdb) py-print self\nlocal 'self' = <SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>,\nmain_page=0) at remote 0x98fa6e4>\n(gdb) py-print __name__\nglobal '__name__' = 'gnome_sudoku.dialog_swallower'\n(gdb) py-print len\nbuiltin 'len' = <built-in function len>\n(gdb) py-print scarlet_pimpernel\n'scarlet_pimpernel' not found",
+    "previous": "(gdb) py-print self\nlocal 'self' = <SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>,\nmain_page=0) at remote 0x98fa6e4>\n(gdb) py-print __name__\nglobal '__name__' = 'gnome_sudoku.dialog_swallower'\n(gdb) py-print len\nbuiltin 'len' = <built-in function len>\n(gdb) py-print scarlet_pimpernel\n'scarlet_pimpernel' not found",
+    "proposal": "(gdb) py-print self\nlocal 'self' = <SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>,\nmain_page=0) at remote 0x98fa6e4>\n(gdb) py-print __name__\nglobal '__name__' = 'gnome_sudoku.dialog_swallower'\n(gdb) py-print len\nbuiltin 'len' = <built-in function len>\n(gdb) py-print scarlet_pimpernel\n'scarlet_pimpernel' not found",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:a72b9839af3f450120677eab24606559:l:sv",
+    "source": "If the current C frame corresponds to multiple Python frames, ``py-print`` only considers the first one.",
+    "previous": "Om den aktuella C-rutan motsvarar flera Python-rutor, tar ``py-print`` bara hänsyn till den första.",
+    "proposal": "Om den aktuella C-stackramen motsvarar flera Python-stackramar tar §§py-print§§ bara hänsyn till den första.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:3fd696a9f8ff90cf232f187e5892c657:l:sv",
+    "source": "The ``py-locals`` command looks up all Python locals within the current Python frame in the selected thread, and prints their representations::",
+    "previous": "Kommandot ``py-locals`` letar upp alla Python-locals inom den aktuella Python-rutan i den valda tråden och skriver ut deras representationer::",
+    "proposal": "Kommandot §§py-locals§§ slår upp alla lokala Python-namn i den aktuella Python-stackramen i den valda tråden och skriver ut deras representationer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:d9711d4909f6347332fa2dc791ff0658:l:sv",
+    "source": "(gdb) py-locals\nself = <SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>,\nmain_page=0) at remote 0x98fa6e4>\nd = <gtk.Dialog at remote 0x98faaa4>",
+    "previous": "(gdb) py-locals\nself = <SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>,\nmain_page=0) at remote 0x98fa6e4>\nd = <gtk.Dialog at remote 0x98faaa4>",
+    "proposal": "(gdb) py-locals\nself = <SwappableArea(running=<gtk.Dialog at remote 0x98faaa4>,\nmain_page=0) at remote 0x98fa6e4>\nd = <gtk.Dialog at remote 0x98faaa4>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:217b4ee8a233f046876b92f3c82547bd:l:sv",
+    "source": "If the current C frame corresponds to multiple Python frames, locals from all of them will be shown::",
+    "previous": "Om den aktuella C-rutan motsvarar flera Python-rutor visas lokaldelar från dem alla::",
+    "proposal": "Om den aktuella C-stackramen motsvarar flera Python-stackramar visas lokala namn från dem alla::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:9a25904e41a761398274da0e045d4121:l:sv",
+    "source": "(gdb) py-locals\nLocals for recursive_function\nn = 0\nLocals for recursive_function\nn = 1\nLocals for recursive_function\nn = 2\nLocals for recursive_function\nn = 3\nLocals for recursive_function\nn = 4\nLocals for recursive_function\nn = 5\nLocals for <module>",
+    "previous": "(gdb) py-locals\nLocals for recursive_function\nn = 0\nLocals for recursive_function\nn = 1\nLocals for recursive_function\nn = 2\nLocals for recursive_function\nn = 3\nLocals for recursive_function\nn = 4\nLocals for recursive_function\nn = 5\nLocals for <module>",
+    "proposal": "(gdb) py-locals\nLocals for recursive_function\nn = 0\nLocals for recursive_function\nn = 1\nLocals for recursive_function\nn = 2\nLocals for recursive_function\nn = 3\nLocals for recursive_function\nn = 4\nLocals for recursive_function\nn = 5\nLocals for <module>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--gdb_helpers:s:1fc6c95c57b294cbff1f7503c30a3b46:l:sv",
+    "source": "Use with GDB commands",
+    "previous": "Använd med GDB-kommandon",
+    "proposal": "Använd med GDB-kommandon",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

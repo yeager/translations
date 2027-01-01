@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:406b7d0ece9dc5338028661d276f757b:l:sv",
+    "source": "CPython must then be :option:`configured with the --with-dtrace option <--with-dtrace>`:",
+    "previous": "CPython måste då :option:`konfigureras med alternativet --with-dtrace <--with-dtrace>`:",
+    "proposal": "CPython måste sedan :option:`konfigureras med alternativet --with-dtrace <--with-dtrace>`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:de3058d7b6e301ddf16261f3831b90f1:l:sv",
+    "source": "checking for --with-dtrace... yes",
+    "previous": "checking for --with-dtrace... yes",
+    "proposal": "checking for --with-dtrace... yes",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:5c226f4faf38b2cf5ddeab8a6f53c180:l:sv",
+    "source": "On macOS, you can list available DTrace probes by running a Python process in the background and listing all probes made available by the Python provider::",
+    "previous": "På macOS kan du lista tillgängliga DTrace-prober genom att köra en Python-process i bakgrunden och lista alla prober som görs tillgängliga av Python-providern::",
+    "proposal": "På macOS kan du lista tillgängliga DTrace-prober genom att köra en Python-process i bakgrunden och lista alla prober som Python tillhandahåller::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:c7ef70b86e7ed8a2b432e6941f39ed52:l:sv",
+    "source": "$ python3.6 -q &\n$ sudo dtrace -l -P python$!  # or: dtrace -l -m python3.6\n\n   ID   PROVIDER            MODULE                          FUNCTION NAME\n29564 python18035        python3.6          _PyEval_EvalFrameDefault function-entry\n29565 python18035        python3.6             dtrace_function_entry function-entry\n29566 python18035        python3.6          _PyEval_EvalFrameDefault function-return\n29567 python18035        python3.6            dtrace_function_return function-return\n29568 python18035        python3.6                           collect gc-done\n29569 python18035        python3.6                           collect gc-start\n29570 python18035        python3.6          _PyEval_EvalFrameDefault line\n29571 python18035        python3.6                 maybe_dtrace_line line",
+    "previous": "$ python3.6 -q &\n$ sudo dtrace -l -P python$!  # or: dtrace -l -m python3.6\n\n   ID   PROVIDER            MODULE                          FUNCTION NAME\n29564 python18035        python3.6          _PyEval_EvalFrameDefault function-entry\n29565 python18035        python3.6             dtrace_function_entry function-entry\n29566 python18035        python3.6          _PyEval_EvalFrameDefault function-return\n29567 python18035        python3.6            dtrace_function_return function-return\n29568 python18035        python3.6                           collect gc-done\n29569 python18035        python3.6                           collect gc-start\n29570 python18035        python3.6          _PyEval_EvalFrameDefault line\n29571 python18035        python3.6                 maybe_dtrace_line line",
+    "proposal": "$ python3.6 -q &\n$ sudo dtrace -l -P python$!  # or: dtrace -l -m python3.6\n\n   ID   PROVIDER            MODULE                          FUNCTION NAME\n29564 python18035        python3.6          _PyEval_EvalFrameDefault function-entry\n29565 python18035        python3.6             dtrace_function_entry function-entry\n29566 python18035        python3.6          _PyEval_EvalFrameDefault function-return\n29567 python18035        python3.6            dtrace_function_return function-return\n29568 python18035        python3.6                           collect gc-done\n29569 python18035        python3.6                           collect gc-start\n29570 python18035        python3.6          _PyEval_EvalFrameDefault line\n29571 python18035        python3.6                 maybe_dtrace_line line",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:b5f74aa7e6215d33b93b73d4f8a18e7a:l:sv",
+    "source": "On Linux, you can verify if the SystemTap static markers are present in the built binary by seeing if it contains a \".note.stapsdt\" section.",
+    "previous": "På Linux kan du kontrollera om de statiska SystemTap-markörerna finns i den inbyggda binärfilen genom att se om den innehåller ett avsnitt \".note.stapsdt\".",
+    "proposal": "På Linux kan du kontrollera om de statiska SystemTap-markörerna finns i den inbyggda binärfilen genom att se om den innehåller ett avsnitt \".note.stapsdt\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:bf433cdcc48731b3eb24eb3be585772a:l:sv",
+    "source": "$ readelf -S ./python | grep .note.stapsdt\n[30] .note.stapsdt        NOTE         0000000000000000 00308d78",
+    "previous": "$ readelf -S ./python | grep .note.stapsdt\n[30] .note.stapsdt        NOTE         0000000000000000 00308d78",
+    "proposal": "$ readelf -S ./python | grep .note.stapsdt\n[30] .note.stapsdt        NOTE         0000000000000000 00308d78",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:50a622a9f32691c63561ff2a13ddbcc0:l:sv",
+    "source": "If you've built Python as a shared library (with the :option:`--enable-shared` configure option), you need to look instead within the shared library.  For example::",
+    "previous": "Om du har byggt Python som ett delat bibliotek (med konfigurationsalternativet :option:`\\--enable-shared`) måste du istället leta inom det delade biblioteket.  Till exempel::",
+    "proposal": "Om du har byggt Python som ett delat bibliotek (med konfigurationsalternativet :option:`\\--enable-shared`) måste du istället leta inom det delade biblioteket.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:89e7599076b3b40595b4a6824b674c5a:l:sv",
+    "source": "$ readelf -S libpython3.3dm.so.1.0 | grep .note.stapsdt\n[29] .note.stapsdt        NOTE         0000000000000000 00365b68",
+    "previous": "$ readelf -S libpython3.3dm.so.1.0 | grep .note.stapsdt\n[29] .note.stapsdt        NOTE         0000000000000000 00365b68",
+    "proposal": "$ readelf -S libpython3.3dm.so.1.0 | grep .note.stapsdt\n[29] .note.stapsdt        NOTE         0000000000000000 00365b68",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:5e9a6c48cc436df90c550928af1b43db:l:sv",
+    "source": "Sufficiently modern readelf can print the metadata::",
+    "previous": "Tillräckligt modern readelf kan skriva ut metadata::",
+    "proposal": "Tillräckligt modern readelf kan skriva ut metadata::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:54c3922ac710ae54abeabdca4e193cf1:l:sv",
+    "source": "$ readelf -n ./python\n\nDisplaying notes found at file offset 0x00000254 with length 0x00000020:\n    Owner                 Data size          Description\n    GNU                  0x00000010          NT_GNU_ABI_TAG (ABI version tag)\n        OS: Linux, ABI: 2.6.32\n\nDisplaying notes found at file offset 0x00000274 with length 0x00000024:\n    Owner                 Data size          Description\n    GNU                  0x00000014          NT_GNU_BUILD_ID (unique build ID bitstring)\n        Build ID: df924a2b08a7e89f6e11251d4602022977af2670\n\nDisplaying notes found at file offset 0x002d6c30 with length 0x00000144:\n    Owner                 Data size          Description\n    stapsdt              0x00000031          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: gc__start\n        Location: 0x00000000004371c3, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bf6\n        Arguments: -4@%ebx\n    stapsdt              0x00000030          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: gc__done\n        Location: 0x00000000004374e1, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bf8\n        Arguments: -8@%rax\n    stapsdt              0x00000045          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: function__entry\n        Location: 0x000000000053db6c, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6be8\n        Arguments: 8@%rbp 8@%r12 -4@%eax\n    stapsdt              0x00000046          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: function__return\n        Location: 0x000000000053dba8, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bea\n        Arguments: 8@%rbp 8@%r12 -4@%eax",
+    "previous": "$ readelf -n ./python\n\nDisplaying notes found at file offset 0x00000254 with length 0x00000020:\n    Owner                 Data size          Description\n    GNU                  0x00000010          NT_GNU_ABI_TAG (ABI version tag)\n        OS: Linux, ABI: 2.6.32\n\nDisplaying notes found at file offset 0x00000274 with length 0x00000024:\n    Owner                 Data size          Description\n    GNU                  0x00000014          NT_GNU_BUILD_ID (unique build ID bitstring)\n        Build ID: df924a2b08a7e89f6e11251d4602022977af2670\n\nDisplaying notes found at file offset 0x002d6c30 with length 0x00000144:\n    Owner                 Data size          Description\n    stapsdt              0x00000031          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: gc__start\n        Location: 0x00000000004371c3, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bf6\n        Arguments: -4@%ebx\n    stapsdt              0x00000030          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: gc__done\n        Location: 0x00000000004374e1, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bf8\n        Arguments: -8@%rax\n    stapsdt              0x00000045          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: function__entry\n        Location: 0x000000000053db6c, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6be8\n        Arguments: 8@%rbp 8@%r12 -4@%eax\n    stapsdt              0x00000046          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: function__return\n        Location: 0x000000000053dba8, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bea\n        Arguments: 8@%rbp 8@%r12 -4@%eax",
+    "proposal": "$ readelf -n ./python\n\nDisplaying notes found at file offset 0x00000254 with length 0x00000020:\n    Owner                 Data size          Description\n    GNU                  0x00000010          NT_GNU_ABI_TAG (ABI version tag)\n        OS: Linux, ABI: 2.6.32\n\nDisplaying notes found at file offset 0x00000274 with length 0x00000024:\n    Owner                 Data size          Description\n    GNU                  0x00000014          NT_GNU_BUILD_ID (unique build ID bitstring)\n        Build ID: df924a2b08a7e89f6e11251d4602022977af2670\n\nDisplaying notes found at file offset 0x002d6c30 with length 0x00000144:\n    Owner                 Data size          Description\n    stapsdt              0x00000031          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: gc__start\n        Location: 0x00000000004371c3, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bf6\n        Arguments: -4@%ebx\n    stapsdt              0x00000030          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: gc__done\n        Location: 0x00000000004374e1, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bf8\n        Arguments: -8@%rax\n    stapsdt              0x00000045          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: function__entry\n        Location: 0x000000000053db6c, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6be8\n        Arguments: 8@%rbp 8@%r12 -4@%eax\n    stapsdt              0x00000046          NT_STAPSDT (SystemTap probe descriptors)\n        Provider: python\n        Name: function__return\n        Location: 0x000000000053dba8, Base: 0x0000000000630ce2, Semaphore: 0x00000000008d6bea\n        Arguments: 8@%rbp 8@%r12 -4@%eax",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:caf599bdd3b93da9930525d0517825fe:l:sv",
+    "source": "The above metadata contains information for SystemTap describing how it can patch strategically placed machine code instructions to enable the tracing hooks used by a SystemTap script.",
+    "previous": "Ovanstående metadata innehåller information för SystemTap som beskriver hur det kan patcha strategiskt placerade maskinkodinstruktioner för att aktivera de spårningskrokar som används av ett SystemTap-skript.",
+    "proposal": "Ovanstående metadata innehåller information för SystemTap som beskriver hur det kan patcha strategiskt placerade maskinkodinstruktioner för att aktivera de spårningskrokar som används av ett SystemTap-skript.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:63024827fe422bc1213294c574f9c859:l:sv",
+    "source": "Static DTrace probes",
+    "previous": "Statiska DTrace-prober",
+    "proposal": "Statiska DTrace-prober",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:71380de3cf63edf3129e94898e2e1a0a:l:sv",
+    "source": "The following example DTrace script can be used to show the call/return hierarchy of a Python script, only tracing within the invocation of a function called \"start\". In other words, import-time function invocations are not going to be listed:",
+    "previous": "Följande exempel på DTrace-skript kan användas för att visa anrops-/returhierarkin i ett Python-skript, med spårning endast inom anropet av en funktion som heter \"start\". Med andra ord kommer inte anrop av importfunktioner att listas:",
+    "proposal": "Följande exempel på ett DTrace-skript visar hierarkin av anrop och returer i ett Python-skript genom att bara spåra körningen inom ett anrop till en funktion som heter ”start”. Funktioner som anropas vid import tas alltså inte med:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:f5e12a07edc350d6dbfa8b16b7235dec:l:sv",
+    "source": "self int indent;\n\npython$target:::function-entry\n/copyinstr(arg1) == \"start\"/\n{\n        self->trace = 1;\n}\n\npython$target:::function-entry\n/self->trace/\n{\n        printf(\"%d\\t%*s:\", timestamp, 15, probename);\n        printf(\"%*s\", self->indent, \"\");\n        printf(\"%s:%s:%d\\n\", basename(copyinstr(arg0)), copyinstr(arg1), arg2);\n        self->indent++;\n}\n\npython$target:::function-return\n/self->trace/\n{\n        self->indent--;\n        printf(\"%d\\t%*s:\", timestamp, 15, probename);\n        printf(\"%*s\", self->indent, \"\");\n        printf(\"%s:%s:%d\\n\", basename(copyinstr(arg0)), copyinstr(arg1), arg2);\n}\n\npython$target:::function-return\n/copyinstr(arg1) == \"start\"/\n{\n        self->trace = 0;\n}",
+    "previous": "self int indent;\n\npython$target:::function-entry\n/copyinstr(arg1) == \"start\"/\n{\n        self->trace = 1;\n}\n\npython$target:::function-entry\n/self->trace/\n{\n        printf(\"%d\\t%*s:\", timestamp, 15, probename);\n        printf(\"%*s\", self->indent, \"\");\n        printf(\"%s:%s:%d\\n\", basename(copyinstr(arg0)), copyinstr(arg1), arg2);\n        self->indent++;\n}\n\npython$target:::function-return\n/self->trace/\n{\n        self->indent--;\n        printf(\"%d\\t%*s:\", timestamp, 15, probename);\n        printf(\"%*s\", self->indent, \"\");\n        printf(\"%s:%s:%d\\n\", basename(copyinstr(arg0)), copyinstr(arg1), arg2);\n}\n\npython$target:::function-return\n/copyinstr(arg1) == \"start\"/\n{\n        self->trace = 0;\n}",
+    "proposal": "self int indent;\n\npython$target:::function-entry\n/copyinstr(arg1) == \"start\"/\n{\n        self->trace = 1;\n}\n\npython$target:::function-entry\n/self->trace/\n{\n        printf(\"%d\\t%*s:\", timestamp, 15, probename);\n        printf(\"%*s\", self->indent, \"\");\n        printf(\"%s:%s:%d\\n\", basename(copyinstr(arg0)), copyinstr(arg1), arg2);\n        self->indent++;\n}\n\npython$target:::function-return\n/self->trace/\n{\n        self->indent--;\n        printf(\"%d\\t%*s:\", timestamp, 15, probename);\n        printf(\"%*s\", self->indent, \"\");\n        printf(\"%s:%s:%d\\n\", basename(copyinstr(arg0)), copyinstr(arg1), arg2);\n}\n\npython$target:::function-return\n/copyinstr(arg1) == \"start\"/\n{\n        self->trace = 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:d1631cf712723fba8eb3ed6431a8de14:l:sv",
+    "source": "It can be invoked like this::",
+    "previous": "Den kan anropas på följande sätt::",
+    "proposal": "Den kan anropas på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:b7d81ad2eb576f04d037300652235d91:l:sv",
+    "source": "$ sudo dtrace -q -s call_stack.d -c \"python3.6 script.py\"",
+    "previous": "$ sudo dtrace -q -s call_stack.d -c \"python3.6 script.py\"",
+    "proposal": "$ sudo dtrace -q -s call_stack.d -c \"python3.6 script.py\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:19b04670fa9a63717c9d60393360b38d:l:sv",
+    "source": "The output looks like this:",
+    "previous": "Utmatningen ser ut så här:",
+    "proposal": "Utmatningen ser ut så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:4953281c1c23dad479ada7d9c6badd0d:l:sv",
+    "source": "156641360502280  function-entry:call_stack.py:start:23\n156641360518804  function-entry: call_stack.py:function_1:1\n156641360532797  function-entry:  call_stack.py:function_3:9\n156641360546807 function-return:  call_stack.py:function_3:10\n156641360563367 function-return: call_stack.py:function_1:2\n156641360578365  function-entry: call_stack.py:function_2:5\n156641360591757  function-entry:  call_stack.py:function_1:1\n156641360605556  function-entry:   call_stack.py:function_3:9\n156641360617482 function-return:   call_stack.py:function_3:10\n156641360629814 function-return:  call_stack.py:function_1:2\n156641360642285 function-return: call_stack.py:function_2:6\n156641360656770  function-entry: call_stack.py:function_3:9\n156641360669707 function-return: call_stack.py:function_3:10\n156641360687853  function-entry: call_stack.py:function_4:13\n156641360700719 function-return: call_stack.py:function_4:14\n156641360719640  function-entry: call_stack.py:function_5:18\n156641360732567 function-return: call_stack.py:function_5:21\n156641360747370 function-return:call_stack.py:start:28",
+    "previous": "156641360502280  function-entry:call_stack.py:start:23\n156641360518804  function-entry: call_stack.py:function_1:1\n156641360532797  function-entry:  call_stack.py:function_3:9\n156641360546807 function-return:  call_stack.py:function_3:10\n156641360563367 function-return: call_stack.py:function_1:2\n156641360578365  function-entry: call_stack.py:function_2:5\n156641360591757  function-entry:  call_stack.py:function_1:1\n156641360605556  function-entry:   call_stack.py:function_3:9\n156641360617482 function-return:   call_stack.py:function_3:10\n156641360629814 function-return:  call_stack.py:function_1:2\n156641360642285 function-return: call_stack.py:function_2:6\n156641360656770  function-entry: call_stack.py:function_3:9\n156641360669707 function-return: call_stack.py:function_3:10\n156641360687853  function-entry: call_stack.py:function_4:13\n156641360700719 function-return: call_stack.py:function_4:14\n156641360719640  function-entry: call_stack.py:function_5:18\n156641360732567 function-return: call_stack.py:function_5:21\n156641360747370 function-return:call_stack.py:start:28",
+    "proposal": "156641360502280  function-entry:call_stack.py:start:23\n156641360518804  function-entry: call_stack.py:function_1:1\n156641360532797  function-entry:  call_stack.py:function_3:9\n156641360546807 function-return:  call_stack.py:function_3:10\n156641360563367 function-return: call_stack.py:function_1:2\n156641360578365  function-entry: call_stack.py:function_2:5\n156641360591757  function-entry:  call_stack.py:function_1:1\n156641360605556  function-entry:   call_stack.py:function_3:9\n156641360617482 function-return:   call_stack.py:function_3:10\n156641360629814 function-return:  call_stack.py:function_1:2\n156641360642285 function-return: call_stack.py:function_2:6\n156641360656770  function-entry: call_stack.py:function_3:9\n156641360669707 function-return: call_stack.py:function_3:10\n156641360687853  function-entry: call_stack.py:function_4:13\n156641360700719 function-return: call_stack.py:function_4:14\n156641360719640  function-entry: call_stack.py:function_5:18\n156641360732567 function-return: call_stack.py:function_5:21\n156641360747370 function-return:call_stack.py:start:28",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:dd607dc03f8b4a3e04a8778382e495ea:l:sv",
+    "source": "Static SystemTap markers",
+    "previous": "Statiskt systemTap-markörer",
+    "proposal": "Statiska SystemTap-markörer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:770c291cc5eeb445d6105bf8e4d9c717:l:sv",
+    "source": "The low-level way to use the SystemTap integration is to use the static markers directly.  This requires you to explicitly state the binary file containing them.",
+    "previous": "Lågnivåmetoden för att använda SystemTap-integrationen är att använda de statiska markörerna direkt.  Detta kräver att du uttryckligen anger den binära fil som innehåller dem.",
+    "proposal": "Lågnivåmetoden för att använda SystemTap-integrationen är att använda de statiska markörerna direkt.  Detta kräver att du uttryckligen anger den binära fil som innehåller dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:4374776c2247f1ea92932b7ec03129e4:l:sv",
+    "source": "For example, this SystemTap script can be used to show the call/return hierarchy of a Python script:",
+    "previous": "Detta SystemTap-skript kan t.ex. användas för att visa Call/Return-hierarkin i ett Python-skript:",
+    "proposal": "Det här SystemTap-skriptet visar till exempel hierarkin av anrop och returer i ett Python-skript:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:817fdbde8b4d9e013b4d0fbd83a3d049:l:sv",
+    "source": "probe process(\"python\").mark(\"function__entry\") {\n     filename = user_string($arg1);\n     funcname = user_string($arg2);\n     lineno = $arg3;\n\n     printf(\"%s => %s in %s:%d\\\\n\",\n            thread_indent(1), funcname, filename, lineno);\n}\n\nprobe process(\"python\").mark(\"function__return\") {\n    filename = user_string($arg1);\n    funcname = user_string($arg2);\n    lineno = $arg3;\n\n    printf(\"%s <= %s in %s:%d\\\\n\",\n           thread_indent(-1), funcname, filename, lineno);\n}",
+    "previous": "probe process(\"python\").mark(\"function__entry\") {\n     filename = user_string($arg1);\n     funcname = user_string($arg2);\n     lineno = $arg3;\n\n     printf(\"%s => %s in %s:%d\\\\n\",\n            thread_indent(1), funcname, filename, lineno);\n}\n\nprobe process(\"python\").mark(\"function__return\") {\n    filename = user_string($arg1);\n    funcname = user_string($arg2);\n    lineno = $arg3;\n\n    printf(\"%s <= %s in %s:%d\\\\n\",\n           thread_indent(-1), funcname, filename, lineno);\n}",
+    "proposal": "probe process(\"python\").mark(\"function__entry\") {\n     filename = user_string($arg1);\n     funcname = user_string($arg2);\n     lineno = $arg3;\n\n     printf(\"%s => %s in %s:%d\\\\n\",\n            thread_indent(1), funcname, filename, lineno);\n}\n\nprobe process(\"python\").mark(\"function__return\") {\n    filename = user_string($arg1);\n    funcname = user_string($arg2);\n    lineno = $arg3;\n\n    printf(\"%s <= %s in %s:%d\\\\n\",\n           thread_indent(-1), funcname, filename, lineno);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:dc86fb27b574256b8fe9788cc62203c7:l:sv",
+    "source": "$ stap \\\n  show-call-hierarchy.stp \\\n  -c \"./python test.py\"",
+    "previous": "$ stap \\\n  show-call-hierarchy.stp \\\n  -c \"./python test.py\"",
+    "proposal": "$ stap \\\n  show-call-hierarchy.stp \\\n  -c \"./python test.py\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:22fc8a208bccc882a51946c782caa1b4:l:sv",
+    "source": "11408 python(8274):        => __contains__ in Lib/_abcoll.py:362\n11414 python(8274):         => __getitem__ in Lib/os.py:425\n11418 python(8274):          => encode in Lib/os.py:490\n11424 python(8274):          <= encode in Lib/os.py:493\n11428 python(8274):         <= __getitem__ in Lib/os.py:426\n11433 python(8274):        <= __contains__ in Lib/_abcoll.py:366",
+    "previous": "11408 python(8274):        => __contains__ in Lib/_abcoll.py:362\n11414 python(8274):         => __getitem__ in Lib/os.py:425\n11418 python(8274):          => encode in Lib/os.py:490\n11424 python(8274):          <= encode in Lib/os.py:493\n11428 python(8274):         <= __getitem__ in Lib/os.py:426\n11433 python(8274):        <= __contains__ in Lib/_abcoll.py:366",
+    "proposal": "11408 python(8274):        => __contains__ in Lib/_abcoll.py:362\n11414 python(8274):         => __getitem__ in Lib/os.py:425\n11418 python(8274):          => encode in Lib/os.py:490\n11424 python(8274):          <= encode in Lib/os.py:493\n11428 python(8274):         <= __getitem__ in Lib/os.py:426\n11433 python(8274):        <= __contains__ in Lib/_abcoll.py:366",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:33df1ebb6fdb764dffd3ef40a61de0ba:l:sv",
+    "source": "where the columns are:",
+    "previous": "där kolumnerna är:",
+    "proposal": "där kolumnerna är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:80d1f17974048bd7c6bcac8a24f13a0f:l:sv",
+    "source": "time in microseconds since start of script",
+    "previous": "tid i mikrosekunder sedan skriptets start",
+    "proposal": "tid i mikrosekunder sedan skriptets start",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:050c8a20e4cf88e8e7031a673790ccbf:l:sv",
+    "source": "name of executable",
+    "previous": "namn på körbar fil",
+    "proposal": "namn på körbar fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:8446611aef841c2d5d5fe436b8bd99aa:l:sv",
+    "source": "PID of process",
+    "previous": "PID för process",
+    "proposal": "PID för process",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:cc12320292bd3004fe49f28072e6b5fa:l:sv",
+    "source": "and the remainder indicates the call/return hierarchy as the script executes.",
+    "previous": "och resten visar hierarkin för anrop/retur när skriptet körs.",
+    "proposal": "och resten visar hierarkin för anrop/retur när skriptet körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:4429cfb09f1046e66345cf042caf2611:l:sv",
+    "source": "For a :option:`--enable-shared` build of CPython, the markers are contained within the libpython shared library, and the probe's dotted path needs to reflect this. For example, this line from the above example:",
+    "previous": "För en :option:`\\--enable-shared`\\-byggnad av CPython finns markörerna i det delade biblioteket libpython, och probens prickade sökväg måste återspegla detta. Till exempel den här raden från exemplet ovan:",
+    "proposal": "När CPython byggs med :option:`--enable-shared` finns markörerna i det delade biblioteket libpython. Proben måste därför ange rätt bibliotek i sin punktseparerade sökväg. Till exempel behöver följande rad från exemplet ovan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:f3b74bdd9212eef51f133cd91d8262e3:l:sv",
+    "source": "probe process(\"python\").mark(\"function__entry\") {",
+    "previous": "probe process(\"python\").mark(\"function__entry\") {",
+    "proposal": "probe process(\"python\").mark(\"function__entry\") {",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:a425be7df74b1f5141e6f9ba232f8bd8:l:sv",
+    "source": "should instead read:",
+    "previous": "bör istället lyda:",
+    "proposal": "bör istället lyda:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:74002ba1392a4e5555ec9c83f5a57ab9:l:sv",
+    "source": "probe process(\"python\").library(\"libpython3.6dm.so.1.0\").mark(\"function__entry\") {",
+    "previous": "probe process(\"python\").library(\"libpython3.6dm.so.1.0\").mark(\"function__entry\") {",
+    "proposal": "probe process(\"python\").library(\"libpython3.6dm.so.1.0\").mark(\"function__entry\") {",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:d3b4533de65896ca76539856e3c96c62:l:sv",
+    "source": "(assuming a :ref:`debug build <debug-build>` of CPython 3.6)",
+    "previous": "(antar en :ref:`debug build <debug-build>` av CPython 3.6)",
+    "proposal": "(om CPython 3.6 byggts som en :ref:`felsökningsversion <debug-build>`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:9013d677439c8e860bc3a3bce407ccbd:l:sv",
+    "source": "Available static markers",
+    "previous": "Tillgängliga statiska markörer",
+    "proposal": "Tillgängliga statiska markörer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:99e890871d9f53cf548a5b72878c58cb:l:sv",
+    "source": "This marker indicates that execution of a Python function has begun. It is only triggered for pure-Python (bytecode) functions.",
+    "previous": "Denna markör anger att exekveringen av en Python-funktion har påbörjats. Den utlöses endast för rena Python-funktioner (bytecode).",
+    "proposal": "Denna markör anger att exekveringen av en Python-funktion har påbörjats. Den utlöses endast för rena Python-funktioner (bytecode).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:2fdd1ff8b9d7dd6f91bd277203aa1daa:l:sv",
+    "source": "The filename, function name, and line number are provided back to the tracing script as positional arguments, which must be accessed using ``$arg1``, ``$arg2``, ``$arg3``:",
+    "previous": "Filnamnet, funktionsnamnet och radnumret skickas tillbaka till spårningsskriptet som positionella argument, som måste nås med hjälp av ``$arg1``, ``$arg2``, ``$arg3``:",
+    "proposal": "Filnamnet, funktionsnamnet och radnumret skickas tillbaka till spårningsskriptet som positionella argument, som måste nås med hjälp av ``$arg1``, ``$arg2``, ``$arg3``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:e9bf219c8a94d1bfb95a7eda0f2973b7:l:sv",
+    "source": "``$arg1`` : ``(const char *)`` filename, accessible using ``user_string($arg1)``",
+    "previous": "``$arg1`` : ``(const char *)`` filnamn, tillgängligt med ``user_string($arg1)``",
+    "proposal": "``$arg1`` : ``(const char *)`` filnamn, tillgängligt med ``user_string($arg1)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:f2ae34e5605b9922936d54b09aab8e69:l:sv",
+    "source": "``$arg2`` : ``(const char *)`` function name, accessible using ``user_string($arg2)``",
+    "previous": "``$arg2`` : ``(const char *)`` funktionsnamn, tillgängligt med ``user_string($arg2)``",
+    "proposal": "``$arg2`` : ``(const char *)`` funktionsnamn, tillgängligt med ``user_string($arg2)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--instrumentation:s:8b1fcd0f1cff42a68b2c8de873a2f1ff:l:sv",
+    "source": "``$arg3`` : ``int`` line number",
+    "previous": "``$arg3`` : ``int`` radnummer",
+    "proposal": "``$arg3`` : ``int`` radnummer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
