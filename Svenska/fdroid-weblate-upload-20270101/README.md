@@ -7,3 +7,9 @@ Upload.py jämför svenska och engelska fjärrfiler med sparade underlag. Endast
 Systemd-timern startar tjänsten vid angiven tid. Nya rate-limit- eller nätverksfel ger begränsade återförsök. Vid lyckad återläsning arkiveras resultatet i yeager/translations. Token läses från den befintliga behörighetsskyddade filen och ingår inte här.
 
 Självtestet använder lokala filer och testar konflikter. Ingen liveuppladdning har gjorts ännu. De tre nya PO-komponenterna kräver separat behörighet att skapa språkfil och ingår inte i tjänsten.
+
+## Simulerade flödestester
+
+test_upload.py kör fem lokala tester för sammanslagning, konflikter, återläsning, upprepad körning och sparad väntetid vid HTTP 429 eller 503. Testerna använder simulerade svar och tillfälliga testuppgifter. De bekräftar ingen liveuppladdning.
+
+Målfilernas 598 respektive 97 värden jämfördes också med de senaste lokala granskade JSON-filerna. Inga skillnader hittades.
