@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:998392580d16378b53d0c5322fb9aec5:l:sv",
+    "source": "Typically, correct use of this function requires support from *obj*'s deallocator (:c:member:`~PyTypeObject.tp_dealloc`). For example, the following sketch could be adapted to implement a \"weakmap\" that works like a :py:class:`~weakref.WeakValueDictionary` for a specific type:",
+    "previous": "Normalt kräver korrekt användning av denna funktion stöd från *obj*:s deallokator (:c:member:`~PyTypeObject.tp_dealloc`). Följande skiss kan t.ex. anpassas för att implementera en \"weakmap\" som fungerar som en :py:class:`~weakref.WeakValueDictionary` för en viss typ:",
+    "proposal": "Normalt kräver korrekt användning av denna funktion stöd från *obj*:s deallokator (:c:member:`~PyTypeObject.tp_dealloc`). Följande skiss kan t.ex. anpassas för att implementera en \"weakmap\" som fungerar som en :py:class:`~weakref.WeakValueDictionary` för en viss typ:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:efc9dca1488e5edec6a8966e48c45e95:l:sv",
+    "source": "PyMutex mutex;\n\nPyObject *\nadd_entry(weakmap_key_type *key, PyObject *value)\n{\n    PyUnstable_EnableTryIncRef(value);\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    weakmap_add_entry(weakmap, key, value);\n    PyMutex_Unlock(&mutex);\n    Py_RETURN_NONE;\n}\n\nPyObject *\nget_value(weakmap_key_type *key)\n{\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    PyObject *result = weakmap_find(weakmap, key);\n    if (PyUnstable_TryIncRef(result)) {\n        // `result` is safe to use\n        PyMutex_Unlock(&mutex);\n        return result;\n    }\n    // if we get here, `result` is starting to be garbage-collected,\n    // but has not been removed from the weakmap yet\n    PyMutex_Unlock(&mutex);\n    return NULL;\n}\n\n// tp_dealloc function for weakmap values\nvoid\nvalue_dealloc(PyObject *value)\n{\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    weakmap_remove_value(weakmap, value);\n\n    ...\n    PyMutex_Unlock(&mutex);\n}",
+    "previous": "PyMutex mutex;\n\nPyObjekt *\nadd_entry(weakmap_key_type *key, PyObject *value)\n{\n    PyUnstable_EnableTryIncRef(värde);\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    weakmap_add_entry(weakmap, nyckel, värde);\n    PyMutex_Unlock(&mutex);\n    Py_RETURN_NONE;\n}\n\nPyObject *\nget_value(weakmap_key_type *key)\n{\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    PyObject *result = weakmap_find(weakmap, nyckel);\n    if (PyUnstable_TryIncRef(resultat)) {\n        // `result` är säkert att använda\n        PyMutex_Unlock(&mutex);\n        returnera resultat;\n    }\n    // om vi kommer hit börjar `result` samlas in som skräp,\n    // men har inte tagits bort från den svaga kartan ännu\n    PyMutex_Unlock(&mutex);\n    returnera NULL;\n}\n\n// tp_dealloc-funktion för svaga mappvärden\nvoid\nvalue_dealloc(PyObject *värde)\n{\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    weakmap_remove_value(weakmap, värde);\n\n    ...\n    PyMutex_Unlock(&mutex);\n}",
+    "proposal": "PyMutex mutex;\n\nPyObjekt *\nadd_entry(weakmap_key_type *key, PyObject *value)\n{\n    PyUnstable_EnableTryIncRef(värde);\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    weakmap_add_entry(weakmap, nyckel, värde);\n    PyMutex_Unlock(&mutex);\n    Py_RETURN_NONE;\n}\n\nPyObject *\nget_value(weakmap_key_type *key)\n{\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    PyObject *result = weakmap_find(weakmap, nyckel);\n    if (PyUnstable_TryIncRef(resultat)) {\n        // `result` är säkert att använda\n        PyMutex_Unlock(&mutex);\n        returnera resultat;\n    }\n    // om vi kommer hit börjar `result` samlas in som skräp,\n    // men har inte tagits bort från den svaga kartan ännu\n    PyMutex_Unlock(&mutex);\n    returnera NULL;\n}\n\n// tp_dealloc-funktion för svaga mappvärden\nvoid\nvalue_dealloc(PyObject *värde)\n{\n    weakmap_type weakmap = ...;\n    PyMutex_Lock(&mutex);\n    weakmap_remove_value(weakmap, värde);\n\n    ...\n    PyMutex_Unlock(&mutex);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:a2a0eb97942e55591eb071e6101b9917:l:sv",
+    "source": "Enables subsequent uses of :c:func:`PyUnstable_TryIncRef` on *obj*.  The caller must hold a :term:`strong reference` to *obj* when calling this.",
+    "previous": "Möjliggör efterföljande användning av :c:func:`PyUnstable_TryIncRef` på *obj*.  Den som anropar måste ha en :term:`strong reference` till *obj* när detta anropas.",
+    "proposal": "Möjliggör efterföljande användning av :c:func:`PyUnstable_TryIncRef` på *obj*.  Den som anropar måste ha en :term:`strong reference` till *obj* när detta anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:e23d165780bb8fc826082f48b862ccbe:l:sv",
+    "source": "Determine if *op* only has one reference.",
+    "previous": "Avgör om *op* endast har en referens.",
+    "proposal": "Avgör om *op* endast har en referens.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:3d35dcbdba784ffa389c06c45731d8b6:l:sv",
+    "source": "On GIL-enabled builds, this function is equivalent to :c:expr:`Py_REFCNT(op) == 1`.",
+    "previous": "På GIL-aktiverade byggsystem är den här funktionen likvärdig med :c:expr:`Py_REFCNT(op) == 1`.",
+    "proposal": "På GIL-aktiverade byggsystem är den här funktionen likvärdig med :c:expr:`Py_REFCNT(op) == 1`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:6646af2acfe26f5ba63f362cb1f58135:l:sv",
+    "source": "The caller must hold an :term:`attached thread state`, despite the fact that this function doesn't call into the Python interpreter. This function cannot fail.",
+    "previous": "Den som anropar måste ha en :term:`attached thread state`, trots att den här funktionen inte anropar Python-tolken. Denna funktion kan inte misslyckas.",
+    "proposal": "Den som anropar måste ha en :term:`attached thread state`, trots att den här funktionen inte anropar Python-tolken. Denna funktion kan inte misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:4176dc12ae52e9521f031bd85914c039:l:sv",
+    "source": "repr",
+    "previous": "repr",
+    "proposal": "repr",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:7c837acf0a2a2a81fa6582c6897b0961:l:sv",
+    "source": "ascii",
+    "previous": "ascii",
+    "proposal": "ascii",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:adb83abb849cf16e021496a67364537b:l:sv",
+    "source": "string",
+    "previous": "string",
+    "proposal": "string",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:e28483411f161db25b88fa661f40321f:l:sv",
+    "source": "PyObject_Str (C function)",
+    "previous": "PyObject_Str (C-funktion)",
+    "proposal": "PyObject_Str (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:4aaadc9f95667f25180d0ef8f8f8e936:l:sv",
+    "source": "bytes",
+    "previous": "bytes",
+    "proposal": "bytes",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:90f52bba2be8ef353d283b35bfef1255:l:sv",
+    "source": "hash",
+    "previous": "hash",
+    "proposal": "hash",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:3190100143eef75fa97ee36e98fa3f8b:l:sv",
+    "source": "type",
+    "previous": "type",
+    "proposal": "type",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:dd0cec810d8a7b16909f16545267d0b8:l:sv",
+    "source": "len",
+    "previous": "len",
+    "proposal": "len",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--objimpl:s:9c2005d3925d2d1c300397a1da9ebb6e:l:sv",
+    "source": "Object Implementation Support",
+    "previous": "Stöd för implementering av objekt",
+    "proposal": "Stöd för implementering av objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--perfmaps:s:5c4ad56368c83d31b967c03a86466e9b:l:sv",
+    "source": "Support for Perf Maps",
+    "previous": "Stöd för Perf Maps",
+    "proposal": "Stöd för Perf Maps",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--perfmaps:s:c30cd2e93d93069a9f19263e63ca2401:l:sv",
+    "source": "Note that holding an :term:`attached thread state` is not required for these APIs.",
+    "previous": "Observera att det inte är nödvändigt att hålla en :term:`attached thread state` för dessa API:er.",
+    "proposal": "Observera att det inte är nödvändigt att hålla en :term:`attached thread state` för dessa API:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--perfmaps:s:5fa4e94b43ec64e26b508317944c8ce8:l:sv",
+    "source": "Open the ``/tmp/perf-$pid.map`` file, unless it's already opened, and create a lock to ensure thread-safe writes to the file (provided the writes are done through :c:func:`PyUnstable_WritePerfMapEntry`). Normally, there's no need to call this explicitly; just use :c:func:`PyUnstable_WritePerfMapEntry` and it will initialize the state on first call.",
+    "previous": "Öppna filen ``/tmp/perf-$pid.map``, om den inte redan är öppnad, och skapa ett lås för att säkerställa trådsäkra skrivningar till filen (förutsatt att skrivningarna görs via :c:func:`PyUnstable_WritePerfMapEntry`). Normalt finns det inget behov av att anropa detta explicit; använd bara :c:func:`PyUnstable_WritePerfMapEntry` och det kommer att initiera tillståndet vid första anropet.",
+    "proposal": "Open the ``/tmp/perf-$pid.map`` file, unless it's already opened, and create a lock to ensure thread-safe writes to the file (provided the writes are done through :c:func:`PyUnstable_WritePerfMapEntry`). Normally, there's no need to call this explicitly; just use :c:func:`PyUnstable_WritePerfMapEntry` and it will initialize the state on first call.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--perfmaps:s:bf92f36a4faa3a70eacc068fcf65c561:l:sv",
+    "source": "Returns ``0`` on success, ``-1`` on failure to create/open the perf map file, or ``-2`` on failure to create a lock. Check ``errno`` for more information about the cause of a failure.",
+    "previous": "Returnerar ``0`` vid framgång, ``\\-1`` vid misslyckande med att skapa/öppna perf map-filen eller ``\\-2`` vid misslyckande med att skapa ett lås. Kontrollera ``errno`` för mer information om orsaken till ett misslyckande.",
+    "proposal": "Returnerar ``0`` vid framgång, ``-1`` vid misslyckande med att skapa/öppna perf map-filen eller ``-2`` vid misslyckande med att skapa ett lås. Kontrollera ``errno`` för mer information om orsaken till ett misslyckande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

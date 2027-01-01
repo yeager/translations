@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:bfcdc0407d28b53875d00bf06caa85ea:l:sv",
+    "source": "Get a pointer to per-item data for a class with :c:macro:`Py_TPFLAGS_ITEMS_AT_END`.",
+    "previous": "Hämta en pekare till data per artikel för en klass med :c:macro:`Py_TPFLAGS_ITEMS_AT_END`.",
+    "proposal": "Hämta en pekare till data per element för en klass med :c:macro:`Py_TPFLAGS_ITEMS_AT_END`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:0b76a467c161c524da907e3b62f2dfd0:l:sv",
+    "source": "On error, set an exception and return ``NULL``. :py:exc:`TypeError` is raised if *o* does not have :c:macro:`Py_TPFLAGS_ITEMS_AT_END` set.",
+    "previous": "Vid fel, ställ in ett undantag och returnera ``NULL``. :py:exc:`TypeError` uppstår om *o* inte har :c:macro:`Py_TPFLAGS_ITEMS_AT_END` inställt.",
+    "proposal": "Vid fel, utlös ett undantag och returnera ``NULL``. :py:exc:`TypeError` utlöses om *o* inte har :c:macro:`Py_TPFLAGS_ITEMS_AT_END` inställt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:33647da66c7be63725b56e7fb82aed87:l:sv",
+    "source": "Visit the managed dictionary of *obj*.",
+    "previous": "Besök den hanterade ordlistan över *obj*.",
+    "proposal": "Besök den hanterade ordboken för *obj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:a0b50aed7ee1ee8ffe4cf423c65a49ff:l:sv",
+    "source": "This function must only be called in a traverse function of the type which has the :c:macro:`Py_TPFLAGS_MANAGED_DICT` flag set.",
+    "previous": "Denna funktion får endast anropas i en traversefunktion av den typ som har flaggan :c:macro:`Py_TPFLAGS_MANAGED_DICT` inställd.",
+    "proposal": "Denna funktion får endast anropas i en traverseringsfunktion för den typ som har flaggan :c:macro:`Py_TPFLAGS_MANAGED_DICT` inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:d5e8350ba03f97e455526b2a09028880:l:sv",
+    "source": "Clear the managed dictionary of *obj*.",
+    "previous": "Rensa den hanterade ordlistan för *obj*.",
+    "proposal": "Rensa den hanterade ordboken för *obj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:26bada6f0e5d64fea5612fd0bb1a27a0:l:sv",
+    "source": "Enable `deferred reference counting <https://peps.python.org/pep-0703/#deferred-reference-counting>`_ on *obj*, if supported by the runtime.  In the :term:`free-threaded <free threading>` build, this allows the interpreter to avoid reference count adjustments to *obj*, which may improve multi-threaded performance.  The tradeoff is that *obj* will only be deallocated by the tracing garbage collector, and not when the interpreter no longer has any references to it.",
+    "previous": "Aktivera `uppskjuten referensräkning <https://peps.python.org/pep-0703/#deferred-reference-counting>`_ på *obj*, om det stöds av körtiden.  I :term:`free-threaded <free threading>`\\-versionen gör detta att tolken kan undvika referensräkningsjusteringar för *obj*, vilket kan förbättra prestanda för flera trådar.  Avvägningen är att *obj* endast kommer att avallokeras av den spårande skräpsamlaren, och inte när tolken inte längre har några referenser till den.",
+    "proposal": "Aktivera `uppskjuten referensräkning <https://peps.python.org/pep-0703/#deferred-reference-counting>`_ på *obj*, om det stöds av körtiden.  I :term:`free-threaded <free threading>`-versionen gör detta att tolken kan undvika ändringar av referensräknaren för *obj*, vilket kan förbättra prestanda för flera trådar.  Avvägningen är att *obj* endast kommer att avallokeras av den spårande skräpsamlaren, och inte när tolken inte längre har några referenser till den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:6c5ec29ef301d5b3ed18fe92572afc83:l:sv",
+    "source": "This function returns ``1`` if deferred reference counting is enabled on *obj*, and ``0`` if deferred reference counting is not supported or if the hint was ignored by the interpreter, such as when deferred reference counting is already enabled on *obj*. This function is thread-safe, and cannot fail.",
+    "previous": "Denna funktion returnerar ``1`` om uppskjuten referensräkning är aktiverad på *obj* och ``0`` om uppskjuten referensräkning inte stöds eller om tolken ignorerade tipset, t.ex. när uppskjuten referensräkning redan är aktiverad på *obj*. Denna funktion är trådsäker och kan inte misslyckas.",
+    "proposal": "Denna funktion returnerar ``1`` om uppskjuten referensräkning är aktiverad på *obj* och ``0`` om uppskjuten referensräkning inte stöds eller om tolken ignorerade tipset, t.ex. när uppskjuten referensräkning redan är aktiverad på *obj*. Denna funktion är trådsäker och kan inte misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:ebd1e39d84ed0baff314e2802696e66d:l:sv",
+    "source": "This function does nothing on builds with the :term:`GIL` enabled, which do not support deferred reference counting. This also does nothing if *obj* is not an object tracked by the garbage collector (see :func:`gc.is_tracked` and :c:func:`PyObject_GC_IsTracked`).",
+    "previous": "Den här funktionen gör ingenting på byggen med :term:`GIL` aktiverat, som inte stöder uppskjuten referensräkning. Den gör inte heller något om *obj* inte är ett objekt som spåras av skräpsamlaren (se :func:`gc.is_tracked` och :c:func:`PyObject_GC_IsTracked`).",
+    "proposal": "Den här funktionen gör ingenting i versioner som har :term:`GIL` aktiverat och saknar stöd för uppskjuten referensräkning. Den gör inte heller något om *obj* inte är ett objekt som spåras av skräpsamlaren (se :func:`gc.is_tracked` och :c:func:`PyObject_GC_IsTracked`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:9dcf12e668f51e781c3a9732de1f5389:l:sv",
+    "source": "This function is intended to be used soon after *obj* is created, by the code that creates it, such as in the object's :c:member:`~PyTypeObject.tp_new` slot.",
+    "previous": "Denna funktion är avsedd att användas strax efter att *obj* har skapats, av den kod som skapar det, t.ex. i objektets :c:member:`~PyTypeObject.tp_new` slot.",
+    "proposal": "Denna funktion är avsedd att användas strax efter att *obj* har skapats, av den kod som skapar det, t.ex. i objektets :c:member:`~PyTypeObject.tp_new` slot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:7e2b4a791373c6179b670ba798acd645:l:sv",
+    "source": "Check if *obj* is a unique temporary object. Returns ``1`` if *obj* is known to be a unique temporary object, and ``0`` otherwise.  This function cannot fail, but the check is conservative, and may return ``0`` in some cases even if *obj* is a unique temporary object.",
+    "previous": "Kontrollerar om *obj* är ett unikt temporärt objekt. Returnerar ``1`` om det är känt att *obj* är ett unikt temporärt objekt, och ``0`` annars.  Denna funktion kan inte misslyckas, men kontrollen är konservativ och kan returnera ``0`` i vissa fall även om *obj* är ett unikt temporärt objekt.",
+    "proposal": "Kontrollerar om *obj* är ett unikt temporärt objekt. Returnerar ``1`` om det är känt att *obj* är ett unikt temporärt objekt, och ``0`` annars.  Denna funktion kan inte misslyckas, men kontrollen är konservativ och kan returnera ``0`` i vissa fall även om *obj* är ett unikt temporärt objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:b840437141ab985dbc3b073c3197dbe5:l:sv",
+    "source": "If an object is a unique temporary, it is guaranteed that the current code has the only reference to the object. For arguments to C functions, this should be used instead of checking if the reference count is ``1``. Starting with Python 3.14, the interpreter internally avoids some reference count modifications when loading objects onto the operands stack by :term:`borrowing <borrowed reference>` references when possible, which means that a reference count of ``1`` by itself does not guarantee that a function argument uniquely referenced.",
+    "previous": "Om ett objekt är ett unikt temporärt objekt, är det garanterat att den aktuella koden har den enda referensen till objektet. För argument till C-funktioner bör detta användas istället för att kontrollera om referensräknaren är ``1``. Från och med Python 3.14 undviker tolken internt vissa ändringar av referensräknaren när objekt laddas till operandstacken genom att :term:`låna <borrowed reference>` referenser när det är möjligt, vilket innebär att en referensräknare på ``1`` i sig inte garanterar att ett funktionsargument är unikt refererat.",
+    "proposal": "Om ett objekt är ett unikt temporärt objekt, är det garanterat att den aktuella koden har den enda referensen till objektet. För argument till C-funktioner bör detta användas i stället för att kontrollera om referensräknaren är ``1``. Från och med Python 3.14 undviker tolken internt vissa ändringar av referensräknaren när objekt laddas till operandstacken genom att :term:`låna <borrowed reference>` referenser när det är möjligt, vilket innebär att en referensräknare på ``1`` i sig inte garanterar att ett funktionsargument är unikt refererat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:8e809607e199a640ffcd480c67537102:l:sv",
+    "source": "In the example below, ``my_func`` is called with a unique temporary object as its argument::",
+    "previous": "I exemplet nedan anropas ``my_func`` med ett unikt temporärt objekt som argument::",
+    "proposal": "I exemplet nedan anropas ``my_func`` med ett unikt temporärt objekt som argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:525f5266c5abeda4f3e3a6983d067d28:l:sv",
+    "source": "my_func([1, 2, 3])",
+    "previous": "my_func([1, 2, 3])",
+    "proposal": "my_func([1, 2, 3])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:1c2d03ec6bba2653d0346d65e8088e28:l:sv",
+    "source": "In the example below, ``my_func`` is **not** called with a unique temporary object as its argument, even if its refcount is ``1``::",
+    "previous": "I exemplet nedan anropas ``my_func`` **inte** med ett unikt temporärt objekt som argument, även om dess refcount är ``1``::",
+    "proposal": "I exemplet nedan anropas ``my_func`` **inte** med ett unikt temporärt objekt som argument, även om dess refcount är ``1``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:323174603e973c328bd87fd194e3882a:l:sv",
+    "source": "my_list = [1, 2, 3]\nmy_func(my_list)",
+    "previous": "min_lista = [1, 2, 3]\nmy_func(min_lista)",
+    "proposal": "min_lista = [1, 2, 3]\nmy_func(min_lista)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:927497d5d25a56075e53a3cf0d3a634c:l:sv",
+    "source": "See also the function :c:func:`Py_REFCNT`.",
+    "previous": "Se även funktionen :c:func:`Py_REFCNT`.",
+    "proposal": "Se även funktionen :c:func:`Py_REFCNT`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:0d2d21bc36261ace7da824a8f2ef2000:l:sv",
+    "source": "This function returns non-zero if *obj* is :term:`immortal`, and zero otherwise. This function cannot fail.",
+    "previous": "Denna funktion returnerar icke-noll om *obj* är :term:`immortal`, och noll annars. Denna funktion kan inte misslyckas.",
+    "proposal": "Denna funktion returnerar icke-noll om *obj* är :term:`immortal`, och noll annars. Denna funktion kan inte misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:eda0618d89b6931a78154069711bbee5:l:sv",
+    "source": "Increments the reference count of *obj* if it is not zero.  Returns ``1`` if the object's reference count was successfully incremented. Otherwise, this function returns ``0``.",
+    "previous": "Ökar referensantalet för *obj* om det inte är noll.  Returnerar ``1`` om objektets referensantal har ökats framgångsrikt. Annars returnerar denna funktion ``0``.",
+    "proposal": "Ökar referensantalet för *obj* om det inte är noll.  Returnerar ``1`` om objektets referensantal har ökats. Annars returnerar denna funktion ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:a0d97f03ffe033077bb63ba7d7f48a05:l:sv",
+    "source": "if (Py_REFCNT(op) > 0) {\n   Py_INCREF(op);\n   return 1;\n}\nreturn 0;",
+    "previous": "if (Py_REFCNT(op) > 0) {\n   Py_INCREF(op);\n   returnera 1;\n}\nreturn 0;",
+    "proposal": "if (Py_REFCNT(op) > 0) {\n   Py_INCREF(op);\n   return 1;\n}\nreturn 0;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:5345d19f5b73873cd37d4d1be4ea7bcc:l:sv",
+    "source": "This is intended as a building block for managing weak references without the overhead of a Python :ref:`weak reference object <weakrefobjects>`.",
+    "previous": "Detta är tänkt som en byggsten för att hantera svaga referenser utan att behöva använda Python :ref:`svagt referensobjekt <weakrefobjects>`.",
+    "proposal": "Detta är tänkt som en grundfunktion för att hantera svaga referenser utan att behöva använda Python :ref:`svagt referensobjekt <weakrefobjects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

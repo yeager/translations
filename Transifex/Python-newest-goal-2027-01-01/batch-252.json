@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:b20e7c039a5628ec667800320ea0b470:l:sv",
+    "source": "Returns ``0`` if the object *o* is considered to be true, and ``1`` otherwise. This is equivalent to the Python expression ``not o``.  On failure, return ``-1``.",
+    "previous": "Returnerar ``0`` om objektet *o* anses vara sant, och ``1`` annars. Detta är likvärdigt med Python-uttrycket ``not o``.  Vid misslyckande returneras ``\\-1``.",
+    "proposal": "Returnerar ``0`` om objektet *o* anses vara sant, och ``1`` annars. Detta är likvärdigt med Python-uttrycket ``not o``.  Vid misslyckande returneras ``-1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:fb6671278eb457549719d2172d30d51c:l:sv",
+    "source": "When *o* is non-``NULL``, returns a type object corresponding to the object type of object *o*. On failure, raises :exc:`SystemError` and returns ``NULL``.  This is equivalent to the Python expression ``type(o)``. This function creates a new :term:`strong reference` to the return value. There's really no reason to use this function instead of the :c:func:`Py_TYPE()` function, which returns a pointer of type :c:expr:`PyTypeObject*`, except when a new :term:`strong reference` is needed.",
+    "previous": "När *o* är icke-``NULL``, returnerar ett typobjekt som motsvarar objekttypen för objektet *o*. Om det misslyckas, uppstår :exc:`SystemError` och returnerar ``NULL``.  Detta är likvärdigt med Python-uttrycket ``type(o)``. Denna funktion skapar en ny :term:`strong reference` till returvärdet. Det finns egentligen ingen anledning att använda den här funktionen istället för :c:func:`Py_TYPE()`\\-funktionen, som returnerar en pekare av typen :c:expr:`PyTypeObject*`, förutom när en ny :term:`strong reference` behövs.",
+    "proposal": "När *o* inte är ``NULL`` returneras ett typobjekt som motsvarar objekttypen för objektet *o*. Om det misslyckas, utlöses :exc:`SystemError` och returnerar ``NULL``.  Detta är likvärdigt med Python-uttrycket ``type(o)``. Denna funktion skapar en ny :term:`strong reference` till returvärdet. Det finns egentligen ingen anledning att använda den här funktionen i stället för :c:func:`Py_TYPE()`-funktionen, som returnerar en pekare av typen :c:expr:`PyTypeObject*`, förutom när en ny :term:`strong reference` behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:a140c3da0baab5939b6de8771c2f49db:l:sv",
+    "source": "Return non-zero if the object *o* is of type *type* or a subtype of *type*, and ``0`` otherwise.  Both parameters must be non-``NULL``.",
+    "previous": "Returnerar icke-noll om objektet *o* är av typen *type* eller en subtyp av *type*, och ``0`` annars.  Båda parametrarna måste vara icke-``NULL``.",
+    "proposal": "Returnerar icke-noll om objektet *o* är av typen *type* eller en subtyp av *type*, och ``0`` annars.  Båda parametrarna måste vara icke-``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:d80a0da30a53893a0c079f4c814cfbbc:l:sv",
+    "source": "Return the length of object *o*.  If the object *o* provides either the sequence and mapping protocols, the sequence length is returned.  On error, ``-1`` is returned.  This is the equivalent to the Python expression ``len(o)``.",
+    "previous": "Returnerar längden på objektet *o*.  Om objektet *o* tillhandahåller antingen sekvens- eller mappningsprotokollet returneras sekvenslängden.  Vid fel returneras ``\\-1``.  Detta är motsvarigheten till Python-uttrycket ``len(o)``.",
+    "proposal": "Returnerar längden på objektet *o*.  Om objektet *o* tillhandahåller både sekvens- och mappningsprotokollen eller enbart sekvensprotokollet returneras sekvenslängden.  Vid fel returneras ``-1``.  Detta är motsvarigheten till Python-uttrycket ``len(o)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:07e194738a10a2f1f4602353ef1f9384:l:sv",
+    "source": "Return an estimated length for the object *o*. First try to return its actual length, then an estimate using :meth:`~object.__length_hint__`, and finally return the default value. On error return ``-1``. This is the equivalent to the Python expression ``operator.length_hint(o, defaultvalue)``.",
+    "previous": "Returnerar en uppskattad längd för objektet *o*. Försök först att returnera dess faktiska längd, sedan en uppskattning med hjälp av :meth:`~object.__length_hint__`, och slutligen returnera standardvärdet. Vid fel returneras ``\\-1``. Detta är motsvarigheten till Python-uttrycket ``operator.length_hint(o, defaultvalue)``.",
+    "proposal": "Returnerar en uppskattad längd för objektet *o*. Funktionen försöker först att returnera dess faktiska längd, sedan uppskatta den med hjälp av :meth:`~object.__length_hint__`, och slutligen returnera standardvärdet. Vid fel returneras ``-1``. Detta är motsvarigheten till Python-uttrycket ``operator.length_hint(o, defaultvalue)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:4757353bb110823cba4aad5b001fd777:l:sv",
+    "source": "Return element of *o* corresponding to the object *key* or ``NULL`` on failure. This is the equivalent of the Python expression ``o[key]``.",
+    "previous": "Returnerar element av *o* som motsvarar objektet *key* eller ``NULL`` om det misslyckas. Detta är motsvarigheten till Python-uttrycket ``o[key]``.",
+    "proposal": "Returnerar element av *o* som motsvarar objektet *key* eller ``NULL`` om det misslyckas. Detta är motsvarigheten till Python-uttrycket ``o[key]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:4254748b25ee5dbc8b403ab15e2a7a21:l:sv",
+    "source": "Map the object *key* to the value *v*.  Raise an exception and return ``-1`` on failure; return ``0`` on success.  This is the equivalent of the Python statement ``o[key] = v``.  This function *does not* steal a reference to *v*.",
+    "previous": "Mappa objektet *key* till värdet *v*.  Utlös ett undantag och returnera ``\\-1`` vid misslyckande; returnera ``0`` vid framgång.  Detta är motsvarigheten till Python-satsen ``o[key] = v``.  Den här funktionen *stjäl* inte en referens till *v*.",
+    "proposal": "Mappa objektet *key* till värdet *v*.  Utlös ett undantag och returnera ``-1`` vid misslyckande. Returnera ``0`` vid framgång.  Detta är motsvarigheten till Python-satsen ``o[key] = v``.  Den här funktionen *stjäl* inte en referens till *v*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:42301a55226083aadd8d6bc4c6b1fb92:l:sv",
+    "source": "Remove the mapping for the object *key* from the object *o*.  Return ``-1`` on failure.  This is equivalent to the Python statement ``del o[key]``.",
+    "previous": "Ta bort mappningen för objektet *key* från objektet *o*.  Returnerar ``\\-1`` vid misslyckande.  Detta är likvärdigt med Python-satsen ``del o[key]``.",
+    "proposal": "Ta bort mappningen för objektet *key* från objektet *o*.  Returnerar ``-1`` vid misslyckande.  Detta är likvärdigt med Python-satsen ``del o[key]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:7fde36fa3340abdf104442f4c03f9f0f:l:sv",
+    "source": "This is the same as :c:func:`PyObject_DelItem`, but *key* is specified as a :c:expr:`const char*` UTF-8 encoded bytes string, rather than a :c:expr:`PyObject*`.",
+    "previous": "Detta är samma sak som :c:func:`PyObject_DelItem`, men *key* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "proposal": "Detta är samma sak som :c:func:`PyObject_DelItem`, men *key* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:59d2472633aa7c7ed3284605f1ac2101:l:sv",
+    "source": "This is equivalent to the Python expression ``dir(o)``, returning a (possibly empty) list of strings appropriate for the object argument, or ``NULL`` if there was an error.  If the argument is ``NULL``, this is like the Python ``dir()``, returning the names of the current locals; in this case, if no execution frame is active then ``NULL`` is returned but :c:func:`PyErr_Occurred` will return false.",
+    "previous": "Detta motsvarar Python-uttrycket ``dir(o)``, som returnerar en (eventuellt tom) lista med strängar som passar för objektargumentet, eller ``NULL`` om det uppstod ett fel.  Om argumentet är ``NULL``, är detta som Pythons ``dir()``, som returnerar namnen på de aktuella lokala platserna; i detta fall, om ingen exekveringsram är aktiv, returneras ``NULL`` men :c:func:`PyErr_Occurred` kommer att returnera false.",
+    "proposal": "Detta motsvarar Python-uttrycket ``dir(o)``, som returnerar en (eventuellt tom) lista med strängar som passar för objektargumentet, eller ``NULL`` om det uppstod ett fel.  Om argumentet är ``NULL``, är detta som Pythons ``dir()``, som returnerar namnen på de aktuella lokala variablerna; i detta fall, om ingen exekveringsram är aktiv, returneras ``NULL`` men :c:func:`PyErr_Occurred` kommer att returnera falskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:07c65ecad6f5a6ef3c31a22618eb3b43:l:sv",
+    "source": "This is equivalent to the Python expression ``iter(o)``. It returns a new iterator for the object argument, or the object  itself if the object is already an iterator.  Raises :exc:`TypeError` and returns ``NULL`` if the object cannot be iterated.",
+    "previous": "Detta är likvärdigt med Python-uttrycket ``iter(o)``. Det returnerar en ny iterator för objektargumentet, eller själva objektet om objektet redan är en iterator.  Utlöser :exc:`TypeError` och returnerar ``NULL`` om objektet inte kan itereras.",
+    "proposal": "Detta är likvärdigt med Python-uttrycket ``iter(o)``. Det returnerar en ny iterator för objektargumentet, eller själva objektet om objektet redan är en iterator.  Utlöser :exc:`TypeError` och returnerar ``NULL`` om objektet inte kan itereras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:a5bf9479d971510e2e517328b70c7672:l:sv",
+    "source": "This is equivalent to the Python ``__iter__(self): return self`` method. It is intended for :term:`iterator` types, to be used in the :c:member:`PyTypeObject.tp_iter` slot.",
+    "previous": "Detta motsvarar Python-metoden ``__iter__(self): return self``. Den är avsedd för :term:`iterator`\\-typer, som ska användas i :c:member:`PyTypeObject.tp_iter`\\-slot.",
+    "proposal": "Detta motsvarar Python-metoden ``__iter__(self): return self``. Den är avsedd för :term:`iterator <iterator>`-typer, som ska användas i :c:member:`PyTypeObject.tp_iter`-slot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:9fc14e52dd32cfb4919275272d7cdc92:l:sv",
+    "source": "This is the equivalent to the Python expression ``aiter(o)``. Takes an :class:`AsyncIterable` object and returns an :class:`AsyncIterator` for it. This is typically a new iterator but if the argument is an :class:`AsyncIterator`, this returns itself. Raises :exc:`TypeError` and returns ``NULL`` if the object cannot be iterated.",
+    "previous": "Detta är motsvarigheten till Python-uttrycket ``aiter(o)``. Tar ett :class:`AsyncIterable`\\-objekt och returnerar en :class:`AsyncIterator` för det. Detta är typiskt en ny iterator men om argumentet är en :class:`AsyncIterator` returnerar den sig själv. Utlöser :exc:`TypeError` och returnerar ``NULL`` om objektet inte kan itereras.",
+    "proposal": "Detta är motsvarigheten till Python-uttrycket ``aiter(o)``. Tar ett :class:`AsyncIterable`-objekt och returnerar en :class:`AsyncIterator` för det. Detta är typiskt en ny iterator men om argumentet är en :class:`AsyncIterator` returnerar den sig själv. Utlöser :exc:`TypeError` och returnerar ``NULL`` om objektet inte kan itereras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:19168a028671396f457bf54c1def874e:l:sv",
+    "source": "Get a pointer to subclass-specific data reserved for *cls*.",
+    "previous": "Hämta en pekare till underklassspecifika data som reserverats för *cls*.",
+    "proposal": "Hämta en pekare till underklassspecifika data som reserverats för *cls*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:bee5ae4826accedefca8333b9f11209a:l:sv",
+    "source": "The object *o* must be an instance of *cls*, and *cls* must have been created using negative :c:member:`PyType_Spec.basicsize`. Python does not check this.",
+    "previous": "Objektet *o* måste vara en instans av *cls*, och *cls* måste ha skapats med negativa :c:member:`PyType_Spec.basicsize`. Python kontrollerar inte detta.",
+    "proposal": "Objektet *o* måste vara en instans av *cls*, och *cls* måste ha skapats med negativt värde för :c:member:`PyType_Spec.basicsize`. Python kontrollerar inte detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:2f7c992152917cce19d4aea186072225:l:sv",
+    "source": "On error, set an exception and return ``NULL``.",
+    "previous": "Vid fel, sätt ett undantag och returnera ``NULL``.",
+    "proposal": "Vid fel, utlös ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:3dc8620c34f7755f6e9235e8d875c6dc:l:sv",
+    "source": "Return the size of the instance memory space reserved for *cls*, i.e. the size of the memory :c:func:`PyObject_GetTypeData` returns.",
+    "previous": "Returnerar storleken på det instansminnesutrymme som reserverats för *cls*, dvs. storleken på det minne som :c:func:`PyObject_GetTypeData` returnerar.",
+    "proposal": "Returnerar storleken på det instansminnesutrymme som reserverats för *cls*, dvs. storleken på det minne som :c:func:`PyObject_GetTypeData` returnerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:742e0b1ae393144de1cdd1d828520bd0:l:sv",
+    "source": "This may be larger than requested using :c:member:`-PyType_Spec.basicsize <PyType_Spec.basicsize>`; it is safe to use this larger size (e.g. with :c:func:`!memset`).",
+    "previous": "Detta kan vara större än vad som begärdes med :c:member:`\\-PyType_Spec.basicsize <PyType_Spec.basicsize>`; det är säkert att använda denna större storlek (t.ex. med :c:func:`!memset`).",
+    "proposal": "Detta kan vara större än vad som begärdes med :c:member:`-PyType_Spec.basicsize <PyType_Spec.basicsize>`. Det är säkert att använda denna större storlek (t.ex. med :c:func:`!memset`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:af3d5de9830c03519555c2d347bbefa9:l:sv",
+    "source": "The type *cls* **must** have been created using negative :c:member:`PyType_Spec.basicsize`. Python does not check this.",
+    "previous": "Typen *cls* **måste** ha skapats med negativ :c:member:`PyType_Spec.basicsize`. Python kontrollerar inte detta.",
+    "proposal": "Typen *cls* **måste** ha skapats med negativ :c:member:`PyType_Spec.basicsize`. Python kontrollerar inte detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:1ccf78b1355942ac19d4dc56ac0145c9:l:sv",
+    "source": "On error, set an exception and return a negative value.",
+    "previous": "Vid fel, skapa ett undantag och returnera ett negativt värde.",
+    "proposal": "Vid fel, skapa ett undantag och returnera ett negativt värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
