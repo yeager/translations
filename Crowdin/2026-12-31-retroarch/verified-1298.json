@@ -1,0 +1,50 @@
+[
+  {
+    "project": "retroarch",
+    "stringId": 6187337,
+    "source": "Hand shaders to the graphics driver as SPIR-V instead of cross-compiling them to GLSL first, which can shorten shader preset loading times. This is only a hint: it requires the 'GL_ARB_gl_spirv' driver extension, and any shader or driver that cannot use it silently falls back to cross-compilation. Takes effect the next time a shader preset is loaded.",
+    "old": "Skicka shaders till grafikdrivrutinen som SPIR-V i stället för att först korskompilera dem till GLSL, vilket kan förkorta inläsningstiden för shader-förinställningar. Detta är endast en rekommendation: det kräver drivrutinstillägget ”GL_ARB_gl_spirv” och en shader eller drivrutin som inte kan använda det återgår tyst till korskompilering. Träder i kraft nästa gång en shader-förinställning läses in.",
+    "text": "Skicka skuggningarna till grafikdrivrutinen som SPIR-V i stället för att först korskompilera dem till GLSL. Det kan förkorta inläsningstiden för förinställningar för skuggningar. Detta är bara en rekommendation och kräver drivrutinstillägget ”GL_ARB_gl_spirv”. Om en skuggning eller drivrutin inte stöder det används korskompilering utan något meddelande. Ändringen börjar gälla nästa gång en förinställning läses in.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6187855,
+    "source": "Workgroup or domain name. Optional in some setups.",
+    "old": "Arbetsgrupp eller domännamn. Valfritt i vissa inställningar.",
+    "text": "Namn på arbetsgruppen eller domänen. Valfritt i vissa konfigurationer.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6189441,
+    "source": "Enable SMB network share access. Ethernet is strongly recommended over Wi-Fi for a more reliable connection. Note: changes take effect the next time a share is browsed, and content already running from a share keeps its current connection.",
+    "old": "Aktivera åtkomst till SMB-nätverksresurser. Ethernet rekommenderas starkt framför Wi-Fi för en tillförlitligare anslutning. Obs: Ändringarna träder i kraft nästa gång en resurs bläddras och innehåll som redan körs från en resurs behåller sin aktuella anslutning.",
+    "text": "Aktivera åtkomst till SMB-nätverksresurser. Ethernet rekommenderas starkt framför Wi-Fi för en tillförlitligare anslutning. Obs: Ändringarna gäller nästa gång du bläddrar i en resurs. Innehåll som redan körs från en resurs behåller sin nuvarande anslutning.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6192879,
+    "source": "How hard to ask the driver for exclusive fullscreen when Windowed Fullscreen Mode is off. 'Relaxed' only permits it and the driver may decline; on the Vulkan driver that is a hint the driver has been seen to ignore, leaving the swapchain on the compositor's independent-flip path. 'Forced' takes exclusive mode explicitly and holds it. Requires VK_EXT_full_screen_exclusive.",
+    "old": "Hur kraftfullt drivrutinen ska begäras om exklusivt helskärmsläge när fönsterbaserat helskärmsläge är av. ”Avslappnat” tillåter endast läget och drivrutinen kan avböja; i Vulkan-drivrutinen är det en rekommendation som drivrutinen kan ignorera, vilket lämnar växlingskedjan på kompositorns oberoende växlingssökväg. ”Tvingat” väljer uttryckligen exklusivt läge och behåller det. Kräver VK_EXT_full_screen_exclusive.",
+    "text": "Anger hur starkt drivrutinen ska uppmanas att använda exklusivt helskärmsläge när fönsterbaserad helskärm är avstängd. ”Avslappnat” tillåter bara läget och drivrutinen kan avböja. Vulkan-drivrutinen kan ignorera rekommendationen, så att växlingskedjan blir kvar i kompositorns oberoende växlingsläge. ”Tvingat” aktiverar uttryckligen exklusivt läge och behåller det. Kräver VK_EXT_full_screen_exclusive.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6193551,
+    "source": "Which two outputs on the audio device RetroArch plays through. An ASIO device lists its outputs in numbered pairs; on a device with more than two, the first pair is not always the one your speakers or headphones are on. Pick the pair that matches the jacks you are listening to, as named by the device. Two-output devices only have 1-2.",
+    "old": "Vilka två utgångar på ljudenheten som RetroArch spelar upp genom. En ASIO-enhet listar sina utgångar i numrerade par; på en enhet med fler än två utgångar är det första paret inte alltid det som högtalarna eller hörlurarna använder. Välj paret som motsvarar uttagen du lyssnar via, enligt enhetens benämning. Enheter med två utgångar har endast 1–2.",
+    "text": "Anger vilka två utgångar på ljudenheten RetroArch spelar upp genom. En ASIO-enhet listar utgångarna i numrerade par. På en enhet med fler än två utgångar är det första paret inte alltid det som högtalarna eller hörlurarna är anslutna till. Välj paret som motsvarar de uttag du använder, enligt enhetens benämningar. Enheter med två utgångar har bara 1–2.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6193823,
+    "source": "Measure how fast the audio device really consumes samples against the system clock and trim the resampler by that amount. Every sound card's crystal is a few parts per million off; with Synchronization off nothing else corrects it and the buffer slowly drifts into a glitch no buffer size cures. The correction is tiny and inaudible. With Synchronization on the core already follows the device and nothing is applied. Only drivers that report consumption take part; the overlay shows the rate as 'Sink'.",
+    "old": "Mät hur snabbt ljudenheten faktiskt förbrukar samplingar i förhållande till systemklockan och justera omsamplaren med motsvarande mängd. Varje ljudkorts kristall avviker med några miljondelar; när synkronisering är av korrigeras det inte på annat sätt och bufferten glider långsamt mot ett ljudfel som ingen buffertstorlek kan lösa. Korrigeringen är mycket liten och ohörbar. När synkronisering är på följer kärnan redan enheten och ingen korrigering tillämpas. Endast drivrutiner som rapporterar förbrukning deltar; överlägget visar hastigheten som ”utdataenhet”.",
+    "text": "Mät hur snabbt ljudenheten faktiskt förbrukar sampel i förhållande till systemklockan och justera omsamplaren i motsvarande grad. Varje ljudkortskristall avviker med några miljondelar. När synkronisering är avstängd korrigeras inte avvikelsen på annat sätt och bufferten glider långsamt ur takt, vilket orsakar ljudfel som ingen buffertstorlek avhjälper. Korrigeringen är mycket liten och ohörbar. När synkronisering är på följer kärnan redan enheten och ingen korrigering görs. Bara drivrutiner som rapporterar förbrukning deltar. Överlägget visar hastigheten som ”Sink”.",
+    "status": "verified"
+  }
+]
