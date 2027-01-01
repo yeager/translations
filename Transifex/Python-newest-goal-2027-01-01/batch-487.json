@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:339177b7181885cd3d62b543a6f404c7:l:sv",
+    "source": "{\n    \"version\": 1,\n    \"disable_existing_loggers\": false,\n    \"formatters\": {\n        \"simple\": {\n            \"format\": \"%(levelname)-8s - %(message)s\"\n        }\n    },\n    \"handlers\": {\n        \"stdout\": {\n            \"class\": \"logging.StreamHandler\",\n            \"level\": \"INFO\",\n            \"formatter\": \"simple\",\n            \"stream\": \"ext://sys.stdout\"\n        },\n        \"stderr\": {\n            \"class\": \"logging.StreamHandler\",\n            \"level\": \"ERROR\",\n            \"formatter\": \"simple\",\n            \"stream\": \"ext://sys.stderr\"\n        },\n        \"file\": {\n            \"class\": \"logging.FileHandler\",\n            \"formatter\": \"simple\",\n            \"filename\": \"app.log\",\n            \"mode\": \"w\"\n        }\n    },\n    \"root\": {\n        \"level\": \"DEBUG\",\n        \"handlers\": [\n            \"stderr\",\n            \"stdout\",\n            \"file\"\n        ]\n    }\n}",
+    "previous": "{\n    \"version\": 1,\n    \"disable_existing_loggers\": false,\n    \"formaterare\": {\n        \"simple\": {\n            \"format\": \"%(levelname)-8s - %(message)s\"\n        }\n    },\n    \"handlers\": {\n        \"stdout\": {\n            \"class\": \"logging.StreamHandler\",\n            \"level\": \"INFO\",\n            \"formatter\": \"simple\",\n            \"stream\": \"ext://sys.stdout\"\n        },\n        \"stderr\": {\n            \"class\": \"logging.StreamHandler\",\n            \"level\": \"ERROR\",\n            \"formatter\": \"simple\",\n            \"stream\": \"ext://sys.stderr\"\n        },\n        \"file\": {\n            \"class\": \"logging.FileHandler\",\n            \"formatter\": \"simple\",\n            \"filnamn\": \"app.log\",\n            \"mode\": \"w\"\n        }\n    },\n    \"root\": {\n        \"nivå\": \"DEBUG\",\n        \"handlers\": [\n            \"stderr\",\n            \"stdout\",\n            \"file\"\n        ]\n    }\n}",
+    "proposal": "{\n    \"version\": 1,\n    \"disable_existing_loggers\": false,\n    \"formatters\": {\n        \"simple\": {\n            \"format\": \"%(levelname)-8s - %(message)s\"\n        }\n    },\n    \"handlers\": {\n        \"stdout\": {\n            \"class\": \"logging.StreamHandler\",\n            \"level\": \"INFO\",\n            \"formatter\": \"simple\",\n            \"stream\": \"ext://sys.stdout\"\n        },\n        \"stderr\": {\n            \"class\": \"logging.StreamHandler\",\n            \"level\": \"ERROR\",\n            \"formatter\": \"simple\",\n            \"stream\": \"ext://sys.stderr\"\n        },\n        \"file\": {\n            \"class\": \"logging.FileHandler\",\n            \"formatter\": \"simple\",\n            \"filename\": \"app.log\",\n            \"mode\": \"w\"\n        }\n    },\n    \"root\": {\n        \"level\": \"DEBUG\",\n        \"handlers\": [\n            \"stderr\",\n            \"stdout\",\n            \"file\"\n        ]\n    }\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:30491cfef74e94c2918c5176144fb04c:l:sv",
+    "source": "{\n    \"filters\": {\n        \"warnings_and_below\": {\n            \"()\" : \"__main__.filter_maker\",\n            \"level\": \"WARNING\"\n        }\n    }\n}",
+    "previous": "{\n    \"filter\": {\n        \"varningar_och_under\": {\n            \"()\" : \"__main__.filter_maker\",\n            \"nivå\": \"WARNING\"\n        }\n    }\n}",
+    "proposal": "{\n    \"filters\": {\n        \"warnings_and_below\": {\n            \"()\" : \"__main__.filter_maker\",\n            \"level\": \"WARNING\"\n        }\n    }\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:25892548512fa5adba462764449c3253:l:sv",
+    "source": "and changing the section on the ``stdout`` handler to add it:",
+    "previous": "och ändra avsnittet om ``stdout`` hanteraren för att lägga till det:",
+    "proposal": "och ändra avsnittet för hanteraren ``stdout`` så att filtret läggs till:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:1411cd6299b672ad1d381aee74809033:l:sv",
+    "source": "{\n    \"stdout\": {\n        \"class\": \"logging.StreamHandler\",\n        \"level\": \"INFO\",\n        \"formatter\": \"simple\",\n        \"stream\": \"ext://sys.stdout\",\n        \"filters\": [\"warnings_and_below\"]\n    }\n}",
+    "previous": "{\n    \"stdout\": {\n        \"class\": \"logging.StreamHandler\",\n        \"level\": \"INFO\",\n        \"formatter\": \"simple\",\n        \"stream\": \"ext://sys.stdout\",\n        \"filter\": [\"warnings_and_below\"]\n    }\n}",
+    "proposal": "{\n    \"stdout\": {\n        \"class\": \"logging.StreamHandler\",\n        \"level\": \"INFO\",\n        \"formatter\": \"simple\",\n        \"stream\": \"ext://sys.stdout\",\n        \"filters\": [\"warnings_and_below\"]\n    }\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:811fd15b400b9807ccc21356731002fd:l:sv",
+    "source": "A filter is just a function, so we can define the ``filter_maker`` (a factory function) as follows:",
+    "previous": "Ett filter är bara en funktion, så vi kan definiera ``filter_maker`` (en fabriksfunktion) på följande sätt:",
+    "proposal": "Ett filter är bara en funktion, så vi kan definiera ``filter_maker`` (en fabriksfunktion) på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:76ecd3ba33f19c42b65faa3927f90222:l:sv",
+    "source": "This converts the string argument passed in to a numeric level, and returns a function which only returns ``True`` if the level of the passed in record is at or below the specified level. Note that in this example I have defined the ``filter_maker`` in a test script ``main.py`` that I run from the command line, so its module will be ``__main__`` - hence the ``__main__.filter_maker`` in the filter configuration. You will need to change that if you define it in a different module.",
+    "previous": "Detta konverterar strängargumentet som skickas in till en numerisk nivå och returnerar en funktion som endast returnerar ``True`` om nivån på den skickade posten är på eller under den angivna nivån. Observera att jag i det här exemplet har definierat ``filter_maker`` i ett testskript ``main.py`` som jag kör från kommandoraden, så dess modul kommer att vara ``__main__`` - därav ``__main__.filter_maker`` i filterkonfigurationen. Du måste ändra det om du definierar det i en annan modul.",
+    "proposal": "Detta konverterar strängargumentet som skickas in till en numerisk nivå och returnerar en funktion som endast returnerar ``True`` om nivån på den skickade posten är på eller under den angivna nivån. Observera att jag i det här exemplet har definierat ``filter_maker`` i ett testskript ``main.py`` som jag kör från kommandoraden, så dess modul kommer att vara ``__main__`` - därav ``__main__.filter_maker`` i filterkonfigurationen. Du måste ändra det om du definierar det i en annan modul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:5bf38021474641c800d3133b7e508d64:l:sv",
+    "source": "With the filter added, we can run ``main.py``, which in full is:",
+    "previous": "Med filtret tillagt kan vi köra ``main.py``, som i sin helhet är:",
+    "proposal": "Med filtret tillagt kan vi köra ``main.py``, som i sin helhet är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4df7ea43b1358a6085b93842722f3a19:l:sv",
+    "source": "And after running it like this:",
+    "previous": "Och efter att ha kört det så här:",
+    "proposal": "Och efter att ha kört det så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e97444692b7509d299cade04c2241e04:l:sv",
+    "source": "python main.py 2>stderr.log >stdout.log",
+    "previous": "python main.py 2>stderr.log >stdout.log",
+    "proposal": "python main.py 2>stderr.log >stdout.log",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:000449199400ebb6a99ba426d433099e:l:sv",
+    "source": "We can see the results are as expected:",
+    "previous": "Vi kan se att resultaten är som förväntat:",
+    "proposal": "Vi kan se att resultaten är som förväntat:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:10119e764264e482609b3570e3b689df:l:sv",
+    "source": "$ more *.log\n::::::::::::::\napp.log\n::::::::::::::\nDEBUG    - A DEBUG message\nINFO     - An INFO message\nWARNING  - A WARNING message\nERROR    - An ERROR message\nCRITICAL - A CRITICAL message\n::::::::::::::\nstderr.log\n::::::::::::::\nERROR    - An ERROR message\nCRITICAL - A CRITICAL message\n::::::::::::::\nstdout.log\n::::::::::::::\nINFO     - An INFO message\nWARNING  - A WARNING message",
+    "previous": "$ mer *.log\n::::::::::::::\napp.log\n::::::::::::::\nDEBUG - Ett DEBUG-meddelande\nINFO - Ett INFO-meddelande\nWARNING - Ett varningsmeddelande\nERROR - Ett felmeddelande\nCRITICAL - Ett meddelande om CRITICAL\n::::::::::::::\nstderr.log\n::::::::::::::\nERROR - Ett felmeddelande\nCRITICAL - Ett CRITICAL-meddelande\n::::::::::::::\nstdout.log\n::::::::::::::\nINFO - Ett INFO-meddelande\nWARNING - Ett varningsmeddelande",
+    "proposal": "$ more *.log\n::::::::::::::\napp.log\n::::::::::::::\nDEBUG    - A DEBUG message\nINFO     - An INFO message\nWARNING  - A WARNING message\nERROR    - An ERROR message\nCRITICAL - A CRITICAL message\n::::::::::::::\nstderr.log\n::::::::::::::\nERROR    - An ERROR message\nCRITICAL - A CRITICAL message\n::::::::::::::\nstdout.log\n::::::::::::::\nINFO     - An INFO message\nWARNING  - A WARNING message",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:723f93010cd657d54c6b5f876124f890:l:sv",
+    "source": "Configuration server example",
+    "previous": "Exempel på konfigurationsserver",
+    "proposal": "Exempel på konfigurationsserver",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:18e6baa7848f0681952ebc547827e087:l:sv",
+    "source": "Here is an example of a module using the logging configuration server::",
+    "previous": "Här följer ett exempel på en modul som använder konfigurationsservern för loggning::",
+    "proposal": "Här följer ett exempel på en modul som använder konfigurationsservern för loggning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:1a56c3e9c02ead550fa137aa23525eae:l:sv",
+    "source": "import logging\nimport logging.config\nimport time\nimport os\n\n# read initial config file\nlogging.config.fileConfig('logging.conf')\n\n# create and start listener on port 9999\nt = logging.config.listen(9999)\nt.start()\n\nlogger = logging.getLogger('simpleExample')\n\ntry:\n    # loop through logging calls to see the difference\n    # new configurations make, until Ctrl+C is pressed\n    while True:\n        logger.debug('debug message')\n        logger.info('info message')\n        logger.warning('warn message')\n        logger.error('error message')\n        logger.critical('critical message')\n        time.sleep(5)\nexcept KeyboardInterrupt:\n    # cleanup\n    logging.config.stopListening()\n    t.join()",
+    "previous": "importera loggning\nimport loggning.config\nimportera tid\nimportera os\n\n# läs den ursprungliga konfigurationsfilen\nlogging.config.fileConfig('logging.conf')\n\n# skapa och starta lyssnare på port 9999\nt = logging.config.listen(9999)\nt.start()\n\nlogger = logging.getLogger('simpleExample')\n\nförsök:\n    # loopa genom loggningsanrop för att se skillnaden\n    # nya konfigurationer gör, tills Ctrl+C trycks in\n    while True:\n        logger.debug('debug-meddelande')\n        logger.info('infomeddelande')\n        logger.warning('varningsmeddelande')\n        logger.error('felmeddelande')\n        logger.critical(\"kritiskt meddelande\")\n        time.sleep(5)\nexcept KeyboardInterrupt:\n    # rensa upp\n    logging.config.stopListening()\n    t.join()",
+    "proposal": "import logging\nimport logging.config\nimport time\nimport os\n\n# read initial config file\nlogging.config.fileConfig('logging.conf')\n\n# create and start listener on port 9999\nt = logging.config.listen(9999)\nt.start()\n\nlogger = logging.getLogger('simpleExample')\n\ntry:\n    # loop through logging calls to see the difference\n    # new configurations make, until Ctrl+C is pressed\n    while True:\n        logger.debug('debug message')\n        logger.info('info message')\n        logger.warning('warn message')\n        logger.error('error message')\n        logger.critical('critical message')\n        time.sleep(5)\nexcept KeyboardInterrupt:\n    # cleanup\n    logging.config.stopListening()\n    t.join()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b7965be105cd78950190dbfba213bb6f:l:sv",
+    "source": "And here is a script that takes a filename and sends that file to the server, properly preceded with the binary-encoded length, as the new logging configuration::",
+    "previous": "Och här är ett skript som tar ett filnamn och skickar den filen till servern, korrekt föregången av den binärt kodade längden, som den nya loggningskonfigurationen::",
+    "proposal": "Här är ett skript som tar ett filnamn och skickar filen till servern som den nya loggningskonfigurationen, med längden först i binärkodad form:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:77b17d72d81c3a5ef311e370191a6166:l:sv",
+    "source": "#!/usr/bin/env python\nimport socket, sys, struct\n\nwith open(sys.argv[1], 'rb') as f:\n    data_to_send = f.read()\n\nHOST = 'localhost'\nPORT = 9999\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('connecting...')\ns.connect((HOST, PORT))\nprint('sending config...')\ns.send(struct.pack('>L', len(data_to_send)))\ns.send(data_to_send)\ns.close()\nprint('complete')",
+    "previous": "#!/usr/bin/env python\nimportera socket, sys, struct\n\nmed open(sys.argv[1], 'rb') som f:\n    data_att_sända = f.read()\n\nHOST = 'localhost'\nPORT = 9999\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('ansluter...')\ns.connect((HOST, PORT))\nprint('skickar konfiguration...')\ns.send(struct.pack('>L', len(data_to_send)))\ns.send(data_att_sända)\ns.close()\nprint('komplett')",
+    "proposal": "#!/usr/bin/env python\nimport socket, sys, struct\n\nwith open(sys.argv[1], 'rb') as f:\n    data_to_send = f.read()\n\nHOST = 'localhost'\nPORT = 9999\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nprint('connecting...')\ns.connect((HOST, PORT))\nprint('sending config...')\ns.send(struct.pack('>L', len(data_to_send)))\ns.send(data_to_send)\ns.close()\nprint('complete')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:940042a8325d471f2fe7d5cb85d0c1d2:l:sv",
+    "source": "Dealing with handlers that block",
+    "previous": "Hantering av handläggare som blockerar",
+    "proposal": "Hantera logghanterare som blockerar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:05f215b1e4540bde80cdccf9cc91d781:l:sv",
+    "source": "Sometimes you have to get your logging handlers to do their work without blocking the thread you're logging from. This is common in web applications, though of course it also occurs in other scenarios.",
+    "previous": "Ibland måste man få sina logghanterare att göra sitt jobb utan att blockera den tråd man loggar från. Detta är vanligt i webbapplikationer, men det förekommer naturligtvis även i andra scenarier.",
+    "proposal": "Ibland måste man få sina logghanterare att göra sitt jobb utan att blockera den tråd man loggar från. Detta är vanligt i webbapplikationer, men det förekommer naturligtvis även i andra scenarier.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:b06f23193fa93d1798d580c2270babf0:l:sv",
+    "source": "A common culprit which demonstrates sluggish behaviour is the :class:`SMTPHandler`: sending emails can take a long time, for a number of reasons outside the developer's control (for example, a poorly performing mail or network infrastructure). But almost any network-based handler can block: Even a :class:`SocketHandler` operation may do a DNS query under the hood which is too slow (and this query can be deep in the socket library code, below the Python layer, and outside your control).",
+    "previous": "En vanlig bov som uppvisar ett trögt beteende är :class:`SMTPHandler`: det kan ta lång tid att skicka e-post av ett antal anledningar som ligger utanför utvecklarens kontroll (till exempel en dåligt fungerande e-post- eller nätverksinfrastruktur). Men nästan alla nätverksbaserade hanterare kan blockera: Även en :class:`SocketHandler`-operation kan göra en DNS-fråga under huven som är för långsam (och den här frågan kan vara djupt inne i socketbibliotekskoden, under Python-lagret och utanför din kontroll).",
+    "proposal": "En vanlig orsak till fördröjningar är :class:`SMTPHandler`. Att skicka e-post kan ta lång tid av flera skäl som ligger utanför utvecklarens kontroll, till exempel en dåligt fungerande e-postserver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:667fec63e19c2ccaead10473f6da6fe2:l:sv",
+    "source": "The second part of the solution is :class:`QueueListener`, which has been designed as the counterpart to :class:`QueueHandler`.  A :class:`QueueListener` is very simple: it's passed a queue and some handlers, and it fires up an internal thread which listens to its queue for LogRecords sent from ``QueueHandlers`` (or any other source of ``LogRecords``, for that matter). The ``LogRecords`` are removed from the queue and passed to the handlers for processing.",
+    "previous": "Den andra delen av lösningen är :class:`QueueListener`, som har utformats som motsvarigheten till :class:`QueueHandler`.  En :class:`QueueListener` är mycket enkel: den får en kö och några handlers, och startar en intern tråd som lyssnar på sin kö efter LogRecords som skickas från ``QueueHandlers`` (eller någon annan källa till ``LogRecords``, för den delen). ``LogRecords`` tas bort från kön och skickas till handläggarna för bearbetning.",
+    "proposal": "Den andra delen av lösningen är :class:`QueueListener`, som har utformats som motsvarigheten till :class:`QueueHandler`.  En :class:`QueueListener` är mycket enkel: den får en kö och några handlers, och startar en intern tråd som lyssnar på sin kö efter LogRecords som skickas från ``QueueHandlers`` (eller någon annan källa till ``LogRecords``, för den delen). ``LogRecords`` tas bort från kön och skickas till handläggarna för bearbetning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:303b9c1d2da0ded0e4de8e1182d8c8e1:l:sv",
+    "source": "The advantage of having a separate :class:`QueueListener` class is that you can use the same instance to service multiple ``QueueHandlers``. This is more resource-friendly than, say, having threaded versions of the existing handler classes, which would eat up one thread per handler for no particular benefit.",
+    "previous": "Fördelen med att ha en separat :class:`QueueListener`-klass är att du kan använda samma instans för att betjäna flera ``QueueHandlers``. Detta är mer resursvänligt än att till exempel ha trådade versioner av de befintliga hanterarklasserna, som skulle äta upp en tråd per hanterare utan någon särskild fördel.",
+    "proposal": "Fördelen med en separat klass :class:`QueueListener` är att samma instans kan betjäna flera ``QueueHandlers``. Det kräver mindre resurser än att till exempel ha en separat trådad hanterare för varje logghanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:7182ebb7e09e7a4e02af78b291606cff:l:sv",
+    "source": "An example of using these two classes follows (imports omitted)::",
+    "previous": "Ett exempel på användning av dessa två klasser följer (import utelämnad)::",
+    "proposal": "Ett exempel på användning av dessa två klasser följer (import utelämnad)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:54adb180d84bc14d57d1c56d9b4ee58f:l:sv",
+    "source": "que = queue.Queue(-1)  # no limit on size\nqueue_handler = QueueHandler(que)\nhandler = logging.StreamHandler()\nlistener = QueueListener(que, handler)\nroot = logging.getLogger()\nroot.addHandler(queue_handler)\nformatter = logging.Formatter('%(threadName)s: %(message)s')\nhandler.setFormatter(formatter)\nlistener.start()\n# The log output will display the thread which generated\n# the event (the main thread) rather than the internal\n# thread which monitors the internal queue. This is what\n# you want to happen.\nroot.warning('Look out!')\nlistener.stop()",
+    "previous": "que = queue.Queue(-1) # ingen begränsning på storlek\nqueue_handler = QueueHandler(que)\nhandler = loggning.StreamHandler()\nlistener = QueueListener(que, handler)\nroot = loggning.getLogger()\nroot.addHandler(queue_handler)\nformatter = logging.formatter('%(threadName)s: %(message)s')\nhandler.setFormatter(formatter)\nlistener.start()\n# Loggutmatningen kommer att visa den tråd som genererade\n# händelsen (huvudtråden) snarare än den interna tråden som\n# tråd som övervakar den interna kön. Detta är vad\n# du vill ska hända.\nroot.warning(\"Se upp!\")\nlistener.stop()",
+    "proposal": "que = queue.Queue(-1)  # no limit on size\nqueue_handler = QueueHandler(que)\nhandler = logging.StreamHandler()\nlistener = QueueListener(que, handler)\nroot = logging.getLogger()\nroot.addHandler(queue_handler)\nformatter = logging.Formatter('%(threadName)s: %(message)s')\nhandler.setFormatter(formatter)\nlistener.start()\n# The log output will display the thread which generated\n# the event (the main thread) rather than the internal\n# thread which monitors the internal queue. This is what\n# you want to happen.\nroot.warning('Look out!')\nlistener.stop()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:dfd225ea38f70663bf28db853f59a450:l:sv",
+    "source": "which, when run, will produce:",
+    "previous": "som, när den körs, kommer att producera:",
+    "proposal": "som, när den körs, kommer att producera:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:19717978a267b03f534d9bb7f208331c:l:sv",
+    "source": "MainThread: Look out!",
+    "previous": "MainThread: Se upp!",
+    "proposal": "MainThread: Se upp!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e91128e07c52cf14833a9c6a031a8047:l:sv",
+    "source": "Although the earlier discussion wasn't specifically talking about async code, but rather about slow logging handlers, it should be noted that when logging from async code, network and even file handlers could lead to problems (blocking the event loop) because some logging is done from :mod:`asyncio` internals. It might be best, if any async code is used in an application, to use the above approach for logging, so that any blocking code runs only in the ``QueueListener`` thread.",
+    "previous": "Även om den tidigare diskussionen inte specifikt handlade om asynkron kod, utan snarare om långsamma logghanterare, bör det noteras att vid loggning från asynkron kod kan nätverks- och till och med filhanterare leda till problem (blockering av händelseslingan) eftersom viss loggning görs från :mod:`asyncio` internals. Det kan vara bäst, om någon asynkron kod används i en applikation, att använda ovanstående tillvägagångssätt för loggning, så att all blockerande kod endast körs i ``QueueListener``-tråden.",
+    "proposal": "Även om den tidigare diskussionen inte specifikt handlade om asynkron kod, utan snarare om långsamma logghanterare, bör det noteras att vid loggning från asynkron kod kan nätverks- och till och med filhanterare leda till problem (blockering av händelseslingan) eftersom viss loggning görs från :mod:`asyncio` internals. Det kan vara bäst, om någon asynkron kod används i en applikation, att använda ovanstående tillvägagångssätt för loggning, så att all blockerande kod endast körs i ``QueueListener``-tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:babc0f4cda71a3973f1d1bd7e7e928cf:l:sv",
+    "source": "Prior to Python 3.5, the :class:`QueueListener` always passed every message received from the queue to every handler it was initialized with. (This was because it was assumed that level filtering was all done on the other side, where the queue is filled.) From 3.5 onwards, this behaviour can be changed by passing a keyword argument ``respect_handler_level=True`` to the listener's constructor. When this is done, the listener compares the level of each message with the handler's level, and only passes a message to a handler if it's appropriate to do so.",
+    "previous": "Före Python 3.5 skickade :class:`QueueListener` alltid varje meddelande som togs emot från kön till varje hanterare som den initialiserades med. (Detta berodde på att det antogs att nivåfiltreringen gjordes på andra sidan, där kön fylls på) Från och med 3.5 kan detta beteende ändras genom att skicka ett nyckelordsargument ``respect_handler_level=True`` till lyssnarens konstruktör. När detta görs jämför lyssnaren nivån på varje meddelande med hanterarens nivå och skickar bara ett meddelande till en hanterare om det är lämpligt att göra det.",
+    "proposal": "Före Python 3.5 skickade :class:`QueueListener` alltid varje meddelande som togs emot från kön till varje hanterare som den initialiserades med. (Detta berodde på att det antogs att nivåfiltreringen gjordes på andra sidan, där kön fylls på) Från och med 3.5 kan detta beteende ändras genom att skicka ett nyckelordsargument ``respect_handler_level=True`` till lyssnarens konstruktör. När detta görs jämför lyssnaren nivån på varje meddelande med hanterarens nivå och skickar bara ett meddelande till en hanterare om det är lämpligt att göra det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:feb4c3d484ae156c6a273b97c9aa6289:l:sv",
+    "source": "The :class:`QueueListener` can be started (and stopped) via the :keyword:`with` statement. For example:",
+    "previous": "Klassen :class:`QueueListener` kan startas (och stoppas) via :keyword:`with`-satsen. Till exempel",
+    "proposal": "Klassen :class:`QueueListener` kan startas (och stoppas) via :keyword:`with`-satsen. Till exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:4d2504f40f8a414aeb111e7c8cc1a36a:l:sv",
+    "source": "with QueueListener(que, handler) as listener:\n    # The queue listener automatically starts\n    # when the 'with' block is entered.\n    pass\n# The queue listener automatically stops once\n# the 'with' block is exited.",
+    "previous": "med QueueListener(que, handler) som lyssnare:\n    # Kölyssnaren startar automatiskt när\n    # när \"with\"-blocket skrivs in.\n    pass\n# Kölyssnaren stoppas automatiskt när\n# \"with\"-blocket har avslutats.",
+    "proposal": "with QueueListener(que, handler) as listener:\n    # The queue listener automatically starts\n    # when the 'with' block is entered.\n    pass\n# The queue listener automatically stops once\n# the 'with' block is exited.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:e1454cfb25edd1f4dafeb99a70675619:l:sv",
+    "source": "Sending and receiving logging events across a network",
+    "previous": "Skicka och ta emot loggningshändelser över ett nätverk",
+    "proposal": "Skicka och ta emot loggningshändelser över ett nätverk",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:2093f15fbad2bca725aceaef520bcde4:l:sv",
+    "source": "Let's say you want to send logging events across a network, and handle them at the receiving end. A simple way of doing this is attaching a :class:`SocketHandler` instance to the root logger at the sending end::",
+    "previous": "Låt oss säga att du vill skicka loggningshändelser över ett nätverk och hantera dem i mottagaränden. Ett enkelt sätt att göra detta är att koppla en :class:`SocketHandler`-instans till rotloggaren i den sändande änden::",
+    "proposal": "Låt oss säga att du vill skicka loggningshändelser över ett nätverk och hantera dem i mottagaränden. Ett enkelt sätt att göra detta är att koppla en :class:`SocketHandler`-instans till rotloggaren i den sändande änden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c5e883b8102d69e5da4ff56799817629:l:sv",
+    "source": "At the receiving end, you can set up a receiver using the :mod:`socketserver` module. Here is a basic working example::",
+    "previous": "På mottagarsidan kan du sätta upp en mottagare med hjälp av modulen :mod:`socketserver`. Här är ett grundläggande arbetsexempel::",
+    "proposal": "På mottagarsidan kan du sätta upp en mottagare med hjälp av modulen :mod:`socketserver`. Här är ett grundläggande arbetsexempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:bc0212d91d0f550136cc9e49191fe8f9:l:sv",
+    "source": "import pickle\nimport logging\nimport logging.handlers\nimport socketserver\nimport struct\n\n\nclass LogRecordStreamHandler(socketserver.StreamRequestHandler):\n    \"\"\"Handler for a streaming logging request.\n\n    This basically logs the record using whatever logging policy is\n    configured locally.\n    \"\"\"\n\n    def handle(self):\n        \"\"\"\n        Handle multiple requests - each expected to be a 4-byte length,\n        followed by the LogRecord in pickle format. Logs the record\n        according to whatever policy is configured locally.\n        \"\"\"\n        while True:\n            chunk = self.connection.recv(4)\n            if len(chunk) < 4:\n                break\n            slen = struct.unpack('>L', chunk)[0]\n            chunk = self.connection.recv(slen)\n            while len(chunk) < slen:\n                chunk = chunk + self.connection.recv(slen - len(chunk))\n            obj = self.unPickle(chunk)\n            record = logging.makeLogRecord(obj)\n            self.handleLogRecord(record)\n\n    def unPickle(self, data):\n        return pickle.loads(data)\n\n    def handleLogRecord(self, record):\n        # if a name is specified, we use the named logger rather than the one\n        # implied by the record.\n        if self.server.logname is not None:\n            name = self.server.logname\n        else:\n            name = record.name\n        logger = logging.getLogger(name)\n        # N.B. EVERY record gets logged. This is because Logger.handle\n        # is normally called AFTER logger-level filtering. If you want\n        # to do filtering, do it at the client end to save wasting\n        # cycles and network bandwidth!\n        logger.handle(record)\n\nclass LogRecordSocketReceiver(socketserver.ThreadingTCPServer):\n    \"\"\"\n    Simple TCP socket-based logging receiver suitable for testing.\n    \"\"\"\n\n    allow_reuse_address = True\n\n    def __init__(self, host='localhost',\n                 port=logging.handlers.DEFAULT_TCP_LOGGING_PORT,\n                 handler=LogRecordStreamHandler):\n        socketserver.ThreadingTCPServer.__init__(self, (host, port), handler)\n        self.abort = 0\n        self.timeout = 1\n        self.logname = None\n\n    def serve_until_stopped(self):\n        import select\n        abort = 0\n        while not abort:\n            rd, wr, ex = select.select([self.socket.fileno()],\n                                       [], [],\n                                       self.timeout)\n            if rd:\n                self.handle_request()\n            abort = self.abort\n\ndef main():\n    logging.basicConfig(\n        format='%(relativeCreated)5d %(name)-15s %(levelname)-8s %(message)s')\n    tcpserver = LogRecordSocketReceiver()\n    print('About to start TCP server...')\n    tcpserver.serve_until_stopped()\n\nif __name__ == '__main__':\n    main()",
+    "previous": "importera pickle\nimport loggning\nimport logging.handlers\nimport socketserver\nimportera struct\n\n\nclass LogRecordStreamHandler(socketserver.StreamRequestHandler):\n    \"\"\"Hanterare för en begäran om strömmande loggning.\n\n    Detta loggar i princip posten med hjälp av den loggningspolicy som är\n    konfigurerad lokalt.\n    \"\"\"\n\n    def handle(self):\n        \"\"\"\n        Hantera flera förfrågningar - var och en förväntas vara 4 byte lång,\n        följt av LogRecord i pickle-format. Loggar posten\n        enligt vilken policy som helst som konfigureras lokalt.\n        \"\"\"\n        while True:\n            chunk = self.connection.recv(4)\n            om len(chunk) < 4:\n                break\n            slen = struct.unpack('>L', chunk)[0]\n            chunk = self.connection.recv(slen)\n            while len(chunk) < slen:\n                chunk = chunk + self.connection.recv(slen - len(chunk))\n            obj = self.unPickle(chunk)\n            record = loggning.makeLogRecord(obj)\n            self.handleLogRecord(record)\n\n    def unPickle(self, data):\n        return pickle.loads(data)\n\n    def handleLogRecord(self, record):\n        # om ett namn anges, använder vi den namngivna loggern snarare än den som\n        # som antyds av posten.\n        om self.server.logname inte är None:\n            namn = self.server.logname\n        i annat fall\n            namn = record.namn\n        logger = loggning.getLogger(namn)\n        # N.B. ALLA poster blir loggade. Detta beror på att Logger.handle\n        # normalt anropas EFTER filtrering på loggernivå. Om du vill\n        # göra filtrering, gör det i klientänden för att spara slöseri med\n        # cykler och nätverksbandbredd!\n        logger.handle(post)\n\nclass LogRecordSocketReceiver(socketserver.ThreadingTCPServer):\n    \"\"\"\n    Enkel TCP socket-baserad logningsmottagare lämplig för testning.\n    \"\"\"\n\n    allow_reuse_address = True\n\n    def __init__(self, host='localhost',\n                 port=logging.handlers.DEFAULT_TCP_LOGGING_PORT,\n                 handler=LogRecordStreamHandler):\n        socketserver.ThreadingTCPServer.__init__(self, (host, port), handler)\n        self.abort = 0\n        self.timeout = 1\n        self.logname = Ingen\n\n    def serve_until_stopped(self):\n        import select\n        abort = 0\n        medan inte abort:\n            rd, wr, ex = select.select([self.socket.fileno()],\n                                       [], [],\n                                       self.timeout)\n            om rd:\n                self.handle_request()\n            abort = self.abort\n\ndef main():\n    loggning.basicConfig(\n        format='%(relativeCreated)5d %(name)-15s %(levelname)-8s %(message)s')\n    tcpserver = LogRecordSocketReceiver()\n    print('På väg att starta TCP-servern...')\n    tcpserver.serve_until_stopped()\n\nif __name__ == '__main__':\n    main()",
+    "proposal": "import pickle\nimport logging\nimport logging.handlers\nimport socketserver\nimport struct\n\n\nclass LogRecordStreamHandler(socketserver.StreamRequestHandler):\n    \"\"\"Handler for a streaming logging request.\n\n    This basically logs the record using whatever logging policy is\n    configured locally.\n    \"\"\"\n\n    def handle(self):\n        \"\"\"\n        Handle multiple requests - each expected to be a 4-byte length,\n        followed by the LogRecord in pickle format. Logs the record\n        according to whatever policy is configured locally.\n        \"\"\"\n        while True:\n            chunk = self.connection.recv(4)\n            if len(chunk) < 4:\n                break\n            slen = struct.unpack('>L', chunk)[0]\n            chunk = self.connection.recv(slen)\n            while len(chunk) < slen:\n                chunk = chunk + self.connection.recv(slen - len(chunk))\n            obj = self.unPickle(chunk)\n            record = logging.makeLogRecord(obj)\n            self.handleLogRecord(record)\n\n    def unPickle(self, data):\n        return pickle.loads(data)\n\n    def handleLogRecord(self, record):\n        # if a name is specified, we use the named logger rather than the one\n        # implied by the record.\n        if self.server.logname is not None:\n            name = self.server.logname\n        else:\n            name = record.name\n        logger = logging.getLogger(name)\n        # N.B. EVERY record gets logged. This is because Logger.handle\n        # is normally called AFTER logger-level filtering. If you want\n        # to do filtering, do it at the client end to save wasting\n        # cycles and network bandwidth!\n        logger.handle(record)\n\nclass LogRecordSocketReceiver(socketserver.ThreadingTCPServer):\n    \"\"\"\n    Simple TCP socket-based logging receiver suitable for testing.\n    \"\"\"\n\n    allow_reuse_address = True\n\n    def __init__(self, host='localhost',\n                 port=logging.handlers.DEFAULT_TCP_LOGGING_PORT,\n                 handler=LogRecordStreamHandler):\n        socketserver.ThreadingTCPServer.__init__(self, (host, port), handler)\n        self.abort = 0\n        self.timeout = 1\n        self.logname = None\n\n    def serve_until_stopped(self):\n        import select\n        abort = 0\n        while not abort:\n            rd, wr, ex = select.select([self.socket.fileno()],\n                                       [], [],\n                                       self.timeout)\n            if rd:\n                self.handle_request()\n            abort = self.abort\n\ndef main():\n    logging.basicConfig(\n        format='%(relativeCreated)5d %(name)-15s %(levelname)-8s %(message)s')\n    tcpserver = LogRecordSocketReceiver()\n    print('About to start TCP server...')\n    tcpserver.serve_until_stopped()\n\nif __name__ == '__main__':\n    main()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:040690a118245e9614f01f79be0dcc0b:l:sv",
+    "source": "First run the server, and then the client. On the client side, nothing is printed on the console; on the server side, you should see something like:",
+    "previous": "Kör först servern och sedan klienten. På klientsidan skrivs ingenting ut på konsolen, men på serversidan bör du se något i stil med:",
+    "proposal": "Kör först servern och sedan klienten. På klientsidan skrivs ingenting ut på konsolen, men på serversidan bör du se något i stil med:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:9007ebe30bff32eff22009fa76f92fbb:l:sv",
+    "source": "About to start TCP server...\n   59 root            INFO     Jackdaws love my big sphinx of quartz.\n   59 myapp.area1     DEBUG    Quick zephyrs blow, vexing daft Jim.\n   69 myapp.area1     INFO     How quickly daft jumping zebras vex.\n   69 myapp.area2     WARNING  Jail zesty vixen who grabbed pay from quack.\n   69 myapp.area2     ERROR    The five boxing wizards jump quickly.",
+    "previous": "På väg att starta TCP-servern...\n   59 root INFO Jackdaws älskar min stora sfinx av kvarts.\n   59 myapp.area1 DEBUG Snabba zephyrs blåser, irriterar dumma Jim.\n   69 myapp.area1 INFO Hur snabbt hoppande zebror förargar.\n   69 myapp.area2 WARNING Fängslar en kaxig kvinna som tog betalt av en kvacksalvare.\n   69 myapp.area2 ERROR De fem boxningstrollkarlarna hoppar snabbt.",
+    "proposal": "About to start TCP server...\n   59 root            INFO     Jackdaws love my big sphinx of quartz.\n   59 myapp.area1     DEBUG    Quick zephyrs blow, vexing daft Jim.\n   69 myapp.area1     INFO     How quickly daft jumping zebras vex.\n   69 myapp.area2     WARNING  Jail zesty vixen who grabbed pay from quack.\n   69 myapp.area2     ERROR    The five boxing wizards jump quickly.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:06efb1373d599c4299667a0f91120f14:l:sv",
+    "source": "Note that there are some security issues with pickle in some scenarios. If these affect you, you can use an alternative serialization scheme by overriding the :meth:`~SocketHandler.makePickle` method and implementing your alternative there, as well as adapting the above script to use your alternative serialization.",
+    "previous": "Observera att det finns vissa säkerhetsproblem med pickle i vissa scenarier. Om dessa påverkar dig kan du använda ett alternativt serialiseringsschema genom att åsidosätta :meth:`~SocketHandler.makePickle`-metoden och implementera ditt alternativ där, samt anpassa ovanstående skript för att använda din alternativa serialisering.",
+    "proposal": "Observera att det finns vissa säkerhetsproblem med pickle i vissa scenarier. Om dessa påverkar dig kan du använda ett alternativt serialiseringsschema genom att åsidosätta :meth:`~SocketHandler.makePickle`-metoden och implementera ditt alternativ där, samt anpassa ovanstående skript för att använda din alternativa serialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:001a097c9e9cc06932a1ca4826dc077b:l:sv",
+    "source": "Running a logging socket listener in production",
+    "previous": "Kör en socketlyssnare för loggning i produktion",
+    "proposal": "Köra en socketlyssnare för loggning i produktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:c7e95b8ad69a0423fb3fe11e97748637:l:sv",
+    "source": "To run a logging listener in production, you may need to use a process-management tool such as `Supervisor <http://supervisord.org/>`_. `Here is a Gist <socket-listener-gist_>`__ which provides the bare-bones files to run the above functionality using Supervisor. It consists of the following files:",
+    "previous": "För att köra en loggningslyssnare i produktion kan du behöva använda ett processhanteringsverktyg som `Supervisor <http://supervisord.org/>`_. `Här är en Gist <socket-listener-gist_>`__ som innehåller de grundläggande filerna för att köra ovanstående funktionalitet med Supervisor. Den består av följande filer:",
+    "proposal": "För att köra en loggningslyssnare i produktion kan du behöva använda ett processhanteringsverktyg som `Supervisor <http://supervisord.org/>`_. `Här är en Gist <socket-listener-gist_>`__ som innehåller de grundläggande filerna för att köra ovanstående funktionalitet med Supervisor. Den består av följande filer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:ae21d822d879539a75c3d6fd91c2acb3:l:sv",
+    "source": "File",
+    "previous": "Fil",
+    "proposal": "Fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging-cookbook:s:977826637b43c22f5e4a1284f366f4da:l:sv",
+    "source": "Purpose",
+    "previous": "Syfte",
+    "proposal": "Syfte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
