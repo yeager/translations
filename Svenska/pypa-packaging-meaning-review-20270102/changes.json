@@ -1,0 +1,44 @@
+[
+  {
+    "context": null,
+    "source": "The published wheels require a binary-compatible version of the used library to be present on the user's system. If the library is missing or an incompatible version is installed, the Python package may fail with errors that are not clear to inexperienced users, or even misbehave at runtime.",
+    "before": "De publicerade wheel-filerna kräver att en binärkompatibel version av biblioteket finns på användarens system. Om biblioteket saknas eller om en inkompatibel version är installerad kan Python-paketet misslyckas och ge felmeddelanden som är svåra för ovana användare att förstå, eller till och med fungera felaktigt under körning.",
+    "after": "De publicerade wheel-filerna kräver att en binärkompatibel version av biblioteket finns på användarens system. Om biblioteket saknas eller om en inkompatibel version är installerad kan Python-paketet ge felmeddelanden som är svåra för ovana användare att förstå, eller till och med fungera felaktigt under körning."
+  },
+  {
+    "context": null,
+    "source": "The desirable experience for users is that once a file is yanked, when a human being is currently trying to directly install a yanked file, that it fails as if that file had been deleted. However, when a human did that awhile ago, and now a computer is just continuing to mechanically follow the original order to install the now yanked file, then it acts as if it had not been yanked.",
+    "before": "För användarna är det önskvärt att ett direkt installationsförsök av en återkallad fil misslyckas som om filen hade tagits bort. Om en människa däremot gjorde detta för en tid sedan och en dator nu bara mekaniskt följer den ursprungliga ordern att installera den numera återkallade filen, bör den agera som om filen inte hade återkallats.",
+    "after": "För användarna är det önskvärt att ett direkt installationsförsök av en återkallad fil misslyckas som om filen hade tagits bort. Om en människa däremot gjorde detta för en tid sedan och en dator nu bara mekaniskt följer den ursprungliga ordern att installera den numera återkallade filen, bör datorn agera som om filen inte hade återkallats."
+  },
+  {
+    "context": null,
+    "source": "Yanked files are always ignored, unless they are the only file that matches a version specifier that \"pins\" to an exact version using either ``==`` (without any modifiers that make it a range, such as ``.*``) or ``===``. Matching this version specifier should otherwise be done as per :ref:`the version specifiers specification <version-specifiers>` for things like local versions, zero padding, etc.",
+    "before": "Återkallade filer ignoreras alltid, utom när de är de enda filer som matchar en versionsangivelse som låser till en exakt version med antingen ``==`` (utan modifierare som gör den till ett intervall, såsom ``.*``) eller ``===``. Matchningen bör i övrigt följa :ref:`specifikationen för versionsangivelser <version-specifiers>` för exempelvis lokala versioner och nollutfyllnad.",
+    "after": "Återkallade filer ignoreras alltid, utom när en återkallad fil är den enda som matchar en versionsangivelse som låser till en exakt version med antingen ``==`` (utan modifierare som gör den till ett intervall, såsom ``.*``) eller ``===``. Matchningen bör i övrigt följa :ref:`specifikationen för versionsangivelser <version-specifiers>` för exempelvis lokala versioner och nollutfyllnad."
+  },
+  {
+    "context": null,
+    "source": "Yanked files are always ignored, unless they are the only file that matches what a lock file (such as ``Pipfile.lock`` or ``poetry.lock``) specifies to be installed. In this case, a yanked file **SHOULD** not be used when creating or updating a lock file from some input file or command.",
+    "before": "Återkallade filer ignoreras alltid, utom när de är de enda filer som matchar det som en låsfil, till exempel ``Pipfile.lock`` eller ``poetry.lock``, anger ska installeras. I det här fallet BÖR en återkallad fil inte användas när en låsfil skapas eller uppdateras från en indatafil eller ett kommando.",
+    "after": "Återkallade filer ignoreras alltid, utom när en återkallad fil är den enda som matchar det som en låsfil, till exempel ``Pipfile.lock`` eller ``poetry.lock``, anger ska installeras. I det här fallet BÖR en återkallad fil inte användas när en låsfil skapas eller uppdateras från en indatafil eller ett kommando."
+  },
+  {
+    "context": null,
+    "source": "You should generally *not* include a quality priority value for your content types, unless you have implementation specific reasons that you want the server to take into account (for example, if you're using the standard library HTML parser and you're worried that there may be some kinds of HTML responses that you're unable to parse in some edge cases).",
+    "before": "Ange i allmänhet *inte* något kvalitetsvärde för innehållstyperna, såvida det inte finns implementationsspecifika skäl som servern behöver ta hänsyn till. Ett exempel är att standardbibliotekets HTML-tolk kanske inte kan tolka vissa slags HTML-svar i enstaka gränsfall.",
+    "after": "Ange i allmänhet *inte* något kvalitetsvärde för innehållstyperna, såvida du inte har implementationsspecifika skäl som du vill att servern ska ta hänsyn till. Ett exempel är att standardbibliotekets HTML-tolk kanske inte kan tolka vissa slags HTML-svar i enstaka gränsfall."
+  },
+  {
+    "context": null,
+    "source": "The inclusion of the local version label makes it possible to differentiate upstream releases from potentially altered rebuilds by downstream integrators. The use of a local version identifier does not affect the kind of a release but, when applied to a source distribution, does indicate that it may not contain the exact same code as the corresponding upstream release.",
+    "before": "Den lokala versionsetiketten gör det möjligt att skilja uppströmsutgåvor från potentiellt ändrade ombyggen av nedströmsintegratörer. En lokal versionsidentifierare påverkar inte vilken typ av utgåva det är, men när den används för en källdistribution anger den att distributionen kanske inte innehåller exakt samma kod som motsvarande uppströmsutgåva.",
+    "after": "Den lokala versionsetiketten gör det möjligt att skilja uppströmsutgåvor från potentiellt ändrade ombyggda utgåvor från nedströmsintegratörer. En lokal versionsidentifierare påverkar inte vilken typ av utgåva det är, men när den används för en källdistribution anger den att distributionen kanske inte innehåller exakt samma kod som motsvarande uppströmsutgåva."
+  },
+  {
+    "context": null,
+    "source": "Observe that the core metadata appears in the form provided by the user (since metadata *producers* do not perform normalization), but the metadata *consumer* normalizes and identifies appropriate human-readable equivalents based on the normalized form:",
+    "before": "Observera att kärnmetadata visas i den form användaren angav, eftersom de som *producerar* metadata inte normaliserar dem. Den som *använder* metadata normaliserar däremot etiketterna och identifierar lämpliga läsbara motsvarigheter utifrån den normaliserade formen:",
+    "after": "Observera att kärnmetadata visas i den form användaren angav, eftersom de som *producerar* metadata inte normaliserar dem. Den som *använder* metadata normaliserar däremot metadata och identifierar lämpliga läsbara motsvarigheter utifrån den normaliserade formen:"
+  }
+]
