@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:ffc34bbb4b86366fe0a8119928f4d917:l:sv",
+    "source": "Abstract",
+    "previous": "Abstrakt",
+    "proposal": "Sammanfattning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:d580d235fcd8597c231645615aa44619:l:sv",
+    "source": "This document is designed to encapsulate the best practices for working with annotations dicts.  If you write Python code that examines ``__annotations__`` on Python objects, we encourage you to follow the guidelines described below.",
+    "previous": "Detta dokument är utformat för att sammanfatta de bästa metoderna för att arbeta med annotations-dikter.  Om du skriver Python-kod som undersöker ``__annotations__`` på Python-objekt, uppmuntrar vi dig att följa de riktlinjer som beskrivs nedan.",
+    "proposal": "Detta dokument är utformat för att sammanfatta de bästa metoderna för att arbeta med annotations-dikter.  Om du skriver Python-kod som undersöker ``__annotations__`` på Python-objekt, uppmuntrar vi dig att följa de riktlinjer som beskrivs nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:a337f87722d10d82366e3642db83c131:l:sv",
+    "source": "The document is organized into four sections: best practices for accessing the annotations of an object in Python versions 3.10 and newer, best practices for accessing the annotations of an object in Python versions 3.9 and older, other best practices for ``__annotations__`` that apply to any Python version, and quirks of ``__annotations__``.",
+    "previous": "Dokumentet är indelat i fyra avsnitt: bästa praxis för att komma åt anteckningarna för ett objekt i Python version 3.10 och senare, bästa praxis för att komma åt anteckningarna för ett objekt i Python version 3.9 och äldre, andra bästa praxis för ``__annotations__`` som gäller för alla Python-versioner, och egenheter med ``__annotations__``.",
+    "proposal": "Dokumentet är indelat i fyra avsnitt. De behandlar rekommenderade sätt att komma åt ett objekts annoteringar i Python 3.10 och senare, motsvarande arbetssätt i Python 3.9 och äldre, andra rekommenderade arbetssätt för ``__annotations__`` som gäller alla Python-versioner samt egenheter hos ``__annotations__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:985886ec5ec55c17314097fd0f7834a0:l:sv",
+    "source": "Note that this document is specifically about working with ``__annotations__``, not uses *for* annotations. If you're looking for information on how to use \"type hints\" in your code, please see the :mod:`typing` module.",
+    "previous": "Observera att det här dokumentet handlar specifikt om att arbeta med ``__annotations__``, inte om användningar *för* annotationer. Om du letar efter information om hur du använder \"typtips\" i din kod, se modulen :mod:`typing`.",
+    "proposal": "Observera att dokumentet handlar specifikt om att arbeta med ``__annotations__``, inte om vad annoteringar används *till*. För information om hur du använder typanvisningar i koden, se modulen :mod:`typing`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:6855f854a3df556cdb9fd4eec2872430:l:sv",
+    "source": "Accessing The Annotations Dict Of An Object In Python 3.10 And Newer",
+    "previous": "Åtkomst till Annotations Dict of An Object i Python 3.10 och nyare",
+    "proposal": "Åtkomst till ett objekts annoteringsordbok i Python 3.10 och senare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:8259c4d2250b42cdb91963daa2ac7ea2:l:sv",
+    "source": "Python 3.10 adds a new function to the standard library: :func:`inspect.get_annotations`.  In Python versions 3.10 through 3.13, calling this function is the best practice for accessing the annotations dict of any object that supports annotations.  This function can also \"un-stringize\" stringized annotations for you.",
+    "previous": "Python 3.10 lägger till en ny funktion i standardbiblioteket: :func:`inspect.get_annotations`.  I Python-versionerna 3.10 till 3.13 är det bästa sättet att komma åt annotationsdikten för alla objekt som stöder annotationer att anropa den här funktionen.  Denna funktion kan också \"avstränga\" strängade annoteringar åt dig.",
+    "proposal": "Python 3.10 lägger till en ny funktion i standardbiblioteket: :func:`inspect.get_annotations`.  I Python-versionerna 3.10 till 3.13 är det bästa sättet att komma åt annotationsdikten för alla objekt som stöder annotationer att anropa den här funktionen.  Denna funktion kan också \"avstränga\" strängade annoteringar åt dig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:ddc099f6e94b7ed96c7a6befb99fd734:l:sv",
+    "source": "In Python 3.14, there is a new :mod:`annotationlib` module with functionality for working with annotations. This includes a :func:`annotationlib.get_annotations` function, which supersedes :func:`inspect.get_annotations`.",
+    "previous": "I Python 3.14 finns en ny modul :mod:`annotationlib` med funktionalitet för att arbeta med annoteringar. Detta inkluderar en :func:`annotationlib.get_annotations`\\-funktion, som ersätter :func:`inspect.get_annotations`.",
+    "proposal": "I Python 3.14 finns en ny modul :mod:`annotationlib` med funktionalitet för att arbeta med annoteringar. Detta inkluderar en :func:`annotationlib.get_annotations`\\-funktion, som ersätter :func:`inspect.get_annotations`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:1eb83766df60706b65fd913d5b4a1c7b:l:sv",
+    "source": "If for some reason :func:`inspect.get_annotations` isn't viable for your use case, you may access the ``__annotations__`` data member manually.  Best practice for this changed in Python 3.10 as well: as of Python 3.10, ``o.__annotations__`` is guaranteed to *always* work on Python functions, classes, and modules.  If you're certain the object you're examining is one of these three *specific* objects, you may simply use ``o.__annotations__`` to get at the object's annotations dict.",
+    "previous": "Om :func:`inspect.get_annotations` av någon anledning inte är användbar för ditt användningsfall, kan du komma åt ``__annotations__`` datamedlemmen manuellt.  Bästa praxis för detta ändrades också i Python 3.10: från och med Python 3.10 garanteras ``o.__annotations__`` att *alltid* fungera på Python-funktioner, klasser och moduler.  Om du är säker på att objektet du undersöker är ett av dessa tre *specifika* objekt, kan du helt enkelt använda ``o.__annotations__`` för att komma åt objektets annotationsdiktat.",
+    "proposal": "Om :func:`inspect.get_annotations` av någon anledning inte fungerar för ditt ändamål kan du komma åt datamedlemmen ``__annotations__`` manuellt. Det rekommenderade arbetssättet ändrades också i Python 3.10. Från och med Python 3.10 garanteras ``o.__annotations__`` *alltid* fungera på Python-funktioner, klasser och moduler. Om du vet att objektet du undersöker är ett av just dessa tre slag kan du använda ``o.__annotations__`` för att komma åt objektets annoteringsordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:555c686832fdb1f90d403881e7b1a28a:l:sv",
+    "source": "However, other types of callables--for example, callables created by :func:`functools.partial`--may not have an ``__annotations__`` attribute defined.  When accessing the ``__annotations__`` of a possibly unknown object,  best practice in Python versions 3.10 and newer is to call :func:`getattr` with three arguments, for example ``getattr(o, '__annotations__', None)``.",
+    "previous": "Andra typer av callables – till exempel callables som skapats av :func:`functools.partial` – har dock inte nödvändigtvis ett attribut ``__annotations__`` definierat. När du kommer åt ``__annotations__`` för ett eventuellt okänt objekt är bästa praxis i Python version 3.10 och senare att anropa :func:`getattr` med tre argument, till exempel ``getattr(o, '__annotations__', None)``.",
+    "proposal": "Andra typer av callables – till exempel callables som skapats av :func:`functools.partial` – har dock inte nödvändigtvis ett attribut ``__annotations__`` definierat. När du kommer åt ``__annotations__`` för ett eventuellt okänt objekt är bästa praxis i Python version 3.10 och senare att anropa :func:`getattr` med tre argument, till exempel ``getattr(o, '__annotations__', None)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:ad8acd3894a2b021931c6ee31d19307c:l:sv",
+    "source": "Before Python 3.10, accessing ``__annotations__`` on a class that defines no annotations but that has a parent class with annotations would return the parent's ``__annotations__``. In Python 3.10 and newer, the child class's annotations will be an empty dict instead.",
+    "previous": "Före Python 3.10 skulle åtkomst till ``__annotations__`` på en klass som inte definierar några annoteringar men som har en föräldraklass med annoteringar returnera förälderns ``__annotations__``. I Python 3.10 och nyare kommer barnklassens annotationer att vara en tom dict istället.",
+    "proposal": "Före Python 3.10 skulle åtkomst till ``__annotations__`` på en klass som inte definierar några annoteringar men har en basklass med annoteringar returnera basklassens ``__annotations__``. I Python 3.10 och senare får den härledda klassen i stället en tom annoteringsordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:9e5406a19214c827a5f2dce31a174069:l:sv",
+    "source": "Accessing The Annotations Dict Of An Object In Python 3.9 And Older",
+    "previous": "Åtkomst till Annotations Dict of An Object i Python 3.9 och äldre",
+    "proposal": "Åtkomst till ett objekts annoteringsordbok i Python 3.9 och äldre",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:a0d6928a688219a428f78d421e918c0e:l:sv",
+    "source": "In Python 3.9 and older, accessing the annotations dict of an object is much more complicated than in newer versions. The problem is a design flaw in these older versions of Python, specifically to do with class annotations.",
+    "previous": "I Python 3.9 och äldre är det mycket mer komplicerat att komma åt annotationsdikten för ett objekt än i nyare versioner. Problemet är ett designfel i dessa äldre versioner av Python, särskilt när det gäller klassannoteringar.",
+    "proposal": "I Python 3.9 och äldre är det mycket mer komplicerat att komma åt annotationsdikten för ett objekt än i nyare versioner. Problemet är ett designfel i dessa äldre versioner av Python, särskilt när det gäller klassannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:e48c60e256d3e6b0f5dd1b901aa2d7ba:l:sv",
+    "source": "Best practice for accessing the annotations dict of other objects--functions, other callables, and modules--is the same as best practice for 3.10, assuming you aren't calling :func:`inspect.get_annotations`: you should use three-argument :func:`getattr` to access the object's ``__annotations__`` attribute.",
+    "previous": "Bästa praxis för att komma åt annotationsdikten för andra objekt - funktioner, andra anropsbara objekt och moduler - är densamma som bästa praxis för 3.10, förutsatt att du inte anropar :func:`inspect.get_annotations`: du bör använda treargument :func:`getattr` för att komma åt objektets ``__annotations__``\\-attribut.",
+    "proposal": "Bästa praxis för att komma åt annotationsdikten för andra objekt - funktioner, andra anropsbara objekt och moduler - är densamma som bästa praxis för 3.10, förutsatt att du inte anropar :func:`inspect.get_annotations`: du bör använda treargument :func:`getattr` för att komma åt objektets ``__annotations__``\\-attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:a5458b710b8694016a3003f8dffecd77:l:sv",
+    "source": "Unfortunately, this isn't best practice for classes.  The problem is that, since ``__annotations__`` is optional on classes, and because classes can inherit attributes from their base classes, accessing the ``__annotations__`` attribute of a class may inadvertently return the annotations dict of a *base class.* As an example::",
+    "previous": "Tyvärr är detta inte bästa praxis för klasser.  Problemet är att eftersom ``__annotations__`` är valfritt för klasser, och eftersom klasser kan ärva attribut från sina basklasser, kan åtkomst till ``__annotations__``\\-attributet för en klass oavsiktligt returnera annotationsdikten för en *basklass.* Som ett exempel::",
+    "proposal": "Tyvärr är detta inte bästa praxis för klasser.  Problemet är att eftersom ``__annotations__`` är valfritt för klasser, och eftersom klasser kan ärva attribut från sina basklasser, kan åtkomst till ``__annotations__``\\-attributet för en klass oavsiktligt returnera annotationsdikten för en *basklass.* Som ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:abdcb92b3e771e7b385eaf2633cbb069:l:sv",
+    "source": "class Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)",
+    "previous": "class Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)",
+    "proposal": "class Base:\n    a: int = 3\n    b: str = 'abc'\n\nclass Derived(Base):\n    pass\n\nprint(Derived.__annotations__)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:654ca5b600be6f9b6079cf3add3cf90d:l:sv",
+    "source": "This will print the annotations dict from ``Base``, not ``Derived``.",
+    "previous": "Detta kommer att skriva ut annoteringsdikten från ``Base``, inte ``Derived``.",
+    "proposal": "Detta kommer att skriva ut annoteringsdikten från ``Base``, inte ``Derived``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:a4d37c643b9790b85446cf4dba834bbc:l:sv",
+    "source": "Your code will have to have a separate code path if the object you're examining is a class (``isinstance(o, type)``). In that case, best practice relies on an implementation detail of Python 3.9 and before: if a class has annotations defined, they are stored in the class's :attr:`~type.__dict__` dictionary.  Since the class may or may not have annotations defined, best practice is to call the :meth:`~dict.get` method on the class dict.",
+    "previous": "Din kod måste ha en separat kodväg om objektet du undersöker är en klass (``isinstance(o, type)``). I det fallet förlitar sig bästa praxis på en implementeringsdetalj i Python 3.9 och tidigare: om en klass har annotationer definierade lagras de i klassens :attr:`~type.__dict__`\\-ordbok.  Eftersom klassen kanske eller kanske inte har annotationer definierade är bästa praxis att anropa metoden :meth:`~dict.get` på klassen dict.",
+    "proposal": "Koden behöver en separat kodväg om objektet du undersöker är en klass (``isinstance(o, type)``). Då bygger det rekommenderade arbetssättet på en implementationsdetalj i Python 3.9 och äldre. Om klassen har definierade annoteringar lagras de i klassens :attr:`~type.__dict__`-ordbok. Eftersom klassen kan sakna annoteringar bör du anropa metoden :meth:`~dict.get` på klassens ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:87a054adf2b7fa7e4eb88a52165756e8:l:sv",
+    "source": "To put it all together, here is some sample code that safely accesses the ``__annotations__`` attribute on an arbitrary object in Python 3.9 and before::",
+    "previous": "För att sammanfatta det hela, här är några exempel på kod som på ett säkert sätt kommer åt attributet ``__annotations__`` på ett godtyckligt objekt i Python 3.9 och tidigare::",
+    "proposal": "För att sammanfatta det hela, här är några exempel på kod som på ett säkert sätt kommer åt attributet ``__annotations__`` på ett godtyckligt objekt i Python 3.9 och tidigare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:fa9cedf0b6926af40269843809a706ba:l:sv",
+    "source": "if isinstance(o, type):\n    ann = o.__dict__.get('__annotations__', None)\nelse:\n    ann = getattr(o, '__annotations__', None)",
+    "previous": "if isinstance(o, typ):\n    ann = o.__dict__.get('__annotations__', None)\nelse:\n    ann = getattr(o, '__annotations__', None)",
+    "proposal": "if isinstance(o, type):\n    ann = o.__dict__.get('__annotations__', None)\nelse:\n    ann = getattr(o, '__annotations__', None)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:c09a3cacb8068f39aa27ff04ffb25c00:l:sv",
+    "source": "After running this code, ``ann`` should be either a dictionary or ``None``.  You're encouraged to double-check the type of ``ann`` using :func:`isinstance` before further examination.",
+    "previous": "Efter att ha kört den här koden bör ``ann`` vara antingen en dictionary eller ``None``.  Du uppmanas att dubbelkolla typen av ``ann`` med hjälp av :func:`isinstance` innan vidare undersökning.",
+    "proposal": "Efter att koden har körts bör ``ann`` vara antingen en ordbok eller ``None``. Kontrollera gärna typen på ``ann`` med :func:`isinstance` innan du undersöker värdet vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
