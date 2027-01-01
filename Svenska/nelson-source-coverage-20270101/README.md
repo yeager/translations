@@ -7,3 +7,9 @@ The two sv_SE JSON files preserve all 7,664 upstream keys. The draft reuses matc
 These are working drafts. Most unique messages still require semantic review. No upstream or Weblate submission was made. The hosted component's keys cannot be replaced with these differently structured files.
 
 The build checks key coverage and protected formatting tokens. Gettext, l10n-lint, svlang, Hunspell Swedish, Swedish terminology and translation-memory tools were run. The lint report records the remaining warnings. Term and memory matches are suggestions and do not certify meaning.
+
+## Diagnostic review
+
+An additional 102 diagnostic messages were rewritten after screening for English error prefixes left in Swedish. diagnostic-review.json records the original and revised text. The revisions preserve code identifiers, format markers and literal option values. In particular, default and other option names remain in English where they are program inputs.
+
+The rebuilt 7,664-key catalog passes the protected-token checks. L10n-lint reports 0 errors and 108 warnings. Some warnings remain for punctuation, repeated words and formatting conventions. The remaining machine translations still need semantic review.
