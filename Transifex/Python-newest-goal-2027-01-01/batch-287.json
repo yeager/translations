@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tls:s:fbbf9e08c0f7e443b4d2e0c13e8a26b9:l:sv",
+    "source": "This version of the API does not support platforms where the native TLS key is defined in a way that cannot be safely cast to ``int``.  On such platforms, :c:func:`PyThread_create_key` will return immediately with a failure status, and the other TLS functions will all be no-ops on such platforms.",
+    "previous": "Den här versionen av API:et stöder inte plattformar där den ursprungliga TLS-nyckeln definieras på ett sätt som inte säkert kan kastas till ``int``.  På sådana plattformar kommer :c:func:`PyThread_create_key` att returnera omedelbart med en felstatus, och de andra TLS-funktionerna kommer alla att vara no-ops på sådana plattformar.",
+    "proposal": "Den här versionen av API:et stöder inte plattformar där den inbyggda TLS-nyckeln definieras på ett sätt som inte säkert kan typomvandlas till ``int``. På sådana plattformar returnerar :c:func:`PyThread_create_key` omedelbart med en felstatus och de andra TLS-funktionerna gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:a23ff96b90bb31e06d892f3a064ca514:l:sv",
+    "source": "Tuple Objects",
+    "previous": "Tuple-objekt",
+    "proposal": "Tuple-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:d67d090ddde2d7e29d8545ad4d555ca6:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents a Python tuple object.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar ett Python tuple-objekt.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar ett Python-tupelobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:eb3ea85a3365c09536a7882ec5c6aa85:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python tuple type; it is the same object as :class:`tuple` in the Python layer.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons tupeltyp; det är samma objekt som :class:`tuple` i Python-lagret.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons tupeltyp; det är samma objekt som :class:`tuple` i Python-lagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:6d0916b87fb79e6d3b2c9855977bb619:l:sv",
+    "source": "Return a new tuple object of size *len*, or ``NULL`` with an exception set on failure.",
+    "previous": "Returnerar ett nytt tuple-objekt av storleken *len*, eller ``NULL`` med en undantagsuppsättning vid fel.",
+    "proposal": "Returnerar ett nytt tupelobjekt av storleken *len* eller ``NULL`` med ett angivet undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:1928c760f63f53199bf69b09e144e924:l:sv",
+    "source": "Return a new tuple object of size *n*, or ``NULL`` with an exception set on failure. The tuple values are initialized to the subsequent *n* C arguments pointing to Python objects. ``PyTuple_Pack(2, a, b)`` is equivalent to ``Py_BuildValue(\"(OO)\", a, b)``.",
+    "previous": "Returnerar ett nytt tuple-objekt av storlek *n*, eller ``NULL`` med en exception set vid misslyckande. Tupelvärdena initialiseras till de efterföljande *n* C-argumenten som pekar på Python-objekt. ``PyTuple_Pack(2, a, b)`` är ekvivalent med ``Py_BuildValue(\"(OO)\", a, b)``.",
+    "proposal": "Returnerar ett nytt tupelobjekt av storleken *n* eller ``NULL`` med ett angivet undantag vid fel. Tupelvärdena initialiseras till de efterföljande *n* C-argumenten som pekar på Python-objekt. ``PyTuple_Pack(2, a, b)`` motsvarar ``Py_BuildValue(\"(OO)\", a, b)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:d5abc4716ec21df4c7ad55b937592d45:l:sv",
+    "source": "Like :c:func:`PyTuple_Size`, but without error checking.",
+    "previous": "Som :c:func:`PyTuple_Size`, men utan felkontroll.",
+    "proposal": "Som :c:func:`PyTuple_Size`, men utan felkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:aaf07811106e40eb63c47e525e76ad39:l:sv",
+    "source": "Return the object at position *pos* in the tuple pointed to by *p*.  If *pos* is negative or out of bounds, return ``NULL`` and set an :exc:`IndexError` exception.",
+    "previous": "Returnerar objektet på position *pos* i den tupel som *p* pekar på.  Om *pos* är negativ eller utanför gränserna, returneras ``NULL`` och ett :exc:`IndexError` undantag anges.",
+    "proposal": "Returnerar objektet på position *pos* i den tupel som *p* pekar på.  Om *pos* är negativ eller utanför gränserna, returneras ``NULL`` och ett undantaget :exc:`IndexError` anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:a4c800068862a05bccc5b40216620f96:l:sv",
+    "source": "The returned reference is borrowed from the tuple *p* (that is: it is only valid as long as you hold a reference to *p*). To get a :term:`strong reference`, use :c:func:`Py_NewRef(PyTuple_GetItem(...)) <Py_NewRef>` or :c:func:`PySequence_GetItem`.",
+    "previous": "Den returnerade referensen är lånad från tupeln *p* (det vill säga: den är bara giltig så länge du har en referens till *p*). För att få en :term:`strong reference`, använd :c:func:`Py_NewRef(PyTuple_GetItem(...)) <Py_NewRef>` eller :c:func:`PySequence_GetItem`.",
+    "proposal": "Den returnerade referensen är lånad från tupeln *p* (det vill säga: den är bara giltig så länge du har en referens till *p*). För att få en :term:`strong reference`, använd :c:func:`Py_NewRef(PyTuple_GetItem(...)) <Py_NewRef>` eller :c:func:`PySequence_GetItem`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:bda7eab7ff26671979645e38541771e3:l:sv",
+    "source": "Like :c:func:`PyTuple_GetItem`, but does no checking of its arguments.",
+    "previous": "Som :c:func:`PyTuple_GetItem`, men gör ingen kontroll av argumenten.",
+    "proposal": "Som :c:func:`PyTuple_GetItem`, men gör ingen kontroll av argumenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:35f1d8736043b47e80c14ec695dfa31b:l:sv",
+    "source": "Return the slice of the tuple pointed to by *p* between *low* and *high*, or ``NULL`` with an exception set on failure.",
+    "previous": "Returnerar den del av tupeln som pekas ut av *p* mellan *low* och *high*, eller ``NULL`` med en undantagsuppsättning vid fel.",
+    "proposal": "Returnerar den del av tupeln som pekas ut av *p* mellan *low* och *high*, eller ``NULL`` med ett angivet undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:76251b800360ce228f29d37c3612715a:l:sv",
+    "source": "This is the equivalent of the Python expression ``p[low:high]``. Indexing from the end of the tuple is not supported.",
+    "previous": "Detta är motsvarigheten till Python-uttrycket ``p[low:high]``. Indexering från slutet av tupeln stöds inte.",
+    "proposal": "Detta är motsvarigheten till Python-uttrycket ``p[low:high]``. Indexering från slutet av tupeln stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:e58cf0673244408d0ada4191c6f6ad73:l:sv",
+    "source": "Bounds checking is performed as an assertion if Python is built in :ref:`debug mode <debug-build>` or :option:`with assertions <--with-assertions>`.",
+    "previous": "Gränskontroll utförs som ett påstående om Python är byggt i :ref:`debugläge <debug-build>` eller :option:`med påstående <--with-assertions>`.",
+    "proposal": "Gränskontroll utförs som ett villkor i en assert-sats om Python byggs i :ref:`debugläge <debug-build>` eller :option:`med assert-satser <--with-assertions>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:9f9386cb4f4f071da6b306de76987b28:l:sv",
+    "source": "Can be used to resize a tuple.  *newsize* will be the new length of the tuple. Because tuples are *supposed* to be immutable, this should only be used if there is only one reference to the object.  Do *not* use this if the tuple may already be known to some other part of the code.  The tuple will always grow or shrink at the end.  Think of this as destroying the old tuple and creating a new one, only more efficiently.  Returns ``0`` on success. Client code should never assume that the resulting value of ``*p`` will be the same as before calling this function. If the object referenced by ``*p`` is replaced, the original ``*p`` is destroyed.  On failure, returns ``-1`` and sets ``*p`` to ``NULL``, and raises :exc:`MemoryError` or :exc:`SystemError`.",
+    "previous": "Kan användas för att ändra storlek på en tupel.  *newsize* kommer att vara den nya längden på tupeln. Eftersom tuplar *förutsätts* vara oföränderliga bör detta endast användas om det bara finns en referens till objektet.  Använd *inte* detta om tupeln redan kan vara känd av någon annan del av koden.  Tupeln kommer alltid att växa eller krympa i slutet.  Tänk på detta som att förstöra den gamla tupeln och skapa en ny, fast mer effektivt.  Returnerar ``0`` vid framgång. Klientkoden bör aldrig anta att det resulterande värdet av ``*p`` kommer att vara detsamma som innan funktionen anropades. Om objektet som refereras till av ``*p`` ersätts, förstörs det ursprungliga ``*p``.  Om funktionen misslyckas, returneras ``\\-1`` och ``*p`` sätts till ``NULL``, och ger upphov till :exc:`MemoryError` eller :exc:`SystemError`.",
+    "proposal": "Kan användas för att ändra storlek på en tupel.  *newsize* kommer att vara den nya längden på tupeln. Eftersom tuplar *förutsätts* vara oföränderliga bör detta endast användas om det bara finns en referens till objektet.  Använd *inte* detta om tupeln redan kan vara känd av någon annan del av koden.  Tupeln kommer alltid att växa eller krympa i slutet.  Tänk på detta som att förstöra den gamla tupeln och skapa en ny, fast mer effektivt.  Returnerar ``0`` vid framgång. Klientkoden bör aldrig anta att det resulterande värdet av ``*p`` kommer att vara detsamma som innan funktionen anropades. Om objektet som ``*p`` refererar till ersätts, förstörs det ursprungliga objektet.  Om funktionen misslyckas, returneras ``-1`` och ``*p`` sätts till ``NULL``, vilket ger upphov till :exc:`MemoryError` eller :exc:`SystemError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:db509f68bbcea57bc1be8424dfdc343a:l:sv",
+    "source": "Struct Sequence Objects",
+    "previous": "Struct Sequence Objects",
+    "proposal": "Struktursekvensobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:2d7d0659709f358a7135f11b390cacc6:l:sv",
+    "source": "Create a new struct sequence type from the data in *desc*, described below. Instances of the resulting type can be created with :c:func:`PyStructSequence_New`.",
+    "previous": "Skapar en ny struct sequence-typ från data i *desc*, enligt beskrivningen nedan. Instanser av den resulterande typen kan skapas med :c:func:`PyStructSequence_New`.",
+    "proposal": "Skapar en ny struktursekvenstyp från data i *desc*, enligt beskrivningen nedan. Instanser av den resulterande typen kan skapas med :c:func:`PyStructSequence_New`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:66da951b9d09e87e9809656b5fbf94df:l:sv",
+    "source": "Return ``NULL`` with an exception set on failure.",
+    "previous": "Returnerar ``NULL`` med en exceptionell uppsättning vid fel.",
+    "proposal": "Returnerar ``NULL`` med ett angivet undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:85d377a3840a61e78b5ab31d9b7a4c1b:l:sv",
+    "source": "Like :c:func:`PyStructSequence_InitType`, but returns ``0`` on success and ``-1`` with an exception set on failure.",
+    "previous": "Som :c:func:`PyStructSequence_InitType`, men returnerar ``0`` vid framgång och ``\\-1`` med en exception set vid misslyckande.",
+    "proposal": "Som :c:func:`PyStructSequence_InitType`, men returnerar ``0`` vid framgång och ``-1`` med ett angivet undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:c817672ec321b41cea32ccdfbd84613c:l:sv",
+    "source": "Pointer to docstring for the type or ``NULL`` to omit.",
+    "previous": "Pekare till docstring för typen eller ``NULL`` för att utelämna.",
+    "proposal": "Pekare till dokumentationssträngen för typen eller ``NULL`` för att utelämna den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--tuple:s:bc8715dad53c9ec7d6d8d9e530b836b6:l:sv",
+    "source": "Pointer to ``NULL``-terminated array with field names of the new type.",
+    "previous": "Pekare till en ``NULL``\\-avslutad array med fältnamn av den nya typen.",
+    "proposal": "Pekare till en ``NULL``-avslutad array med fältnamn för den nya typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
