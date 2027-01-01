@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:c0986aa57c6b7ec4af24e612fcded16c:l:sv",
+    "source": "Requesting zero elements or elements of size zero bytes returns a distinct non-``NULL`` pointer if possible, as if ``PyObject_Calloc(1, 1)`` had been called instead.",
+    "previous": "Om man begär noll element eller element med storleken noll bytes returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyObject_Calloc(1, 1)`` hade anropats istället.",
+    "proposal": "Om man begär noll element eller element med storleken noll bytes returneras en distinkt icke-``NULL`` pekare om möjligt, som om ``PyObject_Calloc(1, 1)`` hade anropats istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:0110ec3b94f6658e4d4d600de2fea30e:l:sv",
+    "source": "If *p* is ``NULL``, the call is equivalent to ``PyObject_Malloc(n)``; else if *n* is equal to zero, the memory block is resized but is not freed, and the returned pointer is non-``NULL``.",
+    "previous": "Om *p* är ``NULL`` motsvarar anropet ``PyObject_Malloc(n)``; om *n* är lika med noll ändras minnesblockets storlek men det frigörs inte och den returnerade pekaren är inte ``NULL``.",
+    "proposal": "Om *p* är ``NULL`` motsvarar anropet ``PyObject_Malloc(n)``; om *n* är lika med noll ändras minnesblockets storlek men det frigörs inte och den returnerade pekaren är inte ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:51e18cf56bb1d5ee87c8e71655657dd4:l:sv",
+    "source": "Unless *p* is ``NULL``, it must have been returned by a previous call to :c:func:`PyObject_Malloc`, :c:func:`PyObject_Realloc` or :c:func:`PyObject_Calloc`.",
+    "previous": "Om inte *p* är ``NULL`` måste den ha returnerats av ett tidigare anrop till :c:func:`PyObject_Malloc`, :c:func:`PyObject_Realloc` eller :c:func:`PyObject_Calloc`.",
+    "proposal": "Om inte *p* är ``NULL`` måste den ha returnerats av ett tidigare anrop till :c:func:`PyObject_Malloc`, :c:func:`PyObject_Realloc` eller :c:func:`PyObject_Calloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:1d28f8a4c4d8e1e7ee06448dc8881297:l:sv",
+    "source": "If the request fails, :c:func:`PyObject_Realloc` returns ``NULL`` and *p* remains a valid pointer to the previous memory area.",
+    "previous": "Om begäran misslyckas returnerar :c:func:`PyObject_Realloc` ``NULL`` och *p* förblir en giltig pekare till det tidigare minnesområdet.",
+    "proposal": "Om begäran misslyckas returnerar :c:func:`PyObject_Realloc` ``NULL`` och *p* förblir en giltig pekare till det tidigare minnesområdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:52cdd89ee2519acf56a7be8e172b793e:l:sv",
+    "source": "Frees the memory block pointed to by *p*, which must have been returned by a previous call to :c:func:`PyObject_Malloc`, :c:func:`PyObject_Realloc` or :c:func:`PyObject_Calloc`.  Otherwise, or if ``PyObject_Free(p)`` has been called before, undefined behavior occurs.",
+    "previous": "Frigör minnesblocket som pekas ut av *p*, vilket måste ha returnerats av ett tidigare anrop till :c:func:`PyObject_Malloc`, :c:func:`PyObject_Realloc` eller :c:func:`PyObject_Calloc`.  Annars, eller om ``PyObject_Free(p)`` har anropats tidigare, uppstår ett odefinierat beteende.",
+    "proposal": "Frigör minnesblocket som pekas ut av *p*, vilket måste ha returnerats av ett tidigare anrop till :c:func:`PyObject_Malloc`, :c:func:`PyObject_Realloc` eller :c:func:`PyObject_Calloc`.  Annars, eller om ``PyObject_Free(p)`` har anropats tidigare, uppstår ett odefinierat beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:aa5b69d4785e2e94472e6244e4b865fa:l:sv",
+    "source": "Do not call this directly to free an object's memory; call the type's :c:member:`~PyTypeObject.tp_free` slot instead.",
+    "previous": "Anropa inte detta direkt för att frigöra ett objekts minne; anropa istället typens :c:member:`~PyTypeObject.tp_free` slot.",
+    "proposal": "Anropa inte detta direkt för att frigöra ett objekts minne. Anropa i stället typens :c:member:`~PyTypeObject.tp_free` slot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:90bef502a163c420abc2f16fef86eaae:l:sv",
+    "source": "Do not use this for memory allocated by :c:macro:`PyObject_GC_New` or :c:macro:`PyObject_GC_NewVar`; use :c:func:`PyObject_GC_Del` instead.",
+    "previous": "Använd inte detta för minne som allokerats av :c:macro:`PyObject_GC_New` eller :c:macro:`PyObject_GC_NewVar`; använd istället :c:func:`PyObject_GC_Del`.",
+    "proposal": "Använd inte detta för minne som allokerats av :c:macro:`PyObject_GC_New` eller :c:macro:`PyObject_GC_NewVar`; använd i stället :c:func:`PyObject_GC_Del`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:498284cfd2481dc1d8a9b20eeab1d654:l:sv",
+    "source": ":c:func:`PyObject_GC_Del` is the equivalent of this function for memory allocated by types that support garbage collection.",
+    "previous": ":c:func:`PyObject_GC_Del` är motsvarigheten till denna funktion för minne som allokerats av typer som stöder garbage collection.",
+    "proposal": ":c:func:`PyObject_GC_Del` är motsvarigheten till denna funktion för minne som allokerats av typer som stöder skräpsamling.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:e5a360822682e91846156d64918d156d:l:sv",
+    "source": "Default Memory Allocators",
+    "previous": "Standard minnesallokatorer",
+    "proposal": "Standardallokerare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f6c50b285f6ca04bf4caf32d2aaa103d:l:sv",
+    "source": "Default memory allocators:",
+    "previous": "Standardminnesallokatorer:",
+    "proposal": "Standardminnesallokatorer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:41ce711f2c8e882ba8f384bdc3d45e1f:l:sv",
+    "source": "Configuration",
+    "previous": "Konfiguration",
+    "proposal": "Konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:4e140ba723a03baa6948340bf90e2ef6:l:sv",
+    "source": "Name",
+    "previous": "Namn",
+    "proposal": "Namn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:d014d485cb5da41e9b6de13ea491562a:l:sv",
+    "source": "PyMem_RawMalloc",
+    "previous": "PyMem_RawMalloc",
+    "proposal": "PyMem_RawMalloc",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:1f390fd12abfa6c57e1b74e7fb72b74d:l:sv",
+    "source": "PyMem_Malloc",
+    "previous": "PyMem_Malloc",
+    "proposal": "PyMem_Malloc",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:bde4466e5e16c55cc4246d41129bb0d3:l:sv",
+    "source": "PyObject_Malloc",
+    "previous": "PyObject_Malloc",
+    "proposal": "PyObject_Malloc",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f0573a13167692719b6c9bb2a6a7372f:l:sv",
+    "source": "Release build",
+    "previous": "Release-version",
+    "proposal": "Release-version",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:05daf89fdee11a01fe976cacdfbdbb04:l:sv",
+    "source": "Debug build",
+    "previous": "Felsök byggnaden",
+    "proposal": "Felsökningsbygge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:59fc723bd4ccc1eeacf4878d7c90aa03:l:sv",
+    "source": "``malloc`` + debug",
+    "previous": "``malloc`` + felsökning",
+    "proposal": "``malloc`` + felsökning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:441d0e2c3ebb4b51f80ec22651baa7e4:l:sv",
+    "source": "``pymalloc`` + debug",
+    "previous": "``pymalloc`` + felsökning",
+    "proposal": "``pymalloc`` + felsökning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
