@@ -1,0 +1,352 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:10c3679adbcf6acfcd0d824452c4a5b1:l:sv",
+    "source": "Parsing arguments and building values",
+    "previous": "Tolkning av argument och skapande av värden",
+    "proposal": "Tolkning av argument och skapande av värden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:89955e1a252832e6102d15f0525bc7d1:l:sv",
+    "source": "These functions are useful when creating your own extension functions and methods.  Additional information and examples are available in :ref:`extending-index`.",
+    "previous": "Dessa funktioner är användbara när du skapar dina egna tilläggsfunktioner och metoder.  Ytterligare information och exempel finns i :ref:`extending-index`.",
+    "proposal": "Dessa funktioner är användbara när du skapar dina egna tilläggsfunktioner och metoder.  Ytterligare information och exempel finns i :ref:`extending-index`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:9e0e9d0f3028023e1bfb282b255c6057:l:sv",
+    "source": "The first three of these functions described, :c:func:`PyArg_ParseTuple`, :c:func:`PyArg_ParseTupleAndKeywords`, and :c:func:`PyArg_Parse`, all use *format strings* which are used to tell the function about the expected arguments.  The format strings use the same syntax for each of these functions.",
+    "previous": "De tre först beskrivna funktionerna, :c:func:`PyArg_ParseTuple`, :c:func:`PyArg_ParseTupleAndKeywords` och :c:func:`PyArg_Parse`, använder alla *formatsträngar* som används för att tala om för funktionen vilka argument som förväntas.  Formatsträngarna använder samma syntax för var och en av dessa funktioner.",
+    "proposal": "De tre först beskrivna funktionerna, :c:func:`PyArg_ParseTuple`, :c:func:`PyArg_ParseTupleAndKeywords` och :c:func:`PyArg_Parse`, använder alla *formatsträngar* som används för att tala om för funktionen vilka argument som förväntas.  Formatsträngarna använder samma syntax för var och en av dessa funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:cf925538927899b78265636f4f0b6eb4:l:sv",
+    "source": "A format string consists of zero or more \"format units.\"  A format unit describes one Python object; it is usually a single character or a parenthesized sequence of format units.  With a few exceptions, a format unit that is not a parenthesized sequence normally corresponds to a single address argument to these functions.  In the following description, the quoted form is the format unit; the entry in (round) parentheses is the Python object type that matches the format unit; and the entry in [square] brackets is the type of the C variable(s) whose address should be passed.",
+    "previous": "En formatsträng består av noll eller fler \"formatenheter\"  En formatenhet beskriver ett Python-objekt; det är vanligtvis ett enda tecken eller en parentetisk sekvens av formatenheter.  Med några få undantag motsvarar en formatenhet som inte är en parentetisk sekvens normalt ett enda adressargument till dessa funktioner.  I följande beskrivning är den citerade formen formatenheten; posten inom (runda) parenteser är Python-objekttypen som matchar formatenheten; och posten inom [hakparenteser] är typen av C-variabeln(erna) vars adress ska skickas.",
+    "proposal": "En formatsträng består av noll eller fler ”formatenheter”. En formatenhet beskriver ett Python-objekt; det är vanligtvis ett enda tecken eller en sekvens inom parentes av formatenheter.  Med några få undantag motsvarar en formatenhet som inte är en sekvens inom parentes normalt ett enda adressargument till dessa funktioner.  I följande beskrivning är den citerade formen formatenheten; posten inom (runda) parenteser är Python-objekttypen som matchar formatenheten; och posten inom [hakparenteser] är typen av C-variabeln(erna) vars adress ska skickas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:31132b936f9cf9d0e0ed14750eb7c969:l:sv",
+    "source": "On Python 3.12 and older, the macro :c:macro:`!PY_SSIZE_T_CLEAN` must be defined before including :file:`Python.h` to use all ``#`` variants of formats (``s#``, ``y#``, etc.) explained below. This is not necessary on Python 3.13 and later.",
+    "previous": "På Python 3.12 och äldre måste makrot :c:macro:`!PY_SSIZE_T_CLEAN` definieras innan :file:`Python.h` inkluderas för att använda alla ``#`` varianter av format (``s#``, ``y#``, etc.) som förklaras nedan. Detta är inte nödvändigt i Python 3.13 och senare.",
+    "proposal": "På Python 3.12 och äldre måste makrot :c:macro:`!PY_SSIZE_T_CLEAN` definieras innan :file:`Python.h` inkluderas för att använda alla ``#`` varianter av format (``s#``, ``y#``, etc.) som förklaras nedan. Detta är inte nödvändigt i Python 3.13 och senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:1a56813f6e7a726639f9c21d57927204:l:sv",
+    "source": "Unless otherwise stated, buffers are not NUL-terminated.",
+    "previous": "Om inget annat anges är buffertar inte NUL-terminerade.",
+    "proposal": "Om inget annat anges är buffertar inte NUL-terminerade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:0fdef8664cdb2ffe9ede8cbfd88443ea:l:sv",
+    "source": "Formats such as ``y*`` and ``s*`` fill a :c:type:`Py_buffer` structure. This locks the underlying buffer so that the caller can subsequently use the buffer even inside a :c:type:`Py_BEGIN_ALLOW_THREADS` block without the risk of mutable data being resized or destroyed. As a result, **you have to call** :c:func:`PyBuffer_Release` after you have finished processing the data (or in any early abort case).",
+    "previous": "Format som ``y*`` och ``s*`` fyller en :c:type:`Py_buffer`-struktur. Detta låser den underliggande bufferten så att anroparen därefter kan använda bufferten även inom ett :c:type:`Py_BEGIN_ALLOW_THREADS`-block utan att riskera att muterbara data ändras i storlek eller förstörs. Som ett resultat måste **du anropa** :c:func:`PyBuffer_Release` efter att du har avslutat bearbetningen av data (eller i något tidigt avbrottsfall).",
+    "proposal": "Format som ``y*`` och ``s*`` fyller en :c:type:`Py_buffer`-struktur. Detta låser den underliggande bufferten så att anroparen därefter kan använda bufferten även inom ett :c:type:`Py_BEGIN_ALLOW_THREADS`-block utan att riskera att föränderliga data ändras i storlek eller förstörs. Därför måste **du anropa** :c:func:`PyBuffer_Release` efter att du har avslutat bearbetningen av data (eller i något tidigt avbrottsfall).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:58794f8b4525a81c9286a5aa6910b946:l:sv",
+    "source": "The ``es``, ``es#``, ``et`` and ``et#`` formats allocate the result buffer. **You have to call** :c:func:`PyMem_Free` after you have finished processing the data (or in any early abort case).",
+    "previous": "Formaten ``es``, ``es#``, ``et`` och ``et#`` allokerar resultatbufferten. **Du måste anropa** :c:func:`PyMem_Free` när du är klar med databehandlingen (eller vid ett tidigt avbrott).",
+    "proposal": "Formaten ``es``, ``es#``, ``et`` och ``et#`` allokerar resultatbufferten. **Du måste anropa** :c:func:`PyMem_Free` när du är klar med databehandlingen (eller vid ett tidigt avbrott).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:6596050415ffcafd9c291fe487c7d4c2:l:sv",
+    "source": "Other formats take a :class:`str` or a read-only :term:`bytes-like object`, such as :class:`bytes`, and provide a ``const char *`` pointer to its buffer. In this case the buffer is \"borrowed\": it is managed by the corresponding Python object, and shares the lifetime of this object. You won't have to release any memory yourself.",
+    "previous": "Andra format tar en :class:`str` eller en skrivskyddad :term:`bytes-liknande objekt`, såsom :class:`bytes`, och tillhandahåller en ``const char *`` pekare till dess buffert. I detta fall är bufferten \"lånad\": den hanteras av motsvarande Python-objekt och har samma livstid som detta objekt. Du kommer inte att behöva frigöra något minne själv.",
+    "proposal": "Andra format tar en :class:`str` eller ett skrivskyddat :term:`bytesliknande objekt`, såsom :class:`bytes`, och tillhandahåller en ``const char *`` pekare till dess buffert. I detta fall är bufferten \"lånad\": den hanteras av motsvarande Python-objekt och har samma livstid som detta objekt. Du kommer inte att behöva frigöra något minne själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:fe17652703c1e8eb55be7585165c3ad2:l:sv",
+    "source": "To ensure that the underlying buffer may be safely borrowed, the object's :c:member:`PyBufferProcs.bf_releasebuffer` field must be ``NULL``. This disallows common mutable objects such as :class:`bytearray`, but also some read-only objects such as :class:`memoryview` of :class:`bytes`.",
+    "previous": "För att säkerställa att den underliggande bufferten kan lånas på ett säkert sätt måste objektets fält :c:member:`PyBufferProcs.bf_releasebuffer` vara ``NULL``. Detta tillåter inte vanliga föränderliga objekt som :class:`bytearray`, men även vissa skrivskyddade objekt som :class:`memoryview` av :class:`bytes`.",
+    "proposal": "För att säkerställa att den underliggande bufferten kan lånas på ett säkert sätt måste objektets fält :c:member:`PyBufferProcs.bf_releasebuffer` vara ``NULL``. Detta tillåter inte vanliga föränderliga objekt som :class:`bytearray`, och inte heller vissa skrivskyddade objekt som :class:`memoryview` av :class:`bytes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:cdda6058d6dc1fb8710efa4065587faf:l:sv",
+    "source": "Besides this ``bf_releasebuffer`` requirement, there is no check to verify whether the input object is immutable (e.g. whether it would honor a request for a writable buffer, or whether another thread can mutate the data).",
+    "previous": "Förutom detta ``bf_releasebuffer``-krav finns det ingen kontroll för att verifiera om inmatningsobjektet är oföränderligt (t.ex. om det skulle uppfylla en begäran om en skrivbar buffert, eller om en annan tråd kan mutera data).",
+    "proposal": "Förutom detta ``bf_releasebuffer``-krav finns det ingen kontroll för att verifiera om inmatningsobjektet är oföränderligt (t.ex. om det skulle uppfylla en begäran om en skrivbar buffert, eller om en annan tråd kan mutera data).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c1886a7a3a48c9291e9c8c46243acaa8:l:sv",
+    "source": "``s`` (:class:`str`) [const char \\*]",
+    "previous": "``s`` (:class:`str`) [const char \\*]",
+    "proposal": "``s`` (:class:`str`) [const char \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:aaddeb673a8f11051e60a787751c5ba4:l:sv",
+    "source": "Convert a Unicode object to a C pointer to a character string. A pointer to an existing string is stored in the character pointer variable whose address you pass.  The C string is NUL-terminated. The Python string must not contain embedded null code points; if it does, a :exc:`ValueError` exception is raised. Unicode objects are converted to C strings using ``'utf-8'`` encoding. If this conversion fails, a :exc:`UnicodeError` is raised.",
+    "previous": "Konverterar ett Unicode-objekt till en C-pekare till en teckensträng. En pekare till en befintlig sträng lagras i den teckenpekarvariabel vars adress du skickar.  C-strängen är NUL-terminerad. Python-strängen får inte innehålla inbäddade nollkodpunkter; om den gör det, uppstår ett :exc:`ValueError`-undantag. Unicode-objekt konverteras till C-strängar med kodningen ``'utf-8'``. Om denna konvertering misslyckas, uppstår ett :exc:`UnicodeError`.",
+    "proposal": "Konverterar ett Unicode-objekt till en C-pekare till en teckensträng. En pekare till en befintlig sträng lagras i den teckenpekarvariabel vars adress du skickar.  C-strängen är NUL-terminerad. Python-strängen får inte innehålla inbäddade nollkodpunkter; om den gör det, uppstår ett :exc:`ValueError`-undantag. Unicode-objekt konverteras till C-strängar med kodningen ``'utf-8'``. Om denna konvertering misslyckas, uppstår ett :exc:`UnicodeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:f6cdbcd041e218444078be6109ab2ba8:l:sv",
+    "source": "Previously, :exc:`TypeError` was raised when embedded null code points were encountered in the Python string.",
+    "previous": "Tidigare gav :exc:`TypeError` upphov till fel när inbäddade nollkodpunkter påträffades i Python-strängen.",
+    "proposal": "Tidigare restes :exc:`TypeError` när inbäddade nollkodpunkter påträffades i Python-strängen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:60a29905b14c230b276e7bf74035d79d:l:sv",
+    "source": "Like ``s*``, except that it provides a :ref:`borrowed buffer <c-arg-borrowed-buffer>`. The result is stored into two C variables, the first one a pointer to a C string, the second one its length. The string may contain embedded null bytes. Unicode objects are converted to C strings using ``'utf-8'`` encoding.",
+    "previous": "Som ``s*``, förutom att den tillhandahåller en :ref:`lånad buffert <c-arg-borrowed-buffer>`. Resultatet lagras i två C-variabler, den första en pekare till en C-sträng, den andra dess längd. Strängen kan innehålla inbäddade nollbytes. Unicode-objekt konverteras till C-strängar med kodningen ``'utf-8'``.",
+    "proposal": "Som ``s*``, förutom att den tillhandahåller en :ref:`lånad buffert <c-arg-borrowed-buffer>`. Resultatet lagras i två C-variabler, den första en pekare till en C-sträng, den andra dess längd. Strängen kan innehålla inbäddade nollbytes. Unicode-objekt konverteras till C-strängar med kodningen ``'utf-8'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:1fc72c6daef0e0f2b99717ae5a02c90b:l:sv",
+    "source": "``z`` (:class:`str` or ``None``) [const char \\*]",
+    "previous": "``z`` (:class:`str` eller ``None``) [const char \\*]",
+    "proposal": "``z`` (:class:`str` eller ``None``) [const char \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:f7b2a0e5d53d3fd55d16ea4f2fe445fd:l:sv",
+    "source": "Previously, :exc:`TypeError` was raised when embedded null bytes were encountered in the bytes buffer.",
+    "previous": "Tidigare skapades :exc:`TypeError` när inbäddade nullbytes påträffades i bytesbufferten.",
+    "proposal": "Tidigare restes :exc:`TypeError` när inbäddade nullbytes påträffades i bytesbufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c11073d0265fcb439b5a0bb09fea922d:l:sv",
+    "source": "This variant on ``s*`` doesn't accept Unicode objects, only bytes-like objects.  **This is the recommended way to accept binary data.**",
+    "previous": "Den här varianten av ``s*`` accepterar inte Unicode-objekt, utan endast bytesliknande objekt.  **Detta är det rekommenderade sättet att acceptera binära data",
+    "proposal": "Den här varianten av ``s*`` accepterar inte Unicode-objekt, utan endast bytesliknande objekt.  **Detta är det rekommenderade sättet att acceptera binära data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:097ed7e14e2f60ffb6dd43f5fa21793e:l:sv",
+    "source": "This variant on ``s#`` doesn't accept Unicode objects, only bytes-like objects.",
+    "previous": "Den här varianten av ``s#`` accepterar inte Unicode-objekt, utan endast bytesliknande objekt.",
+    "proposal": "Den här varianten av ``s#`` accepterar inte Unicode-objekt, utan endast bytesliknande objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:5caa7f9a796c8ebb651366e9a32d726f:l:sv",
+    "source": "``S`` (:class:`bytes`) [PyBytesObject \\*]",
+    "previous": "``S`` (:class:`bytes`) [PyBytesObject \\*]",
+    "proposal": "``S`` (:class:`bytes`) [PyBytesObject \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:fd407cbb183062d70fac46dc78013fea:l:sv",
+    "source": "Requires that the Python object is a :class:`bytes` object, without attempting any conversion.  Raises :exc:`TypeError` if the object is not a bytes object.  The C variable may also be declared as :c:expr:`PyObject*`.",
+    "previous": "Kräver att Python-objektet är ett :class:`bytes`-objekt, utan att försöka någon konvertering.  Utlöser :exc:`TypeError` om objektet inte är ett bytes-objekt.  C-variabeln kan också deklareras som :c:expr:`PyObject*`.",
+    "proposal": "Kräver att Python-objektet är ett :class:`bytes`-objekt, utan att försöka någon konvertering.  Utlöser :exc:`TypeError` om objektet inte är ett bytes-objekt.  C-variabeln kan också deklareras som :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:d4a22f12c427fa088a44a5a1083d4d78:l:sv",
+    "source": "``Y`` (:class:`bytearray`) [PyByteArrayObject \\*]",
+    "previous": "``Y`` (:class:`bytearray`) [PyByteArrayObject \\*]",
+    "proposal": "``Y`` (:class:`bytearray`) [PyByteArrayObject \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:b6818af09e85d6e07ed0be053648b2da:l:sv",
+    "source": "Requires that the Python object is a :class:`bytearray` object, without attempting any conversion.  Raises :exc:`TypeError` if the object is not a :class:`bytearray` object. The C variable may also be declared as :c:expr:`PyObject*`.",
+    "previous": "Kräver att Python-objektet är ett :class:`bytearray`-objekt, utan att försöka någon konvertering.  Utlöser :exc:`TypeError` om objektet inte är ett :class:`bytearray`-objekt. C-variabeln kan också deklareras som :c:expr:`PyObject*`.",
+    "proposal": "Kräver att Python-objektet är ett :class:`bytearray`-objekt, utan att försöka någon konvertering.  Utlöser :exc:`TypeError` om objektet inte är ett :class:`bytearray`-objekt. C-variabeln kan också deklareras som :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:3e43bb4b37df10d145d06e4001c0576d:l:sv",
+    "source": "``U`` (:class:`str`) [PyObject \\*]",
+    "previous": "``U`` (:class:`str`) [PyObject \\*]",
+    "proposal": "``U`` (:class:`str`) [PyObject \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:78e9bbf967354b4af4f465c4beb669eb:l:sv",
+    "source": "Requires that the Python object is a Unicode object, without attempting any conversion.  Raises :exc:`TypeError` if the object is not a Unicode object.  The C variable may also be declared as :c:expr:`PyObject*`.",
+    "previous": "Kräver att Python-objektet är ett Unicode-objekt, utan att försöka någon konvertering.  Utlöser :exc:`TypeError` om objektet inte är ett Unicode-objekt.  C-variabeln kan också deklareras som :c:expr:`PyObject*`.",
+    "proposal": "Kräver att Python-objektet är ett Unicode-objekt, utan att försöka någon konvertering.  Utlöser :exc:`TypeError` om objektet inte är ett Unicode-objekt.  C-variabeln kan också deklareras som :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:bef6fe153409d4b5c41f64d68e2592c7:l:sv",
+    "source": "This format accepts any object which implements the read-write buffer interface. It fills a :c:type:`Py_buffer` structure provided by the caller. The buffer may contain embedded null bytes. The caller has to call :c:func:`PyBuffer_Release` when it is done with the buffer.",
+    "previous": "Det här formatet accepterar alla objekt som implementerar gränssnittet för läsning och skrivning av buffertar. Det fyller en :c:type:`Py_buffer`-struktur som anroparen tillhandahåller. Bufferten kan innehålla inbäddade NUL-byte. Anroparen måste anropa :c:func:`PyBuffer_Release` när den är klar med bufferten.",
+    "proposal": "Det här formatet accepterar alla objekt som implementerar gränssnittet för läsning och skrivning av buffertar. Det fyller en :c:type:`Py_buffer`-struktur som anroparen tillhandahåller. Bufferten kan innehålla inbäddade NUL-byte. Anroparen måste anropa :c:func:`PyBuffer_Release` när den är klar med bufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:8a3b6470d92e1f256981f67d8b882a0f:l:sv",
+    "source": "``es`` (:class:`str`) [const char \\*encoding, char \\*\\*buffer]",
+    "previous": "``es`` (:class:`str`) [const char \\*encoding, char \\*\\\\*buffer]",
+    "proposal": "``es`` (:class:`str`) [const char \\*encoding, char \\*\\\\*buffer]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:a19a886fa69f28bf6febe224a84c0d14:l:sv",
+    "source": "This variant on ``s`` is used for encoding Unicode into a character buffer. It only works for encoded data without embedded NUL bytes.",
+    "previous": "Denna variant av ``s`` används för att koda Unicode till en teckenbuffert. Den fungerar endast för kodade data utan inbäddade NUL-bytes.",
+    "proposal": "Denna variant av ``s`` används för att koda Unicode till en teckenbuffert. Den fungerar endast för kodade data utan inbäddade NUL-bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:88977b312163cf20078ea3da2d616f0b:l:sv",
+    "source": "This format requires two arguments.  The first is only used as input, and must be a :c:expr:`const char*` which points to the name of an encoding as a NUL-terminated string, or ``NULL``, in which case ``'utf-8'`` encoding is used. An exception is raised if the named encoding is not known to Python.  The second argument must be a :c:expr:`char**`; the value of the pointer it references will be set to a buffer with the contents of the argument text. The text will be encoded in the encoding specified by the first argument.",
+    "previous": "Detta format kräver två argument.  Det första används endast som indata och måste vara ett :c:expr:`const char*` som pekar på namnet på en kodning som en NUL-terminerad sträng, eller ``NULL``, i vilket fall kodningen ``'utf-8'`` används. Ett undantag uppstår om den angivna kodningen inte är känd av Python.  Det andra argumentet måste vara ett :c:expr:`char**`; värdet på pekaren som det refererar till kommer att sättas till en buffert med innehållet i argumentets text. Texten kommer att kodas i den kodning som anges av det första argumentet.",
+    "proposal": "Detta format kräver två argument.  Det första används endast som indata och måste vara ett :c:expr:`const char*` som pekar på namnet på en kodning som en NUL-terminerad sträng, eller ``NULL``, i vilket fall kodningen ``'utf-8'`` används. Ett undantag uppstår om den angivna kodningen inte är känd av Python.  Det andra argumentet måste vara ett :c:expr:`char**`; värdet på pekaren som det refererar till kommer att sättas till en buffert med innehållet i argumentets text. Texten kommer att kodas i den kodning som anges av det första argumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:986f36c1d82aec932216b1cd0d981132:l:sv",
+    "source": ":c:func:`PyArg_ParseTuple` will allocate a buffer of the needed size, copy the encoded data into this buffer and adjust *\\*buffer* to reference the newly allocated storage.  The caller is responsible for calling :c:func:`PyMem_Free` to free the allocated buffer after use.",
+    "previous": ":c:func:`PyArg_ParseTuple` kommer att allokera en buffert av den storlek som behövs, kopiera den kodade datan till denna buffert och justera *\\*buffer* för att referera till den nyligen allokerade lagringen.  Anroparen är ansvarig för att anropa :c:func:`PyMem_Free` för att frigöra den allokerade bufferten efter användning.",
+    "proposal": ":c:func:`PyArg_ParseTuple` kommer att allokera en buffert av den storlek som behövs, kopiera den kodade datan till denna buffert och justera *\\*buffer* för att referera till den nyligen allokerade lagringen.  Anroparen är ansvarig för att anropa :c:func:`PyMem_Free` för att frigöra den allokerade bufferten efter användning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:d63588776330b408100de7c7e0f53ed9:l:sv",
+    "source": "``et`` (:class:`str`, :class:`bytes` or :class:`bytearray`) [const char \\*encoding, char \\*\\*buffer]",
+    "previous": "``et`` (:class:`str`, :class:`bytes` eller :class:`bytearray`) [const char \\*encoding, char \\*\\\\buffer]",
+    "proposal": "``et`` (:class:`str`, :class:`bytes` eller :class:`bytearray`) [const char \\*encoding, char \\*\\\\buffer]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:1eb21e64f2dba7c155d411d5c1e37f96:l:sv",
+    "source": "Same as ``es`` except that byte string objects are passed through without recoding them.  Instead, the implementation assumes that the byte string object uses the encoding passed in as parameter.",
+    "previous": "Samma som ``es`` förutom att byte-strängobjekt skickas igenom utan att omkoda dem.  Istället antar implementationen att byte-strängobjektet använder den kodning som skickas in som parameter.",
+    "proposal": "Samma som ``es`` förutom att bytessträngobjekt skickas igenom utan att omkoda dem.  I stället antar implementationen att bytessträngobjektet använder den kodning som skickas in som parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:d15bb50cb8064c2b357fb131b7c8f978:l:sv",
+    "source": "``es#`` (:class:`str`) [const char \\*encoding, char \\*\\*buffer, :c:type:`Py_ssize_t` \\*buffer_length]",
+    "previous": "``es#`` (:class:`str`) [const char \\*encoding, char \\*\\\\*buffer, :c:type:`Py_ssize_t` \\*buffer_length]",
+    "proposal": "``es#`` (:class:`str`) [const char \\*encoding, char \\*\\\\*buffer, :c:type:`Py_ssize_t` \\*buffer_length]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:8d224eeb8277a7e36ad3b087690d113c:l:sv",
+    "source": "This variant on ``s#`` is used for encoding Unicode into a character buffer. Unlike the ``es`` format, this variant allows input data which contains NUL characters.",
+    "previous": "Denna variant av ``s#`` används för att koda Unicode till en teckenbuffert. Till skillnad från formatet ``es`` tillåter den här varianten indata som innehåller NUL-tecken.",
+    "proposal": "Denna variant av ``s#`` används för att koda Unicode till en teckenbuffert. Till skillnad från formatet ``es`` tillåter den här varianten indata som innehåller NUL-tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:9e845ba2db05669d25413fcd8354621e:l:sv",
+    "source": "It requires three arguments.  The first is only used as input, and must be a :c:expr:`const char*` which points to the name of an encoding as a NUL-terminated string, or ``NULL``, in which case ``'utf-8'`` encoding is used. An exception is raised if the named encoding is not known to Python.  The second argument must be a :c:expr:`char**`; the value of the pointer it references will be set to a buffer with the contents of the argument text. The text will be encoded in the encoding specified by the first argument. The third argument must be a pointer to an integer; the referenced integer will be set to the number of bytes in the output buffer.",
+    "previous": "Den kräver tre argument.  Det första används endast som indata och måste vara en :c:expr:`const char*` som pekar på namnet på en kodning som en NUL-terminerad sträng, eller ``NULL``, i vilket fall kodningen ``'utf-8'`` används. Ett undantag uppstår om den angivna kodningen inte är känd av Python.  Det andra argumentet måste vara ett :c:expr:`char**`; värdet på pekaren som det refererar till kommer att sättas till en buffert med innehållet i argumentets text. Texten kommer att kodas i den kodning som anges av det första argumentet. Det tredje argumentet måste vara en pekare till ett heltal; det refererade heltalet kommer att sättas till antalet bytes i utmatningsbufferten.",
+    "proposal": "Den kräver tre argument.  Det första används endast som indata och måste vara en :c:expr:`const char*` som pekar på namnet på en kodning som en NUL-terminerad sträng, eller ``NULL``, i vilket fall kodningen ``'utf-8'`` används. Ett undantag uppstår om den angivna kodningen inte är känd av Python.  Det andra argumentet måste vara ett :c:expr:`char**`; värdet på pekaren som det refererar till kommer att sättas till en buffert med innehållet i argumentets text. Texten kommer att kodas i den kodning som anges av det första argumentet. Det tredje argumentet måste vara en pekare till ett heltal; det refererade heltalet kommer att sättas till antalet bytes i utmatningsbufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c8cdcabd14ae3f19039ff75178bf8df7:l:sv",
+    "source": "There are two modes of operation:",
+    "previous": "Det finns två olika driftlägen:",
+    "proposal": "Det finns två olika driftlägen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:a787c839731fb977d2552f609515c2dd:l:sv",
+    "source": "If *\\*buffer* points a ``NULL`` pointer, the function will allocate a buffer of the needed size, copy the encoded data into this buffer and set *\\*buffer* to reference the newly allocated storage.  The caller is responsible for calling :c:func:`PyMem_Free` to free the allocated buffer after usage.",
+    "previous": "Om *\\*buffer* pekar på en ``NULL``-pekare, kommer funktionen att allokera en buffert av den storlek som behövs, kopiera de kodade data till denna buffert och sätta *\\*buffer* att referera till den nyligen allokerade lagringen.  Anroparen är ansvarig för att anropa :c:func:`PyMem_Free` för att frigöra den allokerade bufferten efter användning.",
+    "proposal": "Om *\\*buffer* pekar på en ``NULL``-pekare, kommer funktionen att allokera en buffert av den storlek som behövs, kopiera de kodade data till denna buffert och sätta *\\*buffer* att referera till den nyligen allokerade lagringen.  Anroparen är ansvarig för att anropa :c:func:`PyMem_Free` för att frigöra den allokerade bufferten efter användning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:b9ec1f362fa846b366c896bc2cc40322:l:sv",
+    "source": "If *\\*buffer* points to a non-``NULL`` pointer (an already allocated buffer), :c:func:`PyArg_ParseTuple` will use this location as the buffer and interpret the initial value of *\\*buffer_length* as the buffer size.  It will then copy the encoded data into the buffer and NUL-terminate it.  If the buffer is not large enough, a :exc:`ValueError` will be set.",
+    "previous": "Om *\\*buffer* pekar på en pekare som inte är ``NULL`` (en redan allokerad buffert) kommer :c:func:`PyArg_ParseTuple` att använda denna plats som buffert och tolka det initiala värdet för *\\*buffer_length* som buffertstorleken.  Därefter kopieras de kodade data till bufferten och avslutas med NUL.  Om bufferten inte är tillräckligt stor kommer ett :exc:`ValueError` att anges.",
+    "proposal": "Om *\\*buffer* pekar på en pekare som inte är ``NULL`` (en redan allokerad buffert) kommer :c:func:`PyArg_ParseTuple` att använda denna plats som buffert och tolka det initiala värdet för *\\*buffer_length* som buffertstorleken.  Därefter kopieras de kodade data till bufferten och avslutas med NUL.  Om bufferten inte är tillräckligt stor kommer ett :exc:`ValueError` att anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:67d0dc073f61de6ac766fde34a5f5686:l:sv",
+    "source": "``et#`` (:class:`str`, :class:`bytes` or :class:`bytearray`) [const char \\*encoding, char \\*\\*buffer, :c:type:`Py_ssize_t` \\*buffer_length]",
+    "previous": "``et#`` (:class:`str`, :class:`bytes` eller :class:`bytearray`) [const char \\*encoding, char \\*\\*buffer, :c:type:`Py_ssize_t` \\*buffer_length]",
+    "proposal": "``et#`` (:class:`str`, :class:`bytes` eller :class:`bytearray`) [const char \\*encoding, char \\*\\*buffer, :c:type:`Py_ssize_t` \\*buffer_length]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:1feea5bfd9616c967d754acdeb2ff8b0:l:sv",
+    "source": "Same as ``es#`` except that byte string objects are passed through without recoding them. Instead, the implementation assumes that the byte string object uses the encoding passed in as parameter.",
+    "previous": "Samma som ``es#`` förutom att byte-strängobjekt skickas igenom utan att omkoda dem. Istället antar implementationen att byte-strängobjektet använder den kodning som skickas in som parameter.",
+    "proposal": "Samma som ``es#`` förutom att bytessträngobjekt skickas igenom utan att omkoda dem. I stället antar implementationen att bytessträngobjektet använder den kodning som skickas in som parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:f2b72d6cbb1b58c64945af311fb5d09f:l:sv",
+    "source": "``u``, ``u#``, ``Z``, and ``Z#`` are removed because they used a legacy ``Py_UNICODE*`` representation.",
+    "previous": "``u``, ``u#``, ``Z`` och ``Z#`` tas bort eftersom de använde en äldre ``Py_UNICODE*``-representation.",
+    "proposal": "``u``, ``u#``, ``Z`` och ``Z#`` tas bort eftersom de använde en äldre ``Py_UNICODE*``-representation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:f4fb5178a590901877826fcf082157a3:l:sv",
+    "source": "Numbers",
+    "previous": "Nummer",
+    "proposal": "Tal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:7900b5d48568404c6acc69ef71a37423:l:sv",
+    "source": "These formats allow representing Python numbers or single characters as C numbers. Formats that require :class:`int`, :class:`float` or :class:`complex` can also use the corresponding special methods :meth:`~object.__index__`, :meth:`~object.__float__` or :meth:`~object.__complex__` to convert the Python object to the required type.",
+    "previous": "Dessa format gör det möjligt att representera Python-tal eller enstaka tecken som C-tal. Format som kräver :class:`int`, :class:`float` eller :class:`complex` kan också använda motsvarande specialmetoder :meth:`~object.__index__`, :meth:`~object.__float__` eller :meth:`~object.__complex__` för att konvertera Python-objektet till önskad typ.",
+    "proposal": "Dessa format gör det möjligt att representera Python-tal eller enstaka tecken som C-tal. Format som kräver :class:`int`, :class:`float` eller :class:`complex` kan också använda motsvarande specialmetoder :meth:`~object.__index__`, :meth:`~object.__float__` eller :meth:`~object.__complex__` för att konvertera Python-objektet till önskad typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:8370cfc8362ebad870d45c5279518bd4:l:sv",
+    "source": "``b`` (:class:`int`) [unsigned char]",
+    "previous": "``b`` (:class:`int`) [unsigned char]",
+    "proposal": "``b`` (:class:`int`) [unsigned char]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:64d6ad11d9ea3a96f573d500b3bad331:l:sv",
+    "source": "Convert a nonnegative Python integer to an unsigned tiny integer, stored in a C :c:expr:`unsigned char`.",
+    "previous": "Konverterar ett icke-negativt Python heltal till ett osignerat litet heltal, lagrat i en C :c:expr:`unsigned char`.",
+    "proposal": "Konverterar ett icke-negativt Python-heltal till ett osignerat litet heltal, lagrat i en C :c:expr:`unsigned char`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:50d55d0cc7e9d869ef21276308f2a981:l:sv",
+    "source": "``B`` (:class:`int`) [unsigned char]",
+    "previous": "``B`` (:class:`int`) [unsigned char]",
+    "proposal": "``B`` (:class:`int`) [unsigned char]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:f96bcc1f42fcdd8e7e22b1e2d15ef9a9:l:sv",
+    "source": "Convert a Python integer to a C :c:expr:`short int`.",
+    "previous": "Konvertera ett heltal i Python till ett C :c:expr:`short int`.",
+    "proposal": "Konvertera ett heltal i Python till ett C :c:expr:`short int`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:286d51f06dcbb021099c07fd03e25cbb:l:sv",
+    "source": "``H`` (:class:`int`) [unsigned short int]",
+    "previous": "``H`` (:class:`int`) [unsigned short int]",
+    "proposal": "``H`` (:class:`int`) [unsigned short int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:cc1edb08cc5b24aec15b248d358dfd08:l:sv",
+    "source": "Convert a Python integer to a plain C :c:expr:`int`.",
+    "previous": "Konvertera ett heltal från Python till ett vanligt C :c:expr:`int`.",
+    "proposal": "Konvertera ett heltal från Python till ett vanligt C :c:expr:`int`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:3ee23f84985646aaa50f062e9f18cbc2:l:sv",
+    "source": "``I`` (:class:`int`) [unsigned int]",
+    "previous": "``I`` (:class:`int`) [unsigned int]",
+    "proposal": "``I`` (:class:`int`) [unsigned int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
