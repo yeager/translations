@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:80792ce25c7a6b6f353654aa0dbda4d7:l:sv",
+    "source": "object representation",
+    "previous": "objektrepresentation",
+    "proposal": "objektrepresentation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:4176dc12ae52e9521f031bd85914c039:l:sv",
+    "source": "repr",
+    "previous": "repr",
+    "proposal": "repr",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:504e2cf22d88ee31850b06ea7ef24bf6:l:sv",
+    "source": "Defining Extension Types: Tutorial",
+    "previous": "Definiera typer av tillägg: Handledning",
+    "proposal": "Definiera tilläggstyper: handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c2ce9cbf7a004be580f4a02a16a4337e:l:sv",
+    "source": "Python allows the writer of a C extension module to define new types that can be manipulated from Python code, much like the built-in :class:`str` and :class:`list` types.  The code for all extension types follows a pattern, but there are some details that you need to understand before you can get started.  This document is a gentle introduction to the topic.",
+    "previous": "Python tillåter skribenten av en C-tilläggsmodul att definiera nya typer som kan manipuleras från Python-kod, ungefär som de inbyggda typerna :class:`str` och :class:`list`.  Koden för alla tilläggstyper följer ett mönster, men det finns några detaljer som du behöver förstå innan du kan komma igång.  Detta dokument är en lätt introduktion till ämnet.",
+    "proposal": "Python låter den som skriver en C-tilläggsmodul definiera nya typer som kan användas från Python-kod, ungefär som de inbyggda typerna :class:`str` och :class:`list`. Koden för alla tilläggstyper följer ett mönster, men det finns några detaljer som du behöver förstå innan du kan komma igång. Detta dokument är en grundläggande introduktion till ämnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:5ff9cd348e62a9026d5e8636f6284147:l:sv",
+    "source": "The Basics",
+    "previous": "Grunderna",
+    "proposal": "Grunderna",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:df05dae697a03d75f4795e0dede97341:l:sv",
+    "source": "The :term:`CPython` runtime sees all Python objects as variables of type :c:expr:`PyObject*`, which serves as a \"base type\" for all Python objects. The :c:type:`PyObject` structure itself only contains the object's :term:`reference count` and a pointer to the object's \"type object\". This is where the action is; the type object determines which (C) functions get called by the interpreter when, for instance, an attribute gets looked up on an object, a method called, or it is multiplied by another object.  These C functions are called \"type methods\".",
+    "previous": "Körningsprogrammet :term:`CPython` ser alla Python-objekt som variabler av typen :c:expr:`PyObject*`, som fungerar som en \"bastyp\" för alla Python-objekt. Själva :c:type:`PyObject`-strukturen innehåller bara objektets :term:`referensantal` och en pekare till objektets \"typobjekt\". Det är här det händer; typobjektet avgör vilka (C)-funktioner som anropas av tolken när t.ex. ett attribut slås upp på ett objekt, en metod anropas eller det multipliceras med ett annat objekt.  Dessa C-funktioner kallas \"typmetoder\".",
+    "proposal": "Körmiljön i :term:`CPython` ser alla Python-objekt som variabler av typen :c:expr:`PyObject*`, som fungerar som en bastyp för alla Python-objekt. Själva :c:type:`PyObject`-strukturen innehåller bara objektets :term:`reference count` och en pekare till objektets typobjekt. Typobjektet avgör vilka C-funktioner tolken anropar när exempelvis ett attribut slås upp, en metod anropas eller objektet multipliceras med ett annat objekt. Dessa C-funktioner kallas typmetoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a6046b22be4237b17d23e58a18373fcb:l:sv",
+    "source": "So, if you want to define a new extension type, you need to create a new type object.",
+    "previous": "Om du vill definiera en ny förlängningstyp måste du alltså skapa ett nytt typobjekt.",
+    "proposal": "Om du vill definiera en ny tilläggstyp behöver du alltså skapa ett nytt typobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a980924b3d7cf94f2d5a1ab95ac7cc43:l:sv",
+    "source": "This sort of thing can only be explained by example, so here's a minimal, but complete, module that defines a new type named :class:`!Custom` inside a C extension module :mod:`!custom`:",
+    "previous": "Den här typen av saker kan bara förklaras med exempel, så här är en minimal, men komplett, modul som definierar en ny typ med namnet :class:`!Custom` inuti en C-tilläggsmodul :mod:`!custom`:",
+    "proposal": "Den här typen av saker kan bara förklaras med exempel, så här är en minimal, men komplett, modul som definierar en ny typ med namnet :class:`!Custom` inuti en C-tilläggsmodul :mod:`!custom`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:dc3c39aaa2694805bd95a7e2ba8d5b5b:l:sv",
+    "source": "What we're showing here is the traditional way of defining *static* extension types.  It should be adequate for most uses.  The C API also allows defining heap-allocated extension types using the :c:func:`PyType_FromSpec` function, which isn't covered in this tutorial.",
+    "previous": "Det vi visar här är det traditionella sättet att definiera *statiska* förlängningstyper.  Det bör vara tillräckligt för de flesta användningsområden.  C API tillåter också att definiera heap-allokerade tilläggstyper med hjälp av funktionen :c:func:`PyType_FromSpec`, som inte behandlas i denna handledning.",
+    "proposal": "Det vi visar här är det traditionella sättet att definiera *statiska* tilläggstyper.  Det bör vara tillräckligt för de flesta användningsområden.  C-API:et tillåter också att definiera heapallokerade tilläggstyper med hjälp av funktionen :c:func:`PyType_FromSpec`, som inte behandlas i denna handledning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:a0c7c7bd5819574d4af15e6ae8eea585:l:sv",
+    "source": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\ntypedef struct {\n    PyObject_HEAD\n    /* Type-specific fields go here. */\n} CustomObject;\n\nstatic PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom.Custom\",\n    .tp_doc = PyDoc_STR(\"Custom objects\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT,\n    .tp_new = PyType_GenericNew,\n};\n\nstatic int\ncustom_module_exec(PyObject *m)\n{\n    if (PyType_Ready(&CustomType) < 0) {\n        return -1;\n    }\n\n    if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot custom_module_slots[] = {\n    {Py_mod_exec, custom_module_exec},\n    // Just use this while using static types\n    {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},\n    {0, NULL}\n};\n\nstatic PyModuleDef custom_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"custom\",\n    .m_doc = \"Example module that creates an extension type.\",\n    .m_size = 0,\n    .m_slots = custom_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_custom(void)\n{\n    return PyModuleDef_Init(&custom_module);\n}\n",
+    "previous": "#definiera PY_SSIZE_T_CLEAN\n#inkludera <Python.h>\n\ntypedef struct {\n    PyObject_Huvud\n    /* Typspecifika fält hamnar här. */\n} Anpassat objekt;\n\nstatisk PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"anpassad.anpassad\",\n    .tp_doc = PyDoc_STR(\"Anpassade objekt\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT,\n    .tp_new = PyType_GenericNew,\n};\n\nstatisk int\ncustom_module_exec(PyObject *m)\n{\n    if (PyType_Ready(&CustomType) < 0) {\n        returnera -1;\n    }\n\n    if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot custom_module_slots[] = {\n    {Py_mod_exec, custom_module_exec},\n    // Använd bara detta när du använder statiska typer\n    {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},\n    {0, NULL}\n};\n\nstatisk PyModuleDef custom_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"anpassad\",\n    .m_doc = \"Exempelmodul som skapar en tilläggstyp.\",\n    .m_size = 0,\n    .m_slots = anpassade_modul_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_custom(void)\n{\n    return PyModuleDef_Init(&custom_module);\n}\n",
+    "proposal": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\ntypedef struct {\n    PyObject_HEAD\n    /* Type-specific fields go here. */\n} CustomObject;\n\nstatic PyTypeObject CustomType = {\n    .ob_base = PyVarObject_HEAD_INIT(NULL, 0)\n    .tp_name = \"custom.Custom\",\n    .tp_doc = PyDoc_STR(\"Custom objects\"),\n    .tp_basicsize = sizeof(CustomObject),\n    .tp_itemsize = 0,\n    .tp_flags = Py_TPFLAGS_DEFAULT,\n    .tp_new = PyType_GenericNew,\n};\n\nstatic int\ncustom_module_exec(PyObject *m)\n{\n    if (PyType_Ready(&CustomType) < 0) {\n        return -1;\n    }\n\n    if (PyModule_AddObjectRef(m, \"Custom\", (PyObject *) &CustomType) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot custom_module_slots[] = {\n    {Py_mod_exec, custom_module_exec},\n    // Just use this while using static types\n    {Py_mod_multiple_interpreters, Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED},\n    {0, NULL}\n};\n\nstatic PyModuleDef custom_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"custom\",\n    .m_doc = \"Example module that creates an extension type.\",\n    .m_size = 0,\n    .m_slots = custom_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_custom(void)\n{\n    return PyModuleDef_Init(&custom_module);\n}\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:e3f0d99e9df7c34173f07b98c97fabd0:l:sv",
+    "source": "Now that's quite a bit to take in at once, but hopefully bits will seem familiar from the previous chapter.  This file defines three things:",
+    "previous": "Nu är det en hel del att ta in på en gång, men förhoppningsvis kommer bitar att verka bekanta från föregående kapitel.  Den här filen definierar tre saker:",
+    "proposal": "Nu är det en hel del att ta in på en gång, men förhoppningsvis kommer bitar att verka bekanta från föregående kapitel.  Den här filen definierar tre saker:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:c0ce5d0d415758333fbec70ddbe92cae:l:sv",
+    "source": "What a :class:`!Custom` **object** contains: this is the ``CustomObject`` struct, which is allocated once for each :class:`!Custom` instance.",
+    "previous": "Vad ett :class:`!Custom` **objekt** innehåller: detta är strukturen ``CustomObject``, som allokeras en gång för varje :class:`!Custom`-instans.",
+    "proposal": "Vad ett :class:`!Custom` **objekt** innehåller: detta är strukturen ``CustomObject``, som allokeras en gång för varje :class:`!Custom`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:7a1b7e4d3e0d8b1104e97e9e5cf0d1fc:l:sv",
+    "source": "How the :class:`!Custom` **type** behaves: this is the ``CustomType`` struct, which defines a set of flags and function pointers that the interpreter inspects when specific operations are requested.",
+    "previous": "Hur :class:`!Custom` **type** beter sig: detta är ``CustomType``-strukturen, som definierar en uppsättning flaggor och funktionspoängare som tolken inspekterar när specifika operationer begärs.",
+    "proposal": "Hur :class:`!Custom` **typ** beter sig: detta är ``CustomType``-strukturen, som definierar en uppsättning flaggor och funktionspekare som tolken inspekterar när specifika operationer begärs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:9a8bf6c091b716fa768a6e8dac7c892d:l:sv",
+    "source": "How to define and execute the :mod:`!custom` module: this is the ``PyInit_custom`` function and the associated ``custom_module`` struct for defining the module, and the ``custom_module_exec`` function to set up a fresh module object.",
+    "previous": "Hur man definierar och kör :mod:`!custom`-modulen: detta är funktionen ``PyInit_custom`` och den tillhörande ``custom_module``-strukturen för att definiera modulen, och funktionen ``custom_module_exec`` för att skapa ett nytt modulobjekt.",
+    "proposal": "Hur man definierar och kör :mod:`!custom`-modulen: detta är funktionen ``PyInit_custom`` och den tillhörande ``custom_module``-strukturen för att definiera modulen, och funktionen ``custom_module_exec`` för att skapa ett nytt modulobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:f30140abeb9a7e1a11a24bfcbbec9ae6:l:sv",
+    "source": "The first bit is::",
+    "previous": "Den första biten är::",
+    "proposal": "Den första biten är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:6e8d8ade7e462451e4768dbd32c84996:l:sv",
+    "source": "typedef struct {\n    PyObject_HEAD\n} CustomObject;",
+    "previous": "typedef struct {\n    PyObject_HEAD\n} Anpassat objekt;",
+    "proposal": "typedef struct {\n    PyObject_HEAD\n} CustomObject;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:b7d98a4f8accaebe16b35ab33ac4ee2f:l:sv",
+    "source": "This is what a Custom object will contain.  ``PyObject_HEAD`` is mandatory at the start of each object struct and defines a field called ``ob_base`` of type :c:type:`PyObject`, containing a pointer to a type object and a reference count (these can be accessed using the macros :c:macro:`Py_TYPE` and :c:macro:`Py_REFCNT` respectively).  The reason for the macro is to abstract away the layout and to enable additional fields in :ref:`debug builds <debug-build>`.",
+    "previous": "Det här är vad ett Custom-objekt kommer att innehålla.  ``PyObject_HEAD`` är obligatoriskt i början av varje objektstruktur och definierar ett fält som heter ``ob_base`` av typen :c:type:`PyObject`, som innehåller en pekare till ett typobjekt och ett referensantal (dessa kan nås med hjälp av makrot :c:macro:`Py_TYPE` respektive :c:macro:`Py_REFCNT`).  Anledningen till makrot är att abstrahera bort layouten och att möjliggöra ytterligare fält i :ref:`debug builds <debug-build>`.",
+    "proposal": "Det här är vad ett Custom-objekt kommer att innehålla.  ``PyObject_HEAD`` är obligatoriskt i början av varje objektstruktur och definierar ett fält som heter ``ob_base`` av typen :c:type:`PyObject`, som innehåller en pekare till ett typobjekt och ett referensantal (dessa kan nås med hjälp av makrot :c:macro:`Py_TYPE` respektive :c:macro:`Py_REFCNT`).  Anledningen till makrot är att abstrahera bort layouten och att möjliggöra ytterligare fält i :ref:`debug builds <debug-build>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:eaba18a125e8acbf8b57e513d38a7cf5:l:sv",
+    "source": "There is no semicolon above after the :c:macro:`PyObject_HEAD` macro. Be wary of adding one by accident: some compilers will complain.",
+    "previous": "Det finns inget semikolon ovan efter makrot :c:macro:`PyObject_HEAD`. Var försiktig med att lägga till ett av misstag: vissa kompilatorer kommer att klaga.",
+    "proposal": "Det finns inget semikolon ovan efter makrot :c:macro:`PyObject_HEAD`. Var försiktig med att lägga till ett av misstag: vissa kompilatorer kommer att klaga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:47b521895ac55be36975f30c148884f4:l:sv",
+    "source": "Of course, objects generally store additional data besides the standard ``PyObject_HEAD`` boilerplate; for example, here is the definition for standard Python floats::",
+    "previous": "Naturligtvis lagrar objekt i allmänhet ytterligare data utöver standard ``PyObject_HEAD``; här är till exempel definitionen för standard Python-flottor::",
+    "proposal": "Objekt lagrar förstås i allmänhet ytterligare data utöver standardkoden ``PyObject_HEAD``. Här är till exempel definitionen av vanliga flyttal i Python::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

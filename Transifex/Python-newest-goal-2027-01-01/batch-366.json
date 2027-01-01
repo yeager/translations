@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:8ee1f171d9a45ce7c93374421702e69b:l:sv",
+    "source": ":c:type:`Py_hash_t` is a signed integer type with a platform-varying width. Returning ``-1`` from :c:member:`~PyTypeObject.tp_hash` indicates an error, which is why you should be careful to avoid returning it when hash computation is successful, as seen above.",
+    "previous": ":c:type:`Py_hash_t` är en signerad heltalstyp med plattformsvarierande bredd. Att returnera ``-1`` från :c:member:`~PyTypeObject.tp_hash` indikerar ett fel, vilket är anledningen till att du bör vara noga med att undvika att returnera det när hashberäkningen lyckas, som ovan.",
+    "proposal": ":c:type:`Py_hash_t` är en signerad heltalstyp med plattformsvarierande bredd. Att returnera ``-1`` från :c:member:`~PyTypeObject.tp_hash` indikerar ett fel, vilket är anledningen till att du bör vara noga med att undvika att returnera det när hashberäkningen lyckas, som ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:44ee083aed229866db406b5e3eca01ae:l:sv",
+    "source": "ternaryfunc tp_call;",
+    "previous": "ternaryfunc tp_call;",
+    "proposal": "ternaryfunc tp_call;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:81df6828a69a2d3c46a71409f49d868c:l:sv",
+    "source": "This function is called when an instance of your data type is \"called\", for example, if ``obj1`` is an instance of your data type and the Python script contains ``obj1('hello')``, the :c:member:`~PyTypeObject.tp_call` handler is invoked.",
+    "previous": "Denna funktion anropas när en instans av din datatyp \"anropas\", t.ex. om ``obj1`` är en instans av din datatyp och Python-skriptet innehåller ``obj1('hello')``, anropas hanteraren :c:member:`~PyTypeObject.tp_call`.",
+    "proposal": "Denna funktion anropas när en instans av din datatyp \"anropas\", t.ex. om ``obj1`` är en instans av din datatyp och Python-skriptet innehåller ``obj1('hello')``, anropas hanteraren :c:member:`~PyTypeObject.tp_call`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:af061b430b142bdb592b455a4960bea3:l:sv",
+    "source": "This function takes three arguments:",
+    "previous": "Denna funktion tar tre argument:",
+    "proposal": "Denna funktion tar tre argument:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5840960495c1db0708f8c6a9234886d2:l:sv",
+    "source": "*self* is the instance of the data type which is the subject of the call. If the call is ``obj1('hello')``, then *self* is ``obj1``.",
+    "previous": "*self* är instansen av den datatyp som är föremål för anropet. Om anropet är ``obj1('hello')``, så är *self* ``obj1``.",
+    "proposal": "*self* är instansen av den datatyp som är föremål för anropet. Om anropet är ``obj1('hello')``, så är *self* ``obj1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:a43dfdce0c8dfcb4f9a47913a74658e0:l:sv",
+    "source": "*args* is a tuple containing the arguments to the call.  You can use :c:func:`PyArg_ParseTuple` to extract the arguments.",
+    "previous": "*args* är en tupel som innehåller argumenten till anropet.  Du kan använda :c:func:`PyArg_ParseTuple` för att extrahera argumenten.",
+    "proposal": "*args* är en tupel som innehåller argumenten till anropet.  Du kan använda :c:func:`PyArg_ParseTuple` för att extrahera argumenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:2bd8c13726605577b642b6b0d8344f01:l:sv",
+    "source": "*kwds* is a dictionary of keyword arguments that were passed. If this is non-``NULL`` and you support keyword arguments, use :c:func:`PyArg_ParseTupleAndKeywords` to extract the arguments.  If you do not want to support keyword arguments and this is non-``NULL``, raise a :exc:`TypeError` with a message saying that keyword arguments are not supported.",
+    "previous": "*kwds* är en ordbok med nyckelordsargument som skickades. Om detta är icke-``NULL`` och du stöder nyckelordsargument, använd :c:func:`PyArg_ParseTupleAndKeywords` för att extrahera argumenten.  Om du inte vill stödja nyckelordsargument och detta är icke-``NULL``, skapa ett :exc:`TypeError` med ett meddelande som säger att nyckelordsargument inte stöds.",
+    "proposal": "*kwds* är en ordbok med nyckelordsargument som skickades. Om detta är icke-``NULL`` och du stöder nyckelordsargument, använd :c:func:`PyArg_ParseTupleAndKeywords` för att extrahera argumenten.  Om du inte vill stödja nyckelordsargument och detta är icke-``NULL``, skapa ett :exc:`TypeError` med ett meddelande som säger att nyckelordsargument inte stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:d4e5176fb2fd403d1eee3b0a764ade9a:l:sv",
+    "source": "Here is a toy ``tp_call`` implementation::",
+    "previous": "Här är en leksaksimplementation av ``tp_call``::",
+    "proposal": "Här är en enkel exempelimplementation av ``tp_call``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5e9d91e862d4955a0c6f59e9e13ed77f:l:sv",
+    "source": "static PyObject *\nnewdatatype_call(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    PyObject *result;\n    const char *arg1;\n    const char *arg2;\n    const char *arg3;\n\n    if (!PyArg_ParseTuple(args, \"sss:call\", &arg1, &arg2, &arg3)) {\n        return NULL;\n    }\n    result = PyUnicode_FromFormat(\n        \"Returning -- value: [%d] arg1: [%s] arg2: [%s] arg3: [%s]\\n\",\n        self->obj_UnderlyingDatatypePtr->size,\n        arg1, arg2, arg3);\n    return result;\n}",
+    "previous": "statiskt PyObject *\nnewdatatype_call(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    PyObject *resultat;\n    const char *arg1;\n    const char *arg2;\n    const char *arg3;\n\n    if (!PyArg_ParseTuple(args, \"sss:call\", &arg1, &arg2, &arg3)) {\n        returneras NULL;\n    }\n    result = PyUnicode_FromFormat(\n        \"Återlämnar -- värde: [%d] arg1: [%s] arg2: [%s] arg3: [%s]\\n\",\n        self->obj_UnderliggandeDatatypPtr->storlek,\n        arg1, arg2, arg3);\n    returnera resultatet;\n}",
+    "proposal": "static PyObject *\nnewdatatype_call(PyObject *op, PyObject *args, PyObject *kwds)\n{\n    newdatatypeobject *self = (newdatatypeobject *) op;\n    PyObject *result;\n    const char *arg1;\n    const char *arg2;\n    const char *arg3;\n\n    if (!PyArg_ParseTuple(args, \"sss:call\", &arg1, &arg2, &arg3)) {\n        return NULL;\n    }\n    result = PyUnicode_FromFormat(\n        \"Returning -- value: [%d] arg1: [%s] arg2: [%s] arg3: [%s]\\n\",\n        self->obj_UnderlyingDatatypePtr->size,\n        arg1, arg2, arg3);\n    return result;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:45d3ed8d9b71ca39df373416ef4d1818:l:sv",
+    "source": "/* Iterators */\ngetiterfunc tp_iter;\niternextfunc tp_iternext;",
+    "previous": "/* Iteratorer */\ngetiterfunc tp_iter;\niternextfunc tp_iternext;",
+    "proposal": "/* Iteratorer */\ngetiterfunc tp_iter;\niternextfunc tp_iternext;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:3b8a20b69aaff94b38d00f761d29f621:l:sv",
+    "source": "These functions provide support for the iterator protocol.  Both handlers take exactly one parameter, the instance for which they are being called, and return a new reference.  In the case of an error, they should set an exception and return ``NULL``.  :c:member:`~PyTypeObject.tp_iter` corresponds to the Python :meth:`~object.__iter__` method, while :c:member:`~PyTypeObject.tp_iternext` corresponds to the Python :meth:`~iterator.__next__` method.",
+    "previous": "Dessa funktioner ger stöd för iteratorprotokollet.  Båda hanterarna tar exakt en parameter, den instans som de anropas för, och returnerar en ny referens.  I händelse av ett fel bör de ange ett undantag och returnera ``NULL``. :c:member:`~PyTypeObject.tp_iter` motsvarar Pythons :meth:`~object.__iter__`-metod, medan :c:member:`~PyTypeObject.tp_iternext` motsvarar Pythons :meth:`~iterator.__next__`-metod.",
+    "proposal": "Dessa funktioner ger stöd för iteratorprotokollet.  Båda hanterarna tar exakt en parameter, den instans som de anropas för, och returnerar en ny referens.  I händelse av ett fel bör de ange ett undantag och returnera ``NULL``. :c:member:`~PyTypeObject.tp_iter` motsvarar Pythons :meth:`~object.__iter__`-metod, medan :c:member:`~PyTypeObject.tp_iternext` motsvarar Pythons :meth:`~iterator.__next__`-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:c63ce9475b79006ff0d6c84984680657:l:sv",
+    "source": "Any :term:`iterable` object must implement the :c:member:`~PyTypeObject.tp_iter` handler, which must return an :term:`iterator` object.  Here the same guidelines apply as for Python classes:",
+    "previous": "Alla :term:`iterable`-objekt måste implementera :c:member:`~PyTypeObject.tp_iter`-hanteraren, som måste returnera ett :term:`iterator`-objekt.  Här gäller samma riktlinjer som för Python-klasser:",
+    "proposal": "Varje :term:`itererbart <iterable>` objekt måste implementera hanteraren :c:member:`~PyTypeObject.tp_iter`, som måste returnera ett :term:`iterator`-objekt. Här gäller samma riktlinjer som för Python-klasser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:5c0313a3a4c3d599a29dfa34d5681693:l:sv",
+    "source": "For collections (such as lists and tuples) which can support multiple independent iterators, a new iterator should be created and returned by each call to :c:member:`~PyTypeObject.tp_iter`.",
+    "previous": "För samlingar (t.ex. listor och tupler) som kan stödja flera oberoende iteratorer bör en ny iterator skapas och returneras vid varje anrop till :c:member:`~PyTypeObject.tp_iter`.",
+    "proposal": "För samlingar (t.ex. listor och tupler) som kan stödja flera oberoende iteratorer bör en ny iterator skapas och returneras vid varje anrop till :c:member:`~PyTypeObject.tp_iter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:39afeb4bee0ab9893c03e95dabc5d84d:l:sv",
+    "source": "Objects which can only be iterated over once (usually due to side effects of iteration, such as file objects) can implement :c:member:`~PyTypeObject.tp_iter` by returning a new reference to themselves -- and should also therefore implement the :c:member:`~PyTypeObject.tp_iternext`  handler.",
+    "previous": "Objekt som bara kan itereras över en gång (vanligtvis på grund av bieffekter av iteration, t.ex. filobjekt) kan implementera :c:member:`~PyTypeObject.tp_iter` genom att returnera en ny referens till sig själva -- och bör därför också implementera :c:member:`~PyTypeObject.tp_iternext`-hanteraren.",
+    "proposal": "Objekt som bara kan itereras över en gång (vanligtvis på grund av bieffekter av iteration, t.ex. filobjekt) kan implementera :c:member:`~PyTypeObject.tp_iter` genom att returnera en ny referens till sig själva -- och bör därför också implementera :c:member:`~PyTypeObject.tp_iternext`-hanteraren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:398b9c74d5862e88a7c08d57c2d98f5d:l:sv",
+    "source": "Any :term:`iterator` object should implement both :c:member:`~PyTypeObject.tp_iter` and :c:member:`~PyTypeObject.tp_iternext`.  An iterator's :c:member:`~PyTypeObject.tp_iter` handler should return a new reference to the iterator.  Its :c:member:`~PyTypeObject.tp_iternext` handler should return a new reference to the next object in the iteration, if there is one. If the iteration has reached the end, :c:member:`~PyTypeObject.tp_iternext` may return ``NULL`` without setting an exception, or it may set :exc:`StopIteration` *in addition* to returning ``NULL``; avoiding the exception can yield slightly better performance.  If an actual error occurs, :c:member:`~PyTypeObject.tp_iternext` should always set an exception and return ``NULL``.",
+    "previous": "Varje :term:`iterator`-objekt bör implementera både :c:member:`~PyTypeObject.tp_iter` och :c:member:`~PyTypeObject.tp_iternext`.  En iterators :c:member:`~PyTypeObject.tp_iter`-hanterare bör returnera en ny referens till iteratorn.  Dess :c:member:`~PyTypeObject.tp_iternext`-hanterare bör returnera en ny referens till nästa objekt i iterationen, om det finns ett sådant. Om iterationen har nått slutet kan :c:member:`~PyTypeObject.tp_iternext` returnera ``NULL`` utan att ställa in ett undantag, eller så kan den ställa in :exc:`StopIteration` *i tillägg* till att returnera ``NULL``; att undvika undantaget kan ge något bättre prestanda.  Om ett faktiskt fel inträffar bör :c:member:`~PyTypeObject.tp_iternext` alltid sätta ett undantag och returnera ``NULL``.",
+    "proposal": "Varje :term:`iterator`-objekt bör implementera både :c:member:`~PyTypeObject.tp_iter` och :c:member:`~PyTypeObject.tp_iternext`.  En iterators :c:member:`~PyTypeObject.tp_iter`-hanterare bör returnera en ny referens till iteratorn.  Dess :c:member:`~PyTypeObject.tp_iternext`-hanterare bör returnera en ny referens till nästa objekt i iterationen, om det finns ett sådant. Om iterationen har nått slutet kan :c:member:`~PyTypeObject.tp_iternext` returnera ``NULL`` utan att ställa in ett undantag, eller så kan den utlösa :exc:`StopIteration` *utöver det* till att returnera ``NULL``; att undvika undantaget kan ge något bättre prestanda.  Om ett faktiskt fel inträffar bör :c:member:`~PyTypeObject.tp_iternext` alltid ange ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:d0cdb48309fa3d7ae0a1a86847eb28f2:l:sv",
+    "source": "Weak Reference Support",
+    "previous": "Svagt referensstöd",
+    "proposal": "Stöd för svaga referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:f3f769056ede01d5138e32e6241dba86:l:sv",
+    "source": "One of the goals of Python's weak reference implementation is to allow any type to participate in the weak reference mechanism without incurring the overhead on performance-critical objects (such as numbers).",
+    "previous": "Ett av målen med Pythons implementering av svaga referenser är att låta alla typer delta i mekanismen för svaga referenser utan att det uppstår overhead på prestandakritiska objekt (t.ex. tal).",
+    "proposal": "Ett av målen med Pythons implementering av svaga referenser är att låta alla typer delta i mekanismen för svaga referenser utan att det uppstår overhead på prestandakritiska objekt (t.ex. tal).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:0e044d21974e3b6679549df3bbe82514:l:sv",
+    "source": "Documentation for the :mod:`weakref` module.",
+    "previous": "Dokumentation för modulen :mod:`weakref`.",
+    "proposal": "Dokumentation för modulen :mod:`weakref`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:6e09c0c5d0260162b92d47b6ebe1ee69:l:sv",
+    "source": "For an object to be weakly referenceable, the extension type must set the ``Py_TPFLAGS_MANAGED_WEAKREF`` bit of the :c:member:`~PyTypeObject.tp_flags` field. The legacy :c:member:`~PyTypeObject.tp_weaklistoffset` field should be left as zero.",
+    "previous": "För att ett objekt ska vara svagt refererbart måste tilläggstypen sätta ``Py_TPFLAGS_MANAGED_WEAKREF`` bit i fältet :c:member:`~PyTypeObject.tp_flags`. Det äldre fältet :c:member:`~PyTypeObject.tp_weaklistoffset` bör lämnas som noll.",
+    "proposal": "För att ett objekt ska kunna ha svaga referenser måste tilläggstypen sätta biten ``Py_TPFLAGS_MANAGED_WEAKREF`` i fältet :c:member:`~PyTypeObject.tp_flags`. Det äldre fältet :c:member:`~PyTypeObject.tp_weaklistoffset` bör lämnas som noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:96948a8f4bcf432101816b392717474b:l:sv",
+    "source": "If this flag is set, :c:macro:`Py_TPFLAGS_HAVE_GC` should also be set.",
+    "previous": "Om denna flagga är satt, bör :c:macro:`Py_TPFLAGS_HAVE_GC` också vara satt.",
+    "proposal": "If this flag is set, :c:macro:`Py_TPFLAGS_HAVE_GC` should also be set.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

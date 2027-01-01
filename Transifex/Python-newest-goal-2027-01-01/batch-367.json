@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:746a3d8d503968d8317a7f90359de5e1:l:sv",
+    "source": "Concretely, here is how the statically declared type object would look::",
+    "previous": "Konkret ser det statiskt deklarerade typobjektet ut på följande sätt::",
+    "proposal": "Konkret ser det statiskt deklarerade typobjektet ut på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:d93b8e8586f231d38cfe9719e69b6775:l:sv",
+    "source": "static PyTypeObject TrivialType = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    /* ... other members omitted for brevity ... */\n    .tp_flags = Py_TPFLAGS_MANAGED_WEAKREF | ...,\n};",
+    "previous": "static PyTypeObject TrivialType = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    /* ... andra medlemmar utelämnade för korthetens skull ... */\n    .tp_flags = Py_TPFLAGS_MANAGED_WEAKREF | ...,\n};",
+    "proposal": "static PyTypeObject TrivialType = {\n    PyVarObject_HEAD_INIT(NULL, 0)\n    /* ... andra medlemmar utelämnade för korthetens skull ... */\n    .tp_flags = Py_TPFLAGS_MANAGED_WEAKREF | ...,\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:0165d90ad0142f4745736957dd7fef6a:l:sv",
+    "source": "The only further addition is that ``tp_dealloc`` needs to clear any weak references (by calling :c:func:`PyObject_ClearWeakRefs`)::",
+    "previous": "Det enda ytterligare tillägget är att ``tp_dealloc`` måste rensa alla svaga referenser (genom att anropa :c:func:`PyObject_ClearWeakRefs`)::",
+    "proposal": "Det enda ytterligare tillägget är att ``tp_dealloc`` måste rensa alla svaga referenser (genom att anropa :c:func:`PyObject_ClearWeakRefs`)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:f218fc6ab76b9479e388ed97bec0109d:l:sv",
+    "source": "static void\nTrivial_dealloc(PyObject *op)\n{\n    /* Clear weakrefs first before calling any destructors */\n    PyObject_ClearWeakRefs(op);\n    /* ... remainder of destruction code omitted for brevity ... */\n    Py_TYPE(op)->tp_free(op);\n}",
+    "previous": "statiskt void\nTrivial_dealloc(PyObject *op)\n{\n    /* Rensa svagreferenser först innan du anropar några destruktorer */\n    PyObject_ClearWeakRefs(op);\n    /* ... resten av destruktionskoden utelämnad för korthetens skull ... */\n    Py_TYPE(op)->tp_free(op);\n}",
+    "proposal": "static void\nTrivial_dealloc(PyObject *op)\n{\n    /* Rensa svaga referenser innan några destruktorer anropas */\n    PyObject_ClearWeakRefs(op);\n    /* ... resten av destruktionskoden utelämnad för korthetens skull ... */\n    Py_TYPE(op)->tp_free(op);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:a02d919659853656d09acc05d9f0f3b2:l:sv",
+    "source": "More Suggestions",
+    "previous": "Fler förslag",
+    "proposal": "Fler förslag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:18c1b0cd2f4abf52541409c7a4fd2e16:l:sv",
+    "source": "In order to learn how to implement any specific method for your new data type, get the :term:`CPython` source code.  Go to the :file:`Objects` directory, then search the C source files for ``tp_`` plus the function you want (for example, ``tp_richcompare``).  You will find examples of the function you want to implement.",
+    "previous": "För att lära dig hur du implementerar en specifik metod för din nya datatyp, hämta :term:`CPython` källkod.  Gå till katalogen :file:`Objects` och sök sedan i C-källfilerna efter ``tp_`` plus den funktion du vill ha (t.ex. ``tp_richcompare``).  Där hittar du exempel på den funktion som du vill implementera.",
+    "proposal": "För att lära dig hur du implementerar en viss metod för din nya datatyp kan du hämta källkoden för :term:`CPython`. Gå till katalogen :file:`Objects` och sök sedan i C-källfilerna efter ``tp_`` följt av namnet på funktionen du vill implementera, till exempel ``tp_richcompare``. Där hittar du exempel på funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:b12cd05bce4508f138df1a1f1e9ce4fb:l:sv",
+    "source": "When you need to verify that an object is a concrete instance of the type you are implementing, use the :c:func:`PyObject_TypeCheck` function.  A sample of its use might be something like the following::",
+    "previous": "När du behöver verifiera att ett objekt är en konkret instans av den typ du implementerar, använd funktionen :c:func:`PyObject_TypeCheck`.  Ett exempel på dess användning kan vara något i stil med följande::",
+    "proposal": "När du behöver verifiera att ett objekt är en konkret instans av den typ du implementerar, använd funktionen :c:func:`PyObject_TypeCheck`.  Ett exempel på dess användning kan vara något i stil med följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:9b153d918ca3160696e8b3ad6157e023:l:sv",
+    "source": "if (!PyObject_TypeCheck(some_object, &MyType)) {\n    PyErr_SetString(PyExc_TypeError, \"arg #1 not a mything\");\n    return NULL;\n}",
+    "previous": "if (!PyObject_TypeCheck(some_object, &MyType)) {\n    PyErr_SetString(PyExc_TypeError, \"arg #1 inte en mything\");\n    returnera NULL;\n}",
+    "proposal": "if (!PyObject_TypeCheck(some_object, &MyType)) {\n    PyErr_SetString(PyExc_TypeError, \"arg #1 not a mything\");\n    return NULL;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:8d57a5e2495c610bdbaed9997c8da218:l:sv",
+    "source": "Download CPython source releases.",
+    "previous": "Ladda ner CPython källversioner.",
+    "proposal": "Hämta utgåvor av CPythons källkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:280962264a5dc30e97359aa9c865a347:l:sv",
+    "source": "https://www.python.org/downloads/source/",
+    "previous": "https://www.python.org/downloads/source/",
+    "proposal": "https://www.python.org/downloads/source/",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:99b25e72cc1fbc4c505175cd0596c8bd:l:sv",
+    "source": "The CPython project on GitHub, where the CPython source code is developed.",
+    "previous": "CPython-projektet på GitHub, där källkoden för CPython utvecklas.",
+    "proposal": "CPython-projektet på GitHub, där källkoden för CPython utvecklas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:0b2c16b5e6f88f3fad0f68ea495f75c1:l:sv",
+    "source": "https://github.com/python/cpython",
+    "previous": "https://github.com/python/cpython",
+    "proposal": "https://github.com/python/cpython",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:2b2395220adb6318fe30fa64e0c4659a:l:sv",
+    "source": "deallocation",
+    "previous": "avallokering",
+    "proposal": "avallokering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:ab151450c83dbb0c5dd3cd5b33cc308b:l:sv",
+    "source": "deallocation, object",
+    "previous": "deallokering, objekt",
+    "proposal": "deallokering, objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:c1019f6242fa9eb517df485133ec575f:l:sv",
+    "source": "finalization",
+    "previous": "slutförande",
+    "proposal": "slutförande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:a89225d7ed72cbdfc8bf9ebb8a266aaa:l:sv",
+    "source": "finalization, of objects",
+    "previous": "slutförande, av objekt",
+    "proposal": "slutförande, av objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:f66a2f50f61fecd48da51f071eb5da6e:l:sv",
+    "source": "PyErr_Fetch (C function)",
+    "previous": "PyErr_Fetch (C-funktion)",
+    "proposal": "PyErr_Fetch (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:a335e3e62aed9788533da3732b9bb497:l:sv",
+    "source": "PyErr_Restore (C function)",
+    "previous": "PyErr_Restore (C-funktion)",
+    "proposal": "PyErr_Restore (C-funktion)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes:s:adb83abb849cf16e021496a67364537b:l:sv",
+    "source": "string",
+    "previous": "sträng",
+    "proposal": "sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
