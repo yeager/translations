@@ -1,0 +1,1 @@
+Follow-up to sample 549. All 47 distinct publication records in the hour ending 2027-01-01 09:53:16 UTC have matching later public Swedish readbacks. Reproduce in the DDTP workspace with python3 ddtp_public_window.py --end 1798797196.367064. The latest evidence may change. No inference of signed inclusion or independent human review.
