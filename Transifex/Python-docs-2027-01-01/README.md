@@ -17,3 +17,7 @@ Fem förslag i `proposals.po` och `proposals.json` gäller kodexempel i library/
 - Hunspell med sv_SE gav ordlisteträffar i `hunspell.txt`. Kod och Sphinx-roller ingår i underlaget och ger många falska träffar.
 - Swedish FOSS Terminology och Swedish TM användes genom lokala ordverk-resurser för ett urval av korta tekniska termer. Se `terminology-tm.json`. Exakta träffar ger förslag som kräver kontextbedömning.
 - Förslagen granskades mot källtexten och Python-syntaxen. Fullständig semantisk genomgång av alla 3 198 poster har inte gjorts.
+
+## Komplettering för python-newest
+
+En separat lokal TMX-kopia från synkroniseringen innehöll 75 segment märkta python-newest. Åtta förslag från denna kopia finns i `tmx-proposals.po` och `tmx-proposals.json`. De gäller bland annat Sphinx-roller och terminologi. l10n-lint rapporterade noll fel och varningar för förslagen. Kopians fullständighet och aktuella status i Transifex har inte verifierats. Förslagen har inte skickats till Transifex.
