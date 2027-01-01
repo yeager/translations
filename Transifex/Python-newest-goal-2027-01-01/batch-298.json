@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a623b86080dfda4568e88e797ed7ee86:l:sv",
+    "source": "__buffer__",
+    "previous": "__buffer__",
+    "proposal": "__buffer__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f587684d49b28c527eb118237f73e95e:l:sv",
+    "source": "slot typedefs",
+    "previous": "slot typdefinitioner",
+    "proposal": "platsers typdefinitioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:82428c94c6b5157c6b0330aa548cb32e:l:sv",
+    "source": "typedef",
+    "previous": "typdefinierad",
+    "proposal": "typdefinition",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:88ebb1cd06fac9c0bd2fb379af7f3ceb:l:sv",
+    "source": "Parameter Types",
+    "previous": "Parametertyper",
+    "proposal": "Parametertyper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7c71e97cb6fa0e676a45356d5aa51179:l:sv",
+    "source": "Return Type",
+    "previous": "Typ av retur",
+    "proposal": "Returtyp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:81e325174a1347594f7cf9b338c80549:l:sv",
+    "source": "void",
+    "previous": "void",
+    "proposal": "void",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e0c41b8bba1fdabb872d369dfa61b383:l:sv",
+    "source": "int",
+    "previous": "int",
+    "proposal": "int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4873ebe5b7fc11c7818161852925dae0:l:sv",
+    "source": "Py_hash_t",
+    "previous": "Py_hash_t",
+    "proposal": "Py_hash_t",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4b2ed953ed588605b00ba48f8fc57fa8:l:sv",
+    "source": "See :ref:`slot-typedefs` below for more detail.",
+    "previous": "Se :ref:`slot-typedefs` nedan för mer information.",
+    "proposal": "Se :ref:`slot-typedefs` nedan för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7b6141e33003ca43db38b9343de1aded:l:sv",
+    "source": "PyTypeObject Definition",
+    "previous": "PyTypeObject Definition",
+    "proposal": "Definition av PyTypeObject",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0c8cf9a4df7da6cc176dbaf35074fdb8:l:sv",
+    "source": "The structure definition for :c:type:`PyTypeObject` can be found in :file:`Include/cpython/object.h`.  For convenience of reference, this repeats the definition found there:",
+    "previous": "Strukturdefinitionen för :c:type:`PyTypeObject` finns i :file:`Include/cpython/object.h`.  För att underlätta referensen upprepar detta den definition som finns där:",
+    "proposal": "Strukturdefinitionen för :c:type:`PyTypeObject` finns i :file:`Include/cpython/object.h`. För enkel referens återges här definitionen därifrån:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:dddbdc21514e4f81d201ba22a65617a6:l:sv",
+    "source": "typedef struct _typeobject {\n    PyObject_VAR_HEAD\n    const char *tp_name; /* For printing, in format \"<module>.<name>\" */\n    Py_ssize_t tp_basicsize, tp_itemsize; /* For allocation */\n\n    /* Methods to implement standard operations */\n\n    destructor tp_dealloc;\n    Py_ssize_t tp_vectorcall_offset;\n    getattrfunc tp_getattr;\n    setattrfunc tp_setattr;\n    PyAsyncMethods *tp_as_async; /* formerly known as tp_compare (Python 2)\n                                    or tp_reserved (Python 3) */\n    reprfunc tp_repr;\n\n    /* Method suites for standard classes */\n\n    PyNumberMethods *tp_as_number;\n    PySequenceMethods *tp_as_sequence;\n    PyMappingMethods *tp_as_mapping;\n\n    /* More standard operations (here for binary compatibility) */\n\n    hashfunc tp_hash;\n    ternaryfunc tp_call;\n    reprfunc tp_str;\n    getattrofunc tp_getattro;\n    setattrofunc tp_setattro;\n\n    /* Functions to access object as input/output buffer */\n    PyBufferProcs *tp_as_buffer;\n\n    /* Flags to define presence of optional/expanded features */\n    unsigned long tp_flags;\n\n    const char *tp_doc; /* Documentation string */\n\n    /* Assigned meaning in release 2.0 */\n    /* call function for all accessible objects */\n    traverseproc tp_traverse;\n\n    /* delete references to contained objects */\n    inquiry tp_clear;\n\n    /* Assigned meaning in release 2.1 */\n    /* rich comparisons */\n    richcmpfunc tp_richcompare;\n\n    /* weak reference enabler */\n    Py_ssize_t tp_weaklistoffset;\n\n    /* Iterators */\n    getiterfunc tp_iter;\n    iternextfunc tp_iternext;\n\n    /* Attribute descriptor and subclassing stuff */\n    PyMethodDef *tp_methods;\n    PyMemberDef *tp_members;\n    PyGetSetDef *tp_getset;\n    // Strong reference on a heap type, borrowed reference on a static type\n    PyTypeObject *tp_base;\n    PyObject *tp_dict;\n    descrgetfunc tp_descr_get;\n    descrsetfunc tp_descr_set;\n    Py_ssize_t tp_dictoffset;\n    initproc tp_init;\n    allocfunc tp_alloc;\n    newfunc tp_new;\n    freefunc tp_free; /* Low-level free-memory routine */\n    inquiry tp_is_gc; /* For PyObject_IS_GC */\n    PyObject *tp_bases;\n    PyObject *tp_mro; /* method resolution order */\n    PyObject *tp_cache; /* no longer used */\n    void *tp_subclasses;  /* for static builtin types this is an index */\n    PyObject *tp_weaklist; /* not used for static builtin types */\n    destructor tp_del;\n\n    /* Type attribute cache version tag. Added in version 2.6.\n     * If zero, the cache is invalid and must be initialized.\n     */\n    unsigned int tp_version_tag;\n\n    destructor tp_finalize;\n    vectorcallfunc tp_vectorcall;\n\n    /* bitset of which type-watchers care about this type */\n    unsigned char tp_watched;\n\n    /* Number of tp_version_tag values used.\n     * Set to _Py_ATTR_CACHE_UNUSED if the attribute cache is\n     * disabled for this type (e.g. due to custom MRO entries).\n     * Otherwise, limited to MAX_VERSIONS_PER_CLASS (defined elsewhere).\n     */\n    uint16_t tp_versions_used;\n} PyTypeObject;\n",
+    "previous": "typedef struct _typeobject {\n    PyObject_VAR_HEAD\n    const char *tp_name; /* För utskrift, i formatet \"<module>.<name>\" */\n    Py_ssize_t tp_basicsize, tp_itemsize; /* För allokering */\n\n    /* Metoder för att implementera standardoperationer */\n\n    destruktor tp_dealloc;\n    Py_ssize_t tp_vectorcall_offset;\n    getattrfunc tp_getattr;\n    setattrfunc tp_setattr;\n    PyAsyncMethods *tp_as_async; /* tidigare känd som tp_compare (Python 2)\n                                    eller tp_reserved (Python 3) */\n    reprfunc tp_repr;\n\n    /* Metodsviter för standardklasser */\n\n    PyNumberMethods *tp_as_number;\n    PySequenceMethods *tp_as_sequence;\n    PyMappingMethods *tp_as_mapping;\n\n    /* Fler standardoperationer (här för binär kompatibilitet) */\n\n    hashfunc tp_hash;\n    ternaryfunc tp_call;\n    reprfunc tp_str;\n    getattrofunc tp_getattro;\n    setattrofunc tp_setattro;\n\n    /* Funktioner för att komma åt objekt som inmatnings-/utmatningsbuffert */\n    PyBufferProcs *tp_as_buffer;\n\n    /* Flaggor för att definiera förekomst av valfria/utökade funktioner */\n    osignerad lång tp_flags;\n\n    const char *tp_doc; /* Dokumentationssträng */\n\n    /* Tilldelad betydelse i version 2.0 */\n    /* anropsfunktion för alla tillgängliga objekt */\n    traverseproc tp_traverse;\n\n    /* radera referenser till inneslutna objekt */\n    förfrågan tp_clear;\n\n    /* Tilldelad betydelse i version 2.1 */\n    /* rika jämförelser */\n    richcmpfunc tp_richcompare;\n\n    /* Möjliggör svag referens */\n    Py_ssize_t tp_weaklistoffset;\n\n    /* Iteratorer */\n    getiterfunc tp_iter;\n    iternextfunc tp_iternext;\n\n    /* Attributbeskrivare och underklassningsgrejer */\n    PyMethodDef *tp_methods;\n    PyMemberDef *tp_members;\n    PyGetSetDef *tp_getset;\n    // Stark referens på en heap-typ, lånad referens på en statisk typ\n    PyTypeObject *tp_base;\n    PyObject *tp_dict;\n    descrgetfunc tp_descr_get;\n    descrsetfunc tp_descr_set;\n    Py_ssize_t tp_dictoffset;\n    initproc tp_init;\n    allocfunc tp_alloc;\n    newfunc tp_new;\n    freefunc tp_free; /* Rutin för fritt minne på låg nivå */\n    inquiry tp_is_gc; /* För PyObject_IS_GC */\n    PyObject *tp_bases;\n    PyObject *tp_mro; /* metodupplösningsordning */\n    PyObject *tp_cache; /* används inte längre */\n    void *tp_subclasses; /* för statiska inbyggda typer är detta ett index */\n    PyObject *tp_weaklist; /* används inte för statiska inbyggda typer */\n    destruktor tp_del;\n\n    /* Typattribut för cacheversionstagg. Tillagd i version 2.6.\n     * Om noll är cacheminnet ogiltigt och måste initialiseras.\n     */\n    unsigned int tp_version_tag;\n\n    destruktor tp_finalize;\n    vektorcallfunc tp_vectorcall;\n\n    /* bituppsättning av vilka typövervakare som bryr sig om denna typ */\n    osignerad char tp_watched;\n\n    /* Antal använda tp_version_tag-värden.\n     * Sätts till _Py_ATTR_CACHE_UNUSED om attributcachen är\n     * inaktiverad för den här typen (t.ex. på grund av anpassade MRO-poster).\n     * Annars begränsat till MAX_VERSIONS_PER_CLASS (definieras på annan plats).\n     */\n    uint16_t tp_versions_used;\n} PyTypeObject;\n",
+    "proposal": "typedef struct _typeobject {\n    PyObject_VAR_HEAD\n    const char *tp_name; /* For printing, in format \"<module>.<name>\" */\n    Py_ssize_t tp_basicsize, tp_itemsize; /* For allocation */\n\n    /* Methods to implement standard operations */\n\n    destructor tp_dealloc;\n    Py_ssize_t tp_vectorcall_offset;\n    getattrfunc tp_getattr;\n    setattrfunc tp_setattr;\n    PyAsyncMethods *tp_as_async; /* formerly known as tp_compare (Python 2)\n                                    or tp_reserved (Python 3) */\n    reprfunc tp_repr;\n\n    /* Method suites for standard classes */\n\n    PyNumberMethods *tp_as_number;\n    PySequenceMethods *tp_as_sequence;\n    PyMappingMethods *tp_as_mapping;\n\n    /* More standard operations (here for binary compatibility) */\n\n    hashfunc tp_hash;\n    ternaryfunc tp_call;\n    reprfunc tp_str;\n    getattrofunc tp_getattro;\n    setattrofunc tp_setattro;\n\n    /* Functions to access object as input/output buffer */\n    PyBufferProcs *tp_as_buffer;\n\n    /* Flags to define presence of optional/expanded features */\n    unsigned long tp_flags;\n\n    const char *tp_doc; /* Documentation string */\n\n    /* Assigned meaning in release 2.0 */\n    /* call function for all accessible objects */\n    traverseproc tp_traverse;\n\n    /* delete references to contained objects */\n    inquiry tp_clear;\n\n    /* Assigned meaning in release 2.1 */\n    /* rich comparisons */\n    richcmpfunc tp_richcompare;\n\n    /* weak reference enabler */\n    Py_ssize_t tp_weaklistoffset;\n\n    /* Iterators */\n    getiterfunc tp_iter;\n    iternextfunc tp_iternext;\n\n    /* Attribute descriptor and subclassing stuff */\n    PyMethodDef *tp_methods;\n    PyMemberDef *tp_members;\n    PyGetSetDef *tp_getset;\n    // Strong reference on a heap type, borrowed reference on a static type\n    PyTypeObject *tp_base;\n    PyObject *tp_dict;\n    descrgetfunc tp_descr_get;\n    descrsetfunc tp_descr_set;\n    Py_ssize_t tp_dictoffset;\n    initproc tp_init;\n    allocfunc tp_alloc;\n    newfunc tp_new;\n    freefunc tp_free; /* Low-level free-memory routine */\n    inquiry tp_is_gc; /* For PyObject_IS_GC */\n    PyObject *tp_bases;\n    PyObject *tp_mro; /* method resolution order */\n    PyObject *tp_cache; /* no longer used */\n    void *tp_subclasses;  /* for static builtin types this is an index */\n    PyObject *tp_weaklist; /* not used for static builtin types */\n    destructor tp_del;\n\n    /* Type attribute cache version tag. Added in version 2.6.\n     * If zero, the cache is invalid and must be initialized.\n     */\n    unsigned int tp_version_tag;\n\n    destructor tp_finalize;\n    vectorcallfunc tp_vectorcall;\n\n    /* bitset of which type-watchers care about this type */\n    unsigned char tp_watched;\n\n    /* Number of tp_version_tag values used.\n     * Set to _Py_ATTR_CACHE_UNUSED if the attribute cache is\n     * disabled for this type (e.g. due to custom MRO entries).\n     * Otherwise, limited to MAX_VERSIONS_PER_CLASS (defined elsewhere).\n     */\n    uint16_t tp_versions_used;\n} PyTypeObject;\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a3aefdf9c6b5997fad51ab964c795178:l:sv",
+    "source": "PyObject Slots",
+    "previous": "PyObject-spelautomater",
+    "proposal": "PyObject-platser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:303386acbffe1769a589c36d53168794:l:sv",
+    "source": "The type object structure extends the :c:type:`PyVarObject` structure. The :c:member:`~PyVarObject.ob_size` field is used for dynamic types (created by :c:func:`!type_new`, usually called from a class statement). Note that :c:data:`PyType_Type` (the metatype) initializes :c:member:`~PyTypeObject.tp_itemsize`, which means that its instances (i.e. type objects) *must* have the :c:member:`~PyVarObject.ob_size` field.",
+    "previous": "Typobjektstrukturen utökar :c:type:`PyVarObject`-strukturen. Fältet :c:member:`~PyVarObject.ob_size` används för dynamiska typer (skapade av :c:func:`!type_new`, som vanligtvis anropas från en class statement). Observera att :c:data:`PyType_Type` (metatypen) initialiserar :c:member:`~PyTypeObject.tp_itemsize`, vilket innebär att dess instanser (dvs. typobjekt) *måste* ha fältet :c:member:`~PyVarObject.ob_size`.",
+    "proposal": "Typobjektstrukturen utökar :c:type:`PyVarObject`-strukturen. Fältet :c:member:`~PyVarObject.ob_size` används för dynamiska typer (skapade av :c:func:`!type_new`, som vanligtvis anropas från en class-sats). Observera att :c:data:`PyType_Type` (metatypen) initialiserar :c:member:`~PyTypeObject.tp_itemsize`, vilket innebär att dess instanser (dvs. typobjekt) *måste* ha fältet :c:member:`~PyVarObject.ob_size`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:21fa41c8d574af2c0b95c747bd16e0c4:l:sv",
+    "source": "The type object's reference count is initialized to ``1`` by the ``PyObject_HEAD_INIT`` macro.  Note that for :ref:`statically allocated type objects <static-types>`, the type's instances (objects whose :c:member:`~PyObject.ob_type` points back to the type) do *not* count as references.  But for :ref:`dynamically allocated type objects <heap-types>`, the instances *do* count as references.",
+    "previous": "Typobjektets referensantal initialiseras till ``1`` av makrot ``PyObject_HEAD_INIT``.  Observera att för :ref:`statiskt allokerade typobjekt <static-types>` räknas typens instanser (objekt vars :c:member:`~PyObject.ob_type` pekar tillbaka på typen) *inte* som referenser.  Men för :ref:``dynamiskt allokerade typobjekt <heap-types>` räknas förekomsterna *som* referenser.",
+    "proposal": "Typobjektets referensantal initialiseras till ``1`` av makrot ``PyObject_HEAD_INIT``. Observera att för :ref:`statiskt allokerade typobjekt <static-types>` räknas typens instanser (objekt vars :c:member:`~PyObject.ob_type` pekar tillbaka på typen) *inte* som referenser. Men för :ref:`dynamiskt allokerade typobjekt <heap-types>` räknas instanserna *som* referenser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d6fa7f6e94864eb3d80147ce0c4d6227:l:sv",
+    "source": "**Inheritance:**",
+    "previous": "**Arv:**",
+    "proposal": "**Arv:**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:9f57bead54bc7893179cc249e9ef80a9:l:sv",
+    "source": "This field is not inherited by subtypes.",
+    "previous": "Detta fält ärvs inte av subtyper.",
+    "proposal": "Detta fält ärvs inte av subtyper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f96e908b898ebdeb9f897a480cdc6654:l:sv",
+    "source": "This is the type's type, in other words its metatype.  It is initialized by the argument to the ``PyObject_HEAD_INIT`` macro, and its value should normally be ``&PyType_Type``.  However, for dynamically loadable extension modules that must be usable on Windows (at least), the compiler complains that this is not a valid initializer.  Therefore, the convention is to pass ``NULL`` to the ``PyObject_HEAD_INIT`` macro and to initialize this field explicitly at the start of the module's initialization function, before doing anything else.  This is typically done like this::",
+    "previous": "Detta är typens typ, med andra ord dess metatyp.  Den initialiseras av argumentet till makrot ``PyObject_HEAD_INIT``, och dess värde bör normalt vara ``&PyType_Type``.  Men för dynamiskt laddningsbara tilläggsmoduler som måste kunna användas på Windows (åtminstone), klagar kompilatorn på att detta inte är en giltig initierare.  Därför är konventionen att skicka ``NULL`` till makrot ``PyObject_HEAD_INIT`` och att initiera detta fält explicit i början av modulens initialiseringsfunktion, innan något annat görs.  Detta görs typiskt så här::",
+    "proposal": "Detta är typens typ, med andra ord dess metatyp.  Den initialiseras av argumentet till makrot ``PyObject_HEAD_INIT``, och dess värde bör normalt vara ``&PyType_Type``.  Men för dynamiskt laddningsbara tilläggsmoduler som måste kunna användas på Windows (åtminstone), klagar kompilatorn på att detta inte är en giltig initialiserare.  Därför är konventionen att skicka ``NULL`` till makrot ``PyObject_HEAD_INIT`` och att initialisera detta fält explicit i början av modulens initialiseringsfunktion, innan något annat görs.  Detta görs typiskt så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:75098c3f107c757d3da4f0e8a0f15c55:l:sv",
+    "source": "Foo_Type.ob_type = &PyType_Type;",
+    "previous": "Foo_Type.ob_type = &PyType_Type;",
+    "proposal": "Foo_Type.ob_type = &PyType_Type;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cafd79a8159355e88870e7a5ecd244f9:l:sv",
+    "source": "This should be done before any instances of the type are created. :c:func:`PyType_Ready` checks if :c:member:`~PyObject.ob_type` is ``NULL``, and if so, initializes it to the :c:member:`~PyObject.ob_type` field of the base class. :c:func:`PyType_Ready` will not change this field if it is non-zero.",
+    "previous": "Detta bör göras innan några instanser av typen skapas. :c:func:`PyType_Ready` kontrollerar om :c:member:`~PyObject.ob_type` är ``NULL``, och initialiserar det i så fall till fältet :c:member:`~PyObject.ob_type` i basklassen. :c:func:`PyType_Ready` ändrar inte detta fält om det är icke-noll.",
+    "proposal": "Detta bör göras innan några instanser av typen skapas. :c:func:`PyType_Ready` kontrollerar om :c:member:`~PyObject.ob_type` är ``NULL``, och initialiserar det i så fall till fältet :c:member:`~PyObject.ob_type` i basklassen. :c:func:`PyType_Ready` ändrar inte detta fält om det är icke-noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
