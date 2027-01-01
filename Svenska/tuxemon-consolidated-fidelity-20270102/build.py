@@ -28,6 +28,10 @@ for k,c in json.loads((p/'reviewed-dialogue.json').read_text()).items():
  assert idx[k].msgstr==c['before'],k
  idx[k].msgstr=c['after']
  changes.append({'key':k,'review':'dialogue-fidelity','before':c['before'],'after':c['after']})
+for k,c in json.loads((p/'reviewed-bestiary.json').read_text()).items():
+ assert idx[k].msgstr==c['before'],k
+ idx[k].msgstr=c['after']
+ changes.append({'key':k,'review':'bestiary-fidelity','before':c['before'],'after':c['after']})
 out=p/rel;out.parent.mkdir(parents=True,exist_ok=True);base.save(str(out))
 (p/'changes.json').write_text(json.dumps([{('message_id' if k=='key' else k):v for k,v in c.items()} for c in changes],ensure_ascii=False,indent=2)+'\n')
 # Weblate uses a different, smaller set of source keys. Transfer only

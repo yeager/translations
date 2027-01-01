@@ -23,3 +23,5 @@ Weblate still reports the component locked and Swedish unavailable (HTTP 404).
 No upload was attempted. Full interactive gameplay was not tested.
 
 Two further dialogue passages clarify fixed damage against Wood types and the description of the Shaft leader. They are recorded in reviewed-dialogue.json. The current Weblate export has migrated symbolic keys to msgctxt, with English display text in msgid. The context-aware Weblate delivery is in tuxemon-weblate-refresh-20270102. The weblate-sv.po here retains the earlier symbolic-key format for reproducibility.
+
+The bestiary review also clarified the extent of Magmaturtle's cooling and how Tux moves stronger prey across ice. These two source texts are empty in the Weblate export, so the changes apply only to the development catalog. The reviewed-bestiary.json overlay is included in the build.
