@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:497a856f9b6904e3e03395c4602b97fc:l:sv",
+    "source": "Though a bit surprising at first, a moment's consideration explains this.  On one hand, requiring :keyword:`global` for assigned variables provides a bar against unintended side-effects.  On the other hand, if ``global`` was required for all global references, you'd be using ``global`` all the time.  You'd have to declare as global every reference to a built-in function or to a component of an imported module.  This clutter would defeat the usefulness of the ``global`` declaration for identifying side-effects.",
+    "previous": "Även om det är lite förvånande i början, förklarar en stunds övervägande detta.  Å ena sidan ger kravet på :keyword:`global` för tilldelade variabler en spärr mot oavsiktliga bieffekter.  Å andra sidan, om ``global`` krävdes för alla globala referenser, skulle du använda ``global`` hela tiden.  Man skulle vara tvungen att deklarera varje referens till en inbyggd funktion eller till en komponent i en importerad modul som global.  Denna röra skulle omintetgöra nyttan av ``global``\\-deklarationen för att identifiera bieffekter.",
+    "proposal": "Även om det är lite förvånande i början, förklarar en stunds övervägande detta.  Å ena sidan ger kravet på :keyword:`global` för tilldelade variabler en spärr mot oavsiktliga bieffekter.  Å andra sidan, om ``global`` krävdes för alla globala referenser, skulle du använda ``global`` hela tiden.  Man skulle vara tvungen att deklarera varje referens till en inbyggd funktion eller till en komponent i en importerad modul som global.  Denna röra skulle omintetgöra nyttan av ``global``\\-deklarationen för att identifiera bieffekter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:887a4ae375a0eee09aa553844ed2cf7f:l:sv",
+    "source": "Why do lambdas defined in a loop with different values all return the same result?",
+    "previous": "Varför returnerar lambdas som definieras i en loop med olika värden alla samma resultat?",
+    "proposal": "Varför returnerar lambdas som definieras i en loop med olika värden alla samma resultat?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ba8562f266d385ec86b4febc7bc39bdb:l:sv",
+    "source": "This gives you a list that contains 5 lambdas that calculate ``x**2``.  You might expect that, when called, they would return, respectively, ``0``, ``1``, ``4``, ``9``, and ``16``.  However, when you actually try you will see that they all return ``16``::",
+    "previous": "Detta ger dig en lista som innehåller 5 lambdas som beräknar ``x**2``.  Du kan förvänta dig att när de anropas skulle de returnera ``0``, ``1``, ``4``, ``9`` och ``16``.  Men när du faktiskt försöker kommer du att se att de alla returnerar ``16``::",
+    "proposal": "Detta ger dig en lista som innehåller 5 lambdas som beräknar ``x**2``.  Du kan förvänta dig att när de anropas skulle de returnera ``0``, ``1``, ``4``, ``9`` och ``16``.  Men när du faktiskt försöker kommer du att se att de alla returnerar ``16``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:50c657046ed22d38ad53d34e873ad492:l:sv",
+    "source": "In order to avoid this, you need to save the values in variables local to the lambdas, so that they don't rely on the value of the global ``x``::",
+    "previous": "För att undvika detta måste du spara värdena i variabler som är lokala för lambdan, så att de inte är beroende av värdet på den globala ``x``::",
+    "proposal": "För att undvika detta måste du spara värdena i variabler som är lokala för lambdan, så att de inte är beroende av värdet på den globala ``x``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:d3d19652c29f5441081535f15a699eaf:l:sv",
+    "source": "Here, ``n=x`` creates a new variable ``n`` local to the lambda and computed when the lambda is defined so that it has the same value that ``x`` had at that point in the loop.  This means that the value of ``n`` will be ``0`` in the first lambda, ``1`` in the second, ``2`` in the third, and so on. Therefore each lambda will now return the correct result::",
+    "previous": "Här skapar ``n=x`` en ny variabel ``n`` som är lokal för lambdan och som beräknas när lambdan definieras så att den har samma värde som ``x`` hade vid den tidpunkten i loopen.  Detta innebär att värdet på ``n`` kommer att vara ``0`` i den första lambdan, ``1`` i den andra, ``2`` i den tredje och så vidare. Därför kommer varje lambda nu att returnera rätt resultat::",
+    "proposal": "Här skapar ``n=x`` en ny variabel ``n`` som är lokal för lambdan och som beräknas när lambdan definieras så att den har samma värde som ``x`` hade vid den tidpunkten i loopen.  Detta innebär att värdet på ``n`` kommer att vara ``0`` i den första lambdan, ``1`` i den andra, ``2`` i den tredje och så vidare. Därför kommer varje lambda nu att returnera rätt resultat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ab049ae2de033bf9851d96faef1691c0:l:sv",
+    "source": "Note that this behaviour is not peculiar to lambdas, but applies to regular functions too.",
+    "previous": "Observera att detta beteende inte är unikt för lambdas, utan även gäller för vanliga funktioner.",
+    "proposal": "Observera att detta beteende inte är unikt för lambdas, utan även gäller för vanliga funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:4d3d8ccb94fc55a36ac2900812ebf9d3:l:sv",
+    "source": "How do I share global variables across modules?",
+    "previous": "Hur delar jag globala variabler mellan moduler?",
+    "proposal": "Hur delar jag globala variabler mellan moduler?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:642da4a9622763e7a6b84b8cf39ce270:l:sv",
+    "source": "The canonical way to share information across modules within a single program is to create a special module (often called config or cfg).  Just import the config module in all modules of your application; the module then becomes available as a global name.  Because there is only one instance of each module, any changes made to the module object get reflected everywhere.  For example:",
+    "previous": "Det vanligaste sättet att dela information mellan moduler inom ett och samma program är att skapa en speciell modul (ofta kallad config eller cfg).  Importera bara config-modulen i alla moduler i ditt program; modulen blir då tillgänglig som ett globalt namn.  Eftersom det bara finns en instans av varje modul kommer alla ändringar som görs i modulobjektet att återspeglas överallt.  Ett exempel:",
+    "proposal": "Det vedertagna sättet att dela information mellan moduler i ett program är att skapa en särskild modul (ofta kallad config eller cfg). Importera config-modulen i alla moduler i programmet. Då blir modulen tillgänglig som ett globalt namn. Eftersom det bara finns en instans av varje modul återspeglas alla ändringar av modulobjektet överallt. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ef25608db5b46b5c0e06222454d960fa:l:sv",
+    "source": "config.py::",
+    "previous": "config.py::",
+    "proposal": "config.py::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:80be32cda301ff3d3e8ea763b500a63f:l:sv",
+    "source": "x = 0   # Default value of the 'x' configuration setting",
+    "previous": "x = 0 # Standardvärde för konfigurationsinställningen \"x",
+    "proposal": "x = 0   # Standardvärde för konfigurationsinställningen 'x'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:6b541c79889b19723f9f84d3460cdc69:l:sv",
+    "source": "mod.py::",
+    "previous": "mod.py::",
+    "proposal": "mod.py::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3787efc4c9cb187dffc910e22692df20:l:sv",
+    "source": "import config\nconfig.x = 1",
+    "previous": "import config\nconfig.x = 1",
+    "proposal": "import config\nconfig.x = 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:0d41b468f910101695ecdacb2fa535f3:l:sv",
+    "source": "main.py::",
+    "previous": "main.py::",
+    "proposal": "main.py::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7eb08fb0df63e23e3ba1c3bd5f7bb64a:l:sv",
+    "source": "import config\nimport mod\nprint(config.x)",
+    "previous": "import config\nimport mod\nprint(config.x)",
+    "proposal": "import config\nimport mod\nprint(config.x)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:59036a981ba4fd0aa7f0107e1d3c4b60:l:sv",
+    "source": "Note that using a module is also the basis for implementing the singleton design pattern, for the same reason.",
+    "previous": "Observera att användning av en modul också är grunden för att implementera designmönstret singleton, av samma anledning.",
+    "proposal": "Observera att en modul av samma skäl också kan ligga till grund för designmönstret singleton.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f05a4a8e6c26b9af8104236571aef3a8:l:sv",
+    "source": "What are the \"best practices\" for using import in a module?",
+    "previous": "Vilka är de \"bästa metoderna\" för att använda import i en modul?",
+    "proposal": "Vilken praxis rekommenderas för import i en modul?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b1d5a86f59278358394c267d1ce17155:l:sv",
+    "source": "In general, don't use ``from modulename import *``.  Doing so clutters the importer's namespace, and makes it much harder for linters to detect undefined names.",
+    "previous": "I allmänhet ska du inte använda ``from modulename import *``.  Om du gör det blir importörens namnrymd rörig och det blir mycket svårare för linters att upptäcka odefinierade namn.",
+    "proposal": "I allmänhet ska du inte använda ``from modulename import *``. Det gör den importerande modulens namnrymd rörig och gör det mycket svårare för kodgranskare att upptäcka odefinierade namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:76277c4f84660b1cbd87a9c79b0bdd64:l:sv",
+    "source": "Import modules at the top of a file.  Doing so makes it clear what other modules your code requires and avoids questions of whether the module name is in scope. Using one import per line makes it easy to add and delete module imports, but using multiple imports per line uses less screen space.",
+    "previous": "Importera moduler längst upp i en fil.  På så sätt blir det tydligt vilka andra moduler din kod kräver och du undviker frågor om modulnamnet är inom räckvidden. Om du använder en import per rad är det enkelt att lägga till och ta bort modulimporter, men om du använder flera importer per rad tar det mindre plats på skärmen.",
+    "proposal": "Importera moduler längst upp i en fil. Då blir det tydligt vilka andra moduler koden kräver, och du slipper undra om modulnamnet finns i det aktuella omfånget. Med en import per rad är det enkelt att lägga till och ta bort importer, men flera importer per rad tar mindre plats på skärmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f54e3974876f03a2618e0528547b3819:l:sv",
+    "source": "It's good practice if you import modules in the following order:",
+    "previous": "Det är bra om du importerar moduler i följande ordning:",
+    "proposal": "Det är bra om du importerar moduler i följande ordning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ed755338e0b3fd5adc6a31b27f7db2ae:l:sv",
+    "source": "locally developed modules",
+    "previous": "lokalt utvecklade moduler",
+    "proposal": "lokalt utvecklade moduler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

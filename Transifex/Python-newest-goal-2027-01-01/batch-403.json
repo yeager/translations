@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:c4512716006d1caed895d851b8f269e5:l:sv",
+    "source": "It is sometimes necessary to move imports to a function or class to avoid problems with circular imports.  Gordon McMillan says:",
+    "previous": "Det är ibland nödvändigt att flytta import till en funktion eller klass för att undvika problem med cirkulär import.  Gordon McMillan säger:",
+    "proposal": "Det är ibland nödvändigt att flytta import till en funktion eller klass för att undvika problem med cirkulär import.  Gordon McMillan säger:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f753b635e110b4b43e1bf679ae84895b:l:sv",
+    "source": "Circular imports are fine where both modules use the \"import <module>\" form of import.  They fail when the 2nd module wants to grab a name out of the first (\"from module import name\") and the import is at the top level.  That's because names in the 1st are not yet available, because the first module is busy importing the 2nd.",
+    "previous": "Cirkulär import fungerar bra när båda modulerna använder importformen \"import <module>\".  De misslyckas när den andra modulen vill hämta ett namn från den första (\"from module import name\") och importen sker på högsta nivån.  Det beror på att namnen i den första modulen ännu inte är tillgängliga, eftersom den första modulen är upptagen med att importera den andra.",
+    "proposal": "Cirkulär import fungerar bra när båda modulerna använder importformen \"import <module>\".  De misslyckas när den andra modulen vill hämta ett namn från den första (\"from module import name\") och importen sker på högsta nivån.  Det beror på att namnen i den första modulen ännu inte är tillgängliga, eftersom den första modulen är upptagen med att importera den andra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:677914a499feaa469577404bb18fb107:l:sv",
+    "source": "In this case, if the second module is only used in one function, then the import can easily be moved into that function.  By the time the import is called, the first module will have finished initializing, and the second module can do its import.",
+    "previous": "I det här fallet, om den andra modulen bara används i en funktion, kan importen enkelt flyttas till den funktionen.  När importen anropas kommer den första modulen att ha initialiserats färdigt och den andra modulen kan göra sin import.",
+    "proposal": "I det här fallet, om den andra modulen bara används i en funktion, kan importen enkelt flyttas till den funktionen.  När importen anropas kommer den första modulen att ha initialiserats färdigt och den andra modulen kan göra sin import.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e8bd695b6ef985a93033cfa3b46f57e6:l:sv",
+    "source": "It may also be necessary to move imports out of the top level of code if some of the modules are platform-specific.  In that case, it may not even be possible to import all of the modules at the top of the file.  In this case, importing the correct modules in the corresponding platform-specific code is a good option.",
+    "previous": "Det kan också vara nödvändigt att flytta importen från den översta kodnivån om några av modulerna är plattformsspecifika.  I så fall kanske det inte ens är möjligt att importera alla moduler högst upp i filen.  I så fall är det ett bra alternativ att importera rätt moduler i motsvarande plattformsspecifika kod.",
+    "proposal": "Det kan också vara nödvändigt att flytta importen från den översta kodnivån om några av modulerna är plattformsspecifika.  I så fall kanske det inte ens är möjligt att importera alla moduler högst upp i filen.  I så fall är det ett bra alternativ att importera rätt moduler i motsvarande plattformsspecifika kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:41445f19e0232a1f0c0ba72deb10ef41:l:sv",
+    "source": "Only move imports into a local scope, such as inside a function definition, if it's necessary to solve a problem such as avoiding a circular import or are trying to reduce the initialization time of a module.  This technique is especially helpful if many of the imports are unnecessary depending on how the program executes.  You may also want to move imports into a function if the modules are only ever used in that function.  Note that loading a module the first time may be expensive because of the one time initialization of the module, but loading a module multiple times is virtually free, costing only a couple of dictionary lookups.  Even if the module name has gone out of scope, the module is probably available in :data:`sys.modules`.",
+    "previous": "Flytta bara import till ett lokalt scope, t.ex. inuti en funktionsdefinition, om det är nödvändigt för att lösa ett problem, t.ex. för att undvika cirkulär import eller för att minska initialiseringstiden för en modul.  Den här tekniken är särskilt användbar om många av importerna är onödiga beroende på hur programmet exekveras.  Du kanske också vill flytta importen till en funktion om modulerna bara används i den funktionen.  Observera att det kan vara dyrt att ladda en modul första gången eftersom modulen initialiseras en gång, men att ladda en modul flera gånger är praktiskt taget gratis och kostar bara ett par ordboksuppslagningar.  Även om modulnamnet har försvunnit finns modulen förmodligen tillgänglig i :data:`sys.modules`.",
+    "proposal": "Flytta bara importer till ett lokalt omfång, till exempel inuti en funktionsdefinition, om det behövs för att undvika cirkulär import eller minska en moduls initialiseringstid. Tekniken är särskilt användbar om många importer är onödiga beroende på hur programmet körs. Du kan också vilja flytta importer till en funktion om modulerna bara används där. Det kan vara kostsamt att läsa in en modul första gången eftersom den då initialiseras. Att läsa in den flera gånger är däremot praktiskt taget gratis och kräver bara ett par uppslagningar i en ordbok. Även om modulnamnet har lämnat sitt omfång finns modulen troligen tillgänglig i :data:`sys.modules`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1d44e7c1ff990619d9ee4a8ac7ae6dcc:l:sv",
+    "source": "Why are default values shared between objects?",
+    "previous": "Varför delas standardvärden mellan objekt?",
+    "proposal": "Varför delas standardvärden mellan objekt?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:a3c12570ebc93314367c33fa9e470810:l:sv",
+    "source": "This type of bug commonly bites neophyte programmers.  Consider this function::",
+    "previous": "Denna typ av bugg drabbar ofta nybörjare inom programmering.  Tänk på den här funktionen::",
+    "proposal": "Denna typ av bugg drabbar ofta nybörjare inom programmering.  Tänk på den här funktionen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:d2e30f932c0778a1ada0a1840d63ffd7:l:sv",
+    "source": "def foo(mydict={}):  # Danger: shared reference to one dict for all calls\n    ... compute something ...\n    mydict[key] = value\n    return mydict",
+    "previous": "def foo(mydict={}):  # Fara: delad referens till en dict för alla anrop\n    ... beräkna något ...\n    mydict[nyckel] = värde\n    returnera mydict",
+    "proposal": "def foo(mydict={}):  # Danger: shared reference to one dict for all calls\n    ... compute something ...\n    mydict[key] = value\n    return mydict",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:d25ade2ea9ac7ea81fe0fbbf67b80b59:l:sv",
+    "source": "The first time you call this function, ``mydict`` contains a single item.  The second time, ``mydict`` contains two items because when ``foo()`` begins executing, ``mydict`` starts out with an item already in it.",
+    "previous": "Första gången du anropar den här funktionen innehåller ``mydict`` ett enda objekt.  Andra gången innehåller ``mydict`` två objekt eftersom när ``foo()`` börjar exekveras, börjar ``mydict`` med ett objekt redan i den.",
+    "proposal": "Första gången du anropar funktionen innehåller ``mydict`` ett enda objekt. Andra gången innehåller den två, eftersom ``mydict`` redan innehåller ett objekt när ``foo()`` börjar köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7491ef3fe341fd15344d2e33536d97bb:l:sv",
+    "source": "It is often expected that a function call creates new objects for default values. This is not what happens. Default values are created exactly once, when the function is defined.  If that object is changed, like the dictionary in this example, subsequent calls to the function will refer to this changed object.",
+    "previous": "Man förväntar sig ofta att ett funktionsanrop skapar nya objekt för standardvärden. Detta är inte vad som händer. Standardvärden skapas exakt en gång, när funktionen definieras.  Om det objektet ändras, som ordboken i det här exemplet, kommer efterföljande anrop av funktionen att hänvisa till det ändrade objektet.",
+    "proposal": "Man förväntar sig ofta att ett funktionsanrop skapar nya objekt för standardvärden. Detta är inte vad som händer. Standardvärden skapas exakt en gång, när funktionen definieras.  Om det objektet ändras, som ordboken i det här exemplet, kommer efterföljande anrop av funktionen att hänvisa till det ändrade objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:474c267cf9f5d24d27759faa41250b82:l:sv",
+    "source": "By definition, immutable objects such as numbers, strings, tuples, and ``None``, are safe from change. Changes to mutable objects such as dictionaries, lists, and class instances can lead to confusion.",
+    "previous": "Per definition är oföränderliga objekt som tal, strängar, tupler och ``None`` säkra från ändringar. Ändringar av föränderliga objekt som ordböcker, listor och klassinstanser kan leda till förvirring.",
+    "proposal": "Per definition är oföränderliga objekt som tal, strängar, tupler och ``None`` säkra från ändringar. Ändringar av föränderliga objekt som ordböcker, listor och klassinstanser kan leda till förvirring.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:2b4e9f1952c5ba37781aead45897f6b6:l:sv",
+    "source": "Because of this feature, it is good programming practice to not use mutable objects as default values.  Instead, use ``None`` as the default value and inside the function, check if the parameter is ``None`` and create a new list/dictionary/whatever if it is.  For example, don't write::",
+    "previous": "På grund av denna funktion är det god programmeringspraxis att inte använda föränderliga objekt som standardvärden.  Använd istället ``None`` som standardvärde och kontrollera i funktionen om parametern är ``None`` och skapa en ny lista/dictionary/whatever om den är det.  Skriv till exempel inte::",
+    "proposal": "Därför är det god programmeringspraxis att undvika föränderliga objekt som standardvärden. Använd i stället ``None`` som standardvärde och kontrollera i funktionen om parametern är ``None``. Skapa i så fall en ny lista, ordbok eller något annat lämpligt objekt. Skriv till exempel inte::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:c86d0a7ee7d00f7a6d8436d5fb15c0b7:l:sv",
+    "source": "def foo(mydict={}):\n    ...",
+    "previous": "def foo(mydict={}):\n    ...",
+    "proposal": "def foo(mydict={}):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:57afa12d3318412d7c0ec7fd638f9077:l:sv",
+    "source": "but::",
+    "previous": "men::",
+    "proposal": "men::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:2113a6da79ad058a15e6ca5c090f4522:l:sv",
+    "source": "def foo(mydict=None):\n    if mydict is None:\n        mydict = {}  # create a new dict for local namespace",
+    "previous": "def foo(mydict=None):\n    om mydict är None:\n        mydict = {} # skapa en ny dict för lokal namnrymd",
+    "proposal": "def foo(mydict=None):\n    if mydict is None:\n        mydict = {}  # create a new dict for local namespace",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:59e7583c1cc8434a30ef1dc440785d62:l:sv",
+    "source": "This feature can be useful.  When you have a function that's time-consuming to compute, a common technique is to cache the parameters and the resulting value of each call to the function, and return the cached value if the same value is requested again.  This is called \"memoizing\", and can be implemented like this::",
+    "previous": "Den här funktionen kan vara användbar.  När du har en funktion som är tidskrävande att beräkna är en vanlig teknik att cachelagra parametrarna och det resulterande värdet för varje anrop till funktionen och returnera det cachelagrade värdet om samma värde begärs igen.  Detta kallas \"memoizing\" och kan implementeras så här::",
+    "proposal": "Den här egenskapen kan vara användbar. När en funktion tar lång tid att beräkna är det vanligt att cachelagra parametrarna och resultatet av varje anrop och återanvända resultatet om samma värde efterfrågas igen. Detta kallas ”memoisering” och kan implementeras så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:95e07a5380fa8552c2ac76c85fadb7ed:l:sv",
+    "source": "# Callers can only provide two parameters and optionally pass _cache by keyword\ndef expensive(arg1, arg2, *, _cache={}):\n    if (arg1, arg2) in _cache:\n        return _cache[(arg1, arg2)]\n\n    # Calculate the value\n    result = ... expensive computation ...\n    _cache[(arg1, arg2)] = result           # Store result in the cache\n    return result",
+    "previous": "# Anroparen kan bara ange två parametrar och eventuellt skicka _cache med nyckelord\ndef expensive(arg1, arg2, *, _cache={}):\n    if (arg1, arg2) i _cache:\n        returnera _cache[(arg1, arg2)]\n\n    # Beräkna värdet\n    resultat = ... dyr beräkning ...\n    _cache[(arg1, arg2)] = result # Lagra resultatet i cacheminnet\n    returnera resultat",
+    "proposal": "# Callers can only provide two parameters and optionally pass _cache by keyword\ndef expensive(arg1, arg2, *, _cache={}):\n    if (arg1, arg2) in _cache:\n        return _cache[(arg1, arg2)]\n\n    # Calculate the value\n    result = ... expensive computation ...\n    _cache[(arg1, arg2)] = result           # Store result in the cache\n    return result",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3c4f5c02f07625d6092723e3ede79963:l:sv",
+    "source": "You could use a global variable containing a dictionary instead of the default value; it's a matter of taste.",
+    "previous": "Du kan använda en global variabel som innehåller en ordbok i stället för standardvärdet; det är en smaksak.",
+    "proposal": "Du kan använda en global variabel som innehåller en ordbok i stället för standardvärdet; det är en smaksak.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3436ccfcfc67533653f4ed49502edd83:l:sv",
+    "source": "How can I pass optional or keyword parameters from one function to another?",
+    "previous": "Hur kan jag skicka valfria parametrar eller nyckelordsparametrar från en funktion till en annan?",
+    "proposal": "Hur kan jag skicka valfria parametrar eller nyckelordsparametrar från en funktion till en annan?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:899d854f3182f9c758633a5a57598426:l:sv",
+    "source": "Collect the arguments using the ``*`` and ``**`` specifiers in the function's parameter list; this gives you the positional arguments as a tuple and the keyword arguments as a dictionary.  You can then pass these arguments when calling another function by using ``*`` and ``**``::",
+    "previous": "Samla argumenten med hjälp av specifikatorerna ``*`` och ``**`` i funktionens parameterlista, så att du får de positionella argumenten som en tupel och nyckelordsargumenten som en ordbok.  Du kan sedan skicka dessa argument när du anropar en annan funktion genom att använda ``*`` och ``**``::",
+    "proposal": "Samla argumenten med hjälp av specifikatorerna ``*`` och ``**`` i funktionens parameterlista, så att du får de positionella argumenten som en tupel och nyckelordsargumenten som en ordbok.  Du kan sedan skicka dessa argument när du anropar en annan funktion genom att använda ``*`` och ``**``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
