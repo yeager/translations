@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init:s:08fe83329f4b72ab306db006e90a20ee:l:sv",
+    "source": ":ref:`sub-interpreter-support`",
+    "previous": ":ref:`sub-interpreter-support`",
+    "proposal": ":ref:`sub-interpreter-support`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:6069b5437bfdd561e14953f8fff17a94:l:sv",
+    "source": "Python Initialization Configuration",
+    "previous": "Konfiguration av Python-initialisering",
+    "proposal": "Konfiguration av Python-initialisering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:1b2bdd1b5ace27387b6e169034a94ecb:l:sv",
+    "source": "PyInitConfig C API",
+    "previous": "PyInitConfig C API",
+    "proposal": "PyInitConfig C-API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e882e727fd45f4c3fce095dc0b104c08:l:sv",
+    "source": "Python can be initialized with :c:func:`Py_InitializeFromInitConfig`.",
+    "previous": "Python kan initialiseras med :c:func:`Py_InitializeFromInitConfig`.",
+    "proposal": "Python kan initialiseras med :c:func:`Py_InitializeFromInitConfig`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:fbc25351386852defde2203b7995881c:l:sv",
+    "source": "The :c:func:`Py_RunMain` function can be used to write a customized Python program.",
+    "previous": "Funktionen :c:func:`Py_RunMain` kan användas för att skriva ett anpassat Python-program.",
+    "proposal": "Funktionen :c:func:`Py_RunMain` kan användas för att skriva ett anpassat Python-program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e00b0a41afa18f4c4a7cfb06f2fe0c3a:l:sv",
+    "source": "See also :ref:`Initialization, Finalization, and Threads <initialization>`.",
+    "previous": "Se även :ref:`Initialization, Finalization, and Threads <initialization>`.",
+    "proposal": "Se även :ref:`Initiering, avslutning och trådar <initialization>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:38bff8a649a624d1d167348a6aa0f660:l:sv",
+    "source": ":pep:`741` \"Python Configuration C API\".",
+    "previous": ":pep:`741` \"Python Configuration C API\".",
+    "proposal": ":pep:`741` \"Python Configuration C API\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:5c9efe8ce258a37fbc0f1f9685757166:l:sv",
+    "source": "Example of customized Python always running with the :ref:`Python Development Mode <devmode>` enabled; return ``-1`` on error:",
+    "previous": "Exempel på anpassat Python som alltid körs med :ref:`Python Development Mode <devmode>` aktiverat; returnerar ``-1`` vid fel:",
+    "proposal": "Exempel på anpassat Python som alltid körs med :ref:`Pythons utvecklingsläge <devmode>` aktiverat; returnerar ``-1`` vid fel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:0fefe1de66af0a125764eb97d446840a:l:sv",
+    "source": "int init_python(void)\n{\n    PyInitConfig *config = PyInitConfig_Create();\n    if (config == NULL) {\n        printf(\"PYTHON INIT ERROR: memory allocation failed\\n\");\n        return -1;\n    }\n\n    // Enable the Python Development Mode\n    if (PyInitConfig_SetInt(config, \"dev_mode\", 1) < 0) {\n        goto error;\n    }\n\n    // Initialize Python with the configuration\n    if (Py_InitializeFromInitConfig(config) < 0) {\n        goto error;\n    }\n    PyInitConfig_Free(config);\n    return 0;\n\nerror:\n    {\n        // Display the error message.\n        //\n        // This uncommon braces style is used, because you cannot make\n        // goto targets point to variable declarations.\n        const char *err_msg;\n        (void)PyInitConfig_GetError(config, &err_msg);\n        printf(\"PYTHON INIT ERROR: %s\\n\", err_msg);\n        PyInitConfig_Free(config);\n        return -1;\n    }\n}",
+    "previous": "int init_python(void)\n{\n    PyInitConfig *config = PyInitConfig_Create();\n    if (config == NULL) {\n        printf(\"PYTHON INIT ERROR: minnesallokering misslyckades\\n\");\n        return -1;\n    }\n\n    // Aktivera Pythons utvecklingsläge\n    if (PyInitConfig_SetInt(config, \"dev_mode\", 1) < 0) {\n        gå till fel;\n    }\n\n    // Initiera Python med konfigurationen\n    if (Py_InitializeFromInitConfig(config) < 0) {\n        goto fel;\n    }\n    PyInitConfig_Free(config);\n    return 0;\n\nfel:\n    {\n        // Visa felmeddelandet.\n        //\n        // Denna ovanliga stil med hakparenteser används eftersom man inte kan få\n        // goto-mål pekar på variabeldeklarationer.\n        const char *err_msg;\n        (void)PyInitConfig_GetError(config, &err_msg);\n        printf(\"PYTHON INIT ERROR: %s\\n\", err_msg);\n        PyInitConfig_Free(config);\n        return -1;\n    }\n}",
+    "proposal": "int init_python(void)\n{\n    PyInitConfig *config = PyInitConfig_Create();\n    if (config == NULL) {\n        printf(\"PYTHON INIT ERROR: memory allocation failed\\n\");\n        return -1;\n    }\n\n    // Enable the Python Development Mode\n    if (PyInitConfig_SetInt(config, \"dev_mode\", 1) < 0) {\n        goto error;\n    }\n\n    // Initialize Python with the configuration\n    if (Py_InitializeFromInitConfig(config) < 0) {\n        goto error;\n    }\n    PyInitConfig_Free(config);\n    return 0;\n\nerror:\n    {\n        // Display the error message.\n        //\n        // This uncommon braces style is used, because you cannot make\n        // goto targets point to variable declarations.\n        const char *err_msg;\n        (void)PyInitConfig_GetError(config, &err_msg);\n        printf(\"PYTHON INIT ERROR: %s\\n\", err_msg);\n        PyInitConfig_Free(config);\n        return -1;\n    }\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:2172b7bd1e3dc11f0515b0704934dcb6:l:sv",
+    "source": "Create Config",
+    "previous": "Skapa konfiguration",
+    "proposal": "Skapa konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:121f683d51dbbf08607cae9755b0de1a:l:sv",
+    "source": "Opaque structure to configure the Python initialization.",
+    "previous": "Ogenomskinlig struktur för att konfigurera Python-initialiseringen.",
+    "proposal": "Ogenomskinlig struktur för att konfigurera Python-initialiseringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:8af0ff9c3006ddc78aec8a0994699dbb:l:sv",
+    "source": "It must be freed by :c:func:`PyInitConfig_Free`.",
+    "previous": "Den måste frigöras genom :c:func:`PyInitConfig_Free`.",
+    "proposal": "Den måste frigöras genom :c:func:`PyInitConfig_Free`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:ed3035baec0bad1608f4b3ba03cc79ab:l:sv",
+    "source": "Return ``NULL`` on memory allocation failure.",
+    "previous": "Returnerar ``NULL`` om minnesallokeringen misslyckas.",
+    "proposal": "Returnerar ``NULL`` om minnesallokeringen misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:c0cc1fa32d69fdc995edb026fc6ab73b:l:sv",
+    "source": "Free memory of the initialization configuration *config*.",
+    "previous": "Frigör minne för initialiseringskonfigurationen *config*.",
+    "proposal": "Frigör minne för initialiseringskonfigurationen *config*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:d7050f077019342804c4881a0c9b0ec6:l:sv",
+    "source": "If *config* is ``NULL``, no operation is performed.",
+    "previous": "Om *config* är ``NULL`` utförs ingen åtgärd.",
+    "proposal": "Om *config* är ``NULL`` utförs ingen åtgärd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:51a598396ce3d8cd7bc029045720cc60:l:sv",
+    "source": "Error Handling",
+    "previous": "Felhantering",
+    "proposal": "Felhantering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:59299438624e1de52ae3e98282e4bac3:l:sv",
+    "source": "Get the *config* error message.",
+    "previous": "Få felmeddelandet *config*.",
+    "proposal": "Hämta felmeddelandet för *config*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:93086cf882dfc346146ddcda9dec7928:l:sv",
+    "source": "Set *\\*err_msg* and return ``1`` if an error is set.",
+    "previous": "Ställ in *\\*err_msg* och returnera ``1`` om ett fel har ställts in.",
+    "proposal": "Ställ in *\\*err_msg* och returnera ``1`` om ett fel har ställts in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:b4e6da69d0244ebb3c8ed97986a11e3f:l:sv",
+    "source": "Set *\\*err_msg* to ``NULL`` and return ``0`` otherwise.",
+    "previous": "Sätt *\\*err_msg* till ``NULL`` och returnera annars ``0``.",
+    "proposal": "Sätt *\\*err_msg* till ``NULL`` och returnera annars ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
