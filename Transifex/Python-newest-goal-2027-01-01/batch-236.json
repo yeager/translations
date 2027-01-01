@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:bbf3402a41a75f5294bbbed8c842dbac:l:sv",
+    "source": "The :envvar:`PYTHONMALLOC` environment variable can be used to install debug hooks on a Python compiled in release mode (ex: ``PYTHONMALLOC=debug``).",
+    "previous": "Miljövariabeln :envvar:`PYTHONMALLOC` kan användas för att installera debug-hooks på ett Python som kompilerats i release-läge (ex: ``PYTHONMALLOC=debug``).",
+    "proposal": "Miljövariabeln :envvar:`PYTHONMALLOC` kan användas för att installera felsökningskrokar på en Python-version som kompilerats i release-läge (ex: ``PYTHONMALLOC=debug``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:35e69d4707dc13eb93b51b3a3bdde017:l:sv",
+    "source": "The :c:func:`PyMem_SetupDebugHooks` function can be used to set debug hooks after calling :c:func:`PyMem_SetAllocator`.",
+    "previous": "Funktionen :c:func:`PyMem_SetupDebugHooks` kan användas för att ställa in debug-hooks efter anrop av :c:func:`PyMem_SetAllocator`.",
+    "proposal": "Funktionen :c:func:`PyMem_SetupDebugHooks` kan användas för att ställa in felsökningskrokar efter anrop av :c:func:`PyMem_SetAllocator`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:5054930c72d8960561deec3b4c310a94:l:sv",
+    "source": "These debug hooks fill dynamically allocated memory blocks with special, recognizable bit patterns. Newly allocated memory is filled with the byte ``0xCD`` (``PYMEM_CLEANBYTE``), freed memory is filled with the byte ``0xDD`` (``PYMEM_DEADBYTE``). Memory blocks are surrounded by \"forbidden bytes\" filled with the byte ``0xFD`` (``PYMEM_FORBIDDENBYTE``). Strings of these bytes are unlikely to be valid addresses, floats, or ASCII strings.",
+    "previous": "Dessa debughooks fyller dynamiskt allokerade minnesblock med speciella, igenkännbara bitmönster. Nytilldelat minne fylls med bytena ``0xCD`` (``PYMEM_CLEANBYTE``), frigjort minne fylls med bytena ``0xDD`` (``PYMEM_DEADBYTE``). Minnesblock omges av \"förbjudna byte\" som fylls med byte ``0xFD`` (``PYMEM_FORBIDDENBYTE``). Strängar av dessa byte är sannolikt inte giltiga adresser, flyttal eller ASCII-strängar.",
+    "proposal": "Dessa felsökningskrokar fyller dynamiskt allokerade minnesblock med speciella, igenkännbara bitmönster. Nytilldelat minne fylls med bytena ``0xCD`` (``PYMEM_CLEANBYTE``), frigjort minne fylls med bytena ``0xDD`` (``PYMEM_DEADBYTE``). Minnesblock omges av \"förbjudna byte\" som fylls med byte ``0xFD`` (``PYMEM_FORBIDDENBYTE``). Strängar av dessa byte är sannolikt inte giltiga adresser, flyttal eller ASCII-strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:248042e4664fc432180348cca45d50bf:l:sv",
+    "source": "Runtime checks:",
+    "previous": "Kontroll av körtid:",
+    "proposal": "Kontroller vid körning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:fe0babf227ff5483da6c7eac80965b5f:l:sv",
+    "source": "Detect API violations. For example, detect if :c:func:`PyObject_Free` is called on a memory block allocated by :c:func:`PyMem_Malloc`.",
+    "previous": "Upptäck API-överträdelser. Detektera till exempel om :c:func:`PyObject_Free` anropas på ett minnesblock som allokerats av :c:func:`PyMem_Malloc`.",
+    "proposal": "Upptäck API-överträdelser. Upptäck till exempel om :c:func:`PyObject_Free` anropas på ett minnesblock som allokerats av :c:func:`PyMem_Malloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:0f32a327bcffec1afdbf09e24bd38489:l:sv",
+    "source": "Detect write after the end of the buffer (buffer overflow).",
+    "previous": "Detektera skrivning efter slutet av bufferten (buffer overflow).",
+    "proposal": "Detektera skrivning efter slutet av bufferten (buffer overflow).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:95922e728bddd94c4ba481a25ce03320:l:sv",
+    "source": "Check that there is an :term:`attached thread state` when allocator functions of :c:macro:`PYMEM_DOMAIN_OBJ` (ex: :c:func:`PyObject_Malloc`) and :c:macro:`PYMEM_DOMAIN_MEM` (ex: :c:func:`PyMem_Malloc`) domains are called.",
+    "previous": "Kontrollera att det finns en :term:`attached thread state` när allokeringsfunktioner i domänerna :c:macro:`PYMEM_DOMAIN_OBJ` (ex: :c:func:`PyObject_Malloc`) och :c:macro:`PYMEM_DOMAIN_MEM` (ex: :c:func:`PyMem_Malloc`) anropas.",
+    "proposal": "Kontrollera att det finns en :term:`attached thread state` när allokeringsfunktioner i domänerna :c:macro:`PYMEM_DOMAIN_OBJ` (ex: :c:func:`PyObject_Malloc`) och :c:macro:`PYMEM_DOMAIN_MEM` (ex: :c:func:`PyMem_Malloc`) anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f805084729095a139f0cf9d71dc6390d:l:sv",
+    "source": "On error, the debug hooks use the :mod:`tracemalloc` module to get the traceback where a memory block was allocated. The traceback is only displayed if :mod:`tracemalloc` is tracing Python memory allocations and the memory block was traced.",
+    "previous": "Vid fel använder debug-hooks modulen :mod:`tracemalloc` för att få en spårning av var ett minnesblock allokerades. Spårningen visas bara om :mod:`tracemalloc` spårar Python-minnesallokeringar och minnesblocket spårades.",
+    "proposal": "Vid fel använder felsökningskrokar modulen :mod:`tracemalloc` för att få en spårning av var ett minnesblock allokerades. Spårningen visas bara om :mod:`tracemalloc` spårar Python-minnesallokeringar och minnesblocket spårades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:dd2b297f06ff024bb13a1264c0ce021a:l:sv",
+    "source": "Let *S* = ``sizeof(size_t)``. ``2*S`` bytes are added at each end of each block of *N* bytes requested.  The memory layout is like so, where p represents the address returned by a malloc-like or realloc-like function (``p[i:j]`` means the slice of bytes from ``*(p+i)`` inclusive up to ``*(p+j)`` exclusive; note that the treatment of negative indices differs from a Python slice):",
+    "previous": "Låt *S* = ``sizeof(size_t)``. ``2*S`` bytes läggs till i vardera änden av varje block om *N* bytes som begärs.  Minneslayouten ser ut så här, där p representerar adressen som returneras av en malloc-liknande eller realloc-liknande funktion (``p[i:j]`` betyder byteskivan från ``*(p+i)`` inklusive upp till ``*(p+j)`` exklusive; observera att behandlingen av negativa index skiljer sig från en Python-skiva):",
+    "proposal": "Låt *S* = ``sizeof(size_t)``. ``2*S`` bytes läggs till i vardera änden av varje block om *N* bytes som begärs.  Minneslayouten ser ut så här, där p representerar adressen som returneras av en malloc-liknande eller realloc-liknande funktion (``p[i:j]`` betyder byteskivan från ``*(p+i)`` inklusive upp till ``*(p+j)`` exklusive. Observera att behandlingen av negativa index skiljer sig från en Python-skiva):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:3a72ae41a5f9890e260c25f2c545e2ec:l:sv",
+    "source": "API identifier (ASCII character):",
+    "previous": "API-identifierare (ASCII-tecken):",
+    "proposal": "API-identifierare (ASCII-tecken):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:851a4007e339b6e1fd9ad858b02e9c71:l:sv",
+    "source": "``'r'`` for :c:macro:`PYMEM_DOMAIN_RAW`.",
+    "previous": "``'r'`` för :c:macro:`PYMEM_DOMAIN_RAW`.",
+    "proposal": "``'r'`` för :c:macro:`PYMEM_DOMAIN_RAW`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:9bf01671af4fcdd5a9fa1bdc0205d516:l:sv",
+    "source": "``'m'`` for :c:macro:`PYMEM_DOMAIN_MEM`.",
+    "previous": "``'m'`` för :c:macro:`PYMEM_DOMAIN_MEM`.",
+    "proposal": "``'m'`` för :c:macro:`PYMEM_DOMAIN_MEM`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:7789a1f33009334cfb1a8752037ff332:l:sv",
+    "source": "``'o'`` for :c:macro:`PYMEM_DOMAIN_OBJ`.",
+    "previous": "``'o'`` för :c:macro:`PYMEM_DOMAIN_OBJ`.",
+    "proposal": "``'o'`` för :c:macro:`PYMEM_DOMAIN_OBJ`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:4f086efebff8759e421925fac3a70480:l:sv",
+    "source": "The requested memory, filled with copies of PYMEM_CLEANBYTE, used to catch reference to uninitialized memory.  When a realloc-like function is called requesting a larger memory block, the new excess bytes are also filled with PYMEM_CLEANBYTE.  When a free-like function is called, these are overwritten with PYMEM_DEADBYTE, to catch reference to freed memory.  When a realloc- like function is called requesting a smaller memory block, the excess old bytes are also filled with PYMEM_DEADBYTE.",
+    "previous": "Det begärda minnet fylls med kopior av PYMEM_CLEANBYTE, som används för att fånga upp referenser till oinitialiserat minne.  När en realloc-liknande funktion anropas och begär ett större minnesblock fylls även de nya överflödiga byte med PYMEM_CLEANBYTE.  När en free-liknande funktion anropas skrivs dessa över med PYMEM_DEADBYTE, för att fånga referenser till frigjort minne.  När en realloc-liknande funktion anropas och begär ett mindre minnesblock, fylls även de överflödiga gamla bytena med PYMEM_DEADBYTE.",
+    "proposal": "Det begärda minnet fylls med kopior av PYMEM_CLEANBYTE, som används för att fånga upp referenser till oinitialiserat minne.  När en realloc-liknande funktion anropas och begär ett större minnesblock fylls även de nya överflödiga byte med PYMEM_CLEANBYTE.  När en free-liknande funktion anropas skrivs dessa över med PYMEM_DEADBYTE, för att fånga referenser till frigjort minne.  När en realloc-liknande funktion anropas och begär ett mindre minnesblock, fylls även de överflödiga gamla bytena med PYMEM_DEADBYTE.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:f36d24703ee3174b368137c81bda043e:l:sv",
+    "source": "Only used if the ``PYMEM_DEBUG_SERIALNO`` macro is defined (not defined by default).",
+    "previous": "Används endast om makrot ``PYMEM_DEBUG_SERIALNO`` är definierat (inte definierat som standard).",
+    "proposal": "Används endast om makrot ``PYMEM_DEBUG_SERIALNO`` är definierat (inte definierat som standard).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:17cd13943374e4050eae9ddb0c2b4ebc:l:sv",
+    "source": "A serial number, incremented by 1 on each call to a malloc-like or realloc-like function.  Big-endian :c:type:`size_t`.  If \"bad memory\" is detected later, the serial number gives an excellent way to set a breakpoint on the next run, to capture the instant at which this block was passed out.  The static function bumpserialno() in obmalloc.c is the only place the serial number is incremented, and exists so you can set such a breakpoint easily.",
+    "previous": "Ett serienummer som ökas med 1 vid varje anrop till en malloc-liknande eller realloc-liknande funktion.  Big-endian :c:type:`size_t`.  Om \"dåligt minne\" upptäcks senare är serienumret ett utmärkt sätt att sätta en brytpunkt vid nästa körning, för att fånga ögonblicket då detta block skickades ut.  Den statiska funktionen bumpserialno() i obmalloc.c är det enda stället där serienumret ökas, och den finns för att du enkelt ska kunna sätta en sådan brytpunkt.",
+    "proposal": "Ett serienummer som ökas med 1 vid varje anrop till en malloc-liknande eller realloc-liknande funktion.  Big-endian-kodad :c:type:`size_t`.  Om \"dåligt minne\" upptäcks senare är serienumret ett utmärkt sätt att sätta en brytpunkt vid nästa körning, för att fånga ögonblicket då detta block skickades ut.  Den statiska funktionen bumpserialno() i obmalloc.c är det enda stället där serienumret ökas, och den finns för att du enkelt ska kunna sätta en sådan brytpunkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:2da5ef5f2cb27691e21c95c8cb6ac9be:l:sv",
+    "source": "A realloc-like or free-like function first checks that the PYMEM_FORBIDDENBYTE bytes at each end are intact.  If they've been altered, diagnostic output is written to stderr, and the program is aborted via Py_FatalError().  The other main failure mode is provoking a memory error when a program reads up one of the special bit patterns and tries to use it as an address.  If you get in a debugger then and look at the object, you're likely to see that it's entirely filled with PYMEM_DEADBYTE (meaning freed memory is getting used) or PYMEM_CLEANBYTE (meaning uninitialized memory is getting used).",
+    "previous": "En realloc-liknande eller free-liknande funktion kontrollerar först att PYMEM_FORBIDDENBYTE-bytena i varje ände är intakta.  Om de har ändrats skrivs en diagnostisk utdata till stderr och programmet avbryts via Py_FatalError().  Det andra huvudsakliga felet är att provocera fram ett minnesfel när ett program läser upp ett av de speciella bitmönstren och försöker använda det som en adress.  Om du då går in i en debugger och tittar på objektet kommer du sannolikt att se att det är helt fyllt med PYMEM_DEADBYTE (vilket betyder att frigjort minne används) eller PYMEM_CLEANBYTE (vilket betyder att oinitialiserat minne används).",
+    "proposal": "En realloc-liknande eller frigöringsliknande funktion kontrollerar först att PYMEM_FORBIDDENBYTE-bytena i varje ände är intakta.  Om de har ändrats skrivs en diagnostisk utdata till stderr och programmet avbryts via Py_FatalError().  Det andra huvudsakliga felet är att provocera fram ett minnesfel när ett program läser upp ett av de speciella bitmönstren och försöker använda det som en adress.  Om du då går in i en felsöknare och tittar på objektet kommer du sannolikt att se att det är helt fyllt med PYMEM_DEADBYTE (vilket betyder att frigjort minne används) eller PYMEM_CLEANBYTE (vilket betyder att oinitialiserat minne används).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:56e5bfa5fb4984765ef0e3fd785b27ac:l:sv",
+    "source": "The :c:func:`PyMem_SetupDebugHooks` function now also works on Python compiled in release mode.  On error, the debug hooks now use :mod:`tracemalloc` to get the traceback where a memory block was allocated. The debug hooks now also check if there is an :term:`attached thread state` when functions of :c:macro:`PYMEM_DOMAIN_OBJ` and :c:macro:`PYMEM_DOMAIN_MEM` domains are called.",
+    "previous": "Funktionen :c:func:`PyMem_SetupDebugHooks` fungerar nu även på Python som kompilerats i release-läge.  Vid fel använder debuggkrokarna nu :mod:`tracemalloc` för att få en spårning av var ett minnesblock allokerades. Felsöknings-hooks kontrollerar nu också om det finns en :term:`attached thread state` när funktioner i domänerna :c:macro:`PYMEM_DOMAIN_OBJ` och :c:macro:`PYMEM_DOMAIN_MEM` anropas.",
+    "proposal": "Funktionen :c:func:`PyMem_SetupDebugHooks` fungerar nu även på Python som kompilerats i release-läge.  Vid fel använder felsökningskrokarna nu :mod:`tracemalloc` för att få en spårning av var ett minnesblock allokerades. Felsökningskrokar kontrollerar nu också om det finns en :term:`attached thread state` när funktioner i domänerna :c:macro:`PYMEM_DOMAIN_OBJ` och :c:macro:`PYMEM_DOMAIN_MEM` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--memory:s:b1b7de2d388cdce4dd486ed411da5532:l:sv",
+    "source": "Byte patterns ``0xCB`` (``PYMEM_CLEANBYTE``), ``0xDB`` (``PYMEM_DEADBYTE``) and ``0xFB`` (``PYMEM_FORBIDDENBYTE``) have been replaced with ``0xCD``, ``0xDD`` and ``0xFD`` to use the same values than Windows CRT debug ``malloc()`` and ``free()``.",
+    "previous": "Bytemönstren ``0xCB`` (``PYMEM_CLEANBYTE``), ``0xDB`` (``PYMEM_DEADBYTE``) och ``0xFB`` (``PYMEM_FORBIDDENBYTE``) har ersatts med ``0xCD``, ``0xDD`` och ``0xFD`` för att använda samma värden som Windows CRT debug ``malloc()`` och ``free()``.",
+    "proposal": "Bytemönstren ``0xCB`` (``PYMEM_CLEANBYTE``), ``0xDB`` (``PYMEM_DEADBYTE``) och ``0xFB`` (``PYMEM_FORBIDDENBYTE``) har ersatts med ``0xCD``, ``0xDD`` och ``0xFD`` för att använda samma värden som felsökningsläget i Windows C-körtidsbibliotek ``malloc()`` och ``free()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
