@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:1a4615497fde7a5840705fdd66c685cb:l:sv",
+    "source": "Concretely, the error indicator consists of three object pointers: the exception's type, the exception's value, and the traceback object.  Any of those pointers can be ``NULL`` if non-set (although some combinations are forbidden, for example you can't have a non-``NULL`` traceback if the exception type is ``NULL``).",
+    "previous": "Konkret består felindikatorn av tre objektpekare: undantagets typ, undantagets värde och traceback-objektet.  Vilken som helst av dessa pekare kan vara ``NULL`` om den inte är inställd (även om vissa kombinationer är förbjudna, till exempel kan du inte ha en traceback som inte är ``NULL`` om undantagstypen är ``NULL``).",
+    "proposal": "Konkret består felindikatorn av tre objektpekare: undantagets typ, undantagets värde och traceback-objektet.  Vilken som helst av dessa pekare kan vara ``NULL`` om den inte är inställd (även om vissa kombinationer är förbjudna, till exempel kan du inte ha en traceback som inte är ``NULL`` om undantagstypen är ``NULL``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:f626f8ec80f1c18418af975dc95e41f8:l:sv",
+    "source": "When a function must fail because some function it called failed, it generally doesn't set the error indicator; the function it called already set it.  It is responsible for either handling the error and clearing the exception or returning after cleaning up any resources it holds (such as object references or memory allocations); it should *not* continue normally if it is not prepared to handle the error.  If returning due to an error, it is important to indicate to the caller that an error has been set.  If the error is not handled or carefully propagated, additional calls into the Python/C API may not behave as intended and may fail in mysterious ways.",
+    "previous": "När en funktion måste misslyckas på grund av att någon funktion som den anropade misslyckades, sätter den i allmänhet inte felindikatorn; den funktion som den anropade har redan satt den.  Den är ansvarig för att antingen hantera felet och rensa undantaget eller återvända efter att ha rensat upp alla resurser den har (t.ex. objektreferenser eller minnesallokeringar); den ska *inte* fortsätta normalt om den inte är beredd att hantera felet.  Om den återvänder på grund av ett fel är det viktigt att ange för den som anropar att ett fel har uppstått.  Om felet inte hanteras eller sprids på ett noggrant sätt kan det hända att ytterligare anrop till Python/C API:et inte beter sig som avsett och misslyckas på mystiska sätt.",
+    "proposal": "När en funktion måste misslyckas på grund av att någon funktion som den anropade misslyckades, sätter den i allmänhet inte felindikatorn; den funktion som den anropade har redan satt den.  Den är ansvarig för att antingen hantera felet och rensa undantaget eller återvända efter att ha rensat upp alla resurser den har (t.ex. objektreferenser eller minnesallokeringar); den ska *inte* fortsätta normalt om den inte är beredd att hantera felet.  Om den återvänder på grund av ett fel är det viktigt att ange för den som anropar att ett fel har uppstått.  Om felet inte hanteras eller sprids på ett noggrant sätt kan det hända att ytterligare anrop till Python/C API:et inte beter sig som avsett och misslyckas på mystiska sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:0e44787ef5be82e91f81200de4dde710:l:sv",
+    "source": "The error indicator is **not** the result of :func:`sys.exc_info`. The former corresponds to an exception that is not yet caught (and is therefore still propagating), while the latter returns an exception after it is caught (and has therefore stopped propagating).",
+    "previous": "Felindikatorn är **inte** resultatet av :func:`sys.exc_info`. Det förstnämnda motsvarar ett undantag som ännu inte har fångats upp (och som därför fortfarande sprids), medan det sistnämnda returnerar ett undantag efter att det har fångats upp (och därför har slutat spridas).",
+    "proposal": "Felindikatorn är **inte** resultatet av :func:`sys.exc_info`. Det förstnämnda motsvarar ett undantag som ännu inte har fångats upp (och som därför fortfarande sprids), medan det sistnämnda returnerar ett undantag efter att det har fångats upp (och därför har slutat spridas).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:15712a3f070f87c692c49aef841ef8f6:l:sv",
+    "source": "Printing and clearing",
+    "previous": "Tryckning och clearing",
+    "proposal": "Utskrift och rensning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:c6f388835b6a3bf2266d67ecd8f7c52a:l:sv",
+    "source": "Print a standard traceback to ``sys.stderr`` and clear the error indicator. **Unless** the error is a ``SystemExit``, in that case no traceback is printed and the Python process will exit with the error code specified by the ``SystemExit`` instance.",
+    "previous": "Skriver ut en standardspårning till ``sys.stderr`` och rensar felindikatorn. **Om** felet inte är ett ``SystemExit``, i så fall skrivs ingen spårning ut och Python-processen avslutas med den felkod som anges av ``SystemExit``-instansen.",
+    "proposal": "Skriver ut en standardspårning till ``sys.stderr`` och rensar felindikatorn. **Om** felet är ett ``SystemExit`` skrivs ingen spårning ut, och Python-processen avslutas med den felkod som anges av ``SystemExit``-instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:0548c16e66f3448682f5cad34d4b2226:l:sv",
+    "source": "If *set_sys_last_vars* is nonzero, the variable :data:`sys.last_exc` is set to the printed exception. For backwards compatibility, the deprecated variables :data:`sys.last_type`, :data:`sys.last_value` and :data:`sys.last_traceback` are also set to the type, value and traceback of this exception, respectively.",
+    "previous": "Om *set_sys_last_vars* inte är noll, sätts variabeln :data:`sys.last_exc` till det utskrivna undantaget. För bakåtkompatibilitet sätts även de föråldrade variablerna :data:`sys.last_type`, :data:`sys.last_value` och :data:`sys.last_traceback` till typ, värde respektive traceback för detta undantag.",
+    "proposal": "Om *set_sys_last_vars* inte är noll, sätts variabeln :data:`sys.last_exc` till det utskrivna undantaget. För bakåtkompatibilitet sätts även de utfasade variablerna :data:`sys.last_type`, :data:`sys.last_value` och :data:`sys.last_traceback` till typ, värde respektive traceback för detta undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:64ad817da19cdf8bde0f600fbc1d9a4c:l:sv",
+    "source": "The setting of :data:`sys.last_exc` was added.",
+    "previous": "Inställningen :data:`sys.last_exc` har lagts till.",
+    "proposal": "Inställningen :data:`sys.last_exc` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:d62259bb80f047bb369ba91b0fa06f90:l:sv",
+    "source": "Alias for ``PyErr_PrintEx(1)``.",
+    "previous": "Alias för ``PyErr_PrintEx(1)``.",
+    "proposal": "Alias för ``PyErr_PrintEx(1)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:ea72f6846a737aeff7ad8e60c05c8d8b:l:sv",
+    "source": "Call :func:`sys.unraisablehook` using the current exception and *obj* argument.",
+    "previous": "Anropa :func:`sys.unraisablehook` med aktuellt undantag och *obj*-argument.",
+    "proposal": "Anropa :func:`sys.unraisablehook` med aktuellt undantag och *obj*-argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:8c86500ede6cede70a45a447230582c4:l:sv",
+    "source": "This utility function prints a warning message to ``sys.stderr`` when an exception has been set but it is impossible for the interpreter to actually raise the exception.  It is used, for example, when an exception occurs in an :meth:`~object.__del__` method.",
+    "previous": "Den här funktionen skriver ut ett varningsmeddelande till ``sys.stderr`` när ett undantag har ställts in men det är omöjligt för tolken att faktiskt lösa ut undantaget.  Den används t.ex. när ett undantag inträffar i en :meth:`~object.__del__`-metod.",
+    "proposal": "Den här funktionen skriver ut ett varningsmeddelande till ``sys.stderr`` när ett undantag har ställts in men det är omöjligt för tolken att faktiskt utlösa undantaget.  Den används t.ex. när ett undantag inträffar i en :meth:`~object.__del__`-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:232a249fa674e000fa9e5eca4702fa02:l:sv",
+    "source": "The function is called with a single argument *obj* that identifies the context in which the unraisable exception occurred. If possible, the repr of *obj* will be printed in the warning message. If *obj* is ``NULL``, only the traceback is printed.",
+    "previous": "Funktionen anropas med ett enda argument *obj* som identifierar det sammanhang där det ovärderliga undantaget inträffade. Om möjligt skrivs repr av *obj* ut i varningsmeddelandet. Om *obj* är ``NULL`` skrivs endast spårningen ut.",
+    "proposal": "Funktionen anropas med ett enda argument *obj* som identifierar det sammanhang där det undantag som inte kan spridas vidare inträffade. Om möjligt skrivs repr av *obj* ut i varningsmeddelandet. Om *obj* är ``NULL`` skrivs endast spårningen ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:35caae036ac391a9701e6560327c776a:l:sv",
+    "source": "An exception must be set when calling this function.",
+    "previous": "Ett undantag måste ställas in när denna funktion anropas.",
+    "proposal": "Ett undantag måste ställas in när denna funktion anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:83f78e9bb3ace8af8f8dc3e05bc3bff9:l:sv",
+    "source": "Print a traceback. Print only traceback if *obj* is ``NULL``.",
+    "previous": "Skriv ut en spårning. Skriv endast ut en återgång om *obj* är ``NULL``.",
+    "proposal": "Skriv ut en spårning. Om *obj* är ``NULL``, skriv bara ut spårningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:511fcef722d7a6f97ed74a8ab59fc895:l:sv",
+    "source": "Use :func:`sys.unraisablehook`.",
+    "previous": "Använd :func:`sys.unraisablehook`.",
+    "proposal": "Använd :func:`sys.unraisablehook`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:c3097382f6649b702116dc65649bfeac:l:sv",
+    "source": "Similar to :c:func:`PyErr_WriteUnraisable`, but the *format* and subsequent parameters help format the warning message; they have the same meaning and values as in :c:func:`PyUnicode_FromFormat`. ``PyErr_WriteUnraisable(obj)`` is roughly equivalent to ``PyErr_FormatUnraisable(\"Exception ignored in: %R\", obj)``. If *format* is ``NULL``, only the traceback is printed.",
+    "previous": "Liknar :c:func:`PyErr_WriteUnraisable`, men *format* och efterföljande parametrar hjälper till att formatera varningsmeddelandet; de har samma betydelse och värden som i :c:func:`PyUnicode_FromFormat`. ``PyErr_WriteUnraisable(obj)`` är ungefär likvärdigt med ``PyErr_FormatUnraisable(\"Exception ignored in: %R\", obj)``. Om *format* är ``NULL`` skrivs endast spårningen ut.",
+    "proposal": "Liknar :c:func:`PyErr_WriteUnraisable`, men *format* och efterföljande parametrar hjälper till att formatera varningsmeddelandet; de har samma betydelse och värden som i :c:func:`PyUnicode_FromFormat`. ``PyErr_WriteUnraisable(obj)`` är ungefär likvärdigt med ``PyErr_FormatUnraisable(\"Exception ignored in: %R\", obj)``. Om *format* är ``NULL`` skrivs endast spårningen ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:bec6716c05ece3f44007a0b29bc763ae:l:sv",
+    "source": "Print the standard traceback display of ``exc`` to ``sys.stderr``, including chained exceptions and notes.",
+    "previous": "Skriv ut standardspårningsvisningen av ``exc`` till ``sys.stderr``, inklusive kedjade undantag och anteckningar.",
+    "proposal": "Skriv ut standardvisningen av stackspårningen av ``exc`` till ``sys.stderr``, inklusive kedjade undantag och anteckningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:efde905572f94266144e5cbb08980487:l:sv",
+    "source": "Raising exceptions",
+    "previous": "Upprättande av undantag",
+    "proposal": "Utlösa undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:e4e7aea12a3679d48f3801e77d1188f9:l:sv",
+    "source": "These functions help you set the current thread's error indicator. For convenience, some of these functions will always return a ``NULL`` pointer for use in a ``return`` statement.",
+    "previous": "Dessa funktioner hjälper dig att ställa in den aktuella trådens felindikator. För enkelhetens skull kommer vissa av dessa funktioner alltid att returnera en ``NULL``-pekare för användning i en ``return``-sats.",
+    "proposal": "Dessa funktioner hjälper dig att ställa in den aktuella trådens felindikator. För enkelhetens skull kommer vissa av dessa funktioner alltid att returnera en ``NULL``-pekare för användning i en ``return``-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:eabd96c97e7b4eafb0a75cd073af3bed:l:sv",
+    "source": "This is the most common way to set the error indicator.  The first argument specifies the exception type; it is normally one of the standard exceptions, e.g. :c:data:`PyExc_RuntimeError`.  You need not create a new :term:`strong reference` to it (e.g. with :c:func:`Py_INCREF`). The second argument is an error message; it is decoded from ``'utf-8'``.",
+    "previous": "Detta är det vanligaste sättet att ställa in felindikatorn.  Det första argumentet anger undantagstypen; det är normalt ett av standardundantagen, t.ex. :c:data:`PyExc_RuntimeError`.  Du behöver inte skapa en ny :term:`strong reference` till den (t.ex. med :c:func:`Py_INCREF`). Det andra argumentet är ett felmeddelande; det avkodas från ``'utf-8'``.",
+    "proposal": "Detta är det vanligaste sättet att ställa in felindikatorn.  Det första argumentet anger undantagstypen; det är normalt ett av standardundantagen, t.ex. :c:data:`PyExc_RuntimeError`.  Du behöver inte skapa en ny :term:`stark referens <strong reference>` till den (t.ex. med :c:func:`Py_INCREF`). Det andra argumentet är ett felmeddelande; det avkodas från ``'utf-8'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:9d33be6b61eaab222d838b6d977d9a79:l:sv",
+    "source": "This function is similar to :c:func:`PyErr_SetString` but lets you specify an arbitrary Python object for the \"value\" of the exception.",
+    "previous": "Den här funktionen liknar :c:func:`PyErr_SetString` men låter dig ange ett godtyckligt Python-objekt som \"värde\" för undantaget.",
+    "proposal": "Den här funktionen liknar :c:func:`PyErr_SetString` men låter dig ange ett godtyckligt Python-objekt som \"värde\" för undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

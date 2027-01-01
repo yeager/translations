@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:3c49ba421057579738f5d261e6ab077c:l:sv",
+    "source": "PyObject *key, *value;\nPy_ssize_t pos = 0;\n\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    /* do something interesting with the values... */\n    ...\n}",
+    "previous": "PyObject *nyckel, *värde;\nPy_ssize_t pos = 0;\n\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    /* gör något intressant med värdena... */\n    ...\n}",
+    "proposal": "PyObject *key, *value;\nPy_ssize_t pos = 0;\n\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    /* do something interesting with the values... */\n    ...\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:4e9dbf02e21e65f1794152d9de83ec05:l:sv",
+    "source": "PyObject *key, *value;\nPy_ssize_t pos = 0;\n\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    long i = PyLong_AsLong(value);\n    if (i == -1 && PyErr_Occurred()) {\n        return -1;\n    }\n    PyObject *o = PyLong_FromLong(i + 1);\n    if (o == NULL)\n        return -1;\n    if (PyDict_SetItem(self->dict, key, o) < 0) {\n        Py_DECREF(o);\n        return -1;\n    }\n    Py_DECREF(o);\n}",
+    "previous": "PyObject *key, *value;\nPy_ssize_t pos = 0;\n\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    long i = PyLong_AsLong(value);\n    if (i == -1 && PyErr_Occurred()) {\n        return -1;\n    }\n    PyObject *o = PyLong_FromLong(i + 1);\n    if (o == NULL)\n        return -1;\n    if (PyDict_SetItem(self->dict, key, o) < 0) {\n        Py_DECREF(o);\n        return -1;\n    }\n    Py_DECREF(o);\n}",
+    "proposal": "PyObject *key, *value;\nPy_ssize_t pos = 0;\n\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    long i = PyLong_AsLong(value);\n    if (i == -1 && PyErr_Occurred()) {\n        return -1;\n    }\n    PyObject *o = PyLong_FromLong(i + 1);\n    if (o == NULL)\n        return -1;\n    if (PyDict_SetItem(self->dict, key, o) < 0) {\n        Py_DECREF(o);\n        return -1;\n    }\n    Py_DECREF(o);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:b71dfbfffbc97fce02736215a24226d3:l:sv",
+    "source": "Py_BEGIN_CRITICAL_SECTION(self->dict);\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    ...\n}\nPy_END_CRITICAL_SECTION();",
+    "previous": "Py_BEGIN_CRITICAL_SECTION(själv>dict);\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    ...\n}\nPy_END_CRITICAL_SECTION();",
+    "proposal": "Py_BEGIN_CRITICAL_SECTION(self->dict);\nwhile (PyDict_Next(self->dict, &pos, &key, &value)) {\n    ...\n}\nPy_END_CRITICAL_SECTION();",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:d818549d015f5c9a14f03c1517980c27:l:sv",
+    "source": "On the free-threaded build, this function can be used safely inside a critical section. However, the references returned for *pkey* and *pvalue* are :term:`borrowed <borrowed reference>` and are only valid while the critical section is held. If you need to use these objects outside the critical section or when the critical section can be suspended, create a :term:`strong reference <strong reference>` (for example, using :c:func:`Py_NewRef`).",
+    "previous": "I det fritt trådade bygget kan denna funktion användas säkert inom en kritisk sektion. Referenserna som returneras för *pkey* och *pvalue* är dock :term:`lånade <borrowed reference>` och är endast giltiga vid den kritiska sektionen. Om du behöver använda dessa objekt utanför den kritiska sektionen eller när den kritiska sektionen kan avbrytas, skapa en :term:`strong reference <strong reference>` (till exempel med :c:func:`Py_NewRef`).",
+    "proposal": "I bygget med fri trådning kan funktionen användas säkert inom en kritisk sektion. Referenserna som returneras för *pkey* och *pvalue* är dock :term:`lånade <borrowed reference>` och är bara giltiga medan den kritiska sektionen hålls. Om du behöver använda objekten utanför sektionen eller när den kan avbrytas, skapa en :term:`stark referens <strong reference>` (till exempel med :c:func:`Py_NewRef`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:b0b043949beb55ce5dddacf700027987:l:sv",
+    "source": "Iterate over mapping object *b* adding key-value pairs to dictionary *a*. *b* may be a dictionary, or any object supporting :c:func:`PyMapping_Keys` and :c:func:`PyObject_GetItem`. If *override* is true, existing pairs in *a* will be replaced if a matching key is found in *b*, otherwise pairs will only be added if there is not a matching key in *a*. Return ``0`` on success or ``-1`` if an exception was raised.",
+    "previous": "Iterera över mappningsobjektet *b* och lägg till nyckel-värdepar i ordboken *a*. *b* kan vara en ordbok eller ett objekt som stöder :c:func:`PyMapping_Keys` och :c:func:`PyObject_GetItem`. Om *override* är true kommer befintliga par i *a* att ersättas om en matchande nyckel hittas i *b*, annars kommer par endast att läggas till om det inte finns någon matchande nyckel i *a*. Returnerar ``0`` vid framgång eller ``\\-1`` om ett undantag har uppstått.",
+    "proposal": "Iterera över mappningsobjektet *b* och lägg till nyckel-värdepar i ordboken *a*. *b* kan vara en ordbok eller ett objekt som stöder :c:func:`PyMapping_Keys` och :c:func:`PyObject_GetItem`. Om *override* är true kommer befintliga par i *a* att ersättas om en matchande nyckel hittas i *b*, annars kommer par endast att läggas till om det inte finns någon matchande nyckel i *a*. Returnerar ``0`` vid framgång eller ``\\-1`` om ett undantag har uppstått.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:73e30bb8756d96607987681b9e5ce860:l:sv",
+    "source": "Update or merge into dictionary *a*, from the key-value pairs in *seq2*. *seq2* must be an iterable object producing iterable objects of length 2, viewed as key-value pairs.  In case of duplicate keys, the last wins if *override* is true, else the first wins. Return ``0`` on success or ``-1`` if an exception was raised. Equivalent Python (except for the return value)::",
+    "previous": "Uppdatera eller sammanfoga till ordboken *a*, från nyckelvärdeparen i *seq2*. *seq2* måste vara ett itererbart objekt som producerar itererbara objekt med längden 2, betraktade som nyckel-värdepar.  Vid duplicerade nycklar vinner den sista om *override* är sant, annars vinner den första. Returnerar ``0`` vid framgång eller ``\\-1`` om ett undantag uppstod. Motsvarande Python (förutom returvärdet)::",
+    "proposal": "Uppdatera eller sammanfoga till ordboken *a*, från nyckelvärdeparen i *seq2*. *seq2* måste vara ett itererbart objekt som producerar itererbara objekt med längden 2, betraktade som nyckel-värdepar.  Vid duplicerade nycklar vinner den sista om *override* är sant, annars vinner den första. Returnerar ``0`` vid framgång eller ``\\-1`` om ett undantag uppstod. Motsvarande Python (förutom returvärdet)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:6fd53bcfc7fc890cf3f6d20f2ff76fb3:l:sv",
+    "source": "Enumeration of possible dictionary watcher events: ``PyDict_EVENT_ADDED``, ``PyDict_EVENT_MODIFIED``, ``PyDict_EVENT_DELETED``, ``PyDict_EVENT_CLONED``, ``PyDict_EVENT_CLEARED``, or ``PyDict_EVENT_DEALLOCATED``.",
+    "previous": "Uppräkning av möjliga händelser för ordboksövervakare: ``PyDict_EVENT_ADDED``, ``PyDict_EVENT_MODIFIED``, ``PyDict_EVENT_DELETED``, ``PyDict_EVENT_CLONED``, ``PyDict_EVENT_CLEARED`` eller ``PyDict_EVENT_DEALLOCATED``.",
+    "proposal": "Uppräkning av möjliga händelser för ordboksövervakare: ``PyDict_EVENT_ADDED``, ``PyDict_EVENT_MODIFIED``, ``PyDict_EVENT_DELETED``, ``PyDict_EVENT_CLONED``, ``PyDict_EVENT_CLEARED`` eller ``PyDict_EVENT_DEALLOCATED``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:0ee0914b85d5e224f0d5b305b1d82503:l:sv",
+    "source": "Type of a dict watcher callback function.",
+    "previous": "Typ av återuppringningsfunktion för en dict watcher.",
+    "proposal": "Typ av återanropsfunktion för en ordboksövervakare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:c0f992a50f252b4f00bda52d18ceba13:l:sv",
+    "source": "If *event* is ``PyDict_EVENT_CLEARED`` or ``PyDict_EVENT_DEALLOCATED``, both *key* and *new_value* will be ``NULL``. If *event* is ``PyDict_EVENT_ADDED`` or ``PyDict_EVENT_MODIFIED``, *new_value* will be the new value for *key*. If *event* is ``PyDict_EVENT_DELETED``, *key* is being deleted from the dictionary and *new_value* will be ``NULL``.",
+    "previous": "Om *event* är ``PyDict_EVENT_CLEARED`` eller ``PyDict_EVENT_DEALLOCATED`` kommer både *key* och *new_value* att vara ``NULL``. Om *event* är ``PyDict_EVENT_ADDED`` eller ``PyDict_EVENT_MODIFIED``, kommer *new_value* att vara det nya värdet för *key*. Om *event* är ``PyDict_EVENT_DELETED`` raderas *key* från ordlistan och *new_value* blir ``NULL``.",
+    "proposal": "Om *event* är ``PyDict_EVENT_CLEARED`` eller ``PyDict_EVENT_DEALLOCATED`` kommer både *key* och *new_value* att vara ``NULL``. Om *event* är ``PyDict_EVENT_ADDED`` eller ``PyDict_EVENT_MODIFIED``, kommer *new_value* att vara det nya värdet för *key*. Om *event* är ``PyDict_EVENT_DELETED`` raderas *key* från ordboken och *new_value* blir ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:11ec56e095e7f8d5701a6cb1b6bd2e70:l:sv",
+    "source": "``PyDict_EVENT_CLONED`` occurs when *dict* was previously empty and another dict is merged into it. To maintain efficiency of this operation, per-key ``PyDict_EVENT_ADDED`` events are not issued in this case; instead a single ``PyDict_EVENT_CLONED`` is issued, and *key* will be the source dictionary.",
+    "previous": "``PyDict_EVENT_CLONED`` inträffar när *dict* tidigare var tomt och en annan dict har slagits samman med det. För att upprätthålla effektiviteten i denna operation utfärdas inte händelser per nyckel ``PyDict_EVENT_ADDED`` i detta fall. Istället utfärdas en enda ``PyDict_EVENT_CLONED``, och *key* blir källordlistan.",
+    "proposal": "``PyDict_EVENT_CLONED`` inträffar när *dict* tidigare var tomt och en annan dict har slagits samman med det. För att upprätthålla effektiviteten i denna operation utfärdas inte händelser per nyckel ``PyDict_EVENT_ADDED`` i detta fall. Istället utfärdas en enda ``PyDict_EVENT_CLONED``, och *key* blir källordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:e34a36c20871146a883f62ae8e04be33:l:sv",
+    "source": "The callback may inspect but must not modify *dict*; doing so could have unpredictable effects, including infinite recursion. Do not trigger Python code execution in the callback, as it could modify the dict as a side effect.",
+    "previous": "Callbacken kan inspektera men får inte modifiera *dict*; att göra det kan få oförutsägbara effekter, inklusive oändlig rekursion. Utlös inte exekvering av Python-kod i återuppringningen, eftersom det kan ändra dict som en bieffekt.",
+    "proposal": "Återanropsfunktionen kan inspektera men får inte modifiera *dict*; att göra det kan få oförutsägbara effekter, inklusive oändlig rekursion. Utlös inte exekvering av Python-kod i återanropsfunktionen, eftersom det kan ändra dict som en bieffekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:cab73f37eb21293b4306a1fd27559366:l:sv",
+    "source": "If *event* is ``PyDict_EVENT_DEALLOCATED``, taking a new reference in the callback to the about-to-be-destroyed dictionary will resurrect it and prevent it from being freed at this time. When the resurrected object is destroyed later, any watcher callbacks active at that time will be called again.",
+    "previous": "Om *event* är ``PyDict_EVENT_DEALLOCATED`` kommer en ny referens i återuppringningen till den ordbok som ska förstöras att återuppliva den och förhindra att den frigörs vid den här tidpunkten. När det återupplivade objektet förstörs senare, kommer alla watchers callbacks som är aktiva vid den tidpunkten att anropas igen.",
+    "proposal": "Om *event* är ``PyDict_EVENT_DEALLOCATED`` kommer en ny referens i återanropsfunktionen till den ordbok som ska förstöras att återuppliva den och förhindra att den frigörs vid den här tidpunkten. När det återupplivade objektet förstörs senare, kommer alla återanropsfunktioner för övervakare som är aktiva vid den tidpunkten att anropas igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:1eaec3e8f85379eacada13c12705b39b:l:sv",
+    "source": "There may already be a pending exception set on entry to the callback. In this case, the callback should return ``0`` with the same exception still set. This means the callback may not call any other API that can set an exception unless it saves and clears the exception state first, and restores it before returning.",
+    "previous": "Det kan redan finnas ett väntande undantag inställt vid ingången till återuppringningen. I detta fall bör återuppringningen returnera ``0`` med samma undantag fortfarande inställt. Detta innebär att återuppringningen inte får anropa något annat API som kan ställa in ett undantag om det inte sparar och rensar undantagstillståndet först och återställer det innan det returneras.",
+    "proposal": "Det kan redan finnas ett väntande undantag inställt vid ingången till återanropsfunktionen. I detta fall bör återanropsfunktionen returnera ``0`` med samma undantag fortfarande inställt. Detta innebär att återanropsfunktionen inte får anropa något annat API som kan ställa in ett undantag om det inte sparar och rensar undantagstillståndet först och återställer det innan det returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:40b4664ab2358d435cc61fee0cfa34b9:l:sv",
+    "source": "Dictionary view objects",
+    "previous": "Objekt för ordboksvisning",
+    "proposal": "Objekt för ordboksvisning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:69530b77a5ef8409e41e0ea505ed53c0:l:sv",
+    "source": "dictionary",
+    "previous": "ordbok",
+    "proposal": "ordbok",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:dd0cec810d8a7b16909f16545267d0b8:l:sv",
+    "source": "len",
+    "previous": "len",
+    "proposal": "len",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:035e6643bb3d5f56eddddb1eb055217d:l:sv",
+    "source": "Exception Handling",
+    "previous": "Hantering av undantag",
+    "proposal": "Hantering av undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:6434ad09235072a801c2456ff7b6c5a4:l:sv",
+    "source": "The functions described in this chapter will let you handle and raise Python exceptions.  It is important to understand some of the basics of Python exception handling.  It works somewhat like the POSIX :c:data:`errno` variable: there is a global indicator (per thread) of the last error that occurred.  Most C API functions don't clear this on success, but will set it to indicate the cause of the error on failure.  Most C API functions also return an error indicator, usually ``NULL`` if they are supposed to return a pointer, or ``-1`` if they return an integer (exception: the ``PyArg_*`` functions return ``1`` for success and ``0`` for failure).",
+    "previous": "De funktioner som beskrivs i detta kapitel låter dig hantera och skapa Python-undantag.  Det är viktigt att förstå några av grunderna i Pythons undantagshantering.  Det fungerar ungefär som POSIX :c:data:`errno`-variabeln: det finns en global indikator (per tråd) för det senaste felet som inträffade.  De flesta C API-funktioner rensar inte detta vid framgång, men kommer att ställa in det för att ange orsaken till felet vid misslyckande.  De flesta C API-funktioner returnerar också en felindikator, vanligtvis ``NULL`` om de ska returnera en pekare, eller ``-1`` om de returnerar ett heltal (undantag: funktionerna ``PyArg_*`` returnerar ``1`` vid framgång och ``0`` vid misslyckande).",
+    "proposal": "De funktioner som beskrivs i detta kapitel låter dig hantera och utlösa Python-undantag.  Det är viktigt att förstå några av grunderna i Pythons undantagshantering.  Det fungerar ungefär som POSIX :c:data:`errno`-variabeln: det finns en global indikator (per tråd) för det senaste felet som inträffade.  De flesta C-API-funktioner rensar inte detta vid framgång, men kommer att ställa in det för att ange orsaken till felet vid misslyckande.  De flesta C-API-funktioner returnerar också en felindikator, vanligtvis ``NULL`` om de ska returnera en pekare, eller ``-1`` om de returnerar ett heltal (undantag: funktionerna ``PyArg_*`` returnerar ``1`` vid framgång och ``0`` vid misslyckande).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

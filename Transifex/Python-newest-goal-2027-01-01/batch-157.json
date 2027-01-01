@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:dad8becf89425986a900dab3723665be:l:sv",
+    "source": "This function sets the error indicator and returns ``NULL``.  *exception* should be a Python exception class.  The *format* and subsequent parameters help format the error message; they have the same meaning and values as in :c:func:`PyUnicode_FromFormat`. *format* is an ASCII-encoded string.",
+    "previous": "Denna funktion anger felindikatorn och returnerar ``NULL``.  *exception* bör vara en Python exception-klass.  Parametrarna *format* och följande hjälper till att formatera felmeddelandet; de har samma betydelse och värden som i :c:func:`PyUnicode_FromFormat`. *format* är en ASCII-kodad sträng.",
+    "proposal": "Denna funktion ställer in felindikatorn och returnerar ``NULL``.  *exception* bör vara en undantagsklass i Python.  Parametrarna *format* och följande hjälper till att formatera felmeddelandet; de har samma betydelse och värden som i :c:func:`PyUnicode_FromFormat`. *format* är en ASCII-kodad sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:76bbcbd901ba5ae9a8d74f44ae280d00:l:sv",
+    "source": "Same as :c:func:`PyErr_Format`, but taking a :c:type:`va_list` argument rather than a variable number of arguments.",
+    "previous": "Samma som :c:func:`PyErr_Format`, men tar ett :c:type:`va_list`-argument i stället för ett variabelt antal argument.",
+    "proposal": "Samma som :c:func:`PyErr_Format`, men tar ett :c:type:`va_list`-argument i stället för ett variabelt antal argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:fe81d820d94b1610322da2be828bbafe:l:sv",
+    "source": "This is a shorthand for ``PyErr_SetObject(type, Py_None)``.",
+    "previous": "Detta är en förkortning för ``PyErr_SetObject(type, Py_None)``.",
+    "proposal": "Detta är en förkortning för ``PyErr_SetObject(type, Py_None)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:36aafb7b06507627919db310f20bed8e:l:sv",
+    "source": "This is a shorthand for ``PyErr_SetString(PyExc_TypeError, message)``, where *message* indicates that a built-in operation was invoked with an illegal argument.  It is mostly for internal use.",
+    "previous": "Detta är en förkortning för ``PyErr_SetString(PyExc_TypeError, message)``, där *message* anger att en inbyggd operation anropades med ett olagligt argument.  Den är mestadels för internt bruk.",
+    "proposal": "Detta är en förkortning för ``PyErr_SetString(PyExc_TypeError, message)``, där *message* anger att en inbyggd operation anropades med ett olagligt argument.  Den är mestadels för internt bruk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:62d0ee260040ef926d3a50baac0b55a3:l:sv",
+    "source": "This is a shorthand for ``PyErr_SetNone(PyExc_MemoryError)``; it returns ``NULL`` so an object allocation function can write ``return PyErr_NoMemory();`` when it runs out of memory.",
+    "previous": "Detta är en förkortning för ``PyErr_SetNone(PyExc_MemoryError)``; den returnerar ``NULL`` så att en objektallokeringsfunktion kan skriva ``return PyErr_NoMemory();`` när den har slut på minne.",
+    "proposal": "Detta är en förkortning för ``PyErr_SetNone(PyExc_MemoryError)``; den returnerar ``NULL`` så att en objektallokeringsfunktion kan skriva ``return PyErr_NoMemory();`` när den har slut på minne.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:b95c5d9734bfc0acaad6200b880a000e:l:sv",
+    "source": "This is a convenience function to raise an exception when a C library function has returned an error and set the C variable :c:data:`errno`.  It constructs a tuple object whose first item is the integer :c:data:`errno` value and whose second item is the corresponding error message (gotten from :c:func:`!strerror`), and then calls ``PyErr_SetObject(type, object)``.  On Unix, when the :c:data:`errno` value is :c:macro:`!EINTR`, indicating an interrupted system call, this calls :c:func:`PyErr_CheckSignals`, and if that set the error indicator, leaves it set to that.  The function always returns ``NULL``, so a wrapper function around a system call can write ``return PyErr_SetFromErrno(type);`` when the system call returns an error.",
+    "previous": "Detta är en bekvämlighetsfunktion för att skapa ett undantag när en C-biblioteksfunktion har returnerat ett fel och satt C-variabeln :c:data:`errno`.  Den konstruerar ett tuple-objekt vars första post är heltalet :c:data:`errno`-värdet och vars andra post är motsvarande felmeddelande (hämtat från :c:func:`!strerror`), och anropar sedan ``PyErr_SetObject(type, object)``.  På Unix, när :c:data:`errno`-värdet är :c:macro:`!EINTR`, vilket indikerar ett avbrutet systemanrop, anropas :c:func:`PyErr_CheckSignals`, och om det ställde in felindikatorn, lämnas den inställd på det.  Funktionen returnerar alltid ``NULL``, så en wrapperfunktion runt ett systemanrop kan skriva ``return PyErr_SetFromErrno(type);`` när systemanropet returnerar ett fel.",
+    "proposal": "Detta är en bekvämlighetsfunktion för att utlösa ett undantag när en C-biblioteksfunktion har returnerat ett fel och satt C-variabeln :c:data:`errno`.  Den konstruerar ett tupelobjekt vars första post är heltalsvärdet för :c:data:`errno` och vars andra post är motsvarande felmeddelande (hämtat från :c:func:`!strerror`), och anropar sedan ``PyErr_SetObject(type, object)``.  På Unix, när :c:data:`errno`-värdet är :c:macro:`!EINTR`, vilket indikerar ett avbrutet systemanrop, anropas :c:func:`PyErr_CheckSignals`, och om det anropet ställde in felindikatorn, lämnas den inställd på det.  Funktionen returnerar alltid ``NULL``, så en wrapperfunktion runt ett systemanrop kan skriva ``return PyErr_SetFromErrno(type);`` när systemanropet returnerar ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:90b3e6fe81678ffcc555da0c1224911d:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetFromErrno`, with the additional behavior that if *filenameObject* is not ``NULL``, it is passed to the constructor of *type* as a third parameter.  In the case of :exc:`OSError` exception, this is used to define the :attr:`!filename` attribute of the exception instance.",
+    "previous": "Liknar :c:func:`PyErr_SetFromErrno`, med det ytterligare beteendet att om *filenameObject* inte är ``NULL``, skickas det till konstruktören av *type* som en tredje parameter.  I fallet med :exc:`OSError` undantag, används detta för att definiera :attr:`!filename` attributet för undantagsinstansen.",
+    "proposal": "Liknar :c:func:`PyErr_SetFromErrno`, med det ytterligare beteendet att om *filenameObject* inte är ``NULL``, skickas det till konstruktören av *type* som en tredje parameter.  I fallet med :exc:`OSError` undantag, används detta för att definiera :attr:`!filename` för attributet hos undantagsinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:e98a6dd9e795469a51a2532680306d8b:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetFromErrnoWithFilenameObject`, but takes a second filename object, for raising errors when a function that takes two filenames fails.",
+    "previous": "Liknar :c:func:`PyErr_SetFromErrnoWithFilenameObject`, men tar ett andra filnamnsobjekt, för att skapa fel när en funktion som tar två filnamn misslyckas.",
+    "proposal": "Liknar :c:func:`PyErr_SetFromErrnoWithFilenameObject`, men tar ett andra filnamnsobjekt, för att utlösa undantag när en funktion som tar två filnamn misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:2cdfee5e40c6e51ead492b995a118953:l:sv",
+    "source": "This is a convenience function to raise :exc:`OSError`. If called with *ierr* of ``0``, the error code returned by a call to :c:func:`!GetLastError` is used instead.  It calls the Win32 function :c:func:`!FormatMessage` to retrieve the Windows description of error code given by *ierr* or :c:func:`!GetLastError`, then it constructs a :exc:`OSError` object with the :attr:`~OSError.winerror` attribute set to the error code, the :attr:`~OSError.strerror` attribute set to the corresponding error message (gotten from :c:func:`!FormatMessage`), and then calls ``PyErr_SetObject(PyExc_OSError, object)``. This function always returns ``NULL``.",
+    "previous": "Detta är en bekvämlighetsfunktion för att skapa :exc:`OSError`. Om den anropas med *ierr* på ``0`` används istället den felkod som returneras av ett anrop till :c:func:`!GetLastError`.  Den anropar Win32-funktionen :c:func:`!FormatMessage` för att hämta Windows-beskrivningen av felkoden som ges av *ierr* eller :c:func:`!GetLastError`, och konstruerar sedan ett :exc:`OSError`-objekt med attributet :attr:`~OSError.winerror`-attributet satt till felkoden, :attr:`~OSError.strerror`-attributet satt till motsvarande felmeddelande (hämtat från :c:func:`!FormatMessage`), och anropar sedan ``PyErr_SetObject(PyExc_OSError, object)``. Denna funktion returnerar alltid ``NULL``.",
+    "proposal": "Detta är en bekvämlighetsfunktion för att utlösa :exc:`OSError`. Om den anropas med *ierr* på ``0`` används istället den felkod som returneras av ett anrop till :c:func:`!GetLastError`.  Den anropar Win32-funktionen :c:func:`!FormatMessage` för att hämta Windows-beskrivningen av felkoden som ges av *ierr* eller :c:func:`!GetLastError`, och konstruerar sedan ett :exc:`OSError`-objekt med :attr:`~OSError.winerror`-attributet satt till felkoden, :attr:`~OSError.strerror`-attributet satt till motsvarande felmeddelande (hämtat från :c:func:`!FormatMessage`), och anropar sedan ``PyErr_SetObject(PyExc_OSError, object)``. Denna funktion returnerar alltid ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:679498c97adb6d4cac353f12017d00a7:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetFromWindowsErr`, with an additional parameter specifying the exception type to be raised.",
+    "previous": "Liknar :c:func:`PyErr_SetFromWindowsErr`, med en ytterligare parameter som anger vilken typ av undantag som ska tas upp.",
+    "proposal": "Liknar :c:func:`PyErr_SetFromWindowsErr`, med en ytterligare parameter som anger vilken typ av undantag som ska utlösas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:062fcaf7867c61c7550ba17c74497fbd:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetFromWindowsErr`, with the additional behavior that if *filename* is not ``NULL``, it is decoded from the filesystem encoding (:func:`os.fsdecode`) and passed to the constructor of :exc:`OSError` as a third parameter to be used to define the :attr:`!filename` attribute of the exception instance.",
+    "previous": "Liknar :c:func:`PyErr_SetFromWindowsErr`, med det ytterligare beteendet att om *filnamn* inte är ``NULL``, avkodas det från filsystemets kodning (:func:`os.fsdecode`) och skickas till konstruktören av :exc:`OSError` som en tredje parameter som används för att definiera attributet :attr:`!filnamn` för undantagsinstansen.",
+    "proposal": "Liknar :c:func:`PyErr_SetFromWindowsErr`, med det ytterligare beteendet att om *filnamn* inte är ``NULL``, avkodas det från filsystemets kodning (:func:`os.fsdecode`) och skickas till konstruktören av :exc:`OSError` som en tredje parameter som används för att definiera attributet :attr:`!filnamn` för undantagsinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:ea15ee4a3392a5211e0e7d3ff633e873:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetExcFromWindowsErrWithFilenameObject`, but accepts a second filename object.",
+    "previous": "Liknar :c:func:`PyErr_SetExcFromWindowsErrWithFilenameObject`, men accepterar ett andra filnamnsobjekt.",
+    "proposal": "Liknar :c:func:`PyErr_SetExcFromWindowsErrWithFilenameObject`, men accepterar ett andra filnamnsobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:e522954f9a8faab2e651bfe8f05cf948:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetFromWindowsErrWithFilename`, with an additional parameter specifying the exception type to be raised.",
+    "previous": "Liknar :c:func:`PyErr_SetFromWindowsErrWithFilename`, med en ytterligare parameter som anger vilken typ av undantag som ska tas upp.",
+    "proposal": "Liknar :c:func:`PyErr_SetFromWindowsErrWithFilename`, med en ytterligare parameter som anger vilken typ av undantag som ska utlösas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:867be807b44a5d165f111b3d06607296:l:sv",
+    "source": "This is a convenience function to raise :exc:`ImportError`. *msg* will be set as the exception's message string. *name* and *path*, both of which can be ``NULL``, will be set as the :exc:`ImportError`'s respective ``name`` and ``path`` attributes.",
+    "previous": "Detta är en bekvämlighetsfunktion för att skapa :exc:`ImportError`. *msg* kommer att sättas som undantagets meddelandesträng. *name* och *path*, som båda kan vara ``NULL``, kommer att anges som :exc:`ImportError`'s respektive attribut ``name`` och ``path``.",
+    "proposal": "Detta är en bekvämlighetsfunktion för att utlösa :exc:`ImportError`. *msg* kommer att sättas som undantagets meddelandesträng. *name* och *path*, som båda kan vara ``NULL``, kommer att anges som respektive attribut hos :exc:`ImportError` ``name`` och ``path``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:7ed04b93b46d8d5afe16e0dd3f1c79c1:l:sv",
+    "source": "Much like :c:func:`PyErr_SetImportError` but this function allows for specifying a subclass of :exc:`ImportError` to raise.",
+    "previous": "Ungefär som :c:func:`PyErr_SetImportError` men den här funktionen gör det möjligt att ange en underklass av :exc:`ImportError` som ska uppstå.",
+    "proposal": "Ungefär som :c:func:`PyErr_SetImportError` men den här funktionen gör det möjligt att ange en underklass av :exc:`ImportError` som ska utlösas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:52f878b59436e894e3b88784fee7c0ad:l:sv",
+    "source": "Set file, line, and offset information for the current exception.  If the current exception is not a :exc:`SyntaxError`, then it sets additional attributes, which make the exception printing subsystem think the exception is a :exc:`SyntaxError`.",
+    "previous": "Ställer in fil-, rad- och offsetinformation för det aktuella undantaget.  Om det aktuella undantaget inte är ett :exc:`SyntaxError`, anges ytterligare attribut som får subsystemet för utskrift av undantag att tro att undantaget är ett :exc:`SyntaxError`.",
+    "proposal": "Ställer in fil-, rad- och offsetinformation för det aktuella undantaget.  Om det aktuella undantaget inte är ett :exc:`SyntaxError`, anges ytterligare attribut som får subsystemet för utskrift av undantag att tro att undantaget är ett :exc:`SyntaxError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:16efc4d1383ad107771505b5ae71deab:l:sv",
+    "source": "Like :c:func:`PyErr_SyntaxLocationEx`, but the *col_offset* parameter is omitted.",
+    "previous": "Som :c:func:`PyErr_SyntaxLocationEx`, men parametern *col_offset* är utelämnad.",
+    "proposal": "Som :c:func:`PyErr_SyntaxLocationEx`, men parametern *col_offset* är utelämnad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:092f74b267327a0b26b87d38b4645db5:l:sv",
+    "source": "This is a shorthand for ``PyErr_SetString(PyExc_SystemError, message)``, where *message* indicates that an internal operation (e.g. a Python/C API function) was invoked with an illegal argument.  It is mostly for internal use.",
+    "previous": "Detta är en förkortning för ``PyErr_SetString(PyExc_SystemError, message)``, där *message* indikerar att en intern operation (t.ex. en Python/C API-funktion) anropades med ett olagligt argument.  Den är mestadels för internt bruk.",
+    "proposal": "Detta är en förkortning för ``PyErr_SetString(PyExc_SystemError, message)``, där *message* indikerar att en intern operation (t.ex. en Python/C API-funktion) anropades med ett olagligt argument.  Den är mestadels för internt bruk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:3d5373ee296d776dd581a0861a51e17f:l:sv",
+    "source": "Issuing warnings",
+    "previous": "Utfärdande av varningar",
+    "proposal": "Utfärdande av varningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
