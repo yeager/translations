@@ -21,3 +21,5 @@ The follow-up preserves literal option values in 54 messages, including values s
 The updated catalog passed protected-token checks. L10n-lint reports 0 errors and 111 warnings. These corrections do not establish full semantic review of the remaining machine-generated messages.
 
 The option follow-up corrected 12 further messages, retaining exact option names and values. See option-followup.json. The complete draft was rebuilt and checked again.
+
+The negation follow-up corrected 16 further diagnostics, including missing dependencies and failed operations. The updated draft passes the protected-token checks and has 0 lint errors and 112 warnings.
