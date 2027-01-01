@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:62e2d527d3f92df36d41317d0afd867c:l:sv",
+    "source": ">>> D.__dict__['f']\n<function D.f at 0x00C45070>",
+    "previous": ">>> D.__dict__['f']\n<function D.f at 0x00C45070>",
+    "proposal": ">>> D.__dict__['f']\n<function D.f at 0x00C45070>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:7c19eb3d1748e4d2f891d0a46e111236:l:sv",
+    "source": "Dotted access from a class calls :meth:`~object.__get__` which just returns the underlying function unchanged::",
+    "previous": "Punktad åtkomst från en klass anropar :meth:`~object.__get__` som bara returnerar den underliggande funktionen oförändrad::",
+    "proposal": "Uppslagning med punkt från en klass anropar :meth:`~object.__get__`, som bara returnerar den underliggande funktionen oförändrad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:8ddde3f360f949460dfdfbfa91dc9847:l:sv",
+    "source": ">>> D.f\n<function D.f at 0x00C45070>",
+    "previous": ">>> D.f\n<function D.f at 0x00C45070>",
+    "proposal": ">>> D.f\n<function D.f at 0x00C45070>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:5204b6c3dc9fa812cc1620d4a03689b5:l:sv",
+    "source": "The interesting behavior occurs during dotted access from an instance.  The dotted lookup calls :meth:`~object.__get__` which returns a bound method object::",
+    "previous": "Det intressanta beteendet inträffar under prickad åtkomst från en instans.  Den prickade uppslagningen anropar :meth:`~object.__get__` som returnerar en bunden metod object::",
+    "proposal": "Det intressanta händer vid uppslagning med punkt från en instans. Uppslagningen anropar :meth:`~object.__get__`, som returnerar ett bundet metodobjekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:6439421dc99027ec50cb5b2606703813:l:sv",
+    "source": ">>> d = D()\n>>> d.f\n<bound method D.f of <__main__.D object at 0x00B18C90>>",
+    "previous": ">>> d = D()\n>>> d.f\n<bound method D.f of <__main__.D object at 0x00B18C90>>",
+    "proposal": ">>> d = D()\n>>> d.f\n<bound method D.f of <__main__.D object at 0x00B18C90>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:034906fa9183820cc0a62e3904c1e8a3:l:sv",
+    "source": "Internally, the bound method stores the underlying function and the bound instance::",
+    "previous": "Internt lagrar den bundna metoden den underliggande funktionen och den bundna instansen::",
+    "proposal": "Internt lagrar den bundna metoden den underliggande funktionen och den bundna instansen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:f4aa749604ea23323a9b20ae1a954923:l:sv",
+    "source": ">>> d.f.__func__\n<function D.f at 0x00C45070>\n\n>>> d.f.__self__\n<__main__.D object at 0x00B18C90>",
+    "previous": ">>> d.f.__func__\n<function D.f at 0x00C45070>\n\n>>> d.f.__self__\n<__main__.D object at 0x00B18C90>",
+    "proposal": ">>> d.f.__func__\n<function D.f at 0x00C45070>\n\n>>> d.f.__self__\n<__main__.D object at 0x00B18C90>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:cd6b6dfd826ca5177945b25012a85927:l:sv",
+    "source": "If you have ever wondered where *self* comes from in regular methods or where *cls* comes from in class methods, this is it!",
+    "previous": "Om du någonsin har undrat var *self* kommer ifrån i vanliga metoder eller var *cls* kommer ifrån i klassmetoder, så har du svaret här!",
+    "proposal": "Om du någonsin har undrat var *self* kommer ifrån i vanliga metoder eller var *cls* kommer ifrån i klassmetoder, så har du svaret här!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:5d9d0ea099ed8c55fac32c80aed8b9f2:l:sv",
+    "source": "Kinds of methods",
+    "previous": "Olika typer av metoder",
+    "proposal": "Olika typer av metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0206460baff733119bf45474f1152a03:l:sv",
+    "source": "Non-data descriptors provide a simple mechanism for variations on the usual patterns of binding functions into methods.",
+    "previous": "Deskriptorer för icke-data ger en enkel mekanism för variationer på de vanliga mönstren för att binda funktioner till metoder.",
+    "proposal": "Icke-datadeskriptorer ger en enkel mekanism för att variera de vanliga sätten att binda funktioner till metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:a318eed4dbc977ebda5ace122978c996:l:sv",
+    "source": "To recap, functions have a :meth:`~object.__get__` method so that they can be converted to a method when accessed as attributes.  The non-data descriptor transforms an ``obj.f(*args)`` call into ``f(obj, *args)``.  Calling ``cls.f(*args)`` becomes ``f(*args)``.",
+    "previous": "För att sammanfatta har funktioner en :meth:`~object.__get__`\\-metod så att de kan konverteras till en metod när de används som attribut.  Icke-data deskriptorn omvandlar ett anrop av ``obj.f(*args)`` till ``f(obj, *args)``.  Anrop av ``cls.f(*args)`` blir ``f(*args)``.",
+    "proposal": "Kort sagt har funktioner en metod :meth:`~object.__get__` så att de kan omvandlas till metoder när de nås som attribut. Icke-datadeskriptorn omvandlar anropet ``obj.f(*args)`` till ``f(obj, *args)``. Anropet ``cls.f(*args)`` blir ``f(*args)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:a347c7daa9df76a0afc59d2c5aa483ce:l:sv",
+    "source": "This chart summarizes the binding and its two most useful variants:",
+    "previous": "I detta diagram sammanfattas bindningen och dess två mest användbara varianter:",
+    "proposal": "I detta diagram sammanfattas bindningen och dess två mest användbara varianter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:9d2a88322975f033ca871e023d7fa76a:l:sv",
+    "source": "Transformation",
+    "previous": "Omvandling",
+    "proposal": "Omvandling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:ebcce44051b106ec640ba6982c5d826c:l:sv",
+    "source": "Called from an object",
+    "previous": "Anropas från ett objekt",
+    "proposal": "Anropas från ett objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e90f110ce4a2ed9f99ea7bde2f93d92b:l:sv",
+    "source": "Called from a class",
+    "previous": "Anropas från en klass",
+    "proposal": "Anropas från en klass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:834573acd9d68614f8c272b1f401c82d:l:sv",
+    "source": "function",
+    "previous": "funktion",
+    "proposal": "funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0d8c51a1aca12b1c1aeb0e81e515467c:l:sv",
+    "source": "f(obj, \\*args)",
+    "previous": "f(obj, \\*args)",
+    "proposal": "f(obj, \\*args)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:134fc99872845a8d6c8579d618398462:l:sv",
+    "source": "f(\\*args)",
+    "previous": "f(\\*args)",
+    "proposal": "f(\\*args)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c4c7e5fb09de884acbd191ceffb9d8be:l:sv",
+    "source": "staticmethod",
+    "previous": "statisk metod",
+    "proposal": "statisk metod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:ae0cc12bb5ccf52270606bcd2014b41b:l:sv",
+    "source": "classmethod",
+    "previous": "klassmetod",
+    "proposal": "klassmetod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

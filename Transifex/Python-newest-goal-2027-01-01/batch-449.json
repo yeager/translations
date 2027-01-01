@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:bb76afa90c83237f8826646419cc0094:l:sv",
+    "source": "property(fget=None, fset=None, fdel=None, doc=None) -> property",
+    "previous": "property(fget=None, fset=None, fdel=None, doc=None) -> property",
+    "proposal": "property(fget=None, fset=None, fdel=None, doc=None) -> property",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:9668e3d2cb9f71e4ad92e4f959bcc7cf:l:sv",
+    "source": "The documentation shows a typical use to define a managed attribute ``x``:",
+    "previous": "Dokumentationen visar en typisk användning för att definiera ett hanterat attribut ``x``:",
+    "proposal": "Dokumentationen visar en typisk användning för att definiera ett hanterat attribut ``x``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:2bbefe1d0e90ea32a36ba78d146bd6c6:l:sv",
+    "source": "class C:\n    def getx(self): return self.__x\n    def setx(self, value): self.__x = value\n    def delx(self): del self.__x\n    x = property(getx, setx, delx, \"I'm the 'x' property.\")",
+    "previous": "class C:\n    def getx(self): return self.__x\n    def setx(self, value): self.__x = value\n    def delx(self): del self.__x\n    x = property(getx, setx, delx, \"I'm the 'x' property.\")",
+    "proposal": "class C:\n    def getx(self): return self.__x\n    def setx(self, value): self.__x = value\n    def delx(self): del self.__x\n    x = property(getx, setx, delx, \"I'm the 'x' property.\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d6b03cd29cfdffeeea50cb75ac4815e4:l:sv",
+    "source": "To see how :func:`property` is implemented in terms of the descriptor protocol, here is a pure Python equivalent that implements most of the core functionality:",
+    "previous": "För att se hur :func:`property` implementeras i termer av descriptorprotokollet, här är en ren Python-motsvarighet som implementerar det mesta av kärnfunktionaliteten:",
+    "proposal": "För att se hur :func:`property` implementeras med deskriptorprotokollet följer här en motsvarighet i ren Python som implementerar det mesta av kärnfunktionaliteten:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:be1195925c692fe1fb95e816fa585c4c:l:sv",
+    "source": "class Property:\n    \"Emulate PyProperty_Type() in Objects/descrobject.c\"\n\n    def __init__(self, fget=None, fset=None, fdel=None, doc=None):\n        self.fget = fget\n        self.fset = fset\n        self.fdel = fdel\n        if doc is None and fget is not None:\n            doc = fget.__doc__\n        self.__doc__ = doc\n\n    def __set_name__(self, owner, name):\n        self.__name__ = name\n\n    def __get__(self, obj, objtype=None):\n        if obj is None:\n            return self\n        if self.fget is None:\n            raise AttributeError\n        return self.fget(obj)\n\n    def __set__(self, obj, value):\n        if self.fset is None:\n            raise AttributeError\n        self.fset(obj, value)\n\n    def __delete__(self, obj):\n        if self.fdel is None:\n            raise AttributeError\n        self.fdel(obj)\n\n    def getter(self, fget):\n        return type(self)(fget, self.fset, self.fdel, self.__doc__)\n\n    def setter(self, fset):\n        return type(self)(self.fget, fset, self.fdel, self.__doc__)\n\n    def deleter(self, fdel):\n        return type(self)(self.fget, self.fset, fdel, self.__doc__)",
+    "previous": "class Property:\n    \"Emulate PyProperty_Type() in Objects/descrobject.c\"\n\n    def __init__(self, fget=None, fset=None, fdel=None, doc=None):\n        self.fget = fget\n        self.fset = fset\n        self.fdel = fdel\n        if doc is None and fget is not None:\n            doc = fget.__doc__\n        self.__doc__ = doc\n\n    def __set_name__(self, owner, name):\n        self.__name__ = name\n\n    def __get__(self, obj, objtype=None):\n        if obj is None:\n            return self\n        if self.fget is None:\n            raise AttributeError\n        return self.fget(obj)\n\n    def __set__(self, obj, value):\n        if self.fset is None:\n            raise AttributeError\n        self.fset(obj, value)\n\n    def __delete__(self, obj):\n        if self.fdel is None:\n            raise AttributeError\n        self.fdel(obj)\n\n    def getter(self, fget):\n        return type(self)(fget, self.fset, self.fdel, self.__doc__)\n\n    def setter(self, fset):\n        return type(self)(self.fget, fset, self.fdel, self.__doc__)\n\n    def deleter(self, fdel):\n        return type(self)(self.fget, self.fset, fdel, self.__doc__)",
+    "proposal": "class Property:\n    \"Emulate PyProperty_Type() in Objects/descrobject.c\"\n\n    def __init__(self, fget=None, fset=None, fdel=None, doc=None):\n        self.fget = fget\n        self.fset = fset\n        self.fdel = fdel\n        if doc is None and fget is not None:\n            doc = fget.__doc__\n        self.__doc__ = doc\n\n    def __set_name__(self, owner, name):\n        self.__name__ = name\n\n    def __get__(self, obj, objtype=None):\n        if obj is None:\n            return self\n        if self.fget is None:\n            raise AttributeError\n        return self.fget(obj)\n\n    def __set__(self, obj, value):\n        if self.fset is None:\n            raise AttributeError\n        self.fset(obj, value)\n\n    def __delete__(self, obj):\n        if self.fdel is None:\n            raise AttributeError\n        self.fdel(obj)\n\n    def getter(self, fget):\n        return type(self)(fget, self.fset, self.fdel, self.__doc__)\n\n    def setter(self, fset):\n        return type(self)(self.fget, fset, self.fdel, self.__doc__)\n\n    def deleter(self, fdel):\n        return type(self)(self.fget, self.fset, fdel, self.__doc__)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:4ef8b61ef92d3812fb2f9b173b58cfc4:l:sv",
+    "source": "The :func:`property` builtin helps whenever a user interface has granted attribute access and then subsequent changes require the intervention of a method.",
+    "previous": "Inbyggda :func:`property` är till hjälp när ett användargränssnitt har gett tillgång till attribut och efterföljande ändringar kräver att en metod används.",
+    "proposal": "Den inbyggda funktionen :func:`property` är till hjälp när ett användargränssnitt har gett åtkomst till attribut och senare ändringar kräver att en metod anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:3e2fc2eac88b444790ad2edce7360e05:l:sv",
+    "source": "For instance, a spreadsheet class may grant access to a cell value through ``Cell('b10').value``. Subsequent improvements to the program require the cell to be recalculated on every access; however, the programmer does not want to affect existing client code accessing the attribute directly.  The solution is to wrap access to the value attribute in a property data descriptor:",
+    "previous": "Till exempel kan en kalkylbladsklass ge åtkomst till ett cellvärde genom ``Cell('b10').value``. Senare förbättringar av programmet kräver att cellen räknas om vid varje åtkomst, men programmeraren vill inte påverka befintlig klientkod som har direkt åtkomst till attributet.  Lösningen är att linda in åtkomst till värdeattributet i en egenskapsdatadeskriptor:",
+    "proposal": "En kalkylbladsklass kan till exempel ge åtkomst till ett cellvärde genom ``Cell('b10').value``. Senare förbättringar av programmet kräver att cellen räknas om vid varje åtkomst, men programmeraren vill inte påverka befintlig klientkod som använder attributet direkt. Lösningen är att använda en property-datadeskriptor för åtkomsten till värdeattributet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:98652886ada8fd772485de31f7d49bb0:l:sv",
+    "source": "class Cell:\n    ...\n\n    @property\n    def value(self):\n        \"Recalculate the cell before returning value\"\n        self.recalc()\n        return self._value",
+    "previous": "class Cell:\n    ...\n\n    @property\n    def value(self):\n        \"Recalculate the cell before returning value\"\n        self.recalc()\n        return self._value",
+    "proposal": "class Cell:\n    ...\n\n    @property\n    def value(self):\n        \"Recalculate the cell before returning value\"\n        self.recalc()\n        return self._value",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:292704470ca811a55514be75c034c379:l:sv",
+    "source": "Either the built-in :func:`property` or our :func:`!Property` equivalent would work in this example.",
+    "previous": "Antingen den inbyggda :func:`property` eller vår :func:`!Property`\\-ekvivalent skulle fungera i det här exemplet.",
+    "proposal": "Antingen den inbyggda funktionen :func:`property` eller vår motsvarighet :func:`!Property` skulle fungera i det här exemplet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:34569d0d0b8f8385522779539e076f74:l:sv",
+    "source": "Functions and methods",
+    "previous": "Funktioner och metoder",
+    "proposal": "Funktioner och metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:5d69fab2b8ff97d2a1abc70ff3d02397:l:sv",
+    "source": "Python's object oriented features are built upon a function based environment. Using non-data descriptors, the two are merged seamlessly.",
+    "previous": "Pythons objektorienterade funktioner bygger på en funktionsbaserad miljö. Med hjälp av icke-datadeskriptorer sammanfogas de två sömlöst.",
+    "proposal": "Pythons objektorienterade funktioner bygger på en funktionsbaserad miljö. Med hjälp av icke-datadeskriptorer förenas de två.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:8c7a51ec5e04c2b650f669ec88a354c6:l:sv",
+    "source": "Functions stored in class dictionaries get turned into methods when invoked. Methods only differ from regular functions in that the object instance is prepended to the other arguments.  By convention, the instance is called *self* but could be called *this* or any other variable name.",
+    "previous": "Funktioner som lagras i klassordböcker omvandlas till metoder när de anropas. Metoder skiljer sig från vanliga funktioner endast genom att objektinstansen läggs till de andra argumenten.  Enligt konvention kallas instansen *self*, men den kan kallas *this* eller något annat variabelnamn.",
+    "proposal": "Funktioner som lagras i klassordböcker blir metoder när de anropas. Metoder skiljer sig från vanliga funktioner bara genom att objektinstansen läggs till före de övriga argumenten. Enligt konvention kallas instansen *self*, men den kan kallas *this* eller något annat variabelnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:71e2965a5fcee2e78dbcc07cdf3c26d9:l:sv",
+    "source": "Methods can be created manually with :class:`types.MethodType` which is roughly equivalent to:",
+    "previous": "Metoder kan skapas manuellt med :class:`types.MethodType` vilket i stort sett motsvarar:",
+    "proposal": "Metoder kan skapas manuellt med :class:`types.MethodType` vilket i stort sett motsvarar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:fc30e66fa98d5a01bb6ff27d24e07cfc:l:sv",
+    "source": "class MethodType:\n    \"Emulate PyMethod_Type in Objects/classobject.c\"\n\n    def __init__(self, func, obj):\n        self.__func__ = func\n        self.__self__ = obj\n\n    def __call__(self, *args, **kwargs):\n        func = self.__func__\n        obj = self.__self__\n        return func(obj, *args, **kwargs)\n\n    def __getattribute__(self, name):\n        \"Emulate method_getset() in Objects/classobject.c\"\n        if name == '__doc__':\n            return self.__func__.__doc__\n        return object.__getattribute__(self, name)\n\n    def __getattr__(self, name):\n        \"Emulate method_getattro() in Objects/classobject.c\"\n        return getattr(self.__func__, name)\n\n    def __get__(self, obj, objtype=None):\n        \"Emulate method_descr_get() in Objects/classobject.c\"\n        return self",
+    "previous": "class MethodType:\n    \"Emulate PyMethod_Type in Objects/classobject.c\"\n\n    def __init__(self, func, obj):\n        self.__func__ = func\n        self.__self__ = obj\n\n    def __call__(self, *args, **kwargs):\n        func = self.__func__\n        obj = self.__self__\n        return func(obj, *args, **kwargs)\n\n    def __getattribute__(self, name):\n        \"Emulate method_getset() in Objects/classobject.c\"\n        if name == '__doc__':\n            return self.__func__.__doc__\n        return object.__getattribute__(self, name)\n\n    def __getattr__(self, name):\n        \"Emulate method_getattro() in Objects/classobject.c\"\n        return getattr(self.__func__, name)\n\n    def __get__(self, obj, objtype=None):\n        \"Emulate method_descr_get() in Objects/classobject.c\"\n        return self",
+    "proposal": "class MethodType:\n    \"Emulate PyMethod_Type in Objects/classobject.c\"\n\n    def __init__(self, func, obj):\n        self.__func__ = func\n        self.__self__ = obj\n\n    def __call__(self, *args, **kwargs):\n        func = self.__func__\n        obj = self.__self__\n        return func(obj, *args, **kwargs)\n\n    def __getattribute__(self, name):\n        \"Emulate method_getset() in Objects/classobject.c\"\n        if name == '__doc__':\n            return self.__func__.__doc__\n        return object.__getattribute__(self, name)\n\n    def __getattr__(self, name):\n        \"Emulate method_getattro() in Objects/classobject.c\"\n        return getattr(self.__func__, name)\n\n    def __get__(self, obj, objtype=None):\n        \"Emulate method_descr_get() in Objects/classobject.c\"\n        return self",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c7b219265c6aa725f4472f6379e4329d:l:sv",
+    "source": "To support automatic creation of methods, functions include the :meth:`~object.__get__` method for binding methods during attribute access.  This means that functions are non-data descriptors that return bound methods during dotted lookup from an instance.  Here's how it works:",
+    "previous": "För att stödja automatiskt skapande av metoder innehåller funktioner metoden :meth:`~object.__get__` för att binda metoder under attributåtkomst.  Detta innebär att funktioner är icke-databeskrivare som returnerar bundna metoder under prickad uppslagning från en instans.  Så här fungerar det:",
+    "proposal": "För att stödja automatiskt skapande av metoder har funktioner metoden :meth:`~object.__get__`, som binder metoder vid attributåtkomst. Funktioner är alltså icke-datadeskriptorer som returnerar bundna metoder vid uppslagning med punkt från en instans. Så här fungerar det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0334b8a391b96cd4c35605dc1aaae504:l:sv",
+    "source": "class Function:\n    ...\n\n    def __get__(self, obj, objtype=None):\n        \"Simulate func_descr_get() in Objects/funcobject.c\"\n        if obj is None:\n            return self\n        return MethodType(self, obj)",
+    "previous": "class Function:\n    ...\n\n    def __get__(self, obj, objtype=None):\n        \"Simulate func_descr_get() in Objects/funcobject.c\"\n        if obj is None:\n            return self\n        return MethodType(self, obj)",
+    "proposal": "class Function:\n    ...\n\n    def __get__(self, obj, objtype=None):\n        \"Simulate func_descr_get() in Objects/funcobject.c\"\n        if obj is None:\n            return self\n        return MethodType(self, obj)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:b6957734a43dc0624f1e3f9a8c24c08c:l:sv",
+    "source": "Running the following class in the interpreter shows how the function descriptor works in practice:",
+    "previous": "Genom att köra följande klass i tolken visas hur funktionsbeskrivaren fungerar i praktiken:",
+    "proposal": "När du kör följande klass i tolken ser du hur funktionsdeskriptorn fungerar i praktiken:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:68e21697d81221279261dc3525529b1d:l:sv",
+    "source": "class D:\n    def f(self):\n         return self\n\nclass D2:\n    pass",
+    "previous": "class D:\n    def f(self):\n         return self\n\nclass D2:\n    pass",
+    "proposal": "class D:\n    def f(self):\n         return self\n\nclass D2:\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c813f8d429fd57d513366dd061ed4b7b:l:sv",
+    "source": "The function has a :term:`qualified name` attribute to support introspection:",
+    "previous": "Funktionen har ett :term:`qualified name`\\-attribut för att stödja introspektion:",
+    "proposal": "Funktionen har ett attribut för :term:`kvalificerat namn <qualified name>` som stöd för introspektion:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:598516bc5b968f7c1310f1dcebcec6a3:l:sv",
+    "source": "Accessing the function through the class dictionary does not invoke :meth:`~object.__get__`.  Instead, it just returns the underlying function object::",
+    "previous": "Om du öppnar funktionen via klassordlistan anropas inte :meth:`~object.__get__`.  Istället returneras bara den underliggande funktionens objekt::",
+    "proposal": "När du kommer åt funktionen via klassordboken anropas inte :meth:`~object.__get__`. I stället returneras bara det underliggande funktionsobjektet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

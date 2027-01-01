@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:6f3b93df7990eeb465156018a240a50a:l:sv",
+    "source": "Overriding :meth:`~object.__getattribute__` prevents automatic descriptor calls because all the descriptor logic is in that method.",
+    "previous": "Åsidosättande av :meth:`~object.__getattribute__` förhindrar automatiska descriptor-anrop eftersom all descriptor-logik finns i den metoden.",
+    "proposal": "Att åsidosätta :meth:`~object.__getattribute__` förhindrar automatiska anrop till deskriptorer, eftersom all deskriptorlogik finns i den metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:db005389077a0d9697a027e5abf82977:l:sv",
+    "source": ":meth:`!object.__getattribute__` and :meth:`!type.__getattribute__` make different calls to :meth:`~object.__get__`.  The first includes the instance and may include the class.  The second puts in ``None`` for the instance and always includes the class.",
+    "previous": ":meth:`!object.__getattribute__` and :meth:`!type.__getattribute__` make different calls to :meth:`~object.__get__`.  The first includes the instance and may include the class.  The second puts in ``None`` for the instance and always includes the class.",
+    "proposal": " :meth:`!object.__getattribute__` och :meth:`!type.__getattribute__` gör olika anrop till :meth:`~object.__get__`. Den första skickar med instansen och kan också skicka med klassen. Den andra skickar med ``None``som instans och skickar alltid med klassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c69f782843d2970e411944fc588e5389:l:sv",
+    "source": "Data descriptors always override instance dictionaries.",
+    "previous": "Data descriptors har alltid företräde framför instance dictionaries.",
+    "proposal": "Datadeskriptorer har alltid företräde framför instansordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:da801815e2deca01ecbf8f21ee5a71d0:l:sv",
+    "source": "Non-data descriptors may be overridden by instance dictionaries.",
+    "previous": "Deskriptorer som inte är data kan åsidosättas av instansordlistor.",
+    "proposal": "Icke-datadeskriptorer kan åsidosättas av instansordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:b473db7dd8117267f98425aa8e43a207:l:sv",
+    "source": "Automatic name notification",
+    "previous": "Automatisk namnavisering",
+    "proposal": "Automatisk avisering om namn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:91793969a50eb59d19be95a8ba959879:l:sv",
+    "source": "Sometimes it is desirable for a descriptor to know what class variable name it was assigned to.  When a new class is created, the :class:`type` metaclass scans the dictionary of the new class.  If any of the entries are descriptors and if they define :meth:`~object.__set_name__`, that method is called with two arguments.  The *owner* is the class where the descriptor is used, and the *name* is the class variable the descriptor was assigned to.",
+    "previous": "Ibland är det önskvärt att en deskriptor vet vilket klassvariabelnamn den tilldelades.  När en ny klass skapas skannar metaklassen :class:`type` den nya klassens dictionary.  Om någon av posterna är deskriptorer och om de definierar :meth:`~object.__set_name__`, anropas den metoden med två argument.  *owner* är den klass där deskriptorn används och *name* är den klassvariabel som deskriptorn tilldelades.",
+    "proposal": "Ibland behöver en deskriptor veta namnet på den klassvariabel som den tilldelades. När en ny klass skapas går metaklassen :class:`type` igenom den nya klassens ordbok. Om posterna är deskriptorer som definierar :meth:`~object.__set_name__` anropas metoden med två argument. `owner` är klassen där deskriptorn används och `name` är namnet på klassvariabeln som deskriptorn tilldelades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:26bb0eccfff1fdb7bf21d65ab8aa2dc6:l:sv",
+    "source": "The implementation details are in :c:func:`!type_new` and :c:func:`!set_names` in :source:`Objects/typeobject.c`.",
+    "previous": "Implementationsdetaljerna finns i :c:func:`!type_new` och :c:func:`!set_names` i :source:`Objects/typeobject.c`.",
+    "proposal": "Implementationsdetaljerna finns i :c:func:`!type_new` och :c:func:`!set_names` i :source:`Objects/typeobject.c`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:cbed20c390f46336865bc84bf685c354:l:sv",
+    "source": "Since the update logic is in :meth:`!type.__new__`, notifications only take place at the time of class creation.  If descriptors are added to the class afterwards, :meth:`~object.__set_name__` will need to be called manually.",
+    "previous": "Eftersom uppdateringslogiken finns i :meth:`!type.__new__`, sker notifieringar endast vid tidpunkten för klassens skapande.  Om deskriptorer läggs till i klassen efteråt måste :meth:`~object.__set_name__` anropas manuellt.",
+    "proposal": "Eftersom uppdateringslogiken finns i :meth:`!type.__new__`, sker notifieringar endast vid tidpunkten för klassens skapande.  Om deskriptorer läggs till i klassen efteråt måste :meth:`~object.__set_name__` anropas manuellt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:53226cae8d71baadc8220de00a0abee3:l:sv",
+    "source": "ORM example",
+    "previous": "Exempel på ORM",
+    "proposal": "Exempel på ORM",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:4c2d83fb5b6c6825208f231fa5eac30d:l:sv",
+    "source": "The following code is a simplified skeleton showing how data descriptors could be used to implement an `object relational mapping <https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping>`_.",
+    "previous": "Följande kod är ett förenklat skelett som visar hur databeskrivare kan användas för att implementera en `objektrelationsmappning <https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping>`_.",
+    "proposal": "Följande förenklade kodskiss visar hur datadeskriptorer kan användas för att implementera en `objektrelationsmappning <https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c8854bbbcf0530e53d45cc502aac970e:l:sv",
+    "source": "The essential idea is that the data is stored in an external database.  The Python instances only hold keys to the database's tables.  Descriptors take care of lookups or updates:",
+    "previous": "Grundtanken är att data lagras i en extern databas.  Python-instanserna innehåller bara nycklar till databasens tabeller.  Deskriptorer tar hand om uppslagningar eller uppdateringar:",
+    "proposal": "Grundtanken är att data lagras i en extern databas.  Python-instanserna innehåller bara nycklar till databasens tabeller.  Deskriptorer tar hand om uppslagningar eller uppdateringar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:2bed0c6989949550077db3c8c02efb04:l:sv",
+    "source": "class Field:\n\n    def __set_name__(self, owner, name):\n        self.fetch = f'SELECT {name} FROM {owner.table} WHERE {owner.key}=?;'\n        self.store = f'UPDATE {owner.table} SET {name}=? WHERE {owner.key}=?;'\n\n    def __get__(self, obj, objtype=None):\n        return conn.execute(self.fetch, [obj.key]).fetchone()[0]\n\n    def __set__(self, obj, value):\n        conn.execute(self.store, [value, obj.key])\n        conn.commit()",
+    "previous": "class Field:\n\n    def __set_name__(self, owner, name):\n        self.fetch = f'SELECT {name} FROM {owner.table} WHERE {owner.key}=?;'\n        self.store = f'UPDATE {owner.table} SET {name}=? WHERE {owner.key}=?;'\n\n    def __get__(self, obj, objtype=None):\n        return conn.execute(self.fetch, [obj.key]).fetchone()[0]\n\n    def __set__(self, obj, value):\n        conn.execute(self.store, [value, obj.key])\n        conn.commit()",
+    "proposal": "class Field:\n\n    def __set_name__(self, owner, name):\n        self.fetch = f'SELECT {name} FROM {owner.table} WHERE {owner.key}=?;'\n        self.store = f'UPDATE {owner.table} SET {name}=? WHERE {owner.key}=?;'\n\n    def __get__(self, obj, objtype=None):\n        return conn.execute(self.fetch, [obj.key]).fetchone()[0]\n\n    def __set__(self, obj, value):\n        conn.execute(self.store, [value, obj.key])\n        conn.commit()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:93f7d3db703ad51b040f24fb05482957:l:sv",
+    "source": "We can use the :class:`!Field` class to define `models <https://en.wikipedia.org/wiki/Database_model>`_ that describe the schema for each table in a database:",
+    "previous": "Vi kan använda :class:`!Field`\\-klassen för att definiera `modeller <https://en.wikipedia.org/wiki/Database_model>`_ som beskriver schemat för varje tabell i en databas:",
+    "proposal": "Vi kan använda :class:`!Field`\\-klassen för att definiera `modeller <https://en.wikipedia.org/wiki/Database_model>`_ som beskriver schemat för varje tabell i en databas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:50a0ba7f9628c1e3227d6a3d8f550de7:l:sv",
+    "source": "class Movie:\n    table = 'Movies'                    # Table name\n    key = 'title'                       # Primary key\n    director = Field()\n    year = Field()\n\n    def __init__(self, key):\n        self.key = key\n\nclass Song:\n    table = 'Music'\n    key = 'title'\n    artist = Field()\n    year = Field()\n    genre = Field()\n\n    def __init__(self, key):\n        self.key = key",
+    "previous": "class Movie:\n    table = 'Movies'                    # Table name\n    key = 'title'                       # Primary key\n    director = Field()\n    year = Field()\n\n    def __init__(self, key):\n        self.key = key\n\nclass Song:\n    table = 'Music'\n    key = 'title'\n    artist = Field()\n    year = Field()\n    genre = Field()\n\n    def __init__(self, key):\n        self.key = key",
+    "proposal": "class Movie:\n    table = 'Movies'                    # Table name\n    key = 'title'                       # Primary key\n    director = Field()\n    year = Field()\n\n    def __init__(self, key):\n        self.key = key\n\nclass Song:\n    table = 'Music'\n    key = 'title'\n    artist = Field()\n    year = Field()\n    genre = Field()\n\n    def __init__(self, key):\n        self.key = key",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:26d450cd7671607f2e668e8c7f457775:l:sv",
+    "source": "To use the models, first connect to the database::",
+    "previous": "För att använda modellerna måste du först ansluta till databasen::",
+    "proposal": "För att använda modellerna måste du först ansluta till databasen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:8ba06ae9c216b2066959c5b5f30c17d2:l:sv",
+    "source": "An interactive session shows how data is retrieved from the database and how it can be updated:",
+    "previous": "En interaktiv session visar hur data hämtas från databasen och hur den kan uppdateras:",
+    "proposal": "En interaktiv session visar hur data hämtas från databasen och hur den kan uppdateras:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:2b68870ec7a7b9ae0ba9cc055c6516fc:l:sv",
+    "source": "Pure Python Equivalents",
+    "previous": "Rena Python-ekvivalenter",
+    "proposal": "Rena Python-ekvivalenter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c95e0baadf69c4ada5a52f32ad20eb67:l:sv",
+    "source": "The descriptor protocol is simple and offers exciting possibilities.  Several use cases are so common that they have been prepackaged into built-in tools. Properties, bound methods, static methods, class methods, and \\_\\_slots\\_\\_ are all based on the descriptor protocol.",
+    "previous": "Descriptor-protokollet är enkelt och erbjuder spännande möjligheter.  Flera användningsfall är så vanliga att de har paketerats i inbyggda verktyg. Egenskaper, bundna metoder, statiska metoder, klassmetoder och \\_\\_slots\\_\\_ är alla baserade på descriptor-protokollet.",
+    "proposal": "Deskriptorprotokollet är enkelt och erbjuder många möjligheter. Flera användningsfall är så vanliga att de redan ingår i inbyggda verktyg. Egenskaper, bundna metoder, statiska metoder, klassmetoder och ``__slots__`` bygger alla på deskriptorprotokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:fa9ad67bea1bcb36088e08480d4341bb:l:sv",
+    "source": "Properties",
+    "previous": "Egenskaper",
+    "proposal": "Egenskaper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:24a94b7795eef5b9e1b0e5d9b2dc7bad:l:sv",
+    "source": "Calling :func:`property` is a succinct way of building a data descriptor that triggers a function call upon access to an attribute.  Its signature is::",
+    "previous": "Anrop av :func:`property` är ett kortfattat sätt att bygga en databeskrivning som utlöser ett funktionsanrop vid åtkomst till ett attribut.  Dess signatur är::",
+    "proposal": "Att anropa :func:`property` är ett kortfattat sätt att skapa en datadeskriptor som utlöser ett funktionsanrop när ett attribut nås. Dess signatur är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
