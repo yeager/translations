@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:d3ba73dc1761a9c95e20843d4306c799:l:sv",
+    "source": "Another important difference between :class:`IntFlag` and :class:`Enum` is that if no flags are set (the value is 0), its boolean evaluation is :data:`False`::",
+    "previous": "En annan viktig skillnad mellan :class:`IntFlag` och :class:`Enum` är att om inga flaggor är inställda (värdet är 0), är dess booleska utvärdering :data:`False`::",
+    "proposal": "En annan viktig skillnad mellan :class:`IntFlag` och :class:`Enum` är att om inga flaggor är inställda (värdet är 0), är dess booleska utvärdering :data:`False`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:337455d11fe499401e3edb90d871354e:l:sv",
+    "source": ">>> Perm.R & Perm.X\n<Perm: 0>\n>>> bool(Perm.R & Perm.X)\nFalse",
+    "previous": ">>> Perm.R & Perm.X\n<Perm: 0>\n>>> bool(Perm.R & Perm.X)\nFalse",
+    "proposal": ">>> Perm.R & Perm.X\n<Perm: 0>\n>>> bool(Perm.R & Perm.X)\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4f07bf7dab4c5729fd29ab6d31f27e3e:l:sv",
+    "source": "Because :class:`IntFlag` members are also subclasses of :class:`int` they can be combined with them (but may lose :class:`IntFlag` membership::",
+    "previous": "Eftersom :class:`IntFlag`\\-medlemmar också är underklasser till :class:`int` kan de kombineras med dem (men kan förlora :class:`IntFlag`\\-medlemskap::",
+    "proposal": "Eftersom medlemmar i :class:`IntFlag` också är av typen :class:`int` kan de kombineras med heltal, men resultatet kan förlora sin tillhörighet till :class:`IntFlag`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:6c644f95f603aaaed6a88ebfe9cea963:l:sv",
+    "source": ">>> Perm.X | 4\n<Perm.R|X: 5>\n\n>>> Perm.X + 8\n9",
+    "previous": ">>> Perm.X | 4\n<Perm.R|X: 5>\n\n>>> Perm.X + 8\n9",
+    "proposal": ">>> Perm.X | 4\n<Perm.R|X: 5>\n\n>>> Perm.X + 8\n9",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5796fccbc2b245363056cd7e6f023241:l:sv",
+    "source": "The negation operator, ``~``, always returns an :class:`IntFlag` member with a positive value::",
+    "previous": "Negationsoperatorn, ``~``, returnerar alltid en :class:`IntFlag`\\-medlem med ett positivt värde::",
+    "proposal": "Negationsoperatorn, ``~``, returnerar alltid en :class:`IntFlag`\\-medlem med ett positivt värde::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:74ed3568396c0ddadea8df33d3f42e5a:l:sv",
+    "source": ":class:`IntFlag` members can also be iterated over::",
+    "previous": ":class:`IntFlag`\\-medlemmar kan också itereras över::",
+    "proposal": ":class:`IntFlag`\\-medlemmar kan också itereras över::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c907a021c935ae6144fa2ccadfe9360d:l:sv",
+    "source": "Flag",
+    "previous": "Flagga",
+    "proposal": "Flag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:2657c36bdd69cef04fbd65450cc2a6de:l:sv",
+    "source": "The last variation is :class:`Flag`.  Like :class:`IntFlag`, :class:`Flag` members can be combined using the bitwise operators (&, \\|, ^, ~).  Unlike :class:`IntFlag`, they cannot be combined with, nor compared against, any other :class:`Flag` enumeration, nor :class:`int`.  While it is possible to specify the values directly it is recommended to use :class:`auto` as the value and let :class:`Flag` select an appropriate value.",
+    "previous": "Den sista variationen är :class:`Flag`.  Liksom :class:`IntFlag` kan :class:`Flag`\\-medlemmar kombineras med hjälp av bitvisa operatorer (&, \\|, ^, ~).  Till skillnad från :class:`IntFlag` kan de inte kombineras med, eller jämföras mot, någon annan :class:`Flag`\\-uppräkning, eller :class:`int`.  Det är möjligt att ange värdena direkt, men det rekommenderas att använda :class:`auto` som värde och låta :class:`Flag` välja ett lämpligt värde.",
+    "proposal": "Den sista varianten är :class:`Flag`. Precis som medlemmar i :class:`IntFlag` kan medlemmar i :class:`Flag` kombineras med de bitvisa operatorerna (&, \\|, ^, ~). Till skillnad från :class:`IntFlag` kan de inte kombineras med eller jämföras med någon annan :class:`Flag`-uppräkning eller med :class:`int`. Du kan ange värdena direkt, men vi rekommenderar att du använder :class:`auto` och låter :class:`Flag` välja lämpliga värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5b4d0a65e8df8f843868276420bd4772:l:sv",
+    "source": "Like :class:`IntFlag`, if a combination of :class:`Flag` members results in no flags being set, the boolean evaluation is :data:`False`::",
+    "previous": "Liksom :class:`IntFlag`, om en kombination av :class:`Flag`\\-medlemmar resulterar i att inga flaggor sätts, är den booleska utvärderingen :data:`False`::",
+    "proposal": "Liksom :class:`IntFlag`, om en kombination av :class:`Flag`\\-medlemmar resulterar i att inga flaggor sätts, är den booleska utvärderingen :data:`False`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:cbbf9f34f01237c389269c33e190f0f6:l:sv",
+    "source": ">>> from enum import Flag, auto\n>>> class Color(Flag):\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...\n>>> Color.RED & Color.GREEN\n<Color: 0>\n>>> bool(Color.RED & Color.GREEN)\nFalse",
+    "previous": ">>> from enum import Flag, auto\n>>> class Color(Flag):\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...\n>>> Color.RED & Color.GREEN\n<Color: 0>\n>>> bool(Color.RED & Color.GREEN)\nFalse",
+    "proposal": ">>> from enum import Flag, auto\n>>> class Color(Flag):\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...\n>>> Color.RED & Color.GREEN\n<Color: 0>\n>>> bool(Color.RED & Color.GREEN)\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b484bbb2c4bc252c566fc2ef5c294596:l:sv",
+    "source": "Individual flags should have values that are powers of two (1, 2, 4, 8, ...), while combinations of flags will not::",
+    "previous": "Enskilda flaggor bör ha värden som är potenser av två (1, 2, 4, 8, ...), medan kombinationer av flaggor inte kommer att ha det:",
+    "proposal": "Enskilda flaggor bör ha värden som är potenser av två (1, 2, 4, 8, ...), medan kombinationer av flaggor inte kommer att ha det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ba16f029f05a9d5feb86ef4ab06a7bb0:l:sv",
+    "source": ">>> class Color(Flag):\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...     WHITE = RED | BLUE | GREEN\n...\n>>> Color.WHITE\n<Color.WHITE: 7>",
+    "previous": ">>> class Color(Flag):\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...     WHITE = RED | BLUE | GREEN\n...\n>>> Color.WHITE\n<Color.WHITE: 7>",
+    "proposal": ">>> class Color(Flag):\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...     WHITE = RED | BLUE | GREEN\n...\n>>> Color.WHITE\n<Color.WHITE: 7>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:770fbad57edca71438e89cfe360dd7f3:l:sv",
+    "source": "Giving a name to the \"no flags set\" condition does not change its boolean value::",
+    "previous": "Att ge ett namn till villkoret \"inga flaggor satta\" ändrar inte dess booleska värde::",
+    "proposal": "Att ge ett namn till villkoret \"inga flaggor satta\" ändrar inte dess booleska värde::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4a32c958fbb64e3b76f3c0ba7942fa80:l:sv",
+    "source": ">>> class Color(Flag):\n...     BLACK = 0\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...\n>>> Color.BLACK\n<Color.BLACK: 0>\n>>> bool(Color.BLACK)\nFalse",
+    "previous": ">>> class Color(Flag):\n...     BLACK = 0\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...\n>>> Color.BLACK\n<Color.BLACK: 0>\n>>> bool(Color.BLACK)\nFalse",
+    "proposal": ">>> class Color(Flag):\n...     BLACK = 0\n...     RED = auto()\n...     BLUE = auto()\n...     GREEN = auto()\n...\n>>> Color.BLACK\n<Color.BLACK: 0>\n>>> bool(Color.BLACK)\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e5106237b21cabc42b6b185be8518b07:l:sv",
+    "source": ":class:`Flag` members can also be iterated over::",
+    "previous": ":class:`Flag`\\-medlemmar kan också itereras över::",
+    "proposal": ":class:`Flag`\\-medlemmar kan också itereras över::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:78d4bf724c383b655a2e1a3adfee0b49:l:sv",
+    "source": "For the majority of new code, :class:`Enum` and :class:`Flag` are strongly recommended, since :class:`IntEnum` and :class:`IntFlag` break some semantic promises of an enumeration (by being comparable to integers, and thus by transitivity to other unrelated enumerations).  :class:`IntEnum` and :class:`IntFlag` should be used only in cases where :class:`Enum` and :class:`Flag` will not do; for example, when integer constants are replaced with enumerations, or for interoperability with other systems.",
+    "previous": "För majoriteten av ny kod rekommenderas :class:`Enum` och :class:`Flag` starkt, eftersom :class:`IntEnum` och :class:`IntFlag` bryter några semantiska löften om en uppräkning (genom att vara jämförbara med heltal, och därmed genom transitivitet till andra orelaterade uppräkningar).  :class:`IntEnum` och :class:`IntFlag` bör endast användas i de fall där :class:`Enum` och :class:`Flag` inte räcker till; till exempel när heltalskonstanter ersätts med uppräkningar, eller för interoperabilitet med andra system.",
+    "proposal": "För de flesta nya program rekommenderas starkt :class:`Enum` och :class:`Flag`. :class:`IntEnum` och :class:`IntFlag` bryter mot vissa av en uppräknings semantiska garantier genom att kunna jämföras med heltal och därmed också med andra, orelaterade uppräkningar. Använd :class:`IntEnum` och :class:`IntFlag` bara när :class:`Enum` och :class:`Flag` inte räcker till, till exempel när heltalskonstanter ersätts med uppräkningar eller vid samverkan med andra system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b3a67fe876f2b23453601f34bb5c6415:l:sv",
+    "source": "Others",
+    "previous": "Andra",
+    "proposal": "Andra",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a10802ef8c353daeaff7604a5330a444:l:sv",
+    "source": "While :class:`IntEnum` is part of the :mod:`enum` module, it would be very simple to implement independently::",
+    "previous": "Medan :class:`IntEnum` är en del av :mod:`enum`\\-modulen, skulle det vara mycket enkelt att implementera oberoende::",
+    "proposal": "Även om :class:`IntEnum` ingår i modulen :mod:`enum` vore den mycket enkel att implementera fristående::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:653c276c36f7ebc631ee496fc579ae78:l:sv",
+    "source": "class IntEnum(int, ReprEnum):   # or Enum instead of ReprEnum\n    pass",
+    "previous": "class IntEnum(int, ReprEnum):   # or Enum instead of ReprEnum\n    pass",
+    "proposal": "class IntEnum(int, ReprEnum):   # or Enum instead of ReprEnum\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:3d7e6949e9ea28933194f9c4e4b718d4:l:sv",
+    "source": "This demonstrates how similar derived enumerations can be defined; for example a :class:`!FloatEnum` that mixes in :class:`float` instead of :class:`int`.",
+    "previous": "Detta visar hur liknande härledda uppräkningar kan definieras; till exempel en :class:`!FloatEnum` som blandar in :class:`float` istället för :class:`int`.",
+    "proposal": "Detta visar hur liknande härledda uppräkningar kan definieras; till exempel en :class:`!FloatEnum` som blandar in :class:`float` istället för :class:`int`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
