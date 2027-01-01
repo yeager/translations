@@ -1,0 +1,23 @@
+[
+  {
+    "package": "logtail",
+    "popcon_rank": 5324,
+    "description_md5": "3d8e1a3c014f75462f73115b7f7c543a",
+    "source_sha256": "393e75f71342c2c1de7ca4dbc9f5337d45b79eb2b9ccf9f236ea9f166efa19ce",
+    "original_short": "Identify new lines added to the end of log files",
+    "original_long": "Each time logtail and logtail2 are run on a file they print lines\n added since the last run.\n .\n They can be used by log checkers, such as logcheck, to identify new\n entries in log files.\n .\n This package provides both logtail and logtail2. The latter is better\n suited to log files that may be rotated between runs: if logtail2\n finds that the inode of the file changed, it tries to find the file\n it was rotated from using customisable heuristics. If it finds the\n file, it will new find lines added to the old file as well as to the\n new file.",
+    "candidate_short": "identifierar nya rader i slutet av loggfiler",
+    "candidate_long": "Varje gång logtail och logtail2 körs på en fil skriver de ut de rader som\nlagts till sedan föregående körning.\n .\nDe kan användas av loggkontrollprogram, exempelvis logcheck, för att\nidentifiera nya poster i loggfiler.\n .\nDetta paket innehåller både logtail och logtail2. Det senare passar bättre\nför loggfiler som kan roteras mellan körningarna. Om logtail2 upptäcker att\nfilens inode har ändrats försöker det hitta filen som den roterades från med\nhjälp av anpassningsbara heuristiska metoder. Om det hittar filen söker det\nefter nya rader i både den gamla och den nya filen.",
+    "language_checked": true,
+    "second_pass_checked": true,
+    "live_source_checked": false,
+    "review_stage": "yeager_local",
+    "review_note": "Assistant compared all live paragraphs: new lines, logcheck, rotation, inode and heuristics. Source contains a typo interpreted as find. Separate approval required.",
+    "review_provenance": {
+      "batch": "DDTP-batch-073-ready.json",
+      "evidence_sha256": "b4ee5d6c7e2a3d2af298ea9fda8f761323b1d2069c9b717795cfee6728b048f8",
+      "qa_sha256": "001d8721208e070a738fe6564ac841172cec3b2a02c27bb0734f1a06c20ab649"
+    },
+    "advisory_only": true
+  }
+]
