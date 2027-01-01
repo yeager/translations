@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:2a211ca80c76417b09147a03c9b929f7:l:sv",
+    "source": "Note that some exotic or malformed type objects may not have a :attr:`~type.__dict__` attribute, so for extra safety you may also wish to use :func:`getattr` to access :attr:`!__dict__`.",
+    "previous": "Observera att vissa exotiska eller missbildade typobjekt kanske inte har ett attribut :attr:`~type.__dict__`, så för extra säkerhet kan du också vilja använda :func:`getattr` för att komma åt :attr:`!__dict__`.",
+    "proposal": "Observera att vissa exotiska eller missbildade typobjekt kanske inte har ett attribut :attr:`~type.__dict__`, så för extra säkerhet kan du också vilja använda :func:`getattr` för att komma åt :attr:`!__dict__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:4a70ace617ae276aa350e8000edb31a3:l:sv",
+    "source": "Manually Un-Stringizing Stringized Annotations",
+    "previous": "Manuell avsträngning av strängade annoteringar",
+    "proposal": "Manuell utvärdering av strängformade annoteringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:2cab5d33cf07a3939e50b779f0978cc5:l:sv",
+    "source": "In situations where some annotations may be \"stringized\", and you wish to evaluate those strings to produce the Python values they represent, it really is best to call :func:`inspect.get_annotations` to do this work for you.",
+    "previous": "I situationer där vissa annoteringar kan vara \"strängade\", och du vill utvärdera dessa strängar för att producera de Python-värden de representerar, är det verkligen bäst att anropa :func:`inspect.get_annotations` för att göra detta arbete åt dig.",
+    "proposal": "Om vissa annoteringar kan vara ”strängformade” och du vill utvärdera strängarna till de Python-värden de representerar är det bäst att låta :func:`inspect.get_annotations` göra arbetet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:cd669430313d910ea4da899effa20f11:l:sv",
+    "source": "If you're using Python 3.9 or older, or if for some reason you can't use :func:`inspect.get_annotations`, you'll need to duplicate its logic.  You're encouraged to examine the implementation of :func:`inspect.get_annotations` in the current Python version and follow a similar approach.",
+    "previous": "Om du använder Python 3.9 eller äldre, eller om du av någon anledning inte kan använda :func:`inspect.get_annotations`, måste du duplicera dess logik.  Du uppmuntras att undersöka implementeringen av :func:`inspect.get_annotations` i den aktuella Python-versionen och följa ett liknande tillvägagångssätt.",
+    "proposal": "Om du använder Python 3.9 eller äldre, eller om du av någon anledning inte kan använda :func:`inspect.get_annotations`, måste du duplicera dess logik.  Du uppmuntras att undersöka implementeringen av :func:`inspect.get_annotations` i den aktuella Python-versionen och följa ett liknande tillvägagångssätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:41e6863b40b0824a7b3c12e4a4ab0a31:l:sv",
+    "source": "In a nutshell, if you wish to evaluate a stringized annotation on an arbitrary object ``o``:",
+    "previous": "I ett nötskal, om du vill utvärdera en strängformad annotering på ett godtyckligt objekt ``o``:",
+    "proposal": "I ett nötskal, om du vill utvärdera en strängformad annotering på ett godtyckligt objekt ``o``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:d20669b7e075861190ad8a758dc88505:l:sv",
+    "source": "If ``o`` is a module, use ``o.__dict__`` as the ``globals`` when calling :func:`eval`.",
+    "previous": "Om ``o`` är en modul, använd ``o.__dict__`` som ``globals`` när du anropar :func:`eval`.",
+    "proposal": "Om ``o`` är en modul, använd ``o.__dict__`` som ``globals`` när du anropar :func:`eval`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:f03e7762053facb3c2350a5b9bde18c2:l:sv",
+    "source": "If ``o`` is a class, use ``sys.modules[o.__module__].__dict__`` as the ``globals``, and ``dict(vars(o))`` as the ``locals``, when calling :func:`eval`.",
+    "previous": "Om ``o`` är en klass, använd ``sys.modules[o.__module__].__dict__`` som ``globals``, och ``dict(vars(o))`` som ``locals``, när du anropar :func:`eval`.",
+    "proposal": "Om ``o`` är en klass, använd ``sys.modules[o.__module__].__dict__`` som ``globals``, och ``dict(vars(o))`` som ``locals``, när du anropar :func:`eval`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:9655de91c6393eb44ddaa8a4612e149f:l:sv",
+    "source": "If ``o`` is a callable (but not a class), use :attr:`o.__globals__ <function.__globals__>` as the globals when calling :func:`eval`.",
+    "previous": "Om ``o`` är en callable (men inte en class), använd :attr:`o.__globals__ <function.__globals__>` som globals när du anropar :func:`eval`.",
+    "proposal": "Om ``o`` är ett anropsbart objekt (men inte en klass), använd :attr:`o.__globals__ <function.__globals__>` som ``globals`` när du anropar :func:`eval`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:0512b5e3b82818004daa0f38ae73fc69:l:sv",
+    "source": "However, not all string values used as annotations can be successfully turned into Python values by :func:`eval`. String values could theoretically contain any valid string, and in practice there are valid use cases for type hints that require annotating with string values that specifically *can't* be evaluated.  For example:",
+    "previous": "Det är dock inte alla strängvärden som används som annotationer som framgångsrikt kan omvandlas till Python-värden med :func:`eval`. Strängvärden kan teoretiskt sett innehålla vilken giltig sträng som helst, och i praktiken finns det giltiga användningsfall för typtips som kräver annotering med strängvärden som specifikt *inte* kan utvärderas.  Ett exempel:",
+    "proposal": "Det är dock inte alla strängvärden som används som annotationer som framgångsrikt kan omvandlas till Python-värden med :func:`eval`. Strängvärden kan teoretiskt sett innehålla vilken giltig sträng som helst, och i praktiken finns det giltiga användningsfall för typtips som kräver annotering med strängvärden som specifikt *inte* kan utvärderas.  Ett exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:bc82ffd3b573d32ea903f7f85f53971e:l:sv",
+    "source": ":pep:`604` union types using ``|``, before support for this was added to Python 3.10.",
+    "previous": ":pep:`604` unionstyper som använder ``|``, innan stöd för detta lades till i Python 3.10.",
+    "proposal": ":pep:`604` unionstyper som använder ``|``, innan stöd för detta lades till i Python 3.10.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:ce7ce73ed83c354ef9c2493f71b2d51d:l:sv",
+    "source": "Definitions that aren't needed at runtime, only imported when :const:`typing.TYPE_CHECKING` is true.",
+    "previous": "Definitioner som inte behövs vid körning, importeras endast när :const:`typing.TYPE_CHECKING` är true.",
+    "proposal": "Definitioner som inte behövs vid körning och bara importeras när :const:`typing.TYPE_CHECKING` är sant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:616cb1be35ac62652625721030d3460b:l:sv",
+    "source": "If :func:`eval` attempts to evaluate such values, it will fail and raise an exception.  So, when designing a library API that works with annotations, it's recommended to only attempt to evaluate string values when explicitly requested to by the caller.",
+    "previous": "Om :func:`eval` försöker utvärdera sådana värden kommer det att misslyckas och ge upphov till ett undantag.  Så när du utformar ett biblioteks-API som arbetar med annotationer rekommenderas att du bara försöker utvärdera strängvärden när det uttryckligen begärs av den som anropar.",
+    "proposal": "Om :func:`eval` försöker utvärdera sådana värden kommer det att misslyckas och ge upphov till ett undantag.  Så när du utformar ett biblioteks-API som arbetar med annotationer rekommenderas att du bara försöker utvärdera strängvärden när det uttryckligen begärs av den som anropar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:e331343e1f82e07927cec0bfc04926f1:l:sv",
+    "source": "Best Practices For ``__annotations__`` In Any Python Version",
+    "previous": "Bästa praxis för ``__annotations__`` i alla Python-versioner",
+    "proposal": "Bästa praxis för ``__annotations__`` i alla Python-versioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:d916a75514d96ea515fc07f800fe0476:l:sv",
+    "source": "You should avoid assigning to the ``__annotations__`` member of objects directly.  Let Python manage setting ``__annotations__``.",
+    "previous": "Du bör undvika att tilldela objekt direkt till medlemmen ``__annotations__``. Låt Python hantera inställningen av ``__annotations__``.",
+    "proposal": "Undvik att tilldela värden direkt till objektens medlem ``__annotations__``. Låt Python sköta inställningen av ``__annotations__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:4eada519a0bec62bcb3df67f3bfcbaf7:l:sv",
+    "source": "If you do assign directly to the ``__annotations__`` member of an object, you should always set it to a ``dict`` object.",
+    "previous": "Om du tilldelar direkt till medlemmen ``__annotations__`` i ett objekt, bör du alltid ställa in den till ett ``dict``\\ -objekt.",
+    "proposal": "Om du tilldelar ett värde direkt till ett objekts medlem ``__annotations__`` bör värdet alltid vara ett ``dict``-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:b7153d5f65ae13aa0ccdf8bf3c7e8731:l:sv",
+    "source": "You should avoid accessing ``__annotations__`` directly on any object. Instead, use :func:`annotationlib.get_annotations` (Python 3.14+) or :func:`inspect.get_annotations` (Python 3.10+).",
+    "previous": "Du bör undvika att komma åt ``__annotations__`` direkt på något objekt. Använd istället :func:`annotationlib.get_annotations` (Python 3.14+) eller :func:`inspect.get_annotations` (Python 3.10+).",
+    "proposal": "Du bör undvika att komma åt ``__annotations__`` direkt på något objekt. Använd istället :func:`annotationlib.get_annotations` (Python 3.14+) eller :func:`inspect.get_annotations` (Python 3.10+).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:03339dac9c4d95ea6ff7af9fc8a80c67:l:sv",
+    "source": "If you do directly access the ``__annotations__`` member of an object, you should ensure that it's a dictionary before attempting to examine its contents.",
+    "previous": "Om du har direktåtkomst till medlemmen ``__annotations__`` i ett objekt bör du kontrollera att det är en ordbok innan du försöker undersöka innehållet.",
+    "proposal": "Om du har direktåtkomst till medlemmen ``__annotations__`` i ett objekt bör du kontrollera att det är en ordbok innan du försöker undersöka innehållet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:9f806f27bc0007dfe36237e253193001:l:sv",
+    "source": "You should avoid modifying ``__annotations__`` dicts.",
+    "previous": "Du bör undvika att modifiera ``__annotations__`` dicts.",
+    "proposal": "Du bör undvika att ändra ordböckerna ``__annotations__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:cda952793adab76786d7a552840bd5f9:l:sv",
+    "source": "You should avoid deleting the ``__annotations__`` attribute of an object.",
+    "previous": "Du bör undvika att ta bort attributet ``__annotations__`` för ett objekt.",
+    "proposal": "Du bör undvika att ta bort attributet ``__annotations__`` från ett objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:aa6dbb88176d1e82007ec22a58296db5:l:sv",
+    "source": "``__annotations__`` Quirks",
+    "previous": "``__annotations__`` Märkligheter",
+    "proposal": "Egenheter hos ``__annotations__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

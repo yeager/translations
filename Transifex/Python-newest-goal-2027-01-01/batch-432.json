@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:47ee46c4b0d3ad00a152c40e8e65453c:l:sv",
+    "source": "In all versions of Python 3, function objects lazy-create an annotations dict if no annotations are defined on that object.  You can delete the ``__annotations__`` attribute using ``del fn.__annotations__``, but if you then access ``fn.__annotations__`` the object will create a new empty dict that it will store and return as its annotations.  Deleting the annotations on a function before it has lazily created its annotations dict will throw an ``AttributeError``; using ``del fn.__annotations__`` twice in a row is guaranteed to always throw an ``AttributeError``.",
+    "previous": "I alla versioner av Python 3 skapar funktionsobjekt latent en annotationsdikt om inga annotationer är definierade på objektet.  Du kan ta bort attributet ``__annotations__`` med ``del fn.__annotations__``, men om du sedan använder ``fn.__annotations__`` kommer objektet att skapa en ny tom dict som den kommer att lagra och returnera som sina annotationer.  Om du tar bort anteckningarna på en funktion innan den har skapat sin diktat med anteckningar kommer du att få ett ``AttributeError``; om du använder ``del fn.__annotations__`` två gånger i rad kommer du garanterat alltid att få ett ``AttributeError``.",
+    "proposal": "I alla versioner av Python 3 skapar funktionsobjekt en annoteringsordbok först när den behövs, om inga annoteringar har definierats. Du kan ta bort attributet ``__annotations__`` med ``del fn.__annotations__``. Om du sedan läser ``fn.__annotations__`` skapar objektet en ny tom ordbok som det lagrar och returnerar som sina annoteringar. Om du tar bort annoteringarna från en funktion innan den har skapat sin annoteringsordbok får du ett ``AttributeError``. Två anrop av ``del fn.__annotations__`` i följd ger alltid ett ``AttributeError``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:c25f740d1dfd7001b06e87ae2ec1c6a2:l:sv",
+    "source": "Everything in the above paragraph also applies to class and module objects in Python 3.10 and newer.",
+    "previous": "Allt i ovanstående stycke gäller även för klass- och modulobjekt i Python 3.10 och senare.",
+    "proposal": "Allt i ovanstående stycke gäller även för klass- och modulobjekt i Python 3.10 och senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:1f2cb09c7d9927089078d02c0dfe35f6:l:sv",
+    "source": "In all versions of Python 3, you can set ``__annotations__`` on a function object to ``None``.  However, subsequently accessing the annotations on that object using ``fn.__annotations__`` will lazy-create an empty dictionary as per the first paragraph of this section.  This is *not* true of modules and classes, in any Python version; those objects permit setting ``__annotations__`` to any Python value, and will retain whatever value is set.",
+    "previous": "I alla versioner av Python 3 kan du ställa in ``__annotations__`` på ett funktionsobjekt till ``None``.  Men om du sedan kommer åt anteckningarna på det objektet med hjälp av ``fn.__annotations__`` kommer en tom ordbok att skapas enligt första stycket i detta avsnitt.  Detta är *inte* sant för moduler och klasser, i någon Python-version; dessa objekt tillåter inställning av ``__annotations__`` till något Python-värde, och kommer att behålla det värde som är inställt.",
+    "proposal": "I alla versioner av Python 3 kan du sätta ``__annotations__`` på ett funktionsobjekt till ``None``. Om du sedan kommer åt annoteringarna via ``fn.__annotations__`` skapas en tom ordbok enligt första stycket i detta avsnitt. Detta gäller *inte* för moduler och klasser i någon Python-version. Där kan du sätta ``__annotations__`` till vilket Python-värde som helst, och objektet behåller värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:119574872c2025c418da33901298056b:l:sv",
+    "source": "If Python stringizes your annotations for you (using ``from __future__ import annotations``), and you specify a string as an annotation, the string will itself be quoted.  In effect the annotation is quoted *twice.*  For example::",
+    "previous": "Om Python strängar dina annotationer åt dig (med hjälp av ``from __future__ import annotations``), och du anger en sträng som en annotation, kommer strängen själv att citeras.  I själva verket citeras annotationen *två gånger.* Till exempel::",
+    "proposal": "Om Python omvandlar dina annoteringar till strängar (med ``from __future__ import annotations``) och du anger en sträng som annotering, kommer själva strängen att citeras. I praktiken citeras annoteringen *två gånger*. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:98ef27c01ce87256405d27178f4f81b0:l:sv",
+    "source": "from __future__ import annotations\ndef foo(a: \"str\"): pass\n\nprint(foo.__annotations__)",
+    "previous": "from __future__ import annotations\ndef foo(a: \"str\"): pass\n\nprint(foo.__annotations__)",
+    "proposal": "from __future__ import annotations\ndef foo(a: \"str\"): pass\n\nprint(foo.__annotations__)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:d42a65fe26416298d6e6902470e71dbd:l:sv",
+    "source": "This prints ``{'a': \"'str'\"}``.  This shouldn't really be considered a \"quirk\"; it's mentioned here simply because it might be surprising.",
+    "previous": "Detta skriver ut ``{'a': \"'str'\"}``.  Detta bör egentligen inte betraktas som en \"finurlighet\"; det nämns här helt enkelt för att det kan vara överraskande.",
+    "proposal": "Detta skriver ut ``{'a': \"'str'\"}``.  Detta bör egentligen inte betraktas som en \"finurlighet\"; det nämns här helt enkelt för att det kan vara överraskande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--annotations:s:5b327f8ece6cb279ff9bdb5e6839ab2a:l:sv",
+    "source": "In some versions of Python, instances of classes may have an ``__annotations__`` attribute. However, this is not supported functionality. If you need the annotations of an instance, you can use :func:`type` to access its class (for example, ``annotationlib.get_annotations(type(myinstance))`` on Python 3.14+).",
+    "previous": "I vissa versioner av Python kan instanser av klasser ha attributet ``__annotations__``. Detta är dock inte en funktionalitet som stöds. Om du behöver anteckningarna för en instans kan du använda :func:`type` för att komma åt dess klass (till exempel ``annotationlib.get_annotations(type(myinstance))`` på Python 3.14+).",
+    "proposal": "I vissa Python-versioner kan instanser av klasser ha attributet ``__annotations__``. Den funktionaliteten stöds dock inte. Om du behöver en instans annoteringar kan du använda :func:`type` för att komma åt dess klass, till exempel med ``annotationlib.get_annotations(type(myinstance))`` i Python 3.14 och senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:9d2f4e7138bc7d952c2aa83c0a240590:l:sv",
+    "source": "Migrating ``optparse`` code to ``argparse``",
+    "previous": "Migrera ``optparse``\\-kod till ``argparse``",
+    "proposal": "Migrera ``optparse``\\-kod till ``argparse``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:2ea691e451291494161c627d74345cb8:l:sv",
+    "source": "The :mod:`argparse` module offers several higher level features not natively provided by the :mod:`optparse` module, including:",
+    "previous": "Modulen :mod:`argparse` erbjuder flera funktioner på högre nivå som inte finns inbyggda i modulen :mod:`optparse`, bland annat",
+    "proposal": "Modulen :mod:`argparse` erbjuder flera funktioner på högre nivå som saknas i modulen :mod:`optparse`, bland annat:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:24f95832c935ffa85293f33bca0c8a12:l:sv",
+    "source": "Handling positional arguments.",
+    "previous": "Hantering av positionella argument.",
+    "proposal": "Hantering av positionella argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:0f94f4caa100ade789d9ef3d3327ba0d:l:sv",
+    "source": "Supporting subcommands.",
+    "previous": "Stödjer underkommandon.",
+    "proposal": "Stödjer underkommandon.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:4f0c547a3f1bf744ac8716e626f3cd14:l:sv",
+    "source": "Allowing alternative option prefixes like ``+`` and ``/``.",
+    "previous": "Tillåter alternativa optionsprefix som ``+`` och ``/``.",
+    "proposal": "Tillåter alternativa optionsprefix som ``+`` och ``/``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:393a776a99338783ba45db359e3a4de7:l:sv",
+    "source": "Handling zero-or-more and one-or-more style arguments.",
+    "previous": "Hantering av noll-eller-mer- och ett-eller-mer-stilargument.",
+    "proposal": "Hantering av argument som får förekomma noll eller flera gånger eller en eller flera gånger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:095bfa1c5df1149aa696a569c9d9c7ca:l:sv",
+    "source": "Producing more informative usage messages.",
+    "previous": "Producera mer informativa användningsmeddelanden.",
+    "proposal": "Mer informativa meddelanden om hur programmet används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:39d3ddc75bde98b76dc4aaca27973fa3:l:sv",
+    "source": "Providing a much simpler interface for custom ``type`` and ``action``.",
+    "previous": "Tillhandahåller ett mycket enklare gränssnitt för anpassade ``type`` och ``action``.",
+    "proposal": "Tillhandahåller ett mycket enklare gränssnitt för anpassade ``type`` och ``action``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:201e14623c4cf28e57ccdfea1f2f638e:l:sv",
+    "source": "Originally, the :mod:`argparse` module attempted to maintain compatibility with :mod:`optparse`.  However, the fundamental design differences between supporting declarative command line option processing (while leaving positional argument processing to application code), and supporting both named options and positional arguments in the declarative interface mean that the API has diverged from that of ``optparse`` over time.",
+    "previous": "Ursprungligen försökte modulen :mod:`argparse` upprätthålla kompatibilitet med :mod:`optparse`.  De grundläggande designskillnaderna mellan att stödja deklarativ bearbetning av kommandoradsalternativ (medan bearbetning av positionella argument lämnas till programkoden) och att stödja både namngivna alternativ och positionella argument i det deklarativa gränssnittet innebär dock att API:et har avvikit från ``optparse`` med tiden.",
+    "proposal": "Ursprungligen försökte modulen :mod:`argparse` upprätthålla kompatibilitet med :mod:`optparse`.  De grundläggande designskillnaderna mellan att stödja deklarativ bearbetning av kommandoradsalternativ (medan bearbetning av positionella argument lämnas till programkoden) och att stödja både namngivna alternativ och positionella argument i det deklarativa gränssnittet innebär dock att API:et har avvikit från ``optparse`` med tiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:e53e71ddb038b7a63ed4536145794ea8:l:sv",
+    "source": "As described in :ref:`choosing-an-argument-parser`, applications that are currently using :mod:`optparse` and are happy with the way it works can just continue to use ``optparse``.",
+    "previous": "Som beskrivs i :ref:`choosing-an-argument-parser`, kan program som för närvarande använder :mod:`optparse` och är nöjda med hur det fungerar bara fortsätta att använda ``optparse``.",
+    "proposal": "Som beskrivs i :ref:`choosing-an-argument-parser`, kan program som för närvarande använder :mod:`optparse` och är nöjda med hur det fungerar bara fortsätta att använda ``optparse``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:6a7a2c64b9789a1ed52e407acbe4f7b1:l:sv",
+    "source": "Application developers that are considering migrating should also review the list of intrinsic behavioural differences described in that section before deciding whether or not migration is desirable.",
+    "previous": "Applikationsutvecklare som överväger att migrera bör också granska listan över inneboende beteendeskillnader som beskrivs i det avsnittet innan de beslutar om migrering är önskvärd eller inte.",
+    "proposal": "Applikationsutvecklare som överväger att migrera bör också granska listan över inneboende beteendeskillnader som beskrivs i det avsnittet innan de beslutar om migrering är önskvärd eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:b8ae70a1d8ecfdfbf7a263389a5aa104:l:sv",
+    "source": "For applications that do choose to migrate from :mod:`optparse` to :mod:`argparse`, the following suggestions should be helpful:",
+    "previous": "För applikationer som väljer att migrera från :mod:`optparse` till :mod:`argparse` kan följande förslag vara till hjälp:",
+    "proposal": "För applikationer som väljer att migrera från :mod:`optparse` till :mod:`argparse` kan följande förslag vara till hjälp:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--argparse-optparse:s:4cbab5ea39056b6a2a91e8c052530295:l:sv",
+    "source": "Replace all :meth:`optparse.OptionParser.add_option` calls with :meth:`ArgumentParser.add_argument` calls.",
+    "previous": "Ersätt alla :meth:`optparse.OptionParser.add_option`\\-anrop med :meth:`ArgumentParser.add_argument`\\-anrop.",
+    "proposal": "Ersätt alla :meth:`optparse.OptionParser.add_option`\\-anrop med :meth:`ArgumentParser.add_argument`\\-anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
