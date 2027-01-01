@@ -19,3 +19,9 @@ Detta är ett komplett lokalt översättningsförslag. Det har inte laddats upp 
 En isolerad PHP 8.5.9-miljö med gettext körde 1 674 inbyggda uppslag och formatkontroller, inklusive pluralformer. native-php-test.py återskapar testet när den lokala PHP-miljön finns installerad i cachekatalogen.
 
 pr4646-additions.po innehåller separata förslag för två nya etiketter och den ändrade pluralnyckeln i PR 4646. Fyra PHP-kontroller passerade för dessa förslag. De nya nycklarna ingår inte i dev-katalogen förrän projektets källextraktion har uppdaterats. Fullständig WordPress-körning har inte gjorts.
+
+## WordPress översättningsläsare
+
+WordPress 7.1.5:s egen WP_Translation_Controller och MO-läsare användes i en isolerad PHP-körning. Alla 1 670 uppslag, inklusive pluralformer och kontext, passerade. wordpress-runtime.json låser källrevision och kontrollsummor. Kör prepare-wp-runtime.py och sedan wordpress-test.py från katalogen för att upprepa testet.
+
+Testet omfattar översättningsläsaren. WordPress, Pressbooks och databasen har inte startats som en komplett webbplats.
