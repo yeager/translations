@@ -22,3 +22,6 @@ Align.py använder den lokala tidigare granskningen och en lokal Git-kopia. Veri
 ## Riktad extragranskning
 Tre nyhetstexter rättades efter kontroll mot engelskan. Ändringarna gäller ett användarnamn och två förlorade kontraster. Se semantic-fixes.json för före och efter. Den indirekta svenska frågan i en av posterna slutar med punkt, vilket ger interpunktionsvarningar i l10n-lint. Full körning gav fortfarande 0 fel och 1 032 varningar. Detta är en riktad kontroll, inte en fullständig manuell radgranskning.
 För att återskapa filerna körs först align.py och sedan semantic-fixes.py en gång.
+
+## Kontroll av teknisk formatering
+Markup-audit.py jämför Markdown-länkmål, Liquid-uttryck, printf-platshållare och kod mellan källtext och översättning. Inga saknade länkmål, Liquid-uttryck eller printf-platshållare hittades. Tre kodavvikelser i dokumentationen granskades. De gäller en översatt matematisk förklaring och två lokaliserade gränssnittsetiketter, Install och Open. Rapporten innehåller de flaggade posterna för fortsatt kontroll.
