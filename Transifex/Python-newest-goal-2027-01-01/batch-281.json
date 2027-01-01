@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:5cb039ca7543f1ae62acf37c2ffdc7cb:l:sv",
+    "source": "The block above expands to the following code::",
+    "previous": "Blocket ovan expanderar till följande kod::",
+    "proposal": "Blocket ovan expanderar till följande kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:0013e875272657ffd41c34bb51d8b722:l:sv",
+    "source": "PyThreadState *_save;\n\n_save = PyEval_SaveThread();\n... Do some blocking I/O operation ...\nPyEval_RestoreThread(_save);",
+    "previous": "PyThreadState *_save;\n\n_save = PyEval_SaveThread();\n... Gör någon blockerande I/O-operation ...\nPyEval_RestoreThread(_save);",
+    "proposal": "PyThreadState *_save;\n\n_save = PyEval_SaveThread();\n... Utför en blockerande I/O-operation ...\nPyEval_RestoreThread(_save);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:ebb9ced408ff5134bd6616ef301d86c4:l:sv",
+    "source": "Here is how these functions work:",
+    "previous": "Så här fungerar dessa funktioner:",
+    "proposal": "Så här fungerar dessa funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:b1c284f8bda8fcb193ec232c94b9468e:l:sv",
+    "source": "APIs",
+    "previous": "API:er",
+    "proposal": "API:er",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:aa6a7a743844e533c4b02fe5813f7014:l:sv",
+    "source": "This macro expands to ``{ PyThreadState *_save; _save = PyEval_SaveThread();``. Note that it contains an opening brace; it must be matched with a following :c:macro:`Py_END_ALLOW_THREADS` macro.  See above for further discussion of this macro.",
+    "previous": "Detta makro expanderar till ``{ PyThreadState *_save; _save = PyEval_SaveThread();``. Observera att det innehåller en inledande parentes; det måste matchas med ett följande :c:macro:`Py_END_ALLOW_THREADS`\\-makro.  Se ovan för vidare diskussion om detta makro.",
+    "proposal": "Detta makro expanderar till ``{ PyThreadState *_save; _save = PyEval_SaveThread();``. Observera att det innehåller en inledande klammerparentes; det måste matchas med ett följande :c:macro:`Py_END_ALLOW_THREADS`\\-makro.  Se ovan för mer information om detta makro.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:c7e8f692300d2358fac69de73a0bd05f:l:sv",
+    "source": "This macro expands to ``PyEval_RestoreThread(_save); }``. Note that it contains a closing brace; it must be matched with an earlier :c:macro:`Py_BEGIN_ALLOW_THREADS` macro.  See above for further discussion of this macro.",
+    "previous": "Detta makro expanderar till ``PyEval_RestoreThread(_save); }``. Observera att det innehåller en avslutande parentes; det måste matchas med ett tidigare :c:macro:`Py_BEGIN_ALLOW_THREADS`\\-makro.  Se ovan för ytterligare diskussion om detta makro.",
+    "proposal": "Detta makro expanderar till ``PyEval_RestoreThread(_save); }``. Observera att det innehåller en avslutande klammerparentes; det måste matchas med ett tidigare :c:macro:`Py_BEGIN_ALLOW_THREADS`\\-makro.  Se ovan för mer information om detta makro.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:42d72ff385f1931d2e62759fb5053882:l:sv",
+    "source": "This macro expands to ``PyEval_RestoreThread(_save);``: it is equivalent to :c:macro:`Py_END_ALLOW_THREADS` without the closing brace.",
+    "previous": "Detta makro expanderar till ``PyEval_RestoreThread(_save);``: det är likvärdigt med :c:macro:`Py_END_ALLOW_THREADS` utan den avslutande parentesen.",
+    "proposal": "Detta makro expanderar till ``PyEval_RestoreThread(_save);``: det är likvärdigt med :c:macro:`Py_END_ALLOW_THREADS` utan den avslutande klammerparentesen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:65450de7cfea4bde68a0131c33036016:l:sv",
+    "source": "This macro expands to ``_save = PyEval_SaveThread();``: it is equivalent to :c:macro:`Py_BEGIN_ALLOW_THREADS` without the opening brace and variable declaration.",
+    "previous": "Detta makro expanderar till ``_save = PyEval_SaveThread();``: det motsvarar :c:macro:`Py_BEGIN_ALLOW_THREADS` utan inledande hängslen och variabeldeklaration.",
+    "proposal": "Detta makro expanderar till ``_save = PyEval_SaveThread();``: det motsvarar :c:macro:`Py_BEGIN_ALLOW_THREADS` utan inledande klammerparentes och variabeldeklaration.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:b239b5681c586cf5472920425834e70b:l:sv",
+    "source": "Ensure that the current thread is ready to call the Python C API regardless of the current state of Python, or of the :term:`attached thread state`. This may be called as many times as desired by a thread as long as each call is matched with a call to :c:func:`PyGILState_Release`. In general, other thread-related APIs may be used between :c:func:`PyGILState_Ensure` and :c:func:`PyGILState_Release` calls as long as the thread state is restored to its previous state before the Release().  For example, normal usage of the :c:macro:`Py_BEGIN_ALLOW_THREADS` and :c:macro:`Py_END_ALLOW_THREADS` macros is acceptable.",
+    "previous": "Säkerställer att den aktuella tråden är redo att anropa Python C API oavsett Pythons aktuella status eller :term:`attached thread state`. Detta kan anropas hur många gånger som helst av en tråd så länge som varje anrop matchas med ett anrop till :c:func:`PyGILState_Release`. I allmänhet kan andra trådrelaterade API:er användas mellan anropen av :c:func:`PyGILState_Ensure` och :c:func:`PyGILState_Release` så länge som trådens tillstånd återställs till dess tidigare tillstånd före Release().  Till exempel är normal användning av makrona :c:macro:`Py_BEGIN_ALLOW_THREADS` och :c:macro:`Py_END_ALLOW_THREADS` acceptabel.",
+    "proposal": "Säkerställer att den aktuella tråden är redo att anropa Pythons C-API oavsett Pythons aktuella tillstånd eller :term:`attached thread state`. Detta kan anropas hur många gånger som helst av en tråd så länge som varje anrop matchas med ett anrop till :c:func:`PyGILState_Release`. I allmänhet kan andra trådrelaterade API:er användas mellan anropen av :c:func:`PyGILState_Ensure` och :c:func:`PyGILState_Release` så länge som trådens tillstånd återställs till dess tidigare tillstånd före anropet till Release().  Till exempel är normal användning av makrona :c:macro:`Py_BEGIN_ALLOW_THREADS` och :c:macro:`Py_END_ALLOW_THREADS` acceptabel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:4d3faa4adff3ae8d3ed17b121c258a40:l:sv",
+    "source": "The return value is an opaque \"handle\" to the :term:`attached thread state` when :c:func:`PyGILState_Ensure` was called, and must be passed to :c:func:`PyGILState_Release` to ensure Python is left in the same state. Even though recursive calls are allowed, these handles *cannot* be shared - each unique call to :c:func:`PyGILState_Ensure` must save the handle for its call to :c:func:`PyGILState_Release`.",
+    "previous": "Returvärdet är ett opakt \"handtag\" till :term:`attached thread state` när :c:func:`PyGILState_Ensure` anropades, och måste skickas till :c:func:`PyGILState_Release` för att säkerställa att Python lämnas i samma tillstånd. Även om rekursiva anrop är tillåtna, kan dessa handtag *inte* delas - varje unikt anrop till :c:func:`PyGILState_Ensure` måste spara handtaget för sitt anrop till :c:func:`PyGILState_Release`.",
+    "proposal": "Returvärdet är ett opakt \"handtag\" till :term:`attached thread state` när :c:func:`PyGILState_Ensure` anropades, och måste skickas till :c:func:`PyGILState_Release` för att säkerställa att Python lämnas i samma tillstånd. Även om rekursiva anrop är tillåtna, kan dessa handtag *inte* delas. Varje unikt anrop till :c:func:`PyGILState_Ensure` måste spara handtaget för sitt anrop till :c:func:`PyGILState_Release`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:b5b1499010a9ba235263597dd17df607:l:sv",
+    "source": "Every call to :c:func:`PyGILState_Ensure` must be matched by a call to :c:func:`PyGILState_Release` on the same thread.",
+    "previous": "Varje anrop till :c:func:`PyGILState_Ensure` måste motsvaras av ett anrop till :c:func:`PyGILState_Release` på samma tråd.",
+    "proposal": "Varje anrop till :c:func:`PyGILState_Ensure` måste motsvaras av ett anrop till :c:func:`PyGILState_Release` på samma tråd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:b77e5f821254efe3ed81b740296f62ef:l:sv",
+    "source": "Cautions about fork()",
+    "previous": "Försiktighetsåtgärder för fork()",
+    "proposal": "Försiktighet vid användning av fork()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:661f5610830f4891a7e5f71eec7a9b50:l:sv",
+    "source": "Another important thing to note about threads is their behaviour in the face of the C :c:func:`fork` call. On most systems with :c:func:`fork`, after a process forks only the thread that issued the fork will exist.  This has a concrete impact both on how locks must be handled and on all stored state in CPython's runtime.",
+    "previous": "En annan viktig sak att notera om trådar är deras beteende inför C :c:func:`fork`\\-anropet. På de flesta system med :c:func:`fork` kommer det efter att en process har gafflats bara att finnas den tråd som utfärdade gafflingen.  Detta har en konkret inverkan både på hur lås måste hanteras och på allt lagrat tillstånd i CPythons körtid.",
+    "proposal": "En annan viktig sak att notera om trådar är hur de beter sig vid C-anropet :c:func:`fork`. På de flesta system med :c:func:`fork` finns efter en processförgrening bara den tråd som gjorde anropet kvar. Detta påverkar både hur lås måste hanteras och allt lagrat tillstånd i CPythons körmiljö.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:303f7f54cafe2f53c59de6e3c30f7201:l:sv",
+    "source": "The fact that only the \"current\" thread remains means any locks held by other threads will never be released. Python solves this for :func:`os.fork` by acquiring the locks it uses internally before the fork, and releasing them afterwards. In addition, it resets any :ref:`lock-objects` in the child. When extending or embedding Python, there is no way to inform Python of additional (non-Python) locks that need to be acquired before or reset after a fork. OS facilities such as :c:func:`!pthread_atfork` would need to be used to accomplish the same thing. Additionally, when extending or embedding Python, calling :c:func:`fork` directly rather than through :func:`os.fork` (and returning to or calling into Python) may result in a deadlock by one of Python's internal locks being held by a thread that is defunct after the fork. :c:func:`PyOS_AfterFork_Child` tries to reset the necessary locks, but is not always able to.",
+    "previous": "Det faktum att endast den \"aktuella\" tråden finns kvar innebär att eventuella lås som innehas av andra trådar aldrig kommer att släppas. Python löser detta för :func:`os.fork` genom att förvärva de lås som den använder internt före förgreningen och släppa dem efteråt. Dessutom återställs alla :ref:`lock-objects` i barnet. När Python utökas eller bäddas in finns det inget sätt att informera Python om ytterligare (icke-Python) lås som behöver förvärvas före eller återställas efter en fork. OS-faciliteter som :c:func:`!pthread_atfork` skulle behöva användas för att åstadkomma samma sak. Dessutom, när Python utökas eller bäddas in, kan anrop av :c:func:`fork` direkt istället för genom :func:`os.fork` (och återgå till eller anropa Python) resultera i ett dödläge genom att ett av Pythons interna lås hålls av en tråd som inte längre finns efter förgreningen. :c:func:`PyOS_AfterFork_Child` försöker återställa de nödvändiga låsen, men kan inte alltid göra det.",
+    "proposal": "Det faktum att endast den \"aktuella\" tråden finns kvar innebär att eventuella lås som innehas av andra trådar aldrig kommer att släppas. Python löser detta för :func:`os.fork` genom att förvärva de lås som den använder internt före förgreningen och släppa dem efteråt. Dessutom återställs alla :ref:`lock-objects` i barnprocessen. När Python utökas eller bäddas in finns det inget sätt att informera Python om ytterligare (icke-Python) lås som behöver förvärvas före eller återställas efter en processförgrening. Funktioner i operativsystemet som :c:func:`!pthread_atfork` skulle behöva användas för att åstadkomma samma sak. Dessutom, när Python utökas eller bäddas in, kan anrop av :c:func:`fork` direkt i stället för genom :func:`os.fork` (och återgå till eller anropa Python) resultera i ett dödläge genom att ett av Pythons interna lås hålls av en tråd som inte längre finns efter förgreningen. :c:func:`PyOS_AfterFork_Child` försöker återställa de nödvändiga låsen, men kan inte alltid göra det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:e42e368830f1fc678f563606913a1516:l:sv",
+    "source": "The fact that all other threads go away also means that CPython's runtime state there must be cleaned up properly, which :func:`os.fork` does.  This means finalizing all other :c:type:`PyThreadState` objects belonging to the current interpreter and all other :c:type:`PyInterpreterState` objects.  Due to this and the special nature of the :ref:`\"main\" interpreter <sub-interpreter-support>`, :c:func:`fork` should only be called in that interpreter's \"main\" thread, where the CPython global runtime was originally initialized. The only exception is if :c:func:`exec` will be called immediately after.",
+    "previous": "Det faktum att alla andra trådar försvinner innebär också att CPythons runtime state där måste rensas upp ordentligt, vilket :func:`os.fork` gör.  Detta innebär att alla andra :c:type:`PyThreadState`\\-objekt som tillhör den aktuella tolken och alla andra :c:type:`PyInterpreterState`\\-objekt måste slutföras.  På grund av detta och den speciella karaktären hos :ref:`\"main\"-tolken <sub-interpreter-support>`, bör :c:func:`fork` endast anropas i den tolkens \"main\"-tråd, där CPythons globala runtime ursprungligen initialiserades. Det enda undantaget är om :c:func:`exec` kommer att anropas omedelbart efter.",
+    "proposal": "Det faktum att alla andra trådar försvinner innebär också att CPythons körtidstillstånd där måste städas upp ordentligt, vilket :func:`os.fork` gör. Detta innebär att alla andra :c:type:`PyThreadState`-objekt som tillhör den aktuella tolken och alla andra :c:type:`PyInterpreterState`-objekt måste avslutas. På grund av detta och den speciella karaktären hos :ref:`\"main\" interpreter <sub-interpreter-support>` bör :c:func:`fork` endast anropas i den tolkens \"main\"-tråd, där CPythons globala körmiljö ursprungligen initialiserades. Det enda undantaget är om :c:func:`exec` anropas omedelbart efteråt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:dfb3762e18941c529dbd943a74ac426e:l:sv",
+    "source": "High-level APIs",
+    "previous": "API:er på hög nivå",
+    "proposal": "API:er på hög nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:a0d12d41cd8a788e96de30cb4f715176:l:sv",
+    "source": "This thread's interpreter state.",
+    "previous": "Den här trådens tolkstatus.",
+    "proposal": "Den här trådens tolktillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:6a1ea88e0fb0a1d75a1aea42568b7ab0:l:sv",
+    "source": "Deprecated function which does nothing.",
+    "previous": "Föråldrad funktion som inte gör någonting.",
+    "proposal": "Föråldrad funktion som inte gör något.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:7f7b4df597e2e486e54af4ba2f5ed29f:l:sv",
+    "source": "The function now does nothing.",
+    "previous": "Funktionen gör nu ingenting.",
+    "proposal": "Funktionen gör nu ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:518b1167353cb13983f93d9e08f76ce1:l:sv",
+    "source": "This function is now called by :c:func:`Py_Initialize()`, so you don't have to call it yourself anymore.",
+    "previous": "Den här funktionen anropas nu av :c:func:`Py_Initialize()`, så du behöver inte anropa den själv längre.",
+    "proposal": "Den här funktionen anropas nu av :c:func:`Py_Initialize()`, så du behöver inte anropa den själv längre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:d1eef91ae69c90371facde04e6446c97:l:sv",
+    "source": "This function cannot be called before :c:func:`Py_Initialize()` anymore.",
+    "previous": "Den här funktionen kan inte längre anropas före :c:func:`Py_Initialize()`.",
+    "proposal": "Den här funktionen kan inte längre anropas före :c:func:`Py_Initialize()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:a720cd94cb5784f004906db0cdec0a4b:l:sv",
+    "source": "Detach the :term:`attached thread state` and return it. The thread will have no :term:`thread state` upon returning.",
+    "previous": "Avlägsna :term:`attached thread state` och returnera det. Tråden kommer inte att ha någon :term:`thread state` när den återlämnas.",
+    "proposal": "Koppla loss :term:`attached thread state` och returnera det. När funktionen återvänder kommer tråden inte att ha något :term:`thread state`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:d96eeb817ab5da2991bdd2c4775b61b1:l:sv",
+    "source": "Set the :term:`attached thread state` to *tstate*. The passed :term:`thread state` **should not** be :term:`attached <attached thread state>`, otherwise deadlock ensues. *tstate* will be attached upon returning.",
+    "previous": "Sätt :term:`attached thread state` till *tstate*. Det passerade :term:`thread state` **bör inte** vara :term:`attached <attached thread state>`, annars uppstår deadlock. *tstate* kommer att vara attached vid returnering.",
+    "proposal": "Sätt :term:`attached thread state` till *tstate*. Det :term:`thread state` som skickas in **bör inte** vara :term:`attached <attached thread state>`, annars uppstår ett dödläge. *tstate* kommer att vara kopplat när funktionen återvänder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:eeff5ec00093ede791b489a3213fbce5:l:sv",
+    "source": "Calling this function from a thread when the runtime is finalizing will hang the thread until the program exits, even if the thread was not created by Python.  Refer to :ref:`cautions-regarding-runtime-finalization` for more details.",
+    "previous": "Om du anropar den här funktionen från en tråd när körtiden håller på att slutföras kommer tråden att hänga kvar tills programmet avslutas, även om tråden inte skapades av Python.  Se :ref:`cautions-regarding-runtime-finalization` för mer information.",
+    "proposal": "Om du anropar den här funktionen från en tråd när körmiljön håller på att avslutas kommer tråden att vara blockerad tills programmet avslutas, även om tråden inte skapades av Python.  Se :ref:`cautions-regarding-runtime-finalization` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:8801796a15941323bf304c30d07ea7cd:l:sv",
+    "source": "Return the :term:`attached thread state`. If the thread has no attached thread state, (such as when inside of :c:macro:`Py_BEGIN_ALLOW_THREADS` block), then this issues a fatal error (so that the caller needn't check for ``NULL``).",
+    "previous": "Returnerar :term:`attached thread state`. Om tråden inte har något anslutet trådtillstånd (t.ex. inuti ett :c:macro:`Py_BEGIN_ALLOW_THREADS` block), så ger detta ett fatalt fel (så att anroparen inte behöver kontrollera för ``NULL``).",
+    "proposal": "Returnerar :term:`attached thread state`. Om tråden inte har något :term:`attached thread state` (t.ex. inuti ett :c:macro:`Py_BEGIN_ALLOW_THREADS`-block), så ger detta ett fatalt fel (så att anroparen inte behöver kontrollera om resultatet är ``NULL``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:89ce4a3567adac90a8070beec58c8570:l:sv",
+    "source": "See also :c:func:`PyThreadState_GetUnchecked`.",
+    "previous": "Se även :c:func:`PyThreadState_GetUnchecked`.",
+    "proposal": "Se även :c:func:`PyThreadState_GetUnchecked`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:f1985ef6690aaa08f0e20b15f278f6f9:l:sv",
+    "source": "Similar to :c:func:`PyThreadState_Get`, but don't kill the process with a fatal error if it is NULL. The caller is responsible to check if the result is NULL.",
+    "previous": "Liknar :c:func:`PyThreadState_Get`, men dödar inte processen med ett fatalt fel om det är NULL. Den som anropar är ansvarig för att kontrollera om resultatet är NULL.",
+    "proposal": "Liknar :c:func:`PyThreadState_Get`, men avslutar inte processen med ett fatalt fel om tillståndet är ``NULL``. Den som anropar är ansvarig för att kontrollera om resultatet är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:6999a9f915b15d0415206df56d20753f:l:sv",
+    "source": "In Python 3.5 to 3.12, the function was private and known as ``_PyThreadState_UncheckedGet()``.",
+    "previous": "I Python 3.5 till 3.12 var funktionen privat och känd som ``_PyThreadState_UncheckedGet()``.",
+    "proposal": "I Python 3.5 till 3.12 var funktionen privat och känd som ``_PyThreadState_UncheckedGet()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:48617a86ee767cc1ff157741b0b8aa55:l:sv",
+    "source": "Set the :term:`attached thread state` to *tstate*, and return the :term:`thread state` that was attached prior to calling.",
+    "previous": "Sätter :term:`attached thread state` till *tstate*, och returnerar :term:`thread state` som var attached innan anropet.",
+    "proposal": "Sätter :term:`attached thread state` till *tstate* och returnerar det :term:`thread state` som var kopplat före anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:87084720804415cb1dd8d21a771de393:l:sv",
+    "source": "This function is safe to call without an :term:`attached thread state`; it will simply return ``NULL`` indicating that there was no prior thread state.",
+    "previous": "Denna funktion är säker att anropa utan en :term:`attached thread state`; den kommer helt enkelt att returnera ``NULL`` vilket indikerar att det inte fanns någon tidigare thread state.",
+    "proposal": "Denna funktion är säker att anropa utan en :term:`attached thread state`; den kommer helt enkelt att returnera ``NULL`` vilket indikerar att det inte fanns någon tidigare :term:`thread state`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:5f55bc12ad47715d21fa78f411f8233e:l:sv",
+    "source": "Similar to :c:func:`PyGILState_Ensure`, this function will hang the thread if the runtime is finalizing.",
+    "previous": "I likhet med :c:func:`PyGILState_Ensure`, kommer denna funktion att hänga upp tråden om runtime håller på att slutföras.",
+    "proposal": "I likhet med :c:func:`PyGILState_Ensure`, kommer denna funktion att blockera tråden om körmiljön håller på att avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:684b7b92f8e41eb1af2309289c958e45:l:sv",
+    "source": "Low-level APIs",
+    "previous": "API:er på låg nivå",
+    "proposal": "API:er på låg nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:00fb1167a279946c93a9143b83c65d07:l:sv",
+    "source": "Create a new thread state object belonging to the given interpreter object. An :term:`attached thread state` is not needed.",
+    "previous": "Skapar ett nytt trådtillståndsobjekt som hör till det givna tolkobjektet. En :term:`attached thread state` behövs inte.",
+    "proposal": "Skapar ett nytt trådtillståndsobjekt som hör till det givna tolkobjektet. En :term:`attached thread state` behövs inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:8be292f5cc68806db94d7ee2e91b68b4:l:sv",
+    "source": "Reset all information in a :term:`thread state` object.  *tstate* must be :term:`attached <attached thread state>`",
+    "previous": "Återställer all information i ett :term:`thread state`\\-objekt.  *tstate* måste vara :term:`attached <attached thread state>`",
+    "proposal": "Återställer all information i ett :term:`thread state`\\-objekt.  *tstate* måste vara :term:`attached <attached thread state>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:e4407541641e37fa25adfe34eafd5c10:l:sv",
+    "source": "Destroy a :term:`thread state` object.  *tstate* should not be :term:`attached <attached thread state>` to any thread. *tstate* must have been reset with a previous call to :c:func:`PyThreadState_Clear`.",
+    "previous": "Förstör ett :term:`thread state`\\-objekt.  *tstate* bör inte vara :term:`attached <attached thread state>` till någon tråd. *tstate* måste ha återställts med ett tidigare anrop till :c:func:`PyThreadState_Clear`.",
+    "proposal": "Förstör ett :term:`thread state`\\-objekt.  *tstate* bör inte vara :term:`attached <attached thread state>` till någon tråd. *tstate* måste ha återställts med ett tidigare anrop till :c:func:`PyThreadState_Clear`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:be465a27d685ffa61a92e0518c24e34f:l:sv",
+    "source": "Detach the :term:`attached thread state` (which must have been reset with a previous call to :c:func:`PyThreadState_Clear`) and then destroy it.",
+    "previous": "Avlägsna :term:`attached thread state` (som måste ha återställts med ett tidigare anrop till :c:func:`PyThreadState_Clear`) och förstör det sedan.",
+    "proposal": "Koppla loss :term:`attached thread state` (som måste ha återställts med ett tidigare anrop till :c:func:`PyThreadState_Clear`) och förstör det sedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:dac31534c3501dbc7ccd93416c554d54:l:sv",
+    "source": "No :term:`thread state` will be :term:`attached <attached thread state>` upon returning.",
+    "previous": "Ingen :term:`thread state` kommer att vara :term:`attached <attached thread state>` vid returnering.",
+    "proposal": "Inget :term:`thread state` kommer att vara :term:`attached <attached thread state>` när funktionen återvänder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:fde3f6563d2734297a75a080e8980d91:l:sv",
+    "source": "Get the current frame of the Python thread state *tstate*.",
+    "previous": "Hämta den aktuella bilden av Python-trådtillståndet *tstate*.",
+    "proposal": "Hämtar den aktuella stackramen för Pythons trådtillstånd *tstate*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:d523a096bc701a38e13313c302208b4e:l:sv",
+    "source": "Return a :term:`strong reference`. Return ``NULL`` if no frame is currently executing.",
+    "previous": "Returnerar en :term:`strong reference`. Returnerar ``NULL`` om ingen ram körs för närvarande.",
+    "proposal": "Returnerar en :term:`strong reference`. Returnerar ``NULL`` om ingen ram körs för närvarande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
