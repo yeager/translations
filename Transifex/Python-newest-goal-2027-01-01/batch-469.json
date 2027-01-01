@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:0722c9ab272ffab63d6c93bb1d796506:l:sv",
+    "source": "Limited C API and Stable ABI",
+    "previous": "Begränsat C API och stabilt ABI",
+    "proposal": "Begränsat C API och stabilt ABI",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:ae231d05079d713d454bb573afec829b:l:sv",
+    "source": "The free-threaded build does not currently support the :ref:`Limited C API <limited-c-api>` or the stable ABI.  If you use `setuptools <https://setuptools.pypa.io/en/latest/setuptools.html>`_ to build your extension and currently set ``py_limited_api=True`` you can use ``py_limited_api=not sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` to opt out of the limited API when building with the free-threaded build.",
+    "previous": "Den fritt trådade byggnaden stöder för närvarande inte :ref:`Limited C API <limited-c-api>` eller det stabila ABI.  Om du använder `setuptools &lt;https://setuptools.pypa.io/en/latest/setuptools.html&gt;`_ för att bygga ditt tillägg och för närvarande ställer in ``py_limited_api=True`` kan du använda ``py_limited_api=not sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` för att välja bort det begränsade API:et när du bygger med den fritt trådade versionen.",
+    "proposal": "Versionen med fri trådning stöder för närvarande inte :ref:`Limited C API <limited-c-api>` eller det stabila ABI:t. Om du använder `setuptools <https://setuptools.pypa.io/en/latest/setuptools.html>`_ för att bygga ditt tillägg och har ställt in ``py_limited_api=True`` kan du använda ``py_limited_api=not sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` för att välja bort det begränsade API:et när du bygger med versionen med fri trådning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:808b88c5e3df180f3d76e83c795f1a51:l:sv",
+    "source": "You will need to build separate wheels specifically for the free-threaded build.  If you currently use the stable ABI, you can continue to build a single wheel for multiple non-free-threaded Python versions.",
+    "previous": "Du kommer att behöva bygga separata hjul specifikt för den fritt trådade versionen.  Om du för närvarande använder den stabila ABI kan du fortsätta att bygga ett enda hjul för flera icke-frittrådade Python-versioner.",
+    "proposal": "Du behöver bygga separata wheel-paket för versionen med fri trådning. Om du använder det stabila ABI:t kan du fortsätta att bygga ett enda wheel-paket för flera Python-versioner utan fri trådning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:140710a8dd48496a1ea3b09f2799c408:l:sv",
+    "source": "Windows",
+    "previous": "Fönster",
+    "proposal": "Windows",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:4da1396a411ac194bf4c843826eee16c:l:sv",
+    "source": "Due to a limitation of the official Windows installer, you will need to manually define ``Py_GIL_DISABLED=1`` when building extensions from source.",
+    "previous": "På grund av en begränsning i den officiella Windows-installationsprogrammet måste du manuellt definiera ``Py_GIL_DISABLED=1`` när du bygger tillägg från källan.",
+    "proposal": "På grund av en begränsning i den officiella Windows-installationsprogrammet måste du manuellt definiera ``Py_GIL_DISABLED=1`` när du bygger tillägg från källan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:5c6299e440f5c80de18c9f09f2117caa:l:sv",
+    "source": "`Porting Extension Modules to Support Free-Threading <https://py-free-threading.github.io/porting/>`_: A community-maintained porting guide for extension authors.",
+    "previous": "\"Portning av tilläggsmoduler för att stödja fri trådning <https://py-free-threading.github.io/porting/>`_: En community-underhållen portningsguide för tilläggsförfattare.",
+    "proposal": "`Portning av tilläggsmoduler med stöd för fri trådning <https://py-free-threading.github.io/porting/>`_: En portningsguide som underhålls av gemenskapen för utvecklare av tillägg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:ad9e6dc5b223368e3c8fae899fd668a0:l:sv",
+    "source": "Python support for free threading",
+    "previous": "Python-stöd för fri trådning",
+    "proposal": "Python-stöd för fri trådning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:012396ba47415d19a3ce12a300b62293:l:sv",
+    "source": "Starting with the 3.13 release, CPython has support for a build of Python called :term:`free threading` where the :term:`global interpreter lock` (GIL) is disabled.  Free-threaded execution allows for full utilization of the available processing power by running threads in parallel on available CPU cores. While not all software will benefit from this automatically, programs designed with threading in mind will run faster on multi-core hardware.",
+    "previous": "Från och med version 3.13 har CPython stöd för en version av Python som kallas :term:`free threading` där :term:`global interpreter lock` (GIL) är inaktiverat.  Fri trådning gör att den tillgängliga processorkraften kan utnyttjas fullt ut genom att trådar körs parallellt på tillgängliga processorkärnor. Även om inte all programvara kan dra nytta av detta automatiskt, kommer program som utformats med trådning i åtanke att köras snabbare på flerkärnig maskinvara.",
+    "proposal": "Från och med version 3.13 har CPython stöd för en version av Python som kallas :term:`free threading` där :term:`global interpreter lock` (GIL) är inaktiverat.  Fri trådning gör att den tillgängliga processorkraften kan utnyttjas fullt ut genom att trådar körs parallellt på tillgängliga processorkärnor. Även om inte all programvara kan dra nytta av detta automatiskt, kommer program som utformats med trådning i åtanke att köras snabbare på flerkärnig maskinvara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:c6ba282cddde6b0b2ffdb789591b1915:l:sv",
+    "source": "This document describes the implications of free threading for Python code.  See :ref:`freethreading-extensions-howto` for information on how to write C extensions that support the free-threaded build.",
+    "previous": "Detta dokument beskriver konsekvenserna av fri trådning för Python-kod.  Se :ref:`freethreading-extensions-howto` för information om hur man skriver C-tillägg som stöder den frittrådade byggnaden.",
+    "proposal": "Detta dokument beskriver konsekvenserna av fri trådning för Python-kod.  Se :ref:`freethreading-extensions-howto` för information om hur man skriver C-tillägg som stöder den frittrådade byggnaden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:a7bde333546e41b28090744bd611440b:l:sv",
+    "source": ":pep:`703` – Making the Global Interpreter Lock Optional in CPython for an overall description of free-threaded Python.",
+    "previous": ":pep:`703` - Making the Global Interpreter Lock Optional in CPython för en övergripande beskrivning av Python med fri trådning.",
+    "proposal": ":pep:`703` - Making the Global Interpreter Lock Optional in CPython för en övergripande beskrivning av Python med fri trådning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:c0a124d4cef8365e1669c2d345f4ae87:l:sv",
+    "source": "Installation",
+    "previous": "Installation",
+    "proposal": "Installation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:d02f34d7a682dc8ab0d86c406d3cb7e4:l:sv",
+    "source": "Starting with Python 3.13, the official macOS and Windows installers optionally support installing free-threaded Python binaries.  The installers are available at https://www.python.org/downloads/.",
+    "previous": "Från och med Python 3.13 stöder de officiella installationsprogrammen för macOS och Windows valfritt installation av Python-binärfiler med fri tråd.  Installatörerna finns tillgängliga på https://www.python.org/downloads/.",
+    "proposal": "Från och med Python 3.13 stöder de officiella installationsprogrammen för macOS och Windows valfri installation av Python-binärer med fri trådning. Installationsprogrammen finns på https://www.python.org/downloads/.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:0a27161a5acec465c2edbaddfcb45294:l:sv",
+    "source": "For information on other platforms, see the `Installing a Free-Threaded Python <https://py-free-threading.github.io/installing-cpython/>`_, a community-maintained installation guide for installing free-threaded Python.",
+    "previous": "För information om andra plattformar, se `Installing a Free-Threaded Python <https://py-free-threading.github.io/installing-cpython/>`_, en gemenskapsunderhållen installationsguide för installation av Free-Threaded Python.",
+    "proposal": "För information om andra plattformar, se `Installing a Free-Threaded Python <https://py-free-threading.github.io/installing-cpython/>`_, en gemenskapsunderhållen installationsguide för installation av Free-Threaded Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:4d417610d184fe83249aa2ffece6d58e:l:sv",
+    "source": "When building CPython from source, the :option:`--disable-gil` configure option should be used to build a free-threaded Python interpreter.",
+    "previous": "När CPython byggs från källkod bör konfigurationsalternativet :option:`\\--disable-gil` användas för att bygga en Python-tolk med fri tråd.",
+    "proposal": "När CPython byggs från källkod bör konfigurationsalternativet :option:`\\--disable-gil` användas för att bygga en Python-tolk med fri tråd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:0ad3e6a1636f79b1801f71d0e2eb5766:l:sv",
+    "source": "Identifying free-threaded Python",
+    "previous": "Identifiera fritt trådade Python",
+    "proposal": "Identifiera Python med fri trådning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:410888ad74bb90fb981227b4de5bfe1c:l:sv",
+    "source": "To check if the current interpreter supports free-threading, :option:`python -VV <-V>` and :data:`sys.version` contain \"free-threading build\". The new :func:`sys._is_gil_enabled` function can be used to check whether the GIL is actually disabled in the running process.",
+    "previous": "För att kontrollera om den aktuella tolken stöder free-threading, innehåller :option:`python -VV <-V>` och :data:`sys.version` \"free-threading build\". Den nya funktionen :func:`sys._is_gil_enabled` kan användas för att kontrollera om GIL faktiskt är inaktiverad i den process som körs.",
+    "proposal": "För att kontrollera om den aktuella tolken stöder fri trådning kan du se om :option:`python -VV <-V>` och :data:`sys.version` innehåller ”free-threading build”. Funktionen :func:`sys._is_gil_enabled` kan användas för att kontrollera om GIL faktiskt är inaktiverat i den process som körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:e4a1427933c947cad2dcfe4469743364:l:sv",
+    "source": "The ``sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` configuration variable can be used to determine whether the build supports free threading.  If the variable is set to ``1``, then the build supports free threading.  This is the recommended mechanism for decisions related to the build configuration.",
+    "previous": "Konfigurationsvariabeln ``sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` kan användas för att avgöra om build har stöd för fri trådning.  Om variabeln är inställd på ``1`` har byggnaden stöd för fri trådning.  Detta är den rekommenderade mekanismen för beslut relaterade till build-konfigurationen.",
+    "proposal": "Konfigurationsvariabeln ``sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` kan användas för att avgöra om bygget stöder fri trådning. Om variabeln är satt till ``1`` stöder bygget fri trådning. Detta är den rekommenderade metoden för beslut som rör byggkonfigurationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:0df9b01471cc836f9295101316551fb9:l:sv",
+    "source": "The global interpreter lock in free-threaded Python",
+    "previous": "Det globala tolklåset i Python med fri trådning",
+    "proposal": "Det globala tolklåset i Python med fri trådning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:c6b6b76b9281a36ac22f3ca6dd02332c:l:sv",
+    "source": "Free-threaded builds of CPython support optionally running with the GIL enabled at runtime using the environment variable :envvar:`PYTHON_GIL` or the command-line option :option:`-X gil`.",
+    "previous": "Free-threaded-versioner av CPython stöder valfri körning med GIL aktiverad vid körning med hjälp av miljövariabeln :envvar:`PYTHON_GIL` eller kommandoradsalternativet :option:`\\-X gil`.",
+    "proposal": "Versioner av CPython med fri trådning kan köras med GIL aktiverat genom miljövariabeln :envvar:`PYTHON_GIL` eller kommandoradsalternativet :option:`-X gil`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-python:s:8c84f3f661421340033f306c9f0430c2:l:sv",
+    "source": "The GIL may also automatically be enabled when importing a C-API extension module that is not explicitly marked as supporting free threading.  A warning will be printed in this case.",
+    "previous": "GIL kan också aktiveras automatiskt vid import av en C-API-tilläggsmodul som inte uttryckligen är markerad som stödjande fri trådning.  En varning kommer att skrivas ut i detta fall.",
+    "proposal": "GIL kan också aktiveras automatiskt när en C API-tilläggsmodul som inte uttryckligen har markerats som stödjande fri trådning importeras. Då skrivs en varning ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

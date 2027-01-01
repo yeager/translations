@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:71b20033d3c6c69394494c510a8feeea:l:sv",
+    "source": "Boolean value of ``Enum`` classes and members",
+    "previous": "Booleskt värde för klasser och medlemmar i ``Enum``",
+    "proposal": "Booleskt värde för klasser och medlemmar i ``Enum``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e761aa783bff3eb1139ba6ab95a7ae8f:l:sv",
+    "source": "Enum classes that are mixed with non-:class:`Enum` types (such as :class:`int`, :class:`str`, etc.) are evaluated according to the mixed-in type's rules; otherwise, all members evaluate as :data:`True`.  To make your own enum's boolean evaluation depend on the member's value add the following to your class::",
+    "previous": "Enumklasser som blandas med non-:class:`Enum` -typer (t.ex. :class:`int`, :class:`str`, etc.) utvärderas enligt den blandade typens regler; annars utvärderas alla medlemmar som :data:`True`.  För att göra din egen enums booleska utvärdering beroende av medlemmens värde, lägg till följande i din klass::",
+    "proposal": "Enumklasser som blandas med andra typer än :class:`Enum` (till exempel :class:`int` och :class:`str`) utvärderas enligt den inblandade typens regler. Annars utvärderas alla medlemmar som :data:`True`. För att låta den booleska utvärderingen av din egen uppräkning bero på medlemmens värde lägger du till följande i klassen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:f95410a8abef5a7b6183f312c320a44b:l:sv",
+    "source": "def __bool__(self):\n    return bool(self.value)",
+    "previous": "def __bool__(self):\n    return bool(self.value)",
+    "proposal": "def __bool__(self):\n    return bool(self.value)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:1d054a7942091ea3e06800797ade6061:l:sv",
+    "source": "Plain :class:`Enum` classes always evaluate as :data:`True`.",
+    "previous": "Vanliga :class:`Enum`\\-klasser utvärderas alltid som :data:`True`.",
+    "proposal": "Vanliga :class:`Enum`\\-klasser utvärderas alltid som :data:`True`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4547e18471b8b3540b04bb4ae47d30ac:l:sv",
+    "source": "``Enum`` classes with methods",
+    "previous": "``Enum`` klasser med metoder",
+    "proposal": "``Enum``-klasser med metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ab1f83b1d35bfeef29f6ff88de33a2c9:l:sv",
+    "source": "If you give your enum subclass extra methods, like the `Planet`_ class below, those methods will show up in a :func:`dir` of the member, but not of the class::",
+    "previous": "Om du ger din enum-underklass extra metoder, som klassen `Planet`_ nedan, kommer dessa metoder att dyka upp i en :func:`dir` för medlemmen, men inte för klassen::",
+    "proposal": "Om du ger din enum-underklass extra metoder, som klassen `Planet`_ nedan, kommer dessa metoder att dyka upp i en :func:`dir` för medlemmen, men inte för klassen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5c6657330b424a9adef7acff78db3af9:l:sv",
+    "source": "Combining members of ``Flag``",
+    "previous": "Kombinerar medlemmar av ``Flag``",
+    "proposal": "Kombinera medlemmar i ``Flag``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:52cbf27dc89fba36feec7d735b067cf3:l:sv",
+    "source": "Iterating over a combination of :class:`Flag` members will only return the members that are comprised of a single bit::",
+    "previous": "Iterering över en kombination av :class:`Flag`\\-medlemmar kommer endast att returnera de medlemmar som består av en enda bit::",
+    "proposal": "Iterering över en kombination av :class:`Flag`\\-medlemmar kommer endast att returnera de medlemmar som består av en enda bit::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c974c1059b310647fc395c6ee82fd41b:l:sv",
+    "source": ">>> class Color(Flag):\n...     RED = auto()\n...     GREEN = auto()\n...     BLUE = auto()\n...     MAGENTA = RED | BLUE\n...     YELLOW = RED | GREEN\n...     CYAN = GREEN | BLUE\n...\n>>> Color(3)  # named combination\n<Color.YELLOW: 3>\n>>> Color(7)      # not named combination\n<Color.RED|GREEN|BLUE: 7>",
+    "previous": ">>> class Color(Flag):\n...     RED = auto()\n...     GREEN = auto()\n...     BLUE = auto()\n...     MAGENTA = RED | BLUE\n...     YELLOW = RED | GREEN\n...     CYAN = GREEN | BLUE\n...\n>>> Color(3)  # named combination\n<Color.YELLOW: 3>\n>>> Color(7)      # not named combination\n<Color.RED|GREEN|BLUE: 7>",
+    "proposal": ">>> class Color(Flag):\n...     RED = auto()\n...     GREEN = auto()\n...     BLUE = auto()\n...     MAGENTA = RED | BLUE\n...     YELLOW = RED | GREEN\n...     CYAN = GREEN | BLUE\n...\n>>> Color(3)  # namngiven kombination\n<Color.YELLOW: 3>\n>>> Color(7)      # not namngiven kombination\n<Color.RED|GREEN|BLUE: 7>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:d2af30998fba8de9e49294e62f38bdbf:l:sv",
+    "source": "``Flag`` and ``IntFlag`` minutia",
+    "previous": "minutia för \"Flagg\" och \"IntFlagg",
+    "proposal": "``Flag`` och ``IntFlag`` i detalj",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:fce27fda0a2170361f56ee7f09817988:l:sv",
+    "source": "Using the following snippet for our examples::",
+    "previous": "Använd följande snutt för våra exempel::",
+    "proposal": "Vi använder följande kodavsnitt i våra exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b17aca7f647464e976ff4f2bccafa156:l:sv",
+    "source": "the following are true:",
+    "previous": "följande är sant:",
+    "proposal": "följande är sant:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4f363da4f2fdf134f41f02706991f561:l:sv",
+    "source": "single-bit flags are canonical",
+    "previous": "enbitsflaggor är kanoniska",
+    "proposal": "enbitsflaggor är kanoniska",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:f1e6b225f6edf435c6a91a6ded6b3b77:l:sv",
+    "source": "multi-bit and zero-bit flags are aliases",
+    "previous": "multibit- och nollbitflaggor är alias",
+    "proposal": "multibit- och nollbitflaggor är alias",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:f4f811ab467099ddd4a23e1771a61fb6:l:sv",
+    "source": "only canonical flags are returned during iteration::",
+    "previous": "endast kanoniska flaggor returneras under iteration::",
+    "proposal": "endast kanoniska flaggor returneras under iteration::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:0aa6f18ded4d1665562c354630e4722d:l:sv",
+    "source": "negating a flag or flag set returns a new flag/flag set with the corresponding positive integer value::",
+    "previous": "negering av en flagga eller flagguppsättning ger en ny flagga/flagguppsättning med motsvarande positiva heltalsvärde::",
+    "proposal": "Negering av en flagga eller flagguppsättning ger en ny flagga eller flagguppsättning med motsvarande positiva heltalsvärde::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:018993332db7fc69c15382b38b65c34c:l:sv",
+    "source": ">>> Color.BLUE\n<Color.BLUE: 4>\n\n>>> ~Color.BLUE\n<Color.RED|GREEN: 3>",
+    "previous": ">>> Color.BLUE\n<Color.BLUE: 4>\n\n>>> ~Color.BLUE\n<Color.RED|GREEN: 3>",
+    "proposal": ">>> Color.BLUE\n<Color.BLUE: 4>\n\n>>> ~Color.BLUE\n<Color.RED|GREEN: 3>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:6b442d74b1fca2fc775c1a9199b58974:l:sv",
+    "source": "names of pseudo-flags are constructed from their members' names::",
+    "previous": "namn på pseudoflaggor konstrueras från deras medlemmars namn::",
+    "proposal": "namn på pseudoflaggor konstrueras från deras medlemmars namn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:bff8daaa69882686df4be032c39ceb9e:l:sv",
+    "source": "multi-bit flags, aka aliases, can be returned from operations::",
+    "previous": "multi-bit flaggor, aka alias, kan returneras från operationer::",
+    "proposal": "Flaggor med flera bitar, även kallade alias, kan returneras av operationer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:eeb234dc5aec57c217ed71b72f337acf:l:sv",
+    "source": ">>> Color.RED | Color.BLUE\n<Color.PURPLE: 5>\n\n>>> Color(7)  # or Color(-1)\n<Color.WHITE: 7>\n\n>>> Color(0)\n<Color.BLACK: 0>",
+    "previous": ">>> Color.RED | Color.BLUE\n<Color.PURPLE: 5>\n\n>>> Color(7)  # or Color(-1)\n<Color.WHITE: 7>\n\n>>> Color(0)\n<Color.BLACK: 0>",
+    "proposal": ">>> Color.RED | Color.BLUE\n<Color.PURPLE: 5>\n\n>>> Color(7)  # eller Color(-1)\n<Color.WHITE: 7>\n\n>>> Color(0)\n<Color.BLACK: 0>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

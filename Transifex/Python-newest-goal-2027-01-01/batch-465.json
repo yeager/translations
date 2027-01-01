@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ebd9007bb64c1c9b3864b6d08fef6bea:l:sv",
+    "source": "Supports having more than one value per member::",
+    "previous": "Stöder att ha mer än ett värde per medlem::",
+    "proposal": "Stöder flera värden per medlem::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:81bb15c6656dc3c01a9fd362dfd4e3ac:l:sv",
+    "source": ">>> class MultiValueEnum(Enum):\n...     def __new__(cls, value, *values):\n...         self = object.__new__(cls)\n...         self._value_ = value\n...         for v in values:\n...             self._add_value_alias_(v)\n...         return self\n...\n>>> class DType(MultiValueEnum):\n...     float32 = 'f', 8\n...     double64 = 'd', 9\n...\n>>> DType('f')\n<DType.float32: 'f'>\n>>> DType(9)\n<DType.double64: 'd'>",
+    "previous": ">>> class MultiValueEnum(Enum):\n...     def __new__(cls, value, *values):\n...         self = object.__new__(cls)\n...         self._value_ = value\n...         for v in values:\n...             self._add_value_alias_(v)\n...         return self\n...\n>>> class DType(MultiValueEnum):\n...     float32 = 'f', 8\n...     double64 = 'd', 9\n...\n>>> DType('f')\n<DType.float32: 'f'>\n>>> DType(9)\n<DType.double64: 'd'>",
+    "proposal": ">>> class MultiValueEnum(Enum):\n...     def __new__(cls, value, *values):\n...         self = object.__new__(cls)\n...         self._value_ = value\n...         for v in values:\n...             self._add_value_alias_(v)\n...         return self\n...\n>>> class DType(MultiValueEnum):\n...     float32 = 'f', 8\n...     double64 = 'd', 9\n...\n>>> DType('f')\n<DType.float32: 'f'>\n>>> DType(9)\n<DType.double64: 'd'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:cb9ac80f2ec2b5959d9ccb7b7b9b57ed:l:sv",
+    "source": "Planet",
+    "previous": "Planet",
+    "proposal": "Planet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5163566d60ef68c12b6a806075d3dcc8:l:sv",
+    "source": "If :meth:`~object.__new__` or :meth:`~object.__init__` is defined, the value of the enum member will be passed to those methods::",
+    "previous": "Om :meth:`~object.__new__` eller :meth:`~object.__init__` är definierade, kommer enum-medlemmens värde att skickas till dessa metoder::",
+    "proposal": "Om :meth:`~object.__new__` eller :meth:`~object.__init__` är definierade, kommer enum-medlemmens värde att skickas till dessa metoder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e99f77e97198ae7a624fd059b43a984c:l:sv",
+    "source": "TimePeriod",
+    "previous": "TidPeriod",
+    "proposal": "TimePeriod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:66ce527fae7d5cb393d41d0e7586553a:l:sv",
+    "source": "An example to show the :attr:`~Enum._ignore_` attribute in use::",
+    "previous": "Ett exempel som visar hur attributet :attr:`~Enum._ignore_` används::",
+    "proposal": "Ett exempel som visar hur attributet :attr:`~Enum._ignore_` används::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:01de922033668a9529f3019d31a2b52d:l:sv",
+    "source": "Subclassing EnumType",
+    "previous": "Underklassificering av EnumType",
+    "proposal": "Underklassning av EnumType",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:f2ae5e81ab10986ab78d67f2f7508500:l:sv",
+    "source": "While most enum needs can be met by customizing :class:`Enum` subclasses, either with class decorators or custom functions, :class:`EnumType` can be subclassed to provide a different Enum experience.",
+    "previous": "Medan de flesta enum-behov kan tillgodoses genom att anpassa :class:`Enum`\\-subklasser, antingen med klassdekoratorer eller anpassade funktioner, kan :class:`EnumType` subklassas för att ge en annan Enum-upplevelse.",
+    "proposal": "De flesta behov kring uppräkningar kan tillgodoses genom att anpassa underklasser till :class:§Enum§ med klassdekoratorer eller egna funktioner. Genom att skapa en underklass till :class:§EnumType§ kan man ändra hur Enum fungerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:03ee4f928cf4fe433f9579fe8a8a9860:l:sv",
+    "source": "Starting with the 3.13 release, CPython has support for running with the :term:`global interpreter lock` (GIL) disabled in a configuration called :term:`free threading`.  This document describes how to adapt C API extensions to support free threading.",
+    "previous": "Från och med version 3.13 har CPython stöd för att köra med :term:`global interpreter lock` (GIL) inaktiverat i en konfiguration som kallas :term:`free threading`.  Detta dokument beskriver hur man anpassar C API-tillägg för att stödja fri trådning.",
+    "proposal": "Från och med version 3.13 stöder CPython körning med :term:§global interpreter lock§ (GIL) avstängt i en konfiguration som kallas :term:§free threading§. Det här dokumentet beskriver hur C API-tillägg anpassas för att stödja fri trådning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:be7c2e352bfd5c2c32e0df44f7658be0:l:sv",
+    "source": "Identifying the Free-Threaded Build in C",
+    "previous": "Identifiera den fritt trådade byggnaden i C",
+    "proposal": "Identifiera bygget med fri trådning i C",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:9ad70480852f7e695195cb0583a2bb58:l:sv",
+    "source": "The CPython C API exposes the ``Py_GIL_DISABLED`` macro: in the free-threaded build it's defined to ``1``, and in the regular build it's not defined. You can use it to enable code that only runs under the free-threaded build::",
+    "previous": "CPython C API exponerar makrot ``Py_GIL_DISABLED``: i free-threaded build är det definierat till ``1``, och i regular build är det inte definierat. Du kan använda det för att aktivera kod som bara körs under free-threaded build::",
+    "proposal": "CPythons C API exponerar makrot §§Py_GIL_DISABLED§§. I bygget med fri trådning är det definierat till §§1§§ och i det vanliga bygget är det odefinierat. Du kan använda det för att aktivera kod som bara körs i bygget med fri trådning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:ae472ddc7d9e7e6e72a25342eabb4ffa:l:sv",
+    "source": "#ifdef Py_GIL_DISABLED\n/* code that only runs in the free-threaded build */\n#endif",
+    "previous": "#ifdef Py_GIL_DISABLED\n/* kod som bara körs i den fritt trådade versionen */\n#endif",
+    "proposal": "#ifdef Py_GIL_DISABLED\n/* kod som bara körs i den fritt trådade versionen */\n#endif",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:052204b77361d37f7c1199a3896e9ca5:l:sv",
+    "source": "On Windows, this macro is not defined automatically, but must be specified to the compiler when building. The :func:`sysconfig.get_config_var` function can be used to determine whether the current running interpreter had the macro defined.",
+    "previous": "I Windows definieras inte detta makro automatiskt, utan måste anges till kompilatorn när den bygger programmet. Funktionen :func:`sysconfig.get_config_var` kan användas för att avgöra om den tolk som körs för tillfället har definierat makrot.",
+    "proposal": "I Windows definieras inte detta makro automatiskt, utan måste anges till kompilatorn när den bygger programmet. Funktionen :func:`sysconfig.get_config_var` kan användas för att avgöra om den tolk som körs för tillfället har definierat makrot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:459a6becfc22cb58e2d4030b5cf2bf7c:l:sv",
+    "source": "Module Initialization",
+    "previous": "Initialisering av modul",
+    "proposal": "Modulinitialisering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:eb626b286857f510f95677bd7ee88587:l:sv",
+    "source": "Extension modules need to explicitly indicate that they support running with the GIL disabled; otherwise importing the extension will raise a warning and enable the GIL at runtime.",
+    "previous": "Tilläggsmoduler måste uttryckligen ange att de stöder körning med GIL inaktiverad; annars kommer import av tillägget att ge upphov till en varning och aktivera GIL vid körning.",
+    "proposal": "Tilläggsmoduler måste uttryckligen ange att de stöder körning med GIL inaktiverad; annars kommer import av tillägget att ge upphov till en varning och aktivera GIL vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:c257693845f31e9616f6da561b6439c4:l:sv",
+    "source": "There are two ways to indicate that an extension module supports running with the GIL disabled depending on whether the extension uses multi-phase or single-phase initialization.",
+    "previous": "Det finns två sätt att ange att en tilläggsmodul stöder körning med GIL inaktiverad beroende på om tillägget använder flerfas- eller enfasinitialisering.",
+    "proposal": "Det finns två sätt att ange att en tilläggsmodul stöder körning med GIL inaktiverad beroende på om tillägget använder flerfas- eller enfasinitialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:80831294e8c7436d108b3fb7bffbe1da:l:sv",
+    "source": "Multi-Phase Initialization",
+    "previous": "Initialisering av flera faser",
+    "proposal": "Initialisering i flera faser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:76b7629b36c5598b9d9fa9f6fed2f5ab:l:sv",
+    "source": "Single-Phase Initialization",
+    "previous": "Initialisering med en fas",
+    "proposal": "Initialisering i en fas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:a41e8475bbb796df9b7d8f46bb55a264:l:sv",
+    "source": "static struct PyModuleDef moduledef = {\n    PyModuleDef_HEAD_INIT,\n    ...\n};\n\nPyMODINIT_FUNC\nPyInit_mymodule(void)\n{\n    PyObject *m = PyModule_Create(&moduledef);\n    if (m == NULL) {\n        return NULL;\n    }\n#ifdef Py_GIL_DISABLED\n    PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED);\n#endif\n    return m;\n}",
+    "previous": "static struct PyModuleDef moduledef = {\n    PyModuleDef_HEAD_INIT,\n    ...\n};\n\nPyMODINIT_FUNC\nPyInit_mymodule(void)\n{\n    PyObject *m = PyModule_Create(&moduledef);\n    if (m == NULL) {\n        returnera NULL;\n    }\n#ifdef Py_GIL_DISABLED\n    PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED);\n#endif\n    returnera m;\n}",
+    "proposal": "static struct PyModuleDef moduledef = {\n    PyModuleDef_HEAD_INIT,\n    ...\n};\n\nPyMODINIT_FUNC\nPyInit_mymodule(void)\n{\n    PyObject *m = PyModule_Create(&moduledef);\n    if (m == NULL) {\n        return NULL;\n    }\n#ifdef Py_GIL_DISABLED\n    PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED);\n#endif\n    return m;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:cc603f3ae1a035e4115af324156e9782:l:sv",
+    "source": "General API Guidelines",
+    "previous": "Allmänna API-riktlinjer",
+    "proposal": "Allmänna API-riktlinjer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:517d3a10a4bb929aba5a06f368ee14db:l:sv",
+    "source": ":c:func:`PyGILState_Ensure` and :c:func:`PyGILState_Release`",
+    "previous": ":c:func:`PyGILState_Ensure` och :c:func:`PyGILState_Release`",
+    "proposal": ":c:func:`PyGILState_Ensure` och :c:func:`PyGILState_Release`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:531776a381cf9eefedfe602968b6eac8:l:sv",
+    "source": ":c:func:`PyEval_SaveThread` and :c:func:`PyEval_RestoreThread`",
+    "previous": ":c:func:`PyEval_SaveThread` och :c:func:`PyEval_RestoreThread`",
+    "proposal": ":c:func:`PyEval_SaveThread` och :c:func:`PyEval_RestoreThread`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:a58a8d27527442e5e1fdd1e440a3c5f3:l:sv",
+    "source": ":c:macro:`Py_BEGIN_ALLOW_THREADS` and :c:macro:`Py_END_ALLOW_THREADS`",
+    "previous": ":c:macro:`Py_BEGIN_ALLOW_THREADS` och :c:macro:`Py_END_ALLOW_THREADS`",
+    "proposal": ":c:macro:`Py_BEGIN_ALLOW_THREADS` och :c:macro:`Py_END_ALLOW_THREADS`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:85178729ccd07b44b22994de355b6dad:l:sv",
+    "source": "You should continue to call :c:func:`PyEval_SaveThread` or :c:macro:`Py_BEGIN_ALLOW_THREADS` around blocking operations, such as I/O or lock acquisitions, to allow other threads to run the :term:`cyclic garbage collector <garbage collection>`.",
+    "previous": "Du bör fortsätta att anropa :c:func:`PyEval_SaveThread` eller :c:macro:`Py_BEGIN_ALLOW_THREADS` runt blockerande operationer, t.ex. I/O eller låsförvärv, för att tillåta andra trådar att köra :term:`cyclic garbage collector <garbage collection>`.",
+    "proposal": "Du bör fortsätta att anropa :c:func:`PyEval_SaveThread` eller :c:macro:`Py_BEGIN_ALLOW_THREADS` runt blockerande operationer, t.ex. I/O eller låsförvärv, för att tillåta andra trådar att köra :term:`cyclic garbage collector <garbage collection>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:d22daeffd7fc9f0af49307f349584272:l:sv",
+    "source": "Protecting Internal Extension State",
+    "previous": "Skydd av intern förlängningstillstånd",
+    "proposal": "Skydd av tilläggets interna tillstånd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:eb07f62a79075cf25bbd607d26302a54:l:sv",
+    "source": "Your extension may have internal state that was previously protected by the GIL.  You may need to add locking to protect this state.  The approach will depend on your extension, but some common patterns include:",
+    "previous": "Ditt tillägg kan ha interna tillstånd som tidigare skyddades av GIL.  Du kan behöva lägga till låsning för att skydda detta tillstånd.  Tillvägagångssättet beror på ditt tillägg, men några vanliga mönster inkluderar:",
+    "proposal": "Ditt tillägg kan ha interna tillstånd som tidigare skyddades av GIL.  Du kan behöva lägga till låsning för att skydda detta tillstånd.  Tillvägagångssättet beror på ditt tillägg, men några vanliga mönster inkluderar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:4ac29426c62963a2e0a04dfca6b57328:l:sv",
+    "source": "**Caches**: global caches are a common source of shared state.  Consider using a lock to protect the cache or disabling it in the free-threaded build if the cache is not critical for performance.",
+    "previous": "**Cacher**: globala cacher är en vanlig källa till delat tillstånd.  Överväg att använda ett lås för att skydda cacheminnet eller inaktivera det i den frittrådade versionen om cacheminnet inte är avgörande för prestandan.",
+    "proposal": "**Cacher**: globala cacher är en vanlig källa till delat tillstånd.  Överväg att använda ett lås för att skydda cacheminnet eller inaktivera det i den frittrådade versionen om cacheminnet inte är avgörande för prestandan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:1ce7ebe1e1906895096b567e388d5bf7:l:sv",
+    "source": "**Global State**: global state may need to be protected by a lock or moved to thread local storage. C11 and C++11 provide the ``thread_local`` or ``_Thread_local`` for `thread-local storage <https://en.cppreference.com/w/c/language/storage_duration>`_.",
+    "previous": "**Global State**: global state kan behöva skyddas av ett lås eller flyttas till trådlokal lagring. C11 och C++11 tillhandahåller ``thread_local`` eller ``_Thread_local`` för `trådlokal lagring <https://en.cppreference.com/w/c/language/storage_duration>`_.",
+    "proposal": "**Globalt tillstånd**: globalt tillstånd kan behöva skyddas med ett lås eller flyttas till trådlokal lagring. C11 och C++11 tillhandahåller ``thread_local`` eller ``_Thread_local`` för `trådlokal lagring <https://en.cppreference.com/w/c/language/storage_duration>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:dc8c3e421530e580dafc1c2ed7774c36:l:sv",
+    "source": "Critical Sections",
+    "previous": "Kritiska avsnitt",
+    "proposal": "Kritiska sektioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:e799842654ec9f1f7eea08be719d48fc:l:sv",
+    "source": "In the free-threaded build, CPython provides a mechanism called \"critical sections\" to protect data that would otherwise be protected by the GIL. While extension authors may not interact with the internal critical section implementation directly, understanding their behavior is crucial when using certain C API functions or managing shared state in the free-threaded build.",
+    "previous": "I den fritt trådade versionen tillhandahåller CPython en mekanism som kallas \"kritiska sektioner\" för att skydda data som annars skulle skyddas av GIL. Även om författare av tillägg kanske inte interagerar direkt med den interna implementeringen av kritiska avsnitt är det viktigt att förstå deras beteende när man använder vissa C API-funktioner eller hanterar delat tillstånd i den fritt trådade versionen.",
+    "proposal": "I versionen med fri trådning tillhandahåller CPython en mekanism som kallas ”kritiska sektioner” för att skydda data som annars skulle skyddas av GIL. Även om utvecklare av tillägg inte behöver använda den interna implementationen direkt är det avgörande att förstå hur sektionerna fungerar när man använder vissa C API-funktioner eller hanterar delat tillstånd i versionen med fri trådning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:619af0c904b8565012178b9903a54ab6:l:sv",
+    "source": "What Are Critical Sections?",
+    "previous": "Vad är kritiska avsnitt?",
+    "proposal": "Vad är kritiska sektioner?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:e6e34fe4bf3663f738b65f0e4c684904:l:sv",
+    "source": "Conceptually, critical sections act as a deadlock avoidance layer built on top of simple mutexes. Each thread maintains a stack of active critical sections. When a thread needs to acquire a lock associated with a critical section (e.g., implicitly when calling a thread-safe C API function like :c:func:`PyDict_SetItem`, or explicitly using macros), it attempts to acquire the underlying mutex.",
+    "previous": "I princip fungerar kritiska sektioner som ett lager för att undvika dödlägen ovanpå enkla mutexar. Varje tråd upprätthåller en stack med aktiva kritiska sektioner. När en tråd behöver förvärva ett lås som är associerat med en kritisk sektion (t.ex. implicit när den anropar en trådsäker C API-funktion som :c:func:`PyDict_SetItem`, eller explicit med hjälp av makron), försöker den förvärva den underliggande mutexen.",
+    "proposal": "I princip fungerar kritiska sektioner som ett lager för att undvika dödlägen ovanpå enkla mutexar. Varje tråd upprätthåller en stack med aktiva kritiska sektioner. När en tråd behöver förvärva ett lås som är associerat med en kritisk sektion (t.ex. implicit när den anropar en trådsäker C API-funktion som :c:func:`PyDict_SetItem`, eller explicit med hjälp av makron), försöker den förvärva den underliggande mutexen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:d520abfa8c5dcd52df6b6375aefebe4e:l:sv",
+    "source": "Using Critical Sections",
+    "previous": "Använda kritiska avsnitt",
+    "proposal": "Använda kritiska sektioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:cfb3e5a31ed184e014efedd0d06e3293:l:sv",
+    "source": "The primary APIs for using critical sections are:",
+    "previous": "De primära API:erna för att använda kritiska sektioner är:",
+    "proposal": "De primära API:erna för att använda kritiska sektioner är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:34a65156c31857c2db377823c7899e5c:l:sv",
+    "source": ":c:macro:`Py_BEGIN_CRITICAL_SECTION` and :c:macro:`Py_END_CRITICAL_SECTION` - For locking a single object",
+    "previous": ":c:macro:`Py_BEGIN_CRITICAL_SECTION` och :c:macro:`Py_END_CRITICAL_SECTION` - För låsning av ett enda objekt",
+    "proposal": ":c:macro:`Py_BEGIN_CRITICAL_SECTION` och :c:macro:`Py_END_CRITICAL_SECTION` - För låsning av ett enda objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:cf40e504f4956fd9e895d70b344f6209:l:sv",
+    "source": ":c:macro:`Py_BEGIN_CRITICAL_SECTION2` and :c:macro:`Py_END_CRITICAL_SECTION2` - For locking two objects simultaneously",
+    "previous": ":c:macro:`Py_BEGIN_CRITICAL_SECTION2` och :c:macro:`Py_END_CRITICAL_SECTION2` - För låsning av två objekt samtidigt",
+    "proposal": ":c:macro:`Py_BEGIN_CRITICAL_SECTION2` och :c:macro:`Py_END_CRITICAL_SECTION2` - För låsning av två objekt samtidigt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:206208ad3beb763550fe224f422091c9:l:sv",
+    "source": "These macros must be used in matching pairs and must appear in the same C scope, since they establish a new local scope.  These macros are no-ops in non-free-threaded builds, so they can be safely added to code that needs to support both build types.",
+    "previous": "Dessa makron måste användas i matchande par och måste förekomma i samma C-scope, eftersom de skapar ett nytt lokalt scope.  Dessa makron är no-ops i icke-frittrådade builds, så de kan utan problem läggas till i kod som behöver stödja båda build-typerna.",
+    "proposal": "Dessa makron måste användas i matchande par och förekomma inom samma C-räckvidd, eftersom de skapar en ny lokal räckvidd. Makrona gör ingenting i byggen utan fri trådning och kan därför läggas till i kod som behöver stödja båda byggtyperna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:eab5195cc46de857a006819b9521bd23:l:sv",
+    "source": "A common use of a critical section would be to lock an object while accessing an internal attribute of it.  For example, if an extension type has an internal count field, you could use a critical section while reading or writing that field::",
+    "previous": "En vanlig användning av en kritisk sektion är att låsa ett objekt när man använder ett internt attribut i det.  Om en tilläggstyp till exempel har ett internt räknefält kan du använda en kritisk sektion när du läser eller skriver fältet::",
+    "proposal": "En vanlig användning av en kritisk sektion är att låsa ett objekt när man använder ett internt attribut i det.  Om en tilläggstyp till exempel har ett internt räknefält kan du använda en kritisk sektion när du läser eller skriver fältet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:1ca2fe0f1b142c78921bc081fb55fcb0:l:sv",
+    "source": "// read the count, returns new reference to internal count value\nPyObject *result;\nPy_BEGIN_CRITICAL_SECTION(obj);\nresult = Py_NewRef(obj->count);\nPy_END_CRITICAL_SECTION();\nreturn result;\n\n// write the count, consumes reference from new_count\nPy_BEGIN_CRITICAL_SECTION(obj);\nobj->count = new_count;\nPy_END_CRITICAL_SECTION();",
+    "previous": "// läser räkningen, returnerar ny referens till internt räkningsvärde\nPyObject *resultat;\nPy_BEGIN_CRITICAL_SECTION(obj);\nresultat = Py_NewRef(obj->räkning);\nPy_END_CRITICAL_SECTION();\nreturnera resultat;\n\n// skriv räkningen, förbrukar referens från new_count\nPy_BEGIN_CRITICAL_SECTION(obj);\nobj->räkning = ny_räkning;\nPy_END_CRITICAL_SECTION();",
+    "proposal": "// read the count, returns new reference to internal count value\nPyObject *result;\nPy_BEGIN_CRITICAL_SECTION(obj);\nresult = Py_NewRef(obj->count);\nPy_END_CRITICAL_SECTION();\nreturn result;\n\n// write the count, consumes reference from new_count\nPy_BEGIN_CRITICAL_SECTION(obj);\nobj->count = new_count;\nPy_END_CRITICAL_SECTION();",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:dcac63bafbe2eb586ae04ad49fa5b6a1:l:sv",
+    "source": "How Critical Sections Work",
+    "previous": "Hur kritiska avsnitt fungerar",
+    "proposal": "Så fungerar kritiska sektioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

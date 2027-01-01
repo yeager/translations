@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:7925d0124f220c6f572f2c911fe2f31c:l:sv",
+    "source": "Most of the C API is thread-safe, but there are some exceptions.",
+    "previous": "Det mesta av C API:et är trådsäkert, men det finns några undantag.",
+    "proposal": "Det mesta av C API:et är trådsäkert, men det finns några undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:350384865a92ba1001ea7532e43a4b20:l:sv",
+    "source": "**Struct Fields**: Accessing fields in Python C API objects or structs directly is not thread-safe if the field may be concurrently modified.",
+    "previous": "**Strukturfält**: Direkt åtkomst till fält i Python C API-objekt eller strukturer är inte trådsäkert om fältet kan ändras samtidigt.",
+    "proposal": "**Strukturfält**: Direkt åtkomst till fält i Python C API-objekt eller strukturer är inte trådsäkert om fältet kan ändras samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:4d200be2be14e507edf6688239e10f28:l:sv",
+    "source": "**Macros**: Accessor macros like :c:macro:`PyList_GET_ITEM`, :c:macro:`PyList_SET_ITEM`, and macros like :c:macro:`PySequence_Fast_GET_SIZE` that use the object returned by :c:func:`PySequence_Fast` do not perform any error checking or locking. These macros are not thread-safe if the container object may be modified concurrently.",
+    "previous": "**Makroer**: Accessormakron som :c:macro:`PyList_GET_ITEM`, :c:macro:`PyList_SET_ITEM` och makron som :c:macro:`PySequence_Fast_GET_SIZE` som använder det objekt som returneras av :c:func:`PySequence_Fast` utför ingen felkontroll eller låsning. Dessa makron är inte trådsäkra om containerobjektet kan ändras samtidigt.",
+    "proposal": "**Makroer**: Accessormakron som :c:macro:`PyList_GET_ITEM`, :c:macro:`PyList_SET_ITEM` och makron som :c:macro:`PySequence_Fast_GET_SIZE` som använder det objekt som returneras av :c:func:`PySequence_Fast` utför ingen felkontroll eller låsning. Dessa makron är inte trådsäkra om containerobjektet kan ändras samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:b9b377fe0a4c282dde4759bdbf2b5608:l:sv",
+    "source": "**Borrowed References**: C API functions that return :term:`borrowed references <borrowed reference>` may not be thread-safe if the containing object is modified concurrently.  See the section on :ref:`borrowed references <borrowed-references>` for more information.",
+    "previous": "**Lånade referenser**: C API-funktioner som returnerar :term:`lånade referenser <borrowed reference>` kanske inte är trådsäkra om det innehållande objektet ändras samtidigt.  Se avsnittet om :ref:`lånade referenser <borrowed-references>` för mer information.",
+    "proposal": "**Lånade referenser**: C API-funktioner som returnerar :term:`borrowed references <borrowed reference>` kanske inte är trådsäkra om objektet som innehåller referenserna ändras samtidigt. Se avsnittet om :ref:`lånade referenser <borrowed-references>` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:2e47787d23d2c90b9d48a5bfa420aa35:l:sv",
+    "source": "Container Thread Safety",
+    "previous": "Säkerhet för containergänga",
+    "proposal": "Trådsäkerhet för behållare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:15b0d791aa599369da98f60054178f53:l:sv",
+    "source": "Containers like :c:struct:`PyListObject`, :c:struct:`PyDictObject`, and :c:struct:`PySetObject` perform internal locking in the free-threaded build.  For example, the :c:func:`PyList_Append` will lock the list before appending an item.",
+    "previous": "Behållare som :c:struct:`PyListObject`, :c:struct:`PyDictObject` och :c:struct:`PySetObject` utför intern låsning i den frittrådade versionen.  Till exempel kommer :c:func:`PyList_Append` att låsa listan innan ett objekt läggs till.",
+    "proposal": "Behållare som :c:struct:`PyListObject`, :c:struct:`PyDictObject` och :c:struct:`PySetObject` utför intern låsning i den frittrådade versionen.  Till exempel kommer :c:func:`PyList_Append` att låsa listan innan ett objekt läggs till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:4662aaab2d11abd86c4e47f7e6116fc3:l:sv",
+    "source": "A notable exception is :c:func:`PyDict_Next`, which does not lock the dictionary.  You should use :c:macro:`Py_BEGIN_CRITICAL_SECTION` to protect the dictionary while iterating over it if the dictionary may be concurrently modified::",
+    "previous": "Ett anmärkningsvärt undantag är :c:func:`PyDict_Next`, som inte låser ordlistan.  Du bör använda :c:macro:`Py_BEGIN_CRITICAL_SECTION` för att skydda ordlistan medan du itererar över den om ordlistan kan ändras samtidigt:",
+    "proposal": "Ett viktigt undantag är :c:func:`PyDict_Next`, som inte låser ordboken. Du bör använda :c:macro:`Py_BEGIN_CRITICAL_SECTION` för att skydda ordboken medan du itererar över den om den kan ändras samtidigt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:5191071ff9a34b7d3c5cedf8cb00beb9:l:sv",
+    "source": "Py_BEGIN_CRITICAL_SECTION(dict);\nPyObject *key, *value;\nPy_ssize_t pos = 0;\nwhile (PyDict_Next(dict, &pos, &key, &value)) {\n    ...\n}\nPy_END_CRITICAL_SECTION();",
+    "previous": "Py_BEGIN_CRITICAL_SECTION(dict);\nPyObject *nyckel, *värde;\nPy_ssize_t pos = 0;\nwhile (PyDict_Next(dict, &pos, &key, &value)) {\n    ...\n}\nPy_END_CRITICAL_SECTION();",
+    "proposal": "Py_BEGIN_CRITICAL_SECTION(dict);\nPyObject *key, *value;\nPy_ssize_t pos = 0;\nwhile (PyDict_Next(dict, &pos, &key, &value)) {\n    ...\n}\nPy_END_CRITICAL_SECTION();",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:40dcc3dd32f955744692a721fc0e4a0f:l:sv",
+    "source": "Borrowed References",
+    "previous": "Lånade referenser",
+    "proposal": "Lånade referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:9fadc6a63cc0fe8841aabdf8855fae85:l:sv",
+    "source": "Some C API functions return :term:`borrowed references <borrowed reference>`. These APIs are not thread-safe if the containing object is modified concurrently.  For example, it's not safe to use :c:func:`PyList_GetItem` if the list may be modified concurrently.",
+    "previous": "Vissa C API-funktioner returnerar :term:`lånade referenser <borrowed reference>`. Dessa API:er är inte trådsäkra om det objekt som innehåller dem ändras samtidigt.  Det är t.ex. inte säkert att använda :c:func:`PyList_GetItem` om listan kan ändras samtidigt.",
+    "proposal": "Vissa C API-funktioner returnerar :term:`lånade referenser <borrowed reference>`. Dessa API:er är inte trådsäkra om det objekt som innehåller dem ändras samtidigt.  Det är t.ex. inte säkert att använda :c:func:`PyList_GetItem` om listan kan ändras samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:3f014af7c0fa21986fdb158055947c08:l:sv",
+    "source": "The following table lists some borrowed reference APIs and their replacements that return :term:`strong references <strong reference>`.",
+    "previous": "I följande tabell listas några API:er för lånade referenser och deras ersättare som returnerar :term:`strong referenser <strong reference>`.",
+    "proposal": "I följande tabell listas några API:er som returnerar lånade referenser och deras ersättare som returnerar :term:`starka referenser <strong reference>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:0df709d2c2e14b83b72efa45080565d9:l:sv",
+    "source": "Borrowed reference API",
+    "previous": "Lånad referens API",
+    "proposal": "API för lånade referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:1fd81270c30feaaff0a7955c5e41efb6:l:sv",
+    "source": "Strong reference API",
+    "previous": "Stark referens API",
+    "proposal": "API för starka referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:ef46e934ea19a29b953520f23b0a7d4c:l:sv",
+    "source": "none (see :ref:`PyDict_Next`)",
+    "previous": "ingen (se :ref:`PyDict_Next`)",
+    "proposal": "ingen (se :ref:`PyDict_Next`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:62a3b27fd4aeaa1ce42d9c94e2a99ce8:l:sv",
+    "source": "Not all APIs that return borrowed references are problematic.  For example, :c:func:`PyTuple_GetItem` is safe because tuples are immutable. Similarly, not all uses of the above APIs are problematic.  For example, :c:func:`PyDict_GetItem` is often used for parsing keyword argument dictionaries in function calls; those keyword argument dictionaries are effectively private (not accessible by other threads), so using borrowed references in that context is safe.",
+    "previous": "Det är inte alla API:er som returnerar lånade referenser som är problematiska.  Till exempel är :c:func:`PyTuple_GetItem` säkert eftersom tuples är oföränderliga. På samma sätt är inte alla användningar av ovanstående API:er problematiska.  Till exempel används :c:func:`PyDict_GetItem` ofta för att analysera ordlistor med nyckelordsargument i funktionsanrop; dessa ordlistor med nyckelordsargument är i praktiken privata (inte tillgängliga för andra trådar), så det är säkert att använda lånade referenser i det sammanhanget.",
+    "proposal": "Alla API:er som returnerar lånade referenser är inte problematiska. Till exempel är :c:func:`PyTuple_GetItem` säker eftersom tupler är oföränderliga. Inte heller all användning av ovanstående API:er är problematisk. Till exempel används :c:func:`PyDict_GetItem` ofta för att tolka ordböcker med nyckelordsargument i funktionsanrop. Dessa ordböcker är i praktiken privata (otillgängliga för andra trådar), så det är säkert att använda lånade referenser i det sammanhanget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:bd330640d26cbb648f6df18e59c0b7e4:l:sv",
+    "source": "Some of these functions were added in Python 3.13.  You can use the `pythoncapi-compat <https://github.com/python/pythoncapi-compat>`_ package to provide implementations of these functions for older Python versions.",
+    "previous": "Några av dessa funktioner lades till i Python 3.13.  Du kan använda paketet `pythoncapi-compat <https://github.com/python/pythoncapi-compat>`_ för att tillhandahålla implementeringar av dessa funktioner för äldre Python-versioner.",
+    "proposal": "Några av dessa funktioner lades till i Python 3.13.  Du kan använda paketet `pythoncapi-compat <https://github.com/python/pythoncapi-compat>`_ för att tillhandahålla implementeringar av dessa funktioner för äldre Python-versioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:4f91cc34ecee7e05d6a756ec9bfe9978:l:sv",
+    "source": "Memory Allocation APIs",
+    "previous": "API:er för minnesallokering",
+    "proposal": "API:er för minnesallokering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:51d0ce100fd79b12007d8ffa4f3131d0:l:sv",
+    "source": "Search for uses of :c:func:`PyObject_Malloc` in your extension and check that the allocated memory is used for Python objects. Use :c:func:`PyMem_Malloc` to allocate buffers instead of :c:func:`PyObject_Malloc`.",
+    "previous": "Sök efter användningar av :c:func:`PyObject_Malloc` i ditt tillägg och kontrollera att det allokerade minnet används för Python-objekt. Använd :c:func:`PyMem_Malloc` för att allokera buffertar istället för :c:func:`PyObject_Malloc`.",
+    "proposal": "Sök efter användningar av :c:func:`PyObject_Malloc` i ditt tillägg och kontrollera att det allokerade minnet används för Python-objekt. Använd :c:func:`PyMem_Malloc` för att allokera buffertar istället för :c:func:`PyObject_Malloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:21e5f89dcfc908e1f177962e910e23ea:l:sv",
+    "source": "Thread State and GIL APIs",
+    "previous": "Trådstatus och GIL API:er",
+    "proposal": "Trådtillstånd och GIL-API:er",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:5f04e43e7e39720f3729bf172e8ac0da:l:sv",
+    "source": "Python provides a set of functions and macros to manage thread state and the GIL, such as:",
+    "previous": "Python tillhandahåller en uppsättning funktioner och makron för att hantera trådstatus och GIL, t.ex:",
+    "proposal": "Python tillhandahåller en uppsättning funktioner och makron för att hantera trådstatus och GIL, t.ex:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

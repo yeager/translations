@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:5ebdfa54eb8fce91b0ec3729af47c03d:l:sv",
+    "source": "Unlike traditional locks, critical sections do not guarantee exclusive access throughout their entire duration. If a thread would block while holding a critical section (e.g., by acquiring another lock or performing I/O), the critical section is temporarily suspended—all locks are released—and then resumed when the blocking operation completes.",
+    "previous": "Till skillnad från traditionella lås garanterar kritiska sektioner inte exklusiv åtkomst under hela sin varaktighet. Om en tråd skulle blockeras medan den håller en kritisk sektion (t.ex. genom att förvärva ett annat lås eller utföra I/O), avbryts den kritiska sektionen tillfälligt - alla lås frigörs - och återupptas sedan när blockeringsoperationen är klar.",
+    "proposal": "Till skillnad från traditionella lås garanterar kritiska sektioner inte exklusiv åtkomst under hela sin varaktighet. Om en tråd skulle blockeras medan den håller en kritisk sektion, till exempel genom att ta ett annat lås eller utföra I/O, pausas sektionen tillfälligt. Alla dess lås frigörs och sektionen återupptas när den blockerande operationen är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:b5d508e2005f614cf36250b18f1c7f99:l:sv",
+    "source": "This behavior is similar to what happens with the GIL when a thread makes a blocking call. The key differences are:",
+    "previous": "Det här beteendet liknar det som händer med GIL när en tråd gör ett blockerande anrop. De viktigaste skillnaderna är:",
+    "proposal": "Det här beteendet liknar det som händer med GIL när en tråd gör ett blockerande anrop. De viktigaste skillnaderna är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:75de2c510b5dfdab83ee9af43973207d:l:sv",
+    "source": "Critical sections operate on a per-object basis rather than globally",
+    "previous": "Kritiska sektioner fungerar per objekt i stället för globalt",
+    "proposal": "Kritiska sektioner fungerar per objekt i stället för globalt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:c6987ceea61e3634ea963fe51a5b2f35:l:sv",
+    "source": "Critical sections follow a stack discipline within each thread (the \"begin\" and \"end\" macros enforce this since they must be paired and within the same scope)",
+    "previous": "Kritiska avsnitt följer en stapeldisciplin inom varje tråd (makron \"begin\" och \"end\" upprätthåller detta eftersom de måste vara parade och inom samma omfattning)",
+    "proposal": "Kritiska sektioner följer en stackordning inom varje tråd (makrona för början och slut säkerställer detta eftersom de måste användas i par och inom samma räckvidd)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:3910d7fdf0a98dee3744b1dcc8d476b8:l:sv",
+    "source": "Critical sections automatically release and reacquire locks around potential blocking operations",
+    "previous": "Kritiska sektioner frigör och återtar automatiskt lås runt potentiella blockeringsoperationer",
+    "proposal": "Kritiska sektioner frigör och återtar automatiskt lås kring operationer som kan blockera",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:832f128d58b382c166a7d97cb3af4777:l:sv",
+    "source": "Deadlock Avoidance",
+    "previous": "Undvikande av dödläge",
+    "proposal": "Undvikande av dödläge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:32a3a1e82388d7e19f8b2103ca7d089a:l:sv",
+    "source": "Critical sections help avoid deadlocks in two ways:",
+    "previous": "Kritiska avsnitt hjälper till att undvika dödlägen på två sätt:",
+    "proposal": "Kritiska sektioner hjälper till att undvika dödlägen på två sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:dcf690dbf5693c14a56f624ab6034d77:l:sv",
+    "source": "If a thread tries to acquire a lock that's already held by another thread, it first suspends all of its active critical sections, temporarily releasing their locks",
+    "previous": "Om en tråd försöker förvärva ett lås som redan innehas av en annan tråd, avbryter den först alla sina aktiva kritiska sektioner och frigör tillfälligt deras lås",
+    "proposal": "Om en tråd försöker förvärva ett lås som redan innehas av en annan tråd, avbryter den först alla sina aktiva kritiska sektioner och frigör tillfälligt deras lås",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:4794d254e529de81a3bb5696ec91c5c4:l:sv",
+    "source": "When the blocking operation completes, only the top-most critical section is reacquired first",
+    "previous": "När blockeringsoperationen är klar återfås endast den översta kritiska sektionen först",
+    "proposal": "När den blockerande operationen är klar återtas först bara den översta kritiska sektionen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:d8190fb4e6688f424c1ddc4b1f12b899:l:sv",
+    "source": "This means you cannot rely on nested critical sections to lock multiple objects at once, as the inner critical section may suspend the outer ones. Instead, use :c:macro:`Py_BEGIN_CRITICAL_SECTION2` to lock two objects simultaneously.",
+    "previous": "Detta innebär att du inte kan förlita dig på nästlade kritiska sektioner för att låsa flera objekt samtidigt, eftersom den inre kritiska sektionen kan avbryta de yttre. Använd istället :c:macro:`Py_BEGIN_CRITICAL_SECTION2` för att låsa två objekt samtidigt.",
+    "proposal": "Detta innebär att du inte kan förlita dig på nästlade kritiska sektioner för att låsa flera objekt samtidigt, eftersom den inre kritiska sektionen kan avbryta de yttre. Använd istället :c:macro:`Py_BEGIN_CRITICAL_SECTION2` för att låsa två objekt samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:c4b63dbcf0ef2e765f3b86831428b326:l:sv",
+    "source": "Important Considerations",
+    "previous": "Viktiga överväganden",
+    "proposal": "Viktiga överväganden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:009c501baaa8b027a1f070d1f5d171d4:l:sv",
+    "source": "Critical sections may temporarily release their locks, allowing other threads to modify the protected data. Be careful about making assumptions about the state of the data after operations that might block.",
+    "previous": "Kritiska sektioner kan tillfälligt släppa sina lås, vilket gör det möjligt för andra trådar att modifiera de skyddade data. Var försiktig med att göra antaganden om datatillståndet efter operationer som kan blockera.",
+    "proposal": "Kritiska sektioner kan tillfälligt släppa sina lås, vilket gör det möjligt för andra trådar att modifiera de skyddade data. Var försiktig med att göra antaganden om datatillståndet efter operationer som kan blockera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:322a4ff5aab8e1ea768f8338d467d645:l:sv",
+    "source": "Because locks can be temporarily released (suspended), entering a critical section does not guarantee exclusive access to the protected resource throughout the section's duration. If code within a critical section calls another function that blocks (e.g., acquires another lock, performs blocking I/O), all locks held by the thread via critical sections will be released. This is similar to how the GIL can be released during blocking calls.",
+    "previous": "Eftersom lås kan frigöras tillfälligt (suspenderas) garanterar inte en kritisk sektion exklusiv åtkomst till den skyddade resursen under hela sektionens varaktighet. Om kod inom en kritisk sektion anropar en annan funktion som blockerar (t.ex. förvärvar ett annat lås, utför blockerande I/O), kommer alla lås som tråden har via kritiska sektioner att frigöras. Detta liknar hur GIL kan frigöras under blockerande anrop.",
+    "proposal": "Eftersom lås kan frigöras tillfälligt (suspenderas) garanterar inte en kritisk sektion exklusiv åtkomst till den skyddade resursen under hela sektionens varaktighet. Om kod inom en kritisk sektion anropar en annan funktion som blockerar (t.ex. förvärvar ett annat lås, utför blockerande I/O), kommer alla lås som tråden har via kritiska sektioner att frigöras. Detta liknar hur GIL kan frigöras under blockerande anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:c9f4f8d8919c055be41628172e931915:l:sv",
+    "source": "Only the lock(s) associated with the most recently entered (top-most) critical section are guaranteed to be held at any given time. Locks for outer, nested critical sections might have been suspended.",
+    "previous": "Endast det eller de lås som är associerade med den senast inmatade (översta) kritiska sektionen garanteras att hållas vid varje given tidpunkt. Lås för yttre, nästlade kritiska sektioner kan ha upphävts.",
+    "proposal": "Endast låsen som hör till den senast påbörjade (översta) kritiska sektionen garanteras vara tagna vid varje given tidpunkt. Lås för yttre, nästlade kritiska sektioner kan ha pausats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:612a9123f93e7fb53442382a6f6b546e:l:sv",
+    "source": "You can lock at most two objects simultaneously with these APIs. If you need to lock more objects, you'll need to restructure your code.",
+    "previous": "Du kan låsa högst två objekt samtidigt med dessa API:er. Om du behöver låsa fler objekt måste du omstrukturera din kod.",
+    "proposal": "Du kan låsa högst två objekt samtidigt med dessa API:er. Om du behöver låsa fler objekt måste du omstrukturera din kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:d93cd9a236c2aa812b00e30f7d2ab0fb:l:sv",
+    "source": "While critical sections will not deadlock if you attempt to lock the same object twice, they are less efficient than purpose-built reentrant locks for this use case.",
+    "previous": "Även om kritiska sektioner inte låser sig om du försöker låsa samma objekt två gånger, är de mindre effektiva än specialbyggda reentranta lås för detta användningsfall.",
+    "proposal": "Även om kritiska sektioner inte låser sig om du försöker låsa samma objekt två gånger, är de mindre effektiva än specialbyggda reentranta lås för detta användningsfall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:9d4df5c24f23320ab16201cac1d9aa8f:l:sv",
+    "source": "When using :c:macro:`Py_BEGIN_CRITICAL_SECTION2`, the order of the objects doesn't affect correctness (the implementation handles deadlock avoidance), but it's good practice to always lock objects in a consistent order.",
+    "previous": "När du använder :c:macro:`Py_BEGIN_CRITICAL_SECTION2` påverkar inte ordningen på objekten korrektheten (implementationen hanterar undvikande av deadlock), men det är god praxis att alltid låsa objekt i en konsekvent ordning.",
+    "proposal": "När du använder :c:macro:`Py_BEGIN_CRITICAL_SECTION2` påverkar objektens ordning inte korrektheten (implementationen hanterar undvikande av dödlägen), men det är god praxis att alltid låsa objekt i en konsekvent ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:f82480f65b3eb77c20669cc03d00f8f8:l:sv",
+    "source": "Remember that the critical section macros are primarily for protecting access to *Python objects* that might be involved in internal CPython operations susceptible to the deadlock scenarios described above. For protecting purely internal extension state, standard mutexes or other synchronization primitives might be more appropriate.",
+    "previous": "Kom ihåg att makron för kritiska avsnitt främst är till för att skydda åtkomst till *Python-objekt* som kan vara inblandade i interna CPython-operationer som är känsliga för de deadlock-scenarier som beskrivs ovan. För att skydda rent interna tilläggstillstånd kan standardmutexar eller andra synkroniseringsprimitiver vara mer lämpliga.",
+    "proposal": "Kom ihåg att makrona för kritiska sektioner främst är avsedda att skydda åtkomst till *Python-objekt* som kan vara inblandade i interna CPython-operationer som kan ge upphov till de beskrivna dödlägena. För att skydda rent interna tillstånd i tillägg kan vanliga mutexar eller andra synkroniseringsprimitiver vara lämpligare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:c14f335834f237620dbd6dcbfa65ce7e:l:sv",
+    "source": "Building Extensions for the Free-Threaded Build",
+    "previous": "Bygga tillägg för Free-Threaded-versionen",
+    "proposal": "Bygga tillägg för versionen med fri trådning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--free-threading-extensions:s:9718f60233168266d12bce50497e5efd:l:sv",
+    "source": "C API extensions need to be built specifically for the free-threaded build. The wheels, shared libraries, and binaries are indicated by a ``t`` suffix.",
+    "previous": "C API-tillägg måste byggas specifikt för den fritt trådade versionen. Hjulen, de delade biblioteken och binärerna anges med suffixet \"t\".",
+    "proposal": "C API-tillägg måste byggas särskilt för versionen med fri trådning. Wheel-paketen, de delade biblioteken och binärfilerna identifieras med suffixet ``t``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5e9ac516ad73d420d8fe81b8435f82df:l:sv",
+    "source": "This is also a good example of why you might want to write your own :meth:`~object.__repr__`::",
+    "previous": "Detta är också ett bra exempel på varför du kanske vill skriva din egen :meth:`~object.__repr__`::",
+    "proposal": "Detta är också ett bra exempel på varför du kanske vill skriva din egen :meth:`~object.__repr__`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:eed5ef6738de2ff9d8b859d45991ca6b:l:sv",
+    "source": ">>> class Color(Enum):\n...     RED = object()\n...     GREEN = object()\n...     BLUE = object()\n...     def __repr__(self):\n...         return \"<%s.%s>\" % (self.__class__.__name__, self._name_)\n...\n>>> Color.GREEN\n<Color.GREEN>",
+    "previous": ">>> class Color(Enum):\n...     RED = object()\n...     GREEN = object()\n...     BLUE = object()\n...     def __repr__(self):\n...         return \"<%s.%s>\" % (self.__class__.__name__, self._name_)\n...\n>>> Color.GREEN\n<Color.GREEN>",
+    "proposal": ">>> class Color(Enum):\n...     RED = object()\n...     GREEN = object()\n...     BLUE = object()\n...     def __repr__(self):\n...         return \"<%s.%s>\" % (self.__class__.__name__, self._name_)\n...\n>>> Color.GREEN\n<Color.GREEN>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:1579c8386cbdeab09a159d553290cc58:l:sv",
+    "source": "Using a descriptive string",
+    "previous": "Använda en beskrivande sträng",
+    "proposal": "Använda en beskrivande sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:7f63fad9823e711bae6ff68322539124:l:sv",
+    "source": "Using a string as the value would look like::",
+    "previous": "Om du använder en sträng som värde skulle det se ut så här::",
+    "proposal": "Om du använder en sträng som värde skulle det se ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c31af4ff41cbbfe58d69c141c242f2f2:l:sv",
+    "source": ">>> class Color(Enum):\n...     RED = 'stop'\n...     GREEN = 'go'\n...     BLUE = 'too fast!'\n...\n>>> Color.GREEN\n<Color.GREEN: 'go'>",
+    "previous": ">>> class Color(Enum):\n...     RED = 'stop'\n...     GREEN = 'go'\n...     BLUE = 'too fast!'\n...\n>>> Color.GREEN\n<Color.GREEN: 'go'>",
+    "proposal": ">>> class Color(Enum):\n...     RED = 'stop'\n...     GREEN = 'go'\n...     BLUE = 'too fast!'\n...\n>>> Color.GREEN\n<Color.GREEN: 'go'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:8555b125f5d419c89b0eabcf2d3d8d39:l:sv",
+    "source": "Using a custom :meth:`~object.__new__`",
+    "previous": "Använda en anpassad :meth:`~object.__new__``",
+    "proposal": "Använd en anpassad :meth:`~object.__new__`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:57fd6646258e84882da304abe88d8761:l:sv",
+    "source": "Using an auto-numbering :meth:`~object.__new__` would look like::",
+    "previous": "Om man använder en automatisk numrering :meth:`~object.__new__` skulle det se ut så här::",
+    "proposal": "Om man använder en automatisk numrering :meth:`~object.__new__` skulle det se ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:beeccd30892345a35a34b7b27db25d69:l:sv",
+    "source": ">>> class AutoNumber(Enum):\n...     def __new__(cls):\n...         value = len(cls.__members__) + 1\n...         obj = object.__new__(cls)\n...         obj._value_ = value\n...         return obj\n...\n>>> class Color(AutoNumber):\n...     RED = ()\n...     GREEN = ()\n...     BLUE = ()\n...\n>>> Color.GREEN\n<Color.GREEN: 2>",
+    "previous": ">>> class AutoNumber(Enum):\n...     def __new__(cls):\n...         value = len(cls.__members__) + 1\n...         obj = object.__new__(cls)\n...         obj._value_ = value\n...         return obj\n...\n>>> class Color(AutoNumber):\n...     RED = ()\n...     GREEN = ()\n...     BLUE = ()\n...\n>>> Color.GREEN\n<Color.GREEN: 2>",
+    "proposal": ">>> class AutoNumber(Enum):\n...     def __new__(cls):\n...         value = len(cls.__members__) + 1\n...         obj = object.__new__(cls)\n...         obj._value_ = value\n...         return obj\n...\n>>> class Color(AutoNumber):\n...     RED = ()\n...     GREEN = ()\n...     BLUE = ()\n...\n>>> Color.GREEN\n<Color.GREEN: 2>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c09d77ae01018569d34a5cde0b88efdc:l:sv",
+    "source": "To make a more general purpose ``AutoNumber``, add ``*args`` to the signature::",
+    "previous": "För att skapa ett mer allmänt ``AutoNumber``, lägg till ``*args`` till signaturen::",
+    "proposal": "För att göra ``AutoNumber`` mer allmänt användbar lägger du till ``*args`` i signaturen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:968dffdb9dc97098ba88858973c6c629:l:sv",
+    "source": "Then when you inherit from ``AutoNumber`` you can write your own ``__init__`` to handle any extra arguments::",
+    "previous": "När du sedan ärver från ``AutoNumber`` kan du skriva din egen ``__init__`` för att hantera eventuella extra argument::",
+    "proposal": "När du sedan ärver från ``AutoNumber`` kan du skriva en egen ``__init__`` som hanterar eventuella extra argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:e14cc1c5b55d837a0f6a6e170b30df2a:l:sv",
+    "source": ">>> class Swatch(AutoNumber):\n...     def __init__(self, pantone='unknown'):\n...         self.pantone = pantone\n...     AUBURN = '3497'\n...     SEA_GREEN = '1246'\n...     BLEACHED_CORAL = () # New color, no Pantone code yet!\n...\n>>> Swatch.SEA_GREEN\n<Swatch.SEA_GREEN: 2>\n>>> Swatch.SEA_GREEN.pantone\n'1246'\n>>> Swatch.BLEACHED_CORAL.pantone\n'unknown'",
+    "previous": ">>> class Swatch(AutoNumber):\n...     def __init__(self, pantone='unknown'):\n...         self.pantone = pantone\n...     AUBURN = '3497'\n...     SEA_GREEN = '1246'\n...     BLEACHED_CORAL = () # New color, no Pantone code yet!\n...\n>>> Swatch.SEA_GREEN\n<Swatch.SEA_GREEN: 2>\n>>> Swatch.SEA_GREEN.pantone\n'1246'\n>>> Swatch.BLEACHED_CORAL.pantone\n'unknown'",
+    "proposal": ">>> class Swatch(AutoNumber):\n...     def __init__(self, pantone='unknown'):\n...         self.pantone = pantone\n...     AUBURN = '3497'\n...     SEA_GREEN = '1246'\n...     BLEACHED_CORAL = () # New color, no Pantone code yet!\n...\n>>> Swatch.SEA_GREEN\n<Swatch.SEA_GREEN: 2>\n>>> Swatch.SEA_GREEN.pantone\n'1246'\n>>> Swatch.BLEACHED_CORAL.pantone\n'unknown'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:895b9a5bb26efb26184f1fe43606efca:l:sv",
+    "source": "The :meth:`~object.__new__` method, if defined, is used during creation of the Enum members; it is then replaced by Enum's :meth:`~object.__new__` which is used after class creation for lookup of existing members.",
+    "previous": "Metoden :meth:`~object.__new__`, om den är definierad, används vid skapandet av Enum-medlemmarna; den ersätts sedan av Enums :meth:`~object.__new__` som används efter klassens skapande för uppslagning av befintliga medlemmar.",
+    "proposal": "Om metoden :meth:`~object.__new__` är definierad används den när Enum-medlemmarna skapas. Den ersätts sedan av Enums :meth:`~object.__new__`, som används för att slå upp befintliga medlemmar efter att klassen skapats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a577209d30be7631753d163803067f18:l:sv",
+    "source": "*Do not* call ``super().__new__()``, as the lookup-only ``__new__`` is the one that is found; instead, use the data type directly -- e.g.::",
+    "previous": "Anropa *inte* ``super().__new__()``, eftersom det är ``__new__`` som bara hittas vid uppslagning; använd i stället datatypen direkt -- t.ex.::",
+    "proposal": "*Anropa inte* ``super().__new__()``, eftersom den version av ``__new__`` som endast används för uppslagning är den som hittas. Använd i stället datatypen direkt, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5d97abe0b1446b6be95a1df6fd7d49a4:l:sv",
+    "source": "obj = int.__new__(cls, value)",
+    "previous": "obj = int.__new__(cls, value)",
+    "proposal": "obj = int.__new__(cls, value)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:5a32211cef35a541d3fe82fa97943be0:l:sv",
+    "source": "OrderedEnum",
+    "previous": "BeställdEnum",
+    "proposal": "OrderedEnum",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:ec22aa9f382d05c0973af4ee71c8a67c:l:sv",
+    "source": "An ordered enumeration that is not based on :class:`IntEnum` and so maintains the normal :class:`Enum` invariants (such as not being comparable to other enumerations)::",
+    "previous": "En ordnad uppräkning som inte är baserad på :class:`IntEnum` och som därför bibehåller de normala :class:`Enum`\\-invarianterna (t.ex. att den inte är jämförbar med andra uppräkningar)::",
+    "proposal": "En ordnad uppräkning som inte är baserad på :class:`IntEnum` och som därför bibehåller de normala :class:`Enum`\\-invarianterna (t.ex. att den inte är jämförbar med andra uppräkningar)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4b36a5650a3211557cd6443b0fe1e446:l:sv",
+    "source": "DuplicateFreeEnum",
+    "previous": "DuplikatFriEnum",
+    "proposal": "DuplicateFreeEnum",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:833c14e6ebd626a228cc724730b8e44c:l:sv",
+    "source": "Raises an error if a duplicate member value is found instead of creating an alias::",
+    "previous": "Utlöser ett fel om ett duplicerat medlemsvärde hittas istället för att skapa ett alias::",
+    "proposal": "Ger ett fel om ett duplicerat medlemsvärde hittas i stället för att skapa ett alias::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:f763eb53855b48f2d56b26ac67b3d1b8:l:sv",
+    "source": "This is a useful example for subclassing Enum to add or change other behaviors as well as disallowing aliases.  If the only desired change is disallowing aliases, the :func:`unique` decorator can be used instead.",
+    "previous": "Detta är ett användbart exempel på subklassning av Enum för att lägga till eller ändra andra beteenden samt för att inte tillåta alias.  Om den enda önskade ändringen är att inte tillåta alias kan dekoratorn :func:`unique` användas istället.",
+    "proposal": "Det här är ett användbart exempel på hur man skapar en underklass till Enum för att lägga till eller ändra beteenden och förhindra alias. Om det enda syftet är att förhindra alias kan man i stället använda dekoratorn :func:`unique`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:41e1558e4caab9f641ceea36560bde2e:l:sv",
+    "source": "MultiValueEnum",
+    "previous": "MultiValueEnum",
+    "proposal": "MultiValueEnum",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
