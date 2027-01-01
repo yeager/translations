@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:c3fc77ab77c4e433516f4f4afae3b810:l:sv",
+    "source": "Intern the argument :c:expr:`*p_unicode` in place.  The argument must be the address of a pointer variable pointing to a Python Unicode string object.  If there is an existing interned string that is the same as :c:expr:`*p_unicode`, it sets :c:expr:`*p_unicode` to it (releasing the reference to the old string object and creating a new :term:`strong reference` to the interned string object), otherwise it leaves :c:expr:`*p_unicode` alone and interns it.",
+    "previous": "Internerar argumentet :c:expr:`*p_unicode` på plats.  Argumentet måste vara adressen till en pekarvariabel som pekar på ett Python Unicode-strängobjekt.  Om det finns en befintlig internerad sträng som är samma som :c:expr:`*p_unicode`, sätter den :c:expr:`*p_unicode` till den (släpper referensen till det gamla strängobjektet och skapar en ny :term:`strong referens` till det internerade strängobjektet), annars lämnar den :c:expr:`*p_unicode` ensam och internerar den.",
+    "proposal": "Internerar argumentet :c:expr:`*p_unicode` på plats.  Argumentet måste vara adressen till en pekarvariabel som pekar på ett Python-Unicode-strängobjekt.  Om det finns en befintlig internerad sträng som är samma som :c:expr:`*p_unicode`, sätter den :c:expr:`*p_unicode` till den (släpper referensen till det gamla strängobjektet och skapar en ny :term:`strong referens` till det internerade strängobjektet), annars lämnar den :c:expr:`*p_unicode` ensam och internerar den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:da8587b8045951bb13f207e78e70dd26:l:sv",
+    "source": "(Clarification: even though there is a lot of talk about references, think of this function as reference-neutral. You must own the object you pass in; after the call you no longer own the passed-in reference, but you newly own the result.)",
+    "previous": "(Förtydligande: även om det talas mycket om referenser, tänk på denna funktion som referensneutral. Du måste äga objektet du skickar in; efter anropet äger du inte längre den skickade referensen, men du äger nyligen resultatet)",
+    "proposal": "(Förtydligande: tänk på funktionen som referensneutral. Du måste äga objektet du skickar in. Efter anropet äger du inte längre den inskickade referensen, men du äger en ny referens till resultatet.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:08f305886991a079626cdc13d25a1b81:l:sv",
+    "source": "This function never raises an exception. On error, it leaves its argument unchanged without interning it.",
+    "previous": "Denna funktion ger aldrig upphov till ett undantag. Vid fel lämnar den sitt argument oförändrat utan att ingripa i det.",
+    "proposal": "Denna funktion ger aldrig upphov till ett undantag. Vid fel lämnar den sitt argument oförändrat utan att internera det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:813f2e8d5b71e546c189178b3555686a:l:sv",
+    "source": "Instances of subclasses of :py:class:`str` may not be interned, that is, :c:expr:`PyUnicode_CheckExact(*p_unicode)` must be true. If it is not, then -- as with any other error -- the argument is left unchanged.",
+    "previous": "Instanser av underklasser till :py:class:`str` får inte internaliseras, det vill säga :c:expr:`PyUnicode_CheckExact(*p_unicode)` måste vara sant. Om så inte är fallet lämnas argumentet oförändrat, precis som med alla andra fel.",
+    "proposal": "Instanser av underklasser till :py:class:`str` får inte interneras, det vill säga :c:expr:`PyUnicode_CheckExact(*p_unicode)` måste vara sant. Om så inte är fallet lämnas argumentet oförändrat, precis som med alla andra fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:c71fad95b31049a593ec9e9d4e0ed2eb:l:sv",
+    "source": "Note that interned strings are not “immortal”. You must keep a reference to the result to benefit from interning.",
+    "previous": "Observera att internerade strängar inte är \"odödliga\". Du måste behålla en referens till resultatet för att dra nytta av interning.",
+    "proposal": "Observera att internerade strängar inte är \"odödliga\". Du måste behålla en referens till resultatet för att dra nytta av interneringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:3a3617d3befccf01736a593df68de6f4:l:sv",
+    "source": "A combination of :c:func:`PyUnicode_FromString` and :c:func:`PyUnicode_InternInPlace`, meant for statically allocated strings.",
+    "previous": "En kombination av :c:func:`PyUnicode_FromString` och :c:func:`PyUnicode_InternInPlace`, avsedd för statiskt allokerade strängar.",
+    "proposal": "En kombination av :c:func:`PyUnicode_FromString` och :c:func:`PyUnicode_InternInPlace`, avsedd för statiskt allokerade strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:a24afdc8902ba8284f5e013108e838d6:l:sv",
+    "source": "Return a new (\"owned\") reference to either a new Unicode string object that has been interned, or an earlier interned string object with the same value.",
+    "previous": "Returnerar en ny (\"ägd\") referens till antingen ett nytt Unicode-strängobjekt som har internaliserats eller ett tidigare internaliserat strängobjekt med samma värde.",
+    "proposal": "Returnera en ny (”ägd”) referens till antingen ett nytt internerat Unicode-strängobjekt eller ett tidigare internerat strängobjekt med samma värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:b6c3e22412050925071baa47271177b6:l:sv",
+    "source": "Python may keep a reference to the result, or make it :term:`immortal`, preventing it from being garbage-collected promptly. For interning an unbounded number of different strings, such as ones coming from user input, prefer calling :c:func:`PyUnicode_FromString` and :c:func:`PyUnicode_InternInPlace` directly.",
+    "previous": "Python kan behålla en referens till resultatet, eller göra det :term:`immortal`, vilket förhindrar att det omedelbart samlas in i skräp. För internering av ett obegränsat antal olika strängar, till exempel sådana som kommer från användarinmatning, föredrar du att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyUnicode_InternInPlace` direkt.",
+    "proposal": "Python kan behålla en referens till resultatet, eller göra det :term:`immortal`, vilket förhindrar att det omedelbart skräpsamlas. För internering av ett obegränsat antal olika strängar, till exempel sådana som kommer från användarinmatning, är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyUnicode_InternInPlace` direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:8a06c070340510748bf791f052fed336:l:sv",
+    "source": "Return a non-zero value if *str* is interned, zero if not. The *str* argument must be a string; this is not checked. This function always succeeds.",
+    "previous": "Returnerar ett värde som inte är noll om *str* är internerad, noll annars. Argumentet *str* måste vara en sträng; detta kontrolleras inte. Denna funktion lyckas alltid.",
+    "proposal": "Returnerar ett värde som inte är noll om *str* är internerad, noll annars. Argumentet *str* måste vara en sträng; detta kontrolleras inte. Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:dcdb4a591dde84dcfe9f886a6c20d8e5:l:sv",
+    "source": "A non-zero return value may carry additional information about *how* the string is interned. The meaning of such non-zero values, as well as each specific string's intern-related details, may change between CPython versions.",
+    "previous": "Ett returvärde som inte är noll kan innehålla ytterligare information om *hur* strängen är internaliserad. Betydelsen av sådana icke-nollvärden, liksom varje specifik strängs internrelaterade detaljer, kan ändras mellan CPython-versioner.",
+    "proposal": "Ett returvärde som inte är noll kan innehålla ytterligare information om *hur* strängen är internerad. Betydelsen av sådana icke-nollvärden, liksom varje specifik strängs internrelaterade detaljer, kan ändras mellan CPython-versioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:c0aaac56e48cfae30125185a9179966b:l:sv",
+    "source": "PyUnicodeWriter",
+    "previous": "PyUnicodeSkribent",
+    "proposal": "PyUnicodeWriter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5e516ab3b486dbd9a629f367fbd4be49:l:sv",
+    "source": "The :c:type:`PyUnicodeWriter` API can be used to create a Python :class:`str` object.",
+    "previous": "API:et :c:type:`PyUnicodeWriter` kan användas för att skapa ett Python :class:`str`-objekt.",
+    "proposal": "API:et :c:type:`PyUnicodeWriter` kan användas för att skapa ett Python :class:`str`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7b1e278e322052639132d05976587c2e:l:sv",
+    "source": "A Unicode writer instance.",
+    "previous": "En instans för Unicode-skrivare.",
+    "proposal": "En instans för Unicode-skrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:98e5e3b8f1a4685ab5eacdb865587471:l:sv",
+    "source": "The instance must be destroyed by :c:func:`PyUnicodeWriter_Finish` on success, or :c:func:`PyUnicodeWriter_Discard` on error.",
+    "previous": "Instansen måste förstöras av :c:func:`PyUnicodeWriter_Finish` vid framgång, eller :c:func:`PyUnicodeWriter_Discard` vid fel.",
+    "proposal": "Instansen måste förstöras av :c:func:`PyUnicodeWriter_Finish` vid framgång, eller :c:func:`PyUnicodeWriter_Discard` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:db8b3026abf2aef1c9a37964a3ff8709:l:sv",
+    "source": "Create a Unicode writer instance.",
+    "previous": "Skapa en Unicode-skrivarinstans.",
+    "proposal": "Skapa en Unicode-skrivarinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:f0e7f04e69455eced27a62605f4989ee:l:sv",
+    "source": "*length* must be greater than or equal to ``0``.",
+    "previous": "*length* måste vara större än eller lika med ``0``.",
+    "proposal": "*length* måste vara större än eller lika med ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:481565df9ce46a28aba5e3ed1a86f781:l:sv",
+    "source": "If *length* is greater than ``0``, preallocate an internal buffer of *length* characters.",
+    "previous": "Om *length* är större än ``0``, allokeras en intern buffert med *length* tecken.",
+    "proposal": "Om *length* är större än ``0``, förallokeras en intern buffert med *length* tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:3f8d3ae17bc552aeb2af39ab45286cc5:l:sv",
+    "source": "Set an exception and return ``NULL`` on error.",
+    "previous": "Ställ in ett undantag och returnera ``NULL`` vid fel.",
+    "proposal": "Ställ in ett undantag och returnera ``NULL`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:25ddd8006d1f2bac6e2c62a13187f340:l:sv",
+    "source": "Return the final Python :class:`str` object and destroy the writer instance.",
+    "previous": "Returnerar det slutliga Python :class:`str`-objektet och förstör skrivarinstansen.",
+    "proposal": "Returnerar det slutliga Python :class:`str`-objektet och förstör skrivarinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:cf41e0dde2208873b649b1ee749d0770:l:sv",
+    "source": "The writer instance is invalid after this call.",
+    "previous": "Skrivarinstansen är ogiltig efter detta anrop.",
+    "proposal": "Skrivarinstansen är ogiltig efter detta anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
