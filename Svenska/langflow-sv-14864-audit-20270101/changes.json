@@ -1,0 +1,4755 @@
+[
+  {
+    "key": [
+      "storageUpgrade.automatic"
+    ],
+    "source": "Langflow is upgrading this base automatically. Your data is preserved. It will become available when the upgrade finishes.",
+    "target": "Langflow uppgraderar den här kunskapsbasen automatiskt. Dina data bevaras. Den blir tillgänglig när uppgraderingen är klar."
+  },
+  {
+    "key": [
+      "storageUpgrade.contactAdmin"
+    ],
+    "source": "This base needs a storage upgrade. Your data is preserved. Contact your administrator, or open the upgrade notice if you administer this instance.",
+    "target": "Den här kunskapsbasen behöver en lagringsuppgradering. Dina data bevaras. Kontakta administratören eller öppna uppgraderingsmeddelandet om du administrerar instansen."
+  },
+  {
+    "key": [
+      "storageUpgrade.disabled"
+    ],
+    "source": "Enable LANGFLOW_KNOWLEDGE_BASE_AUTO_MIGRATE and restart Langflow to upgrade your local data.",
+    "target": "Aktivera LANGFLOW_KNOWLEDGE_BASE_AUTO_MIGRATE och starta om Langflow för att uppgradera dina lokala data."
+  },
+  {
+    "key": [
+      "storageUpgrade.singleHost"
+    ],
+    "source": "Stop all old instances, then run a single Langflow worker on the host with the original local data. Distributed deployments require administrator recovery.",
+    "target": "Stoppa alla gamla instanser och kör sedan en enda Langflow-arbetare på värden med de ursprungliga lokala data. Distribuerade installationer kräver återställning av en administratör."
+  },
+  {
+    "key": [
+      "storageUpgrade.stopOtherInstances"
+    ],
+    "source": "Stop all other Langflow processes on this host, then retry the upgrade. This includes instances using different databases or knowledge directories.",
+    "target": "Stoppa alla andra Langflow-processer på den här värden och försök sedan uppgradera igen. Det gäller även instanser som använder andra databaser eller kataloger för kunskapsbaser."
+  },
+  {
+    "key": [
+      "storageUpgrade.localFilesystem"
+    ],
+    "source": "Copy the original data to a local filesystem and run one Langflow worker there. Shared filesystems require administrator recovery.",
+    "target": "Kopiera de ursprungliga data till ett lokalt filsystem och kör en enda Langflow-arbetare där. Delade filsystem kräver återställning av en administratör."
+  },
+  {
+    "key": [
+      "storageUpgrade.remote"
+    ],
+    "source": "This remote Chroma store must be migrated to pgvector or OpenSearch by an administrator.",
+    "target": "En administratör måste migrera det här fjärrlagret i Chroma till pgvector eller OpenSearch."
+  },
+  {
+    "key": [
+      "storageUpgrade.validationFailed"
+    ],
+    "source": "The copy failed validation. Your original data is preserved. Check the upgrade logs before retrying.",
+    "target": "Kopian klarade inte valideringen. Dina ursprungliga data bevaras. Kontrollera uppgraderingsloggarna innan du försöker igen."
+  },
+  {
+    "key": [
+      "storageUpgrade.interrupted"
+    ],
+    "source": "The upgrade was interrupted. Retry to resume safely.",
+    "target": "Uppgraderingen avbröts. Försök igen för att fortsätta säkert."
+  },
+  {
+    "key": [
+      "storageUpgrade.checkStorage"
+    ],
+    "source": "Check storage access, free disk space and the upgrade logs, then retry. Your original data is preserved.",
+    "target": "Kontrollera åtkomsten till lagringen, frigör diskutrymme och granska uppgraderingsloggarna. Försök sedan igen. Dina ursprungliga data bevaras."
+  },
+  {
+    "key": [
+      "storageUpgrade.readerLimit"
+    ],
+    "source": "This store exceeds the automatic reader limits. Preserve the source and export it from an isolated old-release environment.",
+    "target": "Det här lagret överskrider gränserna för den automatiska läsaren. Bevara källan och exportera den från en isolerad miljö med den äldre versionen."
+  },
+  {
+    "key": [
+      "storageUpgrade.sourceMissing"
+    ],
+    "source": "No directory from the previous version could be tied to this base. If its owner was renamed, move its directory to <current username>/<base name> in the knowledge base directory, then retry.",
+    "target": "Ingen katalog från den tidigare versionen kunde kopplas till den här kunskapsbasen. Om ägarens namn har ändrats flyttar du katalogen till <current username>/<base name> i katalogen för kunskapsbaser och försöker igen."
+  },
+  {
+    "key": [
+      "storageUpgrade.sourceAmbiguous"
+    ],
+    "source": "More than one directory from the previous version could hold this base. Leave only its own directory at <current username>/<base name>, move any other copy out of the knowledge base directory, then retry. Your original data is preserved.",
+    "target": "Mer än en katalog från den tidigare versionen kan innehålla den här kunskapsbasen. Lämna bara dess egen katalog på <current username>/<base name>, flytta övriga kopior utanför katalogen för kunskapsbaser och försök igen. Dina ursprungliga data bevaras."
+  },
+  {
+    "key": [
+      "storageUpgrade.retryScheduled"
+    ],
+    "source": "Retry scheduled. If this base remains blocked, resolve the issue shown above before retrying.",
+    "target": "Ett nytt försök har schemalagts. Om kunskapsbasen fortfarande är blockerad löser du problemet ovan innan du försöker igen."
+  },
+  {
+    "key": [
+      "storageUpgrade.retryFailed"
+    ],
+    "source": "Could not schedule the upgrade. Refresh and try again.",
+    "target": "Det gick inte att schemalägga uppgraderingen. Uppdatera sidan och försök igen."
+  },
+  {
+    "key": [
+      "storageUpgrade.preserved"
+    ],
+    "source": "Your original data is retained. Existing vectors are copied without calling your embedding provider. New bases remain available during the upgrade.",
+    "target": "Dina ursprungliga data bevaras. Befintliga vektorer kopieras utan anrop till din leverantör av inbäddningsmodeller. Nya kunskapsbaser är tillgängliga under uppgraderingen."
+  },
+  {
+    "key": [
+      "storageUpgrade.inventory"
+    ],
+    "source": "Some old storage folders could not be matched safely. An administrator needs to check the storage inventory and upgrade logs.",
+    "target": "Vissa äldre lagringsmappar kunde inte matchas på ett säkert sätt. En administratör behöver kontrollera lagringsinventeringen och uppgraderingsloggarna."
+  },
+  {
+    "key": [
+      "storageUpgrade.inventoryRecovery"
+    ],
+    "source": "These folders may belong to another Langflow database. Restore their original owner and metadata to migrate them, or move them outside the storage directory while keeping a backup. Then retry the storage check.",
+    "target": "Mapparna kan tillhöra en annan Langflow-databas. Återställ deras ursprungliga ägare och metadata för att migrera dem, eller flytta dem utanför lagringskatalogen och behåll en säkerhetskopia. Försök sedan kontrollera lagringen igen."
+  },
+  {
+    "key": [
+      "storageUpgrade.inventoryScanFailed"
+    ],
+    "source": "The last storage check did not finish. Check storage access and the upgrade logs, then retry the storage check.",
+    "target": "Den senaste lagringskontrollen slutfördes inte. Kontrollera åtkomsten till lagringen och uppgraderingsloggarna och försök sedan igen."
+  },
+  {
+    "key": [
+      "errors.signinUnexpected"
+    ],
+    "source": "An error occurred during authentication.",
+    "target": "Ett fel inträffade vid autentiseringen."
+  },
+  {
+    "key": [
+      "auth.upgradeRecoveryHint"
+    ],
+    "source": "If you upgraded from auto-login, an existing account can keep its password even when LANGFLOW_SUPERUSER_PASSWORD is set. Check the server startup log and follow the recovery guide.",
+    "target": "Om du uppgraderade från automatisk inloggning kan ett befintligt konto behålla sitt lösenord även när LANGFLOW_SUPERUSER_PASSWORD är angiven. Kontrollera serverns startlogg och följ återställningsguiden."
+  },
+  {
+    "key": [
+      "settings.dbProviders.sqliteDescription"
+    ],
+    "source": "SQLite stores vectors on disk next to Langflow and is enabled by default. Selecting it here makes it the default provider for new Knowledge Bases.",
+    "target": "SQLite lagrar vektorer på disken bredvid Langflow och är aktiverat som standard. Om du väljer det här blir det standardleverantör för nya kunskapsbaser."
+  },
+  {
+    "key": [
+      "settings.dbProviders.providers.sqlite.description"
+    ],
+    "source": "Local vector storage bundled with Langflow. No additional configuration required.",
+    "target": "Lokal vektorlagring som medföljer Langflow. Ingen ytterligare konfiguration krävs."
+  },
+  {
+    "key": [
+      "sidebar.renameError"
+    ],
+    "source": "An error occurred while renaming your project.",
+    "target": "Ett fel inträffade när projektet skulle byta namn."
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.inProgress"
+    ],
+    "source": "Reload already in progress for {{bundle}}",
+    "target": "Omläsning pågår redan för {{bundle}}"
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.success.noChanges"
+    ],
+    "source": "Reloaded {{bundle}} (no source changes detected)",
+    "target": "{{bundle}} lästes in på nytt (inga källändringar upptäcktes)"
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.success.withChanges"
+    ],
+    "source": "Reloaded {{bundle}} (+{{added}} / -{{removed}} / ~{{changed}} components)",
+    "target": "{{bundle}} lästes in på nytt (+{{added}} / -{{removed}} / ~{{changed}} komponenter)"
+  },
+  {
+    "key": [
+      "settings.migration.description"
+    ],
+    "source": "Move this instance's users, flows, files and knowledge bases to a new Langflow instance, one step at a time. Nothing moves until you say so.",
+    "target": "Flytta den här instansens användare, flöden, filer och kunskapsbaser till en ny Langflow-instans, ett steg i taget. Inget flyttas förrän du ger klartecken."
+  },
+  {
+    "key": [
+      "settings.migration.recordUnreadable"
+    ],
+    "source": "Langflow can't read the migration record at {{path}}. Fix or remove the file, then reload.",
+    "target": "Langflow kan inte läsa migreringsposten på {{path}}. Rätta eller ta bort filen och ladda sedan om."
+  },
+  {
+    "key": [
+      "settings.migration.record.download"
+    ],
+    "source": "Download the migration record (for support)",
+    "target": "Hämta migreringsposten (för support)"
+  },
+  {
+    "key": [
+      "settings.migration.oneWay"
+    ],
+    "source": "The move is one-way. You'll back up this instance before anything is copied. Nothing is deleted from it.",
+    "target": "Flytten går bara åt ett håll. Du säkerhetskopierar den här instansen innan något kopieras. Inget raderas från den."
+  },
+  {
+    "key": [
+      "settings.migration.oneWay.text"
+    ],
+    "source": "Once the new instance starts on your data, your backup is the only way back.",
+    "target": "När den nya instansen har startats med dina data är säkerhetskopian din enda väg tillbaka."
+  },
+  {
+    "key": [
+      "settings.migration.part.move.subtitle"
+    ],
+    "source": "Changes are paused while data is copied. Nothing is deleted here.",
+    "target": "Ändringar pausas medan data kopieras. Inget raderas här."
+  },
+  {
+    "key": [
+      "settings.migration.part.switch.subtitle"
+    ],
+    "source": "You start the new instance with the settings from this page.",
+    "target": "Du startar den nya instansen med inställningarna från den här sidan."
+  },
+  {
+    "key": [
+      "settings.migration.step.check.purpose"
+    ],
+    "source": "Finds problems while they're still easy to fix. Changes nothing.",
+    "target": "Hittar problem medan de fortfarande är lätta att åtgärda. Ändrar ingenting."
+  },
+  {
+    "key": [
+      "settings.migration.step.destinations.purpose"
+    ],
+    "source": "Tell this page where the new instance keeps its data.",
+    "target": "Ange var den nya instansen lagrar sina data."
+  },
+  {
+    "key": [
+      "settings.migration.step.secretKey.purpose"
+    ],
+    "source": "So the new instance can open saved credentials.",
+    "target": "Så att den nya instansen kan öppna sparade autentiseringsuppgifter."
+  },
+  {
+    "key": [
+      "settings.migration.step.pause.purpose"
+    ],
+    "source": "Stops new changes so nothing is lost while data is copied.",
+    "target": "Stoppar nya ändringar så att inget går förlorat medan data kopieras."
+  },
+  {
+    "key": [
+      "settings.migration.step.backup.purpose"
+    ],
+    "source": "Your way back if anything goes wrong.",
+    "target": "Din väg tillbaka om något går fel."
+  },
+  {
+    "key": [
+      "settings.migration.step.copyDatabase.purpose"
+    ],
+    "source": "Copies users, projects, flows and settings.",
+    "target": "Kopierar användare, projekt, flöden och inställningar."
+  },
+  {
+    "key": [
+      "settings.migration.step.copyKnowledgeBases.purpose"
+    ],
+    "source": "Copies the content your flows search.",
+    "target": "Kopierar innehållet som dina flöden söker i."
+  },
+  {
+    "key": [
+      "settings.migration.step.copyFiles.purpose"
+    ],
+    "source": "Copies uploaded files and chat attachments.",
+    "target": "Kopierar uppladdade filer och chattbilagor."
+  },
+  {
+    "key": [
+      "settings.migration.step.start.purpose"
+    ],
+    "source": "Starts the new instance on your data. One-way.",
+    "target": "Startar den nya instansen med dina data. Det går bara åt ett håll."
+  },
+  {
+    "key": [
+      "settings.migration.skip.destinations"
+    ],
+    "source": "Not needed: the new instance uses the same database and storage as this instance.",
+    "target": "Behövs inte: den nya instansen använder samma databas och lagring som den här instansen."
+  },
+  {
+    "key": [
+      "settings.migration.skip.copyDatabase"
+    ],
+    "source": "Not needed: this instance already uses PostgreSQL.",
+    "target": "Behövs inte: den här instansen använder redan PostgreSQL."
+  },
+  {
+    "key": [
+      "settings.migration.skip.copyKnowledgeBases"
+    ],
+    "source": "Not needed: no knowledge bases are stored on this server.",
+    "target": "Behövs inte: inga kunskapsbaser lagras på den här servern."
+  },
+  {
+    "key": [
+      "settings.migration.skip.copyFiles"
+    ],
+    "source": "Not needed: no files are stored on this server.",
+    "target": "Behövs inte: inga filer lagras på den här servern."
+  },
+  {
+    "key": [
+      "settings.migration.check.version.help"
+    ],
+    "source": "Find it in the new instance's image tag or package version, or ask whoever runs it.",
+    "target": "Du hittar den i den nya instansens avbildningstagg eller paketversion, eller så kan du fråga den som driver instansen."
+  },
+  {
+    "key": [
+      "settings.migration.check.version.invalid"
+    ],
+    "source": "Enter a version such as {{version}}.",
+    "target": "Ange en version, till exempel {{version}}."
+  },
+  {
+    "key": [
+      "settings.migration.check.version.older"
+    ],
+    "source": "Older than this instance. Use {{version}} or newer. Preview builds of that version count as older.",
+    "target": "Äldre än den här instansen. Använd {{version}} eller senare. Förhandsversioner av den versionen räknas som äldre."
+  },
+  {
+    "key": [
+      "settings.migration.check.note"
+    ],
+    "source": "Takes a minute or two. People can keep working. Keep this page open until it finishes.",
+    "target": "Det tar en minut eller två. Alla kan fortsätta arbeta. Håll sidan öppen tills kontrollen är klar."
+  },
+  {
+    "key": [
+      "settings.migration.check.busy"
+    ],
+    "source": "{{user}} is already running the check. This page updates when it finishes.",
+    "target": "{{user}} kör redan kontrollen. Sidan uppdateras när den är klar."
+  },
+  {
+    "key": [
+      "settings.migration.check.blocking"
+    ],
+    "source": "Problems that stop the move: {{count}}",
+    "target": "Problem som stoppar flytten: {{count}}"
+  },
+  {
+    "key": [
+      "settings.migration.check.lastRun"
+    ],
+    "source": "Checked {{time}} by {{user}} against Langflow {{version}}.",
+    "target": "Kontrollerad {{time}} av {{user}} mot Langflow {{version}}."
+  },
+  {
+    "key": [
+      "settings.migration.check.doneSummary"
+    ],
+    "source": "Checked {{time}}. Nothing stops the move.",
+    "target": "Kontrollerad {{time}}. Inget stoppar flytten."
+  },
+  {
+    "key": [
+      "settings.migration.check.stopped"
+    ],
+    "source": "The check stopped before it finished. Run it again.",
+    "target": "Kontrollen avbröts innan den blev klar. Kör den igen."
+  },
+  {
+    "key": [
+      "settings.migration.check.notRun"
+    ],
+    "source": "The other checks run once Database version passes.",
+    "target": "De andra kontrollerna körs när databaskontrollen för versionen har godkänts."
+  },
+  {
+    "key": [
+      "settings.migration.check.lapsed"
+    ],
+    "source": "Changed since {{user}} accepted it. Review it again.",
+    "target": "Ändrad sedan {{user}} godkände den. Granska den igen."
+  },
+  {
+    "key": [
+      "settings.migration.check.changed"
+    ],
+    "source": "This finding changed. Review it again.",
+    "target": "Det här fyndet har ändrats. Granska det igen."
+  },
+  {
+    "key": [
+      "settings.migration.check.saveFailed"
+    ],
+    "source": "Couldn't save your choice. Try again.",
+    "target": "Det gick inte att spara ditt val. Försök igen."
+  },
+  {
+    "key": [
+      "settings.migration.group.decideHint"
+    ],
+    "source": "You can move without these, but something will be missing.",
+    "target": "Du kan flytta utan dessa, men något kommer att saknas."
+  },
+  {
+    "key": [
+      "settings.migration.check.version.body"
+    ],
+    "source": "The new instance runs an older Langflow than this instance and can't open its data. Enter a newer version above.",
+    "target": "Den nya instansen kör en äldre Langflow-version och kan inte öppna dessa data. Ange en nyare version ovan."
+  },
+  {
+    "key": [
+      "settings.migration.check.schema.body"
+    ],
+    "source": "The check couldn't read this instance's database, so the other checks didn't run. Details says why. If another Langflow version last updated it, restart this instance, then run the check again.",
+    "target": "Kontrollen kunde inte läsa den här instansens databas, så de andra kontrollerna kördes inte. Under Detaljer står varför. Om en annan Langflow-version senast uppdaterade den startar du om den här instansen och kör kontrollen igen."
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.body"
+    ],
+    "source": "This instance signs people in automatically, so nobody may know this account's password. The new instance asks for it once automatic sign-in is off. Set a password for it before you pause changes, and give the new instance the same one in LANGFLOW_SUPERUSER_PASSWORD. This row stays while automatic sign-in is on, and it doesn't stop the move.",
+    "target": "Den här instansen loggar in personer automatiskt, så ingen kanske känner till kontots lösenord. Den nya instansen frågar efter det när automatisk inloggning är avstängd. Ange ett lösenord innan du pausar ändringar och ange samma lösenord i LANGFLOW_SUPERUSER_PASSWORD på den nya instansen. Raden visas medan automatisk inloggning är på och stoppar inte flytten."
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.accept"
+    ],
+    "source": "Accept. The new instance keeps it as its admin.",
+    "target": "Godkänn. Den nya instansen behåller kontot som administratör."
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.refused"
+    ],
+    "source": "Sign-in refuses 'langflow' and passwords that start or end with a space. Choose another.",
+    "target": "Inloggningen godkänner varken ”langflow” eller lösenord som börjar eller slutar med blanksteg. Välj ett annat lösenord."
+  },
+  {
+    "key": [
+      "settings.migration.check.embeddingModels.body"
+    ],
+    "source": "Some knowledge bases don't record which model built them. Search on the new instance may use a different model. If results look wrong there, rebuild them.",
+    "target": "Vissa kunskapsbaser har inte information om vilken modell som byggde dem. Sökningen på den nya instansen kan använda en annan modell. Bygg om dem om resultaten ser fel ut där."
+  },
+  {
+    "key": [
+      "settings.migration.check.roleAssignments.body"
+    ],
+    "source": "Roles move with your data. The new instance ignores them until you turn them on after it starts.",
+    "target": "Roller flyttas med dina data. Den nya instansen ignorerar dem tills du aktiverar dem efter starten."
+  },
+  {
+    "key": [
+      "settings.migration.check.credentials.body"
+    ],
+    "source": "Some saved credentials don't open with this instance's secret key, so they're already unreadable here. Details lists each one that doesn't open. If every one fails, restart this instance with its original secret key.",
+    "target": "Vissa sparade autentiseringsuppgifter kan inte öppnas med den här instansens hemliga nyckel och är därför redan oläsbara här. Under Detaljer listas varje uppgift som inte kan öppnas. Om alla misslyckas startar du om instansen med dess ursprungliga hemliga nyckel."
+  },
+  {
+    "key": [
+      "settings.migration.check.files.body"
+    ],
+    "source": "Some files are listed, but their content isn't in storage. Restore them, or accept moving without them.",
+    "target": "Vissa filer finns med i listan men deras innehåll saknas i lagringen. Återställ dem eller godkänn att de lämnas kvar vid flytten."
+  },
+  {
+    "key": [
+      "settings.migration.check.files.accept"
+    ],
+    "source": "Accept. These files stay missing on the new instance.",
+    "target": "Godkänn. Filerna kommer att saknas på den nya instansen."
+  },
+  {
+    "key": [
+      "settings.migration.check.knowledgeBaseStorage.body"
+    ],
+    "source": "Some knowledge bases haven't finished the storage upgrade this Langflow version needs, or are still being deleted, so they can't be copied yet. Details lists each one and says how to finish it. For an upgrade, restart this instance with a single worker, wait until it's ready, then run the check again.",
+    "target": "Vissa kunskapsbaser har inte slutfört lagringsuppgraderingen som den här Langflow-versionen kräver, eller håller fortfarande på att raderas. De kan därför inte kopieras än. Under Detaljer listas varje bas och hur du slutför åtgärden. Vid uppgradering startar du om instansen med en enda arbetare, väntar tills den är klar och kör kontrollen igen."
+  },
+  {
+    "key": [
+      "settings.migration.check.knowledgeBases.body"
+    ],
+    "source": "Some knowledge bases use a store this instance can't reach, so their content can't be copied. Fix the connection, or accept leaving them behind.",
+    "target": "Vissa kunskapsbaser använder ett lager som den här instansen inte når, så innehållet kan inte kopieras. Rätta anslutningen eller godkänn att de lämnas kvar."
+  },
+  {
+    "key": [
+      "settings.migration.check.knowledgeBases.accept"
+    ],
+    "source": "Accept. They're listed on the new instance but won't work.",
+    "target": "Godkänn. De listas på den nya instansen men fungerar inte."
+  },
+  {
+    "key": [
+      "settings.migration.check.vectorCounts.body"
+    ],
+    "source": "Some knowledge bases hold a different amount of content than Langflow recorded. If content is being added, wait and check again. Otherwise, rebuild them or accept leaving them behind.",
+    "target": "Vissa kunskapsbaser innehåller en annan mängd innehåll än Langflow har registrerat. Om innehåll håller på att läggas till väntar du och kontrollerar igen. Bygg annars om dem eller godkänn att de lämnas kvar."
+  },
+  {
+    "key": [
+      "settings.migration.check.memoryBases.body"
+    ],
+    "source": "Some agent memories record messages their knowledge base doesn't hold, so agents already miss them. Restore that knowledge base, then run the check again.",
+    "target": "Vissa agentminnen har registrerat meddelanden som deras kunskapsbas saknar, så agenterna saknar dem redan. Återställ kunskapsbasen och kör sedan kontrollen igen."
+  },
+  {
+    "key": [
+      "settings.migration.check.authorization.body"
+    ],
+    "source": "Some role assignments point at a missing role, or were never applied. Fix or remove them, then run the check again.",
+    "target": "Vissa rolltilldelningar pekar på en roll som saknas eller har aldrig tillämpats. Rätta eller ta bort dem och kör sedan kontrollen igen."
+  },
+  {
+    "key": [
+      "settings.migration.dest.body"
+    ],
+    "source": "The new instance keeps data in its own database and storage. Tell this page where, and it tests each one. Nothing is copied yet.",
+    "target": "Den nya instansen lagrar data i sin egen databas och lagring. Ange var de finns så testar sidan båda. Inget har kopierats än."
+  },
+  {
+    "key": [
+      "settings.migration.dest.db.help"
+    ],
+    "source": "A new, empty PostgreSQL database, written as postgresql://<user>:<password>@<host>:5432/<name>.",
+    "target": "En ny, tom PostgreSQL-databas, angiven som postgresql://<user>:<password>@<host>:5432/<name>."
+  },
+  {
+    "key": [
+      "settings.migration.dest.db.shared"
+    ],
+    "source": "The new instance will use this instance's database ({{location}}). Make sure the new instance can reach that address.",
+    "target": "Den nya instansen använder den här instansens databas ({{location}}). Kontrollera att den nya instansen kan nå adressen."
+  },
+  {
+    "key": [
+      "settings.migration.dest.kb.pgvector"
+    ],
+    "source": "Knowledge bases are copied into the new instance's database, which needs the pgvector extension.",
+    "target": "Kunskapsbaserna kopieras till den nya instansens databas, som behöver tillägget pgvector."
+  },
+  {
+    "key": [
+      "settings.migration.dest.kb.pgvectorOwn"
+    ],
+    "source": "This instance already uses PostgreSQL. Its knowledge bases are copied to the store this server reads them from, the one PGVECTOR_CONNECTION_STRING names. That database needs the pgvector extension.",
+    "target": "Den här instansen använder redan PostgreSQL. Dess kunskapsbaser kopieras till lagret som servern läser från, det som anges i PGVECTOR_CONNECTION_STRING. Databasen behöver tillägget pgvector."
+  },
+  {
+    "key": [
+      "settings.migration.dest.memoryNote"
+    ],
+    "source": "Passwords and keys stay in the memory of the Langflow worker that saves them. If Langflow restarts, you'll enter them again. Run Langflow with one worker during the move, or another worker won't have them.",
+    "target": "Lösenord och nycklar stannar i minnet hos den Langflow-arbetare som sparar dem. Om Langflow startas om måste du ange dem igen. Kör Langflow med en enda arbetare under flytten, annars saknar en annan arbetare dem."
+  },
+  {
+    "key": [
+      "settings.migration.dest.enterAgain"
+    ],
+    "source": "Langflow keeps passwords and keys only in memory and no longer has them. If Langflow runs more than one worker, restart it with one worker. Then enter them again.",
+    "target": "Langflow lagrar lösenord och nycklar bara i minnet och har dem inte längre. Om Langflow kör flera arbetare startar du om med en enda. Ange dem sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.probe.dbNotEmpty"
+    ],
+    "source": "This database isn't empty. Use a new, empty database.",
+    "target": "Databasen är inte tom. Använd en ny, tom databas."
+  },
+  {
+    "key": [
+      "settings.migration.probe.pgvector"
+    ],
+    "source": "The database needs the pgvector extension. Ask your database admin to turn it on.",
+    "target": "Databasen behöver tillägget pgvector. Be databasadministratören aktivera det."
+  },
+  {
+    "key": [
+      "settings.migration.probe.pgvectorPackage"
+    ],
+    "source": "This Langflow server doesn't have the pgvector package. Install it, restart Langflow, then test again.",
+    "target": "Den här Langflow-servern saknar pgvector-paketet. Installera det, starta om Langflow och testa igen."
+  },
+  {
+    "key": [
+      "settings.migration.probe.pgvectorEnv"
+    ],
+    "source": "Set PGVECTOR_CONNECTION_STRING on this server to that database and restart Langflow, then test again.",
+    "target": "Ange den databasens anslutningssträng i PGVECTOR_CONNECTION_STRING på servern, starta om Langflow och testa igen."
+  },
+  {
+    "key": [
+      "settings.migration.probe.noCreate"
+    ],
+    "source": "The database user can't create tables. Ask your database admin to allow it.",
+    "target": "Databasanvändaren kan inte skapa tabeller. Be databasadministratören att ge användaren den behörigheten."
+  },
+  {
+    "key": [
+      "settings.migration.probe.bucketUnreachable"
+    ],
+    "source": "Can't reach this bucket. Check the endpoint.",
+    "target": "Det går inte att nå den här lagringsbucketen. Kontrollera slutpunkten."
+  },
+  {
+    "key": [
+      "settings.migration.probe.denied"
+    ],
+    "source": "Access denied. Check the keys and the bucket's permissions.",
+    "target": "Åtkomst nekad. Kontrollera nycklarna och lagringsbucketens behörigheter."
+  },
+  {
+    "key": [
+      "settings.migration.key.warning"
+    ],
+    "source": "Do this before '{{step}}'. If the new instance starts without this key, it makes a new one, and every saved credential stops working without any error.",
+    "target": "Gör detta före ”{{step}}”. Om den nya instansen startar utan nyckeln skapar den en ny, och alla sparade autentiseringsuppgifter slutar fungera utan felmeddelande."
+  },
+  {
+    "key": [
+      "settings.migration.key.whereFile"
+    ],
+    "source": "This instance's secret key is in the file {{path}} on this server.",
+    "target": "Den här instansens hemliga nyckel finns i filen {{path}} på servern."
+  },
+  {
+    "key": [
+      "settings.migration.key.whereEnv"
+    ],
+    "source": "This instance's secret key is set in its LANGFLOW_SECRET_KEY environment variable.",
+    "target": "Den här instansens hemliga nyckel anges i miljövariabeln LANGFLOW_SECRET_KEY."
+  },
+  {
+    "key": [
+      "settings.migration.key.set"
+    ],
+    "source": "Set the same key as LANGFLOW_SECRET_KEY on the new instance. Don't paste the key into this page, a chat or a ticket.",
+    "target": "Ange samma nyckel som LANGFLOW_SECRET_KEY på den nya instansen. Klistra inte in nyckeln på den här sidan, i en chatt eller i ett ärende."
+  },
+  {
+    "key": [
+      "settings.migration.key.macNote"
+    ],
+    "source": "On macOS, use shasum -a 256 in place of sha256sum.",
+    "target": "Använd shasum -a 256 i stället för sha256sum på macOS."
+  },
+  {
+    "key": [
+      "settings.migration.key.mismatch"
+    ],
+    "source": "This doesn't match this instance's key. Paste all 12 characters as printed. If it still doesn't match, the new instance has a different or empty key.",
+    "target": "Det här matchar inte instansens nyckel. Klistra in alla 12 tecken som de visas. Om de fortfarande inte matchar har den nya instansen en annan eller tom nyckel."
+  },
+  {
+    "key": [
+      "settings.migration.pause.body"
+    ],
+    "source": "While changes are paused, people can still sign in and look at their work. They can't run flows, edit, upload or sign up. Scheduled runs wait until changes are back on.",
+    "target": "Medan ändringar är pausade kan användare fortfarande logga in och titta på sitt arbete. De kan inte köra flöden, redigera, ladda upp eller registrera sig. Schemalagda körningar väntar tills ändringar tillåts igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.confirmBody"
+    ],
+    "source": "Tell people first. This pauses this instance only: stop any other instance or replica that uses the same database. Changes stay paused until the move is done or you turn them back on.",
+    "target": "Meddela användarna först. Detta pausar bara den här instansen. Stoppa andra instanser eller repliker som använder samma databas. Ändringar förblir pausade tills flytten är klar eller du aktiverar dem igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.jobs"
+    ],
+    "source": "Still running: {{count}}. Wait for each one to finish, or cancel it. Then check again.",
+    "target": "Körs fortfarande: {{count}}. Vänta tills var och en är klar eller avbryt den. Kontrollera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.waitingNote"
+    ],
+    "source": "A person hasn't answered this run yet. Cancel it only if the answer is no longer needed.",
+    "target": "En person har ännu inte svarat på den här körningen. Avbryt den bara om svaret inte längre behövs."
+  },
+  {
+    "key": [
+      "settings.migration.pause.cancelFailed"
+    ],
+    "source": "Couldn't cancel it. Ask its owner to cancel it, or wait for it to finish.",
+    "target": "Det gick inte att avbryta den. Be ägaren avbryta den eller vänta tills den är klar."
+  },
+  {
+    "key": [
+      "settings.migration.pause.noCancel"
+    ],
+    "source": "You can't cancel this one from here. Ask its owner, or wait for it to finish.",
+    "target": "Du kan inte avbryta den här körningen härifrån. Fråga ägaren eller vänta tills den är klar."
+  },
+  {
+    "key": [
+      "settings.migration.pause.listeners"
+    ],
+    "source": "Trigger listeners still running: {{count}}. Stop each langflow listeners process, then check again.",
+    "target": "Utlösarlyssnare körs fortfarande: {{count}}. Stoppa varje langflow listeners-process och kontrollera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.changes"
+    ],
+    "source": "Changes still under way: {{count}}. Wait for each one to finish, or ask whoever started it to stop. Then check again.",
+    "target": "Ändringar pågår fortfarande: {{count}}. Vänta tills var och en är klar eller be den som startade den att stoppa den. Kontrollera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.elsewhere"
+    ],
+    "source": "Another worker process of this server is still handling a change. This page can't see which one. Wait a moment, then check again.",
+    "target": "En annan arbetarprocess på servern hanterar fortfarande en ändring. Den här sidan kan inte se vilken. Vänta en stund och kontrollera igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.requestsActive"
+    ],
+    "source": "What was still under way has just finished. Check again.",
+    "target": "Det som pågick har just slutförts. Kontrollera igen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.rechecking"
+    ],
+    "source": "Changes are paused. Running the check again…",
+    "target": "Ändringar är pausade. Kör kontrollen igen…"
+  },
+  {
+    "key": [
+      "settings.migration.pause.recheckIdle"
+    ],
+    "source": "Changes are paused. The check has to pass again before you continue.",
+    "target": "Ändringar är pausade. Kontrollen måste godkännas igen innan du fortsätter."
+  },
+  {
+    "key": [
+      "settings.migration.pause.recheckFailed"
+    ],
+    "source": "Something changed before the pause. Review '{{step}}'.",
+    "target": "Något ändrades före pausen. Granska ”{{step}}”."
+  },
+  {
+    "key": [
+      "settings.migration.pause.banner"
+    ],
+    "source": "Changes are paused on this instance.",
+    "target": "Ändringar är pausade på den här instansen."
+  },
+  {
+    "key": [
+      "settings.migration.pause.bannerWaiting"
+    ],
+    "source": "Changes are refused. A pause was asked for and has not begun.",
+    "target": "Ändringar nekas. En paus har begärts men har ännu inte inletts."
+  },
+  {
+    "key": [
+      "settings.migration.pause.notice"
+    ],
+    "source": "Changes are paused on this instance while it moves to a new one. You can look at your work, but changes you make now are not saved.",
+    "target": "Ändringar är pausade på den här instansen medan den flyttas till en ny. Du kan visa ditt arbete, men ändringar du gör nu sparas inte."
+  },
+  {
+    "key": [
+      "settings.migration.pause.ended"
+    ],
+    "source": "The pause did not begin. Changes were turned back on, or another request for the same pause was refused, while this one waited.",
+    "target": "Pausen inleddes inte. Ändringar aktiverades igen, eller så nekades en annan begäran om samma paus medan den här väntade."
+  },
+  {
+    "key": [
+      "settings.migration.resume.confirmBody"
+    ],
+    "source": "People can work again. The backup and any copies made so far become out of date, so you'll pause and make them again before you move.",
+    "target": "Användarna kan arbeta igen. Säkerhetskopian och alla kopior som hittills gjorts blir inaktuella, så du måste pausa och skapa dem på nytt före flytten."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.none"
+    ],
+    "source": "Nothing has changed on this instance. You can leave this page at any time.",
+    "target": "Inget har ändrats på den här instansen. Du kan lämna sidan när som helst."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.paused"
+    ],
+    "source": "Turn changes back on. Nothing is lost here. The backup and any copies made so far become out of date.",
+    "target": "Tillåt ändringar igen. Inget går förlorat här. Säkerhetskopian och alla kopior som hittills gjorts blir inaktuella."
+  },
+  {
+    "key": [
+      "settings.migration.backup.body"
+    ],
+    "source": "Save a copy of everything that moves, somewhere off this server.",
+    "target": "Spara en kopia av allt som ska flyttas någonstans utanför den här servern."
+  },
+  {
+    "key": [
+      "settings.migration.backup.dbNote"
+    ],
+    "source": "This file is the database only. Langflow makes a consistent copy, so keep this one and not the database file on disk.",
+    "target": "Den här filen innehåller bara databasen. Langflow skapar en konsistent kopia, så behåll den här och inte databasfilen på disken."
+  },
+  {
+    "key": [
+      "settings.migration.backup.failed"
+    ],
+    "source": "The download didn't finish. Try again.",
+    "target": "Hämtningen slutfördes inte. Försök igen."
+  },
+  {
+    "key": [
+      "settings.migration.backup.pgIntro"
+    ],
+    "source": "First stop any other instance or replica that uses this database. The pause covers this instance only. Then back up the database with your usual PostgreSQL tools, for example:",
+    "target": "Stoppa först alla andra instanser eller repliker som använder databasen. Pausen gäller bara den här instansen. Säkerhetskopiera sedan databasen med dina vanliga PostgreSQL-verktyg, till exempel:"
+  },
+  {
+    "key": [
+      "settings.migration.backup.folderHint"
+    ],
+    "source": "The database copy doesn't hold these folders. Copy each one yourself, somewhere off this server.",
+    "target": "Databaskopian innehåller inte de här mapparna. Kopiera var och en själv till en plats utanför servern."
+  },
+  {
+    "key": [
+      "settings.migration.backup.location.help"
+    ],
+    "source": "Required. Say where you put the backup so it can be found again, for example a bucket and folder, or the name of another machine. Langflow doesn't check it.",
+    "target": "Obligatoriskt. Ange var du sparade säkerhetskopian så att den går att hitta igen, till exempel en lagringsbucket och mapp eller namnet på en annan dator. Langflow kontrollerar inte uppgiften."
+  },
+  {
+    "key": [
+      "settings.migration.copy.stale"
+    ],
+    "source": "This copy is out of date, so it no longer counts. Copy again.",
+    "target": "Den här kopian är inaktuell och räknas inte längre. Kopiera igen."
+  },
+  {
+    "key": [
+      "settings.migration.copy.newDatabase"
+    ],
+    "source": "To copy the database again, save a new, empty database in '{{step}}' first.",
+    "target": "För att kopiera databasen igen måste du först spara en ny, tom databas i ”{{step}}”."
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.body"
+    ],
+    "source": "Copies every table in one go. If anything fails, nothing is kept and you can copy again.",
+    "target": "Kopierar alla tabeller på en gång. Om något misslyckas sparas inget och du kan kopiera igen."
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.stopBody"
+    ],
+    "source": "Nothing from a stopped copy is kept.",
+    "target": "Inget från en avbruten kopiering sparas."
+  },
+  {
+    "key": [
+      "settings.migration.error.interrupted"
+    ],
+    "source": "Stopped before it finished. Run it again.",
+    "target": "Stoppades innan det blev klart. Kör igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.crashed"
+    ],
+    "source": "The step stopped with an error. Run it again. If it happens again, download the migration record.",
+    "target": "Steget stoppades med ett fel. Kör det igen. Om det händer igen hämtar du migreringsposten."
+  },
+  {
+    "key": [
+      "settings.migration.error.runningElsewhere"
+    ],
+    "source": "Another step is running. Wait for it to finish.",
+    "target": "Ett annat steg körs. Vänta tills det är klart."
+  },
+  {
+    "key": [
+      "settings.migration.error.destinationChanged"
+    ],
+    "source": "The destination changed after this copy was made. Copy again.",
+    "target": "Destinationen ändrades efter att kopian skapades. Kopiera igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.enterAgain"
+    ],
+    "source": "Langflow no longer holds the passwords and keys of the new instance. If it runs more than one worker, restart it with one worker. Then enter them again in '{{step}}'.",
+    "target": "Langflow har inte längre den nya instansens lösenord och nycklar. Om den kör flera arbetare startar du om den med en enda. Ange dem sedan igen i ”{{step}}”."
+  },
+  {
+    "key": [
+      "settings.migration.error.targetUnreachable"
+    ],
+    "source": "Can't reach the new instance's database. Check '{{step}}', then try again.",
+    "target": "Det går inte att nå den nya instansens databas. Kontrollera ”{{step}}” och försök sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.dbTargetNotEmpty"
+    ],
+    "source": "The new instance's database isn't empty. Use a new, empty database, change it in '{{step}}', then copy again.",
+    "target": "Den nya instansens databas är inte tom. Använd en ny, tom databas, ändra den i ”{{step}}” och kopiera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.dbCountMismatch"
+    ],
+    "source": "The new instance's database holds an earlier copy that no longer matches this instance. Copying into it again can't fix that. Save a new, empty database in '{{step}}', then copy again.",
+    "target": "Den nya instansens databas innehåller en tidigare kopia som inte längre matchar den här instansen. Att kopiera till den igen löser inte problemet. Spara en ny, tom databas i ”{{step}}” och kopiera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.orphansNoRule"
+    ],
+    "source": "Some rows point at deleted items and can't be left out safely. Download the migration record and contact support.",
+    "target": "Vissa rader pekar på borttagna objekt och kan inte utelämnas på ett säkert sätt. Hämta migreringsposten och kontakta supporten."
+  },
+  {
+    "key": [
+      "settings.migration.error.valueRejected"
+    ],
+    "source": "Some values can't be stored in PostgreSQL. Download the migration record and contact support.",
+    "target": "Vissa värden kan inte lagras i PostgreSQL. Hämta migreringsposten och kontakta supporten."
+  },
+  {
+    "key": [
+      "settings.migration.copy.body"
+    ],
+    "source": "A test run says what would be copied and copies nothing. Copying again skips what is already there.",
+    "target": "En testkörning visar vad som skulle kopieras utan att kopiera något. Vid ny kopiering hoppas det som redan finns över."
+  },
+  {
+    "key": [
+      "settings.migration.copy.stopBody"
+    ],
+    "source": "What was copied so far stays where it is. Copy again to finish.",
+    "target": "Det som hittills kopierats finns kvar. Kopiera igen för att slutföra."
+  },
+  {
+    "key": [
+      "settings.migration.copy.counts"
+    ],
+    "source": "Copied: {{copied}}. Already copied: {{skipped}}. Not copied: {{failed}}.",
+    "target": "Kopierade: {{copied}}. Redan kopierade: {{skipped}}. Inte kopierade: {{failed}}."
+  },
+  {
+    "key": [
+      "settings.migration.copy.testCounts"
+    ],
+    "source": "Test run: nothing was copied. To copy: {{copied}}. Already copied: {{skipped}}. Can't be copied: {{failed}}.",
+    "target": "Testkörning: inget kopierades. Ska kopieras: {{copied}}. Redan kopierade: {{skipped}}. Kan inte kopieras: {{failed}}."
+  },
+  {
+    "key": [
+      "settings.migration.copy.attention"
+    ],
+    "source": "Some were not copied. Each one below says why.",
+    "target": "Vissa kopierades inte. Varje post nedan anger varför."
+  },
+  {
+    "key": [
+      "settings.migration.copy.attentionMore"
+    ],
+    "source": "Showing the first {{shown}} of {{count}}.",
+    "target": "Visar de första {{shown}} av {{count}}."
+  },
+  {
+    "key": [
+      "settings.migration.kb.postgresNote"
+    ],
+    "source": "This instance uses PostgreSQL, so it switches to the new store too. Restoring the backup undoes it.",
+    "target": "Den här instansen använder PostgreSQL och byter därför också till det nya lagret. Återställ från säkerhetskopian för att ångra det."
+  },
+  {
+    "key": [
+      "settings.migration.kb.postgresEnv"
+    ],
+    "source": "This instance already uses PostgreSQL, so its knowledge bases are copied to the store this server reads them from. Set PGVECTOR_CONNECTION_STRING on this server to that database and restart Langflow, then copy again.",
+    "target": "Den här instansen använder redan PostgreSQL, så dess kunskapsbaser kopieras till lagret som servern läser från. Ange databasen i PGVECTOR_CONNECTION_STRING på servern, starta om Langflow och kopiera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.kb.ranking.body"
+    ],
+    "source": "The new instance ranks search results a different way for this one.",
+    "target": "Den nya instansen rangordnar sökresultaten för den här basen på ett annat sätt."
+  },
+  {
+    "key": [
+      "settings.migration.files.progress"
+    ],
+    "source": "Files: {{done}} of {{total}}. Copied so far: {{bytes}}.",
+    "target": "Filer: {{done}} av {{total}}. Kopierat hittills: {{bytes}}."
+  },
+  {
+    "key": [
+      "settings.migration.files.conflict"
+    ],
+    "source": "The bucket already holds a different file with this name. Nothing is overwritten.",
+    "target": "Lagringsbucketen innehåller redan en annan fil med det här namnet. Ingenting skrivs över."
+  },
+  {
+    "key": [
+      "settings.migration.files.badName"
+    ],
+    "source": "This file's stored name has a backslash or \"..\" in it, which Langflow's file storage refuses, so it can't be copied.",
+    "target": "Filens lagrade namn innehåller ett omvänt snedstreck eller ”..”, vilket Langflows fillagring inte tillåter. Filen kan därför inte kopieras."
+  },
+  {
+    "key": [
+      "settings.migration.files.noFile"
+    ],
+    "source": "Nothing is stored for this name, so there is nothing to copy. It will show as missing.",
+    "target": "Inget finns lagrat för det här namnet, så det finns inget att kopiera. Det visas som saknat."
+  },
+  {
+    "key": [
+      "settings.migration.error.bucket"
+    ],
+    "source": "Can't write to the bucket. Check '{{step}}', then try again.",
+    "target": "Det går inte att skriva till lagringsbucketen. Kontrollera ”{{step}}” och försök sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbShort"
+    ],
+    "source": "It holds less content than recorded.",
+    "target": "Den innehåller mindre än vad som registrerats."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbTargetMore"
+    ],
+    "source": "The new instance already holds more content for it.",
+    "target": "Den nya instansen innehåller redan mer innehåll för den."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbChanged"
+    ],
+    "source": "It changed while copying. Copy again.",
+    "target": "Den ändrades under kopieringen. Kopiera igen."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbBackend"
+    ],
+    "source": "It uses a store this version can't open.",
+    "target": "Den använder ett lager som den här versionen inte kan öppna."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbUpgrade"
+    ],
+    "source": "This version can't read its storage as it is now. Details says why.",
+    "target": "Den här versionen kan inte läsa lagringen i dess nuvarande skick. Under Detaljer står varför."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbUnreadable"
+    ],
+    "source": "This instance can't read its store. Details says why.",
+    "target": "Den här instansen kan inte läsa dess lager. Under Detaljer står varför."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbDetached"
+    ],
+    "source": "This instance no longer serves it, so there is nothing to copy.",
+    "target": "Den här instansen tillhandahåller den inte längre, så det finns inget att kopiera."
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.orphans.body"
+    ],
+    "source": "They point at items deleted earlier, like messages from a deleted flow.",
+    "target": "De pekar på objekt som raderats tidigare, till exempel meddelanden från ett raderat flöde."
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.orphans.row"
+    ],
+    "source": "Rows in {{table}} that point at deleted rows of {{parent}}: {{rows}}",
+    "target": "Rader i {{table}} som pekar på raderade rader i {{parent}}: {{rows}}"
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.orphans.rowCleared"
+    ],
+    "source": "Rows in {{table}} that point at deleted rows of {{parent}}: {{rows}}. They are copied with {{column}} cleared.",
+    "target": "Rader i {{table}} som pekar på raderade rader i {{parent}}: {{rows}}. De kopieras med {{column}} tömd."
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.orphans.accept"
+    ],
+    "source": "Leave out or unlink these rows and copy the rest",
+    "target": "Utelämna eller koppla loss dessa rader och kopiera resten"
+  },
+  {
+    "key": [
+      "settings.migration.kb.ranking.accept"
+    ],
+    "source": "Accept the new ranking for every knowledge base listed with it. Search order may change. Tell the owners.",
+    "target": "Godkänn den nya rangordningen för alla kunskapsbaser som listas med den. Sökresultatens ordning kan ändras. Informera ägarna."
+  },
+  {
+    "key": [
+      "settings.migration.copy.acceptNote"
+    ],
+    "source": "Accepting a finding in '{{step}}' lets the move go on. This copy names each one it left, so each is accepted here, for this copy only.",
+    "target": "Om du godkänner ett fynd i ”{{step}}” kan flytten fortsätta. Den här kopian anger varje utelämnad post, så var och en godkänns här och bara för den här kopian."
+  },
+  {
+    "key": [
+      "settings.migration.copy.reportChanged"
+    ],
+    "source": "This copy was made again in the meantime, so your choice was not recorded. The list now shows what the new copy left.",
+    "target": "Kopian skapades på nytt under tiden, så ditt val registrerades inte. Listan visar nu vad den nya kopian utelämnade."
+  },
+  {
+    "key": [
+      "settings.migration.copy.tooManyToAccept"
+    ],
+    "source": "More were not copied than this list holds, so they can't be accepted one by one.",
+    "target": "Mer utelämnades än vad listan rymmer, så posterna kan inte godkännas en i taget."
+  },
+  {
+    "key": [
+      "settings.migration.need.database"
+    ],
+    "source": "An empty PostgreSQL database for the new instance.",
+    "target": "En tom PostgreSQL-databas för den nya instansen."
+  },
+  {
+    "key": [
+      "settings.migration.need.vectors"
+    ],
+    "source": "PostgreSQL with the pgvector extension, for knowledge bases.",
+    "target": "PostgreSQL med tillägget pgvector för kunskapsbaserna."
+  },
+  {
+    "key": [
+      "settings.migration.need.bucket"
+    ],
+    "source": "An S3 bucket and its access keys, for files.",
+    "target": "En S3-bucket och dess åtkomstnycklar för filerna."
+  },
+  {
+    "key": [
+      "settings.migration.need.access"
+    ],
+    "source": "Access to where the new instance runs, or someone who has it.",
+    "target": "Åtkomst till platsen där den nya instansen körs, eller någon som har sådan åtkomst."
+  },
+  {
+    "key": [
+      "settings.migration.need.backup"
+    ],
+    "source": "A place off this server to keep the backup.",
+    "target": "En plats utanför servern för säkerhetskopian."
+  },
+  {
+    "key": [
+      "settings.migration.need.window"
+    ],
+    "source": "A time when people can pause their changes.",
+    "target": "En tidpunkt då användarna kan pausa sina ändringar."
+  },
+  {
+    "key": [
+      "settings.migration.need.alone"
+    ],
+    "source": "No other Langflow instance or replica on this instance's database. The pause covers this instance only.",
+    "target": "Inga andra Langflow-instanser eller repliker får använda den här instansens databas. Pausen gäller bara den här instansen."
+  },
+  {
+    "key": [
+      "settings.migration.need.oneWorker"
+    ],
+    "source": "Langflow running with one worker. The passwords and keys you enter stay in that worker's memory.",
+    "target": "Langflow med en enda arbetare. Lösenorden och nycklarna du anger stannar i den arbetarens minne."
+  },
+  {
+    "key": [
+      "settings.migration.start.body"
+    ],
+    "source": "You start the new instance yourself, with the settings this step shows. Once it runs on this data, going back means stopping it and losing what changed on it.",
+    "target": "Du startar själv den nya instansen med inställningarna som visas i det här steget. När den körs med dessa data kräver en återgång att du stoppar den och förlorar det som ändrats där."
+  },
+  {
+    "key": [
+      "settings.migration.gate.bodySqlite"
+    ],
+    "source": "The new instance takes over the copied data. This instance keeps its own database, but changes made on the new instance won't come back here.",
+    "target": "Den nya instansen tar över de kopierade data. Den här instansen behåller sin egen databas, men ändringar på den nya instansen förs inte tillbaka hit."
+  },
+  {
+    "key": [
+      "settings.migration.gate.bodyPostgres"
+    ],
+    "source": "The new instance updates this instance's database to its version. This instance may not open it afterwards. Your backup is the only way back.",
+    "target": "Den nya instansen uppdaterar den här instansens databas till sin version. Den här instansen kanske inte kan öppna den efteråt. Säkerhetskopian är din enda väg tillbaka."
+  },
+  {
+    "key": [
+      "settings.migration.gate.factPaused"
+    ],
+    "source": "Changes paused on this instance since {{time}}",
+    "target": "Ändringar pausade på den här instansen sedan {{time}}"
+  },
+  {
+    "key": [
+      "settings.migration.gate.factKey"
+    ],
+    "source": "Secret key verified on the new instance",
+    "target": "Hemlig nyckel verifierad på den nya instansen"
+  },
+  {
+    "key": [
+      "settings.migration.start.settingsIntro"
+    ],
+    "source": "Start the new instance with these settings:",
+    "target": "Starta den nya instansen med dessa inställningar:"
+  },
+  {
+    "key": [
+      "settings.migration.start.fillHint"
+    ],
+    "source": "Replace each value in angle brackets with the real one. This page never shows a password or a key.",
+    "target": "Ersätt varje värde inom vinkelparenteser med det riktiga värdet. Den här sidan visar aldrig lösenord eller nycklar."
+  },
+  {
+    "key": [
+      "settings.migration.start.foldersNote"
+    ],
+    "source": "Give the new instance a new, empty config folder and knowledge bases folder. Neither is copied.",
+    "target": "Ge den nya instansen en ny, tom konfigurationsmapp och en ny mapp för kunskapsbaser. Ingen av dem kopieras."
+  },
+  {
+    "key": [
+      "settings.migration.copy.afterStart"
+    ],
+    "source": "The new instance already runs on this data, so nothing is copied again from here.",
+    "target": "Den nya instansen körs redan med dessa data, så inget kopieras på nytt härifrån."
+  },
+  {
+    "key": [
+      "settings.migration.start.done"
+    ],
+    "source": "Started {{time}}, confirmed by {{user}}.",
+    "target": "Startad {{time}}, bekräftat av {{user}}."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.body"
+    ],
+    "source": "Runs the checks of the first step on the copied data and compares each one with this instance. Nothing is changed.",
+    "target": "Kör kontrollerna från det första steget på de kopierade data och jämför varje resultat med den här instansen. Ingenting ändras."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.differs"
+    ],
+    "source": "The copy differs from this instance: {{count}}.",
+    "target": "Kopian skiljer sig från den här instansen: {{count}}."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.diffHint"
+    ],
+    "source": "Compare the two lines. If data is missing, copy again in the steps above, then check again.",
+    "target": "Jämför de två raderna. Om data saknas kopierar du igen i stegen ovan och kontrollerar sedan på nytt."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.expected"
+    ],
+    "source": "I compared them, and what differs is expected.",
+    "target": "Jag har jämfört dem och skillnaderna är förväntade."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.done"
+    ],
+    "source": "Checked {{time}}. Everything matches.",
+    "target": "Kontrollerad {{time}}. Allt stämmer överens."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.doneAccepted"
+    ],
+    "source": "Checked {{time}}. {{user}} accepted what differs: {{names}}.",
+    "target": "Kontrollerad {{time}}. {{user}} godkände följande skillnader: {{names}}."
+  },
+  {
+    "key": [
+      "settings.migration.tryIt.credential"
+    ],
+    "source": "Run a flow that uses a saved credential.",
+    "target": "Kör ett flöde som använder en sparad autentiseringsuppgift."
+  },
+  {
+    "key": [
+      "settings.migration.complete.body"
+    ],
+    "source": "Move complete. Keep your backup and keep this instance paused until people confirm their work is there, then shut it down.",
+    "target": "Flytten är klar. Behåll säkerhetskopian och låt den här instansen vara pausad tills användarna bekräftat att deras arbete finns där. Stäng sedan av den."
+  },
+  {
+    "key": [
+      "settings.migration.complete.postgres"
+    ],
+    "source": "Don't start this instance again, or any other instance that used this database. They would write to the new instance's database.",
+    "target": "Starta inte den här instansen igen eller någon annan instans som använde databasen. De skulle skriva till den nya instansens databas."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.checkFirst"
+    ],
+    "source": "Check the copy again before you go on.",
+    "target": "Kontrollera kopian igen innan du fortsätter."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.readFirst"
+    ],
+    "source": "The last check found differences. Read them before you go on.",
+    "target": "Den senaste kontrollen hittade skillnader. Läs dem innan du fortsätter."
+  },
+  {
+    "key": [
+      "settings.migration.start.optionsNote"
+    ],
+    "source": "An address above leaves out any options you entered after a '?', such as sslmode. Add them again.",
+    "target": "En adress ovan utelämnar alternativen du angav efter ”?”, till exempel sslmode. Lägg till dem igen."
+  },
+  {
+    "key": [
+      "settings.migration.start.caNote"
+    ],
+    "source": "If the bucket needs a CA certificate file, set AWS_CA_BUNDLE on the new instance too.",
+    "target": "Om lagringsbucketen kräver en CA-certifikatfil anger du AWS_CA_BUNDLE även på den nya instansen."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.unreadable"
+    ],
+    "source": "This instance could not read the copied database, so nothing else was compared. Check the address in '{{step}}', then check again.",
+    "target": "Den här instansen kunde inte läsa den kopierade databasen, så inget annat jämfördes. Kontrollera adressen i ”{{step}}” och kontrollera sedan igen."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.started"
+    ],
+    "source": "The new instance has started. Going back loses everything that changed on it since then.",
+    "target": "Den nya instansen har startats. Om du går tillbaka förlorar du allt som ändrats på den sedan dess."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.restore"
+    ],
+    "source": "Restore this instance's database from your backup at {{location}}.",
+    "target": "Återställ den här instansens databas från säkerhetskopian på {{location}}."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.sqliteNote"
+    ],
+    "source": "This instance's database wasn't changed, so there is nothing to restore.",
+    "target": "Den här instansens databas ändrades inte, så inget behöver återställas."
+  },
+  {
+    "key": [
+      "settings.migration.resume.confirmBodyStarted"
+    ],
+    "source": "People can work on this instance again, and everything that changed on the new instance since it started is lost. To move again, you'll start over from 'Pause changes'.",
+    "target": "Användarna kan arbeta på den här instansen igen, och allt som ändrats på den nya instansen sedan starten går förlorat. För att flytta igen börjar du om från ”Pausa ändringar”."
+  },
+  {
+    "key": [
+      "settings.migration.resume.newDatabase"
+    ],
+    "source": "The next move also needs a new, empty database for the new instance.",
+    "target": "Nästa flytt kräver också en ny, tom databas för den nya instansen."
+  },
+  {
+    "key": [
+      "mcp.servers.errorTimeout"
+    ],
+    "source": "Timed out while checking the server's tools.",
+    "target": "Tidsgränsen nåddes vid kontrollen av serverns verktyg."
+  },
+  {
+    "key": [
+      "mcp.servers.errorConfigurationData"
+    ],
+    "source": "Configuration data error: {{detail}}",
+    "target": "Fel i konfigurationsdata: {{detail}}"
+  },
+  {
+    "key": [
+      "mcp.servers.errorNoLongerExists"
+    ],
+    "source": "This MCP server no longer exists. It may have been deleted elsewhere.",
+    "target": "Den här MCP-servern finns inte längre. Den kan ha raderats någon annanstans."
+  },
+  {
+    "key": [
+      "Preview not available for this file."
+    ],
+    "source": "Preview not available for this file.",
+    "target": "Förhandsgranskning är inte tillgänglig för den här filen."
+  },
+  {
+    "key": [
+      "assistant.slashCommands.keyboardHint"
+    ],
+    "source": "↑↓ navigate · Enter or Tab insert · Esc close",
+    "target": "↑↓ navigera · Retur eller Tab infoga · Esc stäng"
+  },
+  {
+    "key": [
+      "assistant.slashCommands.skipAllDescription"
+    ],
+    "source": "Toggle auto-approval of plans, flow proposals, and validated components",
+    "target": "Växla automatiskt godkännande av planer, flödesförslag och validerade komponenter"
+  },
+  {
+    "key": [
+      "assistant.slashCommands.historyDescription"
+    ],
+    "source": "Show or set how many past messages the assistant remembers",
+    "target": "Visa eller ange hur många tidigare meddelanden assistenten ska komma ihåg"
+  },
+  {
+    "key": [
+      "assistant.slashCommands.iterationsDescription"
+    ],
+    "source": "Show or set the agent's step budget for each request",
+    "target": "Visa eller ange agentens steggräns för varje begäran"
+  },
+  {
+    "key": [
+      "table.ariaRowSelectAll"
+    ],
+    "source": "Press Space to toggle selection of all rows",
+    "target": "Tryck på mellanslag för att växla markering av alla rader"
+  },
+  {
+    "key": [
+      "table.ariaRowSelectionDisabled"
+    ],
+    "source": "Row selection is disabled for this row",
+    "target": "Raden kan inte markeras"
+  },
+  {
+    "key": [
+      "table.ariaMenuColumn"
+    ],
+    "source": "Press Alt+Down to open the column menu",
+    "target": "Tryck på Alt+nedåtpil för att öppna kolumnmenyn"
+  },
+  {
+    "key": [
+      "sharing.inherited.subtitle"
+    ],
+    "source": "Access granted by a role or scope assignment, not listed above. Revoking here only affects this resource — the role itself is unchanged.",
+    "target": "Åtkomst som ges genom en roll eller omfattningstilldelning visas inte ovan. Om du återkallar åtkomsten här påverkas bara den här resursen. Själva rollen ändras inte."
+  },
+  {
+    "key": [
+      "sharing.inherited.revoke.confirm.body"
+    ],
+    "source": "{{target}} will lose access to this resource specifically, even though their role would otherwise grant it. This doesn't change their role, and doesn't affect any other resource or a separate explicit share on this one.",
+    "target": "{{target}} förlorar åtkomsten till just den här resursen, även om rollen annars skulle ge åtkomst. Rollen ändras inte och inga andra resurser eller separata uttryckliga delningar av den här resursen påverkas."
+  },
+  {
+    "key": [
+      "sharing.inherited.restore.confirm.body"
+    ],
+    "source": "{{target}}'s access to this resource, from their existing role, will resume.",
+    "target": "Åtkomsten till den här resursen som {{target}} har genom sin befintliga roll återupptas."
+  },
+  {
+    "key": [
+      "multiEdit.banner.title"
+    ],
+    "source": "{{name}} saved a newer version of this flow",
+    "target": "{{name}} sparade en nyare version av det här flödet"
+  },
+  {
+    "key": [
+      "multiEdit.banner.titleSelf"
+    ],
+    "source": "A newer version of this flow is available",
+    "target": "En nyare version av det här flödet är tillgänglig"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.subtitle"
+    ],
+    "source": "Review and choose which changes to include in your current flow.",
+    "target": "Granska och välj vilka ändringar som ska ingå i ditt nuvarande flöde."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.yourChangesHint"
+    ],
+    "source": "Included by default. Resolve any conflicts before updating.",
+    "target": "Ingår som standard. Lös eventuella konflikter innan du uppdaterar."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.overwriteSucceeded"
+    ],
+    "source": "Flow updated. The version it replaced is in the history.",
+    "target": "Flödet har uppdaterats. Versionen som ersattes finns i historiken."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.overwriteMovedAgain"
+    ],
+    "source": "Someone saved again while you were choosing. The changes below are up to date.",
+    "target": "Någon sparade på nytt medan du valde. Ändringarna nedan är aktuella."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.discardArchiveFailed"
+    ],
+    "source": "Your changes could not be saved to version history, so nothing was discarded.",
+    "target": "Dina ändringar kunde inte sparas i versionshistoriken, så inget kastades bort."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.discardSucceeded"
+    ],
+    "source": "Your changes are in version history. The canvas shows the latest version.",
+    "target": "Dina ändringar finns i versionshistoriken. Arbetsytan visar den senaste versionen."
+  },
+  {
+    "key": [
+      "multiEdit.change.fieldShort"
+    ],
+    "source": "{{field}} updated from {{before}} to {{after}}.",
+    "target": "{{field}} uppdaterades från {{before}} till {{after}}."
+  },
+  {
+    "key": [
+      "multiEdit.change.edgeAdded"
+    ],
+    "source": "{{source}} to {{target}} link added.",
+    "target": "En länk från {{source}} till {{target}} lades till."
+  },
+  {
+    "key": [
+      "multiEdit.change.edgeRemoved"
+    ],
+    "source": "{{source}} to {{target}} link removed.",
+    "target": "En länk från {{source}} till {{target}} togs bort."
+  },
+  {
+    "key": [
+      "multiEdit.draft.description"
+    ],
+    "source": "Restore your work to pick up where you stopped.",
+    "target": "Återställ ditt arbete och fortsätt där du slutade."
+  },
+  {
+    "key": [
+      "multiEdit.draft.descriptionScrubbed"
+    ],
+    "source": "Restore your work — secret fields need to be entered again.",
+    "target": "Återställ ditt arbete. Hemliga fält måste anges på nytt."
+  },
+  {
+    "key": [
+      "multiEdit.notice.changeNotApplied"
+    ],
+    "source": "{{name}} changed this flow, so your change was not applied. The canvas now shows the latest version.",
+    "target": "{{name}} ändrade det här flödet, så din ändring tillämpades inte. Arbetsytan visar nu den senaste versionen."
+  },
+  {
+    "key": [
+      "multiEdit.notice.changeNotAppliedUnknown"
+    ],
+    "source": "This flow changed elsewhere, so your change was not applied. The canvas now shows the latest version.",
+    "target": "Det här flödet ändrades någon annanstans, så din ändring tillämpades inte. Arbetsytan visar nu den senaste versionen."
+  },
+  {
+    "key": [
+      "multiEdit.notice.resolveBeforeSaving"
+    ],
+    "source": "This flow has a newer version. Review the changes before saving.",
+    "target": "Det här flödet har en nyare version. Granska ändringarna innan du sparar."
+  },
+  {
+    "key": [
+      "multiEdit.notice.runBlocked"
+    ],
+    "source": "This flow moved on while you were editing. Review the changes to run it.",
+    "target": "Flödet ändrades medan du redigerade det. Granska ändringarna för att köra det."
+  },
+  {
+    "key": [
+      "multiEdit.notice.runAdopted"
+    ],
+    "source": "{{name}} updated this flow. The canvas now shows the latest version — run again to execute it.",
+    "target": "{{name}} uppdaterade det här flödet. Arbetsytan visar nu den senaste versionen. Kör igen för att starta den."
+  },
+  {
+    "key": [
+      "multiEdit.notice.runAdoptedUnknown"
+    ],
+    "source": "This flow was updated. The canvas now shows the latest version — run again to execute it.",
+    "target": "Flödet uppdaterades. Arbetsytan visar nu den senaste versionen. Kör igen för att starta den."
+  },
+  {
+    "key": [
+      "multiEdit.error.saveBlocked"
+    ],
+    "source": "This flow was duplicated, so it is no longer being saved. Open it again to continue editing.",
+    "target": "Det här flödet duplicerades och sparas därför inte längre. Öppna det igen för att fortsätta redigera."
+  },
+  {
+    "key": [
+      "multiEdit.error.draftNotKept"
+    ],
+    "source": "This flow is too large to keep a local copy of your unsaved changes. Resolve the conflict before reloading, or they will be lost.",
+    "target": "Flödet är för stort för att dina osparade ändringar ska kunna sparas lokalt. Lös konflikten innan du läser in på nytt, annars går de förlorade."
+  },
+  {
+    "key": [
+      "multiEdit.loadLatest.description"
+    ],
+    "source": "Your current selections and unsaved edits will be discarded and replaced with the latest version of this flow.",
+    "target": "Dina nuvarande val och osparade ändringar kastas bort och ersätts med den senaste versionen av flödet."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.chooseVersionFor"
+    ],
+    "source": "Which version of {{component}} to keep",
+    "target": "Vilken version av {{component}} ska behållas?"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.resolvedLabel"
+    ],
+    "source": "{{component}} is resolved and included",
+    "target": "{{component}} är löst och inkluderad"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.resolveFirst"
+    ],
+    "source": "Resolve {{count}} conflict before updating this flow.",
+    "target": "Lös {{count}} konflikt innan du uppdaterar flödet."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.resolveFirst_other"
+    ],
+    "source": "Resolve {{count}} conflicts before updating this flow.",
+    "target": "Lös {{count}} konflikter innan du uppdaterar flödet."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.diffTruncated"
+    ],
+    "source": "Shown in part. Open the component to see the whole value.",
+    "target": "Visas delvis. Öppna komponenten för att se hela värdet."
+  },
+  {
+    "key": [
+      "connections.subtitle"
+    ],
+    "source": "Third-party accounts (like Google, Microsoft 365 and Slack) that your flows use to act on your behalf. Tokens stay on the server and are never shown here.",
+    "target": "Tredjepartskonton, till exempel Google, Microsoft 365 och Slack, som dina flöden använder för att agera för din räkning. Token stannar på servern och visas aldrig här."
+  },
+  {
+    "key": [
+      "connections.noProviders"
+    ],
+    "source": "No integrations are available to you. An administrator controls which integration providers and actions can be used.",
+    "target": "Inga integrationer är tillgängliga för dig. En administratör styr vilka integrationsleverantörer och åtgärder som får användas."
+  },
+  {
+    "key": [
+      "connections.emptyOthers"
+    ],
+    "source": "No connections from other users yet.",
+    "target": "Det finns ännu inga anslutningar från andra användare."
+  },
+  {
+    "key": [
+      "connections.add.handleHelp"
+    ],
+    "source": "Use lowercase letters and numbers, separated by single underscores (for example, gmail_qa). Maximum {{max}} characters.",
+    "target": "Använd små bokstäver och siffror, åtskilda av enkla understreck (till exempel gmail_qa). Högst {{max}} tecken."
+  },
+  {
+    "key": [
+      "connections.status.reasonUndecryptable"
+    ],
+    "source": "The stored credential no longer decrypts with this instance's key.",
+    "target": "Den lagrade autentiseringsuppgiften kan inte längre dekrypteras med den här instansens nyckel."
+  },
+  {
+    "key": [
+      "connections.toast.revoked"
+    ],
+    "source": "Connection revoked and token revoked at the provider.",
+    "target": "Anslutningen har återkallats och token har återkallats hos leverantören."
+  },
+  {
+    "key": [
+      "connections.toast.revokeFailed"
+    ],
+    "source": "Credential removed from Langflow, but provider revocation failed. Revoke the token in the provider's settings.",
+    "target": "Autentiseringsuppgiften togs bort från Langflow, men återkallningen hos leverantören misslyckades. Återkalla token i leverantörens inställningar."
+  },
+  {
+    "key": [
+      "connections.toast.revokedLocally"
+    ],
+    "source": "Credential removed from Langflow. The token may still be valid at the provider. Revoke it in the provider's settings.",
+    "target": "Autentiseringsuppgiften togs bort från Langflow. Token kan fortfarande vara giltig hos leverantören. Återkalla den i leverantörens inställningar."
+  },
+  {
+    "key": [
+      "connections.toast.unattendedOn"
+    ],
+    "source": "Scheduled and deployed runs may use this connection.",
+    "target": "Schemalagda och driftsatta körningar får använda den här anslutningen."
+  },
+  {
+    "key": [
+      "connections.toast.unattendedOff"
+    ],
+    "source": "Scheduled and deployed runs may no longer use this connection.",
+    "target": "Schemalagda och driftsatta körningar får inte längre använda den här anslutningen."
+  },
+  {
+    "key": [
+      "connections.add.handleTooltip"
+    ],
+    "source": "The identifier flows use to reference this connection, such as {{example}}.",
+    "target": "Identifieraren som flöden använder för att hänvisa till anslutningen, till exempel {{example}}."
+  },
+  {
+    "key": [
+      "connections.add.noScopes"
+    ],
+    "source": "This provider's actions declare no scopes.",
+    "target": "Den här leverantörens åtgärder anger inga behörighetsomfång."
+  },
+  {
+    "key": [
+      "connections.add.scopesOutsideCeiling"
+    ],
+    "source": "This registration does not allow {{scopes}}, so those are not requested.",
+    "target": "Registreringen tillåter inte {{scopes}}, så de begärs inte."
+  },
+  {
+    "key": [
+      "connections.add.noRegistration"
+    ],
+    "source": "No OAuth registration is configured for this provider. Ask an operator to add one.",
+    "target": "Ingen OAuth-registrering är konfigurerad för den här leverantören. Be en driftansvarig att lägga till en."
+  },
+  {
+    "key": [
+      "connections.add.operatorSetup"
+    ],
+    "source": "Ask a Langflow administrator to set {{variable}} on the Langflow server, then restart it.",
+    "target": "Be en Langflow-administratör ange {{variable}} på Langflow-servern och sedan starta om den."
+  },
+  {
+    "key": [
+      "connections.add.callbackHelp"
+    ],
+    "source": "Use this URI in both the provider app and the Langflow registration. Verify that the hostname and port match the public URL of the Langflow server.",
+    "target": "Använd den här URI:n både i leverantörens app och i Langflows registrering. Kontrollera att värdnamnet och porten matchar den publika webbadressen till Langflow-servern."
+  },
+  {
+    "key": [
+      "connections.add.callbackUnavailable"
+    ],
+    "source": "Open Langflow at its public HTTPS URL (or localhost for local use) to get a suggested redirect URI.",
+    "target": "Öppna Langflow via dess publika HTTPS-adress (eller localhost vid lokal användning) för att få ett förslag på omdirigerings-URI."
+  },
+  {
+    "key": [
+      "connections.add.callbackCopyFailed"
+    ],
+    "source": "Could not copy the redirect URI. Select and copy it manually.",
+    "target": "Det gick inte att kopiera omdirigerings-URI:n. Markera och kopiera den manuellt."
+  },
+  {
+    "key": [
+      "connections.add.reauthorizeHint"
+    ],
+    "source": "Scopes this connection already holds are checked. Check another to add it, or clear one to drop it.",
+    "target": "Behörighetsomfång som anslutningen redan har är markerade. Markera ett till för att lägga till det eller avmarkera ett för att ta bort det."
+  },
+  {
+    "key": [
+      "connections.add.waiting"
+    ],
+    "source": "Waiting for consent in the provider's window…",
+    "target": "Väntar på samtycke i leverantörens fönster…"
+  },
+  {
+    "key": [
+      "connections.add.expired"
+    ],
+    "source": "The sign-in link expired. Start again to get a new one.",
+    "target": "Inloggningslänken har upphört att gälla. Börja om för att få en ny."
+  },
+  {
+    "key": [
+      "connections.add.windowUntracked"
+    ],
+    "source": "Langflow can no longer track the sign-in window. If the provider shows an error, ask your administrator to check the OAuth registration before trying again.",
+    "target": "Langflow kan inte längre följa inloggningsfönstret. Om leverantören visar ett fel ber du administratören kontrollera OAuth-registreringen innan du försöker igen."
+  },
+  {
+    "key": [
+      "connections.add.cleanupFailedBody"
+    ],
+    "source": "The unfinished connection could not be deleted. Remove it from the list.",
+    "target": "Den ofärdiga anslutningen kunde inte raderas. Ta bort den från listan."
+  },
+  {
+    "key": [
+      "connections.add.tokenHelp"
+    ],
+    "source": "Paste an app-level token (xapp-…) so Slack triggers can receive events over Socket Mode, or a bot token (xoxb-…) for the actions that run as the app. Both are in your Slack app's settings.",
+    "target": "Klistra in en token på appnivå (xapp-…) så att Slack-utlösare kan ta emot händelser via Socket Mode, eller en bottoken (xoxb-…) för åtgärder som körs som appen. Båda finns i Slack-appens inställningar."
+  },
+  {
+    "key": [
+      "connections.add.tokenApp"
+    ],
+    "source": "App-level token: Slack triggers receive events through it over Socket Mode. Langflow records its connections:write scope.",
+    "target": "Token på appnivå: Slack-utlösare tar emot händelser via den i Socket Mode. Langflow registrerar dess behörighetsomfång connections:write."
+  },
+  {
+    "key": [
+      "connections.add.tokenBot"
+    ],
+    "source": "Bot token: the actions that run as the app use it. Check the scopes your Slack app grants its bot.",
+    "target": "Bottoken: åtgärder som körs som appen använder den. Kontrollera vilka behörighetsomfång Slack-appen ger sin bot."
+  },
+  {
+    "key": [
+      "connections.add.tokenInvalid"
+    ],
+    "source": "Paste a Slack app-level token (xapp-…) or bot token (xoxb-…).",
+    "target": "Klistra in en Slack-token på appnivå (xapp-…) eller en bottoken (xoxb-…)."
+  },
+  {
+    "key": [
+      "connections.add.allowBackgroundRunsHelp"
+    ],
+    "source": "Needed for Slack triggers, and for any flow a trigger runs with this connection: those runs happen with no one signed in. You can turn it off later.",
+    "target": "Behövs för Slack-utlösare och alla flöden som en utlösare kör med den här anslutningen. Körningarna sker utan att någon är inloggad. Du kan stänga av det senare."
+  },
+  {
+    "key": [
+      "settings.dbProviders.serverConfiguration"
+    ],
+    "source": "Configured from the server environment. Leave the fields unchanged to use that configuration.",
+    "target": "Konfigurerad från serverns miljö. Låt fälten vara oförändrade för att använda den konfigurationen."
+  },
+  {
+    "key": [
+      "storageUpgrade.unavailable"
+    ],
+    "source": "Storage unavailable",
+    "target": "Lagringen är inte tillgänglig"
+  },
+  {
+    "key": [
+      "storageUpgrade.title"
+    ],
+    "source": "Upgrading your data",
+    "target": "Uppgraderar dina data"
+  },
+  {
+    "key": [
+      "storageUpgrade.queued"
+    ],
+    "source": "Waiting to upgrade",
+    "target": "Väntar på uppgradering"
+  },
+  {
+    "key": [
+      "storageUpgrade.backingUp"
+    ],
+    "source": "Backing up your data",
+    "target": "Säkerhetskopierar dina data"
+  },
+  {
+    "key": [
+      "storageUpgrade.reading"
+    ],
+    "source": "Reading existing vectors",
+    "target": "Läser befintliga vektorer"
+  },
+  {
+    "key": [
+      "storageUpgrade.copying"
+    ],
+    "source": "Copying your data",
+    "target": "Kopierar dina data"
+  },
+  {
+    "key": [
+      "storageUpgrade.verifying"
+    ],
+    "source": "Verifying the upgrade",
+    "target": "Verifierar uppgraderingen"
+  },
+  {
+    "key": [
+      "storageUpgrade.complete"
+    ],
+    "source": "Upgrade complete",
+    "target": "Uppgraderingen är klar"
+  },
+  {
+    "key": [
+      "storageUpgrade.needsAttention"
+    ],
+    "source": "Storage upgrade needs attention",
+    "target": "Lagringsuppgraderingen kräver åtgärd"
+  },
+  {
+    "key": [
+      "storageUpgrade.retry"
+    ],
+    "source": "Retry upgrade",
+    "target": "Försök uppgradera igen"
+  },
+  {
+    "key": [
+      "storageUpgrade.retryScheduling"
+    ],
+    "source": "Scheduling retry...",
+    "target": "Schemalägger nytt försök..."
+  },
+  {
+    "key": [
+      "storageUpgrade.viewProgress"
+    ],
+    "source": "View upgrade progress",
+    "target": "Visa uppgraderingsförlopp"
+  },
+  {
+    "key": [
+      "storageUpgrade.storageDirectory"
+    ],
+    "source": "Storage directory",
+    "target": "Lagringskatalog"
+  },
+  {
+    "key": [
+      "storageUpgrade.retryInventory"
+    ],
+    "source": "Retry storage check",
+    "target": "Kontrollera lagringen igen"
+  },
+  {
+    "key": [
+      "errors.signinInvalidCredentials"
+    ],
+    "source": "Incorrect username or password.",
+    "target": "Felaktigt användarnamn eller lösenord."
+  },
+  {
+    "key": [
+      "chat.selectAllLoaded"
+    ],
+    "source": "Select All Loaded",
+    "target": "Markera alla inlästa"
+  },
+  {
+    "key": [
+      "chat.showMoreSessions"
+    ],
+    "source": "Show more sessions",
+    "target": "Visa fler sessioner"
+  },
+  {
+    "key": [
+      "misc.copyShareableLink"
+    ],
+    "source": "Copy link",
+    "target": "Kopiera länk"
+  },
+  {
+    "key": [
+      "misc.shareableLinkCopied"
+    ],
+    "source": "Link copied",
+    "target": "Länken har kopierats"
+  },
+  {
+    "key": [
+      "auth.upgradeRecoveryLink"
+    ],
+    "source": "Recover access after upgrading",
+    "target": "Återställ åtkomsten efter uppgradering"
+  },
+  {
+    "key": [
+      "settings.dbProviders.sqliteSelected"
+    ],
+    "source": "SQLite selected",
+    "target": "SQLite valt"
+  },
+  {
+    "key": [
+      "settings.dbProviders.useSQLite"
+    ],
+    "source": "Use SQLite",
+    "target": "Använd SQLite"
+  },
+  {
+    "key": [
+      "settings.dbProviders.errorSelectingSQLite"
+    ],
+    "source": "Error selecting SQLite",
+    "target": "Fel när SQLite valdes"
+  },
+  {
+    "key": [
+      "settings.dbProviders.fields.CHROMA_REGION.label"
+    ],
+    "source": "Region",
+    "target": "Region"
+  },
+  {
+    "key": [
+      "settings.dbProviders.fields.OPENSEARCH_PASSWORD.placeholder"
+    ],
+    "source": "Enter OpenSearch password",
+    "target": "Ange lösenordet för OpenSearch"
+  },
+  {
+    "key": [
+      "errors.createSession"
+    ],
+    "source": "Error creating session.",
+    "target": "Fel när sessionen skapades."
+  },
+  {
+    "key": [
+      "errors.loadMoreSessions"
+    ],
+    "source": "Error loading more sessions.",
+    "target": "Fel när fler sessioner lästes in."
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.action"
+    ],
+    "source": "Reload",
+    "target": "Läs in på nytt"
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.overflowAria"
+    ],
+    "source": "Open actions for {{bundle}}",
+    "target": "Öppna åtgärder för {{bundle}}"
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.success.warnings"
+    ],
+    "source": "Reloaded {{bundle}} with warnings",
+    "target": "{{bundle}} lästes in på nytt med varningar"
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.failure.structural"
+    ],
+    "source": "Reload failed for {{bundle}}",
+    "target": "Det gick inte att läsa in {{bundle}} på nytt"
+  },
+  {
+    "key": [
+      "sidebar.bundles.reload.failure.network"
+    ],
+    "source": "Could not reload {{bundle}}",
+    "target": "Det gick inte att läsa in {{bundle}} på nytt"
+  },
+  {
+    "key": [
+      "settings.nav.migration"
+    ],
+    "source": "Migration",
+    "target": "Migrering"
+  },
+  {
+    "key": [
+      "settings.migration.title"
+    ],
+    "source": "Move to a new instance",
+    "target": "Flytta till en ny instans"
+  },
+  {
+    "key": [
+      "settings.migration.superuserOnly"
+    ],
+    "source": "Only admins can move this instance.",
+    "target": "Endast administratörer kan flytta den här instansen."
+  },
+  {
+    "key": [
+      "settings.migration.loadError"
+    ],
+    "source": "Couldn't load the migration.",
+    "target": "Det gick inte att läsa in migreringen."
+  },
+  {
+    "key": [
+      "settings.migration.comingSoon"
+    ],
+    "source": "Coming soon",
+    "target": "Kommer snart"
+  },
+  {
+    "key": [
+      "settings.migration.notStarted"
+    ],
+    "source": "Finish the steps above first.",
+    "target": "Slutför stegen ovan först."
+  },
+  {
+    "key": [
+      "settings.migration.oneWay.label"
+    ],
+    "source": "One-way from here",
+    "target": "Härifrån går flytten bara åt ett håll"
+  },
+  {
+    "key": [
+      "settings.migration.instance.title"
+    ],
+    "source": "This instance",
+    "target": "Den här instansen"
+  },
+  {
+    "key": [
+      "settings.migration.instance.sqlite"
+    ],
+    "source": "SQLite database",
+    "target": "SQLite-databas"
+  },
+  {
+    "key": [
+      "settings.migration.instance.postgres"
+    ],
+    "source": "PostgreSQL database",
+    "target": "PostgreSQL-databas"
+  },
+  {
+    "key": [
+      "settings.migration.instance.kbLocal"
+    ],
+    "source": "Knowledge bases on this server",
+    "target": "Kunskapsbaser på den här servern"
+  },
+  {
+    "key": [
+      "settings.migration.instance.kbNone"
+    ],
+    "source": "No knowledge bases on this server",
+    "target": "Inga kunskapsbaser på den här servern"
+  },
+  {
+    "key": [
+      "settings.migration.instance.filesLocal"
+    ],
+    "source": "Files on this server",
+    "target": "Filer på den här servern"
+  },
+  {
+    "key": [
+      "settings.migration.instance.filesS3"
+    ],
+    "source": "Files in S3",
+    "target": "Filer i S3"
+  },
+  {
+    "key": [
+      "settings.migration.instance.filesNone"
+    ],
+    "source": "No files on this server",
+    "target": "Inga filer på den här servern"
+  },
+  {
+    "key": [
+      "settings.migration.part.prepare.title"
+    ],
+    "source": "Prepare",
+    "target": "Förbered"
+  },
+  {
+    "key": [
+      "settings.migration.part.prepare.subtitle"
+    ],
+    "source": "Nothing changes on this instance.",
+    "target": "Inget ändras på den här instansen."
+  },
+  {
+    "key": [
+      "settings.migration.part.move.title"
+    ],
+    "source": "Move your data",
+    "target": "Flytta dina data"
+  },
+  {
+    "key": [
+      "settings.migration.part.switch.title"
+    ],
+    "source": "Switch to the new instance",
+    "target": "Byt till den nya instansen"
+  },
+  {
+    "key": [
+      "settings.migration.step.check.title"
+    ],
+    "source": "Check this instance",
+    "target": "Kontrollera den här instansen"
+  },
+  {
+    "key": [
+      "settings.migration.step.destinations.title"
+    ],
+    "source": "Where your data goes",
+    "target": "Vart dina data flyttas"
+  },
+  {
+    "key": [
+      "settings.migration.step.secretKey.title"
+    ],
+    "source": "Hand over the secret key",
+    "target": "Överför den hemliga nyckeln"
+  },
+  {
+    "key": [
+      "settings.migration.step.pause.title"
+    ],
+    "source": "Pause changes",
+    "target": "Pausa ändringar"
+  },
+  {
+    "key": [
+      "settings.migration.step.backup.title"
+    ],
+    "source": "Back up this instance",
+    "target": "Säkerhetskopiera den här instansen"
+  },
+  {
+    "key": [
+      "settings.migration.step.copyDatabase.title"
+    ],
+    "source": "Copy the database",
+    "target": "Kopiera databasen"
+  },
+  {
+    "key": [
+      "settings.migration.step.copyKnowledgeBases.title"
+    ],
+    "source": "Copy knowledge bases",
+    "target": "Kopiera kunskapsbaser"
+  },
+  {
+    "key": [
+      "settings.migration.step.copyFiles.title"
+    ],
+    "source": "Copy files",
+    "target": "Kopiera filer"
+  },
+  {
+    "key": [
+      "settings.migration.step.start.title"
+    ],
+    "source": "Start the new instance",
+    "target": "Starta den nya instansen"
+  },
+  {
+    "key": [
+      "settings.migration.step.checkTarget.title"
+    ],
+    "source": "Check the copy",
+    "target": "Kontrollera kopian"
+  },
+  {
+    "key": [
+      "settings.migration.step.checkTarget.purpose"
+    ],
+    "source": "Confirms everything arrived.",
+    "target": "Bekräftar att allt har kommit fram."
+  },
+  {
+    "key": [
+      "settings.migration.check.version.label"
+    ],
+    "source": "New instance's Langflow version",
+    "target": "Den nya instansens Langflow-version"
+  },
+  {
+    "key": [
+      "settings.migration.check.run"
+    ],
+    "source": "Run the check",
+    "target": "Kör kontrollen"
+  },
+  {
+    "key": [
+      "settings.migration.check.runAgain"
+    ],
+    "source": "Run again",
+    "target": "Kör igen"
+  },
+  {
+    "key": [
+      "settings.migration.check.stop"
+    ],
+    "source": "Stop",
+    "target": "Stoppa"
+  },
+  {
+    "key": [
+      "settings.migration.check.running"
+    ],
+    "source": "Checking: {{done}} of {{total}}",
+    "target": "Kontrollerar: {{done}} av {{total}}"
+  },
+  {
+    "key": [
+      "settings.migration.check.clear"
+    ],
+    "source": "Nothing stops the move.",
+    "target": "Inget stoppar flytten."
+  },
+  {
+    "key": [
+      "settings.migration.check.failed"
+    ],
+    "source": "The check couldn't finish.",
+    "target": "Kontrollen kunde inte slutföras."
+  },
+  {
+    "key": [
+      "settings.migration.check.details"
+    ],
+    "source": "Details",
+    "target": "Detaljer"
+  },
+  {
+    "key": [
+      "settings.migration.check.handledIn"
+    ],
+    "source": "Handled in: {{step}}",
+    "target": "Hanteras i: {{step}}"
+  },
+  {
+    "key": [
+      "settings.migration.check.acceptedBy"
+    ],
+    "source": "Accepted by {{user}} on {{time}}.",
+    "target": "Godkänt av {{user}} den {{time}}."
+  },
+  {
+    "key": [
+      "settings.migration.group.fix"
+    ],
+    "source": "Fix these",
+    "target": "Åtgärda dessa"
+  },
+  {
+    "key": [
+      "settings.migration.group.fixHint"
+    ],
+    "source": "These stop the move.",
+    "target": "Dessa stoppar flytten."
+  },
+  {
+    "key": [
+      "settings.migration.group.decide"
+    ],
+    "source": "Fix or accept",
+    "target": "Åtgärda eller godkänn"
+  },
+  {
+    "key": [
+      "settings.migration.group.read"
+    ],
+    "source": "Read these",
+    "target": "Läs dessa"
+  },
+  {
+    "key": [
+      "settings.migration.group.readHint"
+    ],
+    "source": "These don't stop the move.",
+    "target": "Dessa stoppar inte flytten."
+  },
+  {
+    "key": [
+      "settings.migration.group.passed"
+    ],
+    "source": "Passed: {{count}}",
+    "target": "Godkända: {{count}}"
+  },
+  {
+    "key": [
+      "settings.migration.check.version.title"
+    ],
+    "source": "New instance's version",
+    "target": "Den nya instansens version"
+  },
+  {
+    "key": [
+      "settings.migration.check.schema.title"
+    ],
+    "source": "Database version",
+    "target": "Databasversion"
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.title"
+    ],
+    "source": "The 'langflow' account",
+    "target": "Kontot ”langflow”"
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.first"
+    ],
+    "source": "New password",
+    "target": "Nytt lösenord"
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.again"
+    ],
+    "source": "New password again",
+    "target": "Nytt lösenord igen"
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.set"
+    ],
+    "source": "Set password",
+    "target": "Ange lösenord"
+  },
+  {
+    "key": [
+      "settings.migration.check.defaultSuperuser.done"
+    ],
+    "source": "Password set.",
+    "target": "Lösenordet har angetts."
+  },
+  {
+    "key": [
+      "settings.migration.check.embeddingModels.title"
+    ],
+    "source": "Embedding models",
+    "target": "Inbäddningsmodeller"
+  },
+  {
+    "key": [
+      "settings.migration.check.roleAssignments.title"
+    ],
+    "source": "Roles",
+    "target": "Roller"
+  },
+  {
+    "key": [
+      "settings.migration.check.credentials.title"
+    ],
+    "source": "Saved credentials",
+    "target": "Sparade autentiseringsuppgifter"
+  },
+  {
+    "key": [
+      "settings.migration.check.files.title"
+    ],
+    "source": "Files",
+    "target": "Filer"
+  },
+  {
+    "key": [
+      "settings.migration.check.knowledgeBaseStorage.title"
+    ],
+    "source": "Knowledge base storage",
+    "target": "Lagring för kunskapsbaser"
+  },
+  {
+    "key": [
+      "settings.migration.check.knowledgeBases.title"
+    ],
+    "source": "Knowledge bases",
+    "target": "Kunskapsbaser"
+  },
+  {
+    "key": [
+      "settings.migration.check.vectorCounts.title"
+    ],
+    "source": "Knowledge base contents",
+    "target": "Innehåll i kunskapsbaser"
+  },
+  {
+    "key": [
+      "settings.migration.check.vectorCounts.accept"
+    ],
+    "source": "Accept. They stay behind.",
+    "target": "Stoppa varje process som kör langflow listeners"
+  },
+  {
+    "key": [
+      "settings.migration.check.memoryBases.title"
+    ],
+    "source": "Agent memory",
+    "target": "Agentminne"
+  },
+  {
+    "key": [
+      "settings.migration.check.authorization.title"
+    ],
+    "source": "Role rules",
+    "target": "Rollregler"
+  },
+  {
+    "key": [
+      "settings.migration.failed"
+    ],
+    "source": "Something went wrong. Try again.",
+    "target": "Något gick fel. Försök igen."
+  },
+  {
+    "key": [
+      "settings.migration.dest.db.title"
+    ],
+    "source": "Database for the new instance",
+    "target": "Databas för den nya instansen"
+  },
+  {
+    "key": [
+      "settings.migration.dest.db.url"
+    ],
+    "source": "Connection address",
+    "target": "Anslutningsadress"
+  },
+  {
+    "key": [
+      "settings.migration.dest.kb.title"
+    ],
+    "source": "Knowledge bases",
+    "target": "Kunskapsbaser"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.title"
+    ],
+    "source": "Files",
+    "target": "Filer"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.bucket"
+    ],
+    "source": "Bucket",
+    "target": "Lagringsbucket"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.folder"
+    ],
+    "source": "Folder in the bucket",
+    "target": "Mapp i lagringsbucketen"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.keyId"
+    ],
+    "source": "Access key ID",
+    "target": "Åtkomstnyckel-ID"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.key"
+    ],
+    "source": "Secret access key",
+    "target": "Hemlig åtkomstnyckel"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.endpoint"
+    ],
+    "source": "Endpoint",
+    "target": "Slutpunkt"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.endpointHelp"
+    ],
+    "source": "Leave empty for Amazon S3.",
+    "target": "Lämna tomt för Amazon S3."
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.more"
+    ],
+    "source": "More options",
+    "target": "Fler alternativ"
+  },
+  {
+    "key": [
+      "settings.migration.dest.files.ca"
+    ],
+    "source": "CA certificate file on this server",
+    "target": "CA-certifikatfil på den här servern"
+  },
+  {
+    "key": [
+      "settings.migration.dest.action"
+    ],
+    "source": "Test and save",
+    "target": "Testa och spara"
+  },
+  {
+    "key": [
+      "settings.migration.dest.change"
+    ],
+    "source": "Change or enter again",
+    "target": "Ändra eller ange igen"
+  },
+  {
+    "key": [
+      "settings.migration.dest.done.saved"
+    ],
+    "source": "Saved {{time}} by {{user}}.",
+    "target": "Sparat {{time}} av {{user}}."
+  },
+  {
+    "key": [
+      "settings.migration.dest.done.db"
+    ],
+    "source": "Database: {{location}}",
+    "target": "Databas: {{location}}"
+  },
+  {
+    "key": [
+      "settings.migration.dest.done.kb.pgvector"
+    ],
+    "source": "Knowledge bases: PostgreSQL",
+    "target": "Kunskapsbaser: PostgreSQL"
+  },
+  {
+    "key": [
+      "settings.migration.dest.done.files"
+    ],
+    "source": "Files: {{bucket}}",
+    "target": "Filer: {{bucket}}"
+  },
+  {
+    "key": [
+      "settings.migration.probe.ok"
+    ],
+    "source": "Ready.",
+    "target": "Redo."
+  },
+  {
+    "key": [
+      "settings.migration.probe.unreachable"
+    ],
+    "source": "Can't connect to this database.",
+    "target": "Det går inte att ansluta till databasen."
+  },
+  {
+    "key": [
+      "settings.migration.probe.bucketMissing"
+    ],
+    "source": "Can't find this bucket.",
+    "target": "Den här lagringsbucketen hittades inte."
+  },
+  {
+    "key": [
+      "settings.migration.key.paste"
+    ],
+    "source": "What the command printed",
+    "target": "Det kommandot skrev ut"
+  },
+  {
+    "key": [
+      "settings.migration.key.action"
+    ],
+    "source": "Verify",
+    "target": "Verifiera"
+  },
+  {
+    "key": [
+      "settings.migration.key.done"
+    ],
+    "source": "Verified {{time}} by {{user}}.",
+    "target": "Verifierat {{time}} av {{user}}."
+  },
+  {
+    "key": [
+      "settings.migration.pause.action"
+    ],
+    "source": "Pause changes",
+    "target": "Pausa ändringar"
+  },
+  {
+    "key": [
+      "settings.migration.pause.confirmTitle"
+    ],
+    "source": "Pause changes now?",
+    "target": "Pausa ändringar nu?"
+  },
+  {
+    "key": [
+      "settings.migration.pause.confirmAction"
+    ],
+    "source": "Pause",
+    "target": "Pausa"
+  },
+  {
+    "key": [
+      "settings.migration.pause.col.run"
+    ],
+    "source": "Run",
+    "target": "Körning"
+  },
+  {
+    "key": [
+      "settings.migration.pause.col.owner"
+    ],
+    "source": "Owner",
+    "target": "Ägare"
+  },
+  {
+    "key": [
+      "settings.migration.pause.col.state"
+    ],
+    "source": "State",
+    "target": "Tillstånd"
+  },
+  {
+    "key": [
+      "settings.migration.pause.col.started"
+    ],
+    "source": "Started",
+    "target": "Startad"
+  },
+  {
+    "key": [
+      "settings.migration.job.queued"
+    ],
+    "source": "Waiting to start",
+    "target": "Väntar på start"
+  },
+  {
+    "key": [
+      "settings.migration.job.running"
+    ],
+    "source": "Running",
+    "target": "Körs"
+  },
+  {
+    "key": [
+      "settings.migration.job.waiting"
+    ],
+    "source": "Waiting for a person's answer",
+    "target": "Väntar på en persons svar"
+  },
+  {
+    "key": [
+      "settings.migration.job.ingesting"
+    ],
+    "source": "Adding content to a knowledge base",
+    "target": "Lägger till innehåll i en kunskapsbas"
+  },
+  {
+    "key": [
+      "settings.migration.pause.cancel"
+    ],
+    "source": "Cancel run",
+    "target": "Avbryt körningen"
+  },
+  {
+    "key": [
+      "settings.migration.pause.cancelled"
+    ],
+    "source": "Cancel requested.",
+    "target": "Avbrott begärt."
+  },
+  {
+    "key": [
+      "settings.migration.pause.col.what"
+    ],
+    "source": "What",
+    "target": "Vad"
+  },
+  {
+    "key": [
+      "settings.migration.pause.change.request"
+    ],
+    "source": "Request",
+    "target": "Begäran"
+  },
+  {
+    "key": [
+      "settings.migration.pause.change.websocket"
+    ],
+    "source": "Live connection",
+    "target": "Liveanslutning"
+  },
+  {
+    "key": [
+      "settings.migration.pause.change.task"
+    ],
+    "source": "Work a request left running",
+    "target": "Arbete som en begäran lämnat igång"
+  },
+  {
+    "key": [
+      "settings.migration.pause.change.loop"
+    ],
+    "source": "Periodic task of the server",
+    "target": "Återkommande serveruppgift"
+  },
+  {
+    "key": [
+      "settings.migration.pause.checkAgain"
+    ],
+    "source": "Check again",
+    "target": "Kontrollera igen"
+  },
+  {
+    "key": [
+      "settings.migration.pause.done"
+    ],
+    "source": "Paused {{time}} by {{user}}.",
+    "target": "Pausat {{time}} av {{user}}."
+  },
+  {
+    "key": [
+      "settings.migration.pause.asked"
+    ],
+    "source": "Asked {{time}} by {{user}}.",
+    "target": "Begärt {{time}} av {{user}}."
+  },
+  {
+    "key": [
+      "settings.migration.pause.resume"
+    ],
+    "source": "Turn changes back on",
+    "target": "Tillåt ändringar igen"
+  },
+  {
+    "key": [
+      "settings.migration.resume.confirmTitle"
+    ],
+    "source": "Turn changes back on?",
+    "target": "Tillåta ändringar igen?"
+  },
+  {
+    "key": [
+      "settings.migration.resume.confirmAction"
+    ],
+    "source": "Resume",
+    "target": "Återuppta"
+  },
+  {
+    "key": [
+      "settings.migration.recovery.title"
+    ],
+    "source": "If something goes wrong",
+    "target": "Om något går fel"
+  },
+  {
+    "key": [
+      "settings.migration.backup.downloadDb"
+    ],
+    "source": "Download the database",
+    "target": "Hämta databasen"
+  },
+  {
+    "key": [
+      "settings.migration.backup.dbDownloaded"
+    ],
+    "source": "Downloaded {{time}}.",
+    "target": "Hämtat {{time}}."
+  },
+  {
+    "key": [
+      "settings.migration.backup.downloadFirst"
+    ],
+    "source": "Download the database first.",
+    "target": "Hämta databasen först."
+  },
+  {
+    "key": [
+      "settings.migration.backup.kbFolder"
+    ],
+    "source": "Knowledge bases folder: {{path}}",
+    "target": "Katalog för kunskapsbaser: {{path}}"
+  },
+  {
+    "key": [
+      "settings.migration.backup.filesFolder"
+    ],
+    "source": "Files folder: {{path}}",
+    "target": "Filkatalog: {{path}}"
+  },
+  {
+    "key": [
+      "settings.migration.backup.location.label"
+    ],
+    "source": "Where is the backup?",
+    "target": "Var finns säkerhetskopian?"
+  },
+  {
+    "key": [
+      "settings.migration.backup.action"
+    ],
+    "source": "I've backed up everything",
+    "target": "Jag har säkerhetskopierat allt"
+  },
+  {
+    "key": [
+      "settings.migration.backup.done"
+    ],
+    "source": "Backed up {{time}} to {{location}}.",
+    "target": "Säkerhetskopierat {{time}} till {{location}}."
+  },
+  {
+    "key": [
+      "settings.migration.copy.starting"
+    ],
+    "source": "Starting…",
+    "target": "Startar…"
+  },
+  {
+    "key": [
+      "settings.migration.copy.checking"
+    ],
+    "source": "Checking what there is to copy…",
+    "target": "Kontrollerar vad som finns att kopiera…"
+  },
+  {
+    "key": [
+      "settings.migration.copy.preparing"
+    ],
+    "source": "Preparing the new database…",
+    "target": "Förbereder den nya databasen…"
+  },
+  {
+    "key": [
+      "settings.migration.copy.again"
+    ],
+    "source": "Copy again",
+    "target": "Kopiera igen"
+  },
+  {
+    "key": [
+      "settings.migration.copy.stopTitle"
+    ],
+    "source": "Stop copying?",
+    "target": "Stoppa kopieringen?"
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.progress"
+    ],
+    "source": "Rows: {{done}} of {{total}}",
+    "target": "Rader: {{done}} av {{total}}"
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.done"
+    ],
+    "source": "Tables: {{tables}}. Rows: {{rows}}.",
+    "target": "Tabeller: {{tables}}. Rader: {{rows}}."
+  },
+  {
+    "key": [
+      "settings.migration.copy.testRun"
+    ],
+    "source": "Test run",
+    "target": "Testkörning"
+  },
+  {
+    "key": [
+      "settings.migration.copy.done"
+    ],
+    "source": "Copied: {{done}} of {{total}}",
+    "target": "Kopierat: {{done}} av {{total}}"
+  },
+  {
+    "key": [
+      "settings.migration.kb.progress"
+    ],
+    "source": "Entries: {{done}} of {{total}}",
+    "target": "Poster: {{done}} av {{total}}"
+  },
+  {
+    "key": [
+      "settings.migration.error.notCopied"
+    ],
+    "source": "It wasn't copied.",
+    "target": "Den kopierades inte."
+  },
+  {
+    "key": [
+      "settings.migration.error.kbIngesting"
+    ],
+    "source": "It is still adding content.",
+    "target": "Innehåll läggs fortfarande till."
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.orphans.title"
+    ],
+    "source": "Some rows belong to deleted items",
+    "target": "Vissa rader tillhör borttagna objekt"
+  },
+  {
+    "key": [
+      "settings.migration.copyDb.left"
+    ],
+    "source": "Rows left out: {{count}}",
+    "target": "Utelämnade rader: {{count}}"
+  },
+  {
+    "key": [
+      "settings.migration.kb.leaveBehind"
+    ],
+    "source": "Leave it behind",
+    "target": "Lämna den kvar"
+  },
+  {
+    "key": [
+      "settings.migration.files.keepBucket"
+    ],
+    "source": "Keep the bucket's file",
+    "target": "Behåll lagringsbucketens fil"
+  },
+  {
+    "key": [
+      "settings.migration.files.acceptMissing"
+    ],
+    "source": "Move without this file",
+    "target": "Flytta utan den här filen"
+  },
+  {
+    "key": [
+      "settings.migration.copy.applyNext"
+    ],
+    "source": "This applies to the next copy.",
+    "target": "Detta gäller nästa kopiering."
+  },
+  {
+    "key": [
+      "settings.migration.need.title"
+    ],
+    "source": "What you'll need",
+    "target": "Det du behöver"
+  },
+  {
+    "key": [
+      "settings.migration.start.showSettings"
+    ],
+    "source": "Show the settings",
+    "target": "Visa inställningarna"
+  },
+  {
+    "key": [
+      "settings.migration.gate.title"
+    ],
+    "source": "Start the new instance?",
+    "target": "Starta den nya instansen?"
+  },
+  {
+    "key": [
+      "settings.migration.gate.factBackup"
+    ],
+    "source": "Backup confirmed: {{location}}",
+    "target": "Säkerhetskopia bekräftad: {{location}}"
+  },
+  {
+    "key": [
+      "settings.migration.gate.factCopies"
+    ],
+    "source": "Every copy is done or not needed",
+    "target": "Alla kopior är klara eller behövs inte"
+  },
+  {
+    "key": [
+      "settings.migration.gate.factChecked"
+    ],
+    "source": "The copy is checked",
+    "target": "Kopian är kontrollerad"
+  },
+  {
+    "key": [
+      "settings.migration.gate.action"
+    ],
+    "source": "Continue",
+    "target": "Fortsätt"
+  },
+  {
+    "key": [
+      "settings.migration.start.action"
+    ],
+    "source": "The new instance is running",
+    "target": "Den nya instansen körs"
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.action"
+    ],
+    "source": "Check the copy",
+    "target": "Kontrollera kopian"
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.again"
+    ],
+    "source": "Check again",
+    "target": "Kontrollera igen"
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.running"
+    ],
+    "source": "Checking the copy…",
+    "target": "Kontrollerar kopian…"
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.here"
+    ],
+    "source": "This instance",
+    "target": "Den här instansen"
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.there"
+    ],
+    "source": "The copy",
+    "target": "Kopian"
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.notChecked"
+    ],
+    "source": "Not checked here.",
+    "target": "Inte kontrollerat här."
+  },
+  {
+    "key": [
+      "settings.migration.checkTarget.accept"
+    ],
+    "source": "Continue",
+    "target": "Fortsätt"
+  },
+  {
+    "key": [
+      "settings.migration.tryIt.title"
+    ],
+    "source": "Try it yourself",
+    "target": "Prova själv"
+  },
+  {
+    "key": [
+      "settings.migration.tryIt.signIn"
+    ],
+    "source": "Sign in to the new instance.",
+    "target": "Logga in på den nya instansen."
+  },
+  {
+    "key": [
+      "settings.migration.tryIt.file"
+    ],
+    "source": "Run a flow that reads a file.",
+    "target": "Kör ett flöde som läser en fil."
+  },
+  {
+    "key": [
+      "settings.migration.tryIt.kb"
+    ],
+    "source": "Search a knowledge base.",
+    "target": "Sök i en kunskapsbas."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.stopTarget"
+    ],
+    "source": "Stop the new instance.",
+    "target": "Stoppa den nya instansen."
+  },
+  {
+    "key": [
+      "settings.migration.recovery.ackStopped"
+    ],
+    "source": "The new instance is stopped",
+    "target": "Den nya instansen är stoppad"
+  },
+  {
+    "key": [
+      "settings.migration.recovery.ackRestored"
+    ],
+    "source": "The database is restored",
+    "target": "Databasen är återställd"
+  },
+  {
+    "key": [
+      "messages.loadOlder"
+    ],
+    "source": "Load older messages",
+    "target": "Läs in äldre meddelanden"
+  },
+  {
+    "key": [
+      "messages.loadError"
+    ],
+    "source": "Could not load messages.",
+    "target": "Det gick inte att läsa in meddelanden."
+  },
+  {
+    "key": [
+      "mcp.servers.errorConfiguration"
+    ],
+    "source": "Configuration error: {{detail}}",
+    "target": "Konfigurationsfel: {{detail}}"
+  },
+  {
+    "key": [
+      "mcp.servers.errorConnection"
+    ],
+    "source": "Connection failed: {{detail}}",
+    "target": "Anslutningen misslyckades: {{detail}}"
+  },
+  {
+    "key": [
+      "mcp.servers.errorSystem"
+    ],
+    "source": "System error: {{detail}}",
+    "target": "Systemfel: {{detail}}"
+  },
+  {
+    "key": [
+      "mcp.servers.errorRuntime"
+    ],
+    "source": "Runtime error: {{detail}}",
+    "target": "Körningsfel: {{detail}}"
+  },
+  {
+    "key": [
+      "mcp.servers.errorLoading"
+    ],
+    "source": "Error loading server: {{detail}}",
+    "target": "Fel när servern lästes in: {{detail}}"
+  },
+  {
+    "key": [
+      "globalVars.columnAccess"
+    ],
+    "source": "Access",
+    "target": "Åtkomst"
+  },
+  {
+    "key": [
+      "globalVars.shared"
+    ],
+    "source": "Shared",
+    "target": "Delad"
+  },
+  {
+    "key": [
+      "globalVars.sharedValueHidden"
+    ],
+    "source": "Shared value hidden",
+    "target": "Delat värde dolt"
+  },
+  {
+    "key": [
+      "globalVars.columnActions"
+    ],
+    "source": "Actions",
+    "target": "Åtgärder"
+  },
+  {
+    "key": [
+      "sidebar.category.triggers"
+    ],
+    "source": "Triggers",
+    "target": "Utlösare"
+  },
+  {
+    "key": [
+      "files.errorRenaming"
+    ],
+    "source": "Error renaming file",
+    "target": "Fel när filen fick nytt namn"
+  },
+  {
+    "key": [
+      "(empty file)"
+    ],
+    "source": "(empty file)",
+    "target": "(tom fil)"
+  },
+  {
+    "key": [
+      "assistant.slashCommands.label"
+    ],
+    "source": "Assistant commands",
+    "target": "Assistentkommandon"
+  },
+  {
+    "key": [
+      "trace.dateRangeLabel"
+    ],
+    "source": "{{start}} - {{end}}",
+    "target": "{{start}} – {{end}}"
+  },
+  {
+    "key": [
+      "table.pageSizeSelectorLabel"
+    ],
+    "source": "Page size:",
+    "target": "Sidstorlek:"
+  },
+  {
+    "key": [
+      "table.ariaPageSizeSelectorLabel"
+    ],
+    "source": "Page size",
+    "target": "Sidstorlek"
+  },
+  {
+    "key": [
+      "table.ariaHeaderSelection"
+    ],
+    "source": "Column with header selection",
+    "target": "Kolumn med huvudmarkering"
+  },
+  {
+    "key": [
+      "table.ariaRowToggleSelection"
+    ],
+    "source": "Press Space to toggle row selection",
+    "target": "Tryck på mellanslag för att växla radmarkering"
+  },
+  {
+    "key": [
+      "table.ariaChecked"
+    ],
+    "source": "checked",
+    "target": "markerad"
+  },
+  {
+    "key": [
+      "table.ariaUnchecked"
+    ],
+    "source": "unchecked",
+    "target": "omarkerad"
+  },
+  {
+    "key": [
+      "table.ariaIndeterminate"
+    ],
+    "source": "indeterminate",
+    "target": "indeterminerad"
+  },
+  {
+    "key": [
+      "table.ariaSortableColumn"
+    ],
+    "source": "Press Enter to sort",
+    "target": "Tryck på Retur för att sortera"
+  },
+  {
+    "key": [
+      "table.ariaFilterColumn"
+    ],
+    "source": "Press Ctrl+Enter to open the filter",
+    "target": "Tryck på Ctrl+Retur för att öppna filtret"
+  },
+  {
+    "key": [
+      "multiselect.textPrefix"
+    ],
+    "source": "Text:",
+    "target": "Text:"
+  },
+  {
+    "key": [
+      "common.close"
+    ],
+    "source": "Close",
+    "target": "Stäng"
+  },
+  {
+    "key": [
+      "common.dialog"
+    ],
+    "source": "Dialog",
+    "target": "Dialogruta"
+  },
+  {
+    "key": [
+      "common.empty"
+    ],
+    "source": "Empty",
+    "target": "Tom"
+  },
+  {
+    "key": [
+      "deployments.oneVersion"
+    ],
+    "source": "1 VERSION",
+    "target": "1 VERSION"
+  },
+  {
+    "key": [
+      "flowBuilderWelcome.closeLabel"
+    ],
+    "source": "Close welcome overlay",
+    "target": "Stäng välkomstlagret"
+  },
+  {
+    "key": [
+      "sharing.inherited.title"
+    ],
+    "source": "Inherited from Access Control",
+    "target": "Ärvt från åtkomstkontrollen"
+  },
+  {
+    "key": [
+      "sharing.inherited.empty"
+    ],
+    "source": "No inherited role access.",
+    "target": "Ingen ärvd rollåtkomst."
+  },
+  {
+    "key": [
+      "sharing.inherited.loading"
+    ],
+    "source": "Loading inherited access…",
+    "target": "Läser in ärvd åtkomst…"
+  },
+  {
+    "key": [
+      "sharing.inherited.loadingMore"
+    ],
+    "source": "Loading more inherited access…",
+    "target": "Läser in mer ärvd åtkomst…"
+  },
+  {
+    "key": [
+      "sharing.inherited.showMore"
+    ],
+    "source": "Show more ({{loaded}} of {{total}})",
+    "target": "Visa fler ({{loaded}} av {{total}})"
+  },
+  {
+    "key": [
+      "sharing.inherited.manage"
+    ],
+    "source": "Manage in Access Control",
+    "target": "Hantera i åtkomstkontrollen"
+  },
+  {
+    "key": [
+      "sharing.inherited.scope.global"
+    ],
+    "source": "Global",
+    "target": "Global"
+  },
+  {
+    "key": [
+      "sharing.inherited.scope.workspace"
+    ],
+    "source": "Workspace",
+    "target": "Arbetsyta"
+  },
+  {
+    "key": [
+      "sharing.inherited.scope.project"
+    ],
+    "source": "Project",
+    "target": "Projekt"
+  },
+  {
+    "key": [
+      "sharing.inherited.status.revoked"
+    ],
+    "source": "Revoked",
+    "target": "Återkallad"
+  },
+  {
+    "key": [
+      "sharing.inherited.action.revoke"
+    ],
+    "source": "Revoke",
+    "target": "Återkalla"
+  },
+  {
+    "key": [
+      "sharing.inherited.action.restore"
+    ],
+    "source": "Restore",
+    "target": "Återställ"
+  },
+  {
+    "key": [
+      "sharing.inherited.action.superuser"
+    ],
+    "source": "Superuser — can't be revoked here",
+    "target": "Superanvändare – kan inte återkallas här"
+  },
+  {
+    "key": [
+      "sharing.inherited.revoke.confirm.title"
+    ],
+    "source": "Revoke access for {{target}}?",
+    "target": "Återkalla åtkomsten för {{target}}?"
+  },
+  {
+    "key": [
+      "sharing.inherited.restore.confirm.title"
+    ],
+    "source": "Restore access for {{target}}?",
+    "target": "Återställa åtkomsten för {{target}}?"
+  },
+  {
+    "key": [
+      "sharing.inherited.toast.revoked"
+    ],
+    "source": "Access revoked for {{target}}.",
+    "target": "Åtkomsten har återkallats för {{target}}."
+  },
+  {
+    "key": [
+      "sharing.inherited.toast.revokeFailed"
+    ],
+    "source": "Could not revoke access",
+    "target": "Det gick inte att återkalla åtkomsten"
+  },
+  {
+    "key": [
+      "sharing.inherited.toast.restored"
+    ],
+    "source": "Access restored for {{target}}.",
+    "target": "Åtkomsten har återställts för {{target}}."
+  },
+  {
+    "key": [
+      "sharing.inherited.toast.restoreFailed"
+    ],
+    "source": "Could not restore access",
+    "target": "Det gick inte att återställa åtkomsten"
+  },
+  {
+    "key": [
+      "multiEdit.unknownAuthor"
+    ],
+    "source": "Someone",
+    "target": "Någon"
+  },
+  {
+    "key": [
+      "multiEdit.banner.description"
+    ],
+    "source": "Review changes before saving.",
+    "target": "Granska ändringarna innan du sparar."
+  },
+  {
+    "key": [
+      "multiEdit.banner.descriptionSelf"
+    ],
+    "source": "Review changes before saving.",
+    "target": "Granska ändringarna innan du sparar."
+  },
+  {
+    "key": [
+      "multiEdit.banner.review"
+    ],
+    "source": "Review changes",
+    "target": "Granska ändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.title"
+    ],
+    "source": "Review Version Changes",
+    "target": "Granska versionsändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.yourChanges"
+    ],
+    "source": "Your changes",
+    "target": "Dina ändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.selectChanges"
+    ],
+    "source": "Select changes to include",
+    "target": "Välj ändringar att ta med"
+  },
+  {
+    "key": [
+      "multiEdit.badge.conflict"
+    ],
+    "source": "Conflict",
+    "target": "Konflikt"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.chooseVersion"
+    ],
+    "source": "Select which version to keep.",
+    "target": "Välj vilken version som ska behållas."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.keepMine"
+    ],
+    "source": "Keep my version",
+    "target": "Behåll min version"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.keepTheirs"
+    ],
+    "source": "Keep {{name}}'s version",
+    "target": "Behåll versionen från {{name}}"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.changesAvailable"
+    ],
+    "source": "Available changes",
+    "target": "Tillgängliga ändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.showChanges"
+    ],
+    "source": "Show changes",
+    "target": "Visa ändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.hideChanges"
+    ],
+    "source": "Hide changes",
+    "target": "Dölj ändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.noTheirChanges"
+    ],
+    "source": "No changes to choose from",
+    "target": "Inga ändringar att välja bland"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.noYourChanges"
+    ],
+    "source": "You have no unsaved changes",
+    "target": "Du har inga osparade ändringar"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.before"
+    ],
+    "source": "Before",
+    "target": "Före"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.after"
+    ],
+    "source": "After",
+    "target": "Efter"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.cancel"
+    ],
+    "source": "Cancel",
+    "target": "Avbryt"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.loadLatest"
+    ],
+    "source": "Load Latest",
+    "target": "Läs in senaste"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.confirm"
+    ],
+    "source": "Duplicate Flow",
+    "target": "Duplicera flöde"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.duplicating"
+    ],
+    "source": "Duplicating...",
+    "target": "Duplicerar..."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.overwrite"
+    ],
+    "source": "Update Current Flow",
+    "target": "Uppdatera aktuellt flöde"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.overwriting"
+    ],
+    "source": "Updating...",
+    "target": "Uppdaterar..."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.overwriteFailed"
+    ],
+    "source": "The flow could not be updated.",
+    "target": "Det gick inte att uppdatera flödet."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.discardArchiveLabel"
+    ],
+    "source": "Saved when discarding a conflict",
+    "target": "Sparat när en konflikt kastades"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.duplicateFailed"
+    ],
+    "source": "Could not duplicate the flow",
+    "target": "Det gick inte att duplicera flödet"
+  },
+  {
+    "key": [
+      "multiEdit.badge.added"
+    ],
+    "source": "Added",
+    "target": "Tillagd"
+  },
+  {
+    "key": [
+      "multiEdit.badge.removed"
+    ],
+    "source": "Removed",
+    "target": "Borttagen"
+  },
+  {
+    "key": [
+      "multiEdit.badge.modified"
+    ],
+    "source": "Modified",
+    "target": "Ändrad"
+  },
+  {
+    "key": [
+      "multiEdit.change.nodeAdded"
+    ],
+    "source": "New node added to the flow.",
+    "target": "Ny nod har lagts till i flödet."
+  },
+  {
+    "key": [
+      "multiEdit.change.nodeRemoved"
+    ],
+    "source": "Node removed from the flow.",
+    "target": "Nod har tagits bort från flödet."
+  },
+  {
+    "key": [
+      "multiEdit.change.fieldLong"
+    ],
+    "source": "{{field}} updated.",
+    "target": "{{field}} uppdaterades."
+  },
+  {
+    "key": [
+      "multiEdit.change.nodeMoved"
+    ],
+    "source": "Moved on the canvas.",
+    "target": "Flyttad på arbetsytan."
+  },
+  {
+    "key": [
+      "multiEdit.draft.title"
+    ],
+    "source": "Unsaved changes from {{time}}",
+    "target": "Osparade ändringar från {{time}}"
+  },
+  {
+    "key": [
+      "multiEdit.draft.restore"
+    ],
+    "source": "Restore",
+    "target": "Återställ"
+  },
+  {
+    "key": [
+      "multiEdit.draft.discard"
+    ],
+    "source": "Discard",
+    "target": "Kasta"
+  },
+  {
+    "key": [
+      "multiEdit.loadLatest.title"
+    ],
+    "source": "Load the latest version?",
+    "target": "Läsa in den senaste versionen?"
+  },
+  {
+    "key": [
+      "multiEdit.loadLatest.cancel"
+    ],
+    "source": "Cancel",
+    "target": "Avbryt"
+  },
+  {
+    "key": [
+      "multiEdit.loadLatest.confirm"
+    ],
+    "source": "Load Latest",
+    "target": "Läs in senaste"
+  },
+  {
+    "key": [
+      "multiEdit.badge.actionRequired"
+    ],
+    "source": "Action required",
+    "target": "Åtgärd krävs"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.conflictDescription"
+    ],
+    "source": "— Changes made by multiple people.",
+    "target": "– Ändringar gjorda av flera personer."
+  },
+  {
+    "key": [
+      "multiEdit.dialog.keepingMine"
+    ],
+    "source": "Keeping my version",
+    "target": "Behåller min version"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.keepingTheirs"
+    ],
+    "source": "Keeping {{name}}'s version",
+    "target": "Behåller versionen från {{name}}"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.expandConflict"
+    ],
+    "source": "Show the versions of {{component}}",
+    "target": "Visa versionerna av {{component}}"
+  },
+  {
+    "key": [
+      "multiEdit.dialog.collapseConflict"
+    ],
+    "source": "Hide the versions of {{component}}",
+    "target": "Dölj versionerna av {{component}}"
+  },
+  {
+    "key": [
+      "multiEdit.change.unnamedComponent"
+    ],
+    "source": "Unnamed component",
+    "target": "Namnlös komponent"
+  },
+  {
+    "key": [
+      "slider.strict"
+    ],
+    "source": "Strict",
+    "target": "Strikt"
+  },
+  {
+    "key": [
+      "slider.permissive"
+    ],
+    "source": "Permissive",
+    "target": "Tillåtande"
+  },
+  {
+    "key": [
+      "playground.workflowWarning"
+    ],
+    "source": "Workflow warning",
+    "target": "Arbetsflödesvarning"
+  },
+  {
+    "key": [
+      "settings.nav.connections"
+    ],
+    "source": "Connections",
+    "target": "Anslutningar"
+  },
+  {
+    "key": [
+      "connections.title"
+    ],
+    "source": "Connections",
+    "target": "Anslutningar"
+  },
+  {
+    "key": [
+      "connections.search"
+    ],
+    "source": "Search name, handle, or account",
+    "target": "Sök namn, identifierare eller konto"
+  },
+  {
+    "key": [
+      "connections.loading"
+    ],
+    "source": "Loading connections…",
+    "target": "Läser in anslutningar…"
+  },
+  {
+    "key": [
+      "connections.empty"
+    ],
+    "source": "No connections yet.",
+    "target": "Inga anslutningar ännu."
+  },
+  {
+    "key": [
+      "connections.emptyInstance"
+    ],
+    "source": "No instance connections yet.",
+    "target": "Inga anslutningar för instansen ännu."
+  },
+  {
+    "key": [
+      "connections.noMatches"
+    ],
+    "source": "No connections match your search.",
+    "target": "Inga anslutningar matchar sökningen."
+  },
+  {
+    "key": [
+      "connections.tabs.label"
+    ],
+    "source": "Connection views",
+    "target": "Anslutningsvyer"
+  },
+  {
+    "key": [
+      "connections.columns.connection"
+    ],
+    "source": "Connection",
+    "target": "Anslutning"
+  },
+  {
+    "key": [
+      "connections.columns.owner"
+    ],
+    "source": "Owner",
+    "target": "Ägare"
+  },
+  {
+    "key": [
+      "connections.columns.account"
+    ],
+    "source": "Account",
+    "target": "Konto"
+  },
+  {
+    "key": [
+      "connections.columns.scopes"
+    ],
+    "source": "Scopes",
+    "target": "Behörighetsomfång"
+  },
+  {
+    "key": [
+      "connections.columns.lastCheck"
+    ],
+    "source": "Last check",
+    "target": "Senaste kontroll"
+  },
+  {
+    "key": [
+      "connections.columns.actions"
+    ],
+    "source": "Actions",
+    "target": "Åtgärder"
+  },
+  {
+    "key": [
+      "connections.owner.you"
+    ],
+    "source": "You",
+    "target": "Du"
+  },
+  {
+    "key": [
+      "connections.owner.instance"
+    ],
+    "source": "Instance",
+    "target": "Instans"
+  },
+  {
+    "key": [
+      "connections.owner.other"
+    ],
+    "source": "Other user",
+    "target": "Annan användare"
+  },
+  {
+    "key": [
+      "connections.owner.id"
+    ],
+    "source": "Owner ID: {{id}}",
+    "target": "Ägar-ID: {{id}}"
+  },
+  {
+    "key": [
+      "connections.add.handlePlaceholder"
+    ],
+    "source": "work",
+    "target": "arbete"
+  },
+  {
+    "key": [
+      "connections.scopes.count_one"
+    ],
+    "source": "{{count}} scope",
+    "target": "{{count}} behörighetsomfång"
+  },
+  {
+    "key": [
+      "connections.scopes.count_other"
+    ],
+    "source": "{{count}} scopes",
+    "target": "{{count}} behörighetsomfång"
+  },
+  {
+    "key": [
+      "connections.scopes.count_many"
+    ],
+    "source": "{{count}} scopes",
+    "target": "{{count}} behörighetsomfång"
+  },
+  {
+    "key": [
+      "connections.picker.selectProvider"
+    ],
+    "source": "Select a {{provider}} connection",
+    "target": "Välj en {{provider}}-anslutning"
+  },
+  {
+    "key": [
+      "connections.picker.select"
+    ],
+    "source": "Select a connection",
+    "target": "Välj en anslutning"
+  },
+  {
+    "key": [
+      "connections.picker.notFound"
+    ],
+    "source": "not found",
+    "target": "hittades inte"
+  },
+  {
+    "key": [
+      "connections.picker.requires"
+    ],
+    "source": "Requires {{scopes}}",
+    "target": "Kräver {{scopes}}"
+  },
+  {
+    "key": [
+      "connections.picker.noScopes"
+    ],
+    "source": "No scope required",
+    "target": "Inget behörighetsomfång krävs"
+  },
+  {
+    "key": [
+      "connections.picker.clear"
+    ],
+    "source": "Clear",
+    "target": "Rensa"
+  },
+  {
+    "key": [
+      "connections.picker.refresh"
+    ],
+    "source": "Refresh",
+    "target": "Uppdatera"
+  },
+  {
+    "key": [
+      "connections.picker.missingScopes"
+    ],
+    "source": "Missing {{scopes}}",
+    "target": "Saknar {{scopes}}"
+  },
+  {
+    "key": [
+      "connections.picker.userRequired"
+    ],
+    "source": "Runs as the instance, not a user",
+    "target": "Körs som instansen, inte som en användare"
+  },
+  {
+    "key": [
+      "connections.picker.instanceRequired"
+    ],
+    "source": "Runs as a user, not the instance",
+    "target": "Körs som en användare, inte som instansen"
+  },
+  {
+    "key": [
+      "connections.picker.userOwnedRequired"
+    ],
+    "source": "Not owned by the flow owner",
+    "target": "Ägs inte av flödets ägare"
+  },
+  {
+    "key": [
+      "connections.picker.instanceOwnedRequired"
+    ],
+    "source": "Not an instance connection",
+    "target": "Ingen instansanslutning"
+  },
+  {
+    "key": [
+      "connections.picker.loadFailed"
+    ],
+    "source": "Could not load connections.",
+    "target": "Det gick inte att läsa in anslutningarna."
+  },
+  {
+    "key": [
+      "connections.account.notSignedIn"
+    ],
+    "source": "Not signed in yet",
+    "target": "Ännu inte inloggad"
+  },
+  {
+    "key": [
+      "connections.account.unknown"
+    ],
+    "source": "Account unavailable",
+    "target": "Kontot är inte tillgängligt"
+  },
+  {
+    "key": [
+      "connections.account.tenant"
+    ],
+    "source": "Tenant {{tenant}}",
+    "target": "Klientorganisation {{tenant}}"
+  },
+  {
+    "key": [
+      "connections.status.ready"
+    ],
+    "source": "Ready",
+    "target": "Redo"
+  },
+  {
+    "key": [
+      "connections.status.pending"
+    ],
+    "source": "Pending",
+    "target": "Väntar"
+  },
+  {
+    "key": [
+      "connections.status.expired"
+    ],
+    "source": "Expired",
+    "target": "Upphört att gälla"
+  },
+  {
+    "key": [
+      "connections.status.revoked"
+    ],
+    "source": "Revoked",
+    "target": "Återkallad"
+  },
+  {
+    "key": [
+      "connections.status.error"
+    ],
+    "source": "Error",
+    "target": "Fel"
+  },
+  {
+    "key": [
+      "connections.status.authorize"
+    ],
+    "source": "Authorize",
+    "target": "Auktorisera"
+  },
+  {
+    "key": [
+      "connections.status.reauthorize"
+    ],
+    "source": "Reconnect",
+    "target": "Anslut på nytt"
+  },
+  {
+    "key": [
+      "connections.status.reasonMissing"
+    ],
+    "source": "The stored credential is gone.",
+    "target": "Den lagrade autentiseringsuppgiften saknas."
+  },
+  {
+    "key": [
+      "connections.scopes.none"
+    ],
+    "source": "No scopes granted",
+    "target": "Inga behörighetsomfång har beviljats"
+  },
+  {
+    "key": [
+      "connections.health.healthy"
+    ],
+    "source": "Healthy",
+    "target": "Fungerar"
+  },
+  {
+    "key": [
+      "connections.health.unhealthy"
+    ],
+    "source": "Unhealthy",
+    "target": "Fungerar inte"
+  },
+  {
+    "key": [
+      "connections.health.unknown"
+    ],
+    "source": "Not checked",
+    "target": "Inte kontrollerad"
+  },
+  {
+    "key": [
+      "connections.health.never"
+    ],
+    "source": "Never",
+    "target": "Aldrig"
+  },
+  {
+    "key": [
+      "connections.health.justNow"
+    ],
+    "source": "Just now",
+    "target": "Nyss"
+  },
+  {
+    "key": [
+      "connections.health.minutesAgo"
+    ],
+    "source": "{{minutes}}m ago",
+    "target": "För {{minutes}} min sedan"
+  },
+  {
+    "key": [
+      "connections.health.hoursAgo"
+    ],
+    "source": "{{hours}}h ago",
+    "target": "För {{hours}} tim sedan"
+  },
+  {
+    "key": [
+      "connections.health.daysAgo"
+    ],
+    "source": "{{days}}d ago",
+    "target": "För {{days}} dagar sedan"
+  },
+  {
+    "key": [
+      "connections.actions.menu"
+    ],
+    "source": "Actions for {{name}}",
+    "target": "Åtgärder för {{name}}"
+  },
+  {
+    "key": [
+      "connections.actions.test"
+    ],
+    "source": "Check credential",
+    "target": "Kontrollera autentiseringsuppgiften"
+  },
+  {
+    "key": [
+      "connections.actions.authorize"
+    ],
+    "source": "Authorize",
+    "target": "Auktorisera"
+  },
+  {
+    "key": [
+      "connections.actions.reauthorize"
+    ],
+    "source": "Reconnect",
+    "target": "Anslut på nytt"
+  },
+  {
+    "key": [
+      "connections.actions.rename"
+    ],
+    "source": "Rename",
+    "target": "Byt namn"
+  },
+  {
+    "key": [
+      "connections.actions.allowUnattended"
+    ],
+    "source": "Allow scheduled and deployed runs",
+    "target": "Tillåt schemalagda och driftsatta körningar"
+  },
+  {
+    "key": [
+      "connections.actions.revoke"
+    ],
+    "source": "Revoke",
+    "target": "Återkalla"
+  },
+  {
+    "key": [
+      "connections.actions.delete"
+    ],
+    "source": "Delete",
+    "target": "Radera"
+  },
+  {
+    "key": [
+      "connections.toast.tested"
+    ],
+    "source": "Credential checked.",
+    "target": "Autentiseringsuppgiften har kontrollerats."
+  },
+  {
+    "key": [
+      "connections.toast.renamed"
+    ],
+    "source": "Connection renamed.",
+    "target": "Anslutningens namn har ändrats."
+  },
+  {
+    "key": [
+      "connections.toast.deleted"
+    ],
+    "source": "Connection deleted.",
+    "target": "Anslutningen har raderats."
+  },
+  {
+    "key": [
+      "connections.errors.actionFailed"
+    ],
+    "source": "That did not work",
+    "target": "Det fungerade inte"
+  },
+  {
+    "key": [
+      "connections.errors.generic"
+    ],
+    "source": "The server refused the request.",
+    "target": "Servern nekade begäran."
+  },
+  {
+    "key": [
+      "connections.add.title"
+    ],
+    "source": "Add connection",
+    "target": "Lägg till anslutning"
+  },
+  {
+    "key": [
+      "connections.add.reauthorizeTitle"
+    ],
+    "source": "Reconnect {{name}}",
+    "target": "Anslut {{name}} på nytt"
+  },
+  {
+    "key": [
+      "connections.add.provider"
+    ],
+    "source": "Provider",
+    "target": "Leverantör"
+  },
+  {
+    "key": [
+      "connections.add.handle"
+    ],
+    "source": "Handle",
+    "target": "Identifierare"
+  },
+  {
+    "key": [
+      "connections.add.handleHelpLabel"
+    ],
+    "source": "Handle help",
+    "target": "Hjälp med identifieraren"
+  },
+  {
+    "key": [
+      "connections.add.registration"
+    ],
+    "source": "OAuth registration",
+    "target": "OAuth-registrering"
+  },
+  {
+    "key": [
+      "connections.add.instanceOwned"
+    ],
+    "source": "Share with the whole instance",
+    "target": "Dela med hela instansen"
+  },
+  {
+    "key": [
+      "connections.scope.risk.read"
+    ],
+    "source": "Read",
+    "target": "Läs"
+  },
+  {
+    "key": [
+      "connections.scope.risk.write"
+    ],
+    "source": "Write",
+    "target": "Skriv"
+  },
+  {
+    "key": [
+      "connections.scope.risk.destructive"
+    ],
+    "source": "Destructive",
+    "target": "Destruktiv"
+  },
+  {
+    "key": [
+      "connections.scope.conditional"
+    ],
+    "source": "For some inputs",
+    "target": "För vissa indata"
+  },
+  {
+    "key": [
+      "connections.add.scopes"
+    ],
+    "source": "Scopes to request",
+    "target": "Behörighetsomfång att begära"
+  },
+  {
+    "key": [
+      "connections.add.setupGuide"
+    ],
+    "source": "Setup guide",
+    "target": "Installationsguide"
+  },
+  {
+    "key": [
+      "connections.add.callbackLabel"
+    ],
+    "source": "Suggested redirect URI",
+    "target": "Föreslagen omdirigerings-URI"
+  },
+  {
+    "key": [
+      "connections.add.copyCallback"
+    ],
+    "source": "Copy redirect URI",
+    "target": "Kopiera omdirigerings-URI"
+  },
+  {
+    "key": [
+      "connections.add.callbackCopied"
+    ],
+    "source": "Redirect URI copied.",
+    "target": "Omdirigerings-URI:n har kopierats."
+  },
+  {
+    "key": [
+      "connections.add.cancel"
+    ],
+    "source": "Cancel",
+    "target": "Avbryt"
+  },
+  {
+    "key": [
+      "connections.add.continue"
+    ],
+    "source": "Continue",
+    "target": "Fortsätt"
+  },
+  {
+    "key": [
+      "connections.add.done"
+    ],
+    "source": "Done",
+    "target": "Klart"
+  },
+  {
+    "key": [
+      "connections.add.tryAgain"
+    ],
+    "source": "Try again",
+    "target": "Försök igen"
+  },
+  {
+    "key": [
+      "connections.add.authorize"
+    ],
+    "source": "Authorize",
+    "target": "Auktorisera"
+  },
+  {
+    "key": [
+      "connections.add.granted"
+    ],
+    "source": "Granted",
+    "target": "Beviljad"
+  },
+  {
+    "key": [
+      "connections.add.connected"
+    ],
+    "source": "Connected",
+    "target": "Ansluten"
+  },
+  {
+    "key": [
+      "connections.add.failed"
+    ],
+    "source": "Authorization did not complete.",
+    "target": "Auktoriseringen slutfördes inte."
+  },
+  {
+    "key": [
+      "connections.add.denied"
+    ],
+    "source": "The provider denied authorization.",
+    "target": "Leverantören nekade auktorisering."
+  },
+  {
+    "key": [
+      "connections.add.cleanupFailed"
+    ],
+    "source": "Connection not removed",
+    "target": "Anslutningen togs inte bort"
+  },
+  {
+    "key": [
+      "connections.add.identity"
+    ],
+    "source": "Runs as",
+    "target": "Körs som"
+  },
+  {
+    "key": [
+      "connections.add.method"
+    ],
+    "source": "How to connect",
+    "target": "Så ansluter du"
+  },
+  {
+    "key": [
+      "connections.add.methodToken"
+    ],
+    "source": "Paste a token",
+    "target": "Klistra in en token"
+  },
+  {
+    "key": [
+      "connections.add.tokenScopes"
+    ],
+    "source": "Scopes the bot token grants",
+    "target": "Behörighetsomfång som bottoken ger"
+  },
+  {
+    "key": [
+      "connections.add.allowBackgroundRuns"
+    ],
+    "source": "Allow background runs",
+    "target": "Tillåt bakgrundskörningar"
+  },
+  {
+    "key": [
+      "connections.identity.user_delegated"
+    ],
+    "source": "The signed-in user",
+    "target": "Den inloggade användaren"
+  },
+  {
+    "key": [
+      "connections.identity.bot"
+    ],
+    "source": "A bot",
+    "target": "En bot"
+  },
+  {
+    "key": [
+      "connections.identity.service"
+    ],
+    "source": "A service account",
+    "target": "Ett tjänstekonto"
+  },
+  {
+    "key": [
+      "triggers.fixAria.reconnect"
+    ],
+    "source": "Reconnect {{name}}",
+    "target": "Anslut {{name}} på nytt"
+  },
+  {
+    "key": [
+      "triggers.node.transport"
+    ],
+    "source": "Transport",
+    "target": "Transport"
+  },
+  {
+    "key": [
+      "triggers.events.payloadTree.array"
+    ],
+    "source": "Array",
+    "target": "Matris"
+  },
+  {
+    "key": [
+      "triggers.events.payloadTree.string"
+    ],
+    "source": "Text",
+    "target": "Text"
+  },
+  {
+    "key": [
+      "triggers.events.payloadTree.null"
+    ],
+    "source": "Null",
+    "target": "Null"
+  },
+  {
+    "key": [
+      "decision.minimum"
+    ],
+    "source": "Minimum",
+    "target": "Minimum"
+  },
+  {
+    "key": [
+      "evals.compare.timesMin"
+    ],
+    "source": "{{ratio}} min",
+    "target": "{{ratio}} min"
+  },
+  {
+    "key": [
+      "store.title"
+    ],
+    "source": "Langflow Store",
+    "target": "Langflow-butiken"
+  },
+  {
+    "key": [
+      "settings.nav.store"
+    ],
+    "source": "Langflow Store",
+    "target": "Langflow-butiken"
+  },
+  {
+    "key": [
+      "nodeToolbar.code"
+    ],
+    "source": "Code",
+    "target": "Kod"
+  },
+  {
+    "key": [
+      "triggers.transport.push"
+    ],
+    "source": "Push",
+    "target": "Push"
+  }
+]
