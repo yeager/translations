@@ -1,0 +1,42 @@
+<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> </arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-m</option> </arg><arg choice='plain'><replaceable>MASTER_FILE</replaceable></arg></arg> <arg choice='opt'><arg choice='plain'><option>-o</option> </arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>
+L<F-Droid-webbplats|https://gitlab.com/fdroid/fdroid-website> (markdown): katalog över installerbara FOSS-appar (fri programvara med öppen källkod) för Android-plattformen.
+SKAPA HÄRDLEDDA MODULER
+ sub parse {
+   my $self = shift;
+
+   PARAGRAPH: while (1) {
+       my ($paragraph,$pararef)=("","");
+       my $first=1;
+       my ($line,$lref)=$self->shiftline();
+       while (defined($line)) {
+           if ($line =~ m/<p>/ &amp;&amp; !$first--; ) {
+               # Inte första gången vi ser <p>.
+               # Sätt tillbaka den aktuella raden i indata,
+               #  och lägg den byggda paragrafen till utdata
+               $self->unshiftline($line,$lref);
+
+               # Nu när dokumentet är format, översätt det:
+               #   - Ta bort den inledande taggen
+               $paragraph =~ s/^<p>//s;
+
+               #   - skicka den inledande taggen (oöversatt) och
+               #     resten av stycket (översatt) till utdata
+               $self->pushline(  "<p>"
+                               . $self->translate($paragraph,$pararef)
+                               );
+
+               next PARAGRAPH;
+           } else {
+               # Lägg till i paragrafen
+               $paragraph .= $line;
+               $pararef = $lref unless(length($pararef));
+           }
+
+           # Starta om slingan
+           ($line,$lref)=$self->shiftline();
+       }
+       # Fick du inte en definierad rad? Slut på inmatningsfilen.
+       return;
+   }
+ }
+SKAPA HÄRDLEDDA MODULER

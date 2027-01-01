@@ -1,0 +1,16 @@
+{
+  "files_checked": 1,
+  "entries_checked": 5,
+  "errors": 0,
+  "warnings": 1,
+  "issues": [
+    {
+      "file": "focused.po",
+      "line": 56,
+      "severity": "warning",
+      "rule": "space-before-punctuation",
+      "message": "Remove the space before Swedish punctuation",
+      "context": " sub parse {\n   my $self = shift;\n\n   PARAGRAPH: while (1) {\n       my ($paragraph,$pararef)=(\"\",\"\");\n       my $first=1;\n       my ($line,$lref)=$self->shiftline();\n       while (defined($line)) {\n           if ($line =~ m/<p>/ && !$first--; ) {\n               # Not the first time we see <p>.\n               # Reput the current line in input,\n               #  and put the built paragraph to output\n               $self->unshiftline($line,$lref);\n\n               # Now that the document is formed, translate it:\n               #   - Remove the leading tag\n               $paragraph =~ s/^<p>//s;\n\n               #   - push to output the leading tag (untranslated) and the\n               #     rest of the paragraph (translated)\n               $self->pushline(  \"<p>\"\n                               . $self->translate($paragraph,$pararef)\n                               );\n\n               next PARAGRAPH;\n           } else {\n               # Append to the paragraph\n               $paragraph .= $line;\n               $pararef = $lref unless(length($pararef));\n           }\n\n           # Reinit the loop\n           ($line,$lref)=$self->shiftline();\n       }\n       # Did not get a defined line? End of input file.\n       return;\n   }\n }"
+    }
+  ]
+}

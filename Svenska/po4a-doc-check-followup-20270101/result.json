@@ -1,0 +1,10 @@
+{
+  "http": 202,
+  "verified": [
+    " sub parse {\n   my $self = shift;\n\n   PARAGRAPH: while (1) {\n       my ($paragraph,$pararef)=(\"\",\"\");\n       my $first=1;\n       my ($line,$lref)=$self->shiftline();\n       while (defined($line)) {\n           if ($line =~ m/<p>/ && !$first--; ) {\n               # Not the first time we see <p>.\n               # Reput the current line in input,\n               #  and put the built paragraph to output\n               $self->unshiftline($line,$lref);\n\n               # Now that the document is formed, translate it:\n               #   - Remove the leading tag\n               $paragraph =~ s/^<p>//s;\n\n               #   - push to output the leading tag (untranslated) and the\n               #     rest of the paragraph (translated)\n               $self->pushline(  \"<p>\"\n                               . $self->translate($paragraph,$pararef)\n                               );\n\n               next PARAGRAPH;\n           } else {\n               # Append to the paragraph\n               $paragraph .= $line;\n               $pararef = $lref unless(length($pararef));\n           }\n\n           # Reinit the loop\n           ($line,$lref)=$self->shiftline();\n       }\n       # Did not get a defined line? End of input file.\n       return;\n   }\n }",
+    "<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> </arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-m</option> </arg><arg choice='plain'><replaceable>MASTER_FILE</replaceable></arg></arg> <arg choice='opt'><arg choice='plain'><option>-o</option> </arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>",
+    "L<F-Droid website|https://gitlab.com/fdroid/fdroid-website> (markdown): installable catalog of FOSS (Free and Open Source Software) applications for the Android platform.",
+    "WRITING DERIVATE MODULES",
+    "WRITING DERIVATIVE MODULES"
+  ]
+}

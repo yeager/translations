@@ -1,0 +1,32 @@
+[
+  {
+    "index": 8,
+    "source": "<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> </arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-m</option> </arg><arg choice='plain'><replaceable>MASTER_FILE</replaceable></arg></arg> <arg choice='opt'><arg choice='plain'><option>-o</option> </arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>",
+    "before": "<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> </arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-m</option> </arg><arg choice='plain'><replaceable>HUVUDFIL</replaceable></arg></arg> <arg choice='opt'><arg choice='plain'><option>-o</option> </arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>",
+    "after": "<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> </arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-m</option> </arg><arg choice='plain'><replaceable>MASTER_FILE</replaceable></arg></arg> <arg choice='opt'><arg choice='plain'><option>-o</option> </arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>"
+  },
+  {
+    "index": 504,
+    "source": "L<F-Droid website|https://gitlab.com/fdroid/fdroid-website> (markdown): installable catalog of FOSS (Free and Open Source Software) applications for the Android platform.",
+    "before": "L<F-Droid-webbplats|https://gitlab.com/fdroid/fdroid-website> (markdown): installerbara katalog med FOSS-applikationer (fri och öppen källkod) för Android-plattformen.",
+    "after": "L<F-Droid-webbplats|https://gitlab.com/fdroid/fdroid-website> (markdown): katalog över installerbara FOSS-appar (fri programvara med öppen källkod) för Android-plattformen."
+  },
+  {
+    "index": 1026,
+    "source": "WRITING DERIVATE MODULES",
+    "before": "SKRIVA DERIVATMODULER",
+    "after": "SKAPA HÄRDLEDDA MODULER"
+  },
+  {
+    "index": 1146,
+    "source": " sub parse {\n   my $self = shift;\n\n   PARAGRAPH: while (1) {\n       my ($paragraph,$pararef)=(\"\",\"\");\n       my $first=1;\n       my ($line,$lref)=$self->shiftline();\n       while (defined($line)) {\n           if ($line =~ m/<p>/ && !$first--; ) {\n               # Not the first time we see <p>.\n               # Reput the current line in input,\n               #  and put the built paragraph to output\n               $self->unshiftline($line,$lref);\n\n               # Now that the document is formed, translate it:\n               #   - Remove the leading tag\n               $paragraph =~ s/^<p>//s;\n\n               #   - push to output the leading tag (untranslated) and the\n               #     rest of the paragraph (translated)\n               $self->pushline(  \"<p>\"\n                               . $self->translate($paragraph,$pararef)\n                               );\n\n               next PARAGRAPH;\n           } else {\n               # Append to the paragraph\n               $paragraph .= $line;\n               $pararef = $lref unless(length($pararef));\n           }\n\n           # Reinit the loop\n           ($line,$lref)=$self->shiftline();\n       }\n       # Did not get a defined line? End of input file.\n       return;\n   }\n }",
+    "before": " sub parse {\n   my $self = shift;\n\n   PARAGRAPH: while (1) {\n       my ($paragraph,$pararef)=(\"\",\"\");\n       my $first=1;\n       my ($line,$lref)=$self->shiftline();\n       while (defined($line)) {\n           if ($line =~ m/<p>/ &amp;&amp; !$first--; ) {\n               # Inte första gången vi ser <p>.\n               # Sätt tillbaka den aktuella raden i indata,\n               #  och lägg den byggda paragrafen till utdata\n               $self->unshiftline($line,$lref);\n\n               # Nu när dokumentet är format, översätt det:\n               #   - Ta bort den inledande taggen\n               $paragraph =~ s/^<p>//s;\n\n               #   - skicka den inledande taggen (oöversatt) och\n               #     resten av stycket (översatt) till utdata\n               $self->pushline(  \"<p>\"\n                               . $self->translate($paragraph,$pararef)\n                               );\n\n               nästa PARAGRAF;\n           } else {\n               # Lägg till i paragrafen\n               $paragraph .= $line;\n               $pararef = $lref unless(length($pararef));\n           }\n\n           # Starta om slingan\n           ($line,$lref)=$self->shiftline();\n       }\n       # Fick du inte en definierad rad? Slut på inmatningsfilen.\n       return;\n   }\n }",
+    "after": " sub parse {\n   my $self = shift;\n\n   PARAGRAPH: while (1) {\n       my ($paragraph,$pararef)=(\"\",\"\");\n       my $first=1;\n       my ($line,$lref)=$self->shiftline();\n       while (defined($line)) {\n           if ($line =~ m/<p>/ &amp;&amp; !$first--; ) {\n               # Inte första gången vi ser <p>.\n               # Sätt tillbaka den aktuella raden i indata,\n               #  och lägg den byggda paragrafen till utdata\n               $self->unshiftline($line,$lref);\n\n               # Nu när dokumentet är format, översätt det:\n               #   - Ta bort den inledande taggen\n               $paragraph =~ s/^<p>//s;\n\n               #   - skicka den inledande taggen (oöversatt) och\n               #     resten av stycket (översatt) till utdata\n               $self->pushline(  \"<p>\"\n                               . $self->translate($paragraph,$pararef)\n                               );\n\n               next PARAGRAPH;\n           } else {\n               # Lägg till i paragrafen\n               $paragraph .= $line;\n               $pararef = $lref unless(length($pararef));\n           }\n\n           # Starta om slingan\n           ($line,$lref)=$self->shiftline();\n       }\n       # Fick du inte en definierad rad? Slut på inmatningsfilen.\n       return;\n   }\n }"
+  },
+  {
+    "index": 1385,
+    "source": "WRITING DERIVATIVE MODULES",
+    "before": "SKRIVA DERIVATMODULER",
+    "after": "SKAPA HÄRDLEDDA MODULER"
+  }
+]
