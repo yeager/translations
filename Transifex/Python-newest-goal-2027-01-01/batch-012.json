@@ -1,0 +1,212 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ead939b2f93c595efc68afc74382542b:l:sv",
+    "source": "Types are written like this: ``<class 'int'>``.",
+    "previous": "Typer skrivs på detta sätt: ``<klass 'int'>``.",
+    "proposal": "Typer skrivs på detta sätt: ``<class 'int'>``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b922c30f2c092134d1e1668f67db4599:l:sv",
+    "source": "``int(string)`` with default base 10.",
+    "previous": "``int(sträng)`` med standardbas 10.",
+    "proposal": "``int(string)`` med standardbas 10.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d5614563b26af7425c95246149f46ad1:l:sv",
+    "source": "``str(integer)``.",
+    "previous": "``str(heltal)``.",
+    "proposal": "``str(integer)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:364730451f7cb2427e1c93c183719ecb:l:sv",
+    "source": "``repr(integer)``.",
+    "previous": "``repr(heltal)``.",
+    "proposal": "``repr(integer)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b5b8eef0861c2c97e673dbdb0876f31d:l:sv",
+    "source": "``int(string, base)`` with base 2, 4, 8, 16, or 32.",
+    "previous": "``int(sträng, bas)`` med bas 2, 4, 8, 16 eller 32.",
+    "proposal": "``int(string, base)`` med bas 2, 4, 8, 16 eller 32.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:70e72a91999afb3f4510957eba442c91:l:sv",
+    "source": "All other operations from here on block using the :term:`per-object lock`.",
+    "previous": "Alla andra operationer från och med nu blockeras med hjälp av :termen:`per-object lock`.",
+    "proposal": "Alla andra operationer från och med nu blockeras med hjälp av :term:`objektspecifikt lås <per-object lock>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:682c2829b7ecab073dd2bca2739d62a9:l:sv",
+    "source": "# NOT atomic: read-modify-write\nlst[i] = lst[i] + 1\n\n# NOT atomic: check-then-act\nif lst:\n    item = lst.pop()\n\n# NOT thread-safe: iteration while modifying\nfor item in lst:\n    process(item)  # another thread may modify lst",
+    "previous": "# INTE atomär: läsa-ändra-skriva\nlst[i] = lst[i] + 1\n\n# INTE atomär: kontrollera-så-agera\nif lst:\n    objekt = lst.pop()\n\n# INTE trådsäker: iteration medan modifiering\nför objekt i lst:\n    process(item) # en annan tråd kan modifiera lst",
+    "proposal": "# INTE atomär: läsa-ändra-skriva\nlst[i] = lst[i] + 1\n\n# INTE atomär: kontrollera-så-agera\nif lst:\n    item = lst.pop()\n\n# INTE trådsäker: iteration under ändring\nfor item in lst:\n    process(item)  # en annan tråd kan ändra lst",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:0efa4639040c639c5e4f7564d130813d:l:sv",
+    "source": "All other operations from here on hold the :term:`per-object lock`.",
+    "previous": "Alla andra operationer från och med nu har :termen:`per-object lock`.",
+    "proposal": "Alla andra operationer från och med nu har :term:`objektspecifikt lås <per-object lock>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:d429032052a262c4b7c01065327a2f6a:l:sv",
+    "source": "# Safe: use a lock for concurrent access\nimport threading\nlock = threading.Lock()\ndata = bytearray(1000)\nview = memoryview(data)\n\nwith lock:\n    view[0:500] = b'x' * 500",
+    "previous": "# Säkert: använd ett lås för samtidig åtkomst\nimportera trådning\nlock = threading.Lock()\ndata = bytearray(1000)\nvy = minnesvy(data)\n\nmed lås:\n    vy[0:500] = b'x' * 500",
+    "proposal": "# Säkert: använd ett lås för samtidig åtkomst\nimport threading\nlock = threading.Lock()\ndata = bytearray(1000)\nview = memoryview(data)\n\nwith lock:\n    view[0:500] = b'x' * 500",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--allocation:s:cfa8253e969cb256102a7a0b99cdc736:l:sv",
+    "source": "PyObject *foo = PyObject_CallNoArgs((PyObject *)&PyFoo_Type);",
+    "previous": "PyObject *foo = PyObject_CallNoArgs((PyObject *)&PyFoo_Type);",
+    "proposal": "PyObject *foo = PyObject_CallNoArgs((PyObject *)&PyFoo_Type);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--allocation:s:d4d766ae51633981c4288b94563f687c:l:sv",
+    "source": "PyObject *list_instance = PyObject_CallNoArgs((PyObject *)&PyList_Type);",
+    "previous": "PyObject *list_instance = PyObject_CallNoArgs((PyObject *)&PyList_Type);",
+    "proposal": "PyObject *list_instance = PyObject_CallNoArgs((PyObject *)&PyList_Type);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--apiabiversion:s:cbf7366f080a6f12742c09ee6b71cec0:l:sv",
+    "source": "``0x00FF0000``",
+    "previous": "```0x00FF0000```",
+    "proposal": "``0x00FF0000``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:4978b411155bd9d97758e4f48a2a2b50:l:sv",
+    "source": "This format does not accept :term:`bytes-like objects <bytes-like object>`.  If you want to accept filesystem paths and convert them to C character strings, it is preferable to use the ``O&`` format with :c:func:`PyUnicode_FSConverter` as *converter*.",
+    "previous": "Detta format accepterar inte :term:`bytesliknande objekt <bytes-like object>`.  Om du vill acceptera sökvägar i filsystemet och konvertera dem till C-teckensträngar är det bättre att använda formatet ``O&amp;`` med :c:func:`PyUnicode_FSConverter` som *konverterare*.",
+    "proposal": "Detta format accepterar inte :term:`bytesliknande objekt <bytes-like object>`.  Om du vill acceptera sökvägar i filsystemet och konvertera dem till C-teckensträngar är det bättre att använda formatet ``O&`` med :c:func:`PyUnicode_FSConverter` som *converter*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:e62cdac5b338df82112217291231930f:l:sv",
+    "source": "``s*`` (:class:`str` or :term:`bytes-like object`) [Py_buffer]",
+    "previous": "``s*`` (:klass:`str` eller :term:`bytesliknande objekt`) [Py_buffer]",
+    "proposal": "``s*`` (:class:`str` eller :term:`bytesliknande objekt <bytes-like object>`) [Py_buffer]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:ef2164ca50665ae32bc87ff5e475b802:l:sv",
+    "source": "This format accepts Unicode objects as well as bytes-like objects. It fills a :c:type:`Py_buffer` structure provided by the caller. In this case the resulting C string may contain embedded NUL bytes. Unicode objects are converted to C strings using ``'utf-8'`` encoding.",
+    "previous": "Detta format accepterar Unicode-objekt såväl som bytes-liknande objekt. Det fyller en :c:type:`Py_buffer`-struktur som tillhandahålls av anroparen. I detta fall kan den resulterande C-strängen innehålla inbäddade NUL-bytes. Unicode-objekt konverteras till C-strängar med kodningen ``'utf-8``.",
+    "proposal": "Detta format accepterar Unicode-objekt såväl som bytesliknande objekt. Det fyller en :c:type:`Py_buffer`-struktur som tillhandahålls av anroparen. I detta fall kan den resulterande C-strängen innehålla inbäddade NUL-bytes. Unicode-objekt konverteras till C-strängar med kodningen ``'utf-8'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:efb6bb98b6df01a0f08928d750a55d44:l:sv",
+    "source": "``s#`` (:class:`str`, read-only :term:`bytes-like object`) [const char \\*, :c:type:`Py_ssize_t`]",
+    "previous": "``s#`` (:class:`str`, skrivskyddad :term:`bytesliknande objekt`) [const char \\*, :c:type:`Py_ssize_t`]",
+    "proposal": "``s#`` (:class:`str`, skrivskyddad :term:`bytesliknande objekt <bytes-like object>`) [const char \\*, :c:type:`Py_ssize_t`]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:5b7ca3b1d996977b2adc24a8fb55f209:l:sv",
+    "source": "Like ``s``, but the Python object may also be ``None``, in which case the C pointer is set to ``NULL``.",
+    "previous": "Som ````, men Python-objektet kan också vara ``None``, i vilket fall C-pekaren sätts till ``NULL``.",
+    "proposal": "Som ``s``, men Python-objektet kan också vara ``None``, i vilket fall C-pekaren sätts till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:50692da991cb59340232a1c21c390dcb:l:sv",
+    "source": "``z*`` (:class:`str`, :term:`bytes-like object` or ``None``) [Py_buffer]",
+    "previous": "``z*`` (:class:`str`, :term:`bytesliknande objekt` eller ``None``) [Py_buffer]",
+    "proposal": "``z*`` (:class:`str`, :term:`bytesliknande objekt <bytes-like object>` eller ``None``) [Py_buffer]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:01c53aeb755854e8f8277147dd3505ca:l:sv",
+    "source": "Like ``s*``, but the Python object may also be ``None``, in which case the ``buf`` member of the :c:type:`Py_buffer` structure is set to ``NULL``.",
+    "previous": "Som ``*``, men Python-objektet kan också vara ``None``, i vilket fall ``buf``-medlemmen i :c:type:`Py_buffer`-strukturen sätts till ``NULL``.",
+    "proposal": "Som ``s*``, men Python-objektet kan också vara ``None``, i vilket fall ``buf``-medlemmen i :c:type:`Py_buffer`-strukturen sätts till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:ca8392081f91788e4a88f65ab43eb739:l:sv",
+    "source": "``z#`` (:class:`str`, read-only :term:`bytes-like object` or ``None``) [const char \\*, :c:type:`Py_ssize_t`]",
+    "previous": "``z#`` (:class:`str`, skrivskyddad :term:`bytesliknande objekt` eller ``None``) [const char \\*, :c:type:`Py_ssize_t`]",
+    "proposal": "``z#`` (:class:`str`, skrivskyddad :term:`bytesliknande objekt <bytes-like object>` eller ``None``) [const char \\*, :c:type:`Py_ssize_t`]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:dea57d551b0acc73866156795b8f803e:l:sv",
+    "source": "Like ``s#``, but the Python object may also be ``None``, in which case the C pointer is set to ``NULL``.",
+    "previous": "Som ``#``, men Python-objektet kan också vara ``None``, i vilket fall C-pekaren sätts till ``NULL``.",
+    "proposal": "Som ``s#``, men Python-objektet kan också vara ``None``, i vilket fall C-pekaren sätts till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:11036fe349a638190ac3ad39f8448811:l:sv",
+    "source": "``y`` (read-only :term:`bytes-like object`) [const char \\*]",
+    "previous": "``y`` (skrivskyddad :term:`bytesliknande objekt`) [const char \\*]",
+    "proposal": "``y`` (skrivskyddad :term:`bytesliknande objekt <bytes-like object>`) [const char \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:46b0b8b6b61f59fd34f3adec7ce7db70:l:sv",
+    "source": "This format converts a bytes-like object to a C pointer to a :ref:`borrowed <c-arg-borrowed-buffer>` character string; it does not accept Unicode objects.  The bytes buffer must not contain embedded null bytes; if it does, a :exc:`ValueError` exception is raised.",
+    "previous": "Detta format konverterar ett bytes-liknande objekt till en C-pekare till en :ref:``borrowed <c-arg-borrowed-buffer>`` teckensträng; det accepterar inte Unicode-objekt.  Bytesbufferten får inte innehålla inbäddade nollbytes; om den gör det, uppstår ett :exc:`ValueError`-undantag.",
+    "proposal": "Detta format konverterar ett bytesliknande objekt till en C-pekare till en :ref:`lånad <c-arg-borrowed-buffer>` teckensträng; det accepterar inte Unicode-objekt.  Bytesbufferten får inte innehålla inbäddade nollbytes; om den gör det, uppstår ett :exc:`ValueError`-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:be2c02e119a72fddd038c637024f257f:l:sv",
+    "source": "``y*`` (:term:`bytes-like object`) [Py_buffer]",
+    "previous": "``y*`` (:term:`bytesliknande objekt`) [Py_buffer]",
+    "proposal": "``y*`` (:term:`bytesliknande objekt <bytes-like object>`) [Py_buffer]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:614e06fa95b96efe9575e1bcac69ed2e:l:sv",
+    "source": "``y#`` (read-only :term:`bytes-like object`) [const char \\*, :c:type:`Py_ssize_t`]",
+    "previous": "``y#`` (skrivskyddad :term:`bytesliknande objekt`) [const char \\*, :c:type:`Py_ssize_t`]",
+    "proposal": "``y#`` (skrivskyddad :term:`bytesliknande objekt <bytes-like object>`) [const char \\*, :c:type:`Py_ssize_t`]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:05936adab81c6ab7aa82502077b5d7d7:l:sv",
+    "source": "``w*`` (read-write :term:`bytes-like object`) [Py_buffer]",
+    "previous": "``w*`` (skrivläsning :term:`bytesliknande objekt`) [Py_buffer]",
+    "proposal": "``w*`` (läs- och skrivbar :term:`bytesliknande objekt <bytes-like object>`) [Py_buffer]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:6f8d212d7597a9014029dbcdc9e1356d:l:sv",
+    "source": "``h`` (:class:`int`) [short int]",
+    "previous": "``h`` (:klass:`int`) [kort int]",
+    "proposal": "``h`` (:class:`int`) [short int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:50ace0146f37885d853383e3ed9e4e57:l:sv",
+    "source": "``i`` (:class:`int`) [int]",
+    "previous": "``i`` (:klass:`int`) [int]",
+    "proposal": "``i`` (:class:`int`) [int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:8255a3c64f56821f3287fd715a02c476:l:sv",
+    "source": "``L`` (:class:`int`) [long long]",
+    "previous": "``L`` (:klass:`int`) [lång lång]",
+    "proposal": "``L`` (:class:`int`) [long long]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:86d6b6b7f4ec370615701ba05a330d4a:l:sv",
+    "source": "``K`` (:class:`int`) [unsigned long long]",
+    "previous": "``K`` (:klass:`int`) [osignerad lång lång]",
+    "proposal": "``K`` (:class:`int`) [unsigned long long]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:2da87e1a9afd2767e9c9812a1f7da76f:l:sv",
+    "source": "Register *callback* as a dictionary watcher. Return a non-negative integer id which must be passed to future calls to :c:func:`PyDict_Watch`. In case of error (e.g. no more watcher IDs available), return ``-1`` and set an exception.",
+    "previous": "Registrera *callback* som en dictionary watcher. Returnera ett icke-negativt heltals-id som måste skickas till framtida anrop till :c:func:`PyDict_Watch`. I händelse av fel (t.ex. inga fler bevaknings-IDs tillgängliga), returnera ``\\-1`` och sätt ett undantag.",
+    "proposal": "Registrera *callback* som en ordboksbevakare. Returnera ett icke-negativt heltals-id som måste skickas till framtida anrop till :c:func:`PyDict_Watch`. I händelse av fel (t.ex. inga fler bevaknings-IDs tillgängliga), returnera ``-1`` och sätt ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:c30959afbf2877190aabb010f74cb334:l:sv",
+    "source": "Clear watcher identified by *watcher_id* previously returned from :c:func:`PyDict_AddWatcher`. Return ``0`` on success, ``-1`` on error (e.g. if the given *watcher_id* was never registered.)",
+    "previous": "Rensa bevakare identifierad av *watcher_id* som tidigare returnerats från :c:func:`PyDict_AddWatcher`. Returnerar ``0`` vid framgång, ``\\-1`` vid fel (t.ex. om det givna *watcher_id* aldrig registrerades)",
+    "proposal": "Rensa bevakare identifierad av *watcher_id* som tidigare returnerats från :c:func:`PyDict_AddWatcher`. Returnerar ``0`` vid framgång, ``-1`` vid fel (t.ex. om det givna *watcher_id* aldrig registrerades)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:ff8d593f4df85ef4bda08ad58fb6688b:l:sv",
+    "source": "Mark dictionary *dict* as watched. The callback granted *watcher_id* by :c:func:`PyDict_AddWatcher` will be called when *dict* is modified or deallocated. Return ``0`` on success or ``-1`` on error.",
+    "previous": "Markera ordboken *dict* som bevakad. Återkallelsen som tilldelats *watcher_id* av :c:func:`PyDict_AddWatcher` kommer att anropas när *dict* ändras eller avallokeras. Returnerar ``0`` vid framgång eller ``\\-1`` vid fel.",
+    "proposal": "Markera ordboken *dict* som bevakad. Återanropsfunktionen som tilldelats *watcher_id* av :c:func:`PyDict_AddWatcher` kommer att anropas när *dict* ändras eller avallokeras. Returnerar ``0`` vid framgång eller ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:543cd37e641c1fbce9eb6ed065b3c9b1:l:sv",
+    "source": "Mark dictionary *dict* as no longer watched. The callback granted *watcher_id* by :c:func:`PyDict_AddWatcher` will no longer be called when *dict* is modified or deallocated. The dict must previously have been watched by this watcher. Return ``0`` on success or ``-1`` on error.",
+    "previous": "Markera ordboken *dict* som inte längre bevakad. Återkallelsen som tilldelades *watcher_id* av :c:func:`PyDict_AddWatcher` kommer inte längre att anropas när *dict* ändras eller avallokeras. Dict måste tidigare ha bevakats av denna bevakare. Returnerar ``0`` vid framgång eller ``\\-1`` vid fel.",
+    "proposal": "Markera ordboken *dict* som inte längre bevakad. Återanropsfunktionen som tilldelades *watcher_id* av :c:func:`PyDict_AddWatcher` kommer inte längre att anropas när *dict* ändras eller avallokeras. Dict måste tidigare ha bevakats av denna bevakare. Returnerar ``0`` vid framgång eller ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:f139adcdc048d021678b8026b6af4bca:l:sv",
+    "source": "If the callback sets an exception, it must return ``-1``; this exception will be printed as an unraisable exception using :c:func:`PyErr_WriteUnraisable`. Otherwise it should return ``0``.",
+    "previous": "Om callbacken anger ett undantag måste den returnera ``\\-1``; detta undantag kommer att skrivas ut som ett undantag som inte kan bedömas med :c:func:`PyErr_WriteUnraisable`. Annars bör det returnera ``0``.",
+    "proposal": "Om återanropsfunktionen anger ett undantag måste den returnera ``-1``; detta undantag kommer att skrivas ut som ett undantag som inte kan resas med :c:func:`PyErr_WriteUnraisable`. Annars bör det returnera ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:210a78b5246c07b8f03c47e12c1c8b56:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetFromErrnoWithFilenameObject`, but the filename is given as a C string.  *filename* is decoded from the :term:`filesystem encoding and error handler`.",
+    "previous": "Liknar :c:func:`PyErr_SetFromErrnoWithFilenameObject`, men filnamnet anges som en C-sträng.  *filename* är avkodad från :term:`filsystemets kodning och felhantering`.",
+    "proposal": "Liknar :c:func:`PyErr_SetFromErrnoWithFilenameObject`, men filnamnet anges som en C-sträng.  *filename* är avkodad från :term:`filsystemets kodning och felhantering <filesystem encoding and error handler>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:bce0330b7025f4cba58cf5fc88b99dea:l:sv",
+    "source": "Similar to :c:func:`PyErr_SetExcFromWindowsErr`, with the additional behavior that if *filename* is not ``NULL``, it is passed to the constructor of :exc:`OSError` as a third parameter to be used to define the :attr:`!filename` attribute of the exception instance.",
+    "previous": "Liknar :c:func:`PyErr_SetExcFromWindowsErr`, med det ytterligare beteendet att om *filnamn* inte är ``NULL``, skickas det till konstruktören av :exc:`OSError` som en tredje parameter som används för att definiera attributet :attr:`!filnamn` för undantagsinstansen.",
+    "proposal": "Liknar :c:func:`PyErr_SetExcFromWindowsErr`, med det ytterligare beteendet att om *filename* inte är ``NULL``, skickas det till konstruktören av :exc:`OSError` som en tredje parameter som används för att definiera attributet :attr:`!filename` för undantagsinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:c3e5112ef433699fb2620b2b96c274da:l:sv",
+    "source": "Like :c:func:`PyErr_SyntaxLocationObject`, but *filename* is a byte string decoded from the :term:`filesystem encoding and error handler`.",
+    "previous": "Som :c:func:`PyErr_SyntaxLocationObject`, men *filnamn* är en byte-sträng avkodad från :term:`filsystemets kodning och felhantering`.",
+    "proposal": "Som :c:func:`PyErr_SyntaxLocationObject`, men *filename* är en byte-sträng avkodad från :term:`filsystemets kodning och felhantering <filesystem encoding and error handler>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:33997c86f404f852c6b8d58548ed9356:l:sv",
+    "source": "Similar to :c:func:`PyErr_WarnExplicitObject` except that *message* and *module* are UTF-8 encoded strings, and *filename* is decoded from the :term:`filesystem encoding and error handler`.",
+    "previous": "Liknar :c:func:`PyErr_WarnExplicitObject` förutom att *message* och *module* är UTF-8-kodade strängar och *filename* är avkodad från :term:`filsystemets kodning och felhantering`.",
+    "proposal": "Liknar :c:func:`PyErr_WarnExplicitObject` förutom att *message* och *module* är UTF-8-kodade strängar och *filename* är avkodad från :term:`filsystemets kodning och felhantering <filesystem encoding and error handler>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:b236f7f2de4125b7c3e77e848c427cc4:l:sv",
+    "source": "Test whether the error indicator is set.  If set, return the exception *type* (the first argument to the last call to one of the ``PyErr_Set*`` functions or to :c:func:`PyErr_Restore`).  If not set, return ``NULL``.  You do not own a reference to the return value, so you do not need to :c:func:`Py_DECREF` it.",
+    "previous": "Testar om felindikatorn är inställd.  Om den är inställd, returneras undantagets *typ* (det första argumentet till det senaste anropet till en av funktionerna ``PyErr_Set*`` eller till :c:func:`PyErr_Restore``).  Om den inte är inställd returneras ``NULL``.  Du äger inte en referens till returvärdet, så du behöver inte :c:func:`Py_DECREF` det.",
+    "proposal": "Testar om felindikatorn är inställd.  Om den är inställd, returneras undantagets *typ* (det första argumentet till det senaste anropet till en av funktionerna ``PyErr_Set*`` eller till :c:func:`PyErr_Restore``).  Om den inte är inställd returneras ``NULL``.  Du äger inte en referens till returvärdet, så du behöver inte :c:func:`Py_DECREF` det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:050cf8d8d1165b0a713608ab4e4c5bcc:l:sv",
+    "source": "This function is now also available in the :ref:`limited API <limited-c-api>`.",
+    "previous": "Denna funktion är nu också tillgänglig i :ref:``limited API <limited-c-api>`.",
+    "proposal": "Denna funktion är nu också tillgänglig i :ref:`det begränsade API:et <limited-c-api>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:b77627adaf97353245a56378ca82a07c:l:sv",
+    "source": ":exc:`ArithmeticError`",
+    "previous": ":exc:`Aritmetiskt fel`",
+    "proposal": ":exc:`ArithmeticError`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:57d9ecdc7c98909726b855c465e6b462:l:sv",
+    "source": ":exc:`ConnectionAbortedError`",
+    "previous": ":exc:`Fel vid avbruten anslutning`",
+    "proposal": ":exc:`ConnectionAbortedError`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:fff0c7dd526c33874be6c1e0e5f65de7:l:sv",
+    "source": ":exc:`ConnectionResetError`",
+    "previous": ":exc:`Fel vid återställning av anslutning`",
+    "proposal": ":exc:`ConnectionResetError`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--extension-modules:s:1154e1885604d4fa399e0d695c0b8618:l:sv",
+    "source": "static struct PyModuleDef spam_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"spam\",\n    ...\n};\n\nPyMODINIT_FUNC\nPyInit_spam(void)\n{\n    return PyModuleDef_Init(&spam_module);\n}",
+    "previous": "static struct PyModuleDef spam_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"spam\",\n    ...\n};\n\nPyMODINIT_FUNC\nPyInit_spam(void)\n{\n    return PyModuleDef_Init(&spam_module);\n}",
+    "proposal": "static struct PyModuleDef spam_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"spam\",\n    ...\n};\n\nPyMODINIT_FUNC\nPyInit_spam(void)\n{\n    return PyModuleDef_Init(&spam_module);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:badaec1ee9c64f35347e660da5b4d0c9:l:sv",
+    "source": "Write string *s* to file object *p*.  Return ``0`` on success or ``-1`` on failure; the appropriate exception will be set.",
+    "previous": "Skriv sträng *s* till filobjekt *p*.  Returnerar ``0`` vid framgång eller ``\\-1`` vid misslyckande; lämpligt undantag kommer att ställas in.",
+    "proposal": "Skriv sträng *s* till filobjekt *p*.  Returnerar ``0`` vid framgång eller ``-1`` vid misslyckande; lämpligt undantag kommer att ställas in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--float:s:cf4b92e056e94b9ed318df5f941a4abb:l:sv",
+    "source": "Return value: ``0`` if all is OK, ``-1`` if error (and an exception is set, most likely :exc:`OverflowError`).",
+    "previous": "Returvärde: ``0`` om allt är OK, ``\\-1`` om fel (och ett undantag anges, troligen :exc:`OverflowError`).",
+    "proposal": "Returvärde: ``0`` om allt är OK, ``-1`` om fel (och ett undantag anges, troligen :exc:`OverflowError`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--float:s:9881296c0fbad616f626803accf7464b:l:sv",
+    "source": "Return value: The unpacked double.  On error, this is ``-1.0`` and :c:func:`PyErr_Occurred` is true (and an exception is set, most likely :exc:`OverflowError`).",
+    "previous": "Returvärde: Den uppackade dubbelteckningen.  Vid fel är detta ``\\-1.0`` och :c:func:`PyErr_Occurred` är true (och ett undantag anges, troligen :exc:`OverflowError`).",
+    "proposal": "Returvärde: Det uppackade double-värdet.  Vid fel är detta ``-1.0`` och :c:func:`PyErr_Occurred` är sant (och ett undantag anges, troligen :exc:`OverflowError`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:424a6a954ecb5ca2ce76a541f7ae4571:l:sv",
+    "source": "Return a :term:`borrowed reference` to the :attr:`~function.__module__` attribute of the :ref:`function object <user-defined-funcs>` *op*. It can be *NULL*.",
+    "previous": "Returnerar en :term:`lånad referens` till attributet :attr:`~function.__module__` i :ref:`funktionsobjektet <user-defined-funcs>` *op*. Det kan vara *NULL*.",
+    "proposal": "Returnerar en :term:`lånad referens <borrowed reference>` till attributet :attr:`~function.__module__` i :ref:`funktionsobjektet <user-defined-funcs>` *op*. Det kan vara *NULL*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:93ea27bd219639844ef676e809e9c26d:l:sv",
+    "source": "Raises :exc:`SystemError` and returns ``-1`` on failure.",
+    "previous": "Utlöser :exc:`SystemError` och returnerar ``\\-1`` vid misslyckande.",
+    "proposal": "Utlöser :exc:`SystemError` och returnerar ``-1`` vid misslyckande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:022d1a13e9efc0d5012a4ede22a76009:l:sv",
+    "source": "Register *callback* as a function watcher for the current interpreter. Return an ID which may be passed to :c:func:`PyFunction_ClearWatcher`. In case of error (e.g. no more watcher IDs available), return ``-1`` and set an exception.",
+    "previous": "Registrera *callback* som en funktionsvakt för den aktuella tolken. Returnerar ett ID som kan skickas till :c:func:`PyFunction_ClearWatcher`. I händelse av fel (t.ex. inga fler ID:n tillgängliga), returnera ``\\-1`` och sätt ett undantag.",
+    "proposal": "Registrera *callback* som en funktionsbevakare för den aktuella tolken. Returnerar ett ID som kan skickas till :c:func:`PyFunction_ClearWatcher`. I händelse av fel (t.ex. inga fler ID:n tillgängliga), returnera ``-1`` och sätt ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:3211fef26934f352ebbca227bbf01b07:l:sv",
+    "source": "Clear watcher identified by *watcher_id* previously returned from :c:func:`PyFunction_AddWatcher` for the current interpreter. Return ``0`` on success, or ``-1`` and set an exception on error (e.g.  if the given *watcher_id* was never registered.)",
+    "previous": "Rensa den observatör som identifieras av *watcher_id* och som tidigare returnerats från :c:func:`PyFunction_AddWatcher` för den aktuella tolken. Returnerar ``0`` vid framgång, eller ``\\-1`` och sätter ett undantag vid fel (t.ex. om det givna *watcher_id* aldrig registrerades)",
+    "proposal": "Avregistrera den bevakare som identifieras av *watcher_id* och som tidigare returnerats från :c:func:`PyFunction_AddWatcher` för den aktuella tolken. Returnerar ``0`` vid framgång, eller ``-1`` och sätter ett undantag vid fel (t.ex. om det givna *watcher_id* aldrig registrerades)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:68669a45a77d41b1d289d6167e533d96:l:sv",
+    "source": "If *event* is ``PyFunction_EVENT_CREATE`` or ``PyFunction_EVENT_DESTROY`` then *new_value* will be ``NULL``. Otherwise, *new_value* will hold a :term:`borrowed reference` to the new value that is about to be stored in *func* for the attribute that is being modified.",
+    "previous": "Om *event* är ``PyFunction_EVENT_CREATE`` eller ``PyFunction_EVENT_DESTROY`` så kommer *new_value* att vara ``NULL``. Annars kommer *new_value* att innehålla en :term:`lånad referens` till det nya värde som ska lagras i *func* för det attribut som modifieras.",
+    "proposal": "Om *event* är ``PyFunction_EVENT_CREATE`` eller ``PyFunction_EVENT_DESTROY`` så kommer *new_value* att vara ``NULL``. Annars kommer *new_value* att innehålla en :term:`lånad referens <borrowed reference>` till det nya värde som ska lagras i *func* för det attribut som modifieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--function:s:f139adcdc048d021678b8026b6af4bca:l:sv",
+    "source": "If the callback sets an exception, it must return ``-1``; this exception will be printed as an unraisable exception using :c:func:`PyErr_WriteUnraisable`. Otherwise it should return ``0``.",
+    "previous": "Om callbacken anger ett undantag måste den returnera ``\\-1``; detta undantag kommer att skrivas ut som ett undantag som inte kan bedömas med :c:func:`PyErr_WriteUnraisable`. Annars bör det returnera ``0``.",
+    "proposal": "Om återanropsfunktionen anger ett undantag måste den returnera ``-1``; detta undantag kommer att skrivas ut som ett undantag som inte kan resas med :c:func:`PyErr_WriteUnraisable`. Annars bör det returnera ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--hash:s:4b53b0fb76a4cf09d4566427c9f0cc4d:l:sv",
+    "source": "The function cannot fail: it cannot return ``-1``.",
+    "previous": "Funktionen kan inte misslyckas: den kan inte returnera ``\\-1``.",
+    "proposal": "Funktionen kan inte misslyckas: den kan inte returnera ``-1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--import:s:bc8897ba563850b0308a4b211d19eafe:l:sv",
+    "source": "Similar to :c:func:`PyImport_AddModuleRef`, but return a :term:`borrowed reference` and *name* is a Python :class:`str` object.",
+    "previous": "Liknar :c:func:`PyImport_AddModuleRef`, men returnerar en :term:`lånad referens` och *namn* är ett Python :class:`str`\\-objekt.",
+    "proposal": "Liknar :c:func:`PyImport_AddModuleRef`, men returnerar en :term:`lånad referens <borrowed reference>` och *name* är ett Python :class:`str`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--import:s:886d423f2b74413c8db282a873fd4412:l:sv",
+    "source": "Similar to :c:func:`PyImport_AddModuleRef`, but return a :term:`borrowed reference`.",
+    "previous": "Liknar :c:func:`PyImport_AddModuleRef`, men returnerar en :term:`lånad referens`.",
+    "proposal": "Liknar :c:func:`PyImport_AddModuleRef`, men returnerar en :term:`lånad referens <borrowed reference>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--import:s:2df497c764675d9711ef5a08a9b1ce6b:l:sv",
+    "source": "Return the magic number for Python bytecode files (a.k.a. :file:`.pyc` file). The magic number should be present in the first four bytes of the bytecode file, in little-endian byte order. Returns ``-1`` on error.",
+    "previous": "Returnerar det magiska numret för Python-bytekodfiler (även känd som :file:`.pyc`\\-fil). Det magiska numret bör finnas i de första fyra byte i bytecode-filen, i little-endian byte-ordning. Returnerar ``\\-1`` vid fel.",
+    "proposal": "Returnerar det magiska numret för Python-bytekodfiler (även känd som :file:`.pyc`\\-fil). Det magiska numret bör finnas i de första fyra byte i bytekodfilen, i byteordningen little-endian. Returnerar ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--import:s:9569322355ff38b15fbb07312fa16d5a:l:sv",
+    "source": "Return value of ``-1`` upon failure.",
+    "previous": "Returnerar värdet ``\\-1`` vid fel.",
+    "proposal": "Returnerar värdet ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:5067cac9732f699ea6074013bea4b5eb:l:sv",
+    "source": "Create a new initialization configuration using :ref:`Isolated Configuration <init-isolated-conf>` default values.",
+    "previous": "Skapa en ny initieringskonfiguration med hjälp av :ref:``Isolated Configuration <init-isolated-conf>`` standardvärden.",
+    "proposal": "Skapa en ny initieringskonfiguration med hjälp av :ref:`Isolated Configuration <init-isolated-conf>`` standardvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:721e23afee62df0b404074c05c6eb512:l:sv",
+    "source": "``\"allocator\"``",
+    "previous": "``\"fördelare\"``",
+    "proposal": "``\"allocator\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e70304d93cf9253b8784086e75088002:l:sv",
+    "source": ":c:member:`allocator <PyPreConfig.allocator>`",
+    "previous": ":c:member:`allokator <PyPreConfig.allokator>`",
+    "proposal": ":c:member:`allokator <PyPreConfig.allocator>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:26d632fefed46f011e8006d0ee8d279a:l:sv",
+    "source": "``list[str]``",
+    "previous": "``list[str]```",
+    "proposal": "``list[str]``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:bea5e171ceac51e3f1facaa0cc25959f:l:sv",
+    "source": "``\"base_prefix\"``",
+    "previous": "``\"basprefix\"``",
+    "proposal": "``\"base_prefix\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:f68725ed1973b801685800c594f9c0aa:l:sv",
+    "source": "``\"buffered_stdio\"``",
+    "previous": "``\"buffrad_stdio\"``",
+    "proposal": "``\"buffered_stdio\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
