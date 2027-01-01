@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:270cff44c79b93f18dd8cc136d84074b:l:sv",
+    "source": "// A process-wide flag\nstatic int loaded = 0;\n\n// Mutex to provide thread safety (only needed for free-threaded Python)\nstatic PyMutex modinit_mutex = {0};\n\nstatic int\nexec_module(PyObject* module)\n{\n    PyMutex_Lock(&modinit_mutex);\n    if (loaded) {\n        PyMutex_Unlock(&modinit_mutex);\n        PyErr_SetString(PyExc_ImportError,\n                        \"cannot load module more than once per process\");\n        return -1;\n    }\n    loaded = 1;\n    PyMutex_Unlock(&modinit_mutex);\n    // ... rest of initialization\n}",
+    "previous": "// A process-wide flag\nstatic int loaded = 0;\n\n// Mutex to provide thread safety (only needed for free-threaded Python)\nstatic PyMutex modinit_mutex = {0};\n\nstatic int\nexec_module(PyObject* module)\n{\n    PyMutex_Lock(&modinit_mutex);\n    if (loaded) {\n        PyMutex_Unlock(&modinit_mutex);\n        PyErr_SetString(PyExc_ImportError,\n                        \"cannot load module more than once per process\");\n        return -1;\n    }\n    loaded = 1;\n    PyMutex_Unlock(&modinit_mutex);\n    // ... rest of initialization\n}",
+    "proposal": "// A process-wide flag\nstatic int loaded = 0;\n\n// Mutex to provide thread safety (only needed for free-threaded Python)\nstatic PyMutex modinit_mutex = {0};\n\nstatic int\nexec_module(PyObject* module)\n{\n    PyMutex_Lock(&modinit_mutex);\n    if (loaded) {\n        PyMutex_Unlock(&modinit_mutex);\n        PyErr_SetString(PyExc_ImportError,\n                        \"cannot load module more than once per process\");\n        return -1;\n    }\n    loaded = 1;\n    PyMutex_Unlock(&modinit_mutex);\n    // ... rest of initialization\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:0be60153db1e9ef8a1202d19a407a725:l:sv",
+    "source": "If your module's :c:member:`PyModuleDef.m_clear` function is able to prepare for future re-initialization, it should clear the ``loaded`` flag. In this case, your module won't support multiple instances existing *concurrently*, but it will, for example, support being loaded after Python runtime shutdown (:c:func:`Py_FinalizeEx`) and re-initialization (:c:func:`Py_Initialize`).",
+    "previous": "Om din moduls :c:member:`PyModuleDef.m_clear`\\-funktion kan förbereda för framtida återinitialisering, bör den rensa ``loaded``\\-flaggan. I det här fallet kommer din modul inte att stödja flera instanser som existerar *samtidigt*, men den kommer till exempel att stödja laddning efter Python-körtidsavstängning (:c:func:`Py_FinalizeEx`) och ominitialisering (:c:func:`Py_Initialize`).",
+    "proposal": "Om din moduls :c:member:`PyModuleDef.m_clear`\\-funktion kan förbereda för framtida återinitialisering, bör den rensa ``loaded``\\-flaggan. I det här fallet kommer din modul inte att stödja flera instanser som existerar *samtidigt*, men den kommer till exempel att stödja laddning efter Python-körtidsavstängning (:c:func:`Py_FinalizeEx`) och ominitialisering (:c:func:`Py_Initialize`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:ccd73f14acb2c14b923ef543541fa640:l:sv",
+    "source": "Module State Access from Functions",
+    "previous": "Modulstatusåtkomst från funktioner",
+    "proposal": "Åtkomst till modultillstånd från funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:5343e2aae7e3eec991eb413b152ef31a:l:sv",
+    "source": "Accessing the state from module-level functions is straightforward. Functions get the module object as their first argument; for extracting the state, you can use ``PyModule_GetState``::",
+    "previous": "Det är enkelt att komma åt tillståndet från funktioner på modulnivå. Funktioner får modulobjektet som sitt första argument; för att extrahera tillståndet kan du använda ``PyModule_GetState``::",
+    "proposal": "Det är enkelt att komma åt tillståndet från funktioner på modulnivå. Funktioner får modulobjektet som sitt första argument; för att extrahera tillståndet kan du använda ``PyModule_GetState``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:2e0748e6f85f1db8c7482fd2baa99eb7:l:sv",
+    "source": "static PyObject *\nfunc(PyObject *module, PyObject *args)\n{\n    my_struct *state = (my_struct*)PyModule_GetState(module);\n    if (state == NULL) {\n        return NULL;\n    }\n    // ... rest of logic\n}",
+    "previous": "statiskt PyObjekt *\nfunc(PyObject *modul, PyObject *args)\n{\n    my_struct *state = (my_struct*)PyModule_GetState(module);\n    if (tillstånd == NULL) {\n        returnera NULL;\n    }\n    // ... resten av logiken\n}",
+    "proposal": "static PyObject *\nfunc(PyObject *module, PyObject *args)\n{\n    my_struct *state = (my_struct*)PyModule_GetState(module);\n    if (state == NULL) {\n        return NULL;\n    }\n    // ... rest of logic\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d3f60460470fb2604020d492e2e89bc7:l:sv",
+    "source": "``PyModule_GetState`` may return ``NULL`` without setting an exception if there is no module state, i.e. ``PyModuleDef.m_size`` was zero. In your own module, you're in control of ``m_size``, so this is easy to prevent.",
+    "previous": "``PyModule_GetState`` kan returnera ``NULL`` utan att sätta ett undantag om det inte finns något modultillstånd, dvs. ``PyModuleDef.m_size`` var noll. I din egen modul har du kontroll över ``m_size``, så det här är lätt att förhindra.",
+    "proposal": "``PyModule_GetState`` kan returnera ``NULL`` utan att sätta ett undantag om det inte finns något modultillstånd, dvs. ``PyModuleDef.m_size`` var noll. I din egen modul har du kontroll över ``m_size``, så det här är lätt att förhindra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:13f7805f41833c139490b90a37ba6e60:l:sv",
+    "source": "Heap Types",
+    "previous": "Typer av högar",
+    "proposal": "Heapallokerade typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:1df736ace6bad92e189190adace6cb86:l:sv",
+    "source": "Traditionally, types defined in C code are *static*; that is, ``static PyTypeObject`` structures defined directly in code and initialized using ``PyType_Ready()``.",
+    "previous": "Traditionellt är typer som definieras i C-kod *statiska*, det vill säga ``static PyTypeObject`` -strukturer som definieras direkt i koden och initialiseras med ``PyType_Ready()``.",
+    "proposal": "Traditionellt är typer som definieras i C-kod *statiska*, det vill säga ``static PyTypeObject`` -strukturer som definieras direkt i koden och initialiseras med ``PyType_Ready()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:82352f909df5867d4f9f02c1f96edada:l:sv",
+    "source": "Such types are necessarily shared across the process. Sharing them between module objects requires paying attention to any state they own or access. To limit the possible issues, static types are immutable at the Python level: for example, you can't set ``str.myattribute = 123``.",
+    "previous": "Sådana typer delas nödvändigtvis över hela processen. Att dela dem mellan modulobjekt kräver att man är uppmärksam på alla tillstånd som de äger eller har åtkomst till. För att begränsa de möjliga problemen är statiska typer oföränderliga på Python-nivå: du kan till exempel inte ställa in ``str.myattribute = 123``.",
+    "proposal": "Sådana typer delas nödvändigtvis över hela processen. Att dela dem mellan modulobjekt kräver att man är uppmärksam på alla tillstånd som de äger eller har åtkomst till. För att begränsa de möjliga problemen är statiska typer oföränderliga på Python-nivå: du kan till exempel inte ställa in ``str.myattribute = 123``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:8aac77a7f2036031fc5b813829b8ad73:l:sv",
+    "source": "Sharing truly immutable objects between interpreters is fine, as long as they don't provide access to mutable objects. However, in CPython, every Python object has a mutable implementation detail: the reference count. Changes to the refcount are guarded by the GIL. Thus, code that shares any Python objects across interpreters implicitly depends on CPython's current, process-wide GIL.",
+    "previous": "Att dela verkligt oföränderliga objekt mellan tolkar är bra, så länge de inte ger åtkomst till föränderliga objekt. I CPython har dock varje Python-objekt en föränderlig implementeringsdetalj: referensantalet. Ändringar av referensantalet skyddas av GIL. Kod som delar Python-objekt mellan olika tolkar är således implicit beroende av CPythons aktuella, processomfattande GIL.",
+    "proposal": "Att dela verkligt oföränderliga objekt mellan tolkar är bra, så länge de inte ger åtkomst till föränderliga objekt. I CPython har dock varje Python-objekt en föränderlig implementeringsdetalj: referensantalet. Ändringar av referensantalet skyddas av GIL. Kod som delar Python-objekt mellan olika tolkar är således implicit beroende av CPythons aktuella, processomfattande GIL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:8d235380ed9b0b39a49e6a88f8aba0fd:l:sv",
+    "source": "Because they are immutable and process-global, static types cannot access \"their\" module state. If any method of such a type requires access to module state, the type must be converted to a *heap-allocated type*, or *heap type* for short. These correspond more closely to classes created by Python's ``class`` statement.",
+    "previous": "Eftersom de är oföränderliga och processglobala kan statiska typer inte komma åt \"sitt\" modultillstånd. Om någon metod av en sådan typ kräver åtkomst till modultillståndet måste typen konverteras till en *heap-allokerad typ*, eller *heap-typ* förkortat. Dessa motsvarar mer klasser som skapas av Pythons ``class`` statement.",
+    "proposal": "Eftersom statiska typer är oföränderliga och processglobala kan de inte komma åt ”sitt” modultillstånd. Om någon metod av en sådan typ behöver åtkomst till modultillståndet måste typen omvandlas till en *heapallokerad typ*. Sådana typer motsvarar närmare de klasser som skapas av Pythons ``class``-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e3e35c52b0741eeb7d8ff1c2cbdd29ca:l:sv",
+    "source": "For new modules, using heap types by default is a good rule of thumb.",
+    "previous": "För nya moduler är det en bra tumregel att använda heap-typer som standard.",
+    "proposal": "För nya moduler är det en bra tumregel att använda heap-typer som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:6dcc786f86c22d4d903f345d8a25c504:l:sv",
+    "source": "Changing Static Types to Heap Types",
+    "previous": "Ändra statiska typer till heap-typer",
+    "proposal": "Ändra statiska typer till heapallokerade typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:b225f554ef66b335c73b5df41252c457:l:sv",
+    "source": "Static types can be converted to heap types, but note that the heap type API was not designed for \"lossless\" conversion from static types—that is, creating a type that works exactly like a given static type. So, when rewriting the class definition in a new API, you are likely to unintentionally change a few details (e.g. pickleability or inherited slots). Always test the details that are important to you.",
+    "previous": "Statiska typer kan konverteras till heap-typer, men observera att API:et för heap-typer inte utformades för \"förlustfri\" konvertering från statiska typer - det vill säga att skapa en typ som fungerar exakt som en given statisk typ. Så när du skriver om klassdefinitionen i ett nytt API kommer du sannolikt att oavsiktligt ändra några detaljer (t.ex. pickleability eller ärvda slots). Testa alltid de detaljer som är viktiga för dig.",
+    "proposal": "Statiska typer kan omvandlas till heapallokerade typer, men API:et utformades inte för ”förlustfri” konvertering från statiska typer, det vill säga för att skapa en typ som fungerar exakt som en viss statisk typ. När du skriver om klassdefinitionen med det nya API:et ändrar du därför sannolikt några detaljer oavsiktligt, till exempel möjligheten att serialisera med pickle eller ärvda typplatser. Testa alltid de detaljer som är viktiga för dig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:552c13c04f9ba1280803b0f95347ef16:l:sv",
+    "source": "Watch out for the following two points in particular (but note that this is not a comprehensive list):",
+    "previous": "Var särskilt uppmärksam på följande två punkter (men observera att detta inte är en uttömmande lista):",
+    "proposal": "Var särskilt uppmärksam på följande två punkter (men observera att detta inte är en uttömmande lista):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:9e72a66924c8f575c1904351961ea5dd:l:sv",
+    "source": "Unlike static types, heap type objects are mutable by default. Use the :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` flag to prevent mutability.",
+    "previous": "Till skillnad från statiska typer är objekt av typen heap muterbara som standard. Använd flaggan :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` för att förhindra föränderlighet.",
+    "proposal": "Till skillnad från statiska typer är objekt av typen heap muterbara som standard. Använd flaggan :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` för att förhindra föränderlighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:f508884e402d63c34d26220184cbe1da:l:sv",
+    "source": "Heap types inherit :c:member:`~PyTypeObject.tp_new` by default, so it may become possible to instantiate them from Python code. You can prevent this with the :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` flag.",
+    "previous": "Heap-typer ärver :c:member:`~PyTypeObject.tp_new` som standard, så det kan bli möjligt att instansiera dem från Python-kod. Du kan förhindra detta med flaggan :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION`.",
+    "proposal": "Heap-typer ärver :c:member:`~PyTypeObject.tp_new` som standard, så det kan bli möjligt att instansiera dem från Python-kod. Du kan förhindra detta med flaggan :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:4ceb2f802176bb930c8ceb0839cf425c:l:sv",
+    "source": "Defining Heap Types",
+    "previous": "Definiera heap-typer",
+    "proposal": "Definiera heapallokerade typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:167dbf14016bddfa4a03fa3c77756fd3:l:sv",
+    "source": "Heap types can be created by filling a :c:struct:`PyType_Spec` structure, a description or \"blueprint\" of a class, and calling :c:func:`PyType_FromModuleAndSpec` to construct a new class object.",
+    "previous": "Heap-typer kan skapas genom att fylla en :c:struct:`PyType_Spec`\\-struktur, en beskrivning eller \"blueprint\" av en klass, och anropa :c:func:`PyType_FromModuleAndSpec` för att konstruera ett nytt klassobjekt.",
+    "proposal": "Heapallokerade typer kan skapas genom att fylla i en :c:struct:`PyType_Spec`-struktur, en beskrivning eller ”ritning” av en klass, och anropa :c:func:`PyType_FromModuleAndSpec` för att konstruera ett nytt klassobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:47e443ede88b7be134826bc3695454ef:l:sv",
+    "source": "Other functions, like :c:func:`PyType_FromSpec`, can also create heap types, but :c:func:`PyType_FromModuleAndSpec` associates the module with the class, allowing access to the module state from methods.",
+    "previous": "Andra funktioner, som :c:func:`PyType_FromSpec`, kan också skapa heap-typer, men :c:func:`PyType_FromModuleAndSpec` associerar modulen med klassen, vilket ger tillgång till modultillståndet från metoder.",
+    "proposal": "Andra funktioner, som :c:func:`PyType_FromSpec`, kan också skapa heap-typer, men :c:func:`PyType_FromModuleAndSpec` associerar modulen med klassen, vilket ger tillgång till modultillståndet från metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:eb7b8556b1ebb6dc5efd46fc2d2ee9be:l:sv",
+    "source": "The class should generally be stored in *both* the module state (for safe access from C) and the module's ``__dict__`` (for access from Python code).",
+    "previous": "Klassen bör i allmänhet lagras i *både* modultillståndet (för säker åtkomst från C) och modulens ``__dict__`` (för åtkomst från Python-kod).",
+    "proposal": "Klassen bör i allmänhet lagras i *både* modultillståndet (för säker åtkomst från C) och modulens ``__dict__`` (för åtkomst från Python-kod).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:0102c32f4ddfd9ef1f9aae5fdb1e04f5:l:sv",
+    "source": "Garbage-Collection Protocol",
+    "previous": "Protokoll för insamling av sopor",
+    "proposal": "Protokoll för skräpsamling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:0823be51569faf1247e5dde1c42a3329:l:sv",
+    "source": "Instances of heap types hold a reference to their type. This ensures that the type isn't destroyed before all its instances are, but may result in reference cycles that need to be broken by the garbage collector.",
+    "previous": "Instanser av heap-typer håller en referens till sin typ. Detta säkerställer att typen inte förstörs innan alla dess instanser har förstörts, men kan resultera i referenscykler som måste brytas av skräpsamlaren.",
+    "proposal": "Instanser av heap-typer håller en referens till sin typ. Detta säkerställer att typen inte förstörs innan alla dess instanser har förstörts, men kan resultera i referenscykler som måste brytas av skräpsamlaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:99a48a5dd6dbe077e137a7ed1b456211:l:sv",
+    "source": "To avoid memory leaks, instances of heap types must implement the garbage collection protocol. That is, heap types should:",
+    "previous": "För att undvika minnesläckage måste instanser av heap-typer implementera garbage collection-protokollet. Det vill säga, heap-typer bör:",
+    "proposal": "För att undvika minnesläckor måste instanser av heapallokerade typer implementera protokollet för skräpsamling. De heapallokerade typerna bör alltså:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:1ac339a8690e78d5d24f7bdfa00c5830:l:sv",
+    "source": "Have the :c:macro:`Py_TPFLAGS_HAVE_GC` flag.",
+    "previous": "Har :c:macro:`Py_TPFLAGS_HAVE_GC` flaggan.",
+    "proposal": "Ha flaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d2bba2ffbd22bc3d251f4ab22c39c9eb:l:sv",
+    "source": "Please refer to the documentation of :c:macro:`Py_TPFLAGS_HAVE_GC` and :c:member:`~PyTypeObject.tp_traverse` for additional considerations.",
+    "previous": "Se dokumentationen för :c:macro:`Py_TPFLAGS_HAVE_GC` och :c:member:`~PyTypeObject.tp_traverse` för ytterligare information.",
+    "proposal": "Se dokumentationen för :c:macro:`Py_TPFLAGS_HAVE_GC` och :c:member:`~PyTypeObject.tp_traverse` för ytterligare information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:8c6c2285d507302f62611632f4cf179f:l:sv",
+    "source": "The API for defining heap types grew organically, leaving it somewhat awkward to use in its current state. The following sections will guide you through common issues.",
+    "previous": "API:et för att definiera heap-typer växte organiskt, vilket gör att det är lite besvärligt att använda i sitt nuvarande tillstånd. Följande avsnitt kommer att vägleda dig genom vanliga problem.",
+    "proposal": "API:et för att definiera heap-typer växte organiskt, vilket gör att det är lite besvärligt att använda i sitt nuvarande tillstånd. Följande avsnitt kommer att vägleda dig genom vanliga problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:677133b12fc9421ffb31e5b048231197:l:sv",
+    "source": "``tp_traverse`` in Python 3.8 and lower",
+    "previous": "``tp_traverse`` i Python 3.8 och lägre",
+    "proposal": "``tp_traverse`` i Python 3.8 och lägre",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:23bf9e8d469aacc2459276e3d88741bc:l:sv",
+    "source": "The requirement to visit the type from ``tp_traverse`` was added in Python 3.9. If you support Python 3.8 and lower, the traverse function must *not* visit the type, so it must be more complicated::",
+    "previous": "Kravet på att besöka typen från ``tp_traverse`` lades till i Python 3.9. Om du stöder Python 3.8 och lägre får traverse-funktionen *inte* besöka typen, så det måste vara mer komplicerat::",
+    "proposal": "Kravet på att besöka typen från ``tp_traverse`` lades till i Python 3.9. Om du stöder Python 3.8 och tidigare får traverseringsfunktionen *inte* besöka typen. Den måste därför vara mer komplicerad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:03c10c1190ff1c32d21c4f7020646631:l:sv",
+    "source": "static int my_traverse(PyObject *self, visitproc visit, void *arg)\n{\n    if (Py_Version >= 0x03090000) {\n        Py_VISIT(Py_TYPE(self));\n    }\n    return 0;\n}",
+    "previous": "static int my_traverse(PyObject *self, visitproc visit, void *arg)\n{\n    if (Py_Version >= 0x03090000) {\n        Py_VISIT(Py_TYPE(self));\n    }\n    return 0;\n}",
+    "proposal": "static int my_traverse(PyObject *self, visitproc visit, void *arg)\n{\n    if (Py_Version >= 0x03090000) {\n        Py_VISIT(Py_TYPE(self));\n    }\n    return 0;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:190ef7308a6aa34c6653178a74448d1f:l:sv",
+    "source": "Unfortunately, :c:data:`Py_Version` was only added in Python 3.11. As a replacement, use:",
+    "previous": "Tyvärr lades :c:data:`Py_Version` till först i Python 3.11. Som ersättning kan du använda:",
+    "proposal": "Tyvärr lades :c:data:`Py_Version` till först i Python 3.11. Som ersättning kan du använda:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:016a474e1622071beea9fb79f5217c61:l:sv",
+    "source": ":c:macro:`PY_VERSION_HEX`, if not using the stable ABI, or",
+    "previous": ":c:macro:`PY_VERSION_HEX`, om det stabila ABI:t inte används, eller",
+    "proposal": ":c:macro:`PY_VERSION_HEX`, om det stabila ABI:t inte används, eller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:815c9ac0b14df8fb20e3a6d6ea72b3f2:l:sv",
+    "source": ":py:data:`sys.version_info` (via :c:func:`PySys_GetObject` and :c:func:`PyArg_ParseTuple`).",
+    "previous": ":py:data:`sys.version_info` (via :c:func:`PySys_GetObject` och :c:func:`PyArg_ParseTuple`).",
+    "proposal": ":py:data:`sys.version_info` (via :c:func:`PySys_GetObject` och :c:func:`PyArg_ParseTuple`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:aa94f83910231560464a35bd1537c8ad:l:sv",
+    "source": "Delegating ``tp_traverse``",
+    "previous": "Delegering av ``tp_traverse``",
+    "proposal": "Delegering av ``tp_traverse``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:5ba2cbac26e283b1aa0af9c4ec44cf42:l:sv",
+    "source": "If your traverse function delegates to the :c:member:`~PyTypeObject.tp_traverse` of its base class (or another type), ensure that ``Py_TYPE(self)`` is visited only once. Note that only heap type are expected to visit the type in ``tp_traverse``.",
+    "previous": "Om din traversefunktion delegerar till :c:member:`~PyTypeObject.tp_traverse` i sin basklass (eller en annan typ), se till att ``Py_TYPE(self)`` bara besöks en gång. Observera att endast heap-typer förväntas besöka typen i ``tp_traverse``.",
+    "proposal": "Om din traversefunktion delegerar till :c:member:`~PyTypeObject.tp_traverse` i sin basklass (eller en annan typ), se till att ``Py_TYPE(self)`` bara besöks en gång. Observera att endast heap-typer förväntas besöka typen i ``tp_traverse``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:c124f1668c2a7c2fd92e3d286c436f4b:l:sv",
+    "source": "For example, if your traverse function includes::",
+    "previous": "Till exempel, om din traversefunktion inkluderar::",
+    "proposal": "Till exempel, om din traversefunktion inkluderar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d72e0322531dc7da0b4cca98942ff8b0:l:sv",
+    "source": "base->tp_traverse(self, visit, arg)",
+    "previous": "base->tp_traverse(self, besök, arg)",
+    "proposal": "base->tp_traverse(self, visit, arg)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:34675d3adf1a2f00a1a2b3549b63bdda:l:sv",
+    "source": "...and ``base`` may be a static type, then it should also include::",
+    "previous": "...och ``base`` kan vara en statisk typ, då bör den också innehålla::",
+    "proposal": "...och ``base`` kan vara en statisk typ, då bör den också innehålla::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:10731dce62a400fb80b7b0e0de7c5247:l:sv",
+    "source": "if (base->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n    // a heap type's tp_traverse already visited Py_TYPE(self)\n} else {\n    if (Py_Version >= 0x03090000) {\n        Py_VISIT(Py_TYPE(self));\n    }\n}",
+    "previous": "if (bas->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n    // en heap-typs tp_traverse har redan besökt Py_TYPE(self)\n} else {\n    if (Py_Version >= 0x03090000) {\n        Py_VISIT(Py_TYPE(self));\n    }\n}",
+    "proposal": "if (base->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n    // a heap type's tp_traverse already visited Py_TYPE(self)\n} else {\n    if (Py_Version >= 0x03090000) {\n        Py_VISIT(Py_TYPE(self));\n    }\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e5dd4d8333237b037f05772213162ef0:l:sv",
+    "source": "It is not necessary to handle the type's reference count in :c:member:`~PyTypeObject.tp_new` and :c:member:`~PyTypeObject.tp_clear`.",
+    "previous": "Det är inte nödvändigt att hantera typens referensantal i :c:member:`~PyTypeObject.tp_new` och :c:member:`~PyTypeObject.tp_clear`.",
+    "proposal": "Det är inte nödvändigt att hantera typens referensantal i :c:member:`~PyTypeObject.tp_new` och :c:member:`~PyTypeObject.tp_clear`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

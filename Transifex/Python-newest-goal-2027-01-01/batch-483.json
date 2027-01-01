@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:fb0a9fdc11e1fe8c54cdc09dac2a2e0a:l:sv",
+    "source": "The document also describes how to switch to per-module state where possible. This transition involves allocating space for that state, potentially switching from static types to heap types, and—perhaps most importantly—accessing per-module state from code.",
+    "previous": "Dokumentet beskriver också hur man kan byta till per-modulstatus där det är möjligt. Denna övergång innebär att man allokerar utrymme för tillståndet, eventuellt byter från statiska typer till heap-typer och - kanske viktigast av allt - att man får tillgång till per-modul-tillstånd från koden.",
+    "proposal": "Dokumentet beskriver också hur man där det är möjligt kan byta till tillstånd per modul. Övergången innebär att man allokerar utrymme för tillståndet, eventuellt byter från statiska typer till heaptyper och, kanske viktigast av allt, kommer åt tillståndet per modul från koden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e25b2b85937ed5e1c407e35091b8624d:l:sv",
+    "source": "Who should read this",
+    "previous": "Vem bör läsa detta",
+    "proposal": "Vem bör läsa detta",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:40b69ad53659f8bd3a0035dfa758edfb:l:sv",
+    "source": "This guide is written for maintainers of :ref:`C-API <c-api-index>` extensions who would like to make that extension safer to use in applications where Python itself is used as a library.",
+    "previous": "Den här guiden är skriven för underhållare av :ref:`C-API <c-api-index>`\\-tillägg som vill göra det tillägget säkrare att använda i applikationer där Python självt används som ett bibliotek.",
+    "proposal": "Den här guiden är skriven för underhållare av :ref:`C-API <c-api-index>`\\-tillägg som vill göra det tillägget säkrare att använda i applikationer där Python självt används som ett bibliotek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d73d2bdc982d68f7f6095a91b0d4d86c:l:sv",
+    "source": "Background",
+    "previous": "Bakgrund",
+    "proposal": "Bakgrund",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:fb27b36e4b43c9cab74aaf24424ba551:l:sv",
+    "source": "An *interpreter* is the context in which Python code runs. It contains configuration (e.g. the import path) and runtime state (e.g. the set of imported modules).",
+    "previous": "En *tolk* är det sammanhang i vilket Python-koden körs. Den innehåller konfiguration (t.ex. importsökvägen) och runtime-tillstånd (t.ex. uppsättningen importerade moduler).",
+    "proposal": "En *tolk* är det sammanhang i vilket Python-koden körs. Den innehåller konfiguration (t.ex. importsökvägen) och runtime-tillstånd (t.ex. uppsättningen importerade moduler).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:1480a89a439fc486a74f7ba10782bd1f:l:sv",
+    "source": "Python supports running multiple interpreters in one process. There are two cases to think about—users may run interpreters:",
+    "previous": "Python stöder körning av flera tolkar i en process. Det finns två fall att tänka på - användare kan köra tolkar:",
+    "proposal": "Python stöder körning av flera tolkar i en process. Det finns två fall att tänka på - användare kan köra tolkar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e19e5d107a6369d8bb0589977391720e:l:sv",
+    "source": "in sequence, with several :c:func:`Py_InitializeEx`/:c:func:`Py_FinalizeEx` cycles, and",
+    "previous": "i följd, med flera :c:func:`Py_InitializeEx`/:c:func:`Py_FinalizeEx`\\-cykler, och",
+    "proposal": "i följd, med flera :c:func:`Py_InitializeEx`/:c:func:`Py_FinalizeEx`\\-cykler, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:b97b6f2600df0d9dd5f09562a8715c55:l:sv",
+    "source": "in parallel, managing \"sub-interpreters\" using :c:func:`Py_NewInterpreter`/:c:func:`Py_EndInterpreter`.",
+    "previous": "parallellt och hanterar \"undertolkare\" med hjälp av :c:func:`Py_NewInterpreter`/:c:func:`Py_EndInterpreter`.",
+    "proposal": "parallellt och hanterar \"undertolkare\" med hjälp av :c:func:`Py_NewInterpreter`/:c:func:`Py_EndInterpreter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:7d39b4fa42776546201e2f32377636c3:l:sv",
+    "source": "Both cases (and combinations of them) would be most useful when embedding Python within a library. Libraries generally shouldn't make assumptions about the application that uses them, which include assuming a process-wide \"main Python interpreter\".",
+    "previous": "Båda fallen (och kombinationer av dem) skulle vara mest användbara när Python bäddas in i ett bibliotek. Bibliotek bör i allmänhet inte göra antaganden om den applikation som använder dem, vilket inkluderar att anta en processomfattande \"huvud-Python-tolk\".",
+    "proposal": "Båda fallen (och kombinationer av dem) skulle vara mest användbara när Python bäddas in i ett bibliotek. Bibliotek bör i allmänhet inte göra antaganden om den applikation som använder dem, vilket inkluderar att anta en processomfattande \"huvud-Python-tolk\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:df94f0949f7d81a527dcb1de1a0d478c:l:sv",
+    "source": "Historically, Python extension modules don't handle this use case well. Many extension modules (and even some stdlib modules) use *per-process* global state, because C ``static`` variables are extremely easy to use. Thus, data that should be specific to an interpreter ends up being shared between interpreters. Unless the extension developer is careful, it is very easy to introduce edge cases that lead to crashes when a module is loaded in more than one interpreter in the same process.",
+    "previous": "Historiskt sett har Pythons tilläggsmoduler inte hanterat detta användningsfall väl. Många tilläggsmoduler (och till och med vissa stdlib-moduler) använder *per-process* globalt tillstånd, eftersom C ``static`` variabler är extremt lätta att använda. Således delas data som borde vara specifika för en tolk i slutändan mellan tolkarna. Om inte tilläggsutvecklaren är försiktig är det mycket lätt att införa kantfall som leder till krascher när en modul laddas i mer än en tolk i samma process.",
+    "proposal": "Historiskt sett har Pythons tilläggsmoduler inte hanterat detta användningsfall väl. Många tilläggsmoduler, och även vissa moduler i standardbiblioteket, använder globalt tillstånd *per process*, eftersom C-variabler med ``static`` är så enkla att använda. Därmed kommer data som borde vara specifika för en tolk att delas mellan tolkarna. Om tilläggsutvecklaren inte är försiktig är det lätt att skapa specialfall som leder till krascher när en modul laddas i flera tolkar i samma process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:9e65f2a8893115cb1f9429cf9ab47766:l:sv",
+    "source": "Unfortunately, *per-interpreter* state is not easy to achieve. Extension authors tend to not keep multiple interpreters in mind when developing, and it is currently cumbersome to test the behavior.",
+    "previous": "Tyvärr är det inte lätt att uppnå *per-tolk*-tillstånd. Författarna till tillägg tenderar att inte ha flera tolkar i åtanke när de utvecklar, och det är för närvarande besvärligt att testa beteendet.",
+    "proposal": "Tyvärr är det inte lätt att uppnå *per-tolk*-tillstånd. Författarna till tillägg tenderar att inte ha flera tolkar i åtanke när de utvecklar, och det är för närvarande besvärligt att testa beteendet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:836d45e0bc1efdde9cf353db8727446b:l:sv",
+    "source": "Enter Per-Module State",
+    "previous": "Ange tillstånd per modul",
+    "proposal": "Tillstånd per modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:550a865b4d9b615a83347da2e35c6a29:l:sv",
+    "source": "Instead of focusing on per-interpreter state, Python's C API is evolving to better support the more granular *per-module* state. This means that C-level data should be attached to a *module object*. Each interpreter creates its own module object, keeping the data separate. For testing the isolation, multiple module objects corresponding to a single extension can even be loaded in a single interpreter.",
+    "previous": "Istället för att fokusera på tillstånd per tolk utvecklas Pythons C API för att bättre stödja det mer granulerade *per-modul*-tillståndet. Detta innebär att data på C-nivå bör kopplas till ett *modulobjekt*. Varje tolk skapar sitt eget modulobjekt och håller data åtskilda. För att testa isoleringen kan flera modulobjekt som motsvarar ett enda tillägg till och med laddas i en enda tolk.",
+    "proposal": "I stället för att fokusera på tillstånd per tolk utvecklas Pythons C API för att ge bättre stöd för det mer finfördelade tillståndet *per modul*. Det innebär att data på C-nivå bör knytas till ett *modulobjekt*. Varje tolk skapar ett eget modulobjekt så att data hålls åtskilda. För att testa isoleringen kan flera modulobjekt som motsvarar ett enda tillägg till och med laddas i samma tolk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:78251063d6de9044d63acefd56f532e1:l:sv",
+    "source": "Per-module state provides an easy way to think about lifetime and resource ownership: the extension module will initialize when a module object is created, and clean up when it's freed. In this regard, a module is just like any other :c:expr:`PyObject *`; there are no \"on interpreter shutdown\" hooks to think—or forget—about.",
+    "previous": "Per-modulstatus ger ett enkelt sätt att tänka på livstid och resursägande: tilläggsmodulen initieras när ett modulobjekt skapas och städas upp när det frigörs. I det här avseendet är en modul precis som alla andra :c:expr:`PyObject *`; det finns inga \"on interpreter shutdown\"-hooks att tänka på - eller glömma bort.",
+    "proposal": "Tillstånd per modul gör det enkelt att förstå livslängd och ägarskap för resurser. Tilläggsmodulen initieras när ett modulobjekt skapas och städas upp när det frigörs. I det avseendet är en modul som alla andra :c:expr:`PyObject *`. Det finns inga krokar för ”tolken avslutas” att komma ihåg eller glömma bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:14b4bc12a947ca7e25fdf63b69674bf7:l:sv",
+    "source": "Note that there are use cases for different kinds of \"globals\": per-process, per-interpreter, per-thread or per-task state. With per-module state as the default, these are still possible, but you should treat them as exceptional cases: if you need them, you should give them additional care and testing. (Note that this guide does not cover them.)",
+    "previous": "Observera att det finns användningsområden för olika typer av \"globaler\": per-process-, per-tolk-, per-tråd- eller per-task-tillstånd. Med per-modul-tillstånd som standard är dessa fortfarande möjliga, men du bör behandla dem som undantagsfall: om du behöver dem bör du ge dem extra omsorg och testning. (Observera att den här guiden inte täcker dem)",
+    "proposal": "Det finns användningsfall för olika slags ”globalt” tillstånd, exempelvis per process, tolk, tråd eller uppgift. När tillstånd per modul är standard är de andra varianterna fortfarande möjliga, men de bör behandlas som undantagsfall och kräver extra omsorg och testning. Den här guiden tar inte upp dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:0b4209dab2ddff75716bc79fd40a0dc1:l:sv",
+    "source": "Isolated Module Objects",
+    "previous": "Isolerade modulobjekt",
+    "proposal": "Isolerade modulobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:b853d6490f2197b36109544bf4b511ec:l:sv",
+    "source": "The key point to keep in mind when developing an extension module is that several module objects can be created from a single shared library. For example:",
+    "previous": "Det som är viktigt att tänka på när man utvecklar en tilläggsmodul är att flera modulobjekt kan skapas från ett enda delat bibliotek. Till exempel",
+    "proposal": "Det som är viktigt att tänka på när man utvecklar en tilläggsmodul är att flera modulobjekt kan skapas från ett enda delat bibliotek. Till exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:dd7544e3fdac1c8babc350f67a47ed4a:l:sv",
+    "source": "As a rule of thumb, the two modules should be completely independent. All objects and state specific to the module should be encapsulated within the module object, not shared with other module objects, and cleaned up when the module object is deallocated. Since this just is a rule of thumb, exceptions are possible (see `Managing Global State`_), but they will need more thought and attention to edge cases.",
+    "previous": "En tumregel är att de två modulerna ska vara helt oberoende av varandra. Alla objekt och tillstånd som är specifika för modulen ska vara inkapslade i modulobjektet, inte delas med andra modulobjekt och rensas upp när modulobjektet avallokeras. Eftersom detta bara är en tumregel är undantag möjliga (se `Managing Global State`_), men de kommer att kräva mer eftertanke och uppmärksamhet på kantfall.",
+    "proposal": "En tumregel är att de två modulerna ska vara helt oberoende av varandra. Alla objekt och tillstånd som är specifika för modulen ska vara inkapslade i modulobjektet, inte delas med andra modulobjekt och rensas upp när modulobjektet avallokeras. Eftersom detta bara är en tumregel är undantag möjliga (se `Managing Global State`_), men de kommer att kräva mer eftertanke och uppmärksamhet på kantfall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d0440cdb920b0fb46b0a4abdd1408790:l:sv",
+    "source": "While some modules could do with less stringent restrictions, isolated modules make it easier to set clear expectations and guidelines that work across a variety of use cases.",
+    "previous": "Även om vissa moduler skulle kunna klara sig med mindre stränga restriktioner, gör isolerade moduler det lättare att fastställa tydliga förväntningar och riktlinjer som fungerar i en mängd olika användningsfall.",
+    "proposal": "Även om vissa moduler skulle kunna klara sig med mindre stränga restriktioner, gör isolerade moduler det lättare att fastställa tydliga förväntningar och riktlinjer som fungerar i en mängd olika användningsfall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:885ca3e85c6333be14533006936f0bf0:l:sv",
+    "source": "Surprising Edge Cases",
+    "previous": "Överraskande specialfall",
+    "proposal": "Överraskande specialfall",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:834020da057c108cd87655e18bfcac87:l:sv",
+    "source": "Note that isolated modules do create some surprising edge cases. Most notably, each module object will typically not share its classes and exceptions with other similar modules. Continuing from the `example above <Isolated Module Objects_>`__, note that ``old_binascii.Error`` and ``binascii.Error`` are separate objects. In the following code, the exception is *not* caught:",
+    "previous": "Observera att isolerade moduler skapar en del överraskande marginalfall. Framför allt kommer varje modulobjekt vanligtvis inte att dela sina klasser och undantag med andra liknande moduler. Fortsätt från `exemplet ovan <Isolated Module Objects_>`__, notera att ``old_binascii.Error`` och ``binascii.Error`` är separata objekt. I följande kod fångas undantaget *inte* upp:",
+    "proposal": "Observera att isolerade moduler ger upphov till några överraskande specialfall. Varje modulobjekt delar vanligtvis inte sina klasser och undantag med andra liknande moduler. Om vi fortsätter från `exemplet ovan <Isolated Module Objects_>`__, ser vi att ``old_binascii.Error`` och ``binascii.Error`` är separata objekt. I följande kod fångas undantaget *inte* upp:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:c17ef53d79d25730302c9f2a079a574a:l:sv",
+    "source": ">>> old_binascii.Error == binascii.Error\nFalse\n>>> try:\n...     old_binascii.unhexlify(b'qwertyuiop')\n... except binascii.Error:\n...     print('boo')\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nbinascii.Error: Non-hexadecimal digit found",
+    "previous": ">>> old_binascii.Error == binascii.Error\nFalse\n>>> try:\n...     old_binascii.unhexlify(b'qwertyuiop')\n... except binascii.Error:\n...     print('boo')\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nbinascii.Error: Non-hexadecimal digit found",
+    "proposal": ">>> old_binascii.Error == binascii.Error\nFalse\n>>> try:\n...     old_binascii.unhexlify(b'qwertyuiop')\n... except binascii.Error:\n...     print('boo')\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nbinascii.Error: Non-hexadecimal digit found",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:93c2cde732cc7c6c597ca716ea876697:l:sv",
+    "source": "This is expected. Notice that pure-Python modules behave the same way: it is a part of how Python works.",
+    "previous": "Detta är förväntat. Lägg märke till att rena Python-moduler beter sig på samma sätt: det är en del av hur Python fungerar.",
+    "proposal": "Detta är förväntat. Lägg märke till att rena Python-moduler beter sig på samma sätt: det är en del av hur Python fungerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:db703c93c29de3aabc3bef681b2031f5:l:sv",
+    "source": "The goal is to make extension modules safe at the C level, not to make hacks behave intuitively. Mutating ``sys.modules`` \"manually\" counts as a hack.",
+    "previous": "Målet är att göra tilläggsmoduler säkra på C-nivå, inte att få hack att bete sig intuitivt. Att mutera ``sys.modules`` \"manuellt\" räknas som ett hack.",
+    "proposal": "Målet är att göra tilläggsmoduler säkra på C-nivå, inte att få hack att bete sig intuitivt. Att mutera ``sys.modules`` \"manuellt\" räknas som ett hack.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:15d30c6e2fc41c43dcd03eb8b9882ce1:l:sv",
+    "source": "Making Modules Safe with Multiple Interpreters",
+    "previous": "Säkra moduler med flera tolkar",
+    "proposal": "Göra moduler säkra att använda med flera tolkar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d8c5de0d3a4da75626c36cb060c9e7fd:l:sv",
+    "source": "Managing Global State",
+    "previous": "Att hantera den globala staten",
+    "proposal": "Hantera globalt tillstånd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:a139f377965b72a5aafd4b3238b3ddff:l:sv",
+    "source": "Sometimes, the state associated with a Python module is not specific to that module, but to the entire process (or something else \"more global\" than a module). For example:",
+    "previous": "Ibland är det tillstånd som är kopplat till en Python-modul inte specifikt för den modulen, utan för hela processen (eller något annat \"mer globalt\" än en modul). Ett exempel:",
+    "proposal": "Ibland är det tillstånd som är kopplat till en Python-modul inte specifikt för den modulen, utan för hela processen (eller något annat \"mer globalt\" än en modul). Ett exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:20b391b535803eaf024e6f537e86a628:l:sv",
+    "source": "The ``readline`` module manages *the* terminal.",
+    "previous": "Modulen ``readline`` hanterar *terminalen*.",
+    "proposal": "Modulen ``readline`` hanterar *terminalen*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:78aba538d16868ce5c8b8b4d21988f03:l:sv",
+    "source": "A module running on a circuit board wants to control *the* on-board LED.",
+    "previous": "En modul som körs på ett kretskort vill styra *den* inbyggda LED-lampan.",
+    "proposal": "En modul som körs på ett kretskort vill styra *den* inbyggda LED-lampan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:6c626da46f9a9e9c81602fc62826c414:l:sv",
+    "source": "In these cases, the Python module should provide *access* to the global state, rather than *own* it. If possible, write the module so that multiple copies of it can access the state independently (along with other libraries, whether for Python or other languages). If that is not possible, consider explicit locking.",
+    "previous": "I dessa fall bör Python-modulen ge *åtkomst* till det globala tillståndet, snarare än att *äga* det. Om möjligt, skriv modulen så att flera kopior av den kan komma åt tillståndet oberoende av varandra (tillsammans med andra bibliotek, oavsett om det är för Python eller andra språk). Om det inte är möjligt bör man överväga explicit låsning.",
+    "proposal": "I dessa fall bör Python-modulen ge *åtkomst* till det globala tillståndet, snarare än att *äga* det. Om möjligt, skriv modulen så att flera kopior av den kan komma åt tillståndet oberoende av varandra (tillsammans med andra bibliotek, oavsett om det är för Python eller andra språk). Om det inte är möjligt bör man överväga explicit låsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:f91622a807071d11e8ba9c54f8017dcd:l:sv",
+    "source": "If it is necessary to use process-global state, the simplest way to avoid issues with multiple interpreters is to explicitly prevent a module from being loaded more than once per process—see :ref:`isolating-extensions-optout`.",
+    "previous": "Om det är nödvändigt att använda processglobalt tillstånd är det enklaste sättet att undvika problem med flera tolkar att uttryckligen förhindra att en modul laddas mer än en gång per process - se :ref:`isolating-extensions-optout`.",
+    "proposal": "Om det är nödvändigt att använda processglobalt tillstånd är det enklaste sättet att undvika problem med flera tolkar att uttryckligen förhindra att en modul laddas mer än en gång per process - se :ref:`isolating-extensions-optout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:f344fb04be1356612311c9940b808cae:l:sv",
+    "source": "Managing Per-Module State",
+    "previous": "Hantering av tillstånd per modul",
+    "proposal": "Hantering av tillstånd per modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:2674f80d30282bb1a8a4aed2644a480e:l:sv",
+    "source": "To use per-module state, use :ref:`multi-phase extension module initialization <multi-phase-initialization>`. This signals that your module supports multiple interpreters correctly.",
+    "previous": "Om du vill använda tillstånd per modul använder du :ref:`multiphase extension module initialization <multi-phase-initialization>`. Detta signalerar att din modul stöder flera tolkar på rätt sätt.",
+    "proposal": "Om du vill använda tillstånd per modul använder du :ref:`multiphase extension module initialization <multi-phase-initialization>`. Detta signalerar att din modul stöder flera tolkar på rätt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:3db99cd00877c80bfaf2124e4e51a12d:l:sv",
+    "source": "Set ``PyModuleDef.m_size`` to a positive number to request that many bytes of storage local to the module. Usually, this will be set to the size of some module-specific ``struct``, which can store all of the module's C-level state. In particular, it is where you should put pointers to classes (including exceptions, but excluding static types) and settings (e.g. ``csv``'s :py:data:`~csv.field_size_limit`) which the C code needs to function.",
+    "previous": "Sätt ``PyModuleDef.m_size`` till ett positivt tal för att begära så många byte lagringsutrymme lokalt för modulen. Vanligtvis kommer detta att sättas till storleken på någon modulspecifik ``struct``, som kan lagra allt modulens C-nivåtillstånd. I synnerhet är det där du bör lägga pekare till klasser (inklusive undantag, men exklusive statiska typer) och inställningar (t.ex. ``csv`` :py:data:`~csv.field_size_limit`) som C-koden behöver för att fungera.",
+    "proposal": "Sätt ``PyModuleDef.m_size`` till ett positivt tal för att begära så många byte lagringsutrymme för modulen. Vanligtvis sätts det till storleken på en modulspecifik ``struct`` som kan lagra allt modulens tillstånd på C-nivå. Där bör du framför allt placera pekare till klasser, inklusive undantag men med undantag för statiska typer, och inställningar, till exempel ``csv``-modulens :py:data:`~csv.field_size_limit`, som C-koden behöver för att fungera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:8a87d2c3f7ca30f4d4a4fbf4dfd79505:l:sv",
+    "source": "Another option is to store state in the module's ``__dict__``, but you must avoid crashing when users modify ``__dict__`` from Python code. This usually means error- and type-checking at the C level, which is easy to get wrong and hard to test sufficiently.",
+    "previous": "Ett annat alternativ är att lagra tillståndet i modulens ``__dict__``, men du måste undvika att krascha när användare ändrar ``__dict__`` från Python-kod. Detta innebär vanligtvis fel- och typkontroll på C-nivå, vilket är lätt att göra fel och svårt att testa tillräckligt.",
+    "proposal": "Ett annat alternativ är att lagra tillståndet i modulens ``__dict__``, men du måste undvika att krascha när användare ändrar ``__dict__`` från Python-kod. Detta innebär vanligtvis fel- och typkontroll på C-nivå, vilket är lätt att göra fel och svårt att testa tillräckligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:08bdb152f334bf8705d12a0517d9fde4:l:sv",
+    "source": "However, if module state is not needed in C code, storing it in ``__dict__`` only is a good idea.",
+    "previous": "Om modulstatus inte behövs i C-kod är det dock en bra idé att lagra den i ``__dict__``.",
+    "proposal": "Om modulstatus inte behövs i C-kod är det dock en bra idé att lagra den i ``__dict__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:67766dca0c55ae122a449e99357ff43b:l:sv",
+    "source": "If the module state includes ``PyObject`` pointers, the module object must hold references to those objects and implement the module-level hooks ``m_traverse``, ``m_clear`` and ``m_free``. These work like ``tp_traverse``, ``tp_clear`` and ``tp_free`` of a class. Adding them will require some work and make the code longer; this is the price for modules which can be unloaded cleanly.",
+    "previous": "Om modultillståndet innehåller pekare av typen ``PyObject`` måste modulobjektet innehålla referenser till dessa objekt och implementera modulnivåkrokarna ``m_traverse``, ``m_clear`` och ``m_free``. Dessa fungerar som ``tp_traverse``, ``tp_clear`` och ``tp_free`` för en klass. Att lägga till dem kommer att kräva en del arbete och göra koden längre; detta är priset för moduler som kan avlastas på ett rent sätt.",
+    "proposal": "Om modultillståndet innehåller pekare av typen ``PyObject`` måste modulobjektet hålla referenser till dessa objekt och implementera modulkrokarna ``m_traverse``, ``m_clear`` och ``m_free``. De fungerar som ``tp_traverse``, ``tp_clear`` och ``tp_free`` för en klass. Att lägga till dem kräver en del arbete och gör koden längre. Det är priset för moduler som kan avlastas utan problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:cd5949ffde211dbb8067c461dcba43a8:l:sv",
+    "source": "An example of a module with per-module state is currently available as `xxlimited <https://github.com/python/cpython/blob/master/Modules/xxlimited.c>`__; example module initialization shown at the bottom of the file.",
+    "previous": "Ett exempel på en modul med tillstånd per modul finns för närvarande tillgängligt som `xxlimited <https://github.com/python/cpython/blob/master/Modules/xxlimited.c>`__; exempel på modulinitialisering visas längst ner i filen.",
+    "proposal": "Ett exempel på en modul med tillstånd per modul finns för närvarande tillgängligt som `xxlimited <https://github.com/python/cpython/blob/master/Modules/xxlimited.c>`__; exempel på modulinitialisering visas längst ner i filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:fe90c79e857e9df182dfc5de90315c07:l:sv",
+    "source": "Opt-Out: Limiting to One Module Object per Process",
+    "previous": "Välj bort: Begränsning till ett modulobjekt per process",
+    "proposal": "Välj bort: Begränsning till ett modulobjekt per process",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:b239755f9769923e25f72f53f6d64f64:l:sv",
+    "source": "A non-negative ``PyModuleDef.m_size`` signals that a module supports multiple interpreters correctly. If this is not yet the case for your module, you can explicitly make your module loadable only once per process. For example::",
+    "previous": "En icke-negativ ``PyModuleDef.m_size`` signalerar att en modul har korrekt stöd för flera tolkar. Om detta ännu inte är fallet för din modul, kan du uttryckligen göra din modul laddningsbar endast en gång per process. Till exempel::",
+    "proposal": "En icke-negativ ``PyModuleDef.m_size`` signalerar att en modul har korrekt stöd för flera tolkar. Om detta ännu inte är fallet för din modul, kan du uttryckligen göra din modul laddningsbar endast en gång per process. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

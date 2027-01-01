@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:94e0b1586d6bba5d888a86321acaece8:l:sv",
+    "source": "Defining ``tp_dealloc``",
+    "previous": "Definiera ``tp_dealloc``",
+    "proposal": "Definiera ``tp_dealloc``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:7af42cd83b40a8d78317ddfe878dbcfd:l:sv",
+    "source": "If your type has a custom :c:member:`~PyTypeObject.tp_dealloc` function, it needs to:",
+    "previous": "Om din typ har en anpassad :c:member:`~PyTypeObject.tp_dealloc`\\-funktion måste den göra det:",
+    "proposal": "Om din typ har en anpassad :c:member:`~PyTypeObject.tp_dealloc`\\-funktion måste den göra det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:f460c4576bc44a99f938944f51c984a8:l:sv",
+    "source": "call :c:func:`PyObject_GC_UnTrack` before any fields are invalidated, and",
+    "previous": "anropa :c:func:`PyObject_GC_UnTrack` innan några fält ogiltigförklaras, och",
+    "proposal": "anropa :c:func:`PyObject_GC_UnTrack` innan några fält ogiltigförklaras, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:fa01a3dff098aa011852d0a0580b0d34:l:sv",
+    "source": "decrement the reference count of the type.",
+    "previous": "decimera referensantalet för typen.",
+    "proposal": "minska typens referensantal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:ffdcafd00d68a6eaddb29b6c10ce9304:l:sv",
+    "source": "To keep the type valid while ``tp_free`` is called, the type's refcount needs to be decremented *after* the instance is deallocated. For example::",
+    "previous": "För att hålla typen giltig medan ``tp_free`` anropas måste typens refcount minskas *efter* att instansen har deallokerats. Till exempel::",
+    "proposal": "För att hålla typen giltig medan ``tp_free`` anropas måste typens refcount minskas *efter* att instansen har deallokerats. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:145fb90d08d8592e0a2ae24653dac78b:l:sv",
+    "source": "static void my_dealloc(PyObject *self)\n{\n    PyObject_GC_UnTrack(self);\n    ...\n    PyTypeObject *type = Py_TYPE(self);\n    type->tp_free(self);\n    Py_DECREF(type);\n}",
+    "previous": "statiskt void my_dealloc(PyObject *self)\n{\n    PyObject_GC_UnTrack(self);\n    ...\n    PyTypeObject *type = Py_TYPE(self);\n    type->tp_free(self);\n    Py_DECREF(typ);\n}",
+    "proposal": "static void my_dealloc(PyObject *self)\n{\n    PyObject_GC_UnTrack(self);\n    ...\n    PyTypeObject *type = Py_TYPE(self);\n    type->tp_free(self);\n    Py_DECREF(type);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:6e72d4fa185e5497b2d4b0596631b445:l:sv",
+    "source": "The default ``tp_dealloc`` function does this, so if your type does *not* override ``tp_dealloc`` you don't need to add it.",
+    "previous": "Standardfunktionen ``tp_dealloc`` gör detta, så om din typ *inte* åsidosätter ``tp_dealloc`` behöver du inte lägga till den.",
+    "proposal": "Standardfunktionen ``tp_dealloc`` gör detta, så om din typ *inte* åsidosätter ``tp_dealloc`` behöver du inte lägga till den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:119a63ff6db302f249738d307d5b52f0:l:sv",
+    "source": "Not overriding ``tp_free``",
+    "previous": "Inte åsidosätta ``tp_free``",
+    "proposal": "Låta bli att åsidosätta ``tp_free``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:7411c85e0464e358fa7aa04482224761:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_free` slot of a heap type must be set to :c:func:`PyObject_GC_Del`. This is the default; do not override it.",
+    "previous": "Slot :c:member:`~PyTypeObject.tp_free` för en heap-typ måste vara inställd på :c:func:`PyObject_GC_Del`. Detta är standardvärdet; åsidosätt det inte.",
+    "proposal": "Slot :c:member:`~PyTypeObject.tp_free` för en heap-typ måste vara inställd på :c:func:`PyObject_GC_Del`. Detta är standardvärdet; åsidosätt det inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:6ef1b5ad14f7b13e28dfb158befcfd9a:l:sv",
+    "source": "Avoiding ``PyObject_New``",
+    "previous": "Undvika ``PyObject_New``",
+    "proposal": "Undvika ``PyObject_New``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:96a7c793cd905918fdccde5fe0093214:l:sv",
+    "source": "GC-tracked objects need to be allocated using GC-aware functions.",
+    "previous": "GC-spårade objekt måste allokeras med hjälp av GC-medvetna funktioner.",
+    "proposal": "GC-spårade objekt måste allokeras med hjälp av GC-medvetna funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:1c6035231cd7ebbcaa9afa9e81d592f4:l:sv",
+    "source": "If you use :c:func:`PyObject_New` or :c:func:`PyObject_NewVar`:",
+    "previous": "Om du använder :c:func:`PyObject_New` eller :c:func:`PyObject_NewVar`:",
+    "proposal": "Om du använder :c:func:`PyObject_New` eller :c:func:`PyObject_NewVar`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e4ca2c422d25915191e82333e862d28b:l:sv",
+    "source": "Get and call type's :c:member:`~PyTypeObject.tp_alloc` slot, if possible. That is, replace ``TYPE *o = PyObject_New(TYPE, typeobj)`` with::",
+    "previous": "Hämta och anropa typens :c:member:`~PyTypeObject.tp_alloc` slot, om möjligt. Det vill säga, ersätt ``TYPE *o = PyObject_New(TYPE, typeobj)`` med::",
+    "proposal": "Hämta och anropa typens :c:member:`~PyTypeObject.tp_alloc` slot, om möjligt. Det vill säga, ersätt ``TYPE *o = PyObject_New(TYPE, typeobj)`` med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:a3e72d118f1423fe1bbc2e31e0b2e486:l:sv",
+    "source": "TYPE *o = typeobj->tp_alloc(typeobj, 0);",
+    "previous": "TYPE *o = typeobj->tp_alloc(typeobj, 0);",
+    "proposal": "TYPE *o = typeobj->tp_alloc(typeobj, 0);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:a929e8a34b33fa9c16402a5514aa989d:l:sv",
+    "source": "Replace ``o = PyObject_NewVar(TYPE, typeobj, size)`` with the same, but use size instead of the 0.",
+    "previous": "Ersätt ``o = PyObject_NewVar(TYPE, typeobj, size)`` med samma sak, men använd size istället för 0.",
+    "proposal": "Ersätt ``o = PyObject_NewVar(TYPE, typeobj, size)`` med samma sak, men använd size istället för 0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:81750f165407671043353bbdb2729b33:l:sv",
+    "source": "If the above is not possible (e.g. inside a custom ``tp_alloc``), call :c:func:`PyObject_GC_New` or :c:func:`PyObject_GC_NewVar`::",
+    "previous": "Om ovanstående inte är möjligt (t.ex. inuti en anpassad ``tp_alloc``), anropa :c:func:`PyObject_GC_New` eller :c:func:`PyObject_GC_NewVar`::",
+    "proposal": "Om ovanstående inte är möjligt (t.ex. inuti en anpassad ``tp_alloc``), anropa :c:func:`PyObject_GC_New` eller :c:func:`PyObject_GC_NewVar`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:d8f6de7ebba9f9bb003ac29e0b3290a5:l:sv",
+    "source": "TYPE *o = PyObject_GC_New(TYPE, typeobj);\n\nTYPE *o = PyObject_GC_NewVar(TYPE, typeobj, size);",
+    "previous": "TYPE *o = PyObject_GC_New(TYPE, typeobj);\n\nTYPE *o = PyObject_GC_NewVar(TYPE, typeobj, size);",
+    "proposal": "TYPE *o = PyObject_GC_New(TYPE, typeobj);\n\nTYPE *o = PyObject_GC_NewVar(TYPE, typeobj, size);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:2494406ea44390deb7abdba7013058ab:l:sv",
+    "source": "Module State Access from Classes",
+    "previous": "Modul Tillståndsåtkomst från klasser",
+    "proposal": "Åtkomst till modultillstånd från klasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:80c89f3ae4be333d97822367b77b9b4f:l:sv",
+    "source": "If you have a type object defined with :c:func:`PyType_FromModuleAndSpec`, you can call :c:func:`PyType_GetModule` to get the associated module, and then :c:func:`PyModule_GetState` to get the module's state.",
+    "previous": "Om du har ett typobjekt som definierats med :c:func:`PyType_FromModuleAndSpec` kan du anropa :c:func:`PyType_GetModule` för att hämta den associerade modulen och sedan :c:func:`PyModule_GetState` för att hämta modulens tillstånd.",
+    "proposal": "Om du har ett typobjekt som definierats med :c:func:`PyType_FromModuleAndSpec` kan du anropa :c:func:`PyType_GetModule` för att hämta den associerade modulen och sedan :c:func:`PyModule_GetState` för att hämta modulens tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:aead763d4b211e82ef0d10642bc576a8:l:sv",
+    "source": "To save a some tedious error-handling boilerplate code, you can combine these two steps with :c:func:`PyType_GetModuleState`, resulting in::",
+    "previous": "För att spara lite tråkig boilerplate-kod för felhantering kan du kombinera dessa två steg med :c:func:`PyType_GetModuleState`, vilket resulterar i::",
+    "proposal": "För att spara lite tråkig boilerplate-kod för felhantering kan du kombinera dessa två steg med :c:func:`PyType_GetModuleState`, vilket resulterar i::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:4a3bcd87b0d3dbc937a497529f95b822:l:sv",
+    "source": "my_struct *state = (my_struct*)PyType_GetModuleState(type);\nif (state == NULL) {\n    return NULL;\n}",
+    "previous": "my_struct *state = (my_struct*)PyType_GetModuleState(type);\nif (tillstånd == NULL) {\n    returnera NULL;\n}",
+    "proposal": "my_struct *state = (my_struct*)PyType_GetModuleState(type);\nif (state == NULL) {\n    return NULL;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e64ff92c7611cfa5c3af5d037bb85810:l:sv",
+    "source": "Module State Access from Regular Methods",
+    "previous": "Modul Tillgång till tillstånd från reguljära metoder",
+    "proposal": "Åtkomst till modultillstånd från vanliga metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:4090f8caf9bd6cd650defa901aadc159:l:sv",
+    "source": "Accessing the module-level state from methods of a class is somewhat more complicated, but is possible thanks to API introduced in Python 3.9. To get the state, you need to first get the *defining class*, and then get the module state from it.",
+    "previous": "Att komma åt tillståndet på modulnivå från metoder i en klass är något mer komplicerat, men det är möjligt tack vare API som introducerades i Python 3.9. För att få tillståndet måste du först hämta den *definierande klassen* och sedan hämta modultillståndet från den.",
+    "proposal": "Att komma åt tillståndet på modulnivå från metoder i en klass är något mer komplicerat, men det är möjligt tack vare API som introducerades i Python 3.9. För att få tillståndet måste du först hämta den *definierande klassen* och sedan hämta modultillståndet från den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:029520c9179c7fae94bc4f575dddd95d:l:sv",
+    "source": "The largest roadblock is getting *the class a method was defined in*, or that method's \"defining class\" for short. The defining class can have a reference to the module it is part of.",
+    "previous": "Det största hindret är att få fram *den klass som en metod definierades i*, eller kort och gott metodens \"definierande klass\". Den definierande klassen kan ha en referens till den modul den är en del av.",
+    "proposal": "Det största hindret är att få fram *den klass som en metod definierades i*, eller kort och gott metodens \"definierande klass\". Den definierande klassen kan ha en referens till den modul den är en del av.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:ad4ae88b11893d8a18fda4ea9a1bf6f8:l:sv",
+    "source": "Do not confuse the defining class with ``Py_TYPE(self)``. If the method is called on a *subclass* of your type, ``Py_TYPE(self)`` will refer to that subclass, which may be defined in different module than yours.",
+    "previous": "Förväxla inte den definierande klassen med ``Py_TYPE(self)``. Om metoden anropas på en *subklass* av din typ, kommer ``Py_TYPE(self)`` att referera till den subklassen, som kan vara definierad i en annan modul än din.",
+    "proposal": "Förväxla inte den definierande klassen med ``Py_TYPE(self)``. Om metoden anropas på en *subklass* av din typ, kommer ``Py_TYPE(self)`` att referera till den subklassen, som kan vara definierad i en annan modul än din.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:050c96b06e0e801f081d88c10faff37c:l:sv",
+    "source": "The following Python code can illustrate the concept. ``Base.get_defining_class`` returns ``Base`` even if ``type(self) == Sub``:",
+    "previous": "Följande Python-kod kan illustrera konceptet. ``Base.get_defining_class`` returnerar ``Base`` även om ``type(self) == Sub``:",
+    "proposal": "Följande Python-kod kan illustrera konceptet. ``Base.get_defining_class`` returnerar ``Base`` även om ``type(self) == Sub``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:79bf8e834790b133f4e88d4ffd8de0d9:l:sv",
+    "source": "class Base:\n    def get_type_of_self(self):\n        return type(self)\n\n    def get_defining_class(self):\n        return __class__\n\nclass Sub(Base):\n    pass",
+    "previous": "class Base:\n    def get_type_of_self(self):\n        return type(self)\n\n    def get_defining_class(self):\n        return __class__\n\nclass Sub(Base):\n    pass",
+    "proposal": "class Base:\n    def get_type_of_self(self):\n        return type(self)\n\n    def get_defining_class(self):\n        return __class__\n\nclass Sub(Base):\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:1bb3b26a09377439ac6441d6dbef31ed:l:sv",
+    "source": "For a method to get its \"defining class\", it must use the :ref:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS <METH_METHOD-METH_FASTCALL-METH_KEYWORDS>` :c:type:`calling convention <PyMethodDef>` and the corresponding :c:type:`PyCMethod` signature::",
+    "previous": "För att en metod ska få sin \"definierande klass\" måste den använda :ref:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS <METH_METHOD-METH_FASTCALL-METH_KEYWORDS>` :c:type:`calling convention <PyMethodDef>` och motsvarande :c:type:`PyCMethod`\\-signatur::",
+    "proposal": "För att en metod ska få sin \"definierande klass\" måste den använda :ref:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS <METH_METHOD-METH_FASTCALL-METH_KEYWORDS>` :c:type:`calling convention <PyMethodDef>` och motsvarande :c:type:`PyCMethod`\\-signatur::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:634da088b8e4c30b2f8c2f14b3aa697e:l:sv",
+    "source": "Once you have the defining class, call :c:func:`PyType_GetModuleState` to get the state of its associated module.",
+    "previous": "När du har den definierande klassen kan du anropa :c:func:`PyType_GetModuleState` för att få fram tillståndet för den associerade modulen.",
+    "proposal": "När du har den definierande klassen kan du anropa :c:func:`PyType_GetModuleState` för att få fram tillståndet för den associerade modulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:b4ce1bef5923b85fa2589fa76fc5a013:l:sv",
+    "source": "Module State Access from Slot Methods, Getters and Setters",
+    "previous": "Modul State Access från Slot Methods, Getters och Setters",
+    "proposal": "Åtkomst till modultillstånd från slot-metoder samt hämtnings- och tilldelningsmetoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:b4e4d135d83a7d92c16f527b779a8671:l:sv",
+    "source": "This is new in Python 3.11.",
+    "previous": "Detta är nytt i Python 3.11.",
+    "proposal": "Detta är nytt i Python 3.11.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:a4e67605942a4ad5caa57842dff5936b:l:sv",
+    "source": "Slot methods—the fast C equivalents for special methods, such as :c:member:`~PyNumberMethods.nb_add` for :py:attr:`~object.__add__` or :c:member:`~PyTypeObject.tp_new` for initialization—have a very simple API that doesn't allow passing in the defining class, unlike with :c:type:`PyCMethod`. The same goes for getters and setters defined with :c:type:`PyGetSetDef`.",
+    "previous": "Slot methods - de snabba C-ekvivalenterna för specialmetoder, som :c:member:`~PyNumberMethods.nb_add` för :py:attr:`~object.__add__` eller :c:member:`~PyTypeObject.tp_new` för initialisering - har ett mycket enkelt API som inte tillåter att den definierande klassen skickas in, till skillnad från :c:type:`PyCMethod`. Detsamma gäller för getters och setters som definieras med :c:type:`PyGetSetDef`.",
+    "proposal": "Slot methods - de snabba C-ekvivalenterna för specialmetoder, som :c:member:`~PyNumberMethods.nb_add` för :py:attr:`~object.__add__` eller :c:member:`~PyTypeObject.tp_new` för initialisering - har ett mycket enkelt API som inte tillåter att den definierande klassen skickas in, till skillnad från :c:type:`PyCMethod`. Detsamma gäller för getters och setters som definieras med :c:type:`PyGetSetDef`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:70cc4ecde3ac0c452d0fa1c49d7a4584:l:sv",
+    "source": "To access the module state in these cases, use the :c:func:`PyType_GetModuleByDef` function, and pass in the module definition. Once you have the module, call :c:func:`PyModule_GetState` to get the state::",
+    "previous": "För att komma åt modultillståndet i dessa fall använder du funktionen :c:func:`PyType_GetModuleByDef` och skickar in moduldefinitionen. När du har modulen, anropa :c:func:`PyModule_GetState` för att hämta tillståndet::",
+    "proposal": "För att komma åt modultillståndet i dessa fall använder du funktionen :c:func:`PyType_GetModuleByDef` och skickar in moduldefinitionen. När du har modulen, anropa :c:func:`PyModule_GetState` för att hämta tillståndet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:84546a76b387e05abcc176c716baf567:l:sv",
+    "source": "PyObject *module = PyType_GetModuleByDef(Py_TYPE(self), &module_def);\nmy_struct *state = (my_struct*)PyModule_GetState(module);\nif (state == NULL) {\n    return NULL;\n}",
+    "previous": "PyObject *module = PyType_GetModuleByDef(Py_TYPE(self), &module_def);\nmy_struct *state = (my_struct*)PyModule_GetState(module);\nif (tillstånd == NULL) {\n    return NULL;\n}",
+    "proposal": "PyObject *module = PyType_GetModuleByDef(Py_TYPE(self), &module_def);\nmy_struct *state = (my_struct*)PyModule_GetState(module);\nif (state == NULL) {\n    return NULL;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:199cd47c62db62d84caa1960a2a5fe19:l:sv",
+    "source": ":c:func:`!PyType_GetModuleByDef` works by searching the :term:`method resolution order` (i.e. all superclasses) for the first superclass that has a corresponding module.",
+    "previous": ":c:func:`!PyType_GetModuleByDef` fungerar genom att söka i :term:`method resolution order` (dvs. alla superklasser) efter den första superklassen som har en motsvarande modul.",
+    "proposal": ":c:func:`!PyType_GetModuleByDef` fungerar genom att söka i :term:`method resolution order` (dvs. alla superklasser) efter den första superklassen som har en motsvarande modul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:f072a20f78fcb8583f469e12c6187f62:l:sv",
+    "source": "In very exotic cases (inheritance chains spanning multiple modules created from the same definition), :c:func:`!PyType_GetModuleByDef` might not return the module of the true defining class. However, it will always return a module with the same definition, ensuring a compatible C memory layout.",
+    "previous": "I mycket exotiska fall (arvskedjor som sträcker sig över flera moduler som skapats från samma definition) kanske :c:func:`!PyType_GetModuleByDef` inte returnerar modulen för den verkliga definierande klassen. Den kommer dock alltid att returnera en modul med samma definition, vilket garanterar en kompatibel C-minneslayout.",
+    "proposal": "I mycket exotiska fall (arvskedjor som sträcker sig över flera moduler som skapats från samma definition) kanske :c:func:`!PyType_GetModuleByDef` inte returnerar modulen för den verkliga definierande klassen. Den kommer dock alltid att returnera en modul med samma definition, vilket garanterar en kompatibel C-minneslayout.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:21adcdb3c0576c52b9d79d2063217fbe:l:sv",
+    "source": "Lifetime of the Module State",
+    "previous": "Modulens livslängd Status",
+    "proposal": "Modultillståndets livslängd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:67cf3add133e33efaee5a5efabc0b3fc:l:sv",
+    "source": "When a module object is garbage-collected, its module state is freed. For each pointer to (a part of) the module state, you must hold a reference to the module object.",
+    "previous": "När ett modulobjekt garbage-collected frigörs dess modultillstånd. För varje pekare till (en del av) modultillståndet måste du hålla en referens till modulobjektet.",
+    "proposal": "När ett modulobjekt skräpsamlas frigörs dess modultillstånd. För varje pekare till hela eller delar av modultillståndet måste du hålla en referens till modulobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:9d0b52c5e940a09abf5db3daca0a2394:l:sv",
+    "source": "Usually this is not an issue, because types created with :c:func:`PyType_FromModuleAndSpec`, and their instances, hold a reference to the module. However, you must be careful in reference counting when you reference module state from other places, such as callbacks for external libraries.",
+    "previous": "Vanligtvis är detta inte ett problem, eftersom typer som skapats med :c:func:`PyType_FromModuleAndSpec`, och deras instanser, innehåller en referens till modulen. Du måste dock vara försiktig med referensräkningen när du refererar till modulstatus från andra platser, t.ex. callbacks för externa bibliotek.",
+    "proposal": "Vanligtvis är detta inte ett problem, eftersom typer som skapats med :c:func:`PyType_FromModuleAndSpec`, och deras instanser, innehåller en referens till modulen. Du måste dock vara försiktig med referensräkningen när du refererar till modulstatus från andra platser, t.ex. callbacks för externa bibliotek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
