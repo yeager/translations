@@ -53,3 +53,5 @@ The operator review revised 21 messages concerning mathematical rank, operators 
 The indexing review revised 21 messages, replacing mistranslations of subscript with index and preserving code examples. See index-review.json. Semantic review remains incomplete.
 
 The return-value review revised 11 messages, correcting function calls, recursion and returned values. See return-review.json. Semantic review remains incomplete.
+
+The parser review revised 21 messages, including XML and XSD diagnostics, smart indentation and loader tokens. See parser-review.json. Semantic review remains incomplete.
