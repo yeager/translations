@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:fb2a767749be53819a33fba117e3ab60:l:sv",
+    "source": "def verify_structure(memlen, itemsize, ndim, shape, strides, offset):\n    \"\"\"Verify that the parameters represent a valid array within\n       the bounds of the allocated memory:\n           char *mem: start of the physical memory block\n           memlen: length of the physical memory block\n           offset: (char *)buf - mem\n    \"\"\"\n    if offset % itemsize:\n        return False\n    if offset < 0 or offset+itemsize > memlen:\n        return False\n    if any(v % itemsize for v in strides):\n        return False\n\n    if ndim <= 0:\n        return ndim == 0 and not shape and not strides\n    if 0 in shape:\n        return True\n\n    imin = sum(strides[j]*(shape[j]-1) for j in range(ndim)\n               if strides[j] <= 0)\n    imax = sum(strides[j]*(shape[j]-1) for j in range(ndim)\n               if strides[j] > 0)\n\n    return 0 <= offset+imin and offset+imax+itemsize <= memlen",
+    "previous": "def verify_structure(memlen, itemsize, ndim, shape, strides, offset):\n    \"\"\"Verifiera att parametrarna representerar en giltig array inom\n       gränserna för det allokerade minnet:\n           char *mem: början på det fysiska minnesblocket\n           memlen: längden på det fysiska minnesblocket\n           offset: (char *)buf - mem\n    \"\"\"\n    om offset % itemsize:\n        returnera False\n    om offset < 0 eller offset+itemsize > memlen:\n        returnera False\n    if any(v % itemsize för v i strides):\n        returnera False\n\n    om ndim <= 0:\n        return ndim == 0 och inte shape och inte strides\n    om 0 i shape:\n        returnera True\n\n    imin = sum(strides[j]*(shape[j]-1) for j in range(ndim)\n               om strides[j] <= 0)\n    imax = summa(strides[j]*(shape[j]-1) for j in range(ndim)\n               om strides[j] > 0)\n\n    return 0 <= offset+imin och offset+imax+itemsize <= memlen",
+    "proposal": "def verify_structure(memlen, itemsize, ndim, shape, strides, offset):\n    \"\"\"Verify that the parameters represent a valid array within\n       the bounds of the allocated memory:\n           char *mem: start of the physical memory block\n           memlen: length of the physical memory block\n           offset: (char *)buf - mem\n    \"\"\"\n    if offset % itemsize:\n        return False\n    if offset < 0 or offset+itemsize > memlen:\n        return False\n    if any(v % itemsize for v in strides):\n        return False\n\n    if ndim <= 0:\n        return ndim == 0 and not shape and not strides\n    if 0 in shape:\n        return True\n\n    imin = sum(strides[j]*(shape[j]-1) for j in range(ndim)\n               if strides[j] <= 0)\n    imax = sum(strides[j]*(shape[j]-1) for j in range(ndim)\n               if strides[j] > 0)\n\n    return 0 <= offset+imin and offset+imax+itemsize <= memlen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:6794ef9dae5a9349c3f55569d801b744:l:sv",
+    "source": "PIL-style: shape, strides and suboffsets",
+    "previous": "PIL-stil: form, strides och suboffsets",
+    "proposal": "PIL-stil: form, strides och suboffsets",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:fac543b30628d8502429d4eb9b5d42c4:l:sv",
+    "source": "In addition to the regular items, PIL-style arrays can contain pointers that must be followed in order to get to the next element in a dimension. For example, the regular three-dimensional C-array ``char v[2][2][3]`` can also be viewed as an array of 2 pointers to 2 two-dimensional arrays: ``char (*v[2])[2][3]``. In suboffsets representation, those two pointers can be embedded at the start of :c:member:`~Py_buffer.buf`, pointing to two ``char x[2][3]`` arrays that can be located anywhere in memory.",
+    "previous": "Förutom de vanliga elementen kan matriser i PIL-stil innehålla pekare som måste följas för att komma till nästa element i en dimension. Till exempel kan den vanliga tredimensionella C-arrayen ``char v[2][2][3]`` också ses som en array med 2 pekare till 2 tvådimensionella arrayer: ``char (*v[2])[2][3]``. I suboffsets-representationen kan dessa två pekare bäddas in i början av :c:member:`~Py_buffer.buf` och peka på två ``char x[2][3]``-arrayer som kan placeras var som helst i minnet.",
+    "proposal": "Förutom de vanliga elementen kan matriser i PIL-stil innehålla pekare som måste följas för att komma till nästa element i en dimension. Till exempel kan den vanliga tredimensionella C-arrayen ``char v[2][2][3]`` också ses som en array med 2 pekare till 2 tvådimensionella arrayer: ``char (*v[2])[2][3]``. I suboffsets-representationen kan dessa två pekare bäddas in i början av :c:member:`~Py_buffer.buf` och peka på två ``char x[2][3]``-arrayer som kan placeras var som helst i minnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:e336e2d03fa1f39273d7f40907d6b901:l:sv",
+    "source": "Here is a function that returns a pointer to the element in an N-D array pointed to by an N-dimensional index when there are both non-``NULL`` strides and suboffsets::",
+    "previous": "Här är en funktion som returnerar en pekare till elementet i en N-D-array som pekas ut av ett N-dimensionellt index när det finns både icke-``NULL`` strides och suboffsets::",
+    "proposal": "Här är en funktion som returnerar en pekare till elementet i en N-dimensionell array som pekas ut av ett N-dimensionellt index när både strides och suboffsets är skilda från ``NULL``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:38a5d5a67c8803d42dd7ea1b0d886ad4:l:sv",
+    "source": "void *get_item_pointer(int ndim, void *buf, Py_ssize_t *strides,\n                       Py_ssize_t *suboffsets, Py_ssize_t *indices) {\n    char *pointer = (char*)buf;\n    int i;\n    for (i = 0; i < ndim; i++) {\n        pointer += strides[i] * indices[i];\n        if (suboffsets[i] >=0 ) {\n            pointer = *((char**)pointer) + suboffsets[i];\n        }\n    }\n    return (void*)pointer;\n}",
+    "previous": "void *get_item_pointer(int ndim, void *buf, Py_ssize_t *strides,\n                       Py_ssize_t *strides, Py_ssize_t *suboffsets, Py_ssize_t *indices) {\n    char *pointer = (char*)buf;\n    int i;\n    for (i = 0; i < ndim; i++) {\n        pekare += strides[i] * index[i];\n        om (suboffsets[i] >=0 ) {\n            pekare = *((char**)pekare) + suboffsets[i];\n        }\n    }\n    return (void*)pekare;\n}",
+    "proposal": "void *get_item_pointer(int ndim, void *buf, Py_ssize_t *strides,\n                       Py_ssize_t *suboffsets, Py_ssize_t *indices) {\n    char *pointer = (char*)buf;\n    int i;\n    for (i = 0; i < ndim; i++) {\n        pointer += strides[i] * indices[i];\n        if (suboffsets[i] >=0 ) {\n            pointer = *((char**)pointer) + suboffsets[i];\n        }\n    }\n    return (void*)pointer;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:522f7be362ae80e64971bfce6d7376f3:l:sv",
+    "source": "Buffer-related functions",
+    "previous": "Buffertrelaterade funktioner",
+    "proposal": "Buffertrelaterade funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:5aa3af6dac99c7398b05d8f4c2b13365:l:sv",
+    "source": "Return ``1`` if *obj* supports the buffer interface otherwise ``0``.  When ``1`` is returned, it doesn't guarantee that :c:func:`PyObject_GetBuffer` will succeed.  This function always succeeds.",
+    "previous": "Returnerar ``1`` om *obj* stöder buffertgränssnittet annars ``0``.  När ``1`` returneras, garanterar det inte att :c:func:`PyObject_GetBuffer` kommer att lyckas.  Denna funktion lyckas alltid.",
+    "proposal": "Returnerar ``1`` om *obj* stöder buffertgränssnittet, annars ``0``.  När ``1`` returneras, garanterar det inte att :c:func:`PyObject_GetBuffer` kommer att lyckas.  Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:8941e092d8475d512edac06ec59fbe78:l:sv",
+    "source": "Send a request to *exporter* to fill in *view* as specified by  *flags*. If the exporter cannot provide a buffer of the exact type, it MUST raise :exc:`BufferError`, set ``view->obj`` to ``NULL`` and return ``-1``.",
+    "previous": "Skicka en begäran till *exportör* om att fylla i *view* enligt specifikationen i *flags*. Om exportören inte kan tillhandahålla en buffert av exakt typ, MÅSTE den ge upphov till :exc:`BufferError`, sätta ``view->obj`` till ``NULL`` och returnera ``-1``.",
+    "proposal": "Skicka en begäran till *exportör* om att fylla i *view* enligt specifikationen i *flags*. Om exportören inte kan tillhandahålla en buffert av exakt typ, MÅSTE den ge upphov till :exc:`BufferError`, sätta ``view->obj`` till ``NULL`` och returnera ``-1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:f962d390e4a352513beb5b211d4d7b5f:l:sv",
+    "source": "Successful calls to :c:func:`PyObject_GetBuffer` must be paired with calls to :c:func:`PyBuffer_Release`, similar to :c:func:`malloc` and :c:func:`free`. Thus, after the consumer is done with the buffer, :c:func:`PyBuffer_Release` must be called exactly once.",
+    "previous": "Lyckade anrop till :c:func:`PyObject_GetBuffer` måste paras ihop med anrop till :c:func:`PyBuffer_Release`, på samma sätt som :c:func:`malloc` och :c:func:`free`. Efter att konsumenten är klar med bufferten måste alltså :c:func:`PyBuffer_Release` anropas exakt en gång.",
+    "proposal": "Lyckade anrop till :c:func:`PyObject_GetBuffer` måste paras ihop med anrop till :c:func:`PyBuffer_Release`, på samma sätt som :c:func:`malloc` och :c:func:`free`. Efter att konsumenten är klar med bufferten måste alltså :c:func:`PyBuffer_Release` anropas exakt en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:fc18fdafcf7292d77bc7dd1068e3fb67:l:sv",
+    "source": "It is an error to call this function on a buffer that was not obtained via :c:func:`PyObject_GetBuffer`.",
+    "previous": "Det är ett fel att anropa denna funktion på en buffert som inte erhölls via :c:func:`PyObject_GetBuffer`.",
+    "proposal": "Det är ett fel att anropa denna funktion på en buffert som inte erhölls via :c:func:`PyObject_GetBuffer`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:31c15988a5497c71c7c2c4edcae76a25:l:sv",
+    "source": "Return the implied :c:member:`~Py_buffer.itemsize` from :c:member:`~Py_buffer.format`. On error, raise an exception and return -1.",
+    "previous": "Returnerar den underförstådda :c:member:`~Py_buffer.itemsize` från :c:member:`~Py_buffer.format`. Vid fel, skapa ett undantag och returnera -1.",
+    "proposal": "Returnerar den underförstådda :c:member:`~Py_buffer.itemsize` från :c:member:`~Py_buffer.format`. Vid fel, utlös ett undantag och returnera -1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:91f5f5ded453ccd21c1dbb20b39b6107:l:sv",
+    "source": "Return ``1`` if the memory defined by the *view* is C-style (*order* is ``'C'``) or Fortran-style (*order* is ``'F'``) :term:`contiguous` or either one (*order* is ``'A'``).  Return ``0`` otherwise.  This function always succeeds.",
+    "previous": "Returnerar ``1`` om minnet som definieras av *vyn* är C-stil (*ordning* är ``'C'``) eller Fortran-stil (*ordning* är ``'F'``) :term:`contiguous` eller endera (*ordning* är ``'A'``).  Returnerar ``0`` annars.  Denna funktion lyckas alltid.",
+    "proposal": "Returnerar ``1`` om minnet som definieras av *view* är C-stil (*order* är ``'C'``) eller Fortran-stil (*order* är ``'F'``) :term:`sammanhängande <contiguous>` eller endera (*order* är ``'A'``).  Returnerar ``0`` annars.  Den här funktionen lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:d0b860bc2239823a6cf9050fc630b183:l:sv",
+    "source": "Get the memory area pointed to by the *indices* inside the given *view*. *indices* must point to an array of ``view->ndim`` indices.",
+    "previous": "Hämta minnesområdet som pekas ut av *indices* i den givna *view*. *indices* måste peka på en array av ``view->ndim`` index.",
+    "proposal": "Hämta minnesområdet som pekas ut av *indices* i den givna *view*. *indices* måste peka på en array av ``view->ndim`` indexvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:94f2fe7d6e7497609e7f7c492b04fe37:l:sv",
+    "source": "Copy *len* bytes from *src* to its contiguous representation in *buf*. *order* can be ``'C'`` or ``'F'`` or ``'A'`` (for C-style or Fortran-style ordering or either one). ``0`` is returned on success, ``-1`` on error.",
+    "previous": "Kopiera *len* bytes från *src* till dess sammanhängande representation i *buf*. *order* kan vara ``'C'`` eller ``'F'`` eller ``'A'`` (för C-stil eller Fortran-stil eller endera). ``0`` returneras vid framgång, ``-1`` vid fel.",
+    "proposal": "Kopiera *len* bytes från *src* till dess sammanhängande representation i *buf*. *order* kan vara ``'C'`` eller ``'F'`` eller ``'A'`` (för C-stil eller Fortran-stil eller endera). ``0`` returneras vid framgång, ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:390e3b7032b7fd5859bcbfdea3d1a1ab:l:sv",
+    "source": "This function fails if *len* != *src->len*.",
+    "previous": "Denna funktion misslyckas om *len* != *src->len*.",
+    "proposal": "Denna funktion misslyckas om *len* != *src->len*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:dafcdb128e31910737cced86c2d3bbb3:l:sv",
+    "source": "``0`` is returned on success, ``-1`` on error.",
+    "previous": "``0`` returneras vid framgång, ``-1`` vid fel.",
+    "proposal": "``0`` returneras vid framgång, ``-1`` vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:3cff5e4af9a347ba5732180d754e3502:l:sv",
+    "source": "The *flags* argument indicates the request type. This function always fills in *view* as specified by flags, unless *buf* has been designated as read-only and :c:macro:`PyBUF_WRITABLE` is set in *flags*.",
+    "previous": "Argumentet *flags* anger typen av begäran. Den här funktionen fyller alltid i *view* enligt flaggorna, såvida inte *buf* har angetts som skrivskyddad och :c:macro:`PyBUF_WRITABLE` har angetts i *flags*.",
+    "proposal": "Argumentet *flags* anger typen av begäran. Den här funktionen fyller alltid i *view* enligt flaggorna, såvida inte *buf* har angetts som skrivskyddad och :c:macro:`PyBUF_WRITABLE` har angetts i *flags*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:07cf5b111dd0a80f8020f7ad68ca77a5:l:sv",
+    "source": "On success, set ``view->obj`` to a new reference to *exporter* and return 0. Otherwise, raise :exc:`BufferError`, set ``view->obj`` to ``NULL`` and return ``-1``;",
+    "previous": "Vid framgång, sätt ``view->obj`` till en ny referens till *exporter* och returnera 0. Annars, raise :exc:`BufferError`, set ``view->obj`` to ``NULL`` and return ``-1``;",
+    "proposal": "Vid framgång, sätt in en ny referens till *exporter* i ``view->obj`` och returnera 0. Utlös annars :exc:`BufferError`, sätt ``view->obj`` till ``NULL`` och returnera ``-1``;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:2e4a8f970c222c97a17185f9829df29a:l:sv",
+    "source": "If this function is used as part of a :ref:`getbufferproc <buffer-structs>`, *exporter* MUST be set to the exporting object and *flags* must be passed unmodified. Otherwise, *exporter* MUST be ``NULL``.",
+    "previous": "Om denna funktion används som en del av en :ref:`getbufferproc <buffer-structs>`, MÅSTE *exporter* sättas till det exporterande objektet och *flags* måste skickas oförändrat. Annars MÅSTE *exporter* vara ``NULL``.",
+    "proposal": "If this function is used as part of a :ref:`getbufferproc <buffer-structs>`, *exporter* MUST be set to the exporting object and *flags* must be passed unmodified. Otherwise, *exporter* MUST be ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:81c5fe564a41f4f23f98793a98ab549a:l:sv",
+    "source": "buffer protocol",
+    "previous": "buffertprotokoll",
+    "proposal": "buffertprotokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
