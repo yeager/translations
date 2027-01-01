@@ -1,0 +1,7 @@
+# Repo Maker Swedish review
+
+The Django and JavaScript catalogs contain 224 and 65 translated entries respectively, including six plural entries. The source snapshots were downloaded from the F-Droid Repo Maker GitLab repository on 2027-01-02. TSV files hold the manually translated strings. Run `python3 build.py` and `python3 validate.py` to rebuild and check the catalogs.
+
+Checks include gettext format validation, placeholder and markup comparison, l10n-lint, svlang spelling/style and consistency checks, Hunspell Swedish, Swedish translation memory and FOSS terminology matching. Hunspell and terminology matches include technical words and source examples. They require human judgment. l10n-lint reports eight punctuation warnings, mostly localized time expressions. Consistency findings for Feature Graphic and Added were reconciled across both files.
+
+Weblate did not yet have Swedish translations for either component. The component configuration directs new languages to maintainers and the creation request returned HTTP 403. No upload has been made. The user systemd timer checks daily at 11:35 Stockholm time. The uploader checks current source keys, preserves existing translations and uploads only empty entries as whole PO files. It observes shared rate-limit backoff and verifies the result by reading it back. A changed source catalog requires a new review. After verification the service archives the result and disables the timer.
