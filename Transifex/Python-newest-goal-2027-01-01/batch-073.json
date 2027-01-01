@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:8a37739e6ed4a153e4a6b957bd9155b4:l:sv",
+    "source": "For some use cases, there are good alternatives to :func:`sum`. The preferred, fast way to concatenate a sequence of strings is by calling ``''.join(sequence)``.  To add floating-point values with extended precision, see :func:`math.fsum`\\.  To concatenate a series of iterables, consider using :func:`itertools.chain`.",
+    "previous": "För vissa användningsfall finns det bra alternativ till :func:`sum`. Det föredragna, snabba sättet att sammanfoga en sekvens av strängar är genom att anropa ``''.join(sequence)``.  För att lägga till flyttalsvärden med utökad precision, se :func:`math.fsum`.  För att konkatenera en serie iterabler, överväg att använda :func:`itertools.chain`.",
+    "proposal": "För vissa användningsfall finns det bra alternativ till :func:`sum`. Det föredragna, snabba sättet att sammanfoga en sekvens av strängar är genom att anropa ``''.join(sequence)``.  För att lägga till flyttalsvärden med utökad precision, se :func:`math.fsum`.  För att sammanfoga en serie iterabler, överväg att använda :func:`itertools.chain`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:fa60e4354a45d8e7da920f3a113d66ab:l:sv",
+    "source": "The *object_or_type* determines the :term:`method resolution order` to be searched.  The search starts from the class right after the *type*.",
+    "previous": "*Object_or_type* bestämmer vilken :term:`method resolution order` som ska sökas.  Sökningen börjar från klassen direkt efter *typ*.",
+    "proposal": "*object_or_type* bestämmer vilken :term:`method resolution order` som ska sökas.  Sökningen börjar från klassen direkt efter *type*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:7a05092638a3e76d771fc646a7aba50d:l:sv",
+    "source": "For example, if :attr:`~type.__mro__` of *object_or_type* is ``D -> B -> C -> A -> object`` and the value of *type* is ``B``, then :func:`super` searches ``C -> A -> object``.",
+    "previous": "Till exempel, om :attr:`~type.__mro__` av *object_or_type* är ``D -> B -> C -> A -> object`` och värdet av *type* är ``B``, då söker :func:`super` ``C -> A -> object``.",
+    "proposal": "Till exempel, om :attr:`~type.__mro__` av *object_or_type* är ``D -> B -> C -> A -> object`` och värdet av *type* är ``B``, då söker :func:`super` ``C -> A -> object``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:265bedd9dfc2ff0227a96ef12b659934:l:sv",
+    "source": "The :attr:`~type.__mro__` attribute of the class corresponding to *object_or_type* lists the method resolution search order used by both :func:`getattr` and :func:`super`.  The attribute is dynamic and can change whenever the inheritance hierarchy is updated.",
+    "previous": "Attributet :attr:`~type.__mro__` i den klass som motsvarar *object_or_type* listar den sökordning för metodupplösning som används av både :func:`getattr` och :func:`super`.  Attributet är dynamiskt och kan ändras när arvshierarkin uppdateras.",
+    "proposal": "Attributet :attr:`~type.__mro__` hos den klass som motsvarar *object_or_type* listar den sökordning för metodupplösning som används av både :func:`getattr` och :func:`super`.  Attributet är dynamiskt och kan ändras när arvshierarkin uppdateras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:4fe7214598bff3d638799518f7eb3d02:l:sv",
+    "source": "If the second argument is omitted, the super object returned is unbound.  If the second argument is an object, ``isinstance(obj, type)`` must be true.  If the second argument is a type, ``issubclass(type2, type)`` must be true (this is useful for classmethods).",
+    "previous": "Om det andra argumentet utelämnas är det superobjekt som returneras obundet.  Om det andra argumentet är ett objekt måste ``isinstance(obj, type)`` vara true.  Om det andra argumentet är en typ måste ``issubclass(type2, type)`` vara true (detta är användbart för classmethods).",
+    "proposal": "Om det andra argumentet utelämnas är det superobjekt som returneras obundet.  Om det andra argumentet är ett objekt måste ``isinstance(obj, type)`` vara sant.  Om det andra argumentet är en typ måste ``issubclass(type2, type)`` vara sant (detta är användbart för klassmetoder).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:a56d4eda6683ae895bc9bed2c75d4cbc:l:sv",
+    "source": "There are two typical use cases for *super*.  In a class hierarchy with single inheritance, *super* can be used to refer to parent classes without naming them explicitly, thus making the code more maintainable.  This use closely parallels the use of *super* in other programming languages.",
+    "previous": "Det finns två typiska användningsområden för *super*.  I en klasshierarki med enkel nedärvning kan *super* användas för att hänvisa till överordnade klasser utan att namnge dem explicit, vilket gör koden mer lätthanterlig.  Denna användning är nära parallell med användningen av *super* i andra programmeringsspråk.",
+    "proposal": "Det finns två typiska användningsområden för *super*.  I en klasshierarki med enkel nedärvning kan *super* användas för att hänvisa till överordnade klasser utan att namnge dem explicit, vilket gör koden mer lätthanterlig.  Denna användning är nära parallell med användningen av *super* i andra programmeringsspråk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:3a6fd0b3793430ad9a0a012a2568062a:l:sv",
+    "source": "The second use case is to support cooperative multiple inheritance in a dynamic execution environment.  This use case is unique to Python and is not found in statically compiled languages or languages that only support single inheritance.  This makes it possible to implement \"diamond diagrams\" where multiple base classes implement the same method.  Good design dictates that such implementations have the same calling signature in every case (because the order of calls is determined at runtime, because that order adapts to changes in the class hierarchy, and because that order can include sibling classes that are unknown prior to runtime).",
+    "previous": "Det andra användningsfallet är att stödja kooperativ multipel nedärvning i en dynamisk exekveringsmiljö.  Detta användningsfall är unikt för Python och finns inte i statiskt kompilerade språk eller språk som bara stöder enkel arvbarhet.  Detta gör det möjligt att implementera \"diamantdiagram\" där flera basklasser implementerar samma metod.  God design kräver att sådana implementationer har samma anropssignatur i samtliga fall (eftersom anropsordningen bestäms vid körning, eftersom denna ordning anpassas till förändringar i klasshierarkin och eftersom denna ordning kan omfatta syskonklasser som är okända före körning).",
+    "proposal": "Det andra användningsfallet är att stödja kooperativ multipel nedärvning i en dynamisk exekveringsmiljö.  Detta användningsfall är unikt för Python och finns inte i statiskt kompilerade språk eller språk som bara stöder enkel nedärvning.  Detta gör det möjligt att implementera \"diamantdiagram\" där flera basklasser implementerar samma metod.  God design kräver att sådana implementationer har samma anropssignatur i samtliga fall (eftersom anropsordningen bestäms vid körning, eftersom denna ordning anpassas till förändringar i klasshierarkin och eftersom denna ordning kan omfatta syskonklasser som är okända före körning).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:663353750b1cd54741222701061cbf84:l:sv",
+    "source": "class C(B):\n    def method(self, arg):\n        super().method(arg)    # This does the same thing as:\n                               # super(C, self).method(arg)",
+    "previous": "class C(B):\n    def method(self, arg):\n        super().method(arg)    # This does the same thing as:\n                               # super(C, self).method(arg)",
+    "proposal": "class C(B):\n    def method(self, arg):\n        super().method(arg)    # This does the same thing as:\n                               # super(C, self).method(arg)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:09e541a171c5eab9a9f171da0be22ce6:l:sv",
+    "source": "In addition to method lookups, :func:`super` also works for attribute lookups.  One possible use case for this is calling :term:`descriptors <descriptor>` in a parent or sibling class.",
+    "previous": "Förutom metoduppslagningar fungerar :func:`super` också för attributuppslagningar.  Ett möjligt användningsfall för detta är att anropa :term:`descriptors <descriptor>` i en överordnad eller syskonklass.",
+    "proposal": "Förutom metoduppslagningar fungerar :func:`super` också för attributuppslagningar.  Ett möjligt användningsfall för detta är att anropa :term:`deskriptorer <descriptor>` i en överordnad eller syskonklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:3a585c5e7e592333363030aaee49fb67:l:sv",
+    "source": "Note that :func:`super` is implemented as part of the binding process for explicit dotted attribute lookups such as ``super().__getitem__(name)``. It does so by implementing its own :meth:`~object.__getattribute__` method for searching classes in a predictable order that supports cooperative multiple inheritance. Accordingly, :func:`super` is undefined for implicit lookups using statements or operators such as ``super()[name]``.",
+    "previous": "Observera att :func:`super` implementeras som en del av bindningsprocessen för uttryckliga prickade attributuppslagningar som ``super().__getitem__(name)``. Den gör detta genom att implementera sin egen :meth:`~object.__getattribute__`\\-metod för att söka klasser i en förutsägbar ordning som stöder kooperativ multipel nedärvning. Följaktligen är :func:`super` odefinierad för implicita uppslagningar med satser eller operatorer som ``super()[name]``.",
+    "proposal": "Observera att :func:`super` implementeras som en del av bindningsprocessen för uttryckliga attributuppslagningar med punktnotation som ``super().__getitem__(name)``. Den gör detta genom att implementera sin egen :meth:`~object.__getattribute__`\\-metod för att söka igenom klasser i en förutsägbar ordning som stöder kooperativ multipel nedärvning. Följaktligen är :func:`super` odefinierad för implicita uppslagningar med satser eller operatorer som ``super()[name]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:937b5727a33578c08d7b045f96524459:l:sv",
+    "source": "Also note that, aside from the zero argument form, :func:`super` is not limited to use inside methods.  The two argument form specifies the arguments exactly and makes the appropriate references.  The zero argument form only works inside a class definition, as the compiler fills in the necessary details to correctly retrieve the class being defined, as well as accessing the current instance for ordinary methods.",
+    "previous": "Observera också att :func:`super`, bortsett från formen med noll argument, inte är begränsad till att användas inuti metoder.  Formen med två argument specificerar argumenten exakt och gör lämpliga referenser.  Formen med nollargument fungerar bara inuti en klassdefinition, eftersom kompilatorn fyller i de nödvändiga detaljerna för att korrekt hämta den klass som definieras, samt för att komma åt den aktuella instansen för vanliga metoder.",
+    "proposal": "Observera också att :func:`super`, bortsett från formen med noll argument, inte är begränsad till att användas inuti metoder.  Formen med två argument specificerar argumenten exakt och gör de avsedda referenserna.  Formen utan argument fungerar bara inuti en klassdefinition, eftersom kompilatorn fyller i de nödvändiga detaljerna för att korrekt hämta den klass som definieras, samt för att komma åt den aktuella instansen för vanliga metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:110be807172d74cca9585523f96f6381:l:sv",
+    "source": "For practical suggestions on how to design cooperative classes using :func:`super`, see `guide to using super() <https://rhettinger.wordpress.com/2011/05/26/super-considered-super/>`_.",
+    "previous": "För praktiska förslag på hur man utformar kooperativa klasser med hjälp av :func:`super`, se `guide to using super() <https://rhettinger.wordpress.com/2011/05/26/super-considered-super/>`_.",
+    "proposal": "För praktiska förslag på hur man utformar kooperativa klasser med hjälp av :func:`super`, se `guide till att använda super() <https://rhettinger.wordpress.com/2011/05/26/super-considered-super/>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:b4d9c89fdf7571d58a995048d0ffd4e1:l:sv",
+    "source": ":class:`super` objects are now :mod:`pickleable <pickle>` and  :mod:`copyable <copy>`.",
+    "previous": ":class:`super`\\-objekt är nu :mod:`pickleable <pickle>` och :mod:`copyable <copy>`.",
+    "proposal": "Objekt av :class:`super` kan nu serialiseras med :mod:`pickle` och kopieras med :mod:`copy`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:6f10293c2d15962a836dcd6cefbc99f2:l:sv",
+    "source": "Rather than being a function, :class:`tuple` is actually an immutable sequence type, as documented in :ref:`typesseq-tuple` and :ref:`typesseq`.",
+    "previous": "I stället för att vara en funktion är :class:`tuple` faktiskt en oföränderlig sekvenstyp, vilket dokumenteras i :ref:`typesseq-tuple` och :ref:`typesseq`.",
+    "proposal": "I stället för att vara en funktion är :class:`tuple` faktiskt en oföränderlig sekvenstyp, vilket dokumenteras i :ref:`typesseq-tuple` och :ref:`typesseq`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:73efd967e45e21648f93bc55003c2dfc:l:sv",
+    "source": "With one argument, return the type of an *object*.  The return value is a type object and generally the same object as returned by :attr:`object.__class__`.",
+    "previous": "Returnerar typen av ett *objekt* med ett argument.  Returvärdet är ett typobjekt och i allmänhet samma objekt som returneras av :attr:`object.__class__`.",
+    "proposal": "Returnerar typen av ett *objekt* med ett argument.  Returvärdet är ett typobjekt och i allmänhet samma objekt som returneras av :attr:`object.__class__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:d61d14ad89456ab0fbdeb18428371a12:l:sv",
+    "source": "The :func:`isinstance` built-in function is recommended for testing the type of an object, because it takes subclasses into account.",
+    "previous": "Den inbyggda funktionen :func:`isinstance` rekommenderas för att testa typen av ett objekt, eftersom den tar hänsyn till underklasser.",
+    "proposal": "Den inbyggda funktionen :func:`isinstance` rekommenderas för att testa typen av ett objekt, eftersom den tar hänsyn till underklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:9724314342f2f3e126e44cf3a16e4bed:l:sv",
+    "source": "With three arguments, return a new type object.  This is essentially a dynamic form of the :keyword:`class` statement. The *name* string is the class name and becomes the :attr:`~type.__name__` attribute. The *bases* tuple contains the base classes and becomes the :attr:`~type.__bases__` attribute; if empty, :class:`object`, the ultimate base of all classes, is added.  The *dict* dictionary contains attribute and method definitions for the class body; it may be copied or wrapped before becoming the :attr:`~type.__dict__` attribute. The following two statements create identical :class:`!type` objects:",
+    "previous": "Med tre argument, returnerar ett nytt typobjekt.  Detta är i huvudsak en dynamisk form av :keyword:`class`\\-satsen. Strängen *name* är klassnamnet och blir attributet :attr:`~type.__name__`. Tupeln *bases* innehåller basklasserna och blir attributet :attr:`~type.__bases__`; om den är tom läggs :class:`object`, den yttersta basen för alla klasser, till.  Dictionariet *dict* innehåller attribut- och metoddefinitioner för klassens kropp; det kan kopieras eller omslutas innan det blir attributet :attr:`~type.__dict__`. Följande två satser skapar identiska :class:`!type`\\-objekt:",
+    "proposal": "Med tre argument returnerar ett nytt typobjekt.  Detta är i huvudsak en dynamisk form av :keyword:`class`\\-satsen. Strängen *name* är klassnamnet och blir attributet :attr:`~type.__name__`. Tupeln *bases* innehåller basklasserna och blir attributet :attr:`~type.__bases__`; om den är tom läggs :class:`object`, den yttersta basen för alla klasser, till.  Ordboken *dict* innehåller attribut- och metoddefinitioner för klasskroppen; det kan kopieras eller omslutas innan det blir attributet :attr:`~type.__dict__`. Följande två satser skapar identiska :class:`!type`\\-objekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:0978850e24da64a1ad1759f0e68ddee9:l:sv",
+    "source": ":ref:`Documentation on attributes and methods on classes <class-attrs-and-methods>`.",
+    "previous": ":ref:`Dokumentation om attribut och metoder för klasser <class-attrs-and-methods>`.",
+    "proposal": ":ref:`Dokumentation om attribut och metoder för klasser <class-attrs-and-methods>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:a575d741aedf1e3eb3ae1b296d486151:l:sv",
+    "source": ":ref:`bltin-type-objects`",
+    "previous": ":ref:`bltin-type-objects`",
+    "proposal": ":ref:`bltin-type-objects`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:c3ab7ffa6aa44fc1f267a4ebb19879ed:l:sv",
+    "source": "Keyword arguments provided to the three argument form are passed to the appropriate metaclass machinery (usually :meth:`~object.__init_subclass__`) in the same way that keywords in a class definition (besides *metaclass*) would.",
+    "previous": "Nyckelordsargument som anges i formuläret med tre argument skickas till lämplig metaklassmekanism (vanligtvis :meth:`~object.__init_subclass__`) på samma sätt som nyckelord i en klassdefinition (förutom *metaklass*).",
+    "proposal": "Nyckelordsargument som anges i formen med tre argument skickas till lämplig metaklassmekanism (vanligtvis :meth:`~object.__init_subclass__`) på samma sätt som nyckelord i en klassdefinition (förutom *metaclass*).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
