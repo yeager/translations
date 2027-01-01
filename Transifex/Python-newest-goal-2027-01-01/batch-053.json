@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:af097639effa1f4d39be695175e1727e:l:sv",
+    "source": "Added the :attr:`end_lineno` and :attr:`end_offset` attributes.",
+    "previous": "Lagt till attributen :attr:`end_lineno` och :attr:`end_offset`.",
+    "proposal": "Lagt till attributen :attr:`end_lineno` och :attr:`end_offset`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:a8ea088acb2803ee5f21912b113fc4f4:l:sv",
+    "source": "Base class for syntax errors related to incorrect indentation.  This is a subclass of :exc:`SyntaxError`.",
+    "previous": "Basklass för syntaxfel relaterade till felaktig indragning.  Detta är en underklass till :exc:`SyntaxError`.",
+    "proposal": "Basklass för syntaxfel relaterade till felaktig indragning.  Detta är en underklass till :exc:`SyntaxError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:b9934a7fd0c92bacdcf5738939ababeb:l:sv",
+    "source": "Raised when indentation contains an inconsistent use of tabs and spaces. This is a subclass of :exc:`IndentationError`.",
+    "previous": "Utlöses när indentation innehåller en inkonsekvent användning av tabbar och mellanslag. Detta är en underklass till :exc:`IndentationError`.",
+    "proposal": "Uppstår när indragningen innehåller en blandning av tabbar och mellanslag. Detta är en underklass till :exc:`IndentationError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:4f362c9e1437ab9bb983cdfe1060bbca:l:sv",
+    "source": "Raised when the interpreter finds an internal error, but the situation does not look so serious to cause it to abandon all hope. The associated value is a string indicating what went wrong (in low-level terms). In :term:`CPython`, this could be raised by incorrectly using Python's C API, such as returning a ``NULL`` value without an exception set.",
+    "previous": "Utlöses när tolken hittar ett internt fel, men situationen inte ser så allvarlig ut att den får den att ge upp allt hopp. Det associerade värdet är en sträng som anger vad som gick fel (i lågnivåtermer). I :term:`CPython` kan detta uppstå genom felaktig användning av Pythons C API, t.ex. att returnera ett ``NULL``\\-värde utan en undantagsuppsättning.",
+    "proposal": "Uppstår när tolken hittar ett internt fel men situationen inte verkar så allvarlig att tolken måste avbryta. Det associerade värdet är en sträng som anger vad som gick fel på låg nivå. I :term:`CPython` kan detta orsakas av felaktig användning av Pythons C API, till exempel om ett värde på ``NULL`` returneras utan att ett undantag har angetts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:b0d5ca4ff192806dbf474774df407918:l:sv",
+    "source": "If you're confident that this exception wasn't your fault, or the fault of a package you're using, you should report this to the author or maintainer of your Python interpreter. Be sure to report the version of the Python interpreter (``sys.version``; it is also printed at the start of an interactive Python session), the exact error message (the exception's associated value) and if possible the source of the program that triggered the error.",
+    "previous": "Om du är säker på att detta undantag inte var ditt fel, eller felet i ett paket som du använder, bör du rapportera detta till författaren eller underhållaren av din Python-tolk. Var noga med att rapportera versionen av Python-tolken (``sys.version``; den skrivs också ut i början av en interaktiv Python-session), det exakta felmeddelandet (undantagets associerade värde) och om möjligt källan till det program som utlöste felet.",
+    "proposal": "Om du är säker på att detta undantag inte berodde på dig eller på ett fel i ett paket som du använder, bör du rapportera detta till författaren eller underhållaren av din Python-tolk. Var noga med att rapportera versionen av Python-tolken (``sys.version``; den skrivs också ut i början av en interaktiv Python-session), det exakta felmeddelandet (undantagets associerade värde) och om möjligt källkoden till det program som utlöste felet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:d5921d54f62bb2930e2003311d4fcc92:l:sv",
+    "source": "This exception is raised by the :func:`sys.exit` function.  It inherits from :exc:`BaseException` instead of :exc:`Exception` so that it is not accidentally caught by code that catches :exc:`Exception`.  This allows the exception to properly propagate up and cause the interpreter to exit.  When it is not handled, the Python interpreter exits; no stack traceback is printed.  The constructor accepts the same optional argument passed to :func:`sys.exit`. If the value is an integer, it specifies the system exit status (passed to C's :c:func:`!exit` function); if it is ``None``, the exit status is zero; if it has another type (such as a string), the object's value is printed and the exit status is one.",
+    "previous": "Detta undantag skapas av funktionen :func:`sys.exit`.  Det ärver från :exc:`BaseException` istället för :exc:`Exception` så att det inte av misstag fångas upp av kod som fångar upp :exc:`Exception`.  Detta gör att undantaget kan spridas ordentligt uppåt och få tolken att avsluta.  När det inte hanteras avslutas Python-tolken; ingen stack traceback skrivs ut.  Konstruktören accepterar samma valfria argument som skickas till :func:`sys.exit`. Om värdet är ett heltal anger det systemets exitstatus (skickas till C:s funktion :c:func:`!exit`); om det är ``None`` är exitstatusen noll; om det har en annan typ (t.ex. en sträng) skrivs objektets värde ut och exitstatusen är ett.",
+    "proposal": "Detta undantag resas av funktionen :func:`sys.exit`.  Det ärver från :exc:`BaseException` i stället för :exc:`Exception` så att det inte av misstag fångas upp av kod som fångar upp :exc:`Exception`.  Detta gör att undantaget kan fortplantas uppåt och få tolken att avsluta.  När det inte hanteras avslutas Python-tolken; ingen stackspårning skrivs ut.  Konstruktören accepterar samma valfria argument som skickas till :func:`sys.exit`. Om värdet är ett heltal anger det systemets avslutningsstatus (skickas till C:s funktion :c:func:`!exit`); om det är ``None`` är avslutningsstatusen noll; om det har en annan typ (t.ex. en sträng) skrivs objektets värde ut och avslutningsstatusen är ett.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:f3e5e23698e12643f427d8748055c7e5:l:sv",
+    "source": "A call to :func:`sys.exit` is translated into an exception so that clean-up handlers (:keyword:`finally` clauses of :keyword:`try` statements) can be executed, and so that a debugger can execute a script without running the risk of losing control.  The :func:`os._exit` function can be used if it is absolutely positively necessary to exit immediately (for example, in the child process after a call to :func:`os.fork`).",
+    "previous": "Ett anrop till :func:`sys.exit` översätts till ett undantag så att rensningshanterare (:keyword:`finally`\\-klausuler i :keyword:`try`\\-satser) kan köras och så att en debugger kan köra ett skript utan att riskera att förlora kontrollen.  Funktionen :func:`os._exit` kan användas om det är absolut nödvändigt att avsluta omedelbart (t.ex. i barnprocessen efter ett anrop till :func:`os.fork`).",
+    "proposal": "Ett anrop till :func:`sys.exit` översätts till ett undantag så att rensningshanterare (:keyword:`finally`\\-klausuler i :keyword:`try`\\-satser) kan köras och så att en felsökare kan köra ett skript utan att riskera att förlora kontrollen.  Funktionen :func:`os._exit` kan användas om det är absolut nödvändigt att avsluta omedelbart (t.ex. i barnprocessen efter ett anrop till :func:`os.fork`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:f2387c0abf588fca0d4307ffa760f8e1:l:sv",
+    "source": "The exit status or error message that is passed to the constructor. (Defaults to ``None``.)",
+    "previous": "Utgångsstatus eller felmeddelande som skickas till konstruktören. (Standardvärdet är ``None``.)",
+    "proposal": "Avslutningsstatus eller felmeddelande som skickas till konstruktorn. (Standardvärdet är ``None``.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:298610fd6ffc1e5e62a0314ffbdf21e3:l:sv",
+    "source": "This exception may be raised by user code to indicate that an attempted operation on an object is not supported, and is not meant to be. If an object is meant to support a given operation but has not yet provided an implementation, :exc:`NotImplementedError` is the proper exception to raise.",
+    "previous": "Detta undantag kan skapas av användarkod för att indikera att ett försök att utföra en operation på ett objekt inte stöds och inte heller är avsett att stödjas. Om ett objekt är avsett att stödja en viss operation men ännu inte har tillhandahållit en implementering, är :exc:`NotImplementedError` det korrekta undantaget.",
+    "proposal": "Detta undantag kan resas av användarkod för att indikera att ett försök att utföra en operation på ett objekt inte stöds och inte heller är avsett att stödjas. Om ett objekt är avsett att stödja en viss operation men ännu inte har tillhandahållit en implementering, är :exc:`NotImplementedError` det undantag som ska resas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:3a1c5944378b92adfcacccd95d2ec7a2:l:sv",
+    "source": "Passing arguments of the wrong type (e.g. passing a :class:`list` when an :class:`int` is expected) should result in a :exc:`TypeError`, but passing arguments with the wrong value (e.g. a number outside expected boundaries) should result in a :exc:`ValueError`.",
+    "previous": "Att skicka argument av fel typ (t.ex. att skicka en :class:`list` när en :class:`int` förväntas) bör resultera i ett :exc:`TypeError`, men att skicka argument med fel värde (t.ex. ett tal utanför förväntade gränser) bör resultera i ett :exc:`ValueError`.",
+    "proposal": "Att skicka argument av fel typ (t.ex. att skicka en :class:`list` när en :class:`int` förväntas) bör resultera i ett :exc:`TypeError`, men att skicka argument med fel värde (t.ex. ett tal utanför förväntade gränser) bör resultera i ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:175e5988ac3902a236c2c7746144a263:l:sv",
+    "source": "Raised when a reference is made to a local variable in a function or method, but no value has been bound to that variable.  This is a subclass of :exc:`NameError`.",
+    "previous": "Utlöses när en referens görs till en lokal variabel i en funktion eller metod, men inget värde har bundits till variabeln.  Detta är en underklass till :exc:`NameError`.",
+    "proposal": "Utlöses när en referens görs till en lokal variabel i en funktion eller metod, men inget värde har bundits till variabeln.  Detta är en underklass till :exc:`NameError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:609ee5fc2091f2ae39ac88bd183570d5:l:sv",
+    "source": "Raised when a Unicode-related encoding or decoding error occurs.  It is a subclass of :exc:`ValueError`.",
+    "previous": "Utlöses när ett Unicode-relaterat kodnings- eller avkodningsfel inträffar.  Det är en underklass till :exc:`ValueError`.",
+    "proposal": "Utlöses när ett Unicode-relaterat kodnings- eller avkodningsfel inträffar.  Det är en underklass till :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:3d6058c6a3c7e31aa7eb0bdb97725410:l:sv",
+    "source": ":exc:`UnicodeError` has attributes that describe the encoding or decoding error.  For example, ``err.object[err.start:err.end]`` gives the particular invalid input that the codec failed on.",
+    "previous": ":exc:`UnicodeError` har attribut som beskriver kodnings- eller avkodningsfelet.  Till exempel ger ``err.object[err.start:err.end]`` den specifika ogiltiga indata som codec misslyckades med.",
+    "proposal": ":exc:`UnicodeError` har attribut som beskriver kodnings- eller avkodningsfelet.  Till exempel ger ``err.object[err.start:err.end]`` den specifika ogiltiga indata som codec misslyckades med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:28d2b55af76cc46f37a70d5d22237268:l:sv",
+    "source": "The first index of invalid data in :attr:`object`.",
+    "previous": "Det första indexet för ogiltiga data i :attr:`object`.",
+    "proposal": "Det första indexet för ogiltiga data i :attr:`object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:cc963d83c814fda621c7b25c0c3a249c:l:sv",
+    "source": "The index after the last invalid data in :attr:`object`.",
+    "previous": "Indexet efter den sista ogiltiga uppgiften i :attr:`object`.",
+    "proposal": "Indexet efter den sista ogiltiga uppgiften i :attr:`object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:29f51b3c9207351fc3b096951f61d9c1:l:sv",
+    "source": "Raised when a Unicode-related error occurs during encoding.  It is a subclass of :exc:`UnicodeError`.",
+    "previous": "Uppstår när ett Unicode-relaterat fel inträffar under kodningen.  Det är en underklass till :exc:`UnicodeError`.",
+    "proposal": "Uppstår när ett Unicode-relaterat fel inträffar under kodningen.  Det är en underklass till :exc:`UnicodeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:5fe481c9fb3e1995fb8f3e737f153ed1:l:sv",
+    "source": "Raised when a Unicode-related error occurs during decoding.  It is a subclass of :exc:`UnicodeError`.",
+    "previous": "Uppstår när ett Unicode-relaterat fel inträffar under avkodningen.  Det är en underklass till :exc:`UnicodeError`.",
+    "proposal": "Uppstår när ett Unicode-relaterat fel inträffar under avkodningen.  Det är en underklass till :exc:`UnicodeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:16bbc2ddb9d6063c6f0bbf8207a90a99:l:sv",
+    "source": "Raised when a Unicode-related error occurs during translating.  It is a subclass of :exc:`UnicodeError`.",
+    "previous": "Uppstår när ett Unicode-relaterat fel inträffar under översättningen.  Det är en underklass till :exc:`UnicodeError`.",
+    "proposal": "Uppstår när ett Unicode-relaterat fel inträffar under översättningen.  Det är en underklass till :exc:`UnicodeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:5c9a0a454bfe5b5592c9044335229613:l:sv",
+    "source": "Raised when an operation or function receives an argument that has the right type but an inappropriate value, and the situation is not described by a more precise exception such as :exc:`IndexError`.",
+    "previous": "Utlöses när en operation eller funktion får ett argument som har rätt typ men ett olämpligt värde, och situationen inte beskrivs av ett mer precist undantag som :exc:`IndexError`.",
+    "proposal": "Utlöses när en operation eller funktion får ett argument som har rätt typ men ett olämpligt värde, och situationen inte beskrivs av ett mer precist undantag som :exc:`IndexError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:bafad1c0247a28487c653cd58762f928:l:sv",
+    "source": "The following exceptions are kept for compatibility with previous versions; starting from Python 3.3, they are aliases of :exc:`OSError`.",
+    "previous": "Följande undantag finns kvar för kompatibilitet med tidigare versioner; från och med Python 3.3 är de alias för :exc:`OSError`.",
+    "proposal": "Följande undantag finns kvar för kompatibilitet med tidigare versioner; från och med Python 3.3 är de alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

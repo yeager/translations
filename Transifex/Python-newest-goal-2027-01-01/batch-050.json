@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:c23fb2d0cb38ab011885d938bbd5e824:l:sv",
+    "source": "When raising a new exception while another exception is already being handled, the new exception's :attr:`!__context__` attribute is automatically set to the handled exception.  An exception may be handled when an :keyword:`except` or :keyword:`finally` clause, or a :keyword:`with` statement, is used.",
+    "previous": "När ett nytt undantag skapas medan ett annat undantag redan hanteras, sätts det nya undantagets :attr:`!__context__`\\-attribut automatiskt till det hanterade undantaget.  Ett undantag kan hanteras när en :keyword:`except`\\- eller :keyword:`finally`\\-sats, eller en :keyword:`with`\\-sats, används.",
+    "proposal": "När ett nytt undantag reses medan ett annat undantag redan hanteras, sätts det nya undantagets :attr:`!__context__`\\-attribut automatiskt till det hanterade undantaget.  Ett undantag kan hanteras när en :keyword:`except`\\- eller :keyword:`finally`\\-sats, eller en :keyword:`with`\\-sats, används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:36f24f9d71516368762bac1c2c0c08cf:l:sv",
+    "source": "This implicit exception context can be supplemented with an explicit cause by using :keyword:`!from` with :keyword:`raise`::",
+    "previous": "Denna implicita undantagskontext kan kompletteras med en explicit orsak genom att använda :keyword:`!from` med :keyword:`raise`::",
+    "proposal": "Denna implicita undantagskontext kan kompletteras med en explicit orsak genom att använda :keyword:`!from` med :keyword:`raise`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:7057a3a79ceac89bc08613685499f1f8:l:sv",
+    "source": "The expression following :keyword:`from<raise>` must be an exception or ``None``. It will be set as :attr:`!__cause__` on the raised exception. Setting :attr:`!__cause__` also implicitly sets the :attr:`!__suppress_context__` attribute to ``True``, so that using ``raise new_exc from None`` effectively replaces the old exception with the new one for display purposes (e.g. converting :exc:`KeyError` to :exc:`AttributeError`), while leaving the old exception available in :attr:`!__context__` for introspection when debugging.",
+    "previous": "Uttrycket som följer efter :keyword:`from<raise>` måste vara ett undantag eller ``None``. Det kommer att ställas in som :attr:`!__cause__` på det uppkomna undantaget. Att ställa in :attr:`!__cause__` ställer också implicit in :attr:`!__suppress_context__` attributet till ``True``, så att genom att använda ``raise new_exc from None`` ersätts effektivt det gamla undantaget med det nya för visningsändamål (t.ex. konvertera :exc:`KeyError` till :exc:`AttributeError`), medan det gamla undantaget lämnas tillgängligt i :attr:`!__context__` för introspektion vid felsökning.",
+    "proposal": "Uttrycket efter :keyword:`from <raise>` måste vara ett undantag eller ``None``. Det anges som :attr:`!__cause__` på det resta undantaget. Att ange :attr:`!__cause__` sätter också implicit attributet :attr:`!__suppress_context__` till ``True``. Därför ersätter ``raise new_exc from None`` i praktiken det gamla undantaget med det nya vid visning, till exempel vid konvertering av :exc:`KeyError` till :exc:`AttributeError`. Det gamla undantaget finns fortfarande tillgängligt i :attr:`!__context__` för inspektion vid felsökning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:a496012170673b5c4a630b7b3da288ed:l:sv",
+    "source": "The default traceback display code shows these chained exceptions in addition to the traceback for the exception itself. An explicitly chained exception in :attr:`!__cause__` is always shown when present. An implicitly chained exception in :attr:`!__context__` is shown only if :attr:`!__cause__` is :const:`None` and :attr:`!__suppress_context__` is false.",
+    "previous": "Standardkoden för visning av spårning visar dessa kedjade undantag utöver spårningen av själva undantaget. Ett explicit kedjat undantag i :attr:`!__cause__` visas alltid när det finns. Ett implicit kedjat undantag i :attr:`!__context__` visas endast om :attr:`!__cause__` är :const:`None` och :attr:`!__suppress_context__` är false.",
+    "proposal": "Standardkoden för visning av stackspårning visar dessa kedjade undantag utöver spårningen av själva undantaget. Ett explicit kedjat undantag i :attr:`!__cause__` visas alltid när det finns. Ett implicit kedjat undantag i :attr:`!__context__` visas endast om :attr:`!__cause__` är :const:`None` och :attr:`!__suppress_context__` är falskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:e9a9e1e0d9f7f0cea7b04ee18d902a28:l:sv",
+    "source": "User code can create subclasses that inherit from an exception type. It's recommended to only subclass one exception type at a time to avoid any possible conflicts between how the bases handle the ``args`` attribute, as well as due to possible memory layout incompatibilities.",
+    "previous": "Användarkod kan skapa subklasser som ärver från en undantagstyp. Det rekommenderas att endast subklassa en undantagstyp åt gången för att undvika eventuella konflikter mellan hur baserna hanterar attributet ``args``, samt på grund av eventuella inkompatibiliteter i minneslayouten.",
+    "proposal": "Användarkod kan skapa subklasser som ärver från en undantagstyp. Det rekommenderas att endast ärva från en undantagstyp åt gången för att undvika eventuella konflikter mellan hur basklasserna hanterar attributet ``args``, liksom vid eventuella inkompatibiliteter i minneslayouten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:78589160cbb8e79711341f12a175ee5e:l:sv",
+    "source": "Most built-in exceptions are implemented in C for efficiency, see: :source:`Objects/exceptions.c`.  Some have custom memory layouts which makes it impossible to create a subclass that inherits from multiple exception types. The memory layout of a type is an implementation detail and might change between Python versions, leading to new conflicts in the future.  Therefore, it's recommended to avoid subclassing multiple exception types altogether.",
+    "previous": "De flesta inbyggda undantag är implementerade i C för effektivitetens skull, se: :source:`Objects/exceptions.c`.  Vissa har anpassade minneslayouter vilket gör det omöjligt att skapa en subklass som ärver från flera undantagstyper. Minneslayouten för en typ är en implementationsdetalj och kan ändras mellan Python-versioner, vilket leder till nya konflikter i framtiden.  Därför rekommenderas det att undvika att underklassa flera undantagstyper helt och hållet.",
+    "proposal": "De flesta inbyggda undantag är implementerade i C för att vara effektiva. Se :source:`Objects/exceptions.c`.  Vissa har anpassade minneslayouter vilket gör det omöjligt att skapa en subklass som ärver från flera undantagstyper. Minneslayouten för en typ är en implementationsdetalj och kan ändras mellan Python-versioner, vilket kan leda till nya konflikter i framtiden.  Därför rekommenderas det att undvika att ärva från flera undantagstyper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:f68f0fe709920a7173b1a1313169a2fa:l:sv",
+    "source": "The base class for all built-in exceptions.  It is not meant to be directly inherited by user-defined classes (for that, use :exc:`Exception`).  If :func:`str` is called on an instance of this class, the representation of the argument(s) to the instance are returned, or the empty string when there were no arguments.",
+    "previous": "Basklassen för alla inbyggda undantag.  Den är inte avsedd att ärvas direkt av användardefinierade klasser (för det, använd :exc:`Exception`).  Om :func:`str` anropas på en instans av den här klassen returneras representationen av argumentet/argumenten till instansen, eller den tomma strängen om det inte fanns några argument.",
+    "proposal": "Basklassen för alla inbyggda undantag.  Den är inte avsedd att ärvas direkt av användardefinierade klasser (använd för det :exc:`Exception`).  Om :func:`str` anropas på en instans av den här klassen returneras representationen av argumentet/argumenten till instansen, eller den tomma strängen om det inte fanns några argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:bbbd56fb4ea03986c61fb4f4529042ba:l:sv",
+    "source": "The tuple of arguments given to the exception constructor.  Some built-in exceptions (like :exc:`OSError`) expect a certain number of arguments and assign a special meaning to the elements of this tuple, while others are usually called only with a single string giving an error message.",
+    "previous": "Den tupel av argument som ges till undantagskonstruktören.  Vissa inbyggda undantag (som :exc:`OSError`) förväntar sig ett visst antal argument och tilldelar en speciell betydelse till elementen i denna tupel, medan andra vanligtvis bara anropas med en enda sträng som ger ett felmeddelande.",
+    "proposal": "Den tupel av argument som ges till undantagskonstruktören.  Vissa inbyggda undantag (som :exc:`OSError`) förväntar sig ett visst antal argument och tilldelar en speciell betydelse till elementen i denna tupel, medan andra vanligtvis bara anropas med en enda sträng som ger ett felmeddelande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:bda976b203661192decf8f303a0f849f:l:sv",
+    "source": "This method sets *tb* as the new traceback for the exception and returns the exception object.  It was more commonly used before the exception chaining features of :pep:`3134` became available.  The following example shows how we can convert an instance of ``SomeException`` into an instance of ``OtherException`` while preserving the traceback.  Once raised, the current frame is pushed onto the traceback of the ``OtherException``, as would have happened to the traceback of the original ``SomeException`` had we allowed it to propagate to the caller. ::",
+    "previous": "Den här metoden anger *tb* som ny traceback för undantaget och returnerar undantagsobjektet.  Den användes oftare innan exception chaining-funktionerna i :pep:`3134` blev tillgängliga.  Följande exempel visar hur vi kan konvertera en instans av ``SomeException`` till en instans av ``OtherException`` samtidigt som vi bevarar spårningen.  När den väl har uppstått, skjuts den aktuella ramen till spårningen av ``OtherException``, vilket skulle ha hänt med spårningen av den ursprungliga ``SomeException`` om vi hade tillåtit den att fortplanta sig till den som anropar. ::",
+    "proposal": "Den här metoden anger *tb* som ny stackspårning för undantaget och returnerar undantagsobjektet.  Den användes oftare innan funktionerna för kedjning av undantag i :pep:`3134` blev tillgängliga.  Följande exempel visar hur vi kan konvertera en instans av ``SomeException`` till en instans av ``OtherException`` samtidigt som vi bevarar stackspårningen.  När undantaget reses läggs den aktuella ramen till stackspårningen av ``OtherException``, vilket skulle ha hänt med stackspårningen av den ursprungliga ``SomeException`` om vi hade tillåtit den att fortplanta sig till den som anropar. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:dea34823e337b7f3b0ea8752ad6a6566:l:sv",
+    "source": "A writable field that holds the :ref:`traceback object <traceback-objects>` associated with this exception. See also: :ref:`raise`.",
+    "previous": "Ett skrivbart fält som innehåller :ref:`traceback-objektet <traceback-objects>` som är associerat med detta undantag. Se även: :ref:`raise`.",
+    "proposal": "Ett skrivbart fält som innehåller :ref:`traceback-objektet <traceback-objects>` som är associerat med detta undantag. Se även: :ref:`raise`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:fa901c6b0aa13430ce8cd0c880209122:l:sv",
+    "source": "Add the string ``note`` to the exception's notes which appear in the standard traceback after the exception string. A :exc:`TypeError` is raised if ``note`` is not a string.",
+    "previous": "Lägg till strängen ``note`` i undantagets anteckningar som visas i standardåterrapporteringen efter undantagssträngen. Ett :exc:`TypeError` uppstår om ``note`` inte är en sträng.",
+    "proposal": "Lägg till strängen ``note`` i undantagets anteckningar som visas i standardvisningen av stackspårningen efter undantagssträngen. Ett :exc:`TypeError` uppstår om ``note`` inte är en sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:83bc111936047c73d677eb7b5c3113df:l:sv",
+    "source": "A list of the notes of this exception, which were added with :meth:`add_note`. This attribute is created when :meth:`add_note` is called.",
+    "previous": "En lista över anteckningarna för detta undantag, som lades till med :meth:`add_note`. Detta attribut skapas när :meth:`add_note` anropas.",
+    "proposal": "En lista över anteckningarna för detta undantag, som lades till med :meth:`add_note`. Detta attribut skapas när :meth:`add_note` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:79ab9552bc133d1478eace8bcd2f4e71:l:sv",
+    "source": "The base class for those built-in exceptions that are raised for various arithmetic errors: :exc:`OverflowError`, :exc:`ZeroDivisionError`, :exc:`FloatingPointError`.",
+    "previous": "Basklass för de inbyggda undantag som uppstår vid olika aritmetiska fel: :exc:`OverflowError`, :exc:`ZeroDivisionError`, :exc:`FloatingPointError`.",
+    "proposal": "Basklass för de inbyggda undantag som uppstår vid olika aritmetiska fel: :exc:`OverflowError`, :exc:`ZeroDivisionError`, :exc:`FloatingPointError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:580f158d669f18d53deee2ac99b80d92:l:sv",
+    "source": "Raised when a :ref:`buffer <bufferobjects>` related operation cannot be performed.",
+    "previous": "Uppstår när en :ref:`buffer <bufferobjects>`\\-relaterad åtgärd inte kan utföras.",
+    "proposal": "Uppstår när en :ref:`buffer <bufferobjects>`\\-relaterad åtgärd inte kan utföras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:5ca39433c552baab3c626593dc084075:l:sv",
+    "source": "The base class for the exceptions that are raised when a key or index used on a mapping or sequence is invalid: :exc:`IndexError`, :exc:`KeyError`.  This can be raised directly by :func:`codecs.lookup`.",
+    "previous": "Basklassen för de undantag som uppstår när en nyckel eller ett index som används i en mappning eller sekvens är ogiltigt: :exc:`IndexError`, :exc:`KeyError`.  Detta kan tas upp direkt av :func:`codecs.lookup`.",
+    "proposal": "Basklassen för de undantag som uppstår när en nyckel eller ett index som används i en mappning eller sekvens är ogiltigt: :exc:`IndexError`, :exc:`KeyError`.  Detta kan resas direkt av :func:`codecs.lookup`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:ca90a738cf8737b76b13730c9e9bcf7e:l:sv",
+    "source": "Raised when an :keyword:`assert` statement fails.",
+    "previous": "Uppstår när en :keyword:`assert`\\-sats misslyckas.",
+    "proposal": "Uppstår när en :keyword:`assert`\\-sats misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:92e110adf9421867386637d36b061dc9:l:sv",
+    "source": "Raised when an attribute reference (see :ref:`attribute-references`) or assignment fails.  (When an object does not support attribute references or attribute assignments at all, :exc:`TypeError` is raised.)",
+    "previous": "Utlöses när en attributreferens (se :ref:`attribute-references`) eller attributtilldelning misslyckas.  (När ett objekt inte stöder attributreferenser eller attributtilldelningar alls, genereras :exc:`TypeError`)",
+    "proposal": "Utlöses när en attributreferens (se :ref:`attribute-references`) eller attributtilldelning misslyckas.  (När ett objekt inte stöder attributreferenser eller attributtilldelningar alls, resas :exc:`TypeError`.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:3fc819e0fe4ab111786bab8f8fc04d8b:l:sv",
+    "source": "Added the :attr:`name` and :attr:`obj` attributes.",
+    "previous": "Lagt till attributen :attr:`name` och :attr:`obj`.",
+    "proposal": "Lagt till attributen :attr:`name` och :attr:`obj`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:280a31df32ebe3455a752b1f4379e4ec:l:sv",
+    "source": "Raised when a :term:`generator` or :term:`coroutine` is closed; see :meth:`generator.close` and :meth:`coroutine.close`.  It directly inherits from :exc:`BaseException` instead of :exc:`Exception` since it is technically not an error.",
+    "previous": "Uppstår när en :term:`generator` eller :term:`coroutine` stängs; se :meth:`generator.close` och :meth:`coroutine.close`.  Den ärver direkt från :exc:`BaseException` istället för :exc:`Exception` eftersom det tekniskt sett inte är ett fel.",
+    "proposal": "Uppstår när en :term:`generator` eller :term:`coroutine` stängs; se :meth:`generator.close` och :meth:`coroutine.close`.  Den ärver direkt från :exc:`BaseException` i stället för :exc:`Exception` eftersom det tekniskt sett inte är ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:e0af98fa26fa39bd168204b9a5ff8ed6:l:sv",
+    "source": "Raised when the :keyword:`import` statement has troubles trying to load a module.  Also raised when the \"from list\" in ``from ... import`` has a name that cannot be found.",
+    "previous": "Utlöses när :keyword:`import`\\-satsen har problem med att ladda en modul.  Uppstår också när \"from-listan\" i ``from ... import`` har ett namn som inte kan hittas.",
+    "proposal": "Utlöses när :keyword:`import`\\-satsen har problem med att ladda en modul.  Uppstår också när \"from-listan\" i ``from ... import`` har ett namn som inte kan hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
