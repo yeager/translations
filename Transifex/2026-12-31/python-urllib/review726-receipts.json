@@ -1,0 +1,112 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:b67e237c60a5240961fac7a139d5ac36:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> with urllib.request.urlopen('https://www.python.org/') as f:\n...     # The response may be compressed (for example, 'gzip').\n...     print(f.headers.get('Content-Encoding'))\n...     data = f.read()\n...     if f.headers.get('Content-Encoding') == 'gzip':\n...         import gzip\n...         data = gzip.decompress(data)\n...     print(data[:300].decode('utf-8', errors='replace'))"
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> with urllib.request.urlopen('https://www.python.org/') as f:\n...     # Svaret kan vara komprimerat (till exempel med 'gzip').\n...     print(f.headers.get('Content-Encoding'))\n...     data = f.read()\n...     if f.headers.get('Content-Encoding') == 'gzip':\n...         import gzip\n...         data = gzip.decompress(data)\n...     print(data[:300].decode('utf-8', errors='replace'))"
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:18691ceedde94c7e661dc6d68b6ccdd6:l:sv",
+    "source": {
+      "other": ">>> with urllib.request.urlopen('https://www.python.org/') as f:\n...     # Check for compression and decode appropriately.\n...     enc = f.headers.get('Content-Encoding')\n...     data = f.read()\n...     if enc == 'gzip':\n...         import gzip\n...         data = gzip.decompress(data)\n...     print(data[:100].decode('utf-8', errors='replace'))\n..."
+    },
+    "old": {},
+    "target": {
+      "other": ">>> with urllib.request.urlopen('https://www.python.org/') as f:\n...     # Kontrollera komprimeringen och avkoda därefter.\n...     enc = f.headers.get('Content-Encoding')\n...     data = f.read()\n...     if enc == 'gzip':\n...         import gzip\n...         data = gzip.decompress(data)\n...     print(data[:100].decode('utf-8', errors='replace'))\n..."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ebe0e9428b8f23cdbf7b91acd17e6e48:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> f = urllib.request.urlopen('https://www.python.org/')\n>>> try:\n...     enc = f.headers.get('Content-Encoding')\n...     data = f.read()\n...     if enc == 'gzip':\n...         import gzip\n...         data = gzip.decompress(data)\n...     print(data[:100].decode('utf-8', errors='replace'))\n... finally:\n...     f.close()"
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> f = urllib.request.urlopen('https://www.python.org/')\n>>> try:\n...     enc = f.headers.get('Content-Encoding')\n...     data = f.read()\n...     if enc == 'gzip':\n...         import gzip\n...         data = gzip.decompress(data)\n...     print(data[:100].decode('utf-8', errors='replace'))\n... finally:\n...     f.close()"
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:87df9e4a23be06636b7bd3e4e164bb39:l:sv",
+    "source": {
+      "other": "import urllib.error\nimport urllib.request\nfrom pypac import get_pac\nfrom pypac.resolver import ProxyResolver\n\nclass PACProxyHandler(urllib.request.ProxyHandler):\n\n    def __init__(self, resolver):\n        self.resolver = resolver\n        # An empty mapping suppresses the <protocol>_open methods that\n        # ProxyHandler would make from a static proxies mapping.\n        super().__init__({})\n\n    def _pac_open(self, req, protocol):\n        proxy = self.resolver.get_proxy(req.full_url)\n        if proxy is None:\n            raise urllib.error.URLError('no proxy available')\n        if proxy == 'DIRECT':\n            return None  # continue with the remaining handlers\n        if proxy.startswith('socks'):\n            raise urllib.error.URLError('SOCKS proxies are not supported')\n        return self.proxy_open(req, proxy, protocol)\n\n    def http_open(self, req):\n        return self._pac_open(req, 'http')\n\n    def https_open(self, req):\n        return self._pac_open(req, 'https')\n\nopener = urllib.request.build_opener(PACProxyHandler(ProxyResolver(get_pac())))\nwith opener.open('http://www.example.com/') as f:\n    print(f.read().decode('utf-8'))"
+    },
+    "old": {},
+    "target": {
+      "other": "import urllib.error\nimport urllib.request\nfrom pypac import get_pac\nfrom pypac.resolver import ProxyResolver\n\nclass PACProxyHandler(urllib.request.ProxyHandler):\n\n    def __init__(self, resolver):\n        self.resolver = resolver\n        # En tom avbildning undertrycker metoderna <protocol>_open som\n        # ProxyHandler skulle skapa från en statisk proxyavbildning.\n        super().__init__({})\n\n    def _pac_open(self, req, protocol):\n        proxy = self.resolver.get_proxy(req.full_url)\n        if proxy is None:\n            raise urllib.error.URLError('ingen proxy tillgänglig')\n        if proxy == 'DIRECT':\n            return None  # fortsätt med återstående hanterare\n        if proxy.startswith('socks'):\n            raise urllib.error.URLError('SOCKS-proxyservrar stöds inte')\n        return self.proxy_open(req, proxy, protocol)\n\n    def http_open(self, req):\n        return self._pac_open(req, 'http')\n\n    def https_open(self, req):\n        return self._pac_open(req, 'https')\n\nopener = urllib.request.build_opener(PACProxyHandler(ProxyResolver(get_pac())))\nwith opener.open('http://www.example.com/') as f:\n    print(f.read().decode('utf-8'))"
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:d473ebb1fa7bfd0cc720016c58e471a2:l:sv",
+    "source": {
+      "other": "import urllib.request\nreq = urllib.request.Request('http://www.example.com/')\nreq.add_header('Referer', 'https://www.python.org/')\n# Customize the default User-Agent header value:\nreq.add_header('User-Agent', 'urllib-example/0.1 (Contact: . . .)')\nwith urllib.request.urlopen(req) as f:\n    print(f.read().decode('utf-8'))"
+    },
+    "old": {},
+    "target": {
+      "other": "import urllib.request\nreq = urllib.request.Request('http://www.example.com/')\nreq.add_header('Referer', 'https://www.python.org/')\n# Anpassa standardvärdet för User-Agent-huvudet:\nreq.add_header('User-Agent', 'urllib-example/0.1 (Contact: . . .)')\nwith urllib.request.urlopen(req) as f:\n    print(f.read().decode('utf-8'))"
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:4c3714f1b1b563e41f26d5e9ec82739e:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> import urllib.parse\n>>> params = urllib.parse.urlencode({'spam': 1, 'eggs': 2, 'bacon': 0})\n>>> url = \"https://www.python.org/?%s\" % params\n>>> with urllib.request.urlopen(url) as f:\n...     print(f.read().decode('utf-8'))\n..."
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> import urllib.parse\n>>> params = urllib.parse.urlencode({'spam': 1, 'eggs': 2, 'bacon': 0})\n>>> url = \"https://www.python.org/?%s\" % params\n>>> with urllib.request.urlopen(url) as f:\n...     print(f.read().decode('utf-8'))\n..."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:bae75b957ced1e74321d1ce2d9ec9fc7:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> import urllib.parse\n>>> data = urllib.parse.urlencode({'spam': 1, 'eggs': 2, 'bacon': 0})\n>>> data = data.encode('ascii')\n>>> with urllib.request.urlopen(\"https://httpbin.org/post\", data) as f:\n...     print(f.read().decode('utf-8'))\n..."
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> import urllib.parse\n>>> data = urllib.parse.urlencode({'spam': 1, 'eggs': 2, 'bacon': 0})\n>>> data = data.encode('ascii')\n>>> with urllib.request.urlopen(\"https://httpbin.org/post\", data) as f:\n...     print(f.read().decode('utf-8'))\n..."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:dad62ce0cc27554eeb61a6451edbebdb:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> proxies = {'https': 'http://proxy.example.com:8080/'}\n>>> opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))\n>>> with opener.open(\"https://www.python.org\") as f:\n...     f.read().decode('utf-8')\n..."
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> proxies = {'https': 'http://proxy.example.com:8080/'}\n>>> opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))\n>>> with opener.open(\"https://www.python.org\") as f:\n...     f.read().decode('utf-8')\n..."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:2845aa87a8ca4893f45e0a5f9d60c74f:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))\n>>> with opener.open(\"https://www.python.org/\") as f:\n...     f.read().decode('utf-8')\n..."
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))\n>>> with opener.open(\"https://www.python.org/\") as f:\n...     f.read().decode('utf-8')\n..."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:d6d472350d9f0e89f51f606dd0dae59d:l:sv",
+    "source": {
+      "other": ">>> import urllib.request\n>>> local_filename, headers = urllib.request.urlretrieve('https://python.org/')\n>>> html = open(local_filename)\n>>> html.close()"
+    },
+    "old": {},
+    "target": {
+      "other": ">>> import urllib.request\n>>> local_filename, headers = urllib.request.urlretrieve('https://python.org/')\n>>> html = open(local_filename)\n>>> html.close()"
+    },
+    "status": "verified"
+  }
+]
