@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:9c3f96e92a8c35b2e4eea56b5bbc17cf:l:sv",
+    "source": "If the missing attribute should not be treated as a failure, you can use :c:func:`PyObject_GetOptionalAttrString` instead.",
+    "previous": "Om det saknade attributet inte ska behandlas som ett fel kan du använda :c:func:`PyObject_GetOptionalAttrString` istället.",
+    "proposal": "Om det saknade attributet inte ska behandlas som ett fel kan du använda :c:func:`PyObject_GetOptionalAttrString` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:3b36a2b3a9c3799a7e1e514e7ac7d8ae:l:sv",
+    "source": "Variant of :c:func:`PyObject_GetAttr` which doesn't raise :exc:`AttributeError` if the attribute is not found.",
+    "previous": "Variant av :c:func:`PyObject_GetAttr` som inte ger upphov till :exc:`AttributeError` om attributet inte hittas.",
+    "proposal": "Variant av :c:func:`PyObject_GetAttr` som inte ger upphov till :exc:`AttributeError` om attributet inte hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:8a3aab335418512a1311a997f43ecd23:l:sv",
+    "source": "If the attribute is found, return ``1`` and set *\\*result* to a new :term:`strong reference` to the attribute. If the attribute is not found, return ``0`` and set *\\*result* to ``NULL``; the :exc:`AttributeError` is silenced. If an error other than :exc:`AttributeError` is raised, return ``-1`` and set *\\*result* to ``NULL``.",
+    "previous": "Om attributet hittas returneras ``1`` och *\\*result* sätts till en ny :term:`strong reference` till attributet. Om attributet inte hittas, returneras ``0`` och *\\*result* sätts till ``NULL``; :exc:`AttributeError` tystas. Om ett annat fel än :exc:`AttributeError` uppstår, returneras ``\\-1`` och *\\*result* sätts till ``NULL``.",
+    "proposal": "Om attributet hittas returneras ``1`` och *\\*result* sätts till en ny :term:`stark referens <strong reference>` till attributet. Om attributet inte hittas, returneras ``0`` och *\\*result* sätts till ``NULL``. Undantaget :exc:`AttributeError` undertrycks. Om ett annat fel än :exc:`AttributeError` uppstår, returneras ``-1`` och *\\*result* sätts till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:242d44eacad87ecad93a51c102121b4c:l:sv",
+    "source": "This is the same as :c:func:`PyObject_GetOptionalAttr`, but *attr_name* is specified as a :c:expr:`const char*` UTF-8 encoded bytes string, rather than a :c:expr:`PyObject*`.",
+    "previous": "Detta är samma sak som :c:func:`PyObject_GetOptionalAttr`, men *attr_name* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "proposal": "Detta är samma sak som :c:func:`PyObject_GetOptionalAttr`, men *attr_name* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:836c73743613d1fd0da41775f75ea5d4:l:sv",
+    "source": "Generic attribute getter function that is meant to be put into a type object's ``tp_getattro`` slot.  It looks for a descriptor in the dictionary of classes in the object's MRO as well as an attribute in the object's :attr:`~object.__dict__` (if present).  As outlined in :ref:`descriptors`, data descriptors take preference over instance attributes, while non-data descriptors don't.  Otherwise, an :exc:`AttributeError` is raised.",
+    "previous": "Generisk getterfunktion för attribut som är avsedd att placeras i ett typobjekts ``tp_getattro`` slot.  Den letar efter en deskriptor i klassordboken i objektets MRO samt ett attribut i objektets :attr:`~object.__dict__` (om det finns).  Som beskrivs i :ref:`descriptors`, har datadeskriptorer företräde framför instansattribut, medan icke-datadeskriptorer inte har det.  I annat fall uppstår ett :exc:`AttributeError`.",
+    "proposal": "Generisk getterfunktion för attribut som är avsedd att placeras i ett typobjekts ``tp_getattro`` slot.  Den letar efter en deskriptor i ordboken över klasser i objektets MRO samt ett attribut i objektets :attr:`~object.__dict__` (om det finns).  Som beskrivs i :ref:`descriptors`, har datadeskriptorer företräde framför instansattribut, medan icke-datadeskriptorer inte har det.  Om attributet saknas utlöses ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:1614dbdce02fa33cac4bd15c8e0c41f5:l:sv",
+    "source": "Set the value of the attribute named *attr_name*, for object *o*, to the value *v*. Raise an exception and return ``-1`` on failure; return ``0`` on success.  This is the equivalent of the Python statement ``o.attr_name = v``.",
+    "previous": "Ställ in värdet på attributet med namnet *attr_name*, för objektet *o*, till värdet *v*. Utlös ett undantag och returnera ``\\-1`` vid misslyckande; returnera ``0`` vid framgång.  Detta är motsvarigheten till Python-satsen ``o.attr_name = v``.",
+    "proposal": "Ställ in värdet på attributet med namnet *attr_name*, för objektet *o*, till värdet *v*. Utlös ett undantag och returnera ``-1`` vid misslyckande. Returnera ``0`` vid framgång.  Detta är motsvarigheten till Python-satsen ``o.attr_name = v``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:40e19d6d93e314d1f902776b2f93fde5:l:sv",
+    "source": "If *v* is ``NULL``, the attribute is deleted. This behaviour is deprecated in favour of using :c:func:`PyObject_DelAttr`, but there are currently no plans to remove it.",
+    "previous": "Om *v* är ``NULL`` tas attributet bort. Detta beteende är föråldrat till förmån för att använda :c:func:`PyObject_DelAttr`, men det finns för närvarande inga planer på att ta bort det.",
+    "proposal": "Om *v* är ``NULL`` tas attributet bort. Detta beteende är föråldrat till förmån för att använda :c:func:`PyObject_DelAttr`, men det finns för närvarande inga planer på att ta bort det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:dc68330f229defd6404362a64c64470c:l:sv",
+    "source": "This is the same as :c:func:`PyObject_SetAttr`, but *attr_name* is specified as a :c:expr:`const char*` UTF-8 encoded bytes string, rather than a :c:expr:`PyObject*`.",
+    "previous": "Detta är samma sak som :c:func:`PyObject_SetAttr`, men *attr_name* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "proposal": "Detta är samma sak som :c:func:`PyObject_SetAttr`, men *attr_name* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:7da7571230ec22985fe50f070a662f18:l:sv",
+    "source": "If *v* is ``NULL``, the attribute is deleted, but this feature is deprecated in favour of using :c:func:`PyObject_DelAttrString`.",
+    "previous": "Om *v* är ``NULL`` tas attributet bort, men denna funktion är föråldrad till förmån för att använda :c:func:`PyObject_DelAttrString`.",
+    "proposal": "Om *v* är ``NULL`` tas attributet bort, men denna funktion är föråldrad till förmån för att använda :c:func:`PyObject_DelAttrString`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:70c6b0d47d3ed28fbbc51219fc19ac71:l:sv",
+    "source": "The number of different attribute names passed to this function should be kept small, usually by using a statically allocated string as *attr_name*. For attribute names that aren't known at compile time, prefer calling :c:func:`PyUnicode_FromString` and :c:func:`PyObject_SetAttr` directly. For more details, see :c:func:`PyUnicode_InternFromString`, which may be used internally to create a key object.",
+    "previous": "Antalet olika attributnamn som skickas till denna funktion bör hållas litet, vanligtvis genom att använda en statiskt allokerad sträng som *attr_name*. För attributnamn som inte är kända vid kompileringstillfället är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyObject_SetAttr` direkt. För mer information, se :c:func:`PyUnicode_InternFromString`, som kan användas internt för att skapa ett nyckelobjekt.",
+    "proposal": "Antalet olika attributnamn som skickas till denna funktion bör hållas litet, vanligtvis genom att använda en statiskt allokerad sträng som *attr_name*. För attributnamn som inte är kända vid kompileringstillfället är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyObject_SetAttr` direkt. För mer information, se :c:func:`PyUnicode_InternFromString`, som kan användas internt för att skapa ett nyckelobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:0b701c9c4bcfd14097001436c3b855c3:l:sv",
+    "source": "Generic attribute setter and deleter function that is meant to be put into a type object's :c:member:`~PyTypeObject.tp_setattro` slot.  It looks for a data descriptor in the dictionary of classes in the object's MRO, and if found it takes preference over setting or deleting the attribute in the instance dictionary. Otherwise, the attribute is set or deleted in the object's :attr:`~object.__dict__` (if present). On success, ``0`` is returned, otherwise an :exc:`AttributeError` is raised and ``-1`` is returned.",
+    "previous": "Generisk attributsättnings- och borttagningsfunktion som är avsedd att placeras i ett typobjekts :c:member:`~PyTypeObject.tp_setattro` slot.  Den letar efter en databeskrivare i klassordboken i objektets MRO, och om den hittas har den företräde framför att sätta eller ta bort attributet i instansordboken. I annat fall sätts eller tas attributet bort i objektets :attr:`~object.__dict__` (om det finns). Vid framgång returneras ``0``, annars genereras ett :exc:`AttributeError` och ``\\-1`` returneras.",
+    "proposal": "Generisk attributsättnings- och borttagningsfunktion som är avsedd att placeras i ett typobjekts :c:member:`~PyTypeObject.tp_setattro` plats.  Den letar efter en datadeskriptor i klassordboken i objektets MRO, och om den hittas har den företräde framför att sätta eller ta bort attributet i instansordboken. I annat fall sätts eller tas attributet bort i objektets :attr:`~object.__dict__` (om det finns). Vid framgång returneras ``0``, annars genereras ett :exc:`AttributeError` och ``-1`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:a0030fed7e8a5a51398530d43fe97d76:l:sv",
+    "source": "Delete attribute named *attr_name*, for object *o*. Returns ``-1`` on failure. This is the equivalent of the Python statement ``del o.attr_name``.",
+    "previous": "Ta bort attributet med namnet *attr_name* för objektet *o*. Returnerar ``\\-1`` om det misslyckas. Detta är motsvarigheten till Python-satsen ``del o.attr_name``.",
+    "proposal": "Ta bort attributet med namnet *attr_name* för objektet *o*. Returnerar ``-1`` om det misslyckas. Detta är motsvarigheten till Python-satsen ``del o.attr_name``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:94dd3926a03509b529a5633614015487:l:sv",
+    "source": "This is the same as :c:func:`PyObject_DelAttr`, but *attr_name* is specified as a :c:expr:`const char*` UTF-8 encoded bytes string, rather than a :c:expr:`PyObject*`.",
+    "previous": "Detta är samma sak som :c:func:`PyObject_DelAttr`, men *attr_name* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "proposal": "Detta är samma sak som :c:func:`PyObject_DelAttr`, men *attr_name* anges som en :c:expr:`const char*` UTF-8-kodad bytessträng, i stället för en :c:expr:`PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:838673cbc97ebe9b64173eb217bf4df7:l:sv",
+    "source": "The number of different attribute names passed to this function should be kept small, usually by using a statically allocated string as *attr_name*. For attribute names that aren't known at compile time, prefer calling :c:func:`PyUnicode_FromString` and :c:func:`PyObject_DelAttr` directly. For more details, see :c:func:`PyUnicode_InternFromString`, which may be used internally to create a key object for lookup.",
+    "previous": "Antalet olika attributnamn som skickas till denna funktion bör hållas litet, vanligtvis genom att använda en statiskt allokerad sträng som *attr_name*. För attributnamn som inte är kända vid kompileringstillfället är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyObject_DelAttr` direkt. För mer information, se :c:func:`PyUnicode_InternFromString`, som kan användas internt för att skapa ett nyckelobjekt för uppslagning.",
+    "proposal": "Antalet olika attributnamn som skickas till denna funktion bör hållas litet, vanligtvis genom att använda en statiskt allokerad sträng som *attr_name*. För attributnamn som inte är kända vid kompileringstillfället är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyObject_DelAttr` direkt. För mer information, se :c:func:`PyUnicode_InternFromString`, som kan användas internt för att skapa ett nyckelobjekt för uppslagning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:635a461440df27e38fb0790558f5a137:l:sv",
+    "source": "A generic implementation for the getter of a ``__dict__`` descriptor. It creates the dictionary if necessary.",
+    "previous": "En generisk implementation för gettern för en ``__dict__`` deskriptor. Den skapar ordlistan om det behövs.",
+    "proposal": "En generisk implementering för hämtningsfunktionen för en ``__dict__``-deskriptor. Den skapar ordlistan om det behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:76675f9dbbd7d576ae995aa0d904fa50:l:sv",
+    "source": "This function may also be called to get the :py:attr:`~object.__dict__` of the object *o*. Pass ``NULL`` for *context* when calling it. Since this function may need to allocate memory for the dictionary, it may be more efficient to call :c:func:`PyObject_GetAttr` when accessing an attribute on the object.",
+    "previous": "Denna funktion kan också anropas för att få :py:attr:`~object.__dict__` för objektet *o*. Ange ``NULL`` för *context* när du anropar den. Eftersom den här funktionen kan behöva allokera minne för ordlistan kan det vara effektivare att anropa :c:func:`PyObject_GetAttr` när man vill komma åt ett attribut på objektet.",
+    "proposal": "Denna funktion kan också anropas för att få :py:attr:`~object.__dict__` för objektet *o*. Ange ``NULL`` för *context* när du anropar den. Eftersom den här funktionen kan behöva allokera minne för ordboken kan det vara effektivare att anropa :c:func:`PyObject_GetAttr` när man vill komma åt ett attribut på objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:9045e695a64e2d89bb4b8cb471e9ae73:l:sv",
+    "source": "On failure, returns ``NULL`` with an exception set.",
+    "previous": "Vid misslyckande returneras ``NULL`` med en undantagsuppsättning.",
+    "proposal": "Vid misslyckande returneras ``NULL`` och ett undantag har utlösts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:93cdfab18fb95dc8b15f09a858808ad5:l:sv",
+    "source": "A generic implementation for the setter of a ``__dict__`` descriptor. This implementation does not allow the dictionary to be deleted.",
+    "previous": "En generisk implementation för en ``__dict__`` descriptors setter. Den här implementationen tillåter inte att ordboken raderas.",
+    "proposal": "En generisk implementering av funktionen som sätter värdet för en ``__dict__``-deskriptor. Implementeringen tillåter inte att ordboken tas bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:9d668b6e467e67a8e4cff5f66900cd62:l:sv",
+    "source": "Return a pointer to :py:attr:`~object.__dict__` of the object *obj*. If there is no ``__dict__``, return ``NULL`` without setting an exception.",
+    "previous": "Returnerar en pekare till :py:attr:`~object.__dict__` för objektet *obj*. Om det inte finns någon ``__dict__``, returneras ``NULL`` utan att ett undantag anges.",
+    "proposal": "Returnerar en pekare till :py:attr:`~object.__dict__` för objektet *obj*. Om det inte finns någon ``__dict__``, returneras ``NULL`` utan att ett undantag anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--object:s:2d5953c752be8798a29c0355974644bb:l:sv",
+    "source": "This function may need to allocate memory for the dictionary, so it may be more efficient to call :c:func:`PyObject_GetAttr` when accessing an attribute on the object.",
+    "previous": "Denna funktion kan behöva allokera minne för ordlistan, så det kan vara mer effektivt att anropa :c:func:`PyObject_GetAttr` när man vill komma åt ett attribut på objektet.",
+    "proposal": "Denna funktion kan behöva allokera minne för ordboken, så det kan vara mer effektivt att anropa :c:func:`PyObject_GetAttr` när man vill komma åt ett attribut på objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
