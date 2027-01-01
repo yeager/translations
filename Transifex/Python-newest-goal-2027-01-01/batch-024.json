@@ -1,0 +1,317 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sequence:s:5d1d6932202bb9cd85bcd74ffe358e78:l:sv",
+    "source": "As a CPython implementation detail, if *o* is already a sequence or list, it will be returned.",
+    "previous": "Som en detalj i CPython-implementeringen, om *o* redan är en sekvens eller lista, kommer den att returneras.",
+    "proposal": "Som en detalj i CPython-implementeringen returneras *o* om det redan är en sekvens eller lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sequence:s:747e01f20e624c0e6ea39e39a0ef417a:l:sv",
+    "source": "Note, if a list gets resized, the reallocation may relocate the items array. So, only use the underlying array pointer in contexts where the sequence cannot change.",
+    "previous": "Observera att om en lista ändras i storlek kan omallokeringen flytta objektmatrisen. Använd därför endast den underliggande arraypekaren i sammanhang där sekvensen inte kan ändras.",
+    "proposal": "Observera att om en lista ändras i storlek kan omallokeringen flytta elementarrayen. Använd därför endast den underliggande arraypekaren i sammanhang där sekvensen inte kan ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--set:s:8916c02a15f3a6cfa625f6114756936e:l:sv",
+    "source": "The following type check macros work on pointers to any Python object. Likewise, the constructor functions work with any iterable Python object.",
+    "previous": "Följande makron för typkontroll fungerar på pekare till alla Python-objekt. På samma sätt fungerar konstruktorfunktionerna med alla itererbara Python-objekt.",
+    "proposal": "Följande makron för typkontroll fungerar på pekare till alla Python-objekt. På samma sätt fungerar konstruktorfunktionerna med alla itererbara Python-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--slice:s:7243007e61b1801ce378e760ebd649e5:l:sv",
+    "source": "Retrieve the start, stop and step indices from the slice object *slice*, assuming a sequence of length *length*. Treats indices greater than *length* as errors.",
+    "previous": "Hämtar start-, stopp- och stegindex från skivobjektet *slice*, förutsatt en sekvens med längden *length*. Behandlar index som är större än *length* som fel.",
+    "proposal": "Hämtar start-, stopp- och stegindex från delsekvensobjektet *slice*, förutsatt en sekvens med längden *length*. Behandlar index som är större än *length* som fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--slice:s:78144d5e5912e50a9f82ea416e089af8:l:sv",
+    "source": "Adjust start/end slice indices assuming a sequence of the specified length. Out of bounds indices are clipped in a manner consistent with the handling of normal slices.",
+    "previous": "Justera index för start/slut på skivan genom att anta en sekvens med angiven längd. Index utanför gränserna klipps på ett sätt som överensstämmer med hanteringen av normala skivor.",
+    "proposal": "Justera delsekvensens start- och slutindex för en sekvens med angiven längd. Index utanför gränserna begränsas på samma sätt som för vanliga delsekvenser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--slice:s:ddcc7876bed9103927d5c2a1adf3cd1d:l:sv",
+    "source": "Return the length of the slice.  Always successful.  Doesn't call Python code.",
+    "previous": "Returnera längden på skivan.  Alltid framgångsrik.  Anropar inte Python-kod.",
+    "proposal": "Returnerar delsekvensens längd. Anropet lyckas alltid och kör ingen Python-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--stable:s:cdf1fd8ae559ebf448e6996e90714f00:l:sv",
+    "source": "There are two tiers of C API with different stability expectations:",
+    "previous": "Det finns två nivåer av C API med olika stabilitetsförväntningar:",
+    "proposal": "Det finns två nivåer av C API med olika stabilitetsförväntningar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--stable:s:4c5e0d9bc2a8f61c2104fa30c00d3af0:l:sv",
+    "source": "It is generally intended for specialized, low-level tools like debuggers.",
+    "previous": "Det är i allmänhet avsett för specialiserade lågnivåverktyg som t.ex. debuggar.",
+    "proposal": "Det är i allmänhet avsett för specialiserade lågnivåverktyg som t.ex. felsökare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--stable:s:80945966adb500f1f2cc1a9733586940:l:sv",
+    "source": "Projects that use this API are expected to follow CPython development and spend extra effort adjusting to changes.",
+    "previous": "Projekt som använder detta API förväntas följa CPython-utvecklingen och lägga ner extra arbete på att anpassa sig till förändringar.",
+    "proposal": "Projekt som använder detta API förväntas följa CPython-utvecklingen och lägga ner extra arbete på att anpassa sig till förändringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:9de8b7da11562b818858af6e326b7f14:l:sv",
+    "source": "There are a large number of structures which are used in the definition of object types for Python.  This section describes these structures and how they are used.",
+    "previous": "Det finns ett stort antal strukturer som används vid definitionen av objekttyper i Python.  I detta avsnitt beskrivs dessa strukturer och hur de används.",
+    "proposal": "Det finns ett stort antal strukturer som används vid definitionen av objekttyper i Python.  I detta avsnitt beskrivs dessa strukturer och hur de används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:bb82bf25385ccb096b336531a772b23f:l:sv",
+    "source": "A size field, whose contents should be considered an object's internal implementation detail.",
+    "previous": "Ett storleksfält, vars innehåll bör betraktas som ett objekts interna implementeringsdetaljer.",
+    "proposal": "Ett storleksfält, vars innehåll bör betraktas som ett objekts interna implementeringsdetaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:3277d4b785dc352da0961e0e488df4e8:l:sv",
+    "source": "This is a macro used when declaring new types which represent objects without a varying length.  The PyObject_HEAD macro expands to::",
+    "previous": "Detta är ett makro som används vid deklaration av nya typer som representerar objekt utan varierande längd.  PyObject_HEAD-makrot expanderar till::",
+    "proposal": "Detta är ett makro som används vid deklaration av nya typer som representerar objekt utan varierande längd.  PyObject_HEAD-makrot expanderar till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:57dafa35d1cc9a4992b74de2afde1ff5:l:sv",
+    "source": "This is a macro used when declaring new types which represent objects with a length that varies from instance to instance. The PyObject_VAR_HEAD macro expands to::",
+    "previous": "Detta är ett makro som används vid deklaration av nya typer som representerar objekt med en längd som varierar från instans till instans. Makrot PyObject_VAR_HEAD expanderar till::",
+    "proposal": "Detta är ett makro som används vid deklaration av nya typer som representerar objekt med en längd som varierar från instans till instans. Makrot PyObject_VAR_HEAD expanderar till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:9cf18f0e42eeb879b18d7a2872ad6bfd:l:sv",
+    "source": "Set the type of object *o* to *type*, without any checking or reference counting.",
+    "previous": "Sätt typen av objekt *o* till *typ*, utan kontroll eller referensräkning.",
+    "proposal": "Sätt typen av objekt *o* till *type*, utan kontroll eller referensräkning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:2fab36a78724a219a98db44f32623d90:l:sv",
+    "source": "Note that assigning an incompatible type can lead to undefined behavior.",
+    "previous": "Observera att om du tilldelar en inkompatibel typ kan det leda till ett odefinierat beteende.",
+    "proposal": "Observera att om du tilldelar en inkompatibel typ kan det leda till ett odefinierat beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:cb49baec41b76aa3e89f0a99c7647b7c:l:sv",
+    "source": "Structure used to describe a method of an extension type.  This structure has four fields:",
+    "previous": "Struktur som används för att beskriva en metod för en tilläggstyp.  Denna struktur har fyra fält:",
+    "proposal": "Struktur som används för att beskriva en metod för en tilläggstyp.  Denna struktur har fyra fält:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:1ccf58df3460072692281f15fda7b315:l:sv",
+    "source": "One other constant controls whether a method is loaded in place of another definition with the same method name.",
+    "previous": "En annan konstant styr om en metod ska laddas i stället för en annan definition med samma metodnamn.",
+    "proposal": "En annan konstant styr om en metod ska laddas i stället för en annan definition med samma metodnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:212aafffbe2ae74e805233919685adc0:l:sv",
+    "source": "The offset in bytes that the member is located on the type’s object struct.",
+    "previous": "Den offset i bytes som medlemmen befinner sig på i typens objektstruktur.",
+    "proposal": "Den förskjutning i byte som medlemmen befinner sig på i typens objektstruktur.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--structures:s:712cf15dc9119b3ae98057ddbd771e94:l:sv",
+    "source": "Optional user data pointer, providing additional data for getter and setter.",
+    "previous": "Valfri användardatapekare som tillhandahåller ytterligare data för getter och setter.",
+    "proposal": "Valfri användardatapekare som tillhandahåller ytterligare data för hämtnings- och tilldelningsfunktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:1edb0966b4268c185041a30380335cc6:l:sv",
+    "source": "This determines the operation of the GIL for the sub-interpreter. It may be one of the following:",
+    "previous": "Detta bestämmer hur GIL ska fungera för undertolken. Det kan vara något av följande:",
+    "proposal": "Detta bestämmer hur GIL ska fungera för undertolken. Det kan vara något av följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:9cab729492ec260a4f1c03f7eabd4d2c:l:sv",
+    "source": "The given *config* controls the options with which the interpreter is initialized.",
+    "previous": "Den angivna *config* styr de alternativ som tolken initieras med.",
+    "proposal": "Den angivna *config* styr de alternativ som tolken initieras med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:83dd09261324b2c9c6f88d34a2464950:l:sv",
+    "source": "Sub-interpreters are most effective when isolated from each other, with certain functionality restricted::",
+    "previous": "Undertolkar är mest effektiva när de är isolerade från varandra, med vissa funktioner begränsade::",
+    "proposal": "Undertolkar är mest effektiva när de är isolerade från varandra, med vissa funktioner begränsade::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:f1784a78f40714a6a9ac856245afb465:l:sv",
+    "source": "Extension modules are shared between (sub-)interpreters as follows:",
+    "previous": "Tilläggsmoduler delas mellan (under)tolkarna enligt följande:",
+    "proposal": "Tilläggsmoduler delas mellan (under)tolkarna enligt följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:dadae4f0ad9dae6647f0f762ebdbb056:l:sv",
+    "source": "These functions are only intended to be used by advanced debugging tools.",
+    "previous": "Dessa funktioner är endast avsedda att användas av avancerade felsökningsverktyg.",
+    "proposal": "Dessa funktioner är endast avsedda att användas av avancerade felsökningsverktyg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:cb1fc9f7481d7a79870b869ac261bae0:l:sv",
+    "source": "Return the interpreter state object at the head of the list of all such objects.",
+    "previous": "Returnerar tolkens statusobjekt längst upp i listan över alla sådana objekt.",
+    "proposal": "Returnerar tolkens statusobjekt längst upp i listan över alla sådana objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--subinterpreters:s:b78b9164529124e4e193e6a6349c3878:l:sv",
+    "source": "Return the next interpreter state object after *interp* from the list of all such objects.",
+    "previous": "Returnerar nästa tolktillståndsobjekt efter *interp* från listan över alla sådana objekt.",
+    "proposal": "Returnerar nästa tolktillståndsobjekt efter *interp* från listan över alla sådana objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--synchronization:s:9553fab8a3617e9f2feded77ba321810:l:sv",
+    "source": "Unlock mutex *m*. The mutex must be locked --- otherwise, the function will issue a fatal error.",
+    "previous": "Lås upp mutex *m*. Mutex måste vara låst --- annars kommer funktionen att utfärda ett fatalt fel.",
+    "proposal": "Lås upp mutex *m*. Mutexen måste vara låst --- annars kommer funktionen att rapportera ett fatalt fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--synchronization:s:6445b1630b0f4025b02f106d8eef570c:l:sv",
+    "source": "Returns non-zero if the mutex *m* is currently locked, zero otherwise.",
+    "previous": "Returnerar icke-noll om mutex *m* för närvarande är låst, noll annars.",
+    "proposal": "Returnerar icke-noll om mutex *m* för närvarande är låst, noll annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--synchronization:s:57f98c67df2d3a2d6380323f5a99ee54:l:sv",
+    "source": "This function is intended for use in assertions and debugging only and should not be used to make concurrency control decisions, as the lock state may change immediately after the check.",
+    "previous": "Den här funktionen är endast avsedd att användas i samband med påståenden och felsökning och bör inte användas för att fatta beslut om samtidighetskontroll, eftersom låsets tillstånd kan ändras omedelbart efter kontrollen.",
+    "proposal": "Den här funktionen är endast avsedd att användas i samband med assertionskontroller och felsökning och bör inte användas för att fatta beslut om samtidighetskontroll, eftersom låsets tillstånd kan ändras omedelbart efter kontrollen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--synchronization:s:63490f021e2c2fb93eaa051daa82228f:l:sv",
+    "source": "Acquires the per-object lock for the object *op* and begins a critical section.",
+    "previous": "Förvärvar låset per objekt för objektet *op* och påbörjar ett kritiskt avsnitt.",
+    "proposal": "Förvärvar objektets lås för objektet *op* och påbörjar ett kritiskt avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--synchronization:s:7c3bb08b5be6116de6cfe4e1084709b8:l:sv",
+    "source": "Locks the mutexes *m1* and *m2* and begins a critical section.",
+    "previous": "Låser mutexarna *m1* och *m2* och påbörjar en kritisk sektion.",
+    "proposal": "Låser mutexarna *m1* och *m2* och påbörjar en kritisk sektion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--synchronization:s:b628237aa7b8875e71865726e0132578:l:sv",
+    "source": "Ends the critical section and releases the per-object locks.",
+    "previous": "Avslutar det kritiska avsnittet och frigör låsen per objekt.",
+    "proposal": "Avslutar det kritiska avsnittet och frigör objektens lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:f47322defb61129e34d5f44502e46f1b:l:sv",
+    "source": "This function must not be called before Python is initialized.",
+    "previous": "Denna funktion får inte anropas innan Python har initialiserats.",
+    "proposal": "Denna funktion får inte anropas innan Python har initialiserats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:f0fb8d1f886c7e802caf1b8357986647:l:sv",
+    "source": "Decoding errors should never happen, unless there is a bug in the C library.",
+    "previous": "Avkodningsfel ska aldrig inträffa, såvida det inte finns en bugg i C-biblioteket.",
+    "proposal": "Avkodningsfel ska aldrig inträffa, såvida det inte finns en bugg i C-biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:030364cfd3ba3f33668bbc31b3038e51:l:sv",
+    "source": "Raise an auditing event with any active hooks. Return zero for success and non-zero with an exception set on failure.",
+    "previous": "Starta en granskningshändelse med alla aktiva hooks. Returnerar noll vid framgång och icke-noll med en undantagsuppsättning vid misslyckande.",
+    "proposal": "Starta en granskningshändelse med alla aktiva hooks. Returnerar noll vid framgång och icke-noll med en undantagsuppsättning vid misslyckande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--sys:s:dae7ed214c2ba5efbe9975cff8fc69c2:l:sv",
+    "source": "The *userData* pointer is passed into the hook function. Since hook functions may be called from different runtimes, this pointer should not refer directly to Python state.",
+    "previous": "Pekaren *userData* skickas till hook-funktionen. Eftersom hook-funktioner kan anropas från olika runtimes bör denna pekare inte referera direkt till Python-tillstånd.",
+    "proposal": "Pekaren *userData* skickas till hook-funktionen. Eftersom hook-funktioner kan anropas från olika runtimes bör denna pekare inte referera direkt till Python-tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:15b1352ec9ee6b7fb669212e10bf646e:l:sv",
+    "source": "This is so common that a pair of macros exists to simplify it::",
+    "previous": "Detta är så vanligt att det finns ett par makron för att förenkla det::",
+    "proposal": "Detta är så vanligt att det finns ett par makron för att förenkla det::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:9b5508dd4e3c43c765f5a0807c6a1d4f:l:sv",
+    "source": "The following macros are normally used without a trailing semicolon; look for example usage in the Python source distribution.",
+    "previous": "Följande makron används normalt utan efterföljande semikolon; se exempel på hur de används i Pythons källdistribution.",
+    "proposal": "Följande makron används normalt utan efterföljande semikolon; se exempel på hur de används i Pythons källdistribution.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:27a0883f2f35f957823aee69e2a28969:l:sv",
+    "source": "Hangs the current thread, rather than terminating it, if called while the interpreter is finalizing.",
+    "previous": "Hänger den aktuella tråden i stället för att avsluta den, om den anropas medan tolken håller på att slutföras.",
+    "proposal": "Hänger den aktuella tråden i stället för att avsluta den, om den anropas medan tolken håller på att slutföras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:b25915da9edb1a0a90a1b8f9097ff9dd:l:sv",
+    "source": "This data structure represents the state of a single thread.  The only public data member is:",
+    "previous": "Denna datastruktur representerar tillståndet för en enskild tråd.  Den enda offentliga datamedlemmen är:",
+    "proposal": "Denna datastruktur representerar tillståndet för en enskild tråd.  Den enda offentliga datamedlemmen är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:75225df9acc1404f187381e4b110437f:l:sv",
+    "source": "In Python 3.6 and older, this function created the GIL if it didn't exist.",
+    "previous": "I Python 3.6 och äldre skapade den här funktionen GIL om den inte fanns.",
+    "proposal": "I Python 3.6 och äldre skapade den här funktionen GIL om den inte fanns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:ed8e1582d585b97c59f511fcb0085a8d:l:sv",
+    "source": "Suspend tracing and profiling in the Python thread state *tstate*.",
+    "previous": "Avbryt spårning och profilering i Python-trådtillståndet *tstate*.",
+    "proposal": "Pausa spårning och profilering i Python-trådtillståndet *tstate*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--threads:s:62b445260b8f234866923d528f8f9af6:l:sv",
+    "source": "A mechanism is provided to make asynchronous notifications to the main interpreter thread.  These notifications take the form of a function pointer and a void pointer argument.",
+    "previous": "Det finns en mekanism för att göra asynkrona meddelanden till tolkens huvudtråd.  Dessa meddelanden har formen av en funktionspekare och ett void-pekarargument.",
+    "proposal": "Det finns en mekanism för att skicka asynkrona meddelanden till tolkens huvudtråd.  Dessa meddelanden har formen av en funktionspekare och ett argument av typen void-pekare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--time:s:437f5fbbfb1413f3759f809326f46e45:l:sv",
+    "source": "A timestamp or duration in nanoseconds, represented as a signed 64-bit integer.",
+    "previous": "En tidsstämpel eller varaktighet i nanosekunder, representerad som ett signerat 64-bitars heltal.",
+    "proposal": "En tidsstämpel eller varaktighet i nanosekunder, representerad som ett signerat 64-bitars heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--time:s:294e57fd98a4f3c0cfc3626d90311511:l:sv",
+    "source": "The supported range is around [-292.3 years; +292.3 years]. Using the Unix epoch (January 1st, 1970) as reference, the supported date range is around [1677-09-21; 2262-04-11]. The exact limits are exposed as constants:",
+    "previous": "Det intervall som stöds är cirka [-292,3 år; +292,3 år]. Om man använder Unix-epoken (1 januari 1970) som referens är det datumintervall som stöds cirka [1677-09-21; 2262-04-11]. De exakta gränserna anges som konstanter:",
+    "proposal": "Det intervall som stöds är cirka [-292,3 år; +292,3 år]. Om man använder Unix-epoken (1 januari 1970) som referens är det datumintervall som stöds cirka [1677-09-21; 2262-04-11]. De exakta gränserna anges som konstanter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
