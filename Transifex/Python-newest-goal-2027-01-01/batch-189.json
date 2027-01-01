@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e9bc6c7a3e69910fb5585f27a36e3fff:l:sv",
+    "source": "``PyMem_SetAllocator()`` can be called after :c:func:`Py_PreInitialize` and before :c:func:`Py_InitializeFromConfig` to install a custom memory allocator. It can be called before :c:func:`Py_PreInitialize` if :c:member:`PyPreConfig.allocator` is set to ``PYMEM_ALLOCATOR_NOT_SET``.",
+    "previous": "``PyMem_SetAllocator()`` kan anropas efter :c:func:`Py_PreInitialize` och före :c:func:`Py_InitializeFromConfig` för att installera en anpassad minnesallokator. Den kan anropas före :c:func:`Py_PreInitialize` om :c:member:`PyPreConfig.allocator` är satt till ``PYMEM_ALLOCATOR_NOT_SET``.",
+    "proposal": "``PyMem_SetAllocator()`` kan anropas efter :c:func:`Py_PreInitialize` och före :c:func:`Py_InitializeFromConfig` för att installera en anpassad minnesallokator. Den kan anropas före :c:func:`Py_PreInitialize` om :c:member:`PyPreConfig.allocator` är satt till ``PYMEM_ALLOCATOR_NOT_SET``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:2b145f026e266afdd9c01cfc83dcb50d:l:sv",
+    "source": "Python memory allocation functions like :c:func:`PyMem_RawMalloc` must not be used before the Python preinitialization, whereas calling directly ``malloc()`` and ``free()`` is always safe. :c:func:`Py_DecodeLocale` must not be called before the Python preinitialization.",
+    "previous": "Python-minnesallokeringsfunktioner som :c:func:`PyMem_RawMalloc` får inte användas före Pythons förinitialisering, medan det alltid är säkert att anropa ``malloc()`` och ``free()`` direkt. :c:func:`Py_DecodeLocale` får inte anropas före Pythons förinitialisering.",
+    "proposal": "Python-minnesallokeringsfunktioner som :c:func:`PyMem_RawMalloc` får inte användas före Pythons förinitialisering, medan det alltid är säkert att anropa ``malloc()`` och ``free()`` direkt. :c:func:`Py_DecodeLocale` får inte anropas före Pythons förinitialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:6ddbf1a38ee20ef0858753766d8af71b:l:sv",
+    "source": "Example using the preinitialization to enable the :ref:`Python UTF-8 Mode <utf8-mode>`::",
+    "previous": "Exempel på användning av förinitialisering för att aktivera :ref:`Python UTF-8 Mode <utf8-mode>`::",
+    "proposal": "Exempel på användning av förinitialisering för att aktivera :ref:`Python UTF-8 Mode <utf8-mode>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:8e1cb1013875051dff88134c51a3f5e9:l:sv",
+    "source": "PyStatus status;\nPyPreConfig preconfig;\nPyPreConfig_InitPythonConfig(&preconfig);\n\npreconfig.utf8_mode = 1;\n\nstatus = Py_PreInitialize(&preconfig);\nif (PyStatus_Exception(status)) {\n    Py_ExitStatusException(status);\n}\n\n/* at this point, Python speaks UTF-8 */\n\nPy_Initialize();\n/* ... use Python API here ... */\nPy_Finalize();",
+    "previous": "PyStatus status;\nPyPreConfig preconfig;\nPyPreConfig_InitPythonConfig(&preconfig);\n\npreconfig.utf8_mode = 1;\n\nstatus = Py_PreInitialize(&preconfig);\nif (PyStatus_Exception(status)) {\n    Py_ExitStatusException(status);\n}\n\n/* vid denna punkt talar Python UTF-8 */\n\nPy_Initialize();\n/* ... använd Python API här ... */\nPy_Finalize();",
+    "proposal": "Om värdet inte är noll aktiveras :ref:`Pythons UTF-8-läge <utf8-mode>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:6704d371d2cc85cb3507163922b3c236:l:sv",
+    "source": "PyConfig",
+    "previous": "PyConfig",
+    "proposal": "PyConfig",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:91f31839b46eb188272e2daa0149b238:l:sv",
+    "source": "Structure containing most parameters to configure Python.",
+    "previous": "Struktur som innehåller de flesta parametrar för att konfigurera Python.",
+    "proposal": "Struktur som innehåller de flesta parametrar för att konfigurera Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e4571425a0c6845d14422e3ce051b575:l:sv",
+    "source": "When done, the :c:func:`PyConfig_Clear` function must be used to release the configuration memory.",
+    "previous": "När detta är gjort måste funktionen :c:func:`PyConfig_Clear` användas för att frigöra konfigurationsminnet.",
+    "proposal": "När detta är gjort måste funktionen :c:func:`PyConfig_Clear` användas för att frigöra konfigurationsminnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:7f53f2014cd26d1affca50db158ce83e:l:sv",
+    "source": "Structure methods:",
+    "previous": "Strukturmetoder:",
+    "proposal": "Strukturmetoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:00a94e5f7fd2c92018d8491aca954e19:l:sv",
+    "source": "Initialize configuration with the :ref:`Python Configuration <init-python-config>`.",
+    "previous": "Initiera konfigurationen med :ref:`Python Configuration <init-python-config>`.",
+    "proposal": "Initiera konfigurationen med :ref:`Python-konfiguration <init-python-config>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:17d0123b5b70a22c41316e791a90c898:l:sv",
+    "source": "Initialize configuration with the :ref:`Isolated Configuration <init-isolated-conf>`.",
+    "previous": "Initiera konfigurationen med :ref:`Isolated Configuration <init-isolated-conf>`.",
+    "proposal": "Initiera konfigurationen med :ref:`Isolerad konfiguration <init-isolated-conf>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:70fd88160673f27ee359574382825fca:l:sv",
+    "source": "Copy the wide character string *str* into ``*config_str``.",
+    "previous": "Kopiera den breda teckensträngen *str* till ``*config_str``.",
+    "proposal": "Kopiera den breda teckensträngen *str* till ``*config_str``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:1f9dd7e6b3e286fee90c980402bede17:l:sv",
+    "source": ":ref:`Preinitialize Python <c-preinit>` if needed.",
+    "previous": ":ref:`Preinitialize Python <c-preinit>` om det behövs.",
+    "proposal": ":ref:`Preinitialize Python <c-preinit>` om det behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:e3708b3da15233aedfc832dc294336b7:l:sv",
+    "source": "Decode *str* using :c:func:`Py_DecodeLocale` and set the result into ``*config_str``.",
+    "previous": "Avkoda *str* med :c:func:`Py_DecodeLocale` och lägg in resultatet i ``*config_str``.",
+    "proposal": "Avkoda *str* med :c:func:`Py_DecodeLocale` och lägg in resultatet i ``*config_str``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:0a197911f345a49f7b0bfc3e462ae676:l:sv",
+    "source": "Set command line arguments (:c:member:`~PyConfig.argv` member of *config*) from the *argv* list of wide character strings.",
+    "previous": "Ange kommandoradsargument (:c:member:`~PyConfig.argv` member of *config*) från listan *argv* med breda teckensträngar.",
+    "proposal": "Ange kommandoradsargument (:c:member:`~PyConfig.argv` member of *config*) från listan *argv* med breda teckensträngar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:d86df238aec1efaa91ccf19ce4a2d42d:l:sv",
+    "source": "Set command line arguments (:c:member:`~PyConfig.argv` member of *config*) from the *argv* list of bytes strings. Decode bytes using :c:func:`Py_DecodeLocale`.",
+    "previous": "Ange kommandoradsargument (:c:member:`~PyConfig.argv` member of *config*) från listan *argv* med bytessträngar. Avkoda bytes med hjälp av :c:func:`Py_DecodeLocale`.",
+    "proposal": "Ange kommandoradsargument (:c:member:`~PyConfig.argv` member of *config*) från listan *argv* med bytessträngar. Avkoda bytes med hjälp av :c:func:`Py_DecodeLocale`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:92b24e8b52b29729c791f92d3d014727:l:sv",
+    "source": "Read all Python configuration.",
+    "previous": "Läs alla Python-konfigurationer.",
+    "proposal": "Läs alla Python-konfigurationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:bf593ba2d20875689d910809ff1a3f6c:l:sv",
+    "source": "Fields which are already initialized are left unchanged.",
+    "previous": "Fält som redan är initialiserade lämnas oförändrade.",
+    "proposal": "Fält som redan är initialiserade lämnas oförändrade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:24a89c97261f3e5ebf61b3e539852247:l:sv",
+    "source": "Fields for :ref:`path configuration <init-path-config>` are no longer calculated or modified when calling this function, as of Python 3.11.",
+    "previous": "Fält för :ref:`path configuration <init-path-config>` beräknas eller ändras inte längre vid anrop av denna funktion, från och med Python 3.11.",
+    "proposal": "Fält för :ref:`sökvägskonfiguration <init-path-config>` beräknas eller ändras inte längre vid anrop av denna funktion, från och med Python 3.11.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:97749fc821e4a6aee12ce3935fe62700:l:sv",
+    "source": "The :c:func:`PyConfig_Read` function only parses :c:member:`PyConfig.argv` arguments once: :c:member:`PyConfig.parse_argv` is set to ``2`` after arguments are parsed. Since Python arguments are stripped from :c:member:`PyConfig.argv`, parsing arguments twice would parse the application options as Python options.",
+    "previous": "Funktionen :c:func:`PyConfig_Read` analyserar bara :c:member:`PyConfig.argv`-argument en gång: :c:member:`PyConfig.parse_argv` sätts till ``2`` efter att argumenten har analyserats. Eftersom Python-argument tas bort från :c:member:`PyConfig.argv`, skulle analys av argument två gånger innebära att programalternativen analyseras som Python-alternativ.",
+    "proposal": "Funktionen :c:func:`PyConfig_Read` analyserar bara :c:member:`PyConfig.argv`-argument en gång: :c:member:`PyConfig.parse_argv` sätts till ``2`` efter att argumenten har analyserats. Eftersom Python-argument tas bort från :c:member:`PyConfig.argv`, skulle analys av argument två gånger innebära att programalternativen analyseras som Python-alternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
