@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:bb40c305ac938f12eeacd7d2f34505f0:l:sv",
+    "source": "We'll start by learning about the simplest possible regular expressions.  Since regular expressions are used to operate on strings, we'll begin with the most common task: matching characters.",
+    "previous": "Vi börjar med att lära oss om de enklaste möjliga reguljära uttrycken.  Eftersom reguljära uttryck används för att operera på strängar börjar vi med den vanligaste uppgiften: att matcha tecken.",
+    "proposal": "Vi börjar med att lära oss om de enklaste möjliga reguljära uttrycken.  Eftersom reguljära uttryck används för att operera på strängar börjar vi med den vanligaste uppgiften: att matcha tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:7814fe4246a0bd8dca3061b699253f30:l:sv",
+    "source": "For a detailed explanation of the computer science underlying regular expressions (deterministic and non-deterministic finite automata), you can refer to almost any textbook on writing compilers.",
+    "previous": "För en detaljerad förklaring av den datavetenskap som ligger bakom reguljära uttryck (deterministiska och icke-deterministiska finita automater) kan du hänvisa till nästan vilken lärobok som helst om att skriva kompilatorer.",
+    "proposal": "För en detaljerad förklaring av den datavetenskap som ligger bakom reguljära uttryck (deterministiska och icke-deterministiska finita automater) kan du hänvisa till nästan vilken lärobok som helst om att skriva kompilatorer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:1cf2a9ab3be31d96ee16c82ddeac1d5a:l:sv",
+    "source": "Most letters and characters will simply match themselves.  For example, the regular expression ``test`` will match the string ``test`` exactly.  (You can enable a case-insensitive mode that would let this RE match ``Test`` or ``TEST`` as well; more about this later.)",
+    "previous": "De flesta bokstäver och tecken matchar helt enkelt sig själva.  Till exempel kommer det reguljära uttrycket ``test`` att matcha strängen ``test`` exakt.  (Du kan aktivera ett skiftlägesokänsligt läge som låter RE matcha ``Test`` eller ``TEST`` också; mer om detta senare)",
+    "proposal": "De flesta bokstäver och tecken matchar helt enkelt sig själva.  Till exempel kommer det reguljära uttrycket ``test`` att matcha strängen ``test`` exakt.  (Du kan aktivera ett skiftlägesokänsligt läge som låter RE matcha ``Test`` eller ``TEST`` också; mer om detta senare)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:bbe6e012cb959b9e242d91786ccad9ab:l:sv",
+    "source": "There are exceptions to this rule; some characters are special :dfn:`metacharacters`, and don't match themselves.  Instead, they signal that some out-of-the-ordinary thing should be matched, or they affect other portions of the RE by repeating them or changing their meaning.  Much of this document is devoted to discussing various metacharacters and what they do.",
+    "previous": "Det finns undantag från denna regel; vissa tecken är speciella :dfn:`metatecken`, och matchar inte sig själva.  Istället signalerar de att något utöver det vanliga ska matchas, eller så påverkar de andra delar av RE genom att upprepa dem eller ändra deras betydelse.  En stor del av det här dokumentet ägnas åt att diskutera olika metatecken och vad de gör.",
+    "proposal": "Det finns undantag från denna regel; vissa tecken är speciella :dfn:`metatecken`, och matchar inte sig själva.  Istället signalerar de att något utöver det vanliga ska matchas, eller så påverkar de andra delar av RE genom att upprepa dem eller ändra deras betydelse.  En stor del av det här dokumentet ägnas åt att diskutera olika metatecken och vad de gör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:f368fdccd4693bcaa516f1d63d89705a:l:sv",
+    "source": "The first metacharacters we'll look at are ``[`` and ``]``. They're used for specifying a character class, which is a set of characters that you wish to match.  Characters can be listed individually, or a range of characters can be indicated by giving two characters and separating them by a ``'-'``.  For example, ``[abc]`` will match any of the characters ``a``, ``b``, or ``c``; this is the same as ``[a-c]``, which uses a range to express the same set of characters.  If you wanted to match only lowercase letters, your RE would be ``[a-z]``.",
+    "previous": "De första metatecknen vi tittar på är ``[`` och ``]``. De används för att ange en teckenklass, vilket är en uppsättning tecken som du vill matcha.  Tecken kan listas individuellt, eller så kan ett intervall av tecken anges genom att ange två tecken och separera dem med en ``'-'``.  Till exempel kommer ``[abc]`` att matcha vilket som helst av tecknen ``a``, ``b`` eller ``c``; detta är samma sak som ``[a-c]``, som använder ett intervall för att uttrycka samma uppsättning tecken.  Om du bara vill matcha gemena bokstäver skulle RE vara ``[a-z]``.",
+    "proposal": "De första metatecknen vi tittar på är ``[`` och ``]``. De används för att ange en teckenklass, vilket är en uppsättning tecken som du vill matcha.  Tecken kan listas individuellt, eller så kan ett intervall av tecken anges genom att ange två tecken och separera dem med en ``'-'``.  Till exempel kommer ``[abc]`` att matcha vilket som helst av tecknen ``a``, ``b`` eller ``c``; detta är samma sak som ``[a-c]``, som använder ett intervall för att uttrycka samma uppsättning tecken.  Om du bara vill matcha gemena bokstäver skulle RE vara ``[a-z]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:9fb08237f474812dc0636147236b68ea:l:sv",
+    "source": "Metacharacters (except ``\\``) are not active inside classes.  For example, ``[akm$]`` will match any of the characters ``'a'``, ``'k'``, ``'m'``, or ``'$'``; ``'$'`` is usually a metacharacter, but inside a character class it's stripped of its special nature.",
+    "previous": "Metatecken (utom ``\\``) är inte aktiva inom klasser. Till exempel kommer ``[akm$]`` att matcha något av tecknen ``'a'``, ``'k'``, ``'m'``, eller ``'$'``; ``'$'`` är vanligtvis ett metatecken, men inom en teckenklass förlorar det sin speciella egenskap.",
+    "proposal": "Metatecken (utom ``\\``) är inte aktiva inom klasser. Till exempel kommer ``[akm$]`` att matcha något av tecknen ``'a'``, ``'k'``, ``'m'``, eller ``'$'``; ``'$'`` är vanligtvis ett metatecken, men inom en teckenklass förlorar det sin speciella egenskap.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:11e02e7db607cbba4028bbfcd64956ae:l:sv",
+    "source": "You can match the characters not listed within the class by :dfn:`complementing` the set.  This is indicated by including a ``'^'`` as the first character of the class. For example, ``[^5]`` will match any character except ``'5'``.  If the caret appears elsewhere in a character class, it does not have special meaning. For example: ``[5^]`` will match either a ``'5'`` or a ``'^'``.",
+    "previous": "Du kan matcha de tecken som inte listas inom klassen genom att :dfn:`komplettera` uppsättningen.  Detta indikeras genom att inkludera en ``'^'`` som första tecken i klassen. Till exempel kommer ``[^5]`` att matcha alla tecken utom ``'5'``.  Om caretten förekommer någon annanstans i en teckenklass har den ingen speciell betydelse. Till exempel: ``[5^]`` kommer att matcha antingen en ``'5'`` eller en ``'^'``.",
+    "proposal": "Du kan matcha de tecken som inte listas i klassen genom att :dfn:`komplementera` uppsättningen. Det anges genom att sätta ett ``'^'`` som första tecken i klassen. Till exempel matchar ``[^5]`` alla tecken utom ``'5'``. Om cirkumflexen förekommer någon annanstans i en teckenklass har den ingen särskild betydelse. Till exempel matchar ``[5^]`` antingen ``'5'`` eller ``'^'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:4b6bfe76d14ae73e7b287a9555601af8:l:sv",
+    "source": "Perhaps the most important metacharacter is the backslash, ``\\``.   As in Python string literals, the backslash can be followed by various characters to signal various special sequences.  It's also used to escape all the metacharacters so you can still match them in patterns; for example, if you need to match a ``[`` or  ``\\``, you can precede them with a backslash to remove their special meaning: ``\\[`` or ``\\\\``.",
+    "previous": "Den kanske viktigaste metatecknet är backsteget, ``\\``. Precis som i Python-strängkonstanter kan backsteget följas av olika tecken för att ange olika specialsekvenser. Den används också för att undvika alla metatecken så att du fortfarande kan matcha dem i mönster. Om du till exempel behöver matcha ``[`` eller ``\\`` kan du föregå dem med en backsteg för att ta bort deras speciella betydelse: ``\\[`` eller ``\\\\``.",
+    "proposal": "Det kanske viktigaste metatecknet är omvänt snedstreck, ``\\\\``. Precis som i Python-strängliteraler kan det följas av olika tecken för att ange särskilda sekvenser. Det används också för att maskera metatecknen så att de kan matchas bokstavligt i mönster. Om du till exempel behöver matcha ett ``[`` eller ett ``\\\\`` kan du sätta ett omvänt snedstreck framför dem för att ta bort deras särskilda betydelse: ``\\[`` eller ``\\\\\\\\``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:ec4c9088f467edddc821e134a92efacf:l:sv",
+    "source": "Some of the special sequences beginning with ``'\\'`` represent predefined sets of characters that are often useful, such as the set of digits, the set of letters, or the set of anything that isn't whitespace.",
+    "previous": "Vissa av de specialsekvenser som börjar med ``'\\'`` representerar fördefinierade uppsättningar av tecken som ofta är användbara, t.ex. uppsättningen av siffror, uppsättningen av bokstäver eller uppsättningen av allt som inte är blanksteg.",
+    "proposal": "Vissa av de specialsekvenser som börjar med ``'\\'`` representerar fördefinierade uppsättningar av tecken som ofta är användbara, t.ex. uppsättningen av siffror, uppsättningen av bokstäver eller uppsättningen av allt som inte är blanksteg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:f201034868150236124bceda0ed2aaa9:l:sv",
+    "source": "Let's take an example: ``\\w`` matches any alphanumeric character.  If the regex pattern is expressed in bytes, this is equivalent to the class ``[a-zA-Z0-9_]``.  If the regex pattern is a string, ``\\w`` will match all the characters marked as letters in the Unicode database provided by the :mod:`unicodedata` module.  You can use the more restricted definition of ``\\w`` in a string pattern by supplying the :const:`re.ASCII` flag when compiling the regular expression.",
+    "previous": "Låt oss ta ett exempel: ``\\w`` matchar alla alfanumeriska tecken.  Om regex-mönstret uttrycks i byte motsvarar detta klassen ``[a-zA-Z0-9_]``.  Om regex-mönstret är en sträng kommer ``w`` att matcha alla tecken som markerats som bokstäver i Unicode-databasen som tillhandahålls av modulen :mod:`unicodedata`.  Du kan använda den mer begränsade definitionen av ``\\w`` i ett strängmönster genom att ange flaggan :const:`re.ASCII` när du kompilerar det reguljära uttrycket.",
+    "proposal": "Låt oss ta ett exempel: ``\\w`` matchar alla alfanumeriska tecken.  Om regex-mönstret uttrycks i byte motsvarar detta klassen ``[a-zA-Z0-9_]``.  Om regex-mönstret är en sträng kommer ``\\w`` att matcha alla tecken som markerats som bokstäver i Unicode-databasen som tillhandahålls av modulen :mod:`unicodedata`.  Du kan använda den mer begränsade definitionen av ``\\w`` i ett strängmönster genom att ange flaggan :const:`re.ASCII` när du kompilerar det reguljära uttrycket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:2d00d3a16eb2d2392bb18dad02a11f73:l:sv",
+    "source": "The following list of special sequences isn't complete. For a complete list of sequences and expanded class definitions for Unicode string patterns, see the last part of :ref:`Regular Expression Syntax <re-syntax>` in the Standard Library reference.  In general, the Unicode versions match any character that's in the appropriate category in the Unicode database.",
+    "previous": "Följande lista över specialsekvenser är inte fullständig. En fullständig lista över sekvenser och utökade klassdefinitioner för Unicode-strängmönster finns i den sista delen av :ref:`Regular Expression Syntax <re-syntax>` i Standard Library-referensen.  I allmänhet matchar Unicode-versionerna alla tecken som finns i lämplig kategori i Unicode-databasen.",
+    "proposal": "Följande lista över specialsekvenser är inte fullständig. En fullständig lista över sekvenser och utökade klassdefinitioner för Unicode-strängmönster finns i den sista delen av :ref:`Regular Expression Syntax <re-syntax>` i Standard Library-referensen.  I allmänhet matchar Unicode-versionerna alla tecken som finns i lämplig kategori i Unicode-databasen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:400b59f5c9d033bdc53e4c1d9d149358:l:sv",
+    "source": "Matches any decimal digit; this is equivalent to the class ``[0-9]``.",
+    "previous": "Matchar alla decimalsiffror; detta motsvarar klassen ``[0-9]``.",
+    "proposal": "Matchar alla decimalsiffror; detta motsvarar klassen ``[0-9]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:6887892a8ac83300a7a8444a103e4301:l:sv",
+    "source": "Matches any non-digit character; this is equivalent to the class ``[^0-9]``.",
+    "previous": "Motsvarar alla icke-siffriga tecken; detta motsvarar klassen ``[^0-9]``.",
+    "proposal": "Matchar alla icke-siffriga tecken; detta motsvarar klassen ``[^0-9]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:835bf18921562a39870b7f83e0cd3afa:l:sv",
+    "source": "Matches any whitespace character; this is equivalent to the class ``[ \\t\\n\\r\\f\\v]``.",
+    "previous": "Matchar alla tecken för blanksteg; detta motsvarar klassen ``[ \\t\\n\\r\\f\\v]``.",
+    "proposal": "Matchar alla tecken för blanksteg; detta motsvarar klassen ``[ \\t\\n\\r\\f\\v]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:32766bdbbd8d99f082161c9d20da118f:l:sv",
+    "source": "Matches any non-whitespace character; this is equivalent to the class ``[^ \\t\\n\\r\\f\\v]``.",
+    "previous": "Matchar alla tecken som inte är blanksteg; detta motsvarar klassen ``[^ \\t\\n\\r\\f\\v]``.",
+    "proposal": "Matchar alla tecken som inte är blanksteg; detta motsvarar klassen ``[^ \\t\\n\\r\\f\\v]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:99457d32431b08ddafa961438b5b5b82:l:sv",
+    "source": "Matches any alphanumeric character; this is equivalent to the class ``[a-zA-Z0-9_]``.",
+    "previous": "Matchar alla alfanumeriska tecken; detta är likvärdigt med klassen ``[a-zA-Z0-9_]``.",
+    "proposal": "Matchar alla alfanumeriska tecken; detta är likvärdigt med klassen ``[a-zA-Z0-9_]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:606fcda6bdb13ba11f0481ec71e499f9:l:sv",
+    "source": "Matches any non-alphanumeric character; this is equivalent to the class ``[^a-zA-Z0-9_]``.",
+    "previous": "Matchar alla icke-alfanumeriska tecken; detta motsvarar klassen ``[^a-zA-Z0-9_]``.",
+    "proposal": "Matchar alla icke-alfanumeriska tecken; detta motsvarar klassen ``[^a-zA-Z0-9_]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:aba7e3c7b8dde90bfad93c82bfc2cfb0:l:sv",
+    "source": "These sequences can be included inside a character class.  For example, ``[\\s,.]`` is a character class that will match any whitespace character, or ``','`` or ``'.'``.",
+    "previous": "Dessa sekvenser kan inkluderas i en teckenklass.  Till exempel är ``[\\s,.]`` en teckenklass som matchar alla blankstegstecken, eller ``','`` eller ``'.'``.",
+    "proposal": "Dessa sekvenser kan inkluderas i en teckenklass.  Till exempel är ``[\\s,.]`` en teckenklass som matchar alla blankstegstecken, eller ``','`` eller ``'.'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:b0032f4a0497481773b43a809fb497f9:l:sv",
+    "source": "The final metacharacter in this section is ``.``.  It matches anything except a newline character, and there's an alternate mode (:const:`re.DOTALL`) where it will match even a newline.  ``.`` is often used where you want to match \"any character\".",
+    "previous": "Det sista metatecknet i det här avsnittet är ``.``.  Det matchar allt utom en ny rad, och det finns ett alternativt läge (:const:`re.DOTALL`) där det matchar även en ny rad.  ``.`` används ofta där man vill matcha \"alla tecken\".",
+    "proposal": "Det sista metatecknet i det här avsnittet är ``.``.  Det matchar allt utom en ny rad, och det finns ett alternativt läge (:const:`re.DOTALL`) där det matchar även en ny rad.  ``.`` används ofta där man vill matcha \"alla tecken\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:a8d4a90b31b839b67d37afbe7ad94307:l:sv",
+    "source": "Being able to match varying sets of characters is the first thing regular expressions can do that isn't already possible with the methods available on strings.  However, if that was the only additional capability of regexes, they wouldn't be much of an advance. Another capability is that you can specify that portions of the RE must be repeated a certain number of times.",
+    "previous": "Att kunna matcha varierande uppsättningar av tecken är det första som reguljära uttryck kan göra som inte redan är möjligt med de metoder som finns tillgängliga för strängar.  Men om det var den enda ytterligare förmågan hos regexes, skulle de inte vara mycket av ett framsteg. En annan möjlighet är att du kan ange att delar av RE måste upprepas ett visst antal gånger.",
+    "proposal": "Att kunna matcha varierande uppsättningar av tecken är det första som reguljära uttryck kan göra som inte redan är möjligt med de metoder som finns tillgängliga för strängar.  Men om det var den enda ytterligare förmågan hos regexes, skulle de inte vara mycket av ett framsteg. En annan möjlighet är att du kan ange att delar av RE måste upprepas ett visst antal gånger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:a5d3c1c95831484cbad9f5e62e9166a0:l:sv",
+    "source": "The first metacharacter for repeating things that we'll look at is ``*``.  ``*`` doesn't match the literal character ``'*'``; instead, it specifies that the previous character can be matched zero or more times, instead of exactly once.",
+    "previous": "Det första metatecknet för upprepning av saker som vi ska titta på är ``*``.  ``*`` matchar inte det bokstavliga tecknet ``'*'``; istället anger det att det föregående tecknet kan matchas noll eller flera gånger, istället för exakt en gång.",
+    "proposal": "Det första metatecknet för upprepning av saker som vi ska titta på är ``*``.  ``*`` matchar inte det bokstavliga tecknet ``'*'``; istället anger det att det föregående tecknet kan matchas noll eller flera gånger, istället för exakt en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:66acedf4af6538cc2a36bb650107ce7c:l:sv",
+    "source": "For example, ``ca*t`` will match ``'ct'`` (0 ``'a'`` characters), ``'cat'`` (1 ``'a'``), ``'caaat'`` (3 ``'a'`` characters), and so forth.",
+    "previous": "Till exempel kommer ``ca*t`` att matcha ``'ct'`` (0 ``'a'`` tecken), ``'cat'`` (1 ``'a'``), ``'caaat'`` (3 ``'a'`` tecken), och så vidare.",
+    "proposal": "Till exempel kommer ``ca*t`` att matcha ``'ct'`` (0 ``'a'`` tecken), ``'cat'`` (1 ``'a'``), ``'caaat'`` (3 ``'a'`` tecken), och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:4389a6a999309efac926672b6f04ae6f:l:sv",
+    "source": "Repetitions such as ``*`` are :dfn:`greedy`; when repeating a RE, the matching engine will try to repeat it as many times as possible. If later portions of the pattern don't match, the matching engine will then back up and try again with fewer repetitions.",
+    "previous": "Upprepningar som ``*`` är :dfn:`greedy`; när en RE upprepas försöker matchningsmotorn upprepa den så många gånger som möjligt. Om senare delar av mönstret inte matchar, backar matchningsmotorn och försöker igen med färre upprepningar.",
+    "proposal": "Upprepningar som ``*`` är :dfn:`greedy`; när en RE upprepas försöker matchningsmotorn upprepa den så många gånger som möjligt. Om senare delar av mönstret inte matchar, backar matchningsmotorn och försöker igen med färre upprepningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:e18ceeb394dad2779dc9d70d48567a44:l:sv",
+    "source": "A step-by-step example will make this more obvious.  Let's consider the expression ``a[bcd]*b``.  This matches the letter ``'a'``, zero or more letters from the class ``[bcd]``, and finally ends with a ``'b'``.  Now imagine matching this RE against the string ``'abcbd'``.",
+    "previous": "Ett steg-för-steg exempel gör detta mer uppenbart.  Låt oss betrakta uttrycket ``a[bcd]*b``.  Detta matchar bokstaven ``'a'``, noll eller fler bokstäver från klassen ``[bcd]``, och slutar slutligen med ``'b'``.  Tänk dig nu att du matchar denna RE mot strängen ``'abcbd``.",
+    "proposal": "Ett steg-för-steg-exempel gör detta mer uppenbart.  Låt oss betrakta uttrycket ``a[bcd]*b``.  Detta matchar bokstaven ``'a'``, noll eller fler bokstäver från klassen ``[bcd]``, och slutar slutligen med ``'b'``.  Tänk dig nu att du matchar denna RE mot strängen ``'abcbd'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:83d576b4664d6e37310feb5802864c01:l:sv",
+    "source": "Step",
+    "previous": "Steg",
+    "proposal": "Steg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:76e6e009d613b2800038bdc3b2c50afc:l:sv",
+    "source": "Matched",
+    "previous": "Matchad",
+    "proposal": "Matchad",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:0bf1d67d3abfe5f3510a282d2f428ed9:l:sv",
+    "source": "Explanation",
+    "previous": "Förklaring",
+    "proposal": "Förklaring",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:b4c151424b780aa79f37030379fb23c5:l:sv",
+    "source": "The ``a`` in the RE matches.",
+    "previous": "\"A\" i \"RE\" stämmer överens.",
+    "proposal": "Tecknet ``a`` i RE matchas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:4a8cca648e1268e9e24afd50f53d75d1:l:sv",
+    "source": "The engine matches ``[bcd]*``, going as far as it can, which is to the end of the string.",
+    "previous": "Motorn matchar ``[bcd]*`` och går så långt den kan, vilket är till slutet av strängen.",
+    "proposal": "Motorn matchar ``[bcd]*`` och går så långt den kan, vilket är till slutet av strängen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:6fc7feb24de29227f2f02fcae23b3c1f:l:sv",
+    "source": "*Failure*",
+    "previous": "*Fel*",
+    "proposal": "*Fel*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:58096b5e9389fce08d60f3a67f9eba72:l:sv",
+    "source": "The engine tries to match ``b``, but the current position is at the end of the string, so it fails.",
+    "previous": "Motorn försöker matcha ``b``, men den aktuella positionen är i slutet av strängen, så det misslyckas.",
+    "proposal": "Motorn försöker matcha ``b``, men den aktuella positionen är i slutet av strängen, så det misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:076c8746d7d32b7f62d7cacdccdc5b38:l:sv",
+    "source": "Back up, so that  ``[bcd]*`` matches one less character.",
+    "previous": "Backa, så att ``[bcd]*`` matchar ett tecken mindre.",
+    "proposal": "Backa, så att ``[bcd]*`` matchar ett tecken mindre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:0d80817cc9040273181272c360d2c395:l:sv",
+    "source": "Try ``b`` again, but the current position is at the last character, which is a ``'d'``.",
+    "previous": "Försök med ``b`` igen, men den aktuella positionen är vid det sista tecknet, som är en ``'d'``.",
+    "proposal": "Försök med ``b`` igen, men den aktuella positionen är vid det sista tecknet, som är en ``'d'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:53695067f50937936daec1ce91db44ee:l:sv",
+    "source": "Back up again, so that ``[bcd]*`` is only matching ``bc``.",
+    "previous": "Tillbaka upp igen, så att ``[bcd]*`` bara matchar ``bc``.",
+    "proposal": "Tillbaka upp igen, så att ``[bcd]*`` bara matchar ``bc``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:f27a20609391714e94fe1b297e25cdc1:l:sv",
+    "source": "Try ``b`` again.  This time the character at the current position is ``'b'``, so it succeeds.",
+    "previous": "Försök med ``b`` igen.  Den här gången är tecknet vid den aktuella positionen ``'b'``, så det lyckas.",
+    "proposal": "Försök med ``b`` igen.  Den här gången är tecknet vid den aktuella positionen ``'b'``, så det lyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:42fe14edbb5f6ec5d34669620a7e2da1:l:sv",
+    "source": "The end of the RE has now been reached, and it has matched ``'abcb'``.  This demonstrates how the matching engine goes as far as it can at first, and if no match is found it will then progressively back up and retry the rest of the RE again and again.  It will back up until it has tried zero matches for ``[bcd]*``, and if that subsequently fails, the engine will conclude that the string doesn't match the RE at all.",
+    "previous": "Slutet av RE har nu nåtts, och den har matchat ``'abcb``.  Detta visar hur matchningsmotorn först går så långt den kan, och om ingen matchning hittas kommer den sedan successivt att backa tillbaka och försöka resten av RE om och om igen.  Den kommer att backa tills den har försökt noll matchningar för ``[bcd]*``, och om det därefter misslyckas kommer motorn att dra slutsatsen att strängen inte alls matchar RE.",
+    "proposal": "Slutet av RE har nu nåtts, och den har matchat ``'abcb'``.  Detta visar hur matchningsmotorn först går så långt den kan, och om ingen matchning hittas kommer den sedan successivt att backa tillbaka och försöka resten av RE om och om igen.  Den kommer att backa tills den har försökt noll matchningar för ``[bcd]*``, och om det därefter misslyckas kommer motorn att dra slutsatsen att strängen inte alls matchar RE.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:e69bade45ca1ebd63a3212def202f166:l:sv",
+    "source": "Another repeating metacharacter is ``+``, which matches one or more times.  Pay careful attention to the difference between ``*`` and ``+``; ``*`` matches *zero* or more times, so whatever's being repeated may not be present at all, while ``+`` requires at least *one* occurrence.  To use a similar example, ``ca+t`` will match ``'cat'`` (1 ``'a'``), ``'caaat'`` (3 ``'a'``\\ s), but won't match ``'ct'``.",
+    "previous": "Ett annat upprepande metatecken är ``+``, som matchar en eller flera gånger.  Var noga med skillnaden mellan ``*`` och ``+``; ``*`` matchar *noll* eller fler gånger, så det som upprepas kanske inte finns med alls, medan ``+`` kräver minst *en* förekomst.  För att använda ett liknande exempel, ``ca+t`` kommer att matcha ``'cat'`` (1 ``'a'``), ``'caaat'`` (3 ``'a'``), men kommer inte att matcha ``'ct'``.",
+    "proposal": "Ett annat upprepande metatecken är ``+``, som matchar en eller flera gånger.  Var noga med skillnaden mellan ``*`` och ``+``; ``*`` matchar *noll* eller fler gånger, så det som upprepas kanske inte finns med alls, medan ``+`` kräver minst *en* förekomst.  För att använda ett liknande exempel, ``ca+t`` kommer att matcha ``'cat'`` (1 ``'a'``), ``'caaat'`` (3 ``'a'``), men kommer inte att matcha ``'ct'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:ccdaaa570224f359b5abe7ca18342098:l:sv",
+    "source": "There are two more repeating operators or quantifiers.  The question mark character, ``?``, matches either once or zero times; you can think of it as marking something as being optional.  For example, ``home-?brew`` matches either ``'homebrew'`` or ``'home-brew'``.",
+    "previous": "Det finns ytterligare två upprepande operatorer eller kvantifierare.  Frågetecknet, ``?``, matchar antingen en eller noll gånger; du kan tänka på det som att markera att något är valfritt.  Till exempel, ``home-?brew`` matchar antingen ``'homebrew'`` eller ``'home-brew'``.",
+    "proposal": "Det finns ytterligare två upprepande operatorer eller kvantifierare.  Frågetecknet, ``?``, matchar antingen en eller noll gånger; du kan tänka på det som att markera att något är valfritt.  Till exempel, ``home-?brew`` matchar antingen ``'homebrew'`` eller ``'home-brew'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:36a5c4d4f77ac413732e505dea761695:l:sv",
+    "source": "The most complicated quantifier is ``{m,n}``, where *m* and *n* are decimal integers.  This quantifier means there must be at least *m* repetitions, and at most *n*.  For example, ``a/{1,3}b`` will match ``'a/b'``, ``'a//b'``, and ``'a///b'``.  It won't match ``'ab'``, which has no slashes, or ``'a////b'``, which has four.",
+    "previous": "Den mest komplicerade kvantifieringen är ``{m,n}``, där *m* och *n* är decimala heltal.  Denna kvantifierare innebär att det måste finnas minst *m* upprepningar och högst *n*.  Till exempel kommer ``a/{1,3}b`` att matcha ``'a/b'``, ``'a//b'`` och ``'a///b'``.  Det kommer inte att matcha ``'ab'``, som inte har några snedstreck, eller ``'a////b'``, som har fyra.",
+    "proposal": "Den mest komplicerade kvantifieringen är ``{m,n}``, där *m* och *n* är decimala heltal.  Denna kvantifierare innebär att det måste finnas minst *m* upprepningar och högst *n*.  Till exempel kommer ``a/{1,3}b`` att matcha ``'a/b'``, ``'a//b'`` och ``'a///b'``.  Det kommer inte att matcha ``'ab'``, som inte har några snedstreck, eller ``'a////b'``, som har fyra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:8b30b33eaba164c55b614922577b654f:l:sv",
+    "source": "You can omit either *m* or *n*; in that case, a reasonable value is assumed for the missing value.  Omitting *m* is interpreted as a lower limit of 0, while omitting *n* results in an upper bound of infinity.",
+    "previous": "Du kan utelämna antingen *m* eller *n*; i så fall antas ett rimligt värde för det saknade värdet.  Att utelämna *m* tolkas som en nedre gräns på 0, medan att utelämna *n* resulterar i en övre gräns på oändlighet.",
+    "proposal": "Du kan utelämna antingen *m* eller *n*; i så fall antas ett rimligt värde för det saknade värdet.  Att utelämna *m* tolkas som en nedre gräns på 0, medan att utelämna *n* resulterar i en övre gräns på oändlighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:3977a39deb928c29995f6c62ba7f8e85:l:sv",
+    "source": "import sys\n\nsys.activate_stack_trampoline(\"perf\")\ndo_profiled_stuff()\nsys.deactivate_stack_trampoline()\n\nnon_profiled_stuff()",
+    "previous": "import sys\n\nsys.activate_stack_trampoline(\"perf\")\ndo_profiled_stuff()\nsys.deactivate_stack_trampoline()\n\nnon_profiled_stuff()",
+    "proposal": "import sys\n\nsys.activate_stack_trampoline(\"perf\")\ndo_profiled_stuff()\nsys.deactivate_stack_trampoline()\n\nnon_profiled_stuff()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:a291d512710ec3a90286d1cab5afc2b8:l:sv",
+    "source": "...then::",
+    "previous": "...sedan..:",
+    "proposal": "...sedan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:4627884dda0df31e64f372ffb9bfe2c1:l:sv",
+    "source": "$ perf record -F 9999 -g -o perf.data python ./example.py\n$ perf report -g -i perf.data",
+    "previous": "$ perf record -F 9999 -g -o perf.data python ./example.py\n$ perf rapport -g -i perf.data",
+    "proposal": "$ perf record -F 9999 -g -o perf.data python ./example.py\n$ perf report -g -i perf.data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:c6a11e23355551b8c6b1af7d5116b8f6:l:sv",
+    "source": "How to obtain the best results",
+    "previous": "Hur man uppnår bästa resultat",
+    "proposal": "Hur man uppnår bästa resultat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:2210f13913dda1b16ba6eaa26a16138c:l:sv",
+    "source": "You can check if your system has been compiled with this flag by running::",
+    "previous": "Du kan kontrollera om ditt system har kompilerats med denna flagga genom att köra::",
+    "proposal": "Du kan kontrollera om ditt system har kompilerats med denna flagga genom att köra::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:959178c8d7bbedae769c20f582a2117f:l:sv",
+    "source": "$ python -m sysconfig | grep 'no-omit-frame-pointer'",
+    "previous": "$ python -m sysconfig | grep 'no-omit-frame-pointer'",
+    "proposal": "$ python -m sysconfig | grep 'no-omit-frame-pointer'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:353501126abab35c4385ca91700b5fc0:l:sv",
+    "source": "If you don't see any output it means that your interpreter has not been compiled with frame pointers and therefore it may not be able to show Python functions in the output of ``perf``.",
+    "previous": "Om du inte ser någon utmatning betyder det att din tolk inte har kompilerats med rampekare och därför kanske den inte kan visa Python-funktioner i utmatningen från ``perf``.",
+    "proposal": "Om du inte ser någon utmatning betyder det att din tolk inte har kompilerats med rampekare och därför kanske den inte kan visa Python-funktioner i utmatningen från ``perf``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:1f19bac3dd66e13e6600e714104c3259:l:sv",
+    "source": "How to work without frame pointers",
+    "previous": "Hur man arbetar utan rampekare",
+    "proposal": "Hur man arbetar utan rampekare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:9ef0420377c85a34e24dfa4dd873b5df:l:sv",
+    "source": "If you are working with a Python interpreter that has been compiled without frame pointers, you can still use the ``perf`` profiler, but the overhead will be a bit higher because Python needs to generate unwinding information for every Python function call on the fly. Additionally, ``perf`` will take more time to process the data because it will need to use the DWARF debugging information to unwind the stack and this is a slow process.",
+    "previous": "Om du arbetar med en Python-tolk som har kompilerats utan rampekare kan du fortfarande använda profileraren ``perf``, men omkostnaderna blir lite högre eftersom Python måste generera avrullningsinformation för varje Python-funktionsanrop i farten. Dessutom kommer det att ta längre tid för ``perf`` att bearbeta data eftersom den måste använda DWARF-felsökningsinformationen för att spola tillbaka stacken och det är en långsam process.",
+    "proposal": "Om du arbetar med en Python-tolk som har kompilerats utan rampekare kan du fortfarande använda profileraren ``perf``, men omkostnaderna blir något högre eftersom Python måste generera information för stackavveckling för varje Python-funktionsanrop under körningen. Dessutom tar det längre tid för ``perf`` att bearbeta data eftersom verktyget måste använda DWARF-felsökningsinformationen för att avveckla stacken, vilket är en långsam process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:4a0fab361e8f254a2c37cf8abaf605f8:l:sv",
+    "source": "To enable this mode, you can use the environment variable :envvar:`PYTHON_PERF_JIT_SUPPORT` or the :option:`-X perf_jit <-X>` option, which will enable the JIT mode for the ``perf`` profiler.",
+    "previous": "För att aktivera det här läget kan du använda miljövariabeln :envvar:`PYTHON_PERF_JIT_SUPPORT` eller alternativet :option:`\\-X perf_jit <-X>`, som aktiverar JIT-läget för profileraren ``perf``.",
+    "proposal": "För att aktivera det här läget kan du använda miljövariabeln :envvar:`PYTHON_PERF_JIT_SUPPORT` eller alternativet :option:`\\-X perf_jit <-X>`, som aktiverar JIT-läget för profileraren ``perf``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:c87ceb1e7c364db6224d5d45aa809a3d:l:sv",
+    "source": "Due to a bug in the ``perf`` tool, only ``perf`` versions higher than v6.8 will work with the JIT mode.  The fix was also backported to the v6.7.2 version of the tool.",
+    "previous": "På grund av en bugg i verktyget ``perf`` är det bara ``perf``\\-versioner som är högre än v6.8 som fungerar med JIT-läget.  Fixen har även backporterats till v6.7.2-versionen av verktyget.",
+    "proposal": "På grund av en bugg i verktyget ``perf`` är det bara ``perf``\\-versioner som är högre än v6.8 som fungerar med JIT-läget.  Fixen har även backporterats till v6.7.2-versionen av verktyget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:689914596cc9e6898c9ec760700b1e23:l:sv",
+    "source": "Note that when checking the version of the ``perf`` tool (which can be done by running ``perf version``) you must take into account that some distros add some custom version numbers including a ``-`` character.  This means that ``perf 6.7-3`` is not necessarily ``perf 6.7.3``.",
+    "previous": "Observera att när du kontrollerar versionen av verktyget ``perf`` (vilket kan göras genom att köra ``perf version``) måste du ta hänsyn till att vissa distros lägger till egna versionsnummer som innehåller tecknet ``\\-``.  Detta innebär att ``perf 6.7-3`` inte nödvändigtvis är ``perf 6.7.3``.",
+    "proposal": "Observera att när du kontrollerar versionen av verktyget ``perf`` (vilket kan göras genom att köra ``perf version``) måste du ta hänsyn till att vissa distros lägger till egna versionsnummer som innehåller tecknet ``\\-``.  Detta innebär att ``perf 6.7-3`` inte nödvändigtvis är ``perf 6.7.3``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:cc1747a2cb938129f15358fd3342a483:l:sv",
+    "source": "When using the perf JIT mode, you need an extra step before you can run ``perf report``. You need to call the ``perf inject`` command to inject the JIT information into the ``perf.data`` file.::",
+    "previous": "När du använder perf JIT-läget behöver du ett extra steg innan du kan köra ``perf report``. Du måste anropa kommandot ``perf inject`` för att injicera JIT-informationen i filen ``perf.data``:",
+    "proposal": "När du använder perf JIT-läget behöver du ett extra steg innan du kan köra ``perf report``. Du måste anropa kommandot ``perf inject`` för att injicera JIT-informationen i filen ``perf.data``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:2ff49ffe31360118c2644ca6ec9db6a9:l:sv",
+    "source": "$ perf record -F 9999 -g -k 1 --call-graph dwarf -o perf.data python -Xperf_jit my_script.py\n$ perf inject -i perf.data --jit --output perf.jit.data\n$ perf report -g -i perf.jit.data",
+    "previous": "$ perf record -F 9999 -g -k 1 --call-graph dwarf -o perf.data python -Xperf_jit my_script.py\n$ perf inject -i perf.data --jit --output perf.jit.data\n$ perf rapport -g -i perf.jit.data",
+    "proposal": "$ perf record -F 9999 -g -k 1 --call-graph dwarf -o perf.data python -Xperf_jit my_script.py\n$ perf inject -i perf.data --jit --output perf.jit.data\n$ perf report -g -i perf.jit.data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:53031e3ce65f060d44e4516a82b30245:l:sv",
+    "source": "or using the environment variable::",
+    "previous": "eller med hjälp av miljövariabeln::",
+    "proposal": "eller med hjälp av miljövariabeln::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:17a69bb051fd050f375b6f11692bbcef:l:sv",
+    "source": "$ PYTHON_PERF_JIT_SUPPORT=1 perf record -F 9999 -g --call-graph dwarf -o perf.data python my_script.py\n$ perf inject -i perf.data --jit --output perf.jit.data\n$ perf report -g -i perf.jit.data",
+    "previous": "$ PYTHON_PERF_JIT_SUPPORT=1 perf record -F 9999 -g --call-graph dwarf -o perf.data python my_script.py\n$ perf inject -i perf.data --jit --output perf.jit.data\n$ perf rapport -g -i perf.jit.data",
+    "proposal": "$ PYTHON_PERF_JIT_SUPPORT=1 perf record -F 9999 -g --call-graph dwarf -o perf.data python my_script.py\n$ perf inject -i perf.data --jit --output perf.jit.data\n$ perf report -g -i perf.jit.data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:76dbff7550248bd4d6bef4c5f3c6a9d2:l:sv",
+    "source": "When using ``--call-graph dwarf``, the ``perf`` tool will take snapshots of the stack of the process being profiled and save the information in the ``perf.data`` file. By default, the size of the stack dump is 8192 bytes, but you can change the size by passing it after a comma like ``--call-graph dwarf,16384``.",
+    "previous": "När du använder ``\\--call-graph dwarf`` kommer verktyget ``perf`` att ta ögonblicksbilder av stacken i den process som profileras och spara informationen i filen ``perf.data``. Som standard är storleken på stackdumpen 8192 byte, men du kan ändra storleken genom att ange den efter ett kommatecken som ``\\--call-graph dwarf,16384``.",
+    "proposal": "När du använder ``\\--call-graph dwarf`` kommer verktyget ``perf`` att ta ögonblicksbilder av stacken i den process som profileras och spara informationen i filen ``perf.data``. Som standard är storleken på stackdumpen 8192 byte, men du kan ändra storleken genom att ange den efter ett kommatecken som ``\\--call-graph dwarf,16384``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:a953485edd88e44fc9ec3a7c026be495:l:sv",
+    "source": "The size of the stack dump is important because if the size is too small ``perf`` will not be able to unwind the stack and the output will be incomplete. On the other hand, if the size is too big, then ``perf`` won't be able to sample the process as frequently as it would like as the overhead will be higher.",
+    "previous": "Storleken på stackdumpen är viktig, för om den är för liten kan ``perf`` inte spola tillbaka stacken och utdata blir ofullständiga. Å andra sidan, om storleken är för stor, kommer ``perf`` inte att kunna sampla processen så ofta som den skulle vilja eftersom overhead blir högre.",
+    "proposal": "Storleken på stackdumpen är viktig. Om den är för liten kan ``perf`` inte avveckla stacken och utdata blir ofullständiga. Om den är för stor kan ``perf`` å andra sidan inte sampla processen lika ofta, eftersom omkostnaderna blir högre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:b7f424fa26d127d025fcef66258034c5:l:sv",
+    "source": "The stack size is particularly important when profiling Python code compiled with low optimization levels (like ``-O0``), as these builds tend to have larger stack frames. If you are compiling Python with ``-O0`` and not seeing Python functions in your profiling output, try increasing the stack dump size to 65528 bytes (the maximum)::",
+    "previous": "Stackstorleken är särskilt viktig vid profilering av Python-kod som kompilerats med låga optimeringsnivåer (som ``\\-O0``), eftersom dessa kompileringar tenderar att ha större stackramar. Om du kompilerar Python med ``\\-O0`` och inte ser Python-funktioner i din profileringsutdata, försök att öka stackdumpstorleken till 65528 byte (max)::",
+    "proposal": "Stackstorleken är särskilt viktig vid profilering av Python-kod som kompilerats med låga optimeringsnivåer (som ``\\-O0``), eftersom dessa kompileringar tenderar att ha större stackramar. Om du kompilerar Python med ``\\-O0`` och inte ser Python-funktioner i din profileringsutdata, försök att öka stackdumpstorleken till 65528 byte (max)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:6bc463a705fbd2e27726161088e21e9f:l:sv",
+    "source": "$ perf record -F 9999 -g -k 1 --call-graph dwarf,65528 -o perf.data python -Xperf_jit my_script.py",
+    "previous": "$ perf record -F 9999 -g -k 1 --call-graph dwarf,65528 -o perf.data python -Xperf_jit my_script.py",
+    "proposal": "$ perf record -F 9999 -g -k 1 --call-graph dwarf,65528 -o perf.data python -Xperf_jit my_script.py",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:129c8f762e7f7f29a3a801b87b0ec293:l:sv",
+    "source": "Different compilation flags can significantly impact stack sizes:",
+    "previous": "Olika kompileringsflaggor kan påverka stackstorleken avsevärt:",
+    "proposal": "Olika kompileringsflaggor kan påverka stackstorleken avsevärt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:a72821c6bb7281a6a3624ffabbbae69b:l:sv",
+    "source": "Builds with ``-O0`` typically have much larger stack frames than those with ``-O1`` or higher",
+    "previous": "Byggnader med ``\\-O0`` har vanligtvis mycket större stapelramar än de med ``\\-O1`` eller högre",
+    "proposal": "Byggen med ``\\-O0`` har vanligtvis mycket större stackramar än de med ``\\-O1`` eller högre",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:c552f960561a2af0ac3d7aa4eb53abeb:l:sv",
+    "source": "Adding optimizations (``-O1``, ``-O2``, etc.) typically reduces stack size",
+    "previous": "Att lägga till optimeringar (``\\-O1``, ``\\-O2``, etc.) minskar vanligtvis stackstorleken",
+    "proposal": "Att lägga till optimeringar (``\\-O1``, ``\\-O2``, etc.) minskar vanligtvis stackstorleken",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:5853761eeea89caa7ba936e02adf26d4:l:sv",
+    "source": "Frame pointers (``-fno-omit-frame-pointer``) generally provide more reliable stack unwinding",
+    "previous": "Frame-pekare (``\\-fno-omit-frame-pointer``) ger i allmänhet mer tillförlitlig stackavveckling",
+    "proposal": "Rampekare (``\\-fno-omit-frame-pointer``) ger i allmänhet mer tillförlitlig stackavveckling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:63da34311236e07baa0205723967300f:l:sv",
+    "source": "Python 2 reached its official end-of-life at the start of 2020. This means that no new bug reports, fixes, or changes will be made to Python 2 - it's no longer supported: see :pep:`373` and `status of Python versions <https://devguide.python.org/versions>`_.",
+    "previous": "Python 2 nådde sin officiella slutpunkt i början av 2020. Detta innebär att inga nya felrapporter, korrigeringar eller ändringar kommer att göras för Python 2 - det stöds inte längre: se :pep:`373` och `status för Python-versioner <https://devguide.python.org/versions>`_.",
+    "proposal": "Python 2 nådde sin officiella slut på support i början av 2020. Detta innebär att inga nya felrapporter, korrigeringar eller ändringar kommer att göras för Python 2 - det stöds inte längre: se :pep:`373` och `status för Python-versioner <https://devguide.python.org/versions>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:2eede78f4ba88aa5deb56002e58e6f34:l:sv",
+    "source": "If you are looking to port an extension module instead of pure Python code, please see :ref:`cporting-howto`.",
+    "previous": "Om du vill porta en tilläggsmodul i stället för ren Python-kod, se :ref:`cporting-howto`.",
+    "proposal": "Om du vill porta en tilläggsmodul i stället för ren Python-kod, se :ref:`cporting-howto`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:5ea31c9130c916b18716edaae0242abf:l:sv",
+    "source": "The archived python-porting_ mailing list may contain some useful guidance.",
+    "previous": "Den arkiverade sändlistan python-porting_ kan innehålla användbar vägledning.",
+    "proposal": "Den arkiverade sändlistan python-porting_ kan innehålla användbar vägledning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:1e7b634bd6f9dc2ed6a3d358fb1a5540:l:sv",
+    "source": "Since Python 3.11 the original porting guide was discontinued. You can find the old guide in the `archive <https://docs.python.org/3.10/howto/pyporting.html>`_.",
+    "previous": "Sedan Python 3.11 har den ursprungliga portningsguiden utgått. Du kan hitta den gamla guiden i `arkivet <https://docs.python.org/3.10/howto/pyporting.html>`_.",
+    "proposal": "Sedan Python 3.11 har den ursprungliga portningsguiden utgått. Du kan hitta den gamla guiden i `arkivet <https://docs.python.org/3.10/howto/pyporting.html>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:839d9d69181c3de7b68917b6e2ff6909:l:sv",
+    "source": "Third-party guides",
+    "previous": "Guider från tredje part",
+    "proposal": "Guider från tredje part",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:73be85e21303395e7db99c2de9c8bae5:l:sv",
+    "source": "There are also multiple third-party guides that might be useful:",
+    "previous": "Det finns också flera guider från tredje part som kan vara användbara:",
+    "proposal": "Det finns också flera guider från tredje part som kan vara användbara:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:82f8006b5ec485c5b1896548bfdab772:l:sv",
+    "source": "`Guide by Fedora <https://portingguide.readthedocs.io>`_",
+    "previous": "`Guide från Fedora <https://portingguide.readthedocs.io>`_",
+    "proposal": "`Guide från Fedora <https://portingguide.readthedocs.io>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:def9c58e9587ff3937a848f313623006:l:sv",
+    "source": "`PyCon 2020 tutorial <https://www.youtube.com/watch?v=JgIgEjASOlk>`_",
+    "previous": "`PyCon 2020 tutorial <https://www.youtube.com/watch?v=JgIgEjASOlk>`_",
+    "proposal": "`PyCon 2020 handledning <https://www.youtube.com/watch?v=JgIgEjASOlk>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:90d7ba467b4ced8c536b3a380acb91c7:l:sv",
+    "source": "`Guide by DigitalOcean <https://www.digitalocean.com/community/tutorials/how-to-port-python-2-code-to-python-3>`_",
+    "previous": "`Guide by DigitalOcean <https://www.digitalocean.com/community/tutorials/how-to-port-python-2-code-to-python-3>`_",
+    "proposal": "`Guide från DigitalOcean <https://www.digitalocean.com/community/tutorials/how-to-port-python-2-code-to-python-3>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--pyporting:s:22faa5ff1cc1933a7964b03593538bba:l:sv",
+    "source": "`Guide by ActiveState <https://www.activestate.com/blog/how-to-migrate-python-2-applications-to-python-3>`_",
+    "previous": "`Guide by ActiveState <https://www.activestate.com/blog/how-to-migrate-python-2-applications-to-python-3>`_",
+    "proposal": "`Guide från ActiveState <https://www.activestate.com/blog/how-to-migrate-python-2-applications-to-python-3>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:ffc34bbb4b86366fe0a8119928f4d917:l:sv",
+    "source": "Abstract",
+    "previous": "Abstrakt",
+    "proposal": "Abstrakt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:331ed463c7c0be547e0225f19abcfcd1:l:sv",
+    "source": "This document is an introductory tutorial to using regular expressions in Python with the :mod:`re` module.  It provides a gentler introduction than the corresponding section in the Library Reference.",
+    "previous": "Detta dokument är en inledande handledning i hur man använder reguljära uttryck i Python med modulen :mod:`re`.  Det ger en mildare introduktion än motsvarande avsnitt i Library Reference.",
+    "proposal": "Detta dokument är en inledande handledning i hur man använder reguljära uttryck i Python med modulen :mod:`re`.  Den ger en mer lättillgänglig introduktion än motsvarande avsnitt i biblioteksreferensen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:7e8cc97850a7ba9fd9c9a88172014262:l:sv",
+    "source": "Regular expressions (called REs, or regexes, or regex patterns) are essentially a tiny, highly specialized programming language embedded inside Python and made available through the :mod:`re` module. Using this little language, you specify the rules for the set of possible strings that you want to match; this set might contain English sentences, or e-mail addresses, or TeX commands, or anything you like.  You can then ask questions such as \"Does this string match the pattern?\", or \"Is there a match for the pattern anywhere in this string?\".  You can also use REs to modify a string or to split it apart in various ways.",
+    "previous": "Reguljära uttryck (kallade RE, regex eller regexmönster) är i huvudsak ett litet, mycket specialiserat programmeringsspråk som är inbäddat i Python och görs tillgängligt via modulen :mod:`re`. Med hjälp av detta lilla språk specificerar du reglerna för den uppsättning möjliga strängar som du vill matcha; denna uppsättning kan innehålla engelska meningar, e-postadresser, TeX-kommandon eller vad du vill.  Sedan kan man ställa frågor som \"Matchar den här strängen mönstret?\" eller \"Finns det en matchning för mönstret någonstans i den här strängen?\".  Du kan också använda RE:er för att modifiera en sträng eller dela upp den på olika sätt.",
+    "proposal": "Reguljära uttryck (kallade RE, regex eller regexmönster) är i huvudsak ett litet, mycket specialiserat programmeringsspråk som är inbäddat i Python och görs tillgängligt via modulen :mod:`re`. Med hjälp av detta lilla språk specificerar du reglerna för den uppsättning möjliga strängar som du vill matcha. Denna uppsättning kan innehålla engelska meningar, e-postadresser, TeX-kommandon eller vad du vill.  Sedan kan man ställa frågor som \"Matchar den här strängen mönstret?\" eller \"Finns det en matchning för mönstret någonstans i den här strängen?\".  Du kan också använda reguljära uttryck för att modifiera en sträng eller dela upp den på olika sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:522ef77f461ddbf4a3da6fde60c26ab4:l:sv",
+    "source": "Regular expression patterns are compiled into a series of bytecodes which are then executed by a matching engine written in C.  For advanced use, it may be necessary to pay careful attention to how the engine will execute a given RE, and write the RE in a certain way in order to produce bytecode that runs faster. Optimization isn't covered in this document, because it requires that you have a good understanding of the matching engine's internals.",
+    "previous": "Reguljära uttrycksmönster kompileras till en serie bytekoder som sedan exekveras av en matchningsmotor skriven i C. För avancerad användning kan det vara nödvändigt att vara noga med hur motorn kommer att exekvera en viss RE och skriva RE på ett visst sätt för att producera bytekoder som körs snabbare. Optimering behandlas inte i det här dokumentet, eftersom det kräver att du har en god förståelse för matchningsmotorns interna funktioner.",
+    "proposal": "Reguljära uttrycksmönster kompileras till en serie bytekoder som sedan exekveras av en matchningsmotor skriven i C. För avancerad användning kan det vara nödvändigt att vara noga med hur motorn kommer att exekvera en viss RE och skriva RE på ett visst sätt för att producera bytekoder som körs snabbare. Optimering behandlas inte i det här dokumentet, eftersom det kräver att du har en god förståelse för matchningsmotorns interna funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:98507a10f59cedd816ff778f657b00bc:l:sv",
+    "source": "The regular expression language is relatively small and restricted, so not all possible string processing tasks can be done using regular expressions.  There are also tasks that *can* be done with regular expressions, but the expressions turn out to be very complicated.  In these cases, you may be better off writing Python code to do the processing; while Python code will be slower than an elaborate regular expression, it will also probably be more understandable.",
+    "previous": "Språket för reguljära uttryck är relativt litet och begränsat, så alla möjliga strängbehandlingsuppgifter kan inte utföras med reguljära uttryck.  Det finns också uppgifter som *kan* utföras med reguljära uttryck, men uttrycken visar sig vara mycket komplicerade.  I dessa fall kan det vara bättre att skriva Python-kod för att göra bearbetningen; även om Python-kod kommer att vara långsammare än ett utarbetat reguljärt uttryck, kommer den förmodligen också att vara mer begriplig.",
+    "proposal": "Språket för reguljära uttryck är relativt litet och begränsat, så alla strängbehandlingsuppgifter går inte att utföra med reguljära uttryck.  Det finns också uppgifter som *kan* utföras med reguljära uttryck, men uttrycken visar sig vara mycket komplicerade.  I dessa fall kan det vara bättre att skriva Python-kod för att göra bearbetningen; även om Python-kod kommer att vara långsammare än ett komplicerat reguljärt uttryck, kommer den förmodligen också att vara mer begriplig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

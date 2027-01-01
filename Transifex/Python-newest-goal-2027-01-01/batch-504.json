@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:29fad905b8bb612d1f74a5102a92446a:l:sv",
+    "source": "Finally, I would like to point out two lessons we have learned from this example:",
+    "previous": "Slutligen vill jag peka på två lärdomar som vi har dragit av detta exempel:",
+    "proposal": "Slutligen vill jag peka på två lärdomar som vi har dragit av detta exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:2803e9959e72644c289c0e323a32b9e9:l:sv",
+    "source": "despite the name, the MRO determines the resolution order of attributes, not only of methods;",
+    "previous": "trots namnet bestämmer MRO resolutionsordningen för attribut, inte bara för metoder;",
+    "proposal": "trots namnet bestämmer MRO resolutionsordningen för attribut, inte bara för metoder;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:2c2bdd7695dd07b84a0ecc437aced1e4:l:sv",
+    "source": "the default food for Pythonistas is spam !  (but you already knew that ;-)",
+    "previous": "standardmat för Pythonistas är spam !  (men det visste du redan ;-)",
+    "proposal": "standardmat för Pythonistas är spam !  (men det visste du redan ;-)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:04061dc974cd3d6a91b203fd520abd8e:l:sv",
+    "source": "Having discussed the issue of local precedence ordering, let me now consider the issue of monotonicity.  My goal is to show that neither the MRO for classic classes nor that for Python 2.2 new style classes is monotonic.",
+    "previous": "Efter att ha diskuterat frågan om lokal prioritetsordning, låt mig nu ta upp frågan om monotonicitet.  Mitt mål är att visa att varken MRO för klassiska klasser eller för Python 2.2 new style classes är monoton.",
+    "proposal": "Efter att ha diskuterat frågan om lokal prioritetsordning, låt mig nu ta upp frågan om monotonicitet.  Mitt mål är att visa att varken MRO för klassiska klasser eller för Python 2.2 new style classes är monoton.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:6228347de10cf8ff14d8c8ffc4c8fef3:l:sv",
+    "source": "To prove that the MRO for classic classes is non-monotonic is rather trivial, it is enough to look at the diamond diagram:",
+    "previous": "Att bevisa att MRO för klassiska klasser är icke-monoton är ganska trivialt, det räcker med att titta på diamantdiagrammet:",
+    "proposal": "Att bevisa att MRO för klassiska klasser är icke-monoton är ganska trivialt, det räcker med att titta på diamantdiagrammet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:5f5c03bb3f74d7f877b1c1e749f99fac:l:sv",
+    "source": "   C\n  / \\\n /   \\\nA     B\n \\   /\n  \\ /\n   D",
+    "previous": "   C\n  / \\\n / \\\nA B\n \\ /\n  \\ /\n   D",
+    "proposal": "   C\n  / \\\n / \\\nA B\n \\ /\n  \\ /\n   D",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:09e8b5bc7e483932fed23efd92602469:l:sv",
+    "source": "One easily discerns the inconsistency::",
+    "previous": "Man kan lätt urskilja inkonsekvensen::",
+    "proposal": "Man kan lätt urskilja inkonsekvensen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:d56aeb47af4887814c357a63de083254:l:sv",
+    "source": "L[B,P21] = B C        # B precedes C : B's methods win\nL[D,P21] = D A C B C  # B follows C  : C's methods win!",
+    "previous": "L[B,P21] = B C # B föregår C : B:s metoder vinner\nL[D,P21] = D A C B C # B följer C : C:s metoder vinner!",
+    "proposal": "L[B,P21] = B C # B föregår C : B:s metoder vinner\nL[D,P21] = D A C B C # B följer C : C:s metoder vinner!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:d261349d8cf7d6834290841a6ee8bd5a:l:sv",
+    "source": "On the other hand, there are no problems with the Python 2.2 and 2.3 MROs, they give both::",
+    "previous": "Å andra sidan finns det inga problem med Python 2.2 och 2.3 MRO, de ger båda::",
+    "proposal": "Å andra sidan finns det inga problem med Python 2.2 och 2.3 MRO, de ger båda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:4c5ec5bd91ab87beb00cdd37255dcc8c:l:sv",
+    "source": "L[D] = D A B C",
+    "previous": "L[D] = D A B C",
+    "proposal": "L[D] = D A B C",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:0c42c58f39114a2c8cdc2967cd9c1d54:l:sv",
+    "source": "Guido points out in his essay [#]_ that the classic MRO is not so bad in practice, since one can typically avoids diamonds for classic classes. But all new style classes inherit from ``object``, therefore diamonds are unavoidable and inconsistencies shows up in every multiple inheritance graph.",
+    "previous": "Guido påpekar i sin essä [#]_ att den klassiska MRO inte är så illa i praktiken, eftersom man vanligtvis kan undvika diamanter för klassiska klasser. Men alla klasser i ny stil ärver från ``object``, därför är diamanter oundvikliga och inkonsekvenser dyker upp i varje multipel arvgraf.",
+    "proposal": "Guido påpekar i sin essä [#]_ att den klassiska MRO inte är så illa i praktiken, eftersom man vanligtvis kan undvika diamanter för klassiska klasser. Men alla klasser i ny stil ärver från ``object``, därför är diamanter oundvikliga och inkonsekvenser dyker upp i varje multipel arvgraf.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:88645f3e6c53d4122b5c5c3eca5365dd:l:sv",
+    "source": "The MRO of Python 2.2 makes breaking monotonicity difficult, but not impossible.  The following example, originally provided by Samuele Pedroni, shows that the MRO of Python 2.2 is non-monotonic:",
+    "previous": "MRO i Python 2.2 gör det svårt, men inte omöjligt, att bryta monotonicitet.  Följande exempel, ursprungligen tillhandahållet av Samuele Pedroni, visar att MRO i Python 2.2 är icke-monoton:",
+    "proposal": "MRO i Python 2.2 gör det svårt, men inte omöjligt, att bryta monotonicitet.  Följande exempel, ursprungligen tillhandahållet av Samuele Pedroni, visar att MRO i Python 2.2 är icke-monoton:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:f9401a1c5c3e700d8d44b48ffdab6287:l:sv",
+    "source": "Here are the linearizations according to the C3 MRO (the reader should verify these linearizations as an exercise and draw the inheritance diagram ;-) ::",
+    "previous": "Här är linjäriseringarna enligt C3 MRO (läsaren bör verifiera dessa linjäriseringar som en övning och rita arvsdiagrammet ;-) ::",
+    "proposal": "Här är linjäriseringarna enligt C3 MRO (läsaren bör verifiera dessa linjäriseringar som en övning och rita arvsdiagrammet ;-) ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:cd817f78ea39cb9f6cdbaf876b6c11fb:l:sv",
+    "source": "L[A] = A O\nL[B] = B O\nL[C] = C O\nL[D] = D O\nL[E] = E O\nL[K1]= K1 A B C O\nL[K2]= K2 D B E O\nL[K3]= K3 D A O\nL[Z] = Z K1 K2 K3 D A B C E O",
+    "previous": "L[A] = A O\nL[B] = B O\nL[C] = C O\nL[D] = D O\nL[E] = E O\nL[K1]= K1 A B C O\nL[K2]= K2 D B E O\nL[K3]= K3 D A O\nL[Z] = Z K1 K2 K3 D A B C E O",
+    "proposal": "L[A] = A O\nL[B] = B O\nL[C] = C O\nL[D] = D O\nL[E] = E O\nL[K1]= K1 A B C O\nL[K2]= K2 D B E O\nL[K3]= K3 D A O\nL[Z] = Z K1 K2 K3 D A B C E O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:7c1498e5c75d3b6a1533ed33102dbbac:l:sv",
+    "source": "Python 2.2 gives exactly the same linearizations for A, B, C, D, E, K1, K2 and K3, but a different linearization for Z::",
+    "previous": "Python 2.2 ger exakt samma linjäriseringar för A, B, C, D, E, K1, K2 och K3, men en annan linjärisering för Z::",
+    "proposal": "Python 2.2 ger exakt samma linjäriseringar för A, B, C, D, E, K1, K2 och K3, men en annan linjärisering för Z::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:22da455d976031bdab96481061e5e8a7:l:sv",
+    "source": "L[Z,P22] = Z K1 K3 A K2 D B C E O",
+    "previous": "L[Z,P22] = Z K1 K3 A K2 D B C E O",
+    "proposal": "L[Z,P22] = Z K1 K3 A K2 D B C E O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:e2ab35da64af519f0ec42823be03a395:l:sv",
+    "source": "It is clear that this linearization is *wrong*, since A comes before D whereas in the linearization of K3 A comes *after* D. In other words, in K3 methods derived by D override methods derived by A, but in Z, which still is a subclass of K3, methods derived by A override methods derived by D!  This is a violation of monotonicity.  Moreover, the Python 2.2 linearization of Z is also inconsistent with local precedence ordering, since the local precedence list of the class Z is [K1, K2, K3] (K2 precedes K3), whereas in the linearization of Z K2 *follows* K3.  These problems explain why the 2.2 rule has been dismissed in favor of the C3 rule.",
+    "previous": "Det är uppenbart att denna linjärisering är *felaktig*, eftersom A kommer före D medan A i linjäriseringen av K3 kommer *efter* D. Med andra ord, i K3 åsidosätter metoder som härrör från D metoder som härrör från A, men i Z, som fortfarande är en underklass till K3, åsidosätter metoder som härrör från A metoder som härrör från D!  Detta är ett brott mot monotonicitet.  Dessutom är Python 2.2-linjäriseringen av Z också inkonsekvent med lokal prioritetsordning, eftersom den lokala prioritetslistan för klassen Z är [K1, K2, K3] (K2 föregår K3), medan K2 i linjäriseringen av Z *följer* K3.  Dessa problem förklarar varför 2.2-regeln har avfärdats till förmån för C3-regeln.",
+    "proposal": "Det är uppenbart att denna linjärisering är *felaktig*, eftersom A kommer före D medan A i linjäriseringen av K3 kommer *efter* D. Med andra ord, i K3 åsidosätter metoder som härrör från D metoder som härrör från A, men i Z, som fortfarande är en underklass till K3, åsidosätter metoder som härrör från A metoder som härrör från D!  Detta är ett brott mot monotonicitet.  Dessutom är Python 2.2-linjäriseringen av Z också inkonsekvent med lokal prioritetsordning, eftersom den lokala prioritetslistan för klassen Z är [K1, K2, K3] (K2 föregår K3), medan K2 i linjäriseringen av Z *följer* K3.  Dessa problem förklarar varför 2.2-regeln har avfärdats till förmån för C3-regeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:6da46b2333c4c5b43277c17d217b2fbe:l:sv",
+    "source": "The end",
+    "previous": "Slutet",
+    "proposal": "Slutet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:14ae76bf5f850f1b9b73ae8a844fdf84:l:sv",
+    "source": "This section is for the impatient reader, who skipped all the previous sections and jumped immediately to the end.  This section is for the lazy programmer too, who didn't want to exercise her/his brain. Finally, it is for the programmer with some hubris, otherwise s/he would not be reading a paper on the C3 method resolution order in multiple inheritance hierarchies ;-) These three virtues taken all together (and *not* separately) deserve a prize:  the prize is a short Python 2.2 script that allows you to compute the 2.3 MRO without risk to your brain.  Simply change the last line to play with the various examples I have discussed in this paper.::",
+    "previous": "Detta avsnitt är för den otåliga läsaren, som hoppat över alla tidigare avsnitt och hoppade direkt till slutet.  Det här avsnittet är också för den lata programmeraren, som inte ville träna sin hjärna. Slutligen är det för programmeraren med lite hybris, annars skulle han / hon inte läsa ett papper om C3-metodens upplösningsordning i flera arvshierarkier ;-) Dessa tre dygder tillsammans (och *inte* var för sig) förtjänar ett pris: priset är ett kort Python 2.2-skript som gör att du kan beräkna 2,3 MRO utan risk för din hjärna.  Ändra bara den sista raden för att leka med de olika exemplen som jag har diskuterat i det här dokumentet:::",
+    "proposal": "Det här avsnittet är för den otåliga läsaren som hoppade över alla tidigare avsnitt och gick direkt till slutet. Det är också för den lata programmeraren som inte ville anstränga hjärnan. Slutligen är det för programmeraren med lite hybris, som annars inte skulle läsa en uppsats om C3-metodupplösningsordningen i hierarkier med multipelt arv ;-) Dessa tre dygder tillsammans (och *inte* var för sig) förtjänar ett pris. Priset är ett kort Python 2.2-skript som låter dig beräkna MRO för Python 2.3 utan risk för hjärnan. Ändra bara sista raden för att experimentera med de olika exemplen i uppsatsen.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:790c632100e5ce50a4287f3f7c159cd7:l:sv",
+    "source": "#<mro.py>\n\n\"\"\"C3 algorithm by Samuele Pedroni (with readability enhanced by me).\"\"\"\n\nclass __metaclass__(type):\n    \"All classes are metamagically modified to be nicely printed\"\n    __repr__ = lambda cls: cls.__name__\n\nclass ex_2:\n    \"Serious order disagreement\" #From Guido\n    class O: pass\n    class X(O): pass\n    class Y(O): pass\n    class A(X,Y): pass\n    class B(Y,X): pass\n    try:\n        class Z(A,B): pass #creates Z(A,B) in Python 2.2\n    except TypeError:\n        pass # Z(A,B) cannot be created in Python 2.3\n\nclass ex_5:\n    \"My first example\"\n    class O: pass\n    class F(O): pass\n    class E(O): pass\n    class D(O): pass\n    class C(D,F): pass\n    class B(D,E): pass\n    class A(B,C): pass\n\nclass ex_6:\n    \"My second example\"\n    class O: pass\n    class F(O): pass\n    class E(O): pass\n    class D(O): pass\n    class C(D,F): pass\n    class B(E,D): pass\n    class A(B,C): pass\n\nclass ex_9:\n    \"Difference between Python 2.2 MRO and C3\" #From Samuele\n    class O: pass\n    class A(O): pass\n    class B(O): pass\n    class C(O): pass\n    class D(O): pass\n    class E(O): pass\n    class K1(A,B,C): pass\n    class K2(D,B,E): pass\n    class K3(D,A): pass\n    class Z(K1,K2,K3): pass\n\ndef merge(seqs):\n    print '\\n\\nCPL[%s]=%s' % (seqs[0][0],seqs),\n    res = []; i=0\n    while 1:\n      nonemptyseqs=[seq for seq in seqs if seq]\n      if not nonemptyseqs: return res\n      i+=1; print '\\n',i,'round: candidates...',\n      for seq in nonemptyseqs: # find merge candidates among seq heads\n          cand = seq[0]; print ' ',cand,\n          nothead=[s for s in nonemptyseqs if cand in s[1:]]\n          if nothead: cand=None #reject candidate\n          else: break\n      if not cand: raise \"Inconsistent hierarchy\"\n      res.append(cand)\n      for seq in nonemptyseqs: # remove cand\n          if seq[0] == cand: del seq[0]\n\ndef mro(C):\n    \"Compute the class precedence list (mro) according to C3\"\n    return merge([[C]]+map(mro,C.__bases__)+[list(C.__bases__)])\n\ndef print_mro(C):\n    print '\\nMRO[%s]=%s' % (C,mro(C))\n    print '\\nP22 MRO[%s]=%s' % (C,C.mro())\n\nprint_mro(ex_9.Z)\n\n#</mro.py>",
+    "previous": "#<mro.py>\n\n\"\"\"C3 algorithm by Samuele Pedroni (with readability enhanced by me).\"\"\"\n\nclass __metaclass__(type):\n    \"All classes are metamagically modified to be nicely printed\"\n    __repr__ = lambda cls: cls.__name__\n\nclass ex_2:\n    \"Serious order disagreement\" #From Guido\n    class O: pass\n    class X(O): pass\n    class Y(O): pass\n    class A(X,Y): pass\n    class B(Y,X): pass\n    try:\n        class Z(A,B): pass #creates Z(A,B) in Python 2.2\n    except TypeError:\n        pass # Z(A,B) cannot be created in Python 2.3\n\nclass ex_5:\n    \"My first example\"\n    class O: pass\n    class F(O): pass\n    class E(O): pass\n    class D(O): pass\n    class C(D,F): pass\n    class B(D,E): pass\n    class A(B,C): pass\n\nclass ex_6:\n    \"My second example\"\n    class O: pass\n    class F(O): pass\n    class E(O): pass\n    class D(O): pass\n    class C(D,F): pass\n    class B(E,D): pass\n    class A(B,C): pass\n\nclass ex_9:\n    \"Difference between Python 2.2 MRO and C3\" #From Samuele\n    class O: pass\n    class A(O): pass\n    class B(O): pass\n    class C(O): pass\n    class D(O): pass\n    class E(O): pass\n    class K1(A,B,C): pass\n    class K2(D,B,E): pass\n    class K3(D,A): pass\n    class Z(K1,K2,K3): pass\n\ndef merge(seqs):\n    print '\\n\\nCPL[%s]=%s' % (seqs[0][0],seqs),\n    res = []; i=0\n    while 1:\n      nonemptyseqs=[seq for seq in seqs if seq]\n      if not nonemptyseqs: return res\n      i+=1; print '\\n',i,'round: candidates...',\n      for seq in nonemptyseqs: # find merge candidates among seq heads\n          cand = seq[0]; print ' ',cand,\n          nothead=[s for s in nonemptyseqs if cand in s[1:]]\n          if nothead: cand=None #reject candidate\n          else: break\n      if not cand: raise \"Inconsistent hierarchy\"\n      res.append(cand)\n      for seq in nonemptyseqs: # remove cand\n          if seq[0] == cand: del seq[0]\n\ndef mro(C):\n    \"Compute the class precedence list (mro) according to C3\"\n    return merge([[C]]+map(mro,C.__bases__)+[list(C.__bases__)])\n\ndef print_mro(C):\n    print '\\nMRO[%s]=%s' % (C,mro(C))\n    print '\\nP22 MRO[%s]=%s' % (C,C.mro())\n\nprint_mro(ex_9.Z)\n\n#</mro.py>",
+    "proposal": "#<mro.py>\n\n\"\"\"C3 algorithm by Samuele Pedroni (with readability enhanced by me).\"\"\"\n\nclass __metaclass__(type):\n    \"All classes are metamagically modified to be nicely printed\"\n    __repr__ = lambda cls: cls.__name__\n\nclass ex_2:\n    \"Serious order disagreement\" #From Guido\n    class O: pass\n    class X(O): pass\n    class Y(O): pass\n    class A(X,Y): pass\n    class B(Y,X): pass\n    try:\n        class Z(A,B): pass #creates Z(A,B) in Python 2.2\n    except TypeError:\n        pass # Z(A,B) cannot be created in Python 2.3\n\nclass ex_5:\n    \"My first example\"\n    class O: pass\n    class F(O): pass\n    class E(O): pass\n    class D(O): pass\n    class C(D,F): pass\n    class B(D,E): pass\n    class A(B,C): pass\n\nclass ex_6:\n    \"My second example\"\n    class O: pass\n    class F(O): pass\n    class E(O): pass\n    class D(O): pass\n    class C(D,F): pass\n    class B(E,D): pass\n    class A(B,C): pass\n\nclass ex_9:\n    \"Difference between Python 2.2 MRO and C3\" #From Samuele\n    class O: pass\n    class A(O): pass\n    class B(O): pass\n    class C(O): pass\n    class D(O): pass\n    class E(O): pass\n    class K1(A,B,C): pass\n    class K2(D,B,E): pass\n    class K3(D,A): pass\n    class Z(K1,K2,K3): pass\n\ndef merge(seqs):\n    print '\\n\\nCPL[%s]=%s' % (seqs[0][0],seqs),\n    res = []; i=0\n    while 1:\n      nonemptyseqs=[seq for seq in seqs if seq]\n      if not nonemptyseqs: return res\n      i+=1; print '\\n',i,'round: candidates...',\n      for seq in nonemptyseqs: # find merge candidates among seq heads\n          cand = seq[0]; print ' ',cand,\n          nothead=[s for s in nonemptyseqs if cand in s[1:]]\n          if nothead: cand=None #reject candidate\n          else: break\n      if not cand: raise \"Inconsistent hierarchy\"\n      res.append(cand)\n      for seq in nonemptyseqs: # remove cand\n          if seq[0] == cand: del seq[0]\n\ndef mro(C):\n    \"Compute the class precedence list (mro) according to C3\"\n    return merge([[C]]+map(mro,C.__bases__)+[list(C.__bases__)])\n\ndef print_mro(C):\n    print '\\nMRO[%s]=%s' % (C,mro(C))\n    print '\\nP22 MRO[%s]=%s' % (C,C.mro())\n\nprint_mro(ex_9.Z)\n\n#</mro.py>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:67045335bf7472031b434a23152f035f:l:sv",
+    "source": "That's all folks,",
+    "previous": "Det var allt, gott folk,",
+    "proposal": "Det var allt, gott folk,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:b997b4b3b09dadfd430972d0e5676948:l:sv",
+    "source": "enjoy !",
+    "previous": "njut!",
+    "proposal": "njut!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:9cd735f9a90166bf8bbf48850c20599e:l:sv",
+    "source": "Resources",
+    "previous": "Resurser",
+    "proposal": "Resurser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:851eac2b4081029d8f84356e0ba5d5e0:l:sv",
+    "source": "The thread on python-dev started by Samuele Pedroni: https://mail.python.org/pipermail/python-dev/2002-October/029035.html",
+    "previous": "Tråden på python-dev startad av Samuele Pedroni: https://mail.python.org/pipermail/python-dev/2002-October/029035.html",
+    "proposal": "Tråden på python-dev startad av Samuele Pedroni: https://mail.python.org/pipermail/python-dev/2002-October/029035.html",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:b06370f74afc970d3a7e2d00f2168ada:l:sv",
+    "source": "The paper *A Monotonic Superclass Linearization for Dylan*: https://doi.org/10.1145/236337.236343",
+    "previous": "Uppsatsen *A Monotonic Superclass Linearization for Dylan*: https://doi.org/10.1145/236337.236343",
+    "proposal": "Uppsatsen *A Monotonic Superclass Linearization for Dylan*: https://doi.org/10.1145/236337.236343",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:7e01b5e2f91a009ca93a5e486c426e8c:l:sv",
+    "source": "Guido van Rossum's essay, *Unifying types and classes in Python 2.2*: https://web.archive.org/web/20140210194412/http://www.python.org/download/releases/2.2.2/descrintro",
+    "previous": "Guido van Rossums uppsats, *Unifying types and classes in Python 2.2*: https://web.archive.org/web/20140210194412/http://www.python.org/download/releases/2.2.2/descrintro",
+    "proposal": "Guido van Rossums uppsats, *Unifying types and classes in Python 2.2*: https://web.archive.org/web/20140210194412/http://www.python.org/download/releases/2.2.2/descrintro",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:0bd86fd77aae268eea8d4a66f6aeb0e7:l:sv",
+    "source": "For example, consider the following script:",
+    "previous": "Tänk till exempel på följande skript:",
+    "proposal": "Tänk till exempel på följande skript:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:e1bfe3db78b555fd2dc5d58436ce37cc:l:sv",
+    "source": "We can run ``perf`` to sample CPU stack traces at 9999 hertz::",
+    "previous": "Vi kan köra ``perf`` för att prova CPU-stackspårningar vid 9999 hertz::",
+    "proposal": "Vi kan köra ``perf`` för att sampla stackspårningar från CPU:n med 9999 hertz::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:f690cf3e940bc8fbca60366b031d4ee6:l:sv",
+    "source": "$ perf record -F 9999 -g -o perf.data python my_script.py",
+    "previous": "$ perf record -F 9999 -g -o perf.data python my_script.py",
+    "proposal": "$ perf record -F 9999 -g -o perf.data python my_script.py",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:91e2f8462b0957da9e6d056163475294:l:sv",
+    "source": "Then we can use ``perf report`` to analyze the data:",
+    "previous": "Sedan kan vi använda ``perf report`` för att analysera data:",
+    "proposal": "Sedan kan vi använda ``perf report`` för att analysera data:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:cb4d7d7ec77be83d181fa5188cba1f16:l:sv",
+    "source": "As you can see, the Python functions are not shown in the output, only ``_PyEval_EvalFrameDefault`` (the function that evaluates the Python bytecode) shows up. Unfortunately that's not very useful because all Python functions use the same C function to evaluate bytecode so we cannot know which Python function corresponds to which bytecode-evaluating function.",
+    "previous": "Som du kan se visas inte Python-funktionerna i utdata, bara ``_PyEval_EvalFrameDefault`` (funktionen som utvärderar Python-bytekoden) visas. Tyvärr är det inte särskilt användbart eftersom alla Python-funktioner använder samma C-funktion för att utvärdera bytecode, så vi kan inte veta vilken Python-funktion som motsvarar vilken bytecode-utvärderingsfunktion.",
+    "proposal": "Som du ser visas inte Python-funktionerna i utdata. Bara ``_PyEval_EvalFrameDefault`` (funktionen som utvärderar Pythons bytekod) visas. Det är tyvärr inte särskilt användbart eftersom alla Python-funktioner använder samma C-funktion för att utvärdera bytekod. Därför kan vi inte avgöra vilken Python-funktion som motsvarar vilken anropad bytekodsutvärdering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:d99f920f1b81f0801cc05ab69eed7d42:l:sv",
+    "source": "Instead, if we run the same experiment with ``perf`` support enabled we get:",
+    "previous": "Istället, om vi kör samma experiment med ``perf`` support aktiverat får vi:",
+    "proposal": "Om vi däremot kör samma experiment med stöd för ``perf`` aktiverat får vi:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:db7d29bf8a872d6bc516fb5182314401:l:sv",
+    "source": "How to enable ``perf`` profiling support",
+    "previous": "Så här aktiverar du profileringsstödet ``perf``",
+    "proposal": "Så aktiverar du profileringsstöd för ``perf``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:790d9fa007a0794519c105221ab349cd:l:sv",
+    "source": "``perf`` profiling support can be enabled either from the start using the environment variable :envvar:`PYTHONPERFSUPPORT` or the :option:`-X perf <-X>` option, or dynamically using :func:`sys.activate_stack_trampoline` and :func:`sys.deactivate_stack_trampoline`.",
+    "previous": "profileringsstödet ``perf`` kan aktiveras antingen från början med hjälp av miljövariabeln :envvar:`PYTHONPERFSUPPORT` eller alternativet :option:`\\-X perf <-X>`, eller dynamiskt med hjälp av :func:`sys.activate_stack_trampoline` och :func:`sys.deactivate_stack_trampoline`.",
+    "proposal": "Stöd för profilering med ``perf`` kan aktiveras från start med miljövariabeln :envvar:`PYTHONPERFSUPPORT` eller alternativet :option:`-X perf <-X>`, eller dynamiskt med :func:`sys.activate_stack_trampoline` och :func:`sys.deactivate_stack_trampoline`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:267c08bb4526dbba83b0c87fb9f53982:l:sv",
+    "source": "The :mod:`!sys` functions take precedence over the :option:`!-X` option, the :option:`!-X` option takes precedence over the environment variable.",
+    "previous": "Funktionerna :mod:`!sys` har företräde framför alternativet :option:`!-X`, alternativet :option:`!-X` har företräde framför miljövariabeln.",
+    "proposal": "Funktionerna :mod:`!sys` har företräde framför alternativet :option:`!-X`, alternativet :option:`!-X` har företräde framför miljövariabeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:2862c59677da1f248f0a743f46512670:l:sv",
+    "source": "Example, using the environment variable::",
+    "previous": "Exempel, med hjälp av miljövariabeln::",
+    "proposal": "Exempel, med hjälp av miljövariabeln::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:3ff2f30d48a86bc36f96391a11eb35dc:l:sv",
+    "source": "$ PYTHONPERFSUPPORT=1 perf record -F 9999 -g -o perf.data python my_script.py\n$ perf report -g -i perf.data",
+    "previous": "$ PYTHONPERFSUPPORT=1 perf record -F 9999 -g -o perf.data python my_script.py\n$ perf rapport -g -i perf.data",
+    "proposal": "$ PYTHONPERFSUPPORT=1 perf record -F 9999 -g -o perf.data python my_script.py\n$ perf report -g -i perf.data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:f88c371a0c81191dcb9c166b8517a256:l:sv",
+    "source": "Example, using the :option:`!-X` option::",
+    "previous": "Exempel på användning av :option:`!-X` option::",
+    "proposal": "Exempel med alternativet :option:`!-X`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:2076e9ca825b273ff230f62c5ea3fe3c:l:sv",
+    "source": "$ perf record -F 9999 -g -o perf.data python -X perf my_script.py\n$ perf report -g -i perf.data",
+    "previous": "$ perf record -F 9999 -g -o perf.data python -X perf my_script.py\n$ perf rapport -g -i perf.data",
+    "proposal": "$ perf record -F 9999 -g -o perf.data python -X perf my_script.py\n$ perf report -g -i perf.data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--perf_profiling:s:fb780159115dac66dc9588fef61749e3:l:sv",
+    "source": "Example, using the :mod:`sys` APIs in file :file:`example.py`:",
+    "previous": "Exempel på användning av API:erna :mod:`sys` i filen :file:`example.py`:",
+    "proposal": "Exempel på användning av API:erna :mod:`sys` i filen :file:`example.py`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

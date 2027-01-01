@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:2586cb7807d9ec6f57fa6534b2c037a7:l:sv",
+    "source": "The simplest case ``{m}`` matches the preceding item exactly *m* times. For example, ``a/{2}b`` will only match ``'a//b'``.",
+    "previous": "Det enklaste fallet ``{m}`` matchar föregående objekt exakt *m* gånger. Till exempel kommer ``a/{2}b`` bara att matcha ``'a//b'``.",
+    "proposal": "Det enklaste fallet ``{m}`` matchar föregående objekt exakt *m* gånger. Till exempel kommer ``a/{2}b`` bara att matcha ``'a//b'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:76d346274e8a1def54823e9a821053f5:l:sv",
+    "source": "Readers of a reductionist bent may notice that the three other quantifiers can all be expressed using this notation.  ``{0,}`` is the same as ``*``, ``{1,}`` is equivalent to ``+``, and ``{0,1}`` is the same as ``?``.  It's better to use ``*``, ``+``, or ``?`` when you can, simply because they're shorter and easier to read.",
+    "previous": "Läsare med en reduktionistisk böjelse kan notera att de tre andra kvantifierarna alla kan uttryckas med denna notation.  ``{0,}`` är detsamma som ``*``, ``{1,}`` är ekvivalent med ``+`` och ``{0,1}`` är detsamma som ``?``.  Det är bättre att använda ``*``, ``+`` eller ``?`` när du kan, helt enkelt för att de är kortare och lättare att läsa.",
+    "proposal": "Läsare med en reduktionistisk böjelse kan notera att de tre andra kvantifierarna alla kan uttryckas med denna notation.  ``{0,}`` är detsamma som ``*``, ``{1,}`` är ekvivalent med ``+`` och ``{0,1}`` är detsamma som ``?``.  Det är bättre att använda ``*``, ``+`` eller ``?`` när du kan, helt enkelt för att de är kortare och lättare att läsa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:27e3594daad13a3351168a1b4de47f38:l:sv",
+    "source": "Using regular expressions",
+    "previous": "Använda reguljära uttryck",
+    "proposal": "Använda reguljära uttryck",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:c93927df89ebd27601ca5ddc36c8a005:l:sv",
+    "source": "Now that we've looked at some simple regular expressions, how do we actually use them in Python?  The :mod:`re` module provides an interface to the regular expression engine, allowing you to compile REs into objects and then perform matches with them.",
+    "previous": "Nu när vi har tittat på några enkla reguljära uttryck, hur använder vi dem egentligen i Python?  Modulen :mod:`re` tillhandahåller ett gränssnitt till motorn för reguljära uttryck, så att du kan sammanställa RE:er till objekt och sedan utföra matchningar med dem.",
+    "proposal": "Nu när vi har tittat på några enkla reguljära uttryck, hur använder vi dem egentligen i Python?  Modulen :mod:`re` tillhandahåller ett gränssnitt till motorn för reguljära uttryck, så att du kan sammanställa RE:er till objekt och sedan utföra matchningar med dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:4999ba445d7fce65b3dcf3d7058d8966:l:sv",
+    "source": "Regular expressions are compiled into pattern objects, which have methods for various operations such as searching for pattern matches or performing string substitutions. ::",
+    "previous": "Reguljära uttryck sammanställs till mönsterobjekt, som har metoder för olika operationer som att söka efter mönstermatchningar eller utföra strängersättningar:",
+    "proposal": "Reguljära uttryck sammanställs till mönsterobjekt, som har metoder för olika operationer som att söka efter mönstermatchningar eller utföra strängersättningar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:b3beae2c514620e47019350034b8ef8f:l:sv",
+    "source": ">>> import re\n>>> p = re.compile('ab*')\n>>> p\nre.compile('ab*')",
+    "previous": ">>> import re\n>>> p = re.compile('ab*')\n>>> p\nre.compile('ab*')",
+    "proposal": ">>> import re\n>>> p = re.compile('ab*')\n>>> p\nre.compile('ab*')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:86d5e40eef73b8cffb6f51daef164d63:l:sv",
+    "source": ":func:`re.compile` also accepts an optional *flags* argument, used to enable various special features and syntax variations.  We'll go over the available settings later, but for now a single example will do::",
+    "previous": ":func:`re.compile` accepterar också ett valfritt *flags*-argument, som används för att aktivera olika specialfunktioner och syntaxvariationer.  Vi kommer att gå igenom de tillgängliga inställningarna senare, men nu räcker det med ett exempel::",
+    "proposal": ":func:`re.compile` accepterar också ett valfritt *flags*-argument, som används för att aktivera olika specialfunktioner och syntaxvariationer.  Vi kommer att gå igenom de tillgängliga inställningarna senare, men nu räcker det med ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:81e91b99f37fb5bd64e5b47c9a4eb9df:l:sv",
+    "source": "The RE is passed to :func:`re.compile` as a string.  REs are handled as strings because regular expressions aren't part of the core Python language, and no special syntax was created for expressing them.  (There are applications that don't need REs at all, so there's no need to bloat the language specification by including them.) Instead, the :mod:`re` module is simply a C extension module included with Python, just like the :mod:`socket` or :mod:`zlib` modules.",
+    "previous": "RE:n skickas till :func:`re.compile` som en sträng.  REs hanteras som strängar eftersom reguljära uttryck inte är en del av Pythons kärnspråk och ingen speciell syntax skapades för att uttrycka dem.  (Det finns applikationer som inte behöver REs alls, så det finns ingen anledning att uppblåsa språkspecifikationen genom att inkludera dem) Istället är modulen :mod:`re` helt enkelt en C-tilläggsmodul som ingår i Python, precis som modulerna :mod:`socket` eller :mod:`zlib`.",
+    "proposal": "Det reguljära uttrycket skickas till :func:`re.compile` som en sträng.  Reguljära uttryck hanteras som strängar eftersom reguljära uttryck inte är en del av Pythons kärnspråk och ingen speciell syntax skapades för att uttrycka dem.  (Det finns applikationer som inte behöver Reguljära uttryck alls, så det finns ingen anledning att uppblåsa språkspecifikationen genom att inkludera dem.) I stället är modulen :mod:`re` helt enkelt en C-tilläggsmodul som ingår i Python, precis som modulerna :mod:`socket` eller :mod:`zlib`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:9441308805183beea1907524a0773a24:l:sv",
+    "source": "Putting REs in strings keeps the Python language simpler, but has one disadvantage which is the topic of the next section.",
+    "previous": "Att lägga RE:er i strängar gör Python-språket enklare, men det har en nackdel som behandlas i nästa avsnitt.",
+    "proposal": "Att lägga RE:er i strängar gör Python-språket enklare, men det har en nackdel som behandlas i nästa avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:e3ab795b0a7ee747aa201d303f4457ae:l:sv",
+    "source": "As stated earlier, regular expressions use the backslash character (``'\\'``) to indicate special forms or to allow special characters to be used without invoking their special meaning. This conflicts with Python's usage of the same character for the same purpose in string literals.",
+    "previous": "Som tidigare nämnts använder reguljära uttryck tecknet backslash (``'\\'``) för att ange speciella former eller för att tillåta att specialtecken används utan att deras speciella betydelse åberopas. Detta står i konflikt med Pythons användning av samma tecken för samma ändamål i stränglitteraler.",
+    "proposal": "Som tidigare nämnts använder reguljära uttryck tecknet omvänt snedstreck (``'\\'``) för att ange speciella former eller för att tillåta att specialtecken används utan att deras speciella betydelse åberopas. Detta står i konflikt med Pythons användning av samma tecken för samma ändamål i stränglitteraler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:3ae4ef0f3b5f7ae3b803e595bee0a7aa:l:sv",
+    "source": "Let's say you want to write a RE that matches the string ``\\section``, which might be found in a LaTeX file.  To figure out what to write in the program code, start with the desired string to be matched.  Next, you must escape any backslashes and other metacharacters by preceding them with a backslash, resulting in the string ``\\\\section``.  The resulting string that must be passed to :func:`re.compile` must be ``\\\\section``.  However, to express this as a Python string literal, both backslashes must be escaped *again*.",
+    "previous": "Låt oss säga att du vill skriva en RE som matchar strängen ``\\section``, som kan finnas i en LaTeX-fil.  För att räkna ut vad som ska skrivas i programkoden börjar du med den önskade strängen som ska matchas.  Därefter måste du undkomma eventuella backslash och andra metatecken genom att föregå dem med ett backslash, vilket resulterar i strängen ``\\\\section``.  Den resulterande strängen som måste skickas till :func:`re.compile` måste vara ``\\\\section``.  Men för att uttrycka detta som en Python-stränglitteral måste båda backslasharna escapas *igen*.",
+    "proposal": "Låt oss säga att du vill skriva en RE som matchar strängen ``\\section``, som kan finnas i en LaTeX-fil.  För att räkna ut vad som ska skrivas i programkoden börjar du med den önskade strängen som ska matchas.  Därefter måste du undkomma eventuella omvänt snedstreck och andra metatecken genom att föregå dem med ett omvänt snedstreck, vilket resulterar i strängen ``\\\\section``.  Den resulterande strängen som måste skickas till :func:`re.compile` måste vara ``\\\\section``.  Men för att uttrycka detta som en Python-stränglitteral måste båda omvända snedstrecken maskeras *igen*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:94857f0774dcb10424587a3b3b43e4fa:l:sv",
+    "source": "Characters",
+    "previous": "Tecken",
+    "proposal": "Tecken",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:5f483ab863ddaf52b35df99b4b7ba0b3:l:sv",
+    "source": "Stage",
+    "previous": "Steg",
+    "proposal": "Steg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:d3395a0b47081d6a6f5e113dbec700e7:l:sv",
+    "source": "Text string to be matched",
+    "previous": "Textsträng som ska matchas",
+    "proposal": "Textsträng som ska matchas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:13a7617c370295d194f44b56d891749c:l:sv",
+    "source": "Escaped backslash for :func:`re.compile`",
+    "previous": "Undangömd backslash för :func:`re.compile`",
+    "proposal": "Maskerat omvänt snedstreck för :func:`re.compile`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:cd82e14905dbd53c088b71dc1190e618:l:sv",
+    "source": "Escaped backslashes for a string literal",
+    "previous": "Escaped backslashes för en strängbördal",
+    "proposal": "Maskerade omvända snedstreck för en strängliteral",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:65d2a71a7bfbb51157be8b43a51a435a:l:sv",
+    "source": "In short, to match a literal backslash, one has to write ``'\\\\\\\\'`` as the RE string, because the regular expression must be ``\\\\``, and each backslash must be expressed as ``\\\\`` inside a regular Python string literal.  In REs that feature backslashes repeatedly, this leads to lots of repeated backslashes and makes the resulting strings difficult to understand.",
+    "previous": "Kort sagt, för att matcha ett literalt backslash måste man skriva ``'\\\\\\\\'`` som RE-sträng, eftersom det reguljära uttrycket måste vara ``\\\\`` och varje backslash måste uttryckas som ``\\\\`` inuti en reguljär Python-strängliteral.  I RE:er som innehåller backslash upprepade gånger leder detta till många upprepade backslash och gör de resulterande strängarna svåra att förstå.",
+    "proposal": "Kort sagt, för att matcha ett literalt omvänt snedstreck måste man skriva ``'\\\\\\\\'`` som RE-sträng, eftersom det reguljära uttrycket måste vara ``\\\\`` och varje omvänt snedstreck måste uttryckas som ``\\\\`` inuti en reguljär Python-strängliteral.  I RE:er som innehåller omvänt snedstreck upprepade gånger leder detta till många upprepade omvänt snedstreck och gör de resulterande strängarna svåra att förstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:50f669a686db11165807493076524e32:l:sv",
+    "source": "The solution is to use Python's raw string notation for regular expressions; backslashes are not handled in any special way in a string literal prefixed with ``'r'``, so ``r\"\\n\"`` is a two-character string containing ``'\\'`` and ``'n'``, while ``\"\\n\"`` is a one-character string containing a newline. Regular expressions will often be written in Python code using this raw string notation.",
+    "previous": "Lösningen är att använda Pythons råa strängnotation för reguljära uttryck; backslasher hanteras inte på något speciellt sätt i en stränglitual med prefixet ``'r'``, så ``r\"\\n\"`` är en tvåteckenssträng som innehåller ``'\\'`` och ``'n'``, medan ``\"\\n\"`` är en enteckenssträng som innehåller en ny rad. Reguljära uttryck skrivs ofta i Python-kod med hjälp av denna råa strängnotation.",
+    "proposal": "Lösningen är att använda Pythons råa strängnotation för reguljära uttryck; omvända snedstreck hanteras inte på något speciellt sätt i en strängliteral med prefixet ``'r'``, så ``r\"\\n\"`` är en tvåteckenssträng som innehåller ``'\\'`` och ``'n'``, medan ``\"\\n\"`` är en enteckenssträng som innehåller en ny rad. Reguljära uttryck skrivs ofta i Python-kod med hjälp av denna råa strängnotation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:5fef574f7941e954ce1f152d17726f4a:l:sv",
+    "source": "Regular String",
+    "previous": "Vanlig sträng",
+    "proposal": "Vanlig sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:f0c8fc1ceb43bdecf1b32f972670e70c:l:sv",
+    "source": "Raw string",
+    "previous": "Rå sträng",
+    "proposal": "Rå sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:811afd8c08eaf101cf2b04149b092980:l:sv",
+    "source": "Once you have an object representing a compiled regular expression, what do you do with it?  Pattern objects have several methods and attributes. Only the most significant ones will be covered here; consult the :mod:`re` docs for a complete listing.",
+    "previous": "När du har ett objekt som representerar ett kompilerat reguljärt uttryck, vad gör du med det?  Mönsterobjekt har flera metoder och attribut. Endast de mest betydelsefulla kommer att tas upp här; se :mod:`re`\\-dokumenten för en fullständig lista.",
+    "proposal": "När du har ett objekt som representerar ett kompilerat reguljärt uttryck, vad gör du med det?  Mönsterobjekt har flera metoder och attribut. Endast de mest betydelsefulla kommer att tas upp här; se :mod:`re` i dokumentationen för en fullständig lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:68b47b7145ab19f7e0cfae645caf9c64:l:sv",
+    "source": "Method/Attribute",
+    "previous": "Metod/Attribut",
+    "proposal": "Metod/attribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:977826637b43c22f5e4a1284f366f4da:l:sv",
+    "source": "Purpose",
+    "previous": "Syfte",
+    "proposal": "Syfte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:aa77c7d89a91be5cd154f19156fafbc4:l:sv",
+    "source": "Scan through a string, looking for any location where this RE matches.",
+    "previous": "Skanna igenom en sträng och leta efter alla platser där denna RE matchar.",
+    "proposal": "Skanna igenom en sträng och leta efter alla platser där denna RE matchar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:6852945092343d0fe46d5fd789d43ce6:l:sv",
+    "source": "You can learn about this by interactively experimenting with the :mod:`re` module.",
+    "previous": "Du kan lära dig mer om detta genom att interaktivt experimentera med modulen :mod:`re`.",
+    "proposal": "Du kan lära dig mer om detta genom att interaktivt experimentera med modulen :mod:`re`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:7964c97304e45923234477de2b2fa9e0:l:sv",
+    "source": ">>> import re\n>>> p = re.compile('[a-z]+')\n>>> p\nre.compile('[a-z]+')",
+    "previous": ">>> import re\n>>> p = re.compile('[a-z]+')\n>>> p\nre.compile('[a-z]+')",
+    "proposal": ">>> import re\n>>> p = re.compile('[a-z]+')\n>>> p\nre.compile('[a-z]+')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:db8fd834d33769100da60c4099320517:l:sv",
+    "source": "Now you can query the :ref:`match object <match-objects>` for information about the matching string.  Match object instances also have several methods and attributes; the most important ones are:",
+    "previous": "Nu kan du fråga :ref:`match object <match-objects>` efter information om den matchande strängen.  Match-objektinstanser har också flera metoder och attribut; de viktigaste är:",
+    "proposal": "Nu kan du fråga :ref:`match object <match-objects>` efter information om den matchande strängen.  Instanser av matchobjekt har också flera metoder och attribut; de viktigaste är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:fc60e33b69a0a9372b5fc35d7c82b669:l:sv",
+    "source": "Return the string matched by the RE",
+    "previous": "Returnera den sträng som matchas av RE",
+    "proposal": "Returnera den sträng som matchas av RE",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:b85536bba2be2517862ffaa803765ffa:l:sv",
+    "source": "Return the starting position of the match",
+    "previous": "Returnera startpositionen för matchen",
+    "proposal": "Returnera startpositionen för matchen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:4e5286501a87ea4ba6f524fed616f89d:l:sv",
+    "source": "Return the ending position of the match",
+    "previous": "Returnera slutpositionen för matchen",
+    "proposal": "Returnera slutpositionen för matchen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:e5ab442e9a9a230dead4090a3db41b7b:l:sv",
+    "source": "Return a tuple containing the (start, end) positions  of the match",
+    "previous": "Returnera en tupel som innehåller matchningens (start, slut) positioner",
+    "proposal": "Returnera en tupel som innehåller matchningens start- och slutposition",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:ae4209d3f912566cdd94c94836b79702:l:sv",
+    "source": "Trying these methods will soon clarify their meaning::",
+    "previous": "Att prova dessa metoder kommer snart att klargöra deras betydelse::",
+    "proposal": "Att prova dessa metoder kommer snart att klargöra deras betydelse::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:8bf4892014cff989e40a3b34513aabe7:l:sv",
+    "source": "In actual programs, the most common style is to store the :ref:`match object <match-objects>` in a variable, and then check if it was ``None``.  This usually looks like::",
+    "previous": "I faktiska program är det vanligaste sättet att lagra :ref:`matchobjekt <match-objects>` i en variabel och sedan kontrollera om det var ``None``.  Detta ser vanligtvis ut som::",
+    "proposal": "I faktiska program är det vanligaste sättet att lagra :ref:`matchobjekt <match-objects>` i en variabel och sedan kontrollera om det var ``None``.  Detta ser vanligtvis ut som::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:d680da7fee89df1e80ba266f2cd72b47:l:sv",
+    "source": "Two pattern methods return all of the matches for a pattern. :meth:`~re.Pattern.findall` returns a list of matching strings::",
+    "previous": "Två mönstermetoder returnerar alla matchningar för ett mönster. :meth:`~re.Pattern.findall` returnerar en lista med matchande strängar::",
+    "proposal": "Två mönstermetoder returnerar alla matchningar för ett mönster. :meth:`~re.Pattern.findall` returnerar en lista med matchande strängar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:5e75273a4915aa788eb8f6b1631a0334:l:sv",
+    "source": ":meth:`~re.Pattern.findall` has to create the entire list before it can be returned as the result.  The :meth:`~re.Pattern.finditer` method returns a sequence of :ref:`match object <match-objects>` instances as an :term:`iterator`::",
+    "previous": ":meth:`~re.Pattern.findall` måste skapa hela listan innan den kan returneras som resultat.  Metoden :meth:`~re.Pattern.finditer` returnerar en sekvens av :ref:`match object <match-objects>` instanser som en :term:`iterator`::",
+    "proposal": ":meth:`~re.Pattern.findall` måste skapa hela listan innan den kan returneras som resultat.  Metoden :meth:`~re.Pattern.finditer` returnerar en sekvens av :ref:`match object <match-objects>`-instanser som en :term:`iterator`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:530932f1289fc0f1a5eafb0144d760de:l:sv",
+    "source": ">>> iterator = p.finditer('12 drummers drumming, 11 ... 10 ...')\n>>> iterator\n<callable_iterator object at 0x...>\n>>> for match in iterator:\n...     print(match.span())\n...\n(0, 2)\n(22, 24)\n(29, 31)",
+    "previous": ">>> iterator = p.finditer('12 drummers drumming, 11 ... 10 ...')\n>>> iterator\n<callable_iterator object at 0x...>\n>>> for match in iterator:\n...     print(match.span())\n...\n(0, 2)\n(22, 24)\n(29, 31)",
+    "proposal": ">>> iterator = p.finditer('12 drummers drumming, 11 ... 10 ...')\n>>> iterator\n<callable_iterator object at 0x...>\n>>> for match in iterator:\n...     print(match.span())\n...\n(0, 2)\n(22, 24)\n(29, 31)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:115d8bc65aed8918282f84a95e29f056:l:sv",
+    "source": "Under the hood, these functions simply create a pattern object for you and call the appropriate method on it.  They also store the compiled object in a cache, so future calls using the same RE won't need to parse the pattern again and again.",
+    "previous": "Under huven skapar dessa funktioner helt enkelt ett mönsterobjekt åt dig och anropar lämplig metod på det.  De lagrar också det kompilerade objektet i en cache, så att framtida anrop med samma RE inte behöver analysera mönstret om och om igen.",
+    "proposal": "Internt skapar dessa funktioner helt enkelt ett mönsterobjekt åt dig och anropar lämplig metod på det.  De lagrar också det kompilerade objektet i en cache, så att framtida anrop med samma RE inte behöver analysera mönstret om och om igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:59c27c480df42c999a0289bf171d5e62:l:sv",
+    "source": "Should you use these module-level functions, or should you get the pattern and call its methods yourself?  If you're accessing a regex within a loop, pre-compiling it will save a few function calls. Outside of loops, there's not much difference thanks to the internal cache.",
+    "previous": "Ska du använda dessa funktioner på modulnivå, eller ska du hämta mönstret och anropa dess metoder själv?  Om du kommer åt en regex i en loop sparar du några funktionsanrop genom att förkompilera den. Utanför loopar är det inte så stor skillnad tack vare den interna cachen.",
+    "proposal": "Ska du använda dessa funktioner på modulnivå, eller ska du hämta mönstret och anropa dess metoder själv?  Om du kommer åt ett reguljärt uttryck i en loop sparar du några funktionsanrop genom att kompilera i förväg den. Utanför loopar är det inte så stor skillnad tack vare den interna cachen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:2d88dc4bc96954bd0de8b9bfb4260346:l:sv",
+    "source": "Compilation flags let you modify some aspects of how regular expressions work. Flags are available in the :mod:`re` module under two names, a long name such as :const:`IGNORECASE` and a short, one-letter form such as :const:`I`.  (If you're familiar with Perl's pattern modifiers, the one-letter forms use the same letters; the short form of :const:`re.VERBOSE` is :const:`re.X`, for example.) Multiple flags can be specified by bitwise OR-ing them; ``re.I | re.M`` sets both the :const:`I` and :const:`M` flags, for example.",
+    "previous": "Med kompileringsflaggor kan du ändra vissa aspekter av hur reguljära uttryck fungerar. Flaggor finns tillgängliga i modulen :mod:`re` under två namn, ett långt namn som :const:`IGNORECASE` och en kort form med en bokstav som :const:`I`.  (Om du är bekant med Perls mönstermodifierare använder formerna med en bokstav samma bokstäver; kortformen av :const:`re.VERBOSE` är till exempel :const:`re.X`) Flera flaggor kan anges genom bitvis OR-ning av dem; ``re.I | re.M`` anger till exempel både flaggorna :const:`I` och :const:`M`.",
+    "proposal": "Med kompileringsflaggor kan du ändra vissa aspekter av hur reguljära uttryck fungerar. Flaggor finns tillgängliga i modulen :mod:`re` under två namn, ett långt namn som :const:`IGNORECASE` och en kort form med en bokstav som :const:`I`.  (Om du är bekant med Perls mönstermodifierare använder formerna med en bokstav samma bokstäver; kortformen av :const:`re.VERBOSE` är till exempel :const:`re.X`) Flera flaggor kan anges genom att kombinera dem med bitvis OR; ``re.I | re.M`` anger till exempel både flaggorna :const:`I` och :const:`M`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--regex:s:4e481ce47d2a984ed572c6e0a2bf6a7e:l:sv",
+    "source": "Here's a table of the available flags, followed by a more detailed explanation of each one.",
+    "previous": "Här är en tabell över tillgängliga flaggor, följt av en mer detaljerad förklaring av var och en.",
+    "proposal": "Här är en tabell över tillgängliga flaggor, följt av en mer detaljerad förklaring av var och en.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
