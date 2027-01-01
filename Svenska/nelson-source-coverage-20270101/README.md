@@ -29,3 +29,5 @@ The character-type follow-up revised 120 messages to use Swedish text-processing
 The data terminology follow-up revised 83 messages concerning input/output arguments, arrays and tables. Thirty-two table-related messages were rewritten to correct false friends and grammar. See data-terms-review.json and table-translations.txt. The catalog retains its 7,664 keys and passes token checks; lint reports 0 errors and 115 warnings.
 
 The type-name follow-up corrected 47 messages in which the code types double and single had been translated. Six double-click or non-type uses were left unchanged. See type-review.json and type-translations.txt. The catalog passes protected-token checks and lint reports 0 errors and 116 warnings.
+
+The mathematical-real follow-up reviewed 79 messages. The revisions use reell for mathematical values and correct additional mistranslations of variable names, points and numeric types. See real-review.json and real-translations.txt. The catalog passes protected-token checks; lint reports 0 errors and 116 warnings.
