@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:154f67fe924f339a202473e2d453f690:l:sv",
+    "source": "Use these functions to issue warnings from C code.  They mirror similar functions exported by the Python :mod:`warnings` module.  They normally print a warning message to *sys.stderr*; however, it is also possible that the user has specified that warnings are to be turned into errors, and in that case they will raise an exception.  It is also possible that the functions raise an exception because of a problem with the warning machinery. The return value is ``0`` if no exception is raised, or ``-1`` if an exception is raised.  (It is not possible to determine whether a warning message is actually printed, nor what the reason is for the exception; this is intentional.)  If an exception is raised, the caller should do its normal exception handling (for example, :c:func:`Py_DECREF` owned references and return an error value).",
+    "previous": "Använd dessa funktioner för att utfärda varningar från C-kod.  De speglar liknande funktioner som exporteras av Python :mod:`warnings`-modulen.  De skriver normalt ut ett varningsmeddelande till *sys.stderr*, men det är också möjligt att användaren har angett att varningar ska omvandlas till fel, och i så fall kommer de att ge upphov till ett undantag.  Det är också möjligt att funktionerna ger upphov till ett undantag på grund av ett problem med varningsmaskineriet. Returvärdet är ``0`` om inget undantag uppstår, eller ``-1`` om ett undantag uppstår.  (Det är inte möjligt att avgöra om ett varningsmeddelande faktiskt skrivs ut eller vad orsaken till undantaget är; detta är avsiktligt)  Om ett undantag uppstår bör anroparen göra sin normala undantagshantering (t.ex. :c:func:`Py_DECREF` äger referenser och returnerar ett felvärde).",
+    "proposal": "Använd dessa funktioner för att utfärda varningar från C-kod.  De speglar liknande funktioner som exporteras av Python :mod:`warnings`-modulen.  De skriver normalt ut ett varningsmeddelande till *sys.stderr*, men det är också möjligt att användaren har angett att varningar ska omvandlas till fel, och i så fall kommer de att ge upphov till ett undantag.  Det är också möjligt att funktionerna ger upphov till ett undantag på grund av ett problem med varningsmaskineriet. Returvärdet är ``0`` om inget undantag uppstår, eller ``-1`` om ett undantag uppstår.  (Det är inte möjligt att avgöra om ett varningsmeddelande faktiskt skrivs ut eller vad orsaken till undantaget är; detta är avsiktligt)  Om ett undantag uppstår bör anroparen göra sin normala undantagshantering (t.ex. :c:func:`Py_DECREF` äger referenser och returnerar ett felvärde).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:5b0180801ad83bc58bc37470e8f3fd27:l:sv",
+    "source": "Issue a warning message.  The *category* argument is a warning category (see below) or ``NULL``; the *message* argument is a UTF-8 encoded string.  *stack_level* is a positive number giving a number of stack frames; the warning will be issued from the  currently executing line of code in that stack frame.  A *stack_level* of 1 is the function calling :c:func:`PyErr_WarnEx`, 2 is  the function above that, and so forth.",
+    "previous": "Utfärdar ett varningsmeddelande.  Argumentet *category* är en varningskategori (se nedan) eller ``NULL``; argumentet *message* är en UTF-8-kodad sträng.  *stack_level* är ett positivt tal som anger ett antal stackrutor; varningen kommer att utfärdas från den kodrad som för närvarande körs i den stackrutan.  En *stack_level* på 1 är den funktion som anropar :c:func:`PyErr_WarnEx`, 2 är funktionen ovanför den, och så vidare.",
+    "proposal": "Utfärdar ett varningsmeddelande.  Argumentet *category* är en varningskategori (se nedan) eller ``NULL``; argumentet *message* är en UTF-8-kodad sträng.  *stack_level* är ett positivt tal som anger ett antal stackrutor; varningen kommer att utfärdas från den kodrad som för närvarande körs i den stackrutan.  En *stack_level* på 1 är den funktion som anropar :c:func:`PyErr_WarnEx`, 2 är funktionen ovanför den, och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:6587a62ed03f065416fce7adce1ffc98:l:sv",
+    "source": "Warning categories must be subclasses of :c:data:`PyExc_Warning`; :c:data:`PyExc_Warning` is a subclass of :c:data:`PyExc_Exception`; the default warning category is :c:data:`PyExc_RuntimeWarning`. The standard Python warning categories are available as global variables whose names are enumerated at :ref:`standardwarningcategories`.",
+    "previous": "Varningskategorier måste vara subklasser av :c:data:`PyExc_Warning`; :c:data:`PyExc_Warning` är en subklass av :c:data:`PyExc_Exception`; standardvarningskategorin är :c:data:`PyExc_RuntimeWarning`. Pythons standardvarningskategorier finns tillgängliga som globala variabler vars namn räknas upp på :ref:`standardwarningcategories`.",
+    "proposal": "Varningskategorier måste vara subklasser av :c:data:`PyExc_Warning`; :c:data:`PyExc_Warning` är en subklass av :c:data:`PyExc_Exception`; standardvarningskategorin är :c:data:`PyExc_RuntimeWarning`. Pythons standardvarningskategorier finns tillgängliga som globala variabler vars namn räknas upp på :ref:`standardwarningcategories`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:84412977bd0b05d8f5635c9ab18de8af:l:sv",
+    "source": "For information about warning control, see the documentation for the :mod:`warnings` module and the :option:`-W` option in the command line documentation.  There is no C API for warning control.",
+    "previous": "Mer information om varningskontroll finns i dokumentationen för modulen :mod:`warnings` och alternativet :option:`-W` i kommandoradsdokumentationen.  Det finns inget C API för varningskontroll.",
+    "proposal": "Mer information om varningskontroll finns i dokumentationen för modulen :mod:`warnings` och alternativet :option:`-W` i kommandoradsdokumentationen.  Det finns inget C API för varningskontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:75a4921a8e6d518c7234bd6dc6b604f1:l:sv",
+    "source": "Issue a warning message with explicit control over all warning attributes.  This is a straightforward wrapper around the Python function :func:`warnings.warn_explicit`; see there for more information.  The *module* and *registry* arguments may be set to ``NULL`` to get the default effect described there.",
+    "previous": "Utfärda ett varningsmeddelande med explicit kontroll över alla varningsattribut.  Detta är en enkel omslutning av Python-funktionen :func:`warnings.warn_explicit`; se där för mer information.  Argumenten *module* och *registry* kan sättas till ``NULL`` för att få den förvalda effekten som beskrivs där.",
+    "proposal": "Utfärda ett varningsmeddelande med explicit kontroll över alla varningsattribut.  Detta är en enkel omslutning av Python-funktionen :func:`warnings.warn_explicit`; se där för mer information.  Argumenten *module* och *registry* kan sättas till ``NULL`` för att få den förvalda effekten som beskrivs där.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:9fdec6c339b1784a3021049b22843f7d:l:sv",
+    "source": "Function similar to :c:func:`PyErr_WarnFormat`, but *category* is :exc:`ResourceWarning` and it passes *source* to :class:`!warnings.WarningMessage`.",
+    "previous": "Funktion liknande :c:func:`PyErr_WarnFormat`, men *category* är :exc:`ResourceWarning` och den skickar *source* till :class:`!warnings.WarningMessage`.",
+    "proposal": "Funktion liknande :c:func:`PyErr_WarnFormat`, men *category* är :exc:`ResourceWarning` och den skickar *source* till :class:`!warnings.WarningMessage`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:d7d3bfd54b91efb13631b007d4701b24:l:sv",
+    "source": "Querying the error indicator",
+    "previous": "Fråga efter felindikatorn",
+    "proposal": "Fråga efter felindikatorn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:1acc907382399cf2a530eeed06c6dda6:l:sv",
+    "source": "The caller must have an :term:`attached thread state`.",
+    "previous": "Den som anropar måste ha en :term:`attached thread state`.",
+    "proposal": "Den som anropar måste ha en :term:`attached thread state`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:6da2dee5aa5b630455c68503cf4f3cbc:l:sv",
+    "source": "Do not compare the return value to a specific exception; use :c:func:`PyErr_ExceptionMatches` instead, shown below.  (The comparison could easily fail since the exception may be an instance instead of a class, in the case of a class exception, or it may be a subclass of the expected exception.)",
+    "previous": "Jämför inte returvärdet med ett specifikt undantag; använd istället :c:func:`PyErr_ExceptionMatches`, som visas nedan.  (Jämförelsen kan lätt misslyckas eftersom undantaget kan vara en instans i stället för en klass, i fallet med ett klassundantag, eller det kan vara en underklass av det förväntade undantaget)",
+    "proposal": "Jämför inte returvärdet med ett specifikt undantag; använd i stället :c:func:`PyErr_ExceptionMatches`, som visas nedan.  (Jämförelsen kan lätt misslyckas eftersom undantaget kan vara en instans i stället för en klass, i fallet med ett klassundantag, eller det kan vara en underklass av det förväntade undantaget)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:c62709aec461e0034555ee097b4e72dc:l:sv",
+    "source": "Equivalent to ``PyErr_GivenExceptionMatches(PyErr_Occurred(), exc)``.  This should only be called when an exception is actually set; a memory access violation will occur if no exception has been raised.",
+    "previous": "Motsvarar ``PyErr_GivenExceptionMatches(PyErr_Occurred(), exc)``.  Detta bör endast anropas när ett undantag faktiskt har ställts in; en minnesåtkomstöverträdelse kommer att inträffa om inget undantag har ställts in.",
+    "proposal": "Motsvarar ``PyErr_GivenExceptionMatches(PyErr_Occurred(), exc)``.  Detta bör endast anropas när ett undantag faktiskt har ställts in; en minnesåtkomstöverträdelse kommer att inträffa om inget undantag har ställts in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:a7f4a70d84e167138f7ce443d3cc79c7:l:sv",
+    "source": "Return true if the *given* exception matches the exception type in *exc*.  If *exc* is a class object, this also returns true when *given* is an instance of a subclass.  If *exc* is a tuple, all exception types in the tuple (and recursively in subtuples) are searched for a match.",
+    "previous": "Returnerar true om det *givna* undantaget matchar undantagstypen i *exc*.  Om *exc* är ett klassobjekt returneras även true när *given* är en instans av en underklass.  Om *exc* är en tupel, söks alla undantagstyper i tupeln (och rekursivt i subtuplar) efter en matchning.",
+    "proposal": "Returnerar true om undantaget *given* matchar undantagstypen i *exc*.  Om *exc* är ett klassobjekt returneras även true när *given* är en instans av en underklass.  Om *exc* är en tupel, söks alla undantagstyper i tupeln (och rekursivt i subtuplar) efter en matchning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:b143920e456de7dea3de300a4af85ff8:l:sv",
+    "source": "Return the exception currently being raised, clearing the error indicator at the same time. Return ``NULL`` if the error indicator is not set.",
+    "previous": "Returnerar det undantag som för närvarande tas upp och rensar samtidigt felindikatorn. Returnerar ``NULL`` om felindikatorn inte är inställd.",
+    "proposal": "Returnerar det undantag som för närvarande utlöses och rensar samtidigt felindikatorn. Returnerar ``NULL`` om felindikatorn inte är inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:9bbb4932299a12c80e8bd0d11b4e35ab:l:sv",
+    "source": "{\n   PyObject *exc = PyErr_GetRaisedException();\n\n   /* ... code that might produce other errors ... */\n\n   PyErr_SetRaisedException(exc);\n}",
+    "previous": "{\n   PyObject *exc = PyErr_GetRaisedException();\n\n   /* ... kod som kan producera andra fel ... */\n\n   PyErr_SetRaisedException(exc);\n}",
+    "proposal": "{\n   PyObject *exc = PyErr_GetRaisedException();\n\n   /* ... kod som kan producera andra fel ... */\n\n   PyErr_SetRaisedException(exc);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:e883b1b0c6566101c0b2dadedec06cea:l:sv",
+    "source": ":c:func:`PyErr_GetHandledException`, to save the exception currently being handled.",
+    "previous": ":c:func:`PyErr_GetHandledException`, för att spara det undantag som för närvarande hanteras.",
+    "proposal": ":c:func:`PyErr_GetHandledException`, för att spara det undantag som för närvarande hanteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:0ec3215caefd8ae9789a3d3bf4cbbd1b:l:sv",
+    "source": "Use :c:func:`PyErr_GetRaisedException` instead.",
+    "previous": "Använd :c:func:`PyErr_GetRaisedException` istället.",
+    "proposal": "Använd :c:func:`PyErr_GetRaisedException` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:8565a87328d0c84517cf31a5f2e20b18:l:sv",
+    "source": "Retrieve the error indicator into three variables whose addresses are passed. If the error indicator is not set, set all three variables to ``NULL``.  If it is set, it will be cleared and you own a reference to each object retrieved.  The value and traceback object may be ``NULL`` even when the type object is not.",
+    "previous": "Hämta felindikatorn till tre variabler vars adresser skickas. Om felindikatorn inte är inställd, ställ in alla tre variablerna till ``NULL``.  Om den är inställd kommer den att rensas och du äger en referens till varje objekt som hämtas.  Värde- och spårningsobjektet kan vara ``NULL`` även om typobjektet inte är det.",
+    "proposal": "Hämta felindikatorn till tre variabler vars adresser skickas. Om felindikatorn inte är inställd, ställ in alla tre variablerna till ``NULL``.  Om den är inställd kommer den att rensas och du äger en referens till varje objekt som hämtas.  Värde- och spårningsobjektet kan vara ``NULL`` även om typobjektet inte är det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:1804a80f47bdb17a16e97c393d5fc9f8:l:sv",
+    "source": "{\n   PyObject *type, *value, *traceback;\n   PyErr_Fetch(&type, &value, &traceback);\n\n   /* ... code that might produce other errors ... */\n\n   PyErr_Restore(type, value, traceback);\n}",
+    "previous": "{\n   PyObject *typ, *värde, *traceback;\n   PyErr_Fetch(&typ, &value, &traceback);\n\n   /* ... kod som kan ge upphov till andra fel ... */\n\n   PyErr_Restore(typ, värde, återgång);\n}",
+    "proposal": "{\n   PyObject *type, *value, *traceback;\n   PyErr_Fetch(&type, &value, &traceback);\n\n   /* ... code that might produce other errors ... */\n\n   PyErr_Restore(type, value, traceback);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:1549dd0fcb6d329736b575f44c6dd395:l:sv",
+    "source": "Use :c:func:`PyErr_SetRaisedException` instead.",
+    "previous": "Använd :c:func:`PyErr_SetRaisedException` istället.",
+    "proposal": "Använd :c:func:`PyErr_SetRaisedException` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--exceptions:s:fb4f57678ac7c6498620dca780fc01ca:l:sv",
+    "source": "Set the error indicator from the three objects, *type*, *value*, and *traceback*, clearing the existing exception if one is set. If the objects are ``NULL``, the error indicator is cleared.  Do not pass a ``NULL`` type and non-``NULL`` value or traceback.  The exception type should be a class.  Do not pass an invalid exception type or value. (Violating these rules will cause subtle problems later.)  This call takes away a reference to each object: you must own a reference to each object before the call and after the call you no longer own these references.  (If you don't understand this, don't use this function.  I warned you.)",
+    "previous": "Ställ in felindikatorn från de tre objekten *type*, *value* och *traceback*, och rensa det befintliga undantaget om ett sådant har ställts in. Om objekten är ``NULL`` rensas felindikatorn.  Skicka inte en ``NULL``-typ och ett icke-`NULL``-värde eller en traceback.  Undantagstypen bör vara en klass.  Skicka inte en ogiltig undantagstyp eller ett ogiltigt värde. (Brott mot dessa regler kommer att orsaka subtila problem senare.) Detta anrop tar bort en referens till varje objekt: du måste äga en referens till varje objekt före anropet och efter anropet äger du inte längre dessa referenser.  (Om du inte förstår detta, använd inte den här funktionen. Jag varnade dig.)",
+    "proposal": "Ställ in felindikatorn från de tre objekten *type*, *value* och *traceback*, och rensa det befintliga undantaget om ett sådant har ställts in. Om objekten är ``NULL`` rensas felindikatorn.  Skicka inte en ``NULL``-typ och ett icke-``NULL``-värde eller traceback.  Undantagstypen bör vara en klass.  Skicka inte en ogiltig undantagstyp eller ett ogiltigt värde. (Brott mot dessa regler kommer att orsaka subtila problem senare.) Detta anrop tar bort en referens till varje objekt: du måste äga en referens till varje objekt före anropet och efter anropet äger du inte längre dessa referenser.  (Om du inte förstår detta, använd inte den här funktionen. Jag varnade dig.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
