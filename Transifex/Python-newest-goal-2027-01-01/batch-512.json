@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:de7240708ed2e8730072f3ef99e6a7f7:l:sv",
+    "source": "The Mach-O format organizes code and data into segments and sections. The ``PyRuntime`` structure lives in a section named ``__PyRuntime`` within the ``__DATA`` segment. The actual runtime address calculation involves finding the ``__TEXT`` segment which serves as the binary's base address, then locating the ``__DATA`` segment containing our target section. The final address is computed by combining the base address with the appropriate section offsets from the Mach-O headers.",
+    "previous": "Mach-O-formatet organiserar kod och data i segment och sektioner. Strukturen ``PyRuntime`` finns i ett avsnitt med namnet ``__PyRuntime`` inom segmentet ``__DATA``. Den faktiska beräkningen av runtime-adressen innebär att man hittar segmentet ``__TEXT`` som fungerar som binärfilens basadress och sedan hittar segmentet ``__DATA`` som innehåller vår målsektion. Den slutliga adressen beräknas genom att kombinera basadressen med lämpliga sektionsoffset från Mach-O-huvudena.",
+    "proposal": "Mach-O-formatet organiserar kod och data i segment och sektioner. Strukturen ``PyRuntime`` finns i ett avsnitt med namnet ``__PyRuntime`` inom segmentet ``__DATA``. Den faktiska beräkningen av adressen under körningen innebär att man hittar segmentet ``__TEXT`` som fungerar som binärfilens basadress och sedan hittar segmentet ``__DATA`` som innehåller vår målsektion. Den slutliga adressen beräknas genom att kombinera basadressen med lämpliga sektionsförskjutningar från Mach-O-huvudena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:eeba0657aa5e55b86c4dc947b6d53d5e:l:sv",
+    "source": "Note that accessing another process's memory on macOS typically requires elevated privileges - either root access or special security entitlements granted to the debugging process.",
+    "previous": "Observera att åtkomst till en annan process minne på macOS vanligtvis kräver förhöjda behörigheter - antingen root-åtkomst eller särskilda säkerhetsrättigheter som beviljas felsökningsprocessen.",
+    "proposal": "Observera att åtkomst till en annan process minne på macOS vanligtvis kräver förhöjda behörigheter - antingen root-åtkomst eller särskilda säkerhetsrättigheter som beviljas felsökningsprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:4bdfabd5b256facae747cfaa2637116e:l:sv",
+    "source": "Windows (PE)",
+    "previous": "Windows (PE)",
+    "proposal": "Windows (PE)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:c025a612db4b276908a3068cfc5a8882:l:sv",
+    "source": "To find the ``PyRuntime`` structure on Windows:",
+    "previous": "För att hitta ``PyRuntime``\\-strukturen på Windows:",
+    "proposal": "Så hittar du strukturen ``PyRuntime`` i Windows:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:f4d0ff00654544776008a1398dd2f5d2:l:sv",
+    "source": "Use the ToolHelp API to enumerate all modules loaded in the target process. This is done using functions such as `CreateToolhelp32Snapshot <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>`_, `Module32First <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>`_, and `Module32Next <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>`_.",
+    "previous": "Använd ToolHelp API för att räkna upp alla moduler som laddats i målprocessen. Detta görs med hjälp av funktioner som `CreateToolhelp32Snapshot <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>`_, `Module32First <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>`_ och `Module32Next <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>`_.",
+    "proposal": "Använd ToolHelp API för att räkna upp alla moduler som laddats i målprocessen. Detta görs med hjälp av funktioner som `CreateToolhelp32Snapshot <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>`_, `Module32First <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>`_ och `Module32Next <https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:8f07c44f84c7ba94d9e4a61b7763a99a:l:sv",
+    "source": "Identify the module corresponding to :file:`python.exe` or :file:`python{XY}.dll`, where ``X`` and ``Y`` are the major and minor version numbers of the Python version, and record its base address.",
+    "previous": "Identifiera den modul som motsvarar :file:`python.exe` eller :file:`python{XY}.dll`, där ``X`` och ``Y`` är Python-versionens större och mindre versionsnummer, och registrera dess basadress.",
+    "proposal": "Identifiera den modul som motsvarar :file:`python.exe` eller :file:`python{XY}.dll`, där ``X`` och ``Y`` är Python-versionens huvud- och underversionsnummer, och registrera dess basadress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:c076a236cb8a4a4121b92a364470856a:l:sv",
+    "source": "Locate the ``PyRuntim`` section. Due to the PE format's 8-character limit on section names (defined as ``IMAGE_SIZEOF_SHORT_NAME``), the original name ``PyRuntime`` is truncated. This section contains the ``PyRuntime`` structure.",
+    "previous": "Leta reda på avsnittet ``PyRuntim``. På grund av PE-formatets gräns på 8 tecken för sektionsnamn (definierat som ``IMAGE_SIZEOF_SHORT_NAME``), är det ursprungliga namnet ``PyRuntime`` avkortat. Detta avsnitt innehåller strukturen ``PyRuntime``.",
+    "proposal": "Leta reda på avsnittet ``PyRuntim``. På grund av PE-formatets gräns på 8 tecken för sektionsnamn (definierat som ``IMAGE_SIZEOF_SHORT_NAME``), är det ursprungliga namnet ``PyRuntime`` avkortat. Detta avsnitt innehåller strukturen ``PyRuntime``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:d5b10920acf9e195f71c68791700b227:l:sv",
+    "source": "Retrieve the section’s relative virtual address (RVA) and add it to the base address of the module.",
+    "previous": "Hämta sektionens relativa virtuella adress (RVA) och lägg till den till modulens basadress.",
+    "proposal": "Hämta sektionens relativa virtuella adress (RVA) och lägg till den till modulens basadress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:92fae42d232fd04fef8b0fcabf02cfa4:l:sv",
+    "source": "def find_py_runtime_windows(pid: int) -> int:\n    # Step 1: Try to find the Python executable in memory\n    binary_path, base_address = find_loaded_module(\n        pid, name_contains=\"python\"\n    )\n\n    # Step 2: Fallback to shared pythonXY.dll if the executable is not\n    # found\n    if binary_path is None:\n        binary_path, base_address = find_loaded_module(\n            pid, name_contains=\"python3\"\n        )\n\n    # Step 3: Parse PE section headers to get the RVA of the PyRuntime\n    # section. The section name appears as \"PyRuntim\" due to the\n    # 8-character limit defined by the PE format (IMAGE_SIZEOF_SHORT_NAME).\n    section_rva = parse_pe_section_offset(binary_path, \"PyRuntim\")\n\n    # Step 4: Compute PyRuntime address in memory\n    return base_address + section_rva",
+    "previous": "def find_py_runtime_windows(pid: int) -> int:\n    # Steg 1: Försök hitta den körbara Python-modulen i minnet\n    binary_path, base_address = find_loaded_module(\n        pid, namn_innehåller=\"python\"\n    )\n\n    # Steg 2: Fallback till delad pythonXY.dll om den körbara filen inte\n    # hittas\n    om binary_path är None:\n        binary_path, base_address = find_loaded_module(\n            pid, namn_innehåller=\"python3\"\n        )\n\n    # Steg 3: Parsa PE-avsnittshuvuden för att få RVA för PyRuntime\n    # avsnittet. Avsnittets namn visas som \"PyRuntim\" på grund av den\n    # begränsningen på 8 tecken som definieras av PE-formatet (IMAGE_SIZEOF_SHORT_NAME).\n    section_rva = parse_pe_section_offset(binary_path, \"PyRuntim\")\n\n    # Steg 4: Beräkna PyRuntime-adressen i minnet\n    return bas_adress + sektion_rva",
+    "proposal": "def find_py_runtime_windows(pid: int) -> int:\n    # Step 1: Try to find the Python executable in memory\n    binary_path, base_address = find_loaded_module(\n        pid, name_contains=\"python\"\n    )\n\n    # Step 2: Fallback to shared pythonXY.dll if the executable is not\n    # found\n    if binary_path is None:\n        binary_path, base_address = find_loaded_module(\n            pid, name_contains=\"python3\"\n        )\n\n    # Step 3: Parse PE section headers to get the RVA of the PyRuntime\n    # section. The section name appears as \"PyRuntim\" due to the\n    # 8-character limit defined by the PE format (IMAGE_SIZEOF_SHORT_NAME).\n    section_rva = parse_pe_section_offset(binary_path, \"PyRuntim\")\n\n    # Step 4: Compute PyRuntime address in memory\n    return base_address + section_rva",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:360964da6bfe3a60784597c06c5428c0:l:sv",
+    "source": "On Windows, accessing another process's memory requires using the Windows API functions like ``CreateToolhelp32Snapshot()`` and ``Module32First()/Module32Next()`` to enumerate loaded modules. The ``OpenProcess()`` function provides a handle to access the target process's memory space, enabling memory operations through ``ReadProcessMemory()``.",
+    "previous": "I Windows kräver åtkomst till en annan process minne användning av Windows API-funktioner som ``CreateToolhelp32Snapshot()`` och ``Module32First()/Module32Next()`` för att räkna upp laddade moduler. Funktionen ``OpenProcess()`` tillhandahåller ett handtag för åtkomst till målprocessens minnesutrymme, vilket möjliggör minnesoperationer genom ``ReadProcessMemory()``.",
+    "proposal": "I Windows kräver åtkomst till en annan process minne användning av Windows API-funktioner som ``CreateToolhelp32Snapshot()`` och ``Module32First()/Module32Next()`` för att räkna upp laddade moduler. Funktionen ``OpenProcess()`` tillhandahåller ett handtag för åtkomst till målprocessens minnesutrymme, vilket möjliggör minnesoperationer genom ``ReadProcessMemory()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:09b246f3324796d822ae783593552d0b:l:sv",
+    "source": "The process memory can be examined by enumerating loaded modules to find the Python binary or DLL. When found, its PE headers need to be parsed to locate the ``PyRuntime`` structure.",
+    "previous": "Processminnet kan undersökas genom att räkna upp laddade moduler för att hitta Python-binärfilen eller DLL-filen. När den hittas måste dess PE-rubriker analyseras för att lokalisera strukturen ``PyRuntime``.",
+    "proposal": "Processminnet kan undersökas genom att räkna upp laddade moduler för att hitta Python-binärfilen eller DLL-filen. När den hittas måste dess PE-rubriker analyseras för att lokalisera strukturen ``PyRuntime``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:14b264796fc245180b513fe149d96a32:l:sv",
+    "source": "The PE format organizes code and data into sections. The ``PyRuntime`` structure lives in a section named \"PyRuntim\" (truncated from \"PyRuntime\" due to PE's 8-character name limit). The actual runtime address calculation involves finding the module's base address from the module entry, then locating our target section in the PE headers. The final address is computed by combining the base address with the section's virtual address from the PE section headers.",
+    "previous": "PE-formatet organiserar kod och data i sektioner. Strukturen ``PyRuntime`` finns i ett avsnitt som heter \"PyRuntim\" (avkortat från \"PyRuntime\" på grund av PE:s namnbegränsning på 8 tecken). Den faktiska beräkningen av runtime-adressen innebär att modulens basadress hittas från modulens post och sedan lokaliseras vårt målavsnitt i PE-huvudena. Den slutliga adressen beräknas genom att basadressen kombineras med avsnittets virtuella adress från PE-avsnittsrubrikerna.",
+    "proposal": "PE-formatet organiserar kod och data i sektioner. Strukturen ``PyRuntime`` finns i ett avsnitt som heter \"PyRuntim\" (avkortat från \"PyRuntime\" på grund av PE:s namnbegränsning på 8 tecken). Den faktiska beräkningen av adressen under körningen innebär att modulens basadress hittas från modulens post och sedan lokaliseras vårt målavsnitt i PE-huvudena. Den slutliga adressen beräknas genom att basadressen kombineras med avsnittets virtuella adress från PE-sektionshuvudena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:8fe9606f3f7b1d44d9bf0e7318462c5c:l:sv",
+    "source": "Note that accessing another process's memory on Windows typically requires appropriate privileges - either administrative access or the ``SeDebugPrivilege`` privilege granted to the debugging process.",
+    "previous": "Observera att åtkomst till en annan process minne i Windows vanligtvis kräver lämpliga behörigheter - antingen administrativ åtkomst eller behörigheten ``SeDebugPrivilege`` som ges till felsökningsprocessen.",
+    "proposal": "Observera att åtkomst till en annan process minne i Windows vanligtvis kräver lämpliga behörigheter - antingen administrativ åtkomst eller behörigheten ``SeDebugPrivilege`` som ges till felsökningsprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:f91d494c495b2cdb09e75ba974738bdd:l:sv",
+    "source": "Reading _Py_DebugOffsets",
+    "previous": "Läsa _Py_DebugOffsets",
+    "proposal": "Läsa _Py_DebugOffsets",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:3e1eca215958d3abfdb4833ca7171493:l:sv",
+    "source": "Once the address of the ``PyRuntime`` structure has been determined, the next step is to read the ``_Py_DebugOffsets`` structure located at the beginning of the ``PyRuntime`` block.",
+    "previous": "När adressen till strukturen ``PyRuntime`` har bestämts är nästa steg att läsa strukturen ``_Py_DebugOffsets`` som finns i början av blocket ``PyRuntime``.",
+    "proposal": "När adressen till strukturen ``PyRuntime`` har bestämts är nästa steg att läsa strukturen ``_Py_DebugOffsets`` som finns i början av blocket ``PyRuntime``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:fdcb5396411b2367d8c363564b69a03a:l:sv",
+    "source": "This structure provides version-specific field offsets that are needed to safely read interpreter and thread state memory. These offsets vary between CPython versions and must be checked before use to ensure they are compatible.",
+    "previous": "Denna struktur tillhandahåller versionsspecifika fältoffset som behövs för att säkert läsa tolk- och trådstatusminnet. Dessa offsets varierar mellan CPython-versioner och måste kontrolleras före användning för att säkerställa att de är kompatibla.",
+    "proposal": "Den här strukturen innehåller versionsspecifika förskjutningar till fält som behövs för att läsa tolkens och trådarnas tillstånd i minnet på ett säkert sätt. Förskjutningarna varierar mellan CPython-versioner och måste kontrolleras före användning så att de är kompatibla.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:70a97bad33fb167cbe60b51bf192d277:l:sv",
+    "source": "To read and check the debug offsets, follow these steps:",
+    "previous": "Gör så här för att läsa av och kontrollera debug-offseten:",
+    "proposal": "Gör så här för att läsa och kontrollera felsökningsförskjutningarna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:664adacedbda238baf1d6e037e3ffa9d:l:sv",
+    "source": "Read memory from the target process starting at the ``PyRuntime`` address, covering the same number of bytes as the ``_Py_DebugOffsets`` structure. This structure is located at the very start of the ``PyRuntime`` memory block. Its layout is defined in CPython’s internal headers and stays the same within a given minor version, but may change in major versions.",
+    "previous": "Läser minne från målprocessen med början på adressen ``PyRuntime``, som täcker samma antal byte som strukturen ``_Py_DebugOffsets``. Denna struktur är placerad i början av minnesblocket ``PyRuntime``. Dess layout definieras i CPythons interna huvuden och förblir densamma inom en viss mindre version, men kan ändras i större versioner.",
+    "proposal": "Läs lika många byte som strukturen ``_Py_DebugOffsets`` omfattar från målprocessens minne, med början på adressen ``PyRuntime``. Strukturen finns allra först i minnesblocket ``PyRuntime``. Dess layout definieras i CPythons interna huvudfiler och är oförändrad inom en viss underversion, men kan ändras mellan huvudversioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:dbd6167d0e5a89ff6fbadf361f0edebd:l:sv",
+    "source": "Check that the structure contains valid data:",
+    "previous": "Kontrollera att strukturen innehåller giltiga data:",
+    "proposal": "Kontrollera att strukturen innehåller giltiga data:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:1ec37220763d13779337d3f45e5b4812:l:sv",
+    "source": "The ``cookie`` field must match the expected debug marker.",
+    "previous": "Fältet ``cookie`` måste matcha den förväntade debug-markören.",
+    "proposal": "Fältet ``cookie`` måste matcha den förväntade debug-markören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:7d6b58d0e7555766e3ba3ce238ed593e:l:sv",
+    "source": "The ``version`` field must match the version of the Python interpreter used by the debugger.",
+    "previous": "Fältet ``version`` måste överensstämma med versionen av den Python-tolk som används av felsökaren.",
+    "proposal": "Fältet ``version`` måste överensstämma med versionen av den Python-tolk som används av felsökaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:5563ac0df20654265968baa94128a7cc:l:sv",
+    "source": "If either the debugger or the target process is using a pre-release version (for example, an alpha, beta, or release candidate), the versions must match exactly.",
+    "previous": "Om antingen felsökaren eller målprocessen använder en version före release (t.ex. en alfa-, beta- eller releasekandidat) måste versionerna stämma exakt överens.",
+    "proposal": "Om antingen felsökaren eller målprocessen använder en version före release (t.ex. en alfa-, beta- eller releasekandidat) måste versionerna stämma exakt överens.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:e4bab185d8e5b435e8e1ce0a0e31501a:l:sv",
+    "source": "The ``free_threaded`` field must have the same value in both the debugger and the target process.",
+    "previous": "Fältet ``free_threaded`` måste ha samma värde i både debuggern och målprocessen.",
+    "proposal": "Fältet ``free_threaded`` måste ha samma värde i både debuggern och målprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:0565e27351b02b38f2b74bc8bf71718c:l:sv",
+    "source": "If the structure is valid, the offsets it contains can be used to locate fields in memory. If any check fails, the debugger should stop the operation to avoid reading memory in the wrong format.",
+    "previous": "Om strukturen är giltig kan de offsets som den innehåller användas för att lokalisera fält i minnet. Om någon kontroll misslyckas bör felsökaren stoppa operationen för att undvika att minnet läses i fel format.",
+    "proposal": "Om strukturen är giltig kan de förskjutningar som den innehåller användas för att lokalisera fält i minnet. Om någon kontroll misslyckas bör felsökaren avbryta åtgärden för att undvika att minnet läses i fel format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:e0d3c8a9c14a1fc3b0da8476a69a4501:l:sv",
+    "source": "The following is an example implementation that reads and checks ``_Py_DebugOffsets``::",
+    "previous": "Följande är ett exempel på en implementation som läser och kontrollerar ``_Py_DebugOffsets``::",
+    "proposal": "Följande är ett exempel på en implementation som läser och kontrollerar ``_Py_DebugOffsets``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:d231067b95e9ae191a1f7b69eda6ca60:l:sv",
+    "source": "def read_debug_offsets(pid: int, py_runtime_addr: int) -> DebugOffsets:\n    # Step 1: Read memory from the target process at the PyRuntime address\n    data = read_process_memory(\n        pid, address=py_runtime_addr, size=DEBUG_OFFSETS_SIZE\n    )\n\n    # Step 2: Deserialize the raw bytes into a _Py_DebugOffsets structure\n    debug_offsets = parse_debug_offsets(data)\n\n    # Step 3: Validate the contents of the structure\n    if debug_offsets.cookie != EXPECTED_COOKIE:\n        raise RuntimeError(\"Invalid or missing debug cookie\")\n    if debug_offsets.version != LOCAL_PYTHON_VERSION:\n        raise RuntimeError(\n            \"Mismatch between caller and target Python versions\"\n        )\n    if debug_offsets.free_threaded != LOCAL_FREE_THREADED:\n        raise RuntimeError(\"Mismatch in free-threaded configuration\")\n\n    return debug_offsets",
+    "previous": "def read_debug_offsets(pid: int, py_runtime_addr: int) -> DebugOffsets:\n    # Steg 1: Läs minne från målprocessen på PyRuntime-adressen\n    data = read_process_memory(\n        pid, adress=py_runtime_addr, storlek=DEBUG_OFFSETS_SIZE\n    )\n\n    # Steg 2: Deserialisera de råa bytena till en _Py_DebugOffsets-struktur\n    debug_offsets = parse_debug_offsets(data)\n\n    # Steg 3: Validera innehållet i strukturen\n    if debug_offsets.cookie != EXPECTED_COOKIE:\n        raise RuntimeError(\"Ogiltig eller saknad debug-cookie\")\n    if debug_offsets.version != LOCAL_PYTHON_VERSION:\n        raise RuntimeError(\n            \"Skillnad mellan anroparens och målets Python-versioner\"\n        )\n    if debug_offsets.free_threaded != LOCAL_FREE_THREADED:\n        raise RuntimeError(\"Fel i konfigurationen för fri trådning\")\n\n    returnera debug_offsets",
+    "proposal": "def read_debug_offsets(pid: int, py_runtime_addr: int) -> DebugOffsets:\n    # Step 1: Read memory from the target process at the PyRuntime address\n    data = read_process_memory(\n        pid, address=py_runtime_addr, size=DEBUG_OFFSETS_SIZE\n    )\n\n    # Step 2: Deserialize the raw bytes into a _Py_DebugOffsets structure\n    debug_offsets = parse_debug_offsets(data)\n\n    # Step 3: Validate the contents of the structure\n    if debug_offsets.cookie != EXPECTED_COOKIE:\n        raise RuntimeError(\"Invalid or missing debug cookie\")\n    if debug_offsets.version != LOCAL_PYTHON_VERSION:\n        raise RuntimeError(\n            \"Mismatch between caller and target Python versions\"\n        )\n    if debug_offsets.free_threaded != LOCAL_FREE_THREADED:\n        raise RuntimeError(\"Mismatch in free-threaded configuration\")\n\n    return debug_offsets",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:c9ce8547e452bce55dee28b3ccebaaa1:l:sv",
+    "source": "**Process suspension recommended**",
+    "previous": "**Processavstängning rekommenderas**",
+    "proposal": "**Paus av processen rekommenderas**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:df8c79999689c758e722424aa2f5623d:l:sv",
+    "source": "To avoid race conditions and ensure memory consistency, it is strongly recommended that the target process be suspended before performing any operations that read or write internal interpreter state. The Python runtime may concurrently mutate interpreter data structures—such as creating or destroying threads—during normal execution. This can result in invalid memory reads or writes.",
+    "previous": "För att undvika tävlingsförhållanden och säkerställa minneskonsistens rekommenderas starkt att målprocessen avbryts innan några operationer utförs som läser eller skriver internt tolktillstånd. Pythons runtime kan samtidigt mutera tolkens datastrukturer, t.ex. genom att skapa eller förstöra trådar, under normal exekvering. Detta kan resultera i ogiltiga minnesläsningar eller -skrivningar.",
+    "proposal": "För att undvika tävlingsförhållanden och säkerställa minneskonsistens rekommenderas starkt att målprocessen pausas innan några operationer utförs som läser eller skriver internt tolktillstånd. Python-tolken kan samtidigt ändra tolkens datastrukturer, t.ex. genom att skapa eller förstöra trådar, under normal exekvering. Detta kan resultera i ogiltiga minnesläsningar eller -skrivningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:3e8c4e5a68646a069a364546696ab1d1:l:sv",
+    "source": "A debugger may suspend execution by attaching to the process with ``ptrace`` or by sending a ``SIGSTOP`` signal. Execution should only be resumed after debugger-side memory operations are complete.",
+    "previous": "En felsökare kan avbryta körningen genom att ansluta till processen med ``ptrace`` eller genom att skicka en ``SIGSTOP``\\-signal. Exekveringen bör endast återupptas efter att minnesoperationer på debuggersidan har slutförts.",
+    "proposal": "En felsökare kan avbryta körningen genom att ansluta till processen med ``ptrace`` eller genom att skicka en ``SIGSTOP``\\-signal. Exekveringen bör endast återupptas efter att minnesoperationer på debuggersidan har slutförts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:99a47227366521893253415f71e25005:l:sv",
+    "source": "Some tools, such as profilers or sampling-based debuggers, may operate on a running process without suspension. In such cases, tools must be explicitly designed to handle partially updated or inconsistent memory. For most debugger implementations, suspending the process remains the safest and most robust approach.",
+    "previous": "Vissa verktyg, t.ex. profilerare eller samplingsbaserade debuggar, kan arbeta med en process som körs utan avbrott. I sådana fall måste verktygen uttryckligen utformas för att hantera delvis uppdaterade eller inkonsekventa minnen. För de flesta implementeringar av felsökare är det säkraste och mest robusta tillvägagångssättet att avbryta processen.",
+    "proposal": "Vissa verktyg, t.ex. profilerare eller samplingsbaserade felsökare, kan arbeta med en process som körs utan avbrott. I sådana fall måste verktygen uttryckligen utformas för att hantera delvis uppdaterade eller inkonsekventa minnesdata. För de flesta implementeringar av felsökare är det säkraste och mest robusta tillvägagångssättet att pausa processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:a7a65d1b581d1f004501bf05661531a0:l:sv",
+    "source": "Locating the interpreter and thread state",
+    "previous": "Lokalisering av tolk och trådstatus",
+    "proposal": "Lokalisering av tolk och trådstatus",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:ace74f6636843e211b14662c6dee9f3c:l:sv",
+    "source": "Before code can be injected and executed in a remote Python process, the debugger must choose a thread in which to schedule execution. This is necessary because the control fields used to perform remote code injection are located in the ``_PyRemoteDebuggerSupport`` structure, which is embedded in a ``PyThreadState`` object. These fields are modified by the debugger to request execution of injected scripts.",
+    "previous": "Innan kod kan injiceras och exekveras i en Python-process på distans måste debuggern välja en tråd där exekveringen ska schemaläggas. Detta är nödvändigt eftersom de kontrollfält som används för att utföra fjärrkodinjektion finns i strukturen ``_PyRemoteDebuggerSupport``, som är inbäddad i ett ``PyThreadState``\\ -objekt. Dessa fält modifieras av felsökaren för att begära exekvering av injicerade skript.",
+    "proposal": "Innan kod kan injiceras och exekveras i en Python-process på distans måste felsökaren välja en tråd där exekveringen ska schemaläggas. Detta är nödvändigt eftersom de kontrollfält som används för att utföra fjärrkodinjektion finns i strukturen ``_PyRemoteDebuggerSupport``, som är inbäddad i ett ``PyThreadState``-objekt. Dessa fält modifieras av felsökaren för att begära exekvering av injicerade skript.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:c166282b5aac4cc40fb0b7833dd4c5ba:l:sv",
+    "source": "The ``PyThreadState`` structure represents a thread running inside a Python interpreter.  It maintains the thread’s evaluation context and contains the fields required for debugger coordination.  Locating a valid ``PyThreadState`` is therefore a key prerequisite for triggering execution remotely.",
+    "previous": "Strukturen ``PyThreadState`` representerar en tråd som körs i en Python-tolk.  Den upprätthåller trådens utvärderingskontext och innehåller de fält som krävs för debugger-samordning.  Att hitta en giltig ``PyThreadState`` är därför en viktig förutsättning för att kunna trigga exekvering på distans.",
+    "proposal": "Strukturen ``PyThreadState`` representerar en tråd som körs i en Python-tolk.  Den upprätthåller trådens utvärderingskontext och innehåller de fält som krävs för samordning med felsökaren.  Att hitta en giltig ``PyThreadState`` är därför en viktig förutsättning för att kunna utlösa exekvering på distans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:11c0ffad1738112e2978debb6b025e1a:l:sv",
+    "source": "A thread is typically selected based on its role or ID. In most cases, the main thread is used, but some tools may target a specific thread by its native thread ID. Once the target thread is chosen, the debugger must locate both the interpreter and the associated thread state structures in memory.",
+    "previous": "En tråd väljs vanligtvis baserat på dess roll eller ID. I de flesta fall används huvudtråden, men vissa verktyg kan rikta in sig på en specifik tråd genom dess ursprungliga tråd-ID. När måltråden har valts måste felsökaren lokalisera både tolken och de tillhörande trådtillståndsstrukturerna i minnet.",
+    "proposal": "En tråd väljs vanligtvis baserat på dess roll eller ID. I de flesta fall används huvudtråden, men vissa verktyg kan rikta in sig på en specifik tråd genom dess inhemska tråd-ID. När måltråden har valts måste felsökaren lokalisera både tolken och de tillhörande trådtillståndsstrukturerna i minnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:ab43592690daa313bb40b3703011dfb9:l:sv",
+    "source": "The relevant internal structures are defined as follows:",
+    "previous": "De relevanta interna strukturerna definieras enligt följande:",
+    "proposal": "De relevanta interna strukturerna definieras enligt följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:f7bb829d8b95a1b9968f3b6c2c4b370d:l:sv",
+    "source": "``PyInterpreterState`` represents an isolated Python interpreter instance. Each interpreter maintains its own set of imported modules, built-in state, and thread state list. Although most Python applications use a single interpreter, CPython supports multiple interpreters in the same process.",
+    "previous": "``PyInterpreterState`` representerar en isolerad Python-tolkinstans. Varje tolk har sin egen uppsättning av importerade moduler, inbyggt tillstånd och trådtillståndslista. Även om de flesta Python-applikationer använder en enda tolk, stöder CPython flera tolkar i samma process.",
+    "proposal": "``PyInterpreterState`` representerar en isolerad Python-tolkinstans. Varje tolk har sin egen uppsättning av importerade moduler, inbyggt tillstånd och trådtillståndslista. Även om de flesta Python-applikationer använder en enda tolk, stöder CPython flera tolkar i samma process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:59b1cceda07888804f761ef3eb1e0664:l:sv",
+    "source": "``PyThreadState`` represents a thread running within an interpreter. It contains execution state and the control fields used by the debugger.",
+    "previous": "``PyThreadState`` representerar en tråd som körs i en tolk. Den innehåller exekveringsstatus och de kontrollfält som används av debuggern.",
+    "proposal": "``PyThreadState`` representerar en tråd som körs i en tolk. Den innehåller exekveringsstatus och de kontrollfält som används av debuggern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:0c6f6cc2f3f9c5bd2425279714b37ccf:l:sv",
+    "source": "To locate a thread:",
+    "previous": "För att hitta en tråd:",
+    "proposal": "För att hitta en tråd:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:e5a6584683b4868494c8f44797c9b048:l:sv",
+    "source": "Use the offset ``runtime_state.interpreters_head`` to obtain the address of the first interpreter in the ``PyRuntime`` structure. This is the entry point to the linked list of active interpreters.",
+    "previous": "Använd offset ``runtime_state.interpreters_head`` för att få adressen till den första tolken i ``PyRuntime``\\-strukturen. Detta är ingångspunkten till den länkade listan över aktiva tolkar.",
+    "proposal": "Använd förskjutningen ``runtime_state.interpreters_head`` för att få adressen till den första tolken i strukturen ``PyRuntime``. Detta är ingångspunkten till den länkade listan över aktiva tolkar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--remote_debugging:s:b92cff3ae8a488854435e0cd7ceb5d2b:l:sv",
+    "source": "Use the offset ``interpreter_state.threads_main`` to access the main thread state associated with the selected interpreter. This is typically the most reliable thread to target.",
+    "previous": "Använd offset ``interpreter_state.threads_main`` för att komma åt huvudtrådstillståndet som är associerat med den valda tolken. Detta är vanligtvis den mest tillförlitliga tråden att rikta in sig på.",
+    "proposal": "Använd förskjutningen ``interpreter_state.threads_main`` för att komma åt huvudtrådstillståndet som är som hör till den valda tolken. Detta är vanligtvis den mest tillförlitliga tråden som mål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
