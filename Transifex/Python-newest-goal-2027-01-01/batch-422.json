@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:124f223c5c25a3b2340bdc160a634370:l:sv",
+    "source": "How can I embed Python into a Windows application?",
+    "previous": "Hur kan jag bädda in Python i en Windows-applikation?",
+    "proposal": "Hur kan jag bädda in Python i en Windows-applikation?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:9078b5055c716e4dd25c2fe384c9858c:l:sv",
+    "source": "Embedding the Python interpreter in a Windows app can be summarized as follows:",
+    "previous": "Att bädda in Python-tolken i en Windows-app kan sammanfattas på följande sätt:",
+    "proposal": "Att bädda in Python-tolken i en Windows-app kan sammanfattas på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:a446f8b65a36abf3ee8fb82c5ded0e15:l:sv",
+    "source": "Do **not** build Python into your .exe file directly.  On Windows, Python must be a DLL to handle importing modules that are themselves DLL's.  (This is the first key undocumented fact.)  Instead, link to :file:`python{NN}.dll`; it is typically installed in ``C:\\Windows\\System``.  *NN* is the Python version, a number such as \"33\" for Python 3.3.",
+    "previous": "Bygg **inte** in Python direkt i din .exe-fil.  På Windows måste Python vara en DLL för att hantera import av moduler som själva är DLL:er.  (Detta är det första viktiga odokumenterade faktumet.) Länka istället till :file:`python{NN}.dll`; den installeras vanligtvis i ``C:\\Windows\\System``.  *NN* är Python-versionen, en siffra som \"33\" för Python 3.3.",
+    "proposal": "Bygg **inte** in Python direkt i din .exe-fil.  På Windows måste Python vara en DLL för att hantera import av moduler som själva är DLL:er.  (Detta är det första viktiga odokumenterade faktumet.) Länka istället till :file:`python{NN}.dll`; den installeras vanligtvis i ``C:\\Windows\\System``.  *NN* är Python-versionen, en siffra som \"33\" för Python 3.3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:a6e6d1971fc55b6fc606b7fe20bb4aa5:l:sv",
+    "source": "You can link to Python in two different ways.  Load-time linking means linking against :file:`python{NN}.lib`, while run-time linking means linking against :file:`python{NN}.dll`.  (General note: :file:`python{NN}.lib` is the so-called \"import lib\" corresponding to :file:`python{NN}.dll`.  It merely defines symbols for the linker.)",
+    "previous": "Du kan länka till Python på två olika sätt.  Laddningstidslänkning innebär länkning mot :file:`python{NN}.lib`, medan körtidslänkning innebär länkning mot :file:`python{NN}.dll`.  (Allmän anmärkning: :file:`python{NN}.lib` är den så kallade \"import lib\" som motsvarar :file:`python{NN}.dll`.  Det definierar bara symboler för länkaren)",
+    "proposal": "Du kan länka till Python på två olika sätt.  Laddningstidslänkning innebär länkning mot :file:`python{NN}.lib`, medan körtidslänkning innebär länkning mot :file:`python{NN}.dll`.  (Allmän anmärkning: :file:`python{NN}.lib` är den så kallade \"import lib\" som motsvarar :file:`python{NN}.dll`.  Det definierar bara symboler för länkaren)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:67965db4b628d4aae4be065faf8de5d1:l:sv",
+    "source": "Run-time linking greatly simplifies link options; everything happens at run time.  Your code must load :file:`python{NN}.dll` using the Windows ``LoadLibraryEx()`` routine.  The code must also use access routines and data in :file:`python{NN}.dll` (that is, Python's C API's) using pointers obtained by the Windows ``GetProcAddress()`` routine.  Macros can make using these pointers transparent to any C code that calls routines in Python's C API.",
+    "previous": "Körtidslänkning förenklar länkalternativen avsevärt; allt sker vid körning.  Din kod måste ladda :file:`python{NN}.dll` med Windows-rutinen ``LoadLibraryEx()``.  Koden måste också använda åtkomstrutiner och data i :file:`python{NN}.dll` (det vill säga Pythons C API:er) med hjälp av pekare som erhålls med Windows-rutinen ``GetProcAddress()``.  Makron kan göra användningen av dessa pekare transparent för all C-kod som anropar rutiner i Pythons C API.",
+    "proposal": "Körtidslänkning förenklar länkalternativen avsevärt; allt sker vid körning.  Din kod måste ladda :file:`python{NN}.dll` med Windows-rutinen ``LoadLibraryEx()``.  Koden måste också använda åtkomstrutiner och data i :file:`python{NN}.dll` (det vill säga Pythons C API:er) med hjälp av pekare som erhålls med Windows-rutinen ``GetProcAddress()``.  Makron kan göra användningen av dessa pekare transparent för all C-kod som anropar rutiner i Pythons C API.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:609049add8522be7e06e57b92c27b23c:l:sv",
+    "source": "If you use SWIG, it is easy to create a Python \"extension module\" that will make the app's data and methods available to Python.  SWIG will handle just about all the grungy details for you.  The result is C code that you link *into* your .exe file (!)  You do **not** have to create a DLL file, and this also simplifies linking.",
+    "previous": "Om du använder SWIG är det enkelt att skapa en Python \"extension module\" som gör appens data och metoder tillgängliga för Python.  SWIG kommer att hantera nästan alla de smutsiga detaljerna åt dig.  Resultatet är C-kod som du länkar *till* din .exe-fil (!) Du behöver **inte** skapa en DLL-fil, och detta förenklar också länkningen.",
+    "proposal": "Om du använder SWIG är det enkelt att skapa en Python-”tilläggsmodul” som gör programmets data och metoder tillgängliga för Python. SWIG sköter nästan alla besvärliga detaljer åt dig. Resultatet är C-kod som du länkar *in i* din .exe-fil (!) Du behöver **inte** skapa en DLL-fil, vilket också förenklar länkningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:0e317815f9984b8751d8b2f4c73d3d98:l:sv",
+    "source": "SWIG will create an init function (a C function) whose name depends on the name of the extension module.  For example, if the name of the module is leo, the init function will be called initleo().  If you use SWIG shadow classes, as you should, the init function will be called initleoc().  This initializes a mostly hidden helper class used by the shadow class.",
+    "previous": "SWIG kommer att skapa en init-funktion (en C-funktion) vars namn beror på namnet på tilläggsmodulen.  Om modulens namn t.ex. är leo, kommer init-funktionen att heta initleo().  Om du använder SWIG:s skuggklasser, vilket du bör göra, kommer init-funktionen att heta initleoc().  Detta initialiserar en mestadels dold hjälpklass som används av skuggklassen.",
+    "proposal": "SWIG kommer att skapa en init-funktion (en C-funktion) vars namn beror på namnet på tilläggsmodulen.  Om modulens namn t.ex. är leo, kommer init-funktionen att heta initleo().  Om du använder SWIG:s skuggklasser, vilket du bör göra, kommer init-funktionen att heta initleoc().  Detta initialiserar en mestadels dold hjälpklass som används av skuggklassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:1d7cbe8a843ddb35337a20cb4e98d487:l:sv",
+    "source": "The reason you can link the C code in step 2 into your .exe file is that calling the initialization function is equivalent to importing the module into Python! (This is the second key undocumented fact.)",
+    "previous": "Anledningen till att du kan länka C-koden i steg 2 till din .exe-fil är att anrop av initialiseringsfunktionen motsvarar import av modulen till Python! (Detta är det andra viktiga odokumenterade faktumet.)",
+    "proposal": "Anledningen till att du kan länka C-koden i steg 2 till din .exe-fil är att anrop av initialiseringsfunktionen motsvarar import av modulen till Python! (Detta är det andra viktiga odokumenterade faktumet.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:cb7c270ab5c92a442f918a7ee7d78e30:l:sv",
+    "source": "In short, you can use the following code to initialize the Python interpreter with your extension module.",
+    "previous": "Kort sagt kan du använda följande kod för att initiera Python-tolken med din tilläggsmodul.",
+    "proposal": "Kort sagt kan du använda följande kod för att initiera Python-tolken med din tilläggsmodul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:cbb76df2ae908f211f82263b5890eb50:l:sv",
+    "source": "#include <Python.h>\n...\nPy_Initialize();  // Initialize Python.\ninitmyAppc();  // Initialize (import) the helper class.\nPyRun_SimpleString(\"import myApp\");  // Import the shadow class.",
+    "previous": "#include <Python.h> #include <Python.h\n...\nPy_Initialize(); // Initialisera Python.\ninitmyAppc(); // Initialisera (importera) hjälpklassen.\nPyRun_SimpleString(\"import myApp\"); // Importera skuggklassen.",
+    "proposal": "#include <Python.h>\n...\nPy_Initialize();  // Initialize Python.\ninitmyAppc();  // Initialize (import) the helper class.\nPyRun_SimpleString(\"import myApp\");  // Import the shadow class.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:36630dcd6e7c19c449b386ee20f21d11:l:sv",
+    "source": "There are two problems with Python's C API which will become apparent if you use a compiler other than MSVC, the compiler used to build pythonNN.dll.",
+    "previous": "Det finns två problem med Pythons C API som blir uppenbara om du använder en annan kompilator än MSVC, den kompilator som användes för att bygga pythonNN.dll.",
+    "proposal": "Det finns två problem med Pythons C API som blir uppenbara om du använder en annan kompilator än MSVC, den kompilator som användes för att bygga pythonNN.dll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:c83f575836a0eac18a17de8f0464b179:l:sv",
+    "source": "Problem 1: The so-called \"Very High Level\" functions that take ``FILE *`` arguments will not work in a multi-compiler environment because each compiler's notion of a ``struct FILE`` will be different.  From an implementation standpoint these are very low level functions.",
+    "previous": "Problem 1: De s.k. \"Very High Level\"-funktionerna som tar ``FILE *``-argument kommer inte att fungera i en miljö med flera kompilatorer eftersom varje kompilator har olika uppfattning om ``struct FILE``.  Ur implementeringssynpunkt är dessa funktioner på mycket låg nivå.",
+    "proposal": "Problem 1: De s.k. \"Very High Level\"-funktionerna som tar ``FILE *``-argument kommer inte att fungera i en miljö med flera kompilatorer eftersom varje kompilator har olika uppfattning om ``struct FILE``.  Ur implementeringssynpunkt är dessa funktioner på mycket låg nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:e6d32f85b54309ef69e1d48d97e1830e:l:sv",
+    "source": "Problem 2: SWIG generates the following code when generating wrappers to void functions:",
+    "previous": "Problem 2: SWIG genererar följande kod när man genererar omslag till void-funktioner:",
+    "proposal": "Problem 2: SWIG genererar följande kod när man genererar omslag till void-funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:fffbfd30173b4eef37bf98a34ed3f62c:l:sv",
+    "source": "Alas, Py_None is a macro that expands to a reference to a complex data structure called _Py_NoneStruct inside pythonNN.dll.  Again, this code will fail in a mult-compiler environment.  Replace such code by:",
+    "previous": "Tyvärr är Py_None ett makro som expanderar till en referens till en komplex datastruktur som heter _Py_NoneStruct i pythonNN.dll.  Återigen kommer den här koden att misslyckas i en miljö med flera kompilatorer.  Ersätt sådan kod med:",
+    "proposal": "Tyvärr är Py_None ett makro som expanderar till en referens till en komplex datastruktur som heter _Py_NoneStruct i pythonNN.dll.  Återigen kommer den här koden att misslyckas i en miljö med flera kompilatorer.  Ersätt sådan kod med:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:202bcf12b8d090a5dd96e3ad0837b460:l:sv",
+    "source": "It may be possible to use SWIG's ``%typemap`` command to make the change automatically, though I have not been able to get this to work (I'm a complete SWIG newbie).",
+    "previous": "Det kan vara möjligt att använda SWIGs ``%typemap``-kommando för att göra ändringen automatiskt, men jag har inte lyckats få det att fungera (jag är en fullständig SWIG-nybörjare).",
+    "proposal": "Det kan vara möjligt att använda SWIGs ``%typemap``-kommando för att göra ändringen automatiskt, men jag har inte lyckats få det att fungera (jag är en fullständig SWIG-nybörjare).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:26b46fda4d7a841cf1a0a516962352d6:l:sv",
+    "source": "Using a Python shell script to put up a Python interpreter window from inside your Windows app is not a good idea; the resulting window will be independent of your app's windowing system.  Rather, you (or the wxPythonWindow class) should create a \"native\" interpreter window.  It is easy to connect that window to the Python interpreter.  You can redirect Python's i/o to _any_ object that supports read and write, so all you need is a Python object (defined in your extension module) that contains read() and write() methods.",
+    "previous": "Det är ingen bra idé att använda ett Python-skalskript för att skapa ett Python-tolkningsfönster inifrån Windows-appen; det resulterande fönstret kommer att vara oberoende av appens fönstersystem.  Istället bör du (eller wxPythonWindow-klassen) skapa ett \"inbyggt\" tolkningsfönster.  Det är lätt att ansluta det fönstret till Python-tolken.  Du kan omdirigera Pythons i/o till _valfritt_ objekt som stöder läsning och skrivning, så allt du behöver är ett Python-objekt (definierat i din tilläggsmodul) som innehåller read()- och write()-metoder.",
+    "proposal": "Det är ingen bra idé att använda ett Python-skalskript för att öppna ett Python-tolkfönster inifrån ditt Windows-program. Fönstret blir då oberoende av programmets fönstersystem. Du (eller klassen wxPythonWindow) bör i stället skapa ett ”inbyggt” tolkfönster. Det är lätt att ansluta fönstret till Python-tolken. Du kan omdirigera Pythons I/O till *vilket* objekt som helst som stöder läsning och skrivning. Allt du behöver är alltså ett Python-objekt, definierat i din tilläggsmodul, med metoderna read() och write().",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:292689b3e60e2288fa81c4a691e2dbd3:l:sv",
+    "source": "How do I keep editors from inserting tabs into my Python source?",
+    "previous": "Hur hindrar jag redaktörer från att infoga tabbar i min Python-källa?",
+    "proposal": "Hur hindrar jag textredigerare från att infoga tabulatortecken i min Python-källkod?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:7e65136ad07dffc30909792530d6d33e:l:sv",
+    "source": "The FAQ does not recommend using tabs, and the Python style guide, :pep:`8`, recommends 4 spaces for distributed Python code; this is also the Emacs python-mode default.",
+    "previous": "FAQ rekommenderar inte att tabbar används och Python Style Guide, :pep:`8`, rekommenderar 4 mellanslag för distribuerad Python-kod; detta är också Emacs python-mode standard.",
+    "proposal": "FAQ rekommenderar inte att tabbar används och Python Style Guide, :pep:`8`, rekommenderar 4 mellanslag för distribuerad Python-kod; detta är också Emacs python-mode standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:e148e3656fd0caa5d0c4c1c516aa80dd:l:sv",
+    "source": "Under any editor, mixing tabs and spaces is a bad idea.  MSVC is no different in this respect, and is easily configured to use spaces: Take :menuselection:`Tools --> Options --> Tabs`, and for file type \"Default\" set \"Tab size\" and \"Indent size\" to 4, and select the \"Insert spaces\" radio button.",
+    "previous": "I alla editorer är det en dålig idé att blanda tabbar och mellanslag.  MSVC är inte annorlunda i detta avseende och är lätt att konfigurera för att använda mellanslag: Ta :menuselection:` `Tools --> Options --> Tabs`, och för filtypen \"Default\" ställ in \"Tab size\" och \"Indent size\" till 4, och välj alternativknappen \"Insert spaces\".",
+    "proposal": "I alla textredigerare är det en dålig idé att blanda tabulatortecken och mellanslag. MSVC kan enkelt konfigureras att använda mellanslag. Gå till :menuselection:`Tools --> Options --> Tabs`, ange 4 för ”Tab size” och ”Indent size” för filtypen ”Default” och välj alternativknappen ”Insert spaces”.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--windows:s:a5aad18e5120c7a03ae4785a23d18993:l:sv",
+    "source": "Python raises :exc:`IndentationError` or :exc:`TabError` if mixed tabs and spaces are causing problems in leading whitespace. You may also run the :mod:`tabnanny` module to check a directory tree in batch mode.",
+    "previous": "Python ger :exc:`IndentationError` eller :exc:`TabError` om blandade tabbar och mellanslag orsakar problem med att leda blanksteg. Du kan också köra modulen :mod:`tabnanny` för att kontrollera ett katalogträd i batch-läge.",
+    "proposal": "Python ger :exc:`IndentationError` eller :exc:`TabError` om blandade tabulatortecken och mellanslag orsakar problem med inledande blanktecken. Du kan också köra modulen :mod:`tabnanny` för att kontrollera ett katalogträd i batchläge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
