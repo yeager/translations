@@ -1,0 +1,238 @@
+
+📁 live.po
+  ℹ️ Line 539: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "  po4a-gettextize --format man --master foo.1 --localized foo.de.1 --po de.po..."
+  ⚠️ Line 605: [duplicate-words] Duplicate word: 'pot'
+     Context: "  ├── man/
+  │   ├── foo.1        <- Den ursprungl..."
+  ℹ️ Line 639: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "        po4a --verbose po4a.cfg..."
+  ⚠️ Line 679: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "Minimal threshold for translation percentage to keep (i.e. write) the resulting file (default: 80). I.e. by default, files have to be translated at least at 80% to be written on disk...."
+  ⚠️ Line 1617: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "There is two types of options: I<po4a options> are default values to the po4a command line options while I<format options> are used to change the behavior of the format parsers. As a I<po4a options>, you could for example specify in your configuration file that the default value of the B<--keep> command line parameter is 50% instead of 80%. I<Format options> are documented on the specific page of each parsing module, e.g. L<Locale::Po4a::Xml(3pm)>. You could for example pass B<nostrip> to the XML parser to not strip the spaces around the extracted strings...."
+  ⚠️ Line 1638: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "You can pass these options for a specific master file, or even for a specific translation of that file, using C<opt:> and C<opt_XX:> for the C<XX> language.  In the following example, the B<nostrip> option is passed to the XML parser (for all languages), while the threshold will be reduced to 0% for the French translation (that is thus always kept)...."
+  ⚠️ Line 2127: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "Copyright 2002-2023 by SPI, inc...."
+  ⚠️ Line 2947: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "Minimal threshold for translation percentage to keep (i.e. write) the resulting file (default: 80). I.e. by default, files have to be translated at least at 80% to get written...."
+  ⚠️ Line 3217: [inconsistent-punctuation] Terminal punctuation differs (source '??', translation '?')
+     Context: "or something else, depending on your project's bui..."
+  ℹ️ Line 3232: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "  cp myfile.pot myfile.pot.orig..."
+  ℹ️ Line 3243: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "  mkdir po_fridge; cp *.po po_fridge..."
+  ℹ️ Line 3282: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "  cp po_fridge/*.po ...."
+  ℹ️ Line 3297: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "  msguntypot -o myfile.pot.orig -n myfile.pot *.po..."
+  ℹ️ Line 3308: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "  rm -rf myfile.pot.orig po_fridge..."
+  ⚠️ Line 3935: [forbidden-term] Use 'insticksmodul' instead of the English word 'plugin'
+     Context: "The format used for Vim help files (and some third-party plugin documentation).  Support for this format in po4a is still in its infancy.  If you find anything, please file a bug report or feature request...."
+  ❌ Line 4078: [python-format] Placeholder mismatch (python): source has [(('manual editing', '', ''), 1), (('translation', '', ''), 2), (('update of master.doc', '', ''), 1)], translation has [(('manuell redigering', '', ''), 1), (('uppdatering av master.doc', '', ''), 1), (('översättning', '', ''), 2)]
+     Context: "                                   master.doc
+                                       |
+                                       V
+     +<-----<----+<-----<-----<--------+------->-------->-------+
+     :           |                     |                        :
+{translation}    |          {update of master.doc}              :
+     :           |                     |                        :
+   XX.doc        |                     V                        V
+ (optional)      |                 master.doc ->-------->------>+
+     :           |                   (new)                      |
+     V           V                     |                        |
+  [po4a-gettextize]   doc.XX.po -->+   |                        |
+          |            (old)       |   |                        |
+          |              ^         V   V                        |
+          |              |   [po4a updates po]                  |
+          V              |           |                          V
+   translation.pot       ^           V                          |
+          |              |        doc.XX.po                     |
+          |              |         (fuzzy)                      |
+    {translation}        |           |                          |
+          |              ^           V                          V
+          |              |     {manual editing}                 |
+          |              |           |                          |
+          V              |           V                          V
+      doc.XX.po --->---->+<---<-- doc.XX.po    addendum     master.doc
+      (initial)                 (up-to-date)  (optional)   (up-to-date)
+          :                          |            |             |
+          :                          V            |             |
+          +----->----->----->------> +            |             |
+                                     |            |             |
+                                     V            V             V
+                                     +------>-----+------<------+
+                                                  |
+                                                  V
+                                     [po4a updates translations]
+                                                  |
+                                                  V
+                                                XX.doc
+                                             (up-to-date)..."
+  ⚠️ Line 4078: [space-before-punctuation] Remove the space before Swedish punctuation
+     Context: "                                   master.doc
+                                       |
+                                       V
+     +<-----<----+<-----<-----<--------+------->-------->-------+
+     :           |                     |                        :
+{translation}    |          {update of master.doc}              :
+     :           |                     |                        :
+   XX.doc        |                     V                        V
+ (optional)      |                 master.doc ->-------->------>+
+     :           |                   (new)                      |
+     V           V                     |                        |
+  [po4a-gettextize]   doc.XX.po -->+   |                        |
+          |            (old)       |   |                        |
+          |              ^         V   V                        |
+          |              |   [po4a updates po]                  |
+          V              |           |                          V
+   translation.pot       ^           V                          |
+          |              |        doc.XX.po                     |
+          |              |         (fuzzy)                      |
+    {translation}        |           |                          |
+          |              ^           V                          V
+          |              |     {manual editing}                 |
+          |              |           |                          |
+          V              |           V                          V
+      doc.XX.po --->---->+<---<-- doc.XX.po    addendum     master.doc
+      (initial)                 (up-to-date)  (optional)   (up-to-date)
+          :                          |            |             |
+          :                          V            |             |
+          +----->----->----->------> +            |             |
+                                     |            |             |
+                                     V            V             V
+                                     +------>-----+------<------+
+                                                  |
+                                                  V
+                                     [po4a updates translations]
+                                                  |
+                                                  V
+                                                XX.doc
+                                             (up-to-date)..."
+  ℹ️ Line 4379: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: " PO4A-HEADER: mode=eof..."
+  ℹ️ Line 4718: [currency-localization] Currency format may need localization
+     Context: "Then, the following addendum will ensure that a se..."
+  ℹ️ Line 4730: [currency-localization] Currency format may need localization
+     Context: " |PO4A-HEADER:mode=after;position=AUTEUR;beginboun..."
+  ℹ️ Line 4783: [currency-localization] Currency format may need localization
+     Context: " PO4A-HEADER:mode=before;position=^=head1 AUTEUR..."
+  ⚠️ Line 5964: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2005-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+ Copyright © 2012 Denis BARBIER <barbier@linuxfr.org>.
+ Copyright © 2017 Martin Quinson <mquinson#debian.org>...."
+  ℹ️ Line 6119: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "Copyright © 2002-2005, 2014, 2017 SPI, Inc...."
+  ⚠️ Line 6119: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "Copyright © 2002-2005, 2014, 2017 SPI, Inc...."
+  ℹ️ Line 6161: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "    use Locale::Po4a::Text;..."
+  ℹ️ Line 6303: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "Copyright © 2005 SPI, Inc...."
+  ⚠️ Line 6491: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2004 Jordi Vilalta  <jvprat@gmail.com>
+ Copyright © 2007-2009 Nicolas François <nicolas.francois@centraliens.net>..."
+  ⚠️ Line 6653: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "Copyright © 2004-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>...."
+  ℹ️ Line 6702: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "Copyright © 2006 BitDefender..."
+  ℹ️ Line 6749: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "Copyright © 2002 SPI, Inc...."
+  ℹ️ Line 7482: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: " .IR_untranslated \-q ", " \-\-quiet..."
+  ⚠️ Line 7597: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "10% of the remaining pages are rejected with an error (e.g. a groff macro is not supported)...."
+  ⚠️ Line 7606: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "Then, less than 1% of the pages are accepted silently by po4a, but with significant issues (i.e. missing words, or new words inserted)..."
+  ⚠️ Line 7615: [percent-spacing] Insert a space before the percent sign in Swedish
+     Context: "The other pages are usually handled without differences more important than spacing differences or line rewrapped (font issues in less than 10% of the processed pages)...."
+  ℹ️ Line 7635: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "Copyright © 2002-2008 SPI, Inc...."
+  ⚠️ Line 7635: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "Copyright © 2002-2008 SPI, Inc...."
+  ℹ️ Line 7741: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: " Copyright © 2024 gemmaro...."
+  ⚠️ Line 8546: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2016-2017 Francesco Poli <invernomuto@paranoici.org>..."
+  ⚠️ Line 8577: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "You should have received a copy of the GNU General Public License along with this work; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA...."
+  ⚠️ Line 8600: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2004      MoonWolf <moonwolf@moonwolf.com>
+ Copyright © 2011-2012 Youhei SASAKI <uwabami@gfd-dennou.org>..."
+  ⚠️ Line 8621: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2005-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>..."
+  ⚠️ Line 9034: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 1995 David Megginson <dmeggins@aix1.uottawa.ca>.
+ Copyright © 2002-2005 SPI, Inc...."
+  ℹ️ Line 9256: [consistency] Inconsistent translation: same source has different translations
+     Context: "'  gemmaro <gemmaro.dev@gmail.com>' → ' gemmaro <gemmaro.dev@gmail.co' vs '  gemmaro <gemmaro.dev@gmail.c'..."
+  ⚠️ Line 9463: [punctuation-mismatch] Source contains ':' but translation does not
+     Context: "Note: In this case you don't have to specify which..."
+  ⚠️ Line 9675: [repeated-words] Repeated word: 'för'
+     Context: "Wrapper around Transtractor's translate, with pre-..."
+  ⚠️ Line 9675: [duplicate-words] Duplicate word: 'för'
+     Context: "Wrapper runt Transtractors översättning, med filte..."
+  ⚠️ Line 10125: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: "Copyright © 2004-2007 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>...."
+  ⚠️ Line 10354: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2005-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+
+ Copyright © 2008-2009, 2018 Jonas Smedegaard <dr@jones.dk>.
+ Copyright © 2020 Martin Quinson <mquinson#debian.org>...."
+  ⚠️ Line 10525: [space-before-punctuation] Remove the space before Swedish punctuation
+     Context: " sub parse {
+   my $self = shift;
+
+   PARAGRAPH: while (1) {
+       my ($paragraph,$pararef)=("","");
+       my $first=1;
+       my ($line,$lref)=$self->shiftline();
+       while (defined($line)) {
+           if ($line =~ m/<p>/ && !$first--; ) {
+               # Not the first time we see <p>.
+               # Reput the current line in input,
+               #  and put the built paragraph to output
+               $self->unshiftline($line,$lref);
+
+               # Now that the document is formed, translate it:
+               #   - Remove the leading tag
+               $paragraph =~ s/^<p>//s;
+
+               #   - push to output the leading tag (untranslated) and the
+               #     rest of the paragraph (translated)
+               $self->pushline(  "<p>"
+                               . $self->translate($paragraph,$pararef)
+                               );
+
+               next PARAGRAPH;
+           } else {
+               # Append to the paragraph
+               $paragraph .= $line;
+               $pararef = $lref unless(length($pararef));
+           }
+
+           # Reinit the loop
+           ($line,$lref)=$self->shiftline();
+       }
+       # Did not get a defined line? End of input file.
+       return;
+   }
+ }..."
+  ℹ️ Line 11635: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: " Copyright © 2024, 2025 gemmaro...."
+  ℹ️ Line 11697: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: " Copyright © 2005 SPI, Inc...."
+  ℹ️ Line 11697: [consistency] Inconsistent translation: same source has different translations
+     Context: "' Copyright © 2005 SPI, Inc.' → 'Copyright © 2005 SPI, Inc.' vs ' Copyright © 2005 SPI, Inc.'..."
+  ⚠️ Line 11765: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2004 Yves Rütschlé <po4a@rutschle.net>
+ Copyright © 2007-2008 Nicolas François <nicolas.francois@centraliens.net>..."
+  ℹ️ Line 12558: [source-equals-translation] Translation is identical to source (possibly untranslated)
+     Context: "type="attribute"..."
+  ⚠️ Line 13085: [number-range-dash] Use tankstreck (11–12) or a spaced hyphen in a Swedish number range
+     Context: " Copyright © 2004 Jordi Vilalta  <jvprat@gmail.com>
+ Copyright © 2008-2009 Nicolas François <nicolas.francois@centraliens.net>..."
+
+📊 Summary: 1 file(s), 1 error(s), 30 warning(s)
