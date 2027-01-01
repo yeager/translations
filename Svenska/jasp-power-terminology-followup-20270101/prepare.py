@@ -17,7 +17,7 @@ changes=[]
 for s,v in edits.items():
  if s not in sources: continue
  i=sources.index(s);changes.append({'source':s,'before':texts[i],'after':v});texts[i]=v
-for f in ('new-sources.json','QML-live.po','candidate.po','build.py'):
+for f in ('new-sources.json','QML-live.po','candidate.po'):
  shutil.copy(old/f,p/f)
 (p/'new-sv.txt').write_text('\n'.join(texts)+'\n')
 (p/'terminology-changes.json').write_text(json.dumps(changes,ensure_ascii=False,indent=2)+'\n')

@@ -23,6 +23,6 @@ for k,e in a.items():
  focus.append(polib.POEntry(msgctxt=k[0],msgid=k[1],msgstr=target))
 live.save(str(p/'QML-merged.po'));focus.save(str(p/'catalog.po'))
 (p/'changes.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')
-(p/'text.txt').write_text('\n'.join(x['target'] for x in ledger if x['origin']=='new')+'\n')
+(p/'new-text.txt').write_text('\n'.join(x['target'] for x in ledger if x['origin']=='new')+'\n')
 (p/'baseline.sha256').write_text(hashlib.sha256((p/'QML-live.po').read_bytes()).hexdigest()+'\n')
 print(collections.Counter(x['origin'] for x in ledger))
