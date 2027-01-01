@@ -1,0 +1,66 @@
+[
+  {
+    "project": "retroarch",
+    "stringId": 6215361,
+    "source": "Overrides the peak brightness the frontend reports, which every Display Transform curve carries highlights up to. 'Display' takes the peak the panel itself reports, when the frontend knows it. ACES 2.0 (Full) is parameterised by this single number and re-solves its tables when it moves, so it retargets the whole transform rather than just scaling the output. Leave on Auto unless the frontend reports nothing or your display's real peak differs from what it claims. Only on the hardware renderers' HDR output ('Color Format' set to 30-bit or scRGB); no effect on the Software renderer or in 24-bit mode.",
+    "old": "Åsidosätter den högsta ljusstyrka som gränssnittet rapporterar och som varje visningstransformkurva för högdagrar upp till. ”Skärm” använder det högsta värde som själva panelen rapporterar när gränssnittet känner till det. ACES 2.0 (full) styrs av detta enda tal och beräknar om sina tabeller när det ändras, så hela transformen anpassas i stället för att endast utdata skalas. Låt inställningen vara automatisk om gränssnittet inte rapporterar något eller om skärmens verkliga toppvärde skiljer sig från det rapporterade. Gäller endast HDR-utdata från maskinvarurenderarna när ”Färgformat” är inställt på 30 bitar eller scRGB. Saknar effekt med programvarurenderaren eller i 24-bitarsläge.",
+    "text": "Åsidosätter den högsta ljusstyrka som gränssnittet rapporterar och som varje visningstransformkurva använder som övre gräns för högdagrar. ”Skärm” använder panelens rapporterade toppvärde när gränssnittet tillhandahåller det.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215395,
+    "source": "The viewing-environment compensation of the full ACES 2.0 transform: dim is the reference assumption, dark suits a lights-off room, average a bright one. Changing it re-solves the transform tables. Only affects 'ACES 2.0 (Full Output Transform)'.",
+    "old": "Kompensation för visningsmiljön i den fullständiga ACES 2.0-transformen: dämpad är referensantagandet, mörk passar ett rum med släckta lampor och genomsnittlig ett ljust rum. En ändring beräknar om transformtabellerna. Påverkar endast ”ACES 2.0 (fullständig utdatakurva)”.",
+    "text": "Kompensation för visningsmiljön i den fullständiga ACES 2.0-transformen. ”Dämpad” är referensläget, ”Mörk” passar ett rum med släckta lampor och ”Genomsnittlig” ett ljust rum.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215425,
+    "source": "Where the GT (Uchimura) curve's linear section starts. Everything below is the toe, so a larger value gives a longer, softer approach out of black and slightly darker mid-tones. Only affects the GT Display Transform.",
+    "old": "Anger var den linjära delen av GT-kurvan (Uchimura) börjar. Allt under den är tån, så ett större värde ger en längre och mjukare övergång från svart och något mörkare mellantoner. Påverkar endast GT-visningstransformen.",
+    "text": "Anger var den linjära delen av GT-kurvan (Uchimura) börjar. Delen under kallas tå. Ett större värde ger en längre och mjukare övergång från svart och något mörkare mellantoner.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215519,
+    "source": "Splits red and blue slightly apart toward the edges of the frame, as a lens does when it focuses different wavelengths at different magnifications. Grows with the square of the distance from the centre, so the middle stays clean and only the corners fringe. The offset is a fixed fraction of the frame, so it looks the same at every internal resolution. Applies to the HDR outputs.",
+    "old": "Delar upp rött och blått något mot bildrutans kanter, som en lins gör när olika våglängder fokuseras med olika förstoring. Effekten växer med kvadraten på avståndet från mitten, så mitten förblir ren och endast hörnen får färgfransar. Förskjutningen är en fast andel av bildrutan och ser därför likadan ut vid alla interna upplösningar. Gäller HDR-utdata.",
+    "text": "Separera rött och blått något mot bildens kanter, som en lins som fokuserar olika våglängder med olika förstoring. Effekten växer med kvadraten på avståndet från mitten.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6215579,
+    "source": "Stores the images the HDR post effects work on - the full-size scene and the bloom chain - as packed 32-bit floats (11/11/10 bits) instead of 64-bit half floats, halving the memory traffic of the effects. Worth it on integrated and mobile GPUs, where that traffic is a real share of the frame. The picture changes slightly: a few 10-bit HDR output steps at most, up to about six in blue in dim bloom glow. Only matters while HDR Bloom or HDR Chromatic Aberration is on, on the HDR outputs.",
+    "old": "Lagrar bilderna som HDR-eftereffekterna arbetar med, scenen i full storlek och bloomkedjan, som packade 32-bitars flyttal (11/11/10 bitar) i stället för 64-bitars halvflyttal. Det halverar effekternas minnestrafik. Det är värt det på integrerade och mobila GPU:er, där den trafiken är en betydande del av bildrutan. Bilden ändras något: högst några få 10-bitars steg i HDR-utdata, upp till ungefär sex i blått vid svagt bloomskimmer. Det spelar bara roll när HDR-bloom eller HDR-kromatisk aberration är aktiverad på HDR-utdata.",
+    "text": "Lagra bilderna som HDR-eftereffekterna arbetar med, scenen i full storlek och glödkedjan, som packade 32-bitars flyttal (11/11/10 bitar) i stället för 64-bitars halvflyttal. Det halverar minnesanvändningen.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6239337,
+    "source": "4 stops (Blender default)",
+    "old": "4 stopp (Blenders standardvärde)",
+    "text": "4 exponeringssteg (Blenders standardvärde)",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6239339,
+    "source": "6 stops (saturates at 64)",
+    "old": "6 stopp (mättas vid 64)",
+    "text": "6 exponeringssteg (mättas vid 64)",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6239341,
+    "source": "8 stops (saturates at 256)",
+    "old": "8 stopp (mättas vid 256)",
+    "text": "8 exponeringssteg (mättas vid 256)",
+    "status": "verified"
+  }
+]
