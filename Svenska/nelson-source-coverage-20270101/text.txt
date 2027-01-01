@@ -902,7 +902,7 @@ Ogiltig intervalltyp.
 Ogiltig alternativ kombination. Kan bara ställa in en av 'double', 'native' och 'default'.
 Sorteringsriktningen måste vara strängen 'ascend' eller 'descend'
 Det tredje argumentet är ogiltigt.
-De 'euclidean' och 'seuclidean' distansmätningarna stöder endast dubbla och enda data.
+Avståndsmåtten 'euclidean' och 'seuclidean' stöder endast data av typen double och single.
 'Distance' -värdet måste vara 'euclidean', 'seuclidean' eller ett funktionshandtag.
 "k" värde måste vara ett reellt, positivt heltal.
 Första argumentet måste vara en matris eller en tabell för "knn" metoden.
@@ -1443,7 +1443,7 @@ Fel värde för indataargument: giltig felstruktur förväntad.
 Meddelandet måste anges som antingen en teckenvektor, strängskalare eller en meddelandestruktur.
 Ingångsstrukturen måste vara skalär.
 Okänt alternativ.
-Ingångar måste vara enstaka eller dubbla arrayer.
+Indata måste vara arrayer av typen single eller double.
 Vikter måste matcha data längs den operativa dimensionen.
 vid linje %s av "%s"
 "%s" förväntas.
@@ -2187,11 +2187,11 @@ imref3d kräver endast bildstorlek eller X, Y och Z-världens argument.
 %s alternativnamn måste vara en sträng.
 %s alternativnamn måste vara en sträng.
 %s alternativnamn måste vara en sträng.
-Indexerade dubbla bildvärden måste vara i intervallet [%d, %d].
+Indexerade bildvärden av typen double måste ligga i intervallet [%d, %d].
 En indexerad bild måste ha en datatyp av 'uint8', 'uint16', 'double' eller 'logical'.
 En indexerad bild måste ha en datatyp av 'uint8', 'uint16', 'double', 'single' eller 'logical'.
 Indexerade bildvärden måste vara ändliga heltal.
-Indexerade bildvärden måste finnas i intervallet [%d, %d].
+Indexerade bildvärden av typen single måste ligga i intervallet [%d, %d].
 Indexerade uint16 bildvärden måste vara mindre än eller lika med 255.
 %s måste innehålla binära värden.
 %s måste innehålla ändliga värden.
@@ -2821,7 +2821,7 @@ Indata måste vara tvådimensionella.
 Kron: endast 2-D gpuArray stöds.
 Den inbyggda funktionen kron stöder täta matriser med reella värden av typen single eller double.
 kron stöds endast för reella gpuArray-värden av typen single.
-Etiketter måste vara datum, varaktighet, dubbla eller enskilda värden.
+Etiketter måste vara värden av typen datetime, duration, double eller single.
 Ingångar måste vara numeriska.
 Indataargument måste innehålla positiva heltal.
 Ett eller flera handtag till axel- eller plottobjekt förväntas.
@@ -2855,7 +2855,7 @@ Azimuth och höjd förväntas.
 Ogiltigt val för egenskapen.
 Ett belysningsläge förväntas.
 De två ingångarna måste ha samma antal kolumner.
-Ingångar måste vara enstaka eller dubbla arrayer.
+Indata måste vara arrayer av typen single eller double.
 De två ingångarna måste ha samma antal rader.
 Dimensioner bortom den andra måste matcha eller vara 1.
 Matrix och vektordimensioner måste komma överens.
@@ -3822,7 +3822,7 @@ SUNDIALS preconditioner kräver en iterativ linjär lösare.
 Preconditioner har oförenlig storlek.
 SUNDIALS preconditioner setup är för stor för tät arbetsyta.
 %s måste vara ett reellt värde av typen double.
-Real dubbla array förväntas.
+En array med reella värden av typen double förväntas.
 Förfina måste vara en heltalskalare.
 %s-definitionsobjekt förväntas.
 Känslighetsekvationer med försenade produktionsfunktioner stöds ännu inte.
@@ -3901,7 +3901,7 @@ ASSUMEDTYPE måste vara namnet på en heltalstyp.
 Första ingången måste vara verklig.
 bitshift: integer eller verklig input förväntas.
 bitshift: skiftbeloppet måste vara ett reellt heltal.
-Dubbla ingångar måste ha heltalsvärden i intervallet ASSUMEDTYPE.
+Indata av typen double måste ha heltalsvärden inom intervallet för ASSUMEDTYPE.
 De första indata måste vara en array med heltal eller värden av typen double.
 Indataargumentet måste vara reellt.
 Endast positiva heltal förväntades.
@@ -5625,7 +5625,7 @@ Alla ingångar måste vara %s.
 %s måste ha samma höjd, eller en ingång måste ha en rad.
 Tabellinmatning kan inte ha radnamn i kombination med en tidtabell.
 Tidtabellens radtider måste vara datumtid eller varaktighetsvärden.
-Tidtabell radtider måste vara datumtid, varaktighet, dubbla eller enstaka värden.
+Tidtabellens radtider måste vara värden av typen datetime, duration, double eller single.
 Indexering av %s kräver rad- och variabelindex.
 Ogiltig indextyp för %s.
 Tidtabell radtider måste specificeras.
@@ -7425,7 +7425,7 @@ Källkod
 Ange en färgarray som en m × 3-RGB-matris eller en m × n × 3-array med äkta färger.
 Ange en enda plats som ett positivt heltal, ett variabelt namn eller en logisk vektor som innehåller ett enda sant värde.
 Ange färger som en tre-kolumn matris av RGB triplets, en teckenvektor, en cell-array av tecken vektorer, eller en strängarray.
-Ange dubbla eller enstaka värden i intervallet [0, 1].
+Ange värden av typen double eller single i intervallet [0, 1].
 Ange antingen 'Before' eller 'After', men inte båda.
 Ange ett nytt variabelnamn för varje variabel som läggs till i tabellen.
 Ange tider för indexering som datetime eller duration.
