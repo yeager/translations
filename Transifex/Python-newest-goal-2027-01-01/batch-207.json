@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:b9d9d8f7a417c37f24c9797772aa7898:l:sv",
+    "source": "Return true (nonzero) when the Python interpreter has been initialized, false (zero) if not.  After :c:func:`Py_FinalizeEx` is called, this returns false until :c:func:`Py_Initialize` is called again.",
+    "previous": "Returnerar true (icke-noll) när Python-tolken har initialiserats, false (noll) om så inte är fallet.  Efter anrop av :c:func:`Py_FinalizeEx` returneras false tills :c:func:`Py_Initialize` anropas igen.",
+    "proposal": "Returnerar true (icke-noll) när Python-tolken har initialiserats, false (noll) om så inte är fallet.  Efter anrop av :c:func:`Py_FinalizeEx` returneras false till dess att :c:func:`Py_Initialize` anropas igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:e8861561c42dde83ba71bac4377d4551:l:sv",
+    "source": "Return true (non-zero) if the main Python interpreter is :term:`shutting down <interpreter shutdown>`. Return false (zero) otherwise.",
+    "previous": "Returnerar true (icke-noll) om Pythons huvudtolk :term:`stänger ner <interpreter shutdown>`. Returnerar false (noll) annars.",
+    "proposal": "Returnerar true (icke-noll) om Pythons huvudtolk :term:`stänger ner <interpreter shutdown>`. Returnerar false (noll) annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:9641d5145ccd018a56f99c637a8998b1:l:sv",
+    "source": "Undo all initializations made by :c:func:`Py_Initialize` and subsequent use of Python/C API functions, and destroy all sub-interpreters (see :c:func:`Py_NewInterpreter` below) that were created and not yet destroyed since the last call to :c:func:`Py_Initialize`.  This is a no-op when called for a second time (without calling :c:func:`Py_Initialize` again first).",
+    "previous": "Ångra alla initialiseringar som gjorts av :c:func:`Py_Initialize` och efterföljande användning av Python/C API-funktioner, och förstör alla undertolkare (se :c:func:`Py_NewInterpreter` nedan) som skapats och ännu inte förstörts sedan det senaste anropet till :c:func:`Py_Initialize`.  Detta är ett no-op när det anropas en andra gång (utan att först anropa :c:func:`Py_Initialize` igen).",
+    "proposal": "Ångra alla initialiseringar som gjorts av :c:func:`Py_Initialize` och efterföljande användning av Python/C API-funktioner, och förstör alla undertolkare (se :c:func:`Py_NewInterpreter` nedan) som skapats och ännu inte förstörts sedan det senaste anropet till :c:func:`Py_Initialize`.  Ett andra anrop har ingen effekt (utan att först anropa :c:func:`Py_Initialize` igen).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:75d4dd8bd053b5351a6a83a2f3452ed6:l:sv",
+    "source": "Since this is the reverse of :c:func:`Py_Initialize`, it should be called in the same thread with the same interpreter active.  That means the main thread and the main interpreter. This should never be called while :c:func:`Py_RunMain` is running.",
+    "previous": "Eftersom detta är det omvända av :c:func:`Py_Initialize`, bör det anropas i samma tråd med samma tolk aktiv.  Det betyder huvudtråden och huvudtolken. Detta bör aldrig anropas medan :c:func:`Py_RunMain` körs.",
+    "proposal": "Eftersom detta är det omvända av :c:func:`Py_Initialize`, bör det anropas i samma tråd med samma tolk aktiv.  Det betyder huvudtråden och huvudtolken. Detta bör aldrig anropas medan :c:func:`Py_RunMain` körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:fff52cc086329d4e84df74990edcbc82:l:sv",
+    "source": "Normally the return value is ``0``. If there were errors during finalization (flushing buffered data), ``-1`` is returned.",
+    "previous": "Normalt är returvärdet ``0``. Om det uppstod fel under slutförandet (rensning av buffrade data) returneras ``\\-1``.",
+    "proposal": "Normalt är returvärdet ``0``. Om det uppstod fel under slutförandet (tömning av buffrade data) returneras ``-1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:c4ff73ad7c4cae33757781b1ca2ab0b2:l:sv",
+    "source": "This function is provided for a number of reasons.  An embedding application might want to restart Python without having to restart the application itself. An application that has loaded the Python interpreter from a dynamically loadable library (or DLL) might want to free all memory allocated by Python before unloading the DLL. During a hunt for memory leaks in an application a developer might want to free all memory allocated by Python before exiting from the application.",
+    "previous": "Denna funktion tillhandahålls av ett antal skäl.  Ett inbäddningsprogram kanske vill starta om Python utan att behöva starta om programmet självt. En applikation som har laddat Python-tolken från ett dynamiskt laddningsbart bibliotek (eller DLL) kanske vill frigöra allt minne som allokerats av Python innan DLL:en avlastas. Under en jakt på minnesläckor i en applikation kan en utvecklare vilja frigöra allt minne som allokerats av Python innan applikationen avslutas.",
+    "proposal": "Denna funktion tillhandahålls av ett antal skäl.  Ett inbäddningsprogram kanske vill starta om Python utan att behöva starta om programmet självt. En applikation som har laddat Python-tolken från ett dynamiskt laddningsbart bibliotek (eller DLL) kanske vill frigöra allt minne som allokerats av Python innan DLL:en avlastas. Under en jakt på minnesläckor i en applikation kan en utvecklare vilja frigöra allt minne som allokerats av Python innan applikationen avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:4a1900af51fa727235a76b65419f492a:l:sv",
+    "source": "**Bugs and caveats:** The destruction of modules and objects in modules is done in random order; this may cause destructors (:meth:`~object.__del__` methods) to fail when they depend on other objects (even functions) or modules.  Dynamically loaded extension modules loaded by Python are not unloaded.  Small amounts of memory allocated by the Python interpreter may not be freed (if you find a leak, please report it).  Memory tied up in circular references between objects is not freed.  Interned strings will all be deallocated regardless of their reference count. Some memory allocated by extension modules may not be freed.  Some extensions may not work properly if their initialization routine is called more than once; this can happen if an application calls :c:func:`Py_Initialize` and :c:func:`Py_FinalizeEx` more than once.  :c:func:`Py_FinalizeEx` must not be called recursively from within itself.  Therefore, it must not be called by any code that may be run as part of the interpreter shutdown process, such as :py:mod:`atexit` handlers, object finalizers, or any code that may be run while flushing the stdout and stderr files.",
+    "previous": "**Buggar och förbehåll:** Destruktionen av moduler och objekt i moduler sker i slumpmässig ordning; detta kan leda till att destruktorer (:meth:`~object.__del__` metoder) misslyckas när de är beroende av andra objekt (även funktioner) eller moduler.  Dynamiskt laddade tilläggsmoduler som laddats av Python avlastas inte.  Små mängder minne som allokerats av Python-tolken kanske inte frigörs (om du hittar en läcka, rapportera den).  Minne som är bundet i cirkulära referenser mellan objekt frigörs inte.  Internerade strängar kommer alla att avallokeras oavsett deras referensantal. En del minne som allokeras av tilläggsmoduler kanske inte frigörs.  Vissa tillägg kanske inte fungerar korrekt om deras initialiseringsrutin anropas mer än en gång; detta kan hända om ett program anropar :c:func:`Py_Initialize` och :c:func:`Py_FinalizeEx` mer än en gång. :c:func:`Py_FinalizeEx` får inte anropas rekursivt inifrån sig själv.  Därför får den inte anropas av någon kod som kan köras som en del av tolkens avstängningsprocess, t.ex. :py:mod:`atexit`\\-hanterare, objektavslutare eller någon kod som kan köras medan filerna stdout och stderr rensas.",
+    "proposal": "**Buggar och förbehåll:** Destruktionen av moduler och objekt i moduler sker i slumpmässig ordning. Detta kan leda till att destruktorer (:meth:`~object.__del__` metoder) misslyckas när de är beroende av andra objekt (även funktioner) eller moduler.  Dynamiskt laddade tilläggsmoduler som laddats av Python avlastas inte.  Små mängder minne som allokerats av Python-tolken kanske inte frigörs (om du hittar en läcka, rapportera den).  Minne som är bundet i cirkulära referenser mellan objekt frigörs inte.  Internerade strängar kommer alla att avallokeras oavsett deras referensantal. En del minne som allokeras av tilläggsmoduler kanske inte frigörs.  Vissa tillägg kanske inte fungerar korrekt om deras initialiseringsrutin anropas mer än en gång. Detta kan hända om ett program anropar :c:func:`Py_Initialize` och :c:func:`Py_FinalizeEx` mer än en gång. :c:func:`Py_FinalizeEx` får inte anropas rekursivt inifrån sig själv.  Därför får den inte anropas av någon kod som kan köras som en del av tolkens avstängningsprocess, t.ex. :py:mod:`atexit`-hanterare, objektavslutare eller någon kod som kan köras medan filerna stdout och stderr töms.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:3aedd147d0a3650fecc0bbd6bb652714:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython._PySys_ClearAuditHooks`` with no arguments.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``cpython._PySys_ClearAuditHooks`` utan argument.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``cpython._PySys_ClearAuditHooks`` utan argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:482dfa505ba0ed23374066b8eb5943ba:l:sv",
+    "source": "This is a backwards-compatible version of :c:func:`Py_FinalizeEx` that disregards the return value.",
+    "previous": "Detta är en bakåtkompatibel version av :c:func:`Py_FinalizeEx` som bortser från returvärdet.",
+    "proposal": "Detta är en bakåtkompatibel version av :c:func:`Py_FinalizeEx` som bortser från returvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:cc1bdfe50c206f7945176f120b079162:l:sv",
+    "source": "Similar to :c:func:`Py_Main` but *argv* is an array of bytes strings, allowing the calling application to delegate the text decoding step to the CPython runtime.",
+    "previous": "Liknar :c:func:`Py_Main` men *argv* är en array av bytessträngar, vilket gör att den anropande applikationen kan delegera textavkodningssteget till CPython-körtiden.",
+    "proposal": "Liknar :c:func:`Py_Main` men *argv* är en array av bytessträngar, vilket gör att den anropande applikationen kan delegera textavkodningssteget till CPython-körtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:a4124d0bea0ba11c8df612a40470b241:l:sv",
+    "source": "The main program for the standard interpreter, encapsulating a full initialization/finalization cycle, as well as additional behaviour to implement reading configurations settings from the environment and command line, and then executing ``__main__`` in accordance with :ref:`using-on-cmdline`.",
+    "previous": "Huvudprogrammet för standardtolken, som innehåller en fullständig initialiserings-/avslutningscykel samt ytterligare beteende för att läsa konfigurationsinställningar från miljön och kommandoraden och sedan köra ``__main__`` i enlighet med :ref:`using-on-cmdline`.",
+    "proposal": "Huvudprogrammet för standardtolken, som innehåller en fullständig cykel för initialisering och avslutning samt ytterligare beteende för att läsa konfigurationsinställningar från miljön och kommandoraden och sedan köra ``__main__`` i enlighet med :ref:`using-on-cmdline`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:fef16a9c79f6fa2ab00eb2466f83cfd8:l:sv",
+    "source": "The *argc* and *argv* parameters are similar to those which are passed to a C program's :c:func:`main` function, except that the *argv* entries are first converted to ``wchar_t`` using :c:func:`Py_DecodeLocale`. It is also important to note that the argument list entries may be modified to point to strings other than those passed in (however, the contents of the strings pointed to by the argument list are not modified).",
+    "previous": "Parametrarna *argc* och *argv* liknar dem som skickas till ett C-programs funktion :c:func:`main`, förutom att *argv*-posterna först konverteras till ``wchar_t`` med hjälp av :c:func:`Py_DecodeLocale`. Det är också viktigt att notera att posterna i argumentlistan kan ändras så att de pekar på andra strängar än de som skickas in (innehållet i de strängar som argumentlistan pekar på ändras dock inte).",
+    "proposal": "Parametrarna *argc* och *argv* liknar dem som skickas till ett C-programs funktion :c:func:`main`, förutom att *argv*-posterna först konverteras till ``wchar_t`` med hjälp av :c:func:`Py_DecodeLocale`. Det är också viktigt att notera att posterna i argumentlistan kan ändras så att de pekar på andra strängar än de som skickas in (innehållet i de strängar som argumentlistan pekar på ändras dock inte).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:8c9df9214bbd312a2b02e079eb500987:l:sv",
+    "source": "The return value is ``2`` if the argument list does not represent a valid Python command line, and otherwise the same as :c:func:`Py_RunMain`.",
+    "previous": "Returvärdet är ``2`` om argumentlistan inte representerar en giltig Python-kommandorad, och i övrigt samma som :c:func:`Py_RunMain`.",
+    "proposal": "Returvärdet är ``2`` om argumentlistan inte representerar en giltig Python-kommandorad, och i övrigt samma som :c:func:`Py_RunMain`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:945ef5389fffec81419efd8dbed5f8f0:l:sv",
+    "source": "In terms of the CPython runtime configuration APIs documented in the :ref:`runtime configuration <init-config>` section (and without accounting for error handling), ``Py_Main`` is approximately equivalent to::",
+    "previous": "När det gäller CPython-runtime-konfigurations-API:er som dokumenteras i avsnittet :ref:`runtime configuration <init-config>` (och utan hänsyn till felhantering) är ``Py_Main`` ungefär likvärdigt med::",
+    "proposal": "När det gäller API:erna för konfiguration av CPython-körtiden som dokumenteras i avsnittet :ref:`runtime configuration <init-config>` (och utan hänsyn till felhantering) är ``Py_Main`` ungefär likvärdigt med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:2698a330a526fc000138df252bbb6f4b:l:sv",
+    "source": "PyConfig config;\nPyConfig_InitPythonConfig(&config);\nPyConfig_SetArgv(&config, argc, argv);\nPy_InitializeFromConfig(&config);\nPyConfig_Clear(&config);\n\nPy_RunMain();",
+    "previous": "PyConfig config;\nPyConfig_InitPythonConfig(&config);\nPyConfig_SetArgv(&config, argc, argv);\nPy_InitializeFromConfig(&config);\nPyConfig_Clear(&config);\n\nPy_RunMain();",
+    "proposal": "PyConfig config;\nPyConfig_InitPythonConfig(&config);\nPyConfig_SetArgv(&config, argc, argv);\nPy_InitializeFromConfig(&config);\nPyConfig_Clear(&config);\n\nPy_RunMain();",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:e538f4d0aaa95fd4aa09f00135ceb4d4:l:sv",
+    "source": "In normal usage, an embedding application will call this function *instead* of calling :c:func:`Py_Initialize`, :c:func:`Py_InitializeEx` or :c:func:`Py_InitializeFromConfig` directly, and all settings will be applied as described elsewhere in this documentation. If this function is instead called *after* a preceding runtime initialization API call, then exactly which environmental and command line configuration settings will be updated is version dependent (as it depends on which settings correctly support being modified after they have already been set once when the runtime was first initialized).",
+    "previous": "Vid normal användning kommer ett inbäddningsprogram att anropa den här funktionen *i stället* för att anropa :c:func:`Py_Initialize`, :c:func:`Py_InitializeEx` eller :c:func:`Py_InitializeFromConfig` direkt, och alla inställningar kommer att tillämpas enligt beskrivningen på andra ställen i den här dokumentationen. Om denna funktion istället anropas *efter* ett föregående API-anrop för initiering av körtiden, är exakt vilka miljö- och kommandoradsinställningar som uppdateras versionsberoende (eftersom det beror på vilka inställningar som korrekt stöder att de ändras efter att de redan har ställts in en gång när körtiden initierades första gången).",
+    "proposal": "Vid normal användning kommer ett inbäddningsprogram att anropa den här funktionen *i stället* för att anropa :c:func:`Py_Initialize`, :c:func:`Py_InitializeEx` eller :c:func:`Py_InitializeFromConfig` direkt, och alla inställningar kommer att tillämpas enligt beskrivningen på andra ställen i den här dokumentationen. Om denna funktion i stället anropas *efter* ett föregående API-anrop för initiering av körtiden, är exakt vilka miljö- och kommandoradsinställningar som uppdateras versionsberoende (eftersom det beror på vilka inställningar som korrekt stöder att de ändras efter att de redan har ställts in en gång när körtiden initierades första gången).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:454f943d9155de03bf22f9ae5088fe3c:l:sv",
+    "source": "Executes the command (:c:member:`PyConfig.run_command`), the script (:c:member:`PyConfig.run_filename`) or the module (:c:member:`PyConfig.run_module`) specified on the command line or in the configuration. If none of these values are set, runs the interactive Python prompt (REPL) using the ``__main__`` module's global namespace.",
+    "previous": "Utför kommandot (:c:member:`PyConfig.run_command`), skriptet (:c:member:`PyConfig.run_filename`) eller modulen (:c:member:`PyConfig.run_module`) som anges på kommandoraden eller i konfigurationen. Om inget av dessa värden har angetts körs den interaktiva Python-prompten (REPL) med hjälp av modulen ``__main__`` globala namnrymd.",
+    "proposal": "Utför kommandot (:c:member:`PyConfig.run_command`), skriptet (:c:member:`PyConfig.run_filename`) eller modulen (:c:member:`PyConfig.run_module`) som anges på kommandoraden eller i konfigurationen. Om inget av dessa värden har angetts körs den interaktiva Python-prompten (REPL) med hjälp av den globala namnrymden i modulen ``__main__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:9ba9da4499f27870baf326246e98895d:l:sv",
+    "source": "If :c:member:`PyConfig.inspect` is not set (the default), the return value will be ``0`` if the interpreter exits normally (that is, without raising an exception), the exit status of an unhandled :exc:`SystemExit`, or ``1`` for any other unhandled exception.",
+    "previous": "Om :c:member:`PyConfig.inspect` inte är inställd (standard), kommer returvärdet att vara ``0`` om tolken avslutas normalt (dvs. utan att ett undantag uppstår), utgångsstatus för ett ohanterat :exc:`SystemExit`, eller ``1`` för något annat ohanterat undantag.",
+    "proposal": "Om :c:member:`PyConfig.inspect` inte är inställd (standard), kommer returvärdet att vara ``0`` om tolken avslutas normalt (dvs. utan att ett undantag uppstår), utgångsstatus för ett ohanterat :exc:`SystemExit`, eller ``1`` för något annat ohanterat undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:dbc0f0d1e7580771a8d4f8233d185939:l:sv",
+    "source": "If :c:member:`PyConfig.inspect` is set (such as when the :option:`-i` option is used), rather than returning when the interpreter exits, execution will instead resume in an interactive Python prompt (REPL) using the ``__main__`` module's global namespace. If the interpreter exited with an exception, it is immediately raised in the REPL session. The function return value is then determined by the way the *REPL session* terminates: ``0``, ``1``, or the status of a :exc:`SystemExit`, as specified above.",
+    "previous": "Om :c:member:`PyConfig.inspect` är inställt (t.ex. när alternativet :option:`\\-i` används), i stället för att återvända när tolken avslutas, kommer exekveringen i stället att återupptas i en interaktiv Python-prompt (REPL) som använder modulen ``__main__``'s globala namnrymd. Om tolken avslutades med ett undantag, tas det omedelbart upp i REPL-sessionen. Funktionens returvärde bestäms sedan av hur *REPL-sessionen* avslutas: ``0``, ``1``, eller statusen för en :exc:`SystemExit`, enligt specifikationen ovan.",
+    "proposal": "Om :c:member:`PyConfig.inspect` är inställt (t.ex. när alternativet :option:`-i` används), i stället för att återvända när tolken avslutas, kommer exekveringen i stället att återupptas i en interaktiv Python-prompt (REPL) som använder modulen den globala namnrymden i modulen ``__main__``. Om tolken avslutades med ett undantag, utlöses det omedelbart i REPL-sessionen. Funktionens returvärde bestäms sedan av hur *REPL-sessionen* avslutas: ``0``, ``1``, eller statusen för en :exc:`SystemExit`, enligt specifikationen ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

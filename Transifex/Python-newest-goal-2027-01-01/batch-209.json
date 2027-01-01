@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:980b4320989fc87acb6cd2026fdb00d8:l:sv",
+    "source": "Otherwise (that is, if *argc* is ``0`` or ``argv[0]`` doesn't point to an existing file name), an empty string is prepended to :data:`sys.path`, which is the same as prepending the current working directory (``\".\"``).",
+    "previous": "I annat fall (dvs. om *argc* är ``0`` eller ``argv[0]`` inte pekar på ett befintligt filnamn) läggs en tom sträng till i :data:`sys.path`, vilket är samma sak som att lägga till den aktuella arbetskatalogen (``\".\"``).",
+    "proposal": "I annat fall (dvs. om *argc* är ``0`` eller ``argv[0]`` inte pekar på ett befintligt filnamn) läggs en tom sträng först i :data:`sys.path`, vilket är samma sak som att lägga den aktuella först i arbetskatalogen (``\".\"``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:712e887f743ecab3494e9a291f4e43f5:l:sv",
+    "source": "See also :c:member:`PyConfig.orig_argv` and :c:member:`PyConfig.argv` members of the :ref:`Python Initialization Configuration <init-config>`.",
+    "previous": "Se även :c:member:`PyConfig.orig_argv` och :c:member:`PyConfig.argv` i :ref:`Python Initialization Configuration <init-config>`.",
+    "proposal": "Se även :c:member:`PyConfig.orig_argv` och :c:member:`PyConfig.argv` i :ref:`Python Initialization Configuration <init-config>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:f7a6885ada5e70d7745869bb02b3cd9f:l:sv",
+    "source": "It is recommended that applications embedding the Python interpreter for purposes other than executing a single script pass ``0`` as *updatepath*, and update :data:`sys.path` themselves if desired. See :cve:`2008-5983`.",
+    "previous": "Det rekommenderas att program som bäddar in Python-tolken för andra ändamål än att exekvera ett enda skript skickar ``0`` som *updatepath*, och uppdaterar :data:`sys.path` själva om så önskas. Se :cve:`2008-5983`.",
+    "proposal": "Det rekommenderas att program som bäddar in Python-tolken för andra ändamål än att exekvera ett enda skript skickar ``0`` som *updatepath*, och uppdaterar :data:`sys.path` själva om så önskas. Se :cve:`2008-5983`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:94648c9021b1b11213038104a3d34917:l:sv",
+    "source": "On versions before 3.1.3, you can achieve the same effect by manually popping the first :data:`sys.path` element after having called :c:func:`PySys_SetArgv`, for example using::",
+    "previous": "På versioner före 3.1.3 kan du uppnå samma effekt genom att manuellt poppa det första :data:`sys.path`\\-elementet efter att ha anropat :c:func:`PySys_SetArgv`, till exempel med::",
+    "proposal": "På versioner före 3.1.3 kan du uppnå samma effekt genom att manuellt ta bort det första :data:`sys.path`-elementet efter att ha anropat :c:func:`PySys_SetArgv`, till exempel med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:bd4a445e90d90e188ca36bdb3d3d6b31:l:sv",
+    "source": "PyRun_SimpleString(\"import sys; sys.path.pop(0)\\n\");",
+    "previous": "PyRun_SimpleString(\"import sys; sys.path.pop(0)\\n\");",
+    "proposal": "PyRun_SimpleString(\"import sys; sys.path.pop(0)\\n\");",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:6fdf51c9dc152a5020e1d01cf94ab309:l:sv",
+    "source": "This API is kept for backward compatibility: setting :c:member:`PyConfig.argv` and :c:member:`PyConfig.parse_argv` should be used instead, see :ref:`Python Initialization Configuration <init-config>`.",
+    "previous": "Detta API behålls för bakåtkompatibilitet: inställningarna :c:member:`PyConfig.argv` och :c:member:`PyConfig.parse_argv` bör användas istället, se :ref:`Python Initialization Configuration <init-config>`.",
+    "proposal": "Detta API behålls för bakåtkompatibilitet: inställningarna :c:member:`PyConfig.argv` och :c:member:`PyConfig.parse_argv` bör användas i stället, se :ref:`Python Initialization Configuration <init-config>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:a0e3db959efb4a6cf8367578a00516dd:l:sv",
+    "source": "This function works like :c:func:`PySys_SetArgvEx` with *updatepath* set to ``1`` unless the :program:`python` interpreter was started with the :option:`-I`.",
+    "previous": "Den här funktionen fungerar som :c:func:`PySys_SetArgvEx` med *updatepath* satt till ``1`` om inte tolken :program:`python` startades med :option:`\\-I`.",
+    "proposal": "Den här funktionen fungerar som :c:func:`PySys_SetArgvEx` med *updatepath* satt till ``1`` om inte tolken :program:`python` startades med :option:`-I`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:16a147d5a5403449b86f2feae138f171:l:sv",
+    "source": "The *updatepath* value depends on :option:`-I`.",
+    "previous": "Värdet *updatepath* beror på :option:`\\-I`.",
+    "proposal": "Värdet *updatepath* beror på :option:`-I`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:e886efde6986613103c981c133f39cb8:l:sv",
+    "source": "This API is kept for backward compatibility: setting :c:member:`PyConfig.home` should be used instead, see :ref:`Python Initialization Configuration <init-config>`.",
+    "previous": "Detta API behålls för bakåtkompatibilitet: inställningen :c:member:`PyConfig.home` bör användas istället, se :ref:`Python Initialization Configuration <init-config>`.",
+    "proposal": "Detta API behålls för bakåtkompatibilitet: inställningen :c:member:`PyConfig.home` bör användas i stället, se :ref:`Python Initialization Configuration <init-config>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:2ee846d3dbf3dfcf5985a5c5d39f563b:l:sv",
+    "source": "Set the default \"home\" directory, that is, the location of the standard Python libraries.  See :envvar:`PYTHONHOME` for the meaning of the argument string.",
+    "previous": "Ställ in standardkatalogen \"home\", det vill säga platsen för Pythons standardbibliotek.  Se :envvar:`PYTHONHOME` för innebörden av argumentsträngen.",
+    "proposal": "Ställ in standardkatalogen \"home\", det vill säga platsen för Pythons standardbibliotek.  Se :envvar:`PYTHONHOME` för innebörden av argumentsträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:ae044b44b907de157b845a2f6178e001:l:sv",
+    "source": "The argument should point to a zero-terminated character string in static storage whose contents will not change for the duration of the program's execution.  No code in the Python interpreter will change the contents of this storage.",
+    "previous": "Argumentet ska peka på en nollavslutad teckensträng i statisk lagring vars innehåll inte kommer att ändras under programmets exekvering.  Ingen kod i Python-tolken kommer att ändra innehållet i detta lager.",
+    "proposal": "Argumentet ska peka på en nollavslutad teckensträng i statisk lagring vars innehåll inte kommer att ändras under programmets exekvering.  Ingen kod i Python-tolken kommer att ändra innehållet i detta lager.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:24f8c4491b305b864056e280b383ee25:l:sv",
+    "source": "PyEval_InitThreads()",
+    "previous": "PyEval_InitThreads()",
+    "proposal": "PyEval_InitThreads()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:8b4af1dc84227f047f20a485d55fc8bb:l:sv",
+    "source": "modules (in module sys)",
+    "previous": "moduler (i modul sys)",
+    "proposal": "moduler (i modul sys)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:d4e9e00d52c84938f3186ac958e2d655:l:sv",
+    "source": "path (in module sys)",
+    "previous": "sökväg (i modul sys)",
+    "proposal": "sökväg (i modul sys)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:de9aaf3e8231034a063d2a3bbce1003a:l:sv",
+    "source": "module",
+    "previous": "module",
+    "proposal": "module",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:dc9e95347a13f68648ba0181f48c4bc7:l:sv",
+    "source": "builtins",
+    "previous": "inbyggda",
+    "proposal": "inbyggda",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:5558eea33027539204c1870df67c6035:l:sv",
+    "source": "__main__",
+    "previous": "__main__",
+    "proposal": "__main__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:7a81af89de101bfb74ce2d55a4595cc2:l:sv",
+    "source": "sys",
+    "previous": "system",
+    "proposal": "sys",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--interp-lifecycle:s:2641f7fdd351ca09501e6a6297b8d4b1:l:sv",
+    "source": "search",
+    "previous": "search",
+    "proposal": "sökning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
