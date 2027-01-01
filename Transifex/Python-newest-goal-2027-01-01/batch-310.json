@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:18c48ae4a32f0d6d1254c97de12b2267:l:sv",
+    "source": "If the :c:macro:`Py_TPFLAGS_MANAGED_DICT` bit is set in the :c:member:`~PyTypeObject.tp_flags` field, then :c:member:`~PyTypeObject.tp_dictoffset` will be set to ``-1``, to indicate that it is unsafe to use this field.",
+    "previous": "Om bitarna :c:macro:`Py_TPFLAGS_MANAGED_DICT` är inställda i fältet :c:member:`~PyTypeObject.tp_flags`, så kommer :c:member:`~PyTypeObject.tp_dictoffset` att sättas till ``-1``, för att indikera att det är osäkert att använda detta fält.",
+    "proposal": "Om biten :c:macro:`Py_TPFLAGS_MANAGED_DICT` är inställd i fältet :c:member:`~PyTypeObject.tp_flags` sätts :c:member:`~PyTypeObject.tp_dictoffset` till ``-1`` för att ange att det är osäkert att använda fältet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d003bfcd9498de9b5c74e0cdbc813b43:l:sv",
+    "source": "An optional pointer to an instance initialization function.",
+    "previous": "En valfri pekare till en instansinitialiseringsfunktion.",
+    "proposal": "En valfri pekare till en instansinitialiseringsfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1a63506eeb1b08abf195dab562952709:l:sv",
+    "source": "This function corresponds to the :meth:`~object.__init__` method of classes.  Like :meth:`!__init__`, it is possible to create an instance without calling :meth:`!__init__`, and it is possible to reinitialize an instance by calling its :meth:`!__init__` method again.",
+    "previous": "Denna funktion motsvarar metoden :meth:`~object.__init__` för klasser.  Precis som :meth:`!__init__` är det möjligt att skapa en instans utan att anropa :meth:`!__init__`, och det är möjligt att återinitialisera en instans genom att anropa dess :meth:`!__init__`-metod igen.",
+    "proposal": "Denna funktion motsvarar metoden :meth:`~object.__init__` för klasser.  Precis som :meth:`!__init__` är det möjligt att skapa en instans utan att anropa :meth:`!__init__`, och det är möjligt att återinitialisera en instans genom att anropa dess :meth:`!__init__`-metod igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:dc138aee6f20ed6dabf1c67a013b82f8:l:sv",
+    "source": "The self argument is the instance to be initialized; the *args* and *kwds* arguments represent positional and keyword arguments of the call to :meth:`~object.__init__`.",
+    "previous": "Argumentet self är den instans som ska initialiseras; argumenten *args* och *kwds* representerar positions- och nyckelordsargument för anropet till :meth:`~object.__init__`.",
+    "proposal": "Detta fält har som standard värdet ``&PyBaseObject_Type`` (som för Python-programmerare är känt som typen :class:`object`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4714e78f82fb54a91d62aaba493b595b:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_init` function, if not ``NULL``, is called when an instance is created normally by calling its type, after the type's :c:member:`~PyTypeObject.tp_new` function has returned an instance of the type.  If the :c:member:`~PyTypeObject.tp_new` function returns an instance of some other type that is not a subtype of the original type, no :c:member:`~PyTypeObject.tp_init` function is called; if :c:member:`~PyTypeObject.tp_new` returns an instance of a subtype of the original type, the subtype's :c:member:`~PyTypeObject.tp_init` is called.",
+    "previous": "Funktionen :c:member:`~PyTypeObject.tp_init`, om den inte är ``NULL``, anropas när en instans skapas normalt genom att anropa dess typ, efter att typens funktion :c:member:`~PyTypeObject.tp_new` har returnerat en instans av typen.  Om funktionen :c:member:`~PyTypeObject.tp_new` returnerar en instans av någon annan typ som inte är en subtyp av den ursprungliga typen anropas ingen funktion :c:member:`~PyTypeObject.tp_init`; om :c:member:`~PyTypeObject.tp_new` returnerar en instans av en subtyp av den ursprungliga typen anropas subtypens funktion :c:member:`~PyTypeObject.tp_init`.",
+    "proposal": "Funktionen :c:member:`~PyTypeObject.tp_init`, om den inte är ``NULL``, anropas när en instans skapas normalt genom att anropa dess typ, efter att typens funktion :c:member:`~PyTypeObject.tp_new` har returnerat en instans av typen.  Om funktionen :c:member:`~PyTypeObject.tp_new` returnerar en instans av någon annan typ som inte är en subtyp av den ursprungliga typen anropas ingen funktion :c:member:`~PyTypeObject.tp_init`; om :c:member:`~PyTypeObject.tp_new` returnerar en instans av en subtyp av den ursprungliga typen anropas subtypens funktion :c:member:`~PyTypeObject.tp_init`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6abe7da97ebe87fcdf40dbc45aa88ec1:l:sv",
+    "source": "Returns ``0`` on success, ``-1`` and sets an exception on error.",
+    "previous": "Returnerar ``0`` vid framgång, ``-1`` och anger ett undantag vid fel.",
+    "proposal": "Returnerar ``0`` vid framgång, ``-1`` och anger ett undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:311ef413b69a4ac12a526c67fe29bbf0:l:sv",
+    "source": "For :ref:`static types <static-types>` this field does not have a default.",
+    "previous": "För :ref:`static types <static-types>` har detta fält ingen standard.",
+    "proposal": "För :ref:`static types <static-types>` har detta fält ingen standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:94a65ac336a68d0e904d776b57271cf9:l:sv",
+    "source": "An optional pointer to an instance allocation function.",
+    "previous": "En valfri pekare till en funktion för instansallokering.",
+    "proposal": "En valfri pekare till en funktion för instansallokering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b2d78a3deba018808819112f8a2d8e06:l:sv",
+    "source": "PyObject *tp_alloc(PyTypeObject *self, Py_ssize_t nitems);",
+    "previous": "PyObject *tp_alloc(PyTypeObject *self, Py_ssize_t nitems);",
+    "proposal": "PyObject *tp_alloc(PyTypeObject *self, Py_ssize_t nitems);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:747502307e27867b20dd3e0f685d3d8f:l:sv",
+    "source": "Static subtypes inherit this slot, which will be :c:func:`PyType_GenericAlloc` if inherited from :class:`object`.",
+    "previous": "Statiska subtyper ärver denna slot, som kommer att vara :c:func:`PyType_GenericAlloc` om den ärvs från :class:`object`.",
+    "proposal": "Statiska subtyper ärver denna plats, som kommer att vara :c:func:`PyType_GenericAlloc` om den ärvs från :class:`object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:9f502c8872d705334babc31eb3339920:l:sv",
+    "source": ":ref:`Heap subtypes <heap-types>` do not inherit this slot.",
+    "previous": ":ref:`Heap subtyper <heap-types>` ärver inte denna slot.",
+    "proposal": ":ref:`Heapsubtyper <heap-types>` ärver inte denna plats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:60aa12e3714c6d1286371021872658d2:l:sv",
+    "source": "For heap subtypes, this field is always set to :c:func:`PyType_GenericAlloc`.",
+    "previous": "För subtyper av heap är detta fält alltid inställt på :c:func:`PyType_GenericAlloc`.",
+    "proposal": "För heapallokerade subtyper sätts detta fält alltid till :c:func:`PyType_GenericAlloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3f60b244d0e3888d50a4092e379caaa2:l:sv",
+    "source": "For static subtypes, this slot is inherited (see above).",
+    "previous": "För statiska subtyper ärvs denna plats (se ovan).",
+    "proposal": "För statiska subtyper ärvs denna plats (se ovan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:765091eee086f8425c3af77aaa8fd2b8:l:sv",
+    "source": "An optional pointer to an instance creation function.",
+    "previous": "En valfri pekare till en funktion för att skapa en instans.",
+    "proposal": "En valfri pekare till en funktion för att skapa en instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:85ac245eb102dd77383fe09ffa097524:l:sv",
+    "source": "The *subtype* argument is the type of the object being created; the *args* and *kwds* arguments represent positional and keyword arguments of the call to the type.  Note that *subtype* doesn't have to equal the type whose :c:member:`~PyTypeObject.tp_new` function is called; it may be a subtype of that type (but not an unrelated type).",
+    "previous": "Argumentet *subtype* är typen av det objekt som skapas; argumenten *args* och *kwds* representerar positions- och nyckelordsargument i anropet till typen.  Observera att *subtype* inte behöver vara lika med den typ vars :c:member:`~PyTypeObject.tp_new`-funktion anropas; det kan vara en subtyp av den typen (men inte en orelaterad typ).",
+    "proposal": "Argumentet *subtype* är typen av det objekt som skapas; argumenten *args* och *kwds* representerar positions- och nyckelordsargument i anropet till typen.  Observera att *subtype* inte behöver vara samma som den typ vars :c:member:`~PyTypeObject.tp_new`-funktion anropas; det kan vara en subtyp av den typen (men inte en obesläktad typ).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a0cd310f1bd25ddc96a1da48dfe9f405:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_new` function should call ``subtype->tp_alloc(subtype, nitems)`` to allocate space for the object, and then do only as much further initialization as is absolutely necessary.  Initialization that can safely be ignored or repeated should be placed in the :c:member:`~PyTypeObject.tp_init` handler.  A good rule of thumb is that for immutable types, all initialization should take place in :c:member:`~PyTypeObject.tp_new`, while for mutable types, most initialization should be deferred to :c:member:`~PyTypeObject.tp_init`.",
+    "previous": "Funktionen :c:member:`~PyTypeObject.tp_new` bör anropa ``subtype->tp_alloc(subtype, nitems)`` för att allokera utrymme för objektet, och sedan bara göra så mycket ytterligare initialisering som är absolut nödvändigt.  Initialisering som säkert kan ignoreras eller upprepas bör placeras i handlaren :c:member:`~PyTypeObject.tp_init`.  En bra tumregel är att för oföränderliga typer bör all initialisering ske i :c:member:`~PyTypeObject.tp_new`, medan för föränderliga typer bör de flesta initialiseringar skjutas upp till :c:member:`~PyTypeObject.tp_init`.",
+    "proposal": "Funktionen :c:member:`~PyTypeObject.tp_new` bör anropa ``subtype->tp_alloc(subtype, nitems)`` för att allokera utrymme för objektet, och sedan bara göra så mycket ytterligare initialisering som är absolut nödvändigt.  Initialisering som säkert kan ignoreras eller upprepas bör placeras i hanteraren :c:member:`~PyTypeObject.tp_init`.  En bra tumregel är att för oföränderliga typer bör all initialisering ske i :c:member:`~PyTypeObject.tp_new`, medan för ändringsbara typer bör det mesta av initialiseringen skjutas upp till :c:member:`~PyTypeObject.tp_init`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:80b9352b1c7b69813a95cdcf0dbabf53:l:sv",
+    "source": "Set the :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` flag to disallow creating instances of the type in Python.",
+    "previous": "Ange flaggan :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` för att inte tillåta att instanser av typen skapas i Python.",
+    "proposal": "Ange flaggan :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` för att inte tillåta att instanser av typen skapas i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:32b5436c14a8a292a3a458dc115217a5:l:sv",
+    "source": "This field is inherited by subtypes, except it is not inherited by :ref:`static types <static-types>` whose :c:member:`~PyTypeObject.tp_base` is ``NULL`` or ``&PyBaseObject_Type``.",
+    "previous": "Detta fält ärvs av subtyper, förutom att det inte ärvs av :ref:`static types <static-types>` vars :c:member:`~PyTypeObject.tp_base` är ``NULL`` eller ``&amp;PyBaseObject_Type``.",
+    "proposal": "Detta fält ärvs av subtyper, förutom av :ref:`statiska typer <static-types>` vars :c:member:`~PyTypeObject.tp_base` är ``NULL`` eller ``&PyBaseObject_Type``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:324bb950fb1c735a32a4732349d1241c:l:sv",
+    "source": "For :ref:`static types <static-types>` this field has no default. This means if the slot is defined as ``NULL``, the type cannot be called to create new instances; presumably there is some other way to create instances, like a factory function.",
+    "previous": "För :ref:`static types <static-types>` har detta fält ingen standard. Detta innebär att om slot definieras som ``NULL`` kan typen inte anropas för att skapa nya instanser; förmodligen finns det något annat sätt att skapa instanser, som en fabriksfunktion.",
+    "proposal": "För :ref:`static types <static-types>` har detta fält ingen standard. Detta innebär att om platsen definieras som ``NULL`` kan typen inte anropas för att skapa nya instanser; förmodligen finns det något annat sätt att skapa instanser, som en fabriksfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:32043098e3f462ab175c3109d8903dee:l:sv",
+    "source": "void tp_free(void *self);",
+    "previous": "void tp_free(void *self);",
+    "proposal": "void tp_free(void *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7e58c507bd957c7f7fcff17e5fa880a9:l:sv",
+    "source": "While this field is still supported, :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` should be used instead, if at all possible.",
+    "previous": "Även om detta fält fortfarande stöds bör :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` användas i stället, om det är möjligt.",
+    "proposal": "Även om detta fält fortfarande stöds bör :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` användas i stället, om det är möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cde7a209f38894c1bf853dcef701b56c:l:sv",
+    "source": "If the instances of this type are weakly referenceable, this field is greater than zero and contains the offset in the instance structure of the weak reference list head (ignoring the GC header, if present); this offset is used by :c:func:`PyObject_ClearWeakRefs` and the ``PyWeakref_*`` functions.  The instance structure needs to include a field of type :c:expr:`PyObject*` which is initialized to ``NULL``.",
+    "previous": "Om instanserna av denna typ är svagt refererbara, är detta fält större än noll och innehåller offset i instansstrukturen för huvudet på listan över svaga referenser (ignorerar GC-headern, om sådan finns); denna offset används av funktionerna :c:func:`PyObject_ClearWeakRefs` och ``PyWeakref_*``.  Instansstrukturen måste innehålla ett fält av typen :c:expr:`PyObject*` som initialiseras till ``NULL``.",
+    "proposal": "Om instanserna av denna typ kan ha svaga referenser är detta fält större än noll och innehåller offseten i instansstrukturen till huvudet på listan över svaga referenser (utan att räkna med GC-huvudet, om det finns). Denna offset används av :c:func:`PyObject_ClearWeakRefs` och funktionerna i ``PyWeakref_*``. Instansstrukturen måste innehålla ett fält av typen :c:expr:`PyObject*` som initialiseras till ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2416773673dcaf6570d063fc3255ab4a:l:sv",
+    "source": "Do not confuse this field with :c:member:`~PyTypeObject.tp_weaklist`; that is the list head for weak references to the type object itself.",
+    "previous": "Förväxla inte detta fält med :c:member:`~PyTypeObject.tp_weaklist`; det är listhuvudet för svaga referenser till typobjektet självt.",
+    "proposal": "Förväxla inte detta fält med :c:member:`~PyTypeObject.tp_weaklist`; det är listans huvud för svaga referenser till typobjektet självt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1ed3bb9022ebef47176db2d49a98f10e:l:sv",
+    "source": "It is an error to set both the :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` bit and :c:member:`~PyTypeObject.tp_weaklistoffset`.",
+    "previous": "Det är ett fel att ange både :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` bit och :c:member:`~PyTypeObject.tp_weaklistoffset`.",
+    "proposal": "Det är ett fel att ange både biten :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` och :c:member:`~PyTypeObject.tp_weaklistoffset`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4aee1172727d18353781ecd6d204759f:l:sv",
+    "source": "This field is inherited by subtypes, but see the rules listed below. A subtype may override this offset; this means that the subtype uses a different weak reference list head than the base type.  Since the list head is always found via :c:member:`~PyTypeObject.tp_weaklistoffset`, this should not be a problem.",
+    "previous": "Detta fält ärvs av subtyper, men se de regler som anges nedan. En subtyp kan åsidosätta denna offset; detta innebär att subtypen använder ett annat listhuvud för svaga referenser än bastypen.  Eftersom listhuvudet alltid hittas via :c:member:`~PyTypeObject.tp_weaklistoffset`, bör detta inte vara något problem.",
+    "proposal": "Detta fält ärvs av subtyper, men se de regler som anges nedan. En subtyp kan åsidosätta denna offset; detta innebär att subtypen använder ett annat listhuvud för svaga referenser än bastypen.  Eftersom listhuvudet alltid hittas via :c:member:`~PyTypeObject.tp_weaklistoffset`, bör detta inte vara något problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d49d88a4643401b8f4be006c662d47b0:l:sv",
+    "source": "If the :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` bit is set in the :c:member:`~PyTypeObject.tp_flags` field, then :c:member:`~PyTypeObject.tp_weaklistoffset` will be set to a negative value, to indicate that it is unsafe to use this field.",
+    "previous": "Om bitarna :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` är inställda i fältet :c:member:`~PyTypeObject.tp_flags`, kommer :c:member:`~PyTypeObject.tp_weaklistoffset` att sättas till ett negativt värde, för att indikera att det är osäkert att använda detta fält.",
+    "proposal": "Om biten :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` är inställd i fältet :c:member:`~PyTypeObject.tp_flags`, kommer :c:member:`~PyTypeObject.tp_weaklistoffset` att sättas till ett negativt värde, för att indikera att det är osäkert att använda detta fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1142fb3a6cd5635d335b4dad0ecb4e78:l:sv",
+    "source": "An optional pointer to a function that returns an :term:`iterator` for the object.  Its presence normally signals that the instances of this type are :term:`iterable` (although sequences may be iterable without this function).",
+    "previous": "En valfri pekare till en funktion som returnerar en :term:`iterator` för objektet.  Dess närvaro signalerar normalt att instanser av denna typ är :term:`iterabla` (även om sekvenser kan vara iterabla utan denna funktion).",
+    "proposal": "En valfri pekare till en funktion som returnerar en :term:`iterator` för objektet.  Dess närvaro signalerar normalt att instanser av denna typ är :term:`iterable` (även om sekvenser kan vara iterabla utan denna funktion).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:3fe1b678f7e294206c4a158e484b3cf9:l:sv",
+    "source": "This function has the same signature as :c:func:`PyObject_GetIter`::",
+    "previous": "Denna funktion har samma signatur som :c:func:`PyObject_GetIter`::",
+    "proposal": "Denna funktion har samma signatur som :c:func:`PyObject_GetIter`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0cc6417fafe21fe8fe1cce029fd36128:l:sv",
+    "source": "PyObject *tp_iter(PyObject *self);",
+    "previous": "PyObject *tp_iter(PyObject *self);",
+    "proposal": "PyObject *tp_iter(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2ac5507ff24ab31456daa50a046a359c:l:sv",
+    "source": "An optional pointer to a function that returns the next item in an :term:`iterator`. The signature is::",
+    "previous": "En valfri pekare till en funktion som returnerar nästa objekt i en :term:`iterator`. Signaturen är::",
+    "proposal": "En valfri pekare till en funktion som returnerar nästa objekt i en :term:`iterator`. Signaturen är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:48d389f8060d04af6cf4752a6b618706:l:sv",
+    "source": "PyObject *tp_iternext(PyObject *self);",
+    "previous": "PyObject *tp_iternext(PyObject *self);",
+    "proposal": "PyObject *tp_iternext(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:babcf3f692ffbaf0c80014ef8a4a92df:l:sv",
+    "source": "Iterator types should also define the :c:member:`~PyTypeObject.tp_iter` function, and that function should return the iterator instance itself (not a new iterator instance).",
+    "previous": "Iteratortyper bör också definiera funktionen :c:member:`~PyTypeObject.tp_iter`, och den funktionen bör returnera själva iteratorinstansen (inte en ny iteratorinstans).",
+    "proposal": "Iteratortyper bör också definiera funktionen :c:member:`~PyTypeObject.tp_iter`, och den funktionen bör returnera själva iteratorinstansen (inte en ny iteratorinstans).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a627f41a409da7da36d9ffadf0e4de42:l:sv",
+    "source": "This function has the same signature as :c:func:`PyIter_Next`.",
+    "previous": "Denna funktion har samma signatur som :c:func:`PyIter_Next`.",
+    "proposal": "Denna funktion har samma signatur som :c:func:`PyIter_Next`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:244c347470c5e03e76e59d9797e71f3e:l:sv",
+    "source": "An optional pointer to a static ``NULL``-terminated array of :c:type:`PyMethodDef` structures, declaring regular methods of this type.",
+    "previous": "En valfri pekare till en statisk ``NULL``-terminerad array av :c:type:`PyMethodDef`-strukturer, som deklarerar vanliga metoder av denna typ.",
+    "proposal": "En valfri pekare till en statisk ``NULL``-terminerad array av :c:type:`PyMethodDef`-strukturer, som deklarerar vanliga metoder av denna typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:713ca0e6f139dc6df4bb180329ca34b4:l:sv",
+    "source": "For each entry in the array, an entry is added to the type's dictionary (see :c:member:`~PyTypeObject.tp_dict` below) containing a method descriptor.",
+    "previous": "För varje post i matrisen läggs en post till i typens dictionary (se :c:member:`~PyTypeObject.tp_dict` nedan) som innehåller en metoddeskriptor.",
+    "proposal": "För varje post i matrisen läggs en post till i typens dictionary (se :c:member:`~PyTypeObject.tp_dict` nedan) som innehåller en metoddeskriptor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6be7026d10d41789bbf0d110a2cdf58b:l:sv",
+    "source": "An optional pointer to a static ``NULL``-terminated array of :c:type:`PyMemberDef` structures, declaring regular data members (fields or slots) of instances of this type.",
+    "previous": "En valfri pekare till en statisk ``NULL``-terminerad array av :c:type:`PyMemberDef`-strukturer, som deklarerar vanliga datamedlemmar (fält eller slots) för instanser av denna typ.",
+    "proposal": "En valfri pekare till en statisk ``NULL``-terminerad array av :c:type:`PyMemberDef`-strukturer, som deklarerar vanliga datamedlemmar (fält eller slots) för instanser av denna typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:6968b6f93af6b2273a8ec6e1b6dadc8c:l:sv",
+    "source": "For each entry in the array, an entry is added to the type's dictionary (see :c:member:`~PyTypeObject.tp_dict` below) containing a member descriptor.",
+    "previous": "För varje post i matrisen läggs en post till i typens dictionary (se :c:member:`~PyTypeObject.tp_dict` nedan) som innehåller en medlemsdeskriptor.",
+    "proposal": "För varje post i matrisen läggs en post till i typens dictionary (se :c:member:`~PyTypeObject.tp_dict` nedan) som innehåller en medlemsdeskriptor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d75c01819c3d759d5bd4d89aafe242f1:l:sv",
+    "source": "An optional pointer to a static ``NULL``-terminated array of :c:type:`PyGetSetDef` structures, declaring computed attributes of instances of this type.",
+    "previous": "En valfri pekare till en statisk ``NULL``-terminerad array av :c:type:`PyGetSetDef`-strukturer, som deklarerar beräknade attribut för instanser av denna typ.",
+    "proposal": "Använd inte denna flagga om en klass inte ska kunna instansieras direkt men dess underklasser ska kunna instansieras (t.ex. för en :term:`abstract base class`). Låt i stället :c:member:`~PyTypeObject.tp_new` lyckas enbart för underklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:525cc759ff72d424380c4909a92b8ab5:l:sv",
+    "source": "For each entry in the array, an entry is added to the type's dictionary (see :c:member:`~PyTypeObject.tp_dict` below) containing a getset descriptor.",
+    "previous": "För varje post i matrisen läggs en post till i typens dictionary (se :c:member:`~PyTypeObject.tp_dict` nedan) som innehåller en getset-descriptor.",
+    "proposal": "För varje post i matrisen läggs en post till i typens dictionary (se :c:member:`~PyTypeObject.tp_dict` nedan) som innehåller en getset-descriptor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5a521dd691c4ed51d50dacc5ca57b770:l:sv",
+    "source": "Slot initialization is subject to the rules of initializing globals. C99 requires the initializers to be \"address constants\".  Function designators like :c:func:`PyType_GenericNew`, with implicit conversion to a pointer, are valid C99 address constants.",
+    "previous": "Slotinitialisering är föremål för reglerna för initialisering av globaler. C99 kräver att initialisatorerna är \"adresskonstanter\".  Funktionsbeteckningar som :c:func:`PyType_GenericNew`, med implicit konvertering till en pekare, är giltiga C99-adresskonstanter.",
+    "proposal": "Slotinitialisering är föremål för reglerna för initialisering av globaler. C99 kräver att initialisatorerna är \"adresskonstanter\".  Funktionsbeteckningar som :c:func:`PyType_GenericNew`, med implicit konvertering till en pekare, är giltiga C99-adresskonstanter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

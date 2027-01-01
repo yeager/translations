@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c4108ac64b5e30b9f02c9c3d35a14d4c:l:sv",
+    "source": "However, the unary '&' operator applied to a non-static variable like :c:data:`PyBaseObject_Type` is not required to produce an address constant.  Compilers may support this (gcc does), MSVC does not. Both compilers are strictly standard conforming in this particular behavior.",
+    "previous": "Den unära operatorn '&' som används på en icke-statisk variabel som :c:data:`PyBaseObject_Type` är dock inte nödvändig för att producera en adresskonstant.  Kompilatorer kan stödja detta (gcc gör det), MSVC gör det inte. Båda kompilatorerna är strikt standardkonforma i detta speciella beteende.",
+    "proposal": "Den unära operatorn & tillämpad på en icke-statisk variabel som :c:data:`PyBaseObject_Type` behöver dock inte ge en adresskonstant. Kompilatorer kan stödja detta (gcc gör det, MSVC gör det inte). Båda kompilatorerna följer standarden strikt i detta avseende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:04c5e6e15520c5a55ec104b0cf55fb1a:l:sv",
+    "source": "Consequently, :c:member:`~PyTypeObject.tp_base` should be set in the extension module's init function.",
+    "previous": "Följaktligen bör :c:member:`~PyTypeObject.tp_base` anges i tilläggsmodulens init-funktion.",
+    "proposal": "Följaktligen bör :c:member:`~PyTypeObject.tp_base` anges i tilläggsmodulens initieringsfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4b5d67da232e891e4e4c5eb4cb93ae9c:l:sv",
+    "source": "This field is not inherited by subtypes (obviously).",
+    "previous": "Detta fält ärvs inte av subtyper (naturligtvis).",
+    "proposal": "Detta fält ärvs inte av subtyper (naturligtvis).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7badb98bed1eb810f9668bc536d8da61:l:sv",
+    "source": "This field defaults to ``&PyBaseObject_Type`` (which to Python programmers is known as the type :class:`object`).",
+    "previous": "Detta fält är som standard ``&PyBaseObject_Type`` (som för Python-programmerare är känt som typen :class:`object`).",
+    "proposal": "Detta fält är som standard ``&PyBaseObject_Type`` (som för Python-programmerare är känt som typen :class:`object`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:a1d81b882f642ebe61ef4ea7ae9bf868:l:sv",
+    "source": "The type's dictionary is stored here by :c:func:`PyType_Ready`.",
+    "previous": "Typens ordbok lagras här av :c:func:`PyType_Ready`.",
+    "proposal": "Typens ordbok lagras här av :c:func:`PyType_Ready`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:2cdeadf4e94c640de4e5a6489811ce84:l:sv",
+    "source": "This field should normally be initialized to ``NULL`` before PyType_Ready is called; it may also be initialized to a dictionary containing initial attributes for the type.  Once :c:func:`PyType_Ready` has initialized the type, extra attributes for the type may be added to this dictionary only if they don't correspond to overloaded operations (like :meth:`~object.__add__`).  Once initialization for the type has finished, this field should be treated as read-only.",
+    "previous": "Detta fält bör normalt initialiseras till ``NULL`` innan PyType_Ready anropas; det kan också initialiseras till en dictionary som innehåller initiala attribut för typen.  När :c:func:`PyType_Ready` har initialiserat typen kan extra attribut för typen läggas till i denna ordbok endast om de inte motsvarar överbelastade operationer (som :meth:`~object.__add__`).  När initialiseringen av typen har avslutats bör detta fält behandlas som skrivskyddat.",
+    "proposal": "Detta fält bör normalt initialiseras till ``NULL`` innan PyType_Ready anropas; det kan också initialiseras till en ordbok som innehåller initiala attribut för typen.  När :c:func:`PyType_Ready` har initialiserat typen kan extra attribut för typen läggas till i denna ordbok endast om de inte motsvarar överlagrade operationer (som :meth:`~object.__add__`).  När initialiseringen av typen har avslutats bör detta fält behandlas som skrivskyddat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:03f7188e62c329ed615cf5f475bec3aa:l:sv",
+    "source": "Some types may not store their dictionary in this slot. Use :c:func:`PyType_GetDict` to retrieve the dictionary for an arbitrary type.",
+    "previous": "Vissa typer kanske inte lagrar sin ordbok i denna slot. Använd :c:func:`PyType_GetDict` för att hämta ordlistan för en godtycklig typ.",
+    "proposal": "Vissa typer kanske inte lagrar sin ordbok i denna plats. Använd :c:func:`PyType_GetDict` för att hämta ordboken för en godtycklig typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f6a99e282e690e21293e2fa6297979c7:l:sv",
+    "source": "Internals detail: For static builtin types, this is always ``NULL``. Instead, the dict for such types is stored on ``PyInterpreterState``. Use :c:func:`PyType_GetDict` to get the dict for an arbitrary type.",
+    "previous": "Intern detalj: För statiska inbyggda typer är detta alltid ``NULL``. Istället lagras dict för sådana typer på ``PyInterpreterState``. Använd :c:func:`PyType_GetDict` för att få fram dict för en godtycklig typ.",
+    "proposal": "Intern detalj. För statiska inbyggda typer är detta alltid ``NULL``. I stället lagras ordboken för sådana typer på ``PyInterpreterState``. Använd :c:func:`PyType_GetDict` för att hämta ordboken för en godtycklig typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:542dd7195a26a4f4771cc61ba83fd3a9:l:sv",
+    "source": "If this field is ``NULL``, :c:func:`PyType_Ready` will assign a new dictionary to it.",
+    "previous": "Om detta fält är ``NULL`` kommer :c:func:`PyType_Ready` att tilldela det en ny ordbok.",
+    "proposal": "Om detta fält är ``NULL`` kommer :c:func:`PyType_Ready` att tilldela det en ny ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:4997eb042a1aca1f1a9794a9a131fabf:l:sv",
+    "source": "It is not safe to use :c:func:`PyDict_SetItem` on or otherwise modify :c:member:`~PyTypeObject.tp_dict` with the dictionary C-API.",
+    "previous": "Det är inte säkert att använda :c:func:`PyDict_SetItem` på eller på annat sätt modifiera :c:member:`~PyTypeObject.tp_dict` med dictionary C-API.",
+    "proposal": "Det är inte säkert att använda :c:func:`PyDict_SetItem` på :c:member:`~PyTypeObject.tp_dict` eller att på annat sätt ändra det med ordbokens C-API.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b18197abf8640b511abacb330b97a677:l:sv",
+    "source": "An optional pointer to a \"descriptor get\" function.",
+    "previous": "En valfri pekare till en \"descriptor get\"-funktion.",
+    "proposal": "En valfri pekare till en \"descriptor get\"-funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cf9a98a84a0be1b8ebf4c5f2cd18d570:l:sv",
+    "source": "The function signature is::",
+    "previous": "Funktionens signatur är::",
+    "proposal": "Funktionens signatur är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:60e5ebf088df3eb6b80e7f9889231c8a:l:sv",
+    "source": "The *value* argument is set to ``NULL`` to delete the value.",
+    "previous": "Argumentet *värde* sätts till ``NULL`` för att ta bort värdet.",
+    "proposal": "Argumentet *value* sätts till ``NULL`` för att ta bort värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:410f55225665b2d4f90da0ea09babe66:l:sv",
+    "source": "While this field is still supported, :c:macro:`Py_TPFLAGS_MANAGED_DICT` should be used instead, if at all possible.",
+    "previous": "Även om detta fält fortfarande stöds, bör :c:macro:`Py_TPFLAGS_MANAGED_DICT` användas istället, om det är möjligt.",
+    "proposal": "Även om detta fält fortfarande stöds, bör :c:macro:`Py_TPFLAGS_MANAGED_DICT` användas istället, om det är möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:036fda0463df2f548a6c9ce23280ec25:l:sv",
+    "source": "If the instances of this type have a dictionary containing instance variables, this field is non-zero and contains the offset in the instances of the type of the instance variable dictionary; this offset is used by :c:func:`PyObject_GenericGetAttr`.",
+    "previous": "Om instanserna av denna typ har en ordbok som innehåller instansvariabler, är detta fält icke-noll och innehåller offset i instanserna av typen av instansvariabelordboken; denna offset används av :c:func:`PyObject_GenericGetAttr`.",
+    "proposal": "Om instanserna av denna typ har en ordbok som innehåller instansvariabler är detta fält skilt från noll och innehåller offseten till instansvariablernas ordbok i typens instanser. Denna offset används av :c:func:`PyObject_GenericGetAttr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0a744f28cfcdb182eb37f8a96a0ea883:l:sv",
+    "source": "Do not confuse this field with :c:member:`~PyTypeObject.tp_dict`; that is the dictionary for attributes of the type object itself.",
+    "previous": "Förväxla inte detta fält med :c:member:`~PyTypeObject.tp_dict`; det är ordlistan för attribut för själva typobjektet.",
+    "proposal": "Förväxla inte detta fält med :c:member:`~PyTypeObject.tp_dict`; det är ordboken för attribut för själva typobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:72410726a83d5638dc136e1f5ae90079:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_dictoffset` should be regarded as write-only. To get the pointer to the dictionary call :c:func:`PyObject_GenericGetDict`. Calling :c:func:`PyObject_GenericGetDict` may need to allocate memory for the dictionary, so it is may be more efficient to call :c:func:`PyObject_GetAttr` when accessing an attribute on the object.",
+    "previous": ":c:member:`~PyTypeObject.tp_dictoffset` bör betraktas som skrivskyddad. För att få pekaren till ordlistan anropa :c:func:`PyObject_GenericGetDict`. Anrop av :c:func:`PyObject_GenericGetDict` kan behöva allokera minne för ordlistan, så det kan vara mer effektivt att anropa :c:func:`PyObject_GetAttr` när man vill komma åt ett attribut på objektet.",
+    "proposal": "Enbart skrivning bör tillåtas till :c:member:`~PyTypeObject.tp_dictoffset`. För att få pekaren till ordboken anropas :c:func:`PyObject_GenericGetDict`. Anropet kan behöva allokera minne för ordboken, så det kan vara effektivare att anropa :c:func:`PyObject_GetAttr` när man vill komma åt ett attribut på objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:20498dfbf4b998cdcbc4aff72d7acc7f:l:sv",
+    "source": "It is an error to set both the :c:macro:`Py_TPFLAGS_MANAGED_DICT` bit and :c:member:`~PyTypeObject.tp_dictoffset`.",
+    "previous": "Det är ett fel att ange både :c:macro:`Py_TPFLAGS_MANAGED_DICT` bit och :c:member:`~PyTypeObject.tp_dictoffset`.",
+    "proposal": "Det är ett fel att ange både biten :c:macro:`Py_TPFLAGS_MANAGED_DICT` och :c:member:`~PyTypeObject.tp_dictoffset`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5629be9b6be4927c362b0f5a12f4d457:l:sv",
+    "source": "This field is inherited by subtypes. A subtype should not override this offset; doing so could be unsafe, if C code tries to access the dictionary at the previous offset. To properly support inheritance, use :c:macro:`Py_TPFLAGS_MANAGED_DICT`.",
+    "previous": "Detta fält ärvs av subtyper. En subtyp bör inte åsidosätta denna offset; det kan vara osäkert om C-kod försöker komma åt ordboken vid den tidigare offset. För att korrekt stödja arv, använd :c:macro:`Py_TPFLAGS_MANAGED_DICT`.",
+    "proposal": "Detta fält ärvs av subtyper. En subtyp bör inte åsidosätta denna offset; det kan vara osäkert om C-kod försöker komma åt ordboken vid den tidigare offset. För att korrekt stödja arv, använd :c:macro:`Py_TPFLAGS_MANAGED_DICT`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:ddf935970a81060e2a3dd9f6f49740b5:l:sv",
+    "source": "This slot has no default.  For :ref:`static types <static-types>`, if the field is ``NULL`` then no :attr:`~object.__dict__` gets created for instances.",
+    "previous": "Denna slot har ingen standard.  För :ref:``static types <static-types>``, om fältet är ``NULL`` så skapas ingen :attr:`~object.__dict__` för instanser.",
+    "proposal": "Denna plats har inget standardvärde. För :ref:`statiska typer <static-types>` skapas inget :attr:`~object.__dict__` för instanser om fältet är ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7dd85e4f48e5223c904712ebac95b88b:l:sv",
+    "source": "This function must free the memory allocated by :c:member:`~PyTypeObject.tp_alloc`.",
+    "previous": "Denna funktion måste frigöra det minne som allokerats av :c:member:`~PyTypeObject.tp_alloc`.",
+    "proposal": "Denna funktion måste frigöra det minne som allokerats av :c:member:`~PyTypeObject.tp_alloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:45a555d42564fb6bc47c08340b76bb9d:l:sv",
+    "source": "Static subtypes inherit this slot, which will be :c:func:`PyObject_Free` if inherited from :class:`object`.  Exception: If the type supports garbage collection (i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set in :c:member:`~PyTypeObject.tp_flags`) and it would inherit :c:func:`PyObject_Free`, then this slot is not inherited but instead defaults to :c:func:`PyObject_GC_Del`.",
+    "previous": "Statiska subtyper ärver denna slot, som kommer att vara :c:func:`PyObject_Free` om den ärvs från :class:`object`.  Undantag för detta: Om typen stöder garbage collection (dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd i :c:member:`~PyTypeObject.tp_flags`) och den skulle ärva :c:func:`PyObject_Free`, ärvs inte denna slot utan är istället standardvärdet för :c:func:`PyObject_GC_Del`.",
+    "proposal": "Statiska subtyper ärver denna plats, som blir :c:func:`PyObject_Free` om den ärvs från :class:`object`. Undantag är om typen stöder skräpinsamling (dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd i :c:member:`~PyTypeObject.tp_flags`) och annars skulle ärva :c:func:`PyObject_Free`. Då ärvs inte platsen, utan får i stället standardvärdet :c:func:`PyObject_GC_Del`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:27f43dc0841719fb2347301059429850:l:sv",
+    "source": "For :ref:`heap subtypes <heap-types>`, this slot defaults to a deallocator suitable to match :c:func:`PyType_GenericAlloc` and the value of the :c:macro:`Py_TPFLAGS_HAVE_GC` flag.",
+    "previous": "För :ref:``heap subtypes <heap-types>``, är standardvärdet för denna plats en deallokator som är lämplig för att matcha :c:func:`PyType_GenericAlloc` och värdet på flaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "proposal": "För :ref:`heapallokerade subtyper <heap-types>` är standardvärdet för denna plats en deallokator som passar :c:func:`PyType_GenericAlloc` och värdet på flaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:7e73701b041acf6e0b1e85a5a16f5106:l:sv",
+    "source": "The garbage collector needs to know whether a particular object is collectible or not.  Normally, it is sufficient to look at the object's type's :c:member:`~PyTypeObject.tp_flags` field, and check the :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit.  But some types have a mixture of statically and dynamically allocated instances, and the statically allocated instances are not collectible.  Such types should define this function; it should return ``1`` for a collectible instance, and ``0`` for a non-collectible instance. The signature is::",
+    "previous": "Garbage collector behöver veta om ett visst objekt är insamlingsbart eller inte.  Normalt räcker det att titta på objekttypens fält :c:member:`~PyTypeObject.tp_flags` och kontrollera flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC`.  Men vissa typer har en blandning av statiskt och dynamiskt allokerade instanser, och de statiskt allokerade instanserna är inte insamlingsbara.  Sådana typer bör definiera denna funktion; den bör returnera ``1`` för en samlingsbar instans och ``0`` för en icke-samlingsbar instans. Signaturen är::",
+    "proposal": "Skräpinsamlaren behöver veta om ett visst objekt kan samlas in eller inte. Normalt räcker det att titta på objekttypens fält :c:member:`~PyTypeObject.tp_flags` och kontrollera flaggbiten :c:macro:`Py_TPFLAGS_HAVE_GC`. Vissa typer har dock både statiskt och dynamiskt allokerade instanser, och de statiskt allokerade instanserna kan inte samlas in. Sådana typer bör definiera denna funktion, som ska returnera ``1`` för en instans som kan samlas in och ``0`` för en som inte kan samlas in. Signaturen är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:aefc872de1f9fd810a74b7f343dcc5fc:l:sv",
+    "source": "int tp_is_gc(PyObject *self);",
+    "previous": "int tp_is_gc(PyObject *self);",
+    "proposal": "int tp_is_gc(PyObject *self);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5161e40761fdc48a434101df3a804854:l:sv",
+    "source": "(The only example of this are types themselves.  The metatype, :c:data:`PyType_Type`, defines this function to distinguish between statically and :ref:`dynamically allocated types <heap-types>`.)",
+    "previous": "(Det enda exemplet på detta är typerna själva.  Metatypen, :c:data:`PyType_Type`, definierar den här funktionen för att skilja mellan statiskt och :ref:`dynamiskt allokerade typer <heap-types>`.)",
+    "proposal": "(Det enda exemplet på detta är typerna själva.  Metatypen, :c:data:`PyType_Type`, definierar den här funktionen för att skilja mellan statiskt och :ref:`dynamiskt allokerade typer <heap-types>`.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:af16f838817e97439b2584734fc52240:l:sv",
+    "source": "This slot has no default.  If this field is ``NULL``, :c:macro:`Py_TPFLAGS_HAVE_GC` is used as the functional equivalent.",
+    "previous": "Denna slot har ingen standard.  Om detta fält är ``NULL``, används :c:macro:`Py_TPFLAGS_HAVE_GC` som funktionell motsvarighet.",
+    "proposal": "Denna plats har inget standardvärde.  Om detta fält är ``NULL``, används :c:macro:`Py_TPFLAGS_HAVE_GC` som funktionell motsvarighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:b4d9bfbb7f79eac73c5380390277e2ab:l:sv",
+    "source": "Tuple of base types.",
+    "previous": "Tupel av bastyper.",
+    "proposal": "Tupel av bastyper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:e3593d7018c0c6ded5a2df1ad3cbbb30:l:sv",
+    "source": "This field should be set to ``NULL`` and treated as read-only. Python will fill it in when the type is :c:func:`initialized <PyType_Ready>`.",
+    "previous": "Detta fält bör sättas till ``NULL`` och behandlas som skrivskyddat. Python kommer att fylla i det när typen är :c:func:`initialiserad <PyType_Ready>`.",
+    "proposal": "Tupel som innehåller den utökade uppsättningen bastyper i metodupplösningsordning, med typen själv först och :class:`object` sist.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:609b9a6fcde50a2da052b823fd9b81d9:l:sv",
+    "source": "Multiple inheritance does not work well for statically defined types. If you set ``tp_bases`` to a tuple, Python will not raise an error, but some slots will only be inherited from the first base.",
+    "previous": "Multipel nedärvning fungerar inte bra för statiskt definierade typer. Om du ställer in ``tp_bases`` till en tupel kommer Python inte att ge upphov till ett fel, men vissa slots kommer endast att ärvas från den första basen.",
+    "proposal": "Multipel nedärvning fungerar inte bra för statiskt definierade typer. Om du ställer in ``tp_bases`` till en tupel kommer Python inte att ge upphov till ett fel, men vissa slots kommer endast att ärvas från den första basen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:cb054a319da7e1b5fc1e42f5af01e3f9:l:sv",
+    "source": "This field is not inherited.",
+    "previous": "Detta fält är inte ärftligt.",
+    "proposal": "Detta fält är inte ärftligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:886f815ff26666d590ecb0f136b5979b:l:sv",
+    "source": "Tuple containing the expanded set of base types, starting with the type itself and ending with :class:`object`, in Method Resolution Order.",
+    "previous": "Tupel som innehåller den utökade uppsättningen bastyper, som börjar med typen själv och slutar med :class:`object`, i Method Resolution Order.",
+    "proposal": "Tupel som innehåller den utökade uppsättningen bastyper, som börjar med typen själv och slutar med :class:`object`, i metodupplösningsordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:f38e8c5dca210ea5c4d02123f229f7fd:l:sv",
+    "source": "This field is not inherited; it is calculated fresh by :c:func:`PyType_Ready`.",
+    "previous": "Detta fält är inte ärftligt, utan beräknas av :c:func:`PyType_Ready`.",
+    "proposal": "Detta fält är inte ärftligt, utan beräknas på nytt av :c:func:`PyType_Ready`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:bb2ded3cbdee15b82da37da1568e20c0:l:sv",
+    "source": "Unused.  Internal use only.",
+    "previous": "Oanvänd.  Endast för internt bruk.",
+    "proposal": "Oanvänd.  Endast för internt bruk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:d6a5ee3990be1b5d95da5e02ef9ffd71:l:sv",
+    "source": "To get a list of subclasses, call the Python method :py:meth:`~type.__subclasses__`.",
+    "previous": "För att få en lista över underklasser anropar du Python-metoden :py:meth:`~type.__subclasses__`.",
+    "proposal": "För att få en lista över underklasser anropar du Python-metoden :py:meth:`~type.__subclasses__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8d9b95bb91e9ad6431e0aeffe44ada20:l:sv",
+    "source": "For some types, this field does not hold a valid :c:expr:`PyObject*`. The type was changed to :c:expr:`void*` to indicate this.",
+    "previous": "För vissa typer innehåller detta fält inte ett giltigt :c:expr:`PyObject*`. Typen ändrades till :c:expr:`void*` för att ange detta.",
+    "proposal": "För vissa typer innehåller detta fält inte ett giltigt :c:expr:`PyObject*`. Typen ändrades till :c:expr:`void*` för att ange detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:1db94eb4f405423982267ce9eee77b14:l:sv",
+    "source": "Internals detail: For the static builtin types this is always ``NULL``, even if weakrefs are added.  Instead, the weakrefs for each are stored on ``PyInterpreterState``.  Use the public C-API or the internal ``_PyObject_GET_WEAKREFS_LISTPTR()`` macro to avoid the distinction.",
+    "previous": "Intern detalj: För de statiska inbyggda typerna är detta alltid ``NULL``, även om weakrefs läggs till.  Istället lagras weakrefs för var och en på ``PyInterpreterState``.  Använd det publika C-API:et eller det interna makrot ``_PyObject_GET_WEAKREFS_LISTPTR()`` för att undvika skillnaden.",
+    "proposal": "Intern detalj: För de statiska inbyggda typerna är detta alltid ``NULL``, även om svaga referenser läggs till.  I stället lagras de svaga referenserna för var och en på ``PyInterpreterState``.  Använd det publika C-API:et eller det interna makrot ``_PyObject_GET_WEAKREFS_LISTPTR()`` för att undvika skillnaden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:c2b2718c0491b837bcb821eefc6f5638:l:sv",
+    "source": "This field is deprecated.  Use :c:member:`~PyTypeObject.tp_finalize` instead.",
+    "previous": "Detta fält är föråldrat.  Använd :c:member:`~PyTypeObject.tp_finalize` istället.",
+    "proposal": "Detta fält är föråldrat.  Använd :c:member:`~PyTypeObject.tp_finalize` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:01b058814fa42951302fced48d029f67:l:sv",
+    "source": "Used to index into the method cache.  Internal use only.",
+    "previous": "Används för att indexera till metodcachen.  Endast för internt bruk.",
+    "proposal": "Används för att indexera till metodcachen.  Endast för internt bruk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:28c062004dd009da1bb320c5a64b4140:l:sv",
+    "source": "An optional pointer to an instance finalization function.  This is the C implementation of the :meth:`~object.__del__` special method.  Its signature is::",
+    "previous": "En valfri pekare till en funktion för att avsluta en instans.  Detta är C-implementeringen av specialmetoden :meth:`~object.__del__`.  Dess signatur är::",
+    "proposal": "En valfri pekare till en funktion för att avsluta en instans.  Detta är C-implementeringen av specialmetoden :meth:`~object.__del__`.  Dess signatur är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
