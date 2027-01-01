@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:ed18f0fc26c7f7b9543510578a20c947:l:sv",
+    "source": "int PyArg_ParseTuple(PyObject *arg, const char *format, ...);",
+    "previous": "int PyArg_ParseTuple(PyObject *arg, const char *format, ...);",
+    "proposal": "int PyArg_ParseTuple(PyObject *arg, const char *format, ...);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:3f261c06880fb1db0027a2848c8e8a8d:l:sv",
+    "source": "The *arg* argument must be a tuple object containing an argument list passed from Python to a C function.  The *format* argument must be a format string, whose syntax is explained in :ref:`arg-parsing` in the Python/C API Reference Manual.  The remaining arguments must be addresses of variables whose type is determined by the format string.",
+    "previous": "Argumentet *arg* måste vara ett tuple-objekt som innehåller en argumentlista som skickas från Python till en C-funktion.  Argumentet *format* måste vara en formatsträng, vars syntax förklaras i :ref:`arg-parsing` i Python/C API Reference Manual.  De återstående argumenten måste vara adresser till variabler vars typ bestäms av formatsträngen.",
+    "proposal": "Argumentet *arg* måste vara ett tupelobjekt som innehåller en argumentlista som skickas från Python till en C-funktion.  Argumentet *format* måste vara en formatsträng, vars syntax förklaras i :ref:`arg-parsing` i Python/C API Reference Manual.  De återstående argumenten måste vara adresser till variabler vars typ bestäms av formatsträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d06269f315f7374243642da6460e18a3:l:sv",
+    "source": "Note that while :c:func:`PyArg_ParseTuple` checks that the Python arguments have the required types, it cannot check the validity of the addresses of C variables passed to the call: if you make mistakes there, your code will probably crash or at least overwrite random bits in memory.  So be careful!",
+    "previous": "Observera att medan :c:func:`PyArg_ParseTuple` kontrollerar att Python-argumenten har de nödvändiga typerna, kan den inte kontrollera giltigheten av adresserna för C-variabler som skickas till anropet: om du gör misstag där kommer din kod förmodligen att krascha eller åtminstone skriva över slumpmässiga bitar i minnet.  Så var försiktig!",
+    "proposal": "Observera att medan :c:func:`PyArg_ParseTuple` kontrollerar att Python-argumenten har de nödvändiga typerna, kan den inte kontrollera giltigheten av adresserna för C-variabler som skickas till anropet: om du gör misstag där kommer din kod förmodligen att krascha eller åtminstone skriva över slumpmässiga bitar i minnet.  Så var försiktig!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:c306e5f774153e52b302576f0bf41e32:l:sv",
+    "source": "Note that any Python object references which are provided to the caller are *borrowed* references; do not decrement their reference count!",
+    "previous": "Observera att alla Python-objektreferenser som tillhandahålls till den som anropar är *lånade* referenser; minska inte deras referensantal!",
+    "proposal": "Note that any Python object references which are provided to the caller are *borrowed* references; do not decrement their reference count!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:4702046ecf21ef046fab761d0f31968d:l:sv",
+    "source": "Some example calls::",
+    "previous": "Några exempel på samtal::",
+    "proposal": "Några exempel på anrop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:8bbe15bb2d04b8fc9bd75d12173e85e9:l:sv",
+    "source": "#include <Python.h>",
+    "previous": "#inkludera <Python.h>",
+    "proposal": "#include <Python.h>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d988158637ef40213d4a3ea36a551cd4:l:sv",
+    "source": "int ok;\nint i, j;\nlong k, l;\nconst char *s;\nPy_ssize_t size;\n\nok = PyArg_ParseTuple(args, \"\"); /* No arguments */\n    /* Python call: f() */",
+    "previous": "int ok;\nint i, j;\nlång k, l;\nkonst char *s;\nPy_ssize_t storlek;\n\nok = PyArg_ParseTuple(args, \"\"); /* Inga argument */\n    /* Python-anrop: f() */",
+    "proposal": "int ok;\nint i, j;\nlong k, l;\nconst char *s;\nPy_ssize_t size;\n\nok = PyArg_ParseTuple(args, \"\"); /* No arguments */\n    /* Python call: f() */",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d19af00cf4d13fec89cef021f48242a1:l:sv",
+    "source": "ok = PyArg_ParseTuple(args, \"s\", &s); /* A string */\n    /* Possible Python call: f('whoops!') */",
+    "previous": "ok = PyArg_ParseTuple(args, \"s\", &s); /* En sträng */\n    /* Möjligt Python-anrop: f('whoops!') */",
+    "proposal": "ok = PyArg_ParseTuple(args, \"s\", &s); /* A string */\n    /* Possible Python call: f('whoops!') */",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:7ad51fb97671fb9c39c2a2fcb9f6d4fc:l:sv",
+    "source": "ok = PyArg_ParseTuple(args, \"lls\", &k, &l, &s); /* Two longs and a string */\n    /* Possible Python call: f(1, 2, 'three') */",
+    "previous": "ok = PyArg_ParseTuple(args, \"lls\", &k, &l, &s); /* Två longs och en sträng */\n    /* Möjligt Python-anrop: f(1, 2, 'tre') */",
+    "proposal": "ok = PyArg_ParseTuple(args, \"lls\", &k, &l, &s); /* Two longs and a string */\n    /* Possible Python call: f(1, 2, 'three') */",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:cbb058be1c61b329e7e47e8dc72abe1c:l:sv",
+    "source": "ok = PyArg_ParseTuple(args, \"(ii)s#\", &i, &j, &s, &size);\n    /* A pair of ints and a string, whose size is also returned */\n    /* Possible Python call: f((1, 2), 'three') */",
+    "previous": "ok = PyArg_ParseTuple(args, \"(ii)s#\", &i, &j, &s, &size);\n    /* Ett par ints och en sträng, vars storlek också returneras */\n    /* Möjligt Python-anrop: f((1, 2), 'tre') */",
+    "proposal": "ok = PyArg_ParseTuple(args, \"(ii)s#\", &i, &j, &s, &size);\n    /* A pair of ints and a string, whose size is also returned */\n    /* Possible Python call: f((1, 2), 'three') */",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:10e2ba8abb332beb3035ee491389a33e:l:sv",
+    "source": "{\n    const char *file;\n    const char *mode = \"r\";\n    int bufsize = 0;\n    ok = PyArg_ParseTuple(args, \"s|si\", &file, &mode, &bufsize);\n    /* A string, and optionally another string and an integer */\n    /* Possible Python calls:\n       f('spam')\n       f('spam', 'w')\n       f('spam', 'wb', 100000) */\n}",
+    "previous": "{\n    const char *file;\n    const char *mode = \"r\";\n    int bufsize = 0;\n    ok = PyArg_ParseTuple(args, \"s|si\", &file, &mode, &bufsize);\n    /* En sträng, och eventuellt en annan sträng och ett heltal */\n    /* Möjliga Python-anrop:\n       f('spam')\n       f('spam', 'w')\n       f('spam', 'wb', 100000) */\n}",
+    "proposal": "{\n    const char *file;\n    const char *mode = \"r\";\n    int bufsize = 0;\n    ok = PyArg_ParseTuple(args, \"s|si\", &file, &mode, &bufsize);\n    /* A string, and optionally another string and an integer */\n    /* Possible Python calls:\n       f('spam')\n       f('spam', 'w')\n       f('spam', 'wb', 100000) */\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d85705df145e26f18292e5437883bb9a:l:sv",
+    "source": "{\n    int left, top, right, bottom, h, v;\n    ok = PyArg_ParseTuple(args, \"((ii)(ii))(ii)\",\n             &left, &top, &right, &bottom, &h, &v);\n    /* A rectangle and a point */\n    /* Possible Python call:\n       f(((0, 0), (400, 300)), (10, 10)) */\n}",
+    "previous": "{\n    int vänster, topp, höger, botten, h, v;\n    ok = PyArg_ParseTuple(args, \"((ii)(ii))(ii)\",\n             &left, &top, &right, &bottom, &h, &v);\n    /* En rektangel och en punkt */\n    /* Möjligt Python-anrop:\n       f(((0, 0), (400, 300)), (10, 10)) */\n}",
+    "proposal": "{\n    int left, top, right, bottom, h, v;\n    ok = PyArg_ParseTuple(args, \"((ii)(ii))(ii)\",\n             &left, &top, &right, &bottom, &h, &v);\n    /* A rectangle and a point */\n    /* Possible Python call:\n       f(((0, 0), (400, 300)), (10, 10)) */\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:da14bd2a47177806233805d8e934db9d:l:sv",
+    "source": "{\n    Py_complex c;\n    ok = PyArg_ParseTuple(args, \"D:myfunction\", &c);\n    /* a complex, also providing a function name for errors */\n    /* Possible Python call: myfunction(1+2j) */\n}",
+    "previous": "{\n    Py_komplex c;\n    ok = PyArg_ParseTuple(args, \"D:myfunction\", &c);\n    /* ett komplex, som också tillhandahåller ett funktionsnamn för fel */\n    /* Möjligt Python-anrop: myfunction(1+2j) */\n}",
+    "proposal": "{\n    Py_complex c;\n    ok = PyArg_ParseTuple(args, \"D:myfunction\", &c);\n    /* a complex, also providing a function name for errors */\n    /* Possible Python call: myfunction(1+2j) */\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:1373fdb05bc7e83384d0f65dec2d98d5:l:sv",
+    "source": "Keyword Parameters for Extension Functions",
+    "previous": "Nyckelordsparametrar för tilläggsfunktioner",
+    "proposal": "Nyckelordsparametrar för tilläggsfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:64684fe3bdba8a90f0ecdbff8a140044:l:sv",
+    "source": "The :c:func:`PyArg_ParseTupleAndKeywords` function is declared as follows::",
+    "previous": "Funktionen :c:func:`PyArg_ParseTupleAndKeywords` deklareras enligt följande::",
+    "proposal": "Funktionen :c:func:`PyArg_ParseTupleAndKeywords` deklareras enligt följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:0a2b4136f45655e061b8b33084161980:l:sv",
+    "source": "int PyArg_ParseTupleAndKeywords(PyObject *arg, PyObject *kwdict,\n                                const char *format, char * const *kwlist, ...);",
+    "previous": "int PyArg_ParseTupleAndKeywords(PyObject *arg, PyObject *kwdict,\n                                const char *format, char * const *kwlist, ...);",
+    "proposal": "int PyArg_ParseTupleAndKeywords(PyObject *arg, PyObject *kwdict,\n                                const char *format, char * const *kwlist, ...);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:3482a98662ac703aa2136954ff598a74:l:sv",
+    "source": "The *arg* and *format* parameters are identical to those of the :c:func:`PyArg_ParseTuple` function.  The *kwdict* parameter is the dictionary of keywords received as the third parameter from the Python runtime.  The *kwlist* parameter is a ``NULL``-terminated list of strings which identify the parameters; the names are matched with the type information from *format* from left to right.  On success, :c:func:`PyArg_ParseTupleAndKeywords` returns true, otherwise it returns false and raises an appropriate exception.",
+    "previous": "Parametrarna *arg* och *format* är identiska med dem i funktionen :c:func:`PyArg_ParseTuple`.  Parametern *kwdict* är den ordbok med nyckelord som tas emot som tredje parameter från Pythons runtime.  Parametern *kwlist* är en ``NULL``\\-avslutad lista med strängar som identifierar parametrarna; namnen matchas med typinformationen från *format* från vänster till höger.  Vid framgång returnerar :c:func:`PyArg_ParseTupleAndKeywords` true, annars returnerar den false och ger upphov till ett lämpligt undantag.",
+    "proposal": "Parametrarna *arg* och *format* är desamma som för funktionen :c:func:`PyArg_ParseTuple`. Parametern *kwdict* är den ordbok med nyckelord som Python-miljön skickar som tredje parameter. Parametern *kwlist* är en lista med strängar som identifierar parametrarna och som avslutas med ``NULL``. Namnen matchas från vänster till höger mot typinformationen i *format*. Om anropet lyckas returnerar :c:func:`PyArg_ParseTupleAndKeywords` ``true``. Annars returnerar den ``false`` och utlöser ett lämpligt undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:358dcd5ddabeaeed836dd0dc393591b7:l:sv",
+    "source": "Nested tuples cannot be parsed when using keyword arguments!  Keyword parameters passed in which are not present in the *kwlist* will cause :exc:`TypeError` to be raised.",
+    "previous": "Nästlade tupler kan inte analyseras när nyckelordsargument används!  Nyckelordsparametrar som skickas in och som inte finns i *kwlist* kommer att orsaka :exc:`TypeError`.",
+    "proposal": "Nästlade tupler kan inte tolkas när nyckelordsargument används! Nyckelordsparametrar som skickas in men saknas i *kwlist* gör att :exc:`TypeError` utlöses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:5a182f51ba627caeddd667f7f22e5d3c:l:sv",
+    "source": "Here is an example module which uses keywords, based on an example by Geoff Philbrick (philbrick@hks.com)::",
+    "previous": "Här är ett exempel på en modul som använder nyckelord, baserat på ett exempel av Geoff Philbrick (philbrick@hks.com)::",
+    "proposal": "Här är ett exempel på en modul som använder nyckelord, baserat på ett exempel av Geoff Philbrick (philbrick@hks.com)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:cff9915a12f3564e213454bd8e3bbbc7:l:sv",
+    "source": "Building Arbitrary Values",
+    "previous": "Att bygga godtyckliga värden",
+    "proposal": "Att bygga godtyckliga värden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

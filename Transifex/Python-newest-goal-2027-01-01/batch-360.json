@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:2291029d44475dcd76887515da9762c3:l:sv",
+    "source": "It is better to test for ``NULL`` only at the \"source:\" when a pointer that may be ``NULL`` is received, for example, from :c:func:`malloc` or from a function that may raise an exception.",
+    "previous": "Det är bättre att testa för ``NULL`` endast vid \"källan:\" när en pekare som kan vara ``NULL`` tas emot, till exempel från :c:func:`malloc` eller från en funktion som kan ge upphov till ett undantag.",
+    "proposal": "Det är bättre att testa för ``NULL`` endast vid \"källan:\" när en pekare som kan vara ``NULL`` tas emot, till exempel från :c:func:`malloc` eller från en funktion som kan ge upphov till ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:1fa05affebcf7ace903e3d52a70c4dbf:l:sv",
+    "source": "The macros :c:func:`Py_INCREF` and :c:func:`Py_DECREF` do not check for ``NULL`` pointers --- however, their variants :c:func:`Py_XINCREF` and :c:func:`Py_XDECREF` do.",
+    "previous": "Makron :c:func:`Py_INCREF` och :c:func:`Py_DECREF` kontrollerar inte för ``NULL`` pekare --- men det gör däremot deras varianter :c:func:`Py_XINCREF` och :c:func:`Py_XDECREF`.",
+    "proposal": "Makrona :c:func:`Py_INCREF` och :c:func:`Py_DECREF` kontrollerar inte om pekarna är ``NULL``, men det gör däremot deras varianter :c:func:`Py_XINCREF` och :c:func:`Py_XDECREF`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b1b5b7c7a3058f3c80f71a31c1570cdf:l:sv",
+    "source": "The macros for checking for a particular object type (``Pytype_Check()``) don't check for ``NULL`` pointers --- again, there is much code that calls several of these in a row to test an object against various different expected types, and this would generate redundant tests.  There are no variants with ``NULL`` checking.",
+    "previous": "Makron för att kontrollera en viss objekttyp (``Pytype_Check()``) kontrollerar inte för ``NULL`` pekare --- återigen, det finns mycket kod som anropar flera av dessa i rad för att testa ett objekt mot olika olika förväntade typer, och detta skulle generera överflödiga tester.  Det finns inga varianter med ``NULL`` kontroll.",
+    "proposal": "Makrona för att kontrollera en viss objekttyp (``Pytype_Check()``) kontrollerar inte om pekarna är ``NULL``. Det finns mycket kod som anropar flera av dessa makron i följd för att testa ett objekt mot olika förväntade typer, och en sådan kontroll skulle ge överflödiga tester. Det finns inga varianter som kontrollerar för ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:1964a7905f84792210c2f8f5d99207f5:l:sv",
+    "source": "It is a severe error to ever let a ``NULL`` pointer \"escape\" to the Python user.",
+    "previous": "Det är ett allvarligt fel att någonsin låta en ``NULL``\\-pekare \"fly\" till Python-användaren.",
+    "proposal": "Det är ett allvarligt fel att låta en ``NULL``-pekare nå Python-användaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:3d4afbd24d7d124234902bc2d873f675:l:sv",
+    "source": "Writing Extensions in C++",
+    "previous": "Skriva tillägg i C++",
+    "proposal": "Skriva tillägg i C++",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:5c6d8bda38df52e1c3264f47cf3fb90a:l:sv",
+    "source": "It is possible to write extension modules in C++.  Some restrictions apply.  If the main program (the Python interpreter) is compiled and linked by the C compiler, global or static objects with constructors cannot be used.  This is not a problem if the main program is linked by the C++ compiler.  Functions that will be called by the Python interpreter (in particular, module initialization functions) have to be declared using ``extern \"C\"``. It is unnecessary to enclose the Python header files in ``extern \"C\" {...}`` --- they use this form already if the symbol ``__cplusplus`` is defined (all recent C++ compilers define this symbol).",
+    "previous": "Det är möjligt att skriva tilläggsmoduler i C++.  Vissa begränsningar gäller.  Om huvudprogrammet (Python-tolken) kompileras och länkas av en C-kompilator kan globala eller statiska objekt med konstruktörer inte användas.  Detta är inte ett problem om huvudprogrammet länkas av C++-kompilatorn.  Funktioner som kommer att anropas av Python-tolken (i synnerhet modulinitialiseringsfunktioner) måste deklareras med hjälp av ``extern \"C\"``. Det är onödigt att bifoga Pythons headerfiler i ``extern \"C\" {...}`` --- de använder denna form redan om symbolen ``__cplusplus`` är definierad (alla nyare C++-kompilatorer definierar denna symbol).",
+    "proposal": "Det är möjligt att skriva tilläggsmoduler i C++.  Vissa begränsningar gäller.  Om huvudprogrammet (Python-tolken) kompileras och länkas av en C-kompilator kan globala eller statiska objekt med konstruktörer inte användas.  Detta är inte ett problem om huvudprogrammet länkas av C++-kompilatorn.  Funktioner som kommer att anropas av Python-tolken (i synnerhet modulinitialiseringsfunktioner) måste deklareras med hjälp av ``extern \"C\"``. Det är onödigt att omsluta Pythons headerfiler med ``extern \"C\" {...}`` --- de använder denna form redan om symbolen ``__cplusplus`` är definierad (alla nyare C++-kompilatorer definierar denna symbol).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:668c0cfefe394901115df1bac360fd0b:l:sv",
+    "source": "Providing a C API for an Extension Module",
+    "previous": "Tillhandahålla ett C API för en tilläggsmodul",
+    "proposal": "Tillhandahålla ett C API för en tilläggsmodul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f4c9ddbda54f9c8008b37f0b3049cd49:l:sv",
+    "source": "Many extension modules just provide new functions and types to be used from Python, but sometimes the code in an extension module can be useful for other extension modules. For example, an extension module could implement a type \"collection\" which works like lists without order. Just like the standard Python list type has a C API which permits extension modules to create and manipulate lists, this new collection type should have a set of C functions for direct manipulation from other extension modules.",
+    "previous": "Många tilläggsmoduler tillhandahåller bara nya funktioner och typer som kan användas från Python, men ibland kan koden i en tilläggsmodul vara användbar för andra tilläggsmoduler. Till exempel kan en tilläggsmodul implementera en typ \"collection\" som fungerar som listor utan ordning. Precis som Pythons standardtyp list har ett C-API som tillåter tilläggsmoduler att skapa och manipulera listor, bör denna nya samlingstyp ha en uppsättning C-funktioner för direkt manipulation från andra tilläggsmoduler.",
+    "proposal": "Många tilläggsmoduler tillhandahåller bara nya funktioner och typer som kan användas från Python, men ibland kan koden i en tilläggsmodul vara användbar för andra tilläggsmoduler. Till exempel kan en tilläggsmodul implementera en typ \"collection\" som fungerar som listor utan ordning. Precis som Pythons standardtyp list har ett C-API som tillåter tilläggsmoduler att skapa och manipulera listor, bör denna nya samlingstyp ha en uppsättning C-funktioner för direkt manipulation från andra tilläggsmoduler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:27ab41048eee949c3f4baab797cf1799:l:sv",
+    "source": "At first sight this seems easy: just write the functions (without declaring them ``static``, of course), provide an appropriate header file, and document the C API. And in fact this would work if all extension modules were always linked statically with the Python interpreter. When modules are used as shared libraries, however, the symbols defined in one module may not be visible to another module. The details of visibility depend on the operating system; some systems use one global namespace for the Python interpreter and all extension modules (Windows, for example), whereas others require an explicit list of imported symbols at module link time (AIX is one example), or offer a choice of different strategies (most Unices). And even if symbols are globally visible, the module whose functions one wishes to call might not have been loaded yet!",
+    "previous": "Vid första anblicken verkar detta enkelt: skriv bara funktionerna (naturligtvis utan att deklarera dem som \"statiska\"), tillhandahåll en lämplig header-fil och dokumentera C API. Och det skulle faktiskt fungera om alla tilläggsmoduler alltid länkades statiskt med Python-tolken. När moduler används som delade bibliotek kan det dock hända att de symboler som definieras i en modul inte är synliga för en annan modul. Detaljerna kring synlighet beror på operativsystemet; vissa system använder ett globalt namnrymd för Python-tolken och alla tilläggsmoduler (Windows, till exempel), medan andra kräver en explicit lista över importerade symboler vid modullänkning (AIX är ett exempel), eller erbjuder ett urval av olika strategier (de flesta Unices). Och även om symbolerna är globalt synliga är det inte säkert att den modul vars funktioner man vill anropa har laddats in än!",
+    "proposal": "Vid första anblicken verkar detta enkelt. Skriv funktionerna utan att deklarera dem som ``static``, tillhandahåll en lämplig headerfil och dokumentera C-API:et. Det skulle fungera om alla tilläggsmoduler alltid länkades statiskt med Python-tolken. När moduler används som delade bibliotek kan symbolerna som definieras i en modul däremot vara osynliga för en annan. Detaljerna beror på operativsystemet. Vissa system använder en gemensam namnrymd för Python-tolken och alla tilläggsmoduler, till exempel Windows. Andra kräver en uttrycklig lista över importerade symboler vid länkning av modulen, till exempel AIX, eller erbjuder flera strategier att välja mellan, som de flesta Unix-system. Även om symbolerna är globalt synliga kan modulen vars funktioner man vill anropa ännu vara oladdad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:62639de1d7e38b602d29120004c0ebe3:l:sv",
+    "source": "Python provides a special mechanism to pass C-level information (pointers) from one extension module to another one: Capsules. A Capsule is a Python data type which stores a pointer (:c:expr:`void \\*`).  Capsules can only be created and accessed via their C API, but they can be passed around like any other Python object. In particular,  they can be assigned to a name in an extension module's namespace. Other extension modules can then import this module, retrieve the value of this name, and then retrieve the pointer from the Capsule.",
+    "previous": "Python tillhandahåller en speciell mekanism för att skicka information på C-nivå (pekare) från en tilläggsmodul till en annan: Kapslar. En Capsule är en Python-datatyp som lagrar en pekare (:c:expr:`void \\*`).  Kapslar kan bara skapas och nås via deras C API, men de kan skickas runt som vilket annat Python-objekt som helst. I synnerhet kan de tilldelas ett namn i en tilläggsmoduls namnrymd. Andra tilläggsmoduler kan sedan importera den här modulen, hämta värdet på det här namnet och sedan hämta pekaren från Capsule.",
+    "proposal": "Python tillhandahåller en speciell mekanism för att skicka information på C-nivå (pekare) från en tilläggsmodul till en annan: Kapslar. En kapsel är en Python-datatyp som lagrar en pekare (:c:expr:`void \\*`).  Kapslar kan bara skapas och nås via deras C-API, men de kan skickas runt som vilket annat Python-objekt som helst. I synnerhet kan de tilldelas ett namn i en tilläggsmoduls namnrymd. Andra tilläggsmoduler kan sedan importera den här modulen, hämta värdet på det här namnet och sedan hämta pekaren från kapsel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:dd602e28d5c09b6d3310a94df75106ba:l:sv",
+    "source": "There are many ways in which Capsules can be used to export the C API of an extension module. Each function could get its own Capsule, or all C API pointers could be stored in an array whose address is published in a Capsule. And the various tasks of storing and retrieving the pointers can be distributed in different ways between the module providing the code and the client modules.",
+    "previous": "Det finns många sätt att använda kapslar för att exportera C API för en tilläggsmodul. Varje funktion kan få sin egen Capsule, eller så kan alla C API-pekare lagras i en array vars adress publiceras i en Capsule. Och de olika uppgifterna för att lagra och hämta pekarna kan fördelas på olika sätt mellan modulen som tillhandahåller koden och klientmodulerna.",
+    "proposal": "Det finns många sätt att använda kapslar för att exportera C-API för en tilläggsmodul. Varje funktion kan få sin egen kapsel, eller så kan alla C-API-pekare lagras i en array vars adress publiceras i en kapsel. Och de olika uppgifterna för att lagra och hämta pekarna kan fördelas på olika sätt mellan modulen som tillhandahåller koden och klientmodulerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:63a15b99cb2c96b8f6d969026557f193:l:sv",
+    "source": "Whichever method you choose, it's important to name your Capsules properly. The function :c:func:`PyCapsule_New` takes a name parameter (:c:expr:`const char \\*`); you're permitted to pass in a ``NULL`` name, but we strongly encourage you to specify a name.  Properly named Capsules provide a degree of runtime type-safety; there is no feasible way to tell one unnamed Capsule from another.",
+    "previous": "Oavsett vilken metod du väljer är det viktigt att namnge dina kapslar på rätt sätt. Funktionen :c:func:`PyCapsule_New` tar emot en namnparameter (:c:expr:`const char \\*`); du får skicka in ett ``NULL`` namn, men vi uppmuntrar dig starkt att ange ett namn.  Korrekt namngivna kapslar ger en viss grad av typsäkerhet under körning; det finns inget genomförbart sätt att skilja en namnlös kapsel från en annan.",
+    "proposal": "Oavsett vilken metod du väljer är det viktigt att namnge dina kapslar på rätt sätt. Funktionen :c:func:`PyCapsule_New` tar emot en namnparameter (:c:expr:`const char \\*`); du får skicka in ett ``NULL`` namn, men vi uppmuntrar dig starkt att ange ett namn.  Korrekt namngivna kapslar ger en viss grad av typsäkerhet under körning; det finns inget genomförbart sätt att skilja en namnlös kapsel från en annan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:2033ebb232e978a07ea67a129646765f:l:sv",
+    "source": "In particular, Capsules used to expose C APIs should be given a name following this convention::",
+    "previous": "I synnerhet bör kapslar som används för att exponera C API:er ges ett namn enligt följande konvention::",
+    "proposal": "I synnerhet bör kapslar som används för att exponera C API:er ges ett namn enligt följande konvention::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:489ca7c627e7affb99b0efa8d5e69518:l:sv",
+    "source": "modulename.attributename",
+    "previous": "modulename.attributnamn",
+    "proposal": "modulename.attributename",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:4ad8138f9efb69019e8bd7a7bcac7880:l:sv",
+    "source": "The convenience function :c:func:`PyCapsule_Import` makes it easy to load a C API provided via a Capsule, but only if the Capsule's name matches this convention.  This behavior gives C API users a high degree of certainty that the Capsule they load contains the correct C API.",
+    "previous": "Bekvämlighetsfunktionen :c:func:`PyCapsule_Import` gör det enkelt att ladda ett C API som tillhandahålls via en Capsule, men bara om Capsulens namn matchar denna konvention.  Detta beteende ger C API-användare en hög grad av säkerhet att den Capsule de laddar innehåller rätt C API.",
+    "proposal": "Bekvämlighetsfunktionen :c:func:`Pykapsel_Import` gör det enkelt att ladda ett C-API som tillhandahålls via en kapsel, men bara om kapselns namn matchar denna konvention.  Detta beteende ger C-API-användare en hög grad av säkerhet att den kapsel de laddar innehåller rätt C-API.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:30018fba56a30ecc678f1a77bbca9adf:l:sv",
+    "source": "The following example demonstrates an approach that puts most of the burden on the writer of the exporting module, which is appropriate for commonly used library modules. It stores all C API pointers (just one in the example!) in an array of :c:expr:`void` pointers which becomes the value of a Capsule. The header file corresponding to the module provides a macro that takes care of importing the module and retrieving its C API pointers; client modules only have to call this macro before accessing the C API.",
+    "previous": "Följande exempel visar ett tillvägagångssätt som lägger det mesta av bördan på författaren av den exporterande modulen, vilket är lämpligt för vanliga biblioteksmoduler. Den lagrar alla C API-pekare (bara en i exemplet!) i en array av :c:expr:`void`\\-pekare som blir värdet på en Capsule. Headerfilen som motsvarar modulen innehåller ett makro som tar hand om att importera modulen och hämta dess C API-pekare; klientmoduler behöver bara anropa detta makro innan de får tillgång till C API.",
+    "proposal": "Följande exempel visar ett tillvägagångssätt som lägger det mesta av bördan på författaren av den exporterande modulen, vilket är lämpligt för vanliga biblioteksmoduler. Den lagrar alla C-API-pekare (bara en i exemplet!) i en array av :c:expr:`void`-pekare som blir värdet på en kapsel. Headerfilen som motsvarar modulen innehåller ett makro som tar hand om att importera modulen och hämta dess C-API-pekare; klientmoduler behöver bara anropa detta makro innan de får tillgång till C-API.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d9d6edfc610b0362cdc3f1db9da6a982:l:sv",
+    "source": "The function :c:func:`!PySpam_System` is a plain C function, declared ``static`` like everything else::",
+    "previous": "Funktionen :c:func:`!PySpam_System` är en vanlig C-funktion, deklarerad ``static`` som allt annat::",
+    "proposal": "Funktionen :c:func:`!PySpam_System` är en vanlig C-funktion, deklarerad ``static`` som allt annat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d8f941989026cba2d23e350f68252a6c:l:sv",
+    "source": "static int\nPySpam_System(const char *command)\n{\n    return system(command);\n}",
+    "previous": "static int\nPySpam_System(const char *command)\n{\n    return system(command);\n}",
+    "proposal": "static int\nPySpam_System(const char *command)\n{\n    return system(command);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:09e263f0c8d8b5388961929345a72569:l:sv",
+    "source": "The function :c:func:`!spam_system` is modified in a trivial way::",
+    "previous": "Funktionen :c:func:`!spam_system` modifieras på ett trivialt sätt::",
+    "proposal": "Funktionen :c:func:`!spam_system` modifieras på ett trivialt sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f3ac8fc17873238bcd8806f49fdbc0d7:l:sv",
+    "source": "static PyObject *\nspam_system(PyObject *self, PyObject *args)\n{\n    const char *command;\n    int sts;\n\n    if (!PyArg_ParseTuple(args, \"s\", &command))\n        return NULL;\n    sts = PySpam_System(command);\n    return PyLong_FromLong(sts);\n}",
+    "previous": "static PyObject *\nspam_system(PyObject *self, PyObject *args)\n{\n    const char *command;\n    int sts;\n\n    if (!PyArg_ParseTuple(args, \"s\", &command))\n        return NULL;\n    sts = PySpam_System(command);\n    return PyLong_FromLong(sts);\n}",
+    "proposal": "static PyObject *\nspam_system(PyObject *self, PyObject *args)\n{\n    const char *command;\n    int sts;\n\n    if (!PyArg_ParseTuple(args, \"s\", &command))\n        return NULL;\n    sts = PySpam_System(command);\n    return PyLong_FromLong(sts);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:2818b14c826147fedd3c954f139d34cb:l:sv",
+    "source": "This function is the counterpart to :c:func:`PyArg_ParseTuple`.  It is declared as follows::",
+    "previous": "Denna funktion är motsvarigheten till :c:func:`PyArg_ParseTuple`.  Den deklareras på följande sätt::",
+    "proposal": "Denna funktion är motsvarigheten till :c:func:`PyArg_ParseTuple`.  Den deklareras på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:fd885de34dc0543f37b448aaedb790c5:l:sv",
+    "source": "PyObject *Py_BuildValue(const char *format, ...);",
+    "previous": "PyObject *Py_BuildValue(const char *format, ...);",
+    "proposal": "PyObject *Py_BuildValue(const char *format, ...);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:0dfe6247a322266ad718600a1c225fbd:l:sv",
+    "source": "It recognizes a set of format units similar to the ones recognized by :c:func:`PyArg_ParseTuple`, but the arguments (which are input to the function, not output) must not be pointers, just values.  It returns a new Python object, suitable for returning from a C function called from Python.",
+    "previous": "Den känner igen en uppsättning formatenheter som liknar dem som känns igen av :c:func:`PyArg_ParseTuple`, men argumenten (som är indata till funktionen, inte utdata) får inte vara pekare, bara värden.  Den returnerar ett nytt Python-objekt, lämpligt för att returnera från en C-funktion som anropas från Python.",
+    "proposal": "Den känner igen en uppsättning formatenheter som liknar dem som känns igen av :c:func:`PyArg_ParseTuple`, men argumenten (som är indata till funktionen, inte utdata) får inte vara pekare, bara värden.  Den returnerar ett nytt Python-objekt, lämpligt för att returnera från en C-funktion som anropas från Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:fd75d64467025412ff0c046cf338e0ec:l:sv",
+    "source": "One difference with :c:func:`PyArg_ParseTuple`: while the latter requires its first argument to be a tuple (since Python argument lists are always represented as tuples internally), :c:func:`Py_BuildValue` does not always build a tuple.  It builds a tuple only if its format string contains two or more format units. If the format string is empty, it returns ``None``; if it contains exactly one format unit, it returns whatever object is described by that format unit.  To force it to return a tuple of size 0 or one, parenthesize the format string.",
+    "previous": "En skillnad med :c:func:`PyArg_ParseTuple`: medan den senare kräver att dess första argument är en tupel (eftersom Python-argumentlistor alltid representeras som tuplar internt), bygger :c:func:`Py_BuildValue` inte alltid en tupel.  Den bygger en tupel endast om dess formatsträng innehåller två eller fler formatenheter. Om formatsträngen är tom returnerar den ``None``; om den innehåller exakt en formatenhet returnerar den det objekt som beskrivs av den formatenheten.  Om du vill tvinga den att returnera en tupel av storlek 0 eller ett, sätter du formatsträngen i parentes.",
+    "proposal": "En skillnad jämfört med :c:func:`PyArg_ParseTuple`: medan den senare kräver att dess första argument är en tupel (eftersom Python-argumentlistor alltid representeras som tuplar internt), bygger :c:func:`Py_BuildValue` inte alltid en tupel.  Den bygger en tupel endast om dess formatsträng innehåller två eller fler formatenheter. Om formatsträngen är tom returnerar den ``None``; om den innehåller exakt en formatenhet returnerar den det objekt som beskrivs av den formatenheten.  Om du vill tvinga den att returnera en tupel av storlek 0 eller ett, sätter du formatsträngen i parentes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a2e6e63a67675a5e3d1499084a0b7805:l:sv",
+    "source": "Examples (to the left the call, to the right the resulting Python value):",
+    "previous": "Exempel (till vänster anropet, till höger det resulterande Python-värdet):",
+    "proposal": "Exempel (till vänster anropet, till höger det resulterande Python-värdet):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:399cd562b0c614b9409b4a635d1c60aa:l:sv",
+    "source": "Py_BuildValue(\"\")                        None\nPy_BuildValue(\"i\", 123)                  123\nPy_BuildValue(\"iii\", 123, 456, 789)      (123, 456, 789)\nPy_BuildValue(\"s\", \"hello\")              'hello'\nPy_BuildValue(\"y\", \"hello\")              b'hello'\nPy_BuildValue(\"ss\", \"hello\", \"world\")    ('hello', 'world')\nPy_BuildValue(\"s#\", \"hello\", 4)          'hell'\nPy_BuildValue(\"y#\", \"hello\", 4)          b'hell'\nPy_BuildValue(\"()\")                      ()\nPy_BuildValue(\"(i)\", 123)                (123,)\nPy_BuildValue(\"(ii)\", 123, 456)          (123, 456)\nPy_BuildValue(\"(i,i)\", 123, 456)         (123, 456)\nPy_BuildValue(\"[i,i]\", 123, 456)         [123, 456]\nPy_BuildValue(\"{s:i,s:i}\",\n              \"abc\", 123, \"def\", 456)    {'abc': 123, 'def': 456}\nPy_BuildValue(\"((ii)(ii)) (ii)\",\n              1, 2, 3, 4, 5, 6)          (((1, 2), (3, 4)), (5, 6))",
+    "previous": "Py_BuildValue(\"\")                        None\nPy_BuildValue(\"i\", 123)                  123\nPy_BuildValue(\"iii\", 123, 456, 789)      (123, 456, 789)\nPy_BuildValue(\"s\", \"hello\")              'hello'\nPy_BuildValue(\"y\", \"hello\")              b'hello'\nPy_BuildValue(\"ss\", \"hello\", \"world\")    ('hello', 'world')\nPy_BuildValue(\"s#\", \"hello\", 4)          'hell'\nPy_BuildValue(\"y#\", \"hello\", 4)          b'hell'\nPy_BuildValue(\"()\")                      ()\nPy_BuildValue(\"(i)\", 123)                (123,)\nPy_BuildValue(\"(ii)\", 123, 456)          (123, 456)\nPy_BuildValue(\"(i,i)\", 123, 456)         (123, 456)\nPy_BuildValue(\"[i,i]\", 123, 456)         [123, 456]\nPy_BuildValue(\"{s:i,s:i}\",\n              \"abc\", 123, \"def\", 456)    {'abc': 123, 'def': 456}\nPy_BuildValue(\"((ii)(ii)) (ii)\",\n              1, 2, 3, 4, 5, 6)          (((1, 2), (3, 4)), (5, 6))",
+    "proposal": "Py_BuildValue(\"\")                        None\nPy_BuildValue(\"i\", 123)                  123\nPy_BuildValue(\"iii\", 123, 456, 789)      (123, 456, 789)\nPy_BuildValue(\"s\", \"hello\")              'hello'\nPy_BuildValue(\"y\", \"hello\")              b'hello'\nPy_BuildValue(\"ss\", \"hello\", \"world\")    ('hello', 'world')\nPy_BuildValue(\"s#\", \"hello\", 4)          'hell'\nPy_BuildValue(\"y#\", \"hello\", 4)          b'hell'\nPy_BuildValue(\"()\")                      ()\nPy_BuildValue(\"(i)\", 123)                (123,)\nPy_BuildValue(\"(ii)\", 123, 456)          (123, 456)\nPy_BuildValue(\"(i,i)\", 123, 456)         (123, 456)\nPy_BuildValue(\"[i,i]\", 123, 456)         [123, 456]\nPy_BuildValue(\"{s:i,s:i}\",\n              \"abc\", 123, \"def\", 456)    {'abc': 123, 'def': 456}\nPy_BuildValue(\"((ii)(ii)) (ii)\",\n              1, 2, 3, 4, 5, 6)          (((1, 2), (3, 4)), (5, 6))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:8e12cc936d3eb9c47790decad27e9774:l:sv",
+    "source": "Reference Counts",
+    "previous": "Referensräkningar",
+    "proposal": "Referensräkningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:1aecc6c38194ddb606d8d1e9cebadd2c:l:sv",
+    "source": "In languages like C or C++, the programmer is responsible for dynamic allocation and deallocation of memory on the heap.  In C, this is done using the functions :c:func:`malloc` and :c:func:`free`.  In C++, the operators ``new`` and ``delete`` are used with essentially the same meaning and we'll restrict the following discussion to the C case.",
+    "previous": "I språk som C eller C++ är programmeraren ansvarig för dynamisk allokering och avallokering av minne på heapen.  I C görs detta med hjälp av funktionerna :c:func:`malloc` och :c:func:`free`.  I C++ används operatorerna ``new`` och ``delete`` med i stort sett samma innebörd och vi kommer att begränsa följande diskussion till C-fallet.",
+    "proposal": "I språk som C eller C++ är programmeraren ansvarig för dynamisk allokering och avallokering av minne på heapen.  I C görs detta med hjälp av funktionerna :c:func:`malloc` och :c:func:`free`.  I C++ används operatorerna ``new`` och ``delete`` med i stort sett samma innebörd och vi kommer att begränsa följande diskussion till C-fallet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a3a0e1e9a8a9cf62397e87233c4a018a:l:sv",
+    "source": "Every block of memory allocated with :c:func:`malloc` should eventually be returned to the pool of available memory by exactly one call to :c:func:`free`. It is important to call :c:func:`free` at the right time.  If a block's address is forgotten but :c:func:`free` is not called for it, the memory it occupies cannot be reused until the program terminates.  This is called a :dfn:`memory leak`.  On the other hand, if a program calls :c:func:`free` for a block and then continues to use the block, it creates a conflict with reuse of the block through another :c:func:`malloc` call.  This is called :dfn:`using freed memory`. It has the same bad consequences as referencing uninitialized data --- core dumps, wrong results, mysterious crashes.",
+    "previous": "Varje minnesblock som allokerats med :c:func:`malloc` bör så småningom återföras till poolen av tillgängligt minne genom exakt ett anrop till :c:func:`free`. Det är viktigt att anropa :c:func:`free` vid rätt tidpunkt.  Om adressen till ett block glöms bort men :c:func:`free` inte anropas för det, kan det minne som det upptar inte återanvändas förrän programmet avslutas.  Detta kallas för en :dfn:`minnesläcka`.  Å andra sidan, om ett program anropar :c:func:`free` för ett block och sedan fortsätter att använda blocket, skapar det en konflikt med återanvändning av blocket genom ett annat :c:func:`malloc`\\-anrop.  Detta kallas :dfn:`using freed memory`. Det har samma dåliga konsekvenser som att referera till oinitialiserade data --- kärndumpar, felaktiga resultat, mystiska krascher.",
+    "proposal": "Varje minnesblock som allokerats med :c:func:`malloc` bör så småningom återföras till poolen av tillgängligt minne genom exakt ett anrop till :c:func:`free`. Det är viktigt att anropa :c:func:`free` vid rätt tidpunkt. Om adressen till ett block glöms bort men :c:func:`free` inte anropas för det, kan det minne som blocket upptar inte återanvändas förrän programmet avslutas. Detta kallas en :dfn:`minnesläcka`. Om ett program däremot anropar :c:func:`free` för ett block och sedan fortsätter att använda blocket uppstår en konflikt om blocket återanvänds genom ett annat anrop till :c:func:`malloc`. Detta kallas :dfn:`användning av frigjort minne`. Det får samma negativa konsekvenser som att referera till oinitialiserade data, till exempel kärndumpar, felaktiga resultat och mystiska krascher.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:5114b11a4a6b0225181232b1e1c6823e:l:sv",
+    "source": "Common causes of memory leaks are unusual paths through the code.  For instance, a function may allocate a block of memory, do some calculation, and then free the block again.  Now a change in the requirements for the function may add a test to the calculation that detects an error condition and can return prematurely from the function.  It's easy to forget to free the allocated memory block when taking this premature exit, especially when it is added later to the code.  Such leaks, once introduced, often go undetected for a long time: the error exit is taken only in a small fraction of all calls, and most modern machines have plenty of virtual memory, so the leak only becomes apparent in a long-running process that uses the leaking function frequently.  Therefore, it's important to prevent leaks from happening by having a coding convention or strategy that minimizes this kind of errors.",
+    "previous": "Vanliga orsaker till minnesläckage är ovanliga vägar genom koden.  En funktion kan t.ex. allokera ett minnesblock, göra en beräkning och sedan frigöra blocket igen.  Nu kan en ändring i kraven för funktionen lägga till ett test i beräkningen som upptäcker ett feltillstånd och kan återvända i förtid från funktionen.  Det är lätt att glömma att frigöra det allokerade minnesblocket när man gör denna för tidiga exit, särskilt när det läggs till senare i koden.  När sådana läckor väl har uppstått går de ofta oupptäckta under lång tid: felreturen sker bara i en liten del av alla anrop, och de flesta moderna maskiner har gott om virtuellt minne, så läckan blir bara uppenbar i en långvarig process som använder den läckande funktionen ofta.  Därför är det viktigt att förhindra att läckor uppstår genom att ha en kodningskonvention eller strategi som minimerar den här typen av fel.",
+    "proposal": "Vanliga orsaker till minnesläckor är ovanliga exekveringsvägar genom koden. En funktion kan till exempel allokera ett minnesblock, göra en beräkning och sedan frigöra blocket igen. En ändring av funktionskraven kan leda till att ett test läggs till i beräkningen som upptäcker ett feltillstånd och gör att funktionen kan returnera i förtid. Det är lätt att glömma att frigöra minnesblocket vid en sådan förtida retur, särskilt när den läggs till senare i koden. När sådana läckor väl har uppstått går de ofta oupptäckta länge. Felreturen sker bara vid en liten del av alla anrop, och de flesta moderna datorer har gott om virtuellt minne. Därför blir läckan tydlig först i en långvarig process som ofta använder den läckande funktionen. Det är viktigt att förebygga läckor med en kodningskonvention eller strategi som minimerar den här typen av fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:234fa8da5def7fde9993839eb87fa096:l:sv",
+    "source": "Since Python makes heavy use of :c:func:`malloc` and :c:func:`free`, it needs a strategy to avoid memory leaks as well as the use of freed memory.  The chosen method is called :dfn:`reference counting`.  The principle is simple: every object contains a counter, which is incremented when a reference to the object is stored somewhere, and which is decremented when a reference to it is deleted. When the counter reaches zero, the last reference to the object has been deleted and the object is freed.",
+    "previous": "Eftersom Python använder sig mycket av :c:func:`malloc` och :c:func:`free`, behöver det en strategi för att undvika minnesläckor och användning av frigjort minne.  Den valda metoden kallas :dfn:`referensräkning`.  Principen är enkel: varje objekt innehåller en räknare, som ökas när en referens till objektet lagras någonstans, och som minskas när en referens till det tas bort. När räknaren når noll har den sista referensen till objektet raderats och objektet är frigjort.",
+    "proposal": "Eftersom Python använder sig mycket av :c:func:`malloc` och :c:func:`free`, behöver det en strategi för att undvika minnesläckor och användning av frigjort minne.  Den valda metoden kallas :dfn:`referensräkning`.  Principen är enkel: varje objekt innehåller en räknare, som ökas när en referens till objektet lagras någonstans, och som minskas när en referens till det tas bort. När räknaren når noll har den sista referensen till objektet raderats och objektet är frigjort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b09ffdaf383b99edbf2281f780bdc7ba:l:sv",
+    "source": "While Python uses the traditional reference counting implementation, it also offers a cycle detector that works to detect reference cycles.  This allows applications to not worry about creating direct or indirect circular references; these are the weakness of garbage collection implemented using only reference counting.  Reference cycles consist of objects which contain (possibly indirect) references to themselves, so that each object in the cycle has a reference count which is non-zero.  Typical reference counting implementations are not able to reclaim the memory belonging to any objects in a reference cycle, or referenced from the objects in the cycle, even though there are no further references to the cycle itself.",
+    "previous": "Python använder den traditionella referensräkningsimplementeringen, men erbjuder också en cykeldetektor som upptäcker referenscykler.  Detta gör att applikationer inte behöver oroa sig för att skapa direkta eller indirekta cirkulära referenser; dessa är svagheten hos skräpsamling som implementeras med endast referensräkning.  Referenscykler består av objekt som innehåller (eventuellt indirekta) referenser till sig själva, så att varje objekt i cykeln har ett referensantal som inte är noll.  Typiska implementationer av referensräkning kan inte återta det minne som tillhör något objekt i en referenscykel, eller som refereras från objekten i cykeln, även om det inte finns några ytterligare referenser till själva cykeln.",
+    "proposal": "Python använder den traditionella referensräkningsimplementeringen, men erbjuder också en cykeldetektor som upptäcker referenscykler.  Detta gör att applikationer inte behöver oroa sig för att skapa direkta eller indirekta cirkulära referenser; dessa är svagheten hos skräpsamling som implementeras med endast referensräkning.  Referenscykler består av objekt som innehåller (eventuellt indirekta) referenser till sig själva, så att varje objekt i cykeln har ett referensantal som inte är noll.  Typiska implementationer av referensräkning kan inte återta det minne som tillhör något objekt i en referenscykel, eller som refereras från objekten i cykeln, även om det inte finns några ytterligare referenser till själva cykeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:caa46ca4d6114ce582edd0513c58d8a6:l:sv",
+    "source": "The cycle detector is able to detect garbage cycles and can reclaim them. The :mod:`gc` module exposes a way to run the detector (the :func:`~gc.collect` function), as well as configuration interfaces and the ability to disable the detector at runtime.",
+    "previous": "Cykeldetektorn kan upptäcka skräpcykler och kan återta dem. Modulen :mod:`gc` exponerar ett sätt att köra detektorn (funktionen :func:`~gc.collect`), samt konfigurationsgränssnitt och möjligheten att inaktivera detektorn vid körning.",
+    "proposal": "Cykeldetektorn kan upptäcka cykler av skräp och återvinna minnet de upptar. Modulen :mod:`gc` erbjuder funktionen :func:`~gc.collect` för att köra detektorn, liksom konfigurationsgränssnitt och möjligheten att inaktivera detektorn vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:ac35d61071b0c00be4035eb73f015d26:l:sv",
+    "source": "Reference Counting in Python",
+    "previous": "Referensräkning i Python",
+    "proposal": "Referensräkning i Python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b2884529cf3d9427c3066855cc72f7c1:l:sv",
+    "source": "There are two macros, ``Py_INCREF(x)`` and ``Py_DECREF(x)``, which handle the incrementing and decrementing of the reference count. :c:func:`Py_DECREF` also frees the object when the count reaches zero. For flexibility, it doesn't call :c:func:`free` directly --- rather, it makes a call through a function pointer in the object's :dfn:`type object`.  For this purpose (and others), every object also contains a pointer to its type object.",
+    "previous": "Det finns två makron, ``Py_INCREF(x)`` och ``Py_DECREF(x)``, som hanterar inkrementering och dekrementering av referensantalet. :c:func:`Py_DECREF` frigör också objektet när antalet når noll. För flexibilitetens skull anropar den inte :c:func:`free` direkt --- utan den gör ett anrop via en funktionspekare i objektets :dfn:`type object`.  För detta ändamål (och andra) innehåller varje objekt också en pekare till sitt typobjekt.",
+    "proposal": "Det finns två makron, ``Py_INCREF(x)`` och ``Py_DECREF(x)``, som hanterar inkrementering och dekrementering av referensantalet. :c:func:`Py_DECREF` frigör också objektet när antalet når noll. För flexibilitetens skull anropar den inte :c:func:`free` direkt --- utan den gör ett anrop via en funktionspekare i objektets :dfn:`type object`.  För detta ändamål (och andra) innehåller varje objekt också en pekare till sitt typobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a87cd0f6567da9fa3c60e65b16d80fa0:l:sv",
+    "source": "The big question now remains: when to use ``Py_INCREF(x)`` and ``Py_DECREF(x)``? Let's first introduce some terms.  Nobody \"owns\" an object; however, you can :dfn:`own a reference` to an object.  An object's reference count is now defined as the number of owned references to it.  The owner of a reference is responsible for calling :c:func:`Py_DECREF` when the reference is no longer needed.  Ownership of a reference can be transferred.  There are three ways to dispose of an owned reference: pass it on, store it, or call :c:func:`Py_DECREF`. Forgetting to dispose of an owned reference creates a memory leak.",
+    "previous": "Nu återstår den stora frågan: när ska man använda ``Py_INCREF(x)`` och ``Py_DECREF(x)``? Låt oss först introducera några termer.  Ingen \"äger\" ett objekt, men du kan :dfn:`äga en referens` till ett objekt.  Ett objekts referensantal definieras nu som antalet ägda referenser till det.  Ägaren till en referens är ansvarig för att anropa :c:func:`Py_DECREF` när referensen inte längre behövs.  Äganderätten till en referens kan överföras.  Det finns tre sätt att göra sig av med en ägd referens: skicka den vidare, lagra den eller anropa :c:func:`Py_DECREF`. Om man glömmer att göra sig av med en ägd referens uppstår en minnesläcka.",
+    "proposal": "Nu återstår den stora frågan: när ska man använda ``Py_INCREF(x)`` och ``Py_DECREF(x)``? Låt oss först introducera några termer.  Ingen \"äger\" ett objekt, men du kan :dfn:`äga en referens` till ett objekt.  Ett objekts referensantal definieras nu som antalet ägda referenser till det.  Ägaren till en referens är ansvarig för att anropa :c:func:`Py_DECREF` när referensen inte längre behövs.  Äganderätten till en referens kan överföras.  Det finns tre sätt att göra sig av med en ägd referens: skicka den vidare, lagra den eller anropa :c:func:`Py_DECREF`. Om man glömmer att göra sig av med en ägd referens uppstår en minnesläcka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:cba21f4a962afd25296985d5d79cb07d:l:sv",
+    "source": "The advantage of borrowing over owning a reference is that you don't need to take care of disposing of the reference on all possible paths through the code --- in other words, with a borrowed reference you don't run the risk of leaking when a premature exit is taken.  The disadvantage of borrowing over owning is that there are some subtle situations where in seemingly correct code a borrowed reference can be used after the owner from which it was borrowed has in fact disposed of it.",
+    "previous": "Fördelen med att låna en referens jämfört med att äga den är att du inte behöver ta hand om referensen på alla möjliga vägar genom koden --- med andra ord, med en lånad referens löper du inte risken att läcka när en för tidig exit tas.  Nackdelen med att låna i stället för att äga är att det finns vissa subtila situationer där en lånad referens i till synes korrekt kod kan användas efter att ägaren som den lånades från i själva verket har gjort sig av med den.",
+    "proposal": "Fördelen med att låna en referens jämfört med att äga den är att du inte behöver göra dig av med referensen längs alla möjliga vägar genom koden. Med en lånad referens riskerar du alltså ingen läcka vid en förtida retur. Nackdelen är att en lånad referens i vissa svårupptäckta situationer kan användas i till synes korrekt kod efter att ägaren som den lånades från faktiskt har gjort sig av med den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:004fc4119b31e03f1d041b8db5f340d3:l:sv",
+    "source": "A borrowed reference can be changed into an owned reference by calling :c:func:`Py_INCREF`.  This does not affect the status of the owner from which the reference was borrowed --- it creates a new owned reference, and gives full owner responsibilities (the new owner must dispose of the reference properly, as well as the previous owner).",
+    "previous": "En lånad referens kan ändras till en ägd referens genom att anropa :c:func:`Py_INCREF`.  Detta påverkar inte statusen för den ägare från vilken referensen lånades --- det skapar en ny ägd referens och ger ägaren fullt ansvar (den nya ägaren måste göra sig av med referensen på rätt sätt, liksom den tidigare ägaren).",
+    "proposal": "En lånad referens kan omvandlas till en ägd referens genom att anropa :c:func:`Py_INCREF`. Det påverkar inte den tidigare ägarens ställning. Det skapar en ny ägd referens och ger den nya ägaren fullt ansvar för den. Både den nya och den tidigare ägaren måste göra sig av med sina respektive referenser på rätt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:39f6538f34d362a3b66d26d5df44e32e:l:sv",
+    "source": "Ownership Rules",
+    "previous": "Regler för ägande",
+    "proposal": "Regler för ägande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:64c92eb34abd0b8af7273e201a744a53:l:sv",
+    "source": "Whenever an object reference is passed into or out of a function, it is part of the function's interface specification whether ownership is transferred with the reference or not.",
+    "previous": "När en objektreferens skickas in i eller ut ur en funktion är det en del av funktionens gränssnittsspecifikation om äganderätten överförs med referensen eller inte.",
+    "proposal": "När en objektreferens skickas in i eller ut ur en funktion är det en del av funktionens gränssnittsspecifikation om äganderätten överförs med referensen eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

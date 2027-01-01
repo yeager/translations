@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a9b9d97f7510aff05ed898585440c553:l:sv",
+    "source": "The Python API defines a number of functions to set various types of exceptions.",
+    "previous": "Python API definierar ett antal funktioner för att ställa in olika typer av undantag.",
+    "proposal": "Python API definierar ett antal funktioner för att ställa in olika typer av undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:881986e7e6c605e432119a7933023e2b:l:sv",
+    "source": "The most common one is :c:func:`PyErr_SetString`.  Its arguments are an exception object and a C string.  The exception object is usually a predefined object like :c:data:`PyExc_ZeroDivisionError`.  The C string indicates the cause of the error and is converted to a Python string object and stored as the \"associated value\" of the exception.",
+    "previous": "Den vanligaste är :c:func:`PyErr_SetString`.  Dess argument är ett undantagsobjekt och en C-sträng.  Undantagsobjektet är vanligtvis ett fördefinierat objekt som :c:data:`PyExc_ZeroDivisionError`.  C-strängen anger orsaken till felet och konverteras till ett Python-strängobjekt och lagras som det \"associerade värdet\" för undantaget.",
+    "proposal": "Den vanligaste är :c:func:`PyErr_SetString`.  Dess argument är ett undantagsobjekt och en C-sträng.  Undantagsobjektet är vanligtvis ett fördefinierat objekt som :c:data:`PyExc_ZeroDivisionError`.  C-strängen anger orsaken till felet och konverteras till ett Python-strängobjekt och lagras som det \"associerade värdet\" för undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:00b46b07f8483a6130fab521431c532d:l:sv",
+    "source": "Another useful function is :c:func:`PyErr_SetFromErrno`, which only takes an exception argument and constructs the associated value by inspection of the global variable :c:data:`errno`.  The most general function is :c:func:`PyErr_SetObject`, which takes two object arguments, the exception and its associated value.  You don't need to :c:func:`Py_INCREF` the objects passed to any of these functions.",
+    "previous": "En annan användbar funktion är :c:func:`PyErr_SetFromErrno`, som bara tar ett undantagsargument och konstruerar det associerade värdet genom inspektion av den globala variabeln :c:data:`errno`.  Den mest allmänna funktionen är :c:func:`PyErr_SetObject`, som tar två objektargument, undantaget och dess associerade värde.  Du behöver inte :c:func:`Py_INCREF` de objekt som skickas till någon av dessa funktioner.",
+    "proposal": "En annan användbar funktion är :c:func:`PyErr_SetFromErrno`, som bara tar ett undantagsargument och konstruerar det associerade värdet genom inspektion av den globala variabeln :c:data:`errno`.  Den mest allmänna funktionen är :c:func:`PyErr_SetObject`, som tar två objektargument, undantaget och dess associerade värde.  Du behöver inte :c:func:`Py_INCREF` de objekt som skickas till någon av dessa funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:e99e5aa7149d4a896587db9086237ac5:l:sv",
+    "source": "You can test non-destructively whether an exception has been set with :c:func:`PyErr_Occurred`.  This returns the current exception object, or ``NULL`` if no exception has occurred.  You normally don't need to call :c:func:`PyErr_Occurred` to see whether an error occurred in a function call, since you should be able to tell from the return value.",
+    "previous": "Du kan testa icke-destruktivt om ett undantag har ställts in med :c:func:`PyErr_Occurred`.  Detta returnerar det aktuella undantagsobjektet, eller ``NULL`` om inget undantag har inträffat.  Du behöver normalt inte anropa :c:func:`PyErr_Occurred` för att se om ett fel inträffade i ett funktionsanrop, eftersom du bör kunna se det från returvärdet.",
+    "proposal": "Du kan testa icke-destruktivt om ett undantag har ställts in med :c:func:`PyErr_Occurred`.  Detta returnerar det aktuella undantagsobjektet, eller ``NULL`` om inget undantag har inträffat.  Du behöver normalt inte anropa :c:func:`PyErr_Occurred` för att se om ett fel inträffade i ett funktionsanrop, eftersom du bör kunna se det från returvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:57a4fb7c8aaf3f93197d05038c2672d0:l:sv",
+    "source": "When a function *f* that calls another function *g* detects that the latter fails, *f* should itself return an error value (usually ``NULL`` or ``-1``).  It should *not* call one of the ``PyErr_*`` functions --- one has already been called by *g*. *f*'s caller is then supposed to also return an error indication to *its* caller, again *without* calling ``PyErr_*``, and so on --- the most detailed cause of the error was already reported by the function that first detected it.  Once the error reaches the Python interpreter's main loop, this aborts the currently executing Python code and tries to find an exception handler specified by the Python programmer.",
+    "previous": "När en funktion *f* som anropar en annan funktion *g* upptäcker att den senare misslyckas, bör *f* själv returnera ett felvärde (vanligtvis ``NULL`` eller ``\\-1``).  Den ska *inte* anropa någon av funktionerna ``PyErr_*`` --- en sådan har redan anropats av *g*. *f*:s anropare ska sedan också returnera en felindikation till *sin* anropare, återigen *utan* att anropa ``PyErr_*``, och så vidare --- den mest detaljerade orsaken till felet rapporterades redan av den funktion som först upptäckte det.  När felet når Python-tolkens huvudslinga avbryter denna den Python-kod som för närvarande körs och försöker hitta en undantagshanterare som specificerats av Python-programmeraren.",
+    "proposal": "Dessa två rader initierar variabeln ``numargs`` och gör funktionen :func:`!emb.numargs` tillgänglig för den inbäddade Python-tolken. Med dessa tillägg kan Python-skriptet göra saker som",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:54cc7a02e78ea432a69994f63496a0e2:l:sv",
+    "source": "(There are situations where a module can actually give a more detailed error message by calling another ``PyErr_*`` function, and in such cases it is fine to do so.  As a general rule, however, this is not necessary, and can cause information about the cause of the error to be lost: most operations can fail for a variety of reasons.)",
+    "previous": "(Det finns situationer där en modul faktiskt kan ge ett mer detaljerat felmeddelande genom att anropa en annan ``PyErr_*``\\-funktion, och i sådana fall är det bra att göra det.  Som en allmän regel är detta dock inte nödvändigt och kan leda till att information om orsaken till felet går förlorad: de flesta operationer kan misslyckas av olika skäl)",
+    "proposal": "(Det finns situationer där en modul faktiskt kan ge ett mer detaljerat felmeddelande genom att anropa en annan ``PyErr_*``\\-funktion, och i sådana fall är det bra att göra det.  Som en allmän regel är detta dock inte nödvändigt och kan leda till att information om orsaken till felet går förlorad: de flesta operationer kan misslyckas av olika skäl)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:7ffe444e8f440ec2e9fcf9c0ea082ee9:l:sv",
+    "source": "To ignore an exception set by a function call that failed, the exception condition must be cleared explicitly by calling :c:func:`PyErr_Clear`.  The only time C code should call :c:func:`PyErr_Clear` is if it doesn't want to pass the error on to the interpreter but wants to handle it completely by itself (possibly by trying something else, or pretending nothing went wrong).",
+    "previous": "Om du vill ignorera ett undantag som skapats av ett funktionsanrop som misslyckades måste undantagsvillkoret rensas explicit genom att anropa :c:func:`PyErr_Clear`.  Den enda gången C-kod bör anropa :c:func:`PyErr_Clear` är om den inte vill skicka felet vidare till tolken utan vill hantera det helt själv (eventuellt genom att prova något annat eller låtsas att inget gick fel).",
+    "proposal": "Om du vill ignorera ett undantag som skapats av ett funktionsanrop som misslyckades måste undantagsvillkoret rensas explicit genom att anropa :c:func:`PyErr_Clear`.  Den enda gången C-kod bör anropa :c:func:`PyErr_Clear` är om den inte vill skicka felet vidare till tolken utan vill hantera det helt själv (eventuellt genom att prova något annat eller låtsas att inget gick fel).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:cb5bb705568a6cf64b335d4d5555714c:l:sv",
+    "source": "Every failing :c:func:`malloc` call must be turned into an exception --- the direct caller of :c:func:`malloc` (or :c:func:`realloc`) must call :c:func:`PyErr_NoMemory` and return a failure indicator itself.  All the object-creating functions (for example, :c:func:`PyLong_FromLong`) already do this, so this note is only relevant to those who call :c:func:`malloc` directly.",
+    "previous": "Varje misslyckat anrop av :c:func:`malloc` måste förvandlas till ett undantag --- den som direkt anropar :c:func:`malloc` (eller :c:func:`realloc`) måste anropa :c:func:`PyErr_NoMemory` och själv returnera en felindikator.  Alla objektskapande funktioner (t.ex. :c:func:`PyLong_FromLong`) gör redan detta, så denna anmärkning är bara relevant för dem som anropar :c:func:`malloc` direkt.",
+    "proposal": "Varje misslyckat anrop av :c:func:`malloc` måste förvandlas till ett undantag --- den som direkt anropar :c:func:`malloc` (eller :c:func:`realloc`) måste anropa :c:func:`PyErr_NoMemory` och själv returnera en felindikator.  Alla objektskapande funktioner (t.ex. :c:func:`PyLong_FromLong`) gör redan detta, så denna anmärkning är bara relevant för dem som anropar :c:func:`malloc` direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:4280543f48e524556e1043c26f6b5eae:l:sv",
+    "source": "Also note that, with the important exception of :c:func:`PyArg_ParseTuple` and friends, functions that return an integer status usually return a positive value or zero for success and ``-1`` for failure, like Unix system calls.",
+    "previous": "Observera också att, med det viktiga undantaget :c:func:`PyArg_ParseTuple` och vänner, funktioner som returnerar en heltalsstatus vanligtvis returnerar ett positivt värde eller noll för framgång och ``\\-1`` för misslyckande, som Unix systemanrop.",
+    "proposal": "Observera också att, med det viktiga undantaget :c:func:`PyArg_ParseTuple` och vänner, funktioner som returnerar en heltalsstatus vanligtvis returnerar ett positivt värde eller noll för framgång och ``\\-1`` för misslyckande, som Unix systemanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:57b11f95e6ec941e11717b2290d897ea:l:sv",
+    "source": "Finally, be careful to clean up garbage (by making :c:func:`Py_XDECREF` or :c:func:`Py_DECREF` calls for objects you have already created) when you return an error indicator!",
+    "previous": "Slutligen, var noga med att rensa bort skräp (genom att göra :c:func:`Py_XDECREF` eller :c:func:`Py_DECREF` anrop för objekt som du redan har skapat) när du returnerar en felindikator!",
+    "proposal": "Slutligen ska du vara noga med att frigöra skapade objekt (genom att anropa :c:func:`Py_XDECREF` eller :c:func:`Py_DECREF` för dem) när du returnerar en felindikator!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:4cd6271997265d02a760e3ebc4e4bd01:l:sv",
+    "source": "The choice of which exception to raise is entirely yours.  There are predeclared C objects corresponding to all built-in Python exceptions, such as :c:data:`PyExc_ZeroDivisionError`, which you can use directly. Of course, you should choose exceptions wisely --- don't use :c:data:`PyExc_TypeError` to mean that a file couldn't be opened (that should probably be :c:data:`PyExc_OSError`). If something's wrong with the argument list, the :c:func:`PyArg_ParseTuple` function usually raises :c:data:`PyExc_TypeError`.  If you have an argument whose value must be in a particular range or must satisfy other conditions, :c:data:`PyExc_ValueError` is appropriate.",
+    "previous": "Valet av vilket undantag som ska tas upp är helt och hållet ditt.  Det finns fördeklarerade C-objekt som motsvarar alla inbyggda Python-undantag, till exempel :c:data:`PyExc_ZeroDivisionError`, som du kan använda direkt. Naturligtvis bör du välja undantag klokt --- använd inte :c:data:`PyExc_TypeError` för att betyda att en fil inte kunde öppnas (det borde förmodligen vara :c:data:`PyExc_OSError`). Om något är fel med argumentlistan ger funktionen :c:func:`PyArg_ParseTuple` vanligtvis :c:data:`PyExc_TypeError`.  Om du har ett argument vars värde måste ligga inom ett visst intervall eller måste uppfylla andra villkor, är :c:data:`PyExc_ValueError` lämplig.",
+    "proposal": "Du väljer själv vilket undantag som ska utlösas. Det finns fördeklarerade C-objekt som motsvarar alla inbyggda Python-undantag, till exempel :c:data:`PyExc_ZeroDivisionError`, som du kan använda direkt. Välj dock undantag med omsorg. Använd inte :c:data:`PyExc_TypeError` för att ange att en fil inte kunde öppnas (då är :c:data:`PyExc_OSError` förmodligen lämpligare). Om något är fel med argumentlistan utlöser funktionen :c:func:`PyArg_ParseTuple` vanligtvis :c:data:`PyExc_TypeError`. Om ett arguments värde måste ligga inom ett visst intervall eller uppfylla andra villkor är :c:data:`PyExc_ValueError` lämpligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:6b9c8f7c1b021c72973d9f5bb1b42e53:l:sv",
+    "source": "You can also define a new exception that is unique to your module. The simplest way to do this is to declare a static global object variable at the beginning of the file::",
+    "previous": "Du kan också definiera ett nytt undantag som är unikt för din modul. Det enklaste sättet att göra detta är att deklarera en statisk global objektvariabel i början av filen::",
+    "proposal": "Du kan också definiera ett nytt undantag som är unikt för din modul. Det enklaste sättet att göra detta är att deklarera en statisk global objektvariabel i början av filen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d4f7bc28fbb5143879683ad01da4c0a5:l:sv",
+    "source": "static PyObject *SpamError = NULL;",
+    "previous": "statiskt PyObject *SpamError = NULL;",
+    "proposal": "static PyObject *SpamError = NULL;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:df0a82593a707d66de9a28642db336f5:l:sv",
+    "source": "and initialize it by calling :c:func:`PyErr_NewException` in the module's :c:data:`Py_mod_exec` function (:c:func:`!spam_module_exec`)::",
+    "previous": "och initiera den genom att anropa :c:func:`PyErr_NewException` i modulens :c:data:`Py_mod_exec`\\-funktion (:c:func:`!spam_module_exec`)::",
+    "proposal": "och initiera den genom att anropa :c:func:`PyErr_NewException` i modulens :c:data:`Py_mod_exec`\\-funktion (:c:func:`!spam_module_exec`)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:0b4e33c4913648f3d96200a15f91ae78:l:sv",
+    "source": "SpamError = PyErr_NewException(\"spam.error\", NULL, NULL);",
+    "previous": "SpamError = PyErr_NewException(\"spam.error\", NULL, NULL);",
+    "proposal": "SpamError = PyErr_NewException(\"spam.error\", NULL, NULL);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:8bb68369a1a2ed9b3b1380e08d5889f3:l:sv",
+    "source": "For now, let's avoid the issue: we will block repeated initialization by raising an :py:exc:`ImportError`::",
+    "previous": "För tillfället undviker vi problemet: vi blockerar upprepade initialiseringar genom att skapa ett :py:exc:`ImportError`::",
+    "proposal": "För tillfället undviker vi problemet genom att blockera upprepad initiering genom att utlösa ett :py:exc:`ImportError`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:33b2c3926ba11d4b8291842749126fc4:l:sv",
+    "source": "static PyObject *SpamError = NULL;\n\nstatic int\nspam_module_exec(PyObject *m)\n{\n    if (SpamError != NULL) {\n        PyErr_SetString(PyExc_ImportError,\n                        \"cannot initialize spam module more than once\");\n        return -1;\n    }\n    SpamError = PyErr_NewException(\"spam.error\", NULL, NULL);\n    if (PyModule_AddObjectRef(m, \"SpamError\", SpamError) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot spam_module_slots[] = {\n    {Py_mod_exec, spam_module_exec},\n    {0, NULL}\n};\n\nstatic struct PyModuleDef spam_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"spam\",\n    .m_size = 0,  // non-negative\n    .m_slots = spam_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_spam(void)\n{\n    return PyModuleDef_Init(&spam_module);\n}",
+    "previous": "static PyObject *SpamError = NULL;\n\nstatic int\nspam_module_exec(PyObject *m)\n{\n    if (SpamError != NULL) {\n        PyErr_SetString(PyExc_ImportError,\n                        \"cannot initialize spam module more than once\");\n        return -1;\n    }\n    SpamError = PyErr_NewException(\"spam.error\", NULL, NULL);\n    if (PyModule_AddObjectRef(m, \"SpamError\", SpamError) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot spam_module_slots[] = {\n    {Py_mod_exec, spam_module_exec},\n    {0, NULL}\n};\n\nstatic struct PyModuleDef spam_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"spam\",\n    .m_size = 0,  // non-negative\n    .m_slots = spam_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_spam(void)\n{\n    return PyModuleDef_Init(&spam_module);\n}",
+    "proposal": "static PyObject *SpamError = NULL;\n\nstatic int\nspam_module_exec(PyObject *m)\n{\n    if (SpamError != NULL) {\n        PyErr_SetString(PyExc_ImportError,\n                        \"cannot initialize spam module more than once\");\n        return -1;\n    }\n    SpamError = PyErr_NewException(\"spam.error\", NULL, NULL);\n    if (PyModule_AddObjectRef(m, \"SpamError\", SpamError) < 0) {\n        return -1;\n    }\n\n    return 0;\n}\n\nstatic PyModuleDef_Slot spam_module_slots[] = {\n    {Py_mod_exec, spam_module_exec},\n    {0, NULL}\n};\n\nstatic struct PyModuleDef spam_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"spam\",\n    .m_size = 0,  // non-negative\n    .m_slots = spam_module_slots,\n};\n\nPyMODINIT_FUNC\nPyInit_spam(void)\n{\n    return PyModuleDef_Init(&spam_module);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:63dd1af2aa24492a848e65aec167830c:l:sv",
+    "source": "Note that the Python name for the exception object is :exc:`!spam.error`.  The :c:func:`PyErr_NewException` function may create a class with the base class being :exc:`Exception` (unless another class is passed in instead of ``NULL``), described in :ref:`bltin-exceptions`.",
+    "previous": "Observera att Python-namnet för undantagsobjektet är :exc:`!spam.error`.  Funktionen :c:func:`PyErr_NewException` kan skapa en klass med basklassen :exc:`Exception` (om inte en annan klass anges istället för ``NULL``), som beskrivs i :ref:`bltin-exceptions`.",
+    "proposal": "Observera att Python-namnet för undantagsobjektet är :exc:`!spam.error`.  Funktionen :c:func:`PyErr_NewException` kan skapa en klass med basklassen :exc:`Exception` (om inte en annan klass anges istället för ``NULL``), som beskrivs i :ref:`bltin-exceptions`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:5855bccaee1d2285f03bc5db748e2fe2:l:sv",
+    "source": "Note also that the :c:data:`!SpamError` variable retains a reference to the newly created exception class; this is intentional!  Since the exception could be removed from the module by external code, an owned reference to the class is needed to ensure that it will not be discarded, causing :c:data:`!SpamError` to become a dangling pointer. Should it become a dangling pointer, C code which raises the exception could cause a core dump or other unintended side effects.",
+    "previous": "Notera också att variabeln :c:data:`!SpamError` behåller en referens till den nyskapade undantagsklassen; detta är avsiktligt!  Eftersom undantaget kan tas bort från modulen av extern kod, behövs en ägd referens till klassen för att säkerställa att den inte kasseras, vilket gör att :c:data:`!SpamError` blir en dinglande pekare. Om den blir en dinglande pekare kan C-kod som väcker undantaget orsaka en kärndump eller andra oavsiktliga bieffekter.",
+    "proposal": "Observera också att variabeln :c:data:`!SpamError` behåller en referens till den nyskapade undantagsklassen. Detta är avsiktligt! Eftersom extern kod kan ta bort undantaget från modulen behövs en ägd referens till klassen för att säkerställa att den inte frigörs och lämnar :c:data:`!SpamError` som en dinglande pekare. Om det sker kan C-kod som utlöser undantaget orsaka en kärndump eller andra oavsiktliga bieffekter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:9634fc9bbaaeba04e5a47f23677d1017:l:sv",
+    "source": "For now, the :c:func:`Py_DECREF` call to remove this reference is missing. Even when the Python interpreter shuts down, the global :c:data:`!SpamError` variable will not be garbage-collected. It will \"leak\". We did, however, ensure that this will happen at most once per process.",
+    "previous": "För tillfället saknas :c:func:`Py_DECREF`\\-anropet för att ta bort denna referens. Även när Python-tolken stängs av kommer den globala :c:data:`!SpamError`\\-variabeln inte att samlas in. Den kommer att \"läcka\". Vi har dock försäkrat oss om att detta kommer att ske högst en gång per process.",
+    "proposal": "För tillfället saknas :c:func:`Py_DECREF`\\-anropet för att ta bort denna referens. Även när Python-tolken stängs av kommer den globala :c:data:`!SpamError`\\-variabeln inte att samlas in. Den kommer att \"läcka\". Vi har dock försäkrat oss om att detta kommer att ske högst en gång per process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:afd4aef923ccde1622dbf360227f92bf:l:sv",
+    "source": "We discuss the use of :c:macro:`PyMODINIT_FUNC` as a function return type later in this sample.",
+    "previous": "Vi diskuterar användningen av :c:macro:`PyMODINIT_FUNC` som funktionens returtyp senare i detta exempel.",
+    "proposal": "Vi diskuterar användningen av :c:macro:`PyMODINIT_FUNC` som funktionens returtyp senare i detta exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:d1c95c1f29620ae3eaebd163cbb3e585:l:sv",
+    "source": "The :exc:`!spam.error` exception can be raised in your extension module using a call to :c:func:`PyErr_SetString` as shown below::",
+    "previous": "Undantaget :exc:`!spam.error` kan skapas i din tilläggsmodul med hjälp av ett anrop till :c:func:`PyErr_SetString` enligt nedan::",
+    "proposal": "Undantaget :exc:`!spam.error` kan utlösas i din tilläggsmodul med hjälp av ett anrop till :c:func:`PyErr_SetString` enligt nedan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:85e03038f2821a0ce89732008a741324:l:sv",
+    "source": "static PyObject *\nspam_system(PyObject *self, PyObject *args)\n{\n    const char *command;\n    int sts;\n\n    if (!PyArg_ParseTuple(args, \"s\", &command))\n        return NULL;\n    sts = system(command);\n    if (sts < 0) {\n        PyErr_SetString(SpamError, \"System command failed\");\n        return NULL;\n    }\n    return PyLong_FromLong(sts);\n}",
+    "previous": "static PyObject *\nspam_system(PyObject *self, PyObject *args)\n{\n    const char *command;\n    int sts;\n\n    if (!PyArg_ParseTuple(args, \"s\", &command))\n        return NULL;\n    sts = system(command);\n    if (sts < 0) {\n        PyErr_SetString(SpamError, \"System command failed\");\n        return NULL;\n    }\n    return PyLong_FromLong(sts);\n}",
+    "proposal": "static PyObject *\nspam_system(PyObject *self, PyObject *args)\n{\n    const char *command;\n    int sts;\n\n    if (!PyArg_ParseTuple(args, \"s\", &command))\n        return NULL;\n    sts = system(command);\n    if (sts < 0) {\n        PyErr_SetString(SpamError, \"System command failed\");\n        return NULL;\n    }\n    return PyLong_FromLong(sts);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:5491b22ae5af056af7265be09ac6a2e4:l:sv",
+    "source": "spam spammodule.o",
+    "previous": "skräppost spammodule.o",
+    "proposal": "spam spammodule.o",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:3b851c8b760273c7e7dd3a34859610d3:l:sv",
+    "source": "and rebuild the interpreter by running :program:`make` in the toplevel directory.  You can also run :program:`make` in the :file:`Modules/` subdirectory, but then you must first rebuild :file:`Makefile` there by running ':program:`make` Makefile'.  (This is necessary each time you change the :file:`Setup` file.)",
+    "previous": "och bygga om tolken genom att köra :program:`make` i toplevel-katalogen.  Du kan också köra :program:`make` i underkatalogen :file:`Modules/`, men då måste du först bygga om :file:`Makefile` där genom att köra ':program:`make` Makefile'.  (Detta är nödvändigt varje gång du ändrar filen :file:`Setup`)",
+    "proposal": "och bygga om tolken genom att köra :program:`make` i toppkatalogen.  Du kan också köra :program:`make` i underkatalogen :file:`Modules/`, men då måste du först bygga om :file:`Makefile` där genom att köra ':program:`make` Makefile'.  (Detta är nödvändigt varje gång du ändrar filen :file:`Setup`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f7e678187d2a11df80872fa9f392a0d2:l:sv",
+    "source": "If your module requires additional libraries to link with, these can be listed on the line in the configuration file as well, for instance:",
+    "previous": "Om din modul kräver ytterligare bibliotek att länka med kan dessa också anges på raden i konfigurationsfilen, till exempel:",
+    "proposal": "Om din modul kräver ytterligare bibliotek att länka med kan dessa också anges på raden i konfigurationsfilen, till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:860c3f8eb0d2babbf7b374d376d72c0d:l:sv",
+    "source": "spam spammodule.o -lX11",
+    "previous": "spam spammodule.o -lX11",
+    "proposal": "spam spammodule.o -lX11",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:7b110f3d422215b9cfdcbb7ddec6a6f3:l:sv",
+    "source": "Calling Python Functions from C",
+    "previous": "Anropa Python-funktioner från C",
+    "proposal": "Anropa Python-funktioner från C",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:a70b55cce4c1466842d38ac8afe74a22:l:sv",
+    "source": "Calling a Python function is easy.  First, the Python program must somehow pass you the Python function object.  You should provide a function (or some other interface) to do this.  When this function is called, save a pointer to the Python function object (be careful to :c:func:`Py_INCREF` it!) in a global variable --- or wherever you see fit. For example, the following function might be part of a module definition::",
+    "previous": "Att anropa en Python-funktion är enkelt.  Först måste Python-programmet på något sätt skicka Python-funktionsobjektet till dig.  Du bör tillhandahålla en funktion (eller något annat gränssnitt) för att göra detta.  När denna funktion anropas sparar du en pekare till Python-funktionsobjektet (var noga med att :c:func:`Py_INCREF` det!) i en global variabel --- eller var du vill. Till exempel kan följande funktion vara en del av en moduldefinition::",
+    "proposal": "Att anropa en Python-funktion är enkelt. Först måste Python-programmet på något sätt skicka Python-funktionsobjektet till dig. Du bör tillhandahålla en funktion (eller något annat gränssnitt) för detta. När funktionen anropas sparar du en pekare till Python-funktionsobjektet (var noga med att anropa :c:func:`Py_INCREF` för det!) i en global variabel eller där det passar. Till exempel kan följande funktion vara en del av en moduldefinition::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b944f5ab77886fa640814cdbb1edc289:l:sv",
+    "source": "static PyObject *my_callback = NULL;\n\nstatic PyObject *\nmy_set_callback(PyObject *dummy, PyObject *args)\n{\n    PyObject *result = NULL;\n    PyObject *temp;\n\n    if (PyArg_ParseTuple(args, \"O:set_callback\", &temp)) {\n        if (!PyCallable_Check(temp)) {\n            PyErr_SetString(PyExc_TypeError, \"parameter must be callable\");\n            return NULL;\n        }\n        Py_XINCREF(temp);         /* Add a reference to new callback */\n        Py_XDECREF(my_callback);  /* Dispose of previous callback */\n        my_callback = temp;       /* Remember new callback */\n        /* Boilerplate to return \"None\" */\n        Py_INCREF(Py_None);\n        result = Py_None;\n    }\n    return result;\n}",
+    "previous": "static PyObject *my_callback = NULL;\n\nstatic PyObject *\nmy_set_callback(PyObject *dummy, PyObject *args)\n{\n    PyObject *result = NULL;\n    PyObject *temp;\n\n    if (PyArg_ParseTuple(args, \"O:set_callback\", &temp)) {\n        if (!PyCallable_Check(temp)) {\n            PyErr_SetString(PyExc_TypeError, \"parameter must be callable\");\n            return NULL;\n        }\n        Py_XINCREF(temp);         /* Add a reference to new callback */\n        Py_XDECREF(my_callback);  /* Dispose of previous callback */\n        my_callback = temp;       /* Remember new callback */\n        /* Boilerplate to return \"None\" */\n        Py_INCREF(Py_None);\n        result = Py_None;\n    }\n    return result;\n}",
+    "proposal": "static PyObject *my_callback = NULL;\n\nstatic PyObject *\nmy_set_callback(PyObject *dummy, PyObject *args)\n{\n    PyObject *result = NULL;\n    PyObject *temp;\n\n    if (PyArg_ParseTuple(args, \"O:set_callback\", &temp)) {\n        if (!PyCallable_Check(temp)) {\n            PyErr_SetString(PyExc_TypeError, \"parameter must be callable\");\n            return NULL;\n        }\n        Py_XINCREF(temp);         /* Add a reference to new callback */\n        Py_XDECREF(my_callback);  /* Dispose of previous callback */\n        my_callback = temp;       /* Remember new callback */\n        /* Boilerplate to return \"None\" */\n        Py_INCREF(Py_None);\n        result = Py_None;\n    }\n    return result;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:623eba3360091498086e7ec5ed03e108:l:sv",
+    "source": "The macros :c:func:`Py_XINCREF` and :c:func:`Py_XDECREF` increment/decrement the reference count of an object and are safe in the presence of ``NULL`` pointers (but note that *temp* will not be  ``NULL`` in this context).  More info on them in section :ref:`refcounts`.",
+    "previous": "Makrot :c:func:`Py_XINCREF` och :c:func:`Py_XDECREF` ökar/de minskar referensantalet för ett objekt och är säkra i närvaro av ``NULL``\\ -pekare (men observera att *temp* inte kommer att vara ``NULL`` i detta sammanhang).  Mer information om dem finns i avsnittet :ref:`refcounts`.",
+    "proposal": "Makrona :c:func:`Py_XINCREF` och :c:func:`Py_XDECREF` ökar respektive minskar referensantalet för ett objekt och hanterar även pekare med värdet ``NULL`` (men observera att *temp* inte är ``NULL`` i detta sammanhang). Mer information finns i avsnittet :ref:`refcounts`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:fd4c3880ac512deb2dedffa49e5db831:l:sv",
+    "source": "Later, when it is time to call the function, you call the C function :c:func:`PyObject_CallObject`.  This function has two arguments, both pointers to arbitrary Python objects: the Python function, and the argument list.  The argument list must always be a tuple object, whose length is the number of arguments.  To call the Python function with no arguments, pass in ``NULL``, or an empty tuple; to call it with one argument, pass a singleton tuple. :c:func:`Py_BuildValue` returns a tuple when its format string consists of zero or more format codes between parentheses.  For example::",
+    "previous": "Senare, när det är dags att anropa funktionen, anropar du C-funktionen :c:func:`PyObject_CallObject`.  Denna funktion har två argument, båda pekare till godtyckliga Python-objekt: Python-funktionen och argumentlistan.  Argumentlistan måste alltid vara ett tuple-objekt, vars längd är antalet argument.  För att anropa Python-funktionen utan argument, skicka in ``NULL``, eller en tom tupel; för att anropa den med ett argument, skicka en singleton-tupel. :c:func:`Py_BuildValue` returnerar en tupel när dess formatsträng består av noll eller flera formatkoder mellan parenteser.  Till exempel::",
+    "proposal": "Senare, när det är dags att anropa funktionen, anropar du C-funktionen :c:func:`PyObject_CallObject`. Den har två argument, båda pekare till godtyckliga Python-objekt, nämligen Python-funktionen och argumentlistan. Argumentlistan måste alltid vara ett tupelobjekt vars längd är antalet argument. För att anropa Python-funktionen utan argument skickar du ``NULL`` eller en tom tupel. För att anropa den med ett argument skickar du en tupel med ett enda element. :c:func:`Py_BuildValue` returnerar en tupel när dess formatsträng består av noll eller fler formatkoder inom parenteser. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:846c979a369139623a054eb351ae38e6:l:sv",
+    "source": "int arg;\nPyObject *arglist;\nPyObject *result;\n...\narg = 123;\n...\n/* Time to call the callback */\narglist = Py_BuildValue(\"(i)\", arg);\nresult = PyObject_CallObject(my_callback, arglist);\nPy_DECREF(arglist);",
+    "previous": "int arg;\nPyObject *arglist;\nPyObject *result;\n...\narg = 123;\n...\n/* Time to call the callback */\narglist = Py_BuildValue(\"(i)\", arg);\nresult = PyObject_CallObject(my_callback, arglist);\nPy_DECREF(arglist);",
+    "proposal": "int arg;\nPyObject *arglist;\nPyObject *result;\n...\narg = 123;\n...\n/* Time to call the callback */\narglist = Py_BuildValue(\"(i)\", arg);\nresult = PyObject_CallObject(my_callback, arglist);\nPy_DECREF(arglist);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:4e1f3ac7838c9972e32cf72bb09ece0b:l:sv",
+    "source": ":c:func:`PyObject_CallObject` returns a Python object pointer: this is the return value of the Python function.  :c:func:`PyObject_CallObject` is \"reference-count-neutral\" with respect to its arguments.  In the example a new tuple was created to serve as the argument list, which is :c:func:`Py_DECREF`\\ -ed immediately after the :c:func:`PyObject_CallObject` call.",
+    "previous": ":c:func:`PyObject_CallObject` returnerar en Python-objektpekare: detta är Python-funktionens returvärde. :c:func:`PyObject_CallObject` är \"referensräkningsneutral\" med avseende på sina argument.  I exemplet skapades en ny tupel för att fungera som argumentlista, som :c:func:`Py_DECREF` -ed omedelbart efter anropet av :c:func:`PyObject_CallObject`.",
+    "proposal": ":c:func:`PyObject_CallObject` returnerar en pekare till ett Python-objekt. Detta är Python-funktionens returvärde. :c:func:`PyObject_CallObject` är neutral med avseende på argumentens referensantal. I exemplet skapades en ny tupel som argumentlista, och dess referensantal minskas med :c:func:`Py_DECREF` omedelbart efter anropet till :c:func:`PyObject_CallObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:68307a2ff21f15039a73df1d1f84ca2a:l:sv",
+    "source": "The return value of :c:func:`PyObject_CallObject` is \"new\": either it is a brand new object, or it is an existing object whose reference count has been incremented.  So, unless you want to save it in a global variable, you should somehow :c:func:`Py_DECREF` the result, even (especially!) if you are not interested in its value.",
+    "previous": "Returvärdet för :c:func:`PyObject_CallObject` är \"nytt\": antingen är det ett helt nytt objekt, eller så är det ett befintligt objekt vars referensantal har ökats.  Så om du inte vill spara det i en global variabel bör du på något sätt :c:func:`Py_DECREF` resultatet, även (särskilt!) om du inte är intresserad av dess värde.",
+    "proposal": "Returvärdet för :c:func:`PyObject_CallObject` är \"nytt\": antingen är det ett helt nytt objekt, eller så är det ett befintligt objekt vars referensantal har ökats.  Så om du inte vill spara det i en global variabel bör du på något sätt :c:func:`Py_DECREF` resultatet, även (särskilt!) om du inte är intresserad av dess värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b2cfa89825493fee73c3222f9bd640e1:l:sv",
+    "source": "Before you do this, however, it is important to check that the return value isn't ``NULL``.  If it is, the Python function terminated by raising an exception. If the C code that called :c:func:`PyObject_CallObject` is called from Python, it should now return an error indication to its Python caller, so the interpreter can print a stack trace, or the calling Python code can handle the exception. If this is not possible or desirable, the exception should be cleared by calling :c:func:`PyErr_Clear`.  For example::",
+    "previous": "Innan du gör detta är det dock viktigt att kontrollera att returvärdet inte är ``NULL``.  Om det är det, avslutas Python-funktionen med ett undantag. Om C-koden som anropade :c:func:`PyObject_CallObject` anropas från Python, bör den nu returnera en felindikation till sin Python-anropare, så att tolken kan skriva ut en stack trace, eller så att den anropande Python-koden kan hantera undantaget. Om detta inte är möjligt eller önskvärt, bör undantaget rensas genom att anropa :c:func:`PyErr_Clear`.  Till exempel::",
+    "proposal": "Innan du gör detta är det dock viktigt att kontrollera att returvärdet inte är ``NULL``. Om det är det avslutades Python-funktionen genom att utlösa ett undantag. Om C-koden som anropade :c:func:`PyObject_CallObject` anropas från Python bör den nu returnera en felindikering till den anropande Python-koden, så att tolken kan skriva ut en stackspårning eller den anropande koden kan hantera undantaget. Om detta inte är möjligt eller önskvärt bör undantaget rensas genom att anropa :c:func:`PyErr_Clear`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:c3c8a2624b7d4b795566ce963fc91922:l:sv",
+    "source": "if (result == NULL)\n    return NULL; /* Pass error back */\n...use result...\nPy_DECREF(result);",
+    "previous": "if (resultat == NULL)\n    return NULL; /* Skicka felet tillbaka */\n...använd resultatet...\nPy_DECREF(resultat);",
+    "proposal": "if (result == NULL)\n    return NULL; /* Pass error back */\n...use result...\nPy_DECREF(result);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:bc25029342bdf4f57efa26921aee4d90:l:sv",
+    "source": "Depending on the desired interface to the Python callback function, you may also have to provide an argument list to :c:func:`PyObject_CallObject`.  In some cases the argument list is also provided by the Python program, through the same interface that specified the callback function.  It can then be saved and used in the same manner as the function object.  In other cases, you may have to construct a new tuple to pass as the argument list.  The simplest way to do this is to call :c:func:`Py_BuildValue`.  For example, if you want to pass an integral event code, you might use the following code::",
+    "previous": "Beroende på det önskade gränssnittet till Pythons återuppringningsfunktion kan du också behöva tillhandahålla en argumentlista till :c:func:`PyObject_CallObject`.  I vissa fall tillhandahålls argumentlistan också av Python-programmet, genom samma gränssnitt som specificerade callback-funktionen.  Den kan då sparas och användas på samma sätt som funktionsobjektet.  I andra fall kan du behöva konstruera en ny tupel att skicka som argumentlista.  Det enklaste sättet att göra detta är att anropa :c:func:`Py_BuildValue`.  Om du t.ex. vill skicka en integrerad händelsekod kan du använda följande kod::",
+    "proposal": "Beroende på det önskade gränssnittet till återanropsfunktionen i Python kan du också behöva tillhandahålla en argumentlista till :c:func:`PyObject_CallObject`.  I vissa fall tillhandahålls argumentlistan också av Python-programmet, genom samma gränssnitt som specificerade återanropsfunktionen.  Den kan då sparas och användas på samma sätt som funktionsobjektet.  I andra fall kan du behöva konstruera en ny tupel att skicka som argumentlista.  Det enklaste sättet att göra detta är att anropa :c:func:`Py_BuildValue`.  Om du t.ex. vill skicka en heltalskod för en händelse kan du använda följande kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:dc4caf4ef8589500fe7c9d628e9f6662:l:sv",
+    "source": "You may also call a function with keyword arguments by using :c:func:`PyObject_Call`, which supports arguments and keyword arguments.  As in the above example, we use :c:func:`Py_BuildValue` to construct the dictionary. ::",
+    "previous": "Du kan också anropa en funktion med nyckelordsargument genom att använda :c:func:`PyObject_Call`, som stöder argument och nyckelordsargument.  Som i exemplet ovan använder vi :c:func:`Py_BuildValue` för att konstruera ordlistan. ::",
+    "proposal": "Du kan också anropa en funktion med nyckelordsargument genom att använda :c:func:`PyObject_Call`, som stöder argument och nyckelordsargument.  Som i exemplet ovan använder vi :c:func:`Py_BuildValue` för att konstruera ordlistan. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:7cc0cd3db33a15961ebd48461ec9a627:l:sv",
+    "source": "Extracting Parameters in Extension Functions",
+    "previous": "Extrahera parametrar i tilläggsfunktioner",
+    "proposal": "Extrahera parametrar i tilläggsfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

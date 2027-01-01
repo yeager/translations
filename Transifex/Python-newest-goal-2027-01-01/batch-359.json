@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:aba7fc6a8b626a978aaec369ccc9bfa0:l:sv",
+    "source": "Most functions that return a reference to an object pass on ownership with the reference.  In particular, all functions whose function it is to create a new object, such as :c:func:`PyLong_FromLong` and :c:func:`Py_BuildValue`, pass ownership to the receiver.  Even if the object is not actually new, you still receive ownership of a new reference to that object.  For instance, :c:func:`PyLong_FromLong` maintains a cache of popular values and can return a reference to a cached item.",
+    "previous": "De flesta funktioner som returnerar en referens till ett objekt skickar äganderätten vidare med referensen.  I synnerhet alla funktioner vars funktion är att skapa ett nytt objekt, till exempel :c:func:`PyLong_FromLong` och :c:func:`Py_BuildValue`, överför äganderätten till mottagaren.  Även om objektet egentligen inte är nytt, får du ändå äganderätten till en ny referens till objektet.  Till exempel upprätthåller :c:func:`PyLong_FromLong` en cache av populära värden och kan returnera en referens till ett cachat objekt.",
+    "proposal": "De flesta funktioner som returnerar en referens till ett objekt skickar äganderätten vidare med referensen.  I synnerhet alla funktioner vars funktion är att skapa ett nytt objekt, till exempel :c:func:`PyLong_FromLong` och :c:func:`Py_BuildValue`, överför äganderätten till mottagaren.  Även om objektet egentligen inte är nytt, får du ändå äganderätten till en ny referens till objektet.  Till exempel upprätthåller :c:func:`PyLong_FromLong` en cache av populära värden och kan returnera en referens till ett cachat objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:28bccbfe1746ab55451b25f1dbbc74cd:l:sv",
+    "source": "Many functions that extract objects from other objects also transfer ownership with the reference, for instance :c:func:`PyObject_GetAttrString`.  The picture is less clear, here, however, since a few common routines are exceptions: :c:func:`PyTuple_GetItem`, :c:func:`PyList_GetItem`, :c:func:`PyDict_GetItem`, and :c:func:`PyDict_GetItemString` all return references that you borrow from the tuple, list or dictionary.",
+    "previous": "Många funktioner som extraherar objekt från andra objekt överför också äganderätten med referensen, till exempel :c:func:`PyObject_GetAttrString`.  Här är bilden dock inte lika tydlig eftersom några vanliga rutiner utgör undantag: :c:func:`PyTuple_GetItem`, :c:func:`PyList_GetItem`, :c:func:`PyDict_GetItem` och :c:func:`PyDict_GetItemString` returnerar alla referenser som du lånar från tupeln, listan eller ordboken.",
+    "proposal": "Många funktioner som extraherar objekt från andra objekt överför också äganderätten med referensen, till exempel :c:func:`PyObject_GetAttrString`.  Här är bilden dock inte lika tydlig eftersom några vanliga rutiner utgör undantag: :c:func:`PyTuple_GetItem`, :c:func:`PyList_GetItem`, :c:func:`PyDict_GetItem` och :c:func:`PyDict_GetItemString` returnerar alla referenser som du lånar från tupeln, listan eller ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:21f902a6420d22bf62c474c79c2566e8:l:sv",
+    "source": "The function :c:func:`PyImport_AddModule` also returns a borrowed reference, even though it may actually create the object it returns: this is possible because an owned reference to the object is stored in ``sys.modules``.",
+    "previous": "Funktionen :c:func:`PyImport_AddModule` returnerar också en lånad referens, även om den faktiskt kan skapa det objekt den returnerar: detta är möjligt eftersom en ägd referens till objektet lagras i ``sys.modules``.",
+    "proposal": "Funktionen :c:func:`PyImport_AddModule` returnerar också en lånad referens, även om den faktiskt kan skapa det objekt den returnerar: detta är möjligt eftersom en ägd referens till objektet lagras i ``sys.modules``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:9b987ff3a3977c0fb297288cdac489da:l:sv",
+    "source": "When you pass an object reference into another function, in general, the function borrows the reference from you --- if it needs to store it, it will use :c:func:`Py_INCREF` to become an independent owner.  There are exactly two important exceptions to this rule: :c:func:`PyTuple_SetItem` and :c:func:`PyList_SetItem`.  These functions take over ownership of the item passed to them --- even if they fail!  (Note that :c:func:`PyDict_SetItem` and friends don't take over ownership --- they are \"normal.\")",
+    "previous": "När du skickar en objektreferens till en annan funktion lånar funktionen i allmänhet referensen från dig --- om den behöver lagra den kommer den att använda :c:func:`Py_INCREF` för att bli en oberoende ägare.  Det finns exakt två viktiga undantag från denna regel: :c:func:`PyTuple_SetItem` och :c:func:`PyList_SetItem`.  Dessa funktioner tar över ägandet av det objekt som skickas till dem --- även om de misslyckas!  (Observera att :c:func:`PyDict_SetItem` och vänner inte tar över ägandet --- de är \"normala.\")",
+    "proposal": "När du skickar en objektreferens till en annan funktion lånar funktionen i allmänhet referensen från dig --- om den behöver lagra den kommer den att använda :c:func:`Py_INCREF` för att bli en oberoende ägare.  Det finns exakt två viktiga undantag från denna regel: :c:func:`PyTuple_SetItem` och :c:func:`PyList_SetItem`.  Dessa funktioner tar över ägandet av det objekt som skickas till dem --- även om de misslyckas!  (Observera att :c:func:`PyDict_SetItem` och vänner inte tar över ägandet --- de är \"normala.\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:e48bb95132b3ce1efde8d611f298f59a:l:sv",
+    "source": "When a C function is called from Python, it borrows references to its arguments from the caller.  The caller owns a reference to the object, so the borrowed reference's lifetime is guaranteed until the function returns.  Only when such a borrowed reference must be stored or passed on, it must be turned into an owned reference by calling :c:func:`Py_INCREF`.",
+    "previous": "När en C-funktion anropas från Python lånar den referenser till sina argument från den som anropar.  Den som anropar äger en referens till objektet, så den lånade referensens livstid är garanterad tills funktionen returneras.  Endast när en sådan lånad referens måste lagras eller skickas vidare, måste den omvandlas till en ägd referens genom att anropa :c:func:`Py_INCREF`.",
+    "proposal": "När en C-funktion anropas från Python lånar den referenser till sina argument från den som anropar.  Den som anropar äger en referens till objektet, så den lånade referensens livstid är garanterad tills funktionen returneras.  Endast när en sådan lånad referens måste lagras eller skickas vidare, måste den omvandlas till en ägd referens genom att anropa :c:func:`Py_INCREF`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:663629e9ae0dec80482c56527f01b7ce:l:sv",
+    "source": "The object reference returned from a C function that is called from Python must be an owned reference --- ownership is transferred from the function to its caller.",
+    "previous": "Den objektreferens som returneras från en C-funktion som anropas från Python måste vara en ägd referens --- ägandet överförs från funktionen till den som anropar.",
+    "proposal": "Den objektreferens som returneras från en C-funktion som anropas från Python måste vara en ägd referens --- ägandet överförs från funktionen till den som anropar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:b15fc8cf5ff62b3a6383a741007a5a66:l:sv",
+    "source": "Thin Ice",
+    "previous": "Tunn is",
+    "proposal": "Tunn is",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:abf9da913e91703fb98722e27979981c:l:sv",
+    "source": "There are a few situations where seemingly harmless use of a borrowed reference can lead to problems.  These all have to do with implicit invocations of the interpreter, which can cause the owner of a reference to dispose of it.",
+    "previous": "Det finns några situationer där en till synes harmlös användning av en lånad referens kan leda till problem.  Dessa har alla att göra med implicita anrop av tolken, vilket kan leda till att ägaren av en referens gör sig av med den.",
+    "proposal": "Det finns några situationer där en till synes harmlös användning av en lånad referens kan leda till problem.  Dessa har alla att göra med implicita anrop av tolken, vilket kan leda till att ägaren av en referens gör sig av med den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:2844d6ee6bc98f61fc13c1e4bdb41f1a:l:sv",
+    "source": "The first and most important case to know about is using :c:func:`Py_DECREF` on an unrelated object while borrowing a reference to a list item.  For instance::",
+    "previous": "Det första och viktigaste fallet att känna till är att använda :c:func:`Py_DECREF` på ett orelaterat objekt medan man lånar en referens till ett listobjekt.  Till exempel::",
+    "proposal": "Det första och viktigaste fallet att känna till är att använda :c:func:`Py_DECREF` på ett orelaterat objekt medan man lånar en referens till ett listobjekt.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:cc057e0cc86a7561a6a6e29e688d7d9d:l:sv",
+    "source": "void\nbug(PyObject *list)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n\n    PyList_SetItem(list, 1, PyLong_FromLong(0L));\n    PyObject_Print(item, stdout, 0); /* BUG! */\n}",
+    "previous": "void\nbug(PyObject *lista)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n\n    PyList_SetItem(lista, 1, PyLong_FromLong(0L));\n    PyObject_Print(item, stdout, 0); /* BUG! */\n}",
+    "proposal": "void\nbug(PyObject *list)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n\n    PyList_SetItem(list, 1, PyLong_FromLong(0L));\n    PyObject_Print(item, stdout, 0); /* BUG! */\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:4ef048fa6872ef3cb10d6ebf957e78dc:l:sv",
+    "source": "This function first borrows a reference to ``list[0]``, then replaces ``list[1]`` with the value ``0``, and finally prints the borrowed reference. Looks harmless, right?  But it's not!",
+    "previous": "Den här funktionen lånar först en referens till ``list[0]``, ersätter sedan ``list[1]`` med värdet ``0`` och skriver slutligen ut den lånade referensen. Ser ofarligt ut, eller hur?  Men det är det inte!",
+    "proposal": "Den här funktionen lånar först en referens till ``list[0]``, ersätter sedan ``list[1]`` med värdet ``0`` och skriver slutligen ut den lånade referensen. Ser ofarligt ut, eller hur?  Men det är det inte!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f2d5eac07c06ee01baf6edcdb3b5a785:l:sv",
+    "source": "Let's follow the control flow into :c:func:`PyList_SetItem`.  The list owns references to all its items, so when item 1 is replaced, it has to dispose of the original item 1.  Now let's suppose the original item 1 was an instance of a user-defined class, and let's further suppose that the class defined a :meth:`!__del__` method.  If this class instance has a reference count of 1, disposing of it will call its :meth:`!__del__` method. Internally, :c:func:`PyList_SetItem` calls :c:func:`Py_DECREF` on the replaced item, which invokes replaced item's corresponding :c:member:`~PyTypeObject.tp_dealloc` function. During deallocation, :c:member:`~PyTypeObject.tp_dealloc` calls :c:member:`~PyTypeObject.tp_finalize`, which is mapped to the :meth:`!__del__` method for class instances (see :pep:`442`). This entire sequence happens synchronously within the :c:func:`PyList_SetItem` call.",
+    "previous": "Låt oss följa kontrollflödet till :c:func:`PyList_SetItem`. Listan äger referenser till alla sina objekt, så när objekt 1 ersätts måste den kasta det ursprungliga objektet 1. Låt oss nu anta att det ursprungliga objektet 1 var en instans av en användardefinierad klass, och låt oss vidare anta att klassen definierade en :meth:`!__del__`\\-metod. Om denna klassinstans har en referensräkning på 1 kommer avyttringen av den att anropa dess :meth:`!__del__`\\-metod. Internt anropar :c:func:`PyList_SetItem` :c:func:`Py_DECREF` på det ersatta objektet, vilket anropar det ersatta objektets motsvarande :c:member:`~PyTypeObject.tp_dealloc`\\-funktion. Under avallokeringen anropar :c:member:`~PyTypeObject.tp_dealloc` :c:member:`~PyTypeObject.tp_finalize`, som är mappad till metoden :meth:`!__del__` för klassinstanser (se :pep:`442`). Hela denna sekvens sker synkront inom anropet :c:func:`PyList_SetItem`.",
+    "proposal": "Låt oss följa kontrollflödet in i :c:func:`PyList_SetItem`. Listan äger referenser till alla sina objekt, så när objekt 1 ersätts måste den släppa det ursprungliga objektet 1. Anta att det ursprungliga objektet var en instans av en användardefinierad klass och att klassen definierade metoden :meth:`!__del__`. Om instansen har referensantalet 1 kommer den metoden att anropas när referensen släpps. Internt anropar :c:func:`PyList_SetItem` :c:func:`Py_DECREF` för det ersatta objektet, vilket anropar objektets motsvarande :c:member:`~PyTypeObject.tp_dealloc`-funktion. Vid avallokeringen anropar :c:member:`~PyTypeObject.tp_dealloc` :c:member:`~PyTypeObject.tp_finalize`, som motsvarar metoden :meth:`!__del__` för klassinstanser (se :pep:`442`). Hela denna sekvens sker synkront inom anropet till :c:func:`PyList_SetItem`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:42ec3de5f6552814d2764607c188b7b5:l:sv",
+    "source": "Since it is written in Python, the :meth:`!__del__` method can execute arbitrary Python code.  Could it perhaps do something to invalidate the reference to ``item`` in :c:func:`!bug`?  You bet!  Assuming that the list passed into :c:func:`!bug` is accessible to the :meth:`!__del__` method, it could execute a statement to the effect of ``del list[0]``, and assuming this was the last reference to that object, it would free the memory associated with it, thereby invalidating ``item``.",
+    "previous": "Eftersom den är skriven i Python kan metoden :meth:`!__del__` exekvera godtycklig Python-kod.  Kan den kanske göra något för att ogiltigförklara referensen till ``item`` i :c:func:`!bug`?  Det kan du ge dig på!  Förutsatt att listan som skickas till :c:func:`!bug` är tillgänglig för metoden :meth:`!__del__`, skulle den kunna utföra ett uttalande med effekten ``del list[0]``, och förutsatt att detta var den sista referensen till det objektet, skulle den frigöra minnet som är associerat med det, och därmed ogiltigförklara ``item``.",
+    "proposal": "Eftersom metoden :meth:`!__del__` är skriven i Python kan den köra godtycklig Python-kod. Skulle den kunna ogiltigförklara referensen till ``item`` i :c:func:`!bug`? Absolut! Om listan som skickas till :c:func:`!bug` är tillgänglig för metoden :meth:`!__del__` kan den exempelvis köra ``del list[0]``. Om detta var den sista referensen till objektet skulle minnet som hör till det frigöras, vilket skulle ogiltigförklara ``item``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:70616719528b94157a9adf5254f6eaa4:l:sv",
+    "source": "The solution, once you know the source of the problem, is easy: temporarily increment the reference count.  The correct version of the function reads::",
+    "previous": "Lösningen, när du väl känner till källan till problemet, är enkel: öka referensantalet tillfälligt.  Den korrekta versionen av funktionen lyder::",
+    "proposal": "Lösningen, när du väl känner till källan till problemet, är enkel: öka referensantalet tillfälligt.  Den korrekta versionen av funktionen lyder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:eb0f9f0c1b995e6932eafcaa8942b5f1:l:sv",
+    "source": "void\nno_bug(PyObject *list)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n\n    Py_INCREF(item);\n    PyList_SetItem(list, 1, PyLong_FromLong(0L));\n    PyObject_Print(item, stdout, 0);\n    Py_DECREF(item);\n}",
+    "previous": "ogiltigt\nno_bug(PyObject *lista)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n\n    Py_INCREF(item);\n    PyList_SetItem(lista, 1, PyLong_FromLong(0L));\n    PyObject_Print(objekt, stdout, 0);\n    Py_DECREF(objekt);\n}",
+    "proposal": "void\nno_bug(PyObject *list)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n\n    Py_INCREF(item);\n    PyList_SetItem(list, 1, PyLong_FromLong(0L));\n    PyObject_Print(item, stdout, 0);\n    Py_DECREF(item);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:aa3b9db86ac29535fcd8b7c4e4f30da6:l:sv",
+    "source": "This is a true story.  An older version of Python contained variants of this bug and someone spent a considerable amount of time in a C debugger to figure out why his :meth:`!__del__` methods would fail...",
+    "previous": "Det här är en sann historia.  En äldre version av Python innehöll varianter av denna bugg och någon tillbringade en avsevärd tid i en C-debugger för att räkna ut varför hans :meth:`!__del__`\\-metoder misslyckades...",
+    "proposal": "Det här är en sann historia.  En äldre version av Python innehöll varianter av denna bugg och någon tillbringade en avsevärd tid i en C-debugger för att räkna ut varför hans :meth:`!__del__`\\-metoder misslyckades...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f4136f3b36db6db43c292c3e4082bba6:l:sv",
+    "source": "The second case of problems with a borrowed reference is a variant involving threads.  Normally, multiple threads in the Python interpreter can't get in each other's way, because there is a :term:`global lock <global interpreter lock>` protecting Python's entire object space. However, it is possible to temporarily release this lock using the macro :c:macro:`Py_BEGIN_ALLOW_THREADS`, and to re-acquire it using :c:macro:`Py_END_ALLOW_THREADS`.  This is common around blocking I/O calls, to let other threads use the processor while waiting for the I/O to complete. Obviously, the following function has the same problem as the previous one::",
+    "previous": "Det andra fallet av problem med en lånad referens är en variant som involverar trådar.  Normalt kan flera trådar i Python-tolken inte komma i vägen för varandra, eftersom det finns ett :term:`globalt lås <global interpreter lock>` som skyddar hela Pythons objektutrymme. Det är dock möjligt att tillfälligt frigöra detta lås med hjälp av makrot :c:macro:`Py_BEGIN_ALLOW_THREADS`, och att återta det med hjälp av :c:macro:`Py_END_ALLOW_THREADS`.  Detta är vanligt vid blockerande I/O-anrop, för att låta andra trådar använda processorn medan de väntar på att I/O ska slutföras. Uppenbarligen har följande funktion samma problem som den föregående::",
+    "proposal": "Det andra fallet av problem med en lånad referens är en variant som involverar trådar.  Normalt kan flera trådar i Python-tolken inte komma i vägen för varandra, eftersom det finns ett :term:`globalt lås <global interpreter lock>` som skyddar hela Pythons objektutrymme. Det är dock möjligt att tillfälligt frigöra detta lås med hjälp av makrot :c:macro:`Py_BEGIN_ALLOW_THREADS`, och att återta det med hjälp av :c:macro:`Py_END_ALLOW_THREADS`.  Detta är vanligt vid blockerande I/O-anrop, för att låta andra trådar använda processorn medan de väntar på att I/O ska slutföras. Uppenbarligen har följande funktion samma problem som den föregående::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:e4ea82ebc6f32e73fa3f3df80a7f2db6:l:sv",
+    "source": "void\nbug(PyObject *list)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n    Py_BEGIN_ALLOW_THREADS\n    ...some blocking I/O call...\n    Py_END_ALLOW_THREADS\n    PyObject_Print(item, stdout, 0); /* BUG! */\n}",
+    "previous": "void\nbug(PyObject *lista)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n    Py_BEGIN_ALLOW_THREADS\n    ...något blockerande I/O-anrop...\n    Py_END_ALLOW_THREADS\n    PyObject_Print(item, stdout, 0); /* BUG! */\n}",
+    "proposal": "void\nbug(PyObject *list)\n{\n    PyObject *item = PyList_GetItem(list, 0);\n    Py_BEGIN_ALLOW_THREADS\n    ...some blocking I/O call...\n    Py_END_ALLOW_THREADS\n    PyObject_Print(item, stdout, 0); /* BUG! */\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:3c4f3c15108825fb415b747d02214a9b:l:sv",
+    "source": "NULL Pointers",
+    "previous": "NULL-pekare",
+    "proposal": "NULL-pekare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:f4f155720408540b6d158a14a48cd5af:l:sv",
+    "source": "In general, functions that take object references as arguments do not expect you to pass them ``NULL`` pointers, and will dump core (or cause later core dumps) if you do so.  Functions that return object references generally return ``NULL`` only to indicate that an exception occurred.  The reason for not testing for ``NULL`` arguments is that functions often pass the objects they receive on to other function --- if each function were to test for ``NULL``, there would be a lot of redundant tests and the code would run more slowly.",
+    "previous": "I allmänhet förväntar sig funktioner som tar objektreferenser som argument inte att du skickar dem ``NULL`` -pekare, och kommer att dumpa kärnan (eller orsaka senare kärndumpar) om du gör det. Funktioner som returnerar objektreferenser returnerar vanligtvis ``NULL`` endast för att indikera att ett undantag har inträffat. Anledningen till att man inte testar för ``NULL`` -argument är att funktioner ofta vidarebefordrar de objekt de tar emot till andra funktioner --- om varje funktion skulle testa för ``NULL`` skulle det bli många överflödiga tester och koden skulle köras långsammare.",
+    "proposal": "I allmänhet förväntar sig funktioner som tar objektreferenser som argument inga ``NULL``-pekare. Om du ändå skickar sådana kan de orsaka en kärndump, omedelbart eller senare. Funktioner som returnerar objektreferenser returnerar i regel ``NULL`` bara för att ange att ett undantag har inträffat. Anledningen till att funktioner inte testar för ``NULL``-argument är att de ofta skickar objekten de tar emot vidare till andra funktioner. Om varje funktion testade för ``NULL`` skulle många kontroller upprepas och koden köras långsammare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
