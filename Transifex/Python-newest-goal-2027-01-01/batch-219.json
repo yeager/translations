@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:34dfa2c7ec4e413f3e96130205a24685:l:sv",
+    "source": "The :c:member:`~PyTypeObject.tp_finalize` function is permitted to add a reference to the object if desired.  If it does, the object is *resurrected*, preventing its pending destruction.  (Only :c:member:`!tp_finalize` is allowed to resurrect an object; :c:member:`~PyTypeObject.tp_clear` and :c:member:`~PyTypeObject.tp_dealloc` cannot without calling into :c:member:`!tp_finalize`.)  Resurrecting an object may or may not cause the object's *finalized* mark to be removed.  Currently, Python does not remove the *finalized* mark from a resurrected object if it supports garbage collection (i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set) but does remove the mark if the object does not support garbage collection; either or both of these behaviors may change in the future.",
+    "previous": "Funktionen :c:member:`~PyTypeObject.tp_finalize` får lägga till en referens till objektet om så önskas.  Om den gör det *återupplivas* objektet, vilket förhindrar att det förstörs i väntan på detta.  (Endast :c:member:`!tp_finalize` får återuppliva ett objekt; :c:member:`~PyTypeObject.tp_clear` och :c:member:`~PyTypeObject.tp_dealloc` kan inte göra det utan att anropa :c:member:`!tp_finalize`)  Att återuppliva ett objekt kan eller kan inte leda till att objektets *finalized*-markering tas bort.  För närvarande tar Python inte bort *finalized*-markeringen från ett återuppväckt objekt om det stöder garbage collection (dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd) men tar bort markeringen om objektet inte stöder garbage collection; endera eller båda av dessa beteenden kan ändras i framtiden.",
+    "proposal": "Funktionen :c:member:`~PyTypeObject.tp_finalize` får lägga till en referens till objektet om så önskas.  Om den gör det *återupplivas* objektet, vilket förhindrar att det förstörs som annars skulle ske.  (Endast :c:member:`!tp_finalize` får återuppliva ett objekt; :c:member:`~PyTypeObject.tp_clear` och :c:member:`~PyTypeObject.tp_dealloc` kan inte göra det utan att anropa :c:member:`!tp_finalize`)  Att återuppliva ett objekt kan eller kan inte leda till att objektets *finalized*-markering tas bort.  För närvarande tar Python inte bort *finalized*-markeringen från ett återuppväckt objekt om det stöder garbage collection (dvs. flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd) men tar bort markeringen om objektet inte stöder garbage collection; ett eller båda dessa beteenden kan ändras i framtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:763964a0e88154662342b8ad8145e3be:l:sv",
+    "source": ":c:member:`~PyTypeObject.tp_dealloc` can optionally call :c:member:`~PyTypeObject.tp_finalize` via :c:func:`PyObject_CallFinalizerFromDealloc` if it wishes to reuse that code to help with object destruction.  This is recommended because it guarantees that :c:member:`!tp_finalize` is always called before destruction.  See the :c:member:`~PyTypeObject.tp_dealloc` documentation for example code.",
+    "previous": ":c:member:`~PyTypeObject.tp_dealloc` kan valfritt anropa :c:member:`~PyTypeObject.tp_finalize` via :c:func:`PyObject_CallFinalizerFromDealloc` om den vill återanvända den koden för att hjälpa till med objektdestruktion.  Detta rekommenderas eftersom det garanterar att :c:member:`!tp_finalize` alltid anropas före destruktion.  Se dokumentationen för :c:member:`~PyTypeObject.tp_dealloc` för exempelkod.",
+    "proposal": ":c:member:`~PyTypeObject.tp_dealloc` kan valfritt anropa :c:member:`~PyTypeObject.tp_finalize` via :c:func:`PyObject_CallFinalizerFromDealloc` om den vill återanvända den koden för att hjälpa till med objektdestruktion.  Detta rekommenderas eftersom det garanterar att :c:member:`!tp_finalize` alltid anropas före destruktion.  Se dokumentationen för :c:member:`~PyTypeObject.tp_dealloc` för exempelkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:a473c159a9f883fed46bda3ac762a843:l:sv",
+    "source": "If the object is a member of a :term:`cyclic isolate` and either :c:member:`~PyTypeObject.tp_clear` fails to break the reference cycle or the cyclic isolate is not detected (perhaps :func:`gc.disable` was called, or the :c:macro:`Py_TPFLAGS_HAVE_GC` flag was erroneously omitted in one of the involved types), the objects remain indefinitely uncollectable (they \"leak\").  See :data:`gc.garbage`.",
+    "previous": "Om objektet ingår i ett :term:`cykliskt isolat` och antingen :c:member:`~PyTypeObject.tp_clear` misslyckas med att bryta referenscykeln eller så upptäcks inte det cykliska isolatet (kanske anropades :func:`gc.disable`, eller så utelämnades flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` felaktigt i en av de inblandade typerna), förblir objekten på obestämd tid omöjliga att samla in (de \"läcker\").  Se :data:`gc.garbage`.",
+    "proposal": "Om objektet ingår i ett :term:`cykliskt isolat` och antingen :c:member:`~PyTypeObject.tp_clear` misslyckas med att bryta referenscykeln eller så upptäcks inte det cykliska isolatet (kanske anropades :func:`gc.disable`, eller så utelämnades flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` felaktigt i en av de inblandade typerna), förblir objekten på obestämd tid omöjliga att samla in (de \"läcker\").  Se :data:`gc.garbage`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:4a1604e877ea4b901536463f5e5906fd:l:sv",
+    "source": "If the object is marked as supporting garbage collection (the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set in :c:member:`~PyTypeObject.tp_flags`), the following events are also possible:",
+    "previous": "Om objektet är markerat som stödjande garbage collection (flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd i :c:member:`~PyTypeObject.tp_flags`), är följande händelser också möjliga:",
+    "proposal": "Om objektet är markerat som att det stöder skräpsamling (flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd i :c:member:`~PyTypeObject.tp_flags`), är följande händelser också möjliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:8f9080bc0d4265e97da03a281a8235e2:l:sv",
+    "source": "The garbage collector occasionally calls :c:member:`~PyTypeObject.tp_traverse` to identify :term:`cyclic isolates <cyclic isolate>`.",
+    "previous": "Garbage collector anropar ibland :c:member:`~PyTypeObject.tp_traverse` för att identifiera :term:``cykliska isolat <cyclic isolate>`.",
+    "proposal": "Skräpsamlaren anropar ibland :c:member:`~PyTypeObject.tp_traverse` för att identifiera :term:``cykliska isolat <cyclic isolate>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:12ce660c4cd545e26d1192deba3ab3ae:l:sv",
+    "source": ":c:member:`~PyTypeObject.tp_finalize` is permitted to resurrect the object by adding a reference from outside the :term:`cyclic isolate`.  The new reference causes the group of objects to no longer form a cyclic isolate (the reference cycle may still exist, but if it does the objects are no longer isolated).",
+    "previous": ":c:member:`~PyTypeObject.tp_finalize` får återuppliva objektet genom att lägga till en referens från utanför :term:`cykliskt isolat`.  Den nya referensen gör att gruppen av objekt inte längre utgör ett cykliskt isolat (referenscykeln kan fortfarande existera, men om den gör det är objekten inte längre isolerade).",
+    "proposal": ":c:member:`~PyTypeObject.tp_finalize` får återuppliva objektet genom att lägga till en referens från utanför :term:`cykliskt isolat <cyclic isolate>`.  Den nya referensen gör att gruppen av objekt inte längre utgör ett cykliskt isolat (referenscykeln kan fortfarande existera, men om den gör det är objekten inte längre isolerade).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:78c9629babd3ab81f1b1c3608b496847:l:sv",
+    "source": "Cyclic Isolate Destruction",
+    "previous": "Destruktion av cykliska isolat",
+    "proposal": "Destruktion av cykliska isolat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:d70772cd52e5d839e9680556ec7c8a58:l:sv",
+    "source": "**Mix of finalized and cleared:** The objects can be cleared serially or concurrently (but with the :term:`GIL` held); either way, some will finish before others.  A finalized object must be able to tolerate the clearing of a subset of its referents.  :pep:`442` calls this stage \"cyclic trash\".",
+    "previous": "**Mix av finalized och cleared:** Objekten kan rensas seriellt eller samtidigt (men med :term:`GIL` kvar); oavsett vilket kommer vissa att avslutas före andra.  Ett färdigställt objekt måste kunna tolerera att en delmängd av dess referenter rensas. :pep:`442` kallar detta steg för \"cykliskt skräp\".",
+    "proposal": "**Blandning av finaliserade och rensade objekt:** Objekten kan rensas seriellt eller samtidigt (men med :term:`GIL` låst); oavsett vilket kommer vissa att avslutas före andra.  Ett finaliserat objekt måste kunna tolerera att en delmängd av dess referenter rensas. :pep:`442` kallar detta steg för \"cykliskt skräp\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:3291c78e0c18e6d853851b90f066b0fc:l:sv",
+    "source": "Unlike clearing, finalization is not a phase of destruction.  A finalized object must still behave properly by continuing to fulfill its design contracts.  An object's finalizer is allowed to execute arbitrary Python code, and is even allowed to prevent the impending destruction by adding a reference. The finalizer is only related to destruction by call order---if it runs, it runs before destruction, which starts with :c:member:`~PyTypeObject.tp_clear` (if called) and concludes with :c:member:`~PyTypeObject.tp_dealloc`.",
+    "previous": "Till skillnad från clearing är finalization inte en fas av förstörelse.  Ett finalized-objekt måste fortfarande uppföra sig korrekt genom att fortsätta uppfylla sina designkontrakt.  Ett objekts finalizer får exekvera godtycklig Python-kod och får till och med förhindra den förestående destruktionen genom att lägga till en referens. Finalizer är endast relaterad till destruktion genom anropsordning---om den körs, körs den före destruktion, som börjar med :c:member:`~PyTypeObject.tp_clear` (om den anropas) och avslutas med :c:member:`~PyTypeObject.tp_dealloc`.",
+    "proposal": "Till skillnad från rensning är finalisering inte en fas av förstörelse.  Ett finaliserat objekt måste fortfarande uppföra sig korrekt genom att fortsätta uppfylla sina designkontrakt.  Ett objekts finaliserare får exekvera godtycklig Python-kod och får till och med förhindra den förestående destruktionen genom att lägga till en referens. Finaliseraren är endast relaterad till destruktion genom anropsordningen. Om den körs sker det före destruktionen, som börjar med :c:member:`~PyTypeObject.tp_clear` (om den anropas) och avslutas med :c:member:`~PyTypeObject.tp_dealloc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:65113194ab6e70776d93d4ca23a9da47:l:sv",
+    "source": "To summarize the possible interactions:",
+    "previous": "För att sammanfatta de möjliga interaktionerna:",
+    "proposal": "För att sammanfatta de möjliga interaktionerna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:8dfd532734d85658304ca3650119aa04:l:sv",
+    "source": "Functions",
+    "previous": "Funktioner",
+    "proposal": "Funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:c31fc06113240755aeb78b2ba986e8ca:l:sv",
+    "source": "To allocate and free memory, see :ref:`allocating-objects`.",
+    "previous": "För att allokera och frigöra minne, se :ref:`allocating-objects`.",
+    "proposal": "För att allokera och frigöra minne, se :ref:`allocating-objects`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:931010ef213be420f3c60bbca48c8b4d:l:sv",
+    "source": "Finalizes the object as described in :c:member:`~PyTypeObject.tp_finalize`. Call this function (or :c:func:`PyObject_CallFinalizerFromDealloc`) instead of calling :c:member:`~PyTypeObject.tp_finalize` directly because this function may deduplicate multiple calls to :c:member:`!tp_finalize`. Currently, calls are only deduplicated if the type supports garbage collection (i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set); this may change in the future.",
+    "previous": "Finaliserar objektet enligt beskrivningen i :c:member:`~PyTypeObject.tp_finalize`. Anropa denna funktion (eller :c:func:`PyObject_CallFinalizerFromDealloc`) istället för att anropa :c:member:`~PyTypeObject.tp_finalize` direkt eftersom denna funktion kan avdubbla flera anrop till :c:member:`!tp_finalize`. För närvarande dedupliceras anrop endast om typen stöder garbage collection (dvs. om flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd); detta kan komma att ändras i framtiden.",
+    "proposal": "Finaliserar objektet enligt beskrivningen i :c:member:`~PyTypeObject.tp_finalize`. Anropa denna funktion (eller :c:func:`PyObject_CallFinalizerFromDealloc`) istället för att anropa :c:member:`~PyTypeObject.tp_finalize` direkt eftersom denna funktion kan undvika upprepade flera anrop till :c:member:`!tp_finalize`. För närvarande görs bara en gång anrop endast om typen stöder garbage collection (dvs. om flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är inställd); detta kan komma att ändras i framtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:0a23d8cc9659b80eb2ce37b1867fb639:l:sv",
+    "source": "Same as :c:func:`PyObject_CallFinalizer` but meant to be called at the beginning of the object's destructor (:c:member:`~PyTypeObject.tp_dealloc`). There must not be any references to the object.  If the object's finalizer resurrects the object, this function returns -1; no further destruction should happen.  Otherwise, this function returns 0 and destruction can continue normally.",
+    "previous": "Samma som :c:func:`PyObject_CallFinalizer` men avsedd att anropas i början av objektets destruktor (:c:member:`~PyTypeObject.tp_dealloc`). Det får inte finnas några referenser till objektet.  Om objektets finalizer återupplivar objektet returnerar denna funktion -1; ingen ytterligare destruktion bör ske.  I annat fall returnerar denna funktion 0 och destruktionen kan fortsätta normalt.",
+    "proposal": "Samma som :c:func:`PyObject_CallFinalizer` men avsedd att anropas i början av objektets destruktor (:c:member:`~PyTypeObject.tp_dealloc`). Det får inte finnas några referenser till objektet.  Om objektets finalizer återupplivar objektet returnerar denna funktion -1. Ingen ytterligare destruktion bör ske.  I annat fall returnerar denna funktion 0 och destruktionen kan fortsätta normalt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:f222a5065d9be110ca4108a92030819b:l:sv",
+    "source": ":c:member:`~PyTypeObject.tp_dealloc` for example code.",
+    "previous": ":c:member:`~PyTypeObject.tp_dealloc` för exempelkod.",
+    "proposal": ":c:member:`~PyTypeObject.tp_dealloc` för exempelkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:868ea4c8563b5bcbe48c9f87067b7797:l:sv",
+    "source": "List Objects",
+    "previous": "Listobjekt",
+    "proposal": "Listobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:d5ac752cde03ad6f24d32be06413f521:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents a Python list object.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar ett Python-listobjekt.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar ett Python-listobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:088dc91fd83114ec5426152d25034fcd:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python list type. This is the same object as :class:`list` in the Python layer.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons listtyp. Detta är samma objekt som :class:`list` i Python-lagret.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons listtyp. Detta är samma objekt som :class:`list` i Python-lagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--list:s:c56d9e528426f3dc3c3c4d5c23af6fb7:l:sv",
+    "source": "Return a new list of length *len* on success, or ``NULL`` on failure.",
+    "previous": "Returnerar en ny lista med längden *len* vid framgång, eller ``NULL`` vid misslyckande.",
+    "proposal": "Returnerar en ny lista med längden *len* vid framgång, eller ``NULL`` vid misslyckande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
