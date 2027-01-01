@@ -2,7 +2,7 @@
 
 Pågående granskning i Transifex, 2027-01-01.
 
-Ögonblicksbilden omfattade 75 535 översatta strängar. I denna omgång jämfördes 540 käll- och måltexter radvis och 1 939 tekniska referenser kontrollerades för exakt överensstämmelse. Alla 2 529 har verifierats som granskade via API. Tidigare granskningar ingår inte i dessa batcher. Fullständig semantisk granskning av återstående strängar är ännu inte klar.
+Ögonblicksbilden omfattade 75 535 översatta strängar. I denna omgång jämfördes 540 käll- och måltexter radvis och 4 443 tekniska referenser, kodexempel och notation kontrollerades för exakt överensstämmelse. Alla 5 033 har verifierats som granskade via API. Tidigare granskningar ingår inte i dessa batcher. Fullständig semantisk granskning av återstående strängar är ännu inte klar.
 
 Batchfilerna innehåller källtext, tidigare måltext och förslag. De komprimerade kvittenserna visar API-resultaten. De tre första tekniska referenserna verifierades först i en separat testkörning och återfinns som redan granskade i batch 003.
 
