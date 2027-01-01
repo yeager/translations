@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:a5bc9faa5109ffa7cc812cae3827356a:l:sv",
+    "source": "This implies inclusion of the following standard headers: ``<stdio.h>``, ``<string.h>``, ``<errno.h>``, ``<limits.h>``, ``<assert.h>`` and ``<stdlib.h>`` (if available).",
+    "previous": "Detta innebär att följande standardrubriker måste inkluderas: ``<stdio.h>``, ``<string.h>``, ``<errno.h>``, ``<limits.h>``, ``<assert.h>`` och ``<stdlib.h>`` (om tillgängligt).",
+    "proposal": "Detta innebär att följande standardhuvudfiler måste inkluderas: ``<stdio.h>``, ``<string.h>``, ``<errno.h>``, ``<limits.h>``, ``<assert.h>`` och ``<stdlib.h>`` (om tillgängligt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:ca3de450e150aa0382c56d635e3768d4:l:sv",
+    "source": "Since Python may define some pre-processor definitions which affect the standard headers on some systems, you *must* include :file:`Python.h` before any standard headers are included.",
+    "previous": "Eftersom Python kan definiera vissa preprocessordefinitioner som påverkar standardrubrikerna på vissa system, måste du *inkludera* :file:`Python.h` innan några standardrubriker inkluderas.",
+    "proposal": "Eftersom Python kan definiera vissa preprocessordefinitioner som påverkar standardhuvudfilerna på vissa system, måste du *inkludera* :file:`Python.h` innan några standardhuvudfiler inkluderas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:2b769252ccc186d2a5a01e905ff5a63c:l:sv",
+    "source": "It is recommended to always define ``PY_SSIZE_T_CLEAN`` before including ``Python.h``.  See :ref:`arg-parsing` for a description of this macro.",
+    "previous": "Det rekommenderas att alltid definiera ``PY_SSIZE_T_CLEAN`` innan man inkluderar ``Python.h``.  Se :ref:`arg-parsing` för en beskrivning av detta makro.",
+    "proposal": "Det rekommenderas att alltid definiera ``PY_SSIZE_T_CLEAN`` innan man inkluderar ``Python.h``.  Se :ref:`arg-parsing` för en beskrivning av detta makro.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:630a36ad240dc4cf8e8ab609cf54c544:l:sv",
+    "source": "All user visible names defined by Python.h (except those defined by the included standard headers) have one of the prefixes ``Py`` or ``_Py``.  Names beginning with ``_Py`` are for internal use by the Python implementation and should not be used by extension writers. Structure member names do not have a reserved prefix.",
+    "previous": "Alla användarsynliga namn som definieras av Python.h (utom de som definieras av de inkluderade standardheadern) har ett av prefixen ``Py`` eller ``_Py``.  Namn som börjar med ``_Py`` är för internt bruk av Python-implementationen och bör inte användas av tilläggsskrivare. Strukturmedlemsnamn har inget reserverat prefix.",
+    "proposal": "Alla användarsynliga namn som definieras av Python.h (utom de som definieras av de inkluderade standardhuvudfilerna) har ett av prefixen ``Py`` eller ``_Py``.  Namn som börjar med ``_Py`` är för internt bruk av Python-implementationen och bör inte användas av dem som skriver tilläggsmoduler. Strukturmedlemsnamn har inget reserverat prefix.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:2e05f86b517deca3405895738e2b36d1:l:sv",
+    "source": "User code should never define names that begin with ``Py`` or ``_Py``. This confuses the reader, and jeopardizes the portability of the user code to future Python versions, which may define additional names beginning with one of these prefixes.",
+    "previous": "Användarkod bör aldrig definiera namn som börjar med ``Py`` eller ``_Py``. Detta förvirrar läsaren och äventyrar portabiliteten av användarkoden till framtida Python-versioner, som kan definiera ytterligare namn som börjar med något av dessa prefix.",
+    "proposal": "Användarkod bör aldrig definiera namn som börjar med ``Py`` eller ``_Py``. Detta förvirrar läsaren och äventyrar portabiliteten av användarkoden till framtida Python-versioner, som kan definiera ytterligare namn som börjar med något av dessa prefix.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:64468066bb9bca43338e92530dae0a62:l:sv",
+    "source": "The header files are typically installed with Python.  On Unix, these  are located in the directories :file:`{prefix}/include/pythonversion/` and :file:`{exec_prefix}/include/pythonversion/`, where :option:`prefix <--prefix>` and :option:`exec_prefix <--exec-prefix>` are defined by the corresponding parameters to Python's :program:`configure` script and *version* is ``'%d.%d' % sys.version_info[:2]``.  On Windows, the headers are installed in :file:`{prefix}/include`, where ``prefix`` is the installation directory specified to the installer.",
+    "previous": "Huvudfilerna installeras vanligtvis med Python.  På Unix finns dessa i katalogerna :file:`{prefix}/include/pythonversion/` och :file:`{exec_prefix}/include/pythonversion/`, där :option:`prefix <--prefix>` och :option:`exec_prefix <--exec-prefix>` definieras av motsvarande parametrar i Pythons skript :program:`configure` och *version* är ``'%d.%d' % sys.version_info[:2]``.  I Windows installeras sidhuvudet i :file:`{prefix}/include`, där ``prefix`` är den installationskatalog som anges i installationsprogrammet.",
+    "proposal": "Huvudfilerna installeras vanligtvis med Python.  På Unix finns dessa i katalogerna :file:`{prefix}/include/pythonversion/` och :file:`{exec_prefix}/include/pythonversion/`, där :option:`prefix <--prefix>` och :option:`exec_prefix <--exec-prefix>` definieras av motsvarande parametrar i Pythons skript :program:`configure` och *version* är ``'%d.%d' % sys.version_info[:2]``.  I Windows installeras huvudfilerna i :file:`{prefix}/include`, där ``prefix`` är den installationskatalog som anges i installationsprogrammet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:10a20e568f810535ce70ebbef1ee05ae:l:sv",
+    "source": "To include the headers, place both directories (if different) on your compiler's search path for includes.  Do *not* place the parent directories on the search path and then use ``#include <pythonX.Y/Python.h>``; this will break on multi-platform builds since the platform independent headers under :option:`prefix <--prefix>` include the platform specific headers from :option:`exec_prefix <--exec-prefix>`.",
+    "previous": "För att inkludera rubrikerna, placera båda katalogerna (om de är olika) på kompilatorns sökväg för inkluderingar.  Placera *inte* de överordnade katalogerna på sökvägen och använd sedan ``#include <pythonX.Y/Python.h>``; detta kommer att gå sönder på multiplattformsbyggen eftersom de plattformsoberoende rubrikerna under :option:`prefix <--prefix>` inkluderar de plattformsspecifika rubrikerna från :option:`exec_prefix <--exec-prefix>`.",
+    "proposal": "För att inkludera huvudfilerna, placera båda katalogerna (om de är olika) på kompilatorns sökväg för inkluderingar.  Placera *inte* de överordnade katalogerna på sökvägen och använd sedan ``#include <pythonX.Y/Python.h>``. Detta kommer att gå sönder på multiplattformsbyggen eftersom de plattformsoberoende huvudfilerna under :option:`prefix <--prefix>` inkluderar de plattformsspecifika huvudfilerna från :option:`exec_prefix <--exec-prefix>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:26e8b1aaaaeb7fd15eb812de9d767263:l:sv",
+    "source": "C++ users should note that although the API is defined entirely using C, the header files properly declare the entry points to be ``extern \"C\"``. As a result, there is no need to do anything special to use the API from C++.",
+    "previous": "C++-användare bör notera att även om API:et är definierat helt i C, deklarerar rubrikfilerna korrekt att ingångspunkterna är ``extern \"C\"``. Det finns därför inget behov av att göra något speciellt för att använda API:et från C++.",
+    "proposal": "C++-användare bör notera att även om API:et är definierat helt i C, deklarerar huvudfilerna korrekt att ingångspunkterna är ``extern \"C\"``. Det finns därför inget behov av att göra något speciellt för att använda API:et från C++.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:ba44fb379aaf41891d9b9e106bdfeecc:l:sv",
+    "source": "``<intrin.h>`` (on Windows)",
+    "previous": "``<intrin.h>`` (på Windows)",
+    "proposal": "``<intrin.h>`` (på Windows)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:1f7e7627dcb14f9687b8db563e6bf993:l:sv",
+    "source": "Useful macros",
+    "previous": "Användbara makron",
+    "proposal": "Användbara makron",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:f71312f52c2613d8e50bd09c22e17d11:l:sv",
+    "source": "Several useful macros are defined in the Python header files.  Many are defined closer to where they are useful (for example, :c:macro:`Py_RETURN_NONE`, :c:macro:`PyMODINIT_FUNC`). Others of a more general utility are defined here.  This is not necessarily a complete listing.",
+    "previous": "Flera användbara makron finns definierade i Pythons header-filer.  Många är definierade närmare där de är användbara (till exempel :c:macro:`Py_RETURN_NONE`, :c:macro:`PyMODINIT_FUNC`). Andra som är mer allmänt användbara definieras här.  Detta är inte nödvändigtvis en fullständig lista.",
+    "proposal": "Flera användbara makron finns definierade i Pythons huvudfiler.  Många är definierade närmare där de är användbara (till exempel :c:macro:`Py_RETURN_NONE`, :c:macro:`PyMODINIT_FUNC`). Andra som är mer allmänt användbara definieras här.  Detta är inte nödvändigtvis en fullständig lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:e23f8d098c3d63b65136c632523b95cc:l:sv",
+    "source": "PyDoc_STRVAR(pop_doc, \"Remove and return the rightmost element.\");\n\nstatic PyMethodDef deque_methods[] = {\n    // ...\n    {\"pop\", (PyCFunction)deque_pop, METH_NOARGS, pop_doc},\n    // ...\n}",
+    "previous": "PyDoc_STRVAR(pop_doc, \"Ta bort och returnera elementet längst till höger.\");\n\nstatisk PyMethodDef deque_methods[] = {\n    // ...\n    {\"pop\", (PyCFunction)deque_pop, METH_NOARGS, pop_doc},\n    // ...\n}",
+    "proposal": "PyDoc_STRVAR(pop_doc, \"Ta bort och returnera elementet längst till höger.\");\n\nstatic PyMethodDef deque_methods[] = {\n    // ...\n    {\"pop\", (PyCFunction)deque_pop, METH_NOARGS, pop_doc},\n    // ...\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:2a236ac9ca0fd2e7fb0c53d53b43c514:l:sv",
+    "source": "static PyMethodDef pysqlite_row_methods[] = {\n    {\"keys\", (PyCFunction)pysqlite_row_keys, METH_NOARGS,\n        PyDoc_STR(\"Returns the keys of the row.\")},\n    {NULL, NULL}\n};",
+    "previous": "static PyMethodDef pysqlite_row_methods[] = {\n    {\"keys\", (PyCFunction)pysqlite_row_keys, METH_NOARGS,\n        PyDoc_STR(\"Returnerar nycklarna för raden.\")},\n    {NULL, NULL}\n};",
+    "proposal": "static PyMethodDef pysqlite_row_methods[] = {\n    {\"keys\", (PyCFunction)pysqlite_row_keys, METH_NOARGS,\n        PyDoc_STR(\"Returnerar nycklarna för raden.\")},\n    {NULL, NULL}\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:be7244434151eaaca047644e72947b7b:l:sv",
+    "source": "Use this for unused arguments in a function definition to silence compiler warnings. Example: ``int func(int a, int Py_UNUSED(b)) { return a; }``.",
+    "previous": "Använd detta för oanvända argument i en funktionsdefinition för att tysta kompilatorvarningar. Exempel: ``int func(int a, int Py_UNUSED(b)) { return a; }``.",
+    "proposal": "Använd detta för oanvända argument i en funktionsdefinition för att tysta kompilatorvarningar. Exempel: ``int func(int a, int Py_UNUSED(b)) { return a; }``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:5e571116e16503a3bb39337c5abb4041:l:sv",
+    "source": "Return the absolute value of ``x``.",
+    "previous": "Returnera det absoluta värdet av ``x``.",
+    "proposal": "Returnera det absoluta värdet av ``x``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:6aa36ec5c14bc43277c65ccb945c2624:l:sv",
+    "source": "Argument must be a character or an integer in the range [-128, 127] or [0, 255].  This macro returns ``c`` cast to an ``unsigned char``.",
+    "previous": "Argumentet måste vara ett tecken eller ett heltal i intervallet [-128, 127] eller [0, 255].  Detta makro returnerar ``c`` som kastats till en ``unsigned char``.",
+    "proposal": "Argumentet måste vara ett tecken eller ett heltal i intervallet [-128, 127] eller [0, 255].  Detta makro returnerar ``c`` som kastats till en ``unsigned char``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:ae5c5ac45e0e45897d8147f2b540dff5:l:sv",
+    "source": "Use this when you have a code path that cannot be reached by design. For example, in the ``default:`` clause in a ``switch`` statement for which all possible values are covered in ``case`` statements.  Use this in places where you might be tempted to put an ``assert(0)`` or ``abort()`` call.",
+    "previous": "Använd detta när du har en kodväg som inte kan nås enligt designen. Till exempel i klausulen ``default:`` i ett ``switch``\\ -uttryck där alla möjliga värden täcks av ``case``\\ -uttryck. Använd detta på ställen där du kan vara frestad att sätta in ett ``assert(0)`` eller ``abort()`` -anrop.",
+    "proposal": "Använd detta när du har en kodväg som avsiktligt inte går att nå. Till exempel i en ``default:``-sats i en ``switch``-sats där alla möjliga värden täcks av ``case``-satser. Använd detta där du annars kunde frestas att lägga ett anrop till ``assert(0)`` eller ``abort()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

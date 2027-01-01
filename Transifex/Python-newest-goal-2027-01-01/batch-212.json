@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:f67a0d64566a6c4acd06024e14017f43:l:sv",
+    "source": "In release mode, the macro helps the compiler to optimize the code, and avoids a warning about unreachable code.  For example, the macro is implemented with ``__builtin_unreachable()`` on GCC in release mode.",
+    "previous": "I release-läge hjälper makrot kompilatorn att optimera koden och undviker en varning om onåbar kod.  Makrot implementeras t.ex. med ``__builtin_unreachable()`` i GCC i release-läge.",
+    "proposal": "I release-läge hjälper makrot kompilatorn att optimera koden och förhindrar en varning om onåbar kod.  Makrot implementeras t.ex. med ``__builtin_unreachable()`` i GCC i release-läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:14bebd78408855f7ff9b5064d8f79c35:l:sv",
+    "source": "If a code path is very unlikely code but can be reached under exceptional case, this macro must not be used.  For example, under low memory condition or if a system call returns a value out of the expected range.  In this case, it's better to report the error to the caller.  If the error cannot be reported to caller, :c:func:`Py_FatalError` can be used.",
+    "previous": "Om en kodväg är mycket osannolik men kan nås i undantagsfall, får detta makro inte användas.  Till exempel vid låg minneskapacitet eller om ett systemanrop returnerar ett värde som inte ligger inom det förväntade intervallet.  I så fall är det bättre att rapportera felet till anroparen.  Om felet inte kan rapporteras till anroparen kan :c:func:`Py_FatalError` användas.",
+    "proposal": "Om en kodväg är mycket osannolik men kan nås i undantagsfall, får detta makro inte användas.  Till exempel vid låg minneskapacitet eller om ett systemanrop returnerar ett värde som inte ligger inom det förväntade intervallet.  I så fall är det bättre att rapportera felet till anroparen.  Om felet inte kan rapporteras till anroparen kan :c:func:`Py_FatalError` användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:6c45b95d15af89309bc5e7d1a7fe7ac9:l:sv",
+    "source": "If Python is :ref:`built in debug mode <debug-build>` (if the :c:macro:`Py_DEBUG` macro is defined), the :c:macro:`Py_ALWAYS_INLINE` macro does nothing.",
+    "previous": "Om Python är :ref:`byggd i debugläge <debug-build>` (om makrot :c:macro:`Py_DEBUG` är definierat), gör makrot :c:macro:`Py_ALWAYS_INLINE` ingenting.",
+    "proposal": "Om Python är :ref:`byggd i debugläge <debug-build>` (om makrot :c:macro:`Py_DEBUG` är definierat), gör makrot :c:macro:`Py_ALWAYS_INLINE` ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:5e109a0cc750c0f3c98b83846f05fa44:l:sv",
+    "source": "static inline Py_ALWAYS_INLINE int random(void) { return 4; }",
+    "previous": "statisk inline Py_ALWAYS_INLINE int random(void) { return 4; }",
+    "proposal": "static inline Py_ALWAYS_INLINE int random(void) { return 4; }",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:c6f269bf136f56d3a0977b5e8fa18f06:l:sv",
+    "source": "Disable inlining on a function. For example, it reduces the C stack consumption: useful on LTO+PGO builds which heavily inline code (see :issue:`33720`).",
+    "previous": "Inaktivera inlining på en funktion. Det minskar till exempel C-stackens förbrukning: användbart på LTO+PGO-byggnader som innehåller mycket inline-kod (se :issue:`33720`).",
+    "proposal": "Inaktivera inlining på en funktion. Det minskar till exempel användningen av C-stacken. Det är användbart vid LTO+PGO-byggen där mycket kod infogas (se :issue:`33720`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:d12c87a1e142a840a4dad26063f8ba66:l:sv",
+    "source": "Usage::",
+    "previous": "Användning::",
+    "proposal": "Användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:789f2d609fd52fa893c23cb535d8a7ef:l:sv",
+    "source": "Py_NO_INLINE static int random(void) { return 4; }",
+    "previous": "Py_NO_INLINE static int random(void) { return 4; }",
+    "proposal": "Py_NO_INLINE static int random(void) { return 4; }",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:623bf3cf5888f57be3437ea2652f5a56:l:sv",
+    "source": "Py_DEPRECATED(3.8) PyAPI_FUNC(int) Py_OldFunction(void);",
+    "previous": "Py_DEPRECATED(3.8) PyAPI_FUNC(int) Py_OldFunction(void);",
+    "proposal": "Py_DEPRECATED(3.8) PyAPI_FUNC(int) Py_OldFunction(void);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:0263056b1b2b800dd770ff5a4d4319f4:l:sv",
+    "source": "MSVC support was added.",
+    "previous": "Stöd för MSVC har lagts till.",
+    "proposal": "Stöd för MSVC har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:14726ed41470999934d79cfe0b5fe29d:l:sv",
+    "source": "Objects, Types and Reference Counts",
+    "previous": "Objekt, typer och referensräkningar",
+    "proposal": "Objekt, typer och referensräkningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:0e458b4af27346cebca5ee94e6a8e034:l:sv",
+    "source": "Most Python/C API functions have one or more arguments as well as a return value of type :c:expr:`PyObject*`.  This type is a pointer to an opaque data type representing an arbitrary Python object.  Since all Python object types are treated the same way by the Python language in most situations (e.g., assignments, scope rules, and argument passing), it is only fitting that they should be represented by a single C type.  Almost all Python objects live on the heap: you never declare an automatic or static variable of type :c:type:`PyObject`, only pointer variables of type :c:expr:`PyObject*` can  be declared.  The sole exception are the type objects; since these must never be deallocated, they are typically static :c:type:`PyTypeObject` objects.",
+    "previous": "De flesta Python/C API-funktioner har ett eller flera argument samt ett returvärde av typen :c:expr:`PyObject*`.  Denna typ är en pekare till en opak datatyp som representerar ett godtyckligt Python-objekt.  Eftersom alla Python-objekttyper behandlas på samma sätt av Python-språket i de flesta situationer (t.ex. tilldelningar, scope-regler och argumentpassning) är det bara passande att de representeras av en enda C-typ.  Nästan alla Python-objekt lever på högen: du kan aldrig deklarera en automatisk eller statisk variabel av typen :c:type:`PyObject`, endast pekarvariabler av typen :c:expr:`PyObject*` kan deklareras.  Det enda undantaget är typobjekten; eftersom dessa aldrig får avallokeras är de typiskt statiska :c:type:`PyTypeObject`\\-objekt.",
+    "proposal": "De flesta Python/C API-funktioner har ett eller flera argument samt ett returvärde av typen :c:expr:`PyObject*`.  Denna typ är en pekare till en opak datatyp som representerar ett godtyckligt Python-objekt.  Eftersom alla Python-objekttyper behandlas på samma sätt av Python-språket i de flesta situationer (t.ex. tilldelningar, scope-regler och argumentpassning) är det bara passande att de representeras av en enda C-typ.  Nästan alla Python-objekt lever på högen: du kan aldrig deklarera en automatisk eller statisk variabel av typen :c:type:`PyObject`, endast pekarvariabler av typen :c:expr:`PyObject*` kan deklareras.  Det enda undantaget är typobjekten; eftersom dessa aldrig får avallokeras är de typiskt statiska :c:type:`PyTypeObject`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:c9f165c95d8f56705c5c97d7a95a6390:l:sv",
+    "source": "All Python objects (even Python integers) have a :dfn:`type` and a :dfn:`reference count`.  An object's type determines what kind of object it is (e.g., an integer, a list, or a user-defined function; there are many more as explained in :ref:`types`).  For each of the well-known types there is a macro to check whether an object is of that type; for instance, ``PyList_Check(a)`` is true if (and only if) the object pointed to by *a* is a Python list.",
+    "previous": "Alla Python-objekt (även Pythons heltal) har en :dfn:`typ` och ett :dfn:`referensantal`.  Ett objekts typ avgör vilken typ av objekt det är (t.ex. ett heltal, en lista eller en användardefinierad funktion; det finns många fler som förklaras i :ref:`types`).  För var och en av de välkända typerna finns det ett makro för att kontrollera om ett objekt är av den typen; till exempel är ``PyList_Check(a)`` sant om (och endast om) det objekt som *a* pekar på är en Python-lista.",
+    "proposal": "Alla Python-objekt (även Pythons heltal) har en :dfn:`typ` och ett :dfn:`referensantal`.  Ett objekts typ avgör vilken typ av objekt det är (t.ex. ett heltal, en lista eller en användardefinierad funktion. Det finns många fler som förklaras i :ref:`types`).  För var och en av de välkända typerna finns det ett makro för att kontrollera om ett objekt är av den typen. Till exempel är ``PyList_Check(a)`` sant om (och endast om) det objekt som *a* pekar på är en Python-lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:8e12cc936d3eb9c47790decad27e9774:l:sv",
+    "source": "Reference Counts",
+    "previous": "Referensräkningar",
+    "proposal": "Referensräkningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:8b747fc66d092694f3333310bcf8ad32:l:sv",
+    "source": "The reference count is important because today's computers have a  finite (and often severely limited) memory size; it counts how many different places there are that have a :term:`strong reference` to an object. Such a place could be another object, or a global (or static) C variable, or a local variable in some C function. When the last :term:`strong reference` to an object is released (i.e. its reference count becomes zero), the object is deallocated. If it contains references to other objects, those references are released. Those other objects may be deallocated in turn, if there are no more references to them, and so on.  (There's an obvious problem  with objects that reference each other here; for now, the solution is \"don't do that.\")",
+    "previous": "Referensräkningen är viktig eftersom dagens datorer har en ändlig (och ofta starkt begränsad) minnesstorlek; den räknar hur många olika platser det finns som har en :term:`strong reference` till ett objekt. En sådan plats kan vara ett annat objekt, eller en global (eller statisk) C-variabel, eller en lokal variabel i någon C-funktion. När den sista :term:`strong reference` till ett objekt släpps (d.v.s. dess referensantal blir noll), deallokeras objektet. Om det innehåller referenser till andra objekt, frigörs dessa referenser. Dessa andra objekt kan i sin tur deallokeras om det inte finns några fler referenser till dem, och så vidare.  (Det finns ett uppenbart problem med objekt som refererar till varandra här; för tillfället är lösningen \"gör inte det.\")",
+    "proposal": "Referensräkningen är viktig eftersom dagens datorer har en ändlig (och ofta starkt begränsad) minnesstorlek. Den räknar hur många olika platser det finns som har en :term:`strong reference` till ett objekt. En sådan plats kan vara ett annat objekt, eller en global (eller statisk) C-variabel, eller en lokal variabel i någon C-funktion. När den sista :term:`strong reference` till ett objekt släpps (d.v.s. dess referensantal blir noll), deallokeras objektet. Om det innehåller referenser till andra objekt, frigörs dessa referenser. Dessa andra objekt kan i sin tur deallokeras om det inte finns några fler referenser till dem, och så vidare.  (Det finns ett uppenbart problem med objekt som refererar till varandra här. För tillfället är lösningen \"gör inte det.\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:b577c956c76de36979d9bd9de7f5db5b:l:sv",
+    "source": "Reference counts are always manipulated explicitly.  The normal way is to use the macro :c:func:`Py_INCREF` to take a new reference to an object (i.e. increment its reference count by one), and :c:func:`Py_DECREF` to release that reference (i.e. decrement the reference count by one).  The :c:func:`Py_DECREF` macro is considerably more complex than the incref one, since it must check whether the reference count becomes zero and then cause the object's deallocator to be called.  The deallocator is a function pointer contained in the object's type structure.  The type-specific deallocator takes care of releasing references for other objects contained in the object if this is a compound object type, such as a list, as well as performing any additional finalization that's needed.  There's no chance that the reference count can overflow; at least as many bits are used to hold the reference count as there are distinct memory locations in virtual memory (assuming ``sizeof(Py_ssize_t) >= sizeof(void*)``). Thus, the reference count increment is a simple operation.",
+    "previous": "Referensräkningar manipuleras alltid explicit.  Det normala sättet är att använda makrot :c:func:`Py_INCREF` för att ta en ny referens till ett objekt (dvs. öka dess referensantal med ett) och :c:func:`Py_DECREF` för att släppa den referensen (dvs. minska referensantalet med ett).  Makrot :c:func:`Py_DECREF` är betydligt mer komplext än incref, eftersom det måste kontrollera om referensantalet blir noll och därefter anropa objektets deallocator.  Deallokatorn är en funktionspoängare som ingår i objektets typstruktur.  Den typspecifika deallokatorn tar hand om att frigöra referenser för andra objekt som ingår i objektet om detta är en sammansatt objekttyp, till exempel en lista, samt utför ytterligare slutbehandling som behövs.  Det finns ingen chans att referensantalet kan överskridas; minst lika många bitar används för att hålla referensantalet som det finns distinkta minnesplatser i det virtuella minnet (förutsatt att ``sizeof(Py_ssize_t) >= sizeof(void*)``). Således är ökningen av referensantalet en enkel operation.",
+    "proposal": "Referensräkningar manipuleras alltid explicit.  Det normala sättet är att använda makrot :c:func:`Py_INCREF` för att ta en ny referens till ett objekt (dvs. öka dess referensantal med ett) och :c:func:`Py_DECREF` för att släppa den referensen (dvs. minska referensantalet med ett).  Makrot :c:func:`Py_DECREF` är betydligt mer komplext än incref, eftersom det måste kontrollera om referensantalet blir noll och därefter anropa objektets deallokerare.  Deallokatorn är en funktionspekare som ingår i objektets typstruktur.  Den typspecifika deallokatorn tar hand om att frigöra referenser för andra objekt som ingår i objektet om detta är en sammansatt objekttyp, till exempel en lista, samt utför ytterligare slutbehandling som behövs.  Det finns ingen chans att referensantalet kan slå runt. Minst lika många bitar används för att hålla referensantalet som det finns distinkta minnesplatser i det virtuella minnet (förutsatt att ``sizeof(Py_ssize_t) >= sizeof(void*)``). Således är ökningen av referensantalet en enkel operation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:c82cd43608aa14552842ee187e8fdd75:l:sv",
+    "source": "It is not necessary to hold a :term:`strong reference` (i.e. increment the reference count) for every local variable that contains a pointer to an object.  In theory, the  object's reference count goes up by one when the variable is made to  point to it and it goes down by one when the variable goes out of  scope.  However, these two cancel each other out, so at the end the  reference count hasn't changed.  The only real reason to use the  reference count is to prevent the object from being deallocated as  long as our variable is pointing to it.  If we know that there is at  least one other reference to the object that lives at least as long as our variable, there is no need to take a new :term:`strong reference` (i.e. increment the reference count) temporarily. An important situation where this arises is in objects  that are passed as arguments to C functions in an extension module  that are called from Python; the call mechanism guarantees to hold a  reference to every argument for the duration of the call.",
+    "previous": "Det är inte nödvändigt att hålla en :term:`strong reference` (d.v.s. öka referensantalet) för varje lokal variabel som innehåller en pekare till ett objekt.  I teorin ökar objektets referensantal med ett när variabeln pekar på det och det minskar med ett när variabeln försvinner ur räckvidden.  Dessa två tar dock ut varandra, så i slutändan har referensantalet inte ändrats.  Det enda egentliga skälet till att använda referensantalet är att förhindra att objektet avallokeras så länge vår variabel pekar på det.  Om vi vet att det finns minst en annan referens till objektet som lever minst lika länge som vår variabel, finns det inget behov av att tillfälligt ta en ny :term:`strong reference` (dvs. öka referensantalet). En viktig situation där detta uppstår är i objekt som skickas som argument till C-funktioner i en tilläggsmodul som anropas från Python; anropsmekanismen garanterar att hålla en referens till varje argument så länge anropet varar.",
+    "proposal": "Det är inte nödvändigt att hålla en :term:`strong reference` (d.v.s. öka referensantalet) för varje lokal variabel som innehåller en pekare till ett objekt.  I teorin ökar objektets referensantal med ett när variabeln pekar på det och det minskar med ett när variabeln försvinner ur räckvidden.  Dessa två tar dock ut varandra, så i slutändan har referensantalet inte ändrats.  Det enda egentliga skälet till att använda referensantalet är att förhindra att objektet avallokeras så länge vår variabel pekar på det.  Om vi vet att det finns minst en annan referens till objektet som lever minst lika länge som vår variabel, finns det inget behov av att tillfälligt ta en ny :term:`strong reference` (dvs. öka referensantalet). En viktig situation där detta uppstår är i objekt som skickas som argument till C-funktioner i en tilläggsmodul som anropas från Python. Anropsmekanismen garanterar att hålla en referens till varje argument så länge anropet varar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:2a1ee8cddd722594851c75faf1529110:l:sv",
+    "source": "However, a common pitfall is to extract an object from a list and hold on to it for a while without taking a new reference.  Some other operation might conceivably remove the object from the list, releasing that reference, and possibly deallocating it. The real danger is that innocent-looking operations may invoke arbitrary Python code which could do this; there is a code path which allows control to flow back to the user from a :c:func:`Py_DECREF`, so almost any operation is potentially dangerous.",
+    "previous": "En vanlig fallgrop är dock att extrahera ett objekt från en lista och behålla det ett tag utan att ta en ny referens.  Någon annan operation kan tänkas ta bort objektet från listan, släppa referensen och eventuellt avallokera den. Den verkliga faran är att oskyldigt utseende operationer kan åberopa godtycklig Python-kod som kan göra detta; det finns en kodväg som gör att kontrollen kan flöda tillbaka till användaren från en :c:func:`Py_DECREF`, så nästan alla operationer är potentiellt farliga.",
+    "proposal": "En vanlig fallgrop är dock att extrahera ett objekt från en lista och behålla det ett tag utan att ta en ny referens.  Någon annan operation kan tänkas ta bort objektet från listan, släppa referensen och eventuellt avallokera det. Den verkliga faran är att oskyldigt utseende operationer kan åberopa godtycklig Python-kod som kan göra detta. Det finns en kodväg som gör att kontrollen kan flöda tillbaka till användaren från en :c:func:`Py_DECREF`, så nästan alla operationer är potentiellt farliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:c11000082e315c6b09126f327ec72e97:l:sv",
+    "source": "A safe approach is to always use the generic operations (functions  whose name begins with ``PyObject_``, ``PyNumber_``, ``PySequence_`` or ``PyMapping_``). These operations always create a new :term:`strong reference` (i.e. increment the reference count) of the object they return. This leaves the caller with the responsibility to call :c:func:`Py_DECREF` when they are done with the result; this soon becomes second nature.",
+    "previous": "Ett säkert tillvägagångssätt är att alltid använda de generiska operationerna (funktioner vars namn börjar med ``PyObject_``, ``PyNumber_``, ``PySequence_`` eller ``PyMapping_``). Dessa operationer skapar alltid en ny :term:`strong reference` (dvs. ökar referensantalet) för det objekt som de returnerar. Detta lämnar anroparen med ansvaret att anropa :c:func:`Py_DECREF` när de är klara med resultatet; detta blir snart en andra natur.",
+    "proposal": "Ett säkert tillvägagångssätt är att alltid använda de generiska operationerna (funktioner vars namn börjar med ``PyObject_``, ``PyNumber_``, ``PySequence_`` eller ``PyMapping_``). Dessa operationer skapar alltid en ny :term:`strong reference` (dvs. ökar referensantalet) för det objekt som de returnerar. Detta lämnar anroparen med ansvaret att anropa :c:func:`Py_DECREF` när de är klara med resultatet. Detta blir snart en andra natur.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--intro:s:f9dbd925af2b3d704a6f658d1bc5ea32:l:sv",
+    "source": "Reference Count Details",
+    "previous": "Referensräkning Detaljer",
+    "proposal": "Detaljer om referensräkning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
