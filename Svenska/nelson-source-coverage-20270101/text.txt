@@ -123,7 +123,7 @@ WGSLKernel: filen hittades inte: %s
 WGSLKernel: källan och ingångspunkten måste vara text.
 WGSLKernel: Ett konstant namn måste vara text.
 WGSLKernel: setConstantMemory förväntar sig namn och värdepar.
-WGSLKernel: en konstant håller verklig singel, dubbel, int32, uint32 eller logiska värden.
+WGSLKernel: en konstant innehåller reella värden av typen single, double, int32, uint32 eller logical.
 WGSLKernel: GridSize måste hålla ett till tre positiva heltal.
 WGSLKernel: ThreadBlockSize måste hålla en till tre positiva heltal.
 WGSLKernel: en bokstavlig @workgroup_size(...) förväntas på ingångspunkten "%s".
@@ -434,7 +434,7 @@ KINSOL misslyckades med att lösa BVP-nonlinearsystemet.
 Bild måste vara en 2-D logisk array.
 Kodblock för stort: dela upp det i mindre funktioner.
 BytecodeVM: Visa operand ur räckvidd.
-BytecodeVM: dubbel för loop operand ur räckvidd.
+BytecodeVM: operanden för for-slingan av typen double ligger utanför intervallet.
 BytecodeVM: Slutkontext stack underflow.
 BytecodeVM: fält konstant index ur räckvidd.
 BytecodeVM: for-loopens operand ligger utanför intervallet.
@@ -466,7 +466,7 @@ Kategorinamn måste matcha antalet värden.
 Kategorinamn måste vara unika.
 Kategori som inte hittats.
 Teckenarrayer måste lindas i en cellarray eller strängarray.
-Kategoriska koder måste vara en full dubbel array.
+De kategoriska koderna måste vara en tät array av typen double.
 Det går inte att konkatenera cellarray och en kategorisk array om inte cellens array innehåller endast teckenvektorer.
 Vanliga arrayer måste ha samma kategorier, inklusive deras ordning.
 En eller flera av arrayerna är kategoriskt och antingen ordinalt eller skyddat, och arrayerna har inte alla samma uppsättningar av kategorier. Använd ADDCATS för att lägga till nya kategorier.
@@ -595,7 +595,7 @@ Fel värde för argument #%d.
 Consolebox inbyggd är inte implementerad för denna plattform.
 Med två ingångar måste den första vara "liknande".
 Klassnamnet måste vara 'double' eller 'single'.
-Värdet efter "liknande" måste vara en dubbel eller enstaka array.
+Värdet efter 'like' måste vara en array av typen double eller single.
 Klassnamnet måste vara en heltalsklass som "int8" eller "uint64".
 Värdet efter "liknande" måste vara en heltalsarray.
 Det första argumentet till funktionen 'diag' måste vara tvådimensionellt.
@@ -832,8 +832,8 @@ Ackumuleringsfunktionen måste returnera ett numeriskt, logiskt, char eller cell
 Ackumuleringsfunktionen måste returnera värden för en enda klass.
 Storleken måste vara en vektor av icke-negativa heltal med en post per abonnemangskolumn ([n 1] för kolumnprenumerationer).
 Fyllningsvärdet måste vara noll för glesutgång.
-Sparse output kräver dubbel- eller enstaka resultat.
-Sparse output kräver dubbel- eller enstaka värden.
+Glesa utdata kräver resultat av typen double eller single.
+Glesa utdata kräver värden av typen double eller single.
 Sparse värden kräver en gles output.
 Alla abonnemangsvektorer i cellarrayen måste ha samma längd.
 Prenumerationer överstiger den begärda utdatastorleken.
@@ -878,10 +878,10 @@ Provpunkternas vektorlängd måste vara %d, samma som storleken på indata i den
 "SamplePoints" -värde får inte innehålla Inf eller NaN.
 "SamplePoints" värde måste sorteras i stigande ordning.
 "SamplePoints" parameter som inte stöds när första argumentet är en tidtabell.
-"SamplePoints" värde måste vara en vektor av typ dubbel, singel, varaktighet eller datumtid.
+Värdet för 'SamplePoints' måste vara en vektor av typen double, single, duration eller datetime.
 Ogiltig datatyp. Fönsterstorlek måste vara en varaktighet om "SamplePoints" värde är en varaktighet eller en datumtid.
 Fönsterstorleksdatatyp måste vara kompatibel med "SamplePoints" datatyp.
-Första argumentet måste vara en riktig fullmatris av typen singel eller dubbel.
+Det första argumentet måste vara en tät matris med reella värden av typen single eller double.
 %s måste vara ett funktionshandtag.
 funktion %s odefinierad.
 Gruppbiner stöds inte.
@@ -1064,8 +1064,8 @@ Inget aktivt breakpoint.
 Debug kommandon endast tillåtna när stoppas i debug läge.
 Diagonal matrix förväntas.
 CheckCondition måste vara en logisk skalärare.
-En nedbrytning kan multipliceras eller delas endast av en skalär av typ dubbel eller singel.
-Argument måste vara matriser av typ dubbel eller singel.
+En dekomposition kan bara multipliceras eller divideras med en skalär av typen double eller single.
+Argumenten måste vara matriser av typen double eller single.
 Ogiltigt nedbrytningsalternativ.
 Hermitian positiv bestämd matris förväntas.
 Stöds endast för nedbrytningar av typen "qr".
@@ -1289,7 +1289,7 @@ Fältbredd måste vara en ändlig skalär.
 Filterkoefficienter får inte vara tomma.
 Filterkoefficienter måste vara vektorer.
 Förväntat: ändligt värde.
-Första argumentet måste vara enskilt eller dubbelt när ett andra argument används.
+Det första argumentet måste vara av typen single eller double när ett andra argument används.
 Första argumentet måste vara en vektor eller tom.
 Den första nämnaren filter koefficient måste vara noll.
 Första ingången måste vara en skalärare eller en vektor.
@@ -1304,7 +1304,7 @@ Inledande förhållanden har oförenlig storlek.
 Indataargumenten måste vara täta.
 Indataargumenten måste ha samma storlek.
 Input måste vara en teckenarray eller sträng.
-Inmatning måste vara av klass singel eller dubbel.
+Indata måste vara av klassen single eller double.
 Indataparametrarna måste vara skalärer.
 Integeringångar måste vara av samma klass.
 Ett heltalsvärderat indexargument förväntades.
@@ -1329,7 +1329,7 @@ Lägre bunden måste vara mindre än eller lika med den övre gränsen.
 Fel antal indataargument.
 Fel antal indataargument.
 N måste vara 2^k*p, där p = 1, 12, 20.
-När N är singel eller dubbelt är det maximala tillåtna värdet FLINTMAX.
+När N är av typen single eller double är det högsta tillåtna värdet FLINTMAX.
 Input måste vara numeriskt.
 #%d argument måste vara "%s" eller "%s".
 %s måste vara en positiv integerskalare.
@@ -1495,7 +1495,7 @@ Kan inte öppna exempel galleri.
 %s måste vara skalärtext.
 %s måste vara fyrkantig.
 %s måste vara en vektor.
-X måste vara en enda eller dubbel array.
+X måste vara en array av typen single eller double.
 Första argumentet måste vara ett enda figurhandtag.
 Andra argumentet måste vara ett filnamn som en teckenvektor eller strängskalare.
 Indataargument #1: förväntat befintlig fil.
@@ -1620,7 +1620,7 @@ Filformat måste vara 'binary' eller 'text'.
 %s måste ha minst två kolumner.
 Ogiltig punkt koordinerar buffert.
 Minst en punkt med två eller flera koordinater som förväntas.
-%s måste vara en oundviklig riktig dubbelmatris.
+%s måste vara en icke-tom matris med reella värden av typen double.
 Ogiltig indexering för scatteredInterpolant.
 Indataargument #%d: skalär förväntat.
 Namnvärdesargument förväntas.
@@ -1767,7 +1767,7 @@ Värdet måste vara 'auto', 'manual' eller 'mode'.
 Kameravinkel måste vara en riktig skalärare i intervallet (0, 180).
 Färgvärden måste vara mellan 0 och 1.
 ColorLimits måste vara en två-element ökande numerisk vektor.
-Colormap måste vara en Mx3-array av typ singel eller dubbel i intervallet [0 1], eller en Mx3-array av typ uint8.
+Colormap måste vara en M × 3-array av typen single eller double med värden i intervallet [0 1], eller en M × 3-array av typen uint8.
 Värde måste vara en riktig numerisk skalärare eller vektor.
 Begränsningar måste vara två ökade datumtidsvärden.
 Värdet måste vara en teckenvektor med avgränsaren '|', en teckenmatris, en strängarray eller en cellarray med teckenvektorer.
@@ -1957,7 +1957,7 @@ Längden på ChunkSize och Size måste vara lika.
 ChunkSize krävs.
 ChunkSize är större än Size.
 Datamängden finns redan.
-Dubbel förväntad.
+Ett värde av typen double förväntades.
 FillValue och datamängden måste ha samma klass.
 Valid %s förväntas.
 Valid %s förväntas.
@@ -2122,7 +2122,7 @@ Affin transformation matris måste ha [0 0 0 1] som sin sista kolumn.
 %s måste vara en icke-negativ finit skalär.
 Antialiasering måste vara logisk eller på/av.
 %s struktureringselement kräver %s.
-Colormap måste vara en dubbelmatris med värden i intervallet [0, 1].
+Colormap måste vara en matris av typen double med värden i intervallet [0, 1].
 Colormap måste ha minst tre kolumner.
 %s stöds inte.
 Connected-component ImageSize måste beskriva en 3-D-volym.
@@ -2164,9 +2164,9 @@ FilterSize måste vara en udda heltalskalare större än eller lika med 3.
 Första argumentet måste vara en geometrisk omvandlingsstruktur.
 Första argumentet måste vara en numerisk eller logisk matris som representerar en bild.
 %s måste vara en icke-negativ finit skalär.
-%s måste vara dubbel, singel eller logisk.
+%s måste vara av typen double, single eller logical.
 HSV färgkarta värden måste vara i intervallet [0, 1].
-%s måste vara dubbel, singel eller logisk.
+%s måste vara av typen double, single eller logical.
 %s måste vara en M-by-N-by-3-array.
 Bild måste vara en array.
 %s måste innehålla binära värden.
@@ -2175,7 +2175,7 @@ Bild måste vara en array.
 %s måste vara en 2-D eller RGB-array.
 Bild måste vara en 2-D, RGB eller 3-D volym array.
 %s måste vara en 2-D, RGB eller RGBA-array.
-Bilden måste vara dubbel, logisk, uint8, uint16, int16 eller singel.
+Bilden måste vara av typen double, logical, uint8, uint16, int16 eller single.
 %s måste vara numerisk och icke-logisk.
 %s måste innehålla minst tre dimensioner.
 %s måste innehålla minst två dimensioner.
@@ -2259,7 +2259,7 @@ Registreringsmetriska måste innehålla ett typfält.
 Registreringsoptimering måste vara en struktur.
 %s alternativnamn måste vara en sträng.
 %s måste vara en sträng.
-RGB-bild måste vara dubbel, singel, uint8 eller uint16.
+RGB-bilden måste vara av typen double, single, uint8 eller uint16.
 %s måste vara en M-by-N-by-3-array.
 %s måste vara numerisk och icke-logisk.
 %s måste innehålla ändliga värden.
@@ -2377,7 +2377,7 @@ Interpoleringsmetoden måste vara 'nearest', 'bilinear' eller 'bicubic'.
 Visar realdelen av komplexa indata.
 Ogiltigt argument upptäcktes.
 Ogiltig färgkarta.
-Ogiltigt #%d argument: bild måste vara uint8, uint16, dubbel eller singel.
+Ogiltigt argument #%d. Bilden måste vara av typen uint8, uint16, double eller single.
 Ogiltigt #%d argument: bild eller filnamn förväntas.
 Fel storlek för #%d argument: bild måste vara MxN eller MxNx3 array.
 Pixlar med NaN-värden sätts till det lägsta pixelvärdet.
@@ -2392,7 +2392,7 @@ En färgkarta kan endast användas med en MxN indexerad bild.
 Fel storlek på AlphaMap.
 Fel värde för fördröjningstiden. Ett värde i [0, 655] förväntades.
 Bilddata måste ha formen MxN eller MxNx3.
-Bilden måste vara dubbel, enkel, logisk, uint8 eller uint16-typ.
+Bilden måste vara av typen double, single, logical, uint8 eller uint16.
 Fel värde för kvalitet. Ett värde i [0, 100] förväntades.
 %s förväntas.
 Kan inte avgöra filformatet från filnamnet.
@@ -2421,7 +2421,7 @@ Ogiltig omvandling från komplex matris till "%s" matris.
 Konvertering till "%s" från gles matris är inte möjligt.
 Odefinierad funktion "%s" för inmatningsargument av typen "%s".
 Ogiltig konvertering.
-Tal som representerar heltal större än eller lika med flintmax kanske inte kan representeras exakt som flyttal med dubbel precision.
+Heltal som är större än eller lika med flintmax kanske inte kan representeras exakt som flyttalsvärden med dubbel precision.
 Förväntat: reell heltalsskalär.
 Den lutade metoden kräver begränsade gränser.
 Nå gränsen för det maximala antalet intervall som används. Svaret kan inte vara korrekt.
@@ -2760,7 +2760,7 @@ Tabellvariabler måste vara kolumnvektorer.
 "ProminenceWindow" -värdet måste vara en varaktighet när det första indataargumentet är en tidsplan.
 "SamplePoints" värde måste vara verkligt.
 "SamplePoints" -värde innehåller dubbletter.
-"SamplePoints" värde måste vara en vektor av typ dubbel, singel, varaktighet eller datumtid.
+Värdet för 'SamplePoints' måste vara en vektor av typen double, single, duration eller datetime.
 Provpunkternas vektorlängd måste vara %d, samma som storleken på indata i den operativa dimensionen.
 "SamplePoints" -värde får inte innehålla Inf eller NaN.
 "SamplePoints" värde måste sorteras i stigande ordning.
@@ -2770,9 +2770,9 @@ Provpunkternas vektorlängd måste vara %d, samma som storleken på indata i den
 "MinSeparation" -värdet måste vara en varaktighetsskala när det första indataargumentet är en tidsplan.
 Sparse input argument stöds inte.
 int64 och uint64 värden ovanför flintmax kan inte jämföras exakt.
-AbsoluteTolerance måste vara ett icke-negativt ändligt verkligt dubbel- eller ett värde.
+AbsoluteTolerance måste vara ett ändligt, reellt och icke-negativt värde av typen double eller single.
 Parameternamnet förväntas: "AbsoluteTolerance" eller "RelativeTolerance".
-RelativeTolerance måste vara ett icke-negativt ändligt verkligt dubbelt eller enskilt värde mindre än 1.
+RelativeTolerance måste vara ett ändligt, reellt och icke-negativt värde av typen double eller single som är mindre än 1.
 Toleransnivån förväntas: "verytight", "tight", "loose" eller "veryloose".
 En toleransnivå kan inte kombineras med AbsoluteTolerance eller RelativeTolerance.
 Varje parameternamn måste följas av dess värde.
@@ -2819,7 +2819,7 @@ Denna demo behöver en konfigurerad Julia-motor (se doc jlrun).
 Misslyckades med att konvergera i %d iterationer.
 Indata måste vara tvådimensionella.
 Kron: endast 2-D gpuArray stöds.
-Builtin kron stöder täta verkliga singel- eller dubbelmatriser.
+Den inbyggda funktionen kron stöder täta matriser med reella värden av typen single eller double.
 Kron stöds endast för verklig enskild gpuArray.
 Etiketter måste vara datum, varaktighet, dubbla eller enskilda värden.
 Ingångar måste vara numeriska.
@@ -2926,7 +2926,7 @@ Utgångsformen måste vara "matrix" eller "vektor".
 Pivotgränsen måste vara en skalär med tre utgångar eller färre.
 Tröskeln för pivot måste vara mellan 0 och 1.
 Pivotgränsen måste vara en skalär eller en vektor av två element.
-Tröskeln för pivot måste vara dubbel eller singel.
+Pivottröskeln måste vara av typen double eller single.
 Fyra eller fem utgångar behöver en gles matris.
 Funktionsmakrots namn hittades inte.
 Input måste vara en ändlig riktig skalärare.
@@ -3033,7 +3033,7 @@ Modul inte laddad: bibliotek inte laddad.
 %sZ
 Z%s
 Modul inte laddad: RemoveGateway symbol inte hittas.
-Uppgifterna måste vara singel eller dubbel.
+Data måste vara av typen single eller double.
 Ogiltiga strukturfält.
 MPI inte laddad
 Förväntat: befintligt filnamn.
@@ -3699,7 +3699,7 @@ Absolut tolerans storlek matchar inte statens storlek.
 Absolut toleransstorlek matchar inte det ursprungliga värdet.
 Angränsande känslighet med händelser stöds ännu inte.
 Endast slutliga angränsande mål stöds ännu.
-Angränsad skalärfunktion måste returnera verklig dubbel.
+Den adjungerade skalärfunktionen måste returnera ett reellt värde av typen double.
 Angränsad skalärfunktion måste returnera en riktig skalär.
 Angränsad skalärfunktion returnerade inget värde.
 Angränsad skalärfunktion måste returnera en skalär.
@@ -3744,7 +3744,7 @@ Event riktningar måste vara numeriska.
 Eventfunktionen måste returnera värde, terminalflagga och riktning.
 Eventutgångar måste ha samma antal element.
 Eventutgångar måste ha samma storlek.
-Händelsevärden måste vara verkligt dubbelt.
+Händelsevärdena måste vara reella värden av typen double.
 Evenemangsterminalflaggor måste vara numeriska eller logiska.
 Eventvärden måste vara ändliga numeriska värden.
 Extended mesh utanför lösningsintervallet kräver en initial gissning.
@@ -3782,8 +3782,8 @@ Fastigheten SolverOptions kan inte ändras när fastigheten Solver är "%s". St�
 JPattern matrix har oförenlig storlek.
 Flaggan för konstant Jacobimatris måste vara 'on' eller 'off'.
 Jakobs funktion returnerade inget värde.
-Jakobs värde måste vara verkligt dubbelt.
-Jakobskt värde måste vara verkligt dubbelt gles.
+Jacobimatrisen måste innehålla reella värden av typen double.
+Jacobimatrisen måste vara gles och innehålla reella värden av typen double.
 Jacobian matrix har oförenlig storlek.
 JPattern måste vara numerisk eller logisk.
 Hopp måste vara ändliga numeriska värden.
@@ -3791,7 +3791,7 @@ Minst en initial komponent måste vara fri.
 Massfunktionen returnerade inget värde.
 Massmatris är singular.
 Massmatrix har oförenlig storlek.
-Massvärdet måste vara riktigt dubbelt.
+Massvärdet måste vara ett reellt värde av typen double.
 MaxOrder måste vara en heltalskalare mellan %d och %d.
 %s måste innehålla ändliga numeriska värden.
 %s måste vara en ändlig skalär.
@@ -3821,7 +3821,7 @@ Preconditioner mönster har oförenlig storlek.
 SUNDIALS preconditioner kräver en iterativ linjär lösare.
 Preconditioner har oförenlig storlek.
 SUNDIALS preconditioner setup är för stor för tät arbetsyta.
-%s måste vara riktigt dubbelt.
+%s måste vara ett reellt värde av typen double.
 Real dubbla array förväntas.
 Förfina måste vara en heltalskalare.
 %s-definitionsobjekt förväntas.
@@ -3829,16 +3829,16 @@ Känslighetsekvationer med försenade produktionsfunktioner stöds ännu inte.
 Känslighetsekvationer med händelseuppringningar stöds ännu inte.
 %s-ekvationer med separerade komplexa delar stöds ännu inte.
 Känslighet parameter index är ur räckvidd.
-Känslighetens initiala värde måste vara verkligt dubbelt.
-Känslighet initial sluttning måste vara verklig dubbel.
+Det initiala känslighetsvärdet måste vara ett reellt värde av typen double.
+Den initiala känslighetslutningen måste vara ett reellt värde av typen double.
 Känslighet initial sluttning har inkompatibel storlek.
 Känslighetens initiala sluttningar stöds inte för explicita problem.
 Känslighetens initiala värde har inkompatibel storlek.
 Känslighetsmetoden måste vara direkt eller angränsande.
 Känslighetsalternativ måste vara en struktur.
 Känslighetsalternativ har inkompatibel storlek.
-Känslighetsparameterindex måste vara riktigt dubbelt.
-Känslighetsparameterskalor måste vara riktigt dubbelt.
+Känslighetsparametrarnas index måste vara reella värden av typen double.
+Känslighetsparametrarnas skalor måste vara reella värden av typen double.
 Känslighetsparametrar måste vara riktigt dubbla.
 SingularTerm måste vara en riktig fyrkantig matris som matchar statens storlek.
 SingularTerm kräver ett konsekvent vänstergränsvärde.
@@ -3887,8 +3887,8 @@ Lösning som redan finns tillgänglig. Använd deval.
 OnCleanup hantera förväntat.
 Ogiltig Nelson-figurfil.
 Ogiltigt alternativ.
-Dubbel ingångar måste vara icke-negativa hela nummer mindre än 2 ^ 64.
-En dubbel i kombination med en heltal måste vara ett helt nummer som passar integerklassen.
+Indata av typen double måste vara icke-negativa heltal som är mindre än 2^64.
+Ett värde av typen double som kombineras med ett heltal måste vara ett heltal som ryms i heltalstypen.
 Bit position ur räckvidd.
 Förväntat: samma klasstyp.
 Komplext heltal som inte är tillåtet för aritmetisk operatör *
@@ -3902,7 +3902,7 @@ Första ingången måste vara verklig.
 bitshift: integer eller verklig input förväntas.
 bitshift: skiftbeloppet måste vara ett verkligt heltal.
 Dubbla ingångar måste ha heltalsvärden i intervallet ASSUMEDTYPE.
-Första ingången måste vara en heltal eller dubbel array.
+De första indata måste vara en array med heltal eller värden av typen double.
 Indataargumentet måste vara reellt.
 Endast positiva heltal förväntades.
 Bitposition måste vara ett verkligt positivt heltal.
@@ -3971,7 +3971,7 @@ Alternativet "%s" stöds inte.
 Värde för optimeringsvariabel saknas.
 Solver namn förväntas.
 Inmatningsmatriser måste vara i generaliserad Schur-form.
-Inmatningsmatriser måste vara fulla, av typ dubbel eller singel.
+Indatamatriserna måste vara täta och av typen double eller single.
 Inmatning matris måste vara i Schur form.
 Andra argumentet måste vara en struktur, en sträng, en cellarray med teckenvektorer eller en permutationsvektor.
 Indataargumentet måste vara en reell numerisk skalär tolerans
@@ -4119,7 +4119,7 @@ Ogiltigt värde.
 Alternativet hanteras inte.
 En profileringsstruktur förväntades.
 K måste vara en icke-negativ integerskalare.
-X måste vara en enda eller dubbel array.
+X måste vara en array av typen single eller double.
 X måste vara icke-negativ.
 X måste vara verklig.
 horzcat inte tillåtet för klass 'pyargs'.
@@ -4183,7 +4183,7 @@ Samordna data måste matcha vektorkomponentens storlek.
 %s får inte vara tom.
 %s måste matcha UData storlek.
 QZ nedbrytning misslyckades.
-Inmatningsmatriser måste vara av typ dubbel eller singel.
+Indatamatriserna måste vara av typen double eller single.
 Tredje indataargumentet måste vara "verkligt" eller "komplex".
 Inmatningsmatriser får inte innehålla NaN eller Inf.
 Glesa matriser stöds inte.
@@ -4234,7 +4234,7 @@ tidtabellen returnerade ett ogiltigt resultat.
 Kan inte upptäcka tidtabellens radtider.
 TimeVariable hittades inte.
 tidtabellfunktion som inte hittats.
-Curvature måste vara en skalär eller en 1x2 vektor av typ dubbel i intervallet [0, 1].
+Curvature måste vara en skalär eller en 1 × 2-vektor av typen double med värden i intervallet [0, 1].
 A och B måste vara numeriska matriser med fyra kolumner.
 NFlow.internal.reduceDescriptor: A måste vara fyrkantig.
 NFlow.internal.reduceDescriptor: masklängd måste vara lika stor (A, 1).
@@ -4469,7 +4469,7 @@ Integrationsgränser måste vara numeriska skalar.
 Minst två provpunkter förväntas.
 Alternativt namn måste vara en teckenvektor.
 Alternativ måste ges som namn/värdepar.
-Indataargumenten måste vara singel eller dubbel.
+Indataargumenten måste vara av typen single eller double.
 Okänt alternativnamn: %s
 Använd speye(n), speye(m, n) eller speye([m, n]).
 Fel antal utdataargument.
@@ -5646,7 +5646,7 @@ Namnvärdesargument måste följas av ett värde.
 Namnvärdesargumentnamn måste vara textskalare.
 Alla tidtabeller måste ha samma radtider.
 Text kan inte välja rader av en tidtabell med numeriska radtider: använd etiketter.
-TimeStep måste vara en varaktighet, dubbel eller en enda skalär.
+TimeStep måste vara en skalär av typen duration, double eller single.
 Okänd alternativ "%s".
 Okänd regelbunden tidtabell tidssteg.
 Ostödd %s-uppdrag.

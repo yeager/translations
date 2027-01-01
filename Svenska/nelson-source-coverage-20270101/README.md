@@ -27,3 +27,5 @@ The negation follow-up corrected 16 further diagnostics, including missing depen
 The character-type follow-up revised 120 messages to use Swedish text-processing terms such as teckenvektor and teckenarray. Ten ambiguous cases were rewritten separately. character-review.json records the changes. The full catalog still requires semantic review. L10n-lint reports 0 errors and 115 warnings.
 
 The data terminology follow-up revised 83 messages concerning input/output arguments, arrays and tables. Thirty-two table-related messages were rewritten to correct false friends and grammar. See data-terms-review.json and table-translations.txt. The catalog retains its 7,664 keys and passes token checks; lint reports 0 errors and 115 warnings.
+
+The type-name follow-up corrected 47 messages in which the code types double and single had been translated. Six double-click or non-type uses were left unchanged. See type-review.json and type-translations.txt. The catalog passes protected-token checks and lint reports 0 errors and 116 warnings.
