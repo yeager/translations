@@ -36,7 +36,7 @@ Förväntat: MException.
 %s förväntas.
 En MException array kan inte ha element utan värde.
 Förväntat: skalär MException.
-Kan inte sätta lätt egendom av MException.
+Det går inte att ändra en skrivskyddad egenskap för MException.
 Fel värde för input argument.
 Förväntat: MPI_Comm-handtag.
 Förväntat: giltigt MPI_Comm-handtag.
@@ -188,7 +188,7 @@ Linjeannoteringskoordinater måste vara numeriska tvåelementsvektorer.
 Shape annotation position måste vara en numerisk fyrelement vektor.
 %s måste vara en fyrelement numerisk vektor.
 %s måste vara en två-element numerisk vektor.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 Anteckningstypen stöds inte.
 Inmatning måste vara numerisk, char eller logisk.
 Fel typ för argument #%d: %s förväntas.
@@ -310,8 +310,8 @@ Ogiltig filväg.
 Ett index >= 1 förväntades.
 Ogiltiga parametervärden.
 Ogiltigt intervall.
-Fastigheter hittades inte: %s.
-Fastigheter som inte är skrivbara: %s.
+Egenskapen hittades inte: %s.
+Egenskapen är inte skrivbar: %s.
 Ljudströmmen misslyckades: %s
 Taglib är inte tillgängligt.
 Inga taggar tillgängliga i denna ljudfil.
@@ -323,10 +323,10 @@ Fel enhets-ID.
 Fel värde för argument #%d.
 Fel värde för #%d eller #%d argument.
 Ett audioplayer-handtag förväntades.
-Ogiltig egendom: %s.
+Ogiltig egenskap: %s.
 Förväntat: skalär eller vektor [start, end].
 start >= 1 förväntades.
-Kan inte ställa in en lätt egendom.
+Det går inte att ändra en skrivskyddad egenskap.
 Förväntat: vektor [start, end].
 Kan inte skapa audiorecorder handtag.
 Audiorecorder hantera förväntat.
@@ -381,7 +381,7 @@ YLimits kan inte anges när YLimitsMode är 'auto'.
 bitshift på int8/int16 gpuArray stöds inte; använd int32/uint32.
 Första argumentet måste vara ett grafikobjekt.
 Kommandoalternativet måste vara 'on' eller 'off'.
-Mål måste ha en Box egendom.
+Målet måste ha en egenskap av typen Box.
 Antal positioner måste matcha antalet grupper.
 Antal bredder måste matcha antalet grupper.
 GroupByColor kräver vektordata.
@@ -392,7 +392,7 @@ GroupByColor stöder en dataserie åt gången.
 %s måste vara en skalär mellan 0 och 1.
 %s måste vara 'on' eller 'off'.
 %s ligger utanför dess giltiga intervall.
-Fastighetsnamn förväntas.
+Ett egenskapsnamn förväntas.
 XData måste matcha YData-kolumner eller element.
 BoxStyle måste vara "fylld" eller "outline".
 %s måste vara en RGB triplet.
@@ -413,13 +413,13 @@ Bubbla storleksdata förväntas.
 Dataegenskaper är inställda från indataargument.
 Ogiltig förälder.
 Förälder måste specificeras före data.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 %s måste vara ett grafikobjekt.
 Axlar måste vara en axel.
-Fastighetsnamnet måste vara en strängskalare.
+Egenskapsnamnet måste vara en strängskalär.
 Ogiltig bubbla legend titel.
-Fastigheten är endast läst: %s
-Okänd egendom: %s
+Egenskapen är skrivskyddad: %s
+Okänd egenskap: %s
 Värdet måste vara en 1x2 vektor av numerisk typ där det andra elementet är större än det första.
 Värdet måste vara en 1x2 vektor av positiva tal där det andra elementet är större än det första.
 Destination katalog för hjälp json filer som inte hittades: %s
@@ -524,7 +524,7 @@ Kolonoperatorns operander måste alla ha samma typ eller kombineras med en reell
 Kolon: Steg måste vara icke-noll.
 En färgspecifikation förväntades, antingen ett färgnamn, en vektor med tre element eller RGB-värden
 Förväntade axlar hanteras efter "peer".
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 En m × 3-matris för färgordningen förväntades.
 Färgvektorn måste ha värden mellan 0 och 1.
 Okänd färgordning.
@@ -625,7 +625,7 @@ Infödda behållare.Map-lagring förväntas.
 Ingen nyckel specificerad.
 När "UniformValues" är sant måste värdena vara alla teckenarrayer eller alla skalar av matchande typ.
 containers.Map Objekt förväntat.
-Fastighet "%s" är endast lättläst.
+Egenskapen '%s' är skrivskyddad.
 Typen kan inte användas som hashnyckel.
 Okänt alternativ.
 Nyckeltypen stöds inte.
@@ -861,7 +861,7 @@ Element av en dimension vektor måste vara unika.
 "Distance"-argumentet stöds endast för "knn"-metoden.
 Kanter måste vara en strikt ökande vektor.
 Förväntat ett parameternamn.
-Förvänta ett giltigt egendomsnamn.
+Ett giltigt egenskapsnamn förväntas.
 Fyll värde förväntat.
 Fyll konstant måste vara en skalär eller en %d-element vektor.
 Dimensionsparametern stöds inte när det första argumentet är en tabell eller tidtabell.
@@ -1109,7 +1109,7 @@ Native Dictionary Store förväntas.
 Kan inte slå upp i ordboken när typerna för nycklar och värden inte har angetts.
 Typen '%s' kan inte användas som hashnyckel.
 Okänd nyckel
-Okänd egendom: %s
+Okänd egenskap: %s
 Användning av lockiga hängslen på en ordbok med "%s" värde typ stöds inte. ordboken värde typ måste vara "cell".
 Indexering med '%s' stöds inte.
 Alternativet stöds inte.
@@ -1231,7 +1231,7 @@ Det gick inte att öppna dokumentationsadressen: %s
 Lokal hjälp inte installerad.
 Lokal hjälp som inte är installerad. Öppen webbhjälp istället.
 Dokumentation är inte tillgänglig i det här läget. Se kommandot "hjälp" för mer information.
-%s: Okänd egendom.
+%s: Okänd egenskap.
 A och B måste vara av typen single eller double.
 Okänt alternativ.
 Ett dllib-handtag förväntades.
@@ -1525,7 +1525,7 @@ Förväntat: figurgrafikobjekt.
 Ogiltigt figur-ID.
 Ange "ljus" eller "mörk".
 Figurnumret ligger utanför intervallet. Det måste vara mellan 1 och 2147483647.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 Stäng några grafiska fönster.
 Kan inte läsa fil: %s
 %s överstiger MaxCompressionRatio: %s byte från %s komprimerade byte.
@@ -1705,7 +1705,7 @@ Förväntad text i renderer informationsfältet.
 Objekt har inga data att titta på.
 Kan inte skriva fil: %s
 Fallet hanteras ännu inte.
-Kategorisk axel egendom förväntas.
+En egenskap för en kategorisk axel förväntas.
 %s måste matcha vektorkomponentstorlek.
 Data förväntas.
 Datumgränser behöver en axel som visar datumtidsvärden.
@@ -1750,7 +1750,7 @@ Funktion som förväntas.
 %s måste vara ett funktionshandtag.
 Ett giltigt skalärt grafikobjekt förväntas som första argument.
 En logisk skalär förväntas som andra argument.
-Fel för egendom: %s
+Fel för egenskapen: %s
 Visa etiketter måste innehålla samma antal element som de visade data.
 Figurobjekt ändrades; vyhistorien rensades.
 Ogiltigt val för egenskapen.
@@ -1795,8 +1795,8 @@ Föräldrainmatning måste vara ett polaraxobjekt.
 Förälder måste vara en axel, hggroup eller hgtransform objekt.
 Kan inte inspektera denna figur.
 Projektionen måste vara ”ortografisk” eller ”perspektiv”.
-Denna fastighet kan inte redigeras här.
-Ogiltigt egendomsnamn.
+Den här egenskapen kan inte redigeras här.
+Ogiltigt egenskapsnamn.
 Range måste ha två eller fyra element.
 Rollvinkel måste vara en reell skalär.
 Välj ett planerat objekt av dessa axlar.
@@ -1840,11 +1840,11 @@ Positionsvärden måste vara ändliga.
 Positionsvärden måste vara numeriska.
 Bredd och höjd måste vara större än eller lika med 0.
 Egenskaper för klass %s:
-Ingen fastighet för klass %s:
-Fastighetsnamn måste vara en strängskalär eller radvektor med tecken.
-Fastigheter/värdepar förväntas.
+Ingen egenskap för klass %s:
+Egenskapsnamnet måste vara en strängskalär eller en teckenradvektor.
+Par med egenskap och värde förväntas.
 Rangevärden måste öka och finita.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 Real numeriska data förväntas.
 Förväntade axlar, diagram eller figur grafik objekt.
 Replayer bunt som inte finns: %s. Bygg det med: npm spring build:replayer.
@@ -1861,11 +1861,11 @@ Förväntat textvärde.
 För många dataargument.
 För många funktioner.
 Triangelkonnektivitet innehåller ogiltiga punktindex.
-Fastighetsargument accepteras inte här.
-Okänd egendom: %s
+Egenskapsargument accepteras inte här.
+Okänd egenskap: %s
 Okänd verktygsfältknapp: %s.
-Okänd standardfastighet: %s
-Okänd egendom: %s
+Okänd standardegenskap: %s
+Okänd egenskap: %s
 Egenskapen '%s' känns inte igen för klassen '%s'.
 Okänd tabellvariabel.
 Alternativet "%s" stöds inte.
@@ -1983,7 +1983,7 @@ Klass som inte hittades:
 inte definierad.
 Förväntat: handtag.
 Handtagen som sammanfogas har oförenliga klasser.
-Ogiltigt dynamiskt fastighetshandtag.
+Ogiltigt handtag för dynamisk egenskap.
 Ogiltigt handtag.
 Ogiltigt indataargument för funktionen 'notify'.
 Objektet måste ärva från dynamiska props.
@@ -2542,10 +2542,10 @@ Ogiltig indexering.
 Indata efter 'like' är inte en logisk array.
 ObjectImpl måste returnera ett värde.
 Ogiltiga parametrar för breakpointjustering
-Dynamisk egendomsbeskrivningsåtkomst måste vara offentlig, privat eller skyddad.
-Dynamisk fastighetsbeskrivningsmetod måste vara ett funktionshandtag eller tomt.
-Dynamiskt fastighetsbeskrivningsvärde måste vara en skalär logisk.
-Dynamisk egendom validering uttryck måste vara en teckenvektor eller tom.
+Åtkomsten i beskrivningen av den dynamiska egenskapen måste vara public, private eller protected.
+Metoden i beskrivningen av den dynamiska egenskapen måste vara ett funktionshandtag eller vara tom.
+Värdet i beskrivningen av den dynamiska egenskapen måste vara en logisk skalär.
+Valideringsuttrycket för den dynamiska egenskapen måste vara en teckenvektor eller vara tomt.
 Ogiltigt anrop till superklassens konstruktor.
 Ogiltigt anrop till en superklassmetod.
 Typfunktionen är inte giltig.
@@ -2570,7 +2570,7 @@ parenteserna stämmer inte överens
 Saknar "slut" i kod passerade till smartindent.
 Namnvärdesargument måste paras ihop.
 Nödande för djupt
-Ingen sådan egendom: %s
+Ingen sådan egenskap: %s
 Objektet måste ärva från dynamiska props.
 Inte tillräckligt höger sida värden för att tillfredsställa vänster sida uttryck.
 För få utdata i varargout för att uppfylla anropet.
@@ -2583,7 +2583,7 @@ Utdataargumentet '%s' tilldelas inget värde under anropet till '%s'.
 En deklaration med 'persistent' är endast tillåten i en funktion i en skriptfil.
 Positiva heltalspotenser förväntades.
 argumentlista (eventuellt tom) efter '('
-Kan inte sätta lätt egendom %s.
+Det går inte att ändra en skrivskyddad egenskap för %s.
 Permanent variabel omdefinieras.
 en avslutande parentes efter uttrycket som motsvarar denna
 sparaObjectImpl måste returnera ett värde.
@@ -2810,7 +2810,7 @@ Ett giltigt JSON-objekt förväntades.
 %s förväntas.
 Utvärderaren är inte tillgänglig.
 Ogiltig metod: %s.
-Ogiltig egendom: %s.
+Ogiltig egenskap: %s.
 Fel storlek på argument #%d. Förväntat: skalär.
 Fältnamnen måste vara skalära strängar eller teckenvektorer.
 Fel i Julia: %s
@@ -2831,8 +2831,8 @@ Ogiltigt legendariskt argument.
 Etiketter måste vara teckenvektorer, strängarrayer eller cellarrayer av teckenvektorer.
 Plot objekt måste tillhöra en axel.
 Plot-objekt måste tillhöra målaxlarna.
-Fastigheten är endast läst: %s
-Okänd egendom: %s
+Egenskapen är skrivskyddad: %s
+Okänd egenskap: %s
 N måste vara en icke-negativ integerskalare.
 X måste vara verklig med värden i [-1, 1].
 Normalisering måste vara "unnorm", "sch" eller "norm".
@@ -3441,7 +3441,7 @@ Modellen måste vara ett namn, ett handtag eller en .nflow-filväg.
 trim: singular stat Jacobian; ingen isolerad jämvikt för dessa ingångar.
 Block typ %s förklarar inte en parameter "%s": värdet lagras men blocket kan ignorera det.
 Okänd modellparameter "%s".
-Okänd find_system egendom "%s".
+Okänd egenskap för find_system: '%s'.
 Format "%s" läses inte längre: NFlow läser nflow-3 filer.
 Format "%s" läses inte av denna version av NFlow, som läser nflow-3-filer; filen skrevs förmodligen av en nyare version.
 %s beskriver ett återanvändbart block (.nblock), inte en modell; använd det från blockbiblioteket istället.
@@ -3869,16 +3869,16 @@ Det går inte att initiera SUNDIALS-lösaren.
 Det går inte att hämta data från SUNDIALS-lösaren.
 Okänd %s alternativnamn.
 Okänd %s alternativnamn.
-Okänd %s egendom.
-Okänd %s egendom.
-Okänd %s egendom.
-Okänd %s egendom.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
 Okänd %s alternativnamn.
 Okänd ODE-lösare.
 Okänd output callback flag.
 Okänd output plot typ.
-Okänd %s egendom.
-Okänd %s egendom.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
 %s-poster måste vara positiva konstanter.
 %s funktion har en ogiltig signatur.
 %s måste vara numeriskt eller funktionshandtag.
@@ -3980,7 +3980,7 @@ Kan inte hämta KEY-information.
 Misslyckades med att ladda miljöfil: %s
 Miljönamnen måste anges som en strängarray, en cellmatris med teckenvektorer eller en teckenarray.
 Ogiltigt %s.
-Ogiltig egendom: %s.
+Ogiltig egenskap: %s.
 Ogiltigt ROOTKEY-värde.
 Ogiltigt SUBKEY-värde.
 NelsonException när du laddar miljö: %s
@@ -4010,7 +4010,7 @@ Ett FevalFuture-handtag förväntades.
 Framtiden producerade inga produktioner.
 Ogiltig anonym funktion.
 Förväntat: funktionshandtag.
-Ogiltig egendom: %s.
+Ogiltig egenskap: %s.
 Tidsgränsen förväntades vara en icke-negativ reell numerisk skalär.
 Förväntat: icke-negativt värde.
 Förväntat: numeriskt skalärt värde.
@@ -4028,7 +4028,7 @@ Antal koordinatetiketter måste matcha antalet variabler.
 Tabellen måste innehålla numeriska variabler.
 En numerisk matris eller tabell förväntades.
 ParallelCoordinatesPlot kan inte vara ett barn av Axes.
-Ange "GroupVariable" med ett fastighetsnamn och värdepar.
+Ange 'GroupVariable' med ett par bestående av egenskapsnamn och värde.
 Data måste innehålla minst ett ändligt värde.
 Datavärden måste vara icke-negativa.
 Etiketterna måste vara numeriska värden, tecken, strängar eller cellarrayer med strängar.
@@ -4060,8 +4060,8 @@ Värden för explode eller labels förväntades.
 Värden för explode har redan definierats.
 Värden för labels har redan definierats.
 Storleksmatch av X och %s på argument.
-Fastigheten är endast läst: %s
-%s: Okänd egendom.
+Egenskapen är skrivskyddad: %s
+%s: Okänd egenskap.
 Första indata måste vara en kolonnvektor med längden 2.
 Fel storlek på indataargumenten. Vektorer med samma storlek förväntades.
 X och Y måste vara matriser.
@@ -4142,7 +4142,7 @@ Utvärderaren är inte tillgänglig.
 Förväntat: PythonEnvironment-objekt.
 Ogiltig metod: %s.
 Förväntat: Python-objekt.
-Ogiltig egendom: %s.
+Ogiltig egenskap: %s.
 Fel storlek på argument #1. Förväntat: skalär.
 Fel vid anrop av metoden.
 Fel vid åtkomst till egenskapen.
@@ -4345,7 +4345,7 @@ ScatterPlotLocation måste vara "SouthWest", "SouthEast", "NorthEast" eller "Nor
 %s måste vara 'on' eller 'off'.
 %s måste innehålla positiva ändliga värden.
 NumBins måste vara en positiv skalär, vektor eller matris.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 ScatterHistogramChart kan inte vara ett barn av Axes.
 Tabell och variabla argument förväntas.
 Schur nedbrytning misslyckades.
@@ -4358,12 +4358,12 @@ Kan inte jämföra versioner: %s
 Ett evenemangsnamn förväntas: teckenvektor eller skalärsträng.
 Ett skalärt uihtml-objekt förväntas.
 SeriesIndex måste vara ett icke-negativt heltal eller 'none'.
-Förväntat egendomsnamn / värdepar, en struktur eller en cellsamling av egendomsnamn.
-Fastighetsnamn i en cellsamling måste vara icke-toma teckenvektorer eller strängskalare.
-Fastighetsnamn och värden måste komma i par.
+Egenskapsnamn och värde i par, en struktur eller en cellarray med egenskapsnamn förväntas.
+Egenskapsnamn i en cellarray måste vara icke-tomma teckenvektorer eller strängskalärer.
+Egenskapsnamn och värden måste anges i par.
 Ogiltigt rotobjekt som överordnat objekt.
-Value cell array storlek inte matcha egendom namn cell array.
-Värdecellsarray måste hålla ett värde per egendom för varje handtag.
+Cellarrayen med värden har inte samma storlek som cellarrayen med egenskapsnamn.
+Cellarrayen med värden måste innehålla ett värde per egenskap för varje handtag.
 Value cell array måste ha en rad, eller en rad per handtag.
 Kan inte ange miljövariabeln.
 Ogiltigt val för egenskapen.
@@ -5241,10 +5241,10 @@ Fel värde för #%d: "IgnoreCase" förväntas.
 Kan inte konvertera det angivna objektet till en sträng.
 Det går inte att utföra uppdrag eftersom dot indexering inte stöds för variabler av denna typ.
 Okänt kommandoalternativ.
-Fastigheten är endast läst: %s
-Kan inte ställa in egendom: %s
+Egenskapen är skrivskyddad: %s
+Det går inte att ställa in egenskapen: %s
 Det andra argumentet måste vara en struktur med två fält som heter 'type' och 'subs'.
-Ingen sådan egendom: %s
+Ingen sådan egenskap: %s
 Ogiltigt indataargument: axlar eller tiledlayout förväntas.
 Ogiltigt indataargument. Text för underrubriken förväntades.
 Fel antal indataargument.
@@ -5286,7 +5286,7 @@ Array Operand storlek måste vara kompatibel med tabellen.
 Viktiga listor måste ha samma längd.
 NewVariableNames måste matcha antalet tillsatta variabler.
 oldNames och newNames måste ha samma längd.
-Fastighetstyper måste matcha egendomsnamn.
+Egenskapstyperna måste motsvara egenskapsnamnen.
 Värdeuppdrag måste ha samma antal rader som tabellen.
 Det tilldelade värdet måste ha samma storlek som det befintliga värdet.
 %s måste ha samma höjd, eller en ingång måste ha en rad.
@@ -5322,7 +5322,7 @@ Parameter namn måste vara en teckenvektor eller strängskalär.
 Värdet måste ha en av dessa typer: "tabell", "timetable".
 VariableNamesSource måste innehålla text.
 X måste vara en tvådimensionell matris.
-Fastighetstyp måste vara "tabell" eller "variabel".
+Egenskapstypen måste vara 'table' eller 'variable'.
 Storlek måste vara en två-element numerisk vektor.
 Typ måste vara "full", "vänster" eller "rätt".
 Nya variabla namn måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer.
@@ -5335,8 +5335,8 @@ Namnvärdesargument måste följas av ett värde.
 Namnvärdesargument måste komma i par.
 Inga vanliga nyckelvariabler hittades.
 Multidimensionella array operands stöds inte.
-Anpassad egendom existerar redan.
-Anpassad egendom existerar inte.
+Den anpassade egenskapen finns redan.
+Den anpassade egenskapen finns inte.
 Radindexet överskrider tabellens dimensioner.
 %s måste matcha.
 De nya variablerna som läggs till i tabellen har färre rader än tabellen. De har förlängts med rader som innehåller standardvärden.
@@ -5459,8 +5459,8 @@ GridSize kan endast ställas in när alla plattor i layouten är tomma.
 Förälder måste vara en figur, en panel, en flik eller en TiledChartLayout.
 Ogiltigt föräldrahandtag.
 tiledlayout (m,n) kräver både m och n rutnät dimensioner.
-Fastigheten är endast läst: %s
-Okänd egendom: %s
+Egenskapen är skrivskyddad: %s
+Okänd egenskap: %s
 Argumentet måste vara ett grafikobjekt handtag eller TiledChartLayout med rad / kol.
 Ogiltigt antal argument.
 Rå- och kolumnargument måste ha samma antal element.
@@ -5477,8 +5477,8 @@ Brev av formatet "%s" är ur ordning: använd "%s".
 Kalendern har inte initierats.
 Kan inte anropa toc.
 Callback måste vara en teckenvektor, strängskalare, funktionshandtag, cellarray eller tom.
-Kan inte ställa in denna fastighet medan timer körs.
-Kan inte ställa in en lätt egendom.
+Det går inte att ställa in den här egenskapen medan timern körs.
+Det går inte att ändra en skrivskyddad egenskap.
 %s
 %s och tidslängder måste matcha.
 Misslyckades med att konvertera text till %s.
@@ -5563,7 +5563,7 @@ ObjectVisibility måste vara 'on' eller 'off'.
 Period måste vara större än 0.001.
 %s måste vara en cellsamling text.
 %s och tidslängder måste matcha.
-Fastigheten ArithmeticMethod fastställs när kalendertiden skapas.
+Egenskapen ArithmeticMethod ställs in när kalendertidslängden skapas.
 Provdata krävs.
 Provdata och tid krävs.
 Provtid krävs.
@@ -5586,17 +5586,17 @@ Tidsseriedata måste vara numeriska eller logiska.
 Timeseries medlem hittades inte.
 %s måste vara en cellsamling text.
 Enheten måste vara "andra", "minuter", "timmar", "dagar" eller "år".
-Okänd %s egendom.
+Okänd egenskap för %s.
 Okänd %s.
 Okänd %s.
 Okänd %s.
-Okänd %s egendom.
-Okänd %s egendom.
-Okänd %s egendom.
-Okänd %s egendom.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
 Okänd %s.
-Okänd %s egendom.
-Okänd %s egendom.
+Okänd egenskap för %s.
+Okänd egenskap för %s.
 Format "%s" stöds inte: använd endast bokstäver från "yqmwdt".
 Ostödd %s.
 Ostödd %s.
@@ -5612,8 +5612,8 @@ Ostödd %s.
 %s förväntas.
 Årsvärdet är fel. Ett värde i [1400, 9999] förväntades.
 Det första argumentet måste vara ett funktionshandtag som inte tar några indataargument.
-Ogiltig egendom: %s.
-Okänd %s egendom: %s
+Ogiltig egenskap: %s.
+Okänd egenskap för %s: %s
 Slutpunkterna kan inte entydigt tolkas som datum eller varaktigheter. Konvertera text eller numeriska ingångar till datum eller varaktighet.
 Tidsintervall endpoints måste båda vara datumtider, både varaktigheter eller båda vara eventfilters.
 Ange tredje argument antingen som intervalltyp ("openright", "öppen", "öppen", "stängd") eller som en tidsenhet ("år", "kvarter", "månader", "veckor", "dagar", "timmar", "minuter", "andra").
@@ -5668,7 +5668,7 @@ Input måste vara en reell numerisk array.
 Indata måste vara av typen single eller double.
 Förväntat: kvadratisk matris.
 Trianguleringspunkter måste ha minst två kolumner.
-tvetydiga patch egendom namn.
+Tvetydigt egenskapsnamn för patch.
 Tredimensionell triangulering förväntas.
 Det går inte att utföra uppdrag eftersom värdet av typen "%s" inte är konvertibelt till "%s".
 Kan inte konvertera %s till index.
@@ -5698,7 +5698,7 @@ täta enstaka eller dubbla provvärden förväntas.
 Dubblerat fält upptäcktes.
 Kolumn '%s' existerar redan. Använd setTableColumn för att ändra.
 Antal fältnamn måste matcha antalet värden i %s-konstruktör.
-Ingen sådan egendom: %s
+Ingen sådan egenskap: %s
 Kolumn "%s" inte finns i tabellen.
 Filnamn måste vara text.
 Filenam måste vara en teckenvektor eller strängskalär.
@@ -5796,14 +5796,14 @@ Fel typ för argument #%d: %s förväntas.
 Det andra argumentet måste vara 'all'.
 Tree eller TreeNode grafikobjekt förväntas.
 Ogiltig förälder: Figur eller UI container grafik objekt förväntas.
-Fastighetsnamn förväntas: teckenvektor eller skalärsträng.
+Ett egenskapsnamn förväntas: en teckenvektor eller en strängskalär.
 Förälder måste vara ett ButtonGroup-objekt.
 TabGroup förälder kan endast innehålla Tab-objekt.
 Förälder måste vara ett TabGroup-objekt.
 Förälder måste vara ett Tree eller TreeNode-objekt.
 Ogiltig förälder: behållare är inte knuten till en figur.
-Fel antal indataargument: egendom / värdepar förväntas.
-Fastigheten är endast läst: %s
+Fel antal indataargument: par med egenskap och värde förväntas.
+Egenskapen är skrivskyddad: %s
 Figur, uipanel, uibuttongroup eller uitab förväntas.
 Förväntat: grafikobjekt av typen uicontrol.
 Ogiltigt bildformat. En array med värden i [0. 1.] förväntades.
@@ -5813,7 +5813,7 @@ Figur, uipanel, uibuttongroup, uitab eller uicontrol grafiska objekt förväntas
 "Value" måste vara en del av "objekt" eller "ItemsData".
 "Value" måste vara en teckenvektor eller skalärsträng.
 Ogiltig förälder: behållare är inte knuten till en figur.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 "Value" måste vara en del av "objekt" eller "ItemsData".
 "ValueIndex" måste vara ett giltigt index i "objekt".
 Minst en preferensknapp förväntas.
@@ -5834,7 +5834,7 @@ Kontextmeny grafik objekt förväntas.
 Meny eller kontextmeny grafik objekt förväntas.
 Figur, kontextmeny eller menyförälder förväntas.
 Förälder kan inte innehålla menyobjekt.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 %s filer stöds inte.
 Okänd preferens kommandot.
 Färg måste vara en RGB-trippel, en hexadecimal kod, ett färgnamn eller [].
@@ -5846,8 +5846,8 @@ HorizontalClipping måste vara "vänster", "rätt" eller ".
 Ikonen måste vara ett filnamn, en bildarray eller ".
 IconAlignment måste vara "vänster", "center", "rätt", "vänstermargin", "högermarginal" eller ".
 Tolken måste vara 'none', 'html', 'latex', 'tex' eller ''.
-Fastighetsnamn och värdepar förväntas.
-Okänd uistyle egendom: %s.
+Par med egenskapsnamn och värde förväntas.
+Okänd uistyle-egenskap: %s.
 "Value" måste vara en del av "objekt" eller "ItemsData".
 Kan inte konvertera strängen till den förväntade teckenuppsättningen.
 Försök att konvertera till en gles typ som inte har implementerats
@@ -5963,7 +5963,7 @@ Okänd attribut: %s
 Okänt alternativ.
 Det enda skalära argumentet måste vara 2 eller 3.
 En vektor [az, el] eller [x, y, z] förväntades.
-tvetydig violinplot egendom.
+Tvetydig egenskap för violinplot.
 "EvaluationPoints" och "DensityValues" stöds inte om provdata anges.
 %s ligger utanför dess giltiga intervall.
 CENTERS måste vara en N-by-2-matris.
@@ -6086,7 +6086,7 @@ Funktionen whos för filer förväntades.
 Filnamnet är inte kopplat till något program.
 Argumentet 'name' kräver tre indataargument.
 Förälder måste vara en figur eller axlar.
-Fastigheten är endast läst: %s
+Egenskapen är skrivskyddad: %s
 WordCloudChart kan inte vara ett barn av axlar.
 Word-data förväntas.
 Dictionary JSON-nycklar måste vara text, numeriska eller logiska skalärvärden.
@@ -6653,7 +6653,7 @@ Utvärdera urval
 Utvärdera markeringen
 Utvärdera urvalet (F9)
 Eventetiketter eller en variabel för evenemangsetiketter stöds inte när den andra ingången är en kategorisk.
-Evenemang egendom måste vara ett evenemangsbord.
+Egenskapen Events måste vara en händelsetabell.
 Varje anteckning syntetiseras live i ren Nelson - spela med musen eller datortangentbordet
 Exempel: %s
 Excel formatering upptäckt.
@@ -7207,7 +7207,7 @@ Egenskaper för klass: audiorecorder:
 Egenskaper måste vara en skalär struktur.
 Fastigheter bredd
 Egenskap
-Egendomsargument måste vara namnvärdepar.
+Egenskapsargument måste anges som namn–värdepar.
 Pseudocolor
 Python %s utan egenskaper.
 Python %s med värden:
@@ -7282,7 +7282,7 @@ Högerklicka för att visa / dö kolumner
 Root Locus
 Rotera (R): ändra 3D-orienteringen av den valda subplot
 Rotera · dra för att ändra utsikten
-RowTimes egendom måste innehålla en gång för varje rad i tidtabellen.
+Egenskapen RowTimes måste innehålla en tidpunkt för varje rad i tidtabellen.
 Kör
 Kör alla
 Kör fil / Fortsätt
@@ -7506,7 +7506,7 @@ DimensionNames egendom måste vara en sträng array eller en cell array, med var
 DimensionNames-egenskapen måste innehålla ett namn för varje dimension i tabellen.
 Notebook-redigeraren kräver skrivbordet Nelson.
 RowNames egendom måste vara en sträng array eller en cell array, med varje namn som innehåller en eller flera tecken.
-RowNames egendom måste innehålla ett namn för varje rad i tabellen.
+Egenskapen RowNames måste innehålla ett namn för varje rad i tabellen.
 VERSION strängen måste vara av formen "större [.minor [.revision]]", såsom "7.0.1".
 Ansökningsfontfamiljen appliceras på nyöppnade fönster.
 De applikationsdefinierade uppgifterna finns inte.
@@ -7554,7 +7554,7 @@ Tile paneler
 Tid
 Tid (%s)
 Tid (s)
-Tidtabellen måste ha ett evenemangstabell tilldelad fastigheten Events.
+Tidtabellen måste ha en händelsetabell tilldelad egenskapen Events.
 Tidtabell rad abonnemang måste vara en numerisk, logisk eller %s array, eller en tidsperiod abonnent.
 För att tilldela flera variabla namn, ange icke-tomma namn i en sträng array eller en cell samling av tecken vektorer.
 Till: Out (%d)
@@ -7618,7 +7618,7 @@ Användning av extraktevent och specificera PreserveEventVariables utan att till
 VOICES
 VOLUME
 Värde
-Värde-bara fastighetsnamn #%d måste vara en sträng.
+Egenskapsnamn #%d för värdeindata måste vara en sträng.
 Variabel
 Variabel "%1" har %2-element, vilket visar att det kan ta ett tag.
 Variabla namn måste vara oundvikliga och distinkta.
@@ -7666,7 +7666,7 @@ Fel typ för argument #%d. Förväntat: sträng.
 Fel typ för argument #1: ett modulnamn (en sträng) förväntas.
 Fel värde för argument #2.
 Fel värde för argument #%d: icke-negativ integerskalare förväntas.
-Fel värde för argument #%d: värdet kan inte överstiga antalet levererade fastighetsargument.
+Fel värde för argument #%d: värdet får inte överstiga antalet angivna egenskapsargument.
 XML-dokumentationsfilen "%s" är giltig.
 XML hjälp fil saknas.
 Ja

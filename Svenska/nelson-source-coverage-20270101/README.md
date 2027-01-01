@@ -37,3 +37,5 @@ The lint follow-up corrected 17 messages, including numeric ranges, decimal prec
 The scalar follow-up corrected 45 occurrences of the mistranslated mathematical term scalar and three application-related labels. See scalar-review.json and scalar-followup.json. Semantic review remains incomplete.
 
 The call and application follow-up corrected 15 technical messages, including literal command options. See call-review.json. Semantic review remains incomplete.
+
+The property review revised 59 messages using egenskap for software properties and skrivskyddad for read-only. Literal option values are preserved. See property-review.json. Semantic review remains incomplete.
