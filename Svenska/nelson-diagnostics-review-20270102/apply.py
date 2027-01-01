@@ -7,6 +7,7 @@ def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+
 cache=read('translations.json');methods=read('methods.json');overrides=read('reviewed-overrides.json')
 fixes=json.loads((p/'fixes.json').read_text())
 
+assert all(methods.get(k)=='machine-review-required' for k in fixes), 'Review already applied; refusing to overwrite evidence'
 changes=[];focus=polib.POFile();focus.metadata={'Language':'sv','Content-Type':'text/plain; charset=UTF-8'}
 for k,v in fixes.items():
  assert k in cache
