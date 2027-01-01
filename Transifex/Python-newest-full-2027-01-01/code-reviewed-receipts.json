@@ -1,0 +1,93 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--exceptions:s:cb5ed087e1efb8d01ec25aeac1a7d729:l:sv",
+    "status": "verified reviewed",
+    "previous": "försök:\n    ...\nexcept SomeException:\n    tb = sys.exception().__traceback__\n    raise AnnanAttent(...).med_traceback(tb)",
+    "new": "try:\n    ...\nexcept SomeException:\n    tb = sys.exception().__traceback__\n    raise OtherException(...).with_traceback(tb)",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:76d053e829635b59a3184e4eb785e9ca:l:sv",
+    "status": "verified reviewed",
+    "previous": "def all(iterabel):\n    för element i iterabel:\n        if inte element:\n            returnera False\n    returnera sant",
+    "new": "def all(iterable):\n    for element in iterable:\n        if not element:\n            return False\n    return True",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:44b83e7a5c34a6e21aca8c85cdce18d5:l:sv",
+    "status": "verified reviewed",
+    "previous": "def any(iterable):\n    för element i iterabel:\n        if element:\n            returnera True\n    returnera Falskt",
+    "new": "def any(iterable):\n    for element in iterable:\n        if element:\n            return True\n    return False",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:911e047fe20a3af14a4c5052666ce297:l:sv",
+    "status": "verified reviewed",
+    "previous": "klass C:\n    @klassmetod\n    def f(cls, arg1, arg2): ...",
+    "new": "class C:\n    @classmethod\n    def f(cls, arg1, arg2): ...",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:dc691f22cf32bbbde9e0c77113a73982:l:sv",
+    "status": "verified reviewed",
+    "previous": "def enumerate(iterabel, start=0):\n    n = start\n    för elem i iterabel:\n        avkastning n, elem\n        n += 1",
+    "new": "def enumerate(iterable, start=0):\n    n = start\n    for elem in iterable:\n        yield n, elem\n        n += 1",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:da5be712f2391d0f3db97c37c00f0df0:l:sv",
+    "status": "verified reviewed",
+    "previous": "from functools import partial\nmed open('mydata.db', 'rb') som f:\n    for block in iter(partial(f.read, 64), b''):\n        process_block(block)",
+    "new": "from functools import partial\nwith open('mydata.db', 'rb') as f:\n    for block in iter(partial(f.read, 64), b''):\n        process_block(block)",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:a73fb2cca606230fdfbe942c2c942a78:l:sv",
+    "status": "verified reviewed",
+    "previous": "def to_bytes(n, length=1, byteorder='big', signed=False):\n    om byteorder == 'liten':\n        order = intervall(längd)\n    elif byteorder == 'stor':\n        ordning = omvänd(intervall(längd))\n    else:\n        raise ValueError(\"byteorder måste vara antingen 'liten' eller 'stor'\")\n\n    return bytes((n >> i*8) & 0xff for i in order)",
+    "new": "def to_bytes(n, length=1, byteorder='big', signed=False):\n    if byteorder == 'little':\n        order = range(length)\n    elif byteorder == 'big':\n        order = reversed(range(length))\n    else:\n        raise ValueError(\"byteorder must be either 'little' or 'big'\")\n\n    return bytes((n >> i*8) & 0xff for i in order)",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b866287f021ffdbe6d95e57f80be7323:l:sv",
+    "status": "verified reviewed",
+    "previous": "def from_bytes(bytes, byteorder='big', signed=False):\n    if byteorder == 'little':\n        little_ordered = list(byte)\n    elif byteorder == 'big':\n        little_ordered = list(reversed(bytes))\n    else:\n        raise ValueError(\"byteorder måste vara antingen 'liten' eller 'stor'\")\n\n    n = sum(b << i*8 for i, b in enumerate(little_ordered))\n    om signerad och little_ordered och (little_ordered[-1] & 0x80):\n        n -= 1 << 8*len(little_ordered)\n\n    returnera n",
+    "new": "def from_bytes(bytes, byteorder='big', signed=False):\n    if byteorder == 'little':\n        little_ordered = list(bytes)\n    elif byteorder == 'big':\n        little_ordered = list(reversed(bytes))\n    else:\n        raise ValueError(\"byteorder must be either 'little' or 'big'\")\n\n    n = sum(b << i*8 for i, b in enumerate(little_ordered))\n    if signed and little_ordered and (little_ordered[-1] & 0x80):\n        n -= 1 << 8*len(little_ordered)\n\n    return n",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d982a6440eded4296f873a690faf1697:l:sv",
+    "status": "verified reviewed",
+    "previous": "def square(number: int | float) -> int | float:\n    returnerar nummer ** 2",
+    "new": "def square(number: int | float) -> int | float:\n    return number ** 2",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--dict:s:e84330c131ef823953d6879a1e4eeedd:l:sv",
+    "status": "verified reviewed",
+    "previous": "def PyDict_MergeFromSeq2(a, seq2, override):\n    för nyckel, värde i seq2:\n        om override eller key inte finns i a:\n            a[nyckel] = värde",
+    "new": "def PyDict_MergeFromSeq2(a, seq2, override):\n    for key, value in seq2:\n        if override or key not in a:\n            a[key] = value",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:deprecations--index:s:e6cd60649e67b46d1ed5ce863146dd7e:l:sv",
+    "status": "verified reviewed",
+    "previous": "importera asyncio\n\nasync def main():\n    ...\n\nasyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)",
+    "new": "import asyncio\n\nasync def main():\n    ...\n\nasyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:deprecations--pending-removal-in-3_16:s:e6cd60649e67b46d1ed5ce863146dd7e:l:sv",
+    "status": "verified reviewed",
+    "previous": "importera asyncio\n\nasync def main():\n    ...\n\nasyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)",
+    "new": "import asyncio\n\nasync def main():\n    ...\n\nasyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--newtypes_tutorial:s:385815a6b5e3f831dc0bab1e344b6104:l:sv",
+    "status": "verified reviewed",
+    "previous": "from setuptools import Tillägg, setup\nsetup(ext_modules=[Tillägg(\"custom\", [\"custom.c\"]))])",
+    "new": "from setuptools import Extension, setup\nsetup(ext_modules=[Extension(\"custom\", [\"custom.c\"])])",
+    "reviewed": true
+  }
+]

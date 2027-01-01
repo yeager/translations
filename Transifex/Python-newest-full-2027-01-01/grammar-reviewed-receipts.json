@@ -1,0 +1,118 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:about:s:af2896276ca8bb84822fdecf76e10d9b:l:sv",
+    "status": "skipped changed or already reviewed"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:6c1a89ff63667ca09c125bfbd4e0cd3f:l:sv",
+    "status": "verified reviewed",
+    "previous": "När skräpsamlaren upptäcker en :term:`cyklisk isolat`, finaliserar den ett av objekten i gruppen genom att markera det som *finaliserat* och anropa dess :c:member:`~PyTypeObject.tp_finalize`-funktion, om den har en sådan. Detta upprepas tills det cykliska isolatet inte existerar eller tills alla objekt har slutförts.",
+    "new": "När skräpsamlaren upptäcker ett :term:`cykliskt isolat`, finaliserar den ett av objekten i gruppen genom att markera det som *finaliserat* och anropa dess :c:member:`~PyTypeObject.tp_finalize`-funktion, om den har en sådan. Detta upprepas tills det cykliska isolatet inte existerar eller tills alla objekt har slutförts.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:f013d5e79b0d6aaa0a9cec4dae2718b3:l:sv",
+    "status": "verified reviewed",
+    "previous": "När skräpsamlaren upptäcker en :term:`cyklisk isolat` och alla objekt i gruppen redan har markerats som *finaliserade*, rensar skräpsamlaren ett eller flera av de orensade objekten i gruppen (eventuellt samtidigt) genom att anropa varje :c:member:`~PyTypeObject.tp_clear`-funktion.  Detta upprepas så länge som det cykliska isolatet fortfarande existerar och inte alla objekt har rensats.",
+    "new": "När skräpsamlaren upptäcker ett :term:`cykliskt isolat` och alla objekt i gruppen redan har markerats som *finaliserade*, rensar skräpsamlaren ett eller flera av de orensade objekten i gruppen (eventuellt samtidigt) genom att anropa varje :c:member:`~PyTypeObject.tp_clear`-funktion.  Detta upprepas så länge som det cykliska isolatet fortfarande existerar och inte alla objekt har rensats.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:e6d1cb6445c9a1672cf2c5766d6bc144:l:sv",
+    "status": "verified reviewed",
+    "previous": "Nedan listas livsstadierna för en hypotetisk :term:`cyklisk isolat` som fortsätter att existera efter att varje medlemsobjekt har slutförts eller rensats.  Det är en minnesläcka om en cyklisk isolat går igenom alla dessa stadier; den bör försvinna när alla objekt har rensats, om inte förr.  En cyklisk isolat kan försvinna antingen för att referenscykeln bryts eller för att objekten inte längre är isolerade på grund av finalizer-uppståndelse (se :c:member:`~PyTypeObject.tp_finalize`).",
+    "new": "Nedan listas livsstadierna för ett hypotetiskt :term:`cykliskt isolat` som fortsätter att existera efter att varje medlemsobjekt har slutförts eller rensats.  Det är en minnesläcka om ett cykliskt isolat går igenom alla dessa stadier; den bör försvinna när alla objekt har rensats, om inte förr.  En cyklisk isolat kan försvinna antingen för att referenscykeln bryts eller för att objekten inte längre är isolerade på grund av finalizer-uppståndelse (se :c:member:`~PyTypeObject.tp_finalize`).",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:2195f91e1191cd51d76330c2439c5383:l:sv",
+    "status": "verified reviewed",
+    "previous": "**Reachable** (ännu inte en cyklisk isolat): Alla objekt befinner sig i sitt normala, nåbara tillstånd.  En referenscykel kan existera, men en extern referens innebär att objekten ännu inte är isolerade.",
+    "new": "**Reachable** (ännu inte ett cykliskt isolat): Alla objekt befinner sig i sitt normala, nåbara tillstånd.  En referenscykel kan existera, men en extern referens innebär att objekten ännu inte är isolerade.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:4f72b9b59050d74fba0ac3b3f792b1fc:l:sv",
+    "status": "verified reviewed",
+    "previous": "**Unreachable but consistent:** Den slutliga referensen från utanför den cykliska gruppen av objekt har tagits bort, vilket gör att objekten blir isolerade (en cyklisk isolat har alltså uppstått).  Inget av gruppens objekt har slutförts eller klargjorts ännu.  Det cykliska isolatet förblir i detta skede tills någon framtida körning av skräpsamlaren (inte nödvändigtvis nästa körning eftersom nästa körning kanske inte skannar alla objekt).",
+    "new": "**Unreachable but consistent:** Den slutliga referensen från utanför den cykliska gruppen av objekt har tagits bort, vilket gör att objekten blir isolerade (ett cykliskt isolat har alltså uppstått).  Inget av gruppens objekt har slutförts eller klargjorts ännu.  Det cykliska isolatet förblir i detta skede tills någon framtida körning av skräpsamlaren (inte nödvändigtvis nästa körning eftersom nästa körning kanske inte skannar alla objekt).",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:79ea1827463c83dc8d59f5c8e5f63a43:l:sv",
+    "status": "verified reviewed",
+    "previous": "**Mix av färdigställda och icke färdigställda:** Objekten i en cyklisk isolat färdigställs ett i taget, vilket innebär att det finns en tidsperiod då den cykliska isolaten består av en mix av färdigställda och icke färdigställda objekt. Slutförandets ordning är ospecificerad, så det kan verka slumpmässigt.  Ett finaliserat objekt måste bete sig på ett förnuftigt sätt när icke-finaliserade objekt interagerar med det, och ett icke-finaliserat objekt måste kunna tolerera att en godtycklig delmängd av dess referenter finaliseras.",
+    "new": "**Mix av färdigställda och icke färdigställda:** Objekten i ett cykliskt isolat färdigställs ett i taget, vilket innebär att det finns en tidsperiod då det cykliska isolatet består av en mix av färdigställda och icke färdigställda objekt. Slutförandets ordning är ospecificerad, så det kan verka slumpmässigt.  Ett finaliserat objekt måste bete sig på ett förnuftigt sätt när icke-finaliserade objekt interagerar med det, och ett icke-finaliserat objekt måste kunna tolerera att en godtycklig delmängd av dess referenter finaliseras.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:ae1faa564f9a5a9f6f801a759792d913:l:sv",
+    "status": "verified reviewed",
+    "previous": "**All finalized:** Alla objekt i en cyklisk isolat är finalized innan någon av dem rensas.",
+    "new": "**All finalized:** Alla objekt i ett cykliskt isolat är finaliserade innan någon av dem rensas.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:9b9906ee27e0e8de2adb585752cc7355:l:sv",
+    "status": "verified reviewed",
+    "previous": "**Leaked:** Om en cyklisk isolat fortfarande existerar efter att alla objekt i gruppen har slutförts och rensats, förblir objekten på obestämd tid omöjliga att samla in (se :data:`gc.garbage`).  Det är ett fel om en cyklisk isolat når detta stadium - det betyder att :c:member:`~PyTypeObject.tp_clear`-metoderna för de deltagande objekten inte har lyckats bryta referenscykeln som krävs.",
+    "new": "**Leaked:** Om ett cykliskt isolat fortfarande existerar efter att alla objekt i gruppen har slutförts och rensats, förblir objekten på obestämd tid omöjliga att samla in (se :data:`gc.garbage`).  Det är ett fel om ett cykliskt isolat når detta stadium - det betyder att :c:member:`~PyTypeObject.tp_clear`-metoderna för de deltagande objekten inte har lyckats bryta referenscykeln som krävs.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:b489fd0d7cea6a0681b6c7e9a1e046e0:l:sv",
+    "status": "verified reviewed",
+    "previous": "Om :c:member:`~PyTypeObject.tp_clear` inte existerade, skulle Python inte ha något sätt att säkert bryta en referenscykel.  Att helt enkelt förstöra ett objekt i en cyklisk isolat skulle resultera i en dinglande pekare, vilket utlöser odefinierat beteende när ett objekt som refererar till det förstörda objektet själv förstörs.  Rensningssteget gör objektförstöringen till en tvåfasprocess: först anropas :c:member:`~PyTypeObject.tp_clear` för att delvis förstöra objekten tillräckligt för att skilja dem från varandra, sedan anropas :c:member:`~PyTypeObject.tp_dealloc` för att slutföra förstöringen.",
+    "new": "Om :c:member:`~PyTypeObject.tp_clear` inte existerade, skulle Python inte ha något sätt att säkert bryta en referenscykel.  Att helt enkelt förstöra ett objekt i ett cykliskt isolat skulle resultera i en dinglande pekare, vilket utlöser odefinierat beteende när ett objekt som refererar till det förstörda objektet själv förstörs.  Rensningssteget gör objektförstöringen till en tvåfasprocess: först anropas :c:member:`~PyTypeObject.tp_clear` för att delvis förstöra objekten tillräckligt för att skilja dem från varandra, sedan anropas :c:member:`~PyTypeObject.tp_dealloc` för att slutföra förstöringen.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:de7c4987fcec302061322d67e1030279:l:sv",
+    "status": "verified reviewed",
+    "previous": "Finalization-steget är inte nödvändigt för att på ett säkert sätt återta objekten i en cyklisk isolat, men dess existens gör det lättare att designa typer som beter sig på ett vettigt sätt när objekt rensas.  Att rensa ett objekt kan nödvändigtvis lämna det i ett trasigt, delvis förstört tillstånd - det kan vara osäkert att anropa någon av det rensade objektets metoder eller komma åt något av dess attribut.  Med finalization kan endast finalized-objekt eventuellt interagera med clearade objekt; non-finalized-objekt garanteras att interagera med endast icke-clearade (men potentiellt finalized) objekt.",
+    "new": "Finalization-steget är inte nödvändigt för att på ett säkert sätt återta objekten i ett cykliskt isolat, men dess existens gör det lättare att designa typer som beter sig på ett vettigt sätt när objekt rensas.  Att rensa ett objekt kan nödvändigtvis lämna det i ett trasigt, delvis förstört tillstånd - det kan vara osäkert att anropa någon av det rensade objektets metoder eller komma åt något av dess attribut.  Med finalization kan endast finalized-objekt eventuellt interagera med clearade objekt; non-finalized-objekt garanteras att interagera med endast icke-clearade (men potentiellt finalized) objekt.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--lifecycle:s:d1b4c1bbbe682a1fcc7ccac74521f321:l:sv",
+    "status": "verified reviewed",
+    "previous": "Utan några referenscykler kan ett objekt helt enkelt förstöras när dess sista referens har tagits bort; stegen finalization och clearing är inte nödvändiga för att på ett säkert sätt återta oanvända objekt.  Det kan dock vara användbart att automatiskt anropa :c:member:`~PyTypeObject.tp_finalize` och :c:member:`~PyTypeObject.tp_clear` innan destruktion eftersom typdesign förenklas när alla objekt alltid upplever samma serie händelser oavsett om de deltog i en cyklisk isolat.  Python anropar för närvarande bara :c:member:`~PyTypeObject.tp_finalize` och :c:member:`~PyTypeObject.tp_clear` när det behövs för att förstöra ett cykliskt isolat; detta kan ändras i en framtida version.",
+    "new": "Utan några referenscykler kan ett objekt helt enkelt förstöras när dess sista referens har tagits bort; stegen finalization och clearing är inte nödvändiga för att på ett säkert sätt återta oanvända objekt.  Det kan dock vara användbart att automatiskt anropa :c:member:`~PyTypeObject.tp_finalize` och :c:member:`~PyTypeObject.tp_clear` innan destruktion eftersom typdesign förenklas när alla objekt alltid upplever samma serie händelser oavsett om de deltog i ett cykliskt isolat.  Python anropar för närvarande bara :c:member:`~PyTypeObject.tp_finalize` och :c:member:`~PyTypeObject.tp_clear` när det behövs för att förstöra ett cykliskt isolat; detta kan ändras i en framtida version.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:0e4c79fc9ed16899a99cb58f7d6d2e50:l:sv",
+    "status": "verified reviewed",
+    "previous": "Python rensar inte automatiskt ett objekt om det är nåbart, dvs. om det finns en referens till det och det inte är en medlem av en :term:`cyklisk isolat`.",
+    "new": "Python rensar inte automatiskt ett objekt om det är nåbart, dvs. om det finns en referens till det och det inte är en medlem av ett :term:`cykliskt isolat`.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:64dfb9c1225328728e5dac8389280ee4:l:sv",
+    "status": "verified reviewed",
+    "previous": "CPython rensar för närvarande bara automatiskt objekt när det behövs för att bryta referenscykler i en :term:`cyklisk isolat`, men framtida versioner kan rensa objekt regelbundet innan de förstörs.",
+    "new": "CPython rensar för närvarande bara automatiskt objekt när det behövs för att bryta referenscykler i ett :term:`cykliskt isolat`, men framtida versioner kan rensa objekt regelbundet innan de förstörs.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:5a5062618ca384fcb7a9b2ec0ffd2628:l:sv",
+    "status": "verified reviewed",
+    "previous": "Python kommer inte automatiskt att avsluta ett objekt om det är nåbart, dvs. det finns en referens till det och det är inte en medlem av en :term:`cyklisk isolat`.",
+    "new": "Python kommer inte automatiskt att avsluta ett objekt om det är nåbart, dvs. det finns en referens till det och det är inte en medlem av ett :term:`cykliskt isolat`.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:611917158a73ec5a75191f0393cb3574:l:sv",
+    "status": "verified reviewed",
+    "previous": "Python kommer inte automatiskt att slutföra två medlemmar av en :term:`cyklisk isolat` samtidigt.",
+    "new": "Python kommer inte automatiskt att slutföra två medlemmar av ett :term:`cykliskt isolat` samtidigt.",
+    "reviewed": true
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--typeobj:s:8ffde42941700917ac6f283bd53efaf7:l:sv",
+    "status": "verified reviewed",
+    "previous": "Python kommer automatiskt att slutföra varje medlem i en :term:`cyklisk isolat` innan den automatiskt rensar (se :c:member:`~PyTypeObject.tp_clear`) någon av dem.",
+    "new": "Python kommer automatiskt att slutföra varje medlem i ett :term:`cykliskt isolat` innan den automatiskt rensar (se :c:member:`~PyTypeObject.tp_clear`) någon av dem.",
+    "reviewed": true
+  }
+]
