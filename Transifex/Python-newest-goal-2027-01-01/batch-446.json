@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:8cb3c256cc390d3f20bf99fbfe0ba083:l:sv",
+    "source": "The main motivation for descriptors is to provide a hook allowing objects stored in class variables to control what happens during attribute lookup.",
+    "previous": "Huvudmotivet för deskriptorer är att tillhandahålla en hook som gör det möjligt för objekt som lagras i klassvariabler att styra vad som händer under attributuppslagningen.",
+    "proposal": "Huvudsyftet med deskriptorer är att ge objekt som lagras i klassvariabler möjlighet att styra vad som händer vid attributuppslagning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:8d34e4fcee646f73b0705d14ee1f46df:l:sv",
+    "source": "Traditionally, the calling class controls what happens during lookup. Descriptors invert that relationship and allow the data being looked-up to have a say in the matter.",
+    "previous": "Traditionellt sett kontrollerar den anropande klassen vad som händer under uppslagningen. Deskriptorer vänder på det förhållandet och låter de data som söks upp ha ett ord med i laget.",
+    "proposal": "Traditionellt styr den anropande klassen vad som händer vid uppslagningen. Deskriptorer vänder på förhållandet och låter de data som söks upp påverka vad som sker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:200c0cfcca0c4c7587c1d4afeb6fb377:l:sv",
+    "source": "Complete Practical Example",
+    "previous": "Komplett praktiskt exempel",
+    "proposal": "Komplett praktiskt exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:112017084819f5023b09526344c66bcd:l:sv",
+    "source": "In this example, we create a practical and powerful tool for locating notoriously hard to find data corruption bugs.",
+    "previous": "I det här exemplet skapar vi ett praktiskt och kraftfullt verktyg för att lokalisera fel som är svåra att hitta när det gäller datakorruption.",
+    "proposal": "I det här exemplet skapar vi ett praktiskt och kraftfullt verktyg för att hitta de svårupptäckta fel som orsakar datakorruption.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:f0da1729acb867927bfd9fed43b9878c:l:sv",
+    "source": "Validator class",
+    "previous": "Klass för validerare",
+    "proposal": "Validerarklass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c198e35a2dc5b13678c980d2159163cf:l:sv",
+    "source": "A validator is a descriptor for managed attribute access.  Prior to storing any data, it verifies that the new value meets various type and range restrictions.  If those restrictions aren't met, it raises an exception to prevent data corruption at its source.",
+    "previous": "En validator är en deskriptor för hanterad attributåtkomst.  Innan data lagras verifieras att det nya värdet uppfyller olika typ- och intervallrestriktioner.  Om dessa begränsningar inte uppfylls, skapar den ett undantag för att förhindra att data korrumperas vid källan.",
+    "proposal": "En validator är en deskriptor för hanterad attributåtkomst.  Innan data lagras verifieras att det nya värdet uppfyller olika typ- och intervallrestriktioner.  Om dessa begränsningar inte uppfylls, skapar den ett undantag för att förhindra att data korrumperas vid källan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:bff2310286e673f46dbee8f05a572537:l:sv",
+    "source": "This :class:`!Validator` class is both an :term:`abstract base class` and a managed attribute descriptor:",
+    "previous": "Denna :class:`!Validator`\\-klass är både en :term:`abstract base class` och en hanterad attributbeskrivare:",
+    "proposal": "Klassen :class:`!Validator` är både en :term:`abstrakt basklass <abstract base class>` och en deskriptor för hanterade attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:4802bfea5818cc2701360c47a638cf21:l:sv",
+    "source": "from abc import ABC, abstractmethod\n\nclass Validator(ABC):\n\n    def __set_name__(self, owner, name):\n        self.private_name = '_' + name\n\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.private_name)\n\n    def __set__(self, obj, value):\n        self.validate(value)\n        setattr(obj, self.private_name, value)\n\n    @abstractmethod\n    def validate(self, value):\n        pass",
+    "previous": "from abc import ABC, abstractmethod\n\nclass Validator(ABC):\n\n    def __set_name__(self, owner, name):\n        self.private_name = '_' + name\n\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.private_name)\n\n    def __set__(self, obj, value):\n        self.validate(value)\n        setattr(obj, self.private_name, value)\n\n    @abstractmethod\n    def validate(self, value):\n        pass",
+    "proposal": "from abc import ABC, abstractmethod\n\nclass Validator(ABC):\n\n    def __set_name__(self, owner, name):\n        self.private_name = '_' + name\n\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.private_name)\n\n    def __set__(self, obj, value):\n        self.validate(value)\n        setattr(obj, self.private_name, value)\n\n    @abstractmethod\n    def validate(self, value):\n        pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:15b26b10afab4468fb4385837da8a32d:l:sv",
+    "source": "Custom validators need to inherit from :class:`!Validator` and must supply a :meth:`!validate` method to test various restrictions as needed.",
+    "previous": "Egna validerare måste ärva från :class:`!Validator` och måste tillhandahålla en :meth:`!validate`\\-metod för att testa olika begränsningar efter behov.",
+    "proposal": "Egna validerare måste ärva från :class:`!Validator` och tillhandahålla en metod :meth:`!validate` som testar de begränsningar som behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:de87296774763dc10d632e9a8a9c5a62:l:sv",
+    "source": "Custom validators",
+    "previous": "Anpassade validerare",
+    "proposal": "Anpassade validerare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:f00adb1726328bf363a872d4da55a154:l:sv",
+    "source": "Here are three practical data validation utilities:",
+    "previous": "Här är tre praktiska verktyg för validering av data:",
+    "proposal": "Här är tre praktiska verktyg för validering av data:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:87799cda1cebbc08e4a8a0d29f0e1164:l:sv",
+    "source": ":class:`!OneOf` verifies that a value is one of a restricted set of options.",
+    "previous": ":class:`!OneOf` verifierar att ett värde är ett av en begränsad uppsättning alternativ.",
+    "proposal": ":class:`!OneOf` verifierar att ett värde är ett av en begränsad uppsättning alternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:2ef425249ac9bc9eaaab1a1d50afdf96:l:sv",
+    "source": ":class:`!Number` verifies that a value is either an :class:`int` or :class:`float`.  Optionally, it verifies that a value is between a given minimum or maximum.",
+    "previous": ":class:`!Number` verifierar att ett värde är antingen en :class:`int` eller en :class:`float`.  Eventuellt verifierar den att ett värde ligger mellan ett givet minimum eller maximum.",
+    "proposal": ":class:`!Number` kontrollerar att ett värde är antingen en :class:`int` eller en :class:`float`. Den kan också kontrollera att värdet ligger inom angivna gränser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:473a8ecabe6f8177354c38edb8e94a36:l:sv",
+    "source": ":class:`!String` verifies that a value is a :class:`str`.  Optionally, it validates a given minimum or maximum length.  It can validate a user-defined `predicate <https://en.wikipedia.org/wiki/Predicate_(mathematical_logic)>`_ as well.",
+    "previous": ":class:`!String` verifierar att ett värde är en :class:`str`.  Eventuellt validerar den en given minsta eller största längd.  Den kan även validera ett användardefinierat `predikat <https://en.wikipedia.org/wiki/Predicate_(mathematical_logic)>`_.",
+    "proposal": ":class:`!String` verifierar att ett värde är en :class:`str`.  Eventuellt validerar den en given minsta eller största längd.  Den kan även validera ett användardefinierat `predikat <https://en.wikipedia.org/wiki/Predicate_(mathematical_logic)>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e5b85c29ae11e54c01b898257a1d55bc:l:sv",
+    "source": "Practical application",
+    "previous": "Praktisk tillämpning",
+    "proposal": "Praktisk tillämpning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:8946670089ab224b004b86df993735b4:l:sv",
+    "source": "Here's how the data validators can be used in a real class:",
+    "previous": "Så här kan datavaliderarna användas i en riktig klass:",
+    "proposal": "Så här kan datavaliderarna användas i en verklig klass:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0dab9e047f762eefd1a67b5ccf82c2bf:l:sv",
+    "source": "class Component:\n\n    name = String(minsize=3, maxsize=10, predicate=str.isupper)\n    kind = OneOf('wood', 'metal', 'plastic')\n    quantity = Number(minvalue=0)\n\n    def __init__(self, name, kind, quantity):\n        self.name = name\n        self.kind = kind\n        self.quantity = quantity",
+    "previous": "class Component:\n\n    name = String(minsize=3, maxsize=10, predicate=str.isupper)\n    kind = OneOf('wood', 'metal', 'plastic')\n    quantity = Number(minvalue=0)\n\n    def __init__(self, name, kind, quantity):\n        self.name = name\n        self.kind = kind\n        self.quantity = quantity",
+    "proposal": "class Component:\n\n    name = String(minsize=3, maxsize=10, predicate=str.isupper)\n    kind = OneOf('wood', 'metal', 'plastic')\n    quantity = Number(minvalue=0)\n\n    def __init__(self, name, kind, quantity):\n        self.name = name\n        self.kind = kind\n        self.quantity = quantity",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:91a11e3ec9eab39f1a5e9ade9dd63d26:l:sv",
+    "source": "The descriptors prevent invalid instances from being created:",
+    "previous": "Deskriptorerna förhindrar att ogiltiga instanser skapas:",
+    "proposal": "Deskriptorerna förhindrar att ogiltiga instanser skapas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:973a911a46e65d04fa9911a7e3c9059d:l:sv",
+    "source": "Technical Tutorial",
+    "previous": "Teknisk handledning",
+    "proposal": "Teknisk handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:247953a44c44cf4b297dc69632ac5a0a:l:sv",
+    "source": "What follows is a more technical tutorial for the mechanics and details of how descriptors work.",
+    "previous": "Det som följer är en mer teknisk handledning för mekaniken och detaljerna i hur deskriptorer fungerar.",
+    "proposal": "Här följer en mer teknisk handledning om mekanismerna och detaljerna bakom deskriptorer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

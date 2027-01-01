@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:70c9b7a975d61ac5f9b782b79d822692:l:sv",
+    "source": "Invocation from an instance",
+    "previous": "Anrop från en instans",
+    "proposal": "Sammanfattning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:459b8c58ff0eaa808c428238b04aaeec:l:sv",
+    "source": "Instance lookup scans through a chain of namespaces giving data descriptors the highest priority, followed by instance variables, then non-data descriptors, then class variables, and lastly :meth:`~object.__getattr__` if it is provided.",
+    "previous": "Instance lookup skannar genom en kedja av namnrymder med högsta prioritet för datadeskriptorer, följt av instansvariabler, sedan icke-datadeskriptorer, sedan klassvariabler och slutligen :meth:`~object.__getattr__` om den tillhandahålls.",
+    "proposal": "Definierar deskriptorer, sammanfattar protokollet och visar hur deskriptorer anropas. Ger ett exempel på hur objektrelationsmappningar fungerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:108dcba6e12c5bc0347a40a3f3965d09:l:sv",
+    "source": "If a descriptor is found for ``a.x``, then it is invoked with: ``desc.__get__(a, type(a))``.",
+    "previous": "Om en deskriptor hittas för ``a.x``, så anropas den med: ``desc.__get__(a, type(a))``.",
+    "proposal": "Om en deskriptor hittas för ``a.x``, så anropas den med: ``desc.__get__(a, type(a))``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c2ee64aba084bdde6e55e8e3c00cd183:l:sv",
+    "source": "The logic for a dotted lookup is in :meth:`object.__getattribute__`.  Here is a pure Python equivalent:",
+    "previous": "Logiken för en prickad uppslagning finns i :meth:`object.__getattribute__`.  Här är en ren Python-motsvarighet:",
+    "proposal": "Logiken för en prickad uppslagning finns i :meth:`object.__getattribute__`.  Här är en ren Python-motsvarighet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:bf4446765046f98568a268fd0d68402b:l:sv",
+    "source": "Note, there is no :meth:`~object.__getattr__` hook in the :meth:`~object.__getattribute__` code.  That is why calling :meth:`~object.__getattribute__` directly or with ``super().__getattribute__`` will bypass :meth:`~object.__getattr__` entirely.",
+    "previous": "Observera att det inte finns någon :meth:`~object.__getattr__`\\-hook i :meth:`~object.__getattribute__`\\-koden.  Därför kommer anrop av :meth:`~object.__getattribute__` direkt eller med ``super().__getattribute__`` att kringgå :meth:`~object.__getattr__` helt och hållet.",
+    "proposal": "I allmänhet är en deskriptor ett attributvärde som har en av metoderna i deskriptorprotokollet. Metoderna är :meth:`~object.__get__`, :meth:`~object.__set__` och :meth:`~object.__delete__`. Om någon av dem är definierad för ett attribut kallas det en :term:`deskriptor <descriptor>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c7a71421afba0f84ab2f098f007799b2:l:sv",
+    "source": "Instead, it is the dot operator and the :func:`getattr` function that are responsible for invoking :meth:`~object.__getattr__` whenever :meth:`~object.__getattribute__` raises an :exc:`AttributeError`.  Their logic is encapsulated in a helper function:",
+    "previous": "Istället är det punktoperatorn och funktionen :func:`getattr` som ansvarar för att anropa :meth:`~object.__getattr__` närhelst :meth:`~object.__getattribute__` ger upphov till ett :exc:`AttributeError`.  Deras logik är inkapslad i en hjälpfunktion:",
+    "proposal": "Istället är det punktoperatorn och funktionen :func:`getattr` som ansvarar för att anropa :meth:`~object.__getattr__` närhelst :meth:`~object.__getattribute__` ger upphov till ett :exc:`AttributeError`.  Deras logik är inkapslad i en hjälpfunktion:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:f374f7b22a8b81c6a5ed9dfcdbfab715:l:sv",
+    "source": "def getattr_hook(obj, name):\n    \"Emulate slot_tp_getattr_hook() in Objects/typeobject.c\"\n    try:\n        return obj.__getattribute__(name)\n    except AttributeError:\n        if not hasattr(type(obj), '__getattr__'):\n            raise\n    return type(obj).__getattr__(obj, name)             # __getattr__",
+    "previous": "def getattr_hook(obj, name):\n    \"Emulate slot_tp_getattr_hook() in Objects/typeobject.c\"\n    try:\n        return obj.__getattribute__(name)\n    except AttributeError:\n        if not hasattr(type(obj), '__getattr__'):\n            raise\n    return type(obj).__getattr__(obj, name)             # __getattr__",
+    "proposal": "Deskriptorer är ett kraftfullt protokoll för allmänna ändamål. De ligger till grund för egenskaper, metoder, statiska metoder, klassmetoder och :func:`super`. De används i hela Python. Deskriptorer förenklar den underliggande C-koden och erbjuder en flexibel uppsättning nya verktyg för vanliga Python-program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:03f6abc48607dba23bd28fd4ebf0339b:l:sv",
+    "source": "Invocation from a class",
+    "previous": "Anrop från en klass",
+    "proposal": "Anrop från en klass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:91720f9626e5264272e28fc8f2d9bdff:l:sv",
+    "source": "The logic for a dotted lookup such as ``A.x`` is in :meth:`!type.__getattribute__`.  The steps are similar to those for :meth:`!object.__getattribute__` but the instance dictionary lookup is replaced by a search through the class's :term:`method resolution order`.",
+    "previous": "Logiken för en prickad uppslagning som ``A.x`` finns i :meth:`!type.__getattribute__`.  Stegen liknar dem för :meth:`!object.__getattribute__` men uppslagningen i instansordboken ersätts av en sökning genom klassens :term:`method resolution order`.",
+    "proposal": "Logiken för en prickad uppslagning som ``A.x`` finns i :meth:`!type.__getattribute__`.  Stegen liknar dem för :meth:`!object.__getattribute__` men uppslagningen i instansordboken ersätts av en sökning genom klassens :term:`method resolution order`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:05e596bfec82c16ac3746259a23d44a6:l:sv",
+    "source": "If a descriptor is found, it is invoked with ``desc.__get__(None, A)``.",
+    "previous": "Om en descriptor hittas anropas den med ``desc.__get__(None, A)``.",
+    "proposal": "If a descriptor is found, it is invoked with ``desc.__get__(None, A)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0a8f2740146c53c52d0d3c1401c994c5:l:sv",
+    "source": "The full C implementation can be found in :c:func:`!type_getattro` and :c:func:`!_PyType_Lookup` in :source:`Objects/typeobject.c`.",
+    "previous": "Den fullständiga C-implementeringen finns i :c:func:`!type_getattro` och :c:func:`!_PyType_Lookup` i :source:`Objects/typeobject.c`.",
+    "proposal": "Den fullständiga C-implementeringen finns i :c:func:`!type_getattro` och :c:func:`!_PyType_Lookup` i :source:`Objects/typeobject.c`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:810a965be09afef8ea6dd62ea3b93d6a:l:sv",
+    "source": "Invocation from super",
+    "previous": "Anrop från super",
+    "proposal": "Anrop från super",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:67b3841f97cae923d71748dcdfbf1884:l:sv",
+    "source": "The logic for super's dotted lookup is in the :meth:`~object.__getattribute__` method for object returned by :func:`super`.",
+    "previous": "Logiken för Supers prickade uppslagning finns i metoden :meth:`~object.__getattribute__` för objekt som returneras av :func:`super`.",
+    "proposal": "Om ett objekt definierar :meth:`~object.__set__` eller :meth:`~object.__delete__` betraktas det som en datadeskriptor. Deskriptorer som bara definierar :meth:`~object.__get__` kallas icke-datadeskriptorer. De används ofta för metoder men kan också användas på andra sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:428f532d44629c352c975a5d3e5a9809:l:sv",
+    "source": "A dotted lookup such as ``super(A, obj).m`` searches ``obj.__class__.__mro__`` for the base class ``B`` immediately following ``A`` and then returns ``B.__dict__['m'].__get__(obj, A)``.  If not a descriptor, ``m`` is returned unchanged.",
+    "previous": "En prickad uppslagning som ``super(A, obj).m`` söker i ``obj.__class__.__mro__`` efter basklassen ``B`` omedelbart efter ``A`` och returnerar sedan ``B.__dict__['m'].__get__(obj, A)``.  Om det inte är en deskriptor returneras ``m`` oförändrad.",
+    "proposal": "Skillnaden mellan datadeskriptorer och icke-datadeskriptorer gäller deras företräde framför poster i en instans ordbok. Om instansens ordbok har en post med samma namn som en datadeskriptor har datadeskriptorn företräde. Om posten har samma namn som en icke-datadeskriptor har ordboksposten företräde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:4ac660d4b31324b19b304d6d0274787f:l:sv",
+    "source": "The full C implementation can be found in :c:func:`!super_getattro` in :source:`Objects/typeobject.c`.  A pure Python equivalent can be found in `Guido's Tutorial <https://www.python.org/download/releases/2.2.3/descrintro/#cooperation>`_.",
+    "previous": "Den fullständiga C-implementeringen finns i :c:func:`!super_getattro` i :source:`Objects/typeobject.c`.  En ren Python-ekvivalent finns i `Guido's Tutorial <https://www.python.org/download/releases/2.2.3/descrintro/#cooperation>`_.",
+    "proposal": "Den fullständiga C-implementeringen finns i :c:func:`!super_getattro` i :source:`Objects/typeobject.c`.  En ren Python-ekvivalent finns i `Guido's Tutorial <https://www.python.org/download/releases/2.2.3/descrintro/#cooperation>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c7cbebd8755899c188cf56bf31747b98:l:sv",
+    "source": "Summary of invocation logic",
+    "previous": "Sammanfattning av anropslogiken",
+    "proposal": "Översikt över hur deskriptorer anropas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e1ce0feb8e3dedfcb9d1c47ba8252a92:l:sv",
+    "source": "The mechanism for descriptors is embedded in the :meth:`~object.__getattribute__` methods for :class:`object`, :class:`type`, and :func:`super`.",
+    "previous": "Mekanismen för deskriptorer är inbäddad i metoderna :meth:`~object.__getattribute__` för :class:`object`, :class:`type` och :func:`super`.",
+    "proposal": "Mekanismen för deskriptorer är inbäddad i metoderna :meth:`~object.__getattribute__` för :class:`object`, :class:`type` och :func:`super`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:af03f1c14fadf5e125628230b1411e74:l:sv",
+    "source": "The important points to remember are:",
+    "previous": "De viktiga punkterna att komma ihåg är:",
+    "proposal": "De viktiga punkterna att komma ihåg är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:aa8cf21bc8667f3c3e08f07860dc985b:l:sv",
+    "source": "Descriptors are invoked by the :meth:`~object.__getattribute__` method.",
+    "previous": "Deskriptorer anropas med metoden :meth:`~object.__getattribute__`.",
+    "proposal": "Uttrycket ``obj.x`` söker efter attributet ``x`` i kedjan av namnrymder för ``obj``. Om sökningen hittar en deskriptor utanför instansens :attr:`~object.__dict__` anropas dess metod :meth:`~object.__get__` enligt prioritetsreglerna nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:56f2403f0db91fcd58bbe3c7858ffc94:l:sv",
+    "source": "Classes inherit this machinery from :class:`object`, :class:`type`, or :func:`super`.",
+    "previous": "Klasser ärver detta maskineri från :class:`object`, :class:`type` eller :func:`super`.",
+    "proposal": "Hur anropet går till beror på om ``obj`` är ett objekt, en klass eller en instans av super.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

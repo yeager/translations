@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:6a46df679a0cf8469765a5b2b22bcc43:l:sv",
+    "source": "Managed attributes",
+    "previous": "Hanterade attribut",
+    "proposal": "Hanterade attribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:fd9906b165051b8c4e5cdb8f59b92619:l:sv",
+    "source": "A popular use for descriptors is managing access to instance data.  The descriptor is assigned to a public attribute in the class dictionary while the actual data is stored as a private attribute in the instance dictionary.  The descriptor's :meth:`~object.__get__` and :meth:`~object.__set__` methods are triggered when the public attribute is accessed.",
+    "previous": "Ett populärt användningsområde för deskriptorer är att hantera åtkomst till instansdata.  Deskriptorn tilldelas ett offentligt attribut i klassordlistan medan de faktiska uppgifterna lagras som ett privat attribut i instansordlistan.  Deskriptorns metoder :meth:`~object.__get__` och :meth:`~object.__set__` utlöses när det publika attributet används.",
+    "proposal": "Ett populärt användningsområde för deskriptorer är att hantera åtkomst till instansdata.  Deskriptorn tilldelas ett offentligt attribut i klassordlistan medan de faktiska uppgifterna lagras som ett privat attribut i instansordlistan.  Deskriptorns metoder :meth:`~object.__get__` och :meth:`~object.__set__` utlöses när det publika attributet används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:178ab8cccf228fa989b60adf1db8f9e9:l:sv",
+    "source": "In the following example, *age* is the public attribute and *_age* is the private attribute.  When the public attribute is accessed, the descriptor logs the lookup or update:",
+    "previous": "I följande exempel är *age* det publika attributet och *_age* det privata attributet.  När det publika attributet används loggar deskriptorn sökningen eller uppdateringen:",
+    "proposal": "I följande exempel är *age* det publika attributet och *_age* det privata attributet.  När det publika attributet används loggar deskriptorn sökningen eller uppdateringen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:f8082fd2465b4661cd13af000cd30cfc:l:sv",
+    "source": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass LoggedAgeAccess:\n\n    def __get__(self, obj, objtype=None):\n        value = obj._age\n        logging.info('Accessing %r giving %r', 'age', value)\n        return value\n\n    def __set__(self, obj, value):\n        logging.info('Updating %r to %r', 'age', value)\n        obj._age = value\n\nclass Person:\n\n    age = LoggedAgeAccess()             # Descriptor instance\n\n    def __init__(self, name, age):\n        self.name = name                # Regular instance attribute\n        self.age = age                  # Calls __set__()\n\n    def birthday(self):\n        self.age += 1                   # Calls both __get__() and __set__()",
+    "previous": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass LoggedAgeAccess:\n\n    def __get__(self, obj, objtype=None):\n        value = obj._age\n        logging.info('Accessing %r giving %r', 'age', value)\n        return value\n\n    def __set__(self, obj, value):\n        logging.info('Updating %r to %r', 'age', value)\n        obj._age = value\n\nclass Person:\n\n    age = LoggedAgeAccess()             # Descriptor instance\n\n    def __init__(self, name, age):\n        self.name = name                # Regular instance attribute\n        self.age = age                  # Calls __set__()\n\n    def birthday(self):\n        self.age += 1                   # Calls both __get__() and __set__()",
+    "proposal": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass LoggedAgeAccess:\n\n    def __get__(self, obj, objtype=None):\n        value = obj._age\n        logging.info('Accessing %r giving %r', 'age', value)\n        return value\n\n    def __set__(self, obj, value):\n        logging.info('Updating %r to %r', 'age', value)\n        obj._age = value\n\nclass Person:\n\n    age = LoggedAgeAccess()             # Descriptor instance\n\n    def __init__(self, name, age):\n        self.name = name                # Regular instance attribute\n        self.age = age                  # Calls __set__()\n\n    def birthday(self):\n        self.age += 1                   # Calls both __get__() and __set__()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d83980fb24c2269149296b34a011611e:l:sv",
+    "source": "An interactive session shows that all access to the managed attribute *age* is logged, but that the regular attribute *name* is not logged:",
+    "previous": "En interaktiv session visar att all åtkomst till det hanterade attributet *age* loggas, men att det vanliga attributet *name* inte loggas:",
+    "proposal": "En interaktiv session visar att all åtkomst till det hanterade attributet *age* loggas, men att det vanliga attributet *name* inte loggas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e4c5feed9982272be99466484c5ce5c6:l:sv",
+    "source": ">>> mary = Person('Mary M', 30)         # The initial age update is logged\nINFO:root:Updating 'age' to 30\n>>> dave = Person('David D', 40)\nINFO:root:Updating 'age' to 40\n\n>>> vars(mary)                          # The actual data is in a private attribute\n{'name': 'Mary M', '_age': 30}\n>>> vars(dave)\n{'name': 'David D', '_age': 40}\n\n>>> mary.age                            # Access the data and log the lookup\nINFO:root:Accessing 'age' giving 30\n30\n>>> mary.birthday()                     # Updates are logged as well\nINFO:root:Accessing 'age' giving 30\nINFO:root:Updating 'age' to 31\n\n>>> dave.name                           # Regular attribute lookup isn't logged\n'David D'\n>>> dave.age                            # Only the managed attribute is logged\nINFO:root:Accessing 'age' giving 40\n40",
+    "previous": ">>> mary = Person('Mary M', 30)         # The initial age update is logged\nINFO:root:Updating 'age' to 30\n>>> dave = Person('David D', 40)\nINFO:root:Updating 'age' to 40\n\n>>> vars(mary)                          # The actual data is in a private attribute\n{'name': 'Mary M', '_age': 30}\n>>> vars(dave)\n{'name': 'David D', '_age': 40}\n\n>>> mary.age                            # Access the data and log the lookup\nINFO:root:Accessing 'age' giving 30\n30\n>>> mary.birthday()                     # Updates are logged as well\nINFO:root:Accessing 'age' giving 30\nINFO:root:Updating 'age' to 31\n\n>>> dave.name                           # Regular attribute lookup isn't logged\n'David D'\n>>> dave.age                            # Only the managed attribute is logged\nINFO:root:Accessing 'age' giving 40\n40",
+    "proposal": ">>> mary = Person('Mary M', 30)         # The initial age update is logged\nINFO:root:Updating 'age' to 30\n>>> dave = Person('David D', 40)\nINFO:root:Updating 'age' to 40\n\n>>> vars(mary)                          # The actual data is in a private attribute\n{'name': 'Mary M', '_age': 30}\n>>> vars(dave)\n{'name': 'David D', '_age': 40}\n\n>>> mary.age                            # Access the data and log the lookup\nINFO:root:Accessing 'age' giving 30\n30\n>>> mary.birthday()                     # Updates are logged as well\nINFO:root:Accessing 'age' giving 30\nINFO:root:Updating 'age' to 31\n\n>>> dave.name                           # Regular attribute lookup isn't logged\n'David D'\n>>> dave.age                            # Only the managed attribute is logged\nINFO:root:Accessing 'age' giving 40\n40",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:03c3c1df0ceac285967ffe96ea3ea123:l:sv",
+    "source": "One major issue with this example is that the private name *_age* is hardwired in the *LoggedAgeAccess* class.  That means that each instance can only have one logged attribute and that its name is unchangeable.  In the next example, we'll fix that problem.",
+    "previous": "Ett stort problem med detta exempel är att det privata namnet *_age* är fastkopplat i klassen *LoggedAgeAccess*.  Det innebär att varje instans bara kan ha ett loggat attribut och att dess namn är oföränderligt.  I nästa exempel ska vi åtgärda det problemet.",
+    "proposal": "Ett stort problem med detta exempel är att det privata namnet *_age* är fastkopplat i klassen *LoggedAgeAccess*.  Det innebär att varje instans bara kan ha ett loggat attribut och att dess namn är oföränderligt.  I nästa exempel ska vi åtgärda det problemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:7625a0798b5c1162ba1dbb01eb1bcf47:l:sv",
+    "source": "Customized names",
+    "previous": "Anpassade namn",
+    "proposal": "Anpassade namn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:b5e5740beb9c00045f1368445c29d85e:l:sv",
+    "source": "When a class uses descriptors, it can inform each descriptor about which variable name was used.",
+    "previous": "När en klass använder descriptors kan den informera varje descriptor om vilket variabelnamn som användes.",
+    "proposal": "När en klass använder deskriptorer kan den informera varje deskriptor om vilket variabelnamn som användes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0bc036dd3998f718d8875e536e6860b2:l:sv",
+    "source": "In this example, the :class:`!Person` class has two descriptor instances, *name* and *age*.  When the :class:`!Person` class is defined, it makes a callback to :meth:`~object.__set_name__` in *LoggedAccess* so that the field names can be recorded, giving each descriptor its own *public_name* and *private_name*:",
+    "previous": "I det här exemplet har klassen :class:`!Person` två deskriptorinstanser, *name* och *age*.  När klassen :class:`!Person` definieras gör den ett anrop till :meth:`~object.__set_name__` i *LoggedAccess* så att fältnamnen kan registreras och varje deskriptor får sina egna *public_name* och *private_name*:",
+    "proposal": "I det här exemplet har klassen :class:`!Person` två deskriptorinstanser, *name* och *age*.  När klassen :class:`!Person` definieras gör den ett anrop till :meth:`~object.__set_name__` i *LoggedAccess* så att fältnamnen kan registreras och varje deskriptor får sina egna *public_name* och *private_name*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c8487ae2ab7d181ffe5d32ae7855208f:l:sv",
+    "source": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass LoggedAccess:\n\n    def __set_name__(self, owner, name):\n        self.public_name = name\n        self.private_name = '_' + name\n\n    def __get__(self, obj, objtype=None):\n        value = getattr(obj, self.private_name)\n        logging.info('Accessing %r giving %r', self.public_name, value)\n        return value\n\n    def __set__(self, obj, value):\n        logging.info('Updating %r to %r', self.public_name, value)\n        setattr(obj, self.private_name, value)\n\nclass Person:\n\n    name = LoggedAccess()                # First descriptor instance\n    age = LoggedAccess()                 # Second descriptor instance\n\n    def __init__(self, name, age):\n        self.name = name                 # Calls the first descriptor\n        self.age = age                   # Calls the second descriptor\n\n    def birthday(self):\n        self.age += 1",
+    "previous": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass LoggedAccess:\n\n    def __set_name__(self, owner, name):\n        self.public_name = name\n        self.private_name = '_' + name\n\n    def __get__(self, obj, objtype=None):\n        value = getattr(obj, self.private_name)\n        logging.info('Accessing %r giving %r', self.public_name, value)\n        return value\n\n    def __set__(self, obj, value):\n        logging.info('Updating %r to %r', self.public_name, value)\n        setattr(obj, self.private_name, value)\n\nclass Person:\n\n    name = LoggedAccess()                # First descriptor instance\n    age = LoggedAccess()                 # Second descriptor instance\n\n    def __init__(self, name, age):\n        self.name = name                 # Calls the first descriptor\n        self.age = age                   # Calls the second descriptor\n\n    def birthday(self):\n        self.age += 1",
+    "proposal": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass LoggedAccess:\n\n    def __set_name__(self, owner, name):\n        self.public_name = name\n        self.private_name = '_' + name\n\n    def __get__(self, obj, objtype=None):\n        value = getattr(obj, self.private_name)\n        logging.info('Accessing %r giving %r', self.public_name, value)\n        return value\n\n    def __set__(self, obj, value):\n        logging.info('Updating %r to %r', self.public_name, value)\n        setattr(obj, self.private_name, value)\n\nclass Person:\n\n    name = LoggedAccess()                # First descriptor instance\n    age = LoggedAccess()                 # Second descriptor instance\n\n    def __init__(self, name, age):\n        self.name = name                 # Calls the first descriptor\n        self.age = age                   # Calls the second descriptor\n\n    def birthday(self):\n        self.age += 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:ad031a69136b2b916e220ae6aaa72b4c:l:sv",
+    "source": "An interactive session shows that the :class:`!Person` class has called :meth:`~object.__set_name__` so that the field names would be recorded.  Here we call :func:`vars` to look up the descriptor without triggering it:",
+    "previous": "En interaktiv session visar att klassen :class:`!Person` har anropat :meth:`~object.__set_name__` så att fältnamnen skulle registreras.  Här anropar vi :func:`vars` för att leta upp deskriptorn utan att trigga den:",
+    "proposal": "En interaktiv session visar att klassen :class:`!Person` har anropat :meth:`~object.__set_name__` så att fältnamnen skulle registreras.  Här anropar vi :func:`vars` för att leta upp deskriptorn utan att trigga den:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:969f8c27fe709ace93cad9b74d3c2d31:l:sv",
+    "source": "The new class now logs access to both *name* and *age*:",
+    "previous": "Den nya klassen loggar nu åtkomst till både *namn* och *ålder*:",
+    "proposal": "Den nya klassen loggar nu åtkomst till både *name* och *age*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c91fca0b917acf5499ee09cfef2bb88f:l:sv",
+    "source": ">>> pete = Person('Peter P', 10)\nINFO:root:Updating 'name' to 'Peter P'\nINFO:root:Updating 'age' to 10\n>>> kate = Person('Catherine C', 20)\nINFO:root:Updating 'name' to 'Catherine C'\nINFO:root:Updating 'age' to 20",
+    "previous": ">>> pete = Person('Peter P', 10)\nINFO:root:Updating 'name' to 'Peter P'\nINFO:root:Updating 'age' to 10\n>>> kate = Person('Catherine C', 20)\nINFO:root:Updating 'name' to 'Catherine C'\nINFO:root:Updating 'age' to 20",
+    "proposal": ">>> pete = Person('Peter P', 10)\nINFO:root:Updating 'name' to 'Peter P'\nINFO:root:Updating 'age' to 10\n>>> kate = Person('Catherine C', 20)\nINFO:root:Updating 'name' to 'Catherine C'\nINFO:root:Updating 'age' to 20",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:43fe8fe8775826591230069e9034f48b:l:sv",
+    "source": "The two *Person* instances contain only the private names:",
+    "previous": "De två *Person*-instanserna innehåller endast de privata namnen:",
+    "proposal": "De två *Person*-instanserna innehåller endast de privata namnen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:9c147f28b3bf2715a939dbdbce4c1eda:l:sv",
+    "source": "Closing thoughts",
+    "previous": "Avslutande tankar",
+    "proposal": "Avslutande tankar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:919c0ecfa982fda5764d13def1770f72:l:sv",
+    "source": "A :term:`descriptor` is what we call any object that defines :meth:`~object.__get__`, :meth:`~object.__set__`, or :meth:`~object.__delete__`.",
+    "previous": "En :term:`descriptor` är vad vi kallar alla objekt som definierar :meth:`~object.__get__`, :meth:`~object.__set__` eller :meth:`~object.__delete__`.",
+    "proposal": "En :term:`deskriptor <descriptor>` är ett objekt som definierar :meth:`~object.__get__`, :meth:`~object.__set__` eller :meth:`~object.__delete__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e55a85b91523b2c2c59e6bd30d15ff18:l:sv",
+    "source": "Optionally, descriptors can have a :meth:`~object.__set_name__` method.  This is only used in cases where a descriptor needs to know either the class where it was created or the name of class variable it was assigned to.  (This method, if present, is called even if the class is not a descriptor.)",
+    "previous": "Eventuellt kan deskriptorer ha en :meth:`~object.__set_name__`\\-metod.  Denna används endast i de fall då en descriptor behöver veta antingen vilken klass den skapades i eller namnet på den klassvariabel som den tilldelades.  (Denna metod, om den finns, anropas även om klassen inte är en descriptor)",
+    "proposal": "Deskriptorer kan också ha en metod :meth:`~object.__set_name__`. Den används när en deskriptor behöver känna till antingen klassen där den skapades eller namnet på klassvariabeln som den tilldelades. Om metoden finns anropas den även om klassen inte är en deskriptor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:57cfdced4511df2880d0931eb9d0ee25:l:sv",
+    "source": "Descriptors get invoked by the dot operator during attribute lookup.  If a descriptor is accessed indirectly with ``vars(some_class)[descriptor_name]``, the descriptor instance is returned without invoking it.",
+    "previous": "Deskriptorer anropas av dot-operatorn under attributuppslagning.  Om en descriptor nås indirekt med ``vars(some_class)[descriptor_name]`` returneras descriptor-instansen utan att den anropas.",
+    "proposal": "Deskriptorer anropas av punktoperatorn vid attributuppslagning. Om du kommer åt en deskriptor indirekt med ``vars(some_class)[descriptor_name]`` returneras deskriptorinstansen utan att den anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:145b738ce4e9410f2a79587b652a5a52:l:sv",
+    "source": "Descriptors only work when used as class variables.  When put in instances, they have no effect.",
+    "previous": "Descriptors fungerar bara när de används som klassvariabler.  När de läggs in i instanser har de ingen effekt.",
+    "proposal": "Deskriptorer fungerar bara när de används som klassvariabler. Om de placeras i instanser har de ingen effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
