@@ -8,4 +8,4 @@ Batchfilerna innehåller källtext, tidigare måltext och förslag. De komprimer
 
 Kontrollerna kördes mot den ursprungliga ögonblicksbilden före omgångens ändringar. l10n-lint, svlang, Hunspell, formatkontroll med msgfmt, strukturella kontroller och uppslag i svensk översättningsminnesdatabas och FOSS-terminologi användes. Nyöversättningarna kontrollerades också separat. Resultaten i checks.json är signaler för fortsatt granskning. Hunspell räknar ordlinjer, inte felaktiga strängar. Term- och minnesträffar bekräftar inte betydelsen. Källkod och Sphinx-referenser kan ge falska larm.
 
-Efterkontroll till och med omgång 492 omfattar 3269 rader. Lint rapporterade 0 fel och 142 varningar. Se qa-492-filerna.
+Efterkontroll till och med omgång 495 omfattar 3389 rader. Lint rapporterade 0 fel och 150 varningar. Se qa-495-filerna.
