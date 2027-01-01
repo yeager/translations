@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:b5a294f672915d6c8ec9a4c7c1b78219:l:sv",
+    "source": "It can now be updated to::",
+    "previous": null,
+    "proposal": "Det kan nu uppdateras till::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:5fe8d00dd64dbd402151f92c9b1bc2dc:l:sv",
+    "source": "PyObject* create_string(const char *start, Py_ssize_t num_bytes)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(num_bytes);\n    if (writer == NULL) {\n        return NULL;\n    }\n    if (copy_bytes(PyBytesWriter_GetData(writer), start, num_bytes) < 0) {\n        PyBytesWriter_Discard(writer);\n        return NULL;\n    }\n    return PyBytesWriter_Finish(writer);\n}",
+    "previous": null,
+    "proposal": "PyObject* create_string(const char *start, Py_ssize_t num_bytes)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(num_bytes);\n    if (writer == NULL) {\n        return NULL;\n    }\n    if (copy_bytes(PyBytesWriter_GetData(writer), start, num_bytes) < 0) {\n        PyBytesWriter_Discard(writer);\n        return NULL;\n    }\n    return PyBytesWriter_Finish(writer);\n}",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:8440cdc0feb0fb31e6a33fd653867e65:l:sv",
+    "source": "Update ``_PyBytes_Resize()`` code",
+    "previous": null,
+    "proposal": "Uppdatera kod som använder ``_PyBytes_Resize()``",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:b7c8cb0a00f77ef53597555f4b78aeb3:l:sv",
+    "source": "Example of code using the soft deprecated ``_PyBytes_Resize()`` API::",
+    "previous": null,
+    "proposal": "Exempel på kod som använder det mjukt utfasade API:t ``_PyBytes_Resize()``::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:a8ce8c100452341dd20787634d536157:l:sv",
+    "source": "PyObject* create_string(Py_ssize_t size)\n{\n    PyObject *bytes = PyBytes_FromStringAndSize(NULL, size);\n    if (bytes == NULL) {\n        return NULL;\n    }\n    char *str = PyBytes_AS_STRING(bytes);\n\n    // ... write data into str ...\n\n    if (_PyBytes_Resize(&bytes, (str - PyBytes_AS_STRING(bytes)))) {\n        return NULL;\n    }\n    return bytes;\n}",
+    "previous": null,
+    "proposal": "PyObject* create_string(Py_ssize_t size)\n{\n    PyObject *bytes = PyBytes_FromStringAndSize(NULL, size);\n    if (bytes == NULL) {\n        return NULL;\n    }\n    char *str = PyBytes_AS_STRING(bytes);\n\n    // ... write data into str ...\n\n    if (_PyBytes_Resize(&bytes, (str - PyBytes_AS_STRING(bytes)))) {\n        return NULL;\n    }\n    return bytes;\n}",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:be64fc7238621877f6ba32eda548abf7:l:sv",
+    "source": "PyObject* create_string(Py_ssize_t size)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(size);\n    if (writer == NULL) {\n        return NULL;\n    }\n    char *str = PyBytesWriter_GetData(writer);\n\n    // ... write data into str ...\n\n    return PyBytesWriter_FinishWithPointer(writer, str);\n}",
+    "previous": null,
+    "proposal": "PyObject* create_string(Py_ssize_t size)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(size);\n    if (writer == NULL) {\n        return NULL;\n    }\n    char *str = PyBytesWriter_GetData(writer);\n\n    // ... write data into str ...\n\n    return PyBytesWriter_FinishWithPointer(writer, str);\n}",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--complex:s:66c7c4d9749c520e6067325a829d2a14:l:sv",
+    "source": "The complex number value, using the C :c:type:`Py_complex` representation.",
+    "previous": null,
+    "proposal": "Det komplexa talets värde i C-typen :c:type:`Py_complex`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--complex:s:47f8728f531abd1891f41732f4a3eb12:l:sv",
+    "source": "Use :c:func:`PyComplex_AsCComplex` and :c:func:`PyComplex_FromCComplex` to convert a Python complex number to/from the C :c:type:`Py_complex` representation.",
+    "previous": null,
+    "proposal": "Använd :c:func:`PyComplex_AsCComplex` och :c:func:`PyComplex_FromCComplex` för att konvertera ett komplext Python-tal till och från representationen :c:type:`Py_complex` i C.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--complex:s:0c14f7c7afa76c08b196f0b6092bd5a0:l:sv",
+    "source": "This C structure defines an export format for a Python complex number object.",
+    "previous": null,
+    "proposal": "Den här C-strukturen definierar ett exportformat för ett objekt med ett komplext Python-tal.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--complex:s:05a98e62b7c33366d930df89081f1515:l:sv",
+    "source": "The API also provides functions for working with complex numbers, using the :c:type:`Py_complex` representation.  Note that the functions which accept these structures as parameters and return them as results do so *by value* rather than dereferencing them through pointers.",
+    "previous": null,
+    "proposal": "API:t tillhandahåller också funktioner för komplexa tal som använder representationen :c:type:`Py_complex`. Observera att funktionerna som tar emot och returnerar dessa strukturer gör det *via värde* i stället för att dereferera pekare till dem.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--complex:s:1a091c1d9c879affd7e3f63a9449d890:l:sv",
+    "source": "Please note, that these functions are :term:`soft deprecated` since Python 3.15.  Avoid using this API in a new code to do complex arithmetic: either use the :ref:`Number Protocol <number>` API or use native complex types, like :c:expr:`double complex`.",
+    "previous": null,
+    "proposal": "Observera att dessa funktioner är :term:`mjukt utfasade <soft deprecated>` sedan Python 3.15. Undvik att använda detta API för komplex aritmetik i ny kod. Använd antingen API:t för :ref:`talprotokollet <number>` eller inbyggda komplexa typer som :c:expr:`double complex`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--complex:s:f4940a78cdf08bdd0ccd882a35859092:l:sv",
+    "source": "Return the absolute value of the complex number *num*.",
+    "previous": null,
+    "proposal": "Returnera absolutbeloppet för det komplexa talet *num*.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:6c26754f9ba185a6a4731ca95f16883f:l:sv",
+    "source": "When ``rv < 0``, the output conversion failed and ``str[size-1]`` is ``'\\0'`` in this case too, but the rest of *str* is undefined. The exact cause of the error depends on the underlying platform.",
+    "previous": null,
+    "proposal": "När ``rv < 0`` misslyckades utdatakonverteringen och även i detta fall är ``str[size-1]`` lika med ``'\\0'``, men resten av *str* är odefinierad. Den exakta orsaken till felet beror på den underliggande plattformen.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:96e22b314cacc68aa900af86cdc07fb9:l:sv",
+    "source": "If ``s`` represents a value that is too large to store in a float (for example, ``\"1e500\"`` is such a string on many platforms) then if ``overflow_exception`` is ``NULL`` return :c:macro:`!INFINITY` (with an appropriate sign) and don't set any exception.  Otherwise, ``overflow_exception`` must point to a Python exception object; raise that exception and return ``-1.0``.  In both cases, set ``*endptr`` to point to the first character after the converted value.",
+    "previous": null,
+    "proposal": "Om ``s`` representerar ett värde som är för stort för att lagras som ett flyttal (till exempel är ``\"1e500\"`` en sådan sträng på många plattformar) och ``overflow_exception`` är ``NULL``, returneras :c:macro:`!INFINITY` med lämpligt tecken utan att något undantag anges. Annars måste ``overflow_exception`` peka på ett Python-undantagsobjekt. Res då det undantaget och returnera ``-1.0``. I båda fallen sätts ``*endptr`` så att den pekar på det första tecknet efter det konverterade värdet.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--conversion:s:1e40ecc34461d6f14c06555932626125:l:sv",
+    "source": "*flags* can be zero or more of the following values or-ed together:",
+    "previous": null,
+    "proposal": "*flags* kan vara noll eller flera av följande värden kombinerade med bitvis eller:",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]

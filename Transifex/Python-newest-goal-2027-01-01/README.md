@@ -2,7 +2,7 @@
 
 Pågående granskning i Transifex  2027-01-01.
 
-Ögonblicksbilden omfattade 75 535 översatta strängar. En separat API-hämtning visade 15 285 strängar utan svensk text. I de arkiverade batcherna har 2 645 käll- och måltexter jämförts radvis och 4 552 tekniska referenser  kodexempel och notation kontrollerats för exakt överensstämmelse. Alla 7 197 har verifierats som granskade via API. Av dessa var 563 tidigare utan svensk text. Siffrorna använder mellanrum som tusentalsavgränsare. Fullständig granskning återstår.
+Ögonblicksbilden omfattade 75 535 översatta strängar. En separat API-hämtning visade 15 285 strängar utan svensk text. I de arkiverade batcherna har 2 817 käll- och måltexter jämförts radvis och 4 555 tekniska referenser  kodexempel och notation kontrollerats för exakt överensstämmelse. Alla 7 372 har verifierats som granskade via API. Av dessa var 578 tidigare utan svensk text. Siffrorna använder mellanrum som tusentalsavgränsare. Fullständig granskning återstår.
 
 Batchfilerna innehåller källtext, tidigare måltext och förslag. De komprimerade kvittenserna visar API-resultaten. De tre första tekniska referenserna verifierades först i en separat testkörning och återfinns som redan granskade i batch 003.
 
