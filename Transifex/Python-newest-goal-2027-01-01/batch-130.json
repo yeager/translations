@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:e91baefd4710eded837a351eb855b309:l:sv",
+    "source": "Constants:",
+    "previous": "Konstanter:",
+    "proposal": "Konstanter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:744884b0398a5751e210b7fb3340745e:l:sv",
+    "source": "The maximum number of dimensions the memory represents. Exporters MUST respect this limit, consumers of multi-dimensional buffers SHOULD be able to handle up to :c:macro:`!PyBUF_MAX_NDIM` dimensions. Currently set to 64.",
+    "previous": "Det maximala antalet dimensioner som minnet representerar. Exportörer MÅSTE respektera denna gräns, konsumenter av flerdimensionella buffertar BÖR kunna hantera upp till :c:macro:`!PyBUF_MAX_NDIM` dimensioner. För närvarande satt till 64.",
+    "proposal": "Det maximala antalet dimensioner som minnet representerar. Exportörer MÅSTE följa denna gräns, konsumenter av flerdimensionella buffertar BÖR kunna hantera upp till :c:macro:`!PyBUF_MAX_NDIM` dimensioner. För närvarande satt till 64.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:c51d9aeb036b6e22544da52c5025ed96:l:sv",
+    "source": "Buffer request types",
+    "previous": "Typer av buffertförfrågningar",
+    "proposal": "Typer av buffertförfrågningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:aae8630c15e817e79ed23cdd687d10b3:l:sv",
+    "source": "Buffers are usually obtained by sending a buffer request to an exporting object via :c:func:`PyObject_GetBuffer`. Since the complexity of the logical structure of the memory can vary drastically, the consumer uses the *flags* argument to specify the exact buffer type it can handle.",
+    "previous": "Buffertar erhålls vanligtvis genom att skicka en buffertförfrågan till ett exporterande objekt via :c:func:`PyObject_GetBuffer`. Eftersom komplexiteten i minnets logiska struktur kan variera drastiskt använder konsumenten argumentet *flags* för att ange den exakta bufferttyp som den kan hantera.",
+    "proposal": "Buffertar erhålls vanligtvis genom att skicka en buffertförfrågan till ett exporterande objekt via :c:func:`PyObject_GetBuffer`. Eftersom komplexiteten i minnets logiska struktur kan variera drastiskt använder konsumenten argumentet *flags* för att ange den exakta bufferttyp som den kan hantera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:3a16048998758d38bb3604157cfee560:l:sv",
+    "source": "All :c:type:`Py_buffer` fields are unambiguously defined by the request type.",
+    "previous": "Alla fält i :c:type:`Py_buffer` definieras otvetydigt av typen av begäran.",
+    "proposal": "Alla fält i :c:type:`Py_buffer` definieras otvetydigt av typen av begäran.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:574322120128f867ef956823ef532aa7:l:sv",
+    "source": "request-independent fields",
+    "previous": "fält oberoende av begäran",
+    "proposal": "fält oberoende av begäran",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:d78bcc536d809487e03572ebe6a5d807:l:sv",
+    "source": "The following fields are not influenced by *flags* and must always be filled in with the correct values: :c:member:`~Py_buffer.obj`, :c:member:`~Py_buffer.buf`, :c:member:`~Py_buffer.len`, :c:member:`~Py_buffer.itemsize`, :c:member:`~Py_buffer.ndim`.",
+    "previous": "Följande fält påverkas inte av *flags* och måste alltid fyllas i med korrekta värden: :c:member:`~Py_buffer.obj`, :c:member:`~Py_buffer.buf`, :c:member:`~Py_buffer.len`, :c:member:`~Py_buffer.itemsize`, :c:member:`~Py_buffer.ndim`.",
+    "proposal": "Följande fält påverkas inte av *flags* och måste alltid fyllas i med korrekta värden: :c:member:`~Py_buffer.obj`, :c:member:`~Py_buffer.buf`, :c:member:`~Py_buffer.len`, :c:member:`~Py_buffer.itemsize`, :c:member:`~Py_buffer.ndim`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:1554f3b9ae252e0613696dd3885676fa:l:sv",
+    "source": "readonly, format",
+    "previous": "skrivskyddad, format",
+    "proposal": "skrivskyddad, format",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:a7cb9cc784494f00417b5f990ec19d06:l:sv",
+    "source": "Controls the :c:member:`~Py_buffer.readonly` field. If set, the exporter MUST provide a writable buffer or else report failure. Otherwise, the exporter MAY provide either a read-only or writable buffer, but the choice MUST be consistent for all consumers. For example, :c:expr:`PyBUF_SIMPLE | PyBUF_WRITABLE` can be used to request a simple writable buffer.",
+    "previous": "Kontrollerar fältet :c:member:`~Py_buffer.readonly`. Om det är inställt MÅSTE exportören tillhandahålla en skrivbar buffert, annars rapporteras fel. I annat fall KAN exportören tillhandahålla antingen en skrivskyddad eller skrivbar buffert, men valet MÅSTE vara konsekvent för alla konsumenter. Till exempel kan :c:expr:`PyBUF_SIMPLE | PyBUF_WRITABLE` användas för att begära en enkel skrivbar buffert.",
+    "proposal": "Kontrollerar fältet :c:member:`~Py_buffer.readonly`. Om det är inställt MÅSTE exportören tillhandahålla en skrivbar buffert, annars rapporteras fel. I annat fall KAN exportören tillhandahålla antingen en skrivskyddad eller skrivbar buffert, men valet MÅSTE vara konsekvent för alla konsumenter. Till exempel kan :c:expr:`PyBUF_SIMPLE | PyBUF_WRITABLE` användas för att begära en enkel skrivbar buffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:083bb844796e74bff48ca937028b4ea0:l:sv",
+    "source": "This is an alias to :c:macro:`PyBUF_WRITABLE`.",
+    "previous": "Det här är ett alias för :c:macro:`PyBUF_WRITABLE`.",
+    "proposal": "Det här är ett alias för :c:macro:`PyBUF_WRITABLE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:af9337af2aa0ddf42878e72163b55462:l:sv",
+    "source": "Controls the :c:member:`~Py_buffer.format` field. If set, this field MUST be filled in correctly. Otherwise, this field MUST be ``NULL``.",
+    "previous": "Kontrollerar fältet :c:member:`~Py_buffer.format`. Om det är inställt MÅSTE fältet fyllas i korrekt. Annars MÅSTE detta fält vara ``NULL``.",
+    "proposal": "Kontrollerar fältet :c:member:`~Py_buffer.format`. Om det är inställt MÅSTE fältet fyllas i korrekt. Annars MÅSTE detta fält vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:754b61e3730cefe21d18273a432ed9c6:l:sv",
+    "source": ":c:macro:`PyBUF_WRITABLE` can be \\|'d to any of the flags in the next section. Since :c:macro:`PyBUF_SIMPLE` is defined as 0, :c:macro:`PyBUF_WRITABLE` can be used as a stand-alone flag to request a simple writable buffer.",
+    "previous": ":c:macro:`PyBUF_WRITABLE` kan kopplas till någon av flaggorna i nästa avsnitt. Eftersom :c:macro:`PyBUF_SIMPLE` är definierad som 0, kan :c:macro:`PyBUF_WRITABLE` användas som en fristående flagga för att begära en enkel skrivbar buffert.",
+    "proposal": ":c:macro:`PyBUF_WRITABLE` kan kombineras med bitvis eller med någon av flaggorna i nästa avsnitt. Eftersom :c:macro:`PyBUF_SIMPLE` är definierad som 0, kan :c:macro:`PyBUF_WRITABLE` användas som en fristående flagga för att begära en enkel skrivbar buffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:2406ef39b830159b4dce02a0db23fd77:l:sv",
+    "source": ":c:macro:`PyBUF_FORMAT` must be \\|'d to any of the flags except :c:macro:`PyBUF_SIMPLE`, because the latter already implies format ``B`` (unsigned bytes). :c:macro:`!PyBUF_FORMAT` cannot be used on its own.",
+    "previous": ":c:macro:`PyBUF_FORMAT` måste vara \\|'d till någon av flaggorna utom :c:macro:`PyBUF_SIMPLE`, eftersom den senare redan implicerar format ``B`` (osignerade byte). :c:macro:`!PyBUF_FORMAT` kan inte användas på egen hand.",
+    "proposal": ":c:macro:`PyBUF_FORMAT` måste kombineras med bitvis eller med någon av flaggorna utom :c:macro:`PyBUF_SIMPLE`, eftersom den senare redan anger format ``B`` (osignerade byte). :c:macro:`!PyBUF_FORMAT` kan inte användas fristående.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:4a0cbfccef3eb9538fba7916fef200ec:l:sv",
+    "source": "shape, strides, suboffsets",
+    "previous": "form, strides, suboffsets",
+    "proposal": "shape, strides, suboffsets",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:ab1d92ebad371934228c8b85f65fa449:l:sv",
+    "source": "Request",
+    "previous": "Förfrågan",
+    "proposal": "Förfrågan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:2b365c3a3042ce8e7dc35051de5f175f:l:sv",
+    "source": "shape",
+    "previous": "form",
+    "proposal": "shape",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:0e211a8fa95b8c637e3562a2bebb74c0:l:sv",
+    "source": "strides",
+    "previous": "steg",
+    "proposal": "strides",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:c64d8df356de96aa36fc20dd487b2389:l:sv",
+    "source": "suboffsets",
+    "previous": "delmängder",
+    "proposal": "suboffsets",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:17240128ef24617b2590f4fa8fdd9776:l:sv",
+    "source": "yes",
+    "previous": "ja",
+    "proposal": "ja",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--buffer:s:2e208fcbd1136b4c7aadfe8fb1a68770:l:sv",
+    "source": "if needed",
+    "previous": "om det behövs",
+    "proposal": "om det behövs",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
