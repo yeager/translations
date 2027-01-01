@@ -1,0 +1,20 @@
+Dela upp ett aliasfält med flera artistnamn i flera namn för samma person.
+
+r18.dev visar det romaniserade namnfältet som `nuvarande namn (tidigare namn, tidigare namn)`, och importen skriver en rad per fält,
+så `Ako Momona (Kou Akemi, Mari Koizumi)` blev ett enda alias. Som alias är det oanvändbart eftersom ingen del matchar
+en sökning, och det passar ännu sämre som huvudnamn. Samma entitets kana- och kanjistavningar har redan egna rader.
+Bara de romaniserade namnen saknas, så uppdelningen tillför information.
+
+**Endast romaniserade personnamn delas** (kriterier i `peach.entities.COMPOSITE_PERSON_NAME`). Databasen har fyra andra
+helt olika slags ”namn följt av parenteser”. De lämnas orörda och skrivs bara till gransknings-CSV:n för manuell bedömning.
+
+- `AV DEBUT（本物人妻）`: parenteserna innehåller varumärket som skiljer tre liknamniga serier åt. En uppdelning skulle slå ihop dem.
+- `アスナ(SAO)`: parentesen anger vilken källa karaktärstaggen kommer från. Databasen har över femhundra sådana poster.
+- `快慢扳机（接稿中）`, `るかぴあ（X：復帰しました）`: parenteserna innehåller uppdragsstatus eller ett meddelande.
+- `kitty(1)`, `Mana(23)`: dubblettsuffix eller nummer.
+
+Former som inte går att skilja åt skickas till granskning. Sätt `verdict` till `split` (dela aliaset i flera) eller
+`strip` (ersätt huvudnamnet med `target` och behåll det gamla som alias), fyll i `target` och kör med `--from-review`.
+
+Uppdelningen kan inte ångras. Som standard skrivs bara gransknings-CSV:n. `--apply` skriver till databasen och kräver `--backup`.
+
