@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:aab578fe23688d74405b071941f5f7e5:l:sv",
+    "source": "How do I copy an object in Python?",
+    "previous": "Hur kopierar jag ett objekt i Python?",
+    "proposal": "Hur kopierar jag ett objekt i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e4ea044d2095d153a2523c42b4f6d078:l:sv",
+    "source": "In general, try :func:`copy.copy` or :func:`copy.deepcopy` for the general case. Not all objects can be copied, but most can.",
+    "previous": "I allmänhet kan du prova :func:`copy.copy` eller :func:`copy.deepcopy` för det allmänna fallet. Alla objekt kan inte kopieras, men de flesta kan det.",
+    "proposal": "I allmänhet kan du prova :func:`copy.copy` eller :func:`copy.deepcopy` för det allmänna fallet. Alla objekt kan inte kopieras, men de flesta kan det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:8b94e8fae6a7a01702dc749e032f3222:l:sv",
+    "source": "Some objects can be copied more easily.  Dictionaries have a :meth:`~dict.copy` method::",
+    "previous": "Vissa objekt kan kopieras lättare.  Dictionaries har en :meth:`~dict.copy` metod::",
+    "proposal": "Vissa objekt kan kopieras enklare. Ordböcker har en metod :meth:`~dict.copy`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:69bde8797e0fadac77aa4b48a926d4c6:l:sv",
+    "source": "newdict = olddict.copy()",
+    "previous": "newdict = olddict.copy()",
+    "proposal": "newdict = olddict.copy()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:d8acf9bd7cab5d8ef91c386faa64151e:l:sv",
+    "source": "Sequences can be copied by slicing::",
+    "previous": "Sekvenser kan kopieras genom att skära::",
+    "proposal": "Sekvenser kan kopieras genom skivning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:11409c90c2fac39c86f7743bd36ef76f:l:sv",
+    "source": "new_l = l[:]",
+    "previous": "ny_l = l[:]",
+    "proposal": "new_l = l[:]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:02928fcfa36bb037d8fb96b181855e08:l:sv",
+    "source": "How can I find the methods or attributes of an object?",
+    "previous": "Hur hittar jag metoder eller attribut för ett objekt?",
+    "proposal": "Hur hittar jag metoder eller attribut för ett objekt?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:5b5afd4d415d46485c57efb8c3042e55:l:sv",
+    "source": "For an instance ``x`` of a user-defined class, :func:`dir(x) <dir>` returns an alphabetized list of the names containing the instance attributes and methods and attributes defined by its class.",
+    "previous": "För en instans ``x`` av en användardefinierad klass returnerar :func:`dir(x) <dir>` en alfabetiserad lista över de namn som innehåller de instansattribut, metoder och attribut som definieras av klassen.",
+    "proposal": "För en instans ``x`` av en användardefinierad klass returnerar :func:`dir(x) <dir>` en alfabetiskt sorterad lista med namnen på instansattributen och de metoder och attribut som definieras av klassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:0d0dced0ae9c02f5828ed0c32e0636b0:l:sv",
+    "source": "How can my code discover the name of an object?",
+    "previous": "Hur kan min kod ta reda på namnet på ett objekt?",
+    "proposal": "Hur kan min kod ta reda på namnet på ett objekt?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3cd9d5973a25a973304e6b736421289c:l:sv",
+    "source": "Generally speaking, it can't, because objects don't really have names. Essentially, assignment always binds a name to a value; the same is true of ``def`` and ``class`` statements, but in that case the value is a callable. Consider the following code::",
+    "previous": "Generellt sett kan det inte det, eftersom objekt egentligen inte har några namn. I princip binder assignment alltid ett namn till ett värde; samma sak gäller för ``def`` och ``class`` statements, men i det fallet är värdet en callable. Tänk på följande kod::",
+    "proposal": "I allmänhet kan den inte det, eftersom objekt egentligen inte har några namn. En tilldelning binder alltid ett namn till ett värde. Detsamma gäller ``def`` och ``class``-satser, men då är värdet anropsbart. Betrakta följande kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:540c3afd62302b1a8a861ae2ea27b594:l:sv",
+    "source": ">>> class A:\n...     pass\n...\n>>> B = A\n>>> a = B()\n>>> b = a\n>>> print(b)\n<__main__.A object at 0x16D07CC>\n>>> print(a)\n<__main__.A object at 0x16D07CC>",
+    "previous": ">>> class A:\n...     pass\n...\n>>> B = A\n>>> a = B()\n>>> b = a\n>>> print(b)\n<__main__.A object at 0x16D07CC>\n>>> print(a)\n<__main__.A object at 0x16D07CC>",
+    "proposal": ">>> class A:\n...     pass\n...\n>>> B = A\n>>> a = B()\n>>> b = a\n>>> print(b)\n<__main__.A object at 0x16D07CC>\n>>> print(a)\n<__main__.A object at 0x16D07CC>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:931a207a06211866f2491a25240b4e9f:l:sv",
+    "source": "Arguably the class has a name: even though it is bound to two names and invoked through the name ``B`` the created instance is still reported as an instance of class ``A``.  However, it is impossible to say whether the instance's name is ``a`` or ``b``, since both names are bound to the same value.",
+    "previous": "Man kan hävda att klassen har ett namn: även om den är bunden till två namn och anropas via namnet ``B`` rapporteras den skapade instansen fortfarande som en instans av klassen ``A``.  Det är dock omöjligt att säga om instansens namn är ``a`` eller ``b``, eftersom båda namnen är bundna till samma värde.",
+    "proposal": "Man kan hävda att klassen har ett namn: även om den är bunden till två namn och anropas via namnet ``B`` rapporteras den skapade instansen fortfarande som en instans av klassen ``A``.  Det är dock omöjligt att säga om instansens namn är ``a`` eller ``b``, eftersom båda namnen är bundna till samma värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f89349a4fff671cb7114b13dfa89d22b:l:sv",
+    "source": "Generally speaking it should not be necessary for your code to \"know the names\" of particular values. Unless you are deliberately writing introspective programs, this is usually an indication that a change of approach might be beneficial.",
+    "previous": "Generellt sett bör det inte vara nödvändigt för din kod att \"känna till namnen\" på vissa värden. Om du inte avsiktligt skriver introspektiva program är detta vanligtvis en indikation på att det kan vara bra att ändra tillvägagångssätt.",
+    "proposal": "Generellt sett bör det inte vara nödvändigt för din kod att \"känna till namnen\" på vissa värden. Om du inte avsiktligt skriver introspektiva program är detta vanligtvis en indikation på att det kan vara bra att ändra tillvägagångssätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ae689d09d7ccd4da780cba3126c9514e:l:sv",
+    "source": "In comp.lang.python, Fredrik Lundh once gave an excellent analogy in answer to this question:",
+    "previous": "I comp.lang.python gav Fredrik Lundh en gång en utmärkt liknelse som svar på denna fråga:",
+    "proposal": "I comp.lang.python gav Fredrik Lundh en gång en utmärkt liknelse som svar på denna fråga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:1cee28cf6f66e5ed8864ff80be38455b:l:sv",
+    "source": "The same way as you get the name of that cat you found on your porch: the cat (object) itself cannot tell you its name, and it doesn't really care -- so the only way to find out what it's called is to ask all your neighbours (namespaces) if it's their cat (object)...",
+    "previous": "På samma sätt som du får reda på namnet på katten du hittade på din veranda: katten (objektet) själv kan inte berätta vad den heter, och den bryr sig egentligen inte - så det enda sättet att få reda på vad den heter är att fråga alla dina grannar (namnrymder) om det är deras katt (objekt)...",
+    "proposal": "På samma sätt som du får reda på namnet på katten du hittade på din veranda: katten (objektet) själv kan inte berätta vad den heter, och den bryr sig egentligen inte - så det enda sättet att få reda på vad den heter är att fråga alla dina grannar (namnrymder) om det är deras katt (objekt)...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:154bf0c7993f9cd246c73f9ea9fac1c7:l:sv",
+    "source": "....and don't be surprised if you'll find that it's known by many names, or no name at all!",
+    "previous": ".... och bli inte förvånad om du upptäcker att den är känd under många namn, eller inget namn alls!",
+    "proposal": ".... och bli inte förvånad om du upptäcker att den är känd under många namn, eller inget namn alls!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:bd3f21134c4b0b66ee5731978aeb25f1:l:sv",
+    "source": "What's up with the comma operator's precedence?",
+    "previous": "Vad är det med kommatecknets företräde?",
+    "proposal": "Vad är det med kommatecknets företräde?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:8ca2a7182c88e6ca4367c71d17f88f6c:l:sv",
+    "source": "Comma is not an operator in Python.  Consider this session::",
+    "previous": "Komma är inte en operator i Python.  Tänk på denna session::",
+    "proposal": "Kommat är ingen operator i Python. Betrakta den här sessionen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:88934b26f67887b5c3064aad11bfa6bb:l:sv",
+    "source": "Since the comma is not an operator, but a separator between expressions the above is evaluated as if you had entered::",
+    "previous": "Eftersom kommatecknet inte är en operator, utan en separator mellan uttryck, utvärderas ovanstående som om du hade skrivit::",
+    "proposal": "Eftersom kommatecknet inte är en operator, utan en separator mellan uttryck, utvärderas ovanstående som om du hade skrivit::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e5d3345487f31b738c7bc8324848579c:l:sv",
+    "source": "(\"a\" in \"b\"), \"a\"",
+    "previous": "(\"a\" i \"b\"), \"a\"",
+    "proposal": "(\"a\" in \"b\"), \"a\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

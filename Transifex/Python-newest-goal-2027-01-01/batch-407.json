@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ce5ead3775cbdeb4e1acc60197dbc6ac:l:sv",
+    "source": "not::",
+    "previous": "inte::",
+    "proposal": "inte::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:bd6746909b7a2ab9329d669aad21b97e:l:sv",
+    "source": "\"a\" in (\"b\", \"a\")",
+    "previous": "\"a\" i (\"b\", \"a\")",
+    "proposal": "\"a\" in (\"b\", \"a\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f1c02085d280c6284b544215fb7fe86f:l:sv",
+    "source": "Is there an equivalent of C's \"?:\" ternary operator?",
+    "previous": "Finns det en motsvarighet till C:s \"?:\" ternära operator?",
+    "proposal": "Finns det en motsvarighet till C:s \"?:\" ternära operator?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:700e223dfd61e4245ed5cd42d268107b:l:sv",
+    "source": "Yes, there is. The syntax is as follows::",
+    "previous": "Ja, det finns det. Syntaxen är som följer::",
+    "proposal": "Ja, det finns det. Syntaxen är som följer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:3ca87f8b3219bb96d244fa2455d13d64:l:sv",
+    "source": "Before this syntax was introduced in Python 2.5, a common idiom was to use logical operators::",
+    "previous": "Innan denna syntax introducerades i Python 2.5 var ett vanligt idiom att använda logiska operatorer::",
+    "proposal": "Innan denna syntax introducerades i Python 2.5 var ett vanligt idiom att använda logiska operatorer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7eff97e3ea6c56213be0d8156fb5b6b0:l:sv",
+    "source": "[expression] and [on_true] or [on_false]",
+    "previous": "[uttryck] och [on_true] eller [on_false]",
+    "proposal": "[expression] and [on_true] or [on_false]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f658b5d82e8aba5e3003a60428b45163:l:sv",
+    "source": "However, this idiom is unsafe, as it can give wrong results when *on_true* has a false boolean value.  Therefore, it is always better to use the ``... if ... else ...`` form.",
+    "previous": "Detta idiom är dock osäkert, eftersom det kan ge fel resultat när *on_true* har ett falskt booleskt värde.  Därför är det alltid bättre att använda formen ``... if ... else ...``.",
+    "proposal": "Detta idiom är dock osäkert, eftersom det kan ge fel resultat när *on_true* har ett falskt booleskt värde.  Därför är det alltid bättre att använda formen ``... if ... else ...``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:eafa34cb34274086310c1832a108b8fb:l:sv",
+    "source": "Is it possible to write obfuscated one-liners in Python?",
+    "previous": "Är det möjligt att skriva obfuskerade one-liners i Python?",
+    "proposal": "Är det möjligt att skriva obfuskerade one-liners i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7f3b682596c754fed1df97b4f9ff16ba:l:sv",
+    "source": "Yes.  Usually this is done by nesting :keyword:`lambda` within :keyword:`!lambda`.  See the following three examples, slightly adapted from Ulf Bartelt::",
+    "previous": "Ja, det gör jag.  Vanligtvis görs detta genom att nesta :keyword:`lambda` inom :keyword:`!lambda`.  Se följande tre exempel, något anpassade från Ulf Bartelt::",
+    "proposal": "Ja. Vanligtvis görs detta genom att nästla :keyword:`lambda` inuti :keyword:`!lambda`. Se följande tre exempel, något anpassade från Ulf Bartelt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:eadc28079821e95fbf151b1736c3fb6c:l:sv",
+    "source": "from functools import reduce\n\n# Primes < 1000\nprint(list(filter(None,map(lambda y:y*reduce(lambda x,y:x*y!=0,\nmap(lambda x,y=y:y%x,range(2,int(pow(y,0.5)+1))),1),range(2,1000)))))\n\n# First 10 Fibonacci numbers\nprint(list(map(lambda x,f=lambda x,f:(f(x-1,f)+f(x-2,f)) if x>1 else 1:\nf(x,f), range(10))))\n\n# Mandelbrot set\nprint((lambda Ru,Ro,Iu,Io,IM,Sx,Sy:reduce(lambda x,y:x+'\\n'+y,map(lambda y,\nIu=Iu,Io=Io,Ru=Ru,Ro=Ro,Sy=Sy,L=lambda yc,Iu=Iu,Io=Io,Ru=Ru,Ro=Ro,i=IM,\nSx=Sx,Sy=Sy:reduce(lambda x,y:x+y,map(lambda x,xc=Ru,yc=yc,Ru=Ru,Ro=Ro,\ni=i,Sx=Sx,F=lambda xc,yc,x,y,k,f=lambda xc,yc,x,y,k,f:(k<=0)or (x*x+y*y\n>=4.0) or 1+f(xc,yc,x*x-y*y+xc,2.0*x*y+yc,k-1,f):f(xc,yc,x,y,k,f):chr(\n64+F(Ru+x*(Ro-Ru)/Sx,yc,0,0,i)),range(Sx))):L(Iu+y*(Io-Iu)/Sy),range(Sy\n))))(-2.1, 0.7, -1.2, 1.2, 30, 80, 24))\n#    \\___ ___/  \\___ ___/  |   |   |__ lines on screen\n#        V          V      |   |______ columns on screen\n#        |          |      |__________ maximum of \"iterations\"\n#        |          |_________________ range on y axis\n#        |____________________________ range on x axis",
+    "previous": "from functools import reduce\n\n# Primes < 1000\nprint(list(filter(None,map(lambda y:y*reduce(lambda x,y:x*y!=0,\nmap(lambda x,y=y:y%x,range(2,int(pow(y,0.5)+1))),1),range(2,1000)))))\n\n# First 10 Fibonacci numbers\nprint(list(map(lambda x,f=lambda x,f:(f(x-1,f)+f(x-2,f)) if x>1 else 1:\nf(x,f), range(10))))\n\n# Mandelbrot set\nprint((lambda Ru,Ro,Iu,Io,IM,Sx,Sy:reduce(lambda x,y:x+'\\n'+y,map(lambda y,\nIu=Iu,Io=Io,Ru=Ru,Ro=Ro,Sy=Sy,L=lambda yc,Iu=Iu,Io=Io,Ru=Ru,Ro=Ro,i=IM,\nSx=Sx,Sy=Sy:reduce(lambda x,y:x+y,map(lambda x,xc=Ru,yc=yc,Ru=Ru,Ro=Ro,\ni=i,Sx=Sx,F=lambda xc,yc,x,y,k,f=lambda xc,yc,x,y,k,f:(k<=0)or (x*x+y*y\n>=4.0) or 1+f(xc,yc,x*x-y*y+xc,2.0*x*y+yc,k-1,f):f(xc,yc,x,y,k,f):chr(\n64+F(Ru+x*(Ro-Ru)/Sx,yc,0,0,i)),range(Sx))):L(Iu+y*(Io-Iu)/Sy),range(Sy\n))))(-2.1, 0.7, -1.2, 1.2, 30, 80, 24))\n#    \\___ ___/  \\___ ___/  |   |   |__ lines on screen\n#        V          V      |   |______ columns on screen\n#        |          |      |__________ maximum of \"iterations\"\n#        |          |_________________ range on y axis\n#        |____________________________ range on x axis",
+    "proposal": "from functools import reduce\n\n# Primes < 1000\nprint(list(filter(None,map(lambda y:y*reduce(lambda x,y:x*y!=0,\nmap(lambda x,y=y:y%x,range(2,int(pow(y,0.5)+1))),1),range(2,1000)))))\n\n# First 10 Fibonacci numbers\nprint(list(map(lambda x,f=lambda x,f:(f(x-1,f)+f(x-2,f)) if x>1 else 1:\nf(x,f), range(10))))\n\n# Mandelbrot set\nprint((lambda Ru,Ro,Iu,Io,IM,Sx,Sy:reduce(lambda x,y:x+'\\n'+y,map(lambda y,\nIu=Iu,Io=Io,Ru=Ru,Ro=Ro,Sy=Sy,L=lambda yc,Iu=Iu,Io=Io,Ru=Ru,Ro=Ro,i=IM,\nSx=Sx,Sy=Sy:reduce(lambda x,y:x+y,map(lambda x,xc=Ru,yc=yc,Ru=Ru,Ro=Ro,\ni=i,Sx=Sx,F=lambda xc,yc,x,y,k,f=lambda xc,yc,x,y,k,f:(k<=0)or (x*x+y*y\n>=4.0) or 1+f(xc,yc,x*x-y*y+xc,2.0*x*y+yc,k-1,f):f(xc,yc,x,y,k,f):chr(\n64+F(Ru+x*(Ro-Ru)/Sx,yc,0,0,i)),range(Sx))):L(Iu+y*(Io-Iu)/Sy),range(Sy\n))))(-2.1, 0.7, -1.2, 1.2, 30, 80, 24))\n#    \\___ ___/  \\___ ___/  |   |   |__ lines on screen\n#        V          V      |   |______ columns on screen\n#        |          |      |__________ maximum of \"iterations\"\n#        |          |_________________ range on y axis\n#        |____________________________ range on x axis",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:7300da4416c3aa776121cd87857ef811:l:sv",
+    "source": "Don't try this at home, kids!",
+    "previous": "Prova inte det här hemma, barn!",
+    "proposal": "Prova inte det här hemma, barn!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:2175a933d6c39b92903b7e4e5e42960a:l:sv",
+    "source": "What does the slash(/) in the parameter list of a function mean?",
+    "previous": "Vad betyder snedstrecket(/) i parameterlistan för en funktion?",
+    "proposal": "Vad betyder snedstrecket(/) i parameterlistan för en funktion?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:ddda47c1f13159c8857a41cafcc92ad0:l:sv",
+    "source": "A slash in the argument list of a function denotes that the parameters prior to it are positional-only.  Positional-only parameters are the ones without an externally usable name.  Upon calling a function that accepts positional-only parameters, arguments are mapped to parameters based solely on their position. For example, :func:`divmod` is a function that accepts positional-only parameters. Its documentation looks like this::",
+    "previous": "Ett snedstreck i argumentlistan för en funktion anger att parametrarna före det är enbart positionella.  Endast positionella parametrar är de som saknar ett externt användbart namn.  När du anropar en funktion som accepterar enbart positionella parametrar mappas argumenten till parametrar enbart baserat på deras position. Exempelvis är :func:`divmod` en funktion som accepterar enbart positionella parametrar. Dess dokumentation ser ut så här::",
+    "proposal": "Ett snedstreck i en funktions parameterlista anger att parametrarna före det är enbart positionella. Sådana parametrar saknar namn som kan användas vid anropet. När du anropar en funktion som bara tar positionella argument kopplas argumenten till parametrarna enbart efter sin position. Funktionen :func:`divmod` tar till exempel enbart positionella argument. Dess dokumentation ser ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:f73a3cf141b8b49ebb6fe4041a67cad7:l:sv",
+    "source": ">>> help(divmod)\nHelp on built-in function divmod in module builtins:\n\ndivmod(x, y, /)\n    Return the tuple (x//y, x%y).  Invariant: div*y + mod == x.",
+    "previous": ">>> help(divmod)\nHelp on built-in function divmod in module builtins:\n\ndivmod(x, y, /)\n    Return the tuple (x//y, x%y).  Invariant: div*y + mod == x.",
+    "proposal": ">>> help(divmod)\nHelp on built-in function divmod in module builtins:\n\ndivmod(x, y, /)\n    Return the tuple (x//y, x%y).  Invariant: div*y + mod == x.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:5816652ceb5b39f97a6395849137ef85:l:sv",
+    "source": "The slash at the end of the parameter list means that both parameters are positional-only. Thus, calling :func:`divmod` with keyword arguments would lead to an error::",
+    "previous": "Snedstrecket i slutet av parameterlistan betyder att båda parametrarna endast är positionella. Således skulle ett anrop av :func:`divmod` med nyckelordsargument leda till ett fel::",
+    "proposal": "Snedstrecket i slutet av parameterlistan betyder att båda parametrarna endast är positionella. Således skulle ett anrop av :func:`divmod` med nyckelordsargument leda till ett fel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:b8580f2bc477c045729781412d3e781e:l:sv",
+    "source": "Numbers and strings",
+    "previous": "Siffror och strängar",
+    "proposal": "Tal och strängar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:bb64be66981d55b0862eb283103d2194:l:sv",
+    "source": "How do I specify hexadecimal and octal integers?",
+    "previous": "Hur anger jag hexadecimala och oktala heltal?",
+    "proposal": "Hur anger jag hexadecimala och oktala heltal?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:8f5ca96cdc791c8564aa46aa86a6f7f2:l:sv",
+    "source": "To specify an octal digit, precede the octal value with a zero, and then a lower or uppercase \"o\".  For example, to set the variable \"a\" to the octal value \"10\" (8 in decimal), type::",
+    "previous": "För att ange en oktalsiffra föregår du oktalvärdet med en nolla och sedan ett litet eller stort \"o\".  Om du till exempel vill ställa in variabeln \"a\" till oktalvärdet \"10\" (8 i decimal) skriver du::",
+    "proposal": "För att ange ett oktalt heltal skriver du först en nolla och sedan ett litet eller stort \"o\" före oktalvärdet. Om du till exempel vill tilldela variabeln \"a\" oktalvärdet \"10\" (8 i decimalform) skriver du::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:536957418fbc57d9f77cb72dc3384c9a:l:sv",
+    "source": "Hexadecimal is just as easy.  Simply precede the hexadecimal number with a zero, and then a lower or uppercase \"x\".  Hexadecimal digits can be specified in lower or uppercase.  For example, in the Python interpreter::",
+    "previous": "Hexadecimalt är lika enkelt.  Det hexadecimala talet föregås helt enkelt av en nolla och sedan ett \"x\" med liten eller stor bokstav.  Hexadecimala siffror kan anges med små eller stora bokstäver.  Till exempel i Python-tolken::",
+    "proposal": "Hexadecimalt är lika enkelt.  Det hexadecimala talet föregås helt enkelt av en nolla och sedan ett \"x\" med liten eller stor bokstav.  Hexadecimala siffror kan anges med små eller stora bokstäver.  Till exempel i Python-tolken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--programming:s:e1f0e0850cff6cc6fc6cd1fdd28a021d:l:sv",
+    "source": "Why does -22 // 10 return -3?",
+    "previous": "Varför returnerar -22 // 10 -3?",
+    "proposal": "Varför returnerar -22 // 10 -3?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
