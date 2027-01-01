@@ -39,3 +39,5 @@ The scalar follow-up corrected 45 occurrences of the mistranslated mathematical 
 The call and application follow-up corrected 15 technical messages, including literal command options. See call-review.json. Semantic review remains incomplete.
 
 The property review revised 59 messages using egenskap for software properties and skrivskyddad for read-only. Literal option values are preserved. See property-review.json. Semantic review remains incomplete.
+
+The file access review revised 20 messages, including read-only status, browser rendering and literal option names. See file-access-review.json. Semantic review remains incomplete.
