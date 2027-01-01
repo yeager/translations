@@ -65,3 +65,5 @@ The numeric-literal pass corrected four interval and exponent expressions. The n
 The precision-type review corrected 9 messages where single and double denote code types. See precision-type-review.json. Semantic review remains incomplete.
 
 The logical-type review revised 11 messages, including Dither and logical array types. See logical-review.json. Semantic review remains incomplete.
+
+The format-artifact review corrected seven messages containing stray model markers or broken English. check-format-order.py checks 1,288 unnumbered format sequences and screens for stray markers. This cannot verify the meaning of repeated same-type arguments. See format-artifact-review.json.
