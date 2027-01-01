@@ -1,0 +1,90 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:45afe1fa534082cbc64956df851afc68:l:sv",
+    "source": {
+      "other": "Exceptions raised while reading or parsing an HTTP response are not wrapped in :exc:`~urllib.error.URLError` and propagate unchanged. These include subclasses of :exc:`http.client.HTTPException`, such as :exc:`~http.client.BadStatusLine` for a malformed status line, and subclasses of :exc:`OSError`, such as :exc:`TimeoutError` if the server does not respond within *timeout* seconds, or :exc:`~http.client.RemoteDisconnected` if the server closes the connection without sending a response.  :exc:`ValueError` is raised if *url* is not a valid URL."
+    },
+    "old": {},
+    "target": {
+      "other": "Undantag som uppstår när ett HTTP-svar läses eller tolkas omsluts inte av :exc:`~urllib.error.URLError` utan fortplantas oförändrade. Hit hör underklasser till :exc:`http.client.HTTPException`, exempelvis :exc:`~http.client.BadStatusLine` för en felaktig statusrad, och underklasser till :exc:`OSError`, exempelvis :exc:`TimeoutError` om servern inte svarar inom *timeout* sekunder eller :exc:`~http.client.RemoteDisconnected` om servern stänger anslutningen utan att skicka ett svar. :exc:`ValueError` tas upp om *url* inte är en giltig webbadress."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:67eb889be2607a74baa8be8fe66db404:l:sv",
+    "source": {
+      "other": "This is a mixin class that helps with HTTP authentication, both to the remote host and to a proxy. *password_mgr*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported.  If *password_mgr* also provides ``is_authenticated`` and ``update_authenticated`` methods (see :ref:`http-password-mgr-with-prior-auth`), then the handler will use the ``is_authenticated`` result for a given URI to determine whether or not to send authentication credentials with the request.  If ``is_authenticated`` returns ``True`` for the URI, credentials are sent.  If ``is_authenticated`` is ``False``, credentials are not sent, and then if a ``401`` response is received the request is re-sent with the authentication credentials.  If authentication succeeds, ``update_authenticated`` is called to set ``is_authenticated`` ``True`` for the URI, so that subsequent requests to the URI itself or any path below it will automatically include the authentication credentials."
+    },
+    "old": {},
+    "target": {
+      "other": "Det här är en mixinklass för HTTP-autentisering mot både fjärrvärden och en proxy. *password_mgr* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se :ref:`http-password-mgr` för gränssnittet som måste stödjas. Om *password_mgr* även tillhandahåller metoderna ``is_authenticated`` och ``update_authenticated`` (se :ref:`http-password-mgr-with-prior-auth`) använder hanteraren resultatet från ``is_authenticated`` för en viss URI för att avgöra om autentiseringsuppgifter ska skickas med begäran. Om ``is_authenticated`` returnerar ``True`` för URI:n skickas uppgifterna. Om värdet är ``False`` skickas de inte. Vid ett svar med status ``401`` skickas begäran på nytt med autentiseringsuppgifterna. Om autentiseringen lyckas anropas ``update_authenticated`` så att ``is_authenticated`` blir ``True`` för URI:n. Därefter inkluderas uppgifterna automatiskt vid begäranden till URI:n eller någon av dess undersökvägar."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f68de3b9a44b0e4d683fd95313a13da9:l:sv",
+    "source": {
+      "other": "Handle authentication with the remote host. *passwd*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported. When both Digest Authentication Handler and Basic Authentication Handler are both added, Digest Authentication is always tried first. If the Digest Authentication returns a 40x response again, it is sent to Basic Authentication handler to Handle.  This Handler method will raise a :exc:`ValueError` when presented with an authentication scheme other than Digest or Basic."
+    },
+    "old": {},
+    "target": {
+      "other": "Hantera autentisering med fjärrvärden. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se :ref:`http-password-mgr` för gränssnittet som måste stödjas. Om både hanteraren för digestautentisering och hanteraren för grundläggande autentisering har lagts till prövas digestautentisering alltid först. Om den återigen ger ett svar i 40x-serien skickas det till hanteraren för grundläggande autentisering. Metoden tar upp :exc:`ValueError` om autentiseringsschemat är något annat än Digest eller Basic."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:c175c3018bc4edc074159fce30393ea1:l:sv",
+    "source": {
+      "other": "*uri* can be either a single URI, or a sequence of URIs. *realm*, *user* and *passwd* must be strings. The credentials for *realm* apply to any registered URI and to paths below it. If a URI includes a scheme, its credentials only match authentication URIs with the same scheme or no scheme. A URI without a scheme matches authentication URIs with any scheme."
+    },
+    "old": {},
+    "target": {
+      "other": "*uri* kan vara en enskild URI eller en följd av URI:er. *realm*, *user* och *passwd* måste vara strängar. Autentiseringsuppgifterna för *realm* gäller för alla registrerade URI:er och deras undersökvägar. Om en URI innehåller ett schema matchar dess uppgifter endast autentiserings-URI:er med samma schema eller utan schema. En URI utan schema matchar autentiserings-URI:er med valfritt schema."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:50231bb5292b88d09639dcef35e6e585:l:sv",
+    "source": {
+      "other": "*host* is either an authority (e.g. ``\"python.org\"``) or a URL containing an authority component (e.g. ``\"https://python.org/\"``). In either case, the authority must not contain a userinfo component (so, ``\"python.org\"`` and ``\"python.org:80\"`` are fine, ``\"joe:password@python.org\"`` is not)."
+    },
+    "old": {},
+    "target": {
+      "other": "*host* är antingen en auktoritetsdel (t.ex. ``\"python.org\"``) eller en webbadress som innehåller en sådan del (t.ex. ``\"https://python.org/\"``). Auktoritetsdelen får i ingetdera fallet innehålla användarinformation. ``\"python.org\"`` och ``\"python.org:80\"`` är alltså tillåtna, men inte ``\"joe:password@python.org\"``."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:5a9ce57e0f3cef18d7e19c868d079a9f:l:sv",
+    "source": {
+      "other": "For other status codes, this simply passes the job on to the :meth:`!http_error_\\<type\\>` handler methods, via :meth:`OpenerDirector.error`. Eventually, :class:`HTTPDefaultErrorHandler` will raise an :exc:`~urllib.error.HTTPError` if no other handler handles the error."
+    },
+    "old": {},
+    "target": {
+      "other": "För andra statuskoder överlåts arbetet till hanterarmetoderna :meth:`!http_error_\\<type\\>` via :meth:`OpenerDirector.error`. Till slut tar :class:`HTTPDefaultErrorHandler` upp ett :exc:`~urllib.error.HTTPError` om ingen annan hanterare hanterar felet."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:b4637c84112c5fc8980444c9ce049173:l:sv",
+    "source": {
+      "other": "Note that a PAC file may also select a SOCKS proxy, which :mod:`urllib.request` cannot use, and that the :envvar:`no_proxy` environment variable and the operating system's proxy bypass list still apply to requests the PAC file assigned to a proxy."
+    },
+    "old": {},
+    "target": {
+      "other": "Observera att en PAC-fil även kan välja en SOCKS-proxy, som :mod:`urllib.request` inte kan använda. Miljövariabeln :envvar:`no_proxy` och operativsystemets lista över undantag från proxyanvändning gäller fortfarande för begäranden som PAC-filen tilldelar en proxy."
+    },
+    "status": "verified"
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:dcad9757a77144057fae19f39f93e191:l:sv",
+    "source": {
+      "other": "The :mod:`!urllib.response` module defines functions and classes which define a minimal file-like interface, including ``read()`` and ``readline()``. Functions defined by this module are used internally by the :mod:`!urllib.request` module. The typical response object is a :class:`urllib.response.addinfourl` instance:"
+    },
+    "old": {},
+    "target": {
+      "other": "Modulen :mod:`!urllib.response` definierar funktioner och klasser som ger ett minimalt filgränssnitt, däribland ``read()`` och ``readline()``. Funktionerna används internt av modulen :mod:`!urllib.request`. Det vanliga svarsobjektet är en instans av :class:`urllib.response.addinfourl`:"
+    },
+    "status": "verified"
+  }
+]
