@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:f91dd4dff1e064c8e45373fd736244ba:l:sv",
+    "source": "Register *callback* as a type watcher. Return a non-negative integer ID which must be passed to future calls to :c:func:`PyType_Watch`. In case of error (e.g. no more watcher IDs available), return ``-1`` and set an exception.",
+    "previous": "Registrera *callback* som en typövervakare. Returnera ett icke-negativt heltals-ID som måste skickas till framtida anrop till :c:func:`PyType_Watch`. I händelse av fel (t.ex. inga fler bevaknings-IDs tillgängliga), returnera ``\\-1`` och sätt ett undantag.",
+    "proposal": "Registrera *callback* som en typövervakare. Returnera ett icke-negativt heltals-ID som måste skickas till framtida anrop till :c:func:`PyType_Watch`. Vid fel (t.ex. om inga fler övervakar-ID:n är tillgängliga) returneras ``-1`` och ett undantag anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:8229fbe7f207418c232bdaf1587bdd2e:l:sv",
+    "source": "In free-threaded builds, :c:func:`PyType_AddWatcher` is not thread-safe, so it must be called at start up (before spawning the first thread).",
+    "previous": "I fritt trådade system är :c:func:`PyType_AddWatcher` inte trådsäker, så den måste anropas vid start (innan den första tråden skapas).",
+    "proposal": "I fritt trådade byggen är :c:func:`PyType_AddWatcher` inte trådsäker, så den måste anropas vid start, innan den första tråden skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:01f7ca87f602621229326120462f5f4d:l:sv",
+    "source": "Clear watcher identified by *watcher_id* (previously returned from :c:func:`PyType_AddWatcher`). Return ``0`` on success, ``-1`` on error (e.g. if *watcher_id* was never registered.)",
+    "previous": "Rensa en övervakare som identifierats av *watcher_id* (tidigare returnerad från :c:func:`PyType_AddWatcher`). Returnerar ``0`` vid framgång, ``\\-1`` vid fel (t.ex. om *watcher_id* aldrig registrerades)",
+    "proposal": "Rensa en övervakare som identifierats av *watcher_id* (tidigare returnerad från :c:func:`PyType_AddWatcher`). Returnerar ``0`` vid framgång, ``-1`` vid fel (t.ex. om *watcher_id* aldrig registrerades).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:d9832707d6fc44a3eddbd1ec5ab1613e:l:sv",
+    "source": "An extension should never call ``PyType_ClearWatcher`` with a *watcher_id* that was not returned to it by a previous call to :c:func:`PyType_AddWatcher`.",
+    "previous": "Ett tillägg bör aldrig anropa ``PyType_ClearWatcher`` med ett *watcher_id* som inte returnerades till det av ett tidigare anrop till :c:func:`PyType_AddWatcher`.",
+    "proposal": "Ett tillägg bör aldrig anropa ``PyType_ClearWatcher`` med ett *watcher_id* som inte returnerades till det av ett tidigare anrop till :c:func:`PyType_AddWatcher`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:76d84182067ec5c35c49e55f9e29bb79:l:sv",
+    "source": "Mark *type* as watched. The callback granted *watcher_id* by :c:func:`PyType_AddWatcher` will be called whenever :c:func:`PyType_Modified` reports a change to *type*. (The callback may be called only once for a series of consecutive modifications to *type*, if :c:func:`!_PyType_Lookup` is not called on *type* between the modifications; this is an implementation detail and subject to change.)",
+    "previous": "Markera *type* som bevakad. Återkallelsen som tilldelats *watcher_id* av :c:func:`PyType_AddWatcher` kommer att anropas varje gång :c:func:`PyType_Modified` rapporterar en ändring av *type*. (Återkallelsen kan anropas endast en gång för en serie på varandra följande ändringar av *type*, om :c:func:`!_PyType_Lookup` inte anropas på *type* mellan ändringarna; detta är en implementationsdetalj och kan komma att ändras)",
+    "proposal": "Markera *type* som bevakad. Återanropsfunktionen som :c:func:`PyType_AddWatcher` tilldelade *watcher_id* anropas när :c:func:`PyType_Modified` rapporterar en ändring av *type*. (Återanropsfunktionen kan anropas endast en gång för en serie på varandra följande ändringar av *type* om :c:func:`!_PyType_Lookup` inte anropas på *type* mellan ändringarna. Detta är en implementeringsdetalj som kan ändras.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:a4b034cc7e64cf92252e997d74e5c78f:l:sv",
+    "source": "An extension should never call ``PyType_Watch`` with a *watcher_id* that was not returned to it by a previous call to :c:func:`PyType_AddWatcher`.",
+    "previous": "Ett tillägg bör aldrig anropa ``PyType_Watch`` med ett *watcher_id* som inte returnerades till det av ett tidigare anrop till :c:func:`PyType_AddWatcher`.",
+    "proposal": "Ett tillägg bör aldrig anropa ``PyType_Watch`` med ett *watcher_id* som inte returnerades till det av ett tidigare anrop till :c:func:`PyType_AddWatcher`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:d2ca4ce11a7a48b478e6cd8e16916bc0:l:sv",
+    "source": "Type of a type-watcher callback function.",
+    "previous": "Typ av callback-funktion för en typbevakare.",
+    "proposal": "Typ för en typövervakares återanropsfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:780bc8e2aa04232b312425365e8dbd07:l:sv",
+    "source": "The callback must not modify *type* or cause :c:func:`PyType_Modified` to be called on *type* or any type in its MRO; violating this rule could cause infinite recursion.",
+    "previous": "Återkallelsen får inte modifiera *typ* eller orsaka att :c:func:`PyType_Modified` anropas på *typ* eller någon typ i dess MRO; att bryta mot denna regel kan orsaka oändlig rekursion.",
+    "proposal": "Återanropsfunktionen får inte ändra *type* eller orsaka att :c:func:`PyType_Modified` anropas på *type* eller någon typ i dess MRO. Ett brott mot denna regel kan orsaka oändlig rekursion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:b2295c4918147aa14f47729922659216:l:sv",
+    "source": "Return true if the type object includes support for the cycle detector; this tests the type flag :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "previous": "Returnerar true om typobjektet innehåller stöd för cykeldetektorn; detta testar typflaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "proposal": "Returnerar sant om typobjektet innehåller stöd för cykeldetektorn; detta testar typflaggan :c:macro:`Py_TPFLAGS_HAVE_GC`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:2b5ea8c0a0579e4c121091a73f5f3c6e:l:sv",
+    "source": "Return true if *a* is a subtype of *b*.",
+    "previous": "Returnerar true om *a* är en subtyp av *b*.",
+    "proposal": "Returnerar sant om *a* är en subtyp av *b*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:cdccfafdcdcec8360c76b4b6be518603:l:sv",
+    "source": "This function only checks for actual subtypes, which means that :meth:`~type.__subclasscheck__` is not called on *b*.  Call :c:func:`PyObject_IsSubclass` to do the same check that :func:`issubclass` would do.",
+    "previous": "Den här funktionen kontrollerar bara faktiska subtyper, vilket innebär att :meth:`~type.__subclasscheck__` inte anropas på *b*.  Anropa :c:func:`PyObject_IsSubclass` för att göra samma kontroll som :func:`issubclass` skulle göra.",
+    "proposal": "Den här funktionen kontrollerar bara faktiska subtyper, vilket innebär att :meth:`~type.__subclasscheck__` inte anropas på *b*.  Anropa :c:func:`PyObject_IsSubclass` för att göra samma kontroll som :func:`issubclass` skulle göra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:4324650b766846fd32b8da3da3d76441:l:sv",
+    "source": "Generic handler for the :c:member:`~PyTypeObject.tp_alloc` slot of a type object.  Uses Python's default memory allocation mechanism to allocate memory for a new instance, zeros the memory, then initializes the memory as if by calling :c:func:`PyObject_Init` or :c:func:`PyObject_InitVar`.",
+    "previous": "Generisk hanterare för :c:member:`~PyTypeObject.tp_alloc` -platsen för ett typobjekt.  Använder Pythons standardmekanism för minnesallokering för att allokera minne för en ny instans, nollställer minnet och initialiserar sedan minnet som om det hade anropats :c:func:`PyObject_Init` eller :c:func:`PyObject_InitVar`.",
+    "proposal": "Generisk hanterare för platsen :c:member:`~PyTypeObject.tp_alloc` i ett typobjekt. Använder Pythons standardmekanism för minnesallokering för att allokera minne för en ny instans, nollställer minnet och initialiserar sedan minnet som vid ett anrop till :c:func:`PyObject_Init` eller :c:func:`PyObject_InitVar`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:7098d0c30a33b395cf7f7e44f0dac5b1:l:sv",
+    "source": "Do not call this directly to allocate memory for an object; call the type's :c:member:`~PyTypeObject.tp_alloc` slot instead.",
+    "previous": "Anropa inte detta direkt för att allokera minne för ett objekt; anropa istället typens :c:member:`~PyTypeObject.tp_alloc` slot.",
+    "proposal": "Anropa inte detta direkt för att allokera minne för ett objekt; anropa i stället typens :c:member:`~PyTypeObject.tp_alloc` slot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:0650480fa42d79b9b069ba68a25673cd:l:sv",
+    "source": "For types that support garbage collection (i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set), this function behaves like :c:macro:`PyObject_GC_New` or :c:macro:`PyObject_GC_NewVar` (except the memory is guaranteed to be zeroed before initialization), and should be paired with :c:func:`PyObject_GC_Del` in :c:member:`~PyTypeObject.tp_free`. Otherwise, it behaves like :c:macro:`PyObject_New` or :c:macro:`PyObject_NewVar` (except the memory is guaranteed to be zeroed before initialization) and should be paired with :c:func:`PyObject_Free` in :c:member:`~PyTypeObject.tp_free`.",
+    "previous": "För typer som stöder garbage collection (dvs, flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är satt), beter sig denna funktion som :c:macro:`PyObject_GC_New` eller :c:macro:`PyObject_GC_NewVar` (förutom att minnet garanterat nollställs före initialisering), och bör paras ihop med :c:func:`PyObject_GC_Del` i :c:member:`~PyTypeObject.tp_free`. Annars beter den sig som :c:macro:`PyObject_New` eller :c:macro:`PyObject_NewVar` (förutom att minnet garanterat nollställs före initialisering) och bör paras ihop med :c:func:`PyObject_Free` i :c:member:`~PyTypeObject.tp_free`.",
+    "proposal": "För typer som stöder garbage collection (dvs, flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` är satt), beter sig denna funktion som :c:macro:`PyObject_GC_New` eller :c:macro:`PyObject_GC_NewVar` (förutom att minnet garanterat nollställs före initialisering), och bör paras ihop med :c:func:`PyObject_GC_Del` i :c:member:`~PyTypeObject.tp_free`. Annars beter den sig som :c:macro:`PyObject_New` eller :c:macro:`PyObject_NewVar` (förutom att minnet garanterat nollställs före initialisering) och bör paras ihop med :c:func:`PyObject_Free` i :c:member:`~PyTypeObject.tp_free`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:2dae634b2096c4ef011408cb8add2b6a:l:sv",
+    "source": "Generic handler for the :c:member:`~PyTypeObject.tp_new` slot of a type object.  Creates a new instance using the type's :c:member:`~PyTypeObject.tp_alloc` slot and returns the resulting object.",
+    "previous": "Generisk hanterare för :c:member:`~PyTypeObject.tp_new` slot för ett typobjekt.  Skapar en ny instans med hjälp av typens :c:member:`~PyTypeObject.tp_alloc` slot och returnerar det resulterande objektet.",
+    "proposal": "Generisk hanterare för platsen :c:member:`~PyTypeObject.tp_new` i ett typobjekt. Skapar en ny instans med hjälp av typens :c:member:`~PyTypeObject.tp_alloc` och returnerar det resulterande objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:fa7a5e5d4ac406fb2a56574e66b30f4b:l:sv",
+    "source": "Finalize a type object.  This should be called on all type objects to finish their initialization.  This function is responsible for adding inherited slots from a type's base class.  Return ``0`` on success, or return ``-1`` and sets an exception on error.",
+    "previous": "Slutför ett typobjekt.  Detta bör anropas på alla typobjekt för att avsluta deras initialisering.  Denna funktion är ansvarig för att lägga till ärvda slots från en typs basklass.  Returnera ``0`` vid framgång, eller returnera ``\\-1`` och skapa ett undantag vid fel.",
+    "proposal": "Slutför ett typobjekt. Detta bör anropas på alla typobjekt för att avsluta deras initialisering. Funktionen lägger till ärvda platser från typens basklass. Returnerar ``0`` vid framgång eller ``-1`` och anger ett undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:e4a4bd863602fb8324d5371b27188be6:l:sv",
+    "source": "If some of the base classes implements the GC protocol and the provided type does not include the :c:macro:`Py_TPFLAGS_HAVE_GC` in its flags, then the GC protocol will be automatically implemented from its parents. On the contrary, if the type being created does include :c:macro:`Py_TPFLAGS_HAVE_GC` in its flags then it **must** implement the GC protocol itself by at least implementing the :c:member:`~PyTypeObject.tp_traverse` handle.",
+    "previous": "Om någon av basklasserna implementerar GC-protokollet och den angivna typen inte innehåller :c:macro:`Py_TPFLAGS_HAVE_GC` i sina flaggor, kommer GC-protokollet automatiskt att implementeras från dess föräldrar. Tvärtom, om den typ som skapas inkluderar :c:macro:`Py_TPFLAGS_HAVE_GC` i sina flaggor så **måste** den implementera GC-protokollet själv genom att åtminstone implementera :c:member:`~PyTypeObject.tp_traverse` -handtaget.",
+    "proposal": "Om någon av basklasserna implementerar GC-protokollet och den angivna typen inte har flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` kommer GC-protokollet automatiskt att ärvas från basklasserna. Om typen som skapas har flaggan :c:macro:`Py_TPFLAGS_HAVE_GC` **måste** den däremot själv implementera GC-protokollet genom att åtminstone implementera :c:member:`~PyTypeObject.tp_traverse`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:4f63621f169accc419447aebc3a50cfd:l:sv",
+    "source": "Return the type's name. Equivalent to getting the type's :attr:`~type.__name__` attribute.",
+    "previous": "Returnerar typens namn. Motsvarar att hämta typens attribut :attr:`~type.__name__`.",
+    "proposal": "Returnerar typens namn. Motsvarar att hämta typens attribut :attr:`~type.__name__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:924f5ce546df005bd1bd876b21c93ea6:l:sv",
+    "source": "Return the type's qualified name. Equivalent to getting the type's :attr:`~type.__qualname__` attribute.",
+    "previous": "Returnerar typens kvalificerade namn. Motsvarar hämtning av typens attribut :attr:`~type.__qualname__`.",
+    "proposal": "Returnerar typens kvalificerade namn. Motsvarar hämtning av typens attribut :attr:`~type.__qualname__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--type:s:3d6b332bcf792511c44b76b7fe7a74e1:l:sv",
+    "source": "Return the type's fully qualified name. Equivalent to ``f\"{type.__module__}.{type.__qualname__}\"``, or :attr:`type.__qualname__` if :attr:`type.__module__` is not a string or is equal to ``\"builtins\"``.",
+    "previous": "Returnerar typens fullständigt kvalificerade namn. Motsvarar ``f\"{type.__module__}.{type.__qualname__}\"``, eller :attr:`type.__qualname__` om :attr:`type.__module__` inte är en sträng eller är lika med ``\"builtins\"``.",
+    "proposal": "Returnerar typens fullständigt kvalificerade namn. Motsvarar ``f\"{type.__module__}.{type.__qualname__}\"``, eller :attr:`type.__qualname__` om :attr:`type.__module__` inte är en sträng eller är lika med ``\"builtins\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
