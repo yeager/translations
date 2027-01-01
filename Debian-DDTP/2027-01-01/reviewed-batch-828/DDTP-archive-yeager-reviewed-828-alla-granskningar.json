@@ -1,0 +1,117 @@
+{
+  "batch": "DDTP-archive-yeager-reviewed-828.json",
+  "batch_sha256": "cc5dd5a40038556c85b547d25aedc734a2c5d824fe6a150aa5623bd9ccfa665c",
+  "advisory_only": true,
+  "autoapproved": false,
+  "tools": [
+    "svlang",
+    "hunspell-sv",
+    "swedish-tm",
+    "l10n-lint",
+    "swedish-foss-terminology"
+  ],
+  "linter_revision": "9c6d393b3f4e58804084a3b05ddce111757f2af2",
+  "total": 1,
+  "all_five_reports_current": 1,
+  "lint_errors": 0,
+  "lint_warnings": 1,
+  "rows": [
+    {
+      "package": "whatweb",
+      "description_id": 131730,
+      "source_sha256": "a1c91d2a52246f9d2208a9ec8052777146d6ed75ca95e6e5ddf239a310d7dffd",
+      "candidate_sha256": "a230c03d5fe8584a607753ddd6d310c95a678b8dbbafb0b012b0d9dc1a84842d",
+      "tools_current": {
+        "svlang": true,
+        "hunspell-sv": true,
+        "swedish-tm": true,
+        "l10n-lint": true,
+        "swedish-foss-terminology": true
+      },
+      "all_five_reports_current": true,
+      "qa_passes": {
+        "language_checked": true,
+        "second_pass_checked": true,
+        "third_pass_checked": false,
+        "fourth_pass_checked": false
+      },
+      "live_source_checked": true,
+      "lint_errors": [],
+      "lint_warnings": [
+        {
+          "file": "/tmp/ddtp-l10n-lint-3yvby8f9/sv.po",
+          "line": 14,
+          "severity": "warning",
+          "rule": "forbidden-term",
+          "message": "Use 'insticksmodul' instead of the English word 'plugin'",
+          "context": "WhatWeb has over 900 plugins, each to recognise something different. It also identifies version numbers, email addresses, account IDs, web framework modules, SQL errors, and more.",
+          "package": "whatweb",
+          "field": "paragraph-2"
+        }
+      ],
+      "svlang": {
+        "naturalness_score": 10.0,
+        "rare_words": [
+          {
+            "word": "analytikpaket",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "cms",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "plugins",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "webbrammoduler",
+            "score": 1.0,
+            "rank": null
+          },
+          {
+            "word": "whatweb",
+            "score": 1.0,
+            "rank": null
+          }
+        ],
+        "naturalness_issues": [],
+        "anglicisms": [
+          {
+            "word": "plugins",
+            "suggestion": "insticksmoduler"
+          }
+        ],
+        "writing_issues": [],
+        "statistics": {
+          "sentence_count": 4,
+          "avg_sentence_length": 12.25,
+          "passive_ratio": 0.0,
+          "rare_word_count": 5,
+          "anglicism_count": 1,
+          "writing_issue_count": 0
+        }
+      },
+      "hunspell_unknown": [
+        "CMS",
+        "WhatWeb",
+        "analytikpaket",
+        "konto-IDs",
+        "plugins",
+        "webbrammoduler"
+      ],
+      "term_suggestions": [
+        {
+          "source": "Email addresses:",
+          "canonical": "E-postadresser:",
+          "confidence": 1.0,
+          "source_file": "/usr/share/swedish-foss-terminology/termbank-flat.csv"
+        }
+      ],
+      "tm_suggestions": []
+    }
+  ]
+}
