@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:081ce1f0aca0e5955a84bc003649ed96:l:sv",
+    "source": "1. Provides immediate detection of bugs due to misspelled attribute assignments.  Only attribute names specified in ``__slots__`` are allowed:",
+    "previous": "1. Ger omedelbar upptäckt av buggar som beror på felstavade attributtilldelningar.  Endast attributnamn som anges i ``__slots__`` är tillåtna:",
+    "proposal": "1. Ger omedelbar upptäckt av buggar som beror på felstavade attributtilldelningar.  Endast attributnamn som anges i ``__slots__`` är tillåtna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d89bd6d00d7e34098fa6bc9143b59567:l:sv",
+    "source": "class Vehicle:\n    __slots__ = ('id_number', 'make', 'model')",
+    "previous": "class Vehicle:\n    __slots__ = ('id_number', 'make', 'model')",
+    "proposal": "class Vehicle:\n    __slots__ = ('id_number', 'make', 'model')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:6039511494daa3d7c56991bc91e29ed0:l:sv",
+    "source": "2. Helps create immutable objects where descriptors manage access to private attributes stored in ``__slots__``:",
+    "previous": "2. Hjälper till att skapa oföränderliga objekt där deskriptorer hanterar åtkomst till privata attribut som lagras i ``__slots__``:",
+    "proposal": "2. Hjälper till att skapa oföränderliga objekt där deskriptorer hanterar åtkomst till privata attribut som lagras i ``__slots__``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:99e255491333f1f1031bef1dbb4b30d0:l:sv",
+    "source": "class Immutable:\n\n    __slots__ = ('_dept', '_name')          # Replace the instance dictionary\n\n    def __init__(self, dept, name):\n        self._dept = dept                   # Store to private attribute\n        self._name = name                   # Store to private attribute\n\n    @property                               # Read-only descriptor\n    def dept(self):\n        return self._dept\n\n    @property\n    def name(self):                         # Read-only descriptor\n        return self._name",
+    "previous": "class Immutable:\n\n    __slots__ = ('_dept', '_name')          # Replace the instance dictionary\n\n    def __init__(self, dept, name):\n        self._dept = dept                   # Store to private attribute\n        self._name = name                   # Store to private attribute\n\n    @property                               # Read-only descriptor\n    def dept(self):\n        return self._dept\n\n    @property\n    def name(self):                         # Read-only descriptor\n        return self._name",
+    "proposal": "class Immutable:\n\n    __slots__ = ('_dept', '_name')          # Replace the instance dictionary\n\n    def __init__(self, dept, name):\n        self._dept = dept                   # Store to private attribute\n        self._name = name                   # Store to private attribute\n\n    @property                               # Read-only descriptor\n    def dept(self):\n        return self._dept\n\n    @property\n    def name(self):                         # Read-only descriptor\n        return self._name",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d55190f2d07bd92b22b16468c8047813:l:sv",
+    "source": "3. Saves memory.  On a 64-bit Linux build, an instance with two attributes takes 48 bytes with ``__slots__`` and 152 bytes without.  This `flyweight design pattern <https://en.wikipedia.org/wiki/Flyweight_pattern>`_ likely only matters when a large number of instances are going to be created.",
+    "previous": "3. Sparar minne.  På en 64-bitars Linux-version tar en instans med två attribut 48 byte med ``__slots__`` och 152 byte utan.  Detta `flygviktsdesignmönster <https://en.wikipedia.org/wiki/Flyweight_pattern>`_ spelar troligen bara roll när ett stort antal instanser ska skapas.",
+    "proposal": "3. Sparar minne.  På en 64-bitars Linux-version tar en instans med två attribut 48 byte med ``__slots__`` och 152 byte utan.  Detta `flygviktsdesignmönster <https://en.wikipedia.org/wiki/Flyweight_pattern>`_ spelar troligen bara roll när ett stort antal instanser ska skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0ca1fa95ae4ae72a6dddf4ae0f5b6c36:l:sv",
+    "source": "4. Improves speed.  Reading instance variables is 35% faster with ``__slots__`` (as measured with Python 3.10 on an Apple M1 processor).",
+    "previous": "4. Förbättrar hastigheten.  Läsning av instansvariabler är 35% faster med ``__slots__`` (enligt mätning med Python 3.10 på en Apple M1-processor).",
+    "proposal": "4. Förbättrar hastigheten.  Läsning av instansvariabler är 35% faster med ``__slots__`` (enligt mätning med Python 3.10 på en Apple M1-processor).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:470292dd86433341025146f321de400d:l:sv",
+    "source": "from functools import cached_property\n\nclass CP:\n    __slots__ = ()                          # Eliminates the instance dict\n\n    @cached_property                        # Requires an instance dict\n    def pi(self):\n        return 4 * sum((-1.0)**n / (2.0*n + 1.0)\n                       for n in reversed(range(100_000)))",
+    "previous": "from functools import cached_property\n\nclass CP:\n    __slots__ = ()                          # Eliminates the instance dict\n\n    @cached_property                        # Requires an instance dict\n    def pi(self):\n        return 4 * sum((-1.0)**n / (2.0*n + 1.0)\n                       for n in reversed(range(100_000)))",
+    "proposal": "from functools import cached_property\n\nclass CP:\n    __slots__ = ()                          # Eliminates the instance dict\n\n    @cached_property                        # Requires an instance dict\n    def pi(self):\n        return 4 * sum((-1.0)**n / (2.0*n + 1.0)\n                       for n in reversed(range(100_000)))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:40ed455f364c565e760a157689c77caf:l:sv",
+    "source": "It is not possible to create an exact drop-in pure Python version of ``__slots__`` because it requires direct access to C structures and control over object memory allocation.  However, we can build a mostly faithful simulation where the actual C structure for slots is emulated by a private ``_slotvalues`` list.  Reads and writes to that private structure are managed by member descriptors:",
+    "previous": "Det är inte möjligt att skapa en exakt drop-in ren Python-version av ``__slots__`` eftersom det kräver direkt tillgång till C-strukturer och kontroll över objektminnesallokering.  Vi kan dock bygga en mestadels trogen simulering där den faktiska C-strukturen för slots emuleras av en privat ``_slotvalues``\\-lista.  Läsningar och skrivningar till den privata strukturen hanteras av medlemsdeskriptorer:",
+    "proposal": "Det går inte att skapa en exakt ersättning för ``__slots__`` i ren Python, eftersom det kräver direkt åtkomst till C-strukturer och kontroll över allokeringen av minne för objekt. Vi kan däremot bygga en i stort sett trogen simulering där en privat lista, ``_slotvalues``, efterliknar den faktiska C-strukturen för platserna. Medlemsdeskriptorer hanterar läsning och skrivning i den privata strukturen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:43a393b544e8ec3598e2d116956fad2c:l:sv",
+    "source": "The :meth:`!type.__new__` method takes care of adding member objects to class variables:",
+    "previous": "Metoden :meth:`!type.__new__` tar hand om att lägga till medlemsobjekt i klassvariabler:",
+    "proposal": "Metoden :meth:`!type.__new__` tar hand om att lägga till medlemsobjekt i klassvariabler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:1ce13eacdadce29c54fd6b0be7f50c6c:l:sv",
+    "source": "The :meth:`object.__new__` method takes care of creating instances that have slots instead of an instance dictionary.  Here is a rough simulation in pure Python:",
+    "previous": "Metoden :meth:`object.__new__` tar hand om att skapa instanser som har slots istället för en instansordbok.  Här är en grov simulering i ren Python:",
+    "proposal": "Metoden :meth:`object.__new__` skapar instanser med platser i stället för en instansordbok. Här är en enkel simulering i ren Python:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:a544e52eb99e7b6d393b54a454aaed99:l:sv",
+    "source": "class Object:\n    'Simulate how object.__new__() allocates memory for __slots__'\n\n    def __new__(cls, *args, **kwargs):\n        'Emulate object_new() in Objects/typeobject.c'\n        inst = super().__new__(cls)\n        if hasattr(cls, 'slot_names'):\n            empty_slots = [null] * len(cls.slot_names)\n            object.__setattr__(inst, '_slotvalues', empty_slots)\n        return inst\n\n    def __setattr__(self, name, value):\n        'Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c'\n        cls = type(self)\n        if hasattr(cls, 'slot_names') and name not in cls.slot_names:\n            raise AttributeError(\n                f'{cls.__name__!r} object has no attribute {name!r}'\n            )\n        super().__setattr__(name, value)\n\n    def __delattr__(self, name):\n        'Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c'\n        cls = type(self)\n        if hasattr(cls, 'slot_names') and name not in cls.slot_names:\n            raise AttributeError(\n                f'{cls.__name__!r} object has no attribute {name!r}'\n            )\n        super().__delattr__(name)",
+    "previous": "class Object:\n    'Simulate how object.__new__() allocates memory for __slots__'\n\n    def __new__(cls, *args, **kwargs):\n        'Emulate object_new() in Objects/typeobject.c'\n        inst = super().__new__(cls)\n        if hasattr(cls, 'slot_names'):\n            empty_slots = [null] * len(cls.slot_names)\n            object.__setattr__(inst, '_slotvalues', empty_slots)\n        return inst\n\n    def __setattr__(self, name, value):\n        'Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c'\n        cls = type(self)\n        if hasattr(cls, 'slot_names') and name not in cls.slot_names:\n            raise AttributeError(\n                f'{cls.__name__!r} object has no attribute {name!r}'\n            )\n        super().__setattr__(name, value)\n\n    def __delattr__(self, name):\n        'Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c'\n        cls = type(self)\n        if hasattr(cls, 'slot_names') and name not in cls.slot_names:\n            raise AttributeError(\n                f'{cls.__name__!r} object has no attribute {name!r}'\n            )\n        super().__delattr__(name)",
+    "proposal": "class Object:\n    'Simulate how object.__new__() allocates memory for __slots__'\n\n    def __new__(cls, *args, **kwargs):\n        'Emulate object_new() in Objects/typeobject.c'\n        inst = super().__new__(cls)\n        if hasattr(cls, 'slot_names'):\n            empty_slots = [null] * len(cls.slot_names)\n            object.__setattr__(inst, '_slotvalues', empty_slots)\n        return inst\n\n    def __setattr__(self, name, value):\n        'Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c'\n        cls = type(self)\n        if hasattr(cls, 'slot_names') and name not in cls.slot_names:\n            raise AttributeError(\n                f'{cls.__name__!r} object has no attribute {name!r}'\n            )\n        super().__setattr__(name, value)\n\n    def __delattr__(self, name):\n        'Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c'\n        cls = type(self)\n        if hasattr(cls, 'slot_names') and name not in cls.slot_names:\n            raise AttributeError(\n                f'{cls.__name__!r} object has no attribute {name!r}'\n            )\n        super().__delattr__(name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:901010db14e034c5e1b711f5eddd4e7e:l:sv",
+    "source": "To use the simulation in a real class, just inherit from :class:`!Object` and set the :term:`metaclass` to :class:`Type`:",
+    "previous": "För att använda simuleringen i en riktig klass är det bara att ärva från :class:`!Object` och sätta :term:`metaclass` till :class:`Type`:",
+    "proposal": "För att använda simuleringen i en riktig klass är det bara att ärva från :class:`!Object` och sätta :term:`metaclass` till :class:`Type`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:204a4ac9156051e5b1aee7bdd68fcff5:l:sv",
+    "source": "class H(Object, metaclass=Type):\n    'Instance variables stored in slots'\n\n    slot_names = ['x', 'y']\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y",
+    "previous": "class H(Object, metaclass=Type):\n    'Instance variables stored in slots'\n\n    slot_names = ['x', 'y']\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y",
+    "proposal": "class H(Object, metaclass=Type):\n    'Instance variables stored in slots'\n\n    slot_names = ['x', 'y']\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d780a536b4fd40f0d49b6a218df6a094:l:sv",
+    "source": "At this point, the metaclass has loaded member objects for *x* and *y*::",
+    "previous": "Vid det här laget har metaklassen laddat medlemsobjekt för *x* och *y*::",
+    "proposal": "Vid det här laget har metaklassen laddat medlemsobjekt för *x* och *y*::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:0e95b4656931e2a85f26a58e6b67b0d0:l:sv",
+    "source": "Misspelled or unassigned attributes will raise an exception:",
+    "previous": "Felstavade eller icke tilldelade attribut kommer att leda till ett undantag:",
+    "proposal": "Felstavade eller icke tilldelade attribut kommer att leda till ett undantag:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:824a370fb7ad732ef8428b430adaa181:l:sv",
+    "source": "An :class:`Enum` is a set of symbolic names bound to unique values.  They are similar to global variables, but they offer a more useful :func:`repr`, grouping, type-safety, and a few other features.",
+    "previous": "Ett :class:`Enum` är en uppsättning symboliska namn som är bundna till unika värden.  De liknar globala variabler, men de erbjuder en mer användbar :func:`repr`, gruppering, typsäkerhet och några andra funktioner.",
+    "proposal": "En :class:`Enum` är en uppsättning symboliska namn som är bundna till unika värden. De liknar globala variabler men erbjuder en mer användbar :func:`repr`, gruppering, typsäkerhet och några andra funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b23d463c87c1d284690278335db9d1ba:l:sv",
+    "source": "They are most useful when you have a variable that can take one of a limited selection of values.  For example, the days of the week::",
+    "previous": "De är mest användbara när du har en variabel som kan ta ett av ett begränsat urval av värden.  Till exempel veckodagarna::",
+    "proposal": "De är mest användbara när du har en variabel som kan ta ett av ett begränsat urval av värden.  Till exempel veckodagarna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a15847023e4059869c3a37e4fc36efe2:l:sv",
+    "source": "Or perhaps the RGB primary colors::",
+    "previous": "Eller kanske RGB-primärfärgerna::",
+    "proposal": "Eller kanske RGB-primärfärgerna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:916be00fbf348cfc7a872bb6f1138ceb:l:sv",
+    "source": "As you can see, creating an :class:`Enum` is as simple as writing a class that inherits from :class:`Enum` itself.",
+    "previous": "Som du kan se är det lika enkelt att skapa en :class:`Enum` som att skriva en klass som ärver från :class:`Enum` själv.",
+    "proposal": "Som du kan se är det lika enkelt att skapa en :class:`Enum` som att skriva en klass som ärver från :class:`Enum` själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:93371a808dea58c4b675cc6fa34421b1:l:sv",
+    "source": "Case of Enum Members",
+    "previous": "Fall med Enum-medlemmar",
+    "proposal": "Skiftläge för Enum-medlemmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

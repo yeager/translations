@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:57ad24c59f77e10be721350bfb8b71a2:l:sv",
+    "source": "f(type(obj), \\*args)",
+    "previous": "f(typ(obj), \\*args)",
+    "proposal": "f(type(obj), \\*args)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:7295b0464cb0e6cd2268428319195d47:l:sv",
+    "source": "f(cls, \\*args)",
+    "previous": "f(cls, \\*args)",
+    "proposal": "f(cls, \\*args)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d66bd21b4db69e34897b8d22bdc697bb:l:sv",
+    "source": "Static methods",
+    "previous": "Statiska metoder",
+    "proposal": "Statiska metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:3335140ea015c053a20130c414e9eac1:l:sv",
+    "source": "Static methods return the underlying function without changes.  Calling either ``c.f`` or ``C.f`` is the equivalent of a direct lookup into ``object.__getattribute__(c, \"f\")`` or ``object.__getattribute__(C, \"f\")``. As a result, the function becomes identically accessible from either an object or a class.",
+    "previous": "Statiska metoder returnerar den underliggande funktionen utan ändringar.  Anrop av antingen ``c.f`` eller ``C.f`` motsvarar en direkt uppslagning i ``object.__getattribute__(c, \"f\")`` eller ``object.__getattribute__(C, \"f\")``. Därmed blir funktionen identiskt tillgänglig från antingen ett objekt eller en klass.",
+    "proposal": "Statiska metoder returnerar den underliggande funktionen utan ändringar.  Anrop av antingen ``c.f`` eller ``C.f`` motsvarar en direkt uppslagning i ``object.__getattribute__(c, \"f\")`` eller ``object.__getattribute__(C, \"f\")``. Därmed blir funktionen identiskt tillgänglig från antingen ett objekt eller en klass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e68ddebe3326f27781a59be6871a6c59:l:sv",
+    "source": "Good candidates for static methods are methods that do not reference the ``self`` variable.",
+    "previous": "Bra kandidater för statiska metoder är metoder som inte refererar till variabeln ``self``.",
+    "proposal": "Bra kandidater för statiska metoder är metoder som inte refererar till variabeln ``self``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:3a4aefdafd8fc478f34601347e376f7f:l:sv",
+    "source": "For instance, a statistics package may include a container class for experimental data.  The class provides normal methods for computing the average, mean, median, and other descriptive statistics that depend on the data. However, there may be useful functions which are conceptually related but do not depend on the data.  For instance, ``erf(x)`` is handy conversion routine that comes up in statistical work but does not directly depend on a particular dataset. It can be called either from an object or the class:  ``s.erf(1.5) --> 0.9332`` or ``Sample.erf(1.5) --> 0.9332``.",
+    "previous": "Ett statistikpaket kan t.ex. innehålla en containerklass för experimentella data.  Klassen innehåller normala metoder för att beräkna genomsnitt, medelvärde, median och annan beskrivande statistik som är beroende av data. Det kan dock finnas användbara funktioner som är begreppsmässigt relaterade men som inte är beroende av data.  Till exempel är ``erf(x)`` en praktisk konverteringsrutin som förekommer i statistiskt arbete men som inte är direkt beroende av en viss dataset. Den kan anropas antingen från ett objekt eller en klass:  ``s.erf(1.5) --> 0.9332`` eller ``Sample.erf(1.5) --> 0.9332``.",
+    "proposal": "Ett statistikpaket kan till exempel innehålla en behållarklass för experimentella data. Klassen har vanliga metoder för att beräkna genomsnitt, medelvärde, median och annan beskrivande statistik som beror på data. Det kan också finnas användbara funktioner som hör till området men inte beror på data. Funktionen ``erf(x)`` är till exempel en praktisk omvandlingsrutin inom statistiken som inte är direkt beroende av en viss datamängd. Den kan anropas från ett objekt eller en klass: ``s.erf(1.5) --> 0.9332`` eller ``Sample.erf(1.5) --> 0.9332``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:cace638cb21685d940593dba6e2056f3:l:sv",
+    "source": "Since static methods return the underlying function with no changes, the example calls are unexciting:",
+    "previous": "Eftersom statiska metoder returnerar den underliggande funktionen utan några ändringar är exempelanropen inte särskilt spännande:",
+    "proposal": "Eftersom statiska metoder returnerar den underliggande funktionen utan några ändringar är exempelanropen inte särskilt spännande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:e0a41f99792dfedc56065ab6efd7e154:l:sv",
+    "source": "class E:\n    @staticmethod\n    def f(x):\n        return x * 10",
+    "previous": "class E:\n    @staticmethod\n    def f(x):\n        return x * 10",
+    "proposal": "class E:\n    @staticmethod\n    def f(x):\n        return x * 10",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:b9990114c184197b979834e1e8092e7c:l:sv",
+    "source": "import functools\n\nclass StaticMethod:\n    \"Emulate PyStaticMethod_Type() in Objects/funcobject.c\"\n\n    def __init__(self, f):\n        self.f = f\n        functools.update_wrapper(self, f)\n\n    def __get__(self, obj, objtype=None):\n        return self.f\n\n    def __call__(self, *args, **kwds):\n        return self.f(*args, **kwds)\n\n    @property\n    def __annotations__(self):\n        return self.f.__annotations__",
+    "previous": "import functools\n\nclass StaticMethod:\n    \"Emulate PyStaticMethod_Type() in Objects/funcobject.c\"\n\n    def __init__(self, f):\n        self.f = f\n        functools.update_wrapper(self, f)\n\n    def __get__(self, obj, objtype=None):\n        return self.f\n\n    def __call__(self, *args, **kwds):\n        return self.f(*args, **kwds)\n\n    @property\n    def __annotations__(self):\n        return self.f.__annotations__",
+    "proposal": "import functools\n\nclass StaticMethod:\n    \"Emulate PyStaticMethod_Type() in Objects/funcobject.c\"\n\n    def __init__(self, f):\n        self.f = f\n        functools.update_wrapper(self, f)\n\n    def __get__(self, obj, objtype=None):\n        return self.f\n\n    def __call__(self, *args, **kwds):\n        return self.f(*args, **kwds)\n\n    @property\n    def __annotations__(self):\n        return self.f.__annotations__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:d5e10722c942b1610dd1c481021e9d5a:l:sv",
+    "source": "The :func:`functools.update_wrapper` call adds a ``__wrapped__`` attribute that refers to the underlying function.  Also it carries forward the attributes necessary to make the wrapper look like the wrapped function, including :attr:`~function.__name__`, :attr:`~function.__qualname__`, and :attr:`~function.__doc__`.",
+    "previous": "Anropet :func:`functools.update_wrapper` lägger till ett ``__wrapped__``\\-attribut som refererar till den underliggande funktionen.  Det överför också de attribut som är nödvändiga för att få omslaget att se ut som den omslutna funktionen, inklusive :attr:`~function.__name__`, :attr:`~function.__qualname__` och :attr:`~function.__doc__`.",
+    "proposal": "Anropet till :func:`functools.update_wrapper` lägger till ett ``__wrapped__``-attribut som refererar till den underliggande funktionen. Det för också vidare de attribut som behövs för att omslaget ska likna den omslutna funktionen, bland annat :attr:`~function.__name__`, :attr:`~function.__qualname__` och :attr:`~function.__doc__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:28656dce8da8f95eaba97fe26bc72790:l:sv",
+    "source": "Class methods",
+    "previous": "Klassmetoder",
+    "proposal": "Klassmetoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:65d6ed840816d01356d31cfc706494ae:l:sv",
+    "source": "Unlike static methods, class methods prepend the class reference to the argument list before calling the function.  This format is the same for whether the caller is an object or a class:",
+    "previous": "Till skillnad från statiska metoder lägger klassmetoder till klassreferensen i argumentlistan innan funktionen anropas.  Detta format är detsamma oavsett om den som anropar är ett objekt eller en klass:",
+    "proposal": "Till skillnad från statiska metoder lägger klassmetoder till klassreferensen i argumentlistan innan funktionen anropas.  Detta format är detsamma oavsett om den som anropar är ett objekt eller en klass:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:68eaef0ac5e3c934fdcfc87252b3d2d2:l:sv",
+    "source": "class F:\n    @classmethod\n    def f(cls, x):\n        return cls.__name__, x",
+    "previous": "class F:\n    @classmethod\n    def f(cls, x):\n        return cls.__name__, x",
+    "proposal": "class F:\n    @classmethod\n    def f(cls, x):\n        return cls.__name__, x",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:36274fa4ef2da5e757f917aaa4e5e189:l:sv",
+    "source": "This behavior is useful whenever the method only needs to have a class reference and does not rely on data stored in a specific instance.  One use for class methods is to create alternate class constructors.  For example, the classmethod :func:`dict.fromkeys` creates a new dictionary from a list of keys.  The pure Python equivalent is:",
+    "previous": "Detta beteende är användbart när metoden bara behöver ha en klassreferens och inte förlitar sig på data som lagras i en specifik instans.  Ett sätt att använda klassmetoder är att skapa alternativa klasskonstruktörer.  Till exempel skapar klassmetoden :func:`dict.fromkeys` en ny ordbok från en lista med nycklar.  Den rena Python-ekvivalenten är:",
+    "proposal": "Detta beteende är användbart när metoden bara behöver ha en klassreferens och inte förlitar sig på data som lagras i en specifik instans.  Ett sätt att använda klassmetoder är att skapa alternativa klasskonstruktörer.  Till exempel skapar klassmetoden :func:`dict.fromkeys` en ny ordbok från en lista med nycklar.  Den rena Python-ekvivalenten är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:954e87d382f8888fddf8f2720b0ee8fe:l:sv",
+    "source": "class Dict(dict):\n    @classmethod\n    def fromkeys(cls, iterable, value=None):\n        \"Emulate dict_fromkeys() in Objects/dictobject.c\"\n        d = cls()\n        for key in iterable:\n            d[key] = value\n        return d",
+    "previous": "class Dict(dict):\n    @classmethod\n    def fromkeys(cls, iterable, value=None):\n        \"Emulate dict_fromkeys() in Objects/dictobject.c\"\n        d = cls()\n        for key in iterable:\n            d[key] = value\n        return d",
+    "proposal": "class Dict(dict):\n    @classmethod\n    def fromkeys(cls, iterable, value=None):\n        \"Emulate dict_fromkeys() in Objects/dictobject.c\"\n        d = cls()\n        for key in iterable:\n            d[key] = value\n        return d",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:c74cd1503864b6a70289aa7071992c2b:l:sv",
+    "source": "Now a new dictionary of unique keys can be constructed like this:",
+    "previous": "Nu kan en ny ordbok med unika nycklar konstrueras så här:",
+    "proposal": "Nu kan en ny ordbok med unika nycklar konstrueras så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:4d4f539894f102864ab82b342af76e88:l:sv",
+    "source": "import functools\n\nclass ClassMethod:\n    \"Emulate PyClassMethod_Type() in Objects/funcobject.c\"\n\n    def __init__(self, f):\n        self.f = f\n        functools.update_wrapper(self, f)\n\n    def __get__(self, obj, cls=None):\n        if cls is None:\n            cls = type(obj)\n        return MethodType(self.f, cls)",
+    "previous": "import functools\n\nclass ClassMethod:\n    \"Emulate PyClassMethod_Type() in Objects/funcobject.c\"\n\n    def __init__(self, f):\n        self.f = f\n        functools.update_wrapper(self, f)\n\n    def __get__(self, obj, cls=None):\n        if cls is None:\n            cls = type(obj)\n        return MethodType(self.f, cls)",
+    "proposal": "import functools\n\nclass ClassMethod:\n    \"Emulate PyClassMethod_Type() in Objects/funcobject.c\"\n\n    def __init__(self, f):\n        self.f = f\n        functools.update_wrapper(self, f)\n\n    def __get__(self, obj, cls=None):\n        if cls is None:\n            cls = type(obj)\n        return MethodType(self.f, cls)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:f85d9ee9cf3b33a35a9c4a4521bb161c:l:sv",
+    "source": "The :func:`functools.update_wrapper` call in ``ClassMethod`` adds a ``__wrapped__`` attribute that refers to the underlying function.  Also it carries forward the attributes necessary to make the wrapper look like the wrapped function: :attr:`~function.__name__`, :attr:`~function.__qualname__`, :attr:`~function.__doc__`, and :attr:`~function.__annotations__`.",
+    "previous": "Anropet :func:`functools.update_wrapper` i ``ClassMethod`` lägger till ett ``__wrapped__``\\-attribut som refererar till den underliggande funktionen.  Det för också vidare de attribut som är nödvändiga för att få omslaget att se ut som den omslutna funktionen: :attr:`~function.__name__`, :attr:`~function.__qualname__`, :attr:`~function.__doc__`, och :attr:`~function.__annotations__`.",
+    "proposal": "Anropet :func:`functools.update_wrapper` i ``ClassMethod`` lägger till ett ``__wrapped__``\\-attribut som refererar till den underliggande funktionen.  Det för också vidare de attribut som är nödvändiga för att få omslaget att se ut som den omslutna funktionen: :attr:`~function.__name__`, :attr:`~function.__qualname__`, :attr:`~function.__doc__`, och :attr:`~function.__annotations__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:07b607b5d4114d3883179e86e9f60e00:l:sv",
+    "source": "Member objects and __slots__",
+    "previous": "Medlemsobjekt och __slots__",
+    "proposal": "Medlemsobjekt och __slots__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--descriptor:s:40622f5a2022d4516097c8a130f8cb6c:l:sv",
+    "source": "When a class defines ``__slots__``, it replaces instance dictionaries with a fixed-length array of slot values.  From a user point of view that has several effects:",
+    "previous": "När en klass definierar ``__slots__`` ersätter den instansordböcker med en array av slot-värden med fast längd.  Ur användarens synvinkel har detta flera effekter:",
+    "proposal": "När en klass definierar ``__slots__`` ersätter den instansordböcker med en array av fast längd för platsvärdena. För användaren får detta flera följder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

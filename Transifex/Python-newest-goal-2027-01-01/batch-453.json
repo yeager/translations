@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:9a0480eb98670ccb8cfd8cd94775dc88:l:sv",
+    "source": "Because Enums are used to represent constants, and to help avoid issues with name clashes between mixin-class methods/attributes and enum names, we strongly recommend using UPPER_CASE names for members, and will be using that style in our examples.",
+    "previous": "Eftersom enumer används för att representera konstanter, och för att undvika namnkrockar mellan metoder/attribut i mixin-klasser och enumnamn, rekommenderar vi starkt att du använder UPPER_CASE-namn för medlemmar, och vi kommer att använda den stilen i våra exempel.",
+    "proposal": "Eftersom uppräkningar används för att representera konstanter, och för att undvika namnkrockar mellan metoder eller attribut i mixinklassen och namn i uppräkningen, rekommenderar vi starkt namn med UPPER_CASE för medlemmarna. Vi använder den stilen i exemplen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:62e3b3e5dde9de70babce94f7e2de3ba:l:sv",
+    "source": "Depending on the nature of the enum a member's value may or may not be important, but either way that value can be used to get the corresponding member::",
+    "previous": "Beroende på enumets karaktär kan en medlems värde vara viktigt eller inte, men i vilket fall som helst kan det värdet användas för att få motsvarande medlem::",
+    "proposal": "Beroende på enumets karaktär kan en medlems värde vara viktigt eller inte, men i vilket fall som helst kan det värdet användas för att få motsvarande medlem::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c618e0346207bbd41f964908be4fd0ce:l:sv",
+    "source": ">>> Weekday(3)\n<Weekday.WEDNESDAY: 3>",
+    "previous": ">>> Weekday(3)\n<Weekday.WEDNESDAY: 3>",
+    "proposal": ">>> Weekday(3)\n<Weekday.WEDNESDAY: 3>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:cceef1c6676677536d50c866df46091d:l:sv",
+    "source": "As you can see, the ``repr()`` of a member shows the enum name, the member name, and the value.  The ``str()`` of a member shows only the enum name and member name::",
+    "previous": "Som du kan se visar ``repr()`` för en medlem enumnamnet, medlemsnamnet och värdet.  ``str()`` för en medlem visar bara enumnamnet och medlemsnamnet::",
+    "proposal": "Som du kan se visar ``repr()`` för en medlem enumnamnet, medlemsnamnet och värdet.  ``str()`` för en medlem visar bara enumnamnet och medlemsnamnet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:85aca3c2904f7f79f8d222beb9969419:l:sv",
+    "source": ">>> print(Weekday.THURSDAY)\nWeekday.THURSDAY",
+    "previous": ">>> print(Weekday.THURSDAY)\nWeekday.THURSDAY",
+    "proposal": ">>> print(Weekday.THURSDAY)\nWeekday.THURSDAY",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:9f2a9bf065b77ec3e235c2cae9c189d3:l:sv",
+    "source": "The *type* of an enumeration member is the enum it belongs to::",
+    "previous": "*Typen* av en uppräkningsmedlem är den uppräkning som den tillhör::",
+    "proposal": "*Typen* för en medlem i en uppräkning är den uppräkning som medlemmen tillhör::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b3b248f8e1f4185adb58e4368dd8ee60:l:sv",
+    "source": ">>> type(Weekday.MONDAY)\n<enum 'Weekday'>\n>>> isinstance(Weekday.FRIDAY, Weekday)\nTrue",
+    "previous": ">>> type(Weekday.MONDAY)\n<enum 'Weekday'>\n>>> isinstance(Weekday.FRIDAY, Weekday)\nTrue",
+    "proposal": ">>> type(Weekday.MONDAY)\n<enum 'Weekday'>\n>>> isinstance(Weekday.FRIDAY, Weekday)\nTrue",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b5b6fd603756adfd6523e430e79c48f3:l:sv",
+    "source": "Enum members have an attribute that contains just their :attr:`!name`::",
+    "previous": "Enum-medlemmar har ett attribut som bara innehåller deras :attr:`!name`::",
+    "proposal": "Enum-medlemmar har ett attribut som bara innehåller deras :attr:`!name`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:8eab45079a8bbc898d4633f9ab5bfeb2:l:sv",
+    "source": ">>> print(Weekday.TUESDAY.name)\nTUESDAY",
+    "previous": ">>> print(Weekday.TUESDAY.name)\nTUESDAY",
+    "proposal": ">>> print(Weekday.TUESDAY.name)\nTUESDAY",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:63bfd51f7d29c9910624eeb0b23752ae:l:sv",
+    "source": "Likewise, they have an attribute for their :attr:`!value`::",
+    "previous": "På samma sätt har de ett attribut för sin :attr:`!value`::",
+    "proposal": "På samma sätt har de ett attribut för sin :attr:`!value`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:3b797078dd5d857849ce839493d414f7:l:sv",
+    "source": "Unlike many languages that treat enumerations solely as name/value pairs, Python Enums can have behavior added.  For example, :class:`datetime.date` has two methods for returning the weekday: :meth:`~datetime.date.weekday` and :meth:`~datetime.date.isoweekday`. The difference is that one of them counts from 0-6 and the other from 1-7. Rather than keep track of that ourselves we can add a method to the :class:`!Weekday` enum to extract the day from the :class:`~datetime.date` instance and return the matching enum member::",
+    "previous": "Till skillnad från många språk som behandlar uppräkningar enbart som namn/värde-par, kan Python Enums få beteende tillagt.  Till exempel har :class:`datetime.date` två metoder för att returnera veckodagen: :meth:`~datetime.date.weekday` och :meth:`~datetime.date.isoweekday`. Skillnaden är att en av dem räknar från 0-6 och den andra från 1-7. Istället för att hålla reda på det själva kan vi lägga till en metod till :class:`!Weekday` enum för att extrahera dagen från :class:`~datetime.date` instansen och returnera den matchande enum medlemmen::",
+    "proposal": "Till skillnad från många språk, där uppräkningar enbart består av namn och värden, kan Pythons uppräkningar ha beteende. Till exempel har :class:`datetime.date` två metoder för att returnera veckodagen: :meth:`~datetime.date.weekday` och :meth:`~datetime.date.isoweekday`. Skillnaden är att den ena räknar från 0 till 6 och den andra från 1 till 7. I stället för att hålla reda på det själva kan vi lägga till en metod i :class:`!Weekday` som hämtar dagen från instansen av :class:`~datetime.date` och returnerar motsvarande medlem i uppräkningen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:a4afa4c74d6d20ef27d97fae6ff7c4bb:l:sv",
+    "source": "@classmethod\ndef from_date(cls, date):\n    return cls(date.isoweekday())",
+    "previous": "@classmethod\ndef from_date(cls, date):\n    return cls(date.isoweekday())",
+    "proposal": "@classmethod\ndef from_date(cls, date):\n    return cls(date.isoweekday())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:f3f23d37886b55d18f2fd178a30e0dee:l:sv",
+    "source": "The complete :class:`!Weekday` enum now looks like this::",
+    "previous": "Den kompletta :class:`!Weekday` enum ser nu ut så här::",
+    "proposal": "Den kompletta :class:`!Weekday` enum ser nu ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:aea095095f8cab34fe1fe3d0f92f4835:l:sv",
+    "source": "Now we can find out what today is!  Observe::",
+    "previous": "Nu kan vi ta reda på vad det är för dag!  Observera::",
+    "proposal": "Nu kan vi ta reda på vad det är för dag!  Observera::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:4eb76a356356d68ece9b5b794c0725f6:l:sv",
+    "source": "Of course, if you're reading this on some other day, you'll see that day instead.",
+    "previous": "Om du läser det här någon annan dag får du naturligtvis se den dagen i stället.",
+    "proposal": "Om du läser det här någon annan dag får du naturligtvis se den dagen i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:c431e97c8e98cd60d76bbdb486763674:l:sv",
+    "source": "This :class:`!Weekday` enum is great if our variable only needs one day, but what if we need several?  Maybe we're writing a function to plot chores during a week, and don't want to use a :class:`list` -- we could use a different type of :class:`Enum`::",
+    "previous": "Denna :class:`!Weekday` enum är bra om vår variabel bara behöver en dag, men vad händer om vi behöver flera?  Vi kanske skriver en funktion för att plotta sysslor under en vecka, och vill inte använda en :class:`list` -- vi kan använda en annan typ av :class:`Enum`::",
+    "proposal": "Den här uppräkningen :class:`!Weekday` fungerar bra om variabeln bara behöver ange en dag. Men om vi behöver flera? Vi kanske skriver en funktion för att planera sysslor under en vecka och inte vill använda en :class:`list`. Då kan vi använda en annan typ av :class:`Enum`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:fa6ebc9ce0c1cda0f5550ee9f340ed1f:l:sv",
+    "source": "We've changed two things: we're inherited from :class:`Flag`, and the values are all powers of 2.",
+    "previous": "Vi har ändrat två saker: vi ärver från :class:`Flag`, och värdena är alla potenser av 2.",
+    "proposal": "Vi har ändrat två saker: vi ärver från :class:`Flag`, och värdena är alla potenser av 2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:b4de36dd778a01f72233c480c33838fb:l:sv",
+    "source": "Just like the original :class:`!Weekday` enum above, we can have a single selection::",
+    "previous": "Precis som i den ursprungliga :class:`!Weekday` enum ovan kan vi ha ett enda val::",
+    "proposal": "Precis som i den ursprungliga :class:`!Weekday` enum ovan kan vi ha ett enda val::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:690d81168d48545f966a5cc99ef55901:l:sv",
+    "source": ">>> first_week_day = Weekday.MONDAY\n>>> first_week_day\n<Weekday.MONDAY: 1>",
+    "previous": ">>> first_week_day = Weekday.MONDAY\n>>> first_week_day\n<Weekday.MONDAY: 1>",
+    "proposal": ">>> first_week_day = Weekday.MONDAY\n>>> first_week_day\n<Weekday.MONDAY: 1>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--enum:s:019107991aeb8229d978bcda2401afaa:l:sv",
+    "source": "But :class:`Flag` also allows us to combine several members into a single variable::",
+    "previous": "Men :class:`Flag` tillåter oss också att kombinera flera medlemmar i en enda variabel::",
+    "proposal": "Men :class:`Flag` tillåter oss också att kombinera flera medlemmar i en enda variabel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
