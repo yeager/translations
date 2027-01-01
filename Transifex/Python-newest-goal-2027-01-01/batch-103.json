@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:94c1e0393261bb1cd3ba48033656a6e1:l:sv",
+    "source": "The internal buffer of :c:type:`PyBytesObject` always includes an extra trailing null byte for compatibility with null terminated C strings. This extra byte is not counted in :c:func:`PyBytes_Size` nor in the various *length* and *size* arguments of the functions below.",
+    "previous": null,
+    "proposal": "Den interna bufferten för :c:type:`PyBytesObject` innehåller alltid en extra avslutande nollbyte för kompatibilitet med nollterminerade C-strängar. Den extra byten räknas varken i :c:func:`PyBytes_Size` eller i funktionernas olika argument för *length* och *size* nedan.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:054a67ce1219335035cc9301b8f2c6e4:l:sv",
+    "source": "Use the :c:type:`PyBytesWriter` API instead of ``PyBytes_FromStringAndSize(NULL, len)``.",
+    "previous": null,
+    "proposal": "Använd API:t för :c:type:`PyBytesWriter` i stället för ``PyBytes_FromStringAndSize(NULL, len)``.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:4967e6a47febadf5241695c0eb3b378f:l:sv",
+    "source": "If the object implements the buffer protocol, then the buffer must not be mutated while the bytes object is being created.",
+    "previous": null,
+    "proposal": "Om objektet implementerar buffertprotokollet får bufferten inte ändras medan bytesobjektet skapas.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:17ced10751bd51b100dfe18f1e88337f:l:sv",
+    "source": "Create a new bytes object in *\\*bytes* containing the contents of *newpart* appended to *bytes*; the caller will own the new reference. The reference to the old value of *bytes* will be \":term:`stolen <steal>`\". If the new object cannot be created, the old reference to *bytes* will still be \"stolen\", the value of *\\*bytes* will be set to ``NULL``, and the appropriate exception will be set.",
+    "previous": null,
+    "proposal": "Skapa ett nytt bytesobjekt i *\\*bytes* som innehåller innehållet i *newpart* tillagt efter *bytes*. Anroparen äger den nya referensen. Referensen till det gamla värdet i *bytes* blir ”:term:`stulen <steal>`”. Om det nya objektet inte kan skapas ”stjäls” ändå den gamla referensen till *bytes*, värdet i *\\*bytes* sätts till ``NULL`` och lämpligt undantag anges.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:c989cfcf63cdaf096aa377d5814a2d08:l:sv",
+    "source": "If *newpart* implements the buffer protocol, then the buffer must not be mutated while the new bytes object is being created.",
+    "previous": null,
+    "proposal": "Om *newpart* implementerar buffertprotokollet får bufferten inte ändras medan det nya bytesobjektet skapas.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:044aec230f2f37fef84a980b0229c4d6:l:sv",
+    "source": "If *iterable* objects implement the buffer protocol, then the buffers must not be mutated while the new bytes object is being created.",
+    "previous": null,
+    "proposal": "Om objekten i *iterable* implementerar buffertprotokollet får buffertarna inte ändras medan det nya bytesobjektet skapas.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:0d4c7040923bd97883c7642cc45f9206:l:sv",
+    "source": "Use the :c:type:`PyBytesWriter` API instead.",
+    "previous": null,
+    "proposal": "Använd API:t för :c:type:`PyBytesWriter` i stället.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:7c11253caf09bb8cec83f34a1313219c:l:sv",
+    "source": "Get the string representation of *bytes*. This function is currently used to implement :meth:`!bytes.__repr__` in Python.",
+    "previous": null,
+    "proposal": "Hämta strängrepresentationen av *bytes*. Den här funktionen används för närvarande för att implementera :meth:`!bytes.__repr__` i Python.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:523a7e3e68d0d32f61bc9ac4d393d113:l:sv",
+    "source": "This function does not do type checking; it is undefined behavior to pass *bytes* as a non-bytes object or ``NULL``.",
+    "previous": null,
+    "proposal": "Funktionen kontrollerar inte typen. Det är odefinierat beteende att skicka ett objekt som inte är bytes som *bytes* eller att skicka ``NULL``.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:0652684ba49fc37792889d1ac00be425:l:sv",
+    "source": "If *smartquotes* is true, the representation will use a double-quoted string instead of single-quoted string when single-quotes are present in *bytes*. For example, the byte string ``'Python'`` would be represented as ``b\"'Python'\"`` when *smartquotes* is true, or ``b'\\'Python\\''`` when it is false.",
+    "previous": null,
+    "proposal": "Om *smartquotes* är sant använder representationen en sträng inom dubbla citattecken i stället för enkla när *bytes* innehåller enkla citattecken. Bytessträngen ``'Python'`` skulle till exempel representeras som ``b\"'Python'\"`` när *smartquotes* är sant, eller som ``b'\\'Python\\''`` när det är falskt.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:3ad4ad321a44966a252d1e52d7c02e53:l:sv",
+    "source": "On success, this function returns a :term:`strong reference` to a :class:`str` object containing the representation. On failure, this returns ``NULL`` with an exception set.",
+    "previous": null,
+    "proposal": "Vid framgång returnerar funktionen en :term:`stark referens <strong reference>` till ett :class:`str`-objekt som innehåller representationen. Vid fel returneras ``NULL`` och ett undantag anges.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:9450cadef4d2e020c0337e741dc9c319:l:sv",
+    "source": "Unescape a backslash-escaped string *s*. *s* must not be ``NULL``. *len* must be the size of *s*.",
+    "previous": null,
+    "proposal": "Avkoda en sträng *s* med omvända snedstreck som escape-tecken. *s* får inte vara ``NULL``. *len* måste vara storleken på *s*.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:7f8a536b8fbaaa429f134a3c5887b381:l:sv",
+    "source": "*errors* must be one of ``\"strict\"``, ``\"replace\"``, or ``\"ignore\"``. If *errors* is ``NULL``, then ``\"strict\"`` is used by default.",
+    "previous": null,
+    "proposal": "*errors* måste vara en av ``\"strict\"``, ``\"replace\"`` eller ``\"ignore\"``. Om *errors* är ``NULL`` används ``\"strict\"`` som standard.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:8fd0cffdf2f8d1a1415cdfab82c89217:l:sv",
+    "source": "On success, this function returns a :term:`strong reference` to a Python :class:`bytes` object containing the unescaped string. On failure, this function returns ``NULL`` with an exception set.",
+    "previous": null,
+    "proposal": "Vid framgång returnerar funktionen en :term:`stark referens <strong reference>` till ett Python-objekt av typen :class:`bytes` som innehåller den avkodade strängen. Vid fel returneras ``NULL`` och ett undantag anges.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:c5edd23eafc5fb2e069b6fdb7e882b0c:l:sv",
+    "source": "*unicode* and *recode_encoding* are now unused.",
+    "previous": null,
+    "proposal": "*unicode* och *recode_encoding* används inte längre.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]
