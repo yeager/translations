@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b55f102e014424ea7891736296e678fa:l:sv",
+    "source": "Information about the default and minimum can be found in :data:`sys.int_info`:",
+    "previous": "Information om standard- och minimivärden finns i :data:`sys.int_info`:",
+    "proposal": "Information om standard- och minimivärden finns i :data:`sys.int_info`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:fa3565c20605ba3c51e9f0d9b4d7f9e7:l:sv",
+    "source": ":data:`sys.int_info.default_max_str_digits <sys.int_info>` is the compiled-in default limit.",
+    "previous": ":data:`sys.int_info.default_max_str_digits <sys.int_info>` är den kompilerade standardgränsen.",
+    "proposal": ":data:`sys.int_info.default_max_str_digits <sys.int_info>` är den kompilerade standardgränsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:46174b83c324b628ae1df124f34ed99c:l:sv",
+    "source": ":data:`sys.int_info.str_digits_check_threshold <sys.int_info>` is the lowest accepted value for the limit (other than 0 which disables it).",
+    "previous": ":data:`sys.int_info.str_digits_check_threshold <sys.int_info>` är det lägsta accepterade värdet för gränsen (annat än 0 som inaktiverar den).",
+    "proposal": ":data:`sys.int_info.str_digits_check_threshold <sys.int_info>` är det lägsta accepterade värdet för gränsen (annat än 0 som inaktiverar den).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ab53f504e5294f729ef59efce94f93e6:l:sv",
+    "source": "Setting a low limit *can* lead to problems. While rare, code exists that contains integer constants in decimal in their source that exceed the minimum threshold. A consequence of setting the limit is that Python source code containing decimal integer literals longer than the limit will encounter an error during parsing, usually at startup time or import time or even at installation time - anytime an up to date ``.pyc`` does not already exist for the code. A workaround for source that contains such large constants is to convert them to ``0x`` hexadecimal form as it has no limit.",
+    "previous": "Att sätta en låg gräns *kan* leda till problem. Även om det är sällsynt finns det kod som innehåller heltalskonstanter i decimal i sin källa som överskrider minimigränsen. En konsekvens av att sätta gränsen är att Python-källkod som innehåller decimala heltalslitteraler som är längre än gränsen kommer att stöta på ett fel under parsning, vanligtvis vid starttid eller importtid eller till och med vid installationstid - när som helst en uppdaterad ``.pyc`` inte redan finns för koden. En lösning för källkod som innehåller så stora konstanter är att konvertera dem till hexadecimal form ``0x`` eftersom den inte har någon gräns.",
+    "proposal": "Att sätta en låg gräns *kan* leda till problem. Även om det är sällsynt finns det kod som innehåller heltalskonstanter i decimal form i källkoden som överskrider minimigränsen. En konsekvens av att sätta gränsen är att Python-källkod som innehåller decimala heltalslitteraler som är längre än gränsen kommer att stöta på ett fel under parsning, vanligtvis vid start, import eller till och med installation - när en aktuell ``.pyc`` inte redan finns för koden. En lösning för källkod som innehåller så stora konstanter är att konvertera dem till hexadecimal form med prefixet ``0x`` eftersom den inte har någon gräns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b5f879a262fa7e3566c6a191188e9e9e:l:sv",
+    "source": "Test your application thoroughly if you use a low limit. Ensure your tests run with the limit set early via the environment or flag so that it applies during startup and even during any installation step that may invoke Python to precompile ``.py`` sources to ``.pyc`` files.",
+    "previous": "Testa din applikation noggrant om du använder en låg gräns. Se till att dina tester körs med gränsen inställd tidigt via miljön eller flaggan så att den gäller under uppstart och även under alla installationssteg som kan anropa Python för att förkompilera ``.py``\\-källor till ``.pyc``\\-filer.",
+    "proposal": "Testa din applikation noggrant om du använder en låg gräns. Se till att dina tester körs med gränsen inställd tidigt via miljön eller flaggan så att den gäller under uppstart och även under alla installationssteg som kan anropa Python för att förkompilera ``.py``\\-källor till ``.pyc``\\-filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:88b08c8d42891fcb83cd7e656ebe396c:l:sv",
+    "source": "The default :data:`sys.int_info.default_max_str_digits` is expected to be reasonable for most applications. If your application requires a different limit, set it from your main entry point using Python version agnostic code as these APIs were added in security patch releases in versions before 3.12.",
+    "previous": "Standardvärdet :data:`sys.int_info.default_max_str_digits` förväntas vara rimligt för de flesta applikationer. Om ditt program kräver en annan gräns, ställ in den från din huvudingångspunkt med Python-version agnostisk kod eftersom dessa API:er lades till i säkerhetsuppdateringar i versioner före 3.12.",
+    "proposal": "Standardvärdet :data:`sys.int_info.default_max_str_digits` förväntas vara rimligt för de flesta applikationer. Om ditt program kräver en annan gräns, ställ in den från din huvudingångspunkt med kod som fungerar oberoende av Python-version eftersom dessa API:er lades till i säkerhetsuppdateringar i versioner före 3.12.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:93191fa51e139dfbecc4939d2a24640f:l:sv",
+    "source": "If you need to disable it entirely, set it to ``0``.",
+    "previous": "Om du behöver inaktivera det helt, ställ in det på ``0``.",
+    "proposal": "Om du behöver inaktivera gränsen helt, sätt den till ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:fab6ecf50e070c0702a8a091e38f4ea1:l:sv",
+    "source": "Additional information on these special methods may be found in the Python Reference Manual (:ref:`customization`).",
+    "previous": "Ytterligare information om dessa specialmetoder finns i Pythons referensmanual (:ref:`customization`).",
+    "proposal": "Ytterligare information om dessa specialmetoder finns i Pythons referensmanual (:ref:`customization`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:822db24ccdc115b8146e5f988c17258d:l:sv",
+    "source": "As a consequence, the list ``[1, 2]`` is considered equal to ``[1.0, 2.0]``, and similarly for tuples.",
+    "previous": "Som en följd av detta betraktas listan ``[1, 2]`` som lika med ``[1.0, 2.0]``, och på samma sätt för tupler.",
+    "proposal": "Som en följd av detta betraktas listan ``[1, 2]`` som lika med ``[1.0, 2.0]``, och på samma sätt för tupler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:2c954d973f3cc3545c0418aaefe29a3d:l:sv",
+    "source": "hexadecimal",
+    "previous": "hexadecimal",
+    "proposal": "hexadecimal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ad92c8f867ce65c6d566aabba8555b1d:l:sv",
+    "source": "octal",
+    "previous": "oktal",
+    "proposal": "oktal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:189b0d0367f5d1bdcc6d4ce886bc1056:l:sv",
+    "source": "binary",
+    "previous": "binär",
+    "proposal": "binär",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:9f5ac5d2e8e31a2c3c75f8aa06c7eb23:l:sv",
+    "source": "arithmetic",
+    "previous": "aritmetisk",
+    "proposal": "aritmetisk",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:e0c41b8bba1fdabb872d369dfa61b383:l:sv",
+    "source": "int",
+    "previous": "int",
+    "proposal": "int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ba33da09a26c97505a07edd392259f37:l:sv",
+    "source": "float",
+    "previous": "flyt",
+    "proposal": "flyttal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:9ba0cdb965bf2e8a5ae285cc817abad3:l:sv",
+    "source": "complex",
+    "previous": "komplex",
+    "proposal": "komplext tal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3ffae98b2fe00104764846f31e51c9dd:l:sv",
+    "source": "+ (plus)",
+    "previous": "+ (plus)",
+    "proposal": "+ (plus)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:c1a200c417c9c7f7b8cf03b92193e3dd:l:sv",
+    "source": "unary operator",
+    "previous": "unär operator",
+    "proposal": "unär operator",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:2868484a748384acf4e914aa443edf06:l:sv",
+    "source": "binary operator",
+    "previous": "binär operatör",
+    "proposal": "binär operatör",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

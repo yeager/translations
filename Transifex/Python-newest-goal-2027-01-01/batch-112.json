@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:646827c93e983a594dc753f43a8c86be:l:sv",
+    "source": "Newly allocated bytes are left uninitialized.",
+    "previous": null,
+    "proposal": "Nyallokerade byte lämnas oinitialiserade.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:4c85aebd0a5ddf3fb5537772b60b4f33:l:sv",
+    "source": "Resize the writer by adding *grow* bytes to the current writer size. This function typically overallocates to achieve amortized performance when resizing multiple times.",
+    "previous": null,
+    "proposal": "Ändra skrivarens storlek genom att lägga till *grow* byte till den aktuella storleken. Funktionen överallokerar vanligtvis för att ge amorterad prestanda när storleken ändras flera gånger.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:0e8d8c4b29e25fdaf0a66f3a399aad74:l:sv",
+    "source": "*grow* can be negative to shrink the writer.",
+    "previous": null,
+    "proposal": "*grow* kan vara negativt för att krympa skrivaren.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:98ca391b865a8adba03a3ae86d374046:l:sv",
+    "source": "Similar to :c:func:`PyBytesWriter_Grow`, but update also the *buf* pointer.",
+    "previous": null,
+    "proposal": "Som :c:func:`PyBytesWriter_Grow`, men uppdatera också pekaren *buf*.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:505c8646f3bcc05aeceee86de5a7a85f:l:sv",
+    "source": "The *buf* pointer is moved if the internal buffer is moved in memory. The *buf* relative position within the internal buffer is left unchanged.",
+    "previous": null,
+    "proposal": "Pekaren *buf* flyttas om den interna bufferten flyttas i minnet. Positionen för *buf* relativt den interna bufferten förblir oförändrad.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:01c19f0fd196cf3a48f03e4dbaf21eb2:l:sv",
+    "source": "*buf* must not be ``NULL``.",
+    "previous": null,
+    "proposal": "*buf* får inte vara ``NULL``.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:926e9872627fdaae599fdc636ed9b535:l:sv",
+    "source": "Py_ssize_t pos = (char*)buf - (char*)PyBytesWriter_GetData(writer);\nif (PyBytesWriter_Grow(writer, size) < 0) {\n    return NULL;\n}\nreturn (char*)PyBytesWriter_GetData(writer) + pos;",
+    "previous": null,
+    "proposal": "Py_ssize_t pos = (char*)buf - (char*)PyBytesWriter_GetData(writer);\nif (PyBytesWriter_Grow(writer, size) < 0) {\n    return NULL;\n}\nreturn (char*)PyBytesWriter_GetData(writer) + pos;",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:904aed71f5be9eab0939cc1d9771dfdc:l:sv",
+    "source": "Example creating the string ``b'abc'``",
+    "previous": null,
+    "proposal": "Exempel som skapar strängen ``b'abc'``",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:c1bf827fdbb16485e65aa589c14c738d:l:sv",
+    "source": "Example creating the bytes string ``b\"abc\"``, with a fixed size of 3 bytes::",
+    "previous": null,
+    "proposal": "Exempel som skapar bytessträngen ``b\"abc\"`` med en fast storlek på 3 byte::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:f575a33800e7d6abe9938f8f70bd88f1:l:sv",
+    "source": "PyObject* create_abc(void)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(3);\n    if (writer == NULL) {\n        return NULL;\n    }\n\n    char *str = PyBytesWriter_GetData(writer);\n    memcpy(str, \"abc\", 3);\n    return PyBytesWriter_Finish(writer);\n}",
+    "previous": null,
+    "proposal": "PyObject* create_abc(void)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(3);\n    if (writer == NULL) {\n        return NULL;\n    }\n\n    char *str = PyBytesWriter_GetData(writer);\n    memcpy(str, \"abc\", 3);\n    return PyBytesWriter_Finish(writer);\n}",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:ba77648649671eb77cea4a994d13d378:l:sv",
+    "source": "Variant using a pointer to compute the final size::",
+    "previous": null,
+    "proposal": "Variant som använder en pekare för att beräkna den slutliga storleken::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:8e2a2595317d1ccf6c63f9d7f387707e:l:sv",
+    "source": "PyObject* create_abc_ptr(void)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(3);\n    if (writer == NULL) {\n        return NULL;\n    }\n\n    char *str = PyBytesWriter_GetData(writer);\n    memcpy(str, \"abc\", 3);\n    str += 3;\n    return PyBytesWriter_FinishWithPointer(writer, str);\n}",
+    "previous": null,
+    "proposal": "PyObject* create_abc_ptr(void)\n{\n    PyBytesWriter *writer = PyBytesWriter_Create(3);\n    if (writer == NULL) {\n        return NULL;\n    }\n\n    char *str = PyBytesWriter_GetData(writer);\n    memcpy(str, \"abc\", 3);\n    str += 3;\n    return PyBytesWriter_FinishWithPointer(writer, str);\n}",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:7aeb0e39d85d7acc42491e6254b4ac39:l:sv",
+    "source": "Update ``PyBytes_FromStringAndSize()`` code",
+    "previous": null,
+    "proposal": "Uppdatera kod som använder ``PyBytes_FromStringAndSize()``",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:fb4b5c5465eaeee0c9a0c3a336c6d31d:l:sv",
+    "source": "Example of code using the soft deprecated ``PyBytes_FromStringAndSize(NULL, size)`` API::",
+    "previous": null,
+    "proposal": "Exempel på kod som använder det mjukt utfasade API:t ``PyBytes_FromStringAndSize(NULL, size)``::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:b4d7b25aaa5f37267f62388fedacd727:l:sv",
+    "source": "int copy_bytes(char *dest, const char *src, Py_ssize_t num_bytes)\n{\n    ...\n}\n\nPyObject* create_string(const char *start, Py_ssize_t num_bytes)\n{\n    PyObject *result = PyBytes_FromStringAndSize(NULL, num_bytes);\n    if (result == NULL) {\n        return NULL;\n    }\n    if (copy_bytes(PyBytes_AS_STRING(result), start, num_bytes) < 0) {\n        Py_CLEAR(result);\n    }\n    return result;\n}",
+    "previous": null,
+    "proposal": "int copy_bytes(char *dest, const char *src, Py_ssize_t num_bytes)\n{\n    ...\n}\n\nPyObject* create_string(const char *start, Py_ssize_t num_bytes)\n{\n    PyObject *result = PyBytes_FromStringAndSize(NULL, num_bytes);\n    if (result == NULL) {\n        return NULL;\n    }\n    if (copy_bytes(PyBytes_AS_STRING(result), start, num_bytes) < 0) {\n        Py_CLEAR(result);\n    }\n    return result;\n}",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]
