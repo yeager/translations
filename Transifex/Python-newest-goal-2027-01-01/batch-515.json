@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:6784a7fc0078df8e8563dc28645a09c5:l:sv",
+    "source": "If a socket is in the output readable list, you can be as-close-to-certain-as-we-ever-get-in-this-business that a ``recv`` on that socket will return *something*. Same idea for the writable list. You'll be able to send *something*. Maybe not all you want to, but *something* is better than nothing.  (Actually, any reasonably healthy socket will return as writable - it just means outbound network buffer space is available.)",
+    "previous": "Om ett socket finns i den läsbara listan för utdata kan du vara så nära säker som vi någonsin kan vara i den här branschen på att en ``recv`` på det socketet kommer att returnera *något*. Samma idé för den skrivbara listan. Du kommer att kunna skicka *något*. Kanske inte allt du vill, men *något* är bättre än ingenting.  (Egentligen kommer alla rimligt friska socket att returnera som skrivbara - det betyder bara att buffertutrymme för utgående nätverk är tillgängligt)",
+    "proposal": "Om en socket finns i listan över läsbara socklar kan du vara så säker som man någonsin kan vara på att ett §§recv§§-anrop på den returnerar *något*. Detsamma gäller listan över skrivbara socklar. Du kommer att kunna skicka *något*. Kanske inte allt du vill, men *något* är bättre än ingenting. Alla någorlunda fungerande socklar visas faktiskt som skrivbara. Det betyder bara att det finns utrymme i den utgående nätverksbufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:abe435b97d2995be491410cc9f8d8886:l:sv",
+    "source": "If you have a \"server\" socket, put it in the potential_readers list. If it comes out in the readable list, your ``accept`` will (almost certainly) work. If you have created a new socket to ``connect`` to someone else, put it in the potential_writers list. If it shows up in the writable list, you have a decent chance that it has connected.",
+    "previous": "Om du har ett \"server\"-socket, lägg till det i listan potential_readers. Om den hamnar i den läsbara listan kommer din ``accept`` (nästan säkert) att fungera. Om du har skapat en ny socket för att ``ansluta`` till någon annan, lägg den i listan potential_writers. Om den dyker upp i den skrivbara listan har du en hyfsad chans att den har anslutit.",
+    "proposal": "Om du har en serversocket, lägg till det i listan potential_readers. Om den hamnar i den läsbara listan kommer din ``accept`` (nästan säkert) att fungera. Om du har skapat en ny socket för att ``ansluta`` till någon annan, lägg den i listan potential_writers. Om den dyker upp i den skrivbara listan har du en hyfsad chans att den har anslutit.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:aad0a3accef8a20d528afa2c22cfa49a:l:sv",
+    "source": "Actually, ``select`` can be handy even with blocking sockets. It's one way of determining whether you will block - the socket returns as readable when there's something in the buffers.  However, this still doesn't help with the problem of determining whether the other end is done, or just busy with something else.",
+    "previous": "Egentligen kan ``select`` vara praktiskt även med blockerande socket. Det är ett sätt att avgöra om du kommer att blockera - socketet returneras som läsbart när det finns något i buffertarna.  Detta hjälper dock fortfarande inte med problemet att avgöra om den andra änden är klar, eller bara upptagen med något annat.",
+    "proposal": "Egentligen kan ``select`` vara praktiskt även med blockerande socket. Det är ett sätt att avgöra om du kommer att blockera - socketet returneras som läsbart när det finns något i buffertarna.  Detta hjälper dock fortfarande inte med problemet att avgöra om den andra änden är klar, eller bara upptagen med något annat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sockets:s:4b32c1325d1f559113fe910f01c44e4f:l:sv",
+    "source": "**Portability alert**: On Unix, ``select`` works both with the sockets and files. Don't try this on Windows. On Windows, ``select`` works with sockets only. Also note that in C, many of the more advanced socket options are done differently on Windows. In fact, on Windows I usually use threads (which work very, very well) with my sockets.",
+    "previous": "**Portabilitetsvarning**: På Unix fungerar ``select`` både med sockets och filer. Försök inte detta på Windows. På Windows fungerar ``select`` endast med socket. Observera också att i C görs många av de mer avancerade sockelalternativen annorlunda på Windows. Faktum är att jag på Windows brukar använda trådar (som fungerar mycket, mycket bra) med mina socket.",
+    "proposal": "**Portabilitetsvarning**: På Unix fungerar ``select`` både med socklar och filer. Försök inte detta på Windows. På Windows fungerar ``select`` endast med socket. Observera också att i C görs många av de mer avancerade socketalternativen annorlunda på Windows. Faktum är att jag på Windows brukar använda trådar (som fungerar mycket, mycket bra) med mina socket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:19cea7f265a476b1ed9342e2b402ebc1:l:sv",
+    "source": "Python lists have a built-in :meth:`list.sort` method that modifies the list in-place.  There is also a :func:`sorted` built-in function that builds a new sorted list from an iterable.",
+    "previous": "Python-listor har en inbyggd :meth:`list.sort`\\-metod som modifierar listan på plats.  Det finns också en inbyggd funktion :func:`sorted` som bygger en ny sorterad lista från en iterabel.",
+    "proposal": "Python-listor har en inbyggd metod, :meth:`list.sort`, som sorterar listan på plats. Den inbyggda funktionen :func:`sorted` skapar i stället en ny sorterad lista från ett itererbart objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:cad34b099ebcd03b31ffe9edc4e9c731:l:sv",
+    "source": "In this document, we explore the various techniques for sorting data using Python.",
+    "previous": "I det här dokumentet utforskar vi olika tekniker för att sortera data med hjälp av Python.",
+    "proposal": "I det här dokumentet utforskar vi olika tekniker för att sortera data med hjälp av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:9c08d5c3387fdcfb5b589c80f9c5a32a:l:sv",
+    "source": "Sorting Basics",
+    "previous": "Sortering - grunderna",
+    "proposal": "Sortering - grunderna",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:29eace312657dc39256d202cd3e3b44d:l:sv",
+    "source": "A simple ascending sort is very easy: just call the :func:`sorted` function. It returns a new sorted list:",
+    "previous": "En enkel stigande sortering är mycket enkel: anropa bara funktionen :func:`sorted`. Den returnerar en ny sorterad lista:",
+    "proposal": "En enkel stigande sortering är mycket enkel: anropa bara funktionen :func:`sorted`. Den returnerar en ny sorterad lista:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:51bcb363daeee77973687a7e332a3781:l:sv",
+    "source": "You can also use the :meth:`list.sort` method. It modifies the list in-place (and returns ``None`` to avoid confusion). Usually it's less convenient than :func:`sorted` - but if you don't need the original list, it's slightly more efficient.",
+    "previous": "Du kan också använda metoden :meth:`list.sort`. Den ändrar listan på plats (och returnerar ``None`` för att undvika förvirring). Vanligtvis är det mindre bekvämt än :func:`sorted` - men om du inte behöver den ursprungliga listan är det något mer effektivt.",
+    "proposal": "Du kan också använda metoden :meth:`list.sort`. Den ändrar listan på plats (och returnerar ``None`` för att undvika förvirring). Vanligtvis är det mindre bekvämt än :func:`sorted` - men om du inte behöver den ursprungliga listan är det något mer effektivt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:37a59219fecc76de698550f332187aa0:l:sv",
+    "source": "Another difference is that the :meth:`list.sort` method is only defined for lists. In contrast, the :func:`sorted` function accepts any iterable.",
+    "previous": "En annan skillnad är att metoden :meth:`list.sort` endast är definierad för listor. Däremot accepterar funktionen :func:`sorted` vilken iterabel som helst.",
+    "proposal": "En annan skillnad är att metoden :meth:`list.sort` endast är definierad för listor. Däremot accepterar funktionen :func:`sorted` vilken iterabel som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:8433167d77bf48de1d460b32c17d204e:l:sv",
+    "source": "Key Functions",
+    "previous": "Viktiga funktioner",
+    "proposal": "Nyckelfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:5cfbdcd48a1d1c2925026257284ee541:l:sv",
+    "source": "The :meth:`list.sort` method and the functions :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nsmallest`, and :func:`heapq.nlargest` have a *key* parameter to specify a function (or other callable) to be called on each list element prior to making comparisons.",
+    "previous": "Metoden :meth:`list.sort` och funktionerna :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nsmallest` och :func:`heapq.nlargest` har en *key*-parameter för att ange en funktion (eller annan anropsbar funktion) som ska anropas för varje listelement innan jämförelser görs.",
+    "proposal": "Metoden :meth:`list.sort` och funktionerna :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nsmallest` och :func:`heapq.nlargest` har en *key*-parameter för att ange en funktion (eller annat anropsbart objekt) som ska anropas för varje listelement innan jämförelser görs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:1b64987a7178058520b42b410e7d57d2:l:sv",
+    "source": "For example, here's a case-insensitive string comparison using :meth:`str.casefold`:",
+    "previous": "Här är till exempel en strängjämförelse utan skiftlägeskänslighet med hjälp av :meth:`str.casefold`:",
+    "proposal": "Här är till exempel en strängjämförelse utan skiftlägeskänslighet med hjälp av :meth:`str.casefold`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:abd3dabcd01dc3d1eb929dbc49e7c25d:l:sv",
+    "source": "The value of the *key* parameter should be a function (or other callable) that takes a single argument and returns a key to use for sorting purposes. This technique is fast because the key function is called exactly once for each input record.",
+    "previous": "Värdet på parametern *key* bör vara en funktion (eller annan anropsbar funktion) som tar ett enda argument och returnerar en nyckel som kan användas för sortering. Den här tekniken är snabb eftersom nyckelfunktionen anropas exakt en gång för varje inmatad post.",
+    "proposal": "Värdet på parametern *key* bör vara en funktion (eller annan anropsbar funktion) som tar ett enda argument och returnerar en nyckel som kan användas för sortering. Den här tekniken är snabb eftersom nyckelfunktionen anropas exakt en gång för varje inmatad post.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:b4b65854b62e2c7355ee518362da2319:l:sv",
+    "source": "A common pattern is to sort complex objects using some of the object's indices as keys. For example:",
+    "previous": "Ett vanligt mönster är att sortera komplexa objekt med hjälp av några av objektets index som nycklar. Ett exempel:",
+    "proposal": "Ett vanligt mönster är att sortera komplexa objekt med hjälp av några av objektets index som nycklar. Till exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:5281b19c7fb9ccb5f2ae8c85e660e1b7:l:sv",
+    "source": "The same technique works for objects with named attributes. For example:",
+    "previous": "Samma teknik fungerar för objekt med namngivna attribut. Till exempel:",
+    "proposal": "Samma teknik fungerar för objekt med namngivna attribut. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:24a0aad7169bf7feb443204c4e623392:l:sv",
+    "source": "Objects with named attributes can be made by a regular class as shown above, or they can be instances of :class:`~dataclasses.dataclass` or a :term:`named tuple`.",
+    "previous": "Objekt med namngivna attribut kan skapas av en vanlig klass som visas ovan, eller så kan de vara instanser av :class:`~dataclasses.dataclass` eller en :term:`named tuple`.",
+    "proposal": "Objekt med namngivna attribut kan skapas av en vanlig klass som visas ovan, eller så kan de vara instanser av :class:`~dataclasses.dataclass` eller en :term:`named tuple`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:990ed1e02ce413bf93a0eb3a5c82b40e:l:sv",
+    "source": "Operator Module Functions and Partial Function Evaluation",
+    "previous": "Operatormodulens funktioner och utvärdering av partiella funktioner",
+    "proposal": "Funktioner i operatormodulen och partiell funktionsutvärdering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:8b0a26df4ff79e604be6520528f1c9d3:l:sv",
+    "source": "The :term:`key function` patterns shown above are very common, so Python provides convenience functions to make accessor functions easier and faster. The :mod:`operator` module has :func:`~operator.itemgetter`, :func:`~operator.attrgetter`, and a :func:`~operator.methodcaller` function.",
+    "previous": "Mönstren :term:`key function` ovan är mycket vanliga, så Python tillhandahåller bekvämlighetsfunktioner för att göra accessorfunktioner enklare och snabbare. Modulen :mod:`operator` har :func:`~operator.itemgetter`, :func:`~operator.attrgetter` och en :func:`~operator.methodcaller`\\-funktion.",
+    "proposal": "Mönstren med :term:`key function` ovan är mycket vanliga. Python har därför hjälpfunktioner som gör det enklare och snabbare att hämta värden. Modulen :mod:`operator` har funktionerna :func:`~operator.itemgetter`, :func:`~operator.attrgetter` och :func:`~operator.methodcaller`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:6891fbdf2a6e9c1138851f5c9667a51c:l:sv",
+    "source": "Using those functions, the above examples become simpler and faster:",
+    "previous": "Med hjälp av dessa funktioner blir exemplen ovan enklare och snabbare:",
+    "proposal": "Med hjälp av dessa funktioner blir exemplen ovan enklare och snabbare:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:cb8c4dc6cec47117f309424b88f06ab1:l:sv",
+    "source": "The operator module functions allow multiple levels of sorting. For example, to sort by *grade* then by *age*:",
+    "previous": "Operatormodulens funktioner tillåter flera sorteringsnivåer. Du kan till exempel sortera efter *grad* och sedan efter *ålder*:",
+    "proposal": "Operatormodulens funktioner tillåter flera sorteringsnivåer. Du kan till exempel sortera efter *betyg* och sedan efter *ålder*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:5da733e411c85234289cce9afb93fcad:l:sv",
+    "source": "The :mod:`functools` module provides another helpful tool for making key-functions.  The :func:`~functools.partial` function can reduce the `arity <https://en.wikipedia.org/wiki/Arity>`_ of a multi-argument function making it suitable for use as a key-function.",
+    "previous": "Modulen :mod:`functools` tillhandahåller ett annat användbart verktyg för att skapa nyckelfunktioner.  Funktionen :func:`~functools.partial` kan minska `ariteten <https://en.wikipedia.org/wiki/Arity>`_ hos en funktion med flera argument, vilket gör den lämplig att använda som en nyckelfunktion.",
+    "proposal": "Modulen :mod:`functools` tillhandahåller ett annat användbart verktyg för att skapa nyckelfunktioner.  Funktionen :func:`~functools.partial` kan minska `ariteten <https://en.wikipedia.org/wiki/Arity>`_ hos en funktion med flera argument, vilket gör den lämplig att använda som en nyckelfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:55eafcae293f938eec25e5353aea14fd:l:sv",
+    "source": "Ascending and Descending",
+    "previous": "Stigande och fallande",
+    "proposal": "Stigande och fallande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:8e583900d2fe9a60e8863c0f904baf34:l:sv",
+    "source": "Both :meth:`list.sort` and :func:`sorted` accept a *reverse* parameter with a boolean value. This is used to flag descending sorts. For example, to get the student data in reverse *age* order:",
+    "previous": "Både :meth:`list.sort` och :func:`sorted` accepterar en *reverse* parameter med ett booleskt värde. Detta används för att flagga nedåtgående sorteringar. Till exempel för att få studentdata i omvänd *ålders* ordning:",
+    "proposal": "Både :meth:`list.sort` och :func:`sorted` accepterar en *reverse* parameter med ett booleskt värde. Detta används för att ange fallande sortering. Till exempel för att få studentdata i fallande *åldersordning*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:8ab940f6db562205f78a92718b09c853:l:sv",
+    "source": "Sort Stability and Complex Sorts",
+    "previous": "Sorteringsstabilitet och komplexa sorteringar",
+    "proposal": "Sorteringsstabilitet och komplexa sorteringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:7e542f5bcfba8b526a4eb540cc0ca96a:l:sv",
+    "source": "Sorts are guaranteed to be `stable <https://en.wikipedia.org/wiki/Sorting_algorithm#Stability>`_\\. That means that when multiple records have the same key, their original order is preserved.",
+    "previous": "Sorteringar är garanterat `stabila <https://en.wikipedia.org/wiki/Sorting_algorithm#Stability>`_\\. Det innebär att när flera poster har samma nyckel bevaras deras ursprungliga ordning.",
+    "proposal": "Sorteringar är garanterat `stabila <https://en.wikipedia.org/wiki/Sorting_algorithm#Stability>`_\\. Det innebär att när flera poster har samma nyckel bevaras deras ursprungliga ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:88c6988996971e0df24b3b52df67b01c:l:sv",
+    "source": "Notice how the two records for *blue* retain their original order so that ``('blue', 1)`` is guaranteed to precede ``('blue', 2)``.",
+    "previous": "Lägg märke till hur de två posterna för *blue* behåller sin ursprungliga ordning så att ``('blue', 1)`` garanterat kommer före ``('blue', 2)``.",
+    "proposal": "Lägg märke till hur de två posterna för *blue* behåller sin ursprungliga ordning så att ``('blue', 1)`` garanterat kommer före ``('blue', 2)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:c4901a5e45982f4faac96a70933cef58:l:sv",
+    "source": "This wonderful property lets you build complex sorts in a series of sorting steps. For example, to sort the student data by descending *grade* and then ascending *age*, do the *age* sort first and then sort again using *grade*:",
+    "previous": "Med denna underbara egenskap kan du bygga upp komplexa sorteringar i en serie sorteringssteg. Om du t.ex. vill sortera elevdata efter fallande *grad* och sedan stigande *ålder*, gör du först *ålder*-sorteringen och sedan sorterar du igen med *grad*:",
+    "proposal": "Med denna användbara egenskap kan du bygga upp komplexa sorteringar i en serie sorteringssteg. Om du t.ex. vill sortera elevdata efter fallande *betyg* och sedan stigande *ålder*, gör du först *ålder*-sorteringen och sedan sorterar du igen med *grad*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:1e6e2d93685eeff1508b3fb3db304588:l:sv",
+    "source": "This can be abstracted out into a wrapper function that can take a list and tuples of field and order to sort them on multiple passes.",
+    "previous": "Detta kan abstraheras till en omslagsfunktion som kan ta en lista och tupler av fält och ordning för att sortera dem i flera omgångar.",
+    "proposal": "Detta kan abstraheras till en omslagsfunktion som kan ta en lista och tupler av fält och ordning för att sortera dem i flera omgångar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:176dc18ece5988349f09111637e04b64:l:sv",
+    "source": "The `Timsort <https://en.wikipedia.org/wiki/Timsort>`_ algorithm used in Python does multiple sorts efficiently because it can take advantage of any ordering already present in a dataset.",
+    "previous": "Algoritmen `Timsort <https://en.wikipedia.org/wiki/Timsort>`_ som används i Python gör multipla sorteringar på ett effektivt sätt eftersom den kan dra nytta av all ordning som redan finns i en dataset.",
+    "proposal": "Algoritmen `Timsort <https://en.wikipedia.org/wiki/Timsort>`_ som används i Python gör flera sorteringar på ett effektivt sätt eftersom den kan dra nytta av all ordning som redan finns i en datamängd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:1e06ba9d7fe2e5fb2ec263f49f9ba60a:l:sv",
+    "source": "Decorate-Sort-Undecorate",
+    "previous": "Dekorera-Sortera-Undekorera",
+    "proposal": "Dekorera-Sortera-Undekorera",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:ff873edac541612dfef341e85340821d:l:sv",
+    "source": "This idiom is called Decorate-Sort-Undecorate after its three steps:",
+    "previous": "Detta idiom kallas Decorate-Sort-Undecorate efter sina tre steg:",
+    "proposal": "Detta idiom kallas Decorate-Sort-Undecorate efter sina tre steg:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:b52b29836ff5448ab5ecce9a40d8c3c7:l:sv",
+    "source": "First, the initial list is decorated with new values that control the sort order.",
+    "previous": "Först dekoreras den ursprungliga listan med nya värden som styr sorteringsordningen.",
+    "proposal": "Först dekoreras den ursprungliga listan med nya värden som styr sorteringsordningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:d4a1ae9a5a12c36598bc6bcf5b618415:l:sv",
+    "source": "Second, the decorated list is sorted.",
+    "previous": "För det andra sorteras den dekorerade listan.",
+    "proposal": "För det andra sorteras den dekorerade listan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:b277fa4b563440526366ef2d79b84937:l:sv",
+    "source": "Finally, the decorations are removed, creating a list that contains only the initial values in the new order.",
+    "previous": "Slutligen tas dekorationerna bort, vilket skapar en lista som endast innehåller de ursprungliga värdena i den nya ordningen.",
+    "proposal": "Slutligen tas dekorationerna bort, vilket skapar en lista som endast innehåller de ursprungliga värdena i den nya ordningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:977931e2e705d34241508256d40c0aa6:l:sv",
+    "source": "For example, to sort the student data by *grade* using the DSU approach:",
+    "previous": "Till exempel för att sortera studentdata efter *klass* med DSU-metoden:",
+    "proposal": "Till exempel kan du sortera elevdata efter *betyg* med DSU-metoden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:a8076362ba83259f3ae0db925fbd2fd4:l:sv",
+    "source": "This idiom works because tuples are compared lexicographically; the first items are compared; if they are the same then the second items are compared, and so on.",
+    "previous": "Detta idiom fungerar eftersom tupler jämförs lexikografiskt; de första objekten jämförs; om de är desamma jämförs de andra objekten, och så vidare.",
+    "proposal": "Detta fungerar eftersom tupler jämförs lexikografiskt. De första elementen jämförs. Om de är lika jämförs de andra elementen, och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:d5e3e88a1f93d67dea4286cb735db72d:l:sv",
+    "source": "It is not strictly necessary in all cases to include the index *i* in the decorated list, but including it gives two benefits:",
+    "previous": "Det är inte alltid nödvändigt att inkludera index *i* i den dekorerade listan, men det finns två fördelar med att inkludera det:",
+    "proposal": "Det är inte alltid nödvändigt att inkludera index *i* i den dekorerade listan, men det finns två fördelar med att inkludera det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:d8dd5c846ed8e2ec62bba8d2ffb9d914:l:sv",
+    "source": "The sort is stable -- if two items have the same key, their order will be preserved in the sorted list.",
+    "previous": "Sorteringen är stabil - om två objekt har samma nyckel kommer deras ordning att bevaras i den sorterade listan.",
+    "proposal": "Sorteringen är stabil - om två objekt har samma nyckel kommer deras ordning att bevaras i den sorterade listan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:ac58adb24258ce4d9f9739e440386d5a:l:sv",
+    "source": "The original items do not have to be comparable because the ordering of the decorated tuples will be determined by at most the first two items. So for example the original list could contain complex numbers which cannot be sorted directly.",
+    "previous": "De ursprungliga posterna behöver inte vara jämförbara eftersom ordningen på de dekorerade tuplerna kommer att bestämmas av högst de två första posterna. Den ursprungliga listan kan t.ex. innehålla komplexa tal som inte kan sorteras direkt.",
+    "proposal": "De ursprungliga posterna behöver inte vara jämförbara eftersom ordningen på de dekorerade tuplerna kommer att bestämmas av högst de två första posterna. Den ursprungliga listan kan t.ex. innehålla komplexa tal som inte kan sorteras direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

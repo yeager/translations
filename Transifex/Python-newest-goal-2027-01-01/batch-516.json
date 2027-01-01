@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:bde0c2ab97ea045a2ff807675758470c:l:sv",
+    "source": "Another name for this idiom is `Schwartzian transform <https://en.wikipedia.org/wiki/Schwartzian_transform>`_\\, after Randal L. Schwartz, who popularized it among Perl programmers.",
+    "previous": "Ett annat namn för detta idiom är `Schwartzian transform <https://en.wikipedia.org/wiki/Schwartzian_transform>`_\\, efter Randal L. Schwartz, som populariserade det bland Perl-programmerare.",
+    "proposal": "Ett annat namn för detta idiom är `Schwartzian transform <https://en.wikipedia.org/wiki/Schwartzian_transform>`_\\, efter Randal L. Schwartz, som populariserade det bland Perl-programmerare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:a3567d2baf5fe77f376e64f3cd53b9ce:l:sv",
+    "source": "Now that Python sorting provides key-functions, this technique is not often needed.",
+    "previous": "Nu när Python-sortering tillhandahåller nyckelfunktioner behövs inte denna teknik så ofta.",
+    "proposal": "Nu när Python-sortering tillhandahåller nyckelfunktioner behövs inte denna teknik så ofta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:7fc53c3ac693823d08389e5936bef7ab:l:sv",
+    "source": "Comparison Functions",
+    "previous": "Jämförelsefunktioner",
+    "proposal": "Jämförelsefunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:6569bebfa1c2bd4a5d316dca5d0ffb56:l:sv",
+    "source": "Unlike key functions that return an absolute value for sorting, a comparison function computes the relative ordering for two inputs.",
+    "previous": "Till skillnad från nyckelfunktioner som returnerar ett absolut värde för sortering, beräknar en jämförelsefunktion den relativa ordningen för två indata.",
+    "proposal": "Till skillnad från nyckelfunktioner som returnerar ett absolut värde för sortering, beräknar en jämförelsefunktion den relativa ordningen för två indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:a4785ab8c0a5d7ba3ffa76d77df6047c:l:sv",
+    "source": "For example, a `balance scale <https://upload.wikimedia.org/wikipedia/commons/1/17/Balance_à_tabac_1850.JPG>`_ compares two samples giving a relative ordering: lighter, equal, or heavier. Likewise, a comparison function such as ``cmp(a, b)`` will return a negative value for less-than, zero if the inputs are equal, or a positive value for greater-than.",
+    "previous": "En `balansskala <https://upload.wikimedia.org/wikipedia/commons/1/17/Balance_à_tabac_1850.JPG>`_ jämför t.ex. två prover och ger en relativ ordning: lättare, lika eller tyngre. På samma sätt kommer en jämförelsefunktion som ``cmp(a, b)`` att returnera ett negativt värde för mindre än, noll om indata är lika, eller ett positivt värde för större än.",
+    "proposal": "En `balansskala <https://upload.wikimedia.org/wikipedia/commons/1/17/Balance_à_tabac_1850.JPG>`_ jämför t.ex. två prover och ger en relativ ordning: lättare, lika eller tyngre. På samma sätt kommer en jämförelsefunktion som ``cmp(a, b)`` att returnera ett negativt värde för mindre än, noll om indata är lika, eller ett positivt värde för större än.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:f25ed719f51c8a89441bd6b34b9191c0:l:sv",
+    "source": "It is common to encounter comparison functions when translating algorithms from other languages.  Also, some libraries provide comparison functions as part of their API.  For example, :func:`locale.strcoll` is a comparison function.",
+    "previous": "Det är vanligt att man stöter på jämförelsefunktioner när man översätter algoritmer från andra språk.  Vissa bibliotek tillhandahåller också jämförelsefunktioner som en del av sitt API.  Till exempel är :func:`locale.strcoll` en jämförelsefunktion.",
+    "proposal": "Det är vanligt att man stöter på jämförelsefunktioner när man översätter algoritmer från andra språk.  Vissa bibliotek tillhandahåller också jämförelsefunktioner som en del av sitt API.  Till exempel är :func:`locale.strcoll` en jämförelsefunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:0727cffcf78c55bbe9e1f4be079ac6a0:l:sv",
+    "source": "To accommodate those situations, Python provides :class:`functools.cmp_to_key` to wrap the comparison function to make it usable as a key function::",
+    "previous": "För att tillgodose dessa situationer tillhandahåller Python :class:`functools.cmp_to_key` för att omsluta jämförelsefunktionen så att den kan användas som en nyckelfunktion::",
+    "proposal": "För att hantera sådana situationer tillhandahåller Python :func:`functools.cmp_to_key`, som omsluter jämförelsefunktionen så att den kan användas som nyckelfunktion::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:86a70580af4d037f890689aec8c3690f:l:sv",
+    "source": "sorted(words, key=cmp_to_key(strcoll))  # locale-aware sort order",
+    "previous": "sorted(words, key=cmp_to_key(strcoll))  # locale-aware sort order",
+    "proposal": "sorted(words, key=cmp_to_key(strcoll))  # locale-aware sort order",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:95564a8adc50d4d297589fb77467510c:l:sv",
+    "source": "Strategies For Unorderable Types and Values",
+    "previous": "Strategier för oordningsbara typer och värden",
+    "proposal": "Strategier för typer och värden som inte kan ordnas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:30a961a5b5593446e30bee024759df2f:l:sv",
+    "source": "A number of type and value issues can arise when sorting. Here are some strategies that can help:",
+    "previous": "Ett antal typ- och värdeproblem kan uppstå vid sortering. Här är några strategier som kan hjälpa till:",
+    "proposal": "Ett antal typ- och värdeproblem kan uppstå vid sortering. Här är några strategier som kan hjälpa till:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:6202f7a47122d593e1d2744949c39c1d:l:sv",
+    "source": "Convert non-comparable input types to strings prior to sorting:",
+    "previous": "Konvertera icke-jämförbara indatatyper till strängar före sortering:",
+    "proposal": "Konvertera icke-jämförbara indatatyper till strängar före sortering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:05c9e5554f754cacbc10a5ea8f6ff87c:l:sv",
+    "source": "This is needed because most cross-type comparisons raise a :exc:`TypeError`.",
+    "previous": "Detta behövs eftersom de flesta korsvisa typjämförelser ger upphov till ett :exc:`TypeError`.",
+    "proposal": "Detta behövs eftersom de flesta jämförelser mellan olika typer ger upphov till ett :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:4174ec7566ce103e2945daa291be02e6:l:sv",
+    "source": "Remove special values prior to sorting:",
+    "previous": "Avlägsna särskilda värden före sortering:",
+    "proposal": "Avlägsna särskilda värden före sortering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:f57c7ddff4e4509dd7e1a657766b762a:l:sv",
+    "source": "This is needed because the `IEEE-754 standard <https://en.wikipedia.org/wiki/IEEE_754>`_ specifies that, \"Every NaN shall compare unordered with everything, including itself.\"",
+    "previous": "Detta behövs eftersom standarden `IEEE-754 <https://en.wikipedia.org/wiki/IEEE_754>`_ anger att \"Varje NaN ska jämföra oordnat med allt, inklusive sig själv.\"",
+    "proposal": "Detta behövs eftersom standarden `IEEE-754 <https://en.wikipedia.org/wiki/IEEE_754>`_ anger att \"Varje NaN ska jämföra oordnat med allt, inklusive sig själv.\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:dc081eec178d9487051b3a78725ac0ea:l:sv",
+    "source": "Likewise, ``None`` can be stripped from datasets as well:",
+    "previous": "På samma sätt kan ``None`` också tas bort från dataset:",
+    "proposal": "På samma sätt kan ``None`` också tas bort från dataset:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:11cc17eed30dd1aa0a2fad52e27f2271:l:sv",
+    "source": "This is needed because ``None`` is not comparable to other types.",
+    "previous": "Detta behövs eftersom ``None`` inte är jämförbar med andra typer.",
+    "proposal": "Detta behövs eftersom ``None`` inte är jämförbar med andra typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:612b5a2e2f0b9f9c599619631189a481:l:sv",
+    "source": "Convert mapping types into sorted item lists before sorting:",
+    "previous": "Konvertera mappningstyper till sorterade objektlistor före sortering:",
+    "proposal": "Konvertera mappningstyper till sorterade listor med poster före sortering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:fdca29a3593ecc32770f01eea508c0f6:l:sv",
+    "source": "This is needed because dict-to-dict comparisons raise a :exc:`TypeError`.",
+    "previous": "Detta behövs eftersom jämförelser mellan dikt och dikt ger upphov till ett :exc:`TypeError`.",
+    "proposal": "Detta behövs eftersom jämförelser mellan två ordböcker ger upphov till ett :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:04268614be9767fdae21d849fae51942:l:sv",
+    "source": "Convert set types into sorted lists before sorting:",
+    "previous": "Konvertera set-typer till sorterade listor före sortering:",
+    "proposal": "Konvertera mängder till sorterade listor före sortering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:09753307585a6055c3702d510081466d:l:sv",
+    "source": "This is needed because the elements contained in set types do not have a deterministic order.  For example, ``list({'a', 'b'})`` may produce either ``['a', 'b']`` or ``['b', 'a']``.",
+    "previous": "Detta behövs eftersom elementen i set-typer inte har en deterministisk ordning.  Till exempel kan ``list({'a', 'b'})`` producera antingen ``['a', 'b']`` eller ``['b', 'a']``.",
+    "proposal": "Detta behövs eftersom elementen i mängder inte har en deterministisk ordning.  Till exempel kan ``list({'a', 'b'})`` ge antingen ``['a', 'b']`` eller ``['b', 'a']``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:b4be2b9eebb57389db5bc0c1e7dd5b0b:l:sv",
+    "source": "Odds and Ends",
+    "previous": "Lite av varje",
+    "proposal": "Lite av varje",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:f09b0223a6548df4d03803bab4edc95f:l:sv",
+    "source": "For locale aware sorting, use :func:`locale.strxfrm` for a key function or :func:`locale.strcoll` for a comparison function.  This is necessary because \"alphabetical\" sort orderings can vary across cultures even if the underlying alphabet is the same.",
+    "previous": "För lokalanpassad sortering, använd :func:`locale.strxfrm` för en nyckelfunktion eller :func:`locale.strcoll` för en jämförelsefunktion.  Detta är nödvändigt eftersom \"alfabetiska\" sorteringsordningar kan variera mellan olika kulturer även om det underliggande alfabetet är detsamma.",
+    "proposal": "För lokalanpassad sortering, använd :func:`locale.strxfrm` för en nyckelfunktion eller :func:`locale.strcoll` för en jämförelsefunktion.  Detta är nödvändigt eftersom \"alfabetiska\" sorteringsordningar kan variera mellan olika kulturer även om det underliggande alfabetet är detsamma.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:b07942eab5439199215fd12ccb457480:l:sv",
+    "source": "The *reverse* parameter still maintains sort stability (so that records with equal keys retain the original order). Interestingly, that effect can be simulated without the parameter by using the builtin :func:`reversed` function twice:",
+    "previous": "Parametern *reverse* upprätthåller fortfarande sorteringsstabiliteten (så att poster med lika nycklar behåller den ursprungliga ordningen). Intressant nog kan denna effekt simuleras utan parametern genom att använda den inbyggda funktionen :func:`reversed` två gånger:",
+    "proposal": "Parametern *reverse* upprätthåller fortfarande sorteringsstabiliteten (så att poster med lika nycklar behåller den ursprungliga ordningen). Intressant nog kan denna effekt simuleras utan parametern genom att använda den inbyggda funktionen :func:`reversed` två gånger:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:0760b7cf90d437c54295f001de2ae8e2:l:sv",
+    "source": "The sort routines use ``<`` when making comparisons between two objects. So, it is easy to add a standard sort order to a class by defining an :meth:`~object.__lt__` method:",
+    "previous": "Sorteringsrutinerna använder ``<`` när de gör jämförelser mellan två objekt. Det är alltså enkelt att lägga till en standardsorteringsordning i en klass genom att definiera en :meth:`~object.__lt__`\\-metod:",
+    "proposal": "Sorteringsrutinerna använder ``<`` när de gör jämförelser mellan två objekt. Det är alltså enkelt att lägga till en standardsorteringsordning i en klass genom att definiera en :meth:`~object.__lt__`-metod:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:0d643dcd3b20d75d4678953f7930fc79:l:sv",
+    "source": "Key functions need not depend directly on the objects being sorted. A key function can also access external resources. For instance, if the student grades are stored in a dictionary, they can be used to sort a separate list of student names:",
+    "previous": "Nyckelfunktioner behöver inte vara direkt beroende av de objekt som sorteras. En nyckelfunktion kan också komma åt externa resurser. Om t.ex. elevbetygen lagras i en ordbok kan de användas för att sortera en separat lista med elevnamn:",
+    "proposal": "Nyckelfunktioner behöver inte vara direkt beroende av de objekt som sorteras. En nyckelfunktion kan också komma åt externa resurser. Om t.ex. elevbetygen lagras i en ordbok kan de användas för att sortera en separat lista med elevnamn:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:e7d56c00194b43665a6622a7b48a8884:l:sv",
+    "source": "Partial Sorts",
+    "previous": "Partiell sortering",
+    "proposal": "Partiell sortering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:4e299d6b6a8271fef7bb1fc3742f4258:l:sv",
+    "source": "Some applications require only some of the data to be ordered.  The standard library provides several tools that do less work than a full sort:",
+    "previous": "Vissa applikationer kräver att endast en del av datan ska sorteras.  Standardbiblioteket innehåller flera verktyg som gör mindre arbete än en fullständig sortering:",
+    "proposal": "Vissa applikationer kräver att endast en del av data ska sorteras.  Standardbiblioteket innehåller flera verktyg som gör mindre arbete än en fullständig sortering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:8d0022285214b2c36378f9a0156bd53e:l:sv",
+    "source": ":func:`min` and :func:`max` return the smallest and largest values, respectively.  These functions make a single pass over the input data and require almost no auxiliary memory.",
+    "previous": ":func:`min` och :func:`max` returnerar det minsta respektive det största värdet.  Dessa funktioner gör en enda genomgång av indata och kräver nästan inget extra minne.",
+    "proposal": ":func:`min` och :func:`max` returnerar det minsta respektive det största värdet.  Dessa funktioner gör en enda genomgång av indata och kräver nästan inget extra minne.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:2c8b84378963facd5069dccdcc4e14cb:l:sv",
+    "source": ":func:`heapq.nsmallest` and :func:`heapq.nlargest` return the *n* smallest and largest values, respectively.  These functions make a single pass over the data keeping only *n* elements in memory at a time.  For values of *n* that are small relative to the number of inputs, these functions make far fewer comparisons than a full sort.",
+    "previous": ":func:`heapq.nsmallest` och :func:`heapq.nlargest` returnerar de *n* minsta respektive största värdena.  Dessa funktioner gör en enda genomgång av data och behåller bara *n* element i minnet åt gången.  För värden på *n* som är små i förhållande till antalet indata gör dessa funktioner mycket färre jämförelser än en fullständig sortering.",
+    "proposal": ":func:`heapq.nsmallest` och :func:`heapq.nlargest` returnerar de *n* minsta respektive största värdena.  Dessa funktioner gör en enda genomgång av data och behåller bara *n* element i minnet åt gången.  För värden på *n* som är små i förhållande till antalet indata gör dessa funktioner mycket färre jämförelser än en fullständig sortering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--sorting:s:d63b26cba76b2911bb1b29ef3e763f3d:l:sv",
+    "source": ":func:`heapq.heappush` and :func:`heapq.heappop` create and maintain a partially sorted arrangement of data that keeps the smallest element at position ``0``.  These functions are suitable for implementing priority queues which are commonly used for task scheduling.",
+    "previous": ":func:`heapq.heappush` och :func:`heapq.heappop` skapar och upprätthåller ett delvis sorterat arrangemang av data som håller det minsta elementet på position ``0``.  Dessa funktioner är lämpliga för att implementera prioritetsköer som ofta används för schemaläggning av uppgifter.",
+    "proposal": ":func:`heapq.heappush` och :func:`heapq.heappop` skapar och upprätthåller ett delvis sorterat arrangemang av data som håller det minsta elementet på position ``0``.  Dessa funktioner är lämpliga för att implementera prioritetsköer som ofta används för schemaläggning av uppgifter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:c94a01c4be1b3a83618dc9be8bf80fe1:l:sv",
+    "source": "The following example shows how to use a timer file descriptor to execute a function twice a second:",
+    "previous": "Följande exempel visar hur man använder en timer-fildeskriptor för att utföra en funktion två gånger per sekund:",
+    "proposal": "Följande exempel visar hur du använder en timerfildeskriptor för att köra en funktion två gånger per sekund:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:2829334e04d003740b84f3cd808a0368:l:sv",
+    "source": "# Practical scripts should use really use a non-blocking timer,\n# we use a blocking timer here for simplicity.\nimport os, time\n\n# Create the timer file descriptor\nfd = os.timerfd_create(time.CLOCK_REALTIME)\n\n# Start the timer in 1 second, with an interval of half a second\nos.timerfd_settime(fd, initial=1, interval=0.5)\n\ntry:\n    # Process timer events four times.\n    for _ in range(4):\n        # read() will block until the timer expires\n        _ = os.read(fd, 8)\n        print(\"Timer expired\")\nfinally:\n    # Remember to close the timer file descriptor!\n    os.close(fd)",
+    "previous": "# Practical scripts should use really use a non-blocking timer,\n# we use a blocking timer here for simplicity.\nimport os, time\n\n# Create the timer file descriptor\nfd = os.timerfd_create(time.CLOCK_REALTIME)\n\n# Start the timer in 1 second, with an interval of half a second\nos.timerfd_settime(fd, initial=1, interval=0.5)\n\ntry:\n    # Process timer events four times.\n    for _ in range(4):\n        # read() will block until the timer expires\n        _ = os.read(fd, 8)\n        print(\"Timer expired\")\nfinally:\n    # Remember to close the timer file descriptor!\n    os.close(fd)",
+    "proposal": "# Practical scripts should use really use a non-blocking timer,\n# we use a blocking timer here for simplicity.\nimport os, time\n\n# Create the timer file descriptor\nfd = os.timerfd_create(time.CLOCK_REALTIME)\n\n# Start the timer in 1 second, with an interval of half a second\nos.timerfd_settime(fd, initial=1, interval=0.5)\n\ntry:\n    # Process timer events four times.\n    for _ in range(4):\n        # read() will block until the timer expires\n        _ = os.read(fd, 8)\n        print(\"Timer expired\")\nfinally:\n    # Remember to close the timer file descriptor!\n    os.close(fd)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:58d19a69afadf2e5c196ffe1d2af90b9:l:sv",
+    "source": "To avoid the precision loss caused by the :class:`float` type, timer file descriptors allow specifying initial expiration and interval in integer nanoseconds with ``_ns`` variants of the functions.",
+    "previous": "För att undvika den precisionsförlust som orsakas av typen :class:`float` tillåter timer-filbeskrivare att den initiala utgången och intervallet anges i heltalsnanosekunder med ``_ns``\\-varianter av funktionerna.",
+    "proposal": "För att undvika precisionsförlusten hos typen :class:`float` kan du ange den första utgångstiden och intervallet i hela nanosekunder med funktionernas ``_ns``-varianter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:818890e4c317c151cbd7425807f09419:l:sv",
+    "source": "This example shows how :func:`~select.epoll` can be used with timer file descriptors to wait until the file descriptor is ready for reading:",
+    "previous": "Detta exempel visar hur :func:`~select.epoll` kan användas med timer-filbeskrivare för att vänta tills filbeskrivaren är klar för läsning:",
+    "proposal": "Detta exempel visar hur :func:`~select.epoll` kan användas med timerfildeskriptorer för att vänta tills fildeskriptorn är klar för läsning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:64e27ba709d5abadc9100316fe43a619:l:sv",
+    "source": "import os, time, select, socket, sys\n\n# Create an epoll object\nep = select.epoll()\n\n# In this example, use loopback address to send \"stop\" command to the server.\n#\n# $ telnet 127.0.0.1 1234\n# Trying 127.0.0.1...\n# Connected to 127.0.0.1.\n# Escape character is '^]'.\n# stop\n# Connection closed by foreign host.\n#\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsock.bind((\"127.0.0.1\", 1234))\nsock.setblocking(False)\nsock.listen(1)\nep.register(sock, select.EPOLLIN)\n\n# Create timer file descriptors in non-blocking mode.\nnum = 3\nfds = []\nfor _ in range(num):\n    fd = os.timerfd_create(time.CLOCK_REALTIME, flags=os.TFD_NONBLOCK)\n    fds.append(fd)\n    # Register the timer file descriptor for read events\n    ep.register(fd, select.EPOLLIN)\n\n# Start the timer with os.timerfd_settime_ns() in nanoseconds.\n# Timer 1 fires every 0.25 seconds; timer 2 every 0.5 seconds; etc\nfor i, fd in enumerate(fds, start=1):\n    one_sec_in_nsec = 10**9\n    i = i * one_sec_in_nsec\n    os.timerfd_settime_ns(fd, initial=i//4, interval=i//4)\n\ntimeout = 3\ntry:\n    conn = None\n    is_active = True\n    while is_active:\n        # Wait for the timer to expire for 3 seconds.\n        # epoll.poll() returns a list of (fd, event) pairs.\n        # fd is a file descriptor.\n        # sock and conn[=returned value of socket.accept()] are socket objects, not file descriptors.\n        # So use sock.fileno() and conn.fileno() to get the file descriptors.\n        events = ep.poll(timeout)\n\n        # If more than one timer file descriptors are ready for reading at once,\n        # epoll.poll() returns a list of (fd, event) pairs.\n        #\n        # In this example settings,\n        #    1st timer fires every 0.25 seconds in 0.25 seconds. (0.25, 0.5, 0.75, 1.0, ...)\n        #    2nd timer every 0.5 seconds in 0.5 seconds. (0.5, 1.0, 1.5, 2.0, ...)\n        #    3rd timer every 0.75 seconds in 0.75 seconds. (0.75, 1.5, 2.25, 3.0, ...)\n        #\n        #    In 0.25 seconds, only 1st timer fires.\n        #    In 0.5 seconds, 1st timer and 2nd timer fires at once.\n        #    In 0.75 seconds, 1st timer and 3rd timer fires at once.\n        #    In 1.5 seconds, 1st timer, 2nd timer and 3rd timer fires at once.\n        #\n        # If a timer file descriptor is signaled more than once since\n        # the last os.read() call, os.read() returns the number of signaled\n        # as host order of class bytes.\n        print(f\"Signaled events={events}\")\n        for fd, event in events:\n            if event & select.EPOLLIN:\n                if fd == sock.fileno():\n                    # Check if there is a connection request.\n                    print(f\"Accepting connection {fd}\")\n                    conn, addr = sock.accept()\n                    conn.setblocking(False)\n                    print(f\"Accepted connection {conn} from {addr}\")\n                    ep.register(conn, select.EPOLLIN)\n                elif conn and fd == conn.fileno():\n                    # Check if there is data to read.\n                    print(f\"Reading data {fd}\")\n                    data = conn.recv(1024)\n                    if data:\n                        # You should catch UnicodeDecodeError exception for safety.\n                        cmd = data.decode()\n                        if cmd.startswith(\"stop\"):\n                            print(f\"Stopping server\")\n                            is_active = False\n                        else:\n                            print(f\"Unknown command: {cmd}\")\n                    else:\n                        # No more data, close connection\n                        print(f\"Closing connection {fd}\")\n                        ep.unregister(conn)\n                        conn.close()\n                        conn = None\n                elif fd in fds:\n                    print(f\"Reading timer {fd}\")\n                    count = int.from_bytes(os.read(fd, 8), byteorder=sys.byteorder)\n                    print(f\"Timer {fds.index(fd) + 1} expired {count} times\")\n                else:\n                    print(f\"Unknown file descriptor {fd}\")\nfinally:\n    for fd in fds:\n        ep.unregister(fd)\n        os.close(fd)\n    ep.close()",
+    "previous": "import os, time, select, socket, sys\n\n# Create an epoll object\nep = select.epoll()\n\n# In this example, use loopback address to send \"stop\" command to the server.\n#\n# $ telnet 127.0.0.1 1234\n# Trying 127.0.0.1...\n# Connected to 127.0.0.1.\n# Escape character is '^]'.\n# stop\n# Connection closed by foreign host.\n#\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsock.bind((\"127.0.0.1\", 1234))\nsock.setblocking(False)\nsock.listen(1)\nep.register(sock, select.EPOLLIN)\n\n# Create timer file descriptors in non-blocking mode.\nnum = 3\nfds = []\nfor _ in range(num):\n    fd = os.timerfd_create(time.CLOCK_REALTIME, flags=os.TFD_NONBLOCK)\n    fds.append(fd)\n    # Register the timer file descriptor for read events\n    ep.register(fd, select.EPOLLIN)\n\n# Start the timer with os.timerfd_settime_ns() in nanoseconds.\n# Timer 1 fires every 0.25 seconds; timer 2 every 0.5 seconds; etc\nfor i, fd in enumerate(fds, start=1):\n    one_sec_in_nsec = 10**9\n    i = i * one_sec_in_nsec\n    os.timerfd_settime_ns(fd, initial=i//4, interval=i//4)\n\ntimeout = 3\ntry:\n    conn = None\n    is_active = True\n    while is_active:\n        # Wait for the timer to expire for 3 seconds.\n        # epoll.poll() returns a list of (fd, event) pairs.\n        # fd is a file descriptor.\n        # sock and conn[=returned value of socket.accept()] are socket objects, not file descriptors.\n        # So use sock.fileno() and conn.fileno() to get the file descriptors.\n        events = ep.poll(timeout)\n\n        # If more than one timer file descriptors are ready for reading at once,\n        # epoll.poll() returns a list of (fd, event) pairs.\n        #\n        # In this example settings,\n        #    1st timer fires every 0.25 seconds in 0.25 seconds. (0.25, 0.5, 0.75, 1.0, ...)\n        #    2nd timer every 0.5 seconds in 0.5 seconds. (0.5, 1.0, 1.5, 2.0, ...)\n        #    3rd timer every 0.75 seconds in 0.75 seconds. (0.75, 1.5, 2.25, 3.0, ...)\n        #\n        #    In 0.25 seconds, only 1st timer fires.\n        #    In 0.5 seconds, 1st timer and 2nd timer fires at once.\n        #    In 0.75 seconds, 1st timer and 3rd timer fires at once.\n        #    In 1.5 seconds, 1st timer, 2nd timer and 3rd timer fires at once.\n        #\n        # If a timer file descriptor is signaled more than once since\n        # the last os.read() call, os.read() returns the number of signaled\n        # as host order of class bytes.\n        print(f\"Signaled events={events}\")\n        for fd, event in events:\n            if event & select.EPOLLIN:\n                if fd == sock.fileno():\n                    # Check if there is a connection request.\n                    print(f\"Accepting connection {fd}\")\n                    conn, addr = sock.accept()\n                    conn.setblocking(False)\n                    print(f\"Accepted connection {conn} from {addr}\")\n                    ep.register(conn, select.EPOLLIN)\n                elif conn and fd == conn.fileno():\n                    # Check if there is data to read.\n                    print(f\"Reading data {fd}\")\n                    data = conn.recv(1024)\n                    if data:\n                        # You should catch UnicodeDecodeError exception for safety.\n                        cmd = data.decode()\n                        if cmd.startswith(\"stop\"):\n                            print(f\"Stopping server\")\n                            is_active = False\n                        else:\n                            print(f\"Unknown command: {cmd}\")\n                    else:\n                        # No more data, close connection\n                        print(f\"Closing connection {fd}\")\n                        ep.unregister(conn)\n                        conn.close()\n                        conn = None\n                elif fd in fds:\n                    print(f\"Reading timer {fd}\")\n                    count = int.from_bytes(os.read(fd, 8), byteorder=sys.byteorder)\n                    print(f\"Timer {fds.index(fd) + 1} expired {count} times\")\n                else:\n                    print(f\"Unknown file descriptor {fd}\")\nfinally:\n    for fd in fds:\n        ep.unregister(fd)\n        os.close(fd)\n    ep.close()",
+    "proposal": "import os, time, select, socket, sys\n\n# Create an epoll object\nep = select.epoll()\n\n# In this example, use loopback address to send \"stop\" command to the server.\n#\n# $ telnet 127.0.0.1 1234\n# Trying 127.0.0.1...\n# Connected to 127.0.0.1.\n# Escape character is '^]'.\n# stop\n# Connection closed by foreign host.\n#\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsock.bind((\"127.0.0.1\", 1234))\nsock.setblocking(False)\nsock.listen(1)\nep.register(sock, select.EPOLLIN)\n\n# Create timer file descriptors in non-blocking mode.\nnum = 3\nfds = []\nfor _ in range(num):\n    fd = os.timerfd_create(time.CLOCK_REALTIME, flags=os.TFD_NONBLOCK)\n    fds.append(fd)\n    # Register the timer file descriptor for read events\n    ep.register(fd, select.EPOLLIN)\n\n# Start the timer with os.timerfd_settime_ns() in nanoseconds.\n# Timer 1 fires every 0.25 seconds; timer 2 every 0.5 seconds; etc\nfor i, fd in enumerate(fds, start=1):\n    one_sec_in_nsec = 10**9\n    i = i * one_sec_in_nsec\n    os.timerfd_settime_ns(fd, initial=i//4, interval=i//4)\n\ntimeout = 3\ntry:\n    conn = None\n    is_active = True\n    while is_active:\n        # Wait for the timer to expire for 3 seconds.\n        # epoll.poll() returns a list of (fd, event) pairs.\n        # fd is a file descriptor.\n        # sock and conn[=returned value of socket.accept()] are socket objects, not file descriptors.\n        # So use sock.fileno() and conn.fileno() to get the file descriptors.\n        events = ep.poll(timeout)\n\n        # If more than one timer file descriptors are ready for reading at once,\n        # epoll.poll() returns a list of (fd, event) pairs.\n        #\n        # In this example settings,\n        #    1st timer fires every 0.25 seconds in 0.25 seconds. (0.25, 0.5, 0.75, 1.0, ...)\n        #    2nd timer every 0.5 seconds in 0.5 seconds. (0.5, 1.0, 1.5, 2.0, ...)\n        #    3rd timer every 0.75 seconds in 0.75 seconds. (0.75, 1.5, 2.25, 3.0, ...)\n        #\n        #    In 0.25 seconds, only 1st timer fires.\n        #    In 0.5 seconds, 1st timer and 2nd timer fires at once.\n        #    In 0.75 seconds, 1st timer and 3rd timer fires at once.\n        #    In 1.5 seconds, 1st timer, 2nd timer and 3rd timer fires at once.\n        #\n        # If a timer file descriptor is signaled more than once since\n        # the last os.read() call, os.read() returns the number of signaled\n        # as host order of class bytes.\n        print(f\"Signaled events={events}\")\n        for fd, event in events:\n            if event & select.EPOLLIN:\n                if fd == sock.fileno():\n                    # Check if there is a connection request.\n                    print(f\"Accepting connection {fd}\")\n                    conn, addr = sock.accept()\n                    conn.setblocking(False)\n                    print(f\"Accepted connection {conn} from {addr}\")\n                    ep.register(conn, select.EPOLLIN)\n                elif conn and fd == conn.fileno():\n                    # Check if there is data to read.\n                    print(f\"Reading data {fd}\")\n                    data = conn.recv(1024)\n                    if data:\n                        # You should catch UnicodeDecodeError exception for safety.\n                        cmd = data.decode()\n                        if cmd.startswith(\"stop\"):\n                            print(f\"Stopping server\")\n                            is_active = False\n                        else:\n                            print(f\"Unknown command: {cmd}\")\n                    else:\n                        # No more data, close connection\n                        print(f\"Closing connection {fd}\")\n                        ep.unregister(conn)\n                        conn.close()\n                        conn = None\n                elif fd in fds:\n                    print(f\"Reading timer {fd}\")\n                    count = int.from_bytes(os.read(fd, 8), byteorder=sys.byteorder)\n                    print(f\"Timer {fds.index(fd) + 1} expired {count} times\")\n                else:\n                    print(f\"Unknown file descriptor {fd}\")\nfinally:\n    for fd in fds:\n        ep.unregister(fd)\n        os.close(fd)\n    ep.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:60d41357b90a387eba8b84473f6383e0:l:sv",
+    "source": "This example shows how :func:`~select.select` can be used with timer file descriptors to wait until the file descriptor is ready for reading:",
+    "previous": "Detta exempel visar hur :func:`~select.select` kan användas med timer-filbeskrivare för att vänta tills filbeskrivaren är klar för läsning:",
+    "proposal": "Detta exempel visar hur :func:`~select.select` kan användas med timerfildeskriptorer för att vänta tills fildeskriptorn är klar för läsning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--timerfd:s:01fa498049aa0b7dc19641eca7156863:l:sv",
+    "source": "import os, time, select, socket, sys\n\n# In this example, use loopback address to send \"stop\" command to the server.\n#\n# $ telnet 127.0.0.1 1234\n# Trying 127.0.0.1...\n# Connected to 127.0.0.1.\n# Escape character is '^]'.\n# stop\n# Connection closed by foreign host.\n#\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsock.bind((\"127.0.0.1\", 1234))\nsock.setblocking(False)\nsock.listen(1)\n\n# Create timer file descriptors in non-blocking mode.\nnum = 3\nfds = [os.timerfd_create(time.CLOCK_REALTIME, flags=os.TFD_NONBLOCK)\n       for _ in range(num)]\nselect_fds = fds + [sock]\n\n# Start the timers with os.timerfd_settime() in seconds.\n# Timer 1 fires every 0.25 seconds; timer 2 every 0.5 seconds; etc\nfor i, fd in enumerate(fds, start=1):\n   os.timerfd_settime(fd, initial=i/4, interval=i/4)\n\ntimeout = 3\ntry:\n    conn = None\n    is_active = True\n    while is_active:\n       # Wait for the timer to expire for 3 seconds.\n       # select.select() returns a list of file descriptors or objects.\n       rfd, wfd, xfd = select.select(select_fds, select_fds, select_fds, timeout)\n       for fd in rfd:\n           if fd == sock:\n               # Check if there is a connection request.\n               print(f\"Accepting connection {fd}\")\n               conn, addr = sock.accept()\n               conn.setblocking(False)\n               print(f\"Accepted connection {conn} from {addr}\")\n               select_fds.append(conn)\n           elif conn and fd == conn:\n               # Check if there is data to read.\n               print(f\"Reading data {fd}\")\n               data = conn.recv(1024)\n               if data:\n                   # You should catch UnicodeDecodeError exception for safety.\n                   cmd = data.decode()\n                   if cmd.startswith(\"stop\"):\n                       print(f\"Stopping server\")\n                       is_active = False\n                   else:\n                       print(f\"Unknown command: {cmd}\")\n               else:\n                   # No more data, close connection\n                   print(f\"Closing connection {fd}\")\n                   select_fds.remove(conn)\n                   conn.close()\n                   conn = None\n           elif fd in fds:\n               print(f\"Reading timer {fd}\")\n               count = int.from_bytes(os.read(fd, 8), byteorder=sys.byteorder)\n               print(f\"Timer {fds.index(fd) + 1} expired {count} times\")\n           else:\n               print(f\"Unknown file descriptor {fd}\")\nfinally:\n    for fd in fds:\n       os.close(fd)\n    sock.close()\n    sock = None",
+    "previous": "import os, time, select, socket, sys\n\n# In this example, use loopback address to send \"stop\" command to the server.\n#\n# $ telnet 127.0.0.1 1234\n# Trying 127.0.0.1...\n# Connected to 127.0.0.1.\n# Escape character is '^]'.\n# stop\n# Connection closed by foreign host.\n#\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsock.bind((\"127.0.0.1\", 1234))\nsock.setblocking(False)\nsock.listen(1)\n\n# Create timer file descriptors in non-blocking mode.\nnum = 3\nfds = [os.timerfd_create(time.CLOCK_REALTIME, flags=os.TFD_NONBLOCK)\n       for _ in range(num)]\nselect_fds = fds + [sock]\n\n# Start the timers with os.timerfd_settime() in seconds.\n# Timer 1 fires every 0.25 seconds; timer 2 every 0.5 seconds; etc\nfor i, fd in enumerate(fds, start=1):\n   os.timerfd_settime(fd, initial=i/4, interval=i/4)\n\ntimeout = 3\ntry:\n    conn = None\n    is_active = True\n    while is_active:\n       # Wait for the timer to expire for 3 seconds.\n       # select.select() returns a list of file descriptors or objects.\n       rfd, wfd, xfd = select.select(select_fds, select_fds, select_fds, timeout)\n       for fd in rfd:\n           if fd == sock:\n               # Check if there is a connection request.\n               print(f\"Accepting connection {fd}\")\n               conn, addr = sock.accept()\n               conn.setblocking(False)\n               print(f\"Accepted connection {conn} from {addr}\")\n               select_fds.append(conn)\n           elif conn and fd == conn:\n               # Check if there is data to read.\n               print(f\"Reading data {fd}\")\n               data = conn.recv(1024)\n               if data:\n                   # You should catch UnicodeDecodeError exception for safety.\n                   cmd = data.decode()\n                   if cmd.startswith(\"stop\"):\n                       print(f\"Stopping server\")\n                       is_active = False\n                   else:\n                       print(f\"Unknown command: {cmd}\")\n               else:\n                   # No more data, close connection\n                   print(f\"Closing connection {fd}\")\n                   select_fds.remove(conn)\n                   conn.close()\n                   conn = None\n           elif fd in fds:\n               print(f\"Reading timer {fd}\")\n               count = int.from_bytes(os.read(fd, 8), byteorder=sys.byteorder)\n               print(f\"Timer {fds.index(fd) + 1} expired {count} times\")\n           else:\n               print(f\"Unknown file descriptor {fd}\")\nfinally:\n    for fd in fds:\n       os.close(fd)\n    sock.close()\n    sock = None",
+    "proposal": "import os, time, select, socket, sys\n\n# In this example, use loopback address to send \"stop\" command to the server.\n#\n# $ telnet 127.0.0.1 1234\n# Trying 127.0.0.1...\n# Connected to 127.0.0.1.\n# Escape character is '^]'.\n# stop\n# Connection closed by foreign host.\n#\nsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsock.bind((\"127.0.0.1\", 1234))\nsock.setblocking(False)\nsock.listen(1)\n\n# Create timer file descriptors in non-blocking mode.\nnum = 3\nfds = [os.timerfd_create(time.CLOCK_REALTIME, flags=os.TFD_NONBLOCK)\n       for _ in range(num)]\nselect_fds = fds + [sock]\n\n# Start the timers with os.timerfd_settime() in seconds.\n# Timer 1 fires every 0.25 seconds; timer 2 every 0.5 seconds; etc\nfor i, fd in enumerate(fds, start=1):\n   os.timerfd_settime(fd, initial=i/4, interval=i/4)\n\ntimeout = 3\ntry:\n    conn = None\n    is_active = True\n    while is_active:\n       # Wait for the timer to expire for 3 seconds.\n       # select.select() returns a list of file descriptors or objects.\n       rfd, wfd, xfd = select.select(select_fds, select_fds, select_fds, timeout)\n       for fd in rfd:\n           if fd == sock:\n               # Check if there is a connection request.\n               print(f\"Accepting connection {fd}\")\n               conn, addr = sock.accept()\n               conn.setblocking(False)\n               print(f\"Accepted connection {conn} from {addr}\")\n               select_fds.append(conn)\n           elif conn and fd == conn:\n               # Check if there is data to read.\n               print(f\"Reading data {fd}\")\n               data = conn.recv(1024)\n               if data:\n                   # You should catch UnicodeDecodeError exception for safety.\n                   cmd = data.decode()\n                   if cmd.startswith(\"stop\"):\n                       print(f\"Stopping server\")\n                       is_active = False\n                   else:\n                       print(f\"Unknown command: {cmd}\")\n               else:\n                   # No more data, close connection\n                   print(f\"Closing connection {fd}\")\n                   select_fds.remove(conn)\n                   conn.close()\n                   conn = None\n           elif fd in fds:\n               print(f\"Reading timer {fd}\")\n               count = int.from_bytes(os.read(fd, 8), byteorder=sys.byteorder)\n               print(f\"Timer {fds.index(fd) + 1} expired {count} times\")\n           else:\n               print(f\"Unknown file descriptor {fd}\")\nfinally:\n    for fd in fds:\n       os.close(fd)\n    sock.close()\n    sock = None",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:f910ee1b18984146e569542fcd9de863:l:sv",
+    "source": "Introduction to Unicode",
+    "previous": "Introduktion till Unicode",
+    "proposal": "Introduktion till Unicode",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:a1b58c5793a9c4b1596f555d3c46ca7c:l:sv",
+    "source": "Definitions",
+    "previous": "Definitioner",
+    "proposal": "Definitioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
