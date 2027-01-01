@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply separately compared Swedish DDTP reviews for %i
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_ordered_model_worker.py --account %i --phase apply --limit 10
+TimeoutStartSec=45min
+Nice=10
