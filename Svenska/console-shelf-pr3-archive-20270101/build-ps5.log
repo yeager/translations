@@ -1,0 +1,265 @@
+npm notice run isshelf@0.1.1 build:ps5
+npm notice run node tools/build-ps5.js build_ps5.py --standard-helper-runtime --owned-tile-writes
+built clean-room runtime
+wrote 1335962 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/libc-a.elf
+sha256 8ee6e124993e1af26420cb455890fd002f5d6c7e78883c860ce45734e7d002bb
+wrote 1284674 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/libc-a.prx
+sha256 e6ff45d16adf687855cc3b33b0c8a4132b6504360b221e0a34c7e99fb3ba0036
+built clean-room runtime
+wrote 1335962 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/libc-b.elf
+sha256 8ee6e124993e1af26420cb455890fd002f5d6c7e78883c860ce45734e7d002bb
+wrote 1284674 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/libc-b.prx
+sha256 e6ff45d16adf687855cc3b33b0c8a4132b6504360b221e0a34c7e99fb3ba0036
+{
+  "elf": {
+    "bytes": 181856,
+    "sha256": "cc3e531e69c137cfc9acbd8de5418ff23ac3cd603be5efda69f00873341712be"
+  },
+  "inputs": {
+    "native/ps5/helper/shelf_launch.cpp": "3507dacb64f8b1382fd4a5b77acdf68b548a8cb7bb1fe998aa243935a5b1fd5e",
+    "native/ps5/helper/shelf_update.cpp": "f39d43fb0937ac7072ad5b1089af8f0cb86e0d8d1fa7867211bcee8f12f41f94",
+    "native/include/shelf/launch_protocol.hpp": "4578210ca6b3bc14326a5003aa8affb6c3a76d0ac5e81d3158847111239743f2",
+    "native/include/shelf/update_helper.hpp": "c7ec09e61c74cd5408660d6ec96e6672a02ffe236840309bd990cdb6beb0313d",
+    "native/include/shelf/update_relaunch.hpp": "cc639f16b5286410314b1a4195de4ff3b1086441cbdd15d26e3161088282ad77",
+    "native/include/shelf/update_protocol.hpp": "fae6a9cb62b7a994f2cc530095353a5fa434ed32f7a5c24e40f3ec7eb62f00b7",
+    "native/include/shelf/sha256.hpp": "4b3ecff192dd15f723d744acb5c1ac08a7ae174227125f6158a0951db53376e1",
+    "native/include/shelf/tile_residual_guard.hpp": "f4fe4cfc6f0bef95c8adc4ad719b232640e27e56bc85f331241a0c0a32c8deec",
+    "native/include/shelf/catalog.generated.hpp": "0ccb81fc91694b8ac9d4153a606a381b0a69a9192cb36b59a2c368bde52de445",
+    "native/ps5/helper/runtime_limits.c": "0bd7a84ddad7654880454aa53b185d5c6167e1b6938502f9326cff7154f07364"
+  },
+  "hardwareTest": "not run",
+  "transport": "not connected",
+  "deployed": false,
+  "abi": "System V ABI 0, matching pinned SDK v0.42 crt1.o; not a native app/SELF",
+  "sdkRuntimeSource": {
+    "id": "ps5-payload-sdk",
+    "version": "v0.42",
+    "archive": "sdk-4eb701204fc3f8d31e84cf8ca272974e2be9c867.tar.gz",
+    "bytes": 3381771,
+    "sha256": "fc9f5974e540c4d4af912f0661cf44075651e67a4d0070a6e8ad44e01bee8ac2",
+    "members": 1992,
+    "expandedBytes": 18155520,
+    "gitTree": "c1c921118e5a86fa270babea2e0ab2eced32626a"
+  },
+  "sdkLinkInputs": {
+    "crt1.o": {
+      "bytes": 117720,
+      "sha256": "06b567109922d7a33c88d5852ec0ebae2216e4ff21d58affe993867f70239616"
+    },
+    "libc.a": {
+      "bytes": 305114,
+      "sha256": "17b22ab7baec2107ee4ce4189257abbd773a9bb9ce854203e08e0581e10b72b3"
+    },
+    "libkernel_web.so": {
+      "bytes": 120464,
+      "sha256": "1a90c1f2515f84764408c9e351637b12a2d1f06c0d094b12b607cce5c34eabcc"
+    },
+    "libSceLibcInternal.so": {
+      "bytes": 358048,
+      "sha256": "c2d4fb695495e3dd33599eff1f283cf88615dbd06f4c4acb4547494d32a022b7"
+    },
+    "libSceNet.so": {
+      "bytes": 25680,
+      "sha256": "f15a91031b041e2820ca05e3807f922c4ba2ac1e9bbd2d7640001bd4debcc3ed"
+    },
+    "libSceSystemService.so": {
+      "bytes": 72200,
+      "sha256": "ac8a30f030b6dbda8a192cfe2cb721b015bc77f40514428ed45a02c62bb88258"
+    },
+    "libSceUserService.so": {
+      "bytes": 66336,
+      "sha256": "5a428293f3993892f902da32a61733e5536b65125b6cbfd49a5d26c4031c6f4b"
+    }
+  },
+  "runtimeMode": "standard-sdk",
+  "permissionChanges": true,
+  "crtPatchHook": "Unmodified pinned SDK startup; targets helper process capabilities and syscall bounds",
+  "policy": "cooperative Shelf closure; after five stuck committed seconds, one exact PPSA99541 origin close; one selected SystemService launch, one exact owner-approved journalled isShelf program update with SHA-256 revalidation, eboot entrypoint-last commit, durable 0755 modes for eboot.bin and sce_module/libc.prx, durable 0644 modes for all other manifest files, mode-aware recovery and rollback, owner-visible kernel debug notifications for verification, recovery, installation, rollback, finishing and relaunch, followed only after 35000 continuously observed no-app milliseconds (one full ShadowMount refresh cadence plus margin) by exactly one exact-PPSA99541 LncUtil request and up to 30000 ms of running-title observation even when the immediate launch return is negative; the request is never repeated because ShadowMount may already be completing it asynchronously; or after a 3 s post-close settle and a read-only fixed-loopback readiness window of at most 8 s, one fixed tile uninstall, one bounded owned-title removal/artwork batch, or the complete ordered PPSA99700..PPSA99751 residual sweep; readiness polling continuously proves no foreground app and sends no HTTP request; authorization is rechecked before the first mutation; residual cleanup first proves the manual list excludes every protected slot and preflights every global registration as absent or exact platform-owned isShelf identity and artwork before any uninstall; maintenance is paced at 1000 ms and followed by one scan; maintenance retries only the same title after an exact game_active or scanner_busy receipt, five continuous idle seconds, and no observed big app, with at most five retries per title; long maintenance may update only its exact nonce-and-issued status owner; read-only focus observation; no arbitrary process kill, arbitrary-title launch retry or emulator-file writes",
+  "exactOriginClose": {
+    "titleId": "PPSA99541",
+    "delayMs": 5000,
+    "attempts": 1,
+    "marker": "ISSHELF_EXACT_ORIGIN_CLOSE_V1"
+  },
+  "exactUpdateRelaunch": {
+    "titleId": "PPSA99541",
+    "rounds": 1,
+    "attemptsPerRound": 1,
+    "settleMs": 35000,
+    "retryMs": 0,
+    "observeMs": 30000,
+    "observeNegativeReturn": true,
+    "marker": "ISSHELF_EXACT_UPDATE_RELAUNCH_V4"
+  },
+  "updateProgramModes": {
+    "eboot.bin": "0755",
+    "sce_module/libc.prx": "0755",
+    "otherManifestFiles": "0644",
+    "durable": true,
+    "verifiedAfterInstall": true,
+    "method": "fchmod-open-file-descriptor",
+    "marker": "ISSHELF_UPDATE_PROGRAM_MODES_V2"
+  },
+  "updateDebugNotifications": {
+    "style": "kernel-text",
+    "downloadPercent": [
+      25,
+      50,
+      75
+    ],
+    "helperStages": [
+      "verify",
+      "recover",
+      "install",
+      "restore",
+      "finish",
+      "relaunch"
+    ],
+    "idleWarningSeconds": 35,
+    "marker": "ISSHELF_UPDATE_DEBUG_NOTICES_V1"
+  },
+  "approvalForStandardRuntime": "required before console use"
+}
+Clean-room runtime rebuilt twice with the exact reference SHA-256.
+Compile PS5: model.cpp
+Compile PS5: localization.cpp
+Compile PS5: settings.cpp
+Compile PS5: ui.cpp
+Compile PS5: graphics.cpp
+Compile PS5: codecs.cpp
+Compile PS5: movie.cpp
+Compile PS5: library.cpp
+Compile PS5: artwork_sources.cpp
+Compile PS5: artwork.cpp
+Compile PS5: filesystem.cpp
+Compile PS5: metadata.cpp
+Compile PS5: ftp.cpp
+Compile PS5: launch_client.cpp
+Compile PS5: update.cpp
+Compile PS5: update_client.cpp
+Compile PS5: console_tile_manager.cpp
+Compile PS5: managed_tile_api_v1.cpp
+Compile PS5: managed_tile_app_client.cpp
+Compile PS5: host_main.cpp
+Compile PS5: json.c
+Compile PS5: fe_https.cpp
+Compile PS5: ps5sx2_mbedtls_platform.c
+Compile PS5: update_https_ps5.cpp
+Compile PS5: aes.c
+Compile PS5: aesni.c
+Compile PS5: asn1parse.c
+Compile PS5: asn1write.c
+Compile PS5: base64.c
+Compile PS5: bignum.c
+Compile PS5: bignum_core.c
+Compile PS5: chacha20.c
+Compile PS5: chachapoly.c
+Compile PS5: cipher.c
+Compile PS5: cipher_wrap.c
+Compile PS5: constant_time.c
+Compile PS5: ctr_drbg.c
+Compile PS5: ecdh.c
+Compile PS5: ecdsa.c
+Compile PS5: ecp.c
+Compile PS5: ecp_curves.c
+Compile PS5: entropy.c
+Compile PS5: error.c
+Compile PS5: gcm.c
+Compile PS5: md.c
+Compile PS5: oid.c
+Compile PS5: pem.c
+Compile PS5: pk.c
+Compile PS5: pk_ecc.c
+Compile PS5: pk_wrap.c
+Compile PS5: pkparse.c
+Compile PS5: platform_util.c
+Compile PS5: poly1305.c
+Compile PS5: rsa.c
+Compile PS5: rsa_alt_helpers.c
+Compile PS5: sha1.c
+Compile PS5: sha256.c
+Compile PS5: sha512.c
+Compile PS5: ssl_ciphersuites.c
+Compile PS5: ssl_client.c
+Compile PS5: ssl_msg.c
+Compile PS5: ssl_tls.c
+Compile PS5: ssl_tls12_client.c
+Compile PS5: x509.c
+Compile PS5: x509_crt.c
+Compile PS5: ui_test_bridge.cpp
+Compile PS5: ui_test_video.cpp
+Compile PS5: alloc.c
+Compile PS5: vout.c
+Compile PS5: shims.c
+Compile PS5: lifecycle.c
+Compile PS5: app_crt.cpp
+Compile PS5: app_cpp_runtime.cpp
+wrote 4137980 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/eboot.elf
+sha256 6577295dad79a448982d253658664d42d79539e11df8563a73739a30b39eafb8
+wrote 3922788 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/eboot.bin
+sha256 1f9100c1e72a2f85e088d3aa3d2f8f4ce2f67f78bcad6510660ccfb6f8707d40
+file: eboot.bin
+container: signed, plaintext
+segments: 12
+authority: 0x3100000000000002
+program type: 0x0000000000000001
+app version: 0x0000000000000000
+firmware version: 0x0000000000000000
+digest: f8fcfd8e430c83c9e0cdbe9271a5f5aedc5d8c56c56b0c7b3c606b9055a29938
+integrity: valid
+wrote 348036 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/console-tile-forwarder-v2/eboot.elf
+sha256 06503d344e493bfc8eb3de547727e5ef07cb63532339509086bae813b0360c11
+wrote 279955 bytes: /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/console-tile-forwarder-v2/template/eboot.bin
+sha256 c45ca75b63057a8711421ff6e5b4f90ac7d0115345d13c3b068311fd392cd10e
+{
+  "format": "isshelf-cooperative-console-forwarder/3",
+  "status": "offline-built",
+  "consoleContact": false,
+  "target": "PPSA99541",
+  "relayPort": 10202,
+  "relayLifecycle": "one-shot-with-identical-request-coalescing",
+  "stableHomeObservations": 5,
+  "stableHomeIntervalMs": 250,
+  "maximumWaitMs": 30000,
+  "shadowMountReleaseGate": "one-unmount-assist-one-retry-after-5s-then-paced-game-info",
+  "shadowMountUnmountAttempts": 2,
+  "shadowMountUnmountRetryDelayMs": 5000,
+  "shadowMountInfoIntervalMs": 1000,
+  "shadowMountReleaseMaxWaitMs": 40000,
+  "launchAttempts": 1,
+  "tileExit": "clean-shell-close-no-crt-return",
+  "emulatorHandoff": "direct-system-menu-or-isshelf-library",
+  "payloadAutoloadRequired": false,
+  "eboot": {
+    "bytes": 279955,
+    "sha256": "c45ca75b63057a8711421ff6e5b4f90ac7d0115345d13c3b068311fd392cd10e"
+  },
+  "relay": {
+    "bytes": 175600,
+    "sha256": "e37e24f2784116091651297defc1cbacba65820ed51f7eea4e56381a5a600f41"
+  },
+  "libc": {
+    "bytes": 1284674,
+    "sha256": "e6ff45d16adf687855cc3b33b0c8a4132b6504360b221e0a34c7e99fb3ba0036"
+  },
+  "nativeTool": {
+    "sha256": "ba641bbeab4940a97cea811870f6666348a9072170d79cc95fea355beef70712",
+[Redacted by secret scan]
+  },
+  "inputs": {
+    "native/ps5/tile_forwarder/main.cpp": "8cd006bf330727919e1efab2189814f8a5d656f7442f7a6b0418c77687c98c72",
+    "native/ps5/tile_forwarder/relay.cpp": "26fd5c298df2c635c6c1fa63a2758ba68972d6bbbddc5058e1febb13f3c5654a",
+    "native/include/shelf/console_tile_relay.hpp": "7b23bda3c4bd5e3dc7a1e367c863fd2e1a7d0725b346aa0d4d14d520cd52bd9a",
+    "native/include/shelf/console_tile_forwarder_config.hpp": "7613b67d624e3ee259014b6b04e2948be2e8ec312466f609229f96a91cd730a3",
+    "native/include/shelf/console_tile_intent.hpp": "47e56792a59dd8087a58614b0f6ac85f1b17e0b15a3f90ffaab92e82854789c4",
+    "native/include/shelf/console_tile_job_pin.hpp": "a2cc2faa91e0ea5455c8abe053a8f1807bf221d007f145273c5c055d1c3467ad",
+    "native/include/shelf/launch_protocol.hpp": "4578210ca6b3bc14326a5003aa8affb6c3a76d0ac5e81d3158847111239743f2",
+    "native/include/shelf/catalog.generated.hpp": "0ccb81fc91694b8ac9d4153a606a381b0a69a9192cb36b59a2c368bde52de445",
+    "native/src/json.c": "b1177ab40d51447ac5d8004dace3ffd7c153d6622c95af52e6882e702a7c1137",
+    "native/third_party/ps5-runtime/tooling/native/app_crt.cpp": "a99fe406e36d8ce82e68e0245898ba064e28a56a9853f746e9cf13d23cc17a00",
+    "native/third_party/ps5-runtime/tooling/native/app_cpp_runtime.cpp": "7379cd8df8f41af0e1a178c9300992f2235f3a3f8b910171caf91608568dac67",
+    "native/third_party/ps5-runtime/tooling/native/ps5-pie.ld": "fbc52518761b58b703a2225c847c5f44a81523cd0e751755adf890ae0f0dd74c",
+    "native/third_party/ps5-runtime/tooling/native/app-symbols.map": "f3e1e4694ad55538a0833555213eb6eeee8eb08a1085650bb9ea16c3c49f8d1e"
+  }
+}
+PS5 executable compiled at /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/.cache/ps5/build/eboot.bin; NOT a validated console package.

@@ -1,0 +1,187 @@
+npm notice run isshelf@0.1.1 test:native-renderer
+npm notice run node tools/build-native-host.js && node tools/test-native-renderer.js
+In file included from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/ui.hpp:6,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/ui.cpp:2:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp: In function ‘shelf::LaunchPlan shelf::plan_emulator(const Library&, std::size_t, std::string_view, LaunchRequest&)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp:45:58: warning: ‘%s’ directive output may be truncated writing up to 15 bytes into a region of size 10 [-Wformat-truncation=]
+   45 |     std::snprintf(request.title, sizeof(request.title), "%s", route->title_id);
+      |                                                          ^~
+In file included from /usr/include/stdio.h:974,
+                 from /usr/include/c++/15/cstdio:47,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/tile_residual_guard.hpp:5,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_protocol.hpp:5,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/console_tile_intent.hpp:5,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/ui.hpp:3:
+In function ‘int snprintf(char*, size_t, const char*, ...)’,
+    inlined from ‘shelf::LaunchPlan shelf::plan_emulator(const Library&, std::size_t, std::string_view, LaunchRequest&)’ at /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp:45:18:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:35: note: ‘__builtin_snprintf’ output between 1 and 16 bytes into a destination of size 10
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp: In function ‘shelf::LaunchPlan shelf::plan_game(const Library&, std::size_t, std::string_view, LaunchRequest&)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp:86:46: warning: ‘/cores/’ directive output may be truncated writing 7 bytes into a region of size between 1 and 768 [-Wformat-truncation=]
+   86 |     std::snprintf(prefix, sizeof(prefix), "%s/cores/", route->folder);
+      |                                              ^~~~~~~
+In function ‘int snprintf(char*, size_t, const char*, ...)’,
+    inlined from ‘shelf::LaunchPlan shelf::plan_game(const Library&, std::size_t, std::string_view, LaunchRequest&)’ at /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp:86:18:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:35: note: ‘__builtin___snprintf_chk’ output between 8 and 775 bytes into a destination of size 768
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In file included from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/ui.hpp:6,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/graphics.hpp:3,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/graphics.cpp:2:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp: In function ‘shelf::LaunchPlan shelf::plan_game(const Library&, std::size_t, std::string_view, LaunchRequest&)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp:86:46: warning: ‘/cores/’ directive output may be truncated writing 7 bytes into a region of size between 1 and 768 [-Wformat-truncation=]
+   86 |     std::snprintf(prefix, sizeof(prefix), "%s/cores/", route->folder);
+      |                                              ^~~~~~~
+In file included from /usr/include/stdio.h:974,
+                 from /usr/include/c++/15/cstdio:47,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/tile_residual_guard.hpp:5,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_protocol.hpp:5,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/console_tile_intent.hpp:5,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/ui.hpp:3:
+In function ‘int snprintf(char*, size_t, const char*, ...)’,
+    inlined from ‘shelf::LaunchPlan shelf::plan_game(const Library&, std::size_t, std::string_view, LaunchRequest&)’ at /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/include/shelf/launch_plan.hpp:86:18:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:35: note: ‘__builtin___snprintf_chk’ output between 8 and 775 bytes into a destination of size 768
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In file included from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/codecs.cpp:28:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_bmp_to_func(void (*)(void*, void*, int), void*, int, int, int, const void*)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:514:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+  514 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:514:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:514:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_bmp(const char*, int, int, int, const void*)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:522:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+  522 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:522:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:522:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_tga_to_func(void (*)(void*, void*, int), void*, int, int, int, const void*)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:613:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+  613 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:613:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:613:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_tga(const char*, int, int, int, const void*)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:621:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+  621 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:621:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:621:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_hdr_to_func(void (*)(void*, void*, int), void*, int, int, int, const float*)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:789:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+  789 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:789:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:789:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_hdr(const char*, int, int, int, const float*)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:796:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+  796 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:796:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:796:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_jpg_to_func(void (*)(void*, void*, int), void*, int, int, int, const void*, int)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:1609:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+ 1609 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:1609:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:1609:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h: In function ‘int stbi_write_jpg(const char*, int, int, int, const void*, int)’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:1618:32: warning: missing initializer for member ‘stbi__write_context::context’ [-Wmissing-field-initializers]
+ 1618 |    stbi__write_context s = { 0 };
+      |                                ^
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:1618:32: warning: missing initializer for member ‘stbi__write_context::buffer’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/third_party/stb/stb_image_write.h:1618:32: warning: missing initializer for member ‘stbi__write_context::buf_used’ [-Wmissing-field-initializers]
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/filesystem.cpp: In function ‘shelf::FsStatus shelf::{anonymous}::map_path(const shelf::ReadOnlyTree&, const char*, char (&)[3072])’:
+/home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/filesystem.cpp:67:46: warning: ‘%s’ directive output may be truncated writing up to 3071 bytes into a region of size between 1025 and 3072 [-Wformat-truncation=]
+   67 |     std::snprintf(output, sizeof(output), "%s%s", tree.prefix, path);
+      |                                              ^~
+In file included from /usr/include/stdio.h:974,
+                 from /usr/include/c++/15/cstdio:47,
+                 from /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/filesystem.cpp:4:
+In function ‘int snprintf(char*, size_t, const char*, ...)’,
+    inlined from ‘shelf::FsStatus shelf::{anonymous}::map_path(const shelf::ReadOnlyTree&, const char*, char (&)[3072])’ at /home/yeager/Dokument/ChatGPT/Ubuntu/console-shelf-pr3-fix/native/src/filesystem.cpp:67:18:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:68:35: note: ‘__builtin___snprintf_chk’ output between 1 and 5119 bytes into a destination of size 3072
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+Built native host renderer in .cache/native-host.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 36 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Native host session finished: 52 systems in view.
+Read-only library: 1 games, 2 emulator/core routes; scan complete.
+Library artwork: 0 sources; 0 cached; 1 missing; 0 unreadable.
+  ps1: 1 games, 2 routes
+Native host session finished: 52 systems in view.
+Read-only library: 1 games, 2 emulator/core routes; scan complete.
+Library artwork: 0 sources; 0 cached; 1 missing; 0 unreadable.
+  ps1: 1 games, 2 routes
+Native host session finished: 1 systems in view.
+Read-only library: 1 games, 2 emulator/core routes; scan complete.
+Library artwork: 0 sources; 0 cached; 1 missing; 0 unreadable.
+  ps1: 1 games, 2 routes
+Native host session finished: 1 systems in view.
+PASS: native renderer, selected TV logos, personal video preservation, stationary room pixels, console-only page swaps, three layouts, persistence, 52 icons and Circle hold/cancel/fade in 104 captures. Full PS5 acceptance remains pending.
