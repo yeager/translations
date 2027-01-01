@@ -69,3 +69,7 @@ The logical-type review revised 11 messages, including Dither and logical array 
 The format-artifact review corrected seven messages containing stray model markers or broken English. check-format-order.py checks 1,288 unnumbered format sequences and screens for stray markers. This cannot verify the meaning of repeated same-type arguments. See format-artifact-review.json.
 
 The identifier review corrected 32 messages containing code names, including registry environment variables, object methods and type names. See identifier-review.json. Semantic review remains incomplete.
+
+## Matrix and numerical terminology follow-up
+
+The matrix-followup.json review records 66 corrections to mathematical diagnostics, including eigenvalues, Hermitian matrices and input validation. The rebuilt drafts retain all source keys. Format sequence and numeric literal checks passed. The full catalog still has l10n-lint warnings and 4,105 unique machine drafts requiring semantic review. These files have not been submitted to Weblate.
