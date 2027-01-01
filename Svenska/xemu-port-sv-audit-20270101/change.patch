@@ -1,0 +1,66 @@
+diff --git a/po/sv.po b/po/sv.po
+index 8a519f0..5ccc45c 100644
+--- a/po/sv.po
++++ b/po/sv.po
+@@ -1141,3 +1141,34 @@ msgstr "Tryck på en tangent för att ändra bindningen"
+ #: ui/xui/main-menu.cc
+ msgid "Invalid"
+ msgstr "Ogiltig"
++
++#: ui/xui/main-menu.cc
++msgid "Port Forwarding"
++msgstr "Portvidarebefordran"
++
++
++#: ui/xui/main-menu.cc
++msgid "Configure xemu to forward connections to guest on these ports"
++msgstr ""
++"Konfigurera xemu för att vidarebefordra anslutningar till gästen på dessa "
++"portar"
++
++
++#: ui/xui/main-menu.cc
++msgid "Host Port"
++msgstr "Värdport"
++
++
++#: ui/xui/main-menu.cc
++msgid "Guest Port"
++msgstr "Gästport"
++
++
++#: ui/xui/main-menu.cc
++msgid "Protocol"
++msgstr "Protokoll"
++
++
++#: ui/xui/main-menu.cc
++msgid "Action"
++msgstr "Åtgärd"
+diff --git a/ui/xui/main-menu.cc b/ui/xui/main-menu.cc
+index 3613ab2..521b59a 100644
+--- a/ui/xui/main-menu.cc
++++ b/ui/xui/main-menu.cc
+@@ -1048,16 +1048,16 @@ void MainMenuNetworkView::DrawNatOptions(bool appearing)
+ {
+     static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg;
+     WidgetTitleDescriptionItem(
+-        "Port Forwarding",
+-        "Configure xemu to forward connections to guest on these ports");
++        N_("Port Forwarding"),
++        N_("Configure xemu to forward connections to guest on these ports"));
+     float p = ImGui::GetFrameHeight() * 0.3;
+     ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(p, p));
+     if (ImGui::BeginTable("port_forward_tbl", 4, flags))
+     {
+-        ImGui::TableSetupColumn("Host Port");
+-        ImGui::TableSetupColumn("Guest Port");
+-        ImGui::TableSetupColumn("Protocol");
+-        ImGui::TableSetupColumn("Action");
++        ImGui::TableSetupColumn(_("Host Port"));
++        ImGui::TableSetupColumn(_("Guest Port"));
++        ImGui::TableSetupColumn(_("Protocol"));
++        ImGui::TableSetupColumn(_("Action"));
+         ImGui::TableHeadersRow();
+ 
+         for (unsigned int row = 0; row < g_config.net.nat.forward_ports_count; row++)
