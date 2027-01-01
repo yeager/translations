@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:53ddfc3246caa3facdd2cb11d2fff017:l:sv",
+    "source": "PyBytesWriter",
+    "previous": null,
+    "proposal": "PyBytesWriter",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:ac48619e7211f5f2fa2068ded9d7288e:l:sv",
+    "source": "The :c:type:`PyBytesWriter` API can be used to create a Python :class:`bytes` object.",
+    "previous": null,
+    "proposal": "API:t :c:type:`PyBytesWriter` kan användas för att skapa ett Python-objekt av typen :class:`bytes`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:2b30e144b4f7920727c349747854ee8d:l:sv",
+    "source": "A bytes writer instance.",
+    "previous": null,
+    "proposal": "En instans av en bytes-skrivare.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:d5f98a2aa0cd006747f383280323dd97:l:sv",
+    "source": "The API is **not thread safe**. To share a writer with multiple threads, a critical section or a lock is needed.",
+    "previous": null,
+    "proposal": "API:t är **inte trådsäkert**. För att dela en skrivare mellan flera trådar behövs ett kritiskt avsnitt eller ett lås.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:22b5ad4e01eaf3f748d7c8b365b6d4d0:l:sv",
+    "source": "The instance must be destroyed by :c:func:`PyBytesWriter_Finish` on success, or :c:func:`PyBytesWriter_Discard` on error.",
+    "previous": null,
+    "proposal": "Instansen måste förstöras med :c:func:`PyBytesWriter_Finish` vid framgång eller :c:func:`PyBytesWriter_Discard` vid fel.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:c2c0edc9eed30bfc5a6153ff9d3ded7c:l:sv",
+    "source": "Create, Finish, Discard",
+    "previous": null,
+    "proposal": "Create, Finish, Discard",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:74f255ba07f95601f63b3ef6bf1490f6:l:sv",
+    "source": "Create a :c:type:`PyBytesWriter` to write *size* bytes.",
+    "previous": null,
+    "proposal": "Skapa en :c:type:`PyBytesWriter` för att skriva *size* byte.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:b1e0d98e9f0a7d0be896a58748753443:l:sv",
+    "source": "If *size* is greater than zero, allocate *size* bytes, and set the writer size to *size*. The caller is responsible to write *size* bytes using :c:func:`PyBytesWriter_GetData`. This function does not overallocate.",
+    "previous": null,
+    "proposal": "Om *size* är större än noll allokeras *size* byte och skrivarens storlek sätts till *size*. Anroparen ansvarar för att skriva *size* byte med :c:func:`PyBytesWriter_GetData`. Den här funktionen överallokerar inte.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:3a2181624f8b6cb679c7721b04f2e2a0:l:sv",
+    "source": "*size* must be positive or zero.",
+    "previous": null,
+    "proposal": "*size* måste vara positivt eller noll.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:3864a00d5e0fdfb6a117b5de349943c8:l:sv",
+    "source": "Finish a :c:type:`PyBytesWriter` created by :c:func:`PyBytesWriter_Create`.",
+    "previous": null,
+    "proposal": "Slutför en :c:type:`PyBytesWriter` som skapats med :c:func:`PyBytesWriter_Create`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:6bc0116ec899b75ed7cec2ca5f96833c:l:sv",
+    "source": "On success, return a Python :class:`bytes` object. On error, set an exception and return ``NULL``.",
+    "previous": null,
+    "proposal": "Vid framgång returneras ett Python-objekt av typen :class:`bytes`. Vid fel anges ett undantag och ``NULL`` returneras.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:b83191f2922621da884a98be82240b53:l:sv",
+    "source": "The writer instance is invalid after the call in any case. No API can be called on the writer after :c:func:`PyBytesWriter_Finish`.",
+    "previous": null,
+    "proposal": "Skrivarinstansen är ogiltig efter anropet oavsett resultat. Inget API får anropas på skrivaren efter :c:func:`PyBytesWriter_Finish`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:2f406b13cbce54d1a9778da817e7ff77:l:sv",
+    "source": "Similar to :c:func:`PyBytesWriter_Finish`, but resize the writer to *size* bytes before creating the :class:`bytes` object.",
+    "previous": null,
+    "proposal": "Som :c:func:`PyBytesWriter_Finish`, men ändra skrivarens storlek till *size* byte innan objektet av typen :class:`bytes` skapas.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:b3853e49741301bb5f6f1dc08f18990d:l:sv",
+    "source": "Similar to :c:func:`PyBytesWriter_Finish`, but resize the writer using *buf* pointer before creating the :class:`bytes` object.",
+    "previous": null,
+    "proposal": "Som :c:func:`PyBytesWriter_Finish`, men ändra skrivarens storlek med hjälp av pekaren *buf* innan objektet av typen :class:`bytes` skapas.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--bytes:s:ed3aa5a2835f72059820b958bb1c12e1:l:sv",
+    "source": "Set an exception and return ``NULL`` if *buf* pointer is outside the internal buffer bounds.",
+    "previous": null,
+    "proposal": "Ange ett undantag och returnera ``NULL`` om pekaren *buf* ligger utanför den interna buffertens gränser.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]

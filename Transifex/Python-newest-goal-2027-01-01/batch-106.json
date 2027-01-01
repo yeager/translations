@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:e48455d740f70cc93938ea401431d156:l:sv",
+    "source": "``GenericAlias`` objects are generally created by :ref:`subscripting <subscriptions>` a class. They are most often used with :ref:`container classes <sequence-types>`, such as :class:`list` or :class:`dict`. For example, ``list[int]`` is a ``GenericAlias`` object created by subscripting the ``list`` class with the argument :class:`int`. ``GenericAlias`` objects are intended primarily for use with :term:`type annotations <annotation>`.",
+    "previous": "objekt av typen ``GenericAlias`` skapas i allmänhet genom :ref:`subscripting <subscriptions>` av en klass. De används oftast med :ref:`container classes <sequence-types>`, såsom :class:`list` eller :class:`dict`. Till exempel är ``list[int]`` ett ``GenericAlias``\\ -objekt som skapas genom att subskribera klassen ``list`` med argumentet :class:`int`. ``GenericAlias``\\ -objekt är främst avsedda att användas med :term:`type annotations <annotation>`.",
+    "proposal": "Objekt av typen ``GenericAlias`` skapas vanligen genom att indexera en klass, se :ref:`subscripting <subscriptions>`. De används oftast med :ref:`behållarklasser <sequence-types>`, såsom :class:`list` eller :class:`dict`. Exempelvis är ``list[int]`` ett ``GenericAlias``-objekt som skapas genom att indexera klassen ``list`` med argumentet :class:`int`. ``GenericAlias``-objekt är främst avsedda för :term:`typannoteringar <annotation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3959febe4c53868b3a6d035246cf2385:l:sv",
+    "source": "It is generally only possible to subscript a class if the class implements the special method :meth:`~object.__class_getitem__`.",
+    "previous": "Det är i allmänhet bara möjligt att subskribera en klass om klassen implementerar den speciella metoden :meth:`~object.__class_getitem__`.",
+    "proposal": "Det är i allmänhet bara möjligt att subskribera en klass om klassen implementerar den speciella metoden :meth:`~object.__class_getitem__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1cf9aed593281d6f16bfaf8967a4dd6e:l:sv",
+    "source": "A ``GenericAlias`` object acts as a proxy for a :term:`generic type`, implementing *parameterized generics*.",
+    "previous": "Ett ``GenericAlias``\\ -objekt fungerar som en proxy för en :term:`generic type` och implementerar *parameteriserade generiska typer*.",
+    "proposal": "Ett ``GenericAlias``\\ -objekt fungerar som en proxy för en :term:`generic type` och implementerar *parameteriserade generiska typer*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:cee4222255d003575d1bc2fbc7794c06:l:sv",
+    "source": "For a container class, the argument(s) supplied to a :ref:`subscription <subscriptions>` of the class may indicate the type(s) of the elements an object contains. For example, ``set[bytes]`` can be used in type annotations to signify a :class:`set` in which all the elements are of type :class:`bytes`.",
+    "previous": "För en containerklass kan det eller de argument som anges i en :ref:`subscription <subscriptions>` av klassen ange typen eller typerna av de element som ett objekt innehåller. Till exempel kan ``set[bytes]`` användas i typannoteringar för att beteckna en :class:`set` där alla element är av typen :class:`bytes`.",
+    "proposal": "För en containerklass kan det eller de argument som anges i en :ref:`subscription <subscriptions>` av klassen ange typen eller typerna av de element som ett objekt innehåller. Till exempel kan ``set[bytes]`` användas i typannoteringar för att beteckna en :class:`set` där alla element är av typen :class:`bytes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:8918a3ac5a4cff27c0d444f5ea74a362:l:sv",
+    "source": "For a class which defines :meth:`~object.__class_getitem__` but is not a container, the argument(s) supplied to a subscription of the class will often indicate the return type(s) of one or more methods defined on an object. For example, :mod:`regular expressions <re>` can be used on both the :class:`str` data type and the :class:`bytes` data type:",
+    "previous": "För en klass som definierar :meth:`~object.__class_getitem__` men som inte är en container, kommer argumenten till en prenumeration av klassen ofta att ange returtypen/returtyperna för en eller flera metoder som definieras på ett objekt. Exempelvis kan :mod:`regular expressions <re>` användas på både datatypen :class:`str` och :class:`bytes`:",
+    "proposal": "För en klass som definierar :meth:`~object.__class_getitem__` men som inte är en behållare, kommer argumenten till indexeringen av klassen ofta att ange returtypen/returtyperna för en eller flera metoder som definieras på ett objekt. Exempelvis kan :mod:`reguljära uttryck <re>` användas på både datatypen :class:`str` och :class:`bytes`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:484f5767154e982b164a255c55368a78:l:sv",
+    "source": "If ``x = re.search('foo', 'foo')``, ``x`` will be a :ref:`re.Match <match-objects>` object where the return values of ``x.group(0)`` and ``x[0]`` will both be of type :class:`str`. We can represent this kind of object in type annotations with the ``GenericAlias`` ``re.Match[str]``.",
+    "previous": "Om ``x = re.search('foo', 'foo')``, kommer ``x`` att vara ett :ref:`re.Match <match-objects>`\\-objekt där returvärdena för ``x.group(0)`` och ``x[0]`` båda kommer att vara av typen :class:`str`. Vi kan representera den här typen av objekt i typannoteringar med ``GenericAlias`` ``re.Match[str]``.",
+    "proposal": "Om ``x = re.search('foo', 'foo')``, kommer ``x`` att vara ett :ref:`re.Match <match-objects>`\\-objekt där returvärdena för ``x.group(0)`` och ``x[0]`` båda kommer att vara av typen :class:`str`. Vi kan representera den här typen av objekt i typannoteringar med ``GenericAlias`` ``re.Match[str]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:685f8a4c677875335b9e28a8e5a3ac96:l:sv",
+    "source": "If ``y = re.search(b'bar', b'bar')``, (note the ``b`` for :class:`bytes`), ``y`` will also be an instance of ``re.Match``, but the return values of ``y.group(0)`` and ``y[0]`` will both be of type :class:`bytes`. In type annotations, we would represent this variety of :ref:`re.Match <match-objects>` objects with ``re.Match[bytes]``.",
+    "previous": "Om ``y = re.search(b'bar', b'bar')``, (notera ``b`` för :class:`bytes`), kommer ``y`` också att vara en instans av ``re.Match``, men returvärdena för ``y.group(0)`` och ``y[0]`` kommer båda att vara av typen :class:`bytes`. I typannoteringar skulle vi representera denna variation av :ref:`re.Match <match-objects>` objekt med ``re.Match[bytes]``.",
+    "proposal": "Om ``y = re.search(b'bar', b'bar')``, (notera ``b`` för :class:`bytes`), kommer ``y`` också att vara en instans av ``re.Match``, men returvärdena för ``y.group(0)`` och ``y[0]`` kommer båda att vara av typen :class:`bytes`. I typannoteringar skulle vi representera denna variation av :ref:`re.Match <match-objects>` objekt med ``re.Match[bytes]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:37403ff5658cb4f73e8c016c41c55907:l:sv",
+    "source": "Creates a ``GenericAlias`` representing a type ``T`` parameterized by types *X*, *Y*, and more depending on the ``T`` used. For example, a function expecting a :class:`list` containing :class:`float` elements::",
+    "previous": "Skapar en ``GenericAlias`` som representerar en typ ``T`` parametriserad av typerna *X*, *Y*, och mer beroende på vilken ``T`` som används. Till exempel en funktion som förväntar sig en :class:`list` som innehåller :class:`float`\\-element::",
+    "proposal": "Skapar en ``GenericAlias`` som representerar en typ ``T`` parametriserad av typerna *X*, *Y*, och mer beroende på vilken ``T`` som används. Till exempel en funktion som förväntar sig en :class:`list` som innehåller :class:`float`\\-element::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1b8177a38da4ab4a2e7e834fc2b6cc5f:l:sv",
+    "source": "def average(values: list[float]) -> float:\n    return sum(values) / len(values)",
+    "previous": "def average(värden: lista[float]) -> float:\n    return sum(värden) / len(värden)",
+    "proposal": "def average(values: list[float]) -> float:\n    return sum(values) / len(values)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0d93fa4d7065cec2665fa84f4cd94d88:l:sv",
+    "source": "Another example for :term:`mapping` objects, using a :class:`dict`, which is a generic type expecting two type parameters representing the key type and the value type.  In this example, the function expects a ``dict`` with keys of type :class:`str` and values of type :class:`int`::",
+    "previous": "Ett annat exempel för :term:`mapping`\\-objekt, med :class:`dict`, som är en generisk typ som förväntar sig två typparametrar som representerar nyckeltypen och värdetypen.  I detta exempel förväntar sig funktionen en ``dict`` med nycklar av typen :class:`str` och värden av typen :class:`int`::",
+    "proposal": "Ett annat exempel för :term:`mapping`\\-objekt, med :class:`dict`, som är en generisk typ som förväntar sig två typparametrar som representerar nyckeltypen och värdetypen.  I detta exempel förväntar sig funktionen en ``dict`` med nycklar av typen :class:`str` och värden av typen :class:`int`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6647aecaba8b06e763267658bd4668ea:l:sv",
+    "source": "def send_post_request(url: str, body: dict[str, int]) -> None:\n    ...",
+    "previous": "def send_post_request(url: str, body: dict[str, int]) -> None:\n    ...",
+    "proposal": "def send_post_request(url: str, body: dict[str, int]) -> None:\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:7b45d1c47e883bc91303a90e77508853:l:sv",
+    "source": "The builtin functions :func:`isinstance` and :func:`issubclass` do not accept ``GenericAlias`` types for their second argument::",
+    "previous": "De inbyggda funktionerna :func:`isinstance` och :func:`issubclass` accepterar inte ``GenericAlias``\\-typer för sitt andra argument::",
+    "proposal": "De inbyggda funktionerna :func:`isinstance` och :func:`issubclass` accepterar inte ``GenericAlias``\\-typer för sitt andra argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6e0e51d5a46bec05da8abc555edd1fdf:l:sv",
+    "source": "The Python runtime does not enforce :term:`type annotations <annotation>`. This extends to generic types and their type parameters. When creating a container object from a ``GenericAlias``, the elements in the container are not checked against their type. For example, the following code is discouraged, but will run without errors::",
+    "previous": "Pythons runtime upprätthåller inte :term:`typannoteringar <annotation>`. Detta gäller även generiska typer och deras typparametrar. När du skapar ett containerobjekt från en ``GenericAlias`` kontrolleras inte elementen i containern mot deras typ. Till exempel, följande kod är inte rekommenderad, men kommer att köras utan fel::",
+    "proposal": "Pythons körmiljö kontrollerar inte :term:`typannoteringar <annotation>`. Detta gäller även generiska typer och deras typparametrar. När du skapar ett behållarobjekt från en ``GenericAlias`` kontrolleras inte elementen i behållaren mot deras typ. Till exempel, följande kod är inte rekommenderad, men kommer att köras utan fel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:191d8034c594d4ccc0403305401e7ff0:l:sv",
+    "source": ">>> t = list[str]\n>>> type(t)\n<class 'types.GenericAlias'>\n\n>>> l = t()\n>>> type(l)\n<class 'list'>",
+    "previous": ">>> t = list[str]\n>>> type(t)\n<class 'types.GenericAlias'>\n\n>>> l = t()\n>>> type(l)\n<class 'list'>",
+    "proposal": ">>> t = list[str]\n>>> type(t)\n<class 'types.GenericAlias'>\n\n>>> l = t()\n>>> type(l)\n<class 'list'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:290ddcc18bc5f471b498a3c2f80a933d:l:sv",
+    "source": "Calling :func:`repr` or :func:`str` on a generic shows the parameterized type::",
+    "previous": "Anrop av :func:`repr` eller :func:`str` på en generisk visar den parametriserade typen::",
+    "proposal": "Anrop av :func:`repr` eller :func:`str` på en generisk visar den parametriserade typen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b198c8dbf13d3987ff13771dde55ec17:l:sv",
+    "source": "The :meth:`~object.__getitem__` method of generic containers will raise an exception to disallow mistakes like ``dict[str][str]``::",
+    "previous": "Metoden :meth:`~object.__getitem__` för generiska behållare kommer att ge upphov till ett undantag för att förhindra misstag som ``dict[str][str]``::",
+    "proposal": "Metoden :meth:`~object.__getitem__` för generiska behållare kommer att ge upphov till ett undantag för att förhindra misstag som ``dict[str][str]``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0210001fbb7b001c58949921b78ec4bf:l:sv",
+    "source": "However, such expressions are valid when :ref:`type variables <generics>` are used.  The index must have as many elements as there are type variable items in the ``GenericAlias`` object's :attr:`~genericalias.__args__`. ::",
+    "previous": "Sådana uttryck är dock giltiga när :ref:`typvariabler <generics>` används. Indexet måste ha lika många element som det finns typvariabler i objektet ``GenericAlias``:s :attr:`~genericalias.__args__`. ::",
+    "proposal": "Sådana uttryck är dock giltiga när :ref:`typvariabler <generics>` används. Indexet måste ha lika många element som det finns typvariabler i objektet ``GenericAlias``:s :attr:`~genericalias.__args__`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4edfa76cf9afbfadcceb59a2311138dc:l:sv",
+    "source": ">>> from typing import TypeVar\n>>> Y = TypeVar('Y')\n>>> dict[str, Y][int]\ndict[str, int]",
+    "previous": ">>> from typing import TypeVar\n>>> Y = TypeVar('Y')\n>>> dict[str, Y][int]\ndict[str, int]",
+    "proposal": ">>> from typing import TypeVar\n>>> Y = TypeVar('Y')\n>>> dict[str, Y][int]\ndict[str, int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0825b8a4c9bf90fdb9ecd7139bd8e4ce:l:sv",
+    "source": ":ref:`re.Pattern <re-objects>`",
+    "previous": ":ref:`re.mönster <re-objects>`",
+    "proposal": ":ref:`re.Pattern <re-objects>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:54473a8b2db3e1753240a71899b4e961:l:sv",
+    "source": ":ref:`re.Match <match-objects>`",
+    "previous": ":ref:`re.Match <match-objects>`",
+    "proposal": ":ref:`re.Match <match-objects>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
