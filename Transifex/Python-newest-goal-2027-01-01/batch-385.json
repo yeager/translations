@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:5abeb68c7a44d372fcf29c172e6020d9:l:sv",
+    "source": "That depends on the object's type.  If it's a tuple, :c:func:`PyTuple_Size` returns its length and :c:func:`PyTuple_GetItem` returns the item at a specified index.  Lists have similar functions, :c:func:`PyList_Size` and :c:func:`PyList_GetItem`.",
+    "previous": "Det beror på objektets typ.  Om det är en tupel returnerar :c:func:`PyTuple_Size` dess längd och :c:func:`PyTuple_GetItem` returnerar objektet vid ett angivet index.  Listor har liknande funktioner, :c:func:`PyList_Size` och :c:func:`PyList_GetItem`.",
+    "proposal": "Det beror på objektets typ.  Om det är en tupel returnerar :c:func:`PyTuple_Size` dess längd och :c:func:`PyTuple_GetItem` returnerar objektet vid ett angivet index.  Listor har liknande funktioner, :c:func:`PyList_Size` och :c:func:`PyList_GetItem`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:c2660079d221484a0606442761773d98:l:sv",
+    "source": "For bytes, :c:func:`PyBytes_Size` returns its length and :c:func:`PyBytes_AsStringAndSize` provides a pointer to its value and its length.  Note that Python bytes objects may contain null bytes so C's :c:func:`!strlen` should not be used.",
+    "previous": "För byte returnerar :c:func:`PyBytes_Size` dess längd och :c:func:`PyBytes_AsStringAndSize` ger en pekare till dess värde och dess längd.  Observera att Python bytes-objekt kan innehålla null bytes så C:s :c:func:`!strlen` bör inte användas.",
+    "proposal": "För byte returnerar :c:func:`PyBytes_Size` dess längd och :c:func:`PyBytes_AsStringAndSize` ger en pekare till dess värde och dess längd.  Observera att Python bytes-objekt kan innehålla null bytes så C:s :c:func:`!strlen` bör inte användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:3dfc72d856ba34f57c233f6d5e10de06:l:sv",
+    "source": "To test the type of an object, first make sure it isn't ``NULL``, and then use :c:func:`PyBytes_Check`, :c:func:`PyTuple_Check`, :c:func:`PyList_Check`, etc.",
+    "previous": "För att testa typen av ett objekt, se först till att det inte är ``NULL``, och använd sedan :c:func:`PyBytes_Check`, :c:func:`PyTuple_Check`, :c:func:`PyList_Check`, etc.",
+    "proposal": "För att testa typen av ett objekt, se först till att det inte är ``NULL``, och använd sedan :c:func:`PyBytes_Check`, :c:func:`PyTuple_Check`, :c:func:`PyList_Check`, etc.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:11b9207cd933fca89e70e0a47f90588a:l:sv",
+    "source": "There is also a high-level API to Python objects which is provided by the so-called 'abstract' interface -- read ``Include/abstract.h`` for further details.  It allows interfacing with any kind of Python sequence using calls like :c:func:`PySequence_Length`, :c:func:`PySequence_GetItem`, etc. as well as many other useful protocols such as numbers (:c:func:`PyNumber_Index` et al.) and mappings in the PyMapping APIs.",
+    "previous": "Det finns också ett högnivå-API för Python-objekt som tillhandahålls av det så kallade \"abstrakta\" gränssnittet - läs ``Include/abstract.h`` för ytterligare detaljer.  Det möjliggör gränssnitt mot alla typer av Python-sekvenser med hjälp av anrop som :c:func:`PySequence_Length`, :c:func:`PySequence_GetItem`, etc. samt många andra användbara protokoll som nummer (:c:func:`PyNumber_Index` et al.) och mappningar i PyMapping API.",
+    "proposal": "Det finns också ett högnivå-API för Python-objekt som tillhandahålls av det så kallade abstrakta gränssnittet. Läs ``Include/abstract.h`` för mer information. Det ger tillgång till alla slags Python-sekvenser genom anrop som :c:func:`PySequence_Length` och :c:func:`PySequence_GetItem`, liksom till andra användbara protokoll för exempelvis tal (:c:func:`PyNumber_Index` med flera) och mappningar via PyMapping-API:erna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:28a000f36f84d6077b6dfb0e9588858b:l:sv",
+    "source": "How do I use Py_BuildValue() to create a tuple of arbitrary length?",
+    "previous": "Hur använder jag Py_BuildValue() för att skapa en tupel av godtycklig längd?",
+    "proposal": "Hur använder jag Py_BuildValue() för att skapa en tupel av godtycklig längd?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:c81ed4c1928fbc6aa97042ccd2e7d503:l:sv",
+    "source": "You can't.  Use :c:func:`PyTuple_Pack` instead.",
+    "previous": "Det kan du inte göra.  Använd :c:func:`PyTuple_Pack` istället.",
+    "proposal": "Det kan du inte göra.  Använd :c:func:`PyTuple_Pack` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:8163c6a8fb9526387fcd55c839f987a1:l:sv",
+    "source": "How do I call an object's method from C?",
+    "previous": "Hur anropar jag ett objekts metod från C?",
+    "proposal": "Hur anropar jag ett objekts metod från C?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:3e497cc6036321077ec2a826461e8c16:l:sv",
+    "source": "The :c:func:`PyObject_CallMethod` function can be used to call an arbitrary method of an object.  The parameters are the object, the name of the method to call, a format string like that used with :c:func:`Py_BuildValue`, and the argument values::",
+    "previous": "Funktionen :c:func:`PyObject_CallMethod` kan användas för att anropa en godtycklig metod för ett objekt.  Parametrarna är objektet, namnet på den metod som skall anropas, en formatsträng som den som används med :c:func:`Py_BuildValue`, och argumentvärdena::",
+    "proposal": "Funktionen :c:func:`PyObject_CallMethod` kan användas för att anropa en godtycklig metod för ett objekt.  Parametrarna är objektet, namnet på den metod som skall anropas, en formatsträng som den som används med :c:func:`Py_BuildValue`, och argumentvärdena::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:f8b8d66bbbb7804e1cec8c152c2f2201:l:sv",
+    "source": "PyObject *\nPyObject_CallMethod(PyObject *object, const char *method_name,\n                    const char *arg_format, ...);",
+    "previous": "PyObject * PyObject\nPyObject_CallMethod(PyObject *object, const char *method_name,\n                    const char *arg_format, ...);",
+    "proposal": "PyObject *\nPyObject_CallMethod(PyObject *object, const char *method_name,\n                    const char *arg_format, ...);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:50fc5fa2f77f2c27795debcd82cf18d5:l:sv",
+    "source": "This works for any object that has methods -- whether built-in or user-defined. You are responsible for eventually :c:func:`Py_DECREF`\\ 'ing the return value.",
+    "previous": "Detta fungerar för alla objekt som har metoder - oavsett om de är inbyggda eller användardefinierade. Du är ansvarig för att så småningom :c:func:`Py_DECREF`'a returvärdet.",
+    "proposal": "Detta fungerar för alla objekt som har metoder, oavsett om de är inbyggda eller användardefinierade. Du ansvarar för att till slut minska returvärdets referensantal med :c:func:`Py_DECREF`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:6995dbc4ce56984a6cb679a923c68334:l:sv",
+    "source": "To call, e.g., a file object's \"seek\" method with arguments 10, 0 (assuming the file object pointer is \"f\")::",
+    "previous": "Så här anropar du t.ex. ett filobjekts metod \"seek\" med argumenten 10, 0 (förutsatt att filobjektets pekare är \"f\")::",
+    "proposal": "För att exempelvis anropa ett filobjekts metod ”seek” med argumenten 10 och 0, där ”f” antas vara pekaren till filobjektet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:3f6040531fb7c6a219bc3b2621306536:l:sv",
+    "source": "res = PyObject_CallMethod(f, \"seek\", \"(ii)\", 10, 0);\nif (res == NULL) {\n        ... an exception occurred ...\n}\nelse {\n        Py_DECREF(res);\n}",
+    "previous": "res = PyObject_CallMethod(f, \"seek\", \"(ii)\", 10, 0);\nif (res == NULL) {\n        ... ett undantag inträffade ...\n}\nelse {\n        Py_DECREF(res);\n}",
+    "proposal": "res = PyObject_CallMethod(f, \"seek\", \"(ii)\", 10, 0);\nif (res == NULL) {\n        ... an exception occurred ...\n}\nelse {\n        Py_DECREF(res);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:bdd7f2760c6d1df534e04e0956a54733:l:sv",
+    "source": "Note that since :c:func:`PyObject_CallObject` *always* wants a tuple for the argument list, to call a function without arguments, pass \"()\" for the format, and to call a function with one argument, surround the argument in parentheses, e.g. \"(i)\".",
+    "previous": "Observera att eftersom :c:func:`PyObject_CallObject` *alltid* vill ha en tupel för argumentlistan, ska du för att anropa en funktion utan argument ange \"()\" för formatet, och för att anropa en funktion med ett argument ska du omge argumentet med parenteser, t.ex. \"(i)\".",
+    "proposal": "Observera att eftersom :c:func:`PyObject_CallObject` *alltid* vill ha en tupel för argumentlistan, ska du för att anropa en funktion utan argument ange \"()\" för formatet, och för att anropa en funktion med ett argument ska du omge argumentet med parenteser, t.ex. \"(i)\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:8ae1854e6187a49fba3d8bcb615325cb:l:sv",
+    "source": "How do I catch the output from PyErr_Print() (or anything that prints to stdout/stderr)?",
+    "previous": "Hur fångar jag utdata från PyErr_Print() (eller något som skrivs ut till stdout/stderr)?",
+    "proposal": "Hur fångar jag utdata från PyErr_Print() (eller något som skrivs ut till stdout/stderr)?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:dd2f2124d8c117d6def79abba4d6b7a1:l:sv",
+    "source": "In Python code, define an object that supports the ``write()`` method.  Assign this object to :data:`sys.stdout` and :data:`sys.stderr`.  Call print_error, or just allow the standard traceback mechanism to work. Then, the output will go wherever your ``write()`` method sends it.",
+    "previous": "I Python-kod definierar du ett objekt som stöder metoden ``write()``.  Tilldela detta objekt till :data:`sys.stdout` och :data:`sys.stderr`.  Anropa print_error, eller låt bara standardmekanismen för spårning fungera. Sedan kommer utdata att gå dit din ``write()``-metod skickar den.",
+    "proposal": "Definiera ett objekt i Python-kod som stöder metoden ``write()``. Tilldela detta objekt till :data:`sys.stdout` och :data:`sys.stderr`. Anropa print_error eller låt standardmekanismen för stackspårning arbeta. Utdata skickas då dit din ``write()``-metod skickar dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:c3a2d80b0cb2fa25cf6877f9361e3899:l:sv",
+    "source": "The easiest way to do this is to use the :class:`io.StringIO` class:",
+    "previous": "Det enklaste sättet att göra detta är att använda :class:`io.StringIO`-klassen:",
+    "proposal": "Det enklaste sättet att göra detta är att använda :class:`io.StringIO`-klassen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:3c723616e0a871482f7c88f87cd8377e:l:sv",
+    "source": ">>> import io, sys\n>>> sys.stdout = io.StringIO()\n>>> print('foo')\n>>> print('hello world!')\n>>> sys.stderr.write(sys.stdout.getvalue())\nfoo\nhello world!",
+    "previous": ">>> import io, sys\n>>> sys.stdout = io.StringIO()\n>>> print('foo')\n>>> print('hello world!')\n>>> sys.stderr.write(sys.stdout.getvalue())\nfoo\nhej världen!",
+    "proposal": ">>> import io, sys\n>>> sys.stdout = io.StringIO()\n>>> print('foo')\n>>> print('hello world!')\n>>> sys.stderr.write(sys.stdout.getvalue())\nfoo\nhello world!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:c02ee5597cdabed1dce5500844ece25b:l:sv",
+    "source": "A custom object to do the same would look like this:",
+    "previous": "Ett anpassat objekt för att göra samma sak skulle se ut så här:",
+    "proposal": "Ett anpassat objekt för att göra samma sak skulle se ut så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:8ac2c42256d7727874957a9c36fa23e8:l:sv",
+    "source": ">>> import io, sys\n>>> class StdoutCatcher(io.TextIOBase):\n...     def __init__(self):\n...         self.data = []\n...     def write(self, stuff):\n...         self.data.append(stuff)\n...\n>>> import sys\n>>> sys.stdout = StdoutCatcher()\n>>> print('foo')\n>>> print('hello world!')\n>>> sys.stderr.write(''.join(sys.stdout.data))\nfoo\nhello world!",
+    "previous": ">>> import io, sys\n>>> klass StdoutCatcher(io.TextIOBase):\n... def __init__(self):\n... self.data = []\n... def write(self, stuff):\n... self.data.append(stuff)\n...\n>>> import sys\n>>> sys.stdout = StdoutCatcher()\n>>> print('foo')\n>>> print('hello world!')\n>>> sys.stderr.write(''.join(sys.stdout.data))\nfoo\nhej världen!",
+    "proposal": ">>> import io, sys\n>>> class StdoutCatcher(io.TextIOBase):\n...     def __init__(self):\n...         self.data = []\n...     def write(self, stuff):\n...         self.data.append(stuff)\n...\n>>> import sys\n>>> sys.stdout = StdoutCatcher()\n>>> print('foo')\n>>> print('hello world!')\n>>> sys.stderr.write(''.join(sys.stdout.data))\nfoo\nhello world!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:5b202942fe39948687f7ed039b6b092d:l:sv",
+    "source": "How do I access a module written in Python from C?",
+    "previous": "Hur kommer jag åt en modul som är skriven i Python från C?",
+    "proposal": "Hur kommer jag åt en modul som är skriven i Python från C?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

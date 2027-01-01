@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:ca3a25874659038a2dbdc77daa52a924:l:sv",
+    "source": "You can get a pointer to the module object as follows::",
+    "previous": "Du kan få en pekare till modulobjektet på följande sätt::",
+    "proposal": "Du kan få en pekare till modulobjektet på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:d61cadb7014a38a44c0f2ae9c346655e:l:sv",
+    "source": "module = PyImport_ImportModule(\"<modulename>\");",
+    "previous": "module = PyImport_ImportModule(\"<modulename>\");",
+    "proposal": "module = PyImport_ImportModule(\"<modulename>\");",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:15a40a42cde47fc60af59332b510e63e:l:sv",
+    "source": "If the module hasn't been imported yet (i.e. it is not yet present in :data:`sys.modules`), this initializes the module; otherwise it simply returns the value of ``sys.modules[\"<modulename>\"]``.  Note that it doesn't enter the module into any namespace -- it only ensures it has been initialized and is stored in :data:`sys.modules`.",
+    "previous": "Om modulen inte har importerats ännu (dvs. den finns ännu inte i :data:`sys.modules`), initieras modulen; annars returneras helt enkelt värdet av ``sys.modules[\"<modulename>\"]``.  Observera att modulen inte skrivs in i något namnområde -- den säkerställer bara att den har initialiserats och lagras i :data:`sys.modules`.",
+    "proposal": "Om modulen inte har importerats ännu, det vill säga om den ännu inte finns i :data:`sys.modules`, initierar detta modulen. Annars returneras helt enkelt värdet av ``sys.modules[\"<modulename>\"]``. Observera att funktionen inte lägger in modulen i någon namnrymd. Den ser bara till att modulen har initierats och lagrats i :data:`sys.modules`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:722af4d5c553a00e9ad09d5f31549ad4:l:sv",
+    "source": "You can then access the module's attributes (i.e. any name defined in the module) as follows::",
+    "previous": "Du kan sedan komma åt modulens attribut (dvs. alla namn som definieras i modulen) på följande sätt::",
+    "proposal": "Du kan sedan komma åt modulens attribut (dvs. alla namn som definieras i modulen) på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:bd1608bc6dc36dcf33ed93b77b6559cc:l:sv",
+    "source": "attr = PyObject_GetAttrString(module, \"<attrname>\");",
+    "previous": "attr = PyObject_GetAttrString(module, \"<attrname>\");",
+    "proposal": "attr = PyObject_GetAttrString(module, \"<attrname>\");",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:17c2acbb32dd6eee6eb1d2b0c11bd2b1:l:sv",
+    "source": "Calling :c:func:`PyObject_SetAttrString` to assign to variables in the module also works.",
+    "previous": "Att anropa :c:func:`PyObject_SetAttrString` för att tilldela variabler i modulen fungerar också.",
+    "proposal": "Att anropa :c:func:`PyObject_SetAttrString` för att tilldela variabler i modulen fungerar också.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:f66648c54f0be9cbc22969431a0f7b01:l:sv",
+    "source": "How do I interface to C++ objects from Python?",
+    "previous": "Hur skapar jag gränssnitt till C++-objekt från Python?",
+    "proposal": "Hur skapar jag gränssnitt till C++-objekt från Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:b49cd65704a7f61755b20f6b06fbec6e:l:sv",
+    "source": "Depending on your requirements, there are many approaches.  To do this manually, begin by reading :ref:`the \"Extending and Embedding\" document <extending-index>`.  Realize that for the Python run-time system, there isn't a whole lot of difference between C and C++ -- so the strategy of building a new Python type around a C structure (pointer) type will also work for C++ objects.",
+    "previous": "Beroende på dina krav finns det många tillvägagångssätt.  För att göra detta manuellt, börja med att läsa :ref:`dokumentet \"Extending and Embedding\" <extending-index>`.  Inse att för Pythons körtidssystem är det inte så stor skillnad mellan C och C++ - så strategin att bygga en ny Python-typ runt en C-strukturtyp (pekare) fungerar också för C++-objekt.",
+    "proposal": "Beroende på dina behov finns det många tillvägagångssätt. Om du vill göra detta manuellt bör du börja med att läsa :ref:`dokumentet ”Extending and Embedding” <extending-index>`. För Pythons körmiljö är skillnaden mellan C och C++ inte särskilt stor. Strategin att bygga en ny Python-typ kring en C-strukturtyp (pekare) fungerar därför också för C++-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:c5a19034657c9c040da83d653df10801:l:sv",
+    "source": "For C++ libraries, see :ref:`c-wrapper-software`.",
+    "previous": "För C++-bibliotek, se :ref:`c-wrapper-software`.",
+    "proposal": "För C++-bibliotek, se :ref:`c-wrapper-software`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:e9e200dfeab6b6851c111641a57c69bb:l:sv",
+    "source": "I added a module using the Setup file and the make fails; why?",
+    "previous": "Jag lade till en modul med hjälp av installationsfilen och make misslyckas; varför?",
+    "proposal": "Jag lade till en modul med hjälp av filen ``Setup`` och ``make`` misslyckas. Varför?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:0888ac5e4a35515e345afa71375d6c52:l:sv",
+    "source": "Setup must end in a newline, if there is no newline there, the build process fails.  (Fixing this requires some ugly shell script hackery, and this bug is so minor that it doesn't seem worth the effort.)",
+    "previous": "Setup måste sluta med en ny rad, om det inte finns någon ny rad där misslyckas byggprocessen.  (För att åtgärda detta krävs en del fula skalskript, och den här buggen är så liten att det inte verkar värt besväret)",
+    "proposal": "Filen ``Setup`` måste sluta med ett radslut. Annars misslyckas byggprocessen. För att åtgärda detta krävs en del otympliga knep i skalskript, och felet är så litet att det inte verkar värt besväret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:997e67cd08013ef385ae90a86f4a28f8:l:sv",
+    "source": "How do I debug an extension?",
+    "previous": "Hur felsöker jag ett tillägg?",
+    "proposal": "Hur felsöker jag ett tillägg?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:59022b0e364069ae4d1f5657b7b9809a:l:sv",
+    "source": "I want to compile a Python module on my Linux system, but some files are missing. Why?",
+    "previous": "Jag vill kompilera en Python-modul på mitt Linux-system, men vissa filer saknas. Hur kommer det sig?",
+    "proposal": "Jag vill kompilera en Python-modul på mitt Linux-system, men vissa filer saknas. Hur kommer det sig?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:ff9ff8949fef35f6aec932da55ed6036:l:sv",
+    "source": "Most packaged versions of Python omit some files required for compiling Python extensions.",
+    "previous": "De flesta paketerade versioner av Python utelämnar vissa filer som krävs för att kompilera Python-tillägg.",
+    "proposal": "De flesta paketerade versioner av Python utelämnar vissa filer som krävs för att kompilera Python-tillägg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:7daefd8804102577db89c12f37ea1072:l:sv",
+    "source": "For Red Hat, install the python3-devel RPM to get the necessary files.",
+    "previous": "För Red Hat installerar du python3-devel RPM för att få de nödvändiga filerna.",
+    "proposal": "För Red Hat installerar du RPM-paketet ``python3-devel`` för att få de nödvändiga filerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:421749783438883ddabcb9782e056f95:l:sv",
+    "source": "For Debian, run ``apt-get install python3-dev``.",
+    "previous": "För Debian, kör ``apt-get install python3-dev``.",
+    "proposal": "För Debian, kör ``apt-get install python3-dev``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:cbcb4f5fe65492b6c71013d11511b71f:l:sv",
+    "source": "How do I tell \"incomplete input\" from \"invalid input\"?",
+    "previous": "Hur skiljer jag \"ofullständiga uppgifter\" från \"ogiltiga uppgifter\"?",
+    "proposal": "Hur skiljer jag ”ofullständig inmatning” från ”ogiltig inmatning”?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:c3ce692ba8832676258b3291ac20092f:l:sv",
+    "source": "Sometimes you want to emulate the Python interactive interpreter's behavior, where it gives you a continuation prompt when the input is incomplete (e.g. you typed the start of an \"if\" statement or you didn't close your parentheses or triple string quotes), but it gives you a syntax error message immediately when the input is invalid.",
+    "previous": "Ibland vill man efterlikna Pythons interaktiva tolk, där man får en fortsättningsprompt när inmatningen är ofullständig (t.ex. om man har skrivit början på en \"if\"-sats eller inte stängt parenteserna eller de tredubbla strängcitaten), men ett syntaxfelmeddelande direkt när inmatningen är ogiltig.",
+    "proposal": "Ibland vill man efterlikna den interaktiva Python-tolken. Den visar en fortsättningsprompt när inmatningen är ofullständig, till exempel om man har skrivit början på en ”if”-sats eller inte har stängt parenteserna eller de tredubbla citattecknen. Om inmatningen är ogiltig visar den däremot genast ett syntaxfelmeddelande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:5f686c0bc9773f2355921ff9342c0d86:l:sv",
+    "source": "In Python you can use the :mod:`codeop` module, which approximates the parser's behavior sufficiently.  IDLE uses this, for example.",
+    "previous": "I Python kan du använda modulen :mod:`codeop`, som approximerar parserns beteende på ett tillfredsställande sätt.  IDLE använder till exempel detta.",
+    "proposal": "I Python kan du använda modulen :mod:`codeop`, som approximerar parserns beteende på ett tillfredsställande sätt.  IDLE använder till exempel detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--extending:s:4c86eecf0b6441f4386a00e070fa1883:l:sv",
+    "source": "The easiest way to do it in C is to call :c:func:`PyRun_InteractiveLoop` (perhaps in a separate thread) and let the Python interpreter handle the input for you. You can also set the :c:func:`PyOS_ReadlineFunctionPointer` to point at your custom input function. See ``Modules/readline.c`` and ``Parser/myreadline.c`` for more hints.",
+    "previous": "Det enklaste sättet att göra det i C är att anropa :c:func:`PyRun_InteractiveLoop` (kanske i en separat tråd) och låta Python-tolken hantera inmatningen åt dig. Du kan också ställa in :c:func:`PyOS_ReadlineFunctionPointer` för att peka på din anpassade inmatningsfunktion. Se ``Modules/readline.c`` och ``Parser/myreadline.c`` för fler tips.",
+    "proposal": "Det enklaste sättet att göra det i C är att anropa :c:func:`PyRun_InteractiveLoop` (kanske i en separat tråd) och låta Python-tolken hantera inmatningen åt dig. Du kan också ställa in :c:func:`PyOS_ReadlineFunctionPointer` för att peka på din anpassade inmatningsfunktion. Se ``Modules/readline.c`` och ``Parser/myreadline.c`` för fler tips.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:c57d90c8d368bf93133f59cbf7983818:l:sv",
+    "source": "Python uses dynamic types. It is impossible to know in advance which attribute will be referenced at runtime. Member attributes may be added or removed from objects on the fly. This makes it impossible to know, from a simple reading, what attribute is being referenced: a local one, a global one, or a member attribute?",
+    "previous": "Python använder dynamiska typer. Det är omöjligt att i förväg veta vilket attribut som kommer att refereras till vid körning. Medlemsattribut kan läggas till eller tas bort från objekt i farten. Detta gör det omöjligt att, genom en enkel läsning, veta vilket attribut som refereras: ett lokalt, ett globalt eller ett medlemsattribut?",
+    "proposal": "Python använder dynamiska typer. Det går inte att i förväg veta vilket attribut som kommer att refereras vid körning. Attribut kan läggas till eller tas bort från objekt under körning. Därför går det inte enbart genom att läsa koden avgöra vilket attribut som avses, ett lokalt, ett globalt eller ett attribut hos ett objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:a2c12cf252c4df067dd7dc47bafeea2d:l:sv",
+    "source": "For instance, take the following incomplete snippet::",
+    "previous": "Ta till exempel följande ofullständiga utdrag::",
+    "proposal": "Ta till exempel följande ofullständiga utdrag::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:15566837296e7236c741cc359e89c7de:l:sv",
+    "source": "The snippet assumes that ``a`` must have a member attribute called ``x``. However, there is nothing in Python that tells the interpreter this. What should happen if ``a`` is, let us say, an integer?  If there is a global variable named ``x``, will it be used inside the :keyword:`with` block?  As you see, the dynamic nature of Python makes such choices much harder.",
+    "previous": "I utdraget antas att ``a`` måste ha ett medlemsattribut som heter ``x``. Det finns dock inget i Python som säger detta till tolken. Vad skulle hända om ``a`` är, låt oss säga, ett heltal?  Om det finns en global variabel som heter ``x``, kommer den att användas inuti :keyword:`with`\\-blocket?  Som du ser gör Pythons dynamiska natur sådana val mycket svårare.",
+    "proposal": "I utdraget antas att ``a`` måste ha ett medlemsattribut som heter ``x``. Det finns dock inget i Python som säger detta till tolken. Vad skulle hända om ``a`` är, låt oss säga, ett heltal?  Om det finns en global variabel som heter ``x``, kommer den att användas inuti :keyword:`with`\\-blocket?  Som du ser gör Pythons dynamiska natur sådana val mycket svårare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:34ac33ed0961db9ee61732e5f82cf9ab:l:sv",
+    "source": "The primary benefit of :keyword:`with` and similar language features (reduction of code volume) can, however, easily be achieved in Python by assignment.  Instead of::",
+    "previous": "Den primära fördelen med :keyword:`with` och liknande språkfunktioner (minskning av kodvolymen) kan dock lätt uppnås i Python genom tilldelning.  Istället för::",
+    "proposal": "Den primära fördelen med :keyword:`with` och liknande språkfunktioner (minskning av kodvolymen) kan dock lätt uppnås i Python genom tilldelning.  Istället för::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:9ce576ca3c46387b783a6a4fd7927832:l:sv",
+    "source": "function(args).mydict[index][index].a = 21\nfunction(args).mydict[index][index].b = 42\nfunction(args).mydict[index][index].c = 63",
+    "previous": "funktion(args).mydict[index][index].a = 21\nfunktion(args).mydict[index][index].b = 42\nfunktion(args).mydict[index][index].c = 63",
+    "proposal": "function(args).mydict[index][index].a = 21\nfunction(args).mydict[index][index].b = 42\nfunction(args).mydict[index][index].c = 63",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:1b9ff2703c989606cf105c866cc3d8e3:l:sv",
+    "source": "write this::",
+    "previous": "skriv detta::",
+    "proposal": "skriv detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:284db5d03fd4a840668aa75bfb93fc00:l:sv",
+    "source": "ref = function(args).mydict[index][index]\nref.a = 21\nref.b = 42\nref.c = 63",
+    "previous": "ref = funktion(args).mydict[index][index]\nref.a = 21\nref.b = 42\nref.c = 63",
+    "proposal": "ref = function(args).mydict[index][index]\nref.a = 21\nref.b = 42\nref.c = 63",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:ae594e5637c5b8f03bb76f6497f39ad4:l:sv",
+    "source": "This also has the side-effect of increasing execution speed because name bindings are resolved at run-time in Python, and the second version only needs to perform the resolution once.",
+    "previous": "Detta har också den bieffekten att körhastigheten ökar eftersom namnbindningar löses vid körning i Python, och den andra versionen behöver bara utföra upplösningen en gång.",
+    "proposal": "Detta har också den bieffekten att körhastigheten ökar eftersom namnbindningar löses vid körning i Python, och den andra versionen behöver bara utföra upplösningen en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:b584a327a63cba7448b8ceb0fae8a387:l:sv",
+    "source": "Similar proposals that would introduce syntax to further reduce code volume, such as using a 'leading dot', have been rejected in favour of explicitness (see https://mail.python.org/pipermail/python-ideas/2016-May/040070.html).",
+    "previous": "Liknande förslag om att införa syntax för att ytterligare minska kodvolymen, t.ex. genom att använda en \"ledande punkt\", har avvisats till förmån för explicitet (se https://mail.python.org/pipermail/python-ideas/2016-May/040070.html).",
+    "proposal": "Liknande förslag om att införa syntax för att ytterligare minska kodmängden, till exempel en ”inledande punkt”, har avvisats till förmån för uttrycklighet (se https://mail.python.org/pipermail/python-ideas/2016-May/040070.html).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:f0c50adbbec0d174ec84922d7fd523d5:l:sv",
+    "source": "Why don't generators support the with statement?",
+    "previous": "Varför stöder inte generatorer uttalandet med?",
+    "proposal": "Varför stöder inte generatorer :keyword:`with`-satsen?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:0d33ae8a8e9d22290a7e2623d80bff5c:l:sv",
+    "source": "For technical reasons, a generator used directly as a context manager would not work correctly.  When, as is most common, a generator is used as an iterator run to completion, no closing is needed.  When it is, wrap it as :func:`contextlib.closing(generator) <contextlib.closing>` in the :keyword:`with` statement.",
+    "previous": "Av tekniska skäl skulle en generator som används direkt som en kontexthanterare inte fungera korrekt.  När, vilket är vanligast, en generator används som en iterator som körs till slut, behövs ingen stängning.  När så är fallet, skriv in det som :func:`contextlib.closing(generator) <contextlib.closing>` i :keyword:`with`\\-satsen.",
+    "proposal": "Av tekniska skäl skulle en generator som används direkt som kontexthanterare inte fungera korrekt. När en generator används som en iterator som körs till slut behövs ingen stängning, vilket också är det vanligaste fallet. När den behöver stängas kan du använda :func:`contextlib.closing(generator) <contextlib.closing>` för att omsluta den i en :keyword:`with`-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:510b89e8444b7a20938048869ac3641b:l:sv",
+    "source": "Why are colons required for the if/while/def/class statements?",
+    "previous": "Varför krävs kolon för if/while/def/class-satserna?",
+    "proposal": "Varför krävs kolon för if/while/def/class-satserna?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:06106650ec11b2b3cf07576862e149da:l:sv",
+    "source": "The colon is required primarily to enhance readability (one of the results of the experimental ABC language).  Consider this::",
+    "previous": "Kolonet är nödvändigt främst för att öka läsbarheten (ett av resultaten av det experimentella ABC-språket).  Tänk på detta::",
+    "proposal": "Kolonet är nödvändigt främst för att öka läsbarheten (ett av resultaten av det experimentella ABC-språket).  Tänk på detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:e146f06bf05369effa7b6e857f0c420f:l:sv",
+    "source": "if a == b\n    print(a)",
+    "previous": "om a == b\n    skriv ut(a)",
+    "proposal": "if a == b\n    print(a)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:354e81970f60c8aab08ae40cc964a51c:l:sv",
+    "source": "versus ::",
+    "previous": "mot ::",
+    "proposal": "mot ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:8c09c74c444ca6adb49d5208b0b09690:l:sv",
+    "source": "if a == b:\n    print(a)",
+    "previous": "om a == b:\n    print(a)",
+    "proposal": "if a == b:\n    print(a)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:a107269f83462e09ce5c27c3288b5884:l:sv",
+    "source": "Notice how the second one is slightly easier to read.  Notice further how a colon sets off the example in this FAQ answer; it's a standard usage in English.",
+    "previous": "Lägg märke till att den andra är något lättare att läsa.  Lägg också märke till att exemplet i det här FAQ-svaret avslutas med ett kolon; det är ett vanligt sätt att använda ord på engelska.",
+    "proposal": "Lägg märke till att den andra varianten är något lättare att läsa. Lägg också märke till hur ett kolon inleder exemplet i detta FAQ-svar. Det är ett vanligt bruk i engelskan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:8b88796ca6f853e187d0f48e86a34c59:l:sv",
+    "source": "Another minor reason is that the colon makes it easier for editors with syntax highlighting; they can look for colons to decide when indentation needs to be increased instead of having to do a more elaborate parsing of the program text.",
+    "previous": "Ett annat mindre skäl är att kolon gör det lättare för redaktörer med syntaxmarkering; de kan leta efter kolon för att avgöra när indragningen behöver ökas istället för att behöva göra en mer omfattande analys av programtexten.",
+    "proposal": "Ett annat mindre skäl är att kolonet underlättar för redigerare med syntaxmarkering. De kan leta efter kolon för att avgöra när indraget behöver ökas i stället för att behöva analysera programtexten mer ingående.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:144846166392a79b6229e83e800ed95e:l:sv",
+    "source": "Why does Python allow commas at the end of lists and tuples?",
+    "previous": "Varför tillåter Python kommatecken i slutet av listor och tupler?",
+    "proposal": "Varför tillåter Python kommatecken i slutet av listor och tupler?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:70cbfdef96a3751bb33328932bb7872e:l:sv",
+    "source": "Python lets you add a trailing comma at the end of lists, tuples, and dictionaries::",
+    "previous": "I Python kan du lägga till ett efterföljande kommatecken i slutet av listor, tupler och ordböcker::",
+    "proposal": "I Python kan du lägga till ett efterföljande kommatecken i slutet av listor, tupler och ordböcker::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
