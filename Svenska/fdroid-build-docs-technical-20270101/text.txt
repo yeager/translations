@@ -1,0 +1,18 @@
+    Observera att inget ska byggas under detta förberedande
+    steg. Exempelvis sker kodskanningen och skapandet av källkodsarkivet
+    efter detta. Använd i stället `build` för anpassade
+    åtgärder som faktiskt bygger något eller skapar binärfiler.
+
+:   Aktiverar byggning av nativ kod med skriptet `ndk-build` före
+huvudbygget med Ant. Värdet kan vara en lista över
+kataloger relativa till appens huvudkatalog där ndk-build ska köras,
+eller ”yes” som motsvarar ”.”. En uttrycklig lista kan
+vara användbar för att bygga projekt med flera komponenter.
+
+    Om bara en variant anges och den är ”yes”
+    används ingen variant. För projekt med varianter måste du
+    ange minst en giltig variant, eftersom ”yes” bygger
+    dem alla var för sig. Gradle-uppgiften blir `assemble<flavors>Release`.
+
+År 2014 ändrades Android SDK-verktygen [enligt den här ändringen](https://issuetracker.google.com/issues/37132313) och började [lägga in](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/) två [dataelement](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/) i `AndroidManifest.xml` under byggprocessen, `platformBuildVersionName` och `platformBuildVersionCode`. `platformBuildVersionName` innehåller revisionen av _platform_-paketet som bygget riktas mot, exempelvis `android-23`. Olika revisioner av samma _platform_-paket kan dock inte installeras parallellt. SDK-verktygen stöder inte heller att den önskade revisionen anges i byggprocessen. Det leder ofta till att attributet `platformBuildVersionName` är den enda skillnaden mellan byggen som i övrigt är reproducerbara.
+Verktyget för resursminskning kan dock öka APK-filens storlek på olika plattformar, särskilt om det finns få resurser att ta bort. Då används den ursprungliga APK-filen i stället för den bearbetade APK-filen, ett icke-deterministiskt beteende hos Gradle-insticksmodulen. Undvik resursminskning om den inte minskar APK-filens storlek avsevärt.

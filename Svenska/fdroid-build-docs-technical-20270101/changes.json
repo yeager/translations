@@ -1,0 +1,32 @@
+[
+  {
+    "index": 526,
+    "source": "    Note that nothing should be built during this prebuild phase -\n    scanning of the code and building of the source tarball, for\n    example, take place after this. For custom actions that actually\n    build things or produce binaries, use 'build' instead.\n",
+    "before": "    Observera att inget ska byggas under detta förberedande\n    steg. Exempelvis sker kodskanningen och skapandet av källkodsarkivet\n    efter detta. Använd i stället ”build” för anpassade\n    åtgärder som faktiskt bygger något eller skapar binärfiler.\n",
+    "after": "    Observera att inget ska byggas under detta förberedande\n    steg. Exempelvis sker kodskanningen och skapandet av källkodsarkivet\n    efter detta. Använd i stället `build` för anpassade\n    åtgärder som faktiskt bygger något eller skapar binärfiler.\n"
+  },
+  {
+    "index": 540,
+    "source": ":   Enables building of native code via the `ndk-build` script before\n    doing the main Ant build. The value may be a list of directories\n    relative to the main application directory in which to run\n    ndk-build, or 'yes' which corresponds to '.' . Using explicit list\n    may be useful to build multi-component projects.\n",
+    "before": ":   Aktiverar byggning av inbyggd kod med skriptet `ndk-build` före\nhuvudbygget med Ant. Värdet kan vara en lista över\nkataloger relativa till appens huvudkatalog där ndk-build ska köras,\neller ”yes” som motsvarar ”.”. En uttrycklig lista kan\nvara användbar för att bygga projekt med flera komponenter.\n",
+    "after": ":   Aktiverar byggning av nativ kod med skriptet `ndk-build` före\nhuvudbygget med Ant. Värdet kan vara en lista över\nkataloger relativa till appens huvudkatalog där ndk-build ska köras,\neller ”yes” som motsvarar ”.”. En uttrycklig lista kan\nvara användbar för att bygga projekt med flera komponenter.\n"
+  },
+  {
+    "index": 546,
+    "source": "    If only one flavour is given and it is 'yes', no flavour will be\n    used. Note that for projects with flavours, you must specify at\n    least one valid flavour since 'yes' will build all of\n    them separately. The Gradle task will be `assembel<flavors>Release`.\n",
+    "before": "    Om bara en variant anges och den är ”yes”\n    används ingen variant. För projekt med varianter måste du\n    ange minst en giltig variant, eftersom ”yes” bygger\n    dem alla var för sig. Gradle-uppgiften blir `assembel<flavors>Release`.\n",
+    "after": "    Om bara en variant anges och den är ”yes”\n    används ingen variant. För projekt med varianter måste du\n    ange minst en giltig variant, eftersom ”yes” bygger\n    dem alla var för sig. Gradle-uppgiften blir `assemble<flavors>Release`.\n"
+  },
+  {
+    "index": 1509,
+    "source": "In 2014, the Android SDK tools [were changed](https://issuetracker.google.com/issues/37132313) to [stick two](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/)  [data elements](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/)  in `AndroidManifest.xml` as part of the build process: `platformBuildVersionName` and `platformBuildVersionCode`.  `platformBuildVersionName` includes the \"revision\" of the _platform_ package built against (e.g. `android-23`), however different \"revisions\" of the same _platform_ package cannot be installed in parallel.  Plus the SDK tools do not support specifying the required revision as part of the build process.  This often results in an otherwise reproducible build where the only difference is the `platformBuildVersionName` attribute.",
+    "before": "År 2014 ändrades Android SDK-verktygen så att de [ändrades](https://issuetracker.google.com/issues/37132313) så att de [lade in](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/) två [dataelement](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/) i `AndroidManifest.xml` under byggprocessen, `platformBuildVersionName` och `platformBuildVersionCode`. `platformBuildVersionName` innehåller revisionen av _platform_-paketet som bygget riktas mot, exempelvis `android-23`. Olika revisioner av samma _platform_-paket kan dock inte installeras parallellt. SDK-verktygen stöder inte heller att den önskade revisionen anges i byggprocessen. Det leder ofta till att attributet `platformBuildVersionName` är den enda skillnaden mellan byggen som i övrigt är reproducerbara.",
+    "after": "År 2014 ändrades Android SDK-verktygen [enligt den här ändringen](https://issuetracker.google.com/issues/37132313) och började [lägga in](https://android.googlesource.com/platform/frameworks/base/+/ad2d07d%5E!/) två [dataelement](https://android.googlesource.com/platform/frameworks/base/+/5283fab%5E!/) i `AndroidManifest.xml` under byggprocessen, `platformBuildVersionName` och `platformBuildVersionCode`. `platformBuildVersionName` innehåller revisionen av _platform_-paketet som bygget riktas mot, exempelvis `android-23`. Olika revisioner av samma _platform_-paket kan dock inte installeras parallellt. SDK-verktygen stöder inte heller att den önskade revisionen anges i byggprocessen. Det leder ofta till att attributet `platformBuildVersionName` är den enda skillnaden mellan byggen som i övrigt är reproducerbara."
+  },
+  {
+    "index": 1532,
+    "source": "However, it might be possible that resource shrinker will increase the APK size on different platforms, especially if there are not many resources to shrink, in which case the original APK will be used instead of the shrunk one (non-deterministic behaviour of Gradle plugin).  Avoid using resource shrinker unless it decreases the APK file size significantly.",
+    "before": "Resursminskningen kan dock öka APK-filens storlek på olika plattformar, särskilt om det finns få resurser att ta bort. Då används den ursprungliga APK-filen i stället för den minskade, ett icke-deterministiskt beteende hos Gradle-insticksmodulen. Undvik resursminskning om den inte minskar APK-filens storlek avsevärt.",
+    "after": "Verktyget för resursminskning kan dock öka APK-filens storlek på olika plattformar, särskilt om det finns få resurser att ta bort. Då används den ursprungliga APK-filen i stället för den bearbetade APK-filen, ett icke-deterministiskt beteende hos Gradle-insticksmodulen. Undvik resursminskning om den inte minskar APK-filens storlek avsevärt."
+  }
+]
