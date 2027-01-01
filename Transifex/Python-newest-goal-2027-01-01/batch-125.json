@@ -1,0 +1,212 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:0d7aed3aef894a01f1ad2d6f3144c88a:l:sv",
+    "source": ":class:`str` and :class:`bytearray` objects no longer accepted as a sequence.",
+    "previous": "objekten :class:`str` och :class:`bytearray` accepteras inte längre som en sekvens.",
+    "proposal": "objekten :class:`str` och :class:`bytearray` accepteras inte längre som en sekvens.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:261c68df6e48a5292599ca45a3427419:l:sv",
+    "source": "Indicates that the remaining arguments in the Python argument list are optional. The C variables corresponding to optional arguments should be initialized to their default value --- when an optional argument is not specified, :c:func:`PyArg_ParseTuple` does not touch the contents of the corresponding C variable(s). For example, the format string ``\"OO|OO\"`` corresponds to the Python signature ``f(a, b, c=None, d=None)``.",
+    "previous": "Markerar att de återstående argumenten i Pythons argumentlista är valfria. C-variablerna för de valfria argumenten bör initieras med sina standardvärden. Om ett valfritt argument inte anges rör :c:func:`PyArg_ParseTuple` inte innehållet i motsvarande C-variabler. Till exempel motsvarar formatsträngen ``\"OO|OO\"`` Python-signaturen ``f(a, b, c=None, d=None)``.",
+    "proposal": "Markerar att de återstående argumenten i Pythons argumentlista är valfria. C-variablerna för de valfria argumenten bör initieras med sina standardvärden. Om ett valfritt argument inte anges rör :c:func:`PyArg_ParseTuple` inte innehållet i motsvarande C-variabler. Till exempel motsvarar formatsträngen ``\"OO|OO\"`` Python-signaturen ``f(a, b, c=None, d=None)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:27aacad76b13ed6c0b9371b9ed390dfb:l:sv",
+    "source": ":c:func:`PyArg_ParseTupleAndKeywords` only: Indicates that the remaining arguments in the Python argument list are keyword-only. They are optional if ``|`` was specified before ``$``, and required otherwise. ``|`` cannot be specified after ``$``. For example, the format string ``\"O|O$O\"`` corresponds to the Python signature ``f(a, b=None, *, c=None)``, and the format string ``\"OO$OO\"`` corresponds to ``f(a, b, *, c, d)``.",
+    "previous": ":c:func:`PyArg_ParseTupleAndKeywords` enbart: Markerar att de återstående argumenten i Pythons argumentlista endast kan anges med nyckelord. De är valfria om ``|`` anges före ``$`` och obligatoriska annars. ``|`` kan inte anges efter ``$``. Till exempel motsvarar formatsträngen ``\"O|O$O\"`` Python-signaturen ``f(a, b=None, *, c=None)``, medan formatsträngen ``\"OO$OO\"`` motsvarar ``f(a, b, *, c, d)``.",
+    "proposal": ":c:func:`PyArg_ParseTupleAndKeywords` enbart: Markerar att de återstående argumenten i Pythons argumentlista endast kan anges med nyckelord. De är valfria om ``|`` anges före ``$`` och obligatoriska annars. ``|`` kan inte anges efter ``$``. Till exempel motsvarar formatsträngen ``\"O|O$O\"`` Python-signaturen ``f(a, b=None, *, c=None)``, medan formatsträngen ``\"OO$OO\"`` motsvarar ``f(a, b, *, c, d)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:4fc034a2c631dbe70513231de560acf7:l:sv",
+    "source": "The list of format units ends here; the string after the colon is used as the function name in error messages (the \"associated value\" of the exception that :c:func:`PyArg_ParseTuple` raises).",
+    "previous": "Listan över formatenheter slutar här; strängen efter kolon används som funktionsnamn i felmeddelanden (det \"associerade värdet\" för det undantag som :c:func:`PyArg_ParseTuple` ger upphov till).",
+    "proposal": "Listan över formatenheter slutar här; strängen efter kolon används som funktionsnamn i felmeddelanden (det \"associerade värdet\" för det undantag som :c:func:`PyArg_ParseTuple` ger upphov till).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:1860c75db63306d9e18ab51858734443:l:sv",
+    "source": "The list of format units ends here; the string after the semicolon is used as the error message *instead* of the default error message.  ``:`` and ``;`` mutually exclude each other.",
+    "previous": "Listan med formatenheter slutar här; strängen efter semikolon används som felmeddelande *i stället för* standardfelmeddelandet.  ``:`` och ``;`` utesluter varandra ömsesidigt.",
+    "proposal": "Listan med formatenheter slutar här; strängen efter semikolon används som felmeddelande *i stället för* standardfelmeddelandet.  ``:`` och ``;`` utesluter varandra ömsesidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:83400f19122f7d782ed1c68b2442f93e:l:sv",
+    "source": "Additional arguments passed to these functions must be addresses of variables whose type is determined by the format string; these are used to store values from the input tuple.  There are a few cases, as described in the list of format units above, where these parameters are used as input values; they should match what is specified for the corresponding format unit in that case.",
+    "previous": "Ytterligare argument som skickas till dessa funktioner måste vara adresser till variabler vars typ bestäms av formatsträngen; dessa används för att lagra värden från input-tupeln.  Det finns några fall, som beskrivs i listan över formatenheter ovan, där dessa parametrar används som indatavärden; de ska då matcha vad som anges för motsvarande formatenhet.",
+    "proposal": "Ytterligare argument som skickas till dessa funktioner måste vara adresser till variabler vars typ bestäms av formatsträngen; dessa används för att lagra värden från indatatupeln.  Det finns några fall, som beskrivs i listan över formatenheter ovan, där dessa parametrar används som indatavärden; de ska då matcha vad som anges för motsvarande formatenhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:825adac2a936e8bd2f3ee5446f06eee0:l:sv",
+    "source": "For the conversion to succeed, the *arg* object must match the format and the format must be exhausted.  On success, the ``PyArg_Parse*`` functions return true, otherwise they return false and raise an appropriate exception. When the ``PyArg_Parse*`` functions fail due to conversion failure in one of the format units, the variables at the addresses corresponding to that and the following format units are left untouched.",
+    "previous": "För att konverteringen ska lyckas måste *arg*-objektet matcha formatet och formatet måste vara uttömt.  Vid framgång returnerar funktionerna ``PyArg_Parse*`` true, annars returnerar de false och ger upphov till ett lämpligt undantag. När funktionerna ``PyArg_Parse*`` misslyckas på grund av att konverteringen misslyckas i en av formatenheterna, lämnas variablerna på de adresser som motsvarar den och de följande formatenheterna orörda.",
+    "proposal": "För att konverteringen ska lyckas måste *arg*-objektet matcha formatet och formatet måste vara uttömt.  Vid framgång returnerar funktionerna ``PyArg_Parse*`` true, annars returnerar de false och ger upphov till ett lämpligt undantag. När funktionerna ``PyArg_Parse*`` misslyckas på grund av att konverteringen misslyckas i en av formatenheterna, lämnas variablerna på de adresser som motsvarar den och de följande formatenheterna orörda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:a93b5e27b0efcb35381b0a7eb85d9957:l:sv",
+    "source": "API Functions",
+    "previous": "API-funktioner",
+    "proposal": "API-funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:98dc40728c7d79c791a65b1dac395cfc:l:sv",
+    "source": "Identical to :c:func:`PyArg_ParseTuple`, except that it accepts a va_list rather than a variable number of arguments.",
+    "previous": "Identisk med :c:func:`PyArg_ParseTuple`, förutom att den accepterar en va_list i stället för ett variabelt antal argument.",
+    "proposal": "Identisk med :c:func:`PyArg_ParseTuple`, förutom att den accepterar en va_list i stället för ett variabelt antal argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:703b5b537a8305674f1c2b29d6601471:l:sv",
+    "source": "Parse the parameters of a function that takes both positional and keyword parameters into local variables. The *keywords* argument is a ``NULL``-terminated array of keyword parameter names specified as null-terminated ASCII or UTF-8 encoded C strings. Empty names denote :ref:`positional-only parameters <positional-only_parameter>`. Returns true on success; on failure, it returns false and raises the appropriate exception.",
+    "previous": "Analyserar parametrarna för en funktion som tar in både positions- och nyckelordsparametrar i lokala variabler. Argumentet *keywords* är en ``NULL``-avslutad array av nyckelordsparameternamn som anges som nollavslutade ASCII- eller UTF-8-kodade C-strängar. Tomma namn betecknar :ref:``endast positionsparametrar <endast positionsparameter>`. Returnerar true vid framgång; vid misslyckande returnerar den false och ger upphov till lämpligt undantag.",
+    "proposal": "Analyserar parametrarna för en funktion som tar både positions- och nyckelordsparametrar och lagrar dem i lokala variabler. Argumentet *keywords* är en ``NULL``-avslutad array med namn på nyckelordsparametrar, angivna som nollavslutade ASCII- eller UTF-8-kodade C-strängar. Tomma namn betecknar :ref:`endast positionsparametrar <positional-only_parameter>`. Returnerar true vid framgång. Vid misslyckande returnerar den false och ger upphov till lämpligt undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:11c88db120e402cf089893f4376a49b3:l:sv",
+    "source": "The *keywords* parameter declaration is :c:expr:`char * const *` in C and :c:expr:`const char * const *` in C++. This can be overridden with the :c:macro:`PY_CXX_CONST` macro.",
+    "previous": "Parameterdeklarationen *keywords* är :c:expr:`char * const *` i C och :c:expr:`const char * const *` i C++. Detta kan åsidosättas med makrot :c:macro:`PY_CXX_CONST`.",
+    "proposal": "Parameterdeklarationen *keywords* är :c:expr:`char * const *` i C och :c:expr:`const char * const *` i C++. Detta kan åsidosättas med makrot :c:macro:`PY_CXX_CONST`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:86c2665edd4d5c12f26764fc99787e03:l:sv",
+    "source": "The *keywords* parameter has now type :c:expr:`char * const *` in C and :c:expr:`const char * const *` in C++, instead of :c:expr:`char **`. Added support for non-ASCII keyword parameter names.",
+    "previous": "Parametern *keywords* har nu typen :c:expr:`char * const *` i C och :c:expr:`const char * const *` i C++, istället för :c:expr:`char **`. Stöd för parameternamn med nyckelord som inte är ASCII har lagts till.",
+    "proposal": "Parametern *keywords* har nu typen :c:expr:`char * const *` i C och :c:expr:`const char * const *` i C++, istället för :c:expr:`char **`. Stöd för parameternamn med nyckelord som inte är ASCII har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c4424ca7737884b966136bab4b399b53:l:sv",
+    "source": "Identical to :c:func:`PyArg_ParseTupleAndKeywords`, except that it accepts a va_list rather than a variable number of arguments.",
+    "previous": "Identisk med :c:func:`PyArg_ParseTupleAndKeywords`, förutom att den accepterar en va_list i stället för ett variabelt antal argument.",
+    "proposal": "Identisk med :c:func:`PyArg_ParseTupleAndKeywords`, förutom att den accepterar en va_list i stället för ett variabelt antal argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:a593df8217f1de581ce822190d046fde:l:sv",
+    "source": "Ensure that the keys in the keywords argument dictionary are strings.  This is only needed if :c:func:`PyArg_ParseTupleAndKeywords` is not used, since the latter already does this check.",
+    "previous": "Säkerställer att nycklarna i argumentordlistan för nyckelord är strängar.  Detta behövs bara om :c:func:`PyArg_ParseTupleAndKeywords` inte används, eftersom den senare redan gör denna kontroll.",
+    "proposal": "Säkerställer att nycklarna i argumentordlistan för nyckelord är strängar.  Detta behövs bara om :c:func:`PyArg_ParseTupleAndKeywords` inte används, eftersom den senare redan gör denna kontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:ade4e879ade3bb1cfe4017b87408da7a:l:sv",
+    "source": "// Function using METH_O calling convention\nstatic PyObject*\nmy_function(PyObject *module, PyObject *arg)\n{\n    int value;\n    if (!PyArg_Parse(arg, \"i:my_function\", &value)) {\n        return NULL;\n    }\n    // ... use value ...\n}",
+    "previous": "// Funktion som använder METH_O anropskonvention\nstatiskt PyObject*\nmy_function(PyObject *modul, PyObject *argument)\n{\n    int värde;\n    if (!PyArg_Parse(arg, \"i:my_function\", &value)) {\n        returneras NULL;\n    }\n    // ... använd värde ...\n}",
+    "proposal": "// Function using METH_O calling convention\nstatic PyObject*\nmy_function(PyObject *module, PyObject *arg)\n{\n    int value;\n    if (!PyArg_Parse(arg, \"i:my_function\", &value)) {\n        return NULL;\n    }\n    // ... use value ...\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:afae66d93c83de27d0688227cef1108e:l:sv",
+    "source": "A simpler form of parameter retrieval which does not use a format string to specify the types of the arguments.  Functions which use this method to retrieve their parameters should be declared as :c:macro:`METH_VARARGS` in function or method tables.  The tuple containing the actual parameters should be passed as *args*; it must actually be a tuple.  The length of the tuple must be at least *min* and no more than *max*; *min* and *max* may be equal.  Additional arguments must be passed to the function, each of which should be a pointer to a :c:expr:`PyObject*` variable; these will be filled in with the values from *args*; they will contain :term:`borrowed references <borrowed reference>`. The variables which correspond to optional parameters not given by *args* will not be filled in; these should be initialized by the caller. This function returns true on success and false if *args* is not a tuple or contains the wrong number of elements; an exception will be set if there was a failure.",
+    "previous": "En enklare form av parameterhämtning som inte använder en formatsträng för att ange typen av argument.  Funktioner som använder denna metod för att hämta sina parametrar bör deklareras som :c:macro:`METH_VARARGS` i funktions- eller metodtabeller.  Den tupel som innehåller de faktiska parametrarna bör skickas som *args*; den måste faktiskt vara en tupel.  Längden på tupeln måste vara minst *min* och inte mer än *max*; *min* och *max* kan vara lika.  Ytterligare argument måste skickas till funktionen, var och en av dem bör vara en pekare till en :c:expr:`PyObject*`-variabel; dessa kommer att fyllas i med värdena från *args*; de kommer att innehålla :term:`lånade referenser <borrowed reference>`. Variablerna som motsvarar valfria parametrar som inte anges av *args* kommer inte att fyllas i; dessa bör initialiseras av den som anropar. Denna funktion returnerar true vid framgång och false om *args* inte är en tupel eller innehåller fel antal element; ett undantag kommer att ställas in om det blev ett misslyckande.",
+    "proposal": "En enklare form av parameterhämtning som inte använder en formatsträng för att ange typen av argument.  Funktioner som använder denna metod för att hämta sina parametrar bör deklareras som :c:macro:`METH_VARARGS` i funktions- eller metodtabeller.  Den tupel som innehåller de faktiska parametrarna bör skickas som *args*; den måste faktiskt vara en tupel.  Längden på tupeln måste vara minst *min* och inte mer än *max*; *min* och *max* kan vara lika.  Ytterligare argument måste skickas till funktionen, var och en av dem bör vara en pekare till en :c:expr:`PyObject*`-variabel; dessa kommer att fyllas i med värdena från *args*; de kommer att innehålla :term:`lånade referenser <borrowed reference>`. Variablerna som motsvarar valfria parametrar som inte anges av *args* kommer inte att fyllas i; dessa bör initialiseras av den som anropar. Denna funktion returnerar true vid framgång och false om *args* inte är en tupel eller innehåller fel antal element; ett undantag kommer att ställas in om det blev ett misslyckande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:ef2768883316c9c36de700af8ef8ada1:l:sv",
+    "source": "This is an example of the use of this function, taken from the sources for the :mod:`!_weakref` helper module for weak references::",
+    "previous": "Detta är ett exempel på användningen av denna funktion, hämtad från källorna till :mod:`!_weakref` hjälpmodul för svaga referenser::",
+    "proposal": "Detta är ett exempel på användningen av denna funktion, hämtad från källorna till :mod:`!_weakref` hjälpmodul för svaga referenser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:2327748206cea95177ce998db9246cb0:l:sv",
+    "source": "static PyObject *\nweakref_ref(PyObject *self, PyObject *args)\n{\n    PyObject *object;\n    PyObject *callback = NULL;\n    PyObject *result = NULL;\n\n    if (PyArg_UnpackTuple(args, \"ref\", 1, 2, &object, &callback)) {\n        result = PyWeakref_NewRef(object, callback);\n    }\n    return result;\n}",
+    "previous": "statiskt PyObject *\nweakref_ref(PyObject *self, PyObject *args)\n{\n    PyObject *object;\n    PyObject *callback = NULL;\n    PyObject *resultat = NULL;\n\n    if (PyArg_UnpackTuple(args, \"ref\", 1, 2, &object, &callback)) {\n        resultat = PyWeakref_NewRef(objekt, återuppringning);\n    }\n    return resultat;\n}",
+    "proposal": "static PyObject *\nweakref_ref(PyObject *self, PyObject *args)\n{\n    PyObject *object;\n    PyObject *callback = NULL;\n    PyObject *result = NULL;\n\n    if (PyArg_UnpackTuple(args, \"ref\", 1, 2, &object, &callback)) {\n        result = PyWeakref_NewRef(object, callback);\n    }\n    return result;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:6b2024806576084a1d828b45d642d733:l:sv",
+    "source": "The call to :c:func:`PyArg_UnpackTuple` in this example is entirely equivalent to this call to :c:func:`PyArg_ParseTuple`::",
+    "previous": "Anropet till :c:func:`PyArg_UnpackTuple` i detta exempel är helt likvärdigt med detta anrop till :c:func:`PyArg_ParseTuple`::",
+    "proposal": "Anropet till :c:func:`PyArg_UnpackTuple` i detta exempel är helt likvärdigt med detta anrop till :c:func:`PyArg_ParseTuple`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:05ba07c981a95fb323c872f322e5ec10:l:sv",
+    "source": "PyArg_ParseTuple(args, \"O|O:ref\", &object, &callback)",
+    "previous": "PyArg_ParseTuple(args, \"O|O:ref\", &object, &callback)",
+    "proposal": "PyArg_ParseTuple(args, \"O|O:ref\", &object, &callback)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:afb905c5540e3ad6e96c4b8b8a121804:l:sv",
+    "source": "The value to be inserted, if any, before :c:expr:`char * const *` in the *keywords* parameter declaration of :c:func:`PyArg_ParseTupleAndKeywords` and :c:func:`PyArg_VaParseTupleAndKeywords`. Default empty for C and ``const`` for C++ (:c:expr:`const char * const *`). To override, define it to the desired value before including :file:`Python.h`.",
+    "previous": "Det värde som ska infogas, om något, före :c:expr:`char * const *` i parameterdeklarationen *keywords* för :c:func:`PyArg_ParseTupleAndKeywords` och :c:func:`PyArg_VaParseTupleAndKeywords`. Standard tom för C och ``const`` för C++ (:c:expr:`const char * const *`). För att åsidosätta, definiera det till önskat värde innan du inkluderar :file:`Python.h`.",
+    "proposal": "Det värde som ska infogas, om något, före :c:expr:`char * const *` i parameterdeklarationen *keywords* för :c:func:`PyArg_ParseTupleAndKeywords` och :c:func:`PyArg_VaParseTupleAndKeywords`. Standard tom för C och ``const`` för C++ (:c:expr:`const char * const *`). För att åsidosätta, definiera det till önskat värde innan du inkluderar :file:`Python.h`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:4dedfd10875ff42aa1d06880ee4da22a:l:sv",
+    "source": "Building values",
+    "previous": "Bygga värden",
+    "proposal": "Bygga värden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:7744bd8b1e5b9a21bdb36f4484cf8748:l:sv",
+    "source": "Create a new value based on a format string similar to those accepted by the ``PyArg_Parse*`` family of functions and a sequence of values.  Returns the value or ``NULL`` in the case of an error; an exception will be raised if ``NULL`` is returned.",
+    "previous": "Skapar ett nytt värde baserat på en formatsträng liknande de som accepteras av ``PyArg_Parse*``-familjen av funktioner och en sekvens av värden.  Returnerar värdet eller ``NULL`` i händelse av ett fel; ett undantag kommer att tas upp om ``NULL`` returneras.",
+    "proposal": "Skapar ett nytt värde baserat på en formatsträng liknande de som accepteras av ``PyArg_Parse*``-familjen av funktioner och en sekvens av värden.  Returnerar värdet eller ``NULL`` i händelse av ett fel; ett undantag kommer att utlösas om ``NULL`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c92c55eb23637e6bdcd6c0e2d0edb994:l:sv",
+    "source": ":c:func:`Py_BuildValue` does not always build a tuple.  It builds a tuple only if its format string contains two or more format units.  If the format string is empty, it returns ``None``; if it contains exactly one format unit, it returns whatever object is described by that format unit.  To force it to return a tuple of size 0 or one, parenthesize the format string.",
+    "previous": ":c:func:`Py_BuildValue` bygger inte alltid en tupel.  Den bygger en tupel endast om dess formatsträng innehåller två eller fler formatenheter.  Om formatsträngen är tom returnerar den ``None``; om den innehåller exakt en formatenhet returnerar den det objekt som beskrivs av den formatenheten.  Om du vill tvinga den att returnera en tupel av storlek 0 eller ett, sätter du formatsträngen i parentes.",
+    "proposal": ":c:func:`Py_BuildValue` bygger inte alltid en tupel.  Den bygger en tupel endast om dess formatsträng innehåller två eller fler formatenheter.  Om formatsträngen är tom returnerar den ``None``; om den innehåller exakt en formatenhet returnerar den det objekt som beskrivs av den formatenheten.  Om du vill tvinga den att returnera en tupel av storlek 0 eller ett, sätter du formatsträngen i parentes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:419b4fc7460dc3ef477d515aae288feb:l:sv",
+    "source": "When memory buffers are passed as parameters to supply data to build objects, as for the ``s`` and ``s#`` formats, the required data is copied.  Buffers provided by the caller are never referenced by the objects created by :c:func:`Py_BuildValue`.  In other words, if your code invokes :c:func:`malloc` and passes the allocated memory to :c:func:`Py_BuildValue`, your code is responsible for calling :c:func:`free` for that memory once :c:func:`Py_BuildValue` returns.",
+    "previous": "När minnesbuffertar skickas som parametrar för att leverera data till byggobjekt, som för formaten ``s`` och ``s#``, kopieras de data som krävs.  Buffertar som tillhandahålls av anroparen refereras aldrig av de objekt som skapas av :c:func:`Py_BuildValue`.  Med andra ord, om din kod anropar :c:func:`malloc` och skickar det allokerade minnet till :c:func:`Py_BuildValue`, är din kod ansvarig för att anropa :c:func:`free` för det minnet när :c:func:`Py_BuildValue` återkommer.",
+    "proposal": "När minnesbuffertar skickas som parametrar för att tillhandahålla data för att skapa objekt, som för formaten ``s`` och ``s#``, kopieras de data som krävs.  Buffertar som tillhandahålls av anroparen refereras aldrig av de objekt som skapas av :c:func:`Py_BuildValue`.  Med andra ord, om din kod anropar :c:func:`malloc` och skickar det allokerade minnet till :c:func:`Py_BuildValue`, är din kod ansvarig för att anropa :c:func:`free` för det minnet när :c:func:`Py_BuildValue` returnerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c7ef6195e8469566f4f8f84a7d608a77:l:sv",
+    "source": "In the following description, the quoted form is the format unit; the entry in (round) parentheses is the Python object type that the format unit will return; and the entry in [square] brackets is the type of the C value(s) to be passed.",
+    "previous": "I följande beskrivning är den citerade formen formatenheten; posten inom (runda) parenteser är Python-objekttypen som formatenheten kommer att returnera; och posten inom [hakparenteser] är typen av C-värde(n) som ska skickas.",
+    "proposal": "I följande beskrivning är den citerade formen formatenheten; posten inom (runda) parenteser är Python-objekttypen som formatenheten kommer att returnera; och posten inom [hakparenteser] är typen av C-värde(n) som ska skickas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:96ac1a2246f3869c33cf3212c8c0607a:l:sv",
+    "source": "The characters space, tab, colon and comma are ignored in format strings (but not within format units such as ``s#``).  This can be used to make long format strings a tad more readable.",
+    "previous": "Tecknen mellanslag, tabb, kolon och kommatecken ignoreras i formatsträngar (men inte inom formatenheter som ``s#``).  Detta kan användas för att göra långa formatsträngar en aning mer läsbara.",
+    "proposal": "Tecknen mellanslag, tabb, kolon och kommatecken ignoreras i formatsträngar (men inte inom formatenheter som ``s#``).  Detta kan användas för att göra långa formatsträngar en aning mer läsbara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:c0ebb81a7be8ee175a20e2b885e43185:l:sv",
+    "source": "``s`` (:class:`str` or ``None``) [const char \\*]",
+    "previous": "``s`` (:class:`str` eller ``None``) [const char \\*]",
+    "proposal": "``s`` (:class:`str` eller ``None``) [const char \\*]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--arg:s:b470e23845cb37c9f5d053cec827e57d:l:sv",
+    "source": "Convert a null-terminated C string to a Python :class:`str` object using ``'utf-8'`` encoding. If the C string pointer is ``NULL``, ``None`` is used.",
+    "previous": "Konverterar en nollavslutad C-sträng till ett Python :class:`str`-objekt med kodningen ``'utf-8'``. Om C-strängpekaren är ``NULL`` används ``None``.",
+    "proposal": "Konverterar en nollavslutad C-sträng till ett Python :class:`str`-objekt med kodningen ``'utf-8'``. Om C-strängpekaren är ``NULL`` används ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

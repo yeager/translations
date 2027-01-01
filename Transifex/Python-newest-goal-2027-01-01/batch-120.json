@@ -31,7 +31,7 @@
     "id": "o:python-doc:p:python-newest:r:builtins--threadsafety:s:44b63ee3bc6e4cf4cb6129468277bfb1:l:sv",
     "source": "# NOT safe: concurrent writes to the same buffer\ndata = bytearray(1000)\nview = memoryview(data)\n# Thread 1: view[0:500] = b'x' * 500\n# Thread 2: view[0:500] = b'y' * 500",
     "previous": "# INTE säkert: samtidiga skrivningar till samma buffert\ndata = bytearray(1000)\nvy = minnesvy(data)\n# Tråd 1: vy[0:500] = b'x' * 500\n# Tråd 2: view[0:500] = b'y' * 500",
-    "proposal": "# INTE säkert: samtidiga skrivningar till samma buffert\ndata = bytearray(1000)\nvy = minnesvy(data)\n# Tråd 1: vy[0:500] = b'x' * 500\n# Tråd 2: view[0:500] = b'y' * 500",
+    "proposal": "# NOT safe: concurrent writes to the same buffer\ndata = bytearray(1000)\nview = memoryview(data)\n# Thread 1: view[0:500] = b'x' * 500\n# Thread 2: view[0:500] = b'y' * 500",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
