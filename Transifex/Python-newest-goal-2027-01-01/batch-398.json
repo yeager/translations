@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:2f6258697ec180a8543da7ca3977bd2b:l:sv",
+    "source": "For Unix, see a Usenet post by Mitch Chapman:",
+    "previous": "För Unix, se ett Usenet-inlägg av Mitch Chapman:",
+    "proposal": "För Unix, se ett Usenet-inlägg av Mitch Chapman:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:7df76b12ac79c15640803d920c0684e6:l:sv",
+    "source": "https://groups.google.com/groups?selm=34A04430.CF9@ohioee.com",
+    "previous": "https://groups.google.com/groups?selm=34A04430.CF9@ohioee.com",
+    "proposal": "https://groups.google.com/groups?selm=34A04430.CF9@ohioee.com",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a947b1b889e6d1725add47d13c699305:l:sv",
+    "source": "Why doesn't closing sys.stdout (stdin, stderr) really close it?",
+    "previous": "Varför stänger inte sys.stdout (stdin, stderr) verkligen sys.stdout?",
+    "proposal": "Varför stänger sys.stdout (stdin, stderr) inte filen på riktigt?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:1ec9365db5167198c0d1da39f0c1fe15:l:sv",
+    "source": "Python :term:`file objects <file object>` are a high-level layer of abstraction on low-level C file descriptors.",
+    "previous": "Python :term:`filobjekt <file object>` är ett abstraktionslager på hög nivå för C-filbeskrivare på låg nivå.",
+    "proposal": "Pythons :term:`filobjekt <file object>` är ett abstraktionslager på hög nivå ovanpå C:s filbeskrivare på låg nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:ff4a9c8990b862dafe3651bebe129844:l:sv",
+    "source": "For most file objects you create in Python via the built-in :func:`open` function, ``f.close()`` marks the Python file object as being closed from Python's point of view, and also arranges to close the underlying C file descriptor.  This also happens automatically in ``f``'s destructor, when ``f`` becomes garbage.",
+    "previous": "För de flesta filobjekt som du skapar i Python via den inbyggda :func:`open`-funktionen, markerar ``f.close()`` Python-filobjektet som stängt ur Pythons synvinkel, och ser också till att stänga den underliggande C-filbeskrivaren.  Detta sker också automatiskt i ``f``'s destruktor, när ``f`` blir skräp.",
+    "proposal": "För de flesta filobjekt som du skapar i Python via den inbyggda funktionen :func:`open` markerar ``f.close()`` Python-filobjektet som stängt ur Pythons synvinkel och ser också till att stänga den underliggande C-filbeskrivaren. Detta sker också automatiskt i ``f``:s destruktor när ``f`` blir skräpinsamlat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:cf65e1a6a0eea9f4d7f4b9519d7d34b3:l:sv",
+    "source": "But stdin, stdout and stderr are treated specially by Python, because of the special status also given to them by C.  Running ``sys.stdout.close()`` marks the Python-level file object as being closed, but does *not* close the associated C file descriptor.",
+    "previous": "Men stdin, stdout och stderr behandlas speciellt av Python, på grund av den speciella status som de också har i C. Att köra ``sys.stdout.close()`` markerar filobjektet på Python-nivå som stängt, men stänger *inte* den associerade C-filbeskrivaren.",
+    "proposal": "Men stdin, stdout och stderr behandlas speciellt av Python, på grund av den speciella status som de också har i C. Att köra ``sys.stdout.close()`` markerar filobjektet på Python-nivå som stängt, men stänger *inte* den associerade C-filbeskrivaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:72bd24d79f508fc84b6e42bcea59010d:l:sv",
+    "source": "To close the underlying C file descriptor for one of these three, you should first be sure that's what you really want to do (e.g., you may confuse extension modules trying to do I/O).  If it is, use :func:`os.close`::",
+    "previous": "För att stänga den underliggande C-filbeskrivaren för en av dessa tre bör du först vara säker på att det är vad du verkligen vill göra (t.ex. kan du förvirra tilläggsmoduler som försöker göra I/O).  Om det är det, använd :func:`os.close`::",
+    "proposal": "För att stänga den underliggande C-filbeskrivaren för en av dessa tre bör du först vara säker på att det är vad du verkligen vill göra. Annars kan du exempelvis förvirra tilläggsmoduler som försöker utföra I/O. Om det är vad du vill göra, använd :func:`os.close`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6afeb42c8e34d9dd0d66ed21eb96ddda:l:sv",
+    "source": "os.close(stdin.fileno())\nos.close(stdout.fileno())\nos.close(stderr.fileno())",
+    "previous": "os.close(stdin.fileno())\nos.close(stdout.fileno())\nos.close(stderr.fileno())",
+    "proposal": "os.close(stdin.fileno())\nos.close(stdout.fileno())\nos.close(stderr.fileno())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:23a70610e3c71335b2117fbd2db8b2b3:l:sv",
+    "source": "Or you can use the numeric constants 0, 1 and 2, respectively.",
+    "previous": "Eller så kan du använda de numeriska konstanterna 0, 1 respektive 2.",
+    "proposal": "Eller så kan du använda de numeriska konstanterna 0, 1 respektive 2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:da03060da1a3491700b4c0c7e9e1d0c7:l:sv",
+    "source": "Network/Internet Programming",
+    "previous": "Programmering av nätverk/internet",
+    "proposal": "Programmering av nätverk/internet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:d05c3036baa500983d731767a46fd821:l:sv",
+    "source": "What WWW tools are there for Python?",
+    "previous": "Vilka WWW-verktyg finns det för Python?",
+    "proposal": "Vilka WWW-verktyg finns det för Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:531cd4b3294856915df13ed867bc41bc:l:sv",
+    "source": "See the chapters titled :ref:`internet` and :ref:`netdata` in the Library Reference Manual.  Python has many modules that will help you build server-side and client-side web systems.",
+    "previous": "Se kapitlen :ref:`internet` och :ref:`netdata` i bibliotekets referensmanual.  Python har många moduler som hjälper dig att bygga webbsystem på server- och klientsidan.",
+    "proposal": "Se kapitlen :ref:`internet` och :ref:`netdata` i bibliotekets referensmanual.  Python har många moduler som hjälper dig att bygga webbsystem på server- och klientsidan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:62f19e08e983913ac9b7747505f32f3b:l:sv",
+    "source": "A summary of available frameworks is maintained by Paul Boddie at https://wiki.python.org/moin/WebProgramming\\ .",
+    "previous": "En sammanfattning av tillgängliga ramverk upprätthålls av Paul Boddie på https://wiki.python.org/moin/WebProgramming .",
+    "proposal": "Paul Boddie underhåller en sammanfattning av tillgängliga ramverk på https://wiki.python.org/moin/WebProgramming\\ .",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:01282b2ecfa99cfe7a9fa459daaa2a0a:l:sv",
+    "source": "What module should I use to help with generating HTML?",
+    "previous": "Vilken modul ska jag använda för att generera HTML?",
+    "proposal": "Vilken modul ska jag använda för att generera HTML?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:b3ea9b15366949fbc3ff4912c3d64216:l:sv",
+    "source": "You can find a collection of useful links on the `Web Programming wiki page <https://wiki.python.org/moin/WebProgramming>`_.",
+    "previous": "Du kan hitta en samling användbara länkar på wikisidan för webbprogrammering <https://wiki.python.org/moin/WebProgramming>`_.",
+    "proposal": "Du hittar en samling användbara länkar på `wikisidan för webbprogrammering <https://wiki.python.org/moin/WebProgramming>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:d2cd1cff445a00b40a3083d8a167dcf2:l:sv",
+    "source": "How do I send mail from a Python script?",
+    "previous": "Hur skickar jag e-post från ett Python-skript?",
+    "proposal": "Hur skickar jag e-post från ett Python-skript?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:8bc6a33142dfdb3fd04c5c6502abdfa2:l:sv",
+    "source": "Use the standard library module :mod:`smtplib`.",
+    "previous": "Använd standardbiblioteksmodulen :mod:`smtplib`.",
+    "proposal": "Använd standardbiblioteksmodulen :mod:`smtplib`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:c0bcfa9b6553504108f11f91317203dd:l:sv",
+    "source": "Here's a very simple interactive mail sender that uses it.  This method will work on any host that supports an SMTP listener. ::",
+    "previous": "Här är en mycket enkel interaktiv e-postavsändare som använder den.  Den här metoden fungerar på alla värdar som har stöd för en SMTP-lyssnare:",
+    "proposal": "Här är ett mycket enkelt interaktivt program som skickar e-post med hjälp av modulen. Metoden fungerar på alla värdar som stöder en SMTP-lyssnare. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:2ab3f46bce4a9aec8e04a0188eeffea5:l:sv",
+    "source": "import sys, smtplib\n\nfromaddr = input(\"From: \")\ntoaddrs  = input(\"To: \").split(',')\nprint(\"Enter message, end with ^D:\")\nmsg = ''\nwhile True:\n    line = sys.stdin.readline()\n    if not line:\n        break\n    msg += line\n\n# The actual mail send\nserver = smtplib.SMTP('localhost')\nserver.sendmail(fromaddr, toaddrs, msg)\nserver.quit()",
+    "previous": "importera sys, smtplib\n\nfromaddr = inmatning(\"Från: \")\ntoaddrs = input(\"To: \").split(',')\nprint(\"Ange meddelande, avsluta med ^D:\")\nmsg = ''\nwhile True:\n    linje = sys.stdin.readline()\n    om inte rad:\n        break\n    msg += rad\n\n# Själva e-postutskicket\nserver = smtplib.SMTP('localhost')\nserver.sendmail(fromaddr, toaddrs, msg)\nserver.quit()",
+    "proposal": "import sys, smtplib\n\nfromaddr = input(\"From: \")\ntoaddrs  = input(\"To: \").split(',')\nprint(\"Enter message, end with ^D:\")\nmsg = ''\nwhile True:\n    line = sys.stdin.readline()\n    if not line:\n        break\n    msg += line\n\n# The actual mail send\nserver = smtplib.SMTP('localhost')\nserver.sendmail(fromaddr, toaddrs, msg)\nserver.quit()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a13980fcd7f99f396002683ae12a56b8:l:sv",
+    "source": "A Unix-only alternative uses sendmail.  The location of the sendmail program varies between systems; sometimes it is ``/usr/lib/sendmail``, sometimes ``/usr/sbin/sendmail``.  The sendmail manual page will help you out.  Here's some sample code::",
+    "previous": "Ett alternativ för Unix använder sendmail.  Platsen för sendmail-programmet varierar mellan olika system; ibland är det ``/usr/lib/sendmail``, ibland ``/usr/sbin/sendmail``.  Manualsidan för sendmail hjälper dig.  Här är några exempel på kod::",
+    "proposal": "Ett alternativ för Unix använder sendmail.  Platsen för sendmail-programmet varierar mellan olika system; ibland är det ``/usr/lib/sendmail``, ibland ``/usr/sbin/sendmail``.  Manualsidan för sendmail hjälper dig.  Här är några exempel på kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:c4257dc24067c7c789b8bf97aa4d443e:l:sv",
+    "source": "import os\n\nSENDMAIL = \"/usr/sbin/sendmail\"  # sendmail location\np = os.popen(\"%s -t -i\" % SENDMAIL, \"w\")\np.write(\"To: receiver@example.com\\n\")\np.write(\"Subject: test\\n\")\np.write(\"\\n\")  # blank line separating headers from body\np.write(\"Some text\\n\")\np.write(\"some more text\\n\")\nsts = p.close()\nif sts != 0:\n    print(\"Sendmail exit status\", sts)",
+    "previous": "importera os\n\nSENDMAIL = \"/usr/sbin/sendmail\" # plats för sendmail\np = os.popen(\"%s -t -i\" % SENDMAIL, \"w\")\np.write(\"Till: receiver@example.com\\n\")\np.write(\"Ämne: test\\n\")\np.write(\"\\n\") # blank rad som skiljer rubriker från brödtext\np.write(\"Lite text\\n\")\np.write(\"lite mer text\\n\")\nsts = p.stäng()\nom sts != 0:\n    print(\"Sendmail avslutningsstatus\", sts)",
+    "proposal": "import os\n\nSENDMAIL = \"/usr/sbin/sendmail\"  # sendmail location\np = os.popen(\"%s -t -i\" % SENDMAIL, \"w\")\np.write(\"To: receiver@example.com\\n\")\np.write(\"Subject: test\\n\")\np.write(\"\\n\")  # blank line separating headers from body\np.write(\"Some text\\n\")\np.write(\"some more text\\n\")\nsts = p.close()\nif sts != 0:\n    print(\"Sendmail exit status\", sts)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:02f0af9c748b0eba8c34fa3434be2cde:l:sv",
+    "source": "How do I avoid blocking in the connect() method of a socket?",
+    "previous": "Hur undviker jag blockering i connect()-metoden för ett uttag?",
+    "proposal": "Hur undviker jag blockering i connect()-metoden för en socket?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:638c90f2f493261b0f34693b41af648e:l:sv",
+    "source": "The :mod:`select` module is commonly used to help with asynchronous I/O on sockets.",
+    "previous": "Modulen :mod:`select` används ofta för att hjälpa till med asynkron I/O på socklar.",
+    "proposal": "Modulen :mod:`select` används ofta för att hjälpa till med asynkron I/O på socklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:e685ded5e7c137ea954f84fff2afb7bc:l:sv",
+    "source": "To prevent the TCP connect from blocking, you can set the socket to non-blocking mode.  Then when you do the :meth:`~socket.socket.connect`, you will either connect immediately (unlikely) or get an exception that contains the error number as ``.errno``. ``errno.EINPROGRESS`` indicates that the connection is in progress, but hasn't finished yet.  Different OSes will return different values, so you're going to have to check what's returned on your system.",
+    "previous": "För att förhindra att TCP-anslutningen blockeras kan du ställa in uttaget till icke-blockerande läge.  När du sedan gör :meth:`~socket.socket.connect` kommer du antingen att ansluta omedelbart (osannolikt) eller få ett undantag som innehåller felnumret som ``.errno``. ``errno.EINPROGRESS`` indikerar att anslutningen pågår, men inte har avslutats ännu.  Olika operativsystem kommer att returnera olika värden, så du måste kontrollera vad som returneras på ditt system.",
+    "proposal": "För att undvika att TCP-anslutningen blockerar kan du ställa in socketen på icke-blockerande läge. När du sedan anropar :meth:`~socket.socket.connect` upprättas antingen anslutningen omedelbart (osannolikt), eller så får du ett undantag med felnumret i attributet ``.errno``. Värdet ``errno.EINPROGRESS`` anger att anslutningen pågår men ännu inte är klar. Olika operativsystem returnerar olika värden, så du måste kontrollera vad ditt system returnerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:f159bcb2201e79423db0d3524152d5d9:l:sv",
+    "source": "You can use the :meth:`~socket.socket.connect_ex` method to avoid creating an exception. It will just return the errno value. To poll, you can call :meth:`~socket.socket.connect_ex` again later -- ``0`` or ``errno.EISCONN`` indicate that you're connected -- or you can pass this socket to :meth:`select.select` to check if it's writable.",
+    "previous": "Du kan använda metoden :meth:`~socket.socket.connect_ex` för att undvika att skapa ett undantag. Den kommer bara att returnera errno värdet. För att polla kan du anropa :meth:`~socket.socket.connect_ex` igen senare -- ``0`` eller ``errno.EISCONN`` indikerar att du är ansluten -- eller så kan du skicka denna socket till :meth:`select.select` för att kontrollera om den är skrivbar.",
+    "proposal": "Du kan använda metoden :meth:`~socket.socket.connect_ex` för att undvika ett undantag. Den returnerar i stället felnumret. För att kontrollera statusen kan du anropa :meth:`~socket.socket.connect_ex` igen senare. Värdet ``0`` eller ``errno.EISCONN`` anger att anslutningen är upprättad. Du kan också skicka socketen till :meth:`select.select` för att kontrollera om den är skrivbar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:5d04a972eb5b339eea15d9ef4d1aabb9:l:sv",
+    "source": "The :mod:`asyncio` module provides a general purpose single-threaded and concurrent asynchronous library, which can be used for writing non-blocking network code. The third-party `Twisted <https://twisted.org/>`_ library is a popular and feature-rich alternative.",
+    "previous": "Modulen :mod:`asyncio` tillhandahåller ett allmänt asynkront bibliotek med en enda tråd och samtidiga trådar, som kan användas för att skriva icke-blockerande nätverkskod. Tredjepartsbiblioteket `Twisted <https://twisted.org/>`_ är ett populärt och funktionsrikt alternativ.",
+    "proposal": "Modulen :mod:`asyncio` tillhandahåller ett allmänt asynkront bibliotek för samtidig körning i en enda tråd som kan användas för att skriva icke-blockerande nätverkskod. Tredjepartsbiblioteket `Twisted <https://twisted.org/>`_ är ett populärt och funktionsrikt alternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:fd3b4579ab972a1738986581275cfcfa:l:sv",
+    "source": "Databases",
+    "previous": "Databaser",
+    "proposal": "Databaser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:84c242cc4d4a0708b30bc83ea713e301:l:sv",
+    "source": "Are there any interfaces to database packages in Python?",
+    "previous": "Finns det några gränssnitt till databaspaket i Python?",
+    "proposal": "Finns det några gränssnitt till databaspaket i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:e578e34d00152af5df4bf5985ff45c0b:l:sv",
+    "source": "Yes.",
+    "previous": "Ja.",
+    "proposal": "Ja.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6f117f7b191e35843c772f57aec5785c:l:sv",
+    "source": "Interfaces to disk-based hashes such as :mod:`DBM <dbm.ndbm>` and :mod:`GDBM <dbm.gnu>` are also included with standard Python.  There is also the :mod:`sqlite3` module, which provides a lightweight disk-based relational database.",
+    "previous": "Gränssnitt för diskbaserade hashar som :mod:`DBM <dbm.ndbm>` och :mod:`GDBM <dbm.gnu>` ingår också i standard Python.  Det finns också modulen :mod:`sqlite3`, som tillhandahåller en lättviktig diskbaserad relationsdatabas.",
+    "proposal": "Gränssnitt för diskbaserade hashar som :mod:`DBM <dbm.ndbm>` och :mod:`GDBM <dbm.gnu>` ingår också i standard Python.  Det finns också modulen :mod:`sqlite3`, som tillhandahåller en lättviktig diskbaserad relationsdatabas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:a96bee29de5a523787e9077498543e87:l:sv",
+    "source": "Support for most relational databases is available.  See the `DatabaseProgramming wiki page <https://wiki.python.org/moin/DatabaseProgramming>`_ for details.",
+    "previous": "Stöd för de flesta relationsdatabaser finns tillgängligt.  Se wikisidan `DatabaseProgramming <https://wiki.python.org/moin/DatabaseProgramming>`_ för mer information.",
+    "proposal": "Stöd för de flesta relationsdatabaser finns tillgängligt.  Se wikisidan `DatabaseProgramming <https://wiki.python.org/moin/DatabaseProgramming>`_ för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:6132ce2c2ab9ecd43e227036073c5e0a:l:sv",
+    "source": "How do you implement persistent objects in Python?",
+    "previous": "Hur implementerar man persistenta objekt i Python?",
+    "proposal": "Hur implementerar man persistenta objekt i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:5b24185cb7cf3299ba8d9c5b74d61293:l:sv",
+    "source": "The :mod:`pickle` library module solves this in a very general way (though you still can't store things like open files, sockets or windows), and the :mod:`shelve` library module uses pickle and (g)dbm to create persistent mappings containing arbitrary Python objects.",
+    "previous": "Biblioteksmodulen :mod:`pickle` löser detta på ett mycket allmänt sätt (även om du fortfarande inte kan lagra saker som öppna filer, sockets eller fönster), och biblioteksmodulen :mod:`shelve` använder pickle och (g)dbm för att skapa beständiga mappningar som innehåller godtyckliga Python-objekt.",
+    "proposal": "Biblioteksmodulen :mod:`pickle` löser detta på ett allmänt sätt, även om du fortfarande inte kan lagra sådant som öppna filer, socketar eller fönster. Biblioteksmodulen :mod:`shelve` använder pickle och (g)dbm för att skapa beständiga mappningar med godtyckliga Python-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:223cb4aca192143e00250621444c9065:l:sv",
+    "source": "Mathematics and Numerics",
+    "previous": "Matematik och numerik",
+    "proposal": "Matematik och numerik",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:b03ff4f4565ec60bf4252c25519b5c96:l:sv",
+    "source": "How do I generate random numbers in Python?",
+    "previous": "Hur genererar jag slumpmässiga nummer i Python?",
+    "proposal": "Hur genererar jag slumptal i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:78851306b5511d0d8265d14e75028e21:l:sv",
+    "source": "The standard module :mod:`random` implements a random number generator.  Usage is simple::",
+    "previous": "Standardmodulen :mod:`random` implementerar en slumptalsgenerator.  Användningen är enkel::",
+    "proposal": "Standardmodulen :mod:`random` implementerar en slumptalsgenerator.  Användningen är enkel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:af170e9b4ebaa718625ad1000829ab90:l:sv",
+    "source": "This returns a random floating-point number in the range [0, 1).",
+    "previous": "Detta returnerar ett slumpmässigt flyttal i intervallet [0, 1].",
+    "proposal": "Detta returnerar ett slumpmässigt flyttal i intervallet [0, 1).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:f9b4b991aa9b397b831da204e1838d78:l:sv",
+    "source": "There are also many other specialized generators in this module, such as:",
+    "previous": "Det finns också många andra specialiserade generatorer i denna modul, t.ex:",
+    "proposal": "Det finns också många andra specialiserade generatorer i denna modul, t.ex:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:0503e16774b50ab2ad8bf798e07334e3:l:sv",
+    "source": "``randrange(a, b)`` chooses an integer in the range [a, b).",
+    "previous": "``randrange(a, b)`` väljer ett heltal i intervallet [a, b].",
+    "proposal": "``randrange(a, b)`` väljer ett heltal i intervallet [a, b).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--library:s:2d9f445cb820768133ee8f0560107be5:l:sv",
+    "source": "``uniform(a, b)`` chooses a floating-point number in the range [a, b).",
+    "previous": "``uniform(a, b)`` väljer ett flyttal i intervallet [a, b].",
+    "proposal": "``uniform(a, b)`` väljer ett flyttal i intervallet [a, b).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
