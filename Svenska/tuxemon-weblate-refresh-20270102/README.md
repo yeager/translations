@@ -7,3 +7,5 @@ build.py converts the previously reviewed Swedish values to the current Weblate 
 The live component was locked and Swedish statistics returned HTTP 404. No upload was attempted. The separate development catalog remains in tuxemon-consolidated-fidelity-20270102.
 
 Msgfmt passed. L10n-lint reported 0 errors and 20 warnings. Svlang, Hunspell, Swedish FOSS terminology, Swedish TM and Gitleaks ran. Technical names, markup and game dialogue produce many automated findings. These checks do not prove semantic equivalence.
+
+The source-gaps.json report links the 14 empty Weblate source contexts to the development catalog. Thirteen have English and Swedish text there, while omnichannelarrives2 has neither. These are source gaps requiring upstream correction before the corresponding Weblate entries can be translated. The Weblate candidate keeps them empty.
