@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:5365056a91c4a07276075630d2004118:l:sv",
+    "source": "As :c:func:`PyEval_SetProfile`, this function ignores any exceptions raised while setting the profile functions in all threads.",
+    "previous": "Precis som :c:func:`PyEval_SetProfile` ignorerar denna funktion alla undantag som uppstår när profilfunktionerna ställs in i alla trådar.",
+    "proposal": "PickleBuffer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:47f5867f4648bfa357e6318ae7b5f43b:l:sv",
+    "source": "Set the tracing function to *func*.  This is similar to :c:func:`PyEval_SetProfile`, except the tracing function does receive line-number events and per-opcode events, but does not receive any event related to C function objects being called.  Any trace function registered using :c:func:`PyEval_SetTrace` will not receive :c:data:`PyTrace_C_CALL`, :c:data:`PyTrace_C_EXCEPTION` or :c:data:`PyTrace_C_RETURN` as a value for the *what* parameter.",
+    "previous": "Ställ in spårningsfunktionen till *func*.  Detta liknar :c:func:`PyEval_SetProfile`, förutom att spårningsfunktionen tar emot händelser som rör radnummer och per-opcode, men inte händelser som rör anrop av C-funktionsobjekt.  En spårningsfunktion som registreras med :c:func:`PyEval_SetTrace` kommer inte att ta emot :c:data:`PyTrace_C_CALL`, :c:data:`PyTrace_C_EXCEPTION` eller :c:data:`PyTrace_C_RETURN` som värde för parametern *what*.",
+    "proposal": "Ställ in spårningsfunktionen till *func*.  Detta liknar :c:func:`PyEval_SetProfile`, förutom att spårningsfunktionen tar emot händelser som rör radnummer och per-opcode, men inte händelser som rör anrop av C-funktionsobjekt.  En spårningsfunktion som registreras med :c:func:`PyEval_SetTrace` kommer inte att ta emot :c:data:`PyTrace_C_CALL`, :c:data:`PyTrace_C_EXCEPTION` eller :c:data:`PyTrace_C_RETURN` som värde för parametern *what*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:3fff952b0734450d374c7bf9c87ffeaa:l:sv",
+    "source": "See also the :func:`sys.settrace` function.",
+    "previous": "Se även funktionen :func:`sys.settrace`.",
+    "proposal": "Se även funktionen :func:`sys.settrace`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:e173e899bbb528fe504365b57a9b557b:l:sv",
+    "source": "Like :c:func:`PyEval_SetTrace` but sets the tracing function in all running threads belonging to the current interpreter instead of the setting it only on the current thread.",
+    "previous": "Som :c:func:`PyEval_SetTrace` men ställer in spårningsfunktionen i alla pågående trådar som tillhör den aktuella tolken istället för att bara ställa in den i den aktuella tråden.",
+    "proposal": "Värde på *what*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:abf872fc5de029aa89731464935815db:l:sv",
+    "source": "As :c:func:`PyEval_SetTrace`, this function ignores any exceptions raised while setting the trace functions in all threads.",
+    "previous": "Precis som :c:func:`PyEval_SetTrace` ignorerar denna funktion alla undantag som uppstår när spårningsfunktionerna ställs in i alla trådar.",
+    "proposal": "Precis som :c:func:`PyEval_SetTrace` ignorerar denna funktion alla undantag som uppstår när spårningsfunktionerna ställs in i alla trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:de342e3eda299bd136da0b5975c79eee:l:sv",
+    "source": "Reference tracing",
+    "previous": "Referensspårning",
+    "proposal": "Referensspårning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:c35b643522b33b14a227ec45c6f612f7:l:sv",
+    "source": "The type of the trace function registered using :c:func:`PyRefTracer_SetTracer`. The first parameter is a Python object that has been just created (when **event** is set to :c:data:`PyRefTracer_CREATE`) or about to be destroyed (when **event** is set to :c:data:`PyRefTracer_DESTROY`). The **data** argument is the opaque pointer that was provided when :c:func:`PyRefTracer_SetTracer` was called.",
+    "previous": "Typen av spårningsfunktion som registrerats med :c:func:`PyRefTracer_SetTracer`. Den första parametern är ett Python-objekt som just har skapats (när **event** är satt till :c:data:`PyRefTracer_CREATE`) eller håller på att förstöras (när **event** är satt till :c:data:`PyRefTracer_DESTROY`). Argumentet **data** är den opaka pekare som tillhandahölls när :c:func:`PyRefTracer_SetTracer` anropades.",
+    "proposal": "Typen av spårningsfunktion som registrerats med :c:func:`PyRefTracer_SetTracer`. Den första parametern är ett Python-objekt som just har skapats (när **event** är satt till :c:data:`PyRefTracer_CREATE`) eller håller på att förstöras (när **event** är satt till :c:data:`PyRefTracer_DESTROY`). Argumentet **data** är den opaka pekare som tillhandahölls när :c:func:`PyRefTracer_SetTracer` anropades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:2f79d269304c1c59717876f3320fdcb6:l:sv",
+    "source": "The value for the *event* parameter to :c:type:`PyRefTracer` functions when a Python object has been created.",
+    "previous": "Värdet för parametern *event* till :c:type:`PyRefTracer`\\-funktioner när ett Python-objekt har skapats.",
+    "proposal": "Värdet för parametern *event* till :c:type:`PyRefTracer`-funktioner när ett Python-objekt har skapats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:98ce950b74a5ff182c5b9a2ddc57c1e3:l:sv",
+    "source": "The value for the *event* parameter to :c:type:`PyRefTracer` functions when a Python object has been destroyed.",
+    "previous": "Värdet för parametern *event* till :c:type:`PyRefTracer`\\-funktioner när ett Python-objekt har förstörts.",
+    "proposal": "Värdet för parametern *event* till :c:type:`PyRefTracer`-funktioner när ett Python-objekt har förstörts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:5ae7ee403100ee415916a22fcd208ed1:l:sv",
+    "source": "There must be an :term:`attached thread state` when calling this function.",
+    "previous": "Det måste finnas en :term:`attached thread state` när denna funktion anropas.",
+    "proposal": "Det måste finnas en :term:`attached thread state` när denna funktion anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--profiling:s:88d637561c6328238b882a2306153495:l:sv",
+    "source": "Get the registered reference tracer function and the value of the opaque data pointer that was registered when :c:func:`PyRefTracer_SetTracer` was called. If no tracer was registered this function will return NULL and will set the **data** pointer to NULL.",
+    "previous": "Hämtar den registrerade referensspårningsfunktionen och värdet på den opaka datapekaren som registrerades när :c:func:`PyRefTracer_SetTracer` anropades. Om ingen spårningsfunktion registrerades returnerar denna funktion NULL och sätter pekaren **data** till NULL.",
+    "proposal": "Hämtar den registrerade referensspårningsfunktionen och värdet på den opaka datapekaren som registrerades när :c:func:`PyRefTracer_SetTracer` anropades. Om ingen spårningsfunktion registrerades returnerar denna funktion NULL och sätter pekaren **data** till NULL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:a7dd8a17d2f86727874deca7ef79397c:l:sv",
+    "source": "Reference Counting",
+    "previous": "Referensräkning",
+    "proposal": "Referensräkning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:b29c85d00f480c8a4f191ff38b5af652:l:sv",
+    "source": "Get the reference count of the Python object *o*.",
+    "previous": "Hämta referensantalet för Python-objektet *o*.",
+    "proposal": "Hämta referensantalet för Python-objektet *o*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:cdcd8483b31e4e2ff4550f57b153ab88:l:sv",
+    "source": "Note that the returned value may not actually reflect how many references to the object are actually held.  For example, some objects are :term:`immortal` and have a very high refcount that does not reflect the actual number of references.  Consequently, do not rely on the returned value to be accurate, other than a value of 0 or 1.",
+    "previous": "Observera att det returnerade värdet kanske inte återspeglar hur många referenser till objektet som faktiskt finns.  Vissa objekt är t.ex. :term:`immortal` och har ett mycket högt refcount som inte återspeglar det faktiska antalet referenser.  Förlita dig därför inte på att det returnerade värdet är korrekt, annat än ett värde på 0 eller 1.",
+    "proposal": "Observera att det returnerade värdet kanske inte återspeglar hur många referenser till objektet som faktiskt finns.  Vissa objekt är t.ex. :term:`immortal` och har ett mycket högt refcount som inte återspeglar det faktiska antalet referenser.  Förlita dig därför inte på att det returnerade värdet är korrekt, annat än ett värde på 0 eller 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:74b8747d81f01758887eb5444deebfac:l:sv",
+    "source": "Use the :c:func:`Py_SET_REFCNT()` function to set an object reference count.",
+    "previous": "Använd funktionen :c:func:`Py_SET_REFCNT()` för att ställa in ett objekts referensantal.",
+    "proposal": "Använd funktionen :c:func:`Py_SET_REFCNT()` för att ställa in ett objekts referensantal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:8c90ee153d900be4d53a5ceacda38ebf:l:sv",
+    "source": "See also the function :c:func:`PyUnstable_Object_IsUniqueReferencedTemporary()`.",
+    "previous": "Se även funktionen :c:func:`PyUnstable_Object_IsUniqueReferencedTemporary()`.",
+    "proposal": "Se även funktionen :c:func:`PyUnstable_Object_IsUniqueReferencedTemporary()`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:708b13ff67107d8373266b7a5331836e:l:sv",
+    "source": ":c:func:`Py_REFCNT()` is changed to the inline static function.",
+    "previous": ":c:func:`Py_REFCNT()` ändras till en inline statisk funktion.",
+    "proposal": ":c:func:`Py_REFCNT()` ändras till en inline statisk funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:cd350b0caf90f6ccf557200d850671bd:l:sv",
+    "source": "The parameter type is no longer :c:expr:`const PyObject*`.",
+    "previous": "Parametertypen är inte längre :c:expr:`const PyObject*`.",
+    "proposal": "Parametertypen är inte längre :c:expr:`const PyObject*`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:7ce2b0b7519e905720a86fc8086d57f7:l:sv",
+    "source": "Set the object *o* reference counter to *refcnt*.",
+    "previous": "Ställ in objektets *o* referensräknare till *refcnt*.",
+    "proposal": "Ställ in objektets *o* referensräknare till *refcnt*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:f3f5db15228766a12d798f66273836ff:l:sv",
+    "source": "On :ref:`Python build with Free Threading <free-threading-build>`, if *refcnt* is larger than ``UINT32_MAX``, the object is made :term:`immortal`.",
+    "previous": "På :ref:`Python build with Free Threading <free-threading-build>`, om *refcnt* är större än ``UINT32_MAX``, görs objektet :term:`immortal`.",
+    "proposal": "På :ref:`Python build with Free Threading <free-threading-build>`, om *refcnt* är större än ``UINT32_MAX``, görs objektet :term:`immortal`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:4cd10bbeece7800455ca47b19955feaa:l:sv",
+    "source": "Once the last :term:`strong reference` is released (i.e. the object's reference count reaches 0), the object's type's deallocation function (which must not be ``NULL``) is invoked.",
+    "previous": "När den sista :term:`strong reference` har släppts (d.v.s. objektets referensantal når 0), anropas objekttypens deallokeringsfunktion (som inte får vara ``NULL``).",
+    "proposal": "När den sista :term:`stark referens <strong reference>` har släppts (d.v.s. objektets referensantal når 0), anropas objekttypens deallokeringsfunktion (som inte får vara ``NULL``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:b9608e24f948e24e8b463979d4e648f9:l:sv",
+    "source": "This function is usually used to delete a :term:`strong reference` before exiting its scope.",
+    "previous": "Denna funktion används vanligtvis för att ta bort en :term:`strong reference` innan den lämnar sitt scope.",
+    "proposal": "Denna funktion används vanligtvis för att ta bort en :term:`stark referens <strong reference>` innan den lämnar sitt omfång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:7391e5aa1c17fb29d654fc43f37c411a:l:sv",
+    "source": "The object must not be ``NULL``; if you aren't sure that it isn't ``NULL``, use :c:func:`Py_XDECREF`.",
+    "previous": "Objektet får inte vara ``NULL``; om du inte är säker på att det inte är ``NULL``, använd :c:func:`Py_XDECREF`.",
+    "proposal": "Objektet får inte vara ``NULL``; om du inte är säker på att det inte är ``NULL``, använd :c:func:`Py_XDECREF`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:810137885e4f92e3dc2eb877e6152ce8:l:sv",
+    "source": "Do not expect this function to actually modify *o* in any way. For at least :pep:`some objects <683>`, this function has no effect.",
+    "previous": "Förvänta dig inte att den här funktionen faktiskt modifierar *o* på något sätt. För åtminstone :pep:`vissa objekt <683>` har den här funktionen ingen effekt.",
+    "proposal": "Förvänta dig inte att den här funktionen faktiskt modifierar *o* på något sätt. För åtminstone :pep:`vissa objekt <683>` har den här funktionen ingen effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:d30ac10a4ea5bf7b74d585b601943304:l:sv",
+    "source": "The deallocation function can cause arbitrary Python code to be invoked (e.g. when a class instance with a :meth:`~object.__del__` method is deallocated).  While exceptions in such code are not propagated, the executed code has free access to all Python global variables.  This means that any object that is reachable from a global variable should be in a consistent state before :c:func:`Py_DECREF` is invoked.  For example, code to delete an object from a list should copy a reference to the deleted object in a temporary variable, update the list data structure, and then call :c:func:`Py_DECREF` for the temporary variable.",
+    "previous": "Funktionen deallocation kan orsaka att godtycklig Python-kod anropas (t.ex. när en klassinstans med en :meth:`~object.__del__`\\-metod deallokeras).  Undantag i sådan kod sprids inte, men den exekverade koden har fri tillgång till alla Pythons globala variabler.  Detta innebär att alla objekt som kan nås från en global variabel bör vara i ett konsekvent tillstånd innan :c:func:`Py_DECREF` anropas.  Till exempel bör kod för att ta bort ett objekt från en lista kopiera en referens till det borttagna objektet i en temporär variabel, uppdatera listans datastruktur och sedan anropa :c:func:`Py_DECREF` för den temporära variabeln.",
+    "proposal": "Funktionen deallocation kan orsaka att godtycklig Python-kod anropas (t.ex. när en klassinstans med en :meth:`~object.__del__`-metod deallokeras).  Undantag i sådan kod sprids inte, men den exekverade koden har fri tillgång till alla Pythons globala variabler.  Detta innebär att alla objekt som kan nås från en global variabel bör vara i ett konsekvent tillstånd innan :c:func:`Py_DECREF` anropas.  Till exempel bör kod för att ta bort ett objekt från en lista kopiera en referens till det borttagna objektet i en temporär variabel, uppdatera listans datastruktur och sedan anropa :c:func:`Py_DECREF` för den temporära variabeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:5035f80c5860322306dc392328432f20:l:sv",
+    "source": "Similar to :c:func:`Py_DECREF`, but the object *o* can be ``NULL``, in which case this has no effect. The same warning from :c:func:`Py_DECREF` applies here as well.",
+    "previous": "Liknar :c:func:`Py_DECREF`, men objektet *o* kan vara ``NULL``, i vilket fall detta inte har någon effekt. Samma varning som för :c:func:`Py_DECREF` gäller även här.",
+    "proposal": "Liknar :c:func:`Py_DECREF`, men objektet *o* kan vara ``NULL``, i vilket fall detta inte har någon effekt. Samma varning som för :c:func:`Py_DECREF` gäller även här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:afa73a7ba00d1d658bdc574985f9ada5:l:sv",
+    "source": "Release a :term:`strong reference` for object *o*. The object may be ``NULL``, in which case the macro has no effect; otherwise the effect is the same as for :c:func:`Py_DECREF`, except that the argument is also set to ``NULL``.  The warning for :c:func:`Py_DECREF` does not apply with respect to the object passed because the macro carefully uses a temporary variable and sets the argument to ``NULL`` before releasing the reference.",
+    "previous": "Frigör en :term:`strong reference` för objektet *o*. Objektet kan vara ``NULL``, i vilket fall makrot inte har någon effekt; i annat fall är effekten densamma som för :c:func:`Py_DECREF`, förutom att argumentet också sätts till ``NULL``.  Varningen för :c:func:`Py_DECREF` gäller inte med avseende på det objekt som skickas eftersom makrot försiktigt använder en temporär variabel och sätter argumentet till ``NULL`` innan referensen släpps.",
+    "proposal": "Frigör en :term:`stark referens <strong reference>` för objektet *o*. Objektet kan vara ``NULL``, i vilket fall makrot inte har någon effekt; i annat fall är effekten densamma som för :c:func:`Py_DECREF`, förutom att argumentet också sätts till ``NULL``.  Varningen för :c:func:`Py_DECREF` gäller inte med avseende på det objekt som skickas eftersom makrot försiktigt använder en temporär variabel och sätter argumentet till ``NULL`` innan referensen släpps.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:8dbb10ff988761ac41fdbbabfcd222e2:l:sv",
+    "source": "Indicate taking a new :term:`strong reference` to object *o*. A function version of :c:func:`Py_XINCREF`. It can be used for runtime dynamic embedding of Python.",
+    "previous": "Indikerar att en ny :term:`strong reference` tas till objekt *o*. En funktionsversion av :c:func:`Py_XINCREF`. Den kan användas för dynamisk inbäddning av Python under körtid.",
+    "proposal": "Indikerar att en ny :term:`stark referens <strong reference>` tas till objekt *o*. En funktionsversion av :c:func:`Py_XINCREF`. Den kan användas för dynamisk inbäddning av Python under körtid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:7fd2a966e17fee1a0457c806ae006e3d:l:sv",
+    "source": "Release a :term:`strong reference` to object *o*. A function version of :c:func:`Py_XDECREF`. It can be used for runtime dynamic embedding of Python.",
+    "previous": "Frigör en :term:`strong reference` till objekt *o*. En funktionsversion av :c:func:`Py_XDECREF`. Den kan användas för dynamisk inbäddning av Python under körtid.",
+    "proposal": "Frigör en :term:`stark referens <strong reference>` till objekt *o*. En funktionsversion av :c:func:`Py_XDECREF`. Den kan användas för dynamisk inbäddning av Python under körtid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:1f81f735d5d159d6eca712b127ff0281:l:sv",
+    "source": "Macro safely releasing a :term:`strong reference` to object *dst* and setting *dst* to *src*.",
+    "previous": "Makro som på ett säkert sätt släpper en :term:`strong reference` till objektet *dst* och sätter *dst* till *src*.",
+    "proposal": "Makro som på ett säkert sätt släpper en :term:`stark referens <strong reference>` till objektet *dst* och sätter *dst* till *src*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:6822c0a440680f414e8ff438f8f08f48:l:sv",
+    "source": "As in case of :c:func:`Py_CLEAR`, \"the obvious\" code can be deadly::",
+    "previous": "Som i fallet med :c:func:`Py_CLEAR`, kan \"den uppenbara\" koden vara dödlig::",
+    "proposal": "Som i fallet med :c:func:`Py_CLEAR`, kan den till synes självklara koden få allvarliga följder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:890fb82664be7d5058edd6353496e84d:l:sv",
+    "source": "Py_DECREF(dst);\ndst = src;",
+    "previous": "Py_DECREF(dst);\ndst = src;",
+    "proposal": "Py_DECREF(dst);\ndst = src;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:a1f7778c491d0e7304deb7b0260f92ed:l:sv",
+    "source": "The safe way is::",
+    "previous": "Det säkra sättet är::",
+    "proposal": "Det säkra sättet är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:a21e0c59df3eb0201436a9f431f8c1ee:l:sv",
+    "source": "Py_SETREF(dst, src);",
+    "previous": "Py_SETREF(dst, src);",
+    "proposal": "Py_SETREF(dst, src);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--refcounting:s:73648e573114bdd3610c0ed40c024c38:l:sv",
+    "source": "Variant of :c:macro:`Py_SETREF` macro that uses :c:func:`Py_XDECREF` instead of :c:func:`Py_DECREF`.",
+    "previous": "Variant av makrot :c:macro:`Py_SETREF` som använder :c:func:`Py_XDECREF` istället för :c:func:`Py_DECREF`.",
+    "proposal": "Variant av makrot :c:macro:`Py_SETREF` som använder :c:func:`Py_XDECREF` i stället för :c:func:`Py_DECREF`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--reflection:s:b7b79bb1a25f61da800180d2da6b1b9b:l:sv",
+    "source": "Reflection",
+    "previous": "Reflektion",
+    "proposal": "Reflektion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--reflection:s:d6c342c581ac3f9bac767027715737ae:l:sv",
+    "source": "Use :c:func:`PyEval_GetFrameBuiltins` instead.",
+    "previous": "Använd :c:func:`PyEval_GetFrameBuiltins` istället.",
+    "proposal": "Använd :c:func:`PyEval_GetFrameBuiltins` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--reflection:s:b6369367c33b50e9cfe00842298a66d0:l:sv",
+    "source": "Use either :c:func:`PyEval_GetFrameLocals` to obtain the same behaviour as calling :func:`locals` in Python code, or else call :c:func:`PyFrame_GetLocals` on the result of :c:func:`PyEval_GetFrame` to access the :attr:`~frame.f_locals` attribute of the currently executing frame.",
+    "previous": "Använd antingen :c:func:`PyEval_GetFrameLocals` för att få samma beteende som när du anropar :func:`locals` i Python-kod, eller anropa :c:func:`PyFrame_GetLocals` på resultatet av :c:func:`PyEval_GetFrame` för att få tillgång till attributet :attr:`~frame.f_locals` för den aktuella ramen.",
+    "proposal": "Använd antingen :c:func:`PyEval_GetFrameLocals` för att få samma beteende som när du anropar :func:`locals` i Python-kod, eller anropa :c:func:`PyFrame_GetLocals` på resultatet av :c:func:`PyEval_GetFrame` för att få tillgång till attributet :attr:`~frame.f_locals` för den aktuella ramen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--reflection:s:758eefa20dd922c777687cef51686d70:l:sv",
+    "source": "Return a mapping providing access to the local variables in the current execution frame, or ``NULL`` if no frame is currently executing.",
+    "previous": "Returnerar en mappning som ger åtkomst till de lokala variablerna i den aktuella körramen, eller ``NULL`` om ingen ram körs för närvarande.",
+    "proposal": "Returnerar en mappning som ger åtkomst till de lokala variablerna i den aktuella körramen, eller ``NULL`` om ingen ram körs för närvarande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--reflection:s:0ef4f30582c7037e7750b7791e46d639:l:sv",
+    "source": "Refer to :func:`locals` for details of the mapping returned at different scopes.",
+    "previous": "Se :func:`locals` för detaljer om den mappning som returneras i olika scope.",
+    "proposal": "Se :func:`locals` för detaljer om den mappning som returneras i olika omfång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
