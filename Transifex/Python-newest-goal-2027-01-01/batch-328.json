@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:e2a72ee354b129a02a2aebeba40a6d24:l:sv",
+    "source": "Create a Unicode object by decoding *size* bytes of the encoded string *str* using the given *mapping* object.  Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den kodade strängen *str* med hjälp av det angivna *mapping*-objektet.  Returnerar ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Skapa ett Unicode-objekt genom att avkoda *size* byte av den kodade strängen *str* med hjälp av det angivna *mapping*-objektet. Returnera ``NULL`` om avkodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:0377b87e5f34e6212f18e1dc41418a99:l:sv",
+    "source": "If *mapping* is ``NULL``, Latin-1 decoding will be applied.  Else *mapping* must map bytes ordinals (integers in the range from 0 to 255) to Unicode strings, integers (which are then interpreted as Unicode ordinals) or ``None``.  Unmapped data bytes -- ones which cause a :exc:`LookupError`, as well as ones which get mapped to ``None``, ``0xFFFE`` or ``'\\ufffe'``, are treated as undefined mappings and cause an error.",
+    "previous": "Om *mapping* är ``NULL`` kommer Latin-1-avkodning att tillämpas.  Annars måste *mapping* mappa bytes ordinaler (heltal i intervallet 0 till 255) till Unicode-strängar, heltal (som sedan tolkas som Unicode-ordinaler) eller ``None``.  Databytes som inte mappas -- sådana som orsakar ett :exc:`LookupError`, liksom sådana som mappas till ``None``, ``0xFFFE`` eller ``'\\ufffe'``, behandlas som odefinierade mappningar och orsakar ett fel.",
+    "proposal": "Om *mapping* är ``NULL`` kommer Latin-1-avkodning att tillämpas.  Annars måste *mapping* mappa byteordinaler (heltal i intervallet 0 till 255) till Unicode-strängar, heltal (som sedan tolkas som Unicode-ordinaler) eller ``None``.  Databytes som inte mappas -- sådana som orsakar ett :exc:`LookupError`, liksom sådana som mappas till ``None``, ``0xFFFE`` eller ``'\\ufffe'``, behandlas som odefinierade mappningar och orsakar ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:21922a211b17c3489d6a802f0566f83a:l:sv",
+    "source": "Encode a Unicode object using the given *mapping* object and return the result as a bytes object.  Error handling is \"strict\".  Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Kodar ett Unicode-objekt med hjälp av det angivna *mapping*-objektet och returnerar resultatet som ett bytes-objekt.  Felhanteringen är \"strikt\".  Returnera ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Kodar ett Unicode-objekt med hjälp av det angivna *mapping*-objektet och returnerar resultatet som ett bytes-objekt.  Felhanteringen är \"strict\".  Returnera ``NULL`` om kodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:0f6363ffd6a66a9526a693581c387ca7:l:sv",
+    "source": "The *mapping* object must map Unicode ordinal integers to bytes objects, integers in the range from 0 to 255 or ``None``.  Unmapped character ordinals (ones which cause a :exc:`LookupError`) as well as mapped to ``None`` are treated as \"undefined mapping\" and cause an error.",
+    "previous": "Objektet *mapping* måste mappa Unicode ordinala heltal till bytesobjekt, heltal i intervallet 0 till 255 eller ``None``.  Omappade teckenordinaler (sådana som orsakar ett :exc:`LookupError`) samt mappade till ``None`` behandlas som \"odefinierad mappning\" och orsakar ett fel.",
+    "proposal": "Objektet *mapping* måste mappa Unicode-ordinaler som heltal till bytesobjekt, heltal i intervallet 0 till 255 eller ``None``. Omappade teckenordinaler (sådana som orsakar ett :exc:`LookupError`) och ordinaler som mappas till ``None`` behandlas som ”odefinierad mappning” och orsakar ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:ab9c332bd004633994e46afced1c3428:l:sv",
+    "source": "The following codec API is special in that maps Unicode to Unicode.",
+    "previous": "Följande codec API är speciellt genom att det mappar Unicode till Unicode.",
+    "proposal": "Följande kodar- och avkodar-API är speciellt genom att det mappar Unicode till Unicode.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:4a492d64d0b349f44a338d3737503835:l:sv",
+    "source": "Translate a string by applying a character mapping table to it and return the resulting Unicode object. Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Översätt en sträng genom att tillämpa en teckenmappningstabell på den och returnera det resulterande Unicode-objektet. Returnera ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Översätt en sträng genom att tillämpa en teckenmappningstabell på den och returnera det resulterande Unicode-objektet. Returnera ``NULL`` om kodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:9dd2073bca586504ccff122bfc09cc65:l:sv",
+    "source": "The mapping table must map Unicode ordinal integers to Unicode ordinal integers or ``None`` (causing deletion of the character).",
+    "previous": "Mappningstabellen måste mappa Unicodes ordinala heltal till Unicodes ordinala heltal eller ``None`` (vilket leder till att tecknet raderas).",
+    "proposal": "Mappningstabellen måste mappa Unicodes ordinala heltal till Unicodes ordinala heltal eller ``None`` (vilket leder till att tecknet raderas).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:28157556c6d20d108c599956a84c40fe:l:sv",
+    "source": "Mapping tables need only provide the :meth:`~object.__getitem__` interface; dictionaries and sequences work well.  Unmapped character ordinals (ones which cause a :exc:`LookupError`) are left untouched and are copied as-is.",
+    "previous": "Mappningstabeller behöver bara tillhandahålla :meth:`~object.__getitem__`-gränssnittet; ordböcker och sekvenser fungerar också bra.  Omappade teckenordinaler (sådana som orsakar ett :exc:`LookupError`) lämnas orörda och kopieras som de är.",
+    "proposal": "Mappningstabeller behöver bara tillhandahålla :meth:`~object.__getitem__`-gränssnittet; ordböcker och sekvenser fungerar också bra.  Omappade teckenordinaler (sådana som orsakar ett :exc:`LookupError`) lämnas orörda och kopieras som de är.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:7cde9b7f5bde4cb58f8bfa0aa370d012:l:sv",
+    "source": "*errors* has the usual meaning for codecs. It may be ``NULL`` which indicates to use the default error handling.",
+    "previous": "*errors* har den vanliga betydelsen för codecs. Det kan vara ``NULL`` vilket indikerar att standardfelhanteringen ska användas.",
+    "proposal": "*errors* har sin vanliga betydelse för kodare och avkodare. Det kan vara ``NULL``, vilket anger att standardfelhanteringen ska användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:3f61f67535dbd88b03e54f487565d497:l:sv",
+    "source": "MBCS codecs for Windows",
+    "previous": "MBCS codecs för Windows",
+    "proposal": "MBCS-kodare och avkodare för Windows",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:4561d0f5fc04de8422698367002ef907:l:sv",
+    "source": "These are the MBCS codec APIs. They are currently only available on Windows and use the Win32 MBCS converters to implement the conversions.  Note that MBCS (or DBCS) is a class of encodings, not just one.  The target encoding is defined by the user settings on the machine running the codec.",
+    "previous": "Detta är MBCS codec API:er. De är för närvarande endast tillgängliga i Windows och använder Win32 MBCS-omvandlarna för att implementera omvandlingarna.  Observera att MBCS (eller DBCS) är en klass av kodningar, inte bara en.  Målkodningen definieras av användarinställningarna på den maskin som kör codec:en.",
+    "proposal": "Dessa är API:erna för MBCS-kodaren och -avkodaren. De är för närvarande endast tillgängliga i Windows och använder Win32 MBCS-omvandlarna för att implementera omvandlingarna.  Observera att MBCS (eller DBCS) är en klass av kodningar, inte bara en.  Målkodningen definieras av användarinställningarna på den maskin som kör kodaren eller avkodaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:5f7197d8103f134778b8936120713fa7:l:sv",
+    "source": "Create a Unicode object by decoding *size* bytes of the MBCS encoded string *str*. Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den MBCS-kodade strängen *str*. Returnera ``NULL`` om ett undantag har uppstått i codec.",
+    "proposal": "Skapa ett Unicode-objekt genom att avkoda *size* bytes av den MBCS-kodade strängen *str*. Returnera ``NULL`` om avkodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:db91fa129545ef7a925dcfb6a6b882f6:l:sv",
+    "source": "If *consumed* is ``NULL``, behave like :c:func:`PyUnicode_DecodeMBCS`. If *consumed* is not ``NULL``, :c:func:`PyUnicode_DecodeMBCSStateful` will not decode trailing lead byte and the number of bytes that have been decoded will be stored in *consumed*.",
+    "previous": "Om *consumed* är ``NULL``, uppför sig som :c:func:`PyUnicode_DecodeMBCS`. Om *consumed* inte är ``NULL``, kommer :c:func:`PyUnicode_DecodeMBCSStateful`` inte att avkoda trailing lead byte och antalet byte som har avkodats kommer att lagras i *consumed*.",
+    "proposal": "Om *consumed* är ``NULL`` beter sig funktionen som :c:func:`PyUnicode_DecodeMBCS`. Om *consumed* inte är ``NULL`` avkodar :c:func:`PyUnicode_DecodeMBCSStateful` inte en avslutande inledande byte, och antalet byte som har avkodats lagras i *consumed*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:c252ebf0e4d76bd0ae543ada20011f6d:l:sv",
+    "source": "Similar to :c:func:`PyUnicode_DecodeMBCSStateful`, except uses the code page specified by *code_page*.",
+    "previous": "Liknar :c:func:`PyUnicode_DecodeMBCSStateful`, men använder den kodsida som anges av *code_page*.",
+    "proposal": "Liknar :c:func:`PyUnicode_DecodeMBCSStateful`, men använder den kodsida som anges av *code_page*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:4dc7536b4a189263f765b32bf1dd8805:l:sv",
+    "source": "Encode a Unicode object using MBCS and return the result as Python bytes object.  Error handling is \"strict\".  Return ``NULL`` if an exception was raised by the codec.",
+    "previous": "Kodar ett Unicode-objekt med MBCS och returnerar resultatet som Python bytes-objekt.  Felhanteringen är \"strikt\".  Returnera ``NULL`` om ett undantag uppstod av codec.",
+    "proposal": "Kodar ett Unicode-objekt med MBCS och returnerar resultatet som ett Python-objekt av typen bytes. Felhanteringen är ”strict”. Returnera ``NULL`` om kodaren genererade ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:8a5a20ebf362a6b0a13f69b004c17f95:l:sv",
+    "source": "Encode the Unicode object using the specified code page and return a Python bytes object.  Return ``NULL`` if an exception was raised by the codec. Use :c:macro:`!CP_ACP` code page to get the MBCS encoder.",
+    "previous": "Kodar Unicode-objektet med hjälp av den angivna kodsidan och returnerar ett Python bytes-objekt.  Returnera ``NULL`` om ett undantag uppstod av codec. Använd kodsidan :c:macro:`!CP_ACP` för att hämta MBCS-kodaren.",
+    "proposal": "Kodar Unicode-objektet med hjälp av den angivna kodsidan och returnerar ett Python bytes-objekt.  Returnera ``NULL`` om kodaren genererade ett undantag. Använd kodsidan :c:macro:`!CP_ACP` för att hämta MBCS-kodaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:0844ede781e0816aae68704ba827b21f:l:sv",
+    "source": "Methods and Slot Functions",
+    "previous": "Metoder och slotfunktioner",
+    "proposal": "Metoder och platsfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:64aef2dd7b95e30d399ca7b9d092e3c3:l:sv",
+    "source": "The following APIs are capable of handling Unicode objects and strings on input (we refer to them as strings in the descriptions) and return Unicode objects or integers as appropriate.",
+    "previous": "Följande API:er kan hantera Unicode-objekt och strängar som indata (vi refererar till dem som strängar i beskrivningarna) och returnera Unicode-objekt eller heltal på lämpligt sätt.",
+    "proposal": "Följande API:er kan hantera Unicode-objekt och strängar som indata (vi refererar till dem som strängar i beskrivningarna) och returnera Unicode-objekt eller heltal på lämpligt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:33964d0998a7173d58c61e2cf16f8f8f:l:sv",
+    "source": "They all return ``NULL`` or ``-1`` if an exception occurs.",
+    "previous": "De returnerar alla ``NULL`` eller ``-1`` om ett undantag inträffar.",
+    "proposal": "De returnerar alla ``NULL`` eller ``-1`` om ett undantag inträffar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--unicode:s:29fe3ddc95570c4dd3f9b3668e136fb4:l:sv",
+    "source": "Concat two strings giving a new Unicode string.",
+    "previous": "Concat två strängar som ger en ny Unicode-sträng.",
+    "proposal": "Sammanfogar två strängar till en ny Unicode-sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
