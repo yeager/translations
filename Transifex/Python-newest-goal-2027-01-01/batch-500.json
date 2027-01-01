@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:fdcb39ba7bf466de3bbbf00ae9da64f7:l:sv",
+    "source": "If for some reason you *don't* want these messages printed in the absence of any logging configuration, you can attach a do-nothing handler to the top-level logger for your library. This avoids the message being printed, since a handler will always be found for the library's events: it just doesn't produce any output. If the library user configures logging for application use, presumably that configuration will add some handlers, and if levels are suitably configured then logging calls made in library code will send output to those handlers, as normal.",
+    "previous": "Om du av någon anledning *inte* vill att dessa meddelanden ska skrivas ut utan någon loggningskonfiguration kan du koppla en \"do-nothing\"-hanterare till toppnivåloggaren för ditt bibliotek. Detta gör att meddelandet inte skrivs ut, eftersom en hanterare alltid kommer att hittas för bibliotekets händelser: den producerar bara inte någon utdata. Om biblioteksanvändaren konfigurerar loggning för applikationsanvändning kommer förmodligen den konfigurationen att lägga till några hanterare, och om nivåerna är lämpligt konfigurerade kommer loggningsanrop som görs i bibliotekskoden att skicka utdata till dessa hanterare, som vanligt.",
+    "proposal": "Om du av någon anledning *inte* vill att dessa meddelanden ska skrivas ut utan någon loggningskonfiguration kan du koppla en \"do-nothing\"-hanterare till toppnivåloggaren för ditt bibliotek. Detta gör att meddelandet inte skrivs ut, eftersom en hanterare alltid kommer att hittas för bibliotekets händelser: den producerar bara inte någon utdata. Om biblioteksanvändaren konfigurerar loggning för applikationsanvändning kommer förmodligen den konfigurationen att lägga till några hanterare, och om nivåerna är lämpligt konfigurerade kommer loggningsanrop som görs i bibliotekskoden att skicka utdata till dessa hanterare, som vanligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4ad50e174b7f326ccd3bea4bf4959c5b:l:sv",
+    "source": "A do-nothing handler is included in the logging package: :class:`~logging.NullHandler` (since Python 3.1). An instance of this handler could be added to the top-level logger of the logging namespace used by the library (*if* you want to prevent your library's logged events being output to ``sys.stderr`` in the absence of logging configuration). If all logging by a library *foo* is done using loggers with names matching 'foo.x', 'foo.x.y', etc. then the code::",
+    "previous": "En hanterare som inte gör något ingår i loggningspaketet: :class:`~logging.NullHandler` (sedan Python 3.1). En instans av denna hanterare kan läggas till i toppnivåloggaren i det loggningsnamnrum som används av biblioteket (*om* du vill förhindra att bibliotekets loggade händelser matas ut till ``sys.stderr`` i avsaknad av loggningskonfiguration). Om all loggning av ett bibliotek *foo* görs med hjälp av loggar med namn som matchar 'foo.x', 'foo.x.y', etc. så är koden::",
+    "proposal": "En hanterare som inte gör något ingår i loggningspaketet: :class:`~logging.NullHandler` (sedan Python 3.1). En instans av denna hanterare kan läggas till i toppnivåloggaren i det loggningsnamnrum som används av biblioteket (*om* du vill förhindra att bibliotekets loggade händelser matas ut till ``sys.stderr`` i avsaknad av loggningskonfiguration). Om all loggning av ett bibliotek *foo* görs med hjälp av loggar med namn som matchar 'foo.x', 'foo.x.y', etc. så är koden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b401a296d347ddf4b02aa4c0b25b9be9:l:sv",
+    "source": "should have the desired effect. If an organisation produces a number of libraries, then the logger name specified can be 'orgname.foo' rather than just 'foo'.",
+    "previous": "bör ha önskad effekt. Om en organisation producerar ett antal bibliotek kan det angivna loggernamnet vara \"orgname.foo\" i stället för bara \"foo\".",
+    "proposal": "bör ha önskad effekt. Om en organisation producerar ett antal bibliotek kan det angivna loggernamnet vara \"orgname.foo\" i stället för bara \"foo\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:8898381652e0daf45bead2109b521e9d:l:sv",
+    "source": "It is strongly advised that you *do not log to the root logger* in your library. Instead, use a logger with a unique and easily identifiable name, such as the ``__name__`` for your library's top-level package or module. Logging to the root logger will make it difficult or impossible for the application developer to configure the logging verbosity or handlers of your library as they wish.",
+    "previous": "Det rekommenderas starkt att du *inte loggar till rotloggaren* i ditt bibliotek. Använd i stället en logger med ett unikt och lätt identifierbart namn, t.ex. ``__name__`` för bibliotekets paket eller modul på högsta nivån. Om du loggar till rotloggaren blir det svårt eller omöjligt för programutvecklaren att konfigurera loggningens ordalydelse eller hanterare i ditt bibliotek som de vill.",
+    "proposal": "Det rekommenderas starkt att du *inte loggar till rotloggaren* i ditt bibliotek. Använd i stället en logger med ett unikt och lätt identifierbart namn, t.ex. ``__name__`` för bibliotekets paket eller modul på högsta nivån. Om du loggar till rotloggaren blir det svårt eller omöjligt för programutvecklaren att konfigurera loggningens ordalydelse eller hanterare i ditt bibliotek som de vill.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:2b8afc215534e5eb3ead2aa48d800323:l:sv",
+    "source": "It is strongly advised that you *do not add any handlers other than* :class:`~logging.NullHandler` *to your library's loggers*. This is because the configuration of handlers is the prerogative of the application developer who uses your library. The application developer knows their target audience and what handlers are most appropriate for their application: if you add handlers 'under the hood', you might well interfere with their ability to carry out unit tests and deliver logs which suit their requirements.",
+    "previous": "Det rekommenderas starkt att du *inte lägger till några andra hanterare än* :class:`~logging.NullHandler` *till ditt biblioteks loggrar*. Detta beror på att konfigurationen av hanterare är förbehållen den programutvecklare som använder ditt bibliotek. Applikationsutvecklaren känner sin målgrupp och vet vilka hanterare som är lämpligast för deras applikation: om du lägger till hanterare \"under huven\" kan du mycket väl störa deras förmåga att utföra enhetstester och leverera loggar som uppfyller deras krav.",
+    "proposal": "Det rekommenderas starkt att du *inte lägger till några andra hanterare än* :class:`~logging.NullHandler` *till ditt biblioteks loggrar*. Detta beror på att konfigurationen av hanterare är förbehållen den programutvecklare som använder ditt bibliotek. Applikationsutvecklaren känner sin målgrupp och vet vilka hanterare som är lämpligast för deras applikation: om du lägger till hanterare \"under huven\" kan du mycket väl störa deras förmåga att utföra enhetstester och leverera loggar som uppfyller deras krav.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:fb80666a71287e8351c0ca71f599cf09:l:sv",
+    "source": "Logging Levels",
+    "previous": "Loggningsnivåer",
+    "proposal": "Loggningsnivåer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bccb9994cd332f353a366bedae8e3fd6:l:sv",
+    "source": "The numeric values of logging levels are given in the following table. These are primarily of interest if you want to define your own levels, and need them to have specific values relative to the predefined levels. If you define a level with the same numeric value, it overwrites the predefined value; the predefined name is lost.",
+    "previous": "De numeriska värdena för loggningsnivåerna anges i följande tabell. Dessa är främst intressanta om du vill definiera dina egna nivåer och vill att de ska ha specifika värden i förhållande till de fördefinierade nivåerna. Om du definierar en nivå med samma numeriska värde, skriver den över det fördefinierade värdet; det fördefinierade namnet försvinner.",
+    "proposal": "De numeriska värdena för loggningsnivåerna anges i följande tabell. Dessa är främst intressanta om du vill definiera dina egna nivåer och vill att de ska ha specifika värden i förhållande till de fördefinierade nivåerna. Om du definierar en nivå med samma numeriska värde, skriver den över det fördefinierade värdet; det fördefinierade namnet försvinner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:783f69500069b0cb99e1f5d7c375dd12:l:sv",
+    "source": "Numeric value",
+    "previous": "Numeriskt värde",
+    "proposal": "Numeriskt värde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6313ebfbd66c8ecf6dc20ebd0d8b32f5:l:sv",
+    "source": "Levels can also be associated with loggers, being set either by the developer or through loading a saved logging configuration. When a logging method is called on a logger, the logger compares its own level with the level associated with the method call. If the logger's level is higher than the method call's, no logging message is actually generated. This is the basic mechanism controlling the verbosity of logging output.",
+    "previous": "Nivåer kan också kopplas till loggrar, antingen genom att de ställs in av utvecklaren eller genom att en sparad loggningskonfiguration laddas. När en loggmetod anropas på en logger jämför loggern sin egen nivå med den nivå som är associerad med metodanropet. Om loggarens nivå är högre än metodanropets genereras inget loggmeddelande. Detta är den grundläggande mekanismen för att kontrollera loggutmatningens ordrikedom.",
+    "proposal": "Nivåer kan också kopplas till loggrar, antingen genom att de ställs in av utvecklaren eller genom att en sparad loggningskonfiguration laddas. När en loggmetod anropas på en logger jämför loggern sin egen nivå med den nivå som är associerad med metodanropet. Om loggarens nivå är högre än metodanropets genereras inget loggmeddelande. Detta är den grundläggande mekanismen för att kontrollera loggutmatningens ordrikedom.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d435e3a60e5474c36cf8d4069b2e51df:l:sv",
+    "source": "Logging messages are encoded as instances of the :class:`~logging.LogRecord` class. When a logger decides to actually log an event, a :class:`~logging.LogRecord` instance is created from the logging message.",
+    "previous": "Loggningsmeddelanden kodas som instanser av klassen :class:`~logging.LogRecord`. När en logger bestämmer sig för att faktiskt logga en händelse skapas en instans av :class:`~logging.LogRecord` från loggmeddelandet.",
+    "proposal": "Loggmeddelanden kodas som instanser av klassen :class:`~logging.LogRecord`. När en loggare beslutar att faktiskt logga en händelse skapas en instans av :class:`~logging.LogRecord` med information om händelsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:282d5afa17fc9e4af412407aa652a0f8:l:sv",
+    "source": "Logging messages are subjected to a dispatch mechanism through the use of :dfn:`handlers`, which are instances of subclasses of the :class:`Handler` class. Handlers are responsible for ensuring that a logged message (in the form of a :class:`LogRecord`) ends up in a particular location (or set of locations) which is useful for the target audience for that message (such as end users, support desk staff, system administrators, developers). Handlers are passed :class:`LogRecord` instances intended for particular destinations. Each logger can have zero, one or more handlers associated with it (via the :meth:`~Logger.addHandler` method of :class:`Logger`). In addition to any handlers directly associated with a logger, *all handlers associated with all ancestors of the logger* are called to dispatch the message (unless the *propagate* flag for a logger is set to a false value, at which point the passing to ancestor handlers stops).",
+    "previous": "Loggade meddelanden är föremål för en avsändningsmekanism genom användning av :dfn:`handlers`, som är instanser av underklasser av :class:`Handler`-klassen. Hanterare ansvarar för att ett loggat meddelande (i form av en :class:`LogRecord`) hamnar på en viss plats (eller en uppsättning platser) som är användbar för målgruppen för meddelandet (t.ex. slutanvändare, supportpersonal, systemadministratörer, utvecklare). Hanterare får :class:`LogRecord`-instanser som är avsedda för särskilda destinationer. Varje logger kan ha noll, en eller flera handläggare associerade med sig (via metoden :meth:`~Logger.addHandler` i :class:`Logger`). Förutom alla handläggare som är direkt associerade med en logger, anropas *alla handläggare som är associerade med alla förfäder till loggern* för att skicka meddelandet (såvida inte flaggan *propagate* för en logger är satt till ett falskt värde, då slutar överföringen till förfädernas handläggare).",
+    "proposal": "Loggade meddelanden är föremål för en avsändningsmekanism genom användning av :dfn:`handlers`, som är instanser av underklasser av :class:`Handler`-klassen. Hanterare ansvarar för att ett loggat meddelande (i form av en :class:`LogRecord`) hamnar på en viss plats (eller en uppsättning platser) som är användbar för målgruppen för meddelandet (t.ex. slutanvändare, supportpersonal, systemadministratörer, utvecklare). Hanterare får :class:`LogRecord`-instanser som är avsedda för särskilda destinationer. Varje logger kan ha noll, en eller flera hanterare associerade med sig (via metoden :meth:`~Logger.addHandler` i :class:`Logger`). Förutom alla hanterare som är direkt associerade med en logger, anropas *alla hanterare som är associerade med alla förfäder till loggern* för att skicka meddelandet (såvida inte flaggan *propagate* för en logger är satt till ett falskt värde, då slutar överföringen till förfädernas hanterare).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:0a4f1e47f36dbb0c29598ffa08a66efb:l:sv",
+    "source": "Just as for loggers, handlers can have levels associated with them. A handler's level acts as a filter in the same way as a logger's level does. If a handler decides to actually dispatch an event, the :meth:`~Handler.emit` method is used to send the message to its destination. Most user-defined subclasses of :class:`Handler` will need to override this :meth:`~Handler.emit`.",
+    "previous": "Precis som för loggar kan hanterare ha nivåer associerade med sig. En hanterares nivå fungerar som ett filter på samma sätt som en loggares nivå gör. Om en hanterare bestämmer sig för att faktiskt skicka en händelse används metoden :meth:`~Handler.emit` för att skicka meddelandet till dess destination. De flesta användardefinierade subklasser av :class:`Handler` kommer att behöva åsidosätta denna :meth:`~Handler.emit`.",
+    "proposal": "Precis som för loggar kan hanterare ha nivåer associerade med sig. En hanterares nivå fungerar som ett filter på samma sätt som en loggares nivå gör. Om en hanterare bestämmer sig för att faktiskt skicka en händelse används metoden :meth:`~Handler.emit` för att skicka meddelandet till dess destination. De flesta användardefinierade subklasser av :class:`Handler` kommer att behöva åsidosätta denna :meth:`~Handler.emit`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:5fdac99fe88e01f72aeaa0a885586f0f:l:sv",
+    "source": "Custom Levels",
+    "previous": "Anpassade nivåer",
+    "proposal": "Anpassade nivåer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6247ec658a5a24a75a1205256c069922:l:sv",
+    "source": "Defining your own levels is possible, but should not be necessary, as the existing levels have been chosen on the basis of practical experience. However, if you are convinced that you need custom levels, great care should be exercised when doing this, and it is possibly *a very bad idea to define custom levels if you are developing a library*. That's because if multiple library authors all define their own custom levels, there is a chance that the logging output from such multiple libraries used together will be difficult for the using developer to control and/or interpret, because a given numeric value might mean different things for different libraries.",
+    "previous": "Det är möjligt att definiera egna nivåer, men det bör inte vara nödvändigt, eftersom de befintliga nivåerna har valts utifrån praktisk erfarenhet. Om du är övertygad om att du behöver egna nivåer bör du dock vara mycket försiktig när du gör detta, och det är möjligen *en mycket dålig idé att definiera egna nivåer om du utvecklar ett bibliotek*. Om flera biblioteksförfattare definierar sina egna anpassade nivåer finns det nämligen en risk att loggningsutdata från flera bibliotek som används tillsammans blir svåra att kontrollera och/eller tolka för den utvecklare som använder dem, eftersom ett visst numeriskt värde kan betyda olika saker för olika bibliotek.",
+    "proposal": "Det är möjligt att definiera egna nivåer, men det bör inte vara nödvändigt, eftersom de befintliga nivåerna har valts utifrån praktisk erfarenhet. Om du är övertygad om att du behöver egna nivåer bör du dock vara mycket försiktig när du gör detta, och det är möjligen *en mycket dålig idé att definiera egna nivåer om du utvecklar ett bibliotek*. Om flera biblioteksförfattare definierar sina egna anpassade nivåer finns det nämligen en risk att loggningsutdata från flera bibliotek som används tillsammans blir svåra att kontrollera och/eller tolka för den utvecklare som använder dem, eftersom ett visst numeriskt värde kan betyda olika saker för olika bibliotek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bce79f03f27e5057b52abaff5add1c80:l:sv",
+    "source": "Useful Handlers",
+    "previous": "Användbara handläggare",
+    "proposal": "Användbara hanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4883cb7ed86ec6501e5e11b2c9dce12d:l:sv",
+    "source": "In addition to the base :class:`Handler` class, many useful subclasses are provided:",
+    "previous": "Förutom basklassen :class:`Handler` finns många användbara underklasser:",
+    "proposal": "Förutom basklassen :class:`Handler` finns många användbara underklasser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:aa7b68b53f9fc23a1c17d56a7fca565d:l:sv",
+    "source": ":class:`StreamHandler` instances send messages to streams (file-like objects).",
+    "previous": ":class:`StreamHandler`-instanser skickar meddelanden till strömmar (filliknande objekt).",
+    "proposal": ":class:`StreamHandler`-instanser skickar meddelanden till strömmar (filliknande objekt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:88c5b9768fd53ecec192638ba4f18d5f:l:sv",
+    "source": ":class:`FileHandler` instances send messages to disk files.",
+    "previous": ":class:`FileHandler`-instanser skickar meddelanden till diskfiler.",
+    "proposal": ":class:`FileHandler`-instanser skickar meddelanden till diskfiler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d248d62758b0e99e1705f155ca881408:l:sv",
+    "source": ":class:`~handlers.BaseRotatingHandler` is the base class for handlers that rotate log files at a certain point. It is not meant to be  instantiated directly. Instead, use :class:`~handlers.RotatingFileHandler` or :class:`~handlers.TimedRotatingFileHandler`.",
+    "previous": ":class:`~handlers.BaseRotatingHandler` är basklassen för handlers som roterar loggfiler vid en viss punkt. Det är inte meningen att den ska instansieras direkt. Använd istället :class:`~handlers.RotatingFileHandler` eller :class:`~handlers.TimedRotatingFileHandler`.",
+    "proposal": ":class:`~handlers.BaseRotatingHandler` är basklassen för handlers som roterar loggfiler vid en viss punkt. Det är inte meningen att den ska instansieras direkt. Använd istället :class:`~handlers.RotatingFileHandler` eller :class:`~handlers.TimedRotatingFileHandler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c795b211b1352caa25c2c707ec388076:l:sv",
+    "source": ":class:`~handlers.RotatingFileHandler` instances send messages to disk files, with support for maximum log file sizes and log file rotation.",
+    "previous": ":class:`~handlers.RotatingFileHandler`-instanser skickar meddelanden till diskfiler, med stöd för maximal loggfilsstorlek och rotation av loggfiler.",
+    "proposal": ":class:`~handlers.RotatingFileHandler`-instanser skickar meddelanden till diskfiler, med stöd för maximal loggfilsstorlek och rotation av loggfiler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4771a209954fca76506865b4a329d7de:l:sv",
+    "source": ":class:`~handlers.TimedRotatingFileHandler` instances send messages to disk files, rotating the log file at certain timed intervals.",
+    "previous": ":class:`~handlers.TimedRotatingFileHandler`-instanser skickar meddelanden till diskfiler och roterar loggfilen med vissa tidsintervaller.",
+    "proposal": ":class:`~handlers.TimedRotatingFileHandler`-instanser skickar meddelanden till diskfiler och roterar loggfilen med vissa tidsintervaller.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:805953582d3c2ec25dd05b4600ff3047:l:sv",
+    "source": ":class:`~handlers.SocketHandler` instances send messages to TCP/IP sockets. Since 3.4, Unix domain sockets are also supported.",
+    "previous": ":class:`~handlers.SocketHandler`-instanser skickar meddelanden till TCP/IP-socklar. Sedan 3.4 stöds även Unix domain sockets.",
+    "proposal": ":class:`~handlers.SocketHandler`-instanser skickar meddelanden till TCP/IP-socklar. Sedan 3.4 stöds även Unix domain sockets.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:2393b4996165a4c87f103ff95b9dd977:l:sv",
+    "source": ":class:`~handlers.DatagramHandler` instances send messages to UDP sockets. Since 3.4, Unix domain sockets are also supported.",
+    "previous": ":class:`~handlers.DatagramHandler`-instanser skickar meddelanden till UDP-sockets. Sedan 3.4 stöds även Unix domain sockets.",
+    "proposal": ":class:`~handlers.DatagramHandler`-instanser skickar meddelanden till UDP-sockets. Sedan 3.4 stöds även Unix domain sockets.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4f765f0c1f7ebb3833e9908e75106985:l:sv",
+    "source": ":class:`~handlers.SMTPHandler` instances send messages to a designated email address.",
+    "previous": ":class:`~handlers.SMTPHandler` instanser skickar meddelanden till en angiven e-postadress.",
+    "proposal": ":class:`~handlers.SMTPHandler` instanser skickar meddelanden till en angiven e-postadress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d44dd4c8938fd5cff21df6fdb2423938:l:sv",
+    "source": ":class:`~handlers.SysLogHandler` instances send messages to a Unix syslog daemon, possibly on a remote machine.",
+    "previous": ":class:`~handlers.SysLogHandler`-instanser skickar meddelanden till en Unix syslog-daemon, eventuellt på en fjärrmaskin.",
+    "proposal": ":class:`~handlers.SysLogHandler`-instanser skickar meddelanden till en Unix syslog-daemon, eventuellt på en fjärrmaskin.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bae2ce55534af89a8d6fd340b985ee03:l:sv",
+    "source": ":class:`~handlers.NTEventLogHandler` instances send messages to a Windows NT/2000/XP event log.",
+    "previous": ":class:`~handlers.NTEventLogHandler`-instanser skickar meddelanden till en händelselogg i Windows NT/2000/XP.",
+    "proposal": ":class:`~handlers.NTEventLogHandler`-instanser skickar meddelanden till en händelselogg i Windows NT/2000/XP.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:e531a1a29dc41ca3ce756742df42b15a:l:sv",
+    "source": ":class:`~handlers.MemoryHandler` instances send messages to a buffer in memory, which is flushed whenever specific criteria are met.",
+    "previous": ":class:`~handlers.MemoryHandler`-instanser skickar meddelanden till en buffert i minnet, som rensas när specifika kriterier uppfylls.",
+    "proposal": ":class:`~handlers.MemoryHandler`-instanser skickar meddelanden till en buffert i minnet, som rensas när specifika kriterier uppfylls.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:1bd75aa3122cf5285b9bda81c4e59305:l:sv",
+    "source": ":class:`~handlers.HTTPHandler` instances send messages to an HTTP server using either ``GET`` or ``POST`` semantics.",
+    "previous": ":class:`~handlers.HTTPHandler` instanser skickar meddelanden till en HTTP-server med antingen ``GET`` eller ``POST`` semantik.",
+    "proposal": ":class:`~handlers.HTTPHandler` instanser skickar meddelanden till en HTTP-server med antingen ``GET`` eller ``POST`` semantik.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b690f791c0a15f2f5e901311e52fd38c:l:sv",
+    "source": ":class:`~handlers.WatchedFileHandler` instances watch the file they are logging to. If the file changes, it is closed and reopened using the file name. This handler is only useful on Unix-like systems; Windows does not support the underlying mechanism used.",
+    "previous": ":class:`~handlers.WatchedFileHandler`-instanser övervakar den fil de loggar till. Om filen ändras stängs den och öppnas igen med hjälp av filnamnet. Denna hanterare är endast användbar på Unix-liknande system; Windows stöder inte den underliggande mekanism som används.",
+    "proposal": ":class:`~handlers.WatchedFileHandler`-instanser övervakar den fil de loggar till. Om filen ändras stängs den och öppnas igen med hjälp av filnamnet. Denna hanterare är endast användbar på Unix-liknande system; Windows stöder inte den underliggande mekanism som används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9d6f9f002d97aa43378e10aa5e906235:l:sv",
+    "source": ":class:`~handlers.QueueHandler` instances send messages to a queue, such as those implemented in the :mod:`queue` or :mod:`multiprocessing` modules.",
+    "previous": ":class:`~handlers.QueueHandler`-instanser skickar meddelanden till en kö, t.ex. de som implementeras i modulerna :mod:`queue` eller :mod:`multiprocessing`.",
+    "proposal": ":class:`~handlers.QueueHandler`-instanser skickar meddelanden till en kö, t.ex. de som implementeras i modulerna :mod:`queue` eller :mod:`multiprocessing`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f90bc5acb24caf0c51ab2ed30f06ab62:l:sv",
+    "source": ":class:`NullHandler` instances do nothing with error messages. They are used by library developers who want to use logging, but want to avoid the 'No handlers could be found for logger *XXX*' message which can be displayed if the library user has not configured logging. See :ref:`library-config` for more information.",
+    "previous": ":class:`NullHandler`-instanser gör ingenting med felmeddelanden. De används av biblioteksutvecklare som vill använda loggning, men som vill undvika meddelandet \"No handlers could be found for logger *XXX*\" som kan visas om biblioteksanvändaren inte har konfigurerat loggning. Se :ref:`library-config` för mer information.",
+    "proposal": ":class:`NullHandler`-instanser gör ingenting med felmeddelanden. De används av biblioteksutvecklare som vill använda loggning, men som vill undvika meddelandet \"No handlers could be found for logger *XXX*\" som kan visas om biblioteksanvändaren inte har konfigurerat loggning. Se :ref:`library-config` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f21324218f295618248dad68cb3d9d6c:l:sv",
+    "source": "The :class:`NullHandler` class.",
+    "previous": "Klassen :class:`NullHandler`.",
+    "proposal": "Klassen :class:`NullHandler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6bff2598632d2368eb7557dd778f031e:l:sv",
+    "source": "The :class:`~handlers.QueueHandler` class.",
+    "previous": "Klassen :class:`~handlers.QueueHandler`.",
+    "proposal": "Klassen :class:`~handlers.QueueHandler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a027c60ceda468d647210df0434411eb:l:sv",
+    "source": "The :class:`NullHandler`, :class:`StreamHandler` and :class:`FileHandler` classes are defined in the core logging package. The other handlers are defined in a sub-module, :mod:`logging.handlers`. (There is also another sub-module, :mod:`logging.config`, for configuration functionality.)",
+    "previous": "Klasserna :class:`NullHandler`, :class:`StreamHandler` och :class:`FileHandler` definieras i kärnpaketet för loggning. De andra hanterarna definieras i en undermodul, :mod:`logging.handlers`. (Det finns också en annan undermodul, :mod:`logging.config`, för konfigurationsfunktioner)",
+    "proposal": "Klasserna :class:`NullHandler`, :class:`StreamHandler` och :class:`FileHandler` definieras i kärnpaketet för loggning. De andra hanterarna definieras i en undermodul, :mod:`logging.handlers`. (Det finns också en annan undermodul, :mod:`logging.config`, för konfigurationsfunktioner)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b42cc1506cfb4d9db829cbd132ec28d4:l:sv",
+    "source": "Logged messages are formatted for presentation through instances of the :class:`Formatter` class. They are initialized with a format string suitable for use with the % operator and a dictionary.",
+    "previous": "Loggade meddelanden formateras för presentation genom instanser av klassen :class:`Formatter`. De initialiseras med en formatsträng som är lämplig att använda med % operatorn och en ordbok.",
+    "proposal": "Loggade meddelanden formateras för presentation genom instanser av klassen :class:`Formatter`. De initialiseras med en formatsträng som är lämplig att använda med % operatorn och en ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6a3ec58d0257e1ee923ed2309bc92697:l:sv",
+    "source": "When filtering based on logger level and/or handler level is not enough, instances of :class:`Filter` can be added to both :class:`Logger` and :class:`Handler` instances (through their :meth:`~Handler.addFilter` method). Before deciding to process a message further, both loggers and handlers consult all their filters for permission. If any filter returns a false value, the message is not processed further.",
+    "previous": "När filtrering baserad på loggar- och/eller hanterarnivå inte är tillräcklig kan instanser av :class:`Filter` läggas till i både :class:`Logger` och :class:`Handler` (genom deras :meth:`~Handler.addFilter`-metod). Innan de bestämmer sig för att bearbeta ett meddelande vidare, frågar både loggar och handlare alla sina filter om tillstånd. Om något filter returnerar ett falskt värde bearbetas inte meddelandet vidare.",
+    "proposal": "När filtrering baserad på loggar- och/eller hanterarnivå inte är tillräcklig kan instanser av :class:`Filter` läggas till i både :class:`Logger` och :class:`Handler` (genom deras :meth:`~Handler.addFilter`-metod). Innan de bestämmer sig för att bearbeta ett meddelande vidare, frågar både loggar och handlare alla sina filter om tillstånd. Om något filter returnerar ett falskt värde bearbetas inte meddelandet vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:71bc2b2aae0eba7a8666db1be8b4d839:l:sv",
+    "source": "The basic :class:`Filter` functionality allows filtering by specific logger name. If this feature is used, messages sent to the named logger and its children are allowed through the filter, and all others dropped.",
+    "previous": "Den grundläggande :class:`Filter`-funktionen gör det möjligt att filtrera efter ett specifikt loggarnamn. Om den här funktionen används tillåts meddelanden som skickas till den namngivna loggern och dess underordnade loggar att passera genom filtret, medan alla andra meddelanden släpps igenom.",
+    "proposal": "Grundfunktionen i :class:`Filter` gör det möjligt att filtrera efter ett visst loggarnamn. När funktionen används släpps meddelanden till den namngivna loggaren och dess barn igenom filtret, medan alla andra meddelanden släpps.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:da6a1352029958dfc6fde8b0e7f644ce:l:sv",
+    "source": "Exceptions raised during logging",
+    "previous": "Undantag som uppstår under loggning",
+    "proposal": "Undantag som uppstår under loggning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:7d6a5550aac82c034afe3926baaa308e:l:sv",
+    "source": "The logging package is designed to swallow exceptions which occur while logging in production. This is so that errors which occur while handling logging events - such as logging misconfiguration, network or other similar errors - do not cause the application using logging to terminate prematurely.",
+    "previous": "Loggningspaketet är utformat så att det kan hantera undantag som uppstår vid loggning i produktion. Detta för att fel som uppstår vid hanteringen av loggningshändelser - t.ex. felkonfigurering av loggning, nätverksfel eller andra liknande fel - inte ska leda till att programmet som använder loggning avslutas i förtid.",
+    "proposal": "Loggningspaketet är utformat så att det kan hantera undantag som uppstår vid loggning i produktion. Detta för att fel som uppstår vid hanteringen av loggningshändelser - t.ex. felkonfigurering av loggning, nätverksfel eller andra liknande fel - inte ska leda till att programmet som använder loggning avslutas i förtid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:045a049e2bb866c5883e066b2ec4e4ad:l:sv",
+    "source": ":class:`SystemExit` and :class:`KeyboardInterrupt` exceptions are never swallowed. Other exceptions which occur during the :meth:`~Handler.emit` method of a :class:`Handler` subclass are passed to its :meth:`~Handler.handleError` method.",
+    "previous": "undantagen :class:`SystemExit` och :class:`KeyboardInterrupt` sväljs aldrig. Andra undantag som inträffar under :meth:`~Handler.emit`-metoden i en :class:`Handler`-underklass skickas till dess :meth:`~Handler.handleError`-metod.",
+    "proposal": "Undantagen :class:`SystemExit` och :class:`KeyboardInterrupt` fångas aldrig upp. Andra undantag som uppstår under :meth:`~Handler.emit` i en underklass till :class:`Handler` skickas till dess :meth:`~Handler.handleError`-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

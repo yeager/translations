@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:df22189b525c7839e5e488c87f393f31:l:sv",
+    "source": "The default implementation of :meth:`~Handler.handleError` in :class:`Handler` checks to see if a module-level variable, :data:`raiseExceptions`, is set. If set, a traceback is printed to :data:`sys.stderr`. If not set, the exception is swallowed.",
+    "previous": "Standardimplementationen av :meth:`~Handler.handleError` i :class:`Handler` kontrollerar om variabeln på modulnivå, :data:`raiseExceptions`, är inställd. Om den är inställd skrivs en spårning ut till :data:`sys.stderr`. Om variabeln inte är inställd slukas undantaget.",
+    "proposal": "Standardimplementationen av :meth:`~Handler.handleError` i :class:`Handler` kontrollerar om variabeln på modulnivå, :data:`raiseExceptions`, är inställd. Om den är inställd skrivs en spårning ut till :data:`sys.stderr`. Om variabeln inte är inställd slukas undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:0bae82c913a42c3017667a1ae820a472:l:sv",
+    "source": "The default value of :data:`raiseExceptions` is ``True``. This is because during development, you typically want to be notified of any exceptions that occur. It's advised that you set :data:`raiseExceptions` to ``False`` for production usage.",
+    "previous": "Standardvärdet för :data:`raiseExceptions` är ``True``. Detta beror på att du under utveckling vanligtvis vill bli underrättad om eventuella undantag som inträffar. Det rekommenderas att du ställer in :data:`raiseExceptions` till ``False`` för produktionsanvändning.",
+    "proposal": "Standardvärdet för :data:`raiseExceptions` är ``True``. Detta beror på att du under utveckling vanligtvis vill bli underrättad om eventuella undantag som inträffar. Det rekommenderas att du ställer in :data:`raiseExceptions` till ``False`` för produktionsanvändning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:98e03a07164c5a87dd571ed150e5f819:l:sv",
+    "source": "Using arbitrary objects as messages",
+    "previous": "Använda godtyckliga objekt som meddelanden",
+    "proposal": "Använda godtyckliga objekt som meddelanden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f509580ad2b7c9fbaf1bb0782798ff93:l:sv",
+    "source": "Optimization",
+    "previous": "Optimering",
+    "proposal": "Optimering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:69050a0ba02217a17200ab119b77a38c:l:sv",
+    "source": "Formatting of message arguments is deferred until it cannot be avoided. However, computing the arguments passed to the logging method can also be expensive, and you may want to avoid doing it if the logger will just throw away your event. To decide what to do, you can call the :meth:`~Logger.isEnabledFor` method which takes a level argument and returns true if the event would be created by the Logger for that level of call. You can write code like this::",
+    "previous": "Formatering av meddelandeargument skjuts upp tills det inte kan undvikas. Men det kan också vara dyrt att beräkna de argument som skickas till loggarmetoden, och du kanske vill undvika att göra det om loggern bara kommer att kasta bort din händelse. För att bestämma vad du ska göra kan du anropa metoden :meth:`~Logger.isEnabledFor` som tar ett nivåargument och returnerar true om händelsen skulle skapas av Logger för den anropsnivån. Du kan skriva kod så här::",
+    "proposal": "Formatering av meddelandeargument skjuts upp tills det inte kan undvikas. Men det kan också vara dyrt att beräkna de argument som skickas till loggarmetoden, och du kanske vill undvika att göra det om loggern bara kommer att kasta bort din händelse. För att bestämma vad du ska göra kan du anropa metoden :meth:`~Logger.isEnabledFor` som tar ett nivåargument och returnerar true om händelsen skulle skapas av Logger för den anropsnivån. Du kan skriva kod så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:75afce392ecb96804e0a94f125c5ce5c:l:sv",
+    "source": "if logger.isEnabledFor(logging.DEBUG):\n    logger.debug('Message with %s, %s', expensive_func1(),\n                                        expensive_func2())",
+    "previous": "if logger.isEnabledFor(logging.DEBUG):\n    logger.debug('Meddelande med %s, %s', expensive_func1(),\n                                        expensive_func2())",
+    "proposal": "if logger.isEnabledFor(logging.DEBUG):\n    logger.debug('Message with %s, %s', expensive_func1(),\n                                        expensive_func2())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b3f3736b18ac0f20b02a25c4f8781611:l:sv",
+    "source": "so that if the logger's threshold is set above ``DEBUG``, the calls to ``expensive_func1`` and ``expensive_func2`` are never made.",
+    "previous": "så att anropen till ``expensive_func1`` och ``expensive_func2`` aldrig görs om loggarens tröskelvärde är högre än ``DEBUG``.",
+    "proposal": "så att anropen till ``expensive_func1`` och ``expensive_func2`` aldrig görs om loggarens tröskelvärde är högre än ``DEBUG``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:85095b106e89a8ae00469960cd670886:l:sv",
+    "source": "In some cases, :meth:`~Logger.isEnabledFor` can itself be more expensive than you'd like (e.g. for deeply nested loggers where an explicit level is only set high up in the logger hierarchy). In such cases (or if you want to avoid calling a method in tight loops), you can cache the result of a call to :meth:`~Logger.isEnabledFor` in a local or instance variable, and use that instead of calling the method each time. Such a cached value would only need to be recomputed when the logging configuration changes dynamically while the application is running (which is not all that common).",
+    "previous": "I vissa fall kan :meth:`~Logger.isEnabledFor` i sig vara dyrare än du vill (t.ex. för djupt nästlade loggrar där en explicit nivå bara sätts högt upp i loggerhierarkin). I sådana fall (eller om du vill undvika att anropa en metod i täta loopar) kan du cacha resultatet av ett anrop till :meth:`~Logger.isEnabledFor` i en lokal variabel eller instansvariabel och använda det istället för att anropa metoden varje gång. Ett sådant cachat värde skulle bara behöva beräknas på nytt när loggningskonfigurationen ändras dynamiskt medan programmet körs (vilket inte är så vanligt).",
+    "proposal": "I vissa fall kan :meth:`~Logger.isEnabledFor` i sig vara dyrare än du vill (t.ex. för djupt nästlade loggrar där en explicit nivå bara sätts högt upp i loggerhierarkin). I sådana fall (eller om du vill undvika att anropa en metod i täta loopar) kan du cacha resultatet av ett anrop till :meth:`~Logger.isEnabledFor` i en lokal variabel eller instansvariabel och använda det istället för att anropa metoden varje gång. Ett sådant cachat värde skulle bara behöva beräknas på nytt när loggningskonfigurationen ändras dynamiskt medan programmet körs (vilket inte är så vanligt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:15564a914854cc5f1916c00f0cc568c4:l:sv",
+    "source": "There are other optimizations which can be made for specific applications which need more precise control over what logging information is collected. Here's a list of things you can do to avoid processing during logging which you don't need:",
+    "previous": "Det finns andra optimeringar som kan göras för specifika applikationer som behöver mer exakt kontroll över vilken loggningsinformation som samlas in. Här är en lista över saker du kan göra för att undvika bearbetning under loggning som du inte behöver:",
+    "proposal": "Det finns andra optimeringar som kan göras för specifika applikationer som behöver mer exakt kontroll över vilken loggningsinformation som samlas in. Här är en lista över saker du kan göra för att undvika bearbetning under loggning som du inte behöver:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bd8e9ead9affe6edd51f033646ed5440:l:sv",
+    "source": "What you don't want to collect",
+    "previous": "Vad du inte vill samla in",
+    "proposal": "Vad du inte vill samla in",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:03af52b61e5daf6ebeba5b618931a2be:l:sv",
+    "source": "How to avoid collecting it",
+    "previous": "Hur man undviker att samla in det",
+    "proposal": "Hur man undviker att samla in det",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:921af0f57b81eba7f6b0cd3afedf4255:l:sv",
+    "source": "Information about where calls were made from.",
+    "previous": "Information om varifrån samtalen gjordes.",
+    "proposal": "Information om varifrån anropen gjordes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:88e1e6dce2888d4dd30a973c2adb2bb4:l:sv",
+    "source": "Set ``logging._srcfile`` to ``None``. This avoids calling :func:`sys._getframe`, which may help to speed up your code in environments like PyPy (which can't speed up code that uses :func:`sys._getframe`).",
+    "previous": "Sätt ``logging._srcfile`` till ``None``. Detta undviker att anropa :func:`sys._getframe`, vilket kan hjälpa till att snabba upp din kod i miljöer som PyPy (som inte kan snabba upp kod som använder :func:`sys._getframe`).",
+    "proposal": "Sätt ``logging._srcfile`` till ``None``. Detta undviker att anropa :func:`sys._getframe`, vilket kan hjälpa till att snabba upp din kod i miljöer som PyPy (som inte kan snabba upp kod som använder :func:`sys._getframe`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:862d27f7bf0def13be88657ddaaf0220:l:sv",
+    "source": "Threading information.",
+    "previous": "Information om gängning.",
+    "proposal": "Trådinformation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:55ed0e8128e0ad0e2ea7acb905a18f4c:l:sv",
+    "source": "Set ``logging.logThreads`` to ``False``.",
+    "previous": "Ställ in ``logging.logThreads`` till ``False``.",
+    "proposal": "Ställ in ``logging.logThreads`` till ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a8035aab1f24f7fcc4a20a671d2a8900:l:sv",
+    "source": "Current process ID (:func:`os.getpid`)",
+    "previous": "ID för aktuell process (:func:`os.getpid`)",
+    "proposal": "ID för aktuell process (:func:`os.getpid`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bd9e0d5c89ef07f0cea7cba60ac697a6:l:sv",
+    "source": "Set ``logging.logProcesses`` to ``False``.",
+    "previous": "Sätt ``logging.logProcesses`` till ``False``.",
+    "proposal": "Sätt ``logging.logProcesses`` till ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:7dc7462991d079808b5a02ef98a702df:l:sv",
+    "source": "Current process name when using ``multiprocessing`` to manage multiple processes.",
+    "previous": "Aktuellt processnamn när ``multiprocessing`` används för att hantera flera processer.",
+    "proposal": "Aktuellt processnamn när ``multiprocessing`` används för att hantera flera processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:edd8c4c0335dd459ce6b75016717e080:l:sv",
+    "source": "Set ``logging.logMultiprocessing`` to ``False``.",
+    "previous": "Sätt ``logging.logMultiprocessing`` till ``False``.",
+    "proposal": "Sätt ``logging.logMultiprocessing`` till ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4eef6e6aef100ee65b0b9054aac45530:l:sv",
+    "source": "Current :class:`asyncio.Task` name when using ``asyncio``.",
+    "previous": "Nuvarande :class:`asyncio.Task` namn när man använder ``asyncio``.",
+    "proposal": "Namnet på aktuell :class:`asyncio.Task` när du använder ``asyncio``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:de0fb55de6a32c818564971caff9f2f7:l:sv",
+    "source": "Set ``logging.logAsyncioTasks`` to ``False``.",
+    "previous": "Ställ in ``logging.logAsyncioTasks`` till ``False``.",
+    "proposal": "Ställ in ``logging.logAsyncioTasks`` till ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:32b148c0046613263c23122d36657213:l:sv",
+    "source": "Also note that the core logging module only includes the basic handlers. If you don't import :mod:`logging.handlers` and :mod:`logging.config`, they won't take up any memory.",
+    "previous": "Observera också att kärnmodulen för loggning bara innehåller de grundläggande hanterarna. Om du inte importerar :mod:`logging.handlers` och :mod:`logging.config` kommer de inte att ta upp något minne.",
+    "proposal": "Observera också att kärnmodulen för loggning bara innehåller de grundläggande hanterarna. Om du inte importerar :mod:`logging.handlers` och :mod:`logging.config` kommer de inte att ta upp något minne.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:032e3f67b75f080dffdf8641e6ce9d3f:l:sv",
+    "source": "Other resources",
+    "previous": "Övriga resurser",
+    "proposal": "Övriga resurser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:df5a17834798b4027c89ac882ad9efe2:l:sv",
+    "source": "Module :mod:`logging`",
+    "previous": "Modul :mod:`logging`",
+    "proposal": "Modul :mod:`logging`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:620c53123df4c56fd688d8f777a60be9:l:sv",
+    "source": "API reference for the logging module.",
+    "previous": "API-referens för loggningsmodulen.",
+    "proposal": "API-referens för loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b6b9303a5c8efc4322c1fc473d8ac069:l:sv",
+    "source": "Module :mod:`logging.config`",
+    "previous": "Modul :mod:`logging.config`",
+    "proposal": "Modul :mod:`logging.config`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4eeafc571298cd0e6d1105828a9df7c4:l:sv",
+    "source": "Configuration API for the logging module.",
+    "previous": "Konfigurations-API för loggningsmodulen.",
+    "proposal": "Konfigurations-API för loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d6ec6aa97f0af555a22296bc737ec8be:l:sv",
+    "source": "Module :mod:`logging.handlers`",
+    "previous": "Modul :mod:`logging.handlers`",
+    "proposal": "Modul :mod:`logging.handlers`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6f9bf9ef409bdcb40716c2d5302f8ce3:l:sv",
+    "source": "Useful handlers included with the logging module.",
+    "previous": "Användbara hanterare som ingår i loggningsmodulen.",
+    "proposal": "Användbara hanterare som ingår i loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:1092267e32a2b4d6ca3e94abb52a2d5c:l:sv",
+    "source": ":ref:`A logging cookbook <logging-cookbook>`",
+    "previous": ":ref:`En kokbok om loggning <logging-cookbook>`",
+    "proposal": ":ref:`En kokbok om loggning <logging-cookbook>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:4c54badd7b7eda06e6586aac0e6e3606:l:sv",
+    "source": "This is a historical document, provided as an appendix to the official documentation. The Method Resolution Order discussed here was *introduced* in Python 2.3, but it is still used in later versions -- including Python 3.",
+    "previous": "Detta är ett historiskt dokument, som tillhandahålls som en bilaga till den officiella dokumentationen. Method Resolution Order som diskuteras här *introducerades* i Python 2.3, men den används fortfarande i senare versioner - inklusive Python 3.",
+    "proposal": "Detta historiska dokument ingår som bilaga till den officiella dokumentationen. Den metodupplösningsordning som beskrivs här *infördes* i Python 2.3 och används fortfarande i senare versioner, däribland Python 3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:ffc34bbb4b86366fe0a8119928f4d917:l:sv",
+    "source": "Abstract",
+    "previous": "Abstrakt",
+    "proposal": "Abstrakt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:d4a9a77c57c959f387effc81b5937869:l:sv",
+    "source": "*This document is intended for Python programmers who want to understand the C3 Method Resolution Order used in Python 2.3. Although it is not intended for newbies, it is quite pedagogical with many worked out examples.  I am not aware of other publicly available documents with the same scope, therefore it should be useful.*",
+    "previous": "*Detta dokument är avsett för Python-programmerare som vill förstå C3-metoden Resolution Order som används i Python 2.3. Även om det inte är avsett för nybörjare är det ganska pedagogiskt med många utarbetade exempel.  Jag känner inte till andra offentligt tillgängliga dokument med samma omfattning, därför bör det vara användbart.*",
+    "proposal": "*Detta dokument är avsett för Python-programmerare som vill förstå den C3-baserade metodupplösningsordning som används i Python 2.3. Även om det inte riktar sig till nybörjare innehåller det många pedagogiska, genomräknade exempel. Jag känner inte till några andra offentligt tillgängliga dokument med samma inriktning, så det borde vara användbart.*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:840d4a92d3e54e8e55d106a0dc8b4939:l:sv",
+    "source": "Disclaimer:",
+    "previous": "Ansvarsfriskrivning:",
+    "proposal": "Ansvarsfriskrivning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:8f92a5472c8481d200f5a85d52f9560f:l:sv",
+    "source": "*I donate this document to the Python Software Foundation, under the Python 2.3 license.  As usual in these circumstances, I warn the reader that what follows* should *be correct, but I don't give any warranty.  Use it at your own risk and peril!*",
+    "previous": "*Jag donerar detta dokument till Python Software Foundation, under Python 2.3-licensen.  Som vanligt under dessa omständigheter varnar jag läsaren för att det som följer * bör * vara korrekt, men jag ger ingen garanti.  Använd det på egen risk och fara!*",
+    "proposal": "*Jag överlåter detta dokument till Python Software Foundation under Python 2.3-licensen. Som vanligt i sådana sammanhang vill jag varna läsaren för att det som följer* bör *vara korrekt, men jag lämnar ingen garanti. Använd det på egen risk!*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:be52742e72c144714ee6caccea719ba7:l:sv",
+    "source": "Acknowledgments:",
+    "previous": "Erkännande:",
+    "proposal": "Tack:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:f95c8d150213d3c2a0285b05de2074e1:l:sv",
+    "source": "*All the people of the Python mailing list who sent me their support. Paul Foley who pointed out various imprecisions and made me to add the part on local precedence ordering. David Goodger for help with the formatting in reStructuredText. David Mertz for help with the editing. Finally, Guido van Rossum who enthusiastically added this document to the official Python 2.3 home-page.*",
+    "previous": "*Alla personer på Pythons e-postlista som skickade mig sitt stöd. Paul Foley som påpekade olika felaktigheter och fick mig att lägga till delen om lokal prioritetsordning. David Goodger för hjälp med formateringen i reStructuredText. David Mertz för hjälp med redigeringen. Slutligen, Guido van Rossum som entusiastiskt lade till detta dokument på den officiella Python 2.3-webbplatsen.*",
+    "proposal": "*Alla personer på Pythons e-postlista som skickade mig sitt stöd. Paul Foley som påpekade olika felaktigheter och fick mig att lägga till delen om lokal prioritetsordning. David Goodger för hjälp med formateringen i reStructuredText. David Mertz för hjälp med redigeringen. Slutligen, Guido van Rossum som entusiastiskt lade till detta dokument på den officiella Python 2.3-webbplatsen.*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:febf9a105f9ea40171c0f4bb8ece2fb2:l:sv",
+    "source": "The beginning",
+    "previous": "Början",
+    "proposal": "Början",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:15d675dc644c6d42aefb4a5d3d053a4c:l:sv",
+    "source": "*Felix qui potuit rerum cognoscere causas* -- Virgilius",
+    "previous": "*Felix qui potuit rerum cognoscere causas* -- Virgilius",
+    "proposal": "*Felix qui potuit rerum cognoscere causas* -- Virgilius",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:c200df5cc05f566cee1a85d162ec9670:l:sv",
+    "source": "Everything started with a post by Samuele Pedroni to the Python development mailing list [#]_.  In his post, Samuele showed that the Python 2.2 method resolution order is not monotonic and he proposed to replace it with the C3 method resolution order.  Guido agreed with his arguments and therefore now Python 2.3 uses C3.  The C3 method itself has nothing to do with Python, since it was invented by people working on Dylan and it is described in a paper intended for lispers [#]_.  The present paper gives a (hopefully) readable discussion of the C3 algorithm for Pythonistas who want to understand the reasons for the change.",
+    "previous": "Allt började med ett inlägg av Samuele Pedroni till e-postlistan för Python-utveckling [#]_.  I sitt inlägg visade Samuele att Python 2.2-metodens upplösningsordning inte är monoton och han föreslog att den skulle ersättas med C3-metodens upplösningsordning.  Guido höll med om hans argument och därför använder Python 2.3 nu C3.  C3-metoden i sig har inget med Python att göra, eftersom den uppfanns av personer som arbetade med Dylan och beskrivs i ett dokument som är avsett för lispers [#]_.  Den här artikeln ger en (förhoppningsvis) läsbar diskussion av C3-algoritmen för Pythonistas som vill förstå orsakerna till förändringen.",
+    "proposal": "Allt började med ett inlägg av Samuele Pedroni till e-postlistan för Python-utveckling [#]_.  I sitt inlägg visade Samuele att Python 2.2-metodens upplösningsordning inte är monoton och han föreslog att den skulle ersättas med C3-metodens upplösningsordning.  Guido höll med om hans argument och därför använder Python 2.3 nu C3.  C3-metoden i sig har inget med Python att göra, eftersom den uppfanns av personer som arbetade med Dylan och beskrivs i ett dokument som är avsett för lispers [#]_.  Den här artikeln ger en (förhoppningsvis) läsbar diskussion av C3-algoritmen för Pythonistas som vill förstå orsakerna till förändringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

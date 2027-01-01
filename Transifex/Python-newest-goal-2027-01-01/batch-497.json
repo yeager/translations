@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:0689a28b3834026452cb6b97b3ed739e:l:sv",
+    "source": "This example also shows how you can set the logging level which acts as the threshold for tracking. In this case, because we set the threshold to ``DEBUG``, all of the messages were printed.",
+    "previous": "I det här exemplet visas också hur du kan ställa in den loggningsnivå som fungerar som tröskel för spårning. I det här fallet skrevs alla meddelanden ut eftersom vi ställde in tröskeln på ``DEBUG``.",
+    "proposal": "I det här exemplet visas också hur du kan ställa in den loggningsnivå som fungerar som tröskel för spårning. I det här fallet skrevs alla meddelanden ut eftersom vi ställde in tröskeln på ``DEBUG``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:249fa40f2abdc7eaa17814c1e07341f4:l:sv",
+    "source": "If you want to set the logging level from a command-line option such as:",
+    "previous": "Om du vill ställa in loggningsnivån från ett kommandoradsalternativ som t.ex:",
+    "proposal": "Om du vill ställa in loggningsnivån med ett kommandoradsalternativ som till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:faedac0e84309a722670dba4ea74d886:l:sv",
+    "source": "--log=INFO",
+    "previous": "--log=INFO",
+    "proposal": "--log=INFO",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:7c017db3eac7f1359b1c5f495109ba06:l:sv",
+    "source": "and you have the value of the parameter passed for ``--log`` in some variable *loglevel*, you can use::",
+    "previous": "och du har värdet på parametern som skickas för ``--log`` i någon variabel *loglevel*, kan du använda::",
+    "proposal": "och har värdet för parametern ``--log`` i en variabel *loglevel* kan du använda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:2743cc364fa5b9f5051732dbd1ee4103:l:sv",
+    "source": "getattr(logging, loglevel.upper())",
+    "previous": "getattr(logging, loglevel.upper())",
+    "proposal": "getattr(logging, loglevel.upper())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:2e5552957f13fb7a60b006259e15e1e8:l:sv",
+    "source": "to get the value which you'll pass to :func:`basicConfig` via the *level* argument. You may want to error check any user input value, perhaps as in the following example::",
+    "previous": "för att få det värde som du skickar till :func:`basicConfig` via argumentet *level*. Du kanske vill felkontrollera alla värden som användaren matar in, kanske som i följande exempel::",
+    "proposal": "för att få det värde som du skickar till :func:`basicConfig` via argumentet *level*. Du kan också kontrollera värden som användaren matar in, till exempel så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a2fb077aa9e6b2c6ca17a2cf12151385:l:sv",
+    "source": "# assuming loglevel is bound to the string value obtained from the\n# command line argument. Convert to upper case to allow the user to\n# specify --log=DEBUG or --log=debug\nnumeric_level = getattr(logging, loglevel.upper(), None)\nif not isinstance(numeric_level, int):\n    raise ValueError('Invalid log level: %s' % loglevel)\nlogging.basicConfig(level=numeric_level, ...)",
+    "previous": "# loggnivån är bunden till det strängvärde som erhålls från # kommandoradsargumentet\n# argumentet på kommandoraden. Konvertera till versaler för att användaren ska kunna\n# ange --log=DEBUG eller --log=debug\nnumeric_level = getattr(logging, loglevel.upper(), None)\nif not isinstance(numeric_level, int):\n    raise ValueError('Ogiltig loggnivå: %s' % loglevel)\nlogging.basicConfig(nivå=numerisk_nivå, ...)",
+    "proposal": "# assuming loglevel is bound to the string value obtained from the\n# command line argument. Convert to upper case to allow the user to\n# specify --log=DEBUG or --log=debug\nnumeric_level = getattr(logging, loglevel.upper(), None)\nif not isinstance(numeric_level, int):\n    raise ValueError('Invalid log level: %s' % loglevel)\nlogging.basicConfig(level=numeric_level, ...)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9d765f7faadccae03f0705bf996a8beb:l:sv",
+    "source": "The call to :func:`basicConfig` should come *before* any calls to a logger's methods such as :meth:`~Logger.debug`, :meth:`~Logger.info`, etc. Otherwise, that logging event may not be handled in the desired manner.",
+    "previous": "Anropet till :func:`basicConfig` bör komma *före* alla anrop till en loggers metoder såsom :meth:`~Logger.debug`, :meth:`~Logger.info`, etc. Annars kan det hända att loggningshändelsen inte hanteras på önskat sätt.",
+    "proposal": "Anropet till :func:`basicConfig` bör komma *före* alla anrop till en loggers metoder såsom :meth:`~Logger.debug`, :meth:`~Logger.info`, etc. Annars kan det hända att loggningshändelsen inte hanteras på önskat sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c1736426b4e1d1bd38c2436297db2aa5:l:sv",
+    "source": "If you run the above script several times, the messages from successive runs are appended to the file *example.log*. If you want each run to start afresh, not remembering the messages from earlier runs, you can specify the *filemode* argument, by changing the call in the above example to::",
+    "previous": "Om du kör ovanstående skript flera gånger kommer meddelandena från de olika körningarna att läggas till i filen *example.log*. Om du vill att varje körning ska börja om på nytt och inte komma ihåg meddelandena från tidigare körningar kan du ange argumentet *filemode* genom att ändra anropet i exemplet ovan till::",
+    "proposal": "Om du kör ovanstående skript flera gånger kommer meddelandena från de olika körningarna att läggas till i filen *example.log*. Om du vill att varje körning ska börja om på nytt och inte komma ihåg meddelandena från tidigare körningar kan du ange argumentet *filemode* genom att ändra anropet i exemplet ovan till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:34d91a778c9042b4462857e419b30e21:l:sv",
+    "source": "logging.basicConfig(filename='example.log', filemode='w', level=logging.DEBUG)",
+    "previous": "logging.basicConfig(filnamn='exempel.log', filemode='w', nivå=logging.DEBUG)",
+    "proposal": "logging.basicConfig(filename='example.log', filemode='w', level=logging.DEBUG)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:7de771f87b93d5e66e4c9789632564f6:l:sv",
+    "source": "The output will be the same as before, but the log file is no longer appended to, so the messages from earlier runs are lost.",
+    "previous": "Utdata blir samma som tidigare, men loggfilen läggs inte längre till, så meddelanden från tidigare körningar går förlorade.",
+    "proposal": "Utdata blir desamma som tidigare, men inget läggs längre till i loggfilen. Därmed går meddelandena från tidigare körningar förlorade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:eb59bee74a86cb26c2ac2eed759d1659:l:sv",
+    "source": "Logging variable data",
+    "previous": "Loggning av variabeldata",
+    "proposal": "Loggning av variabeldata",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c1e0645806e8de69df02f7aa7a4db54c:l:sv",
+    "source": "To log variable data, use a format string for the event description message and append the variable data as arguments. For example::",
+    "previous": "Om du vill logga variabeldata använder du en formatsträng för händelsebeskrivningsmeddelandet och lägger till variabeldata som argument. Till exempel::",
+    "proposal": "För att logga variabeldata använder du en formatsträng för händelsebeskrivningen och lägger till variabeldata som argument. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:867cca26e420b673935e2fe498de1f16:l:sv",
+    "source": "import logging\nlogging.warning('%s before you %s', 'Look', 'leap!')",
+    "previous": "import loggning\nlogging.warning('%s innan du %s', 'Titta', 'hoppa!')",
+    "proposal": "import logging\nlogging.warning('%s before you %s', 'Look', 'leap!')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a38dd0b9117b5f4db634b166af595c1d:l:sv",
+    "source": "will display:",
+    "previous": "kommer att visas:",
+    "proposal": "kommer att visas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a1adbc8cf635f76597648027edad9aca:l:sv",
+    "source": "WARNING:root:Look before you leap!",
+    "previous": "VARNING:root:Se dig för innan du hoppar!",
+    "proposal": "WARNING:root:Look before you leap!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9bd903e7512ce23cfba6f7ccc7c905a7:l:sv",
+    "source": "As you can see, merging of variable data into the event description message uses the old, %-style of string formatting. This is for backwards compatibility: the logging package pre-dates newer formatting options such as :meth:`str.format` and :class:`string.Template`. These newer formatting options *are* supported, but exploring them is outside the scope of this tutorial: see :ref:`formatting-styles` for more information.",
+    "previous": "Som du kan se används den gamla %-s-typen av strängformatering för att slå samman variabeldata i meddelandet med händelsebeskrivningen. Detta är för bakåtkompatibilitet: loggningspaketet är äldre än nyare formateringsalternativ som :meth:`str.format` och :class:`string.Template`. Dessa nyare formateringsalternativ *stödjs*, men att utforska dem ligger utanför ramen för denna handledning: se :ref:`formatting-styles` för mer information.",
+    "proposal": "Som du ser används den gamla %-formateringen för att infoga variabeldata i händelsebeskrivningen. Det beror på bakåtkompatibilitet. Loggningspaketet är äldre än de nyare formateringsalternativen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:7298f6a58ea22f4602f33aa9bc60eba2:l:sv",
+    "source": "Changing the format of displayed messages",
+    "previous": "Ändra formatet på de meddelanden som visas",
+    "proposal": "Ändra formatet på de meddelanden som visas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:1b9c0f456a3e734364a5ceaafa6a41ec:l:sv",
+    "source": "To change the format which is used to display messages, you need to specify the format you want to use::",
+    "previous": "Om du vill ändra det format som används för att visa meddelanden måste du ange vilket format du vill använda::",
+    "proposal": "Om du vill ändra det format som används för att visa meddelanden måste du ange vilket format du vill använda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:5e1f4a1219f06031de1160b6de8a8290:l:sv",
+    "source": "import logging\nlogging.basicConfig(format='%(levelname)s:%(message)s', level=logging.DEBUG)\nlogging.debug('This message should appear on the console')\nlogging.info('So should this')\nlogging.warning('And this, too')",
+    "previous": "import loggning\nlogging.basicConfig(format='%(levelname)s:%(message)s', level=logging.DEBUG)\nlogging.debug('Det här meddelandet ska visas på konsolen')\nlogging.info('Det här bör också visas')\nlogging.warning('Och det här också')",
+    "proposal": "import logging\nlogging.basicConfig(format='%(levelname)s:%(message)s', level=logging.DEBUG)\nlogging.debug('This message should appear on the console')\nlogging.info('So should this')\nlogging.warning('And this, too')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:e6cc4054e8e71819c5b7d40c9f451764:l:sv",
+    "source": "which would print:",
+    "previous": "som skulle skriva ut:",
+    "proposal": "som skulle skriva ut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c8aab398ca211a145f864e975a71cbeb:l:sv",
+    "source": "DEBUG:This message should appear on the console\nINFO:So should this\nWARNING:And this, too",
+    "previous": "DEBUG:Detta meddelande ska visas på konsolen\nINFO:Det här bör också visas\nWARNING:Och det här också",
+    "proposal": "DEBUG:This message should appear on the console\nINFO:So should this\nWARNING:And this, too",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:af65470fc5d5c8474fd371e91cb25969:l:sv",
+    "source": "Notice that the 'root' which appeared in earlier examples has disappeared. For a full set of things that can appear in format strings, you can refer to the documentation for :ref:`logrecord-attributes`, but for simple usage, you just need the *levelname* (severity), *message* (event description, including variable data) and perhaps to display when the event occurred. This is described in the next section.",
+    "previous": "Lägg märke till att \"root\", som fanns i tidigare exempel, har försvunnit. För en fullständig uppsättning saker som kan visas i formatsträngar kan du hänvisa till dokumentationen för :ref:`logrecord-attributes`, men för enkel användning behöver du bara *levelname* (allvarlighetsgrad), *message* (händelsebeskrivning, inklusive variabeldata) och kanske för att visa när händelsen inträffade. Detta beskrivs i nästa avsnitt.",
+    "proposal": "Lägg märke till att \"root\", som fanns i tidigare exempel, har försvunnit. För en fullständig uppsättning saker som kan visas i formatsträngar kan du hänvisa till dokumentationen för :ref:`logrecord-attributes`, men för enkel användning behöver du bara *levelname* (allvarlighetsgrad), *message* (händelsebeskrivning, inklusive variabeldata) och kanske för att visa när händelsen inträffade. Detta beskrivs i nästa avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a6cfcef57386578e2aa0010c19e4762f:l:sv",
+    "source": "Displaying the date/time in messages",
+    "previous": "Visning av datum/tid i meddelanden",
+    "proposal": "Visning av datum/tid i meddelanden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:7e82287c0804db4c974f45ac6816b62b:l:sv",
+    "source": "To display the date and time of an event, you would place '%(asctime)s' in your format string::",
+    "previous": "Om du vill visa datum och tid för en händelse skriver du '%(asctime)s' i formatsträngen::",
+    "proposal": "Om du vill visa datum och tid för en händelse skriver du '%(asctime)s' i formatsträngen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:84894a440c948e2ea2fbb05ccbdbd867:l:sv",
+    "source": "import logging\nlogging.basicConfig(format='%(asctime)s %(message)s')\nlogging.warning('is when this event was logged.')",
+    "previous": "import loggning\nlogging.basicConfig(format='%(asctime)s %(message)s')\nlogging.warning('är när den här händelsen loggades.')",
+    "proposal": "import logging\nlogging.basicConfig(format='%(asctime)s %(message)s')\nlogging.warning('is when this event was logged.')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a8ba32b641b686a76c65d94735bc719e:l:sv",
+    "source": "which should print something like this:",
+    "previous": "som borde skriva ut något liknande detta:",
+    "proposal": "som borde skriva ut något liknande detta:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:aab90d2ed3346dca6c2652baf807b3ac:l:sv",
+    "source": "2010-12-12 11:41:42,612 is when this event was logged.",
+    "previous": "2010-12-12 11:41:42,612 är när denna händelse loggades.",
+    "proposal": "2010-12-12 11:41:42,612 is when this event was logged.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bd1783f409758f130ae8ef729ca20436:l:sv",
+    "source": "The default format for date/time display (shown above) is like ISO8601 or :rfc:`3339`. If you need more control over the formatting of the date/time, provide a *datefmt* argument to ``basicConfig``, as in this example::",
+    "previous": "Standardformatet för visning av datum/tid (visas ovan) är som ISO8601 eller :rfc:`3339`. Om du behöver mer kontroll över formateringen av datum/tid kan du ange ett *datefmt*-argument till ``basicConfig``, som i det här exemplet::",
+    "proposal": "Standardformatet för visning av datum/tid (visas ovan) är som ISO8601 eller :rfc:`3339`. Om du behöver mer kontroll över formateringen av datum/tid kan du ange ett *datefmt*-argument till ``basicConfig``, som i det här exemplet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:e128acf88d2cf0f4a3469ae2b899e020:l:sv",
+    "source": "import logging\nlogging.basicConfig(format='%(asctime)s %(message)s', datefmt='%m/%d/%Y %I:%M:%S %p')\nlogging.warning('is when this event was logged.')",
+    "previous": "import loggning\nlogging.basicConfig(format='%(asctime)s %(message)s', datefmt='%m/%d/%Y %I:%M:%S %p')\nlogging.warning('är när den här händelsen loggades.')",
+    "proposal": "import logging\nlogging.basicConfig(format='%(asctime)s %(message)s', datefmt='%m/%d/%Y %I:%M:%S %p')\nlogging.warning('is when this event was logged.')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:981a093beefce372ea4bcbdcb255f836:l:sv",
+    "source": "which would display something like this:",
+    "previous": "vilket skulle visa något i stil med detta:",
+    "proposal": "vilket skulle visa något i stil med detta:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:0d90d8eb17d316fff4b399bdd8623a0f:l:sv",
+    "source": "12/12/2010 11:46:36 AM is when this event was logged.",
+    "previous": "12/12/2010 11:46:36 AM är när denna händelse loggades.",
+    "proposal": "12/12/2010 11:46:36 AM is when this event was logged.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:ebb9e20d85c6019eb13824760c89ea99:l:sv",
+    "source": "The format of the *datefmt* argument is the same as supported by :func:`time.strftime`.",
+    "previous": "Formatet för *datefmt*-argumentet är detsamma som stöds av :func:`time.strftime`.",
+    "proposal": "Formatet för *datefmt*-argumentet är detsamma som :func:`time.strftime` stöder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:4f8efeb4256b35270acf4fd6d8c47018:l:sv",
+    "source": "Next Steps",
+    "previous": "Nästa steg",
+    "proposal": "Nästa steg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f3c0f3ffccb9e1d601bff5fcf5c440a5:l:sv",
+    "source": "That concludes the basic tutorial. It should be enough to get you up and running with logging. There's a lot more that the logging package offers, but to get the best out of it, you'll need to invest a little more of your time in reading the following sections. If you're ready for that, grab some of your favourite beverage and carry on.",
+    "previous": "Det avslutar den grundläggande handledningen. Det borde räcka för att du ska komma igång med loggning. Det finns mycket mer som loggningspaketet erbjuder, men för att få ut det bästa av det måste du investera lite mer av din tid i att läsa de följande avsnitten. Om du är redo för det, ta lite av din favoritdryck och fortsätt.",
+    "proposal": "Det avslutar den grundläggande handledningen. Det borde räcka för att du ska komma igång med loggning. Det finns mycket mer som loggningspaketet erbjuder, men för att få ut det bästa av det måste du investera lite mer av din tid i att läsa de följande avsnitten. Om du är redo för det, ta lite av din favoritdryck och fortsätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c58250e85318d362d6af99c9c51866de:l:sv",
+    "source": "If your logging needs are simple, then use the above examples to incorporate logging into your own scripts, and if you run into problems or don't understand something, please post a question in the Help category of the `Python discussion forum <https://discuss.python.org/c/help/7>`_ and you should receive help before too long.",
+    "previous": "Om dina loggningsbehov är enkla kan du använda exemplen ovan för att integrera loggning i dina egna skript, och om du stöter på problem eller inte förstår något kan du ställa en fråga i Help-kategorin i diskussionsforumet `Python <https://discuss.python.org/c/help/7>`_ så får du hjälp inom kort.",
+    "proposal": "Om dina loggningsbehov är enkla kan du använda exemplen ovan för att integrera loggning i dina egna skript, och om du stöter på problem eller inte förstår något kan du ställa en fråga i Help-kategorin i diskussionsforumet `Python <https://discuss.python.org/c/help/7>`_ så får du hjälp inom kort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b4bc8bc357aaac88913a35ea4ae2b32e:l:sv",
+    "source": "Still here? You can carry on reading the next few sections, which provide a slightly more advanced/in-depth tutorial than the basic one above. After that, you can take a look at the :ref:`logging-cookbook`.",
+    "previous": "Är du fortfarande kvar? Du kan fortsätta att läsa de kommande avsnitten, som ger en något mer avancerad/fördjupad handledning än den grundläggande ovan. Efter det kan du ta en titt på :ref:`logging-cookbook`.",
+    "proposal": "Är du fortfarande kvar? Du kan fortsätta att läsa de kommande avsnitten, som ger en något mer avancerad/fördjupad handledning än den grundläggande ovan. Efter det kan du ta en titt på :ref:`logging-cookbook`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:92cc67f27bb334c798c1dcbc8b1cc449:l:sv",
+    "source": "Advanced Logging Tutorial",
+    "previous": "Handledning för avancerad loggning",
+    "proposal": "Handledning för avancerad loggning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:2cf3a486e8c714d6e45a25df47a60479:l:sv",
+    "source": "The logging library takes a modular approach and offers several categories of components: loggers, handlers, filters, and formatters.",
+    "previous": "Loggningsbiblioteket är modulärt uppbyggt och erbjuder flera kategorier av komponenter: loggrar, hanterare, filter och formaterare.",
+    "proposal": "Loggningsbiblioteket är modulärt uppbyggt och erbjuder flera kategorier av komponenter: loggrar, hanterare, filter och formaterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9b979ab2ce2141b7eed00a0d982fa4ae:l:sv",
+    "source": "Loggers expose the interface that application code directly uses.",
+    "previous": "Loggar exponerar det gränssnitt som applikationskoden använder direkt.",
+    "proposal": "Loggar exponerar det gränssnitt som applikationskoden använder direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

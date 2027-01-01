@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:8c5a8098c651974c221e4d47b57a4dc5:l:sv",
+    "source": "Handlers send the log records (created by loggers) to the appropriate destination.",
+    "previous": "Hanterare skickar loggposter (som skapats av loggar) till lämplig destination.",
+    "proposal": "Hanterare skickar loggposter (som skapats av loggar) till lämplig destination.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:1aad2a055eaf791244b125e2f43014ca:l:sv",
+    "source": "Filters provide a finer grained facility for determining which log records to output.",
+    "previous": "Filter ger en mer finfördelad möjlighet att bestämma vilka loggposter som ska matas ut.",
+    "proposal": "Filter ger en mer finfördelad möjlighet att bestämma vilka loggposter som ska matas ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:5c5f90f105a276821783ca27ce2092f4:l:sv",
+    "source": "Formatters specify the layout of log records in the final output.",
+    "previous": "Formatterare specificerar layouten för loggposter i den slutliga utskriften.",
+    "proposal": "Formatterare specificerar layouten för loggposter i den slutliga utskriften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:8550b71d716228c26443a50d8c8ffe2e:l:sv",
+    "source": "Log event information is passed between loggers, handlers, filters and formatters in a :class:`LogRecord` instance.",
+    "previous": "Information om logghändelser skickas mellan loggar, hanterare, filter och formaterare i en :class:`LogRecord`-instans.",
+    "proposal": "Information om logghändelser skickas mellan loggar, hanterare, filter och formaterare i en :class:`LogRecord`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f348f7d9f2870bafd06ebe78b145a676:l:sv",
+    "source": "Logging is performed by calling methods on instances of the :class:`Logger` class (hereafter called :dfn:`loggers`). Each instance has a name, and they are conceptually arranged in a namespace hierarchy using dots (periods) as separators. For example, a logger named 'scan' is the parent of loggers 'scan.text', 'scan.html' and 'scan.pdf'. Logger names can be anything you want, and indicate the area of an application in which a logged message originates.",
+    "previous": "Loggning utförs genom att anropa metoder på instanser av klassen :class:`Logger` (hädanefter kallad :dfn:`loggers`). Varje instans har ett namn, och de är konceptuellt ordnade i en namnrymdshierarki med punkter (punkter) som separatorer. Till exempel är en logger med namnet \"scan\" överordnad loggrarna \"scan.text\", \"scan.html\" och \"scan.pdf\". Loggernamn kan vara vad som helst och anger det område i en applikation där ett loggat meddelande har sitt ursprung.",
+    "proposal": "Loggning utförs genom att anropa metoder på instanser av klassen :class:`Logger` (hädanefter kallad :dfn:`loggers`). Varje instans har ett namn, och de är konceptuellt ordnade i en namnrymdshierarki med punkter (punkter) som separatorer. Till exempel är en logger med namnet \"scan\" överordnad loggrarna \"scan.text\", \"scan.html\" och \"scan.pdf\". Loggernamn kan vara vad som helst och anger det område i en applikation där ett loggat meddelande har sitt ursprung.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:75076bb0d610d4aeb16542c353929b4e:l:sv",
+    "source": "A good convention to use when naming loggers is to use a module-level logger, in each module which uses logging, named as follows::",
+    "previous": "Ett bra sätt att namnge loggar är att använda en logger på modulnivå, i varje modul som använder loggning, som namnges enligt följande::",
+    "proposal": "Ett bra sätt att namnge loggar är att använda en logger på modulnivå, i varje modul som använder loggning, som namnges enligt följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9408118c348c084c205850b74867c69c:l:sv",
+    "source": "logger = logging.getLogger(__name__)",
+    "previous": "logger = loggning.getLogger(__name__)",
+    "proposal": "logger = logging.getLogger(__name__)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:8e46f5aa22dcef19234ce21f30d106dc:l:sv",
+    "source": "This means that logger names track the package/module hierarchy, and it's intuitively obvious where events are logged just from the logger name.",
+    "previous": "Det innebär att loggarnas namn följer paket-/modulhierarkin och att det är intuitivt uppenbart var händelser loggas bara genom loggarnas namn.",
+    "proposal": "Det innebär att loggarnas namn följer paket-/modulhierarkin och att det är intuitivt uppenbart var händelser loggas bara genom loggarnas namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6b03adccb6409c30516e8adf9df0ea50:l:sv",
+    "source": "The root of the hierarchy of loggers is called the root logger. That's the logger used by the functions :func:`debug`, :func:`info`, :func:`warning`, :func:`error` and :func:`critical`, which just call the same-named method of the root logger. The functions and the methods have the same signatures. The root logger's name is printed as 'root' in the logged output.",
+    "previous": "Roten i hierarkin av loggrar kallas root logger. Det är den logger som används av funktionerna :func:`debug`, :func:`info`, :func:`warning`, :func:`error` och :func:`critical`, som bara anropar rotloggerns metod med samma namn. Funktionerna och metoderna har samma signaturer. Rotloggarens namn skrivs ut som 'root' i den loggade utdata.",
+    "proposal": "Roten i hierarkin av loggrar kallas root logger. Det är den logger som används av funktionerna :func:`debug`, :func:`info`, :func:`warning`, :func:`error` och :func:`critical`, som bara anropar rotloggerns metod med samma namn. Funktionerna och metoderna har samma signaturer. Rotloggarens namn skrivs ut som 'root' i den loggade utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:42ae646ea3a96d193f02b8b4781d8ac6:l:sv",
+    "source": "It is, of course, possible to log messages to different destinations. Support is included in the package for writing log messages to files, HTTP GET/POST locations, email via SMTP, generic sockets, queues, or OS-specific logging mechanisms such as syslog or the Windows NT event log. Destinations are served by :dfn:`handler` classes. You can create your own log destination class if you have special requirements not met by any of the built-in handler classes.",
+    "previous": "Det är naturligtvis möjligt att logga meddelanden till olika destinationer. Stöd ingår i paketet för att skriva loggmeddelanden till filer, HTTP GET/POST-platser, e-post via SMTP, generiska socklar, köer eller OS-specifika loggmekanismer som syslog eller Windows NT-händelseloggen. Destinationerna betjänas av :dfn:`handler`-klasser. Du kan skapa en egen klass för loggdestinationer om du har särskilda krav som inte uppfylls av någon av de inbyggda hanterarklasserna.",
+    "proposal": "Det är naturligtvis möjligt att logga meddelanden till olika destinationer. Stöd ingår i paketet för att skriva loggmeddelanden till filer, HTTP GET/POST-platser, e-post via SMTP, generiska socklar, köer eller OS-specifika loggmekanismer som syslog eller Windows NT-händelseloggen. Destinationerna betjänas av :dfn:`handler`-klasser. Du kan skapa en egen klass för loggdestinationer om du har särskilda krav som inte uppfylls av någon av de inbyggda hanterarklasserna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:acec6eddd1b75dbf5cc9d5187eedde33:l:sv",
+    "source": "By default, no destination is set for any logging messages. You can specify a destination (such as console or file) by using :func:`basicConfig` as in the tutorial examples. If you call the functions  :func:`debug`, :func:`info`, :func:`warning`, :func:`error` and :func:`critical`, they will check to see if no destination is set; and if one is not set, they will set a destination of the console (``sys.stderr``) and a default format for the displayed message before delegating to the root logger to do the actual message output.",
+    "previous": "Som standard anges ingen destination för loggade meddelanden. Du kan ange en destination (t.ex. konsol eller fil) genom att använda :func:`basicConfig` som i självstudieexemplen. Om du anropar funktionerna :func:`debug`, :func:`info`, :func:`warning`, :func:`error` och :func:`critical` kommer de att kontrollera om någon destination har angetts; och om ingen destination har angetts kommer de att ange en destination för konsolen (``sys.stderr``) och ett standardformat för det visade meddelandet innan de delegerar till rotloggaren att göra den faktiska utmatningen av meddelandet.",
+    "proposal": "Som standard anges ingen destination för loggade meddelanden. Du kan ange en destination (t.ex. konsol eller fil) genom att använda :func:`basicConfig` som i självstudieexemplen. Om du anropar funktionerna :func:`debug`, :func:`info`, :func:`warning`, :func:`error` och :func:`critical` kommer de att kontrollera om någon destination har angetts; och om ingen destination har angetts kommer de att ange en destination för konsolen (``sys.stderr``) och ett standardformat för det visade meddelandet innan de delegerar till rotloggaren att göra den faktiska utmatningen av meddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:26278e6e054e1e360e61f73aa63cad6b:l:sv",
+    "source": "The default format set by :func:`basicConfig` for messages is:",
+    "previous": "Standardformatet som anges av :func:`basicConfig` för meddelanden är:",
+    "proposal": "Standardformatet som anges av :func:`basicConfig` för meddelanden är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:753127c0777751ec61651c44f00a359a:l:sv",
+    "source": "severity:logger name:message",
+    "previous": "allvarlighetsgrad:loggarens namn:meddelande",
+    "proposal": "allvarlighetsgrad:loggarens namn:meddelande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:6bfc73866a9d5970d9d5b387328bde0e:l:sv",
+    "source": "You can change this by passing a format string to :func:`basicConfig` with the *format* keyword argument. For all options regarding how a format string is constructed, see :ref:`formatter-objects`.",
+    "previous": "Du kan ändra detta genom att skicka en formatsträng till :func:`basicConfig` med nyckelordsargumentet *format*. För alla alternativ för hur en formatsträng konstrueras, se :ref:`formatter-objects`.",
+    "proposal": "Du kan ändra detta genom att skicka en formatsträng till :func:`basicConfig` med nyckelordsargumentet *format*. För alla alternativ för hur en formatsträng konstrueras, se :ref:`formatter-objects`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c5db18efd0d285e0ecc360951d34ee3c:l:sv",
+    "source": "Logging Flow",
+    "previous": "Loggning av flöde",
+    "proposal": "Loggningens informationsflöde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:811258688d1c8591f9a13cca08e985e4:l:sv",
+    "source": "The flow of log event information in loggers and handlers is illustrated in the following diagram.",
+    "previous": "Flödet av information om logghändelser i loggers och handlers illustreras i följande diagram.",
+    "proposal": "Följande diagram visar hur information om logghändelser flödar genom loggare och hanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f0d53340f8eb271b9e47d613d34d19c8:l:sv",
+    "source": "Loggers",
+    "previous": "Loggers",
+    "proposal": "Loggare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a6b7b0891bccc3a53c7ca58c71b896f4:l:sv",
+    "source": ":class:`Logger` objects have a threefold job.  First, they expose several methods to application code so that applications can log messages at runtime. Second, logger objects determine which log messages to act upon based upon severity (the default filtering facility) or filter objects.  Third, logger objects pass along relevant log messages to all interested log handlers.",
+    "previous": ":class:`Logger`-objekt har en trefaldig uppgift.  För det första exponerar de flera metoder för programkod så att programmen kan logga meddelanden under körning. För det andra bestämmer loggerobjekten vilka loggmeddelanden som ska hanteras baserat på allvarlighetsgrad (standardfiltreringsmöjligheten) eller filterobjekt.  För det tredje vidarebefordrar loggerobjekt relevanta loggmeddelanden till alla intresserade logghanterare.",
+    "proposal": ":class:`Logger`-objekt har en trefaldig uppgift.  För det första exponerar de flera metoder för programkod så att programmen kan logga meddelanden under körning. För det andra bestämmer loggerobjekten vilka loggmeddelanden som ska hanteras baserat på allvarlighetsgrad (standardfiltreringsmöjligheten) eller filterobjekt.  För det tredje vidarebefordrar loggerobjekt relevanta loggmeddelanden till alla intresserade logghanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9e1418676162c2a5dbfbd644ec1d5f73:l:sv",
+    "source": "The most widely used methods on logger objects fall into two categories: configuration and message sending.",
+    "previous": "De mest använda metoderna för loggerobjekt kan delas in i två kategorier: konfiguration och sändning av meddelanden.",
+    "proposal": "De mest använda metoderna för loggerobjekt kan delas in i två kategorier: konfiguration och sändning av meddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:513afa5c7494e8380bc6908cdb93ce16:l:sv",
+    "source": "These are the most common configuration methods:",
+    "previous": "Dessa är de vanligaste konfigurationsmetoderna:",
+    "proposal": "Dessa är de vanligaste konfigurationsmetoderna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:f127f2a2811a428b0afbb5e9893a5fee:l:sv",
+    "source": ":meth:`Logger.setLevel` specifies the lowest-severity log message a logger will handle, where debug is the lowest built-in severity level and critical is the highest built-in severity.  For example, if the severity level is INFO, the logger will handle only INFO, WARNING, ERROR, and CRITICAL messages and will ignore DEBUG messages.",
+    "previous": ":meth:`Logger.setLevel` anger den lägsta allvarlighetsgraden för loggmeddelanden som en logger ska hantera, där debug är den lägsta inbyggda allvarlighetsgraden och critical är den högsta inbyggda allvarlighetsgraden.  Om allvarlighetsgraden till exempel är INFO, kommer loggern endast att hantera INFO-, WARNING-, ERROR- och CRITICAL-meddelanden och ignorera DEBUG-meddelanden.",
+    "proposal": ":meth:`Logger.setLevel` anger den lägsta allvarlighetsgraden för loggmeddelanden som en logger ska hantera, där debug är den lägsta inbyggda allvarlighetsgraden och critical är den högsta inbyggda allvarlighetsgraden.  Om allvarlighetsgraden till exempel är INFO, kommer loggern endast att hantera INFO-, WARNING-, ERROR- och CRITICAL-meddelanden och ignorera DEBUG-meddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d41421ff712e5fa2e4b81f82506b710d:l:sv",
+    "source": ":meth:`Logger.addHandler` and :meth:`Logger.removeHandler` add and remove handler objects from the logger object.  Handlers are covered in more detail in :ref:`handler-basic`.",
+    "previous": ":meth:`Logger.addHandler` och :meth:`Logger.removeHandler` lägger till och tar bort hanterarobjekt från loggerobjektet.  Handläggare beskrivs mer i detalj i :ref:`handler-basic`.",
+    "proposal": ":meth:`Logger.addHandler` och :meth:`Logger.removeHandler` lägger till och tar bort hanterarobjekt från loggerobjektet.  Handläggare beskrivs mer i detalj i :ref:`handler-basic`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:a9f6946d1d2c231294004571b5b50d2d:l:sv",
+    "source": ":meth:`Logger.addFilter` and :meth:`Logger.removeFilter` add and remove filter objects from the logger object.  Filters are covered in more detail in :ref:`filter`.",
+    "previous": ":meth:`Logger.addFilter` och :meth:`Logger.removeFilter` lägger till och tar bort filterobjekt från loggerobjektet.  Filter beskrivs mer i detalj i :ref:`filter`.",
+    "proposal": ":meth:`Logger.addFilter` och :meth:`Logger.removeFilter` lägger till och tar bort filterobjekt från loggerobjektet.  Filter beskrivs mer i detalj i :ref:`filter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:e5df07aacb855245de41cca80402a0ac:l:sv",
+    "source": "You don't need to always call these methods on every logger you create. See the last two paragraphs in this section.",
+    "previous": "Du behöver inte alltid anropa dessa metoder för varje logger som du skapar. Se de två sista styckena i detta avsnitt.",
+    "proposal": "Du behöver inte alltid anropa dessa metoder för varje logger som du skapar. Se de två sista styckena i detta avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d353ca469e21d9b24d6e01df13ca107e:l:sv",
+    "source": "With the logger object configured, the following methods create log messages:",
+    "previous": "När loggerobjektet har konfigurerats kan följande metoder skapa loggmeddelanden:",
+    "proposal": "När loggerobjektet har konfigurerats kan följande metoder skapa loggmeddelanden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:0861642763482576ab0dc867a90c6e3d:l:sv",
+    "source": ":meth:`Logger.exception` creates a log message similar to :meth:`Logger.error`.  The difference is that :meth:`Logger.exception` dumps a stack trace along with it.  Call this method only from an exception handler.",
+    "previous": ":meth:`Logger.exception` skapar ett loggmeddelande som liknar :meth:`Logger.error`.  Skillnaden är att :meth:`Logger.exception` dumpar en stack trace tillsammans med det.  Anropa denna metod endast från en undantagshanterare.",
+    "proposal": ":meth:`Logger.exception` skapar ett loggmeddelande som liknar :meth:`Logger.error`.  Skillnaden är att :meth:`Logger.exception` dumpar en stack trace tillsammans med det.  Anropa denna metod endast från en undantagshanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:2452e8bfa55cfef4ed501ad8e641aa26:l:sv",
+    "source": ":meth:`Logger.log` takes a log level as an explicit argument.  This is a little more verbose for logging messages than using the log level convenience methods listed above, but this is how to log at custom log levels.",
+    "previous": ":meth:`Logger.log` tar en loggnivå som ett explicit argument.  Detta är en lite mer utförlig metod för att logga meddelanden än att använda de bekvämlighetsmetoder för loggnivåer som anges ovan, men det är så här man loggar på anpassade loggnivåer.",
+    "proposal": ":meth:`Logger.log` tar en loggnivå som ett explicit argument.  Detta är en lite mer utförlig metod för att logga meddelanden än att använda de bekvämlighetsmetoder för loggnivåer som anges ovan, men det är så här man loggar på anpassade loggnivåer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b227bfe5f4c8618f113bcfbef60fe240:l:sv",
+    "source": ":func:`getLogger` returns a reference to a logger instance with the specified name if it is provided, or ``root`` if not.  The names are period-separated hierarchical structures.  Multiple calls to :func:`getLogger` with the same name will return a reference to the same logger object.  Loggers that are further down in the hierarchical list are children of loggers higher up in the list. For example, given a logger with a name of ``foo``, loggers with names of ``foo.bar``, ``foo.bar.baz``, and ``foo.bam`` are all descendants of ``foo``.",
+    "previous": ":func:`getLogger` returnerar en referens till en loggerinstans med det angivna namnet om det finns, eller ``root`` om så inte är fallet.  Namnen är periodseparerade hierarkiska strukturer.  Flera anrop till :func:`getLogger` med samma namn kommer att returnera en referens till samma loggerobjekt.  Loggrar som ligger längre ned i den hierarkiska listan är barn till loggrar högre upp i listan. Om man till exempel har en logger med namnet ``foo``, är loggrar med namnen ``foo.bar``, ``foo.bar.baz`` och ``foo.bam`` alla ättlingar till ``foo``.",
+    "proposal": ":func:`getLogger` returnerar en referens till en loggerinstans med det angivna namnet om det finns, eller ``root`` om så inte är fallet.  Namnen är periodseparerade hierarkiska strukturer.  Flera anrop till :func:`getLogger` med samma namn kommer att returnera en referens till samma loggerobjekt.  Loggrar som ligger längre ned i den hierarkiska listan är barn till loggrar högre upp i listan. Om man till exempel har en logger med namnet ``foo``, är loggrar med namnen ``foo.bar``, ``foo.bar.baz`` och ``foo.bam`` alla ättlingar till ``foo``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:b5f6df9e6d452c49a8b922c12c85b367:l:sv",
+    "source": "Loggers have a concept of *effective level*. If a level is not explicitly set on a logger, the level of its parent is used instead as its effective level. If the parent has no explicit level set, *its* parent is examined, and so on - all ancestors are searched until an explicitly set level is found. The root logger always has an explicit level set (``WARNING`` by default). When deciding whether to process an event, the effective level of the logger is used to determine whether the event is passed to the logger's handlers.",
+    "previous": "Loggrar har ett begrepp som kallas *effektiv nivå*. Om en nivå inte uttryckligen har angetts för en logger används istället nivån för dess förälder som dess effektiva nivå. Om föräldern inte har någon explicit nivå inställd undersöks *dess* förälder, och så vidare - alla förfäder genomsöks tills en explicit inställd nivå hittas. Rotloggaren har alltid en explicit nivå inställd (``WARNING`` som standard). När man bestämmer om en händelse ska behandlas används loggarens effektiva nivå för att avgöra om händelsen ska skickas vidare till loggarens hanterare.",
+    "proposal": "Loggrar har ett begrepp som kallas *effektiv nivå*. Om en nivå inte uttryckligen har angetts för en logger används istället nivån för dess förälder som dess effektiva nivå. Om föräldern inte har någon explicit nivå inställd undersöks *dess* förälder, och så vidare - alla förfäder genomsöks tills en explicit inställd nivå hittas. Rotloggaren har alltid en explicit nivå inställd (``WARNING`` som standard). När man bestämmer om en händelse ska behandlas används loggarens effektiva nivå för att avgöra om händelsen ska skickas vidare till loggarens hanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:124e4a9f438993324e6a8686649cb936:l:sv",
+    "source": "Child loggers propagate messages up to the handlers associated with their ancestor loggers. Because of this, it is unnecessary to define and configure handlers for all the loggers an application uses. It is sufficient to configure handlers for a top-level logger and create child loggers as needed. (You can, however, turn off propagation by setting the *propagate* attribute of a logger to ``False``.)",
+    "previous": "Barnloggare sprider meddelanden upp till de hanterare som är associerade med deras förfädersloggare. Därför är det inte nödvändigt att definiera och konfigurera hanterare för alla loggrar som ett program använder. Det räcker med att konfigurera hanterare för en logger på högsta nivån och skapa underordnade loggrar efter behov. (Du kan dock stänga av propagering genom att ställa in attributet *propagate* för en logger till ``False``)",
+    "proposal": "Barnloggare sprider meddelanden upp till de hanterare som är associerade med deras förfädersloggare. Därför är det inte nödvändigt att definiera och konfigurera hanterare för alla loggrar som ett program använder. Det räcker med att konfigurera hanterare för en logger på högsta nivån och skapa underordnade loggrar efter behov. (Du kan dock stänga av propagering genom att ställa in attributet *propagate* för en logger till ``False``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:9242741dfd00578cbf581b5f7772cf81:l:sv",
+    "source": "Handlers",
+    "previous": "Handläggare",
+    "proposal": "Hanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:ecc4a55c04b05fc48503e14f7cfec62d:l:sv",
+    "source": ":class:`~logging.Handler` objects are responsible for dispatching the appropriate log messages (based on the log messages' severity) to the handler's specified destination.  :class:`Logger` objects can add zero or more handler objects to themselves with an :meth:`~Logger.addHandler` method.  As an example scenario, an application may want to send all log messages to a log file, all log messages of error or higher to stdout, and all messages of critical to an email address. This scenario requires three individual handlers where each handler is responsible for sending messages of a specific severity to a specific location.",
+    "previous": ":class:`~logging.Handler`-objekt är ansvariga för att skicka lämpliga loggmeddelanden (baserat på loggmeddelandets allvarlighetsgrad) till hanterarens angivna destination. :class:`Logger`-objekt kan lägga till noll eller fler hanterarobjekt till sig själva med en :meth:`~Logger.addHandler`-metod.  Som ett exempel på ett scenario kan en applikation vilja skicka alla loggmeddelanden till en loggfil, alla loggmeddelanden med fel eller högre till stdout och alla kritiska meddelanden till en e-postadress. Detta scenario kräver tre individuella hanterare där varje hanterare ansvarar för att skicka meddelanden med en viss allvarlighetsgrad till en viss plats.",
+    "proposal": ":class:`~logging.Handler`-objekt är ansvariga för att skicka lämpliga loggmeddelanden (baserat på loggmeddelandets allvarlighetsgrad) till hanterarens angivna destination. :class:`Logger`-objekt kan lägga till noll eller fler hanterarobjekt till sig själva med en :meth:`~Logger.addHandler`-metod.  Som ett exempel på ett scenario kan en applikation vilja skicka alla loggmeddelanden till en loggfil, alla loggmeddelanden med fel eller högre till stdout och alla kritiska meddelanden till en e-postadress. Detta scenario kräver tre individuella hanterare där varje hanterare ansvarar för att skicka meddelanden med en viss allvarlighetsgrad till en viss plats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:d5deafbf0a5d056e005ca968e1d7050f:l:sv",
+    "source": "The standard library includes quite a few handler types (see :ref:`useful-handlers`); the tutorials use mainly :class:`StreamHandler` and :class:`FileHandler` in its examples.",
+    "previous": "Standardbiblioteket innehåller en hel del handläggartyper (se :ref:`useful-handlers`); i handledningarna används huvudsakligen :class:`StreamHandler` och :class:`FileHandler` i exemplen.",
+    "proposal": "Standardbiblioteket innehåller många typer av hanterare (se :ref:`useful-handlers`). I handledningarnas exempel används främst :class:`StreamHandler` och :class:`FileHandler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:98a1142019b9d0091711704315f95035:l:sv",
+    "source": "There are very few methods in a handler for application developers to concern themselves with.  The only handler methods that seem relevant for application developers who are using the built-in handler objects (that is, not creating custom handlers) are the following configuration methods:",
+    "previous": "Det finns väldigt få metoder i en hanterare som applikationsutvecklare behöver bry sig om.  De enda hanterarmetoder som verkar relevanta för programutvecklare som använder de inbyggda hanterarobjekten (dvs. inte skapar egna hanterare) är följande konfigurationsmetoder:",
+    "proposal": "Det finns väldigt få metoder i en hanterare som applikationsutvecklare behöver bry sig om.  De enda hanterarmetoder som verkar relevanta för programutvecklare som använder de inbyggda hanterarobjekten (dvs. inte skapar egna hanterare) är följande konfigurationsmetoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:5f3720bb9015bd2d562c5dc33baa5ace:l:sv",
+    "source": "The :meth:`~Handler.setLevel` method, just as in logger objects, specifies the lowest severity that will be dispatched to the appropriate destination.  Why are there two :meth:`~Handler.setLevel` methods?  The level set in the logger determines which severity of messages it will pass to its handlers.  The level set in each handler determines which messages that handler will send on.",
+    "previous": "Metoden :meth:`~Handler.setLevel` anger, precis som i loggerobjekt, den lägsta allvarlighetsgrad som ska skickas till lämplig destination.  Varför finns det två :meth:`~Handler.setLevel`-metoder?  Den nivå som anges i loggern bestämmer vilken allvarlighetsgrad meddelanden ska ha för att skickas vidare till dess hanterare.  Den nivå som anges i varje hanterare avgör vilka meddelanden som hanteraren ska skicka vidare.",
+    "proposal": "Metoden :meth:`~Handler.setLevel` anger, precis som i loggerobjekt, den lägsta allvarlighetsgrad som ska skickas till lämplig destination.  Varför finns det två :meth:`~Handler.setLevel`-metoder?  Den nivå som anges i loggern bestämmer vilken allvarlighetsgrad meddelanden ska ha för att skickas vidare till dess hanterare.  Den nivå som anges i varje hanterare avgör vilka meddelanden som hanteraren ska skicka vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:34ce748910a1d740587fc098c4508fe6:l:sv",
+    "source": ":meth:`~Handler.setFormatter` selects a Formatter object for this handler to use.",
+    "previous": ":meth:`~Handler.setFormatter` väljer ett Formatter-objekt som denna hanterare ska använda.",
+    "proposal": ":meth:`~Handler.setFormatter` väljer ett Formatter-objekt som denna hanterare ska använda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:203a70bcba0ee93b44995444fd24a027:l:sv",
+    "source": ":meth:`~Handler.addFilter` and :meth:`~Handler.removeFilter` respectively configure and deconfigure filter objects on handlers.",
+    "previous": ":meth:`~Handler.addFilter` och :meth:`~Handler.removeFilter` konfigurerar respektive avkonfigurerar filterobjekt på handlers.",
+    "proposal": ":meth:`~Handler.addFilter` och :meth:`~Handler.removeFilter` konfigurerar respektive avkonfigurerar filterobjekt på handlers.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:28e77bdfb2f6b0bff14a8a41a57e7705:l:sv",
+    "source": "Application code should not directly instantiate and use instances of :class:`Handler`.  Instead, the :class:`Handler` class is a base class that defines the interface that all handlers should have and establishes some default behavior that child classes can use (or override).",
+    "previous": "Programkod bör inte direkt instansiera och använda instanser av :class:`Handler`.  Istället är klassen :class:`Handler` en basklass som definierar det gränssnitt som alla handläggare ska ha och fastställer ett visst standardbeteende som underordnade klasser kan använda (eller åsidosätta).",
+    "proposal": "Programkod bör inte direkt instansiera och använda instanser av :class:`Handler`.  Istället är klassen :class:`Handler` en basklass som definierar det gränssnitt som alla handläggare ska ha och fastställer ett visst standardbeteende som underordnade klasser kan använda (eller åsidosätta).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:bd69005707dc37f146709910a62db5bc:l:sv",
+    "source": "Formatters",
+    "previous": "Formatterare",
+    "proposal": "Formatterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--logging:s:c3b9d04480d536740e4fe0aafaf567d8:l:sv",
+    "source": "Formatter objects configure the final order, structure, and contents of the log message.  Unlike the base :class:`logging.Handler` class, application code may instantiate formatter classes, although you could likely subclass the formatter if your application needs special behavior.  The constructor takes three optional arguments -- a message format string, a date format string and a style indicator.",
+    "previous": "Formateringsobjekt konfigurerar den slutliga ordningen, strukturen och innehållet i loggmeddelandet.  Till skillnad från basklassen :class:`logging.Handler` kan programkod instansiera formateringsklasser, även om du sannolikt kan underklassa formateringsklassen om ditt program behöver ett speciellt beteende.  Konstruktören tar emot tre valfria argument -- en meddelandeformatsträng, en datumformatsträng och en stilindikator.",
+    "proposal": "Formateringsobjekt konfigurerar den slutliga ordningen, strukturen och innehållet i loggmeddelandet.  Till skillnad från basklassen :class:`logging.Handler` kan programkod instansiera formateringsklasser, även om du sannolikt kan underklassa formateringsklassen om ditt program behöver ett speciellt beteende.  Konstruktören tar emot tre valfria argument -- en meddelandeformatsträng, en datumformatsträng och en stilindikator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

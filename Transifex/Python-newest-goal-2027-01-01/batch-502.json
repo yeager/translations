@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:8d4f7801f59ff9ca420ac1551b4a6682:l:sv",
+    "source": "First of all, let me point out that what I am going to say only applies to the *new style classes* introduced in Python 2.2:  *classic classes* maintain their old method resolution order, depth first and then left to right.  Therefore, there is no breaking of old code for classic classes; and even if in principle there could be breaking of code for Python 2.2 new style classes, in practice the cases in which the C3 resolution order differs from the Python 2.2 method resolution order are so rare that no real breaking of code is expected.  Therefore:",
+    "previous": "Först och främst vill jag påpeka att det jag ska säga bara gäller de *nya stilklasserna* som introducerades i Python 2.2:  *klassiska klasser* behåller sin gamla metodupplösningsordning, djupet först och sedan vänster till höger.  Därför finns det inget brott mot gammal kod för klassiska klasser; och även om det i princip skulle kunna finnas brott mot kod för Python 2.2 nya stilklasser, är de fall där C3-resolutionsordningen skiljer sig från Python 2.2-metodresolutionsordningen i praktiken så sällsynta att inget verkligt brott mot kod förväntas.  Därför bör följande gälla:",
+    "proposal": "Först och främst vill jag påpeka att det jag ska säga bara gäller de *nya stilklasserna* som introducerades i Python 2.2:  *klassiska klasser* behåller sin gamla metodupplösningsordning, djupet först och sedan vänster till höger.  Därför finns det inget brott mot gammal kod för klassiska klasser; och även om det i princip skulle kunna finnas brott mot kod för Python 2.2 nya stilklasser, är de fall där C3-resolutionsordningen skiljer sig från Python 2.2-metodresolutionsordningen i praktiken så sällsynta att inget verkligt brott mot kod förväntas.  Därför bör följande gälla:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:f37240b339420a1ea70daa4992cf3301:l:sv",
+    "source": "*Don't be scared!*",
+    "previous": "*Var inte rädd!*",
+    "proposal": "*Var inte rädd!*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:0e405a010aed242fff0ce5dffc2dd1a5:l:sv",
+    "source": "Moreover, unless you make strong use of multiple inheritance and you have non-trivial hierarchies, you don't need to understand the C3 algorithm, and you can easily skip this paper.  On the other hand, if you really want to know how multiple inheritance works, then this paper is for you.  The good news is that things are not as complicated as you might expect.",
+    "previous": "Om du inte använder dig mycket av multipel nedärvning och har icke-triviala hierarkier behöver du inte heller förstå C3-algoritmen, och du kan enkelt hoppa över den här artikeln.  Å andra sidan, om du verkligen vill veta hur multipel arv fungerar, då är det här dokumentet för dig.  Den goda nyheten är att saker och ting inte är så komplicerade som du kanske förväntar dig.",
+    "proposal": "Om du inte använder dig mycket av multipel nedärvning och har icke-triviala hierarkier behöver du inte heller förstå C3-algoritmen, och du kan enkelt hoppa över den här artikeln.  Å andra sidan, om du verkligen vill veta hur multipel arv fungerar, då är det här dokumentet för dig.  Den goda nyheten är att saker och ting inte är så komplicerade som du kanske förväntar dig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:2ed336b740d4a1be5bef52e47cf03eb5:l:sv",
+    "source": "Let me begin with some basic definitions.",
+    "previous": "Låt mig börja med några grundläggande definitioner.",
+    "proposal": "Låt mig börja med några grundläggande definitioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:7fed627bf8a3c4e795ff6ec6b37c9119:l:sv",
+    "source": "Given a class C in a complicated multiple inheritance hierarchy, it is a non-trivial task to specify the order in which methods are overridden, i.e. to specify the order of the ancestors of C.",
+    "previous": "Givet en klass C i en komplicerad hierarki med flera arvsanlag är det en icke-trivial uppgift att ange i vilken ordning metoder åsidosätts, dvs. att ange ordningen på C:s förfäder.",
+    "proposal": "För en klass C i en komplicerad hierarki med multipelt arv är det en svår uppgift att ange i vilken ordning metoder åsidosätts, det vill säga att ange ordningen på C:s förfäder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:53ad3b65d6ecead0bde96ce73a15b7a4:l:sv",
+    "source": "The list of the ancestors of a class C, including the class itself, ordered from the nearest ancestor to the furthest, is called the class precedence list or the *linearization* of C.",
+    "previous": "Listan över förfäderna till en klass C, inklusive klassen själv, ordnad från den närmaste förfadern till den mest avlägsna, kallas klassens företrädeslista eller *lineariseringen* av C.",
+    "proposal": "Listan över förfäderna till en klass C, inklusive klassen själv, ordnad från den närmaste förfadern till den mest avlägsna, kallas klassens företrädeslista eller *lineariseringen* av C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:627cbb92455942d91991361457dee53e:l:sv",
+    "source": "The *Method Resolution Order* (MRO) is the set of rules that construct the linearization.  In the Python literature, the idiom \"the MRO of C\" is also used as a synonymous for the linearization of the class C.",
+    "previous": "*Method Resolution Order* (MRO) är den uppsättning regler som konstruerar linjäriseringen.  I Python-litteraturen används idiomet \"MRO för C\" också som en synonym för linjäriseringen av klassen C.",
+    "proposal": "*Method Resolution Order* (MRO) är den uppsättning regler som konstruerar linjäriseringen.  I Python-litteraturen används idiomet \"MRO för C\" också som en synonym för linjäriseringen av klassen C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:9c7f69c5745465a36f12e29347408d82:l:sv",
+    "source": "For instance, in the case of single inheritance hierarchy, if C is a subclass of C1, and C1 is a subclass of C2, then the linearization of C is simply the list [C, C1 , C2].  However, with multiple inheritance hierarchies, the construction of the linearization is more cumbersome, since it is more difficult to construct a linearization that respects *local precedence ordering* and *monotonicity*.",
+    "previous": "Om C till exempel är en underklass till C1 och C1 är en underklass till C2 i en enkel arvshierarki, är linjäriseringen av C helt enkelt listan [C, C1 , C2].  Men med flera arvshierarkier är konstruktionen av linjäriseringen mer besvärlig, eftersom det är svårare att konstruera en linjärisering som respekterar *lokal prioritetsordning* och *monotonicitet*.",
+    "proposal": "Om C till exempel är en underklass till C1 och C1 är en underklass till C2 i en hierarki med enkelt arv, är linjäriseringen av C helt enkelt listan [C, C1, C2]. Med multipelt arv är det däremot mer besvärligt att konstruera linjäriseringen, eftersom den måste respektera både *lokal prioritetsordning* och *monotonicitet*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:a9c68cb52ad2d8d9e010e69ea8f20c6a:l:sv",
+    "source": "I will discuss the local precedence ordering later, but I can give the definition of monotonicity here.  A MRO is monotonic when the following is true:  *if C1 precedes C2 in the linearization of C, then C1 precedes C2 in the linearization of any subclass of C*. Otherwise, the innocuous operation of deriving a new class could change the resolution order of methods, potentially introducing very subtle bugs.  Examples where this happens will be shown later.",
+    "previous": "Jag kommer att diskutera den lokala prioritetsordningen senare, men jag kan ge definitionen av monotonicitet här.  En MRO är monoton när följande är sant:  *om C1 föregår C2 i linjäriseringen av C, så föregår C1 C2 i linjäriseringen av någon underklass av C*. I annat fall kan den oskyldiga åtgärden att härleda en ny klass ändra metodernas upplösningsordning, vilket kan leda till mycket subtila buggar.  Exempel där detta händer kommer att visas senare.",
+    "proposal": "Jag kommer att diskutera den lokala prioritetsordningen senare, men jag kan ge definitionen av monotonicitet här.  En MRO är monoton när följande är sant:  *om C1 föregår C2 i linjäriseringen av C, så föregår C1 C2 i linjäriseringen av någon underklass av C*. I annat fall kan den oskyldiga åtgärden att härleda en ny klass ändra metodernas upplösningsordning, vilket kan leda till mycket subtila buggar.  Exempel där detta händer kommer att visas senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:e2190314365dd5717ce70bf1052e46a8:l:sv",
+    "source": "Not all classes admit a linearization.  There are cases, in complicated hierarchies, where it is not possible to derive a class such that its linearization respects all the desired properties.",
+    "previous": "Inte alla klasser tillåter en linjärisering.  Det finns fall, i komplicerade hierarkier, där det inte är möjligt att härleda en klass så att dess linjärisering respekterar alla önskade egenskaper.",
+    "proposal": "Inte alla klasser tillåter en linjärisering.  Det finns fall, i komplicerade hierarkier, där det inte är möjligt att härleda en klass så att dess linjärisering respekterar alla önskade egenskaper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:88bfbf3767e1d81fa6af24f58c7596cf:l:sv",
+    "source": "Here I give an example of this situation. Consider the hierarchy",
+    "previous": "Här ger jag ett exempel på denna situation. Tänk på hierarkin",
+    "proposal": "Här ger jag ett exempel på denna situation. Tänk på hierarkin",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:bcafa5b75deedf46ed597be180f1e471:l:sv",
+    "source": "which can be represented with the following inheritance graph, where I have denoted with O the ``object`` class, which is the beginning of any hierarchy for new style classes:",
+    "previous": "som kan representeras med följande arvsgraf, där jag med O har betecknat klassen ``objekt``, som är början på varje hierarki för nya stilklasser:",
+    "proposal": "som kan representeras med följande arvsgraf, där jag med O har betecknat klassen ``objekt``, som är början på varje hierarki för nya stilklasser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:8488813cdab618da00acb902ca3f5710:l:sv",
+    "source": " -----------\n|           |\n|    O      |\n|  /   \\    |\n - X    Y  /\n   |  / | /\n   | /  |/\n   A    B\n   \\   /\n     ?",
+    "previous": " -----------\n| |\n| O |\n| / \\ |\n - X Y /\n   | / | /\n   | / |/\n   A B\n   \\ /\n     ?",
+    "proposal": " -----------\n|           |\n|    O      |\n|  /   \\    |\n - X    Y  /\n   |  / | /\n   | /  |/\n   A    B\n   \\   /\n     ?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:53840f274db2c2eec0f4c45b776d1b45:l:sv",
+    "source": "In this case, it is not possible to derive a new class C from A and B, since X precedes Y in A, but Y precedes X in B, therefore the method resolution order would be ambiguous in C.",
+    "previous": "I det här fallet är det inte möjligt att härleda en ny klass C från A och B, eftersom X föregår Y i A, men Y föregår X i B, och därför skulle metodens upplösningsordning vara tvetydig i C.",
+    "proposal": "I det här fallet är det inte möjligt att härleda en ny klass C från A och B, eftersom X föregår Y i A, men Y föregår X i B, och därför skulle metodens upplösningsordning vara tvetydig i C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:e6c9124e95c8867006005ced20080cb6:l:sv",
+    "source": "Python 2.3 raises an exception in this situation (TypeError:  MRO conflict among bases Y, X) forbidding the naive programmer from creating ambiguous hierarchies.  Python 2.2 instead does not raise an exception, but chooses an *ad hoc* ordering (CABXYO in this case).",
+    "previous": "Python 2.3 gör ett undantag i denna situation (TypeError: MRO conflict among bases Y, X) och förbjuder den naive programmeraren att skapa tvetydiga hierarkier.  Python 2.2 ger istället inte upphov till ett undantag, utan väljer en *ad hoc*-ordning (CABXYO i det här fallet).",
+    "proposal": "Python 2.3 gör ett undantag i denna situation (TypeError: MRO conflict among bases Y, X) och förbjuder den naive programmeraren att skapa tvetydiga hierarkier.  Python 2.2 ger istället inte upphov till ett undantag, utan väljer en *ad hoc*-ordning (CABXYO i det här fallet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:6a5cf90e9b9f044d9a882da278f3b400:l:sv",
+    "source": "The C3 Method Resolution Order",
+    "previous": "C3-metoden Upplösningsorder",
+    "proposal": "C3:s metodupplösningsordning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:f14bd98974d9dfba7863effc715f425d:l:sv",
+    "source": "Let me introduce a few simple notations which will be useful for the following discussion.  I will use the shortcut notation::",
+    "previous": "Låt mig introducera några enkla notationer som kommer att vara till nytta i den följande diskussionen.  Jag kommer att använda förkortningsnotationen::",
+    "proposal": "Låt mig introducera några enkla notationer som kommer att vara till nytta i den följande diskussionen.  Jag kommer att använda förkortningsnotationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:474af13828d0386b85378142cfcd595b:l:sv",
+    "source": "C1 C2 ... CN",
+    "previous": "C1 C2 ... CN",
+    "proposal": "C1 C2 ... CN",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:4e16fee3ac2418f889da6cdf9aaa3fb5:l:sv",
+    "source": "to indicate the list of classes [C1, C2, ... , CN].",
+    "previous": "för att ange listan över klasser [C1, C2, ... , CN].",
+    "proposal": "för att ange listan över klasser [C1, C2, ... , CN].",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:a76bd518c747cd99a0b03ef780a039ab:l:sv",
+    "source": "The *head* of the list is its first element::",
+    "previous": "Listans *huvud* är dess första element::",
+    "proposal": "Listans *huvud* är dess första element::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:18e765ad7af015c235f81c71d2dbb4fe:l:sv",
+    "source": "head = C1",
+    "previous": "huvud = C1",
+    "proposal": "head = C1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:862874246c2f7ff24221239cc2139c19:l:sv",
+    "source": "whereas the *tail* is the rest of the list::",
+    "previous": "medan *svansen* är resten av listan::",
+    "proposal": "medan *svansen* är resten av listan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:75cf1d1e13631c6ee0dcc3cd57309197:l:sv",
+    "source": "tail = C2 ... CN.",
+    "previous": "svans = C2 ... CN.",
+    "proposal": "tail = C2 ... CN.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:b049a3736b7f5930e354d5c590063e11:l:sv",
+    "source": "I shall also use the notation::",
+    "previous": "Jag kommer också att använda notationen::",
+    "proposal": "Jag kommer också att använda notationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:31ea62ac5c8c62783e2f9d5c1308306a:l:sv",
+    "source": "C + (C1 C2 ... CN) = C C1 C2 ... CN",
+    "previous": "C + (C1 C2 ... CN) = C C1 C2 ... CN",
+    "proposal": "C + (C1 C2 ... CN) = C C1 C2 ... CN",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:989bfaab1a8ec141aa47d06ea7876b68:l:sv",
+    "source": "to denote the sum of the lists [C] + [C1, C2, ... ,CN].",
+    "previous": "för att beteckna summan av listorna [C] + [C1, C2, ... ,CN].",
+    "proposal": "för att beteckna summan av listorna [C] + [C1, C2, ... ,CN].",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:5073d7c1762185929e30f3359913184e:l:sv",
+    "source": "Now I can explain how the MRO works in Python 2.3.",
+    "previous": "Nu kan jag förklara hur MRO fungerar i Python 2.3.",
+    "proposal": "Nu kan jag förklara hur MRO fungerar i Python 2.3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:ac24a59e61a6dee226e1340713e93416:l:sv",
+    "source": "Consider a class C in a multiple inheritance hierarchy, with C inheriting from the base classes B1, B2, ...  , BN.  We want to compute the linearization L[C] of the class C. The rule is the following:",
+    "previous": "Betrakta en klass C i en hierarki med flera arvsanlag, där C ärver från basklasserna B1, B2, ...  , BN.  Vi vill beräkna linjäriseringen L[C] för klassen C. Regeln är följande:",
+    "proposal": "Betrakta en klass C i en hierarki med flera arvsanlag, där C ärver från basklasserna B1, B2, ...  , BN.  Vi vill beräkna linjäriseringen L[C] för klassen C. Regeln är följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:6e39013262ef0b389dfd0aa6facc30da:l:sv",
+    "source": "*the linearization of C is the sum of C plus the merge of the linearizations of the parents and the list of the parents.*",
+    "previous": "*linjäriseringen av C är summan av C plus sammanslagningen av linjäriseringarna av föräldrarna och listan över föräldrarna.*",
+    "proposal": "*linjäriseringen av C är summan av C plus sammanslagningen av linjäriseringarna av föräldrarna och listan över föräldrarna.*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:2bff25dc01e5ef1c4471a30170c48d36:l:sv",
+    "source": "In symbolic notation::",
+    "previous": "I symbolisk notation::",
+    "proposal": "I symbolisk notation::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:dbc7270b2a8ce0ce7a9c7c5b55cb26be:l:sv",
+    "source": "L[C(B1 ... BN)] = C + merge(L[B1] ... L[BN], B1 ... BN)",
+    "previous": "L[C(B1 ... BN)] = C + merge(L[B1] ... L[BN], B1 ... BN)",
+    "proposal": "L[C(B1 ... BN)] = C + merge(L[B1] ... L[BN], B1 ... BN)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:b82f808631efeac4719d1b820cb64392:l:sv",
+    "source": "In particular, if C is the ``object`` class, which has no parents, the linearization is trivial::",
+    "previous": "I synnerhet om C är klassen ``objekt``, som inte har några föräldrar, är linjäriseringen trivial::",
+    "proposal": "I synnerhet om C är klassen ``object``, som inte har några föräldrar, är linjäriseringen trivial::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:a113f6659012c8920597d6c5d0c9d0b7:l:sv",
+    "source": "L[object] = object.",
+    "previous": "L[objekt] = objekt.",
+    "proposal": "L[object] = object.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:0c6051dcc1467a1f07163b1114e4ea7f:l:sv",
+    "source": "However, in general one has to compute the merge according to the following prescription:",
+    "previous": "I allmänhet måste man dock beräkna sammanslagningen enligt följande recept:",
+    "proposal": "I allmänhet måste man dock beräkna sammanslagningen enligt följande recept:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:8f3a1aff05d3229cc79e0971ed9d0c23:l:sv",
+    "source": "This prescription ensures that the merge operation *preserves* the ordering, if the ordering can be preserved.  On the other hand, if the order cannot be preserved (as in the example of serious order disagreement discussed above) then the merge cannot be computed.",
+    "previous": "Denna föreskrift säkerställer att sammanslagningsoperationen *bevarar* ordningen, om ordningen kan bevaras.  Å andra sidan, om ordningen inte kan bevaras (som i exemplet med allvarlig oenighet om ordningen som diskuterades ovan) kan sammanslagningen inte beräknas.",
+    "proposal": "Denna föreskrift säkerställer att sammanslagningsoperationen *bevarar* ordningen, om ordningen kan bevaras.  Å andra sidan, om ordningen inte kan bevaras (som i exemplet med allvarlig oenighet om ordningen som diskuterades ovan) kan sammanslagningen inte beräknas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:9d0a3c8f2ee4b039cd323357535610e1:l:sv",
+    "source": "The computation of the merge is trivial if C has only one parent (single inheritance); in this case::",
+    "previous": "Beräkningen av sammanslagningen är trivial om C bara har en förälder (enkel nedärvning); i detta fall::",
+    "proposal": "Beräkningen av sammanslagningen är trivial om C bara har en förälder (enkel nedärvning); i detta fall::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:adb92139939619643576497203f38dff:l:sv",
+    "source": "L[C(B)] = C + merge(L[B],B) = C + L[B]",
+    "previous": "L[C(B)] = C + merge(L[B],B) = C + L[B]",
+    "proposal": "L[C(B)] = C + merge(L[B],B) = C + L[B]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:817aed953a50828b9c5e25a9d35473fa:l:sv",
+    "source": "However, in the case of multiple inheritance things are more cumbersome and I don't expect you can understand the rule without a couple of examples ;-)",
+    "previous": "Men när det gäller multipel arv är saker och ting mer besvärliga och jag förväntar mig inte att du kan förstå regeln utan ett par exempel ;-)",
+    "proposal": "Med multipelt arv blir det dock mer besvärligt, och jag tror inte att du kan förstå regeln utan ett par exempel ;-)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--mro:s:d6b3944d9a86224c2bd41dc93e489c1c:l:sv",
+    "source": "First example. Consider the following hierarchy:",
+    "previous": "Första exemplet. Tänk på följande hierarki:",
+    "proposal": "Första exemplet. Tänk på följande hierarki:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
