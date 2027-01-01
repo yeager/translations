@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:2167acbb36a6041dd29a9571a4fef2b8:l:sv",
+    "source": "memoryview is now a :term:`generic type`.",
+    "previous": "memoryview är nu en :term:`generic type`.",
+    "proposal": "memoryview är nu en :term:`generic type`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:842345dd08c33788266443c6eed225c1:l:sv",
+    "source": ":class:`memoryview` has several methods:",
+    "previous": ":class:`memoryview` har flera metoder:",
+    "proposal": ":class:`memoryview` har flera metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:abf44c5e5b2d54db37fe6dd16a9430a3:l:sv",
+    "source": "A memoryview and a :pep:`3118` exporter are equal if their shapes are equivalent and if all corresponding values are equal when the operands' respective format codes are interpreted using :mod:`struct` syntax.",
+    "previous": "En minnesvy och en :pep:`3118` exportör är lika om deras former är likvärdiga och om alla motsvarande värden är lika när operandernas respektive formatkoder tolkas med :mod:`struct` syntax.",
+    "proposal": "En minnesvy och en :pep:`3118` exporterande objekt är lika om deras dimensioner har samma form och om alla motsvarande värden är lika när operandernas respektive formatkoder tolkas med :mod:`struct` syntax.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:2f52eedc877bf495db050de529261b54:l:sv",
+    "source": "For the subset of :mod:`struct` format strings currently supported by :meth:`tolist`, ``v`` and ``w`` are equal if ``v.tolist() == w.tolist()``::",
+    "previous": "För den delmängd av :mod:`struct` formatsträngar som för närvarande stöds av :meth:`tolist`, är ``v`` och ``w`` lika om ``v.tolist() == w.tolist()``::",
+    "proposal": "För den delmängd av :mod:`struct` formatsträngar som för närvarande stöds av :meth:`tolist`, är ``v`` och ``w`` lika om ``v.tolist() == w.tolist()``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4a1f9b9685fcc03a801a3d32ef926c56:l:sv",
+    "source": "If either format string is not supported by the :mod:`struct` module, then the objects will always compare as unequal (even if the format strings and buffer contents are identical)::",
+    "previous": "Om någon av formatsträngarna inte stöds av modulen :mod:`struct`, kommer objekten alltid att jämföras som olika (även om formatsträngarna och buffertinnehållet är identiska)::",
+    "proposal": "Om någon av formatsträngarna inte stöds av modulen :mod:`struct`, kommer objekten alltid att jämföras som olika (även om formatsträngarna och buffertinnehållet är identiska)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4dfae0a43d260893a4e6b90e60be8137:l:sv",
+    "source": "Return the data in the buffer as a bytestring.  This is equivalent to calling the :class:`bytes` constructor on the memoryview. ::",
+    "previous": "Returnerar data i bufferten som en bytestring.  Detta är likvärdigt med att anropa :class:`bytes`\\-konstruktören på minnesvyn. ::",
+    "proposal": "Returnerar data i bufferten som en bytestring.  Detta är likvärdigt med att anropa :class:`bytes`\\-konstruktören på minnesvyn. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:23cc4465672083fdda7441de465fe949:l:sv",
+    "source": ">>> m = memoryview(b\"abc\")\n>>> m.tobytes()\nb'abc'\n>>> bytes(m)\nb'abc'",
+    "previous": ">>> m = memoryview(b\"abc\")\n>>> m.tobytes()\nb'abc'\n>>> bytes(m)\nb'abc'",
+    "proposal": ">>> m = memoryview(b\"abc\")\n>>> m.tobytes()\nb'abc'\n>>> bytes(m)\nb'abc'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:85b63f45e118838c208e1f73664d41e0:l:sv",
+    "source": "For non-contiguous arrays the result is equal to the flattened list representation with all elements converted to bytes. :meth:`tobytes` supports all format strings, including those that are not in :mod:`struct` module syntax.",
+    "previous": "För icke sammanhängande matriser är resultatet lika med den tillplattade listrepresentationen med alla element konverterade till bytes. :meth:`tobytes` stöder alla formatsträngar, inklusive de som inte är i :mod:`struct`\\-modulsyntax.",
+    "proposal": "För icke sammanhängande matriser är resultatet lika med den tillplattade listrepresentationen med alla element konverterade till byte. :meth:`tobytes` stöder alla formatsträngar, inklusive de som inte är i :mod:`struct`\\-modulsyntax.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:08387414fbd133657b606d04ce073ea3:l:sv",
+    "source": "*order* can be {'C', 'F', 'A'}.  When *order* is 'C' or 'F', the data of the original array is converted to C or Fortran order. For contiguous views, 'A' returns an exact copy of the physical memory. In particular, in-memory Fortran order is preserved. For non-contiguous views, the data is converted to C first. *order=None* is the same as *order='C'*.",
+    "previous": "*order* kan vara {'C', 'F', 'A'}.  När *order* är 'C' eller 'F' konverteras data från den ursprungliga matrisen till C- eller Fortran-ordning. För sammanhängande vyer returnerar 'A' en exakt kopia av det fysiska minnet. I synnerhet bevaras Fortran-ordningen i minnet. För icke-slutna vyer konverteras data först till C. *order=None* är samma sak som *order='C'*.",
+    "proposal": "*order* kan vara {'C', 'F', 'A'}.  När *order* är 'C' eller 'F' konverteras data från den ursprungliga matrisen till C- eller Fortran-ordning. För sammanhängande vyer returnerar 'A' en exakt kopia av det fysiska minnet. I synnerhet bevaras Fortran-ordningen i minnet. För icke sammanhängande vyer konverteras data först till C. *order=None* är samma sak som *order='C'*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:39032d956ee0c8cd009028686d7c8d33:l:sv",
+    "source": "Similar to :meth:`bytes.hex`, :meth:`memoryview.hex` now supports optional *sep* and *bytes_per_sep* parameters to insert separators between bytes in the hex output.",
+    "previous": "I likhet med :meth:`bytes.hex` har :meth:`memoryview.hex` nu stöd för de valfria parametrarna *sep* och *bytes_per_sep* för att infoga separatorer mellan byte i hex-utdata.",
+    "proposal": "I likhet med :meth:`bytes.hex` har :meth:`memoryview.hex` nu stöd för de valfria parametrarna *sep* och *bytes_per_sep* för att infoga separatorer mellan byte i hex-utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:542dbac498083a2616d9bffca3d514f1:l:sv",
+    "source": ":meth:`tolist` now supports all single character native formats in :mod:`struct` module syntax as well as multi-dimensional representations.",
+    "previous": ":meth:`tolist` stöder nu alla ursprungliga format för enstaka tecken i modulsyntaxen :mod:`struct` samt flerdimensionella representationer.",
+    "proposal": ":meth:`tolist` stöder nu alla inbyggda format med ett tecken enligt syntaxen i modulen :mod:`struct` samt flerdimensionella representationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:a34587c6157cd749236844af28b9d9d7:l:sv",
+    "source": "Release the underlying buffer exposed by the memoryview object.  Many objects take special actions when a view is held on them (for example, a :class:`bytearray` would temporarily forbid resizing); therefore, calling release() is handy to remove these restrictions (and free any dangling resources) as soon as possible.",
+    "previous": "Frigör den underliggande bufferten som exponeras av memoryview-objektet.  Många objekt vidtar speciella åtgärder när en vy hålls på dem (t.ex. skulle en :class:`bytearray` tillfälligt förbjuda storleksändring); därför är det praktiskt att anropa release() för att ta bort dessa begränsningar (och frigöra eventuella hängande resurser) så snart som möjligt.",
+    "proposal": "Frigör den underliggande bufferten som exponeras av memoryview-objektet.  Många objekt vidtar speciella åtgärder när en vy refererar till dem (t.ex. skulle en :class:`bytearray` tillfälligt förbjuda storleksändring); därför är det praktiskt att anropa release() för att ta bort dessa begränsningar (och frigöra eventuella kvarhållna resurser) så snart som möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4f514fb311598bac0f1d6e89e8658d64:l:sv",
+    "source": "After this method has been called, any further operation on the view raises a :class:`ValueError` (except :meth:`release` itself which can be called multiple times)::",
+    "previous": "Efter att denna metod har anropats ger alla ytterligare åtgärder på vyn upphov till ett :class:`ValueError` (utom :meth:`release` själv som kan anropas flera gånger)::",
+    "proposal": "Efter att denna metod har anropats ger alla ytterligare åtgärder på vyn upphov till ett :exc:`ValueError` (utom :meth:`release` själv som kan anropas flera gånger)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4e8d6f89174576b21517a01b93bbcc1d:l:sv",
+    "source": "The context management protocol can be used for a similar effect, using the ``with`` statement::",
+    "previous": "Protokollet för kontexthantering kan användas för en liknande effekt med hjälp av ``with``\\-satsen::",
+    "proposal": "Protokollet för kontexthantering kan användas för en liknande effekt med hjälp av ``with``\\-satsen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1de3a1bdb2e4cf901d4164c69ca2b938:l:sv",
+    "source": "Cast a memoryview to a new format or shape. *shape* defaults to ``[byte_length//new_itemsize]``, which means that the result view will be one-dimensional. The return value is a new memoryview, but the buffer itself is not copied. Supported casts are 1D -> C-:term:`contiguous` and C-contiguous -> 1D.",
+    "previous": "Castar en minnesvy till ett nytt format eller en ny form. *shape* är som standard ``[byte_length//new_itemsize]``, vilket innebär att resultatvyn kommer att vara endimensionell. Returvärdet är en ny minnesvy, men själva bufferten kopieras inte. Stödda casts är 1D -> C-:term:`contiguous` och C-contiguous -> 1D.",
+    "proposal": "Omvandlar en minnesvy till ett nytt format eller en ny form. *shape* är som standard ``[byte_length//new_itemsize]``, vilket innebär att resultatvyn blir endimensionell. Returvärdet är en ny minnesvy, men själva bufferten kopieras inte. Omvandlingar som stöds är 1D -> C-:term:`sammanhängande <contiguous>` och C-sammanhängande -> 1D.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:a160b02312e143378c7e79f59388eac7:l:sv",
+    "source": "The destination format is restricted to a single element native format in :mod:`struct` syntax. One of the formats must be a byte format ('B', 'b' or 'c'). The byte length of the result must be the same as the original length. Note that all byte lengths may depend on the operating system.",
+    "previous": "Målformatet är begränsat till ett inbyggt format med ett enda element i :mod:`struct`\\-syntax. Ett av formaten måste vara ett byteformat ('B', 'b' eller 'c'). Byte-längden på resultatet måste vara samma som den ursprungliga längden. Observera att alla byte-längder kan bero på operativsystemet.",
+    "proposal": "Målformatet är begränsat till ett inbyggt format med ett enda element i :mod:`struct`\\-syntax. Ett av formaten måste vara ett byteformat ('B', 'b' eller 'c'). Byte-längden på resultatet måste vara samma som den ursprungliga längden. Observera att alla byte-längder kan bero på operativsystemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0c8cc6a2720fda665de8fc90b436db9d:l:sv",
+    "source": ">>> b = bytearray(b'zyz')\n>>> x = memoryview(b)\n>>> x[0] = b'a'\nTraceback (most recent call last):\n  ...\nTypeError: memoryview: invalid type for format 'B'\n>>> y = x.cast('c')\n>>> y[0] = b'a'\n>>> b\nbytearray(b'ayz')",
+    "previous": ">>> b = bytearray(b'zyz')\n>>> x = memoryview(b)\n>>> x[0] = b'a'\nTraceback (most recent call last):\n  ...\nTypeError: memoryview: invalid type for format 'B'\n>>> y = x.cast('c')\n>>> y[0] = b'a'\n>>> b\nbytearray(b'ayz')",
+    "proposal": ">>> b = bytearray(b'zyz')\n>>> x = memoryview(b)\n>>> x[0] = b'a'\nTraceback (most recent call last):\n  ...\nTypeError: memoryview: invalid type for format 'B'\n>>> y = x.cast('c')\n>>> y[0] = b'a'\n>>> b\nbytearray(b'ayz')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:fc48c8275979990209c197c07d2440d4:l:sv",
+    "source": "Raises a :exc:`ValueError` if *value* cannot be found.",
+    "previous": "Utlöser ett :exc:`ValueError` om *värde* inte kan hittas.",
+    "proposal": "Utlöser ett :exc:`ValueError` om *value* inte kan hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5018d3281c8a650af8624904481650ae:l:sv",
+    "source": "``nbytes == product(shape) * itemsize == len(m.tobytes())``. This is the amount of space in bytes that the array would use in a contiguous representation. It is not necessarily equal to ``len(m)``::",
+    "previous": "``nbytes == product(shape) * itemsize == len(m.tobytes())``. Detta är den mängd utrymme i bytes som matrisen skulle använda i en sammanhängande representation. Det är inte nödvändigtvis lika med ``len(m)``::",
+    "proposal": "``nbytes == product(shape) * itemsize == len(m.tobytes())``. Detta är den mängd utrymme i bytes som matrisen skulle använda i en sammanhängande representation. Det är inte nödvändigtvis lika med ``len(m)``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:374feee7216ca9b77e3a561023090388:l:sv",
+    "source": "A string containing the format (in :mod:`struct` module style) for each element in the view. A memoryview can be created from exporters with arbitrary format strings, but some methods (e.g. :meth:`tolist`) are restricted to native single element formats.",
+    "previous": "En sträng som innehåller formatet (i :mod:`struct`\\-modulstil) för varje element i vyn. En minnesvy kan skapas från exportörer med godtyckliga formatsträngar, men vissa metoder (t.ex. :meth:`tolist`) är begränsade till ursprungliga format för enstaka element.",
+    "proposal": "En sträng som innehåller formatet (i :mod:`struct`\\-modulstil) för varje element i vyn. En minnesvy kan skapas från exportörer med godtyckliga formatsträngar, men vissa metoder (t.ex. :meth:`tolist`) är begränsade till ursprungliga format för enstaka element.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
