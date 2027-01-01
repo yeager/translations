@@ -810,7 +810,7 @@ Förväntad räckvidd: 'local', 'caller', 'base'.
 Ogiltig användning av satslista.
 Minnesallokeringsfel … Minnet kan ha tagit slut!
 inte tillåtet i basens räckvidd.
-Du kan bara ringa "%s" inifrån en Nelson-funktion.
+Du kan bara anropa '%s' inifrån en Nelson-funktion.
 Antal byte måste vara ett heltal mellan 1 och 1048576.
 Operativsystemet säker slumpmässig källa är otillgänglig.
 Dimensionsargumentet stöds inte för kategoriska motkatter.
@@ -820,7 +820,7 @@ Alternativ måste vara ett klassnamn, "som" eller "FillValue".
 Klass "%s" stöds inte.
 Längden måste vara 3 i den dimension där kryssprodukten beräknas.
 Minst en dimension med längden 3 förväntades.
-Applikationsarkivrot är endast tillgänglig i en utplacerad applikation.
+Programarkivets rot är endast tillgänglig i ett distribuerat program.
 X, Y, U och V måste ha samma storlek.
 X, Y, Z, U, V och W måste ha samma storlek.
 Fel antal indataargument.
@@ -2546,8 +2546,8 @@ Dynamisk egendomsbeskrivningsåtkomst måste vara offentlig, privat eller skydda
 Dynamisk fastighetsbeskrivningsmetod måste vara ett funktionshandtag eller tomt.
 Dynamiskt fastighetsbeskrivningsvärde måste vara en skalär logisk.
 Dynamisk egendom validering uttryck måste vara en teckenvektor eller tom.
-Ogiltig superklass konstruktör samtal.
-Ogiltig superklass metod samtal.
+Ogiltigt anrop till superklassens konstruktor.
+Ogiltigt anrop till en superklassmetod.
 Typfunktionen är inte giltig.
 Fel värde för argument #%d.
 Specialvariabeln 'varargout' definierades inte som en cellmatris.
@@ -2579,7 +2579,7 @@ onCleanup giltigt handtag förväntat.
 Operanderna måste vara reella.
 Operatorn '%s' stöds inte för operander av typen '%s'.
 Operanden till operatorn || måste kunna konverteras till logiska skalärvärden.
-Utdataargumentet "%s" tilldelas inte under samtal till "%s".
+Utdataargumentet '%s' tilldelas inget värde under anropet till '%s'.
 En deklaration med 'persistent' är endast tillåten i en funktion i en skriptfil.
 Positiva heltalspotenser förväntades.
 argumentlista (eventuellt tom) efter '('
@@ -3084,11 +3084,11 @@ Build Report-fil existerar inte.
 En till 64 byggrapport filnamn krävs.
 En byggrapport måste vara en vanlig fil på de flesta 64 MiB.
 Förväntade byggresultat eller bygga rapportfilnamn.
-Resultatet har ingen distributionsrapport; ombygga ansökan.
+Resultatet saknar distributionsrapport. Bygg om programmet.
 Saknar ansökningsinmatning.
 Ogiltigt ansökningsnamn: %s.
 Saknar infödda applikationsextraktionskatalog.
-Ogiltig applikation hjälper text.
+Ogiltig hjälptext för programmet.
 Ansökningshjälp måste vara en befintlig UTF-8-fil.
 Ansökningshjälp måste innehålla giltig UTF-8-text.
 Ansökningshjälp får inte överstiga 1 MiB eller innehålla nulltecken.
@@ -3113,7 +3113,7 @@ Applikationsingångar kolliderar med den installerade runtime.
 Applikationsingångar kolliderar med macOS-applikationspaketet.
 Applikationsingångar kolliderar med .nelson-install.
 Applikationsingångar kolliderar med nelson-installation.txt.
-En applikation installer kräver ett byggresultat.
+En programinstallerare kräver ett byggresultat.
 Byggrapportens arkitektur skiljer sig från förpackningsvärden.
 Byggrapporten överstiger 64 MiB.
 En byggd applikationsfil ändrades efter sammanställning: %s.
@@ -3153,16 +3153,16 @@ Den inhemska macOS runtime installationsverktyg saknas. Bygg eller installera ko
 macOS runtime preparat misslyckades: %s
 Runtime installer-verktyget ändrades under förpackningen.
 Saknar applikationssökrot.
-Okänd ansökan körbar drift.
+Okänd åtgärd för programmets körbara fil.
 Okänd applikationsplanoperation.
 Ombygga applikationer med en launcher som stöder delad runtime-upptäckt.
 Ogiltig applikationsväg.
-Inkompatibel applikation manifesteras.
+Programmets manifest är inkompatibelt.
 Ofullständig tillämpning manifesteras.
 Ingångsomvandling kräver applikationsmanifest version 2.
 Ogiltig ansökningspost.
-Ogiltig applikation hjälper text.
-Ogiltig ansökan ingång omvandling.
+Ogiltig hjälptext för programmet.
+Ogiltig konvertering av programmets indata.
 Ogiltig tillämpning manifesteras.
 Ogiltiga inhemska applikationsvägar.
 Applikationsläge måste vara auto, cli eller gui.
@@ -3221,7 +3221,7 @@ Okänd eller ostödd byggalternativ: %s.
 ZIP runtime installers kräver installationsleverans.
 Installationsutgången finns redan: %s.
 Externa arkivmål måste vara distinkta och får inte redan existera.
-Utgångskatalogen tillhör en annan applikation eller arkitektur.
+Utdatakatalogen tillhör ett annat program eller en annan arkitektur.
 Output executable och runtime får inte redan existera.
 En tidigare applikationsutgång ändrades: %s.
 En tidigare applikationsutgång saknas: %s.
@@ -3269,7 +3269,7 @@ Tillämpningsinmatningen ändrades efter analys: %s.
 Den prekompilerade applikationsstartaren saknas.
 Externa arkiv kräver ombyggda inhemska applikationsstartare.
 Den precompiled launcher matchar inte den begärda ansökningstypen.
-Kan inte skapa applikation manifest.
+Det går inte att skapa programmets manifest.
 Kan inte skapa runtime inventory.
 Kan inte skapa runtime start lista.
 Dimensioner måste specificeras.
@@ -4240,7 +4240,7 @@ NFlow.internal.reduceDescriptor: A måste vara fyrkantig.
 NFlow.internal.reduceDescriptor: masklängd måste vara lika stor (A, 1).
 %s krävs.
 %s måste ha samma storlek som %s.
-Alternativ måste vara "väg", "verktygslåda", "pathreset", "toolboxreset" eller "toolboxcache".
+Alternativet måste vara 'path', 'toolbox', 'pathreset', 'toolboxreset' eller 'toolboxcache'.
 Stil ordernummer måste vara positiva heltal.
 Stil ordernummer överstiger antalet stilar.
 Ett lämpligt handtag förväntas.
@@ -4280,7 +4280,7 @@ Förväntat: giltigt generatornamn.
 Måste innehålla generatorinställningar som sparats tidigare.
 Typ av stat måste vara "%s".
 Generatorerna som ställs in av rand eller randn kan inte initieras med rng. Använd rng('default') eller rng(seed, generator).
-Kontrollera felaktig argumentdatatyp eller saknas argument i samtal för att fungera "eig".
+Kontrollera om funktionsanropet till 'eig' har fel datatyp för ett argument eller saknar ett argument.
 Indata till funktionen roots får inte innehålla NaN eller Inf.
 Indata måste vara en vektor.
 K måste vara ett heltal.
@@ -7649,7 +7649,7 @@ När en ingång är en tabell eller tidtabell måste den andra ingången vara en
 När du ska fråga innan assistenten får åtkomst till filer
 Medan du flyttar
 Hela ordet
-Widget stil som används av hela programmet.
+Komponentstil som används i hela programmet.
 fönster
 Windows (CRLF)
 Word (.docx)...

@@ -35,3 +35,5 @@ The mathematical-real follow-up reviewed 79 messages. The revisions use reell fo
 The lint follow-up corrected 17 messages, including numeric ranges, decimal precision, UI labels and technical terminology. See lint-followup.json. The rebuilt catalog passes format checks and has 0 lint errors and 104 warnings. Semantic review remains incomplete.
 
 The scalar follow-up corrected 45 occurrences of the mistranslated mathematical term scalar and three application-related labels. See scalar-review.json and scalar-followup.json. Semantic review remains incomplete.
+
+The call and application follow-up corrected 15 technical messages, including literal command options. See call-review.json. Semantic review remains incomplete.
